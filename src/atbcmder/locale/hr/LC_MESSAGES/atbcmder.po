@@ -16053,3 +16053,7 @@ msgstr "Više gumba alatne trake"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Prikaži skrivene gumbe alatne trake"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Dodano u omiljene mape: %s"

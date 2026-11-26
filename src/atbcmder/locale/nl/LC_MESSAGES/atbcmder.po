@@ -16074,3 +16074,7 @@ msgstr "Meer werkbalkknoppen"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Verborgen werkbalkknoppen tonen"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Toegevoegd aan favoriete mappen: %s"

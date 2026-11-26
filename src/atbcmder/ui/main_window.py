@@ -977,6 +977,96 @@ class MainWindow(
         _bind("cm_GoToRoot", _make_cmd_wrapper("cmd_GoToRoot"))
         _bind("cm_GoToParent", _make_cmd_wrapper("cmd_GoToParent"))
 
+        def _make_options_wrapper(page_title: str | None = None):
+            def _opt_wrapper(*args, **kwargs):
+                return self.cmd_Options(page_title) if page_title else self.cmd_Options()
+
+            _opt_wrapper._target_method_name = "cmd_Options"  # type: ignore[attr-defined]
+            return _opt_wrapper
+
+        # Legacy command aliases (issue #265)
+        _alias_method_map = {
+            # Clipboard / File
+            "cm_CopyFileNameToClip": "cmd_CopyNamesToClip",
+            "cm_CopyNames": "cmd_CopyNamesToClip",
+            "cm_CopyFullFilePathToClip": "cmd_CopyFullNamesToClip",
+            "cm_CopyFullPath": "cmd_CopyFullNamesToClip",
+            "cm_ShowCopyDialog": "cmd_Copy",
+            "cm_CopyDialog": "cmd_Copy",
+            "cm_ShowRenameDialog": "cmd_RenameOnly",
+            "cm_ExtractFilesFromArchive": "cmd_ExtractFiles",
+            # Navigation / Panel / Hotlist
+            "cm_DirectoryHotlist": "cmd_DirHotList",
+            "cm_DirectoryHotlistAdd": "cmd_AddDirToHotlist",
+            "cm_GoToUp": "cmd_ChangeDirToParent",
+            "cm_GoToPrev": "cmd_ViewHistoryPrev",
+            "cm_GoToNext": "cmd_ViewHistoryNext",
+            "cm_LeftOpen": "cmd_LeftOpenDrives",
+            "cm_RightOpen": "cmd_RightOpenDrives",
+            # View / Toggle
+            "cm_ToggleHidden": "_toggle_show_hidden",
+            "cm_ToggleShowHide": "_toggle_show_hidden",
+            "cm_ShowCommandLine": "cmd_VisCmdLine",
+            "cm_ShowButtons": "cmd_VisButtonbar",
+            "cm_ToolBar": "cmd_VisButtonbar",
+            "cm_ShowStatusBar": "cmd_VisStatusBar",
+            "cm_ShowTabs": "cmd_VisTabHeader",
+            "cm_ShowTabBar": "cmd_VisTabHeader",
+            "cm_ShowDirTree": "cmd_TreeView",
+            "cm_ShowTreePanel": "cmd_TreeView",
+            "cm_ShowLog": "cmd_ViewLogFile",
+            # Selection / Mark
+            "cm_SelectAll": "cmd_MarkMarkAll",
+            "cm_MarkEverything": "cmd_MarkMarkAll",
+            "cm_UnmarkAll": "cmd_MarkUnmarkAll",
+            "cm_UnmarkEverything": "cmd_MarkUnmarkAll",
+            "cm_MarkGroup": "cmd_MarkPlus",
+            "cm_UnmarkGroup": "cmd_MarkMinus",
+            "cm_UnmarkCurrentExt": "cmd_UnmarkCurrentExtension",
+            # Help / App / Window / Tabs
+            "cm_HelpAbout": "cmd_About",
+            "cm_HelpKeyboard": "cmd_Keyboard",
+            "cm_Changelog": "cmd_ReleaseNotes",
+            "cm_VisitHomepage": "cmd_VisitHomePage",
+            "cm_CloseWindow": "cmd_Exit",
+            "cm_ExitGracefully": "cmd_Exit",
+            "cm_Duplicatetab": "cmd_DuplicateTab",
+            "cm_SearchInFiles": "cmd_Search",
+            "cm_ShowSysInfo": "cmd_SystemStatus",
+            "cm_TabsList": "cmd_ShowTabsList",
+            "cm_TabsPopup": "cmd_ShowTabsList",
+        }
+        for alias_name, target_method in _alias_method_map.items():
+            _bind(alias_name, _make_cmd_wrapper(target_method))
+
+        _options_page_aliases = {
+            "cm_OpenAssoc": "File Associations",
+            "cm_DirectoryHotlistConfigure": "Directory Hotlist",
+            "cm_OptionsDirectoryHotlist": "Directory Hotlist",
+            "cm_ShowOptions": None,
+            "cm_QuickOptions": None,
+            "cm_OptionsHotKeys": "Hotkeys",
+            "cm_OptionsLanguage": "Language",
+            "cm_OptionsColumns": "File Views",
+            "cm_OptionsView": "File Views",
+            "cm_OptionsFonts": "File Views",
+            "cm_OptionsColors": "File Views",
+            "cm_OptionsEditor": "Editor",
+            "cm_OptionsViewer": "Viewer",
+            "cm_OptionsPreview": "Viewer",
+            "cm_OptionsFavorites": "Favorite Tabs",
+            "cm_OptionsTabs": "Folder Tabs",
+            "cm_ShowTabOptions": "Folder Tabs",
+            "cm_OptionsToolbar": "Toolbar",
+            "cm_OptionsButtons": "Toolbar",
+            "cm_OptionsFileOperations": "Operations",
+            "cm_OperationsConfig": "Operations",
+        }
+        for alias_name, page_title in _options_page_aliases.items():
+            _bind(alias_name, _make_options_wrapper(page_title))
+
+        self.command_registry.stub_executed.connect(self._on_stub_command_executed)
+
         # Populate toolbar items
         self.toolbar_mgr = ToolbarManager()
         self.populate_toolbar()
@@ -1163,7 +1253,8 @@ class MainWindow(
                         method()
                     self.command_executed.emit(cmd)
                     return
-            # No matching method — silently ignore stubs.
+            # No matching method — delegate to CommandRegistry for unified stub feedback.
+            self.command_registry.execute(cmd)
             return
         # Handle "custom_command" — legacy fallback that maps to cm_View on F3.
         if cmd == "custom_command":
@@ -3186,6 +3277,15 @@ class MainWindow(
             menu.exec(self.main_toolbar.mapToGlobal(pos))
         finally:
             _safe_delete_later(menu)
+
+    def _on_stub_command_executed(self, cmd_name: str) -> None:
+        from shiboken6 import isValid
+
+        if not isValid(self):
+            return
+        sb = self.statusBar() if hasattr(self, "statusBar") and callable(self.statusBar) else None
+        if sb is not None:
+            sb.showMessage(safe_tr("%s is not yet implemented.", cmd_name), 4000)
 
     def _should_quit_after_close(self) -> bool:
         """Preserve non-exiting/test window closes on the shared QApplication."""

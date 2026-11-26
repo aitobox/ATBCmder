@@ -681,7 +681,10 @@ class HotkeysPage(QWidget):
             
         from atbcmder.core.cmd_registry import get_registry
         reg = get_registry()
-        all_cmds = sorted(reg.list_all())
+        implemented = set(reg.list_implemented())
+        # Keep any already-bound legacy commands visible so existing user configs
+        # remain inspectable and editable without data loss.
+        all_cmds = sorted(implemented | set(cmd_to_keys.keys()))
         
         for row, cmd in enumerate(all_cmds):
             self.table.insertRow(row)
@@ -797,9 +800,9 @@ class HotkeysPage(QWidget):
         ctx = self.context_combo.currentData()
         
         default_ctx_bindings = {}
-        for cmd_id in reg.list_all():
+        for cmd_id in (reg.list_implemented() or reg.list_all()):
             info = reg.get_info(cmd_id)
-            if info.default_shortcuts and info.hotkey_context == ctx:
+            if info and info.default_shortcuts and info.hotkey_context == ctx:
                 for key in info.default_shortcuts:
                     norm_key = HotkeyManager._normalize_key(key)
                     default_ctx_bindings[norm_key] = cmd_id
@@ -813,9 +816,9 @@ class HotkeysPage(QWidget):
 
         # 1. Compute default bindings for all contexts from CommandRegistry
         defaults = {}
-        for cmd_id in reg.list_all():
+        for cmd_id in (reg.list_implemented() or reg.list_all()):
             info = reg.get_info(cmd_id)
-            if info.default_shortcuts:
+            if info and info.default_shortcuts:
                 ctx = info.hotkey_context
                 if ctx not in defaults:
                     defaults[ctx] = {}

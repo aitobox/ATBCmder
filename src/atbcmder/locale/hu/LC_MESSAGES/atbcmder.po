@@ -16124,3 +16124,7 @@ msgstr "További eszköztárgombok"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Rejtett eszköztárgombok megjelenítése"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Hozzáadva a kedvenc mappákhoz: %s"

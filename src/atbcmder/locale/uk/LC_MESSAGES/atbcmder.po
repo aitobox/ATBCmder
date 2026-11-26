@@ -16046,3 +16046,7 @@ msgstr "Інші кнопки панелі інструментів"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Показати приховані кнопки панелі інструментів"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Додано до обраних каталогів: %s"

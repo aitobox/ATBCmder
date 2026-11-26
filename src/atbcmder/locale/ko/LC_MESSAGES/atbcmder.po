@@ -15579,3 +15579,7 @@ msgstr "도구 모음 버튼 더 보기"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "숨겨진 도구 모음 버튼 표시"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "디렉터리 즐겨찾기에 추가됨: %s"

@@ -15433,3 +15433,7 @@ msgstr "更多工具列按鈕"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "顯示放不下的工具列按鈕"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "已新增至常用目錄：%s"

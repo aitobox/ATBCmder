@@ -16106,3 +16106,7 @@ msgstr "Mais botões da barra de ferramentas"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Mostrar os botões ocultos da barra de ferramentas"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Adicionado à lista rápida de diretórios: %s"

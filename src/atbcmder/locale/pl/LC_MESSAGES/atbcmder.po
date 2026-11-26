@@ -16052,3 +16052,7 @@ msgstr "Więcej przycisków paska narzędzi"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Pokaż ukryte przyciski paska narzędzi"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Dodano do ulubionych katalogów: %s"

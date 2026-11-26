@@ -15592,3 +15592,7 @@ msgstr "その他のツールバーボタン"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "隠れているツールバーボタンを表示"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "ディレクトリのブックマークに追加しました: %s"

@@ -291,7 +291,7 @@ class ToolbarEditorBase(QWidget):
         self.command_id_int.setEditable(True)
         self.command_id_int.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         reg = get_registry()
-        cmds = reg.list_all()
+        cmds = reg.list_implemented()
         self.command_id_int.addItems(cmds)
         completer = QCompleter(cmds, self.command_id_int)
         completer.setFilterMode(Qt.MatchFlag.MatchContains)

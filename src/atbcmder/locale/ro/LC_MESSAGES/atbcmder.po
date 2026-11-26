@@ -16138,3 +16138,7 @@ msgstr "Mai multe butoane din bara de instrumente"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Afișează butoanele ascunse din bara de instrumente"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Adăugat la directoarele favorite: %s"

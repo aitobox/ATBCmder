@@ -16146,3 +16146,7 @@ msgstr "Още бутони от лентата с инструменти"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Показване на скритите бутони от лентата с инструменти"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Добавено към любимите директории: %s"

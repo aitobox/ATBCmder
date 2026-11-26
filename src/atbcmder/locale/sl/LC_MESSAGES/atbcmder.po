@@ -16051,3 +16051,7 @@ msgstr "Več gumbov orodne vrstice"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Prikaži skrite gumbe orodne vrstice"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Dodano med priljubljene mape: %s"

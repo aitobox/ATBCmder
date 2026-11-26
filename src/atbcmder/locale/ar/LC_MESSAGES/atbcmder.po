@@ -13151,3 +13151,7 @@ msgstr "مزيد من أزرار شريط الأدوات"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "إظهار أزرار شريط الأدوات المخفية"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "تمت الإضافة إلى قائمة المجلدات المفضلة: %s"

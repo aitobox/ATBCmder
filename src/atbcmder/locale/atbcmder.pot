@@ -121,7 +121,7 @@ msgstr ""
 msgid "%d file(s) could not be moved and remain in the source folder."
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1660
+#: src/atbcmder/ui/file_panel.py:1657
 msgid "%d files"
 msgstr ""
 
@@ -145,16 +145,16 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/atbcmder/ui/main_window_semantic.py:402
-#: src/atbcmder/ui/universal_viewer/data_panel.py:506
+#: src/atbcmder/ui/universal_viewer/data_panel.py:508
 msgid "%d items"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:681
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:755
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:683
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:757
 msgid "%d lines, %d words, %d headings"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:724
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:726
 msgid "%d matches"
 msgstr ""
 
@@ -179,7 +179,7 @@ msgstr ""
 msgid "%d pages, %d words"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:263
+#: src/atbcmder/ui/main_window_navigation.py:287
 msgid ""
 "%d path(s) no longer exist and were skipped:\n"
 "%s"
@@ -219,7 +219,7 @@ msgid ""
 "%f = full path, %d = directory, %n = name without ext, %e = extension"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1363
+#: src/atbcmder/ui/main_window.py:1464
 msgid "%s $"
 msgstr ""
 
@@ -232,19 +232,19 @@ msgstr ""
 msgid "%s %d matching items"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1036
+#: src/atbcmder/ui/file_panel.py:1033
 msgid "%s / %s Free"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2461
+#: src/atbcmder/ui/main_window.py:2564
 msgid "%s Progress"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1042
+#: src/atbcmder/ui/file_panel.py:1039
 msgid "%s Used"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:1308
+#: src/atbcmder/ui/editor/window.py:1312
 msgid "%s [read-only: undecodable bytes]"
 msgstr ""
 
@@ -296,7 +296,8 @@ msgstr ""
 msgid "%s has no captured source snapshot"
 msgstr ""
 
-#: src/atbcmder/core/cmd_registry.py:295
+#: src/atbcmder/ui/main_window.py:3288
+#: src/atbcmder/core/cmd_registry.py:300
 msgid "%s is not yet implemented."
 msgstr ""
 
@@ -349,8 +350,8 @@ msgstr ""
 msgid "&About"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:328
-#: src/atbcmder/ui/editor/window.py:1505
+#: src/atbcmder/ui/editor/window.py:329
+#: src/atbcmder/ui/editor/window.py:1511
 msgid "&About Editor"
 msgstr ""
 
@@ -362,8 +363,8 @@ msgstr ""
 msgid "&Cancel"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:205
-#: src/atbcmder/ui/editor/window.py:1478
+#: src/atbcmder/ui/editor/window.py:206
+#: src/atbcmder/ui/editor/window.py:1484
 #: src/atbcmder/core/commands/dummy_i18n.py:436
 msgid "&Close"
 msgstr ""
@@ -376,8 +377,8 @@ msgstr ""
 msgid "&Contents"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:230
-#: src/atbcmder/ui/editor/window.py:1484
+#: src/atbcmder/ui/editor/window.py:231
+#: src/atbcmder/ui/editor/window.py:1490
 msgid "&Copy"
 msgstr ""
 
@@ -398,8 +399,8 @@ msgstr ""
 msgid "&Don't Save"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:211
-#: src/atbcmder/ui/editor/window.py:1480
+#: src/atbcmder/ui/editor/window.py:212
+#: src/atbcmder/ui/editor/window.py:1486
 msgid "&Edit"
 msgstr ""
 
@@ -411,13 +412,13 @@ msgstr ""
 msgid "&Extract Files..."
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:186
-#: src/atbcmder/ui/editor/window.py:1474
+#: src/atbcmder/ui/editor/window.py:187
+#: src/atbcmder/ui/editor/window.py:1480
 msgid "&File"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:264
-#: src/atbcmder/ui/editor/window.py:1491
+#: src/atbcmder/ui/editor/window.py:265
+#: src/atbcmder/ui/editor/window.py:1497
 msgid "&Find..."
 msgstr ""
 
@@ -426,20 +427,20 @@ msgstr ""
 msgid "&Flat view"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1584
+#: src/atbcmder/ui/main_window.py:1687
 #: src/atbcmder/ui/search_dlg.py:220
 #: src/atbcmder/ui/search_dlg.py:654
 msgid "&Go to File"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:286
-#: src/atbcmder/ui/editor/window.py:1495
+#: src/atbcmder/ui/editor/window.py:287
+#: src/atbcmder/ui/editor/window.py:1501
 msgid "&Go to Line..."
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:782
-#: src/atbcmder/ui/editor/window.py:326
-#: src/atbcmder/ui/editor/window.py:1504
+#: src/atbcmder/ui/editor/window.py:327
+#: src/atbcmder/ui/editor/window.py:1510
 #: src/atbcmder/core/commands/dummy_i18n.py:445
 msgid "&Help"
 msgstr ""
@@ -464,8 +465,8 @@ msgstr ""
 msgid "&License & Registration..."
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:301
-#: src/atbcmder/ui/editor/window.py:1499
+#: src/atbcmder/ui/editor/window.py:302
+#: src/atbcmder/ui/editor/window.py:1505
 msgid "&Line Numbers"
 msgstr ""
 
@@ -501,8 +502,8 @@ msgstr ""
 msgid "&Pack Files..."
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:235
-#: src/atbcmder/ui/editor/window.py:1485
+#: src/atbcmder/ui/editor/window.py:236
+#: src/atbcmder/ui/editor/window.py:1491
 msgid "&Paste"
 msgstr ""
 
@@ -518,8 +519,8 @@ msgstr ""
 msgid "&Quick View Panel"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:218
-#: src/atbcmder/ui/editor/window.py:1482
+#: src/atbcmder/ui/editor/window.py:219
+#: src/atbcmder/ui/editor/window.py:1488
 msgid "&Redo"
 msgstr ""
 
@@ -527,8 +528,8 @@ msgstr ""
 msgid "&Refresh"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:198
-#: src/atbcmder/ui/editor/window.py:1477
+#: src/atbcmder/ui/editor/window.py:199
+#: src/atbcmder/ui/editor/window.py:1483
 msgid "&Reload / Revert"
 msgstr ""
 
@@ -536,8 +537,8 @@ msgstr ""
 msgid "&Rename Tab"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:269
-#: src/atbcmder/ui/editor/window.py:1492
+#: src/atbcmder/ui/editor/window.py:270
+#: src/atbcmder/ui/editor/window.py:1498
 msgid "&Replace..."
 msgstr ""
 
@@ -545,8 +546,8 @@ msgstr ""
 msgid "&Reset"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:320
-#: src/atbcmder/ui/editor/window.py:1502
+#: src/atbcmder/ui/editor/window.py:321
+#: src/atbcmder/ui/editor/window.py:1508
 msgid "&Reset Zoom"
 msgstr ""
 
@@ -554,8 +555,8 @@ msgstr ""
 msgid "&Retry"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:188
-#: src/atbcmder/ui/editor/window.py:1475
+#: src/atbcmder/ui/editor/window.py:189
+#: src/atbcmder/ui/editor/window.py:1481
 #: src/atbcmder/core/commands/dummy_i18n.py:430
 msgid "&Save"
 msgstr ""
@@ -568,8 +569,8 @@ msgstr ""
 msgid "&Saved Connections"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:262
-#: src/atbcmder/ui/editor/window.py:1490
+#: src/atbcmder/ui/editor/window.py:263
+#: src/atbcmder/ui/editor/window.py:1496
 msgid "&Search"
 msgstr ""
 
@@ -608,8 +609,8 @@ msgstr ""
 msgid "&Tools"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:213
-#: src/atbcmder/ui/editor/window.py:1481
+#: src/atbcmder/ui/editor/window.py:214
+#: src/atbcmder/ui/editor/window.py:1487
 msgid "&Undo"
 msgstr ""
 
@@ -617,8 +618,8 @@ msgstr ""
 msgid "&Verify Checksum..."
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:292
-#: src/atbcmder/ui/editor/window.py:1497
+#: src/atbcmder/ui/editor/window.py:293
+#: src/atbcmder/ui/editor/window.py:1503
 msgid "&View"
 msgstr ""
 
@@ -626,8 +627,8 @@ msgstr ""
 msgid "&Visit ATBCmder Website"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:294
-#: src/atbcmder/ui/editor/window.py:1498
+#: src/atbcmder/ui/editor/window.py:295
+#: src/atbcmder/ui/editor/window.py:1504
 msgid "&Word Wrap"
 msgstr ""
 
@@ -635,7 +636,7 @@ msgstr ""
 msgid "&Yes"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:610
+#: src/atbcmder/ui/editor/window.py:614
 msgid ""
 "'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
 ", so saving would replace them with '�' and damage the file.\n"
@@ -643,7 +644,7 @@ msgid ""
 "Use Reopen with Encoding to open it with the correct encoding."
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:783
+#: src/atbcmder/ui/editor/window.py:787
 msgid ""
 "'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
 " long time and use a lot of memory.\n"
@@ -656,7 +657,7 @@ msgstr ""
 msgid "'%s' already exists. Overwrite it?"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1365
+#: src/atbcmder/ui/diff_viewer.py:1377
 msgid ""
 "'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
 "ked to prevent data loss."
@@ -678,8 +679,8 @@ msgstr ""
 msgid "(No history yet)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:390
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:749
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:392
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:751
 msgid "(No outline headings)"
 msgstr ""
 
@@ -720,7 +721,7 @@ msgstr ""
 msgid "..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:422
+#: src/atbcmder/ui/universal_viewer/data_panel.py:424
 msgid "... (%d more items)"
 msgstr ""
 
@@ -865,8 +866,8 @@ msgstr ""
 msgid "= Equal"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:865
-#: src/atbcmder/ui/diff_viewer.py:874
+#: src/atbcmder/ui/diff_viewer.py:877
+#: src/atbcmder/ui/diff_viewer.py:886
 msgid "=== BINARY FILE (READ-ONLY) ==="
 msgstr ""
 
@@ -883,8 +884,8 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:119
 #: src/atbcmder/ui/main_window_file_commands.py:724
-#: src/atbcmder/ui/file_panel.py:1290
-#: src/atbcmder/ui/file_panel.py:1305
+#: src/atbcmder/ui/file_panel.py:1287
+#: src/atbcmder/ui/file_panel.py:1302
 msgid "A directory with that name already exists."
 msgstr ""
 
@@ -917,7 +918,7 @@ msgid ""
 "Allow it to run?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:178
+#: src/atbcmder/ui/main_window_navigation.py:202
 #: src/atbcmder/ui/options/page_favorite_tabs.py:233
 msgid "A tab set named \"%s\" already exists. Overwrite?"
 msgstr ""
@@ -992,19 +993,19 @@ msgid "API key:"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:503
-#: src/atbcmder/ui/main_window.py:1435
-#: src/atbcmder/ui/main_window.py:1446
+#: src/atbcmder/ui/main_window.py:1538
+#: src/atbcmder/ui/main_window.py:1549
 #: src/atbcmder/ui/dialogs.py:39
 #: src/atbcmder/ui/dialogs.py:123
 #: src/atbcmder/ui/dialogs.py:656
 msgid "ATBCmder"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:317
+#: src/atbcmder/ui/main_window_toolbar.py:372
 msgid "ATBCmder Pro (Lifetime License) — Click to view"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:1364
+#: src/atbcmder/ui/editor/window.py:1368
 msgid ""
 "ATBCmder Text & Code Editor (F4)\n"
 "Built with PySide6 & Pygments syntax engine."
@@ -1074,7 +1075,7 @@ msgstr ""
 msgid "About ATBCmder"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:1363
+#: src/atbcmder/ui/editor/window.py:1367
 msgid "About Editor"
 msgstr ""
 
@@ -1159,12 +1160,12 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:126
-#: src/atbcmder/ui/main_window_navigation.py:129
+#: src/atbcmder/ui/main_window_navigation.py:150
+#: src/atbcmder/ui/main_window_navigation.py:153
 msgid "Active Searches"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:129
+#: src/atbcmder/ui/main_window_navigation.py:153
 msgid ""
 "Active search dialogs:\n"
 "\n"
@@ -1268,6 +1269,10 @@ msgstr ""
 msgid "Add..."
 msgstr ""
 
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr ""
+
 #: src/atbcmder/ui/main_window_file_ops.py:199
 msgid "Added to Queue #%d"
 msgstr ""
@@ -1311,11 +1316,11 @@ msgstr ""
 #: src/atbcmder/ui/archive_dlg.py:913
 #: src/atbcmder/ui/split_link_dlg.py:396
 #: src/atbcmder/ui/options/page_file_associations.py:183
-#: src/atbcmder/ui/editor/window.py:742
+#: src/atbcmder/ui/editor/window.py:746
 msgid "All Files (*)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:140
+#: src/atbcmder/ui/main_window_navigation.py:164
 msgid "All search dialogs closed"
 msgstr ""
 
@@ -1375,10 +1380,10 @@ msgstr ""
 msgid "Analyze"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1700
-#: src/atbcmder/ui/main_window.py:1761
-#: src/atbcmder/ui/file_panel.py:1354
-#: src/atbcmder/ui/file_panel.py:1378
+#: src/atbcmder/ui/main_window.py:1803
+#: src/atbcmder/ui/main_window.py:1864
+#: src/atbcmder/ui/file_panel.py:1351
+#: src/atbcmder/ui/file_panel.py:1375
 msgid "Analyze Disk Usage..."
 msgstr ""
 
@@ -1590,13 +1595,13 @@ msgid ""
 "s are not used."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2561
+#: src/atbcmder/ui/main_window.py:2664
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2516
+#: src/atbcmder/ui/main_window.py:2619
 msgid ""
 "Are you sure you want to PERMANENTLY delete the selected files f"
 "rom the network share?\n"
@@ -1613,7 +1618,7 @@ msgid ""
 "Along with %3 remnant item(s) (%4 total space to reclaim)."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2475
+#: src/atbcmder/ui/main_window.py:2578
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr ""
 
@@ -1709,7 +1714,7 @@ msgstr ""
 msgid "Attachment saved successfully."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1731
+#: src/atbcmder/ui/main_window.py:1834
 msgid "Attributes"
 msgstr ""
 
@@ -1897,7 +1902,7 @@ msgstr ""
 msgid "BackupRestore"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2797
+#: src/atbcmder/ui/main_window.py:2900
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr ""
 
@@ -1966,16 +1971,16 @@ msgstr ""
 msgid "Benchmark"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:871
-#: src/atbcmder/ui/diff_viewer.py:880
+#: src/atbcmder/ui/diff_viewer.py:883
+#: src/atbcmder/ui/diff_viewer.py:892
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:736
+#: src/atbcmder/ui/diff_viewer.py:748
 msgid "Binary files are identical"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:737
+#: src/atbcmder/ui/diff_viewer.py:749
 msgid "Binary files differ (first diff at byte offset %d)"
 msgstr ""
 
@@ -1987,8 +1992,8 @@ msgstr ""
 msgid "Blue"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:388
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1171
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:390
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1173
 msgid "Bookmarks"
 msgstr ""
 
@@ -2082,7 +2087,7 @@ msgstr ""
 msgid "Buffer size (bytes):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3128
+#: src/atbcmder/ui/main_window.py:3231
 msgid "Building Flat View..."
 msgstr ""
 
@@ -2364,9 +2369,9 @@ msgid "Cannot copy folder \"%s\" into itself."
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:91
-#: src/atbcmder/ui/main_window.py:2350
-#: src/atbcmder/ui/main_window.py:2589
-#: src/atbcmder/ui/main_window.py:2611
+#: src/atbcmder/ui/main_window.py:2453
+#: src/atbcmder/ui/main_window.py:2692
+#: src/atbcmder/ui/main_window.py:2714
 #: src/atbcmder/ui/main_window_archive.py:173
 #: src/atbcmder/ui/main_window_archive.py:196
 #: src/atbcmder/ui/main_window_file_commands.py:699
@@ -2394,11 +2399,11 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1294
+#: src/atbcmder/ui/diff_viewer.py:1306
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1272
+#: src/atbcmder/ui/diff_viewer.py:1284
 msgid "Cannot modify right file: read-only protection active"
 msgstr ""
 
@@ -2488,7 +2493,7 @@ msgstr ""
 msgid "Cannot save '%s': unsupported image format."
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1359
+#: src/atbcmder/ui/diff_viewer.py:1371
 msgid "Cannot save binary file."
 msgstr ""
 
@@ -2916,8 +2921,8 @@ msgstr ""
 msgid "Close Active Tab"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_panel_commands.py:331
-#: src/atbcmder/ui/file_panel.py:1156
+#: src/atbcmder/ui/main_window_panel_commands.py:335
+#: src/atbcmder/ui/file_panel.py:1153
 #: src/atbcmder/ui/options/page_hotkeys.py:128
 msgid "Close All Tabs"
 msgstr ""
@@ -2927,29 +2932,29 @@ msgid "Close Current Tab"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:599
-#: src/atbcmder/ui/file_panel.py:1164
+#: src/atbcmder/ui/file_panel.py:1161
 #: src/atbcmder/core/commands/dummy_i18n.py:460
 #: cmd:cm_CloseDuplicateTabs:0
 msgid "Close Duplicate Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1760
+#: src/atbcmder/ui/file_panel.py:1757
 msgid "Close Locked Tab"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1142
+#: src/atbcmder/ui/file_panel.py:1139
 #: src/atbcmder/ui/options/page_hotkeys.py:129
 msgid "Close Other Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:479
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1215
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:481
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1217
 msgid "Close Search Bar (Esc)"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel_tabbar.py:158
 #: src/atbcmder/ui/file_panel_tabbar.py:159
-#: src/atbcmder/ui/file_panel.py:1135
+#: src/atbcmder/ui/file_panel.py:1132
 msgid "Close Tab"
 msgstr ""
 
@@ -3024,8 +3029,8 @@ msgstr ""
 msgid "CocoaPods Caches"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:200
-#: src/atbcmder/ui/universal_viewer/data_panel.py:524
+#: src/atbcmder/ui/universal_viewer/data_panel.py:201
+#: src/atbcmder/ui/universal_viewer/data_panel.py:526
 msgid "Collapse All"
 msgstr ""
 
@@ -3033,8 +3038,8 @@ msgstr ""
 msgid "Color Tags (macOS)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:260
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1169
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:261
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1171
 msgid "Color Theme"
 msgstr ""
 
@@ -3132,11 +3137,11 @@ msgstr ""
 msgid "Command not found"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:581
+#: src/atbcmder/ui/main_window_navigation.py:605
 msgid "Command placed in Terminal. Press Return to run it."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:906
+#: src/atbcmder/ui/options/page_hotkeys.py:909
 #: src/atbcmder/ui/options/page_file_associations.py:159
 #: src/atbcmder/ui/options/page_toolbar.py:305
 #: src/atbcmder/ui/options/page_toolbar.py:670
@@ -3156,11 +3161,11 @@ msgstr ""
 msgid "Compare"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2654
-#: src/atbcmder/ui/main_window.py:2677
-#: src/atbcmder/ui/main_window.py:2691
-#: src/atbcmder/ui/main_window.py:2697
-#: src/atbcmder/ui/main_window.py:2703
+#: src/atbcmder/ui/main_window.py:2757
+#: src/atbcmder/ui/main_window.py:2780
+#: src/atbcmder/ui/main_window.py:2794
+#: src/atbcmder/ui/main_window.py:2800
+#: src/atbcmder/ui/main_window.py:2806
 #: src/atbcmder/ui/options/page_hotkeys.py:33
 #: src/atbcmder/core/commands/dummy_i18n.py:480
 #: cmd:cm_CompareContents:0
@@ -3211,7 +3216,7 @@ msgstr ""
 msgid "Compare by content"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2692
+#: src/atbcmder/ui/main_window.py:2795
 msgid "Compare by contents currently only supports local files."
 msgstr ""
 
@@ -3242,7 +3247,7 @@ msgstr ""
 msgid "Compare subdirectories"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1258
+#: src/atbcmder/ui/diff_viewer.py:1270
 msgid "Compare — %s ↔ %s"
 msgstr ""
 
@@ -3339,11 +3344,11 @@ msgstr ""
 msgid "Configuration / options"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2908
+#: src/atbcmder/ui/main_window.py:3011
 msgid "Configuration and credentials successfully exported to %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2910
+#: src/atbcmder/ui/main_window.py:3013
 msgid "Configuration exported to %s"
 msgstr ""
 
@@ -3366,7 +3371,7 @@ msgid "Configuration of Directory Hotlist"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:673
-#: src/atbcmder/ui/file_panel.py:1237
+#: src/atbcmder/ui/file_panel.py:1234
 #: cmd:cm_ConfigFavoriteTabs:0
 msgid "Configuration of Favorite Tabs"
 msgstr ""
@@ -3376,7 +3381,7 @@ msgid "Configuration of File &Associations"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:722
-#: src/atbcmder/ui/file_panel.py:1232
+#: src/atbcmder/ui/file_panel.py:1229
 #: src/atbcmder/core/commands/dummy_i18n.py:475
 #: cmd:cm_ConfigFolderTabs:0
 msgid "Configuration of folder tabs"
@@ -3403,7 +3408,7 @@ msgstr ""
 msgid "Configure Directory Hotlist"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2742
+#: src/atbcmder/ui/main_window.py:2845
 msgid "Configure Directory Hotlist..."
 msgstr ""
 
@@ -3504,7 +3509,7 @@ msgstr ""
 msgid "Configure Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3165
+#: src/atbcmder/ui/main_window.py:3268
 msgid "Configure Toolbar..."
 msgstr ""
 
@@ -3551,12 +3556,12 @@ msgstr ""
 msgid "Confirm Cleanup"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2474
+#: src/atbcmder/ui/main_window.py:2577
 #: src/atbcmder/ui/options/page_file_associations.py:512
 msgid "Confirm Delete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3201
+#: src/atbcmder/ui/main_window.py:3313
 msgid "Confirm Exit"
 msgstr ""
 
@@ -3566,7 +3571,7 @@ msgstr ""
 msgid "Confirm File Overwrite"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2515
+#: src/atbcmder/ui/main_window.py:2618
 msgid "Confirm Network Delete"
 msgstr ""
 
@@ -3578,7 +3583,7 @@ msgstr ""
 msgid "Confirm Reset"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2560
+#: src/atbcmder/ui/main_window.py:2663
 msgid "Confirm Wipe"
 msgstr ""
 
@@ -3690,7 +3695,7 @@ msgid ""
 "Enter host details directly to establish a temporary connection."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2011
+#: src/atbcmder/ui/main_window.py:2114
 msgid "Connecting to Remote Server"
 msgstr ""
 
@@ -3770,11 +3775,11 @@ msgid "Copied"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:185
-#: src/atbcmder/ui/main_window.py:1627
-#: src/atbcmder/ui/main_window.py:2349
-#: src/atbcmder/ui/main_window.py:2446
-#: src/atbcmder/ui/main_window.py:2589
-#: src/atbcmder/ui/main_window.py:2610
+#: src/atbcmder/ui/main_window.py:1730
+#: src/atbcmder/ui/main_window.py:2452
+#: src/atbcmder/ui/main_window.py:2549
+#: src/atbcmder/ui/main_window.py:2692
+#: src/atbcmder/ui/main_window.py:2713
 #: src/atbcmder/ui/paste_rename_dialog.py:67
 #: src/atbcmder/ui/main_window_menus.py:75
 #: src/atbcmder/ui/main_window_file_commands.py:506
@@ -3782,7 +3787,7 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1661
+#: src/atbcmder/ui/main_window.py:1764
 msgid "Copy (to clipboard)"
 msgstr ""
 
@@ -3847,7 +3852,7 @@ msgstr ""
 msgid "Copy Full Paths to Clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:270
+#: src/atbcmder/ui/universal_viewer/data_panel.py:272
 msgid "Copy Key"
 msgstr ""
 
@@ -3879,12 +3884,12 @@ msgstr ""
 msgid "Copy Path"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:276
+#: src/atbcmder/ui/universal_viewer/data_panel.py:278
 msgid "Copy Path (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2601
-#: src/atbcmder/ui/main_window.py:2624
+#: src/atbcmder/ui/main_window.py:2704
+#: src/atbcmder/ui/main_window.py:2727
 msgid "Copy Progress"
 msgstr ""
 
@@ -3945,7 +3950,7 @@ msgstr ""
 msgid "Copy Using Panel 2"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:266
+#: src/atbcmder/ui/universal_viewer/data_panel.py:268
 msgid "Copy Value"
 msgstr ""
 
@@ -3966,13 +3971,13 @@ msgstr ""
 msgid "Copy attributes (xattr)"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:701
+#: src/atbcmder/ui/diff_viewer.py:711
 msgid ""
 "Copy current difference from left to right (Alt+Right / Ctrl+Alt"
 "+Right / Alt+P)"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:702
+#: src/atbcmder/ui/diff_viewer.py:712
 msgid ""
 "Copy current difference from right to left (Alt+Left / Ctrl+Alt+"
 "Left / Alt+O)"
@@ -3994,7 +3999,7 @@ msgstr ""
 msgid "Copy filename to clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:201
+#: src/atbcmder/ui/main_window_toolbar.py:225
 msgid "Copy files (F5 / Fn+F5 on macOS)"
 msgstr ""
 
@@ -4075,7 +4080,7 @@ msgstr ""
 msgid "Copy to Right"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:689
+#: src/atbcmder/ui/diff_viewer.py:699
 msgid "Copy to Right →"
 msgstr ""
 
@@ -4161,8 +4166,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:230
 #: src/atbcmder/ui/main_window.py:335
 #: src/atbcmder/ui/main_window.py:433
-#: src/atbcmder/ui/main_window.py:2061
-#: src/atbcmder/ui/main_window.py:2167
+#: src/atbcmder/ui/main_window.py:2164
+#: src/atbcmder/ui/main_window.py:2270
 msgid "Could not connect to network share."
 msgstr ""
 
@@ -4176,8 +4181,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_commands.py:717
 #: src/atbcmder/ui/main_window_file_commands.py:727
 #: src/atbcmder/ui/main_window_file_commands.py:735
-#: src/atbcmder/ui/file_panel.py:1296
-#: src/atbcmder/ui/file_panel.py:1313
+#: src/atbcmder/ui/file_panel.py:1293
+#: src/atbcmder/ui/file_panel.py:1310
 msgid "Could not create file: %s"
 msgstr ""
 
@@ -4198,12 +4203,12 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/image_panel.py:499
-#: src/atbcmder/ui/universal_viewer/image_panel.py:509
-#: src/atbcmder/ui/universal_viewer/image_panel.py:525
-#: src/atbcmder/ui/universal_viewer/image_panel.py:536
-#: src/atbcmder/ui/universal_viewer/image_panel.py:618
+#: src/atbcmder/ui/universal_viewer/image_panel.py:501
+#: src/atbcmder/ui/universal_viewer/image_panel.py:511
+#: src/atbcmder/ui/universal_viewer/image_panel.py:527
+#: src/atbcmder/ui/universal_viewer/image_panel.py:538
 #: src/atbcmder/ui/universal_viewer/image_panel.py:620
+#: src/atbcmder/ui/universal_viewer/image_panel.py:622
 msgid "Could not load image file."
 msgstr ""
 
@@ -4211,8 +4216,8 @@ msgstr ""
 msgid "Could not open SQLite database: %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2117
-#: src/atbcmder/ui/main_window.py:2230
+#: src/atbcmder/ui/main_window.py:2220
+#: src/atbcmder/ui/main_window.py:2333
 msgid "Could not open file with default application: %s"
 msgstr ""
 
@@ -4231,8 +4236,8 @@ msgstr ""
 msgid "Could not open the update disk image."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:320
-#: src/atbcmder/ui/universal_viewer/data_panel.py:373
+#: src/atbcmder/ui/universal_viewer/data_panel.py:322
+#: src/atbcmder/ui/universal_viewer/data_panel.py:375
 msgid "Could not parse file (%s): %s"
 msgstr ""
 
@@ -4270,9 +4275,9 @@ msgstr ""
 #: src/atbcmder/ui/main_window_app_commands.py:252
 #: src/atbcmder/ui/main_window_app_commands.py:260
 #: src/atbcmder/ui/main_window_file_commands.py:788
-#: src/atbcmder/ui/editor/window.py:498
-#: src/atbcmder/ui/editor/window.py:505
-#: src/atbcmder/ui/editor/window.py:540
+#: src/atbcmder/ui/editor/window.py:502
+#: src/atbcmder/ui/editor/window.py:509
+#: src/atbcmder/ui/editor/window.py:544
 msgid ""
 "Could not read file:\n"
 "%s"
@@ -4289,7 +4294,7 @@ msgstr ""
 msgid "Could not replace the installed application: %s"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:715
+#: src/atbcmder/ui/editor/window.py:719
 msgid ""
 "Could not save file '%(path)s':\n"
 "%(error)s"
@@ -4334,7 +4339,7 @@ msgstr ""
 #: src/atbcmder/ui/tooltip_registry.py:223
 #: src/atbcmder/ui/main_window_menus.py:85
 #: src/atbcmder/ui/main_window_file_commands.py:131
-#: src/atbcmder/ui/file_panel.py:1253
+#: src/atbcmder/ui/file_panel.py:1250
 #: src/atbcmder/ui/options/page_hotkeys.py:283
 msgid "Create Directory"
 msgstr ""
@@ -4385,7 +4390,7 @@ msgstr ""
 msgid "Create directory"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:203
+#: src/atbcmder/ui/main_window_toolbar.py:227
 msgid "Create directory (F7 / Fn+F7 on macOS)"
 msgstr ""
 
@@ -4461,8 +4466,8 @@ msgstr ""
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:225
-#: src/atbcmder/ui/editor/window.py:1483
+#: src/atbcmder/ui/editor/window.py:226
+#: src/atbcmder/ui/editor/window.py:1489
 msgid "Cu&t"
 msgstr ""
 
@@ -4539,7 +4544,7 @@ msgstr ""
 msgid "Custom time range"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1656
+#: src/atbcmder/ui/main_window.py:1759
 msgid "Cut"
 msgstr ""
 
@@ -4607,7 +4612,7 @@ msgstr ""
 msgid "Database file is empty or missing."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1727
+#: src/atbcmder/ui/main_window.py:1830
 #: src/atbcmder/core/vfs_table_model.py:335
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
@@ -4630,20 +4635,20 @@ msgstr ""
 msgid "Debug Mode"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:395
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:716
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:858
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:1028
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:396
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:718
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:860
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1031
 msgid "Decrease font size"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:427
-#: src/atbcmder/ui/editor/window.py:1571
+#: src/atbcmder/ui/editor/window.py:428
+#: src/atbcmder/ui/editor/window.py:1577
 msgid "Decrease font size (Ctrl+-)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:427
-#: src/atbcmder/ui/editor/window.py:1571
+#: src/atbcmder/ui/editor/window.py:428
+#: src/atbcmder/ui/editor/window.py:1577
 msgid "Decrease font size (⌘-)"
 msgstr ""
 
@@ -4668,8 +4673,8 @@ msgstr ""
 msgid "Default Font Size:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:259
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1166
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:260
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1168
 msgid "Default Theme"
 msgstr ""
 
@@ -4681,7 +4686,7 @@ msgstr ""
 msgid "Default format:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1637
+#: src/atbcmder/ui/main_window.py:1740
 #: src/atbcmder/ui/main_window_menus.py:91
 #: src/atbcmder/ui/main_window_support.py:132
 #: src/atbcmder/ui/options/page_log.py:147
@@ -4716,11 +4721,11 @@ msgstr ""
 msgid "Delete Full Files List"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2535
+#: src/atbcmder/ui/main_window.py:2638
 msgid "Delete Network Files"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2496
+#: src/atbcmder/ui/main_window.py:2599
 msgid "Delete Progress"
 msgstr ""
 
@@ -4745,7 +4750,7 @@ msgstr ""
 msgid "Delete favorite tab set '%s'?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:204
+#: src/atbcmder/ui/main_window_toolbar.py:228
 msgid "Delete files (F8 / Fn+F8 on macOS)"
 msgstr ""
 
@@ -4823,7 +4828,7 @@ msgstr ""
 msgid "Deleted %d item(s), skipped %d"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3093
+#: src/atbcmder/ui/main_window.py:3196
 msgid "Describe files to find..."
 msgstr ""
 
@@ -4917,7 +4922,7 @@ msgstr ""
 msgid "Differ"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:744
+#: src/atbcmder/ui/diff_viewer.py:756
 msgid "Difference %d of %d"
 msgstr ""
 
@@ -4981,7 +4986,7 @@ msgstr ""
 msgid "Directory Bookmarks (Hotlist)"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:234
+#: src/atbcmder/ui/file_panel.py:235
 #: src/atbcmder/ui/file_panel.py:459
 msgid ""
 "Directory Bookmarks / Hotlist.\n"
@@ -4989,12 +4994,12 @@ msgid ""
 "Shortcut: Ctrl+D"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:441
+#: src/atbcmder/ui/file_panel.py:449
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:318
 msgid "Directory History List"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:243
+#: src/atbcmder/ui/file_panel.py:244
 #: src/atbcmder/ui/file_panel.py:460
 msgid ""
 "Directory History.\n"
@@ -5004,7 +5009,7 @@ msgid ""
 "Forward: Alt+Right"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:441
+#: src/atbcmder/ui/file_panel.py:449
 #: src/atbcmder/ui/options/page_hotkeys.py:162
 #: src/atbcmder/ui/options/page_hotlist.py:14
 msgid "Directory Hotlist"
@@ -5107,7 +5112,7 @@ msgstr ""
 msgid "Discard"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:763
+#: src/atbcmder/ui/editor/window.py:767
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr ""
 
@@ -5160,8 +5165,8 @@ msgstr ""
 msgid "Disconnect from WebDAV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2848
-#: src/atbcmder/ui/main_window.py:2875
+#: src/atbcmder/ui/main_window.py:2951
+#: src/atbcmder/ui/main_window.py:2978
 msgid "Disconnected from %s"
 msgstr ""
 
@@ -5260,7 +5265,7 @@ msgstr ""
 msgid "Do the same for all remaining items"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_panel_commands.py:332
+#: src/atbcmder/ui/main_window_panel_commands.py:336
 msgid "Do you really want to close all tabs?"
 msgstr ""
 
@@ -5281,13 +5286,13 @@ msgstr ""
 msgid "Document Properties"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:367
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1204
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:368
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1206
 msgid "Document Properties (Ctrl+I)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:367
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1204
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:368
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1206
 msgid "Document Properties (⌘I)"
 msgstr ""
 
@@ -5337,10 +5342,10 @@ msgstr ""
 msgid "Download Complete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1960
-#: src/atbcmder/ui/main_window.py:1965
-#: src/atbcmder/ui/main_window.py:2060
-#: src/atbcmder/ui/main_window.py:2166
+#: src/atbcmder/ui/main_window.py:2063
+#: src/atbcmder/ui/main_window.py:2068
+#: src/atbcmder/ui/main_window.py:2163
+#: src/atbcmder/ui/main_window.py:2269
 #: src/atbcmder/ui/upgrade_dialog.py:415
 msgid "Download Error"
 msgstr ""
@@ -5367,7 +5372,7 @@ msgstr ""
 msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1940
+#: src/atbcmder/ui/main_window.py:2043
 msgid "Downloading Remote File"
 msgstr ""
 
@@ -5466,8 +5471,8 @@ msgid ""
 "orize in Network Connection Manager."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:221
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1154
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:222
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1156
 msgid "Dual View"
 msgstr ""
 
@@ -5502,7 +5507,7 @@ msgstr ""
 msgid "Duplicatetab"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:161
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:162
 msgid "EPUB file not found: {path}"
 msgstr ""
 
@@ -5519,14 +5524,14 @@ msgstr ""
 msgid "ETA: N/A"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/image_panel.py:287
-#: src/atbcmder/ui/universal_viewer/image_panel.py:379
+#: src/atbcmder/ui/universal_viewer/image_panel.py:288
 #: src/atbcmder/ui/universal_viewer/image_panel.py:380
-#: src/atbcmder/ui/universal_viewer/image_panel.py:606
+#: src/atbcmder/ui/universal_viewer/image_panel.py:381
+#: src/atbcmder/ui/universal_viewer/image_panel.py:608
 msgid "EXIF Metadata"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:839
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:841
 msgid ""
 "Ebook support is not installed.\n"
 "Install with: pip install ebooklib"
@@ -5543,7 +5548,7 @@ msgstr ""
 msgid "Edit (F4)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:1306
+#: src/atbcmder/ui/editor/window.py:1310
 msgid "Edit - %s%s"
 msgstr ""
 
@@ -5578,7 +5583,7 @@ msgstr ""
 msgid "Edit Find Previous"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:905
+#: src/atbcmder/ui/options/page_hotkeys.py:908
 msgid "Edit Hotkey"
 msgstr ""
 
@@ -5599,7 +5604,7 @@ msgstr ""
 msgid "Edit file"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:200
+#: src/atbcmder/ui/main_window_toolbar.py:224
 msgid "Edit file (F4 / Fn+F4 on macOS)"
 msgstr ""
 
@@ -5658,12 +5663,12 @@ msgstr ""
 msgid "EditUndo"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1835
-#: src/atbcmder/ui/main_window.py:1857
+#: src/atbcmder/ui/main_window.py:1938
+#: src/atbcmder/ui/main_window.py:1960
 #: src/atbcmder/ui/options/page_hotkeys.py:630
 #: src/atbcmder/ui/options/page_editor.py:16
-#: src/atbcmder/ui/editor/window.py:334
-#: src/atbcmder/ui/editor/window.py:1508
+#: src/atbcmder/ui/editor/window.py:335
+#: src/atbcmder/ui/editor/window.py:1514
 msgid "Editor"
 msgstr ""
 
@@ -5757,9 +5762,9 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:564
-#: src/atbcmder/ui/editor/window.py:643
-#: src/atbcmder/ui/editor/window.py:654
+#: src/atbcmder/ui/editor/window.py:568
+#: src/atbcmder/ui/editor/window.py:647
+#: src/atbcmder/ui/editor/window.py:658
 msgid "Encoding Error"
 msgstr ""
 
@@ -5786,13 +5791,13 @@ msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:84
 #: src/atbcmder/ui/main_window_menus.py:324
-#: src/atbcmder/ui/file_panel.py:439
+#: src/atbcmder/ui/file_panel.py:447
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:288
 msgid "Enter Full Path and Go"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:197
+#: src/atbcmder/ui/file_panel.py:198
 #: src/atbcmder/ui/file_panel.py:455
 msgid ""
 "Enter Full Path and Go.\n"
@@ -5828,12 +5833,12 @@ msgid "Enter authentication password for %s"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_commands.py:703
-#: src/atbcmder/ui/file_panel.py:1278
+#: src/atbcmder/ui/file_panel.py:1275
 msgid "Enter filename:"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_commands.py:131
-#: src/atbcmder/ui/file_panel.py:1253
+#: src/atbcmder/ui/file_panel.py:1250
 msgid "Enter folder name:"
 msgstr ""
 
@@ -5845,7 +5850,7 @@ msgstr ""
 msgid "Enter line number (1-%d):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:163
+#: src/atbcmder/ui/main_window_navigation.py:187
 #: src/atbcmder/ui/options/page_favorite_tabs.py:219
 msgid "Enter name for tab set:"
 msgstr ""
@@ -5854,7 +5859,7 @@ msgstr ""
 msgid "Enter name of new file:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_panel_commands.py:388
+#: src/atbcmder/ui/main_window_panel_commands.py:392
 msgid "Enter new tab name:"
 msgstr ""
 
@@ -5907,7 +5912,7 @@ msgstr ""
 msgid "Equal"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:252
+#: src/atbcmder/ui/file_panel.py:253
 #: src/atbcmder/ui/file_panel.py:461
 msgid ""
 "Equal to Opposite Panel Path.\n"
@@ -5925,9 +5930,9 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_ops.py:118
 #: src/atbcmder/ui/main_window_file_ops.py:126
 #: src/atbcmder/ui/main_window_file_ops.py:136
-#: src/atbcmder/ui/main_window.py:1928
-#: src/atbcmder/ui/main_window.py:1973
-#: src/atbcmder/ui/main_window_toolbar.py:182
+#: src/atbcmder/ui/main_window.py:2031
+#: src/atbcmder/ui/main_window.py:2076
+#: src/atbcmder/ui/main_window_toolbar.py:206
 #: src/atbcmder/ui/viewer.py:135
 #: src/atbcmder/ui/main_window_menus.py:995
 #: src/atbcmder/ui/main_window_file_commands.py:140
@@ -5936,26 +5941,26 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_commands.py:724
 #: src/atbcmder/ui/main_window_file_commands.py:727
 #: src/atbcmder/ui/main_window_file_commands.py:735
-#: src/atbcmder/ui/diff_viewer.py:732
+#: src/atbcmder/ui/diff_viewer.py:744
 #: src/atbcmder/ui/image_editor.py:1412
 #: src/atbcmder/ui/network_connection_dialog.py:1036
 #: src/atbcmder/ui/network_connection_dialog.py:1040
-#: src/atbcmder/ui/file_panel.py:1262
-#: src/atbcmder/ui/file_panel.py:1290
-#: src/atbcmder/ui/file_panel.py:1296
-#: src/atbcmder/ui/file_panel.py:1305
-#: src/atbcmder/ui/file_panel.py:1313
+#: src/atbcmder/ui/file_panel.py:1259
+#: src/atbcmder/ui/file_panel.py:1287
+#: src/atbcmder/ui/file_panel.py:1293
+#: src/atbcmder/ui/file_panel.py:1302
+#: src/atbcmder/ui/file_panel.py:1310
 #: src/atbcmder/core/fs_model.py:871
 #: src/atbcmder/ui/options/page_favorite_tabs.py:209
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1160
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:748
 #: src/atbcmder/ui/universal_viewer/email_panel.py:535
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:529
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:971
-#: src/atbcmder/ui/editor/window.py:497
-#: src/atbcmder/ui/editor/window.py:504
-#: src/atbcmder/ui/editor/window.py:512
-#: src/atbcmder/ui/editor/window.py:539
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:531
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:974
+#: src/atbcmder/ui/editor/window.py:501
+#: src/atbcmder/ui/editor/window.py:508
+#: src/atbcmder/ui/editor/window.py:516
+#: src/atbcmder/ui/editor/window.py:543
 msgid "Error"
 msgstr ""
 
@@ -5971,8 +5976,8 @@ msgstr ""
 msgid "Error Reading File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:522
-#: src/atbcmder/ui/main_window_navigation.py:592
+#: src/atbcmder/ui/main_window_navigation.py:546
+#: src/atbcmder/ui/main_window_navigation.py:616
 msgid "Error Running Command"
 msgstr ""
 
@@ -5992,7 +5997,7 @@ msgstr ""
 msgid "Error deleting file: "
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2011
+#: src/atbcmder/ui/file_panel.py:2008
 msgid "Error loading directory: %s"
 msgstr ""
 
@@ -6020,14 +6025,14 @@ msgstr ""
 msgid "Error loading table data: %s"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:48
-#: src/atbcmder/ui/diff_viewer.py:1354
+#: src/atbcmder/ui/diff_viewer.py:49
+#: src/atbcmder/ui/diff_viewer.py:1366
 #: src/atbcmder/ui/quick_view_panel.py:318
 msgid "Error reading file: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:630
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:695
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:632
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:697
 msgid "Error rendering: %s"
 msgstr ""
 
@@ -6036,7 +6041,7 @@ msgstr ""
 msgid "Error: %1"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1705
+#: src/atbcmder/ui/file_panel.py:1702
 msgid "Error: %s"
 msgstr ""
 
@@ -6114,7 +6119,7 @@ msgid "Execute shell command"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:735
-#: src/atbcmder/ui/main_window.py:1359
+#: src/atbcmder/ui/main_window.py:1460
 msgid ""
 "Execute system commands directly.\n"
 "\n"
@@ -6139,8 +6144,8 @@ msgstr ""
 msgid "Existing:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1054
-#: src/atbcmder/ui/main_window.py:1449
+#: src/atbcmder/ui/main_window.py:1154
+#: src/atbcmder/ui/main_window.py:1552
 #: src/atbcmder/ui/main_window_menus.py:185
 #: src/atbcmder/ui/tutorial/tutorial_card.py:463
 msgid "Exit"
@@ -6167,7 +6172,7 @@ msgstr ""
 msgid "Exit application"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:206
+#: src/atbcmder/ui/main_window_toolbar.py:230
 msgid "Exit application (F10 / Fn+F10 on macOS)"
 msgstr ""
 
@@ -6180,8 +6185,8 @@ msgstr ""
 msgid "ExitGracefully"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:197
-#: src/atbcmder/ui/universal_viewer/data_panel.py:523
+#: src/atbcmder/ui/universal_viewer/data_panel.py:198
+#: src/atbcmder/ui/universal_viewer/data_panel.py:525
 msgid "Expand All"
 msgstr ""
 
@@ -6236,7 +6241,7 @@ msgstr ""
 msgid "Export Comparison to CSV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2902
+#: src/atbcmder/ui/main_window.py:3005
 #: src/atbcmder/ui/export_config_dialog.py:109
 #: src/atbcmder/ui/export_config_dialog.py:129
 #: src/atbcmder/ui/options/page_hotkeys.py:197
@@ -6289,7 +6294,7 @@ msgstr ""
 msgid "Ext"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1719
+#: src/atbcmder/ui/main_window.py:1822
 msgid "Extension"
 msgstr ""
 
@@ -6321,7 +6326,7 @@ msgstr ""
 msgid "External command line execution"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3028
+#: src/atbcmder/ui/main_window.py:3131
 msgid "Extract"
 msgstr ""
 
@@ -6346,7 +6351,7 @@ msgstr ""
 msgid "Extract files from archive"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1616
+#: src/atbcmder/ui/main_window.py:1719
 msgid "Extract here..."
 msgstr ""
 
@@ -6377,11 +6382,11 @@ msgstr ""
 msgid "F&avorites"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:206
+#: src/atbcmder/ui/main_window_toolbar.py:230
 msgid "F10 Exit"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:199
+#: src/atbcmder/ui/main_window_toolbar.py:223
 msgid "F3 View"
 msgstr ""
 
@@ -6389,11 +6394,11 @@ msgstr ""
 msgid "F3 View, F4 Edit"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:200
+#: src/atbcmder/ui/main_window_toolbar.py:224
 msgid "F4 Edit"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:201
+#: src/atbcmder/ui/main_window_toolbar.py:225
 msgid "F5 Copy"
 msgstr ""
 
@@ -6401,23 +6406,23 @@ msgstr ""
 msgid "F5 Copy, F6 Move, F8 Delete, F7 MkDir"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:202
+#: src/atbcmder/ui/main_window_toolbar.py:226
 msgid "F6 Move"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:203
+#: src/atbcmder/ui/main_window_toolbar.py:227
 msgid "F7 New Folder"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:204
+#: src/atbcmder/ui/main_window_toolbar.py:228
 msgid "F8 Delete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:205
+#: src/atbcmder/ui/main_window_toolbar.py:229
 msgid "F9 Refresh"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2047
+#: src/atbcmder/ui/file_panel.py:2044
 msgid "FILTER"
 msgstr ""
 
@@ -6468,7 +6473,7 @@ msgstr ""
 msgid "Failed to download file:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1960
+#: src/atbcmder/ui/main_window.py:2063
 msgid "Failed to download remote file."
 msgstr ""
 
@@ -6482,7 +6487,7 @@ msgstr ""
 msgid "Failed to drop readonly flag for '%s': %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2903
+#: src/atbcmder/ui/main_window.py:3006
 msgid "Failed to export configuration: %s"
 msgstr ""
 
@@ -6503,12 +6508,12 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:573
+#: src/atbcmder/ui/main_window_navigation.py:597
 msgid "Failed to launch terminal"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:530
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:971
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:532
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:974
 msgid ""
 "Failed to load EPUB:\n"
 "%s"
@@ -6564,7 +6569,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_commands.py:775
 #: src/atbcmder/ui/main_window_file_commands.py:811
 #: src/atbcmder/ui/main_window_file_commands.py:837
-#: src/atbcmder/ui/diff_viewer.py:1393
+#: src/atbcmder/ui/diff_viewer.py:1405
 #: src/atbcmder/ui/image_editor.py:2099
 msgid ""
 "Failed to save file '%s':\n"
@@ -6597,7 +6602,7 @@ msgstr ""
 msgid "Failed to upload file:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1990
+#: src/atbcmder/ui/main_window.py:2093
 msgid "Failed to upload remote file."
 msgstr ""
 
@@ -6611,7 +6616,7 @@ msgstr ""
 msgid "Fast"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:197
+#: src/atbcmder/ui/main_window_navigation.py:221
 #: src/atbcmder/ui/options/page_favorite_tabs.py:20
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:242
 msgid "Favorite Tabs"
@@ -6638,7 +6643,7 @@ msgstr ""
 msgid "File"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:1396
+#: src/atbcmder/ui/editor/window.py:1400
 msgid ""
 "File '%s' has unsaved changes.\n"
 "Do you want to save them before closing?"
@@ -6746,7 +6751,7 @@ msgstr ""
 msgid "File character encoding (Click to change)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:621
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:623
 msgid "File does not exist."
 msgstr ""
 
@@ -6762,8 +6767,8 @@ msgstr ""
 msgid "File is corrupted or not a valid archive."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:306
-#: src/atbcmder/ui/universal_viewer/data_panel.py:314
+#: src/atbcmder/ui/universal_viewer/data_panel.py:308
+#: src/atbcmder/ui/universal_viewer/data_panel.py:316
 msgid "File is empty or missing."
 msgstr ""
 
@@ -6779,8 +6784,8 @@ msgstr ""
 msgid "File not found on Google Drive: %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2698
-#: src/atbcmder/ui/main_window.py:2704
+#: src/atbcmder/ui/main_window.py:2801
+#: src/atbcmder/ui/main_window.py:2807
 msgid "File not found: %s"
 msgstr ""
 
@@ -6810,7 +6815,7 @@ msgstr ""
 msgid "File system plugins"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1372
+#: src/atbcmder/ui/diff_viewer.py:1384
 msgid ""
 "File was truncated when loaded. Saving is blocked to prevent data loss."
 msgstr ""
@@ -6862,8 +6867,8 @@ msgstr ""
 msgid "Files and folders moved to user Trash bin"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:742
-#: src/atbcmder/ui/diff_viewer.py:978
+#: src/atbcmder/ui/diff_viewer.py:754
+#: src/atbcmder/ui/diff_viewer.py:990
 msgid "Files are identical"
 msgstr ""
 
@@ -6941,8 +6946,8 @@ msgstr ""
 msgid "Filter files (⌘F)..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:377
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:748
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:379
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:750
 msgid "Filter headings..."
 msgstr ""
 
@@ -6951,13 +6956,13 @@ msgstr ""
 msgid "Filter icons by name…"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:192
-#: src/atbcmder/ui/universal_viewer/data_panel.py:521
+#: src/atbcmder/ui/universal_viewer/data_panel.py:193
+#: src/atbcmder/ui/universal_viewer/data_panel.py:523
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:192
-#: src/atbcmder/ui/universal_viewer/data_panel.py:521
+#: src/atbcmder/ui/universal_viewer/data_panel.py:193
+#: src/atbcmder/ui/universal_viewer/data_panel.py:523
 msgid "Filter keys & values (⌘F)..."
 msgstr ""
 
@@ -7023,23 +7028,23 @@ msgstr ""
 msgid "Find & Replace"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:274
-#: src/atbcmder/ui/editor/window.py:1493
+#: src/atbcmder/ui/editor/window.py:275
+#: src/atbcmder/ui/editor/window.py:1499
 msgid "Find &Next"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:279
-#: src/atbcmder/ui/editor/window.py:1494
+#: src/atbcmder/ui/editor/window.py:280
+#: src/atbcmder/ui/editor/window.py:1500
 msgid "Find &Previous"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:381
-#: src/atbcmder/ui/editor/window.py:1540
+#: src/atbcmder/ui/editor/window.py:382
+#: src/atbcmder/ui/editor/window.py:1546
 msgid "Find (Ctrl+F)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:381
-#: src/atbcmder/ui/editor/window.py:1540
+#: src/atbcmder/ui/editor/window.py:382
+#: src/atbcmder/ui/editor/window.py:1546
 msgid "Find (⌘F)"
 msgstr ""
 
@@ -7056,13 +7061,13 @@ msgstr ""
 #: src/atbcmder/ui/viewer.py:45
 #: src/atbcmder/ui/viewer.py:95
 #: src/atbcmder/ui/options/page_hotkeys.py:51
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:467
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1213
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:469
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1215
 msgid "Find Next"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:461
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1211
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:463
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1213
 msgid "Find Prev"
 msgstr ""
 
@@ -7070,13 +7075,13 @@ msgstr ""
 msgid "Find Previous"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:389
-#: src/atbcmder/ui/editor/window.py:1547
+#: src/atbcmder/ui/editor/window.py:390
+#: src/atbcmder/ui/editor/window.py:1553
 msgid "Find and replace text (Ctrl+H)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:389
-#: src/atbcmder/ui/editor/window.py:1547
+#: src/atbcmder/ui/editor/window.py:390
+#: src/atbcmder/ui/editor/window.py:1553
 msgid "Find and replace text (⌥⌘F)"
 msgstr ""
 
@@ -7090,13 +7095,13 @@ msgstr ""
 msgid "Find recently modified files and folders, sorted by disk usage."
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:382
-#: src/atbcmder/ui/editor/window.py:1541
+#: src/atbcmder/ui/editor/window.py:383
+#: src/atbcmder/ui/editor/window.py:1547
 msgid "Find text (Ctrl+F)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:382
-#: src/atbcmder/ui/editor/window.py:1541
+#: src/atbcmder/ui/editor/window.py:383
+#: src/atbcmder/ui/editor/window.py:1547
 msgid "Find text (⌘F)"
 msgstr ""
 
@@ -7122,8 +7127,8 @@ msgstr ""
 
 #: src/atbcmder/ui/multi_rename.py:138
 #: src/atbcmder/ui/multi_rename.py:611
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:447
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1207
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:449
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1209
 msgid "Find:"
 msgstr ""
 
@@ -7148,7 +7153,7 @@ msgstr ""
 msgid "First Split File (*.001)"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:703
+#: src/atbcmder/ui/diff_viewer.py:713
 msgid "First difference (Ctrl+Home)"
 msgstr ""
 
@@ -7166,29 +7171,29 @@ msgstr ""
 msgid "Fit"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:271
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:954
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:958
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:976
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1195
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:956
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:960
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1197
 msgid "Fit height"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:2149
 #: src/atbcmder/ui/image_editor.py:2646
-#: src/atbcmder/ui/universal_viewer/image_panel.py:354
 #: src/atbcmder/ui/universal_viewer/image_panel.py:355
-#: src/atbcmder/ui/universal_viewer/image_panel.py:601
+#: src/atbcmder/ui/universal_viewer/image_panel.py:356
+#: src/atbcmder/ui/universal_viewer/image_panel.py:603
 msgid "Fit to Window"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:271
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:273
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:276
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:948
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:952
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:974
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1193
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:274
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:950
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:954
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:976
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1195
 msgid "Fit width"
 msgstr ""
 
@@ -7230,9 +7235,9 @@ msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:1624
 #: src/atbcmder/ui/image_editor.py:2495
-#: src/atbcmder/ui/universal_viewer/image_panel.py:369
 #: src/atbcmder/ui/universal_viewer/image_panel.py:370
-#: src/atbcmder/ui/universal_viewer/image_panel.py:604
+#: src/atbcmder/ui/universal_viewer/image_panel.py:371
+#: src/atbcmder/ui/universal_viewer/image_panel.py:606
 msgid "Flip Horizontal"
 msgstr ""
 
@@ -7465,9 +7470,9 @@ msgstr ""
 msgid "Fullscreen (F / ⌥↩)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:272
-#: src/atbcmder/ui/universal_viewer/dialog.py:324
-#: src/atbcmder/ui/universal_viewer/dialog.py:352
+#: src/atbcmder/ui/universal_viewer/dialog.py:273
+#: src/atbcmder/ui/universal_viewer/dialog.py:330
+#: src/atbcmder/ui/universal_viewer/dialog.py:358
 msgid "Fullscreen (F11)"
 msgstr ""
 
@@ -7556,8 +7561,8 @@ msgstr ""
 msgid "Go to Home Directory"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:216
-#: src/atbcmder/ui/file_panel.py:440
+#: src/atbcmder/ui/file_panel.py:217
+#: src/atbcmder/ui/file_panel.py:448
 #: src/atbcmder/ui/file_panel.py:457
 msgid "Go to Home Directory."
 msgstr ""
@@ -7567,19 +7572,19 @@ msgid "Go to Last Item"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:797
-#: src/atbcmder/ui/editor/window.py:1275
+#: src/atbcmder/ui/editor/window.py:1279
 msgid "Go to Line"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:254
-#: src/atbcmder/ui/universal_viewer/dialog.py:349
-#: src/atbcmder/ui/universal_viewer/dialog.py:351
+#: src/atbcmder/ui/universal_viewer/dialog.py:255
+#: src/atbcmder/ui/universal_viewer/dialog.py:355
+#: src/atbcmder/ui/universal_viewer/dialog.py:357
 msgid "Go to Line (Ctrl+G)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:254
-#: src/atbcmder/ui/universal_viewer/dialog.py:321
-#: src/atbcmder/ui/universal_viewer/dialog.py:323
+#: src/atbcmder/ui/universal_viewer/dialog.py:255
+#: src/atbcmder/ui/universal_viewer/dialog.py:327
+#: src/atbcmder/ui/universal_viewer/dialog.py:329
 msgid "Go to Line (⌘G)"
 msgstr ""
 
@@ -7612,13 +7617,13 @@ msgid "Go to Next Tab (Ctrl)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:329
-#: src/atbcmder/ui/file_panel.py:440
+#: src/atbcmder/ui/file_panel.py:448
 #: src/atbcmder/ui/options/page_hotkeys.py:119
 #: src/atbcmder/ui/options/page_hotkeys.py:230
 msgid "Go to Parent Directory"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:207
+#: src/atbcmder/ui/file_panel.py:208
 #: src/atbcmder/ui/file_panel.py:456
 msgid ""
 "Go to Parent Directory.\n"
@@ -7652,13 +7657,13 @@ msgid "Go to Previous Tab (Ctrl)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:334
-#: src/atbcmder/ui/file_panel.py:440
+#: src/atbcmder/ui/file_panel.py:448
 #: src/atbcmder/ui/options/page_hotkeys.py:120
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Go to Root Directory"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:225
+#: src/atbcmder/ui/file_panel.py:226
 #: src/atbcmder/ui/file_panel.py:458
 msgid ""
 "Go to Root Directory.\n"
@@ -7909,8 +7914,8 @@ msgstr ""
 msgid "Help — ATBCmder"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:202
-#: src/atbcmder/ui/universal_viewer/dialog.py:299
+#: src/atbcmder/ui/universal_viewer/dialog.py:203
+#: src/atbcmder/ui/universal_viewer/dialog.py:305
 msgid "Hex (2)"
 msgstr ""
 
@@ -8062,15 +8067,15 @@ msgstr ""
 msgid "Ignore"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:698
+#: src/atbcmder/ui/diff_viewer.py:708
 msgid "Ignore &blank lines"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:697
+#: src/atbcmder/ui/diff_viewer.py:707
 msgid "Ignore &case"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:696
+#: src/atbcmder/ui/diff_viewer.py:706
 msgid "Ignore &whitespace"
 msgstr ""
 
@@ -8093,7 +8098,7 @@ msgstr ""
 msgid "Image Center"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1855
+#: src/atbcmder/ui/main_window.py:1958
 #: src/atbcmder/ui/image_editor.py:721
 #: src/atbcmder/ui/image_editor.py:2392
 #: src/atbcmder/ui/image_editor.py:2449
@@ -8178,30 +8183,30 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:94
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:110
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:547
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:556
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:549
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:558
 msgid "Incorrect password. Please try again."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:399
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:718
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:861
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:1030
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:400
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:720
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:863
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1033
 msgid "Increase font size"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:420
-#: src/atbcmder/ui/editor/window.py:1565
+#: src/atbcmder/ui/editor/window.py:421
+#: src/atbcmder/ui/editor/window.py:1571
 msgid "Increase font size (Ctrl++)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:420
-#: src/atbcmder/ui/editor/window.py:1565
+#: src/atbcmder/ui/editor/window.py:421
+#: src/atbcmder/ui/editor/window.py:1571
 msgid "Increase font size (⌘+)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:247
-#: src/atbcmder/ui/editor/window.py:1487
+#: src/atbcmder/ui/editor/window.py:248
+#: src/atbcmder/ui/editor/window.py:1493
 msgid "Indent Selection"
 msgstr ""
 
@@ -8210,8 +8215,8 @@ msgstr ""
 msgid "Index"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:364
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1203
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:365
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1205
 msgid "Info"
 msgstr ""
 
@@ -8361,8 +8366,8 @@ msgstr ""
 msgid "Invalid URI"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1928
-#: src/atbcmder/ui/main_window.py:1973
+#: src/atbcmder/ui/main_window.py:2031
+#: src/atbcmder/ui/main_window.py:2076
 #: src/atbcmder/ui/main_window_file_commands.py:1023
 #: src/atbcmder/core/fs_loaders.py:507
 msgid "Invalid VFS path: %s"
@@ -8406,13 +8411,13 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:299
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1181
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:300
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1183
 msgid "Jump Back"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:344
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1183
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:345
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1185
 msgid "Jump Forward"
 msgstr ""
 
@@ -8452,8 +8457,8 @@ msgstr ""
 msgid "Kept: %1 (not included in cleanup)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:210
-#: src/atbcmder/ui/universal_viewer/data_panel.py:520
+#: src/atbcmder/ui/universal_viewer/data_panel.py:212
+#: src/atbcmder/ui/universal_viewer/data_panel.py:522
 msgid "Key / Node"
 msgstr ""
 
@@ -8512,10 +8517,10 @@ msgid "Language:"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:814
-#: src/atbcmder/ui/universal_viewer/image_panel.py:509
-#: src/atbcmder/ui/universal_viewer/image_panel.py:618
+#: src/atbcmder/ui/universal_viewer/image_panel.py:511
+#: src/atbcmder/ui/universal_viewer/image_panel.py:620
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:455
-#: src/atbcmder/ui/editor/window.py:782
+#: src/atbcmder/ui/editor/window.py:786
 msgid "Large File"
 msgstr ""
 
@@ -8553,7 +8558,7 @@ msgstr ""
 msgid "Last day"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:706
+#: src/atbcmder/ui/diff_viewer.py:716
 msgid "Last difference (Ctrl+End)"
 msgstr ""
 
@@ -8632,7 +8637,7 @@ msgstr ""
 msgid "Left:"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:999
+#: src/atbcmder/ui/diff_viewer.py:1011
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr ""
 
@@ -8650,8 +8655,8 @@ msgid "Letter Landscape"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:843
-#: src/atbcmder/ui/main_window.py:1441
-#: src/atbcmder/ui/main_window_toolbar.py:351
+#: src/atbcmder/ui/main_window.py:1544
+#: src/atbcmder/ui/main_window_toolbar.py:406
 msgid "License"
 msgstr ""
 
@@ -8708,17 +8713,17 @@ msgid ""
 "ain panel (disabled because no files were selected in the panel)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:220
-#: src/atbcmder/ui/universal_viewer/dialog.py:334
-#: src/atbcmder/ui/editor/window.py:407
-#: src/atbcmder/ui/editor/window.py:1558
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+#: src/atbcmder/ui/universal_viewer/dialog.py:340
+#: src/atbcmder/ui/editor/window.py:408
+#: src/atbcmder/ui/editor/window.py:1564
 msgid "Line Numbers (Alt+L)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:220
-#: src/atbcmder/ui/universal_viewer/dialog.py:306
-#: src/atbcmder/ui/editor/window.py:407
-#: src/atbcmder/ui/editor/window.py:1558
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+#: src/atbcmder/ui/universal_viewer/dialog.py:312
+#: src/atbcmder/ui/editor/window.py:408
+#: src/atbcmder/ui/editor/window.py:1564
 msgid "Line Numbers (⌥L)"
 msgstr ""
 
@@ -8730,7 +8735,7 @@ msgstr ""
 msgid "Line ending format (LF / CRLF / CR)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:1276
+#: src/atbcmder/ui/editor/window.py:1280
 msgid "Line number (1-%d):"
 msgstr ""
 
@@ -8770,8 +8775,8 @@ msgstr ""
 msgid "Load External Subtitle..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:201
-#: src/atbcmder/ui/main_window_navigation.py:262
+#: src/atbcmder/ui/main_window_navigation.py:225
+#: src/atbcmder/ui/main_window_navigation.py:286
 msgid "Load Favorite Tabs"
 msgstr ""
 
@@ -8809,7 +8814,7 @@ msgstr ""
 msgid "Load Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1208
+#: src/atbcmder/ui/file_panel.py:1205
 #: src/atbcmder/ui/options/page_hotkeys.py:258
 msgid "Load Tabs from File"
 msgstr ""
@@ -8820,7 +8825,7 @@ msgid "Load saved tab"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:645
-#: src/atbcmder/ui/file_panel.py:1221
+#: src/atbcmder/ui/file_panel.py:1218
 #: cmd:cm_LoadFavoriteTabs:0
 msgid "Load tabs from Favorite Tabs"
 msgstr ""
@@ -8839,14 +8844,14 @@ msgstr ""
 msgid "Loaded %1 applications."
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:279
+#: src/atbcmder/ui/file_panel.py:280
 #: src/atbcmder/ui/file_panel.py:462
 msgid "Loading directory contents..."
 msgstr ""
 
 #: src/atbcmder/ui/breadcrumb_bar.py:714
-#: src/atbcmder/ui/diff_viewer.py:730
-#: src/atbcmder/ui/diff_viewer.py:1102
+#: src/atbcmder/ui/diff_viewer.py:742
+#: src/atbcmder/ui/diff_viewer.py:1114
 msgid "Loading…"
 msgstr ""
 
@@ -8884,13 +8889,13 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:605
 #: src/atbcmder/ui/main_window_menus.py:900
-#: src/atbcmder/ui/file_panel.py:1177
+#: src/atbcmder/ui/file_panel.py:1174
 #: cmd:cm_SetTabOptionLock:0
 msgid "Lock this tab"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:610
-#: src/atbcmder/ui/file_panel.py:1178
+#: src/atbcmder/ui/file_panel.py:1175
 #: cmd:cm_SetTabOptionLockWithSubdirs:0
 msgid "Locked, but directory changes allowed"
 msgstr ""
@@ -8903,7 +8908,7 @@ msgstr ""
 msgid "Log Command Line Parameters"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2794
+#: src/atbcmder/ui/main_window.py:2897
 #: src/atbcmder/ui/main_window_app_commands.py:182
 #: src/atbcmder/ui/main_window_app_commands.py:192
 #: src/atbcmder/ui/main_window_app_commands.py:194
@@ -8919,7 +8924,7 @@ msgstr ""
 msgid "Log file cleared"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2794
+#: src/atbcmder/ui/main_window.py:2897
 #: src/atbcmder/ui/options/page_log.py:218
 msgid "Log file does not exist yet."
 msgstr ""
@@ -9015,7 +9020,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:769
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:814
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:815
-#: src/atbcmder/ui/universal_viewer/image_panel.py:584
+#: src/atbcmder/ui/universal_viewer/image_panel.py:586
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:455
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:456
 msgid "MB"
@@ -9147,7 +9152,7 @@ msgstr ""
 msgid "MarkUnMarkAll"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2286
+#: src/atbcmder/ui/file_panel.py:2283
 msgid "Mask: %s"
 msgstr ""
 
@@ -9391,11 +9396,11 @@ msgid ""
 "press %s) for detailed diagnostics."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1497
+#: src/atbcmder/ui/main_window.py:1600
 msgid "More"
 msgstr ""
 
-#: src/atbcmder/ui/overflow_toolbar.py:64
+#: src/atbcmder/ui/overflow_toolbar.py:66
 msgid "More toolbar buttons"
 msgstr ""
 
@@ -9424,9 +9429,9 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:185
 #: src/atbcmder/ui/main_window_file_ops.py:403
-#: src/atbcmder/ui/main_window.py:1622
-#: src/atbcmder/ui/main_window.py:2349
-#: src/atbcmder/ui/main_window.py:2446
+#: src/atbcmder/ui/main_window.py:1725
+#: src/atbcmder/ui/main_window.py:2452
+#: src/atbcmder/ui/main_window.py:2549
 #: src/atbcmder/ui/main_window_menus.py:80
 msgid "Move"
 msgstr ""
@@ -9534,7 +9539,7 @@ msgstr ""
 msgid "Move without confirmation"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:202
+#: src/atbcmder/ui/main_window_toolbar.py:226
 msgid "Move/Rename files (F6 / Fn+F6 on macOS)"
 msgstr ""
 
@@ -9563,7 +9568,7 @@ msgstr ""
 msgid "Multi-&Rename Tool"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2949
+#: src/atbcmder/ui/main_window.py:3052
 msgid "Multi-Rename"
 msgstr ""
 
@@ -9616,7 +9621,7 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1715
+#: src/atbcmder/ui/main_window.py:1818
 #: src/atbcmder/core/fs_entry.py:60
 #: src/atbcmder/core/tree_model.py:182
 #: src/atbcmder/core/vfs_table_model.py:335
@@ -9673,8 +9678,6 @@ msgid "Navigate up one level in the folder hierarchy."
 msgstr ""
 
 #: src/atbcmder/ui/main_window_app_commands.py:85
-#: src/atbcmder/ui/file_panel.py:444
-#: src/atbcmder/ui/file_panel.py:445
 #: src/atbcmder/ui/options/page_fileview.py:241
 msgid "Navigation"
 msgstr ""
@@ -9714,8 +9717,8 @@ msgstr ""
 msgid "Network Browser"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2855
-#: src/atbcmder/ui/main_window.py:2864
+#: src/atbcmder/ui/main_window.py:2958
+#: src/atbcmder/ui/main_window.py:2967
 msgid "Network Disconnect"
 msgstr ""
 
@@ -9757,19 +9760,19 @@ msgid "New Directory"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:95
-#: src/atbcmder/ui/main_window.py:1649
-#: src/atbcmder/ui/main_window.py:1742
+#: src/atbcmder/ui/main_window.py:1752
+#: src/atbcmder/ui/main_window.py:1845
 #: src/atbcmder/ui/main_window_file_commands.py:703
-#: src/atbcmder/ui/file_panel.py:1278
-#: src/atbcmder/ui/file_panel.py:1348
-#: src/atbcmder/ui/file_panel.py:1371
+#: src/atbcmder/ui/file_panel.py:1275
+#: src/atbcmder/ui/file_panel.py:1345
+#: src/atbcmder/ui/file_panel.py:1368
 msgid "New File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1644
-#: src/atbcmder/ui/main_window.py:1737
-#: src/atbcmder/ui/file_panel.py:1344
-#: src/atbcmder/ui/file_panel.py:1367
+#: src/atbcmder/ui/main_window.py:1747
+#: src/atbcmder/ui/main_window.py:1840
+#: src/atbcmder/ui/file_panel.py:1341
+#: src/atbcmder/ui/file_panel.py:1364
 msgid "New Folder"
 msgstr ""
 
@@ -9786,7 +9789,7 @@ msgstr ""
 msgid "New Search Clear Filters"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1117
+#: src/atbcmder/ui/file_panel.py:1114
 msgid "New Tab"
 msgstr ""
 
@@ -9832,9 +9835,9 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:240
-#: src/atbcmder/ui/universal_viewer/dialog.py:315
-#: src/atbcmder/ui/universal_viewer/dialog.py:343
+#: src/atbcmder/ui/universal_viewer/dialog.py:241
+#: src/atbcmder/ui/universal_viewer/dialog.py:321
+#: src/atbcmder/ui/universal_viewer/dialog.py:349
 msgid "Next (N)"
 msgstr ""
 
@@ -9847,15 +9850,15 @@ msgstr ""
 msgid "Next Difference"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:241
-#: src/atbcmder/ui/universal_viewer/dialog.py:317
-#: src/atbcmder/ui/universal_viewer/dialog.py:345
+#: src/atbcmder/ui/universal_viewer/dialog.py:242
+#: src/atbcmder/ui/universal_viewer/dialog.py:323
+#: src/atbcmder/ui/universal_viewer/dialog.py:351
 msgid "Next File (N)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:937
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:335
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1179
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:336
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1181
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:111
 msgid "Next Page"
 msgstr ""
@@ -9880,14 +9883,14 @@ msgstr ""
 msgid "Next Video (N)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:391
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:714
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:855
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:1026
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:392
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:716
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:857
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1029
 msgid "Next chapter"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:705
+#: src/atbcmder/ui/diff_viewer.py:715
 msgid "Next difference (Ctrl+Down / Alt+Down)"
 msgstr ""
 
@@ -9912,7 +9915,7 @@ msgstr ""
 msgid "Next tab (Ctrl)"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:693
+#: src/atbcmder/ui/diff_viewer.py:703
 msgid "Next →"
 msgstr ""
 
@@ -9938,8 +9941,8 @@ msgstr ""
 msgid "NextView"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:259
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1168
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:260
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1170
 msgid "Night Theme"
 msgstr ""
 
@@ -10010,11 +10013,11 @@ msgstr ""
 msgid "No VFS plugins available"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2856
+#: src/atbcmder/ui/main_window.py:2959
 msgid "No active network connections found."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:126
+#: src/atbcmder/ui/main_window_navigation.py:150
 msgid "No active search dialogs."
 msgstr ""
 
@@ -10066,12 +10069,12 @@ msgid ""
 "cess is required to scan system caches."
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:624
-#: src/atbcmder/ui/diff_viewer.py:739
+#: src/atbcmder/ui/diff_viewer.py:625
+#: src/atbcmder/ui/diff_viewer.py:751
 msgid "No differences"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:979
+#: src/atbcmder/ui/diff_viewer.py:991
 msgid "No differences found"
 msgstr ""
 
@@ -10119,7 +10122,7 @@ msgstr ""
 msgid "No match in loaded segment (%.1f/%.1f MB). Searching deeper..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:721
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:723
 msgid "No matches"
 msgstr ""
 
@@ -10143,7 +10146,7 @@ msgstr ""
 msgid "No results found."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:197
+#: src/atbcmder/ui/main_window_navigation.py:221
 #: src/atbcmder/ui/options/page_favorite_tabs.py:74
 msgid "No saved tab sets found."
 msgstr ""
@@ -10337,7 +10340,7 @@ msgid ""
 "Existing target items will be replaced. Do you want to continue?"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2288
+#: src/atbcmder/ui/file_panel.py:2285
 msgid ""
 "Only files matching this mask are shown. Use Show > Show All Fil"
 "es to see everything."
@@ -10371,8 +10374,8 @@ msgstr ""
 msgid "Opacity:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1589
-#: src/atbcmder/ui/file_panel.py:1339
+#: src/atbcmder/ui/main_window.py:1692
+#: src/atbcmder/ui/file_panel.py:1336
 #: src/atbcmder/core/commands/dummy_i18n.py:433
 msgid "Open"
 msgstr ""
@@ -10395,7 +10398,7 @@ msgstr ""
 msgid "Open Configuration Directory"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1122
+#: src/atbcmder/ui/file_panel.py:1119
 #: src/atbcmder/core/commands/dummy_i18n.py:459
 #: cmd:cm_OpenDirInNewTab:0
 msgid "Open Current Directory in New Tab"
@@ -10469,8 +10472,8 @@ msgid ""
 "en enable ATBCmder manually."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1768
-#: src/atbcmder/ui/file_panel.py:1382
+#: src/atbcmder/ui/main_window.py:1871
+#: src/atbcmder/ui/file_panel.py:1379
 msgid "Open System Terminal Here"
 msgstr ""
 
@@ -10486,11 +10489,11 @@ msgstr ""
 msgid "Open Terminal Window"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2797
+#: src/atbcmder/ui/main_window.py:2900
 msgid "Open Toolbar File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1594
+#: src/atbcmder/ui/main_window.py:1697
 msgid "Open With"
 msgstr ""
 
@@ -10540,13 +10543,13 @@ msgstr ""
 msgid "Open favorite tabs"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:264
-#: src/atbcmder/ui/universal_viewer/dialog.py:357
+#: src/atbcmder/ui/universal_viewer/dialog.py:265
+#: src/atbcmder/ui/universal_viewer/dialog.py:363
 msgid "Open file in default system application (Ctrl+O)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:264
-#: src/atbcmder/ui/universal_viewer/dialog.py:329
+#: src/atbcmder/ui/universal_viewer/dialog.py:265
+#: src/atbcmder/ui/universal_viewer/dialog.py:335
 msgid "Open file in default system application (⌘O)"
 msgstr ""
 
@@ -10574,13 +10577,13 @@ msgstr ""
 msgid "Open in New Tab"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:263
-#: src/atbcmder/ui/universal_viewer/dialog.py:355
+#: src/atbcmder/ui/universal_viewer/dialog.py:264
+#: src/atbcmder/ui/universal_viewer/dialog.py:361
 msgid "Open in System (Ctrl+O)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:263
-#: src/atbcmder/ui/universal_viewer/dialog.py:327
+#: src/atbcmder/ui/universal_viewer/dialog.py:264
+#: src/atbcmder/ui/universal_viewer/dialog.py:333
 msgid "Open in System (⌘O)"
 msgstr ""
 
@@ -10790,8 +10793,8 @@ msgstr ""
 msgid "Optional encryption password"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1049
-#: src/atbcmder/ui/main_window.py:1448
+#: src/atbcmder/ui/main_window.py:1149
+#: src/atbcmder/ui/main_window.py:1551
 #: src/atbcmder/ui/copy_dialog.py:104
 #: src/atbcmder/ui/copy_dialog.py:148
 #: src/atbcmder/ui/copy_dialog.py:405
@@ -10859,9 +10862,9 @@ msgstr ""
 msgid "Orange"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/image_panel.py:349
 #: src/atbcmder/ui/universal_viewer/image_panel.py:350
-#: src/atbcmder/ui/universal_viewer/image_panel.py:600
+#: src/atbcmder/ui/universal_viewer/image_panel.py:351
+#: src/atbcmder/ui/universal_viewer/image_panel.py:602
 msgid "Original Size"
 msgstr ""
 
@@ -10869,7 +10872,7 @@ msgstr ""
 msgid "Other options"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1606
+#: src/atbcmder/ui/main_window.py:1709
 msgid "Other..."
 msgstr ""
 
@@ -10880,13 +10883,13 @@ msgstr ""
 msgid "Others"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:345
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:746
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:346
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:748
 msgid "Outline (Alt+O)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:345
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:743
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:346
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:745
 msgid "Outline (⌥O)"
 msgstr ""
 
@@ -10977,7 +10980,7 @@ msgstr ""
 msgid "PID"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3028
+#: src/atbcmder/ui/main_window.py:3131
 msgid "Pack"
 msgstr ""
 
@@ -10996,7 +10999,7 @@ msgstr ""
 msgid "Pack files into archive"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1611
+#: src/atbcmder/ui/main_window.py:1714
 msgid "Pack here..."
 msgstr ""
 
@@ -11037,7 +11040,7 @@ msgid "Page Count:"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:938
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1185
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1187
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:112
 msgid "Page Number"
 msgstr ""
@@ -11090,8 +11093,8 @@ msgstr ""
 msgid "Password:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1666
-#: src/atbcmder/ui/main_window.py:1747
+#: src/atbcmder/ui/main_window.py:1769
+#: src/atbcmder/ui/main_window.py:1850
 msgid "Paste"
 msgstr ""
 
@@ -11155,8 +11158,8 @@ msgstr ""
 msgid "Path:"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:867
-#: src/atbcmder/ui/diff_viewer.py:876
+#: src/atbcmder/ui/diff_viewer.py:879
+#: src/atbcmder/ui/diff_viewer.py:888
 msgid "Path: %s"
 msgstr ""
 
@@ -11275,9 +11278,9 @@ msgstr ""
 msgid "Play in background"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/image_panel.py:374
 #: src/atbcmder/ui/universal_viewer/image_panel.py:375
-#: src/atbcmder/ui/universal_viewer/image_panel.py:605
+#: src/atbcmder/ui/universal_viewer/image_panel.py:376
+#: src/atbcmder/ui/universal_viewer/image_panel.py:607
 msgid "Play/Pause Slideshow"
 msgstr ""
 
@@ -11321,12 +11324,12 @@ msgstr ""
 msgid "Please select an item to move to Trash."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2949
+#: src/atbcmder/ui/main_window.py:3052
 msgid "Please select files to rename first."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2655
-#: src/atbcmder/ui/main_window.py:2678
+#: src/atbcmder/ui/main_window.py:2758
+#: src/atbcmder/ui/main_window.py:2781
 msgid ""
 "Please select two files to compare (one in each panel, or two in"
 " the active panel)."
@@ -11415,7 +11418,7 @@ msgid ""
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:736
-#: src/atbcmder/ui/main_window.py:1360
+#: src/atbcmder/ui/main_window.py:1461
 msgid "Press '/' to activate command mode."
 msgstr ""
 
@@ -11433,9 +11436,9 @@ msgstr ""
 msgid "Prev"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:235
-#: src/atbcmder/ui/universal_viewer/dialog.py:312
-#: src/atbcmder/ui/universal_viewer/dialog.py:340
+#: src/atbcmder/ui/universal_viewer/dialog.py:236
+#: src/atbcmder/ui/universal_viewer/dialog.py:318
+#: src/atbcmder/ui/universal_viewer/dialog.py:346
 msgid "Prev (P)"
 msgstr ""
 
@@ -11454,11 +11457,11 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:212
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:213
 msgid "Preview (Ctrl+Shift+V)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:212
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:213
 msgid "Preview (⌘⇧V)"
 msgstr ""
 
@@ -11485,15 +11488,15 @@ msgstr ""
 msgid "Previous Difference"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:236
-#: src/atbcmder/ui/universal_viewer/dialog.py:314
-#: src/atbcmder/ui/universal_viewer/dialog.py:342
+#: src/atbcmder/ui/universal_viewer/dialog.py:237
+#: src/atbcmder/ui/universal_viewer/dialog.py:320
+#: src/atbcmder/ui/universal_viewer/dialog.py:348
 msgid "Previous File (P)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:936
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:309
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1177
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:310
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1179
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:110
 msgid "Previous Page"
 msgstr ""
@@ -11514,14 +11517,14 @@ msgstr ""
 msgid "Previous Video (P)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:387
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:712
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:852
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:1024
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:388
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:714
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:854
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1027
 msgid "Previous chapter"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:704
+#: src/atbcmder/ui/diff_viewer.py:714
 msgid "Previous difference (Ctrl+Up / Alt+Up)"
 msgstr ""
 
@@ -11559,7 +11562,7 @@ msgstr ""
 msgid "Primary Shortcut"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:907
+#: src/atbcmder/ui/options/page_hotkeys.py:910
 msgid "Primary Shortcut:"
 msgstr ""
 
@@ -11581,7 +11584,7 @@ msgstr ""
 msgid "Private Key:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:316
+#: src/atbcmder/ui/main_window_toolbar.py:371
 msgid "Pro"
 msgstr ""
 
@@ -11618,9 +11621,9 @@ msgstr ""
 msgid "Progress"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1673
-#: src/atbcmder/ui/main_window.py:1754
-#: src/atbcmder/ui/file_panel.py:1358
+#: src/atbcmder/ui/main_window.py:1776
+#: src/atbcmder/ui/main_window.py:1857
+#: src/atbcmder/ui/file_panel.py:1355
 #: src/atbcmder/ui/options/page_toolbar.py:261
 #: src/atbcmder/ui/options/page_toolbar.py:664
 #: src/atbcmder/core/commands/dummy_i18n.py:260
@@ -11638,7 +11641,7 @@ msgstr ""
 msgid "Properties / attributes"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/image_panel.py:293
+#: src/atbcmder/ui/universal_viewer/image_panel.py:294
 msgid "Property"
 msgstr ""
 
@@ -11679,7 +11682,7 @@ msgstr ""
 msgid "Purple"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:82
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:83
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr ""
 
@@ -11886,7 +11889,7 @@ msgstr ""
 msgid "Read-only archive VFS"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:682
+#: src/atbcmder/ui/diff_viewer.py:692
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:397
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:363
 #: src/atbcmder/ui/system_tools/application_clean_view.py:435
@@ -11915,7 +11918,7 @@ msgstr ""
 msgid "Ready. Click 'Compare' to inspect directories."
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:707
+#: src/atbcmder/ui/diff_viewer.py:717
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr ""
 
@@ -11966,13 +11969,13 @@ msgstr ""
 msgid "Redo"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:371
-#: src/atbcmder/ui/editor/window.py:1534
+#: src/atbcmder/ui/editor/window.py:372
+#: src/atbcmder/ui/editor/window.py:1540
 msgid "Redo (Ctrl+Y)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:371
-#: src/atbcmder/ui/editor/window.py:1534
+#: src/atbcmder/ui/editor/window.py:372
+#: src/atbcmder/ui/editor/window.py:1540
 msgid "Redo (⇧⌘Z)"
 msgstr ""
 
@@ -11980,18 +11983,18 @@ msgstr ""
 msgid "Redo Last Action"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:372
-#: src/atbcmder/ui/editor/window.py:1535
+#: src/atbcmder/ui/editor/window.py:373
+#: src/atbcmder/ui/editor/window.py:1541
 msgid "Redo last edit (Ctrl+Y)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:372
-#: src/atbcmder/ui/editor/window.py:1535
+#: src/atbcmder/ui/editor/window.py:373
+#: src/atbcmder/ui/editor/window.py:1541
 msgid "Redo last edit (⇧⌘Z)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1708
-#: src/atbcmder/ui/file_panel.py:1362
+#: src/atbcmder/ui/main_window.py:1811
+#: src/atbcmder/ui/file_panel.py:1359
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:382
 #: src/atbcmder/ui/system_tools/system_status_panel.py:417
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1534
@@ -12036,7 +12039,7 @@ msgstr ""
 msgid "Refresh file list"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:205
+#: src/atbcmder/ui/main_window_toolbar.py:229
 msgid "Refresh file list (F9 / Fn+F9 on macOS)"
 msgstr ""
 
@@ -12095,27 +12098,27 @@ msgstr ""
 msgid "Reload"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:354
-#: src/atbcmder/ui/editor/window.py:1522
+#: src/atbcmder/ui/editor/window.py:355
+#: src/atbcmder/ui/editor/window.py:1528
 msgid "Reload (Ctrl+R)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:354
-#: src/atbcmder/ui/editor/window.py:1522
+#: src/atbcmder/ui/editor/window.py:355
+#: src/atbcmder/ui/editor/window.py:1528
 msgid "Reload (⌘R)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:355
-#: src/atbcmder/ui/editor/window.py:1523
+#: src/atbcmder/ui/editor/window.py:356
+#: src/atbcmder/ui/editor/window.py:1529
 msgid "Reload / revert from disk (Ctrl+R)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:355
-#: src/atbcmder/ui/editor/window.py:1523
+#: src/atbcmder/ui/editor/window.py:356
+#: src/atbcmder/ui/editor/window.py:1529
 msgid "Reload / revert from disk (⌘R)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:762
+#: src/atbcmder/ui/editor/window.py:766
 msgid "Reload File"
 msgstr ""
 
@@ -12190,7 +12193,7 @@ msgstr ""
 msgid "Remove irrelevant dir hotlist"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1632
+#: src/atbcmder/ui/main_window.py:1735
 #: src/atbcmder/ui/main_window_menus.py:97
 #: src/atbcmder/ui/dialogs.py:464
 #: src/atbcmder/ui/dialogs.py:530
@@ -12221,8 +12224,8 @@ msgstr ""
 msgid "Rename File In-Place"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_panel_commands.py:388
-#: src/atbcmder/ui/file_panel.py:1126
+#: src/atbcmder/ui/main_window_panel_commands.py:392
+#: src/atbcmder/ui/file_panel.py:1123
 #: src/atbcmder/core/commands/dummy_i18n.py:458
 #: cmd:cm_RenameTab:0
 msgid "Rename Tab"
@@ -12276,13 +12279,13 @@ msgstr ""
 msgid "Replace"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:388
-#: src/atbcmder/ui/editor/window.py:1546
+#: src/atbcmder/ui/editor/window.py:389
+#: src/atbcmder/ui/editor/window.py:1552
 msgid "Replace (Ctrl+H)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:388
-#: src/atbcmder/ui/editor/window.py:1546
+#: src/atbcmder/ui/editor/window.py:389
+#: src/atbcmder/ui/editor/window.py:1552
 msgid "Replace (⌥⌘F)"
 msgstr ""
 
@@ -12344,23 +12347,23 @@ msgstr ""
 msgid "Reset Zoom"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:433
-#: src/atbcmder/ui/editor/window.py:1576
+#: src/atbcmder/ui/editor/window.py:434
+#: src/atbcmder/ui/editor/window.py:1582
 msgid "Reset Zoom (Ctrl+0)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:433
-#: src/atbcmder/ui/editor/window.py:1576
+#: src/atbcmder/ui/editor/window.py:434
+#: src/atbcmder/ui/editor/window.py:1582
 msgid "Reset Zoom (⌘0)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:434
-#: src/atbcmder/ui/editor/window.py:1577
+#: src/atbcmder/ui/editor/window.py:435
+#: src/atbcmder/ui/editor/window.py:1583
 msgid "Reset font size to default (Ctrl+0)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:434
-#: src/atbcmder/ui/editor/window.py:1577
+#: src/atbcmder/ui/editor/window.py:435
+#: src/atbcmder/ui/editor/window.py:1583
 msgid "Reset font size to default (⌘0)"
 msgstr ""
 
@@ -12482,7 +12485,7 @@ msgstr ""
 msgid "Reveal Right in Finder"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1680
+#: src/atbcmder/ui/main_window.py:1783
 #: src/atbcmder/ui/breadcrumb_bar.py:279
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:457
 #: src/atbcmder/ui/system_tools/clean_panel.py:360
@@ -12585,24 +12588,24 @@ msgstr ""
 msgid "Rotate 90° (R)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:246
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1161
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:247
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1163
 msgid "Rotate 90° Clockwise"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:1613
 #: src/atbcmder/ui/image_editor.py:2491
-#: src/atbcmder/ui/universal_viewer/image_panel.py:359
 #: src/atbcmder/ui/universal_viewer/image_panel.py:360
-#: src/atbcmder/ui/universal_viewer/image_panel.py:602
+#: src/atbcmder/ui/universal_viewer/image_panel.py:361
+#: src/atbcmder/ui/universal_viewer/image_panel.py:604
 msgid "Rotate Left"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:1614
 #: src/atbcmder/ui/image_editor.py:2493
-#: src/atbcmder/ui/universal_viewer/image_panel.py:364
 #: src/atbcmder/ui/universal_viewer/image_panel.py:365
-#: src/atbcmder/ui/universal_viewer/image_panel.py:603
+#: src/atbcmder/ui/universal_viewer/image_panel.py:366
+#: src/atbcmder/ui/universal_viewer/image_panel.py:605
 msgid "Rotate Right"
 msgstr ""
 
@@ -12661,12 +12664,12 @@ msgstr ""
 msgid "SAMPLE"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2049
+#: src/atbcmder/ui/file_panel.py:2046
 msgid "SEARCH"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:869
-#: src/atbcmder/ui/diff_viewer.py:878
+#: src/atbcmder/ui/diff_viewer.py:881
+#: src/atbcmder/ui/diff_viewer.py:890
 msgid "SHA-256: %s"
 msgstr ""
 
@@ -12741,18 +12744,18 @@ msgstr ""
 msgid "Save &All"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:193
-#: src/atbcmder/ui/editor/window.py:1476
+#: src/atbcmder/ui/editor/window.py:194
+#: src/atbcmder/ui/editor/window.py:1482
 msgid "Save &As..."
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:340
-#: src/atbcmder/ui/editor/window.py:1510
+#: src/atbcmder/ui/editor/window.py:341
+#: src/atbcmder/ui/editor/window.py:1516
 msgid "Save (Ctrl+S)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:340
-#: src/atbcmder/ui/editor/window.py:1510
+#: src/atbcmder/ui/editor/window.py:341
+#: src/atbcmder/ui/editor/window.py:1516
 msgid "Save (⌘S)"
 msgstr ""
 
@@ -12776,17 +12779,17 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:2521
 #: src/atbcmder/ui/image_editor.py:2559
 #: src/atbcmder/ui/image_editor.py:2636
-#: src/atbcmder/ui/editor/window.py:740
+#: src/atbcmder/ui/editor/window.py:744
 msgid "Save As"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:347
-#: src/atbcmder/ui/editor/window.py:1516
+#: src/atbcmder/ui/editor/window.py:348
+#: src/atbcmder/ui/editor/window.py:1522
 msgid "Save As (Ctrl+Shift+S)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:347
-#: src/atbcmder/ui/editor/window.py:1516
+#: src/atbcmder/ui/editor/window.py:348
+#: src/atbcmder/ui/editor/window.py:1522
 msgid "Save As (⇧⌘S)"
 msgstr ""
 
@@ -12799,11 +12802,11 @@ msgstr ""
 msgid "Save Attachment..."
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1355
-#: src/atbcmder/ui/diff_viewer.py:1359
-#: src/atbcmder/ui/diff_viewer.py:1364
+#: src/atbcmder/ui/diff_viewer.py:1367
 #: src/atbcmder/ui/diff_viewer.py:1371
-#: src/atbcmder/ui/editor/window.py:609
+#: src/atbcmder/ui/diff_viewer.py:1376
+#: src/atbcmder/ui/diff_viewer.py:1383
+#: src/atbcmder/ui/editor/window.py:613
 msgid "Save Blocked"
 msgstr ""
 
@@ -12824,16 +12827,16 @@ msgstr ""
 msgid "Save Current Selection"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1392
+#: src/atbcmder/ui/diff_viewer.py:1404
 #: src/atbcmder/ui/image_editor.py:2074
 #: src/atbcmder/ui/image_editor.py:2087
 #: src/atbcmder/ui/image_editor.py:2098
-#: src/atbcmder/ui/editor/window.py:714
+#: src/atbcmder/ui/editor/window.py:718
 msgid "Save Error"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:163
-#: src/atbcmder/ui/main_window_navigation.py:177
+#: src/atbcmder/ui/main_window_navigation.py:187
+#: src/atbcmder/ui/main_window_navigation.py:201
 #: src/atbcmder/ui/options/page_favorite_tabs.py:219
 #: src/atbcmder/ui/options/page_favorite_tabs.py:232
 msgid "Save Favorite Tabs"
@@ -12885,7 +12888,7 @@ msgstr ""
 msgid "Save Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1203
+#: src/atbcmder/ui/file_panel.py:1200
 msgid "Save Tabs to File"
 msgstr ""
 
@@ -12900,15 +12903,15 @@ msgstr ""
 msgid "Save and connect to this server"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1428
+#: src/atbcmder/ui/diff_viewer.py:1440
 msgid "Save changes to %s before closing?"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:699
+#: src/atbcmder/ui/diff_viewer.py:709
 msgid "Save changes to left file (Ctrl+S when left focused)"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:700
+#: src/atbcmder/ui/diff_viewer.py:710
 msgid "Save changes to right file (Ctrl+S when right focused)"
 msgstr ""
 
@@ -12919,7 +12922,7 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:640
 #: src/atbcmder/ui/main_window_menus.py:658
-#: src/atbcmder/ui/file_panel.py:1216
+#: src/atbcmder/ui/file_panel.py:1213
 #: cmd:cm_SaveFavoriteTabs:0
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr ""
@@ -12929,23 +12932,23 @@ msgstr ""
 msgid "Save current window position, size and splitter proportions"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:341
-#: src/atbcmder/ui/editor/window.py:1511
+#: src/atbcmder/ui/editor/window.py:342
+#: src/atbcmder/ui/editor/window.py:1517
 msgid "Save file (Ctrl+S)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:341
-#: src/atbcmder/ui/editor/window.py:1511
+#: src/atbcmder/ui/editor/window.py:342
+#: src/atbcmder/ui/editor/window.py:1517
 msgid "Save file (⌘S)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:348
-#: src/atbcmder/ui/editor/window.py:1517
+#: src/atbcmder/ui/editor/window.py:349
+#: src/atbcmder/ui/editor/window.py:1523
 msgid "Save file as (Ctrl+Shift+S)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:348
-#: src/atbcmder/ui/editor/window.py:1517
+#: src/atbcmder/ui/editor/window.py:349
+#: src/atbcmder/ui/editor/window.py:1523
 msgid "Save file as (⇧⌘S)"
 msgstr ""
 
@@ -13004,7 +13007,7 @@ msgstr ""
 msgid "Saved %0.1f%%"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1388
+#: src/atbcmder/ui/diff_viewer.py:1400
 msgid "Saved %s"
 msgstr ""
 
@@ -13142,22 +13145,22 @@ msgstr ""
 #: src/atbcmder/ui/viewer.py:152
 #: src/atbcmder/ui/options/page_hotkeys.py:77
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:782
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:354
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:390
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1175
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1199
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:355
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:392
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1177
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1201
 msgid "Search"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:248
-#: src/atbcmder/ui/universal_viewer/dialog.py:346
-#: src/atbcmder/ui/universal_viewer/dialog.py:348
+#: src/atbcmder/ui/universal_viewer/dialog.py:249
+#: src/atbcmder/ui/universal_viewer/dialog.py:352
+#: src/atbcmder/ui/universal_viewer/dialog.py:354
 msgid "Search (Ctrl+F)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:248
-#: src/atbcmder/ui/universal_viewer/dialog.py:318
-#: src/atbcmder/ui/universal_viewer/dialog.py:320
+#: src/atbcmder/ui/universal_viewer/dialog.py:249
+#: src/atbcmder/ui/universal_viewer/dialog.py:324
+#: src/atbcmder/ui/universal_viewer/dialog.py:326
 msgid "Search (⌘F)"
 msgstr ""
 
@@ -13165,13 +13168,13 @@ msgstr ""
 msgid "Search Configuration"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1200
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:359
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1202
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1200
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:359
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1202
 msgid "Search Document (⌘F)"
 msgstr ""
 
@@ -13179,8 +13182,8 @@ msgstr ""
 msgid "Search Files"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1505
-#: src/atbcmder/ui/file_panel.py:1653
+#: src/atbcmder/ui/file_panel.py:1502
+#: src/atbcmder/ui/file_panel.py:1650
 msgid "Search Results"
 msgstr ""
 
@@ -13279,8 +13282,8 @@ msgstr ""
 msgid "Search stopped. %d %s found."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:451
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1209
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:453
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1211
 msgid "Search text in PDF..."
 msgstr ""
 
@@ -13317,15 +13320,15 @@ msgstr ""
 msgid "Searching remnant files for %1..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3148
+#: src/atbcmder/ui/main_window.py:3251
 #: src/atbcmder/ui/main_window_open.py:415
 msgid "Searching with Spotlight..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:408
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:722
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:868
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:1034
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:409
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:724
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:870
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1037
 msgid "Search…"
 msgstr ""
 
@@ -13333,7 +13336,7 @@ msgstr ""
 msgid "Secondary Shortcut"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:908
+#: src/atbcmder/ui/options/page_hotkeys.py:911
 msgid "Secondary Shortcut:"
 msgstr ""
 
@@ -13368,8 +13371,8 @@ msgstr ""
 msgid "Sel: %d chars (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:240
-#: src/atbcmder/ui/editor/window.py:1486
+#: src/atbcmder/ui/editor/window.py:241
+#: src/atbcmder/ui/editor/window.py:1492
 msgid "Select &All"
 msgstr ""
 
@@ -13701,7 +13704,7 @@ msgstr ""
 msgid "Select log file"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2865
+#: src/atbcmder/ui/main_window.py:2968
 msgid "Select network connection to disconnect:"
 msgstr ""
 
@@ -13710,7 +13713,7 @@ msgstr ""
 msgid "Select or deselect file"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:201
+#: src/atbcmder/ui/main_window_navigation.py:225
 msgid "Select tab set:"
 msgstr ""
 
@@ -13779,7 +13782,7 @@ msgstr ""
 msgid "Semantic Command History"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3097
+#: src/atbcmder/ui/main_window.py:3200
 #: src/atbcmder/ui/options/page_semantic_filter.py:223
 #: src/atbcmder/ui/options/page_semantic_filter.py:122
 #: src/atbcmder/ui/options/page_hotkeys.py:395
@@ -13796,11 +13799,11 @@ msgstr ""
 msgid "Semantic Filter closed"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3086
+#: src/atbcmder/ui/main_window.py:3189
 msgid "Semantic Filter is disabled in Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3106
+#: src/atbcmder/ui/main_window.py:3209
 msgid "Semantic Filter only supports local macOS folders"
 msgstr ""
 
@@ -13841,8 +13844,8 @@ msgstr ""
 msgid "Separator"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:259
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1167
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:260
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1169
 msgid "Sepia Theme"
 msgstr ""
 
@@ -14028,7 +14031,7 @@ msgstr ""
 msgid "Sho&w Occupied Space"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:757
+#: src/atbcmder/ui/options/page_hotkeys.py:760
 msgid "Shortcut Conflict"
 msgstr ""
 
@@ -14201,8 +14204,8 @@ msgstr ""
 msgid "Show Left in File Manager"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1044
-#: src/atbcmder/ui/main_window.py:1447
+#: src/atbcmder/ui/main_window.py:1144
+#: src/atbcmder/ui/main_window.py:1550
 #: src/atbcmder/ui/main_window_window.py:198
 msgid "Show Main Window"
 msgstr ""
@@ -14289,7 +14292,7 @@ msgstr ""
 msgid "Show System Information"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3158
+#: src/atbcmder/ui/main_window.py:3261
 #: src/atbcmder/ui/main_window_menus.py:464
 msgid "Show System Status in Toolbar"
 msgstr ""
@@ -14424,7 +14427,7 @@ msgstr ""
 msgid "Show hidden path segments"
 msgstr ""
 
-#: src/atbcmder/ui/overflow_toolbar.py:63
+#: src/atbcmder/ui/overflow_toolbar.py:65
 msgid "Show hidden toolbar buttons"
 msgstr ""
 
@@ -14534,7 +14537,7 @@ msgstr ""
 msgid "Show/Hide &Function Key Buttons"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3168
+#: src/atbcmder/ui/main_window.py:3271
 #: src/atbcmder/ui/main_window_menus.py:458
 msgid "Show/Hide &Toolbar"
 msgstr ""
@@ -14687,8 +14690,8 @@ msgstr ""
 msgid "Showing extracted text preview for legacy format (.ppt)."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:211
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1151
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:212
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1153
 msgid "Sidebar"
 msgstr ""
 
@@ -14697,8 +14700,8 @@ msgstr ""
 msgid "Single Mark"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:230
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1157
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:231
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1159
 msgid "Single Page"
 msgstr ""
 
@@ -14707,7 +14710,7 @@ msgstr ""
 msgid "Singles"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1723
+#: src/atbcmder/ui/main_window.py:1826
 #: src/atbcmder/core/fs_entry.py:62
 #: src/atbcmder/core/tree_model.py:182
 #: src/atbcmder/core/vfs_table_model.py:335
@@ -14751,8 +14754,8 @@ msgstr ""
 msgid "Size:"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:868
-#: src/atbcmder/ui/diff_viewer.py:877
+#: src/atbcmder/ui/diff_viewer.py:880
+#: src/atbcmder/ui/diff_viewer.py:889
 msgid "Size: %s bytes"
 msgstr ""
 
@@ -14804,7 +14807,7 @@ msgstr ""
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:47
+#: src/atbcmder/ui/diff_viewer.py:48
 #: src/atbcmder/ui/split_link_dlg.py:79
 #: src/atbcmder/core/file_ops.py:512
 #: src/atbcmder/worker/io_engine.py:488
@@ -14814,8 +14817,8 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:854
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:947
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1014
-#: src/atbcmder/ui/universal_viewer/image_panel.py:504
-#: src/atbcmder/ui/universal_viewer/image_panel.py:616
+#: src/atbcmder/ui/universal_viewer/image_panel.py:506
+#: src/atbcmder/ui/universal_viewer/image_panel.py:618
 #: src/atbcmder/ui/universal_viewer/font_panel.py:299
 #: src/atbcmder/ui/universal_viewer/document_panel.py:533
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:299
@@ -14827,11 +14830,11 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:445
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:637
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:521
-#: src/atbcmder/ui/universal_viewer/data_panel.py:310
-#: src/atbcmder/ui/universal_viewer/data_panel.py:370
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:625
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:690
-#: src/atbcmder/ui/editor/window.py:513
+#: src/atbcmder/ui/universal_viewer/data_panel.py:312
+#: src/atbcmder/ui/universal_viewer/data_panel.py:372
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:627
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:692
+#: src/atbcmder/ui/editor/window.py:517
 msgid "Skipped special file '%s': not a regular file"
 msgstr ""
 
@@ -14921,7 +14924,7 @@ msgstr ""
 msgid "Sort Folders First"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1713
+#: src/atbcmder/ui/main_window.py:1816
 msgid "Sort by"
 msgstr ""
 
@@ -15040,11 +15043,11 @@ msgstr ""
 msgid "Sorting applied"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:211
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:212
 msgid "Source (Ctrl+Shift+V)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:211
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:212
 msgid "Source (⌘⇧V)"
 msgstr ""
 
@@ -15449,8 +15452,8 @@ msgstr ""
 msgid "Switch to &Previous Tab"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:203
-#: src/atbcmder/ui/universal_viewer/dialog.py:301
+#: src/atbcmder/ui/universal_viewer/dialog.py:204
+#: src/atbcmder/ui/universal_viewer/dialog.py:307
 msgid "Switch to Hex Mode (2)"
 msgstr ""
 
@@ -15470,8 +15473,8 @@ msgstr ""
 msgid "Switch to Previous View Mode"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:198
-#: src/atbcmder/ui/universal_viewer/dialog.py:298
+#: src/atbcmder/ui/universal_viewer/dialog.py:199
+#: src/atbcmder/ui/universal_viewer/dialog.py:304
 msgid "Switch to Text Mode (1)"
 msgstr ""
 
@@ -15644,7 +15647,7 @@ msgid "System Status & Live Monitor"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:842
-#: src/atbcmder/ui/main_window.py:1440
+#: src/atbcmder/ui/main_window.py:1543
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:253
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:305
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:309
@@ -15687,7 +15690,7 @@ msgstr ""
 msgid "TAIL"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1761
+#: src/atbcmder/ui/file_panel.py:1758
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr ""
 
@@ -15758,9 +15761,9 @@ msgstr ""
 msgid "Tag Expand"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:227
-#: src/atbcmder/ui/universal_viewer/dialog.py:309
-#: src/atbcmder/ui/universal_viewer/dialog.py:337
+#: src/atbcmder/ui/universal_viewer/dialog.py:228
+#: src/atbcmder/ui/universal_viewer/dialog.py:315
+#: src/atbcmder/ui/universal_viewer/dialog.py:343
 msgid "Tail (F5)"
 msgstr ""
 
@@ -15784,7 +15787,7 @@ msgid "Target = source directory"
 msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:187
-#: src/atbcmder/ui/file_panel.py:441
+#: src/atbcmder/ui/file_panel.py:449
 msgid "Target Equal Source"
 msgstr ""
 
@@ -15807,7 +15810,7 @@ msgstr ""
 msgid "Terminal configuration"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:575
+#: src/atbcmder/ui/main_window_navigation.py:599
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr ""
 
@@ -15885,8 +15888,8 @@ msgstr ""
 msgid "Text '%s' not found."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:197
-#: src/atbcmder/ui/universal_viewer/dialog.py:296
+#: src/atbcmder/ui/universal_viewer/dialog.py:198
+#: src/atbcmder/ui/universal_viewer/dialog.py:302
 msgid "Text (1)"
 msgstr ""
 
@@ -15960,7 +15963,7 @@ msgstr ""
 msgid "The document '%s' is password-protected. Please enter the password:"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:644
+#: src/atbcmder/ui/editor/window.py:648
 msgid ""
 "The document contains characters that cannot be encoded in %(encoding)s:\n"
 "%(error)s\n"
@@ -16062,7 +16065,7 @@ msgstr ""
 msgid "The selected item '%1' does not exist."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_hotkeys.py:758
+#: src/atbcmder/ui/options/page_hotkeys.py:761
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
 "Do you want to overwrite it?"
@@ -16118,7 +16121,7 @@ msgid ""
 "Do you want to permanently delete this item?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3204
+#: src/atbcmder/ui/main_window.py:3316
 msgid ""
 "There are %d file operation(s) still in progress.\n"
 "\n"
@@ -16127,8 +16130,8 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:153
 #: src/atbcmder/ui/options/page_plugins.py:93
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:248
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1163
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:249
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1165
 msgid "These options are not supported yet and have no effect."
 msgstr ""
 
@@ -16143,7 +16146,7 @@ msgid ""
 "(or click Cancel to skip credentials and restore only XML settings):"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1595
+#: src/atbcmder/ui/file_panel.py:1592
 msgid "This tab is locked; directory changes are disabled."
 msgstr ""
 
@@ -16163,8 +16166,8 @@ msgstr ""
 msgid "Thumbnail View"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:389
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1173
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:391
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1175
 msgid "Thumbnails"
 msgstr ""
 
@@ -16218,13 +16221,13 @@ msgstr ""
 msgid "Toggle Button Bar Visibility"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:346
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:747
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:347
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:749
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:346
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:744
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:347
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:746
 msgid "Toggle Document Outline Sidebar (⌥O)"
 msgstr ""
 
@@ -16240,13 +16243,13 @@ msgstr ""
 msgid "Toggle Full Screen"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:271
-#: src/atbcmder/ui/universal_viewer/dialog.py:354
+#: src/atbcmder/ui/universal_viewer/dialog.py:272
+#: src/atbcmder/ui/universal_viewer/dialog.py:360
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:271
-#: src/atbcmder/ui/universal_viewer/dialog.py:326
+#: src/atbcmder/ui/universal_viewer/dialog.py:272
+#: src/atbcmder/ui/universal_viewer/dialog.py:332
 msgid "Toggle Fullscreen (F11 / ⌥↩)"
 msgstr ""
 
@@ -16259,17 +16262,17 @@ msgstr ""
 msgid "Toggle Hidden Files"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:221
-#: src/atbcmder/ui/universal_viewer/dialog.py:336
-#: src/atbcmder/ui/editor/window.py:408
-#: src/atbcmder/ui/editor/window.py:1559
+#: src/atbcmder/ui/universal_viewer/dialog.py:222
+#: src/atbcmder/ui/universal_viewer/dialog.py:342
+#: src/atbcmder/ui/editor/window.py:409
+#: src/atbcmder/ui/editor/window.py:1565
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:221
-#: src/atbcmder/ui/universal_viewer/dialog.py:308
-#: src/atbcmder/ui/editor/window.py:408
-#: src/atbcmder/ui/editor/window.py:1559
+#: src/atbcmder/ui/universal_viewer/dialog.py:222
+#: src/atbcmder/ui/universal_viewer/dialog.py:314
+#: src/atbcmder/ui/editor/window.py:409
+#: src/atbcmder/ui/editor/window.py:1565
 msgid "Toggle Line Numbers (⌥L)"
 msgstr ""
 
@@ -16285,13 +16288,13 @@ msgstr ""
 msgid "Toggle Show/Hide Files"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:216
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1152
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:217
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1154
 msgid "Toggle Sidebar (Bookmarks, Thumbnails, Search)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:234
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1158
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:235
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1160
 msgid "Toggle Single Page / Continuous Scroll"
 msgstr ""
 
@@ -16303,23 +16306,23 @@ msgstr ""
 msgid "Toggle System Status on Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:228
-#: src/atbcmder/ui/universal_viewer/dialog.py:311
-#: src/atbcmder/ui/universal_viewer/dialog.py:339
+#: src/atbcmder/ui/universal_viewer/dialog.py:229
+#: src/atbcmder/ui/universal_viewer/dialog.py:317
+#: src/atbcmder/ui/universal_viewer/dialog.py:345
 msgid "Toggle Tail Mode (F5)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:212
-#: src/atbcmder/ui/universal_viewer/dialog.py:333
-#: src/atbcmder/ui/editor/window.py:399
-#: src/atbcmder/ui/editor/window.py:1553
+#: src/atbcmder/ui/universal_viewer/dialog.py:213
+#: src/atbcmder/ui/universal_viewer/dialog.py:339
+#: src/atbcmder/ui/editor/window.py:400
+#: src/atbcmder/ui/editor/window.py:1559
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:212
-#: src/atbcmder/ui/universal_viewer/dialog.py:305
-#: src/atbcmder/ui/editor/window.py:399
-#: src/atbcmder/ui/editor/window.py:1553
+#: src/atbcmder/ui/universal_viewer/dialog.py:213
+#: src/atbcmder/ui/universal_viewer/dialog.py:311
+#: src/atbcmder/ui/editor/window.py:400
+#: src/atbcmder/ui/editor/window.py:1559
 msgid "Toggle Word Wrap (⌥W)"
 msgstr ""
 
@@ -16328,8 +16331,8 @@ msgstr ""
 msgid "Toggle between panels"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:358
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:751
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:359
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:753
 msgid "Toggle between rendered preview and raw Markdown source"
 msgstr ""
 
@@ -16382,10 +16385,10 @@ msgstr ""
 msgid "Toggle menu bar"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:403
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:720
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:864
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:1032
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:404
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:722
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:866
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1035
 msgid "Toggle night mode"
 msgstr ""
 
@@ -16613,19 +16616,19 @@ msgstr ""
 msgid "TreeList refresh"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:333
+#: src/atbcmder/ui/main_window_toolbar.py:388
 msgid "Trial Expired - Buy Pro"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:334
+#: src/atbcmder/ui/main_window_toolbar.py:389
 msgid "Trial Expired — Click to buy license"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:326
+#: src/atbcmder/ui/main_window_toolbar.py:381
 msgid "Trial Period — Click to buy or manage license"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:325
+#: src/atbcmder/ui/main_window_toolbar.py:380
 msgid "Trial: %d days"
 msgstr ""
 
@@ -16638,8 +16641,8 @@ msgstr ""
 msgid "Two drives view"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:225
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1155
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:226
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1157
 msgid "Two-Page Spread View"
 msgstr ""
 
@@ -16647,8 +16650,8 @@ msgstr ""
 #: src/atbcmder/core/tree_model.py:182
 #: src/atbcmder/ui/system_tools/treemap_widget.py:342
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:59
-#: src/atbcmder/ui/universal_viewer/data_panel.py:210
-#: src/atbcmder/ui/universal_viewer/data_panel.py:520
+#: src/atbcmder/ui/universal_viewer/data_panel.py:212
+#: src/atbcmder/ui/universal_viewer/data_panel.py:522
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr ""
@@ -16708,13 +16711,13 @@ msgstr ""
 msgid "Undo"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:364
-#: src/atbcmder/ui/editor/window.py:1528
+#: src/atbcmder/ui/editor/window.py:365
+#: src/atbcmder/ui/editor/window.py:1534
 msgid "Undo (Ctrl+Z)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:364
-#: src/atbcmder/ui/editor/window.py:1528
+#: src/atbcmder/ui/editor/window.py:365
+#: src/atbcmder/ui/editor/window.py:1534
 msgid "Undo (⌘Z)"
 msgstr ""
 
@@ -16726,13 +16729,13 @@ msgstr ""
 msgid "Undo Last Selection"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:365
-#: src/atbcmder/ui/editor/window.py:1529
+#: src/atbcmder/ui/editor/window.py:366
+#: src/atbcmder/ui/editor/window.py:1535
 msgid "Undo last edit (Ctrl+Z)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:365
-#: src/atbcmder/ui/editor/window.py:1529
+#: src/atbcmder/ui/editor/window.py:366
+#: src/atbcmder/ui/editor/window.py:1535
 msgid "Undo last edit (⌘Z)"
 msgstr ""
 
@@ -16749,8 +16752,8 @@ msgstr ""
 msgid "Unidentified caches"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:254
-#: src/atbcmder/ui/editor/window.py:1488
+#: src/atbcmder/ui/editor/window.py:255
+#: src/atbcmder/ui/editor/window.py:1494
 msgid "Unindent Selection"
 msgstr ""
 
@@ -16836,7 +16839,7 @@ msgstr ""
 msgid "Unknown Artist"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:180
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:181
 msgid "Unknown Author"
 msgstr ""
 
@@ -16864,7 +16867,7 @@ msgid "Unlock Tab"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:900
-#: src/atbcmder/ui/file_panel.py:1176
+#: src/atbcmder/ui/file_panel.py:1173
 #: cmd:cm_SetTabOptionNormal:0
 msgid "Unlock tab"
 msgstr ""
@@ -16912,9 +16915,9 @@ msgstr ""
 msgid "Unpack archive contents into the active or opposite panel."
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:1427
+#: src/atbcmder/ui/diff_viewer.py:1439
 #: src/atbcmder/ui/image_editor.py:2426
-#: src/atbcmder/ui/editor/window.py:1395
+#: src/atbcmder/ui/editor/window.py:1399
 msgid "Unsaved Changes"
 msgstr ""
 
@@ -16935,8 +16938,8 @@ msgstr ""
 msgid "Unsupported Path Type"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:565
-#: src/atbcmder/ui/editor/window.py:655
+#: src/atbcmder/ui/editor/window.py:569
+#: src/atbcmder/ui/editor/window.py:659
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
 msgstr ""
 
@@ -16945,8 +16948,8 @@ msgid "Unsupported path scheme: %s"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:2423
-#: src/atbcmder/ui/editor/window.py:1304
-#: src/atbcmder/ui/editor/window.py:1392
+#: src/atbcmder/ui/editor/window.py:1308
+#: src/atbcmder/ui/editor/window.py:1396
 msgid "Untitled"
 msgstr ""
 
@@ -16982,8 +16985,8 @@ msgstr ""
 msgid "Upgraded from v{0}"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1990
-#: src/atbcmder/ui/main_window.py:1996
+#: src/atbcmder/ui/main_window.py:2093
+#: src/atbcmder/ui/main_window.py:2099
 msgid "Upload Error"
 msgstr ""
 
@@ -17001,7 +17004,7 @@ msgstr ""
 msgid "UploadFiles"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1981
+#: src/atbcmder/ui/main_window.py:2084
 msgid "Uploading Remote File"
 msgstr ""
 
@@ -17095,9 +17098,9 @@ msgstr ""
 msgid "Validation"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/image_panel.py:293
-#: src/atbcmder/ui/universal_viewer/data_panel.py:210
-#: src/atbcmder/ui/universal_viewer/data_panel.py:520
+#: src/atbcmder/ui/universal_viewer/image_panel.py:294
+#: src/atbcmder/ui/universal_viewer/data_panel.py:212
+#: src/atbcmder/ui/universal_viewer/data_panel.py:522
 msgid "Value"
 msgstr ""
 
@@ -17176,11 +17179,11 @@ msgstr ""
 
 #: src/atbcmder/ui/viewer.py:32
 #: src/atbcmder/ui/viewer.py:93
-#: src/atbcmder/ui/universal_viewer/dialog.py:285
+#: src/atbcmder/ui/universal_viewer/dialog.py:289
 msgid "View - %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:283
+#: src/atbcmder/ui/universal_viewer/dialog.py:287
 msgid "View - %s (%d/%d)"
 msgstr ""
 
@@ -17257,7 +17260,7 @@ msgstr ""
 msgid "View file"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:199
+#: src/atbcmder/ui/main_window_toolbar.py:223
 msgid "View file (F3 / Fn+F3 on macOS)"
 msgstr ""
 
@@ -17297,8 +17300,8 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:629
 #: src/atbcmder/ui/options/page_viewer.py:14
-#: src/atbcmder/ui/universal_viewer/dialog.py:191
-#: src/atbcmder/ui/universal_viewer/dialog.py:295
+#: src/atbcmder/ui/universal_viewer/dialog.py:192
+#: src/atbcmder/ui/universal_viewer/dialog.py:301
 msgid "Viewer"
 msgstr ""
 
@@ -17395,13 +17398,13 @@ msgstr ""
 msgid "Warning"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:904
+#: src/atbcmder/ui/diff_viewer.py:916
 msgid ""
 "Warning: %s contains bytes that cannot be decoded. Read-only pro"
 "tection enabled."
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:902
+#: src/atbcmder/ui/diff_viewer.py:914
 msgid "Warning: %s exceeded line/size limit. Read-only protection enabled."
 msgstr ""
 
@@ -17531,7 +17534,7 @@ msgstr ""
 msgid "Window position and session saved"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2568
+#: src/atbcmder/ui/main_window.py:2671
 msgid "Wipe Progress"
 msgstr ""
 
@@ -17547,17 +17550,17 @@ msgstr ""
 msgid "Would you like to overwrite it?"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:211
-#: src/atbcmder/ui/universal_viewer/dialog.py:331
-#: src/atbcmder/ui/editor/window.py:398
-#: src/atbcmder/ui/editor/window.py:1552
+#: src/atbcmder/ui/universal_viewer/dialog.py:212
+#: src/atbcmder/ui/universal_viewer/dialog.py:337
+#: src/atbcmder/ui/editor/window.py:399
+#: src/atbcmder/ui/editor/window.py:1558
 msgid "Wrap (Alt+W)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:211
-#: src/atbcmder/ui/universal_viewer/dialog.py:303
-#: src/atbcmder/ui/editor/window.py:398
-#: src/atbcmder/ui/editor/window.py:1552
+#: src/atbcmder/ui/universal_viewer/dialog.py:212
+#: src/atbcmder/ui/universal_viewer/dialog.py:309
+#: src/atbcmder/ui/editor/window.py:399
+#: src/atbcmder/ui/editor/window.py:1558
 msgid "Wrap (⌥W)"
 msgstr ""
 
@@ -17588,7 +17591,7 @@ msgstr ""
 msgid "Write String to File"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:345
+#: src/atbcmder/ui/universal_viewer/data_panel.py:347
 msgid "YAML support requires 'pyyaml' library."
 msgstr ""
 
@@ -17656,13 +17659,13 @@ msgstr ""
 msgid "ZIP Archives (*.zip);;All Files (*)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:310
-#: src/atbcmder/ui/editor/window.py:1500
+#: src/atbcmder/ui/editor/window.py:311
+#: src/atbcmder/ui/editor/window.py:1506
 msgid "Zoom &In"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:315
-#: src/atbcmder/ui/editor/window.py:1501
+#: src/atbcmder/ui/editor/window.py:316
+#: src/atbcmder/ui/editor/window.py:1507
 msgid "Zoom &Out"
 msgstr ""
 
@@ -17671,19 +17674,19 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:2147
 #: src/atbcmder/ui/image_editor.py:2642
 #: src/atbcmder/ui/options/page_hotkeys.py:514
-#: src/atbcmder/ui/universal_viewer/image_panel.py:344
 #: src/atbcmder/ui/universal_viewer/image_panel.py:345
-#: src/atbcmder/ui/universal_viewer/image_panel.py:599
+#: src/atbcmder/ui/universal_viewer/image_panel.py:346
+#: src/atbcmder/ui/universal_viewer/image_panel.py:601
 msgid "Zoom In"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:419
-#: src/atbcmder/ui/editor/window.py:1564
+#: src/atbcmder/ui/editor/window.py:420
+#: src/atbcmder/ui/editor/window.py:1570
 msgid "Zoom In (Ctrl++)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:419
-#: src/atbcmder/ui/editor/window.py:1564
+#: src/atbcmder/ui/editor/window.py:420
+#: src/atbcmder/ui/editor/window.py:1570
 msgid "Zoom In (⌘+)"
 msgstr ""
 
@@ -17692,34 +17695,34 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:2143
 #: src/atbcmder/ui/image_editor.py:2640
 #: src/atbcmder/ui/options/page_hotkeys.py:515
-#: src/atbcmder/ui/universal_viewer/image_panel.py:339
 #: src/atbcmder/ui/universal_viewer/image_panel.py:340
-#: src/atbcmder/ui/universal_viewer/image_panel.py:598
+#: src/atbcmder/ui/universal_viewer/image_panel.py:341
+#: src/atbcmder/ui/universal_viewer/image_panel.py:600
 msgid "Zoom Out"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:426
-#: src/atbcmder/ui/editor/window.py:1570
+#: src/atbcmder/ui/editor/window.py:427
+#: src/atbcmder/ui/editor/window.py:1576
 msgid "Zoom Out (Ctrl+-)"
 msgstr ""
 
-#: src/atbcmder/ui/editor/window.py:426
-#: src/atbcmder/ui/editor/window.py:1570
+#: src/atbcmder/ui/editor/window.py:427
+#: src/atbcmder/ui/editor/window.py:1576
 msgid "Zoom Out (⌘-)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1187
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:278
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1189
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1187
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:278
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1189
 msgid "Zoom Preset (⌘ + Wheel)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:289
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1197
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:290
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1199
 msgid "Zoom Slider"
 msgstr ""
 
@@ -17767,7 +17770,7 @@ msgstr ""
 msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1363
+#: src/atbcmder/ui/main_window.py:1464
 msgid "[Semantic] %s $"
 msgstr ""
 
@@ -17782,7 +17785,7 @@ msgstr ""
 #: src/atbcmder/ui/dialogs.py:507
 #: src/atbcmder/ui/properties_dlg.py:62
 #: src/atbcmder/ui/properties_dlg.py:302
-#: src/atbcmder/ui/universal_viewer/image_panel.py:584
+#: src/atbcmder/ui/universal_viewer/image_panel.py:586
 msgid "bytes"
 msgstr ""
 
@@ -17790,7 +17793,7 @@ msgstr ""
 msgid "bzip2 path:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:554
+#: src/atbcmder/ui/main_window_navigation.py:578
 msgid "cd: directory not found: %s"
 msgstr ""
 
@@ -17815,11 +17818,11 @@ msgstr ""
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:156
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:157
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:370
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:371
 msgid ""
 "ebooklib or PySide6-WebEngine is not available.\n"
 "Install them to enable EPUB support:\n"
@@ -17978,11 +17981,11 @@ msgstr ""
 msgid "← Copy Left"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:690
+#: src/atbcmder/ui/diff_viewer.py:700
 msgid "← Copy to Left"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:692
+#: src/atbcmder/ui/diff_viewer.py:702
 msgid "← Prev"
 msgstr ""
 
@@ -18026,11 +18029,11 @@ msgstr ""
 msgid "⏪ Prev 1MB"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:694
+#: src/atbcmder/ui/diff_viewer.py:704
 msgid "⏭ Last"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:691
+#: src/atbcmder/ui/diff_viewer.py:701
 msgid "⏮ First"
 msgstr ""
 
@@ -18101,11 +18104,11 @@ msgstr ""
 msgid "🎵 Audio Playing"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:687
+#: src/atbcmder/ui/diff_viewer.py:697
 msgid "💾 Save Left"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:688
+#: src/atbcmder/ui/diff_viewer.py:698
 msgid "💾 Save Right"
 msgstr ""
 
@@ -18114,7 +18117,7 @@ msgstr ""
 msgid "📎 Attachments:"
 msgstr ""
 
-#: src/atbcmder/ui/diff_viewer.py:695
+#: src/atbcmder/ui/diff_viewer.py:705
 msgid "🔄 Re-compare"
 msgstr ""
 

@@ -91,6 +91,8 @@ class CommandRegistry(QObject):
     # Connected to by TutorialEngine to track command execution from all
     # code paths (menu actions, toolbar buttons, keyboard shortcuts).
     command_executed = Signal(str)  # cmd_name
+    # Emitted when an unimplemented stub command is executed.
+    stub_executed = Signal(str)  # cmd_name
 
     def __init__(self) -> None:
         super().__init__(None)
@@ -210,9 +212,12 @@ class CommandRegistry(QObject):
             return None
         if info.handler is None:
             logger.warning("Command %s has no handler bound (not implemented)", name)
+            self.stub_executed.emit(name)
             return None
         if info.status == "stub":
             logger.warning("Command %s is not implemented yet (stub)", name)
+            if not getattr(info.handler, "_is_stub_command", False):
+                self.stub_executed.emit(name)
         result = info.handler(*args, **kwargs)
         # Notify all listeners (e.g. TutorialEngine) that a command ran.
         self.command_executed.emit(name)

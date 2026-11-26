@@ -16238,3 +16238,7 @@ msgstr "Περισσότερα κουμπιά γραμμής εργαλείων"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Εμφάνιση κρυφών κουμπιών της γραμμής εργαλείων"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Προστέθηκε στους αγαπημένους φακέλους: %s"

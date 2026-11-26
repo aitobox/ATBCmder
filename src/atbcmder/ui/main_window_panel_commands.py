@@ -215,6 +215,10 @@ class PanelCommandsMixin:
             order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
             self._apply_panel_sort(panel, model._sort_col, order)
 
+    def cmd_SortReverse(self) -> None:
+        """Alias for cmd_ReverseOrder."""
+        self.cmd_ReverseOrder()
+
     @stub_command
     def cmd_SetSortMode(self) -> None: pass
     @stub_command
@@ -449,3 +453,87 @@ class PanelCommandsMixin:
             return
         target_mode = LOCK_DIRS_IN_NEW_TAB if tab.lock_mode == LOCK_NORMAL else LOCK_NORMAL
         self._set_current_tab_lock_mode(target_mode)
+
+    def _tab_path(self, panel, tab=None) -> str:
+        if panel is None:
+            return ""
+        target_tab = tab or panel.current_tab()
+        model = getattr(target_tab, "model", None) if target_tab else panel.current_model()
+        path = getattr(model, "current_path", "") if model else ""
+        if not path and target_tab is not None:
+            path = getattr(target_tab, "initial_path", "") or ""
+        return path
+
+    def cmd_DuplicateTab(self) -> None:
+        """Duplicate the active tab in the active panel."""
+        panel = getattr(self, "active_panel", None)
+        path = self._tab_path(panel)
+        if panel is not None and path:
+            panel.add_tab(path)
+
+    def cmd_CloseOtherTabs(self) -> None:
+        """Close all unlocked tabs in the active panel except the current tab."""
+        panel = getattr(self, "active_panel", None)
+        if panel is None or len(panel.tabs) <= 1:
+            return
+        current_tab = panel.current_tab()
+        for idx in range(len(panel.tabs) - 1, -1, -1):
+            if len(panel.tabs) <= 1:
+                break
+            tab = panel.tabs[idx]
+            if tab is current_tab:
+                continue
+            if getattr(tab, "lock_mode", "normal") != "normal":
+                continue
+            panel.close_tab(idx, skip_confirm=True)
+
+    def cmd_CopyTabToOtherPanel(self) -> None:
+        """Open a copy of the active tab's path in the opposite panel."""
+        source = getattr(self, "active_panel", None)
+        dest = self._opposite_panel() if hasattr(self, "_opposite_panel") else None
+        path = self._tab_path(source)
+        if dest is not None and path:
+            dest.add_tab(path)
+
+    def cmd_MoveTabToOtherPanel(self) -> None:
+        """Move the active unlocked tab to the opposite panel when multiple tabs exist."""
+        source = getattr(self, "active_panel", None)
+        dest = self._opposite_panel() if hasattr(self, "_opposite_panel") else None
+        if source is None or dest is None or len(source.tabs) <= 1:
+            return
+        idx = source.tab_widget.currentIndex()
+        if not (0 <= idx < len(source.tabs)):
+            return
+        tab = source.tabs[idx]
+        if getattr(tab, "lock_mode", "normal") != "normal":
+            return
+        path = self._tab_path(source, tab)
+        if not path:
+            return
+        dest.add_tab(path)
+        source.close_tab(idx, skip_confirm=True)
+
+    def _new_tab_in_panel(self, panel) -> None:
+        path = self._tab_path(panel)
+        if panel is not None and path:
+            panel.add_tab(path)
+
+    def cmd_NewTabLeft(self) -> None:
+        """Open a new tab in the left file panel."""
+        self._new_tab_in_panel(getattr(self, "left_panel", None))
+
+    def cmd_NewTabRight(self) -> None:
+        """Open a new tab in the right file panel."""
+        self._new_tab_in_panel(getattr(self, "right_panel", None))
+
+    def cmd_MaximizeWindow(self) -> None:
+        """Maximize the main application window."""
+        self.showMaximized()
+
+    def cmd_MinimizeWindow(self) -> None:
+        """Minimize the main application window."""
+        self.showMinimized()
+
+    def cmd_RestoreWindow(self) -> None:
+        """Restore the main application window from minimized/maximized state."""
+        self.showNormal()

@@ -31,6 +31,7 @@ from .file_table_view import (
     _apply_range_selection,
     _create_trackpad_filter,
 )
+from .swipe_gesture_indicator import show_swipe_indicator
 from .trackpad_navigation import BACK
 
 
@@ -56,6 +57,7 @@ class ThumbnailView(QListView):
 
     def _on_trackpad_navigate(self, direction: str) -> None:
         """Run the history command matching a detected trackpad swipe."""
+        show_swipe_indicator(self.viewport(), direction)
         window = self.window()
         if hasattr(window, "execute_command"):
             if not self.hasFocus():

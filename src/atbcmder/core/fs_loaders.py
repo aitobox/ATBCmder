@@ -557,6 +557,32 @@ class DirectoryLoader(QThread):
                 self.error.emit(str(e), self._path)
 
 
+_ARCHIVE_VFS_SCHEMES = {
+    ".zip": "zip", ".tar": "tar", ".gz": "tar", ".tgz": "tar",
+    ".bz2": "tar", ".xz": "tar", ".7z": "7zip",
+}
+
+
+def archive_vfs_uri(path: str) -> str | None:
+    """Return the VFS URI that lists the archive at *path*, or ``None`` if it is not one.
+
+    Local archives map to ``vfs://<path>/`` (only when an archive driver accepts
+    them); archives inside a VFS map to the chained ``vfs://<scheme>://::<target>/``.
+    """
+    ext = os.path.splitext(path)[1].lower()
+    scheme = _ARCHIVE_VFS_SCHEMES.get(ext)
+    if scheme is None:
+        return None
+    if path.startswith("vfs://"):
+        return f"vfs://{scheme}://::{path[6:]}/"
+    from atbcmder.core.archive_drivers import get_driver
+    try:
+        get_driver(path)
+    except ValueError:
+        return None
+    return f"vfs://{path}/"
+
+
 def split_archive_vfs_path(uri: str) -> tuple[str, str]:
     """Split ``vfs:///path/to/archive.zip/inner`` into ``(archive_path, inner)``.
 

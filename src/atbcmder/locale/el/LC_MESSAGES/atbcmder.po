@@ -16219,3 +16219,14 @@ msgstr "Αποτυχία λειτουργίας σε ουρά: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "Εκτελούνται %d λειτουργίες στην ουρά. Κάντε κλικ για λεπτομέρειες."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Άνοιγμα του φακέλου ή του αρχείου συμπίεσης υπό τον κέρσορα στο απέναντι πλαίσιο"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "Το {keys} ανοίγει τον φάκελο ή το αρχείο συμπίεσης υπό τον κέρσορα στο άλλο πλαίσιο (το «..» ανοίγει τον γονικό φάκελο). Όταν είναι ανενεργό, το άλλο πλαίσιο απλώς μεταβαίνει στον τρέχοντα φάκελο."

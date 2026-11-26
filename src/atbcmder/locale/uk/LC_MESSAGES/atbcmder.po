@@ -16027,3 +16027,14 @@ msgstr "Збій операції в черзі: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "Виконується операцій у черзі: %d. Клацніть, щоб переглянути подробиці."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Відкривати теку або архів під курсором на протилежній панелі"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} відкриває теку або архів під курсором на іншій панелі («..» відкриває батьківську теку). Якщо вимкнено, інша панель просто переходить до поточної теки."

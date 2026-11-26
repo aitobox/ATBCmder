@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QLineEdit, QAbstractItemView, QStackedWidget, QSplitter, QApplication
 )
 
+from ..core.fs_loaders import archive_vfs_uri
 from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
 from ..core.i18n import tr
 from ..core.session_manager import TabState
@@ -467,20 +468,8 @@ class FilePanelTab(QWidget):
             else:
                 self.model.navigate_to(entry.path)
         else:
-            ext = os.path.splitext(entry.name)[1].lower()
-            archive_exts = {'.zip': 'zip', '.tar': 'tar', '.gz': 'tar', '.tgz': 'tar', '.bz2': 'tar', '.xz': 'tar', '.7z': '7zip'}
-            if ext in archive_exts:
-                if entry.path.startswith("vfs://"):
-                    scheme = archive_exts[ext]
-                    target_vfs = entry.path[6:]
-                    self.model.navigate_to(f"vfs://{scheme}://::{target_vfs}/")
-                    return
-                else:
-                    from atbcmder.core.archive_drivers import get_driver
-                    try:
-                        get_driver(entry.path)
-                        self.model.navigate_to(f"vfs://{entry.path}/")
-                        return
-                    except ValueError:
-                        pass
+            archive_uri = archive_vfs_uri(entry.path)
+            if archive_uri:
+                self.model.navigate_to(archive_uri)
+                return
             self.activated_entry.emit(entry)

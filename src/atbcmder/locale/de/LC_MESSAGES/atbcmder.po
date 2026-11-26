@@ -16181,3 +16181,14 @@ msgstr "Vorgang in der Warteschlange fehlgeschlagen: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "%d Vorgang/Vorgänge in der Warteschlange aktiv. Klicken für Details."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Fokussierten Ordner oder fokussiertes Archiv im gegenüberliegenden Panel öffnen"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} öffnet den Ordner oder das Archiv unter dem Cursor im anderen Panel („..“ öffnet den übergeordneten Ordner). Ist die Option aus, wechselt das andere Panel nur in den aktuellen Ordner."

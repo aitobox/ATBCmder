@@ -1150,10 +1150,25 @@ class FileSystemModel(QAbstractTableModel):
             if self.history_back():
                 return
             return
+        target = self.parent_target()
+        if target is not None:
+            parent, child_name = target
+            self._save_cursor_for_path(parent, child_name)
+            self.navigate_to(parent)
+
+    def parent_target(self) -> tuple[str, str] | None:
+        """Return ``(parent_path, child_name)`` for the current path without navigating.
+
+        ``child_name`` is the entry to focus in the parent.  Returns ``None`` at a
+        root, for an unresolvable archive URI, and for search/semantic results
+        (their ".." depends on the focused hit, see :meth:`navigate_parent`).
+        """
+        if self.is_semantic_results or self.is_search_results:
+            return None
         if self._path.startswith("vfs://"):
             # Check if this is a network VFS (vfs://scheme://...) or archive VFS (vfs:///path/to/file/...)
             path_without_vfs = self._path[6:]  # strip "vfs://"
-            
+
             if "::" in path_without_vfs:
                 # Chained VFS (e.g. zip://inner::sftp://host/file.zip)
                 prefix, target_url = path_without_vfs.rsplit("::", 1)
@@ -1162,66 +1177,51 @@ class FileSystemModel(QAbstractTableModel):
                     inner_path = inner_path[2:]
                 inner_path = inner_path.rstrip("/")
                 clean_target = target_url.rstrip("/")
-                
+
                 if not inner_path or inner_path == "/":
                     # Root of zip, return to the folder containing the archive
                     target_parent = clean_target.rsplit("/", 1)[0]
-                    self._save_cursor_for_path(f"vfs://{target_parent}/", clean_target.rsplit("/", 1)[-1])
-                    self.navigate_to(f"vfs://{target_parent}/")
-                else:
-                    # Go up one level inside the archive
-                    if "/" in inner_path:
-                        parent_inner = inner_path.rsplit("/", 1)[0]
-                    else:
-                        parent_inner = ""
-                    parent_url = f"vfs://{scheme}://{parent_inner}::{clean_target}/"
-                    self._save_cursor_for_path(parent_url, inner_path.rsplit("/", 1)[-1])
-                    self.navigate_to(parent_url)
-                return
+                    return f"vfs://{target_parent}/", clean_target.rsplit("/", 1)[-1]
+                # Go up one level inside the archive
+                parent_inner = inner_path.rsplit("/", 1)[0] if "/" in inner_path else ""
+                return f"vfs://{scheme}://{parent_inner}::{clean_target}/", inner_path.rsplit("/", 1)[-1]
 
-            is_network_vfs = "://" in path_without_vfs
-            
-            if is_network_vfs:
+            if "://" in path_without_vfs:
                 # Network VFS: e.g. vfs://sftp://user@host/path/to/dir/
                 from atbcmder.vfs.base_network import parse_vfs_url
                 import dataclasses
                 url_obj = parse_vfs_url(self._path)
-                if url_obj:
-                    remote_path = url_obj.path.rstrip("/")
-                    if not remote_path or remote_path == "/":
-                        # Already at root — cannot go higher within this VFS
-                        return
-                    parent_dir = remote_path.rsplit("/", 1)[0]
-                    target_path = "/" if not parent_dir or parent_dir == "/" else f"{parent_dir}/"
-                    new_url = dataclasses.replace(url_obj, path=target_path)
-                    parent_uri = new_url.uri
-                    self._save_cursor_for_path(parent_uri, self._path.rstrip("/").rsplit("/", 1)[-1])
-                    self.navigate_to(parent_uri)
-                return
-            
+                if not url_obj:
+                    return None
+                remote_path = url_obj.path.rstrip("/")
+                if not remote_path or remote_path == "/":
+                    # Already at root — cannot go higher within this VFS
+                    return None
+                parent_dir = remote_path.rsplit("/", 1)[0]
+                target_path = "/" if not parent_dir or parent_dir == "/" else f"{parent_dir}/"
+                new_url = dataclasses.replace(url_obj, path=target_path)
+                return new_url.uri, self._path.rstrip("/").rsplit("/", 1)[-1]
+
             # Archive VFS: vfs:///local/path/to/archive.zip/inner/path
             current_path = self._path.rstrip("/")
             archive_path, internal_path = split_archive_vfs_path(self._path)
             if not archive_path:
                 # Archive vanished or URI is malformed: never fall back to dirname("") (= CWD).
-                return
+                return None
             if not internal_path.strip("/"):
-                parent = os.path.dirname(archive_path)
-                self._save_cursor_for_path(parent, os.path.basename(archive_path))
-                self.navigate_to(parent)
+                return os.path.dirname(archive_path), os.path.basename(archive_path)
+            parent_parts = internal_path.rstrip('/').rsplit('/', 1)
+            if len(parent_parts) > 1:
+                parent = f"vfs://{archive_path}/{parent_parts[0]}/"
             else:
-                parent_parts = internal_path.rstrip('/').rsplit('/', 1)
-                if len(parent_parts) > 1:
-                    parent = f"vfs://{archive_path}/{parent_parts[0]}/"
-                else:
-                    parent = f"vfs://{archive_path}/"
-                self._save_cursor_for_path(parent, current_path.rsplit("/", 1)[-1])
-                self.navigate_to(parent)
-        else:
-            parent = str(Path(self._path).parent)
-            if parent != self._path:
-                self._save_cursor_for_path(parent, os.path.basename(self._path))
-                self.navigate_to(parent)
+                parent = f"vfs://{archive_path}/"
+            return parent, current_path.rsplit("/", 1)[-1]
+        if not self._path:
+            return None
+        parent = str(Path(self._path).parent)
+        if parent == self._path:
+            return None
+        return parent, os.path.basename(self._path)
 
     def history_back(self) -> bool:
         if self._path:

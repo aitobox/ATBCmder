@@ -16105,3 +16105,14 @@ msgstr "A sorba állított művelet sikertelen: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "%d sorba állított művelet van folyamatban. Kattintson a részletekért."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "A kurzor alatti mappa vagy archívum megnyitása a szemközti panelen"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "A(z) {keys} a kurzor alatti mappát vagy archívumot a másik panelen nyitja meg (a „..” a szülőmappát nyitja meg). Kikapcsolva a másik panel csak az aktuális mappára vált."

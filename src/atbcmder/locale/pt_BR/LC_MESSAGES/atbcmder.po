@@ -16078,3 +16078,14 @@ msgstr "Falha na operação da fila: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "%d operação(ões) na fila em andamento. Clique para ver detalhes."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Abrir a pasta ou o arquivo compactado em foco no painel oposto"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} abre a pasta ou o arquivo compactado sob o cursor no outro painel (\"..\" abre a pasta pai). Quando desativado, o outro painel apenas muda para a pasta atual."

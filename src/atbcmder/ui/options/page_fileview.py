@@ -179,6 +179,12 @@ class FileViewPage(BaseOptionsPage):
         self._trackpad_swipe_hint = QLabel()
         self._trackpad_swipe_hint.setWordWrap(True)
         nav_form.addRow(self._trackpad_swipe_hint)
+        self._open_focused_check = QCheckBox()
+        self._open_focused_check.toggled.connect(self.mark_dirty)
+        nav_form.addRow(self._open_focused_check)
+        self._open_focused_hint = QLabel()
+        self._open_focused_hint.setWordWrap(True)
+        nav_form.addRow(self._open_focused_hint)
         layout.addWidget(self._nav_group)
 
         layout.addStretch()
@@ -232,11 +238,18 @@ class FileViewPage(BaseOptionsPage):
         self._color_tag_interval_label.setText(tr("Live-sync interval:"))
         self._color_tag_interval_spin.setSpecialValueText(tr("Disabled"))
 
-        self._nav_group.setTitle(tr("Trackpad Navigation"))
+        self._nav_group.setTitle(tr("Navigation"))
         self._trackpad_swipe_check.setText(tr("Swipe left/right with two fingers to go back/forward in folder history"))
         self._trackpad_swipe_hint.setText(tr(
             "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
         ))
+        self._open_focused_check.setText(tr("Open the focused folder or archive in the opposite panel"))
+        keys = "Cmd+Left / Cmd+Right" if sys.platform == "darwin" else "Ctrl+Left / Ctrl+Right"
+        self._open_focused_hint.setText(tr(
+            "{keys} opens the folder or archive under the cursor in the other panel "
+            "(\"..\" opens the parent folder). When off, the other panel just "
+            "switches to the current folder."
+        ).format(keys=keys))
 
     # ------------------------------------------------------------------
     # Columns list
@@ -336,6 +349,9 @@ class FileViewPage(BaseOptionsPage):
         self._trackpad_swipe_check.setChecked(
             bool(cfg.get("view", "trackpad_swipe_navigation", default=False))
         )
+        self._open_focused_check.setChecked(
+            bool(cfg.get("view", "open_focused_in_opposite_panel", default=False))
+        )
         self.mark_clean()
 
     def save_settings(self) -> None:
@@ -359,6 +375,7 @@ class FileViewPage(BaseOptionsPage):
         # Color tags
         cfg.set("view", "show_color_tags", self._color_tag_check.isChecked())
         cfg.set("view", "trackpad_swipe_navigation", self._trackpad_swipe_check.isChecked())
+        cfg.set("view", "open_focused_in_opposite_panel", self._open_focused_check.isChecked())
         interval_ms = int(self._color_tag_interval_spin.value() * 1000)
         cfg.set("view", "color_tag_sync_interval_ms", interval_ms)
         cfg.save()

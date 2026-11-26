@@ -16146,3 +16146,14 @@ msgstr "Ha fallat l'operació en cua: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "%d operació(ns) en cua en curs. Feu clic per veure'n els detalls."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Obre la carpeta o l'arxiu enfocat al plafó oposat"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} obre la carpeta o l'arxiu sota el cursor a l'altre plafó («..» obre la carpeta superior). Si està desactivat, l'altre plafó només canvia a la carpeta actual."

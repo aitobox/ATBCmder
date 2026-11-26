@@ -15538,3 +15538,14 @@ msgstr "排队操作失败：%s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "%d 个排队操作正在进行，点击查看详情。"
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "在对面面板中打开光标所在的文件夹或压缩包"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} 会在另一侧面板中打开光标所在的文件夹或压缩包（选中“..”则打开上级文件夹）。关闭时，另一侧面板仅切换到当前文件夹。"

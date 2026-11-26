@@ -16055,3 +16055,14 @@ msgstr "Bewerking in wachtrij mislukt: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "%d bewerking(en) in de wachtrij bezig. Klik voor details."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Map of archief onder de cursor openen in het tegenoverliggende paneel"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} opent de map of het archief onder de cursor in het andere paneel (\"..\" opent de bovenliggende map). Als dit uit staat, schakelt het andere paneel alleen naar de huidige map."

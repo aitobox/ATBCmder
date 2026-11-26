@@ -16019,3 +16019,14 @@ msgstr "Операција у реду није успела: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "Операција у реду у току: %d. Кликните за детаље."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Отвори фасциклу или архиву под курсором у супротном панелу"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} отвара фасциклу или архиву под курсором у другом панелу („..” отвара надређену фасциклу). Када је искључено, други панел само прелази у тренутну фасциклу."

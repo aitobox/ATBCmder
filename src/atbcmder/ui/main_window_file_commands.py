@@ -23,7 +23,9 @@ from PySide6.QtWidgets import (
 from ..core.cmd_registry import stub_command
 from ..core.theme_manager import ThemeManager
 from ..core.i18n import tr, safe_tr
-from ..core.fs_model import NUM_COLS, COL_IDX
+from ..core.config import Config
+from ..core.fs_loaders import archive_vfs_uri
+from ..core.fs_model import NUM_COLS, COL_IDX, FileEntry, FileSystemModel
 from ..core.file_ops import CopyMoveWorker, make_directory, rename_file
 from ..core.operation_log import LogCategory, LogStatus, log_operation
 from ..utils.qt_utils import delete_thread_when_finished
@@ -32,6 +34,28 @@ from .main_window_support import _safe_delete_later
 
 logger = logging.getLogger(__name__)
 
+
+
+def transfer_target(model: FileSystemModel, entry: FileEntry | None) -> tuple[str, str]:
+    """Resolve where the opposite panel opens the focused *entry* (DC ``DoTransferPath``).
+
+    Returns ``(path, focus_name)``; ``focus_name`` is the entry to put the cursor on
+    in *path* (empty when nothing needs focusing).
+    """
+    current = model.current_path
+    if entry is None:
+        return current, ""
+    if entry.name == "..":
+        parent = model.parent_target()
+        return (parent[0], "") if parent else (current, "")
+    if entry.is_dir:
+        return entry.path, ""
+    archive_uri = archive_vfs_uri(entry.path)
+    if archive_uri:
+        return archive_uri, ""
+    if model.is_search_results or model.is_semantic_results:
+        return os.path.dirname(entry.path) or current, entry.name
+    return current, entry.name
 
 class _ArchiveTestWorker(QThread):
     """Background worker testing archive integrity with guaranteed handle cleanup."""
@@ -505,8 +529,20 @@ class FileCommandsMixin:
         pass
 
     def cmd_TargetEqualSource(self) -> None:
-        source_path = self.active_panel.current_model().current_path
-        self._opposite_panel().current_model().navigate_to(source_path)
+        source_model = self.active_panel.current_model()
+        target_model = self._opposite_panel().current_model()
+        path, focus_name = source_model.current_path, ""
+        if Config().get("view", "open_focused_in_opposite_panel", default=False):
+            path, focus_name = transfer_target(source_model, self._focused_entry(self.active_panel))
+        if focus_name and path != target_model.current_path:
+            target_model.request_focus(focus_name)
+        target_model.navigate_to(path)
+
+    @staticmethod
+    def _focused_entry(panel: FilePanel) -> FileEntry | None:
+        model, view = panel.current_model(), panel.current_view()
+        row = view.currentIndex().row() if view else -1
+        return model.entry_at(row) if row >= 0 else model.get_active_entry()
 
     def cmd_LeftEqualRight(self) -> None:
         right_path = self.right_panel.current_model().current_path

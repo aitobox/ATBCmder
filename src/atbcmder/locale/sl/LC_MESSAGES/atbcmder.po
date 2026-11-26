@@ -16032,3 +16032,14 @@ msgstr "Operacija v čakalni vrsti ni uspela: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "Operacije v čakalni vrsti v teku: %d. Kliknite za podrobnosti."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Odpri mapo ali arhiv pod kazalcem v nasprotni plošči"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} odpre mapo ali arhiv pod kazalcem v drugi plošči (»..« odpre nadrejeno mapo). Ko je možnost izklopljena, druga plošča le preklopi na trenutno mapo."

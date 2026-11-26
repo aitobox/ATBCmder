@@ -147,6 +147,7 @@ _DEFAULTS: dict[str, Any] = {
         "show_color_tags": False,
         "color_tag_sync_interval_ms": 30000,
         "trackpad_swipe_navigation": False,
+        "open_focused_in_opposite_panel": False,
     },
     "operations": {
         "confirm_delete": True,

@@ -16045,3 +16045,14 @@ msgstr "Operácia vo fronte zlyhala: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "Prebiehajúce operácie vo fronte: %d. Kliknutím zobrazíte podrobnosti."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Otvoriť priečinok alebo archív pod kurzorom v protiľahlom paneli"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} otvorí priečinok alebo archív pod kurzorom v druhom paneli („..“ otvorí nadradený priečinok). Keď je voľba vypnutá, druhý panel len prejde do aktuálneho priečinka."

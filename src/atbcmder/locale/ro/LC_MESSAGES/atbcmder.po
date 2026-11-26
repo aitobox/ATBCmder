@@ -16142,3 +16142,7 @@ msgstr "Afișează butoanele ascunse din bara de instrumente"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "Adăugat la directoarele favorite: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "Configurare coloane..."

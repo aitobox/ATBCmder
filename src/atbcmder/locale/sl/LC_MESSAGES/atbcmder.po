@@ -16055,3 +16055,7 @@ msgstr "Prikaži skrite gumbe orodne vrstice"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "Dodano med priljubljene mape: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "Nastavi stolpce..."

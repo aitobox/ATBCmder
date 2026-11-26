@@ -15596,3 +15596,7 @@ msgstr "隠れているツールバーボタンを表示"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "ディレクトリのブックマークに追加しました: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "列の設定..."

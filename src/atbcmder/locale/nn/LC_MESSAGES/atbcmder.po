@@ -15991,3 +15991,7 @@ msgstr "Vis gøymde knappar på verktøylinja"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "Lagt til i mappeliste: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "Konfigurer kolonnar..."

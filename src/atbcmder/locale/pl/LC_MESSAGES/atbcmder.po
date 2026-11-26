@@ -16056,3 +16056,7 @@ msgstr "Pokaż ukryte przyciski paska narzędzi"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "Dodano do ulubionych katalogów: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "Konfiguruj kolumny..."

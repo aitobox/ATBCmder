@@ -490,6 +490,9 @@ class NetworkConnectionForm(QWidget):
         adv_form.addRow(self.timeout_row_label, self.timeout_spin)
 
         layout.addWidget(self.advanced_group)
+        # Keep the title and rows top-aligned; surplus height (e.g. short cloud
+        # forms) goes below the form instead of stretching the title (#256).
+        layout.addStretch(1)
 
         # Connect signals for live change tracking
         for w in (self.label_edit, self.host_edit, self.port_edit,
@@ -603,6 +606,8 @@ class NetworkConnectionForm(QWidget):
         self.key_edit.setVisible(is_sftp)
         self.key_btn.setVisible(is_sftp)
         self.key_row_label.setVisible(is_sftp)
+        # The key row's field is a layout; hide the whole row so it leaves no gap (#256).
+        self.form_layout.setRowVisible(self.key_row_label, is_sftp)
 
         self.oauth_box.setVisible(is_cloud)
         self.oauth_btn.setVisible(is_cloud)

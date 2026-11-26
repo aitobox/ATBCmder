@@ -27,6 +27,7 @@ from .delegates import (
     safe_hide_tooltip,
 )
 from .resize_interaction import DividerHeaderView, HeaderResizeCursorController
+from .swipe_gesture_indicator import show_swipe_indicator
 from .trackpad_navigation import BACK, TrackpadNavigationFilter
 from ..core.theme_manager import ThemeManager
 
@@ -156,6 +157,7 @@ class FileTableView(QTableView):
 
     def _on_trackpad_navigate(self, direction: str) -> None:
         """Run the history command matching a detected trackpad swipe."""
+        show_swipe_indicator(self.viewport(), direction)
         window = self.window()
         if hasattr(window, "execute_command"):
             # History commands act on the active panel; focusing this view first

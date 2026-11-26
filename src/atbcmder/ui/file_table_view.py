@@ -13,12 +13,14 @@ from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics
 )
 from PySide6.QtWidgets import (
-    QWidget, QTableView, QHeaderView, QAbstractItemView, QApplication, QRubberBand, QToolTip, QStyleOptionViewItem
+    QWidget, QTableView, QHeaderView, QAbstractItemView, QApplication,
+    QRubberBand, QToolTip, QStyleOptionViewItem, QMenu,
 )
 
 from ..core.config import Config
 from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
 from ..core.hotkeys import HotkeyManager
+from ..core.i18n import tr
 from ..core.panel_columns import CONFIGURABLE_COLUMNS, load_column_config
 from .delegates import (
     RenameDelegate,
@@ -26,9 +28,11 @@ from .delegates import (
     ColorTagDelegate,
     safe_hide_tooltip,
 )
+from .main_window_support import _safe_delete_later
 from .resize_interaction import DividerHeaderView, HeaderResizeCursorController
 from .swipe_gesture_indicator import show_swipe_indicator
 from .trackpad_navigation import BACK, TrackpadNavigationFilter
+from .utils import get_app_icon_by_name
 from ..core.theme_manager import ThemeManager
 
 logger = logging.getLogger(__name__)
@@ -154,6 +158,31 @@ class FileTableView(QTableView):
     drop_requested = Signal(list, str, Qt.DropAction)
     quick_search_triggered = Signal(str)
     active_item_changed = Signal(str)
+    configure_columns_requested = Signal()
+
+    def _open_column_configuration(self) -> None:
+        """Open Preferences directly on the File Views column configuration page."""
+        self.configure_columns_requested.emit()
+        window = self.window()
+        if hasattr(window, "cmd_Options"):
+            window.cmd_Options("File Views")
+
+    def _on_header_context_menu(self, pos: QPoint) -> None:
+        """Show right-click context menu on the column header bar."""
+        header = self.horizontalHeader()
+        menu = QMenu(header)
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+
+        act_configure = menu.addAction(tr("Configure Columns..."))
+        icon = get_app_icon_by_name("opt-fileview", 16)
+        if not icon.isNull():
+            act_configure.setIcon(icon)
+        act_configure.triggered.connect(self._open_column_configuration)
+
+        try:
+            menu.exec(header.mapToGlobal(pos))
+        finally:
+            _safe_delete_later(menu)
 
     def _on_trackpad_navigate(self, direction: str) -> None:
         """Run the history command matching a detected trackpad swipe."""
@@ -211,6 +240,8 @@ class FileTableView(QTableView):
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         header.setMouseTracking(True)
         self._header_resize_cursor = HeaderResizeCursorController(header)
+        header.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        header.customContextMenuRequested.connect(self._on_header_context_menu)
         
         if ThemeManager.instance().get_theme() == "stylish":
             self.setItemDelegate(MacFileItemDelegate(self))

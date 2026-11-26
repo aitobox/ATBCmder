@@ -16131,3 +16131,7 @@ msgstr "Mostra i pulsanti nascosti della barra degli strumenti"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "Aggiunto all'elenco rapido delle directory: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "Configura colonne..."

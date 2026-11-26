@@ -15437,3 +15437,7 @@ msgstr "顯示放不下的工具列按鈕"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "已新增至常用目錄：%s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "設定欄位..."

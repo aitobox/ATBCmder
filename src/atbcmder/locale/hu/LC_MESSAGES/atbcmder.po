@@ -16128,3 +16128,7 @@ msgstr "Rejtett eszköztárgombok megjelenítése"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "Hozzáadva a kedvenc mappákhoz: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "Oszlopok beállítása..."

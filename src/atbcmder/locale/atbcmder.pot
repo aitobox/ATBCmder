@@ -179,7 +179,7 @@ msgstr ""
 msgid "%d pages, %d words"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:287
+#: src/atbcmder/ui/main_window_navigation.py:290
 msgid ""
 "%d path(s) no longer exist and were skipped:\n"
 "%s"
@@ -918,7 +918,7 @@ msgid ""
 "Allow it to run?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:202
+#: src/atbcmder/ui/main_window_navigation.py:205
 #: src/atbcmder/ui/options/page_favorite_tabs.py:233
 msgid "A tab set named \"%s\" already exists. Overwrite?"
 msgstr ""
@@ -1160,12 +1160,12 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:150
 #: src/atbcmder/ui/main_window_navigation.py:153
+#: src/atbcmder/ui/main_window_navigation.py:156
 msgid "Active Searches"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:153
+#: src/atbcmder/ui/main_window_navigation.py:156
 msgid ""
 "Active search dialogs:\n"
 "\n"
@@ -1269,7 +1269,7 @@ msgstr ""
 msgid "Add..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:113
+#: src/atbcmder/ui/main_window_navigation.py:116
 msgid "Added to Directory Hotlist: %s"
 msgstr ""
 
@@ -1320,7 +1320,7 @@ msgstr ""
 msgid "All Files (*)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:164
+#: src/atbcmder/ui/main_window_navigation.py:167
 msgid "All search dialogs closed"
 msgstr ""
 
@@ -3137,7 +3137,7 @@ msgstr ""
 msgid "Command not found"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:605
+#: src/atbcmder/ui/main_window_navigation.py:608
 msgid "Command placed in Terminal. Press Return to run it."
 msgstr ""
 
@@ -3397,6 +3397,10 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:316
 msgid "Configure Colors"
+msgstr ""
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:317
@@ -5850,7 +5854,7 @@ msgstr ""
 msgid "Enter line number (1-%d):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:187
+#: src/atbcmder/ui/main_window_navigation.py:190
 #: src/atbcmder/ui/options/page_favorite_tabs.py:219
 msgid "Enter name for tab set:"
 msgstr ""
@@ -5976,8 +5980,8 @@ msgstr ""
 msgid "Error Reading File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:546
-#: src/atbcmder/ui/main_window_navigation.py:616
+#: src/atbcmder/ui/main_window_navigation.py:549
+#: src/atbcmder/ui/main_window_navigation.py:619
 msgid "Error Running Command"
 msgstr ""
 
@@ -6508,7 +6512,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:597
+#: src/atbcmder/ui/main_window_navigation.py:600
 msgid "Failed to launch terminal"
 msgstr ""
 
@@ -6616,7 +6620,7 @@ msgstr ""
 msgid "Fast"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:221
+#: src/atbcmder/ui/main_window_navigation.py:224
 #: src/atbcmder/ui/options/page_favorite_tabs.py:20
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:242
 msgid "Favorite Tabs"
@@ -8775,8 +8779,8 @@ msgstr ""
 msgid "Load External Subtitle..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:225
-#: src/atbcmder/ui/main_window_navigation.py:286
+#: src/atbcmder/ui/main_window_navigation.py:228
+#: src/atbcmder/ui/main_window_navigation.py:289
 msgid "Load Favorite Tabs"
 msgstr ""
 
@@ -10017,7 +10021,7 @@ msgstr ""
 msgid "No active network connections found."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:150
+#: src/atbcmder/ui/main_window_navigation.py:153
 msgid "No active search dialogs."
 msgstr ""
 
@@ -10146,7 +10150,7 @@ msgstr ""
 msgid "No results found."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:221
+#: src/atbcmder/ui/main_window_navigation.py:224
 #: src/atbcmder/ui/options/page_favorite_tabs.py:74
 msgid "No saved tab sets found."
 msgstr ""
@@ -12835,8 +12839,8 @@ msgstr ""
 msgid "Save Error"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:187
-#: src/atbcmder/ui/main_window_navigation.py:201
+#: src/atbcmder/ui/main_window_navigation.py:190
+#: src/atbcmder/ui/main_window_navigation.py:204
 #: src/atbcmder/ui/options/page_favorite_tabs.py:219
 #: src/atbcmder/ui/options/page_favorite_tabs.py:232
 msgid "Save Favorite Tabs"
@@ -13713,7 +13717,7 @@ msgstr ""
 msgid "Select or deselect file"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:225
+#: src/atbcmder/ui/main_window_navigation.py:228
 msgid "Select tab set:"
 msgstr ""
 
@@ -15810,7 +15814,7 @@ msgstr ""
 msgid "Terminal configuration"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:599
+#: src/atbcmder/ui/main_window_navigation.py:602
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr ""
 
@@ -17793,7 +17797,7 @@ msgstr ""
 msgid "bzip2 path:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:578
+#: src/atbcmder/ui/main_window_navigation.py:581
 msgid "cd: directory not found: %s"
 msgstr ""
 

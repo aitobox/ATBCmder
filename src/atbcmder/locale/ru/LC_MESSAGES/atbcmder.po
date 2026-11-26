@@ -16065,3 +16065,7 @@ msgstr "Показать скрытые кнопки панели инструм
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "Добавлено в избранные каталоги: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "Настроить столбцы..."

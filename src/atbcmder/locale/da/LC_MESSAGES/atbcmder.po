@@ -15997,3 +15997,7 @@ msgstr "Vis skjulte knapper på værktøjslinjen"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "Tilføjet til foretrukne mapper: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "Konfigurer kolonner..."

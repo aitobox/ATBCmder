@@ -15583,3 +15583,7 @@ msgstr "숨겨진 도구 모음 버튼 표시"
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
 msgstr "디렉터리 즐겨찾기에 추가됨: %s"
+
+#: src/atbcmder/ui/file_table_view.py:176
+msgid "Configure Columns..."
+msgstr "열 구성..."

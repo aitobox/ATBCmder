@@ -16066,3 +16066,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} opent de map of het archief onder de cursor in het andere paneel (\"..\" opent de bovenliggende map). Als dit uit staat, schakelt het andere paneel alleen naar de huidige map."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Meer werkbalkknoppen"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Verborgen werkbalkknoppen tonen"

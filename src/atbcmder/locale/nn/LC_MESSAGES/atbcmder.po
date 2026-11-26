@@ -15979,3 +15979,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} opnar mappa eller arkivet under markøren i det andre panelet («..» opnar overordna mappe). Når innstillinga er av, byter det andre panelet berre til gjeldande mappe."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Fleire knappar på verktøylinja"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Vis gøymde knappar på verktøylinja"

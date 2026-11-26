@@ -16130,3 +16130,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} deschide dosarul sau arhiva de sub cursor în celălalt panou („..” deschide dosarul părinte). Când opțiunea este dezactivată, celălalt panou doar trece la dosarul curent."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Mai multe butoane din bara de instrumente"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Afișează butoanele ascunse din bara de instrumente"

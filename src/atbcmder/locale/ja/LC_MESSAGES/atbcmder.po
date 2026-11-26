@@ -15584,3 +15584,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} でカーソル位置のフォルダーまたはアーカイブをもう一方のパネルで開きます（「..」では親フォルダーを開きます）。オフの場合、もう一方のパネルは現在のフォルダーに切り替わるだけです。"
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "その他のツールバーボタン"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "隠れているツールバーボタンを表示"

@@ -16040,3 +16040,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys}, imleçteki klasörü veya arşivi diğer panelde açar (\"..\" üst klasörü açar). Kapalıyken diğer panel yalnızca geçerli klasöre geçer."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Diğer araç çubuğu düğmeleri"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Gizli araç çubuğu düğmelerini göster"

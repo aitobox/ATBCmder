@@ -15549,3 +15549,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} 会在另一侧面板中打开光标所在的文件夹或压缩包（选中“..”则打开上级文件夹）。关闭时，另一侧面板仅切换到当前文件夹。"
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "更多工具栏按钮"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "显示放不下的工具栏按钮"

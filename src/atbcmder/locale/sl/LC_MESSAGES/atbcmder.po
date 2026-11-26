@@ -16043,3 +16043,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} odpre mapo ali arhiv pod kazalcem v drugi plošči (»..« odpre nadrejeno mapo). Ko je možnost izklopljena, druga plošča le preklopi na trenutno mapo."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Več gumbov orodne vrstice"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Prikaži skrite gumbe orodne vrstice"

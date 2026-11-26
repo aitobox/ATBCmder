@@ -16119,3 +16119,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} apre la cartella o l'archivio sotto il cursore nell'altro pannello (\"..\" apre la cartella superiore). Se disattivato, l'altro pannello passa semplicemente alla cartella corrente."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Altri pulsanti della barra degli strumenti"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Mostra i pulsanti nascosti della barra degli strumenti"

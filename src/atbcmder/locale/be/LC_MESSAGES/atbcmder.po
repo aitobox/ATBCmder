@@ -16066,3 +16066,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} адкрывае тэчку або архіў пад курсорам на іншай панэлі («..» адкрывае бацькоўскую тэчку). Калі выключана, іншая панэль проста пераходзіць у бягучую тэчку."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Іншыя кнопкі панэлі інструментаў"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Паказаць схаваныя кнопкі панэлі інструментаў"

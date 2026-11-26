@@ -80,11 +80,6 @@ class ToolBarBackend:
         self.removed.clear()
         self.items = []
 
-    def drop(self, action: QAction) -> None:
-        self.items = [item for item in self.items if item.action is not action]
-        self.removed.discard(action)
-        self._widths.pop(action, None)
-
     def ensure_chevron_last(self) -> None:
         actions = self.toolbar.actions()
         if not actions or actions[-1] is not self.chevron_action:
@@ -150,9 +145,11 @@ class ToolBarBackend:
                 return item.action
         return self.chevron_action
 
-    def restore_all(self) -> None:
-        self.apply(set())
+    def restore_all(self) -> bool:
+        """Put every hidden action back; return True when one was re-inserted."""
+        reinserted = self.apply(set())
         self._widths.clear()
+        return reinserted
 
     def set_chevron_visible(self, visible: bool) -> None:
         self.chevron_action.setVisible(visible)
@@ -259,8 +256,8 @@ class RowBackend:
                 widget.show()
         return False
 
-    def restore_all(self) -> None:
-        self.apply(set())
+    def restore_all(self) -> bool:
+        return self.apply(set())
 
     def set_chevron_visible(self, visible: bool) -> None:
         self.chevron.setVisible(visible)

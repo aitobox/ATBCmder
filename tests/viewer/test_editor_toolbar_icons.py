@@ -37,7 +37,8 @@ def test_editor_toolbar_icon_size_and_actions(tmp_path: Path, qtbot) -> None:
     assert win.toolbar.iconSize() == QSize(20, 20)
 
     # Expected actions on toolbar
-    tb_actions = [a for a in win.toolbar.actions() if not a.isSeparator()]
+    tb_actions = [a for a in win.toolbar.actions()
+                  if not a.isSeparator() and a is not win._toolbar_overflow.chevron_action]
     assert len(tb_actions) == 12
 
     for action in tb_actions:

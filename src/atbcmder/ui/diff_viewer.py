@@ -29,6 +29,7 @@ from atbcmder.core.differ import (
 )
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.ui.overflow_toolbar import OverflowController
 from atbcmder.utils.atomic_write import atomic_write_text
 from atbcmder.utils.qt_utils import retire_cancelled_thread
 
@@ -624,6 +625,9 @@ class DiffViewerDialog(QDialog):
         self._lbl_hunk = QLabel(tr("No differences"))
         self._toolbar.addWidget(self._lbl_hunk)
 
+        # Hidden buttons collapse into a rightmost dropdown on narrow windows.
+        self._toolbar_overflow = OverflowController(self._toolbar)
+
         # Read-error banner (hidden unless a file fails validation/reading)
         self._error_banner = QLabel()
         self._error_banner.setObjectName("DiffErrorBanner")
@@ -643,6 +647,9 @@ class DiffViewerDialog(QDialog):
         left_layout.setContentsMargins(0, 0, 0, 0)
         self._lbl_left = QLabel(self._left_path)
         self._lbl_left.setStyleSheet("font-weight: bold; padding: 2px;")
+        # A long path must not dictate the window's minimum width (narrow screens).
+        self._lbl_left.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self._lbl_left.setToolTip(self._left_path)
         left_layout.addWidget(self._lbl_left)
         self._editor_left = DiffEditor("left")
         left_layout.addWidget(self._editor_left, 1)
@@ -654,6 +661,9 @@ class DiffViewerDialog(QDialog):
         right_layout.setContentsMargins(0, 0, 0, 0)
         self._lbl_right = QLabel(self._right_path)
         self._lbl_right.setStyleSheet("font-weight: bold; padding: 2px;")
+        # A long path must not dictate the window's minimum width (narrow screens).
+        self._lbl_right.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self._lbl_right.setToolTip(self._right_path)
         right_layout.addWidget(self._lbl_right)
         self._editor_right = DiffEditor("right")
         right_layout.addWidget(self._editor_right, 1)
@@ -715,6 +725,8 @@ class DiffViewerDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         """Re-apply every translatable string (called on live language change)."""
+        if getattr(self, "_toolbar_overflow", None) is not None:
+            self._toolbar_overflow.retranslate_ui()
         self._retranslate_toolbar()
         self._apply_error_banner_style()
         if self._read_error_specs:

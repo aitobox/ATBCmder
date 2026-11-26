@@ -849,8 +849,18 @@ class MainWindow(
             if callback:
                 action.triggered.connect(callback)
             self._toolbar_aux_actions.append(action)
+        from .overflow_toolbar import OverflowController
         from .toolbar_layout import ToolbarLayoutController
-        self._toolbar_layout_controller = ToolbarLayoutController(self.main_toolbar, self.status_bar_widget, self._license_badge, self)
+        # Deterministic dropdown overflow instead of Qt's native extension button, which
+        # expands in place on macOS/Fusion.  The right-anchored auxiliary widgets are
+        # pinned so they never collapse; the chevron always sits to their right.
+        self._toolbar_overflow = OverflowController(
+            self.main_toolbar, pinned=[spacer, self.status_bar_widget, self._license_badge], parent=self)
+        self._toolbar_overflow.chevron_action.setProperty("toolbar_aux", True)
+        self._toolbar_overflow.widgets_recreated.connect(self._decorate_toolbar_widgets)
+        self._toolbar_layout_controller = ToolbarLayoutController(
+            self.main_toolbar, self.status_bar_widget, self._license_badge, self,
+            overflow=self._toolbar_overflow)
         self._position_toolbar_right_widgets()
         self._system_status_panel = None
         self._disk_analyze_panel = None
@@ -1432,6 +1442,8 @@ class MainWindow(
 
     def retranslate_ui(self) -> None:
         """Re-apply translations to window title and menu bar."""
+        if getattr(self, "_toolbar_overflow", None) is not None:
+            self._toolbar_overflow.retranslate_ui()
         self.setWindowTitle(tr("ATBCmder"))
         self.menuBar().clear()
         self._init_menu()

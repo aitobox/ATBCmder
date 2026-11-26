@@ -54,6 +54,7 @@ from ...utils.encoding_utils import (
 from ...utils.path_utils import real_home
 from ...utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
+from ..overflow_toolbar import OverflowController
 from .code_editor import CodeEditorWidget
 from .replace_bar import EditorReplaceBar
 from .status_bar import EditorStatusBar
@@ -436,6 +437,9 @@ class EditorWindow(QMainWindow):
         self._tb_action_zoom_reset.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_reset_tip))
         self._tb_action_zoom_reset.triggered.connect(self.zoom_reset)
         self.toolbar.addAction(self._tb_action_zoom_reset)
+
+        # Hidden buttons collapse into a rightmost dropdown on narrow windows.
+        self._toolbar_overflow = OverflowController(self.toolbar)
 
     def _connect_signals(self) -> None:
         """Connect child widget signals to internal handlers."""
@@ -1468,6 +1472,8 @@ class EditorWindow(QMainWindow):
 
     def retranslate_ui(self, lang: Optional[str] = None) -> None:
         """Update all user-facing strings across menus, toolbar, replace bar, and status bar."""
+        if getattr(self, "_toolbar_overflow", None) is not None:
+            self._toolbar_overflow.retranslate_ui()
         self._update_title()
 
         # Menus

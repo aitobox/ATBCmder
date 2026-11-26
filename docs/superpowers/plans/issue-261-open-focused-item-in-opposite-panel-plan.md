@@ -26,12 +26,12 @@ Toggle OFF: unchanged — opposite panel mirrors the active panel's current path
 - Broken symlinks are reported with `is_dir=False` and therefore fall back to the current path.
 
 ## Task list
-- [ ] Task 1: Config default + File Views checkbox/hint (load/save/retranslate, i18n catalogs)
-- [ ] Task 2: `parent_target()` refactor of `navigate_parent()` with no behaviour change
-- [ ] Task 3: Shared `archive_vfs_uri()` helper used by panel activation
-- [ ] Task 4: `cmd_TargetEqualSource` toggle-ON resolution (dir, `..`, archive, file, empty)
-- [ ] Task 5: Tests (config default, page load/save/retranslate, OFF/ON behaviours)
-- [ ] Task 6: Full test suite + ruff, grill audit
+- [x] Task 1: Config default + File Views checkbox/hint (load/save/retranslate, i18n catalogs)
+- [x] Task 2: `parent_target()` refactor of `navigate_parent()` with no behaviour change
+- [x] Task 3: Shared `archive_vfs_uri()` helper used by panel activation
+- [x] Task 4: `cmd_TargetEqualSource` toggle-ON resolution (dir, `..`, archive, file, empty)
+- [x] Task 5: Tests (config default, page load/save/retranslate, OFF/ON behaviours)
+- [x] Task 6: Full test suite + ruff, grill audit
 
 ## Steps (TDD)
 1. Write `tests/panels/test_open_focused_in_opposite_panel.py` (fails: helper/config missing).

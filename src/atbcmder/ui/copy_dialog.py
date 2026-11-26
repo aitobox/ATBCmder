@@ -114,10 +114,6 @@ class CopyDialog(QDialog):
         self.queue_tool = QToolButton(self)
         self.queue_tool.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
         self.queue_tool.setText(tr("Add To Queue #1"))
-        self.queue_tool.setStyleSheet(
-            'QToolButton[popupMode="1"] { padding: 5px 28px 5px 12px; }'
-            'QToolButton[popupMode="1"]::menu-button { width: 20px; }'
-        )
         self.queue_tool.clicked.connect(lambda: self._on_queue(0))
         queue_menu = QMenu(self.queue_tool)
         self._queue_act1 = queue_menu.addAction("")

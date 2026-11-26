@@ -49,14 +49,32 @@ QToolButton:hover {{ background: {t.hover}; }}
 QToolButton:pressed, QToolButton:checked {{ background: {t.inactive}; }}
 QToolButton:focus, QPushButton:focus {{ border: 2px solid {t.focus}; }}
 QToolBar QToolButton {{ min-width: 24px; min-height: 24px; padding: 3px 4px; }}
+QToolButton[popupMode="1"] {{ padding-right: 22px; }}
+QToolButton[popupMode="2"] {{ padding-right: 14px; }}
+QToolButton::menu-button {{ background: transparent; border: none; border-left: 1px solid transparent; border-top-right-radius: 6px; border-bottom-right-radius: 6px; width: 18px; }}
+QToolButton::menu-button:hover {{ background: {t.hover}; }}
+QToolButton::menu-button:pressed, QToolButton::menu-button:open {{ background: {t.inactive}; }}
+QToolButton::menu-arrow {{ image: url("{down}"); width: 10px; height: 10px; }}
+QToolButton::menu-indicator {{ image: url("{down}"); width: 8px; height: 8px; subcontrol-origin: padding; subcontrol-position: center right; right: 2px; }}
+QToolButton::menu-indicator:pressed, QToolButton::menu-indicator:open {{ top: 1px; }}
+#PanelNavigationRow QToolButton[popupMode="2"] {{ padding: 3px; }}
+#PanelNavigationRow QToolButton::menu-indicator {{ image: none; width: 0; }}
+QDialog QToolButton[popupMode="1"] {{ background: {t.surface}; border: 1px solid {t.separator}; border-radius: 6px; padding: 5px 30px 5px 14px; min-height: 20px; font-size: {control}pt; }}
+QDialog QToolButton[popupMode="1"]:hover {{ background: {t.hover}; border-color: {t.border}; }}
+QDialog QToolButton[popupMode="1"]:pressed {{ background: {t.inactive}; }}
+QDialog QToolButton[popupMode="1"]:focus {{ border: 2px solid {t.focus}; }}
+QDialog QToolButton[popupMode="1"]::menu-button {{ border-left: 1px solid {t.separator}; width: 22px; }}
 QPushButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.separator}; border-radius: 6px; padding: 5px 14px; min-height: 20px; font-size: {control}pt; }}
 QPushButton:hover {{ background: {t.hover}; border-color: {t.border}; }}
 QPushButton:pressed {{ background: {t.inactive}; }}
+QPushButton:checked {{ background: {t.file_current}; color: {t.file_current_text}; border-color: {t.focus}; }}
+QPushButton:checked:hover {{ background: {t.file_current}; border-color: {t.focus}; }}
 QPushButton:default, QPushButton[default="true"], QPushButton#primaryButton {{ background: {t.selection}; color: {t.selection_text}; border-color: {t.selection}; }}
 QPushButton:disabled, QToolButton:disabled {{ color: {t.disabled_text}; }}
-QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; padding: 4px 8px; min-height: 20px; font-size: {control}pt; selection-background-color: {t.selection}; selection-color: {t.selection_text}; }}
-QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {{ border: 2px solid {t.focus}; padding: 3px 7px; }}
-QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {{ color: {t.disabled_text}; background: {t.window}; }}
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateTimeEdit {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; padding: 4px 8px; min-height: 20px; font-size: {control}pt; selection-background-color: {t.selection}; selection-color: {t.selection_text}; }}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus {{ border: 2px solid {t.focus}; padding: 3px 7px; }}
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QDateTimeEdit:disabled {{ color: {t.disabled_text}; background: {t.window}; }}
+QComboBox QLineEdit, QComboBox QLineEdit:focus, QComboBox QLineEdit:disabled {{ border: none; background: transparent; padding: 0; margin: 0; min-height: 0; }}
 QTextEdit, QPlainTextEdit {{ border: 1px solid {t.border}; border-radius: 6px; padding: 4px 6px; font-size: {control}pt; selection-background-color: {t.selection}; selection-color: {t.selection_text}; }}
 QTextEdit:focus, QPlainTextEdit:focus {{ border: 2px solid {t.focus}; padding: 3px 5px; }}
 QTextEdit:disabled, QPlainTextEdit:disabled {{ color: {t.disabled_text}; background: {t.window}; border: 1px solid {t.border}; }}
@@ -67,11 +85,12 @@ QComboBox::drop-down {{ width: 22px; border: none; }}
 QComboBox::down-arrow {{ image: url("{down}"); width: 10px; height: 10px; }}
 QComboBox QAbstractItemView {{ background: {t.surface}; color: {t.text}; selection-background-color: {t.selection}; selection-color: {t.selection_text}; border: 1px solid {t.separator}; padding: 4px; }}
 QComboBox QAbstractItemView::item {{ padding: 4px 8px; min-height: 24px; }}
-QSpinBox, QDoubleSpinBox {{ padding: 2px 2px 2px 6px; padding-right: 22px; }}
-QSpinBox::up-button, QDoubleSpinBox::up-button {{ subcontrol-origin: border; subcontrol-position: top right; width: 20px; border: none; }}
-QSpinBox::down-button, QDoubleSpinBox::down-button {{ subcontrol-origin: border; subcontrol-position: bottom right; width: 20px; border: none; }}
-QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {{ image: url("{up}"); width: 10px; height: 7px; }}
-QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {{ image: url("{down}"); width: 10px; height: 7px; }}
+QSpinBox, QDoubleSpinBox, QDateTimeEdit {{ padding: 2px 2px 2px 6px; padding-right: 22px; }}
+QSpinBox::up-button, QDoubleSpinBox::up-button, QDateTimeEdit::up-button {{ subcontrol-origin: border; subcontrol-position: top right; width: 20px; border: none; }}
+QSpinBox::down-button, QDoubleSpinBox::down-button, QDateTimeEdit::down-button {{ subcontrol-origin: border; subcontrol-position: bottom right; width: 20px; border: none; }}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow, QDateTimeEdit::up-arrow {{ image: url("{up}"); width: 10px; height: 7px; }}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow, QDateTimeEdit::down-arrow {{ image: url("{down}"); width: 10px; height: 7px; }}
+QDateTimeEdit::drop-down {{ subcontrol-origin: padding; subcontrol-position: top right; width: 20px; border: none; }}
 QCheckBox, QRadioButton {{ spacing: 7px; min-height: 28px; }}
 QCheckBox::indicator, QRadioButton::indicator {{ width: 16px; height: 16px; background: {t.surface}; border: 1px solid {t.border}; border-radius: 4px; }}
 QRadioButton::indicator {{ border-radius: 9px; }}

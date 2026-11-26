@@ -42,5 +42,5 @@ New module `src/atbcmder/ui/overflow_toolbar.py` (controller + button) backed by
 - [x] Task 3: Theme QSS for the chevron in all themes
 - [x] Task 4: i18n strings + catalog sync with real translations
 - [x] Task 5: Unit tests (resize hide/restore, menu content/state/triggers, submenus, RTL, large fonts, clear/repopulate)
-- [ ] Task 6: Full test suite + ruff
-- [ ] Task 7: Grill audit
+- [x] Task 6: Full test suite + ruff
+- [x] Task 7: Grill audit

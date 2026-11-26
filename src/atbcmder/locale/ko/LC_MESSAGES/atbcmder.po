@@ -15560,3 +15560,14 @@ msgstr "대기열 작업 실패: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "대기열 작업 %d개가 진행 중입니다. 클릭하면 자세히 볼 수 있습니다."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "커서가 있는 폴더나 압축 파일을 반대쪽 패널에서 열기"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} 키로 커서가 있는 폴더나 압축 파일을 다른 패널에서 엽니다(\"..\"는 상위 폴더를 엽니다). 끄면 다른 패널이 현재 폴더로만 전환됩니다."

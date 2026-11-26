@@ -16128,3 +16128,14 @@ msgstr "Error en la operación en cola: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "%d operación(es) en cola en curso. Haga clic para ver detalles."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Abrir la carpeta o el archivo comprimido enfocado en el panel opuesto"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} abre la carpeta o el archivo comprimido bajo el cursor en el otro panel (\"..\" abre la carpeta superior). Si está desactivado, el otro panel solo cambia a la carpeta actual."

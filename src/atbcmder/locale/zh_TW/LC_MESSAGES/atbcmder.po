@@ -15414,3 +15414,14 @@ msgstr "排隊作業失敗：%s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "%d 個排隊作業正在進行，按一下查看詳細資料。"
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "在對面面板中開啟游標所在的資料夾或壓縮檔"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} 會在另一側面板中開啟游標所在的資料夾或壓縮檔（選取「..」則開啟上層資料夾）。關閉時，另一側面板僅切換到目前的資料夾。"

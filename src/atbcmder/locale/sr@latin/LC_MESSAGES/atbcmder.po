@@ -16012,3 +16012,14 @@ msgstr "Operacija u redu nije uspela: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "Operacija u redu u toku: %d. Kliknite za detalje."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Otvori fasciklu ili arhivu pod kursorom u suprotnom panelu"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} otvara fasciklu ili arhivu pod kursorom u drugom panelu („..” otvara nadređenu fasciklu). Kada je isključeno, drugi panel samo prelazi u trenutnu fasciklu."

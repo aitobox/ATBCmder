@@ -15968,3 +15968,14 @@ msgstr "Operasjon i kø mislukkast: %s"
 #: src/atbcmder/ui/queue_indicator.py:74
 msgid "%d queued operation(s) in progress. Click for details."
 msgstr "%d operasjon(ar) i køen pågår. Klikk for detaljar."
+
+#: src/atbcmder/ui/options/page_fileview.py:246
+msgid "Open the focused folder or archive in the opposite panel"
+msgstr "Opne mappa eller arkivet under markøren i motsett panel"
+
+#: src/atbcmder/ui/options/page_fileview.py:248
+msgid ""
+"{keys} opens the folder or archive under the cursor in the other"
+" panel (\"..\" opens the parent folder). When off, the other pan"
+"el just switches to the current folder."
+msgstr "{keys} opnar mappa eller arkivet under markøren i det andre panelet («..» opnar overordna mappe). Når innstillinga er av, byter det andre panelet berre til gjeldande mappe."

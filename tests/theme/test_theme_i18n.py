@@ -25,6 +25,8 @@ def test_theme_messages_present_in_every_catalog():
 def test_live_retranslation_updates_accessibility_and_capacity(qtbot):
     window = MainWindow()
     qtbot.addWidget(window)
+    # Wide enough that no toolbar button collapses into the overflow menu.
+    window.resize(3200, 900)
     window.show()
     meter = window.left_panel.storage_meter
     meter.set_usage(0, 0)

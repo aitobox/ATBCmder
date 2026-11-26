@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QMessageBox, QToolButton
 
 from atbcmder.ui.diff_viewer import DiffViewerDialog
@@ -33,7 +34,10 @@ def _refit(overflow) -> bool:
 
 def _assert_narrow_then_wide(qtbot, window, toolbar):
     overflow = window._toolbar_overflow
-    window.resize(1800, 600)
+    # Captions make every button wide, so the toolbar overflows even where the window's
+    # own minimum width (fonts, styles and panels differ per machine) stays large.
+    toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+    window.resize(3000, 600)
     window.show()
     qtbot.waitUntil(lambda: not overflow.overflow_button.isVisible())
     assert overflow.hidden_items() == []
@@ -51,7 +55,7 @@ def _assert_narrow_then_wide(qtbot, window, toolbar):
     hidden = overflow.hidden_items()
     assert hidden and len(_menu_actions(overflow)) == len(
         [item for item in hidden if item.kind.value != "separator"])
-    window.resize(1800, 600)
+    window.resize(3000, 600)
     qtbot.waitUntil(lambda: not overflow.overflow_button.isVisible())
     assert overflow.hidden_items() == []
     return hidden

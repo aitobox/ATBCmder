@@ -23,7 +23,7 @@ a deferred recalculation.
 """
 from __future__ import annotations
 
-from typing import Iterable
+from typing import Callable, Iterable, TypeVar
 
 from PySide6.QtCore import QEvent, QObject, Qt, QTimer
 from PySide6.QtGui import QAction, QActionEvent
@@ -32,6 +32,8 @@ from PySide6.QtWidgets import QMenu, QToolBar, QToolButton, QWidget
 from ..core.i18n import safe_tr
 from .overflow_backends import RowBackend, ToolBarBackend
 from .overflow_items import OverflowItem, compute_hidden, populate_overflow_menu
+
+_T = TypeVar("_T")
 
 _RELAYOUT_EVENTS = {
     QEvent.Type.FontChange,
@@ -155,7 +157,8 @@ class OverflowController(QObject):
             self._updating = False
 
     # -- internals -------------------------------------------------------
-    def _mutate(self, fn):  # type: ignore[no-untyped-def]
+    def _mutate(self, fn: Callable[[], _T]) -> _T:
+        """Run *fn* while ignoring the action/layout events it causes."""
         previous, self._mutating = self._mutating, True
         try:
             return fn()

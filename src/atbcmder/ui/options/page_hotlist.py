@@ -78,7 +78,7 @@ class DirectoryHotlistPage(BaseOptionsPage):
         form_layout.addRow(self.lbl_path, path_layout)
         editor_layout.addLayout(form_layout)
         
-        layout.addWidget(self.editor_group)
+        layout.addWidget(self.editor_group, 1)
 
         # Options Group
         self._group = QGroupBox()
@@ -121,11 +121,11 @@ class DirectoryHotlistPage(BaseOptionsPage):
         form.addRow(self.lbl_relative, self._relative_edit)
 
         layout.addWidget(self._group)
-        layout.addStretch()
 
-        # None of the "Other options" are read by the hotlist popup yet;
-        # keep them visible but disabled so they do not look broken.
+        # None of the "Other options" are wired into the hotlist popup yet;
+        # keep them disabled and temporarily hidden while preserving config round-trip.
         self._group.setEnabled(False)
+        self._group.hide()
         
         self._enable_editing(False)
         self.retranslate_ui()

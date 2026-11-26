@@ -97,8 +97,10 @@ def test_hotlist_other_options_disabled_with_tooltip(qtbot, tmp_path: Path) -> N
     HotlistConfig()._get_file_path = lambda: tmp_path / "atbhotlist.xml"
     page = DirectoryHotlistPage()
     qtbot.addWidget(page)
+    assert page._group.isHidden() is True
     assert not page._group.isEnabled()
     assert page._group.toolTip()
+    assert not page.editor_group.isHidden()
     assert page.list_widget.isEnabled()
 
 

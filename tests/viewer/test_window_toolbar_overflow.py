@@ -25,6 +25,12 @@ def _menu_actions(overflow):
     return [a for a in menu.actions() if not a.isSeparator()]
 
 
+def _refit(overflow) -> bool:
+    """Refit from the current geometry; resize events can lag on a loaded offscreen server."""
+    overflow.update()
+    return False
+
+
 def _assert_narrow_then_wide(qtbot, window, toolbar):
     overflow = window._toolbar_overflow
     window.resize(1800, 600)
@@ -32,9 +38,13 @@ def _assert_narrow_then_wide(qtbot, window, toolbar):
     qtbot.waitUntil(lambda: not overflow.overflow_button.isVisible())
     assert overflow.hidden_items() == []
     window.resize(160, 600)
-    qtbot.waitUntil(lambda: overflow.overflow_button.isVisible() or window.width() > 600)
+    try:
+        qtbot.waitUntil(lambda: _refit(overflow) or overflow.overflow_button.isVisible(), timeout=10000)
+    except qtbot.TimeoutError:
+        pass
     assert overflow.overflow_button.isVisible(), (
-        f"window could only shrink to {window.width()} px (min hint {window.minimumSizeHint()})")
+        f"width={window.width()} visible={window.isVisible()} toolbar_visible={toolbar.isVisible()} "
+        f"toolbar_width={toolbar.width()} hidden={len(overflow.hidden_items())}")
     assert toolbar.actions()[-1] is overflow.chevron_action
     native = toolbar.findChild(QToolButton, "qt_toolbar_ext_button")
     assert native is None or not native.isVisible()

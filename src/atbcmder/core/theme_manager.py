@@ -161,6 +161,26 @@ QComboBox#DriveComboBox:focus {
 #DriveContainer QToolButton:pressed {
     background: rgba(0, 0, 0, 0.10);
 }
+#ToolbarOverflowButton {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-weight: 600;
+}
+#ToolbarOverflowButton:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+#ToolbarOverflowButton:pressed {
+    background: rgba(0, 0, 0, 0.10);
+}
+#ToolbarOverflowButton:focus {
+    border: 1px solid #007AFF;
+}
+#ToolbarOverflowButton::menu-indicator {
+    image: none;
+    width: 0px;
+}
 #StatusContainer {
     border-top: 1px solid #D0D0D4;
     padding-top: 2px;
@@ -275,6 +295,26 @@ QComboBox#DriveComboBox:focus {
 #DriveContainer QToolButton:pressed {
     background: rgba(255, 255, 255, 0.14);
 }
+#ToolbarOverflowButton {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-weight: 600;
+}
+#ToolbarOverflowButton:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+#ToolbarOverflowButton:pressed {
+    background: rgba(255, 255, 255, 0.14);
+}
+#ToolbarOverflowButton:focus {
+    border: 1px solid #007AFF;
+}
+#ToolbarOverflowButton::menu-indicator {
+    image: none;
+    width: 0px;
+}
 #StatusContainer {
     border-top: 1px solid #3A3A3C;
     padding-top: 2px;
@@ -388,6 +428,26 @@ QComboBox#DriveComboBox:focus {
 }
 #DriveContainer QToolButton:pressed {
     background: rgba(0, 0, 0, 0.10);
+}
+#ToolbarOverflowButton {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-weight: 600;
+}
+#ToolbarOverflowButton:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+#ToolbarOverflowButton:pressed {
+    background: rgba(0, 0, 0, 0.10);
+}
+#ToolbarOverflowButton:focus {
+    border: 1px solid #007AFF;
+}
+#ToolbarOverflowButton::menu-indicator {
+    image: none;
+    width: 0px;
 }
 #StatusContainer {
     border-top: 1px solid #D0D0D4;

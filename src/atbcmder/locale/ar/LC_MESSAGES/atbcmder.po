@@ -13143,3 +13143,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "يفتح {keys} المجلد أو الأرشيف الموجود تحت المؤشر في اللوحة الأخرى (يفتح \"..\" المجلد الأصل). عند إيقاف الخيار، تنتقل اللوحة الأخرى إلى المجلد الحالي فقط."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "مزيد من أزرار شريط الأدوات"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "إظهار أزرار شريط الأدوات المخفية"

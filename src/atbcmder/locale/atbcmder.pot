@@ -39,7 +39,7 @@ msgid " ms"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:483
-#: src/atbcmder/ui/network_connection_dialog.py:562
+#: src/atbcmder/ui/network_connection_dialog.py:565
 msgid " s"
 msgstr ""
 
@@ -385,8 +385,8 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:205
-#: src/atbcmder/ui/search_dlg.py:653
+#: src/atbcmder/ui/search_dlg.py:203
+#: src/atbcmder/ui/search_dlg.py:651
 msgid "&Deep Scan"
 msgstr ""
 
@@ -427,8 +427,8 @@ msgid "&Flat view"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1584
-#: src/atbcmder/ui/search_dlg.py:222
-#: src/atbcmder/ui/search_dlg.py:656
+#: src/atbcmder/ui/search_dlg.py:220
+#: src/atbcmder/ui/search_dlg.py:654
 msgid "&Go to File"
 msgstr ""
 
@@ -582,16 +582,16 @@ msgstr ""
 msgid "&Show"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:198
-#: src/atbcmder/ui/search_dlg.py:333
-#: src/atbcmder/ui/search_dlg.py:356
-#: src/atbcmder/ui/search_dlg.py:539
-#: src/atbcmder/ui/search_dlg.py:652
+#: src/atbcmder/ui/search_dlg.py:196
+#: src/atbcmder/ui/search_dlg.py:331
+#: src/atbcmder/ui/search_dlg.py:354
+#: src/atbcmder/ui/search_dlg.py:537
+#: src/atbcmder/ui/search_dlg.py:650
 msgid "&Start Search"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:368
-#: src/atbcmder/ui/search_dlg.py:652
+#: src/atbcmder/ui/search_dlg.py:366
+#: src/atbcmder/ui/search_dlg.py:650
 msgid "&Stop Search"
 msgstr ""
 
@@ -651,7 +651,7 @@ msgid ""
 "Open it anyway?"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:1112
+#: src/atbcmder/ui/network_connection_dialog.py:1117
 #: src/atbcmder/ui/split_link_dlg.py:559
 msgid "'%s' already exists. Overwrite it?"
 msgstr ""
@@ -736,7 +736,7 @@ msgstr ""
 msgid "... and %d more errors."
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:428
+#: src/atbcmder/ui/search_dlg.py:426
 msgid "0 files found. Try Deep Scan for full directory traversal."
 msgstr ""
 
@@ -800,13 +800,13 @@ msgstr ""
 msgid "<DIR>"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:637
+#: src/atbcmder/ui/network_connection_dialog.py:642
 msgid ""
 "<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
 "eate OAuth 2.0 credentials in Google Cloud Console</a>"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:659
+#: src/atbcmder/ui/network_connection_dialog.py:664
 msgid ""
 "<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
 "n Dropbox App Console</a>"
@@ -1103,11 +1103,11 @@ msgid "Accessory"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:634
-#: src/atbcmder/ui/network_connection_dialog.py:1022
+#: src/atbcmder/ui/network_connection_dialog.py:1027
 msgid "Account Required"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:628
+#: src/atbcmder/ui/network_connection_dialog.py:633
 msgid "Account:"
 msgstr ""
 
@@ -1222,7 +1222,7 @@ msgid "Add Plugin"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:116
-#: src/atbcmder/ui/copy_dialog.py:410
+#: src/atbcmder/ui/copy_dialog.py:406
 msgid "Add To Queue #1"
 msgstr ""
 
@@ -1254,7 +1254,7 @@ msgstr ""
 msgid "Add to Directory Hotlist"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:380
+#: src/atbcmder/ui/copy_dialog.py:376
 msgid "Add to background queue #1 (F2)"
 msgstr ""
 
@@ -1285,12 +1285,12 @@ msgid "Advanced Features & Help"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:133
-#: src/atbcmder/ui/search_dlg.py:642
+#: src/atbcmder/ui/search_dlg.py:640
 msgid "Advanced Filters"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:461
-#: src/atbcmder/ui/network_connection_dialog.py:550
+#: src/atbcmder/ui/network_connection_dialog.py:553
 msgid "Advanced Settings"
 msgstr ""
 
@@ -1418,7 +1418,7 @@ msgstr ""
 msgid "Annotations (%d)"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:654
+#: src/atbcmder/ui/network_connection_dialog.py:659
 msgid "App Key:"
 msgstr ""
 
@@ -1435,7 +1435,7 @@ msgid ""
 "s required to discover and clean user caches, logs, and trash."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:655
+#: src/atbcmder/ui/network_connection_dialog.py:660
 msgid "App Secret:"
 msgstr ""
 
@@ -1667,12 +1667,12 @@ msgstr ""
 msgid "Ascending"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:162
-#: src/atbcmder/ui/copy_dialog.py:170
-#: src/atbcmder/ui/copy_dialog.py:176
-#: src/atbcmder/ui/copy_dialog.py:417
+#: src/atbcmder/ui/copy_dialog.py:158
+#: src/atbcmder/ui/copy_dialog.py:166
+#: src/atbcmder/ui/copy_dialog.py:172
+#: src/atbcmder/ui/copy_dialog.py:413
+#: src/atbcmder/ui/copy_dialog.py:419
 #: src/atbcmder/ui/copy_dialog.py:423
-#: src/atbcmder/ui/copy_dialog.py:427
 #: src/atbcmder/ui/options/page_operations.py:40
 #: src/atbcmder/ui/options/page_operations.py:48
 #: src/atbcmder/ui/options/page_operations.py:54
@@ -1739,11 +1739,11 @@ msgstr ""
 msgid "Author:"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:784
+#: src/atbcmder/ui/network_connection_dialog.py:789
 msgid "Authorization Failed"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:781
+#: src/atbcmder/ui/network_connection_dialog.py:786
 #: src/atbcmder/vfs/cloud_auth.py:230
 msgid "Authorization Successful"
 msgstr ""
@@ -1760,11 +1760,11 @@ msgid "Authorization timed out or was cancelled."
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:241
-#: src/atbcmder/ui/network_connection_dialog.py:784
+#: src/atbcmder/ui/network_connection_dialog.py:789
 msgid "Authorization was cancelled or timed out."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:629
+#: src/atbcmder/ui/network_connection_dialog.py:634
 msgid "Authorized Account Email"
 msgstr ""
 
@@ -1800,8 +1800,8 @@ msgstr ""
 msgid "Auto-rename existing file failed: "
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:163
-#: src/atbcmder/ui/copy_dialog.py:418
+#: src/atbcmder/ui/copy_dialog.py:159
+#: src/atbcmder/ui/copy_dialog.py:414
 #: src/atbcmder/ui/options/page_operations.py:41
 #: src/atbcmder/ui/options/page_operations.py:164
 msgid "Auto-rename target"
@@ -2040,7 +2040,7 @@ msgstr ""
 
 #: src/atbcmder/ui/export_config_dialog.py:111
 #: src/atbcmder/ui/network_connection_dialog.py:406
-#: src/atbcmder/ui/network_connection_dialog.py:538
+#: src/atbcmder/ui/network_connection_dialog.py:541
 #: src/atbcmder/ui/options/page_hotlist.py:68
 #: src/atbcmder/ui/options/page_hotlist.py:69
 #: src/atbcmder/ui/options/page_hotlist.py:143
@@ -2055,13 +2055,13 @@ msgstr ""
 msgid "Browser Caches"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:753
+#: src/atbcmder/ui/network_connection_dialog.py:758
 msgid ""
 "Browser opened. If a security warning appears, expand options an"
 "d click 'Continue anyway'."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:755
+#: src/atbcmder/ui/network_connection_dialog.py:760
 msgid ""
 "Browser opened. Please grant access in your browser to authorize ATBCmder."
 msgstr ""
@@ -2240,8 +2240,8 @@ msgstr ""
 #: src/atbcmder/ui/archive_dlg.py:1060
 #: src/atbcmder/ui/drag_helper.py:274
 #: src/atbcmder/ui/main_window_support.py:133
-#: src/atbcmder/ui/copy_dialog.py:139
-#: src/atbcmder/ui/copy_dialog.py:412
+#: src/atbcmder/ui/copy_dialog.py:135
+#: src/atbcmder/ui/copy_dialog.py:408
 #: src/atbcmder/ui/dialogs.py:176
 #: src/atbcmder/ui/dialogs.py:220
 #: src/atbcmder/ui/dialogs.py:396
@@ -2251,8 +2251,8 @@ msgstr ""
 #: src/atbcmder/ui/multi_rename.py:171
 #: src/atbcmder/ui/multi_rename.py:626
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:108
-#: src/atbcmder/ui/network_connection_dialog.py:944
-#: src/atbcmder/ui/network_connection_dialog.py:965
+#: src/atbcmder/ui/network_connection_dialog.py:949
+#: src/atbcmder/ui/network_connection_dialog.py:970
 #: src/atbcmder/ui/options/page_file_associations.py:166
 #: src/atbcmder/ui/system_tools/clean_panel.py:611
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:783
@@ -2537,7 +2537,7 @@ msgid "Case Sensitive Sorting"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:141
-#: src/atbcmder/ui/search_dlg.py:644
+#: src/atbcmder/ui/search_dlg.py:642
 msgid "Case sensitive content search"
 msgstr ""
 
@@ -2632,7 +2632,7 @@ msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:477
-#: src/atbcmder/ui/network_connection_dialog.py:559
+#: src/atbcmder/ui/network_connection_dialog.py:562
 msgid "Character encoding used for filenames on the remote server"
 msgstr ""
 
@@ -2669,8 +2669,8 @@ msgstr ""
 msgid "Check for updates dialog"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:191
-#: src/atbcmder/ui/copy_dialog.py:431
+#: src/atbcmder/ui/copy_dialog.py:187
+#: src/atbcmder/ui/copy_dialog.py:427
 #: src/atbcmder/ui/options/page_operations.py:174
 msgid "Check free space"
 msgstr ""
@@ -2862,7 +2862,7 @@ msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:418
-#: src/atbcmder/ui/network_connection_dialog.py:632
+#: src/atbcmder/ui/network_connection_dialog.py:637
 msgid "Client ID:"
 msgstr ""
 
@@ -2871,7 +2871,7 @@ msgid "Client Parameters"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:421
-#: src/atbcmder/ui/network_connection_dialog.py:633
+#: src/atbcmder/ui/network_connection_dialog.py:638
 msgid "Client Secret:"
 msgstr ""
 
@@ -3630,8 +3630,8 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:539
 #: src/atbcmder/ui/network_password_dialog.py:153
 #: src/atbcmder/ui/network_password_dialog.py:201
-#: src/atbcmder/ui/network_connection_dialog.py:940
-#: src/atbcmder/ui/network_connection_dialog.py:964
+#: src/atbcmder/ui/network_connection_dialog.py:945
+#: src/atbcmder/ui/network_connection_dialog.py:969
 msgid "Connect"
 msgstr ""
 
@@ -3654,8 +3654,8 @@ msgstr ""
 msgid "Connect to Network Drive"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:887
-#: src/atbcmder/ui/network_connection_dialog.py:960
+#: src/atbcmder/ui/network_connection_dialog.py:892
+#: src/atbcmder/ui/network_connection_dialog.py:965
 msgid "Connect to Network Server"
 msgstr ""
 
@@ -3695,12 +3695,12 @@ msgid "Connecting to Remote Server"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:699
-#: src/atbcmder/ui/network_connection_dialog.py:1124
+#: src/atbcmder/ui/network_connection_dialog.py:1129
 msgid "Connection '%s' saved."
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:365
-#: src/atbcmder/ui/network_connection_dialog.py:532
+#: src/atbcmder/ui/network_connection_dialog.py:535
 msgid "Connection Details"
 msgstr ""
 
@@ -3716,7 +3716,7 @@ msgstr ""
 msgid "Connection failed"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:1099
+#: src/atbcmder/ui/network_connection_dialog.py:1104
 msgid "Connection failed: %s"
 msgstr ""
 
@@ -3957,8 +3957,8 @@ msgstr ""
 msgid "Copy all shown &columns"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:204
-#: src/atbcmder/ui/copy_dialog.py:435
+#: src/atbcmder/ui/copy_dialog.py:200
+#: src/atbcmder/ui/copy_dialog.py:431
 msgid "Copy attributes"
 msgstr ""
 
@@ -3978,14 +3978,14 @@ msgid ""
 "Left / Alt+O)"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:212
-#: src/atbcmder/ui/copy_dialog.py:437
+#: src/atbcmder/ui/copy_dialog.py:208
+#: src/atbcmder/ui/copy_dialog.py:433
 #: src/atbcmder/ui/options/page_operations.py:180
 msgid "Copy date/time"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:61
-#: src/atbcmder/ui/copy_dialog.py:407
+#: src/atbcmder/ui/copy_dialog.py:403
 msgid "Copy file(s)"
 msgstr ""
 
@@ -4023,19 +4023,19 @@ msgstr ""
 msgid "Copy names to clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:215
-#: src/atbcmder/ui/copy_dialog.py:438
+#: src/atbcmder/ui/copy_dialog.py:211
+#: src/atbcmder/ui/copy_dialog.py:434
 #: src/atbcmder/ui/options/page_operations.py:181
 msgid "Copy ownership"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:79
-#: src/atbcmder/ui/copy_dialog.py:405
+#: src/atbcmder/ui/copy_dialog.py:401
 msgid "Copy selected %d files?"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:77
-#: src/atbcmder/ui/copy_dialog.py:401
+#: src/atbcmder/ui/copy_dialog.py:397
 msgid "Copy selected %s?"
 msgstr ""
 
@@ -4139,8 +4139,8 @@ msgstr ""
 msgid "CopyToClipboard"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:201
-#: src/atbcmder/ui/copy_dialog.py:434
+#: src/atbcmder/ui/copy_dialog.py:197
+#: src/atbcmder/ui/copy_dialog.py:430
 #: src/atbcmder/ui/options/page_operations.py:177
 msgid "Correct links"
 msgstr ""
@@ -4594,7 +4594,7 @@ msgid "Dark"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:473
-#: src/atbcmder/ui/network_connection_dialog.py:557
+#: src/atbcmder/ui/network_connection_dialog.py:560
 msgid "Data Mode:"
 msgstr ""
 
@@ -4652,7 +4652,7 @@ msgid "Deep Scan"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:392
-#: src/atbcmder/ui/network_connection_dialog.py:535
+#: src/atbcmder/ui/network_connection_dialog.py:538
 msgid "Default"
 msgstr ""
 
@@ -5040,7 +5040,7 @@ msgstr ""
 msgid "Directory not found"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:412
+#: src/atbcmder/ui/search_dlg.py:410
 #: src/atbcmder/ui/command_parser.py:91
 #: src/atbcmder/vfs/gdrive_vfs.py:399
 #: src/atbcmder/core/search_backends.py:116
@@ -5411,8 +5411,8 @@ msgstr ""
 msgid "Drive and Volume Selector"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:208
-#: src/atbcmder/ui/copy_dialog.py:436
+#: src/atbcmder/ui/copy_dialog.py:204
+#: src/atbcmder/ui/copy_dialog.py:432
 #: src/atbcmder/ui/options/page_operations.py:179
 msgid "Drop readonly flag"
 msgstr ""
@@ -5421,11 +5421,11 @@ msgstr ""
 msgid "Dropbox"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:656
+#: src/atbcmder/ui/network_connection_dialog.py:661
 msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:657
+#: src/atbcmder/ui/network_connection_dialog.py:662
 msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
 msgstr ""
 
@@ -5439,7 +5439,7 @@ msgstr ""
 msgid "Dropbox is not connected"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:734
+#: src/atbcmder/ui/network_connection_dialog.py:739
 msgid ""
 "Dropbox requires a registered App Key.\n"
 "\n"
@@ -5538,8 +5538,8 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:216
-#: src/atbcmder/ui/search_dlg.py:655
+#: src/atbcmder/ui/search_dlg.py:214
+#: src/atbcmder/ui/search_dlg.py:653
 msgid "Edit (F4)"
 msgstr ""
 
@@ -5764,7 +5764,7 @@ msgid "Encoding Error"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:560
+#: src/atbcmder/ui/network_connection_dialog.py:563
 msgid "Encoding:"
 msgstr ""
 
@@ -5938,8 +5938,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_commands.py:735
 #: src/atbcmder/ui/diff_viewer.py:732
 #: src/atbcmder/ui/image_editor.py:1412
-#: src/atbcmder/ui/network_connection_dialog.py:1031
-#: src/atbcmder/ui/network_connection_dialog.py:1035
+#: src/atbcmder/ui/network_connection_dialog.py:1036
+#: src/atbcmder/ui/network_connection_dialog.py:1040
 #: src/atbcmder/ui/file_panel.py:1262
 #: src/atbcmder/ui/file_panel.py:1290
 #: src/atbcmder/ui/file_panel.py:1296
@@ -6060,8 +6060,8 @@ msgstr ""
 msgid "Exchange left/right panels"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:185
-#: src/atbcmder/ui/copy_dialog.py:430
+#: src/atbcmder/ui/copy_dialog.py:181
+#: src/atbcmder/ui/copy_dialog.py:426
 #: src/atbcmder/ui/options/page_operations.py:184
 msgid "Exclude empty directories"
 msgstr ""
@@ -6622,8 +6622,8 @@ msgstr ""
 msgid "Favorites configuration"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:228
-#: src/atbcmder/ui/search_dlg.py:657
+#: src/atbcmder/ui/search_dlg.py:226
+#: src/atbcmder/ui/search_dlg.py:655
 msgid "Feed to &listbox"
 msgstr ""
 
@@ -6768,7 +6768,7 @@ msgid "File is empty or missing."
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:127
-#: src/atbcmder/ui/search_dlg.py:641
+#: src/atbcmder/ui/search_dlg.py:639
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr ""
@@ -6801,8 +6801,8 @@ msgstr ""
 msgid "File size and viewing progress"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:165
-#: src/atbcmder/ui/search_dlg.py:648
+#: src/atbcmder/ui/search_dlg.py:163
+#: src/atbcmder/ui/search_dlg.py:646
 msgid "File size:"
 msgstr ""
 
@@ -7048,7 +7048,7 @@ msgid "Find Duplicate Files"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:48
-#: src/atbcmder/ui/search_dlg.py:636
+#: src/atbcmder/ui/search_dlg.py:634
 #: src/atbcmder/ui/options/page_hotkeys.py:632
 msgid "Find Files"
 msgstr ""
@@ -7101,7 +7101,7 @@ msgid "Find text (⌘F)"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:140
-#: src/atbcmder/ui/search_dlg.py:643
+#: src/atbcmder/ui/search_dlg.py:641
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Find text inside files..."
 msgstr ""
@@ -7301,8 +7301,8 @@ msgid ""
 "izes include all contents."
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:197
-#: src/atbcmder/ui/copy_dialog.py:433
+#: src/atbcmder/ui/copy_dialog.py:193
+#: src/atbcmder/ui/copy_dialog.py:429
 msgid "Follow links"
 msgstr ""
 
@@ -7383,8 +7383,8 @@ msgstr ""
 msgid "Forward 10s (Right Arrow)"
 msgstr ""
 
+#: src/atbcmder/ui/search_dlg.py:415
 #: src/atbcmder/ui/search_dlg.py:417
-#: src/atbcmder/ui/search_dlg.py:419
 msgid "Found %d item(s)..."
 msgstr ""
 
@@ -7516,7 +7516,7 @@ msgid "Gemini returned an unexpected response"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:98
-#: src/atbcmder/ui/search_dlg.py:637
+#: src/atbcmder/ui/search_dlg.py:635
 #: src/atbcmder/ui/options/page_fileview.py:35
 #: src/atbcmder/ui/options/page_auto_refresh.py:10
 #: src/atbcmder/ui/options/page_language.py:43
@@ -7724,7 +7724,7 @@ msgstr ""
 msgid "Google Drive is not connected"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:725
+#: src/atbcmder/ui/network_connection_dialog.py:730
 msgid ""
 "Google Drive requires a registered OAuth 2.0 Client ID.\n"
 "\n"
@@ -7756,11 +7756,11 @@ msgid ""
 "-authorize in Network Connection Manager."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:634
+#: src/atbcmder/ui/network_connection_dialog.py:639
 msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:635
+#: src/atbcmder/ui/network_connection_dialog.py:640
 msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
 msgstr ""
 
@@ -8008,12 +8008,12 @@ msgid "Horizontal file panels"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:643
-#: src/atbcmder/ui/network_connection_dialog.py:1031
+#: src/atbcmder/ui/network_connection_dialog.py:1036
 msgid "Host is required."
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:438
-#: src/atbcmder/ui/network_connection_dialog.py:543
+#: src/atbcmder/ui/network_connection_dialog.py:546
 msgid "Host:"
 msgstr ""
 
@@ -8374,7 +8374,7 @@ msgstr ""
 msgid "Invalid path component in %s"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:414
+#: src/atbcmder/ui/search_dlg.py:412
 #: src/atbcmder/core/search_backends.py:126
 #: src/atbcmder/core/search_backends.py:274
 msgid "Invalid regular expression: %s"
@@ -8478,7 +8478,7 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:629
 #: src/atbcmder/ui/network_credentials_helper.py:138
 #: src/atbcmder/ui/network_credentials_helper.py:161
-#: src/atbcmder/ui/network_connection_dialog.py:1122
+#: src/atbcmder/ui/network_connection_dialog.py:1127
 msgid "Keychain Error"
 msgstr ""
 
@@ -8491,7 +8491,7 @@ msgid "LF (Unix / macOS)"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:436
-#: src/atbcmder/ui/network_connection_dialog.py:541
+#: src/atbcmder/ui/network_connection_dialog.py:544
 #: src/atbcmder/ui/options/page_toolbar.py:335
 #: src/atbcmder/ui/options/page_toolbar.py:673
 msgid "Label:"
@@ -8937,7 +8937,7 @@ msgid "Log files (*.log);;All files (*)"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:429
-#: src/atbcmder/ui/network_connection_dialog.py:715
+#: src/atbcmder/ui/network_connection_dialog.py:720
 msgid "Log in with Browser..."
 msgstr ""
 
@@ -9212,8 +9212,8 @@ msgstr ""
 msgid "Matched modification time"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:159
-#: src/atbcmder/ui/search_dlg.py:647
+#: src/atbcmder/ui/search_dlg.py:157
+#: src/atbcmder/ui/search_dlg.py:645
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Max size (0=unlimited):"
 msgstr ""
@@ -9296,8 +9296,8 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:170
-#: src/atbcmder/ui/copy_dialog.py:423
+#: src/atbcmder/ui/copy_dialog.py:166
+#: src/atbcmder/ui/copy_dialog.py:419
 #: src/atbcmder/ui/dialogs.py:400
 #: src/atbcmder/ui/dialogs.py:424
 #: src/atbcmder/ui/options/page_operations.py:48
@@ -9321,8 +9321,8 @@ msgstr ""
 msgid "Middle Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:158
-#: src/atbcmder/ui/search_dlg.py:646
+#: src/atbcmder/ui/search_dlg.py:156
+#: src/atbcmder/ui/search_dlg.py:644
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Min size:"
 msgstr ""
@@ -9375,8 +9375,8 @@ msgstr ""
 msgid "Modified"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:172
-#: src/atbcmder/ui/search_dlg.py:649
+#: src/atbcmder/ui/search_dlg.py:170
+#: src/atbcmder/ui/search_dlg.py:647
 msgid "Modified within last:"
 msgstr ""
 
@@ -9393,6 +9393,10 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1497
 msgid "More"
+msgstr ""
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:1693
@@ -9468,17 +9472,17 @@ msgid "Move Without Confirmation"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:61
-#: src/atbcmder/ui/copy_dialog.py:407
+#: src/atbcmder/ui/copy_dialog.py:403
 msgid "Move file(s)"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:79
-#: src/atbcmder/ui/copy_dialog.py:405
+#: src/atbcmder/ui/copy_dialog.py:401
 msgid "Move selected %d files?"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:77
-#: src/atbcmder/ui/copy_dialog.py:401
+#: src/atbcmder/ui/copy_dialog.py:397
 msgid "Move selected %s?"
 msgstr ""
 
@@ -9590,7 +9594,7 @@ msgid "Muted"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:382
-#: src/atbcmder/ui/network_connection_dialog.py:533
+#: src/atbcmder/ui/network_connection_dialog.py:536
 msgid "My Server (optional)"
 msgstr ""
 
@@ -9734,7 +9738,7 @@ msgid "Network drive mapping is not yet implemented on this platform."
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:484
-#: src/atbcmder/ui/network_connection_dialog.py:563
+#: src/atbcmder/ui/network_connection_dialog.py:566
 msgid "Network socket timeout in seconds"
 msgstr ""
 
@@ -10026,7 +10030,7 @@ msgid ""
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:638
-#: src/atbcmder/ui/network_connection_dialog.py:1026
+#: src/atbcmder/ui/network_connection_dialog.py:1031
 msgid ""
 "No authorization token found for %s. Please click 'Log in with Browser...'."
 msgstr ""
@@ -10199,8 +10203,8 @@ msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:638
 #: src/atbcmder/ui/network_connection_dialog.py:428
-#: src/atbcmder/ui/network_connection_dialog.py:714
-#: src/atbcmder/ui/network_connection_dialog.py:1026
+#: src/atbcmder/ui/network_connection_dialog.py:719
+#: src/atbcmder/ui/network_connection_dialog.py:1031
 msgid "Not Authorized"
 msgstr ""
 
@@ -10275,12 +10279,12 @@ msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid Client ID."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:743
+#: src/atbcmder/ui/network_connection_dialog.py:748
 msgid "OAuth Credentials Required"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:434
-#: src/atbcmder/ui/network_connection_dialog.py:547
+#: src/atbcmder/ui/network_connection_dialog.py:550
 msgid "OAuth:"
 msgstr ""
 
@@ -10490,7 +10494,7 @@ msgstr ""
 msgid "Open With"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:661
+#: src/atbcmder/ui/network_connection_dialog.py:666
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
 "Create an app with Scoped access and Full Dropbox access;\n"
@@ -10501,7 +10505,7 @@ msgid ""
 "Copy the generated App Key and App Secret."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:639
+#: src/atbcmder/ui/network_connection_dialog.py:644
 msgid ""
 "Open [Google Cloud Console Credentials](https://console.cloud.go"
 "ogle.com/apis/credentials);\n"
@@ -10789,9 +10793,9 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:1049
 #: src/atbcmder/ui/main_window.py:1448
 #: src/atbcmder/ui/copy_dialog.py:104
-#: src/atbcmder/ui/copy_dialog.py:152
-#: src/atbcmder/ui/copy_dialog.py:409
-#: src/atbcmder/ui/copy_dialog.py:414
+#: src/atbcmder/ui/copy_dialog.py:148
+#: src/atbcmder/ui/copy_dialog.py:405
+#: src/atbcmder/ui/copy_dialog.py:410
 #: src/atbcmder/ui/options/page_quicksearch.py:102
 msgid "Options"
 msgstr ""
@@ -10896,10 +10900,10 @@ msgid "Overlapping Directories"
 msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:1055
-#: src/atbcmder/ui/copy_dialog.py:162
-#: src/atbcmder/ui/copy_dialog.py:170
-#: src/atbcmder/ui/copy_dialog.py:417
-#: src/atbcmder/ui/copy_dialog.py:423
+#: src/atbcmder/ui/copy_dialog.py:158
+#: src/atbcmder/ui/copy_dialog.py:166
+#: src/atbcmder/ui/copy_dialog.py:413
+#: src/atbcmder/ui/copy_dialog.py:419
 #: src/atbcmder/ui/dialogs.py:456
 #: src/atbcmder/ui/dialogs.py:526
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:104
@@ -10911,7 +10915,7 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:2519
 #: src/atbcmder/ui/image_editor.py:2557
 #: src/atbcmder/ui/image_editor.py:2634
-#: src/atbcmder/ui/network_connection_dialog.py:1111
+#: src/atbcmder/ui/network_connection_dialog.py:1116
 #: src/atbcmder/ui/options/page_operations.py:40
 #: src/atbcmder/ui/options/page_operations.py:48
 #: src/atbcmder/ui/options/page_operations.py:160
@@ -10934,8 +10938,8 @@ msgstr ""
 msgid "Overwrite Original"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:162
-#: src/atbcmder/ui/copy_dialog.py:417
+#: src/atbcmder/ui/copy_dialog.py:158
+#: src/atbcmder/ui/copy_dialog.py:413
 #: src/atbcmder/ui/options/page_operations.py:40
 #: src/atbcmder/ui/options/page_operations.py:162
 msgid "Overwrite older"
@@ -11055,7 +11059,7 @@ msgid "Parse error: %s"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:470
-#: src/atbcmder/ui/network_connection_dialog.py:555
+#: src/atbcmder/ui/network_connection_dialog.py:558
 msgid "Passive mode (PASV)"
 msgstr ""
 
@@ -11082,7 +11086,7 @@ msgstr ""
 #: src/atbcmder/ui/archive_dlg.py:790
 #: src/atbcmder/ui/archive_dlg.py:1244
 #: src/atbcmder/ui/network_connection_dialog.py:441
-#: src/atbcmder/ui/network_connection_dialog.py:545
+#: src/atbcmder/ui/network_connection_dialog.py:548
 msgid "Password:"
 msgstr ""
 
@@ -11140,7 +11144,7 @@ msgid "Path relative to:"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:405
-#: src/atbcmder/ui/network_connection_dialog.py:537
+#: src/atbcmder/ui/network_connection_dialog.py:540
 msgid "Path to private key (~/.ssh/id_rsa, optional)"
 msgstr ""
 
@@ -11308,7 +11312,7 @@ msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:634
-#: src/atbcmder/ui/network_connection_dialog.py:1022
+#: src/atbcmder/ui/network_connection_dialog.py:1027
 msgid ""
 "Please log in with browser to authorize your account before connecting."
 msgstr ""
@@ -11353,8 +11357,8 @@ msgid "Polling interval (seconds):"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:439
-#: src/atbcmder/ui/network_connection_dialog.py:544
-#: src/atbcmder/ui/network_connection_dialog.py:1035
+#: src/atbcmder/ui/network_connection_dialog.py:547
+#: src/atbcmder/ui/network_connection_dialog.py:1040
 msgid "Port:"
 msgstr ""
 
@@ -11573,7 +11577,7 @@ msgid "Priority"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:410
-#: src/atbcmder/ui/network_connection_dialog.py:539
+#: src/atbcmder/ui/network_connection_dialog.py:542
 msgid "Private Key:"
 msgstr ""
 
@@ -11649,7 +11653,7 @@ msgid "Protected data"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:437
-#: src/atbcmder/ui/network_connection_dialog.py:542
+#: src/atbcmder/ui/network_connection_dialog.py:545
 msgid "Protocol:"
 msgstr ""
 
@@ -11679,12 +11683,12 @@ msgstr ""
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:379
+#: src/atbcmder/ui/copy_dialog.py:375
 #: src/atbcmder/ui/queue_viewer_format.py:110
 msgid "Queue #%d"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:377
+#: src/atbcmder/ui/copy_dialog.py:373
 msgid "Queue #%d (%d active)"
 msgstr ""
 
@@ -11849,7 +11853,7 @@ msgstr ""
 msgid "Re&verse Order"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:712
+#: src/atbcmder/ui/network_connection_dialog.py:717
 msgid "Re-authorize..."
 msgstr ""
 
@@ -11899,8 +11903,8 @@ msgstr ""
 #: src/atbcmder/ui/archive_dlg.py:443
 #: src/atbcmder/ui/archive_dlg.py:808
 #: src/atbcmder/ui/archive_dlg.py:875
-#: src/atbcmder/ui/search_dlg.py:191
-#: src/atbcmder/ui/search_dlg.py:437
+#: src/atbcmder/ui/search_dlg.py:189
+#: src/atbcmder/ui/search_dlg.py:435
 #: src/atbcmder/ui/sync_dirs_dlg.py:1519
 #: src/atbcmder/ui/split_link_dlg.py:369
 #: src/atbcmder/ui/split_link_dlg.py:647
@@ -12063,7 +12067,7 @@ msgid "Regex"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:119
-#: src/atbcmder/ui/search_dlg.py:639
+#: src/atbcmder/ui/search_dlg.py:637
 msgid "Regular Expression"
 msgstr ""
 
@@ -12132,7 +12136,7 @@ msgstr ""
 #: src/atbcmder/ui/network_password_dialog.py:138
 #: src/atbcmder/ui/network_password_dialog.py:199
 #: src/atbcmder/ui/network_connection_dialog.py:415
-#: src/atbcmder/ui/network_connection_dialog.py:540
+#: src/atbcmder/ui/network_connection_dialog.py:543
 msgid "Remember password (stored in system keychain)"
 msgstr ""
 
@@ -12152,7 +12156,7 @@ msgid "Remnant Path"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:442
-#: src/atbcmder/ui/network_connection_dialog.py:546
+#: src/atbcmder/ui/network_connection_dialog.py:549
 msgid "Remote Path:"
 msgstr ""
 
@@ -12229,8 +12233,8 @@ msgstr ""
 msgid "Rename Templates"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:163
-#: src/atbcmder/ui/copy_dialog.py:418
+#: src/atbcmder/ui/copy_dialog.py:159
+#: src/atbcmder/ui/copy_dialog.py:414
 #: src/atbcmder/ui/options/page_operations.py:41
 #: src/atbcmder/ui/options/page_operations.py:163
 msgid "Rename copied"
@@ -12312,8 +12316,8 @@ msgstr ""
 msgid "Resave on the last Favorite Tabs loaded"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:194
-#: src/atbcmder/ui/copy_dialog.py:432
+#: src/atbcmder/ui/copy_dialog.py:190
+#: src/atbcmder/ui/copy_dialog.py:428
 #: src/atbcmder/ui/options/page_operations.py:175
 msgid "Reserve space"
 msgstr ""
@@ -12676,7 +12680,7 @@ msgid "SMB VFS"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:651
-#: src/atbcmder/ui/network_connection_dialog.py:1043
+#: src/atbcmder/ui/network_connection_dialog.py:1048
 msgid ""
 "SMB connection requires a share name in Remote Path.\n"
 "Example: /NASPool or /share"
@@ -12697,7 +12701,7 @@ msgid "SSH host key rejected for %s. Connection aborted."
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:468
-#: src/atbcmder/ui/network_connection_dialog.py:553
+#: src/atbcmder/ui/network_connection_dialog.py:556
 msgid "SSL/TLS:"
 msgstr ""
 
@@ -12811,8 +12815,8 @@ msgstr ""
 msgid "Save Command Line History"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:937
-#: src/atbcmder/ui/network_connection_dialog.py:963
+#: src/atbcmder/ui/network_connection_dialog.py:942
+#: src/atbcmder/ui/network_connection_dialog.py:968
 msgid "Save Connection"
 msgstr ""
 
@@ -12950,8 +12954,8 @@ msgstr ""
 msgid "Save tab"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:241
-#: src/atbcmder/ui/copy_dialog.py:440
+#: src/atbcmder/ui/copy_dialog.py:237
+#: src/atbcmder/ui/copy_dialog.py:436
 msgid "Save these options as default"
 msgstr ""
 
@@ -12991,7 +12995,7 @@ msgid "SaveTabs"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:699
-#: src/atbcmder/ui/network_connection_dialog.py:1124
+#: src/atbcmder/ui/network_connection_dialog.py:1129
 #: src/atbcmder/ui/universal_viewer/email_panel.py:533
 msgid "Saved"
 msgstr ""
@@ -13219,7 +13223,7 @@ msgstr ""
 msgid "Search files"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:433
+#: src/atbcmder/ui/search_dlg.py:431
 msgid "Search finished. %d %s found."
 msgstr ""
 
@@ -13232,8 +13236,8 @@ msgstr ""
 msgid "Search for files"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:146
-#: src/atbcmder/ui/search_dlg.py:645
+#: src/atbcmder/ui/search_dlg.py:143
+#: src/atbcmder/ui/search_dlg.py:643
 msgid "Search for text:"
 msgstr ""
 
@@ -13254,7 +13258,7 @@ msgid "Search in Previous Item"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:114
-#: src/atbcmder/ui/search_dlg.py:640
+#: src/atbcmder/ui/search_dlg.py:638
 msgid "Search in directory:"
 msgstr ""
 
@@ -13271,7 +13275,7 @@ msgstr ""
 msgid "Search scope is not a directory: %s"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:425
+#: src/atbcmder/ui/search_dlg.py:423
 msgid "Search stopped. %d %s found."
 msgstr ""
 
@@ -13564,11 +13568,11 @@ msgstr ""
 msgid "Select Right Directory"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:576
+#: src/atbcmder/ui/network_connection_dialog.py:579
 msgid "Select SSH Private Key"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:310
+#: src/atbcmder/ui/search_dlg.py:308
 msgid "Select Search Start Directory"
 msgstr ""
 
@@ -13683,7 +13687,7 @@ msgstr ""
 msgid "Select by Size"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:348
+#: src/atbcmder/ui/copy_dialog.py:344
 msgid "Select destination"
 msgstr ""
 
@@ -14012,7 +14016,7 @@ msgid "Share"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:650
-#: src/atbcmder/ui/network_connection_dialog.py:1042
+#: src/atbcmder/ui/network_connection_dialog.py:1047
 msgid "Share Name Required"
 msgstr ""
 
@@ -14420,6 +14424,10 @@ msgstr ""
 msgid "Show hidden path segments"
 msgstr ""
 
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr ""
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:224
 #: src/atbcmder/ui/sync_dirs_dlg.py:1660
 msgid ""
@@ -14749,12 +14757,12 @@ msgid "Size: %s bytes"
 msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:1056
-#: src/atbcmder/ui/copy_dialog.py:162
-#: src/atbcmder/ui/copy_dialog.py:170
-#: src/atbcmder/ui/copy_dialog.py:176
-#: src/atbcmder/ui/copy_dialog.py:417
+#: src/atbcmder/ui/copy_dialog.py:158
+#: src/atbcmder/ui/copy_dialog.py:166
+#: src/atbcmder/ui/copy_dialog.py:172
+#: src/atbcmder/ui/copy_dialog.py:413
+#: src/atbcmder/ui/copy_dialog.py:419
 #: src/atbcmder/ui/copy_dialog.py:423
-#: src/atbcmder/ui/copy_dialog.py:427
 #: src/atbcmder/ui/dialogs.py:398
 #: src/atbcmder/ui/dialogs.py:426
 #: src/atbcmder/ui/dialogs.py:460
@@ -15137,8 +15145,8 @@ msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:815
 #: src/atbcmder/ui/archive_dlg.py:1248
-#: src/atbcmder/ui/copy_dialog.py:144
-#: src/atbcmder/ui/copy_dialog.py:413
+#: src/atbcmder/ui/copy_dialog.py:140
+#: src/atbcmder/ui/copy_dialog.py:409
 #: src/atbcmder/ui/split_link_dlg.py:376
 #: src/atbcmder/ui/split_link_dlg.py:648
 #: src/atbcmder/ui/options/page_hotkeys.py:91
@@ -15246,7 +15254,7 @@ msgstr ""
 msgid "Stopping search before moving to Trash..."
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:421
+#: src/atbcmder/ui/search_dlg.py:419
 msgid "Stopping search..."
 msgstr ""
 
@@ -15339,7 +15347,7 @@ msgstr ""
 msgid "Success"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:781
+#: src/atbcmder/ui/network_connection_dialog.py:786
 msgid "Successfully authorized account: %s"
 msgstr ""
 
@@ -15816,8 +15824,8 @@ msgstr ""
 msgid "Terminate Process (SIGTERM)"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:1097
-#: src/atbcmder/ui/network_connection_dialog.py:1099
+#: src/atbcmder/ui/network_connection_dialog.py:1102
+#: src/atbcmder/ui/network_connection_dialog.py:1104
 #: src/atbcmder/core/commands/dummy_i18n.py:380
 #: cmd:cm_Test:0
 msgid "Test"
@@ -15836,9 +15844,9 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:452
 #: src/atbcmder/ui/connection_manager_dialog.py:536
 #: src/atbcmder/ui/connection_manager_dialog.py:774
-#: src/atbcmder/ui/network_connection_dialog.py:934
-#: src/atbcmder/ui/network_connection_dialog.py:962
-#: src/atbcmder/ui/network_connection_dialog.py:1095
+#: src/atbcmder/ui/network_connection_dialog.py:939
+#: src/atbcmder/ui/network_connection_dialog.py:967
+#: src/atbcmder/ui/network_connection_dialog.py:1100
 msgid "Test Connection"
 msgstr ""
 
@@ -15859,7 +15867,7 @@ msgstr ""
 msgid "Testing Model API..."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:1071
+#: src/atbcmder/ui/network_connection_dialog.py:1076
 msgid "Testing..."
 msgstr ""
 
@@ -16184,7 +16192,7 @@ msgid "Tiled Anti-Copy"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:485
-#: src/atbcmder/ui/network_connection_dialog.py:564
+#: src/atbcmder/ui/network_connection_dialog.py:567
 msgid "Timeout:"
 msgstr ""
 
@@ -16197,7 +16205,7 @@ msgid "Title:"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:87
-#: src/atbcmder/ui/copy_dialog.py:408
+#: src/atbcmder/ui/copy_dialog.py:404
 #: src/atbcmder/ui/universal_viewer/email_panel.py:406
 msgid "To:"
 msgstr ""
@@ -17020,7 +17028,7 @@ msgid "Use internal command"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:472
-#: src/atbcmder/ui/network_connection_dialog.py:556
+#: src/atbcmder/ui/network_connection_dialog.py:559
 msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
 msgstr ""
 
@@ -17049,7 +17057,7 @@ msgstr ""
 #: src/atbcmder/ui/network_password_dialog.py:117
 #: src/atbcmder/ui/network_password_dialog.py:195
 #: src/atbcmder/ui/network_connection_dialog.py:440
-#: src/atbcmder/ui/network_connection_dialog.py:689
+#: src/atbcmder/ui/network_connection_dialog.py:694
 msgid "Username:"
 msgstr ""
 
@@ -17074,7 +17082,7 @@ msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:467
-#: src/atbcmder/ui/network_connection_dialog.py:552
+#: src/atbcmder/ui/network_connection_dialog.py:555
 msgid "Validate server SSL/TLS certificates against trusted authorities"
 msgstr ""
 
@@ -17113,12 +17121,12 @@ msgid "Verify File"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:465
-#: src/atbcmder/ui/network_connection_dialog.py:551
+#: src/atbcmder/ui/network_connection_dialog.py:554
 msgid "Verify SSL certificate"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:220
-#: src/atbcmder/ui/copy_dialog.py:439
+#: src/atbcmder/ui/copy_dialog.py:216
+#: src/atbcmder/ui/copy_dialog.py:435
 #: src/atbcmder/ui/options/page_operations.py:185
 msgid "Verify after copy"
 msgstr ""
@@ -17161,8 +17169,8 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:210
-#: src/atbcmder/ui/search_dlg.py:654
+#: src/atbcmder/ui/search_dlg.py:208
+#: src/atbcmder/ui/search_dlg.py:652
 msgid "View (F3)"
 msgstr ""
 
@@ -17367,7 +17375,7 @@ msgstr ""
 msgid "Wait time before open:"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:751
+#: src/atbcmder/ui/network_connection_dialog.py:756
 msgid "Waiting for browser authorization..."
 msgstr ""
 
@@ -17441,8 +17449,8 @@ msgstr ""
 msgid "What's New in ATBCmder"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:172
-#: src/atbcmder/ui/copy_dialog.py:422
+#: src/atbcmder/ui/copy_dialog.py:168
+#: src/atbcmder/ui/copy_dialog.py:418
 msgid "When &directory exists:"
 msgstr ""
 
@@ -17451,8 +17459,8 @@ msgstr ""
 msgid "When application is in the background"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:177
-#: src/atbcmder/ui/copy_dialog.py:426
+#: src/atbcmder/ui/copy_dialog.py:173
+#: src/atbcmder/ui/copy_dialog.py:422
 msgid "When cannot set &property:"
 msgstr ""
 
@@ -17464,8 +17472,8 @@ msgstr ""
 msgid "When directory exists:"
 msgstr ""
 
-#: src/atbcmder/ui/copy_dialog.py:165
-#: src/atbcmder/ui/copy_dialog.py:415
+#: src/atbcmder/ui/copy_dialog.py:161
+#: src/atbcmder/ui/copy_dialog.py:411
 msgid "When f&ile exists:"
 msgstr ""
 
@@ -17786,8 +17794,8 @@ msgstr ""
 msgid "cd: directory not found: %s"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:171
-#: src/atbcmder/ui/search_dlg.py:650
+#: src/atbcmder/ui/search_dlg.py:169
+#: src/atbcmder/ui/search_dlg.py:648
 msgid "days"
 msgstr ""
 
@@ -17799,11 +17807,11 @@ msgstr ""
 msgid "e.g. *.ext"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:284
+#: src/atbcmder/ui/search_dlg.py:282
 msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:286
+#: src/atbcmder/ui/search_dlg.py:284
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
 msgstr ""
 
@@ -17824,8 +17832,8 @@ msgid_plural "errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atbcmder/ui/search_dlg.py:424
-#: src/atbcmder/ui/search_dlg.py:432
+#: src/atbcmder/ui/search_dlg.py:422
+#: src/atbcmder/ui/search_dlg.py:430
 msgid "file"
 msgid_plural "files"
 msgstr[0] ""
@@ -17836,7 +17844,7 @@ msgid "gzip path:"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:389
-#: src/atbcmder/ui/network_connection_dialog.py:534
+#: src/atbcmder/ui/network_connection_dialog.py:537
 msgid "hostname or IP"
 msgstr ""
 
@@ -17903,7 +17911,7 @@ msgid "password"
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:401
-#: src/atbcmder/ui/network_connection_dialog.py:536
+#: src/atbcmder/ui/network_connection_dialog.py:539
 msgid "password (not stored unless 'Remember' is checked)"
 msgstr ""
 
@@ -17930,7 +17938,7 @@ msgstr ""
 #: src/atbcmder/ui/network_password_dialog.py:116
 #: src/atbcmder/ui/network_password_dialog.py:196
 #: src/atbcmder/ui/network_connection_dialog.py:396
-#: src/atbcmder/ui/network_connection_dialog.py:690
+#: src/atbcmder/ui/network_connection_dialog.py:695
 msgid "username"
 msgstr ""
 
@@ -18056,11 +18064,11 @@ msgstr ""
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:410
+#: src/atbcmder/ui/search_dlg.py:408
 msgid "⚡️ Spotlight searching..."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:711
+#: src/atbcmder/ui/network_connection_dialog.py:716
 msgid "✓ Authorized (%s)"
 msgstr ""
 

@@ -16023,3 +16023,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} otvara fasciklu ili arhivu pod kursorom u drugom panelu („..” otvara nadređenu fasciklu). Kada je isključeno, drugi panel samo prelazi u trenutnu fasciklu."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Još dugmića trake sa alatkama"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Prikaži skrivene dugmiće trake sa alatkama"

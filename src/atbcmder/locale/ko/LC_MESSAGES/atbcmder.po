@@ -15571,3 +15571,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} 키로 커서가 있는 폴더나 압축 파일을 다른 패널에서 엽니다(\"..\"는 상위 폴더를 엽니다). 끄면 다른 패널이 현재 폴더로만 전환됩니다."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "도구 모음 버튼 더 보기"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "숨겨진 도구 모음 버튼 표시"

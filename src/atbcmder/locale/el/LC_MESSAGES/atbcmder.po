@@ -16230,3 +16230,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "Το {keys} ανοίγει τον φάκελο ή το αρχείο συμπίεσης υπό τον κέρσορα στο άλλο πλαίσιο (το «..» ανοίγει τον γονικό φάκελο). Όταν είναι ανενεργό, το άλλο πλαίσιο απλώς μεταβαίνει στον τρέχοντα φάκελο."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Περισσότερα κουμπιά γραμμής εργαλείων"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Εμφάνιση κρυφών κουμπιών της γραμμής εργαλείων"

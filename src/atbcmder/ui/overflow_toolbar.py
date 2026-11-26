@@ -1,0 +1,217 @@
+"""Responsive toolbar overflow: hide what does not fit behind a chevron dropdown.
+
+Usage::
+
+    controller = OverflowController(toolbar)                  # a QToolBar
+    controller = OverflowController(row_widget, pinned=[edit]) # a QHBoxLayout row
+
+Items that no longer fit disappear from right to left and are listed, in their
+original order, in the menu of a trailing chevron button (``»``).  The chevron is
+shown only while something is hidden.  Plain actions keep their icon, text,
+tooltip, enabled/checked state, submenu and trigger because the very same
+``QAction`` is placed in the menu; plain buttons get a proxy action that clicks
+the real button.  Widgets that cannot live in a menu (line edits, spacers, status
+widgets) are pinned and never hidden.
+
+The container must receive its width from its parent (for example a toolbar in a
+``QMainWindow`` toolbar area, or a row with an expanding size policy); a row's
+minimum width is lowered so the parent can actually make it narrow.
+
+``QToolBar`` repopulation is tracked automatically.  After restructuring a row
+layout call :meth:`OverflowController.refresh`; a ``LayoutRequest`` also triggers
+a deferred recalculation.
+"""
+from __future__ import annotations
+
+from typing import Callable, Iterable, TypeVar
+
+from PySide6.QtCore import QEvent, QObject, Qt, QTimer
+from PySide6.QtGui import QAction, QActionEvent
+from PySide6.QtWidgets import QMenu, QToolBar, QToolButton, QWidget
+
+from ..core.i18n import safe_tr
+from .overflow_backends import RowBackend, ToolBarBackend
+from .overflow_items import OverflowItem, compute_hidden, populate_overflow_menu
+
+_T = TypeVar("_T")
+
+_RELAYOUT_EVENTS = {
+    QEvent.Type.FontChange,
+    QEvent.Type.StyleChange,
+    QEvent.Type.LayoutDirectionChange,
+}
+_GEOMETRY_EVENTS = {QEvent.Type.Resize, QEvent.Type.Show}
+_ACTION_EVENTS = {QEvent.Type.ActionAdded, QEvent.Type.ActionRemoved, QEvent.Type.ActionChanged}
+
+
+class OverflowButton(QToolButton):
+    """Chevron button that opens the menu of hidden toolbar items."""
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("ToolbarOverflowButton")
+        self.setAutoRaise(True)
+        self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+        self.setMenu(QMenu(self))
+        self._update_glyph()
+        self.retranslate_ui()
+
+    def _update_glyph(self) -> None:
+        rtl = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+        self.setText("«" if rtl else "»")
+
+    def retranslate_ui(self) -> None:
+        self.setToolTip(safe_tr("Show hidden toolbar buttons"))
+        self.setAccessibleName(safe_tr("More toolbar buttons"))
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
+        elif event.type() == QEvent.Type.LayoutDirectionChange:
+            self._update_glyph()
+        super().changeEvent(event)
+
+
+class OverflowController(QObject):
+    """Keep a toolbar or button row within its width using an overflow menu."""
+
+    def __init__(self, container: QWidget, *, pinned: Iterable[QWidget | QAction] = (),
+                 parent: QObject | None = None) -> None:
+        super().__init__(parent or container)
+        self.container = container
+        self.overflow_button = OverflowButton(container)
+        self._updating = False
+        self._mutating = False
+        pinned_ids = {id(obj) for obj in pinned}
+        self._pending_restore = False
+        self._pending_rebuild = False
+        self._timer = QTimer(self)
+        self._timer.setSingleShot(True)
+        self._timer.setInterval(0)
+        self._timer.timeout.connect(self._flush)
+        self._mutating = True
+        try:
+            if isinstance(container, QToolBar):
+                self._backend: ToolBarBackend | RowBackend = ToolBarBackend(
+                    container, self.overflow_button, pinned_ids)
+                container.iconSizeChanged.connect(self._schedule_refresh)
+                container.toolButtonStyleChanged.connect(self._schedule_refresh)
+                container.orientationChanged.connect(self._schedule_refresh)
+            else:
+                self._backend = RowBackend(container, self.overflow_button, pinned_ids)
+        finally:
+            self._mutating = False
+        self.overflow_button.menu().aboutToShow.connect(self._populate_menu)
+        container.installEventFilter(self)
+        try:
+            from ..core.theme_manager import ThemeManager
+            ThemeManager.instance().theme_changed.connect(self._schedule_refresh)
+        except (ImportError, RuntimeError):  # theming is optional for bare widgets in tests
+            pass
+        self.update()
+
+    # -- public API ------------------------------------------------------
+    def hidden_items(self) -> list[OverflowItem]:
+        """Items currently moved into the overflow menu, in original order."""
+        backend = self._backend
+        backend.prune()
+        if isinstance(backend, ToolBarBackend):
+            return [item for item in backend.items if item.action in backend.removed]
+        return [item for item in backend.items if item.widget in backend.hidden_widgets]
+
+    def refresh(self) -> None:
+        """Re-read the container's structure, re-measure everything and refit."""
+        self._pending_restore = self._pending_rebuild = True
+        self._flush()
+
+    def retranslate_ui(self) -> None:
+        self.overflow_button.retranslate_ui()
+
+    def update(self) -> None:
+        """Fit the current items into the available width."""
+        if self._updating or not self.container.isVisible():
+            return  # a Show event refits once the container has real geometry
+        self._updating = True
+        try:
+            backend = self._backend
+            backend.prune()
+            self._mutate(backend.ensure_chevron_last)
+            if not backend.is_horizontal():
+                self._mutate(backend.restore_all)
+                self._mutate(lambda: backend.set_chevron_visible(False))
+                return
+            if isinstance(backend, RowBackend):
+                self.container.setMinimumWidth(backend.minimum_width())
+            # A second pass re-measures actions that were just re-inserted, whose
+            # cached width may be stale after a text or icon change.
+            for _ in range(2):
+                entries = [(backend.measure(item), item.kind) for item in backend.items]
+                hidden = compute_hidden(entries, backend.available(), backend.spacing(),
+                                        backend.chevron_width())
+                reinserted = self._mutate(lambda h=hidden: backend.apply(h))
+                self._mutate(lambda h=hidden: backend.set_chevron_visible(bool(h)))
+                if not reinserted:
+                    break
+        finally:
+            self._updating = False
+
+    # -- internals -------------------------------------------------------
+    def _mutate(self, fn: Callable[[], _T]) -> _T:
+        """Run *fn* while ignoring the action/layout events it causes."""
+        previous, self._mutating = self._mutating, True
+        try:
+            return fn()
+        finally:
+            self._mutating = previous
+
+    def _schedule(self, *, rebuild: bool = False, restore: bool = False) -> None:
+        self._pending_rebuild |= rebuild
+        self._pending_restore |= restore
+        self._timer.start()
+
+    def _schedule_refresh(self, *_args: object) -> None:
+        """Fonts, styles, icon sizes or themes changed: every width must be re-measured."""
+        self._schedule(rebuild=True, restore=True)
+
+    def _flush(self) -> None:
+        self._timer.stop()
+        restore, rebuild = self._pending_restore, self._pending_rebuild
+        self._pending_restore = self._pending_rebuild = False
+        if rebuild:
+            self._mutate(self._backend.rebuild)
+        if restore:
+            self._mutate(self._backend.restore_all)
+            self._mutate(self._backend.rebuild)
+        self.update()
+
+    def _populate_menu(self) -> None:
+        populate_overflow_menu(self.overflow_button.menu(), self.hidden_items())
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if watched is self.container:
+            etype = event.type()
+            if etype in _GEOMETRY_EVENTS:
+                self.update()
+            elif etype in _RELAYOUT_EVENTS:
+                self._schedule_refresh()
+            elif etype == QEvent.Type.LayoutRequest and not self._mutating:
+                # Row children may have been added, removed or resized.
+                self._schedule(rebuild=isinstance(self._backend, RowBackend))
+            elif etype in _ACTION_EVENTS and not self._mutating:
+                self._on_action_event(event)  # type: ignore[arg-type]
+        return super().eventFilter(watched, event)
+
+    def _on_action_event(self, event: QActionEvent) -> None:
+        backend = self._backend
+        if not isinstance(backend, ToolBarBackend):
+            return
+        action = event.action()
+        if event.type() == QEvent.Type.ActionRemoved:
+            if action is backend.chevron_action:
+                # Only QToolBar.clear() removes our own action: forget what we hid.
+                backend.forget_removed()
+            else:
+                backend.drop(action)
+        # Enabled/checked/text changes only need a refit; structure changes a rebuild.
+        self._schedule(rebuild=event.type() != QEvent.Type.ActionChanged)

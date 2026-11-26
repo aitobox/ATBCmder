@@ -59,6 +59,8 @@ QToolButton::menu-indicator {{ image: url("{down}"); width: 8px; height: 8px; su
 QToolButton::menu-indicator:pressed, QToolButton::menu-indicator:open {{ top: 1px; }}
 #PanelNavigationRow QToolButton[popupMode="2"] {{ padding: 3px; }}
 #PanelNavigationRow QToolButton::menu-indicator {{ image: none; width: 0; }}
+#ToolbarOverflowButton, QToolBar #ToolbarOverflowButton {{ padding: 3px 6px; font-weight: 600; }}
+#ToolbarOverflowButton::menu-indicator {{ image: none; width: 0; }}
 QDialog QToolButton[popupMode="1"] {{ background: {t.surface}; border: 1px solid {t.separator}; border-radius: 6px; padding: 5px 30px 5px 14px; min-height: 20px; font-size: {control}pt; }}
 QDialog QToolButton[popupMode="1"]:hover {{ background: {t.hover}; border-color: {t.border}; }}
 QDialog QToolButton[popupMode="1"]:pressed {{ background: {t.inactive}; }}

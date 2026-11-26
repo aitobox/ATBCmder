@@ -16044,3 +16044,11 @@ msgid ""
 " panel (\"..\" opens the parent folder). When off, the other pan"
 "el just switches to the current folder."
 msgstr "{keys} otwiera folder lub archiwum pod kursorem w drugim panelu („..” otwiera folder nadrzędny). Gdy opcja jest wyłączona, drugi panel po prostu przechodzi do bieżącego folderu."
+
+#: src/atbcmder/ui/overflow_toolbar.py:64
+msgid "More toolbar buttons"
+msgstr "Więcej przycisków paska narzędzi"
+
+#: src/atbcmder/ui/overflow_toolbar.py:63
+msgid "Show hidden toolbar buttons"
+msgstr "Pokaż ukryte przyciski paska narzędzi"

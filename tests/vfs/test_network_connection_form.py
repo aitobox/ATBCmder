@@ -182,3 +182,49 @@ def test_rebuild_saved_connections_menu_all_scheme_icons(qapp):
     assert any("🔐 L_webdavs" in t for t in actions), f"Missing 🔐 for webdavs in {actions}"
     assert any("📦 L_dropbox" in t for t in actions), f"Missing 📦 for dropbox in {actions}"
     assert not any("🔌" in t for t in actions), f"Unexpected fallback icon 🔌 in {actions}"
+
+
+@pytest.mark.parametrize(
+    "scheme", ["ftp", "ftps", "sftp", "smb", "webdav", "webdavs", "gdrive", "dropbox"]
+)
+def test_connection_details_title_stays_compact_and_top_aligned(qapp, scheme):
+    """Issue #256: short forms (cloud schemes) must not stretch the title label.
+
+    Surplus vertical space belongs below the form, not around "Connection Details".
+    """
+    with patch("atbcmder.vfs.connection_manager.ConnectionManager.get_password", return_value=""), \
+         patch("atbcmder.vfs.connection_manager.ConnectionManager.get_client_credentials", return_value=("", "")), \
+         patch("atbcmder.vfs.connection_manager.ConnectionManager.list_connections", return_value=[]):
+        dlg = ConnectionManagerDialog()
+        dlg.resize(760, 640)
+        dlg.show()
+        dlg._edit.scheme_combo.setCurrentText(scheme)
+        qapp.processEvents()
+
+        title = dlg._edit._title_label
+        assert title.height() <= title.sizeHint().height() + 4
+        assert title.y() <= 4
+        # Form rows sit directly under the title/separator, not pushed down.
+        assert dlg._edit.label_edit.mapTo(dlg._edit, dlg._edit.label_edit.rect().topLeft()).y() \
+            < title.sizeHint().height() + 40
+        # Hidden rows (password, private key, ...) must not leave gaps between
+        # the visible Username/Account and Remote Path rows.
+        edit = dlg._edit
+        if scheme != "sftp":
+            gap = edit.path_edit.mapTo(edit, edit.path_edit.rect().topLeft()).y() \
+                - edit.user_edit.mapTo(edit, edit.user_edit.rect().topLeft()).y()
+            visible_between = 1 if scheme not in ("gdrive", "dropbox") else 0  # password row
+            assert gap < (2 + visible_between) * edit.user_edit.height() + 4
+        dlg.close()
+        dlg.deleteLater()
+
+        quick = NetworkConnectionDialog()
+        quick.resize(560, 700)
+        quick.show()
+        quick.form.scheme_combo.setCurrentText(scheme)
+        qapp.processEvents()
+        form = quick.form
+        assert form.label_edit.mapTo(form, form.label_edit.rect().topLeft()).y() \
+            < form.label_edit.sizeHint().height() + 20
+        quick.close()
+        quick.deleteLater()

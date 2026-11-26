@@ -28,7 +28,7 @@ def test_explicit_theme_tokens_survive_native_notification(qapp, fake_appearance
     assert manager.tokens() == before
 
 
-@pytest.mark.parametrize("part", ["hud", "status_icon", "navigation_icon"])
+@pytest.mark.parametrize("part", ["hud", "status_icon"])
 def test_persistent_controls_refresh_with_appearance(qapp, qtbot, monkeypatch, fake_appearance_provider, part):
     manager = ThemeManager(appearance_provider=fake_appearance_provider)
     monkeypatch.setattr(ThemeManager, "_instance", manager)
@@ -39,8 +39,7 @@ def test_persistent_controls_refresh_with_appearance(qapp, qtbot, monkeypatch, f
     if part == "hud":
         assert manager.tokens().secondary in window.status_bar_widget.cpu_tag.styleSheet()
     else:
-        widget, symbol = ((window.status_bar_widget.compact_button, "opt-general") if part == "status_icon"
-                          else (window.left_panel.btn_navigation, "more"))
+        widget, symbol = window.status_bar_widget.compact_button, "opt-general"
         assert widget.icon().pixmap(18, 18).toImage() == get_action_icon(None, symbol, 18).pixmap(18, 18).toImage()
 
 

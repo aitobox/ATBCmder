@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
     QPushButton, QDialog, QTableWidget, QTableWidgetItem, QHeaderView
 )
 
+from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.thumbnail_manager import SUPPORTED_EXTENSIONS
@@ -386,6 +387,7 @@ class ImagePanel(BaseViewerPanel):
                 btn.setIconSize(QSize(16, 16))
             t_layout.addWidget(btn)
 
+        self._toolbar_overflow = OverflowController(self.toolbar)
         self.toolbar.hide()  # Initial hide
 
         # Info bar at bottom
@@ -629,11 +631,20 @@ class ImagePanel(BaseViewerPanel):
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
         # Re-center toolbar overlay at the bottom of the view
-        tb_w = self.toolbar.sizeHint().width()
+        tb_w = min(self._toolbar_natural_width(), max(self.view.width() - 20, 0))
+        tb_w = max(tb_w, self.toolbar.minimumWidth())
         tb_h = self.toolbar.sizeHint().height()
         x = (self.view.width() - tb_w) // 2
         y = self.view.height() - tb_h - 20
         self.toolbar.setGeometry(x, y, tb_w, tb_h)
+
+    def _toolbar_natural_width(self) -> int:
+        """Overlay width with every button shown, even those now in the overflow menu."""
+        layout = self.toolbar.layout()
+        widths = [w for _item, w in self._toolbar_overflow.item_widths() if w > 0]
+        margins = layout.contentsMargins()
+        return (margins.left() + margins.right() + sum(widths)
+                + max(layout.spacing(), 0) * max(len(widths) - 1, 0))
 
     def enterEvent(self, event) -> None:
         if self._is_loaded:

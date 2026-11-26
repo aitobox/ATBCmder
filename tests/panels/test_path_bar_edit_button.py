@@ -174,11 +174,17 @@ def test_btn_edit_path_position_and_compact_visibility_across_themes(qtbot, tmp_
             idx_up = nav_layout.indexOf(panel.btn_up)
             assert idx_edit >= 0 and idx_up == idx_edit + 1
 
+            # Narrowing collapses buttons right-to-left into the overflow dropdown; the
+            # edit-path button is first in the row, so it is the last one to go.
             panel.resize(500, 600)
             qtbot.wait(20)
+            panel._nav_overflow.update()
+            buttons = [panel.btn_edit_path, panel.btn_up, panel.btn_home, panel.btn_root,
+                       panel.btn_hotlist, panel.btn_history, panel.btn_equal]
+            hidden = [item.widget for item in panel._nav_overflow.hidden_items()]
+            assert hidden == buttons[len(buttons) - len(hidden):]
             assert panel.btn_edit_path.isVisible() is True
-            assert panel.btn_up.isVisible() is True
-            assert panel.btn_home.isVisible() is False
+            assert panel._nav_overflow.overflow_button.isVisible() is bool(hidden)
         else:
             drive_layout = panel.drive_layout
             idx_edit = drive_layout.indexOf(panel.btn_edit_path)

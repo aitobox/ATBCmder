@@ -88,7 +88,18 @@ def compute_hidden(entries: Sequence[tuple[int, ItemKind]], available: int,
 
 
 def _button_text(button: QAbstractButton) -> str:
-    return button.text() or button.toolTip() or button.accessibleName() or button.objectName()
+    """Menu label for a plain button.
+
+    Glyph captions such as ``◀``, ``A-`` or ``1:1`` mean nothing in a menu, so the
+    accessible name wins, then a caption with real words, then the first tooltip line.
+    """
+    text = button.text()
+    if button.accessibleName():
+        return button.accessibleName()
+    if sum(ch.isalpha() for ch in text) >= 2:
+        return text
+    tip_lines = button.toolTip().strip().splitlines()
+    return (tip_lines[0].strip() if tip_lines else "") or text or button.objectName()
 
 
 def _proxy_for_button(button: QAbstractButton, menu: QMenu) -> QAction:

@@ -36,6 +36,7 @@ from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
 from .icons import get_symbol_icon
+from .overflow_toolbar import OverflowController
 from ..core.theme_manager import ThemeManager
 from ..utils.path_utils import normalize_entered_path, real_home
 from ..utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
@@ -297,6 +298,8 @@ class FilePanel(QWidget):
         self.drive_container = QWidget(self)
         self.drive_container.setObjectName("DriveContainer")
         self.drive_container.setLayout(self.drive_layout)
+        # Shortcut buttons that do not fit collapse into a rightmost dropdown (#276).
+        self._drive_overflow = OverflowController(self.drive_container)
         
         # Initialize drives list
         self._refresh_drive_list()
@@ -335,7 +338,6 @@ class FilePanel(QWidget):
 
     def _apply_header_layout(self, theme: str) -> None:
         """Move existing controls between hosts without touching file models."""
-        from .utils import get_action_icon
         if not hasattr(self, "_navigation_row"):
             self._navigation_row = QWidget(self)
             self._navigation_row.setObjectName("PanelNavigationRow")
@@ -343,14 +345,8 @@ class FilePanel(QWidget):
             nav = QHBoxLayout(self._navigation_row)
             nav.setContentsMargins(0, 2, 0, 2)
             nav.setSpacing(2)
-            self.btn_navigation = QToolButton(self._navigation_row)
-            self.btn_navigation.setIcon(get_action_icon(None, "more", size=18))
-            self.btn_navigation.setFixedSize(28, 28)
-            self.btn_navigation.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-            self._navigation_menu = QMenu(self.btn_navigation)
-            self.btn_navigation.setMenu(self._navigation_menu)
+            self._nav_overflow = OverflowController(self._navigation_row)
             self._header_theme = None
-        self.btn_navigation.setIcon(get_action_icon(None, "more", size=18))
         buttons = (self.btn_edit_path, self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal)
         if theme == "stylish":
             self.tab_bar.setElideMode(Qt.TextElideMode.ElideRight)
@@ -359,7 +355,8 @@ class FilePanel(QWidget):
             self._navigation_row.layout().insertWidget(0, self.breadcrumb_bar, 1)
             for button in buttons:
                 self._navigation_row.layout().addWidget(button)
-            self._navigation_row.layout().addWidget(self.btn_navigation)
+                # The drive bar's controller may have collapsed it; the new host decides.
+                button.show()
             self.status_container.layout().addWidget(self.storage_meter)
             self.status_container.layout().addWidget(self.loading_bar)
             self.status_container.layout().addWidget(self.bg_ops_container)
@@ -385,6 +382,8 @@ class FilePanel(QWidget):
             self.breadcrumb_bar.show()
         self._header_theme = theme
         self._update_header_compactness()
+        self._drive_overflow.refresh()
+        self._nav_overflow.refresh()
         self.retranslate_ui()
 
     def _attach_navigation_row(self, tab: FilePanelTab) -> None:
@@ -405,18 +404,27 @@ class FilePanel(QWidget):
         self.breadcrumb_bar.show()
 
     def _update_header_compactness(self) -> None:
-        if not hasattr(self, "btn_navigation") or ThemeManager.instance().get_theme() != "stylish":
+        """Size the drive combo and storage meter; button overflow is the controllers' job."""
+        if not hasattr(self, "_nav_overflow") or ThemeManager.instance().get_theme() != "stylish":
             return
         compact = self.width() < 560
         self.drive_combo.setMinimumWidth(80 if compact else 100)
         self.drive_combo.setMaximumWidth(120 if compact else 180)
-        for button in (self.btn_edit_path, self.btn_up):
-            button.show()
-        for button in (self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal):
-            button.setVisible(not compact)
-        self.btn_navigation.setVisible(compact)
         if hasattr(self.storage_meter, "set_compact"):
             self.storage_meter.set_compact(compact)
+
+    def _header_anchor(self, button: QWidget) -> QWidget:
+        """Widget a header popup opens below: *button*, else the chevron it collapsed into."""
+        if button.isVisible():
+            return button
+        for name in ("_nav_overflow", "_drive_overflow"):
+            controller = getattr(self, name, None)
+            if controller is not None and controller.overflow_button.isVisible():
+                return controller.overflow_button
+        for widget in (self.breadcrumb_bar, self.path_edit):
+            if widget.isVisible():
+                return widget
+        return self
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
@@ -439,19 +447,11 @@ class FilePanel(QWidget):
         fallback = (tr("Enter Full Path and Go"),
                     tr("Go to Parent Directory"), tr("Go to Home Directory."), tr("Go to Root Directory"),
                     tr("Directory Hotlist"), tr("Directory History List"), tr("Target Equal Source"))
-        nav_menu = getattr(self, "_navigation_menu", None)
-        if nav_menu is not None:
-            self.btn_navigation.setAccessibleName(tr("Navigation"))
-            self.btn_navigation.setToolTip(tr("Navigation"))
-            nav_menu.clear()
         for (button, command), label in zip(commands, fallback, strict=True):
             data = get_tooltip_data(command)
             button.setAccessibleName(data.title if data else label)
             if data:
                 button.setAccessibleDescription(data.description)
-            if nav_menu is not None:
-                action = nav_menu.addAction(button.icon(), button.accessibleName())
-                action.triggered.connect(button.click)
         self.btn_edit_path.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type a full path and press Enter to jump.")))
         self.btn_up.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)\nOr double-click '..' at the top of the file list.")))
         self.btn_home.setToolTip(tr("Go to Home Directory."))
@@ -906,7 +906,7 @@ class FilePanel(QWidget):
             lambda: self.window().cmd_WorkWithDirectoryHotlist() if hasattr(self.window(), "cmd_WorkWithDirectoryHotlist") else None
         )
         
-        anchor = self.btn_hotlist if self.btn_hotlist.isVisible() else getattr(self, "btn_navigation", self.btn_hotlist)
+        anchor = self._header_anchor(self.btn_hotlist)
         self._hotlist_popup.show_below(anchor, self)
         return self._hotlist_popup
 
@@ -955,10 +955,7 @@ class FilePanel(QWidget):
                     )
 
         # Pop up below the history button if available, otherwise below path_edit
-        if hasattr(self, 'btn_history'):
-            ref_widget = self.btn_history
-        else:
-            ref_widget = self.path_edit
+        ref_widget = self._header_anchor(self.btn_history)
         pos = ref_widget.mapToGlobal(ref_widget.rect().bottomLeft())
         if non_blocking:
             menu.popup(pos)

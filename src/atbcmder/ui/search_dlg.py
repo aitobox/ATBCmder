@@ -140,11 +140,9 @@ class SearchDialog(QDialog):
         self.content_input.setPlaceholderText(tr("Find text inside files..."))
         self.case_sensitive_cb = QCheckBox(tr("Case sensitive content search"), self.adv_group)
         
-        content_layout = QVBoxLayout()
-        content_layout.addWidget(self.content_input)
-        content_layout.addWidget(self.case_sensitive_cb)
         self.label_search_text = QLabel(tr("Search for text:"))
-        adv_form.addRow(self.label_search_text, content_layout)
+        adv_form.addRow(self.label_search_text, self.content_input)
+        adv_form.addRow("", self.case_sensitive_cb)
         
         # Size filter
         size_layout = QHBoxLayout()

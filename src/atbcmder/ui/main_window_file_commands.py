@@ -170,6 +170,9 @@ class FileCommandsMixin:
 
     def cmd_Refresh(self) -> None:
         if self.active_panel and self.active_panel.current_model():
+            # A manual refresh shows the full listing again (issue #254);
+            # watcher refreshes call model.refresh() directly and keep it.
+            self.active_panel.clear_quick_filter()
             self.active_panel.current_model().refresh()
 
     def _apply_options_changes(self) -> None:

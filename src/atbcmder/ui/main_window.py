@@ -844,6 +844,8 @@ class MainWindow(
         ):
             action = QWidgetAction(self.main_toolbar)
             action.setProperty("toolbar_aux", True)
+            # Decorative spacer: no label, and assistive tech should skip it.
+            action.setProperty("toolbar_spacer", widget is spacer)
             action.setDefaultWidget(widget)
             action.setText(label)
             if callback:

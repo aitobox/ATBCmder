@@ -110,6 +110,7 @@ class OverflowController(QObject):
         finally:
             self._mutating = False
         self.overflow_button.menu().aboutToShow.connect(self._populate_menu)
+        self._label_chevron_action()
         container.installEventFilter(self)
         try:
             from ..core.theme_manager import ThemeManager
@@ -150,6 +151,14 @@ class OverflowController(QObject):
 
     def retranslate_ui(self) -> None:
         self.overflow_button.retranslate_ui()
+        self._label_chevron_action()
+
+    def _label_chevron_action(self) -> None:
+        """Give the chevron's toolbar action the button's label, for menus and accessibility."""
+        action = self.chevron_action
+        if action is not None:
+            action.setText(self.overflow_button.accessibleName())
+            action.setToolTip(self.overflow_button.toolTip())
 
     def update(self) -> None:
         """Fit the current items into the available width."""

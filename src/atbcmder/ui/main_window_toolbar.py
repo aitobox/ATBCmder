@@ -73,7 +73,8 @@ class ToolbarMixin:
                 elif item.item_type == "spacer":
                     spacer = QWidget()
                     spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-                    self.main_toolbar.addWidget(spacer)
+                    # Decorative spacer: no label, and assistive tech should skip it.
+                    self.main_toolbar.addWidget(spacer).setProperty("toolbar_spacer", True)
                 else:
                     action = self._create_toolbar_action(item, self)
                     if action:

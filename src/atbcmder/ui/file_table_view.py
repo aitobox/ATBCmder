@@ -5,6 +5,7 @@ Split out of ``file_panel.py`` (issue #130).
 """
 from __future__ import annotations
 
+import datetime
 import logging
 import weakref
 
@@ -581,6 +582,21 @@ class FileTableView(QTableView):
         else:
             self._restore_fixed_widths()
 
+    def _date_column_width(self, fm: QFontMetrics | None = None) -> int:
+        """Width that fits a timestamp in the configured date format at the current font."""
+        fm = fm or QFontMetrics(self.font())
+        fmt = (
+            self._cfg.get("view", "datetime_format_long", default="")
+            or self._cfg.get("view", "date_format", default="%Y-%m-%d %H:%M")
+        )
+        # Wide sample: two-digit fields, a long month/weekday name, late hour.
+        sample_dt = datetime.datetime(2026, 9, 28, 23, 58, 58)
+        try:
+            sample = sample_dt.strftime(fmt)
+        except ValueError:
+            sample = sample_dt.strftime("%Y-%m-%d %H:%M")
+        return fm.horizontalAdvance(sample) + 30  # cell padding plus sort-indicator room
+
     def _clamp_columns_to_viewport(self, widths: dict[int, int], vp_w: int) -> dict[int, int]:
         """Scale desired column widths proportionally when their sum exceeds *vp_w*."""
         total = sum(widths.values())
@@ -588,12 +604,17 @@ class FileTableView(QTableView):
             return widths
 
         color_tag_col = COL_IDX.get("color_tag", 7)
+        date_col = COL_IDX.get("modified", 3)
+        date_floor = self._date_column_width()
         floors: dict[int, int] = {}
         for col, w in widths.items():
             if col == 0:
                 floor = min(w, max(110, int(vp_w * 0.25)))
             elif col == color_tag_col:
                 floor = min(w, 32)
+            elif col == date_col:
+                # A clipped timestamp is useless; let the Name column give way first.
+                floor = min(w, date_floor)
             else:
                 floor = min(w, 48)
             floors[col] = max(1, min(w, floor))
@@ -704,6 +725,8 @@ class FileTableView(QTableView):
                     w = max(min_header_w, max_w + 30)
                     w = min(w, fallback * 2)
 
+            if col == COL_IDX.get("modified", 3):
+                w = max(w, self._date_column_width(fm))
             desired_widths[col] = w
 
         vp_w = self.viewport().width()
@@ -730,6 +753,8 @@ class FileTableView(QTableView):
                 col_name = self._col_name_for(col)
                 if col_name and col_name in saved and saved[col_name] > 0:
                     self.setColumnWidth(col, int(saved[col_name]))
+                elif col == COL_IDX.get("modified", 3):
+                    self.setColumnWidth(col, max(self._FALLBACK_WIDTHS[col], self._date_column_width()))
                 elif col in self._FALLBACK_WIDTHS:
                     self.setColumnWidth(col, self._FALLBACK_WIDTHS[col])
         finally:

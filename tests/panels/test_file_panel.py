@@ -460,7 +460,7 @@ def test_drive_combo_box_many_items_and_file_panel_integration(qtbot, tmp_path):
 
     assert isinstance(panel.drive_combo, DriveComboBox)
     assert panel.drive_combo.minimumWidth() in (80, 100, 150)
-    assert panel.drive_combo.maximumWidth() == 180
+    assert panel.drive_combo.maximumWidth() == DriveComboBox.MAX_WIDTH
 
     # Populate panel drive combo with long item
     panel.drive_combo.addItem("[//share/StoragePoolFast] Network Storage Pool Fast Access", "smb://share")

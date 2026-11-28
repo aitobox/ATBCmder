@@ -146,7 +146,6 @@ CMD_ALIASES: dict[str, str] = {
     "cm_CheckSumVerify": "cm_VerifyChecksum",
     "cm_ChecksumVerify": "cm_VerifyChecksum",
     "cm_HorizontalPanels": "cm_HorizontalFilePanels",
-    "cm_FileProperties": "cm_SetFileProperties",
     "cm_Rename": "cm_RenameOnly",
     "cm_CheckForUpdate": "cm_CheckForUpdates",
 }

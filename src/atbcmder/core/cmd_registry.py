@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import functools
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Literal, Optional
 
@@ -297,13 +298,26 @@ def stub_command(func: Callable[..., Any]) -> Callable[..., Any]:
             sb = self.statusBar() if hasattr(self, "statusBar") and callable(self.statusBar) else None
             if sb is not None:
                 from .i18n import safe_tr
-                sb.showMessage(safe_tr("%s is not yet implemented.", cm_name), 4000)
+                sb.showMessage(safe_tr("%s is not yet implemented.", command_display_name(cm_name)), 4000)
         except (AttributeError, RuntimeError):
             pass
         return func(self, *args, **kwargs)
 
     _stub_wrapper._is_stub_command = True  # type: ignore[attr-defined]
     return _stub_wrapper
+
+
+def command_display_name(name: str) -> str:
+    """Return the translated, human-readable name of command *name* for user messages."""
+    from .i18n import tr
+
+    info = get_registry().get_info(name)
+    desc = (info.description if info else "") or name.removeprefix("cm_")
+    translated = tr(desc)  # i18n: dynamic (descriptions are marked in commands/dummy_i18n.py)
+    if translated == desc and " " not in desc:
+        # Untranslated raw ID such as "ChangeFileAttr": split it into words.
+        translated = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|_", " ", desc).strip()
+    return translated
 
 
 # ---------------------------------------------------------------------------

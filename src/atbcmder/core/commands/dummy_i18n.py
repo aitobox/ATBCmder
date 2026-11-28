@@ -3,6 +3,7 @@ from atbcmder.core.i18n import tr
 
 tr("About ATBCmder")
 tr("Add current dir to hotlist")
+tr("Add Plugin")
 tr("Add path to command line")
 tr("AllFileOperations")
 tr("ApplyFileAttr")

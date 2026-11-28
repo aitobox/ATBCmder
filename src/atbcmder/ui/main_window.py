@@ -3280,7 +3280,9 @@ class MainWindow(
             return
         sb = self.statusBar() if hasattr(self, "statusBar") and callable(self.statusBar) else None
         if sb is not None:
-            sb.showMessage(safe_tr("%s is not yet implemented.", cmd_name), 4000)
+            from atbcmder.core.cmd_registry import command_display_name
+
+            sb.showMessage(safe_tr("%s is not yet implemented.", command_display_name(cmd_name)), 4000)
 
     def _should_quit_after_close(self) -> bool:
         """Preserve non-exiting/test window closes on the shared QApplication."""

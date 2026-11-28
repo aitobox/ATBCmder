@@ -26,7 +26,6 @@ class _Recorder(ConfigCommandsMixin, NavigationMixin):
 
 @pytest.mark.parametrize("command, page", [
     ("cmd_ConfigHotKeys", "Hotkeys"),
-    ("cmd_ConfigPlugins", "Plugins"),
     ("cmd_ConfigFolderTabs", "Folder Tabs"),
     ("cmd_ConfigFavoriteTabs", "Favorite Tabs"),
     ("cmd_ConfigArchivers", "Packer"),

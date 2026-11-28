@@ -8,6 +8,8 @@ from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
     ("cm_PluginsSetup", "Plugins configuration", [], "Main", ""),
+    ("cm_ConfigPlugins", "Plugins configuration", [], "Main", ""),
+    ("cm_AddPlugin", "Add Plugin", [], "Main", ""),
     ("cm_PackerConfig", "Packer configuration", [], "Main", ""),
     ("cm_WcxConfig", "WCX plugin config", [], "Main", ""),
     ("cm_WdxConfig", "WDX plugin config", [], "Main", ""),

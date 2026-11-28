@@ -74,17 +74,22 @@ def test_properties_no_vertical_growth_feedback_loop(tmp_path):
 
     dlg = PropertiesDialog(str(f))
     dlg.show()
+    app.processEvents()
+    orig_w = dlg.width()
+    initial_min_h = dlg.path_lbl.minimumHeight()
+
     for _ in range(5):
-        app.processEvents()
         dlg.resize(dlg.width() + 1, dlg.height())
         app.processEvents()
+    assert dlg.path_lbl.minimumHeight() <= initial_min_h
 
-    initial_min_h = dlg.path_lbl.minimumHeight()
-    dlg.resize(dlg.width() - 1, dlg.height())
+    dlg.resize(orig_w, dlg.height())
     app.processEvents()
+    assert dlg.path_lbl.minimumHeight() == initial_min_h
 
-    # minimumHeight must track actual wrapped text height without growing on every resize
-    assert dlg.path_lbl.minimumHeight() <= initial_min_h + 20
-    assert dlg.path_lbl.minimumHeight() < 120
+    # Repeated forced height updates must be idempotent (no +8px feedback inflation)
+    for _ in range(10):
+        dlg._update_path_label_height(force=True)
+    assert dlg.path_lbl.minimumHeight() == initial_min_h
     dlg.close()
 

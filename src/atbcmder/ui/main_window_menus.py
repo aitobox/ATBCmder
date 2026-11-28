@@ -457,10 +457,12 @@ class MenusMixin:
         self._add_cmd_action("cm_CountDirContent", act_count_dir)
         commands_menu.addSeparator()
 
-        act_flat = QAction(tr("&Flat view"), self, checkable=True)
-        act_flat.triggered.connect(self.cmd_FlatView)
-        commands_menu.addAction(act_flat)
-        self._add_cmd_action("cm_FlatView", act_flat)
+        # One QAction serves both the Commands and Show menus: two actions with
+        # the same shortcut would make Qt treat Ctrl+B as ambiguous and fire neither.
+        self._act_flat_view = QAction(tr("&Flat view"), self, checkable=True)
+        self._act_flat_view.triggered.connect(self.cmd_FlatView)
+        commands_menu.addAction(self._act_flat_view)
+        self._add_cmd_action("cm_FlatView", self._act_flat_view)
         commands_menu.addSeparator()
 
         act_props = QAction(tr("File Properties / Attributes"), self)
@@ -499,10 +501,7 @@ class MenusMixin:
         show_menu.addAction(act_thumbs)
         self._add_cmd_action("cm_ThumbnailsView", act_thumbs)
 
-        act_flat = QAction(tr("&Flat view"), self, checkable=True)
-        act_flat.triggered.connect(self.cmd_FlatView)
-        show_menu.addAction(act_flat)
-        self._add_cmd_action("cm_FlatView", act_flat)
+        show_menu.addAction(self._act_flat_view)  # shared with the Commands menu
 
         act_quick = QAction(tr("&Quick View Panel"), self, checkable=True)
         act_quick.setShortcut(QKeySequence("Meta+Q"))
@@ -723,10 +722,11 @@ class MenusMixin:
         tabs_menu.addAction(act_load_tabs)
         self._add_cmd_action("cm_LoadTabs", act_load_tabs)
 
-        act_save_fav = QAction(tr("Save current tabs to a New Favorite Tabs"), self)
-        act_save_fav.triggered.connect(self.cmd_SaveFavoriteTabs)
-        tabs_menu.addAction(act_save_fav)
-        self._add_cmd_action("cm_SaveFavoriteTabs", act_save_fav)
+        # Shared with the Favorites menu so Ctrl+Shift+D is owned by a single action.
+        self._act_fav_save = QAction(tr("Save current tabs to a New Favorite Tabs"), self)
+        self._act_fav_save.triggered.connect(self.cmd_SaveFavoriteTabs)
+        tabs_menu.addAction(self._act_fav_save)
+        self._add_cmd_action("cm_SaveFavoriteTabs", self._act_fav_save)
 
         act_load_fav = QAction(tr("Load tabs from Favorite Tabs"), self)
         act_load_fav.triggered.connect(self.cmd_LoadFavoriteTabs)
@@ -744,10 +744,7 @@ class MenusMixin:
         # 7. Favorites Menu
         self._fav_menu = menubar.addMenu(tr("F&avorites"))
 
-        self._act_fav_save = QAction(tr("Save current tabs to a New Favorite Tabs"), self)
-        self._act_fav_save.triggered.connect(self.cmd_SaveFavoriteTabs)
-        self._fav_menu.addAction(self._act_fav_save)
-        self._add_cmd_action("cm_SaveFavoriteTabs", self._act_fav_save)
+        self._fav_menu.addAction(self._act_fav_save)  # shared with the Tabs menu
 
         self._act_fav_resave = QAction(tr("Resave on the last Favorite Tabs loaded"), self)
         self._act_fav_resave.triggered.connect(self.cmd_ResaveFavoriteTabs)

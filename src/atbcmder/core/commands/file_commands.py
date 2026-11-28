@@ -25,7 +25,7 @@ _COMMANDS = [
     ("cm_Wipe", "Securely delete (wipe)", ['Alt+Delete'], "FilePanel", "edit-delete-shred"),
     ("cm_HardLink", "Create hard link", [], "Main", ""),
     ("cm_SymLink", "Create symbolic link", [], "Main", ""),
-    ("cm_SetFileProperties", "Properties / attributes", ['Alt+Enter'], "Main", "document-properties"),
+    ("cm_SetFileProperties", "Properties / attributes", [], "Main", "document-properties"),
     ("cm_SetFileDate", "Set file date/time", [], "Main", ""),
     ("cm_ApplyFileCommand", "Apply shell command to file", [], "Main", ""),
     ("cm_CopyFullPath", "Copy full path to clipboard", [], "Main", ""),
@@ -43,7 +43,8 @@ _COMMANDS = [
     ("cm_CopyNoConfirm", "Copy without confirmation", [], "Main", ""),
     ("cm_MoveNoConfirm", "Move without confirmation", [], "Main", ""),
     ("cm_CompareContents", "Compare Contents", [], "Main", ""),
-    ("cm_FileProperties", "File Properties", [], "Main", ""),
+    # Alt+Enter opens File Properties, as in Double Commander (uglobs.pas); Change Attributes has no default.
+    ("cm_FileProperties", "File Properties", ['Alt+Enter'], "Main", ""),
     ("cm_FileLinker", "Combine Files", [], "Main", ""),
     ("cm_FileSpliter", "Split File", [], "Main", ""),
     ("cm_CopyFileDetailsToClip", "Copy File Details", [], "Main", ""),

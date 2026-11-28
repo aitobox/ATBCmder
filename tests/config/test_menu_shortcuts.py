@@ -231,38 +231,101 @@ def test_hotkeys_changed_live_update(qapp, monkeypatch):
             window._i18n_unsub()
 
 
+def _menu_actions(win, cmd_id):
+    return [a for a in win._cmd_actions.get(cmd_id, []) if not a.property("is_toolbar_action")]
+
+
+def _menus_containing(win, action):
+    return [
+        top.text() for top in win.menuBar().actions()
+        if top.menu() is not None and action in top.menu().actions()
+    ]
+
+
 def test_menu_shortcuts_dual_locations(qapp, monkeypatch):
-    """Verify commands appearing in multiple menus retain their shortcuts in all locations."""
+    """A command shown in two menus uses one shared QAction, so its shortcut is not ambiguous (#287)."""
     monkeypatch.setattr(MainWindow, "_show_release_notes", lambda *a, **kw: None)
     monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
     win = MainWindow()
     try:
         # 1. Flat View (cm_FlatView) appears in both Commands and Show menus
-        flat_actions = win._cmd_actions.get("cm_FlatView", [])
-        menu_flat_actions = [a for a in flat_actions if not a.property("is_toolbar_action")]
-        assert len(menu_flat_actions) == 2, "Expected 2 menu actions for cm_FlatView (Commands and Show)"
-        for a in menu_flat_actions:
-            sc = a.shortcut().toString()
-            assert sc in ("Ctrl+B", "⌘B", "Cmd+B"), f"Flat view action '{a.text()}' missing shortcut, got '{sc}'"
+        flat = _menu_actions(win, "cm_FlatView")
+        assert len(flat) == 1, "cm_FlatView must be a single QAction shared by two menus"
+        assert sorted(_menus_containing(win, flat[0])) == ["&Show", "Commands"]
+        assert flat[0].shortcut().toString() in ("Ctrl+B", "⌘B", "Cmd+B")
 
         # 2. Save Favorite Tabs (cm_SaveFavoriteTabs) appears in Tabs and Favorites menus
-        fav_actions = win._cmd_actions.get("cm_SaveFavoriteTabs", [])
-        menu_fav_actions = [a for a in fav_actions if not a.property("is_toolbar_action")]
-        assert len(menu_fav_actions) >= 2, "Expected at least 2 menu actions for cm_SaveFavoriteTabs"
-        for a in menu_fav_actions:
-            sc = a.shortcut().toString()
-            assert "Shift+D" in sc or "⇧⌘D" in sc, f"Save fav tabs action '{a.text()}' missing shortcut, got '{sc}'"
+        fav = _menu_actions(win, "cm_SaveFavoriteTabs")
+        assert len(fav) == 1, "cm_SaveFavoriteTabs must be a single QAction shared by two menus"
+        assert sorted(_menus_containing(win, fav[0])) == ["&Tabs", "F&avorites"]
+        sc = fav[0].shortcut().toString()
+        assert "Shift+D" in sc or "⇧⌘D" in sc, f"Save fav tabs action missing shortcut, got '{sc}'"
 
         # 3. Horizontal File Panels (cm_HorizontalFilePanels / cm_HorizontalPanels)
-        horiz_actions = win._cmd_actions.get("cm_HorizontalFilePanels", [])
-        menu_horiz = [a for a in horiz_actions if not a.property("is_toolbar_action")]
+        menu_horiz = _menu_actions(win, "cm_HorizontalFilePanels")
         assert len(menu_horiz) >= 1
         assert "Shift+H" in menu_horiz[0].shortcut().toString() or "⇧⌘H" in menu_horiz[0].shortcut().toString()
 
         # 4. Toolbar action for cm_FlatView has empty shortcut to prevent collisions
-        tb_flat_actions = [a for a in flat_actions if a.property("is_toolbar_action")]
+        tb_flat_actions = [a for a in win._cmd_actions.get("cm_FlatView", []) if a.property("is_toolbar_action")]
         for a in tb_flat_actions:
             assert a.shortcut().isEmpty(), "Toolbar action should have empty shortcut"
+    finally:
+        if hasattr(win, "_i18n_unsub") and callable(win._i18n_unsub):
+            win._i18n_unsub()
+        win.close()
+
+
+def _ambiguous_window_shortcuts(win) -> dict[str, list[str]]:
+    from collections import defaultdict
+    from PySide6.QtCore import QCoreApplication, QEvent, Qt
+    from PySide6.QtGui import QAction
+
+    # Actions replaced by a menu rebuild are only deleteLater()'d; flush them first.
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    owners: dict[str, list[QAction]] = defaultdict(list)
+    for act in win.findChildren(QAction):
+        if not act.isEnabled() or act.shortcutContext() != Qt.ShortcutContext.WindowShortcut:
+            continue
+        for seq in act.shortcuts():
+            if not seq.isEmpty() and act not in owners[seq.toString()]:
+                owners[seq.toString()].append(act)
+    return {k: [a.text() for a in v] for k, v in owners.items() if len(v) > 1}
+
+
+def test_no_key_sequence_has_two_window_actions(qapp, monkeypatch):
+    """Regression for #287: Qt fires neither action when two share a window shortcut."""
+    monkeypatch.setattr(MainWindow, "_show_release_notes", lambda *a, **kw: None)
+    monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
+    win = MainWindow()
+    try:
+        assert _ambiguous_window_shortcuts(win) == {}
+        win.retranslate_ui()
+        assert _ambiguous_window_shortcuts(win) == {}
+    finally:
+        if hasattr(win, "_i18n_unsub") and callable(win._i18n_unsub):
+            win._i18n_unsub()
+        win.close()
+
+
+def test_alt_enter_opens_file_properties(qapp, monkeypatch):
+    """Alt+Enter belongs to Show File Properties (DC default); Change Attributes has no default (#287)."""
+    monkeypatch.setattr(MainWindow, "_show_release_notes", lambda *a, **kw: None)
+    monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
+    win = MainWindow()
+    try:
+        alt_enter = QKeySequence("Alt+Enter")
+        (props,) = _menu_actions(win, "cm_FileProperties")
+        (attrs,) = _menu_actions(win, "cm_SetFileProperties")
+        assert alt_enter in props.shortcuts()
+        assert attrs.shortcuts() == []
+
+        # A user override from the hotkey file still wins and moves the key.
+        HotkeyManager().set_keys_for_command("Main", "cm_SetFileProperties", ["Alt+Enter"])
+        HotkeySignals().hotkeys_changed.emit()
+        assert attrs.shortcuts() == [alt_enter]
+        assert alt_enter not in props.shortcuts()
+        assert _ambiguous_window_shortcuts(win) == {}
     finally:
         if hasattr(win, "_i18n_unsub") and callable(win._i18n_unsub):
             win._i18n_unsub()

@@ -107,9 +107,7 @@
     },
     {
      "text": "Change &Attributes...",
-     "shortcuts": [
-      "Alt+Enter"
-     ],
+     "shortcuts": [],
      "role": "TextHeuristicRole",
      "object_name": "",
      "checkable": false,
@@ -1510,7 +1508,6 @@
    "Spl&it File..."
   ],
   "cm_FlatView": [
-   "&Flat view",
    "&Flat view"
   ],
   "cm_GrantFilesystemAccess": [
@@ -1658,7 +1655,6 @@
    "Run &Terminal"
   ],
   "cm_SaveFavoriteTabs": [
-   "Save current tabs to a New Favorite Tabs",
    "Save current tabs to a New Favorite Tabs"
   ],
   "cm_SaveSelection": [

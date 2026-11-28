@@ -505,7 +505,7 @@ class OverwriteDialog(QDialog):
                 size = st.st_size
                 mtime = _time.strftime("%Y-%m-%d %H:%M", _time.localtime(st.st_mtime))
                 return f"{size:,} {tr('bytes')}, {mtime}"
-            except OSError:
+            except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                 return tr("(unknown)")
 
         src_info = _file_info(self._src)

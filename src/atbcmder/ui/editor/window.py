@@ -697,14 +697,14 @@ class EditorWindow(QMainWindow):
             if orig_mode is not None:
                 try:
                     os.chmod(tmp_path, orig_mode)
-                except OSError:
+                except OSError:  # metadata/preallocation is best-effort; the data itself was written
                     pass
             else:
                 try:
                     current_umask = os.umask(0)
                     os.umask(current_umask)
                     os.chmod(tmp_path, 0o666 & ~current_umask)
-                except OSError:
+                except OSError:  # metadata/preallocation is best-effort; the data itself was written
                     pass
 
             os.replace(tmp_path, actual_target)
@@ -713,7 +713,7 @@ class EditorWindow(QMainWindow):
             if tmp_path is not None and os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             if not isinstance(exc, OSError):
                 raise

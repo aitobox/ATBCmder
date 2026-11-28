@@ -87,7 +87,7 @@ def _reviewed_app_is_current(preview: UninstallPreview) -> bool:
             preview.app_identity == f"{app_info.st_dev}:{app_info.st_ino}:{app_info.st_mtime_ns}"
             and preview.info_identity == f"{plist_info.st_dev}:{plist_info.st_ino}:{plist_info.st_mtime_ns}"
         )
-    except (OSError, ValueError):
+    except (OSError, ValueError):  # unverifiable identity: treat the preview as stale (refuse)
         return False
 
 

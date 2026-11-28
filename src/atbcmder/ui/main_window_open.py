@@ -244,7 +244,7 @@ class OpenFilesMixin:
                 if os.path.exists(local_path):
                     try:
                         os.unlink(local_path)
-                    except OSError:
+                    except OSError:  # best-effort cleanup; the operation's own result is already reported
                         pass
             temp_cleanup = _cleanup
 

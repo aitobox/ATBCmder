@@ -270,7 +270,7 @@ class _TestWorker(QThread):
             if driver and getattr(driver, "is_connected", False):
                 try:
                     driver.close()
-                except Exception as exc:
+                except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                     logger.debug("Failed to close test driver: %s", exc)
 
 

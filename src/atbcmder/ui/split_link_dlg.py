@@ -58,7 +58,7 @@ class SplitWorker(QThread):
         for path in ([tmp_path] if tmp_path else []) + created_parts:
             try:
                 os.unlink(path)
-            except OSError:
+            except OSError:  # best-effort cleanup; the operation's own result is already reported
                 pass
 
     def run(self) -> None:
@@ -154,7 +154,7 @@ class SplitWorker(QThread):
                         pass
                     try:
                         os.chmod(tmp_path, mode)
-                    except OSError:
+                    except OSError:  # metadata/preallocation is best-effort; the data itself was written
                         pass
 
                     os.replace(tmp_path, part_path)
@@ -258,7 +258,7 @@ class CombineWorker(QThread):
                     if os.path.exists(dest_abs):
                         try:
                             os.chmod(tmp_path, os.stat(dest_abs).st_mode & 0o777)
-                        except OSError:
+                        except OSError:  # metadata/preallocation is best-effort; the data itself was written
                             pass
                     else:
                         # mkstemp creates 0600; honour the user's umask for new files
@@ -266,7 +266,7 @@ class CombineWorker(QThread):
                         os.umask(umask)
                         try:
                             os.chmod(tmp_path, 0o666 & ~umask)
-                        except OSError:
+                        except OSError:  # metadata/preallocation is best-effort; the data itself was written
                             pass
                     os.replace(tmp_path, dest_abs)
                     completed = True
@@ -274,7 +274,7 @@ class CombineWorker(QThread):
                 if not completed and os.path.exists(tmp_path):
                     try:
                         os.unlink(tmp_path)
-                    except OSError:
+                    except OSError:  # best-effort cleanup; the operation's own result is already reported
                         pass
                     
             if self._cancelled:

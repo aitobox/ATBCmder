@@ -119,7 +119,7 @@ class PdfPropertiesDialog(QDialog):
         if os.path.exists(filepath):
             try:
                 size_bytes = os.path.getsize(filepath)
-            except OSError:
+            except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                 pass
 
         page_count = doc.pageCount() if doc else 0

@@ -304,7 +304,7 @@ def test_resolve_local_paths_with_archive_folder(qapp, tmp_path):
     assert os.path.exists(os.path.join(extracted_folder, "sub", "file_b.txt"))
 
 
-def test_cleanup_stale_caches(qapp):
+def test_cleanup_stale_caches(qtbot):
     tmp_dir = tempfile.gettempdir()
     stale_dir = os.path.join(tmp_dir, "atbcmder_drag_cache_99999999")
     os.makedirs(stale_dir, exist_ok=True)
@@ -312,7 +312,30 @@ def test_cleanup_stale_caches(qapp):
         f.write("old")
 
     DragPayloadHelper.cleanup_stale_caches()
-    assert not os.path.exists(stale_dir)
+    # Stale caches are purged on a background thread, off the startup path.
+    qtbot.waitUntil(lambda: not os.path.exists(stale_dir), timeout=5000)
+
+
+def test_stale_cache_cleanup_does_not_block_the_caller(qtbot, monkeypatch):
+    import threading
+
+    from atbcmder.ui import drag_helper
+
+    stale_dir = os.path.join(tempfile.gettempdir(), "atbcmder_drag_cache_99999998")
+    os.makedirs(stale_dir, exist_ok=True)
+    release = threading.Event()
+    real_rmtree = drag_helper.shutil.rmtree
+
+    def slow_rmtree(path, *args, **kwargs):
+        if path == stale_dir:
+            release.wait(5)
+        return real_rmtree(path, *args, **kwargs)
+
+    monkeypatch.setattr(drag_helper.shutil, "rmtree", slow_rmtree)
+    DragPayloadHelper.cleanup_stale_caches()  # returns while the delete is still blocked
+    assert os.path.exists(stale_dir)
+    release.set()
+    qtbot.waitUntil(lambda: not os.path.exists(stale_dir), timeout=5000)
 
 
 def test_file_table_view_mouse_move_triggers_drag(qtbot, monkeypatch, tmp_path):

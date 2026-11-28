@@ -5,7 +5,7 @@ import os
 import sys
 import logging
 import subprocess
-from PySide6.QtCore import Qt, Signal, QEvent, QFileInfo, QSize, QPoint, QTimer, QRect
+from PySide6.QtCore import Qt, Signal, QEvent, QFileInfo, QSize, QPoint, QTimer, QRect, QProcess
 from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QContextMenuEvent, QAction, QPainter, QColor,
     QFontMetrics, QFont, QResizeEvent, QIcon
@@ -99,13 +99,20 @@ def _parse_path_segments(path: str) -> list[tuple[str, str]]:
     return subpaths
 
 
+def _start_detached(program: str, args: list[str]) -> None:
+    """Launch a helper without blocking the UI thread; raise if it could not start."""
+    started, _pid = QProcess.startDetached(program, args)
+    if not started:
+        raise OSError(f"could not start {program}")
+
+
 def _open_terminal(path: str) -> None:
     """Launch system terminal at specified directory."""
     if not os.path.exists(path):
         return
     try:
         if sys.platform == "darwin":
-            subprocess.run(["open", "-a", "Terminal", path], check=False)
+            _start_detached("open", ["-a", "Terminal", path])
         elif sys.platform == "win32":
             subprocess.Popen(["cmd.exe"], cwd=path, creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
         else:
@@ -121,11 +128,11 @@ def _reveal_in_finder(path: str) -> None:
         return
     try:
         if sys.platform == "darwin":
-            subprocess.run(["open", "-R", path], check=False)
+            _start_detached("open", ["-R", path])
         elif sys.platform == "win32":
-            subprocess.run(["explorer", f"/select,{os.path.normpath(path)}"], check=False)
+            _start_detached("explorer", [f"/select,{os.path.normpath(path)}"])
         else:
-            subprocess.run(["xdg-open", path if os.path.isdir(path) else os.path.dirname(path)], check=False)
+            _start_detached("xdg-open", [path if os.path.isdir(path) else os.path.dirname(path)])
     except Exception as e:
         logging.getLogger(__name__).error(f"Failed to reveal {path} in file manager: {e}")
 
@@ -206,7 +213,7 @@ class SegmentButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception as exc:
+        except Exception as exc:  # cosmetic: fall back to the light palette
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         if is_dark:
@@ -294,7 +301,7 @@ class SegmentButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception as exc:
+        except Exception as exc:  # cosmetic: fall back to the light palette
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         weight = "600" if self.is_last else "normal"
@@ -335,9 +342,9 @@ def _has_subdirectories(path: str) -> bool:
                     try:
                         if entry.is_dir(follow_symlinks=True) and not entry.name.startswith("."):
                             return True
-                    except (PermissionError, OSError):
+                    except (PermissionError, OSError):  # unreadable entry is left out of the subfolder menu
                         continue
-    except (PermissionError, OSError):
+    except (PermissionError, OSError):  # unreadable directory: the subfolder menu is empty
         pass
     return False
 
@@ -361,9 +368,9 @@ def _scan_subfolders(path: str) -> list[tuple[str, bool]]:
                     try:
                         if entry.is_dir(follow_symlinks=True) and not entry.name.startswith("."):
                             names.append(entry.name)
-                    except OSError:
+                    except OSError:  # unreadable entry is left out of the subfolder menu
                         continue
-    except OSError:
+    except OSError:  # unreadable directory: the subfolder menu is empty
         return []
     names.sort(key=lambda s: s.lower())
     return [(name, _has_subdirectories(os.path.join(path, name))) for name in names]
@@ -382,7 +389,7 @@ class BreadcrumbFolderDelegate(QStyledItemDelegate):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception as exc:
+        except Exception as exc:  # cosmetic: fall back to the light palette
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         is_hover = bool(opt.state & (QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_Selected))
@@ -493,7 +500,7 @@ class BreadcrumbFolderMenu(QFrame):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception as exc:
+        except Exception as exc:  # cosmetic: fall back to the light palette
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         if is_dark:
@@ -824,7 +831,7 @@ class ChevronButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception as exc:
+        except Exception as exc:  # cosmetic: fall back to the light palette
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         text_color = "rgba(235, 235, 245, 0.45)" if is_dark else "rgba(60, 60, 67, 0.45)"
@@ -885,7 +892,7 @@ class EllipsisButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception as exc:
+        except Exception as exc:  # cosmetic: fall back to the light palette
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         text_color = "rgba(235, 235, 245, 0.6)" if is_dark else "rgba(60, 60, 67, 0.6)"
@@ -921,7 +928,7 @@ class EllipsisButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception as exc:
+        except Exception as exc:  # cosmetic: fall back to the light palette
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         if is_dark:
@@ -1058,7 +1065,7 @@ class MacBreadcrumbBar(QWidget):
         try:
             from ..core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:
+        except Exception as exc:  # theme switches will not restyle the bar until restart
             logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
         self.drive_btn = DriveButton("Root", "/", parent=self)

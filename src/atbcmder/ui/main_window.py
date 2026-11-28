@@ -285,7 +285,7 @@ class VFSDownloadWorker(QThread):
                     if os.path.exists(self.local_path):
                         try:
                             os.unlink(self.local_path)
-                        except OSError:
+                        except OSError:  # best-effort cleanup; the operation's own result is already reported
                             pass
                     self.success = False
                     self.error_msg = "Cancelled"
@@ -1899,7 +1899,7 @@ class MainWindow(
             if os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
 
         def _on_save(_saved_path: str = "") -> None:
@@ -2047,7 +2047,7 @@ class MainWindow(
                 if os.path.exists(tmp_path):
                     try:
                         os.unlink(tmp_path)
-                    except OSError:
+                    except OSError:  # best-effort cleanup; the operation's own result is already reported
                         pass
                 return None
 
@@ -2055,7 +2055,7 @@ class MainWindow(
                 if os.path.exists(tmp_path):
                     try:
                         os.unlink(tmp_path)
-                    except OSError:
+                    except OSError:  # best-effort cleanup; the operation's own result is already reported
                         pass
                 QMessageBox.critical(parent_widget, tr("Download Error"), worker.error_msg or tr("Failed to download remote file."))
                 return None
@@ -2194,7 +2194,7 @@ class MainWindow(
             if os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
 
         if is_image_file(tmp_path):
@@ -2234,7 +2234,7 @@ class MainWindow(
             if os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             paths.discard(tmp_path)
 
@@ -3428,7 +3428,7 @@ class MainWindow(
             if panel:
                 try:
                     panel.close()
-                except Exception as exc:
+                except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                     logger.debug("Failed to close %s on exit: %s", attr, exc)
 
         if self._cached_tool_panel("_recent_changes_panel") is not None:
@@ -3438,7 +3438,7 @@ class MainWindow(
         if uninstall_panel:
             try:
                 uninstall_panel.close()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                 logger.debug("Failed to close _uninstall_panel on exit: %s", exc)
 
         write_log(

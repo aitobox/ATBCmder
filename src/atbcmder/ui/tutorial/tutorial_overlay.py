@@ -463,7 +463,7 @@ class TutorialOverlay(QWidget):
             try:
                 self._native_highlight.close()
                 self._native_highlight.deleteLater()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                 logger.debug("Failed to close native menu highlight: %s", exc)
             self._native_highlight = None
 

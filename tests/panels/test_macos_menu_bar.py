@@ -120,6 +120,22 @@ def test_select_all_is_one_action_in_edit_and_mark(main_win) -> None:
     assert select_all in mark_menu.actions()
 
 
+def _focus(main_win, monkeypatch, widget) -> None:
+    """Pretend ``widget`` has keyboard focus (offscreen windows never become active)."""
+    monkeypatch.setattr(main_window_menus.QApplication, "focusWidget", staticmethod(lambda: widget))
+    main_win._update_edit_menu_state()
+
+
+def _edit_states(main_win) -> dict[str, bool]:
+    return {
+        "undo": main_win._act_edit_undo.isEnabled(),
+        "cut": main_win._act_edit_cut.isEnabled(),
+        "copy": main_win._act_edit_copy.isEnabled(),
+        "paste": main_win._act_edit_paste.isEnabled(),
+        "select_all": main_win._act_select_all.isEnabled(),
+    }
+
+
 @pytest.mark.parametrize(
     ("cmd_id", "handler"),
     [
@@ -128,21 +144,38 @@ def test_select_all_is_one_action_in_edit_and_mark(main_win) -> None:
         ("cm_PasteFromClipboard", "cmd_PasteFromClipboard"),
     ],
 )
-def test_edit_items_run_file_commands_without_text_focus(main_win, monkeypatch, cmd_id, handler) -> None:
+def test_edit_items_run_file_commands_from_the_file_list(main_win, monkeypatch, cmd_id, handler) -> None:
     called = MagicMock()
     monkeypatch.setattr(main_win, handler, called)
     # Rebuild so the menu lambdas resolve the patched handler.
     main_win.menuBar().clear()
     main_win._init_menu()
-    monkeypatch.setattr(main_window_menus.QApplication, "focusWidget", staticmethod(lambda: None))
+    _focus(main_win, monkeypatch, main_win.left_panel.current_view())
+    assert _edit_states(main_win) == {"undo": False, "cut": True, "copy": True, "paste": True, "select_all": True}
     _only(main_win, cmd_id).trigger()
     called.assert_called_once_with()
+
+
+def test_edit_items_stay_out_of_widgets_with_their_own_keys(main_win, monkeypatch) -> None:
+    """Quick View tables and other windows keep Cmd+C/X/V/Z: the items are disabled there.
+
+    On macOS an enabled menu item fires on its key equivalent before such a widget
+    sees the key, which would copy files instead of the table selection.
+    """
+    from PySide6.QtWidgets import QTableView
+
+    table = QTableView()
+    _focus(main_win, monkeypatch, table)
+    assert _edit_states(main_win) == {"undo": False, "cut": False, "copy": False, "paste": False, "select_all": True}
+    _focus(main_win, monkeypatch, None)
+    assert _edit_states(main_win)["copy"] is False
 
 
 def test_edit_items_act_on_the_focused_text_field(main_win, monkeypatch, qapp) -> None:
     field = QLineEdit("hello world")
     field.selectAll()
-    monkeypatch.setattr(main_window_menus.QApplication, "focusWidget", staticmethod(lambda: field))
+    _focus(main_win, monkeypatch, field)
+    assert all(_edit_states(main_win).values())
     file_copy = MagicMock()
     monkeypatch.setattr(main_win, "cmd_CopyToClipboard", file_copy)
     qapp.clipboard().setText("")
@@ -153,8 +186,6 @@ def test_edit_items_act_on_the_focused_text_field(main_win, monkeypatch, qapp) -
 
     _only(main_win, "cm_CutToClipboard").trigger()
     assert field.text() == ""
-    _edit_menu(main_win).aboutToShow.emit()
-    assert main_win._act_edit_undo.isEnabled()
     main_win._act_edit_undo.trigger()
     assert field.text() == "hello world"
 
@@ -166,25 +197,18 @@ def test_edit_items_act_on_the_focused_text_field(main_win, monkeypatch, qapp) -
 def test_read_only_text_only_takes_copy_and_select_all(main_win, monkeypatch) -> None:
     viewer = QPlainTextEdit("log line")
     viewer.setReadOnly(True)
-    monkeypatch.setattr(main_window_menus.QApplication, "focusWidget", staticmethod(lambda: viewer))
-    file_paste = MagicMock()
-    monkeypatch.setattr(main_win, "cmd_PasteFromClipboard", file_paste)
-    main_win.menuBar().clear()
-    main_win._init_menu()
-
-    _only(main_win, "cm_PasteFromClipboard").trigger()
-    file_paste.assert_called_once_with()
-    assert viewer.toPlainText() == "log line"
-
-    _edit_menu(main_win).aboutToShow.emit()
-    assert not main_win._act_edit_undo.isEnabled()
+    _focus(main_win, monkeypatch, viewer)
+    assert _edit_states(main_win) == {"undo": False, "cut": False, "copy": True, "paste": False, "select_all": True}
 
 
-def test_undo_is_disabled_without_text_focus(main_win, monkeypatch) -> None:
+def test_edit_state_follows_focus_changes(main_win, monkeypatch, qapp) -> None:
+    field = QLineEdit("x")
+    monkeypatch.setattr(main_window_menus.QApplication, "focusWidget", staticmethod(lambda: field))
+    qapp.focusChanged.emit(None, field)
+    assert main_win._act_edit_paste.isEnabled()
     monkeypatch.setattr(main_window_menus.QApplication, "focusWidget", staticmethod(lambda: None))
-    _edit_menu(main_win).aboutToShow.emit()
-    assert not main_win._act_edit_undo.isEnabled()
-    main_win._act_edit_undo.trigger()  # keyboard path while disabled-state is stale: a no-op
+    qapp.focusChanged.emit(field, None)
+    assert not main_win._act_edit_paste.isEnabled()
 
 
 def test_menu_bar_shortcuts_survive_startup(main_win) -> None:

@@ -275,7 +275,8 @@ class MenusMixin:
 
         Each item acts on the focused text field when there is one (path bar, command
         line, inline rename, viewers) and otherwise runs the file command that owns
-        the shortcut. Double Commander's cm_EditUndo/cm_EditCut/cm_EditCopy/
+        the shortcut. Undo, Cut, Copy and Paste are only enabled where they have such a
+        target (see ``_update_edit_menu_state``). Double Commander's cm_EditUndo/cm_EditCut/cm_EditCopy/
         cm_EditPaste/cm_EditRedo are internal-editor commands (feditor.pas), so they
         stay editor stubs instead of becoming aliases of these.
         """
@@ -287,17 +288,17 @@ class MenusMixin:
         edit_menu.addAction(self._act_edit_undo)
         edit_menu.addSeparator()
 
-        act_cut = QAction(tr("Cu&t"), self)
+        self._act_edit_cut = act_cut = QAction(tr("Cu&t"), self)
         act_cut.triggered.connect(lambda: self._edit_in_focused_text("cut", self.cmd_CutToClipboard))
         edit_menu.addAction(act_cut)
         self._add_cmd_action("cm_CutToClipboard", act_cut)
 
-        act_copy = QAction(tr("&Copy"), self)
+        self._act_edit_copy = act_copy = QAction(tr("&Copy"), self)
         act_copy.triggered.connect(lambda: self._edit_in_focused_text("copy", self.cmd_CopyToClipboard))
         edit_menu.addAction(act_copy)
         self._add_cmd_action("cm_CopyToClipboard", act_copy)
 
-        act_paste = QAction(tr("&Paste"), self)
+        self._act_edit_paste = act_paste = QAction(tr("&Paste"), self)
         act_paste.triggered.connect(lambda: self._edit_in_focused_text("paste", self.cmd_PasteFromClipboard))
         edit_menu.addAction(act_paste)
         self._add_cmd_action("cm_PasteFromClipboard", act_paste)
@@ -311,6 +312,10 @@ class MenusMixin:
         self._add_cmd_action("cm_MarkMarkAll", self._act_select_all)
 
         edit_menu.aboutToShow.connect(self._update_edit_menu_state)
+        if not getattr(self, "_edit_focus_connected", False):
+            QApplication.instance().focusChanged.connect(self._update_edit_menu_state)
+            self._edit_focus_connected = True
+        self._update_edit_menu_state()
         return edit_menu
 
     @staticmethod
@@ -324,7 +329,7 @@ class MenusMixin:
         """Run ``op`` (undo/cut/copy/paste/selectAll) on the focused text field, else ``fallback``.
 
         Read-only text only takes copy and select all, matching which shortcuts Qt's
-        text widgets claim; the rest fall back to the file command.
+        text widgets claim.
         """
         widget = self._focused_text_widget()
         if widget is not None and (op in ("copy", "selectAll") or not widget.isReadOnly()):
@@ -339,15 +344,37 @@ class MenusMixin:
         if model is not None:
             model.select_all()
 
-    def _update_edit_menu_state(self) -> None:
-        widget = self._focused_text_widget()
-        can_undo = False
-        if widget is not None and not widget.isReadOnly():
-            if isinstance(widget, QLineEdit):
-                can_undo = widget.isUndoAvailable()
-            else:
-                can_undo = widget.document().isUndoAvailable()
-        self._act_edit_undo.setEnabled(can_undo)
+    def _focus_in_file_list(self) -> bool:
+        focus = QApplication.focusWidget()
+        if focus is None:
+            return False
+        for name in ("left_panel", "right_panel"):
+            panel = getattr(self, name, None)
+            view = panel.current_view() if panel is not None else None
+            if view is not None and (focus is view or view.isAncestorOf(focus)):
+                return True
+        return False
+
+    def _update_edit_menu_state(self, *_focus_change: object) -> None:
+        """Enable Undo/Cut/Copy/Paste only where they have a target.
+
+        On macOS an enabled menu item fires on its key equivalent before the focused
+        widget sees the key, unless that widget claims it (as text fields do). Disabled
+        elsewhere, Cmd+C/X/V/Z keep reaching Quick View tables, the image editor and
+        other windows exactly as before the Edit menu existed. Runs on every focus
+        change and when the menu opens; Select All keeps its long-standing window-wide
+        Cmd+A.
+        """
+        try:
+            text = self._focused_text_widget()
+            editable = text is not None and not text.isReadOnly()
+            in_file_list = text is None and self._focus_in_file_list()
+            self._act_edit_undo.setEnabled(editable)
+            self._act_edit_cut.setEnabled(editable or in_file_list)
+            self._act_edit_copy.setEnabled(text is not None or in_file_list)
+            self._act_edit_paste.setEnabled(editable or in_file_list)
+        except RuntimeError:
+            pass  # actions deleted by a menu rebuild in progress
 
     def _build_mark_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Mark menu."""

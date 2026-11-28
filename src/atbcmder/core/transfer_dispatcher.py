@@ -104,19 +104,19 @@ class ProcessTransferWorker(QThread):
             if proc.stdin is not None:
                 try:
                     proc.stdin.close()
-                except OSError:
+                except OSError:  # best-effort teardown; the process/stream may already be gone
                     pass
         if proc.poll() is None:  # still running
             try:
                 proc.terminate()
-            except OSError:
+            except OSError:  # best-effort teardown; the process/stream may already be gone
                 pass
             try:
                 proc.wait(timeout=3)
             except Exception:
                 try:
                     proc.kill()
-                except OSError:
+                except OSError:  # best-effort teardown; the process/stream may already be gone
                     pass
                 try:
                     proc.wait(timeout=2)
@@ -127,7 +127,7 @@ class ProcessTransferWorker(QThread):
             if pipe is not None:
                 try:
                     pipe.close()
-                except OSError:
+                except OSError:  # best-effort teardown; the process/stream may already be gone
                     pass
 
     def run(self) -> None:
@@ -201,7 +201,7 @@ class ProcessTransferWorker(QThread):
                         # Keep only the tail: it carries the actual error.
                         if len(stderr_chunks) > 4:
                             del stderr_chunks[0]
-                except (OSError, ValueError):
+                except (OSError, ValueError):  # stderr closed: the poll loop sees the exit and reports it
                     pass
 
             stderr_thread = threading.Thread(target=_drain_stderr, name="transfer-stderr", daemon=True)
@@ -227,7 +227,7 @@ class ProcessTransferWorker(QThread):
                     cur_proc.stdin.write(start_msg)
                     cur_proc.stdin.flush()
                     self._start_sent = True
-                except (OSError, ValueError):
+                except (OSError, ValueError):  # stdin closed: the poll loop sees the exit and reports it
                     pass
             if self._cancelled and self._start_sent:  # cancel() ran before "start" went out
                 self._write_command_locked({"cmd": "cancel"})
@@ -319,9 +319,9 @@ class ProcessTransferWorker(QThread):
         except subprocess.TimeoutExpired:
             try:
                 proc.kill()
-            except OSError:
+            except OSError:  # best-effort teardown; the process/stream may already be gone
                 pass
-        except OSError:
+        except OSError:  # best-effort teardown; the process/stream may already be gone
             pass
 
     def _write_command_locked(self, payload: dict) -> None:

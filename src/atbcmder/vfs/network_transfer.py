@@ -342,11 +342,11 @@ class NetworkTransferWorker(BaseTransferWorker):
                 if vfs is None:
                     try:
                         return os.path.getmtime(path)
-                    except OSError:
+                    except OSError:  # an unreadable timestamp counts as unknown
                         return os.lstat(path).st_mtime
                 entry = vfs.stat(path)
                 return entry.mtime if entry and entry.mtime else None
-            except Exception:
+            except Exception:  # an unreadable timestamp counts as unknown
                 return None
 
         src_mtime = _mtime(src, src_vfs)
@@ -376,7 +376,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                     try:
                         if os.path.samefile(src_path, cur):
                             return True
-                    except OSError:
+                    except OSError:  # identity check is unanswerable; fall through to the normal path
                         pass
                 parent = os.path.dirname(cur)
                 if parent == cur:
@@ -561,7 +561,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                 os.replace(write_path, dest)
             try:
                 shutil.copystat(src, dest)
-            except OSError:
+            except OSError:  # metadata/preallocation is best-effort; the data itself was written
                 pass
             return True
         except OSError as e:
@@ -623,7 +623,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._files_copied += 1
                     try:
                         self._bytes_copied += os.lstat(src).st_size
-                    except OSError:
+                    except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                         pass
                     self._emit_detailed_progress(src)
                     if is_move:
@@ -705,7 +705,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                         self._files_copied += 1
                         try:
                             self._bytes_copied += os.path.getsize(dest)
-                        except OSError:
+                        except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                             pass
                         self._emit_detailed_progress(src)
                         return True
@@ -883,7 +883,7 @@ class NetworkTransferWorker(BaseTransferWorker):
     def _discard_temp(path: str) -> None:
         try:
             os.unlink(path)
-        except OSError:
+        except OSError:  # best-effort cleanup; the operation's own result is already reported
             pass
 
     @staticmethod
@@ -945,7 +945,7 @@ class NetworkTransferWorker(BaseTransferWorker):
         try:
             if vfs.stat(path):
                 vfs.remove(path)
-        except Exception:
+        except Exception:  # best-effort cleanup; the operation's own result is already reported
             logger.debug("Could not remove partial remote file %s", path, exc_info=True)
 
     def _vfs_exists(self, vfs: BaseNetworkVFS, path: str) -> bool:
@@ -1063,7 +1063,7 @@ class NetworkTransferWorker(BaseTransferWorker):
         src_size = 0
         try:
             src_size = os.path.getsize(src)
-        except OSError:
+        except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
             pass
 
         def _ul_cb(transferred: int, total: int) -> None:
@@ -1352,5 +1352,5 @@ class NetworkTransferWorker(BaseTransferWorker):
             if os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass

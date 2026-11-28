@@ -79,7 +79,7 @@ class SambaMounter(BaseNetworkVFS):
                         user_match = dev_user in ("", "guest")
                     if user_match and os.path.exists(mount_point) and os.path.ismount(mount_point):
                         return mount_point
-        except Exception:
+        except Exception:  # no reusable mount found: mount a fresh one
             logger.debug("Could not check existing SMB mounts", exc_info=True)
         return None
 
@@ -250,7 +250,7 @@ class SambaMounter(BaseNetworkVFS):
                             mtime=int(st.st_mtime),
                             mode=st.st_mode,
                         ))
-                    except OSError as exc:
+                    except OSError as exc:  # unreadable entry is skipped from the listing
                         logger.debug("Skipping unreadable SMB entry %s: %s", entry.path, exc)
         except OSError as exc:
             self.last_error = str(exc)
@@ -271,7 +271,7 @@ class SambaMounter(BaseNetworkVFS):
                 mtime=st.st_mtime,
                 mode=st.st_mode,
             )
-        except OSError:
+        except OSError:  # unreadable entry is reported as missing, matching other drivers
             return None
 
     def _copy_file_atomic(
@@ -306,7 +306,7 @@ class SambaMounter(BaseNetworkVFS):
                             progress_callback(transferred, total)
             try:
                 shutil.copystat(src_path, tmp_path)
-            except OSError as exc:
+            except OSError as exc:  # metadata/preallocation is best-effort; the data itself was written
                 logger.debug("Could not preserve metadata for %s: %s", dst_path, exc)
             os.replace(tmp_path, dst_path)
             tmp_path = None
@@ -321,7 +321,7 @@ class SambaMounter(BaseNetworkVFS):
             if tmp_path and os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
 
     def download(
@@ -395,5 +395,5 @@ class SambaMounter(BaseNetworkVFS):
             return None
         try:
             return self._get_local_path(remote_path)
-        except Exception:
+        except Exception:  # path cannot be mapped to the mount: caller treats it as remote-only
             return None

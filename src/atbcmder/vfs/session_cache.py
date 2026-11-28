@@ -181,7 +181,7 @@ class _VFSSessionCache:
                         url_obj.private_key = conn.private_key
                     break
         except Exception:
-            logger.debug("Could not look up saved connection credentials", exc_info=True)
+            logger.warning("Could not look up saved connection credentials", exc_info=True)
 
         with self._lock:
             if key in self._sessions:
@@ -198,7 +198,7 @@ class _VFSSessionCache:
                 from atbcmder.vfs.sftp_vfs import get_ui_host_key_callback
                 kwargs["host_key_callback"] = get_ui_host_key_callback()
             except Exception:
-                logger.debug("SFTP host key callback unavailable; using driver default policy", exc_info=True)
+                logger.warning("SFTP host key callback unavailable; using driver default policy", exc_info=True)
             if url_obj.private_key:
                 kwargs["private_key"] = url_obj.private_key
             if matched_conn and getattr(matched_conn, "timeout", 0):
@@ -314,7 +314,7 @@ class _VFSSessionCache:
         for driver in drivers_to_close:
             try:
                 driver.close()
-            except Exception as ex:
+            except Exception as ex:  # best-effort teardown; the process/stream may already be gone
                 logger.debug("Error closing cached VFS driver %s: %s", driver, ex)
 
         # Step 2: Also clear all fsspec handles in VFSManager

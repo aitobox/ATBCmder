@@ -220,7 +220,7 @@ class VFSConfig(metaclass=Singleton):
                             if res_path.exists():
                                 root = defused_ET.parse(res_path).getroot()
                                 self._data = {"connections": _parse_connections_from_xml(root)}
-                except Exception as e:
+                except Exception as e:  # the bundled defaults are optional
                     logger.debug("No default_vfs.xml resource loaded: %s", e)
 
                 # Migration from atbcmder.xml
@@ -236,7 +236,7 @@ class VFSConfig(metaclass=Singleton):
                             main_cfg.save()
                             self.save()
                     except Exception:
-                        logger.debug("Legacy VFS connection data is not valid JSON; ignoring", exc_info=True)
+                        logger.warning("Legacy VFS connection data is not valid JSON; ignoring", exc_info=True)
 
             self._normalize_connections()
 

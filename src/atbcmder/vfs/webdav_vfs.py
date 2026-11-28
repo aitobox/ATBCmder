@@ -19,7 +19,7 @@ try:
     import six
     if hasattr(six, "_SixMetaPathImporter") and not hasattr(six._SixMetaPathImporter, "_path"):
         six._SixMetaPathImporter._path = ""
-except Exception as exc:
+except Exception as exc:  # optional compatibility shim for old six versions
     logger.debug("six compatibility shim skipped: %s", exc)
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
@@ -56,7 +56,7 @@ def _parse_time(time_str: str | None) -> float:
     try:
         parsed = email.utils.parsedate_to_datetime(time_str)
         return parsed.timestamp()
-    except Exception:
+    except (ValueError, TypeError):  # missing or malformed Last-Modified header
         return 0.0
 
 
@@ -279,7 +279,7 @@ class WebDAVVFS(BaseNetworkVFS):
             if os.path.exists(local_path):
                 try:
                     os.unlink(local_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             return False
 
@@ -360,7 +360,7 @@ class WebDAVVFS(BaseNetworkVFS):
             # Remove the partially uploaded remote file.
             try:
                 self.remove(remote_path)
-            except Exception:
+            except Exception:  # best-effort cleanup; the operation's own result is already reported
                 logger.debug("Could not remove partial remote file %s", remote_path, exc_info=True)
             return False
 

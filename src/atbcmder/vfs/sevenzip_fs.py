@@ -154,7 +154,7 @@ class SevenZipFileSystem(AbstractFileSystem):
             if self._owns_f and hasattr(self.f, "close"):
                 try:
                     self.f.close()
-                except Exception as exc:
+                except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                     logger.debug("Failed to close 7z file stream on init error: %s", exc)
             raise
 
@@ -340,7 +340,7 @@ class SevenZipFileSystem(AbstractFileSystem):
         if hasattr(self, "_lock"):
             try:
                 self.close()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                 logger.debug("SevenZipFileSystem.__del__ close skipped: %s", exc)
 
 

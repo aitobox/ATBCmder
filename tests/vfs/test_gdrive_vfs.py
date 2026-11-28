@@ -393,3 +393,21 @@ def test_gdrive_get_disk_usage_ttl(mock_google_drive):
 
 
 
+
+
+def test_gdrive_upload_fails_when_existing_file_lookup_errors(mock_google_drive, tmp_path):
+    """A failed name lookup must fail the upload, not create a duplicate file."""
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    assert vfs.connect() is True
+
+    local_test_file = tmp_path / "dup.txt"
+    local_test_file.write_text("content")
+
+    files_mock = mock_google_drive.files.return_value
+    files_mock.list.return_value.execute.side_effect = RuntimeError("quota exceeded")
+
+    with patch("atbcmder.vfs.gdrive_vfs.MediaFileUpload"):
+        assert vfs.upload(str(local_test_file), "/dup.txt") is False
+    assert "quota exceeded" in vfs.last_error
+    files_mock.create.assert_not_called()

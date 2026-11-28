@@ -66,3 +66,25 @@ def test_properties_created_time_fallback(monkeypatch, tmp_path):
     dlg.retranslate_ui()
     assert dlg.btime_value_lbl.text() == "N/A"
 
+
+def test_properties_no_vertical_growth_feedback_loop(tmp_path):
+    app = QApplication.instance() or QApplication([])
+    f = tmp_path / "ATBPlayer 短动画影片.mp4"
+    f.write_text("x")
+
+    dlg = PropertiesDialog(str(f))
+    dlg.show()
+    for _ in range(5):
+        app.processEvents()
+        dlg.resize(dlg.width() + 1, dlg.height())
+        app.processEvents()
+
+    initial_min_h = dlg.path_lbl.minimumHeight()
+    dlg.resize(dlg.width() - 1, dlg.height())
+    app.processEvents()
+
+    # minimumHeight must track actual wrapped text height without growing on every resize
+    assert dlg.path_lbl.minimumHeight() <= initial_min_h + 20
+    assert dlg.path_lbl.minimumHeight() < 120
+    dlg.close()
+

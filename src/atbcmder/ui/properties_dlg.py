@@ -34,6 +34,7 @@ class PropertiesDialog(QDialog):
         self._is_symlink: bool = False
         self._btime_available: bool = False
         self._special_mode_bits: int = 0
+        self._last_path_avail_w: int = -1
 
         layout = QVBoxLayout(self)
 
@@ -45,8 +46,9 @@ class PropertiesDialog(QDialog):
 
         self.path_lbl = QLabel(filepath, self.meta_group)
         self.path_lbl.setWordWrap(True)
+        self.path_lbl.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
         self.path_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.path_lbl.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.MinimumExpanding)
+        self.path_lbl.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.path_lbl.setContentsMargins(0, 2, 0, 4)
         self.path_lbl.setMinimumWidth(260)
         self.lbl_full_path = QLabel(tr("Full Path:"))
@@ -184,7 +186,7 @@ class PropertiesDialog(QDialog):
         self.btn_box.rejected.connect(self.reject)
         layout.addWidget(self.btn_box)
 
-        self._update_path_label_height()
+        self._update_path_label_height(force=True)
         self.adjustSize()
 
     @staticmethod
@@ -195,15 +197,18 @@ class PropertiesDialog(QDialog):
             return f"{full:04o}"
         return f"{full & 0o777:03o}"
 
-    def _update_path_label_height(self) -> None:
+    def _update_path_label_height(self, force: bool = False) -> None:
         """Ensure Full Path label reserves enough height for wrapped lines and bottom descenders."""
-        layout = self.layout()
-        if layout is not None:
-            layout.activate()
-        fm_h = self.path_lbl.fontMetrics().height()
         avail_w = max(260, self.path_lbl.width())
+        if not force and avail_w == self._last_path_avail_w:
+            return
+        self._last_path_avail_w = avail_w
+        # Reset minimumHeight before querying heightForWidth so QLabel does not
+        # feed its previous minimumHeight back into the next calculation.
+        self.path_lbl.setMinimumHeight(0)
+        fm_h = self.path_lbl.fontMetrics().height()
         hfw = self.path_lbl.heightForWidth(avail_w)
-        needed = max(fm_h + 8, (hfw if hfw > 0 else fm_h) + 8)
+        needed = max(fm_h + 6, hfw if hfw > 0 else fm_h + 6)
         self.path_lbl.setMinimumHeight(needed)
 
     def resizeEvent(self, event) -> None:
@@ -324,4 +329,4 @@ class PropertiesDialog(QDialog):
         self.chk_other_read.setText(tr("Read"))
         self.chk_other_write.setText(tr("Write"))
         self.chk_other_exec.setText(tr("Execute"))
-        self._update_path_label_height()
+        self._update_path_label_height(force=True)

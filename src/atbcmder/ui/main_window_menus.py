@@ -1000,13 +1000,17 @@ class MenusMixin:
                     pass
 
     def _build_favorites_menu(self) -> None:
-        self._fav_menu.clear()
+        fixed = (self._act_fav_save, self._act_fav_resave, self._act_fav_reload, self._act_conf_favtabs)
+        # QMenu.clear() would delete the fixed actions once _init_menu has reparented them to
+        # this menu, so remove every entry and delete only the per-set ones built below.
+        for act in self._fav_menu.actions():
+            self._fav_menu.removeAction(act)
+            if not any(act is f for f in fixed):
+                act.deleteLater()
 
         # Re-add standard actions
-        self._fav_menu.addAction(self._act_fav_save)
-        self._fav_menu.addAction(self._act_fav_resave)
-        self._fav_menu.addAction(self._act_fav_reload)
-        self._fav_menu.addAction(self._act_conf_favtabs)
+        for act in fixed:
+            self._fav_menu.addAction(act)
 
         from atbcmder.core.favorite_tabs import FavoriteTabsManager
         manager = FavoriteTabsManager()

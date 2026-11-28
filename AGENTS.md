@@ -12,7 +12,7 @@
 | GUI | PySide6 (Qt6 bindings) |
 | Testing | pytest |
 | Env | conda env `ATBCmder` |
-| Arch | macOS (cross-platform Qt) |
+| Arch | macOS only (Windows and Linux are not supported targets) |
 | Style | Fusion style, macOS native menu bar |
 
 ## How to Run
@@ -103,8 +103,8 @@ _Last verified against the source tree on 2026-11-24 (Batch 6). The `## Status` 
 | Task | Gap |
 |------|-----|
 | 04 command system | 583 `cm_*` commands registered, 347 bound to handlers, 236 still stubs (count with `get_registry()._commands` after building `MainWindow`). |
-| 05 Lua scripting | Engine exists in `scripting/`; no UI entry point (`cm_ScriptManager` is a stub) and the sandbox/timeout need hardening (#207). |
-| 15 custom columns | `core/column_manager.py` exists; user-configurable column visibility and order is epic #214. |
+| 05 Lua scripting | Engine exists in `scripting/`; sandbox and timeout hardened in 2.8.0 (#207); no UI entry point yet (`cm_ScriptManager` is a stub). |
+| 15 custom columns | Column visibility and order shipped in 2.8.0 (epic #214) plus the header menu in 3.0.0 (#269); named presets, WDX columns, the column editor dialog and per-directory auto-switch are still missing. |
 | 18 path autocomplete | Command line has semantic completion; the path bar has no path completion yet. |
 | 22–30 menu/command groups | Mixed; many listed commands are among the stubs above. Per-command tables are in each task file. |
 

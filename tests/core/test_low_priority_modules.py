@@ -1,12 +1,12 @@
 """
-Tests for NavigationHistory, CommandParser, ColumnManager, CLI parser.
+Tests for NavigationHistory, CommandHistory, ColumnManager, CLI parser.
 """
 
 import os
 import pytest
 
 from atbcmder.core.navigation_history import NavigationHistory
-from atbcmder.ui.command_parser import CommandParser, CommandHistory, CommandResult
+from atbcmder.ui.command_parser import CommandHistory
 from atbcmder.core.column_manager import ColumnManager, ColumnProfile, ColumnDef
 from atbcmder.core.cli import parse_args, CLIOptions
 
@@ -67,39 +67,6 @@ class TestNavigationHistory:
         hist.clear()
         assert hist.current is None
         assert hist.can_go_back() is False
-
-
-# ---------------------------------------------------------------------------
-# CommandParser
-# ---------------------------------------------------------------------------
-
-class TestCommandParser:
-    def test_cd_command(self, tmp_path):
-        called = []
-        parser = CommandParser(navigate_callback=lambda p: called.append(p) or True)
-        result = parser.parse_and_execute(f"cd {tmp_path}")
-        assert result.success is True
-        assert called == [str(tmp_path)]
-
-    def test_cd_nonexistent(self):
-        parser = CommandParser(navigate_callback=lambda p: True)
-        result = parser.parse_and_execute("cd /nonexistent/path/abc123")
-        assert result.success is False
-
-    def test_cm_command_unknown(self):
-        parser = CommandParser()
-        result = parser.parse_and_execute("cm_Nonexistent_cmd")
-        assert result.success is False
-
-    def test_empty_input(self):
-        parser = CommandParser()
-        result = parser.parse_and_execute("")
-        assert result.success is True
-
-    def test_external_command(self):
-        parser = CommandParser(run_external_callback=lambda parts: 0)
-        result = parser.parse_and_execute("echo hello")
-        assert result.success is True
 
 
 class TestCommandHistory:

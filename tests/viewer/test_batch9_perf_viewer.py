@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import stat
 import sys
 import types
@@ -21,7 +20,6 @@ from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_styles import build_stylish_qss
 from atbcmder.core.thumbnail_manager import ThumbnailManager, _save_png_atomic
 from atbcmder.tool.benchmark_tool import BenchmarkWorker
-from atbcmder.ui.command_parser import CommandParser
 from atbcmder.ui.diff_viewer import DiffEditor
 from atbcmder.ui.editor.code_editor import CodeEditorWidget
 from atbcmder.ui.editor.status_bar import EditorStatusBar
@@ -142,17 +140,12 @@ def test_p2_34_io_engine_scan_stats_and_files_copied(tmp_path: Path) -> None:
 
 
 def test_p2_50_57_78_benchmark_command_parser_and_reveal(qapp, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """P2-50/57/78: Benchmark temp hygiene & cancel stats; CommandParser cwd/output/tr; Popen Finder."""
+    """P2-50/57/78: Benchmark temp hygiene & cancel stats; Popen Finder."""
     bw = BenchmarkWorker()
     res = bw.run_all(str(tmp_path), size_mb=0.1, buffer_kb=16)
     assert len(res) == 4
     assert not (tmp_path / "dc_benchmark.tmp").exists()
     assert not list(tmp_path.glob(".atb_bench_*"))
-
-    parser = CommandParser(base_dir_provider=lambda: str(tmp_path))
-    cmd_res = parser._do_external(f"{sys.executable} -c \"import os; print(os.getcwd())\"")
-    assert cmd_res.success is True
-    assert cmd_res.output_lines and os.path.realpath(cmd_res.output_lines[0]) == os.path.realpath(tmp_path)
 
     from atbcmder.ui.main_window_menus import MenusMixin
     f_reveal = tmp_path / "show.txt"

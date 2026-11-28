@@ -3,14 +3,14 @@ from __future__ import annotations
 
 import datetime
 
+import pytest
+
 from PySide6.QtGui import QFontMetrics
 from PySide6.QtWidgets import QApplication, QWidgetAction
 
 from atbcmder.core.fs_model import COL_IDX, FileSystemModel
 from atbcmder.ui.file_panel_tabbar import DriveComboBox
 from atbcmder.ui.file_table_view import FileTableView
-
-from tests.panels.test_command_aliases_and_stubs import isolated_env  # noqa: F401  (fixture)
 
 
 # --- Drive combo -------------------------------------------------------------
@@ -112,6 +112,35 @@ def test_restored_default_width_fits_the_date(qtbot, tmp_path) -> None:
 
 # --- Toolbar labels ----------------------------------------------------------
 
+@pytest.fixture
+def isolated_env(tmp_path, monkeypatch):
+    """Fresh config, hotkeys, hotlist, toolbar and command registry in *tmp_path*."""
+    import atbcmder.core.config as cfg_mod
+    import atbcmder.core.hotkeys as hk_mod
+    from atbcmder.core.cmd_registry import reset_registry
+    from atbcmder.core.config import Config
+    from atbcmder.core.hotkeys import HotkeyManager
+    from atbcmder.core.hotlist_config import HotlistConfig
+    from atbcmder.core.toolbar_manager import ToolbarManager
+
+    monkeypatch.setenv("ATBCMDER_CONFIG_PATH", str(tmp_path))
+    monkeypatch.setattr(cfg_mod, "_CONFIG_DIR", tmp_path)
+    monkeypatch.setattr(cfg_mod, "_CONFIG_FILE", tmp_path / "test_config.xml")
+    monkeypatch.setattr(hk_mod, "hotkey_config_path", lambda: tmp_path / "atbcmder_hotkeys.xml")
+    monkeypatch.setattr(HotlistConfig, "_get_file_path", lambda self: tmp_path / "atbhotlist.xml")
+
+    def _reset() -> None:
+        Config._instance = None
+        HotlistConfig._instance = None
+        HotkeyManager._reset_instance()
+        ToolbarManager._instance = None
+        reset_registry()
+
+    _reset()
+    yield tmp_path
+    _reset()
+
+
 def test_every_main_toolbar_action_has_a_label_and_tooltip(qtbot, isolated_env) -> None:
     from atbcmder.ui.main_window import MainWindow
 
@@ -130,3 +159,16 @@ def test_every_main_toolbar_action_has_a_label_and_tooltip(qtbot, isolated_env) 
     chevron = win._toolbar_overflow.chevron_action
     assert chevron.text() == win._toolbar_overflow.overflow_button.accessibleName()
     assert chevron.toolTip() == win._toolbar_overflow.overflow_button.toolTip()
+
+
+def test_very_narrow_panel_gives_name_its_old_share(qtbot, tmp_path) -> None:
+    """Too narrow for the full timestamp: Name keeps the share it had before the date floor."""
+    table, model = _make_table(qtbot, tmp_path, 300)
+    try:
+        base = {0: 400, 1: 60, 2: 90, 4: 100, 5: 100}
+        old = table._clamp_columns_to_viewport({**base, 3: 140}, 254)
+        new = table._clamp_columns_to_viewport({**base, 3: table._date_column_width() + 40}, 254)
+        assert new == old
+        assert sum(new.values()) <= 254
+    finally:
+        model.shutdown()

@@ -620,6 +620,14 @@ class FileTableView(QTableView):
             floors[col] = max(1, min(w, floor))
 
         floor_sum = sum(floors.values())
+        if floor_sum > vp_w and date_col in widths:
+            # Too narrow to keep the full timestamp: restore the pre-fit default so
+            # the proportional squeeze below does not take the space from Name.
+            capped = min(widths[date_col], self._FALLBACK_WIDTHS.get(date_col, 140))
+            total -= widths[date_col] - capped
+            widths = {**widths, date_col: capped}
+            floor_sum -= floors[date_col] - min(capped, 48)
+            floors[date_col] = max(1, min(capped, 48))
         if floor_sum <= vp_w:
             slack = total - floor_sum
             avail_slack = vp_w - floor_sum

@@ -494,7 +494,8 @@ def test_p2_30_38_66_74_76_cleanup_regressions(qapp, tmp_path: Path, monkeypatch
         try:
             change_language("en")
             mw.cmd_OpenArchive()
-            assert "cm_OpenArchive" in mw.statusBar().currentMessage()
+            msg = mw.statusBar().currentMessage()
+            assert "Open Archive" in msg and "cm_" not in msg
             info = mw.command_registry.get_info("cm_OpenArchive")
             assert info is not None and info.status == "stub"
 

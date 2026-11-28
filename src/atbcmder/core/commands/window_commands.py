@@ -44,7 +44,8 @@ _COMMANDS = [
     ("cm_UninstallApp", "Uninstall application", ['Ctrl+Shift+U', 'Meta+Shift+U'], "Main", "system-software-install"),
     ("cm_License", "License and Registration", [], "Main", "dialog-password"),
     ("cm_About", "About ATBCmder", [], "Main", "help-about"),
-    ("cm_Exit", "Exit application", ['F10', 'Alt+F4', 'Alt+X'], "Main", "application-exit"),
+    # Cmd+Q is the macOS quit key; the DC keys stay for the function key bar.
+    ("cm_Exit", "Exit application", ['F10', 'Alt+F4', 'Alt+X', 'Cmd+Q'], "Main", "application-exit"),
     ("cm_RenameTab", "Rename Tab", [], "Main", ""),
     ("cm_OpenDirInNewTab", "Open Current Directory in New Tab", [], "Main", ""),
     ("cm_CloseDuplicateTabs", "Close Duplicate Tabs", [], "Main", ""),

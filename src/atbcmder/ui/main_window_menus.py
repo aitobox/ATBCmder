@@ -7,10 +7,10 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Callable
 
 from PySide6.QtGui import QAction, QKeySequence
-from PySide6.QtWidgets import QMessageBox, QFileDialog
+from PySide6.QtWidgets import QApplication, QFileDialog, QLineEdit, QMessageBox, QPlainTextEdit, QTextEdit
 
 from ..core.i18n import tr, safe_tr
 from .tooltip_registry import get_tooltip_data
@@ -19,6 +19,19 @@ from .main_window_support import CMD_ALIASES, _MACOS_AVAILABLE
 if TYPE_CHECKING:
     # Runtime QMenu stays out of module scope: tests patch atbcmder.ui.main_window.QMenu.
     from PySide6.QtWidgets import QMenu, QMenuBar
+
+
+def _disable_menu_role_heuristic(action: QAction) -> None:
+    """Keep ``action`` out of the macOS app menu unless it was given an explicit role.
+
+    Qt's default ``TextHeuristicRole`` moves any action whose English text starts with
+    "config", "options", "settings", "about", "quit" or "exit" into the app menu. That
+    turned "Configuration of Favorite Tabs" into the app-menu Preferences item, removed
+    the "Configuration of ..." entries from their menus, and stops matching as soon as
+    the labels are translated. Preferences, About and Quit set their roles explicitly.
+    """
+    if action.menuRole() == QAction.MenuRole.TextHeuristicRole:
+        action.setMenuRole(QAction.MenuRole.NoRole)
 
 
 class MenusMixin:
@@ -41,18 +54,13 @@ class MenusMixin:
 
         menubar = self.menuBar()
 
-        import sys
-        if sys.platform == "darwin":
-            # macOS automatically injects "Emoji & Symbols", "Start Dictation", etc.
-            # into the first menu if there is no "Edit" menu.
-            # We create a dummy invisible "Edit" menu to capture these items
-            # so they don't clutter the "File" menu.
-            dummy_edit_menu = menubar.addMenu("Edit")
-            dummy_edit_menu.menuAction().setVisible(False)
-
         self._cmd_actions = {}
 
         file_menu = self._build_file_menu(menubar)
+        # The real Edit menu also receives the items macOS adds on its own
+        # ("Start Dictation", "Emoji & Symbols"). It must be built before Mark,
+        # which shares its Select All action.
+        edit_menu = self._build_edit_menu(menubar)
         mark_menu = self._build_mark_menu(menubar)
         commands_menu = self._build_commands_menu(menubar)
         show_menu = self._build_show_menu(menubar)
@@ -75,6 +83,7 @@ class MenusMixin:
         # Enable tooltips on all top-level menus and submenus
         all_menus = [
             file_menu,
+            edit_menu,
             mark_menu,
             commands_menu,
             show_menu,
@@ -105,6 +114,7 @@ class MenusMixin:
             for act in menu_obj.actions():
                 if act.parent() is self:
                     act.setParent(menu_obj)
+                _disable_menu_role_heuristic(act)
                 self._owned_menu_actions.append(act)
                 sub = act.menu()
                 if sub is not None:
@@ -254,20 +264,97 @@ class MenusMixin:
         file_menu.addSeparator()
 
         act_exit = QAction(tr("Exit"), self)
+        act_exit.setMenuRole(QAction.MenuRole.QuitRole)
         act_exit.triggered.connect(self.close)
         file_menu.addAction(act_exit)
         self._add_cmd_action("cm_Exit", act_exit)
         return file_menu
+
+    def _build_edit_menu(self, menubar: QMenuBar) -> QMenu:
+        """Build the standard macOS Edit menu.
+
+        Each item acts on the focused text field when there is one (path bar, command
+        line, inline rename, viewers) and otherwise runs the file command that owns
+        the shortcut. Double Commander's cm_EditUndo/cm_EditCut/cm_EditCopy/
+        cm_EditPaste/cm_EditRedo are internal-editor commands (feditor.pas), so they
+        stay editor stubs instead of becoming aliases of these.
+        """
+        edit_menu = menubar.addMenu(tr("&Edit"))
+
+        self._act_edit_undo = QAction(tr("&Undo"), self)
+        self._act_edit_undo.setShortcut(QKeySequence("Ctrl+Z"))  # Cmd+Z; text fields claim it first
+        self._act_edit_undo.triggered.connect(lambda: self._edit_in_focused_text("undo", None))
+        edit_menu.addAction(self._act_edit_undo)
+        edit_menu.addSeparator()
+
+        act_cut = QAction(tr("Cu&t"), self)
+        act_cut.triggered.connect(lambda: self._edit_in_focused_text("cut", self.cmd_CutToClipboard))
+        edit_menu.addAction(act_cut)
+        self._add_cmd_action("cm_CutToClipboard", act_cut)
+
+        act_copy = QAction(tr("&Copy"), self)
+        act_copy.triggered.connect(lambda: self._edit_in_focused_text("copy", self.cmd_CopyToClipboard))
+        edit_menu.addAction(act_copy)
+        self._add_cmd_action("cm_CopyToClipboard", act_copy)
+
+        act_paste = QAction(tr("&Paste"), self)
+        act_paste.triggered.connect(lambda: self._edit_in_focused_text("paste", self.cmd_PasteFromClipboard))
+        edit_menu.addAction(act_paste)
+        self._add_cmd_action("cm_PasteFromClipboard", act_paste)
+        edit_menu.addSeparator()
+
+        self._act_select_all = QAction(tr("Select All"), self)
+        self._act_select_all.triggered.connect(
+            lambda: self._edit_in_focused_text("selectAll", self._select_all_in_active_panel)
+        )
+        edit_menu.addAction(self._act_select_all)
+        self._add_cmd_action("cm_MarkMarkAll", self._act_select_all)
+
+        edit_menu.aboutToShow.connect(self._update_edit_menu_state)
+        return edit_menu
+
+    @staticmethod
+    def _focused_text_widget() -> QLineEdit | QTextEdit | QPlainTextEdit | None:
+        widget = QApplication.focusWidget()
+        if isinstance(widget, (QLineEdit, QTextEdit, QPlainTextEdit)):
+            return widget
+        return None
+
+    def _edit_in_focused_text(self, op: str, fallback: Callable[[], object] | None) -> None:
+        """Run ``op`` (undo/cut/copy/paste/selectAll) on the focused text field, else ``fallback``.
+
+        Read-only text only takes copy and select all, matching which shortcuts Qt's
+        text widgets claim; the rest fall back to the file command.
+        """
+        widget = self._focused_text_widget()
+        if widget is not None and (op in ("copy", "selectAll") or not widget.isReadOnly()):
+            getattr(widget, op)()
+            return
+        if fallback is not None:
+            fallback()
+
+    def _select_all_in_active_panel(self) -> None:
+        panel = self.active_panel
+        model = panel.current_model() if panel is not None else None
+        if model is not None:
+            model.select_all()
+
+    def _update_edit_menu_state(self) -> None:
+        widget = self._focused_text_widget()
+        can_undo = False
+        if widget is not None and not widget.isReadOnly():
+            if isinstance(widget, QLineEdit):
+                can_undo = widget.isUndoAvailable()
+            else:
+                can_undo = widget.document().isUndoAvailable()
+        self._act_edit_undo.setEnabled(can_undo)
 
     def _build_mark_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Mark menu."""
         # 2. Mark / Selection Menu
         mark_menu = menubar.addMenu(tr("Mark"))
 
-        act_sel_all = QAction(tr("Select All"), self)
-        act_sel_all.triggered.connect(lambda: self.active_panel and self.active_panel.current_model() and self.active_panel.current_model().select_all())
-        mark_menu.addAction(act_sel_all)
-        self._add_cmd_action("cm_MarkMarkAll", act_sel_all)
+        mark_menu.addAction(self._act_select_all)  # shared with the Edit menu
 
         act_desel_all = QAction(tr("Deselect All"), self)
         act_desel_all.triggered.connect(lambda: self.active_panel and self.active_panel.current_model() and self.active_panel.current_model().deselect_all())
@@ -859,7 +946,7 @@ class MenusMixin:
         config_menu.addSeparator()
 
         act_options = QAction(tr("Preferences..."), self)
-        act_options.setMenuRole(QAction.MenuRole.NoRole)
+        act_options.setMenuRole(QAction.MenuRole.PreferencesRole)
         act_options.triggered.connect(self.cmd_Options)
         config_menu.addAction(act_options)
         self._add_cmd_action("cm_Options", act_options)
@@ -917,6 +1004,7 @@ class MenusMixin:
         self._add_cmd_action("cm_License", act_license)
 
         act_about = QAction(tr("&About"), self)
+        act_about.setMenuRole(QAction.MenuRole.AboutRole)
         act_about.triggered.connect(self.cmd_About)
         help_menu.addAction(act_about)
         self._add_cmd_action("cm_About", act_about)
@@ -1025,6 +1113,7 @@ class MenusMixin:
 
             for s in sets:
                 act = self._fav_menu.addAction(str(s.name))
+                _disable_menu_role_heuristic(act)
                 act.setCheckable(True)
                 if s.name == last_loaded:
                     act.setChecked(True)

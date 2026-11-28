@@ -1073,18 +1073,13 @@ class MainWindow(
         self.apply_toolbar_appearance()
         self.apply_middle_toolbar_appearance()
 
-        # Clear all hardcoded QAction shortcuts to let keyPressEvent resolve them contextually
+        # Clear all hardcoded QAction shortcuts to let keyPressEvent resolve them contextually.
+        # Menu bar actions keep theirs (Edit > Undo, Spotlight Search), exactly as they do
+        # after retranslate_ui() rebuilds the menu bar.
+        menu_actions = {id(a) for acts in getattr(self, "_cmd_actions", {}).values() for a in acts}
+        menu_actions.update(id(a) for a in getattr(self, "_owned_menu_actions", ()))
         for action in self.findChildren(QAction):
-            is_menu_action = False
-            if hasattr(self, "_cmd_actions"):
-                for actions in self._cmd_actions.values():
-                    for a in actions:
-                        if a == action:
-                            is_menu_action = True
-                            break
-                    if is_menu_action:
-                        break
-            if not is_menu_action:
+            if id(action) not in menu_actions:
                 action.setShortcut(QKeySequence())
 
         # Prevent test suite from writing config to disk

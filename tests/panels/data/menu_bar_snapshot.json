@@ -1,11 +1,6 @@
 {
  "menus": [
   {
-   "title": "Edit",
-   "visible": false,
-   "items": []
-  },
-  {
    "title": "File",
    "visible": true,
    "items": [
@@ -15,7 +10,7 @@
       "F3",
       "Shift+F3"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -25,7 +20,7 @@
      "shortcuts": [
       "F4"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -35,7 +30,7 @@
      "shortcuts": [
       "F5"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -45,7 +40,7 @@
      "shortcuts": [
       "F6"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -55,7 +50,7 @@
      "shortcuts": [
       "F7"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -67,7 +62,7 @@
       "Del",
       "Shift+Del"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -78,7 +73,7 @@
       "F2",
       "Shift+F6"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -89,7 +84,7 @@
     {
      "text": "Create Symbolic &Link...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -97,7 +92,7 @@
     {
      "text": "Create &Hard Link...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -108,7 +103,7 @@
     {
      "text": "Change &Attributes...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -118,7 +113,7 @@
      "shortcuts": [
       "Alt+Enter"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -128,7 +123,7 @@
      "shortcuts": [
       "Ctrl+L"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -136,7 +131,7 @@
     {
      "text": "Compare by &Contents",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -146,7 +141,7 @@
      "shortcuts": [
       "Ctrl+M"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -159,7 +154,7 @@
      "shortcuts": [
       "Alt+F5"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -169,7 +164,7 @@
      "shortcuts": [
       "Alt+F9"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -177,7 +172,7 @@
     {
      "text": "Spl&it File...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -185,7 +180,7 @@
     {
      "text": "Com&bine Files...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -193,7 +188,7 @@
     {
      "text": "Calculate Check&sum...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -201,7 +196,7 @@
     {
      "text": "&Verify Checksum...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -214,7 +209,7 @@
      "shortcuts": [
       "Alt+Del"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -227,9 +222,77 @@
      "shortcuts": [
       "F10",
       "Alt+F4",
-      "Alt+X"
+      "Alt+X",
+      "Ctrl+Q"
      ],
-     "role": "TextHeuristicRole",
+     "role": "QuitRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "title": "&Edit",
+   "visible": true,
+   "items": [
+    {
+     "text": "&Undo",
+     "shortcuts": [
+      "Ctrl+Z"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "Cu&t",
+     "shortcuts": [
+      "Ctrl+X",
+      "Meta+X"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "&Copy",
+     "shortcuts": [
+      "Ctrl+C",
+      "Meta+C"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "&Paste",
+     "shortcuts": [
+      "Ctrl+V",
+      "Meta+V"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "Select All",
+     "shortcuts": [
+      "Ctrl+A",
+      "Ctrl++",
+      "Meta+A"
+     ],
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -247,7 +310,7 @@
       "Ctrl++",
       "Meta+A"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -259,7 +322,7 @@
       "Ctrl+-",
       "Meta+Shift+A"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -269,7 +332,7 @@
      "shortcuts": [
       "*"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -282,7 +345,7 @@
      "shortcuts": [
       "+"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -292,7 +355,7 @@
      "shortcuts": [
       "-"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -305,7 +368,7 @@
      "shortcuts": [
       "Shift++"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -313,7 +376,7 @@
     {
      "text": "Deselect Matching Extension",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -324,7 +387,7 @@
     {
      "text": "Save Selection",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -332,7 +395,7 @@
     {
      "text": "Restore Selection",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -340,7 +403,7 @@
     {
      "text": "Save Selection to File...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -348,7 +411,7 @@
     {
      "text": "Load Selection from File...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -356,7 +419,7 @@
     {
      "text": "Load Selection from Clipboard",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -369,7 +432,7 @@
      "shortcuts": [
       "Ctrl+Shift+X"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -379,7 +442,7 @@
      "shortcuts": [
       "Ctrl+Shift+C"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -387,7 +450,7 @@
     {
      "text": "Copy all shown &columns",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -398,7 +461,7 @@
     {
      "text": "Select All with Same &Name",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -406,7 +469,7 @@
     {
      "text": "Select All with Same Name and E&xtension",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -414,7 +477,7 @@
     {
      "text": "Unselect All with Same &Name",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -422,7 +485,7 @@
     {
      "text": "Unselect All with Same Name and E&xtension",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -433,7 +496,7 @@
     {
      "text": "Compare Directories",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -447,7 +510,7 @@
     {
      "text": "&Search...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -457,7 +520,7 @@
      "shortcuts": [
       "Ctrl+D"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -467,7 +530,7 @@
      "shortcuts": [
       "Ctrl+S"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -477,7 +540,7 @@
      "shortcuts": [
       "Ctrl+Shift+G"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -489,7 +552,7 @@
       "Ctrl+PgUp",
       "Backspace"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -499,7 +562,7 @@
      "shortcuts": [
       "Ctrl+\\"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -510,7 +573,7 @@
       "Alt+Down",
       "Ctrl+Down"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -521,7 +584,7 @@
       "Alt+Left",
       "Ctrl+["
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -532,7 +595,7 @@
       "Alt+Right",
       "Ctrl+]"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -542,7 +605,7 @@
      "shortcuts": [
       "Shift+F12"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -555,7 +618,7 @@
      "shortcuts": [
       "Ctrl+J"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -568,7 +631,7 @@
      "shortcuts": [
       "Ctrl+U"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -580,7 +643,7 @@
       "Ctrl+Right",
       "Alt+Z"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -594,7 +657,7 @@
       "Alt+Shift+Return",
       "Alt+Shift+Enter"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -607,7 +670,7 @@
      "shortcuts": [
       "Ctrl+B"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -618,7 +681,7 @@
     {
      "text": "File Properties / Attributes",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -628,8 +691,10 @@
     },
     {
      "text": "Spotlight Search...",
-     "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "shortcuts": [
+      "Ctrl+Shift+F"
+     ],
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -645,7 +710,7 @@
      "shortcuts": [
       "Ctrl+F1"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -655,7 +720,7 @@
      "shortcuts": [
       "Ctrl+F2"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -665,7 +730,7 @@
      "shortcuts": [
       "Ctrl+Shift+F1"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -675,7 +740,7 @@
      "shortcuts": [
       "Ctrl+B"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -685,7 +750,7 @@
      "shortcuts": [
       "Meta+Q"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -695,7 +760,7 @@
      "shortcuts": [
       "Ctrl+Shift+F8"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -703,7 +768,7 @@
     {
      "text": "Tree View (Split)",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -711,7 +776,7 @@
     {
      "text": "Tree View (Both Panels)",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -724,7 +789,7 @@
      "shortcuts": [
       "Ctrl+H"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -732,7 +797,7 @@
     {
      "text": "Show/Hide &Toolbar",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -740,7 +805,7 @@
     {
      "text": "Show System Status in Toolbar",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -748,7 +813,7 @@
     {
      "text": "Show/Hide Semantic Command",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -756,7 +821,7 @@
     {
      "text": "Show/Hide &Function Key Buttons",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -769,7 +834,7 @@
      "shortcuts": [
       "Ctrl+F10"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -779,7 +844,7 @@
      "shortcuts": [
       "Ctrl+F11"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -792,7 +857,7 @@
      "shortcuts": [
       "Ctrl+R"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -805,7 +870,7 @@
      "shortcuts": [
       "Ctrl+F3"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -815,7 +880,7 @@
      "shortcuts": [
       "Ctrl+F4"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -825,7 +890,7 @@
      "shortcuts": [
       "Ctrl+F6"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -835,7 +900,7 @@
      "shortcuts": [
       "Ctrl+F5"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -843,7 +908,7 @@
     {
      "text": "Sort by &Attributes",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -854,7 +919,7 @@
     {
      "text": "Re&verse Order",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -867,7 +932,7 @@
      "shortcuts": [
       "Ctrl+Shift+H"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -881,7 +946,7 @@
     {
      "text": "&Quick Connect...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -889,7 +954,7 @@
     {
      "text": "&Manage Connections...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -897,7 +962,7 @@
     {
      "text": "Network &Disconnect",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -908,7 +973,7 @@
     {
      "text": "&Saved Connections",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true,
@@ -916,7 +981,7 @@
       {
        "text": "(No saved connections)",
        "shortcuts": [],
-       "role": "TextHeuristicRole",
+       "role": "NoRole",
        "object_name": "",
        "checkable": false,
        "visible": true
@@ -927,7 +992,7 @@
       {
        "text": "Manage Connections...",
        "shortcuts": [],
-       "role": "TextHeuristicRole",
+       "role": "NoRole",
        "object_name": "",
        "checkable": false,
        "visible": true
@@ -945,7 +1010,7 @@
      "shortcuts": [
       "Ctrl+T"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -953,7 +1018,7 @@
     {
      "text": "&Rename Tab",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -961,7 +1026,7 @@
     {
      "text": "Open &Folder in a New Tab",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -971,7 +1036,7 @@
      "shortcuts": [
       "Ctrl+W"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -979,7 +1044,7 @@
     {
      "text": "Close &All Tabs",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -987,7 +1052,7 @@
     {
      "text": "Close Duplicate Tabs",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1000,7 +1065,7 @@
      "shortcuts": [
       "Ctrl+K"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1008,7 +1073,7 @@
     {
      "text": "Locked, but directory changes allowed",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": true,
      "visible": true
@@ -1022,7 +1087,7 @@
       "Meta+Tab",
       "Ctrl+Tab"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1033,7 +1098,7 @@
       "Meta+Shift+Tab",
       "Ctrl+Shift+Tab"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1044,7 +1109,7 @@
     {
      "text": "&Save Tabs to File",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1052,7 +1117,7 @@
     {
      "text": "&Load Tabs from File",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1063,7 +1128,7 @@
       "Ctrl+Shift+D",
       "Meta+Shift+D"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1071,7 +1136,7 @@
     {
      "text": "Load tabs from Favorite Tabs",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1079,7 +1144,7 @@
     {
      "text": "&Copy All Tabs to Opposite Panel",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1096,7 +1161,7 @@
       "Ctrl+Shift+D",
       "Meta+Shift+D"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1104,7 +1169,7 @@
     {
      "text": "Resave on the last Favorite Tabs loaded",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1112,7 +1177,7 @@
     {
      "text": "Reload the last Favorite Tabs loaded",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1120,7 +1185,7 @@
     {
      "text": "Configuration of Favorite Tabs",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1137,7 +1202,7 @@
       "Ctrl+Shift+M",
       "Meta+Shift+M"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1145,7 +1210,7 @@
     {
      "text": "Disk Usage Analyzer...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1153,7 +1218,7 @@
     {
      "text": "View Recently Modified Files/Folders...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1161,7 +1226,7 @@
     {
      "text": "Clean System...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1172,7 +1237,7 @@
       "Ctrl+Shift+U",
       "Meta+Shift+U"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1188,7 +1253,7 @@
      "shortcuts": [
       "Ctrl+Alt+D"
      ],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1196,7 +1261,7 @@
     {
      "text": "Configuration of File &Associations",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1204,7 +1269,7 @@
     {
      "text": "Configuration of folder tabs",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1212,7 +1277,7 @@
     {
      "text": "Configuration of Archivers",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1223,7 +1288,7 @@
     {
      "text": "Save Position",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1231,7 +1296,7 @@
     {
      "text": "Save Settings",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1242,7 +1307,7 @@
     {
      "text": "&Export Configuration...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1250,7 +1315,7 @@
     {
      "text": "&Import Configuration...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1261,7 +1326,7 @@
     {
      "text": "Open Configuration Directory",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1272,7 +1337,7 @@
     {
      "text": "Grant Filesystem Access",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1285,7 +1350,7 @@
      "shortcuts": [
       "Ctrl+,"
      ],
-     "role": "NoRole",
+     "role": "PreferencesRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1293,7 +1358,7 @@
     {
      "text": "Background &Operations...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1307,7 +1372,7 @@
     {
      "text": "&Contents",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1315,7 +1380,7 @@
     {
      "text": "Interactive &Tutorial...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1323,7 +1388,7 @@
     {
      "text": "Release &Notes",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1331,7 +1396,7 @@
     {
      "text": "Check for &Updates",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1339,7 +1404,7 @@
     {
      "text": "&Keyboard",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1347,7 +1412,7 @@
     {
      "text": "&Visit ATBCmder Website",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1358,7 +1423,7 @@
     {
      "text": "&License & Registration...",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1366,7 +1431,7 @@
     {
      "text": "&About",
      "shortcuts": [],
-     "role": "TextHeuristicRole",
+     "role": "AboutRole",
      "object_name": "",
      "checkable": false,
      "visible": true
@@ -1459,8 +1524,14 @@
   "cm_CopyNamesToClip": [
    "Copy Filenames to Clipboard"
   ],
+  "cm_CopyToClipboard": [
+   "&Copy"
+  ],
   "cm_CountDirContent": [
    "Sho&w Occupied Space"
+  ],
+  "cm_CutToClipboard": [
+   "Cu&t"
   ],
   "cm_Delete": [
    "Delete"
@@ -1611,6 +1682,9 @@
   ],
   "cm_PackFiles": [
    "&Pack Files..."
+  ],
+  "cm_PasteFromClipboard": [
+   "&Paste"
   ],
   "cm_PrevTab": [
    "Switch to &Previous Tab"

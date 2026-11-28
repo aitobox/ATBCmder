@@ -222,6 +222,9 @@ class PaywallDialog(QDialog):
             self.status_label.setVisible(True)
 
     def _disconnect_service_signals(self) -> None:
+        # done() and closeEvent() both land here; disconnect only once.
+        if self._closed:
+            return
         self._closed = True
         try:
             self.service.state_changed.disconnect(self._on_state_changed)

@@ -43,12 +43,21 @@ class AudioMixin:
         player = getattr(self, "_active_audio_player", None)
         if not player or not getattr(player, "player", None):
             return
-        sig = player.player.playbackStateChanged
-        try:
-            sig.disconnect(self._update_audio_play_btn_state)
-        except (RuntimeError, TypeError):
-            pass
-        sig.connect(self._update_audio_play_btn_state)
+        if getattr(self, "_audio_state_connected_to", None) is player.player:
+            return
+        self._disconnect_audio_playback_state()
+        player.player.playbackStateChanged.connect(self._update_audio_play_btn_state)
+        self._audio_state_connected_to = player.player
+
+    def _disconnect_audio_playback_state(self) -> None:
+        """Disconnect playbackStateChanged from the player it was connected to, if any."""
+        connected = getattr(self, "_audio_state_connected_to", None)
+        self._audio_state_connected_to = None
+        if connected is not None and shiboken6.isValid(connected):
+            try:
+                connected.playbackStateChanged.disconnect(self._update_audio_play_btn_state)
+            except (RuntimeError, TypeError) as exc:
+                logger.debug("Failed to disconnect audio playbackStateChanged: %s", exc)
 
     def _update_audio_marquee_from_player(self) -> None:
         """Refresh marquee text and tooltip safely from the active audio player."""
@@ -184,10 +193,7 @@ class AudioMixin:
                 self._audio_bg_widget.setVisible(False)
                 self._sync_background_indicators_visibility()
                 # Disconnect the state changed signal so it doesn't leak memory on multiple hides/shows
-                try:
-                    self._active_audio_player.player.playbackStateChanged.disconnect(self._update_audio_play_btn_state)
-                except Exception as exc:
-                    logger.debug("Failed to disconnect audio playbackStateChanged: %s", exc)
+                self._disconnect_audio_playback_state()
 
     def _on_audio_player_finished(self) -> None:
         self._active_audio_player = None

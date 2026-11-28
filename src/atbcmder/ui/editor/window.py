@@ -23,6 +23,7 @@ import sys
 import tempfile
 from typing import Any, Optional
 
+import shiboken6
 from PySide6.QtCore import QEvent, QEventLoop, QSize, Qt, Signal
 from PySide6.QtGui import (
     QAction,
@@ -95,6 +96,7 @@ class EditorWindow(QMainWindow):
         # Modal event loop reference for backward-compatible exec()
         self._modal_loop: Optional[QEventLoop] = None
         self._theme_connected: bool = False
+        self._theme_manager: Optional[ThemeManager] = None
 
         self.resize(800, 600)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
@@ -105,8 +107,10 @@ class EditorWindow(QMainWindow):
         self._connect_signals()
         self._sync_read_only_actions()
 
-        self.code_editor.set_theme(ThemeManager.instance().is_dark())
-        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        # Keep the instance we connected to: the singleton can be replaced later.
+        self._theme_manager = ThemeManager.instance()
+        self.code_editor.set_theme(self._theme_manager.is_dark())
+        self._theme_manager.theme_changed.connect(self._on_theme_changed)
         self._theme_connected = True
 
         if self.filepath:
@@ -1440,12 +1444,15 @@ class EditorWindow(QMainWindow):
             except Exception as exc:
                 _log.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
-        if getattr(self, "_theme_connected", False):
-            try:
-                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
-            except (RuntimeError, TypeError):
-                pass
+        manager = getattr(self, "_theme_manager", None)
+        if getattr(self, "_theme_connected", False) and manager is not None:
+            if shiboken6.isValid(manager):
+                try:
+                    manager.theme_changed.disconnect(self._on_theme_changed)
+                except (RuntimeError, TypeError) as exc:
+                    _log.debug("Failed to disconnect theme listener: %s", exc)
             self._theme_connected = False
+            self._theme_manager = None
 
     def changeEvent(self, event: QEvent) -> None:
         super().changeEvent(event)

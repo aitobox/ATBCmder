@@ -24,7 +24,7 @@ SRC = REPO_ROOT / "src" / "atbcmder"
 def _menu_command_ids() -> set[str]:
     # ``_init_menu`` moved to the ``MenusMixin`` module in the issue #130 split.
     text = (SRC / "ui" / "main_window_menus.py").read_text(encoding="utf-8")
-    return set(re.findall(r'add_act\("(cm_\w+)"', text))
+    return set(re.findall(r'_add_cmd_action\("(cm_\w+)"', text))
 
 
 def test_every_menu_command_has_a_core_stub() -> None:

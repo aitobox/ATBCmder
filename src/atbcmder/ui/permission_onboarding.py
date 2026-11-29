@@ -22,6 +22,7 @@ from ..platform.macos_sandbox import (
     promote_grant_path,
 )
 from ..core.theme_manager import ThemeManager
+from ..core.theme_tokens import ThemeTokens
 from ..core.theme_styles import accent_button_qss
 from ..utils.path_utils import real_home
 from .drag_to_grant_panel import DragToGrantPanel
@@ -228,7 +229,7 @@ class PermissionOnboardingDialog(QDialog):
         self._update_button_states()
 
     @staticmethod
-    def _tokens():
+    def _tokens() -> ThemeTokens:
         return ThemeManager.instance().tokens()
 
     def _style_restart_button(self) -> None:

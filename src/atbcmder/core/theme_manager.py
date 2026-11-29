@@ -212,7 +212,12 @@ class ThemeManager(QObject):
         return self._appearance
 
     def _appearance_changed(self, state: AppearanceState) -> None:
-        self._appearance = state
+        forced = self._force_appearance(state)
+        if self._current_theme == "stylish" and forced == self._appearance:
+            # e.g. the notification caused by our own setColorScheme(): nothing changed,
+            # so skip a second full re-style of the application.
+            return
+        self._appearance = forced
         self.refresh()
 
     def refresh(self) -> None:
@@ -336,7 +341,10 @@ class ThemeManager(QObject):
 
     def _read_appearance(self) -> AppearanceState:
         """Read the system appearance, then enforce a forced Light/Dark mode."""
-        state = self._appearance_provider.read()
+        return self._force_appearance(self._appearance_provider.read())
+
+    def _force_appearance(self, state: AppearanceState) -> AppearanceState:
+        """Apply the forced Light/Dark mode (if any) to a system appearance state."""
         if self._appearance_mode == APPEARANCE_SYSTEM:
             return state
         dark = self._appearance_mode == APPEARANCE_DARK

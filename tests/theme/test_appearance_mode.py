@@ -225,3 +225,22 @@ def test_options_page_shows_legacy_theme_as_stylish(qtbot, manager):
     page.load_settings()
     assert page.theme_combo.currentData() == "stylish"
     assert page.appearance_combo.currentData() == "dark"
+
+
+def test_own_colour_scheme_notification_does_not_restyle_twice(qapp, manager):
+    """The notification our setColorScheme() triggers must not re-apply the theme again."""
+    with patch.object(manager._appearance_provider, "read", return_value=AppearanceState(dark=False)):
+        manager.apply("stylish", "dark")
+    applied: list[str] = []
+    manager.theme_changed.connect(applied.append)
+    try:
+        # Same system state again (what the queued notification delivers): no re-style.
+        manager._appearance_changed(AppearanceState(dark=False))
+        assert applied == []
+        # A real change (new accent) still re-styles.
+        with patch.object(manager._appearance_provider, "read",
+                          return_value=AppearanceState(dark=False, accent="#8844BB")):
+            manager._appearance_changed(AppearanceState(dark=False, accent="#8844BB"))
+        assert applied == ["stylish"]
+    finally:
+        manager.theme_changed.disconnect(applied.append)

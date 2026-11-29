@@ -4,7 +4,9 @@ Empty every ``msgstr`` that only repeats its English msgid.
 
 A copied msgid makes a catalog look complete while the user still sees English.
 An empty ``msgstr`` shows the same English text at runtime but is counted as
-untranslated, so coverage numbers stay honest. Entries accepted by
+untranslated, so coverage numbers stay honest. Serbian entries that spell the
+English msgid in Cyrillic count as copies too (see
+:func:`scripts.i18n_identical.copies_msgid`). Entries accepted by
 :func:`scripts.i18n_identical.is_identical_ok` are kept. Plural entries are
 not touched.
 

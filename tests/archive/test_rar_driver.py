@@ -18,9 +18,9 @@ from atbcmder.core.archive_drivers import (  # noqa: E402
     RarToolMissingError,
     get_driver,
 )
-from tests._paths import FIXTURES_DIR  # noqa: E402
+from tests._paths import RAR_FIXTURES_DIR  # noqa: E402
 
-RAR = FIXTURES_DIR / "rar"
+RAR = RAR_FIXTURES_DIR
 needs_bsdtar = pytest.mark.skipif(ad._bsdtar_path() is None, reason="bsdtar not installed")
 
 
@@ -44,6 +44,7 @@ def _extract_all(driver: RarDriver, dest) -> None:
 
 def test_get_driver_maps_rar():
     assert get_driver("/x/Archive.RAR") is RarDriver
+    assert ad.is_rar_extract_supported() is True
 
 
 @pytest.mark.parametrize("fixture", ["rar3-subdirs.rar", "rar5-subdirs.rar"])

@@ -204,10 +204,10 @@ def test_archive_panel_chinese_zip_and_tar(tmp_path, qapp: QApplication):
 def test_archive_panel_rar(tmp_path, qapp: QApplication, monkeypatch):
     pytest.importorskip("rarfile")
     from atbcmder.core import archive_drivers
-    from tests._paths import FIXTURES_DIR
+    from tests._paths import RAR_FIXTURES_DIR
     monkeypatch.setattr(archive_drivers, "_rar_tools_state", {"tool": False})
     panel = ArchiveInspectorPanel()
-    panel.load(str(FIXTURES_DIR / "rar" / "rar5-crc.rar"))
+    panel.load(str(RAR_FIXTURES_DIR / "rar5-crc.rar"))
     assert panel.error_banner.isHidden()
     assert panel.format_badge.text() == "RAR"
     assert panel.tree.topLevelItemCount() == 2
@@ -221,9 +221,9 @@ def test_archive_panel_rar(tmp_path, qapp: QApplication, monkeypatch):
 
 def test_archive_panel_rar_errors_show_banner(tmp_path, qapp: QApplication):
     pytest.importorskip("rarfile")
-    from tests._paths import FIXTURES_DIR
+    from tests._paths import RAR_FIXTURES_DIR
     panel = ArchiveInspectorPanel()
-    panel.load(str(FIXTURES_DIR / "rar" / "rar5-hpsw.rar"))
+    panel.load(str(RAR_FIXTURES_DIR / "rar5-hpsw.rar"))
     assert not panel.error_banner.isHidden()
     assert "password" in panel.error_label.text().lower()
     bogus = tmp_path / "bogus.rar"
@@ -235,8 +235,8 @@ def test_archive_panel_rar_errors_show_banner(tmp_path, qapp: QApplication):
 
 def test_archive_panel_rar_marks_encrypted_members(qapp: QApplication):
     pytest.importorskip("rarfile")
-    from tests._paths import FIXTURES_DIR
+    from tests._paths import RAR_FIXTURES_DIR
     panel = ArchiveInspectorPanel()
-    panel.load(str(FIXTURES_DIR / "rar" / "rar5-psw.rar"))
+    panel.load(str(RAR_FIXTURES_DIR / "rar5-psw.rar"))
     assert panel.error_banner.isHidden()
     assert all("🔒" in panel.tree.topLevelItem(i).text(5) for i in range(panel.tree.topLevelItemCount()))

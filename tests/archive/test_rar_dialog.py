@@ -10,9 +10,9 @@ pytest.importorskip("rarfile")
 from atbcmder.core import archive_drivers as ad  # noqa: E402
 from atbcmder.ui import archive_dlg  # noqa: E402
 from atbcmder.ui.archive_dlg import ArchiveDialog, ExtractWorker, PackWorker  # noqa: E402
-from tests._paths import FIXTURES_DIR  # noqa: E402
+from tests._paths import RAR_FIXTURES_DIR  # noqa: E402
 
-RAR = FIXTURES_DIR / "rar"
+RAR = RAR_FIXTURES_DIR
 
 
 @pytest.fixture(autouse=True)

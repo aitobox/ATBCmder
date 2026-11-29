@@ -11,9 +11,9 @@ from atbcmder.core import archive_drivers as ad  # noqa: E402
 from atbcmder.core.fs_loaders import archive_vfs_uri  # noqa: E402
 from atbcmder.vfs.rar_fs import RarFileSystem, parse_panel_rar_path  # noqa: E402
 from atbcmder.vfs.vfs_manager import VFSManager  # noqa: E402
-from tests._paths import FIXTURES_DIR  # noqa: E402
+from tests._paths import RAR_FIXTURES_DIR  # noqa: E402
 
-RAR = FIXTURES_DIR / "rar"
+RAR = RAR_FIXTURES_DIR
 
 
 @pytest.fixture(autouse=True)

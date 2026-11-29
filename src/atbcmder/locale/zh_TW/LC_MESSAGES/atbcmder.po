@@ -1608,7 +1608,7 @@ msgstr "正在建置平鋪檢視..."
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Bundle ID"
-msgstr ""
+msgstr "套件 ID"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
@@ -15392,24 +15392,24 @@ msgstr "分頁"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "內容插件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "複製標籤頁"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "壓縮插件"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "搜尋插件"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "檢視器插件"

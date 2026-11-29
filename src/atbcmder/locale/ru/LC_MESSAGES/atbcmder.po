@@ -14441,7 +14441,7 @@ msgstr "⏮ Сначала"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Загрузка... (%0.1f МБ)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -14552,7 +14552,7 @@ msgstr "Время запуска"
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Bundle ID"
-msgstr ""
+msgstr "ID пакета"
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Active"
@@ -16020,24 +16020,24 @@ msgstr "Вкладки"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f ГБ"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Плагины содержимого"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Дублировать вкладку"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Плагины архиваторов"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Плагины поиска"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Плагины просмотра"

@@ -47,7 +47,7 @@ class MultiRenameDialog(QDialog):
         
         layout = QVBoxLayout(self)
         layout.setContentsMargins(*insets("xl"))
-        layout.setSpacing(10)
+        layout.setSpacing(space("md"))
         
         # Grid of files being renamed (takes majority of vertical height)
         self.table = QTableWidget(self)

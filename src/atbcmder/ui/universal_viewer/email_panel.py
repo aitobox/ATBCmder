@@ -191,7 +191,7 @@ class EmailPanel(BaseViewerPanel):
 
         # Meta rows (From, To, Date)
         meta_layout = QVBoxLayout()
-        meta_layout.setSpacing(3)
+        meta_layout.setSpacing(space("xxs"))
 
         self.from_label = QLabel("", self.header_card)
         meta_layout.addWidget(self.from_label)

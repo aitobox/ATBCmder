@@ -308,8 +308,8 @@ class FilePanel(QWidget):
         self._is_active_panel = False
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(3, 3, 3, 3)
-        layout.setSpacing(3)
+        layout.setContentsMargins(*insets("xxs"))
+        layout.setSpacing(space("xxs"))
         layout.addWidget(self.drive_container)
         layout.addWidget(self.path_edit)
         layout.addWidget(self.breadcrumb_bar)

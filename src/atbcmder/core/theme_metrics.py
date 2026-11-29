@@ -6,7 +6,8 @@ smaller base scales every role proportionally, so ``font_px("caption")`` follows
 user's setting instead of being a fixed ``11px``.
 
 The spacing scale is a fixed 4-point grid for margins and layout spacing: ``space(step)``
-for ``setSpacing`` and ``insets(...)`` for ``setContentsMargins``.
+for ``setSpacing`` and ``insets(...)`` for ``setContentsMargins``. It adds ``window`` (20),
+the standard macOS window content margin, for dialog edges.
 """
 from __future__ import annotations
 
@@ -32,7 +33,7 @@ FONT_ROLES: dict[str, int] = {
     "title1": 20,
 }
 
-SpacingStep = Literal["none", "xxs", "xs", "sm", "md", "lg", "xl", "xxl"]
+SpacingStep = Literal["none", "xxs", "xs", "sm", "md", "lg", "xl", "window", "xxl"]
 
 SPACING: dict[str, int] = {
     "none": 0,
@@ -42,6 +43,8 @@ SPACING: dict[str, int] = {
     "md": 8,
     "lg": 12,
     "xl": 16,
+    # The standard macOS window content margin: dialog edges.
+    "window": 20,
     "xxl": 24,
 }
 

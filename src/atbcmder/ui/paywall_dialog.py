@@ -19,7 +19,7 @@ from ..core.license_service import get_license_service, LicenseState
 from ..core.theme_manager import ThemeManager
 from ..core.theme_styles import accent_button_qss
 from .theme_binding import bind_style, bind_theme
-from atbcmder.core.theme_metrics import font_px, space
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 
 class PaywallDialog(QDialog):
@@ -40,8 +40,8 @@ class PaywallDialog(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(32, 28, 32, 28)
-        layout.setSpacing(18)
+        layout.setContentsMargins(*insets("xxl"))
+        layout.setSpacing(space("xl"))
 
         # Message Body & Title
         self.title_label = QLabel()
@@ -67,7 +67,7 @@ class PaywallDialog(QDialog):
             "#PriceBox { background-color: palette(alternate-base); border-radius: 8px; }"
         )
         price_layout = QVBoxLayout(self.price_box)
-        price_layout.setContentsMargins(20, 16, 20, 16)
+        price_layout.setContentsMargins(*insets("window", "xl"))
         price_layout.setSpacing(space("md"))
 
         self.price_title = QLabel()

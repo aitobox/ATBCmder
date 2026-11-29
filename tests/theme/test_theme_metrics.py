@@ -80,6 +80,23 @@ def test_insets_reject_three_steps():
 def test_space_and_spacing_agree():
     assert space("sm") == spacing("sm") == 6
     assert space("none") == 0
+    assert space("window") == 20
+
+
+def test_no_off_scale_layout_literals_left_in_ui():
+    """Literal margins/spacing must be on the scale; 1px hairlines are the only exception."""
+    allowed = set(SPACING.values()) | {1}
+    pattern = re.compile(
+        r"(?:setContentsMargins|set(?:Horizontal|Vertical)?Spacing)\(\s*(\d+(?:\s*,\s*\d+)*)\s*\)"
+    )
+    offenders = [
+        f"{path.relative_to(ATBCMDER_ROOT)}:{n}"
+        for path in sorted((ATBCMDER_ROOT / "ui").rglob("*.py"))
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+        for match in pattern.finditer(line)
+        if {int(v) for v in match.group(1).split(",")} - allowed
+    ]
+    assert not offenders, f"use space()/insets() tokens instead of off-scale values: {offenders}"
 
 
 def test_new_dialog_uses_the_configured_size(qtbot):

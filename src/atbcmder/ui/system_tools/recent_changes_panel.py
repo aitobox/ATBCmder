@@ -27,6 +27,7 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.recent import RecentEntry, RecentQuery, RecentSummary
 from atbcmder.core.atbsys.schemas import format_bytes
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
+from atbcmder.core.theme_metrics import insets, space
 from atbcmder.core.trash import TrashTarget, TrashWorker
 from atbcmder.utils.path_utils import expand_user, real_home
 from atbcmder.utils.qt_utils import safe_disconnect
@@ -295,8 +296,8 @@ class RecentChangesPanel(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(14, 14, 14, 14)
-        layout.setSpacing(10)
+        layout.setContentsMargins(*insets("lg"))
+        layout.setSpacing(space("md"))
         self.description = QLabel(self)
         self.description.setWordWrap(True)
         layout.addWidget(self.description)

@@ -215,8 +215,8 @@ class FontPanel(BaseViewerPanel):
 
         self.scroll_content = QWidget(self.scroll_area)
         self.waterfall_layout = QVBoxLayout(self.scroll_content)
-        self.waterfall_layout.setContentsMargins(24, 20, 24, 20)
-        self.waterfall_layout.setSpacing(18)
+        self.waterfall_layout.setContentsMargins(*insets("xxl", "window"))
+        self.waterfall_layout.setSpacing(space("xl"))
 
         self._build_waterfall_widgets()
 
@@ -229,7 +229,7 @@ class FontPanel(BaseViewerPanel):
         self.alpha_card = QFrame(self.scroll_content)
         self.alpha_card.setObjectName("FontAlphaCard")
         ac_layout = QVBoxLayout(self.alpha_card)
-        ac_layout.setContentsMargins(12, 10, 12, 10)
+        ac_layout.setContentsMargins(*insets("lg", "md"))
         ac_layout.setSpacing(space("sm"))
 
         self.ac_title = QLabel(tr("GLYPH OVERVIEW"), self.alpha_card)

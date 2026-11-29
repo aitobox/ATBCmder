@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import safe_tr, tr
-from atbcmder.core.theme_metrics import space
+from atbcmder.core.theme_metrics import insets, space
 
 
 class ExternalAppChoice(Enum):
@@ -139,7 +139,7 @@ class ExternalAppDialog(QDialog):
 
         layout = QVBoxLayout(self)
         layout.setSpacing(space("lg"))
-        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setContentsMargins(*insets("window", "xl"))
 
         # Icon + message
         self._msg_label = QLabel(self)
@@ -311,7 +311,7 @@ class NoExternalAppDialog(QDialog):
 
         layout = QVBoxLayout(self)
         layout.setSpacing(space("lg"))
-        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setContentsMargins(*insets("window", "xl"))
 
         self._msg_label = QLabel(self)
         self._msg_label.setWordWrap(True)

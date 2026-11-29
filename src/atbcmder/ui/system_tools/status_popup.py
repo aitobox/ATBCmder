@@ -100,7 +100,7 @@ class StatusPopup(QWidget):
     def _build_ui(self) -> None:
         """Construct the popup card layout and inner widgets."""
         root_layout = QVBoxLayout(self)
-        root_layout.setContentsMargins(10, 10, 10, 10)
+        root_layout.setContentsMargins(*insets("md"))
         root_layout.setSpacing(0)
 
         # Card container with rounded border and drop shadow
@@ -126,7 +126,7 @@ class StatusPopup(QWidget):
         self.card.setGraphicsEffect(self._shadow)
 
         card_layout = QVBoxLayout(self.card)
-        card_layout.setContentsMargins(16, 14, 16, 14)
+        card_layout.setContentsMargins(*insets("xl", "lg"))
         card_layout.setSpacing(space("md"))
 
         # 1. Header row

@@ -950,3 +950,29 @@ def test_quit_and_bring_to_front_guard_pid_reuse(qapp, monkeypatch):
         assert cli_pid_app.activated is True
 
     panel.close()
+
+
+def test_storage_mount_column_never_collapses_in_a_narrow_card(qapp):
+    """With the theme style sheet the storage card is narrower than its columns; the mount
+    point column must keep its content width instead of collapsing to the minimum."""
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QTableWidgetItem
+
+    from atbcmder.core.theme_manager import ThemeManager
+
+    ThemeManager.instance().apply("stylish", "light")
+    try:
+        for width in (880, 1400):
+            panel = SystemStatusPanel()
+            table = panel.disk_table
+            table.setRowCount(1)
+            table.setItem(0, 0, QTableWidgetItem("/System/Volumes/Data"))
+            panel.show()
+            panel.resize(width, 640)
+            QTest.qWait(50)
+            header = table.horizontalHeader()
+            assert header.sectionSize(0) >= header.sectionSizeHint(0), width
+            assert header.sectionSize(4) >= 110, width
+            panel.close()
+    finally:
+        ThemeManager.instance().apply("stylish", "system")

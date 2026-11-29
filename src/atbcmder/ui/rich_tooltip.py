@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.ui.tooltip_registry import TooltipData, get_tooltip_data
-from atbcmder.core.theme_metrics import space
+from atbcmder.core.theme_metrics import insets, space
 
 
 class InteractiveToolTip(QFrame):
@@ -38,7 +38,7 @@ class InteractiveToolTip(QFrame):
         self.setMouseTracking(True)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 10, 12, 10)
+        layout.setContentsMargins(*insets("lg", "md"))
         layout.setSpacing(space("sm"))
 
         # Header: Title + Shortcut Badge

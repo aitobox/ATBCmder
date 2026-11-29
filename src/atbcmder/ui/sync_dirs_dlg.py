@@ -149,7 +149,7 @@ class SyncDirsDialog(QDialog):
         # -- Settings group --
         self.settings_group = QGroupBox(tr("Synchronize Settings"), self)
         settings_layout = QHBoxLayout(self.settings_group)
-        settings_layout.setSpacing(18)
+        settings_layout.setSpacing(space("xl"))
 
         self.recursive_cb = QCheckBox(tr("Compare subdirectories"), self.settings_group)
         self.recursive_cb.setToolTip(tr("Recursively dive into all subdirectories to compare files across every nested level"))

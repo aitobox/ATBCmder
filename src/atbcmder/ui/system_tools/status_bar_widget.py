@@ -167,7 +167,7 @@ class StatusBarWidget(QWidget):
         self.compact_button.hide()
 
         layout = QHBoxLayout(self.container)
-        layout.setContentsMargins(8, 3, 8, 3)
+        layout.setContentsMargins(*insets("md", "xxs"))
         layout.setSpacing(space("xs"))
 
         # 1. CPU

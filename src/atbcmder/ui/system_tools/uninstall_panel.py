@@ -45,7 +45,7 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AppInfo, UninstallPreview, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 from atbcmder.utils.qt_utils import delete_thread_when_finished, safe_disconnect
-from atbcmder.core.theme_metrics import font_px, space
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -193,8 +193,8 @@ class UninstallPanel(QDialog):
 
     def _init_ui(self) -> None:
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(14, 14, 14, 14)
-        main_layout.setSpacing(10)
+        main_layout.setContentsMargins(*insets("lg"))
+        main_layout.setSpacing(space("md"))
 
         # Top Bar: Search / filter
         top_bar = QHBoxLayout()
@@ -219,7 +219,7 @@ class UninstallPanel(QDialog):
         self.fda_banner = QFrame(self)
         self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
         fda_layout = QHBoxLayout(self.fda_banner)
-        fda_layout.setContentsMargins(10, 6, 10, 6)
+        fda_layout.setContentsMargins(*insets("md", "sm"))
         fda_layout.setSpacing(space("md"))
 
         fda_icon = QLabel("⚠️", self.fda_banner)
@@ -301,7 +301,7 @@ class UninstallPanel(QDialog):
         info_card = QFrame(right_widget)
         info_card.setFrameShape(QFrame.Shape.StyledPanel)
         info_layout = QVBoxLayout(info_card)
-        info_layout.setContentsMargins(10, 8, 10, 8)
+        info_layout.setContentsMargins(*insets("md"))
         info_layout.setSpacing(space("xs"))
 
         self.detail_name_label = remember_translation(QLabel(tr("No application selected"), info_card), 'No application selected')
@@ -358,7 +358,7 @@ class UninstallPanel(QDialog):
         prog_frame = QFrame(self)
         prog_frame.setFrameShape(QFrame.Shape.StyledPanel)
         prog_layout = QVBoxLayout(prog_frame)
-        prog_layout.setContentsMargins(10, 6, 10, 6)
+        prog_layout.setContentsMargins(*insets("md", "sm"))
         prog_layout.setSpacing(space("xs"))
 
         self.step_label = remember_translation(QLabel(tr("Ready"), self), 'Ready')

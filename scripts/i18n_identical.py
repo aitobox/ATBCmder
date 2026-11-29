@@ -183,6 +183,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Archive (zip/7z/tar)",
         "Archives",
         "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)",
+        "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)",
         "Audio",
         "CRC / Mode",
         "Compression",

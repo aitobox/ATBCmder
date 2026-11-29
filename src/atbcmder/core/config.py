@@ -228,6 +228,7 @@ _DEFAULTS: dict[str, Any] = {
         "bzip2_path": "bzip2",
         "xz_path": "xz",
         "zip_path": "zip",
+        "rar_path": "rar",
         "compression_level": 5,
         "default_archive_dir": "",
         "encrypt_header": False,

@@ -15,6 +15,8 @@ from copy import copy
 from dataclasses import dataclass
 from typing import Any, Callable
 
+from .i18n import tr
+
 logger = logging.getLogger(__name__)
 
 
@@ -572,11 +574,6 @@ _RAR_READ_CHUNK = 1024 * 1024
 _rar_tools_state: dict[str, bool] = {}
 
 
-def _tr(text: str) -> str:
-    from .i18n import tr
-    return tr(text)
-
-
 def _sandboxed() -> bool:
     try:
         from atbcmder.platform.macos_sandbox import is_sandboxed
@@ -699,12 +696,10 @@ class RarDriver(ArchiveDriver):
         self._infos: dict[str, Any] = {}
         if mode == "w":
             if _sandboxed():
-                raise RarToolMissingError(_tr(
-                    "Creating RAR archives is not available in the App Store version. "
-                    "Choose ZIP or 7Z instead."))
+                raise RarToolMissingError(tr("Creating RAR archives is not available in the App Store version."))
             self._rar = find_rar_executable()
             if self._rar is None:
-                raise RarToolMissingError(_tr(
+                raise RarToolMissingError(tr(
                     "Creating RAR archives needs the official rar tool. Install it "
                     "(for example with \"brew install rar\") or set its path in "
                     "Preferences > Packer."))
@@ -723,23 +718,23 @@ class RarDriver(ArchiveDriver):
             if password:
                 self.arc.setpassword(password)
         except rarfile.NeedFirstVolume as exc:
-            raise RuntimeError(_tr(
+            raise RuntimeError(tr(
                 "This is not the first part of a multi-volume RAR archive. "
                 "Open the first part (.part1.rar or .rar) instead.")) from exc
         except rarfile.RarWrongPassword as exc:
-            raise ArchiveWrongPassword(_tr("Wrong password for this RAR archive.")) from exc
+            raise ArchiveWrongPassword(tr("Wrong password for this RAR archive.")) from exc
         except rarfile.BadRarFile as exc:
             if password and "password" in str(exc).lower():
-                raise ArchiveWrongPassword(_tr("Wrong password for this RAR archive.")) from exc
-            raise RuntimeError(_tr("The RAR archive is damaged or incomplete: {error}").format(
+                raise ArchiveWrongPassword(tr("Wrong password for this RAR archive.")) from exc
+            raise RuntimeError(tr("The RAR archive is damaged or incomplete: {error}").format(
                 error=exc)) from exc
         except rarfile.NotRarFile as exc:
-            raise RuntimeError(_tr("This file is not a RAR archive.")) from exc
+            raise RuntimeError(tr("This file is not a RAR archive.")) from exc
         except rarfile.NoCrypto as exc:
-            raise RuntimeError(_tr(
+            raise RuntimeError(tr(
                 "Opening encrypted RAR headers needs the cryptography package.")) from exc
         if not password and self._headers_encrypted():
-            raise ArchivePasswordRequired(_tr(
+            raise ArchivePasswordRequired(tr(
                 "This RAR archive is password-protected. Enter the password to open it."))
 
     def _headers_encrypted(self) -> bool:
@@ -796,7 +791,7 @@ class RarDriver(ArchiveDriver):
         info = self._resolve_copy(info)
         encrypted = info.needs_password()
         if encrypted and not self.password:
-            raise ArchivePasswordRequired(_tr(
+            raise ArchivePasswordRequired(tr(
                 "\"{name}\" is password-protected. Enter the password and try again.").format(
                 name=info.filename))
         stored = info.compress_type == rarfile.RAR_M0 and not encrypted
@@ -809,18 +804,16 @@ class RarDriver(ArchiveDriver):
                         written += len(chunk)
                 return written
         except rarfile.RarWrongPassword as exc:
-            raise ArchiveWrongPassword(_tr("Wrong password for this RAR archive.")) from exc
+            raise ArchiveWrongPassword(tr("Wrong password for this RAR archive.")) from exc
         except rarfile.NeedFirstVolume as exc:
-            raise RuntimeError(_tr("\"{name}\" starts in an earlier volume of this RAR set.").format(
+            raise RuntimeError(tr("\"{name}\" starts in an earlier volume of this RAR set.").format(
                 name=info.filename)) from exc
         except FileNotFoundError as exc:
-            raise RuntimeError(_tr(
+            raise RuntimeError(tr(
                 "A volume of this multi-volume RAR archive is missing: {name}").format(
                 name=os.path.basename(exc.filename or ""))) from exc
         if encrypted:
-            raise RarToolMissingError(_tr(
-                "Extracting password-protected RAR files needs unrar, unar or 7-Zip "
-                "(for example \"brew install unar\")."))
+            raise RarToolMissingError(tr("Extracting this RAR file needs unrar, unar or 7-Zip (for example \"brew install unar\")."))
         return self._copy_with_bsdtar(info, out)
 
     def _copy_with_bsdtar(self, info: Any, out: Any) -> int:
@@ -828,8 +821,7 @@ class RarDriver(ArchiveDriver):
         import tempfile
         bsdtar = _bsdtar_path()
         if bsdtar is None:
-            raise RarToolMissingError(_tr(
-                "Extracting compressed RAR files needs unrar, unar, 7-Zip or bsdtar."))
+            raise RarToolMissingError(tr("Extracting this RAR file needs unrar, unar or 7-Zip (for example \"brew install unar\")."))
         cmd = [bsdtar, "-x", "-O", "-q", "-f", self.path, "--", _bsdtar_pattern(info.filename)]
         written = 0
         with tempfile.TemporaryFile() as err:
@@ -847,11 +839,9 @@ class RarDriver(ArchiveDriver):
             message = err.read().decode("utf-8", "replace").strip()
         if rc != 0 or written != info.file_size:
             if "solid" in message.lower() or self.arc.is_solid():
-                raise RarToolMissingError(_tr(
-                    "This solid RAR archive needs unrar, unar or 7-Zip to extract "
-                    "(for example \"brew install unar\")."))
-            raise RuntimeError(_tr("Could not extract \"{name}\" from the RAR archive: {error}").format(
-                name=info.filename, error=message or _tr("data is damaged")))
+                raise RarToolMissingError(tr("Extracting this RAR file needs unrar, unar or 7-Zip (for example \"brew install unar\")."))
+            raise RuntimeError(tr("Could not extract \"{name}\" from the RAR archive: {error}").format(
+                name=info.filename, error=message or tr("data is damaged")))
         return written
 
     def _read_member_bytes(self, info: Any) -> bytes:
@@ -999,11 +989,11 @@ class RarDriver(ArchiveDriver):
                         except subprocess.TimeoutExpired:
                             proc.kill()
                             proc.wait()
-                        raise InterruptedError(_tr("Cancelled.")) from None
+                        raise InterruptedError(tr("Cancelled.")) from None
             err.seek(0)
             message = err.read().decode("utf-8", "replace").strip()
         if rc != 0:
-            raise RuntimeError(_tr("rar failed to add \"{name}\": {error}").format(
+            raise RuntimeError(tr("rar failed to add \"{name}\": {error}").format(
                 name=arcname, error=message or f"exit code {rc}"))
         if progress_callback is not None and os.path.isfile(src) and not os.path.islink(src):
             size = os.path.getsize(src)

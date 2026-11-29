@@ -1190,13 +1190,12 @@ msgstr "Arkiv for å trekke ut:"
 msgid "Archives"
 msgstr "Arkiver"
 
-#: src/atbcmder/ui/archive_dlg.py:319
-msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
-msgstr ""
-"Arkiv (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.tx"
-"z *.7z)"
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
+#~ msgstr ""
+#~ "Arkiv (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.tx"
+#~ "z *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -2500,8 +2499,8 @@ msgstr "Fullføring og neste trinn"
 msgid "Completion candidates:"
 msgstr "Fullføringskandidater:"
 
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-msgstr "Komprimer valgte elementer i ZIP-, 7z-, TAR- eller GZ-arkiver."
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr "Komprimer valgte elementer i ZIP-, 7z-, TAR- eller GZ-arkiver."
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
@@ -8633,10 +8632,8 @@ msgstr "Konfigurasjon av filoperasjoner"
 msgid "OperationsPanel"
 msgstr "Se operasjonspanelet"
 
-#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
-msgid "Optional (ZIP only)"
-msgstr "Valgfritt (kun zip)"
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "Valgfritt (kun zip)"
 
 msgid "Optional encryption password"
 msgstr "Valgfritt krypteringspassord"
@@ -15302,11 +15299,10 @@ msgid ""
 "s are not used."
 msgstr "Arkiv vert handterte av den innebygde motoren, så eksterne program vert ikkje brukte."
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive he"
-"aders."
-msgstr "Ikkje tilgjengeleg enno: den innebygde motoren kan ikkje kryptere arkivhovudet."
+#~ msgid ""
+#~ "Not available yet: the built-in engine cannot encrypt archive he"
+#~ "aders."
+#~ msgstr "Ikkje tilgjengeleg enno: den innebygde motoren kan ikkje kryptere arkivhovudet."
 
 #: src/atbcmder/ui/options/page_packer.py:127
 msgid "Not available yet: the password is entered once in the pack dialog."
@@ -15967,3 +15963,133 @@ msgstr "Søkjepluginar"
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
 msgstr "Visingspluginar"
+
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr "«{name}» er passordverna. Skriv inn passordet og prøv igjen."
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr "«{name}» byrjar i eit tidlegare volum av dette RAR-settet."
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
+msgstr "Eit volum av dette fleirdelte RAR-arkivet manglar: {name}"
+
+#: src/atbcmder/ui/archive_dlg.py:937
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
+msgstr "Arkiv (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
+
+#: src/atbcmder/ui/tooltip_registry.py:139
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
+msgstr "Komprimer valde element til ZIP-, 7z-, TAR-, GZ- eller RAR-arkiv."
+
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr "Klarte ikkje å pakke ut «{name}» frå RAR-arkivet: {error}"
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr "App Store-versjonen kan ikkje lage RAR-arkiv."
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
+msgstr "For å lage RAR-arkiv trengst det offisielle rar-verktøyet. Installer det (til dømes med «brew install rar») eller oppgje stien i Innstillingar > Pakkeprogram."
+
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr "For å pakke ut denne RAR-fila trengst unrar, unar eller 7-Zip (til dømes «brew install unar»)."
+
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr "Funne: {path}"
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a pass"
+"word."
+msgstr "Gøym òg filnamn: gjeld RAR-arkiv som vert laga med passord."
+
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr "For å opne krypterte RAR-hovud trengst pakken cryptography."
+
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
+msgstr "Valfritt (berre ZIP og RAR)"
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
+msgstr "Valfritt, for krypterte arkiv"
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
+msgstr "Sti til rar-verktøyet frå RARLAB; vert berre brukt til å lage RAR-arkiv."
+
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr "RAR-arkiv"
+
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr "RAR-arkivet er skadd eller ufullstendig: {error}"
+
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to op"
+"en it."
+msgstr "Dette RAR-arkivet er passordverna. Skriv inn passordet for å opne det."
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr "Denne fila er ikkje eit RAR-arkiv."
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
+msgstr "Dette er ikkje første del av eit fleirdelt RAR-arkiv. Opne første del (.part1.rar eller .rar) i staden."
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
+msgstr "For å lage RAR-arkiv, installer rar-verktøyet (til dømes med «brew install rar») eller oppgje stien i Innstillingar > Pakkeprogram."
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
+msgstr "Feil passord for dette RAR-arkivet."
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
+msgstr "dataa er skadde"
+
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr "rar klarte ikkje å leggje til «{name}»: {error}"
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr "Sti til rar:"
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr "Fann ikkje rar. RAR-arkiv kan framleis pakkast ut; installer rar for å lage dei (til dømes med «brew install rar»)."

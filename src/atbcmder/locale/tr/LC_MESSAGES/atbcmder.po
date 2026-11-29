@@ -1192,13 +1192,12 @@ msgstr "Çıkarılacak arşiv:"
 msgid "Archives"
 msgstr "Arşivler"
 
-#: src/atbcmder/ui/archive_dlg.py:319
-msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
-msgstr ""
-"Arşivler (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
+#~ msgstr ""
+#~ "Arşivler (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -2513,8 +2512,8 @@ msgstr "Tamamlama ve Sonraki Adımlar"
 msgid "Completion candidates:"
 msgstr "Tamamlama adayları:"
 
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-msgstr "Seçilen öğeleri ZIP, 7z, TAR veya GZ arşivlerine sıkıştırın."
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr "Seçilen öğeleri ZIP, 7z, TAR veya GZ arşivlerine sıkıştırın."
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
@@ -8673,10 +8672,8 @@ msgstr "Dosya İşlemleri Yapılandırması"
 msgid "OperationsPanel"
 msgstr "Operasyon Panelini Görüntüle"
 
-#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
-msgid "Optional (ZIP only)"
-msgstr "İsteğe bağlı (yalnızca ZIP)"
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "İsteğe bağlı (yalnızca ZIP)"
 
 msgid "Optional encryption password"
 msgstr "İsteğe bağlı şifreleme şifresi"
@@ -15360,11 +15357,10 @@ msgid ""
 "s are not used."
 msgstr "Arşivler yerleşik motor tarafından işlenir, bu nedenle harici programlar kullanılmaz."
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive he"
-"aders."
-msgstr "Henüz kullanılamıyor: yerleşik motor arşiv başlığını şifreleyemez."
+#~ msgid ""
+#~ "Not available yet: the built-in engine cannot encrypt archive he"
+#~ "aders."
+#~ msgstr "Henüz kullanılamıyor: yerleşik motor arşiv başlığını şifreleyemez."
 
 #: src/atbcmder/ui/options/page_packer.py:127
 msgid "Not available yet: the password is entered once in the pack dialog."
@@ -16033,3 +16029,133 @@ msgstr "Arama eklentileri"
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
 msgstr "Görüntüleyici eklentileri"
+
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr "“{name}” parola korumalı. Parolayı girip yeniden deneyin."
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr "“{name}”, bu RAR kümesinin önceki bir biriminde başlıyor."
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
+msgstr "Bu çok birimli RAR arşivinin bir birimi eksik: {name}"
+
+#: src/atbcmder/ui/archive_dlg.py:937
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
+msgstr "Arşivler (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
+
+#: src/atbcmder/ui/tooltip_registry.py:139
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
+msgstr "Seçili öğeleri ZIP, 7z, TAR, GZ veya RAR arşivlerine sıkıştırır."
+
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr "“{name}” RAR arşivinden çıkarılamadı: {error}"
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr "App Store sürümü RAR arşivi oluşturamaz."
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
+msgstr "RAR arşivi oluşturmak için resmi rar aracı gerekir. Aracı yükleyin (örneğin “brew install rar” ile) ya da yolunu Tercihler > Sıkıştırıcı bölümünde belirtin."
+
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr "Bu RAR dosyasını çıkarmak için unrar, unar veya 7-Zip gerekir (örneğin “brew install unar”)."
+
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr "Bulundu: {path}"
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a pass"
+"word."
+msgstr "Dosya adlarını da gizle: parolayla oluşturulan RAR arşivleri için geçerlidir."
+
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr "Şifreli RAR başlıklarını açmak için cryptography paketi gerekir."
+
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
+msgstr "İsteğe bağlı (yalnızca ZIP ve RAR)"
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
+msgstr "İsteğe bağlı, şifreli arşivler için"
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
+msgstr "RARLAB rar aracının yolu; yalnızca RAR arşivi oluşturmak için kullanılır."
+
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr "RAR Arşivleri"
+
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr "RAR arşivi bozuk veya eksik: {error}"
+
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to op"
+"en it."
+msgstr "Bu RAR arşivi parola korumalı. Açmak için parolayı girin."
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr "Bu dosya bir RAR arşivi değil."
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
+msgstr "Bu, çok birimli bir RAR arşivinin ilk parçası değil. Bunun yerine ilk parçayı (.part1.rar veya .rar) açın."
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
+msgstr "RAR arşivi oluşturmak için rar aracını yükleyin (örneğin “brew install rar” ile) ya da yolunu Tercihler > Sıkıştırıcı bölümünde belirtin."
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
+msgstr "Bu RAR arşivinin parolası yanlış."
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
+msgstr "veriler bozuk"
+
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr "rar “{name}” öğesini ekleyemedi: {error}"
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr "rar yolu:"
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr "rar bulunamadı. RAR arşivleri yine de çıkarılabilir; oluşturmak için rar'ı yükleyin (örneğin “brew install rar” ile)."

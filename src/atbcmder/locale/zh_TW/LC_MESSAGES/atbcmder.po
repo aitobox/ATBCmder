@@ -1165,13 +1165,12 @@ msgstr "要解壓縮的壓縮檔:"
 msgid "Archives"
 msgstr "壓縮檔"
 
-#: src/atbcmder/ui/archive_dlg.py:319
-msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
-msgstr ""
-"壓縮檔 (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz "
-"*.7z)"
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
+#~ msgstr ""
+#~ "壓縮檔 (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz "
+#~ "*.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -2443,8 +2442,8 @@ msgstr "完成及後續步驟"
 msgid "Completion candidates:"
 msgstr "補全候選項:"
 
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-msgstr "將選取的項目壓縮為 ZIP、7z、TAR 或 GZ 封存檔。"
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr "將選取的項目壓縮為 ZIP、7z、TAR 或 GZ 封存檔。"
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
@@ -8496,10 +8495,8 @@ msgstr "檔案操作設定"
 msgid "OperationsPanel"
 msgstr "檢視操作面板"
 
-#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
-msgid "Optional (ZIP only)"
-msgstr "可選 (僅 ZIP)"
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "可選 (僅 ZIP)"
 
 msgid "Optional encryption password"
 msgstr "選填加密密碼"
@@ -14773,11 +14770,10 @@ msgid ""
 "s are not used."
 msgstr "壓縮檔由內建引擎處理，不會呼叫外部程式。"
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive he"
-"aders."
-msgstr "暫不可用：內建引擎無法加密壓縮檔標頭。"
+#~ msgid ""
+#~ "Not available yet: the built-in engine cannot encrypt archive he"
+#~ "aders."
+#~ msgstr "暫不可用：內建引擎無法加密壓縮檔標頭。"
 
 #: src/atbcmder/ui/options/page_packer.py:127
 msgid "Not available yet: the password is entered once in the pack dialog."
@@ -15414,3 +15410,133 @@ msgstr "搜尋外掛程式"
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
 msgstr "檢視器外掛程式"
+
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr "「{name}」受密碼保護。請輸入密碼後再試一次。"
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr "「{name}」起始於此 RAR 分割組中較早的一卷。"
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
+msgstr "缺少此 RAR 分割壓縮檔的一個分卷：{name}"
+
+#: src/atbcmder/ui/archive_dlg.py:937
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
+msgstr "壓縮檔 (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
+
+#: src/atbcmder/ui/tooltip_registry.py:139
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
+msgstr "將所選項目壓縮成 ZIP、7z、TAR、GZ 或 RAR 壓縮檔。"
+
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr "無法從 RAR 壓縮檔解壓縮「{name}」：{error}"
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr "App Store 版本不支援建立 RAR 壓縮檔。"
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
+msgstr "建立 RAR 壓縮檔需要官方 rar 工具。請先安裝（例如執行「brew install rar」），或在 偏好設定 > 壓縮程式 中設定其路徑。"
+
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr "解壓縮此 RAR 檔案需要 unrar、unar 或 7-Zip（例如執行「brew install unar」）。"
+
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr "已找到：{path}"
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a pass"
+"word."
+msgstr "一併隱藏檔名：適用於設定密碼的 RAR 壓縮檔。"
+
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr "開啟加密的 RAR 檔頭需要 cryptography 套件。"
+
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
+msgstr "選填（僅限 ZIP 與 RAR）"
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
+msgstr "選填，用於加密的壓縮檔"
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
+msgstr "RARLAB rar 工具的路徑，僅用於建立 RAR 壓縮檔。"
+
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr "RAR 壓縮檔"
+
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr "RAR 壓縮檔已損毀或不完整：{error}"
+
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to op"
+"en it."
+msgstr "此 RAR 壓縮檔受密碼保護。請輸入密碼以開啟。"
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr "此檔案不是 RAR 壓縮檔。"
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
+msgstr "這不是 RAR 分割壓縮檔的第一卷。請改為開啟第一卷（.part1.rar 或 .rar）。"
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
+msgstr "若要建立 RAR 壓縮檔，請安裝 rar 工具（例如執行「brew install rar」），或在 偏好設定 > 壓縮程式 中設定其路徑。"
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
+msgstr "此 RAR 壓縮檔的密碼錯誤。"
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
+msgstr "資料已損毀"
+
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr "rar 無法加入「{name}」：{error}"
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr "rar 路徑："
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr "找不到 rar。仍可解壓縮 RAR 壓縮檔；若要建立，請安裝 rar（例如執行「brew install rar」）。"

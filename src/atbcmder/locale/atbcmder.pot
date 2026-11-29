@@ -43,6 +43,14 @@ msgstr ""
 msgid " s"
 msgstr ""
 
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr ""
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:128
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:594
 msgid "% of Total"
@@ -766,7 +774,7 @@ msgstr ""
 msgid "700 MB (CD)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:108
+#: src/atbcmder/ui/options/page_packer.py:124
 msgid "7za/7z path:"
 msgstr ""
 
@@ -894,6 +902,10 @@ msgstr ""
 #: src/atbcmder/ui/main_window_navigation.py:205
 #: src/atbcmder/ui/options/page_favorite_tabs.py:233
 msgid "A tab set named \"%s\" already exists. Overwrite?"
+msgstr ""
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:50
@@ -1277,7 +1289,7 @@ msgstr ""
 msgid "Advanced features (archives, search, sync, network)"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:459
+#: src/atbcmder/ui/archive_dlg.py:465
 msgid "All %d archive operations failed."
 msgstr ""
 
@@ -1287,7 +1299,7 @@ msgstr ""
 
 #: src/atbcmder/ui/external_app_dialog.py:76
 #: src/atbcmder/ui/main_window_menus.py:1169
-#: src/atbcmder/ui/archive_dlg.py:913
+#: src/atbcmder/ui/archive_dlg.py:949
 #: src/atbcmder/ui/split_link_dlg.py:396
 #: src/atbcmder/ui/options/page_file_associations.py:184
 #: src/atbcmder/ui/editor/window.py:750
@@ -1526,13 +1538,13 @@ msgstr ""
 msgid "Archive (zip/7z/tar)"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:762
-#: src/atbcmder/ui/archive_dlg.py:1232
+#: src/atbcmder/ui/archive_dlg.py:779
+#: src/atbcmder/ui/archive_dlg.py:1268
 msgid "Archive Format:"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:690
-#: src/atbcmder/ui/archive_dlg.py:1220
+#: src/atbcmder/ui/archive_dlg.py:696
+#: src/atbcmder/ui/archive_dlg.py:1256
 msgid "Archive Parameters"
 msgstr ""
 
@@ -1553,8 +1565,8 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:703
-#: src/atbcmder/ui/archive_dlg.py:1223
+#: src/atbcmder/ui/archive_dlg.py:709
+#: src/atbcmder/ui/archive_dlg.py:1259
 msgid "Archive to extract:"
 msgstr ""
 
@@ -1562,12 +1574,13 @@ msgstr ""
 msgid "Archives"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:901
+#: src/atbcmder/ui/archive_dlg.py:937
 msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:121
+#: src/atbcmder/ui/options/page_packer.py:137
 msgid ""
 "Archives are handled by the built-in engine, so external program"
 "s are not used."
@@ -1755,7 +1768,7 @@ msgstr ""
 msgid "Auto Refresh"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:1060
+#: src/atbcmder/ui/archive_dlg.py:1096
 msgid "Auto Rename"
 msgstr ""
 
@@ -1842,8 +1855,8 @@ msgstr ""
 
 #: src/atbcmder/ui/audio_player_dialog.py:239
 #: src/atbcmder/ui/audio_player_dialog.py:535
-#: src/atbcmder/ui/archive_dlg.py:823
-#: src/atbcmder/ui/archive_dlg.py:1253
+#: src/atbcmder/ui/archive_dlg.py:842
+#: src/atbcmder/ui/archive_dlg.py:1293
 #: src/atbcmder/ui/dialogs.py:186
 #: src/atbcmder/ui/dialogs.py:225
 #: src/atbcmder/ui/system_tools/system_status_panel.py:688
@@ -2217,7 +2230,7 @@ msgstr ""
 #: src/atbcmder/ui/paste_rename_dialog.py:68
 #: src/atbcmder/ui/network_password_dialog.py:148
 #: src/atbcmder/ui/network_password_dialog.py:201
-#: src/atbcmder/ui/archive_dlg.py:1061
+#: src/atbcmder/ui/archive_dlg.py:1097
 #: src/atbcmder/ui/drag_helper.py:285
 #: src/atbcmder/ui/main_window_support.py:133
 #: src/atbcmder/ui/copy_dialog.py:136
@@ -2289,19 +2302,20 @@ msgid "Cancelled by user"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_archive.py:86
-#: src/atbcmder/ui/archive_dlg.py:199
-#: src/atbcmder/ui/archive_dlg.py:261
-#: src/atbcmder/ui/archive_dlg.py:441
-#: src/atbcmder/ui/archive_dlg.py:595
-#: src/atbcmder/ui/archive_dlg.py:871
-#: src/atbcmder/ui/archive_dlg.py:1126
-#: src/atbcmder/ui/archive_dlg.py:1129
+#: src/atbcmder/ui/archive_dlg.py:201
+#: src/atbcmder/ui/archive_dlg.py:265
+#: src/atbcmder/ui/archive_dlg.py:447
+#: src/atbcmder/ui/archive_dlg.py:601
+#: src/atbcmder/ui/archive_dlg.py:890
+#: src/atbcmder/ui/archive_dlg.py:1162
+#: src/atbcmder/ui/archive_dlg.py:1165
 #: src/atbcmder/ui/sync_dirs_workers.py:2250
 #: src/atbcmder/ui/sync_dirs_dlg.py:613
 #: src/atbcmder/ui/split_link_dlg.py:69
 #: src/atbcmder/ui/split_link_dlg.py:171
 #: src/atbcmder/ui/split_link_dlg.py:281
 #: src/atbcmder/ui/split_link_dlg.py:598
+#: src/atbcmder/core/archive_drivers.py:992
 msgid "Cancelled."
 msgstr ""
 
@@ -2410,7 +2424,7 @@ msgstr ""
 msgid "Cannot overwrite non-directory '%s' with directory '%s'"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:942
+#: src/atbcmder/ui/archive_dlg.py:978
 msgid "Cannot preview: %s"
 msgstr ""
 
@@ -2868,7 +2882,7 @@ msgstr ""
 #: src/atbcmder/ui/checksum_dlg.py:483
 #: src/atbcmder/ui/queue_viewer.py:398
 #: src/atbcmder/ui/paywall_dialog.py:148
-#: src/atbcmder/ui/archive_dlg.py:1256
+#: src/atbcmder/ui/archive_dlg.py:1296
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:297
 #: src/atbcmder/ui/sync_dirs_dlg.py:1688
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:475
@@ -3257,7 +3271,7 @@ msgstr ""
 msgid "Completed"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:451
+#: src/atbcmder/ui/archive_dlg.py:457
 msgid "Completed %d archives, %d failed."
 msgstr ""
 
@@ -3281,15 +3295,15 @@ msgid "Completion candidates:"
 msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:139
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:115
+#: src/atbcmder/ui/options/page_packer.py:131
 msgid "Compression"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:784
-#: src/atbcmder/ui/archive_dlg.py:1234
+#: src/atbcmder/ui/archive_dlg.py:801
+#: src/atbcmder/ui/archive_dlg.py:1270
 msgid "Compression Level:"
 msgstr ""
 
@@ -4169,6 +4183,10 @@ msgid ""
 "%s"
 msgstr ""
 
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr ""
+
 #: src/atbcmder/core/fs_loaders.py:434
 #: src/atbcmder/core/fs_loaders.py:439
 msgid "Could not load directory: %s"
@@ -4357,8 +4375,8 @@ msgstr ""
 msgid "Create and edit new file"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:751
-#: src/atbcmder/ui/archive_dlg.py:1230
+#: src/atbcmder/ui/archive_dlg.py:761
+#: src/atbcmder/ui/archive_dlg.py:1266
 msgid "Create archive file:"
 msgstr ""
 
@@ -4385,8 +4403,8 @@ msgstr ""
 msgid "Create one or multiple nested directories at the current path."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:793
-#: src/atbcmder/ui/archive_dlg.py:1245
+#: src/atbcmder/ui/archive_dlg.py:812
+#: src/atbcmder/ui/archive_dlg.py:1281
 msgid "Create separate archive for each selected file/folder"
 msgstr ""
 
@@ -4407,6 +4425,20 @@ msgstr ""
 #: src/atbcmder/ui/properties_dlg.py:304
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:107
 msgid "Created:"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr ""
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:105
@@ -4639,7 +4671,7 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:104
+#: src/atbcmder/ui/options/page_packer.py:120
 msgid "Default Archive Format"
 msgstr ""
 
@@ -4656,11 +4688,11 @@ msgstr ""
 msgid "Default Theme"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:116
+#: src/atbcmder/ui/options/page_packer.py:132
 msgid "Default compression level:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:105
+#: src/atbcmder/ui/options/page_packer.py:121
 msgid "Default format:"
 msgstr ""
 
@@ -5757,7 +5789,7 @@ msgstr ""
 msgid "Encoding:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:117
+#: src/atbcmder/ui/options/page_packer.py:133
 msgid "Encrypt archive header"
 msgstr ""
 
@@ -6285,7 +6317,7 @@ msgstr ""
 msgid "External"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:107
+#: src/atbcmder/ui/options/page_packer.py:123
 msgid "External Archive Programs"
 msgstr ""
 
@@ -6307,8 +6339,8 @@ msgid "Extract"
 msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:144
-#: src/atbcmder/ui/archive_dlg.py:659
-#: src/atbcmder/ui/archive_dlg.py:1219
+#: src/atbcmder/ui/archive_dlg.py:665
+#: src/atbcmder/ui/archive_dlg.py:1255
 msgid "Extract Files"
 msgstr ""
 
@@ -6331,8 +6363,8 @@ msgstr ""
 msgid "Extract here..."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:712
-#: src/atbcmder/ui/archive_dlg.py:1225
+#: src/atbcmder/ui/archive_dlg.py:718
+#: src/atbcmder/ui/archive_dlg.py:1261
 msgid "Extract to directory:"
 msgstr ""
 
@@ -6345,12 +6377,20 @@ msgstr ""
 msgid "Extracted Presentation Text"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:859
+#: src/atbcmder/ui/archive_dlg.py:878
 #: src/atbcmder/ui/drag_helper.py:284
 msgid "Extracting archive..."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:602
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:608
 msgid "Extraction completed successfully."
 msgstr ""
 
@@ -6407,7 +6447,7 @@ msgstr ""
 msgid "FTP/SFTP"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:1127
+#: src/atbcmder/ui/archive_dlg.py:1163
 #: src/atbcmder/ui/queue_viewer_format.py:64
 #: src/atbcmder/ui/split_link_dlg.py:599
 msgid "Failed"
@@ -6579,12 +6619,12 @@ msgid "Failed to upload remote file."
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:779
-#: src/atbcmder/ui/archive_dlg.py:278
+#: src/atbcmder/ui/archive_dlg.py:282
 msgid "Failed: %s"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:771
-#: src/atbcmder/ui/archive_dlg.py:1239
+#: src/atbcmder/ui/archive_dlg.py:788
+#: src/atbcmder/ui/archive_dlg.py:1275
 msgid "Fast"
 msgstr ""
 
@@ -6636,7 +6676,7 @@ msgstr ""
 msgid "File Attributes"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:1051
+#: src/atbcmder/ui/archive_dlg.py:1087
 msgid "File Conflict"
 msgstr ""
 
@@ -6709,7 +6749,7 @@ msgstr ""
 msgid "File Views"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:1052
+#: src/atbcmder/ui/archive_dlg.py:1088
 #: src/atbcmder/core/file_ops.py:1598
 #: src/atbcmder/core/file_ops.py:1651
 msgid "File already exists: %s"
@@ -7378,6 +7418,10 @@ msgstr ""
 msgid "Found %d item(s)..."
 msgstr ""
 
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/system_status_panel.py:939
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1562
 msgid "Free"
@@ -7930,6 +7974,11 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:313
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:439
 msgid "Hide System Monitor"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a password."
 msgstr ""
 
 #: src/atbcmder/ui/options/page_quicksearch.py:103
@@ -9243,8 +9292,8 @@ msgstr ""
 msgid "Maximize window"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:772
-#: src/atbcmder/ui/archive_dlg.py:1240
+#: src/atbcmder/ui/archive_dlg.py:789
+#: src/atbcmder/ui/archive_dlg.py:1276
 msgid "Maximum"
 msgstr ""
 
@@ -10187,8 +10236,8 @@ msgstr ""
 msgid "Normal"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:769
-#: src/atbcmder/ui/archive_dlg.py:1237
+#: src/atbcmder/ui/archive_dlg.py:786
+#: src/atbcmder/ui/archive_dlg.py:1273
 msgid "Normal (Deflated)"
 msgstr ""
 
@@ -10208,12 +10257,7 @@ msgstr ""
 msgid "Not a directory: %s"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive headers."
-msgstr ""
-
-#: src/atbcmder/ui/options/page_packer.py:127
+#: src/atbcmder/ui/options/page_packer.py:153
 msgid "Not available yet: the password is entered once in the pack dialog."
 msgstr ""
 
@@ -10683,6 +10727,10 @@ msgstr ""
 msgid "Open with built-in text viewer"
 msgstr ""
 
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr ""
+
 #: src/atbcmder/ui/permission_onboarding.py:544
 msgid "Opening file picker…"
 msgstr ""
@@ -10720,7 +10768,7 @@ msgstr ""
 msgid "Operation cancelled"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:865
+#: src/atbcmder/ui/archive_dlg.py:884
 #: src/atbcmder/ui/split_link_dlg.py:600
 msgid "Operation failed."
 msgstr ""
@@ -10734,10 +10782,10 @@ msgid "Operation status"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_archive.py:86
-#: src/atbcmder/ui/archive_dlg.py:467
-#: src/atbcmder/ui/archive_dlg.py:869
-#: src/atbcmder/ui/archive_dlg.py:1126
-#: src/atbcmder/ui/archive_dlg.py:1131
+#: src/atbcmder/ui/archive_dlg.py:473
+#: src/atbcmder/ui/archive_dlg.py:888
+#: src/atbcmder/ui/archive_dlg.py:1162
+#: src/atbcmder/ui/archive_dlg.py:1167
 #: src/atbcmder/ui/split_link_dlg.py:533
 #: src/atbcmder/ui/split_link_dlg.py:598
 #: src/atbcmder/ui/split_link_dlg.py:612
@@ -10771,14 +10819,18 @@ msgstr ""
 msgid "OperationsPanel"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:721
-#: src/atbcmder/ui/archive_dlg.py:789
-#: src/atbcmder/ui/archive_dlg.py:1249
-msgid "Optional (ZIP only)"
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
 msgstr ""
 
 #: src/atbcmder/ui/export_config_dialog.py:118
 msgid "Optional encryption password"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1147
@@ -10890,7 +10942,7 @@ msgstr ""
 msgid "Overlapping Directories"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:1057
+#: src/atbcmder/ui/archive_dlg.py:1093
 #: src/atbcmder/ui/copy_dialog.py:163
 #: src/atbcmder/ui/copy_dialog.py:171
 #: src/atbcmder/ui/copy_dialog.py:418
@@ -10914,7 +10966,7 @@ msgstr ""
 msgid "Overwrite"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:1058
+#: src/atbcmder/ui/archive_dlg.py:1094
 #: src/atbcmder/ui/dialogs.py:463
 #: src/atbcmder/ui/dialogs.py:531
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:107
@@ -10936,7 +10988,7 @@ msgstr ""
 msgid "Overwrite older"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:119
+#: src/atbcmder/ui/options/page_packer.py:135
 msgid "Overwrite on extract by default"
 msgstr ""
 
@@ -10973,8 +11025,8 @@ msgid "Pack"
 msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:138
-#: src/atbcmder/ui/archive_dlg.py:659
-#: src/atbcmder/ui/archive_dlg.py:1219
+#: src/atbcmder/ui/archive_dlg.py:665
+#: src/atbcmder/ui/archive_dlg.py:1255
 msgid "Pack Files"
 msgstr ""
 
@@ -11019,7 +11071,7 @@ msgstr ""
 msgid "Packer plugins"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:861
+#: src/atbcmder/ui/archive_dlg.py:880
 msgid "Packing files..."
 msgstr ""
 
@@ -11073,9 +11125,9 @@ msgstr ""
 #: src/atbcmder/ui/export_config_dialog.py:117
 #: src/atbcmder/ui/network_password_dialog.py:137
 #: src/atbcmder/ui/network_password_dialog.py:198
-#: src/atbcmder/ui/archive_dlg.py:722
-#: src/atbcmder/ui/archive_dlg.py:790
-#: src/atbcmder/ui/archive_dlg.py:1247
+#: src/atbcmder/ui/archive_dlg.py:728
+#: src/atbcmder/ui/archive_dlg.py:807
+#: src/atbcmder/ui/archive_dlg.py:1283
 #: src/atbcmder/ui/network_connection_dialog.py:441
 #: src/atbcmder/ui/network_connection_dialog.py:548
 msgid "Password:"
@@ -11132,6 +11184,10 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:152
 #: src/atbcmder/ui/options/page_plugins.py:119
 msgid "Path relative to:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
 msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:405
@@ -11454,8 +11510,8 @@ msgstr ""
 msgid "Preview (⌘⇧V)"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:716
-#: src/atbcmder/ui/archive_dlg.py:1227
+#: src/atbcmder/ui/archive_dlg.py:722
+#: src/atbcmder/ui/archive_dlg.py:1263
 msgid "Preview Contents:"
 msgstr ""
 
@@ -11582,7 +11638,7 @@ msgstr ""
 msgid "Process Name"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:863
+#: src/atbcmder/ui/archive_dlg.py:882
 #: src/atbcmder/ui/dialogs.py:235
 #: src/atbcmder/ui/dialogs.py:255
 msgid "Processing: %s"
@@ -11828,6 +11884,10 @@ msgstr ""
 msgid "RAM"
 msgstr ""
 
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr ""
+
 #: src/atbcmder/ui/image_editor.py:2151
 msgid "RGB"
 msgstr ""
@@ -11892,9 +11952,9 @@ msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:270
 #: src/atbcmder/ui/checksum_dlg.py:344
-#: src/atbcmder/ui/archive_dlg.py:443
-#: src/atbcmder/ui/archive_dlg.py:808
-#: src/atbcmder/ui/archive_dlg.py:875
+#: src/atbcmder/ui/archive_dlg.py:449
+#: src/atbcmder/ui/archive_dlg.py:827
+#: src/atbcmder/ui/archive_dlg.py:894
 #: src/atbcmder/ui/search_dlg.py:189
 #: src/atbcmder/ui/search_dlg.py:435
 #: src/atbcmder/ui/sync_dirs_dlg.py:1520
@@ -12259,7 +12319,7 @@ msgstr ""
 msgid "Reopen with Encoding"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:118
+#: src/atbcmder/ui/options/page_packer.py:134
 msgid "Repeat password when packing"
 msgstr ""
 
@@ -12756,7 +12816,7 @@ msgstr ""
 msgid "Save All Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:913
+#: src/atbcmder/ui/archive_dlg.py:949
 msgid "Save Archive"
 msgstr ""
 
@@ -13414,7 +13474,7 @@ msgstr ""
 msgid "Select Application"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:901
+#: src/atbcmder/ui/archive_dlg.py:937
 msgid "Select Archive"
 msgstr ""
 
@@ -13456,8 +13516,8 @@ msgid ""
 "d jump directly to recent folders."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:907
-#: src/atbcmder/ui/archive_dlg.py:945
+#: src/atbcmder/ui/archive_dlg.py:943
+#: src/atbcmder/ui/archive_dlg.py:981
 msgid "Select Destination Directory"
 msgstr ""
 
@@ -13688,7 +13748,7 @@ msgstr ""
 msgid "Select destination"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:137
+#: src/atbcmder/ui/options/page_packer.py:176
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Select executable"
 msgstr ""
@@ -14758,7 +14818,7 @@ msgstr ""
 msgid "Size: %s bytes"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:1062
+#: src/atbcmder/ui/archive_dlg.py:1098
 #: src/atbcmder/ui/copy_dialog.py:163
 #: src/atbcmder/ui/copy_dialog.py:171
 #: src/atbcmder/ui/copy_dialog.py:177
@@ -14788,7 +14848,7 @@ msgstr ""
 msgid "Skip / Do Nothing (--)"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:1059
+#: src/atbcmder/ui/archive_dlg.py:1095
 #: src/atbcmder/ui/dialogs.py:391
 #: src/atbcmder/ui/dialogs.py:432
 #: src/atbcmder/ui/dialogs.py:467
@@ -15145,8 +15205,8 @@ msgstr ""
 msgid "Spreadsheets"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:815
-#: src/atbcmder/ui/archive_dlg.py:1251
+#: src/atbcmder/ui/archive_dlg.py:834
+#: src/atbcmder/ui/archive_dlg.py:1291
 #: src/atbcmder/ui/copy_dialog.py:140
 #: src/atbcmder/ui/copy_dialog.py:414
 #: src/atbcmder/ui/split_link_dlg.py:376
@@ -15226,8 +15286,8 @@ msgstr ""
 #: src/atbcmder/ui/terminal_widget.py:211
 #: src/atbcmder/ui/checksum_dlg.py:279
 #: src/atbcmder/ui/checksum_dlg.py:479
-#: src/atbcmder/ui/archive_dlg.py:818
-#: src/atbcmder/ui/archive_dlg.py:1252
+#: src/atbcmder/ui/archive_dlg.py:837
+#: src/atbcmder/ui/archive_dlg.py:1292
 #: src/atbcmder/ui/sync_dirs_dlg.py:307
 #: src/atbcmder/ui/sync_dirs_dlg.py:1684
 #: src/atbcmder/ui/split_link_dlg.py:378
@@ -15260,7 +15320,7 @@ msgstr ""
 msgid "Stopping search..."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:867
+#: src/atbcmder/ui/archive_dlg.py:886
 #: src/atbcmder/ui/split_link_dlg.py:610
 msgid "Stopping..."
 msgstr ""
@@ -15270,8 +15330,8 @@ msgstr ""
 msgid "Storage Volumes"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:770
-#: src/atbcmder/ui/archive_dlg.py:1238
+#: src/atbcmder/ui/archive_dlg.py:787
+#: src/atbcmder/ui/archive_dlg.py:1274
 msgid "Store"
 msgstr ""
 
@@ -15343,7 +15403,7 @@ msgid "Subtitles Off"
 msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:407
-#: src/atbcmder/ui/archive_dlg.py:1118
+#: src/atbcmder/ui/archive_dlg.py:1154
 #: src/atbcmder/ui/multi_rename.py:591
 #: src/atbcmder/ui/split_link_dlg.py:595
 msgid "Success"
@@ -15357,12 +15417,12 @@ msgstr ""
 msgid "Successfully combined parts."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:445
+#: src/atbcmder/ui/archive_dlg.py:451
 msgid "Successfully created %d archives."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:287
-#: src/atbcmder/ui/archive_dlg.py:448
+#: src/atbcmder/ui/archive_dlg.py:291
+#: src/atbcmder/ui/archive_dlg.py:454
 msgid "Successfully created archive: %s"
 msgstr ""
 
@@ -15930,6 +15990,10 @@ msgid ""
 "ved securely. Install it with: pip install keyring"
 msgstr ""
 
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr ""
+
 #: src/atbcmder/ui/connection_manager_dialog.py:183
 #: src/atbcmder/ui/network_connection_dialog.py:128
 #: src/atbcmder/vfs/sftp_vfs.py:97
@@ -16147,11 +16211,26 @@ msgstr ""
 msgid "This PDF document is password-protected. Please enter the password:"
 msgstr ""
 
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to open it."
+msgstr ""
+
 #: src/atbcmder/ui/main_window_config_commands.py:138
 msgid ""
 "This backup contains password-encrypted Keychain credentials.\n"
 "Enter password to decrypt and restore credentials\n"
 "(or click Cancel to skip credentials and restore only XML settings):"
+msgstr ""
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr ""
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1595
@@ -16213,6 +16292,12 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:101
 msgid "Title:"
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:88
@@ -17461,7 +17546,7 @@ msgstr ""
 msgid "Welcome! Here are the latest features and improvements:"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:1053
+#: src/atbcmder/ui/archive_dlg.py:1089
 msgid "What would you like to do?"
 msgstr ""
 
@@ -17606,6 +17691,12 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:470
 msgid "Write String to File"
+msgstr ""
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:348
@@ -17806,12 +17897,16 @@ msgstr ""
 msgid "bytes"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:111
+#: src/atbcmder/ui/options/page_packer.py:127
 msgid "bzip2 path:"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_navigation.py:581
 msgid "cd: directory not found: %s"
+msgstr ""
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:169
@@ -17859,7 +17954,7 @@ msgid_plural "files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atbcmder/ui/options/page_packer.py:110
+#: src/atbcmder/ui/options/page_packer.py:126
 msgid "gzip path:"
 msgstr ""
 
@@ -17935,11 +18030,25 @@ msgstr ""
 msgid "password (not stored unless 'Remember' is checked)"
 msgstr ""
 
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr ""
+
 #: src/atbcmder/vfs/network_transfer.py:332
 msgid "rename failed"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:109
+#: src/atbcmder/ui/options/page_packer.py:125
 msgid "tar path:"
 msgstr ""
 
@@ -17962,11 +18071,11 @@ msgstr ""
 msgid "username"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:112
+#: src/atbcmder/ui/options/page_packer.py:128
 msgid "xz path:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_packer.py:113
+#: src/atbcmder/ui/options/page_packer.py:129
 msgid "zip path:"
 msgstr ""
 

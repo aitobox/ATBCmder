@@ -1675,10 +1675,10 @@ class MainWindow(
                         entry = model.entry_at(row)
                         if entry and entry.name != "..":
                             selected_paths = [entry.path]
-                            if entry.path.lower().endswith(('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z')):
+                            if entry.path.lower().endswith(('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z', '.rar')):
                                 is_archive = True
             elif selected_entries:
-                if any(e.path.lower().endswith(('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z')) for e in selected_entries):
+                if any(e.path.lower().endswith(('.zip', '.tar', '.gz', '.tgz', '.bz2', '.xz', '.7z', '.rar')) for e in selected_entries):
                     is_archive = True
 
         if not background:

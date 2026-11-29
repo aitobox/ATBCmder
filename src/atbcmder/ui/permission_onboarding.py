@@ -26,6 +26,7 @@ from ..core.theme_styles import accent_button_qss
 from ..utils.path_utils import real_home
 from .drag_to_grant_panel import DragToGrantPanel
 from .theme_binding import bind_theme
+from atbcmder.core.theme_metrics import font_px
 
 
 class PermissionOnboardingDialog(QDialog):
@@ -58,7 +59,7 @@ class PermissionOnboardingDialog(QDialog):
         layout = QVBoxLayout(self)
 
         self._lbl_title = QLabel()
-        self._lbl_title.setStyleSheet("font-size: 18px; font-weight: bold;")
+        self._lbl_title.setStyleSheet(f"font-size: {font_px('title2')}px; font-weight: bold;")
         layout.addWidget(self._lbl_title)
 
         self.lbl_desc = QLabel()
@@ -238,20 +239,20 @@ class PermissionOnboardingDialog(QDialog):
             self._lbl_hint.setText(tr(
                 "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
             ))
-            self._lbl_hint.setStyleSheet(f"color: {self._tokens().success}; font-size: 11px; font-weight: bold;")
+            self._lbl_hint.setStyleSheet(f"color: {self._tokens().success}; font-size: {font_px('caption')}px; font-weight: bold;")
         elif self._fda_granted:
             self._lbl_hint.setText(tr(
                 "<i>✓ Full Disk Access is already granted. "
                 "If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>"
             ))
-            self._lbl_hint.setStyleSheet(f"color: {self._tokens().success}; font-size: 11px;")
+            self._lbl_hint.setStyleSheet(f"color: {self._tokens().success}; font-size: {font_px('caption')}px;")
         else:
             self._lbl_hint.setText(tr(
                 "<i>Full Disk Access is a macOS permission for protected user data. "
                 "After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> "
                 "for the permission to take effect.</i>"
             ))
-            self._lbl_hint.setStyleSheet(f"color: {self._tokens().secondary}; font-size: 11px;")
+            self._lbl_hint.setStyleSheet(f"color: {self._tokens().secondary}; font-size: {font_px('caption')}px;")
 
     def exec(self) -> int:
         """Run event loop without AppKit modal session to allow OS termination.

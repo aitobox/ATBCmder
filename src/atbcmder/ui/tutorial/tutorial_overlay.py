@@ -29,6 +29,7 @@ import shiboken6
 
 from atbcmder.ui.theme_binding import bind_style
 from atbcmder.ui.tutorial.tutorial_card import TutorialCard
+from atbcmder.core.theme_metrics import font_px
 
 if TYPE_CHECKING:
     pass
@@ -695,7 +696,7 @@ class TutorialOverlay(QWidget):
                 "  border: 1px solid {separator};"
                 "  border-radius: 10px;"
                 "  padding: 10px 18px;"
-                "  font-size: 13px;"
+                f"  font-size: {font_px('body')}px;"
                 "}}",
             )
 

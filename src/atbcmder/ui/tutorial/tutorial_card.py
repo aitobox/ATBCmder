@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
+from atbcmder.core.theme_metrics import font_px
 
 if TYPE_CHECKING:
     from atbcmder.ui.tutorial.tutorial_steps import TutorialStep
@@ -189,207 +190,207 @@ class TutorialCard(QFrame):
             if is_dark:
                 self._shadow.setColor(QColor(0, 0, 0, 160))
                 self.setStyleSheet(
-                    """
-                    QFrame#TutorialCard {
+                    f"""
+                    QFrame#TutorialCard {{
                         background-color: #242426;
                         border: 1px solid #3A3A3C;
                         border-radius: 12px;
-                    }
-                    QLabel#TutorialStepBadge {
+                    }}
+                    QLabel#TutorialStepBadge {{
                         background-color: #1A365D;
                         color: #60A5FA;
                         border-radius: 6px;
                         padding: 3px 8px;
-                        font-size: 11px;
+                        font-size: {font_px('caption')}px;
                         font-weight: 700;
-                    }
-                    QLabel#TutorialShortcutBadge {
+                    }}
+                    QLabel#TutorialShortcutBadge {{
                         background-color: #2C2C2E;
                         color: #FFFFFF;
                         border: 1px solid #48484A;
                         border-radius: 5px;
                         padding: 2px 7px;
-                        font-size: 11px;
+                        font-size: {font_px('caption')}px;
                         font-weight: 600;
-                    }
-                    QLabel#TutorialTitleLabel {
+                    }}
+                    QLabel#TutorialTitleLabel {{
                         color: #F2F2F7;
-                        font-size: 15px;
+                        font-size: {font_px('subhead')}px;
                         font-weight: 700;
-                    }
-                    QLabel#TutorialDescLabel {
+                    }}
+                    QLabel#TutorialDescLabel {{
                         color: #C7C7CC;
-                        font-size: 13px;
+                        font-size: {font_px('body')}px;
                         line-height: 1.4;
-                    }
-                    QLabel#TutorialPromptLabel {
+                    }}
+                    QLabel#TutorialPromptLabel {{
                         background-color: #064E3B;
                         color: #6EE7B7;
                         border: 1px solid #047857;
                         border-radius: 6px;
                         padding: 6px 10px;
-                        font-size: 12px;
+                        font-size: {font_px('footnote')}px;
                         font-weight: 500;
-                    }
-                    QPushButton#TutorialExitBtn {
+                    }}
+                    QPushButton#TutorialExitBtn {{
                         background: transparent;
                         color: #98989D;
                         border: 1px solid transparent;
                         border-radius: 6px;
                         padding: 5px 10px;
-                        font-size: 12px;
-                    }
-                    QPushButton#TutorialExitBtn:hover {
+                        font-size: {font_px('footnote')}px;
+                    }}
+                    QPushButton#TutorialExitBtn:hover {{
                         background-color: #3A3A3C;
                         color: #FFFFFF;
-                    }
-                    QPushButton#TutorialBackBtn {
+                    }}
+                    QPushButton#TutorialBackBtn {{
                         background-color: #2C2C2E;
                         color: #F2F2F7;
                         border: 1px solid #3A3A3C;
                         border-radius: 6px;
                         padding: 5px 12px;
-                        font-size: 12px;
+                        font-size: {font_px('footnote')}px;
                         font-weight: 500;
-                    }
-                    QPushButton#TutorialBackBtn:hover {
+                    }}
+                    QPushButton#TutorialBackBtn:hover {{
                         background-color: #3A3A3C;
-                    }
-                    QPushButton#TutorialBackBtn:disabled {
+                    }}
+                    QPushButton#TutorialBackBtn:disabled {{
                         color: #636366;
                         border-color: #2C2C2E;
                         background-color: #1C1C1E;
-                    }
-                    QPushButton#TutorialSkipBtn {
+                    }}
+                    QPushButton#TutorialSkipBtn {{
                         background-color: transparent;
                         color: #0A84FF;
                         border: 1px solid #3A3A3C;
                         border-radius: 6px;
                         padding: 5px 12px;
-                        font-size: 12px;
+                        font-size: {font_px('footnote')}px;
                         font-weight: 500;
-                    }
-                    QPushButton#TutorialSkipBtn:hover {
+                    }}
+                    QPushButton#TutorialSkipBtn:hover {{
                         background-color: #2C2C2E;
-                    }
-                    QPushButton#TutorialNextBtn {
+                    }}
+                    QPushButton#TutorialNextBtn {{
                         background-color: #0A84FF;
                         color: #FFFFFF;
                         border: none;
                         border-radius: 6px;
                         padding: 6px 16px;
-                        font-size: 12px;
+                        font-size: {font_px('footnote')}px;
                         font-weight: 600;
-                    }
-                    QPushButton#TutorialNextBtn:hover {
+                    }}
+                    QPushButton#TutorialNextBtn:hover {{
                         background-color: #2693FF;
-                    }
-                    QPushButton#TutorialNextBtn:pressed {
+                    }}
+                    QPushButton#TutorialNextBtn:pressed {{
                         background-color: #0070E0;
-                    }
+                    }}
                     """
                 )
             else:
                 self._shadow.setColor(QColor(0, 0, 0, 70))
                 self.setStyleSheet(
-                    """
-                    QFrame#TutorialCard {
+                    f"""
+                    QFrame#TutorialCard {{
                         background-color: #FFFFFF;
                         border: 1px solid #D1D1D6;
                         border-radius: 12px;
-                    }
-                    QLabel#TutorialStepBadge {
+                    }}
+                    QLabel#TutorialStepBadge {{
                         background-color: #E8F2FF;
                         color: #007AFF;
                         border-radius: 6px;
                         padding: 3px 8px;
-                        font-size: 11px;
+                        font-size: {font_px('caption')}px;
                         font-weight: 700;
-                    }
-                    QLabel#TutorialShortcutBadge {
+                    }}
+                    QLabel#TutorialShortcutBadge {{
                         background-color: #F2F2F7;
                         color: #1C1C1E;
                         border: 1px solid #D1D1D6;
                         border-radius: 5px;
                         padding: 2px 7px;
-                        font-size: 11px;
+                        font-size: {font_px('caption')}px;
                         font-weight: 600;
-                    }
-                    QLabel#TutorialTitleLabel {
+                    }}
+                    QLabel#TutorialTitleLabel {{
                         color: #1C1C1E;
-                        font-size: 15px;
+                        font-size: {font_px('subhead')}px;
                         font-weight: 700;
-                    }
-                    QLabel#TutorialDescLabel {
+                    }}
+                    QLabel#TutorialDescLabel {{
                         color: #3A3A3C;
-                        font-size: 13px;
+                        font-size: {font_px('body')}px;
                         line-height: 1.4;
-                    }
-                    QLabel#TutorialPromptLabel {
+                    }}
+                    QLabel#TutorialPromptLabel {{
                         background-color: #EDFDF2;
                         color: #166534;
                         border: 1px solid #BBF7D0;
                         border-radius: 6px;
                         padding: 6px 10px;
-                        font-size: 12px;
+                        font-size: {font_px('footnote')}px;
                         font-weight: 500;
-                    }
-                    QPushButton#TutorialExitBtn {
+                    }}
+                    QPushButton#TutorialExitBtn {{
                         background: transparent;
                         color: #8E8E93;
                         border: 1px solid transparent;
                         border-radius: 6px;
                         padding: 5px 10px;
-                        font-size: 12px;
-                    }
-                    QPushButton#TutorialExitBtn:hover {
+                        font-size: {font_px('footnote')}px;
+                    }}
+                    QPushButton#TutorialExitBtn:hover {{
                         background-color: #E5E5EA;
                         color: #1C1C1E;
-                    }
-                    QPushButton#TutorialBackBtn {
+                    }}
+                    QPushButton#TutorialBackBtn {{
                         background-color: #F2F2F7;
                         color: #1C1C1E;
                         border: 1px solid #D1D1D6;
                         border-radius: 6px;
                         padding: 5px 12px;
-                        font-size: 12px;
+                        font-size: {font_px('footnote')}px;
                         font-weight: 500;
-                    }
-                    QPushButton#TutorialBackBtn:hover {
+                    }}
+                    QPushButton#TutorialBackBtn:hover {{
                         background-color: #E5E5EA;
-                    }
-                    QPushButton#TutorialBackBtn:disabled {
+                    }}
+                    QPushButton#TutorialBackBtn:disabled {{
                         color: #AEAEB2;
                         border-color: #E5E5EA;
                         background-color: #F9F9FB;
-                    }
-                    QPushButton#TutorialSkipBtn {
+                    }}
+                    QPushButton#TutorialSkipBtn {{
                         background-color: transparent;
                         color: #007AFF;
                         border: 1px solid #D1D1D6;
                         border-radius: 6px;
                         padding: 5px 12px;
-                        font-size: 12px;
+                        font-size: {font_px('footnote')}px;
                         font-weight: 500;
-                    }
-                    QPushButton#TutorialSkipBtn:hover {
+                    }}
+                    QPushButton#TutorialSkipBtn:hover {{
                         background-color: #F2F2F7;
-                    }
-                    QPushButton#TutorialNextBtn {
+                    }}
+                    QPushButton#TutorialNextBtn {{
                         background-color: #007AFF;
                         color: #FFFFFF;
                         border: none;
                         border-radius: 6px;
                         padding: 6px 16px;
-                        font-size: 12px;
+                        font-size: {font_px('footnote')}px;
                         font-weight: 600;
-                    }
-                    QPushButton#TutorialNextBtn:hover {
+                    }}
+                    QPushButton#TutorialNextBtn:hover {{
                         background-color: #0062CC;
-                    }
-                    QPushButton#TutorialNextBtn:pressed {
+                    }}
+                    QPushButton#TutorialNextBtn:pressed {{
                         background-color: #004FB0;
-                    }
+                    }}
                     """
                 )
         finally:

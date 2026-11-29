@@ -30,6 +30,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 
@@ -97,7 +98,7 @@ def _build_email_css(dark: bool) -> str:
     return f"""
 <style>
 body {{
-    font-size: 14px;
+    font-size: {font_px('callout')}px;
     line-height: 1.6;
     color: {text};
     background-color: {bg};
@@ -254,15 +255,15 @@ class EmailPanel(BaseViewerPanel):
                         "border-bottom: 1px solid #3a3a3c; padding: 4px; }",
                     ),
                     (self.subject_label, "color: #f5f5f7; background: transparent;"),
-                    (self.from_label, "font-size: 12px; color: #e5e5ea; background: transparent;"),
-                    (self.to_label, "font-size: 12px; color: #a7a7ad; background: transparent;"),
-                    (self.date_label, "font-size: 11px; color: #8e8e93; background: transparent;"),
+                    (self.from_label, f"font-size: {font_px('footnote')}px; color: #e5e5ea; background: transparent;"),
+                    (self.to_label, f"font-size: {font_px('footnote')}px; color: #a7a7ad; background: transparent;"),
+                    (self.date_label, f"font-size: {font_px('caption')}px; color: #8e8e93; background: transparent;"),
                     (
                         self.attach_frame,
                         "QFrame#EmailAttachFrame { background-color: #222226; color: #f5f5f7; "
                         "border-bottom: 1px solid #3a3a3c; padding: 4px; }",
                     ),
-                    (self.af_title, "font-size: 12px; font-weight: 600; color: #62a8ff; background: transparent;"),
+                    (self.af_title, f"font-size: {font_px('footnote')}px; font-weight: 600; color: #62a8ff; background: transparent;"),
                     (
                         self.attach_list,
                         "QListWidget { background: transparent; border: none; color: #f5f5f7; } "
@@ -283,15 +284,15 @@ class EmailPanel(BaseViewerPanel):
                         "border-bottom: 1px solid #d0d7de; padding: 4px; }",
                     ),
                     (self.subject_label, "color: #1f2328; background: transparent;"),
-                    (self.from_label, "font-size: 12px; color: #24292e; background: transparent;"),
-                    (self.to_label, "font-size: 12px; color: #57606a; background: transparent;"),
-                    (self.date_label, "font-size: 11px; color: #8c959f; background: transparent;"),
+                    (self.from_label, f"font-size: {font_px('footnote')}px; color: #24292e; background: transparent;"),
+                    (self.to_label, f"font-size: {font_px('footnote')}px; color: #57606a; background: transparent;"),
+                    (self.date_label, f"font-size: {font_px('caption')}px; color: #8c959f; background: transparent;"),
                     (
                         self.attach_frame,
                         "QFrame#EmailAttachFrame { background-color: #f0f4f9; color: #1f2328; "
                         "border-bottom: 1px solid #d0d7de; padding: 4px; }",
                     ),
-                    (self.af_title, "font-size: 12px; font-weight: 600; color: #0969da; background: transparent;"),
+                    (self.af_title, f"font-size: {font_px('footnote')}px; font-weight: 600; color: #0969da; background: transparent;"),
                     (
                         self.attach_list,
                         "QListWidget { background: transparent; border: none; color: #1f2328; } "

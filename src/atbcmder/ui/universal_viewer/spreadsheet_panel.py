@@ -29,6 +29,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 _NUMERIC_RE = re.compile(r"^-?\$?\d+([.,]\d+)?%?$")
@@ -325,7 +326,7 @@ class SpreadsheetPanel(BaseViewerPanel):
             self.bottom_bar.setStyleSheet(
                 f"QWidget#SpreadsheetBottomBar {{ background-color: {bar_bg}; border-top: 1px solid {bar_border}; }}"
             )
-            self.status_label.setStyleSheet(f"color: {status_fg}; font-size: 11px; background: transparent;")
+            self.status_label.setStyleSheet(f"color: {status_fg}; font-size: {font_px('caption')}px; background: transparent;")
         finally:
             self._updating_theme = False
 

@@ -48,6 +48,7 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import CleanCategory, CleanResult, CleanScanResult, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -260,7 +261,7 @@ class CleanPanel(QDialog):
         fda_layout.setSpacing(8)
 
         fda_icon = QLabel("⚠️", self.fda_banner)
-        fda_icon.setStyleSheet("font-size: 14px;")
+        fda_icon.setStyleSheet(f"font-size: {font_px('callout')}px;")
         fda_layout.addWidget(fda_icon)
 
         self.fda_label = remember_translation(QLabel(
@@ -346,7 +347,7 @@ class CleanPanel(QDialog):
         bottom_layout.setSpacing(8)
 
         self.total_size_label = remember_translation(QLabel(tr("Total Reclaimable: 0 B"), self), 'Total Reclaimable: 0 B')
-        self.total_size_label.setStyleSheet("font-weight: bold; font-size: 13px;")
+        self.total_size_label.setStyleSheet(f"font-weight: bold; font-size: {font_px('body')}px;")
         bottom_layout.addWidget(self.total_size_label)
 
         bottom_layout.addStretch(1)
@@ -416,12 +417,12 @@ class CleanPanel(QDialog):
         if is_dark:
             self.fda_banner.setStyleSheet(
                 "QFrame { background-color: #332B14; border: 1px solid #D99B00; border-radius: 6px; }"
-                f"QLabel {{ color: {tokens.text}; font-size: 12px; }}"
+                f"QLabel {{ color: {tokens.text}; font-size: {font_px('footnote')}px; }}"
             )
         else:
             self.fda_banner.setStyleSheet(
                 "QFrame { background-color: #FEF7E0; border: 1px solid #F9AB00; border-radius: 6px; }"
-                "QLabel { color: #3C4043; font-size: 12px; }"
+                f"QLabel {{ color: #3C4043; font-size: {font_px('footnote')}px; }}"
             )
         was_blocked = self.category_table.signalsBlocked()
         self.category_table.blockSignals(True)

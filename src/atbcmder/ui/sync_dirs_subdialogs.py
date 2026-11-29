@@ -25,6 +25,7 @@ from .sync_dirs_common import (
     _format_file_size,
     _format_mtime,
 )
+from atbcmder.core.theme_metrics import font_px
 
 
 class OverwriteConfirmDialog(QDialog):
@@ -48,7 +49,7 @@ class OverwriteConfirmDialog(QDialog):
 
         layout = QVBoxLayout(self)
         self._msg_lbl = QLabel(self)
-        self._msg_lbl.setStyleSheet("font-weight: bold; font-size: 13px;")
+        self._msg_lbl.setStyleSheet(f"font-weight: bold; font-size: {font_px('body')}px;")
         layout.addWidget(self._msg_lbl)
 
         self._info_gb = QGroupBox(self)

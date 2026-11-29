@@ -27,6 +27,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
 from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 _SESSION_PASSWORDS: dict[str, str] = {}
@@ -457,7 +458,7 @@ class PdfPanel(BaseViewerPanel):
         search_layout.addWidget(self.search_input)
 
         self.search_count_lbl = QLabel(self.search_bar_widget)
-        self.search_count_lbl.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
+        self.search_count_lbl.setStyleSheet(f"color: palette(placeholder-text); font-size: {font_px('caption')}px;")
         search_layout.addWidget(self.search_count_lbl)
 
         self.find_prev_btn = QPushButton(tr("Find Prev"), self.search_bar_widget)

@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 
@@ -101,13 +102,13 @@ class FontPanel(BaseViewerPanel):
                 f"QFrame#FontHeaderFrame {{ background-color: {header_bg}; border-bottom: 1px solid {header_border}; padding: 12px; }}"
             )
             self.font_title_label.setStyleSheet(
-                f"font-size: 20px; font-weight: 700; color: {title_fg}; background: transparent;"
+                f"font-size: {font_px('title1')}px; font-weight: 700; color: {title_fg}; background: transparent;"
             )
             self.font_info_label.setStyleSheet(
-                f"color: {secondary_fg}; font-size: 12px; background: transparent;"
+                f"color: {secondary_fg}; font-size: {font_px('footnote')}px; background: transparent;"
             )
             self.input_lbl.setStyleSheet(
-                f"font-size: 12px; font-weight: 600; color: {secondary_fg}; background: transparent;"
+                f"font-size: {font_px('footnote')}px; font-weight: 600; color: {secondary_fg}; background: transparent;"
             )
             self.scroll_area.setStyleSheet(f"QScrollArea {{ border: none; background-color: {canvas_bg}; }}")
             self.scroll_content.setStyleSheet(f"background-color: {canvas_bg};")
@@ -115,7 +116,7 @@ class FontPanel(BaseViewerPanel):
                 f"QFrame#FontAlphaCard {{ background-color: {card_bg}; border: 1px solid {card_border}; border-radius: 6px; padding: 12px; }}"
             )
             self.ac_title.setStyleSheet(
-                f"font-size: 11px; font-weight: 700; color: {secondary_fg}; letter-spacing: 0.5px; background: transparent;"
+                f"font-size: {font_px('caption')}px; font-weight: 700; color: {secondary_fg}; letter-spacing: 0.5px; background: transparent;"
             )
             for lbl in (self.alpha_upper, self.alpha_lower, self.alpha_num):
                 lbl.setStyleSheet(f"color: {body_fg}; background: transparent;")
@@ -125,7 +126,7 @@ class FontPanel(BaseViewerPanel):
                 )
             for tag_lbl in self._waterfall_tags:
                 tag_lbl.setStyleSheet(
-                    f"color: {tag_fg}; font-size: 11px; font-weight: 600; background: transparent;"
+                    f"color: {tag_fg}; font-size: {font_px('caption')}px; font-weight: 600; background: transparent;"
                 )
             for _, text_lbl in self._waterfall_labels:
                 text_lbl.setStyleSheet(f"color: {title_fg}; background: transparent;")

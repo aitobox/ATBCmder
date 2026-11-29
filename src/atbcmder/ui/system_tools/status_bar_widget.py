@@ -25,6 +25,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import StatusSnapshot
 from atbcmder.ui.system_tools.status_popup import StatusPopup, format_rate_compact, get_threshold_color
 from atbcmder.utils.qt_utils import safe_disconnect
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -230,21 +231,21 @@ class StatusBarWidget(QWidget):
         self.close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.close_btn.setToolTip(tr("Hide System Monitor"))
         self.close_btn.setStyleSheet(
-            """
-            QToolButton#statusCloseBtn {
+            f"""
+            QToolButton#statusCloseBtn {{
                 border: none;
                 border-radius: 7px;
                 color: rgba(140, 140, 140, 0.6);
-                font-size: 11px;
+                font-size: {font_px('caption')}px;
                 font-weight: bold;
                 background: transparent;
                 padding: 0px;
                 margin: 0px;
-            }
-            QToolButton#statusCloseBtn:hover {
+            }}
+            QToolButton#statusCloseBtn:hover {{
                 color: white;
                 background: rgba(220, 53, 69, 0.85);
-            }
+            }}
             """
         )
         self.close_btn.clicked.connect(self._on_hide_clicked)

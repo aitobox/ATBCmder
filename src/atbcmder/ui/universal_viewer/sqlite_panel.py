@@ -35,6 +35,7 @@ from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 from .spreadsheet_panel import VirtualSpreadsheetModel
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 
@@ -213,7 +214,7 @@ class SqlitePanel(BaseViewerPanel):
             )
             self.error_label.setStyleSheet(f"color: {err_fg}; font-weight: 500; background: transparent;")
             self.left_header.setStyleSheet(f"font-weight: 600; color: {secondary_fg}; background: transparent;")
-            self.row_count_label.setStyleSheet(f"color: {secondary_fg}; font-size: 12px; background: transparent;")
+            self.row_count_label.setStyleSheet(f"color: {secondary_fg}; font-size: {font_px('footnote')}px; background: transparent;")
         finally:
             self._updating_theme = False
 
@@ -296,7 +297,7 @@ class SqlitePanel(BaseViewerPanel):
         top_bar = QHBoxLayout()
         top_bar.setContentsMargins(0, 0, 0, 0)
         self.table_title_label = QLabel(tr("No Table Selected"), right_widget)
-        self.table_title_label.setStyleSheet("font-size: 14px; font-weight: 600;")
+        self.table_title_label.setStyleSheet(f"font-size: {font_px('callout')}px; font-weight: 600;")
         top_bar.addWidget(self.table_title_label)
 
         self.row_count_label = QLabel("", right_widget)

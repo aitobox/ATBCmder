@@ -32,6 +32,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 
@@ -133,7 +134,7 @@ class DataPanel(BaseViewerPanel):
                 f"QFrame#DataTopBar {{ background-color: {bar_bg}; border-bottom: 1px solid {bar_border}; }}"
             )
             self.summary_label.setStyleSheet(
-                f"color: {summary_fg}; font-size: 12px; margin-left: 8px; background: transparent;"
+                f"color: {summary_fg}; font-size: {font_px('footnote')}px; margin-left: 8px; background: transparent;"
             )
         finally:
             self._updating_theme = False

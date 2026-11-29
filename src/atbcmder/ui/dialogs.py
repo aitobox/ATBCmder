@@ -23,6 +23,7 @@ from ..core.theme_manager import ThemeManager
 from ..core.theme_styles import accent_button_qss
 from .theme_binding import bind_theme
 from .utils import get_app_icon
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -601,9 +602,9 @@ class ReleaseNotesDialog(QDialog):
         title_vbox = QVBoxLayout()
         title_vbox.setSpacing(2)
         self.title_label = QLabel(self)
-        self.title_label.setStyleSheet("font-size: 16px; font-weight: bold;")
+        self.title_label.setStyleSheet(f"font-size: {font_px('title3')}px; font-weight: bold;")
         self.subtitle_label = QLabel(self)
-        self.subtitle_label.setStyleSheet("color: gray; font-size: 12px;")
+        self.subtitle_label.setStyleSheet(f"color: gray; font-size: {font_px('footnote')}px;")
         title_vbox.addWidget(self.title_label)
         title_vbox.addWidget(self.subtitle_label)
         header_layout.addLayout(title_vbox)
@@ -614,7 +615,7 @@ class ReleaseNotesDialog(QDialog):
         # Text Browser for Markdown
         self.browser = QTextBrowser(self)
         self.browser.setOpenExternalLinks(True)
-        self.browser.setStyleSheet("QTextBrowser { font-size: 13px; line-height: 1.4; }")
+        self.browser.setStyleSheet(f"QTextBrowser {{ font-size: {font_px('body')}px; line-height: 1.4; }}")
         layout.addWidget(self.browser)
 
         # Button bar: platform order via roles (history toggle left, OK right)

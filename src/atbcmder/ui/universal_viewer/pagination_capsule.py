@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import tr
 from atbcmder.ui.utils import _is_dark_mode, lucide_icon
+from atbcmder.core.theme_metrics import font_px
 
 
 class PaginationSpinBox(QSpinBox):
@@ -188,7 +189,7 @@ class PaginationCapsule(QFrame):
                     "  border: 1px solid rgba(255, 255, 255, 0.16);"
                     "  border-radius: 4px;"
                     "  padding: 0px 2px;"
-                    "  font-size: 12px;"
+                    f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  color: #f5f5f7;"
                     "  selection-background-color: #0a84ff;"
@@ -205,7 +206,7 @@ class PaginationCapsule(QFrame):
                     "}"
                     "QLabel#PaginationTotalLabel {"
                     "  color: #98989d;"
-                    "  font-size: 12px;"
+                    f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  padding-left: 2px;"
                     "  padding-right: 4px;"
@@ -241,7 +242,7 @@ class PaginationCapsule(QFrame):
                     "  border: 1px solid rgba(0, 0, 0, 0.14);"
                     "  border-radius: 4px;"
                     "  padding: 0px 2px;"
-                    "  font-size: 12px;"
+                    f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  color: #1d1d1f;"
                     "  selection-background-color: #007aff;"
@@ -258,7 +259,7 @@ class PaginationCapsule(QFrame):
                     "}"
                     "QLabel#PaginationTotalLabel {"
                     "  color: #6e6e73;"
-                    "  font-size: 12px;"
+                    f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  padding-left: 2px;"
                     "  padding-right: 4px;"

@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui.theme_binding import bind_style
+from atbcmder.core.theme_metrics import font_px
 
 
 def format_time_ms(ms: int) -> str:
@@ -182,81 +183,81 @@ class VideoOsdControls(QFrame):
         self.setObjectName("VideoOsdControls")
         # The HUD is always dark (it sits over video, like QuickTime); its accent and its
         # popup menu follow the theme.
-        bind_style(self, """
-            QFrame#VideoOsdControls {{
+        bind_style(self, f"""
+            QFrame#VideoOsdControls {{{{
                 background-color: rgba(18, 24, 38, 0.92);
                 border: 1px solid rgba(255, 255, 255, 0.12);
                 border-radius: 12px;
                 padding: 6px 12px;
-            }}
-            QLabel {{
+            }}}}
+            QLabel {{{{
                 color: #E2E8F0;
-                font-size: 12px;
-            }}
-            QPushButton {{
+                font-size: {font_px('footnote')}px;
+            }}}}
+            QPushButton {{{{
                 background-color: rgba(255, 255, 255, 0.08);
                 color: #F8FAFC;
                 border: 1px solid rgba(255, 255, 255, 0.15);
                 border-radius: 6px;
                 padding: 4px 8px;
-                font-size: 12px;
+                font-size: {font_px('footnote')}px;
                 font-weight: 500;
-            }}
-            QPushButton:hover {{
+            }}}}
+            QPushButton:hover {{{{
                 background-color: rgba(255, 255, 255, 0.22);
                 border-color: rgba(255, 255, 255, 0.35);
-            }}
-            QPushButton:pressed {{
+            }}}}
+            QPushButton:pressed {{{{
                 background-color: rgba(255, 255, 255, 0.05);
-            }}
-            QSlider::groove:horizontal {{
+            }}}}
+            QSlider::groove:horizontal {{{{
                 height: 5px;
                 background: rgba(255, 255, 255, 0.25);
                 border-radius: 2px;
-            }}
-            QSlider::sub-page:horizontal {{
-                background: {selection};
+            }}}}
+            QSlider::sub-page:horizontal {{{{
+                background: {{selection}};
                 border-radius: 2px;
-            }}
-            QSlider::handle:horizontal {{
+            }}}}
+            QSlider::handle:horizontal {{{{
                 background: #FFFFFF;
                 border: 1px solid #94A3B8;
                 width: 12px;
                 margin: -4px 0;
                 border-radius: 6px;
-            }}
-            QSlider::handle:horizontal:hover {{
-                background: {selection};
+            }}}}
+            QSlider::handle:horizontal:hover {{{{
+                background: {{selection}};
                 width: 14px;
                 margin: -5px 0;
                 border-radius: 7px;
-            }}
-            QMenu {{
-                background-color: {surface};
-                color: {text};
-                border: 1px solid {separator};
+            }}}}
+            QMenu {{{{
+                background-color: {{surface}};
+                color: {{text}};
+                border: 1px solid {{separator}};
                 border-radius: 8px;
                 padding: 4px;
-            }}
-            QMenu::item {{
+            }}}}
+            QMenu::item {{{{
                 background-color: transparent;
-                color: {text};
+                color: {{text}};
                 padding: 6px 24px 6px 20px;
                 border-radius: 4px;
-                font-size: 13px;
-            }}
-            QMenu::item:selected {{
-                background-color: {selection};
-                color: {selection_text};
-            }}
-            QMenu::item:disabled {{
-                color: {disabled_text};
-            }}
-            QMenu::separator {{
+                font-size: {font_px('body')}px;
+            }}}}
+            QMenu::item:selected {{{{
+                background-color: {{selection}};
+                color: {{selection_text}};
+            }}}}
+            QMenu::item:disabled {{{{
+                color: {{disabled_text}};
+            }}}}
+            QMenu::separator {{{{
                 height: 1px;
-                background-color: {separator};
+                background-color: {{separator}};
                 margin: 4px 8px;
-            }}
+            }}}}
         """)
 
         layout = QVBoxLayout(self)

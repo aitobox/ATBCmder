@@ -8,6 +8,7 @@ from PySide6.QtCore import QObject, Signal, Qt, QEvent
 from PySide6.QtWidgets import QApplication, QLabel
 from PySide6.QtGui import QPalette
 
+from .theme_metrics import FontRole, SpacingStep, font_px, spacing
 from .theme_tokens import AppearanceState, ThemeTokens, resolve_tokens
 from .theme_styles import build_stylish_qss, build_palette
 
@@ -275,6 +276,16 @@ class ThemeManager(QObject):
 
     def get_theme(self) -> str:
         return self._current_theme
+
+    @staticmethod
+    def font_px(role: FontRole) -> int:
+        """Pixel size of a font role, scaled by the ``ui/font_size`` setting."""
+        return font_px(role)
+
+    @staticmethod
+    def spacing(step: SpacingStep) -> int:
+        """Pixel value of a spacing step (4-point grid)."""
+        return spacing(step)
 
     @staticmethod
     def is_system_dark() -> bool:

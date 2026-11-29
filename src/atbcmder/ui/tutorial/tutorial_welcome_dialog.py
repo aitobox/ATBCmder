@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import on_language_changed, tr
 from atbcmder.ui.utils import get_app_icon
 from atbcmder.utils.qt_utils import safe_disconnect
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -187,128 +188,128 @@ class TutorialWelcomeDialog(QDialog):
             is_dark = self._is_dark_theme()
             if is_dark:
                 self.setStyleSheet(
-                    """
-                    QDialog#TutorialWelcomeDialog {
+                    f"""
+                    QDialog#TutorialWelcomeDialog {{
                         background-color: #1E1E1E;
-                    }
-                    QLabel#TutorialWelcomeHeader {
+                    }}
+                    QLabel#TutorialWelcomeHeader {{
                         color: #FFFFFF;
-                    }
-                    QLabel#TutorialWelcomeSubtitle {
+                    }}
+                    QLabel#TutorialWelcomeSubtitle {{
                         color: #A1A1A6;
-                        font-size: 13px;
+                        font-size: {font_px('body')}px;
                         line-height: 1.4;
-                    }
-                    QFrame#TutorialWelcomeFeaturesCard {
+                    }}
+                    QFrame#TutorialWelcomeFeaturesCard {{
                         background-color: #2C2C2E;
                         border: 1px solid #3A3A3C;
                         border-radius: 10px;
-                    }
-                    QLabel#TutorialWelcomeBulletDot {
+                    }}
+                    QLabel#TutorialWelcomeBulletDot {{
                         color: #0A84FF;
-                        font-size: 11px;
-                    }
-                    QLabel#TutorialWelcomeBulletText {
+                        font-size: {font_px('caption')}px;
+                    }}
+                    QLabel#TutorialWelcomeBulletText {{
                         color: #E5E5EA;
-                        font-size: 13px;
-                    }
-                    QLabel#TutorialWelcomeReminder {
+                        font-size: {font_px('body')}px;
+                    }}
+                    QLabel#TutorialWelcomeReminder {{
                         color: #8E8E93;
-                        font-size: 11px;
-                    }
-                    QPushButton#TutorialWelcomeLaterBtn {
+                        font-size: {font_px('caption')}px;
+                    }}
+                    QPushButton#TutorialWelcomeLaterBtn {{
                         background-color: #2C2C2E;
                         color: #F2F2F7;
                         border: 1px solid #3A3A3C;
                         border-radius: 6px;
                         padding: 7px 16px;
-                        font-size: 13px;
+                        font-size: {font_px('body')}px;
                         font-weight: 500;
-                    }
-                    QPushButton#TutorialWelcomeLaterBtn:hover {
+                    }}
+                    QPushButton#TutorialWelcomeLaterBtn:hover {{
                         background-color: #3A3A3C;
-                    }
-                    QPushButton#TutorialWelcomeLaterBtn:pressed {
+                    }}
+                    QPushButton#TutorialWelcomeLaterBtn:pressed {{
                         background-color: #48484A;
-                    }
-                    QPushButton#TutorialWelcomeStartBtn {
+                    }}
+                    QPushButton#TutorialWelcomeStartBtn {{
                         background-color: #0A84FF;
                         color: #FFFFFF;
                         border: none;
                         border-radius: 6px;
                         padding: 7px 20px;
-                        font-size: 13px;
+                        font-size: {font_px('body')}px;
                         font-weight: 600;
-                    }
-                    QPushButton#TutorialWelcomeStartBtn:hover {
+                    }}
+                    QPushButton#TutorialWelcomeStartBtn:hover {{
                         background-color: #2693FF;
-                    }
-                    QPushButton#TutorialWelcomeStartBtn:pressed {
+                    }}
+                    QPushButton#TutorialWelcomeStartBtn:pressed {{
                         background-color: #0070E0;
-                    }
+                    }}
                     """
                 )
             else:
                 self.setStyleSheet(
-                    """
-                    QDialog#TutorialWelcomeDialog {
+                    f"""
+                    QDialog#TutorialWelcomeDialog {{
                         background-color: #FAFAFC;
-                    }
-                    QLabel#TutorialWelcomeHeader {
+                    }}
+                    QLabel#TutorialWelcomeHeader {{
                         color: #1C1C1E;
-                    }
-                    QLabel#TutorialWelcomeSubtitle {
+                    }}
+                    QLabel#TutorialWelcomeSubtitle {{
                         color: #48484A;
-                        font-size: 13px;
+                        font-size: {font_px('body')}px;
                         line-height: 1.4;
-                    }
-                    QFrame#TutorialWelcomeFeaturesCard {
+                    }}
+                    QFrame#TutorialWelcomeFeaturesCard {{
                         background-color: #FFFFFF;
                         border: 1px solid #E5E5EA;
                         border-radius: 10px;
-                    }
-                    QLabel#TutorialWelcomeBulletDot {
+                    }}
+                    QLabel#TutorialWelcomeBulletDot {{
                         color: #007AFF;
-                        font-size: 11px;
-                    }
-                    QLabel#TutorialWelcomeBulletText {
+                        font-size: {font_px('caption')}px;
+                    }}
+                    QLabel#TutorialWelcomeBulletText {{
                         color: #1C1C1E;
-                        font-size: 13px;
-                    }
-                    QLabel#TutorialWelcomeReminder {
+                        font-size: {font_px('body')}px;
+                    }}
+                    QLabel#TutorialWelcomeReminder {{
                         color: #8E8E93;
-                        font-size: 11px;
-                    }
-                    QPushButton#TutorialWelcomeLaterBtn {
+                        font-size: {font_px('caption')}px;
+                    }}
+                    QPushButton#TutorialWelcomeLaterBtn {{
                         background-color: #F2F2F7;
                         color: #1C1C1E;
                         border: 1px solid #D1D1D6;
                         border-radius: 6px;
                         padding: 7px 16px;
-                        font-size: 13px;
+                        font-size: {font_px('body')}px;
                         font-weight: 500;
-                    }
-                    QPushButton#TutorialWelcomeLaterBtn:hover {
+                    }}
+                    QPushButton#TutorialWelcomeLaterBtn:hover {{
                         background-color: #E5E5EA;
-                    }
-                    QPushButton#TutorialWelcomeLaterBtn:pressed {
+                    }}
+                    QPushButton#TutorialWelcomeLaterBtn:pressed {{
                         background-color: #D6D6DC;
-                    }
-                    QPushButton#TutorialWelcomeStartBtn {
+                    }}
+                    QPushButton#TutorialWelcomeStartBtn {{
                         background-color: #007AFF;
                         color: #FFFFFF;
                         border: none;
                         border-radius: 6px;
                         padding: 7px 20px;
-                        font-size: 13px;
+                        font-size: {font_px('body')}px;
                         font-weight: 600;
-                    }
-                    QPushButton#TutorialWelcomeStartBtn:hover {
+                    }}
+                    QPushButton#TutorialWelcomeStartBtn:hover {{
                         background-color: #0062CC;
-                    }
-                    QPushButton#TutorialWelcomeStartBtn:pressed {
+                    }}
+                    QPushButton#TutorialWelcomeStartBtn:pressed {{
                         background-color: #004FB0;
-                    }
+                    }}
                     """
                 )
         finally:

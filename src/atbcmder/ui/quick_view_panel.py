@@ -29,6 +29,7 @@ from .universal_viewer.presentation_panel import PresentationPanel
 from .universal_viewer.spreadsheet_panel import SpreadsheetPanel
 from .universal_viewer.image_panel import ImagePanel
 from .image_viewer import is_image_file
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -142,11 +143,11 @@ class QuickViewPropertiesWidget(QWidget):
 
         info_layout = QVBoxLayout()
         self.filename_lbl = QLabel(header_box)
-        self.filename_lbl.setStyleSheet("font-size: 14px; font-weight: bold;")
+        self.filename_lbl.setStyleSheet(f"font-size: {font_px('callout')}px; font-weight: bold;")
         self.filename_lbl.setWordWrap(True)
 
         self.path_lbl = QLabel(header_box)
-        self.path_lbl.setStyleSheet("color: gray; font-size: 11px;")
+        self.path_lbl.setStyleSheet(f"color: gray; font-size: {font_px('caption')}px;")
         self.path_lbl.setWordWrap(True)
 
         info_layout.addWidget(self.filename_lbl)

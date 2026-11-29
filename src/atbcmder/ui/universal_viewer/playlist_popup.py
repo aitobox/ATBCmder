@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -93,7 +94,7 @@ class PlaylistPopup(QDialog):
                     "QDialog#PlaylistPopup { background-color: #1E1E20; color: #F5F5F7; "
                     "border: 1px solid #3A3A3C; border-radius: 10px; }"
                 )
-                title_style = "font-weight: bold; color: #F5F5F7; font-size: 13px; background: transparent;"
+                title_style = f"font-weight: bold; color: #F5F5F7; font-size: {font_px('body')}px; background: transparent;"
                 close_style = (
                     "QPushButton { background: transparent; color: #AEAEB2; border: none; border-radius: 4px; "
                     "padding: 0px; min-height: 0px; } "
@@ -116,7 +117,7 @@ class PlaylistPopup(QDialog):
                     "QDialog#PlaylistPopup { background-color: #FFFFFF; color: #0F172A; "
                     "border: 1px solid #CBD5E1; border-radius: 10px; }"
                 )
-                title_style = "font-weight: bold; color: #0F172A; font-size: 13px; background: transparent;"
+                title_style = f"font-weight: bold; color: #0F172A; font-size: {font_px('body')}px; background: transparent;"
                 close_style = (
                     "QPushButton { background: transparent; color: #64748B; border: none; border-radius: 4px; "
                     "padding: 0px; min-height: 0px; } "

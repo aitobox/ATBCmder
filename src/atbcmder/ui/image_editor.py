@@ -32,6 +32,7 @@ from ..core.jpeg_metadata import transplant_metadata
 from ..core.theme_manager import ThemeManager
 from ..utils.atomic_write import atomic_write_bytes
 from ..utils.qt_utils import safe_disconnect
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 _JPEG_SAVE_QUALITY = 95
@@ -869,13 +870,13 @@ class ImageEditorDialog(QMainWindow):
         # Header with Title and Clear button
         header_layout = QHBoxLayout()
         self._lbl_wm_title = QLabel(tr("Watermark"))
-        self._lbl_wm_title.setStyleSheet("font-weight: bold; font-size: 14px;")
+        self._lbl_wm_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px;")
         header_layout.addWidget(self._lbl_wm_title)
         header_layout.addStretch()
 
         self._btn_wm_clear = QPushButton(tr("Clear"))
         self._btn_wm_clear.setFixedHeight(26)
-        self._btn_wm_clear.setStyleSheet("padding: 2px 8px; font-size: 12px;")
+        self._btn_wm_clear.setStyleSheet(f"padding: 2px 8px; font-size: {font_px('footnote')}px;")
         header_layout.addWidget(self._btn_wm_clear)
         layout.addLayout(header_layout)
         btn_clear = self._btn_wm_clear
@@ -1301,7 +1302,7 @@ class ImageEditorDialog(QMainWindow):
         layout.setSpacing(8)
 
         self._lbl_heal_title = QLabel(tr("Touch-up / Healing"))
-        self._lbl_heal_title.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
+        self._lbl_heal_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px; margin-bottom: 4px;")
         layout.addWidget(self._lbl_heal_title)
 
         # Intensity Slider
@@ -1402,7 +1403,7 @@ class ImageEditorDialog(QMainWindow):
         layout.setSpacing(8)
 
         self._lbl_crop_title = QLabel(tr("Crop & Transform"))
-        self._lbl_crop_title.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
+        self._lbl_crop_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px; margin-bottom: 4px;")
         layout.addWidget(self._lbl_crop_title)
 
         ICON_SZ = QSize(18, 18)
@@ -1504,7 +1505,7 @@ class ImageEditorDialog(QMainWindow):
         def _preset_btn(pct: int) -> QPushButton:
             b = QPushButton(f"{pct}%")
             b.setFixedHeight(22)
-            b.setStyleSheet("padding: 0 4px; font-size: 11px;")
+            b.setStyleSheet(f"padding: 0 4px; font-size: {font_px('caption')}px;")
             b.clicked.connect(lambda: self._on_resize_preset(pct))
             return b
 
@@ -1550,7 +1551,7 @@ class ImageEditorDialog(QMainWindow):
         self._lbl_fine_rot = QLabel(f"{tr('Straighten:')} 0°")
         self._btn_reset_rot = QPushButton(tr("Reset"))
         self._btn_reset_rot.setFixedHeight(24)
-        self._btn_reset_rot.setStyleSheet("padding: 2px 8px; font-size: 12px;")
+        self._btn_reset_rot.setStyleSheet(f"padding: 2px 8px; font-size: {font_px('footnote')}px;")
         fine_rot_header.addWidget(self._lbl_fine_rot)
         fine_rot_header.addStretch()
         fine_rot_header.addWidget(self._btn_reset_rot)
@@ -1642,7 +1643,7 @@ class ImageEditorDialog(QMainWindow):
 
         # ── Title ──────────────────────────────────────────────
         self._lbl_anno_title = QLabel(tr("Annotations & Mosaic"))
-        self._lbl_anno_title.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
+        self._lbl_anno_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px; margin-bottom: 4px;")
         layout.addWidget(self._lbl_anno_title)
 
         # ── Undo / Redo row ────────────────────────────────────

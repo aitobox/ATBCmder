@@ -69,6 +69,7 @@ from atbcmder.core.atbsys.schemas import (
 )
 from atbcmder.ui.system_tools.status_popup import format_rate_compact, get_threshold_color
 from atbcmder.utils.qt_utils import clear_layout, safe_disconnect, safe_qthread_cleanup
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -837,7 +838,7 @@ class SystemStatusPanel(QDialog):
         self.cpu_usage_label = QLabel("0%")
         self.cpu_usage_label.setFixedWidth(46)
         self.cpu_usage_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-        self.cpu_usage_label.setStyleSheet("font-weight: bold; font-size: 12px;")
+        self.cpu_usage_label.setStyleSheet(f"font-weight: bold; font-size: {font_px('footnote')}px;")
         gauge_line.addWidget(self.cpu_usage_label)
         layout.addLayout(gauge_line)
 
@@ -858,17 +859,17 @@ class SystemStatusPanel(QDialog):
         # Header info line with pressure badge
         top_line = QHBoxLayout()
         self.mem_percent_label = QLabel("0%")
-        self.mem_percent_label.setStyleSheet("font-weight: bold; font-size: 13px;")
+        self.mem_percent_label.setStyleSheet(f"font-weight: bold; font-size: {font_px('body')}px;")
         top_line.addWidget(self.mem_percent_label)
         top_line.addStretch()
 
         self.mem_pressure_title_label = QLabel(tr("Pressure:"))
-        self.mem_pressure_title_label.setStyleSheet("font-size: 11px;")
+        self.mem_pressure_title_label.setStyleSheet(f"font-size: {font_px('caption')}px;")
         top_line.addWidget(self.mem_pressure_title_label)
 
         self.mem_pressure_label = QLabel(tr("Normal"))
         self.mem_pressure_label.setStyleSheet(
-            "padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; "
+            f"padding: 2px 6px; border-radius: 4px; font-size: {font_px('caption')}px; font-weight: bold; "
             "background-color: #34c759; color: white;"
         )
         top_line.addWidget(self.mem_pressure_label)
@@ -1031,7 +1032,7 @@ class SystemStatusPanel(QDialog):
         search_layout.addWidget(self.proc_search_input)
 
         self.proc_scope_label = QLabel(tr("Current user processes (App Sandbox)"))
-        self.proc_scope_label.setStyleSheet("color: gray; font-size: 11px;")
+        self.proc_scope_label.setStyleSheet(f"color: gray; font-size: {font_px('caption')}px;")
         self.proc_scope_label.setVisible(is_sandboxed())
         search_layout.addWidget(self.proc_scope_label)
 
@@ -1222,7 +1223,7 @@ class SystemStatusPanel(QDialog):
         if self.mem_pressure_label.property("_last_pressure_color") != bg_color:
             self.mem_pressure_label.setProperty("_last_pressure_color", bg_color)
             self.mem_pressure_label.setStyleSheet(
-                f"padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; "
+                f"padding: 2px 6px; border-radius: 4px; font-size: {font_px('caption')}px; font-weight: bold; "
                 f"background-color: {bg_color}; color: white;"
             )
         self.mem_swap_label.setText(text_disp)
@@ -1332,7 +1333,7 @@ class SystemStatusPanel(QDialog):
                 pct_lbl = QLabel(f"{int(round(d.percent))}%")
                 pct_lbl.setFixedWidth(34)
                 pct_lbl.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-                pct_lbl.setStyleSheet(f"font-size: 10px; color: {ThemeManager.instance().tokens().secondary};")
+                pct_lbl.setStyleSheet(f"font-size: {font_px('caption2')}px; color: {ThemeManager.instance().tokens().secondary};")
                 bar_layout.addWidget(pct_lbl)
 
                 bar_container._pbar = pbar
@@ -1476,7 +1477,7 @@ class SystemStatusPanel(QDialog):
         tokens = manager.tokens()
         rx_color = ensure_contrast("#30D158" if manager.is_dark() else "#28A745", tokens.window)
         self.cpu_cores_label.setStyleSheet(f"color: {tokens.secondary};")
-        self.mem_pressure_title_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
+        self.mem_pressure_title_label.setStyleSheet(f"color: {tokens.secondary}; font-size: {font_px('caption')}px;")
         self.mem_total_label.setStyleSheet(f"color: {tokens.secondary};")
         self.mem_swap_label.setStyleSheet(f"color: {tokens.secondary};")
         self.net_rx_label.setStyleSheet(
@@ -1488,13 +1489,13 @@ class SystemStatusPanel(QDialog):
         self.net_total_label.setStyleSheet(
             f'font-family: "Menlo", "Monaco", "Consolas", monospace; color: {tokens.secondary};'
         )
-        self.proc_scope_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
-        self.status_error_label.setStyleSheet(f"color: {tokens.danger}; font-size: 12px;")
+        self.proc_scope_label.setStyleSheet(f"color: {tokens.secondary}; font-size: {font_px('caption')}px;")
+        self.status_error_label.setStyleSheet(f"color: {tokens.danger}; font-size: {font_px('footnote')}px;")
         for row in range(self.disk_table.rowCount()):
             bar_container = self.disk_table.cellWidget(row, 4)
             pct_lbl = getattr(bar_container, "_pct_lbl", None) if bar_container is not None else None
             if pct_lbl is not None:
-                pct_lbl.setStyleSheet(f"font-size: 10px; color: {tokens.secondary};")
+                pct_lbl.setStyleSheet(f"font-size: {font_px('caption2')}px; color: {tokens.secondary};")
 
     def changeEvent(self, event: QEvent) -> None:
         if event.type() in (QEvent.Type.ThemeChange, QEvent.Type.PaletteChange):

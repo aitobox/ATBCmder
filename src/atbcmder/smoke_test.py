@@ -58,6 +58,7 @@ CRITICAL_CHECKS: list[ModuleCheck] = [
     ModuleCheck("markdown", "markdown", "Markdown parsing library"),
     ModuleCheck("pygments", "highlight", "Pygments syntax highlighter"),
     ModuleCheck("py7zr", "SevenZipFile", "py7zr 7z archive library"),
+    ModuleCheck("rarfile", "RarFile", "rarfile RAR archive reader"),
     ModuleCheck("pyzipper", "AESZipFile", "pyzipper AES zip library"),
     ModuleCheck("smbprotocol", None, "smbprotocol Samba network library"),
     ModuleCheck("paramiko", "SSHClient", "paramiko SFTP library"),

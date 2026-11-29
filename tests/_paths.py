@@ -10,6 +10,7 @@ from pathlib import Path
 
 TESTS_ROOT = Path(__file__).resolve().parent
 REPO_ROOT = TESTS_ROOT.parent
+FIXTURES_DIR = TESTS_ROOT / "fixtures"
 SRC_ROOT = REPO_ROOT / "src"
 ATBCMDER_ROOT = SRC_ROOT / "atbcmder"
 LOCALE_DIR = ATBCMDER_ROOT / "locale"

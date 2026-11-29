@@ -4,6 +4,7 @@ import datetime
 import errno
 import logging
 import os
+import shutil
 import stat
 import struct
 import sys
@@ -550,6 +551,471 @@ class SevenZipDriver(ArchiveDriver):
         except Exception:
             return False
 
+class ArchivePasswordError(RuntimeError):
+    """Base class for archive password problems surfaced to the user."""
+
+
+class ArchivePasswordRequired(ArchivePasswordError):
+    """The archive (or a member) is encrypted and no password was given."""
+
+
+class ArchiveWrongPassword(ArchivePasswordError):
+    """The given password does not open the archive."""
+
+
+class RarToolMissingError(RuntimeError):
+    """A RAR operation needs an external tool that is not available."""
+
+
+_RAR_TOOL_DIRS = ("/opt/homebrew/bin", "/usr/local/bin")
+_RAR_READ_CHUNK = 1024 * 1024
+_rar_tools_state: dict[str, bool] = {}
+
+
+def _tr(text: str) -> str:
+    from .i18n import tr
+    return tr(text)
+
+
+def _sandboxed() -> bool:
+    try:
+        from atbcmder.platform.macos_sandbox import is_sandboxed
+    except ImportError:
+        return False
+    return is_sandboxed()
+
+
+def _find_executable(name: str) -> str | None:
+    """Resolve ``name`` from PATH, then from the Homebrew folders GUI apps do not see."""
+    if os.path.isabs(name):
+        return name if os.path.isfile(name) and os.access(name, os.X_OK) else None
+    found = shutil.which(name)
+    if found:
+        return found
+    for folder in _RAR_TOOL_DIRS:
+        candidate = os.path.join(folder, name)
+        if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+def is_rar_extract_supported() -> bool:
+    """Return True if RAR archives can be listed and extracted."""
+    try:
+        import rarfile  # noqa: F401 - availability probe
+    except ImportError:
+        return False
+    return True
+
+
+def find_rar_executable(configured_path: str | None = None) -> str | None:
+    """Return the official ``rar`` CLI used for packing, or None if it is not installed.
+
+    Lookup order: ``configured_path`` (or ``packer.rar_path`` from the config), PATH,
+    ``/opt/homebrew/bin/rar`` and ``/usr/local/bin/rar``.
+    """
+    if configured_path is None:
+        try:
+            from .config import Config
+            configured_path = Config().get("packer", "rar_path", default="rar")
+        except Exception as exc:  # config not initialised (tests, tools): fall back to PATH
+            logger.debug("Could not read packer.rar_path: %s", exc)
+            configured_path = "rar"
+    configured_path = (configured_path or "").strip()
+    if configured_path and configured_path != "rar":
+        found = _find_executable(os.path.expanduser(configured_path))
+        if found:
+            return found
+    return _find_executable("rar")
+
+
+def is_rar_pack_supported(configured_path: str | None = None) -> bool:
+    """Return True if ``.rar`` archives can be created (needs ``rar`` outside the sandbox)."""
+    if _sandboxed():
+        return False
+    return find_rar_executable(configured_path) is not None
+
+
+def _bsdtar_path() -> str | None:
+    if os.path.isfile("/usr/bin/bsdtar"):
+        return "/usr/bin/bsdtar"
+    return shutil.which("bsdtar")
+
+
+def _setup_rar_tools() -> bool:
+    """Point rarfile at a password-capable decompressor; return True if one exists.
+
+    unrar, unar and 7-Zip handle every RAR variant and passwords. They are looked
+    up outside the sandbox only, since a sandboxed app may not run them.
+    """
+    if "tool" in _rar_tools_state:
+        return _rar_tools_state["tool"]
+    import rarfile
+    has_tool = False
+    if not _sandboxed():
+        for attr, name in (
+            ("UNRAR_TOOL", "unrar"), ("UNAR_TOOL", "unar"),
+            ("SEVENZIP_TOOL", "7z"), ("SEVENZIP2_TOOL", "7zz"),
+        ):
+            found = _find_executable(name)
+            if found:
+                setattr(rarfile, attr, found)
+        try:
+            rarfile.tool_setup(bsdtar=False, force=True)
+            has_tool = True
+        except rarfile.RarCannotExec:
+            has_tool = False
+    # rarfile's own bsdtar mode fails on compressed members; bsdtar is driven directly.
+    rarfile.USE_EXTRACT_HACK = 0
+    _rar_tools_state["tool"] = has_tool
+    return has_tool
+
+
+def _bsdtar_pattern(name: str) -> str:
+    """Escape a member name for bsdtar's pattern matching (macOS libarchive uses NFD)."""
+    import unicodedata
+    name = unicodedata.normalize("NFD", name)
+    return "".join("\\" + ch if ch in "*?[]\\" else ch for ch in name)
+
+
+def _rar_level_switch(level: int) -> str:
+    if level == 0:
+        return "-m0"
+    if 1 <= level <= 3:
+        return "-m1"
+    if level >= 7:
+        return "-m5"
+    return "-m3"
+
+
+class RarDriver(ArchiveDriver):
+    """RAR4/RAR5 archives: read via rarfile (+ unrar/bsdtar), write via the ``rar`` CLI."""
+
+    def __init__(self, path: str, mode: str, compression_level: int = -1, password: str | None = None):
+        super().__init__(path, mode, compression_level, password)  # type: ignore[arg-type]
+        #: Polled while ``rar`` runs; set by the caller to support cancellation.
+        self.cancel_check: Callable[[], bool] | None = None
+        self.arc: Any = None
+        self._infos: dict[str, Any] = {}
+        if mode == "w":
+            if _sandboxed():
+                raise RarToolMissingError(_tr(
+                    "Creating RAR archives is not available in the App Store version. "
+                    "Choose ZIP or 7Z instead."))
+            self._rar = find_rar_executable()
+            if self._rar is None:
+                raise RarToolMissingError(_tr(
+                    "Creating RAR archives needs the official rar tool. Install it "
+                    "(for example with \"brew install rar\") or set its path in "
+                    "Preferences > Packer."))
+            if os.path.lexists(path) and not os.path.isdir(path):
+                os.remove(path)  # "w" replaces the archive, like zipfile
+            return
+        if mode != "r":
+            raise ValueError(f"Unsupported RAR mode: {mode!r}")
+        try:
+            import rarfile
+        except ImportError as exc:
+            raise ImportError("rarfile is required for RAR support") from exc
+        self._has_tool = _setup_rar_tools()
+        try:
+            self.arc = rarfile.RarFile(path)
+            if password:
+                self.arc.setpassword(password)
+        except rarfile.NeedFirstVolume as exc:
+            raise RuntimeError(_tr(
+                "This is not the first part of a multi-volume RAR archive. "
+                "Open the first part (.part1.rar or .rar) instead.")) from exc
+        except rarfile.RarWrongPassword as exc:
+            raise ArchiveWrongPassword(_tr("Wrong password for this RAR archive.")) from exc
+        except rarfile.BadRarFile as exc:
+            if password and "password" in str(exc).lower():
+                raise ArchiveWrongPassword(_tr("Wrong password for this RAR archive.")) from exc
+            raise RuntimeError(_tr("The RAR archive is damaged or incomplete: {error}").format(
+                error=exc)) from exc
+        except rarfile.NotRarFile as exc:
+            raise RuntimeError(_tr("This file is not a RAR archive.")) from exc
+        except rarfile.NoCrypto as exc:
+            raise RuntimeError(_tr(
+                "Opening encrypted RAR headers needs the cryptography package.")) from exc
+        if not password and self._headers_encrypted():
+            raise ArchivePasswordRequired(_tr(
+                "This RAR archive is password-protected. Enter the password to open it."))
+
+    def _headers_encrypted(self) -> bool:
+        parser = getattr(self.arc, "_file_parser", None)
+        return bool(parser and parser.has_header_encryption() and not self.arc.infolist())
+
+    # -- reading ----------------------------------------------------------
+
+    def get_members(self) -> list[ArchiveMember]:
+        members = []
+        for info in self.arc.infolist():
+            name = info.filename
+            is_dir = info.is_dir()
+            key = name.rstrip("/")
+            self._infos[key] = info
+            mtime = 0.0
+            when = getattr(info, "mtime", None)
+            if when is not None:
+                try:
+                    mtime = when.timestamp()
+                except (AttributeError, ValueError, OverflowError):
+                    mtime = 0.0
+            if not mtime and info.date_time:
+                try:
+                    mtime = datetime.datetime(*info.date_time).timestamp()
+                except (ValueError, OverflowError):
+                    mtime = 0.0
+            members.append(ArchiveMember(
+                name=name, size=0 if is_dir else info.file_size, is_dir=is_dir,
+                original_obj=key, mtime=mtime,
+            ))
+        return members
+
+    def _info_for(self, member: ArchiveMember) -> Any:
+        key = str(member.original_obj)
+        if not self._infos:
+            self.get_members()
+        info = self._infos.get(key)
+        if info is None:
+            raise KeyError(member.name)
+        return info
+
+    def _resolve_copy(self, info: Any) -> Any:
+        import rarfile
+        redir = getattr(info, "file_redir", None)
+        if redir and redir[0] in (rarfile.RAR5_XREDIR_FILE_COPY, rarfile.RAR5_XREDIR_HARD_LINK):
+            target = self._infos.get(redir[2].rstrip("/")) or self.arc.getinfo(redir[2])
+            return target
+        return info
+
+    def _copy_member(self, info: Any, out: Any) -> int:
+        """Stream ``info``'s data into ``out``; return the byte count."""
+        import rarfile
+        info = self._resolve_copy(info)
+        encrypted = info.needs_password()
+        if encrypted and not self.password:
+            raise ArchivePasswordRequired(_tr(
+                "\"{name}\" is password-protected. Enter the password and try again.").format(
+                name=info.filename))
+        stored = info.compress_type == rarfile.RAR_M0 and not encrypted
+        try:
+            if stored or self._has_tool:
+                written = 0
+                with self.arc.open(info, pwd=self.password or None) as src:
+                    while chunk := src.read(_RAR_READ_CHUNK):
+                        out.write(chunk)
+                        written += len(chunk)
+                return written
+        except rarfile.RarWrongPassword as exc:
+            raise ArchiveWrongPassword(_tr("Wrong password for this RAR archive.")) from exc
+        except rarfile.NeedFirstVolume as exc:
+            raise RuntimeError(_tr("\"{name}\" starts in an earlier volume of this RAR set.").format(
+                name=info.filename)) from exc
+        except FileNotFoundError as exc:
+            raise RuntimeError(_tr(
+                "A volume of this multi-volume RAR archive is missing: {name}").format(
+                name=os.path.basename(exc.filename or ""))) from exc
+        if encrypted:
+            raise RarToolMissingError(_tr(
+                "Extracting password-protected RAR files needs unrar, unar or 7-Zip "
+                "(for example \"brew install unar\")."))
+        return self._copy_with_bsdtar(info, out)
+
+    def _copy_with_bsdtar(self, info: Any, out: Any) -> int:
+        import subprocess
+        import tempfile
+        bsdtar = _bsdtar_path()
+        if bsdtar is None:
+            raise RarToolMissingError(_tr(
+                "Extracting compressed RAR files needs unrar, unar, 7-Zip or bsdtar."))
+        cmd = [bsdtar, "-x", "-O", "-q", "-f", self.path, "--", _bsdtar_pattern(info.filename)]
+        written = 0
+        with tempfile.TemporaryFile() as err:
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=err, stdin=subprocess.DEVNULL)
+            stdout = proc.stdout
+            assert stdout is not None
+            try:
+                while chunk := stdout.read(_RAR_READ_CHUNK):
+                    out.write(chunk)
+                    written += len(chunk)
+            finally:
+                stdout.close()
+                rc = proc.wait()
+            err.seek(0)
+            message = err.read().decode("utf-8", "replace").strip()
+        if rc != 0 or written != info.file_size:
+            if "solid" in message.lower() or self.arc.is_solid():
+                raise RarToolMissingError(_tr(
+                    "This solid RAR archive needs unrar, unar or 7-Zip to extract "
+                    "(for example \"brew install unar\")."))
+            raise RuntimeError(_tr("Could not extract \"{name}\" from the RAR archive: {error}").format(
+                name=info.filename, error=message or _tr("data is damaged")))
+        return written
+
+    def _read_member_bytes(self, info: Any) -> bytes:
+        import io
+        buf = io.BytesIO()
+        self._copy_member(info, buf)
+        return buf.getvalue()
+
+    def read_member(self, member: ArchiveMember) -> bytes:
+        """Return a member's data (used by previews)."""
+        return self._read_member_bytes(self._info_for(member))
+
+    def extract_member(self, member: ArchiveMember, dest: str) -> None:
+        info = self._info_for(member)
+        archive_name = info.filename.rstrip("/")
+        for name in (member.name, archive_name):
+            SevenZipDriver._validate_member_dest(name, dest)
+            parts = name.strip("/").split("/")
+            for i in range(1, len(parts)):
+                parent = self._infos.get("/".join(parts[:i]))
+                if parent is not None and parent.is_symlink():
+                    # Writing through an archive symlink could land anywhere.
+                    raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), name)
+        dest_root = os.path.realpath(dest)
+        rel = member.name.strip("/").replace("/", os.path.sep)
+        dest_path = os.path.join(dest, rel)
+        if member.is_dir:
+            os.makedirs(dest_path, exist_ok=True)
+            return
+        os.makedirs(os.path.dirname(dest_path) or dest, exist_ok=True)
+
+        if info.is_symlink():
+            target = self._read_member_bytes(info).decode("utf-8", errors="replace")
+            if not _link_target_inside(dest_root, os.path.dirname(os.path.join(dest_root, rel)), target):
+                logger.warning(
+                    "Skipped symlink %r -> %r: target is outside the extraction folder",
+                    member.name, target,
+                )
+                return
+            if os.path.isdir(dest_path) and not os.path.islink(dest_path):
+                try:
+                    os.rmdir(dest_path)
+                except OSError:
+                    logger.warning(
+                        "Skipped symlink %r: a non-empty folder already exists at %r",
+                        member.name, dest_path,
+                    )
+                    return
+            elif os.path.lexists(dest_path):
+                os.remove(dest_path)
+            os.symlink(target, dest_path)
+            return
+
+        if os.path.islink(dest_path):
+            os.remove(dest_path)  # replace the link itself, never write through it
+        tmp_path = dest_path + ".atbpart"
+        try:
+            with open(tmp_path, "wb") as out:
+                self._copy_member(info, out)
+            os.replace(tmp_path, dest_path)
+        except BaseException:
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+            raise
+        if member.mtime > 0:
+            try:
+                os.utime(dest_path, (member.mtime, member.mtime))
+            except OSError:
+                pass
+        mode = getattr(info, "mode", None)
+        if mode and getattr(info, "host_os", None) in (3, 1) and stat.S_ISREG(mode):
+            try:
+                os.chmod(dest_path, mode & 0o777)
+            except OSError:
+                pass
+
+    def test_integrity(self) -> bool:
+        import rarfile
+
+        class _Sink:
+            def write(self, data: bytes) -> None:
+                pass
+
+        if not self._infos:
+            self.get_members()
+        parse_error = self.arc.strerror()
+        if parse_error:
+            logger.warning("RAR integrity test failed for %r: %s", self.path, parse_error)
+            return False
+        try:
+            for info in self.arc.infolist():
+                if info.is_file() and not info.is_symlink():
+                    if self._copy_member(info, _Sink()) != self._resolve_copy(info).file_size:
+                        return False
+        except (ArchivePasswordError, RarToolMissingError):
+            raise
+        except (rarfile.Error, RuntimeError, OSError) as exc:
+            logger.warning("RAR integrity test failed for %r: %s", self.path, exc)
+            return False
+        return True
+
+    # -- writing ----------------------------------------------------------
+
+    def build_add_command(self, src: str, arcname: str) -> list[str]:
+        """Return the ``rar a`` command adding ``src`` as ``arcname``."""
+        arcname = arcname.replace("\\", "/")
+        is_dir_entry = arcname.endswith("/")
+        arcname = arcname.rstrip("/")
+        if os.path.basename(arcname) != os.path.basename(os.path.normpath(src)):
+            raise ValueError(f"rar cannot store {src!r} under a different name ({arcname!r})")
+        cmd = [self._rar, "a", "-idq", "-y", "-ep1", "-ol", _rar_level_switch(self.compression_level)]
+        if is_dir_entry:
+            cmd.append("-r-")
+        parent = os.path.dirname(arcname)
+        if parent:
+            cmd.append("-ap" + parent)
+        if self.password:
+            encrypt_header = False
+            try:
+                from .config import Config
+                encrypt_header = bool(Config().get("packer", "encrypt_header", default=False))
+            except Exception as exc:  # config not initialised: data-only encryption
+                logger.debug("Could not read packer.encrypt_header: %s", exc)
+            cmd.append(("-hp" if encrypt_header else "-p") + self.password)
+        cmd += ["--", os.path.abspath(self.path), os.path.normpath(src)]
+        return cmd
+
+    def add_file(self, src: str, arcname: str, progress_callback: Callable[[int], None] | None = None) -> None:
+        import subprocess
+        import tempfile
+        cmd = self.build_add_command(src, arcname)
+        with tempfile.TemporaryFile() as err:
+            proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err)
+            while True:
+                try:
+                    rc = proc.wait(timeout=0.1)
+                    break
+                except subprocess.TimeoutExpired:
+                    if self.cancel_check is not None and self.cancel_check():
+                        proc.terminate()
+                        try:
+                            proc.wait(timeout=3)
+                        except subprocess.TimeoutExpired:
+                            proc.kill()
+                            proc.wait()
+                        raise InterruptedError(_tr("Cancelled.")) from None
+            err.seek(0)
+            message = err.read().decode("utf-8", "replace").strip()
+        if rc != 0:
+            raise RuntimeError(_tr("rar failed to add \"{name}\": {error}").format(
+                name=arcname, error=message or f"exit code {rc}"))
+        if progress_callback is not None and os.path.isfile(src) and not os.path.islink(src):
+            size = os.path.getsize(src)
+            if size:
+                progress_callback(size)
+
+    def close(self) -> None:
+        if self.arc is not None:
+            self.arc.close()
+            self.arc = None
+
+
 def is_7z_supported() -> bool:
     try:
         import py7zr  # noqa: F401 - availability probe
@@ -565,4 +1031,6 @@ def get_driver(filepath: str):
         return TarDriver
     elif ext.endswith(".7z"):
         return SevenZipDriver
+    elif ext.endswith(".rar"):
+        return RarDriver
     raise ValueError("Unsupported archive format")

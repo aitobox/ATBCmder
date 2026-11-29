@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.theme_binding import bind_style
-from atbcmder.core.theme_metrics import font_px, space
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 
 class PdfPasswordDialog(QDialog):
@@ -23,7 +23,7 @@ class PdfPasswordDialog(QDialog):
         self.setMinimumWidth(380)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("lg"))
 
         # Header / prompt

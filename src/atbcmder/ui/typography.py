@@ -6,6 +6,8 @@ from typing import Literal
 from PySide6.QtGui import QFont, QFontDatabase, QFontMetrics
 from PySide6.QtWidgets import QFormLayout
 
+from atbcmder.core.theme_metrics import space
+
 FontRole = Literal["body", "control", "caption", "heading", "monospace"]
 
 
@@ -25,6 +27,6 @@ def row_height(font: QFont, minimum: int = 26) -> int:
 
 def configure_form(layout: QFormLayout) -> None:
     layout.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
-    layout.setHorizontalSpacing(16)
-    layout.setVerticalSpacing(12)
+    layout.setHorizontalSpacing(space("xl"))
+    layout.setVerticalSpacing(space("lg"))
     layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)

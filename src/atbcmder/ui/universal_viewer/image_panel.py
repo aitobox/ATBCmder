@@ -26,7 +26,7 @@ from .base_panel import BaseViewerPanel
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.thumbnail_manager import SUPPORTED_EXTENSIONS
 from atbcmder.ui.utils import _is_dark_mode
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets
 
 try:
     from PIL import Image, ExifTags
@@ -334,7 +334,7 @@ class ImagePanel(BaseViewerPanel):
         self.toolbar.setObjectName("ImageToolbar")
         self.toolbar.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         t_layout = QHBoxLayout(self.toolbar)
-        t_layout.setContentsMargins(10, 5, 10, 5)
+        t_layout.setContentsMargins(*insets("md", "xs"))
 
         # Toolbar actions (monochrome vector icons + accessible names)
         self.btn_zoom_out = QPushButton("", self.toolbar)

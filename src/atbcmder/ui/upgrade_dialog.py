@@ -58,7 +58,7 @@ class CheckUpdateDialog(QDialog):
         self._status: tuple[str, ...] = ("checking",)
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(10)
+        layout.setSpacing(space("md"))
         layout.setContentsMargins(*insets("xl"))
 
         self.status_label = QLabel(self)

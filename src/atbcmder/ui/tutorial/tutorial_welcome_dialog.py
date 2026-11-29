@@ -71,8 +71,8 @@ class TutorialWelcomeDialog(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(28, 24, 28, 24)
-        layout.setSpacing(14)
+        layout.setContentsMargins(*insets("xxl"))
+        layout.setSpacing(space("lg"))
 
         # Header section: App Icon + Titles
         top_layout = QHBoxLayout()
@@ -115,12 +115,12 @@ class TutorialWelcomeDialog(QDialog):
         self.features_card = QFrame(self)
         self.features_card.setObjectName("TutorialWelcomeFeaturesCard")
         features_layout = QVBoxLayout(self.features_card)
-        features_layout.setContentsMargins(16, 14, 16, 14)
-        features_layout.setSpacing(10)
+        features_layout.setContentsMargins(*insets("xl", "lg"))
+        features_layout.setSpacing(space("md"))
 
         for _ in range(8):
             row = QHBoxLayout()
-            row.setSpacing(10)
+            row.setSpacing(space("md"))
             row.setContentsMargins(0, 0, 0, 0)
 
             dot = QLabel("●", self.features_card)

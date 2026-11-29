@@ -28,7 +28,7 @@ from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
-from atbcmder.core.theme_metrics import space
+from atbcmder.core.theme_metrics import insets, space
 
 try:
     from ebooklib import epub
@@ -382,7 +382,7 @@ class EpubPanel(BaseViewerPanel):
         # ── Toolbar ──────────────────────────────────────────────────────────
         self._toolbar = QWidget(self)
         tb = QHBoxLayout(self._toolbar)
-        tb.setContentsMargins(5, 4, 5, 4)
+        tb.setContentsMargins(*insets("xs"))
         tb.setSpacing(space("xs"))
 
         self.prev_btn = QPushButton("◀")
@@ -849,7 +849,7 @@ class SimpleEpubPanel(BaseViewerPanel):
         # Build Toolbar
         self._toolbar = QWidget()
         tb = QHBoxLayout(self._toolbar)
-        tb.setContentsMargins(5, 4, 5, 4)
+        tb.setContentsMargins(*insets("xs"))
         tb.setSpacing(space("xs"))
         self.prev_btn = QPushButton("◀")
         self.prev_btn.setToolTip(tr("Previous chapter"))

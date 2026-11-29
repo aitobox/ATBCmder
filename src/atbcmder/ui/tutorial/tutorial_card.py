@@ -94,8 +94,8 @@ class TutorialCard(QFrame):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(18, 16, 18, 16)
-        layout.setSpacing(10)
+        layout.setContentsMargins(*insets("xl"))
+        layout.setSpacing(space("md"))
 
         # Top row: Step badge and Shortcut badge
         header_layout = QHBoxLayout()

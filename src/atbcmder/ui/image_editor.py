@@ -2102,7 +2102,7 @@ class ImageEditorDialog(QMainWindow):
         bar.setObjectName("ImageEditorStatusBar")
         bar.setMinimumHeight(30)
         layout = QHBoxLayout(bar)
-        layout.setContentsMargins(10, 0, 10, 0)
+        layout.setContentsMargins(*insets("md", "none"))
         layout.setSpacing(space("sm"))
 
         self.lbl_image_info = QLabel()

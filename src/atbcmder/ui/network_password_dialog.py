@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import safe_tr, tr
-from atbcmder.core.theme_metrics import space
+from atbcmder.core.theme_metrics import insets, space
 
 
 _SCHEME_ICONS: dict[str, str] = {
@@ -70,7 +70,7 @@ class NetworkPasswordDialog(QDialog):
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
         layout.setSpacing(space("lg"))
-        layout.setContentsMargins(18, 18, 18, 18)
+        layout.setContentsMargins(*insets("xl"))
 
         # Header area
         header_layout = QHBoxLayout()
@@ -85,7 +85,7 @@ class NetworkPasswordDialog(QDialog):
         header_layout.addWidget(self.icon_label)
 
         info_layout = QVBoxLayout()
-        info_layout.setSpacing(3)
+        info_layout.setSpacing(space("xxs"))
         display_title = self._label or (f"{self._scheme.upper()}://{self._host}" if self._host else self._scheme.upper())
         self.title_label = QLabel(display_title)
         title_font = QFont()

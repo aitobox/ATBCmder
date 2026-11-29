@@ -353,7 +353,7 @@ class DiskAnalyzePanel(QDialog):
 
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(*insets("lg"))
-        main_layout.setSpacing(10)
+        main_layout.setSpacing(space("md"))
 
         # ------------------------------------------------------------------
         # 1. Top Bar: Path input + Browse + Analyze + Refresh + Progress

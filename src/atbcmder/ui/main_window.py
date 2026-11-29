@@ -779,7 +779,7 @@ class MainWindow(
         self.fkeys_widget.setObjectName("FKeysWidget")
         self.fkeys_layout = QHBoxLayout(self.fkeys_widget)
         self.fkeys_layout.setContentsMargins(0, 0, 0, 0)
-        self.fkeys_layout.setSpacing(3)
+        self.fkeys_layout.setSpacing(space("xxs"))
         self._init_fkeys()
 
         # Footer layout combining command line and function keys with compact spacing

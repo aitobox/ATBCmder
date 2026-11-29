@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QKeySequence
 from atbcmder.core.hotkeys import HotkeyManager
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import space
 from atbcmder.utils.shortcut_formatter import format_dual_shortcut
 
 logger = logging.getLogger(__name__)
@@ -554,7 +555,7 @@ class HotkeysPage(QWidget):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setSpacing(10)
+        layout.setSpacing(space("md"))
 
         # Context selector
         ctx_layout = QHBoxLayout()

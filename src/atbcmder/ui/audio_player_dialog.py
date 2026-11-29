@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import on_language_changed, tr
 from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.core.theme_metrics import insets, space
 from atbcmder.utils.qt_utils import retire_cancelled_thread
 
 try:
@@ -188,8 +189,8 @@ class AudioPlayerDialog(QDialog):
         self.setObjectName("AudioPlayerDialog")
 
         main_layout = QHBoxLayout(self)
-        main_layout.setContentsMargins(20, 20, 20, 20)
-        main_layout.setSpacing(20)
+        main_layout.setContentsMargins(*insets("window"))
+        main_layout.setSpacing(space("window"))
 
         # Left Panel (Cover / Info & Controls)
         left_layout = QVBoxLayout()

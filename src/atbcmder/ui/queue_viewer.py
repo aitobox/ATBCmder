@@ -258,7 +258,7 @@ class QueueViewerDialog(QDialog):
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
         layout.setContentsMargins(*insets("xl"))
-        layout.setSpacing(10)
+        layout.setSpacing(space("md"))
 
         self.tab_widget = QTabWidget(self)
         self._tabs: list[_QueueTab] = []

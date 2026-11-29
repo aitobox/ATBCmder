@@ -36,8 +36,8 @@ class AboutDialog(QDialog):
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(20, 20, 20, 20)
-        layout.setSpacing(10)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.title_label = QLabel(tr("ATBCmder"), self)
@@ -51,7 +51,7 @@ class AboutDialog(QDialog):
         # License Info & Action
         self.license_layout = QHBoxLayout()
         self.license_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.license_layout.setSpacing(10)
+        self.license_layout.setSpacing(space("md"))
         self.license_label = QLabel(self)
         self.buy_btn = QPushButton(tr("Buy Pro..."), self)
         self.buy_btn.setAutoDefault(False)
@@ -151,7 +151,7 @@ class FileOpProgressDialog(QDialog):
         self.setModal(True)
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(10)
+        layout.setSpacing(space("md"))
 
         self._init_file_text = tr("Initializing...")
         self.file_label = QLabel(self._init_file_text, self)
@@ -448,7 +448,7 @@ class OverwriteDialog(QDialog):
         self.resolution = "cancel"
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(14)
+        layout.setSpacing(space("lg"))
         layout.setContentsMargins(*insets("xl"))
 
         # Message with size/date comparison.
@@ -591,7 +591,7 @@ class ReleaseNotesDialog(QDialog):
 
         # Header layout
         header_layout = QHBoxLayout()
-        header_layout.setSpacing(14)
+        header_layout.setSpacing(space("lg"))
 
         self.icon_label = QLabel(self)
         app_icon = get_app_icon()

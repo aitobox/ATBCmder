@@ -78,7 +78,7 @@ class PdfPropertiesDialog(QDialog):
         self._rows: list[tuple[QLabel, Callable[[], str], QLineEdit, Optional[Callable[[], str]]]] = []
 
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(15, 15, 15, 15)
+        main_layout.setContentsMargins(*insets("xl"))
         main_layout.setSpacing(space("lg"))
 
         self._tabs = QTabWidget(self)

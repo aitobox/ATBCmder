@@ -90,7 +90,7 @@ class WhitelistDialog(QDialog):
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
         layout.setContentsMargins(*insets("lg"))
-        layout.setSpacing(10)
+        layout.setSpacing(space("md"))
 
         info_label = remember_translation(QLabel(
             tr("Directories and paths listed below will never be removed during system cleanup:"),
@@ -242,8 +242,8 @@ class CleanPanel(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(14, 14, 14, 14)
-        layout.setSpacing(10)
+        layout.setContentsMargins(*insets("lg"))
+        layout.setSpacing(space("md"))
 
         # Header description
         self.desc_label = remember_translation(QLabel(
@@ -257,7 +257,7 @@ class CleanPanel(QDialog):
         self.fda_banner = QFrame(self)
         self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
         fda_layout = QHBoxLayout(self.fda_banner)
-        fda_layout.setContentsMargins(10, 6, 10, 6)
+        fda_layout.setContentsMargins(*insets("md", "sm"))
         fda_layout.setSpacing(space("md"))
 
         fda_icon = QLabel("⚠️", self.fda_banner)
@@ -322,7 +322,7 @@ class CleanPanel(QDialog):
         prog_frame = QFrame(self)
         prog_frame.setFrameShape(QFrame.Shape.StyledPanel)
         prog_layout = QVBoxLayout(prog_frame)
-        prog_layout.setContentsMargins(10, 8, 10, 8)
+        prog_layout.setContentsMargins(*insets("md"))
         prog_layout.setSpacing(space("xs"))
 
         status_line = QHBoxLayout()

@@ -394,7 +394,7 @@ class SystemStatusPanel(QDialog):
     def _build_ui(self) -> None:
         """Construct all monitor cards and tabular views."""
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(14, 14, 14, 14)
+        main_layout.setContentsMargins(*insets("lg"))
         main_layout.setSpacing(space("lg"))
 
         # Header bar
@@ -493,7 +493,7 @@ class SystemStatusPanel(QDialog):
         box = QGroupBox(tr("Running Applications"))
         box.setObjectName("appsSection")
         layout = QVBoxLayout(box)
-        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setContentsMargins(*insets("md"))
         layout.setSpacing(space("md"))
 
         # Search bar
@@ -812,7 +812,7 @@ class SystemStatusPanel(QDialog):
         box = QGroupBox(tr("Processor (CPU)"))
         box.setObjectName("cpuSection")
         layout = QVBoxLayout(box)
-        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setContentsMargins(*insets("md"))
         layout.setSpacing(space("sm"))
 
         # Details line
@@ -853,7 +853,7 @@ class SystemStatusPanel(QDialog):
         box = QGroupBox(tr("Memory (RAM)"))
         box.setObjectName("memSection")
         layout = QVBoxLayout(box)
-        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setContentsMargins(*insets("md"))
         layout.setSpacing(space("sm"))
 
         # Header info line with pressure badge
@@ -884,8 +884,8 @@ class SystemStatusPanel(QDialog):
 
         # Metrics breakdown grid
         metrics_grid = QGridLayout()
-        metrics_grid.setHorizontalSpacing(12)
-        metrics_grid.setVerticalSpacing(6)
+        metrics_grid.setHorizontalSpacing(space("lg"))
+        metrics_grid.setVerticalSpacing(space("sm"))
         metrics_grid.setColumnMinimumWidth(2, 16)
         metrics_grid.setColumnStretch(1, 1)
         metrics_grid.setColumnStretch(4, 1)
@@ -927,7 +927,7 @@ class SystemStatusPanel(QDialog):
         box = QGroupBox(tr("Storage Volumes"))
         box.setObjectName("diskSection")
         layout = QVBoxLayout(box)
-        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setContentsMargins(*insets("md"))
         layout.setSpacing(space("sm"))
 
         self.disk_table = QTableWidget()
@@ -939,12 +939,16 @@ class SystemStatusPanel(QDialog):
             tr("Free"),
             tr("Usage"),
         ])
-        self.disk_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        # A Stretch mount column collapses to the minimum section size when the card is
+        # narrower than the other columns; size it to its contents and let the usage gauge
+        # (last column, at least 110px) take any spare width instead.
+        self.disk_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
         self.disk_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
         self.disk_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         self.disk_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
         self.disk_table.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.Fixed)
         self.disk_table.setColumnWidth(4, 110)
+        self.disk_table.horizontalHeader().setStretchLastSection(True)
         self.disk_table.verticalHeader().setVisible(False)
         self.disk_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.disk_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
@@ -958,12 +962,12 @@ class SystemStatusPanel(QDialog):
         box = QGroupBox(tr("Network & Hardware").replace("&", "&&"))
         box.setObjectName("netSection")
         layout = QVBoxLayout(box)
-        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setContentsMargins(*insets("md"))
         layout.setSpacing(space("sm"))
 
         net_grid = QGridLayout()
-        net_grid.setHorizontalSpacing(12)
-        net_grid.setVerticalSpacing(6)
+        net_grid.setHorizontalSpacing(space("lg"))
+        net_grid.setVerticalSpacing(space("sm"))
         net_grid.setColumnMinimumWidth(2, 16)
         net_grid.setColumnStretch(1, 1)
         net_grid.setColumnStretch(4, 1)
@@ -1017,7 +1021,7 @@ class SystemStatusPanel(QDialog):
         box = QGroupBox(tr("Top Processes"))
         box.setObjectName("procSection")
         layout = QVBoxLayout(box)
-        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setContentsMargins(*insets("md"))
         layout.setSpacing(space("md"))
 
         # Search bar

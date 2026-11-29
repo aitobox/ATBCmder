@@ -468,7 +468,7 @@ class TestArchiveDialogEdgeCases:
             assert tr("Extract") == "解压"
             change_language("zh_TW")
             assert tr("Pack") == "壓縮"
-            assert tr("Extract") == "解壓"
+            assert tr("Extract") == "解壓縮"
         finally:
             change_language(orig)
 

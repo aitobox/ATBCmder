@@ -146,7 +146,7 @@ msgstr "%s %d odgovarajućih stavki"
 
 #: src/atbcmder/ui/file_panel.py:1303
 msgid "%s / %s Free"
-msgstr "%s / %s Besplatno"
+msgstr "%s / %s slobodno"
 
 #: src/atbcmder/ui/main_window.py:3355
 msgid "%s Progress"
@@ -263,7 +263,7 @@ msgstr "&Uvezi konfiguraciju..."
 
 #: src/atbcmder/ui/main_window.py:1807
 msgid "&Keyboard"
-msgstr "&Tastatura"
+msgstr "&Tipkovnica"
 
 msgid "&License & Registration..."
 msgstr "&Licenca & Registracija..."
@@ -304,7 +304,7 @@ msgstr "&Arhivirati sažimanjem datoteke..."
 #: src/atbcmder/ui/editor/window.py:221
 #: src/atbcmder/ui/editor/window.py:1061
 msgid "&Paste"
-msgstr "&Priljepi"
+msgstr "&Zalijepi"
 
 #: src/atbcmder/ui/main_window.py:1601
 msgid "&Quick Connect..."
@@ -626,7 +626,7 @@ msgstr "Imenik s tim nazivom već postoji."
 
 #: src/atbcmder/ui/dialogs.py:36 src/atbcmder/ui/dialogs.py:53
 msgid "A dual-pane file manager for macOS."
-msgstr "Dual-pane upravitelj datoteka za macOS."
+msgstr "Dvopanelni upravitelj datoteka za macOS."
 
 msgid "A path changed since comparison. Compare again before synchronizing."
 msgstr ""
@@ -816,7 +816,7 @@ msgstr "Prekini"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
-msgstr "O"
+msgstr "O programu"
 
 #: src/atbcmder/ui/dialogs.py:23 src/atbcmder/ui/dialogs.py:50
 #: src/atbcmder/ui/options/page_hotkeys.py:99
@@ -843,7 +843,7 @@ msgid "Account Required"
 msgstr "Potreban račun"
 
 msgid "Account:"
-msgstr "Račun:"
+msgstr "Korisnički račun:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
@@ -912,7 +912,7 @@ msgstr "Dodaj trenutni direktorij"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:100
 msgid "Add Current Directory to Hotlist"
-msgstr "Dodaj Trenutni direktorij na Hotlist"
+msgstr "Dodaj trenutnu mapu u omiljene"
 
 msgid "Add File Association"
 msgstr "Dodaj pridruživanje datoteka"
@@ -953,7 +953,7 @@ msgstr "Dodajte novu vezu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:5
 msgid "Add current dir to hotlist"
-msgstr "Dodaj trenutni direktorij na vruću listu"
+msgstr "Dodaj trenutnu mapu u omiljene"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:6
 msgid "Add path to command line"
@@ -961,11 +961,11 @@ msgstr "Dodaj put do naredbenog retka"
 
 #: src/atbcmder/ui/options/page_hotlist.py:80
 msgid "Add target panel to hotlist entries"
-msgstr "Dodajte ciljnu ploču unosima na vrućoj listi"
+msgstr "Dodaj putanju ciljne ploče u omiljene"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:160
 msgid "Add to Directory Hotlist"
-msgstr "Dodaj na Hotlist imenika"
+msgstr "Dodaj u omiljene mape"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
@@ -1009,7 +1009,7 @@ msgstr "Svi dijalozi pretraživanja zatvoreni"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:7
 msgid "AllFileOperations"
-msgstr "AllFileOperations"
+msgstr "Prikaži sve operacije s datotekama"
 
 msgid "Already exists: %s"
 msgstr "Već postoji: %s"
@@ -1047,7 +1047,7 @@ msgid "Analysis is incomplete. Some folders could not be read."
 msgstr "Analiza nije potpuna. Neke mape nije bilo moguće pročitati."
 
 msgid "Analyze"
-msgstr "analizirati"
+msgstr "Analiziraj"
 
 msgid "Analyze Disk Usage..."
 msgstr "Analizirajte korištenje diska..."
@@ -1104,10 +1104,10 @@ msgstr "Put aplikacije nepoznat"
 
 #: src/atbcmder/ui/options/page_toolbar.py:165
 msgid "Appearance"
-msgstr "Prikaz"
+msgstr "Izgled"
 
 msgid "Application"
-msgstr "Primjena"
+msgstr "Aplikacija"
 
 msgid "Application Details & Leftovers"
 msgstr "Pojedinosti o aplikaciji i ostaci"
@@ -1129,11 +1129,11 @@ msgid "Application state is unknown"
 msgstr "Stanje aplikacije nije poznato"
 
 msgid "Application:"
-msgstr "Primjena:"
+msgstr "Aplikacija:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
-msgstr "Prijave"
+msgstr "Aplikacije"
 
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Aplikacije (*.app);;Sve datoteke (*)"
@@ -1161,7 +1161,7 @@ msgstr "Primijeni naredbu ljuske na datoteku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:8
 msgid "ApplyFileAttr"
-msgstr "ApplyFileAttr"
+msgstr "Primijeni atribute datoteke"
 
 msgid "Archive"
 msgstr "Arhiva"
@@ -1191,7 +1191,7 @@ msgstr "Arhiva za izdvajanje:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Archives"
-msgstr "Arhiva"
+msgstr "Arhive"
 
 #: src/atbcmder/ui/archive_dlg.py:319
 msgid ""
@@ -1280,7 +1280,7 @@ msgid "Args:"
 msgstr "Argumenti:"
 
 msgid "Arrow"
-msgstr "strelica"
+msgstr "Strelica"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Ascending"
@@ -1477,7 +1477,7 @@ msgstr "Sigurnosne kopije datoteka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:12
 msgid "BackupRestore"
-msgstr "BackupRestore"
+msgstr "Vrati sigurnosnu kopiju"
 
 #: src/atbcmder/ui/main_window.py:4630
 msgid "Bar Files (*.bar);;All Files (*)"
@@ -1612,7 +1612,7 @@ msgstr "oboje"
 #: src/atbcmder/ui/options/page_fileview.py:123
 #: src/atbcmder/ui/options/page_fileview.py:126
 msgid "Bottom"
-msgstr "Dno"
+msgstr "Dolje"
 
 msgid "Bottom Right"
 msgstr "Dolje desno"
@@ -1668,7 +1668,7 @@ msgstr "Veličina međuspremnika (bajtovi):"
 
 #: src/atbcmder/ui/main_window.py:5390
 msgid "Building Flat View..."
-msgstr "Pogled na stan zgrade..."
+msgstr "Izrada ravnog prikaza..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
@@ -1816,15 +1816,15 @@ msgstr "Otkaži zadatak"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:16
 msgid "CancelCopy"
-msgstr "Odustani od kopiranja"
+msgstr "Otkaži operaciju kopiranja"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:17
 msgid "CancelFileOperation"
-msgstr "CancelFileOperation"
+msgstr "Otkaži radnju s trenutnom datotekom"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:18
 msgid "CancelFileSearch"
-msgstr "CancelFileSearch"
+msgstr "Otkaži pretraživanje datoteke"
 
 #: src/atbcmder/ui/archive_dlg.py:70 src/atbcmder/ui/archive_dlg.py:167
 #: src/atbcmder/ui/sync_dirs_dlg.py:237 src/atbcmder/ui/split_link_dlg.py:65
@@ -1910,7 +1910,7 @@ msgstr "Pretvorba velikih i malih slova"
 #: src/atbcmder/ui/quick_search_overlay.py:45
 #: src/atbcmder/ui/multi_rename.py:100 src/atbcmder/ui/multi_rename.py:332
 msgid "Case Sensitive"
-msgstr "Osetljivo na veličinu slova"
+msgstr "Razlikuj velika i mala slova"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:451
 msgid "Case Sensitive Sorting"
@@ -1979,11 +1979,11 @@ msgstr "Promjena u root"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:23
 msgid "ChangeFileAttr"
-msgstr "ChangeFileAttr"
+msgstr "Promjena atributa datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:24
 msgid "ChangePanelRoot"
-msgstr "ChangePanelRoot"
+msgstr "Promjena korijenskog direktorija ploče"
 
 #: src/atbcmder/ui/options/page_language.py:52
 msgid "Changes apply immediately. Switch back anytime here."
@@ -2087,7 +2087,7 @@ msgstr "Unaprijed postavljena veličina komada:"
 
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Classic"
-msgstr "klasična"
+msgstr "Klasična"
 
 msgid "Clean Selected"
 msgstr "Čisto odabrano"
@@ -2119,7 +2119,7 @@ msgid "Cleanup was incomplete: %1"
 msgstr "Čišćenje nije u potpunosti dovršeno: %1"
 
 msgid "Clear"
-msgstr "čisto"
+msgstr "Očisti"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -2274,14 +2274,14 @@ msgid "CloseWindow"
 msgstr "Zatvori prozor"
 
 msgid "Cloud"
-msgstr "oblak"
+msgstr "Oblak"
 
 msgid "Cloud Drive"
 msgstr "Pohrana u oblaku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
-msgstr "CmdLineInPath"
+msgstr "Naredbeni redak u trenutnom putu"
 
 msgid "CocoaPods Caches"
 msgstr "Spremišta za CocoaPods"
@@ -2465,7 +2465,7 @@ msgstr "Usporedi — %s ↔ %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:39
 msgid "CompareFileEntries"
-msgstr "CompareFileEntries"
+msgstr "Usporedite unose datoteka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:40
 msgid "CompareFiles"
@@ -2493,7 +2493,7 @@ msgstr "Usporedbu je potrebno osvježiti"
 #~ msgstr "Usporedba završena. Pronađeno %d razlika."
 
 msgid "Complete"
-msgstr "Potpuno"
+msgstr "Dovršeno"
 
 msgid "Completed %d archives, %d failed."
 msgstr "Dovršeno %d arhiva, %d nije uspjelo."
@@ -2535,7 +2535,7 @@ msgstr "Povjerljivi pečat"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
-msgstr "Popis vrućih imenika konfiguracije"
+msgstr "Postavke omiljenih mapa"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -2569,7 +2569,7 @@ msgstr "Konfiguracija arhivara"
 
 #: src/atbcmder/ui/main_window.py:1721
 msgid "Configuration of Directory Hotlist"
-msgstr "Postavke brzog spiska mapa"
+msgstr "Postavke omiljenih mapa"
 
 #: src/atbcmder/ui/main_window.py:1712 src/atbcmder/ui/file_panel.py:1397
 msgid "Configuration of Favorite Tabs"
@@ -2602,11 +2602,11 @@ msgstr "Konfigurirajte prilagođene stupce"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr "Konfigurirajte Hotlist imenika"
+msgstr "Postavke omiljenih mapa"
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
-msgstr "Konfiguriraj brzi popis direktorija..."
+msgstr "Postavke omiljenih mapa..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:316
 msgid "Configure Directory Sorting"
@@ -2627,7 +2627,7 @@ msgstr "Konfigurirajte pridruživanje datoteka"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:320
 msgid "Configure File Hotlist"
-msgstr "Konfigurirajte Hotlist datoteka"
+msgstr "Postavke omiljenih datoteka"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:204
 msgid "Configure File Name Colors"
@@ -2734,7 +2734,7 @@ msgstr ""
 "ka i ekstenzije dodataka."
 
 msgid "Configure directory hotlist"
-msgstr "Konfigurirajte hotlist imenika"
+msgstr "Postavke omiljenih mapa"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -2825,7 +2825,7 @@ msgstr "čestitamo!"
 #: src/atbcmder/ui/network_sidebar.py:70
 #: src/atbcmder/ui/network_connection_dialog.py:100
 msgid "Connect"
-msgstr "Poveži se"
+msgstr "Poveži"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:102
 msgid "Connect to FTP"
@@ -3212,35 +3212,35 @@ msgstr "Kopiraj/Premjesti/Stvori vezu/simboličku vezu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:42
 msgid "CopyByPanel 1"
-msgstr "Kopiraj po ploči 1"
+msgstr "Kopiraj pomoću ploče 1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:43
 msgid "CopyByPanel 2"
-msgstr "Kopiraj po ploči 2"
+msgstr "Kopiraj pomoću ploče 2"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:44
 msgid "CopyDetails"
-msgstr "CopyDetails"
+msgstr "Kopiraj pojedinosti datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:45
 msgid "CopyDialog"
-msgstr "CopyDialog"
+msgstr "Prikaži dijaloški okvir za kopiranje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:50
 msgid "CopyNames"
-msgstr "KopirajImena"
+msgstr "Kopiraj imena"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:53
 msgid "CopyProgressCancel"
-msgstr "CopyProgressCancel"
+msgstr "Otkaži napredak kopiranja"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:54
 msgid "CopyRightPanel"
-msgstr "CopyRightPanel"
+msgstr "Kopiraj desnu ploču"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:56
 msgid "CopyToClipboard"
-msgstr "Kopiraj u međuspremnik"
+msgstr "Kopiraj odabrano u međuspremnik"
 
 #: src/atbcmder/ui/copy_dialog.py:179
 #: src/atbcmder/ui/options/page_operations.py:150
@@ -3350,7 +3350,7 @@ msgstr "Nije moguće napisati datoteku izvješća:\n%1"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
-msgstr "brojati"
+msgstr "Broj"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:35
 msgid "Count Directory Content"
@@ -3492,7 +3492,7 @@ msgstr ""
 #: src/atbcmder/ui/editor/window.py:211
 #: src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
-msgstr "&Iseci"
+msgstr "&Izreži"
 
 msgid "Current color"
 msgstr "Trenutna boja"
@@ -3543,7 +3543,7 @@ msgstr "Prilagođeno razdoblje"
 
 #: src/atbcmder/ui/main_window.py:2002
 msgid "Cut"
-msgstr "Isjeci"
+msgstr "Izreži"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:152
 msgid "Cut Selected to Clipboard"
@@ -3558,7 +3558,7 @@ msgstr "Izreži u međuspremnik"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
-msgstr "CutToClipboard"
+msgstr "Izreži odabrano u međuspremnik"
 
 #~ msgid "DO NOT COPY / 严禁复制"
 #~ msgstr "NEMOJTE KOPIRATI / 严禁复制"
@@ -3755,11 +3755,11 @@ msgstr "Brisanje..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:60
 msgid "DeleteFullFilesList"
-msgstr "DeleteFullFilesList"
+msgstr "Izbriši cijeli popis datoteka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:61
 msgid "DeleteSelectedFilesList"
-msgstr "DeleteSelectedFilesList"
+msgstr "Izbriši popis odabranih datoteka"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
@@ -3790,7 +3790,7 @@ msgstr "Poništite odabir svih stavki"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:484
 msgid "Deselect All with Current Extension"
-msgstr "Poništite odabir Sve s trenutnim proširenjem"
+msgstr "Poništi odabir svih s trenutnim nastavkom"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:485
 msgid "Deselect All with Current Name"
@@ -3815,7 +3815,7 @@ msgstr "Poništite odabir Grupiraj po uzorku"
 
 #: src/atbcmder/ui/main_window.py:1347
 msgid "Deselect Matching Extension"
-msgstr "Poništite odabir odgovarajućeg proširenja"
+msgstr "Poništi odabir istog nastavka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:62
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -3838,7 +3838,7 @@ msgstr "Detaljan prikaz stupaca"
 #: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:137
 msgid "Details"
-msgstr "pojedinosti"
+msgstr "Pojedinosti"
 
 #: src/atbcmder/ui/options/page_language.py:95
 msgid "Detected system language: %s"
@@ -3901,10 +3901,10 @@ msgid "Directory Already Exists"
 msgstr "Imenik već postoji"
 
 msgid "Directory Bookmarks (Hotlist)"
-msgstr "Oznake imenika (popis vrućih)"
+msgstr "Oznake mapa (omiljene)"
 
 msgid "Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"
-msgstr "Oznake direktorija / Hotlist.\n\nPrečac: Ctrl+D"
+msgstr "Oznake mapa / omiljene mape.\n\nPrečac: Ctrl+D"
 
 msgid "Directory History List"
 msgstr "Popis povijesti imenika"
@@ -3919,7 +3919,7 @@ msgstr "Omiljene mape"
 
 #: src/atbcmder/ui/options/page_hotlist.py:27
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr "Hotlist imenika (promjena redoslijeda povlačenjem i ispuštanjem)"
+msgstr "Omiljene mape (redoslijed mijenjajte povlačenjem)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
@@ -3934,7 +3934,7 @@ msgstr "Prikaz stabla imenika"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
-msgstr "Konfiguracija vruće liste imenika"
+msgstr "Postavke omiljenih mapa"
 
 #~ msgid "Directory not empty"
 #~ msgstr "Imenik nije prazan"
@@ -3954,31 +3954,31 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
-msgstr "DirectoryHotlist"
+msgstr "Omiljene mape"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:66
 msgid "DirectoryHotlistAdd"
-msgstr "DirectoryHotlistAdd"
+msgstr "Dodaj u omiljene mape"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:67
 msgid "DirectoryHotlistConfigure"
-msgstr "DirectoryHotlistConfigure"
+msgstr "Postavke omiljenih mapa"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:68
 msgid "DirectoryHotlistExpandAll"
-msgstr "DirectoryHotlistExpandAll"
+msgstr "Proširi sve omiljene mape"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:69
 msgid "DirectoryHotlistInsert"
-msgstr "DirectoryHotlistInsert"
+msgstr "Umetni u omiljene mape"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:70
 msgid "DirectoryHotlistRefresh"
-msgstr "DirectoryHotlistRefresh"
+msgstr "Osvježi omiljene mape"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:71
 msgid "DirectoryHotlistSortBy"
-msgstr "DirectoryHotlistSortBy"
+msgstr "Razvrstaj omiljene mape"
 
 #: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
@@ -3991,7 +3991,7 @@ msgid "Disable auto-refresh"
 msgstr "Onemogući automatsko osvježavanje"
 
 msgid "Disabled"
-msgstr "Onesposobljeno"
+msgstr "Onemogućeno"
 
 msgid "Discard"
 msgstr "Odbaci"
@@ -4083,7 +4083,7 @@ msgstr "Analizator korištenja diska"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
-msgstr "DiskOperation"
+msgstr "Rad diska"
 
 msgid "Dismiss dialog"
 msgstr "Odbaci dijaloški okvir"
@@ -4210,7 +4210,7 @@ msgstr "Preuzmite i instalirajte"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
-msgstr "DownloadFiles"
+msgstr "Preuzimanje datoteka"
 
 #~ msgid "Downloaded bottle archives and git repositories in Homebrew cache"
 #~ msgstr "Preuzete arhive boca i git spremišta u Homebrew cacheu"
@@ -4236,7 +4236,7 @@ msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "Povucite “ATBCmder” na gornji popis\nda dovršite autorizaciju"
 
 msgid "Drive"
-msgstr "Vozi"
+msgstr "Pogon"
 
 msgid "Drive and Volume Selector"
 msgstr "Birač pogona i glasnoće"
@@ -4456,31 +4456,31 @@ msgstr "Uredi..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:80
 msgid "EditCopy"
-msgstr "UrediKopiraj"
+msgstr "Kopiraj odabir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:81
 msgid "EditCut"
-msgstr "EditCut"
+msgstr "Izreži odabir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:82
 msgid "EditNew"
-msgstr "UrediNovo"
+msgstr "Stvorite i uredite novu datoteku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:83
 msgid "EditPaste"
-msgstr "Uredi Zalijepi"
+msgstr "Zalijepi iz međuspremnika"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:84
 msgid "EditPlainText"
-msgstr "Uredi običan tekst"
+msgstr "Uredi kao običan tekst"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:85
 msgid "EditRedo"
-msgstr "Uredi Ponovi"
+msgstr "Ponovi zadnju radnju"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:87
 msgid "EditUndo"
-msgstr "UrediPoništi"
+msgstr "Poništavanje zadnje radnje"
 
 #: src/atbcmder/ui/main_window.py:2224 src/atbcmder/ui/main_window.py:2249
 #: src/atbcmder/ui/options/page_hotkeys.py:602
@@ -4557,7 +4557,7 @@ msgstr "Omogući minimiziranje prozora"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:92
 msgid "EnableRestoreWindow"
-msgstr "EnableRestoreWindow"
+msgstr "Omogući prozor vraćanja"
 
 #: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Enabled"
@@ -4786,7 +4786,7 @@ msgstr "Izvršne datoteke (*.exe);;Sve datoteke (*)"
 #: src/atbcmder/ui/quick_view_panel.py:276
 #: src/atbcmder/ui/quick_view_panel.py:279
 msgid "Execute"
-msgstr "Izvrši"
+msgstr "Izvršavanje"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:188
 msgid "Execute DOS Command"
@@ -4817,7 +4817,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:94
 msgid "ExecuteDOSCommand"
-msgstr "Izvrši DOSComandu"
+msgstr "Izvršite DOS naredbu"
 
 #: src/atbcmder/ui/main_window.py:5466
 msgid "Executed"
@@ -4855,7 +4855,7 @@ msgstr "Izlaz iz aplikacije (F10 / Fn+F10 na macOS-u)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:97
 msgid "ExitGracefully"
-msgstr "Izađi graciozno"
+msgstr "Lagano izađite iz aplikacije"
 
 msgid "Expand All"
 msgstr "Proširi sve"
@@ -4866,7 +4866,7 @@ msgstr "Proširite sve direktorije"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:162
 msgid "Expand All in Directory Hotlist"
-msgstr "Proširi sve na popisu imenika"
+msgstr "Proširi sve omiljene mape"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:468
 msgid "Expand Tag"
@@ -4874,7 +4874,7 @@ msgstr "Proširi oznaku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:98
 msgid "ExpandAll"
-msgstr "ExpandAll"
+msgstr "Proširite sve direktorije"
 
 #~ msgid ""
 #~ "Explore more features: File Archiving (File → Pack Files...), Fu"
@@ -4954,7 +4954,7 @@ msgstr "Nastavak"
 #: src/atbcmder/ui/multi_rename.py:54
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Extension Template:"
-msgstr "Predložak proširenja:"
+msgstr "Predložak nastavka:"
 
 msgid "External"
 msgstr "Vanjski"
@@ -4982,7 +4982,7 @@ msgid "External command line execution"
 msgstr "Izvršenje vanjskog naredbenog retka"
 
 msgid "Extract"
-msgstr "Ekstrakt"
+msgstr "Raspakiraj"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
@@ -5011,7 +5011,7 @@ msgstr "Ekstrakt u direktorij:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:101
 msgid "ExtractFilesFromArchive"
-msgstr "ExtractFilesFromArchive"
+msgstr "Ekstrakt datoteka iz arhive"
 
 msgid "Extracted Presentation Text"
 msgstr "Izdvojeni prezentacijski tekst"
@@ -5389,11 +5389,11 @@ msgstr "Datoteka: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:105
 msgid "FileAssoc"
-msgstr "FileAssoc"
+msgstr "Asocijacije datoteka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:108
 msgid "FileInfo"
-msgstr "FileInfo"
+msgstr "Prikaži informacije o datoteci"
 
 #: src/atbcmder/ui/options/page_hotlist.py:104
 #: src/atbcmder/ui/options/page_plugins.py:98
@@ -5402,7 +5402,7 @@ msgstr "Stil naziva datoteke:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:112
 msgid "FilenameList"
-msgstr "FilenameList"
+msgstr "Prikaži popis naziva datoteka"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -5533,27 +5533,27 @@ msgstr "Filtar:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
-msgstr "FilterByDate"
+msgstr "Filtrirajte datoteke po datumu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:114
 msgid "FilterByExt"
-msgstr "FilterByExt"
+msgstr "Filtrirajte datoteke prema ekstenziji"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:115
 msgid "FilterByName"
-msgstr "FilterByName"
+msgstr "Filtrirajte datoteke prema nazivu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:116
 msgid "FilterByPattern"
-msgstr "FilterByPattern"
+msgstr "Filtrirajte datoteke prema uzorku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:117
 msgid "FilterClear"
-msgstr "FilterClear"
+msgstr "Očisti filtar datoteke"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:46
 msgid "Find"
-msgstr "pronaći"
+msgstr "Pronađi"
 
 #: src/atbcmder/ui/multi_rename.py:90 src/atbcmder/ui/multi_rename.py:330
 msgid "Find & Replace"
@@ -5634,7 +5634,7 @@ msgstr "Pronađite:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:118
 msgid "FindDupes"
-msgstr "FindDupes"
+msgstr "Pronađite duplicirane datoteke"
 
 msgid "Finish"
 msgstr "završiti"
@@ -5690,7 +5690,7 @@ msgid "Fixed"
 msgstr "Popravljeno"
 
 msgid "Flat View"
-msgstr "Ravni pogled"
+msgstr "Ravni prikaz"
 
 msgid "Flat View (Branch View)"
 msgstr "Ravni prikaz (prikaz grane)"
@@ -5705,7 +5705,7 @@ msgstr "Plosnati gumbi"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:119
 msgid "Flat view"
-msgstr "Ravni pogled"
+msgstr "Ravni prikaz"
 
 msgid "Flat view (selected directories)"
 msgstr "Ravni prikaz (odabrani direktoriji)"
@@ -5882,7 +5882,7 @@ msgstr "Od:"
 
 #: src/atbcmder/ui/main_window.py:1495
 msgid "Full"
-msgstr "Potpuno"
+msgstr "Detaljno"
 
 msgid "Full Disk Access Granted ✓"
 msgstr "Puni pristup disku odobren ✓"
@@ -5919,7 +5919,7 @@ msgstr "Cijeli zaslon (F11)"
 
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
-msgstr "Potpuno proširite stablo popisa vrućih pri otvaranju"
+msgstr "Pri otvaranju potpuno proširi stablo omiljenih"
 
 msgid "GB"
 msgstr "GB"
@@ -6184,7 +6184,7 @@ msgstr "Idi na sljedeću datoteku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:138
 msgid "GotoPrevFile"
-msgstr "GotoPrevFile"
+msgstr "Idi na prethodnu datoteku"
 
 msgid "Grant Access"
 msgstr "Odobri pristup"
@@ -6241,7 +6241,7 @@ msgstr "Grupiraj po kategoriji"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:139
 msgid "GroupRename"
-msgstr "Preimenuj grupu"
+msgstr "Grupa s višestrukim preimenovanjem"
 
 #: src/atbcmder/ui/main_window.py:5531
 msgid "Grouping applied"
@@ -6392,7 +6392,7 @@ msgstr "Potreban je domaćin."
 #: src/atbcmder/ui/connection_manager_dialog.py:126
 #: src/atbcmder/ui/network_connection_dialog.py:84
 msgid "Host:"
-msgstr "Domaćin:"
+msgstr "Poslužitelj:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:591
 msgid "Hotkey Context:"
@@ -6411,7 +6411,7 @@ msgstr "Kako želiš ovo riješiti?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:147
 msgid "ICoConfig"
-msgstr "ICoConfig"
+msgstr "Konfiguracija ikone"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:241
 msgid "Icon Configuration"
@@ -6570,7 +6570,7 @@ msgstr "Ulazna datoteka:"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:95
 msgid "Insensitive"
-msgstr "Neosjetljiv"
+msgstr "Ne razlikuj velika i mala slova"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:244
 msgid "Insert File Entry"
@@ -6578,11 +6578,11 @@ msgstr "Umetni unos datoteke"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:163
 msgid "Insert into Directory Hotlist"
-msgstr "Umetni u Hotlist imenika"
+msgstr "Umetni u omiljene mape"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:150
 msgid "InsertFileEntry"
-msgstr "InsertFileEntry"
+msgstr "Umetni unos datoteke"
 
 msgid "Insights & Recommendations:"
 msgstr "Uvidi i preporuke:"
@@ -6617,7 +6617,7 @@ msgstr "Greška instalacije"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:153
 msgid "InstallDSXPlugin"
-msgstr "Instalirajte DSXPlugin"
+msgstr "Instalirajte DSX dodatak"
 
 msgid "Installed Applications"
 msgstr "Instalirane aplikacije"
@@ -6657,7 +6657,7 @@ msgstr "Interna zapovijed"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
-msgstr "InternalViewer"
+msgstr "Otvorite interni preglednik"
 
 msgid "Invalid Destination"
 msgstr "Nevažeće odredište"
@@ -6688,7 +6688,7 @@ msgstr "Obrnuti odabir"
 #: src/atbcmder/core/commands/dummy_i18n.py:175
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Invert selection"
-msgstr "Obrnuti odabir"
+msgstr "Obrni odabir"
 
 #: src/atbcmder/ui/main_window.py:5604
 msgid "Inverted"
@@ -6700,7 +6700,7 @@ msgstr "Pozovi uređivača"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
-msgstr "Predmeti"
+msgstr "Stavke"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:224
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1001
@@ -6847,7 +6847,7 @@ msgstr ""
 "se sigurnosno upozorenje)."
 
 msgid "Left"
-msgstr "lijevo"
+msgstr "Lijevo"
 
 msgid "Left Date"
 msgstr "Lijevi datum"
@@ -6857,7 +6857,7 @@ msgstr "Lijevi datum"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
-msgstr "Ostavljeni otvoreni pogoni"
+msgstr "Popis pogona (lijeva ploča)"
 
 msgid "Left Size"
 msgstr "Lijeva veličina"
@@ -7046,11 +7046,11 @@ msgstr "Usnimi karticu iz omiljene kartice"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:158
 msgid "LoadSelectionFromFile"
-msgstr "LoadSelectionFromFile"
+msgstr "Učitaj odabir iz datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:160
 msgid "LoadTabs"
-msgstr "LoadTabs"
+msgstr "Učitaj kartice iz datoteke"
 
 msgid "Loaded %1 applications."
 msgstr "Učitano %1 aplikacija."
@@ -7131,7 +7131,7 @@ msgstr "Prozor dnevnika očišćen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:161
 msgid "LogCmdLineParameters"
-msgstr "LogCmdLineParameters"
+msgstr "Zabilježi parametre naredbenog retka"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:256
 msgid "Logging Setup"
@@ -7139,7 +7139,7 @@ msgstr "Postavljanje zapisnika"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:162
 msgid "LoggingSetup"
-msgstr "LoggingSetup"
+msgstr "Postavljanje zapisnika"
 
 #: src/atbcmder/ui/options/page_fileview.py:133
 msgid "Long datetime format:"
@@ -7183,7 +7183,7 @@ msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
-msgstr "Glavni"
+msgstr "Glavni prozor"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
@@ -7209,11 +7209,11 @@ msgstr "Mapiraj mrežni pogon"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr "Marko"
+msgstr "Označi"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
-msgstr "Označi trenutnu ekstenziju"
+msgstr "Označi trenutni nastavak"
 
 #~ msgid "Mark Unmark All"
 #~ msgstr "Označi Odznači sve"
@@ -7256,31 +7256,31 @@ msgstr "Označite grupu po uzorku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:171
 msgid "MarkEverything"
-msgstr "Označi sve"
+msgstr "Odaberite Sve"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:172
 msgid "MarkExtension check"
-msgstr "MarkExtension provjera"
+msgstr "Odaberite prema ekstenziji (provjerite)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:173
 msgid "MarkExtension uncheck"
-msgstr "MarkExtension poništite oznaku"
+msgstr "Odaberite prema ekstenziji (odznačite)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:177
 msgid "MarkMarkAll minus"
-msgstr "Označi Označi sve minus"
+msgstr "Poništite odabir svih stavki"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "OznačiOznačiSve plus"
+msgstr "Odaberite sve stavke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
-msgstr "MarkMarkGroup"
+msgstr "Odaberite Grupa"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:182
 msgid "MarkUnMarkAll"
-msgstr "MarkUnMarkAll"
+msgstr "Poništite odabir svih stavki"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -7324,11 +7324,11 @@ msgstr "Spajajte samo cijele riječi"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:183
 msgid "MatchInSelection"
-msgstr "MatchInSelection"
+msgstr "Podudaranje u odabiru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:184
 msgid "MatchPattern"
-msgstr "MatchPattern"
+msgstr "Uzorak podudaranja"
 
 msgid "Matched modification time"
 msgstr "Odgovarajuće vrijeme izmjene"
@@ -7477,7 +7477,7 @@ msgstr "Izmijenjeno unutar zadnjeg:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:103
 msgid "Modified:"
-msgstr "Izmjenjeno:"
+msgstr "Izmijenjeno:"
 
 msgid ""
 "Monitor real-time CPU, RAM, and network status in the toolbar ca"
@@ -7510,7 +7510,7 @@ msgstr "Opcije miša"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:189
 msgid "MouseOptions"
-msgstr "MouseOptions"
+msgstr "Opcije miša"
 
 #: src/atbcmder/ui/main_window.py:1203 src/atbcmder/ui/main_window.py:1980
 #: src/atbcmder/ui/main_window.py:3146 src/atbcmder/ui/main_window.py:3346
@@ -7901,7 +7901,7 @@ msgstr "Sljedeći u povijesti"
 #: src/atbcmder/ui/editor/replace_bar.py:285
 #: src/atbcmder/ui/editor/replace_bar.py:305
 msgid "Next match (F3)"
-msgstr "Sljedeća utakmica (F3)"
+msgstr "Sljedeće podudaranje (F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:204
 msgid "Next tab"
@@ -7928,15 +7928,15 @@ msgstr "Dalje ▶"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
-msgstr "SljedećePolje"
+msgstr "Idite na sljedeće polje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:203
 msgid "NextSelected"
-msgstr "SljedećiOdabrano"
+msgstr "Idite na sljedeću odabranu stavku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:206
 msgid "NextView"
-msgstr "NextView"
+msgstr "Prijeđi na sljedeći način prikaza"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:988
@@ -8135,7 +8135,7 @@ msgstr "Nije odabrana pjesma"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
-msgstr "NoFilter"
+msgstr "Očisti filtar datoteke"
 
 msgid "Nominal"
 msgstr "Nominalni"
@@ -8666,11 +8666,11 @@ msgstr "Preglednik operacija"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:215
 msgid "OperationsConfig"
-msgstr "OperationsConfig"
+msgstr "Konfiguracija operacija datoteka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:217
 msgid "OperationsPanel"
-msgstr "Operacijska ploča"
+msgstr "Pregledajte radnu ploču"
 
 #: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
 #: src/atbcmder/ui/archive_dlg.py:474
@@ -8689,47 +8689,47 @@ msgstr "Mogućnosti"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:225
 msgid "OptionsDirectory SortCheck"
-msgstr "OptionsDirectory SortCheck"
+msgstr "Konfigurirajte sortiranje imenika"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:229
 msgid "OptionsFileHotlist"
-msgstr "OptionsFileHotlist"
+msgstr "Postavke omiljenih datoteka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:235
 msgid "OptionsIgnoreList"
-msgstr "OptionsIgnoreList"
+msgstr "Konfigurirajte popis zanemarivanja"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
-msgstr "Lijeva ploča s opcijama"
+msgstr "Konfigurirajte lijevu ploču"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:240
 msgid "OptionsMisc"
-msgstr "Opcije Razno"
+msgstr "Konfigurirajte razne opcije"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:241
 msgid "OptionsPanel"
-msgstr "OptionsPanel"
+msgstr "Konfigurirajte ploče"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:243
 msgid "OptionsPreview"
-msgstr "Opcije Pregled"
+msgstr "Konfigurirajte pretpregled"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:244
 msgid "OptionsRightPanel"
-msgstr "Opcije Desna ploča"
+msgstr "Konfigurirajte desnu ploču"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:245
 msgid "OptionsTabs"
-msgstr "Kartice opcija"
+msgstr "Konfigurirajte kartice"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:248
 msgid "OptionsTree"
-msgstr "OptionsTree"
+msgstr "Konfigurirajte prikaz stabla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:249
 msgid "OptionsView"
-msgstr "OptionsView"
+msgstr "Konfigurirajte opcije prikaza"
 
 msgid "Orange"
 msgstr "Narančasta"
@@ -8776,7 +8776,7 @@ msgstr "Imenici koji se preklapaju"
 #: src/atbcmder/ui/options/page_operations.py:133
 #: src/atbcmder/ui/options/page_operations.py:139
 msgid "Overwrite"
-msgstr "Prebrisati"
+msgstr "Prepiši"
 
 #: src/atbcmder/ui/archive_dlg.py:400 src/atbcmder/ui/dialogs.py:248
 #: src/atbcmder/ui/dialogs.py:300
@@ -8809,7 +8809,7 @@ msgid "PID"
 msgstr "PID"
 
 msgid "Pack"
-msgstr "pakirati"
+msgstr "Zapakiraj"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -8899,7 +8899,7 @@ msgstr "Lozinka:"
 
 #: src/atbcmder/ui/main_window.py:2012 src/atbcmder/ui/main_window.py:2063
 msgid "Paste"
-msgstr "Priljepi"
+msgstr "Zalijepi"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:69
 msgid "Paste From Clipboard"
@@ -8946,13 +8946,13 @@ msgid "Path: %s"
 msgstr "Put: %s"
 
 msgid "Paths"
-msgstr "Staze"
+msgstr "Putanje"
 
 msgid "Pattern"
 msgstr "Uzorak"
 
 msgid "Pattern:"
-msgstr "uzorak:"
+msgstr "Uzorak:"
 
 #: src/atbcmder/ui/dialogs.py:96 src/atbcmder/ui/dialogs.py:123
 #: src/atbcmder/ui/dialogs.py:201
@@ -8969,7 +8969,7 @@ msgstr "Pauziraj nadzor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
-msgstr "PauseCopy"
+msgstr "Pauziraj operaciju kopiranja"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:367
 msgid "Paused"
@@ -9022,7 +9022,7 @@ msgstr "Položaj:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:285
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:384
 msgid "Play"
-msgstr "igrati"
+msgstr "Reproduciraj"
 
 #: src/atbcmder/ui/main_window.py:2885
 #: src/atbcmder/ui/audio_player_dialog.py:190
@@ -9174,11 +9174,11 @@ msgstr "Prethodna (P)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:255
 msgid "PrevField"
-msgstr "PrevField"
+msgstr "Idi na prethodno polje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:258
 msgid "PrevView"
-msgstr "PrevView"
+msgstr "Prebacite se na prethodni način prikaza"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
@@ -9285,7 +9285,7 @@ msgid "Private Key:"
 msgstr "Privatni ključ:"
 
 msgid "Pro"
-msgstr "profesionalac"
+msgstr "Pro"
 
 msgid "Process Name"
 msgstr "Naziv procesa"
@@ -9444,19 +9444,19 @@ msgstr "Brzi pregled (pregled)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:262
 msgid "QuickFilter checkAll"
-msgstr "QuickFilter provjeri sve"
+msgstr "Brzi filtar: Označi sve"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:263
 msgid "QuickFilter uncheckAll"
-msgstr "Brzi filtar poništi sve"
+msgstr "Brzi filtar: Poništite sve"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:266
 msgid "QuickSearch checkAll"
-msgstr "QuickSearch provjeri sve"
+msgstr "Brzo pretraživanje: Označi sve"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:267
 msgid "QuickSearch uncheckAll"
-msgstr "QuickSearch poništi sve"
+msgstr "Brzo pretraživanje: Poništite sve"
 
 msgid "RAM"
 msgstr "RAM memorija"
@@ -9498,7 +9498,7 @@ msgstr "Ponovno unesite lozinku za potvrdu"
 #: src/atbcmder/ui/quick_view_panel.py:274
 #: src/atbcmder/ui/quick_view_panel.py:277
 msgid "Read"
-msgstr "Čitaj"
+msgstr "Čitanje"
 
 #: src/atbcmder/ui/main_window.py:4662
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -9520,7 +9520,7 @@ msgstr "Spremno za skeniranje"
 #: src/atbcmder/ui/split_link_dlg.py:217
 #: src/atbcmder/ui/split_link_dlg.py:367
 msgid "Ready."
-msgstr "spreman"
+msgstr "Spremno."
 
 msgid "Ready. Click 'Compare' to inspect directories."
 msgstr "spreman Pritisnite 'Usporedi' za pregled imenika."
@@ -9592,7 +9592,7 @@ msgstr "Osvježi aktivnu ploču"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
-msgstr "Osvježi Hotlist imenika"
+msgstr "Osvježi omiljene mape"
 
 msgid "Refresh Interval"
 msgstr "Interval osvježavanja"
@@ -9632,7 +9632,7 @@ msgstr "Osvježi ploču"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:271
 msgid "RefreshNoClear"
-msgstr "RefreshNoClear"
+msgstr "Osvježi bez brisanja odabira"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:75
 #: src/atbcmder/ui/universal_viewer/search_bar.py:180
@@ -9724,14 +9724,14 @@ msgstr "Ukloniti"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:315
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr "Uklonite nevažne unose s vruće liste"
+msgstr "Ukloni iz omiljenih mape koje više ne postoje"
 
 msgid "Remove Watermark"
 msgstr "Ukloni vodeni žig"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
-msgstr "Uklonite nevažan popis adresa"
+msgstr "Ukloni iz omiljenih mape koje više ne postoje"
 
 #: src/atbcmder/ui/main_window.py:1219 src/atbcmder/ui/main_window.py:1990
 #: src/atbcmder/ui/dialogs.py:251 src/atbcmder/ui/dialogs.py:303
@@ -9790,7 +9790,7 @@ msgstr "Preimenujte odabranu datoteku ili mapu na mjestu."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
-msgstr "PreimenujNoDialog"
+msgstr "Preimenujte datoteku na mjestu"
 
 #: src/atbcmder/ui/editor/status_bar.py:138
 #: src/atbcmder/ui/editor/status_bar.py:376
@@ -9817,7 +9817,7 @@ msgstr "Zamijeni sve"
 #: src/atbcmder/ui/editor/replace_bar.py:297
 #: src/atbcmder/ui/editor/replace_bar.py:318
 msgid "Replace all matches"
-msgstr "Zamijeni sve šibice"
+msgstr "Zamijeni sva podudaranja"
 
 #: src/atbcmder/ui/editor/replace_bar.py:132
 #: src/atbcmder/ui/editor/replace_bar.py:295
@@ -9919,7 +9919,7 @@ msgstr "Vrati prozor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:274
 msgid "RestoreSelection"
-msgstr "Vrati odabir"
+msgstr "Vrati prethodni odabir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:275
 msgid "RestoreTabs"
@@ -9974,7 +9974,7 @@ msgstr "Obrnuti redoslijed sortiranja"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:277
 msgid "ReverseOrder"
-msgstr "Obrnuti poredak"
+msgstr "Obrnuti redoslijed sortiranja"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:282
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
@@ -9982,7 +9982,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "Premotaj 10 s (strelica lijevo)"
 
 msgid "Right"
-msgstr "točno"
+msgstr "Desno"
 
 msgid "Right Date"
 msgstr "Pravi datum"
@@ -9992,7 +9992,7 @@ msgstr "Pravi datum"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
-msgstr "Desni otvoreni pogoni"
+msgstr "Popis pogona (desna ploča)"
 
 msgid "Right Size"
 msgstr "Prava veličina"
@@ -10069,7 +10069,7 @@ msgstr "Pokreni skriptu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:280
 msgid "Run Terminal"
-msgstr "Pokrenite terminal"
+msgstr "Pokreni terminal"
 
 msgid "Run a complete comparison before synchronizing."
 msgstr "Pokrenite potpunu usporedbu prije sinkronizacije."
@@ -10315,15 +10315,15 @@ msgstr "Spremi s kodiranjem"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:286
 msgid "SaveCommandLine"
-msgstr "SaveCommandLine"
+msgstr "Spremi povijest naredbenog retka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:287
 msgid "SaveFilePosition"
-msgstr "SaveFilePosition"
+msgstr "Spremi položaj datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:288
 msgid "SaveSelection"
-msgstr "Spremi odabir"
+msgstr "Spremi trenutni odabir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:289
 msgid "SaveSelectionToFile"
@@ -10331,7 +10331,7 @@ msgstr "Spremi odabir u datoteku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:291
 msgid "SaveTabs"
-msgstr "Spremi kartice"
+msgstr "Spremi sve kartice"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
@@ -10555,11 +10555,11 @@ msgstr "Pretraživanje:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:294
 msgid "SearchInNext"
-msgstr "SearchInNext"
+msgstr "Traži u sljedećoj stavci"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:295
 msgid "SearchInPrev"
-msgstr "SearchInPrev"
+msgstr "Traži u prethodnoj stavci"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
@@ -10635,7 +10635,7 @@ msgstr "Odaberite sve stavke"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:262
 msgid "Select All with Current Extension"
-msgstr "Odaberite Sve s trenutnim proširenjem"
+msgstr "Odaberi sve s trenutnim nastavkom"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:263
 msgid "Select All with Current Name"
@@ -10669,9 +10669,9 @@ msgid ""
 " star icon above the panel, or press %s to quickly bookmark and "
 "jump to frequently used directories."
 msgstr ""
-"Odaberite Naredbe → Hotlist imenika na traci izbornika, kliknite"
-" ikonu zvjezdice iznad ploče ili pritisnite %s za brzo označavan"
-"je i skok na često korištene direktorije."
+"Na traci izbornika odaberite Naredbe → Omiljene mape, kliknite z"
+"vjezdicu iznad ploče ili pritisnite %s kako biste brzo spremili "
+"često korištene mape i otvarali ih."
 
 msgid ""
 "Select Commands → Go to Parent Directory from the menu bar, pres"
@@ -10808,7 +10808,7 @@ msgstr "Odaberite lijevi direktorij"
 
 #: src/atbcmder/ui/main_window.py:1342
 msgid "Select Matching Extension"
-msgstr "Odaberite odgovarajuće proširenje"
+msgstr "Odaberi isti nastavak"
 
 #: src/atbcmder/ui/split_link_dlg.py:257
 msgid "Select Output Directory"
@@ -10967,11 +10967,11 @@ msgid "Select the target directory on the right"
 msgstr "Odaberite ciljni direktorij s desne strane"
 
 msgid "SelectAll"
-msgstr "Odaberi sve"
+msgstr "Odaberite Sve datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 msgid "SelectSave"
-msgstr "Odaberite Spremi"
+msgstr "Spremi stanje odabira"
 
 #: src/atbcmder/ui/main_window.py:5613
 msgid "Selected"
@@ -11061,11 +11061,11 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
-msgstr "SendByEmail"
+msgstr "Pošalji odabrano putem e-pošte"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:94
 msgid "Sensitive"
-msgstr "Osjetljiv"
+msgstr "Razlikuj velika i mala slova"
 
 #: src/atbcmder/ui/options/page_toolbar.py:239
 msgid "Separator"
@@ -11165,47 +11165,47 @@ msgstr "Postavite boju naziva datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:301
 msgid "SetAllFileProperties"
-msgstr "SetAllFileProperties"
+msgstr "Postavite sva svojstva datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:302
 msgid "SetBookmarks"
-msgstr "PostaviOznake"
+msgstr "Postavite oznake"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:304
 msgid "SetExportCommand"
-msgstr "SetExportCommand"
+msgstr "Postavite naredbu za izvoz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:307
 msgid "SetHomeDir"
-msgstr "Postavi HomeDir"
+msgstr "Postavite matični imenik"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:308
 msgid "SetImportCommand"
-msgstr "SetImportCommand"
+msgstr "Postavite naredbu za uvoz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:309
 msgid "SetLocale"
-msgstr "PostaviLocale"
+msgstr "Postavite lokalizaciju aplikacije"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:310
 msgid "SetMarkSelection"
-msgstr "SetMarkSelection"
+msgstr "Odabir oznake"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:311
 msgid "SetNewDir"
-msgstr "PostaviNoviDir"
+msgstr "Postavite novi direktorij"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:312
 msgid "SetPath"
-msgstr "SetPath"
+msgstr "Postavi put"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:313
 msgid "SetPathFromHistory"
-msgstr "SetPathFromHistory"
+msgstr "Postavite put iz povijesti"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:314
 msgid "SetPathFromPanel"
-msgstr "SetPathFromPanel"
+msgstr "Postavite put s ploče"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:315
 msgid "SetRelativePath"
@@ -11224,7 +11224,7 @@ msgid "Setup Plugins"
 msgstr "Dodaci za postavljanje"
 
 msgid "Share"
-msgstr "Podijelite"
+msgstr "Udio"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -11244,7 +11244,7 @@ msgstr "Sukob prečaca"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:316
 msgid "ShortcutBar"
-msgstr "Traka prečaca"
+msgstr "Prikaži traku prečaca"
 
 #: src/atbcmder/ui/main_window.py:1243
 msgid "Show &File Properties"
@@ -11328,7 +11328,7 @@ msgstr "Prikaži povijest imenika"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:158
 msgid "Show Directory Hotlist"
-msgstr "Prikaži Hotlist imenika"
+msgstr "Prikaži omiljene mape"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:414
 msgid "Show Directory Tree Panel"
@@ -11539,7 +11539,7 @@ msgstr "Prikaži povijest imenika"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:64
 msgid "Show directory hotlist"
-msgstr "Prikaži vruću listu imenika"
+msgstr "Prikaži omiljene mape"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:75
 msgid "Show drive list"
@@ -11618,7 +11618,7 @@ msgstr "Prikaži datoteke siroče koje postoje samo na jednoj strani"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
-msgstr "Prikaži put u skočnom prozoru liste vrućih"
+msgstr "Prikaži putanju u skočnom popisu omiljenih"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
@@ -11680,75 +11680,75 @@ msgstr "Prikaži:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:318
 msgid "ShowCheckBoxes"
-msgstr "ShowCheckBoxes"
+msgstr "Prikaži potvrdne okvire"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:320
 msgid "ShowContextMenu"
-msgstr "ShowContextMenu"
+msgstr "Prikaži kontekstni izbornik"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:321
 msgid "ShowCopyDialog"
-msgstr "ShowCopyDialog"
+msgstr "Prikaži dijaloški okvir za kopiranje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:322
 msgid "ShowCustomFieldsDialog"
-msgstr "ShowCustomFieldsDialog"
+msgstr "Prikaži dijaloški okvir prilagođenih polja"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:323
 msgid "ShowDifferences"
-msgstr "Prikaži razlike"
+msgstr "Pokaži razlike"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:326
 msgid "ShowExtendedByPattern"
-msgstr "ShowExtendedByPattern"
+msgstr "Prikaži prošireni odabir prema uzorku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:327
 msgid "ShowExtendedView"
-msgstr "ShowExtendedView"
+msgstr "Prikaži prošireni prikaz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:328
 msgid "ShowFilter"
-msgstr "ShowFilter"
+msgstr "Prikaži filtar"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:329
 msgid "ShowFolderInfo"
-msgstr "ShowFolderInfo"
+msgstr "Prikaži informacije o mapi"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:331
 msgid "ShowHorizontalTab"
-msgstr "Prikaži Horizontalnu karticu"
+msgstr "Prikaži vodoravne kartice"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:334
 msgid "ShowMessage"
-msgstr "ShowMessage"
+msgstr "Prikaži poruku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:335
 msgid "ShowMouseMessage"
-msgstr "ShowMouseMessage"
+msgstr "Prikaži poruku miša"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:336
 msgid "ShowMoveDialog"
-msgstr "ShowMoveDialog"
+msgstr "Prikaži dijaloški okvir za premještanje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:337
 msgid "ShowNewTabDialog"
-msgstr "ShowNewTabDialog"
+msgstr "Prikaži dijaloški okvir nove kartice"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:338
 msgid "ShowOptions"
-msgstr "ShowOptions"
+msgstr "Prikaži dijaloški okvir opcija"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:339
 msgid "ShowPanel"
-msgstr "ShowPanel"
+msgstr "Prikaži ploču"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:340
 msgid "ShowPath"
-msgstr "ShowPath"
+msgstr "Prikaži put"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:341
 msgid "ShowProgressBar"
-msgstr "ShowProgressBar"
+msgstr "Prikaži traku napretka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:343
 msgid "ShowRenameDialog"
@@ -11756,15 +11756,15 @@ msgstr "Prikaži dijaloški okvir za preimenovanje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:345
 msgid "ShowString"
-msgstr "ShowString"
+msgstr "Prikaži niz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:348
 msgid "ShowTabBar"
-msgstr "ShowTabBar"
+msgstr "Prikaži traku kartica"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:351
 msgid "ShowTreePanel"
-msgstr "ShowTreePanel"
+msgstr "Prikaži ploču stabla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:352
 msgid "ShowVerticalTabs"
@@ -11896,7 +11896,7 @@ msgstr "Poredaj silazno"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:165
 msgid "Sort Directory Hotlist"
-msgstr "Sortiraj imenik Hotlist"
+msgstr "Razvrstaj omiljene mape"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:453
 msgid "Sort Folders First"
@@ -11970,7 +11970,7 @@ msgstr "Poredaj po datumu"
 #: src/atbcmder/core/commands/dummy_i18n.py:358
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Sort by extension"
-msgstr "Poredaj po proširenju"
+msgstr "Poredaj po nastavku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:359
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -11993,11 +11993,11 @@ msgstr "Poredaj..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:353
 msgid "SortBy"
-msgstr "Poredaj po"
+msgstr "Poredaj po..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:355
 msgid "SortByByDefault"
-msgstr "SortByByDefault"
+msgstr "Poredaj prema zadanom"
 
 #: src/atbcmder/ui/options/page_fileview.py:121
 msgid "Sorted"
@@ -12006,7 +12006,7 @@ msgstr "Poredano"
 #: src/atbcmder/ui/options/page_fileview.py:111
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Sorting"
-msgstr "Slaganje"
+msgstr "Razvrstavanje"
 
 #: src/atbcmder/ui/main_window.py:5513
 msgid "Sorting applied"
@@ -12077,7 +12077,7 @@ msgstr "Podijeli u datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:367
 msgid "SplitToFiles"
-msgstr "SplitToFiles"
+msgstr "Podijeli u datoteke"
 
 #: src/atbcmder/ui/split_link_dlg.py:304
 msgid "Splitting file..."
@@ -12089,15 +12089,15 @@ msgstr "Pretraživanje Spotlight"
 
 #: src/atbcmder/ui/main_window.py:3017
 msgid "Spotlight Search – %d result(s)"
-msgstr "Pretraživanje u središtu pažnje – %d rezultat(a)"
+msgstr "Pretraživanje Spotlightom – %d rezultat(a)"
 
 #: src/atbcmder/ui/main_window.py:1482
 msgid "Spotlight Search..."
-msgstr "Pretraga u središtu pažnje..."
+msgstr "Pretraživanje Spotlightom..."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:200
 msgid "Spotlight search (seconds):"
-msgstr "Pretraživanje u središtu pažnje (sekunde):"
+msgstr "Pretraživanje Spotlightom (sekunde):"
 
 #: src/atbcmder/ui/main_window.py:2992
 msgid "Spotlight search is only available on macOS."
@@ -12113,7 +12113,7 @@ msgstr "Proračunske tablice"
 #: src/atbcmder/ui/split_link_dlg.py:368
 #: src/atbcmder/ui/options/page_hotkeys.py:88
 msgid "Start"
-msgstr "Početak"
+msgstr "Pokreni"
 
 msgid "Start Archive Operation"
 msgstr "Pokrenite operaciju arhiviranja"
@@ -12168,7 +12168,7 @@ msgstr "korak:"
 #: src/atbcmder/ui/split_link_dlg.py:226
 #: src/atbcmder/ui/split_link_dlg.py:369
 msgid "Stop"
-msgstr "Stani"
+msgstr "Zaustavi"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:458
 msgid "Stop Copy Operation"
@@ -12179,7 +12179,7 @@ msgstr "Zaustavi operaciju kopiranja"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
-msgstr "StopCopy"
+msgstr "Zaustavi operaciju kopiranja"
 
 msgid "Stopping operation…"
 msgstr "Zaustavljanje operacije…"
@@ -12225,7 +12225,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
-msgstr "StringToFile"
+msgstr "Zapiši niz u datoteku"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:98
 msgid "Subject:"
@@ -12299,7 +12299,7 @@ msgid "Swap Left and Right directories and re-compare"
 msgstr "Zamijenite lijevi i desni direktorij i ponovno usporedite"
 
 msgid "Swap Panels"
-msgstr "Zamijenite ploče"
+msgstr "Zamijeni panele"
 
 msgid ""
 "Swap directories, tabs, and selection state between left and rig"
@@ -12387,11 +12387,11 @@ msgstr "Sinkronizirajte ciljni direktorij s izvorom"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:372
 msgid "SyncDirList"
-msgstr "SyncDirList"
+msgstr "Sinkroniziraj popis imenika"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:375
 msgid "SyncWithExternal"
-msgstr "SyncWithExternal"
+msgstr "Sinkronizacija s vanjskim alatom"
 
 msgid "Synchronization Completed"
 msgstr "Sinkronizacija dovršena"
@@ -12533,18 +12533,16 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
-msgstr "REP"
+msgstr "PRAĆENJE"
 
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "Kartica '%s' je zaključana. Želite li ga stvarno zatvoriti?"
 
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr ""
-"Tab (ploča za prebacivanje), Ctrl+R (osvježi), Ctrl+D (popis vru"
-"ćih)"
+msgstr "Tab (promjena ploče), Ctrl+R (osvježi), Ctrl+D (omiljene mape)"
 
 msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Kartica (ploča za prebacivanje), ⌘R (osvježi), ⌘D (popis vrućih)"
+msgstr "Tab (promjena ploče), ⌘R (osvježi), ⌘D (omiljene mape)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -12581,11 +12579,11 @@ msgstr "Tablice i prikazi"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:376
 msgid "TabsList"
-msgstr "TabsList"
+msgstr "Prikaži popis kartica"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:377
 msgid "TabsPopup"
-msgstr "TabsPopup"
+msgstr "Prikaži skočni prozor s karticama"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Tag"
@@ -12598,11 +12596,11 @@ msgstr "Oznaka Proširi"
 #: src/atbcmder/ui/universal_viewer/dialog.py:99
 #: src/atbcmder/ui/universal_viewer/dialog.py:165
 msgid "Tail (F5)"
-msgstr "Rep (F5)"
+msgstr "Praćenje kraja (F5)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:252
 msgid "Tail mode active (auto-refresh)"
-msgstr "Aktivan repni način (automatsko osvježavanje)"
+msgstr "Praćenje kraja uključeno (automatsko osvježavanje)"
 
 msgid ""
 "Take a quick 2-minute tour to learn the essential dual-panel ope"
@@ -12629,7 +12627,7 @@ msgid "Target file already exists. Overwrite?"
 msgstr "Ciljna datoteka već postoji. Prepisati?"
 
 msgid "Target:"
-msgstr "cilj:"
+msgstr "Odredište:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:246
 msgid "Terminal configuration"
@@ -12650,7 +12648,7 @@ msgstr "Prekini proces (SIGTERM)"
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
 msgid "Test"
-msgstr "test"
+msgstr "Testiraj"
 
 #: src/atbcmder/ui/main_window.py:4108 src/atbcmder/ui/main_window.py:4115
 #: src/atbcmder/ui/main_window.py:4122
@@ -12975,7 +12973,7 @@ msgstr "Uključi/isključi status sustava na alatnoj traci"
 #: src/atbcmder/ui/universal_viewer/dialog.py:100
 #: src/atbcmder/ui/universal_viewer/dialog.py:166
 msgid "Toggle Tail Mode (F5)"
-msgstr "Uključivanje repa (F5)"
+msgstr "Uključi/isključi praćenje kraja datoteke (F5)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:90
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
@@ -13057,15 +13055,15 @@ msgstr "Promjena trake s karticama"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:383
 msgid "ToggleHidden"
-msgstr "Uključi skriveno"
+msgstr "Uključi/isključi skrivene datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:384
 msgid "ToggleShowHide"
-msgstr "Uključi/PrikažiSakrij"
+msgstr "Uključi/isključi prikaz/sakrij datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:385
 msgid "ToolBar"
-msgstr "Alatna traka"
+msgstr "Prikaži alatnu traku"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 #: src/atbcmder/ui/options/page_toolbar.py:602
@@ -13078,7 +13076,7 @@ msgstr "Prilagodba alatne trake"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:386
 msgid "ToolbarRestoreDefault"
-msgstr "ToolbarRestoreDefault"
+msgstr "Vrati zadanu alatnu traku"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:93
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -13162,7 +13160,7 @@ msgid "Translate Application"
 msgstr "Prevedi aplikaciju"
 
 msgid "Trash"
-msgstr "smeće"
+msgstr "Smeće"
 
 msgid "Trash Error"
 msgstr "Pogreška smeća"
@@ -13197,7 +13195,7 @@ msgstr "Način prikaza stabla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:389
 msgid "Tree view"
-msgstr "Pogled na stablo"
+msgstr "Prikaz stabla"
 
 #: src/atbcmder/ui/main_window.py:4927
 msgid "Tree view menu color configuration is not yet available."
@@ -13209,7 +13207,7 @@ msgstr "Konfiguracija izbornika stabla još nije dostupna."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:388
 msgid "TreeList refresh"
-msgstr "Osvježavanje TreeList-a"
+msgstr "Osvježi popis stabala"
 
 msgid "Trial Expired - Buy Pro"
 msgstr "Probno razdoblje isteklo - Kupite Pro"
@@ -13295,7 +13293,7 @@ msgstr "Poništi zadnji odabir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
-msgstr "Poništi odabir"
+msgstr "Poništi zadnji odabir"
 
 msgid "Unencrypted Credentials Warning"
 msgstr "Upozorenje o nešifriranim vjerodajnicama"
@@ -13379,7 +13377,7 @@ msgstr "Nepoznat naslov"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:95
 msgid "Unmark Current Extension"
-msgstr "Odznači trenutno proširenje"
+msgstr "Odznači trenutni nastavak"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:394
 msgid "Unmark all files"
@@ -13402,11 +13400,11 @@ msgid "Unmark group by pattern"
 msgstr "Ukloni oznaku grupe po uzorku"
 
 msgid "UnmarkAll"
-msgstr "Odznači sve"
+msgstr "Poništite odabir svih stavki"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 msgid "UnmarkEverything"
-msgstr "Odznači sve"
+msgstr "Poništi odabir svega"
 
 msgid "Unpack archive contents into the active or opposite panel."
 msgstr "Raspakirajte sadržaj arhive u aktivnu ili suprotnu ploču."
@@ -13447,7 +13445,8 @@ msgid ""
 "Update downloaded successfully. Do you want to install it now?\n"
 "(Please restart ATBCmder manually after installation)"
 msgstr ""
-"Ažuriranje je uspješno preuzeto. Želite li ga sada instalirati?\\\n(Molimo ponovno pokrenite ATBCmder ručno nakon instalacije)"
+"Ažuriranje je uspješno preuzeto. Želite li ga sada instalirati?"
+"\n(Molimo ponovno pokrenite ATBCmder ručno nakon instalacije)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:266
 msgid ""
@@ -13480,7 +13479,7 @@ msgstr "Brzina prijenosa:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:399
 msgid "UploadFiles"
-msgstr "UploadFiles"
+msgstr "Prijenos datoteka"
 
 msgid "Usage"
 msgstr "Korištenje"
@@ -13707,11 +13706,11 @@ msgstr "Prikaz — nije pronađen rukovatelj"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
 msgid "ViewAllImages"
-msgstr "ViewAllImages"
+msgstr "Pogledaj sve slike"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:403
 msgid "ViewFileDetails"
-msgstr "ViewFileDetails"
+msgstr "Pregledajte pojedinosti datoteke"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:601
 #: src/atbcmder/ui/options/page_viewer.py:15
@@ -13892,7 +13891,7 @@ msgid "Whole Word"
 msgstr "Cijela Riječ"
 
 msgid "Width:"
-msgstr "širina:"
+msgstr "Širina:"
 
 #~ msgid "Wildcard filter, e.g. *.py;*.txt"
 #~ msgstr "Filtar zamjenskih znakova, npr. *.py;*.txt"
@@ -13967,7 +13966,7 @@ msgstr "Prelamanje teksta"
 #: src/atbcmder/ui/quick_view_panel.py:275
 #: src/atbcmder/ui/quick_view_panel.py:278
 msgid "Write"
-msgstr "Piši"
+msgstr "Pisanje"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:459
 msgid "Write String to File"
@@ -14083,7 +14082,7 @@ msgstr "Klizač za zumiranje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:414
 msgid "ZoomIn"
-msgstr "ZoomIn"
+msgstr "Povećaj"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:415
 msgid "ZoomOut"
@@ -14091,7 +14090,7 @@ msgstr "Smanji"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:416
 msgid "ZoomReset"
-msgstr "ZoomReset"
+msgstr "Resetiraj zumiranje"
 
 msgid "[Comparison incomplete: %d paths could not be read]"
 msgstr "[Usporedba nije dovršena: %d putanja nije mogla biti pročitana]"
@@ -14389,7 +14388,7 @@ msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
-msgstr "⚡️ Pretraživanje u centru pažnje..."
+msgstr "⚡️ Pretraživanje Spotlightom..."
 
 msgid "✓ Authorized (%s)"
 msgstr "✓ Ovlašteno (%s)"

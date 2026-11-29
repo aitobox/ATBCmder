@@ -989,7 +989,7 @@ msgstr "所有搜索对话框已关闭"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:7
 msgid "AllFileOperations"
-msgstr "全部文件操作"
+msgstr "显示所有文件操作"
 
 msgid "Already exists: %s"
 msgstr "已存在：%s"
@@ -1438,7 +1438,7 @@ msgstr "备份文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:12
 msgid "BackupRestore"
-msgstr "配置备份与恢复"
+msgstr "恢复备份"
 
 #: src/atbcmder/ui/main_window.py:4630
 msgid "Bar Files (*.bar);;All Files (*)"
@@ -1770,11 +1770,11 @@ msgstr "取消任务"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:16
 msgid "CancelCopy"
-msgstr "取消复制"
+msgstr "取消复制操作"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:17
 msgid "CancelFileOperation"
-msgstr "取消文件操作"
+msgstr "取消当前文件操作"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:18
 msgid "CancelFileSearch"
@@ -1927,11 +1927,11 @@ msgstr "进入根目录"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:23
 msgid "ChangeFileAttr"
-msgstr "修改文件属性"
+msgstr "更改文件属性"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:24
 msgid "ChangePanelRoot"
-msgstr "进入面板根目录"
+msgstr "更改面板根目录"
 
 #: src/atbcmder/ui/options/page_language.py:52
 msgid "Changes apply immediately. Switch back anytime here."
@@ -2227,7 +2227,7 @@ msgstr "云盘"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
-msgstr "命令行在路径"
+msgstr "在当前路径下的命令行"
 
 msgid "CocoaPods Caches"
 msgstr "CocoaPods 缓存"
@@ -2407,7 +2407,7 @@ msgstr "比较 — %s ↔ %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:39
 msgid "CompareFileEntries"
-msgstr "对比文件条目"
+msgstr "比较文件条目"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:40
 msgid "CompareFiles"
@@ -2435,7 +2435,7 @@ msgstr "需要重新比较"
 #~ msgstr "比较完成。找到 %d 处不同。"
 
 msgid "Complete"
-msgstr "完整"
+msgstr "已完成"
 
 msgid "Completed %d archives, %d failed."
 msgstr "已完成 %d 个压缩包，%d 个失败。"
@@ -3139,23 +3139,23 @@ msgstr "复制/移动/创建链接/符号链接"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:42
 msgid "CopyByPanel 1"
-msgstr "复制到左侧面板"
+msgstr "使用面板1复制"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:43
 msgid "CopyByPanel 2"
-msgstr "复制到右侧面板"
+msgstr "使用面板2复制"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:44
 msgid "CopyDetails"
-msgstr "复制文件详细信息"
+msgstr "复制文件详情"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:45
 msgid "CopyDialog"
-msgstr "打开复制对话框"
+msgstr "显示复制对话框"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:50
 msgid "CopyNames"
-msgstr "复制文件名"
+msgstr "复制名称"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:53
 msgid "CopyProgressCancel"
@@ -3163,11 +3163,11 @@ msgstr "取消复制进度"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:54
 msgid "CopyRightPanel"
-msgstr "复制到右侧面板"
+msgstr "复制右侧面板"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:56
 msgid "CopyToClipboard"
-msgstr "复制到剪贴板"
+msgstr "复制选中项到剪贴板"
 
 #: src/atbcmder/ui/copy_dialog.py:179
 #: src/atbcmder/ui/options/page_operations.py:150
@@ -3474,7 +3474,7 @@ msgstr "剪切到剪贴板"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
-msgstr "剪切到剪贴板"
+msgstr "剪切选定项到剪贴板"
 
 #~ msgid "DO NOT COPY / 严禁复制"
 #~ msgstr "DO NOT COPY / 严禁复制"
@@ -3684,7 +3684,7 @@ msgstr "删除完整文件列表"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:61
 msgid "DeleteSelectedFilesList"
-msgstr "删除选中文件列表"
+msgstr "删除选定文件列表"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
@@ -4374,31 +4374,31 @@ msgstr "编辑..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:80
 msgid "EditCopy"
-msgstr "复制"
+msgstr "复制选择内容"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:81
 msgid "EditCut"
-msgstr "剪切"
+msgstr "剪切选择内容"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:82
 msgid "EditNew"
-msgstr "新建"
+msgstr "创建并编辑新文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:83
 msgid "EditPaste"
-msgstr "粘贴"
+msgstr "从剪贴板粘贴"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:84
 msgid "EditPlainText"
-msgstr "编辑纯文本"
+msgstr "作为纯文本编辑"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:85
 msgid "EditRedo"
-msgstr "重做"
+msgstr "重做上一步"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:87
 msgid "EditUndo"
-msgstr "撤销"
+msgstr "撤销上一步"
 
 #: src/atbcmder/ui/main_window.py:2224 src/atbcmder/ui/main_window.py:2249
 #: src/atbcmder/ui/options/page_hotkeys.py:602
@@ -4481,7 +4481,7 @@ msgstr "启用最小化窗口"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:92
 msgid "EnableRestoreWindow"
-msgstr "启用恢复窗口"
+msgstr "启用还原窗口"
 
 #: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Enabled"
@@ -4732,7 +4732,7 @@ msgstr "直接执行系统命令。\n\n使用 'cd' 可快速更改面板目录�
 
 #: src/atbcmder/core/commands/dummy_i18n.py:94
 msgid "ExecuteDOSCommand"
-msgstr "执行系统命令"
+msgstr "执行 DOS 命令"
 
 #: src/atbcmder/ui/main_window.py:5466
 msgid "Executed"
@@ -4770,7 +4770,7 @@ msgstr "退出应用程序（macOS 上为 F10 / Fn+F10）"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:97
 msgid "ExitGracefully"
-msgstr "安全退出程序"
+msgstr "优雅退出应用程序"
 
 msgid "Expand All"
 msgstr "全部展开"
@@ -4789,7 +4789,7 @@ msgstr "展开标签"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:98
 msgid "ExpandAll"
-msgstr "展开全部"
+msgstr "展开所有目录"
 
 #~ msgid ""
 #~ "Explore more features: File Archiving (File → Pack Files...), Fu"
@@ -5296,11 +5296,11 @@ msgstr "文件：%s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:105
 msgid "FileAssoc"
-msgstr "文件类型关联"
+msgstr "文件关联"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:108
 msgid "FileInfo"
-msgstr "文件信息"
+msgstr "显示文件信息"
 
 #: src/atbcmder/ui/options/page_hotlist.py:104
 #: src/atbcmder/ui/options/page_plugins.py:98
@@ -5309,7 +5309,7 @@ msgstr "文件名样式:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:112
 msgid "FilenameList"
-msgstr "文件名列表"
+msgstr "显示文件名列表"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -5435,23 +5435,23 @@ msgstr "过滤:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
-msgstr "过滤按日期"
+msgstr "按日期过滤文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:114
 msgid "FilterByExt"
-msgstr "过滤按扩展名"
+msgstr "按扩展名过滤文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:115
 msgid "FilterByName"
-msgstr "过滤按名称"
+msgstr "按名称过滤文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:116
 msgid "FilterByPattern"
-msgstr "过滤按模式"
+msgstr "按模式过滤文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:117
 msgid "FilterClear"
-msgstr "过滤清除"
+msgstr "清除文件过滤器"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:46
 msgid "Find"
@@ -6082,11 +6082,11 @@ msgstr "Google OAuth 客户端密钥（或通过 GOOGLE_CLIENT_SECRET）"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
-msgstr "跳转至下一个文件"
+msgstr "转到下一个文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:138
 msgid "GotoPrevFile"
-msgstr "跳转至上一个文件"
+msgstr "转到上一个文件"
 
 msgid "Grant Access"
 msgstr "授予访问权限"
@@ -6143,7 +6143,7 @@ msgstr "按类别分组"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:139
 msgid "GroupRename"
-msgstr "组重命名"
+msgstr "批量重命名组"
 
 #: src/atbcmder/ui/main_window.py:5531
 msgid "Grouping applied"
@@ -6317,7 +6317,7 @@ msgstr "你想如何处理这个问题？"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:147
 msgid "ICoConfig"
-msgstr "图标显示配置"
+msgstr "图标配置"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:241
 msgid "Icon Configuration"
@@ -6485,7 +6485,7 @@ msgstr "插入到路径收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:150
 msgid "InsertFileEntry"
-msgstr "插入新文件条目"
+msgstr "插入文件条目"
 
 msgid "Insights & Recommendations:"
 msgstr "分析洞察与建议："
@@ -6563,7 +6563,7 @@ msgstr "内部命令"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
-msgstr "内部查看器"
+msgstr "打开内置查看器"
 
 msgid "Invalid Destination"
 msgstr "无效的目标路径"
@@ -6766,7 +6766,7 @@ msgstr "左侧时间"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
-msgstr "左侧打开驱动器"
+msgstr "驱动器列表（左侧面板）"
 
 msgid "Left Size"
 msgstr "左侧大小"
@@ -6948,11 +6948,11 @@ msgstr "从收藏列表中加载标签页组"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:158
 msgid "LoadSelectionFromFile"
-msgstr "从文件加载选择列表"
+msgstr "从文件加载选择"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:160
 msgid "LoadTabs"
-msgstr "加载标签页列表"
+msgstr "从文件加载标签页"
 
 msgid "Loaded %1 applications."
 msgstr "已加载 %1 个应用程序。"
@@ -7033,7 +7033,7 @@ msgstr "日志窗口已清空"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:161
 msgid "LogCmdLineParameters"
-msgstr "日志命令行参数"
+msgstr "记录命令行参数"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:256
 msgid "Logging Setup"
@@ -7041,7 +7041,7 @@ msgstr "日志设置"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:162
 msgid "LoggingSetup"
-msgstr "日志记录设置"
+msgstr "日志设置"
 
 #: src/atbcmder/ui/options/page_fileview.py:133
 msgid "Long datetime format:"
@@ -7167,31 +7167,31 @@ msgstr "按通配符模式选择组"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:171
 msgid "MarkEverything"
-msgstr "选中全部项目"
+msgstr "选择所有内容"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:172
 msgid "MarkExtension check"
-msgstr "按扩展名勾选"
+msgstr "按扩展名选择 (勾选)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:173
 msgid "MarkExtension uncheck"
-msgstr "按扩展名取消勾选"
+msgstr "按扩展名选择 (取消勾选)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:177
 msgid "MarkMarkAll minus"
-msgstr "反向选择所有文件"
+msgstr "取消选择所有项目"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "选择所有文件"
+msgstr "选择所有项目"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
-msgstr "标记文件组"
+msgstr "选择组"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:182
 msgid "MarkUnMarkAll"
-msgstr "全选 / 反选切换"
+msgstr "取消选择所有项目"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -7235,7 +7235,7 @@ msgstr "仅匹配全字"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:183
 msgid "MatchInSelection"
-msgstr "匹配在选择"
+msgstr "在选区中匹配"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:184
 msgid "MatchPattern"
@@ -7540,7 +7540,7 @@ msgstr "移动/重命名文件（macOS 上的 F6 / Fn+F6）"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
-msgstr "搬家了"
+msgstr "已移动"
 
 msgid "Moved to Trash. Search again to refresh folder sizes."
 msgstr "已移至废纸篓。请重新查找以更新文件夹大小。"
@@ -7849,15 +7849,15 @@ msgstr "下一个 ▶"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
-msgstr "下一个字段"
+msgstr "转到下一个字段"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:203
 msgid "NextSelected"
-msgstr "下一个选中"
+msgstr "转到下一个选定项"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:206
 msgid "NextView"
-msgstr "下一个视图"
+msgstr "切换到下一个视图模式"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:988
@@ -8046,7 +8046,7 @@ msgstr "未选择曲目"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
-msgstr "不过滤"
+msgstr "清除文件过滤器"
 
 msgid "Nominal"
 msgstr "正常"
@@ -8554,11 +8554,11 @@ msgstr "操作查看器"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:215
 msgid "OperationsConfig"
-msgstr "操作配置"
+msgstr "文件操作配置"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:217
 msgid "OperationsPanel"
-msgstr "操作面板"
+msgstr "查看操作面板"
 
 #: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
 #: src/atbcmder/ui/archive_dlg.py:474
@@ -8577,7 +8577,7 @@ msgstr "选项"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:225
 msgid "OptionsDirectory SortCheck"
-msgstr "目录排序与检查设置"
+msgstr "配置目录排序"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:229
 msgid "OptionsFileHotlist"
@@ -8585,39 +8585,39 @@ msgstr "配置文件收藏夹"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:235
 msgid "OptionsIgnoreList"
-msgstr "选项忽略列表"
+msgstr "配置忽略列表"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
-msgstr "选项左侧面板"
+msgstr "配置左侧面板"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:240
 msgid "OptionsMisc"
-msgstr "选项杂项"
+msgstr "配置其他选项"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:241
 msgid "OptionsPanel"
-msgstr "选项面板"
+msgstr "配置双面板"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:243
 msgid "OptionsPreview"
-msgstr "选项预览"
+msgstr "配置预览"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:244
 msgid "OptionsRightPanel"
-msgstr "选项右侧面板"
+msgstr "配置右侧面板"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:245
 msgid "OptionsTabs"
-msgstr "选项标签页"
+msgstr "配置标签页"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:248
 msgid "OptionsTree"
-msgstr "选项树"
+msgstr "配置树状视图"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:249
 msgid "OptionsView"
-msgstr "选项视图"
+msgstr "配置视图选项"
 
 msgid "Orange"
 msgstr "橙色"
@@ -8861,7 +8861,7 @@ msgstr "暂停监控"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
-msgstr "暂停复制"
+msgstr "暂停复制操作"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:367
 msgid "Paused"
@@ -9053,11 +9053,11 @@ msgstr "上一页 (P)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:255
 msgid "PrevField"
-msgstr "上一个字段"
+msgstr "转到上一个字段"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:258
 msgid "PrevView"
-msgstr "上一个视图"
+msgstr "切换到上一个视图模式"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
@@ -9326,19 +9326,19 @@ msgstr "快速 视图 (预览)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:262
 msgid "QuickFilter checkAll"
-msgstr "快速过滤全选"
+msgstr "快速过滤: 勾选所有"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:263
 msgid "QuickFilter uncheckAll"
-msgstr "快速过滤取消全选"
+msgstr "快速过滤: 取消勾选所有"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:266
 msgid "QuickSearch checkAll"
-msgstr "快速搜索全选"
+msgstr "快速搜索: 勾选所有"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:267
 msgid "QuickSearch uncheckAll"
-msgstr "快速搜索: 全部取消选择"
+msgstr "快速搜索: 取消勾选所有"
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Quit %1"
@@ -9528,7 +9528,7 @@ msgstr "刷新面板"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:271
 msgid "RefreshNoClear"
-msgstr "刷新不清除"
+msgstr "刷新且不清除选择"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:75
 #: src/atbcmder/ui/universal_viewer/search_bar.py:180
@@ -9701,7 +9701,7 @@ msgstr "就地重命名选中的文件或文件夹。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
-msgstr "重命名不对话框"
+msgstr "原地重命名文件"
 
 #~ msgid "RenameOnly"
 #~ msgstr "就地重命名选中文件"
@@ -9851,11 +9851,11 @@ msgstr "恢复窗口"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:274
 msgid "RestoreSelection"
-msgstr "恢复上一次选择"
+msgstr "恢复之前的选择"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:275
 msgid "RestoreTabs"
-msgstr "恢复上次标签页"
+msgstr "恢复标签页"
 
 #: src/atbcmder/ui/dialogs.py:125 src/atbcmder/ui/dialogs.py:206
 msgid "Resume"
@@ -9905,7 +9905,7 @@ msgstr "反向排序"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:277
 msgid "ReverseOrder"
-msgstr "反向顺序"
+msgstr "反转排序顺序"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:282
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
@@ -9923,7 +9923,7 @@ msgstr "右侧时间"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
-msgstr "右侧打开驱动器"
+msgstr "驱动器列表（右侧面板）"
 
 msgid "Right Size"
 msgstr "右侧大小"
@@ -10266,11 +10266,11 @@ msgstr "以指定编码保存"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:286
 msgid "SaveCommandLine"
-msgstr "保存命令行"
+msgstr "保存命令行历史"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:287
 msgid "SaveFilePosition"
-msgstr "保存光标位置"
+msgstr "保存文件位置"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:288
 msgid "SaveSelection"
@@ -10278,11 +10278,11 @@ msgstr "保存当前选择"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:289
 msgid "SaveSelectionToFile"
-msgstr "保存选中列表至文件"
+msgstr "保存选择到文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:291
 msgid "SaveTabs"
-msgstr "保存标签页列表"
+msgstr "保存所有标签页"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
@@ -10513,11 +10513,11 @@ msgstr "搜索:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:294
 msgid "SearchInNext"
-msgstr "搜索在下一个"
+msgstr "在下一项中搜索"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:295
 msgid "SearchInPrev"
-msgstr "搜索在上一个"
+msgstr "在上一项中搜索"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
@@ -10872,11 +10872,11 @@ msgid "Select the target directory on the right"
 msgstr "选择右侧目录作为比对目标"
 
 msgid "SelectAll"
-msgstr "全选"
+msgstr "选择所有文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 msgid "SelectSave"
-msgstr "选择保存"
+msgstr "保存选择状态"
 
 #: src/atbcmder/ui/main_window.py:5613
 msgid "Selected"
@@ -10964,7 +10964,7 @@ msgstr "将所有搜索结果发送至当前活动面板作为虚拟文件列表
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
-msgstr "通过电子邮件发送"
+msgstr "通过邮件发送选中项"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:94
 msgid "Sensitive"
@@ -11068,7 +11068,7 @@ msgstr "设置文件名颜色"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:301
 msgid "SetAllFileProperties"
-msgstr "设置全部文件属性"
+msgstr "设置所有文件属性"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:302
 msgid "SetBookmarks"
@@ -11083,7 +11083,7 @@ msgstr "设置导出命令"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:307
 msgid "SetHomeDir"
-msgstr "设为主目录"
+msgstr "设置主目录"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:308
 msgid "SetImportCommand"
@@ -11091,7 +11091,7 @@ msgstr "设置导入命令"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:309
 msgid "SetLocale"
-msgstr "设置界面语言"
+msgstr "设置应用程序语言环境"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:310
 msgid "SetMarkSelection"
@@ -11111,7 +11111,7 @@ msgstr "从历史记录设置路径"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:314
 msgid "SetPathFromPanel"
-msgstr "从对侧面板设置路径"
+msgstr "从面板设置路径"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:315
 msgid "SetRelativePath"
@@ -11150,7 +11150,7 @@ msgstr "快捷键冲突"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:316
 msgid "ShortcutBar"
-msgstr "快捷按钮栏"
+msgstr "显示快捷栏"
 
 #: src/atbcmder/ui/main_window.py:1243
 msgid "Show &File Properties"
@@ -11603,7 +11603,7 @@ msgstr "显示差异"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:326
 msgid "ShowExtendedByPattern"
-msgstr "按模式展开显示"
+msgstr "按模式显示扩展选择"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:327
 msgid "ShowExtendedView"
@@ -11611,7 +11611,7 @@ msgstr "显示扩展视图"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:328
 msgid "ShowFilter"
-msgstr "显示过滤"
+msgstr "显示过滤器"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:329
 msgid "ShowFolderInfo"
@@ -11619,7 +11619,7 @@ msgstr "显示文件夹信息"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:331
 msgid "ShowHorizontalTab"
-msgstr "显示水平标签页"
+msgstr "显示水平标签"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:334
 msgid "ShowMessage"
@@ -11635,11 +11635,11 @@ msgstr "显示移动对话框"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:337
 msgid "ShowNewTabDialog"
-msgstr "显示新建标签页对话框"
+msgstr "显示新标签对话框"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:338
 msgid "ShowOptions"
-msgstr "显示选项"
+msgstr "显示选项对话框"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:339
 msgid "ShowPanel"
@@ -11667,11 +11667,11 @@ msgstr "显示标签栏"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:351
 msgid "ShowTreePanel"
-msgstr "显示树面板"
+msgstr "显示树状面板"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:352
 msgid "ShowVerticalTabs"
-msgstr "显示垂直标签页"
+msgstr "显示垂直标签"
 
 msgid "Showing extracted text preview for legacy format (%s)."
 msgstr "显示旧格式 (%s) 的提取文本预览。"
@@ -11891,11 +11891,11 @@ msgstr "排序..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:353
 msgid "SortBy"
-msgstr "排序方式"
+msgstr "排序方式..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:355
 msgid "SortByByDefault"
-msgstr "按默认方式排序"
+msgstr "按默认排序"
 
 #: src/atbcmder/ui/options/page_fileview.py:121
 msgid "Sorted"
@@ -11975,7 +11975,7 @@ msgstr "拆分为文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:367
 msgid "SplitToFiles"
-msgstr "分割到文件"
+msgstr "拆分为文件"
 
 #: src/atbcmder/ui/split_link_dlg.py:304
 msgid "Splitting file..."
@@ -12079,7 +12079,7 @@ msgstr "停止复制操作"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
-msgstr "停止复制"
+msgstr "停止复制操作"
 
 msgid "Stopping operation…"
 msgstr "正在停止操作…"
@@ -12092,7 +12092,7 @@ msgstr "存储卷"
 
 #: src/atbcmder/ui/archive_dlg.py:276 src/atbcmder/ui/archive_dlg.py:465
 msgid "Store"
-msgstr "存储"
+msgstr "仅存储"
 
 msgid "StoreKit unavailable in this environment"
 msgstr "当前环境中 StoreKit 不可用"
@@ -12123,7 +12123,7 @@ msgstr "以左边为准做单向镜像：右侧多出来的文件会被删掉，
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
-msgstr "字符串到文件"
+msgstr "写入字符串到文件"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:98
 msgid "Subject:"
@@ -12288,7 +12288,7 @@ msgstr "同步目录列表"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:375
 msgid "SyncWithExternal"
-msgstr "与外部程序同步"
+msgstr "与外部工具同步"
 
 msgid "Synchronization Completed"
 msgstr "同步完成"
@@ -12473,11 +12473,11 @@ msgstr "表和视图"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:376
 msgid "TabsList"
-msgstr "标签页列表"
+msgstr "显示标签列表"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:377
 msgid "TabsPopup"
-msgstr "弹出标签页菜单"
+msgstr "显示标签弹出窗口"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Tag"
@@ -12925,15 +12925,15 @@ msgstr "显示/隐藏标签栏"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:383
 msgid "ToggleHidden"
-msgstr "切换隐藏"
+msgstr "切换隐藏文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:384
 msgid "ToggleShowHide"
-msgstr "切换显示隐藏"
+msgstr "切换显示/隐藏文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:385
 msgid "ToolBar"
-msgstr "工具栏"
+msgstr "显示工具栏"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 #: src/atbcmder/ui/options/page_toolbar.py:602
@@ -12946,7 +12946,7 @@ msgstr "工具栏自定义"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:386
 msgid "ToolbarRestoreDefault"
-msgstr "工具栏恢复默认"
+msgstr "恢复默认工具栏"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:93
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -13075,7 +13075,7 @@ msgstr "树状视图菜单配置尚未实现。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:388
 msgid "TreeList refresh"
-msgstr "刷新目录树列表"
+msgstr "刷新树列表"
 
 msgid "Trial Expired - Buy Pro"
 msgstr "试用已过期 - 购买 Pro"
@@ -13171,7 +13171,7 @@ msgstr "撤销上次编辑 (⌘Z)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
-msgstr "撤销选择"
+msgstr "撤销上次选择"
 
 msgid "Unencrypted Credentials Warning"
 msgstr "明文凭据安全警告"
@@ -13278,11 +13278,11 @@ msgid "Unmark group by pattern"
 msgstr "按通配符模式取消选择组"
 
 msgid "UnmarkAll"
-msgstr "全部取消标记"
+msgstr "取消选择所有项目"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 msgid "UnmarkEverything"
-msgstr "取消选中全部项目"
+msgstr "取消选择所有内容"
 
 msgid "Unpack archive contents into the active or opposite panel."
 msgstr "将归档文件内容解压至当前活动面板或对面面板。"
@@ -13599,11 +13599,11 @@ msgstr "查看 — 未找到可用程序"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
 msgid "ViewAllImages"
-msgstr "查看全部图片"
+msgstr "查看所有图像"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:403
 msgid "ViewFileDetails"
-msgstr "查看文件详细信息"
+msgstr "查看文件详情"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:601
 #: src/atbcmder/ui/options/page_viewer.py:15

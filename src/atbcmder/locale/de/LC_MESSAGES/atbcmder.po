@@ -151,7 +151,7 @@ msgstr "%s %d passende Artikel"
 
 #: src/atbcmder/ui/file_panel.py:1303
 msgid "%s / %s Free"
-msgstr "%s / %s Kostenlos"
+msgstr "%s / %s frei"
 
 #: src/atbcmder/ui/main_window.py:3355
 msgid "%s Progress"
@@ -927,7 +927,7 @@ msgstr "Aktuelles Verzeichnis hinzufügen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:100
 msgid "Add Current Directory to Hotlist"
-msgstr "Aktuelles Verzeichnis zur Hotlist hinzufügen"
+msgstr "Aktuelles Verzeichnis zu Favoriten hinzufügen"
 
 msgid "Add File Association"
 msgstr "Dateizuordnung hinzufügen"
@@ -968,7 +968,7 @@ msgstr "Neue Verbindung hinzufügen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:5
 msgid "Add current dir to hotlist"
-msgstr "Aktuelles Verzeichnis zur Verzeichnisliste hinzufügen"
+msgstr "Aktuelles Verzeichnis zu Favoriten hinzufügen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:6
 msgid "Add path to command line"
@@ -976,11 +976,11 @@ msgstr "Pfad zur Befehlszeile hinzufügen"
 
 #: src/atbcmder/ui/options/page_hotlist.py:80
 msgid "Add target panel to hotlist entries"
-msgstr "Ziel-Panel zu Hotlist-Einträgen hinzufügen"
+msgstr "Pfad des Zielfensters zu Favoriten hinzufügen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:160
 msgid "Add to Directory Hotlist"
-msgstr "Zur Verzeichnis-Hotlist hinzufügen"
+msgstr "Zu Favoritenverzeichnissen hinzufügen"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
@@ -1030,7 +1030,7 @@ msgstr "Alle Suchdialoge geschlossen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:7
 msgid "AllFileOperations"
-msgstr "Alle Dateioperationen"
+msgstr "Alle Dateioperationen anzeigen"
 
 msgid "Already exists: %s"
 msgstr "Existiert bereits: %s"
@@ -1158,7 +1158,7 @@ msgstr "Anwendung:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
-msgstr "Anwendungen (Apps)"
+msgstr "Anwendungen"
 
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Anwendungen (*.app);;Alle Dateien (*)"
@@ -1514,7 +1514,7 @@ msgstr "Dateien sichern"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:12
 msgid "BackupRestore"
-msgstr "Sichern und Wiederherstellen"
+msgstr "Sicherung wiederherstellen"
 
 #: src/atbcmder/ui/main_window.py:4630
 msgid "Bar Files (*.bar);;All Files (*)"
@@ -1857,15 +1857,15 @@ msgstr "Aufgabe abbrechen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:16
 msgid "CancelCopy"
-msgstr "AbbrechenKopieren"
+msgstr "Kopiervorgang abbrechen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:17
 msgid "CancelFileOperation"
-msgstr "Dateivorgang abbrechen"
+msgstr "Aktuellen Dateivorgang abbrechen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:18
 msgid "CancelFileSearch"
-msgstr "CancelFileSearch"
+msgstr "Dateisuche abbrechen"
 
 #: src/atbcmder/ui/archive_dlg.py:70 src/atbcmder/ui/archive_dlg.py:167
 #: src/atbcmder/ui/sync_dirs_dlg.py:237 src/atbcmder/ui/split_link_dlg.py:65
@@ -2022,7 +2022,7 @@ msgstr "Dateiattribute ändern"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:24
 msgid "ChangePanelRoot"
-msgstr "Stammverzeichnis des Panels öffnen"
+msgstr "Ändern Sie das Panel-Stammverzeichnis"
 
 #: src/atbcmder/ui/options/page_language.py:52
 msgid "Changes apply immediately. Switch back anytime here."
@@ -2073,7 +2073,7 @@ msgstr "Überprüfen Sie den freien Speicherplatz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:26
 msgid "CheckForNewVersion"
-msgstr "Nach neuer Version suchen"
+msgstr "Suchen Sie nach einer neuen Version"
 
 #: src/atbcmder/ui/upgrade_dialog.py:58
 msgid "Checking for updates..."
@@ -2220,7 +2220,7 @@ msgstr "Kundengeheimnis:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
-msgstr "ClientParameter"
+msgstr "Client-Parameter"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:328
 #: src/atbcmder/ui/image_viewer.py:144 src/atbcmder/ui/image_viewer.py:413
@@ -2314,7 +2314,7 @@ msgid "CloseWindow"
 msgstr "Fenster schließen"
 
 msgid "Cloud"
-msgstr "Wolke"
+msgstr "Cloud-Speicher"
 
 msgid "Cloud Drive"
 msgstr "Cloud-Laufwerk"
@@ -2532,7 +2532,7 @@ msgstr "Neuer Vergleich erforderlich"
 #~ msgstr "Vergleich beendet. %d Unterschiede gefunden."
 
 msgid "Complete"
-msgstr "Vollständig"
+msgstr "Abgeschlossen"
 
 msgid "Completed %d archives, %d failed."
 msgstr "%d Archive abgeschlossen, %d fehlgeschlagen."
@@ -2576,7 +2576,7 @@ msgstr "Vertraulich-Stempel"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
-msgstr "Hotlist des Konfigurationsverzeichnisses"
+msgstr "Favoritenverzeichnisse konfigurieren"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -2612,7 +2612,7 @@ msgstr "Konfiguration der Packer"
 
 #: src/atbcmder/ui/main_window.py:1721
 msgid "Configuration of Directory Hotlist"
-msgstr "Konfiguration der Verzeichnisliste"
+msgstr "Favoritenverzeichnisse konfigurieren"
 
 #: src/atbcmder/ui/main_window.py:1712 src/atbcmder/ui/file_panel.py:1397
 msgid "Configuration of Favorite Tabs"
@@ -2645,11 +2645,11 @@ msgstr "Benutzerdefinierte Spalten konfigurieren"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr "Verzeichnis-Hotlist konfigurieren"
+msgstr "Favoritenverzeichnisse konfigurieren"
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
-msgstr "Verzeichnisliste konfigurieren..."
+msgstr "Favoritenverzeichnisse konfigurieren..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:316
 msgid "Configure Directory Sorting"
@@ -2670,7 +2670,7 @@ msgstr "Dateiverknüpfungen konfigurieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:320
 msgid "Configure File Hotlist"
-msgstr "Datei-Hotlist konfigurieren"
+msgstr "Favoritendateien konfigurieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:204
 msgid "Configure File Name Colors"
@@ -2777,7 +2777,7 @@ msgstr ""
 "figurieren."
 
 msgid "Configure directory hotlist"
-msgstr "Verzeichnis-Hotlist konfigurieren"
+msgstr "Favoritenverzeichnisse konfigurieren"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -3265,11 +3265,11 @@ msgstr "Link/Symlink kopieren/verschieben/erstellen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:42
 msgid "CopyByPanel 1"
-msgstr "In linkes Panel kopieren"
+msgstr "Kopieren mit Panel 1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:43
 msgid "CopyByPanel 2"
-msgstr "In rechtes Panel kopieren"
+msgstr "Kopieren mit Panel 2"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:44
 msgid "CopyDetails"
@@ -3277,11 +3277,11 @@ msgstr "Dateidetails kopieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:45
 msgid "CopyDialog"
-msgstr "Kopierdialog anzeigen"
+msgstr "Dialogfeld „Kopieren“ anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:50
 msgid "CopyNames"
-msgstr "Dateinamen kopieren"
+msgstr "Namen kopieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:53
 msgid "CopyProgressCancel"
@@ -3289,11 +3289,11 @@ msgstr "Kopiervorgang abbrechen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:54
 msgid "CopyRightPanel"
-msgstr "In rechtes Panel kopieren"
+msgstr "Rechtes Feld kopieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:56
 msgid "CopyToClipboard"
-msgstr "In die Zwischenablage kopieren"
+msgstr "Auswahl in die Zwischenablage kopieren"
 
 #: src/atbcmder/ui/copy_dialog.py:179
 #: src/atbcmder/ui/options/page_operations.py:150
@@ -3409,7 +3409,7 @@ msgstr "Berichtsdatei konnte nicht geschrieben werden:\n%1"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
-msgstr "Zählen"
+msgstr "Anzahl"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:35
 msgid "Count Directory Content"
@@ -3620,7 +3620,7 @@ msgstr "In die Zwischenablage schneiden"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
-msgstr "In die Zwischenablage ausschneiden"
+msgstr "Ausgewählte Datei in die Zwischenablage ausschneiden"
 
 #~ msgid "DO NOT COPY / 严禁复制"
 #~ msgstr "DO NOT COPY / Nicht kopieren"
@@ -3816,7 +3816,7 @@ msgstr "Ausgewählte Dateien und Ordner löschen."
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
 msgid "Delete..."
-msgstr "Löschen …"
+msgstr "Löschen..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:60
 msgid "DeleteFullFilesList"
@@ -3824,7 +3824,7 @@ msgstr "Vollständige Dateiliste löschen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:61
 msgid "DeleteSelectedFilesList"
-msgstr "DeleteSelectedFilesList"
+msgstr "Liste ausgewählter Dateien löschen"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
@@ -3855,7 +3855,7 @@ msgstr "Alle Elemente abwählen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:484
 msgid "Deselect All with Current Extension"
-msgstr "Deaktivieren Sie „Alle mit aktueller Durchwahl“."
+msgstr "Auswahl aller Dateien mit aktueller Endung aufheben"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:485
 msgid "Deselect All with Current Name"
@@ -3960,16 +3960,18 @@ msgstr "Verzeichnis"
 
 #: src/atbcmder/ui/main_window.py:1433
 msgid "Directory &Hotlist"
-msgstr "&Verzeichnisliste (Hotlist)"
+msgstr "&Favoritenverzeichnisse"
 
 msgid "Directory Already Exists"
 msgstr "Das Verzeichnis existiert bereits"
 
 msgid "Directory Bookmarks (Hotlist)"
-msgstr "Verzeichnis-Lesezeichen (Hotlist)"
+msgstr "Verzeichnis-Lesezeichen (Favoriten)"
 
 msgid "Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"
-msgstr "Verzeichnis-Lesezeichen / Hotlist.\n\nTastenkombination: Strg+D"
+msgstr ""
+"Verzeichnis-Lesezeichen / Favoritenverzeichnisse.\n\nTastenkombi"
+"nation: Ctrl+D"
 
 msgid "Directory History List"
 msgstr "Verzeichnisverlaufsliste"
@@ -3980,11 +3982,11 @@ msgstr "Ordner-Historie.\n\nTastenkürzel: Alt+Down\nZurück: Alt+Left\nVor: Alt
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14
 msgid "Directory Hotlist"
-msgstr "☆-Verzeichnisliste"
+msgstr "Favoritenverzeichnisse"
 
 #: src/atbcmder/ui/options/page_hotlist.py:27
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr "Verzeichnis-Hotlist (Umsortieren per Drag & Drop)"
+msgstr "Favoritenverzeichnisse (Reihenfolge per Drag & Drop ändern)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
@@ -3999,7 +4001,7 @@ msgstr "Verzeichnisbaumansicht"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
-msgstr "Konfiguration der Verzeichnisliste"
+msgstr "Favoritenverzeichnisse konfigurieren"
 
 #~ msgid "Directory not empty"
 #~ msgstr "Verzeichnis nicht leer"
@@ -4019,31 +4021,31 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
-msgstr "VerzeichnisHotlist"
+msgstr "Favoritenverzeichnisse"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:66
 msgid "DirectoryHotlistAdd"
-msgstr "Zur Verzeichnisliste hinzufügen"
+msgstr "Zu Favoritenverzeichnissen hinzufügen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:67
 msgid "DirectoryHotlistConfigure"
-msgstr "Verzeichnisliste konfigurieren"
+msgstr "Favoritenverzeichnisse konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:68
 msgid "DirectoryHotlistExpandAll"
-msgstr "Verzeichnisliste vollständig aufklappen"
+msgstr "Alle Favoritenverzeichnisse ausklappen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:69
 msgid "DirectoryHotlistInsert"
-msgstr "In Verzeichnisliste einfügen"
+msgstr "In Favoritenverzeichnisse einfügen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:70
 msgid "DirectoryHotlistRefresh"
-msgstr "Verzeichnisliste aktualisieren"
+msgstr "Favoritenverzeichnisse aktualisieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:71
 msgid "DirectoryHotlistSortBy"
-msgstr "Verzeichnisliste sortieren"
+msgstr "Favoritenverzeichnisse sortieren"
 
 #: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
@@ -4146,7 +4148,7 @@ msgstr "Festplattenbelegung analysieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
-msgstr "DiskOperation"
+msgstr "Festplattenbetrieb"
 
 msgid "Dismiss dialog"
 msgstr "Dialog schließen"
@@ -4303,7 +4305,7 @@ msgstr ""
 "bzuschließen"
 
 msgid "Drive"
-msgstr "Fahren"
+msgstr "Laufwerk"
 
 msgid "Drive and Volume Selector"
 msgstr "Laufwerks- und Lautstärkeauswahl"
@@ -4528,31 +4530,31 @@ msgstr "Bearbeiten …"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:80
 msgid "EditCopy"
-msgstr "Kopieren"
+msgstr "Auswahl kopieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:81
 msgid "EditCut"
-msgstr "Ausschneiden"
+msgstr "Schnittauswahl"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:82
 msgid "EditNew"
-msgstr "Neu"
+msgstr "Neue Datei erstellen und bearbeiten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:83
 msgid "EditPaste"
-msgstr "Einfügen"
+msgstr "Aus der Zwischenablage einfügen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:84
 msgid "EditPlainText"
-msgstr "Klartext bearbeiten"
+msgstr "Als einfachen Text bearbeiten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:85
 msgid "EditRedo"
-msgstr "Wiederholen"
+msgstr "Letzte Aktion wiederholen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:87
 msgid "EditUndo"
-msgstr "Rückgängig"
+msgstr "Letzte Aktion rückgängig machen"
 
 #: src/atbcmder/ui/main_window.py:2224 src/atbcmder/ui/main_window.py:2249
 #: src/atbcmder/ui/options/page_hotkeys.py:602
@@ -4583,7 +4585,7 @@ msgstr "Medien auswerfen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:89
 msgid "EjectDisk"
-msgstr "EjectDisk"
+msgstr "Diskette auswerfen"
 
 #~ msgid "Elevated Operation"
 #~ msgstr "Erweiterte Operation"
@@ -4624,15 +4626,15 @@ msgstr "Größenbasierte Protokollrotation aktivieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:90
 msgid "EnableMaximizeWindow"
-msgstr "EnableMaximizeWindow"
+msgstr "Aktivieren Sie „Fenster maximieren“."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:91
 msgid "EnableMinimizeWindow"
-msgstr "EnableMinimizeWindow"
+msgstr "Aktivieren Sie „Fenster minimieren“."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:92
 msgid "EnableRestoreWindow"
-msgstr "EnableRestoreWindow"
+msgstr "Aktivieren Sie das Wiederherstellungsfenster"
 
 #: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Enabled"
@@ -4868,7 +4870,7 @@ msgstr "Ausführbare Dateien (*.exe);;Alle Dateien (*)"
 #: src/atbcmder/ui/quick_view_panel.py:276
 #: src/atbcmder/ui/quick_view_panel.py:279
 msgid "Execute"
-msgstr "  Ausführen"
+msgstr "Ausführen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:188
 msgid "Execute DOS Command"
@@ -4936,7 +4938,7 @@ msgstr "Anwendung beenden (F10 / Fn+F10 unter macOS)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:97
 msgid "ExitGracefully"
-msgstr "Sauber beenden"
+msgstr "Beenden Sie die Anwendung ordnungsgemäß"
 
 msgid "Expand All"
 msgstr "Alles erweitern"
@@ -4947,7 +4949,7 @@ msgstr "Erweitern Sie „Alle Verzeichnisse“."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:162
 msgid "Expand All in Directory Hotlist"
-msgstr "Alle Einträge der Verzeichnisliste aufklappen"
+msgstr "Alle Favoritenverzeichnisse ausklappen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:468
 msgid "Expand Tag"
@@ -4955,7 +4957,7 @@ msgstr "Tag erweitern"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:98
 msgid "ExpandAll"
-msgstr "Alles erweitern"
+msgstr "Erweitern Sie „Alle Verzeichnisse“."
 
 #~ msgid ""
 #~ "Explore more features: File Archiving (File → Pack Files...), Fu"
@@ -5092,7 +5094,7 @@ msgstr "In Verzeichnis extrahieren:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:101
 msgid "ExtractFilesFromArchive"
-msgstr "ExtractFilesFromArchive"
+msgstr "Extrahieren Sie Dateien aus dem Archiv"
 
 msgid "Extracted Presentation Text"
 msgstr "Extrahierter Präsentationstext"
@@ -5476,7 +5478,7 @@ msgstr "Dateizuordnungen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:108
 msgid "FileInfo"
-msgstr "FileInfo"
+msgstr "Dateiinformationen anzeigen"
 
 #: src/atbcmder/ui/options/page_hotlist.py:104
 #: src/atbcmder/ui/options/page_plugins.py:98
@@ -5485,7 +5487,7 @@ msgstr "Dateinamenstil:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:112
 msgid "FilenameList"
-msgstr "Dateinamenliste"
+msgstr "Dateinamenliste anzeigen"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -5618,27 +5620,27 @@ msgstr "Filter:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
-msgstr "FilterByDate"
+msgstr "Dateien nach Datum filtern"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:114
 msgid "FilterByExt"
-msgstr "FilterByExt"
+msgstr "Filtern Sie Dateien nach Erweiterung"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:115
 msgid "FilterByName"
-msgstr "FilterByName"
+msgstr "Filtern Sie Dateien nach Namen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:116
 msgid "FilterByPattern"
-msgstr "FilterByPattern"
+msgstr "Filtern Sie Dateien nach Muster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:117
 msgid "FilterClear"
-msgstr "FilterClear"
+msgstr "Dateifilter löschen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:46
 msgid "Find"
-msgstr "Finden"
+msgstr "Suchen"
 
 #: src/atbcmder/ui/multi_rename.py:90 src/atbcmder/ui/multi_rename.py:330
 msgid "Find & Replace"
@@ -5714,11 +5716,11 @@ msgstr "Suchen..."
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:359
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1024
 msgid "Find:"
-msgstr "Finden:"
+msgstr "Suchen:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:118
 msgid "FindDupes"
-msgstr "Doppelte Dateien suchen"
+msgstr "Suchen Sie nach doppelten Dateien"
 
 msgid "Finish"
 msgstr "Fertig"
@@ -6004,7 +6006,7 @@ msgstr "Vollbild (F11)"
 
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
-msgstr "Hotlist-Struktur beim Öffnen vollständig ausklappen"
+msgstr "Favoritenbaum beim Öffnen vollständig ausklappen"
 
 msgid "GB"
 msgstr "GB"
@@ -6269,11 +6271,11 @@ msgstr "Google OAuth Client Secret (oder über GOOGLE_CLIENT_SECRET)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
-msgstr "Gehe zur nächsten Datei"
+msgstr "Gehen Sie zur nächsten Datei"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:138
 msgid "GotoPrevFile"
-msgstr "GehezuVorherigeDatei"
+msgstr "Gehen Sie zur vorherigen Datei"
 
 msgid "Grant Access"
 msgstr "Zugriff gewähren"
@@ -6330,7 +6332,7 @@ msgstr "Nach Kategorie gruppieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:139
 msgid "GroupRename"
-msgstr "Gruppe umbenennen"
+msgstr "Gruppe mit mehreren Umbenennungen"
 
 #: src/atbcmder/ui/main_window.py:5531
 msgid "Grouping applied"
@@ -6484,7 +6486,7 @@ msgstr "Gastgeber ist erforderlich."
 #: src/atbcmder/ui/connection_manager_dialog.py:126
 #: src/atbcmder/ui/network_connection_dialog.py:84
 msgid "Host:"
-msgstr "Gastgeber:"
+msgstr "Server:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:591
 msgid "Hotkey Context:"
@@ -6665,7 +6667,7 @@ msgstr "Eingabedatei:"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:95
 msgid "Insensitive"
-msgstr "Unempfindlich"
+msgstr "Groß-/Kleinschreibung ignorieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:244
 msgid "Insert File Entry"
@@ -6673,7 +6675,7 @@ msgstr "Dateieintrag einfügen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:163
 msgid "Insert into Directory Hotlist"
-msgstr "In Verzeichnisliste einfügen"
+msgstr "In Favoritenverzeichnisse einfügen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:150
 msgid "InsertFileEntry"
@@ -6712,7 +6714,7 @@ msgstr "Installationsfehler"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:153
 msgid "InstallDSXPlugin"
-msgstr "InstallDSXPlugin"
+msgstr "Installieren Sie das DSX-Plugin"
 
 msgid "Installed Applications"
 msgstr "Installierte Anwendungen"
@@ -6754,7 +6756,7 @@ msgstr "Interner Befehl"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
-msgstr "InternalViewer"
+msgstr "Öffnen Sie den internen Viewer"
 
 msgid "Invalid Destination"
 msgstr "Ungültiges Ziel"
@@ -6797,7 +6799,7 @@ msgstr "Editor aufrufen"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
-msgstr "Artikel"
+msgstr "Elemente"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:224
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1001
@@ -6961,7 +6963,7 @@ msgstr "Linkes Datum"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
-msgstr "Offene Laufwerke gelassen"
+msgstr "Laufwerksliste (linkes Fenster)"
 
 msgid "Left Size"
 msgstr "Linke Größe"
@@ -7150,11 +7152,11 @@ msgstr "Tabs aus Favoriten laden"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:158
 msgid "LoadSelectionFromFile"
-msgstr "Auswahlliste aus Datei laden"
+msgstr "Auswahl aus Datei laden"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:160
 msgid "LoadTabs"
-msgstr "Tabs laden"
+msgstr "Tabs aus Datei laden"
 
 msgid "Loaded %1 applications."
 msgstr "%1 Anwendungen geladen."
@@ -7235,7 +7237,7 @@ msgstr "Protokollfenster gelöscht"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:161
 msgid "LogCmdLineParameters"
-msgstr "LogCmdLineParameters"
+msgstr "Befehlszeilenparameter protokollieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:256
 msgid "Logging Setup"
@@ -7243,7 +7245,7 @@ msgstr "Protokolleinstellungen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:162
 msgid "LoggingSetup"
-msgstr "LoggingSetup"
+msgstr "Protokolleinstellungen"
 
 #: src/atbcmder/ui/options/page_fileview.py:133
 msgid "Long datetime format:"
@@ -7287,7 +7289,7 @@ msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
-msgstr "Hauptsächlich"
+msgstr "Hauptfenster"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
@@ -7317,7 +7319,7 @@ msgstr "Markieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
-msgstr "Aktuelle Durchwahl markieren"
+msgstr "Dateien mit aktueller Endung markieren"
 
 #~ msgid "Mark Unmark All"
 #~ msgstr "Markieren Sie „Markierung für alle aufheben“."
@@ -7360,31 +7362,31 @@ msgstr "Gruppe nach Muster markieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:171
 msgid "MarkEverything"
-msgstr "Alles markieren"
+msgstr "Wählen Sie Alles aus"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:172
 msgid "MarkExtension check"
-msgstr "MarkExtension-Prüfung"
+msgstr "Nach Erweiterung auswählen (Ankreuzen)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:173
 msgid "MarkExtension uncheck"
-msgstr "MarkExtension deaktivieren"
+msgstr "Nach Erweiterung auswählen (Deaktivieren)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:177
 msgid "MarkMarkAll minus"
-msgstr "Alle markieren (minus)"
+msgstr "Alle Elemente abwählen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "Alle markieren (plus)"
+msgstr "Wählen Sie „Alle Elemente“ aus"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
-msgstr "MarkMarkGroup"
+msgstr "Wählen Sie Gruppe aus"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:182
 msgid "MarkUnMarkAll"
-msgstr "Alle auswählen / abwählen umschalten"
+msgstr "Alle Elemente abwählen"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -7396,7 +7398,7 @@ msgstr "Anfang vergleichen"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr "Streichholzetui"
+msgstr "Groß-/Kleinschreibung beachten"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -7428,11 +7430,11 @@ msgstr "Passen Sie nur ganze Wörter an"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:183
 msgid "MatchInSelection"
-msgstr "MatchInSelection"
+msgstr "Übereinstimmung in der Auswahl"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:184
 msgid "MatchPattern"
-msgstr "MatchPattern"
+msgstr "Übereinstimmungsmuster"
 
 msgid "Matched modification time"
 msgstr "Passende Änderungszeit"
@@ -8048,15 +8050,15 @@ msgstr "Weiter ▶"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
-msgstr "NextField"
+msgstr "Gehen Sie zum nächsten Feld"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:203
 msgid "NextSelected"
-msgstr "NextSelected"
+msgstr "Gehen Sie zum nächsten ausgewählten Element"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:206
 msgid "NextView"
-msgstr "NextView"
+msgstr "Wechseln Sie in den nächsten Ansichtsmodus"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:988
@@ -8259,7 +8261,7 @@ msgstr "Kein Titel ausgewählt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
-msgstr "Kein Filter"
+msgstr "Dateifilter löschen"
 
 msgid "Nominal"
 msgstr "Nominell"
@@ -8753,7 +8755,7 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:152
 #: src/atbcmder/ui/split_link_dlg.py:344
 msgid "Operation"
-msgstr "Betrieb"
+msgstr "Vorgang"
 
 #: src/atbcmder/ui/main_window.py:3448
 msgid "Operation Failed"
@@ -8801,11 +8803,11 @@ msgstr "Operations-Viewer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:215
 msgid "OperationsConfig"
-msgstr "OperationsConfig"
+msgstr "Konfiguration von Dateioperationen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:217
 msgid "OperationsPanel"
-msgstr "OperationsPanel"
+msgstr "Operationspanel anzeigen"
 
 #: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
 #: src/atbcmder/ui/archive_dlg.py:474
@@ -8824,47 +8826,47 @@ msgstr "Optionen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:225
 msgid "OptionsDirectory SortCheck"
-msgstr "Verzeichnissortierung und Prüfeinstellungen"
+msgstr "Verzeichnissortierung konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:229
 msgid "OptionsFileHotlist"
-msgstr "OptionsFileHotlist"
+msgstr "Favoritendateien konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:235
 msgid "OptionsIgnoreList"
-msgstr "OptionsIgnoreList"
+msgstr "Ignorierliste konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
-msgstr "OptionsLeftPanel"
+msgstr "Linkes Panel konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:240
 msgid "OptionsMisc"
-msgstr "OptionenVerschiedenes"
+msgstr "Verschiedene Optionen konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:241
 msgid "OptionsPanel"
-msgstr "OptionsPanel"
+msgstr "Dateipanels konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:243
 msgid "OptionsPreview"
-msgstr "OptionenVorschau"
+msgstr "Vorschau konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:244
 msgid "OptionsRightPanel"
-msgstr "OptionsRightPanel"
+msgstr "Rechtes Panel konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:245
 msgid "OptionsTabs"
-msgstr "OptionsTabs"
+msgstr "Tabs konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:248
 msgid "OptionsTree"
-msgstr "OptionsTree"
+msgstr "Strukturansicht konfigurieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:249
 msgid "OptionsView"
-msgstr "OptionsView"
+msgstr "Ansichtsoptionen konfigurieren"
 
 msgid "Orange"
 msgstr "Orange"
@@ -9107,7 +9109,7 @@ msgstr "Überwachung pausieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
-msgstr "PauseKopieren"
+msgstr "Kopiervorgang unterbrechen"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:367
 msgid "Paused"
@@ -9277,7 +9279,7 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1778
 msgid "Preferences..."
-msgstr "Präferenzen..."
+msgstr "Einstellungen..."
 
 msgid "Presentation contains no slides."
 msgstr "Die Präsentation enthält keine Folien."
@@ -9319,11 +9321,11 @@ msgstr "Zurück (P)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:255
 msgid "PrevField"
-msgstr "VorherigesFeld"
+msgstr "Gehen Sie zum vorherigen Feld"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:258
 msgid "PrevView"
-msgstr "VorherigeAnsicht"
+msgstr "Wechseln Sie in den vorherigen Ansichtsmodus"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
@@ -9430,7 +9432,7 @@ msgid "Private Key:"
 msgstr "Privater Schlüssel:"
 
 msgid "Pro"
-msgstr "Profi"
+msgstr "Pro"
 
 msgid "Process Name"
 msgstr "Prozessname"
@@ -9591,19 +9593,19 @@ msgstr "Schnellansicht (Vorschau)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:262
 msgid "QuickFilter checkAll"
-msgstr "Schnellfilter: Alle aktivieren"
+msgstr "Schnellfilter: Alle markieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:263
 msgid "QuickFilter uncheckAll"
-msgstr "Schnellfilter: Alle abwählen"
+msgstr "Schnellfilter: Alle deaktivieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:266
 msgid "QuickSearch checkAll"
-msgstr "Schnellsuche: Alle aktivieren"
+msgstr "Schnellsuche: Alle markieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:267
 msgid "QuickSearch uncheckAll"
-msgstr "QuickSearch alle Häkchen entfernen"
+msgstr "Schnellsuche: Deaktivieren Sie „Alle“."
 
 msgid "RAM"
 msgstr "RAM"
@@ -9741,7 +9743,7 @@ msgstr "Aktives Panel aktualisieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
-msgstr "Verzeichnisliste aktualisieren"
+msgstr "Favoritenverzeichnisse aktualisieren"
 
 msgid "Refresh Interval"
 msgstr "Aktualisierungsintervall"
@@ -9781,7 +9783,7 @@ msgstr "Bedienfeld aktualisieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:271
 msgid "RefreshNoClear"
-msgstr "AktualisierenNeinKlar"
+msgstr "Aktualisieren, ohne die Auswahl zu löschen"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:75
 #: src/atbcmder/ui/universal_viewer/search_bar.py:180
@@ -9880,14 +9882,14 @@ msgstr "Entfernen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:315
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr "Ungültige Einträge aus Verzeichnisliste entfernen"
+msgstr "Nicht mehr vorhandene Verzeichnisse aus Favoriten entfernen"
 
 msgid "Remove Watermark"
 msgstr "Wasserzeichen entfernen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
-msgstr "Entfernen Sie irrelevante Verzeichnis-Hotlists"
+msgstr "Nicht mehr vorhandene Verzeichnisse aus Favoriten entfernen"
 
 #: src/atbcmder/ui/main_window.py:1219 src/atbcmder/ui/main_window.py:1990
 #: src/atbcmder/ui/dialogs.py:251 src/atbcmder/ui/dialogs.py:303
@@ -9946,7 +9948,7 @@ msgstr "Ausgewählte Datei oder Ordner direkt umbenennen."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
-msgstr "RenameNoDialog"
+msgstr "Datei direkt umbenennen"
 
 #: src/atbcmder/ui/editor/status_bar.py:138
 #: src/atbcmder/ui/editor/status_bar.py:376
@@ -10132,7 +10134,7 @@ msgstr "Sortierreihenfolge umkehren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:277
 msgid "ReverseOrder"
-msgstr "ReverseOrder"
+msgstr "Sortierreihenfolge umkehren"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:282
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
@@ -10140,7 +10142,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "10 Sekunden zurückspulen (Linkspfeil)"
 
 msgid "Right"
-msgstr "Richtig"
+msgstr "Rechts"
 
 msgid "Right Date"
 msgstr "Rechtes Datum"
@@ -10150,7 +10152,7 @@ msgstr "Rechtes Datum"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
-msgstr "Rechte Laufwerke öffnen"
+msgstr "Laufwerksliste (rechtes Fenster)"
 
 msgid "Right Size"
 msgstr "Rechte Größe"
@@ -10227,7 +10229,7 @@ msgstr "Skript ausführen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:280
 msgid "Run Terminal"
-msgstr "Führen Sie das Terminal aus"
+msgstr "Terminal öffnen"
 
 msgid "Run a complete comparison before synchronizing."
 msgstr ""
@@ -10479,7 +10481,7 @@ msgstr "Mit Codierung speichern"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:286
 msgid "SaveCommandLine"
-msgstr "SaveCommandLine"
+msgstr "Befehlszeilenverlauf speichern"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:287
 msgid "SaveFilePosition"
@@ -10491,11 +10493,11 @@ msgstr "Aktuelle Auswahl speichern"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:289
 msgid "SaveSelectionToFile"
-msgstr "Auswahlliste in Datei speichern"
+msgstr "Auswahl in Datei speichern"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:291
 msgid "SaveTabs"
-msgstr "Tabs speichern"
+msgstr "Alle Registerkarten speichern"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
@@ -10719,11 +10721,11 @@ msgstr "Suche:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:294
 msgid "SearchInNext"
-msgstr "SearchInNext"
+msgstr "Suchen Sie im nächsten Element"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:295
 msgid "SearchInPrev"
-msgstr "SearchInPrev"
+msgstr "Im vorherigen Element suchen"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
@@ -10799,7 +10801,7 @@ msgstr "Wählen Sie „Alle Elemente“ aus"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:262
 msgid "Select All with Current Extension"
-msgstr "Wählen Sie „Alle mit aktueller Durchwahl“ aus"
+msgstr "Alle Dateien mit aktueller Endung auswählen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:263
 msgid "Select All with Current Name"
@@ -10833,10 +10835,10 @@ msgid ""
 " star icon above the panel, or press %s to quickly bookmark and "
 "jump to frequently used directories."
 msgstr ""
-"Wählen Sie in der Menüleiste Befehle → Verzeichnis-Hotlist aus, "
-"klicken Sie auf das Sternsymbol über dem Bedienfeld oder drücken"
-" Sie %s, um schnell Lesezeichen zu setzen und zu häufig verwende"
-"ten Verzeichnissen zu springen."
+"Wählen Sie in der Menüleiste Befehle → Favoritenverzeichnisse, k"
+"licken Sie auf den Stern über dem Dateifenster oder drücken Sie "
+"%s, um häufig genutzte Verzeichnisse schnell zu merken und zu öf"
+"fnen."
 
 msgid ""
 "Select Commands → Go to Parent Directory from the menu bar, pres"
@@ -11141,11 +11143,11 @@ msgid "Select the target directory on the right"
 msgstr "Zielverzeichnis auf der rechten Seite auswählen"
 
 msgid "SelectAll"
-msgstr "Alles auswählen"
+msgstr "Wählen Sie „Alle Dateien“ aus"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 msgid "SelectSave"
-msgstr "Wählen Sie Speichern"
+msgstr "Auswahlstatus speichern"
 
 #: src/atbcmder/ui/main_window.py:5613
 msgid "Selected"
@@ -11235,11 +11237,11 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
-msgstr "Per E-Mail senden"
+msgstr "Ausgewählte per E-Mail senden"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:94
 msgid "Sensitive"
-msgstr "Empfindlich"
+msgstr "Groß-/Kleinschreibung beachten"
 
 #: src/atbcmder/ui/options/page_toolbar.py:239
 msgid "Separator"
@@ -11341,7 +11343,7 @@ msgstr "Legen Sie die Farbe des Dateinamens fest"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:301
 msgid "SetAllFileProperties"
-msgstr "SetAllFileProperties"
+msgstr "Legen Sie alle Dateieigenschaften fest"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:302
 msgid "SetBookmarks"
@@ -11349,23 +11351,23 @@ msgstr "Lesezeichen setzen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:304
 msgid "SetExportCommand"
-msgstr "SetExportCommand"
+msgstr "Exportbefehl festlegen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:307
 msgid "SetHomeDir"
-msgstr "Als Home-Verzeichnis festlegen"
+msgstr "Home-Verzeichnis festlegen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:308
 msgid "SetImportCommand"
-msgstr "SetImportCommand"
+msgstr "Legen Sie den Importbefehl fest"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:309
 msgid "SetLocale"
-msgstr "Sprache/Region festlegen"
+msgstr "Legen Sie das Anwendungsgebietsschema fest"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:310
 msgid "SetMarkSelection"
-msgstr "SetMarkSelection"
+msgstr "Markieren Sie die Auswahl"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:311
 msgid "SetNewDir"
@@ -11381,7 +11383,7 @@ msgstr "Pfad aus Verlauf festlegen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:314
 msgid "SetPathFromPanel"
-msgstr "Pfad aus gegenüberliegendem Panel festlegen"
+msgstr "Legen Sie den Pfad im Bedienfeld fest"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:315
 msgid "SetRelativePath"
@@ -11400,7 +11402,7 @@ msgid "Setup Plugins"
 msgstr "Plugins einrichten"
 
 msgid "Share"
-msgstr "Teilen"
+msgstr "Anteil"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -11420,7 +11422,7 @@ msgstr "Tastaturkürzel-Konflikt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:316
 msgid "ShortcutBar"
-msgstr "ShortcutBar"
+msgstr "Shortcut-Leiste anzeigen"
 
 #: src/atbcmder/ui/main_window.py:1243
 msgid "Show &File Properties"
@@ -11504,7 +11506,7 @@ msgstr "Verzeichnisverlauf anzeigen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:158
 msgid "Show Directory Hotlist"
-msgstr "Verzeichnis-Hotlist anzeigen"
+msgstr "Favoritenverzeichnisse anzeigen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:414
 msgid "Show Directory Tree Panel"
@@ -11717,7 +11719,7 @@ msgstr "Verzeichnisverlauf anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:64
 msgid "Show directory hotlist"
-msgstr "Verzeichnis-Hotlist anzeigen"
+msgstr "Favoritenverzeichnisse anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:75
 msgid "Show drive list"
@@ -11801,7 +11803,7 @@ msgstr "Passwort anzeigen"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
-msgstr "Pfad im Hotlist-Popup anzeigen"
+msgstr "Pfad im Favoriten-Menü anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
@@ -11863,7 +11865,7 @@ msgstr "Anzeigen:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:318
 msgid "ShowCheckBoxes"
-msgstr "CheckBoxen anzeigen"
+msgstr "Kontrollkästchen anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:320
 msgid "ShowContextMenu"
@@ -11871,23 +11873,23 @@ msgstr "Kontextmenü anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:321
 msgid "ShowCopyDialog"
-msgstr "ShowCopyDialog"
+msgstr "Dialogfeld „Kopieren“ anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:322
 msgid "ShowCustomFieldsDialog"
-msgstr "ShowCustomFieldsDialog"
+msgstr "Dialogfeld „Benutzerdefinierte Felder“ anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:323
 msgid "ShowDifferences"
-msgstr "Unterschiede anzeigen"
+msgstr "Unterschiede zeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:326
 msgid "ShowExtendedByPattern"
-msgstr "ShowExtendedByPattern"
+msgstr "Erweiterte Auswahl nach Muster anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:327
 msgid "ShowExtendedView"
-msgstr "ShowExtendedView"
+msgstr "Erweiterte Ansicht anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:328
 msgid "ShowFilter"
@@ -11895,11 +11897,11 @@ msgstr "Filter anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:329
 msgid "ShowFolderInfo"
-msgstr "OrdnerInfo anzeigen"
+msgstr "Ordnerinformationen anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:331
 msgid "ShowHorizontalTab"
-msgstr "ShowHorizontalTab"
+msgstr "Horizontale Tabs anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:334
 msgid "ShowMessage"
@@ -11907,51 +11909,51 @@ msgstr "Nachricht anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:335
 msgid "ShowMouseMessage"
-msgstr "ShowMouseMessage"
+msgstr "Mausnachricht anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:336
 msgid "ShowMoveDialog"
-msgstr "ShowMoveDialog"
+msgstr "Dialog zum Verschieben anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:337
 msgid "ShowNewTabDialog"
-msgstr "ShowNewTabDialog"
+msgstr "Dialogfeld „Neuer Tab“ anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:338
 msgid "ShowOptions"
-msgstr "ShowOptions"
+msgstr "Optionsdialog anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:339
 msgid "ShowPanel"
-msgstr "ShowPanel"
+msgstr "Panel anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:340
 msgid "ShowPath"
-msgstr "ShowPath"
+msgstr "Pfad anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:341
 msgid "ShowProgressBar"
-msgstr "ShowProgressBar"
+msgstr "Fortschrittsbalken anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:343
 msgid "ShowRenameDialog"
-msgstr "ShowRenameDialog"
+msgstr "Dialogfeld „Umbenennen“ anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:345
 msgid "ShowString"
-msgstr "ShowString"
+msgstr "Zeichenfolge anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:348
 msgid "ShowTabBar"
-msgstr "ShowTabBar"
+msgstr "Tab-Leiste anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:351
 msgid "ShowTreePanel"
-msgstr "ShowTreePanel"
+msgstr "Baumfenster anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:352
 msgid "ShowVerticalTabs"
-msgstr "ShowVerticalTabs"
+msgstr "Vertikale Tabs anzeigen"
 
 msgid "Showing extracted text preview for legacy format (%s)."
 msgstr ""
@@ -12081,7 +12083,7 @@ msgstr "Absteigend sortieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:165
 msgid "Sort Directory Hotlist"
-msgstr "Verzeichnis-Hotlist sortieren"
+msgstr "Favoritenverzeichnisse sortieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:453
 msgid "Sort Folders First"
@@ -12178,11 +12180,11 @@ msgstr "Sortieren..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:353
 msgid "SortBy"
-msgstr "Sortieren nach"
+msgstr "Sortieren nach..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:355
 msgid "SortByByDefault"
-msgstr "SortByByDefault"
+msgstr "Nach Standard sortieren"
 
 #: src/atbcmder/ui/options/page_fileview.py:121
 msgid "Sorted"
@@ -12262,7 +12264,7 @@ msgstr "In Dateien aufteilen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:367
 msgid "SplitToFiles"
-msgstr "SplitToFiles"
+msgstr "In Dateien aufteilen"
 
 #: src/atbcmder/ui/split_link_dlg.py:304
 msgid "Splitting file..."
@@ -12364,7 +12366,7 @@ msgstr "Stoppen Sie den Kopiervorgang"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
-msgstr "StopCopy"
+msgstr "Stoppen Sie den Kopiervorgang"
 
 msgid "Stopping operation…"
 msgstr "Vorgang wird angehalten…"
@@ -12411,7 +12413,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
-msgstr "StringToFile"
+msgstr "String in Datei schreiben"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:98
 msgid "Subject:"
@@ -12573,11 +12575,11 @@ msgstr "Zielverzeichnis mit Quelle synchronisieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:372
 msgid "SyncDirList"
-msgstr "SyncDirList"
+msgstr "Verzeichnisliste synchronisieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:375
 msgid "SyncWithExternal"
-msgstr "SyncWithExternal"
+msgstr "Mit externem Tool synchronisieren"
 
 msgid "Synchronization Completed"
 msgstr "Synchronisierung abgeschlossen"
@@ -12719,18 +12721,20 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
-msgstr "SCHWANZ"
+msgstr "VERFOLGEN"
 
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "Tab '%s' ist gesperrt. Wirklich schließen?"
 
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr ""
-"Tab (Panel wechseln), Strg+R (Aktualisieren), Strg+D (Verzeichni"
-"sliste)"
+"Tab (Fenster wechseln), Ctrl+R (aktualisieren), Ctrl+D (Favorite"
+"nverzeichnisse)"
 
 msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (Panel wechseln), ⌘R (Aktualisieren), ⌘D (Verzeichnisliste)"
+msgstr ""
+"Tab (Fenster wechseln), ⌘R (aktualisieren), ⌘D (Favoritenverzeic"
+"hnisse)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -12767,11 +12771,11 @@ msgstr "Tabellen und Ansichten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:376
 msgid "TabsList"
-msgstr "Tab-Liste"
+msgstr "Registerkartenliste anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:377
 msgid "TabsPopup"
-msgstr "Tab-Popupmenü"
+msgstr "Tabs-Popup anzeigen"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Tag"
@@ -12784,11 +12788,11 @@ msgstr "Tag erweitern"
 #: src/atbcmder/ui/universal_viewer/dialog.py:99
 #: src/atbcmder/ui/universal_viewer/dialog.py:165
 msgid "Tail (F5)"
-msgstr "Dateiende verfolgen (F5)"
+msgstr "Ende verfolgen (F5)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:252
 msgid "Tail mode active (auto-refresh)"
-msgstr "Tail-Modus aktiv (automatische Aktualisierung)"
+msgstr "Verfolgen aktiv (automatische Aktualisierung)"
 
 msgid ""
 "Take a quick 2-minute tour to learn the essential dual-panel ope"
@@ -13168,7 +13172,7 @@ msgstr "Schalten Sie den Systemstatus in der Symbolleiste um"
 #: src/atbcmder/ui/universal_viewer/dialog.py:100
 #: src/atbcmder/ui/universal_viewer/dialog.py:166
 msgid "Toggle Tail Mode (F5)"
-msgstr "Tail-Modus umschalten (F5)"
+msgstr "Dateiende verfolgen ein/aus (F5)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:90
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
@@ -13252,15 +13256,15 @@ msgstr "Tabs-Leiste umschalten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:383
 msgid "ToggleHidden"
-msgstr "ToggleAusgeblendet"
+msgstr "Versteckte Dateien umschalten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:384
 msgid "ToggleShowHide"
-msgstr "ToggleShowHide"
+msgstr "Schalten Sie Dateien ein-/ausblenden um"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:385
 msgid "ToolBar"
-msgstr "Symbolleiste"
+msgstr "Symbolleiste anzeigen"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 #: src/atbcmder/ui/options/page_toolbar.py:602
@@ -13273,7 +13277,7 @@ msgstr "Anpassung der Symbolleiste"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:386
 msgid "ToolbarRestoreDefault"
-msgstr "ToolbarRestoreDefault"
+msgstr "Standardsymbolleiste wiederherstellen"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:93
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -13405,7 +13409,7 @@ msgstr "Konfiguration für Baumansicht-Menüs ist noch nicht verfügbar."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:388
 msgid "TreeList refresh"
-msgstr "TreeList-Aktualisierung"
+msgstr "Baumliste aktualisieren"
 
 msgid "Trial Expired - Buy Pro"
 msgstr "Testversion abgelaufen – Pro kaufen"
@@ -13499,7 +13503,7 @@ msgstr "Letzte Auswahl rückgängig machen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
-msgstr "Auswahl rückgängig machen"
+msgstr "Letzte Auswahl rückgängig machen"
 
 msgid "Unencrypted Credentials Warning"
 msgstr "Warnung vor unverschlüsselten Anmeldedaten"
@@ -13583,7 +13587,7 @@ msgstr "Unbekannter Titel"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:95
 msgid "Unmark Current Extension"
-msgstr "Markieren Sie die aktuelle Erweiterung"
+msgstr "Markierung der Dateien mit aktueller Endung aufheben"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:394
 msgid "Unmark all files"
@@ -13606,11 +13610,11 @@ msgid "Unmark group by pattern"
 msgstr "Gruppenmarkierung nach Muster aufheben"
 
 msgid "UnmarkAll"
-msgstr "Alle Markierung aufheben"
+msgstr "Alle Elemente abwählen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 msgid "UnmarkEverything"
-msgstr "Alle Markierungen aufheben"
+msgstr "Alles abwählen"
 
 msgid "Unpack archive contents into the active or opposite panel."
 msgstr "Archivinhalt in das aktive oder gegenüberliegende Panel entpacken."
@@ -13925,18 +13929,18 @@ msgstr "Ansicht – Kein Handler gefunden"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
 msgid "ViewAllImages"
-msgstr "AlleBilder anzeigen"
+msgstr "Alle Bilder anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:403
 msgid "ViewFileDetails"
-msgstr "ViewFileDetails"
+msgstr "Dateidetails anzeigen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:601
 #: src/atbcmder/ui/options/page_viewer.py:15
 #: src/atbcmder/ui/universal_viewer/dialog.py:74
 #: src/atbcmder/ui/universal_viewer/dialog.py:156
 msgid "Viewer"
-msgstr "Schnellansicht"
+msgstr "Betrachter"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:250
 msgid "Viewer configuration"
@@ -16115,7 +16119,7 @@ msgstr "Ausgeblendete Symbolleistenschaltflächen anzeigen"
 
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
-msgstr "Zur Verzeichnisliste hinzugefügt: %s"
+msgstr "Zu Favoritenverzeichnissen hinzugefügt: %s"
 
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."

@@ -131,7 +131,7 @@ msgid "%s %d matching items"
 msgstr "%s %d عناصر متطابقة"
 
 msgid "%s / %s Free"
-msgstr "%s / %s مجاني"
+msgstr "%s / %s متاح"
 
 msgid "%s Progress"
 msgstr "تقدم %s"
@@ -161,7 +161,7 @@ msgid "&Apply"
 msgstr "طبّق"
 
 msgid "&Cancel"
-msgstr "ألغِ"
+msgstr "إل&غاء"
 
 msgid "&Close"
 msgstr "أغلق"
@@ -284,7 +284,7 @@ msgid "&Replace..."
 msgstr "&استبدال..."
 
 msgid "&Reset"
-msgstr "صفّر"
+msgstr "إعادة &تعيين"
 
 msgid "&Reset Zoom"
 msgstr "&إعادة ضبط التكبير/التصغير"
@@ -528,7 +528,7 @@ msgid "A directory with that name already exists."
 msgstr "يوجد دليل بهذا الاسم بالفعل."
 
 msgid "A dual-pane file manager for macOS."
-msgstr "مدير ملفات مزدوج الجزء لنظام التشغيل macOS."
+msgstr "مدير ملفات بلوحتين لنظام macOS."
 
 msgid "A path changed since comparison. Compare again before synchronizing."
 msgstr "تغير المسار منذ المقارنة. قارن مرة أخرى قبل المزامنة."
@@ -759,7 +759,7 @@ msgid "Add Current Directory"
 msgstr "إضافة الدليل الحالي"
 
 msgid "Add Current Directory to Hotlist"
-msgstr "أضف الدليل الحالي إلى القائمة الساخنة"
+msgstr "إضافة المجلد الحالي إلى المفضلة"
 
 msgid "Add File Association"
 msgstr "إضافة اقتران الملف"
@@ -792,16 +792,16 @@ msgid "Add a new connection"
 msgstr "إضافة اتصال جديد"
 
 msgid "Add current dir to hotlist"
-msgstr "إضافة دير الحالي إلى القائمة الساخنة"
+msgstr "إضافة المجلد الحالي إلى المفضلة"
 
 msgid "Add path to command line"
 msgstr "إضافة مسار إلى سطر الأوامر"
 
 msgid "Add target panel to hotlist entries"
-msgstr "أضف اللوحة المستهدفة إلى إدخالات القائمة الساخنة"
+msgstr "إضافة مسار اللوحة الهدف إلى المفضلة"
 
 msgid "Add to Directory Hotlist"
-msgstr "أضف إلى قائمة الدليل الساخنة"
+msgstr "إضافة إلى المجلدات المفضلة"
 
 msgid "Add to selection"
 msgstr "أضف إلى الاختيار"
@@ -837,7 +837,7 @@ msgid "All search dialogs closed"
 msgstr "تم إغلاق كافة مربعات حوار البحث"
 
 msgid "AllFileOperations"
-msgstr "AllFileOperations"
+msgstr "إظهار كافة عمليات الملف"
 
 msgid "Already exists: %s"
 msgstr "موجود بالفعل: %s"
@@ -966,7 +966,7 @@ msgid "Apply"
 msgstr "طبّق"
 
 msgid "Apply Crop"
-msgstr "تطبيق المحاصيل"
+msgstr "تطبيق الاقتصاص"
 
 msgid "Apply File Attributes"
 msgstr "تطبيق سمات الملف"
@@ -981,7 +981,7 @@ msgid "Apply shell command to file"
 msgstr "قم بتطبيق أمر Shell على الملف"
 
 msgid "ApplyFileAttr"
-msgstr "ApplyFileAttr"
+msgstr "تطبيق سمات الملف"
 
 msgid "Archive"
 msgstr "أرشيف"
@@ -1005,7 +1005,7 @@ msgid "Archive to extract:"
 msgstr "الأرشيف لاستخراج:"
 
 msgid "Archives"
-msgstr "المحفوظات"
+msgstr "الأرشيفات"
 
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
@@ -1235,7 +1235,7 @@ msgid "Backup Files"
 msgstr "ملفات النسخ الاحتياطي"
 
 msgid "BackupRestore"
-msgstr "استعادة النسخ الاحتياطي"
+msgstr "استعادة النسخة الاحتياطية"
 
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr "ملفات الشريط (*.bar)؛؛كافة الملفات (*)"
@@ -1330,7 +1330,7 @@ msgid "Beginning (name must start with first typed character)"
 msgstr "البداية (يجب أن يبدأ الاسم بالحرف المكتوب أولاً)"
 
 msgid "Benchmark"
-msgstr "المعيار"
+msgstr "اختبار الأداء"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "وضع المقارنة الثنائية: تم تعطيل التحرير والدمج."
@@ -1408,7 +1408,7 @@ msgid "Buffer size (bytes):"
 msgstr "حجم المخزن المؤقت (بايت):"
 
 msgid "Building Flat View..."
-msgstr "منظر المبنى مسطح..."
+msgstr "جارٍ إنشاء العرض المسطّح..."
 
 msgid "Buttons bar configuration"
 msgstr "تكوين شريط الأزرار"
@@ -1501,7 +1501,7 @@ msgid "Calculation cancelled"
 msgstr "تم إلغاء الحساب"
 
 msgid "Cancel"
-msgstr "ألغِ"
+msgstr "إلغاء"
 
 msgid "Cancel Close"
 msgstr "إلغاء إغلاق"
@@ -1522,10 +1522,10 @@ msgid "Cancel Task"
 msgstr "إلغاء المهمة"
 
 msgid "CancelCopy"
-msgstr "إلغاء نسخ"
+msgstr "إلغاء عملية النسخ"
 
 msgid "CancelFileOperation"
-msgstr "CancelFileOperation"
+msgstr "إلغاء عملية الملف الحالية"
 
 msgid "CancelFileSearch"
 msgstr "إلغاء البحث عن الملفات"
@@ -1646,10 +1646,10 @@ msgid "Change to root"
 msgstr "التغيير إلى الجذر"
 
 msgid "ChangeFileAttr"
-msgstr "ChangeFileAttr"
+msgstr "تغيير سمات الملف"
 
 msgid "ChangePanelRoot"
-msgstr "ChangePanelRoot"
+msgstr "تغيير الدليل الجذر للوحة"
 
 msgid "Changes apply immediately. Switch back anytime here."
 msgstr "تنطبق التغييرات على الفور. التبديل مرة أخرى في أي وقت هنا."
@@ -1685,7 +1685,7 @@ msgid "Check free space"
 msgstr "تحقق من المساحة الحرة"
 
 msgid "CheckForNewVersion"
-msgstr "CheckForNewVersion"
+msgstr "التحقق من وجود الإصدار الجديد"
 
 msgid "Checking for updates..."
 msgstr "جارٍ التحقق من وجود تحديثات..."
@@ -1754,7 +1754,7 @@ msgid "Cleanup was incomplete: %1"
 msgstr "لم تكتمل عملية التنظيف: %1"
 
 msgid "Clear"
-msgstr "واضح"
+msgstr "مسح"
 
 msgid "Clear All Selections"
 msgstr "مسح كافة التحديدات"
@@ -1868,7 +1868,7 @@ msgid "Close the directory synchronization dialog"
 msgstr "أغلق مربع حوار مزامنة الدليل"
 
 msgid "CloseWindow"
-msgstr "CloseWindow"
+msgstr "إغلاق النافذة"
 
 msgid "Cloud"
 msgstr "سحابة"
@@ -1877,7 +1877,7 @@ msgid "Cloud Drive"
 msgstr "محرك السحابة"
 
 msgid "CmdLineInPath"
-msgstr "كمدلينينباث"
+msgstr "سطر الأوامر في المسار الحالي"
 
 msgid "CocoaPods Caches"
 msgstr "ذاكرة التخزين المؤقت لـ CocoaPods"
@@ -1886,7 +1886,7 @@ msgid "Collapse All"
 msgstr "طي الكل"
 
 msgid "Color Tags (macOS)"
-msgstr "علامات الألوان (نظام التشغيل MacOS)"
+msgstr "علامات الألوان (نظام التشغيل macOS)"
 
 msgid "Color Theme"
 msgstr "موضوع اللون"
@@ -2018,10 +2018,10 @@ msgid "Compare — %s ↔ %s"
 msgstr "قارن — %s ↔ %s"
 
 msgid "CompareFileEntries"
-msgstr "ComparFileEntries"
+msgstr "مقارنة إدخالات الملف"
 
 msgid "CompareFiles"
-msgstr "قارن الملفات"
+msgstr "مقارنة الملفات"
 
 msgid "Comparing file content: %s"
 msgstr "مقارنة محتوى الملف: %s"
@@ -2077,7 +2077,7 @@ msgid "Confidential Stamp"
 msgstr "ختم سري"
 
 msgid "Config Directory Hot List"
-msgstr "القائمة الساخنة لدليل التكوين"
+msgstr "إعداد المجلدات المفضلة"
 
 msgid "Configuration"
 msgstr "التكوين"
@@ -2109,7 +2109,7 @@ msgid "Configuration of Archivers"
 msgstr "تكوين المحفوظات"
 
 msgid "Configuration of Directory Hotlist"
-msgstr "تكوين القائمة الساخنة للدليل"
+msgstr "إعداد المجلدات المفضلة"
 
 msgid "Configuration of Favorite Tabs"
 msgstr "تكوين علامات التبويب المفضلة"
@@ -2133,10 +2133,10 @@ msgid "Configure Custom Columns"
 msgstr "تكوين الأعمدة المخصصة"
 
 msgid "Configure Directory Hotlist"
-msgstr "تكوين القائمة الساخنة للدليل"
+msgstr "إعداد المجلدات المفضلة"
 
 msgid "Configure Directory Hotlist..."
-msgstr "تكوين القائمة الساخنة للدليل..."
+msgstr "إعداد المجلدات المفضلة..."
 
 msgid "Configure Directory Sorting"
 msgstr "تكوين فرز الدليل"
@@ -2151,7 +2151,7 @@ msgid "Configure File Associations"
 msgstr "تكوين اقترانات الملفات"
 
 msgid "Configure File Hotlist"
-msgstr "تكوين قائمة الملفات الساخنة"
+msgstr "إعداد الملفات المفضلة"
 
 msgid "Configure File Name Colors"
 msgstr "تكوين ألوان اسم الملف"
@@ -2233,7 +2233,7 @@ msgstr ""
 "ات المكونات الإضافية."
 
 msgid "Configure directory hotlist"
-msgstr "تكوين القائمة الساخنة للدليل"
+msgstr "إعداد المجلدات المفضلة"
 
 msgid "Configure..."
 msgstr "تكوين..."
@@ -2377,7 +2377,7 @@ msgid "Convert Case:"
 msgstr "تحويل الحالة:"
 
 msgid "Copied"
-msgstr "منقول"
+msgstr "تم النسخ"
 
 msgid "Copy"
 msgstr "نسخ"
@@ -2621,28 +2621,28 @@ msgid "Copy/Move/Create link/symlink"
 msgstr "نسخ/نقل/إنشاء رابط/ارتباط رمزي"
 
 msgid "CopyByPanel 1"
-msgstr "كوبي باي بانل 1"
+msgstr "انسخ باستخدام اللوحة 1"
 
 msgid "CopyByPanel 2"
-msgstr "كوبي باي بانل 2"
+msgstr "انسخ باستخدام اللوحة 2"
 
 msgid "CopyDetails"
-msgstr "تفاصيل النسخ"
+msgstr "نسخ تفاصيل الملف"
 
 msgid "CopyDialog"
-msgstr "CopyDialog"
+msgstr "إظهار مربع حوار النسخ"
 
 msgid "CopyNames"
-msgstr "أسماء النسخ"
+msgstr "نسخ الأسماء"
 
 msgid "CopyProgressCancel"
-msgstr "نسخ التقدم إلغاء"
+msgstr "إلغاء تقدم النسخ"
 
 msgid "CopyRightPanel"
-msgstr "CopyRightPanel"
+msgstr "انسخ اللوحة اليمنى"
 
 msgid "CopyToClipboard"
-msgstr "CopyToClipboard"
+msgstr "نسخ المحدد إلى الحافظة"
 
 msgid "Correct links"
 msgstr "الروابط الصحيحة"
@@ -2739,7 +2739,7 @@ msgid "Could not write report file:\n%1"
 msgstr "تعذّرت كتابة ملف التقرير:\n%1"
 
 msgid "Count"
-msgstr "عد"
+msgstr "العدد"
 
 msgid "Count Directory Content"
 msgstr "عد محتوى الدليل"
@@ -2836,7 +2836,7 @@ msgid "Critical"
 msgstr "حرجة"
 
 msgid "Crop"
-msgstr "المحاصيل"
+msgstr "اقتصاص"
 
 msgid "Crop & Transform"
 msgstr "المحاصيل والتحويل"
@@ -2860,7 +2860,7 @@ msgstr ""
 "+Tab (علامة التبويب التالية)"
 
 msgid "Cu&t"
-msgstr "قص & ر"
+msgstr "&قص"
 
 msgid "Current color"
 msgstr "اللون الحالي"
@@ -2899,7 +2899,7 @@ msgid "Custom time range"
 msgstr "فترة مخصصة"
 
 msgid "Cut"
-msgstr "قطع"
+msgstr "قص"
 
 msgid "Cut Selected to Clipboard"
 msgstr "قص المحدد إلى الحافظة"
@@ -2911,7 +2911,7 @@ msgid "Cut to clipboard"
 msgstr "قطع إلى الحافظة"
 
 msgid "CutToClipboard"
-msgstr "CutToClipboard"
+msgstr "قص المحدد إلى الحافظة"
 
 #~ msgid "DO NOT COPY / 严禁复制"
 #~ msgstr "لا تنسخ / 严禁复制"
@@ -3187,10 +3187,10 @@ msgid "Directory Already Exists"
 msgstr "الدليل موجود بالفعل"
 
 msgid "Directory Bookmarks (Hotlist)"
-msgstr "الإشارات المرجعية للدليل (القائمة الساخنة)"
+msgstr "إشارات المجلدات (المفضلة)"
 
 msgid "Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"
-msgstr "الإشارات المرجعية للدليل / القائمة الساخنة.\n\nالاختصار: Ctrl+D"
+msgstr "إشارات المجلدات / المجلدات المفضلة.\n\nالاختصار: Ctrl+D"
 
 msgid "Directory History List"
 msgstr "قائمة تاريخ الدليل"
@@ -3202,7 +3202,7 @@ msgid "Directory Hotlist"
 msgstr "المجلدات المفضلة"
 
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr "القائمة الساخنة للدليل (إعادة الترتيب عن طريق السحب والإسقاط)"
+msgstr "المجلدات المفضلة (أعد الترتيب بالسحب والإفلات)"
 
 msgid "Directory Playlist"
 msgstr "قائمة تشغيل الدليل"
@@ -3214,7 +3214,7 @@ msgid "Directory Tree View"
 msgstr "عرض شجرة الدليل"
 
 msgid "Directory hotlist configuration"
-msgstr "تكوين القائمة الساخنة للدليل"
+msgstr "إعداد المجلدات المفضلة"
 
 #~ msgid "Directory not empty"
 #~ msgstr "الدليل ليس فارغا"
@@ -3231,25 +3231,25 @@ msgid ""
 msgstr "تدعم مزامنة الدليل حاليًا مسارات نظام الملفات المحلية فقط:\n%s"
 
 msgid "DirectoryHotlist"
-msgstr "قائمة الدليل الساخنة"
+msgstr "المجلدات المفضلة"
 
 msgid "DirectoryHotlistAdd"
-msgstr "إضافة قائمة الدليل الساخنة"
+msgstr "إضافة إلى المجلدات المفضلة"
 
 msgid "DirectoryHotlistConfigure"
-msgstr "دليلHotlistConfigure"
+msgstr "إعداد المجلدات المفضلة"
 
 msgid "DirectoryHotlistExpandAll"
-msgstr "دليل Hotlistتوسيع الكل"
+msgstr "توسيع الكل في المجلدات المفضلة"
 
 msgid "DirectoryHotlistInsert"
-msgstr "DirectoryHotlistInsert"
+msgstr "إدراج في المجلدات المفضلة"
 
 msgid "DirectoryHotlistRefresh"
-msgstr "تحديث قائمة الدليل الساخن"
+msgstr "تحديث المجلدات المفضلة"
 
 msgid "DirectoryHotlistSortBy"
-msgstr "دليل القائمة الساخنة فرز حسب"
+msgstr "فرز المجلدات المفضلة"
 
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
 msgstr "DirectoryLoader: لا يوجد برنامج تشغيل مسجل للنظام '%s'"
@@ -3339,7 +3339,7 @@ msgid "Disk usage analyzer"
 msgstr "محلل استخدام القرص"
 
 msgid "DiskOperation"
-msgstr "عملية القرص"
+msgstr "تشغيل القرص"
 
 msgid "Dismiss dialog"
 msgstr "تجاهل مربع الحوار"
@@ -3477,7 +3477,7 @@ msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "اسحب \"ATBCmder\" إلى القائمة\nأعلاه لإكمال التفويض"
 
 msgid "Drive"
-msgstr "قيادة"
+msgstr "محرك الأقراص"
 
 msgid "Drive and Volume Selector"
 msgstr "محرك الأقراص وحجم محدد"
@@ -3669,25 +3669,25 @@ msgid "Edit..."
 msgstr "تحرير..."
 
 msgid "EditCopy"
-msgstr "تحرير نسخة"
+msgstr "نسخ التحديد"
 
 msgid "EditCut"
-msgstr "تحرير قطع"
+msgstr "قطع التحديد"
 
 msgid "EditNew"
-msgstr "تحرير جديد"
+msgstr "إنشاء وتحرير ملف جديد"
 
 msgid "EditPaste"
-msgstr "تحريرلصق"
+msgstr "لصق من الحافظة"
 
 msgid "EditPlainText"
-msgstr "تحرير نص عادي"
+msgstr "تحرير كنص عادي"
 
 msgid "EditRedo"
-msgstr "تحريرإعادة"
+msgstr "إعادة الإجراء الأخير"
 
 msgid "EditUndo"
-msgstr "تعديلتراجع"
+msgstr "التراجع عن الإجراء الأخير"
 
 msgid "Editor"
 msgstr "محرر"
@@ -3738,13 +3738,13 @@ msgid "Enable size-based log rotation"
 msgstr "تمكين تدوير السجل على أساس الحجم"
 
 msgid "EnableMaximizeWindow"
-msgstr "EnableMaximizeWindow"
+msgstr "تمكين تكبير النافذة"
 
 msgid "EnableMinimizeWindow"
-msgstr "تمكينMinimizeWindow"
+msgstr "تمكين تصغير النافذة"
 
 msgid "EnableRestoreWindow"
-msgstr "تمكينRestoreWindow"
+msgstr "تمكين استعادة النافذة"
 
 msgid "Enabled"
 msgstr "ممكّن"
@@ -3946,13 +3946,13 @@ msgstr ""
 "سرعة.\nاستخدم الأسهم لأعلى/لأسفل لسجل الأوامر."
 
 msgid "ExecuteDOSCommand"
-msgstr "تنفيذ DOSCommand"
+msgstr "تنفيذ أمر DOS"
 
 msgid "Executed"
 msgstr "تم تنفيذه"
 
 msgid "Existing:"
-msgstr "القائمة:"
+msgstr "الموجود:"
 
 msgid "Exit"
 msgstr "خروج"
@@ -3976,7 +3976,7 @@ msgid "Exit application (F10 / Fn+F10 on macOS)"
 msgstr "الخروج من التطبيق (F10 / Fn+F10 على نظام التشغيل macOS)"
 
 msgid "ExitGracefully"
-msgstr "خروجبرشاقة"
+msgstr "الخروج من التطبيق بأمان"
 
 msgid "Expand All"
 msgstr "قم بتوسيع الكل"
@@ -3985,13 +3985,13 @@ msgid "Expand All Directories"
 msgstr "قم بتوسيع كافة الدلائل"
 
 msgid "Expand All in Directory Hotlist"
-msgstr "قم بتوسيع الكل في القائمة الساخنة للدليل"
+msgstr "توسيع الكل في المجلدات المفضلة"
 
 msgid "Expand Tag"
 msgstr "قم بتوسيع العلامة"
 
 msgid "ExpandAll"
-msgstr "توسيع الكل"
+msgstr "قم بتوسيع كافة الدلائل"
 
 #~ msgid ""
 #~ "Explore more features: File Archiving (File → Pack Files...), Fu"
@@ -4419,16 +4419,16 @@ msgid "File: %s"
 msgstr "الملف: %s"
 
 msgid "FileAssoc"
-msgstr "FileAssoc"
+msgstr "جمعيات الملفات"
 
 msgid "FileInfo"
-msgstr "معلومات الملف"
+msgstr "إظهار معلومات الملف"
 
 msgid "Filename style:"
 msgstr "نمط اسم الملف:"
 
 msgid "FilenameList"
-msgstr "قائمة اسم الملف"
+msgstr "عرض قائمة أسماء الملفات"
 
 msgid "Files"
 msgstr "ملفات"
@@ -4538,19 +4538,19 @@ msgid "Filter:"
 msgstr "عامل التصفية:"
 
 msgid "FilterByDate"
-msgstr "FilterByDate"
+msgstr "تصفية الملفات حسب التاريخ"
 
 msgid "FilterByExt"
-msgstr "FilterByExt"
+msgstr "تصفية الملفات حسب الامتداد"
 
 msgid "FilterByName"
-msgstr "FilterByName"
+msgstr "تصفية الملفات حسب الاسم"
 
 msgid "FilterByPattern"
-msgstr "FilterByPattern"
+msgstr "تصفية الملفات حسب النمط"
 
 msgid "FilterClear"
-msgstr "تصفية واضحة"
+msgstr "مسح عامل تصفية الملفات"
 
 msgid "Find"
 msgstr "بحث"
@@ -4607,7 +4607,7 @@ msgid "Find:"
 msgstr "البحث عن:"
 
 msgid "FindDupes"
-msgstr "FindDupes"
+msgstr "البحث عن الملفات المكررة"
 
 msgid "Finish"
 msgstr "إنهاء"
@@ -4631,7 +4631,7 @@ msgid "First split file must end with .001 extension."
 msgstr "يجب أن ينتهي الملف المقسم الأول بامتداد .001."
 
 msgid "Fit"
-msgstr "صالح"
+msgstr "ملاءمة"
 
 msgid "Fit height"
 msgstr "الارتفاع المناسب"
@@ -4674,7 +4674,7 @@ msgstr ""
 #~ msgstr "فليب ه"
 
 msgid "Flip Horizontal"
-msgstr "الوجه الأفقي"
+msgstr "قلب أفقي"
 
 #~ msgid "Flip V"
 #~ msgstr "فليب الخامس"
@@ -4836,7 +4836,7 @@ msgid "Fullscreen (F11)"
 msgstr "ملء الشاشة (F11)"
 
 msgid "Fully expand hotlist tree on open"
-msgstr "قم بتوسيع شجرة القائمة الساخنة بالكامل عند الفتح"
+msgstr "توسيع شجرة المفضلة بالكامل عند الفتح"
 
 msgid "GB"
 msgstr "GB"
@@ -4877,7 +4877,7 @@ msgid ""
 "ithout restart."
 msgstr ""
 "مفتاح التشغيل السريع العالمي لإظهار أو إخفاء النافذة الرئيسية.\n"
-"على نظام التشغيل MacOS: Ctrl=⌘Command، Alt=⌥Option، Meta=⌃Contro"
+"على نظام التشغيل macOS: Ctrl=⌘Command، Alt=⌥Option، Meta=⌃Contro"
 "l.\nيسري مفعوله على الفور دون إعادة التشغيل."
 
 msgid "Go Up One Directory"
@@ -5043,10 +5043,10 @@ msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
 msgstr "سر عميل Google OAuth (أو عبر GOOGLE_CLIENT_SECRET)"
 
 msgid "GotoNextFile"
-msgstr "GotoNextFile"
+msgstr "انتقل إلى الملف التالي"
 
 msgid "GotoPrevFile"
-msgstr "GotoPrevFile"
+msgstr "انتقل إلى الملف السابق"
 
 msgid "Grant Access"
 msgstr "منح الوصول"
@@ -5091,7 +5091,7 @@ msgid "Group by category"
 msgstr "تجميع حسب الفئة"
 
 msgid "GroupRename"
-msgstr "إعادة تسمية المجموعة"
+msgstr "مجموعة إعادة تسمية متعددة"
 
 msgid "Grouping applied"
 msgstr "تم تطبيق التجميع"
@@ -5142,7 +5142,7 @@ msgid "Help — ATBCmder"
 msgstr "مساعدة — ATBCmder"
 
 msgid "Hex (2)"
-msgstr "هيكس (2)"
+msgstr "ست عشري (2)"
 
 msgid "Hex View"
 msgstr "عرض سداسي عشري"
@@ -5230,7 +5230,7 @@ msgid "How do you want to handle this?"
 msgstr "كيف تريد التعامل مع هذا؟"
 
 msgid "ICoConfig"
-msgstr "ICoConfig"
+msgstr "تكوين الأيقونة"
 
 msgid "Icon Configuration"
 msgstr "تكوين الأيقونة"
@@ -5356,16 +5356,16 @@ msgid "Input File:"
 msgstr "ملف الإدخال:"
 
 msgid "Insensitive"
-msgstr "غير حساس"
+msgstr "غير حساس لحالة الأحرف"
 
 msgid "Insert File Entry"
 msgstr "إدراج إدخال الملف"
 
 msgid "Insert into Directory Hotlist"
-msgstr "أدخل في القائمة الساخنة للدليل"
+msgstr "إدراج في المجلدات المفضلة"
 
 msgid "InsertFileEntry"
-msgstr "InsertFileEntry"
+msgstr "إدراج إدخال الملف"
 
 msgid "Insights & Recommendations:"
 msgstr "الملاحظات والتوصيات:"
@@ -5392,7 +5392,7 @@ msgid "Install Error"
 msgstr "خطأ في التثبيت"
 
 msgid "InstallDSXPlugin"
-msgstr "InstallDSXPlugin"
+msgstr "تثبيت البرنامج المساعد DSX"
 
 msgid "Installed Applications"
 msgstr "التطبيقات المثبتة"
@@ -5428,7 +5428,7 @@ msgid "Internal command"
 msgstr "أمر داخلي"
 
 msgid "InternalViewer"
-msgstr "عارض داخلي"
+msgstr "افتح العارض الداخلي"
 
 msgid "Invalid Destination"
 msgstr "وجهة غير صالحة"
@@ -5516,7 +5516,7 @@ msgid "Keywords:"
 msgstr "الكلمات الرئيسية:"
 
 msgid "LF (Unix / macOS)"
-msgstr "إل إف (يونيكس / ماك أو إس)"
+msgstr "LF (Unix / macOS)"
 
 msgid "Label:"
 msgstr "التسمية:"
@@ -5531,7 +5531,7 @@ msgid "Language:"
 msgstr "اللغة:"
 
 msgid "Last"
-msgstr "الاخير"
+msgstr "الأخير"
 
 msgid "Last Accessed:"
 msgstr "آخر دخول:"
@@ -5578,7 +5578,7 @@ msgid "Left Date"
 msgstr "التاريخ الأيسر"
 
 msgid "Left Open Drives"
-msgstr "محركات الأقراص المفتوحة اليسرى"
+msgstr "قائمة الأقراص (اللوحة اليسرى)"
 
 msgid "Left Size"
 msgstr "الحجم الأيسر"
@@ -5736,10 +5736,10 @@ msgid "Load tabs from Favorite Tabs"
 msgstr "تحميل علامات التبويب من علامات التبويب المفضلة"
 
 msgid "LoadSelectionFromFile"
-msgstr "تحميل التحديد من الملف"
+msgstr "تحميل التحديد من ملف"
 
 msgid "LoadTabs"
-msgstr "تحميل علامات التبويب"
+msgstr "تحميل علامات التبويب من الملف"
 
 msgid "Loaded %1 applications."
 msgstr "تم تحميل %1 تطبيق."
@@ -5799,7 +5799,7 @@ msgid "Log window cleared"
 msgstr "تم مسح نافذة السجل"
 
 msgid "LogCmdLineParameters"
-msgstr "LogCmdLineParameters"
+msgstr "تسجيل معلمات سطر الأوامر"
 
 msgid "Logging Setup"
 msgstr "إعداد التسجيل"
@@ -5838,7 +5838,7 @@ msgid "MD5:"
 msgstr "MD5:"
 
 msgid "Main"
-msgstr "الرئيسية"
+msgstr "النافذة الرئيسية"
 
 msgid "Make Directory"
 msgstr "جعل الدليل"
@@ -5859,7 +5859,7 @@ msgid "Map Network Drive"
 msgstr "خريطة محرك الشبكة"
 
 msgid "Mark"
-msgstr "مارك"
+msgstr "تحديد"
 
 msgid "Mark Current Extension"
 msgstr "وضع علامة على الامتداد الحالي"
@@ -5895,40 +5895,40 @@ msgid "Mark group by pattern"
 msgstr "وضع علامة على المجموعة حسب النمط"
 
 msgid "MarkEverything"
-msgstr "مارك كل شيء"
+msgstr "حدد كل شيء"
 
 msgid "MarkExtension check"
-msgstr "فحص مارك اكستينشن"
+msgstr "اختر حسب الامتداد (تحقق)"
 
 msgid "MarkExtension uncheck"
-msgstr "قم بإلغاء تحديد MarkExtension"
+msgstr "التحديد حسب الامتداد (إلغاء التحديد)"
 
 msgid "MarkMarkAll minus"
-msgstr "MarkMarkAll ناقص"
+msgstr "قم بإلغاء تحديد كافة العناصر"
 
 msgid "MarkMarkAll plus"
-msgstr "MarkMarkAll زائد"
+msgstr "حدد كافة العناصر"
 
 msgid "MarkMarkGroup"
-msgstr "ماركماركجروب"
+msgstr "حدد المجموعة"
 
 msgid "MarkUnMarkAll"
-msgstr "MarkUnMarkAll"
+msgstr "قم بإلغاء تحديد كافة العناصر"
 
 #~ msgid "Mask"
 #~ msgstr "القالب"
 
 msgid "Match Beginning"
-msgstr "بداية المباراة"
+msgstr "مطابقة البداية"
 
 msgid "Match Case"
-msgstr "حالة المباراة"
+msgstr "مطابقة حالة الأحرف"
 
 msgid "Match Ending"
-msgstr "نهاية المباراة"
+msgstr "مطابقة النهاية"
 
 msgid "Match Pattern"
-msgstr "نمط المباراة"
+msgstr "مطابقة النمط"
 
 msgid "Match beginning of filename"
 msgstr "تطابق بداية اسم الملف"
@@ -5943,10 +5943,10 @@ msgid "Match whole words only"
 msgstr "مطابقة الكلمات الكاملة فقط"
 
 msgid "MatchInSelection"
-msgstr "MatchInSelection"
+msgstr "مطابقة في التحديد"
 
 msgid "MatchPattern"
-msgstr "MatchPattern"
+msgstr "مطابقة النمط"
 
 msgid "Matched modification time"
 msgstr "وقت التعديل المطابق"
@@ -6181,7 +6181,7 @@ msgid "Move/Rename files (F6 / Fn+F6 on macOS)"
 msgstr "نقل/إعادة تسمية الملفات (F6 / Fn+F6 على نظام التشغيل macOS)"
 
 msgid "Moved"
-msgstr "انتقل"
+msgstr "تم النقل"
 
 msgid "Moved to Trash. Search again to refresh folder sizes."
 msgstr "تم النقل إلى سلة المهملات. أعد البحث لتحديث أحجام المجلدات."
@@ -6391,7 +6391,7 @@ msgid "Next in History"
 msgstr "التالي في التاريخ"
 
 msgid "Next match (F3)"
-msgstr "المباراة القادمة (F3)"
+msgstr "التطابق التالي (F3)"
 
 msgid "Next tab"
 msgstr "علامة التبويب التالية"
@@ -6409,13 +6409,13 @@ msgstr "التالي ◀"
 #~ msgstr "التالي ◀ (ن)"
 
 msgid "NextField"
-msgstr "الحقل التالي"
+msgstr "انتقل إلى الحقل التالي"
 
 msgid "NextSelected"
-msgstr "التاليمحدد"
+msgstr "انتقل إلى العنصر المحدد التالي"
 
 msgid "NextView"
-msgstr "العرض التالي"
+msgstr "قم بالتبديل إلى وضع العرض التالي"
 
 msgid "Night Theme"
 msgstr "موضوع الليل"
@@ -6436,7 +6436,7 @@ msgid "No Font Loaded"
 msgstr "لم يتم تحميل الخط"
 
 msgid "No Matches"
-msgstr "لا يوجد مباريات"
+msgstr "لا توجد تطابقات"
 
 msgid "No Remnants"
 msgstr "لا توجد ملفات متبقية"
@@ -6552,7 +6552,7 @@ msgstr ""
 "ث بشكل أعمق..."
 
 msgid "No matches"
-msgstr "لا توجد مباريات"
+msgstr "لا توجد تطابقات"
 
 msgid "No matching split parts found."
 msgstr "لم يتم العثور على أجزاء منقسمة مطابقة."
@@ -6585,7 +6585,7 @@ msgid "No track selected"
 msgstr "لم يتم تحديد أي مسار"
 
 msgid "NoFilter"
-msgstr "NoFilter"
+msgstr "مسح عامل تصفية الملفات"
 
 msgid "Nominal"
 msgstr "الاسمية"
@@ -7044,10 +7044,10 @@ msgid "Operations Viewer"
 msgstr "عارض العمليات"
 
 msgid "OperationsConfig"
-msgstr "تكوين العمليات"
+msgstr "تكوين عمليات الملف"
 
 msgid "OperationsPanel"
-msgstr "OperationsPanel"
+msgstr "عرض لوحة العمليات"
 
 msgid "Optional (ZIP only)"
 msgstr "اختياري (الرمز البريدي فقط)"
@@ -7059,37 +7059,37 @@ msgid "Options"
 msgstr "خيارات"
 
 msgid "OptionsDirectory SortCheck"
-msgstr "خيارات دليل الفرز"
+msgstr "تكوين فرز الدليل"
 
 msgid "OptionsFileHotlist"
-msgstr "OptionsFileHotlist"
+msgstr "إعداد الملفات المفضلة"
 
 msgid "OptionsIgnoreList"
-msgstr "OptionsIgnoreList"
+msgstr "تكوين قائمة التجاهل"
 
 msgid "OptionsLeftPanel"
-msgstr "OptionsLeftPanel"
+msgstr "تكوين اللوحة اليسرى"
 
 msgid "OptionsMisc"
-msgstr "خيارات متنوعة"
+msgstr "تكوين خيارات متنوعة"
 
 msgid "OptionsPanel"
-msgstr "OptionsPanel"
+msgstr "تكوين اللوحات"
 
 msgid "OptionsPreview"
-msgstr "معاينة الخيارات"
+msgstr "تكوين المعاينة"
 
 msgid "OptionsRightPanel"
-msgstr "OptionsRightPanel"
+msgstr "تكوين اللوحة اليمنى"
 
 msgid "OptionsTabs"
-msgstr "OptionsTabs"
+msgstr "تكوين علامات التبويب"
 
 msgid "OptionsTree"
-msgstr "شجرة الخيارات"
+msgstr "تكوين طريقة عرض الشجرة"
 
 msgid "OptionsView"
-msgstr "عرض الخيارات"
+msgstr "تكوين خيارات العرض"
 
 msgid "Orange"
 msgstr "برتقالي"
@@ -7140,7 +7140,7 @@ msgid "PID"
 msgstr "PID"
 
 msgid "Pack"
-msgstr "حزمة"
+msgstr "ضغط"
 
 msgid "Pack Files"
 msgstr "حزمة الملفات"
@@ -7168,7 +7168,7 @@ msgid "Packed"
 msgstr "معبأة"
 
 msgid "Packer"
-msgstr "باكر"
+msgstr "أداة الضغط"
 
 msgid "Packer configuration"
 msgstr "تكوين باكر"
@@ -7258,7 +7258,7 @@ msgid "Pattern:"
 msgstr "النمط:"
 
 msgid "Pause"
-msgstr "وقفة"
+msgstr "إيقاف مؤقت"
 
 msgid "Pause Copy Operation"
 msgstr "إيقاف عملية النسخ مؤقتًا"
@@ -7267,7 +7267,7 @@ msgid "Pause Monitoring"
 msgstr "إيقاف المراقبة مؤقتًا"
 
 msgid "PauseCopy"
-msgstr "نسخة مؤقتة"
+msgstr "إيقاف عملية النسخ مؤقتًا"
 
 msgid "Paused"
 msgstr "متوقف مؤقتًا"
@@ -7306,7 +7306,7 @@ msgid "Placement:"
 msgstr "التنسيب:"
 
 msgid "Play"
-msgstr "العب"
+msgstr "تشغيل"
 
 msgid "Play / Pause"
 msgstr "تشغيل / إيقاف مؤقت"
@@ -7426,10 +7426,10 @@ msgid "Prev (P)"
 msgstr "السابق (ف)"
 
 msgid "PrevField"
-msgstr "الحقل السابق"
+msgstr "انتقل إلى الحقل السابق"
 
 msgid "PrevView"
-msgstr "العرض السابق"
+msgstr "قم بالتبديل إلى وضع العرض السابق"
 
 msgid "Preview"
 msgstr "معاينة"
@@ -7483,7 +7483,7 @@ msgid "Previous item preserved at: %s"
 msgstr "تم حفظ العنصر السابق في: %s"
 
 msgid "Previous match (Shift+F3)"
-msgstr "المباراة السابقة (Shift+F3)"
+msgstr "التطابق السابق (Shift+F3)"
 
 msgid "Previous tab"
 msgstr "علامة التبويب السابقة"
@@ -7510,7 +7510,7 @@ msgid "Private Key:"
 msgstr "المفتاح الخاص:"
 
 msgid "Pro"
-msgstr "برو"
+msgstr "Pro"
 
 msgid "Process Name"
 msgstr "اسم العملية"
@@ -7636,16 +7636,16 @@ msgid "Quick view (preview)"
 msgstr "عرض سريع (معاينة)"
 
 msgid "QuickFilter checkAll"
-msgstr "التصفية السريعة checkAll"
+msgstr "تصفية سريعة: التحقق من الكل"
 
 msgid "QuickFilter uncheckAll"
-msgstr "قم بإلغاء تحديد الكل بواسطة التصفية السريعة"
+msgstr "التصفية السريعة: قم بإلغاء تحديد الكل"
 
 msgid "QuickSearch checkAll"
-msgstr "البحث السريع checkAll"
+msgstr "بحث سريع: التحقق من الكل"
 
 msgid "QuickSearch uncheckAll"
-msgstr "البحث السريع قم بإلغاء تحديد الكل"
+msgstr "بحث سريع: قم بإلغاء تحديد الكل"
 
 #~ msgid "Quit"
 #~ msgstr "إنهاء"
@@ -7678,7 +7678,7 @@ msgid "Re-enter password to confirm"
 msgstr "أعد إدخال كلمة المرور للتأكيد"
 
 msgid "Read"
-msgstr "اقرأ"
+msgstr "قراءة"
 
 msgid "Read-only archive VFS"
 msgstr "أرشيف للقراءة فقط VFS"
@@ -7755,7 +7755,7 @@ msgid "Refresh Active Panel"
 msgstr "تحديث اللوحة النشطة"
 
 msgid "Refresh Directory Hotlist"
-msgstr "تحديث القائمة الساخنة للدليل"
+msgstr "تحديث المجلدات المفضلة"
 
 msgid "Refresh Interval"
 msgstr "فترة التحديث"
@@ -7788,7 +7788,7 @@ msgid "Refresh panel"
 msgstr "تحديث اللوحة"
 
 msgid "RefreshNoClear"
-msgstr "تحديث لا واضح"
+msgstr "تحديث بدون مسح التحديد"
 
 #~ msgid "RegEx"
 #~ msgstr "تعبير نمطي"
@@ -7861,13 +7861,13 @@ msgid "Remove"
 msgstr "إزالة"
 
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr "قم بإزالة إدخالات القائمة الساخنة غير ذات الصلة"
+msgstr "إزالة الإدخالات غير الموجودة من المفضلة"
 
 msgid "Remove Watermark"
 msgstr "إزالة العلامة المائية"
 
 msgid "Remove irrelevant dir hotlist"
-msgstr "قم بإزالة القائمة الساخنة للدير غير ذات الصلة"
+msgstr "إزالة الإدخالات غير الموجودة من المفضلة"
 
 msgid "Rename"
 msgstr "إعادة تسمية"
@@ -7910,7 +7910,7 @@ msgid "Rename selected file or folder in place."
 msgstr "إعادة تسمية الملف أو المجلد المحدد في مكانه."
 
 msgid "RenameNoDialog"
-msgstr "RenameNoDialog"
+msgstr "إعادة تسمية الملف في المكان"
 
 msgid "Reopen with Encoding"
 msgstr "إعادة فتح مع الترميز"
@@ -7925,10 +7925,10 @@ msgid "Replace All"
 msgstr "استبدال الكل"
 
 msgid "Replace all matches"
-msgstr "استبدال كافة المباريات"
+msgstr "استبدال كل التطابقات"
 
 msgid "Replace current match"
-msgstr "استبدال المباراة الحالية"
+msgstr "استبدال التطابق الحالي"
 
 msgid "Replace with..."
 msgstr "استبدل ب..."
@@ -7943,7 +7943,7 @@ msgid "Reserve space"
 msgstr "حجز المساحة"
 
 msgid "Reset"
-msgstr "صفّر"
+msgstr "إعادة تعيين"
 
 msgid "Reset All"
 msgstr "إعادة ضبط الكل"
@@ -8003,7 +8003,7 @@ msgid "Restore window"
 msgstr "استعادة النافذة"
 
 msgid "RestoreSelection"
-msgstr "استعادة التحديد"
+msgstr "استعادة التحديد السابق"
 
 msgid "RestoreTabs"
 msgstr "استعادة علامات التبويب"
@@ -8027,10 +8027,10 @@ msgid "Reuse existing tab when possible"
 msgstr "أعد استخدام علامة التبويب الحالية عندما يكون ذلك ممكنًا"
 
 msgid "Reveal Left in Finder"
-msgstr "كشف اليسار في الباحث"
+msgstr "إظهار العنصر الأيسر في Finder"
 
 msgid "Reveal Right in Finder"
-msgstr "كشف الحق في الباحث"
+msgstr "إظهار العنصر الأيمن في Finder"
 
 msgid "Reveal in Finder"
 msgstr "إظهار في Finder"
@@ -8048,7 +8048,7 @@ msgid "Reverse sort order"
 msgstr "عكس ترتيب الفرز"
 
 msgid "ReverseOrder"
-msgstr "ترتيب عكسي"
+msgstr "عكس ترتيب الفرز"
 
 msgid "Rewind 10s (Left Arrow)"
 msgstr "ترجيع 10 ثواني (السهم الأيسر)"
@@ -8060,7 +8060,7 @@ msgid "Right Date"
 msgstr "التاريخ الصحيح"
 
 msgid "Right Open Drives"
-msgstr "محركات الأقراص المفتوحة اليمنى"
+msgstr "قائمة الأقراص (اللوحة اليمنى)"
 
 msgid "Right Size"
 msgstr "الحجم الصحيح"
@@ -8123,7 +8123,7 @@ msgid "Run Script"
 msgstr "تشغيل البرنامج النصي"
 
 msgid "Run Terminal"
-msgstr "تشغيل المحطة"
+msgstr "فتح الطرفية"
 
 msgid "Run a complete comparison before synchronizing."
 msgstr "قم بإجراء مقارنة كاملة قبل المزامنة."
@@ -8322,19 +8322,19 @@ msgid "Save with Encoding"
 msgstr "حفظ مع الترميز"
 
 msgid "SaveCommandLine"
-msgstr "حفظ سطر الأوامر"
+msgstr "حفظ تاريخ سطر الأوامر"
 
 msgid "SaveFilePosition"
-msgstr "SaveFilePosition"
+msgstr "حفظ موضع الملف"
 
 msgid "SaveSelection"
-msgstr "حفظ التحديد"
+msgstr "حفظ التحديد الحالي"
 
 msgid "SaveSelectionToFile"
-msgstr "SaveSelectionToFile"
+msgstr "حفظ التحديد إلى ملف"
 
 msgid "SaveTabs"
-msgstr "حفظ علامات التبويب"
+msgstr "حفظ كافة علامات التبويب"
 
 msgid "Saved"
 msgstr "تم الحفظ"
@@ -8519,10 +8519,10 @@ msgid "Search:"
 msgstr "بحث:"
 
 msgid "SearchInNext"
-msgstr "البحث في التالي"
+msgstr "البحث في العنصر التالي"
 
 msgid "SearchInPrev"
-msgstr "البحث في السابق"
+msgstr "البحث في العنصر السابق"
 
 msgid "Searching Spotlight..."
 msgstr "جارٍ البحث باستخدام Spotlight..."
@@ -8531,7 +8531,7 @@ msgid "Searching remnant files for %1..."
 msgstr "جارٍ البحث عن ملفات البقايا لـ %1..."
 
 msgid "Searching with Spotlight..."
-msgstr "البحث باستخدام أضواء كاشفة..."
+msgstr "جارٍ البحث باستخدام Spotlight..."
 
 msgid "Search…"
 msgstr "بحث…"
@@ -8604,9 +8604,9 @@ msgid ""
 " star icon above the panel, or press %s to quickly bookmark and "
 "jump to frequently used directories."
 msgstr ""
-"حدد الأوامر → القائمة الساخنة للدليل من شريط القائمة، وانقر فوق "
-"أيقونة النجمة أعلى اللوحة، أو اضغط على %s لوضع إشارة مرجعية سريع"
-"ة والانتقال إلى الأدلة المستخدمة بشكل متكرر."
+"اختر الأوامر ← المجلدات المفضلة من شريط القوائم، أو انقر أيقونة "
+"النجمة أعلى اللوحة، أو اضغط %s لإضافة المجلدات المستخدمة كثيرًا "
+"إلى المفضلة والانتقال إليها بسرعة."
 
 msgid ""
 "Select Commands → Go to Parent Directory from the menu bar, pres"
@@ -8865,10 +8865,10 @@ msgid "Select the target directory on the right"
 msgstr "حدد الدليل الهدف على اليمين"
 
 msgid "SelectAll"
-msgstr "حدد الكل"
+msgstr "حدد كافة الملفات"
 
 msgid "SelectSave"
-msgstr "حدد حفظ"
+msgstr "حفظ حالة التحديد"
 
 msgid "Selected"
 msgstr "المحدد"
@@ -8938,16 +8938,16 @@ msgstr ""
 "فتراضية."
 
 msgid "SendByEmail"
-msgstr "أرسل عبر البريد الإلكتروني"
+msgstr "إرسال المحدد عبر البريد الإلكتروني"
 
 msgid "Sensitive"
-msgstr "حساسة"
+msgstr "حساس لحالة الأحرف"
 
 msgid "Separator"
 msgstr "فاصل"
 
 msgid "Sepia Theme"
-msgstr "موضوع البني الداكن"
+msgstr "سمة بنية دافئة"
 
 msgid "Session Transfer:"
 msgstr "النقل خلال الجلسة:"
@@ -9018,40 +9018,40 @@ msgid "Set filename color"
 msgstr "تعيين لون اسم الملف"
 
 msgid "SetAllFileProperties"
-msgstr "SetAllFileProperties"
+msgstr "تعيين كافة خصائص الملف"
 
 msgid "SetBookmarks"
 msgstr "تعيين الإشارات المرجعية"
 
 msgid "SetExportCommand"
-msgstr "SetExportCommand"
+msgstr "ضبط أمر التصدير"
 
 msgid "SetHomeDir"
-msgstr "SetHomeDir"
+msgstr "قم بتعيين الدليل الرئيسي"
 
 msgid "SetImportCommand"
-msgstr "SetImportCommand"
+msgstr "ضبط أمر الاستيراد"
 
 msgid "SetLocale"
-msgstr "SetLocale"
+msgstr "تعيين لغة التطبيق"
 
 msgid "SetMarkSelection"
-msgstr "SetMarkSelection"
+msgstr "ضبط اختيار العلامة"
 
 msgid "SetNewDir"
-msgstr "SetNewDir"
+msgstr "قم بتعيين الدليل الجديد"
 
 msgid "SetPath"
-msgstr "SetPath"
+msgstr "تعيين المسار"
 
 msgid "SetPathFromHistory"
-msgstr "SetPathFromHistory"
+msgstr "تعيين المسار من التاريخ"
 
 msgid "SetPathFromPanel"
-msgstr "SetPathFromPanel"
+msgstr "تعيين المسار من اللوحة"
 
 msgid "SetRelativePath"
-msgstr "SetRelativePath"
+msgstr "تعيين المسار النسبي"
 
 msgid "Settings"
 msgstr "الإعدادات"
@@ -9063,7 +9063,7 @@ msgid "Setup Plugins"
 msgstr "المكونات الإضافية للإعداد"
 
 msgid "Share"
-msgstr "مشاركة"
+msgstr "النسبة"
 
 msgid "Share Name Required"
 msgstr "اسم المشاركة مطلوب"
@@ -9078,7 +9078,7 @@ msgid "Shortcut Conflict"
 msgstr "صراع الاختصار"
 
 msgid "ShortcutBar"
-msgstr "ShortcutBar"
+msgstr "إظهار شريط الاختصار"
 
 msgid "Show &File Properties"
 msgstr "&عرض خصائص الملف"
@@ -9141,7 +9141,7 @@ msgid "Show Directory History"
 msgstr "عرض تاريخ الدليل"
 
 msgid "Show Directory Hotlist"
-msgstr "عرض القائمة الساخنة للدليل"
+msgstr "إظهار المجلدات المفضلة"
 
 msgid "Show Directory Tree Panel"
 msgstr "إظهار لوحة شجرة الدليل"
@@ -9303,7 +9303,7 @@ msgid "Show directory history"
 msgstr "عرض تاريخ الدليل"
 
 msgid "Show directory hotlist"
-msgstr "عرض القائمة الساخنة للدليل"
+msgstr "إظهار المجلدات المفضلة"
 
 msgid "Show drive list"
 msgstr "إظهار قائمة محركات الأقراص"
@@ -9367,7 +9367,7 @@ msgid "Show orphan files that exist on one side only"
 msgstr "إظهار الملفات اليتيمة الموجودة على جانب واحد فقط"
 
 msgid "Show path in hotlist popup"
-msgstr "إظهار المسار في القائمة المنبثقة الساخنة"
+msgstr "إظهار المسار في قائمة المفضلة المنبثقة"
 
 msgid "Show system info"
 msgstr "عرض معلومات النظام"
@@ -9419,13 +9419,13 @@ msgid "Show:"
 msgstr "عرض:"
 
 msgid "ShowCheckBoxes"
-msgstr "ShowCheckBoxes"
+msgstr "إظهار خانات الاختيار"
 
 msgid "ShowContextMenu"
-msgstr "ShowContextMenu"
+msgstr "عرض قائمة السياق"
 
 msgid "ShowCopyDialog"
-msgstr "ShowCopyDialog"
+msgstr "إظهار مربع حوار النسخ"
 
 msgid "ShowCustomFieldsDialog"
 msgstr "إظهار مربع حوار الحقول المخصصة"
@@ -9434,58 +9434,58 @@ msgid "ShowDifferences"
 msgstr "إظهار الاختلافات"
 
 msgid "ShowExtendedByPattern"
-msgstr "ShowExtendingByPattern"
+msgstr "إظهار التحديد الموسع حسب النمط"
 
 msgid "ShowExtendedView"
-msgstr "عرض موسع"
+msgstr "عرض العرض الموسع"
 
 msgid "ShowFilter"
-msgstr "ShowFilter"
+msgstr "إظهار عامل التصفية"
 
 msgid "ShowFolderInfo"
-msgstr "ShowFolderInfo"
+msgstr "إظهار معلومات المجلد"
 
 msgid "ShowHorizontalTab"
-msgstr "ShowHorizontalTab"
+msgstr "إظهار علامات التبويب الأفقية"
 
 msgid "ShowMessage"
 msgstr "إظهار الرسالة"
 
 msgid "ShowMouseMessage"
-msgstr "ShowMouseMessage"
+msgstr "إظهار رسالة الماوس"
 
 msgid "ShowMoveDialog"
-msgstr "ShowMoveDialog"
+msgstr "إظهار مربع حوار النقل"
 
 msgid "ShowNewTabDialog"
-msgstr "ShowNewTabDialog"
+msgstr "إظهار مربع حوار علامة التبويب الجديدة"
 
 msgid "ShowOptions"
-msgstr "خيارات العرض"
+msgstr "إظهار مربع حوار الخيارات"
 
 msgid "ShowPanel"
-msgstr "ShowPanel"
+msgstr "إظهار اللوحة"
 
 msgid "ShowPath"
-msgstr "ShowPath"
+msgstr "إظهار المسار"
 
 msgid "ShowProgressBar"
-msgstr "ShowProgressBar"
+msgstr "إظهار شريط التقدم"
 
 msgid "ShowRenameDialog"
-msgstr "ShowRenameDialog"
+msgstr "إظهار مربع حوار إعادة التسمية"
 
 msgid "ShowString"
-msgstr "ShowString"
+msgstr "إظهار السلسلة"
 
 msgid "ShowTabBar"
-msgstr "شوتاببار"
+msgstr "إظهار شريط علامات التبويب"
 
 msgid "ShowTreePanel"
-msgstr "ShowTreePanel"
+msgstr "إظهار لوحة الشجرة"
 
 msgid "ShowVerticalTabs"
-msgstr "ShowVerticalTabs"
+msgstr "إظهار علامات التبويب العمودية"
 
 msgid "Showing extracted text preview for legacy format (%s)."
 msgstr "إظهار معاينة النص المستخرج للتنسيق القديم (%s)."
@@ -9580,7 +9580,7 @@ msgid "Sort Descending"
 msgstr "فرز تنازلي"
 
 msgid "Sort Directory Hotlist"
-msgstr "فرز القائمة الساخنة للدليل"
+msgstr "فرز المجلدات المفضلة"
 
 msgid "Sort Folders First"
 msgstr "فرز المجلدات أولا"
@@ -9649,7 +9649,7 @@ msgid "Sort..."
 msgstr "فرز..."
 
 msgid "SortBy"
-msgstr "فرز حسب"
+msgstr "فرز حسب..."
 
 msgid "SortByByDefault"
 msgstr "فرز حسب الافتراضي"
@@ -9712,22 +9712,22 @@ msgid "Split to Files"
 msgstr "تقسيم إلى ملفات"
 
 msgid "SplitToFiles"
-msgstr "SplitToFiles"
+msgstr "تقسيم إلى ملفات"
 
 msgid "Splitting file..."
 msgstr "جارٍ تقسيم الملف..."
 
 msgid "Spotlight Search"
-msgstr "بحث الأضواء"
+msgstr "بحث Spotlight"
 
 msgid "Spotlight Search – %d result(s)"
-msgstr "بحث بارز – %d نتيجة (نتائج)"
+msgstr "بحث Spotlight – %d نتيجة"
 
 msgid "Spotlight Search..."
-msgstr "بحث تسليط الضوء..."
+msgstr "بحث Spotlight..."
 
 msgid "Spotlight search (seconds):"
-msgstr "بحث الأضواء (ثواني):"
+msgstr "بحث Spotlight (بالثواني):"
 
 msgid "Spotlight search is only available on macOS."
 msgstr "البحث في Spotlight متاح فقط على نظام التشغيل macOS."
@@ -9790,7 +9790,7 @@ msgstr "إيقاف عملية النسخ"
 #~ msgstr "إيقاف البحث"
 
 msgid "StopCopy"
-msgstr "نسخة إيقاف"
+msgstr "إيقاف عملية النسخ"
 
 msgid "Stopping operation…"
 msgstr "جارٍ إيقاف العملية…"
@@ -9802,7 +9802,7 @@ msgid "Storage Volumes"
 msgstr "وحدات التخزين"
 
 msgid "Store"
-msgstr "متجر"
+msgstr "تخزين بدون ضغط"
 
 msgid "StoreKit unavailable in this environment"
 msgstr "StoreKit غير متوفر في هذه البيئة"
@@ -9830,7 +9830,7 @@ msgstr ""
 "ن يتم استبدال الملفات اليمنى الأحدث باليسار"
 
 msgid "StringToFile"
-msgstr "StringToFile"
+msgstr "اكتب سلسلة إلى ملف"
 
 #~ msgid "Subdirectories"
 #~ msgstr "المجلدات الفرعية"
@@ -9892,7 +9892,7 @@ msgid "Swap Left and Right directories and re-compare"
 msgstr "قم بتبديل الدلائل اليسرى واليمنى وأعد المقارنة"
 
 msgid "Swap Panels"
-msgstr "لوحات المبادلة"
+msgstr "تبديل اللوحتين"
 
 msgid ""
 "Swap directories, tabs, and selection state between left and rig"
@@ -9966,10 +9966,10 @@ msgid "Sync target dir with source"
 msgstr "مزامنة الهدف دير مع المصدر"
 
 msgid "SyncDirList"
-msgstr "SyncDirList"
+msgstr "مزامنة قائمة الدليل"
 
 msgid "SyncWithExternal"
-msgstr "SyncWithExternal"
+msgstr "تزامن مع أداة خارجية"
 
 msgid "Synchronization Completed"
 msgstr "اكتملت المزامنة"
@@ -10093,18 +10093,18 @@ msgid ""
 msgstr "أدوات النظام غير متاحة. ثبّت ATBCmder أو حدّثه ثم أعد المحاولة."
 
 msgid "TAIL"
-msgstr "الذيل"
+msgstr "متابعة"
 
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "علامة التبويب '%s' مقفلة. هل تريد حقا إغلاقه؟"
 
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr ""
-"علامة التبويب (لوحة التبديل)، Ctrl+R (تحديث)، Ctrl+D (قائمة التش"
-"غيل الساخنة)"
+"Tab (التبديل بين اللوحتين)، Ctrl+R (تحديث)، Ctrl+D (المجلدات الم"
+"فضلة)"
 
 msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "علامة التبويب (لوحة التبديل)، ⌘R (تحديث)، ⌘D (القائمة الساخنة)"
+msgstr "Tab (التبديل بين اللوحتين)، ⌘R (تحديث)، ⌘D (المجلدات المفضلة)"
 
 msgid "Tab Appearance"
 msgstr "مظهر علامة التبويب"
@@ -10134,10 +10134,10 @@ msgid "Tables & Views"
 msgstr "الجداول وطرق العرض"
 
 msgid "TabsList"
-msgstr "قائمة علامات التبويب"
+msgstr "إظهار قائمة علامات التبويب"
 
 msgid "TabsPopup"
-msgstr "TabsPopup"
+msgstr "إظهار علامات التبويب المنبثقة"
 
 msgid "Tag"
 msgstr "علامة"
@@ -10146,10 +10146,10 @@ msgid "Tag Expand"
 msgstr "قم بتوسيع العلامة"
 
 msgid "Tail (F5)"
-msgstr "الذيل (F5)"
+msgstr "متابعة نهاية الملف (F5)"
 
 msgid "Tail mode active (auto-refresh)"
-msgstr "الوضع الخلفي نشط (التحديث التلقائي)"
+msgstr "وضع المتابعة نشط (تحديث تلقائي)"
 
 msgid ""
 "Take a quick 2-minute tour to learn the essential dual-panel ope"
@@ -10174,13 +10174,13 @@ msgid "Target file already exists. Overwrite?"
 msgstr "الملف الهدف موجود بالفعل. الكتابة الفوقية؟"
 
 msgid "Target:"
-msgstr "الهدف:"
+msgstr "الوجهة:"
 
 msgid "Terminal configuration"
 msgstr "التكوين الطرفي"
 
 msgid "Terminal:"
-msgstr "المحطة:"
+msgstr "الطرفية:"
 
 msgid "Terminate Process"
 msgstr "إنهاء العملية"
@@ -10354,7 +10354,8 @@ msgid ""
 "el to skip credentials and restore only XML settings):"
 msgstr ""
 "تحتوي هذه النسخة الاحتياطية على بيانات اعتماد Keychain مشفرة بكل"
-"مة مرور.\nأدخل كلمة المرور لفك تشفير بيانات الاعتماد واستعادتها\\n(أو انقر فوق \"إلغاء الأمر\" لتخطي بيانات الاعتماد واستعادة إع"
+"مة مرور.\nأدخل كلمة المرور لفك تشفير بيانات الاعتماد واستعادتها"
+"\n(أو انقر فوق \"إلغاء الأمر\" لتخطي بيانات الاعتماد واستعادة إع"
 "دادات XML فقط):"
 
 msgid "Thumbnail View"
@@ -10373,7 +10374,7 @@ msgid "Thumbnails view"
 msgstr "عرض الصور المصغرة"
 
 msgid "Tiled"
-msgstr "مبلط"
+msgstr "متكرر"
 
 msgid "Tiled Anti-Copy"
 msgstr "تجانب مكافحة النسخ"
@@ -10448,7 +10449,7 @@ msgid "Toggle System Status on Toolbar"
 msgstr "تبديل حالة النظام على شريط الأدوات"
 
 msgid "Toggle Tail Mode (F5)"
-msgstr "تبديل وضع الذيل (F5)"
+msgstr "تبديل وضع متابعة نهاية الملف (F5)"
 
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "تبديل التفاف الكلمات (Alt+W)"
@@ -10508,13 +10509,13 @@ msgid "Toggle tabs bar"
 msgstr "تبديل شريط علامات التبويب"
 
 msgid "ToggleHidden"
-msgstr "ToggleHidden"
+msgstr "تبديل الملفات المخفية"
 
 msgid "ToggleShowHide"
-msgstr "ToggleShowHide"
+msgstr "تبديل إظهار/إخفاء الملفات"
 
 msgid "ToolBar"
-msgstr "شريط الأدوات"
+msgstr "إظهار شريط الأدوات"
 
 msgid "Toolbar"
 msgstr "شريط الأدوات"
@@ -10705,7 +10706,7 @@ msgid "Undo Last Selection"
 msgstr "التراجع عن التحديد الأخير"
 
 msgid "UndoSelection"
-msgstr "تراجع عن التحديد"
+msgstr "التراجع عن التحديد الأخير"
 
 msgid "Unencrypted Credentials Warning"
 msgstr "تحذير بيانات الاعتماد غير المشفرة"
@@ -10789,7 +10790,7 @@ msgid "Unmark group by pattern"
 msgstr "قم بإلغاء تحديد المجموعة حسب النمط"
 
 msgid "UnmarkAll"
-msgstr "إلغاء تحديد الكل"
+msgstr "قم بإلغاء تحديد كافة العناصر"
 
 msgid "UnmarkEverything"
 msgstr "قم بإلغاء تحديد كل شيء"
@@ -11030,7 +11031,7 @@ msgid "ViewAllImages"
 msgstr "عرض جميع الصور"
 
 msgid "ViewFileDetails"
-msgstr "تفاصيل الملف"
+msgstr "عرض تفاصيل الملف"
 
 msgid "Viewer"
 msgstr "عارض"
@@ -11228,7 +11229,7 @@ msgid "Wrap text"
 msgstr "التفاف النص"
 
 msgid "Write"
-msgstr "اكتب"
+msgstr "كتابة"
 
 msgid "Write String to File"
 msgstr "اكتب سلسلة إلى ملف"
@@ -11289,8 +11290,9 @@ msgid ""
 "unctional, but your support allows us to continue building ATBCm"
 "der!"
 msgstr ""
-"لقد انتهت صلاحية النسخة التجريبية المجانية التي مدتها 90 يومًا.\\\\nتظل جميع الميزات تعمل بكامل طاقتها، ولكن دعمك يسمح لنا بمواص"
-"لة بناء ATBCmder!"
+"لقد انتهت صلاحية النسخة التجريبية المجانية التي مدتها 90 يومًا."
+"\nتظل جميع الميزات تعمل بكامل طاقتها، ولكن دعمك يسمح لنا بمواصلة"
+" بناء ATBCmder!"
 
 msgid "Your system language (%s) is not supported — displaying in English"
 msgstr "لغة النظام (%s) غير مدعومة — يتم عرضها باللغة الإنجليزية"
@@ -11326,7 +11328,7 @@ msgid "ZoomOut"
 msgstr "تصغير"
 
 msgid "ZoomReset"
-msgstr "إعادة تعيين التكبير"
+msgstr "إعادة ضبط التكبير"
 
 msgid "[Comparison incomplete: %d paths could not be read]"
 msgstr "[المقارنة غير مكتملة: تعذرت قراءة %d من المسارات]"
@@ -11592,7 +11594,7 @@ msgstr ""
 "قل أكثر."
 
 msgid "⚡️ Spotlight searching..."
-msgstr "⚡️ البحث في الأضواء..."
+msgstr "⚡️ جارٍ البحث عبر Spotlight..."
 
 msgid "✓ Authorized (%s)"
 msgstr "✓ المعتمد (%s)"
@@ -13144,7 +13146,7 @@ msgstr "إظهار أزرار شريط الأدوات المخفية"
 
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
-msgstr "تمت الإضافة إلى قائمة المجلدات المفضلة: %s"
+msgstr "أُضيف إلى المجلدات المفضلة: %s"
 
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."

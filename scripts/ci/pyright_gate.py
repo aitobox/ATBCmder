@@ -68,14 +68,16 @@ def run_pyright() -> dict:
         raise SystemExit(f"pyright did not produce a JSON report (exit {proc.returncode})") from None
 
 
-def load_baseline(path: Path = BASELINE_PATH) -> Counter[Key]:
+def load_baseline(path: Path | None = None) -> Counter[Key]:
+    path = path or BASELINE_PATH
     if not path.exists():
         return Counter()
     data = json.loads(path.read_text(encoding="utf-8"))
     return Counter({(e["file"], e["rule"], e["message"]): e["count"] for e in data["errors"]})
 
 
-def dump_baseline(counts: Counter[Key], path: Path = BASELINE_PATH) -> None:
+def dump_baseline(counts: Counter[Key], path: Path | None = None) -> None:
+    path = path or BASELINE_PATH
     errors = [
         {"file": f, "rule": r, "message": m, "count": n}
         for (f, r, m), n in sorted(counts.items())
@@ -93,7 +95,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--update", action="store_true", help="rewrite the baseline from the current errors")
     args = parser.parse_args(argv)
 
-    current = collect_errors(run_pyright())
+    report = run_pyright()
+    if not report.get("summary", {}).get("filesAnalyzed"):
+        print("pyright analyzed no files; check [tool.pyright] include in pyproject.toml")
+        return 2
+    current = collect_errors(report)
     if args.update:
         dump_baseline(current)
         print(f"Wrote {sum(current.values())} baseline errors to {BASELINE_PATH.name}")

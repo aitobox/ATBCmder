@@ -63,6 +63,24 @@ def test_new_errors_only_reports_excess_over_baseline() -> None:
     assert pyright_gate.new_errors(Counter({key: 3, other: 1}), baseline) == Counter({key: 1})
 
 
+def test_gate_fails_when_no_files_are_analyzed(monkeypatch) -> None:
+    monkeypatch.setattr(pyright_gate, "run_pyright", lambda: {"summary": {"filesAnalyzed": 0}})
+    assert pyright_gate.main([]) == 2
+
+
+def test_gate_fails_on_new_error_and_passes_once_baselined(monkeypatch, tmp_path) -> None:
+    root = pyright_gate.REPO_ROOT
+    report = {
+        "summary": {"filesAnalyzed": 1},
+        "generalDiagnostics": [_diag(f"{root}/src/atbcmder/core/x.py", "reportCallIssue", "Boom")],
+    }
+    monkeypatch.setattr(pyright_gate, "run_pyright", lambda: report)
+    monkeypatch.setattr(pyright_gate, "BASELINE_PATH", tmp_path / "baseline.json")
+    assert pyright_gate.main([]) == 1
+    assert pyright_gate.main(["--update"]) == 0
+    assert pyright_gate.main([]) == 0
+
+
 def test_dump_and_load_baseline_round_trip(tmp_path) -> None:
     path = tmp_path / "baseline.json"
     counts = Counter({("src/a.py", "reportCallIssue", "msg"): 2})

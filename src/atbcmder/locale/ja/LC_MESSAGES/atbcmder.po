@@ -1171,13 +1171,12 @@ msgstr "抽出するアーカイブ:"
 msgid "Archives"
 msgstr "アーカイブ"
 
-#: src/atbcmder/ui/archive_dlg.py:319
-msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
-msgstr ""
-"アーカイブ (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.tx"
-"z *.7z)"
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
+#~ msgstr ""
+#~ "アーカイブ (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.tx"
+#~ "z *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -2444,8 +2443,8 @@ msgstr "完了と次のステップ"
 msgid "Completion candidates:"
 msgstr "完了候補者:"
 
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-msgstr "選択した項目を ZIP、7z、TAR、または GZ アーカイブに圧縮します。"
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr "選択した項目を ZIP、7z、TAR、または GZ アーカイブに圧縮します。"
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
@@ -8465,10 +8464,8 @@ msgstr "ファイル操作の構成"
 msgid "OperationsPanel"
 msgstr "操作パネルの表示"
 
-#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
-msgid "Optional (ZIP only)"
-msgstr "オプション (ZIP のみ)"
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "オプション (ZIP のみ)"
 
 msgid "Optional encryption password"
 msgstr "任意の暗号化パスワード"
@@ -14927,11 +14924,10 @@ msgid ""
 "s are not used."
 msgstr "アーカイブは内蔵エンジンで処理されるため、外部プログラムは使用されません。"
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive he"
-"aders."
-msgstr "未対応：内蔵エンジンはアーカイブヘッダーを暗号化できません。"
+#~ msgid ""
+#~ "Not available yet: the built-in engine cannot encrypt archive he"
+#~ "aders."
+#~ msgstr "未対応：内蔵エンジンはアーカイブヘッダーを暗号化できません。"
 
 #: src/atbcmder/ui/options/page_packer.py:127
 msgid "Not available yet: the password is entered once in the pack dialog."
@@ -15292,9 +15288,8 @@ msgstr "プレビューが切り詰められました（ファイルがサイズ
 #~ msgid "Unknown command: %s"
 #~ msgstr "不明なコマンド: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "アーカイブ (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "アーカイブ (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -15572,3 +15567,137 @@ msgstr "検索プラグイン"
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
 msgstr "ビューアプラグイン"
+
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr "「{name}」はパスワードで保護されています。パスワードを入力してやり直してください。"
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr "「{name}」はこの RAR 分割セットの前のボリュームから始まっています。"
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
+msgstr "この分割 RAR アーカイブのボリュームが見つかりません: {name}"
+
+#: src/atbcmder/ui/archive_dlg.py:937
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
+msgstr "アーカイブ (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
+
+#: src/atbcmder/ui/tooltip_registry.py:139
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
+msgstr "選択した項目を ZIP、7z、TAR、GZ、RAR のアーカイブに圧縮します。"
+
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr "RAR アーカイブから「{name}」を展開できませんでした: {error}"
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr "App Store 版では RAR アーカイブを作成できません。"
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
+msgstr "RAR アーカイブの作成には公式の rar ツールが必要です。インストールする（例:「brew install rar」）か、環境設定 > 圧縮ツール でパスを設定してください。"
+
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr "この RAR ファイルの展開には unrar、unar、7-Zip のいずれかが必要です（例:「brew install unar」）。"
+
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr "検出: {path}"
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a pass"
+"word."
+msgstr "ファイル名も隠す: パスワード付きで作成する RAR アーカイブに適用されます。"
+
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr "暗号化された RAR ヘッダーを開くには cryptography パッケージが必要です。"
+
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
+msgstr "任意（ZIP と RAR のみ）"
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
+msgstr "任意。暗号化されたアーカイブ用"
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
+msgstr "RARLAB の rar ツールのパス。RAR アーカイブの作成にのみ使います。"
+
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr "RAR アーカイブ"
+
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr "RAR アーカイブが破損しているか不完全です: {error}"
+
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to op"
+"en it."
+msgstr "この RAR アーカイブはパスワードで保護されています。開くにはパスワードを入力してください。"
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr "このファイルは RAR アーカイブではありません。"
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
+msgstr "これは分割 RAR アーカイブの最初のパートではありません。最初のパート（.part1.rar または .rar）を開いてください。"
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
+msgstr "RAR アーカイブを作成するには、rar ツールをインストールする（例:「brew install rar」）か、環境設定 > 圧縮ツール でパスを設定してください。"
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
+msgstr "この RAR アーカイブのパスワードが違います。"
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
+msgstr "データが破損しています"
+
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr "rar で「{name}」を追加できませんでした: {error}"
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr "rar のパス:"
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr "rar が見つかりません。RAR アーカイブの展開はできます。作成するには rar をインストールしてください（例:「brew install rar」）。"
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "アーカイブ (zip/7z/rar/tar)"

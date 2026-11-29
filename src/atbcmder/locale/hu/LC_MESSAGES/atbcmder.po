@@ -1202,13 +1202,12 @@ msgstr "Kibontandó archívum:"
 msgid "Archives"
 msgstr "Archívumok"
 
-#: src/atbcmder/ui/archive_dlg.py:319
-msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
-msgstr ""
-"Archívumok (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz"
-" *.txz *.7z)"
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
+#~ msgstr ""
+#~ "Archívumok (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz"
+#~ " *.txz *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -2526,8 +2525,8 @@ msgstr "Befejezés és a következő lépések"
 msgid "Completion candidates:"
 msgstr "Kiegészítési jelöltek:"
 
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-msgstr "Tömörítse a kiválasztott elemeket ZIP, 7z, TAR vagy GZ archívumba."
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr "Tömörítse a kiválasztott elemeket ZIP, 7z, TAR vagy GZ archívumba."
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
@@ -8703,10 +8702,8 @@ msgstr "Fájlműveletek konfigurációja"
 msgid "OperationsPanel"
 msgstr "Műveleti panel megtekintése"
 
-#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
-msgid "Optional (ZIP only)"
-msgstr "Opcionális (csak ZIP)"
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "Opcionális (csak ZIP)"
 
 msgid "Optional encryption password"
 msgstr "Opcionális titkosítási jelszó"
@@ -15430,11 +15427,10 @@ msgid ""
 "s are not used."
 msgstr "Az archívumokat a beépített motor kezeli, ezért külső programok nincsenek használatban."
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive he"
-"aders."
-msgstr "Még nem érhető el: a beépített motor nem tudja titkosítani az archívum fejlécét."
+#~ msgid ""
+#~ "Not available yet: the built-in engine cannot encrypt archive he"
+#~ "aders."
+#~ msgstr "Még nem érhető el: a beépített motor nem tudja titkosítani az archívum fejlécét."
 
 #: src/atbcmder/ui/options/page_packer.py:127
 msgid "Not available yet: the password is entered once in the pack dialog."
@@ -15825,9 +15821,8 @@ msgstr "Az előnézet csonkolva (a fájl túllépi a méretkorlátot)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ismeretlen parancs: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Archívum (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Archívum (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16105,3 +16100,137 @@ msgstr "Kereső bővítmények"
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
 msgstr "Megjelenítő bővítmények"
+
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr "A(z) „{name}” jelszóval védett. Adja meg a jelszót, és próbálja újra."
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr "A(z) „{name}” a RAR-készlet egy korábbi kötetében kezdődik."
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
+msgstr "Hiányzik a többkötetes RAR-archívum egyik kötete: {name}"
+
+#: src/atbcmder/ui/archive_dlg.py:937
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
+msgstr "Archívumok (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
+
+#: src/atbcmder/ui/tooltip_registry.py:139
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
+msgstr "A kijelölt elemek tömörítése ZIP, 7z, TAR, GZ vagy RAR archívumba."
+
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr "A(z) „{name}” nem bontható ki a RAR-archívumból: {error}"
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr "Az App Store-verzió nem tud RAR-archívumot létrehozni."
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
+msgstr "RAR-archívum létrehozásához a hivatalos rar eszköz szükséges. Telepítse (például a „brew install rar” paranccsal), vagy adja meg az útvonalát itt: Beállítások > Tömörítő."
+
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr "A RAR-fájl kibontásához unrar, unar vagy 7-Zip szükséges (például „brew install unar”)."
+
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr "Megtalálva: {path}"
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a pass"
+"word."
+msgstr "A fájlnevek elrejtése is: jelszóval létrehozott RAR-archívumokra vonatkozik."
+
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr "A titkosított RAR-fejlécek megnyitásához a cryptography csomag szükséges."
+
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
+msgstr "Nem kötelező (csak ZIP és RAR)"
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
+msgstr "Nem kötelező, titkosított archívumokhoz"
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
+msgstr "A RARLAB rar eszközének útvonala; csak RAR-archívumok létrehozásához használatos."
+
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr "RAR-archívumok"
+
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr "A RAR-archívum sérült vagy hiányos: {error}"
+
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to op"
+"en it."
+msgstr "Ez a RAR-archívum jelszóval védett. A megnyitásához adja meg a jelszót."
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr "Ez a fájl nem RAR-archívum."
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
+msgstr "Ez nem a többkötetes RAR-archívum első része. Nyissa meg inkább az első részt (.part1.rar vagy .rar)."
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
+msgstr "RAR-archívumok létrehozásához telepítse a rar eszközt (például a „brew install rar” paranccsal), vagy adja meg az útvonalát itt: Beállítások > Tömörítő."
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
+msgstr "Hibás jelszó ehhez a RAR-archívumhoz."
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
+msgstr "az adatok sérültek"
+
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr "A rar nem tudta hozzáadni ezt: „{name}”: {error}"
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr "rar útvonala:"
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr "A rar nem található. A RAR-archívumok továbbra is kibonthatók; létrehozásukhoz telepítse a rart (például a „brew install rar” paranccsal)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Archívum (zip/7z/rar/tar)"

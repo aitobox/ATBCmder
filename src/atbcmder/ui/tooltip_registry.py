@@ -136,7 +136,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         ),
         "cm_PackFiles": TooltipData(
             title=tr("Pack Files"),
-            description=tr("Compress selected items into ZIP, 7z, TAR, or GZ archives."),
+            description=tr("Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."),
             shortcut=_shortcut("⌥F5", "Alt+F5"),
             doc_url=f"{base_url}/docs/features#archives",
         ),

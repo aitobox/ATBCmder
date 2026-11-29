@@ -74,7 +74,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
     """Panel displaying archive manifest, compression ratios, and directory structure."""
 
     SUPPORTED_EXTENSIONS = frozenset({
-        ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".7z", ".whl", ".jar", ".apk"
+        ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".7z", ".rar", ".whl", ".jar", ".apk"
     })
     _ZIP_EXTENSIONS = frozenset({".zip", ".whl", ".jar", ".apk"})
     _TAR_EXTENSIONS = frozenset({".tar", ".tgz", ".tbz2", ".txz"})
@@ -313,6 +313,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                 self._load_zip(filepath)
             elif ext == ".7z":
                 self._load_7z(filepath)
+            elif ext == ".rar":
+                self._load_rar(filepath)
             elif ext in self._TAR_EXTENSIONS or lower_name.endswith(self._TAR_COMPOUND_SUFFIXES):
                 self._load_tar(filepath, allow_single_stream=False)
             elif ext in self._SINGLE_STREAM_EXTENSIONS:
@@ -454,6 +456,32 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                     crc_str,
                     is_dir,
                 ))
+
+    def _load_rar(self, filepath: str) -> None:
+        from atbcmder.core.archive_drivers import RarDriver
+
+        driver = RarDriver(filepath, "r")
+        try:
+            for member in driver.get_members():
+                packed, crc, encrypted = driver.member_details(member)
+                dt = (
+                    datetime.datetime.fromtimestamp(member.mtime).strftime("%Y-%m-%d %H:%M:%S")
+                    if member.mtime > 0
+                    else "-"
+                )
+                crc_str = f"{crc:08X}" if crc and not member.is_dir else "-"
+                if encrypted:
+                    crc_str = f"🔒 {crc_str}"
+                self._entries.append((
+                    member.name.rstrip("/"),
+                    member.size,
+                    0 if member.is_dir else packed,
+                    dt,
+                    crc_str,
+                    member.is_dir,
+                ))
+        finally:
+            driver.close()
 
     def _populate_tree(self, archive_file_size: int, ext: str) -> None:
         total_uncompressed = 0

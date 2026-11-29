@@ -19,6 +19,7 @@ from fsspec.implementations.zip import ZipFileSystem
 
 # Imported for its side effect: registers the custom 7z fsspec backend.
 import atbcmder.vfs.sevenzip_fs  # noqa: F401
+from atbcmder.vfs.rar_fs import RarFileSystem, parse_panel_rar_path
 from atbcmder.vfs.zip_fs import parse_panel_zip_path, prepare_zip_filesystem
 
 logger = logging.getLogger(__name__)
@@ -532,6 +533,16 @@ class VFSManager:
                         "cache_key": f"zip://{archive_path}",
                         "fs_kwargs": {"fo": archive_path},
                     }
+                archive = parse_panel_rar_path(panel_path)
+                if archive is not None:
+                    archive_path, inner_path = archive
+                    return {
+                        "scheme": "rar", "user": "", "password": "",
+                        "host": "", "port": None, "clean_path": inner_path,
+                        "archive_path": archive_path,
+                        "cache_key": f"rar://{archive_path}",
+                        "fs_kwargs": {"fo": archive_path},
+                    }
 
         url = path_or_url.strip()
 
@@ -593,7 +604,7 @@ class VFSManager:
             scheme_part, rest = url.split("://", 1)
             scheme = scheme_part.lower()
 
-            if scheme in ("zip", "tar", "sevenzip") and "!" in rest:
+            if scheme in ("zip", "tar", "sevenzip", "rar") and "!" in rest:
                 archive_path, inner_path = rest.split("!", 1)
                 return {
                     "scheme": scheme,
@@ -933,6 +944,12 @@ class VFSManager:
                         source = os.path.normcase(os.path.realpath(parsed["clean_path"]))
                         if backing == source or backing.startswith(source.rstrip(os.path.sep) + os.path.sep):
                             keys_to_remove.append(key)
+                elif (target_cache_key == "file://" and isinstance(cached_fs, RarFileSystem)
+                        and cached_fs.target_protocol in (None, "", "file")):
+                    backing = os.path.normcase(os.path.realpath(cached_fs.fo))
+                    source = os.path.normcase(os.path.realpath(parsed["clean_path"]))
+                    if backing == source or backing.startswith(source.rstrip(os.path.sep) + os.path.sep):
+                        keys_to_remove.append(key)
                 elif "://::" in key:
                     _, suffix = key.split("://::", 1)
                     if suffix.startswith(f"{target_cache_key}_"):

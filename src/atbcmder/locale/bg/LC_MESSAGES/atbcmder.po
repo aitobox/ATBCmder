@@ -1197,13 +1197,12 @@ msgstr "Архив за извличане:"
 msgid "Archives"
 msgstr "Архиви"
 
-#: src/atbcmder/ui/archive_dlg.py:319
-msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
-msgstr ""
-"Архиви (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.t"
-"xz *.7z)"
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
+#~ msgstr ""
+#~ "Архиви (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.t"
+#~ "xz *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -2528,8 +2527,8 @@ msgstr "Завършване и следващи стъпки"
 msgid "Completion candidates:"
 msgstr "Кандидати за завършване:"
 
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-msgstr "Компресирайте избраните елементи в ZIP, 7z, TAR или GZ архиви."
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr "Компресирайте избраните елементи в ZIP, 7z, TAR или GZ архиви."
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
@@ -8712,10 +8711,8 @@ msgstr "Конфигурация на файлови операции"
 msgid "OperationsPanel"
 msgstr "Преглед на операционния панел"
 
-#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
-msgid "Optional (ZIP only)"
-msgstr "По избор (само ZIP)"
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "По избор (само ZIP)"
 
 msgid "Optional encryption password"
 msgstr "Опционална парола за криптиране"
@@ -15455,11 +15452,10 @@ msgid ""
 "s are not used."
 msgstr "Архивите се обработват от вградения механизъм, затова външни програми не се използват."
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive he"
-"aders."
-msgstr "Все още не е налично: вграденият механизъм не може да шифрова заглавката на архива."
+#~ msgid ""
+#~ "Not available yet: the built-in engine cannot encrypt archive he"
+#~ "aders."
+#~ msgstr "Все още не е налично: вграденият механизъм не може да шифрова заглавката на архива."
 
 #: src/atbcmder/ui/options/page_packer.py:127
 msgid "Not available yet: the password is entered once in the pack dialog."
@@ -15848,9 +15844,8 @@ msgstr "Прегледът е съкратен (файлът надвишава 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Непозната команда: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Архив (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Архив (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16128,3 +16123,137 @@ msgstr "Приставки за търсене"
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
 msgstr "Приставки за преглед"
+
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr "„{name}“ е защитен с парола. Въведете паролата и опитайте отново."
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr "„{name}“ започва в предишен том от този RAR комплект."
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
+msgstr "Липсва том от този многотомен RAR архив: {name}"
+
+#: src/atbcmder/ui/archive_dlg.py:937
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
+msgstr "Архиви (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
+
+#: src/atbcmder/ui/tooltip_registry.py:139
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
+msgstr "Компресиране на избраните елементи в ZIP, 7z, TAR, GZ или RAR архиви."
+
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr "„{name}“ не може да се извлече от RAR архива: {error}"
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr "Версията от App Store не може да създава RAR архиви."
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
+msgstr "За създаване на RAR архиви е нужна официалната програма rar. Инсталирайте я (например с „brew install rar“) или задайте пътя ѝ в Настройки > Архиватор."
+
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr "За извличане на този RAR файл е нужна unrar, unar или 7-Zip (например „brew install unar“)."
+
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr "Намерено: {path}"
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a pass"
+"word."
+msgstr "Скриване и на имената на файловете: важи за RAR архиви, създадени с парола."
+
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr "За отваряне на шифровани RAR заглавия е нужен пакетът cryptography."
+
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
+msgstr "По избор (само ZIP и RAR)"
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
+msgstr "По избор, за шифровани архиви"
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
+msgstr "Път до програмата rar на RARLAB; използва се само за създаване на RAR архиви."
+
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr "RAR архиви"
+
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr "RAR архивът е повреден или непълен: {error}"
+
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to op"
+"en it."
+msgstr "Този RAR архив е защитен с парола. Въведете паролата, за да го отворите."
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr "Този файл не е RAR архив."
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
+msgstr "Това не е първата част от многотомен RAR архив. Отворете първата част (.part1.rar или .rar)."
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
+msgstr "За да създавате RAR архиви, инсталирайте програмата rar (например с „brew install rar“) или задайте пътя ѝ в Настройки > Архиватор."
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
+msgstr "Грешна парола за този RAR архив."
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
+msgstr "данните са повредени"
+
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr "rar не успя да добави „{name}“: {error}"
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr "Път до rar:"
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr "rar не е намерена. RAR архивите все още могат да се извличат; за да ги създавате, инсталирайте rar (например с „brew install rar“)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Архив (zip/7z/rar/tar)"

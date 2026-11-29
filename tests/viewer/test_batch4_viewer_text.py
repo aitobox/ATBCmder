@@ -133,7 +133,7 @@ def test_p1_119_archive_driver_delegation_and_fifo_guard(
 
     monkeypatch.setattr(archive_panel_mod, "get_driver", lambda _p: _FakeDriver)
 
-    custom_arc = tmp_path / "sample.rar"
+    custom_arc = tmp_path / "sample.cab"
     custom_arc.write_bytes(b"custom")
     panel = ArchiveInspectorPanel()
     try:

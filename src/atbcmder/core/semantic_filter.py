@@ -92,7 +92,7 @@ _TYPE_CONDITIONS: tuple[tuple[tuple[str, ...], str], ...] = (
 _EXTENSIONS = {
     "md", "markdown", "py", "swift", "js", "ts", "tsx", "jsx", "json",
     "yaml", "yml", "toml", "log", "txt", "csv", "doc", "docx", "xls",
-    "xlsx", "ppt", "pptx", "zip", "7z", "tar", "gz",
+    "xlsx", "ppt", "pptx", "zip", "7z", "tar", "gz", "rar",
     "png", "jpg", "jpeg", "gif", "bmp", "svg", "webp", "icns", "ico",
     "mp3", "wav", "flac", "aac", "ogg", "m4a",
     "mp4", "mkv", "avi", "mov", "wmv", "flv", "webm",

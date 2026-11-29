@@ -1205,13 +1205,12 @@ msgstr "Arxiu per extreure:"
 msgid "Archives"
 msgstr "Arxius"
 
-#: src/atbcmder/ui/archive_dlg.py:319
-msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
-msgstr ""
-"Arxius (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.t"
-"xz *.7z)"
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
+#~ msgstr ""
+#~ "Arxius (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.t"
+#~ "xz *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -2533,8 +2532,8 @@ msgstr "Finalització i propers passos"
 msgid "Completion candidates:"
 msgstr "Candidats de finalització:"
 
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-msgstr "Comprimiu els elements seleccionats en arxius ZIP, 7z, TAR o GZ."
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr "Comprimiu els elements seleccionats en arxius ZIP, 7z, TAR o GZ."
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
@@ -8724,10 +8723,8 @@ msgstr "Configuració d'operacions de fitxers"
 msgid "OperationsPanel"
 msgstr "Visualitza el tauler d'operacions"
 
-#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
-msgid "Optional (ZIP only)"
-msgstr "Opcional (només ZIP)"
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "Opcional (només ZIP)"
 
 msgid "Optional encryption password"
 msgstr "Contrasenya de xifratge opcional"
@@ -15465,11 +15462,10 @@ msgid ""
 "s are not used."
 msgstr "Els arxius els gestiona el motor integrat, de manera que no s'utilitzen programes externs."
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive he"
-"aders."
-msgstr "Encara no disponible: el motor integrat no pot xifrar la capçalera de l'arxiu."
+#~ msgid ""
+#~ "Not available yet: the built-in engine cannot encrypt archive he"
+#~ "aders."
+#~ msgstr "Encara no disponible: el motor integrat no pot xifrar la capçalera de l'arxiu."
 
 #: src/atbcmder/ui/options/page_packer.py:127
 msgid "Not available yet: the password is entered once in the pack dialog."
@@ -15858,9 +15854,8 @@ msgstr "Previsualització truncada (el fitxer supera el límit de mida)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ordre desconeguda: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Arxiu (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Arxiu (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16138,3 +16133,137 @@ msgstr "Complements de cerca"
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
 msgstr "Complements del visualitzador"
+
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr "«{name}» està protegit amb contrasenya. Escriviu-la i torneu-ho a provar."
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr "«{name}» comença en un volum anterior d'aquest conjunt RAR."
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
+msgstr "Falta un volum d'aquest arxiu RAR multivolum: {name}"
+
+#: src/atbcmder/ui/archive_dlg.py:937
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
+msgstr "Arxius (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
+
+#: src/atbcmder/ui/tooltip_registry.py:139
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
+msgstr "Comprimeix els elements seleccionats en arxius ZIP, 7z, TAR, GZ o RAR."
+
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr "No s'ha pogut extreure «{name}» de l'arxiu RAR: {error}"
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr "La versió de l'App Store no pot crear arxius RAR."
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
+msgstr "Per crear arxius RAR cal l'eina oficial rar. Instal·leu-la (per exemple, amb «brew install rar») o indiqueu-ne el camí a Preferències > Compressor."
+
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr "Per extreure aquest fitxer RAR cal unrar, unar o 7-Zip (per exemple, «brew install unar»)."
+
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr "Trobat: {path}"
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a pass"
+"word."
+msgstr "Amaga també els noms dels fitxers: s'aplica als arxius RAR creats amb contrasenya."
+
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr "Per obrir capçaleres RAR xifrades cal el paquet cryptography."
+
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
+msgstr "Opcional (només ZIP i RAR)"
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
+msgstr "Opcional, per a arxius xifrats"
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
+msgstr "Camí de l'eina rar de RARLAB; només s'utilitza per crear arxius RAR."
+
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr "Arxius RAR"
+
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr "L'arxiu RAR està malmès o incomplet: {error}"
+
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to op"
+"en it."
+msgstr "Aquest arxiu RAR està protegit amb contrasenya. Escriviu-la per obrir-lo."
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr "Aquest fitxer no és un arxiu RAR."
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
+msgstr "Aquesta no és la primera part d'un arxiu RAR multivolum. Obriu la primera part (.part1.rar o .rar)."
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
+msgstr "Per crear arxius RAR, instal·leu l'eina rar (per exemple, amb «brew install rar») o indiqueu-ne el camí a Preferències > Compressor."
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
+msgstr "Contrasenya incorrecta per a aquest arxiu RAR."
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
+msgstr "les dades estan malmeses"
+
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr "rar no ha pogut afegir «{name}»: {error}"
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr "Camí de rar:"
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr "No s'ha trobat rar. Els arxius RAR es poden continuar extraient; per crear-ne, instal·leu rar (per exemple, amb «brew install rar»)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Arxiu (zip/7z/rar/tar)"

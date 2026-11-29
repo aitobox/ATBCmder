@@ -1221,13 +1221,12 @@ msgstr "Archive à extraire :"
 msgid "Archives"
 msgstr "Archives"
 
-#: src/atbcmder/ui/archive_dlg.py:319
-msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
-msgstr ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
+#~ msgstr ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -2565,10 +2564,10 @@ msgstr "Achèvement et prochaines étapes"
 msgid "Completion candidates:"
 msgstr "Candidats à l'achèvement :"
 
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-msgstr ""
-"Compresser les éléments sélectionnés dans des archives ZIP, 7z, "
-"TAR ou GZ."
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr ""
+#~ "Compresser les éléments sélectionnés dans des archives ZIP, 7z, "
+#~ "TAR ou GZ."
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
@@ -8803,10 +8802,8 @@ msgstr "Configuration des opérations sur les fichiers"
 msgid "OperationsPanel"
 msgstr "Afficher le panneau des opérations"
 
-#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
-msgid "Optional (ZIP only)"
-msgstr "Facultatif (ZIP uniquement)"
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "Facultatif (ZIP uniquement)"
 
 msgid "Optional encryption password"
 msgstr "Mot de passe de chiffrement facultatif"
@@ -15506,11 +15503,10 @@ msgid ""
 "s are not used."
 msgstr "Les archives sont gérées par le moteur intégré : les programmes externes ne sont donc pas utilisés."
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive he"
-"aders."
-msgstr "Pas encore disponible : le moteur intégré ne peut pas chiffrer l'en-tête de l'archive."
+#~ msgid ""
+#~ "Not available yet: the built-in engine cannot encrypt archive he"
+#~ "aders."
+#~ msgstr "Pas encore disponible : le moteur intégré ne peut pas chiffrer l'en-tête de l'archive."
 
 #: src/atbcmder/ui/options/page_packer.py:127
 msgid "Not available yet: the password is entered once in the pack dialog."
@@ -15897,9 +15893,8 @@ msgstr "Aperçu tronqué (le fichier dépasse la taille maximale)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Commande inconnue : %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Archive (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Archive (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16177,3 +16172,137 @@ msgstr "Plugins de recherche"
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
 msgstr "Plugins de visualisation"
+
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr "« {name} » est protégé par un mot de passe. Saisissez-le, puis réessayez."
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr "« {name} » commence dans un volume précédent de ce jeu RAR."
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
+msgstr "Un volume de cette archive RAR multivolume est manquant : {name}"
+
+#: src/atbcmder/ui/archive_dlg.py:937
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
+msgstr "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
+
+#: src/atbcmder/ui/tooltip_registry.py:139
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
+msgstr "Compresser les éléments sélectionnés en archives ZIP, 7z, TAR, GZ ou RAR."
+
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr "Impossible d'extraire « {name} » de l'archive RAR : {error}"
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr "La version App Store ne permet pas de créer des archives RAR."
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
+msgstr "La création d'archives RAR nécessite l'outil officiel rar. Installez-le (par exemple avec « brew install rar ») ou indiquez son chemin dans Préférences > Compresseur."
+
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr "L'extraction de ce fichier RAR nécessite unrar, unar ou 7-Zip (par exemple « brew install unar »)."
+
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr "Trouvé : {path}"
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a pass"
+"word."
+msgstr "Masquer aussi les noms de fichiers : s'applique aux archives RAR créées avec un mot de passe."
+
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr "L'ouverture d'en-têtes RAR chiffrés nécessite le paquet cryptography."
+
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
+msgstr "Facultatif (ZIP et RAR uniquement)"
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
+msgstr "Facultatif, pour les archives chiffrées"
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
+msgstr "Chemin de l'outil rar de RARLAB, utilisé uniquement pour créer des archives RAR."
+
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr "Archives RAR"
+
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr "L'archive RAR est endommagée ou incomplète : {error}"
+
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to op"
+"en it."
+msgstr "Cette archive RAR est protégée par un mot de passe. Saisissez-le pour l'ouvrir."
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr "Ce fichier n'est pas une archive RAR."
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
+msgstr "Ce n'est pas la première partie d'une archive RAR multivolume. Ouvrez plutôt la première partie (.part1.rar ou .rar)."
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
+msgstr "Pour créer des archives RAR, installez l'outil rar (par exemple avec « brew install rar ») ou indiquez son chemin dans Préférences > Compresseur."
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
+msgstr "Mot de passe incorrect pour cette archive RAR."
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
+msgstr "les données sont endommagées"
+
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr "rar n'a pas pu ajouter « {name} » : {error}"
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr "Chemin de rar :"
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr "rar est introuvable. Les archives RAR restent extractibles ; pour en créer, installez rar (par exemple avec « brew install rar »)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Archive (zip/7z/rar/tar)"

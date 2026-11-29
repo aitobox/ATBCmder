@@ -205,6 +205,7 @@ build_single_arch() {
         --include-package=chardet \
         --include-package=psutil \
         --include-package=py7zr \
+        --include-module=rarfile \
         --include-package=pyzipper \
         --include-package=markdown \
         --include-package=pygments \

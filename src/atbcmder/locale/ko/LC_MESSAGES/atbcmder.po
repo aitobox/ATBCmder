@@ -1176,13 +1176,12 @@ msgstr "추출할 아카이브:"
 msgid "Archives"
 msgstr "아카이브"
 
-#: src/atbcmder/ui/archive_dlg.py:319
-msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
-msgstr ""
-"아카이브(*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz "
-"*.7z)"
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+#~ ".txz *.7z)"
+#~ msgstr ""
+#~ "아카이브(*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz "
+#~ "*.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -2446,8 +2445,8 @@ msgstr "완료 및 다음 단계"
 msgid "Completion candidates:"
 msgstr "수료 후보자:"
 
-msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-msgstr "선택한 항목을 ZIP, 7z, TAR 또는 GZ 아카이브로 압축합니다."
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr "선택한 항목을 ZIP, 7z, TAR 또는 GZ 아카이브로 압축합니다."
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
@@ -8456,10 +8455,8 @@ msgstr "파일 작업 구성"
 msgid "OperationsPanel"
 msgstr "작업 패널 보기"
 
-#: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
-#: src/atbcmder/ui/archive_dlg.py:474
-msgid "Optional (ZIP only)"
-msgstr "선택사항(ZIP으로만 가능)"
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "선택사항(ZIP으로만 가능)"
 
 msgid "Optional encryption password"
 msgstr "선택적 암호화 비밀번호"
@@ -14914,11 +14911,10 @@ msgid ""
 "s are not used."
 msgstr "압축 파일은 내장 엔진이 처리하므로 외부 프로그램은 사용되지 않습니다."
 
-#: src/atbcmder/ui/options/page_packer.py:126
-msgid ""
-"Not available yet: the built-in engine cannot encrypt archive he"
-"aders."
-msgstr "아직 지원되지 않음: 내장 엔진은 압축 파일 헤더를 암호화할 수 없습니다."
+#~ msgid ""
+#~ "Not available yet: the built-in engine cannot encrypt archive he"
+#~ "aders."
+#~ msgstr "아직 지원되지 않음: 내장 엔진은 압축 파일 헤더를 암호화할 수 없습니다."
 
 #: src/atbcmder/ui/options/page_packer.py:127
 msgid "Not available yet: the password is entered once in the pack dialog."
@@ -15279,9 +15275,8 @@ msgstr "미리 보기가 잘렸습니다(파일이 크기 제한을 초과함)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "알 수 없는 명령: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "아카이브 (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "아카이브 (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -15559,3 +15554,137 @@ msgstr "검색 플러그인"
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
 msgstr "뷰어 플러그인"
+
+#: src/atbcmder/core/archive_drivers.py:794
+msgid "\"{name}\" is password-protected. Enter the password and try again."
+msgstr "‘{name}’은(는) 암호로 보호되어 있습니다. 암호를 입력하고 다시 시도하세요."
+
+#: src/atbcmder/core/archive_drivers.py:809
+msgid "\"{name}\" starts in an earlier volume of this RAR set."
+msgstr "‘{name}’은(는) 이 RAR 분할 세트의 앞 볼륨에서 시작합니다."
+
+#: src/atbcmder/core/archive_drivers.py:812
+msgid "A volume of this multi-volume RAR archive is missing: {name}"
+msgstr "이 분할 RAR 압축 파일의 볼륨이 없습니다: {name}"
+
+#: src/atbcmder/ui/archive_dlg.py:937
+msgid ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z *.rar)"
+msgstr "아카이브(*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
+
+#: src/atbcmder/ui/tooltip_registry.py:139
+msgid "Compress selected items into ZIP, 7z, TAR, GZ, or RAR archives."
+msgstr "선택한 항목을 ZIP, 7z, TAR, GZ 또는 RAR 압축 파일로 압축합니다."
+
+#: src/atbcmder/core/archive_drivers.py:843
+msgid "Could not extract \"{name}\" from the RAR archive: {error}"
+msgstr "RAR 압축 파일에서 ‘{name}’을(를) 풀 수 없습니다: {error}"
+
+#: src/atbcmder/ui/archive_dlg.py:907
+#: src/atbcmder/core/archive_drivers.py:699
+#: src/atbcmder/ui/options/page_packer.py:145
+#: src/atbcmder/ui/options/page_packer.py:158
+msgid "Creating RAR archives is not available in the App Store version."
+msgstr "App Store 버전에서는 RAR 압축 파일을 만들 수 없습니다."
+
+#: src/atbcmder/core/archive_drivers.py:702
+msgid ""
+"Creating RAR archives needs the official rar tool. Install it (f"
+"or example with \"brew install rar\") or set its path in Prefere"
+"nces > Packer."
+msgstr "RAR 압축 파일을 만들려면 공식 rar 도구가 필요합니다. 설치하거나(예: \"brew install rar\") 환경설정 > 압축기에서 경로를 지정하세요."
+
+#: src/atbcmder/core/archive_drivers.py:816
+#: src/atbcmder/core/archive_drivers.py:824
+#: src/atbcmder/core/archive_drivers.py:842
+msgid ""
+"Extracting this RAR file needs unrar, unar or 7-Zip (for example"
+" \"brew install unar\")."
+msgstr "이 RAR 파일을 풀려면 unrar, unar 또는 7-Zip이 필요합니다(예: \"brew install unar\")."
+
+#: src/atbcmder/ui/options/page_packer.py:162
+msgid "Found: {path}"
+msgstr "찾음: {path}"
+
+#: src/atbcmder/ui/options/page_packer.py:151
+msgid ""
+"Hide file names too: applies to RAR archives created with a pass"
+"word."
+msgstr "파일 이름도 숨기기: 암호를 설정해 만드는 RAR 압축 파일에 적용됩니다."
+
+#: src/atbcmder/core/archive_drivers.py:734
+msgid "Opening encrypted RAR headers needs the cryptography package."
+msgstr "암호화된 RAR 헤더를 열려면 cryptography 패키지가 필요합니다."
+
+#: src/atbcmder/ui/archive_dlg.py:806
+#: src/atbcmder/ui/archive_dlg.py:1288
+msgid "Optional (ZIP and RAR only)"
+msgstr "선택 사항(ZIP 및 RAR 전용)"
+
+#: src/atbcmder/ui/archive_dlg.py:727
+#: src/atbcmder/ui/archive_dlg.py:1286
+msgid "Optional, for encrypted archives"
+msgstr "선택 사항, 암호화된 압축 파일용"
+
+#: src/atbcmder/ui/options/page_packer.py:150
+msgid "Path to RARLAB's rar tool, used only to create RAR archives."
+msgstr "RARLAB rar 도구의 경로로, RAR 압축 파일을 만들 때만 사용됩니다."
+
+#: src/atbcmder/ui/options/page_packer.py:142
+msgid "RAR Archives"
+msgstr "RAR 압축 파일"
+
+#: src/atbcmder/core/archive_drivers.py:729
+msgid "The RAR archive is damaged or incomplete: {error}"
+msgstr "RAR 압축 파일이 손상되었거나 불완전합니다: {error}"
+
+#: src/atbcmder/core/archive_drivers.py:737
+msgid ""
+"This RAR archive is password-protected. Enter the password to op"
+"en it."
+msgstr "이 RAR 압축 파일은 암호로 보호되어 있습니다. 열려면 암호를 입력하세요."
+
+#: src/atbcmder/core/archive_drivers.py:732
+msgid "This file is not a RAR archive."
+msgstr "이 파일은 RAR 압축 파일이 아닙니다."
+
+#: src/atbcmder/core/archive_drivers.py:721
+msgid ""
+"This is not the first part of a multi-volume RAR archive. Open t"
+"he first part (.part1.rar or .rar) instead."
+msgstr "분할 RAR 압축 파일의 첫 번째 부분이 아닙니다. 첫 번째 부분(.part1.rar 또는 .rar)을 여세요."
+
+#: src/atbcmder/ui/archive_dlg.py:909
+msgid ""
+"To create RAR archives, install the rar tool (for example with "
+"\"brew install rar\") or set its path in Preferences > Packer."
+msgstr "RAR 압축 파일을 만들려면 rar 도구를 설치하거나(예: \"brew install rar\") 환경설정 > 압축기에서 경로를 지정하세요."
+
+#: src/atbcmder/core/archive_drivers.py:725
+#: src/atbcmder/core/archive_drivers.py:728
+#: src/atbcmder/core/archive_drivers.py:807
+msgid "Wrong password for this RAR archive."
+msgstr "이 RAR 압축 파일의 암호가 틀렸습니다."
+
+#: src/atbcmder/core/archive_drivers.py:844
+msgid "data is damaged"
+msgstr "데이터가 손상됨"
+
+#: src/atbcmder/core/archive_drivers.py:996
+msgid "rar failed to add \"{name}\": {error}"
+msgstr "rar가 ‘{name}’을(를) 추가하지 못했습니다: {error}"
+
+#: src/atbcmder/ui/options/page_packer.py:143
+msgid "rar path:"
+msgstr "rar 경로:"
+
+#: src/atbcmder/ui/options/page_packer.py:164
+msgid ""
+"rar was not found. RAR archives can still be extracted; to creat"
+"e them, install rar (for example with \"brew install rar\")."
+msgstr "rar를 찾을 수 없습니다. RAR 압축 파일은 계속 풀 수 있으며, 만들려면 rar를 설치하세요(예: \"brew install rar\")."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "아카이브 (zip/7z/rar/tar)"

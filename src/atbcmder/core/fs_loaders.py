@@ -559,7 +559,7 @@ class DirectoryLoader(QThread):
 
 _ARCHIVE_VFS_SCHEMES = {
     ".zip": "zip", ".tar": "tar", ".gz": "tar", ".tgz": "tar",
-    ".bz2": "tar", ".xz": "tar", ".7z": "7zip",
+    ".bz2": "tar", ".xz": "tar", ".7z": "7zip", ".rar": "rar",
 }
 
 

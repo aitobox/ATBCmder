@@ -10,7 +10,7 @@ import time
 import warnings
 import weakref
 from shiboken6 import isValid as shiboken_is_valid
-from PySide6.QtCore import QEvent, QThread, Signal, QMutex, QWaitCondition
+from PySide6.QtCore import QEvent, QThread, Qt, Signal, QMutex, QWaitCondition
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QComboBox, QProgressBar, QGroupBox, QMessageBox,
@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import on_language_changed, safe_tr, tr
-from atbcmder.core.archive_drivers import get_driver, is_7z_supported
+from atbcmder.core.archive_drivers import get_driver, is_7z_supported, is_rar_pack_supported
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.utils.qt_utils import retire_cancelled_thread
 
@@ -38,6 +38,8 @@ def _disconnect_quietly(signal, slot) -> None:
 
 # Compression-level combo labels (user-visible). Order matches self.level_combo indices.
 _LEVEL_LABELS = ["Normal (Deflated)", "Store", "Fast", "Maximum"]
+# Pack formats whose driver encrypts with the password field.
+_PASSWORD_FORMATS = ("ZIP", "RAR")
 
 class PackWorker(QThread):
     """Background worker for archiving files."""
@@ -210,6 +212,8 @@ class PackWorker(QThread):
 
             driver_cls = get_driver(final_archive)
             driver = driver_cls(final_archive, "w", self.compression_level, password=self.password)
+            if hasattr(driver, "cancel_check"):
+                driver.cancel_check = lambda: self._cancelled
             processed_work = 0
             last_time = 0.0
 
@@ -354,6 +358,8 @@ class PackWorker(QThread):
                 try:
                     driver_cls = get_driver(final_archive)
                     driver = driver_cls(final_archive, "w", self.compression_level, password=self.password)
+                    if hasattr(driver, "cancel_check"):
+                        driver.cancel_check = lambda: self._cancelled
                     archive_failed_files: list[str] = []
                     archive_added = 0
                     try:
@@ -718,7 +724,7 @@ class ArchiveDialog(QDialog):
             
             self.password_input = QLineEdit(self)
             self.password_input.setEchoMode(QLineEdit.EchoMode.Password)
-            self.password_input.setPlaceholderText(tr("Optional (ZIP only)"))
+            self.password_input.setPlaceholderText(tr("Optional, for encrypted archives"))
             self.label_password = QLabel(tr("Password:"))
             io_form.addRow(self.label_password, self.password_input)
             
@@ -739,9 +745,13 @@ class ArchiveDialog(QDialog):
                 "tar.xz": ("TAR.XZ", ".tar.xz"),
                 "txz": ("TAR.XZ", ".tar.xz"),
                 "7z": ("7Z", ".7z"),
+                "rar": ("RAR", ".rar"),
             }
             fmt_label, ext = fmt_map.get(default_fmt, ("ZIP", ".zip"))
             if fmt_label == "7Z" and not is_7z_supported():
+                fmt_label, ext = ("ZIP", ".zip")
+            self._rar_pack_ok = is_rar_pack_supported()
+            if fmt_label == "RAR" and not self._rar_pack_ok:
                 fmt_label, ext = ("ZIP", ".zip")
 
             default_name = os.path.basename(sources[0]) if sources else "archive"
@@ -754,7 +764,14 @@ class ArchiveDialog(QDialog):
             self.format_combo = QComboBox(self)
             formats = ["ZIP", "TAR", "TAR.GZ", "TAR.BZ2", "TAR.XZ"]
             if is_7z_supported(): formats.append("7Z")
+            formats.append("RAR")
             self.format_combo.addItems(formats)
+            if not self._rar_pack_ok:
+                # Keep RAR visible so users learn how to enable it, but not selectable.
+                rar_item = self.format_combo.model().item(self.format_combo.findText("RAR"))
+                if rar_item is not None:
+                    rar_item.setEnabled(False)
+            self._apply_rar_format_tooltip()
             fmt_idx = self.format_combo.findText(fmt_label)
             if fmt_idx >= 0:
                 self.format_combo.setCurrentIndex(fmt_idx)
@@ -786,9 +803,11 @@ class ArchiveDialog(QDialog):
 
             self.password_input = QLineEdit(self)
             self.password_input.setEchoMode(QLineEdit.EchoMode.Password)
-            self.password_input.setPlaceholderText(tr("Optional (ZIP only)"))
+            self.password_input.setPlaceholderText(tr("Optional (ZIP and RAR only)"))
             self.label_password = QLabel(tr("Password:"))
             io_form.addRow(self.label_password, self.password_input)
+
+            self.password_input.setEnabled(fmt_label in _PASSWORD_FORMATS)
 
             self.cb_separate_archives = QCheckBox(tr("Create separate archive for each selected file/folder"), self)
             has_multiple = len(sources) > 1
@@ -874,9 +893,26 @@ class ArchiveDialog(QDialog):
         else:
             self.status_lbl.setText(tr("Ready."))
 
+    def _apply_rar_format_tooltip(self) -> None:
+        """Explain on the RAR format entry why it cannot be chosen."""
+        if self.extract_mode or not hasattr(self, "format_combo"):
+            return
+        idx = self.format_combo.findText("RAR")
+        if idx < 0:
+            return
+        tip = ""
+        if not self._rar_pack_ok:
+            from atbcmder.platform.macos_sandbox import is_sandboxed
+            if is_sandboxed():
+                tip = tr("Creating RAR archives is not available in the App Store version.")
+            else:
+                tip = tr("To create RAR archives, install the rar tool (for example with \"brew install rar\") "
+                         "or set its path in Preferences > Packer.")
+        self.format_combo.setItemData(idx, tip, Qt.ItemDataRole.ToolTipRole)
+
     def _get_current_ext(self) -> str:
         fmt = self.format_combo.currentText()
-        ext_map = {"ZIP": ".zip", "TAR": ".tar", "TAR.GZ": ".tar.gz", "TAR.BZ2": ".tar.bz2", "TAR.XZ": ".tar.xz", "7Z": ".7z"}
+        ext_map = {"ZIP": ".zip", "TAR": ".tar", "TAR.GZ": ".tar.gz", "TAR.BZ2": ".tar.bz2", "TAR.XZ": ".tar.xz", "7Z": ".7z", "RAR": ".rar"}
         return ext_map.get(fmt, ".zip")
 
     def _on_separate_archives_toggled(self, checked: bool) -> None:
@@ -890,7 +926,7 @@ class ArchiveDialog(QDialog):
         else:
             dest = self.dest_dir or os.path.dirname(self._single_archive_path) or "."
             restored = self._single_archive_path
-            for old_ext in [".zip", ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".7z"]:
+            for old_ext in [".zip", ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".7z", ".rar"]:
                 if restored.endswith(old_ext):
                     restored = restored[:-len(old_ext)]
                     break
@@ -898,7 +934,7 @@ class ArchiveDialog(QDialog):
 
     def _browse_archive(self) -> None:
         if self.extract_mode:
-            filename, _ = QFileDialog.getOpenFileName(self, tr("Select Archive"), self.archive_input.text(), tr("Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"))
+            filename, _ = QFileDialog.getOpenFileName(self, tr("Select Archive"), self.archive_input.text(), tr("Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"))
             if filename:
                 self.archive_input.setText(filename)
                 self._load_preview(filename)
@@ -949,26 +985,26 @@ class ArchiveDialog(QDialog):
     def _on_format_changed(self, index: int) -> None:
         current_path = self.archive_input.text()
         base = current_path
-        for ext in [".zip", ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".7z"]:
+        for ext in [".zip", ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".7z", ".rar"]:
             if base.endswith(ext):
                 base = base[:-len(ext)]
                 break
             
         fmt = self.format_combo.currentText()
-        ext_map = {"ZIP": ".zip", "TAR": ".tar", "TAR.GZ": ".tar.gz", "TAR.BZ2": ".tar.bz2", "TAR.XZ": ".tar.xz", "7Z": ".7z"}
+        ext_map = {"ZIP": ".zip", "TAR": ".tar", "TAR.GZ": ".tar.gz", "TAR.BZ2": ".tar.bz2", "TAR.XZ": ".tar.xz", "7Z": ".7z", "RAR": ".rar"}
         new_ext = ext_map.get(fmt, ".zip")
         self.archive_input.setText(f"{base}{new_ext}")
 
         if hasattr(self, "_single_archive_path"):
             single_base = self._single_archive_path
-            for ext in [".zip", ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".7z"]:
+            for ext in [".zip", ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".7z", ".rar"]:
                 if single_base.endswith(ext):
                     single_base = single_base[:-len(ext)]
                     break
             self._single_archive_path = f"{single_base}{new_ext}"
 
         if not self.extract_mode and hasattr(self, 'password_input'):
-            self.password_input.setEnabled(fmt == "ZIP")
+            self.password_input.setEnabled(fmt in _PASSWORD_FORMATS)
 
     def _on_start(self) -> None:
         if self._stopping_worker is not None:
@@ -1009,7 +1045,7 @@ class ArchiveDialog(QDialog):
             elif lvl == 2: comp_level = 1
             elif lvl == 3: comp_level = 9
 
-            pwd = self.password_input.text() if self.format_combo.currentText() == "ZIP" else None
+            pwd = self.password_input.text() if self.format_combo.currentText() in _PASSWORD_FORMATS else None
             if pwd == "": pwd = None
 
             if hasattr(self, "cb_separate_archives") and self.cb_separate_archives.isChecked():
@@ -1246,7 +1282,11 @@ class ArchiveDialog(QDialog):
         if hasattr(self, "label_password"):
             self.label_password.setText(tr("Password:"))
         if hasattr(self, "password_input"):
-            self.password_input.setPlaceholderText(tr("Optional (ZIP only)"))
+            if self.extract_mode:
+                self.password_input.setPlaceholderText(tr("Optional, for encrypted archives"))
+            else:
+                self.password_input.setPlaceholderText(tr("Optional (ZIP and RAR only)"))
+        self._apply_rar_format_tooltip()
         self._apply_status_text()
         self.start_btn.setText(tr("Start"))
         self.stop_btn.setText(tr("Stop"))

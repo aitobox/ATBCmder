@@ -81,10 +81,11 @@ def test_packer_unwired_controls_disabled_with_tooltip(qtbot) -> None:
     from atbcmder.ui.options.page_packer import PackerPage
     page = PackerPage()
     qtbot.addWidget(page)
-    for w in (page._prog_group, page._encrypt_check, page._repeat_pw_check):
+    for w in (page._prog_group, page._repeat_pw_check):
         assert not w.isEnabled()
         assert w.toolTip()
-    # Wired settings stay editable.
+    # Wired settings stay editable (header encryption applies to RAR packing).
+    assert page._encrypt_check.isEnabled() and page._encrypt_check.toolTip()
     assert page._format_combo.isEnabled()
     assert page._level_spin.isEnabled()
     assert page._overwrite_check.isEnabled()

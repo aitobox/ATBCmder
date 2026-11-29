@@ -4,7 +4,14 @@ from __future__ import annotations
 from pathlib import Path
 
 from scripts.mine_translations import PoEntry, parse_po
-from scripts.sync_catalogs import add_missing_entries, drop_duplicate_headers, repair_split_escapes
+from scripts.sync_catalogs import (
+    add_missing_entries,
+    drop_duplicate_headers,
+    obsolete_stale_entries,
+    repair_split_escapes,
+    revive_obsolete_entries,
+    sync_catalog,
+)
 
 BROKEN = (
     'msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n\n'
@@ -70,3 +77,46 @@ def test_drop_duplicate_headers_keeps_first_header_only(tmp_path: Path) -> None:
     assert parsed["multi-line id"].msgstr == "kept"
     assert parsed["Kept"].msgstr == "Behalten"
     assert drop_duplicate_headers(out) == out
+
+
+STALE = (
+    'msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n\n'
+    '#: src/a.py:1\nmsgid "Kept"\nmsgstr "Behalten"\n\n'
+    '#: src/old.py:9\n#, python-format\nmsgid ""\n"Gone %s "\n"long"\nmsgstr "Weg %s lang"\n\n'
+    'msgid "file"\nmsgid_plural "files"\nmsgstr[0] "Datei"\nmsgstr[1] "Dateien"\n'
+)
+TEMPLATE = {"Kept": PoEntry(msgid="Kept", locations=["src/a.py:1"])}
+
+
+def test_obsolete_stale_entries_marks_missing_msgids(tmp_path: Path) -> None:
+    text, marked = obsolete_stale_entries(STALE, TEMPLATE)
+    assert marked == 2
+    assert '#, python-format\n#~ msgid ""\n#~ "Gone %s "\n#~ "long"\n#~ msgstr "Weg %s lang"' in text
+    assert "src/old.py" not in text
+    assert '#~ msgid_plural "files"\n#~ msgstr[0] "Datei"' in text
+    assert set(_parse(tmp_path, text)) == {"", "Kept"}
+    # Idempotent: already-obsolete blocks are left alone.
+    assert obsolete_stale_entries(text, TEMPLATE) == (text, 0)
+
+
+def test_revive_obsolete_entries_restores_translation(tmp_path: Path) -> None:
+    text, _ = obsolete_stale_entries(STALE, TEMPLATE)
+    template = dict(TEMPLATE, **{"Gone %s long": PoEntry(msgid="Gone %s long", locations=["src/new.py:4"])})
+    revived, count = revive_obsolete_entries(text, template)
+    assert count == 1
+    assert "#: src/new.py:4\n#, python-format\nmsgid" in revived
+    assert _parse(tmp_path, revived)["Gone %s long"].msgstr == "Weg %s lang"
+    # An active entry with the same msgid wins over the obsolete copy.
+    assert revive_obsolete_entries(revived, template) == (revived, 0)
+
+
+def test_sync_catalog_drops_stale_entries_from_mo(tmp_path: Path) -> None:
+    import gettext
+
+    po = tmp_path / "atbcmder.po"
+    po.write_text(STALE, encoding="utf-8")
+    sync_catalog(po, TEMPLATE)
+    with po.with_suffix(".mo").open("rb") as fh:
+        catalog = gettext.GNUTranslations(fh)
+    assert catalog.gettext("Kept") == "Behalten"
+    assert catalog.gettext("Gone %s long") == "Gone %s long"

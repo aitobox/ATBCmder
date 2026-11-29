@@ -21,8 +21,8 @@ msgstr "bajtov"
 msgid " ms"
 msgstr " ms"
 
-msgid "!= Conflict / Skip"
-msgstr "!= Konflikt / Preskočiť"
+#~ msgid "!= Conflict / Skip"
+#~ msgstr "!= Konflikt / Preskočiť"
 
 msgid "% of Total"
 msgstr "% z celkového počtu"
@@ -64,9 +64,8 @@ msgstr "%d B"
 msgid "%d cells (%d code, %d markdown)"
 msgstr "%d buniek (%d kód, %d Markdown)"
 
-#: src/atbcmder/ui/diff_viewer.py:280
-msgid "%d differences"
-msgstr "%d rozdielov"
+#~ msgid "%d differences"
+#~ msgstr "%d rozdielov"
 
 msgid "%d files"
 msgstr "%d súborov"
@@ -85,9 +84,8 @@ msgstr "Súbory: %d, priečinky: %d; prehľadané: %d, preskočené: %d"
 msgid "%d items"
 msgstr "%d položiek"
 
-#: src/atbcmder/core/fs_model.py:1827
-msgid "%d items in %s"
-msgstr "%d položiek v %s"
+#~ msgid "%d items in %s"
+#~ msgstr "%d položiek v %s"
 
 msgid "%d lines, %d words, %d headings"
 msgstr "%d riadkov, %d slov, %d nadpisov"
@@ -155,7 +153,7 @@ msgid "%s Progress"
 msgstr "%s Pokrok"
 
 msgid "%s Used"
-msgstr "%s Used"
+msgstr ""
 
 msgid "%s bytes (%s)"
 msgstr "%s bajtov (%s)"
@@ -216,10 +214,8 @@ msgstr "Zahodiť"
 msgid "&Don't Save"
 msgstr "Neuložiť"
 
-#: src/atbcmder/ui/editor/window.py:197
-#: src/atbcmder/ui/editor/window.py:1056
-msgid "&Edit"
-msgstr "&Upraviť"
+#~ msgid "&Edit"
+#~ msgstr "&Upraviť"
 
 #: src/atbcmder/ui/main_window.py:1755
 msgid "&Export Configuration..."
@@ -229,10 +225,8 @@ msgstr "&Exportovať konfiguráciu..."
 msgid "&Extract Files..."
 msgstr "Rozbaliť súbory..."
 
-#: src/atbcmder/ui/editor/window.py:172
-#: src/atbcmder/ui/editor/window.py:1050
-msgid "&File"
-msgstr "&Súbor"
+#~ msgid "&File"
+#~ msgstr "&Súbor"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -287,9 +281,8 @@ msgstr "Načítať karty zo súboru"
 msgid "&Manage Connections..."
 msgstr "Správa pripojení (&M)..."
 
-#: src/atbcmder/ui/main_window.py:1600
-msgid "&Network"
-msgstr "S&ieť"
+#~ msgid "&Network"
+#~ msgstr "S&ieť"
 
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
@@ -371,18 +364,15 @@ msgstr "&Uložiť karty do súboru"
 msgid "&Saved Connections"
 msgstr "Uložené pripojenia (&S)"
 
-#: src/atbcmder/ui/editor/window.py:244
-#: src/atbcmder/ui/editor/window.py:1066
-msgid "&Search"
-msgstr "&Hľadať"
+#~ msgid "&Search"
+#~ msgstr "&Hľadať"
 
 #: src/atbcmder/ui/main_window.py:1428
 msgid "&Search..."
 msgstr "&Hľadať..."
 
-#: src/atbcmder/ui/main_window.py:1488
-msgid "&Show"
-msgstr "&Zobraziť"
+#~ msgid "&Show"
+#~ msgstr "&Zobraziť"
 
 msgid "&Start Search"
 msgstr "&Spustiť vyhľadávanie"
@@ -390,17 +380,15 @@ msgstr "&Spustiť vyhľadávanie"
 msgid "&Stop Search"
 msgstr "&Zastaviť vyhľadávanie"
 
-#: src/atbcmder/ui/main_window.py:1626
-msgid "&Tabs"
-msgstr "&Karty"
+#~ msgid "&Tabs"
+#~ msgstr "&Karty"
 
 #: src/atbcmder/ui/main_window.py:1500
 msgid "&Thumbnails view"
 msgstr "Zobraziť miniatúry (&T)"
 
-#: src/atbcmder/ui/main_window.py:1971
-msgid "&Tools"
-msgstr "&Nástroje"
+#~ msgid "&Tools"
+#~ msgstr "&Nástroje"
 
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
@@ -411,10 +399,8 @@ msgstr "&Späť"
 msgid "&Verify Checksum..."
 msgstr "Overiť kontrolný súčet..."
 
-#: src/atbcmder/ui/editor/window.py:274
-#: src/atbcmder/ui/editor/window.py:1073
-msgid "&View"
-msgstr "&Zobrazenie"
+#~ msgid "&View"
+#~ msgstr "&Zobrazenie"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -423,7 +409,7 @@ msgstr "&Navštívte webovú stránku ATBCmder"
 #: src/atbcmder/ui/editor/window.py:276
 #: src/atbcmder/ui/editor/window.py:1074
 msgid "&Word Wrap"
-msgstr "&Word Wrap"
+msgstr ""
 
 msgid "&Yes"
 msgstr "Áno"
@@ -519,7 +505,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr "2x HD Upscale"
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -593,23 +579,21 @@ msgstr ""
 "te a znova spustite ATBCmder</b>, aby sa povolenie prejavilo.</i"
 ">"
 
-#: src/atbcmder/ui/permission_onboarding.py:103
-msgid ""
-"<i>Root directory access is required by the App Sandbox. Full Di"
-"sk Access is a separate macOS permission for protected user data"
-".</i>"
-msgstr ""
-"<i>Aplikačná karanténa vyžaduje prístup ku koreňovému adresáru. "
-"Úplný prístup k disku je samostatné povolenie systému macOS pre "
-"chránené údaje používateľa.</i>"
+#~ msgid ""
+#~ "<i>Root directory access is required by the App Sandbox. Full Di"
+#~ "sk Access is a separate macOS permission for protected user data"
+#~ ".</i>"
+#~ msgstr ""
+#~ "<i>Aplikačná karanténa vyžaduje prístup ku koreňovému adresáru. "
+#~ "Úplný prístup k disku je samostatné povolenie systému macOS pre "
+#~ "chránené údaje používateľa.</i>"
 
-#: src/atbcmder/ui/permission_onboarding.py:108
-msgid ""
-"<i>macOS does not provide an API for granting Full Disk Access. "
-"It must be enabled manually in System Settings.</i>"
-msgstr ""
-"<i>macOS neposkytuje rozhranie API na udelenie úplného prístupu "
-"k disku. Musí sa povoliť manuálne v nastaveniach systému.</i>"
+#~ msgid ""
+#~ "<i>macOS does not provide an API for granting Full Disk Access. "
+#~ "It must be enabled manually in System Settings.</i>"
+#~ msgstr ""
+#~ "<i>macOS neposkytuje rozhranie API na udelenie úplného prístupu "
+#~ "k disku. Musí sa povoliť manuálne v nastaveniach systému.</i>"
 
 msgid ""
 "<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
@@ -779,49 +763,48 @@ msgstr ""
 "Apple v karanténe nám nedávajú na výber. Ďakujem miliónom za trp"
 "ezlivosť, úžasný používateľ! (つд⊂)"
 
-#: src/atbcmder/ui/permission_onboarding.py:39
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nPlease choose an authorization option below to gran"
-"t access."
-msgstr ""
-"ATBCmder vyžaduje vaše povolenie na prístup k nasledujúcemu umie"
-"stneniu:\n\n%s\n\nAk chcete udeliť prístup, vyberte možnosť auto"
-"rizácie nižšie."
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nPlease choose an authorization option below to gran"
+#~ "t access."
+#~ msgstr ""
+#~ "ATBCmder vyžaduje vaše povolenie na prístup k nasledujúcemu umie"
+#~ "stneniu:\n\n%s\n\nAk chcete udeliť prístup, vyberte možnosť auto"
+#~ "rizácie nižšie."
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nmacOS protects some user data separately from norma"
-"l filesystem permissions. You can open System Settings below and"
-" manually allow ATBCmder to access protected data."
-msgstr ""
-"ATBCmder vyžaduje vaše povolenie na prístup k nasledujúcemu umie"
-"stneniu:\n\n%s\n\nmacOS chráni niektoré používateľské údaje odde"
-"lene od bežných povolení súborového systému. Nižšie môžete otvor"
-"iť Nastavenia systému a manuálne povoliť ATBCmderu prístup k chr"
-"áneným údajom."
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nmacOS protects some user data separately from norma"
+#~ "l filesystem permissions. You can open System Settings below and"
+#~ " manually allow ATBCmder to access protected data."
+#~ msgstr ""
+#~ "ATBCmder vyžaduje vaše povolenie na prístup k nasledujúcemu umie"
+#~ "stneniu:\n\n%s\n\nmacOS chráni niektoré používateľské údaje odde"
+#~ "lene od bežných povolení súborového systému. Nižšie môžete otvor"
+#~ "iť Nastavenia systému a manuálne povoliť ATBCmderu prístup k chr"
+#~ "áneným údajom."
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n%s\n\nTo unlock complete file manager capabilities, please "
-"authorize the two permissions below in order:\n1. Full Disk Acce"
-"ss (FDA) — unlocks system-protected user data.\n2. External Disk"
-"s (/Volumes) — permanently unlocks all drives and folders past t"
-"he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
-"t silly, it is required to strictly comply with Apple's App Stor"
-"e sandbox guidelines while giving you full access. Thank you so "
-"much for your patience, dear user!"
-msgstr ""
-"ATBCmder vyžaduje vaše povolenie na prístup k nasledujúcemu umie"
-"stneniu:\n%s\n\nAk chcete odomknúť úplné možnosti správcu súboro"
-"v, autorizujte dve povolenia uvedené nižšie v tomto poradí:\n1. "
-"Full Disk Access (FDA) – odomkne systémom chránené používateľské"
-" dáta.\n2. Externé disky (/Volumes) – natrvalo odomkne všetky je"
-"dnotky a priečinky za karanténou App Store.\n\nHoci tento tanec "
-"v dvoch krokoch pôsobí trochu hlúpo, je potrebné prísne dodržiav"
-"ať pokyny pre karanténu App Store spoločnosti Apple a zároveň vá"
-"m poskytnúť úplný prístup. Ďakujeme vám za trpezlivosť, vážený p"
-"oužívateľ!"
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n%s\n\nTo unlock complete file manager capabilities, please "
+#~ "authorize the two permissions below in order:\n1. Full Disk Acce"
+#~ "ss (FDA) — unlocks system-protected user data.\n2. External Disk"
+#~ "s (/Volumes) — permanently unlocks all drives and folders past t"
+#~ "he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
+#~ "t silly, it is required to strictly comply with Apple's App Stor"
+#~ "e sandbox guidelines while giving you full access. Thank you so "
+#~ "much for your patience, dear user!"
+#~ msgstr ""
+#~ "ATBCmder vyžaduje vaše povolenie na prístup k nasledujúcemu umie"
+#~ "stneniu:\n%s\n\nAk chcete odomknúť úplné možnosti správcu súboro"
+#~ "v, autorizujte dve povolenia uvedené nižšie v tomto poradí:\n1. "
+#~ "Full Disk Access (FDA) – odomkne systémom chránené používateľské"
+#~ " dáta.\n2. Externé disky (/Volumes) – natrvalo odomkne všetky je"
+#~ "dnotky a priečinky za karanténou App Store.\n\nHoci tento tanec "
+#~ "v dvoch krokoch pôsobí trochu hlúpo, je potrebné prísne dodržiav"
+#~ "ať pokyny pre karanténu App Store spoločnosti Apple a zároveň vá"
+#~ "m poskytnúť úplný prístup. Ďakujeme vám za trpezlivosť, vážený p"
+#~ "oužívateľ!"
 
 msgid "ATBSys bridge executable is unavailable."
 msgstr "Spustiteľný súbor mosta ATBSys nie je k dispozícii."
@@ -921,9 +904,8 @@ msgstr "Skutočná veľkosť"
 msgid "Add"
 msgstr "Pridať"
 
-#: src/atbcmder/ui/network_sidebar.py:61
-msgid "Add Connection..."
-msgstr "Pridať pripojenie..."
+#~ msgid "Add Connection..."
+#~ msgstr "Pridať pripojenie..."
 
 #: src/atbcmder/ui/hotlist_popup.py:37
 msgid "Add Current Directory"
@@ -1036,8 +1018,8 @@ msgstr "Už existuje: %s"
 msgid "Alt+F5 (pack), Alt+F9 (extract)"
 msgstr "Alt+F5 (baliť), Alt+F9 (extrahovať)"
 
-msgid "Alt+F7 (pack), Alt+F8 (extract)"
-msgstr "Alt+F7 (baliť), Alt+F8 (extrahovať)"
+#~ msgid "Alt+F7 (pack), Alt+F8 (extract)"
+#~ msgstr "Alt+F7 (baliť), Alt+F8 (extrahovať)"
 
 #: src/atbcmder/ui/options/page_tabs.py:89
 msgid "Always show tab bar"
@@ -1251,9 +1233,8 @@ msgstr ""
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Naozaj chcete odstrániť položky (počet: %d)?"
 
-#: src/atbcmder/ui/network_sidebar.py:110
-msgid "Are you sure you want to delete connection '%s'?"
-msgstr "Naozaj chcete vymazať pripojenie '%s'?"
+#~ msgid "Are you sure you want to delete connection '%s'?"
+#~ msgstr "Naozaj chcete vymazať pripojenie '%s'?"
 
 msgid ""
 "Are you sure you want to delete only the %1 leftover remnant fil"
@@ -1272,8 +1253,8 @@ msgstr "Naozaj chcete vynútiť ukončenie procesu '%1' (PID: %2)?"
 msgid "Are you sure you want to move '%1' to Trash?"
 msgstr "Naozaj chcete presunúť %1 do koša?"
 
-msgid "Are you sure you want to perform synchronization?"
-msgstr "Naozaj chcete vykonať synchronizáciu?"
+#~ msgid "Are you sure you want to perform synchronization?"
+#~ msgstr "Naozaj chcete vykonať synchronizáciu?"
 
 msgid ""
 "Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
@@ -1285,16 +1266,15 @@ msgstr ""
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "Naozaj chcete obnoviť priradenia súborov predvolené z výroby?"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:387
-msgid "Are you sure you want to synchronize the directories?"
-msgstr "Naozaj chcete synchronizovať adresáre?"
+#~ msgid "Are you sure you want to synchronize the directories?"
+#~ msgstr "Naozaj chcete synchronizovať adresáre?"
 
 msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
 msgstr "Naozaj chcete ukončiť proces '%1' (PID: %2)?"
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
-msgstr "Args:"
+msgstr ""
 
 msgid "Arrow"
 msgstr "Šípka"
@@ -1330,9 +1310,8 @@ msgstr "Pomer strán: Zachovajte proporcie"
 msgid "Aspect Ratio: Stretch Fill"
 msgstr "Pomer strán: Stretch Fill"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:280 src/atbcmder/ui/sync_dirs_dlg.py:449
-msgid "Asymmetric (Delete target if missing in source)"
-msgstr "Asymetrické (odstráňte cieľ, ak v zdroji chýba)"
+#~ msgid "Asymmetric (Delete target if missing in source)"
+#~ msgstr "Asymetrické (odstráňte cieľ, ak v zdroji chýba)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
 msgstr "Asymetrické (ľavé -> pravé zrkadlo)"
@@ -1487,7 +1466,7 @@ msgid "Backup"
 msgstr "Zálohovanie"
 
 msgid "Backup Destination"
-msgstr "Backup Destination"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:106
 msgid "Backup Files"
@@ -1524,41 +1503,40 @@ msgstr "Batéria: %d%% (%s)"
 msgid "Battery: N/A"
 msgstr "Batéria: N/A"
 
-#: src/atbcmder/ui/permission_onboarding.py:45
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure Sandbox.\n\nTo function properly "
-"as a file manager, it needs your permission to access critical f"
-"olders. Please click the buttons below to grant access."
-msgstr ""
-"Pretože je táto verzia ATBCmder distribuovaná prostredníctvom Ma"
-"c App Store, beží v zabezpečenom Sandboxe.\n\nAby správne fungov"
-"al ako správca súborov, potrebuje vaše povolenie na prístup k dô"
-"ležitým priečinkom. Ak chcete udeliť prístup, kliknite na tlačid"
-"lá nižšie."
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure Sandbox.\n\nTo function properly "
+#~ "as a file manager, it needs your permission to access critical f"
+#~ "olders. Please click the buttons below to grant access."
+#~ msgstr ""
+#~ "Pretože je táto verzia ATBCmder distribuovaná prostredníctvom Ma"
+#~ "c App Store, beží v zabezpečenom Sandboxe.\n\nAby správne fungov"
+#~ "al ako správca súborov, potrebuje vaše povolenie na prístup k dô"
+#~ "ležitým priečinkom. Ak chcete udeliť prístup, kliknite na tlačid"
+#~ "lá nižšie."
 
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
-"le manager capabilities, please authorize the two permissions be"
-"low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
-"ted user data.\n2. External Disks (/Volumes) — permanently unloc"
-"ks all drives and folders past the App Store sandbox.\n\nAlthoug"
-"h this two-step dance feels a bit silly, it is required to stric"
-"tly comply with Apple's App Store sandbox guidelines while givin"
-"g you full access. Thank you so much for your patience, dear use"
-"r!"
-msgstr ""
-"Keďže táto verzia ATBCmder je distribuovaná prostredníctvom Mac "
-"App Store, beží v zabezpečenom karanténe.\n\nAk chcete odomknúť "
-"úplné možnosti správcu súborov, autorizujte dve povolenia uveden"
-"é nižšie v tomto poradí:\n1. Full Disk Access (FDA) – odomkne sy"
-"stémom chránené používateľské dáta.\n2. Externé disky (/Volumes)"
-" – natrvalo odomkne všetky jednotky a priečinky za karanténou Ap"
-"p Store.\n\nHoci tento tanec v dvoch krokoch pôsobí trochu hlúpo"
-", je potrebné prísne dodržiavať pokyny pre karanténu App Store s"
-"poločnosti Apple a zároveň vám poskytnúť úplný prístup. Ďakujeme"
-" vám za trpezlivosť, vážený používateľ!"
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
+#~ "le manager capabilities, please authorize the two permissions be"
+#~ "low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
+#~ "ted user data.\n2. External Disks (/Volumes) — permanently unloc"
+#~ "ks all drives and folders past the App Store sandbox.\n\nAlthoug"
+#~ "h this two-step dance feels a bit silly, it is required to stric"
+#~ "tly comply with Apple's App Store sandbox guidelines while givin"
+#~ "g you full access. Thank you so much for your patience, dear use"
+#~ "r!"
+#~ msgstr ""
+#~ "Keďže táto verzia ATBCmder je distribuovaná prostredníctvom Mac "
+#~ "App Store, beží v zabezpečenom karanténe.\n\nAk chcete odomknúť "
+#~ "úplné možnosti správcu súborov, autorizujte dve povolenia uveden"
+#~ "é nižšie v tomto poradí:\n1. Full Disk Access (FDA) – odomkne sy"
+#~ "stémom chránené používateľské dáta.\n2. Externé disky (/Volumes)"
+#~ " – natrvalo odomkne všetky jednotky a priečinky za karanténou Ap"
+#~ "p Store.\n\nHoci tento tanec v dvoch krokoch pôsobí trochu hlúpo"
+#~ ", je potrebné prísne dodržiavať pokyny pre karanténu App Store s"
+#~ "poločnosti Apple a zároveň vám poskytnúť úplný prístup. Ďakujeme"
+#~ " vám za trpezlivosť, vážený používateľ!"
 
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -1600,7 +1578,7 @@ msgstr "Začiatok (meno musí začínať prvým napísaným znakom)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 msgid "Benchmark"
-msgstr "Benchmark"
+msgstr ""
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "Režim binárneho porovnávania: úpravy a zlučovanie sú zakázané."
@@ -1611,8 +1589,8 @@ msgstr "Binárne súbory sú identické"
 msgid "Binary files differ (first diff at byte offset %d)"
 msgstr "Binárne súbory sa líšia (prvý rozdiel v bajtovom posune %d)"
 
-msgid "Black & White Document"
-msgstr "Čiernobiely dokument"
+#~ msgid "Black & White Document"
+#~ msgstr "Čiernobiely dokument"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
@@ -1673,8 +1651,6 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
-"Browser opened. Please grant access in your browser to authorize"
-" ATBCmder."
 
 msgid "Browse…"
 msgstr "Prehliadať…"
@@ -1708,18 +1684,17 @@ msgstr "Podľa formátu archívu"
 msgid "By plugin"
 msgstr "Podľa modulu"
 
-#: src/atbcmder/ui/main_window.py:1720
-msgid "C&onfiguration"
-msgstr "Kon&figurácia"
+#~ msgid "C&onfiguration"
+#~ msgstr "Kon&figurácia"
 
-msgid "CANCELLED"
-msgstr "ZRUŠENÉ"
+#~ msgid "CANCELLED"
+#~ msgstr "ZRUŠENÉ"
 
-msgid "COMPLETED"
-msgstr "DOKONČENÉ"
+#~ msgid "COMPLETED"
+#~ msgstr "DOKONČENÉ"
 
-msgid "CONFIDENTIAL / 机密文件"
-msgstr "DÔVERNÉ / 机密文件"
+#~ msgid "CONFIDENTIAL / 机密文件"
+#~ msgstr "DÔVERNÉ / 机密文件"
 
 msgid "CPU"
 msgstr "CPU"
@@ -2103,7 +2078,7 @@ msgid "Classic"
 msgstr "klasické"
 
 msgid "Clean Selected"
-msgstr "Clean Selected"
+msgstr ""
 
 msgid "Clean System..."
 msgstr "Čistý systém..."
@@ -2289,10 +2264,10 @@ msgid "CloseWindow"
 msgstr "CloseWindow"
 
 msgid "Cloud"
-msgstr "Cloud"
+msgstr ""
 
 msgid "Cloud Drive"
-msgstr "Cloud Drive"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -2353,8 +2328,8 @@ msgstr "Skombinujte rozdelené súbory"
 msgid "Combining files..."
 msgstr "Kombinovanie súborov..."
 
-msgid "Coming soon"
-msgstr "Už čoskoro"
+#~ msgid "Coming soon"
+#~ msgstr "Už čoskoro"
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:593
@@ -2489,9 +2464,8 @@ msgstr "Porovnať súbory"
 msgid "Comparing file content: %s"
 msgstr "Porovnáva sa obsah súboru: %s"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:55
-msgid "Comparing: %s"
-msgstr "Porovnanie: %s"
+#~ msgid "Comparing: %s"
+#~ msgstr "Porovnanie: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Porovnanie: %s (%d položiek)"
@@ -2505,9 +2479,8 @@ msgstr "Porovnanie je neúplné"
 msgid "Comparison Needs Refresh"
 msgstr "Porovnanie potrebuje obnovenie"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:379
-msgid "Comparison finished. Found %d differences."
-msgstr "Porovnanie ukončené. Našlo sa %d rozdielov."
+#~ msgid "Comparison finished. Found %d differences."
+#~ msgstr "Porovnanie ukončené. Našlo sa %d rozdielov."
 
 msgid "Complete"
 msgstr "Úplné"
@@ -2568,9 +2541,8 @@ msgstr "Konfigurácia a poverenia boli úspešne exportované do %s"
 msgid "Configuration exported to %s"
 msgstr "Konfigurácia bola exportovaná do %s"
 
-#: src/atbcmder/ui/main_window.py:4868
-msgid "Configuration exported to {0}"
-msgstr "Konfigurácia exportovaná do {0}"
+#~ msgid "Configuration exported to {0}"
+#~ msgstr "Konfigurácia exportovaná do {0}"
 
 msgid "Configuration imported (%d passwords, %d cloud tokens restored)"
 msgstr ""
@@ -2580,9 +2552,8 @@ msgstr ""
 msgid "Configuration imported from %s"
 msgstr "Konfigurácia importovaná z %s"
 
-#: src/atbcmder/ui/main_window.py:4898
-msgid "Configuration imported from {0}"
-msgstr "Konfigurácia importovaná z {0}"
+#~ msgid "Configuration imported from {0}"
+#~ msgstr "Konfigurácia importovaná z {0}"
 
 #: src/atbcmder/ui/main_window.py:1736
 msgid "Configuration of Archivers"
@@ -2793,9 +2764,8 @@ msgstr "Potvrďte odstránenie zvyškov"
 msgid "Confirm Reset"
 msgstr "Potvrďte Reset"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:386
-msgid "Confirm Synchronization"
-msgstr "Potvrďte synchronizáciu"
+#~ msgid "Confirm Synchronization"
+#~ msgstr "Potvrďte synchronizáciu"
 
 #: src/atbcmder/ui/main_window.py:3659
 msgid "Confirm Wipe"
@@ -2824,11 +2794,10 @@ msgid "Confirm overwrite of existing files (%d will be overwritten)"
 msgstr "Potvrďte prepísanie existujúcich súborov (%d bude prepísaných)"
 
 msgid "Confirm:"
-msgstr "Confirm:"
+msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:120 src/atbcmder/ui/sync_dirs_dlg.py:375
-msgid "Conflict"
-msgstr "Konflikt"
+#~ msgid "Conflict"
+#~ msgstr "Konflikt"
 
 msgid "Conflict (%s)"
 msgstr "Konflikt (%s)"
@@ -3178,12 +3147,12 @@ msgstr "Skopírujte vybrané súbory"
 msgid "Copy selected files and folders to destination panel."
 msgstr "Skopírujte vybrané súbory a priečinky na cieľový panel."
 
-msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue (macOS: Fn+F5)."
-msgstr ""
-"Skopírujte vybrané súbory a priečinky na opačný panel alebo vlas"
-"tný cieľ s frontom na pozadí (macOS: Fn+F5)."
+#~ msgid ""
+#~ "Copy selected files and folders to the opposite panel or a custo"
+#~ "m target with background queue (macOS: Fn+F5)."
+#~ msgstr ""
+#~ "Skopírujte vybrané súbory a priečinky na opačný panel alebo vlas"
+#~ "tný cieľ s frontom na pozadí (macOS: Fn+F5)."
 
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
@@ -3442,20 +3411,20 @@ msgstr "Vytvoriť odkaz na súbor"
 msgid "Create hard link"
 msgstr "Vytvorte pevný odkaz"
 
-msgid ""
-"Create one or multiple nested directories at the current path (m"
-"acOS: Fn+F7)."
-msgstr ""
-"Vytvorte jeden alebo viacero vnorených adresárov na aktuálnej ce"
-"ste (macOS: Fn+F7)."
+#~ msgid ""
+#~ "Create one or multiple nested directories at the current path (m"
+#~ "acOS: Fn+F7)."
+#~ msgstr ""
+#~ "Vytvorte jeden alebo viacero vnorených adresárov na aktuálnej ce"
+#~ "ste (macOS: Fn+F7)."
 
 msgid "Create one or multiple nested directories at the current path."
 msgstr ""
 "Vytvorte jeden alebo viacero vnorených adresárov na aktuálnej ce"
 "ste."
 
-msgid "Create separate archive for each folder"
-msgstr "Vytvorte samostatný archív pre každý priečinok"
+#~ msgid "Create separate archive for each folder"
+#~ msgstr "Vytvorte samostatný archív pre každý priečinok"
 
 msgid "Create separate archive for each selected file/folder"
 msgstr "Vytvorte samostatný archív pre každý vybraný súbor/priečinok"
@@ -3500,10 +3469,10 @@ msgstr ""
 "Ctrl+M (viacnásobné premenovanie), Ctrl+X (kontrolný súčet), Alt"
 "+Enter (vlastnosti)"
 
-msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
-msgstr ""
-"Ctrl+N (nová karta), Ctrl+W (zatvorenie karty), Ctrl+Tab (ďalšia"
-" karta)"
+#~ msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+#~ msgstr ""
+#~ "Ctrl+N (nová karta), Ctrl+W (zatvorenie karty), Ctrl+Tab (ďalšia"
+#~ " karta)"
 
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr ""
@@ -3581,8 +3550,8 @@ msgstr "Vystrihnúť do schránky"
 msgid "CutToClipboard"
 msgstr "Vystrihnúť do schránky"
 
-msgid "DO NOT COPY / 严禁复制"
-msgstr "NEKOPÍROVAŤ / 严禁复制"
+#~ msgid "DO NOT COPY / 严禁复制"
+#~ msgstr "NEKOPÍROVAŤ / 严禁复制"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:170
 msgid "DSX Plugin Configuration"
@@ -3629,7 +3598,7 @@ msgstr "Formát dátumu/času"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:58
 msgid "Debug"
-msgstr "Debug"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:153
 msgid "Debug Mode"
@@ -3957,8 +3926,8 @@ msgstr "Zobrazenie stromu adresárov"
 msgid "Directory hotlist configuration"
 msgstr "Konfigurácia hotlistu adresára"
 
-msgid "Directory not empty"
-msgstr "Adresár nie je prázdny"
+#~ msgid "Directory not empty"
+#~ msgstr "Adresár nie je prázdny"
 
 msgid "Directory not found"
 msgstr "Adresár sa nenašiel"
@@ -4021,9 +3990,8 @@ msgstr "Zahodiť"
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "Zahodiť neuložené zmeny a znova načítať súbor z disku?"
 
-#: src/atbcmder/ui/network_sidebar.py:71
-msgid "Disconnect"
-msgstr "Odpojiť"
+#~ msgid "Disconnect"
+#~ msgstr "Odpojiť"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:103
 msgid "Disconnect FTP"
@@ -4206,11 +4174,11 @@ msgstr "Ak chcete upraviť, dvakrát kliknite"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr "Double-click to equalize panel heights (5:5)"
+msgstr ""
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr "Double-click to equalize panel widths (5:5)"
+msgstr ""
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4236,10 +4204,10 @@ msgstr "Stiahnite si a nainštalujte"
 msgid "DownloadFiles"
 msgstr "Stiahnite si súbory"
 
-msgid "Downloaded bottle archives and git repositories in Homebrew cache"
-msgstr ""
-"Stiahnuté archívy fliaš a git repozitáre vo vyrovnávacej pamäti "
-"Homebrew"
+#~ msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+#~ msgstr ""
+#~ "Stiahnuté archívy fliaš a git repozitáre vo vyrovnávacej pamäti "
+#~ "Homebrew"
 
 msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
 msgstr "Stiahnuté závislosti pod iOS/macOS vo vyrovnávacej pamäti CocoaPods"
@@ -4262,7 +4230,7 @@ msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "Presuňte „ATBCmder“ do zoznamu\nvyššie a dokončite autorizáciu"
 
 msgid "Drive"
-msgstr "Drive"
+msgstr ""
 
 msgid "Drive and Volume Selector"
 msgstr "Disk a volič hlasitosti"
@@ -4281,35 +4249,35 @@ msgstr "Tajomstvo aplikácie Dropbox (alebo cez DROPBOX_APP_SECRET)"
 msgid "Dropbox is not connected"
 msgstr "Dropbox nie je pripojený"
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
-"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
-"EY and DROPBOX_APP_SECRET in your environment)."
-msgstr ""
-"Dropbox vyžaduje zaregistrovaný kľúč aplikácie.\n\nZadajte kľúč "
-"a tajný kľúč aplikácie Dropbox do polí nižšie (alebo nastavte DR"
-"OPBOX_APP_KEY a DROPBOX_APP_SECRET vo svojom prostredí)."
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+#~ "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+#~ "EY and DROPBOX_APP_SECRET in your environment)."
+#~ msgstr ""
+#~ "Dropbox vyžaduje zaregistrovaný kľúč aplikácie.\n\nZadajte kľúč "
+#~ "a tajný kľúč aplikácie Dropbox do polí nižšie (alebo nastavte DR"
+#~ "OPBOX_APP_KEY a DROPBOX_APP_SECRET vo svojom prostredí)."
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
-msgstr ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+#~ "/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+#~ " access\n3. In the Permissions tab, enable: files.metadata.read,"
+#~ " files.content.read, files.content.write, account_info.read\n4. "
+#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
+#~ "llback\n5. Enter your App Key and App Secret in the fields below"
+#~ " (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
+#~ "onment)."
+#~ msgstr ""
+#~ "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+#~ "/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+#~ " access\n3. In the Permissions tab, enable: files.metadata.read,"
+#~ " files.content.read, files.content.write, account_info.read\n4. "
+#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
+#~ "llback\n5. Enter your App Key and App Secret in the fields below"
+#~ " (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
+#~ "onment)."
 
 msgid ""
 "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
@@ -4383,11 +4351,11 @@ msgstr "Súbor EPUB sa nenašiel: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr "ETA: %s"
+msgstr ""
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr "ETA: --"
+msgstr ""
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
@@ -4515,7 +4483,7 @@ msgstr "EditUndo"
 #: src/atbcmder/ui/editor/window.py:316
 #: src/atbcmder/ui/editor/window.py:1084
 msgid "Editor"
-msgstr "Editor"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
@@ -4757,8 +4725,8 @@ msgstr "Chyba pri čítaní súboru: %s"
 msgid "Error rendering: %s"
 msgstr "Chyba pri vykresľovaní: %s"
 
-msgid "Error:"
-msgstr "Chyba:"
+#~ msgid "Error:"
+#~ msgstr "Chyba:"
 
 msgid "Error: %1"
 msgstr "Chyba: %1"
@@ -4903,33 +4871,33 @@ msgstr "Rozbaľte Tag"
 msgid "ExpandAll"
 msgstr "ExpandAll"
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
-"mmands → Synchronize dirs...), and Remote Network Connections (N"
-"etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
-"x.com\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"Preskúmajte ďalšie funkcie: Archivácia súborov (Súbor → Zbaliť s"
-"úbory...), Fulltextové vyhľadávanie (Príkazy → Hľadať... alebo A"
-"lt+F7), Synchronizácia priečinkov (Príkazy → Synchronizovať adre"
-"sáre...) a Vzdialené sieťové pripojenia (Sieť → Rýchle pripojeni"
-"e...). Sprievodcov nájdete na stránke <a href=\"https://cmder.ai"
-"tobox.com\">cmder.aitobox.com</a>."
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+#~ "mmands → Synchronize dirs...), and Remote Network Connections (N"
+#~ "etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
+#~ "x.com\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "Preskúmajte ďalšie funkcie: Archivácia súborov (Súbor → Zbaliť s"
+#~ "úbory...), Fulltextové vyhľadávanie (Príkazy → Hľadať... alebo A"
+#~ "lt+F7), Synchronizácia priečinkov (Príkazy → Synchronizovať adre"
+#~ "sáre...) a Vzdialené sieťové pripojenia (Sieť → Rýchle pripojeni"
+#~ "e...). Sprievodcov nájdete na stránke <a href=\"https://cmder.ai"
+#~ "tobox.com\">cmder.aitobox.com</a>."
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
-"nds → Synchronize dirs...), and Remote Network Connections (Netw"
-"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
-"om\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"Preskúmajte ďalšie funkcie: Archivácia súborov (Súbor → Zbaliť s"
-"úbory...), Fulltextové vyhľadávanie (Príkazy → Hľadať... alebo ⌥"
-"F7), Synchronizácia priečinkov (Príkazy → Synchronizovať adresár"
-"e...) a Vzdialené sieťové pripojenia (Sieť → Rýchle pripojenie.."
-".). Sprievodcov nájdete na stránke <a href=\"https://cmder.aitob"
-"ox.com\">cmder.aitobox.com</a>."
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+#~ "nds → Synchronize dirs...), and Remote Network Connections (Netw"
+#~ "ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+#~ "om\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "Preskúmajte ďalšie funkcie: Archivácia súborov (Súbor → Zbaliť s"
+#~ "úbory...), Fulltextové vyhľadávanie (Príkazy → Hľadať... alebo ⌥"
+#~ "F7), Synchronizácia priečinkov (Príkazy → Synchronizovať adresár"
+#~ "e...) a Vzdialené sieťové pripojenia (Sieť → Rýchle pripojenie.."
+#~ ".). Sprievodcov nájdete na stránke <a href=\"https://cmder.aitob"
+#~ "ox.com\">cmder.aitobox.com</a>."
 
 msgid "Export"
 msgstr "Exportovať"
@@ -4994,13 +4962,11 @@ msgstr "Externé archívne programy"
 msgid "External Disks Access Granted ✓"
 msgstr "Prístup k externým diskom povolený ✓"
 
-#: src/atbcmder/ui/options/page_editor.py:106
-msgid "External Editor"
-msgstr "Externý editor"
+#~ msgid "External Editor"
+#~ msgstr "Externý editor"
 
-#: src/atbcmder/ui/options/page_viewer.py:139
-msgid "External Viewer"
-msgstr "Externý prehliadač"
+#~ msgid "External Viewer"
+#~ msgstr "Externý prehliadač"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5053,9 +5019,8 @@ msgstr "Extrahuje sa archív..."
 msgid "Extraction completed successfully."
 msgstr "Extrakcia bola úspešne dokončená."
 
-#: src/atbcmder/ui/main_window.py:1695
-msgid "F&avorites"
-msgstr "O&bľúbené"
+#~ msgid "F&avorites"
+#~ msgstr "O&bľúbené"
 
 #: src/atbcmder/ui/main_window.py:2099
 msgid "F10 Exit"
@@ -5083,9 +5048,8 @@ msgstr "F5 Kopírovať, F6 Presunúť, F8 Odstrániť, F7 MkDir"
 msgid "F6 Move"
 msgstr "F6 Presunúť"
 
-#: src/atbcmder/ui/main_window.py:2096
-msgid "F7 Mkdir"
-msgstr "F7 Mkdir"
+#~ msgid "F7 Mkdir"
+#~ msgstr "F7 Mkdir"
 
 #: src/atbcmder/ui/main_window.py:2097
 msgid "F8 Delete"
@@ -5095,14 +5059,14 @@ msgstr "F8 Odstrániť"
 msgid "F9 Refresh"
 msgstr "F9 Obnoviť"
 
-msgid "FAILED"
-msgstr "ZLYHALO"
+#~ msgid "FAILED"
+#~ msgstr "ZLYHALO"
 
 msgid "FILTER"
-msgstr "FILTER"
+msgstr ""
 
-msgid "FOR AUDIT ONLY / 仅供审核使用"
-msgstr "LEN PRE AUDIT / 仅供审核使用"
+#~ msgid "FOR AUDIT ONLY / 仅供审核使用"
+#~ msgstr "LEN PRE AUDIT / 仅供审核使用"
 
 #: src/atbcmder/ui/archive_dlg.py:432 src/atbcmder/ui/sync_dirs_dlg.py:422
 #: src/atbcmder/ui/split_link_dlg.py:326
@@ -5146,16 +5110,14 @@ msgstr "Nepodarilo sa zrušiť príznak len na čítanie pre '%s': %s"
 msgid "Failed to export configuration: %s"
 msgstr "Nepodarilo sa exportovať konfiguráciu: %s"
 
-#: src/atbcmder/ui/main_window.py:4866
-msgid "Failed to export configuration: {0}"
-msgstr "Export konfigurácie zlyhal: {0}"
+#~ msgid "Failed to export configuration: {0}"
+#~ msgstr "Export konfigurácie zlyhal: {0}"
 
 msgid "Failed to import configuration: %s"
 msgstr "Nepodarilo sa importovať konfiguráciu: %s"
 
-#: src/atbcmder/ui/main_window.py:4889
-msgid "Failed to import configuration: {0}"
-msgstr "Nepodarilo sa importovať konfiguráciu: {0}"
+#~ msgid "Failed to import configuration: {0}"
+#~ msgstr "Nepodarilo sa importovať konfiguráciu: {0}"
 
 msgid "Failed to launch %s. The application may have been moved or deleted."
 msgstr ""
@@ -5249,8 +5211,8 @@ msgstr "&Výsledok do okna"
 msgid "Feed to Listbox"
 msgstr "Informačný kanál do zoznamu"
 
-msgid "Feed to listbox"
-msgstr "Odoslať do zoznamu"
+#~ msgid "Feed to listbox"
+#~ msgstr "Odoslať do zoznamu"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5265,9 +5227,8 @@ msgstr ""
 "Súbor '%s' obsahuje neuložené zmeny.\nChcete ich uložiť pred zat"
 "vorením?"
 
-#: src/atbcmder/ui/main_window.py:4148
-msgid "File '%s' not found in opposite panel."
-msgstr "Súbor '%s' nebol v protějším paneli nájdený."
+#~ msgid "File '%s' not found in opposite panel."
+#~ msgstr "Súbor '%s' nebol v protějším paneli nájdený."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:199
 msgid "File Associations"
@@ -5286,7 +5247,7 @@ msgstr "Podrobnosti súboru"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:43
 msgid "File Exit"
-msgstr "File Exit"
+msgstr ""
 
 msgid "File Inspection"
 msgstr "Kontrola súboru"
@@ -5461,12 +5422,12 @@ msgstr "Súbory sú identické"
 msgid "Files first"
 msgstr "Najprv súbory"
 
-msgid ""
-"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
-"ht: %d, Conflict/Skip: %d)"
-msgstr ""
-"Nájdené súbory: %d (rovná sa: %d, → vpravo: %d, ← vľavo: %d, vpr"
-"avo odstrániť: %d, konflikt/preskočiť: %d)"
+#~ msgid ""
+#~ "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+#~ "ht: %d, Conflict/Skip: %d)"
+#~ msgstr ""
+#~ "Nájdené súbory: %d (rovná sa: %d, → vpravo: %d, ← vľavo: %d, vpr"
+#~ "avo odstrániť: %d, konflikt/preskočiť: %d)"
 
 msgid ""
 "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
@@ -5483,9 +5444,8 @@ msgstr "Súbory väčšie ako %1: %2"
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "Súbory: %d, Adresáre: %d, Veľkosť: %s (%d bajtov)"
 
-#: src/atbcmder/ui/main_window.py:3650
-msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr "Súbory: %d, Adresáre: %d, Veľkosť: ??? (???)"
+#~ msgid "Files: %d, Dirs: %d, Size: ??? (???)"
+#~ msgstr "Súbory: %d, Adresáre: %d, Veľkosť: ??? (???)"
 
 msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
 msgstr "Súbory: %s, Adresáre: %s, Veľkosť: %s (%s bajtov)"
@@ -5494,7 +5454,7 @@ msgid "Files: %s, Dirs: %s, Size: ??? (???)"
 msgstr "Súbory: %s, Adresáre: %s, Veľkosť: ??? (???)"
 
 msgid "Filter"
-msgstr "Filter"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_operations.py:156
 msgid "Filter & Verification"
@@ -5564,7 +5524,7 @@ msgid "Filter videos..."
 msgstr "Filtrovať videá..."
 
 msgid "Filter:"
-msgstr "Filter:"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -5752,16 +5712,16 @@ msgstr ""
 "Ploché zobrazenie skrátené pri %d súboroch – zúžiť rozsah alebo "
 "zvýšiť soft_cap v nastaveniach"
 
-msgid "Flip H"
-msgstr "Prevrátiť H"
+#~ msgid "Flip H"
+#~ msgstr "Prevrátiť H"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:205
 #: src/atbcmder/ui/universal_viewer/image_panel.py:326
 msgid "Flip Horizontal"
 msgstr "Prevrátiť horizontálne"
 
-msgid "Flip V"
-msgstr "Flip V"
+#~ msgid "Flip V"
+#~ msgstr "Flip V"
 
 msgid "Flip Vertical"
 msgstr "Prevrátiť vertikálne"
@@ -6010,9 +5970,8 @@ msgstr ""
 "okna.\nV systéme macOS: Ctrl=⌘Príkaz, Alt=⌥Možnosť, Meta=⌃Ovláda"
 "cí prvok.\nNadobudne účinnosť okamžite bez reštartu."
 
-#: src/atbcmder/ui/search_dlg.py:147 src/atbcmder/ui/search_dlg.py:275
-msgid "Go To File"
-msgstr "Prejdite do súboru"
+#~ msgid "Go To File"
+#~ msgstr "Prejdite do súboru"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:230
 msgid "Go Up One Directory"
@@ -6082,12 +6041,12 @@ msgstr "Prejsť na ďalšiu kartu (Ctrl)"
 msgid "Go to Parent Directory"
 msgstr "Prejdite do nadradeného adresára"
 
-msgid ""
-"Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
-"'..' at the top of the file list."
-msgstr ""
-"Prejdite do nadradeného adresára.\n\nSkratka: Backspace\nAlebo d"
-"vakrát kliknite na '..' v hornej časti zoznamu súborov."
+#~ msgid ""
+#~ "Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
+#~ "'..' at the top of the file list."
+#~ msgstr ""
+#~ "Prejdite do nadradeného adresára.\n\nSkratka: Backspace\nAlebo d"
+#~ "vakrát kliknite na '..' v hornej časti zoznamu súborov."
 
 msgid ""
 "Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)"
@@ -6242,10 +6201,8 @@ msgstr "Udeliť prístup k priečinku (%s)"
 msgid "Grant Access to Home Directory (~)"
 msgstr "Udeliť prístup k domovskému priečinku (~)"
 
-#: src/atbcmder/ui/permission_onboarding.py:64
-#: src/atbcmder/ui/permission_onboarding.py:172
-msgid "Grant Access to Root Directory (/)"
-msgstr "Udeliť prístup ku koreňovému adresáru (/)"
+#~ msgid "Grant Access to Root Directory (/)"
+#~ msgstr "Udeliť prístup ku koreňovému adresáru (/)"
 
 #: src/atbcmder/ui/main_window.py:1772
 #: src/atbcmder/ui/permission_onboarding.py:26
@@ -6256,8 +6213,8 @@ msgstr "Udeliť prístup k súborovému systému"
 msgid "Grant Full Disk Access"
 msgstr "Udeliť úplný prístup k disku"
 
-msgid "Grants access only to this specific folder."
-msgstr "Udeľuje prístup iba k tomuto konkrétnemu priečinku."
+#~ msgid "Grants access only to this specific folder."
+#~ msgstr "Udeľuje prístup iba k tomuto konkrétnemu priečinku."
 
 msgid "Gray"
 msgstr "Sivá"
@@ -6317,8 +6274,8 @@ msgstr "Hašovanie: %s"
 msgid "Heal"
 msgstr "Liečiť"
 
-msgid "Height:"
-msgstr "výška:"
+#~ msgid "Height:"
+#~ msgstr "výška:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -6400,15 +6357,14 @@ msgstr "Ďalej história"
 msgid "History prev"
 msgstr "História prev"
 
-#: src/atbcmder/ui/file_panel.py:1191
-msgid "Home (~)"
-msgstr "Domov (~)"
+#~ msgid "Home (~)"
+#~ msgstr "Domov (~)"
 
 msgid "Home Directory"
 msgstr "Domovský adresár"
 
-msgid "Home Directory Access Granted ✓"
-msgstr "Prístup k domovskému priečinku udelený ✓"
+#~ msgid "Home Directory Access Granted ✓"
+#~ msgstr "Prístup k domovskému priečinku udelený ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew cache"
@@ -6592,12 +6548,12 @@ msgstr "Výber odsadenia"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
-msgstr "Index"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
 msgid "Info"
-msgstr "Info"
+msgstr ""
 
 #: src/atbcmder/ui/dialogs.py:77 src/atbcmder/ui/dialogs.py:119
 msgid "Initializing..."
@@ -6627,9 +6583,8 @@ msgstr "InsertFileEntry"
 msgid "Insights & Recommendations:"
 msgstr "Štatistiky a odporúčania:"
 
-#: src/atbcmder/ui/dialogs.py:37 src/atbcmder/ui/dialogs.py:54
-msgid "Inspired by ATBCmder / Total Commander."
-msgstr "Inšpirované ATBCmder / Total Commander."
+#~ msgid "Inspired by ATBCmder / Total Commander."
+#~ msgstr "Inšpirované ATBCmder / Total Commander."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:151
 msgid "Install"
@@ -6776,17 +6731,14 @@ msgstr "KB"
 msgid "Keep saving setting modifications for next session"
 msgstr "Uložte zmeny nastavení pre ďalšiu reláciu"
 
-#: src/atbcmder/ui/options/page_viewer.py:144
-msgid "Keep terminal open"
-msgstr "Nechajte terminál otvorený"
+#~ msgid "Keep terminal open"
+#~ msgstr "Nechajte terminál otvorený"
 
 msgid "Kept"
 msgstr "Ponechané"
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:17
-#: src/atbcmder/ui/universal_viewer/data_panel.py:21
-msgid "Key"
-msgstr "Kláves"
+#~ msgid "Key"
+#~ msgstr "Kláves"
 
 msgid "Key / Node"
 msgstr "Kľúč / Uzol"
@@ -6896,9 +6848,8 @@ msgstr "Vľavo"
 msgid "Left Date"
 msgstr "Dátum vľavo"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:264 src/atbcmder/ui/sync_dirs_dlg.py:443
-msgid "Left Directory: <b>%s</b>"
-msgstr "Ľavý adresár: <b>%s</b>"
+#~ msgid "Left Directory: <b>%s</b>"
+#~ msgstr "Ľavý adresár: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
@@ -6938,11 +6889,11 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
-msgstr "Letter"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:53
 msgid "Letter Landscape"
-msgstr "Letter Landscape"
+msgstr ""
 
 # . Refined default theme
 msgid "License"
@@ -7033,12 +6984,12 @@ msgstr "Interval živej synchronizácie:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr "Ln %d, Col %d"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr "Ln %d/%d, Col %d"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7109,8 +7060,8 @@ msgstr "Načítava sa obsah adresára..."
 msgid "Location:"
 msgstr "miesto:"
 
-msgid "Lock Ratio"
-msgstr "Pomer uzamknutia"
+#~ msgid "Lock Ratio"
+#~ msgstr "Pomer uzamknutia"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -7261,9 +7212,8 @@ msgstr "Marka"
 msgid "Mark Current Extension"
 msgstr "Označte aktuálne rozšírenie"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:63
-msgid "Mark Unmark All"
-msgstr "Označiť Zrušiť označenie všetkých"
+#~ msgid "Mark Unmark All"
+#~ msgstr "Označiť Zrušiť označenie všetkých"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:163
 msgid "Mark all files"
@@ -7319,7 +7269,7 @@ msgstr "MarkMarkAll mínus"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "MarkMarkAll plus"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7339,7 +7289,7 @@ msgstr "Zhoda Začiatok"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr "Match Case"
+msgstr ""
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -7449,7 +7399,7 @@ msgstr "Pamäť (RAM)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
-msgstr "Menu"
+msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:150
 #: src/atbcmder/ui/options/page_operations.py:47
@@ -7511,7 +7461,7 @@ msgstr "Test API modelu bol úspešný."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:194
 msgid "Model:"
-msgstr "Model:"
+msgstr ""
 
 #: src/atbcmder/core/fs_model.py:72
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -7539,14 +7489,14 @@ msgstr ""
 msgid "More"
 msgstr "Ďalšie"
 
-msgid "More toolbar actions"
-msgstr "Viac akcií na paneli s nástrojmi"
+#~ msgid "More toolbar actions"
+#~ msgstr "Viac akcií na paneli s nástrojmi"
 
 msgid "Mosaic"
 msgstr "Mozaika"
 
 msgid "Mount Point"
-msgstr "Mount Point"
+msgstr ""
 
 msgid "Mounted Volume"
 msgstr "Namontovaný objem"
@@ -7592,7 +7542,7 @@ msgstr "Presuňte kartu na Iný panel"
 #: src/atbcmder/ui/options/page_hotlist.py:43
 #: src/atbcmder/ui/options/page_toolbar.py:215
 msgid "Move Up"
-msgstr "Move Up"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:282
 msgid "Move Without Confirmation"
@@ -7617,12 +7567,12 @@ msgstr "Presuňte vybrané súbory"
 msgid "Move selected files and folders to destination panel."
 msgstr "Presuňte vybrané súbory a priečinky na cieľový panel."
 
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete (macOS: Fn+F8)."
-msgstr ""
-"Presuňte vybrané súbory do systémového koša. Ak chcete natrvalo "
-"odstrániť, podržte kláves Shift (macOS: Fn+F8)."
+#~ msgid ""
+#~ "Move selected files to the system Trash. Hold Shift to permanent"
+#~ "ly delete (macOS: Fn+F8)."
+#~ msgstr ""
+#~ "Presuňte vybrané súbory do systémového koša. Ak chcete natrvalo "
+#~ "odstrániť, podržte kláves Shift (macOS: Fn+F8)."
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
@@ -7631,12 +7581,12 @@ msgstr ""
 "Presuňte vybrané súbory do systémového koša. Ak chcete natrvalo "
 "odstrániť, podržte kláves Shift."
 
-msgid ""
-"Move selected items to the opposite panel, or rename in-place wi"
-"thout copying data across disks (macOS: Fn+F6)."
-msgstr ""
-"Presuňte vybraté položky na opačný panel alebo premenujte na mie"
-"ste bez kopírovania údajov na disky (macOS: Fn+F6)."
+#~ msgid ""
+#~ "Move selected items to the opposite panel, or rename in-place wi"
+#~ "thout copying data across disks (macOS: Fn+F6)."
+#~ msgstr ""
+#~ "Presuňte vybraté položky na opačný panel alebo premenujte na mie"
+#~ "ste bez kopírovania údajov na disky (macOS: Fn+F6)."
 
 msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
@@ -7716,9 +7666,8 @@ msgstr "Stlmiť / Zapnúť (M)"
 msgid "Muted"
 msgstr "Stlmené"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:116
-msgid "My Server  (optional — auto-generated if blank)"
-msgstr "Môj server (voliteľné – automaticky vygenerované, ak je prázdne)"
+#~ msgid "My Server  (optional — auto-generated if blank)"
+#~ msgstr "Môj server (voliteľné – automaticky vygenerované, ak je prázdne)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:64
 msgid "My Server (optional)"
@@ -7808,9 +7757,8 @@ msgstr "Sieťové pripojenie (všeobecné)"
 msgid "Network disconnect (general)"
 msgstr "Odpojenie siete (všeobecné)"
 
-#: src/atbcmder/ui/main_window.py:4775
-msgid "Network disconnect is not yet implemented."
-msgstr "Odpojenie siete ešte nie je naimplementované."
+#~ msgid "Network disconnect is not yet implemented."
+#~ msgstr "Odpojenie siete ešte nie je naimplementované."
 
 #: src/atbcmder/ui/main_window.py:4709
 msgid "Network drive mapping is not yet implemented on this platform."
@@ -7821,9 +7769,8 @@ msgstr ""
 msgid "Network: -"
 msgstr "Sieť: -"
 
-#: src/atbcmder/ui/main_window.py:2070
-msgid "New"
-msgstr "Nový"
+#~ msgid "New"
+#~ msgstr "Nový"
 
 #: src/atbcmder/ui/options/page_hotlist.py:153
 #: src/atbcmder/ui/options/page_hotlist.py:155
@@ -7973,10 +7920,8 @@ msgstr "Ďalší →"
 msgid "Next ▶"
 msgstr "Ďalej ▶"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:112
-#: src/atbcmder/ui/universal_viewer/dialog.py:169
-msgid "Next ▶ (N)"
-msgstr "Ďalej ▶ (N)"
+#~ msgid "Next ▶ (N)"
+#~ msgstr "Ďalej ▶ (N)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
@@ -8237,7 +8182,7 @@ msgstr "Všimnite si"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr "Numlock"
+msgstr ""
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8428,15 +8373,15 @@ msgstr "Otvoriť súbor panelu"
 msgid "Open With"
 msgstr "Otvoriť s"
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
-" http://127.0.0.1;\nCopy the generated App Key and App Secret."
-msgstr ""
-"Otvorte [Dropbox App Console] (https://www.dropbox.com/developer"
-"s/apps);\nVytvorte aplikáciu s úplným prístupom k Dropboxu;\nPri"
-"dať URI presmerovania: http://127.0.0.1;\nSkopírujte vygenerovan"
-"ý kľúč aplikácie a tajný kľúč aplikácie."
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+#~ " http://127.0.0.1;\nCopy the generated App Key and App Secret."
+#~ msgstr ""
+#~ "Otvorte [Dropbox App Console] (https://www.dropbox.com/developer"
+#~ "s/apps);\nVytvorte aplikáciu s úplným prístupom k Dropboxu;\nPri"
+#~ "dať URI presmerovania: http://127.0.0.1;\nSkopírujte vygenerovan"
+#~ "ý kľúč aplikácie a tajný kľúč aplikácie."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:346
 #: src/atbcmder/ui/network_connection_dialog.py:390
@@ -8457,32 +8402,32 @@ msgstr ""
 ";\nSkopírujte vygenerovaný kľúč aplikácie a tajný kľúč aplikácie"
 "."
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
-"ent.read, files.content.write, account_info.read;\nIn the Settin"
-"gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
-" the generated App Key and App Secret."
-msgstr ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
-"ent.read, files.content.write, account_info.read;\nIn the Settin"
-"gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
-" the generated App Key and App Secret."
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
+#~ "ent.read, files.content.write, account_info.read;\nIn the Settin"
+#~ "gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
+#~ " the generated App Key and App Secret."
+#~ msgstr ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
+#~ "ent.read, files.content.write, account_info.read;\nIn the Settin"
+#~ "gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
+#~ " the generated App Key and App Secret."
 
-msgid ""
-"Open [Google Cloud Console Credentials](https://console.cloud.go"
-"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
-"in your project;\nClick Create Credentials -> OAuth client ID;\n"
-"Select Desktop app as Application type;\nCopy the generated Clie"
-"nt ID and Client Secret."
-msgstr ""
-"Otvorte [Google Cloud Console Credentials](https://console.cloud"
-".google.com/apis/credentials);\nUistite sa, že je vo vašom proje"
-"kte povolené rozhranie Google Drive API;\nKliknite na Vytvoriť p"
-"overenia -> ID klienta OAuth;\nAko typ aplikácie vyberte aplikác"
-"iu Desktop;\nSkopírujte vygenerované ID klienta a tajný kľúč kli"
-"enta."
+#~ msgid ""
+#~ "Open [Google Cloud Console Credentials](https://console.cloud.go"
+#~ "ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+#~ "in your project;\nClick Create Credentials -> OAuth client ID;\n"
+#~ "Select Desktop app as Application type;\nCopy the generated Clie"
+#~ "nt ID and Client Secret."
+#~ msgstr ""
+#~ "Otvorte [Google Cloud Console Credentials](https://console.cloud"
+#~ ".google.com/apis/credentials);\nUistite sa, že je vo vašom proje"
+#~ "kte povolené rozhranie Google Drive API;\nKliknite na Vytvoriť p"
+#~ "overenia -> ID klienta OAuth;\nAko typ aplikácie vyberte aplikác"
+#~ "iu Desktop;\nSkopírujte vygenerované ID klienta a tajný kľúč kli"
+#~ "enta."
 
 msgid ""
 "Open [Google Cloud Console Credentials](https://console.cloud.go"
@@ -8574,13 +8519,13 @@ msgstr ""
 "Ak chcete zobraziť ukážku a vykonať operácie kopírovania a odstr"
 "aňovania súborov, otvorte dialógové okno pred letom"
 
-msgid ""
-"Open selected file in built-in code and text editor with search/"
-"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
-msgstr ""
-"Otvorte vybraný súbor v vstavanom kóde a textovom editore pomoco"
-"u vyhľadávania/nahradenia, čísel riadkov a úprav na viacerých ka"
-"rtách (macOS: Fn+F4)."
+#~ msgid ""
+#~ "Open selected file in built-in code and text editor with search/"
+#~ "replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+#~ msgstr ""
+#~ "Otvorte vybraný súbor v vstavanom kóde a textovom editore pomoco"
+#~ "u vyhľadávania/nahradenia, čísel riadkov a úprav na viacerých ka"
+#~ "rtách (macOS: Fn+F4)."
 
 msgid ""
 "Open selected file in built-in code and text editor with search/"
@@ -8593,13 +8538,13 @@ msgstr ""
 msgid "Open selected file in editor."
 msgstr "Otvorte vybraný súbor v editore."
 
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highligh"
-"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
-msgstr ""
-"Otvorte vybraný súbor v prehliadači iba na čítanie. Podporuje zv"
-"ýrazňovanie syntaxe, hex, obrázky, markdown a ukážku zvuku (macO"
-"S: Fn+F3)."
+#~ msgid ""
+#~ "Open selected file in read-only viewer. Supports syntax highligh"
+#~ "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+#~ msgstr ""
+#~ "Otvorte vybraný súbor v prehliadači iba na čítanie. Podporuje zv"
+#~ "ýrazňovanie syntaxe, hex, obrázky, markdown a ukážku zvuku (macO"
+#~ "S: Fn+F3)."
 
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
@@ -8984,7 +8929,7 @@ msgid "Path Not Found"
 msgstr "Cesta sa nenašla"
 
 msgid "Path exists and is not a directory: %s"
-msgstr "Path exists and is not a directory: %s"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9175,7 +9120,7 @@ msgstr "Interval hlasovania (sekundy):"
 #: src/atbcmder/ui/connection_manager_dialog.py:130
 #: src/atbcmder/ui/network_connection_dialog.py:85
 msgid "Port:"
-msgstr "Port:"
+msgstr ""
 
 msgid "Portrait Beautify"
 msgstr "Portrét skrášliť"
@@ -9361,10 +9306,8 @@ msgstr "Výrobca:"
 msgid "Product not found"
 msgstr "Produkt sa nenašiel"
 
-#: src/atbcmder/ui/options/page_viewer.py:141
-#: src/atbcmder/ui/options/page_editor.py:108
-msgid "Program path:"
-msgstr "Cesta k programu:"
+#~ msgid "Program path:"
+#~ msgstr "Cesta k programu:"
 
 #: src/atbcmder/ui/options/page_plugins.py:18
 #: src/atbcmder/ui/options/page_packer.py:19
@@ -9421,24 +9364,21 @@ msgstr "Fialová"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf nie je v tomto prostredí k dispozícii."
 
-msgid "QUEUED"
-msgstr "V RADU"
+#~ msgid "QUEUED"
+#~ msgstr "V RADU"
 
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Poradie #%d"
 
-#: src/atbcmder/ui/copy_dialog.py:113
-msgid "Queue #1"
-msgstr "Poradie č. 1"
+#~ msgid "Queue #1"
+#~ msgstr "Poradie č. 1"
 
-#: src/atbcmder/ui/copy_dialog.py:115
-msgid "Queue #2"
-msgstr "Poradie č. 2"
+#~ msgid "Queue #2"
+#~ msgstr "Poradie č. 2"
 
-#: src/atbcmder/ui/copy_dialog.py:117
-msgid "Queue #3"
-msgstr "Poradie č. 3"
+#~ msgid "Queue #3"
+#~ msgstr "Poradie č. 3"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:198
 msgid "Quick Connect to FTP"
@@ -9528,8 +9468,8 @@ msgstr "RGB"
 msgid "RGBA"
 msgstr "RGBA"
 
-msgid "RUNNING"
-msgstr "BEHAŤ"
+#~ msgid "RUNNING"
+#~ msgstr "BEHAŤ"
 
 msgid "Ratio"
 msgstr "Pomer"
@@ -9586,9 +9526,8 @@ msgstr "Pripravený."
 msgid "Ready. Click 'Compare' to inspect directories."
 msgstr "Pripravený. Kliknite na 'Porovnať', aby ste si prezreli adresáre."
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
-msgid "Reason"
-msgstr "Dôvod"
+#~ msgid "Reason"
+#~ msgstr "Dôvod"
 
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr "Prepočítať rozdiely (F5 / Ctrl+R)"
@@ -9608,21 +9547,21 @@ msgstr ""
 "priečinky v počítači Mac (/Volumes).\nRozlúčte sa s výzvami v ka"
 "ranténe App Store navždy!"
 
-msgid ""
-"Recommended: Permanently unlocks all drives and folders across t"
-"he system (/Volumes).\nBypasses the App Store sandbox so you won"
-"'t be prompted again."
-msgstr ""
-"Odporúčané: Natrvalo odomkne všetky jednotky a priečinky v systé"
-"me (/Volumes).\nObíde karanténu App Store, takže sa vám už nebud"
-"e zobrazovať výzva."
+#~ msgid ""
+#~ "Recommended: Permanently unlocks all drives and folders across t"
+#~ "he system (/Volumes).\nBypasses the App Store sandbox so you won"
+#~ "'t be prompted again."
+#~ msgstr ""
+#~ "Odporúčané: Natrvalo odomkne všetky jednotky a priečinky v systé"
+#~ "me (/Volumes).\nObíde karanténu App Store, takže sa vám už nebud"
+#~ "e zobrazovať výzva."
 
-msgid ""
-"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
-", Documents, Pictures, etc.) in one click!"
-msgstr ""
-"Odporúčané: Jedným kliknutím odomkne celý váš domovský priečinok"
-" (Plocha, Stiahnuté, Dokumenty, Obrázky atď.)!"
+#~ msgid ""
+#~ "Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+#~ ", Documents, Pictures, etc.) in one click!"
+#~ msgstr ""
+#~ "Odporúčané: Jedným kliknutím odomkne celý váš domovský priečinok"
+#~ " (Plocha, Stiahnuté, Dokumenty, Obrázky atď.)!"
 
 msgid "Rectangle"
 msgstr "Obdĺžnik"
@@ -9702,7 +9641,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr "Regex"
+msgstr ""
 
 msgid "Regular Expression"
 msgstr "Regulárny výraz"
@@ -9734,12 +9673,12 @@ msgstr ""
 "Znovu načítajte aktuálny zoznam adresárov, veľkosti súborov a in"
 "formácie o úložisku."
 
-msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts (macOS: Fn+F9)."
-msgstr ""
-"Znova načítajte obsah adresára, atribúty súborov a štatistiky di"
-"skového priestoru (macOS: Fn+F9)."
+#~ msgid ""
+#~ "Reload directory contents, file attributes, and disk storage sta"
+#~ "ts (macOS: Fn+F9)."
+#~ msgstr ""
+#~ "Znova načítajte obsah adresára, atribúty súborov a štatistiky di"
+#~ "skového priestoru (macOS: Fn+F9)."
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
 msgstr ""
@@ -9750,9 +9689,8 @@ msgstr ""
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Znovunačítať posledné otvorené obľúbené karty"
 
-#: src/atbcmder/ui/network_connection_dialog.py:80
-msgid "Remember password"
-msgstr "Zapamätať si heslo"
+#~ msgid "Remember password"
+#~ msgstr "Zapamätať si heslo"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:145
 msgid "Remember password (stored in system keychain)"
@@ -10050,9 +9988,8 @@ msgstr "Správne"
 msgid "Right Date"
 msgstr "Správny dátum"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:265 src/atbcmder/ui/sync_dirs_dlg.py:444
-msgid "Right Directory: <b>%s</b>"
-msgstr "Pravý adresár: <b>%s</b>"
+#~ msgid "Right Directory: <b>%s</b>"
+#~ msgstr "Pravý adresár: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
@@ -10092,9 +10029,8 @@ msgstr "koreň (/)"
 msgid "Root Directory"
 msgstr "Koreňový adresár"
 
-#: src/atbcmder/ui/permission_onboarding.py:135
-msgid "Root Directory Access Granted"
-msgstr "Prístup ku koreňovému adresáru udelený"
+#~ msgid "Root Directory Access Granted"
+#~ msgstr "Prístup ku koreňovému adresáru udelený"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:338
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:438
@@ -10139,17 +10075,15 @@ msgstr "Spustite terminál"
 msgid "Run a complete comparison before synchronizing."
 msgstr "Pred synchronizáciou vykonajte úplné porovnanie."
 
-#: src/atbcmder/ui/options/page_viewer.py:143
-#: src/atbcmder/ui/options/page_editor.py:110
-msgid "Run in terminal"
-msgstr "Spustiť v terminále"
+#~ msgid "Run in terminal"
+#~ msgstr "Spustiť v terminále"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:281
 msgid "Runtime properties"
 msgstr "Vlastnosti spustenia"
 
-msgid "SAMPLE / 示例水印"
-msgstr "VZOR / 示例水印"
+#~ msgid "SAMPLE / 示例水印"
+#~ msgstr "VZOR / 示例水印"
 
 msgid "SEARCH"
 msgstr "HĽADAŤ"
@@ -10319,12 +10253,12 @@ msgstr "Uložiť karty"
 msgid "Save Tabs to File"
 msgstr "Uložiť karty do súboru"
 
-msgid ""
-"Save active tabs, open directories, and window layout, then clea"
-"nly quit the application (macOS: Fn+F10)."
-msgstr ""
-"Uložte aktívne karty, otvorené adresáre a rozloženie okien a pot"
-"om úplne ukončite aplikáciu (macOS: Fn+F10)."
+#~ msgid ""
+#~ "Save active tabs, open directories, and window layout, then clea"
+#~ "nly quit the application (macOS: Fn+F10)."
+#~ msgstr ""
+#~ "Uložte aktívne karty, otvorené adresáre a rozloženie okien a pot"
+#~ "om úplne ukončite aplikáciu (macOS: Fn+F10)."
 
 msgid ""
 "Save active tabs, open directories, and window layout, then clea"
@@ -10589,8 +10523,8 @@ msgstr "Hľadať v adresári:"
 msgid "Search in files"
 msgstr "Hľadať v súboroch"
 
-msgid "Search names or paths..."
-msgstr "Hľadať názvy alebo cesty..."
+#~ msgid "Search names or paths..."
+#~ msgstr "Hľadať názvy alebo cesty..."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Search results"
@@ -10745,14 +10679,14 @@ msgstr ""
 "kami, stlačte %s (alebo Backspace), alebo kliknite na tlačidlo n"
 "adradeného adresára [..], aby ste sa posunuli o úroveň vyššie."
 
-msgid ""
-"Select Commands → History Back from the menu bar, click the back"
-" arrow on the toolbar, or press %s to return to previously visit"
-"ed directories."
-msgstr ""
-"Vyberte Príkazy → História Späť z panela s ponukami, kliknite na"
-" šípku späť na paneli nástrojov alebo stlačte %s, aby ste sa vrá"
-"tili do predtým navštívených adresárov."
+#~ msgid ""
+#~ "Select Commands → History Back from the menu bar, click the back"
+#~ " arrow on the toolbar, or press %s to return to previously visit"
+#~ "ed directories."
+#~ msgstr ""
+#~ "Vyberte Príkazy → História Späť z panela s ponukami, kliknite na"
+#~ " šípku späť na paneli nástrojov alebo stlačte %s, aby ste sa vrá"
+#~ "tili do predtým navštívených adresárov."
 
 msgid ""
 "Select Commands → Show Directory History from the menu bar, clic"
@@ -11017,9 +10951,8 @@ msgstr "Vyberte sieťové pripojenie na odpojenie:"
 msgid "Select or deselect file"
 msgstr "Vyberte alebo zrušte výber súboru"
 
-#: src/atbcmder/ui/options/page_viewer.py:164
-msgid "Select program"
-msgstr "Vyberte program"
+#~ msgid "Select program"
+#~ msgstr "Vyberte program"
 
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
@@ -11299,7 +11232,7 @@ msgstr "Vyžaduje sa názov zdieľania"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
-msgstr "Shell Execute"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1461
 msgid "Sho&w Occupied Space"
@@ -11853,7 +11786,7 @@ msgid "Sidebar"
 msgstr "Bočný panel"
 
 msgid "Single Mark"
-msgstr "Single Mark"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:171
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:981
@@ -11937,7 +11870,7 @@ msgid "Smart"
 msgstr "Inteligentný"
 
 msgid "Smart Box"
-msgstr "Smart Box"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
@@ -11948,7 +11881,7 @@ msgid "Snapshot saved & copied"
 msgstr "Snímka bola uložená a skopírovaná"
 
 msgid "Soft Enhance"
-msgstr "Soft Enhance"
+msgstr ""
 
 msgid "Some items could not be read. Folder sizes are lower bounds."
 msgstr ""
@@ -12094,8 +12027,8 @@ msgstr "Zdrojový kód"
 msgid "Source file changed while it was being copied."
 msgstr "Zdrojový súbor sa počas kopírovania zmenil."
 
-msgid "Source preserved due to %d copy errors."
-msgstr "Zdroj sa zachoval kvôli %d chybám kopírovania."
+#~ msgid "Source preserved due to %d copy errors."
+#~ msgstr "Zdroj sa zachoval kvôli %d chybám kopírovania."
 
 msgid "Source:"
 msgstr "Zdroj:"
@@ -12154,7 +12087,7 @@ msgstr "Rozdeľuje sa súbor..."
 
 #: src/atbcmder/ui/main_window.py:2996 src/atbcmder/ui/main_window.py:3004
 msgid "Spotlight Search"
-msgstr "Spotlight Search"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:3017
 msgid "Spotlight Search – %d result(s)"
@@ -12162,7 +12095,7 @@ msgstr "Spotlight Search – %d výsledkov"
 
 #: src/atbcmder/ui/main_window.py:1482
 msgid "Spotlight Search..."
-msgstr "Spotlight Search..."
+msgstr ""
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:200
 msgid "Spotlight search (seconds):"
@@ -12237,14 +12170,14 @@ msgstr "krok:"
 #: src/atbcmder/ui/split_link_dlg.py:226
 #: src/atbcmder/ui/split_link_dlg.py:369
 msgid "Stop"
-msgstr "Stop"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:458
 msgid "Stop Copy Operation"
 msgstr "Zastavenie operácie kopírovania"
 
-msgid "Stop Search"
-msgstr "Zastaviť hľadanie"
+#~ msgid "Stop Search"
+#~ msgstr "Zastaviť hľadanie"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -12275,7 +12208,7 @@ msgstr "Roztiahnuť obrázok"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:90
 msgid "Stretch Only Large"
-msgstr "Stretch Only Large"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_viewer.py:157
 msgid "Stretch images"
@@ -12657,7 +12590,7 @@ msgstr "TabsPopup"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Tag"
-msgstr "Tag"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:378
 msgid "Tag Expand"
@@ -12757,7 +12690,7 @@ msgid "Testing…"
 msgstr "Testuje sa…"
 
 msgid "Text"
-msgstr "Text"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:117
 msgid "Text '%s' not found."
@@ -12766,7 +12699,7 @@ msgstr "Text '%s' sa nenašiel."
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
 msgid "Text (1)"
-msgstr "Text (1)"
+msgstr ""
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Text Files"
@@ -13303,16 +13236,16 @@ msgstr "Zobrazenie na dve strany"
 msgid "Type"
 msgstr "Typ"
 
-msgid ""
-"Type any matching letters directly in the panel, select Commands"
-" → Quick Search from the menu bar, or press %s to instantly jump"
-" focus to the first matching file. Press Esc to close the search"
-" bar."
-msgstr ""
-"Napíšte ľubovoľné zodpovedajúce písmená priamo na paneli, vybert"
-"e Príkazy → Rýchle vyhľadávanie z panela s ponukami alebo stlačt"
-"e %s, aby ste okamžite preskočili na prvý vyhovujúci súbor. Stla"
-"čením klávesu Esc zatvoríte panel vyhľadávania."
+#~ msgid ""
+#~ "Type any matching letters directly in the panel, select Commands"
+#~ " → Quick Search from the menu bar, or press %s to instantly jump"
+#~ " focus to the first matching file. Press Esc to close the search"
+#~ " bar."
+#~ msgstr ""
+#~ "Napíšte ľubovoľné zodpovedajúce písmená priamo na paneli, vybert"
+#~ "e Príkazy → Rýchle vyhľadávanie z panela s ponukami alebo stlačt"
+#~ "e %s, aby ste okamžite preskočili na prvý vyhovujúci súbor. Stla"
+#~ "čením klávesu Esc zatvoríte panel vyhľadávania."
 
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr "Konflikty typov vyžadujú pred synchronizáciou výslovné potvrdenie."
@@ -13557,21 +13490,18 @@ msgstr "Používanie regulárnych výrazov (regex)"
 msgid "Use System Trash when deleting"
 msgstr "Pri odstraňovaní použite systémový kôš"
 
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Use classic splitter (restart required)"
-msgstr "Použite klasický rozdeľovač (vyžaduje sa reštart)"
+#~ msgid "Use classic splitter (restart required)"
+#~ msgstr "Použite klasický rozdeľovač (vyžaduje sa reštart)"
 
 #: src/atbcmder/ui/options/page_log.py:151
 msgid "Use configuration path"
 msgstr "Použite konfiguračnú cestu"
 
-#: src/atbcmder/ui/options/page_editor.py:107
-msgid "Use external editor"
-msgstr "Použite externý editor"
+#~ msgid "Use external editor"
+#~ msgstr "Použite externý editor"
 
-#: src/atbcmder/ui/options/page_viewer.py:140
-msgid "Use external viewer"
-msgstr "Použite externý prehliadač"
+#~ msgid "Use external viewer"
+#~ msgstr "Použite externý prehliadač"
 
 msgid "Use internal command"
 msgstr "Použite interný príkaz"
@@ -13608,9 +13538,8 @@ msgstr ""
 "Cesta VFS '%s' nie je pripojená lokálne; otvorený terminál v dom"
 "ovskom adresári."
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "VFS plugin installation is not yet implemented."
-msgstr "Inštalácia pluginov VFS ešte nie je naimplementovaná."
+#~ msgid "VFS plugin installation is not yet implemented."
+#~ msgstr "Inštalácia pluginov VFS ešte nie je naimplementovaná."
 
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "Platí pre všetky vaše zariadenia Mac s rovnakým Apple ID"
@@ -13670,7 +13599,7 @@ msgstr "Verzia:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Video"
-msgstr "Video"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
@@ -13808,9 +13737,8 @@ msgstr "Navštívte domovskú stránku"
 msgid "Visit homepage"
 msgstr "Navštívte domovskú stránku"
 
-#: src/atbcmder/ui/file_panel.py:1196
-msgid "Vol"
-msgstr "Vol"
+#~ msgid "Vol"
+#~ msgstr "Vol"
 
 msgid "W:"
 msgstr "W:"
@@ -13963,20 +13891,20 @@ msgstr "Celé Slovo"
 msgid "Width:"
 msgstr "šírka:"
 
-msgid "Wildcard filter, e.g. *.py;*.txt"
-msgstr "Filter zástupných znakov, napr. *.py;*.txt"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt"
+#~ msgstr "Filter zástupných znakov, napr. *.py;*.txt"
 
-msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
-msgstr ""
-"Filter zástupných znakov, napr. *.py;*.txt alebo *.txt | temp*;*"
-".bak"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+#~ msgstr ""
+#~ "Filter zástupných znakov, napr. *.py;*.txt alebo *.txt | temp*;*"
+#~ ".bak"
 
-msgid ""
-"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
-"bak to exclude patterns"
-msgstr ""
-"Filter zástupných znakov, napr. *.py;*.txt na zahrnutie alebo *."
-"txt | temp*;*.bak na vylúčenie vzorov"
+#~ msgid ""
+#~ "Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+#~ "bak to exclude patterns"
+#~ msgstr ""
+#~ "Filter zástupných znakov, napr. *.py;*.txt na zahrnutie alebo *."
+#~ "txt | temp*;*.bak na vylúčenie vzorov"
 
 msgid ""
 "Wildcard filter: patterns before '|' are included, and patterns "
@@ -13992,9 +13920,8 @@ msgstr ""
 msgid "Window position and session saved"
 msgstr "Pozícia okna a relácia boli uložené"
 
-#: src/atbcmder/ui/main_window.py:4848
-msgid "Window position saved"
-msgstr "Pozícia okna uložená"
+#~ msgid "Window position saved"
+#~ msgstr "Pozícia okna uložená"
 
 #: src/atbcmder/ui/main_window.py:3667
 msgid "Wipe Progress"
@@ -14213,19 +14140,18 @@ msgstr "dní"
 msgid "download failed"
 msgstr "sťahovanie zlyhalo"
 
-msgid ""
-"dropbox package is required for Dropbox VFS. Install with: pip i"
-"nstall dropbox"
-msgstr ""
-"Pre Dropbox VFS je potrebný balík dropbox. Inštalovať pomocou: p"
-"ip install dropbox"
+#~ msgid ""
+#~ "dropbox package is required for Dropbox VFS. Install with: pip i"
+#~ "nstall dropbox"
+#~ msgstr ""
+#~ "Pre Dropbox VFS je potrebný balík dropbox. Inštalovať pomocou: p"
+#~ "ip install dropbox"
 
 msgid "e.g. *.ext"
 msgstr "napr. *.ext"
 
-#: src/atbcmder/ui/search_dlg.py:70 src/atbcmder/ui/search_dlg.py:261
-msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr "napr. *.txt; *.py (oddelené bodkočiarkou)"
+#~ msgid "e.g. *.txt; *.py (semicolon separated)"
+#~ msgstr "napr. *.txt; *.py (oddelené bodkočiarkou)"
 
 msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
 msgstr "napr. ^test_.*\\.py$, \\d+ (regulárny výraz)"
@@ -14257,13 +14183,13 @@ msgid_plural "files"
 msgstr[0] "súbor"
 msgstr[1] "súbory"
 
-msgid ""
-"google-api-python-client is required for Google Drive. Install w"
-"ith: pip install google-api-python-client google-auth-oauthlib"
-msgstr ""
-"Pre Disk Google sa vyžaduje google-api-python-client. Inštalovať"
-" pomocou: pip install google-api-python-client google-auth-oauth"
-"lib"
+#~ msgid ""
+#~ "google-api-python-client is required for Google Drive. Install w"
+#~ "ith: pip install google-api-python-client google-auth-oauthlib"
+#~ msgstr ""
+#~ "Pre Disk Google sa vyžaduje google-api-python-client. Inštalovať"
+#~ " pomocou: pip install google-api-python-client google-auth-oauth"
+#~ "lib"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -14333,8 +14259,8 @@ msgstr "nahrávanie zlyhalo"
 msgid "username"
 msgstr "užívateľské meno"
 
-msgid "will be overwritten"
-msgstr "budú prepísané"
+#~ msgid "will be overwritten"
+#~ msgstr "budú prepísané"
 
 #: src/atbcmder/ui/options/page_packer.py:105
 msgid "xz path:"
@@ -14356,17 +14282,17 @@ msgstr "{free} voľných z {total}"
 msgid "{used} used"
 msgstr "{used} využitých"
 
-msgid "• Copy Left -> Right: %d items"
-msgstr "• Kopírovať doľava -> doprava: %d položiek"
+#~ msgid "• Copy Left -> Right: %d items"
+#~ msgstr "• Kopírovať doľava -> doprava: %d položiek"
 
-msgid "• Copy Right -> Left: %d items"
-msgstr "• Kopírovať vpravo -> vľavo: %d položiek"
+#~ msgid "• Copy Right -> Left: %d items"
+#~ msgstr "• Kopírovať vpravo -> vľavo: %d položiek"
 
-msgid "• Delete from Left: %d items"
-msgstr "• Odstrániť zľava: %d položiek"
+#~ msgid "• Delete from Left: %d items"
+#~ msgstr "• Odstrániť zľava: %d položiek"
 
-msgid "• Delete from Right: %d items"
-msgstr "• Odstrániť sprava: %d položiek"
+#~ msgid "• Delete from Right: %d items"
+#~ msgstr "• Odstrániť sprava: %d položiek"
 
 #: src/atbcmder/ui/main_window.py:3014
 msgid "… and %d more"
@@ -14375,8 +14301,8 @@ msgstr "… a %d ďalších"
 msgid "← Copy Left"
 msgstr "← Kopírovať doľava"
 
-msgid "← Copy Left / Delete Right"
-msgstr "← Kopírovať vľavo / Odstrániť vpravo"
+#~ msgid "← Copy Left / Delete Right"
+#~ msgstr "← Kopírovať vľavo / Odstrániť vpravo"
 
 msgid "← Copy to Left"
 msgstr "← Kopírovať doľava"
@@ -14426,7 +14352,7 @@ msgstr "⏮ Najprv"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr "⏳ Loading... (%0.1f MB)"
+msgstr ""
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -14439,10 +14365,8 @@ msgstr "⏳..."
 msgid "◀ Prev"
 msgstr "◀ Predch"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:107
-#: src/atbcmder/ui/universal_viewer/dialog.py:167
-msgid "◀ Prev (P)"
-msgstr "◀ Predchádzajúci (P)"
+#~ msgid "◀ Prev (P)"
+#~ msgstr "◀ Predchádzajúci (P)"
 
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
@@ -14456,13 +14380,13 @@ msgstr ""
 "byť nedostupné. Ak chcete tento problém vyriešiť, prejdite do ča"
 "sti Konfigurácia → Udeliť prístup k súborovému systému…."
 
-msgid ""
-"⚠ Full Disk Access not granted. Some folders may be inaccessible"
-". Go to Tools → Grant Filesystem Access… to fix this."
-msgstr ""
-"⚠ Úplný prístup k disku nie je udelený. Niektoré priečinky môžu "
-"byť nedostupné. Ak chcete tento problém vyriešiť, prejdite do ča"
-"sti Nástroje → Udeliť prístup k súborovému systému…."
+#~ msgid ""
+#~ "⚠ Full Disk Access not granted. Some folders may be inaccessible"
+#~ ". Go to Tools → Grant Filesystem Access… to fix this."
+#~ msgstr ""
+#~ "⚠ Úplný prístup k disku nie je udelený. Niektoré priečinky môžu "
+#~ "byť nedostupné. Ak chcete tento problém vyriešiť, prejdite do ča"
+#~ "sti Nástroje → Udeliť prístup k súborovému systému…."
 
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr ""
@@ -14497,9 +14421,8 @@ msgstr "🎉 Podporte vývoj ATBCmder"
 msgid "🎵 Audio Playing"
 msgstr "🎵 Prehráva sa zvuk"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:315
-msgid "💾 Save"
-msgstr "💾 Uložiť"
+#~ msgid "💾 Save"
+#~ msgstr "💾 Uložiť"
 
 msgid "💾 Save Left"
 msgstr "💾 Uložiť vľavo"
@@ -14513,19 +14436,14 @@ msgstr "📎 Prílohy:"
 msgid "🔄 Re-compare"
 msgstr "🔄 Znova porovnajte"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:120
-#: src/atbcmder/ui/universal_viewer/dialog.py:171
-msgid "🔍 Search (Ctrl+F)"
-msgstr "🔍 Hľadať (Ctrl+F)"
+#~ msgid "🔍 Search (Ctrl+F)"
+#~ msgstr "🔍 Hľadať (Ctrl+F)"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:308
-#: src/atbcmder/ui/connection_manager_dialog.py:497
-msgid "🔍 Test Connection"
-msgstr "🔍 Otestujte pripojenie"
+#~ msgid "🔍 Test Connection"
+#~ msgstr "🔍 Otestujte pripojenie"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:321
-msgid "🔗 Connect"
-msgstr "🔗 Pripojte sa"
+#~ msgid "🔗 Connect"
+#~ msgstr "🔗 Pripojte sa"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
@@ -14951,9 +14869,8 @@ msgstr "Povoliť hľadanie podľa skratiek čínskeho pchin-jinu (napr. „gz“
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Vyhľadáva čínske názvy podľa začiatočných písmen alebo celého pchin-jinu od ľubovoľného čínskeho znaku, napr. „gz“ nájde „2024工作总结.docx“"
 
-#: src/atbcmder/ui/options/page_fileview.py
-msgid "Trackpad Navigation"
-msgstr "Navigácia touchpadom"
+#~ msgid "Trackpad Navigation"
+#~ msgstr "Navigácia touchpadom"
 
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Swipe left/right with two fingers to go back/forward in folder history"
@@ -15819,38 +15736,31 @@ msgstr "Časový limit mdfind vypršal"
 msgid "Applications (*.app)"
 msgstr "Aplikácie (*.app)"
 
-#: src/atbcmder/ui/command_parser.py:148
-msgid "Command not found"
-msgstr "Príkaz sa nenašiel"
+#~ msgid "Command not found"
+#~ msgstr "Príkaz sa nenašiel"
 
-#: src/atbcmder/ui/command_parser.py:109
-msgid "Executed: %s"
-msgstr "Spustené: %s"
+#~ msgid "Executed: %s"
+#~ msgstr "Spustené: %s"
 
-#: src/atbcmder/ui/command_parser.py:144
-msgid "Exit code: %d"
-msgstr "Návratový kód: %d"
+#~ msgid "Exit code: %d"
+#~ msgstr "Návratový kód: %d"
 
-#: src/atbcmder/ui/command_parser.py:97
-msgid "Navigation failed: %s"
-msgstr "Navigácia zlyhala: %s"
+#~ msgid "Navigation failed: %s"
+#~ msgstr "Navigácia zlyhala: %s"
 
-#: src/atbcmder/ui/command_parser.py:99
-msgid "No navigation handler configured"
-msgstr "Nie je nakonfigurovaný žiadny obslužný program navigácie"
+#~ msgid "No navigation handler configured"
+#~ msgstr "Nie je nakonfigurovaný žiadny obslužný program navigácie"
 
-#: src/atbcmder/ui/command_parser.py:118
-msgid "Parse error: %s"
-msgstr "Chyba analýzy: %s"
+#~ msgid "Parse error: %s"
+#~ msgstr "Chyba analýzy: %s"
 
 #: src/atbcmder/ui/viewer.py:120
 #: src/atbcmder/ui/viewer.py:132
 msgid "Preview truncated (file exceeds size limit)."
 msgstr "Náhľad skrátený (súbor prekračuje limit veľkosti)."
 
-#: src/atbcmder/ui/command_parser.py:105
-msgid "Unknown command: %s"
-msgstr "Neznámy príkaz: %s"
+#~ msgid "Unknown command: %s"
+#~ msgstr "Neznámy príkaz: %s"
 
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/tar)"
@@ -16100,3 +16010,35 @@ msgstr "Zobraziť"
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
 msgstr "Karty"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:895
+#: src/atbcmder/ui/system_tools/system_status_panel.py:901
+#: src/atbcmder/ui/system_tools/system_status_panel.py:907
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1206
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1207
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1209
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1289
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1300
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1312
+msgid "%.1f GB"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Content plugins"
+msgstr ""
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+msgid "Duplicate Tab"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Packer plugins"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Search plugins"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:102
+msgid "Viewer plugins"
+msgstr ""

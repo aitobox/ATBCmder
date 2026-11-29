@@ -24,8 +24,6 @@ def test_tutorial_translations_basic():
     assert current_language() == "zh_CN"
 
     # Menu action & core labels
-    assert tr("Interactive Tutorial") != "Interactive Tutorial"
-    assert tr("Interactive Tutorial") == "交互式教程"
     assert tr("Interactive &Tutorial...") == "交互式教程(&T)..."
 
     # Chapter titles

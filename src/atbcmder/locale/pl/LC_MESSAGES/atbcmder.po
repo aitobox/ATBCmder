@@ -24,8 +24,8 @@ msgstr " ms"
 msgid " s"
 msgstr " s"
 
-msgid "!= Conflict / Skip"
-msgstr "!= Konflikt / Pomiń"
+#~ msgid "!= Conflict / Skip"
+#~ msgstr "!= Konflikt / Pomiń"
 
 msgid "% of Total"
 msgstr "% całości"
@@ -67,9 +67,8 @@ msgstr "%d B"
 msgid "%d cells (%d code, %d markdown)"
 msgstr "%d komórek (%d kod, %d Markdown)"
 
-#: src/atbcmder/ui/diff_viewer.py:280
-msgid "%d differences"
-msgstr "%d różnic"
+#~ msgid "%d differences"
+#~ msgstr "%d różnic"
 
 msgid "%d files"
 msgstr "%d plików"
@@ -88,9 +87,8 @@ msgstr "Pliki: %d, foldery: %d; przeskanowano: %d, pominięto: %d"
 msgid "%d items"
 msgstr "%d elementów"
 
-#: src/atbcmder/core/fs_model.py:1827
-msgid "%d items in %s"
-msgstr "%d elementów w %s"
+#~ msgid "%d items in %s"
+#~ msgstr "%d elementów w %s"
 
 msgid "%d lines, %d words, %d headings"
 msgstr "%d linii, %d słów, %d nagłówków"
@@ -221,10 +219,8 @@ msgstr "Odrzuć"
 msgid "&Don't Save"
 msgstr "&Nie zapisuj"
 
-#: src/atbcmder/ui/editor/window.py:197
-#: src/atbcmder/ui/editor/window.py:1056
-msgid "&Edit"
-msgstr "&Edytuj"
+#~ msgid "&Edit"
+#~ msgstr "&Edytuj"
 
 #: src/atbcmder/ui/main_window.py:1755
 msgid "&Export Configuration..."
@@ -234,10 +230,8 @@ msgstr "Eksportuj konfigurację(&E)..."
 msgid "&Extract Files..."
 msgstr "&Rozpakuj pliki..."
 
-#: src/atbcmder/ui/editor/window.py:172
-#: src/atbcmder/ui/editor/window.py:1050
-msgid "&File"
-msgstr "&Plik"
+#~ msgid "&File"
+#~ msgstr "&Plik"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -292,9 +286,8 @@ msgstr "Wczytaj zakładki z p&liku"
 msgid "&Manage Connections..."
 msgstr "Zarządzaj połączeniami (&M)..."
 
-#: src/atbcmder/ui/main_window.py:1600
-msgid "&Network"
-msgstr "&Sieć"
+#~ msgid "&Network"
+#~ msgstr "&Sieć"
 
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
@@ -376,18 +369,15 @@ msgstr "Zapi&sz zakładki do pliku"
 msgid "&Saved Connections"
 msgstr "Zapisane połączenia (&S)"
 
-#: src/atbcmder/ui/editor/window.py:244
-#: src/atbcmder/ui/editor/window.py:1066
-msgid "&Search"
-msgstr "&Szukaj"
+#~ msgid "&Search"
+#~ msgstr "&Szukaj"
 
 #: src/atbcmder/ui/main_window.py:1428
 msgid "&Search..."
 msgstr "&Znajdź..."
 
-#: src/atbcmder/ui/main_window.py:1488
-msgid "&Show"
-msgstr "&Widok"
+#~ msgid "&Show"
+#~ msgstr "&Widok"
 
 msgid "&Start Search"
 msgstr "&Rozpocznij wyszukiwanie"
@@ -395,17 +385,15 @@ msgstr "&Rozpocznij wyszukiwanie"
 msgid "&Stop Search"
 msgstr "&Zatrzymaj wyszukiwanie"
 
-#: src/atbcmder/ui/main_window.py:1626
-msgid "&Tabs"
-msgstr "Zakła&dki"
+#~ msgid "&Tabs"
+#~ msgstr "Zakła&dki"
 
 #: src/atbcmder/ui/main_window.py:1500
 msgid "&Thumbnails view"
 msgstr "Widok miniatur (&T)"
 
-#: src/atbcmder/ui/main_window.py:1971
-msgid "&Tools"
-msgstr "&Narzędzia"
+#~ msgid "&Tools"
+#~ msgstr "&Narzędzia"
 
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
@@ -416,10 +404,8 @@ msgstr "&Cofnij"
 msgid "&Verify Checksum..."
 msgstr "&Sprawdź sumę kontrolną..."
 
-#: src/atbcmder/ui/editor/window.py:274
-#: src/atbcmder/ui/editor/window.py:1073
-msgid "&View"
-msgstr "&Podgląd"
+#~ msgid "&View"
+#~ msgstr "&Podgląd"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -471,7 +457,7 @@ msgid "(unknown)"
 msgstr "(nieznane)"
 
 msgid "--- Separator ---"
-msgstr "--- Separator ---"
+msgstr ""
 
 msgid "..."
 msgstr "..."
@@ -598,24 +584,22 @@ msgstr ""
 "u <b>zamknij i uruchom ponownie ATBCmder</b>, aby pozwolenie zac"
 "zęło obowiązywać.</i>"
 
-#: src/atbcmder/ui/permission_onboarding.py:103
-msgid ""
-"<i>Root directory access is required by the App Sandbox. Full Di"
-"sk Access is a separate macOS permission for protected user data"
-".</i>"
-msgstr ""
-"<i>Aplikacja Sandbox wymaga dostępu do katalogu głównego. Pełny "
-"dostęp do dysku to osobne uprawnienie macOS do chronionych danyc"
-"h użytkownika.</i>"
+#~ msgid ""
+#~ "<i>Root directory access is required by the App Sandbox. Full Di"
+#~ "sk Access is a separate macOS permission for protected user data"
+#~ ".</i>"
+#~ msgstr ""
+#~ "<i>Aplikacja Sandbox wymaga dostępu do katalogu głównego. Pełny "
+#~ "dostęp do dysku to osobne uprawnienie macOS do chronionych danyc"
+#~ "h użytkownika.</i>"
 
-#: src/atbcmder/ui/permission_onboarding.py:108
-msgid ""
-"<i>macOS does not provide an API for granting Full Disk Access. "
-"It must be enabled manually in System Settings.</i>"
-msgstr ""
-"<i>macOS nie udostępnia interfejsu API umożliwiającego przyznani"
-"e pełnego dostępu do dysku. Należy ją włączyć ręcznie w Ustawien"
-"iach systemu.</i>"
+#~ msgid ""
+#~ "<i>macOS does not provide an API for granting Full Disk Access. "
+#~ "It must be enabled manually in System Settings.</i>"
+#~ msgstr ""
+#~ "<i>macOS nie udostępnia interfejsu API umożliwiającego przyznani"
+#~ "e pełnego dostępu do dysku. Należy ją włączyć ręcznie w Ustawien"
+#~ "iach systemu.</i>"
 
 msgid ""
 "<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
@@ -787,49 +771,48 @@ msgstr ""
 "nie pozostawiają nam wyboru. Wielkie dzięki za cierpliwość, wspa"
 "niały użytkowniku! (つд⊂)"
 
-#: src/atbcmder/ui/permission_onboarding.py:39
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nPlease choose an authorization option below to gran"
-"t access."
-msgstr ""
-"ATBCmder wymaga Twojej zgody na dostęp do następującej lokalizac"
-"ji:\n\n%s\n\nAby przyznać dostęp, wybierz poniżej opcję autoryza"
-"cji."
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nPlease choose an authorization option below to gran"
+#~ "t access."
+#~ msgstr ""
+#~ "ATBCmder wymaga Twojej zgody na dostęp do następującej lokalizac"
+#~ "ji:\n\n%s\n\nAby przyznać dostęp, wybierz poniżej opcję autoryza"
+#~ "cji."
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nmacOS protects some user data separately from norma"
-"l filesystem permissions. You can open System Settings below and"
-" manually allow ATBCmder to access protected data."
-msgstr ""
-"ATBCmder wymaga Twojej zgody na dostęp do następującej lokalizac"
-"ji:\n\n%s\n\nmacOS chroni niektóre dane użytkownika niezależnie "
-"od normalnych uprawnień systemu plików. Możesz otworzyć Ustawien"
-"ia systemu poniżej i ręcznie zezwolić ATBCmderowi na dostęp do c"
-"hronionych danych."
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nmacOS protects some user data separately from norma"
+#~ "l filesystem permissions. You can open System Settings below and"
+#~ " manually allow ATBCmder to access protected data."
+#~ msgstr ""
+#~ "ATBCmder wymaga Twojej zgody na dostęp do następującej lokalizac"
+#~ "ji:\n\n%s\n\nmacOS chroni niektóre dane użytkownika niezależnie "
+#~ "od normalnych uprawnień systemu plików. Możesz otworzyć Ustawien"
+#~ "ia systemu poniżej i ręcznie zezwolić ATBCmderowi na dostęp do c"
+#~ "hronionych danych."
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n%s\n\nTo unlock complete file manager capabilities, please "
-"authorize the two permissions below in order:\n1. Full Disk Acce"
-"ss (FDA) — unlocks system-protected user data.\n2. External Disk"
-"s (/Volumes) — permanently unlocks all drives and folders past t"
-"he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
-"t silly, it is required to strictly comply with Apple's App Stor"
-"e sandbox guidelines while giving you full access. Thank you so "
-"much for your patience, dear user!"
-msgstr ""
-"ATBCmder wymaga Twojej zgody na dostęp do następującej lokalizac"
-"ji:\n%s\n\nAby odblokować pełne możliwości menedżera plików, aut"
-"oryzuj poniższe uprawnienia w następującej kolejności:\n1. Pełny"
-" dostęp do dysku (FDA) — odblokowuje chronione przez system dane"
-" użytkownika.\n2. Dyski zewnętrzne (/woluminy) — trwale odblokow"
-"uje wszystkie dyski i foldery poza piaskownicą App Store.\n\nCho"
-"ciaż ten dwuetapowy taniec wydaje się nieco głupi, wymagane jest"
-" ścisłe przestrzeganie wytycznych piaskownicy Apple App Store, z"
-"apewniając jednocześnie pełny dostęp. Dziękuję bardzo za cierpli"
-"wość, drogi użytkowniku!"
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n%s\n\nTo unlock complete file manager capabilities, please "
+#~ "authorize the two permissions below in order:\n1. Full Disk Acce"
+#~ "ss (FDA) — unlocks system-protected user data.\n2. External Disk"
+#~ "s (/Volumes) — permanently unlocks all drives and folders past t"
+#~ "he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
+#~ "t silly, it is required to strictly comply with Apple's App Stor"
+#~ "e sandbox guidelines while giving you full access. Thank you so "
+#~ "much for your patience, dear user!"
+#~ msgstr ""
+#~ "ATBCmder wymaga Twojej zgody na dostęp do następującej lokalizac"
+#~ "ji:\n%s\n\nAby odblokować pełne możliwości menedżera plików, aut"
+#~ "oryzuj poniższe uprawnienia w następującej kolejności:\n1. Pełny"
+#~ " dostęp do dysku (FDA) — odblokowuje chronione przez system dane"
+#~ " użytkownika.\n2. Dyski zewnętrzne (/woluminy) — trwale odblokow"
+#~ "uje wszystkie dyski i foldery poza piaskownicą App Store.\n\nCho"
+#~ "ciaż ten dwuetapowy taniec wydaje się nieco głupi, wymagane jest"
+#~ " ścisłe przestrzeganie wytycznych piaskownicy Apple App Store, z"
+#~ "apewniając jednocześnie pełny dostęp. Dziękuję bardzo za cierpli"
+#~ "wość, drogi użytkowniku!"
 
 msgid "ATBSys bridge executable is unavailable."
 msgstr "Plik wykonywalny mostu ATBSys jest niedostępny."
@@ -929,9 +912,8 @@ msgstr "Rzeczywisty rozmiar"
 msgid "Add"
 msgstr "&Dodaj"
 
-#: src/atbcmder/ui/network_sidebar.py:61
-msgid "Add Connection..."
-msgstr "Dodaj połączenie..."
+#~ msgid "Add Connection..."
+#~ msgstr "Dodaj połączenie..."
 
 #: src/atbcmder/ui/hotlist_popup.py:37
 msgid "Add Current Directory"
@@ -1047,8 +1029,8 @@ msgstr "Już istnieje: %s"
 msgid "Alt+F5 (pack), Alt+F9 (extract)"
 msgstr "Alt+F5 (pakiet), Alt+F9 (wyciąg)"
 
-msgid "Alt+F7 (pack), Alt+F8 (extract)"
-msgstr "Alt+F7 (pakiet), Alt+F8 (wyciąg)"
+#~ msgid "Alt+F7 (pack), Alt+F8 (extract)"
+#~ msgstr "Alt+F7 (pakiet), Alt+F8 (wyciąg)"
 
 #: src/atbcmder/ui/options/page_tabs.py:89
 msgid "Always show tab bar"
@@ -1261,9 +1243,8 @@ msgstr ""
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Czy na pewno chcesz usunąć %d elementów?"
 
-#: src/atbcmder/ui/network_sidebar.py:110
-msgid "Are you sure you want to delete connection '%s'?"
-msgstr "Czy na pewno chcesz usunąć połączenie '%s'?"
+#~ msgid "Are you sure you want to delete connection '%s'?"
+#~ msgstr "Czy na pewno chcesz usunąć połączenie '%s'?"
 
 msgid ""
 "Are you sure you want to delete only the %1 leftover remnant fil"
@@ -1282,8 +1263,8 @@ msgstr "Czy na pewno chcesz wymusić zakończenie procesu „%1” (PID: %2)?"
 msgid "Are you sure you want to move '%1' to Trash?"
 msgstr "Czy na pewno chcesz przenieść „%1” do Kosza?"
 
-msgid "Are you sure you want to perform synchronization?"
-msgstr "Czy na pewno chcesz przeprowadzić synchronizację?"
+#~ msgid "Are you sure you want to perform synchronization?"
+#~ msgstr "Czy na pewno chcesz przeprowadzić synchronizację?"
 
 msgid ""
 "Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
@@ -1295,9 +1276,8 @@ msgstr ""
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "Czy na pewno chcesz przywrócić fabryczne skojarzenia plików?"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:387
-msgid "Are you sure you want to synchronize the directories?"
-msgstr "Czy na pewno chcesz synchronizować katalogi?"
+#~ msgid "Are you sure you want to synchronize the directories?"
+#~ msgstr "Czy na pewno chcesz synchronizować katalogi?"
 
 msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
 msgstr "Czy na pewno chcesz zakończyć proces „%1” (PID: %2)?"
@@ -1340,9 +1320,8 @@ msgstr "Proporcje: Zachowaj proporcje"
 msgid "Aspect Ratio: Stretch Fill"
 msgstr "Proporcje: Rozciągnięcie wypełnienia"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:280 src/atbcmder/ui/sync_dirs_dlg.py:449
-msgid "Asymmetric (Delete target if missing in source)"
-msgstr "Asymetryczny (usuń cel, jeśli brakuje go w źródle)"
+#~ msgid "Asymmetric (Delete target if missing in source)"
+#~ msgstr "Asymetryczny (usuń cel, jeśli brakuje go w źródle)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
 msgstr "Asymetryczny (lewo -> prawe lustro)"
@@ -1536,42 +1515,41 @@ msgstr "Bateria: %d%% (%s)"
 msgid "Battery: N/A"
 msgstr "Bateria: nie dotyczy"
 
-#: src/atbcmder/ui/permission_onboarding.py:45
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure Sandbox.\n\nTo function properly "
-"as a file manager, it needs your permission to access critical f"
-"olders. Please click the buttons below to grant access."
-msgstr ""
-"Ponieważ ta wersja ATBCmder jest dystrybuowana za pośrednictwem "
-"Mac App Store, działa w bezpiecznej piaskownicy.\n\nAby poprawni"
-"e działać jako menedżer plików, potrzebuje Twojej zgody na dostę"
-"p do najważniejszych folderów. Aby przyznać dostęp, kliknij poni"
-"ższe przyciski."
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure Sandbox.\n\nTo function properly "
+#~ "as a file manager, it needs your permission to access critical f"
+#~ "olders. Please click the buttons below to grant access."
+#~ msgstr ""
+#~ "Ponieważ ta wersja ATBCmder jest dystrybuowana za pośrednictwem "
+#~ "Mac App Store, działa w bezpiecznej piaskownicy.\n\nAby poprawni"
+#~ "e działać jako menedżer plików, potrzebuje Twojej zgody na dostę"
+#~ "p do najważniejszych folderów. Aby przyznać dostęp, kliknij poni"
+#~ "ższe przyciski."
 
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
-"le manager capabilities, please authorize the two permissions be"
-"low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
-"ted user data.\n2. External Disks (/Volumes) — permanently unloc"
-"ks all drives and folders past the App Store sandbox.\n\nAlthoug"
-"h this two-step dance feels a bit silly, it is required to stric"
-"tly comply with Apple's App Store sandbox guidelines while givin"
-"g you full access. Thank you so much for your patience, dear use"
-"r!"
-msgstr ""
-"Ponieważ ta wersja ATBCmder jest dystrybuowana za pośrednictwem "
-"Mac App Store, działa w bezpiecznej piaskownicy.\n\nAby odblokow"
-"ać pełne możliwości menedżera plików, autoryzuj poniższe uprawni"
-"enia w następującej kolejności:\n1. Pełny dostęp do dysku (FDA) "
-"— odblokowuje chronione przez system dane użytkownika.\n2. Dyski"
-" zewnętrzne (/woluminy) — trwale odblokowuje wszystkie dyski i f"
-"oldery poza piaskownicą App Store.\n\nChociaż ten dwuetapowy tan"
-"iec wydaje się nieco głupi, wymagane jest ścisłe przestrzeganie "
-"wytycznych piaskownicy Apple App Store, zapewniając jednocześnie"
-" pełny dostęp. Dziękuję bardzo za cierpliwość, drogi użytkowniku"
-"!"
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
+#~ "le manager capabilities, please authorize the two permissions be"
+#~ "low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
+#~ "ted user data.\n2. External Disks (/Volumes) — permanently unloc"
+#~ "ks all drives and folders past the App Store sandbox.\n\nAlthoug"
+#~ "h this two-step dance feels a bit silly, it is required to stric"
+#~ "tly comply with Apple's App Store sandbox guidelines while givin"
+#~ "g you full access. Thank you so much for your patience, dear use"
+#~ "r!"
+#~ msgstr ""
+#~ "Ponieważ ta wersja ATBCmder jest dystrybuowana za pośrednictwem "
+#~ "Mac App Store, działa w bezpiecznej piaskownicy.\n\nAby odblokow"
+#~ "ać pełne możliwości menedżera plików, autoryzuj poniższe uprawni"
+#~ "enia w następującej kolejności:\n1. Pełny dostęp do dysku (FDA) "
+#~ "— odblokowuje chronione przez system dane użytkownika.\n2. Dyski"
+#~ " zewnętrzne (/woluminy) — trwale odblokowuje wszystkie dyski i f"
+#~ "oldery poza piaskownicą App Store.\n\nChociaż ten dwuetapowy tan"
+#~ "iec wydaje się nieco głupi, wymagane jest ścisłe przestrzeganie "
+#~ "wytycznych piaskownicy Apple App Store, zapewniając jednocześnie"
+#~ " pełny dostęp. Dziękuję bardzo za cierpliwość, drogi użytkowniku"
+#~ "!"
 
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -1627,8 +1605,8 @@ msgstr ""
 "Pliki binarne różnią się (pierwsza różnica przy przesunięciu baj"
 "tu %d)"
 
-msgid "Black & White Document"
-msgstr "Dokument czarno-biały"
+#~ msgid "Black & White Document"
+#~ msgstr "Dokument czarno-biały"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
@@ -1724,18 +1702,17 @@ msgstr "Według formatu archiwum"
 msgid "By plugin"
 msgstr "Wg wtyczki"
 
-#: src/atbcmder/ui/main_window.py:1720
-msgid "C&onfiguration"
-msgstr "&Konfiguracja"
+#~ msgid "C&onfiguration"
+#~ msgstr "&Konfiguracja"
 
-msgid "CANCELLED"
-msgstr "ODWOŁANY"
+#~ msgid "CANCELLED"
+#~ msgstr "ODWOŁANY"
 
-msgid "COMPLETED"
-msgstr "UKOŃCZONE"
+#~ msgid "COMPLETED"
+#~ msgstr "UKOŃCZONE"
 
-msgid "CONFIDENTIAL / 机密文件"
-msgstr "POUFNE / 机密文件"
+#~ msgid "CONFIDENTIAL / 机密文件"
+#~ msgstr "POUFNE / 机密文件"
 
 msgid "CPU"
 msgstr "Procesor"
@@ -2376,8 +2353,8 @@ msgstr "Połącz podzielone pliki"
 msgid "Combining files..."
 msgstr "Łączenie plików..."
 
-msgid "Coming soon"
-msgstr "Już wkrótce"
+#~ msgid "Coming soon"
+#~ msgstr "Już wkrótce"
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:593
@@ -2512,9 +2489,8 @@ msgstr "Porównaj pliki"
 msgid "Comparing file content: %s"
 msgstr "Porównywanie zawartości pliku: %s"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:55
-msgid "Comparing: %s"
-msgstr "Porównywanie: %s"
+#~ msgid "Comparing: %s"
+#~ msgstr "Porównywanie: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Porównywanie: %s (%d elementów)"
@@ -2528,9 +2504,8 @@ msgstr "Porównanie niekompletne"
 msgid "Comparison Needs Refresh"
 msgstr "Porównanie wymaga odświeżenia"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:379
-msgid "Comparison finished. Found %d differences."
-msgstr "Porównanie zakończone. Znaleziono %d różnic."
+#~ msgid "Comparison finished. Found %d differences."
+#~ msgstr "Porównanie zakończone. Znaleziono %d różnic."
 
 msgid "Complete"
 msgstr "Pełne"
@@ -2589,9 +2564,8 @@ msgstr "Konfiguracja i poświadczenia zostały pomyślnie wyeksportowane do %s"
 msgid "Configuration exported to %s"
 msgstr "Konfiguracja wyeksportowana do %s"
 
-#: src/atbcmder/ui/main_window.py:4868
-msgid "Configuration exported to {0}"
-msgstr "Konfiguracja wyeksportowana do {0}"
+#~ msgid "Configuration exported to {0}"
+#~ msgstr "Konfiguracja wyeksportowana do {0}"
 
 msgid "Configuration imported (%d passwords, %d cloud tokens restored)"
 msgstr ""
@@ -2601,9 +2575,8 @@ msgstr ""
 msgid "Configuration imported from %s"
 msgstr "Konfiguracja zaimportowana z %s"
 
-#: src/atbcmder/ui/main_window.py:4898
-msgid "Configuration imported from {0}"
-msgstr "Konfiguracja zaimportowana z {0}"
+#~ msgid "Configuration imported from {0}"
+#~ msgstr "Konfiguracja zaimportowana z {0}"
 
 #: src/atbcmder/ui/main_window.py:1736
 msgid "Configuration of Archivers"
@@ -2814,9 +2787,8 @@ msgstr "Potwierdź usunięcie pozostałości"
 msgid "Confirm Reset"
 msgstr "Potwierdź reset"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:386
-msgid "Confirm Synchronization"
-msgstr "Potwierdź synchronizację"
+#~ msgid "Confirm Synchronization"
+#~ msgstr "Potwierdź synchronizację"
 
 #: src/atbcmder/ui/main_window.py:3659
 msgid "Confirm Wipe"
@@ -2847,9 +2819,8 @@ msgstr "Potwierdź nadpisanie istniejących plików (%d zostanie nadpisane)"
 msgid "Confirm:"
 msgstr "Potwierdź:"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:120 src/atbcmder/ui/sync_dirs_dlg.py:375
-msgid "Conflict"
-msgstr "Konflikt"
+#~ msgid "Conflict"
+#~ msgstr "Konflikt"
 
 msgid "Conflict (%s)"
 msgstr "Konflikt (%s)"
@@ -3199,12 +3170,12 @@ msgstr "Kopiuj zaznaczone pliki"
 msgid "Copy selected files and folders to destination panel."
 msgstr "Skopiuj wybrane pliki i foldery do panelu docelowego."
 
-msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue (macOS: Fn+F5)."
-msgstr ""
-"Skopiuj wybrane pliki i foldery do panelu po przeciwnej stronie "
-"lub do niestandardowego celu z kolejką w tle (macOS: Fn+F5)."
+#~ msgid ""
+#~ "Copy selected files and folders to the opposite panel or a custo"
+#~ "m target with background queue (macOS: Fn+F5)."
+#~ msgstr ""
+#~ "Skopiuj wybrane pliki i foldery do panelu po przeciwnej stronie "
+#~ "lub do niestandardowego celu z kolejką w tle (macOS: Fn+F5)."
 
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
@@ -3463,18 +3434,18 @@ msgstr "Utwórz łącze do pliku"
 msgid "Create hard link"
 msgstr "Utwórz twardy link"
 
-msgid ""
-"Create one or multiple nested directories at the current path (m"
-"acOS: Fn+F7)."
-msgstr ""
-"Utwórz jeden lub wiele zagnieżdżonych katalogów w bieżącej ścież"
-"ce (macOS: Fn+F7)."
+#~ msgid ""
+#~ "Create one or multiple nested directories at the current path (m"
+#~ "acOS: Fn+F7)."
+#~ msgstr ""
+#~ "Utwórz jeden lub wiele zagnieżdżonych katalogów w bieżącej ścież"
+#~ "ce (macOS: Fn+F7)."
 
 msgid "Create one or multiple nested directories at the current path."
 msgstr "Utwórz jeden lub wiele zagnieżdżonych katalogów w bieżącej ścieżce."
 
-msgid "Create separate archive for each folder"
-msgstr "Utwórz osobne archiwum dla każdego folderu"
+#~ msgid "Create separate archive for each folder"
+#~ msgstr "Utwórz osobne archiwum dla każdego folderu"
 
 msgid "Create separate archive for each selected file/folder"
 msgstr "Utwórz osobne archiwum dla każdego wybranego pliku/folderu"
@@ -3519,10 +3490,10 @@ msgstr ""
 "Ctrl+M (wielokrotna zmiana nazwy), Ctrl+X (suma kontrolna), Alt+"
 "Enter (właściwości)"
 
-msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
-msgstr ""
-"Ctrl+N (nowa karta), Ctrl+W (zamknij kartę), Ctrl+Tab (następna "
-"karta)"
+#~ msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+#~ msgstr ""
+#~ "Ctrl+N (nowa karta), Ctrl+W (zamknij kartę), Ctrl+Tab (następna "
+#~ "karta)"
 
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr ""
@@ -3600,8 +3571,8 @@ msgstr "Wytnij do schowka"
 msgid "CutToClipboard"
 msgstr "Wytnij do schowka"
 
-msgid "DO NOT COPY / 严禁复制"
-msgstr "NIE KOPIUJ / 严禁复制"
+#~ msgid "DO NOT COPY / 严禁复制"
+#~ msgstr "NIE KOPIUJ / 严禁复制"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:170
 msgid "DSX Plugin Configuration"
@@ -3979,8 +3950,8 @@ msgstr "Widok drzewa katalogów"
 msgid "Directory hotlist configuration"
 msgstr "Konfiguracja ulubionych katalogów"
 
-msgid "Directory not empty"
-msgstr "Katalog nie jest pusty"
+#~ msgid "Directory not empty"
+#~ msgstr "Katalog nie jest pusty"
 
 msgid "Directory not found"
 msgstr "Nie znaleziono katalogu"
@@ -4041,9 +4012,8 @@ msgstr "Odrzuć"
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "Odrzucić niezapisane zmiany i ponownie załadować plik z dysku?"
 
-#: src/atbcmder/ui/network_sidebar.py:71
-msgid "Disconnect"
-msgstr "Rozłącz"
+#~ msgid "Disconnect"
+#~ msgstr "Rozłącz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:103
 msgid "Disconnect FTP"
@@ -4224,11 +4194,11 @@ msgstr "Kliknij dwukrotnie, aby edytować"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr "Double-click to equalize panel heights (5:5)"
+msgstr ""
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr "Double-click to equalize panel widths (5:5)"
+msgstr ""
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4254,10 +4224,10 @@ msgstr "Pobierz i zainstaluj"
 msgid "DownloadFiles"
 msgstr "Pobierz pliki"
 
-msgid "Downloaded bottle archives and git repositories in Homebrew cache"
-msgstr ""
-"Pobrane archiwa butelek i repozytoria git w pamięci podręcznej H"
-"omebrew"
+#~ msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+#~ msgstr ""
+#~ "Pobrane archiwa butelek i repozytoria git w pamięci podręcznej H"
+#~ "omebrew"
 
 msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
 msgstr "Pobrano zależności podów iOS/macOS w pamięci podręcznej CocoaPods"
@@ -4299,35 +4269,35 @@ msgstr "Sekret aplikacji Dropbox (lub przez DROPBOX_APP_SECRET)"
 msgid "Dropbox is not connected"
 msgstr "Dropbox nie jest podłączony"
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
-"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
-"EY and DROPBOX_APP_SECRET in your environment)."
-msgstr ""
-"Dropbox wymaga zarejestrowanego klucza aplikacji.\n\nWprowadź kl"
-"ucz i sekret aplikacji Dropbox w poniższych polach (lub ustaw DR"
-"OPBOX_APP_KEY i DROPBOX_APP_SECRET w swoim środowisku)."
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+#~ "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+#~ "EY and DROPBOX_APP_SECRET in your environment)."
+#~ msgstr ""
+#~ "Dropbox wymaga zarejestrowanego klucza aplikacji.\n\nWprowadź kl"
+#~ "ucz i sekret aplikacji Dropbox w poniższych polach (lub ustaw DR"
+#~ "OPBOX_APP_KEY i DROPBOX_APP_SECRET w swoim środowisku)."
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
-msgstr ""
-"Dropbox wymaga zarejestrowanego klucza aplikacji.\n\nAby autoryz"
-"ować dostęp:\n1. Odwiedź Konsolę aplikacji Dropbox (https://www."
-"dropbox.com/developers/apps)\n2. Utwórz aplikację z dostępem 'Sc"
-"oped' i 'Full Dropbox'\n3. Na karcie Uprawnienia włącz: files.me"
-"tadata.read, files.content.read, files.content.write, account_in"
-"fo.read\n4. Na karcie Ustawienia dodaj identyfikator URI przekie"
-"rowania: http://127.0.0.1:53682/callback\n5. Wprowadź klucz i se"
-"kret aplikacji poniżej (lub wyeksportuj DROPBOX_APP_KEY i DROPBO"
-"X_APP_SECRET)."
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+#~ "/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+#~ " access\n3. In the Permissions tab, enable: files.metadata.read,"
+#~ " files.content.read, files.content.write, account_info.read\n4. "
+#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
+#~ "llback\n5. Enter your App Key and App Secret in the fields below"
+#~ " (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
+#~ "onment)."
+#~ msgstr ""
+#~ "Dropbox wymaga zarejestrowanego klucza aplikacji.\n\nAby autoryz"
+#~ "ować dostęp:\n1. Odwiedź Konsolę aplikacji Dropbox (https://www."
+#~ "dropbox.com/developers/apps)\n2. Utwórz aplikację z dostępem 'Sc"
+#~ "oped' i 'Full Dropbox'\n3. Na karcie Uprawnienia włącz: files.me"
+#~ "tadata.read, files.content.read, files.content.write, account_in"
+#~ "fo.read\n4. Na karcie Ustawienia dodaj identyfikator URI przekie"
+#~ "rowania: http://127.0.0.1:53682/callback\n5. Wprowadź klucz i se"
+#~ "kret aplikacji poniżej (lub wyeksportuj DROPBOX_APP_KEY i DROPBO"
+#~ "X_APP_SECRET)."
 
 msgid ""
 "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
@@ -4778,8 +4748,8 @@ msgstr "Błąd odczytu pliku: %s"
 msgid "Error rendering: %s"
 msgstr "Błąd renderowania: %s"
 
-msgid "Error:"
-msgstr "Błąd:"
+#~ msgid "Error:"
+#~ msgstr "Błąd:"
 
 msgid "Error: %1"
 msgstr "Błąd: %1"
@@ -4924,33 +4894,33 @@ msgstr "Rozwiń etykietę"
 msgid "ExpandAll"
 msgstr "Rozwiń wszystko"
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
-"mmands → Synchronize dirs...), and Remote Network Connections (N"
-"etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
-"x.com\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"Odkryj więcej funkcji: Archiwizacja plików (Plik → Spakuj pliki."
-"..), Wyszukiwanie pełnotekstowe (Polecenia → Szukaj... lub Alt+F"
-"7), Synchronizacja folderów (Polecenia → Synchronizuj katalogi.."
-".) i Zdalne połączenia sieciowe (Sieć → Szybkie połączenie...). "
-"Odwiedź <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com<"
-"/a>, aby uzyskać przewodniki."
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+#~ "mmands → Synchronize dirs...), and Remote Network Connections (N"
+#~ "etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
+#~ "x.com\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "Odkryj więcej funkcji: Archiwizacja plików (Plik → Spakuj pliki."
+#~ "..), Wyszukiwanie pełnotekstowe (Polecenia → Szukaj... lub Alt+F"
+#~ "7), Synchronizacja folderów (Polecenia → Synchronizuj katalogi.."
+#~ ".) i Zdalne połączenia sieciowe (Sieć → Szybkie połączenie...). "
+#~ "Odwiedź <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com<"
+#~ "/a>, aby uzyskać przewodniki."
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
-"nds → Synchronize dirs...), and Remote Network Connections (Netw"
-"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
-"om\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"Odkryj więcej funkcji: Archiwizacja plików (Plik → Spakuj pliki."
-"..), Wyszukiwanie pełnotekstowe (Polecenia → Szukaj... lub ⌥F7),"
-" Synchronizacja folderów (Polecenia → Synchronizuj katalogi...) "
-"i Zdalne połączenia sieciowe (Sieć → Szybkie połączenie...). Odw"
-"iedź <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>"
-", aby uzyskać przewodniki."
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+#~ "nds → Synchronize dirs...), and Remote Network Connections (Netw"
+#~ "ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+#~ "om\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "Odkryj więcej funkcji: Archiwizacja plików (Plik → Spakuj pliki."
+#~ "..), Wyszukiwanie pełnotekstowe (Polecenia → Szukaj... lub ⌥F7),"
+#~ " Synchronizacja folderów (Polecenia → Synchronizuj katalogi...) "
+#~ "i Zdalne połączenia sieciowe (Sieć → Szybkie połączenie...). Odw"
+#~ "iedź <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>"
+#~ ", aby uzyskać przewodniki."
 
 msgid "Export"
 msgstr "Eksportuj"
@@ -5015,13 +4985,11 @@ msgstr "Zewnętrzne programy archiwalne"
 msgid "External Disks Access Granted ✓"
 msgstr "Dostęp do dysków zewnętrznych przyznany ✓"
 
-#: src/atbcmder/ui/options/page_editor.py:106
-msgid "External Editor"
-msgstr "Redaktor zewnętrzny"
+#~ msgid "External Editor"
+#~ msgstr "Redaktor zewnętrzny"
 
-#: src/atbcmder/ui/options/page_viewer.py:139
-msgid "External Viewer"
-msgstr "Przeglądarka zewnętrzna"
+#~ msgid "External Viewer"
+#~ msgstr "Przeglądarka zewnętrzna"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5074,9 +5042,8 @@ msgstr "Wyodrębnianie archiwum..."
 msgid "Extraction completed successfully."
 msgstr "Ekstrakcja zakończyła się pomyślnie."
 
-#: src/atbcmder/ui/main_window.py:1695
-msgid "F&avorites"
-msgstr "&Ulubione"
+#~ msgid "F&avorites"
+#~ msgstr "&Ulubione"
 
 #: src/atbcmder/ui/main_window.py:2099
 msgid "F10 Exit"
@@ -5104,9 +5071,8 @@ msgstr "F5 Kopiuj, F6 Przenieś, F8 Usuń, F7 MkDir"
 msgid "F6 Move"
 msgstr "F6 Ruch"
 
-#: src/atbcmder/ui/main_window.py:2096
-msgid "F7 Mkdir"
-msgstr "F7 Kier.kier"
+#~ msgid "F7 Mkdir"
+#~ msgstr "F7 Kier.kier"
 
 #: src/atbcmder/ui/main_window.py:2097
 msgid "F8 Delete"
@@ -5116,14 +5082,14 @@ msgstr "F8 Usuń"
 msgid "F9 Refresh"
 msgstr "F9 Odśwież"
 
-msgid "FAILED"
-msgstr "NIEUDANE"
+#~ msgid "FAILED"
+#~ msgstr "NIEUDANE"
 
 msgid "FILTER"
 msgstr "FILTR"
 
-msgid "FOR AUDIT ONLY / 仅供审核使用"
-msgstr "TYLKO DO AUDYTU / 仅供审核使用"
+#~ msgid "FOR AUDIT ONLY / 仅供审核使用"
+#~ msgstr "TYLKO DO AUDYTU / 仅供审核使用"
 
 #: src/atbcmder/ui/archive_dlg.py:432 src/atbcmder/ui/sync_dirs_dlg.py:422
 #: src/atbcmder/ui/split_link_dlg.py:326
@@ -5167,16 +5133,14 @@ msgstr "Nie udało się usunąć flagi tylko do odczytu dla „%s”: %s"
 msgid "Failed to export configuration: %s"
 msgstr "Nie udało się wyeksportować konfiguracji: %s"
 
-#: src/atbcmder/ui/main_window.py:4866
-msgid "Failed to export configuration: {0}"
-msgstr "Nie udało się wyeksportować konfiguracji: {0}"
+#~ msgid "Failed to export configuration: {0}"
+#~ msgstr "Nie udało się wyeksportować konfiguracji: {0}"
 
 msgid "Failed to import configuration: %s"
 msgstr "Nie udało się zaimportować konfiguracji: %s"
 
-#: src/atbcmder/ui/main_window.py:4889
-msgid "Failed to import configuration: {0}"
-msgstr "Nie udało się zaimportować konfiguracji: {0}"
+#~ msgid "Failed to import configuration: {0}"
+#~ msgstr "Nie udało się zaimportować konfiguracji: {0}"
 
 msgid "Failed to launch %s. The application may have been moved or deleted."
 msgstr ""
@@ -5270,8 +5234,8 @@ msgstr "Podaj do &pola listy"
 msgid "Feed to Listbox"
 msgstr "Podaj dane do Listboxa"
 
-msgid "Feed to listbox"
-msgstr "Przekaż do listy"
+#~ msgid "Feed to listbox"
+#~ msgstr "Przekaż do listy"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5286,9 +5250,8 @@ msgstr ""
 "Plik „%s” zawiera niezapisane zmiany.\nCzy chcesz je zapisać prz"
 "ed zamknięciem?"
 
-#: src/atbcmder/ui/main_window.py:4148
-msgid "File '%s' not found in opposite panel."
-msgstr "Plik '%s' nie został znaleziony w drugim panelu."
+#~ msgid "File '%s' not found in opposite panel."
+#~ msgstr "Plik '%s' nie został znaleziony w drugim panelu."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:199
 msgid "File Associations"
@@ -5482,12 +5445,12 @@ msgstr "Pliki są identyczne"
 msgid "Files first"
 msgstr "Najpierw pliki"
 
-msgid ""
-"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
-"ht: %d, Conflict/Skip: %d)"
-msgstr ""
-"Znaleziono pliki: %d (równe: %d, → w prawo: %d, ← w lewo: %d, us"
-"uwanie w prawo: %d, konflikt/pominięcie: %d)"
+#~ msgid ""
+#~ "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+#~ "ht: %d, Conflict/Skip: %d)"
+#~ msgstr ""
+#~ "Znaleziono pliki: %d (równe: %d, → w prawo: %d, ← w lewo: %d, us"
+#~ "uwanie w prawo: %d, konflikt/pominięcie: %d)"
 
 msgid ""
 "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
@@ -5504,9 +5467,8 @@ msgstr "Pliki większe niż %1: %2"
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "Pliki: %d, Katalogi: %d, Rozmiar: %s (%d bajtów)"
 
-#: src/atbcmder/ui/main_window.py:3650
-msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr "Pliki: %d, Katalogi: %d, Rozmiar: ??? (???)"
+#~ msgid "Files: %d, Dirs: %d, Size: ??? (???)"
+#~ msgstr "Pliki: %d, Katalogi: %d, Rozmiar: ??? (???)"
 
 msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
 msgstr "Pliki: %s, katalogi: %s, rozmiar: %s (%s bajtów)"
@@ -5773,16 +5735,16 @@ msgstr ""
 "Widok płaski obcięty przy%d plików - zawęź zakres lub zwiększ wa"
 "rtość soft_cap w ustawieniach"
 
-msgid "Flip H"
-msgstr "Odwróć H"
+#~ msgid "Flip H"
+#~ msgstr "Odwróć H"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:205
 #: src/atbcmder/ui/universal_viewer/image_panel.py:326
 msgid "Flip Horizontal"
 msgstr "Odwróć w poziomie"
 
-msgid "Flip V"
-msgstr "Odwróć V"
+#~ msgid "Flip V"
+#~ msgstr "Odwróć V"
 
 msgid "Flip Vertical"
 msgstr "Odwróć w pionie"
@@ -6031,9 +5993,8 @@ msgstr ""
 " głównego.\nW systemie macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃"
 "Control.\nDziała natychmiast, bez ponownego uruchamiania."
 
-#: src/atbcmder/ui/search_dlg.py:147 src/atbcmder/ui/search_dlg.py:275
-msgid "Go To File"
-msgstr "Przejdź do pliku"
+#~ msgid "Go To File"
+#~ msgstr "Przejdź do pliku"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:230
 msgid "Go Up One Directory"
@@ -6103,12 +6064,12 @@ msgstr "Przejdź do następnej karty (Ctrl)"
 msgid "Go to Parent Directory"
 msgstr "Przejdź do katalogu nadrzędnego"
 
-msgid ""
-"Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
-"'..' at the top of the file list."
-msgstr ""
-"Przejdź do katalogu nadrzędnego.\n\nSkrót: Backspace\nMożesz też"
-" kliknąć dwukrotnie „..” u góry listy plików."
+#~ msgid ""
+#~ "Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
+#~ "'..' at the top of the file list."
+#~ msgstr ""
+#~ "Przejdź do katalogu nadrzędnego.\n\nSkrót: Backspace\nMożesz też"
+#~ " kliknąć dwukrotnie „..” u góry listy plików."
 
 msgid ""
 "Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)"
@@ -6263,10 +6224,8 @@ msgstr "Przyznaj dostęp do folderu (%s)"
 msgid "Grant Access to Home Directory (~)"
 msgstr "Przyznaj dostęp do katalogu domowego (~)"
 
-#: src/atbcmder/ui/permission_onboarding.py:64
-#: src/atbcmder/ui/permission_onboarding.py:172
-msgid "Grant Access to Root Directory (/)"
-msgstr "Przyznaj dostęp do katalogu głównego (/)"
+#~ msgid "Grant Access to Root Directory (/)"
+#~ msgstr "Przyznaj dostęp do katalogu głównego (/)"
 
 #: src/atbcmder/ui/main_window.py:1772
 #: src/atbcmder/ui/permission_onboarding.py:26
@@ -6277,8 +6236,8 @@ msgstr "Przyznaj dostęp do systemu plików"
 msgid "Grant Full Disk Access"
 msgstr "Przyznaj pełny dostęp do dysku"
 
-msgid "Grants access only to this specific folder."
-msgstr "Przyznaje dostęp tylko do tego konkretnego folderu."
+#~ msgid "Grants access only to this specific folder."
+#~ msgstr "Przyznaje dostęp tylko do tego konkretnego folderu."
 
 msgid "Gray"
 msgstr "Szary"
@@ -6338,8 +6297,8 @@ msgstr "Haszowanie: %s"
 msgid "Heal"
 msgstr "Uzdrowić"
 
-msgid "Height:"
-msgstr "Wysokość:"
+#~ msgid "Height:"
+#~ msgstr "Wysokość:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -6424,15 +6383,14 @@ msgstr "Historia dalej"
 msgid "History prev"
 msgstr "Historia poprz"
 
-#: src/atbcmder/ui/file_panel.py:1191
-msgid "Home (~)"
-msgstr "Strona główna (~)"
+#~ msgid "Home (~)"
+#~ msgstr "Strona główna (~)"
 
 msgid "Home Directory"
 msgstr "Katalog domowy"
 
-msgid "Home Directory Access Granted ✓"
-msgstr "Przyznano dostęp do katalogu domowego ✓"
+#~ msgid "Home Directory Access Granted ✓"
+#~ msgstr "Przyznano dostęp do katalogu domowego ✓"
 
 msgid "Homebrew Caches"
 msgstr "Pamięci podręczne Homebrew"
@@ -6457,7 +6415,7 @@ msgstr "Wymagany jest host."
 #: src/atbcmder/ui/connection_manager_dialog.py:126
 #: src/atbcmder/ui/network_connection_dialog.py:84
 msgid "Host:"
-msgstr "Host:"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:591
 msgid "Hotkey Context:"
@@ -6656,9 +6614,8 @@ msgstr "Wstaw wpis pliku"
 msgid "Insights & Recommendations:"
 msgstr "Spostrzeżenia i rekomendacje:"
 
-#: src/atbcmder/ui/dialogs.py:37 src/atbcmder/ui/dialogs.py:54
-msgid "Inspired by ATBCmder / Total Commander."
-msgstr "Zainspirowany ATBCmder / Total Commander."
+#~ msgid "Inspired by ATBCmder / Total Commander."
+#~ msgstr "Zainspirowany ATBCmder / Total Commander."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:151
 msgid "Install"
@@ -6807,17 +6764,14 @@ msgstr "KB"
 msgid "Keep saving setting modifications for next session"
 msgstr "Zapisuj zmiany ustawień do następnej sesji"
 
-#: src/atbcmder/ui/options/page_viewer.py:144
-msgid "Keep terminal open"
-msgstr "Pozostaw terminal otwarty"
+#~ msgid "Keep terminal open"
+#~ msgstr "Pozostaw terminal otwarty"
 
 msgid "Kept"
 msgstr "Zachowano"
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:17
-#: src/atbcmder/ui/universal_viewer/data_panel.py:21
-msgid "Key"
-msgstr "Klawisz"
+#~ msgid "Key"
+#~ msgstr "Klawisz"
 
 msgid "Key / Node"
 msgstr "Klucz / węzeł"
@@ -6928,9 +6882,8 @@ msgstr "Lewy"
 msgid "Left Date"
 msgstr "Lewa data"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:264 src/atbcmder/ui/sync_dirs_dlg.py:443
-msgid "Left Directory: <b>%s</b>"
-msgstr "Opuszczony katalog: <b>%s</b>"
+#~ msgid "Left Directory: <b>%s</b>"
+#~ msgstr "Opuszczony katalog: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
@@ -7068,7 +7021,7 @@ msgstr "Ln%d, Col%d"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr "Ln %d/%d, Col %d"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7139,8 +7092,8 @@ msgstr "Ładowanie zawartości katalogu..."
 msgid "Location:"
 msgstr "Lokalizacja:"
 
-msgid "Lock Ratio"
-msgstr "Współczynnik blokady"
+#~ msgid "Lock Ratio"
+#~ msgstr "Współczynnik blokady"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -7291,9 +7244,8 @@ msgstr "Marek"
 msgid "Mark Current Extension"
 msgstr "Zaznacz bieżący numer wewnętrzny"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:63
-msgid "Mark Unmark All"
-msgstr "Zaznacz Odznacz wszystko"
+#~ msgid "Mark Unmark All"
+#~ msgstr "Zaznacz Odznacz wszystko"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:163
 msgid "Mark all files"
@@ -7349,7 +7301,7 @@ msgstr "MarkMarkWszystkie minus"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "MarkMarkAll plus"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7477,7 +7429,7 @@ msgstr "Pamięć (RAM)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
-msgstr "Menu"
+msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:150
 #: src/atbcmder/ui/options/page_operations.py:47
@@ -7541,7 +7493,7 @@ msgstr "Test API modelu powiódł się."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:194
 msgid "Model:"
-msgstr "Model:"
+msgstr ""
 
 #: src/atbcmder/core/fs_model.py:72
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -7570,8 +7522,8 @@ msgstr ""
 msgid "More"
 msgstr "Więcej"
 
-msgid "More toolbar actions"
-msgstr "Więcej akcji na pasku narzędzi"
+#~ msgid "More toolbar actions"
+#~ msgstr "Więcej akcji na pasku narzędzi"
 
 msgid "Mosaic"
 msgstr "Mozaika"
@@ -7648,12 +7600,12 @@ msgstr "Przenieś zaznaczone pliki"
 msgid "Move selected files and folders to destination panel."
 msgstr "Przenieś wybrane pliki i foldery do panelu docelowego."
 
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete (macOS: Fn+F8)."
-msgstr ""
-"Przenieś wybrane pliki do Kosza systemowego. Przytrzymaj Shift, "
-"aby trwale usunąć (macOS: Fn+F8)."
+#~ msgid ""
+#~ "Move selected files to the system Trash. Hold Shift to permanent"
+#~ "ly delete (macOS: Fn+F8)."
+#~ msgstr ""
+#~ "Przenieś wybrane pliki do Kosza systemowego. Przytrzymaj Shift, "
+#~ "aby trwale usunąć (macOS: Fn+F8)."
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
@@ -7662,12 +7614,12 @@ msgstr ""
 "Przenieś wybrane pliki do Kosza systemowego. Przytrzymaj Shift, "
 "aby trwale usunąć."
 
-msgid ""
-"Move selected items to the opposite panel, or rename in-place wi"
-"thout copying data across disks (macOS: Fn+F6)."
-msgstr ""
-"Przenieś wybrane elementy na przeciwległy panel lub zmień nazwę "
-"w miejscu, bez kopiowania danych między dyskami (macOS: Fn+F6)."
+#~ msgid ""
+#~ "Move selected items to the opposite panel, or rename in-place wi"
+#~ "thout copying data across disks (macOS: Fn+F6)."
+#~ msgstr ""
+#~ "Przenieś wybrane elementy na przeciwległy panel lub zmień nazwę "
+#~ "w miejscu, bez kopiowania danych między dyskami (macOS: Fn+F6)."
 
 msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
@@ -7747,9 +7699,8 @@ msgstr "Wycisz / wyłącz wyciszenie (M)"
 msgid "Muted"
 msgstr "Wyciszony"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:116
-msgid "My Server  (optional — auto-generated if blank)"
-msgstr "Mój serwer (opcjonalnie — wygenerowany automatycznie jeśli puste)"
+#~ msgid "My Server  (optional — auto-generated if blank)"
+#~ msgstr "Mój serwer (opcjonalnie — wygenerowany automatycznie jeśli puste)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:64
 msgid "My Server (optional)"
@@ -7842,9 +7793,8 @@ msgstr "Połączenie sieciowe (ogólne)"
 msgid "Network disconnect (general)"
 msgstr "Rozłączenie sieciowe (ogólne)"
 
-#: src/atbcmder/ui/main_window.py:4775
-msgid "Network disconnect is not yet implemented."
-msgstr "Odłączanie sieci nie zostało jeszcze zaimplementowane."
+#~ msgid "Network disconnect is not yet implemented."
+#~ msgstr "Odłączanie sieci nie zostało jeszcze zaimplementowane."
 
 #: src/atbcmder/ui/main_window.py:4709
 msgid "Network drive mapping is not yet implemented on this platform."
@@ -7858,9 +7808,8 @@ msgstr "Limit czasu gniazda sieciowego w sekundach"
 msgid "Network: -"
 msgstr "Sieć: -"
 
-#: src/atbcmder/ui/main_window.py:2070
-msgid "New"
-msgstr "Nowy"
+#~ msgid "New"
+#~ msgstr "Nowy"
 
 #: src/atbcmder/ui/options/page_hotlist.py:153
 #: src/atbcmder/ui/options/page_hotlist.py:155
@@ -8010,10 +7959,8 @@ msgstr "Dalej →"
 msgid "Next ▶"
 msgstr "Dalej ▶"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:112
-#: src/atbcmder/ui/universal_viewer/dialog.py:169
-msgid "Next ▶ (N)"
-msgstr "Dalej ▶ (N)"
+#~ msgid "Next ▶ (N)"
+#~ msgstr "Dalej ▶ (N)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
@@ -8274,7 +8221,7 @@ msgstr "Uwaga"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr "Numlock"
+msgstr ""
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8466,15 +8413,15 @@ msgstr "Otwórz plik paska"
 msgid "Open With"
 msgstr "Otwórz za pomocą"
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
-" http://127.0.0.1;\nCopy the generated App Key and App Secret."
-msgstr ""
-"Otwórz [Konsolę aplikacji Dropbox](https://www.dropbox.com/devel"
-"opers/apps);\nUtwórz aplikację z pełnym dostępem do Dropbox;\nDo"
-"daj URI przekierowania: http://127.0.0.1;\nSkopiuj wygenerowany "
-"Klucz aplikacji i Tajny klucz aplikacji."
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+#~ " http://127.0.0.1;\nCopy the generated App Key and App Secret."
+#~ msgstr ""
+#~ "Otwórz [Konsolę aplikacji Dropbox](https://www.dropbox.com/devel"
+#~ "opers/apps);\nUtwórz aplikację z pełnym dostępem do Dropbox;\nDo"
+#~ "daj URI przekierowania: http://127.0.0.1;\nSkopiuj wygenerowany "
+#~ "Klucz aplikacji i Tajny klucz aplikacji."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:346
 #: src/atbcmder/ui/network_connection_dialog.py:390
@@ -8495,34 +8442,34 @@ msgstr ""
 "ack;\nSkopiuj wygenerowany klucz aplikacji i klucz tajny aplikac"
 "ji."
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
-"ent.read, files.content.write, account_info.read;\nIn the Settin"
-"gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
-" the generated App Key and App Secret."
-msgstr ""
-"Otwórz [Konsolę aplikacji Dropbox](https://www.dropbox.com/devel"
-"opers/apps);\nUtwórz aplikację z dostępem Scoped i pełnym dostęp"
-"em do Dropbox;\nW zakładce Uprawnienia zaznacz: files.metadata.r"
-"ead, files.content.read, files.content.write, account_info.read;"
-"\nW zakładce Ustawienia dodaj identyfikator URI przekierowania: "
-"http://127.0.0.1:53682/callback;\nSkopiuj wygenerowany klucz apl"
-"ikacji i klucz tajny aplikacji."
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
+#~ "ent.read, files.content.write, account_info.read;\nIn the Settin"
+#~ "gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
+#~ " the generated App Key and App Secret."
+#~ msgstr ""
+#~ "Otwórz [Konsolę aplikacji Dropbox](https://www.dropbox.com/devel"
+#~ "opers/apps);\nUtwórz aplikację z dostępem Scoped i pełnym dostęp"
+#~ "em do Dropbox;\nW zakładce Uprawnienia zaznacz: files.metadata.r"
+#~ "ead, files.content.read, files.content.write, account_info.read;"
+#~ "\nW zakładce Ustawienia dodaj identyfikator URI przekierowania: "
+#~ "http://127.0.0.1:53682/callback;\nSkopiuj wygenerowany klucz apl"
+#~ "ikacji i klucz tajny aplikacji."
 
-msgid ""
-"Open [Google Cloud Console Credentials](https://console.cloud.go"
-"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
-"in your project;\nClick Create Credentials -> OAuth client ID;\n"
-"Select Desktop app as Application type;\nCopy the generated Clie"
-"nt ID and Client Secret."
-msgstr ""
-"Otwórz [Dane logowania w Google Cloud Console](https://console.c"
-"loud.google.com/apis/credentials);\nUpewnij się, że interfejs AP"
-"I Google Drive jest włączony w projekcie;\nKliknij Utwórz dane l"
-"ogowania -> Identyfikator klienta OAuth;\nWybierz Aplikacja komp"
-"uterowa jako typ aplikacji;\nSkopiuj wygenerowany Identyfikator "
-"klienta i Tajny klucz klienta."
+#~ msgid ""
+#~ "Open [Google Cloud Console Credentials](https://console.cloud.go"
+#~ "ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+#~ "in your project;\nClick Create Credentials -> OAuth client ID;\n"
+#~ "Select Desktop app as Application type;\nCopy the generated Clie"
+#~ "nt ID and Client Secret."
+#~ msgstr ""
+#~ "Otwórz [Dane logowania w Google Cloud Console](https://console.c"
+#~ "loud.google.com/apis/credentials);\nUpewnij się, że interfejs AP"
+#~ "I Google Drive jest włączony w projekcie;\nKliknij Utwórz dane l"
+#~ "ogowania -> Identyfikator klienta OAuth;\nWybierz Aplikacja komp"
+#~ "uterowa jako typ aplikacji;\nSkopiuj wygenerowany Identyfikator "
+#~ "klienta i Tajny klucz klienta."
 
 msgid ""
 "Open [Google Cloud Console Credentials](https://console.cloud.go"
@@ -8617,13 +8564,13 @@ msgstr ""
 "Otwórz okno dialogowe przed uruchomieniem, aby wyświetlić podglą"
 "d i wykonać operacje kopiowania i usuwania plików"
 
-msgid ""
-"Open selected file in built-in code and text editor with search/"
-"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
-msgstr ""
-"Otwórz wybrany plik we wbudowanym edytorze kodu i tekstu z funkc"
-"ją wyszukiwania/zamiany, numerowania wierszy i edycji na wielu k"
-"artach (macOS: Fn+F4)."
+#~ msgid ""
+#~ "Open selected file in built-in code and text editor with search/"
+#~ "replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+#~ msgstr ""
+#~ "Otwórz wybrany plik we wbudowanym edytorze kodu i tekstu z funkc"
+#~ "ją wyszukiwania/zamiany, numerowania wierszy i edycji na wielu k"
+#~ "artach (macOS: Fn+F4)."
 
 msgid ""
 "Open selected file in built-in code and text editor with search/"
@@ -8636,13 +8583,13 @@ msgstr ""
 msgid "Open selected file in editor."
 msgstr "Otwórz wybrany plik w edytorze."
 
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highligh"
-"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
-msgstr ""
-"Otwórz wybrany plik w przeglądarce tylko do odczytu. Obsługuje p"
-"odświetlanie składni, szesnastkowe, obrazy, przeceny i podgląd d"
-"źwięku (macOS: Fn+F3)."
+#~ msgid ""
+#~ "Open selected file in read-only viewer. Supports syntax highligh"
+#~ "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+#~ msgstr ""
+#~ "Otwórz wybrany plik w przeglądarce tylko do odczytu. Obsługuje p"
+#~ "odświetlanie składni, szesnastkowe, obrazy, przeceny i podgląd d"
+#~ "źwięku (macOS: Fn+F3)."
 
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
@@ -9220,7 +9167,7 @@ msgstr "Interwał odpytywania (sekundy):"
 #: src/atbcmder/ui/connection_manager_dialog.py:130
 #: src/atbcmder/ui/network_connection_dialog.py:85
 msgid "Port:"
-msgstr "Port:"
+msgstr ""
 
 msgid "Portrait Beautify"
 msgstr "Upiększanie portretu"
@@ -9406,10 +9353,8 @@ msgstr "Producent:"
 msgid "Product not found"
 msgstr "Nie znaleziono produktu"
 
-#: src/atbcmder/ui/options/page_viewer.py:141
-#: src/atbcmder/ui/options/page_editor.py:108
-msgid "Program path:"
-msgstr "Ścieżka programu:"
+#~ msgid "Program path:"
+#~ msgstr "Ścieżka programu:"
 
 #: src/atbcmder/ui/options/page_plugins.py:18
 #: src/atbcmder/ui/options/page_packer.py:19
@@ -9466,24 +9411,21 @@ msgstr "Fioletowy"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf nie jest dostępne w tym środowisku."
 
-msgid "QUEUED"
-msgstr "W KOLEJCE"
+#~ msgid "QUEUED"
+#~ msgstr "W KOLEJCE"
 
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Kolejka #%d"
 
-#: src/atbcmder/ui/copy_dialog.py:113
-msgid "Queue #1"
-msgstr "Kolejka #1"
+#~ msgid "Queue #1"
+#~ msgstr "Kolejka #1"
 
-#: src/atbcmder/ui/copy_dialog.py:115
-msgid "Queue #2"
-msgstr "Kolejka #2"
+#~ msgid "Queue #2"
+#~ msgstr "Kolejka #2"
 
-#: src/atbcmder/ui/copy_dialog.py:117
-msgid "Queue #3"
-msgstr "Kolejka #3"
+#~ msgid "Queue #3"
+#~ msgstr "Kolejka #3"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:198
 msgid "Quick Connect to FTP"
@@ -9573,8 +9515,8 @@ msgstr "RGB"
 msgid "RGBA"
 msgstr "RGBA"
 
-msgid "RUNNING"
-msgstr "BIEGANIE"
+#~ msgid "RUNNING"
+#~ msgstr "BIEGANIE"
 
 msgid "Ratio"
 msgstr "Stosunek"
@@ -9631,9 +9573,8 @@ msgstr "Gotowy."
 msgid "Ready. Click 'Compare' to inspect directories."
 msgstr "Gotowy. Kliknij „Porównaj”, aby sprawdzić katalogi."
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
-msgid "Reason"
-msgstr "Powód"
+#~ msgid "Reason"
+#~ msgstr "Powód"
 
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr "Przelicz różnice (F5 / Ctrl+R)"
@@ -9653,21 +9594,21 @@ msgstr ""
 "zystkich dysków i folderów na komputerze Mac (/Volumes).\nPożegn"
 "aj na zawsze monity piaskownicy App Store!"
 
-msgid ""
-"Recommended: Permanently unlocks all drives and folders across t"
-"he system (/Volumes).\nBypasses the App Store sandbox so you won"
-"'t be prompted again."
-msgstr ""
-"Zalecane: Trwale odblokowuje wszystkie dyski i foldery w systemi"
-"e (/Volumes).\nOmija piaskownicę App Store, więc nie będziesz ju"
-"ż otrzymywać monitów."
+#~ msgid ""
+#~ "Recommended: Permanently unlocks all drives and folders across t"
+#~ "he system (/Volumes).\nBypasses the App Store sandbox so you won"
+#~ "'t be prompted again."
+#~ msgstr ""
+#~ "Zalecane: Trwale odblokowuje wszystkie dyski i foldery w systemi"
+#~ "e (/Volumes).\nOmija piaskownicę App Store, więc nie będziesz ju"
+#~ "ż otrzymywać monitów."
 
-msgid ""
-"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
-", Documents, Pictures, etc.) in one click!"
-msgstr ""
-"Zalecane: Odblokowuje cały katalog domowy (Biurko, Pobrane, Doku"
-"menty, Obrazki itp.) jednym kliknięciem!"
+#~ msgid ""
+#~ "Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+#~ ", Documents, Pictures, etc.) in one click!"
+#~ msgstr ""
+#~ "Zalecane: Odblokowuje cały katalog domowy (Biurko, Pobrane, Doku"
+#~ "menty, Obrazki itp.) jednym kliknięciem!"
 
 msgid "Rectangle"
 msgstr "Prostokąt"
@@ -9779,12 +9720,12 @@ msgstr ""
 "Załaduj ponownie bieżącą listę katalogów, rozmiary plików i info"
 "rmacje o pamięci."
 
-msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts (macOS: Fn+F9)."
-msgstr ""
-"Załaduj ponownie zawartość katalogu, atrybuty plików i statystyk"
-"i miejsca na dysku (macOS: Fn+F9)."
+#~ msgid ""
+#~ "Reload directory contents, file attributes, and disk storage sta"
+#~ "ts (macOS: Fn+F9)."
+#~ msgstr ""
+#~ "Załaduj ponownie zawartość katalogu, atrybuty plików i statystyk"
+#~ "i miejsca na dysku (macOS: Fn+F9)."
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
 msgstr ""
@@ -9795,9 +9736,8 @@ msgstr ""
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Załaduj ponownie ostatnio wczytane ulubione zakładki"
 
-#: src/atbcmder/ui/network_connection_dialog.py:80
-msgid "Remember password"
-msgstr "Zapamiętaj hasło"
+#~ msgid "Remember password"
+#~ msgstr "Zapamiętaj hasło"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:145
 msgid "Remember password (stored in system keychain)"
@@ -10095,9 +10035,8 @@ msgstr "Jasne"
 msgid "Right Date"
 msgstr "Właściwa data"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:265 src/atbcmder/ui/sync_dirs_dlg.py:444
-msgid "Right Directory: <b>%s</b>"
-msgstr "Prawy katalog: <b>%s</b>"
+#~ msgid "Right Directory: <b>%s</b>"
+#~ msgstr "Prawy katalog: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
@@ -10137,9 +10076,8 @@ msgstr "Korzeń (/)"
 msgid "Root Directory"
 msgstr "Katalog główny"
 
-#: src/atbcmder/ui/permission_onboarding.py:135
-msgid "Root Directory Access Granted"
-msgstr "Dostęp do katalogu głównego przyznany"
+#~ msgid "Root Directory Access Granted"
+#~ msgstr "Dostęp do katalogu głównego przyznany"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:338
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:438
@@ -10184,17 +10122,15 @@ msgstr "Uruchom Terminal"
 msgid "Run a complete comparison before synchronizing."
 msgstr "Przed synchronizacją przeprowadź pełne porównanie."
 
-#: src/atbcmder/ui/options/page_viewer.py:143
-#: src/atbcmder/ui/options/page_editor.py:110
-msgid "Run in terminal"
-msgstr "Uruchom w terminalu"
+#~ msgid "Run in terminal"
+#~ msgstr "Uruchom w terminalu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:281
 msgid "Runtime properties"
 msgstr "Właściwości środowiska wykonawczego"
 
-msgid "SAMPLE / 示例水印"
-msgstr "PRÓBKA / 示例水印"
+#~ msgid "SAMPLE / 示例水印"
+#~ msgstr "PRÓBKA / 示例水印"
 
 msgid "SEARCH"
 msgstr "SZUKAJ"
@@ -10369,12 +10305,12 @@ msgstr "Zapisz karty"
 msgid "Save Tabs to File"
 msgstr "Zapisz karty do pliku"
 
-msgid ""
-"Save active tabs, open directories, and window layout, then clea"
-"nly quit the application (macOS: Fn+F10)."
-msgstr ""
-"Zapisz aktywne karty, otwarte katalogi i układ okien, a następni"
-"e bezpiecznie zamknij aplikację (macOS: Fn+F10)."
+#~ msgid ""
+#~ "Save active tabs, open directories, and window layout, then clea"
+#~ "nly quit the application (macOS: Fn+F10)."
+#~ msgstr ""
+#~ "Zapisz aktywne karty, otwarte katalogi i układ okien, a następni"
+#~ "e bezpiecznie zamknij aplikację (macOS: Fn+F10)."
 
 msgid ""
 "Save active tabs, open directories, and window layout, then clea"
@@ -10641,8 +10577,8 @@ msgstr "Szukaj w katalogu:"
 msgid "Search in files"
 msgstr "Szukaj w plikach"
 
-msgid "Search names or paths..."
-msgstr "Szukaj nazw lub ścieżek..."
+#~ msgid "Search names or paths..."
+#~ msgstr "Szukaj nazw lub ścieżek..."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Search results"
@@ -10797,14 +10733,14 @@ msgstr ""
 ", naciśnij %s (lub Backspace) lub kliknij przycisk katalogu nadr"
 "zędnego [..], aby przejść o jeden poziom folderu wyżej."
 
-msgid ""
-"Select Commands → History Back from the menu bar, click the back"
-" arrow on the toolbar, or press %s to return to previously visit"
-"ed directories."
-msgstr ""
-"Wybierz Polecenia → Historia Wróć z paska menu, kliknij strzałkę"
-" wstecz na pasku narzędzi lub naciśnij %s, aby powrócić do poprz"
-"ednio odwiedzanych katalogów."
+#~ msgid ""
+#~ "Select Commands → History Back from the menu bar, click the back"
+#~ " arrow on the toolbar, or press %s to return to previously visit"
+#~ "ed directories."
+#~ msgstr ""
+#~ "Wybierz Polecenia → Historia Wróć z paska menu, kliknij strzałkę"
+#~ " wstecz na pasku narzędzi lub naciśnij %s, aby powrócić do poprz"
+#~ "ednio odwiedzanych katalogów."
 
 msgid ""
 "Select Commands → Show Directory History from the menu bar, clic"
@@ -11066,9 +11002,8 @@ msgstr "Wybierz połączenie sieciowe, które chcesz rozłączyć:"
 msgid "Select or deselect file"
 msgstr "Zaznacz lub odznacz plik"
 
-#: src/atbcmder/ui/options/page_viewer.py:164
-msgid "Select program"
-msgstr "Wybierz program"
+#~ msgid "Select program"
+#~ msgstr "Wybierz program"
 
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
@@ -11183,7 +11118,7 @@ msgstr "Wrażliwy na wielkość liter"
 
 #: src/atbcmder/ui/options/page_toolbar.py:239
 msgid "Separator"
-msgstr "Separator"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:987
@@ -12144,8 +12079,8 @@ msgstr "Kod źródłowy"
 msgid "Source file changed while it was being copied."
 msgstr "Plik źródłowy został zmieniony podczas kopiowania."
 
-msgid "Source preserved due to %d copy errors."
-msgstr "Źródło zachowane z powodu %d błędów kopiowania."
+#~ msgid "Source preserved due to %d copy errors."
+#~ msgstr "Źródło zachowane z powodu %d błędów kopiowania."
 
 msgid "Source:"
 msgstr "Źródło:"
@@ -12293,8 +12228,8 @@ msgstr "Zatrzymaj się"
 msgid "Stop Copy Operation"
 msgstr "Zatrzymaj operację kopiowania"
 
-msgid "Stop Search"
-msgstr "Zatrzymaj wyszukiwanie"
+#~ msgid "Stop Search"
+#~ msgstr "Zatrzymaj wyszukiwanie"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -12757,7 +12692,7 @@ msgstr "Konfiguracja terminala"
 #: src/atbcmder/ui/terminal_widget.py:70
 #: src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
-msgstr "Terminal:"
+msgstr ""
 
 msgid "Terminate Process"
 msgstr "Zakończ proces"
@@ -13360,16 +13295,16 @@ msgstr "Widok rozkładówki dwustronicowej"
 msgid "Type"
 msgstr "Typ"
 
-msgid ""
-"Type any matching letters directly in the panel, select Commands"
-" → Quick Search from the menu bar, or press %s to instantly jump"
-" focus to the first matching file. Press Esc to close the search"
-" bar."
-msgstr ""
-"Wpisz dowolne pasujące litery bezpośrednio w panelu, wybierz Pol"
-"ecenia → Szybkie wyszukiwanie z paska menu lub naciśnij %s, aby "
-"natychmiast przejść do pierwszego pasującego pliku. Naciśnij Esc"
-", aby zamknąć pasek wyszukiwania."
+#~ msgid ""
+#~ "Type any matching letters directly in the panel, select Commands"
+#~ " → Quick Search from the menu bar, or press %s to instantly jump"
+#~ " focus to the first matching file. Press Esc to close the search"
+#~ " bar."
+#~ msgstr ""
+#~ "Wpisz dowolne pasujące litery bezpośrednio w panelu, wybierz Pol"
+#~ "ecenia → Szybkie wyszukiwanie z paska menu lub naciśnij %s, aby "
+#~ "natychmiast przejść do pierwszego pasującego pliku. Naciśnij Esc"
+#~ ", aby zamknąć pasek wyszukiwania."
 
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr ""
@@ -13616,21 +13551,18 @@ msgstr "Używaj wyrażeń regularnych (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Podczas usuwania użyj Kosza systemowego"
 
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Use classic splitter (restart required)"
-msgstr "Użyj klasycznego rozdzielacza (wymagane ponowne uruchomienie)"
+#~ msgid "Use classic splitter (restart required)"
+#~ msgstr "Użyj klasycznego rozdzielacza (wymagane ponowne uruchomienie)"
 
 #: src/atbcmder/ui/options/page_log.py:151
 msgid "Use configuration path"
 msgstr "Użyj ścieżki konfiguracji"
 
-#: src/atbcmder/ui/options/page_editor.py:107
-msgid "Use external editor"
-msgstr "Użyj zewnętrznego edytora"
+#~ msgid "Use external editor"
+#~ msgstr "Użyj zewnętrznego edytora"
 
-#: src/atbcmder/ui/options/page_viewer.py:140
-msgid "Use external viewer"
-msgstr "Użyj zewnętrznej przeglądarki"
+#~ msgid "Use external viewer"
+#~ msgstr "Użyj zewnętrznej przeglądarki"
 
 msgid "Use internal command"
 msgstr "Użyj polecenia wewnętrznego"
@@ -13672,9 +13604,8 @@ msgstr ""
 "Ścieżka VFS „%s” nie jest zamontowana lokalnie; otworzył termina"
 "l w katalogu domowym."
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "VFS plugin installation is not yet implemented."
-msgstr "Instalacja wtyczek VFS nie została jeszcze zaimplementowana."
+#~ msgid "VFS plugin installation is not yet implemented."
+#~ msgstr "Instalacja wtyczek VFS nie została jeszcze zaimplementowana."
 
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "Obowiązuje dla wszystkich Twoich urządzeń Mac z tym samym Apple ID"
@@ -13880,9 +13811,8 @@ msgstr "Odwiedź stronę główną"
 msgid "Visit homepage"
 msgstr "Odwiedź stronę domową"
 
-#: src/atbcmder/ui/file_panel.py:1196
-msgid "Vol"
-msgstr "Cz"
+#~ msgid "Vol"
+#~ msgstr "Cz"
 
 msgid "W:"
 msgstr "W:"
@@ -14035,18 +13965,18 @@ msgstr "Całe Słowo"
 msgid "Width:"
 msgstr "Szerokość:"
 
-msgid "Wildcard filter, e.g. *.py;*.txt"
-msgstr "Filtr wieloznaczny, np. *.py;*.txt"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt"
+#~ msgstr "Filtr wieloznaczny, np. *.py;*.txt"
 
-msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
-msgstr "Filtr wieloznaczny, np. *.py;*.txt lub *.txt | temp*;*.bak"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+#~ msgstr "Filtr wieloznaczny, np. *.py;*.txt lub *.txt | temp*;*.bak"
 
-msgid ""
-"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
-"bak to exclude patterns"
-msgstr ""
-"Filtr wieloznaczny, np. *.py;*.txt do uwzględnienia lub *.txt | "
-"temp*;*.bak, aby wykluczyć wzorce"
+#~ msgid ""
+#~ "Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+#~ "bak to exclude patterns"
+#~ msgstr ""
+#~ "Filtr wieloznaczny, np. *.py;*.txt do uwzględnienia lub *.txt | "
+#~ "temp*;*.bak, aby wykluczyć wzorce"
 
 msgid ""
 "Wildcard filter: patterns before '|' are included, and patterns "
@@ -14062,9 +13992,8 @@ msgstr ""
 msgid "Window position and session saved"
 msgstr "Pozycja okna i sesja zostały zapisane"
 
-#: src/atbcmder/ui/main_window.py:4848
-msgid "Window position saved"
-msgstr "Pozycja okna zapisana"
+#~ msgid "Window position saved"
+#~ msgstr "Pozycja okna zapisana"
 
 #: src/atbcmder/ui/main_window.py:3667
 msgid "Wipe Progress"
@@ -14283,19 +14212,18 @@ msgstr "dni"
 msgid "download failed"
 msgstr "pobieranie nie powiodło się"
 
-msgid ""
-"dropbox package is required for Dropbox VFS. Install with: pip i"
-"nstall dropbox"
-msgstr ""
-"Pakiet Dropbox jest wymagany dla Dropbox VFS. Zainstaluj za pomo"
-"cą: pip install Dropbox"
+#~ msgid ""
+#~ "dropbox package is required for Dropbox VFS. Install with: pip i"
+#~ "nstall dropbox"
+#~ msgstr ""
+#~ "Pakiet Dropbox jest wymagany dla Dropbox VFS. Zainstaluj za pomo"
+#~ "cą: pip install Dropbox"
 
 msgid "e.g. *.ext"
 msgstr "np. *.roz"
 
-#: src/atbcmder/ui/search_dlg.py:70 src/atbcmder/ui/search_dlg.py:261
-msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr "np. *.txt; *.py (oddzielone średnikami)"
+#~ msgid "e.g. *.txt; *.py (semicolon separated)"
+#~ msgstr "np. *.txt; *.py (oddzielone średnikami)"
 
 msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
 msgstr "np. ^test_.*\\.py$, \\d+ (wyrażenie regularne)"
@@ -14327,13 +14255,13 @@ msgid_plural "files"
 msgstr[0] "plik"
 msgstr[1] "pliki"
 
-msgid ""
-"google-api-python-client is required for Google Drive. Install w"
-"ith: pip install google-api-python-client google-auth-oauthlib"
-msgstr ""
-"Do korzystania z Dysku Google wymagany jest klient google-api-py"
-"thon-client. Zainstaluj za pomocą: pip install google-api-python"
-"-client google-auth-oauthlib"
+#~ msgid ""
+#~ "google-api-python-client is required for Google Drive. Install w"
+#~ "ith: pip install google-api-python-client google-auth-oauthlib"
+#~ msgstr ""
+#~ "Do korzystania z Dysku Google wymagany jest klient google-api-py"
+#~ "thon-client. Zainstaluj za pomocą: pip install google-api-python"
+#~ "-client google-auth-oauthlib"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -14407,8 +14335,8 @@ msgstr "przesyłanie nie powiodło się"
 msgid "username"
 msgstr "nazwa użytkownika"
 
-msgid "will be overwritten"
-msgstr "zostaną nadpisane"
+#~ msgid "will be overwritten"
+#~ msgstr "zostaną nadpisane"
 
 #: src/atbcmder/ui/options/page_packer.py:105
 msgid "xz path:"
@@ -14430,17 +14358,17 @@ msgstr "Wolne {free} z {total}"
 msgid "{used} used"
 msgstr "Zajęte {used}"
 
-msgid "• Copy Left -> Right: %d items"
-msgstr "• Kopiuj w lewo -> w prawo: %d elementów"
+#~ msgid "• Copy Left -> Right: %d items"
+#~ msgstr "• Kopiuj w lewo -> w prawo: %d elementów"
 
-msgid "• Copy Right -> Left: %d items"
-msgstr "• Kopiuj w prawo -> w lewo: %d elementów"
+#~ msgid "• Copy Right -> Left: %d items"
+#~ msgstr "• Kopiuj w prawo -> w lewo: %d elementów"
 
-msgid "• Delete from Left: %d items"
-msgstr "• Usuń od lewej: %d elementów"
+#~ msgid "• Delete from Left: %d items"
+#~ msgstr "• Usuń od lewej: %d elementów"
 
-msgid "• Delete from Right: %d items"
-msgstr "• Usuń od prawej: %d elementów"
+#~ msgid "• Delete from Right: %d items"
+#~ msgstr "• Usuń od prawej: %d elementów"
 
 #: src/atbcmder/ui/main_window.py:3014
 msgid "… and %d more"
@@ -14449,8 +14377,8 @@ msgstr "… i %d więcej"
 msgid "← Copy Left"
 msgstr "← Kopiuj w lewo"
 
-msgid "← Copy Left / Delete Right"
-msgstr "← Kopiuj w lewo / Usuń w prawo"
+#~ msgid "← Copy Left / Delete Right"
+#~ msgstr "← Kopiuj w lewo / Usuń w prawo"
 
 msgid "← Copy to Left"
 msgstr "← Kopiuj w lewo"
@@ -14500,7 +14428,7 @@ msgstr "⏮ Najpierw"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr "⏳ Loading... (%0.1f MB)"
+msgstr ""
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -14513,10 +14441,8 @@ msgstr "⏳..."
 msgid "◀ Prev"
 msgstr "◀ Poprzednie"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:107
-#: src/atbcmder/ui/universal_viewer/dialog.py:167
-msgid "◀ Prev (P)"
-msgstr "◀ Poprzedni (P)"
+#~ msgid "◀ Prev (P)"
+#~ msgstr "◀ Poprzedni (P)"
 
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
@@ -14530,13 +14456,13 @@ msgstr ""
 "ogą być niedostępne. Przejdź do Konfiguracja → Przyznaj dostęp d"
 "o systemu plików… aby to naprawić."
 
-msgid ""
-"⚠ Full Disk Access not granted. Some folders may be inaccessible"
-". Go to Tools → Grant Filesystem Access… to fix this."
-msgstr ""
-"⚠ Pełny dostęp do dysku nie został przyznany. Niektóre foldery m"
-"ogą być niedostępne. Przejdź do Narzędzia → Przyznaj dostęp do s"
-"ystemu plików… aby to naprawić."
+#~ msgid ""
+#~ "⚠ Full Disk Access not granted. Some folders may be inaccessible"
+#~ ". Go to Tools → Grant Filesystem Access… to fix this."
+#~ msgstr ""
+#~ "⚠ Pełny dostęp do dysku nie został przyznany. Niektóre foldery m"
+#~ "ogą być niedostępne. Przejdź do Narzędzia → Przyznaj dostęp do s"
+#~ "ystemu plików… aby to naprawić."
 
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr ""
@@ -14571,9 +14497,8 @@ msgstr "🎉 Wspieraj rozwój ATBCmder"
 msgid "🎵 Audio Playing"
 msgstr "🎵 Odtwarzanie audio"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:315
-msgid "💾 Save"
-msgstr "💾 Zapisz"
+#~ msgid "💾 Save"
+#~ msgstr "💾 Zapisz"
 
 msgid "💾 Save Left"
 msgstr "💾 Zapisz w lewo"
@@ -14587,19 +14512,14 @@ msgstr "📎 Załączniki:"
 msgid "🔄 Re-compare"
 msgstr "🔄 Porównaj ponownie"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:120
-#: src/atbcmder/ui/universal_viewer/dialog.py:171
-msgid "🔍 Search (Ctrl+F)"
-msgstr "🔍 Szukaj (Ctrl+F)"
+#~ msgid "🔍 Search (Ctrl+F)"
+#~ msgstr "🔍 Szukaj (Ctrl+F)"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:308
-#: src/atbcmder/ui/connection_manager_dialog.py:497
-msgid "🔍 Test Connection"
-msgstr "🔍 Testuj połączenie"
+#~ msgid "🔍 Test Connection"
+#~ msgstr "🔍 Testuj połączenie"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:321
-msgid "🔗 Connect"
-msgstr "🔗 Połącz"
+#~ msgid "🔗 Connect"
+#~ msgstr "🔗 Połącz"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
@@ -15025,9 +14945,8 @@ msgstr "Włącz wyszukiwanie według skrótów chińskiego pinyin (np. „gz” 
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Dopasowuje chińskie nazwy według inicjałów lub pełnego pinyin od dowolnego chińskiego znaku, np. „gz” znajduje „2024工作总结.docx”"
 
-#: src/atbcmder/ui/options/page_fileview.py
-msgid "Trackpad Navigation"
-msgstr "Nawigacja gładzikiem"
+#~ msgid "Trackpad Navigation"
+#~ msgstr "Nawigacja gładzikiem"
 
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Swipe left/right with two fingers to go back/forward in folder history"
@@ -15807,38 +15726,31 @@ msgstr "Przekroczono limit czasu mdfind"
 msgid "Applications (*.app)"
 msgstr "Aplikacje (*.app)"
 
-#: src/atbcmder/ui/command_parser.py:148
-msgid "Command not found"
-msgstr "Nie znaleziono polecenia"
+#~ msgid "Command not found"
+#~ msgstr "Nie znaleziono polecenia"
 
-#: src/atbcmder/ui/command_parser.py:109
-msgid "Executed: %s"
-msgstr "Wykonano: %s"
+#~ msgid "Executed: %s"
+#~ msgstr "Wykonano: %s"
 
-#: src/atbcmder/ui/command_parser.py:144
-msgid "Exit code: %d"
-msgstr "Kod wyjścia: %d"
+#~ msgid "Exit code: %d"
+#~ msgstr "Kod wyjścia: %d"
 
-#: src/atbcmder/ui/command_parser.py:97
-msgid "Navigation failed: %s"
-msgstr "Nawigacja nie powiodła się: %s"
+#~ msgid "Navigation failed: %s"
+#~ msgstr "Nawigacja nie powiodła się: %s"
 
-#: src/atbcmder/ui/command_parser.py:99
-msgid "No navigation handler configured"
-msgstr "Nie skonfigurowano procedury obsługi nawigacji"
+#~ msgid "No navigation handler configured"
+#~ msgstr "Nie skonfigurowano procedury obsługi nawigacji"
 
-#: src/atbcmder/ui/command_parser.py:118
-msgid "Parse error: %s"
-msgstr "Błąd analizy: %s"
+#~ msgid "Parse error: %s"
+#~ msgstr "Błąd analizy: %s"
 
 #: src/atbcmder/ui/viewer.py:120
 #: src/atbcmder/ui/viewer.py:132
 msgid "Preview truncated (file exceeds size limit)."
 msgstr "Podgląd skrócony (plik przekracza limit rozmiaru)."
 
-#: src/atbcmder/ui/command_parser.py:105
-msgid "Unknown command: %s"
-msgstr "Nieznane polecenie: %s"
+#~ msgid "Unknown command: %s"
+#~ msgstr "Nieznane polecenie: %s"
 
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/tar)"
@@ -16088,3 +16000,35 @@ msgstr "Widok"
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
 msgstr "Zakładki"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:895
+#: src/atbcmder/ui/system_tools/system_status_panel.py:901
+#: src/atbcmder/ui/system_tools/system_status_panel.py:907
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1206
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1207
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1209
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1289
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1300
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1312
+msgid "%.1f GB"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Content plugins"
+msgstr ""
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+msgid "Duplicate Tab"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Packer plugins"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Search plugins"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:102
+msgid "Viewer plugins"
+msgstr ""

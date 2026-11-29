@@ -21,8 +21,8 @@ msgstr "byte"
 msgid " ms"
 msgstr " ms"
 
-msgid "!= Conflict / Skip"
-msgstr "!= Σύγκρουση / Παράλειψη"
+#~ msgid "!= Conflict / Skip"
+#~ msgstr "!= Σύγκρουση / Παράλειψη"
 
 msgid "% of Total"
 msgstr "% του συνόλου"
@@ -64,9 +64,8 @@ msgstr "%d Β"
 msgid "%d cells (%d code, %d markdown)"
 msgstr "%d κελιά (%d κωδικός, %d σήμανση)"
 
-#: src/atbcmder/ui/diff_viewer.py:280
-msgid "%d differences"
-msgstr "%d διαφορές"
+#~ msgid "%d differences"
+#~ msgstr "%d διαφορές"
 
 msgid "%d files"
 msgstr "%d αρχεία"
@@ -85,9 +84,8 @@ msgstr "Αρχεία: %d, φάκελοι: %d· σαρωμένα: %d, παραλ�
 msgid "%d items"
 msgstr "%d στοιχεία"
 
-#: src/atbcmder/core/fs_model.py:1827
-msgid "%d items in %s"
-msgstr "%d στοιχεία σε %s"
+#~ msgid "%d items in %s"
+#~ msgstr "%d στοιχεία σε %s"
 
 msgid "%d lines, %d words, %d headings"
 msgstr "%d γραμμές, %d λέξεις, %d επικεφαλίδες"
@@ -218,10 +216,8 @@ msgstr "Απόρριψη"
 msgid "&Don't Save"
 msgstr "Να μη γίνει αποθήκευση"
 
-#: src/atbcmder/ui/editor/window.py:197
-#: src/atbcmder/ui/editor/window.py:1056
-msgid "&Edit"
-msgstr "Επεξεργασία"
+#~ msgid "&Edit"
+#~ msgstr "Επεξεργασία"
 
 #: src/atbcmder/ui/main_window.py:1755
 msgid "&Export Configuration..."
@@ -231,10 +227,8 @@ msgstr "&Εξαγωγή διαμόρφωσης..."
 msgid "&Extract Files..."
 msgstr "Εξαγωγή Αρχείων..."
 
-#: src/atbcmder/ui/editor/window.py:172
-#: src/atbcmder/ui/editor/window.py:1050
-msgid "&File"
-msgstr "Αρχείο"
+#~ msgid "&File"
+#~ msgstr "Αρχείο"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -258,8 +252,8 @@ msgstr "&Μετάβαση στη γραμμή..."
 msgid "&Help"
 msgstr "Βοήθεια"
 
-msgid "&Hide Details..."
-msgstr "Απόκρυψη λεπτομερειών..."
+#~ msgid "&Hide Details..."
+#~ msgstr "Απόκρυψη λεπτομερειών..."
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
@@ -292,9 +286,8 @@ msgstr "Φόρτωση Καρτελών από το Αρχείο"
 msgid "&Manage Connections..."
 msgstr "Διαχείριση συνδέσεων (&M)..."
 
-#: src/atbcmder/ui/main_window.py:1600
-msgid "&Network"
-msgstr "Δίκτυο"
+#~ msgid "&Network"
+#~ msgstr "Δίκτυο"
 
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
@@ -303,8 +296,8 @@ msgstr "Νέα Καρτέλα"
 msgid "&No"
 msgstr "Όχι"
 
-msgid "&No to All"
-msgstr "Όχι σε όλα"
+#~ msgid "&No to All"
+#~ msgstr "Όχι σε όλα"
 
 msgid "&OK"
 msgstr "OK"
@@ -363,8 +356,8 @@ msgstr "Επαναφορά"
 msgid "&Reset Zoom"
 msgstr "&Επαναφορά ζουμ"
 
-msgid "&Restore Defaults"
-msgstr "Επαναφορά προεπιλογών"
+#~ msgid "&Restore Defaults"
+#~ msgstr "Επαναφορά προεπιλογών"
 
 msgid "&Retry"
 msgstr "Επανάληψη"
@@ -374,8 +367,8 @@ msgstr "Επανάληψη"
 msgid "&Save"
 msgstr "Αποθήκευση"
 
-msgid "&Save All"
-msgstr "Αποθήκευση όλων"
+#~ msgid "&Save All"
+#~ msgstr "Αποθήκευση όλων"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -385,21 +378,18 @@ msgstr "Αποθήκευση Καρτελών στο Αρχείο"
 msgid "&Saved Connections"
 msgstr "Αποθηκευμένες συνδέσεις (&S)"
 
-#: src/atbcmder/ui/editor/window.py:244
-#: src/atbcmder/ui/editor/window.py:1066
-msgid "&Search"
-msgstr "&Αναζήτηση"
+#~ msgid "&Search"
+#~ msgstr "&Αναζήτηση"
 
 #: src/atbcmder/ui/main_window.py:1428
 msgid "&Search..."
 msgstr "Αναζήτηση..."
 
-#: src/atbcmder/ui/main_window.py:1488
-msgid "&Show"
-msgstr "Εμφάνιση"
+#~ msgid "&Show"
+#~ msgstr "Εμφάνιση"
 
-msgid "&Show Details..."
-msgstr "Εμφάνιση λεπτομερειών..."
+#~ msgid "&Show Details..."
+#~ msgstr "Εμφάνιση λεπτομερειών..."
 
 msgid "&Start Search"
 msgstr "&Έναρξη αναζήτησης"
@@ -407,17 +397,15 @@ msgstr "&Έναρξη αναζήτησης"
 msgid "&Stop Search"
 msgstr "&Διακοπή αναζήτησης"
 
-#: src/atbcmder/ui/main_window.py:1626
-msgid "&Tabs"
-msgstr "Καρτέλες"
+#~ msgid "&Tabs"
+#~ msgstr "Καρτέλες"
 
 #: src/atbcmder/ui/main_window.py:1500
 msgid "&Thumbnails view"
 msgstr "Προβολή μικρογραφιών (&T)"
 
-#: src/atbcmder/ui/main_window.py:1971
-msgid "&Tools"
-msgstr "&Εργαλεία"
+#~ msgid "&Tools"
+#~ msgstr "&Εργαλεία"
 
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
@@ -428,10 +416,8 @@ msgstr "&Αναίρεση"
 msgid "&Verify Checksum..."
 msgstr "Επιβεβαίωση αθροίσματος ελέγχου..."
 
-#: src/atbcmder/ui/editor/window.py:274
-#: src/atbcmder/ui/editor/window.py:1073
-msgid "&View"
-msgstr "Προβολή"
+#~ msgid "&View"
+#~ msgstr "Προβολή"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -445,8 +431,8 @@ msgstr "Αναδίπλωση κειμένου"
 msgid "&Yes"
 msgstr "Ναι"
 
-msgid "&Yes to All"
-msgstr "Ναι σε όλα"
+#~ msgid "&Yes to All"
+#~ msgstr "Ναι σε όλα"
 
 msgid "(Document contains no readable content)"
 msgstr "(Το έγγραφο δεν περιέχει αναγνώσιμο περιεχόμενο)"
@@ -527,7 +513,7 @@ msgstr "10 MB"
 #: src/atbcmder/ui/split_link_dlg.py:193
 #: src/atbcmder/ui/split_link_dlg.py:353
 msgid "100 MB (ZIP Drive)"
-msgstr "100 MB (ZIP Drive)"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
@@ -539,7 +525,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr "2x HD Upscale"
+msgstr ""
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -613,24 +599,22 @@ msgstr ""
 " <b>κλείστε και επανεκκινήστε το ATBCmder</b> για να τεθεί σε ισ"
 "χύ η άδεια.</i>"
 
-#: src/atbcmder/ui/permission_onboarding.py:103
-msgid ""
-"<i>Root directory access is required by the App Sandbox. Full Di"
-"sk Access is a separate macOS permission for protected user data"
-".</i>"
-msgstr ""
-"<i>Η πρόσβαση στον ριζικό κατάλογο απαιτείται από το App Sandbox"
-". Η πλήρης πρόσβαση στο δίσκο είναι μια ξεχωριστή άδεια macOS γι"
-"α προστατευμένα δεδομένα χρήστη.</i>"
+#~ msgid ""
+#~ "<i>Root directory access is required by the App Sandbox. Full Di"
+#~ "sk Access is a separate macOS permission for protected user data"
+#~ ".</i>"
+#~ msgstr ""
+#~ "<i>Η πρόσβαση στον ριζικό κατάλογο απαιτείται από το App Sandbox"
+#~ ". Η πλήρης πρόσβαση στο δίσκο είναι μια ξεχωριστή άδεια macOS γι"
+#~ "α προστατευμένα δεδομένα χρήστη.</i>"
 
-#: src/atbcmder/ui/permission_onboarding.py:108
-msgid ""
-"<i>macOS does not provide an API for granting Full Disk Access. "
-"It must be enabled manually in System Settings.</i>"
-msgstr ""
-"Το <i>macOS δεν παρέχει API για τη χορήγηση πλήρους πρόσβασης στ"
-"ο δίσκο. Πρέπει να ενεργοποιηθεί μη αυτόματα στις Ρυθμίσεις συστ"
-"ήματος.</i>"
+#~ msgid ""
+#~ "<i>macOS does not provide an API for granting Full Disk Access. "
+#~ "It must be enabled manually in System Settings.</i>"
+#~ msgstr ""
+#~ "Το <i>macOS δεν παρέχει API για τη χορήγηση πλήρους πρόσβασης στ"
+#~ "ο δίσκο. Πρέπει να ενεργοποιηθεί μη αυτόματα στις Ρυθμίσεις συστ"
+#~ "ήματος.</i>"
 
 msgid ""
 "<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
@@ -806,50 +790,49 @@ msgstr ""
 "ο sandbox δεν μας αφήνουν άλλη επιλογή. Ευχαριστώ ένα εκατομμύρι"
 "ο για την υπομονή σας, καταπληκτικός χρήστης! (つд⊂)"
 
-#: src/atbcmder/ui/permission_onboarding.py:39
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nPlease choose an authorization option below to gran"
-"t access."
-msgstr ""
-"Το ATBCmder απαιτεί την άδειά σας για πρόσβαση στην ακόλουθη τοπ"
-"οθεσία:\n\n%s\n\nΕπιλέξτε μια επιλογή εξουσιοδότησης παρακάτω γι"
-"α να παραχωρήσετε πρόσβαση."
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nPlease choose an authorization option below to gran"
+#~ "t access."
+#~ msgstr ""
+#~ "Το ATBCmder απαιτεί την άδειά σας για πρόσβαση στην ακόλουθη τοπ"
+#~ "οθεσία:\n\n%s\n\nΕπιλέξτε μια επιλογή εξουσιοδότησης παρακάτω γι"
+#~ "α να παραχωρήσετε πρόσβαση."
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nmacOS protects some user data separately from norma"
-"l filesystem permissions. You can open System Settings below and"
-" manually allow ATBCmder to access protected data."
-msgstr ""
-"Το ATBCmder απαιτεί την άδειά σας για πρόσβαση στην ακόλουθη τοπ"
-"οθεσία:\n\n%s\n\nΤο macOS προστατεύει ορισμένα δεδομένα χρήστη ξ"
-"εχωριστά από τα κανονικά δικαιώματα του συστήματος αρχείων. Μπορ"
-"είτε να ανοίξετε τις Ρυθμίσεις συστήματος παρακάτω και να επιτρέ"
-"ψετε στο ATBCmder να έχει πρόσβαση σε προστατευμένα δεδομένα."
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nmacOS protects some user data separately from norma"
+#~ "l filesystem permissions. You can open System Settings below and"
+#~ " manually allow ATBCmder to access protected data."
+#~ msgstr ""
+#~ "Το ATBCmder απαιτεί την άδειά σας για πρόσβαση στην ακόλουθη τοπ"
+#~ "οθεσία:\n\n%s\n\nΤο macOS προστατεύει ορισμένα δεδομένα χρήστη ξ"
+#~ "εχωριστά από τα κανονικά δικαιώματα του συστήματος αρχείων. Μπορ"
+#~ "είτε να ανοίξετε τις Ρυθμίσεις συστήματος παρακάτω και να επιτρέ"
+#~ "ψετε στο ATBCmder να έχει πρόσβαση σε προστατευμένα δεδομένα."
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n%s\n\nTo unlock complete file manager capabilities, please "
-"authorize the two permissions below in order:\n1. Full Disk Acce"
-"ss (FDA) — unlocks system-protected user data.\n2. External Disk"
-"s (/Volumes) — permanently unlocks all drives and folders past t"
-"he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
-"t silly, it is required to strictly comply with Apple's App Stor"
-"e sandbox guidelines while giving you full access. Thank you so "
-"much for your patience, dear user!"
-msgstr ""
-"Το ATBCmder απαιτεί την άδειά σας για πρόσβαση στην ακόλουθη τοπ"
-"οθεσία:\n%s\n\nΓια να ξεκλειδώσετε πλήρεις δυνατότητες διαχείρισ"
-"ης αρχείων, εξουσιοδοτήστε τα δύο παρακάτω δικαιώματα με τη σειρ"
-"ά:\n1. Πλήρης πρόσβαση στο δίσκο (FDA) — ξεκλειδώνει δεδομένα χρ"
-"ήστη που προστατεύονται από το σύστημα.\n2. Εξωτερικοί δίσκοι (/"
-"Τόμοι) — ξεκλειδώνει μόνιμα όλες τις μονάδες δίσκου και τους φακ"
-"έλους πέρα ​​από το περιβάλλον δοκιμών του App Store.\n\nΠαρόλο "
-"που αυτός ο χορός δύο βημάτων φαίνεται λίγο ανόητος, απαιτείται "
-"να συμμορφώνεστε αυστηρά με τις οδηγίες του App Store sandbox τη"
-"ς Apple, ενώ σας παρέχει πλήρη πρόσβαση. Σας ευχαριστώ πολύ για "
-"την υπομονή σας, αγαπητέ χρήστη!"
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n%s\n\nTo unlock complete file manager capabilities, please "
+#~ "authorize the two permissions below in order:\n1. Full Disk Acce"
+#~ "ss (FDA) — unlocks system-protected user data.\n2. External Disk"
+#~ "s (/Volumes) — permanently unlocks all drives and folders past t"
+#~ "he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
+#~ "t silly, it is required to strictly comply with Apple's App Stor"
+#~ "e sandbox guidelines while giving you full access. Thank you so "
+#~ "much for your patience, dear user!"
+#~ msgstr ""
+#~ "Το ATBCmder απαιτεί την άδειά σας για πρόσβαση στην ακόλουθη τοπ"
+#~ "οθεσία:\n%s\n\nΓια να ξεκλειδώσετε πλήρεις δυνατότητες διαχείρισ"
+#~ "ης αρχείων, εξουσιοδοτήστε τα δύο παρακάτω δικαιώματα με τη σειρ"
+#~ "ά:\n1. Πλήρης πρόσβαση στο δίσκο (FDA) — ξεκλειδώνει δεδομένα χρ"
+#~ "ήστη που προστατεύονται από το σύστημα.\n2. Εξωτερικοί δίσκοι (/"
+#~ "Τόμοι) — ξεκλειδώνει μόνιμα όλες τις μονάδες δίσκου και τους φακ"
+#~ "έλους πέρα ​​από το περιβάλλον δοκιμών του App Store.\n\nΠαρόλο "
+#~ "που αυτός ο χορός δύο βημάτων φαίνεται λίγο ανόητος, απαιτείται "
+#~ "να συμμορφώνεστε αυστηρά με τις οδηγίες του App Store sandbox τη"
+#~ "ς Apple, ενώ σας παρέχει πλήρη πρόσβαση. Σας ευχαριστώ πολύ για "
+#~ "την υπομονή σας, αγαπητέ χρήστη!"
 
 msgid "ATBSys bridge executable is unavailable."
 msgstr "Το εκτελέσιμο Bridge ATBSys δεν είναι διαθέσιμο."
@@ -949,9 +932,8 @@ msgstr "Πραγματικό μέγεθος"
 msgid "Add"
 msgstr "Προσθήκη"
 
-#: src/atbcmder/ui/network_sidebar.py:61
-msgid "Add Connection..."
-msgstr "Προσθήκη σύνδεσης..."
+#~ msgid "Add Connection..."
+#~ msgstr "Προσθήκη σύνδεσης..."
 
 #: src/atbcmder/ui/hotlist_popup.py:37
 msgid "Add Current Directory"
@@ -1064,8 +1046,8 @@ msgstr "Υπάρχει ήδη: %s"
 msgid "Alt+F5 (pack), Alt+F9 (extract)"
 msgstr "Alt+F5 (συσκευασία), Alt+F9 (απόσπασμα)"
 
-msgid "Alt+F7 (pack), Alt+F8 (extract)"
-msgstr "Alt+F7 (συσκευασία), Alt+F8 (απόσπασμα)"
+#~ msgid "Alt+F7 (pack), Alt+F8 (extract)"
+#~ msgstr "Alt+F7 (συσκευασία), Alt+F8 (απόσπασμα)"
 
 #: src/atbcmder/ui/options/page_tabs.py:89
 msgid "Always show tab bar"
@@ -1284,9 +1266,8 @@ msgstr ""
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε %d στοιχείο(α);"
 
-#: src/atbcmder/ui/network_sidebar.py:110
-msgid "Are you sure you want to delete connection '%s'?"
-msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε τη σύνδεση '%s';"
+#~ msgid "Are you sure you want to delete connection '%s'?"
+#~ msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε τη σύνδεση '%s';"
 
 msgid ""
 "Are you sure you want to delete only the %1 leftover remnant fil"
@@ -1310,8 +1291,8 @@ msgstr ""
 "Είστε βέβαιοι ότι θέλετε να μετακινήσετε το '%1' στον Κάδο απορρ"
 "ιμμάτων;"
 
-msgid "Are you sure you want to perform synchronization?"
-msgstr "Είστε βέβαιοι ότι θέλετε να πραγματοποιήσετε συγχρονισμό;"
+#~ msgid "Are you sure you want to perform synchronization?"
+#~ msgstr "Είστε βέβαιοι ότι θέλετε να πραγματοποιήσετε συγχρονισμό;"
 
 msgid ""
 "Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
@@ -1324,9 +1305,8 @@ msgstr ""
 "Είστε βέβαιοι ότι θέλετε να επαναφέρετε τις προεπιλεγμένες εργοσ"
 "τασιακές συσχετίσεις αρχείων;"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:387
-msgid "Are you sure you want to synchronize the directories?"
-msgstr "Είστε βέβαιοι ότι θέλετε να συγχρονίσετε τους καταλόγους;"
+#~ msgid "Are you sure you want to synchronize the directories?"
+#~ msgstr "Είστε βέβαιοι ότι θέλετε να συγχρονίσετε τους καταλόγους;"
 
 msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
 msgstr ""
@@ -1335,7 +1315,7 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
-msgstr "Args:"
+msgstr ""
 
 msgid "Arrow"
 msgstr "Βέλος"
@@ -1371,9 +1351,8 @@ msgstr "Αναλογία διαστάσεων: Διατήρηση αναλογί
 msgid "Aspect Ratio: Stretch Fill"
 msgstr "Αναλογία διαστάσεων: Stretch Fill"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:280 src/atbcmder/ui/sync_dirs_dlg.py:449
-msgid "Asymmetric (Delete target if missing in source)"
-msgstr "Ασύμμετρη (Διαγραφή στόχου εάν λείπει στην πηγή)"
+#~ msgid "Asymmetric (Delete target if missing in source)"
+#~ msgstr "Ασύμμετρη (Διαγραφή στόχου εάν λείπει στην πηγή)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
 msgstr "Ασύμμετρος (Αριστερό -> Δεξιός καθρέφτης)"
@@ -1567,43 +1546,42 @@ msgstr "Μπαταρία: %d%% (%s)"
 msgid "Battery: N/A"
 msgstr "Μπαταρία: N/A"
 
-#: src/atbcmder/ui/permission_onboarding.py:45
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure Sandbox.\n\nTo function properly "
-"as a file manager, it needs your permission to access critical f"
-"olders. Please click the buttons below to grant access."
-msgstr ""
-"Επειδή αυτή η έκδοση του ATBCmder διανέμεται μέσω του Mac App St"
-"ore, εκτελείται μέσα σε ένα ασφαλές Sandbox.\n\nΓια να λειτουργή"
-"σει σωστά ως διαχειριστής αρχείων, χρειάζεται την άδειά σας για "
-"πρόσβαση σε κρίσιμους φακέλους. Κάντε κλικ στα παρακάτω κουμπιά "
-"για να παραχωρήσετε πρόσβαση."
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure Sandbox.\n\nTo function properly "
+#~ "as a file manager, it needs your permission to access critical f"
+#~ "olders. Please click the buttons below to grant access."
+#~ msgstr ""
+#~ "Επειδή αυτή η έκδοση του ATBCmder διανέμεται μέσω του Mac App St"
+#~ "ore, εκτελείται μέσα σε ένα ασφαλές Sandbox.\n\nΓια να λειτουργή"
+#~ "σει σωστά ως διαχειριστής αρχείων, χρειάζεται την άδειά σας για "
+#~ "πρόσβαση σε κρίσιμους φακέλους. Κάντε κλικ στα παρακάτω κουμπιά "
+#~ "για να παραχωρήσετε πρόσβαση."
 
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
-"le manager capabilities, please authorize the two permissions be"
-"low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
-"ted user data.\n2. External Disks (/Volumes) — permanently unloc"
-"ks all drives and folders past the App Store sandbox.\n\nAlthoug"
-"h this two-step dance feels a bit silly, it is required to stric"
-"tly comply with Apple's App Store sandbox guidelines while givin"
-"g you full access. Thank you so much for your patience, dear use"
-"r!"
-msgstr ""
-"Επειδή αυτή η έκδοση του ATBCmder διανέμεται μέσω του Mac App St"
-"ore, εκτελείται μέσα σε ένα ασφαλές sandbox.\n\nΓια να ξεκλειδώσ"
-"ετε πλήρεις δυνατότητες διαχείρισης αρχείων, εξουσιοδοτήστε τα δ"
-"ύο παρακάτω δικαιώματα με τη σειρά:\n1. Πλήρης πρόσβαση στο δίσκ"
-"ο (FDA) — ξεκλειδώνει δεδομένα χρήστη που προστατεύονται από το "
-"σύστημα.\n2. Εξωτερικοί δίσκοι (/Τόμοι) — ξεκλειδώνει μόνιμα όλε"
-"ς τις μονάδες δίσκου και τους φακέλους πέρα ​​από το περιβάλλον "
-"δοκιμών του App Store.\n\nΠαρόλο που αυτός ο χορός δύο βημάτων φ"
-"αίνεται λίγο ανόητος, απαιτείται να συμμορφώνεστε αυστηρά με τις"
-" οδηγίες του App Store sandbox της Apple, ενώ σας παρέχει πλήρη "
-"πρόσβαση. Σας ευχαριστώ πολύ για την υπομονή σας, αγαπητέ χρήστη"
-"!"
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
+#~ "le manager capabilities, please authorize the two permissions be"
+#~ "low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
+#~ "ted user data.\n2. External Disks (/Volumes) — permanently unloc"
+#~ "ks all drives and folders past the App Store sandbox.\n\nAlthoug"
+#~ "h this two-step dance feels a bit silly, it is required to stric"
+#~ "tly comply with Apple's App Store sandbox guidelines while givin"
+#~ "g you full access. Thank you so much for your patience, dear use"
+#~ "r!"
+#~ msgstr ""
+#~ "Επειδή αυτή η έκδοση του ATBCmder διανέμεται μέσω του Mac App St"
+#~ "ore, εκτελείται μέσα σε ένα ασφαλές sandbox.\n\nΓια να ξεκλειδώσ"
+#~ "ετε πλήρεις δυνατότητες διαχείρισης αρχείων, εξουσιοδοτήστε τα δ"
+#~ "ύο παρακάτω δικαιώματα με τη σειρά:\n1. Πλήρης πρόσβαση στο δίσκ"
+#~ "ο (FDA) — ξεκλειδώνει δεδομένα χρήστη που προστατεύονται από το "
+#~ "σύστημα.\n2. Εξωτερικοί δίσκοι (/Τόμοι) — ξεκλειδώνει μόνιμα όλε"
+#~ "ς τις μονάδες δίσκου και τους φακέλους πέρα ​​από το περιβάλλον "
+#~ "δοκιμών του App Store.\n\nΠαρόλο που αυτός ο χορός δύο βημάτων φ"
+#~ "αίνεται λίγο ανόητος, απαιτείται να συμμορφώνεστε αυστηρά με τις"
+#~ " οδηγίες του App Store sandbox της Apple, ενώ σας παρέχει πλήρη "
+#~ "πρόσβαση. Σας ευχαριστώ πολύ για την υπομονή σας, αγαπητέ χρήστη"
+#~ "!"
 
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -1661,8 +1639,8 @@ msgstr "Τα δυαδικά αρχεία είναι πανομοιότυπα"
 msgid "Binary files differ (first diff at byte offset %d)"
 msgstr "Τα δυαδικά αρχεία διαφέρουν (η πρώτη διαφορά σε μετατόπιση byte %d)"
 
-msgid "Black & White Document"
-msgstr "Ασπρόμαυρο έγγραφο"
+#~ msgid "Black & White Document"
+#~ msgstr "Ασπρόμαυρο έγγραφο"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
@@ -1724,8 +1702,6 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
-"Browser opened. Please grant access in your browser to authorize"
-" ATBCmder."
 
 msgid "Browse…"
 msgstr "Περιήγηση…"
@@ -1759,18 +1735,17 @@ msgstr "Με μορφή αρχείου"
 msgid "By plugin"
 msgstr "Ανά πρόσθετο"
 
-#: src/atbcmder/ui/main_window.py:1720
-msgid "C&onfiguration"
-msgstr "Διαμόρφωση"
+#~ msgid "C&onfiguration"
+#~ msgstr "Διαμόρφωση"
 
-msgid "CANCELLED"
-msgstr "ΑΚΥΡΩΘΗΚΕ"
+#~ msgid "CANCELLED"
+#~ msgstr "ΑΚΥΡΩΘΗΚΕ"
 
-msgid "COMPLETED"
-msgstr "ΟΛΟΚΛΗΡΩΜΕΝΟΣ"
+#~ msgid "COMPLETED"
+#~ msgstr "ΟΛΟΚΛΗΡΩΜΕΝΟΣ"
 
-msgid "CONFIDENTIAL / 机密文件"
-msgstr "ΕΜΠΙΣΤΕΥΤΙΚΟ / 机密文件"
+#~ msgid "CONFIDENTIAL / 机密文件"
+#~ msgstr "ΕΜΠΙΣΤΕΥΤΙΚΟ / 机密文件"
 
 msgid "CPU"
 msgstr "CPU"
@@ -1783,7 +1758,7 @@ msgstr "CPU: -"
 
 #: src/atbcmder/ui/editor/status_bar.py:390
 msgid "CR (Classic Mac)"
-msgstr "CR (Classic Mac)"
+msgstr ""
 
 msgid "CRC / Mode"
 msgstr "CRC / Λειτουργία"
@@ -2350,14 +2325,14 @@ msgid "Cloud"
 msgstr "σύννεφο"
 
 msgid "Cloud Drive"
-msgstr "Cloud Drive"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
 msgstr "CmdLineInPath"
 
 msgid "CocoaPods Caches"
-msgstr "CocoaPods Caches"
+msgstr ""
 
 msgid "Collapse All"
 msgstr "Σύμπτυξη όλων"
@@ -2411,8 +2386,8 @@ msgstr "Συνδυάστε split αρχεία"
 msgid "Combining files..."
 msgstr "Συνδυασμός αρχείων..."
 
-msgid "Coming soon"
-msgstr "Προσεχώς"
+#~ msgid "Coming soon"
+#~ msgstr "Προσεχώς"
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:593
@@ -2549,9 +2524,8 @@ msgstr "Συγκρίνετε Αρχεία"
 msgid "Comparing file content: %s"
 msgstr "Σύγκριση περιεχομένου αρχείου: %s"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:55
-msgid "Comparing: %s"
-msgstr "Σύγκριση: %s"
+#~ msgid "Comparing: %s"
+#~ msgstr "Σύγκριση: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Σύγκριση: %s (%d στοιχεία)"
@@ -2565,9 +2539,8 @@ msgstr "Σύγκριση Ελλιπής"
 msgid "Comparison Needs Refresh"
 msgstr "Η σύγκριση χρειάζεται ανανέωση"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:379
-msgid "Comparison finished. Found %d differences."
-msgstr "Η σύγκριση ολοκληρώθηκε. Βρέθηκαν %d διαφορές."
+#~ msgid "Comparison finished. Found %d differences."
+#~ msgstr "Η σύγκριση ολοκληρώθηκε. Βρέθηκαν %d διαφορές."
 
 msgid "Complete"
 msgstr "Πλήρες"
@@ -2594,7 +2567,7 @@ msgstr "Ολοκλήρωση & Επόμενα Βήματα"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
-msgstr "Completion candidates:"
+msgstr ""
 
 msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
 msgstr "Συμπιέστε επιλεγμένα στοιχεία σε αρχεία ZIP, 7z, TAR ή GZ."
@@ -2605,14 +2578,14 @@ msgstr "Συμπίεση"
 
 #: src/atbcmder/ui/archive_dlg.py:280 src/atbcmder/ui/archive_dlg.py:461
 msgid "Compression Level:"
-msgstr "Compression Level:"
+msgstr ""
 
 msgid "Confidential Stamp"
 msgstr "Εμπιστευτική σφραγίδα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
-msgstr "Config Directory Hot List"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -2620,7 +2593,7 @@ msgstr "Διαμόρφωση"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:218
 msgid "Configuration / options"
-msgstr "Configuration / options"
+msgstr ""
 
 msgid "Configuration and credentials successfully exported to %s"
 msgstr "Η διαμόρφωση και τα διαπιστευτήρια εξήχθησαν με επιτυχία στο %s"
@@ -2628,9 +2601,8 @@ msgstr "Η διαμόρφωση και τα διαπιστευτήρια εξή�
 msgid "Configuration exported to %s"
 msgstr "Εξαγωγή διαμόρφωσης στο %s"
 
-#: src/atbcmder/ui/main_window.py:4868
-msgid "Configuration exported to {0}"
-msgstr "Configuration exported to {0}"
+#~ msgid "Configuration exported to {0}"
+#~ msgstr "Configuration exported to {0}"
 
 msgid "Configuration imported (%d passwords, %d cloud tokens restored)"
 msgstr ""
@@ -2640,9 +2612,8 @@ msgstr ""
 msgid "Configuration imported from %s"
 msgstr "Διαμόρφωση εισαγωγής από %s"
 
-#: src/atbcmder/ui/main_window.py:4898
-msgid "Configuration imported from {0}"
-msgstr "Configuration imported from {0}"
+#~ msgid "Configuration imported from {0}"
+#~ msgstr "Configuration imported from {0}"
 
 #: src/atbcmder/ui/main_window.py:1736
 msgid "Configuration of Archivers"
@@ -2670,11 +2641,11 @@ msgstr "Διαμόρφωση παρόχου AI"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:310
 msgid "Configure Button Bar"
-msgstr "Configure Button Bar"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:312
 msgid "Configure Colors"
-msgstr "Configure Colors"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:313
 msgid "Configure Custom Columns"
@@ -2683,7 +2654,7 @@ msgstr "Διαμόρφωση προσαρμοσμένων στηλών"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr "Configure Directory Hotlist"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
@@ -2691,7 +2662,7 @@ msgstr "Διαμόρφωση λίστας φακέλων..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:316
 msgid "Configure Directory Sorting"
-msgstr "Configure Directory Sorting"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:317
 msgid "Configure Editor"
@@ -2699,12 +2670,12 @@ msgstr "Διαμόρφωση Επεξεργαστή"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:318
 msgid "Configure Favorites"
-msgstr "Configure Favorites"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:200
 #: src/atbcmder/ui/options/page_hotkeys.py:319
 msgid "Configure File Associations"
-msgstr "Configure File Associations"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:320
 msgid "Configure File Hotlist"
@@ -2712,11 +2683,11 @@ msgstr "Διαμόρφωση λίστας αρχείων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:204
 msgid "Configure File Name Colors"
-msgstr "Configure File Name Colors"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:321
 msgid "Configure File Operations"
-msgstr "Configure File Operations"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:322
 msgid "Configure Fonts"
@@ -2724,19 +2695,19 @@ msgstr "Διαμόρφωση γραμματοσειρών"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:323
 msgid "Configure Hotkeys"
-msgstr "Configure Hotkeys"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:324
 msgid "Configure Icons"
-msgstr "Configure Icons"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:325
 msgid "Configure Ignore List"
-msgstr "Configure Ignore List"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:326
 msgid "Configure Language"
-msgstr "Configure Language"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:327
 msgid "Configure Layout"
@@ -2748,11 +2719,11 @@ msgstr "Διαμόρφωση αριστερού πίνακα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:329
 msgid "Configure Menu"
-msgstr "Configure Menu"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:330
 msgid "Configure Miscellaneous Options"
-msgstr "Configure Miscellaneous Options"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:342
 msgid "Configure Packer Plugins"
@@ -2760,7 +2731,7 @@ msgstr "Διαμόρφωση προσθηκών Packer"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:331
 msgid "Configure Panels"
-msgstr "Configure Panels"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:332
 msgid "Configure Plugins"
@@ -2776,11 +2747,11 @@ msgstr "Διαμόρφωση δεξιού πίνακα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:335
 msgid "Configure Tabs"
-msgstr "Configure Tabs"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:336
 msgid "Configure Terminal"
-msgstr "Configure Terminal"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:337
 msgid "Configure Toolbar"
@@ -2795,7 +2766,7 @@ msgstr "Διαμόρφωση δενδρικής προβολής"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:339
 msgid "Configure View Options"
-msgstr "Configure View Options"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:340
 msgid "Configure Viewer"
@@ -2803,7 +2774,7 @@ msgstr "Ρύθμιση παραμέτρων προβολής"
 
 #: src/atbcmder/ui/main_window.py:5274
 msgid "Configure an AI provider before using Semantic Filter."
-msgstr "Configure an AI provider before using Semantic Filter."
+msgstr ""
 
 msgid ""
 "Configure appearance, keyboard shortcuts, file associations, and"
@@ -2841,7 +2812,7 @@ msgstr "Επιβεβαιώστε την έξοδο"
 
 #: src/atbcmder/ui/dialogs.py:230 src/atbcmder/ui/dialogs.py:297
 msgid "Confirm File Overwrite"
-msgstr "Confirm File Overwrite"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:3410
 msgid "Confirm Network Delete"
@@ -2853,9 +2824,8 @@ msgstr "Επιβεβαιώστε την αφαίρεση υπολειμμάτω�
 msgid "Confirm Reset"
 msgstr "Επιβεβαίωση επαναφοράς"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:386
-msgid "Confirm Synchronization"
-msgstr "Επιβεβαίωση συγχρονισμού"
+#~ msgid "Confirm Synchronization"
+#~ msgstr "Επιβεβαίωση συγχρονισμού"
 
 #: src/atbcmder/ui/main_window.py:3659
 msgid "Confirm Wipe"
@@ -2871,11 +2841,11 @@ msgstr "Επιβεβαίωση κλεισίματος κλειδωμένων κ�
 
 #: src/atbcmder/ui/options/page_general.py:84
 msgid "Confirm delete operations"
-msgstr "Confirm delete operations"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_general.py:85
 msgid "Confirm file overwrite conflicts"
-msgstr "Confirm file overwrite conflicts"
+msgstr ""
 
 msgid "Confirm overwrite of existing files"
 msgstr "Επιβεβαιώστε την αντικατάσταση των υπαρχόντων αρχείων"
@@ -2888,9 +2858,8 @@ msgstr ""
 msgid "Confirm:"
 msgstr "Επιβεβαίωση:"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:120 src/atbcmder/ui/sync_dirs_dlg.py:375
-msgid "Conflict"
-msgstr "Σύγκρουση"
+#~ msgid "Conflict"
+#~ msgstr "Σύγκρουση"
 
 msgid "Conflict (%s)"
 msgstr "Σύγκρουση (%s)"
@@ -2900,7 +2869,7 @@ msgstr "Σύγκρουση (ίδια ώρα, διαφορετικό περιεχ
 
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
-msgstr "Conflict Resolution"
+msgstr ""
 
 msgid "Congratulations!"
 msgstr "Συγχαρητήρια!"
@@ -2908,7 +2877,7 @@ msgstr "Συγχαρητήρια!"
 #: src/atbcmder/ui/network_sidebar.py:70
 #: src/atbcmder/ui/network_connection_dialog.py:100
 msgid "Connect"
-msgstr "Connect"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:102
 msgid "Connect to FTP"
@@ -2916,12 +2885,12 @@ msgstr "Συνδεθείτε στο FTP"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:196
 msgid "Connect to FTP Server"
-msgstr "Connect to FTP Server"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:218
 #: src/atbcmder/core/commands/dummy_i18n.py:124
 msgid "Connect to Google Drive"
-msgstr "Connect to Google Drive"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:288
 msgid "Connect to Network Drive"
@@ -2937,20 +2906,20 @@ msgstr "Συνδεθείτε στον διακομιστή SFTP"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:374
 msgid "Connect to Samba Share"
-msgstr "Connect to Samba Share"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:284
 msgid "Connect to Samba share"
-msgstr "Connect to Samba share"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:498
 #: src/atbcmder/core/commands/dummy_i18n.py:409
 msgid "Connect to WebDAV"
-msgstr "Connect to WebDAV"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:282
 msgid "Connect via SFTP"
-msgstr "Connect via SFTP"
+msgstr ""
 
 msgid ""
 "Connect without saving.\n\nEnter host details directly to establ"
@@ -2963,7 +2932,7 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
 msgid "Connection '%s' saved."
-msgstr "Connection '%s' saved."
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:100
 msgid "Connection Details"
@@ -3085,7 +3054,7 @@ msgstr "Αντιγραφή Όνομα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:145
 msgid "Copy Names"
-msgstr "Copy Names"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:146
 msgid "Copy Names to Clipboard"
@@ -3109,7 +3078,7 @@ msgstr "Αντιγραφή Δεξιά -> Αριστερά (<-)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:149
 msgid "Copy Right Panel"
-msgstr "Copy Right Panel"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:33
 msgid "Copy Right To Left"
@@ -3241,12 +3210,12 @@ msgstr "Αντιγραφή επιλεγμένων αρχείων"
 msgid "Copy selected files and folders to destination panel."
 msgstr "Αντιγράψτε επιλεγμένα αρχεία και φακέλους στον πίνακα προορισμού."
 
-msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue (macOS: Fn+F5)."
-msgstr ""
-"Αντιγράψτε επιλεγμένα αρχεία και φακέλους στον απέναντι πίνακα ή"
-" σε έναν προσαρμοσμένο στόχο με ουρά φόντου (macOS: Fn+F5)."
+#~ msgid ""
+#~ "Copy selected files and folders to the opposite panel or a custo"
+#~ "m target with background queue (macOS: Fn+F5)."
+#~ msgstr ""
+#~ "Αντιγράψτε επιλεγμένα αρχεία και φακέλους στον απέναντι πίνακα ή"
+#~ " σε έναν προσαρμοσμένο στόχο με ουρά φόντου (macOS: Fn+F5)."
 
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
@@ -3509,20 +3478,20 @@ msgstr "Δημιουργία συνδέσμου αρχείου"
 msgid "Create hard link"
 msgstr "Δημιουργία σκληρού συνδέσμου"
 
-msgid ""
-"Create one or multiple nested directories at the current path (m"
-"acOS: Fn+F7)."
-msgstr ""
-"Δημιουργήστε έναν ή πολλούς ένθετους καταλόγους στην τρέχουσα δι"
-"αδρομή (macOS: Fn+F7)."
+#~ msgid ""
+#~ "Create one or multiple nested directories at the current path (m"
+#~ "acOS: Fn+F7)."
+#~ msgstr ""
+#~ "Δημιουργήστε έναν ή πολλούς ένθετους καταλόγους στην τρέχουσα δι"
+#~ "αδρομή (macOS: Fn+F7)."
 
 msgid "Create one or multiple nested directories at the current path."
 msgstr ""
 "Δημιουργήστε έναν ή πολλούς ένθετους καταλόγους στην τρέχουσα δι"
 "αδρομή."
 
-msgid "Create separate archive for each folder"
-msgstr "Δημιουργήστε ξεχωριστό αρχείο για κάθε φάκελο"
+#~ msgid "Create separate archive for each folder"
+#~ msgstr "Δημιουργήστε ξεχωριστό αρχείο για κάθε φάκελο"
 
 msgid "Create separate archive for each selected file/folder"
 msgstr "Δημιουργήστε ξεχωριστό αρχείο για κάθε επιλεγμένο αρχείο/φάκελο"
@@ -3567,10 +3536,10 @@ msgstr ""
 "Ctrl+M (πολλαπλή μετονομασία), Ctrl+X (άθροισμα ελέγχου), Alt+En"
 "ter (ιδιότητες)"
 
-msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
-msgstr ""
-"Ctrl+N (νέα καρτέλα), Ctrl+W (κλείσιμο καρτέλας), Ctrl+Tab (επόμ"
-"ενη καρτέλα)"
+#~ msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+#~ msgstr ""
+#~ "Ctrl+N (νέα καρτέλα), Ctrl+W (κλείσιμο καρτέλας), Ctrl+Tab (επόμ"
+#~ "ενη καρτέλα)"
 
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr ""
@@ -3648,8 +3617,8 @@ msgstr "Αποκοπή στο πρόχειρο"
 msgid "CutToClipboard"
 msgstr "CutToClipboard"
 
-msgid "DO NOT COPY / 严禁复制"
-msgstr "ΜΗΝ ΑΝΤΙΓΡΑΦΕΙ / 严禁复制"
+#~ msgid "DO NOT COPY / 严禁复制"
+#~ msgstr "ΜΗΝ ΑΝΤΙΓΡΑΦΕΙ / 严禁复制"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:170
 msgid "DSX Plugin Configuration"
@@ -4024,8 +3993,8 @@ msgstr "Προβολή δέντρου καταλόγου"
 msgid "Directory hotlist configuration"
 msgstr "Διαμόρφωση λίστας πρόσβασης καταλόγου"
 
-msgid "Directory not empty"
-msgstr "Ο κατάλογος δεν είναι κενός"
+#~ msgid "Directory not empty"
+#~ msgstr "Ο κατάλογος δεν είναι κενός"
 
 msgid "Directory not found"
 msgstr "Ο κατάλογος δεν βρέθηκε"
@@ -4090,9 +4059,8 @@ msgstr ""
 "Απόρριψη μη αποθηκευμένων αλλαγών και επαναφόρτωση του αρχείου α"
 "πό το δίσκο;"
 
-#: src/atbcmder/ui/network_sidebar.py:71
-msgid "Disconnect"
-msgstr "Αποσύνδεση"
+#~ msgid "Disconnect"
+#~ msgstr "Αποσύνδεση"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:103
 msgid "Disconnect FTP"
@@ -4230,7 +4198,7 @@ msgid "Do you really want to delete log file (%s)?"
 msgstr "Θέλετε πραγματικά να διαγράψετε το αρχείο καταγραφής (%s);"
 
 msgid "Docker Data & Caches"
-msgstr "Docker Data & Caches"
+msgstr ""
 
 msgid "Docker build caches, temporary logs, and container caches"
 msgstr ""
@@ -4275,11 +4243,11 @@ msgstr "Κάντε διπλό κλικ για επεξεργασία"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr "Double-click to equalize panel heights (5:5)"
+msgstr ""
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr "Double-click to equalize panel widths (5:5)"
+msgstr ""
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4305,10 +4273,10 @@ msgstr "Λήψη και εγκατάσταση"
 msgid "DownloadFiles"
 msgstr "Λήψη Αρχείων"
 
-msgid "Downloaded bottle archives and git repositories in Homebrew cache"
-msgstr ""
-"Λήφθηκαν αρχεία φιαλών και αποθετήρια git στην προσωρινή μνήμη H"
-"omebrew"
+#~ msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+#~ msgstr ""
+#~ "Λήφθηκαν αρχεία φιαλών και αποθετήρια git στην προσωρινή μνήμη H"
+#~ "omebrew"
 
 msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
 msgstr "Λήφθηκαν εξαρτήσεις pod iOS/macOS στην κρυφή μνήμη CocoaPods"
@@ -4352,36 +4320,36 @@ msgstr "Μυστικό εφαρμογής Dropbox (ή μέσω DROPBOX_APP_SECRE
 msgid "Dropbox is not connected"
 msgstr "Το Dropbox δεν είναι συνδεδεμένο"
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
-"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
-"EY and DROPBOX_APP_SECRET in your environment)."
-msgstr ""
-"Το Dropbox απαιτεί ένα καταχωρημένο κλειδί εφαρμογής.\n\nΕισαγάγ"
-"ετε το κλειδί και το μυστικό της εφαρμογής Dropbox στα παρακάτω "
-"πεδία (ή ορίστε τα DROPBOX_APP_KEY και DROPBOX_APP_SECRET στο πε"
-"ριβάλλον σας)."
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+#~ "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+#~ "EY and DROPBOX_APP_SECRET in your environment)."
+#~ msgstr ""
+#~ "Το Dropbox απαιτεί ένα καταχωρημένο κλειδί εφαρμογής.\n\nΕισαγάγ"
+#~ "ετε το κλειδί και το μυστικό της εφαρμογής Dropbox στα παρακάτω "
+#~ "πεδία (ή ορίστε τα DROPBOX_APP_KEY και DROPBOX_APP_SECRET στο πε"
+#~ "ριβάλλον σας)."
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
-msgstr ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+#~ "/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+#~ " access\n3. In the Permissions tab, enable: files.metadata.read,"
+#~ " files.content.read, files.content.write, account_info.read\n4. "
+#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
+#~ "llback\n5. Enter your App Key and App Secret in the fields below"
+#~ " (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
+#~ "onment)."
+#~ msgstr ""
+#~ "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+#~ "/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+#~ " access\n3. In the Permissions tab, enable: files.metadata.read,"
+#~ " files.content.read, files.content.write, account_info.read\n4. "
+#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
+#~ "llback\n5. Enter your App Key and App Secret in the fields below"
+#~ " (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
+#~ "onment)."
 
 msgid ""
 "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
@@ -4449,7 +4417,7 @@ msgstr "Αντίγραφα"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
-msgstr "Duplicatetab"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
@@ -4457,15 +4425,15 @@ msgstr "Το αρχείο EPUB δεν βρέθηκε: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr "ETA: %s"
+msgstr ""
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr "ETA: --"
+msgstr ""
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
-msgstr "ETA: N/A"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:124
 #: src/atbcmder/ui/universal_viewer/image_panel.py:215
@@ -4834,8 +4802,8 @@ msgstr "Σφάλμα ανάγνωσης αρχείου: %s"
 msgid "Error rendering: %s"
 msgstr "Σφάλμα απόδοσης: %s"
 
-msgid "Error:"
-msgstr "Σφάλμα:"
+#~ msgid "Error:"
+#~ msgstr "Σφάλμα:"
 
 msgid "Error: %1"
 msgstr "Σφάλμα: %1"
@@ -4980,33 +4948,33 @@ msgstr "Αναπτύξτε την ετικέτα"
 msgid "ExpandAll"
 msgstr "ExpandAll"
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
-"mmands → Synchronize dirs...), and Remote Network Connections (N"
-"etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
-"x.com\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"Εξερευνήστε περισσότερες δυνατότητες: Αρχειοθέτηση αρχείων (Αρχε"
-"ίο → Συσκευασία αρχείων...), Αναζήτηση πλήρους κειμένου (Εντολές"
-" → Αναζήτηση... ή Alt+F7), Συγχρονισμός φακέλων (Εντολές → Συγχρ"
-"ονισμός διευθύνσεων...) και Απομακρυσμένες συνδέσεις δικτύου (Δί"
-"κτυο → Γρήγορη σύνδεση...). Επισκεφτείτε τη διεύθυνση <a href=\""
-"https://cmder.aitobox.com\">cmder.aitobox.com</a> για οδηγούς."
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+#~ "mmands → Synchronize dirs...), and Remote Network Connections (N"
+#~ "etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
+#~ "x.com\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "Εξερευνήστε περισσότερες δυνατότητες: Αρχειοθέτηση αρχείων (Αρχε"
+#~ "ίο → Συσκευασία αρχείων...), Αναζήτηση πλήρους κειμένου (Εντολές"
+#~ " → Αναζήτηση... ή Alt+F7), Συγχρονισμός φακέλων (Εντολές → Συγχρ"
+#~ "ονισμός διευθύνσεων...) και Απομακρυσμένες συνδέσεις δικτύου (Δί"
+#~ "κτυο → Γρήγορη σύνδεση...). Επισκεφτείτε τη διεύθυνση <a href=\""
+#~ "https://cmder.aitobox.com\">cmder.aitobox.com</a> για οδηγούς."
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
-"nds → Synchronize dirs...), and Remote Network Connections (Netw"
-"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
-"om\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"Εξερευνήστε περισσότερες δυνατότητες: Αρχειοθέτηση αρχείων (Αρχε"
-"ίο → Συσκευασία αρχείων...), Αναζήτηση πλήρους κειμένου (Εντολές"
-" → Αναζήτηση... ή ⌥F7), Συγχρονισμός φακέλων (Εντολές → Συγχρονι"
-"σμός διευθύνσεων...) και Απομακρυσμένες συνδέσεις δικτύου (Δίκτυ"
-"ο → Γρήγορη σύνδεση...). Επισκεφτείτε τη διεύθυνση <a href=\"htt"
-"ps://cmder.aitobox.com\">cmder.aitobox.com</a> για οδηγούς."
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+#~ "nds → Synchronize dirs...), and Remote Network Connections (Netw"
+#~ "ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+#~ "om\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "Εξερευνήστε περισσότερες δυνατότητες: Αρχειοθέτηση αρχείων (Αρχε"
+#~ "ίο → Συσκευασία αρχείων...), Αναζήτηση πλήρους κειμένου (Εντολές"
+#~ " → Αναζήτηση... ή ⌥F7), Συγχρονισμός φακέλων (Εντολές → Συγχρονι"
+#~ "σμός διευθύνσεων...) και Απομακρυσμένες συνδέσεις δικτύου (Δίκτυ"
+#~ "ο → Γρήγορη σύνδεση...). Επισκεφτείτε τη διεύθυνση <a href=\"htt"
+#~ "ps://cmder.aitobox.com\">cmder.aitobox.com</a> για οδηγούς."
 
 msgid "Export"
 msgstr "Εξαγωγή"
@@ -5071,13 +5039,11 @@ msgstr "Προγράμματα Εξωτερικών Αρχείων"
 msgid "External Disks Access Granted ✓"
 msgstr "Παραχωρήθηκε πρόσβαση σε εξωτερικούς δίσκους ✓"
 
-#: src/atbcmder/ui/options/page_editor.py:106
-msgid "External Editor"
-msgstr "Εξωτερικός επεξεργαστής"
+#~ msgid "External Editor"
+#~ msgstr "Εξωτερικός επεξεργαστής"
 
-#: src/atbcmder/ui/options/page_viewer.py:139
-msgid "External Viewer"
-msgstr "Εξωτερικό πρόγραμμα προβολής"
+#~ msgid "External Viewer"
+#~ msgstr "Εξωτερικό πρόγραμμα προβολής"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5130,9 +5096,8 @@ msgstr "Εξαγωγή αρχείου..."
 msgid "Extraction completed successfully."
 msgstr "Η εξαγωγή ολοκληρώθηκε με επιτυχία."
 
-#: src/atbcmder/ui/main_window.py:1695
-msgid "F&avorites"
-msgstr "Αγαπημένα"
+#~ msgid "F&avorites"
+#~ msgstr "Αγαπημένα"
 
 #: src/atbcmder/ui/main_window.py:2099
 msgid "F10 Exit"
@@ -5160,9 +5125,8 @@ msgstr "F5 Αντιγραφή, F6 Μετακίνηση, F8 Διαγραφή, F7 
 msgid "F6 Move"
 msgstr "F6 Μετακίνηση"
 
-#: src/atbcmder/ui/main_window.py:2096
-msgid "F7 Mkdir"
-msgstr "F7 Mkdir"
+#~ msgid "F7 Mkdir"
+#~ msgstr "F7 Mkdir"
 
 #: src/atbcmder/ui/main_window.py:2097
 msgid "F8 Delete"
@@ -5172,14 +5136,14 @@ msgstr "F8 Διαγραφή"
 msgid "F9 Refresh"
 msgstr "F9 Ανανέωση"
 
-msgid "FAILED"
-msgstr "ΑΠΟΤΥΧΕ"
+#~ msgid "FAILED"
+#~ msgstr "ΑΠΟΤΥΧΕ"
 
 msgid "FILTER"
 msgstr "ΦΙΛΤΡΟ"
 
-msgid "FOR AUDIT ONLY / 仅供审核使用"
-msgstr "ΜΟΝΟ ΓΙΑ ΕΛΕΓΧΟ / 仅供审核使用"
+#~ msgid "FOR AUDIT ONLY / 仅供审核使用"
+#~ msgstr "ΜΟΝΟ ΓΙΑ ΕΛΕΓΧΟ / 仅供审核使用"
 
 #: src/atbcmder/ui/archive_dlg.py:432 src/atbcmder/ui/sync_dirs_dlg.py:422
 #: src/atbcmder/ui/split_link_dlg.py:326
@@ -5223,16 +5187,14 @@ msgstr "Απέτυχε η απόθεση επισήμανσης μόνο για 
 msgid "Failed to export configuration: %s"
 msgstr "Απέτυχε η εξαγωγή της διαμόρφωσης: %s"
 
-#: src/atbcmder/ui/main_window.py:4866
-msgid "Failed to export configuration: {0}"
-msgstr "Απέτυχε η εξαγωγή της διαμόρφωσης: {0}"
+#~ msgid "Failed to export configuration: {0}"
+#~ msgstr "Απέτυχε η εξαγωγή της διαμόρφωσης: {0}"
 
 msgid "Failed to import configuration: %s"
 msgstr "Απέτυχε η εισαγωγή της διαμόρφωσης: %s"
 
-#: src/atbcmder/ui/main_window.py:4889
-msgid "Failed to import configuration: {0}"
-msgstr "Αποτυχία εισαγωγής διαμόρφωσης: {0}"
+#~ msgid "Failed to import configuration: {0}"
+#~ msgstr "Αποτυχία εισαγωγής διαμόρφωσης: {0}"
 
 msgid "Failed to launch %s. The application may have been moved or deleted."
 msgstr ""
@@ -5326,8 +5288,8 @@ msgstr "Εμφάνιση σε λίστα"
 msgid "Feed to Listbox"
 msgstr "Τροφοδοσία στο πλαίσιο λίστας"
 
-msgid "Feed to listbox"
-msgstr "Εξαγωγή στη λίστα"
+#~ msgid "Feed to listbox"
+#~ msgstr "Εξαγωγή στη λίστα"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5342,9 +5304,8 @@ msgstr ""
 "Το αρχείο '%s' έχει μη αποθηκευμένες αλλαγές.\nΘέλετε να τα αποθ"
 "ηκεύσετε πριν κλείσετε;"
 
-#: src/atbcmder/ui/main_window.py:4148
-msgid "File '%s' not found in opposite panel."
-msgstr "Το αρχείο '%s' δεν βρέθηκε στο αντίθετο πάνελ."
+#~ msgid "File '%s' not found in opposite panel."
+#~ msgstr "Το αρχείο '%s' δεν βρέθηκε στο αντίθετο πάνελ."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:199
 msgid "File Associations"
@@ -5389,7 +5350,7 @@ msgstr "Διαμόρφωση Λειτουργιών αρχείου"
 
 #: src/atbcmder/ui/options/page_operations.py:23
 msgid "File Ops"
-msgstr "File Ops"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:600
 msgid "File Panel"
@@ -5540,12 +5501,12 @@ msgstr "Τα αρχεία είναι πανομοιότυπα"
 msgid "Files first"
 msgstr "Αρχεία πρώτα"
 
-msgid ""
-"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
-"ht: %d, Conflict/Skip: %d)"
-msgstr ""
-"Βρέθηκαν αρχεία: %d (Ίσο: %d, → Δεξιά: %d, ← Αριστερά: %d, Διαγρ"
-"αφή Δεξιά: %d, Σύγκρουση/Παράλειψη: %d)"
+#~ msgid ""
+#~ "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+#~ "ht: %d, Conflict/Skip: %d)"
+#~ msgstr ""
+#~ "Βρέθηκαν αρχεία: %d (Ίσο: %d, → Δεξιά: %d, ← Αριστερά: %d, Διαγρ"
+#~ "αφή Δεξιά: %d, Σύγκρουση/Παράλειψη: %d)"
 
 msgid ""
 "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
@@ -5562,9 +5523,8 @@ msgstr "Αρχεία μεγαλύτερα από %1: %2"
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "Αρχεία: %d, Διεύθυνση: %d, Μέγεθος: %s (%d byte)"
 
-#: src/atbcmder/ui/main_window.py:3650
-msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr "Αρχεία: %d, Διεύθυνση: %d, Μέγεθος: ??? (???)"
+#~ msgid "Files: %d, Dirs: %d, Size: ??? (???)"
+#~ msgstr "Αρχεία: %d, Διεύθυνση: %d, Μέγεθος: ??? (???)"
 
 msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
 msgstr "Αρχεία: %s, Διεύθυνση: %s, Μέγεθος: %s (%s byte)"
@@ -5761,7 +5721,7 @@ msgid "First Difference"
 msgstr "Πρώτη Διαφορά"
 
 msgid "First Split File (*.001)"
-msgstr "First Split File (*.001)"
+msgstr ""
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Πρώτη διαφορά (Ctrl+Home)"
@@ -5831,16 +5791,16 @@ msgstr ""
 "Επίπεδη προβολή περικομμένη σε %d αρχεία - περιορίστε το εύρος ή"
 " αυξήστε το soft_cap στις ρυθμίσεις"
 
-msgid "Flip H"
-msgstr "Flip H"
+#~ msgid "Flip H"
+#~ msgstr "Flip H"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:205
 #: src/atbcmder/ui/universal_viewer/image_panel.py:326
 msgid "Flip Horizontal"
 msgstr "Αναποδογυρίστε οριζόντια"
 
-msgid "Flip V"
-msgstr "Αναστροφή V"
+#~ msgid "Flip V"
+#~ msgstr "Αναστροφή V"
 
 msgid "Flip Vertical"
 msgstr "Αναστροφή κάθετη"
@@ -6089,9 +6049,8 @@ msgstr ""
 "ραθύρου.\nΣε macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\n"
 "Εφαρμόζεται αμέσως χωρίς επανεκκίνηση."
 
-#: src/atbcmder/ui/search_dlg.py:147 src/atbcmder/ui/search_dlg.py:275
-msgid "Go To File"
-msgstr "Μετάβαση στο αρχείο"
+#~ msgid "Go To File"
+#~ msgstr "Μετάβαση στο αρχείο"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:230
 msgid "Go Up One Directory"
@@ -6161,12 +6120,12 @@ msgstr "Μετάβαση στην επόμενη καρτέλα (Ctrl)"
 msgid "Go to Parent Directory"
 msgstr "Μεταβείτε στον Κατάλογο Γονέων"
 
-msgid ""
-"Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
-"'..' at the top of the file list."
-msgstr ""
-"Μεταβείτε στον Κατάλογο Γονέων.\n\nΣυντόμευση: Backspace\nΉ κάντ"
-"ε διπλό κλικ στο '..' στην κορυφή της λίστας αρχείων."
+#~ msgid ""
+#~ "Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
+#~ "'..' at the top of the file list."
+#~ msgstr ""
+#~ "Μεταβείτε στον Κατάλογο Γονέων.\n\nΣυντόμευση: Backspace\nΉ κάντ"
+#~ "ε διπλό κλικ στο '..' στην κορυφή της λίστας αρχείων."
 
 msgid ""
 "Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)"
@@ -6322,10 +6281,8 @@ msgstr "Εκχώρηση πρόσβασης σε φάκελο (%s)"
 msgid "Grant Access to Home Directory (~)"
 msgstr "Παραχώρηση πρόσβασης στον αρχικό φάκελο (~)"
 
-#: src/atbcmder/ui/permission_onboarding.py:64
-#: src/atbcmder/ui/permission_onboarding.py:172
-msgid "Grant Access to Root Directory (/)"
-msgstr "Εκχώρηση πρόσβασης στον κατάλογο ρίζας (/)"
+#~ msgid "Grant Access to Root Directory (/)"
+#~ msgstr "Εκχώρηση πρόσβασης στον κατάλογο ρίζας (/)"
 
 #: src/atbcmder/ui/main_window.py:1772
 #: src/atbcmder/ui/permission_onboarding.py:26
@@ -6336,8 +6293,8 @@ msgstr "Παραχωρήστε πρόσβαση στο σύστημα αρχεί
 msgid "Grant Full Disk Access"
 msgstr "Παραχώρηση πλήρους πρόσβασης στο δίσκο"
 
-msgid "Grants access only to this specific folder."
-msgstr "Παραχωρεί πρόσβαση μόνο σε αυτόν τον συγκεκριμένο φάκελο."
+#~ msgid "Grants access only to this specific folder."
+#~ msgstr "Παραχωρεί πρόσβαση μόνο σε αυτόν τον συγκεκριμένο φάκελο."
 
 msgid "Gray"
 msgstr "Γκρι"
@@ -6397,8 +6354,8 @@ msgstr "Κατακερματισμός: %s"
 msgid "Heal"
 msgstr "Θεραπεύστε"
 
-msgid "Height:"
-msgstr "Ύψος:"
+#~ msgid "Height:"
+#~ msgstr "Ύψος:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -6429,11 +6386,11 @@ msgstr "Βοήθεια — ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr "Hex (2)"
+msgstr ""
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
-msgstr "Hex View"
+msgstr ""
 
 msgid "Hide Details..."
 msgstr "Απόκρυψη λεπτομερειών..."
@@ -6480,18 +6437,17 @@ msgstr "Επόμενη ιστορία"
 msgid "History prev"
 msgstr "Ιστορία προηγ"
 
-#: src/atbcmder/ui/file_panel.py:1191
-msgid "Home (~)"
-msgstr "Αρχική σελίδα (~)"
+#~ msgid "Home (~)"
+#~ msgstr "Αρχική σελίδα (~)"
 
 msgid "Home Directory"
 msgstr "Αρχική Κατάλογος"
 
-msgid "Home Directory Access Granted ✓"
-msgstr "Η πρόσβαση στον αρχικό φάκελο παραχωρήθηκε ✓"
+#~ msgid "Home Directory Access Granted ✓"
+#~ msgstr "Η πρόσβαση στον αρχικό φάκελο παραχωρήθηκε ✓"
 
 msgid "Homebrew Caches"
-msgstr "Homebrew Caches"
+msgstr ""
 
 msgid "Horizontal / Vertical Layout"
 msgstr "Οριζόντια / Κάθετη Διάταξη"
@@ -6714,9 +6670,8 @@ msgstr "InsertFileEntry"
 msgid "Insights & Recommendations:"
 msgstr "Πληροφορίες και προτάσεις:"
 
-#: src/atbcmder/ui/dialogs.py:37 src/atbcmder/ui/dialogs.py:54
-msgid "Inspired by ATBCmder / Total Commander."
-msgstr "Εμπνευσμένο από το ATBCmder / Total Commander."
+#~ msgid "Inspired by ATBCmder / Total Commander."
+#~ msgstr "Εμπνευσμένο από το ATBCmder / Total Commander."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:151
 msgid "Install"
@@ -6824,7 +6779,7 @@ msgstr "Αντεστραμμένο"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:56
 msgid "Invoke Editor"
-msgstr "Invoke Editor"
+msgstr ""
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
@@ -6867,17 +6822,14 @@ msgstr ""
 "Συνεχίστε να αποθηκεύετε τις τροποποιήσεις ρυθμίσεων για την επό"
 "μενη συνεδρία"
 
-#: src/atbcmder/ui/options/page_viewer.py:144
-msgid "Keep terminal open"
-msgstr "Διατηρήστε το τερματικό ανοιχτό"
+#~ msgid "Keep terminal open"
+#~ msgstr "Διατηρήστε το τερματικό ανοιχτό"
 
 msgid "Kept"
 msgstr "Διατηρήθηκε"
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:17
-#: src/atbcmder/ui/universal_viewer/data_panel.py:21
-msgid "Key"
-msgstr "Πλήκτρο"
+#~ msgid "Key"
+#~ msgstr "Πλήκτρο"
 
 msgid "Key / Node"
 msgstr "Κλειδί / Κόμβος"
@@ -6987,9 +6939,8 @@ msgstr "Αριστερά"
 msgid "Left Date"
 msgstr "Αριστερή ημερομηνία"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:264 src/atbcmder/ui/sync_dirs_dlg.py:443
-msgid "Left Directory: <b>%s</b>"
-msgstr "Αριστερός κατάλογος: <b>%s</b>"
+#~ msgid "Left Directory: <b>%s</b>"
+#~ msgstr "Αριστερός κατάλογος: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
@@ -7124,12 +7075,12 @@ msgstr "Διάστημα ζωντανού συγχρονισμού:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr "Ln %d, Col %d"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr "Ln %d/%d, Col %d"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7200,8 +7151,8 @@ msgstr "Φόρτωση περιεχομένων καταλόγου..."
 msgid "Location:"
 msgstr "Τοποθεσία:"
 
-msgid "Lock Ratio"
-msgstr "Αναλογία κλειδώματος"
+#~ msgid "Lock Ratio"
+#~ msgstr "Αναλογία κλειδώματος"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -7304,7 +7255,7 @@ msgstr "Βρόχος: Λίστα αναπαραγωγής"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:436
 msgid "Loop: Single Track"
-msgstr "Loop: Single Track"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:435
 msgid "Loop: Single Track (L)"
@@ -7346,15 +7297,14 @@ msgstr "Αντιστοίχιση δίσκου δικτύου"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr "Mark"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
 msgstr "Επισήμανση τρέχουσας επέκτασης"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:63
-msgid "Mark Unmark All"
-msgstr "Επισήμανση κατάργησης επισήμανσης όλων"
+#~ msgid "Mark Unmark All"
+#~ msgstr "Επισήμανση κατάργησης επισήμανσης όλων"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:163
 msgid "Mark all files"
@@ -7410,7 +7360,7 @@ msgstr "MarkMarkΌλα μείον"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "MarkMarkAll plus"
+msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7631,14 +7581,14 @@ msgstr ""
 msgid "More"
 msgstr "Περισσότερα"
 
-msgid "More toolbar actions"
-msgstr "Περισσότερες ενέργειες της γραμμής εργαλείων"
+#~ msgid "More toolbar actions"
+#~ msgstr "Περισσότερες ενέργειες της γραμμής εργαλείων"
 
 msgid "Mosaic"
 msgstr "Μωσαϊκό"
 
 msgid "Mount Point"
-msgstr "Mount Point"
+msgstr ""
 
 msgid "Mounted Volume"
 msgstr "Τοποθετημένος όγκος"
@@ -7711,13 +7661,13 @@ msgstr ""
 "Μετακινήστε τα επιλεγμένα αρχεία και φακέλους στον πίνακα προορι"
 "σμού."
 
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete (macOS: Fn+F8)."
-msgstr ""
-"Μετακινήστε τα επιλεγμένα αρχεία στον Κάδο απορριμμάτων του συστ"
-"ήματος. Κρατήστε πατημένο το Shift για οριστική διαγραφή (macOS:"
-" Fn+F8)."
+#~ msgid ""
+#~ "Move selected files to the system Trash. Hold Shift to permanent"
+#~ "ly delete (macOS: Fn+F8)."
+#~ msgstr ""
+#~ "Μετακινήστε τα επιλεγμένα αρχεία στον Κάδο απορριμμάτων του συστ"
+#~ "ήματος. Κρατήστε πατημένο το Shift για οριστική διαγραφή (macOS:"
+#~ " Fn+F8)."
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
@@ -7726,12 +7676,12 @@ msgstr ""
 "Μετακινήστε τα επιλεγμένα αρχεία στον Κάδο απορριμμάτων του συστ"
 "ήματος. Κρατήστε πατημένο το Shift για οριστική διαγραφή."
 
-msgid ""
-"Move selected items to the opposite panel, or rename in-place wi"
-"thout copying data across disks (macOS: Fn+F6)."
-msgstr ""
-"Μετακινήστε επιλεγμένα στοιχεία στον απέναντι πίνακα ή μετονομάσ"
-"τε επιτόπου χωρίς αντιγραφή δεδομένων σε δίσκους (macOS: Fn+F6)."
+#~ msgid ""
+#~ "Move selected items to the opposite panel, or rename in-place wi"
+#~ "thout copying data across disks (macOS: Fn+F6)."
+#~ msgstr ""
+#~ "Μετακινήστε επιλεγμένα στοιχεία στον απέναντι πίνακα ή μετονομάσ"
+#~ "τε επιτόπου χωρίς αντιγραφή δεδομένων σε δίσκους (macOS: Fn+F6)."
 
 msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
@@ -7811,11 +7761,10 @@ msgstr "Σίγαση / Κατάργηση σίγασης (M)"
 msgid "Muted"
 msgstr "Σίγαση"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:116
-msgid "My Server  (optional — auto-generated if blank)"
-msgstr ""
-"Ο διακομιστής μου (προαιρετικό — δημιουργείται αυτόματα εάν είνα"
-"ι κενός)"
+#~ msgid "My Server  (optional — auto-generated if blank)"
+#~ msgstr ""
+#~ "Ο διακομιστής μου (προαιρετικό — δημιουργείται αυτόματα εάν είνα"
+#~ "ι κενός)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:64
 msgid "My Server (optional)"
@@ -7907,9 +7856,8 @@ msgstr "Σύνδεση δικτύου (γενικά)"
 msgid "Network disconnect (general)"
 msgstr "Αποσύνδεση δικτύου (γενικά)"
 
-#: src/atbcmder/ui/main_window.py:4775
-msgid "Network disconnect is not yet implemented."
-msgstr "Η αποσύνδεση δικτύου δεν έχει υλοποιηθεί ακόμα."
+#~ msgid "Network disconnect is not yet implemented."
+#~ msgstr "Η αποσύνδεση δικτύου δεν έχει υλοποιηθεί ακόμα."
 
 #: src/atbcmder/ui/main_window.py:4709
 msgid "Network drive mapping is not yet implemented on this platform."
@@ -7920,9 +7868,8 @@ msgstr ""
 msgid "Network: -"
 msgstr "Δίκτυο: -"
 
-#: src/atbcmder/ui/main_window.py:2070
-msgid "New"
-msgstr "Νέο"
+#~ msgid "New"
+#~ msgstr "Νέο"
 
 #: src/atbcmder/ui/options/page_hotlist.py:153
 #: src/atbcmder/ui/options/page_hotlist.py:155
@@ -8072,10 +8019,8 @@ msgstr "Επόμενο →"
 msgid "Next ▶"
 msgstr "Επόμενο ▶"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:112
-#: src/atbcmder/ui/universal_viewer/dialog.py:169
-msgid "Next ▶ (N)"
-msgstr "Επόμενο ▶ (Ν)"
+#~ msgid "Next ▶ (N)"
+#~ msgstr "Επόμενο ▶ (Ν)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
@@ -8336,7 +8281,7 @@ msgstr "Σημείωση"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr "Numlock"
+msgstr ""
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8531,14 +8476,14 @@ msgstr "Άνοιγμα αρχείου γραμμής"
 msgid "Open With"
 msgstr "Άνοιγμα με"
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
-" http://127.0.0.1;\nCopy the generated App Key and App Secret."
-msgstr ""
-"Ανοίξτε το [Dropbox App Console](https://www.dropbox.com/develop"
-"ers/apps);\nΔημιουργήστε μια εφαρμογή με πρόσβαση Full Dropbox.\\\\nΠροσθήκη URI ανακατεύθυνσης: http://127.0.0.1;\nΑντιγράψτε τ"
-"ο κλειδί εφαρμογής και το μυστικό εφαρμογής που δημιουργήθηκε."
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+#~ " http://127.0.0.1;\nCopy the generated App Key and App Secret."
+#~ msgstr ""
+#~ "Ανοίξτε το [Dropbox App Console](https://www.dropbox.com/develop"
+#~ "ers/apps);\nΔημιουργήστε μια εφαρμογή με πρόσβαση Full Dropbox.\\\\nΠροσθήκη URI ανακατεύθυνσης: http://127.0.0.1;\nΑντιγράψτε τ"
+#~ "ο κλειδί εφαρμογής και το μυστικό εφαρμογής που δημιουργήθηκε."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:346
 #: src/atbcmder/ui/network_connection_dialog.py:390
@@ -8559,32 +8504,32 @@ msgstr ""
 ".1:53682/callback;\nΑντιγράψτε το κλειδί εφαρμογής και το μυστικ"
 "ό εφαρμογής που δημιουργήθηκε."
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
-"tent.read, files.content.write, account_info.read;\nIn the Setti"
-"ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
-"y the generated App Key and App Secret."
-msgstr ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
-"tent.read, files.content.write, account_info.read;\nIn the Setti"
-"ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
-"y the generated App Key and App Secret."
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
+#~ "tent.read, files.content.write, account_info.read;\nIn the Setti"
+#~ "ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
+#~ "y the generated App Key and App Secret."
+#~ msgstr ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
+#~ "tent.read, files.content.write, account_info.read;\nIn the Setti"
+#~ "ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
+#~ "y the generated App Key and App Secret."
 
-msgid ""
-"Open [Google Cloud Console Credentials](https://console.cloud.go"
-"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
-"in your project;\nClick Create Credentials -> OAuth client ID;\n"
-"Select Desktop app as Application type;\nCopy the generated Clie"
-"nt ID and Client Secret."
-msgstr ""
-"Ανοίξτε τα [Διαπιστευτήρια Google Cloud Console](https://console"
-".cloud.google.com/apis/credentials);\nΒεβαιωθείτε ότι το Google "
-"Drive API είναι ενεργοποιημένο στο έργο σας.\nΚάντε κλικ στην επ"
-"ιλογή Δημιουργία διαπιστευτηρίων -> Αναγνωριστικό πελάτη OAuth.\\\\nΕπιλέξτε την εφαρμογή Desktop ως τύπο εφαρμογής.\nΑντιγράψτε"
-" το αναγνωριστικό πελάτη και το μυστικό πελάτη που δημιουργήθηκε"
-"."
+#~ msgid ""
+#~ "Open [Google Cloud Console Credentials](https://console.cloud.go"
+#~ "ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+#~ "in your project;\nClick Create Credentials -> OAuth client ID;\n"
+#~ "Select Desktop app as Application type;\nCopy the generated Clie"
+#~ "nt ID and Client Secret."
+#~ msgstr ""
+#~ "Ανοίξτε τα [Διαπιστευτήρια Google Cloud Console](https://console"
+#~ ".cloud.google.com/apis/credentials);\nΒεβαιωθείτε ότι το Google "
+#~ "Drive API είναι ενεργοποιημένο στο έργο σας.\nΚάντε κλικ στην επ"
+#~ "ιλογή Δημιουργία διαπιστευτηρίων -> Αναγνωριστικό πελάτη OAuth.\\\\nΕπιλέξτε την εφαρμογή Desktop ως τύπο εφαρμογής.\nΑντιγράψτε"
+#~ " το αναγνωριστικό πελάτη και το μυστικό πελάτη που δημιουργήθηκε"
+#~ "."
 
 msgid ""
 "Open [Google Cloud Console Credentials](https://console.cloud.go"
@@ -8680,13 +8625,13 @@ msgstr ""
 "η και εκτέλεση των λειτουργιών αντιγραφής και διαγραφής του αρχε"
 "ίου"
 
-msgid ""
-"Open selected file in built-in code and text editor with search/"
-"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
-msgstr ""
-"Ανοίξτε το επιλεγμένο αρχείο σε ενσωματωμένο πρόγραμμα επεξεργασ"
-"ίας κώδικα και κειμένου με αναζήτηση/αντικατάσταση, αριθμούς γρα"
-"μμών και επεξεργασία πολλών καρτελών (macOS: Fn+F4)."
+#~ msgid ""
+#~ "Open selected file in built-in code and text editor with search/"
+#~ "replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+#~ msgstr ""
+#~ "Ανοίξτε το επιλεγμένο αρχείο σε ενσωματωμένο πρόγραμμα επεξεργασ"
+#~ "ίας κώδικα και κειμένου με αναζήτηση/αντικατάσταση, αριθμούς γρα"
+#~ "μμών και επεξεργασία πολλών καρτελών (macOS: Fn+F4)."
 
 msgid ""
 "Open selected file in built-in code and text editor with search/"
@@ -8699,13 +8644,13 @@ msgstr ""
 msgid "Open selected file in editor."
 msgstr "Ανοίξτε το επιλεγμένο αρχείο στο πρόγραμμα επεξεργασίας."
 
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highligh"
-"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
-msgstr ""
-"Ανοίξτε το επιλεγμένο αρχείο σε πρόγραμμα προβολής μόνο για ανάγ"
-"νωση. Υποστηρίζει επισήμανση σύνταξης, δεκαεξαδικό, εικόνες, σημ"
-"άδια και προεπισκόπηση ήχου (macOS: Fn+F3)."
+#~ msgid ""
+#~ "Open selected file in read-only viewer. Supports syntax highligh"
+#~ "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+#~ msgstr ""
+#~ "Ανοίξτε το επιλεγμένο αρχείο σε πρόγραμμα προβολής μόνο για ανάγ"
+#~ "νωση. Υποστηρίζει επισήμανση σύνταξης, δεκαεξαδικό, εικόνες, σημ"
+#~ "άδια και προεπισκόπηση ήχου (macOS: Fn+F3)."
 
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
@@ -9091,7 +9036,7 @@ msgid "Path Not Found"
 msgstr "Η διαδρομή δεν βρέθηκε"
 
 msgid "Path exists and is not a directory: %s"
-msgstr "Path exists and is not a directory: %s"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9470,10 +9415,8 @@ msgstr "Παραγωγός:"
 msgid "Product not found"
 msgstr "Το προϊόν δεν βρέθηκε"
 
-#: src/atbcmder/ui/options/page_viewer.py:141
-#: src/atbcmder/ui/options/page_editor.py:108
-msgid "Program path:"
-msgstr "Διαδρομή προγράμματος:"
+#~ msgid "Program path:"
+#~ msgstr "Διαδρομή προγράμματος:"
 
 #: src/atbcmder/ui/options/page_plugins.py:18
 #: src/atbcmder/ui/options/page_packer.py:19
@@ -9530,24 +9473,21 @@ msgstr "Μωβ"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "Το PySide6.QtPdf δεν είναι διαθέσιμο σε αυτό το περιβάλλον."
 
-msgid "QUEUED"
-msgstr "ΣΕ ΟΥΡΑ"
+#~ msgid "QUEUED"
+#~ msgstr "ΣΕ ΟΥΡΑ"
 
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Ουρά #%d"
 
-#: src/atbcmder/ui/copy_dialog.py:113
-msgid "Queue #1"
-msgstr "Ουρά #1"
+#~ msgid "Queue #1"
+#~ msgstr "Ουρά #1"
 
-#: src/atbcmder/ui/copy_dialog.py:115
-msgid "Queue #2"
-msgstr "Ουρά #2"
+#~ msgid "Queue #2"
+#~ msgstr "Ουρά #2"
 
-#: src/atbcmder/ui/copy_dialog.py:117
-msgid "Queue #3"
-msgstr "Ουρά #3"
+#~ msgid "Queue #3"
+#~ msgstr "Ουρά #3"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:198
 msgid "Quick Connect to FTP"
@@ -9637,8 +9577,8 @@ msgstr "RGB"
 msgid "RGBA"
 msgstr "RGBA"
 
-msgid "RUNNING"
-msgstr "ΤΡΕΞΙΜΟ"
+#~ msgid "RUNNING"
+#~ msgstr "ΤΡΕΞΙΜΟ"
 
 msgid "Ratio"
 msgstr "Αναλογία"
@@ -9695,9 +9635,8 @@ msgstr "Έτοιμοι."
 msgid "Ready. Click 'Compare' to inspect directories."
 msgstr "Έτοιμοι. Κάντε κλικ στο «Σύγκριση» για να ελέγξετε τους καταλόγους."
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
-msgid "Reason"
-msgstr "Λόγος"
+#~ msgid "Reason"
+#~ msgstr "Λόγος"
 
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr "Υπολογισμός εκ νέου διαφορών (F5 / Ctrl+R)"
@@ -9717,21 +9656,21 @@ msgstr ""
 "ονάδες δίσκου και τους φακέλους στο Mac (/Τόμοι).\nΠείτε αντίο σ"
 "τις προτροπές sandbox του App Store για πάντα!"
 
-msgid ""
-"Recommended: Permanently unlocks all drives and folders across t"
-"he system (/Volumes).\nBypasses the App Store sandbox so you won"
-"'t be prompted again."
-msgstr ""
-"Συνιστάται: Ξεκλειδώνει μόνιμα όλες τις μονάδες δίσκου και τους "
-"φακέλους στο σύστημα (/Τόμοι).\nΠαρακάμπτει το περιβάλλον δοκιμώ"
-"ν του App Store, ώστε να μην σας ζητηθεί ξανά."
+#~ msgid ""
+#~ "Recommended: Permanently unlocks all drives and folders across t"
+#~ "he system (/Volumes).\nBypasses the App Store sandbox so you won"
+#~ "'t be prompted again."
+#~ msgstr ""
+#~ "Συνιστάται: Ξεκλειδώνει μόνιμα όλες τις μονάδες δίσκου και τους "
+#~ "φακέλους στο σύστημα (/Τόμοι).\nΠαρακάμπτει το περιβάλλον δοκιμώ"
+#~ "ν του App Store, ώστε να μην σας ζητηθεί ξανά."
 
-msgid ""
-"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
-", Documents, Pictures, etc.) in one click!"
-msgstr ""
-"Συνιστάται: Ξεκλειδώνει ολόκληρο τον προσωπικό σας φάκελο (Γραφε"
-"ίο εργασίας, Λήψεις, Έγγραφα, Εικόνες κ.λπ.) με ένα κλικ!"
+#~ msgid ""
+#~ "Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+#~ ", Documents, Pictures, etc.) in one click!"
+#~ msgstr ""
+#~ "Συνιστάται: Ξεκλειδώνει ολόκληρο τον προσωπικό σας φάκελο (Γραφε"
+#~ "ίο εργασίας, Λήψεις, Έγγραφα, Εικόνες κ.λπ.) με ένα κλικ!"
 
 msgid "Rectangle"
 msgstr "Ορθογώνιο"
@@ -9811,7 +9750,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr "Regex"
+msgstr ""
 
 msgid "Regular Expression"
 msgstr "Κανονική έκφραση"
@@ -9843,12 +9782,12 @@ msgstr ""
 "Φορτώστε ξανά την τρέχουσα λίστα καταλόγου, τα μεγέθη αρχείων κα"
 "ι τις πληροφορίες αποθήκευσης."
 
-msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts (macOS: Fn+F9)."
-msgstr ""
-"Επαναφόρτωση περιεχομένων καταλόγου, χαρακτηριστικών αρχείων και"
-" στατιστικών αποθήκευσης δίσκου (macOS: Fn+F9)."
+#~ msgid ""
+#~ "Reload directory contents, file attributes, and disk storage sta"
+#~ "ts (macOS: Fn+F9)."
+#~ msgstr ""
+#~ "Επαναφόρτωση περιεχομένων καταλόγου, χαρακτηριστικών αρχείων και"
+#~ " στατιστικών αποθήκευσης δίσκου (macOS: Fn+F9)."
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
 msgstr ""
@@ -9859,9 +9798,8 @@ msgstr ""
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Επαναφόρτωση της τελευταίας φορτωμένης Αγαπημένης Καρτέλας"
 
-#: src/atbcmder/ui/network_connection_dialog.py:80
-msgid "Remember password"
-msgstr "Θυμηθείτε τον κωδικό πρόσβασης"
+#~ msgid "Remember password"
+#~ msgstr "Θυμηθείτε τον κωδικό πρόσβασης"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:145
 msgid "Remember password (stored in system keychain)"
@@ -10161,9 +10099,8 @@ msgstr "Σωστά"
 msgid "Right Date"
 msgstr "Σωστή ημερομηνία"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:265 src/atbcmder/ui/sync_dirs_dlg.py:444
-msgid "Right Directory: <b>%s</b>"
-msgstr "Δεξιός κατάλογος: <b>%s</b>"
+#~ msgid "Right Directory: <b>%s</b>"
+#~ msgstr "Δεξιός κατάλογος: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
@@ -10203,9 +10140,8 @@ msgstr "Ρίζα (/)"
 msgid "Root Directory"
 msgstr "Κατάλογος ρίζας"
 
-#: src/atbcmder/ui/permission_onboarding.py:135
-msgid "Root Directory Access Granted"
-msgstr "Παραχωρήθηκε πρόσβαση στον κατάλογο ρίζας"
+#~ msgid "Root Directory Access Granted"
+#~ msgstr "Παραχωρήθηκε πρόσβαση στον κατάλογο ρίζας"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:338
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:438
@@ -10250,17 +10186,15 @@ msgstr "Εκτελέστε το τερματικό"
 msgid "Run a complete comparison before synchronizing."
 msgstr "Εκτελέστε μια πλήρη σύγκριση πριν από το συγχρονισμό."
 
-#: src/atbcmder/ui/options/page_viewer.py:143
-#: src/atbcmder/ui/options/page_editor.py:110
-msgid "Run in terminal"
-msgstr "Εκτέλεση σε Τερματικό"
+#~ msgid "Run in terminal"
+#~ msgstr "Εκτέλεση σε Τερματικό"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:281
 msgid "Runtime properties"
 msgstr "Ιδιότητες χρόνου εκτέλεσης"
 
-msgid "SAMPLE / 示例水印"
-msgstr "ΔΕΙΓΜΑ / 示例水印"
+#~ msgid "SAMPLE / 示例水印"
+#~ msgstr "ΔΕΙΓΜΑ / 示例水印"
 
 msgid "SEARCH"
 msgstr "ΑΝΑΖΗΤΗΣΗ"
@@ -10433,13 +10367,13 @@ msgstr "Αποθήκευση καρτελών"
 msgid "Save Tabs to File"
 msgstr "Αποθήκευση καρτελών στο αρχείο"
 
-msgid ""
-"Save active tabs, open directories, and window layout, then clea"
-"nly quit the application (macOS: Fn+F10)."
-msgstr ""
-"Αποθηκεύστε τις ενεργές καρτέλες, ανοίξτε τους καταλόγους και τη"
-" διάταξη παραθύρου και μετά κλείστε καθαρά την εφαρμογή (macOS: "
-"Fn+F10)."
+#~ msgid ""
+#~ "Save active tabs, open directories, and window layout, then clea"
+#~ "nly quit the application (macOS: Fn+F10)."
+#~ msgstr ""
+#~ "Αποθηκεύστε τις ενεργές καρτέλες, ανοίξτε τους καταλόγους και τη"
+#~ " διάταξη παραθύρου και μετά κλείστε καθαρά την εφαρμογή (macOS: "
+#~ "Fn+F10)."
 
 msgid ""
 "Save active tabs, open directories, and window layout, then clea"
@@ -10521,7 +10455,7 @@ msgid "Saved"
 msgstr "Αποθηκεύτηκε"
 
 msgid "Saved %0.1f%%"
-msgstr "Saved %0.1f%%"
+msgstr ""
 
 msgid "Saved %s"
 msgstr "Αποθηκεύτηκε %s"
@@ -10712,8 +10646,8 @@ msgstr "Αναζήτηση στον κατάλογο:"
 msgid "Search in files"
 msgstr "Αναζήτηση σε αρχεία"
 
-msgid "Search names or paths..."
-msgstr "Αναζήτηση ονομάτων ή διαδρομών..."
+#~ msgid "Search names or paths..."
+#~ msgstr "Αναζήτηση ονομάτων ή διαδρομών..."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Search results"
@@ -10870,14 +10804,14 @@ msgstr ""
 "ταλόγου [..] για να μετακινηθείτε προς τα πάνω κατά ένα επίπεδο "
 "φακέλου."
 
-msgid ""
-"Select Commands → History Back from the menu bar, click the back"
-" arrow on the toolbar, or press %s to return to previously visit"
-"ed directories."
-msgstr ""
-"Επιλέξτε Εντολές → Ιστορικό Πίσω από τη γραμμή μενού, κάντε κλικ"
-" στο πίσω βέλος στη γραμμή εργαλείων ή πατήστε %s για να επιστρέ"
-"ψετε στους καταλόγους που έχετε επισκεφτεί προηγουμένως."
+#~ msgid ""
+#~ "Select Commands → History Back from the menu bar, click the back"
+#~ " arrow on the toolbar, or press %s to return to previously visit"
+#~ "ed directories."
+#~ msgstr ""
+#~ "Επιλέξτε Εντολές → Ιστορικό Πίσω από τη γραμμή μενού, κάντε κλικ"
+#~ " στο πίσω βέλος στη γραμμή εργαλείων ή πατήστε %s για να επιστρέ"
+#~ "ψετε στους καταλόγους που έχετε επισκεφτεί προηγουμένως."
 
 msgid ""
 "Select Commands → Show Directory History from the menu bar, clic"
@@ -11146,9 +11080,8 @@ msgstr "Επιλέξτε σύνδεση δικτύου για αποσύνδεσ
 msgid "Select or deselect file"
 msgstr "Επιλέξτε ή αποεπιλέξτε αρχείο"
 
-#: src/atbcmder/ui/options/page_viewer.py:164
-msgid "Select program"
-msgstr "Επιλέξτε πρόγραμμα"
+#~ msgid "Select program"
+#~ msgstr "Επιλέξτε πρόγραμμα"
 
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
@@ -11611,7 +11544,7 @@ msgstr "Εμφάνιση διαλόγου νέας καρτέλας"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:85
 msgid "Show Office"
-msgstr "Show Office"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:422
 msgid "Show Operations Log"
@@ -11998,7 +11931,7 @@ msgid "Single Page"
 msgstr "Ενιαία Σελίδα"
 
 msgid "Singles"
-msgstr "Singles"
+msgstr ""
 
 #: src/atbcmder/ui/main_window.py:2049 src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -12075,7 +12008,7 @@ msgid "Smart"
 msgstr "Έξυπνος"
 
 msgid "Smart Box"
-msgstr "Smart Box"
+msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
@@ -12232,8 +12165,8 @@ msgstr "Πηγαίος κώδικας"
 msgid "Source file changed while it was being copied."
 msgstr "Το αρχείο προέλευσης άλλαξε κατά την αντιγραφή του."
 
-msgid "Source preserved due to %d copy errors."
-msgstr "Η πηγή διατηρήθηκε λόγω %d σφαλμάτων αντιγραφής."
+#~ msgid "Source preserved due to %d copy errors."
+#~ msgstr "Η πηγή διατηρήθηκε λόγω %d σφαλμάτων αντιγραφής."
 
 msgid "Source:"
 msgstr "Πηγή:"
@@ -12381,8 +12314,8 @@ msgstr "Σταμάτα"
 msgid "Stop Copy Operation"
 msgstr "Διακοπή λειτουργίας αντιγραφής"
 
-msgid "Stop Search"
-msgstr "Διακοπή αναζήτησης"
+#~ msgid "Stop Search"
+#~ msgstr "Διακοπή αναζήτησης"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -12413,7 +12346,7 @@ msgstr "Τεντώστε την εικόνα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:90
 msgid "Stretch Only Large"
-msgstr "Stretch Only Large"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_viewer.py:157
 msgid "Stretch images"
@@ -12878,7 +12811,7 @@ msgstr "Δοκιμή τρέχουσας επιλογής"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:197
 msgid "Test Model API"
-msgstr "Test Model API"
+msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:499
 #: src/atbcmder/ui/connection_manager_dialog.py:501
@@ -13461,16 +13394,16 @@ msgstr "Προβολή ευρείας προβολής δύο σελίδων"
 msgid "Type"
 msgstr "Τύπος"
 
-msgid ""
-"Type any matching letters directly in the panel, select Commands"
-" → Quick Search from the menu bar, or press %s to instantly jump"
-" focus to the first matching file. Press Esc to close the search"
-" bar."
-msgstr ""
-"Πληκτρολογήστε τυχόν γράμματα που ταιριάζουν απευθείας στον πίνα"
-"κα, επιλέξτε Εντολές → Γρήγορη αναζήτηση από τη γραμμή μενού ή π"
-"ατήστε %s για να μεταβείτε αμέσως την εστίαση στο πρώτο αρχείο π"
-"ου ταιριάζει. Πατήστε Esc για να κλείσετε τη γραμμή αναζήτησης."
+#~ msgid ""
+#~ "Type any matching letters directly in the panel, select Commands"
+#~ " → Quick Search from the menu bar, or press %s to instantly jump"
+#~ " focus to the first matching file. Press Esc to close the search"
+#~ " bar."
+#~ msgstr ""
+#~ "Πληκτρολογήστε τυχόν γράμματα που ταιριάζουν απευθείας στον πίνα"
+#~ "κα, επιλέξτε Εντολές → Γρήγορη αναζήτηση από τη γραμμή μενού ή π"
+#~ "ατήστε %s για να μεταβείτε αμέσως την εστίαση στο πρώτο αρχείο π"
+#~ "ου ταιριάζει. Πατήστε Esc για να κλείσετε τη γραμμή αναζήτησης."
 
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr ""
@@ -13556,7 +13489,7 @@ msgid "Uninstalling %1 (%2 / %3 items)..."
 msgstr "Κατάργηση εγκατάστασης %1 (%2 / %3 στοιχείων)..."
 
 msgid "Universal File Viewer"
-msgstr "Universal File Viewer"
+msgstr ""
 
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
@@ -13720,21 +13653,18 @@ msgstr "Χρήση κανονικών εκφράσεων (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Χρησιμοποιήστε το System Trash κατά τη διαγραφή"
 
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Use classic splitter (restart required)"
-msgstr "Χρήση κλασικού διαχωριστή (απαιτείται επανεκκίνηση)"
+#~ msgid "Use classic splitter (restart required)"
+#~ msgstr "Χρήση κλασικού διαχωριστή (απαιτείται επανεκκίνηση)"
 
 #: src/atbcmder/ui/options/page_log.py:151
 msgid "Use configuration path"
 msgstr "Χρησιμοποιήστε τη διαδρομή διαμόρφωσης"
 
-#: src/atbcmder/ui/options/page_editor.py:107
-msgid "Use external editor"
-msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα επεξεργασίας"
+#~ msgid "Use external editor"
+#~ msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα επεξεργασίας"
 
-#: src/atbcmder/ui/options/page_viewer.py:140
-msgid "Use external viewer"
-msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα προβολής"
+#~ msgid "Use external viewer"
+#~ msgstr "Χρησιμοποιήστε εξωτερικό πρόγραμμα προβολής"
 
 msgid "Use internal command"
 msgstr "Χρησιμοποιήστε εσωτερική εντολή"
@@ -13771,9 +13701,8 @@ msgstr ""
 "Η διαδρομή VFS '%s' δεν έχει τοποθετηθεί τοπικά. άνοιξε τερματικ"
 "ό στον αρχικό κατάλογο."
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "VFS plugin installation is not yet implemented."
-msgstr "Η εγκατάσταση πρόσθετου VFS δεν έχει υλοποιηθεί ακόμα."
+#~ msgid "VFS plugin installation is not yet implemented."
+#~ msgstr "Η εγκατάσταση πρόσθετου VFS δεν έχει υλοποιηθεί ακόμα."
 
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "Ισχύει για όλες τις συσκευές Mac με το ίδιο Apple ID"
@@ -13971,16 +13900,15 @@ msgstr "Επισκεφτείτε την αρχική σελίδα"
 msgid "Visit homepage"
 msgstr "Επισκεφτείτε την αρχική σελίδα"
 
-#: src/atbcmder/ui/file_panel.py:1196
-msgid "Vol"
-msgstr "Τομ"
+#~ msgid "Vol"
+#~ msgstr "Τομ"
 
 msgid "W:"
 msgstr "W:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"
-msgstr "WCX Plugin Configuration"
+msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:106
 msgid "WCX config view mode:"
@@ -14128,18 +14056,18 @@ msgstr "Ολόκληρη η λέξη"
 msgid "Width:"
 msgstr "Πλάτος:"
 
-msgid "Wildcard filter, e.g. *.py;*.txt"
-msgstr "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt"
+#~ msgstr "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt"
 
-msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
-msgstr "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt ή *.txt | θερμ*;*.μπακ"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+#~ msgstr "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt ή *.txt | θερμ*;*.μπακ"
 
-msgid ""
-"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
-"bak to exclude patterns"
-msgstr ""
-"Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt για συμπερίληψη ή *.txt | temp"
-"*;*.bak για εξαίρεση μοτίβων"
+#~ msgid ""
+#~ "Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+#~ "bak to exclude patterns"
+#~ msgstr ""
+#~ "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt για συμπερίληψη ή *.txt | temp"
+#~ "*;*.bak για εξαίρεση μοτίβων"
 
 msgid ""
 "Wildcard filter: patterns before '|' are included, and patterns "
@@ -14155,9 +14083,8 @@ msgstr ""
 msgid "Window position and session saved"
 msgstr "Η θέση του παραθύρου και η περίοδος λειτουργίας αποθηκεύτηκαν"
 
-#: src/atbcmder/ui/main_window.py:4848
-msgid "Window position saved"
-msgstr "Η θέση του παραθύρου αποθηκεύτηκε"
+#~ msgid "Window position saved"
+#~ msgstr "Η θέση του παραθύρου αποθηκεύτηκε"
 
 #: src/atbcmder/ui/main_window.py:3667
 msgid "Wipe Progress"
@@ -14380,19 +14307,18 @@ msgstr "ημέρες"
 msgid "download failed"
 msgstr "η λήψη απέτυχε"
 
-msgid ""
-"dropbox package is required for Dropbox VFS. Install with: pip i"
-"nstall dropbox"
-msgstr ""
-"Το πακέτο dropbox απαιτείται για το Dropbox VFS. Εγκατάσταση με:"
-" pip install dropbox"
+#~ msgid ""
+#~ "dropbox package is required for Dropbox VFS. Install with: pip i"
+#~ "nstall dropbox"
+#~ msgstr ""
+#~ "Το πακέτο dropbox απαιτείται για το Dropbox VFS. Εγκατάσταση με:"
+#~ " pip install dropbox"
 
 msgid "e.g. *.ext"
 msgstr "π.χ. *.ext"
 
-#: src/atbcmder/ui/search_dlg.py:70 src/atbcmder/ui/search_dlg.py:261
-msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr "π.χ. *.txt; *.py (διαχωρίζεται το ερωτηματικό)"
+#~ msgid "e.g. *.txt; *.py (semicolon separated)"
+#~ msgstr "π.χ. *.txt; *.py (διαχωρίζεται το ερωτηματικό)"
 
 msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
 msgstr "π.χ. ^test_.*\\.py$, \\d+ (κανονική έκφραση)"
@@ -14424,13 +14350,13 @@ msgid_plural "files"
 msgstr[0] "αρχείο"
 msgstr[1] "αρχεία"
 
-msgid ""
-"google-api-python-client is required for Google Drive. Install w"
-"ith: pip install google-api-python-client google-auth-oauthlib"
-msgstr ""
-"Το google-api-python-client απαιτείται για το Google Drive. Εγκα"
-"τάσταση με: pip install google-api-python-client google-auth-oau"
-"thlib"
+#~ msgid ""
+#~ "google-api-python-client is required for Google Drive. Install w"
+#~ "ith: pip install google-api-python-client google-auth-oauthlib"
+#~ msgstr ""
+#~ "Το google-api-python-client απαιτείται για το Google Drive. Εγκα"
+#~ "τάσταση με: pip install google-api-python-client google-auth-oau"
+#~ "thlib"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -14503,8 +14429,8 @@ msgstr "η μεταφόρτωση απέτυχε"
 msgid "username"
 msgstr "όνομα χρήστη"
 
-msgid "will be overwritten"
-msgstr "θα αντικατασταθεί"
+#~ msgid "will be overwritten"
+#~ msgstr "θα αντικατασταθεί"
 
 #: src/atbcmder/ui/options/page_packer.py:105
 msgid "xz path:"
@@ -14526,17 +14452,17 @@ msgstr "{free} ελεύθερα από {total}"
 msgid "{used} used"
 msgstr "{used} σε χρήση"
 
-msgid "• Copy Left -> Right: %d items"
-msgstr "• Αντιγραφή Αριστερά -> Δεξιά: %d στοιχεία"
+#~ msgid "• Copy Left -> Right: %d items"
+#~ msgstr "• Αντιγραφή Αριστερά -> Δεξιά: %d στοιχεία"
 
-msgid "• Copy Right -> Left: %d items"
-msgstr "• Αντιγραφή Δεξιά -> Αριστερά: %d στοιχεία"
+#~ msgid "• Copy Right -> Left: %d items"
+#~ msgstr "• Αντιγραφή Δεξιά -> Αριστερά: %d στοιχεία"
 
-msgid "• Delete from Left: %d items"
-msgstr "• Διαγραφή από αριστερά: %d στοιχεία"
+#~ msgid "• Delete from Left: %d items"
+#~ msgstr "• Διαγραφή από αριστερά: %d στοιχεία"
 
-msgid "• Delete from Right: %d items"
-msgstr "• Διαγραφή από τα δεξιά: %d στοιχεία"
+#~ msgid "• Delete from Right: %d items"
+#~ msgstr "• Διαγραφή από τα δεξιά: %d στοιχεία"
 
 #: src/atbcmder/ui/main_window.py:3014
 msgid "… and %d more"
@@ -14545,8 +14471,8 @@ msgstr "… και %d ακόμη"
 msgid "← Copy Left"
 msgstr "← Αντιγραφή Αριστερά"
 
-msgid "← Copy Left / Delete Right"
-msgstr "← Αντιγραφή Αριστερά / Διαγραφή Δεξιά"
+#~ msgid "← Copy Left / Delete Right"
+#~ msgstr "← Αντιγραφή Αριστερά / Διαγραφή Δεξιά"
 
 msgid "← Copy to Left"
 msgstr "← Αντιγραφή αριστερά"
@@ -14607,10 +14533,8 @@ msgstr "⏳..."
 msgid "◀ Prev"
 msgstr "◀ Προηγ"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:107
-#: src/atbcmder/ui/universal_viewer/dialog.py:167
-msgid "◀ Prev (P)"
-msgstr "◀ Προηγούμενο (P)"
+#~ msgid "◀ Prev (P)"
+#~ msgstr "◀ Προηγούμενο (P)"
 
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
@@ -14624,13 +14548,13 @@ msgstr ""
 "έχεται να μην είναι προσβάσιμοι. Μεταβείτε στο Configuration → G"
 "rant Filesystem Access… για να το διορθώσετε."
 
-msgid ""
-"⚠ Full Disk Access not granted. Some folders may be inaccessible"
-". Go to Tools → Grant Filesystem Access… to fix this."
-msgstr ""
-"⚠ Δεν παρέχεται πλήρης πρόσβαση στο δίσκο. Ορισμένοι φάκελοι ενδ"
-"έχεται να μην είναι προσβάσιμοι. Μεταβείτε στα Εργαλεία → Εκχώρη"
-"ση πρόσβασης στο σύστημα αρχείων… για να το διορθώσετε."
+#~ msgid ""
+#~ "⚠ Full Disk Access not granted. Some folders may be inaccessible"
+#~ ". Go to Tools → Grant Filesystem Access… to fix this."
+#~ msgstr ""
+#~ "⚠ Δεν παρέχεται πλήρης πρόσβαση στο δίσκο. Ορισμένοι φάκελοι ενδ"
+#~ "έχεται να μην είναι προσβάσιμοι. Μεταβείτε στα Εργαλεία → Εκχώρη"
+#~ "ση πρόσβασης στο σύστημα αρχείων… για να το διορθώσετε."
 
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr ""
@@ -14665,9 +14589,8 @@ msgstr "🎉 Υποστήριξη Ανάπτυξης ATBCmder"
 msgid "🎵 Audio Playing"
 msgstr "🎵 Αναπαραγωγή ήχου"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:315
-msgid "💾 Save"
-msgstr "💾 Αποθήκευση"
+#~ msgid "💾 Save"
+#~ msgstr "💾 Αποθήκευση"
 
 msgid "💾 Save Left"
 msgstr "💾 Αποθήκευση Αριστερά"
@@ -14681,19 +14604,14 @@ msgstr "📎 Συνημμένα:"
 msgid "🔄 Re-compare"
 msgstr "🔄 Ξανασυγκρίνετε"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:120
-#: src/atbcmder/ui/universal_viewer/dialog.py:171
-msgid "🔍 Search (Ctrl+F)"
-msgstr "🔍 Αναζήτηση (Ctrl+F)"
+#~ msgid "🔍 Search (Ctrl+F)"
+#~ msgstr "🔍 Αναζήτηση (Ctrl+F)"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:308
-#: src/atbcmder/ui/connection_manager_dialog.py:497
-msgid "🔍 Test Connection"
-msgstr "🔍 Δοκιμή σύνδεσης"
+#~ msgid "🔍 Test Connection"
+#~ msgstr "🔍 Δοκιμή σύνδεσης"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:321
-msgid "🔗 Connect"
-msgstr "🔗 Σύνδεση"
+#~ msgid "🔗 Connect"
+#~ msgstr "🔗 Σύνδεση"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
@@ -15119,9 +15037,8 @@ msgstr "Ενεργοποίηση αναζήτησης με συντομογρα�
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Αντιστοίχιση κινεζικών ονομάτων με τα αρχικά ή το πλήρες πινγίν από οποιονδήποτε κινεζικό χαρακτήρα, π.χ. το «gz» βρίσκει το «2024工作总结.docx»"
 
-#: src/atbcmder/ui/options/page_fileview.py
-msgid "Trackpad Navigation"
-msgstr "Πλοήγηση με επιφάνεια αφής"
+#~ msgid "Trackpad Navigation"
+#~ msgstr "Πλοήγηση με επιφάνεια αφής"
 
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Swipe left/right with two fingers to go back/forward in folder history"
@@ -15993,38 +15910,31 @@ msgstr "Έληξε το χρονικό όριο του mdfind"
 msgid "Applications (*.app)"
 msgstr "Εφαρμογές (*.app)"
 
-#: src/atbcmder/ui/command_parser.py:148
-msgid "Command not found"
-msgstr "Η εντολή δεν βρέθηκε"
+#~ msgid "Command not found"
+#~ msgstr "Η εντολή δεν βρέθηκε"
 
-#: src/atbcmder/ui/command_parser.py:109
-msgid "Executed: %s"
-msgstr "Εκτελέστηκε: %s"
+#~ msgid "Executed: %s"
+#~ msgstr "Εκτελέστηκε: %s"
 
-#: src/atbcmder/ui/command_parser.py:144
-msgid "Exit code: %d"
-msgstr "Κωδικός εξόδου: %d"
+#~ msgid "Exit code: %d"
+#~ msgstr "Κωδικός εξόδου: %d"
 
-#: src/atbcmder/ui/command_parser.py:97
-msgid "Navigation failed: %s"
-msgstr "Η πλοήγηση απέτυχε: %s"
+#~ msgid "Navigation failed: %s"
+#~ msgstr "Η πλοήγηση απέτυχε: %s"
 
-#: src/atbcmder/ui/command_parser.py:99
-msgid "No navigation handler configured"
-msgstr "Δεν έχει ρυθμιστεί χειριστής πλοήγησης"
+#~ msgid "No navigation handler configured"
+#~ msgstr "Δεν έχει ρυθμιστεί χειριστής πλοήγησης"
 
-#: src/atbcmder/ui/command_parser.py:118
-msgid "Parse error: %s"
-msgstr "Σφάλμα ανάλυσης: %s"
+#~ msgid "Parse error: %s"
+#~ msgstr "Σφάλμα ανάλυσης: %s"
 
 #: src/atbcmder/ui/viewer.py:120
 #: src/atbcmder/ui/viewer.py:132
 msgid "Preview truncated (file exceeds size limit)."
 msgstr "Η προεπισκόπηση περικόπηκε (το αρχείο υπερβαίνει το όριο μεγέθους)."
 
-#: src/atbcmder/ui/command_parser.py:105
-msgid "Unknown command: %s"
-msgstr "Άγνωστη εντολή: %s"
+#~ msgid "Unknown command: %s"
+#~ msgstr "Άγνωστη εντολή: %s"
 
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/tar)"
@@ -16274,3 +16184,35 @@ msgstr "Εμφάνιση"
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
 msgstr "Καρτέλες"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:895
+#: src/atbcmder/ui/system_tools/system_status_panel.py:901
+#: src/atbcmder/ui/system_tools/system_status_panel.py:907
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1206
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1207
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1209
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1289
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1300
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1312
+msgid "%.1f GB"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Content plugins"
+msgstr ""
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+msgid "Duplicate Tab"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Packer plugins"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Search plugins"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_plugins.py:102
+msgid "Viewer plugins"
+msgstr ""

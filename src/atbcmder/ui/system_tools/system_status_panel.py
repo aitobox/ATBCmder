@@ -56,7 +56,7 @@ from PySide6.QtWidgets import (
 )
 import shiboken6
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_tokens import ensure_contrast
 from atbcmder.core.atbsys.bridge import AtbSysBridge
@@ -892,19 +892,19 @@ class SystemStatusPanel(QDialog):
 
         self.mem_used_title_label = QLabel(tr("Used:"))
         metrics_grid.addWidget(self.mem_used_title_label, 0, 0)
-        self.mem_used_label = QLabel("0.0 GB")
+        self.mem_used_label = QLabel(safe_tr("%.1f GB", 0.0))
         self.mem_used_label.setStyleSheet("font-weight: bold;")
         metrics_grid.addWidget(self.mem_used_label, 0, 1)
 
         self.mem_free_title_label = QLabel(tr("Free:"))
         metrics_grid.addWidget(self.mem_free_title_label, 0, 3)
-        self.mem_free_label = QLabel("0.0 GB")
+        self.mem_free_label = QLabel(safe_tr("%.1f GB", 0.0))
         self.mem_free_label.setStyleSheet("font-weight: bold;")
         metrics_grid.addWidget(self.mem_free_label, 0, 4)
 
         self.mem_total_title_label = QLabel(tr("Total:"))
         metrics_grid.addWidget(self.mem_total_title_label, 1, 0)
-        self.mem_total_label = QLabel("0.0 GB")
+        self.mem_total_label = QLabel(safe_tr("%.1f GB", 0.0))
         metrics_grid.addWidget(self.mem_total_label, 1, 1)
 
         self.mem_swap_title_label = QLabel(tr("Swap / Pressure:"))
@@ -1203,10 +1203,10 @@ class SystemStatusPanel(QDialog):
         self.mem_bar.setValue(mem_int)
         self._style_progress_bar(self.mem_bar, mem_pct)
 
-        self.mem_used_label.setText(f"{snap.memory.used_gb:.1f} GB" if snap.memory.available else tr("Unknown"))
-        self.mem_total_label.setText(f"{snap.memory.total_gb:.1f} GB" if snap.memory.available else tr("Unknown"))
+        self.mem_used_label.setText(safe_tr("%.1f GB", snap.memory.used_gb) if snap.memory.available else tr("Unknown"))
+        self.mem_total_label.setText(safe_tr("%.1f GB", snap.memory.total_gb) if snap.memory.available else tr("Unknown"))
         free_gb = max(0.0, snap.memory.total_gb - snap.memory.used_gb)
-        self.mem_free_label.setText(f"{free_gb:.1f} GB")
+        self.mem_free_label.setText(safe_tr("%.1f GB", free_gb))
 
         pressure_str = snap.memory.pressure.lower()
         if not snap.memory.available:
@@ -1286,7 +1286,7 @@ class SystemStatusPanel(QDialog):
 
             # Total
             item_tot = self.disk_table.item(row, 1)
-            tot_txt = f"{d.total_gb:.1f} GB"
+            tot_txt = safe_tr("%.1f GB", d.total_gb)
             if item_tot is None:
                 item_tot = NumericTableWidgetItem(tot_txt)
                 item_tot.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
@@ -1297,7 +1297,7 @@ class SystemStatusPanel(QDialog):
 
             # Used
             item_used = self.disk_table.item(row, 2)
-            used_txt = f"{d.used_gb:.1f} GB"
+            used_txt = safe_tr("%.1f GB", d.used_gb)
             if item_used is None:
                 item_used = NumericTableWidgetItem(used_txt)
                 item_used.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
@@ -1309,7 +1309,7 @@ class SystemStatusPanel(QDialog):
             # Free
             free_gb = max(0.0, d.free_gb if d.free_gb is not None else d.total_gb - d.used_gb)
             item_free = self.disk_table.item(row, 3)
-            free_txt = f"{free_gb:.1f} GB"
+            free_txt = safe_tr("%.1f GB", free_gb)
             if item_free is None:
                 item_free = NumericTableWidgetItem(free_txt)
                 item_free.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)

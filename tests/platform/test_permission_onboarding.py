@@ -271,8 +271,6 @@ def test_permission_dialog_i18n_multilingual():
         "Opens a floating panel with the ATBCmder icon.\nDrag the icon into the Full Disk Access list in System Settings\nto grant permission without clicking [+].",
         "Full Disk Access Granted ✓",
         "Grant Access to Home Directory (~)",
-        "Recommended: Unlocks your entire Home folder (Desktop, Downloads, Documents, Pictures, etc.) in one click!",
-        "Home Directory Access Granted ✓",
         "<i>✓ Full Disk Access is already granted. If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>",
         "<i>Full Disk Access is a macOS permission for protected user data. After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> for the permission to take effect.</i>",
         "Restart ATBCmder Now",

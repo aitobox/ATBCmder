@@ -262,8 +262,6 @@ def test_technical_terminology_translations():
         assert "桌子" not in tr("No Table Selected")
         assert tr("Property") == "属性"
         assert "财产" not in tr("Property")
-        assert tr("Height:") == "高度："
-        assert "身高" not in tr("Height:")
         assert tr("Cannot modify right file: read-only protection active") == "无法修改右侧文件：只读保护已激活"
         assert "正确的文件" not in tr("Cannot modify right file: read-only protection active")
         assert tr("%d cells (%d code, %d markdown)") == "%d 个单元格（%d 个代码，%d 个 Markdown）"
@@ -283,8 +281,6 @@ def test_technical_terminology_translations():
         assert "桌子" not in tr("No Table Selected")
         assert tr("Property") == "屬性"
         assert "財產" not in tr("Property")
-        assert tr("Height:") == "高度："
-        assert "身高" not in tr("Height:")
         assert tr("Cannot modify right file: read-only protection active") == "無法修改右側檔案：唯讀保護已啟用"
         assert "正確" not in tr("Cannot modify right file: read-only protection active")
         assert tr("%d cells (%d code, %d markdown)") == "%d 個儲存格（%d 個程式碼，%d 個 Markdown）"
@@ -294,10 +290,6 @@ def test_technical_terminology_translations():
         assert tr("iCloud Drive") == "iCloud 雲端硬碟"
         assert tr("Drive and Volume Selector") == "磁碟與磁碟區選擇器"
         assert "音量" not in tr("Drive and Volume Selector")
-        assert tr("Elevated Operation") == "提權操作"
-        assert "高架" not in tr("Elevated Operation")
-        assert tr("Mole Bridge Unavailable") == "特權服務橋接不可用"
-        assert "鼴鼠" not in tr("Mole Bridge Unavailable")
     finally:
         change_language("en")
 

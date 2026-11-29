@@ -483,3 +483,14 @@ tr("File Properties")
 tr("Combine Files")
 tr("Split File")
 tr("Copy File Details")
+
+# Strings translated through a variable outside the command registry.
+# Hotkey editor fallback name for cm_DuplicateTab, which has no description.
+tr("Duplicate Tab")
+# atbcmder.vfs.sftp_fsspec.HOST_KEY_MISMATCH_MSG
+tr(
+    "WARNING: the SSH host key for '{host}' does not match the key saved in "
+    "~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be "
+    "intercepting the connection, so it was aborted. If the server key was "
+    "changed on purpose, remove the old entry from known_hosts and reconnect."
+)

@@ -9,6 +9,9 @@ from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox,
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.i18n import tr
 
+# Plugin list tabs, in the order of their captions in retranslate_ui().
+_PLUGIN_KINDS = ("DSX", "WCX", "WDX", "WFX", "WLX")
+
 
 class PluginsPage(BaseOptionsPage):
     """Plugin management options page."""
@@ -56,11 +59,8 @@ class PluginsPage(BaseOptionsPage):
 
         # Plugin lists tabs
         self._tabs = QTabWidget()
-        self._tabs.addTab(self._make_plugin_tab(), "DSX")
-        self._tabs.addTab(self._make_plugin_tab(), "WCX")
-        self._tabs.addTab(self._make_plugin_tab(), "WDX")
-        self._tabs.addTab(self._make_plugin_tab(), "WFX")
-        self._tabs.addTab(self._make_plugin_tab(), "WLX")
+        for _ in _PLUGIN_KINDS:
+            self._tabs.addTab(self._make_plugin_tab(), "")
         layout.addWidget(self._tabs)
         layout.addStretch()
 
@@ -98,6 +98,10 @@ class PluginsPage(BaseOptionsPage):
 
     def retranslate_ui(self) -> None:
         self._gen_group.setTitle(tr("General Plugin Settings"))
+        captions = (tr("Search plugins"), tr("Packer plugins"), tr("Content plugins"),
+                    tr("File system plugins"), tr("Viewer plugins"))
+        for index, (caption, kind) in enumerate(zip(captions, _PLUGIN_KINDS, strict=True)):
+            self._tabs.setTabText(index, f"{caption} ({kind})")
         self._filename_label.setText(tr("Filename style:"))
         self._filename_combo.blockSignals(True)
         try:

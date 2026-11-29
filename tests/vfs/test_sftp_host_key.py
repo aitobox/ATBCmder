@@ -213,3 +213,10 @@ def test_mismatch_message_translated_in_all_locales() -> None:
         for ph in ("{host}", "{key_type}", "{fp}"):
             assert ph in translated, (mo, ph)
         translated.format(host="h", key_type="k", fp="f")
+
+
+def test_mismatch_message_is_in_the_template() -> None:
+    from scripts.mine_translations import parse_po
+
+    pot = Path(sftp_fsspec.__file__).resolve().parents[1] / "locale" / "atbcmder.pot"
+    assert sftp_fsspec.HOST_KEY_MISMATCH_MSG in parse_po(pot)

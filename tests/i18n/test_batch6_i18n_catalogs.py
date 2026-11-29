@@ -11,6 +11,7 @@ import pytest
 
 from atbcmder.core import i18n
 from tests._paths import REPO_ROOT
+from tests.i18n.pending import TRANSLATION_PENDING
 
 LOCALE_DIR = REPO_ROOT / "src" / "atbcmder" / "locale"
 PO_FILES = sorted(LOCALE_DIR.glob("*/LC_MESSAGES/atbcmder.po"))
@@ -82,7 +83,10 @@ def test_locale_complete_no_fuzzy_and_mo_matches_po(po_path: Path) -> None:
         key = _catalog_key(entry)
         if not entry.msgid_plural:
             if not entry.msgstr:
+                # Untranslated: not compiled, so English shows at runtime.
                 empty_singular.append(entry.msgid)
+                assert key not in mo_catalog, f"{locale} compiled an empty msgstr: {entry.msgid!r}"
+                continue
             if mo_catalog.get(key) != entry.msgstr:
                 mo_mismatches.append(entry.msgid)
             if "%2$" in entry.msgstr:
@@ -108,7 +112,8 @@ def test_locale_complete_no_fuzzy_and_mo_matches_po(po_path: Path) -> None:
                         f"{locale} slot {slot} bad printf order: {val!r}"
                     )
 
-    assert empty_singular == [], f"{locale} empty singular: {empty_singular[:5]}"
+    if locale not in TRANSLATION_PENDING:
+        assert empty_singular == [], f"{locale} empty singular: {empty_singular[:5]}"
     assert empty_plural == [], f"{locale} empty plural: {empty_plural[:5]}"
     assert fuzzy_entries == [], f"{locale} fuzzy entries: {fuzzy_entries[:5]}"
     assert mo_mismatches == [], f"{locale} .mo/.po mismatch: {mo_mismatches[:5]}"

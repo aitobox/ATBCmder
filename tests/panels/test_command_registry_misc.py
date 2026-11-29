@@ -15,7 +15,6 @@ import pytest
 import atbcmder.core.commands  # noqa: F401  (registers all stubs)
 from atbcmder.core.cmd_registry import CommandRegistry, get_registry
 from tests._paths import REPO_ROOT
-from tests.i18n.pending import TRANSLATION_PENDING
 
 SRC = REPO_ROOT / "src" / "atbcmder"
 
@@ -63,8 +62,6 @@ def test_new_stub_descriptions_are_translated_in_all_locales() -> None:
     locale_dir = SRC / "locale"
     gaps: list[str] = []
     for po in sorted(locale_dir.glob("*/LC_MESSAGES/atbcmder.po")):
-        if po.parent.parent.name in TRANSLATION_PENDING:
-            continue
         text = po.read_text(encoding="utf-8")
         for d in descs:
             m = re.search(r'^msgid "%s"\nmsgstr "(.*)"$' % re.escape(d), text, re.M)

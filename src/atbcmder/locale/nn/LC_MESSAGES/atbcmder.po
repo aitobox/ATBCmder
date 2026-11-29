@@ -452,7 +452,7 @@ msgid "(unknown)"
 msgstr "(ukjent)"
 
 msgid "--- Separator ---"
-msgstr ""
+msgstr "--- Skiljeteikn ---"
 
 msgid "..."
 msgstr "..."
@@ -1272,7 +1272,7 @@ msgstr "Er du sikker på at du vil avslutte prosessen '%1' (PID: %2)?"
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
-msgstr ""
+msgstr "Argument:"
 
 msgid "Arrow"
 msgstr "Pil"
@@ -1574,7 +1574,7 @@ msgstr "Begynnelse (navnet må begynne med det første tegnet)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 msgid "Benchmark"
-msgstr ""
+msgstr "Yteevnetest"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "Binær sammenligningsmodus: redigering og sammenslåing deaktivert."
@@ -1647,6 +1647,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Nettlesaren er opna. Gje tilgang i nettlesaren for å autorisere "
+"ATBCmder."
 
 msgid "Browse…"
 msgstr "Bla gjennom..."
@@ -2257,7 +2259,7 @@ msgid "Cloud"
 msgstr "Sky"
 
 msgid "Cloud Drive"
-msgstr ""
+msgstr "Skylagring"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -2514,7 +2516,7 @@ msgstr "Konfidensielt stempel"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "Konfigurer favorittmapper"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -4041,7 +4043,7 @@ msgstr "Diskanalyserapport lagret til:\n%1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:72
 msgid "Disk benchmark"
-msgstr ""
+msgstr "Yteevnetest av disk"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Disk images"
@@ -4149,11 +4151,11 @@ msgstr "Dobbeltklikk for å redigere"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Dobbeltklikk for å gjere panela like høge (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Dobbeltklikk for å gjere panela like breie (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4294,7 +4296,7 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
-msgstr ""
+msgstr "Dobbel vising"
 
 msgid "Dual-Panel Basics"
 msgstr "Grunnleggende om to paneler"
@@ -4318,7 +4320,7 @@ msgstr "Duplikater"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Dupliser fana"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
@@ -4326,15 +4328,15 @@ msgstr "Finner ikke EPUB-fil: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr ""
+msgstr "Attverande tid: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Attverande tid: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
-msgstr ""
+msgstr "Attverande tid: ikkje tilgjengeleg"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:124
 #: src/atbcmder/ui/universal_viewer/image_panel.py:215
@@ -4458,7 +4460,7 @@ msgstr "Rediger Angre"
 #: src/atbcmder/ui/editor/window.py:316
 #: src/atbcmder/ui/editor/window.py:1084
 msgid "Editor"
-msgstr ""
+msgstr "Redigeringsprogram"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
@@ -5035,7 +5037,7 @@ msgstr "F9 Oppdater"
 #~ msgstr "MISLYKKES"
 
 msgid "FILTER"
-msgstr ""
+msgstr "FILTER"
 
 #~ msgid "FOR AUDIT ONLY / 仅供审核使用"
 #~ msgstr "KUN FOR REVISJON / 仅供审核使用"
@@ -5426,7 +5428,7 @@ msgid "Files: %s, Dirs: %s, Size: ??? (???)"
 msgstr "Filer: %s, Dirs: %s, Størrelse: ??? (???)"
 
 msgid "Filter"
-msgstr ""
+msgstr "Filter"
 
 #: src/atbcmder/ui/options/page_operations.py:156
 msgid "Filter & Verification"
@@ -5496,7 +5498,7 @@ msgid "Filter videos..."
 msgstr "Filtrer videoer..."
 
 msgid "Filter:"
-msgstr ""
+msgstr "Filter:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -5661,7 +5663,7 @@ msgstr "Flat View (Brench View)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:50
 msgid "Flat View Selection"
-msgstr ""
+msgstr "Utval i flat vising"
 
 #: src/atbcmder/ui/options/page_toolbar.py:184
 msgid "Flat buttons"
@@ -6237,7 +6239,7 @@ msgstr "Hashing fullført."
 
 #: src/atbcmder/ui/checksum_dlg.py:149
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Reknar ut kontrollsum: %s"
 
 msgid "Heal"
 msgstr "Helbred"
@@ -6274,11 +6276,11 @@ msgstr "Hjelp — ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr ""
+msgstr "Heks (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
-msgstr ""
+msgstr "Heksvising"
 
 msgid "Hide Details..."
 msgstr "Gøym detaljar …"
@@ -6523,7 +6525,7 @@ msgstr "Indeks"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: src/atbcmder/ui/dialogs.py:77 src/atbcmder/ui/dialogs.py:119
 msgid "Initializing..."
@@ -6951,12 +6953,12 @@ msgstr "Live-synkroniseringsintervall:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Linje %d, kol. %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Linje %d/%d, kol. %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7173,7 +7175,7 @@ msgstr "Kople til nettverksstasjon"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr ""
+msgstr "Merk"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
@@ -7232,7 +7234,7 @@ msgstr "MarkExtension fjern merket"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:177
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "Merk alle (minus)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
@@ -7256,7 +7258,7 @@ msgstr "Samanlikn starten"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr ""
+msgstr "Skil mellom store og små bokstavar"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -7380,7 +7382,7 @@ msgstr "Slå sammen alle"
 #: src/atbcmder/ui/quick_view_panel.py:89
 #: src/atbcmder/ui/quick_view_panel.py:261
 msgid "Metadata"
-msgstr ""
+msgstr "Metadata"
 
 #: src/atbcmder/ui/options/page_toolbar.py:611
 msgid "Middle Toolbar"
@@ -7461,7 +7463,7 @@ msgid "Mosaic"
 msgstr "Mosaikk"
 
 msgid "Mount Point"
-msgstr ""
+msgstr "Monteringspunkt"
 
 msgid "Mounted Volume"
 msgstr "Montert volum"
@@ -7607,17 +7609,17 @@ msgstr "&Multi-omdøyping"
 
 #: src/atbcmder/ui/main_window.py:5024
 msgid "Multi-Rename"
-msgstr ""
+msgstr "Gje nytt namn til fleire"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
-msgstr ""
+msgstr "Gruppe for fleirnamneendring"
 
 #: src/atbcmder/ui/multi_rename.py:29 src/atbcmder/ui/multi_rename.py:319
 #: src/atbcmder/ui/options/page_hotkeys.py:286
 #: src/atbcmder/ui/options/page_hotkeys.py:605
 msgid "Multi-Rename Tool"
-msgstr ""
+msgstr "Verktøy for fleirnamneendring"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:195
 msgid "Multi-rename tool"
@@ -8106,7 +8108,7 @@ msgid "None"
 msgstr "Ingen"
 
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: src/atbcmder/ui/archive_dlg.py:275 src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -8146,7 +8148,7 @@ msgstr "Legg merke til"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8190,11 +8192,11 @@ msgid "Off"
 msgstr "Av"
 
 msgid "Offset: %.1f MB / %.1f MB"
-msgstr ""
+msgstr "Posisjon: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
-msgstr ""
+msgstr "Posisjon: 0"
 
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "Old Name"
@@ -8887,7 +8889,7 @@ msgid "Path Not Found"
 msgstr "Banen ble ikke funnet"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Stigen finst og er ikkje ei mappe: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -8917,7 +8919,7 @@ msgstr "Mønster:"
 #: src/atbcmder/ui/dialogs.py:201
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:382
 msgid "Pause"
-msgstr ""
+msgstr "Pause"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:343
 msgid "Pause Copy Operation"
@@ -9078,7 +9080,7 @@ msgstr "Polling-intervall (sekunder):"
 #: src/atbcmder/ui/connection_manager_dialog.py:130
 #: src/atbcmder/ui/network_connection_dialog.py:85
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 msgid "Portrait Beautify"
 msgstr "Portrett Forskjønn"
@@ -9599,7 +9601,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Regex"
 
 msgid "Regular Expression"
 msgstr "Regulært uttrykk"
@@ -10292,7 +10294,7 @@ msgid "Saved"
 msgstr "Lagret"
 
 msgid "Saved %0.1f%%"
-msgstr ""
+msgstr "Spart %0.1f%%"
 
 msgid "Saved %s"
 msgstr "Lagret %s"
@@ -10308,7 +10310,7 @@ msgid "Scan Anyway"
 msgstr "Skann uansett"
 
 msgid "Scan System"
-msgstr ""
+msgstr "Skann systemet"
 
 msgid "Scan again before continuing."
 msgstr "Skann på nytt før du held fram."
@@ -10373,11 +10375,11 @@ msgstr "Skjemadefinisjon (DDL) vises her."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:382
 msgid "Script Manager"
-msgstr ""
+msgstr "Skripthandsamar"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:292
 msgid "Script manager"
-msgstr ""
+msgstr "Skripthandsamar"
 
 #: src/atbcmder/ui/viewer.py:117 src/atbcmder/ui/options/page_hotkeys.py:74
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:268
@@ -11014,11 +11016,11 @@ msgstr "Send med e-post"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:94
 msgid "Sensitive"
-msgstr ""
+msgstr "Sensitiv"
 
 #: src/atbcmder/ui/options/page_toolbar.py:239
 msgid "Separator"
-msgstr ""
+msgstr "Skiljeteikn"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:987
@@ -11808,7 +11810,7 @@ msgstr ""
 "er framleis alt innhald. 1 KB = 1024 byte."
 
 msgid "Smart"
-msgstr ""
+msgstr "Smart"
 
 msgid "Smart Box"
 msgstr "Smart boks"
@@ -12056,7 +12058,7 @@ msgstr "Regneark"
 #: src/atbcmder/ui/split_link_dlg.py:368
 #: src/atbcmder/ui/options/page_hotkeys.py:88
 msgid "Start"
-msgstr ""
+msgstr "Start"
 
 msgid "Start Archive Operation"
 msgstr "Start Arkivering"
@@ -12093,7 +12095,7 @@ msgstr "Starter avinstallering av %1..."
 
 #: src/atbcmder/ui/main_window.py:4660
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 msgid "Step %d / %d"
 msgstr "Trinn %d / %d"
@@ -12149,7 +12151,7 @@ msgstr "Strekk bilde"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:90
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Forminsk berre store"
 
 #: src/atbcmder/ui/options/page_viewer.py:157
 msgid "Stretch images"
@@ -12530,7 +12532,7 @@ msgstr "TabsPopup"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Tag"
-msgstr ""
+msgstr "Etikett"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:378
 msgid "Tag Expand"
@@ -12579,7 +12581,7 @@ msgstr "Terminalkonfigurasjon"
 #: src/atbcmder/ui/terminal_widget.py:70
 #: src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Terminate Process"
 msgstr "Avslutt prosess"
@@ -12591,7 +12593,7 @@ msgstr "Avslutt prosess (SIGTERM)"
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
 msgid "Test"
-msgstr ""
+msgstr "Test"
 
 #: src/atbcmder/ui/main_window.py:4108 src/atbcmder/ui/main_window.py:4115
 #: src/atbcmder/ui/main_window.py:4122
@@ -13069,7 +13071,7 @@ msgid "Total:"
 msgstr "Totalt:"
 
 msgid "Touch-up / Healing"
-msgstr ""
+msgstr "Retusjering"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:93
 msgid "Transfer Left"
@@ -13176,7 +13178,7 @@ msgstr "Spredningsvisning på to sider"
 #: src/atbcmder/ui/main_window.py:4660 src/atbcmder/core/tree_model.py:137
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #~ msgid ""
 #~ "Type any matching letters directly in the panel, select Commands"
@@ -13196,7 +13198,7 @@ msgid "Type here to preview custom text..."
 msgstr "Skriv her for å forhåndsvise tilpasset tekst..."
 
 msgid "Type:"
-msgstr ""
+msgstr "Type:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:391
 msgid "UI SetFont"
@@ -13271,7 +13273,7 @@ msgid "Uninstalling %1 (%2 / %3 items)..."
 msgstr "Avinstallerer %1 (%2 / %3 elementer)..."
 
 msgid "Universal File Viewer"
-msgstr ""
+msgstr "Universell filvisar"
 
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
@@ -13541,7 +13543,7 @@ msgstr "Versjon:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
@@ -13879,10 +13881,10 @@ msgstr "Vil du overskrive den?"
 #: src/atbcmder/ui/universal_viewer/dialog.py:89
 #: src/atbcmder/ui/universal_viewer/dialog.py:161
 msgid "Wrap (Alt+W)"
-msgstr ""
+msgstr "Bryt linjer (Alt+W)"
 
 msgid "Wrap (⌥W)"
-msgstr ""
+msgstr "Bryt linjer (⌥W)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
@@ -14061,7 +14063,7 @@ msgid "[Warning: %d paths permission denied]"
 msgstr "[Advarsel: %d baner tillatelse nektet]"
 
 msgid "bytes"
-msgstr ""
+msgstr "byte"
 
 #: src/atbcmder/ui/options/page_packer.py:104
 msgid "bzip2 path:"
@@ -14285,7 +14287,7 @@ msgstr "⏮ Først"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Lastar inn... (%0.1f MB)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -15919,7 +15921,7 @@ msgstr "Følg utsjånaden i macOS, eller bruk alltid lyst eller mørkt. Gjeld fo
 #: src/atbcmder/ui/options/page_general.py:106
 #: src/atbcmder/ui/options/page_general.py:211
 msgid "System"
-msgstr ""
+msgstr "System"
 
 #: src/atbcmder/ui/main_window_menus.py:859
 msgid "Favorites"
@@ -15944,24 +15946,24 @@ msgstr "Faner"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Innhaldspluginar"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Dupliser fana"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Pakkepluginar"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Søkjepluginar"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Visingspluginar"

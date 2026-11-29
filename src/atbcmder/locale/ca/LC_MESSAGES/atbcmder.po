@@ -29,15 +29,15 @@ msgstr "% del total"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
-msgstr ""
+msgstr "%.1f KB (%s bytes)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:31
 msgid "%.2f GB (%s bytes)"
-msgstr ""
+msgstr "%.2f GB (%s bytes)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
-msgstr ""
+msgstr "%.2f MB (%s bytes)"
 
 msgid "%1 Cores"
 msgstr "%1 nuclis"
@@ -158,7 +158,7 @@ msgid "%s Used"
 msgstr "%s utilitzat"
 
 msgid "%s bytes (%s)"
-msgstr ""
+msgstr "%s bytes (%s)"
 
 msgid "%s: %s (%s)"
 msgstr "%s: %s (%s)"
@@ -1077,7 +1077,7 @@ msgid "Analyzing disk usage..."
 msgstr "S'està analitzant l'ús del disc..."
 
 msgid "Angle:"
-msgstr ""
+msgstr "Angle:"
 
 msgid "Annotate"
 msgstr "Anotar"
@@ -1668,7 +1668,7 @@ msgstr ""
 msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
-msgstr ""
+msgstr "S'ha obert el navegador. Doneu-hi accés per autoritzar l'ATBCmder."
 
 msgid "Browse…"
 msgstr "Navega…"
@@ -1728,7 +1728,7 @@ msgid "CR (Classic Mac)"
 msgstr "CR (Mac clàssic)"
 
 msgid "CRC / Mode"
-msgstr ""
+msgstr "CRC / Mode"
 
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
@@ -2292,7 +2292,7 @@ msgid "Cloud"
 msgstr "Núvol"
 
 msgid "Cloud Drive"
-msgstr ""
+msgstr "Emmagatzematge al núvol"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -2313,7 +2313,7 @@ msgid "Color Theme"
 msgstr "Tema de color"
 
 msgid "Color:"
-msgstr ""
+msgstr "Color:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:221
 msgid "Colors configuration"
@@ -4183,7 +4183,7 @@ msgstr "El document està buit."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
-msgstr ""
+msgstr "Documents"
 
 msgid "Don't Save"
 msgstr "No deseu"
@@ -4204,11 +4204,11 @@ msgstr "Feu doble clic per editar"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Feu doble clic per igualar l'alçada dels plafons (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Feu doble clic per igualar l'amplada dels plafons (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4379,7 +4379,7 @@ msgstr "Duplicats"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Duplica la pestanya"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
@@ -4387,15 +4387,15 @@ msgstr "No s'ha trobat el fitxer EPUB: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr ""
+msgstr "Temps restant: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Temps restant: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
-msgstr ""
+msgstr "Temps restant: no disponible"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:124
 #: src/atbcmder/ui/universal_viewer/image_panel.py:215
@@ -4442,11 +4442,11 @@ msgstr "Edita Cerca següent"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:40
 msgid "Edit Find Previous"
-msgstr ""
+msgstr "Cerca l'anterior"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:852
 msgid "Edit Hotkey"
-msgstr ""
+msgstr "Edita la drecera"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:180
 msgid "Edit Script"
@@ -4458,7 +4458,7 @@ msgstr "Edita Selecciona-ho tot"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:178
 msgid "Edit as Plain Text"
-msgstr ""
+msgstr "Edita com a text pla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:79
 msgid "Edit file"
@@ -4483,7 +4483,7 @@ msgstr "Edita: no s'ha trobat cap gestor"
 #: src/atbcmder/ui/network_sidebar.py:72
 #: src/atbcmder/ui/options/page_hotkeys.py:594
 msgid "Edit..."
-msgstr ""
+msgstr "Edita..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:80
 msgid "EditCopy"
@@ -4519,18 +4519,18 @@ msgstr "EditUndo"
 #: src/atbcmder/ui/editor/window.py:316
 #: src/atbcmder/ui/editor/window.py:1084
 msgid "Editor"
-msgstr ""
+msgstr "Editor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
-msgstr ""
+msgstr "Configuració de l'editor"
 
 msgid "Edit…"
 msgstr "Edita..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:88
 msgid "Eject"
-msgstr ""
+msgstr "Expulsa"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:183
 msgid "Eject Disk"
@@ -4552,15 +4552,15 @@ msgstr "Directori buit"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:188
 msgid "Enable AI fallback"
-msgstr ""
+msgstr "Activa la reserva amb IA"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:184
 msgid "Enable Maximize Window"
-msgstr ""
+msgstr "Permet maximitzar la finestra"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:185
 msgid "Enable Minimize Window"
-msgstr ""
+msgstr "Permet minimitzar la finestra"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:186
 msgid "Enable Restore Window"
@@ -4572,7 +4572,7 @@ msgstr "Activa el filtre semàntic"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:187
 msgid "Enable command templates"
-msgstr ""
+msgstr "Activa les plantilles d'ordres"
 
 #: src/atbcmder/ui/options/page_log.py:155
 msgid "Enable size-based log rotation"
@@ -4600,7 +4600,7 @@ msgstr "Error de codificació"
 
 #: src/atbcmder/ui/options/page_packer.py:110
 msgid "Encrypt archive header"
-msgstr ""
+msgstr "Xifra la capçalera de l'arxiu"
 
 msgid "Encrypted Credentials"
 msgstr "Credencials xifrades"
@@ -4614,7 +4614,7 @@ msgstr "Final (l'últim caràcter abans d'un punt escrit . ha de coincidir)"
 
 #: src/atbcmder/ui/main_window.py:2996
 msgid "Enter Spotlight query:"
-msgstr ""
+msgstr "Introduïu la consulta de Spotlight:"
 
 #: src/atbcmder/ui/paste_rename_dialog.py
 msgid "Enter a valid file name without path separators."
@@ -4625,11 +4625,11 @@ msgstr "Introduïu una mida mínima de fitxer vàlida."
 
 #: src/atbcmder/ui/main_window.py:3871
 msgid "Enter filename:"
-msgstr ""
+msgstr "Introduïu el nom del fitxer:"
 
 #: src/atbcmder/ui/main_window.py:3476
 msgid "Enter folder name:"
-msgstr ""
+msgstr "Introduïu el nom de la carpeta:"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:378
 msgid "Enter line number (1-%d):"
@@ -4687,7 +4687,7 @@ msgstr "Introduïu un patró de comodí (p. ex., *.txt):"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:109
 msgid "Equal"
-msgstr ""
+msgstr "Iguals"
 
 msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
 msgstr "Igual al camí del panell oposat.\n\nDrecera: Ctrl+="
@@ -4705,7 +4705,7 @@ msgstr "Igual al camí del panell oposat.\n\nDrecera: Ctrl+="
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
 #: src/atbcmder/ui/editor/window.py:400
 msgid "Error"
-msgstr ""
+msgstr "Error"
 
 #: src/atbcmder/ui/properties_dlg.py:214
 msgid "Error Applying Permissions"
@@ -4713,19 +4713,19 @@ msgstr "Error en aplicar els permisos"
 
 #: src/atbcmder/ui/main_window.py:3607
 msgid "Error Creating %s"
-msgstr ""
+msgstr "Error en crear %s"
 
 #: src/atbcmder/ui/checksum_dlg.py:200
 msgid "Error Reading File"
-msgstr ""
+msgstr "Error en llegir el fitxer"
 
 #: src/atbcmder/ui/main_window.py:5751
 msgid "Error Running Command"
-msgstr ""
+msgstr "Error en executar l'ordre"
 
 #: src/atbcmder/ui/checksum_dlg.py:182
 msgid "Error Saving File"
-msgstr ""
+msgstr "Error en desar el fitxer"
 
 #: src/atbcmder/ui/upgrade_dialog.py:132
 msgid "Error checking for updates:"
@@ -4765,11 +4765,11 @@ msgstr "Error de renderització: %s"
 #~ msgstr "Error:"
 
 msgid "Error: %1"
-msgstr ""
+msgstr "Error: %1"
 
 #: src/atbcmder/ui/file_panel.py:1493
 msgid "Error: %s"
-msgstr ""
+msgstr "Error: %s"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
@@ -4777,7 +4777,7 @@ msgstr "Coincidència de nom exacte"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:187
 msgid "Exchange Panels"
-msgstr ""
+msgstr "Intercanvia els plafons"
 
 msgid ""
 "Exchange directories, tabs, and selection state between left and"
@@ -4871,7 +4871,7 @@ msgstr "Sortir de l'aplicació"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:191
 msgid "Exit Application Gracefully"
-msgstr ""
+msgstr "Surt de l'aplicació correctament"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:42
 msgid "Exit Viewer"
@@ -4897,7 +4897,7 @@ msgstr "Amplieu tots els directoris"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:162
 msgid "Expand All in Directory Hotlist"
-msgstr ""
+msgstr "Expandeix-ho tot a les carpetes preferides"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:468
 msgid "Expand Tag"
@@ -4966,7 +4966,7 @@ msgstr "Exportació correcta"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
-msgstr ""
+msgstr "Exporta la configuració a un fitxer"
 
 msgid "Export to CSV..."
 msgstr "Exporta a CSV..."
@@ -4976,7 +4976,7 @@ msgstr "S'han exportat %d elements correctament a:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
-msgstr ""
+msgstr "Ext"
 
 #: src/atbcmder/ui/main_window.py:2045
 msgid "Extension"
@@ -4992,7 +4992,7 @@ msgstr "Extern"
 
 #: src/atbcmder/ui/options/page_packer.py:100
 msgid "External Archive Programs"
-msgstr ""
+msgstr "Programes d'arxiu externs"
 
 #: src/atbcmder/ui/permission_onboarding.py:138
 msgid "External Disks Access Granted ✓"
@@ -5010,7 +5010,7 @@ msgstr "Comandament extern"
 
 #: src/atbcmder/ui/options/page_log.py:168
 msgid "External command line execution"
-msgstr ""
+msgstr "Execució de la línia d'ordres externa"
 
 msgid "Extract"
 msgstr "Extracte"
@@ -5026,11 +5026,11 @@ msgstr "Extreu fitxers per arrossegar i deixar anar"
 #: src/atbcmder/ui/options/page_hotkeys.py:194
 #: src/atbcmder/ui/options/page_hotkeys.py:195
 msgid "Extract Files from Archive"
-msgstr ""
+msgstr "Extreu els fitxers de l'arxiu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:100
 msgid "Extract files from archive"
-msgstr ""
+msgstr "Extreu els fitxers de l'arxiu"
 
 #: src/atbcmder/ui/main_window.py:1974
 msgid "Extract here..."
@@ -5053,7 +5053,7 @@ msgstr "S'està extraient l'arxiu..."
 
 #: src/atbcmder/ui/archive_dlg.py:174
 msgid "Extraction completed successfully."
-msgstr ""
+msgstr "L'extracció s'ha completat correctament."
 
 #~ msgid "F&avorites"
 #~ msgstr "Preferits"
@@ -5309,7 +5309,7 @@ msgstr "Configuració d'operacions de fitxers"
 
 #: src/atbcmder/ui/options/page_operations.py:23
 msgid "File Ops"
-msgstr ""
+msgstr "Operacions amb fitxers"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:600
 msgid "File Panel"
@@ -5760,7 +5760,7 @@ msgstr "Gira horitzontal"
 #~ msgstr "Flip V"
 
 msgid "Flip Vertical"
-msgstr ""
+msgstr "Inverteix verticalment"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:214
 msgid "Focus Command Line"
@@ -5839,11 +5839,11 @@ msgstr "Mida de la lletra:"
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
 msgid "Font:"
-msgstr ""
+msgstr "Tipus de lletra:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Fonts"
-msgstr ""
+msgstr "Tipus de lletra"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:231
 msgid "Fonts configuration"
@@ -5987,7 +5987,7 @@ msgstr "GUISettings"
 #: src/atbcmder/ui/options/page_general.py:12
 #: src/atbcmder/ui/options/page_tabs.py:15
 msgid "General"
-msgstr ""
+msgstr "General"
 
 #: src/atbcmder/ui/options/page_general.py:90
 msgid "General Layout"
@@ -6307,7 +6307,7 @@ msgstr "Hashing completat."
 
 #: src/atbcmder/ui/checksum_dlg.py:149
 msgid "Hashing: %s"
-msgstr ""
+msgstr "S'està calculant la suma de verificació: %s"
 
 msgid "Heal"
 msgstr "Curar"
@@ -6344,7 +6344,7 @@ msgstr "Ajuda — ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr ""
+msgstr "Hexadecimal (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
@@ -7029,12 +7029,12 @@ msgstr "Interval de sincronització en directe:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Lín. %d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Lín. %d/%d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7209,7 +7209,7 @@ msgstr "Loop: llista de reproducció"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:436
 msgid "Loop: Single Track"
-msgstr ""
+msgstr "Repetició: una pista"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:435
 msgid "Loop: Single Track (L)"
@@ -7491,10 +7491,10 @@ msgid "Mixed"
 msgstr "Mixt"
 
 msgid "Mode"
-msgstr ""
+msgstr "Mode"
 
 msgid "Mode:"
-msgstr ""
+msgstr "Mode:"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:277
 msgid "Model API test failed: %s"
@@ -7506,7 +7506,7 @@ msgstr "La prova de l'API del model s'ha realitzat correctament."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:194
 msgid "Model:"
-msgstr ""
+msgstr "Model:"
 
 #: src/atbcmder/core/fs_model.py:72
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -7539,10 +7539,10 @@ msgstr "Més"
 #~ msgstr "Més accions de la barra d'eines"
 
 msgid "Mosaic"
-msgstr ""
+msgstr "Mosaic"
 
 msgid "Mount Point"
-msgstr ""
+msgstr "Punt de muntatge"
 
 msgid "Mounted Volume"
 msgstr "Volum muntat"
@@ -7990,7 +7990,7 @@ msgid "Night Theme"
 msgstr "Tema nocturn"
 
 msgid "No"
-msgstr ""
+msgstr "No"
 
 msgid "No Bookmarks Found"
 msgstr "No s'han trobat adreces d'interès"
@@ -8191,7 +8191,7 @@ msgid "None"
 msgstr "Cap"
 
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: src/atbcmder/ui/archive_dlg.py:275 src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -8863,7 +8863,7 @@ msgid "PID"
 msgstr "PID"
 
 msgid "Pack"
-msgstr ""
+msgstr "Empaqueta"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -8982,7 +8982,7 @@ msgid "Path Not Found"
 msgstr "No s'ha trobat el camí"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "El camí existeix i no és una carpeta: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9175,7 +9175,7 @@ msgstr "Interval de sondeig (segons):"
 #: src/atbcmder/ui/connection_manager_dialog.py:130
 #: src/atbcmder/ui/network_connection_dialog.py:85
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 msgid "Portrait Beautify"
 msgstr "Retrat Embelleix"
@@ -9205,7 +9205,7 @@ msgid "Presenter Notes:"
 msgstr "Notes del presentador:"
 
 msgid "Presets:"
-msgstr ""
+msgstr "Predefinits:"
 
 msgid ""
 "Press %s or click the opposite panel to toggle active focus betw"
@@ -9397,7 +9397,7 @@ msgstr "Dades protegides"
 #: src/atbcmder/ui/connection_manager_dialog.py:122
 #: src/atbcmder/ui/network_connection_dialog.py:83
 msgid "Protocol:"
-msgstr ""
+msgstr "Protocol:"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:193
 msgid "Provider:"
@@ -9527,7 +9527,7 @@ msgstr "RGBA"
 #~ msgstr "CÓRRER"
 
 msgid "Ratio"
-msgstr ""
+msgstr "Proporció"
 
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
@@ -9619,7 +9619,7 @@ msgstr ""
 #~ ", Baixades, Documents, Imatges, etc.) amb un sol clic!"
 
 msgid "Rectangle"
-msgstr ""
+msgstr "Rectangle"
 
 msgid ""
 "Recursively dive into all subdirectories to compare files across"
@@ -9696,7 +9696,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Expressió regular"
 
 msgid "Regular Expression"
 msgstr "Expressió regular"
@@ -10402,7 +10402,7 @@ msgid "Saved"
 msgstr "Desat"
 
 msgid "Saved %0.1f%%"
-msgstr ""
+msgstr "Estalviat %0.1f%%"
 
 msgid "Saved %s"
 msgstr "S'ha desat %s"
@@ -11303,7 +11303,7 @@ msgstr "Nom compartit obligatori"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
-msgstr ""
+msgstr "Executa a l'intèrpret d'ordres"
 
 #: src/atbcmder/ui/main_window.py:1461
 msgid "Sho&w Occupied Space"
@@ -12716,7 +12716,7 @@ msgstr "Configuració del terminal"
 #: src/atbcmder/ui/terminal_widget.py:70
 #: src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Terminate Process"
 msgstr "Atura el procés"
@@ -12747,7 +12747,7 @@ msgstr "Prova la selecció actual"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:197
 msgid "Test Model API"
-msgstr ""
+msgstr "Prova l'API del model"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:499
 #: src/atbcmder/ui/connection_manager_dialog.py:501
@@ -12767,7 +12767,7 @@ msgid "Testing…"
 msgstr "S'està provant…"
 
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #: src/atbcmder/ui/viewer.py:117
 msgid "Text '%s' not found."
@@ -12776,7 +12776,7 @@ msgstr "No s'ha trobat el text '%s'."
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
 msgid "Text (1)"
-msgstr ""
+msgstr "Text (1)"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Text Files"
@@ -12888,6 +12888,9 @@ msgid ""
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
 msgstr ""
+"Els %d fitxers virtuals seleccionats sumen %.1f MB.\nPer arrosse"
+"gar-los a una aplicació externa, primer cal extreure'ls a una ca"
+"rpeta temporal.\n\nVoleu extreure'ls i continuar?"
 
 msgid "The selected item '%1' does not exist."
 msgstr "L'element seleccionat \"%1\" no existeix."
@@ -13187,7 +13190,7 @@ msgid "Top Processes"
 msgstr "Processos superiors"
 
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 msgid "Total Disk Footprint: %1 (%2 remnants)"
 msgstr "Petjada total del disc: %1 (%2 restes)"
@@ -13209,7 +13212,7 @@ msgid "Total size: %d bytes"
 msgstr "Mida total: %d bytes"
 
 msgid "Total:"
-msgstr ""
+msgstr "Total:"
 
 msgid "Touch-up / Healing"
 msgstr "Retoc / Curació"
@@ -14219,7 +14222,7 @@ msgid "[Warning: %d paths permission denied]"
 msgstr "[Avís: el permís de %d camins s'ha denegat]"
 
 msgid "bytes"
-msgstr ""
+msgstr "bytes"
 
 #: src/atbcmder/ui/options/page_packer.py:104
 msgid "bzip2 path:"
@@ -14269,7 +14272,7 @@ msgstr ""
 "ebEngine"
 
 msgid "error"
-msgstr ""
+msgstr "error"
 
 #: src/atbcmder/ui/search_dlg.py:227
 msgid "file"
@@ -16119,24 +16122,24 @@ msgstr "Pestanyes"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Complements de contingut"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Duplica la pestanya"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Complements d'empaquetament"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Complements de cerca"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Complements del visualitzador"

@@ -1652,6 +1652,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Tarayıcı açıldı. ATBCmder'ı yetkilendirmek için tarayıcıda erişi"
+"m izni verin."
 
 msgid "Browse…"
 msgstr "Göz at…"
@@ -4173,11 +4175,11 @@ msgstr "Düzenlemek için çift tıklayın"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Panel yüksekliklerini eşitlemek için çift tıklayın (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Panel genişliklerini eşitlemek için çift tıklayın (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -6265,7 +6267,7 @@ msgstr "Hashing tamamlandı."
 
 #: src/atbcmder/ui/checksum_dlg.py:149
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Sağlama toplamı hesaplanıyor: %s"
 
 msgid "Heal"
 msgstr "İyileşmek"
@@ -8130,7 +8132,7 @@ msgid "NoFilter"
 msgstr "Filtre Yok"
 
 msgid "Nominal"
-msgstr ""
+msgstr "Normal"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -8177,7 +8179,7 @@ msgstr "Uyarı"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8925,7 +8927,7 @@ msgid "Path Not Found"
 msgstr "Yol Bulunamadı"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Yol mevcut ancak bir dizin değil: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -10016,7 +10018,7 @@ msgid "Right:"
 msgstr "Doğru:"
 
 msgid "Risk"
-msgstr ""
+msgstr "Risk"
 
 #: src/atbcmder/ui/file_panel.py:1190
 msgid "Root (/)"
@@ -10335,7 +10337,7 @@ msgid "Saved"
 msgstr "Kaydedildi"
 
 msgid "Saved %0.1f%%"
-msgstr ""
+msgstr "%%%0.1f tasarruf"
 
 msgid "Saved %s"
 msgstr "%s kaydedildi"
@@ -12626,7 +12628,7 @@ msgstr "Terminal konfigürasyonu"
 #: src/atbcmder/ui/terminal_widget.py:70
 #: src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Terminate Process"
 msgstr "İşlemi Sonlandır"
@@ -14338,7 +14340,7 @@ msgstr "⏮ İlk"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Yükleniyor... (%0.1f MB)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -16005,24 +16007,24 @@ msgstr "Sekmeler"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "İçerik eklentileri"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Sekmeyi çoğalt"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Paketleyici eklentileri"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Arama eklentileri"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Görüntüleyici eklentileri"

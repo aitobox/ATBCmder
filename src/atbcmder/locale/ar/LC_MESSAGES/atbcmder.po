@@ -22,7 +22,7 @@ msgstr " م ث"
 #~ msgstr "!= الصراع / التخطي"
 
 msgid "% of Total"
-msgstr ""
+msgstr "% من الإجمالي"
 
 msgid "%.1f KB (%s bytes)"
 msgstr "%.1f كيلو بايت (%s بايت)"
@@ -34,7 +34,7 @@ msgid "%.2f MB (%s bytes)"
 msgstr "%.2f ميغابايت (%s بايت)"
 
 msgid "%1 Cores"
-msgstr ""
+msgstr "%1 نواة"
 
 msgid "%1 Second"
 msgstr "%1 ثانية"
@@ -46,7 +46,7 @@ msgid "%1 accounts for %2% of scanned space"
 msgstr "يشغل %1 نسبة %2% من المساحة المفحوصة"
 
 msgid "%1 applications"
-msgstr ""
+msgstr "%1 تطبيق"
 
 msgid "%d %s occurred."
 msgstr "حدث %d %s."
@@ -681,10 +681,10 @@ msgstr ""
 #~ "زيزي المستخدم!"
 
 msgid "ATBSys bridge executable is unavailable."
-msgstr ""
+msgstr "الملف التنفيذي لجسر ATBSys غير متاح."
 
 msgid "ATBSys bridge is unavailable."
-msgstr ""
+msgstr "جسر ATBSys غير متاح."
 
 msgid "Abort"
 msgstr "أجهض"
@@ -768,7 +768,7 @@ msgid "Add Filename To Command Line"
 msgstr "إضافة اسم الملف إلى سطر الأوامر"
 
 msgid "Add Folder..."
-msgstr ""
+msgstr "إضافة مجلد..."
 
 msgid "Add New Search"
 msgstr "إضافة بحث جديد"
@@ -862,19 +862,19 @@ msgid "An unknown error occurred"
 msgstr "حدث خطأ غير معروف"
 
 msgid "Analysis complete."
-msgstr ""
+msgstr "اكتمل التحليل."
 
 msgid "Analysis could not be started."
-msgstr ""
+msgstr "تعذّر بدء التحليل."
 
 msgid "Analysis error: %1"
-msgstr ""
+msgstr "خطأ في التحليل: %1"
 
 msgid "Analysis is incomplete. Some folders could not be read."
 msgstr "التحليل غير مكتمل. تعذرت قراءة بعض المجلدات."
 
 msgid "Analyze"
-msgstr ""
+msgstr "تحليل"
 
 msgid "Analyze Disk Usage..."
 msgstr "تحليل استخدام القرص..."
@@ -884,9 +884,12 @@ msgid ""
 "d sunburst views. Find large files and space hogs quickly via To"
 "ols → Disk Usage Analyzer..."
 msgstr ""
+"حلّل توزيع المساحة بخرائط شجرية تفاعلية للمجلدات وعروض شعاعية. ا"
+"عثر بسرعة على الملفات الكبيرة وما يستهلك المساحة عبر أدوات ← محل"
+"ل استخدام القرص..."
 
 msgid "Analyzing disk usage..."
-msgstr ""
+msgstr "جارٍ تحليل استخدام القرص..."
 
 msgid "Angle:"
 msgstr "زاوية:"
@@ -924,25 +927,25 @@ msgid "App Secret:"
 msgstr "سر التطبيق:"
 
 msgid "App path unknown"
-msgstr ""
+msgstr "مسار التطبيق غير معروف"
 
 msgid "Appearance"
 msgstr "المظهر"
 
 msgid "Application"
-msgstr ""
+msgstr "التطبيق"
 
 msgid "Application Details & Leftovers"
-msgstr ""
+msgstr "تفاصيل التطبيق والبقايا"
 
 msgid "Application Theme:"
 msgstr "موضوع التطبيق:"
 
 msgid "Application Uninstaller"
-msgstr ""
+msgstr "أداة إلغاء تثبيت التطبيقات"
 
 msgid "Application and user temporary cache files"
-msgstr ""
+msgstr "ملفات ذاكرة التخزين المؤقت للتطبيقات والمستخدم"
 
 msgid "Application is running"
 msgstr "التطبيق قيد التشغيل"
@@ -1031,6 +1034,9 @@ msgid ""
 " permanently delete the application bundle:\n%2\n\nAlong with %3"
 " remnant item(s) (%4 total space to reclaim)."
 msgstr ""
+"هل تريد بالتأكيد إلغاء تثبيت '%1' بالكامل؟\n\nسيؤدي ذلك إلى حذف "
+"حزمة التطبيق نهائيًا:\n%2\n\nمع %3 عنصر من البقايا (إجمالي المسا"
+"حة المستردة %4)."
 
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "هل أنت متأكد أنك تريد حذف %d عنصر (عناصر)؟"
@@ -1040,12 +1046,14 @@ msgid ""
 "e(s) for '%2'?\n\nThe main application bundle will remain untouc"
 "hed."
 msgstr ""
+"هل تريد بالتأكيد حذف ملفات البقايا فقط (%1) الخاصة بـ '%2'؟\n\nس"
+"تبقى حزمة التطبيق الرئيسية دون تغيير."
 
 msgid "Are you sure you want to delete the selected associations?"
 msgstr "هل أنت متأكد أنك تريد حذف الارتباطات المحددة؟"
 
 msgid "Are you sure you want to force kill process '%1' (PID: %2)?"
-msgstr ""
+msgstr "هل تريد بالتأكيد فرض إنهاء العملية '%1' (PID: %2)؟"
 
 msgid "Are you sure you want to move '%1' to Trash?"
 msgstr "هل تريد نقل «%1» إلى سلة المهملات؟"
@@ -1057,12 +1065,14 @@ msgid ""
 "Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
 "s action cannot be undone."
 msgstr ""
+"هل تريد بالتأكيد تنظيف %1 عنصر (%2) نهائيًا؟\nلا يمكن التراجع عن"
+" هذا الإجراء."
 
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "هل أنت متأكد أنك تريد استعادة اقترانات الملفات الافتراضية للمصنع؟"
 
 msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
-msgstr ""
+msgstr "هل تريد بالتأكيد إنهاء العملية '%1' (PID: %2)؟"
 
 msgid "Args:"
 msgstr "الوسائط:"
@@ -1241,16 +1251,16 @@ msgstr ""
 "لسلة، وأنماط regex."
 
 msgid "Battery"
-msgstr ""
+msgstr "البطارية"
 
 msgid "Battery:"
-msgstr ""
+msgstr "البطارية:"
 
 msgid "Battery: %d%% (%s)"
 msgstr "البطارية: %d%% (%s)"
 
 msgid "Battery: N/A"
-msgstr ""
+msgstr "البطارية: غير متاح"
 
 #~ msgid ""
 #~ "Because this version of ATBCmder is distributed via the Mac App "
@@ -1353,7 +1363,7 @@ msgid "Bottom Right"
 msgstr "أسفل اليمين"
 
 msgid "Bridge Unavailable"
-msgstr ""
+msgstr "الجسر غير متاح"
 
 #~ msgid "Brief"
 #~ msgstr "موجز"
@@ -1371,10 +1381,10 @@ msgid "Browse network shares"
 msgstr "تصفح مشاركات الشبكة"
 
 msgid "Browse..."
-msgstr ""
+msgstr "استعراض..."
 
 msgid "Browser Caches"
-msgstr ""
+msgstr "ذاكرة التخزين المؤقت للمتصفحات"
 
 msgid ""
 "Browser opened. If a security warning appears, expand options an"
@@ -1386,7 +1396,7 @@ msgstr ""
 msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
-msgstr ""
+msgstr "تم فتح المتصفح. يُرجى منح الإذن في المتصفح لتفويض ATBCmder."
 
 msgid "Browse…"
 msgstr "تصفح…"
@@ -1449,7 +1459,7 @@ msgid "CSV Files (*.csv);;All Files (*)"
 msgstr "ملفات CSV (*.csv)؛؛كافة الملفات (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
-msgstr ""
+msgstr "ملفات CSV (*.csv);;تقرير نصي (*.txt);;جميع الملفات (*)"
 
 msgid "Calculate"
 msgstr "احسب"
@@ -1600,7 +1610,7 @@ msgid "Case sensitive sorting"
 msgstr "فرز حساس لحالة الأحرف"
 
 msgid "Category"
-msgstr ""
+msgstr "الفئة"
 
 msgid "Cell %s%s"
 msgstr "الخلية %s%s"
@@ -1651,7 +1661,7 @@ msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr "ترميز الأحرف (انقر لإعادة الفتح أو الحفظ بالتشفير)"
 
 msgid "Charging"
-msgstr ""
+msgstr "قيد الشحن"
 
 msgid "Check for &Updates"
 msgstr "التحقق من وجود &التحديثات"
@@ -1717,25 +1727,25 @@ msgid "Classic"
 msgstr "كلاسيكي"
 
 msgid "Clean Selected"
-msgstr ""
+msgstr "تنظيف المحدد"
 
 msgid "Clean System..."
-msgstr ""
+msgstr "تنظيف النظام..."
 
 msgid "Clean system files"
-msgstr ""
+msgstr "تنظيف ملفات النظام"
 
 msgid "Cleaned: %1"
-msgstr ""
+msgstr "تم التنظيف: %1"
 
 msgid "Cleaning item %1 of %2..."
-msgstr ""
+msgstr "جارٍ تنظيف العنصر %1 من %2..."
 
 msgid "Cleanup complete!"
-msgstr ""
+msgstr "اكتمل التنظيف!"
 
 msgid "Cleanup could not be started."
-msgstr ""
+msgstr "تعذّر بدء التنظيف."
 
 msgid "Cleanup was incomplete. Scan again before retrying."
 msgstr "لم تكتمل عملية التنظيف. أعد الفحص قبل المحاولة مجددًا."
@@ -1771,7 +1781,7 @@ msgid "Click 'Add Current Directory' to bookmark."
 msgstr "انقر فوق \"إضافة الدليل الحالي\" لوضع إشارة مرجعية."
 
 msgid "Click for System Details"
-msgstr ""
+msgstr "انقر لعرض تفاصيل النظام"
 
 msgid ""
 "Click the drive selector button above the panel, or press %s (⌥F"
@@ -1870,7 +1880,7 @@ msgid "CmdLineInPath"
 msgstr "كمدلينينباث"
 
 msgid "CocoaPods Caches"
-msgstr ""
+msgstr "ذاكرة التخزين المؤقت لـ CocoaPods"
 
 msgid "Collapse All"
 msgstr "طي الكل"
@@ -2045,6 +2055,8 @@ msgid ""
 "tion files, preferences, and remnant caches via Tools → Uninstal"
 "l App..."
 msgstr ""
+"أزِل التطبيقات بالكامل مع ملفات الإعداد المخفية والتفضيلات وبقاي"
+"ا ذاكرة التخزين المؤقت عبر أدوات ← إلغاء تثبيت تطبيق..."
 
 msgid "Completion & Next Steps"
 msgstr "الإكمال والخطوات التالية"
@@ -2230,10 +2242,10 @@ msgid "Confirm"
 msgstr "تأكيد"
 
 msgid "Confirm Application Uninstallation"
-msgstr ""
+msgstr "تأكيد إلغاء تثبيت التطبيق"
 
 msgid "Confirm Cleanup"
-msgstr ""
+msgstr "تأكيد التنظيف"
 
 msgid "Confirm Delete"
 msgstr "تأكيد الحذف"
@@ -2248,7 +2260,7 @@ msgid "Confirm Network Delete"
 msgstr "تأكيد حذف الشبكة"
 
 msgid "Confirm Remnant Removal"
-msgstr ""
+msgstr "تأكيد إزالة البقايا"
 
 msgid "Confirm Reset"
 msgstr "تأكيد إعادة التعيين"
@@ -2715,16 +2727,16 @@ msgid "Could not save file '%(path)s':\n%(error)s"
 msgstr "تعذر حفظ الملف '%(path)s':\n%(error)s"
 
 msgid "Could not scan applications."
-msgstr ""
+msgstr "تعذّر فحص التطبيقات."
 
 msgid "Could not terminate process '%1' (PID: %2): Permission denied."
-msgstr ""
+msgstr "تعذّر إنهاء العملية '%1' (PID: %2): تم رفض الإذن."
 
 msgid "Could not terminate process '%1': %2"
-msgstr ""
+msgstr "تعذّر إنهاء العملية '%1': %2"
 
 msgid "Could not write report file:\n%1"
-msgstr ""
+msgstr "تعذّرت كتابة ملف التقرير:\n%1"
 
 msgid "Count"
 msgstr "عد"
@@ -2821,7 +2833,7 @@ msgid "Credential Encryption (Optional)"
 msgstr "تشفير بيانات الاعتماد (اختياري)"
 
 msgid "Critical"
-msgstr ""
+msgstr "حرجة"
 
 msgid "Crop"
 msgstr "المحاصيل"
@@ -2917,7 +2929,7 @@ msgid "DSX plugin options"
 msgstr "خيارات البرنامج المساعد DSX"
 
 msgid "Danger"
-msgstr ""
+msgstr "خطرة"
 
 msgid "Dark"
 msgstr "الظلام"
@@ -2974,7 +2986,7 @@ msgid "Delete"
 msgstr "حذف"
 
 msgid "Delete App & Remnants"
-msgstr ""
+msgstr "حذف التطبيق والبقايا"
 
 msgid "Delete Connection"
 msgstr "حذف الاتصال"
@@ -2998,7 +3010,7 @@ msgid "Delete Progress"
 msgstr "حذف التقدم"
 
 msgid "Delete Remnants Only"
-msgstr ""
+msgstr "حذف البقايا فقط"
 
 msgid "Delete Selected"
 msgstr "حذف المحدد"
@@ -3071,7 +3083,7 @@ msgid "Describe files to find..."
 msgstr "وصف الملفات للعثور على..."
 
 msgid "Description"
-msgstr ""
+msgstr "الوصف"
 
 msgid "Deselect All"
 msgstr "قم بإلغاء تحديد الكل"
@@ -3122,10 +3134,10 @@ msgid "Detected system language: %s"
 msgstr "لغة النظام التي تم اكتشافها: %s"
 
 msgid "Detecting..."
-msgstr ""
+msgstr "جارٍ الكشف..."
 
 msgid "Development Artifacts"
-msgstr ""
+msgstr "مخرجات التطوير"
 
 #~ msgid "Diff Viewer"
 #~ msgstr "مقارن الفروق"
@@ -3163,7 +3175,7 @@ msgstr "الدلائل"
 msgid ""
 "Directories and paths listed below will never be removed during "
 "system cleanup:"
-msgstr ""
+msgstr "لن تُحذف المجلدات والمسارات المدرجة أدناه أبدًا أثناء تنظيف النظام:"
 
 msgid "Directory"
 msgstr "الدليل"
@@ -3291,7 +3303,7 @@ msgid "Disconnected from %s"
 msgstr "تم قطع الاتصال بـ %s"
 
 msgid "Discovered Remnant Files:"
-msgstr ""
+msgstr "ملفات البقايا المكتشفة:"
 
 #~ msgid "Disk"
 #~ msgstr "القرص"
@@ -3309,13 +3321,13 @@ msgstr "تشغيل القرص"
 #~ msgstr "استهلاك القرص"
 
 msgid "Disk Usage Analyzer"
-msgstr ""
+msgstr "محلل استخدام القرص"
 
 msgid "Disk Usage Analyzer..."
-msgstr ""
+msgstr "محلل استخدام القرص..."
 
 msgid "Disk analysis report saved to:\n%1"
-msgstr ""
+msgstr "تم حفظ تقرير تحليل القرص في:\n%1"
 
 msgid "Disk benchmark"
 msgstr "معيار القرص"
@@ -3324,7 +3336,7 @@ msgid "Disk images"
 msgstr "صور القرص"
 
 msgid "Disk usage analyzer"
-msgstr ""
+msgstr "محلل استخدام القرص"
 
 msgid "DiskOperation"
 msgstr "عملية القرص"
@@ -3346,6 +3358,8 @@ msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
 "he main toolbar"
 msgstr ""
+"عرض مراقب مدمج لموارد النظام (المعالج والذاكرة والشبكة) في شريط "
+"الأدوات الرئيسي"
 
 msgid ""
 "Display full file metadata including size, modification date, an"
@@ -3376,10 +3390,12 @@ msgid "Do you really want to delete log file (%s)?"
 msgstr "هل تريد فعلاً حذف ملف السجل (%s)؟"
 
 msgid "Docker Data & Caches"
-msgstr ""
+msgstr "بيانات Docker وذاكرة التخزين المؤقت"
 
 msgid "Docker build caches, temporary logs, and container caches"
 msgstr ""
+"ذاكرة التخزين المؤقت لبناء Docker والسجلات المؤقتة وذاكرة الحاوي"
+"ات المؤقتة"
 
 msgid "Document Properties"
 msgstr "خصائص الوثيقة"
@@ -3400,7 +3416,7 @@ msgid "Don't Save"
 msgstr "لا تحفظ"
 
 msgid "Done"
-msgstr ""
+msgstr "تم"
 
 msgid "Double-click action:"
 msgstr "إجراء النقر المزدوج:"
@@ -3413,11 +3429,11 @@ msgstr "انقر نقرًا مزدوجًا للتحرير"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "انقر نقرًا مزدوجًا لمساواة ارتفاع اللوحين (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "انقر نقرًا مزدوجًا لمساواة عرض اللوحين (5:5)"
 
 msgid "Download Complete"
 msgstr "اكتمل التنزيل"
@@ -3429,7 +3445,7 @@ msgid "Download Files"
 msgstr "تنزيل الملفات"
 
 msgid "Download Rate:"
-msgstr ""
+msgstr "سرعة التنزيل:"
 
 msgid "Download and Install"
 msgstr "تحميل وتثبيت"
@@ -3442,6 +3458,8 @@ msgstr "تنزيل الملفات"
 
 msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
 msgstr ""
+"تبعيات iOS/macOS التي تم تنزيلها في ذاكرة التخزين المؤقت لـ Coco"
+"aPods"
 
 msgid "Downloading Update"
 msgstr "جارٍ تنزيل التحديث"
@@ -3792,7 +3810,7 @@ msgid "Enter password..."
 msgstr "أدخل كلمة المرور..."
 
 msgid "Enter path to analyze..."
-msgstr ""
+msgstr "أدخل المسار المراد تحليله..."
 
 msgid "Enter shell command here..."
 msgstr "أدخل أمر الصدفة هنا..."
@@ -3817,7 +3835,7 @@ msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
 msgstr "يساوي مسار اللوحة المقابلة.\n\nالاختصار: Ctrl+="
 
 msgid "Error"
-msgstr ""
+msgstr "خطأ"
 
 msgid "Error Applying Permissions"
 msgstr "خطأ في تطبيق الأذونات"
@@ -3868,7 +3886,7 @@ msgstr "خطأ في العرض: %s"
 #~ msgstr "خطأ:"
 
 msgid "Error: %1"
-msgstr ""
+msgstr "خطأ: %1"
 
 msgid "Error: %s"
 msgstr "الخطأ: %s"
@@ -4014,19 +4032,19 @@ msgid "Export Configuration"
 msgstr "تكوين التصدير"
 
 msgid "Export Disk Analysis Report"
-msgstr ""
+msgstr "تصدير تقرير تحليل القرص"
 
 msgid "Export Failed"
-msgstr ""
+msgstr "فشل التصدير"
 
 msgid "Export Report..."
-msgstr ""
+msgstr "تصدير التقرير..."
 
 msgid "Export Succeeded"
 msgstr "نجح التصدير"
 
 msgid "Export Successful"
-msgstr ""
+msgstr "تم التصدير بنجاح"
 
 msgid "Export configuration to file"
 msgstr "تصدير التكوين إلى ملف"
@@ -4233,7 +4251,7 @@ msgid "Failed to set time for '%s': %s"
 msgstr "فشل تعيين الوقت لـ '%s': %s"
 
 msgid "Failed to start uninstallation."
-msgstr ""
+msgstr "تعذّر بدء إلغاء التثبيت."
 
 msgid "Failed to upload file to remote server: %s"
 msgstr "فشل تحميل الملف إلى الخادم البعيد: %s"
@@ -4419,7 +4437,7 @@ msgid "Files and Directories"
 msgstr "الملفات والدلائل"
 
 msgid "Files and folders moved to user Trash bin"
-msgstr ""
+msgstr "الملفات والمجلدات المنقولة إلى سلة المهملات"
 
 msgid "Files are identical"
 msgstr "الملفات متطابقة"
@@ -4517,7 +4535,7 @@ msgid "Filter videos..."
 msgstr "تصفية الفيديوهات..."
 
 msgid "Filter:"
-msgstr ""
+msgstr "عامل التصفية:"
 
 msgid "FilterByDate"
 msgstr "FilterByDate"
@@ -4680,7 +4698,7 @@ msgid "Focus on safest"
 msgstr "التركيز على الأكثر أمانا"
 
 msgid "Folder"
-msgstr ""
+msgstr "مجلد"
 
 msgid "Folder Access Granted ✓"
 msgstr "تم منح الوصول إلى المجلد ✓"
@@ -4776,10 +4794,10 @@ msgid "Free:"
 msgstr "متاح:"
 
 msgid "Freed: %1"
-msgstr ""
+msgstr "تم التحرير: %1"
 
 msgid "Freed: 0 B"
-msgstr ""
+msgstr "تم التحرير: 0 B"
 
 msgid "Freeform"
 msgstr "شكل حر"
@@ -5139,7 +5157,7 @@ msgid "Hide Schema DDL"
 msgstr "إخفاء مخطط DDL"
 
 msgid "Hide System Monitor"
-msgstr ""
+msgstr "إخفاء مراقب النظام"
 
 msgid "Hide filter panel when not focused"
 msgstr "إخفاء لوحة التصفية عندما لا يتم التركيز عليها"
@@ -5179,7 +5197,7 @@ msgstr "دليل المنزل"
 #~ msgstr "تم منح الوصول إلى المجلد الرئيسي ✓"
 
 msgid "Homebrew Caches"
-msgstr ""
+msgstr "ذاكرة التخزين المؤقت لـ Homebrew"
 
 msgid "Horizontal / Vertical Layout"
 msgstr "تخطيط أفقي / عمودي"
@@ -5350,7 +5368,7 @@ msgid "InsertFileEntry"
 msgstr "InsertFileEntry"
 
 msgid "Insights & Recommendations:"
-msgstr ""
+msgstr "الملاحظات والتوصيات:"
 
 #~ msgid "Inspired by ATBCmder / Total Commander."
 #~ msgstr "مستوحاة من ATBCmder / Total Commander."
@@ -5377,7 +5395,7 @@ msgid "InstallDSXPlugin"
 msgstr "InstallDSXPlugin"
 
 msgid "Installed Applications"
-msgstr ""
+msgstr "التطبيقات المثبتة"
 
 msgid "Installed Date"
 msgstr "تاريخ التثبيت"
@@ -5395,7 +5413,7 @@ msgid "Interactive tutorial"
 msgstr "البرنامج التعليمي التفاعلي"
 
 msgid "Interface:"
-msgstr ""
+msgstr "الواجهة:"
 
 msgid "Internal Editor"
 msgstr "محرر داخلي"
@@ -5419,7 +5437,7 @@ msgid "Invalid Directory"
 msgstr "دليل غير صالح"
 
 msgid "Invalid Path"
-msgstr ""
+msgstr "مسار غير صالح"
 
 msgid "Invalid URI"
 msgstr "عنوان URL غير صالح"
@@ -5724,7 +5742,7 @@ msgid "LoadTabs"
 msgstr "تحميل علامات التبويب"
 
 msgid "Loaded %1 applications."
-msgstr ""
+msgstr "تم تحميل %1 تطبيق."
 
 msgid "Loading directory contents..."
 msgstr "جارٍ تحميل محتويات الدليل..."
@@ -5826,7 +5844,7 @@ msgid "Make Directory"
 msgstr "جعل الدليل"
 
 msgid "Manage Clean Whitelist"
-msgstr ""
+msgstr "إدارة قائمة استثناءات التنظيف"
 
 msgid "Manage Connections..."
 msgstr "إدارة الاتصالات..."
@@ -5978,13 +5996,13 @@ msgid "Maybe Later"
 msgstr "ربما في وقت لاحق"
 
 msgid "Memory"
-msgstr ""
+msgstr "الذاكرة"
 
 msgid "Memory (MB)"
-msgstr ""
+msgstr "الذاكرة (MB)"
 
 msgid "Memory (RAM)"
-msgstr ""
+msgstr "الذاكرة (RAM)"
 
 msgid "Menu"
 msgstr "القائمة"
@@ -6048,6 +6066,9 @@ msgid ""
 "psule. Click the capsule or select Tools → System Status... (or "
 "press %s) for detailed diagnostics."
 msgstr ""
+"راقب حالة المعالج والذاكرة والشبكة لحظيًا في كبسولة شريط الأدوات"
+". انقر على الكبسولة أو اختر أدوات ← حالة النظام... (أو اضغط %s) "
+"لعرض تشخيص مفصّل."
 
 # . Refined default theme
 msgid "More"
@@ -6060,7 +6081,7 @@ msgid "Mosaic"
 msgstr "فسيفساء"
 
 msgid "Mount Point"
-msgstr ""
+msgstr "نقطة التحميل"
 
 msgid "Mounted Volume"
 msgstr "حجم محمول"
@@ -6166,7 +6187,7 @@ msgid "Moved to Trash. Search again to refresh folder sizes."
 msgstr "تم النقل إلى سلة المهملات. أعد البحث لتحديث أحجام المجلدات."
 
 msgid "Moved to Trash: %1"
-msgstr ""
+msgstr "نُقل إلى سلة المهملات: %1"
 
 msgid "Moving %1 to Trash..."
 msgstr "يتم نقل %1 إلى سلة المهملات..."
@@ -6250,7 +6271,7 @@ msgid "Network"
 msgstr "الشبكة"
 
 msgid "Network & Hardware"
-msgstr ""
+msgstr "الشبكة والعتاد"
 
 msgid "Network &Disconnect"
 msgstr "&الشبكة وقطع الاتصال"
@@ -6277,7 +6298,7 @@ msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "لم يتم تنفيذ تعيين محرك أقراص الشبكة بعد على هذا النظام الأساسي."
 
 msgid "Network: -"
-msgstr ""
+msgstr "الشبكة: -"
 
 #~ msgid "New"
 #~ msgstr "جديد"
@@ -6406,7 +6427,7 @@ msgid "No Bookmarks Found"
 msgstr "لم يتم العثور على إشارات مرجعية"
 
 msgid "No Bundle Identifier"
-msgstr ""
+msgstr "لا يوجد معرّف حزمة"
 
 msgid "No Data"
 msgstr "لا توجد بيانات"
@@ -6448,7 +6469,7 @@ msgid "No active search dialogs."
 msgstr "لا توجد مربعات حوار بحث نشطة."
 
 msgid "No application selected"
-msgstr ""
+msgstr "لم يتم تحديد أي تطبيق"
 
 msgid ""
 "No authorization token found for %s. Please authenticate in Netw"
@@ -6499,7 +6520,7 @@ msgid "No directories to calculate"
 msgstr "لا توجد أدلة لحساب"
 
 msgid "No disk usage data available"
-msgstr ""
+msgstr "لا تتوفر بيانات عن استخدام القرص"
 
 msgid "No driver for scheme: %s"
 msgstr "لا يوجد برنامج تشغيل للنظام: %s"
@@ -6511,7 +6532,7 @@ msgid "No files are marked for copying or deletion."
 msgstr "لم يتم وضع علامة على أي ملفات للنسخ أو الحذف."
 
 msgid "No files or categories selected to clean."
-msgstr ""
+msgstr "لم يتم تحديد ملفات أو فئات للتنظيف."
 
 msgid "No files or folders match this time range."
 msgstr "لا توجد ملفات أو مجلدات تطابق هذه الفترة."
@@ -6523,7 +6544,7 @@ msgid "No filter is active"
 msgstr "لا يوجد مرشح نشط"
 
 msgid "No leftover remnant files were found for this application."
-msgstr ""
+msgstr "لم يُعثر على ملفات بقايا لهذا التطبيق."
 
 msgid "No match in loaded segment (%.1f/%.1f MB). Searching deeper..."
 msgstr ""
@@ -6552,7 +6573,7 @@ msgid "No sorting"
 msgstr "لا يوجد فرز"
 
 msgid "No special cleanup recommendations for this directory."
-msgstr ""
+msgstr "لا توجد توصيات تنظيف خاصة بهذا المجلد."
 
 msgid "No tag"
 msgstr "لا توجد علامة"
@@ -6573,7 +6594,7 @@ msgid "None"
 msgstr "لا شيء"
 
 msgid "Normal"
-msgstr ""
+msgstr "عادية"
 
 msgid "Normal (Deflated)"
 msgstr "عادي (مفرغ)"
@@ -6609,7 +6630,7 @@ msgid "Nothing to Synchronize"
 msgstr "لا شيء للمزامنة"
 
 msgid "Notice"
-msgstr ""
+msgstr "ملاحظة"
 
 msgid "Numlock"
 msgstr "نوملوك"
@@ -6654,7 +6675,7 @@ msgid "Old Name"
 msgstr "الاسم القديم"
 
 msgid "Old system diagnostics and application log files"
-msgstr ""
+msgstr "ملفات التشخيص القديمة للنظام وسجلات التطبيقات"
 
 msgid ""
 "One or more operations replace a directory with a file or a file"
@@ -6695,7 +6716,7 @@ msgid "Open Current Directory in New Tab"
 msgstr "افتح الدليل الحالي في علامة تبويب جديدة"
 
 msgid "Open Detailed Monitor..."
-msgstr ""
+msgstr "فتح المراقب المفصّل..."
 
 msgid "Open Drive Selection"
 msgstr "افتح اختيار محرك الأقراص"
@@ -6713,7 +6734,7 @@ msgid "Open Full Disk Access Settings…"
 msgstr "افتح إعدادات الوصول إلى القرص بالكامل..."
 
 msgid "Open Full System Monitor →"
-msgstr ""
+msgstr "فتح مراقب النظام الكامل ←"
 
 msgid "Open Internal Viewer"
 msgstr "افتح العارض الداخلي"
@@ -6861,7 +6882,7 @@ msgid "Open file/folder"
 msgstr "فتح ملف/مجلد"
 
 msgid "Open in ATBCmder Panel"
-msgstr ""
+msgstr "فتح في لوحة ATBCmder"
 
 msgid "Open in File Manager"
 msgstr "فتح في مدير الملفات"
@@ -7140,6 +7161,8 @@ msgid ""
 "Package manager download caches and build artifacts (may need re"
 "-downloading)"
 msgstr ""
+"ذاكرة التخزين المؤقت لتنزيلات مديري الحزم ومخرجات البناء (قد يلز"
+"م تنزيلها مجددًا)"
 
 msgid "Packed"
 msgstr "معبأة"
@@ -7208,10 +7231,10 @@ msgid "Path Navigation"
 msgstr "الملاحة المسار"
 
 msgid "Path Not Found"
-msgstr ""
+msgstr "المسار غير موجود"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "المسار موجود لكنه ليس مجلدًا: %s"
 
 msgid "Path relative to:"
 msgstr "المسار نسبة إلى:"
@@ -7220,7 +7243,7 @@ msgid "Path to private key (~/.ssh/id_rsa, optional)"
 msgstr "المسار إلى المفتاح الخاص (~/.ssh/id_rsa، اختياري)"
 
 msgid "Path:"
-msgstr ""
+msgstr "المسار:"
 
 msgid "Path: %s"
 msgstr "المسار: %s"
@@ -7241,7 +7264,7 @@ msgid "Pause Copy Operation"
 msgstr "إيقاف عملية النسخ مؤقتًا"
 
 msgid "Pause Monitoring"
-msgstr ""
+msgstr "إيقاف المراقبة مؤقتًا"
 
 msgid "PauseCopy"
 msgstr "نسخة مؤقتة"
@@ -7265,7 +7288,7 @@ msgid ""
 msgstr "إجراء فحص شامل للمحتوى وفهرسته عبر الدلائل الفرعية."
 
 msgid "Permission Denied"
-msgstr ""
+msgstr "تم رفض الإذن"
 
 msgid "Permission denied"
 msgstr "رُفض الوصول"
@@ -7326,7 +7349,7 @@ msgid ""
 msgstr "يرجى تسجيل الدخول باستخدام المتصفح لتخويل حسابك قبل الاتصال."
 
 msgid "Please select an item to move to Trash."
-msgstr ""
+msgstr "يُرجى تحديد عنصر لنقله إلى سلة المهملات."
 
 msgid "Please select files to rename first."
 msgstr "الرجاء تحديد الملفات لإعادة تسميتها أولاً."
@@ -7342,7 +7365,7 @@ msgid "Please specify a destination file path."
 msgstr "الرجاء تحديد مسار الملف الوجهة."
 
 msgid "Please specify a directory path to analyze."
-msgstr ""
+msgstr "يُرجى تحديد مسار المجلد المراد تحليله."
 
 msgid "Plugins"
 msgstr "الإضافات"
@@ -7394,7 +7417,7 @@ msgid "Press '/' to activate command mode."
 msgstr "اضغط على \"/\" لتنشيط وضع الأوامر."
 
 msgid "Pressure:"
-msgstr ""
+msgstr "الضغط:"
 
 msgid "Prev"
 msgstr "السابق"
@@ -7424,7 +7447,7 @@ msgid "Preview Text:"
 msgstr "معاينة النص:"
 
 msgid "Preview ready for %1."
-msgstr ""
+msgstr "المعاينة جاهزة لـ %1."
 
 #~ msgid "Previous"
 #~ msgstr "السابق"
@@ -7490,13 +7513,13 @@ msgid "Pro"
 msgstr "برو"
 
 msgid "Process Name"
-msgstr ""
+msgstr "اسم العملية"
 
 msgid "Processing: %s"
 msgstr "المعالجة: %s"
 
 msgid "Processor (CPU)"
-msgstr ""
+msgstr "المعالج (CPU)"
 
 msgid "Producer:"
 msgstr "المنتج:"
@@ -7661,10 +7684,10 @@ msgid "Read-only archive VFS"
 msgstr "أرشيف للقراءة فقط VFS"
 
 msgid "Ready"
-msgstr ""
+msgstr "جاهز"
 
 msgid "Ready to scan"
-msgstr ""
+msgstr "جاهز للفحص"
 
 msgid "Ready."
 msgstr "جاهز."
@@ -7679,7 +7702,7 @@ msgid "Recent Changes"
 msgstr "التغييرات الأخيرة"
 
 msgid "Reclaimed: %1"
-msgstr ""
+msgstr "تم استرداد: %1"
 
 msgid ""
 "Recommended: One-click ticket to unlock all drives and folders a"
@@ -7735,10 +7758,10 @@ msgid "Refresh Directory Hotlist"
 msgstr "تحديث القائمة الساخنة للدليل"
 
 msgid "Refresh Interval"
-msgstr ""
+msgstr "فترة التحديث"
 
 msgid "Refresh List"
-msgstr ""
+msgstr "تحديث القائمة"
 
 msgid "Refresh Network Drive"
 msgstr "تحديث محرك أقراص الشبكة"
@@ -7835,7 +7858,7 @@ msgid "Removal Tools:"
 msgstr "أدوات الإزالة:"
 
 msgid "Remove"
-msgstr ""
+msgstr "إزالة"
 
 msgid "Remove Irrelevant Hotlist Entries"
 msgstr "قم بإزالة إدخالات القائمة الساخنة غير ذات الصلة"
@@ -7989,7 +8012,7 @@ msgid "Resume"
 msgstr "استئناف"
 
 msgid "Resume Monitoring"
-msgstr ""
+msgstr "استئناف المراقبة"
 
 msgid "Resumed from %s"
 msgstr "تم الاستئناف من %s"
@@ -8061,7 +8084,7 @@ msgid "Right:"
 msgstr "حق:"
 
 msgid "Risk"
-msgstr ""
+msgstr "الخطورة"
 
 #~ msgid "Root"
 #~ msgstr "الجذر"
@@ -8148,7 +8171,7 @@ msgid "SSH host key rejected for %s. Connection aborted."
 msgstr "تم رفض مفتاح مضيف SSH لـ %s. تم إحباط الاتصال."
 
 msgid "Safe"
-msgstr ""
+msgstr "آمنة"
 
 msgid "Safe file operations (new folder, copy, move)"
 msgstr "العمليات الآمنة للملفات (مجلد جديد، نسخ، نقل)"
@@ -8166,6 +8189,9 @@ msgid ""
 "ta, and trash. Inspect items before deletion via Tools → Clean S"
 "ystem..."
 msgstr ""
+"افحص ونظّف بأمان ذاكرة التخزين المؤقت للنظام وسجلات المستخدم وبي"
+"انات Xcode المشتقة وسلة المهملات. راجع العناصر قبل الحذف عبر أدو"
+"ات ← تنظيف النظام..."
 
 msgid "Save"
 msgstr "احفظ"
@@ -8332,7 +8358,7 @@ msgid "Scan Anyway"
 msgstr "المسح على أي حال"
 
 msgid "Scan System"
-msgstr ""
+msgstr "فحص النظام"
 
 msgid "Scan again before continuing."
 msgstr "أعد الفحص قبل المتابعة."
@@ -8351,16 +8377,16 @@ msgid "Scan complete"
 msgstr "اكتمل الفحص"
 
 msgid "Scan completed insights will appear here..."
-msgstr ""
+msgstr "ستظهر هنا نتائج الفحص بعد اكتماله..."
 
 msgid "Scan completed. Select categories to clean."
-msgstr ""
+msgstr "اكتمل الفحص. حدّد الفئات المراد تنظيفها."
 
 msgid "Scan completed. Select items to clean."
 msgstr "اكتمل الفحص. حدد العناصر المراد تنظيفها."
 
 msgid "Scan could not be started."
-msgstr ""
+msgstr "تعذّر بدء الفحص."
 
 msgid "Scan incomplete"
 msgstr "الفحص غير مكتمل"
@@ -8369,15 +8395,17 @@ msgid ""
 "Scan your system to identify reclaimable space from temporary ca"
 "ches, logs, and development artifacts."
 msgstr ""
+"افحص نظامك لتحديد المساحة القابلة للاسترداد من ذاكرة التخزين الم"
+"ؤقت والسجلات ومخرجات التطوير."
 
 msgid "Scanned %1 items, using %2 on disk"
 msgstr "تم فحص %1 من العناصر، وتشغل %2 على القرص"
 
 msgid "Scanning installed applications..."
-msgstr ""
+msgstr "جارٍ فحص التطبيقات المثبتة..."
 
 msgid "Scanning system for cleanable files..."
-msgstr ""
+msgstr "جارٍ فحص النظام بحثًا عن ملفات قابلة للتنظيف..."
 
 msgid "Scanning..."
 msgstr "جارٍ الفحص..."
@@ -8422,13 +8450,13 @@ msgid "Search Results"
 msgstr "نتائج البحث"
 
 msgid "Search applications by name or bundle ID..."
-msgstr ""
+msgstr "ابحث عن التطبيقات بالاسم أو معرّف الحزمة..."
 
 msgid "Search bookmarks..."
 msgstr "البحث في الإشارات المرجعية..."
 
 msgid "Search by name or PID..."
-msgstr ""
+msgstr "ابحث بالاسم أو PID..."
 
 msgid "Search cancelled. Partial results are shown."
 msgstr "أُلغي البحث. تُعرض النتائج التي تم العثور عليها."
@@ -8500,7 +8528,7 @@ msgid "Searching Spotlight..."
 msgstr "جارٍ البحث باستخدام Spotlight..."
 
 msgid "Searching remnant files for %1..."
-msgstr ""
+msgstr "جارٍ البحث عن ملفات البقايا لـ %1..."
 
 msgid "Searching with Spotlight..."
 msgstr "البحث باستخدام أضواء كاشفة..."
@@ -8614,7 +8642,7 @@ msgid "Select Directory"
 msgstr "حدد الدليل"
 
 msgid "Select Directory to Analyze"
-msgstr ""
+msgstr "اختيار مجلد لتحليله"
 
 msgid "Select Everything"
 msgstr "حدد كل شيء"
@@ -8679,7 +8707,7 @@ msgstr ""
 "lite والست عشري الخام."
 
 msgid "Select Folder to Exclude"
-msgstr ""
+msgstr "اختيار مجلد لاستثنائه"
 
 msgid "Select Group"
 msgstr "حدد المجموعة"
@@ -8922,7 +8950,7 @@ msgid "Sepia Theme"
 msgstr "موضوع البني الداكن"
 
 msgid "Session Transfer:"
-msgstr ""
+msgstr "النقل خلال الجلسة:"
 
 msgid "Set All File Properties"
 msgstr "تعيين كافة خصائص الملف"
@@ -9035,7 +9063,7 @@ msgid "Setup Plugins"
 msgstr "المكونات الإضافية للإعداد"
 
 msgid "Share"
-msgstr ""
+msgstr "مشاركة"
 
 msgid "Share Name Required"
 msgstr "اسم المشاركة مطلوب"
@@ -9224,7 +9252,7 @@ msgid "Show System Information"
 msgstr "عرض معلومات النظام"
 
 msgid "Show System Status in Toolbar"
-msgstr ""
+msgstr "إظهار حالة النظام في شريط الأدوات"
 
 msgid "Show Tab Bar"
 msgstr "إظهار شريط علامات التبويب"
@@ -9330,10 +9358,10 @@ msgid "Show options menu"
 msgstr "إظهار قائمة الخيارات"
 
 msgid "Show or hide the command line input bar at the bottom"
-msgstr ""
+msgstr "إظهار شريط إدخال سطر الأوامر في الأسفل أو إخفاؤه"
 
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
-msgstr ""
+msgstr "إظهار أزرار مفاتيح الوظائف (F3-F10) في الأسفل أو إخفاؤها"
 
 msgid "Show orphan files that exist on one side only"
 msgstr "إظهار الملفات اليتيمة الموجودة على جانب واحد فقط"
@@ -9345,10 +9373,10 @@ msgid "Show system info"
 msgstr "عرض معلومات النظام"
 
 msgid "Show system status capsule"
-msgstr ""
+msgstr "إظهار كبسولة حالة النظام"
 
 msgid "Show system status capsule on toolbar"
-msgstr ""
+msgstr "إظهار كبسولة حالة النظام في شريط الأدوات"
 
 msgid "Show tab options"
 msgstr "إظهار خيارات علامة التبويب"
@@ -9735,10 +9763,10 @@ msgid "Start/shutdown"
 msgstr "بدء/إيقاف التشغيل"
 
 msgid "Starting cleanup..."
-msgstr ""
+msgstr "جارٍ بدء التنظيف..."
 
 msgid "Starting uninstallation of %1..."
-msgstr ""
+msgstr "جارٍ بدء إلغاء تثبيت %1..."
 
 msgid "Status"
 msgstr "الحالة"
@@ -9771,7 +9799,7 @@ msgid "Stopping search before moving to Trash..."
 msgstr "جارٍ إيقاف البحث قبل النقل إلى سلة المهملات..."
 
 msgid "Storage Volumes"
-msgstr ""
+msgstr "وحدات التخزين"
 
 msgid "Store"
 msgstr "متجر"
@@ -9838,7 +9866,7 @@ msgid "Successfully created archive: %s"
 msgstr "تم إنشاء الأرشيف بنجاح: %s"
 
 msgid "Successfully removed remnants for %1 (freed %2)."
-msgstr ""
+msgstr "تمت إزالة بقايا %1 بنجاح (تم تحرير %2)."
 
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
@@ -9849,13 +9877,13 @@ msgid "Successfully split into %d parts."
 msgstr "تم التقسيم بنجاح إلى %d أجزاء."
 
 msgid "Successfully uninstalled %1 (freed %2)."
-msgstr ""
+msgstr "تم إلغاء تثبيت %1 بنجاح (تم تحرير %2)."
 
 msgid "Swap &Panels"
 msgstr "مبادلة & اللوحات"
 
 msgid "Swap / Pressure:"
-msgstr ""
+msgstr "التبديل / الضغط:"
 
 msgid "Swap Focus Between Panels"
 msgstr "تبديل التركيز بين اللوحات"
@@ -9996,22 +10024,22 @@ msgid "Synchronizing: %s (%s / %s)"
 msgstr "المزامنة: %s (%s / %s)"
 
 msgid "System & App Logs"
-msgstr ""
+msgstr "سجلات النظام والتطبيقات"
 
 msgid "System Benchmark"
 msgstr "معيار النظام"
 
 msgid "System Cleaner"
-msgstr ""
+msgstr "منظّف النظام"
 
 msgid "System Language"
 msgstr "لغة النظام"
 
 msgid "System Monitor"
-msgstr ""
+msgstr "مراقب النظام"
 
 msgid "System Overview"
-msgstr ""
+msgstr "نظرة عامة على النظام"
 
 msgid ""
 "System Settings has been opened.\n\nSteps:\n  1. In the Full Dis"
@@ -10029,25 +10057,25 @@ msgstr ""
 "يل التطبيق."
 
 msgid "System Status"
-msgstr ""
+msgstr "حالة النظام"
 
 msgid "System Status & Live Monitor"
-msgstr ""
+msgstr "حالة النظام والمراقبة المباشرة"
 
 msgid "System Status (Click for details)"
-msgstr ""
+msgstr "حالة النظام (انقر لعرض التفاصيل)"
 
 msgid "System Status..."
-msgstr ""
+msgstr "حالة النظام..."
 
 msgid "System Tools & Maintenance"
-msgstr ""
+msgstr "أدوات النظام والصيانة"
 
 msgid "System and other items"
 msgstr "النظام والعناصر الأخرى"
 
 msgid "System status monitor"
-msgstr ""
+msgstr "مراقب حالة النظام"
 
 msgid ""
 "System status monitor hidden. Re-enable via View menu or toolbar"
@@ -10057,7 +10085,7 @@ msgstr ""
 "أدوات، انقر بزر الماوس الأيمن."
 
 msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
-msgstr ""
+msgstr "أدوات النظام (التشخيص، تحليل القرص، المنظّف، إلغاء التثبيت)"
 
 msgid ""
 "System tools are unavailable. Install or update ATBCmder and try"
@@ -10158,7 +10186,7 @@ msgid "Terminate Process"
 msgstr "إنهاء العملية"
 
 msgid "Terminate Process (SIGTERM)"
-msgstr ""
+msgstr "إنهاء العملية (SIGTERM)"
 
 msgid "Test"
 msgstr "اختبار"
@@ -10243,7 +10271,7 @@ msgid "The comparison list is currently empty."
 msgstr "قائمة المقارنة فارغة حاليا."
 
 msgid "The directory '%1' does not exist."
-msgstr ""
+msgstr "المجلد '%1' غير موجود."
 
 msgid "The document '%s' is password-protected. Please enter the password:"
 msgstr "المستند '%s' محمي بكلمة مرور. الرجاء إدخال كلمة المرور:"
@@ -10292,7 +10320,7 @@ msgstr ""
 "استخراج والاستمرار؟"
 
 msgid "The selected item '%1' does not exist."
-msgstr ""
+msgstr "العنصر المحدد '%1' غير موجود."
 
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
@@ -10513,31 +10541,31 @@ msgid "Top Left"
 msgstr "أعلى اليسار"
 
 msgid "Top Processes"
-msgstr ""
+msgstr "العمليات الأكثر استهلاكًا"
 
 msgid "Total"
 msgstr "الإجمالي"
 
 msgid "Total Disk Footprint: %1 (%2 remnants)"
-msgstr ""
+msgstr "إجمالي المساحة على القرص: %1 (%2 من البقايا)"
 
 msgid "Total Freed: %1"
-msgstr ""
+msgstr "إجمالي المساحة المحرّرة: %1"
 
 msgid "Total Reclaimable: %1"
-msgstr ""
+msgstr "إجمالي المساحة القابلة للاسترداد: %1"
 
 msgid "Total Reclaimable: 0 B"
-msgstr ""
+msgstr "إجمالي المساحة القابلة للاسترداد: 0 B"
 
 msgid "Total Size: %1 | Top-level items: %2"
-msgstr ""
+msgstr "الحجم الإجمالي: %1 | عناصر المستوى الأعلى: %2"
 
 msgid "Total size: %d bytes"
 msgstr "الحجم الإجمالي: %d بايت"
 
 msgid "Total:"
-msgstr ""
+msgstr "الإجمالي:"
 
 msgid "Touch-up / Healing"
 msgstr "اللمس/الشفاء"
@@ -10565,7 +10593,7 @@ msgid "Translate Application"
 msgstr "ترجمة التطبيق"
 
 msgid "Trash"
-msgstr ""
+msgstr "سلة المهملات"
 
 msgid "Trash Error"
 msgstr "خطأ في سلة المهملات"
@@ -10689,28 +10717,28 @@ msgid "Unindent Selection"
 msgstr "إلغاء المسافة البادئة للتحديد"
 
 msgid "Uninstall App..."
-msgstr ""
+msgstr "إلغاء تثبيت تطبيق..."
 
 msgid "Uninstall Failed"
-msgstr ""
+msgstr "فشل إلغاء التثبيت"
 
 msgid "Uninstall application"
-msgstr ""
+msgstr "إلغاء تثبيت التطبيق"
 
 msgid "Uninstallation of %1 encountered an error."
-msgstr ""
+msgstr "حدث خطأ أثناء إلغاء تثبيت %1."
 
 msgid "Uninstallation of '%1' could not be completed."
-msgstr ""
+msgstr "تعذّر إكمال إلغاء تثبيت '%1'."
 
 msgid "Uninstallation was incomplete: %1"
 msgstr "لم تكتمل إزالة التثبيت: %1"
 
 msgid "Uninstalled %1"
-msgstr ""
+msgstr "تم إلغاء تثبيت %1"
 
 msgid "Uninstalling %1 (%2 / %3 items)..."
-msgstr ""
+msgstr "جارٍ إلغاء تثبيت %1 (%2 / %3 عنصر)..."
 
 msgid "Universal File Viewer"
 msgstr "عارض الملفات العالمي"
@@ -10725,7 +10753,7 @@ msgid "Unknown Album"
 msgstr "ألبوم غير معروف"
 
 msgid "Unknown Application"
-msgstr ""
+msgstr "تطبيق غير معروف"
 
 msgid "Unknown Artist"
 msgstr "فنان غير معروف"
@@ -10823,13 +10851,13 @@ msgid "Upload Files"
 msgstr "تحميل الملفات"
 
 msgid "Upload Rate:"
-msgstr ""
+msgstr "سرعة الرفع:"
 
 msgid "UploadFiles"
 msgstr "تحميل الملفات"
 
 msgid "Usage"
-msgstr ""
+msgstr "الاستخدام"
 
 msgid "Use Regular Expressions (Regex)"
 msgstr "استخدم التعبيرات العادية (Regex)"
@@ -10853,7 +10881,7 @@ msgid "Used:"
 msgstr "مستخدم:"
 
 msgid "User Caches"
-msgstr ""
+msgstr "ذاكرة التخزين المؤقت للمستخدم"
 
 msgid "Username:"
 msgstr "اسم المستخدم:"
@@ -10903,7 +10931,7 @@ msgid "Verify failed: "
 msgstr "فشل التحقق:"
 
 msgid "Version"
-msgstr ""
+msgstr "الإصدار"
 
 msgid "Version:"
 msgstr "الإصدار:"
@@ -11062,7 +11090,7 @@ msgid "Waiting for browser authorization..."
 msgstr "في انتظار ترخيص المتصفح..."
 
 msgid "Warning"
-msgstr ""
+msgstr "تحذير"
 
 msgid "Warning: %s exceeded line/size limit. Read-only protection enabled."
 msgstr ""
@@ -11076,7 +11104,7 @@ msgid "Wave"
 msgstr "موجة"
 
 msgid "Web browser page cache, media, and temporary download files"
-msgstr ""
+msgstr "ذاكرة التخزين المؤقت لصفحات المتصفح والوسائط وملفات التنزيل المؤقتة"
 
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
@@ -11135,7 +11163,7 @@ msgid "Where to add new entries:"
 msgstr "مكان إضافة إدخالات جديدة:"
 
 msgid "Whitelist..."
-msgstr ""
+msgstr "قائمة الاستثناءات..."
 
 msgid "Whole Word"
 msgstr "الكلمة الكاملة"
@@ -13160,20 +13188,20 @@ msgstr "علامات التبويب"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "إضافات المحتوى"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "إضافات الضغط"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "إضافات البحث"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "إضافات العرض"

@@ -1361,7 +1361,7 @@ msgstr "Attribute"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: src/atbcmder/ui/audio_player_dialog.py:77
 #: src/atbcmder/ui/audio_player_dialog.py:396
@@ -5149,7 +5149,7 @@ msgstr "F9 Aktualisieren"
 #~ msgstr "FEHLGESCHLAGEN"
 
 msgid "FILTER"
-msgstr ""
+msgstr "FILTER"
 
 #~ msgid "FOR AUDIT ONLY / 仅供审核使用"
 #~ msgstr "FOR AUDIT ONLY / Nur zur Prüfung"
@@ -5544,7 +5544,7 @@ msgid "Files: %s, Dirs: %s, Size: ??? (???)"
 msgstr "Dateien: %s, Verzeichnisse: %s, Größe: ??? (???)"
 
 msgid "Filter"
-msgstr ""
+msgstr "Filter"
 
 #: src/atbcmder/ui/options/page_operations.py:156
 msgid "Filter & Verification"
@@ -5614,7 +5614,7 @@ msgid "Filter videos..."
 msgstr "Videos filtern..."
 
 msgid "Filter:"
-msgstr ""
+msgstr "Filter:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -6398,7 +6398,7 @@ msgstr "Hilfe – ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr ""
+msgstr "Hex (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
@@ -6647,7 +6647,7 @@ msgstr "Auswahl einrücken"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
-msgstr ""
+msgstr "Index"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
@@ -7372,11 +7372,11 @@ msgstr "MarkExtension deaktivieren"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:177
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "Alle markieren (minus)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "Alle markieren (plus)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7802,7 +7802,7 @@ msgstr "k. A."
 #: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 #: src/atbcmder/ui/options/page_favorite_tabs.py:110
 msgid "Name already exists or invalid."
@@ -7815,7 +7815,7 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:70
 msgid "Name:"
-msgstr ""
+msgstr "Name:"
 
 #: src/atbcmder/ui/options/page_fileview.py:113
 msgid "Natural (numeric) sorting"
@@ -7838,7 +7838,7 @@ msgid "Navigate up one level in the folder hierarchy."
 msgstr "Eine Ebene in der Ordnerhierarchie nach oben navigieren."
 
 msgid "Navigation"
-msgstr ""
+msgstr "Navigation"
 
 #: src/atbcmder/ui/file_panel.py:1260
 msgid "Navigation History"
@@ -8269,7 +8269,7 @@ msgid "None"
 msgstr "Nichts"
 
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: src/atbcmder/ui/archive_dlg.py:275 src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -8309,7 +8309,7 @@ msgstr "Hinweis"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num-Taste"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8867,7 +8867,7 @@ msgid "OptionsView"
 msgstr "OptionsView"
 
 msgid "Orange"
-msgstr ""
+msgstr "Orange"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:185
 #: src/atbcmder/ui/universal_viewer/image_panel.py:322
@@ -8978,7 +8978,7 @@ msgstr "Verpackt"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
-msgstr ""
+msgstr "Packer"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:252
 msgid "Packer configuration"
@@ -9096,7 +9096,7 @@ msgstr "Muster:"
 #: src/atbcmder/ui/dialogs.py:201
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:382
 msgid "Pause"
-msgstr ""
+msgstr "Pause"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:343
 msgid "Pause Copy Operation"
@@ -9247,7 +9247,7 @@ msgstr "Bitte geben Sie einen Verzeichnispfad zur Analyse an."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
-msgstr ""
+msgstr "Plugins"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:242
 #: src/atbcmder/core/commands/dummy_i18n.py:254
@@ -9478,7 +9478,7 @@ msgid "Property"
 msgstr "Eigenschaft"
 
 msgid "Proportional"
-msgstr ""
+msgstr "Proportional"
 
 msgid "Protected data"
 msgstr "Geschützte Daten"
@@ -9789,7 +9789,7 @@ msgstr "AktualisierenNeinKlar"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Regex"
 
 msgid "Regular Expression"
 msgstr "Regulärer Ausdruck"
@@ -12298,7 +12298,7 @@ msgstr "Tabellenkalkulationen"
 #: src/atbcmder/ui/split_link_dlg.py:368
 #: src/atbcmder/ui/options/page_hotkeys.py:88
 msgid "Start"
-msgstr ""
+msgstr "Start"
 
 msgid "Start Archive Operation"
 msgstr "Archivierungsvorgang starten"
@@ -12335,7 +12335,7 @@ msgstr "Deinstallation von %1 wird gestartet..."
 
 #: src/atbcmder/ui/main_window.py:4660
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 msgid "Step %d / %d"
 msgstr "Schritt %d / %d"
@@ -12824,7 +12824,7 @@ msgstr "Terminalkonfiguration"
 #: src/atbcmder/ui/terminal_widget.py:70
 #: src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Terminate Process"
 msgstr "Prozess beenden"
@@ -12836,7 +12836,7 @@ msgstr "Prozess beenden (SIGTERM)"
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
 msgid "Test"
-msgstr ""
+msgstr "Testen"
 
 #: src/atbcmder/ui/main_window.py:4108 src/atbcmder/ui/main_window.py:4115
 #: src/atbcmder/ui/main_window.py:4122
@@ -12875,7 +12875,7 @@ msgid "Testing…"
 msgstr "Wird getestet…"
 
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #: src/atbcmder/ui/viewer.py:117
 msgid "Text '%s' not found."
@@ -12884,7 +12884,7 @@ msgstr "Text „%s“ nicht gefunden."
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
 msgid "Text (1)"
-msgstr ""
+msgstr "Text (1)"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Text Files"
@@ -13812,15 +13812,15 @@ msgid "Verify failed: "
 msgstr "Überprüfung fehlgeschlagen:"
 
 msgid "Version"
-msgstr ""
+msgstr "Version"
 
 #: src/atbcmder/ui/dialogs.py:35 src/atbcmder/ui/dialogs.py:52
 msgid "Version:"
-msgstr ""
+msgstr "Version:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
@@ -16134,7 +16134,7 @@ msgstr "Dem Erscheinungsbild von macOS folgen oder immer Hell bzw. Dunkel verwen
 #: src/atbcmder/ui/options/page_general.py:106
 #: src/atbcmder/ui/options/page_general.py:211
 msgid "System"
-msgstr ""
+msgstr "System"
 
 #: src/atbcmder/ui/main_window_menus.py:859
 msgid "Favorites"
@@ -16147,7 +16147,7 @@ msgstr "Anzeigen"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
-msgstr ""
+msgstr "Tabs"
 
 #: src/atbcmder/ui/system_tools/system_status_panel.py:895
 #: src/atbcmder/ui/system_tools/system_status_panel.py:901
@@ -16159,24 +16159,24 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Inhalts-Plugins"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Tab duplizieren"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Packer-Plugins"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Such-Plugins"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Betrachter-Plugins"

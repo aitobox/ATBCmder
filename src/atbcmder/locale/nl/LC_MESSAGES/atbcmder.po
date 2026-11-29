@@ -32,15 +32,15 @@ msgstr "% van totaal"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
-msgstr ""
+msgstr "%.1f KB (%s bytes)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:31
 msgid "%.2f GB (%s bytes)"
-msgstr ""
+msgstr "%.2f GB (%s bytes)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
-msgstr ""
+msgstr "%.2f MB (%s bytes)"
 
 msgid "%1 Cores"
 msgstr "%1 Kernen"
@@ -159,7 +159,7 @@ msgid "%s Used"
 msgstr "%s gebruikt"
 
 msgid "%s bytes (%s)"
-msgstr ""
+msgstr "%s bytes (%s)"
 
 msgid "%s: %s (%s)"
 msgstr "%s: %s (%s)"
@@ -1348,7 +1348,7 @@ msgstr "Attributen"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: src/atbcmder/ui/audio_player_dialog.py:77
 #: src/atbcmder/ui/audio_player_dialog.py:396
@@ -1605,7 +1605,7 @@ msgstr "Begin (naam moet beginnen met het eerste getypte teken)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 msgid "Benchmark"
-msgstr ""
+msgstr "Benchmark"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "Binaire vergelijkingsmodus: bewerken en samenvoegen uitgeschakeld."
@@ -1678,6 +1678,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Browser geopend. Geef in je browser toegang om ATBCmder te autor"
+"iseren."
 
 msgid "Browse…"
 msgstr "Blader…"
@@ -2836,7 +2838,7 @@ msgstr "Bevestig:"
 #~ msgstr "Conflicten"
 
 msgid "Conflict (%s)"
-msgstr ""
+msgstr "Conflict (%s)"
 
 msgid "Conflict (same time, different content)"
 msgstr "Conflict (zelfde tijd, andere inhoud)"
@@ -3868,7 +3870,7 @@ msgstr "Gedetailleerde kolommenweergave"
 #: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:137
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
 #: src/atbcmder/ui/options/page_language.py:95
 msgid "Detected system language: %s"
@@ -4212,11 +4214,11 @@ msgstr "Dubbelklik om te bewerken"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Dubbelklik om de panelen even hoog te maken (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Dubbelklik om de panelen even breed te maken (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4983,7 +4985,7 @@ msgstr "%d items succesvol geëxporteerd naar:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
-msgstr ""
+msgstr "Ext"
 
 #: src/atbcmder/ui/main_window.py:2045
 msgid "Extension"
@@ -5106,7 +5108,7 @@ msgstr "F9 Vernieuwen"
 #~ msgstr "MISLUKT"
 
 msgid "FILTER"
-msgstr ""
+msgstr "FILTER"
 
 #~ msgid "FOR AUDIT ONLY / 仅供审核使用"
 #~ msgstr "ALLEEN VOOR AUDIT / 仅供审核使用"
@@ -6310,7 +6312,7 @@ msgstr "Hashing voltooid."
 
 #: src/atbcmder/ui/checksum_dlg.py:149
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Hash berekenen: %s"
 
 msgid "Heal"
 msgstr "Genezen"
@@ -6320,7 +6322,7 @@ msgstr "Genezen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
-msgstr ""
+msgstr "Help"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:236
 msgid "Help Contents"
@@ -6602,7 +6604,7 @@ msgstr "Indexering"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: src/atbcmder/ui/dialogs.py:77 src/atbcmder/ui/dialogs.py:119
 msgid "Initializing..."
@@ -6683,7 +6685,7 @@ msgid "Interactive tutorial"
 msgstr "Interactieve tutorial"
 
 msgid "Interface:"
-msgstr ""
+msgstr "Interface:"
 
 #: src/atbcmder/ui/options/page_editor.py:112
 msgid "Internal Editor"
@@ -6938,7 +6940,7 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
-msgstr ""
+msgstr "Letter"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:53
 msgid "Letter Landscape"
@@ -7318,7 +7320,7 @@ msgstr "MarkMarkAll min"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "Alles markeren (plus)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7446,7 +7448,7 @@ msgstr "Geheugen (RAM)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: src/atbcmder/ui/copy_dialog.py:150
 #: src/atbcmder/ui/options/page_operations.py:47
@@ -7508,7 +7510,7 @@ msgstr "Model-API-test geslaagd."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:194
 msgid "Model:"
-msgstr ""
+msgstr "Model:"
 
 #: src/atbcmder/core/fs_model.py:72
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -8244,7 +8246,7 @@ msgstr "Let op"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Numlock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8288,11 +8290,11 @@ msgid "Off"
 msgstr "Uit"
 
 msgid "Offset: %.1f MB / %.1f MB"
-msgstr ""
+msgstr "Offset: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
-msgstr ""
+msgstr "Offset: 0"
 
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "Old Name"
@@ -8932,7 +8934,7 @@ msgstr "Paginaformaat (pagina 1):"
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
 msgid "Parameters:"
-msgstr ""
+msgstr "Parameters:"
 
 msgid "Parent Directory"
 msgstr "Oudermap"
@@ -8992,7 +8994,7 @@ msgid "Path Not Found"
 msgstr "Pad niet gevonden"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Pad bestaat al en is geen map: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9337,7 +9339,7 @@ msgstr "Bestand afdrukken"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:259
 msgid "Printer"
-msgstr ""
+msgstr "Printer"
 
 #: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Priority"
@@ -9358,7 +9360,7 @@ msgid "Processing: %s"
 msgstr "Verwerking: %s"
 
 msgid "Processor (CPU)"
-msgstr ""
+msgstr "Processor (CPU)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:101
 msgid "Producer:"
@@ -9403,7 +9405,7 @@ msgstr "Beschermde gegevens"
 #: src/atbcmder/ui/connection_manager_dialog.py:122
 #: src/atbcmder/ui/network_connection_dialog.py:83
 msgid "Protocol:"
-msgstr ""
+msgstr "Protocol:"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:193
 msgid "Provider:"
@@ -9702,7 +9704,7 @@ msgstr "VernieuwenNeeClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Regex"
 
 msgid "Regular Expression"
 msgstr "Reguliere expressie"
@@ -9907,7 +9909,7 @@ msgid "Reserve space"
 msgstr "Reserveer ruimte"
 
 msgid "Reset"
-msgstr ""
+msgstr "Reset"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
@@ -10403,7 +10405,7 @@ msgid "Saved"
 msgstr "Opgeslagen"
 
 msgid "Saved %0.1f%%"
-msgstr ""
+msgstr "Bespaard: %0.1f%%"
 
 msgid "Saved %s"
 msgstr "%s opgeslagen"
@@ -12176,7 +12178,7 @@ msgstr "Spotlight-zoeken is alleen beschikbaar op macOS."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Spreadsheets"
-msgstr ""
+msgstr "Spreadsheets"
 
 #: src/atbcmder/ui/archive_dlg.py:301 src/atbcmder/ui/archive_dlg.py:476
 #: src/atbcmder/ui/copy_dialog.py:126 src/atbcmder/ui/copy_dialog.py:374
@@ -12221,7 +12223,7 @@ msgstr "Het verwijderen van %1 starten..."
 
 #: src/atbcmder/ui/main_window.py:4660
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 msgid "Step %d / %d"
 msgstr "Stap %d / %d"
@@ -12239,7 +12241,7 @@ msgstr "Stap:"
 #: src/atbcmder/ui/split_link_dlg.py:226
 #: src/atbcmder/ui/split_link_dlg.py:369
 msgid "Stop"
-msgstr ""
+msgstr "Stop"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:458
 msgid "Stop Copy Operation"
@@ -12710,7 +12712,7 @@ msgstr "Terminalconfiguratie"
 #: src/atbcmder/ui/terminal_widget.py:70
 #: src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Terminate Process"
 msgstr "Proces beëindigen"
@@ -13168,11 +13170,11 @@ msgstr "Gereedschappen"
 
 #: src/atbcmder/ui/options/page_toolbar.py:206
 msgid "Tooltip"
-msgstr ""
+msgstr "Tooltip"
 
 #: src/atbcmder/ui/options/page_toolbar.py:302
 msgid "Tooltip:"
-msgstr ""
+msgstr "Tooltip:"
 
 #: src/atbcmder/ui/options/page_fileview.py:122
 #: src/atbcmder/ui/options/page_fileview.py:125
@@ -13339,7 +13341,7 @@ msgid "Type here to preview custom text..."
 msgstr "Typ hier om een voorbeeld van aangepaste tekst te bekijken..."
 
 msgid "Type:"
-msgstr ""
+msgstr "Type:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:391
 msgid "UI SetFont"
@@ -13699,7 +13701,7 @@ msgstr "Versie:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
@@ -14219,7 +14221,7 @@ msgid "[Warning: %d paths permission denied]"
 msgstr "[Waarschuwing: %d padentoestemming geweigerd]"
 
 msgid "bytes"
-msgstr ""
+msgstr "bytes"
 
 #: src/atbcmder/ui/options/page_packer.py:104
 msgid "bzip2 path:"
@@ -14447,7 +14449,7 @@ msgstr "⏮ Eerst"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Laden... (%0.1f MB)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -14989,7 +14991,7 @@ msgstr "%1 is naar de Prullenmand verplaatst, maar de achtergebleven bestanden k
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / %d items"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
@@ -16031,24 +16033,24 @@ msgstr "Tabbladen"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Plug-ins voor inhoud"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Tabblad dupliceren"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Plug-ins voor inpakken"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Plug-ins voor zoeken"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Plug-ins voor weergave"

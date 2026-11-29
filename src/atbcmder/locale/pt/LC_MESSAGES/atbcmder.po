@@ -32,15 +32,15 @@ msgstr "% do total"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
-msgstr ""
+msgstr "%.1f KB (%s bytes)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:31
 msgid "%.2f GB (%s bytes)"
-msgstr ""
+msgstr "%.2f GB (%s bytes)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
-msgstr ""
+msgstr "%.2f MB (%s bytes)"
 
 msgid "%1 Cores"
 msgstr "%1 Núcleos"
@@ -128,7 +128,7 @@ msgid "%d search result(s)"
 msgstr "%d resultado(s) de pesquisa"
 
 msgid "%d slides"
-msgstr ""
+msgstr "%d diapositivos"
 
 msgid ""
 "%f = full path, %d = directory, %n = name without ext, %e = exte"
@@ -143,7 +143,7 @@ msgstr "%s $"
 
 #: src/atbcmder/core/file_ops.py:600
 msgid "%s %d item(s)"
-msgstr ""
+msgstr "%s %d item(ns)"
 
 #: src/atbcmder/ui/main_window.py:5617
 msgid "%s %d matching items"
@@ -161,7 +161,7 @@ msgid "%s Used"
 msgstr "%s usado"
 
 msgid "%s bytes (%s)"
-msgstr ""
+msgstr "%s bytes (%s)"
 
 msgid "%s: %s (%s)"
 msgstr "%s: %s (%s)"
@@ -4538,7 +4538,7 @@ msgstr "Editar Desfazer"
 #: src/atbcmder/ui/editor/window.py:316
 #: src/atbcmder/ui/editor/window.py:1084
 msgid "Editor"
-msgstr ""
+msgstr "Editor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
@@ -5000,7 +5000,7 @@ msgstr "%d itens exportados com sucesso para:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
-msgstr ""
+msgstr "Ext"
 
 #: src/atbcmder/ui/main_window.py:2045
 msgid "Extension"
@@ -6363,7 +6363,7 @@ msgstr "Ajuda - ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr ""
+msgstr "Hex (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
@@ -6697,7 +6697,7 @@ msgid "Interactive tutorial"
 msgstr "Tutorial interativo"
 
 msgid "Interface:"
-msgstr ""
+msgstr "Interface:"
 
 #: src/atbcmder/ui/options/page_editor.py:112
 msgid "Internal Editor"
@@ -7049,12 +7049,12 @@ msgstr "Intervalo de sincronização ao vivo:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Lin. %d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Lin. %d/%d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7334,7 +7334,7 @@ msgstr "MarkMarkAll menos"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "Marcar tudo (mais)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7462,7 +7462,7 @@ msgstr "Memória (RAM)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: src/atbcmder/ui/copy_dialog.py:150
 #: src/atbcmder/ui/options/page_operations.py:47
@@ -8210,7 +8210,7 @@ msgid "NoFilter"
 msgstr "Sem filtro"
 
 msgid "Nominal"
-msgstr ""
+msgstr "Normal"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -8257,7 +8257,7 @@ msgstr "Aviso"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8301,7 +8301,7 @@ msgid "Off"
 msgstr "Desligado"
 
 msgid "Offset: %.1f MB / %.1f MB"
-msgstr ""
+msgstr "Deslocamento: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -9725,7 +9725,7 @@ msgstr "AtualizarNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Regex"
 
 msgid "Regular Expression"
 msgstr "Expressão regular"
@@ -10428,7 +10428,7 @@ msgid "Saved"
 msgstr "Salvo"
 
 msgid "Saved %0.1f%%"
-msgstr ""
+msgstr "Poupado: %0.1f%%"
 
 msgid "Saved %s"
 msgstr "Salvo %s"
@@ -13214,7 +13214,7 @@ msgid "Top Processes"
 msgstr "Principais processos"
 
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 msgid "Total Disk Footprint: %1 (%2 remnants)"
 msgstr "Ocupação total do disco: %1 (%2 remanescentes)"
@@ -13236,7 +13236,7 @@ msgid "Total size: %d bytes"
 msgstr "Tamanho total: %d bytes"
 
 msgid "Total:"
-msgstr ""
+msgstr "Total:"
 
 msgid "Touch-up / Healing"
 msgstr "Retoque / Cura"
@@ -14250,7 +14250,7 @@ msgid "[Warning: %d paths permission denied]"
 msgstr "[Aviso: %d permissão de caminhos negada]"
 
 msgid "bytes"
-msgstr ""
+msgstr "bytes"
 
 #: src/atbcmder/ui/options/page_packer.py:104
 msgid "bzip2 path:"
@@ -16065,24 +16065,24 @@ msgstr "Separadores"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Plug-ins de conteúdo"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Duplicar guia"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Plug-ins de compressão"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Plug-ins de pesquisa"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Plug-ins de visualização"

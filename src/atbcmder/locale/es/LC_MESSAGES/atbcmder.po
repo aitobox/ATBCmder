@@ -32,15 +32,15 @@ msgstr "% del total"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
-msgstr ""
+msgstr "%.1f KB (%s bytes)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:31
 msgid "%.2f GB (%s bytes)"
-msgstr ""
+msgstr "%.2f GB (%s bytes)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
-msgstr ""
+msgstr "%.2f MB (%s bytes)"
 
 msgid "%1 Cores"
 msgstr "%1 Núcleos"
@@ -161,7 +161,7 @@ msgid "%s Used"
 msgstr "%s usados"
 
 msgid "%s bytes (%s)"
-msgstr ""
+msgstr "%s bytes (%s)"
 
 msgid "%s: %s (%s)"
 msgstr "%s: %s (%s)"
@@ -1348,7 +1348,7 @@ msgstr "Atributos"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: src/atbcmder/ui/audio_player_dialog.py:77
 #: src/atbcmder/ui/audio_player_dialog.py:396
@@ -2323,7 +2323,7 @@ msgid "Color Theme"
 msgstr "Tema de color"
 
 msgid "Color:"
-msgstr ""
+msgstr "Color:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:221
 msgid "Colors configuration"
@@ -4795,11 +4795,11 @@ msgstr "Error al renderizar: %s"
 #~ msgstr "Error:"
 
 msgid "Error: %1"
-msgstr ""
+msgstr "Error: %1"
 
 #: src/atbcmder/ui/file_panel.py:1493
 msgid "Error: %s"
-msgstr ""
+msgstr "Error: %s"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
@@ -5006,7 +5006,7 @@ msgstr "Se exportaron con éxito %d elementos a:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
-msgstr ""
+msgstr "Ext"
 
 #: src/atbcmder/ui/main_window.py:2045
 msgid "Extension"
@@ -6017,7 +6017,7 @@ msgstr "Configuración GUI"
 #: src/atbcmder/ui/options/page_general.py:12
 #: src/atbcmder/ui/options/page_tabs.py:15
 msgid "General"
-msgstr ""
+msgstr "General"
 
 #: src/atbcmder/ui/options/page_general.py:90
 msgid "General Layout"
@@ -7061,12 +7061,12 @@ msgstr "Intervalo de sincronización en vivo:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Lín. %d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Lín. %d/%d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -8034,7 +8034,7 @@ msgid "Night Theme"
 msgstr "Tema nocturno"
 
 msgid "No"
-msgstr ""
+msgstr "No"
 
 msgid "No Bookmarks Found"
 msgstr "No se encontraron marcadores"
@@ -8235,7 +8235,7 @@ msgid "None"
 msgstr "Ninguna"
 
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: src/atbcmder/ui/archive_dlg.py:275 src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -14297,7 +14297,7 @@ msgid "[Warning: %d paths permission denied]"
 msgstr "[Advertencia: permiso denegado para %d rutas]"
 
 msgid "bytes"
-msgstr ""
+msgstr "bytes"
 
 #: src/atbcmder/ui/options/page_packer.py:104
 msgid "bzip2 path:"
@@ -14345,7 +14345,7 @@ msgstr ""
 "ib PySide6-WebEngine"
 
 msgid "error"
-msgstr ""
+msgstr "error"
 
 #: src/atbcmder/ui/search_dlg.py:227
 msgid "file"
@@ -16106,24 +16106,24 @@ msgstr "Pestañas"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Complementos de contenido"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Duplicar pestaña"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Complementos de compresión"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Complementos de búsqueda"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Complementos de visor"

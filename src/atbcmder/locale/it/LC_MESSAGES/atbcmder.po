@@ -1353,7 +1353,7 @@ msgstr "Attributi"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: src/atbcmder/ui/audio_player_dialog.py:77
 #: src/atbcmder/ui/audio_player_dialog.py:396
@@ -1493,7 +1493,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:11
 msgid "Backup"
-msgstr ""
+msgstr "Backup"
 
 msgid "Backup Destination"
 msgstr "Destinazione di backup"
@@ -3645,7 +3645,7 @@ msgstr "Formato data/ora"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:58
 msgid "Debug"
-msgstr ""
+msgstr "Debug"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:153
 msgid "Debug Mode"
@@ -4398,11 +4398,11 @@ msgstr "File EPUB non trovato: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr ""
+msgstr "Tempo residuo: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Tempo residuo: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
@@ -4876,7 +4876,7 @@ msgstr "Esistente:"
 #: src/atbcmder/ui/main_window.py:661 src/atbcmder/ui/main_window.py:989
 #: src/atbcmder/ui/main_window.py:1305
 msgid "Exit"
-msgstr ""
+msgstr "Esci"
 
 msgid "Exit ATBCmder"
 msgstr "Esci da ATBCmder"
@@ -5432,7 +5432,7 @@ msgid "File: %1 (%2 on disk)"
 msgstr "File: %1 (%2 sul disco)"
 
 msgid "File: %s"
-msgstr ""
+msgstr "File: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:105
 msgid "FileAssoc"
@@ -6953,7 +6953,7 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
-msgstr ""
+msgstr "Letter"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:53
 msgid "Letter Landscape"
@@ -7050,12 +7050,12 @@ msgstr "Intervallo di sincronizzazione live:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Riga %d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Riga %d/%d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -8018,7 +8018,7 @@ msgid "Night Theme"
 msgstr "Tema notturno"
 
 msgid "No"
-msgstr ""
+msgstr "No"
 
 msgid "No Bookmarks Found"
 msgstr "Nessun segnalibro trovato"
@@ -8259,7 +8259,7 @@ msgstr "Avviso"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Bloc Num"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8983,7 +8983,7 @@ msgstr "Password troppo corta"
 #: src/atbcmder/ui/archive_dlg.py:472
 #: src/atbcmder/ui/network_connection_dialog.py:87
 msgid "Password:"
-msgstr ""
+msgstr "Password:"
 
 #: src/atbcmder/ui/main_window.py:2012 src/atbcmder/ui/main_window.py:2063
 msgid "Paste"
@@ -9730,7 +9730,7 @@ msgstr "AggiornaNoCancella"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Regex"
 
 msgid "Regular Expression"
 msgstr "Espressione regolare"
@@ -12998,7 +12998,7 @@ msgid "Tiled Anti-Copy"
 msgstr "Anti-copia affiancata"
 
 msgid "Timeout:"
-msgstr ""
+msgstr "Timeout:"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
@@ -13747,7 +13747,7 @@ msgstr "Versione:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
@@ -14026,7 +14026,7 @@ msgid "Where to add new entries:"
 msgstr "Dove aggiungere nuove voci:"
 
 msgid "Whitelist..."
-msgstr ""
+msgstr "Elementi esclusi..."
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:71
 #: src/atbcmder/ui/universal_viewer/search_bar.py:178
@@ -14383,7 +14383,7 @@ msgstr ""
 "BCmder paramiko"
 
 msgid "password"
-msgstr ""
+msgstr "password"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:138
 msgid "password (not stored unless 'Remember' is checked)"
@@ -16086,24 +16086,24 @@ msgstr "Schede"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Plugin di contenuto"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Duplica scheda"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Plugin di compressione"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Plugin di ricerca"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Plugin di visualizzazione"

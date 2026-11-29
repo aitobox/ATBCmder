@@ -55,7 +55,7 @@ msgid "%1 accounts for %2% of scanned space"
 msgstr "%1 occupe %2% de l’espace analysé"
 
 msgid "%1 applications"
-msgstr ""
+msgstr "%1 applications"
 
 msgid "%d %s occurred."
 msgstr "%d %s s'est/se sont produit(s)."
@@ -106,7 +106,7 @@ msgid "%d of %d files completed."
 msgstr "%d sur %d fichiers terminés."
 
 msgid "%d pages"
-msgstr ""
+msgstr "%d pages"
 
 msgid "%d pages, %d words"
 msgstr "%d pages, %d mots"
@@ -1102,7 +1102,7 @@ msgid "Annotations & Mosaic"
 msgstr "Annotations et mosaïque"
 
 msgid "Annotations (%d)"
-msgstr ""
+msgstr "Annotations (%d)"
 
 msgid "App Key:"
 msgstr "Clé d'application :"
@@ -1135,7 +1135,7 @@ msgid "Appearance"
 msgstr "Apparence"
 
 msgid "Application"
-msgstr ""
+msgstr "Application"
 
 msgid "Application Details & Leftovers"
 msgstr "Détails de l'application et restes"
@@ -1161,7 +1161,7 @@ msgstr "Demande :"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
-msgstr ""
+msgstr "Applications"
 
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Applications (*.app);;Tous les fichiers (*)"
@@ -1219,13 +1219,15 @@ msgstr "Archive à extraire :"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Archives"
-msgstr ""
+msgstr "Archives"
 
 #: src/atbcmder/ui/archive_dlg.py:319
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
 ".txz *.7z)"
 msgstr ""
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
+".txz *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
@@ -1360,7 +1362,7 @@ msgstr "Attributs"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: src/atbcmder/ui/audio_player_dialog.py:77
 #: src/atbcmder/ui/audio_player_dialog.py:396
@@ -1752,7 +1754,7 @@ msgid "CR (Classic Mac)"
 msgstr "CR (Mac classique)"
 
 msgid "CRC / Mode"
-msgstr ""
+msgstr "CRC / Mode"
 
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
@@ -2570,7 +2572,7 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
-msgstr ""
+msgstr "Compression"
 
 #: src/atbcmder/ui/archive_dlg.py:280 src/atbcmder/ui/archive_dlg.py:461
 msgid "Compression Level:"
@@ -2585,11 +2587,11 @@ msgstr "Liste chaude du répertoire de configuration"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
-msgstr ""
+msgstr "Configuration"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:218
 msgid "Configuration / options"
-msgstr ""
+msgstr "Configuration / options"
 
 msgid "Configuration and credentials successfully exported to %s"
 msgstr "Configuration et identifiants exportés avec succès vers %s"
@@ -3647,7 +3649,7 @@ msgid "DSX plugin options"
 msgstr "Options du plug-in DSX"
 
 msgid "Danger"
-msgstr ""
+msgstr "Danger"
 
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
@@ -3666,7 +3668,7 @@ msgstr "Le fichier de base de données est vide ou manquant."
 #: src/atbcmder/core/vfs_table_model.py:245
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
-msgstr ""
+msgstr "Date"
 
 #: src/atbcmder/core/tree_model.py:137
 msgid "Date Modified"
@@ -3943,7 +3945,7 @@ msgid "Dir/File Conflict Warning"
 msgstr "Avertissement de conflit répertoire/fichier"
 
 msgid "Direction"
-msgstr ""
+msgstr "Direction"
 
 #: src/atbcmder/ui/quick_search_overlay.py:47
 #: src/atbcmder/ui/options/page_quicksearch.py:91
@@ -4235,7 +4237,7 @@ msgstr "Le document est vide."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
-msgstr ""
+msgstr "Documents"
 
 msgid "Don't Save"
 msgstr "Ne sauvegardez pas"
@@ -5032,11 +5034,11 @@ msgstr "%d éléments exportés avec succès vers :\n%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
-msgstr ""
+msgstr "Ext"
 
 #: src/atbcmder/ui/main_window.py:2045
 msgid "Extension"
-msgstr ""
+msgstr "Extension"
 
 #: src/atbcmder/ui/multi_rename.py:54
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -6402,7 +6404,7 @@ msgstr "Aide — ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr ""
+msgstr "Hexa (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
@@ -6575,7 +6577,7 @@ msgstr "Filigrane image"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Images"
-msgstr ""
+msgstr "Images"
 
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Fichiers image (*.png *.jpg *.jpeg *.bmp *.svg)"
@@ -7092,12 +7094,12 @@ msgstr "Intervalle de synchronisation en direct :"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Ligne %d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Ligne %d/%d, col. %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7507,7 +7509,7 @@ msgstr "Mémoire vive (RAM)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: src/atbcmder/ui/copy_dialog.py:150
 #: src/atbcmder/ui/options/page_operations.py:47
@@ -7554,7 +7556,7 @@ msgid "Mixed"
 msgstr "Mixte"
 
 msgid "Mode"
-msgstr ""
+msgstr "Mode"
 
 msgid "Mode:"
 msgstr "Mode :"
@@ -7841,7 +7843,7 @@ msgid "Navigate up one level in the folder hierarchy."
 msgstr "Remonter d'un niveau dans l'arborescence des dossiers."
 
 msgid "Navigation"
-msgstr ""
+msgstr "Navigation"
 
 #: src/atbcmder/ui/file_panel.py:1260
 msgid "Navigation History"
@@ -8261,14 +8263,14 @@ msgid "NoFilter"
 msgstr "Aucun filtre"
 
 msgid "Nominal"
-msgstr ""
+msgstr "Normale"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
 msgstr "Aucun"
 
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: src/atbcmder/ui/archive_dlg.py:275 src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
@@ -8814,7 +8816,7 @@ msgstr "Mot de passe de chiffrement facultatif"
 #: src/atbcmder/ui/copy_dialog.py:371 src/atbcmder/ui/copy_dialog.py:375
 #: src/atbcmder/ui/options/page_quicksearch.py:96
 msgid "Options"
-msgstr ""
+msgstr "Options"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:225
 msgid "OptionsDirectory SortCheck"
@@ -8861,7 +8863,7 @@ msgid "OptionsView"
 msgstr "OptionsAffichage"
 
 msgid "Orange"
-msgstr ""
+msgstr "Orange"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:185
 #: src/atbcmder/ui/universal_viewer/image_panel.py:322
@@ -8983,7 +8985,7 @@ msgid "Packing files..."
 msgstr "Emballage des fichiers..."
 
 msgid "Page %d / %d"
-msgstr ""
+msgstr "Page %d / %d"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:133
 msgid "Page Count:"
@@ -9090,7 +9092,7 @@ msgstr "Modèle :"
 #: src/atbcmder/ui/dialogs.py:201
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:382
 msgid "Pause"
-msgstr ""
+msgstr "Pause"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:343
 msgid "Pause Copy Operation"
@@ -9241,7 +9243,7 @@ msgstr "Veuillez spécifier un chemin de répertoire à analyser."
 
 #: src/atbcmder/ui/options/page_plugins.py:17
 msgid "Plugins"
-msgstr ""
+msgstr "Plugins"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:242
 #: src/atbcmder/core/commands/dummy_i18n.py:254
@@ -9701,7 +9703,7 @@ msgstr ""
 #~ "Téléchargements, Documents, Images, etc.) en un clic !"
 
 msgid "Rectangle"
-msgstr ""
+msgstr "Rectangle"
 
 msgid ""
 "Recursively dive into all subdirectories to compare files across"
@@ -10496,7 +10498,7 @@ msgid "Saved"
 msgstr "Enregistré"
 
 msgid "Saved %0.1f%%"
-msgstr ""
+msgstr "Gain : %0.1f %%"
 
 msgid "Saved %s"
 msgstr "%s enregistré"
@@ -12194,7 +12196,7 @@ msgid "Source (Ctrl+Shift+V)"
 msgstr "Source (Ctrl+Maj+V)"
 
 msgid "Source (⌘⇧V)"
-msgstr ""
+msgstr "Source (⌘⇧V)"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
@@ -13292,7 +13294,7 @@ msgid "Top Processes"
 msgstr "Processus principaux"
 
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 msgid "Total Disk Footprint: %1 (%2 remnants)"
 msgstr "Espace disque total : %1 (%2 fichiers résiduels)"
@@ -13759,7 +13761,7 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:487
 #: src/atbcmder/ui/connection_manager_dialog.py:506
 msgid "Validation"
-msgstr ""
+msgstr "Validation"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 #: src/atbcmder/ui/universal_viewer/data_panel.py:17
@@ -13803,7 +13805,7 @@ msgid "Verify failed: "
 msgstr "Échec de la vérification :"
 
 msgid "Version"
-msgstr ""
+msgstr "Version"
 
 #: src/atbcmder/ui/dialogs.py:35 src/atbcmder/ui/dialogs.py:52
 msgid "Version:"
@@ -15870,7 +15872,7 @@ msgstr "Délai d'attente dépassé pour mdfind"
 
 #: src/atbcmder/ui/main_window_menus.py:1001
 msgid "Applications (*.app)"
-msgstr ""
+msgstr "Applications (*.app)"
 
 #~ msgid "Command not found"
 #~ msgstr "Commande introuvable"
@@ -15900,7 +15902,7 @@ msgstr "Aperçu tronqué (le fichier dépasse la taille maximale)."
 
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/tar)"
-msgstr ""
+msgstr "Archive (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16157,24 +16159,24 @@ msgstr "Onglets"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f Go"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Plugins de contenu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Dupliquer l'onglet"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Plugins d'archivage"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Plugins de recherche"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Plugins de visualisation"

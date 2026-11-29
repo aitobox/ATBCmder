@@ -24,8 +24,8 @@ msgstr " 毫秒"
 msgid " s"
 msgstr " 秒"
 
-msgid "!= Conflict / Skip"
-msgstr "!= 冲突/跳过"
+#~ msgid "!= Conflict / Skip"
+#~ msgstr "!= 冲突/跳过"
 
 msgid "% of Total"
 msgstr "% 占比"
@@ -67,9 +67,8 @@ msgstr "%d 字节"
 msgid "%d cells (%d code, %d markdown)"
 msgstr "%d 个单元格（%d 个代码，%d 个 Markdown）"
 
-#: src/atbcmder/ui/diff_viewer.py:280
-msgid "%d differences"
-msgstr "%d 处不同"
+#~ msgid "%d differences"
+#~ msgstr "%d 处不同"
 
 msgid "%d files"
 msgstr "%d 个文件"
@@ -88,9 +87,8 @@ msgstr "文件：%d，文件夹：%d；已扫描：%d，已跳过：%d"
 msgid "%d items"
 msgstr "%d 个项目"
 
-#: src/atbcmder/core/fs_model.py:1827
-msgid "%d items in %s"
-msgstr "%d 个项目 (%s)"
+#~ msgid "%d items in %s"
+#~ msgstr "%d 个项目 (%s)"
 
 msgid "%d lines, %d words, %d headings"
 msgstr "%d 行、%d 个单词、%d 个标题"
@@ -219,10 +217,8 @@ msgstr "丢弃"
 msgid "&Don't Save"
 msgstr "不保存"
 
-#: src/atbcmder/ui/editor/window.py:197
-#: src/atbcmder/ui/editor/window.py:1056
-msgid "&Edit"
-msgstr "编辑(&E)"
+#~ msgid "&Edit"
+#~ msgstr "编辑(&E)"
 
 #: src/atbcmder/ui/main_window.py:1755
 msgid "&Export Configuration..."
@@ -232,10 +228,8 @@ msgstr "导出配置(&E)..."
 msgid "&Extract Files..."
 msgstr "解压缩文件(&E)..."
 
-#: src/atbcmder/ui/editor/window.py:172
-#: src/atbcmder/ui/editor/window.py:1050
-msgid "&File"
-msgstr "文件(&F)"
+#~ msgid "&File"
+#~ msgstr "文件(&F)"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -290,9 +284,8 @@ msgstr "从文件加载标签页列表(&L)"
 msgid "&Manage Connections..."
 msgstr "管理连接(&M)..."
 
-#: src/atbcmder/ui/main_window.py:1600
-msgid "&Network"
-msgstr "网络(&N)"
+#~ msgid "&Network"
+#~ msgstr "网络(&N)"
 
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
@@ -374,18 +367,15 @@ msgstr "保存标签页列表至文件(&S)"
 msgid "&Saved Connections"
 msgstr "已保存的连接(&S)"
 
-#: src/atbcmder/ui/editor/window.py:244
-#: src/atbcmder/ui/editor/window.py:1066
-msgid "&Search"
-msgstr "搜索(&S)"
+#~ msgid "&Search"
+#~ msgstr "搜索(&S)"
 
 #: src/atbcmder/ui/main_window.py:1428
 msgid "&Search..."
 msgstr "搜索(&S)"
 
-#: src/atbcmder/ui/main_window.py:1488
-msgid "&Show"
-msgstr "显示(&S)"
+#~ msgid "&Show"
+#~ msgstr "显示(&S)"
 
 msgid "&Start Search"
 msgstr "开始搜索 (&S)"
@@ -393,17 +383,15 @@ msgstr "开始搜索 (&S)"
 msgid "&Stop Search"
 msgstr "停止搜索 (&S)"
 
-#: src/atbcmder/ui/main_window.py:1626
-msgid "&Tabs"
-msgstr "标签页(&T)"
+#~ msgid "&Tabs"
+#~ msgstr "标签页(&T)"
 
 #: src/atbcmder/ui/main_window.py:1500
 msgid "&Thumbnails view"
 msgstr "缩略图视图(&T)"
 
-#: src/atbcmder/ui/main_window.py:1971
-msgid "&Tools"
-msgstr "工具(&T)"
+#~ msgid "&Tools"
+#~ msgstr "工具(&T)"
 
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
@@ -414,10 +402,8 @@ msgstr "撤销(&U)"
 msgid "&Verify Checksum..."
 msgstr "验证校验码(&V)..."
 
-#: src/atbcmder/ui/editor/window.py:274
-#: src/atbcmder/ui/editor/window.py:1073
-msgid "&View"
-msgstr "视图(&V)"
+#~ msgid "&View"
+#~ msgstr "视图(&V)"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -592,18 +578,16 @@ msgstr ""
 "<i>“完全磁盘访问权限”是 macOS 保护用户数据的一项安全机制。在“系统设置”中开启后，<b>请退出并重新打开 ATBCm"
 "der</b> 以使权限生效。</i>"
 
-#: src/atbcmder/ui/permission_onboarding.py:103
-msgid ""
-"<i>Root directory access is required by the App Sandbox. Full Di"
-"sk Access is a separate macOS permission for protected user data"
-".</i>"
-msgstr "<i>App Sandbox 需要根目录访问权限。完全磁盘访问权限是针对受保护用户数据的另一项 macOS 权限。</i>"
+#~ msgid ""
+#~ "<i>Root directory access is required by the App Sandbox. Full Di"
+#~ "sk Access is a separate macOS permission for protected user data"
+#~ ".</i>"
+#~ msgstr "<i>App Sandbox 需要根目录访问权限。完全磁盘访问权限是针对受保护用户数据的另一项 macOS 权限。</i>"
 
-#: src/atbcmder/ui/permission_onboarding.py:108
-msgid ""
-"<i>macOS does not provide an API for granting Full Disk Access. "
-"It must be enabled manually in System Settings.</i>"
-msgstr "<i>macOS 不提供授予完全磁盘访问权限的 API，必须在系统设置中手动启用。</i>"
+#~ msgid ""
+#~ "<i>macOS does not provide an API for granting Full Disk Access. "
+#~ "It must be enabled manually in System Settings.</i>"
+#~ msgstr "<i>macOS 不提供授予完全磁盘访问权限的 API，必须在系统设置中手动启用。</i>"
 
 msgid ""
 "<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
@@ -753,37 +737,36 @@ msgstr ""
 "re 沙盒对全盘各目录的访问限制。\n\n虽然我知道这个‘双重授权’流程看起来稍微有点儿蠢，但为了完全符合苹果 App Stor"
 "e 极其严苛的审核规范、同时又能给您自由访问文件的完整体验，实在麻烦用户大大了 (つд⊂)！"
 
-#: src/atbcmder/ui/permission_onboarding.py:39
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nPlease choose an authorization option below to gran"
-"t access."
-msgstr "ATBCmder 需要您的许可才能访问以下位置：\n\n%s\n\n请选择下面的授权方式以授予访问权限。"
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nPlease choose an authorization option below to gran"
+#~ "t access."
+#~ msgstr "ATBCmder 需要您的许可才能访问以下位置：\n\n%s\n\n请选择下面的授权方式以授予访问权限。"
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nmacOS protects some user data separately from norma"
-"l filesystem permissions. You can open System Settings below and"
-" manually allow ATBCmder to access protected data."
-msgstr ""
-"ATBCmder 需要您的许可才能访问以下位置：\n\n%s\n\nmacOS 对部分用户数据进行了独立保护。您可以在下方打开系"
-"统设置，手动允许 ATBCmder 访问受保护数据。"
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nmacOS protects some user data separately from norma"
+#~ "l filesystem permissions. You can open System Settings below and"
+#~ " manually allow ATBCmder to access protected data."
+#~ msgstr ""
+#~ "ATBCmder 需要您的许可才能访问以下位置：\n\n%s\n\nmacOS 对部分用户数据进行了独立保护。您可以在下方打开系"
+#~ "统设置，手动允许 ATBCmder 访问受保护数据。"
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n%s\n\nTo unlock complete file manager capabilities, please "
-"authorize the two permissions below in order:\n1. Full Disk Acce"
-"ss (FDA) — unlocks system-protected user data.\n2. External Disk"
-"s (/Volumes) — permanently unlocks all drives and folders past t"
-"he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
-"t silly, it is required to strictly comply with Apple's App Stor"
-"e sandbox guidelines while giving you full access. Thank you so "
-"much for your patience, dear user!"
-msgstr ""
-"ATBCmder 需要您的许可才能访问以下位置：\n%s\n\n💡 如果要获得完整的软件功能并避免频繁弹窗，请依次授权两个开关："
-"\n1.「完全磁盘访问权限 (FDA)」：解锁系统保护的数据与隐私目录。\n2.「外部磁盘访问权限 (/Volumes)」：一劳"
-"永逸解除 App Store 沙盒对全盘各目录的访问限制。\n\n虽然我知道这个‘双重授权’流程看起来稍微有点儿蠢，但为了完全符"
-"合苹果 App Store 极其严苛的审核规范、同时又能给您自由访问文件的完整体验，实在麻烦用户大大了 (つд⊂)！"
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n%s\n\nTo unlock complete file manager capabilities, please "
+#~ "authorize the two permissions below in order:\n1. Full Disk Acce"
+#~ "ss (FDA) — unlocks system-protected user data.\n2. External Disk"
+#~ "s (/Volumes) — permanently unlocks all drives and folders past t"
+#~ "he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
+#~ "t silly, it is required to strictly comply with Apple's App Stor"
+#~ "e sandbox guidelines while giving you full access. Thank you so "
+#~ "much for your patience, dear user!"
+#~ msgstr ""
+#~ "ATBCmder 需要您的许可才能访问以下位置：\n%s\n\n💡 如果要获得完整的软件功能并避免频繁弹窗，请依次授权两个开关："
+#~ "\n1.「完全磁盘访问权限 (FDA)」：解锁系统保护的数据与隐私目录。\n2.「外部磁盘访问权限 (/Volumes)」：一劳"
+#~ "永逸解除 App Store 沙盒对全盘各目录的访问限制。\n\n虽然我知道这个‘双重授权’流程看起来稍微有点儿蠢，但为了完全符"
+#~ "合苹果 App Store 极其严苛的审核规范、同时又能给您自由访问文件的完整体验，实在麻烦用户大大了 (つд⊂)！"
 
 msgid "ATBSys bridge executable is unavailable."
 msgstr "ATBSys 桥接程序不可用。"
@@ -891,9 +874,8 @@ msgstr "实际大小"
 msgid "Add"
 msgstr "添加"
 
-#: src/atbcmder/ui/network_sidebar.py:61
-msgid "Add Connection..."
-msgstr "添加连接..."
+#~ msgid "Add Connection..."
+#~ msgstr "添加连接..."
 
 #: src/atbcmder/ui/hotlist_popup.py:37
 msgid "Add Current Directory"
@@ -956,8 +938,8 @@ msgstr "将目标面板路径添加到收藏夹项"
 msgid "Add to Directory Hotlist"
 msgstr "添加到路径收藏夹"
 
-msgid "Add to Whitelist"
-msgstr "添加到白名单"
+#~ msgid "Add to Whitelist"
+#~ msgstr "添加到白名单"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
@@ -988,8 +970,8 @@ msgstr "高级设置"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "进阶功能（压缩包、搜索、同步、网络连接）"
 
-msgid "Alias"
-msgstr "替身"
+#~ msgid "Alias"
+#~ msgstr "替身"
 
 msgid "All %d archive operations failed."
 msgstr "全部 %d 个压缩操作均失败。"
@@ -1015,8 +997,8 @@ msgstr "已存在：%s"
 msgid "Alt+F5 (pack), Alt+F9 (extract)"
 msgstr "Alt+F5（打包）、Alt+F9（提取）"
 
-msgid "Alt+F7 (pack), Alt+F8 (extract)"
-msgstr "Alt+F7（打包）、Alt+F8（提取）"
+#~ msgid "Alt+F7 (pack), Alt+F8 (extract)"
+#~ msgstr "Alt+F7（打包）、Alt+F8（提取）"
 
 #: src/atbcmder/ui/options/page_tabs.py:89
 msgid "Always show tab bar"
@@ -1032,8 +1014,8 @@ msgstr "已存在名为“%s”的项目。请为副本指定新名称。"
 msgid "An unknown error occurred"
 msgstr "发生未知错误"
 
-msgid "Analysis complete for %1"
-msgstr "%1 分析完成"
+#~ msgid "Analysis complete for %1"
+#~ msgstr "%1 分析完成"
 
 msgid "Analysis complete."
 msgstr "分析完成。"
@@ -1103,8 +1085,8 @@ msgstr "外观"
 msgid "Application"
 msgstr "应用程序"
 
-msgid "Application Caches"
-msgstr "应用缓存"
+#~ msgid "Application Caches"
+#~ msgstr "应用缓存"
 
 msgid "Application Details & Leftovers"
 msgstr "应用程序详情与残留文件"
@@ -1221,9 +1203,8 @@ msgstr "确定要彻底卸载“%1”吗？\n\n这将永久删除应用程序包
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "您确定要删除 %d 个项目吗？"
 
-#: src/atbcmder/ui/network_sidebar.py:110
-msgid "Are you sure you want to delete connection '%s'?"
-msgstr "您确定要删除连接 '%s' 吗？"
+#~ msgid "Are you sure you want to delete connection '%s'?"
+#~ msgstr "您确定要删除连接 '%s' 吗？"
 
 msgid ""
 "Are you sure you want to delete only the %1 leftover remnant fil"
@@ -1240,8 +1221,8 @@ msgstr "确定要强制结束进程“%1”（PID: %2）吗？"
 msgid "Are you sure you want to move '%1' to Trash?"
 msgstr "确定要将“%1”移至废纸篓吗？"
 
-msgid "Are you sure you want to perform synchronization?"
-msgstr "您确定要执行同步吗？"
+#~ msgid "Are you sure you want to perform synchronization?"
+#~ msgstr "您确定要执行同步吗？"
 
 msgid ""
 "Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
@@ -1251,9 +1232,8 @@ msgstr "确定要永久清理 %1 个项目（%2）吗？\n此操作无法撤销�
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "确定要恢复出厂默认文件关联吗？"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:387
-msgid "Are you sure you want to synchronize the directories?"
-msgstr "您确定要同步这些目录吗？"
+#~ msgid "Are you sure you want to synchronize the directories?"
+#~ msgstr "您确定要同步这些目录吗？"
 
 msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
 msgstr "确定要终止进程“%1”（PID: %2）吗？"
@@ -1296,9 +1276,8 @@ msgstr "画面比例：保持原比例"
 msgid "Aspect Ratio: Stretch Fill"
 msgstr "画面比例：拉伸铺满"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:280 src/atbcmder/ui/sync_dirs_dlg.py:449
-msgid "Asymmetric (Delete target if missing in source)"
-msgstr "非对称 (如果源中缺失则删除目标)"
+#~ msgid "Asymmetric (Delete target if missing in source)"
+#~ msgstr "非对称 (如果源中缺失则删除目标)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
 msgstr "单向镜像 (左侧 -> 右侧)"
@@ -1486,33 +1465,32 @@ msgstr "电池：%d%% (%s)"
 msgid "Battery: N/A"
 msgstr "电池: 无"
 
-#: src/atbcmder/ui/permission_onboarding.py:45
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure Sandbox.\n\nTo function properly "
-"as a file manager, it needs your permission to access critical f"
-"olders. Please click the buttons below to grant access."
-msgstr ""
-"因为此版本的 ATBCmder 是通过 Mac App Store 分发的，所以它在一个安全的沙盒中运行。\n\n为了能够作为文"
-"件管理器正常工作，它需要您的权限来访问关键文件夹。请点击下方的按钮授予访问权限。"
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure Sandbox.\n\nTo function properly "
+#~ "as a file manager, it needs your permission to access critical f"
+#~ "olders. Please click the buttons below to grant access."
+#~ msgstr ""
+#~ "因为此版本的 ATBCmder 是通过 Mac App Store 分发的，所以它在一个安全的沙盒中运行。\n\n为了能够作为文"
+#~ "件管理器正常工作，它需要您的权限来访问关键文件夹。请点击下方的按钮授予访问权限。"
 
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
-"le manager capabilities, please authorize the two permissions be"
-"low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
-"ted user data.\n2. External Disks (/Volumes) — permanently unloc"
-"ks all drives and folders past the App Store sandbox.\n\nAlthoug"
-"h this two-step dance feels a bit silly, it is required to stric"
-"tly comply with Apple's App Store sandbox guidelines while givin"
-"g you full access. Thank you so much for your patience, dear use"
-"r!"
-msgstr ""
-"此版本 ATBCmder 通过 Mac App Store 分发，运行在严格的安全沙盒中。\n\n💡 如果要获得完整的软件功能并"
-"避免频繁弹窗，请依次授权两个开关：\n1.「完全磁盘访问权限 (FDA)」：解锁系统保护的数据与隐私目录。\n2.「外部磁盘访问"
-"权限 (/Volumes)」：一劳永逸解除 App Store 沙盒对全盘各目录的访问限制。\n\n虽然我知道这个‘双重授权’流"
-"程看起来稍微有点儿蠢，但为了完全符合苹果 App Store 极其严苛的审核规范、同时又能给您自由访问文件的完整体验，实在麻烦用"
-"户大大了 (つд⊂)！"
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
+#~ "le manager capabilities, please authorize the two permissions be"
+#~ "low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
+#~ "ted user data.\n2. External Disks (/Volumes) — permanently unloc"
+#~ "ks all drives and folders past the App Store sandbox.\n\nAlthoug"
+#~ "h this two-step dance feels a bit silly, it is required to stric"
+#~ "tly comply with Apple's App Store sandbox guidelines while givin"
+#~ "g you full access. Thank you so much for your patience, dear use"
+#~ "r!"
+#~ msgstr ""
+#~ "此版本 ATBCmder 通过 Mac App Store 分发，运行在严格的安全沙盒中。\n\n💡 如果要获得完整的软件功能并"
+#~ "避免频繁弹窗，请依次授权两个开关：\n1.「完全磁盘访问权限 (FDA)」：解锁系统保护的数据与隐私目录。\n2.「外部磁盘访问"
+#~ "权限 (/Volumes)」：一劳永逸解除 App Store 沙盒对全盘各目录的访问限制。\n\n虽然我知道这个‘双重授权’流"
+#~ "程看起来稍微有点儿蠢，但为了完全符合苹果 App Store 极其严苛的审核规范、同时又能给您自由访问文件的完整体验，实在麻烦用"
+#~ "户大大了 (つд⊂)！"
 
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -1556,8 +1534,8 @@ msgstr "二进制文件完全相同"
 msgid "Binary files differ (first diff at byte offset %d)"
 msgstr "二进制文件存在差异 (首个差异位于字节偏移 %d 处)"
 
-msgid "Black & White Document"
-msgstr "黑白文档"
+#~ msgid "Black & White Document"
+#~ msgstr "黑白文档"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
@@ -1637,7 +1615,7 @@ msgstr "正在构建平铺视图..."
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Bundle ID"
-msgstr "Bundle ID"
+msgstr "套装 ID"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
@@ -1657,18 +1635,17 @@ msgstr "按压缩格式"
 msgid "By plugin"
 msgstr "按插件"
 
-#: src/atbcmder/ui/main_window.py:1720
-msgid "C&onfiguration"
-msgstr "配置(&O)"
+#~ msgid "C&onfiguration"
+#~ msgstr "配置(&O)"
 
-msgid "CANCELLED"
-msgstr "已取消"
+#~ msgid "CANCELLED"
+#~ msgstr "已取消"
 
-msgid "COMPLETED"
-msgstr "已完成"
+#~ msgid "COMPLETED"
+#~ msgstr "已完成"
 
-msgid "CONFIDENTIAL / 机密文件"
-msgstr "CONFIDENTIAL / 机密文件"
+#~ msgid "CONFIDENTIAL / 机密文件"
+#~ msgstr "CONFIDENTIAL / 机密文件"
 
 msgid "CPU"
 msgstr "CPU"
@@ -1676,17 +1653,17 @@ msgstr "CPU"
 msgid "CPU %"
 msgstr "CPU %"
 
-msgid "CPU History"
-msgstr "CPU 历史负载"
+#~ msgid "CPU History"
+#~ msgstr "CPU 历史负载"
 
-msgid "CPU Load"
-msgstr "CPU 负载"
+#~ msgid "CPU Load"
+#~ msgstr "CPU 负载"
 
-msgid "CPU Usage: %1%"
-msgstr "CPU 使用率: %1%"
+#~ msgid "CPU Usage: %1%"
+#~ msgstr "CPU 使用率: %1%"
 
-msgid "CPU: %1%"
-msgstr "CPU: %1%"
+#~ msgid "CPU: %1%"
+#~ msgstr "CPU: %1%"
 
 msgid "CPU: -"
 msgstr "CPU: -"
@@ -1698,8 +1675,8 @@ msgstr "CR (经典 Mac)"
 msgid "CRC / Mode"
 msgstr "CRC/模式"
 
-msgid "CRC32"
-msgstr "CRC32 校验和"
+#~ msgid "CRC32"
+#~ msgstr "CRC32 校验和"
 
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
@@ -2011,8 +1988,8 @@ msgstr "检查新版本"
 msgid "Checking for updates..."
 msgstr "正在检查更新..."
 
-msgid "Checksum"
-msgstr "校验和"
+#~ msgid "Checksum"
+#~ msgstr "校验和"
 
 #: src/atbcmder/ui/checksum_dlg.py:73 src/atbcmder/ui/checksum_dlg.py:255
 msgid "Checksum Calculator"
@@ -2060,14 +2037,14 @@ msgstr "块大小预设:"
 msgid "Classic"
 msgstr "经典风格"
 
-msgid "Clean Categories"
-msgstr "清理项目分类"
+#~ msgid "Clean Categories"
+#~ msgstr "清理项目分类"
 
 msgid "Clean Selected"
 msgstr "清理所选项"
 
-msgid "Clean System Junk"
-msgstr "清理系统垃圾"
+#~ msgid "Clean System Junk"
+#~ msgstr "清理系统垃圾"
 
 msgid "Clean System..."
 msgstr "系统清理..."
@@ -2078,8 +2055,8 @@ msgstr "清理系统垃圾文件"
 msgid "Cleaned: %1"
 msgstr "已清理: %1"
 
-msgid "Cleaning completed. Freed %1."
-msgstr "清理完成。共释放 %1 空间。"
+#~ msgid "Cleaning completed. Freed %1."
+#~ msgstr "清理完成。共释放 %1 空间。"
 
 msgid "Cleaning item %1 of %2..."
 msgstr "正在清理第 %1 个项目（共 %2 个）..."
@@ -2308,8 +2285,8 @@ msgstr "合并分割文件"
 msgid "Combining files..."
 msgstr "正在合并文件..."
 
-msgid "Coming soon"
-msgstr "即将推出"
+#~ msgid "Coming soon"
+#~ msgstr "即将推出"
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:593
@@ -2439,9 +2416,8 @@ msgstr "比较文件"
 msgid "Comparing file content: %s"
 msgstr "正在比较文件内容：%s"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:55
-msgid "Comparing: %s"
-msgstr "正在比较: %s"
+#~ msgid "Comparing: %s"
+#~ msgstr "正在比较: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "正在比较: %s (%d 项)"
@@ -2455,9 +2431,8 @@ msgstr "比较未完成"
 msgid "Comparison Needs Refresh"
 msgstr "需要重新比较"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:379
-msgid "Comparison finished. Found %d differences."
-msgstr "比较完成。找到 %d 处不同。"
+#~ msgid "Comparison finished. Found %d differences."
+#~ msgstr "比较完成。找到 %d 处不同。"
 
 msgid "Complete"
 msgstr "完整"
@@ -2513,9 +2488,8 @@ msgstr "配置与凭据已成功导出至 %s"
 msgid "Configuration exported to %s"
 msgstr "配置已导出至 %s"
 
-#: src/atbcmder/ui/main_window.py:4868
-msgid "Configuration exported to {0}"
-msgstr "配置已导出至 {0}"
+#~ msgid "Configuration exported to {0}"
+#~ msgstr "配置已导出至 {0}"
 
 msgid "Configuration imported (%d passwords, %d cloud tokens restored)"
 msgstr "配置导入完成（已恢复 %d 个密码，%d 个网盘凭据）"
@@ -2523,9 +2497,8 @@ msgstr "配置导入完成（已恢复 %d 个密码，%d 个网盘凭据）"
 msgid "Configuration imported from %s"
 msgstr "已从 %s 导入配置"
 
-#: src/atbcmder/ui/main_window.py:4898
-msgid "Configuration imported from {0}"
-msgstr "配置已从 {0} 导入"
+#~ msgid "Configuration imported from {0}"
+#~ msgstr "配置已从 {0} 导入"
 
 #: src/atbcmder/ui/main_window.py:1736
 msgid "Configuration of Archivers"
@@ -2735,9 +2708,8 @@ msgstr "确认删除残留文件"
 msgid "Confirm Reset"
 msgstr "确认重置"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:386
-msgid "Confirm Synchronization"
-msgstr "确认同步"
+#~ msgid "Confirm Synchronization"
+#~ msgstr "确认同步"
 
 #: src/atbcmder/ui/main_window.py:3659
 msgid "Confirm Wipe"
@@ -2768,9 +2740,8 @@ msgstr "确认覆盖已有文件 (共 %d 个文件将被覆盖)"
 msgid "Confirm:"
 msgstr "确认："
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:120 src/atbcmder/ui/sync_dirs_dlg.py:375
-msgid "Conflict"
-msgstr "冲突"
+#~ msgid "Conflict"
+#~ msgstr "冲突"
 
 msgid "Conflict (%s)"
 msgstr "冲突（%s）"
@@ -3112,15 +3083,15 @@ msgstr "复制所选文件"
 msgid "Copy selected files and folders to destination panel."
 msgstr "将选中的文件和文件夹复制到目标面板。"
 
-msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue (macOS: Fn+F5)."
-msgstr "将选中的文件和文件夹复制到对面面板或自定义目标，支持后台队列（macOS: Fn+F5）。"
+#~ msgid ""
+#~ "Copy selected files and folders to the opposite panel or a custo"
+#~ "m target with background queue (macOS: Fn+F5)."
+#~ msgstr "将选中的文件和文件夹复制到对面面板或自定义目标，支持后台队列（macOS: Fn+F5）。"
 
-msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue and collision resolution."
-msgstr "将选中的文件和文件夹复制到对面面板或自定义目标，支持后台队列与文件冲突处理。"
+#~ msgid ""
+#~ "Copy selected files and folders to the opposite panel or a custo"
+#~ "m target with background queue and collision resolution."
+#~ msgstr "将选中的文件和文件夹复制到对面面板或自定义目标，支持后台队列与文件冲突处理。"
 
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
@@ -3371,21 +3342,21 @@ msgstr "创建文件链接"
 msgid "Create hard link"
 msgstr "创建硬链接"
 
-msgid ""
-"Create one or multiple nested directories at the current path (e"
-".g. src/utils)."
-msgstr "在当前路径下创建单个或多层嵌套目录（例如 src/utils）。"
+#~ msgid ""
+#~ "Create one or multiple nested directories at the current path (e"
+#~ ".g. src/utils)."
+#~ msgstr "在当前路径下创建单个或多层嵌套目录（例如 src/utils）。"
 
-msgid ""
-"Create one or multiple nested directories at the current path (m"
-"acOS: Fn+F7)."
-msgstr "在当前路径下创建单个或多层嵌套目录（macOS: Fn+F7）。"
+#~ msgid ""
+#~ "Create one or multiple nested directories at the current path (m"
+#~ "acOS: Fn+F7)."
+#~ msgstr "在当前路径下创建单个或多层嵌套目录（macOS: Fn+F7）。"
 
 msgid "Create one or multiple nested directories at the current path."
 msgstr "在当前路径下创建单个或多层嵌套目录。"
 
-msgid "Create separate archive for each folder"
-msgstr "分别对每个文件夹打包为独立的压缩文件"
+#~ msgid "Create separate archive for each folder"
+#~ msgstr "分别对每个文件夹打包为独立的压缩文件"
 
 msgid "Create separate archive for each selected file/folder"
 msgstr "分别对每个选中的文件/文件夹打包为独立压缩文件"
@@ -3428,8 +3399,8 @@ msgstr "Ctrl+A（全部）、Ctrl+Shift+A（反转）、插入（切换）"
 msgid "Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)"
 msgstr "Ctrl+M（多重重命名）、Ctrl+X（校验和）、Alt+Enter（属性）"
 
-msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
-msgstr "Ctrl+N (新建标签页), Ctrl+W (关闭标签页), Ctrl+Tab (下一标签页)"
+#~ msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+#~ msgstr "Ctrl+N (新建标签页), Ctrl+W (关闭标签页), Ctrl+Tab (下一标签页)"
 
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr "Ctrl+T (新建标签页), Ctrl+W (关闭标签页), Ctrl+Tab (下一标签页)"
@@ -3505,8 +3476,8 @@ msgstr "剪切到剪贴板"
 msgid "CutToClipboard"
 msgstr "剪切到剪贴板"
 
-msgid "DO NOT COPY / 严禁复制"
-msgstr "DO NOT COPY / 严禁复制"
+#~ msgid "DO NOT COPY / 严禁复制"
+#~ msgstr "DO NOT COPY / 严禁复制"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:170
 msgid "DSX Plugin Configuration"
@@ -3889,8 +3860,8 @@ msgstr "目录树视图"
 msgid "Directory hotlist configuration"
 msgstr "路径收藏夹配置"
 
-msgid "Directory not empty"
-msgstr "目录不为空"
+#~ msgid "Directory not empty"
+#~ msgstr "目录不为空"
 
 msgid "Directory not found"
 msgstr "目录不存在"
@@ -3950,9 +3921,8 @@ msgstr "丢弃"
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "放弃未保存的更改并从磁盘重新加载文件？"
 
-#: src/atbcmder/ui/network_sidebar.py:71
-msgid "Disconnect"
-msgstr "断开连接"
+#~ msgid "Disconnect"
+#~ msgstr "断开连接"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:103
 msgid "Disconnect FTP"
@@ -4004,8 +3974,8 @@ msgstr "已与 %s 断开连接"
 msgid "Discovered Remnant Files:"
 msgstr "发现的残留文件："
 
-msgid "Disk"
-msgstr "磁盘"
+#~ msgid "Disk"
+#~ msgstr "磁盘"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:166
 msgid "Disk Benchmark"
@@ -4015,8 +3985,8 @@ msgstr "磁盘性能基准测试"
 msgid "Disk Operation"
 msgstr "磁盘操作"
 
-msgid "Disk Space"
-msgstr "磁盘空间"
+#~ msgid "Disk Space"
+#~ msgstr "磁盘空间"
 
 msgid "Disk Usage Analyzer"
 msgstr "磁盘空间分析器"
@@ -4024,11 +3994,11 @@ msgstr "磁盘空间分析器"
 msgid "Disk Usage Analyzer..."
 msgstr "磁盘空间分析器..."
 
-msgid "Disk Usage Treemap"
-msgstr "磁盘使用矩形树图"
+#~ msgid "Disk Usage Treemap"
+#~ msgstr "磁盘使用矩形树图"
 
-msgid "Disk Usage: %1 / %2 (%3%)"
-msgstr "磁盘使用: %1 / %2 (%3%)"
+#~ msgid "Disk Usage: %1 / %2 (%3%)"
+#~ msgstr "磁盘使用: %1 / %2 (%3%)"
 
 msgid "Disk analysis report saved to:\n%1"
 msgstr "磁盘分析报告已保存至：\n%1"
@@ -4126,8 +4096,8 @@ msgstr "不保存"
 msgid "Done"
 msgstr "完成"
 
-msgid "Double click to zoom in, right click or backspace to zoom out"
-msgstr "双击放大钻取，右键或退格键返回上层"
+#~ msgid "Double click to zoom in, right click or backspace to zoom out"
+#~ msgstr "双击放大钻取，右键或退格键返回上层"
 
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"
@@ -4171,8 +4141,8 @@ msgstr "下载并安装"
 msgid "DownloadFiles"
 msgstr "下载文件"
 
-msgid "Downloaded bottle archives and git repositories in Homebrew cache"
-msgstr "Homebrew 缓存中的下载包与 Git 仓库"
+#~ msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+#~ msgstr "Homebrew 缓存中的下载包与 Git 仓库"
 
 msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
 msgstr "CocoaPods 缓存中的 iOS/macOS Pod 依赖项"
@@ -4214,32 +4184,32 @@ msgstr "Dropbox App Secret（或通过 DROPBOX_APP_SECRET）"
 msgid "Dropbox is not connected"
 msgstr "Dropbox 未连接"
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
-"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
-"EY and DROPBOX_APP_SECRET in your environment)."
-msgstr ""
-"Dropbox 需要注册的应用程序密钥。\n\n请在下面的字段中输入您的 Dropbox 应用密钥和密码（或在您的环境中设置 D"
-"ROPBOX_APP_KEY 和 DROPBOX_APP_SECRET）。"
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+#~ "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+#~ "EY and DROPBOX_APP_SECRET in your environment)."
+#~ msgstr ""
+#~ "Dropbox 需要注册的应用程序密钥。\n\n请在下面的字段中输入您的 Dropbox 应用密钥和密码（或在您的环境中设置 D"
+#~ "ROPBOX_APP_KEY 和 DROPBOX_APP_SECRET）。"
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
-msgstr ""
-"Dropbox 需要已注册的 App Key。\n\n如需授权访问：\n1. 访问 Dropbox App 控制台 (https"
-"://www.dropbox.com/developers/apps)\n2. 创建具有“Scoped access”和“Ful"
-"l Dropbox”访问权限的应用\n3. 在 Permissions（权限）标签页中启用：files.metadata.rea"
-"d、files.content.read、files.content.write、account_info.read\n4. 在"
-" Settings（设置）标签页中添加重定向 URI：http://127.0.0.1:53682/callback\n5. 在"
-"下方输入您的 App Key 和 App Secret（或在环境中导出 DROPBOX_APP_KEY 和 DROPBOX_AP"
-"P_SECRET）。"
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+#~ "/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+#~ " access\n3. In the Permissions tab, enable: files.metadata.read,"
+#~ " files.content.read, files.content.write, account_info.read\n4. "
+#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
+#~ "llback\n5. Enter your App Key and App Secret in the fields below"
+#~ " (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
+#~ "onment)."
+#~ msgstr ""
+#~ "Dropbox 需要已注册的 App Key。\n\n如需授权访问：\n1. 访问 Dropbox App 控制台 (https"
+#~ "://www.dropbox.com/developers/apps)\n2. 创建具有“Scoped access”和“Ful"
+#~ "l Dropbox”访问权限的应用\n3. 在 Permissions（权限）标签页中启用：files.metadata.rea"
+#~ "d、files.content.read、files.content.write、account_info.read\n4. 在"
+#~ " Settings（设置）标签页中添加重定向 URI：http://127.0.0.1:53682/callback\n5. 在"
+#~ "下方输入您的 App Key 和 App Secret（或在环境中导出 DROPBOX_APP_KEY 和 DROPBOX_AP"
+#~ "P_SECRET）。"
 
 msgid ""
 "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
@@ -4461,8 +4431,8 @@ msgstr "弹出媒体"
 msgid "EjectDisk"
 msgstr "弹出磁盘"
 
-msgid "Elevated Operation"
-msgstr "提权操作"
+#~ msgid "Elevated Operation"
+#~ msgstr "提权操作"
 
 msgid "Email file is empty or missing."
 msgstr "电子邮件文件为空或丢失。"
@@ -4470,8 +4440,8 @@ msgstr "电子邮件文件为空或丢失。"
 msgid "Empty Directory"
 msgstr "空目录"
 
-msgid "Empty Trash"
-msgstr "清空废纸篓"
+#~ msgid "Empty Trash"
+#~ msgstr "清空废纸篓"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:188
 msgid "Enable AI fallback"
@@ -4682,8 +4652,8 @@ msgstr "读取文件时出错：%s"
 msgid "Error rendering: %s"
 msgstr "渲染错误：%s"
 
-msgid "Error:"
-msgstr "错误："
+#~ msgid "Error:"
+#~ msgstr "错误："
 
 msgid "Error: %1"
 msgstr "错误: %1"
@@ -4821,27 +4791,27 @@ msgstr "展开标签"
 msgid "ExpandAll"
 msgstr "展开全部"
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
-"mmands → Synchronize dirs...), and Remote Network Connections (N"
-"etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
-"x.com\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"探索更多强大功能：压缩打包（文件 → 压缩文件...）、全局文件搜索（命令 → 搜索... 或 Alt+F7）、目录同步（命令 "
-"→ 同步目录...）以及远程网络连接（网络 → 快速连接...）。访问 <a href=\"https://cmder.aito"
-"box.com\">cmder.aitobox.com</a> 查看使用指南。"
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+#~ "mmands → Synchronize dirs...), and Remote Network Connections (N"
+#~ "etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
+#~ "x.com\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "探索更多强大功能：压缩打包（文件 → 压缩文件...）、全局文件搜索（命令 → 搜索... 或 Alt+F7）、目录同步（命令 "
+#~ "→ 同步目录...）以及远程网络连接（网络 → 快速连接...）。访问 <a href=\"https://cmder.aito"
+#~ "box.com\">cmder.aitobox.com</a> 查看使用指南。"
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
-"nds → Synchronize dirs...), and Remote Network Connections (Netw"
-"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
-"om\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"探索更多强大功能：压缩打包（文件 → 压缩文件...）、全局文件搜索（命令 → 搜索... 或 ⌥F7）、目录同步（命令 → 同"
-"步目录...）以及远程网络连接（网络 → 快速连接...）。访问 <a href=\"https://cmder.aitobox"
-".com\">cmder.aitobox.com</a> 查阅完整指南。"
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+#~ "nds → Synchronize dirs...), and Remote Network Connections (Netw"
+#~ "ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+#~ "om\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "探索更多强大功能：压缩打包（文件 → 压缩文件...）、全局文件搜索（命令 → 搜索... 或 ⌥F7）、目录同步（命令 → 同"
+#~ "步目录...）以及远程网络连接（网络 → 快速连接...）。访问 <a href=\"https://cmder.aitobox"
+#~ ".com\">cmder.aitobox.com</a> 查阅完整指南。"
 
 msgid "Export"
 msgstr "导出"
@@ -4906,13 +4876,11 @@ msgstr "外部压缩程序"
 msgid "External Disks Access Granted ✓"
 msgstr "已授予外部磁盘访问权限 ✓"
 
-#: src/atbcmder/ui/options/page_editor.py:106
-msgid "External Editor"
-msgstr "外部编辑器"
+#~ msgid "External Editor"
+#~ msgstr "外部编辑器"
 
-#: src/atbcmder/ui/options/page_viewer.py:139
-msgid "External Viewer"
-msgstr "外部查看器"
+#~ msgid "External Viewer"
+#~ msgstr "外部查看器"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -4965,9 +4933,8 @@ msgstr "正在解压压缩包..."
 msgid "Extraction completed successfully."
 msgstr "解压成功完成。"
 
-#: src/atbcmder/ui/main_window.py:1695
-msgid "F&avorites"
-msgstr "收藏夹(&A)"
+#~ msgid "F&avorites"
+#~ msgstr "收藏夹(&A)"
 
 #: src/atbcmder/ui/main_window.py:2099
 msgid "F10 Exit"
@@ -4995,9 +4962,8 @@ msgstr "F5 复制、F6 移动、F8 删除、F7 新建文件夹"
 msgid "F6 Move"
 msgstr "F6 移动"
 
-#: src/atbcmder/ui/main_window.py:2096
-msgid "F7 Mkdir"
-msgstr "F7 新建目录"
+#~ msgid "F7 Mkdir"
+#~ msgstr "F7 新建目录"
 
 #: src/atbcmder/ui/main_window.py:2097
 msgid "F8 Delete"
@@ -5007,14 +4973,14 @@ msgstr "F8 删除"
 msgid "F9 Refresh"
 msgstr "F9 刷新"
 
-msgid "FAILED"
-msgstr "失败"
+#~ msgid "FAILED"
+#~ msgstr "失败"
 
 msgid "FILTER"
 msgstr "过滤器"
 
-msgid "FOR AUDIT ONLY / 仅供审核使用"
-msgstr "FOR AUDIT ONLY / 仅供审核使用"
+#~ msgid "FOR AUDIT ONLY / 仅供审核使用"
+#~ msgstr "FOR AUDIT ONLY / 仅供审核使用"
 
 #: src/atbcmder/ui/archive_dlg.py:432 src/atbcmder/ui/sync_dirs_dlg.py:422
 #: src/atbcmder/ui/split_link_dlg.py:326
@@ -5058,16 +5024,14 @@ msgstr "无法删除“%s”的只读标志：%s"
 msgid "Failed to export configuration: %s"
 msgstr "导出配置失败: %s"
 
-#: src/atbcmder/ui/main_window.py:4866
-msgid "Failed to export configuration: {0}"
-msgstr "导出配置失败: {0}"
+#~ msgid "Failed to export configuration: {0}"
+#~ msgstr "导出配置失败: {0}"
 
 msgid "Failed to import configuration: %s"
 msgstr "导入配置失败: %s"
 
-#: src/atbcmder/ui/main_window.py:4889
-msgid "Failed to import configuration: {0}"
-msgstr "导入配置失败: {0}"
+#~ msgid "Failed to import configuration: {0}"
+#~ msgstr "导入配置失败: {0}"
 
 msgid "Failed to launch %s. The application may have been moved or deleted."
 msgstr "无法启动 %s。该应用程序可能已被移动或删除。"
@@ -5163,8 +5127,8 @@ msgstr "发送到列表框 (&L)"
 msgid "Feed to Listbox"
 msgstr "输出至列表框"
 
-msgid "Feed to listbox"
-msgstr "在面板中列出"
+#~ msgid "Feed to listbox"
+#~ msgstr "在面板中列出"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5177,9 +5141,8 @@ msgid ""
 "closing?"
 msgstr "文件 '%s' 有未保存的更改。\n是否在关闭前保存？"
 
-#: src/atbcmder/ui/main_window.py:4148
-msgid "File '%s' not found in opposite panel."
-msgstr "在对侧面板中未找到文件 '%s'。"
+#~ msgid "File '%s' not found in opposite panel."
+#~ msgstr "在对侧面板中未找到文件 '%s'。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:199
 msgid "File Associations"
@@ -5371,10 +5334,10 @@ msgstr "文件完全相同"
 msgid "Files first"
 msgstr "文件优先"
 
-msgid ""
-"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
-"ht: %d, Conflict/Skip: %d)"
-msgstr "找到的文件：%d（等于：%d，→ 右：%d，← 左：%d，删除右：%d，冲突/跳过：%d）"
+#~ msgid ""
+#~ "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+#~ "ht: %d, Conflict/Skip: %d)"
+#~ msgstr "找到的文件：%d（等于：%d，→ 右：%d，← 左：%d，删除右：%d，冲突/跳过：%d）"
 
 msgid ""
 "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
@@ -5390,9 +5353,8 @@ msgstr "大于 %1 的文件：%2"
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "文件: %d, 目录: %d, 大小: %s (%d 字节)"
 
-#: src/atbcmder/ui/main_window.py:3650
-msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr "文件: %d, 目录: %d, 大小: ??? (???)"
+#~ msgid "Files: %d, Dirs: %d, Size: ??? (???)"
+#~ msgstr "文件: %d, 目录: %d, 大小: ??? (???)"
 
 msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
 msgstr "文件: %s, 目录: %s, 大小: %s (%s 字节)"
@@ -5669,16 +5631,16 @@ msgid ""
 " in settings"
 msgstr "平面视图在 %d 个文件处截断 - 请缩小范围或在设置中提高 soft_cap"
 
-msgid "Flip H"
-msgstr "水平翻转"
+#~ msgid "Flip H"
+#~ msgstr "水平翻转"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:205
 #: src/atbcmder/ui/universal_viewer/image_panel.py:326
 msgid "Flip Horizontal"
 msgstr "水平翻转"
 
-msgid "Flip V"
-msgstr "垂直翻转"
+#~ msgid "Flip V"
+#~ msgstr "垂直翻转"
 
 msgid "Flip Vertical"
 msgstr "垂直翻转"
@@ -5928,9 +5890,8 @@ msgstr ""
 "用于显示或隐藏主窗口的全局热键。\n在 macOS 上：Ctrl=⌘Command、Alt=⌥Option、Meta=⌃Cont"
 "rol。\n立即生效，无需重启。"
 
-#: src/atbcmder/ui/search_dlg.py:147 src/atbcmder/ui/search_dlg.py:275
-msgid "Go To File"
-msgstr "转到文件"
+#~ msgid "Go To File"
+#~ msgstr "转到文件"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:230
 msgid "Go Up One Directory"
@@ -6000,10 +5961,10 @@ msgstr "转到下一个标签页 (Ctrl)"
 msgid "Go to Parent Directory"
 msgstr "转到上级目录"
 
-msgid ""
-"Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
-"'..' at the top of the file list."
-msgstr "返回上级目录。\n\n快捷键: Backspace\n或双击文件列表顶部的 '..'。"
+#~ msgid ""
+#~ "Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
+#~ "'..' at the top of the file list."
+#~ msgstr "返回上级目录。\n\n快捷键: Backspace\n或双击文件列表顶部的 '..'。"
 
 msgid ""
 "Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)"
@@ -6145,10 +6106,8 @@ msgstr "授予文件夹访问权限 (%s)"
 msgid "Grant Access to Home Directory (~)"
 msgstr "授予个人主目录访问权限 (~)"
 
-#: src/atbcmder/ui/permission_onboarding.py:64
-#: src/atbcmder/ui/permission_onboarding.py:172
-msgid "Grant Access to Root Directory (/)"
-msgstr "授予根目录访问权限 (/)"
+#~ msgid "Grant Access to Root Directory (/)"
+#~ msgstr "授予根目录访问权限 (/)"
 
 #: src/atbcmder/ui/main_window.py:1772
 #: src/atbcmder/ui/permission_onboarding.py:26
@@ -6159,8 +6118,8 @@ msgstr "授予完全磁盘访问权限"
 msgid "Grant Full Disk Access"
 msgstr "授予完全磁盘访问权限"
 
-msgid "Grants access only to this specific folder."
-msgstr "仅对当前文件夹授予临时访问权限。"
+#~ msgid "Grants access only to this specific folder."
+#~ msgstr "仅对当前文件夹授予临时访问权限。"
 
 msgid "Gray"
 msgstr "灰色"
@@ -6201,8 +6160,8 @@ msgstr "高:"
 msgid "Hard Link"
 msgstr "硬链接"
 
-msgid "Hash"
-msgstr "哈希值"
+#~ msgid "Hash"
+#~ msgstr "哈希值"
 
 #: src/atbcmder/ui/checksum_dlg.py:87 src/atbcmder/ui/checksum_dlg.py:258
 msgid "Hash Algorithm:"
@@ -6223,8 +6182,8 @@ msgstr "正在计算哈希: %s"
 msgid "Heal"
 msgstr "修图"
 
-msgid "Height:"
-msgstr "高度："
+#~ msgid "Height:"
+#~ msgstr "高度："
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -6307,15 +6266,14 @@ msgstr "历史下一项"
 msgid "History prev"
 msgstr "历史上一项"
 
-#: src/atbcmder/ui/file_panel.py:1191
-msgid "Home (~)"
-msgstr "用户目录 (~)"
+#~ msgid "Home (~)"
+#~ msgstr "用户目录 (~)"
 
 msgid "Home Directory"
 msgstr "主目录"
 
-msgid "Home Directory Access Granted ✓"
-msgstr "已授予个人主目录访问权限 ✓"
+#~ msgid "Home Directory Access Granted ✓"
+#~ msgstr "已授予个人主目录访问权限 ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew 缓存"
@@ -6532,9 +6490,8 @@ msgstr "插入新文件条目"
 msgid "Insights & Recommendations:"
 msgstr "分析洞察与建议："
 
-#: src/atbcmder/ui/dialogs.py:37 src/atbcmder/ui/dialogs.py:54
-msgid "Inspired by ATBCmder / Total Commander."
-msgstr "灵感来源于 ATBCmder / Total Commander。"
+#~ msgid "Inspired by ATBCmder / Total Commander."
+#~ msgstr "灵感来源于 ATBCmder / Total Commander。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:151
 msgid "Install"
@@ -6580,8 +6537,8 @@ msgstr "强度:"
 msgid "Interactive &Tutorial..."
 msgstr "交互式教程(&T)..."
 
-msgid "Interactive Tutorial"
-msgstr "交互式教程"
+#~ msgid "Interactive Tutorial"
+#~ msgstr "交互式教程"
 
 msgid "Interactive tutorial"
 msgstr "交互式教程"
@@ -6682,17 +6639,14 @@ msgstr "KB"
 msgid "Keep saving setting modifications for next session"
 msgstr "保存设置修改以供下次会话使用"
 
-#: src/atbcmder/ui/options/page_viewer.py:144
-msgid "Keep terminal open"
-msgstr "保持终端打开"
+#~ msgid "Keep terminal open"
+#~ msgstr "保持终端打开"
 
 msgid "Kept"
 msgstr "已保留"
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:17
-#: src/atbcmder/ui/universal_viewer/data_panel.py:21
-msgid "Key"
-msgstr "按键"
+#~ msgid "Key"
+#~ msgstr "按键"
 
 msgid "Key / Node"
 msgstr "键/节点"
@@ -6793,8 +6747,8 @@ msgstr "启动时间"
 msgid "Layout configuration"
 msgstr "布局配置"
 
-msgid "Learn more ↗"
-msgstr "了解更多 ↗"
+#~ msgid "Learn more ↗"
+#~ msgstr "了解更多 ↗"
 
 msgid ""
 "Leave blank to export credentials unencrypted (a security warnin"
@@ -6807,9 +6761,8 @@ msgstr "左"
 msgid "Left Date"
 msgstr "左侧时间"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:264 src/atbcmder/ui/sync_dirs_dlg.py:443
-msgid "Left Directory: <b>%s</b>"
-msgstr "左侧目录: <b>%s</b>"
+#~ msgid "Left Directory: <b>%s</b>"
+#~ msgstr "左侧目录: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
@@ -7012,8 +6965,8 @@ msgstr "正在加载目录内容..."
 msgid "Location:"
 msgstr "位置:"
 
-msgid "Lock Ratio"
-msgstr "锁定比率"
+#~ msgid "Lock Ratio"
+#~ msgstr "锁定比率"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -7125,16 +7078,16 @@ msgstr "单片循环 (L)"
 msgid "MB"
 msgstr "MB"
 
-msgid "MD5"
-msgstr "MD5 哈希"
+#~ msgid "MD5"
+#~ msgstr "MD5 哈希"
 
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
 msgid "MD5:"
 msgstr "MD5："
 
-msgid "MEM: %1%"
-msgstr "内存: %1%"
+#~ msgid "MEM: %1%"
+#~ msgstr "内存: %1%"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
@@ -7155,8 +7108,8 @@ msgstr "管理连接..."
 msgid "Manage Network Connections"
 msgstr "管理网络连接"
 
-msgid "Manage Whitelist..."
-msgstr "管理白名单..."
+#~ msgid "Manage Whitelist..."
+#~ msgstr "管理白名单..."
 
 msgid "Manual Brush"
 msgstr "画笔消除"
@@ -7173,9 +7126,8 @@ msgstr "标记"
 msgid "Mark Current Extension"
 msgstr "选中相同扩展名文件"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:63
-msgid "Mark Unmark All"
-msgstr "标记取消标记全部"
+#~ msgid "Mark Unmark All"
+#~ msgstr "标记取消标记全部"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:163
 msgid "Mark all files"
@@ -7357,11 +7309,11 @@ msgstr "内存 (MB)"
 msgid "Memory (RAM)"
 msgstr "内存 (RAM)"
 
-msgid "Memory Usage"
-msgstr "内存使用"
+#~ msgid "Memory Usage"
+#~ msgstr "内存使用"
 
-msgid "Memory: %1 / %2 (%3%)"
-msgstr "内存: %1 / %2 (%3%)"
+#~ msgid "Memory: %1 / %2 (%3%)"
+#~ msgstr "内存: %1 / %2 (%3%)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
@@ -7442,8 +7394,8 @@ msgstr "在最近...内修改:"
 msgid "Modified:"
 msgstr "修改时间:"
 
-msgid "Mole Bridge Unavailable"
-msgstr "特权服务桥接不可用"
+#~ msgid "Mole Bridge Unavailable"
+#~ msgstr "特权服务桥接不可用"
 
 msgid ""
 "Monitor real-time CPU, RAM, and network status in the toolbar ca"
@@ -7455,8 +7407,8 @@ msgstr "在主工具栏胶囊控件中实时监视 CPU、内存和网络状态�
 msgid "More"
 msgstr "更多"
 
-msgid "More toolbar actions"
-msgstr "更多工具栏操作"
+#~ msgid "More toolbar actions"
+#~ msgstr "更多工具栏操作"
 
 msgid "Mosaic"
 msgstr "马赛克"
@@ -7484,8 +7436,8 @@ msgstr "移动"
 msgid "Move / Rename"
 msgstr "移动 / 重命名"
 
-msgid "Move 3 items to Trash?"
-msgstr "将 3 个项目移至废纸篓？"
+#~ msgid "Move 3 items to Trash?"
+#~ msgstr "将 3 个项目移至废纸篓？"
 
 #: src/atbcmder/ui/options/page_hotlist.py:45
 #: src/atbcmder/ui/options/page_toolbar.py:216
@@ -7536,25 +7488,25 @@ msgstr "移动所选文件"
 msgid "Move selected files and folders to destination panel."
 msgstr "将选中的文件和文件夹移动到目标面板。"
 
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete (macOS: Fn+F8)."
-msgstr "将选定文件移至系统废纸篓。按住 Shift 可直接永久删除（macOS: Fn+F8）。"
+#~ msgid ""
+#~ "Move selected files to the system Trash. Hold Shift to permanent"
+#~ "ly delete (macOS: Fn+F8)."
+#~ msgstr "将选定文件移至系统废纸篓。按住 Shift 可直接永久删除（macOS: Fn+F8）。"
 
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete immediately."
-msgstr "将选定文件移至系统废纸篓。按住 Shift 可直接永久删除。"
+#~ msgid ""
+#~ "Move selected files to the system Trash. Hold Shift to permanent"
+#~ "ly delete immediately."
+#~ msgstr "将选定文件移至系统废纸篓。按住 Shift 可直接永久删除。"
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete."
 msgstr "将选定文件移至系统废纸篓。按住 Shift 可直接永久删除。"
 
-msgid ""
-"Move selected items to the opposite panel, or rename in-place wi"
-"thout copying data across disks (macOS: Fn+F6)."
-msgstr "将选定项目移动到对面面板，或就地重命名（无需跨磁盘复制数据，macOS: Fn+F6）。"
+#~ msgid ""
+#~ "Move selected items to the opposite panel, or rename in-place wi"
+#~ "thout copying data across disks (macOS: Fn+F6)."
+#~ msgstr "将选定项目移动到对面面板，或就地重命名（无需跨磁盘复制数据，macOS: Fn+F6）。"
 
 msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
@@ -7573,8 +7525,8 @@ msgstr "移动标签页到对侧面板"
 msgid "Move tab to right"
 msgstr "将标签页右移"
 
-msgid "Move to Recycle Bin"
-msgstr "移至废纸篓"
+#~ msgid "Move to Recycle Bin"
+#~ msgstr "移至废纸篓"
 
 msgid "Move to Trash"
 msgstr "移至废纸篓"
@@ -7633,9 +7585,8 @@ msgstr "静音 / 取消静音 (M)"
 msgid "Muted"
 msgstr "静音"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:116
-msgid "My Server  (optional — auto-generated if blank)"
-msgstr "我的服务器 (可选 — 为空则自动生成)"
+#~ msgid "My Server  (optional — auto-generated if blank)"
+#~ msgstr "我的服务器 (可选 — 为空则自动生成)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:64
 msgid "My Server (optional)"
@@ -7649,8 +7600,8 @@ msgstr "全部否"
 msgid "N/A"
 msgstr "不适用"
 
-msgid "NET: ↓%1 ↑%2"
-msgstr "网络: ↓%1 ↑%2"
+#~ msgid "NET: ↓%1 ↑%2"
+#~ msgstr "网络: ↓%1 ↑%2"
 
 msgid "Name"
 msgstr "名称"
@@ -7714,8 +7665,8 @@ msgstr "网络浏览器"
 msgid "Network Disconnect"
 msgstr "断开网络驱动器"
 
-msgid "Network I/O"
-msgstr "网络吞吐"
+#~ msgid "Network I/O"
+#~ msgstr "网络吞吐"
 
 #: src/atbcmder/ui/main_window.py:4663
 msgid "Network VFS"
@@ -7729,9 +7680,8 @@ msgstr "网络连接 (常规)"
 msgid "Network disconnect (general)"
 msgstr "网络断开 (常规)"
 
-#: src/atbcmder/ui/main_window.py:4775
-msgid "Network disconnect is not yet implemented."
-msgstr "断开网络连接功能尚未实现。"
+#~ msgid "Network disconnect is not yet implemented."
+#~ msgstr "断开网络连接功能尚未实现。"
 
 #: src/atbcmder/ui/main_window.py:4709
 msgid "Network drive mapping is not yet implemented on this platform."
@@ -7743,9 +7693,8 @@ msgstr "网络套接字超时时间（秒）"
 msgid "Network: -"
 msgstr "网络: -"
 
-#: src/atbcmder/ui/main_window.py:2070
-msgid "New"
-msgstr "新建"
+#~ msgid "New"
+#~ msgstr "新建"
 
 #: src/atbcmder/ui/options/page_hotlist.py:153
 #: src/atbcmder/ui/options/page_hotlist.py:155
@@ -7895,10 +7844,8 @@ msgstr "下一个 →"
 msgid "Next ▶"
 msgstr "下一个 ▶"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:112
-#: src/atbcmder/ui/universal_viewer/dialog.py:169
-msgid "Next ▶ (N)"
-msgstr "下一个 ▶ (N)"
+#~ msgid "Next ▶ (N)"
+#~ msgstr "下一个 ▶ (N)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
@@ -8228,8 +8175,8 @@ msgstr "打开"
 msgid "Open &Folder in a New Tab"
 msgstr "在新标签页中打开文件夹(&F)"
 
-msgid "Open Activity Monitor"
-msgstr "打开活动监视器"
+#~ msgid "Open Activity Monitor"
+#~ msgstr "打开活动监视器"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:67
 msgid "Open Archive"
@@ -8247,8 +8194,8 @@ msgstr "打开配置目录"
 msgid "Open Current Directory in New Tab"
 msgstr "在新选项卡中打开当前目录"
 
-msgid "Open Detailed Monitor"
-msgstr "打开详细监控"
+#~ msgid "Open Detailed Monitor"
+#~ msgstr "打开详细监控"
 
 msgid "Open Detailed Monitor..."
 msgstr "打开详细监视器..."
@@ -8337,14 +8284,14 @@ msgstr "打开工具栏文件"
 msgid "Open With"
 msgstr "打开方式"
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
-" http://127.0.0.1;\nCopy the generated App Key and App Secret."
-msgstr ""
-"打开 [Dropbox App 控制台](https://www.dropbox.com/developers/apps)；\n"
-"创建具有 Full Dropbox 访问权限的应用；\n添加重定向 URI：http://127.0.0.1；\n复制生成的 A"
-"pp Key 和 App Secret 即可。"
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+#~ " http://127.0.0.1;\nCopy the generated App Key and App Secret."
+#~ msgstr ""
+#~ "打开 [Dropbox App 控制台](https://www.dropbox.com/developers/apps)；\n"
+#~ "创建具有 Full Dropbox 访问权限的应用；\n添加重定向 URI：http://127.0.0.1；\n复制生成的 A"
+#~ "pp Key 和 App Secret 即可。"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:346
 #: src/atbcmder/ui/network_connection_dialog.py:390
@@ -8363,30 +8310,30 @@ msgstr ""
 "URI：http://127.0.0.1:53682/callback；\n复制生成的 App Key 和 App Secret"
 " 即可。"
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
-"tent.read, files.content.write, account_info.read;\nIn the Setti"
-"ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
-"y the generated App Key and App Secret."
-msgstr ""
-"打开 [Dropbox App 控制台](https://www.dropbox.com/developers/apps)；\n"
-"创建具有 Scoped access 和 Full Dropbox 访问权限的应用；\n在 Permissions（权限）标签页"
-"中勾选：files.metadata.read、files.content.read、files.content.write、a"
-"ccount_info.read；\n在 Settings（设置）标签页中添加重定向 URI：http://127.0.0.1:"
-"53682/callback；\n复制生成的 App Key 和 App Secret 即可。"
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
+#~ "tent.read, files.content.write, account_info.read;\nIn the Setti"
+#~ "ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
+#~ "y the generated App Key and App Secret."
+#~ msgstr ""
+#~ "打开 [Dropbox App 控制台](https://www.dropbox.com/developers/apps)；\n"
+#~ "创建具有 Scoped access 和 Full Dropbox 访问权限的应用；\n在 Permissions（权限）标签页"
+#~ "中勾选：files.metadata.read、files.content.read、files.content.write、a"
+#~ "ccount_info.read；\n在 Settings（设置）标签页中添加重定向 URI：http://127.0.0.1:"
+#~ "53682/callback；\n复制生成的 App Key 和 App Secret 即可。"
 
-msgid ""
-"Open [Google Cloud Console Credentials](https://console.cloud.go"
-"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
-"in your project;\nClick Create Credentials -> OAuth client ID;\n"
-"Select Desktop app as Application type;\nCopy the generated Clie"
-"nt ID and Client Secret."
-msgstr ""
-"打开 [Google Cloud Console 凭据管理](https://console.cloud.google.com/"
-"apis/credentials)；\n确保已在项目中启用了 Google Drive API；\n点击 创建凭据 -> OAu"
-"th 客户端 ID；\n应用类型选择 桌面应用 (Desktop app)；\n创建后复制生成的 客户端 ID 和 客户端密钥 "
-"即可。"
+#~ msgid ""
+#~ "Open [Google Cloud Console Credentials](https://console.cloud.go"
+#~ "ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+#~ "in your project;\nClick Create Credentials -> OAuth client ID;\n"
+#~ "Select Desktop app as Application type;\nCopy the generated Clie"
+#~ "nt ID and Client Secret."
+#~ msgstr ""
+#~ "打开 [Google Cloud Console 凭据管理](https://console.cloud.google.com/"
+#~ "apis/credentials)；\n确保已在项目中启用了 Google Drive API；\n点击 创建凭据 -> OAu"
+#~ "th 客户端 ID；\n应用类型选择 桌面应用 (Desktop app)；\n创建后复制生成的 客户端 ID 和 客户端密钥 "
+#~ "即可。"
 
 msgid ""
 "Open [Google Cloud Console Credentials](https://console.cloud.go"
@@ -8435,8 +8382,8 @@ msgstr "在 ATBCmder 面板中打开"
 msgid "Open in File Manager"
 msgstr "在文件管理器中打开"
 
-msgid "Open in File Panel"
-msgstr "在文件面板中打开"
+#~ msgid "Open in File Panel"
+#~ msgstr "在文件面板中打开"
 
 msgid "Open in Hex Mode"
 msgstr "以十六进制模式打开"
@@ -8476,10 +8423,10 @@ msgid ""
 "delete operations"
 msgstr "打开同步执行窗口，最后确认并执行选定的复制和删除操作"
 
-msgid ""
-"Open selected file in built-in code and text editor with search/"
-"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
-msgstr "在内置代码和文本编辑器中打开选定文件，支持查找/替换、行号显示和多标签页编辑（macOS: Fn+F4）。"
+#~ msgid ""
+#~ "Open selected file in built-in code and text editor with search/"
+#~ "replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+#~ msgstr "在内置代码和文本编辑器中打开选定文件，支持查找/替换、行号显示和多标签页编辑（macOS: Fn+F4）。"
 
 msgid ""
 "Open selected file in built-in code and text editor with search/"
@@ -8489,10 +8436,10 @@ msgstr "在内置代码和文本编辑器中打开选定文件，支持查找/�
 msgid "Open selected file in editor."
 msgstr "在内置文本与代码编辑器中打开选中的文件。"
 
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highligh"
-"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
-msgstr "在只读查看器中打开选定文件。支持语法高亮、十六进制、图像、Markdown 和音频预览（macOS: Fn+F3）。"
+#~ msgid ""
+#~ "Open selected file in read-only viewer. Supports syntax highligh"
+#~ "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+#~ msgstr "在只读查看器中打开选定文件。支持语法高亮、十六进制、图像、Markdown 和音频预览（macOS: Fn+F3）。"
 
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
@@ -8709,8 +8656,8 @@ msgstr "输出目的地:"
 msgid "Overlapping Directories"
 msgstr "目录重叠"
 
-msgid "Overview"
-msgstr "概览"
+#~ msgid "Overview"
+#~ msgstr "概览"
 
 #: src/atbcmder/ui/archive_dlg.py:398 src/atbcmder/ui/copy_dialog.py:142
 #: src/atbcmder/ui/copy_dialog.py:150 src/atbcmder/ui/dialogs.py:247
@@ -9222,8 +9169,8 @@ msgstr "Pro"
 msgid "Process Name"
 msgstr "进程名称"
 
-msgid "Processes"
-msgstr "进程列表"
+#~ msgid "Processes"
+#~ msgstr "进程列表"
 
 #: src/atbcmder/ui/archive_dlg.py:419 src/atbcmder/ui/dialogs.py:135
 #: src/atbcmder/ui/dialogs.py:153
@@ -9240,10 +9187,8 @@ msgstr "生成程序:"
 msgid "Product not found"
 msgstr "未找到该商品"
 
-#: src/atbcmder/ui/options/page_viewer.py:141
-#: src/atbcmder/ui/options/page_editor.py:108
-msgid "Program path:"
-msgstr "程序路径:"
+#~ msgid "Program path:"
+#~ msgstr "程序路径:"
 
 #: src/atbcmder/ui/options/page_plugins.py:18
 #: src/atbcmder/ui/options/page_packer.py:19
@@ -9300,24 +9245,21 @@ msgstr "紫色"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "此环境中不可用 PySide6.QtPdf。"
 
-msgid "QUEUED"
-msgstr "排队中"
+#~ msgid "QUEUED"
+#~ msgstr "排队中"
 
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "队列 #%d"
 
-#: src/atbcmder/ui/copy_dialog.py:113
-msgid "Queue #1"
-msgstr "队列 #1"
+#~ msgid "Queue #1"
+#~ msgstr "队列 #1"
 
-#: src/atbcmder/ui/copy_dialog.py:115
-msgid "Queue #2"
-msgstr "队列 #2"
+#~ msgid "Queue #2"
+#~ msgstr "队列 #2"
 
-#: src/atbcmder/ui/copy_dialog.py:117
-msgid "Queue #3"
-msgstr "队列 #3"
+#~ msgid "Queue #3"
+#~ msgstr "队列 #3"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:198
 msgid "Quick Connect to FTP"
@@ -9415,8 +9357,8 @@ msgstr "RGB"
 msgid "RGBA"
 msgstr "RGBA"
 
-msgid "RUNNING"
-msgstr "运行中"
+#~ msgid "RUNNING"
+#~ msgstr "运行中"
 
 msgid "Ratio"
 msgstr "比率"
@@ -9473,9 +9415,8 @@ msgstr "就绪。"
 msgid "Ready. Click 'Compare' to inspect directories."
 msgstr "就绪。点击“比较”开始比对两边目录。"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
-msgid "Reason"
-msgstr "原因"
+#~ msgid "Reason"
+#~ msgstr "原因"
 
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr "重新计算差异 (F5 / Ctrl+R)"
@@ -9494,16 +9435,16 @@ msgstr ""
 "强烈推荐：一键解锁整台 Mac 所有磁盘与文件夹的终极通票 (/Volumes)。\n从此彻底告别 App Store 沙盒的频"
 "繁弹窗！"
 
-msgid ""
-"Recommended: Permanently unlocks all drives and folders across t"
-"he system (/Volumes).\nBypasses the App Store sandbox so you won"
-"'t be prompted again."
-msgstr "推荐：永久解锁系统所有磁盘与文件夹的访问权限 (/Volumes)。\n跨越 App Store 沙盒限制，以后无需再次授权。"
+#~ msgid ""
+#~ "Recommended: Permanently unlocks all drives and folders across t"
+#~ "he system (/Volumes).\nBypasses the App Store sandbox so you won"
+#~ "'t be prompted again."
+#~ msgstr "推荐：永久解锁系统所有磁盘与文件夹的访问权限 (/Volumes)。\n跨越 App Store 沙盒限制，以后无需再次授权。"
 
-msgid ""
-"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
-", Documents, Pictures, etc.) in one click!"
-msgstr "强烈推荐：一键解锁您的整个个人主目录（桌面、下载、文稿、图片等所有常用文件夹），告别逐个文件夹重复弹窗！"
+#~ msgid ""
+#~ "Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+#~ ", Documents, Pictures, etc.) in one click!"
+#~ msgstr "强烈推荐：一键解锁您的整个个人主目录（桌面、下载、文稿、图片等所有常用文件夹），告别逐个文件夹重复弹窗！"
 
 msgid "Rectangle"
 msgstr "矩形"
@@ -9513,8 +9454,8 @@ msgid ""
 " every nested level"
 msgstr "深入递归对比所有子目录，连同深层嵌套的文件一并检查"
 
-msgid "Recycle Bin"
-msgstr "废纸篓"
+#~ msgid "Recycle Bin"
+#~ msgstr "废纸篓"
 
 msgid "Red"
 msgstr "红色"
@@ -9637,15 +9578,15 @@ msgid ""
 "ation."
 msgstr "重新加载当前目录列表、文件大小及存储空间信息。"
 
-msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts (macOS: Fn+F9)."
-msgstr "重新加载目录内容、文件属性和磁盘空间统计（macOS: Fn+F9）。"
+#~ msgid ""
+#~ "Reload directory contents, file attributes, and disk storage sta"
+#~ "ts (macOS: Fn+F9)."
+#~ msgstr "重新加载目录内容、文件属性和磁盘空间统计（macOS: Fn+F9）。"
 
-msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts to reflect filesystem updates."
-msgstr "重新加载目录内容、文件属性和磁盘空间统计，以反映文件系统的最新变动。"
+#~ msgid ""
+#~ "Reload directory contents, file attributes, and disk storage sta"
+#~ "ts to reflect filesystem updates."
+#~ msgstr "重新加载目录内容、文件属性和磁盘空间统计，以反映文件系统的最新变动。"
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
 msgstr "重新加载目录内容、文件属性和磁盘空间统计。"
@@ -9654,9 +9595,8 @@ msgstr "重新加载目录内容、文件属性和磁盘空间统计。"
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "重新加载上次使用的标签页组"
 
-#: src/atbcmder/ui/network_connection_dialog.py:80
-msgid "Remember password"
-msgstr "记住密码"
+#~ msgid "Remember password"
+#~ msgstr "记住密码"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:145
 msgid "Remember password (stored in system keychain)"
@@ -9694,8 +9634,8 @@ msgstr "移除无效的路径收藏项"
 msgid "Remove Watermark"
 msgstr "去除水印"
 
-msgid "Remove from Whitelist"
-msgstr "从白名单中移除"
+#~ msgid "Remove from Whitelist"
+#~ msgstr "从白名单中移除"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
@@ -9746,8 +9686,8 @@ msgstr "重命名复制的文件"
 msgid "Rename copied file"
 msgstr "重命名复制的文件"
 
-msgid "Rename only (inline)"
-msgstr "就地重命名选中文件"
+#~ msgid "Rename only (inline)"
+#~ msgstr "就地重命名选中文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:272
 msgid "Rename selected file"
@@ -9763,8 +9703,8 @@ msgstr "就地重命名选中的文件或文件夹。"
 msgid "RenameNoDialog"
 msgstr "重命名不对话框"
 
-msgid "RenameOnly"
-msgstr "就地重命名选中文件"
+#~ msgid "RenameOnly"
+#~ msgstr "就地重命名选中文件"
 
 #: src/atbcmder/ui/editor/status_bar.py:138
 #: src/atbcmder/ui/editor/status_bar.py:376
@@ -9978,9 +9918,8 @@ msgstr "右"
 msgid "Right Date"
 msgstr "右侧时间"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:265 src/atbcmder/ui/sync_dirs_dlg.py:444
-msgid "Right Directory: <b>%s</b>"
-msgstr "右侧目录: <b>%s</b>"
+#~ msgid "Right Directory: <b>%s</b>"
+#~ msgstr "右侧目录: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
@@ -10013,8 +9952,8 @@ msgstr "右侧:"
 msgid "Risk"
 msgstr "风险"
 
-msgid "Root"
-msgstr "根目录"
+#~ msgid "Root"
+#~ msgstr "根目录"
 
 #: src/atbcmder/ui/file_panel.py:1190
 msgid "Root (/)"
@@ -10023,9 +9962,8 @@ msgstr "根目录 (/)"
 msgid "Root Directory"
 msgstr "根目录"
 
-#: src/atbcmder/ui/permission_onboarding.py:135
-msgid "Root Directory Access Granted"
-msgstr "已授予根目录访问权限"
+#~ msgid "Root Directory Access Granted"
+#~ msgstr "已授予根目录访问权限"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:338
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:438
@@ -10070,10 +10008,8 @@ msgstr "运行终端"
 msgid "Run a complete comparison before synchronizing."
 msgstr "请先完成一次完整比较，再开始同步。"
 
-#: src/atbcmder/ui/options/page_viewer.py:143
-#: src/atbcmder/ui/options/page_editor.py:110
-msgid "Run in terminal"
-msgstr "在终端运行"
+#~ msgid "Run in terminal"
+#~ msgstr "在终端运行"
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Running Applications"
@@ -10083,8 +10019,8 @@ msgstr "运行中的应用程序"
 msgid "Runtime properties"
 msgstr "运行时属性"
 
-msgid "SAMPLE / 示例水印"
-msgstr "SAMPLE / 示例水印"
+#~ msgid "SAMPLE / 示例水印"
+#~ msgstr "SAMPLE / 示例水印"
 
 msgid "SEARCH"
 msgstr "搜索"
@@ -10092,8 +10028,8 @@ msgstr "搜索"
 msgid "SHA-256: %s"
 msgstr "SHA-256：%s"
 
-msgid "SHA256"
-msgstr "SHA-256 哈希"
+#~ msgid "SHA256"
+#~ msgstr "SHA-256 哈希"
 
 #: src/atbcmder/ui/quick_view_panel.py:163
 #: src/atbcmder/ui/quick_view_panel.py:243
@@ -10127,8 +10063,8 @@ msgstr "%s 的 SSH 主机密钥被拒绝。连接已中止。"
 msgid "SSL/TLS:"
 msgstr "SSL/TLS："
 
-msgid "SYSTEM STATUS"
-msgstr "系统状态"
+#~ msgid "SYSTEM STATUS"
+#~ msgstr "系统状态"
 
 msgid "Safe"
 msgstr "安全"
@@ -10263,10 +10199,10 @@ msgstr "保存标签组"
 msgid "Save Tabs to File"
 msgstr "将标签页保存到文件"
 
-msgid ""
-"Save active tabs, open directories, and window layout, then clea"
-"nly quit the application (macOS: Fn+F10)."
-msgstr "保存活动标签页、打开的目录与窗口布局，然后安全退出应用程序（macOS: Fn+F10）。"
+#~ msgid ""
+#~ "Save active tabs, open directories, and window layout, then clea"
+#~ "nly quit the application (macOS: Fn+F10)."
+#~ msgstr "保存活动标签页、打开的目录与窗口布局，然后安全退出应用程序（macOS: Fn+F10）。"
 
 msgid ""
 "Save active tabs, open directories, and window layout, then clea"
@@ -10369,8 +10305,8 @@ msgstr "缩放:"
 msgid "Scan Anyway"
 msgstr "仍然扫描"
 
-msgid "Scan Directory:"
-msgstr "扫描目录:"
+#~ msgid "Scan Directory:"
+#~ msgstr "扫描目录:"
 
 msgid "Scan System"
 msgstr "扫描系统"
@@ -10389,8 +10325,8 @@ msgstr "扫描双侧目录，检测新增、缺失、相同及已修改的文件
 msgid "Scan complete"
 msgstr "扫描完成"
 
-msgid "Scan complete. %1 items found (%2)."
-msgstr "扫描完成。发现 %1 项 (%2)。"
+#~ msgid "Scan complete. %1 items found (%2)."
+#~ msgstr "扫描完成。发现 %1 项 (%2)。"
 
 msgid "Scan completed insights will appear here..."
 msgstr "扫描完成后，洞察分析将显示在此处..."
@@ -10428,8 +10364,8 @@ msgstr "正在扫描..."
 msgid "Scanning... %d dirs, %d files"
 msgstr "正在扫描... %d 个目录, %d 个文件"
 
-msgid "Scanning: %1"
-msgstr "正在扫描: %1"
+#~ msgid "Scanning: %1"
+#~ msgstr "正在扫描: %1"
 
 #: src/atbcmder/core/search_backends.py:58
 msgid "Scanning: %s"
@@ -10548,8 +10484,8 @@ msgstr "在目录中搜索:"
 msgid "Search in files"
 msgstr "在文件中搜索内容"
 
-msgid "Search names or paths..."
-msgstr "搜索名称或路径..."
+#~ msgid "Search names or paths..."
+#~ msgstr "搜索名称或路径..."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Search results"
@@ -10698,11 +10634,11 @@ msgid ""
 "o move up one folder level."
 msgstr "通过菜单栏“命令 → 返回上级目录”，按快捷键 %s（或 Backspace），或点击上级目录按钮 [..] 返回上一级文件夹。"
 
-msgid ""
-"Select Commands → History Back from the menu bar, click the back"
-" arrow on the toolbar, or press %s to return to previously visit"
-"ed directories."
-msgstr "通过菜单栏“命令 → 返回历史”，点击工具栏上的后退箭头，或按快捷键 %s 返回浏览历史中先前访问过的目录。"
+#~ msgid ""
+#~ "Select Commands → History Back from the menu bar, click the back"
+#~ " arrow on the toolbar, or press %s to return to previously visit"
+#~ "ed directories."
+#~ msgstr "通过菜单栏“命令 → 返回历史”，点击工具栏上的后退箭头，或按快捷键 %s 返回浏览历史中先前访问过的目录。"
 
 msgid ""
 "Select Commands → Show Directory History from the menu bar, clic"
@@ -10907,8 +10843,8 @@ msgstr "选择目标"
 msgid "Select executable"
 msgstr "选择可执行文件"
 
-msgid "Select items to scan and safely clean:"
-msgstr "请选择要扫描并安全清理的项目:"
+#~ msgid "Select items to scan and safely clean:"
+#~ msgstr "请选择要扫描并安全清理的项目:"
 
 #: src/atbcmder/ui/options/page_log.py:150
 #: src/atbcmder/ui/options/page_log.py:195
@@ -10922,9 +10858,8 @@ msgstr "选择要断开的网络连接："
 msgid "Select or deselect file"
 msgstr "选择或取消选择文件"
 
-#: src/atbcmder/ui/options/page_viewer.py:164
-msgid "Select program"
-msgstr "选择程序"
+#~ msgid "Select program"
+#~ msgstr "选择程序"
 
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
@@ -11143,8 +11078,8 @@ msgstr "设置书签"
 msgid "SetExportCommand"
 msgstr "设置导出命令"
 
-msgid "SetFileProperties"
-msgstr "文件属性"
+#~ msgid "SetFileProperties"
+#~ msgstr "文件属性"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:307
 msgid "SetHomeDir"
@@ -11257,8 +11192,8 @@ msgstr "显示按钮"
 msgid "Show Caret"
 msgstr "显示光标"
 
-msgid "Show Check Boxes"
-msgstr "显示复选框"
+#~ msgid "Show Check Boxes"
+#~ msgstr "显示复选框"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Show Checkboxes"
@@ -11988,8 +11923,8 @@ msgstr "源代码"
 msgid "Source file changed while it was being copied."
 msgstr "复制期间源文件发生了变化。"
 
-msgid "Source preserved due to %d copy errors."
-msgstr "由于 %d 个复制错误，源已被保留。"
+#~ msgid "Source preserved due to %d copy errors."
+#~ msgstr "由于 %d 个复制错误，源已被保留。"
 
 msgid "Source:"
 msgstr "源:"
@@ -12089,8 +12024,8 @@ msgstr "开始于:"
 msgid "Start Rename"
 msgstr "开始重命名"
 
-msgid "Start Scan"
-msgstr "开始扫描"
+#~ msgid "Start Scan"
+#~ msgstr "开始扫描"
 
 msgid "Start Search"
 msgstr "开始搜索"
@@ -12139,8 +12074,8 @@ msgstr "停止"
 msgid "Stop Copy Operation"
 msgstr "停止复制操作"
 
-msgid "Stop Search"
-msgstr "停止搜索"
+#~ msgid "Stop Search"
+#~ msgstr "停止搜索"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -12277,8 +12212,8 @@ msgstr "交换焦点之间面板"
 msgid "Swap focus between panels (alias)"
 msgstr "在双面板间切换焦点 (别名)"
 
-msgid "Swap: %1 / %2"
-msgstr "交换空间: %1 / %2"
+#~ msgid "Swap: %1 / %2"
+#~ msgstr "交换空间: %1 / %2"
 
 msgid "Switch Active Panel"
 msgstr "切换活动面板"
@@ -12421,8 +12356,8 @@ msgstr "系统与应用日志"
 msgid "System Benchmark"
 msgstr "系统基准测试"
 
-msgid "System Caches"
-msgstr "系统缓存"
+#~ msgid "System Caches"
+#~ msgstr "系统缓存"
 
 msgid "System Cleaner"
 msgstr "系统清理"
@@ -12455,14 +12390,14 @@ msgstr "系统状态"
 msgid "System Status & Live Monitor"
 msgstr "系统状态监控"
 
-msgid "System Status (CPU / Memory / Network)"
-msgstr "系统状态 (CPU / 内存 / 网络)"
+#~ msgid "System Status (CPU / Memory / Network)"
+#~ msgstr "系统状态 (CPU / 内存 / 网络)"
 
 msgid "System Status (Click for details)"
 msgstr "系统状态 (点击查看详情)"
 
-msgid "System Status Monitor"
-msgstr "系统状态监控器"
+#~ msgid "System Status Monitor"
+#~ msgstr "系统状态监控器"
 
 msgid "System Status..."
 msgstr "系统状态..."
@@ -12687,14 +12622,14 @@ msgstr ""
 "无法确认主机 '{host}' 的真实性。\n\n密钥类型: {key_type}\n指纹: {fp}\n\n您想连接并信任该主"
 "机吗？\n密钥将保存到 ~/.ssh/known_hosts。"
 
-msgid ""
-"The authenticity of host '{host}' cannot be established.\n{key_t"
-"ype} key fingerprint is {fingerprint}.\n\nAre you sure you want "
-"to continue connecting and trust this host?\nThe key will be sav"
-"ed to {known_hosts}."
-msgstr ""
-"无法确认主机 '{host}' 的真实性。\n{key_type} 密钥指纹为 {fingerprint}。\n\n您确定要继续"
-"连接并信任该主机吗？\n密钥将保存到 {known_hosts}。"
+#~ msgid ""
+#~ "The authenticity of host '{host}' cannot be established.\n{key_t"
+#~ "ype} key fingerprint is {fingerprint}.\n\nAre you sure you want "
+#~ "to continue connecting and trust this host?\nThe key will be sav"
+#~ "ed to {known_hosts}."
+#~ msgstr ""
+#~ "无法确认主机 '{host}' 的真实性。\n{key_type} 密钥指纹为 {fingerprint}。\n\n您确定要继续"
+#~ "连接并信任该主机吗？\n密钥将保存到 {known_hosts}。"
 
 msgid ""
 "The backup file will contain UNENCRYPTED connection passwords an"
@@ -13171,14 +13106,14 @@ msgstr "双页并排视图"
 msgid "Type"
 msgstr "类型"
 
-msgid ""
-"Type any matching letters directly in the panel, select Commands"
-" → Quick Search from the menu bar, or press %s to instantly jump"
-" focus to the first matching file. Press Esc to close the search"
-" bar."
-msgstr ""
-"在面板中直接键入任意匹配词，通过菜单栏“命令 → 快速搜索”，或按快捷键 %s，即可即时唤起搜索栏并将焦点自动跳转到第一个匹配的"
-"文件。按 Esc 退出。"
+#~ msgid ""
+#~ "Type any matching letters directly in the panel, select Commands"
+#~ " → Quick Search from the menu bar, or press %s to instantly jump"
+#~ " focus to the first matching file. Press Esc to close the search"
+#~ " bar."
+#~ msgstr ""
+#~ "在面板中直接键入任意匹配词，通过菜单栏“命令 → 快速搜索”，或按快捷键 %s，即可即时唤起搜索栏并将焦点自动跳转到第一个匹配的"
+#~ "文件。按 Esc 退出。"
 
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr "类型冲突需要在同步前明确确认。"
@@ -13431,21 +13366,18 @@ msgstr "使用正则表达式 (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "删除时使用系统垃圾箱"
 
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Use classic splitter (restart required)"
-msgstr "使用经典分割条(需要重启)"
+#~ msgid "Use classic splitter (restart required)"
+#~ msgstr "使用经典分割条(需要重启)"
 
 #: src/atbcmder/ui/options/page_log.py:151
 msgid "Use configuration path"
 msgstr "使用配置路径"
 
-#: src/atbcmder/ui/options/page_editor.py:107
-msgid "Use external editor"
-msgstr "使用外部编辑器"
+#~ msgid "Use external editor"
+#~ msgstr "使用外部编辑器"
 
-#: src/atbcmder/ui/options/page_viewer.py:140
-msgid "Use external viewer"
-msgstr "使用外部查看器"
+#~ msgid "Use external viewer"
+#~ msgstr "使用外部查看器"
 
 msgid "Use internal command"
 msgstr "使用内置命令"
@@ -13467,14 +13399,14 @@ msgstr "已用"
 msgid "Used:"
 msgstr "已用:"
 
-msgid "User"
-msgstr "用户"
+#~ msgid "User"
+#~ msgstr "用户"
 
 msgid "User Caches"
 msgstr "用户缓存"
 
-msgid "User Logs"
-msgstr "用户日志"
+#~ msgid "User Logs"
+#~ msgstr "用户日志"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:134
 #: src/atbcmder/ui/network_connection_dialog.py:86
@@ -13489,9 +13421,8 @@ msgid ""
 "rectory."
 msgstr "VFS 路径“%s”未本地安装；在主目录中打开终端。"
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "VFS plugin installation is not yet implemented."
-msgstr "尚未实现 VFS 插件安装功能。"
+#~ msgid "VFS plugin installation is not yet implemented."
+#~ msgstr "尚未实现 VFS 插件安装功能。"
 
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "适用于同一 Apple ID 下的所有 Mac 设备"
@@ -13630,8 +13561,8 @@ msgstr "查看右侧文件"
 msgid "View Runtime Properties"
 msgstr "查看运行时属性"
 
-msgid "View all images"
-msgstr "查看全部图片"
+#~ msgid "View all images"
+#~ msgstr "查看全部图片"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:10
 msgid "View as archive"
@@ -13644,8 +13575,8 @@ msgstr "查看文件"
 msgid "View file (F3 / Fn+F3 on macOS)"
 msgstr "查看文件（macOS 上为 F3 / Fn+F3）"
 
-msgid "View file details"
-msgstr "查看文件详细信息"
+#~ msgid "View file details"
+#~ msgstr "查看文件详细信息"
 
 msgid "View in Activity Monitor…"
 msgstr "在活动监视器中查看…"
@@ -13701,12 +13632,11 @@ msgstr "访问主页"
 msgid "Visit homepage"
 msgstr "访问主页"
 
-#: src/atbcmder/ui/file_panel.py:1196
-msgid "Vol"
-msgstr "卷"
+#~ msgid "Vol"
+#~ msgstr "卷"
 
-msgid "Volume"
-msgstr "宗卷"
+#~ msgid "Volume"
+#~ msgstr "宗卷"
 
 msgid "W:"
 msgstr "宽:"
@@ -13838,8 +13768,8 @@ msgstr "取消选中时，列宽固定。在文件面板中拖动列边界以设
 msgid "Where to add new entries:"
 msgstr "在何处添加新条目:"
 
-msgid "Whitelist"
-msgstr "白名单"
+#~ msgid "Whitelist"
+#~ msgstr "白名单"
 
 msgid "Whitelist..."
 msgstr "白名单..."
@@ -13855,16 +13785,16 @@ msgstr "全字匹配"
 msgid "Width:"
 msgstr "线宽:"
 
-msgid "Wildcard filter, e.g. *.py;*.txt"
-msgstr "通配符过滤器，例如*.py;*.txt"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt"
+#~ msgstr "通配符过滤器，例如*.py;*.txt"
 
-msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
-msgstr "通配符过滤器，例如 *.py;*.txt 或 *.txt | temp*;*.bak"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+#~ msgstr "通配符过滤器，例如 *.py;*.txt 或 *.txt | temp*;*.bak"
 
-msgid ""
-"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
-"bak to exclude patterns"
-msgstr "文件名通配符过滤，例如 *.py;*.txt；用管道符排除无用文件，例如 *.* | *.tmp;*.bak"
+#~ msgid ""
+#~ "Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+#~ "bak to exclude patterns"
+#~ msgstr "文件名通配符过滤，例如 *.py;*.txt；用管道符排除无用文件，例如 *.* | *.tmp;*.bak"
 
 msgid ""
 "Wildcard filter: patterns before '|' are included, and patterns "
@@ -13878,9 +13808,8 @@ msgstr ""
 msgid "Window position and session saved"
 msgstr "窗口位置和会话已保存"
 
-#: src/atbcmder/ui/main_window.py:4848
-msgid "Window position saved"
-msgstr "窗口位置已保存"
+#~ msgid "Window position saved"
+#~ msgstr "窗口位置已保存"
 
 #: src/atbcmder/ui/main_window.py:3667
 msgid "Wipe Progress"
@@ -14096,17 +14025,16 @@ msgstr "天"
 msgid "download failed"
 msgstr "下载失败"
 
-msgid ""
-"dropbox package is required for Dropbox VFS. Install with: pip i"
-"nstall dropbox"
-msgstr "Dropbox VFS 需要 dropbox 软件包。安装方式：pip install dropbox"
+#~ msgid ""
+#~ "dropbox package is required for Dropbox VFS. Install with: pip i"
+#~ "nstall dropbox"
+#~ msgstr "Dropbox VFS 需要 dropbox 软件包。安装方式：pip install dropbox"
 
 msgid "e.g. *.ext"
 msgstr "例如 *.ext"
 
-#: src/atbcmder/ui/search_dlg.py:70 src/atbcmder/ui/search_dlg.py:261
-msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr "例如 *.txt; *.py (用分号分隔)"
+#~ msgid "e.g. *.txt; *.py (semicolon separated)"
+#~ msgstr "例如 *.txt; *.py (用分号分隔)"
 
 msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
 msgstr "例如 ^test_.*\\.py$, \\d+ (正则表达式)"
@@ -14135,12 +14063,12 @@ msgid_plural "files"
 msgstr[0] "文件"
 msgstr[1] "文件"
 
-msgid ""
-"google-api-python-client is required for Google Drive. Install w"
-"ith: pip install google-api-python-client google-auth-oauthlib"
-msgstr ""
-"Google Drive 需要 google-api-python-client。安装方式： pip install googl"
-"e-api-python-client google-auth-oauthlib"
+#~ msgid ""
+#~ "google-api-python-client is required for Google Drive. Install w"
+#~ "ith: pip install google-api-python-client google-auth-oauthlib"
+#~ msgstr ""
+#~ "Google Drive 需要 google-api-python-client。安装方式： pip install googl"
+#~ "e-api-python-client google-auth-oauthlib"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -14210,8 +14138,8 @@ msgstr "上传失败"
 msgid "username"
 msgstr "用户名"
 
-msgid "will be overwritten"
-msgstr "将被覆盖"
+#~ msgid "will be overwritten"
+#~ msgstr "将被覆盖"
 
 #: src/atbcmder/ui/options/page_packer.py:105
 msgid "xz path:"
@@ -14233,17 +14161,17 @@ msgstr "可用 {free}，共 {total}"
 msgid "{used} used"
 msgstr "已用 {used}"
 
-msgid "• Copy Left -> Right: %d items"
-msgstr "• 向左复制 -> 向右复制：%d 项"
+#~ msgid "• Copy Left -> Right: %d items"
+#~ msgstr "• 向左复制 -> 向右复制：%d 项"
 
-msgid "• Copy Right -> Left: %d items"
-msgstr "• 向右复制 -> 向左：%d 项"
+#~ msgid "• Copy Right -> Left: %d items"
+#~ msgstr "• 向右复制 -> 向左：%d 项"
 
-msgid "• Delete from Left: %d items"
-msgstr "• 从左侧删除：%d 项"
+#~ msgid "• Delete from Left: %d items"
+#~ msgstr "• 从左侧删除：%d 项"
 
-msgid "• Delete from Right: %d items"
-msgstr "• 从右侧删除：%d 项"
+#~ msgid "• Delete from Right: %d items"
+#~ msgstr "• 从右侧删除：%d 项"
 
 #: src/atbcmder/ui/main_window.py:3014
 msgid "… and %d more"
@@ -14252,8 +14180,8 @@ msgstr "… 以及另外 %d 个"
 msgid "← Copy Left"
 msgstr "← 复制到左侧"
 
-msgid "← Copy Left / Delete Right"
-msgstr "← 向左复制/向右删除"
+#~ msgid "← Copy Left / Delete Right"
+#~ msgstr "← 向左复制/向右删除"
 
 msgid "← Copy to Left"
 msgstr "← 复制到左侧"
@@ -14314,10 +14242,8 @@ msgstr "⏳..."
 msgid "◀ Prev"
 msgstr "◀ 上一个"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:107
-#: src/atbcmder/ui/universal_viewer/dialog.py:167
-msgid "◀ Prev (P)"
-msgstr "◀ 上一个 (P)"
+#~ msgid "◀ Prev (P)"
+#~ msgstr "◀ 上一个 (P)"
 
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
@@ -14328,10 +14254,10 @@ msgid ""
 ". Go to Configuration → Grant Filesystem Access… to fix this."
 msgstr "⚠ 未授予完全磁盘访问权限，部分系统与用户文件夹可能无法读取。请前往 配置 → 授予完全磁盘访问权限… 进行授权。"
 
-msgid ""
-"⚠ Full Disk Access not granted. Some folders may be inaccessible"
-". Go to Tools → Grant Filesystem Access… to fix this."
-msgstr "⚠ 未授予完全磁盘访问权限，部分系统与用户文件夹可能无法读取。请前往 工具 → 授予完全磁盘访问权限… 进行授权。"
+#~ msgid ""
+#~ "⚠ Full Disk Access not granted. Some folders may be inaccessible"
+#~ ". Go to Tools → Grant Filesystem Access… to fix this."
+#~ msgstr "⚠ 未授予完全磁盘访问权限，部分系统与用户文件夹可能无法读取。请前往 工具 → 授予完全磁盘访问权限… 进行授权。"
 
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr "⚠️ 已达到串流限制 (50MB)。使用滑块进一步导航。"
@@ -14364,9 +14290,8 @@ msgstr "🎉 支持 ATBCmder 开发"
 msgid "🎵 Audio Playing"
 msgstr "🎵 正在播放音频"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:315
-msgid "💾 Save"
-msgstr "💾 保存"
+#~ msgid "💾 Save"
+#~ msgstr "💾 保存"
 
 msgid "💾 Save Left"
 msgstr "💾 保存左侧"
@@ -14380,19 +14305,14 @@ msgstr "📎 附件："
 msgid "🔄 Re-compare"
 msgstr "🔄 重新比较"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:120
-#: src/atbcmder/ui/universal_viewer/dialog.py:171
-msgid "🔍 Search (Ctrl+F)"
-msgstr "🔍 搜索 (Ctrl+F)"
+#~ msgid "🔍 Search (Ctrl+F)"
+#~ msgstr "🔍 搜索 (Ctrl+F)"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:308
-#: src/atbcmder/ui/connection_manager_dialog.py:497
-msgid "🔍 Test Connection"
-msgstr "🔍 测试连接"
+#~ msgid "🔍 Test Connection"
+#~ msgstr "🔍 测试连接"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:321
-msgid "🔗 Connect"
-msgstr "🔗 连接"
+#~ msgid "🔗 Connect"
+#~ msgstr "🔗 连接"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
@@ -14770,9 +14690,8 @@ msgstr "启用中文拼音缩写检索（如输入 gz 匹配“工作”“工�
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "从任意汉字处按拼音首字母或全拼匹配中文名称，例如输入 gz 即可找到“2024工作总结.docx”"
 
-#: src/atbcmder/ui/options/page_fileview.py
-msgid "Trackpad Navigation"
-msgstr "触控板导航"
+#~ msgid "Trackpad Navigation"
+#~ msgstr "触控板导航"
 
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Swipe left/right with two fingers to go back/forward in folder history"
@@ -15312,38 +15231,31 @@ msgstr "mdfind 查询超时"
 msgid "Applications (*.app)"
 msgstr "应用程序 (*.app)"
 
-#: src/atbcmder/ui/command_parser.py:148
-msgid "Command not found"
-msgstr "未找到命令"
+#~ msgid "Command not found"
+#~ msgstr "未找到命令"
 
-#: src/atbcmder/ui/command_parser.py:109
-msgid "Executed: %s"
-msgstr "已执行：%s"
+#~ msgid "Executed: %s"
+#~ msgstr "已执行：%s"
 
-#: src/atbcmder/ui/command_parser.py:144
-msgid "Exit code: %d"
-msgstr "退出代码：%d"
+#~ msgid "Exit code: %d"
+#~ msgstr "退出代码：%d"
 
-#: src/atbcmder/ui/command_parser.py:97
-msgid "Navigation failed: %s"
-msgstr "跳转失败：%s"
+#~ msgid "Navigation failed: %s"
+#~ msgstr "跳转失败：%s"
 
-#: src/atbcmder/ui/command_parser.py:99
-msgid "No navigation handler configured"
-msgstr "未配置目录跳转处理器"
+#~ msgid "No navigation handler configured"
+#~ msgstr "未配置目录跳转处理器"
 
-#: src/atbcmder/ui/command_parser.py:118
-msgid "Parse error: %s"
-msgstr "解析错误：%s"
+#~ msgid "Parse error: %s"
+#~ msgstr "解析错误：%s"
 
 #: src/atbcmder/ui/viewer.py:120
 #: src/atbcmder/ui/viewer.py:132
 msgid "Preview truncated (file exceeds size limit)."
 msgstr "预览已截断（文件超出大小限制）。"
 
-#: src/atbcmder/ui/command_parser.py:105
-msgid "Unknown command: %s"
-msgstr "未知命令：%s"
+#~ msgid "Unknown command: %s"
+#~ msgstr "未知命令：%s"
 
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/tar)"
@@ -15593,3 +15505,35 @@ msgstr "显示"
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
 msgstr "标签页"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:895
+#: src/atbcmder/ui/system_tools/system_status_panel.py:901
+#: src/atbcmder/ui/system_tools/system_status_panel.py:907
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1206
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1207
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1209
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1289
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1300
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1312
+msgid "%.1f GB"
+msgstr "%.1f GB"
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Content plugins"
+msgstr "内容插件"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+msgid "Duplicate Tab"
+msgstr "复制标签页"
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Packer plugins"
+msgstr "压缩插件"
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Search plugins"
+msgstr "搜索插件"
+
+#: src/atbcmder/ui/options/page_plugins.py:102
+msgid "Viewer plugins"
+msgstr "查看器插件"

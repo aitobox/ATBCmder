@@ -21,8 +21,8 @@ msgstr " bájt"
 msgid " ms"
 msgstr " ms"
 
-msgid "!= Conflict / Skip"
-msgstr "!= Konfliktus / Kihagyás"
+#~ msgid "!= Conflict / Skip"
+#~ msgstr "!= Konfliktus / Kihagyás"
 
 msgid "% of Total"
 msgstr "%-a összesen"
@@ -64,9 +64,8 @@ msgstr "%d B"
 msgid "%d cells (%d code, %d markdown)"
 msgstr "%d cella (%d kód, %d leértékelés)"
 
-#: src/atbcmder/ui/diff_viewer.py:280
-msgid "%d differences"
-msgstr "%d különbség"
+#~ msgid "%d differences"
+#~ msgstr "%d különbség"
 
 msgid "%d files"
 msgstr "%d fájl"
@@ -85,9 +84,8 @@ msgstr "Fájlok: %d, mappák: %d; vizsgált: %d, kihagyott: %d"
 msgid "%d items"
 msgstr "%d elem"
 
-#: src/atbcmder/core/fs_model.py:1827
-msgid "%d items in %s"
-msgstr "%d elem itt: %s"
+#~ msgid "%d items in %s"
+#~ msgstr "%d elem itt: %s"
 
 msgid "%d lines, %d words, %d headings"
 msgstr "%d sor, %d szó, %d címsor"
@@ -218,10 +216,8 @@ msgstr "Eldobás"
 msgid "&Don't Save"
 msgstr "&Ne mentse"
 
-#: src/atbcmder/ui/editor/window.py:197
-#: src/atbcmder/ui/editor/window.py:1056
-msgid "&Edit"
-msgstr "&Szerkesztés"
+#~ msgid "&Edit"
+#~ msgstr "&Szerkesztés"
 
 #: src/atbcmder/ui/main_window.py:1755
 msgid "&Export Configuration..."
@@ -231,10 +227,8 @@ msgstr "Konfiguráció exportálása(&E)..."
 msgid "&Extract Files..."
 msgstr "Fájlok kibontása..."
 
-#: src/atbcmder/ui/editor/window.py:172
-#: src/atbcmder/ui/editor/window.py:1050
-msgid "&File"
-msgstr "&Fájl"
+#~ msgid "&File"
+#~ msgstr "&Fájl"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -289,9 +283,8 @@ msgstr "Lapok betöltése fájlból"
 msgid "&Manage Connections..."
 msgstr "Kapcsolatok kezelése (&M)..."
 
-#: src/atbcmder/ui/main_window.py:1600
-msgid "&Network"
-msgstr "Háló&zat"
+#~ msgid "&Network"
+#~ msgstr "Háló&zat"
 
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
@@ -373,18 +366,15 @@ msgstr "Lapok mentése fájl&ba"
 msgid "&Saved Connections"
 msgstr "Mentett kapcsolatok (&S)"
 
-#: src/atbcmder/ui/editor/window.py:244
-#: src/atbcmder/ui/editor/window.py:1066
-msgid "&Search"
-msgstr "&Keresés"
+#~ msgid "&Search"
+#~ msgstr "&Keresés"
 
 #: src/atbcmder/ui/main_window.py:1428
 msgid "&Search..."
 msgstr "Kere&sés..."
 
-#: src/atbcmder/ui/main_window.py:1488
-msgid "&Show"
-msgstr "Megjele&nítés"
+#~ msgid "&Show"
+#~ msgstr "Megjele&nítés"
 
 msgid "&Start Search"
 msgstr "&Keresés indítása"
@@ -392,17 +382,15 @@ msgstr "&Keresés indítása"
 msgid "&Stop Search"
 msgstr "&Keresés leállítása"
 
-#: src/atbcmder/ui/main_window.py:1626
-msgid "&Tabs"
-msgstr "La&pok"
+#~ msgid "&Tabs"
+#~ msgstr "La&pok"
 
 #: src/atbcmder/ui/main_window.py:1500
 msgid "&Thumbnails view"
 msgstr "Bélyegkép nézet (&T)"
 
-#: src/atbcmder/ui/main_window.py:1971
-msgid "&Tools"
-msgstr "&Eszközök"
+#~ msgid "&Tools"
+#~ msgstr "&Eszközök"
 
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
@@ -413,10 +401,8 @@ msgstr "&Visszavonás"
 msgid "&Verify Checksum..."
 msgstr "Ellenőrzőösszeg &ellenőrzése..."
 
-#: src/atbcmder/ui/editor/window.py:274
-#: src/atbcmder/ui/editor/window.py:1073
-msgid "&View"
-msgstr "&Nézet"
+#~ msgid "&View"
+#~ msgstr "&Nézet"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -501,7 +487,7 @@ msgstr "1 MB"
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "1.44 MB (Floppy)"
-msgstr "1.44 MB (Floppy)"
+msgstr "1,44 MB (hajlékonylemez)"
 
 msgid "10 MB"
 msgstr "10 MB"
@@ -521,7 +507,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr "2x HD Upscale"
+msgstr "HD felskálázás 2x"
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -596,24 +582,22 @@ msgstr ""
 "n ki, és indítsa újra az ATBCmder alkalmazást</b>, hogy az enged"
 "ély érvénybe lépjen.</i>"
 
-#: src/atbcmder/ui/permission_onboarding.py:103
-msgid ""
-"<i>Root directory access is required by the App Sandbox. Full Di"
-"sk Access is a separate macOS permission for protected user data"
-".</i>"
-msgstr ""
-"<i>Az App Sandboxhoz hozzáférés szükséges a gyökérkönyvtárhoz. A"
-" Full Disk Access egy különálló macOS-engedély a védett felhaszn"
-"álói adatokhoz.</i>"
+#~ msgid ""
+#~ "<i>Root directory access is required by the App Sandbox. Full Di"
+#~ "sk Access is a separate macOS permission for protected user data"
+#~ ".</i>"
+#~ msgstr ""
+#~ "<i>Az App Sandboxhoz hozzáférés szükséges a gyökérkönyvtárhoz. A"
+#~ " Full Disk Access egy különálló macOS-engedély a védett felhaszn"
+#~ "álói adatokhoz.</i>"
 
-#: src/atbcmder/ui/permission_onboarding.py:108
-msgid ""
-"<i>macOS does not provide an API for granting Full Disk Access. "
-"It must be enabled manually in System Settings.</i>"
-msgstr ""
-"<i>A macOS nem biztosít API-t a teljes lemezhozzáférés biztosítá"
-"sához. Ezt manuálisan kell engedélyezni a Rendszerbeállítások</i"
-">ban"
+#~ msgid ""
+#~ "<i>macOS does not provide an API for granting Full Disk Access. "
+#~ "It must be enabled manually in System Settings.</i>"
+#~ msgstr ""
+#~ "<i>A macOS nem biztosít API-t a teljes lemezhozzáférés biztosítá"
+#~ "sához. Ezt manuálisan kell engedélyezni a Rendszerbeállítások</i"
+#~ ">ban"
 
 msgid ""
 "<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
@@ -787,48 +771,47 @@ msgstr ""
 "k más választást. Millió köszönet a türelmedért, nagyszerű felha"
 "sználó! (つд⊂)"
 
-#: src/atbcmder/ui/permission_onboarding.py:39
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nPlease choose an authorization option below to gran"
-"t access."
-msgstr ""
-"Az ATBCmder az Ön engedélyét kéri a következő hely eléréséhez:\n"
-"\n%s\n\nA hozzáférés megadásához válasszon alább egy engedélyezé"
-"si lehetőséget."
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nPlease choose an authorization option below to gran"
+#~ "t access."
+#~ msgstr ""
+#~ "Az ATBCmder az Ön engedélyét kéri a következő hely eléréséhez:\n"
+#~ "\n%s\n\nA hozzáférés megadásához válasszon alább egy engedélyezé"
+#~ "si lehetőséget."
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nmacOS protects some user data separately from norma"
-"l filesystem permissions. You can open System Settings below and"
-" manually allow ATBCmder to access protected data."
-msgstr ""
-"Az ATBCmder az Ön engedélyét kéri a következő hely eléréséhez:\n"
-"\n%s\n\nA macOS egyes felhasználói adatokat a normál fájlrendsze"
-"r-engedélyektől elkülönítve védi. Lent megnyithatja a Rendszerbe"
-"állításokat, és manuálisan engedélyezheti az ATBCmder számára a "
-"védett adatokhoz való hozzáférést."
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n\n%s\n\nmacOS protects some user data separately from norma"
+#~ "l filesystem permissions. You can open System Settings below and"
+#~ " manually allow ATBCmder to access protected data."
+#~ msgstr ""
+#~ "Az ATBCmder az Ön engedélyét kéri a következő hely eléréséhez:\n"
+#~ "\n%s\n\nA macOS egyes felhasználói adatokat a normál fájlrendsze"
+#~ "r-engedélyektől elkülönítve védi. Lent megnyithatja a Rendszerbe"
+#~ "állításokat, és manuálisan engedélyezheti az ATBCmder számára a "
+#~ "védett adatokhoz való hozzáférést."
 
-msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n%s\n\nTo unlock complete file manager capabilities, please "
-"authorize the two permissions below in order:\n1. Full Disk Acce"
-"ss (FDA) — unlocks system-protected user data.\n2. External Disk"
-"s (/Volumes) — permanently unlocks all drives and folders past t"
-"he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
-"t silly, it is required to strictly comply with Apple's App Stor"
-"e sandbox guidelines while giving you full access. Thank you so "
-"much for your patience, dear user!"
-msgstr ""
-"Az ATBCmder az Ön engedélyét kéri a következő hely eléréséhez:\n"
-"%s\n\nA teljes fájlkezelői funkciók feloldásához, kérjük, engedé"
-"lyezze az alábbi két engedélyt sorrendben:\n1. Full Disk Access "
-"(FDA) – feloldja a rendszer által védett felhasználói adatok zár"
-"olását.\n2. Külső lemezek (/kötetek) – véglegesen feloldja az Ap"
-"p Store sandboxon túli összes meghajtót és mappát.\n\nBár ez a k"
-"étlépéses tánc kissé ostobának tűnik, szigorúan be kell tartania"
-" az Apple App Store sandbox irányelveit, miközben teljes hozzáfé"
-"rést biztosít. Köszönjük türelmét, kedves felhasználó!"
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following locati"
+#~ "on:\n%s\n\nTo unlock complete file manager capabilities, please "
+#~ "authorize the two permissions below in order:\n1. Full Disk Acce"
+#~ "ss (FDA) — unlocks system-protected user data.\n2. External Disk"
+#~ "s (/Volumes) — permanently unlocks all drives and folders past t"
+#~ "he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
+#~ "t silly, it is required to strictly comply with Apple's App Stor"
+#~ "e sandbox guidelines while giving you full access. Thank you so "
+#~ "much for your patience, dear user!"
+#~ msgstr ""
+#~ "Az ATBCmder az Ön engedélyét kéri a következő hely eléréséhez:\n"
+#~ "%s\n\nA teljes fájlkezelői funkciók feloldásához, kérjük, engedé"
+#~ "lyezze az alábbi két engedélyt sorrendben:\n1. Full Disk Access "
+#~ "(FDA) – feloldja a rendszer által védett felhasználói adatok zár"
+#~ "olását.\n2. Külső lemezek (/kötetek) – véglegesen feloldja az Ap"
+#~ "p Store sandboxon túli összes meghajtót és mappát.\n\nBár ez a k"
+#~ "étlépéses tánc kissé ostobának tűnik, szigorúan be kell tartania"
+#~ " az Apple App Store sandbox irányelveit, miközben teljes hozzáfé"
+#~ "rést biztosít. Köszönjük türelmét, kedves felhasználó!"
 
 msgid "ATBSys bridge executable is unavailable."
 msgstr "Az ATBSys híd végrehajtható fájlja nem érhető el."
@@ -919,7 +902,7 @@ msgid "Active search dialogs:\n\n"
 msgstr "Aktív keresési párbeszédpanelek:\n\n"
 
 msgid "Activity Monitor"
-msgstr "Activity Monitor"
+msgstr "Tevékenységfigyelő"
 
 msgid "Actual Size"
 msgstr "Valós méret"
@@ -928,9 +911,8 @@ msgstr "Valós méret"
 msgid "Add"
 msgstr "Hozzáadás"
 
-#: src/atbcmder/ui/network_sidebar.py:61
-msgid "Add Connection..."
-msgstr "Kapcsolat hozzáadása..."
+#~ msgid "Add Connection..."
+#~ msgstr "Kapcsolat hozzáadása..."
 
 #: src/atbcmder/ui/hotlist_popup.py:37
 msgid "Add Current Directory"
@@ -1043,8 +1025,8 @@ msgstr "Már létezik: %s"
 msgid "Alt+F5 (pack), Alt+F9 (extract)"
 msgstr "Alt+F5 (csomag), Alt+F9 (kivonat)"
 
-msgid "Alt+F7 (pack), Alt+F8 (extract)"
-msgstr "Alt+F7 (csomag), Alt+F8 (kivonat)"
+#~ msgid "Alt+F7 (pack), Alt+F8 (extract)"
+#~ msgstr "Alt+F7 (csomag), Alt+F8 (kivonat)"
 
 #: src/atbcmder/ui/options/page_tabs.py:89
 msgid "Always show tab bar"
@@ -1258,9 +1240,8 @@ msgstr ""
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr "Biztosan törölni szeretné a(z) %d elemet?"
 
-#: src/atbcmder/ui/network_sidebar.py:110
-msgid "Are you sure you want to delete connection '%s'?"
-msgstr "Biztosan törölni szeretné a(z) '%s' kapcsolatot?"
+#~ msgid "Are you sure you want to delete connection '%s'?"
+#~ msgstr "Biztosan törölni szeretné a(z) '%s' kapcsolatot?"
 
 msgid ""
 "Are you sure you want to delete only the %1 leftover remnant fil"
@@ -1281,8 +1262,8 @@ msgstr ""
 msgid "Are you sure you want to move '%1' to Trash?"
 msgstr "Biztosan a kukába szeretné helyezni a következőt: '%1'?"
 
-msgid "Are you sure you want to perform synchronization?"
-msgstr "Biztos, hogy szinkronizálást szeretne végrehajtani?"
+#~ msgid "Are you sure you want to perform synchronization?"
+#~ msgstr "Biztos, hogy szinkronizálást szeretne végrehajtani?"
 
 msgid ""
 "Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
@@ -1296,9 +1277,8 @@ msgstr ""
 "Biztosan vissza szeretné állítani a gyári alapértelmezett fájltá"
 "rsításokat?"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:387
-msgid "Are you sure you want to synchronize the directories?"
-msgstr "Biztosan szinkronizálni szeretné a könyvtárakat?"
+#~ msgid "Are you sure you want to synchronize the directories?"
+#~ msgstr "Biztosan szinkronizálni szeretné a könyvtárakat?"
 
 msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
 msgstr "Biztosan le kívánja állítani a '%1' folyamatot (PID: %2)?"
@@ -1341,9 +1321,8 @@ msgstr "Képarány: Tartsa az arányt"
 msgid "Aspect Ratio: Stretch Fill"
 msgstr "Képarány: Nyújtott kitöltés"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:280 src/atbcmder/ui/sync_dirs_dlg.py:449
-msgid "Asymmetric (Delete target if missing in source)"
-msgstr "Aszimmetrikus (Cél törlése, ha hiányzik a forrásból)"
+#~ msgid "Asymmetric (Delete target if missing in source)"
+#~ msgstr "Aszimmetrikus (Cél törlése, ha hiányzik a forrásból)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
 msgstr "Aszimmetrikus (bal -> jobb oldali tükör)"
@@ -1369,7 +1348,7 @@ msgid "Audio Playing"
 msgstr "Hanglejátszás"
 
 msgid "Audit Banner"
-msgstr "Audit Banner"
+msgstr "Ellenőrzési sáv"
 
 msgid "Authentication Failed"
 msgstr "A hitelesítés sikertelen"
@@ -1535,41 +1514,40 @@ msgstr "Akkumulátor: %d%% (%s)"
 msgid "Battery: N/A"
 msgstr "Akkumulátor: N/A"
 
-#: src/atbcmder/ui/permission_onboarding.py:45
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure Sandbox.\n\nTo function properly "
-"as a file manager, it needs your permission to access critical f"
-"olders. Please click the buttons below to grant access."
-msgstr ""
-"Mivel az ATBCmder ezen verzióját a Mac App Store-on keresztül te"
-"rjesztik, biztonságos Sandboxon belül fut.\n\nAhhoz, hogy megfel"
-"elően működjön fájlkezelőként, szüksége van az Ön engedélyére a "
-"kritikus mappák eléréséhez. Kérjük, kattintson az alábbi gombokr"
-"a a hozzáférés megadásához."
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure Sandbox.\n\nTo function properly "
+#~ "as a file manager, it needs your permission to access critical f"
+#~ "olders. Please click the buttons below to grant access."
+#~ msgstr ""
+#~ "Mivel az ATBCmder ezen verzióját a Mac App Store-on keresztül te"
+#~ "rjesztik, biztonságos Sandboxon belül fut.\n\nAhhoz, hogy megfel"
+#~ "elően működjön fájlkezelőként, szüksége van az Ön engedélyére a "
+#~ "kritikus mappák eléréséhez. Kérjük, kattintson az alábbi gombokr"
+#~ "a a hozzáférés megadásához."
 
-msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
-"le manager capabilities, please authorize the two permissions be"
-"low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
-"ted user data.\n2. External Disks (/Volumes) — permanently unloc"
-"ks all drives and folders past the App Store sandbox.\n\nAlthoug"
-"h this two-step dance feels a bit silly, it is required to stric"
-"tly comply with Apple's App Store sandbox guidelines while givin"
-"g you full access. Thank you so much for your patience, dear use"
-"r!"
-msgstr ""
-"Mivel az ATBCmder ezen verzióját a Mac App Store-on keresztül te"
-"rjesztik, biztonságos homokozóban fut.\n\nA teljes fájlkezelői f"
-"unkciók feloldásához, kérjük, engedélyezze az alábbi két engedél"
-"yt sorrendben:\n1. Full Disk Access (FDA) – feloldja a rendszer "
-"által védett felhasználói adatok zárolását.\n2. Külső lemezek (/"
-"kötetek) – véglegesen feloldja az App Store sandboxon túli össze"
-"s meghajtót és mappát.\n\nBár ez a kétlépéses tánc kissé ostobán"
-"ak tűnik, szigorúan be kell tartania az Apple App Store sandbox "
-"irányelveit, miközben teljes hozzáférést biztosít. Köszönjük tür"
-"elmét, kedves felhasználó!"
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App "
+#~ "Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
+#~ "le manager capabilities, please authorize the two permissions be"
+#~ "low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
+#~ "ted user data.\n2. External Disks (/Volumes) — permanently unloc"
+#~ "ks all drives and folders past the App Store sandbox.\n\nAlthoug"
+#~ "h this two-step dance feels a bit silly, it is required to stric"
+#~ "tly comply with Apple's App Store sandbox guidelines while givin"
+#~ "g you full access. Thank you so much for your patience, dear use"
+#~ "r!"
+#~ msgstr ""
+#~ "Mivel az ATBCmder ezen verzióját a Mac App Store-on keresztül te"
+#~ "rjesztik, biztonságos homokozóban fut.\n\nA teljes fájlkezelői f"
+#~ "unkciók feloldásához, kérjük, engedélyezze az alábbi két engedél"
+#~ "yt sorrendben:\n1. Full Disk Access (FDA) – feloldja a rendszer "
+#~ "által védett felhasználói adatok zárolását.\n2. Külső lemezek (/"
+#~ "kötetek) – véglegesen feloldja az App Store sandboxon túli össze"
+#~ "s meghajtót és mappát.\n\nBár ez a kétlépéses tánc kissé ostobán"
+#~ "ak tűnik, szigorúan be kell tartania az Apple App Store sandbox "
+#~ "irányelveit, miközben teljes hozzáférést biztosít. Köszönjük tür"
+#~ "elmét, kedves felhasználó!"
 
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -1611,7 +1589,7 @@ msgstr "Kezdet (a névnek az első beírt karakterrel kell kezdődnie)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 msgid "Benchmark"
-msgstr "Benchmark"
+msgstr "Teljesítményteszt"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr ""
@@ -1624,8 +1602,8 @@ msgstr "A bináris fájlok azonosak"
 msgid "Binary files differ (first diff at byte offset %d)"
 msgstr "A bináris fájlok különböznek (első eltérés %d bájt eltolásnál)"
 
-msgid "Black & White Document"
-msgstr "Fekete-fehér dokumentum"
+#~ msgid "Black & White Document"
+#~ msgstr "Fekete-fehér dokumentum"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
@@ -1686,8 +1664,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
-"Browser opened. Please grant access in your browser to authorize"
-" ATBCmder."
+"Megnyílt a böngésző. Engedélyezze a hozzáférést a böngészőben az"
+" ATBCmder jogosításához."
 
 msgid "Browse…"
 msgstr "Tallózás…"
@@ -1721,18 +1699,17 @@ msgstr "Archív formátum szerint"
 msgid "By plugin"
 msgstr "Bővítmény szerint"
 
-#: src/atbcmder/ui/main_window.py:1720
-msgid "C&onfiguration"
-msgstr "B&eállítások"
+#~ msgid "C&onfiguration"
+#~ msgstr "B&eállítások"
 
-msgid "CANCELLED"
-msgstr "LEMONDVA"
+#~ msgid "CANCELLED"
+#~ msgstr "LEMONDVA"
 
-msgid "COMPLETED"
-msgstr "ELKÉSZÜLT"
+#~ msgid "COMPLETED"
+#~ msgstr "ELKÉSZÜLT"
 
-msgid "CONFIDENTIAL / 机密文件"
-msgstr "BIZALMAS / 机密文件"
+#~ msgid "CONFIDENTIAL / 机密文件"
+#~ msgstr "BIZALMAS / 机密文件"
 
 msgid "CPU"
 msgstr "CPU"
@@ -2304,7 +2281,7 @@ msgid "Cloud"
 msgstr "Felhő"
 
 msgid "Cloud Drive"
-msgstr "Cloud Drive"
+msgstr "Felhőtárhely"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -2365,8 +2342,8 @@ msgstr "Darabolt fájlok egyesítése"
 msgid "Combining files..."
 msgstr "Fájlok egyesítése..."
 
-msgid "Coming soon"
-msgstr "Hamarosan"
+#~ msgid "Coming soon"
+#~ msgstr "Hamarosan"
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:593
@@ -2503,9 +2480,8 @@ msgstr "Fájlok összehasonlítása"
 msgid "Comparing file content: %s"
 msgstr "A fájl tartalmának összehasonlítása: %s"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:55
-msgid "Comparing: %s"
-msgstr "Összehasonlítás: %s"
+#~ msgid "Comparing: %s"
+#~ msgstr "Összehasonlítás: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Összehasonlítás: %s (%d elem)"
@@ -2519,9 +2495,8 @@ msgstr "Az összehasonlítás nem teljes"
 msgid "Comparison Needs Refresh"
 msgstr "Az összehasonlítás frissítést igényel"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:379
-msgid "Comparison finished. Found %d differences."
-msgstr "Összehasonlítás befejeződött. %d különbség találva."
+#~ msgid "Comparison finished. Found %d differences."
+#~ msgstr "Összehasonlítás befejeződött. %d különbség találva."
 
 msgid "Complete"
 msgstr "Teljes"
@@ -2566,7 +2541,7 @@ msgstr "Bizalmas bélyegző"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
-msgstr "Config Directory Hot List"
+msgstr "Kedvenc mappák beállítása"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -2584,9 +2559,8 @@ msgstr ""
 msgid "Configuration exported to %s"
 msgstr "A konfiguráció exportálva ide: %s"
 
-#: src/atbcmder/ui/main_window.py:4868
-msgid "Configuration exported to {0}"
-msgstr "Konfiguráció exportálva ide: {0}"
+#~ msgid "Configuration exported to {0}"
+#~ msgstr "Konfiguráció exportálva ide: {0}"
 
 msgid "Configuration imported (%d passwords, %d cloud tokens restored)"
 msgstr "Konfiguráció importálva (%d jelszó, %d felhő token visszaállítva)"
@@ -2594,9 +2568,8 @@ msgstr "Konfiguráció importálva (%d jelszó, %d felhő token visszaállítva)
 msgid "Configuration imported from %s"
 msgstr "A konfiguráció importálva innen: %s"
 
-#: src/atbcmder/ui/main_window.py:4898
-msgid "Configuration imported from {0}"
-msgstr "Konfiguráció importálva innen: {0}"
+#~ msgid "Configuration imported from {0}"
+#~ msgstr "Konfiguráció importálva innen: {0}"
 
 #: src/atbcmder/ui/main_window.py:1736
 msgid "Configuration of Archivers"
@@ -2809,9 +2782,8 @@ msgstr "Erősítse meg a Maradék eltávolítását"
 msgid "Confirm Reset"
 msgstr "Erősítse meg a Visszaállítást"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:386
-msgid "Confirm Synchronization"
-msgstr "Szinkronizálás megerősítése"
+#~ msgid "Confirm Synchronization"
+#~ msgstr "Szinkronizálás megerősítése"
 
 #: src/atbcmder/ui/main_window.py:3659
 msgid "Confirm Wipe"
@@ -2842,9 +2814,8 @@ msgstr "Meglévő fájlok felülírásának megerősítése (%d felülírásra k
 msgid "Confirm:"
 msgstr "Erősítse meg:"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:120 src/atbcmder/ui/sync_dirs_dlg.py:375
-msgid "Conflict"
-msgstr "Konfliktus"
+#~ msgid "Conflict"
+#~ msgstr "Konfliktus"
 
 msgid "Conflict (%s)"
 msgstr "Ütközés (%s)"
@@ -3194,12 +3165,12 @@ msgstr "Kijelölt fájlok másolása"
 msgid "Copy selected files and folders to destination panel."
 msgstr "Másolja a kiválasztott fájlokat és mappákat a célpanelre."
 
-msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue (macOS: Fn+F5)."
-msgstr ""
-"Másolja a kijelölt fájlokat és mappákat a szemközti panelre vagy"
-" egy egyéni célpontra háttérsorral (macOS: Fn+F5)."
+#~ msgid ""
+#~ "Copy selected files and folders to the opposite panel or a custo"
+#~ "m target with background queue (macOS: Fn+F5)."
+#~ msgstr ""
+#~ "Másolja a kijelölt fájlokat és mappákat a szemközti panelre vagy"
+#~ " egy egyéni célpontra háttérsorral (macOS: Fn+F5)."
 
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
@@ -3460,20 +3431,20 @@ msgstr "Fájlhivatkozás létrehozása"
 msgid "Create hard link"
 msgstr "Hozzon létre kemény linket"
 
-msgid ""
-"Create one or multiple nested directories at the current path (m"
-"acOS: Fn+F7)."
-msgstr ""
-"Hozzon létre egy vagy több beágyazott könyvtárat az aktuális elé"
-"rési úton (macOS: Fn+F7)."
+#~ msgid ""
+#~ "Create one or multiple nested directories at the current path (m"
+#~ "acOS: Fn+F7)."
+#~ msgstr ""
+#~ "Hozzon létre egy vagy több beágyazott könyvtárat az aktuális elé"
+#~ "rési úton (macOS: Fn+F7)."
 
 msgid "Create one or multiple nested directories at the current path."
 msgstr ""
 "Hozzon létre egy vagy több beágyazott könyvtárat az aktuális elé"
 "rési úton."
 
-msgid "Create separate archive for each folder"
-msgstr "Hozzon létre külön archívumot minden mappához"
+#~ msgid "Create separate archive for each folder"
+#~ msgstr "Hozzon létre külön archívumot minden mappához"
 
 msgid "Create separate archive for each selected file/folder"
 msgstr "Hozzon létre külön archívumot minden kiválasztott fájlhoz/mappához"
@@ -3505,10 +3476,10 @@ msgid "Critical"
 msgstr "Kritikus"
 
 msgid "Crop"
-msgstr "Crop"
+msgstr "Körülvágás"
 
 msgid "Crop & Transform"
-msgstr "Crop & Transform"
+msgstr "Körülvágás és átalakítás"
 
 msgid "Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)"
 msgstr "Ctrl+A (összes), Ctrl+Shift+A (invert), Beszúrás (váltó)"
@@ -3518,8 +3489,8 @@ msgstr ""
 "Ctrl+M (többszöri átnevezés), Ctrl+X (ellenőrző összeg), Alt+Ent"
 "er (tulajdonságok)"
 
-msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
-msgstr "Ctrl+N (új lap), Ctrl+W (lap bezárása), Ctrl+Tab (következő lap)"
+#~ msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+#~ msgstr "Ctrl+N (új lap), Ctrl+W (lap bezárása), Ctrl+Tab (következő lap)"
 
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr "Ctrl+T (új lap), Ctrl+W (lap bezárása), Ctrl+Tab (következő lap)"
@@ -3595,8 +3566,8 @@ msgstr "Vágás vágólapra"
 msgid "CutToClipboard"
 msgstr "CutToClipboard"
 
-msgid "DO NOT COPY / 严禁复制"
-msgstr "NE MÁSOLJON / 严禁复制"
+#~ msgid "DO NOT COPY / 严禁复制"
+#~ msgstr "NE MÁSOLJON / 严禁复制"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:170
 msgid "DSX Plugin Configuration"
@@ -3959,7 +3930,7 @@ msgstr "Könyvtár gyorslista (átrendezés fogd és vidd módszerrel)"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
 msgid "Directory Playlist"
-msgstr "Directory Playlist"
+msgstr "Mappa lejátszási listája"
 
 msgid "Directory Segment"
 msgstr "Címtár szegmens"
@@ -3971,8 +3942,8 @@ msgstr "Címtárfa nézet"
 msgid "Directory hotlist configuration"
 msgstr "Könyvtár kedvencek konfigurációja"
 
-msgid "Directory not empty"
-msgstr "A könyvtár nem üres"
+#~ msgid "Directory not empty"
+#~ msgstr "A könyvtár nem üres"
 
 msgid "Directory not found"
 msgstr "A könyvtár nem található"
@@ -4035,9 +4006,8 @@ msgstr ""
 "Elveti a nem mentett módosításokat, és újratölti a fájlt a lemez"
 "ről?"
 
-#: src/atbcmder/ui/network_sidebar.py:71
-msgid "Disconnect"
-msgstr "Szétkapcsolás"
+#~ msgid "Disconnect"
+#~ msgstr "Szétkapcsolás"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:103
 msgid "Disconnect FTP"
@@ -4218,11 +4188,11 @@ msgstr "Kattintson duplán a szerkesztéshez"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr "Double-click to equalize panel heights (5:5)"
+msgstr "Dupla kattintással kiegyenlíti a panelek magasságát (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr "Double-click to equalize panel widths (5:5)"
+msgstr "Dupla kattintással kiegyenlíti a panelek szélességét (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4248,8 +4218,8 @@ msgstr "Töltse le és telepítse"
 msgid "DownloadFiles"
 msgstr "Fájlok letöltése"
 
-msgid "Downloaded bottle archives and git repositories in Homebrew cache"
-msgstr "Letöltött palackarchívumok és git-tárak a Homebrew gyorsítótárban"
+#~ msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+#~ msgstr "Letöltött palackarchívumok és git-tárak a Homebrew gyorsítótárban"
 
 msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
 msgstr "Letöltött iOS/macOS pod-függőségek a CocoaPods gyorsítótárában"
@@ -4293,36 +4263,36 @@ msgstr "Dropbox App Secret (vagy a DROPBOX_APP_SECRET-en keresztül)"
 msgid "Dropbox is not connected"
 msgstr "A Dropbox nincs csatlakoztatva"
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
-"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
-"EY and DROPBOX_APP_SECRET in your environment)."
-msgstr ""
-"A Dropboxhoz regisztrált alkalmazáskulcs szükséges.\n\nKérjük, a"
-"dja meg Dropbox alkalmazáskulcsát és titkos kódját az alábbi mez"
-"őkben (vagy állítsa be a DROPBOX_APP_KEY és DROPBOX_APP_SECRET é"
-"rtékeket a környezetében)."
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+#~ "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+#~ "EY and DROPBOX_APP_SECRET in your environment)."
+#~ msgstr ""
+#~ "A Dropboxhoz regisztrált alkalmazáskulcs szükséges.\n\nKérjük, a"
+#~ "dja meg Dropbox alkalmazáskulcsát és titkos kódját az alábbi mez"
+#~ "őkben (vagy állítsa be a DROPBOX_APP_KEY és DROPBOX_APP_SECRET é"
+#~ "rtékeket a környezetében)."
 
-msgid ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
-msgstr ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+#~ "/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+#~ " access\n3. In the Permissions tab, enable: files.metadata.read,"
+#~ " files.content.read, files.content.write, account_info.read\n4. "
+#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
+#~ "llback\n5. Enter your App Key and App Secret in the fields below"
+#~ " (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
+#~ "onment)."
+#~ msgstr ""
+#~ "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+#~ "/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+#~ " access\n3. In the Permissions tab, enable: files.metadata.read,"
+#~ " files.content.read, files.content.write, account_info.read\n4. "
+#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
+#~ "llback\n5. Enter your App Key and App Secret in the fields below"
+#~ " (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
+#~ "onment)."
 
 msgid ""
 "Dropbox requires a registered App Key.\n\nTo authorize access:\n"
@@ -4389,7 +4359,7 @@ msgstr "Ismétlődések"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
-msgstr "Duplicatetab"
+msgstr "Lap duplikálása"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
@@ -4770,8 +4740,8 @@ msgstr "Hiba a következő fájl olvasásakor: %s"
 msgid "Error rendering: %s"
 msgstr "Hiba a megjelenítés során: %s"
 
-msgid "Error:"
-msgstr "Hiba:"
+#~ msgid "Error:"
+#~ msgstr "Hiba:"
 
 msgid "Error: %1"
 msgstr "Hiba: %1"
@@ -4916,33 +4886,33 @@ msgstr "Bontsa ki a Címke elemet"
 msgid "ExpandAll"
 msgstr "Expand All"
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
-"mmands → Synchronize dirs...), and Remote Network Connections (N"
-"etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
-"x.com\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"Fedezzen fel további funkciókat: Fájlarchiválás (Fájl → Fájlok c"
-"somagolása...), Teljes szöveges keresés (Parancsok → Keresés... "
-"vagy Alt+F7), Mappaszinkronizálás (Parancsok → Könyvtárak szinkr"
-"onizálása...) és Távoli hálózati kapcsolatok (Hálózat → Gyors cs"
-"atlakozás...). Útmutatókért keresse fel a <a href=\"https://cmde"
-"r.aitobox.com\">cmder.aitobox.com</a> webhelyet."
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+#~ "mmands → Synchronize dirs...), and Remote Network Connections (N"
+#~ "etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
+#~ "x.com\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "Fedezzen fel további funkciókat: Fájlarchiválás (Fájl → Fájlok c"
+#~ "somagolása...), Teljes szöveges keresés (Parancsok → Keresés... "
+#~ "vagy Alt+F7), Mappaszinkronizálás (Parancsok → Könyvtárak szinkr"
+#~ "onizálása...) és Távoli hálózati kapcsolatok (Hálózat → Gyors cs"
+#~ "atlakozás...). Útmutatókért keresse fel a <a href=\"https://cmde"
+#~ "r.aitobox.com\">cmder.aitobox.com</a> webhelyet."
 
-msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
-"nds → Synchronize dirs...), and Remote Network Connections (Netw"
-"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
-"om\">cmder.aitobox.com</a> for guides."
-msgstr ""
-"Fedezzen fel további funkciókat: Fájlarchiválás (Fájl → Fájlok c"
-"somagolása...), Teljes szöveges keresés (Parancsok → Keresés... "
-"vagy ⌥F7), Mappaszinkronizálás (Parancsok → Könyvtárak szinkroni"
-"zálása...) és Távoli hálózati kapcsolatok (Hálózat → Gyors csatl"
-"akozás...). Útmutatókért keresse fel a <a href=\"https://cmder.a"
-"itobox.com\">cmder.aitobox.com</a> webhelyet."
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Fu"
+#~ "ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+#~ "nds → Synchronize dirs...), and Remote Network Connections (Netw"
+#~ "ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+#~ "om\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "Fedezzen fel további funkciókat: Fájlarchiválás (Fájl → Fájlok c"
+#~ "somagolása...), Teljes szöveges keresés (Parancsok → Keresés... "
+#~ "vagy ⌥F7), Mappaszinkronizálás (Parancsok → Könyvtárak szinkroni"
+#~ "zálása...) és Távoli hálózati kapcsolatok (Hálózat → Gyors csatl"
+#~ "akozás...). Útmutatókért keresse fel a <a href=\"https://cmder.a"
+#~ "itobox.com\">cmder.aitobox.com</a> webhelyet."
 
 msgid "Export"
 msgstr "Exportálás"
@@ -5007,13 +4977,11 @@ msgstr "Külső archívum programok"
 msgid "External Disks Access Granted ✓"
 msgstr "Külső lemez hozzáférés biztosított ✓"
 
-#: src/atbcmder/ui/options/page_editor.py:106
-msgid "External Editor"
-msgstr "Külső szerkesztő"
+#~ msgid "External Editor"
+#~ msgstr "Külső szerkesztő"
 
-#: src/atbcmder/ui/options/page_viewer.py:139
-msgid "External Viewer"
-msgstr "Külső nézegető"
+#~ msgid "External Viewer"
+#~ msgstr "Külső nézegető"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5066,9 +5034,8 @@ msgstr "Archívum kibontása..."
 msgid "Extraction completed successfully."
 msgstr "Kibontás sikeresen befejeződött."
 
-#: src/atbcmder/ui/main_window.py:1695
-msgid "F&avorites"
-msgstr "Ked&vencek"
+#~ msgid "F&avorites"
+#~ msgstr "Ked&vencek"
 
 #: src/atbcmder/ui/main_window.py:2099
 msgid "F10 Exit"
@@ -5096,9 +5063,8 @@ msgstr "F5 Másolás, F6 Áthelyezés, F8 Törlés, F7 MkDir"
 msgid "F6 Move"
 msgstr "F6 Mozgás"
 
-#: src/atbcmder/ui/main_window.py:2096
-msgid "F7 Mkdir"
-msgstr "F7 Mkdir"
+#~ msgid "F7 Mkdir"
+#~ msgstr "F7 Mkdir"
 
 #: src/atbcmder/ui/main_window.py:2097
 msgid "F8 Delete"
@@ -5108,14 +5074,14 @@ msgstr "F8 Törlés"
 msgid "F9 Refresh"
 msgstr "F9 Frissítés"
 
-msgid "FAILED"
-msgstr "SIKERTELEN"
+#~ msgid "FAILED"
+#~ msgstr "SIKERTELEN"
 
 msgid "FILTER"
 msgstr "SZŰRÉS"
 
-msgid "FOR AUDIT ONLY / 仅供审核使用"
-msgstr "CSAK ELLENŐRZÉSRE / 仅供审核使用"
+#~ msgid "FOR AUDIT ONLY / 仅供审核使用"
+#~ msgstr "CSAK ELLENŐRZÉSRE / 仅供审核使用"
 
 #: src/atbcmder/ui/archive_dlg.py:432 src/atbcmder/ui/sync_dirs_dlg.py:422
 #: src/atbcmder/ui/split_link_dlg.py:326
@@ -5161,16 +5127,14 @@ msgstr ""
 msgid "Failed to export configuration: %s"
 msgstr "Nem sikerült exportálni a konfigurációt: %s"
 
-#: src/atbcmder/ui/main_window.py:4866
-msgid "Failed to export configuration: {0}"
-msgstr "Nem sikerült exportálni a konfigurációt: {0}"
+#~ msgid "Failed to export configuration: {0}"
+#~ msgstr "Nem sikerült exportálni a konfigurációt: {0}"
 
 msgid "Failed to import configuration: %s"
 msgstr "Nem sikerült importálni a konfigurációt: %s"
 
-#: src/atbcmder/ui/main_window.py:4889
-msgid "Failed to import configuration: {0}"
-msgstr "Nem sikerült importálni a konfigurációt: {0}"
+#~ msgid "Failed to import configuration: {0}"
+#~ msgstr "Nem sikerült importálni a konfigurációt: {0}"
 
 msgid "Failed to launch %s. The application may have been moved or deleted."
 msgstr ""
@@ -5264,8 +5228,8 @@ msgstr "Bevitel a &listába"
 msgid "Feed to Listbox"
 msgstr "Feed a Listboxba"
 
-msgid "Feed to listbox"
-msgstr "Átadás a listának"
+#~ msgid "Feed to listbox"
+#~ msgstr "Átadás a listának"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5280,9 +5244,8 @@ msgstr ""
 "A „%s” fájl nem mentett módosításokat tartalmaz.\nSzeretné mente"
 "ni őket bezárás előtt?"
 
-#: src/atbcmder/ui/main_window.py:4148
-msgid "File '%s' not found in opposite panel."
-msgstr "A(z) '%s' fájl nem található a szemközti panelen."
+#~ msgid "File '%s' not found in opposite panel."
+#~ msgstr "A(z) '%s' fájl nem található a szemközti panelen."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:199
 msgid "File Associations"
@@ -5476,12 +5439,12 @@ msgstr "A fájlok megegyeznek"
 msgid "Files first"
 msgstr "Először a fájlok"
 
-msgid ""
-"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
-"ht: %d, Conflict/Skip: %d)"
-msgstr ""
-"Talált fájlok: %d (Egyenlő: %d, → Jobbra: %d, ← Balra: %d, Törlé"
-"s Jobbra: %d, Ütközés/kihagyás: %d)"
+#~ msgid ""
+#~ "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+#~ "ht: %d, Conflict/Skip: %d)"
+#~ msgstr ""
+#~ "Talált fájlok: %d (Egyenlő: %d, → Jobbra: %d, ← Balra: %d, Törlé"
+#~ "s Jobbra: %d, Ütközés/kihagyás: %d)"
 
 msgid ""
 "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
@@ -5498,9 +5461,8 @@ msgstr "%1 méretnél nagyobb fájlok: %2"
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "Fájlok: %d, Könyvtárak: %d, Méret: %s (%d bájt)"
 
-#: src/atbcmder/ui/main_window.py:3650
-msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr "Fájlok: %d, Könyvtárak: %d, Méret: ??? (???)"
+#~ msgid "Files: %d, Dirs: %d, Size: ??? (???)"
+#~ msgstr "Fájlok: %d, Könyvtárak: %d, Méret: ??? (???)"
 
 msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
 msgstr "Fájlok: %s, Irányítók: %s, Méret: %s (%s bájt)"
@@ -5767,16 +5729,16 @@ msgstr ""
 "Lapos nézet %d fájlnál csonkolva – szűkítse a hatókört, vagy eme"
 "lje fel a soft_cap értéket a beállításokban"
 
-msgid "Flip H"
-msgstr "Flip H"
+#~ msgid "Flip H"
+#~ msgstr "Flip H"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:205
 #: src/atbcmder/ui/universal_viewer/image_panel.py:326
 msgid "Flip Horizontal"
 msgstr "Flip vízszintes"
 
-msgid "Flip V"
-msgstr "Flip V"
+#~ msgid "Flip V"
+#~ msgstr "Flip V"
 
 msgid "Flip Vertical"
 msgstr "Függőleges megfordítás"
@@ -6025,9 +5987,8 @@ msgstr ""
 "éhez.\nMacOS rendszeren: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Contr"
 "ol.\nÚjraindítás nélkül azonnal érvénybe lép."
 
-#: src/atbcmder/ui/search_dlg.py:147 src/atbcmder/ui/search_dlg.py:275
-msgid "Go To File"
-msgstr "Ugrás a fájlra"
+#~ msgid "Go To File"
+#~ msgstr "Ugrás a fájlra"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:230
 msgid "Go Up One Directory"
@@ -6097,12 +6058,12 @@ msgstr "Ugrás a következő lapra (Ctrl)"
 msgid "Go to Parent Directory"
 msgstr "Lépjen a Szülőkönyvtárba"
 
-msgid ""
-"Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
-"'..' at the top of the file list."
-msgstr ""
-"Lépjen a Szülőkönyvtárba.\n\nGyorsbillentyű: Backspace\nVagy kat"
-"tintson duplán a \"...\" elemre a fájllista tetején."
+#~ msgid ""
+#~ "Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
+#~ "'..' at the top of the file list."
+#~ msgstr ""
+#~ "Lépjen a Szülőkönyvtárba.\n\nGyorsbillentyű: Backspace\nVagy kat"
+#~ "tintson duplán a \"...\" elemre a fájllista tetején."
 
 msgid ""
 "Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)"
@@ -6259,10 +6220,8 @@ msgstr "Hozzáférés engedélyezése a mappához (%s)"
 msgid "Grant Access to Home Directory (~)"
 msgstr "Hozzáférés megadása a saját mappához (~)"
 
-#: src/atbcmder/ui/permission_onboarding.py:64
-#: src/atbcmder/ui/permission_onboarding.py:172
-msgid "Grant Access to Root Directory (/)"
-msgstr "Hozzáférés biztosítása a gyökérkönyvtárhoz (/)"
+#~ msgid "Grant Access to Root Directory (/)"
+#~ msgstr "Hozzáférés biztosítása a gyökérkönyvtárhoz (/)"
 
 #: src/atbcmder/ui/main_window.py:1772
 #: src/atbcmder/ui/permission_onboarding.py:26
@@ -6273,8 +6232,8 @@ msgstr "Fájlrendszer-hozzáférés megadása"
 msgid "Grant Full Disk Access"
 msgstr "Teljes lemezhozzáférés biztosítása"
 
-msgid "Grants access only to this specific folder."
-msgstr "Csak ehhez a mappához biztosít hozzáférést."
+#~ msgid "Grants access only to this specific folder."
+#~ msgstr "Csak ehhez a mappához biztosít hozzáférést."
 
 msgid "Gray"
 msgstr "Szürke"
@@ -6334,8 +6293,8 @@ msgstr "Hashelés: %s"
 msgid "Heal"
 msgstr "Gyógyulj meg"
 
-msgid "Height:"
-msgstr "Magasság:"
+#~ msgid "Height:"
+#~ msgstr "Magasság:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -6366,7 +6325,7 @@ msgstr "Súgó — ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr "Hex (2)"
+msgstr "Hexa (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
@@ -6417,15 +6376,14 @@ msgstr "Következő történelem"
 msgid "History prev"
 msgstr "Történelem előz"
 
-#: src/atbcmder/ui/file_panel.py:1191
-msgid "Home (~)"
-msgstr "Otthon (~)"
+#~ msgid "Home (~)"
+#~ msgstr "Otthon (~)"
 
 msgid "Home Directory"
-msgstr "Home Directory"
+msgstr "Saját mappa"
 
-msgid "Home Directory Access Granted ✓"
-msgstr "Saját mappa hozzáférése megadva ✓"
+#~ msgid "Home Directory Access Granted ✓"
+#~ msgstr "Saját mappa hozzáférése megadva ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew gyorsítótárak"
@@ -6450,7 +6408,7 @@ msgstr "Host megadása kötelező."
 #: src/atbcmder/ui/connection_manager_dialog.py:126
 #: src/atbcmder/ui/network_connection_dialog.py:84
 msgid "Host:"
-msgstr "Host:"
+msgstr "Gazdagép:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:591
 msgid "Hotkey Context:"
@@ -6619,7 +6577,7 @@ msgstr "Index"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
 msgid "Info"
-msgstr "Info"
+msgstr "Információ"
 
 #: src/atbcmder/ui/dialogs.py:77 src/atbcmder/ui/dialogs.py:119
 msgid "Initializing..."
@@ -6649,9 +6607,8 @@ msgstr "InsertFileEntry"
 msgid "Insights & Recommendations:"
 msgstr "Betekintések és ajánlások:"
 
-#: src/atbcmder/ui/dialogs.py:37 src/atbcmder/ui/dialogs.py:54
-msgid "Inspired by ATBCmder / Total Commander."
-msgstr "Az ATBCmder / Total Commander ihlette."
+#~ msgid "Inspired by ATBCmder / Total Commander."
+#~ msgstr "Az ATBCmder / Total Commander ihlette."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:151
 msgid "Install"
@@ -6800,17 +6757,14 @@ msgstr "KB"
 msgid "Keep saving setting modifications for next session"
 msgstr "A beállítások módosításainak megtartása a következő munkamenetre"
 
-#: src/atbcmder/ui/options/page_viewer.py:144
-msgid "Keep terminal open"
-msgstr "Terminál nyitva tartása"
+#~ msgid "Keep terminal open"
+#~ msgstr "Terminál nyitva tartása"
 
 msgid "Kept"
 msgstr "Megtartva"
 
-#: src/atbcmder/ui/universal_viewer/data_panel.py:17
-#: src/atbcmder/ui/universal_viewer/data_panel.py:21
-msgid "Key"
-msgstr "Billentyű"
+#~ msgid "Key"
+#~ msgstr "Billentyű"
 
 msgid "Key / Node"
 msgstr "Kulcs/csomópont"
@@ -6920,9 +6874,8 @@ msgstr "Balra"
 msgid "Left Date"
 msgstr "Bal dátum"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:264 src/atbcmder/ui/sync_dirs_dlg.py:443
-msgid "Left Directory: <b>%s</b>"
-msgstr "Bal könyvtár: <b>%s</b>"
+#~ msgid "Left Directory: <b>%s</b>"
+#~ msgstr "Bal könyvtár: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
@@ -7057,12 +7010,12 @@ msgstr "Élő szinkronizálási időköz:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr "Ln %d, Col %d"
+msgstr "Sor: %d, oszlop: %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr "Ln %d/%d, Col %d"
+msgstr "Sor: %d/%d, oszlop: %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7133,8 +7086,8 @@ msgstr "Könyvtár tartalmának betöltése..."
 msgid "Location:"
 msgstr "Helyszín:"
 
-msgid "Lock Ratio"
-msgstr "Lezárási arány"
+#~ msgid "Lock Ratio"
+#~ msgstr "Lezárási arány"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -7279,15 +7232,14 @@ msgstr "Hálózati meghajtó csatlakoztatása"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr "Mark"
+msgstr "Kijelölés"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
 msgstr "Jelölje meg az aktuális kiterjesztést"
 
-#: src/atbcmder/ui/options/page_hotkeys.py:63
-msgid "Mark Unmark All"
-msgstr "Kijelölés Összes kijelölésének megszüntetése"
+#~ msgid "Mark Unmark All"
+#~ msgstr "Kijelölés Összes kijelölésének megszüntetése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:163
 msgid "Mark all files"
@@ -7343,7 +7295,7 @@ msgstr "MarkMarkAll mínusz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "MarkMarkAll plus"
+msgstr "Összes kijelölése (plusz)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7363,7 +7315,7 @@ msgstr "Elején egyező"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr "Match Case"
+msgstr "Kis- és nagybetűk megkülönböztetése"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -7371,7 +7323,7 @@ msgstr "Végén egyező"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:275
 msgid "Match Pattern"
-msgstr "Match Pattern"
+msgstr "Egyezés mintával"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Match beginning of filename"
@@ -7383,7 +7335,7 @@ msgstr "Illeszkedés a fájlnév végére"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:274
 msgid "Match in Selection"
-msgstr "Match in Selection"
+msgstr "Egyezés a kijelölésben"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:72
 #: src/atbcmder/ui/universal_viewer/search_bar.py:179
@@ -7562,14 +7514,14 @@ msgstr ""
 msgid "More"
 msgstr "Továbbiak"
 
-msgid "More toolbar actions"
-msgstr "További eszköztár-műveletek"
+#~ msgid "More toolbar actions"
+#~ msgstr "További eszköztár-műveletek"
 
 msgid "Mosaic"
 msgstr "Mozaik"
 
 msgid "Mount Point"
-msgstr "Mount Point"
+msgstr "Csatolási pont"
 
 msgid "Mounted Volume"
 msgstr "Szerelt kötet"
@@ -7640,12 +7592,12 @@ msgstr "Kijelölt fájlok áthelyezése"
 msgid "Move selected files and folders to destination panel."
 msgstr "A kijelölt fájlok és mappák áthelyezése a célpanelre."
 
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete (macOS: Fn+F8)."
-msgstr ""
-"Helyezze át a kiválasztott fájlokat a rendszer kukába. Tartsa le"
-"nyomva a Shift billentyűt a végleges törléshez (macOS: Fn+F8)."
+#~ msgid ""
+#~ "Move selected files to the system Trash. Hold Shift to permanent"
+#~ "ly delete (macOS: Fn+F8)."
+#~ msgstr ""
+#~ "Helyezze át a kiválasztott fájlokat a rendszer kukába. Tartsa le"
+#~ "nyomva a Shift billentyűt a végleges törléshez (macOS: Fn+F8)."
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
@@ -7654,13 +7606,13 @@ msgstr ""
 "Helyezze át a kiválasztott fájlokat a rendszer kukába. Tartsa le"
 "nyomva a Shift billentyűt a végleges törléshez."
 
-msgid ""
-"Move selected items to the opposite panel, or rename in-place wi"
-"thout copying data across disks (macOS: Fn+F6)."
-msgstr ""
-"Helyezze át a kijelölt elemeket a szemközti panelre, vagy nevezz"
-"e át helyben, anélkül, hogy az adatokat lemezekre másolná (macOS"
-": Fn+F6)."
+#~ msgid ""
+#~ "Move selected items to the opposite panel, or rename in-place wi"
+#~ "thout copying data across disks (macOS: Fn+F6)."
+#~ msgstr ""
+#~ "Helyezze át a kijelölt elemeket a szemközti panelre, vagy nevezz"
+#~ "e át helyben, anélkül, hogy az adatokat lemezekre másolná (macOS"
+#~ ": Fn+F6)."
 
 msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
@@ -7738,9 +7690,8 @@ msgstr "Némítás/Némítás feloldása (M)"
 msgid "Muted"
 msgstr "Elnémítva"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:116
-msgid "My Server  (optional — auto-generated if blank)"
-msgstr "Saját szerver (opcionális — automatikusan generálva, ha üres)"
+#~ msgid "My Server  (optional — auto-generated if blank)"
+#~ msgstr "Saját szerver (opcionális — automatikusan generálva, ha üres)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:64
 msgid "My Server (optional)"
@@ -7832,9 +7783,8 @@ msgstr "Hálózati kapcsolódás (általános)"
 msgid "Network disconnect (general)"
 msgstr "Hálózati kapcsolat bontása (általános)"
 
-#: src/atbcmder/ui/main_window.py:4775
-msgid "Network disconnect is not yet implemented."
-msgstr "Hálózati leválasztás még nincs megvalósítva."
+#~ msgid "Network disconnect is not yet implemented."
+#~ msgstr "Hálózati leválasztás még nincs megvalósítva."
 
 #: src/atbcmder/ui/main_window.py:4709
 msgid "Network drive mapping is not yet implemented on this platform."
@@ -7845,9 +7795,8 @@ msgstr ""
 msgid "Network: -"
 msgstr "Hálózat: -"
 
-#: src/atbcmder/ui/main_window.py:2070
-msgid "New"
-msgstr "Új"
+#~ msgid "New"
+#~ msgstr "Új"
 
 #: src/atbcmder/ui/options/page_hotlist.py:153
 #: src/atbcmder/ui/options/page_hotlist.py:155
@@ -7997,10 +7946,8 @@ msgstr "Következő →"
 msgid "Next ▶"
 msgstr "Következő ▶"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:112
-#: src/atbcmder/ui/universal_viewer/dialog.py:169
-msgid "Next ▶ (N)"
-msgstr "Következő ▶ (N)"
+#~ msgid "Next ▶ (N)"
+#~ msgstr "Következő ▶ (N)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
@@ -8259,7 +8206,7 @@ msgstr "Megjegyzés"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr "Numlock"
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8452,15 +8399,15 @@ msgstr "Eszköztár fájl megnyitása"
 msgid "Open With"
 msgstr "Társítás"
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
-" http://127.0.0.1;\nCopy the generated App Key and App Secret."
-msgstr ""
-"Nyissa meg a [Dropbox App Console-t] (https://www.dropbox.com/de"
-"velopers/apps);\nHozzon létre egy alkalmazást teljes Dropbox hoz"
-"záféréssel;\nÁtirányítási URI hozzáadása: http://127.0.0.1;\nMás"
-"olja ki a generált alkalmazáskulcsot és alkalmazástitkot."
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+#~ " http://127.0.0.1;\nCopy the generated App Key and App Secret."
+#~ msgstr ""
+#~ "Nyissa meg a [Dropbox App Console-t] (https://www.dropbox.com/de"
+#~ "velopers/apps);\nHozzon létre egy alkalmazást teljes Dropbox hoz"
+#~ "záféréssel;\nÁtirányítási URI hozzáadása: http://127.0.0.1;\nMás"
+#~ "olja ki a generált alkalmazáskulcsot és alkalmazástitkot."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:346
 #: src/atbcmder/ui/network_connection_dialog.py:390
@@ -8481,31 +8428,31 @@ msgstr ""
 ".0.1:53682/callback;\nMásolja ki a generált alkalmazáskulcsot és"
 " alkalmazástitkot."
 
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
-"ent.read, files.content.write, account_info.read;\nIn the Settin"
-"gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
-" the generated App Key and App Secret."
-msgstr ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
-"ent.read, files.content.write, account_info.read;\nIn the Settin"
-"gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
-" the generated App Key and App Secret."
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
+#~ "ent.read, files.content.write, account_info.read;\nIn the Settin"
+#~ "gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
+#~ " the generated App Key and App Secret."
+#~ msgstr ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+#~ "ps);\nCreate an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.cont"
+#~ "ent.read, files.content.write, account_info.read;\nIn the Settin"
+#~ "gs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy"
+#~ " the generated App Key and App Secret."
 
-msgid ""
-"Open [Google Cloud Console Credentials](https://console.cloud.go"
-"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
-"in your project;\nClick Create Credentials -> OAuth client ID;\n"
-"Select Desktop app as Application type;\nCopy the generated Clie"
-"nt ID and Client Secret."
-msgstr ""
-"Nyissa meg a [Google Cloud Console hitelesítő adatait](https://c"
-"onsole.cloud.google.com/apis/credentials);\nGyőződjön meg arról,"
-" hogy a Google Drive API engedélyezve van a projektben;\nKattint"
-"son a Hitelesítési adatok létrehozása -> OAuth-ügyfélazonosító e"
-"lemre;\nVálassza ki az Asztali alkalmazást Alkalmazástípusként;\\\nMásolja ki a generált ügyfél-azonosítót és ügyféltitkot."
+#~ msgid ""
+#~ "Open [Google Cloud Console Credentials](https://console.cloud.go"
+#~ "ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+#~ "in your project;\nClick Create Credentials -> OAuth client ID;\n"
+#~ "Select Desktop app as Application type;\nCopy the generated Clie"
+#~ "nt ID and Client Secret."
+#~ msgstr ""
+#~ "Nyissa meg a [Google Cloud Console hitelesítő adatait](https://c"
+#~ "onsole.cloud.google.com/apis/credentials);\nGyőződjön meg arról,"
+#~ " hogy a Google Drive API engedélyezve van a projektben;\nKattint"
+#~ "son a Hitelesítési adatok létrehozása -> OAuth-ügyfélazonosító e"
+#~ "lemre;\nVálassza ki az Asztali alkalmazást Alkalmazástípusként;\\\nMásolja ki a generált ügyfél-azonosítót és ügyféltitkot."
 
 msgid ""
 "Open [Google Cloud Console Credentials](https://console.cloud.go"
@@ -8599,13 +8546,13 @@ msgstr ""
 "Nyissa meg a repülés előtti párbeszédpanelt a fájl másolási és t"
 "örlési műveleteinek előnézetéhez és végrehajtásához"
 
-msgid ""
-"Open selected file in built-in code and text editor with search/"
-"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
-msgstr ""
-"Nyissa meg a kiválasztott fájlt a beépített kód- és szövegszerke"
-"sztőben kereséssel/cserével, sorszámozással és többlapos szerkes"
-"ztéssel (macOS: Fn+F4)."
+#~ msgid ""
+#~ "Open selected file in built-in code and text editor with search/"
+#~ "replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+#~ msgstr ""
+#~ "Nyissa meg a kiválasztott fájlt a beépített kód- és szövegszerke"
+#~ "sztőben kereséssel/cserével, sorszámozással és többlapos szerkes"
+#~ "ztéssel (macOS: Fn+F4)."
 
 msgid ""
 "Open selected file in built-in code and text editor with search/"
@@ -8618,13 +8565,13 @@ msgstr ""
 msgid "Open selected file in editor."
 msgstr "Nyissa meg a kiválasztott fájlt a szerkesztőben."
 
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highligh"
-"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
-msgstr ""
-"Nyissa meg a kiválasztott fájlt a csak olvasható megtekintőben. "
-"Támogatja a szintaxiskiemelést, a hexadecimális karaktereket, a "
-"képeket, a leértékelést és a hang előnézetét (macOS: Fn+F3)."
+#~ msgid ""
+#~ "Open selected file in read-only viewer. Supports syntax highligh"
+#~ "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+#~ msgstr ""
+#~ "Nyissa meg a kiválasztott fájlt a csak olvasható megtekintőben. "
+#~ "Támogatja a szintaxiskiemelést, a hexadecimális karaktereket, a "
+#~ "képeket, a leértékelést és a hang előnézetét (macOS: Fn+F3)."
 
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
@@ -8891,7 +8838,7 @@ msgid "PID"
 msgstr "PID"
 
 msgid "Pack"
-msgstr "Pack"
+msgstr "Tömörítés"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -9010,7 +8957,7 @@ msgid "Path Not Found"
 msgstr "Útvonal nem található"
 
 msgid "Path exists and is not a directory: %s"
-msgstr "Path exists and is not a directory: %s"
+msgstr "Az elérési út létezik, de nem mappa: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9210,7 +9157,7 @@ msgstr "Portré szépít"
 
 #: src/atbcmder/ui/options/options_dialog.py:117
 msgid "Preferences"
-msgstr "Preferences"
+msgstr "Beállítások"
 
 msgid "Preferences dialog, Save Settings, Save Position"
 msgstr "Beállítások párbeszédpanel, Beállítások mentése, Pozíció mentése"
@@ -9389,10 +9336,8 @@ msgstr "Gyártó:"
 msgid "Product not found"
 msgstr "A termék nem található"
 
-#: src/atbcmder/ui/options/page_viewer.py:141
-#: src/atbcmder/ui/options/page_editor.py:108
-msgid "Program path:"
-msgstr "Program útvonala:"
+#~ msgid "Program path:"
+#~ msgstr "Program útvonala:"
 
 #: src/atbcmder/ui/options/page_plugins.py:18
 #: src/atbcmder/ui/options/page_packer.py:19
@@ -9449,24 +9394,21 @@ msgstr "Lila"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "A PySide6.QtPdf nem érhető el ebben a környezetben."
 
-msgid "QUEUED"
-msgstr "SORBAN"
+#~ msgid "QUEUED"
+#~ msgstr "SORBAN"
 
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "%d. Várólista"
 
-#: src/atbcmder/ui/copy_dialog.py:113
-msgid "Queue #1"
-msgstr "1. Várólista"
+#~ msgid "Queue #1"
+#~ msgstr "1. Várólista"
 
-#: src/atbcmder/ui/copy_dialog.py:115
-msgid "Queue #2"
-msgstr "2. Várólista"
+#~ msgid "Queue #2"
+#~ msgstr "2. Várólista"
 
-#: src/atbcmder/ui/copy_dialog.py:117
-msgid "Queue #3"
-msgstr "3. Várólista"
+#~ msgid "Queue #3"
+#~ msgstr "3. Várólista"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:198
 msgid "Quick Connect to FTP"
@@ -9556,8 +9498,8 @@ msgstr "RGB"
 msgid "RGBA"
 msgstr "RGBA"
 
-msgid "RUNNING"
-msgstr "FUTÁS"
+#~ msgid "RUNNING"
+#~ msgstr "FUTÁS"
 
 msgid "Ratio"
 msgstr "Arány"
@@ -9616,9 +9558,8 @@ msgstr ""
 "Kész. Kattintson az „Összehasonlítás” gombra a könyvtárak ellenő"
 "rzéséhez."
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
-msgid "Reason"
-msgstr "Indok"
+#~ msgid "Reason"
+#~ msgstr "Indok"
 
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr "Különbségek újraszámítása (F5 / Ctrl+R)"
@@ -9638,21 +9579,21 @@ msgstr ""
 "ásához a Mac számítógépen (/Kötet).\nMondjon örökre búcsút az Ap"
 "p Store sandbox-értesítéseinek!"
 
-msgid ""
-"Recommended: Permanently unlocks all drives and folders across t"
-"he system (/Volumes).\nBypasses the App Store sandbox so you won"
-"'t be prompted again."
-msgstr ""
-"Javasolt: Véglegesen feloldja a rendszer összes meghajtóját és m"
-"appáját (/Kötet).\nMegkerüli az App Store sandboxot, így nem fog"
-" többé kérni."
+#~ msgid ""
+#~ "Recommended: Permanently unlocks all drives and folders across t"
+#~ "he system (/Volumes).\nBypasses the App Store sandbox so you won"
+#~ "'t be prompted again."
+#~ msgstr ""
+#~ "Javasolt: Véglegesen feloldja a rendszer összes meghajtóját és m"
+#~ "appáját (/Kötet).\nMegkerüli az App Store sandboxot, így nem fog"
+#~ " többé kérni."
 
-msgid ""
-"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
-", Documents, Pictures, etc.) in one click!"
-msgstr ""
-"Ajánlott: Egyetlen kattintással feloldja a teljes saját mappát ("
-"Íróasztal, Letöltések, Dokumentumok, Képek stb.)!"
+#~ msgid ""
+#~ "Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+#~ ", Documents, Pictures, etc.) in one click!"
+#~ msgstr ""
+#~ "Ajánlott: Egyetlen kattintással feloldja a teljes saját mappát ("
+#~ "Íróasztal, Letöltések, Dokumentumok, Képek stb.)!"
 
 msgid "Rectangle"
 msgstr "Téglalap"
@@ -9732,7 +9673,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr "Regex"
+msgstr "Reguláris kifejezés"
 
 msgid "Regular Expression"
 msgstr "Reguláris kifejezés"
@@ -9764,12 +9705,12 @@ msgstr ""
 "Töltse be újra az aktuális könyvtárlistát, a fájlméreteket és a "
 "tárolási információkat."
 
-msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts (macOS: Fn+F9)."
-msgstr ""
-"Töltse be újra a könyvtár tartalmát, a fájlattribútumokat és a l"
-"emeztárolási statisztikákat (macOS: Fn+F9)."
+#~ msgid ""
+#~ "Reload directory contents, file attributes, and disk storage sta"
+#~ "ts (macOS: Fn+F9)."
+#~ msgstr ""
+#~ "Töltse be újra a könyvtár tartalmát, a fájlattribútumokat és a l"
+#~ "emeztárolási statisztikákat (macOS: Fn+F9)."
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
 msgstr ""
@@ -9780,9 +9721,8 @@ msgstr ""
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Utoljára betöltött Kedvenc Lapok újratöltése"
 
-#: src/atbcmder/ui/network_connection_dialog.py:80
-msgid "Remember password"
-msgstr "Jelszó megjegyzése"
+#~ msgid "Remember password"
+#~ msgstr "Jelszó megjegyzése"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:145
 msgid "Remember password (stored in system keychain)"
@@ -10080,9 +10020,8 @@ msgstr "Igaz"
 msgid "Right Date"
 msgstr "Helyes dátum"
 
-#: src/atbcmder/ui/sync_dirs_dlg.py:265 src/atbcmder/ui/sync_dirs_dlg.py:444
-msgid "Right Directory: <b>%s</b>"
-msgstr "Jobb könyvtár: <b>%s</b>"
+#~ msgid "Right Directory: <b>%s</b>"
+#~ msgstr "Jobb könyvtár: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
@@ -10122,9 +10061,8 @@ msgstr "Gyökér (/)"
 msgid "Root Directory"
 msgstr "Gyökérkönyvtár"
 
-#: src/atbcmder/ui/permission_onboarding.py:135
-msgid "Root Directory Access Granted"
-msgstr "Gyökérkönyvtár-hozzáférés biztosított"
+#~ msgid "Root Directory Access Granted"
+#~ msgstr "Gyökérkönyvtár-hozzáférés biztosított"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:338
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:438
@@ -10169,17 +10107,15 @@ msgstr "Futtassa a Terminált"
 msgid "Run a complete comparison before synchronizing."
 msgstr "A szinkronizálás előtt futtasson egy teljes összehasonlítást."
 
-#: src/atbcmder/ui/options/page_viewer.py:143
-#: src/atbcmder/ui/options/page_editor.py:110
-msgid "Run in terminal"
-msgstr "Futtatás terminálban"
+#~ msgid "Run in terminal"
+#~ msgstr "Futtatás terminálban"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:281
 msgid "Runtime properties"
 msgstr "Futásidejű tulajdonságok"
 
-msgid "SAMPLE / 示例水印"
-msgstr "MINTA / 示例水印"
+#~ msgid "SAMPLE / 示例水印"
+#~ msgstr "MINTA / 示例水印"
 
 msgid "SEARCH"
 msgstr "KERESÉS"
@@ -10352,12 +10288,12 @@ msgstr "Fülek mentése"
 msgid "Save Tabs to File"
 msgstr "Lapok mentése fájlba"
 
-msgid ""
-"Save active tabs, open directories, and window layout, then clea"
-"nly quit the application (macOS: Fn+F10)."
-msgstr ""
-"Mentse az aktív lapokat, nyitott könyvtárakat és ablakelrendezés"
-"t, majd zárja ki az alkalmazást (macOS: Fn+F10)."
+#~ msgid ""
+#~ "Save active tabs, open directories, and window layout, then clea"
+#~ "nly quit the application (macOS: Fn+F10)."
+#~ msgstr ""
+#~ "Mentse az aktív lapokat, nyitott könyvtárakat és ablakelrendezés"
+#~ "t, majd zárja ki az alkalmazást (macOS: Fn+F10)."
 
 msgid ""
 "Save active tabs, open directories, and window layout, then clea"
@@ -10450,10 +10386,10 @@ msgid "Scale:"
 msgstr "Skála:"
 
 msgid "Scan Anyway"
-msgstr "Scan Anyway"
+msgstr "Vizsgálat mégis"
 
 msgid "Scan System"
-msgstr "Scan System"
+msgstr "Rendszer vizsgálata"
 
 msgid "Scan again before continuing."
 msgstr "Folytatás előtt végezzen új vizsgálatot."
@@ -10523,7 +10459,7 @@ msgstr "Itt jelenik meg a sémadefiníció (DDL)."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:382
 msgid "Script Manager"
-msgstr "Script Manager"
+msgstr "Parancsfájl-kezelő"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:292
 msgid "Script manager"
@@ -10628,8 +10564,8 @@ msgstr "Keresés könyvtárban:"
 msgid "Search in files"
 msgstr "Keresés a fájlokban"
 
-msgid "Search names or paths..."
-msgstr "Nevek vagy útvonalak keresése..."
+#~ msgid "Search names or paths..."
+#~ msgstr "Nevek vagy útvonalak keresése..."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Search results"
@@ -10786,15 +10722,15 @@ msgstr ""
 "son a szülőkönyvtár gombra [..], hogy egy mappaszinttel feljebb "
 "lépjen."
 
-msgid ""
-"Select Commands → History Back from the menu bar, click the back"
-" arrow on the toolbar, or press %s to return to previously visit"
-"ed directories."
-msgstr ""
-"Válassza a Parancsok → Előzmények Vissza menüpontot a menüsorban"
-", kattintson a vissza nyílra az eszköztáron, vagy nyomja meg a %"
-"s billentyűt a korábban felkeresett könyvtárakhoz való visszatér"
-"éshez."
+#~ msgid ""
+#~ "Select Commands → History Back from the menu bar, click the back"
+#~ " arrow on the toolbar, or press %s to return to previously visit"
+#~ "ed directories."
+#~ msgstr ""
+#~ "Válassza a Parancsok → Előzmények Vissza menüpontot a menüsorban"
+#~ ", kattintson a vissza nyílra az eszköztáron, vagy nyomja meg a %"
+#~ "s billentyűt a korábban felkeresett könyvtárakhoz való visszatér"
+#~ "éshez."
 
 msgid ""
 "Select Commands → Show Directory History from the menu bar, clic"
@@ -11064,9 +11000,8 @@ msgstr "Válassza ki a hálózati kapcsolatot a leválasztáshoz:"
 msgid "Select or deselect file"
 msgstr "Válassza ki vagy törölje a fájl kijelölését"
 
-#: src/atbcmder/ui/options/page_viewer.py:164
-msgid "Select program"
-msgstr "Program kiválasztása"
+#~ msgid "Select program"
+#~ msgstr "Program kiválasztása"
 
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
@@ -11980,7 +11915,7 @@ msgid "Smart"
 msgstr "Okos"
 
 msgid "Smart Box"
-msgstr "Smart Box"
+msgstr "Okos keret"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
@@ -11991,7 +11926,7 @@ msgid "Snapshot saved & copied"
 msgstr "Pillanatkép mentve és másolva"
 
 msgid "Soft Enhance"
-msgstr "Soft Enhance"
+msgstr "Lágy javítás"
 
 msgid "Some items could not be read. Folder sizes are lower bounds."
 msgstr ""
@@ -12137,8 +12072,8 @@ msgstr "Forráskód"
 msgid "Source file changed while it was being copied."
 msgstr "A forrásfájl a másolás közben megváltozott."
 
-msgid "Source preserved due to %d copy errors."
-msgstr "A forrás megőrizve %d másolási hiba miatt."
+#~ msgid "Source preserved due to %d copy errors."
+#~ msgstr "A forrás megőrizve %d másolási hiba miatt."
 
 msgid "Source:"
 msgstr "Forrás:"
@@ -12286,8 +12221,8 @@ msgstr "Állj"
 msgid "Stop Copy Operation"
 msgstr "A másolási művelet leállítása"
 
-msgid "Stop Search"
-msgstr "Keresés leállítása"
+#~ msgid "Stop Search"
+#~ msgstr "Keresés leállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -13211,7 +13146,7 @@ msgstr "Eszközleírás:"
 #: src/atbcmder/ui/options/page_fileview.py:122
 #: src/atbcmder/ui/options/page_fileview.py:125
 msgid "Top"
-msgstr "Top"
+msgstr "Felül"
 
 msgid "Top Left"
 msgstr "Bal felső"
@@ -13356,16 +13291,16 @@ msgstr "Kétoldalas Spread View"
 msgid "Type"
 msgstr "Típus"
 
-msgid ""
-"Type any matching letters directly in the panel, select Commands"
-" → Quick Search from the menu bar, or press %s to instantly jump"
-" focus to the first matching file. Press Esc to close the search"
-" bar."
-msgstr ""
-"Írja be a megfelelő betűket közvetlenül a panelen, válassza a Pa"
-"rancsok → Gyorskeresés menüpontot a menüsorban, vagy nyomja meg "
-"a %s gombot, hogy azonnal az első egyező fájlra ugorjon. Nyomja "
-"meg az Esc billentyűt a keresősáv bezárásához."
+#~ msgid ""
+#~ "Type any matching letters directly in the panel, select Commands"
+#~ " → Quick Search from the menu bar, or press %s to instantly jump"
+#~ " focus to the first matching file. Press Esc to close the search"
+#~ " bar."
+#~ msgstr ""
+#~ "Írja be a megfelelő betűket közvetlenül a panelen, válassza a Pa"
+#~ "rancsok → Gyorskeresés menüpontot a menüsorban, vagy nyomja meg "
+#~ "a %s gombot, hogy azonnal az első egyező fájlra ugorjon. Nyomja "
+#~ "meg az Esc billentyűt a keresősáv bezárásához."
 
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr ""
@@ -13615,21 +13550,18 @@ msgstr "Reguláris kifejezések használata (Regex)"
 msgid "Use System Trash when deleting"
 msgstr "Rendszer Kuka használata törléskor"
 
-#: src/atbcmder/ui/options/page_toolbar.py:617
-msgid "Use classic splitter (restart required)"
-msgstr "Klasszikus elosztó használata (újraindítás szükséges)"
+#~ msgid "Use classic splitter (restart required)"
+#~ msgstr "Klasszikus elosztó használata (újraindítás szükséges)"
 
 #: src/atbcmder/ui/options/page_log.py:151
 msgid "Use configuration path"
 msgstr "Konfigurációs útvonal használata"
 
-#: src/atbcmder/ui/options/page_editor.py:107
-msgid "Use external editor"
-msgstr "Külső szerkesztő használata"
+#~ msgid "Use external editor"
+#~ msgstr "Külső szerkesztő használata"
 
-#: src/atbcmder/ui/options/page_viewer.py:140
-msgid "Use external viewer"
-msgstr "Külső nézegető használata"
+#~ msgid "Use external viewer"
+#~ msgstr "Külső nézegető használata"
 
 msgid "Use internal command"
 msgstr "Használjon belső parancsot"
@@ -13666,9 +13598,8 @@ msgstr ""
 "A '%s' VFS elérési út nincs helyileg csatlakoztatva; megnyitotta"
 " a terminált a Home könyvtárban."
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "VFS plugin installation is not yet implemented."
-msgstr "VFS beépülő modul telepítése még nincs megvalósítva."
+#~ msgid "VFS plugin installation is not yet implemented."
+#~ msgstr "VFS beépülő modul telepítése még nincs megvalósítva."
 
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "Az ugyanazon az Apple ID-n lévő összes Mac-eszközre érvényes"
@@ -13866,9 +13797,8 @@ msgstr "Látogassa meg a kezdőlapot"
 msgid "Visit homepage"
 msgstr "Honlap meglátogatása"
 
-#: src/atbcmder/ui/file_panel.py:1196
-msgid "Vol"
-msgstr "Vol"
+#~ msgid "Vol"
+#~ msgstr "Vol"
 
 msgid "W:"
 msgstr "W:"
@@ -14019,20 +13949,20 @@ msgstr "Egész Szó"
 msgid "Width:"
 msgstr "Szélesség:"
 
-msgid "Wildcard filter, e.g. *.py;*.txt"
-msgstr "Helyettesítő karakter szűrő, pl. *.py;*.txt"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt"
+#~ msgstr "Helyettesítő karakter szűrő, pl. *.py;*.txt"
 
-msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
-msgstr ""
-"Helyettesítő karakter szűrő, pl. *.py;*.txt vagy *.txt | temp*;*"
-".bak"
+#~ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+#~ msgstr ""
+#~ "Helyettesítő karakter szűrő, pl. *.py;*.txt vagy *.txt | temp*;*"
+#~ ".bak"
 
-msgid ""
-"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
-"bak to exclude patterns"
-msgstr ""
-"Helyettesítő karakter szűrő, pl. *.py;*.txt tartalmazni, vagy *."
-"txt | temp*;*.bak a minták kizárásához"
+#~ msgid ""
+#~ "Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+#~ "bak to exclude patterns"
+#~ msgstr ""
+#~ "Helyettesítő karakter szűrő, pl. *.py;*.txt tartalmazni, vagy *."
+#~ "txt | temp*;*.bak a minták kizárásához"
 
 msgid ""
 "Wildcard filter: patterns before '|' are included, and patterns "
@@ -14048,9 +13978,8 @@ msgstr ""
 msgid "Window position and session saved"
 msgstr "Az ablak pozíciója és munkamenete mentve"
 
-#: src/atbcmder/ui/main_window.py:4848
-msgid "Window position saved"
-msgstr "Ablakpozíció elmentve"
+#~ msgid "Window position saved"
+#~ msgstr "Ablakpozíció elmentve"
 
 #: src/atbcmder/ui/main_window.py:3667
 msgid "Wipe Progress"
@@ -14207,7 +14136,7 @@ msgstr "Előre beállított zoom (⌘ + kerék)"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
 msgid "Zoom Slider"
-msgstr "Zoom Slider"
+msgstr "Nagyítási csúszka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:414
 msgid "ZoomIn"
@@ -14267,19 +14196,18 @@ msgstr "napokon"
 msgid "download failed"
 msgstr "letöltés sikertelen"
 
-msgid ""
-"dropbox package is required for Dropbox VFS. Install with: pip i"
-"nstall dropbox"
-msgstr ""
-"dropbox csomag szükséges a Dropbox VFS-hez. Telepítés a következ"
-"ővel: pip install dropbox"
+#~ msgid ""
+#~ "dropbox package is required for Dropbox VFS. Install with: pip i"
+#~ "nstall dropbox"
+#~ msgstr ""
+#~ "dropbox csomag szükséges a Dropbox VFS-hez. Telepítés a következ"
+#~ "ővel: pip install dropbox"
 
 msgid "e.g. *.ext"
 msgstr "pl. *.ext"
 
-#: src/atbcmder/ui/search_dlg.py:70 src/atbcmder/ui/search_dlg.py:261
-msgid "e.g. *.txt; *.py (semicolon separated)"
-msgstr "pl. *.txt; *.py (pontosvesszővel elválasztva)"
+#~ msgid "e.g. *.txt; *.py (semicolon separated)"
+#~ msgstr "pl. *.txt; *.py (pontosvesszővel elválasztva)"
 
 msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
 msgstr "pl. ^test_.*\\.py$, \\d+ (reguláris kifejezés)"
@@ -14313,13 +14241,13 @@ msgid_plural "files"
 msgstr[0] "fájl"
 msgstr[1] "fájlok"
 
-msgid ""
-"google-api-python-client is required for Google Drive. Install w"
-"ith: pip install google-api-python-client google-auth-oauthlib"
-msgstr ""
-"A google-api-python-client szükséges a Google Drive-hoz. Telepít"
-"és a következővel: pip install google-api-python-client google-a"
-"uth-oauthlib"
+#~ msgid ""
+#~ "google-api-python-client is required for Google Drive. Install w"
+#~ "ith: pip install google-api-python-client google-auth-oauthlib"
+#~ msgstr ""
+#~ "A google-api-python-client szükséges a Google Drive-hoz. Telepít"
+#~ "és a következővel: pip install google-api-python-client google-a"
+#~ "uth-oauthlib"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -14390,8 +14318,8 @@ msgstr "feltöltés sikertelen"
 msgid "username"
 msgstr "felhasználónév"
 
-msgid "will be overwritten"
-msgstr "felül lesz írva"
+#~ msgid "will be overwritten"
+#~ msgstr "felül lesz írva"
 
 #: src/atbcmder/ui/options/page_packer.py:105
 msgid "xz path:"
@@ -14413,17 +14341,17 @@ msgstr "{free} szabad, összesen {total}"
 msgid "{used} used"
 msgstr "{used} foglalt"
 
-msgid "• Copy Left -> Right: %d items"
-msgstr "• Másolás balra -> jobbra: %d elem"
+#~ msgid "• Copy Left -> Right: %d items"
+#~ msgstr "• Másolás balra -> jobbra: %d elem"
 
-msgid "• Copy Right -> Left: %d items"
-msgstr "• Jobbra másolás -> Balra: %d elem"
+#~ msgid "• Copy Right -> Left: %d items"
+#~ msgstr "• Jobbra másolás -> Balra: %d elem"
 
-msgid "• Delete from Left: %d items"
-msgstr "• Törlés balról: %d elem"
+#~ msgid "• Delete from Left: %d items"
+#~ msgstr "• Törlés balról: %d elem"
 
-msgid "• Delete from Right: %d items"
-msgstr "• Törlés jobbról: %d elem"
+#~ msgid "• Delete from Right: %d items"
+#~ msgstr "• Törlés jobbról: %d elem"
 
 #: src/atbcmder/ui/main_window.py:3014
 msgid "… and %d more"
@@ -14432,8 +14360,8 @@ msgstr "… és további %d"
 msgid "← Copy Left"
 msgstr "← Másolás balra"
 
-msgid "← Copy Left / Delete Right"
-msgstr "← Másolás balra / Törlés jobbra"
+#~ msgid "← Copy Left / Delete Right"
+#~ msgstr "← Másolás balra / Törlés jobbra"
 
 msgid "← Copy to Left"
 msgstr "← Másolás balra"
@@ -14494,10 +14422,8 @@ msgstr "⏳..."
 msgid "◀ Prev"
 msgstr "◀ Előző"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:107
-#: src/atbcmder/ui/universal_viewer/dialog.py:167
-msgid "◀ Prev (P)"
-msgstr "◀ Előző (P)"
+#~ msgid "◀ Prev (P)"
+#~ msgstr "◀ Előző (P)"
 
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
@@ -14511,13 +14437,13 @@ msgstr ""
 "gyes mappák nem érhetők el. A javításhoz lépjen a Konfiguráció →"
 " Fájlrendszer-hozzáférés megadása… menüpontra."
 
-msgid ""
-"⚠ Full Disk Access not granted. Some folders may be inaccessible"
-". Go to Tools → Grant Filesystem Access… to fix this."
-msgstr ""
-"⚠ A teljes lemezhozzáférés nem biztosított. Előfordulhat, hogy e"
-"gyes mappák nem érhetők el. A javításhoz válassza az Eszközök → "
-"Fájlrendszer-hozzáférés megadása… menüpontot."
+#~ msgid ""
+#~ "⚠ Full Disk Access not granted. Some folders may be inaccessible"
+#~ ". Go to Tools → Grant Filesystem Access… to fix this."
+#~ msgstr ""
+#~ "⚠ A teljes lemezhozzáférés nem biztosított. Előfordulhat, hogy e"
+#~ "gyes mappák nem érhetők el. A javításhoz válassza az Eszközök → "
+#~ "Fájlrendszer-hozzáférés megadása… menüpontot."
 
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr ""
@@ -14552,9 +14478,8 @@ msgstr "🎉 Az ATBCmder fejlesztés támogatása"
 msgid "🎵 Audio Playing"
 msgstr "🎵 Hang lejátszása"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:315
-msgid "💾 Save"
-msgstr "💾 Mentés"
+#~ msgid "💾 Save"
+#~ msgstr "💾 Mentés"
 
 msgid "💾 Save Left"
 msgstr "💾 Mentés balra"
@@ -14568,19 +14493,14 @@ msgstr "📎 Mellékletek:"
 msgid "🔄 Re-compare"
 msgstr "🔄 Hasonlítsa össze újra"
 
-#: src/atbcmder/ui/universal_viewer/dialog.py:120
-#: src/atbcmder/ui/universal_viewer/dialog.py:171
-msgid "🔍 Search (Ctrl+F)"
-msgstr "🔍 Keresés (Ctrl+F)"
+#~ msgid "🔍 Search (Ctrl+F)"
+#~ msgstr "🔍 Keresés (Ctrl+F)"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:308
-#: src/atbcmder/ui/connection_manager_dialog.py:497
-msgid "🔍 Test Connection"
-msgstr "🔍 Kapcsolat tesztelése"
+#~ msgid "🔍 Test Connection"
+#~ msgstr "🔍 Kapcsolat tesztelése"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:321
-msgid "🔗 Connect"
-msgstr "🔗 Csatlakozás"
+#~ msgid "🔗 Connect"
+#~ msgstr "🔗 Csatlakozás"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
@@ -15006,9 +14926,8 @@ msgstr "Kínai pinjin rövidítéses keresés engedélyezése (pl. „gz” a �
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Kínai nevek egyeztetése a pinjin kezdőbetűk vagy a teljes pinjin alapján bármely kínai írásjegytől kezdve, pl. a „gz” megtalálja a „2024工作总结.docx” fájlt"
 
-#: src/atbcmder/ui/options/page_fileview.py
-msgid "Trackpad Navigation"
-msgstr "Navigálás érintőpaddal"
+#~ msgid "Trackpad Navigation"
+#~ msgstr "Navigálás érintőpaddal"
 
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Swipe left/right with two fingers to go back/forward in folder history"
@@ -15879,38 +15798,31 @@ msgstr "Az mdfind időtúllépést szenvedett"
 msgid "Applications (*.app)"
 msgstr "Alkalmazások (*.app)"
 
-#: src/atbcmder/ui/command_parser.py:148
-msgid "Command not found"
-msgstr "A parancs nem található"
+#~ msgid "Command not found"
+#~ msgstr "A parancs nem található"
 
-#: src/atbcmder/ui/command_parser.py:109
-msgid "Executed: %s"
-msgstr "Végrehajtva: %s"
+#~ msgid "Executed: %s"
+#~ msgstr "Végrehajtva: %s"
 
-#: src/atbcmder/ui/command_parser.py:144
-msgid "Exit code: %d"
-msgstr "Kilépési kód: %d"
+#~ msgid "Exit code: %d"
+#~ msgstr "Kilépési kód: %d"
 
-#: src/atbcmder/ui/command_parser.py:97
-msgid "Navigation failed: %s"
-msgstr "A navigáció sikertelen: %s"
+#~ msgid "Navigation failed: %s"
+#~ msgstr "A navigáció sikertelen: %s"
 
-#: src/atbcmder/ui/command_parser.py:99
-msgid "No navigation handler configured"
-msgstr "Nincs beállítva navigációs kezelő"
+#~ msgid "No navigation handler configured"
+#~ msgstr "Nincs beállítva navigációs kezelő"
 
-#: src/atbcmder/ui/command_parser.py:118
-msgid "Parse error: %s"
-msgstr "Feldolgozási hiba: %s"
+#~ msgid "Parse error: %s"
+#~ msgstr "Feldolgozási hiba: %s"
 
 #: src/atbcmder/ui/viewer.py:120
 #: src/atbcmder/ui/viewer.py:132
 msgid "Preview truncated (file exceeds size limit)."
 msgstr "Az előnézet csonkolva (a fájl túllépi a méretkorlátot)."
 
-#: src/atbcmder/ui/command_parser.py:105
-msgid "Unknown command: %s"
-msgstr "Ismeretlen parancs: %s"
+#~ msgid "Unknown command: %s"
+#~ msgstr "Ismeretlen parancs: %s"
 
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/tar)"
@@ -16160,3 +16072,35 @@ msgstr "Megjelenítés"
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
 msgstr "Lapok"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:895
+#: src/atbcmder/ui/system_tools/system_status_panel.py:901
+#: src/atbcmder/ui/system_tools/system_status_panel.py:907
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1206
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1207
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1209
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1289
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1300
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1312
+msgid "%.1f GB"
+msgstr "%.1f GB"
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Content plugins"
+msgstr "Tartalom-bővítmények"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+msgid "Duplicate Tab"
+msgstr "Lap duplikálása"
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Packer plugins"
+msgstr "Tömörítő bővítmények"
+
+#: src/atbcmder/ui/options/page_plugins.py:101
+msgid "Search plugins"
+msgstr "Kereső bővítmények"
+
+#: src/atbcmder/ui/options/page_plugins.py:102
+msgid "Viewer plugins"
+msgstr "Megjelenítő bővítmények"

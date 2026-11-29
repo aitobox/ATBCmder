@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.config import Config
 from atbcmder.core.file_ops import FileOpResult
-from atbcmder.core.i18n import set_language, tr
+from atbcmder.core.i18n import safe_tr, set_language, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_tokens import contrast_ratio
 from atbcmder.ui.copy_dialog import CopyDialog
@@ -100,9 +100,7 @@ def test_p1_39_copy_dialog_browse_and_queue_tool_geometry(qapp, qtbot) -> None:
     dlg.retranslate_ui()
     assert dlg.queue_tool.text() == tr("Add To Queue #1")
     actions = dlg.queue_tool.menu().actions()
-    assert actions[0].text() == tr("Queue #1")
-    assert actions[1].text() == tr("Queue #2")
-    assert actions[2].text() == tr("Queue #3")
+    assert [a.text() for a in actions[:3]] == [safe_tr("Queue #%d", n) for n in (1, 2, 3)]
     dlg.close()
 
 

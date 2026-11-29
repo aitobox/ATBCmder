@@ -252,13 +252,17 @@ def test_recent_catalogs_cover_all_messages():
     import gettext
     from scripts.translations_recent_changes import MESSAGES
 
+    from scripts.mine_translations import parse_po
+
     root = REPO_ROOT / "src/atbcmder/locale"
+    # Catalogs compile only template msgids; skip curated messages the UI no longer uses.
+    current = [m for m in MESSAGES if m in parse_po(root / "atbcmder.pot")]
     catalogs = list(root.glob("*/LC_MESSAGES/atbcmder.mo"))
     assert len(catalogs) == 31
     for catalog in catalogs:
         with catalog.open("rb") as stream:
             translator = gettext.GNUTranslations(stream)
-        for message in MESSAGES:
+        for message in current:
             translated = translator.gettext(message)
             assert translated != message, (catalog.parent.parent.name, message)
             assert translated.count("%d") == message.count("%d")

@@ -8,13 +8,16 @@ Unlike ``msgmerge`` this never removes or rewrites an existing translation:
   an escape sequence (``\\n``, ``\\"``) in two. GNU gettext rejects such files
   with "end-of-line within string"; the decoded values are unchanged.
 * ``drop_duplicate_headers`` removes header copies appended after the first.
+* ``revive_obsolete_entries`` turns an obsolete (``#~``) entry back into an
+  active one, translation included, when its msgid is in the template again.
+* ``obsolete_stale_entries`` marks every active entry whose msgid is no longer
+  in the template as obsolete, as ``msgmerge`` does. Obsolete entries are not
+  compiled into the ``.mo``. Strings translated through a variable must reach
+  the template through a static ``tr()`` marker (see
+  ``atbcmder/core/commands/dummy_i18n.py``).
 * ``add_missing_entries`` appends template msgids that a catalog lacks, and
   fills an entry only when it is untranslated (empty, or identical to the
   msgid) and a translation is supplied.
-
-Catalogs also hold msgids that are looked up dynamically and therefore never
-appear in the template; ``msgmerge`` would mark those obsolete and drop them
-from the ``.mo``, which is why it is not used here.
 
 Usage (from repo root)::
 
@@ -81,6 +84,79 @@ def drop_duplicate_headers(text: str) -> str:
         seen = seen or is_header
         kept.append(block)
     return "\n\n".join(kept)
+
+
+_OBSOLETE = "#~ "
+
+
+def _block_msgid(lines: list[str], prefix: str = "") -> str | None:
+    """Return the decoded msgid of an entry block, or None if it has none."""
+    for i, line in enumerate(lines):
+        if not line.startswith(prefix + "msgid "):
+            continue
+        parts = [line[len(prefix) + len("msgid "):].strip()[1:-1]]
+        for cont in lines[i + 1:]:
+            body = cont[len(prefix):] if cont.startswith(prefix) else cont
+            if not body.startswith('"'):
+                break
+            parts.append(body.strip()[1:-1])
+        return _decode_po_string(parts)
+    return None
+
+
+def _is_obsolete(lines: list[str]) -> bool:
+    """Return True for a block that has ``#~`` lines and no active msgid."""
+    return any(ln.startswith("#~") for ln in lines) and not any(
+        ln.startswith("msgid ") for ln in lines)
+
+
+def obsolete_stale_entries(po_text: str, template: dict[str, PoEntry]) -> tuple[str, int]:
+    """Mark active entries whose msgid is not in *template* as obsolete (``#~``).
+
+    Reference lines (``#:``) are dropped; translator comments and flags are
+    kept, as ``msgmerge`` does. Returns the new text and the number marked.
+    """
+    blocks = po_text.rstrip("\n").split("\n\n")
+    changed = 0
+    for idx, block in enumerate(blocks):
+        lines = block.split("\n")
+        if _is_obsolete(lines):
+            continue
+        msgid = _block_msgid(lines)
+        if not msgid or msgid in template:
+            continue  # header, or still current
+        kept = []
+        for line in lines:
+            if line.startswith("#:"):
+                continue
+            kept.append(line if line.startswith("#") else _OBSOLETE + line)
+        blocks[idx] = "\n".join(kept)
+        changed += 1
+    return "\n\n".join(blocks) + "\n", changed
+
+
+def revive_obsolete_entries(po_text: str, template: dict[str, PoEntry]) -> tuple[str, int]:
+    """Reactivate obsolete entries whose msgid is back in *template*.
+
+    An active entry with the same msgid wins; the obsolete copy is then left
+    alone. Returns the new text and the number revived.
+    """
+    blocks = po_text.rstrip("\n").split("\n\n")
+    active = set(parse_po_text(po_text))
+    changed = 0
+    for idx, block in enumerate(blocks):
+        lines = block.split("\n")
+        if not _is_obsolete(lines):
+            continue
+        msgid = _block_msgid(lines, _OBSOLETE)
+        if not msgid or msgid not in template or msgid in active:
+            continue
+        revived = [ln[len(_OBSOLETE):] if ln.startswith(_OBSOLETE) else ln for ln in lines]
+        refs = [f"#: {loc}" for loc in template[msgid].locations]
+        blocks[idx] = "\n".join(refs + revived)
+        active.add(msgid)
+        changed += 1
+    return "\n\n".join(blocks) + "\n", changed
 
 
 def _singular_entries(lines: list[str]) -> dict[str, tuple[int, int, str]]:
@@ -161,7 +237,10 @@ def sync_catalog(po_path: Path, template: dict[str, PoEntry],
                  translations: dict[str, str] | None = None) -> int:
     """Repair, merge and recompile one catalog. Returns entries added or filled."""
     text = drop_duplicate_headers(repair_split_escapes(po_path.read_text(encoding="utf-8")))
+    text, revived = revive_obsolete_entries(text, template)
+    text, _ = obsolete_stale_entries(text, template)
     text, changed = add_missing_entries(text, template, translations or {})
+    changed += revived
     po_path.write_text(text, encoding="utf-8")
     compile_po_to_mo(po_path, po_path.with_suffix(".mo"))
     return changed

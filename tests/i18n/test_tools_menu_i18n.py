@@ -3,6 +3,8 @@ Tests for Tools menu bar item i18n across all 30 supported languages.
 """
 from __future__ import annotations
 
+import re
+
 import pytest
 from atbcmder.core import i18n
 
@@ -12,7 +14,7 @@ EXPECTED_TOOLS_MENU: dict[str, str] = {
     "ca": "&Eines",
     "cs": "&Nástroje",
     "da": "&Værktøjer",
-    "de": "&Tools",
+    "de": "&Werkzeuge",
     "el": "&Εργαλεία",
     "es": "&Herramientas",
     "fr": "&Outils",
@@ -49,11 +51,16 @@ def _restore_language():
 
 
 def test_tools_menu_translations_all_30_languages():
-    """Verify that tr('&Tools') translates correctly across all 30 languages."""
+    """tr('&Tools') falls back to the 'Tools' translation without the mnemonic.
+
+    Menu titles carry no '&' mnemonics since #304, so the '&Tools' entries are
+    obsolete and the lookup uses the plain 'Tools' msgid.
+    """
     for lang, expected in EXPECTED_TOOLS_MENU.items():
         i18n.set_language(lang)
         assert i18n.current_language() == lang
         actual = i18n.tr("&Tools")
+        expected = re.sub(r"\s*\(&\w\)|&", "", expected)  # "ツール(&T)" -> "ツール"
         assert actual == expected, f"Failed for {lang}: expected '{expected}', got '{actual}'"
 
 
@@ -63,7 +70,7 @@ def test_tools_raw_translation_all_30_languages():
         i18n.set_language(lang)
         actual = i18n.tr("Tools")
         assert actual != "", f"Empty translation for {lang}"
-        if lang not in ("en", "de"):
+        if lang != "en":
             assert actual != "Tools", f"Unlocalized string 'Tools' for {lang}"
 
 

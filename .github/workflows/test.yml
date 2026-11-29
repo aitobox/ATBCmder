@@ -80,6 +80,17 @@ jobs:
 
       - name: Run pytest
         run: |
-          pytest -v --durations=10 --tb=short
+          pytest -v --durations=10 --tb=short --cov --cov-report=
+
+      - name: Coverage summary (non-gating)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          coverage report --sort=cover --skip-covered | tail -n 40
+          {
+            echo "### Coverage: $(coverage report --format=total)%"
+            echo
+            coverage report --format=markdown --sort=cover --skip-covered
+          } >> "$GITHUB_STEP_SUMMARY"
 
 

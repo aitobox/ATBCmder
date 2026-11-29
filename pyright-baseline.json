@@ -1,0 +1,784 @@
+{
+  "errors": [
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"int | Unknown\" cannot be assigned to parameter \"tzinfo\" of type \"_TzInfo | None\" in function \"__new__\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"str\" cannot be assigned to parameter \"mode\" of type \"Literal['a']\" in function \"__init__\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"str\" cannot be assigned to parameter \"mode\" of type \"Literal['w|gz', 'w|bz2']\" in function \"open\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportArgumentType",
+      "message": "Expression of type \"None\" cannot be assigned to parameter of type \"str\"",
+      "count": 4
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"_sanitize_windows_name\" for class \"ZipFile\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"lastwritetime\" for class \"FileInfo\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"read\" for class \"SevenZipFile\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"_compresslevel\" for class \"ZipInfo\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportCallIssue",
+      "message": "No overloads for \"__init__\" match the provided arguments",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportCallIssue",
+      "message": "No overloads for \"open\" match the provided arguments",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/archive_drivers.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"timestamp\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/atbsys/bridge.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"QByteArray\" cannot be assigned to parameter \"o\" of type \"Iterable[SupportsIndex] | SupportsIndex | SupportsBytes | ReadableBuffer\" in function \"__new__\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/atbsys/bridge.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"decode\" for class \"memoryview[int]\"",
+      "count": 8
+    },
+    {
+      "file": "src/atbcmder/core/atbsys/recent.py",
+      "rule": "reportCallIssue",
+      "message": "Expected 8 positional arguments",
+      "count": 3
+    },
+    {
+      "file": "src/atbcmder/core/cmd_registry.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"showMessage\" for class \"object\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/config.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Element[str] | None\" cannot be assigned to parameter \"element\" of type \"Element[str]\" in function \"xml_to_dict\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/config.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"attrib\" is not a known attribute of \"None\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/differ.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"float\" cannot be assigned to parameter \"left_size\" of type \"int\" in function \"__init__\"",
+      "count": 5
+    },
+    {
+      "file": "src/atbcmder/core/differ.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"float\" cannot be assigned to parameter \"right_size\" of type \"int\" in function \"__init__\"",
+      "count": 5
+    },
+    {
+      "file": "src/atbcmder/core/elevation.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "\"get_last_error\" is not a known attribute of module \"ctypes\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/fav_tab_config.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Element[str] | None\" cannot be assigned to parameter \"element\" of type \"Element[str]\" in function \"xml_to_dict\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/file_associations.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"findall\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/file_ops.py",
+      "rule": "reportAssignmentType",
+      "message": "Type \"float\" is not assignable to declared type \"int\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/file_ops.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "\"NSURL\" is not a known attribute of module \"Foundation\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/file_ops.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "\"NSURLVolumeAvailableCapacityKey\" is not a known attribute of module \"Foundation\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/file_ops.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "\"NSURLVolumeTotalCapacityKey\" is not a known attribute of module \"Foundation\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/file_ops.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"local_mount_path\" for class \"BaseNetworkVFS\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/fs_loaders.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"close\" for class \"object\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/fs_loaders.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/fs_model.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"DirectoryLoader | None\" cannot be assigned to parameter \"loader\" of type \"DirectoryLoader\" in function \"_cleanup_orphaned_loader\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/fs_model.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"DirectoryLoader | None\" cannot be assigned to parameter \"object\" of type \"DirectoryLoader\" in function \"append\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/fs_model.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"batch\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/fs_model.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"blockSignals\" is not a known attribute of \"None\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/fs_model.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"cancel\" is not a known attribute of \"None\"",
+      "count": 4
+    },
+    {
+      "file": "src/atbcmder/core/fs_model.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"error\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/fs_model.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"finished\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/fs_model.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"loaded\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/fs_model.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"progress\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/hotkeys.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"findall\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/hotlist_config.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Element[str] | None\" cannot be assigned to parameter \"element\" of type \"Element[str]\" in function \"xml_to_dict\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/hotlist_config.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"exists\" for class \"Traversable\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/i18n.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"ReferenceType[Any]\" cannot be assigned to parameter \"value\" of type \"(str) -> None\" in function \"remove\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/i18n.py",
+      "rule": "reportAssignmentType",
+      "message": "Type \"Path\" is not assignable to declared type \"str | None\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/i18n.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"is_dir\" for class \"str\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/i18n.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"iterdir\" for class \"str\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/i18n.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"topLevelWidgets\" for class \"QCoreApplication\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/i18n.py",
+      "rule": "reportCallIssue",
+      "message": "Expected 1 more positional argument",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/i18n.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"is_dir\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/i18n.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"iterdir\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/llm_config.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Element[str] | None\" cannot be assigned to parameter \"element\" of type \"Element[Any]\" in function \"tostring\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/llm_config.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Element[str] | None\" cannot be assigned to parameter \"element\" of type \"Element[str]\" in function \"xml_to_dict\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/llm_config.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"exists\" for class \"Traversable\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/llm_config.py",
+      "rule": "reportCallIssue",
+      "message": "No overloads for \"tostring\" match the provided arguments",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/llm_config.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"iter\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/memory_reclaim.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"_atbcmder_memory_reclaim\" for class \"QApplication\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/memory_reclaim.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"allocator_available\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/retranslate.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"topLevelWidgets\" for class \"QCoreApplication\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/semantic_filter.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"reason\" for class \"TimeoutError\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/semantic_filter.py",
+      "rule": "reportIndexIssue",
+      "message": "\"__getitem__\" method not defined on type \"object\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/session_manager.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"find\" is not a known attribute of \"None\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/stream_copy_worker.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"str | bytes\" cannot be assigned to parameter \"buffer\" of type \"ReadableBuffer\" in function \"write\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/stream_copy_worker.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"str | bytes\" cannot be assigned to parameter \"s\" of type \"str\" in function \"write\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/stream_copy_worker.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"str | list[Unknown] | Unknown\" cannot be assigned to parameter of type \"str\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/stream_copy_worker.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"driver\" for class \"AbstractFileSystem\"",
+      "count": 6
+    },
+    {
+      "file": "src/atbcmder/core/stream_copy_worker.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"rstrip\" for class \"list[Unknown]\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/stream_copy_worker.py",
+      "rule": "reportOperatorIssue",
+      "message": "Operator \"+=\" not supported for types \"Unknown | Literal[0]\" and \"Unknown | None\"",
+      "count": 3
+    },
+    {
+      "file": "src/atbcmder/core/stream_copy_worker.py",
+      "rule": "reportRedeclaration",
+      "message": "Function declaration \"on_progress\" is obscured by a declaration of the same name",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/stream_copy_worker.py",
+      "rule": "reportReturnType",
+      "message": "Return type of generator function must be compatible with \"Generator[tuple[str | list[Unknown] | Unknown, list[str], dict[str, dict[Unknown, Unknown]]], Any, Any]\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/theme_manager.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"QCoreApplication\" cannot be assigned to parameter \"app\" of type \"QApplication\" in function \"_apply_color_scheme\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/theme_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"allWidgets\" for class \"QCoreApplication\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/theme_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"palette\" for class \"QCoreApplication\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/theme_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"setPalette\" for class \"QCoreApplication\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/theme_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"setStyleSheet\" for class \"QCoreApplication\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/theme_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"style\" for class \"QCoreApplication\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/theme_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"styleHints\" for class \"QCoreApplication\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/theme_tokens.py",
+      "rule": "reportReturnType",
+      "message": "Type \"tuple[float, ...]\" is not assignable to return type \"tuple[float, float, float]\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/toolbar_manager.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"Never\" is not iterable",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_dispatcher.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"str\" cannot be assigned to parameter \"destinations\" of type \"dict[str, str] | None\" in function \"__init__\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_dispatcher.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"str\" cannot be assigned to parameter \"overwrite\" of type \"bool\" in function \"__init__\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_dispatcher.py",
+      "rule": "reportOptionalIterable",
+      "message": "Object of type \"None\" cannot be used as iterable value",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_dispatcher.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"stdout\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"chunk_size\" of type \"int\" in function \"__init__\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"dest_may_be_file\" of type \"bool\" in function \"__init__\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"overwrite\" of type \"bool\" in function \"__init__\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"parent\" of type \"QObject | None\" in function \"__init__\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"rename_to\" of type \"str\" in function \"__init__\"",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"str\" cannot be assigned to parameter \"low_impact\" of type \"bool\" in function \"create_worker\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"str\" cannot be assigned to parameter \"total_size\" of type \"int\" in function \"create_worker\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"cancel\" for class \"QThread\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"conflict_detected\" for class \"QObject\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"dir_conflict_detected\" for class \"QObject\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"finished\" for class \"QObject\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"pause\" for class \"QThread\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"progress_detailed\" for class \"QObject\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"resolve_conflict\" for class \"QObject\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"resolve_dir_conflict\" for class \"QObject\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"resume\" for class \"QThread\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"start\" for class \"QObject\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"wait\" for class \"QObject\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/core/transfer_queue.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"worker\" for class \"TransferTask\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/cloud_auth.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "\"parse\" is not a known attribute of module \"urllib\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/cloud_auth.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"account_id\" for class \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/cloud_auth.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"email\" for class \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/dropbox_vfs.py",
+      "rule": "reportArgumentType",
+      "message": "Second argument to \"isinstance\" must be a class or tuple of classes",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/vfs/dropbox_vfs.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"name\" for class \"Any\"",
+      "count": 3
+    },
+    {
+      "file": "src/atbcmder/vfs/network_transfer.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"BaseNetworkVFS | None\" cannot be assigned to parameter \"dest_vfs\" of type \"BaseNetworkVFS\" in function \"_transfer_vfs_to_vfs\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/network_transfer.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"BaseNetworkVFS | None\" cannot be assigned to parameter \"src_vfs\" of type \"BaseNetworkVFS\" in function \"_transfer_vfs_to_vfs\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/network_transfer.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"BaseNetworkVFS | None\" cannot be assigned to parameter \"vfs\" of type \"BaseNetworkVFS\" in function \"_transfer_local_to_vfs\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/network_transfer.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"BaseNetworkVFS | None\" cannot be assigned to parameter \"vfs\" of type \"BaseNetworkVFS\" in function \"_transfer_vfs_to_local\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/sevenzip_fs.py",
+      "rule": "reportAssignmentType",
+      "message": "Type \"list[Unknown] | str\" is not assignable to declared type \"str\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/sevenzip_fs.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"lastwritetime\" for class \"FileInfo\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/sevenzip_fs.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"read\" for class \"SevenZipFile\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/sevenzip_fs.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "Argument to class must be a base class",
+      "count": 2
+    },
+    {
+      "file": "src/atbcmder/vfs/sevenzip_fs.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"timestamp\" is not a known attribute of \"None\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/sftp_fsspec.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"_ATBHostKeyPolicy\" cannot be assigned to parameter \"policy\" of type \"type[MissingHostKeyPolicy] | MissingHostKeyPolicy\" in function \"set_missing_host_key_policy\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_config.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Element[str] | None\" cannot be assigned to parameter \"root\" of type \"Element[str]\" in function \"_parse_connections_from_xml\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_config.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"exists\" for class \"Traversable\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"_CloudVFSReadFile\" cannot be assigned to parameter \"buffer\" of type \"_BufferT_co@TextIOWrapper\" in function \"__init__\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"_CloudVFSWriteFile\" cannot be assigned to parameter \"buffer\" of type \"_BufferT_co@TextIOWrapper\" in function \"__init__\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"close\" for class \"AbstractFileSystem\"",
+      "count": 3
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"path\" for class \"OpenFiles\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"set_pasv\" for class \"SFTPClient\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"_custom_encoding\" for class \"ATBFTPSFileSystem\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"_custom_encoding\" for class \"ATBSFTPFileSystem\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"_custom_passive\" for class \"ATBFTPSFileSystem\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"_custom_passive\" for class \"ATBSFTPFileSystem\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"encoding\" for class \"SFTPClient\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"file\" for class \"SFTPClient\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/vfs_manager.py",
+      "rule": "reportCallIssue",
+      "message": "No parameter named \"encoding\"",
+      "count": 1
+    },
+    {
+      "file": "src/atbcmder/vfs/webdav_vfs.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "\"_SixMetaPathImporter\" is not a known attribute of module \"six\"",
+      "count": 2
+    }
+  ]
+}

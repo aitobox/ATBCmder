@@ -74,6 +74,10 @@ jobs:
         run: |
           ruff check src
 
+      - name: Type check (pyright baseline gate)
+        run: |
+          python -m scripts.ci.pyright_gate
+
       - name: Run pytest
         run: |
           pytest -v --durations=10 --tb=short

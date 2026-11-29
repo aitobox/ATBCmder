@@ -48,7 +48,7 @@ dependencies = [
 epub = ["ebooklib>=0.20", "PySide6-WebEngine"]
 lua = ["lupa>=2.0"]
 pdf-search = ["pypdf>=3.0.0"]
-test = ["pytest>=7.4.0", "pytest-qt>=4.4.0", "pytest-cov>=5.0.0", "ruff==0.17.2", "polib>=1.2.0", "packaging>=23.0"]
+test = ["pytest>=7.4.0", "pytest-qt>=4.4.0", "pytest-cov>=5.0.0", "ruff==0.17.2", "pyright==1.1.414", "polib>=1.2.0", "packaging>=23.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -90,3 +90,12 @@ src = ["src"]
 # CI gate (issue #205): pyflakes real errors, syntax errors, late-binding closures.
 select = ["F", "E9", "B023"]
 extend-select = ["B", "PLE", "S110", "S112", "S314", "SIM115", "RUF100"]
+
+[tool.pyright]
+# Type-check gate (issue #312). Widen `include` one directory at a time;
+# see "Type checking" in AGENTS.md.
+include = ["src/atbcmder/core", "src/atbcmder/vfs"]
+extraPaths = ["src"]
+pythonVersion = "3.12"
+pythonPlatform = "Darwin"
+typeCheckingMode = "basic"

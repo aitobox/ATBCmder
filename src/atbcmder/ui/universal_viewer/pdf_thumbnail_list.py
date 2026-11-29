@@ -9,6 +9,8 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, Signal, QSize, QTimer
 from PySide6.QtGui import QIcon, QPixmap, QImage, QPainter, QColor, QShowEvent, QHideEvent, QResizeEvent
 
+from atbcmder.ui.theme_binding import bind_style
+
 
 try:
     from PySide6.QtPdf import QPdfDocument
@@ -46,25 +48,25 @@ class PdfThumbnailList(QListWidget):
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
-        self.setStyleSheet("""
-            QListWidget {
+        bind_style(self, """
+            QListWidget {{
                 background-color: transparent;
                 border: none;
-            }
-            QListWidget::item {
+            }}
+            QListWidget::item {{
                 border-radius: 4px;
                 padding: 4px;
                 border: 1px solid transparent;
-            }
-            QListWidget::item:hover {
+            }}
+            QListWidget::item:hover {{
                 background-color: rgba(128, 128, 128, 0.15);
                 border: 1px solid rgba(128, 128, 128, 0.3);
-            }
-            QListWidget::item:selected {
-                background-color: rgba(41, 128, 185, 0.25);
-                border: 2px solid #2980b9;
+            }}
+            QListWidget::item:selected {{
+                background-color: {selection_tint};
+                border: 2px solid {selection};
                 color: palette(text);
-            }
+            }}
         """)
 
         self.itemClicked.connect(self._on_item_clicked)

@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.ui.theme_binding import bind_style
 
 
 class PdfPasswordDialog(QDialog):
@@ -51,7 +52,7 @@ class PdfPasswordDialog(QDialog):
 
         # Error label (hidden by default)
         self.error_label = QLabel(self)
-        self.error_label.setStyleSheet("color: #d9534f; font-size: 12px;")
+        bind_style(self.error_label, "color: {danger}; font-size: 12px;")
         self.error_label.hide()
         layout.addWidget(self.error_label)
 

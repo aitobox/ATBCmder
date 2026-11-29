@@ -16,6 +16,9 @@ from PySide6.QtWidgets import (
 import shiboken6
 from ..core.i18n import tr, safe_tr
 from ..core.license_service import get_license_service, LicenseState
+from ..core.theme_manager import ThemeManager
+from ..core.theme_styles import accent_button_qss
+from .theme_binding import bind_style, bind_theme
 
 
 class PaywallDialog(QDialog):
@@ -81,7 +84,7 @@ class PaywallDialog(QDialog):
 
         # Error / Status Label
         self.status_label = QLabel("")
-        self.status_label.setStyleSheet("color: #d9534f;")
+        bind_style(self.status_label, "color: {danger};")
         self.status_label.setWordWrap(True)
         self.status_label.setAlignment(Qt.AlignCenter)
         self.status_label.setVisible(False)
@@ -111,10 +114,7 @@ class PaywallDialog(QDialog):
 
         self.purchase_button = QPushButton()
         self.purchase_button.setDefault(True)
-        self.purchase_button.setStyleSheet(
-            "QPushButton { background-color: #007aff; color: white; border-radius: 6px; padding: 6px 16px; font-weight: bold; font-size: 13px; min-height: 20px; }"
-            "QPushButton:hover { background-color: #0062cc; }"
-        )
+        bind_theme(self.purchase_button, self._style_purchase_button)
         self.purchase_button.clicked.connect(self._on_purchase)
 
         button_layout.addWidget(self.later_button)
@@ -123,6 +123,11 @@ class PaywallDialog(QDialog):
         button_layout.addWidget(self.purchase_button)
 
         layout.addLayout(button_layout)
+
+    def _style_purchase_button(self) -> None:
+        self.purchase_button.setStyleSheet(accent_button_qss(
+            ThemeManager.instance().tokens(), extra="font-size: 13px; min-height: 20px;"
+        ))
 
     def retranslate_ui(self) -> None:
         """Apply localized strings to dialog widgets based on current license state."""

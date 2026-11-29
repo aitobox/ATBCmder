@@ -72,6 +72,8 @@ class ThemeTokens:
     inactive: str
     inactive_text: str
     danger: str
+    success: str
+    warning: str
     disabled_text: str
     header: str
     file_current: str
@@ -137,6 +139,8 @@ def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeToke
         hover=hover, marked=marked, marked_text=ensure_contrast(text, marked, minimum),
         inactive=inactive, inactive_text=ensure_contrast(text, inactive, minimum),
         danger="#FF8A80" if dark else "#B42318",
+        success=ensure_contrast("#30D158" if dark else "#248A3D", surface),
+        warning=ensure_contrast("#FF9F0A" if dark else "#B25000", surface),
         disabled_text="#85858B" if dark else "#797980",
         header=header, file_current=file_current, file_current_text=file_current_text,
     )

@@ -21,8 +21,11 @@ from ..platform.macos_sandbox import (
     is_sandboxed,
     promote_grant_path,
 )
+from ..core.theme_manager import ThemeManager
+from ..core.theme_styles import accent_button_qss
 from ..utils.path_utils import real_home
 from .drag_to_grant_panel import DragToGrantPanel
+from .theme_binding import bind_theme
 
 
 class PermissionOnboardingDialog(QDialog):
@@ -112,9 +115,7 @@ class PermissionOnboardingDialog(QDialog):
 
         bottom_layout = QHBoxLayout()
         self.btn_restart = QPushButton()
-        self.btn_restart.setStyleSheet(
-            "background-color: #2e7d32; color: white; font-weight: bold; padding: 6px 14px; border-radius: 4px;"
-        )
+        bind_theme(self.btn_restart, self._style_restart_button)
         self.btn_restart.clicked.connect(relaunch_app)
         self.btn_restart.setVisible(False)
         bottom_layout.addWidget(self.btn_restart)
@@ -143,6 +144,8 @@ class PermissionOnboardingDialog(QDialog):
         self._fda_poll_timer.start()
 
         self.retranslate_ui()
+        # Re-colour the state hint when the appearance changes.
+        bind_theme(self, self._apply_hint)
 
     def _description_text(self) -> str:
         target_path = self.target_path
@@ -223,25 +226,32 @@ class PermissionOnboardingDialog(QDialog):
         # Re-apply state-dependent labels (granted ✓ texts) on top of the defaults.
         self._update_button_states()
 
+    @staticmethod
+    def _tokens():
+        return ThemeManager.instance().tokens()
+
+    def _style_restart_button(self) -> None:
+        self.btn_restart.setStyleSheet(accent_button_qss(self._tokens(), radius=4, padding="6px 14px"))
+
     def _apply_hint(self) -> None:
         if self._fda_granted_live:
             self._lbl_hint.setText(tr(
                 "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
             ))
-            self._lbl_hint.setStyleSheet("color: #2e7d32; font-size: 11px; font-weight: bold;")
+            self._lbl_hint.setStyleSheet(f"color: {self._tokens().success}; font-size: 11px; font-weight: bold;")
         elif self._fda_granted:
             self._lbl_hint.setText(tr(
                 "<i>✓ Full Disk Access is already granted. "
                 "If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>"
             ))
-            self._lbl_hint.setStyleSheet("color: #2e7d32; font-size: 11px;")  # green
+            self._lbl_hint.setStyleSheet(f"color: {self._tokens().success}; font-size: 11px;")
         else:
             self._lbl_hint.setText(tr(
                 "<i>Full Disk Access is a macOS permission for protected user data. "
                 "After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> "
                 "for the permission to take effect.</i>"
             ))
-            self._lbl_hint.setStyleSheet("color: gray; font-size: 11px;")
+            self._lbl_hint.setStyleSheet(f"color: {self._tokens().secondary}; font-size: 11px;")
 
     def exec(self) -> int:
         """Run event loop without AppKit modal session to allow OS termination.

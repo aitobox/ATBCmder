@@ -7,33 +7,57 @@ from __future__ import annotations
 from PySide6.QtCore import QRegularExpression
 from PySide6.QtGui import QSyntaxHighlighter, QTextCharFormat, QColor, QFont
 
+# Token colours per appearance: (keyword, class, comment, string, number).
+# Light follows the IntelliJ light scheme; dark keeps the same hues at readable lightness.
+LIGHT_COLORS = {
+    "keyword": "#0033B3",
+    "class": "#008080",
+    "comment": "#808080",
+    "string": "#067D17",
+    "number": "#1750EB",
+}
+DARK_COLORS = {
+    "keyword": "#CF8E6D",
+    "class": "#56C1D6",
+    "comment": "#8C8C8C",
+    "string": "#6AAB73",
+    "number": "#2AACB8",
+}
+
+
+def highlight_colors(dark: bool) -> dict[str, str]:
+    """Return the token colour set for the light or dark appearance."""
+    return DARK_COLORS if dark else LIGHT_COLORS
+
 
 class CodeHighlighter(QSyntaxHighlighter):
     """
     A lightweight, multi-language syntax highlighter using QRegularExpression.
+    Its colours follow the light/dark appearance and update live.
     """
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self.highlighting_rules = []
 
-        # Color formats
+        # Color formats (colours are set by _apply_colors)
         keyword_format = QTextCharFormat()
-        keyword_format.setForeground(QColor("#0033B3"))  # IntelliJ style blue keyword
         keyword_format.setFontWeight(QFont.Weight.Bold)
 
         class_format = QTextCharFormat()
-        class_format.setForeground(QColor("#008080"))
         class_format.setFontWeight(QFont.Weight.Bold)
 
         comment_format = QTextCharFormat()
-        comment_format.setForeground(QColor("#808080"))
         comment_format.setFontItalic(True)
 
         string_format = QTextCharFormat()
-        string_format.setForeground(QColor("#067D17"))  # Green strings
-
         number_format = QTextCharFormat()
-        number_format.setForeground(QColor("#1750EB"))  # Blue numbers
+        self._formats = {
+            "keyword": keyword_format,
+            "class": class_format,
+            "comment": comment_format,
+            "string": string_format,
+            "number": number_format,
+        }
 
         # Keywords (Python, Pascal, C++, JavaScript basics)
         keywords = [
@@ -70,6 +94,19 @@ class CodeHighlighter(QSyntaxHighlighter):
         # Strings
         self.highlighting_rules.append((QRegularExpression(r'"[^"\\]*(?:\\.[^"\\]*)*"'), string_format))
         self.highlighting_rules.append((QRegularExpression(r"'[^'\\]*(?:\\.[^'\\]*)*'"), string_format))
+
+        from .theme_binding import bind_theme
+        bind_theme(self, self._apply_colors)
+
+    def _apply_colors(self) -> None:
+        """Colour the token formats for the current appearance and re-highlight."""
+        from ..core.theme_manager import ThemeManager
+
+        colors = highlight_colors(ThemeManager.instance().is_dark())
+        for role, fmt in self._formats.items():
+            fmt.setForeground(QColor(colors[role]))
+        if self.document() is not None:
+            self.rehighlight()
 
     def highlightBlock(self, text: str) -> None:
         # Apply standard highlighting rules

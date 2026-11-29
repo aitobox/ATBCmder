@@ -19,6 +19,9 @@ from ..core.version_manager import (
     get_all_release_notes,
     get_incremental_release_notes,
 )
+from ..core.theme_manager import ThemeManager
+from ..core.theme_styles import accent_button_qss
+from .theme_binding import bind_theme
 from .utils import get_app_icon
 
 logger = logging.getLogger(__name__)
@@ -51,10 +54,7 @@ class AboutDialog(QDialog):
         self.license_label = QLabel(self)
         self.buy_btn = QPushButton(tr("Buy Pro..."), self)
         self.buy_btn.setAutoDefault(False)
-        self.buy_btn.setStyleSheet(
-            "QPushButton { background-color: #007aff; color: white; border-radius: 4px; padding: 3px 10px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #0062cc; }"
-        )
+        bind_theme(self.buy_btn, self._style_buy_button)
         self.buy_btn.clicked.connect(self._open_buy_dialog)
         self.license_layout.addWidget(self.license_label)
         self.license_layout.addWidget(self.buy_btn)
@@ -75,6 +75,11 @@ class AboutDialog(QDialog):
         layout.addWidget(self.author_label)
         layout.addSpacing(10)
         layout.addWidget(self.ok_btn, alignment=Qt.AlignmentFlag.AlignCenter)
+
+    def _style_buy_button(self) -> None:
+        self.buy_btn.setStyleSheet(
+            accent_button_qss(ThemeManager.instance().tokens(), radius=4, padding="3px 10px")
+        )
 
     def _update_license_info(self) -> None:
         try:

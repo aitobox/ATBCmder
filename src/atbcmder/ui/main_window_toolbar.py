@@ -151,7 +151,10 @@ class ToolbarMixin:
 
         flat_buttons = self._cfg.get("toolbar", "flat_buttons", default=True)
         if not flat_buttons:
-            self.main_toolbar.setStyleSheet("QToolButton { border: 1px solid gray; border-radius: 2px; background: #e0e0e0; margin: 2px; }")
+            self.main_toolbar.setStyleSheet(
+                "QToolButton { border: 1px solid palette(mid); border-radius: 2px; "
+                "background: palette(button); margin: 2px; }"
+            )
         else:
             self.main_toolbar.setStyleSheet("")
 

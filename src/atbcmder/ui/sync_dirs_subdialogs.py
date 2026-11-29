@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import ntr, tr, safe_tr
+from .theme_binding import bind_style
 
 from .sync_dirs_common import (
     OP_COPY_RIGHT,
@@ -190,7 +191,7 @@ class SyncPerformDialog(QDialog):
         self.lbl_skipped: QLabel | None = None
         if self.skipped_count > 0:
             self.lbl_skipped = QLabel(self)
-            self.lbl_skipped.setStyleSheet("color: #888888; font-style: italic;")
+            bind_style(self.lbl_skipped, "color: {secondary}; font-style: italic;")
             ops_layout.addWidget(self.lbl_skipped)
 
         layout.addWidget(self._ops_gb)

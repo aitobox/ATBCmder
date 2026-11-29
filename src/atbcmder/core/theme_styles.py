@@ -25,6 +25,19 @@ def build_palette(tokens: ThemeTokens) -> QPalette:
     return palette
 
 
+def accent_button_qss(tokens: ThemeTokens, *, selector: str = "QPushButton", radius: int = 6,
+                      padding: str = "6px 16px", extra: str = "") -> str:
+    """QSS for a prominent button filled with the system accent (selection) colour."""
+    base = QColor(tokens.selection)
+    return (
+        f"{selector} {{ background-color: {tokens.selection}; color: {tokens.selection_text}; "
+        f"border: none; border-radius: {radius}px; padding: {padding}; font-weight: bold; {extra} }}"
+        f"{selector}:hover {{ background-color: {base.darker(112).name()}; }}"
+        f"{selector}:pressed {{ background-color: {base.darker(125).name()}; }}"
+        f"{selector}:disabled {{ background-color: {tokens.inactive}; color: {tokens.disabled_text}; }}"
+    )
+
+
 def build_stylish_qss(tokens: ThemeTokens, *, font_size: int = 14) -> str:
     """Build supported QSS without web-only effects or fixed text heights."""
     t = tokens

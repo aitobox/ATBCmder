@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import DiskInfo, ProcessInfo, StatusSnapshot
 from atbcmder.platform.macos_sandbox import is_sandboxed
+from atbcmder.ui.theme_binding import bind_theme
 
 logger = logging.getLogger(__name__)
 
@@ -52,13 +53,23 @@ def format_rate_compact(bps: int) -> str:
     return f"{val:.1f}G"
 
 
+# macOS systemRed / systemOrange / systemGreen for the light and dark appearance.
+_THRESHOLD_COLORS = {
+    False: ("#ff3b30", "#ff9500", "#34c759"),
+    True: ("#ff453a", "#ff9f0a", "#30d158"),
+}
+
+
 def get_threshold_color(val: float) -> str:
     """Return color hex code based on resource utilization percentage."""
+    from atbcmder.core.theme_manager import ThemeManager
+
+    red, orange, green = _THRESHOLD_COLORS[ThemeManager.instance().is_dark()]
     if val > 90.0:
-        return "#ff3b30"  # macOS red
+        return red
     if val >= 75.0:
-        return "#ff9500"  # macOS orange
-    return "#34c759"  # macOS green
+        return orange
+    return green
 
 
 class StatusPopup(QWidget):
@@ -242,28 +253,19 @@ class StatusPopup(QWidget):
         # 7. Action Button
         self.btn_open_full = QPushButton(tr("Open Full System Monitor →"))
         self.btn_open_full.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_open_full.setStyleSheet(
-            """
-            QPushButton {
-                background-color: #007aff;
-                color: white;
-                border: none;
-                border-radius: 6px;
-                padding: 6px 12px;
-                font-weight: 500;
-            }
-            QPushButton:hover {
-                background-color: #0063cc;
-            }
-            QPushButton:pressed {
-                background-color: #004fb0;
-            }
-            """
-        )
+        bind_theme(self.btn_open_full, self._style_open_full_button)
         self.btn_open_full.clicked.connect(self._on_open_full)
         card_layout.addWidget(self.btn_open_full)
 
         root_layout.addWidget(self.card)
+
+    def _style_open_full_button(self) -> None:
+        from atbcmder.core.theme_manager import ThemeManager
+        from atbcmder.core.theme_styles import accent_button_qss
+
+        self.btn_open_full.setStyleSheet(accent_button_qss(
+            ThemeManager.instance().tokens(), padding="6px 12px", extra="font-weight: 500;"
+        ))
 
     def _style_bar(self, bar: QProgressBar, percent: float) -> None:
         """Apply adaptive threshold coloring to progress bar with tier caching."""

@@ -27,6 +27,7 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import QApplication, QWidget
 import shiboken6
 
+from atbcmder.ui.theme_binding import bind_style
 from atbcmder.ui.tutorial.tutorial_card import TutorialCard
 
 if TYPE_CHECKING:
@@ -685,14 +686,17 @@ class TutorialOverlay(QWidget):
             self._toast_label.setObjectName("TutorialToast")
             self._toast_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self._toast_label.setWordWrap(True)
-            self._toast_label.setStyleSheet(
-                "QLabel#TutorialToast {"
-                "  background: rgba(0,0,0,0.78);"
-                "  color: white;"
+            # A HUD-style toast: light material in Light, dark in Dark.
+            bind_style(
+                self._toast_label,
+                "QLabel#TutorialToast {{"
+                "  background: {surface};"
+                "  color: {text};"
+                "  border: 1px solid {separator};"
                 "  border-radius: 10px;"
                 "  padding: 10px 18px;"
                 "  font-size: 13px;"
-                "}"
+                "}}",
             )
 
         self._toast_label.setText(msg)

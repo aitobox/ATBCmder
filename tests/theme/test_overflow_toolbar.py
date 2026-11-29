@@ -304,7 +304,7 @@ def test_populate_menu_labels_icon_only_actions(qapp):
 
 def test_overflow_button_styled_in_every_theme():
     from atbcmder.core import theme_manager as tm
-    for qss in (tm.CLASSIC_QSS, tm.DARK_EXTRA_QSS, tm.LIGHT_EXTRA_QSS, tm.STYLISH_LIGHT_QSS, tm.STYLISH_DARK_QSS):
+    for qss in (tm.CLASSIC_QSS, tm.STYLISH_LIGHT_QSS, tm.STYLISH_DARK_QSS):
         assert "#ToolbarOverflowButton" in qss
         assert "#ToolbarOverflowButton::menu-indicator" in qss
 

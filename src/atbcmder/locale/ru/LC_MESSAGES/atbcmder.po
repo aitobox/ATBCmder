@@ -16069,3 +16069,18 @@ msgstr "Добавлено в избранные каталоги: %s"
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."
 msgstr "Настроить столбцы..."
+
+#: src/atbcmder/ui/options/page_general.py:181
+msgid "Appearance:"
+msgstr "Оформление:"
+
+#: src/atbcmder/ui/options/page_general.py:183
+msgid ""
+"Follow the macOS appearance, or always use Light or Dark. Applie"
+"s to the macOS Native theme."
+msgstr "Следовать оформлению macOS или всегда использовать светлое либо тёмное. Действует для темы «macOS»."
+
+#: src/atbcmder/ui/options/page_general.py:106
+#: src/atbcmder/ui/options/page_general.py:211
+msgid "System"
+msgstr "Как в системе"

@@ -173,7 +173,8 @@ def test_main_window_toolbar_badge_visibility(qapp, qtbot, monkeypatch, tmp_path
     assert win._license_badge.isHidden()
 
 
-@pytest.mark.parametrize("theme", ["classic", "light", "dark"])
+# The retired "light"/"dark" themes are now the stylish theme, so classic is the only other one.
+@pytest.mark.parametrize("theme", ["classic"])
 @pytest.mark.parametrize("state,normal,hover", [
     ("LICENSED", "#d1fae5", "#a7f3d0"),
     ("TRIAL_ACTIVE", "#fef3c7", "#fde68a"),

@@ -16246,3 +16246,18 @@ msgstr "Προστέθηκε στους αγαπημένους φακέλους:
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."
 msgstr "Ρύθμιση στηλών..."
+
+#: src/atbcmder/ui/options/page_general.py:181
+msgid "Appearance:"
+msgstr "Εμφάνιση:"
+
+#: src/atbcmder/ui/options/page_general.py:183
+msgid ""
+"Follow the macOS appearance, or always use Light or Dark. Applie"
+"s to the macOS Native theme."
+msgstr "Ακολουθεί την εμφάνιση του macOS ή χρησιμοποιεί πάντα ανοιχτό ή σκούρο. Ισχύει για το εγγενές θέμα macOS."
+
+#: src/atbcmder/ui/options/page_general.py:106
+#: src/atbcmder/ui/options/page_general.py:211
+msgid "System"
+msgstr "Όπως το σύστημα"

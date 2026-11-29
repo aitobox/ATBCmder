@@ -1,6 +1,6 @@
 """Behavioral regressions found by the final whole-branch review."""
 from types import SimpleNamespace
-from unittest.mock import MagicMock, Mock, patch
+from unittest.mock import Mock, patch
 import sys
 
 import pytest
@@ -18,14 +18,25 @@ from atbcmder.ui.typography import font_for
 from atbcmder.ui.utils import get_action_icon
 
 
-@pytest.mark.parametrize("theme", ["dark", "light", "classic"])
-def test_explicit_theme_tokens_survive_native_notification(qapp, fake_appearance_provider, theme):
+def test_classic_theme_tokens_survive_native_notification(qapp, fake_appearance_provider):
     manager = ThemeManager(appearance_provider=fake_appearance_provider)
-    with patch.dict(sys.modules, {"qdarktheme": MagicMock()}):
-        manager.apply(theme)
+    manager.apply("classic")
     before = manager.tokens()
-    fake_appearance_provider.set_state(AppearanceState(dark=theme != "dark", accent="#8844BB"))
+    fake_appearance_provider.set_state(AppearanceState(dark=True, accent="#8844BB"))
     assert manager.tokens() == before
+
+
+@pytest.mark.parametrize("mode", ["dark", "light"])
+def test_forced_appearance_survives_native_notification(qapp, fake_appearance_provider, mode):
+    """A forced Light/Dark keeps its appearance when macOS flips, but follows the accent."""
+    manager = ThemeManager(appearance_provider=fake_appearance_provider)
+    manager.apply("stylish", mode)
+    before = manager.tokens()
+    fake_appearance_provider.set_state(AppearanceState(dark=mode != "dark", accent="#8844BB"))
+    assert manager.is_dark() is (mode == "dark")
+    assert manager.get_appearance_mode() == mode
+    assert manager.tokens().surface == before.surface
+    assert manager.tokens().window == before.window
 
 
 @pytest.mark.parametrize("part", ["hud", "status_icon"])

@@ -16173,3 +16173,18 @@ msgstr "Afegit als directoris preferits: %s"
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."
 msgstr "Configura les columnes..."
+
+#: src/atbcmder/ui/options/page_general.py:181
+msgid "Appearance:"
+msgstr "Aparença:"
+
+#: src/atbcmder/ui/options/page_general.py:183
+msgid ""
+"Follow the macOS appearance, or always use Light or Dark. Applie"
+"s to the macOS Native theme."
+msgstr "Segueix l'aparença del macOS o fes servir sempre el mode clar o fosc. S'aplica al tema natiu del macOS."
+
+#: src/atbcmder/ui/options/page_general.py:106
+#: src/atbcmder/ui/options/page_general.py:211
+msgid "System"
+msgstr "Sistema"

@@ -16,7 +16,7 @@ from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import setup as i18n_setup, tr
-from atbcmder.core.theme_manager import create_dark_palette, create_light_palette
+from tests.viewer._palettes import create_dark_palette, create_light_palette
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
 from atbcmder.ui.universal_viewer.email_panel import EmailPanel, _build_email_css, _sanitize_attachment_filename
 from atbcmder.ui.universal_viewer.epub_panel import EpubPanel, SimpleEpubPanel

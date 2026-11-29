@@ -10,6 +10,7 @@ import os
 import sqlite3
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from PySide6.QtCore import QEvent, QThread, QUrl
@@ -18,7 +19,8 @@ from PySide6.QtWidgets import QApplication
 
 import atbcmder.ui.universal_viewer.archive_panel as archive_panel_mod
 from atbcmder.core.i18n import change_language, safe_tr, tr
-from atbcmder.core.theme_manager import ThemeManager, create_dark_palette, create_light_palette
+from atbcmder.core.theme_manager import ThemeManager
+from tests.viewer._palettes import create_dark_palette, create_light_palette
 from atbcmder.ui.universal_viewer.archive_panel import ArchiveInspectorPanel
 from atbcmder.ui.universal_viewer.base_panel import BaseViewerPanel
 from atbcmder.ui.universal_viewer.data_panel import DataPanel
@@ -768,8 +770,9 @@ def test_p1_139_text_panel_highlighter_syncs_dark_theme_and_disconnects_on_clean
 
         panel.cleanup()
         assert panel._theme_connected is False
-        tm.apply("light")
         # After cleanup disconnected signal, cleaned-up panel is no longer notified
+        with patch.object(tm, "is_dark", return_value=False):
+            tm.theme_changed.emit("stylish")
         assert panel.highlighter.is_dark is True
     finally:
         tm.apply("stylish")

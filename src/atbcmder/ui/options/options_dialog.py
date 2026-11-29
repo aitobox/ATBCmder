@@ -26,7 +26,7 @@ from .page_auto_refresh import AutoRefreshPage
 from .page_log import LogPage
 from ...core.i18n import tr, current_language, change_language
 from ...core.config import Config
-from ...core.theme_manager import ThemeManager
+from ...core.theme_manager import ThemeManager, normalize_appearance, normalize_theme
 from ..utils import get_app_icon_by_name
 
 logger = logging.getLogger(__name__)
@@ -64,9 +64,12 @@ class OptionsDialog(QDialog):
 
         self._pages: list = []
         
-        self._original_theme = Config().get("ui", "theme", default="stylish")
-        if not self._original_theme:
-            self._original_theme = "stylish"
+        self._original_theme, legacy_appearance = normalize_theme(
+            Config().get("ui", "theme", default="stylish")
+        )
+        self._original_appearance = normalize_appearance(
+            legacy_appearance or Config().get("ui", "appearance", default="system")
+        )
 
         main_layout = QVBoxLayout(self)
 
@@ -213,13 +216,14 @@ class OptionsDialog(QDialog):
         # Only restore the theme if a live preview actually changed it; re-applying
         # the global stylesheet is expensive and re-polishes every widget.
         manager = ThemeManager.instance()
-        if manager.get_theme() != self._original_theme:
-            manager.apply(self._original_theme)
+        if (manager.get_theme(), manager.get_appearance_mode()) != (
+            self._original_theme, self._original_appearance
+        ):
+            manager.apply(self._original_theme, self._original_appearance)
         super().reject()
 
     def _save_pages(self) -> None:
         old_lang = current_language()
-        old_theme = Config().get("ui", "theme", default="stylish")
 
         for page in self._pages:
             page.save_settings()
@@ -236,10 +240,11 @@ class OptionsDialog(QDialog):
                     if callable(method):
                         method()
 
-        # Apply new theme
-        new_theme = Config().get("ui", "theme", default="stylish")
-        if new_theme != old_theme:
-            self._original_theme = new_theme
+        # The saved theme and appearance are what Cancel restores from now on.
+        self._original_theme = normalize_theme(Config().get("ui", "theme", default="stylish"))[0]
+        self._original_appearance = normalize_appearance(
+            Config().get("ui", "appearance", default="system")
+        )
 
         # Persist all options changes to disk
         Config().save()

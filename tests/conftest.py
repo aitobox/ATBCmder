@@ -655,11 +655,3 @@ def _mock_qfileiconprovider(monkeypatch):
     monkeypatch.setattr(QFileIconProvider, "icon", dummy_icon)
 
 
-@pytest.fixture(autouse=True)
-def _mock_qdarktheme_setup(monkeypatch):
-    """Prevent qdarktheme from traversing and restyling the entire widget tree in tests."""
-    try:
-        import qdarktheme
-        monkeypatch.setattr(qdarktheme, "setup_theme", lambda *args, **kwargs: None)
-    except Exception:
-        pass

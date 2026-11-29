@@ -13159,3 +13159,18 @@ msgstr "تمت الإضافة إلى قائمة المجلدات المفضلة:
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."
 msgstr "تكوين الأعمدة..."
+
+#: src/atbcmder/ui/options/page_general.py:181
+msgid "Appearance:"
+msgstr "المظهر:"
+
+#: src/atbcmder/ui/options/page_general.py:183
+msgid ""
+"Follow the macOS appearance, or always use Light or Dark. Applie"
+"s to the macOS Native theme."
+msgstr "اتبع مظهر macOS، أو استخدم الوضع الفاتح أو الداكن دائمًا. ينطبق على سمة macOS الأصلية."
+
+#: src/atbcmder/ui/options/page_general.py:106
+#: src/atbcmder/ui/options/page_general.py:211
+msgid "System"
+msgstr "حسب النظام"

@@ -12,7 +12,7 @@ import warnings
 from typing import Any, BinaryIO, Optional
 
 from PySide6.QtCore import QEvent, QUrl, Qt
-from PySide6.QtGui import QFontDatabase, QKeySequence, QPalette, QShortcut, QTextDocument
+from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut, QTextDocument
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -240,10 +240,10 @@ class MarkdownPanel(BaseViewerPanel):
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
             return True
+        # The application palette is updated synchronously by ThemeManager; the widget's
+        # own palette may still be the previous appearance while theme_changed is delivered.
         app = QApplication.instance()
-        if app is not None and app.palette().window().color().lightness() < 128:
-            return True
-        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+        return app is not None and app.palette().window().color().lightness() < 128
 
     def _apply_theme(self) -> None:
         """Apply paired theme foreground/background colors across toolbar, outline, and preview."""

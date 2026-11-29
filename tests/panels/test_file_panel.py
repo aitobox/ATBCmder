@@ -915,9 +915,9 @@ def test_stylish_theme_tab_and_drive_combo_qss():
 
 
 def test_theme_manager_templates_contain_drive_combo_rules():
-    from atbcmder.core.theme_manager import _CLASSIC_TEMPLATE, _DARK_EXTRA_TEMPLATE, _LIGHT_EXTRA_TEMPLATE
+    from atbcmder.core.theme_manager import _CLASSIC_TEMPLATE
 
-    for tmpl in (_CLASSIC_TEMPLATE, _DARK_EXTRA_TEMPLATE, _LIGHT_EXTRA_TEMPLATE):
+    for tmpl in (_CLASSIC_TEMPLATE,):
         assert "QComboBox#DriveComboBox" in tmpl
         assert "height: 28px;" in tmpl
         assert "margin-right: 8px;" in tmpl
@@ -986,17 +986,12 @@ def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
     assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
     assert panel.drive_combo.parentWidget() is panel.drive_container
 
-    # 3. Switch to dark
-    ThemeManager.instance().apply("dark")
-    QApplication.processEvents()
-    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
-    assert panel.drive_combo.parentWidget() is panel.drive_container
-
-    # 4. Switch to light
-    ThemeManager.instance().apply("light")
-    QApplication.processEvents()
-    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
-    assert panel.drive_combo.parentWidget() is panel.drive_container
+    # 3./4. Forced Dark and Light keep the stylish layout (retired qdarktheme themes).
+    for appearance in ("dark", "light"):
+        ThemeManager.instance().apply("stylish", appearance)
+        QApplication.processEvents()
+        assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_combo
+        assert panel.drive_combo.parentWidget() is panel.tab_widget
 
     # 5. Switch back to stylish
     ThemeManager.instance().apply("stylish")

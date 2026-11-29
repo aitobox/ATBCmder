@@ -16208,3 +16208,18 @@ msgstr "Zur Verzeichnisliste hinzugefügt: %s"
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."
 msgstr "Spalten konfigurieren..."
+
+#: src/atbcmder/ui/options/page_general.py:181
+msgid "Appearance:"
+msgstr "Erscheinungsbild:"
+
+#: src/atbcmder/ui/options/page_general.py:183
+msgid ""
+"Follow the macOS appearance, or always use Light or Dark. Applie"
+"s to the macOS Native theme."
+msgstr "Dem Erscheinungsbild von macOS folgen oder immer Hell bzw. Dunkel verwenden. Gilt für das macOS-native Design."
+
+#: src/atbcmder/ui/options/page_general.py:106
+#: src/atbcmder/ui/options/page_general.py:211
+msgid "System"
+msgstr "System"

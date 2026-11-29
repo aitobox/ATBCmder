@@ -50,12 +50,15 @@ def test_all_builtin_actions_have_menu_entry(qtbot):
 
 
 def test_explicit_dark_theme_uses_dark_widget_tokens(qapp):
-    import sys
-    from unittest.mock import MagicMock, patch
+    """The retired "dark" theme is the stylish theme with a forced dark appearance."""
+    from atbcmder.core.theme_tokens import AppearanceState, resolve_tokens
     manager = ThemeManager.instance()
-    with patch.dict(sys.modules, {"qdarktheme": MagicMock()}):
+    try:
         manager.apply("dark")
-    assert manager.tokens().surface == "#1E1E20"
+        assert manager.is_dark()
+        assert manager.tokens().surface == resolve_tokens(AppearanceState(dark=True)).surface
+    finally:
+        manager.apply("stylish", "system")
 
 
 def test_native_macos_color_snapshot_uses_real_objc_methods(qapp):

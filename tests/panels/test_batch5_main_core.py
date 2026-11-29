@@ -89,24 +89,24 @@ def test_p1_24_theme_manager_tokens_and_icon_cache_before_notify(qtbot, monkeypa
     monkeypatch.setattr("atbcmder.ui.utils.invalidate_icon_cache", lambda: cache_clears.append(tm.get_theme()))
     tm.theme_changed.connect(on_changed)
     try:
-        with patch.dict(sys.modules, {"qdarktheme": MagicMock()}):
-            tm.apply("dark")
-            tm.apply("light")
+        tm.apply("stylish", "dark")
+        tm.apply("stylish", "light")
         tm.apply("classic")
-        tm.apply("stylish")
+        tm.apply("stylish", "system")
     finally:
         tm.theme_changed.disconnect(on_changed)
 
-    dark_expected = resolve_tokens(AppearanceState(dark=True), stylish=False)
-    light_expected = resolve_tokens(AppearanceState(dark=False), stylish=False)
+    dark_expected = resolve_tokens(AppearanceState(dark=True))
+    light_expected = resolve_tokens(AppearanceState(dark=False))
+    classic_expected = resolve_tokens(AppearanceState(dark=False), stylish=False)
     assert observed[:3] == [
-        ("dark", dark_expected.window, dark_expected.surface),
-        ("light", light_expected.window, light_expected.surface),
-        ("classic", light_expected.window, light_expected.surface),
+        ("stylish", dark_expected.window, dark_expected.surface),
+        ("stylish", light_expected.window, light_expected.surface),
+        ("classic", classic_expected.window, classic_expected.surface),
     ]
     assert observed[3][0] == "stylish"
     assert observed[3][1:] == (tm.tokens().window, tm.tokens().surface)
-    assert cache_clears == ["dark", "light", "classic", "stylish"]
+    assert cache_clears == ["stylish", "stylish", "classic", "stylish"]
 
 
 def test_p1_25_dark_qss_textedit_list_table_borders_and_palette_preserved(qapp: QApplication) -> None:
@@ -206,18 +206,19 @@ def test_p1_80_middle_toolbar_non_flat_theme_aware(qtbot) -> None:
     assert tdef is not None
     widget.populate(tdef, lambda *_a: None, None)
 
-    with patch.dict(sys.modules, {"qdarktheme": MagicMock()}):
-        tm.apply("dark")
+    # Non-flat buttons are a classic-theme style (stylish draws its own flat buttons).
+    tm.apply("classic")
+    try:
         widget.apply_appearance(cfg)
-        dark_tok = tm.tokens()
-        assert "#ffffff" not in widget.styleSheet().lower()
+        tok = tm.tokens()
         buttons = widget.findChildren(QToolButton)
         assert len(buttons) > 0
         btn_ss = buttons[0].styleSheet()
-        assert "#ffffff" not in btn_ss.lower()
-        assert dark_tok.surface in btn_ss
-        assert dark_tok.text in btn_ss
-        assert dark_tok.border in btn_ss
+        assert tok.surface in btn_ss
+        assert tok.text in btn_ss
+        assert tok.border in btn_ss
+    finally:
+        tm.apply("stylish")
 
 
 def test_p1_52_search_results_tab_connects_lock_signals(qtbot, tmp_path: Path) -> None:

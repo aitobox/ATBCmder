@@ -13,7 +13,7 @@ import shiboken6
 from PySide6.QtCore import Qt, QThread, Signal, QUrl
 from PySide6.QtGui import QDesktopServices, QFont, QIntValidator
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QFormLayout, QLabel, QLineEdit,
+    QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QFormLayout, QLabel, QLineEdit,
     QComboBox, QCheckBox, QPushButton, QMessageBox, QWidget, QGroupBox,
     QSpinBox, QFrame,
 )
@@ -935,7 +935,6 @@ class NetworkConnectionDialog(QDialog):
         self.encoding_combo = self.form.encoding_combo
         self.timeout_spin = self.form.timeout_spin
 
-        btn_layout = QHBoxLayout()
         self.test_btn = QPushButton(tr("Test Connection"))
         self.test_btn.clicked.connect(self.test_connection)
         
@@ -949,13 +948,13 @@ class NetworkConnectionDialog(QDialog):
         self.cancel_btn = QPushButton(tr("Cancel"))
         self.cancel_btn.clicked.connect(self.reject)
 
-        btn_layout.addWidget(self.test_btn)
-        btn_layout.addStretch()
-        btn_layout.addWidget(self.save_btn)
-        btn_layout.addWidget(self.connect_btn)
-        btn_layout.addWidget(self.cancel_btn)
-
-        layout.addLayout(btn_layout)
+        # Platform order via roles (macOS: [Test][Save] ... [Cancel][Connect]).
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.test_btn, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.save_btn, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.cancel_btn, QDialogButtonBox.ButtonRole.RejectRole)
+        self.button_box.addButton(self.connect_btn, QDialogButtonBox.ButtonRole.AcceptRole)
+        layout.addWidget(self.button_box)
 
         if conn:
             self.load_conn(conn)

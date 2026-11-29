@@ -634,16 +634,16 @@ class ThemeManager(QObject):
                     obj_trans = not self._appearance.reduce_transparency
                     if w.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) != obj_trans:
                         w.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, obj_trans)
-            from ..utils.qmessagebox_patch import UnifiedDialogButtonStyle, apply_unified_button_style
+            from ..utils.qmessagebox_patch import apply_native_dialog_style, install_native_dialog_style
             if theme == "classic":
-                app.setStyle(UnifiedDialogButtonStyle("Fusion"))
+                install_native_dialog_style(app, "Fusion")
                 app.setPalette(app.style().standardPalette())
                 app.setStyleSheet(CLASSIC_QSS)
             elif theme in ("dark", "light"):
                 try:
                     import qdarktheme
                     qdarktheme.setup_theme(theme, additional_qss=DARK_EXTRA_QSS if theme == "dark" else LIGHT_EXTRA_QSS)
-                    apply_unified_button_style(app)
+                    apply_native_dialog_style(app)
                 except ImportError:
                     logger.warning("qdarktheme unavailable; falling back to stylish")
                     self._current_theme = "stylish"
@@ -651,11 +651,11 @@ class ThemeManager(QObject):
             if self._current_theme == "stylish":
                 from .config import Config
                 self._setup_system_scheme_listener()
-                app.setStyle(UnifiedDialogButtonStyle("Fusion"))
+                install_native_dialog_style(app, "Fusion")
                 app.setPalette(build_palette(self._tokens))
                 size = int(Config().get("ui", "font_size", default=14))
                 app.setStyleSheet(build_stylish_qss(self._tokens, font_size=size))
-            apply_unified_button_style(app)
+            apply_native_dialog_style(app)
             from ..ui.utils import invalidate_icon_cache
             invalidate_icon_cache()
         self.theme_changed.emit(self._current_theme)

@@ -275,8 +275,8 @@ def main() -> None:
             pass  # PySide6-WebEngine not installed — EPUB viewer will show install hint
 
     app = QApplication(sys.argv)
-    from .utils.qmessagebox_patch import apply_unified_button_style
-    apply_unified_button_style(app)
+    from .utils.qmessagebox_patch import apply_native_dialog_style
+    apply_native_dialog_style(app)
 
     # macOS-specific application metadata and behaviour
     app.setApplicationName("ATBCmder")

@@ -9,7 +9,7 @@ import os
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
+    QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QProgressBar, QTextBrowser, QWidget
 )
 
@@ -182,12 +182,12 @@ class FileOpProgressDialog(QDialog):
         self.bg_btn.clicked.connect(self.background_requested.emit)
         self.bg_btn.setVisible(False)
 
-        btn_layout = QHBoxLayout()
-        btn_layout.addStretch()
-        btn_layout.addWidget(self.bg_btn)
-        btn_layout.addWidget(self.pause_btn)
-        btn_layout.addWidget(self.cancel_btn)
-        layout.addLayout(btn_layout)
+        # Platform order via roles (macOS: [Background][Pause] ... [Cancel]).
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.bg_btn, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.pause_btn, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.cancel_btn, QDialogButtonBox.ButtonRole.RejectRole)
+        layout.addWidget(self.button_box)
 
         # Hide metrics and pause button by default
         self._is_paused = False
@@ -391,19 +391,18 @@ class DirConflictDialog(QDialog):
         batch_row.addStretch()
         layout.addLayout(batch_row)
 
-        # Action row
-        action_row = QHBoxLayout()
+        # Action row: platform order via roles (macOS: [Skip] ... [Cancel][Merge]).
         self.btn_cancel = QPushButton(tr("Cancel"), self)
         self.btn_cancel.setAutoDefault(False)
         self.btn_skip = QPushButton(tr("Skip"), self)
         self.btn_skip.setAutoDefault(False)
         self.btn_merge = QPushButton(tr("Merge"), self)
         self.btn_merge.setDefault(True)
-        action_row.addWidget(self.btn_cancel)
-        action_row.addStretch()
-        action_row.addWidget(self.btn_skip)
-        action_row.addWidget(self.btn_merge)
-        layout.addLayout(action_row)
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.btn_skip, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.btn_cancel, QDialogButtonBox.ButtonRole.RejectRole)
+        self.button_box.addButton(self.btn_merge, QDialogButtonBox.ButtonRole.AcceptRole)
+        layout.addWidget(self.button_box)
 
         self.btn_merge.clicked.connect(lambda: self._resolve("merge"))
         self.btn_merge_all.clicked.connect(lambda: self._resolve("merge_all"))
@@ -486,14 +485,13 @@ class OverwriteDialog(QDialog):
         batch_layout.addStretch()
         layout.addLayout(batch_layout)
 
-        # Row 2: Current action decisions (affirmative Overwrite before Skip, Cancel on right)
-        action_layout = QHBoxLayout()
-        action_layout.setSpacing(8)
-        action_layout.addWidget(self.btn_overwrite)
-        action_layout.addWidget(self.btn_skip)
-        action_layout.addStretch()
-        action_layout.addWidget(self.btn_cancel)
-        layout.addLayout(action_layout)
+        # Row 2: current-file decisions, platform order via roles
+        # (macOS: [Skip] ... [Cancel][Overwrite]).
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.btn_skip, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.btn_cancel, QDialogButtonBox.ButtonRole.RejectRole)
+        self.button_box.addButton(self.btn_overwrite, QDialogButtonBox.ButtonRole.AcceptRole)
+        layout.addWidget(self.button_box)
 
     def _build_msg_text(self) -> str:
         """Build the comparison message with size and date info."""
@@ -614,20 +612,19 @@ class ReleaseNotesDialog(QDialog):
         self.browser.setStyleSheet("QTextBrowser { font-size: 13px; line-height: 1.4; }")
         layout.addWidget(self.browser)
 
-        # Button bar
-        btn_layout = QHBoxLayout()
+        # Button bar: platform order via roles (history toggle left, OK right)
         self.toggle_btn = QPushButton(self)
         self.toggle_btn.setAutoDefault(False)
         self.toggle_btn.clicked.connect(self.toggle_history_mode)
-        btn_layout.addWidget(self.toggle_btn)
-        btn_layout.addStretch()
 
         self.ok_btn = QPushButton(tr("OK"), self)
         self.ok_btn.setDefault(True)
         self.ok_btn.clicked.connect(self.accept)
-        btn_layout.addWidget(self.ok_btn)
 
-        layout.addLayout(btn_layout)
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.toggle_btn, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.ok_btn, QDialogButtonBox.ButtonRole.AcceptRole)
+        layout.addWidget(self.button_box)
 
         self.retranslate_ui()
 

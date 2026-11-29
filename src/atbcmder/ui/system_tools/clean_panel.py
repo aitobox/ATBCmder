@@ -607,9 +607,10 @@ class CleanPanel(QDialog):
                 )
             )
             btn_settings = box.addButton(tr("Open System Settings"), QMessageBox.ButtonRole.AcceptRole)
-            btn_scan_anyway = box.addButton(tr("Scan Anyway"), QMessageBox.ButtonRole.RejectRole)
-            box.addButton(tr("Cancel"), QMessageBox.ButtonRole.DestructiveRole)
+            btn_scan_anyway = box.addButton(tr("Scan Anyway"), QMessageBox.ButtonRole.ActionRole)
+            btn_cancel = box.addButton(tr("Cancel"), QMessageBox.ButtonRole.RejectRole)
             box.setDefaultButton(btn_settings)
+            box.setEscapeButton(btn_cancel)
             box.exec()
 
             clicked = box.clickedButton()

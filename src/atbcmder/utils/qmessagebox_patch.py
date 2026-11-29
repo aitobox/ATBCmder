@@ -2,7 +2,8 @@
 Monkeypatches QDialog.exec, QDialog.show, and QMessageBox static convenience methods
 to ensure all buttons (QPushButton) inside dialogs have FocusPolicy.StrongFocus.
 This enables full keyboard focus navigation (Tab/Shift+Tab) on all platforms, including macOS.
-Also enforces unified button ordering across dialogs: 'Yes' ('是') before 'No' ('否').
+Button order is left to the platform (``QDialogButtonBox`` roles), so macOS dialogs put
+Cancel to the left of the default button as Apple's guidelines require.
 """
 
 import logging
@@ -24,21 +25,48 @@ from PySide6.QtCore import Qt, QTimer
 logger = logging.getLogger(__name__)
 
 
-class UnifiedDialogButtonStyle(QProxyStyle):
+class NativeDialogStyle(QProxyStyle):
+    """Proxy style that keeps the platform's dialog button order.
+
+    ``SH_DialogButtonLayout`` is deliberately not overridden, so ``QDialogButtonBox``
+    uses the platform layout (macOS: Cancel to the left of the default button).
+    On macOS the underlined shortcut mnemonics are hidden, matching native apps.
     """
-    Enforces unified dialog button order (WinLayout: Yes before No, Ok before Cancel).
-    Consistent across all platforms (macOS, Windows, Linux).
-    """
+
     def styleHint(self, hint, option=None, widget=None, returnData=None):
-        if hint == QStyle.StyleHint.SH_DialogButtonLayout:
-            return QDialogButtonBox.ButtonLayout.WinLayout.value
         if sys.platform == "darwin" and hint == QStyle.StyleHint.SH_UnderlineShortcut:
             return 0
         return super().styleHint(hint, option, widget, returnData)
 
 
-def apply_unified_button_style(app=None) -> None:
-    """Ensure the application style uses UnifiedDialogButtonStyle to order Yes before No."""
+# The installed NativeDialogStyle. A style sheet wraps the application style in Qt's
+# private QStyleSheetStyle, so ``app.style()`` alone cannot tell whether ours is in place.
+_installed_style: NativeDialogStyle | None = None
+
+
+def _native_style_installed(app) -> bool:
+    if isinstance(app.style(), NativeDialogStyle):
+        return True
+    if _installed_style is None:
+        return False
+    try:
+        from shiboken6 import isValid
+    except ImportError:  # pragma: no cover - shiboken6 ships with PySide6
+        return False
+    # Qt deletes the previous application style when a new one is set.
+    return isValid(_installed_style) and bool(app.styleSheet())
+
+
+def install_native_dialog_style(app, base) -> None:
+    """Set ``NativeDialogStyle`` wrapping *base* (a QStyle or style name) as the app style."""
+    global _installed_style
+    style = NativeDialogStyle(base)
+    app.setStyle(style)
+    _installed_style = style
+
+
+def apply_native_dialog_style(app=None) -> None:
+    """Wrap the application style in ``NativeDialogStyle`` unless it already is."""
     if app is None:
         app = QApplication.instance()
     if app is None:
@@ -48,76 +76,12 @@ def apply_unified_button_style(app=None) -> None:
     except Exception:
         return
     # If cur_style is a Mock (in unit tests) or not a valid QStyle, gracefully return
-    if not isinstance(cur_style, QStyle):
+    if not isinstance(cur_style, QStyle) or _native_style_installed(app):
         return
     try:
-        if cur_style.styleHint(QStyle.StyleHint.SH_DialogButtonLayout) == QDialogButtonBox.ButtonLayout.WinLayout.value:
-            return
+        install_native_dialog_style(app, cur_style)
     except Exception as exc:
-        logger.debug("StyleHint check failed: %s", exc)
-    try:
-        app.setStyle(UnifiedDialogButtonStyle(cur_style))
-    except Exception as exc:
-        logger.debug("setStyle(UnifiedDialogButtonStyle) failed: %s", exc)
-
-
-def _ensure_button_order(widget) -> None:
-    """
-    Enforces that 'Yes' / '是' buttons appear BEFORE 'No' / '否' buttons in any
-    QMessageBox, QDialogButtonBox, or QDialog containing a QDialogButtonBox.
-    """
-    if not widget:
-        return
-    try:
-        from shiboken6 import isValid
-        if not isValid(widget):
-            return
-    except ImportError:
-        pass
-
-    boxes = []
-    if isinstance(widget, QDialogButtonBox):
-        boxes = [widget]
-    elif hasattr(widget, "findChildren"):
-        try:
-            boxes = widget.findChildren(QDialogButtonBox)
-        except Exception:
-            boxes = []
-
-    for bb in boxes:
-        lay = bb.layout()
-        if not lay:
-            continue
-        yes_btn = None
-        no_btn = None
-        yes_all_btn = None
-
-        if isinstance(widget, QMessageBox):
-            try:
-                yes_btn = widget.button(QMessageBox.StandardButton.Yes)
-                no_btn = widget.button(QMessageBox.StandardButton.No)
-                yes_all_btn = widget.button(QMessageBox.StandardButton.YesToAll)
-            except Exception as exc:
-                logger.debug("QMessageBox standard button lookup failed: %s", exc)
-
-        if not yes_btn or not no_btn:
-            for btn in bb.buttons():
-                role = bb.buttonRole(btn)
-                if role == QDialogButtonBox.ButtonRole.YesRole:
-                    yes_btn = btn
-                elif role == QDialogButtonBox.ButtonRole.NoRole:
-                    no_btn = btn
-
-        if yes_btn and no_btn:
-            yes_idx = lay.indexOf(yes_btn)
-            no_idx = lay.indexOf(no_btn)
-            if yes_idx > no_idx and yes_idx != -1 and no_idx != -1:
-                lay.removeWidget(yes_btn)
-                lay.insertWidget(no_idx, yes_btn)
-                if yes_all_btn and lay.indexOf(yes_all_btn) != -1:
-                    lay.removeWidget(yes_all_btn)
-                    new_yes_idx = lay.indexOf(yes_btn)
-                    lay.insertWidget(new_yes_idx + 1, yes_all_btn)
+        logger.debug("setStyle(NativeDialogStyle) failed: %s", exc)
 
 
 # Save original QDialog methods
@@ -135,8 +99,7 @@ def _apply_strong_focus(widget):
     except ImportError:
         pass
 
-    apply_unified_button_style()
-    _ensure_button_order(widget)
+    apply_native_dialog_style()
 
     try:
         from ..core.i18n import _ensure_qt_translator, retranslate_standard_buttons_in_widget
@@ -144,9 +107,6 @@ def _apply_strong_focus(widget):
         retranslate_standard_buttons_in_widget(widget)
     except Exception as exc:
         logger.debug("Button retranslation skipped: %s", exc)
-
-    # Re-verify button order after translation
-    _ensure_button_order(widget)
 
     # 1. Gather all buttons in the dialog
     buttons = []
@@ -185,7 +145,6 @@ def _apply_strong_focus(widget):
 def _deferred_apply(widget):
     # Defer to ensure Qt C++ initialization/layout/showEvent does not reset focus policies or layout
     def _deferred():
-        _ensure_button_order(widget)
         _apply_strong_focus(widget)
     QTimer.singleShot(0, _deferred)
 
@@ -229,7 +188,7 @@ def patched_dialog_exec(self):
 QDialog.show = patched_dialog_show
 QDialog.exec = patched_dialog_exec
 
-# Also patch QMessageBox static methods to ensure they configure buttons with StrongFocus and proper order
+# Also patch QMessageBox static methods to ensure they configure buttons with StrongFocus
 def _exec_patched_message_box(
     parent,
     icon: QMessageBox.Icon,
@@ -238,7 +197,7 @@ def _exec_patched_message_box(
     buttons,
     defaultButton,
 ) -> int:
-    apply_unified_button_style()
+    apply_native_dialog_style()
     box = QMessageBox(parent)
     try:
         box.setIcon(icon)
@@ -247,7 +206,6 @@ def _exec_patched_message_box(
         box.setStandardButtons(buttons)
         if defaultButton != QMessageBox.StandardButton.NoButton:
             box.setDefaultButton(defaultButton)
-        _ensure_button_order(box)
         _apply_strong_focus(box)
         _deferred_apply(box)
         return box.exec()
@@ -272,8 +230,8 @@ QMessageBox.warning = custom_warning
 QMessageBox.critical = custom_critical
 QMessageBox.information = custom_information
 
-# Apply unified button layout style immediately if app is already running
-apply_unified_button_style()
+# Apply the native dialog style immediately if the app is already running
+apply_native_dialog_style()
 
 def custom_get_text(parent, title, label, echo=QLineEdit.EchoMode.Normal, text="", flags=Qt.WindowType.Widget, inputMethodHints=Qt.InputMethodHint.ImhNone):
     dialog = QInputDialog(parent, flags)

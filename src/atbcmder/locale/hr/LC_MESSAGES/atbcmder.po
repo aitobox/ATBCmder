@@ -505,7 +505,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr ""
+msgstr "HD povećanje 2x"
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -1328,12 +1328,12 @@ msgstr "Svojstva"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: src/atbcmder/ui/audio_player_dialog.py:77
 #: src/atbcmder/ui/audio_player_dialog.py:396
 msgid "Audio Player"
-msgstr ""
+msgstr "Audio reproduktor"
 
 #: src/atbcmder/ui/main_window.py:2922
 msgid "Audio Playing"
@@ -1580,7 +1580,7 @@ msgstr "Početak (ime mora započeti prvim upisanim znakom)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 msgid "Benchmark"
-msgstr ""
+msgstr "Test performansi"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "Način binarne usporedbe: uređivanje i spajanje onemogućeni."
@@ -1653,6 +1653,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Preglednik je otvoren. Odobrite pristup u pregledniku kako biste"
+" ovlastili ATBCmder."
 
 msgid "Browse…"
 msgstr "Pregledaj..."
@@ -2275,7 +2277,7 @@ msgid "Cloud"
 msgstr "oblak"
 
 msgid "Cloud Drive"
-msgstr ""
+msgstr "Pohrana u oblaku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3606,7 +3608,7 @@ msgstr "Format datuma/vremena"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:58
 msgid "Debug"
-msgstr ""
+msgstr "Otklanjanje pogrešaka"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:153
 msgid "Debug Mode"
@@ -4053,7 +4055,7 @@ msgstr "Otkrivene zaostale datoteke:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:166
 msgid "Disk Benchmark"
-msgstr ""
+msgstr "Test performansi diska"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:167
 msgid "Disk Operation"
@@ -4180,11 +4182,11 @@ msgstr "Dvaput kliknite za uređivanje"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Dvoklikom izjednačite visinu ploča (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Dvoklikom izjednačite širinu ploča (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4322,7 +4324,7 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
-msgstr ""
+msgstr "Dvostruki prikaz"
 
 msgid "Dual-Panel Basics"
 msgstr "Osnove dvostruke ploče"
@@ -4354,15 +4356,15 @@ msgstr "EPUB datoteka nije pronađena: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr ""
+msgstr "Preostalo vrijeme: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Preostalo vrijeme: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
-msgstr ""
+msgstr "Preostalo vrijeme: nije dostupno"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:124
 #: src/atbcmder/ui/universal_viewer/image_panel.py:215
@@ -5276,7 +5278,7 @@ msgstr "Konfiguracija operacija datoteka"
 
 #: src/atbcmder/ui/options/page_operations.py:23
 msgid "File Ops"
-msgstr ""
+msgstr "Operacije s datotekama"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:600
 msgid "File Panel"
@@ -5457,7 +5459,7 @@ msgid "Files: %s, Dirs: %s, Size: ??? (???)"
 msgstr "Datoteke: %s, smjerovi: %s, veličina: ??? (???)"
 
 msgid "Filter"
-msgstr ""
+msgstr "Filtar"
 
 #: src/atbcmder/ui/options/page_operations.py:156
 msgid "Filter & Verification"
@@ -5527,7 +5529,7 @@ msgid "Filter videos..."
 msgstr "Filtriraj videozapise..."
 
 msgid "Filter:"
-msgstr ""
+msgstr "Filtar:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -5858,7 +5860,7 @@ msgid "Free"
 msgstr "Slobodno"
 
 msgid "Free Drag"
-msgstr ""
+msgstr "Slobodno povlačenje"
 
 msgid "Free:"
 msgstr "Slobodno:"
@@ -5979,7 +5981,7 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:230
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "Jedna mapa gore"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:221
 msgid "Go to First Item"
@@ -6307,7 +6309,7 @@ msgstr "Pomoć — ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr ""
+msgstr "Heksadecimalno (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
@@ -6555,7 +6557,7 @@ msgstr "Indeks"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
 msgid "Info"
-msgstr ""
+msgstr "Informacije"
 
 #: src/atbcmder/ui/dialogs.py:77 src/atbcmder/ui/dialogs.py:119
 msgid "Initializing..."
@@ -7290,7 +7292,7 @@ msgstr "Početak poklapanja"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr ""
+msgstr "Razlikuj velika i mala slova"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -7462,7 +7464,7 @@ msgstr "API test modela je uspio."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:194
 msgid "Model:"
-msgstr ""
+msgstr "Model:"
 
 #: src/atbcmder/core/fs_model.py:72
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -8183,7 +8185,7 @@ msgstr "Obavijest"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8926,7 +8928,7 @@ msgid "Path Not Found"
 msgstr "Put nije pronađen"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Putanja postoji, ali nije mapa: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9273,7 +9275,7 @@ msgstr "Ispis datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:259
 msgid "Printer"
-msgstr ""
+msgstr "Pisač"
 
 #: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Priority"
@@ -9638,7 +9640,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Regularni izraz"
 
 msgid "Regular Expression"
 msgstr "Regularni izraz"
@@ -11230,7 +11232,7 @@ msgstr "Obavezno ime dijeljenja"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
-msgstr ""
+msgstr "Pokreni u ljusci"
 
 #: src/atbcmder/ui/main_window.py:1461
 msgid "Sho&w Occupied Space"
@@ -11413,7 +11415,7 @@ msgstr "Prikaži dijaloški okvir nove kartice"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:85
 msgid "Show Office"
-msgstr ""
+msgstr "Prikaži Office dokumente"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:422
 msgid "Show Operations Log"
@@ -11879,7 +11881,7 @@ msgid "Snapshot saved & copied"
 msgstr "Snimka je spremljena i kopirana"
 
 msgid "Soft Enhance"
-msgstr ""
+msgstr "Blago poboljšanje"
 
 msgid "Some items could not be read. Folder sizes are lower bounds."
 msgstr "Neke stavke nije moguće pročitati. Veličine mapa su donje granice."
@@ -12058,7 +12060,7 @@ msgstr "Podijeli / kombiniraj datoteke"
 #: src/atbcmder/ui/split_link_dlg.py:345
 #: src/atbcmder/ui/options/page_hotkeys.py:456
 msgid "Split File"
-msgstr ""
+msgstr "Podijeli datoteku"
 
 #: src/atbcmder/ui/split_link_dlg.py:187
 #: src/atbcmder/ui/split_link_dlg.py:350
@@ -12083,7 +12085,7 @@ msgstr "Dijeljenje datoteke..."
 
 #: src/atbcmder/ui/main_window.py:2996 src/atbcmder/ui/main_window.py:3004
 msgid "Spotlight Search"
-msgstr ""
+msgstr "Pretraživanje Spotlight"
 
 #: src/atbcmder/ui/main_window.py:3017
 msgid "Spotlight Search – %d result(s)"
@@ -12190,7 +12192,7 @@ msgstr "Volumeni pohrane"
 
 #: src/atbcmder/ui/archive_dlg.py:276 src/atbcmder/ui/archive_dlg.py:465
 msgid "Store"
-msgstr ""
+msgstr "Bez sažimanja"
 
 msgid "StoreKit unavailable in this environment"
 msgstr "StoreKit nije dostupan u ovom okruženju"
@@ -12204,7 +12206,7 @@ msgstr "Rastegljiva slika"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:90
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Smanji samo velike"
 
 #: src/atbcmder/ui/options/page_viewer.py:157
 msgid "Stretch images"
@@ -12636,7 +12638,7 @@ msgstr "Konfiguracija terminala"
 #: src/atbcmder/ui/terminal_widget.py:70
 #: src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Terminate Process"
 msgstr "Zaustavi proces"
@@ -12667,7 +12669,7 @@ msgstr "Testirajte trenutni odabir"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:197
 msgid "Test Model API"
-msgstr ""
+msgstr "Testiraj API modela"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:499
 #: src/atbcmder/ui/connection_manager_dialog.py:501
@@ -12876,11 +12878,11 @@ msgid "Tiled"
 msgstr "Popločan"
 
 msgid "Tiled Anti-Copy"
-msgstr ""
+msgstr "Zaštita od kopiranja u mozaiku"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
-msgstr ""
+msgstr "Vremenska ograničenja"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:96
 msgid "Title:"
@@ -13095,7 +13097,7 @@ msgstr "Opis alata:"
 #: src/atbcmder/ui/options/page_fileview.py:122
 #: src/atbcmder/ui/options/page_fileview.py:125
 msgid "Top"
-msgstr ""
+msgstr "Na vrhu"
 
 msgid "Top Left"
 msgstr "Gore lijevo"
@@ -13600,7 +13602,7 @@ msgstr "Verzija:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
@@ -16010,24 +16012,24 @@ msgstr "Kartice"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Priključci za sadržaj"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Udvostruči karticu"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Priključci za arhiviranje"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Priključci za pretraživanje"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Priključci za pregled"

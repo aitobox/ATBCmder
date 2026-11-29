@@ -37,7 +37,7 @@ msgstr "%.2f GB (%s octeți)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
-msgstr ""
+msgstr "%.2f MB (%s octeți)"
 
 msgid "%1 Cores"
 msgstr "%1 nuclee"
@@ -472,7 +472,7 @@ msgid "(unknown)"
 msgstr "(necunoscut)"
 
 msgid "--- Separator ---"
-msgstr ""
+msgstr "--- Separator ---"
 
 msgid "..."
 msgstr "..."
@@ -525,7 +525,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr ""
+msgstr "Mărire HD 2x"
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -934,7 +934,7 @@ msgstr "&Adaugă"
 
 #: src/atbcmder/ui/hotlist_popup.py:37
 msgid "Add Current Directory"
-msgstr ""
+msgstr "Adaugă dosarul curent"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:100
 msgid "Add Current Directory to Hotlist"
@@ -952,7 +952,7 @@ msgstr "Adăugați dosar..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:25
 msgid "Add New Search"
-msgstr ""
+msgstr "Adaugă o căutare nouă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:26
 msgid "Add Path And Filename To Command Line"
@@ -960,22 +960,22 @@ msgstr "Adăugați calea și numele fișierului la linia de comandă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:101
 msgid "Add Path to Command Line"
-msgstr ""
+msgstr "Adaugă calea în linia de comandă"
 
 #: src/atbcmder/ui/main_window.py:4779
 msgid "Add Plugin"
-msgstr ""
+msgstr "Adaugă modul"
 
 #: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
 msgid "Add To Queue #1"
-msgstr ""
+msgstr "Adaugă în coada nr. 1"
 
 msgid "Add Watermark"
 msgstr "Adăugați filigran"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:278
 msgid "Add a new connection"
-msgstr ""
+msgstr "Adaugă o conexiune nouă"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:5
 msgid "Add current dir to hotlist"
@@ -983,7 +983,7 @@ msgstr "Adăugați directorul curent la lista de preferințe"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:6
 msgid "Add path to command line"
-msgstr ""
+msgstr "Adaugă calea în linia de comandă"
 
 #: src/atbcmder/ui/options/page_hotlist.py:80
 msgid "Add target panel to hotlist entries"
@@ -991,11 +991,11 @@ msgstr "Adăugați panoul țintă la intrările din lista de preferințe"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:160
 msgid "Add to Directory Hotlist"
-msgstr ""
+msgstr "Adaugă la dosarele favorite"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
-msgstr ""
+msgstr "Adaugă la selecție"
 
 #: src/atbcmder/ui/options/page_hotlist.py:39
 #: src/atbcmder/ui/options/page_plugins.py:91
@@ -1027,7 +1027,7 @@ msgstr "Toate %d elemente de comparație au fost copiate în clipboard."
 
 #: src/atbcmder/ui/archive_dlg.py:321 src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
-msgstr ""
+msgstr "Toate fișierele (*)"
 
 #: src/atbcmder/ui/main_window.py:4279
 msgid "All search dialogs closed"
@@ -1048,7 +1048,7 @@ msgstr "Alt+F5 (pachet), Alt+F9 (extras)"
 
 #: src/atbcmder/ui/options/page_tabs.py:89
 msgid "Always show tab bar"
-msgstr ""
+msgstr "Afișează mereu bara de file"
 
 msgid "Always use %s for \"%s\" files"
 msgstr "Utilizați întotdeauna %s pentru fișierele „%s”."
@@ -1140,7 +1140,7 @@ msgstr "Detalii aplicație și resturi"
 
 #: src/atbcmder/ui/options/page_general.py:91
 msgid "Application Theme:"
-msgstr ""
+msgstr "Tema aplicației:"
 
 msgid "Application Uninstaller"
 msgstr "Dezinstalare aplicație"
@@ -1172,11 +1172,11 @@ msgstr "Aplicați Crop"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:103
 msgid "Apply File Attributes"
-msgstr ""
+msgstr "Aplică atributele fișierului"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:104
 msgid "Apply File Command"
-msgstr ""
+msgstr "Aplică o comandă fișierului"
 
 msgid "Apply Resize"
 msgstr "Aplicați Redimensionare"
@@ -1194,11 +1194,11 @@ msgstr "Arhiva"
 
 #: src/atbcmder/ui/archive_dlg.py:268 src/atbcmder/ui/archive_dlg.py:459
 msgid "Archive Format:"
-msgstr ""
+msgstr "Format arhivă:"
 
 #: src/atbcmder/ui/archive_dlg.py:220 src/atbcmder/ui/archive_dlg.py:447
 msgid "Archive Parameters"
-msgstr ""
+msgstr "Parametrii arhivei"
 
 msgid "Archive file is empty or missing."
 msgstr "Fișierul arhivă este gol sau lipsește."
@@ -1213,11 +1213,11 @@ msgstr "Testul arhivei a trecut pentru:\n%s"
 
 #: src/atbcmder/ui/archive_dlg.py:233 src/atbcmder/ui/archive_dlg.py:450
 msgid "Archive to extract:"
-msgstr ""
+msgstr "Arhiva de extras:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Archives"
-msgstr ""
+msgstr "Arhive"
 
 #: src/atbcmder/ui/archive_dlg.py:319
 msgid ""
@@ -1301,14 +1301,14 @@ msgstr "Sigur doriți să încheiați procesul „%1” (PID: %2)?"
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
-msgstr ""
+msgstr "Argumente:"
 
 msgid "Arrow"
 msgstr "Săgeată"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Ascending"
-msgstr ""
+msgstr "Crescător"
 
 #: src/atbcmder/ui/copy_dialog.py:142 src/atbcmder/ui/copy_dialog.py:150
 #: src/atbcmder/ui/copy_dialog.py:156
@@ -1352,12 +1352,12 @@ msgstr "Atribute"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: src/atbcmder/ui/audio_player_dialog.py:77
 #: src/atbcmder/ui/audio_player_dialog.py:396
 msgid "Audio Player"
-msgstr ""
+msgstr "Player audio"
 
 #: src/atbcmder/ui/main_window.py:2922
 msgid "Audio Playing"
@@ -1410,7 +1410,7 @@ msgstr "Indentare automată"
 
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
-msgstr ""
+msgstr "Copiază automat selecția"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:112
 #: src/atbcmder/ui/universal_viewer/status_bar.py:260
@@ -1421,7 +1421,7 @@ msgstr "Detectare automată"
 
 #: src/atbcmder/ui/dialogs.py:252 src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
-msgstr ""
+msgstr "Redenumire automată"
 
 msgid "Auto-rename existing file failed: "
 msgstr "Redenumirea automată a fișierului existent a eșuat:"
@@ -1430,11 +1430,11 @@ msgstr "Redenumirea automată a fișierului existent a eșuat:"
 #: src/atbcmder/ui/options/page_operations.py:40
 #: src/atbcmder/ui/options/page_operations.py:137
 msgid "Auto-rename target"
-msgstr ""
+msgstr "Redenumește automat destinația"
 
 #: src/atbcmder/ui/options/page_viewer.py:159
 msgid "Auto-rotate by EXIF"
-msgstr ""
+msgstr "Rotire automată după EXIF"
 
 #: src/atbcmder/ui/options/page_plugins.py:105
 msgid "Auto-tweak plugins on startup"
@@ -1453,7 +1453,7 @@ msgstr "Medie"
 
 #: src/atbcmder/ui/options/page_fileview.py:128
 msgid "Average mode"
-msgstr ""
+msgstr "Mod mediere"
 
 #: src/atbcmder/ui/options/page_fileview.py:139
 msgid "Average mode padding factor:"
@@ -1461,7 +1461,7 @@ msgstr "Factor mediu de umplere a modului:"
 
 #: src/atbcmder/ui/main_window.py:5540
 msgid "Average size: %d bytes"
-msgstr ""
+msgstr "Dimensiune medie: %d octeți"
 
 msgid "B"
 msgstr "B"
@@ -1483,21 +1483,21 @@ msgstr "Fundal și operațiuni..."
 
 #: src/atbcmder/ui/queue_viewer.py:39 src/atbcmder/ui/queue_viewer.py:118
 msgid "Background Operations"
-msgstr ""
+msgstr "Operații în fundal"
 
 msgid "Background file copies and operations will appear here."
 msgstr "Copiile și operațiunile fișierelor de fundal vor apărea aici."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:11
 msgid "Backup"
-msgstr ""
+msgstr "Copie de rezervă"
 
 msgid "Backup Destination"
 msgstr "Destinație de rezervă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:106
 msgid "Backup Files"
-msgstr ""
+msgstr "Fișiere de rezervă"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:12
 msgid "BackupRestore"
@@ -1509,7 +1509,7 @@ msgstr "Fișiere bară (*.bar);;Toate fișierele (*)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:169
 msgid "Bar size:"
-msgstr ""
+msgstr "Dimensiunea barei:"
 
 msgid ""
 "Batch rename multiple files using numbered sequences, string rep"
@@ -1607,7 +1607,7 @@ msgstr "Început (numele trebuie să înceapă cu primul caracter introdus)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 msgid "Benchmark"
-msgstr ""
+msgstr "Test de performanță"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "Modul de comparare binar: editarea și îmbinarea sunt dezactivate."
@@ -1623,7 +1623,7 @@ msgstr "Fișierele binare diferă (prima diferență la offset de octeți %d)"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
-msgstr ""
+msgstr "Indentare bloc:"
 
 msgid "Blue"
 msgstr "Albastru"
@@ -1631,7 +1631,7 @@ msgstr "Albastru"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:300
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:991
 msgid "Bookmarks"
-msgstr ""
+msgstr "Marcaje"
 
 msgid "Both"
 msgstr "ambele"
@@ -1652,7 +1652,7 @@ msgstr "Vedere pe scurt"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:109
 msgid "Brief View Mode"
-msgstr ""
+msgstr "Mod de vizualizare compactă"
 
 #: src/atbcmder/ui/main_window.py:1490
 #: src/atbcmder/core/commands/dummy_i18n.py:14
@@ -1661,7 +1661,7 @@ msgstr "Pe scurt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:196
 msgid "Browse network shares"
-msgstr ""
+msgstr "Răsfoiește partajările din rețea"
 
 msgid "Browse..."
 msgstr "Răsfoiește..."
@@ -1680,6 +1680,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Browserul s-a deschis. Acordă accesul în browser pentru a autori"
+"za ATBCmder."
 
 msgid "Browse…"
 msgstr "Răsfoiți..."
@@ -1689,15 +1691,15 @@ msgstr "Perie:"
 
 #: src/atbcmder/ui/options/page_operations.py:162
 msgid "Buffer size (bytes):"
-msgstr ""
+msgstr "Dimensiune buffer (octeți):"
 
 #: src/atbcmder/ui/main_window.py:5390
 msgid "Building Flat View..."
-msgstr ""
+msgstr "Se construiește vizualizarea plată..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
-msgstr ""
+msgstr "Configurarea barei de butoane"
 
 msgid "Buy Lifetime License"
 msgstr "Cumpărați licență pe viață"
@@ -1707,11 +1709,11 @@ msgstr "Cumpărați Pro..."
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "By archive format"
-msgstr ""
+msgstr "După formatul arhivei"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "By plugin"
-msgstr ""
+msgstr "După modul"
 
 #~ msgid "C&onfiguration"
 #~ msgstr "C&onfigurare"
@@ -1753,7 +1755,7 @@ msgstr "Fișiere CSV (*.csv);;Raport text (*.txt);;Toate fișierele (*)"
 
 #: src/atbcmder/ui/checksum_dlg.py:109 src/atbcmder/ui/checksum_dlg.py:261
 msgid "Calculate"
-msgstr ""
+msgstr "Calculează"
 
 #: src/atbcmder/ui/main_window.py:1248
 msgid "Calculate &Occupied Space"
@@ -1765,29 +1767,29 @@ msgstr "Calculează &suma de control..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:110
 msgid "Calculate File Checksums"
-msgstr ""
+msgstr "Calculează sumele de control ale fișierelor"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:27
 msgid "Calculate Space"
-msgstr ""
+msgstr "Calculează spațiul ocupat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:15
 msgid "Calculate checksum"
-msgstr ""
+msgstr "Calculează suma de control"
 
 msgid "Calculate selected directory space"
 msgstr "Calculați spațiul de director selectat"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate space"
-msgstr ""
+msgstr "Calculează spațiul ocupat"
 
 msgid "Calculate space occupied by directories"
 msgstr "Calculați spațiul ocupat de directoare"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate statistics"
-msgstr ""
+msgstr "Calculează statisticile"
 
 #: src/atbcmder/core/stream_copy_worker.py:225
 msgid "Calculating files..."
@@ -1821,15 +1823,15 @@ msgstr "Anulează Închidere"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:111
 msgid "Cancel Copy Operation"
-msgstr ""
+msgstr "Anulează copierea"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:148
 msgid "Cancel Copy Progress"
-msgstr ""
+msgstr "Anulează copierea în curs"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:112
 msgid "Cancel Current File Operation"
-msgstr ""
+msgstr "Anulează operația curentă cu fișiere"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:113
 msgid "Cancel File Search"
@@ -1837,7 +1839,7 @@ msgstr "Anulați căutarea fișierelor"
 
 #: src/atbcmder/ui/queue_viewer.py:68
 msgid "Cancel Task"
-msgstr ""
+msgstr "Anulează sarcina"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:16
 msgid "CancelCopy"
@@ -1855,14 +1857,14 @@ msgstr "CancelFileSearch"
 #: src/atbcmder/ui/sync_dirs_dlg.py:237 src/atbcmder/ui/split_link_dlg.py:65
 #: src/atbcmder/ui/split_link_dlg.py:130
 msgid "Cancelled."
-msgstr ""
+msgstr "Anulat."
 
 msgid "Cancelling..."
 msgstr "Anulare..."
 
 #: src/atbcmder/ui/dialogs.py:214
 msgid "Cancelling... Please wait."
-msgstr ""
+msgstr "Se anulează... Așteaptă."
 
 msgid "Cannot access this item"
 msgstr "Acest element nu poate fi accesat"
@@ -1930,7 +1932,7 @@ msgstr "Captură instantaneu (S)"
 
 #: src/atbcmder/ui/multi_rename.py:114 src/atbcmder/ui/multi_rename.py:333
 msgid "Case Conversion"
-msgstr ""
+msgstr "Conversie majuscule/minuscule"
 
 #: src/atbcmder/ui/quick_search_overlay.py:45
 #: src/atbcmder/ui/multi_rename.py:100 src/atbcmder/ui/multi_rename.py:332
@@ -1939,11 +1941,11 @@ msgstr "Sensibil la Majuscule"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:451
 msgid "Case Sensitive Sorting"
-msgstr ""
+msgstr "Sortare sensibilă la majuscule"
 
 #: src/atbcmder/ui/search_dlg.py:83 src/atbcmder/ui/search_dlg.py:266
 msgid "Case sensitive content search"
-msgstr ""
+msgstr "Căutare în conținut sensibilă la majuscule"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:68
 #: src/atbcmder/ui/universal_viewer/search_bar.py:177
@@ -1955,7 +1957,7 @@ msgstr "Căutare sensibilă la majuscule"
 
 #: src/atbcmder/ui/options/page_fileview.py:112
 msgid "Case sensitive sorting"
-msgstr ""
+msgstr "Sortare sensibilă la majuscule"
 
 msgid "Category"
 msgstr "categorie"
@@ -1984,7 +1986,7 @@ msgstr "Schimbați atributele fișierului"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:119
 msgid "Change Panel Root Directory"
-msgstr ""
+msgstr "Schimbă dosarul rădăcină al panoului"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:19
 msgid "Change directory"
@@ -1992,15 +1994,15 @@ msgstr "Schimbați directorul"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:20
 msgid "Change to home directory"
-msgstr ""
+msgstr "Mergi în dosarul personal"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:21
 msgid "Change to parent"
-msgstr ""
+msgstr "Mergi în dosarul părinte"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:22
 msgid "Change to root"
-msgstr ""
+msgstr "Mergi în dosarul rădăcină"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:23
 msgid "ChangeFileAttr"
@@ -2012,7 +2014,7 @@ msgstr "ChangePanelRoot"
 
 #: src/atbcmder/ui/options/page_language.py:52
 msgid "Changes apply immediately. Switch back anytime here."
-msgstr ""
+msgstr "Modificările se aplică imediat. Poți reveni oricând de aici."
 
 msgid "Change…"
 msgstr "Schimbați…"
@@ -2301,7 +2303,7 @@ msgid "Cloud"
 msgstr "nor"
 
 msgid "Cloud Drive"
-msgstr ""
+msgstr "Spațiu cloud"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -2832,14 +2834,14 @@ msgstr "Confirmați:"
 #~ msgstr "Conflict"
 
 msgid "Conflict (%s)"
-msgstr ""
+msgstr "Conflict (%s)"
 
 msgid "Conflict (same time, different content)"
 msgstr "Conflict (același timp, conținut diferit)"
 
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
-msgstr ""
+msgstr "Rezolvarea conflictelor"
 
 msgid "Congratulations!"
 msgstr "Felicitări!"
@@ -2864,7 +2866,7 @@ msgstr "Conectați-vă la Google Drive"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:288
 msgid "Connect to Network Drive"
-msgstr ""
+msgstr "Conectează-te la o unitate de rețea"
 
 #: src/atbcmder/ui/network_connection_dialog.py:54
 msgid "Connect to Network Server"
@@ -2872,11 +2874,11 @@ msgstr "Conectați-vă la serverul de rețea"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:372
 msgid "Connect to SFTP Server"
-msgstr ""
+msgstr "Conectează-te la un server SFTP"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:374
 msgid "Connect to Samba Share"
-msgstr ""
+msgstr "Conectează-te la o partajare Samba"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:284
 msgid "Connect to Samba share"
@@ -2901,7 +2903,7 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
 msgid "Connection '%s' saved."
-msgstr ""
+msgstr "Conexiunea „%s” a fost salvată."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:100
 msgid "Connection Details"
@@ -2955,7 +2957,7 @@ msgstr "Copiază"
 
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
-msgstr ""
+msgstr "Copiază (în clipboard)"
 
 msgid "Copy All"
 msgstr "Copiați tot"
@@ -2965,7 +2967,7 @@ msgstr "Copiați totul în Clipboard"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
-msgstr ""
+msgstr "Buffer de copiere"
 
 msgid "Copy Cell Value"
 msgstr "Copiați valoarea celulei"
@@ -2975,7 +2977,7 @@ msgstr "Copiați DDL (schemă)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:139
 msgid "Copy File Details"
-msgstr ""
+msgstr "Copiază detaliile fișierului"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:141
 msgid "Copy File Name to Clipboard"
@@ -2999,7 +3001,7 @@ msgstr "Copiați numele complete în Clipboard"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:144
 msgid "Copy Full Path"
-msgstr ""
+msgstr "Copiază calea completă"
 
 #: src/atbcmder/ui/main_window.py:1388
 msgid "Copy Full Paths to Clipboard"
@@ -3023,11 +3025,11 @@ msgstr "Copiați numele"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:145
 msgid "Copy Names"
-msgstr ""
+msgstr "Copiază numele"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:146
 msgid "Copy Names to Clipboard"
-msgstr ""
+msgstr "Copiază numele în clipboard"
 
 msgid "Copy Path"
 msgstr "Copiați calea"
@@ -3037,7 +3039,7 @@ msgstr "Copiați calea (%s)"
 
 #: src/atbcmder/ui/main_window.py:3844 src/atbcmder/ui/main_window.py:3859
 msgid "Copy Progress"
-msgstr ""
+msgstr "Progresul copierii"
 
 msgid "Copy Right -> Left (%d %s)"
 msgstr "Copiați la dreapta -> la stânga (%d %s)"
@@ -3051,15 +3053,15 @@ msgstr "Copiați panoul din dreapta"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:33
 msgid "Copy Right To Left"
-msgstr ""
+msgstr "Copiază din dreapta în stânga"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:34
 msgid "Copy Same Panel"
-msgstr ""
+msgstr "Copiază în același panou"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:261
 msgid "Copy Selected File Names"
-msgstr ""
+msgstr "Copiază numele fișierelor selectate"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:151
 msgid "Copy Selected to Clipboard"
@@ -3174,7 +3176,7 @@ msgstr "Copiați %s selectat?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
-msgstr ""
+msgstr "Copiază fișierele selectate"
 
 msgid "Copy selected files and folders to destination panel."
 msgstr "Copiați fișierele și folderele selectate în panoul de destinație."
@@ -3376,7 +3378,7 @@ msgstr "numără"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:35
 msgid "Count Directory Content"
-msgstr ""
+msgstr "Numără conținutul dosarului"
 
 #: src/atbcmder/ui/multi_rename.py:59 src/atbcmder/ui/multi_rename.py:326
 msgid "Counter Settings"
@@ -3397,7 +3399,7 @@ msgstr "Creați link la fișier"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:234
 msgid "Create Hard Link"
-msgstr ""
+msgstr "Creează o legătură fizică"
 
 msgid "Create New Folder"
 msgstr "Creați un dosar nou"
@@ -3419,7 +3421,7 @@ msgstr "Creați un director nou la calea curentă."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
-msgstr ""
+msgstr "Creează și editează un fișier nou"
 
 msgid "Create and edit new file"
 msgstr "Creați și editați un fișier nou"
@@ -3437,7 +3439,7 @@ msgstr "Creați director (F7 / Fn+F7 pe macOS)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:109
 msgid "Create file link"
-msgstr ""
+msgstr "Creează o legătură către fișier"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:140
 msgid "Create hard link"
@@ -3461,7 +3463,7 @@ msgstr "Creați o arhivă separată pentru fiecare fișier/dosar selectat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
-msgstr ""
+msgstr "Creează o legătură simbolică"
 
 #: src/atbcmder/ui/options/page_log.py:164
 msgid "Create/Delete directories"
@@ -3477,7 +3479,7 @@ msgstr "Creat:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:100
 msgid "Creator:"
-msgstr ""
+msgstr "Autor:"
 
 msgid "Credential Encryption (Optional)"
 msgstr "Criptarea acreditărilor (opțional)"
@@ -4027,7 +4029,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:103
 msgid "Disconnect FTP"
-msgstr ""
+msgstr "Deconectează FTP"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:125
 msgid "Disconnect Google Drive"
@@ -4144,7 +4146,7 @@ msgstr "Afișați miniaturile fotografiilor și media într-o grilă adaptivă."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
-msgstr ""
+msgstr "Execută orice comandă cm_"
 
 msgid "Do nothing"
 msgstr "Nu face nimic"
@@ -4206,11 +4208,11 @@ msgstr "Faceți dublu clic pentru a edita"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Dublu clic pentru a egaliza înălțimea panourilor (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Dublu clic pentru a egaliza lățimea panourilor (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4378,7 +4380,7 @@ msgstr "Duplicate"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Duplică fila"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
@@ -4386,15 +4388,15 @@ msgstr "Fișierul EPUB nu a fost găsit: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr ""
+msgstr "Timp rămas: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Timp rămas: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
-msgstr ""
+msgstr "Timp rămas: indisponibil"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:124
 #: src/atbcmder/ui/universal_viewer/image_panel.py:215
@@ -4433,7 +4435,7 @@ msgstr "Editați asocierea fișierelor"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:38
 msgid "Edit Find"
-msgstr ""
+msgstr "Caută"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:39
 msgid "Edit Find Next"
@@ -4441,7 +4443,7 @@ msgstr "Editare Găsiți Următorul"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:40
 msgid "Edit Find Previous"
-msgstr ""
+msgstr "Caută înapoi"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:852
 msgid "Edit Hotkey"
@@ -4449,15 +4451,15 @@ msgstr "Editare tastă rapidă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:180
 msgid "Edit Script"
-msgstr ""
+msgstr "Editează scriptul"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:41
 msgid "Edit Select All"
-msgstr ""
+msgstr "Selectează tot"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:178
 msgid "Edit as Plain Text"
-msgstr ""
+msgstr "Editează ca text simplu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:79
 msgid "Edit file"
@@ -4518,7 +4520,7 @@ msgstr "EditareAnulați"
 #: src/atbcmder/ui/editor/window.py:316
 #: src/atbcmder/ui/editor/window.py:1084
 msgid "Editor"
-msgstr ""
+msgstr "Editor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
@@ -4529,7 +4531,7 @@ msgstr "Editează..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:88
 msgid "Eject"
-msgstr ""
+msgstr "Scoate"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:183
 msgid "Eject Disk"
@@ -4537,7 +4539,7 @@ msgstr "Scoateți discul"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:182
 msgid "Eject Media"
-msgstr ""
+msgstr "Scoate suportul"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:89
 msgid "EjectDisk"
@@ -4977,7 +4979,7 @@ msgstr "Au exportat %d articole cu succes în:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
-msgstr ""
+msgstr "Ext"
 
 #: src/atbcmder/ui/main_window.py:2045
 msgid "Extension"
@@ -5068,7 +5070,7 @@ msgid "F3 View"
 msgstr "Vizualizare F3"
 
 msgid "F3 View, F4 Edit"
-msgstr ""
+msgstr "F3 Vizualizează, F4 Editează"
 
 #: src/atbcmder/ui/main_window.py:2093
 msgid "F4 Edit"
@@ -5248,7 +5250,7 @@ msgid "Feed to &listbox"
 msgstr "Aprovizionează caseta cu &liste"
 
 msgid "Feed to Listbox"
-msgstr ""
+msgstr "Trimite în panoul de rezultate"
 
 #~ msgid "Feed to listbox"
 #~ msgstr "Exportă în listă"
@@ -5312,7 +5314,7 @@ msgstr "Configurare operațiuni cu fișiere"
 
 #: src/atbcmder/ui/options/page_operations.py:23
 msgid "File Ops"
-msgstr ""
+msgstr "Operații cu fișiere"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:600
 msgid "File Panel"
@@ -5711,7 +5713,7 @@ msgstr "Înălțimea potrivită"
 #: src/atbcmder/ui/universal_viewer/image_panel.py:190
 #: src/atbcmder/ui/universal_viewer/image_panel.py:323
 msgid "Fit to Window"
-msgstr ""
+msgstr "Potrivește în fereastră"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:204
@@ -5790,7 +5792,7 @@ msgstr "Concentrează-te pe cel mai sigur"
 
 #: src/atbcmder/ui/main_window.py:2072 src/atbcmder/core/tree_model.py:163
 msgid "Folder"
-msgstr ""
+msgstr "Dosar"
 
 #: src/atbcmder/ui/permission_onboarding.py:141
 msgid "Folder Access Granted ✓"
@@ -5845,7 +5847,7 @@ msgstr "Dimensiunea fontului:"
 #: src/atbcmder/ui/options/page_viewer.py:147
 #: src/atbcmder/ui/options/page_editor.py:113
 msgid "Font:"
-msgstr ""
+msgstr "Font:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Fonts"
@@ -6296,7 +6298,7 @@ msgstr "H:"
 
 #: src/atbcmder/ui/main_window.py:3584
 msgid "Hard Link"
-msgstr ""
+msgstr "Legătură fizică"
 
 #: src/atbcmder/ui/checksum_dlg.py:87 src/atbcmder/ui/checksum_dlg.py:258
 msgid "Hash Algorithm:"
@@ -6312,7 +6314,7 @@ msgstr "Hashing finalizat."
 
 #: src/atbcmder/ui/checksum_dlg.py:149
 msgid "Hashing: %s"
-msgstr ""
+msgstr "Se calculează suma de control: %s"
 
 msgid "Heal"
 msgstr "Vindecă"
@@ -6596,12 +6598,12 @@ msgstr "Selectare indentare"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
-msgstr ""
+msgstr "Index"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
 msgid "Info"
-msgstr ""
+msgstr "Informații"
 
 #: src/atbcmder/ui/dialogs.py:77 src/atbcmder/ui/dialogs.py:119
 msgid "Initializing..."
@@ -7034,12 +7036,12 @@ msgstr "Interval de sincronizare live:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Rd %d, Col %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Rd %d/%d, Col %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7256,7 +7258,7 @@ msgstr "Conectare unitate de rețea"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr ""
+msgstr "Marchează"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
@@ -7315,7 +7317,7 @@ msgstr "Debifați MarkExtension"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:177
 msgid "MarkMarkAll minus"
-msgstr ""
+msgstr "Marchează tot (minus)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
@@ -7411,7 +7413,7 @@ msgstr "Maximizați fereastra"
 
 #: src/atbcmder/ui/archive_dlg.py:278 src/atbcmder/ui/archive_dlg.py:467
 msgid "Maximum"
-msgstr ""
+msgstr "Maxim"
 
 #: src/atbcmder/ui/options/page_log.py:149
 msgid "Maximum log file count"
@@ -7509,7 +7511,7 @@ msgstr "Testarea modelului API a reușit."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:194
 msgid "Model:"
-msgstr ""
+msgstr "Model:"
 
 #: src/atbcmder/core/fs_model.py:72
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -7545,7 +7547,7 @@ msgid "Mosaic"
 msgstr "Mozaic"
 
 msgid "Mount Point"
-msgstr ""
+msgstr "Punct de montare"
 
 msgid "Mounted Volume"
 msgstr "Volum montat"
@@ -8018,7 +8020,7 @@ msgstr "Fără istoric de comandă semantică"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:454
 msgid "No Sorting"
-msgstr ""
+msgstr "Fără sortare"
 
 msgid "No Subject"
 msgstr "Fără subiect"
@@ -8129,7 +8131,7 @@ msgstr "Niciun sistem de fișiere disponibil."
 
 #: src/atbcmder/ui/main_window.py:5439
 msgid "No filter is active"
-msgstr ""
+msgstr "Niciun filtru activ"
 
 msgid "No leftover remnant files were found for this application."
 msgstr "Nu s-au găsit fișiere rămase rămase pentru această aplicație."
@@ -8164,7 +8166,7 @@ msgstr "Nu au fost găsite seturi de file salvate."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:364
 msgid "No sorting"
-msgstr ""
+msgstr "Fără sortare"
 
 msgid "No special cleanup recommendations for this directory."
 msgstr "Nu există recomandări speciale de curățare pentru acest director."
@@ -8179,32 +8181,32 @@ msgstr "Nu pentru toate"
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
 msgid "No track selected"
-msgstr ""
+msgstr "Nicio pistă selectată"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "NoFilter"
 
 msgid "Nominal"
-msgstr ""
+msgstr "Normală"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
 msgstr "Niciuna"
 
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: src/atbcmder/ui/archive_dlg.py:275 src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
-msgstr ""
+msgstr "Normal (Deflate)"
 
 msgid "Not Authorized"
 msgstr "Neautorizat"
 
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
-msgstr ""
+msgstr "Indisponibil"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8233,7 +8235,7 @@ msgstr "Observați"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8263,7 +8265,7 @@ msgstr "OK"
 
 #: src/atbcmder/ui/main_window.py:3652
 msgid "Occupied Space"
-msgstr ""
+msgstr "Spațiu ocupat"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -8277,15 +8279,15 @@ msgid "Off"
 msgstr "Oprit"
 
 msgid "Offset: %.1f MB / %.1f MB"
-msgstr ""
+msgstr "Poziție: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
-msgstr ""
+msgstr "Poziție: 0"
 
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "Old Name"
-msgstr ""
+msgstr "Nume vechi"
 
 msgid "Old system diagnostics and application log files"
 msgstr ""
@@ -8325,7 +8327,7 @@ msgstr "Deschide Dosarul într-o &Filă Nouă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:67
 msgid "Open Archive"
-msgstr ""
+msgstr "Deschide arhiva"
 
 #: src/atbcmder/ui/checksum_dlg.py:187
 msgid "Open Checksum File"
@@ -8344,7 +8346,7 @@ msgstr "Deschide monitorul detaliat..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:302
 msgid "Open Drive Selection"
-msgstr ""
+msgstr "Deschide selecția unităților"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:250
 msgid "Open File in Left Panel"
@@ -8352,7 +8354,7 @@ msgstr "Deschideți fișierul în panoul din stânga"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:368
 msgid "Open File in Right Panel"
-msgstr ""
+msgstr "Deschide fișierul în panoul din dreapta"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:300
 msgid "Open File/Directory"
@@ -8367,7 +8369,7 @@ msgstr "Deschideți Full System Monitor →"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:248
 msgid "Open Internal Viewer"
-msgstr ""
+msgstr "Deschide vizualizatorul intern"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:290
 #: src/atbcmder/ui/options/page_hotkeys.py:304
@@ -8852,11 +8854,11 @@ msgstr "Împachetează fișiere"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:341
 msgid "Pack Files into Archive"
-msgstr ""
+msgstr "Arhivează fișierele"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:251
 msgid "Pack files into archive"
-msgstr ""
+msgstr "Arhivează fișierele"
 
 #: src/atbcmder/ui/main_window.py:1969
 msgid "Pack here..."
@@ -8882,11 +8884,11 @@ msgstr "Programe de împachetat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:252
 msgid "Packer configuration"
-msgstr ""
+msgstr "Configurarea arhivatoarelor"
 
 #: src/atbcmder/ui/archive_dlg.py:376
 msgid "Packing files..."
-msgstr ""
+msgstr "Se arhivează fișierele..."
 
 msgid "Page %d / %d"
 msgstr "Pagina %d / %d"
@@ -8938,14 +8940,14 @@ msgstr "Lipește"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:69
 msgid "Paste From Clipboard"
-msgstr ""
+msgstr "Lipește din clipboard"
 
 msgid "Paste as move"
 msgstr "Lipiți ca mișcare"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:177
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "Lipește din clipboard"
 
 msgid "Paste from clipboard"
 msgstr "Lipiți din clipboard"
@@ -8963,12 +8965,12 @@ msgid "Path Not Found"
 msgstr "Calea nu a fost găsită"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Calea există și nu este un dosar: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
 msgid "Path relative to:"
-msgstr ""
+msgstr "Cale relativă la:"
 
 msgid "Path to private key (~/.ssh/id_rsa, optional)"
 msgstr "Calea către cheia privată (~/.ssh/id_rsa, opțional)"
@@ -8997,7 +8999,7 @@ msgstr "Pauză"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:343
 msgid "Pause Copy Operation"
-msgstr ""
+msgstr "Întrerupe copierea"
 
 msgid "Pause Monitoring"
 msgstr "Întrerupeți monitorizarea"
@@ -9012,7 +9014,7 @@ msgstr "Pauzat"
 
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
-msgstr ""
+msgstr "Întrerupt."
 
 msgid ""
 "Perform byte-by-byte content comparison; slower, but catches dif"
@@ -9049,7 +9051,7 @@ msgstr "Permisiuni"
 #: src/atbcmder/ui/quick_view_panel.py:112
 #: src/atbcmder/ui/quick_view_panel.py:266
 msgid "Permissions (UNIX)"
-msgstr ""
+msgstr "Permisiuni (UNIX)"
 
 msgid "Placement:"
 msgstr "Plasare:"
@@ -9072,7 +9074,7 @@ msgstr "Redare/Pauză (Spațiu)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:495
 msgid "Play Wave File"
-msgstr ""
+msgstr "Redă fișierul WAV"
 
 #: src/atbcmder/ui/audio_player_dialog.py:194
 #: src/atbcmder/ui/audio_player_dialog.py:398
@@ -9158,7 +9160,7 @@ msgstr "Interval de sondare (secunde):"
 #: src/atbcmder/ui/connection_manager_dialog.py:130
 #: src/atbcmder/ui/network_connection_dialog.py:85
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 msgid "Portrait Beautify"
 msgstr "Portret Înfrumuseța"
@@ -9172,7 +9174,7 @@ msgstr "Caseta de dialog Preferințe, Salvare setări, Salvare poziție"
 
 #: src/atbcmder/ui/main_window.py:1778
 msgid "Preferences..."
-msgstr ""
+msgstr "Preferințe..."
 
 msgid "Presentation contains no slides."
 msgstr "Prezentarea nu conține diapozitive."
@@ -9231,7 +9233,7 @@ msgstr "Previzualizare (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
-msgstr ""
+msgstr "Previzualizarea conținutului:"
 
 msgid "Preview Text:"
 msgstr "Previzualizare text:"
@@ -9294,7 +9296,7 @@ msgstr "Potrivire anterioară (Shift+F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:256
 msgid "Previous tab"
-msgstr ""
+msgstr "Fila anterioară"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:257
 msgid "Previous tab (Ctrl)"
@@ -9365,7 +9367,7 @@ msgstr "Proprietăți - %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:306
 msgid "Properties / attributes"
-msgstr ""
+msgstr "Proprietăți / atribute"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
@@ -9380,7 +9382,7 @@ msgstr "Date protejate"
 #: src/atbcmder/ui/connection_manager_dialog.py:122
 #: src/atbcmder/ui/network_connection_dialog.py:83
 msgid "Protocol:"
-msgstr ""
+msgstr "Protocol:"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:193
 msgid "Provider:"
@@ -9433,11 +9435,11 @@ msgstr "Filtru rapid"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:352
 msgid "Quick Filter: Check All"
-msgstr ""
+msgstr "Filtru rapid: bifează tot"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:353
 msgid "Quick Filter: Uncheck All"
-msgstr ""
+msgstr "Filtru rapid: debifează tot"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:354
 msgid "Quick Options Menu"
@@ -9460,7 +9462,7 @@ msgstr "Căutare rapidă: bifează toate"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:357
 msgid "Quick Search: Uncheck All"
-msgstr ""
+msgstr "Căutare rapidă: debifează tot"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:261
 msgid "Quick filter"
@@ -9468,7 +9470,7 @@ msgstr "Filtru rapid"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:264
 msgid "Quick options"
-msgstr ""
+msgstr "Opțiuni rapide"
 
 msgid "Quick path navigation & history"
 msgstr "Navigare rapidă și istoric"
@@ -9559,7 +9561,7 @@ msgstr "Gata de scanare"
 #: src/atbcmder/ui/split_link_dlg.py:217
 #: src/atbcmder/ui/split_link_dlg.py:367
 msgid "Ready."
-msgstr ""
+msgstr "Gata."
 
 msgid "Ready. Click 'Compare' to inspect directories."
 msgstr "Gata. Faceți clic pe „Comparare” pentru a inspecta directoarele."
@@ -9619,7 +9621,7 @@ msgstr "Reface"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
-msgstr ""
+msgstr "Refă ultima acțiune"
 
 #: src/atbcmder/ui/main_window.py:2034
 msgid "Refresh"
@@ -9627,11 +9629,11 @@ msgstr "Reîmprospătați"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:359
 msgid "Refresh Active Panel"
-msgstr ""
+msgstr "Reîmprospătează panoul activ"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
-msgstr ""
+msgstr "Reîmprospătează dosarele favorite"
 
 msgid "Refresh Interval"
 msgstr "Interval de reîmprospătare"
@@ -9641,18 +9643,18 @@ msgstr "Actualizează lista"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:360
 msgid "Refresh Network Drive"
-msgstr ""
+msgstr "Reîmprospătează unitatea de rețea"
 
 msgid "Refresh Panel"
 msgstr "Panoul de reîmprospătare"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
-msgstr ""
+msgstr "Reîmprospătează arborele"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:361
 msgid "Refresh Without Clearing Selection"
-msgstr ""
+msgstr "Reîmprospătează fără a pierde selecția"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:18
 msgid "Refresh file list"
@@ -9663,11 +9665,11 @@ msgstr "Actualizează lista de fișiere (F9 / Fn+F9 pe macOS)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:270
 msgid "Refresh network connections"
-msgstr ""
+msgstr "Reîmprospătează conexiunile de rețea"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:269
 msgid "Refresh panel"
-msgstr ""
+msgstr "Reîmprospătează panoul"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:271
 msgid "RefreshNoClear"
@@ -9679,7 +9681,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Regex"
 
 msgid "Regular Expression"
 msgstr "Expresia regulată"
@@ -9690,7 +9692,7 @@ msgstr "rudă"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
 msgid "Relative Path"
-msgstr ""
+msgstr "Cale relativă"
 
 #: src/atbcmder/ui/main_window.py:1797
 msgid "Release &Notes"
@@ -9725,7 +9727,7 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1707
 msgid "Reload the last Favorite Tabs loaded"
-msgstr ""
+msgstr "Reîncarcă ultimele file favorite încărcate"
 
 #~ msgid "Remember password"
 #~ msgstr "Amintiți-vă parola"
@@ -10390,7 +10392,7 @@ msgstr "S-a salvat %s"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:263
 msgid "Saved Connections"
-msgstr ""
+msgstr "Conexiuni salvate"
 
 msgid "Scale:"
 msgstr "Scara:"
@@ -10468,7 +10470,7 @@ msgstr "Manager de scripturi"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:292
 msgid "Script manager"
-msgstr ""
+msgstr "Manager de scripturi"
 
 #: src/atbcmder/ui/viewer.py:117 src/atbcmder/ui/options/page_hotkeys.py:74
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:268
@@ -10535,7 +10537,7 @@ msgstr "Căutarea s-a încheiat. %d %s găsit."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:205
 msgid "Search for Files"
-msgstr ""
+msgstr "Caută fișiere"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:111
 msgid "Search for files"
@@ -10624,7 +10626,7 @@ msgstr "Cauta..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:593
 msgid "Secondary Shortcut"
-msgstr ""
+msgstr "Scurtătură secundară"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:855
 msgid "Secondary Shortcut:"
@@ -10959,7 +10961,7 @@ msgstr "Selectați toate elementele din panoul curent"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:257
 msgid "Select by Attributes"
-msgstr ""
+msgstr "Selectează după atribute"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:258
 msgid "Select by Content"
@@ -10967,7 +10969,7 @@ msgstr "Selectați după conținut"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:259
 msgid "Select by Date"
-msgstr ""
+msgstr "Selectează după dată"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:265
 msgid "Select by Extension (Check)"
@@ -10979,7 +10981,7 @@ msgstr "Selectați după extensie (debifați)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:260
 msgid "Select by Size"
-msgstr ""
+msgstr "Selectează după dimensiune"
 
 #: src/atbcmder/ui/copy_dialog.py:325
 msgid "Select destination"
@@ -10993,14 +10995,14 @@ msgstr "Selectați executabilul"
 #: src/atbcmder/ui/options/page_log.py:150
 #: src/atbcmder/ui/options/page_log.py:195
 msgid "Select log file"
-msgstr ""
+msgstr "Alege fișierul jurnal"
 
 msgid "Select network connection to disconnect:"
 msgstr "Selectați conexiunea la rețea pentru a vă deconecta:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:297
 msgid "Select or deselect file"
-msgstr ""
+msgstr "Selectează sau deselectează fișierul"
 
 #~ msgid "Select program"
 #~ msgstr "Select program"
@@ -11047,11 +11049,11 @@ msgstr "Selectie"
 
 #: src/atbcmder/ui/main_window.py:5486
 msgid "Selection cleared"
-msgstr ""
+msgstr "Selecția a fost golită"
 
 #: src/atbcmder/ui/main_window.py:5492
 msgid "Selection inverted"
-msgstr ""
+msgstr "Selecția a fost inversată"
 
 #: src/atbcmder/ui/semantic_help_dialog.py:29
 msgid "Semantic Command Help"
@@ -11059,7 +11061,7 @@ msgstr "Ajutor pentru comandă semantică"
 
 #: src/atbcmder/ui/main_window.py:5465
 msgid "Semantic Command History"
-msgstr ""
+msgstr "Istoricul comenzilor semantice"
 
 #: src/atbcmder/ui/main_window.py:5251
 #: src/atbcmder/ui/options/page_semantic_filter.py:185
@@ -11067,7 +11069,7 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotkeys.py:389
 #: src/atbcmder/core/commands/dummy_i18n.py:299
 msgid "Semantic Filter"
-msgstr ""
+msgstr "Filtru semantic"
 
 #: src/atbcmder/ui/main_window.py:5578
 msgid "Semantic Filter cancelled after navigation"
@@ -11075,7 +11077,7 @@ msgstr "Filtrul semantic a fost anulat după navigare"
 
 #: src/atbcmder/ui/main_window.py:5355
 msgid "Semantic Filter closed"
-msgstr ""
+msgstr "Filtrul semantic a fost închis"
 
 #: src/atbcmder/ui/main_window.py:5240
 msgid "Semantic Filter is disabled in Preferences"
@@ -11099,7 +11101,7 @@ msgstr "Semantică: %s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:390
 msgid "Send Selected via Email"
-msgstr ""
+msgstr "Trimite selecția prin e-mail"
 
 msgid ""
 "Send all search results into the active file panel as a virtual "
@@ -11118,7 +11120,7 @@ msgstr "Sensibilă"
 
 #: src/atbcmder/ui/options/page_toolbar.py:239
 msgid "Separator"
-msgstr ""
+msgstr "Separator"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:987
@@ -11130,11 +11132,11 @@ msgstr "Transfer de sesiune:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:391
 msgid "Set All File Properties"
-msgstr ""
+msgstr "Setează toate proprietățile fișierului"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:399
 msgid "Set Application Locale"
-msgstr ""
+msgstr "Setează limba aplicației"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:392
 msgid "Set Bookmarks"
@@ -11142,7 +11144,7 @@ msgstr "Setați marcaje"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:393
 msgid "Set Current Directory"
-msgstr ""
+msgstr "Setează dosarul curent"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:394
 msgid "Set Export Command"
@@ -11166,7 +11168,7 @@ msgstr "Setați comanda de import"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:400
 msgid "Set Mark Selection"
-msgstr ""
+msgstr "Setează selecția marcată"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:401
 msgid "Set New Directory"
@@ -11182,7 +11184,7 @@ msgstr "Setați calea din istorie"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:404
 msgid "Set Path from Panel"
-msgstr ""
+msgstr "Preia calea din panou"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:405
 msgid "Set Relative Path"
@@ -11190,7 +11192,7 @@ msgstr "Setați calea relativă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:469
 msgid "Set Target Directory Equal to Source"
-msgstr ""
+msgstr "Destinația = sursa"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:481
 msgid "Set UI Font"
@@ -11199,6 +11201,8 @@ msgstr "Setați fontul UI"
 #: src/atbcmder/ui/main_window.py:5275
 msgid "Set an API key, model, and API base URL in Preferences."
 msgstr ""
+"Setează în Preferințe o cheie API, un model și adresa URL de baz"
+"ă a API-ului."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:303
 msgid "Set current directory"
@@ -11270,7 +11274,7 @@ msgstr "Setări salvate"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:344
 msgid "Setup Plugins"
-msgstr ""
+msgstr "Configurează modulele"
 
 msgid "Share"
 msgstr "Distribuie"
@@ -11281,7 +11285,7 @@ msgstr "Nume de partajare obligatoriu"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
-msgstr ""
+msgstr "Execută în shell"
 
 #: src/atbcmder/ui/main_window.py:1461
 msgid "Sho&w Occupied Space"
@@ -11317,7 +11321,7 @@ msgstr "Afișați ca carte"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:78
 msgid "Show As Decimal"
-msgstr ""
+msgstr "Afișează în zecimal"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:79
 msgid "Show As Hexadecimal"
@@ -11337,7 +11341,7 @@ msgstr "Arată-l pe Caret"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Show Checkboxes"
-msgstr ""
+msgstr "Afișează casetele de bifare"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:83
 msgid "Show Code"
@@ -11349,11 +11353,11 @@ msgstr "Afișați linia de comandă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:82
 msgid "Show Command Line History"
-msgstr ""
+msgstr "Afișează istoricul liniei de comandă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Show Context Menu"
-msgstr ""
+msgstr "Afișează meniul contextual"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:140
 #: src/atbcmder/ui/options/page_hotkeys.py:411
@@ -11362,38 +11366,38 @@ msgstr "Afișați dialogul de copiere"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:412
 msgid "Show Custom Fields Dialog"
-msgstr ""
+msgstr "Afișează dialogul câmpurilor personalizate"
 
 msgid "Show Details..."
 msgstr "Afișează detalii..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
-msgstr ""
+msgstr "Afișează diferențele"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:157
 msgid "Show Directory History"
-msgstr ""
+msgstr "Afișează istoricul dosarelor"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:158
 msgid "Show Directory Hotlist"
-msgstr ""
+msgstr "Afișează dosarele favorite"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:414
 msgid "Show Directory Tree Panel"
-msgstr ""
+msgstr "Afișează panoul arborelui de dosare"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:415
 msgid "Show Drive Buttons"
-msgstr ""
+msgstr "Afișează butoanele unităților"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:169
 msgid "Show Drives List"
-msgstr ""
+msgstr "Afișează lista unităților"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:416
 msgid "Show Extended Selection by Pattern"
-msgstr ""
+msgstr "Afișează selecția extinsă după model"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:417
 msgid "Show Extended View"
@@ -11401,11 +11405,11 @@ msgstr "Afișați vizualizarea extinsă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:202
 msgid "Show File Information"
-msgstr ""
+msgstr "Afișează informațiile fișierului"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:350
 msgid "Show File Properties"
-msgstr ""
+msgstr "Afișează proprietățile fișierului"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:206
 msgid "Show Filename List"
@@ -11413,15 +11417,15 @@ msgstr "Afișați lista de nume de fișiere"
 
 #: src/atbcmder/ui/tree_view.py:47
 msgid "Show Files"
-msgstr ""
+msgstr "Afișează fișierele"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:418
 msgid "Show Filter"
-msgstr ""
+msgstr "Afișează filtrul"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:419
 msgid "Show Folder Information"
-msgstr ""
+msgstr "Afișează informațiile dosarului"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:84
 msgid "Show Graphics"
@@ -11429,7 +11433,7 @@ msgstr "Afișați grafice"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:421
 msgid "Show Horizontal Tabs"
-msgstr ""
+msgstr "Afișează filele orizontale"
 
 msgid "Show Latest Only"
 msgstr "Afișați numai cele mai recente"
@@ -11444,7 +11448,7 @@ msgstr "Afișează fereastra principală"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:423
 msgid "Show Menu Bar"
-msgstr ""
+msgstr "Afișează bara de meniu"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:424
 msgid "Show Message"
@@ -11452,7 +11456,7 @@ msgstr "Afișați mesajul"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:425
 msgid "Show Mouse Message"
-msgstr ""
+msgstr "Afișează mesajul mouse-ului"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:426
 msgid "Show Move Dialog"
@@ -11460,15 +11464,15 @@ msgstr "Afișați dialogul de mutare"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:427
 msgid "Show New Tab Dialog"
-msgstr ""
+msgstr "Afișează dialogul pentru filă nouă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:85
 msgid "Show Office"
-msgstr ""
+msgstr "Afișează documentele Office"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:422
 msgid "Show Operations Log"
-msgstr ""
+msgstr "Afișează jurnalul operațiilor"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:428
 msgid "Show Options Dialog"
@@ -11562,7 +11566,7 @@ msgstr "Afișați filele verticale"
 
 #: src/atbcmder/ui/options/page_tabs.py:95
 msgid "Show asterisk (*) for locked tabs"
-msgstr ""
+msgstr "Afișează un asterisc (*) la filele blocate"
 
 #: src/atbcmder/ui/options/page_toolbar.py:187
 msgid "Show captions"
@@ -11596,7 +11600,7 @@ msgstr "Afișează lista cu mașini"
 
 #: src/atbcmder/ui/options/page_general.py:81
 msgid "Show file and directory icons"
-msgstr ""
+msgstr "Afișează pictogramele fișierelor și dosarelor"
 
 msgid "Show files marked for deletion on either or both sides"
 msgstr ""
@@ -11627,7 +11631,7 @@ msgstr "Afișați butoanele tastelor funcționale"
 #: src/atbcmder/ui/options/page_general.py:80
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Show hidden files and folders"
-msgstr ""
+msgstr "Afișează fișierele și dosarele ascunse"
 
 msgid "Show hidden path segments"
 msgstr "Afișați segmentele de drum ascunse"
@@ -11648,7 +11652,7 @@ msgstr "Afișați etichetele de culoare macOS Finder în panoul de fișiere"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
-msgstr ""
+msgstr "Afișează doar variabilele de mediu valide"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:216
 msgid "Show operations log"
@@ -11673,7 +11677,7 @@ msgstr "Afișați fișierele orfane care există doar pe o singură parte"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
-msgstr ""
+msgstr "Afișează calea în lista de favorite"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
@@ -11717,7 +11721,7 @@ msgstr "Afișează/Ascunde &Bara de instrumente"
 
 #: src/atbcmder/ui/main_window.py:1546
 msgid "Show/Hide Semantic Command"
-msgstr ""
+msgstr "Afișează/ascunde comanda semantică"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:404
 msgid "Show/Hide Toolbar"
@@ -11863,7 +11867,7 @@ msgstr "Spațiu ocupat"
 
 #: src/atbcmder/ui/main_window.py:5543
 msgid "Size range: %d to %d bytes"
-msgstr ""
+msgstr "Interval de dimensiune: %d – %d octeți"
 
 msgid "Size unit"
 msgstr "Unitate de dimensiune"
@@ -11925,7 +11929,7 @@ msgid "Smart"
 msgstr "inteligent"
 
 msgid "Smart Box"
-msgstr ""
+msgstr "Casetă inteligentă"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
@@ -11936,7 +11940,7 @@ msgid "Snapshot saved & copied"
 msgstr "Instantaneu salvat și copiat"
 
 msgid "Soft Enhance"
-msgstr ""
+msgstr "Îmbunătățire ușoară"
 
 msgid "Some items could not be read. Folder sizes are lower bounds."
 msgstr ""
@@ -12117,7 +12121,7 @@ msgstr "Împărțire/Combinare fișiere"
 #: src/atbcmder/ui/split_link_dlg.py:345
 #: src/atbcmder/ui/options/page_hotkeys.py:456
 msgid "Split File"
-msgstr ""
+msgstr "Împarte fișierul"
 
 #: src/atbcmder/ui/split_link_dlg.py:187
 #: src/atbcmder/ui/split_link_dlg.py:350
@@ -12509,7 +12513,7 @@ msgstr "Sincronizat %d %s cu succes."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
-msgstr ""
+msgstr "Se sincronizează: %s"
 
 msgid "Synchronizing: %s (%s / %s)"
 msgstr "Se sincronizează: %s (%s / %s)"
@@ -12651,7 +12655,7 @@ msgstr "Etichetați"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:378
 msgid "Tag Expand"
-msgstr ""
+msgstr "Extinde eticheta"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:99
 #: src/atbcmder/ui/universal_viewer/dialog.py:165
@@ -12696,7 +12700,7 @@ msgstr "Configurarea terminalului"
 #: src/atbcmder/ui/terminal_widget.py:70
 #: src/atbcmder/ui/terminal_widget.py:151
 msgid "Terminal:"
-msgstr ""
+msgstr "Terminal:"
 
 msgid "Terminate Process"
 msgstr "Oprește procesul"
@@ -12727,12 +12731,12 @@ msgstr "Testați selecția curentă"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:197
 msgid "Test Model API"
-msgstr ""
+msgstr "Testează API-ul modelului"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:499
 #: src/atbcmder/ui/connection_manager_dialog.py:501
 msgid "Test Result"
-msgstr ""
+msgstr "Rezultatul testului"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:261
 msgid "Testing Model API..."
@@ -12747,7 +12751,7 @@ msgid "Testing…"
 msgstr "Se testează…"
 
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #: src/atbcmder/ui/viewer.py:117
 msgid "Text '%s' not found."
@@ -12756,11 +12760,11 @@ msgstr "Textul „%s” nu a fost găsit."
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
 msgid "Text (1)"
-msgstr ""
+msgstr "Text (1)"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Text Files"
-msgstr ""
+msgstr "Fișiere text"
 
 #: src/atbcmder/ui/main_window.py:3702 src/atbcmder/ui/main_window.py:3710
 msgid "Text Files (*.txt)"
@@ -12867,6 +12871,9 @@ msgid ""
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
 msgstr ""
+"Cele %d fișiere virtuale selectate au în total %.1f MB.\nPentru "
+"a le trage într-o aplicație externă, ele trebuie mai întâi extra"
+"se într-un dosar temporar.\n\nVrei să le extragi și să continui?"
 
 msgid "The selected item '%1' does not exist."
 msgstr "Elementul selectat „%1” nu există."
@@ -12930,17 +12937,17 @@ msgstr "Mod vizualizare miniaturi"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:381
 msgid "Thumbnails view"
-msgstr ""
+msgstr "Vizualizare miniaturi"
 
 msgid "Tiled"
 msgstr "Tiglat"
 
 msgid "Tiled Anti-Copy"
-msgstr ""
+msgstr "Anti-copiere în mozaic"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
-msgstr ""
+msgstr "Timpi de expirare"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:96
 msgid "Title:"
@@ -12986,7 +12993,7 @@ msgstr "Comutați ecranul complet (F11 / ⌥↩)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
-msgstr ""
+msgstr "Comută consola pe tot ecranul"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:420
 #: src/atbcmder/ui/options/page_hotkeys.py:473
@@ -13045,7 +13052,7 @@ msgstr "Comutați încadrarea cuvintelor (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
-msgstr ""
+msgstr "Comută între panouri"
 
 msgid "Toggle between rendered preview and raw Markdown source"
 msgstr "Comutați între previzualizarea redată și sursa brută Markdown"
@@ -13060,11 +13067,11 @@ msgstr "Butoanele de comutare"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:361
 msgid "Toggle case-sensitive sort"
-msgstr ""
+msgstr "Comută sortarea sensibilă la majuscule"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:319
 msgid "Toggle command line"
-msgstr ""
+msgstr "Comută linia de comandă"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:324
 msgid "Toggle directory tree"
@@ -13088,7 +13095,7 @@ msgstr "Comutați marcarea tuturor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:333
 msgid "Toggle menu bar"
-msgstr ""
+msgstr "Comută bara de meniu"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:370
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:645
@@ -13099,7 +13106,7 @@ msgstr "Comutați modul de noapte"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:342
 msgid "Toggle quick filter panel"
-msgstr ""
+msgstr "Comută panoul de filtrare rapidă"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:344
 msgid "Toggle status bar"
@@ -13150,7 +13157,7 @@ msgstr "Indicator"
 
 #: src/atbcmder/ui/options/page_toolbar.py:302
 msgid "Tooltip:"
-msgstr ""
+msgstr "Indiciu:"
 
 #: src/atbcmder/ui/options/page_fileview.py:122
 #: src/atbcmder/ui/options/page_fileview.py:125
@@ -13164,7 +13171,7 @@ msgid "Top Processes"
 msgstr "Procese de top"
 
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 msgid "Total Disk Footprint: %1 (%2 remnants)"
 msgstr "Amprenta totală a discului: %1 (%2 rămășițe)"
@@ -13186,7 +13193,7 @@ msgid "Total size: %d bytes"
 msgstr "Dimensiunea totală: %d octeți"
 
 msgid "Total:"
-msgstr ""
+msgstr "Total:"
 
 msgid "Touch-up / Healing"
 msgstr "Retușare / Vindecare"
@@ -13213,7 +13220,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"
-msgstr ""
+msgstr "Traduce"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:477
 msgid "Translate Application"
@@ -13231,7 +13238,7 @@ msgstr "Coșul de gunoi indisponibil"
 
 #: src/atbcmder/ui/main_window.py:1527
 msgid "Tree View (Both Panels)"
-msgstr ""
+msgstr "Vizualizare arbore (ambele panouri)"
 
 #: src/atbcmder/ui/main_window.py:1517
 msgid "Tree View (Replace)"
@@ -13239,11 +13246,11 @@ msgstr "Vedere arbore (înlocuiți)"
 
 #: src/atbcmder/ui/main_window.py:1522
 msgid "Tree View (Split)"
-msgstr ""
+msgstr "Vizualizare arbore (separat)"
 
 #: src/atbcmder/ui/main_window.py:4927
 msgid "Tree View Menu Colors"
-msgstr ""
+msgstr "Culorile meniului arborescent"
 
 #: src/atbcmder/ui/main_window.py:4924
 msgid "Tree View Menus"
@@ -13255,7 +13262,7 @@ msgstr "Modul de vizualizare a arborelui"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:389
 msgid "Tree view"
-msgstr ""
+msgstr "Vizualizare arbore"
 
 #: src/atbcmder/ui/main_window.py:4927
 msgid "Tree view menu color configuration is not yet available."
@@ -13269,7 +13276,7 @@ msgstr "Configurarea meniului vizualizării arbore nu este încă disponibilă."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:388
 msgid "TreeList refresh"
-msgstr ""
+msgstr "Reîmprospătează arborele"
 
 msgid "Trial Expired - Buy Pro"
 msgstr "Perioada de încercare a expirat - Cumpărați Pro"
@@ -13332,11 +13339,11 @@ msgstr "UI SetFont"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:392
 msgid "UI SetFont defaults"
-msgstr ""
+msgstr "Fonturi implicite ale interfeței"
 
 #: src/atbcmder/ui/multi_rename.py:120
 msgid "UPPERCASE"
-msgstr ""
+msgstr "MAJUSCULE"
 
 #: src/atbcmder/ui/permission_onboarding.py:153
 msgid "Unable to Open System Settings"
@@ -13353,11 +13360,11 @@ msgstr "Anulați"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
-msgstr ""
+msgstr "Anulează ultima acțiune"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:483
 msgid "Undo Last Selection"
-msgstr ""
+msgstr "Anulează ultima selecție"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
@@ -13399,7 +13406,7 @@ msgid "Uninstalling %1 (%2 / %3 items)..."
 msgstr "Se dezinstalează %1 (%2 / %3 articole)..."
 
 msgid "Universal File Viewer"
-msgstr ""
+msgstr "Vizualizator universal de fișiere"
 
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
@@ -13669,7 +13676,7 @@ msgstr "Versiune:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
@@ -13819,7 +13826,7 @@ msgstr "Configurare plugin WCX"
 
 #: src/atbcmder/ui/options/page_plugins.py:106
 msgid "WCX config view mode:"
-msgstr ""
+msgstr "Mod de vizualizare a configurației WCX:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:407
 msgid "WCX plugin config"
@@ -13869,7 +13876,7 @@ msgstr "Filigran"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:406
 msgid "Wave"
-msgstr ""
+msgstr "WAV"
 
 msgid "Web browser page cache, media, and temporary download files"
 msgstr ""
@@ -13923,7 +13930,7 @@ msgstr "Când există f&file:"
 
 #: src/atbcmder/ui/options/page_operations.py:129
 msgid "When file exists:"
-msgstr ""
+msgstr "Când fișierul există:"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:21
 msgid "When files are created, deleted or renamed"
@@ -14009,18 +14016,18 @@ msgstr "Doriți să o suprascrieți?"
 #: src/atbcmder/ui/universal_viewer/dialog.py:89
 #: src/atbcmder/ui/universal_viewer/dialog.py:161
 msgid "Wrap (Alt+W)"
-msgstr ""
+msgstr "Încadrare (Alt+W)"
 
 msgid "Wrap (⌥W)"
 msgstr "Înfășurare (⌥W)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
-msgstr ""
+msgstr "Încadrează textul"
 
 #: src/atbcmder/ui/options/page_viewer.py:149
 msgid "Wrap text"
-msgstr ""
+msgstr "Încadrează textul"
 
 #: src/atbcmder/ui/properties_dlg.py:87 src/atbcmder/ui/properties_dlg.py:98
 #: src/atbcmder/ui/properties_dlg.py:109
@@ -14130,7 +14137,7 @@ msgstr "Micș&orați și micșorați"
 #: src/atbcmder/ui/universal_viewer/image_panel.py:180
 #: src/atbcmder/ui/universal_viewer/image_panel.py:321
 msgid "Zoom In"
-msgstr ""
+msgstr "Mărește"
 
 #: src/atbcmder/ui/image_viewer.py:128 src/atbcmder/ui/image_viewer.py:410
 #: src/atbcmder/ui/options/page_hotkeys.py:504
@@ -14189,7 +14196,7 @@ msgstr "[Selectat: %d / %d articole, stânga: %s, dreapta: %s]"
 
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
-msgstr ""
+msgstr "[Semantic] %s $"
 
 msgid "[Warning: %d paths permission denied]"
 msgstr "[Avertisment: %d căi permisiunea refuzată]"
@@ -14199,7 +14206,7 @@ msgstr "octeți"
 
 #: src/atbcmder/ui/options/page_packer.py:104
 msgid "bzip2 path:"
-msgstr ""
+msgstr "Cale bzip2:"
 
 msgid "cd: directory not found: %s"
 msgstr "cd: directorul nu a fost găsit: %s"
@@ -14265,7 +14272,7 @@ msgstr "calea gzip:"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
-msgstr ""
+msgstr "nume de gazdă sau IP"
 
 msgid "iCloud Drive"
 msgstr "iCloud Drive"
@@ -14282,7 +14289,7 @@ msgstr "reguli locale"
 
 #: src/atbcmder/ui/multi_rename.py:119
 msgid "lowercase"
-msgstr ""
+msgstr "minuscule"
 
 #: src/atbcmder/ui/options/page_general.py:98
 msgid "macOS Native (Stylish)"
@@ -14313,7 +14320,7 @@ msgstr "parola (nu este stocată decât dacă este bifat „Reține”)"
 
 #: src/atbcmder/ui/options/page_packer.py:102
 msgid "tar path:"
-msgstr ""
+msgstr "Cale tar:"
 
 msgid "unreadable destination"
 msgstr "destinație de necitit"
@@ -14326,14 +14333,14 @@ msgstr "încărcarea a eșuat"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:133
 msgid "username"
-msgstr ""
+msgstr "nume de utilizator"
 
 #~ msgid "will be overwritten"
 #~ msgstr "va fi suprascris"
 
 #: src/atbcmder/ui/options/page_packer.py:105
 msgid "xz path:"
-msgstr ""
+msgstr "Cale xz:"
 
 #: src/atbcmder/ui/options/page_packer.py:106
 msgid "zip path:"
@@ -14381,7 +14388,7 @@ msgid "← Prev"
 msgstr "← Precedent"
 
 msgid "→ Copy Right"
-msgstr ""
+msgstr "→ Copiază în dreapta"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Conflict / Omite"
@@ -14419,7 +14426,7 @@ msgstr "⏮ În primul rând"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Se încarcă... (%0.1f MB)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -16092,24 +16099,24 @@ msgstr "File"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Module de conținut"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Duplică fila"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Module de arhivare"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Module de căutare"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Module de vizualizare"

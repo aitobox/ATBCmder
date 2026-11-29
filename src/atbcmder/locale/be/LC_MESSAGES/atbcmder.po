@@ -523,7 +523,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr ""
+msgstr "Павелічэнне HD 2x"
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -1670,7 +1670,7 @@ msgstr ""
 msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
-msgstr ""
+msgstr "Браўзер адкрыты. Дайце ў ім доступ, каб аўтарызаваць ATBCmder."
 
 msgid "Browse…"
 msgstr "Прагляд..."
@@ -3303,7 +3303,7 @@ msgid "Could not open file with default application: %s"
 msgstr "Немагчыма адкрыць файл стандартнай праграмай: %s"
 
 msgid "Could not open source file for synchronization."
-msgstr ""
+msgstr "Не ўдалося адкрыць зыходны файл для сінхранізацыі."
 
 msgid "Could not open the file manager for: %s"
 msgstr "Не ўдалося адкрыць файлавы менеджар для: %s"
@@ -4189,11 +4189,11 @@ msgstr "Пстрыкніце двойчы для рэдагавання"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Падвойная пстрычка выраўноўвае вышыню панэляў (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Падвойная пстрычка выраўноўвае шырыню панэляў (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4369,7 +4369,7 @@ msgstr "Прыблізны час прыбыцця: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Засталося: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
@@ -5044,7 +5044,7 @@ msgid "F3 View"
 msgstr "Выгляд F3"
 
 msgid "F3 View, F4 Edit"
-msgstr ""
+msgstr "F3 Прагляд, F4 Рэдагаванне"
 
 #: src/atbcmder/ui/main_window.py:2093
 msgid "F4 Edit"
@@ -5867,7 +5867,7 @@ msgid "Free"
 msgstr "Вольна"
 
 msgid "Free Drag"
-msgstr ""
+msgstr "Вольнае перацягванне"
 
 msgid "Free:"
 msgstr "Вольна:"
@@ -5988,7 +5988,7 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:230
 msgid "Go Up One Directory"
-msgstr ""
+msgstr "На адзін каталог вышэй"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:221
 msgid "Go to First Item"
@@ -6998,12 +6998,12 @@ msgstr "Інтэрвал жывой сінхранізацыі:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Радок %d, слупок %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Радок %d/%d, слупок %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -8196,7 +8196,7 @@ msgstr "Заўвага"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8263,7 +8263,7 @@ msgstr ""
 "працягнуць?"
 
 msgid "Only regular files and symbolic links can be synchronized."
-msgstr ""
+msgstr "Сінхранізаваць можна толькі звычайныя файлы і сімвальныя спасылкі."
 
 msgid "Only selected"
 msgstr "Толькі выбраныя"
@@ -8942,7 +8942,7 @@ msgid "Path Not Found"
 msgstr "Шлях не знойдзены"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Шлях існуе, але гэта не каталог: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -10353,7 +10353,7 @@ msgid "Saved"
 msgstr "Захавана"
 
 msgid "Saved %0.1f%%"
-msgstr ""
+msgstr "Зэканомлена %0.1f%%"
 
 msgid "Saved %s"
 msgstr "Захавана %s"
@@ -11245,7 +11245,7 @@ msgstr "Патрабуецца імя долі"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
-msgstr ""
+msgstr "Выканаць у абалонцы"
 
 #: src/atbcmder/ui/main_window.py:1461
 msgid "Sho&w Occupied Space"
@@ -12219,7 +12219,7 @@ msgstr "Расцягнуты малюнак"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:90
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Памяншаць толькі вялікія"
 
 #: src/atbcmder/ui/options/page_viewer.py:157
 msgid "Stretch images"
@@ -14365,7 +14365,7 @@ msgstr "⏮ Першы"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Загрузка... (%0.1f МБ)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -16031,24 +16031,24 @@ msgstr "Укладкі"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f ГБ"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Убудовы змесціва"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Дубляваць укладку"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Убудовы архіватараў"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Убудовы пошуку"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Убудовы прагляду"

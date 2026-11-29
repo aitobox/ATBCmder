@@ -404,7 +404,7 @@ msgstr "&Потвърждаване на проверочен сбор..."
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
-msgstr ""
+msgstr "&Посетете уебсайта на ATBCmder"
 
 #: src/atbcmder/ui/editor/window.py:276
 #: src/atbcmder/ui/editor/window.py:1074
@@ -505,7 +505,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr ""
+msgstr "HD увеличение 2x"
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -524,7 +524,7 @@ msgstr "700 MB (CD)"
 
 #: src/atbcmder/ui/options/page_packer.py:101
 msgid "7za/7z path:"
-msgstr ""
+msgstr "Път до 7za/7z:"
 
 msgid "<DIR>"
 msgstr "<DIR>"
@@ -565,7 +565,7 @@ msgstr "<b>Информация за източника:</b> %s<br><br>"
 
 #: src/atbcmder/ui/dialogs.py:289
 msgid "<b>Source:</b> %s<br>"
-msgstr ""
+msgstr "<b>Източник:</b> %s<br>"
 
 msgid "<b>The destination directory already exists.</b><br><br>"
 msgstr "<b>Целевата директория вече съществува.</b><br><br>"
@@ -658,7 +658,7 @@ msgstr "AI"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:192
 msgid "AI Provider"
-msgstr ""
+msgstr "Доставчик на AI"
 
 #: src/atbcmder/core/semantic_filter.py:538
 msgid "AI assistance is disabled in Semantic Filter settings"
@@ -675,7 +675,7 @@ msgstr "Доставчикът на AI върна невалиден JSON"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:199
 msgid "AI request (seconds):"
-msgstr ""
+msgstr "Заявка към AI (секунди):"
 
 #: src/atbcmder/core/semantic_filter.py:403
 msgid "AI request failed with HTTP %s"
@@ -854,7 +854,7 @@ msgstr "Активиране на раздела по индекс 1"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:16
 msgid "Activate Tab By Index 2"
-msgstr ""
+msgstr "Активиране на раздел 2"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:17
 msgid "Activate Tab By Index 3"
@@ -862,7 +862,7 @@ msgstr "Активиране на раздела по индекс 3"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:18
 msgid "Activate Tab By Index 4"
-msgstr ""
+msgstr "Активиране на раздел 4"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:19
 msgid "Activate Tab By Index 5"
@@ -878,7 +878,7 @@ msgstr "Активирайте раздела по индекс 7"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:22
 msgid "Activate Tab By Index 8"
-msgstr ""
+msgstr "Активиране на раздел 8"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:23
 msgid "Activate Tab By Index 9"
@@ -1664,6 +1664,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Браузърът е отворен. Разрешете достъпа в браузъра, за да упълном"
+"ощите ATBCmder."
 
 msgid "Browse…"
 msgstr "Преглед..."
@@ -4197,11 +4199,11 @@ msgstr "Щракнете два пъти, за да редактирате"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Двукратно щракване изравнява височината на панелите (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Двукратно щракване изравнява ширината на панелите (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4375,15 +4377,15 @@ msgstr "EPUB файлът не е намерен: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr ""
+msgstr "Оставащо време: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Оставащо време: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
-msgstr ""
+msgstr "Оставащо време: няма данни"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:124
 #: src/atbcmder/ui/universal_viewer/image_panel.py:215
@@ -6392,7 +6394,7 @@ msgstr "Домашен указател"
 #~ msgstr "Достъпът до домашната папка е предоставен ✓"
 
 msgid "Homebrew Caches"
-msgstr ""
+msgstr "Кеш на Homebrew"
 
 msgid "Horizontal / Vertical Layout"
 msgstr "Хоризонтално / вертикално оформление"
@@ -7014,12 +7016,12 @@ msgstr "Интервал на синхронизиране на живо:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Ред %d, кол. %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Ред %d/%d, кол. %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -8213,7 +8215,7 @@ msgstr "Забележете"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8963,7 +8965,7 @@ msgid "Path Not Found"
 msgstr "Пътят не е намерен"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Пътят съществува, но не е папка: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9679,7 +9681,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Регулярен израз"
 
 msgid "Regular Expression"
 msgstr "Редовен израз"
@@ -11283,7 +11285,7 @@ msgstr "Задължително име за споделяне"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
-msgstr ""
+msgstr "Изпълнение в обвивката"
 
 #: src/atbcmder/ui/main_window.py:1461
 msgid "Sho&w Occupied Space"
@@ -11931,7 +11933,7 @@ msgid "Smart"
 msgstr "Умен"
 
 msgid "Smart Box"
-msgstr ""
+msgstr "Интелигентна рамка"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
@@ -13828,7 +13830,7 @@ msgstr "W:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"
-msgstr ""
+msgstr "Настройка на приставки WCX"
 
 #: src/atbcmder/ui/options/page_plugins.py:106
 msgid "WCX config view mode:"
@@ -13840,7 +13842,7 @@ msgstr "WCX конфигурация на приставката"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:497
 msgid "WDX Plugin Configuration"
-msgstr ""
+msgstr "Настройка на приставки WDX"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:408
 msgid "WDX plugin config"
@@ -13848,7 +13850,7 @@ msgstr "Конфигурация на WDX плъгин"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:500
 msgid "WFX Plugin Configuration"
-msgstr ""
+msgstr "Настройка на приставки WFX"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:411
 msgid "WFX plugin config"
@@ -13856,7 +13858,7 @@ msgstr "Конфигурация на приставката WFX"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:502
 msgid "WLX Plugin Configuration"
-msgstr ""
+msgstr "Настройка на приставки WLX"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:413
 msgid "WLX plugin config"
@@ -14433,7 +14435,7 @@ msgstr "⏮ Първо"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Зареждане... (%0.1f MB)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -16103,24 +16105,24 @@ msgstr "Раздели"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Приставки за съдържание"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Дублиране на раздела"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Приставки за архивиране"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Приставки за търсене"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Приставки за преглед"

@@ -409,7 +409,7 @@ msgstr "&Navštivte web ATBCmder"
 #: src/atbcmder/ui/editor/window.py:276
 #: src/atbcmder/ui/editor/window.py:1074
 msgid "&Word Wrap"
-msgstr ""
+msgstr "&Zalamování řádků"
 
 msgid "&Yes"
 msgstr "Ano"
@@ -505,7 +505,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr ""
+msgstr "Zvětšení HD 2x"
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -1270,7 +1270,7 @@ msgstr "Opravdu chcete ukončit proces '%1' (PID: %2)?"
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
-msgstr ""
+msgstr "Argumenty:"
 
 msgid "Arrow"
 msgstr "Šipka"
@@ -1333,7 +1333,7 @@ msgid "Audio Playing"
 msgstr "Přehrávání zvuku"
 
 msgid "Audit Banner"
-msgstr ""
+msgstr "Auditní pruh"
 
 msgid "Authentication Failed"
 msgstr "Ověření se nezdařilo"
@@ -1574,7 +1574,7 @@ msgstr "Začátek (jméno musí začínat prvním napsaným znakem)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 msgid "Benchmark"
-msgstr ""
+msgstr "Test výkonu"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "Režim binárního porovnávání: úpravy a slučování zakázány."
@@ -1647,6 +1647,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Prohlížeč je otevřen. Povolte v něm přístup, abyste autorizovali"
+" ATBCmder."
 
 msgid "Browse…"
 msgstr "Procházet…"
@@ -2070,7 +2072,7 @@ msgid "Classic"
 msgstr "klasické"
 
 msgid "Clean Selected"
-msgstr ""
+msgstr "Vyčistit vybrané"
 
 msgid "Clean System..."
 msgstr "Čistý systém..."
@@ -2255,10 +2257,10 @@ msgid "CloseWindow"
 msgstr "CloseWindow"
 
 msgid "Cloud"
-msgstr ""
+msgstr "Cloud"
 
 msgid "Cloud Drive"
-msgstr ""
+msgstr "Cloudové úložiště"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -4151,11 +4153,11 @@ msgstr "Poklepáním upravte"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Poklepáním vyrovnáte výšku panelů (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Poklepáním vyrovnáte šířku panelů (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4328,11 +4330,11 @@ msgstr "Soubor EPUB nebyl nalezen: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr ""
+msgstr "Zbývá: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Zbývá: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
@@ -4460,7 +4462,7 @@ msgstr "EditUndo"
 #: src/atbcmder/ui/editor/window.py:316
 #: src/atbcmder/ui/editor/window.py:1084
 msgid "Editor"
-msgstr ""
+msgstr "Editor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
@@ -6524,12 +6526,12 @@ msgstr "Výběr odsazení"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
-msgstr ""
+msgstr "Index"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
 msgid "Info"
-msgstr ""
+msgstr "Informace"
 
 #: src/atbcmder/ui/dialogs.py:77 src/atbcmder/ui/dialogs.py:119
 msgid "Initializing..."
@@ -6957,12 +6959,12 @@ msgstr "Interval živé synchronizace:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Ř. %d, sl. %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Ř. %d/%d, sl. %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7179,7 +7181,7 @@ msgstr "Připojit síťovou jednotku"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr ""
+msgstr "Označit"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
@@ -7242,7 +7244,7 @@ msgstr "MarkMarkAll mínus"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "Označit vše (plus)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7262,7 +7264,7 @@ msgstr "Srovnání začíná"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr ""
+msgstr "Rozlišovat velikost písmen"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -7386,7 +7388,7 @@ msgstr "Sloučit vše"
 #: src/atbcmder/ui/quick_view_panel.py:89
 #: src/atbcmder/ui/quick_view_panel.py:261
 msgid "Metadata"
-msgstr ""
+msgstr "Metadata"
 
 #: src/atbcmder/ui/options/page_toolbar.py:611
 msgid "Middle Toolbar"
@@ -7432,7 +7434,7 @@ msgstr "Test API modelu byl úspěšný."
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:194
 msgid "Model:"
-msgstr ""
+msgstr "Model:"
 
 #: src/atbcmder/core/fs_model.py:72
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -7467,7 +7469,7 @@ msgid "Mosaic"
 msgstr "Mozaika"
 
 msgid "Mount Point"
-msgstr ""
+msgstr "Přípojný bod"
 
 msgid "Mounted Volume"
 msgstr "Namontovaný svazek"
@@ -8150,7 +8152,7 @@ msgstr "Všimněte si"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8774,7 +8776,7 @@ msgid "PID"
 msgstr "PID"
 
 msgid "Pack"
-msgstr ""
+msgstr "Zabalit"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -8893,7 +8895,7 @@ msgid "Path Not Found"
 msgstr "Cesta nenalezena"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Cesta existuje, ale není složkou: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9086,7 +9088,7 @@ msgstr "Interval dotazování (v sekundách):"
 #: src/atbcmder/ui/connection_manager_dialog.py:130
 #: src/atbcmder/ui/network_connection_dialog.py:85
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 msgid "Portrait Beautify"
 msgstr "Portrét zkrášlit"
@@ -9607,7 +9609,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Regulární výraz"
 
 msgid "Regular Expression"
 msgstr "Regulární výraz"
@@ -11193,7 +11195,7 @@ msgstr "Název sdílení je povinný"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:75
 msgid "Shell Execute"
-msgstr ""
+msgstr "Spustit v shellu"
 
 #: src/atbcmder/ui/main_window.py:1461
 msgid "Sho&w Occupied Space"
@@ -11745,7 +11747,7 @@ msgid "Sidebar"
 msgstr "Postranní panel"
 
 msgid "Single Mark"
-msgstr ""
+msgstr "Jedna značka"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:171
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:981
@@ -11829,7 +11831,7 @@ msgid "Smart"
 msgstr "Chytrý"
 
 msgid "Smart Box"
-msgstr ""
+msgstr "Chytrý rámeček"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
@@ -12044,7 +12046,7 @@ msgstr "Rozdělování souboru..."
 
 #: src/atbcmder/ui/main_window.py:2996 src/atbcmder/ui/main_window.py:3004
 msgid "Spotlight Search"
-msgstr ""
+msgstr "Hledání Spotlight"
 
 #: src/atbcmder/ui/main_window.py:3017
 msgid "Spotlight Search – %d result(s)"
@@ -12072,7 +12074,7 @@ msgstr "Tabulky"
 #: src/atbcmder/ui/split_link_dlg.py:368
 #: src/atbcmder/ui/options/page_hotkeys.py:88
 msgid "Start"
-msgstr ""
+msgstr "Spustit"
 
 msgid "Start Archive Operation"
 msgstr "Spusťte operaci archivace"
@@ -12165,7 +12167,7 @@ msgstr "Roztáhnout obrázek"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:90
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Zmenšit jen velké"
 
 #: src/atbcmder/ui/options/page_viewer.py:157
 msgid "Stretch images"
@@ -12544,11 +12546,11 @@ msgstr "TabsPopup"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Tag"
-msgstr ""
+msgstr "Štítek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:378
 msgid "Tag Expand"
-msgstr ""
+msgstr "Rozbalit štítek"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:99
 #: src/atbcmder/ui/universal_viewer/dialog.py:165
@@ -12605,7 +12607,7 @@ msgstr "Ukončit proces (SIGTERM)"
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
 msgid "Test"
-msgstr ""
+msgstr "Otestovat"
 
 #: src/atbcmder/ui/main_window.py:4108 src/atbcmder/ui/main_window.py:4115
 #: src/atbcmder/ui/main_window.py:4122
@@ -12644,7 +12646,7 @@ msgid "Testing…"
 msgstr "Testování…"
 
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #: src/atbcmder/ui/viewer.py:117
 msgid "Text '%s' not found."
@@ -12653,7 +12655,7 @@ msgstr "Text '%s' nebyl nalezen."
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
 msgid "Text (1)"
-msgstr ""
+msgstr "Text (1)"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Text Files"
@@ -13557,7 +13559,7 @@ msgstr "Verze:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: src/atbcmder/ui/main_window.py:1188
 msgid "View"
@@ -13883,7 +13885,7 @@ msgstr "Pozice okna a relace uloženy"
 
 #: src/atbcmder/ui/main_window.py:3667
 msgid "Wipe Progress"
-msgstr ""
+msgstr "Průběh skartace"
 
 msgid "Wiped %d item(s)"
 msgstr "Vymazáno %d položek"
@@ -14310,7 +14312,7 @@ msgstr "⏮ První"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Načítání... (%0.1f MB)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -15973,24 +15975,24 @@ msgstr "Záložky"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Doplňky obsahu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Duplikovat kartu"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Doplňky archivace"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Doplňky vyhledávání"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Doplňky prohlížeče"

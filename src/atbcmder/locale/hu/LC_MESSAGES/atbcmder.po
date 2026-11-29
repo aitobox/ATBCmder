@@ -487,7 +487,7 @@ msgstr "1 MB"
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "1.44 MB (Floppy)"
-msgstr ""
+msgstr "1,44 MB (hajlékonylemez)"
 
 msgid "10 MB"
 msgstr "10 MB"
@@ -507,7 +507,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr ""
+msgstr "HD felskálázás 2x"
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -902,7 +902,7 @@ msgid "Active search dialogs:\n\n"
 msgstr "Aktív keresési párbeszédpanelek:\n\n"
 
 msgid "Activity Monitor"
-msgstr ""
+msgstr "Tevékenységfigyelő"
 
 msgid "Actual Size"
 msgstr "Valós méret"
@@ -1348,7 +1348,7 @@ msgid "Audio Playing"
 msgstr "Hanglejátszás"
 
 msgid "Audit Banner"
-msgstr ""
+msgstr "Ellenőrzési sáv"
 
 msgid "Authentication Failed"
 msgstr "A hitelesítés sikertelen"
@@ -1589,7 +1589,7 @@ msgstr "Kezdet (a névnek az első beírt karakterrel kell kezdődnie)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 msgid "Benchmark"
-msgstr ""
+msgstr "Teljesítményteszt"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr ""
@@ -1664,6 +1664,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Megnyílt a böngésző. Engedélyezze a hozzáférést a böngészőben az"
+" ATBCmder jogosításához."
 
 msgid "Browse…"
 msgstr "Tallózás…"
@@ -2279,7 +2281,7 @@ msgid "Cloud"
 msgstr "Felhő"
 
 msgid "Cloud Drive"
-msgstr ""
+msgstr "Felhőtárhely"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -2539,7 +2541,7 @@ msgstr "Bizalmas bélyegző"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "Kedvenc mappák beállítása"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -3474,10 +3476,10 @@ msgid "Critical"
 msgstr "Kritikus"
 
 msgid "Crop"
-msgstr ""
+msgstr "Körülvágás"
 
 msgid "Crop & Transform"
-msgstr ""
+msgstr "Körülvágás és átalakítás"
 
 msgid "Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)"
 msgstr "Ctrl+A (összes), Ctrl+Shift+A (invert), Beszúrás (váltó)"
@@ -3928,7 +3930,7 @@ msgstr "Könyvtár gyorslista (átrendezés fogd és vidd módszerrel)"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
 msgid "Directory Playlist"
-msgstr ""
+msgstr "Mappa lejátszási listája"
 
 msgid "Directory Segment"
 msgstr "Címtár szegmens"
@@ -4186,11 +4188,11 @@ msgstr "Kattintson duplán a szerkesztéshez"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Dupla kattintással kiegyenlíti a panelek magasságát (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Dupla kattintással kiegyenlíti a panelek szélességét (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4357,7 +4359,7 @@ msgstr "Ismétlődések"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Lap duplikálása"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
@@ -6323,7 +6325,7 @@ msgstr "Súgó — ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr ""
+msgstr "Hexa (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
@@ -6378,7 +6380,7 @@ msgstr "Történelem előz"
 #~ msgstr "Otthon (~)"
 
 msgid "Home Directory"
-msgstr ""
+msgstr "Saját mappa"
 
 #~ msgid "Home Directory Access Granted ✓"
 #~ msgstr "Saját mappa hozzáférése megadva ✓"
@@ -6406,7 +6408,7 @@ msgstr "Host megadása kötelező."
 #: src/atbcmder/ui/connection_manager_dialog.py:126
 #: src/atbcmder/ui/network_connection_dialog.py:84
 msgid "Host:"
-msgstr ""
+msgstr "Gazdagép:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:591
 msgid "Hotkey Context:"
@@ -6570,12 +6572,12 @@ msgstr "Behúzás kiválasztása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
-msgstr ""
+msgstr "Index"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
 msgid "Info"
-msgstr ""
+msgstr "Információ"
 
 #: src/atbcmder/ui/dialogs.py:77 src/atbcmder/ui/dialogs.py:119
 msgid "Initializing..."
@@ -7008,12 +7010,12 @@ msgstr "Élő szinkronizálási időköz:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Sor: %d, oszlop: %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Sor: %d/%d, oszlop: %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7230,7 +7232,7 @@ msgstr "Hálózati meghajtó csatlakoztatása"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr ""
+msgstr "Kijelölés"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
@@ -7293,7 +7295,7 @@ msgstr "MarkMarkAll mínusz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "Összes kijelölése (plusz)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7313,7 +7315,7 @@ msgstr "Elején egyező"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr ""
+msgstr "Kis- és nagybetűk megkülönböztetése"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -7321,7 +7323,7 @@ msgstr "Végén egyező"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:275
 msgid "Match Pattern"
-msgstr ""
+msgstr "Egyezés mintával"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Match beginning of filename"
@@ -7333,7 +7335,7 @@ msgstr "Illeszkedés a fájlnév végére"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:274
 msgid "Match in Selection"
-msgstr ""
+msgstr "Egyezés a kijelölésben"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:72
 #: src/atbcmder/ui/universal_viewer/search_bar.py:179
@@ -7385,7 +7387,7 @@ msgstr "Ablak maximalizálása"
 
 #: src/atbcmder/ui/archive_dlg.py:278 src/atbcmder/ui/archive_dlg.py:467
 msgid "Maximum"
-msgstr ""
+msgstr "Maximum"
 
 #: src/atbcmder/ui/options/page_log.py:149
 msgid "Maximum log file count"
@@ -7519,7 +7521,7 @@ msgid "Mosaic"
 msgstr "Mozaik"
 
 msgid "Mount Point"
-msgstr ""
+msgstr "Csatolási pont"
 
 msgid "Mounted Volume"
 msgstr "Szerelt kötet"
@@ -8204,7 +8206,7 @@ msgstr "Megjegyzés"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8836,7 +8838,7 @@ msgid "PID"
 msgstr "PID"
 
 msgid "Pack"
-msgstr ""
+msgstr "Tömörítés"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -8955,7 +8957,7 @@ msgid "Path Not Found"
 msgstr "Útvonal nem található"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Az elérési út létezik, de nem mappa: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9148,14 +9150,14 @@ msgstr "Lekérdezési intervallum (másodperc):"
 #: src/atbcmder/ui/connection_manager_dialog.py:130
 #: src/atbcmder/ui/network_connection_dialog.py:85
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 msgid "Portrait Beautify"
 msgstr "Portré szépít"
 
 #: src/atbcmder/ui/options/options_dialog.py:117
 msgid "Preferences"
-msgstr ""
+msgstr "Beállítások"
 
 msgid "Preferences dialog, Save Settings, Save Position"
 msgstr "Beállítások párbeszédpanel, Beállítások mentése, Pozíció mentése"
@@ -9671,7 +9673,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Reguláris kifejezés"
 
 msgid "Regular Expression"
 msgstr "Reguláris kifejezés"
@@ -10384,10 +10386,10 @@ msgid "Scale:"
 msgstr "Skála:"
 
 msgid "Scan Anyway"
-msgstr ""
+msgstr "Vizsgálat mégis"
 
 msgid "Scan System"
-msgstr ""
+msgstr "Rendszer vizsgálata"
 
 msgid "Scan again before continuing."
 msgstr "Folytatás előtt végezzen új vizsgálatot."
@@ -10457,7 +10459,7 @@ msgstr "Itt jelenik meg a sémadefiníció (DDL)."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:382
 msgid "Script Manager"
-msgstr ""
+msgstr "Parancsfájl-kezelő"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:292
 msgid "Script manager"
@@ -11913,7 +11915,7 @@ msgid "Smart"
 msgstr "Okos"
 
 msgid "Smart Box"
-msgstr ""
+msgstr "Okos keret"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
@@ -11924,7 +11926,7 @@ msgid "Snapshot saved & copied"
 msgstr "Pillanatkép mentve és másolva"
 
 msgid "Soft Enhance"
-msgstr ""
+msgstr "Lágy javítás"
 
 msgid "Some items could not be read. Folder sizes are lower bounds."
 msgstr ""
@@ -13144,7 +13146,7 @@ msgstr "Eszközleírás:"
 #: src/atbcmder/ui/options/page_fileview.py:122
 #: src/atbcmder/ui/options/page_fileview.py:125
 msgid "Top"
-msgstr ""
+msgstr "Felül"
 
 msgid "Top Left"
 msgstr "Bal felső"
@@ -14134,7 +14136,7 @@ msgstr "Előre beállított zoom (⌘ + kerék)"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
 msgid "Zoom Slider"
-msgstr ""
+msgstr "Nagyítási csúszka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:414
 msgid "ZoomIn"
@@ -16081,24 +16083,24 @@ msgstr "Lapok"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Tartalom-bővítmények"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Lap duplikálása"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Tömörítő bővítmények"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Kereső bővítmények"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Megjelenítő bővítmények"

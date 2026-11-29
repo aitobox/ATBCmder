@@ -503,7 +503,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr ""
+msgstr "Збільшення HD 2x"
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -1650,6 +1650,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Браузер відкрито. Надайте в ньому доступ, щоб авторизувати ATBCm"
+"der."
 
 msgid "Browse…"
 msgstr "Перегляд…"
@@ -2265,7 +2267,7 @@ msgid "Cloud"
 msgstr "Хмара"
 
 msgid "Cloud Drive"
-msgstr ""
+msgstr "Хмарне сховище"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3171,7 +3173,7 @@ msgid "Copy to Left"
 msgstr "Копіювати ліворуч"
 
 msgid "Copy to Opposite Panel"
-msgstr ""
+msgstr "Копіювати на протилежну панель"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:368
 msgid "Copy to Right"
@@ -3181,10 +3183,10 @@ msgid "Copy to Right →"
 msgstr "Копіювати праворуч →"
 
 msgid "Copy to clipboard"
-msgstr ""
+msgstr "Копіювати в буфер обміну"
 
 msgid "Copy to same panel"
-msgstr ""
+msgstr "Копіювати на ту саму панель"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:52
 msgid "Copy without confirmation"
@@ -3314,7 +3316,7 @@ msgstr "Не вдалося прочитати файл електронної �
 
 #: src/atbcmder/ui/editor/window.py:401
 msgid "Could not read file:\n%s"
-msgstr ""
+msgstr "Не вдалося прочитати файл:\n%s"
 
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
@@ -3366,7 +3368,7 @@ msgid "Create Hard Link"
 msgstr "Створити жорстке посилання"
 
 msgid "Create New Folder"
-msgstr ""
+msgstr "Створити нову теку"
 
 #: src/atbcmder/ui/main_window.py:1227
 msgid "Create Symbolic &Link..."
@@ -3388,7 +3390,7 @@ msgid "Create and Edit New File"
 msgstr "Створення та редагування нового файлу"
 
 msgid "Create and edit new file"
-msgstr ""
+msgstr "Створити й редагувати новий файл"
 
 #: src/atbcmder/ui/archive_dlg.py:260 src/atbcmder/ui/archive_dlg.py:457
 msgid "Create archive file:"
@@ -3443,7 +3445,7 @@ msgstr "Створений:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:100
 msgid "Creator:"
-msgstr ""
+msgstr "Автор:"
 
 msgid "Credential Encryption (Optional)"
 msgstr "Шифрування облікових даних (необов'язково)"
@@ -3455,7 +3457,7 @@ msgid "Crop"
 msgstr "кадрування"
 
 msgid "Crop & Transform"
-msgstr ""
+msgstr "Кадрування й перетворення"
 
 msgid "Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)"
 msgstr "Ctrl+A (усі), Ctrl+Shift+A (інвертувати), Вставити (перемикати)"
@@ -4164,11 +4166,11 @@ msgstr "Двічі клацніть, щоб редагувати"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Подвійне клацання вирівнює висоту панелей (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Подвійне клацання вирівнює ширину панелей (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4343,7 +4345,7 @@ msgstr "Приблизний час прибуття: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Залишилося: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
@@ -5019,7 +5021,7 @@ msgid "F3 View"
 msgstr "Перегляд F3"
 
 msgid "F3 View, F4 Edit"
-msgstr ""
+msgstr "F3 Перегляд, F4 Редагування"
 
 #: src/atbcmder/ui/main_window.py:2093
 msgid "F4 Edit"
@@ -6976,7 +6978,7 @@ msgstr "Інтервал живої синхронізації:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Рядок %d, стовпець %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
@@ -7281,7 +7283,7 @@ msgstr "Початок співпадіння"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr ""
+msgstr "Враховувати регістр"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -8172,7 +8174,7 @@ msgstr "Повідомлення"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -8920,7 +8922,7 @@ msgid "Path Not Found"
 msgstr "Шлях не знайдено"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Шлях існує, але це не каталог: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -11857,7 +11859,7 @@ msgid "Smart"
 msgstr "Розумний"
 
 msgid "Smart Box"
-msgstr ""
+msgstr "Розумна рамка"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
@@ -11868,7 +11870,7 @@ msgid "Snapshot saved & copied"
 msgstr "Знімок збережено та скопійовано"
 
 msgid "Soft Enhance"
-msgstr ""
+msgstr "М'яке покращення"
 
 msgid "Some items could not be read. Folder sizes are lower bounds."
 msgstr ""
@@ -12195,7 +12197,7 @@ msgstr "Розтягнути зображення"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:90
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Зменшувати лише великі"
 
 #: src/atbcmder/ui/options/page_viewer.py:157
 msgid "Stretch images"
@@ -12789,6 +12791,9 @@ msgid ""
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
 msgstr ""
+"Вибрані віртуальні файли (%d) займають разом %.1f МБ.\nЩоб перет"
+"ягнути їх у зовнішню програму, спершу їх треба розпакувати в тим"
+"часову теку.\n\nРозпакувати й продовжити?"
 
 msgid "The selected item '%1' does not exist."
 msgstr "Вибраний елемент '%1' не існує."
@@ -14333,7 +14338,7 @@ msgstr "⏮ Перший"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Завантаження... (%0.1f МБ)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -14444,7 +14449,7 @@ msgstr "Час запуску"
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Bundle ID"
-msgstr ""
+msgstr "Ідентифікатор пакета"
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Active"
@@ -16000,24 +16005,24 @@ msgstr "Вкладки"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f ГБ"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Плагіни вмісту"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Дублювати вкладку"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Плагіни архіваторів"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Плагіни пошуку"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Плагіни перегляду"

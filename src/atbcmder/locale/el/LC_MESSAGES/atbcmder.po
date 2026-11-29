@@ -513,7 +513,7 @@ msgstr "10 MB"
 #: src/atbcmder/ui/split_link_dlg.py:193
 #: src/atbcmder/ui/split_link_dlg.py:353
 msgid "100 MB (ZIP Drive)"
-msgstr ""
+msgstr "100 MB (μονάδα ZIP)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
@@ -525,7 +525,7 @@ msgid "1:1"
 msgstr "1:1"
 
 msgid "2x HD Upscale"
-msgstr ""
+msgstr "Μεγέθυνση HD 2x"
 
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
@@ -1315,7 +1315,7 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_toolbar.py:275
 msgid "Args:"
-msgstr ""
+msgstr "Ορίσματα:"
 
 msgid "Arrow"
 msgstr "Βέλος"
@@ -1702,6 +1702,8 @@ msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
+"Το πρόγραμμα περιήγησης άνοιξε. Παραχωρήστε πρόσβαση στο πρόγραμ"
+"μα περιήγησης για να εξουσιοδοτήσετε το ATBCmder."
 
 msgid "Browse…"
 msgstr "Περιήγηση…"
@@ -1758,7 +1760,7 @@ msgstr "CPU: -"
 
 #: src/atbcmder/ui/editor/status_bar.py:390
 msgid "CR (Classic Mac)"
-msgstr ""
+msgstr "CR (κλασικό Mac)"
 
 msgid "CRC / Mode"
 msgstr "CRC / Λειτουργία"
@@ -2325,14 +2327,14 @@ msgid "Cloud"
 msgstr "σύννεφο"
 
 msgid "Cloud Drive"
-msgstr ""
+msgstr "Αποθήκευση cloud"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
 msgstr "CmdLineInPath"
 
 msgid "CocoaPods Caches"
-msgstr ""
+msgstr "Κρυφή μνήμη CocoaPods"
 
 msgid "Collapse All"
 msgstr "Σύμπτυξη όλων"
@@ -2567,7 +2569,7 @@ msgstr "Ολοκλήρωση & Επόμενα Βήματα"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
-msgstr ""
+msgstr "Προτάσεις συμπλήρωσης:"
 
 msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
 msgstr "Συμπιέστε επιλεγμένα στοιχεία σε αρχεία ZIP, 7z, TAR ή GZ."
@@ -2578,14 +2580,14 @@ msgstr "Συμπίεση"
 
 #: src/atbcmder/ui/archive_dlg.py:280 src/atbcmder/ui/archive_dlg.py:461
 msgid "Compression Level:"
-msgstr ""
+msgstr "Επίπεδο συμπίεσης:"
 
 msgid "Confidential Stamp"
 msgstr "Εμπιστευτική σφραγίδα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
-msgstr ""
+msgstr "Ρύθμιση αγαπημένων καταλόγων"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -2593,7 +2595,7 @@ msgstr "Διαμόρφωση"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:218
 msgid "Configuration / options"
-msgstr ""
+msgstr "Ρυθμίσεις / επιλογές"
 
 msgid "Configuration and credentials successfully exported to %s"
 msgstr "Η διαμόρφωση και τα διαπιστευτήρια εξήχθησαν με επιτυχία στο %s"
@@ -2641,11 +2643,11 @@ msgstr "Διαμόρφωση παρόχου AI"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:310
 msgid "Configure Button Bar"
-msgstr ""
+msgstr "Ρύθμιση γραμμής κουμπιών"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:312
 msgid "Configure Colors"
-msgstr ""
+msgstr "Ρύθμιση χρωμάτων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:313
 msgid "Configure Custom Columns"
@@ -2654,7 +2656,7 @@ msgstr "Διαμόρφωση προσαρμοσμένων στηλών"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr ""
+msgstr "Ρύθμιση αγαπημένων καταλόγων"
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
@@ -2662,7 +2664,7 @@ msgstr "Διαμόρφωση λίστας φακέλων..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:316
 msgid "Configure Directory Sorting"
-msgstr ""
+msgstr "Ρύθμιση ταξινόμησης καταλόγων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:317
 msgid "Configure Editor"
@@ -2670,12 +2672,12 @@ msgstr "Διαμόρφωση Επεξεργαστή"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:318
 msgid "Configure Favorites"
-msgstr ""
+msgstr "Ρύθμιση αγαπημένων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:200
 #: src/atbcmder/ui/options/page_hotkeys.py:319
 msgid "Configure File Associations"
-msgstr ""
+msgstr "Ρύθμιση συσχετίσεων αρχείων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:320
 msgid "Configure File Hotlist"
@@ -2683,11 +2685,11 @@ msgstr "Διαμόρφωση λίστας αρχείων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:204
 msgid "Configure File Name Colors"
-msgstr ""
+msgstr "Ρύθμιση χρωμάτων ονομάτων αρχείων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:321
 msgid "Configure File Operations"
-msgstr ""
+msgstr "Ρύθμιση λειτουργιών αρχείων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:322
 msgid "Configure Fonts"
@@ -2695,19 +2697,19 @@ msgstr "Διαμόρφωση γραμματοσειρών"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:323
 msgid "Configure Hotkeys"
-msgstr ""
+msgstr "Ρύθμιση συντομεύσεων πληκτρολογίου"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:324
 msgid "Configure Icons"
-msgstr ""
+msgstr "Ρύθμιση εικονιδίων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:325
 msgid "Configure Ignore List"
-msgstr ""
+msgstr "Ρύθμιση λίστας παράβλεψης"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:326
 msgid "Configure Language"
-msgstr ""
+msgstr "Ρύθμιση γλώσσας"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:327
 msgid "Configure Layout"
@@ -2719,11 +2721,11 @@ msgstr "Διαμόρφωση αριστερού πίνακα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:329
 msgid "Configure Menu"
-msgstr ""
+msgstr "Ρύθμιση μενού"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:330
 msgid "Configure Miscellaneous Options"
-msgstr ""
+msgstr "Ρύθμιση διάφορων επιλογών"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:342
 msgid "Configure Packer Plugins"
@@ -2731,7 +2733,7 @@ msgstr "Διαμόρφωση προσθηκών Packer"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:331
 msgid "Configure Panels"
-msgstr ""
+msgstr "Ρύθμιση πλαισίων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:332
 msgid "Configure Plugins"
@@ -2747,11 +2749,11 @@ msgstr "Διαμόρφωση δεξιού πίνακα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:335
 msgid "Configure Tabs"
-msgstr ""
+msgstr "Ρύθμιση καρτελών"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:336
 msgid "Configure Terminal"
-msgstr ""
+msgstr "Ρύθμιση τερματικού"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:337
 msgid "Configure Toolbar"
@@ -2766,7 +2768,7 @@ msgstr "Διαμόρφωση δενδρικής προβολής"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:339
 msgid "Configure View Options"
-msgstr ""
+msgstr "Ρύθμιση επιλογών προβολής"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:340
 msgid "Configure Viewer"
@@ -2775,6 +2777,8 @@ msgstr "Ρύθμιση παραμέτρων προβολής"
 #: src/atbcmder/ui/main_window.py:5274
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr ""
+"Ρυθμίστε έναν πάροχο AI πριν χρησιμοποιήσετε το Σημασιολογικό φί"
+"λτρο."
 
 msgid ""
 "Configure appearance, keyboard shortcuts, file associations, and"
@@ -2812,7 +2816,7 @@ msgstr "Επιβεβαιώστε την έξοδο"
 
 #: src/atbcmder/ui/dialogs.py:230 src/atbcmder/ui/dialogs.py:297
 msgid "Confirm File Overwrite"
-msgstr ""
+msgstr "Επιβεβαίωση αντικατάστασης αρχείου"
 
 #: src/atbcmder/ui/main_window.py:3410
 msgid "Confirm Network Delete"
@@ -2841,11 +2845,11 @@ msgstr "Επιβεβαίωση κλεισίματος κλειδωμένων κ�
 
 #: src/atbcmder/ui/options/page_general.py:84
 msgid "Confirm delete operations"
-msgstr ""
+msgstr "Επιβεβαίωση διαγραφών"
 
 #: src/atbcmder/ui/options/page_general.py:85
 msgid "Confirm file overwrite conflicts"
-msgstr ""
+msgstr "Επιβεβαίωση συγκρούσεων αντικατάστασης"
 
 msgid "Confirm overwrite of existing files"
 msgstr "Επιβεβαιώστε την αντικατάσταση των υπαρχόντων αρχείων"
@@ -2869,7 +2873,7 @@ msgstr "Σύγκρουση (ίδια ώρα, διαφορετικό περιεχ
 
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
-msgstr ""
+msgstr "Επίλυση συγκρούσεων"
 
 msgid "Congratulations!"
 msgstr "Συγχαρητήρια!"
@@ -2877,7 +2881,7 @@ msgstr "Συγχαρητήρια!"
 #: src/atbcmder/ui/network_sidebar.py:70
 #: src/atbcmder/ui/network_connection_dialog.py:100
 msgid "Connect"
-msgstr ""
+msgstr "Σύνδεση"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:102
 msgid "Connect to FTP"
@@ -2885,12 +2889,12 @@ msgstr "Συνδεθείτε στο FTP"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:196
 msgid "Connect to FTP Server"
-msgstr ""
+msgstr "Σύνδεση σε διακομιστή FTP"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:218
 #: src/atbcmder/core/commands/dummy_i18n.py:124
 msgid "Connect to Google Drive"
-msgstr ""
+msgstr "Σύνδεση στο Google Drive"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:288
 msgid "Connect to Network Drive"
@@ -2906,20 +2910,20 @@ msgstr "Συνδεθείτε στον διακομιστή SFTP"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:374
 msgid "Connect to Samba Share"
-msgstr ""
+msgstr "Σύνδεση σε κοινόχρηστο Samba"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:284
 msgid "Connect to Samba share"
-msgstr ""
+msgstr "Σύνδεση σε κοινόχρηστο Samba"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:498
 #: src/atbcmder/core/commands/dummy_i18n.py:409
 msgid "Connect to WebDAV"
-msgstr ""
+msgstr "Σύνδεση σε WebDAV"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:282
 msgid "Connect via SFTP"
-msgstr ""
+msgstr "Σύνδεση μέσω SFTP"
 
 msgid ""
 "Connect without saving.\n\nEnter host details directly to establ"
@@ -2932,7 +2936,7 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
 msgid "Connection '%s' saved."
-msgstr ""
+msgstr "Η σύνδεση «%s» αποθηκεύτηκε."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:100
 msgid "Connection Details"
@@ -3054,7 +3058,7 @@ msgstr "Αντιγραφή Όνομα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:145
 msgid "Copy Names"
-msgstr ""
+msgstr "Αντιγραφή ονομάτων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:146
 msgid "Copy Names to Clipboard"
@@ -3078,7 +3082,7 @@ msgstr "Αντιγραφή Δεξιά -> Αριστερά (<-)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:149
 msgid "Copy Right Panel"
-msgstr ""
+msgstr "Αντιγραφή δεξιού πλαισίου"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:33
 msgid "Copy Right To Left"
@@ -4198,7 +4202,7 @@ msgid "Do you really want to delete log file (%s)?"
 msgstr "Θέλετε πραγματικά να διαγράψετε το αρχείο καταγραφής (%s);"
 
 msgid "Docker Data & Caches"
-msgstr ""
+msgstr "Δεδομένα και κρυφή μνήμη Docker"
 
 msgid "Docker build caches, temporary logs, and container caches"
 msgstr ""
@@ -4243,11 +4247,11 @@ msgstr "Κάντε διπλό κλικ για επεξεργασία"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel heights (5:5)"
-msgstr ""
+msgstr "Διπλό κλικ για εξίσωση του ύψους των πλαισίων (5:5)"
 
 #: src/atbcmder/ui/middle_toolbar.py
 msgid "Double-click to equalize panel widths (5:5)"
-msgstr ""
+msgstr "Διπλό κλικ για εξίσωση του πλάτους των πλαισίων (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -4417,7 +4421,7 @@ msgstr "Αντίγραφα"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
-msgstr ""
+msgstr "Διπλασιασμός καρτέλας"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
@@ -4425,15 +4429,15 @@ msgstr "Το αρχείο EPUB δεν βρέθηκε: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr ""
+msgstr "Υπολειπόμενος χρόνος: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
-msgstr ""
+msgstr "Υπολειπόμενος χρόνος: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
-msgstr ""
+msgstr "Υπολειπόμενος χρόνος: μ/δ"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:124
 #: src/atbcmder/ui/universal_viewer/image_panel.py:215
@@ -5350,7 +5354,7 @@ msgstr "Διαμόρφωση Λειτουργιών αρχείου"
 
 #: src/atbcmder/ui/options/page_operations.py:23
 msgid "File Ops"
-msgstr ""
+msgstr "Λειτουργίες αρχείων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:600
 msgid "File Panel"
@@ -5721,7 +5725,7 @@ msgid "First Difference"
 msgstr "Πρώτη Διαφορά"
 
 msgid "First Split File (*.001)"
-msgstr ""
+msgstr "Πρώτο τμήμα αρχείου (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Πρώτη διαφορά (Ctrl+Home)"
@@ -6386,11 +6390,11 @@ msgstr "Βοήθεια — ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr ""
+msgstr "Δεκαεξαδική (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
-msgstr ""
+msgstr "Δεκαεξαδική προβολή"
 
 msgid "Hide Details..."
 msgstr "Απόκρυψη λεπτομερειών..."
@@ -6447,7 +6451,7 @@ msgstr "Αρχική Κατάλογος"
 #~ msgstr "Η πρόσβαση στον αρχικό φάκελο παραχωρήθηκε ✓"
 
 msgid "Homebrew Caches"
-msgstr ""
+msgstr "Κρυφή μνήμη Homebrew"
 
 msgid "Horizontal / Vertical Layout"
 msgstr "Οριζόντια / Κάθετη Διάταξη"
@@ -6779,7 +6783,7 @@ msgstr "Αντεστραμμένο"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:56
 msgid "Invoke Editor"
-msgstr ""
+msgstr "Άνοιγμα επεξεργαστή"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
@@ -7075,12 +7079,12 @@ msgstr "Διάστημα ζωντανού συγχρονισμού:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Γρ. %d, Στ. %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Γρ. %d/%d, Στ. %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
@@ -7255,7 +7259,7 @@ msgstr "Βρόχος: Λίστα αναπαραγωγής"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:436
 msgid "Loop: Single Track"
-msgstr ""
+msgstr "Επανάληψη: ένα κομμάτι"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:435
 msgid "Loop: Single Track (L)"
@@ -7297,7 +7301,7 @@ msgstr "Αντιστοίχιση δίσκου δικτύου"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr ""
+msgstr "Σήμανση"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
@@ -7360,7 +7364,7 @@ msgstr "MarkMarkΌλα μείον"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr ""
+msgstr "Σήμανση όλων (συν)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
@@ -7588,7 +7592,7 @@ msgid "Mosaic"
 msgstr "Μωσαϊκό"
 
 msgid "Mount Point"
-msgstr ""
+msgstr "Σημείο προσάρτησης"
 
 msgid "Mounted Volume"
 msgstr "Τοποθετημένος όγκος"
@@ -8281,7 +8285,7 @@ msgstr "Σημείωση"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
@@ -9036,7 +9040,7 @@ msgid "Path Not Found"
 msgstr "Η διαδρομή δεν βρέθηκε"
 
 msgid "Path exists and is not a directory: %s"
-msgstr ""
+msgstr "Η διαδρομή υπάρχει και δεν είναι κατάλογος: %s"
 
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
@@ -9750,7 +9754,7 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Κανονική έκφραση"
 
 msgid "Regular Expression"
 msgstr "Κανονική έκφραση"
@@ -10455,7 +10459,7 @@ msgid "Saved"
 msgstr "Αποθηκεύτηκε"
 
 msgid "Saved %0.1f%%"
-msgstr ""
+msgstr "Εξοικονόμηση %0.1f%%"
 
 msgid "Saved %s"
 msgstr "Αποθηκεύτηκε %s"
@@ -11544,7 +11548,7 @@ msgstr "Εμφάνιση διαλόγου νέας καρτέλας"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:85
 msgid "Show Office"
-msgstr ""
+msgstr "Προβολή εγγράφων Office"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:422
 msgid "Show Operations Log"
@@ -11931,7 +11935,7 @@ msgid "Single Page"
 msgstr "Ενιαία Σελίδα"
 
 msgid "Singles"
-msgstr ""
+msgstr "Μοναδικά"
 
 #: src/atbcmder/ui/main_window.py:2049 src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -12008,7 +12012,7 @@ msgid "Smart"
 msgstr "Έξυπνος"
 
 msgid "Smart Box"
-msgstr ""
+msgstr "Έξυπνο πλαίσιο"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
@@ -12346,7 +12350,7 @@ msgstr "Τεντώστε την εικόνα"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:90
 msgid "Stretch Only Large"
-msgstr ""
+msgstr "Σμίκρυνση μόνο των μεγάλων"
 
 #: src/atbcmder/ui/options/page_viewer.py:157
 msgid "Stretch images"
@@ -12811,7 +12815,7 @@ msgstr "Δοκιμή τρέχουσας επιλογής"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:197
 msgid "Test Model API"
-msgstr ""
+msgstr "Δοκιμή API μοντέλου"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:499
 #: src/atbcmder/ui/connection_manager_dialog.py:501
@@ -13489,7 +13493,7 @@ msgid "Uninstalling %1 (%2 / %3 items)..."
 msgstr "Κατάργηση εγκατάστασης %1 (%2 / %3 στοιχείων)..."
 
 msgid "Universal File Viewer"
-msgstr ""
+msgstr "Καθολικός προβολέας αρχείων"
 
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
@@ -13908,7 +13912,7 @@ msgstr "W:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"
-msgstr ""
+msgstr "Ρύθμιση πρόσθετων WCX"
 
 #: src/atbcmder/ui/options/page_plugins.py:106
 msgid "WCX config view mode:"
@@ -16195,24 +16199,24 @@ msgstr "Καρτέλες"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1300
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1312
 msgid "%.1f GB"
-msgstr ""
+msgstr "%.1f GB"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Content plugins"
-msgstr ""
+msgstr "Πρόσθετα περιεχομένου"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:489
 msgid "Duplicate Tab"
-msgstr ""
+msgstr "Διπλασιασμός καρτέλας"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Packer plugins"
-msgstr ""
+msgstr "Πρόσθετα συμπίεσης"
 
 #: src/atbcmder/ui/options/page_plugins.py:101
 msgid "Search plugins"
-msgstr ""
+msgstr "Πρόσθετα αναζήτησης"
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
-msgstr ""
+msgstr "Πρόσθετα προβολής"

@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 from scripts.compile_mo import compile_po_to_mo
-from scripts.i18n_identical import is_identical_ok
+from scripts.i18n_identical import copies_msgid, is_identical_ok
 from scripts.sync_catalogs import LOCALE_DIR, _singular_entries
 
 
@@ -28,7 +28,7 @@ def clear_identical(po_text: str, locale: str) -> tuple[str, int]:
     spans = [
         (start, end)
         for msgid, (start, end, msgstr) in _singular_entries(lines).items()
-        if msgid and msgstr == msgid and not is_identical_ok(msgid, locale)
+        if msgid and copies_msgid(msgid, msgstr, locale) and not is_identical_ok(msgid, locale)
     ]
     for start, end in sorted(spans, reverse=True):
         lines[start:end] = ['msgstr ""']

@@ -41,6 +41,17 @@ _UNIT_TOKENS = frozenset({"ms", "px", "dpi", "fps"})
 # Translation subtasks add an entry only after checking the word is really
 # spelled that way in the language's UI vocabulary.
 IDENTICAL_OK: dict[str, frozenset[str]] = {
+    "cs": frozenset({
+        "Cloud",
+        "Editor",
+        "Index",
+        "Metadata",
+        "Model:",
+        "Port:",
+        "Text",
+        "Text (1)",
+        "Video",
+    }),
     "de": frozenset({
         "Audio",
         "FILTER",
@@ -122,6 +133,17 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Validation",
         "Version",
     }),
+    "hr": frozenset({
+        "Audio",
+        "Model:",
+        "Terminal:",
+        "Video",
+    }),
+    "hu": frozenset({
+        "Index",
+        "Maximum",
+        "Port:",
+    }),
     "it": frozenset({
         "Audio",
         "Backup",
@@ -172,6 +194,15 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Video",
         "bytes",
     }),
+    "pl": frozenset({
+        "--- Separator ---",
+        "Host:",
+        "Menu",
+        "Model:",
+        "Port:",
+        "Separator",
+        "Terminal:",
+    }),
     "pt": frozenset({
         "%.1f KB (%s bytes)",
         "%.2f GB (%s bytes)",
@@ -205,6 +236,72 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Total:",
         "bytes",
     }),
+    "ro": frozenset({
+        "--- Separator ---",
+        "Audio",
+        "Conflict (%s)",
+        "Editor",
+        "Ext",
+        "Font:",
+        "Index",
+        "Model:",
+        "Normal",
+        "Port:",
+        "Protocol:",
+        "Regex",
+        "Separator",
+        "Terminal:",
+        "Text",
+        "Text (1)",
+        "Total",
+        "Total:",
+        "Video",
+        "[Semantic] %s $",
+    }),
+    "sk": frozenset({
+        "Cloud",
+        "Editor",
+        "FILTER",
+        "Filter",
+        "Filter:",
+        "Index",
+        "Letter",
+        "Model:",
+        "Port:",
+        "Text",
+        "Text (1)",
+        "Video",
+    }),
+    "sl": frozenset({
+        "Filter",
+        "Filter:",
+        "Model:",
+        "Video",
+    }),
+    "sr": frozenset({
+        "Audio",
+        "FILTER",
+        "Filter",
+        "Filter:",
+        "Info",
+        "Model:",
+        "Port:",
+        "Status",
+        "Terminal:",
+        "Video",
+    }),
+    "sr@latin": frozenset({
+        "Audio",
+        "FILTER",
+        "Filter",
+        "Filter:",
+        "Info",
+        "Model:",
+        "Port:",
+        "Status",
+        "Terminal:",
+        "Video",
+    }),
 }
 
 
@@ -229,3 +326,18 @@ def has_words(msgid: str) -> bool:
 def is_identical_ok(msgid: str, locale: str) -> bool:
     """Return True if ``msgstr == msgid`` is a valid translation for *locale*."""
     return not has_words(msgid) or msgid in IDENTICAL_OK.get(locale, frozenset())
+
+
+def copies_msgid(msgid: str, msgstr: str, locale: str) -> bool:
+    """Return True if *msgstr* only repeats the English *msgid*.
+
+    Serbian catalogs also count English spelled out in Cyrillic ("Абоут" for
+    "About"), which reads back as the msgid once transliterated.
+    """
+    if msgstr == msgid:
+        return True
+    if locale in ("sr", "sr@latin"):
+        from scripts.sr_latin import to_latin
+
+        return to_latin(msgstr) == msgid
+    return False

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from scripts.clear_identical import clear_identical
-from scripts.i18n_identical import is_identical_ok
+from scripts.i18n_identical import copies_msgid, is_identical_ok
 from scripts.mine_translations import parse_po
 from tests._paths import REPO_ROOT
 
@@ -23,7 +23,7 @@ def test_no_copied_english_outside_allow_list(po_path: Path) -> None:
     locale = po_path.parts[-3]
     copied = sorted(
         msgid for msgid, entry in parse_po(po_path).items()
-        if msgid and entry.msgstr == msgid and not is_identical_ok(msgid, locale)
+        if msgid and copies_msgid(msgid, entry.msgstr, locale) and not is_identical_ok(msgid, locale)
     )
     assert copied == [], (
         f"{len(copied)} msgstr values repeat the English msgid: {copied[:10]}. Translate "
@@ -52,3 +52,26 @@ def test_clear_identical_empties_only_copied_words() -> None:
     assert 'msgid "PDF"\nmsgstr "PDF"' in cleared
     assert 'msgstr "Ouvrir"' in cleared
     assert 'msgstr[0] "file"' in cleared
+
+
+def test_sr_latin_catalog_is_written_in_latin_script() -> None:
+    import re
+
+    cyrillic = sorted(
+        msgid for msgid, entry in parse_po(LOCALE / "sr@latin" / "LC_MESSAGES" / "atbcmder.po").items()
+        if re.search("[Ѐ-ӿ]", entry.msgstr + "".join(entry.msgstr_plural))
+    )
+    assert cyrillic == [], f"run scripts.sr_latin; Cyrillic msgstr for: {cyrillic[:10]}"
+
+
+def test_to_latin_handles_digraph_case() -> None:
+    from scripts.sr_latin import to_latin
+
+    assert to_latin("Љубав, ЉУБАВ, џеп, Џеп, ЏЕП") == "Ljubav, LJUBAV, džep, Džep, DŽEP"
+    assert to_latin("Фасцикла %s {host}") == "Fascikla %s {host}"
+
+
+def test_serbian_english_in_cyrillic_counts_as_copied() -> None:
+    assert copies_msgid("About", "Абоут", "sr")
+    assert not copies_msgid("About", "О програму", "sr")
+    assert not copies_msgid("About", "Абоут", "ru")

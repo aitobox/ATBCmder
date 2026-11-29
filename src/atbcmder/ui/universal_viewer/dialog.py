@@ -177,6 +177,8 @@ class UniversalViewerDialog(QMainWindow):
         layout.setSpacing(0)
 
         self.stack = QStackedWidget(central)
+        # Name icon-only controls of whichever viewer panel becomes current.
+        self.stack.currentChanged.connect(self._apply_panel_accessibility)
         layout.addWidget(self.stack)
 
         self._setup_toolbar()
@@ -536,9 +538,14 @@ class UniversalViewerDialog(QMainWindow):
         if prev_path:
             self.open_file(prev_path)
 
+    def _apply_panel_accessibility(self, *_args: object) -> None:
+        from ..accessibility import apply_accessibility
+        apply_accessibility(self)
+
     def showEvent(self, event) -> None:
         """Trigger file loading when the window is shown if not yet loaded."""
         super().showEvent(event)
+        self._apply_panel_accessibility()
         panel = self.stack.currentWidget()
         if isinstance(panel, BaseViewerPanel) and not panel.is_loaded:
             try:

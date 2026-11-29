@@ -108,6 +108,13 @@ def _apply_strong_focus(widget):
     except Exception as exc:
         logger.debug("Button retranslation skipped: %s", exc)
 
+    # Accessibility baseline: name icon-only buttons, link "Caption:" labels to inputs.
+    try:
+        from ..ui.accessibility import apply_accessibility
+        apply_accessibility(widget)
+    except Exception as exc:
+        logger.debug("Accessibility pass skipped: %s", exc)
+
     # 1. Gather all buttons in the dialog
     buttons = []
     if hasattr(widget, "buttons"):

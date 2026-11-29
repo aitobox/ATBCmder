@@ -1,7 +1,8 @@
 """Scrollable preferences with a consistent form reading width."""
 import logging
 
-from PySide6.QtCore import QSize, Qt
+from PySide6.QtCore import QSize, Qt, QTimer
+from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QStackedWidget,
     QDialogButtonBox, QScrollArea, QFrame, QListWidgetItem
@@ -27,6 +28,7 @@ from .page_log import LogPage
 from ...core.i18n import tr, current_language, change_language
 from ...core.config import Config
 from ...core.theme_manager import ThemeManager, normalize_appearance, normalize_theme
+from ..accessibility import apply_visual_tab_order
 from ..utils import get_app_icon_by_name
 
 logger = logging.getLogger(__name__)
@@ -127,6 +129,7 @@ class OptionsDialog(QDialog):
             self.toolbar_page.show_status_capsule_check.toggled.connect(self.general_page.show_status_capsule_cb.setChecked)
 
         self._list.currentRowChanged.connect(self._stacked.setCurrentIndex)
+        self._stacked.currentChanged.connect(self._schedule_tab_order)
         self._list.setCurrentRow(0)
 
         split_layout.addWidget(self._list)
@@ -172,6 +175,8 @@ class OptionsDialog(QDialog):
         scroll = QScrollArea(self._stacked)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
+        # The scroll area is only a container; Tab should go straight to the page's controls.
+        scroll.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         from .base_page import apply_page_metrics
         apply_page_metrics(page)
         scroll.setAlignment(Qt.AlignmentFlag.AlignLeading | Qt.AlignmentFlag.AlignTop)
@@ -205,6 +210,22 @@ class OptionsDialog(QDialog):
     def _on_save(self) -> None:
         self._save_pages()
         self.accept()
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self._schedule_tab_order()
+
+    def _schedule_tab_order(self, *_args: object) -> None:
+        # Wait for the page to be laid out so positions are final.
+        QTimer.singleShot(0, self._order_current_page)
+
+    def _order_current_page(self) -> None:
+        """Tab through the visible page in reading order (top-to-bottom, left-to-right)."""
+        if not shiboken_is_valid(self):
+            return
+        page = self._stacked.currentWidget()
+        if page is not None and page.isVisible():
+            apply_visual_tab_order(page)
 
     def _on_apply(self) -> None:
         self._save_pages()

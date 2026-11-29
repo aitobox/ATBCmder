@@ -211,7 +211,7 @@ class PdfPanel(BaseViewerPanel):
 
         # Sidebar toggle
         self.toggle_bookmarks_btn = QPushButton(tr("Sidebar"))
-        self.toggle_bookmarks_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.toggle_bookmarks_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.toggle_bookmarks_btn.setAutoDefault(False)
         self.toggle_bookmarks_btn.setCheckable(True)
         self.toggle_bookmarks_btn.setChecked(False)
@@ -221,7 +221,7 @@ class PdfPanel(BaseViewerPanel):
 
         # Dual View toggle
         self.toggle_dual_btn = QPushButton(tr("Dual View"))
-        self.toggle_dual_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.toggle_dual_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.toggle_dual_btn.setAutoDefault(False)
         self.toggle_dual_btn.setCheckable(True)
         self.toggle_dual_btn.setToolTip(tr("Two-Page Spread View"))
@@ -230,7 +230,7 @@ class PdfPanel(BaseViewerPanel):
 
         # Single / Continuous page mode toggle
         self.toggle_page_mode_btn = QPushButton(tr("Single Page"))
-        self.toggle_page_mode_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.toggle_page_mode_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.toggle_page_mode_btn.setAutoDefault(False)
         self.toggle_page_mode_btn.setCheckable(True)
         self.toggle_page_mode_btn.setToolTip(tr("Toggle Single Page / Continuous Scroll"))
@@ -242,7 +242,7 @@ class PdfPanel(BaseViewerPanel):
         # Rotate button (hidden & disabled when QPdfView lacks native rotation)
         self._rotation_supported = hasattr(self.view, "setRotation")
         self.rotate_btn = QPushButton("🔄")
-        self.rotate_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.rotate_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.rotate_btn.setAutoDefault(False)
         self.rotate_btn.setToolTip(
             tr("Rotate 90° Clockwise")
@@ -296,7 +296,7 @@ class PdfPanel(BaseViewerPanel):
 
         # Page Navigation
         self.history_back_btn = QPushButton("↩")
-        self.history_back_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.history_back_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.history_back_btn.setAutoDefault(False)
         self.history_back_btn.setToolTip(tr("Jump Back"))
         self.history_back_btn.setEnabled(False)
@@ -306,7 +306,7 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout.addWidget(self.history_back_btn)
 
         self.prev_btn = QPushButton("←")
-        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.prev_btn.setAutoDefault(False)
         self.prev_btn.setToolTip(tr("Previous Page"))
         self.prev_btn.setFixedWidth(32)
@@ -332,7 +332,7 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout.addWidget(self.total_lbl)
 
         self.next_btn = QPushButton("→")
-        self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.next_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.next_btn.setAutoDefault(False)
         self.next_btn.setToolTip(tr("Next Page"))
         self.next_btn.setFixedWidth(32)
@@ -341,7 +341,7 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout.addWidget(self.next_btn)
 
         self.history_forward_btn = QPushButton("↪")
-        self.history_forward_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.history_forward_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.history_forward_btn.setAutoDefault(False)
         self.history_forward_btn.setToolTip(tr("Jump Forward"))
         self.history_forward_btn.setEnabled(False)
@@ -354,7 +354,7 @@ class PdfPanel(BaseViewerPanel):
 
         # Search toggle button
         self.search_btn = QPushButton(tr("Search"))
-        self.search_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.search_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.search_btn.setAutoDefault(False)
         self.search_btn.setCheckable(True)
         search_tip = tr("Search Document (⌘F)") if sys.platform == "darwin" else tr("Search Document (Ctrl+F)")
@@ -364,7 +364,7 @@ class PdfPanel(BaseViewerPanel):
 
         # Properties button
         self.props_btn = QPushButton(tr("Info"))
-        self.props_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.props_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.props_btn.setAutoDefault(False)
         props_tip = tr("Document Properties (⌘I)") if sys.platform == "darwin" else tr("Document Properties (Ctrl+I)")
         self.props_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(props_tip))
@@ -394,7 +394,7 @@ class PdfPanel(BaseViewerPanel):
 
         for btn in (self.btn_tab_bookmarks, self.btn_tab_thumbnails, self.btn_tab_search):
             btn.setCheckable(True)
-            btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
             self.tab_group.addButton(btn)
             tab_btn_layout.addWidget(btn)
 
@@ -462,13 +462,13 @@ class PdfPanel(BaseViewerPanel):
         search_layout.addWidget(self.search_count_lbl)
 
         self.find_prev_btn = QPushButton(tr("Find Prev"), self.search_bar_widget)
-        self.find_prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.find_prev_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.find_prev_btn.setEnabled(False)
         self.find_prev_btn.clicked.connect(self.find_prev)
         search_layout.addWidget(self.find_prev_btn)
 
         self.find_next_btn = QPushButton(tr("Find Next"), self.search_bar_widget)
-        self.find_next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.find_next_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.find_next_btn.setEnabled(False)
         self.find_next_btn.clicked.connect(self.find_next)
         search_layout.addWidget(self.find_next_btn)
@@ -476,7 +476,7 @@ class PdfPanel(BaseViewerPanel):
         search_layout.addStretch()
 
         self.close_search_btn = QPushButton("✕", self.search_bar_widget)
-        self.close_search_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.close_search_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.close_search_btn.setFixedWidth(28)
         self.close_search_btn.setStyleSheet("padding: 2px 4px;")
         self.close_search_btn.setToolTip(tr("Close Search Bar (Esc)"))

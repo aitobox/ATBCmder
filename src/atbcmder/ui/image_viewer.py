@@ -116,7 +116,7 @@ class ImageViewerDialog(QMainWindow):
         self.scroll_area.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-        self.scroll_area.setFocusPolicy(Qt.FocusPolicy.NoFocus)  # don't steal keyboard focus
+        self.scroll_area.setFocusPolicy(Qt.FocusPolicy.TabFocus)  # don't steal keyboard focus
 
         self.image_label = QLabel(central)
         self.image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -132,34 +132,34 @@ class ImageViewerDialog(QMainWindow):
 
         self.prev_btn = QPushButton("◀ " + tr("Prev"), central)
         self.prev_btn.clicked.connect(self._prev_image)
-        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
 
         self.next_btn = QPushButton(tr("Next") + " ▶", central)
         self.next_btn.clicked.connect(self._next_image)
-        self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.next_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
 
         self.info_label = QLabel(central)
         self.info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.zoom_out_btn = QPushButton(tr("Zoom Out"), central)
         self.zoom_out_btn.clicked.connect(lambda: self._set_zoom(self._zoom / self.ZOOM_STEP))
-        self.zoom_out_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.zoom_out_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
 
         self.zoom_in_btn = QPushButton(tr("Zoom In"), central)
         self.zoom_in_btn.clicked.connect(lambda: self._set_zoom(self._zoom * self.ZOOM_STEP))
-        self.zoom_in_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.zoom_in_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
 
         self.fit_btn = QPushButton(tr("Fit"), central)
         self.fit_btn.clicked.connect(self._fit_to_window)
-        self.fit_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.fit_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
 
         self.actual_btn = QPushButton(tr("1:1"), central)
         self.actual_btn.clicked.connect(lambda: self._set_zoom(1.0))
-        self.actual_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.actual_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
 
         self.close_btn = QPushButton(tr("Close"), central)
         self.close_btn.clicked.connect(self.close)
-        self.close_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.close_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
 
         bottom_layout.addWidget(self.prev_btn)
         bottom_layout.addWidget(self.info_label, 1)
@@ -480,6 +480,8 @@ class ImageViewerDialog(QMainWindow):
     def showEvent(self, event) -> None:
         """After the window is shown, grab focus and refit the image."""
         super().showEvent(event)
+        from .accessibility import apply_accessibility
+        apply_accessibility(self)
         self.setFocus()
         QTimer.singleShot(0, self._do_auto_fit)
 

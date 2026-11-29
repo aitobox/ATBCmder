@@ -9,6 +9,7 @@ import logging
 import os
 import shutil
 import tempfile
+import threading
 import uuid
 from collections.abc import Callable
 
@@ -22,6 +23,18 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.utils.qt_utils import delete_thread_when_finished
 
 logger = logging.getLogger(__name__)
+
+
+def _remove_tree_in_background(path: str) -> None:
+    """Delete a directory tree on a daemon thread so the UI never waits for it.
+
+    Interrupted deletions are harmless: stale drag caches are purged again on the
+    next start.
+    """
+    def _run() -> None:
+        shutil.rmtree(path, ignore_errors=True)
+
+    threading.Thread(target=_run, name="drag-cache-cleanup", daemon=True).start()
 
 
 class _VfsDragExtractWorker(QThread):
@@ -106,10 +119,8 @@ class DragPayloadHelper:
                 if item.startswith("atbcmder_drag_cache"):
                     full_path = os.path.join(tmp_dir, item)
                     if os.path.isdir(full_path) and full_path != current_root:
-                        try:
-                            shutil.rmtree(full_path, ignore_errors=True)
-                        except Exception as exc:
-                            logger.debug("Failed to remove stale drag temp dir %s: %s", full_path, exc)
+                        # Previous runs' caches can be large; purge them off the startup path.
+                        _remove_tree_in_background(full_path)
         except Exception as exc:
             logger.debug("Failed to clean stale drag temp dirs: %s", exc)
 
@@ -326,7 +337,8 @@ class DragPayloadHelper:
                 delete_thread_when_finished(worker)
 
         if worker.cancelled:
-            shutil.rmtree(session_dir, ignore_errors=True)
+            # A partial extraction can be large: never delete it on the UI thread.
+            _remove_tree_in_background(session_dir)
             return [], True
         return list(worker.extracted_paths), False
 

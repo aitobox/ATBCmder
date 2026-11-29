@@ -155,7 +155,7 @@ def test_registry_stub_executed_signal_and_no_double_fire(qapp):
     reg.execute("cm_Decorated")
     assert emitted == ["cm_UnboundStub", "cm_NoneHandler"]
     assert len(dummy.messages) == 1
-    assert "cm_Decorated" in dummy.messages[0]
+    assert "Decorated" in dummy.messages[0] and "cm_" not in dummy.messages[0]
 
 
 def test_main_window_stub_feedback_without_duplicate_messages(qtbot, isolated_env):
@@ -171,9 +171,10 @@ def test_main_window_stub_feedback_without_duplicate_messages(qtbot, isolated_en
         win.execute_command("cm_FocusTreeView")
 
     assert len(shown) == 3
-    assert "cm_FakeUnwiredTestStub" in shown[0]
-    assert "cm_FakeUnwiredTestStub" in shown[1]
-    assert "cm_FocusTreeView" in shown[2]
+    assert "Fake Unwired Test Stub" in shown[0] and "cm_" not in shown[0]
+    assert shown[1] == shown[0]
+    from atbcmder.core.cmd_registry import command_display_name
+    assert command_display_name("cm_FocusTreeView") in shown[2] and "cm_" not in shown[2]
     win.close()
 
 

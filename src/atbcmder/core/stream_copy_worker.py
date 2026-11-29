@@ -81,7 +81,7 @@ def _copyable_file_info(fs: AbstractFileSystem, path: str, info: dict) -> bool:
         # Backend that does not report entry types: ask it directly rather than refuse the file.
         try:
             return bool(fs.isfile(path))
-        except Exception:
+        except Exception:  # an unanswerable type check means 'not a copyable file'
             return False
     if info.get("islink") or info.get("type") == "link":
         try:
@@ -124,7 +124,7 @@ def _replace_staged(write_path: str, dst_path: str) -> None:
     """Carry over the existing target's permissions, then atomically swap the staged file in."""
     try:
         os.chmod(write_path, os.stat(dst_path).st_mode & 0o7777)
-    except OSError:
+    except OSError:  # metadata/preallocation is best-effort; the data itself was written
         pass
     os.replace(write_path, dst_path)
 
@@ -133,7 +133,7 @@ def _remote_exists(fs: AbstractFileSystem, path: str) -> bool:
     """Whether a remote path exists; an unanswerable check counts as "exists"."""
     try:
         return bool(fs.exists(path))
-    except Exception:
+    except Exception:  # unanswerable: assume it exists so nothing is overwritten
         return True
 
 
@@ -149,7 +149,7 @@ def _remove_remote_quietly(fs: AbstractFileSystem, path: str) -> None:
     try:
         if fs.exists(path):
             fs.rm(path)
-    except Exception:
+    except Exception:  # best-effort cleanup; the operation's own result is already reported
         logger.debug("Could not remove remote temp file %s", path, exc_info=True)
 
 
@@ -297,7 +297,7 @@ def stream_copy_file(
         except BaseException:
             try:
                 os.unlink(write_path)
-            except OSError:
+            except OSError:  # best-effort cleanup; the operation's own result is already reported
                 pass
             raise
         return
@@ -346,7 +346,7 @@ def stream_copy_file(
             if is_dst_local:
                 try:
                     os.unlink(write_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             else:
                 _remove_remote_quietly(dst_fs, write_path)
@@ -414,7 +414,7 @@ class StreamCopyWorker(BaseTransferWorker):
                     and os.path.exists(target_path)
                     and os.path.samefile(src_path, target_path)
                 )
-            except OSError:
+            except OSError:  # identity check is unanswerable; fall through to the normal path
                 return False
         if (src_fs is None or _same_backend(src_fs, dst_fs)) and not is_src_local and not is_dst_local:
             return posixpath.normpath(src_path.strip("/")) == posixpath.normpath(target_path.strip("/"))
@@ -445,7 +445,7 @@ class StreamCopyWorker(BaseTransferWorker):
                         try:
                             if os.path.samefile(src_path, cur):
                                 return True
-                        except OSError:
+                        except OSError:  # identity check is unanswerable; fall through to the normal path
                             pass
                     parent = os.path.dirname(cur)
                     if parent == cur:
@@ -496,7 +496,7 @@ class StreamCopyWorker(BaseTransferWorker):
         try:
             if dst_fs.exists(dst_path):
                 dst_fs.rm(dst_path)
-        except Exception:
+        except Exception:  # best-effort cleanup; the operation's own result is already reported
             logger.debug("Could not remove partial destination %s", dst_path, exc_info=True)
 
     @staticmethod
@@ -556,7 +556,7 @@ class StreamCopyWorker(BaseTransferWorker):
                     logger.debug("Listing %s failed; checking %s directly", parent, path, exc_info=True)
                     try:
                         return bool(fs.exists(path))
-                    except Exception:
+                    except Exception:  # unanswerable: assume it exists so nothing is overwritten
                         return True
                 self._dir_ls_cache[parent] = {e.strip("/") for e in entries}
 
@@ -596,7 +596,7 @@ class StreamCopyWorker(BaseTransferWorker):
             except OSError:
                 try:
                     return os.lstat(path).st_mtime
-                except OSError:
+                except OSError:  # an unreadable timestamp counts as unknown
                     return None
         try:
             info = fs.info(path)
@@ -730,7 +730,7 @@ class StreamCopyWorker(BaseTransferWorker):
                             if src_fs.isfile(f_path):
                                 t_bytes += src_fs.size(f_path)
                                 t_files += 1
-            except Exception:
+            except Exception:  # totals only drive the progress bar; the copy reports real errors
                 logger.debug("Could not size source %s; progress total is approximate", src_url, exc_info=True)
 
         return t_bytes, t_files

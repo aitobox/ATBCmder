@@ -860,24 +860,6 @@ class ImageEditorDialog(QMainWindow):
 
         right_layout.addWidget(self.icon_strip)
 
-    def _create_placeholder_panel(self, title_key: str) -> QWidget:
-        """Generic placeholder panel for tools not yet implemented."""
-        panel = QWidget()
-        layout = QVBoxLayout(panel)
-        layout.setContentsMargins(12, 12, 12, 12)
-        layout.setSpacing(8)
-
-        title_label = QLabel(tr(title_key))  # i18n: dynamic
-        title_label.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
-        layout.addWidget(title_label)
-
-        placeholder = QLabel(tr("Coming soon"))
-        placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        placeholder.setStyleSheet("color: #aaa; font-size: 12px;")
-        layout.addWidget(placeholder, stretch=1)
-
-        return panel
-
     def _create_watermark_panel(self) -> QWidget:
         panel = QWidget()
         layout = QVBoxLayout(panel)

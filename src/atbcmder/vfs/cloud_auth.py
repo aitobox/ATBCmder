@@ -124,7 +124,7 @@ def get_client_credentials(
             cfg_sec = (cfg.get("network", "gdrive_client_secret", default="") or "").strip()
             if cfg_cid and not is_placeholder_credential(cfg_cid):
                 return cfg_cid, ("" if is_placeholder_credential(cfg_sec) else cfg_sec)
-        except Exception:
+        except Exception:  # fall back to the bundled client credentials
             logger.debug("Could not read Google Drive client ID from config", exc_info=True)
 
         return DEFAULT_GDRIVE_CLIENT_ID, DEFAULT_GDRIVE_CLIENT_SECRET
@@ -142,7 +142,7 @@ def get_client_credentials(
             cfg_sec = (cfg.get("network", "dropbox_app_secret", default="") or "").strip()
             if cfg_cid and not is_placeholder_credential(cfg_cid):
                 return cfg_cid, ("" if is_placeholder_credential(cfg_sec) else cfg_sec)
-        except Exception:
+        except Exception:  # fall back to the bundled app credentials
             logger.debug("Could not read Dropbox app key from config", exc_info=True)
 
         return DEFAULT_DROPBOX_APP_KEY, DEFAULT_DROPBOX_APP_SECRET
@@ -425,7 +425,7 @@ class CloudAuthManager:
                 try:
                     server = http.server.HTTPServer(("127.0.0.1", p), _OAuthCallbackHandler)
                     break
-                except OSError:
+                except OSError:  # port busy: try the next one
                     continue
         if server is None:
             server = http.server.HTTPServer(("127.0.0.1", 0), _OAuthCallbackHandler)

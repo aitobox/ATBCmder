@@ -7,11 +7,10 @@ from __future__ import annotations
 import datetime
 import os
 import stat
-import subprocess
 import sys
 from typing import Callable, NamedTuple
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QProcess, Qt
 from PySide6.QtWidgets import QTableWidgetItem
 
 from ..core.operation_log import LogCategory, LogStatus, log_operation
@@ -134,7 +133,7 @@ def _directories_overlap(left: str, right: str) -> bool:
     try:
         if os.path.samefile(left_real, right_real):
             return True
-    except OSError:
+    except OSError:  # identity check is unanswerable; fall through to the normal path
         pass
 
     # samefile on each ancestor also handles case-insensitive volumes and
@@ -213,12 +212,14 @@ def _reveal_in_finder(path: str) -> None:
         return
     try:
         if sys.platform == "darwin":
-            subprocess.run(["open", "-R", path], check=False)
+            started, _pid = QProcess.startDetached("open", ["-R", path])
         elif sys.platform == "win32":
-            subprocess.run(["explorer", f"/select,{os.path.normpath(path)}"], check=False)
+            started, _pid = QProcess.startDetached("explorer", [f"/select,{os.path.normpath(path)}"])
         else:
             target = path if os.path.isdir(path) else os.path.dirname(path)
-            subprocess.run(["xdg-open", target], check=False)
+            started, _pid = QProcess.startDetached("xdg-open", [target])
+        if not started:
+            raise OSError("file manager could not be started")
     except Exception as e:
         log_operation(f"Failed to reveal {path}: {e}", [LogCategory.COPY_MOVE_LINK], LogStatus.ERROR)
 

@@ -136,7 +136,7 @@ def get_ui_host_key_callback() -> HostKeyCallback:
                 _ui_host_key_bridge = _HostKeyBridge()
 
         return _ui_host_key_bridge.ask
-    except Exception:
+    except Exception:  # no Qt bridge available (headless): use the non-interactive policy
         return _default_host_key_callback
 
 
@@ -239,7 +239,7 @@ def _is_transport_error(self_obj: Any, exc: BaseException) -> bool:
             transport = ssh.get_transport()
             if transport is not None and not transport.is_active():
                 return True
-        except Exception:
+        except Exception:  # an unreadable transport counts as dead so the session reconnects
             return True
     return False
 
@@ -313,7 +313,7 @@ class SFTPVFS(BaseNetworkVFS):
             try:
                 self._ssh.load_system_host_keys()
             except Exception:
-                logger.debug("Could not load system SSH host keys", exc_info=True)
+                logger.warning("Could not load system SSH host keys", exc_info=True)
             # Also load the user known_hosts file (may differ from system-wide one)
             kh = _known_hosts_path()
             with _KNOWN_HOSTS_LOCK:
@@ -365,13 +365,13 @@ class SFTPVFS(BaseNetworkVFS):
         if self._sftp:
             try:
                 self._sftp.close()
-            except Exception as e:
+            except Exception as e:  # best-effort teardown; the process/stream may already be gone
                 logger.debug("SFTP close error: %s", e)
             self._sftp = None
         if self._ssh:
             try:
                 self._ssh.close()
-            except Exception as e:
+            except Exception as e:  # best-effort teardown; the process/stream may already be gone
                 logger.debug("SFTP close error: %s", e)
             self._ssh = None
         self._connected = False
@@ -476,7 +476,7 @@ class SFTPVFS(BaseNetworkVFS):
             if os.path.exists(local_path):
                 try:
                     os.unlink(local_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             return False
 
@@ -499,7 +499,7 @@ class SFTPVFS(BaseNetworkVFS):
             self.last_error = "Cancelled"
             try:
                 self._sftp.remove(remote_path)
-            except Exception:
+            except Exception:  # best-effort cleanup; the operation's own result is already reported
                 logger.debug("Could not remove partial remote file %s", remote_path, exc_info=True)
             return False
 

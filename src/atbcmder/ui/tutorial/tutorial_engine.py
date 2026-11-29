@@ -71,7 +71,7 @@ class TutorialEngine(QObject):
             get_registry().command_executed.connect(self.handle_command_executed)
             self._cmd_registry_connected = True
         except Exception as exc:
-            logger.debug("Failed to connect CommandRegistry.command_executed: %s", exc)
+            logger.warning("Failed to connect CommandRegistry.command_executed: %s", exc)
 
         self._chapter_card_heights: dict[str, int] = {}
         self._unsubscribe_i18n = None
@@ -104,7 +104,7 @@ class TutorialEngine(QObject):
             self._unsubscribe_i18n = None
             try:
                 unsub()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the listener may already be gone
                 logger.debug("Failed to remove tutorial i18n listener: %s", exc)
 
     def _install_event_filter(self) -> None:
@@ -122,7 +122,7 @@ class TutorialEngine(QObject):
                 from atbcmder.core.i18n import on_language_changed
 
                 card._unsubscribe_i18n = on_language_changed(card.retranslate_ui)
-            except Exception as exc:
+            except Exception as exc:  # cosmetic: the card stays in the current language
                 logger.debug("Failed to attach card i18n listener: %s", exc)
         if not getattr(card, "_theme_connected", False):
             try:
@@ -130,11 +130,11 @@ class TutorialEngine(QObject):
 
                 ThemeManager.instance().theme_changed.connect(card._apply_theme_style)
                 card._theme_connected = True
-            except Exception as exc:
+            except Exception as exc:  # cosmetic: the card keeps its current theme
                 logger.debug("Failed to attach card theme listener: %s", exc)
         try:
             card._apply_theme_style()
-        except Exception as exc:
+        except Exception as exc:  # cosmetic: the card keeps its default style
             logger.debug("Failed to apply tutorial card theme style: %s", exc)
 
     @property
@@ -201,7 +201,7 @@ class TutorialEngine(QObject):
                 get_registry().command_executed.connect(self.handle_command_executed)
                 self._cmd_registry_connected = True
             except Exception as exc:
-                logger.debug("Failed to reconnect CommandRegistry.command_executed: %s", exc)
+                logger.warning("Failed to reconnect CommandRegistry.command_executed: %s", exc)
 
         self._show_step(self.current_index)
 
@@ -211,7 +211,7 @@ class TutorialEngine(QObject):
             combo, slot = self._drive_combo_hooked
             try:
                 combo.currentIndexChanged.disconnect(slot)
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the listener may already be gone
                 logger.debug("Failed to disconnect drive combo listener: %s", exc)
             self._drive_combo_hooked = None
 
@@ -233,7 +233,7 @@ class TutorialEngine(QObject):
                 else:
                     tab_obj.lock_mode = orig_mode
         except Exception as exc:
-            logger.debug("Failed to restore pre-tutorial tab lock: %s", exc)
+            logger.warning("Failed to restore pre-tutorial tab lock: %s", exc)
 
     def _dismiss_transient_panel_states(self) -> None:
         """Close transient popups/overlays/edit inputs and restore temporary tutorial tab locks."""
@@ -244,19 +244,19 @@ class TutorialEngine(QObject):
         if hasattr(active, "_hotlist_popup") and active._hotlist_popup:
             try:
                 active._hotlist_popup.close()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the popup may already be closed
                 logger.debug("Failed to close hotlist popup: %s", exc)
             active._hotlist_popup = None
         if hasattr(active, "_history_menu") and active._history_menu:
             try:
                 active._history_menu.close()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the menu may already be closed
                 logger.debug("Failed to close history menu: %s", exc)
             active._history_menu = None
         if hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
             try:
                 active._cancel_quick_search()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the overlay may already be gone
                 logger.debug("Failed to cancel quick search overlay: %s", exc)
         bread = getattr(active, "breadcrumb_bar", None)
         if bread is not None and getattr(bread, "is_editing", False) is True:
@@ -265,7 +265,7 @@ class TutorialEngine(QObject):
                     active.cancel_edit_path(restore_focus=True)
                 else:
                     bread.disable_edit_mode()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; edit mode may already be closed
                 logger.debug("Failed to dismiss breadcrumb edit mode: %s", exc)
 
     def _show_step(self, index: int) -> None:
@@ -294,7 +294,7 @@ class TutorialEngine(QObject):
                 try:
                     combo.currentIndexChanged.connect(slot)
                     self._drive_combo_hooked = (combo, slot)
-                except Exception as exc:
+                except Exception as exc:  # the drive step falls back to command tracking
                     logger.debug("Failed to hook drive combo listener: %s", exc)
 
         # Ensure overlay geometry covers main window
@@ -380,24 +380,24 @@ class TutorialEngine(QObject):
         if self._cmd_registry_connected:
             try:
                 get_registry().command_executed.disconnect(self.handle_command_executed)
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the listener may already be gone
                 logger.debug("Failed to disconnect CommandRegistry.command_executed: %s", exc)
             self._cmd_registry_connected = False
         self._dismiss_transient_panel_states()
         if self._event_filter_installed:
             try:
                 self._main_window.removeEventFilter(self)
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the filter may already be gone
                 logger.debug("Failed to remove tutorial event filter: %s", exc)
             self._event_filter_installed = False
         if self.overlay:
             try:
                 self.overlay.close_native_highlight()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the highlight may already be closed
                 logger.debug("Failed to close tutorial native highlight: %s", exc)
             try:
                 self.overlay.card.cleanup()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the card may already be deleted
                 logger.debug("Failed to clean up tutorial card: %s", exc)
             self.overlay.hide()
 
@@ -468,7 +468,7 @@ class TutorialEngine(QObject):
             # Show success tick on card, then advance after animation delay
             try:
                 self.overlay.card.show_success_tick()
-            except Exception as exc:
+            except Exception as exc:  # cosmetic: the step still advances without the tick
                 logger.debug("Failed to show tutorial success tick: %s", exc)
             delay = getattr(self, "advance_delay_ms", 400)
             if delay > 0:
@@ -568,7 +568,7 @@ class TutorialEngine(QObject):
             rect = QRect(top_left, size)
             if rect.isValid() and not rect.isEmpty():
                 return rect
-        except Exception as exc:
+        except Exception as exc:  # card falls back to its default position
             logger.debug("Failed to resolve fkeys card anchor rect: %s", exc)
 
         return None
@@ -671,7 +671,7 @@ class TutorialEngine(QObject):
                             if act.text().replace("&", "").strip().lower() == translated_show:
                                 if act.menu() is not None:
                                     return act.menu()
-                    except Exception as exc:
+                    except Exception as exc:  # falls back to the untranslated menu title
                         logger.debug("Failed to resolve Show menu by translation: %s", exc)
             return getattr(self._main_window, "main_toolbar", None)
 
@@ -698,7 +698,7 @@ class TutorialEngine(QObject):
                             if act.text().replace("&", "").strip().lower() == translated_tools:
                                 if act.menu() is not None:
                                     return act.menu()
-                    except Exception as exc:
+                    except Exception as exc:  # falls back to the untranslated menu title
                         logger.debug("Failed to resolve Tools menu by translation: %s", exc)
             return getattr(self._main_window, "main_toolbar", None)
 
@@ -848,7 +848,7 @@ class TutorialEngine(QObject):
                                         target_h = int(round(screen_h))
 
                                         return QRect(rel_x, rel_y, target_w, target_h)
-                        except Exception as e:
+                        except Exception as e:  # card falls back to its default position
                             logger.debug("Failed to dynamically query macOS menu item accessibilityFrame: %s", e)
 
                     # Fallback (non-macOS or when dynamic Cocoa query is unavailable):

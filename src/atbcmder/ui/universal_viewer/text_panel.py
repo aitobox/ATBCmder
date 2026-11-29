@@ -1017,7 +1017,7 @@ class TextPanel(BaseViewerPanel):
 
         try:
             self._file_size = os.path.getsize(self._filepath)
-        except OSError:
+        except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
             pass
         self.status_bar.update_file_info(self._file_size)
 

@@ -81,7 +81,7 @@ class DropboxVFS(BaseNetworkVFS):
                             cid = saved_cid.strip()
                             sec = saved_sec.strip()
                             break
-            except Exception:
+            except Exception:  # fall back to the bundled app credentials
                 logger.debug("Could not look up saved Dropbox connection", exc_info=True)
 
         if not cid or is_placeholder_credential(cid):
@@ -225,7 +225,7 @@ class DropboxVFS(BaseNetworkVFS):
                     self._storage_quota = (total, used, free)
                     self._storage_quota_time = time.time()
                 return self._storage_quota
-        except Exception as ex:
+        except Exception as ex:  # quota is informational; the panel shows it as unknown
             logger.debug("DropboxVFS.get_disk_usage failed: %s", ex)
         with self._lock:
             return self._storage_quota
@@ -273,7 +273,7 @@ class DropboxVFS(BaseNetworkVFS):
             if quota_stale:
                 try:
                     self._update_storage_quota(client)
-                except Exception:
+                except Exception:  # quota is informational; listing continues
                     logger.debug("Dropbox storage quota refresh failed", exc_info=True)
 
             res = self._retry(lambda: client.files_list_folder(dbx_path))
@@ -390,7 +390,7 @@ class DropboxVFS(BaseNetworkVFS):
             if os.path.exists(local_path):
                 try:
                     os.unlink(local_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             return False
         except Exception as ex:
@@ -399,7 +399,7 @@ class DropboxVFS(BaseNetworkVFS):
             if os.path.exists(local_path):
                 try:
                     os.unlink(local_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             return False
 

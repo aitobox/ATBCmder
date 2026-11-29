@@ -130,7 +130,7 @@ try:
                 try:
                     self.ftp.set_pasv(bool(self._custom_passive))
                 except Exception:
-                    logger.debug("Could not set FTP passive mode", exc_info=True)
+                    logger.warning("Could not set FTP passive mode", exc_info=True)
 
     FTPFileSystem._connect = _patched_ftp_connect
 
@@ -258,7 +258,7 @@ class _CloudVFSWriteFile(io.RawIOBase):
         finally:
             try:
                 os.unlink(self._tmp_path)
-            except OSError:
+            except OSError:  # best-effort cleanup; the operation's own result is already reported
                 pass
 
     @property
@@ -330,7 +330,7 @@ class _CloudVFSReadFile(io.RawIOBase):
         finally:
             try:
                 os.unlink(self._tmp_path)
-            except OSError:
+            except OSError:  # best-effort cleanup; the operation's own result is already reported
                 pass
 
     @property
@@ -470,7 +470,7 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
             err = getattr(self.driver, "last_error", "") or "download failed"
             try:
                 os.unlink(tmp_path)
-            except OSError:
+            except OSError:  # best-effort cleanup; the operation's own result is already reported
                 pass
             raise OSError(f"Cannot open {path}: {err}")
 
@@ -853,7 +853,7 @@ class VFSManager:
                     try:
                         fs.ftp.set_pasv(bool(custom_passive))
                     except Exception:
-                        logger.debug("Could not set FTP passive mode", exc_info=True)
+                        logger.warning("Could not set FTP passive mode", exc_info=True)
         if isinstance(fs, ZipFileSystem):
             try:
                 prepare_zip_filesystem(fs)
@@ -1102,7 +1102,7 @@ def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> st
                 if pwd:
                     return pwd
     except Exception:
-        logger.debug("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
+        logger.warning("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
     return ""
 
 
@@ -1141,7 +1141,7 @@ def _resolve_private_key(scheme: str, host: str, user: str, port: int | None) ->
                 if pkey:
                     return pkey
     except Exception:
-        logger.debug("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
+        logger.warning("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
     return ""
 
 
@@ -1159,7 +1159,7 @@ def _resolve_connection_options(scheme: str, host: str, user: str, port: int | N
                 opts["encoding"] = getattr(conn, "encoding", "utf-8")
                 break
     except Exception:
-        logger.debug("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
+        logger.warning("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
     return opts
 
 

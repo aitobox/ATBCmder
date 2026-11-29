@@ -180,7 +180,7 @@ class FilePanel(QWidget):
         self.drive_combo = DriveComboBox(self)
         self.drive_combo.setObjectName("DriveComboBox")
         self.drive_combo.setMinimumWidth(150)
-        self.drive_combo.setMaximumWidth(180)
+        self.drive_combo.setMaximumWidth(DriveComboBox.MAX_WIDTH)
         self.drive_combo.setItemDelegate(MacComboBoxDelegate(self.drive_combo))
         self.drive_combo.currentIndexChanged.connect(self._on_drive_combo_changed)
         self.drive_layout.addWidget(self.drive_combo)
@@ -371,7 +371,7 @@ class FilePanel(QWidget):
             self.layout().insertWidget(2, self.breadcrumb_bar)
             self.drive_layout.insertWidget(0, self.drive_combo)
             self.drive_combo.setMinimumWidth(150)
-            self.drive_combo.setMaximumWidth(180)
+            self.drive_combo.setMaximumWidth(DriveComboBox.MAX_WIDTH)
             for i, button in enumerate(buttons, 1):
                 self.drive_layout.insertWidget(i, button)
                 button.show()
@@ -409,7 +409,7 @@ class FilePanel(QWidget):
             return
         compact = self.width() < 560
         self.drive_combo.setMinimumWidth(80 if compact else 100)
-        self.drive_combo.setMaximumWidth(120 if compact else 180)
+        self.drive_combo.setMaximumWidth(120 if compact else DriveComboBox.MAX_WIDTH)
         if hasattr(self.storage_meter, "set_compact"):
             self.storage_meter.set_compact(compact)
 
@@ -653,6 +653,7 @@ class FilePanel(QWidget):
             logger.debug("Failed to populate volumes in drive combo: %s", exc)
             
         self.drive_combo.blockSignals(False)
+        self.drive_combo.updateGeometry()
 
     def _on_drive_combo_changed(self, index: int) -> None:
         path = self.drive_combo.itemData(index)
@@ -1021,6 +1022,7 @@ class FilePanel(QWidget):
             self.drive_combo.blockSignals(True)
             self.drive_combo.setCurrentIndex(best_idx)
             self.drive_combo.blockSignals(False)
+            self.drive_combo.updateGeometry()
 
     def _update_drive_info(self, path: str) -> None:
         self._sync_drive_combo_to_path(path)

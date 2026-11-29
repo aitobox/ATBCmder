@@ -285,7 +285,7 @@ class VFSDownloadWorker(QThread):
                     if os.path.exists(self.local_path):
                         try:
                             os.unlink(self.local_path)
-                        except OSError:
+                        except OSError:  # best-effort cleanup; the operation's own result is already reported
                             pass
                     self.success = False
                     self.error_msg = "Cancelled"
@@ -844,6 +844,8 @@ class MainWindow(
         ):
             action = QWidgetAction(self.main_toolbar)
             action.setProperty("toolbar_aux", True)
+            # Decorative spacer: no label, and assistive tech should skip it.
+            action.setProperty("toolbar_spacer", widget is spacer)
             action.setDefaultWidget(widget)
             action.setText(label)
             if callback:
@@ -1897,7 +1899,7 @@ class MainWindow(
             if os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
 
         def _on_save(_saved_path: str = "") -> None:
@@ -2045,7 +2047,7 @@ class MainWindow(
                 if os.path.exists(tmp_path):
                     try:
                         os.unlink(tmp_path)
-                    except OSError:
+                    except OSError:  # best-effort cleanup; the operation's own result is already reported
                         pass
                 return None
 
@@ -2053,7 +2055,7 @@ class MainWindow(
                 if os.path.exists(tmp_path):
                     try:
                         os.unlink(tmp_path)
-                    except OSError:
+                    except OSError:  # best-effort cleanup; the operation's own result is already reported
                         pass
                 QMessageBox.critical(parent_widget, tr("Download Error"), worker.error_msg or tr("Failed to download remote file."))
                 return None
@@ -2192,7 +2194,7 @@ class MainWindow(
             if os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
 
         if is_image_file(tmp_path):
@@ -2232,7 +2234,7 @@ class MainWindow(
             if os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             paths.discard(tmp_path)
 
@@ -3280,7 +3282,9 @@ class MainWindow(
             return
         sb = self.statusBar() if hasattr(self, "statusBar") and callable(self.statusBar) else None
         if sb is not None:
-            sb.showMessage(safe_tr("%s is not yet implemented.", cmd_name), 4000)
+            from atbcmder.core.cmd_registry import command_display_name
+
+            sb.showMessage(safe_tr("%s is not yet implemented.", command_display_name(cmd_name)), 4000)
 
     def _should_quit_after_close(self) -> bool:
         """Preserve non-exiting/test window closes on the shared QApplication."""
@@ -3424,7 +3428,7 @@ class MainWindow(
             if panel:
                 try:
                     panel.close()
-                except Exception as exc:
+                except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                     logger.debug("Failed to close %s on exit: %s", attr, exc)
 
         if self._cached_tool_panel("_recent_changes_panel") is not None:
@@ -3434,7 +3438,7 @@ class MainWindow(
         if uninstall_panel:
             try:
                 uninstall_panel.close()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                 logger.debug("Failed to close _uninstall_panel on exit: %s", exc)
 
         write_log(

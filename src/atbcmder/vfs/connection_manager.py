@@ -348,7 +348,7 @@ class ConnectionManager:
                         if self._passwords_cache is not None:
                             self._passwords_cache[label] = ""
                 except Exception:
-                    logger.debug("Could not read legacy keyring password for %s", label, exc_info=True)
+                    logger.warning("Could not read legacy keyring password for %s", label, exc_info=True)
 
         entry = pwds.get(label, "")
         if isinstance(entry, dict):

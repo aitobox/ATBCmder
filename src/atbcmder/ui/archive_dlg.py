@@ -256,14 +256,14 @@ class PackWorker(QThread):
                 if os.path.exists(final_archive):
                     try:
                         os.remove(final_archive)
-                    except OSError:
+                    except OSError:  # best-effort cleanup; the operation's own result is already reported
                         pass
                 self.finished_pack.emit(False, tr("Cancelled."))
             elif failed_files:
                 if added_count == 0 and all_items and os.path.exists(final_archive):
                     try:
                         os.remove(final_archive)
-                    except OSError:
+                    except OSError:  # best-effort cleanup; the operation's own result is already reported
                         pass
                 summary = "\n".join(failed_files[:5])
                 if len(failed_files) > 5:
@@ -400,7 +400,7 @@ class PackWorker(QThread):
                         if os.path.exists(final_archive):
                             try:
                                 os.remove(final_archive)
-                            except OSError:
+                            except OSError:  # best-effort cleanup; the operation's own result is already reported
                                 pass
                         break
 
@@ -410,7 +410,7 @@ class PackWorker(QThread):
                         if archive_added == 0 and items and os.path.exists(final_archive):
                             try:
                                 os.remove(final_archive)
-                            except OSError:
+                            except OSError:  # best-effort cleanup; the operation's own result is already reported
                                 pass
                         else:
                             created_archives.append(final_archive)
@@ -426,7 +426,7 @@ class PackWorker(QThread):
                     if current_archive and os.path.exists(current_archive):
                         try:
                             os.remove(current_archive)
-                        except OSError:
+                        except OSError:  # best-effort cleanup; the operation's own result is already reported
                             pass
                     log_operation(
                         f"Pack archive error for {src}: {e}",
@@ -469,7 +469,7 @@ class PackWorker(QThread):
             if current_archive and os.path.exists(current_archive):
                 try:
                     os.remove(current_archive)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             log_operation(
                 f"Pack separate archives: {e}",

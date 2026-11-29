@@ -675,7 +675,7 @@ class SqlitePanel(BaseViewerPanel):
                 finally:
                     try:
                         cur.close()
-                    except Exception as exc:
+                    except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                         _log.debug("Failed to close SQLite cursor: %s", exc)
 
             model = VirtualSpreadsheetModel(

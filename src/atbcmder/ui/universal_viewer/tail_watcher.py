@@ -126,7 +126,7 @@ class FileTailWatcher(QObject):
             if not stat.S_ISREG(st.st_mode):
                 return
             current_size = st.st_size
-        except OSError:
+        except OSError:  # file briefly missing (log rotation): wait for the next change event
             return
 
         if current_size < self._offset:

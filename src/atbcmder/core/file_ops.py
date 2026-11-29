@@ -182,7 +182,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 try:
                     if os.path.samefile(parent, candidate):
                         return True
-                except OSError:
+                except OSError:  # identity check is unanswerable; fall through to the normal path
                     pass
             if parent_exists:
                 cur = os.path.realpath(candidate)
@@ -190,13 +190,13 @@ class CopyMoveWorker(BaseTransferWorker):
                     try:
                         if os.path.exists(cur) and os.path.samefile(parent, cur):
                             return True
-                    except OSError:
+                    except OSError:  # identity check is unanswerable; fall through to the normal path
                         pass
                     nxt = os.path.dirname(cur)
                     if nxt == cur:
                         break
                     cur = nxt
-        except OSError:
+        except OSError:  # identity check is unanswerable; fall through to the normal path
             pass
         p_norm = os.path.normcase(os.path.realpath(parent))
         c_norm = os.path.normcase(os.path.realpath(candidate))
@@ -301,7 +301,7 @@ class CopyMoveWorker(BaseTransferWorker):
                         return False, dest
                 else:
                     return False, dest
-        except OSError:
+        except OSError:  # identity check is unanswerable; fall through to the normal path
             pass
 
         if self._always_overwrite:
@@ -321,7 +321,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 if src_mtime > dest_mtime:
                     return True, dest
                 return False, dest
-            except OSError:
+            except OSError:  # an unreadable timestamp counts as unknown
                 return True, dest
         elif conflict_file == ConflictMode.RENAME_COPIED:
             dest = auto_rename_target(dest)
@@ -434,7 +434,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 total_files += 1
                 try:
                     total_bytes += os.lstat(src).st_size
-                except OSError:
+                except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                     pass
             elif os.path.isdir(src):
                 for root, _dirs, files in os.walk(src):
@@ -444,19 +444,19 @@ class CopyMoveWorker(BaseTransferWorker):
                             total_files += 1
                             try:
                                 total_bytes += os.lstat(filepath).st_size
-                            except OSError:
+                            except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                                 pass
                         else:
                             total_files += 1
                             try:
                                 total_bytes += os.path.getsize(filepath)
-                            except OSError:
+                            except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                                 pass
             else:
                 total_files += 1
                 try:
                     total_bytes += os.path.getsize(src)
-                except OSError:
+                except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                     pass
         return total_files, total_bytes
 
@@ -502,7 +502,7 @@ class CopyMoveWorker(BaseTransferWorker):
             if os.path.exists(dest) and os.path.samefile(src, dest):
                 self._errors.append(safe_tr("Cannot copy file '%s' onto itself", src))
                 return False
-        except OSError:
+        except OSError:  # identity check is unanswerable; fall through to the normal path
             pass
 
         # Opening a FIFO blocks until a writer appears and device nodes may never
@@ -539,7 +539,7 @@ class CopyMoveWorker(BaseTransferWorker):
                             src_size = os.fstat(fsrc.fileno()).st_size
                             if src_size > 0:
                                 fdst.truncate(src_size)
-                        except OSError:
+                        except OSError:  # preallocation is best-effort; the copy itself still runs
                             pass
                     last_emit = 0.0
                     emitted_last = False
@@ -548,7 +548,7 @@ class CopyMoveWorker(BaseTransferWorker):
                             fdst.close()
                             try:
                                 os.unlink(write_path)
-                            except OSError:
+                            except OSError:  # best-effort cleanup; the operation's own result is already reported
                                 pass
                             self._bytes_copied -= bytes_this_file
                             return False
@@ -575,7 +575,7 @@ class CopyMoveWorker(BaseTransferWorker):
                     self._bytes_copied -= bytes_this_file
                     try:
                         os.unlink(write_path)
-                    except OSError:
+                    except OSError:  # best-effort cleanup; the operation's own result is already reported
                         pass
                     if msg != "Cancelled":
                         self._errors.append(msg)
@@ -583,7 +583,7 @@ class CopyMoveWorker(BaseTransferWorker):
             if replacing:
                 try:
                     shutil.copystat(dest, write_path)  # keep existing mode where possible
-                except OSError:
+                except OSError:  # metadata/preallocation is best-effort; the data itself was written
                     pass
                 os.replace(write_path, dest)
         except BaseException:
@@ -591,7 +591,7 @@ class CopyMoveWorker(BaseTransferWorker):
             if not exclusive or replacing:
                 try:
                     os.unlink(write_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             raise
 
@@ -633,6 +633,20 @@ class CopyMoveWorker(BaseTransferWorker):
                 self._report_attr_error(safe_tr("Failed to drop readonly flag for '%s': %s", dest, exc))
         return True
 
+    def _remove_moved_source_dir(self, src: str) -> None:
+        """Remove a source directory whose children were all moved.
+
+        A directory that is still non-empty keeps children that were skipped or
+        failed (each already reported), so it is left in place silently. Any other
+        failure means the move left the source behind and is reported.
+        """
+        try:
+            os.rmdir(src)
+        except OSError as exc:
+            if exc.errno in (errno.ENOTEMPTY, errno.EEXIST):
+                return
+            self._errors.append(safe_tr("Cannot remove directory '%s': %s", src, exc))
+
     def _copy_or_move_recursive(self, src: str, dest: str, is_move: bool) -> None:
         if self._check_pause_and_cancel():
             return
@@ -670,7 +684,7 @@ class CopyMoveWorker(BaseTransferWorker):
                     self._files_copied += 1
                     try:
                         self._bytes_copied += os.lstat(src).st_size
-                    except OSError:
+                    except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                         pass
                     self._emit_detailed_progress(src)
                     if is_move:
@@ -771,10 +785,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 if not entries:
                     # Truly empty directory — skip it
                     if is_move and not self._cancelled:
-                        try:
-                            os.rmdir(src)
-                        except OSError:
-                            pass
+                        self._remove_moved_source_dir(src)
                     return
                 # Has entries: create dest now so children can be placed inside
                 try:
@@ -808,10 +819,7 @@ class CopyMoveWorker(BaseTransferWorker):
                     self._link_stack.discard(dir_key)
 
             if is_move and not self._cancelled:
-                try:
-                    os.rmdir(src)
-                except OSError:
-                    pass
+                self._remove_moved_source_dir(src)
 
         else:
             if os.path.isdir(dest) and not os.path.islink(dest):
@@ -836,7 +844,7 @@ class CopyMoveWorker(BaseTransferWorker):
                         self._files_copied += 1
                         try:
                             self._bytes_copied += os.path.getsize(resolved_dest)
-                        except OSError:
+                        except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                             pass
                         self._emit_detailed_progress(src)
                     return
@@ -950,7 +958,7 @@ class CopyMoveWorker(BaseTransferWorker):
                         dest_stat = os.stat(self._dest_dir)
                         if src_stat.st_dev == dest_stat.st_dev:
                             is_same_fs_move = True
-                    except OSError:
+                    except OSError:  # unknown device: treat as a cross-filesystem move (copy then delete)
                         pass
 
                 if not is_same_fs_move:
@@ -1504,7 +1512,7 @@ def make_directory(path: str) -> FileOpResult:
                             LogStatus.SUCCESS,
                         )
                         return FileOpResult(True, f"Created: {path}")
-        except Exception as ex:
+        except Exception as ex:  # fallback below retries through VFSManager and reports its result
             logger.debug("VFSSessionCache make_directory failed, trying VFSManager fallback: %s", ex)
 
         try:
@@ -1602,7 +1610,7 @@ def rename_file(old: str, new: str) -> FileOpResult:
                             LogStatus.SUCCESS,
                         )
                         return FileOpResult(True)
-        except Exception as ex:
+        except Exception as ex:  # fallback below retries through VFSManager and reports its result
             logger.debug("VFSSessionCache rename_file failed, trying VFSManager fallback: %s", ex)
 
         try:
@@ -1641,7 +1649,7 @@ def rename_file(old: str, new: str) -> FileOpResult:
                     LogStatus.ERROR,
                 )
                 return FileOpResult(False, safe_tr("File already exists: %s", new))
-        except OSError:
+        except OSError:  # identity check is unanswerable; fall through to the normal path
             pass
 
     try:
@@ -1690,7 +1698,7 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
                         return res
                 if hasattr(driver, "local_mount_path") and getattr(driver, "local_mount_path", None):
                     return get_disk_usage(driver.local_mount_path)
-        except Exception:
+        except Exception:  # size is informational (progress/usage); an unreadable entry is skipped
             logger.debug("VFS driver disk usage unavailable for %s", path, exc_info=True)
         return 0, 0, 0
 
@@ -1713,7 +1721,7 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
                 if total > 0:
                     used = max(0, total - free)
                     return total, used, free
-        except Exception:
+        except Exception:  # Foundation is optional; statvfs fallbacks follow
             logger.debug("Foundation volume capacity lookup failed for %s", path, exc_info=True)
 
         # --- Fallback: statfs64 via ctypes ---
@@ -1753,14 +1761,14 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
                     total = free
                 used = max(0, total - (s.f_bfree * bsize))
                 return total, used, free
-        except Exception as exc:
+        except Exception as exc:  # size is informational (progress/usage); an unreadable entry is skipped
             logger.debug("statfs64 fallback unavailable for %s: %s", path, exc)
 
     import shutil
     try:
         du = shutil.disk_usage(path)
         return du.total, du.used, du.free
-    except Exception:
+    except Exception:  # size is informational (progress/usage); an unreadable entry is skipped
         logger.debug("shutil.disk_usage failed for %s", path, exc_info=True)
 
     try:
@@ -1769,7 +1777,7 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
         free = st.f_bavail * st.f_frsize
         used = max(0, total - (st.f_bfree * st.f_frsize))
         return total, used, free
-    except OSError:
+    except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
         return 0, 0, 0
 
 
@@ -1787,9 +1795,9 @@ def calc_dir_size(path: str) -> int:
                             dirs.append(entry.path)
                         else:
                             total += entry.stat(follow_symlinks=False).st_size
-                    except OSError:
+                    except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                         pass
-        except OSError:
+        except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
             pass
     return total
 
@@ -1823,9 +1831,9 @@ def calc_dir_stats(
                         else:
                             file_count += 1
                             total_size += entry.stat(follow_symlinks=False).st_size
-                    except OSError:
+                    except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
                         pass
-        except OSError:
+        except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
             pass
     return file_count, dir_count, total_size
 
@@ -1910,7 +1918,7 @@ class VFSDeleteWorker(QThread):
                             [LogCategory.DELETE],
                             LogStatus.SUCCESS,
                         )
-                except Exception as ex:
+                except Exception as ex:  # fallback below retries through VFSSessionCache and reports its result
                     logger.debug("VFSManager delete failed, trying VFSSessionCache fallback: %s", ex)
 
                 # Fallback to VFSSessionCache driver if VFSManager failed

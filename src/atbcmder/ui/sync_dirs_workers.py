@@ -434,7 +434,7 @@ class SyncCompareWorker(QThread):
         """True only for a regular file (links followed); False for FIFOs, sockets, devices, errors."""
         try:
             return stat.S_ISREG(os.stat(path).st_mode)
-        except OSError:
+        except OSError:  # unreadable means 'not a regular file'; the caller reports it
             return False
 
     def _files_equal_by_content(self, left_path: str, right_path: str) -> bool:
@@ -920,7 +920,7 @@ class SyncExecuteWorker(QThread):
                     try:
                         os.rename(quarantine_path, path)
                         preserved_path = ""
-                    except OSError:
+                    except OSError:  # restore failed: preserved_path is reported to the user below
                         pass
                 if preserved_path:
                     stale_msg = safe_tr(
@@ -1119,7 +1119,7 @@ class SyncExecuteWorker(QThread):
                     dst_dir_fd=parent_fd,
                 )
                 return None
-            except OSError:
+            except OSError:  # restore failed: the preserved quarantine path is returned and reported
                 pass
         return os.path.join(os.path.dirname(path), quarantine_name)
 
@@ -1640,7 +1640,7 @@ class SyncExecuteWorker(QThread):
                                 dir_fd=stage_fd,
                                 follow_symlinks=False,
                             )
-                        except (NotImplementedError, OSError):
+                        except (NotImplementedError, OSError):  # metadata/preallocation is best-effort; the data itself was written
                             pass
                     else:
                         os.symlink(source_link_target, temp_target)
@@ -1650,7 +1650,7 @@ class SyncExecuteWorker(QThread):
                                 ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns),
                                 follow_symlinks=False,
                             )
-                        except (NotImplementedError, OSError):
+                        except (NotImplementedError, OSError):  # metadata/preallocation is best-effort; the data itself was written
                             pass
                 else:
                     if source_file is None:
@@ -1724,7 +1724,7 @@ class SyncExecuteWorker(QThread):
                                 ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns),
                                 follow_symlinks=False,
                             )
-                    except (NotImplementedError, OSError):
+                    except (NotImplementedError, OSError):  # metadata/preallocation is best-effort; the data itself was written
                         pass
 
                 if self._cancelled:

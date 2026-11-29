@@ -135,7 +135,7 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
         if hasattr(self._iterator, "close"):
             try:
                 self._iterator.close()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                 _log.debug("Failed to close spreadsheet row iterator: %s", exc)
 
     def rowCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
@@ -733,7 +733,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         if self._current_wb:
             try:
                 self._current_wb.close()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                 _log.debug("Failed to close workbook: %s", exc)
             self._current_wb = None
         if self._current_xls_book:

@@ -92,7 +92,7 @@ class _ArchiveTestWorker(QThread):
             if driver is not None:
                 try:
                     driver.close()
-                except Exception as exc:
+                except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                     logger.debug("Failed to close archive driver: %s", exc)
 
 

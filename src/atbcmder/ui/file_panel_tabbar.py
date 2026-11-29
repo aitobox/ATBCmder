@@ -15,7 +15,7 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QWidget, QTabWidget, QTabBar,
-    QComboBox,
+    QComboBox, QStyleOptionComboBox, QStylePainter,
     QApplication, QStyle
 )
 
@@ -169,9 +169,58 @@ class DriveComboBox(QComboBox):
     with QTabBar when placed as a corner widget.
     """
 
+    # Stylesheet padding (10 + 24), border (2), margin-right (8) and icon gap (4).
+    _CHROME_W = 48
+    #: Widest the selector grows for a long name before eliding it in the middle.
+    MAX_WIDTH = 260
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.currentIndexChanged.connect(self._on_current_changed)
+
+    def _current_full_text(self) -> str:
+        idx = self.currentIndex()
+        if idx < 0:
+            return ""
+        return self.itemData(idx, Qt.ItemDataRole.UserRole + 2) or self.itemText(idx)
+
+    def _content_width(self) -> int:
+        """Width that shows the current item's name in full (clamped by the caller)."""
+        icon_w = self.iconSize().width() if self.currentIndex() >= 0 and not self.itemIcon(self.currentIndex()).isNull() else 0
+        return self.fontMetrics().horizontalAdvance(self.currentText()) + icon_w + self._CHROME_W
+
+    def _sync_label_metadata(self) -> None:
+        """Tooltip and accessible name carry the full name, since the label may be elided."""
+        full = self._current_full_text()
+        if self.toolTip() != full:
+            self.setToolTip(full)
+            self.setAccessibleName(full)
+
+    def _on_current_changed(self, _index: int) -> None:
+        self._sync_label_metadata()
+        self.updateGeometry()
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        """Draw the current label elided in the middle so both ends of a name stay readable."""
+        # The drive list is often rebuilt with signals blocked; catch up here.
+        self._sync_label_metadata()
+        painter = QStylePainter(self)
+        opt = QStyleOptionComboBox()
+        self.initStyleOption(opt)
+        painter.drawComplexControl(QStyle.ComplexControl.CC_ComboBox, opt)
+        text_rect = self.style().subControlRect(
+            QStyle.ComplexControl.CC_ComboBox, opt, QStyle.SubControl.SC_ComboBoxEditField, self
+        )
+        if not opt.currentIcon.isNull():
+            text_rect.setLeft(text_rect.left() + opt.iconSize.width() + 4)
+        opt.currentText = self.fontMetrics().elidedText(
+            opt.currentText, Qt.TextElideMode.ElideMiddle, max(0, text_rect.width())
+        )
+        painter.drawControl(QStyle.ControlElement.CE_ComboBoxLabel, opt)
+
     def sizeHint(self) -> QSize:
         sh = super().sizeHint()
-        base_w = min(sh.width(), self.maximumWidth())
+        base_w = min(max(sh.width(), self._content_width()), self.maximumWidth())
         if self.minimumWidth() > base_w:
             base_w = self.minimumWidth()
         if isinstance(self.parentWidget(), QTabWidget):

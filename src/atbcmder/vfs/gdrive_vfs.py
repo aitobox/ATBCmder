@@ -75,7 +75,7 @@ def _parse_iso_time(iso_str: str) -> float:
         clean_str = iso_str.rstrip("Z")
         dt = datetime.fromisoformat(clean_str).replace(tzinfo=timezone.utc)
         return dt.timestamp()
-    except Exception:
+    except (ValueError, TypeError, AttributeError):  # missing or malformed timestamp
         return 0.0
 
 
@@ -113,7 +113,7 @@ class GDriveVFS(BaseNetworkVFS):
                             cid = saved_cid.strip()
                             sec = saved_sec.strip()
                             break
-            except Exception:
+            except Exception:  # fall back to the bundled client credentials
                 logger.debug("Could not look up saved Google Drive connection", exc_info=True)
 
         if not cid or is_placeholder_credential(cid):
@@ -199,7 +199,7 @@ class GDriveVFS(BaseNetworkVFS):
             with self._lock:
                 if self._connected and self._service is service:
                     self._update_storage_quota_from_dict(quota)
-        except Exception as ex:
+        except Exception as ex:  # quota is informational; the panel shows it as unknown
             logger.debug("GDriveVFS.get_disk_usage failed: %s", ex)
 
         with self._lock:
@@ -409,7 +409,7 @@ class GDriveVFS(BaseNetworkVFS):
                     with self._lock:
                         if self._connected and self._service is service:
                             self._update_storage_quota_from_dict(quota)
-                except Exception:
+                except Exception:  # quota is informational; listing continues
                     logger.debug("Google Drive storage quota refresh failed", exc_info=True)
 
             entries: list[RemoteEntry] = []
@@ -517,22 +517,21 @@ class GDriveVFS(BaseNetworkVFS):
                 service = self._service
         if not service:
             return None
-        try:
-            # Escape backslashes and single-quotes in the name per GDrive query syntax
-            safe_name = name.replace("\\", "\\\\").replace("'", "\\'")
-            q = (
-                f"'{parent_id}' in parents"
-                f" and name = '{safe_name}'"
-                f" and trashed = false"
-            )
-            resp = self._execute_request(
-                service.files().list(q=q, fields="files(id)", pageSize=1),
-                service,
-            )
-            files = resp.get("files", [])
-            return files[0]["id"] if files else None
-        except Exception:
-            return None
+        # Errors propagate: a failed lookup must not read as "absent", or the
+        # caller would create a duplicate file instead of overwriting.
+        # Escape backslashes and single-quotes in the name per GDrive query syntax
+        safe_name = name.replace("\\", "\\\\").replace("'", "\\'")
+        q = (
+            f"'{parent_id}' in parents"
+            f" and name = '{safe_name}'"
+            f" and trashed = false"
+        )
+        resp = self._execute_request(
+            service.files().list(q=q, fields="files(id)", pageSize=1),
+            service,
+        )
+        files = resp.get("files", [])
+        return files[0]["id"] if files else None
 
     def download(
         self,
@@ -584,7 +583,7 @@ class GDriveVFS(BaseNetworkVFS):
             if os.path.exists(local_path):
                 try:
                     os.unlink(local_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             return False
         except Exception as ex:
@@ -593,7 +592,7 @@ class GDriveVFS(BaseNetworkVFS):
             if os.path.exists(local_path):
                 try:
                     os.unlink(local_path)
-                except OSError:
+                except OSError:  # best-effort cleanup; the operation's own result is already reported
                     pass
             return False
 

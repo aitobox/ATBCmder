@@ -4,7 +4,8 @@ UI utility functions, including icon loaders and formatters.
 Icon loading strategy (priority order):
   1. Lucide SVG icons from resources/icons/lucide/ — adaptive currentColor tinting
   2. Qt theme icons (for Linux/system theme compatibility)
-  3. Legacy PNG icons from resources/icons/ (fallback)
+  3. Legacy icons from resources/icons/ (fallback): the original theme's
+     scalable SVG when it ships one, else the 24px PNG plus its larger raster
 """
 from __future__ import annotations
 
@@ -212,6 +213,31 @@ _FALLBACKS: dict[str, str] = {
 }
 
 
+_ICONS_DIR = Path(__file__).parent.parent / "resources" / "icons"
+
+
+def legacy_icon(stem: str) -> QIcon | None:
+    """Return the legacy theme icon *stem* at the best resolution available.
+
+    The 24x24 PNGs in resources/icons/ look soft on Retina screens, so the
+    original theme's artwork is preferred: its scalable SVG (crisp at any
+    device pixel ratio) when one exists, otherwise the 24px PNG together with
+    the larger raster in hires/ so Qt scales down instead of up.
+    Returns None when no PNG or SVG with that name exists.
+    """
+    svg = _ICONS_DIR / "scalable" / f"{stem}.svg"
+    if svg.is_file():
+        return QIcon(str(svg))
+    png = _ICONS_DIR / f"{stem}.png"
+    if not png.is_file():
+        return None
+    icon = QIcon(str(png))
+    hires = _ICONS_DIR / "hires" / f"{stem}.png"
+    if hires.is_file():
+        icon.addFile(str(hires))
+    return icon
+
+
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -224,8 +250,8 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None, size: 
       1. Lucide SVG via *icon_name* mapping or direct name (Style B Squircle)
       2. Lucide SVG via *command_id* mapping
       3. Qt theme icon (Linux/system theme)
-      4. Legacy PNG file by icon_name
-      5. Legacy PNG file by command_id
+      4. Legacy icon (SVG or multi-resolution PNG) by icon_name
+      5. Legacy icon (SVG or multi-resolution PNG) by command_id
       6. Empty QIcon()
     """
     if icon_name and (
@@ -262,29 +288,27 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None, size: 
     if theme_name and QIcon.hasThemeIcon(theme_name):
         return QIcon.fromTheme(theme_name)
 
-    icons_dir = Path(__file__).parent.parent / "resources" / "icons"
-
-    # --- 4. Legacy PNG by icon_name ---
+    # --- 4. Legacy icon by icon_name ---
     if icon_name:
-        p = icons_dir / f"{icon_name}.png"
-        if p.exists():
-            return QIcon(str(p))
+        icon = legacy_icon(icon_name)
+        if icon is not None:
+            return icon
         mapped_name = _FALLBACKS.get(icon_name)
         if mapped_name:
-            p = icons_dir / mapped_name
-            if p.exists():
-                return QIcon(str(p))
+            icon = legacy_icon(Path(mapped_name).stem)
+            if icon is not None:
+                return icon
 
-    # --- 5. Legacy PNG by command_id ---
+    # --- 5. Legacy icon by command_id ---
     if command_id:
-        p = icons_dir / f"{command_id.lower()}.png"
-        if p.exists():
-            return QIcon(str(p))
+        icon = legacy_icon(command_id.lower())
+        if icon is not None:
+            return icon
         mapped_name = _FALLBACKS.get(command_id.lower())
         if mapped_name:
-            p = icons_dir / mapped_name
-            if p.exists():
-                return QIcon(str(p))
+            icon = legacy_icon(Path(mapped_name).stem)
+            if icon is not None:
+                return icon
 
     # --- 6. Recognizable badge when a default-theme action has no asset ---
     if command_id and manager.get_theme() == "stylish":

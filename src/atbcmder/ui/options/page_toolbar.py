@@ -12,7 +12,7 @@ from pathlib import Path
 from ...core.config import Config
 from ...core.toolbar_manager import ToolbarManager, ToolbarItem
 from ...core.commands import get_registry
-from ..utils import get_action_icon
+from ..utils import get_action_icon, legacy_icon
 from ...core.i18n import tr
 from atbcmder.core.theme_metrics import insets, space
 
@@ -136,7 +136,7 @@ class IconPickerDialog(QDialog):
             name = path.stem
             if name not in seen:
                 seen.add(name)
-                self._all_icons.append((name, QIcon(str(path))))
+                self._all_icons.append((name, legacy_icon(name) or QIcon(str(path))))
 
     def _filter_icons(self, query: str) -> None:
         """Repopulate the grid with icons whose name contains *query*."""

@@ -41,6 +41,19 @@ QT_QPA_PLATFORM=offscreen PYTHONPATH=src:. conda run -n ATBCmder python -m pytes
 (cd src/atbsys-bridge && go test ./...)
 ```
 
+Every test has a 300 s limit (`timeout` in `pyproject.toml`, from `pytest-timeout`). It uses
+the thread method, so a test hung inside the Qt event loop dumps every thread's stack and ends
+the run instead of using up the 90-minute CI job. CI also prints a coverage summary; it never
+fails the job.
+
+### Why the suite does not run in parallel
+
+`pytest-xdist` (`-n auto`) was tried for issue #313 and dropped. On a local Mac it finished the
+suite in about 11 minutes, but every one of three runs failed, each time on a
+different set of timing-sensitive Qt tests (worker cancellation, media panel, popup placement,
+selection restore) that pass serially. Revisit it once those tests wait on signals with
+`qtbot.waitUntil` instead of fixed delays.
+
 ## Markers
 
 Markers are registered in `pyproject.toml` and enforced with `--strict-markers`.

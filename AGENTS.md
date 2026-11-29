@@ -45,6 +45,23 @@ conda run -n ATBCmder ruff check src
 # see tests/README.md for the layout, markers and conventions.
 ```
 
+### Type checking
+
+CI runs pyright (basic mode) on `src/atbcmder/core` and `src/atbcmder/vfs` through a baseline
+gate: errors recorded in `pyright-baseline.json` are tolerated, new ones fail the job.
+
+```bash
+# Check (fails only on errors not in the baseline):
+conda run -n ATBCmder python -m scripts.ci.pyright_gate
+
+# After fixing baseline errors, shrink the baseline:
+conda run -n ATBCmder python -m scripts.ci.pyright_gate --update
+```
+
+To widen the scope, add one directory to `include` under `[tool.pyright]` in `pyproject.toml`,
+run `--update` to record that directory's existing errors, and commit both files together.
+Never run `--update` to accept an error you just introduced.
+
 ## Project Structure
 
 ```

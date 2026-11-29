@@ -67,3 +67,9 @@ renders/
 .github-agent-state.yml
 .gemini/
 软件著作权申请资料/
+
+# Coverage data (issue #313)
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml

@@ -15288,9 +15288,8 @@ msgstr "プレビューが切り詰められました（ファイルがサイズ
 #~ msgid "Unknown command: %s"
 #~ msgstr "不明なコマンド: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "アーカイブ (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "アーカイブ (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -15698,3 +15697,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "rar が見つかりません。RAR アーカイブの展開はできます。作成するには rar をインストールしてください（例:「brew install rar」）。"
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "アーカイブ (zip/7z/rar/tar)"

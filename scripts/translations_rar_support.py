@@ -880,6 +880,8 @@ ROWS: dict[str, tuple[str, ...]] = {
     ),
 }
 
+VFS_LABEL_OLD = "Archive (zip/7z/tar)"
+VFS_LABEL_NEW = "Archive (zip/7z/rar/tar)"
 ARCHIVE_FILTER_OLD = "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
 ARCHIVE_FILTER_NEW = "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)"
 
@@ -914,6 +916,9 @@ def messages_for(language: str, text: str) -> dict[str, str]:
         msgid: row.replace("{PREFS}", prefs)
         for msgid, row in zip(MSGIDS, ROWS[language], strict=True)
     }
+    old_label = _msgstr(text, VFS_LABEL_OLD)
+    if "zip/7z/tar" in old_label:
+        result[VFS_LABEL_NEW] = old_label.replace("zip/7z/tar", "zip/7z/rar/tar")
     old_filter = _msgstr(text, ARCHIVE_FILTER_OLD)
     if old_filter.endswith("*.7z)"):
         result[ARCHIVE_FILTER_NEW] = old_filter[:-1] + " *.rar)"

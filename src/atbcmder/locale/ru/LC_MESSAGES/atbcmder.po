@@ -15760,9 +15760,8 @@ msgstr "Предпросмотр обрезан (файл превышает о�
 #~ msgid "Unknown command: %s"
 #~ msgstr "Неизвестная команда: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Архив (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Архив (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16170,3 +16169,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "Утилита rar не найдена. Архивы RAR по-прежнему можно распаковывать; чтобы создавать их, установите rar (например, командой «brew install rar»)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Архив (zip/7z/rar/tar)"

@@ -15749,9 +15749,8 @@ msgstr "Ön izleme kısaltıldı (dosya boyut sınırını aşıyor)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Bilinmeyen komut: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Arşiv (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Arşiv (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16159,3 +16158,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "rar bulunamadı. RAR arşivleri yine de çıkarılabilir; oluşturmak için rar'ı yükleyin (örneğin “brew install rar” ile)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Arşiv (zip/7z/rar/tar)"

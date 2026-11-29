@@ -15821,9 +15821,8 @@ msgstr "Az előnézet csonkolva (a fájl túllépi a méretkorlátot)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ismeretlen parancs: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Archívum (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Archívum (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16231,3 +16230,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "A rar nem található. A RAR-archívumok továbbra is kibonthatók; létrehozásukhoz telepítse a rart (például a „brew install rar” paranccsal)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Archívum (zip/7z/rar/tar)"

@@ -15793,9 +15793,8 @@ msgstr "Visualização truncada (o arquivo excede o limite de tamanho)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Comando desconhecido: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Arquivo (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Arquivo (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16203,3 +16202,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "O rar não foi encontrado. Ainda é possível extrair arquivos RAR; para criá-los, instale o rar (por exemplo, com “brew install rar”)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Arquivo (zip/7z/rar/tar)"

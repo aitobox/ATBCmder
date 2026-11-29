@@ -15748,9 +15748,8 @@ msgstr "Pregled skraćen (datoteka premašuje ograničenje veličine)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Nepoznata naredba: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Arhiva (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Arhiva (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16158,3 +16157,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "rar nije pronađen. RAR arhive i dalje se mogu raspakirati; za njihovo stvaranje instalirajte rar (na primjer naredbom „brew install rar”)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Arhiva (zip/7z/rar/tar)"

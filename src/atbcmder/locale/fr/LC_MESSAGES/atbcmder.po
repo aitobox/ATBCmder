@@ -15893,9 +15893,8 @@ msgstr "Aperçu tronqué (le fichier dépasse la taille maximale)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Commande inconnue : %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Archive (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Archive (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16303,3 +16302,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "rar est introuvable. Les archives RAR restent extractibles ; pour en créer, installez rar (par exemple avec « brew install rar »)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Archive (zip/7z/rar/tar)"

@@ -15130,9 +15130,8 @@ msgstr "預覽已截斷（檔案超出大小上限）。"
 #~ msgid "Unknown command: %s"
 #~ msgstr "未知命令：%s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "封存壓縮檔 (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "封存壓縮檔 (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -15540,3 +15539,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "找不到 rar。仍可解壓縮 RAR 壓縮檔；若要建立，請安裝 rar（例如執行「brew install rar」）。"
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "封存壓縮檔 (zip/7z/rar/tar)"

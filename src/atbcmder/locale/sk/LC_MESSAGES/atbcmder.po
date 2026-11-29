@@ -15764,9 +15764,8 @@ msgstr "Náhľad skrátený (súbor prekračuje limit veľkosti)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Neznámy príkaz: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Archív (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Archív (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16174,3 +16173,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "rar sa nenašiel. Archívy RAR sa dajú naďalej rozbaľovať; ak ich chcete vytvárať, nainštalujte rar (napríklad príkazom „brew install rar“)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Archív (zip/7z/rar/tar)"

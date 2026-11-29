@@ -26,7 +26,7 @@ class NetworkMixin:
         from ..vfs.registry import get_driver, list_schemes
         available_schemes = set(list_schemes())
         items = [
-            (tr("Archive (zip/7z/tar)"), tr("Read-only archive VFS"), tr("Available")),
+            (tr("Archive (zip/7z/rar/tar)"), tr("Read-only archive VFS"), tr("Available")),
             (
                 tr("FTP/SFTP"),
                 tr("Network VFS"),

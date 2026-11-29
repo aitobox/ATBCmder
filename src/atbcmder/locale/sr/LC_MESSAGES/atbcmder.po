@@ -15747,9 +15747,8 @@ msgstr "Преглед је скраћен (датотека премашује 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Непозната наредба: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Архива (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Архива (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16157,3 +16156,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "rar није пронађен. RAR архиве се и даље могу распаковати; да бисте их правили, инсталирајте rar (на пример командом „brew install rar”)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Архива (zip/7z/rar/tar)"

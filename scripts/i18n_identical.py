@@ -181,6 +181,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Applications",
         "Applications (*.app)",
         "Archive (zip/7z/tar)",
+        "Archive (zip/7z/rar/tar)",
         "Archives",
         "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)",
         "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z *.rar)",

@@ -150,7 +150,7 @@ msgstr ""
 msgid "%d files, %d folders"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:525
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:553
 msgid "%d files, %d folders | Total: %s | Packed: %s | %s"
 msgstr ""
 
@@ -1535,7 +1535,7 @@ msgid "Archive"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
+msgid "Archive (zip/7z/rar/tar)"
 msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:779
@@ -2142,7 +2142,7 @@ msgid "CR (Classic Mac)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:216
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:560
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:588
 msgid "CRC / Mode"
 msgstr ""
 
@@ -2315,7 +2315,7 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:171
 #: src/atbcmder/ui/split_link_dlg.py:281
 #: src/atbcmder/ui/split_link_dlg.py:598
-#: src/atbcmder/core/archive_drivers.py:992
+#: src/atbcmder/core/archive_drivers.py:1002
 msgid "Cancelled."
 msgstr ""
 
@@ -4257,7 +4257,7 @@ msgstr ""
 msgid "Could not read PPTX presentation: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:329
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:331
 msgid "Could not read archive: %s"
 msgstr ""
 
@@ -6956,12 +6956,12 @@ msgid "Filter failed: %s"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:200
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:552
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:580
 msgid "Filter files (Ctrl+F)..."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:200
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:552
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:580
 msgid "Filter files (⌘F)..."
 msgstr ""
 
@@ -9418,7 +9418,7 @@ msgstr ""
 
 #: src/atbcmder/core/fs_entry.py:63
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:215
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:559
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:587
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Modified"
 msgstr ""
@@ -9678,7 +9678,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/status_popup.py:438
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:60
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:211
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:555
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:583
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Name"
 msgstr ""
@@ -11054,7 +11054,7 @@ msgid ""
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:213
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:557
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:585
 msgid "Packed"
 msgstr ""
 
@@ -11897,7 +11897,7 @@ msgid "RGBA"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:214
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:558
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:586
 msgid "Ratio"
 msgstr ""
 
@@ -13051,7 +13051,7 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:520
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:548
 msgid "Saved %0.1f%%"
 msgstr ""
 
@@ -14784,7 +14784,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/treemap_widget.py:341
 #: src/atbcmder/ui/system_tools/application_clean_view.py:372
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:212
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:556
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:584
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Size"
 msgstr ""
@@ -18030,7 +18030,7 @@ msgstr ""
 msgid "password (not stored unless 'Remember' is checked)"
 msgstr ""
 
-#: src/atbcmder/core/archive_drivers.py:996
+#: src/atbcmder/core/archive_drivers.py:1006
 msgid "rar failed to add \"{name}\": {error}"
 msgstr ""
 

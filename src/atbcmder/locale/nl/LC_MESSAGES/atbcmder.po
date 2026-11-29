@@ -15773,9 +15773,8 @@ msgstr "Voorbeeld afgekapt (bestand overschrijdt de groottelimiet)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Onbekende opdracht: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Archief (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Archief (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16183,3 +16182,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "rar is niet gevonden. RAR-archieven kunnen nog steeds worden uitgepakt; installeer rar om ze te maken (bijvoorbeeld met ‘brew install rar’)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Archief (zip/7z/rar/tar)"

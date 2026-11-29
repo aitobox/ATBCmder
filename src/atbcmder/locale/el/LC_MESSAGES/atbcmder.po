@@ -15941,9 +15941,8 @@ msgstr "Η προεπισκόπηση περικόπηκε (το αρχείο υ
 #~ msgid "Unknown command: %s"
 #~ msgstr "Άγνωστη εντολή: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Αρχείο (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Αρχείο (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16351,3 +16350,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "Το rar δεν βρέθηκε. Τα αρχεία RAR εξάγονται κανονικά· για να τα δημιουργείτε, εγκαταστήστε το rar (π.χ. με «brew install rar»)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Αρχείο (zip/7z/rar/tar)"

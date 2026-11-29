@@ -15835,9 +15835,8 @@ msgstr "Previzualizare trunchiată (fișierul depășește limita de dimensiune)
 #~ msgid "Unknown command: %s"
 #~ msgstr "Comandă necunoscută: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Arhivă (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Arhivă (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16245,3 +16244,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "rar nu a fost găsit. Arhivele RAR pot fi în continuare extrase; pentru a le crea, instalați rar (de exemplu cu „brew install rar”)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Arhivă (zip/7z/rar/tar)"

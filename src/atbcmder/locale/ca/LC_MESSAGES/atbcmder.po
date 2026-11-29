@@ -15854,9 +15854,8 @@ msgstr "Previsualització truncada (el fitxer supera el límit de mida)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ordre desconeguda: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Arxiu (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Arxiu (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16264,3 +16263,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "No s'ha trobat rar. Els arxius RAR es poden continuar extraient; per crear-ne, instal·leu rar (per exemple, amb «brew install rar»)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Arxiu (zip/7z/rar/tar)"

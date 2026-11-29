@@ -15688,9 +15688,8 @@ msgstr "Forhåndsvisning avkortet (filen overskrider størrelsesgrensen)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ukjent kommando: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Arkiv (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Arkiv (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16098,3 +16097,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "Fant ikke rar. RAR-arkiver kan fortsatt pakkes ut; installer rar for å lage dem (for eksempel med «brew install rar»)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Arkiv (zip/7z/rar/tar)"

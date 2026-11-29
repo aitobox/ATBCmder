@@ -12934,9 +12934,8 @@ msgstr "تم اقتطاع المعاينة (يتجاوز الملف حد الح�
 #~ msgid "Unknown command: %s"
 #~ msgstr "أمر غير معروف: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "أرشيف (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "أرشيف (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -13336,3 +13335,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "لم يُعثر على rar. لا يزال بالإمكان استخراج أرشيفات RAR؛ ولإنشائها ثبّت rar (مثلًا بالأمر «brew install rar»)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "أرشيف (zip/7z/rar/tar)"

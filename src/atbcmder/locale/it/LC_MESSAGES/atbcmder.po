@@ -15827,9 +15827,8 @@ msgstr "Anteprima troncata (il file supera il limite di dimensione)."
 #~ msgid "Unknown command: %s"
 #~ msgstr "Comando sconosciuto: %s"
 
-#: src/atbcmder/ui/main_window_network.py:29
-msgid "Archive (zip/7z/tar)"
-msgstr "Archivio (zip/7z/tar)"
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "Archivio (zip/7z/tar)"
 
 #: src/atbcmder/ui/main_window_network.py:47
 #: src/atbcmder/ui/main_window_network.py:52
@@ -16237,3 +16236,7 @@ msgid ""
 "rar was not found. RAR archives can still be extracted; to creat"
 "e them, install rar (for example with \"brew install rar\")."
 msgstr "rar non trovato. Gli archivi RAR si possono comunque estrarre; per crearli, installa rar (ad esempio con «brew install rar»)."
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/rar/tar)"
+msgstr "Archivio (zip/7z/rar/tar)"

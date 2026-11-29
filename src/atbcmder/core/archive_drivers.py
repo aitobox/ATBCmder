@@ -854,6 +854,16 @@ class RarDriver(ArchiveDriver):
         """Return a member's data (used by previews)."""
         return self._read_member_bytes(self._info_for(member))
 
+    def copy_member(self, member: ArchiveMember, out: Any) -> int:
+        """Stream a member's data into the writable ``out``; return the byte count."""
+        return self._copy_member(self._info_for(member), out)
+
+    def member_details(self, member: ArchiveMember) -> tuple[int, int | None, bool]:
+        """Return ``(compressed_size, crc32_or_None, encrypted)`` for the inspector."""
+        info = self._info_for(member)
+        crc = info.CRC if isinstance(getattr(info, "CRC", None), int) else None
+        return int(getattr(info, "compress_size", 0) or 0), crc, bool(info.needs_password())
+
     def extract_member(self, member: ArchiveMember, dest: str) -> None:
         info = self._info_for(member)
         archive_name = info.filename.rstrip("/")

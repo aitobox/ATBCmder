@@ -146,7 +146,7 @@ msgstr "%s %d odpovídající položky"
 
 #: src/atbcmder/ui/file_panel.py:1303
 msgid "%s / %s Free"
-msgstr "%s / %s Zdarma"
+msgstr "%s / %s volno"
 
 #: src/atbcmder/ui/main_window.py:3355
 msgid "%s Progress"
@@ -320,7 +320,7 @@ msgstr "&Panel rychlého prohlížení"
 #: src/atbcmder/ui/editor/window.py:204
 #: src/atbcmder/ui/editor/window.py:1058
 msgid "&Redo"
-msgstr "&Opakovat"
+msgstr "&Znovu"
 
 #: src/atbcmder/ui/main_window.py:1554
 msgid "&Refresh"
@@ -341,7 +341,7 @@ msgid "&Replace..."
 msgstr "&Nahradit..."
 
 msgid "&Reset"
-msgstr "Vrátit"
+msgstr "&Obnovit"
 
 #: src/atbcmder/ui/editor/window.py:302
 #: src/atbcmder/ui/editor/window.py:1078
@@ -814,7 +814,7 @@ msgstr "Zrušit"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
-msgstr "O"
+msgstr "O aplikaci"
 
 #: src/atbcmder/ui/dialogs.py:23 src/atbcmder/ui/dialogs.py:50
 #: src/atbcmder/ui/options/page_hotkeys.py:99
@@ -841,7 +841,7 @@ msgid "Account Required"
 msgstr "Účet je vyžadován"
 
 msgid "Account:"
-msgstr "účet:"
+msgstr "Účet:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
@@ -910,7 +910,7 @@ msgstr "Přidat aktuální adresář"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:100
 msgid "Add Current Directory to Hotlist"
-msgstr "Přidat aktuální adresář do Hotlistu"
+msgstr "Přidat aktuální složku do oblíbených"
 
 msgid "Add File Association"
 msgstr "Přidat přidružení souboru"
@@ -951,7 +951,7 @@ msgstr "Přidat nové připojení"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:5
 msgid "Add current dir to hotlist"
-msgstr "Přidat aktuální adresář do hotlistu"
+msgstr "Přidat aktuální složku do oblíbených"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:6
 msgid "Add path to command line"
@@ -959,11 +959,11 @@ msgstr "Přidejte cestu do příkazového řádku"
 
 #: src/atbcmder/ui/options/page_hotlist.py:80
 msgid "Add target panel to hotlist entries"
-msgstr "Přidejte cílový panel k položkám seznamu hotlist"
+msgstr "Přidat cestu cílového panelu do oblíbených"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:160
 msgid "Add to Directory Hotlist"
-msgstr "Přidat do adresáře Hotlist"
+msgstr "Přidat do oblíbených složek"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
@@ -1007,7 +1007,7 @@ msgstr "Všechny vyhledávací dialogy zavřeny"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:7
 msgid "AllFileOperations"
-msgstr "AllFileOperations"
+msgstr "Zobrazit všechny operace se soubory"
 
 msgid "Already exists: %s"
 msgstr "Již existuje: %s"
@@ -1045,7 +1045,7 @@ msgid "Analysis is incomplete. Some folders could not be read."
 msgstr "Analýza je neúplná. Některé složky nebylo možné přečíst."
 
 msgid "Analyze"
-msgstr "Analyzujte"
+msgstr "Analyzovat"
 
 msgid "Analyze Disk Usage..."
 msgstr "Analyzovat využití disku..."
@@ -1159,7 +1159,7 @@ msgstr "Použijte příkaz shellu na soubor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:8
 msgid "ApplyFileAttr"
-msgstr "ApplyFileAttr"
+msgstr "Použít atributy souboru"
 
 msgid "Archive"
 msgstr "Archiv"
@@ -1189,7 +1189,7 @@ msgstr "Archiv pro extrakci:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Archives"
-msgstr "archivy"
+msgstr "Archivy"
 
 #: src/atbcmder/ui/archive_dlg.py:319
 msgid ""
@@ -1470,7 +1470,7 @@ msgstr "Zálohování souborů"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:12
 msgid "BackupRestore"
-msgstr "BackupRestore"
+msgstr "Obnovit zálohu"
 
 #: src/atbcmder/ui/main_window.py:4630
 msgid "Bar Files (*.bar);;All Files (*)"
@@ -1606,7 +1606,7 @@ msgstr "Obojí"
 #: src/atbcmder/ui/options/page_fileview.py:123
 #: src/atbcmder/ui/options/page_fileview.py:126
 msgid "Bottom"
-msgstr "Spodní"
+msgstr "Dole"
 
 msgid "Bottom Right"
 msgstr "Vpravo dole"
@@ -1662,7 +1662,7 @@ msgstr "Velikost vyrovnávací paměti (bajty):"
 
 #: src/atbcmder/ui/main_window.py:5390
 msgid "Building Flat View..."
-msgstr "Byt Pohled na budovu..."
+msgstr "Vytváření plochého pohledu..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
@@ -1810,15 +1810,15 @@ msgstr "Zrušit úkol"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:16
 msgid "CancelCopy"
-msgstr "CancelCopy"
+msgstr "Zrušit operaci kopírování"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:17
 msgid "CancelFileOperation"
-msgstr "CancelFileOperation"
+msgstr "Zrušit aktuální operaci se souborem"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:18
 msgid "CancelFileSearch"
-msgstr "CancelFileSearch"
+msgstr "Zrušit hledání souborů"
 
 #: src/atbcmder/ui/archive_dlg.py:70 src/atbcmder/ui/archive_dlg.py:167
 #: src/atbcmder/ui/sync_dirs_dlg.py:237 src/atbcmder/ui/split_link_dlg.py:65
@@ -1967,11 +1967,11 @@ msgstr "Změnit na root"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:23
 msgid "ChangeFileAttr"
-msgstr "ChangeFileAttr"
+msgstr "Změnit atributy souboru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:24
 msgid "ChangePanelRoot"
-msgstr "ChangePanelRoot"
+msgstr "Změnit kořenový adresář panelu"
 
 #: src/atbcmder/ui/options/page_language.py:52
 msgid "Changes apply immediately. Switch back anytime here."
@@ -2019,7 +2019,7 @@ msgstr "Zkontrolujte volné místo"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:26
 msgid "CheckForNewVersion"
-msgstr "CheckForNewVersion"
+msgstr "Zkontrolujte novou verzi"
 
 #: src/atbcmder/ui/upgrade_dialog.py:58
 msgid "Checking for updates..."
@@ -2069,7 +2069,7 @@ msgstr "Přednastavená velikost bloku:"
 
 #: src/atbcmder/ui/options/page_general.py:95
 msgid "Classic"
-msgstr "klasické"
+msgstr "Klasické"
 
 msgid "Clean Selected"
 msgstr "Vyčistit vybrané"
@@ -2101,7 +2101,7 @@ msgid "Cleanup was incomplete: %1"
 msgstr "Čištění nebylo dokončeno: %1"
 
 msgid "Clear"
-msgstr "Jasný"
+msgstr "Vymazat"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -2163,7 +2163,7 @@ msgstr "Tajný klíč klienta:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
-msgstr "ClientParameters"
+msgstr "Parametry klienta"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:328
 #: src/atbcmder/ui/image_viewer.py:144 src/atbcmder/ui/image_viewer.py:413
@@ -2254,7 +2254,7 @@ msgstr "Zavřete dialogové okno synchronizace adresáře"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
-msgstr "CloseWindow"
+msgstr "Zavřít okno"
 
 msgid "Cloud"
 msgstr "Cloud"
@@ -2264,7 +2264,7 @@ msgstr "Cloudové úložiště"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
-msgstr "CmdLineInPath"
+msgstr "Příkazový řádek v aktuální cestě"
 
 msgid "CocoaPods Caches"
 msgstr "Mezipaměti CocoaPods"
@@ -2448,7 +2448,7 @@ msgstr "Porovnat — %s ↔ %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:39
 msgid "CompareFileEntries"
-msgstr "CompareFileEntries"
+msgstr "Porovnejte položky souborů"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:40
 msgid "CompareFiles"
@@ -2476,7 +2476,7 @@ msgstr "Porovnání potřebuje aktualizaci"
 #~ msgstr "Srovnání dokončeno. Nalezeno %d rozdílů."
 
 msgid "Complete"
-msgstr "Úplné"
+msgstr "Dokončeno"
 
 msgid "Completed %d archives, %d failed."
 msgstr "Dokončeno %d archivů, %d se nezdařilo."
@@ -2516,7 +2516,7 @@ msgstr "Důvěrné razítko"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
-msgstr "Konfigurační adresář Hot List"
+msgstr "Nastavit oblíbené složky"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -2550,7 +2550,7 @@ msgstr "Archivátory"
 
 #: src/atbcmder/ui/main_window.py:1721
 msgid "Configuration of Directory Hotlist"
-msgstr "Nastavení..."
+msgstr "Nastavit oblíbené složky"
 
 #: src/atbcmder/ui/main_window.py:1712 src/atbcmder/ui/file_panel.py:1397
 msgid "Configuration of Favorite Tabs"
@@ -2583,11 +2583,11 @@ msgstr "Konfigurace vlastních sloupců"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr "Nakonfigurujte Hotlist adresáře"
+msgstr "Nastavit oblíbené složky"
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
-msgstr "Nastavit rychlý přístup..."
+msgstr "Nastavit oblíbené složky..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:316
 msgid "Configure Directory Sorting"
@@ -2608,7 +2608,7 @@ msgstr "Konfigurace přidružení souborů"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:320
 msgid "Configure File Hotlist"
-msgstr "Nakonfigurujte soubor Hotlist"
+msgstr "Nastavit oblíbené soubory"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:204
 msgid "Configure File Name Colors"
@@ -2713,7 +2713,7 @@ msgstr ""
 "ozšíření pluginů."
 
 msgid "Configure directory hotlist"
-msgstr "Nakonfigurujte hotlist adresáře"
+msgstr "Nastavit oblíbené složky"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -2804,7 +2804,7 @@ msgstr "Gratulujeme!"
 #: src/atbcmder/ui/network_sidebar.py:70
 #: src/atbcmder/ui/network_connection_dialog.py:100
 msgid "Connect"
-msgstr "Připojte se"
+msgstr "Připojit"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:102
 msgid "Connect to FTP"
@@ -3191,35 +3191,35 @@ msgstr "Kopírovat/Přesunout/Vytvořit odkaz/symlink"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:42
 msgid "CopyByPanel 1"
-msgstr "CopyByPanel 1"
+msgstr "Kopírování pomocí panelu 1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:43
 msgid "CopyByPanel 2"
-msgstr "CopyByPanel 2"
+msgstr "Kopírování pomocí panelu 2"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:44
 msgid "CopyDetails"
-msgstr "CopyDetails"
+msgstr "Kopírovat podrobnosti souboru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:45
 msgid "CopyDialog"
-msgstr "CopyDialog"
+msgstr "Zobrazit dialogové okno Kopírovat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:50
 msgid "CopyNames"
-msgstr "CopyNames"
+msgstr "Kopírovat jména"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:53
 msgid "CopyProgressCancel"
-msgstr "CopyProgressCancel"
+msgstr "Zrušit průběh kopírování"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:54
 msgid "CopyRightPanel"
-msgstr "CopyRightPanel"
+msgstr "Kopírovat pravý panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:56
 msgid "CopyToClipboard"
-msgstr "CopyToClipboard"
+msgstr "Kopírovat vybrané do schránky"
 
 #: src/atbcmder/ui/copy_dialog.py:179
 #: src/atbcmder/ui/options/page_operations.py:150
@@ -3329,7 +3329,7 @@ msgstr "Nelze zapsat soubor sestavy:\n%1"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
-msgstr "Počítejte"
+msgstr "Počet"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:35
 msgid "Count Directory Content"
@@ -3531,7 +3531,7 @@ msgstr "Vyjmout do schránky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
-msgstr "Vyjmout do schránky"
+msgstr "Vyjmout vybrané do schránky"
 
 #~ msgid "DO NOT COPY / 严禁复制"
 #~ msgstr "NEKOPÍROVAT / 严禁复制"
@@ -3728,11 +3728,11 @@ msgstr "Smazat..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:60
 msgid "DeleteFullFilesList"
-msgstr "SmazatFullFilesList"
+msgstr "Smazat úplný seznam souborů"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:61
 msgid "DeleteSelectedFilesList"
-msgstr "SmazatSelectedFilesList"
+msgstr "Smazat seznam vybraných souborů"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
@@ -3788,7 +3788,7 @@ msgstr "Zrušte výběr Seskupit podle vzoru"
 
 #: src/atbcmder/ui/main_window.py:1347
 msgid "Deselect Matching Extension"
-msgstr "Zrušte výběr Odpovídající rozšíření"
+msgstr "Zrušit výběr souborů se stejnou příponou"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:62
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -3868,16 +3868,16 @@ msgstr "Složka"
 
 #: src/atbcmder/ui/main_window.py:1433
 msgid "Directory &Hotlist"
-msgstr "Oblíbené &složky"
+msgstr "&Oblíbené složky"
 
 msgid "Directory Already Exists"
 msgstr "Adresář již existuje"
 
 msgid "Directory Bookmarks (Hotlist)"
-msgstr "Záložky adresáře (Hotlist)"
+msgstr "Záložky složek (oblíbené)"
 
 msgid "Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"
-msgstr "Adresář Záložky / Hotlist.\n\nKlávesová zkratka: Ctrl+D"
+msgstr "Záložky složek / oblíbené složky.\n\nKlávesová zkratka: Ctrl+D"
 
 msgid "Directory History List"
 msgstr "Seznam historie adresáře"
@@ -3892,7 +3892,7 @@ msgstr "Oblíbené složky"
 
 #: src/atbcmder/ui/options/page_hotlist.py:27
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr "Adresář Hotlist (změna pořadí přetažením)"
+msgstr "Oblíbené složky (pořadí změníte přetažením)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
@@ -3907,7 +3907,7 @@ msgstr "Zobrazení stromu adresáře"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
-msgstr "Konfigurace hotlistu adresáře"
+msgstr "Nastavit oblíbené složky"
 
 #~ msgid "Directory not empty"
 #~ msgstr "Adresář není prázdný"
@@ -3927,31 +3927,31 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
-msgstr "AdresářHotlist"
+msgstr "Oblíbené složky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:66
 msgid "DirectoryHotlistAdd"
-msgstr "AdresářHotlistAdd"
+msgstr "Přidat do oblíbených složek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:67
 msgid "DirectoryHotlistConfigure"
-msgstr "DirectoryHotlistConfigure"
+msgstr "Nastavit oblíbené složky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:68
 msgid "DirectoryHotlistExpandAll"
-msgstr "AdresářHotlistRozbalitVše"
+msgstr "Rozbalit všechny oblíbené složky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:69
 msgid "DirectoryHotlistInsert"
-msgstr "DirectoryHotlistInsert"
+msgstr "Vložit do oblíbených složek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:70
 msgid "DirectoryHotlistRefresh"
-msgstr "AdresářHotlistRefresh"
+msgstr "Obnovit oblíbené složky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:71
 msgid "DirectoryHotlistSortBy"
-msgstr "AdresářHotlistSortBy"
+msgstr "Seřadit oblíbené složky"
 
 #: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
@@ -4054,7 +4054,7 @@ msgstr "Analyzátor využití disku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
-msgstr "DiskOperation"
+msgstr "Operace disku"
 
 msgid "Dismiss dialog"
 msgstr "Zavřít dialogové okno"
@@ -4181,7 +4181,7 @@ msgstr "Stáhnout a nainstalovat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:74
 msgid "DownloadFiles"
-msgstr "Stáhnout Soubory"
+msgstr "Stáhnout soubory"
 
 #~ msgid "Downloaded bottle archives and git repositories in Homebrew cache"
 #~ msgstr "Stažené archivy lahví a git repozitáře v mezipaměti Homebrew"
@@ -4207,7 +4207,7 @@ msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "Přetažením „ATBCmder“ do seznamu\nvýše dokončete autorizaci"
 
 msgid "Drive"
-msgstr "řídit"
+msgstr "Jednotka"
 
 msgid "Drive and Volume Selector"
 msgstr "Volič jednotky a hlasitosti"
@@ -4430,31 +4430,31 @@ msgstr "Upravit..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:80
 msgid "EditCopy"
-msgstr "EditCopy"
+msgstr "Kopírovat výběr"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:81
 msgid "EditCut"
-msgstr "EditCut"
+msgstr "Vyjmout výběr"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:82
 msgid "EditNew"
-msgstr "UpravitNový"
+msgstr "Vytvořit a upravit nový soubor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:83
 msgid "EditPaste"
-msgstr "EditPaste"
+msgstr "Vložit ze schránky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:84
 msgid "EditPlainText"
-msgstr "EditPlainText"
+msgstr "Upravit jako prostý text"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:85
 msgid "EditRedo"
-msgstr "EditRedo"
+msgstr "Znovu proveďte poslední akci"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:87
 msgid "EditUndo"
-msgstr "EditUndo"
+msgstr "Vrátit zpět poslední akci"
 
 #: src/atbcmder/ui/main_window.py:2224 src/atbcmder/ui/main_window.py:2249
 #: src/atbcmder/ui/options/page_hotkeys.py:602
@@ -4523,15 +4523,15 @@ msgstr "Povolit rotaci protokolu podle velikosti"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:90
 msgid "EnableMaximizeWindow"
-msgstr "EnableMaximizeWindow"
+msgstr "Povolit Maximalizovat okno"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:91
 msgid "EnableMinimizeWindow"
-msgstr "PovolitMinimizeWindow"
+msgstr "Povolit minimalizaci okna"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:92
 msgid "EnableRestoreWindow"
-msgstr "EnableRestoreWindow"
+msgstr "Povolit okno obnovení"
 
 #: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Enabled"
@@ -4630,7 +4630,7 @@ msgstr "Zadejte vzor zástupného znaku (např. *.txt):"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:109
 msgid "Equal"
-msgstr "rovná se"
+msgstr "Shodné"
 
 msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
 msgstr "Rovná se cestě opačného panelu.\n\nKlávesová zkratka: Ctrl+="
@@ -4758,7 +4758,7 @@ msgstr "Spustitelné soubory (*.exe);;Všechny soubory (*)"
 #: src/atbcmder/ui/quick_view_panel.py:276
 #: src/atbcmder/ui/quick_view_panel.py:279
 msgid "Execute"
-msgstr "Spustit"
+msgstr "Spouštění"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:188
 msgid "Execute DOS Command"
@@ -4789,7 +4789,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:94
 msgid "ExecuteDOSCommand"
-msgstr "ExecuteDOSCommand"
+msgstr "Spusťte příkaz DOS"
 
 #: src/atbcmder/ui/main_window.py:5466
 msgid "Executed"
@@ -4827,7 +4827,7 @@ msgstr "Ukončete aplikaci (F10 / Fn+F10 v systému macOS)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:97
 msgid "ExitGracefully"
-msgstr "Exit Gracefully"
+msgstr "Ukončit aplikaci elegantně"
 
 msgid "Expand All"
 msgstr "Rozbalit vše"
@@ -4838,7 +4838,7 @@ msgstr "Rozbalte všechny adresáře"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:162
 msgid "Expand All in Directory Hotlist"
-msgstr "Rozbalte Vše v Hotlistu adresáře"
+msgstr "Rozbalit všechny oblíbené složky"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:468
 msgid "Expand Tag"
@@ -4846,7 +4846,7 @@ msgstr "Rozbalte Tag"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:98
 msgid "ExpandAll"
-msgstr "Rozbalit vše"
+msgstr "Rozbalte všechny adresáře"
 
 #~ msgid ""
 #~ "Explore more features: File Archiving (File → Pack Files...), Fu"
@@ -4926,7 +4926,7 @@ msgstr "Přípona"
 #: src/atbcmder/ui/multi_rename.py:54
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Extension Template:"
-msgstr "Šablona rozšíření:"
+msgstr "Šablona přípony:"
 
 msgid "External"
 msgstr "Externí"
@@ -4954,7 +4954,7 @@ msgid "External command line execution"
 msgstr "Spuštění externího příkazového řádku"
 
 msgid "Extract"
-msgstr "Extrakt"
+msgstr "Rozbalit"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
@@ -5361,11 +5361,11 @@ msgstr "Soubor: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:105
 msgid "FileAssoc"
-msgstr "FileAssoc"
+msgstr "Asociace souborů"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:108
 msgid "FileInfo"
-msgstr "Informace o souboru"
+msgstr "Zobrazit informace o souboru"
 
 #: src/atbcmder/ui/options/page_hotlist.py:104
 #: src/atbcmder/ui/options/page_plugins.py:98
@@ -5374,7 +5374,7 @@ msgstr "Styl názvu souboru:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:112
 msgid "FilenameList"
-msgstr "FilenameList"
+msgstr "Zobrazit seznam názvů souborů"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -5505,23 +5505,23 @@ msgstr "Filtr:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
-msgstr "FilterByDate"
+msgstr "Filtrovat soubory podle data"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:114
 msgid "FilterByExt"
-msgstr "FilterByExt"
+msgstr "Filtrovat soubory podle přípony"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:115
 msgid "FilterByName"
-msgstr "FilterByName"
+msgstr "Filtrovat soubory podle názvu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:116
 msgid "FilterByPattern"
-msgstr "FiltrovatPodleVzoru"
+msgstr "Filtrovat soubory podle vzoru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:117
 msgid "FilterClear"
-msgstr "Filtr Clear"
+msgstr "Vymazat filtr souborů"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:46
 msgid "Find"
@@ -5605,7 +5605,7 @@ msgstr "Najít:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:118
 msgid "FindDupes"
-msgstr "FindDupes"
+msgstr "Najít duplicitní soubory"
 
 msgid "Finish"
 msgstr "Dokončit"
@@ -5890,7 +5890,7 @@ msgstr "Celá obrazovka (F11)"
 
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
-msgstr "Při otevření plně rozbalte strom hotlistů"
+msgstr "Při otevření rozbalit celý strom oblíbených"
 
 msgid "GB"
 msgstr "GB"
@@ -6154,11 +6154,11 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
-msgstr "GotoNextFile"
+msgstr "Přejděte na Další soubor"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:138
 msgid "GotoPrevFile"
-msgstr "GotoPrevFile"
+msgstr "Přejděte na Předchozí soubor"
 
 msgid "Grant Access"
 msgstr "Udělit přístup"
@@ -6215,7 +6215,7 @@ msgstr "Seskupit podle kategorie"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:139
 msgid "GroupRename"
-msgstr "GroupRename"
+msgstr "Vícenásobné přejmenování skupiny"
 
 #: src/atbcmder/ui/main_window.py:5531
 msgid "Grouping applied"
@@ -6366,7 +6366,7 @@ msgstr "Je vyžadován hostitel."
 #: src/atbcmder/ui/connection_manager_dialog.py:126
 #: src/atbcmder/ui/network_connection_dialog.py:84
 msgid "Host:"
-msgstr "hostitel:"
+msgstr "Hostitel:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:591
 msgid "Hotkey Context:"
@@ -6385,7 +6385,7 @@ msgstr "Jak to chceš řešit?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:147
 msgid "ICoConfig"
-msgstr "ICoConfig"
+msgstr "Konfigurace ikon"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:241
 msgid "Icon Configuration"
@@ -6544,7 +6544,7 @@ msgstr "Vstupní soubor:"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:95
 msgid "Insensitive"
-msgstr "Necitlivé"
+msgstr "Nerozlišovat velikost písmen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:244
 msgid "Insert File Entry"
@@ -6552,11 +6552,11 @@ msgstr "Vložit položku souboru"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:163
 msgid "Insert into Directory Hotlist"
-msgstr "Vložit do adresáře Hotlist"
+msgstr "Vložit do oblíbených složek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:150
 msgid "InsertFileEntry"
-msgstr "InsertFileEntry"
+msgstr "Vložit položku souboru"
 
 msgid "Insights & Recommendations:"
 msgstr "Statistiky a doporučení:"
@@ -6591,7 +6591,7 @@ msgstr "Chyba instalace"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:153
 msgid "InstallDSXPlugin"
-msgstr "Nainstalujte DSXPlugin"
+msgstr "Nainstalujte plugin DSX"
 
 msgid "Installed Applications"
 msgstr "Nainstalované aplikace"
@@ -6631,7 +6631,7 @@ msgstr "Vnitřní příkaz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
-msgstr "InternalViewer"
+msgstr "Otevřete Interní prohlížeč"
 
 msgid "Invalid Destination"
 msgstr "Neplatný cíl"
@@ -6831,7 +6831,7 @@ msgstr "Datum vlevo"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
-msgstr "Ponechejte otevřené disky"
+msgstr "Seznam jednotek (levý panel)"
 
 msgid "Left Size"
 msgstr "Velikost vlevo"
@@ -7018,11 +7018,11 @@ msgstr "Načíst záložku z oblíbených"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:158
 msgid "LoadSelectionFromFile"
-msgstr "LoadSelectionFromFile"
+msgstr "Načíst výběr ze souboru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:160
 msgid "LoadTabs"
-msgstr "LoadTabs"
+msgstr "Načíst karty ze souboru"
 
 msgid "Loaded %1 applications."
 msgstr "Načteno %1 aplikací."
@@ -7103,7 +7103,7 @@ msgstr "Okno protokolu vymazáno"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:161
 msgid "LogCmdLineParameters"
-msgstr "LogCmdLineParameters"
+msgstr "Protokolovat parametry příkazového řádku"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:256
 msgid "Logging Setup"
@@ -7155,7 +7155,7 @@ msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
-msgstr "Hlavní"
+msgstr "Hlavní okno"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
@@ -7185,7 +7185,7 @@ msgstr "Označit"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
-msgstr "Označit aktuální rozšíření"
+msgstr "Označit soubory s aktuální příponou"
 
 #~ msgid "Mark Unmark All"
 #~ msgstr "Označit Odznačit vše"
@@ -7228,35 +7228,35 @@ msgstr "Označte skupinu podle vzoru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:171
 msgid "MarkEverything"
-msgstr "Označit všechno"
+msgstr "Vyberte možnost Vše"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:172
 msgid "MarkExtension check"
-msgstr "Kontrola MarkExtension"
+msgstr "Vybrat podle přípony (zaškrtnout)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:173
 msgid "MarkExtension uncheck"
-msgstr "Zrušte zaškrtnutí políčka MarkExtension"
+msgstr "Vybrat podle přípony (zrušit zaškrtnutí)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:177
 msgid "MarkMarkAll minus"
-msgstr "MarkMarkAll mínus"
+msgstr "Zrušte výběr všech položek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "Označit vše (plus)"
+msgstr "Vyberte Všechny položky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
-msgstr "MarkMarkGroup"
+msgstr "Vyberte možnost Skupina"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:182
 msgid "MarkUnMarkAll"
-msgstr "MarkUnMarkAll"
+msgstr "Zrušte výběr všech položek"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
-msgstr "Srovnání začíná"
+msgstr "Shoda na začátku"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:67
 #: src/atbcmder/ui/universal_viewer/search_bar.py:176
@@ -7268,11 +7268,11 @@ msgstr "Rozlišovat velikost písmen"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
-msgstr "Srovnání končí"
+msgstr "Shoda na konci"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:275
 msgid "Match Pattern"
-msgstr "Shoda vzor"
+msgstr "Shoda se vzorem"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Match beginning of filename"
@@ -7284,7 +7284,7 @@ msgstr "Odpovídají konci názvu souboru"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:274
 msgid "Match in Selection"
-msgstr "Zápas ve výběru"
+msgstr "Hledat ve výběru"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:72
 #: src/atbcmder/ui/universal_viewer/search_bar.py:179
@@ -7296,11 +7296,11 @@ msgstr "Shodujte pouze celá slova"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:183
 msgid "MatchInSelection"
-msgstr "MatchInSelection"
+msgstr "Zápas ve výběru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:184
 msgid "MatchPattern"
-msgstr "MatchPattern"
+msgstr "Shoda vzor"
 
 msgid "Matched modification time"
 msgstr "Odpovídající čas změny"
@@ -7871,7 +7871,7 @@ msgstr "Další v historii"
 #: src/atbcmder/ui/editor/replace_bar.py:285
 #: src/atbcmder/ui/editor/replace_bar.py:305
 msgid "Next match (F3)"
-msgstr "Další zápas (F3)"
+msgstr "Další shoda (F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:204
 msgid "Next tab"
@@ -7898,15 +7898,15 @@ msgstr "Další ▶"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
-msgstr "DalšíPole"
+msgstr "Přejděte na Další pole"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:203
 msgid "NextSelected"
-msgstr "DalšíVybráno"
+msgstr "Přejít na další vybranou položku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:206
 msgid "NextView"
-msgstr "NextView"
+msgstr "Přepněte do režimu dalšího zobrazení"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:988
@@ -8060,7 +8060,7 @@ msgstr "Žádná shoda v načteném segmentu (%.1f/%.1f MB). Hledání hlouběji
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:580
 msgid "No matches"
-msgstr "Žádné zápasy"
+msgstr "Žádné shody"
 
 #: src/atbcmder/ui/split_link_dlg.py:110
 msgid "No matching split parts found."
@@ -8102,7 +8102,7 @@ msgstr "Není vybrána žádná stopa"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
-msgstr "NoFilter"
+msgstr "Vymazat filtr souborů"
 
 msgid "Nominal"
 msgstr "Nominální"
@@ -8585,7 +8585,7 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:152
 #: src/atbcmder/ui/split_link_dlg.py:344
 msgid "Operation"
-msgstr "Provoz"
+msgstr "Operace"
 
 #: src/atbcmder/ui/main_window.py:3448
 msgid "Operation Failed"
@@ -8633,11 +8633,11 @@ msgstr "Zobrazení operací"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:215
 msgid "OperationsConfig"
-msgstr "OperationsConfig"
+msgstr "Konfigurace operací se soubory"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:217
 msgid "OperationsPanel"
-msgstr "OperationsPanel"
+msgstr "Zobrazit Ovládací panel"
 
 #: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
 #: src/atbcmder/ui/archive_dlg.py:474
@@ -8656,47 +8656,47 @@ msgstr "Možnosti"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:225
 msgid "OptionsDirectory SortCheck"
-msgstr "MožnostiDirectory SortCheck"
+msgstr "Nakonfigurujte třídění adresářů"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:229
 msgid "OptionsFileHotlist"
-msgstr "OptionsFileHotlist"
+msgstr "Nastavit oblíbené soubory"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:235
 msgid "OptionsIgnoreList"
-msgstr "MožnostiIgnoreList"
+msgstr "Nakonfigurujte seznam ignorovaných"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
-msgstr "MožnostiLevýpanel"
+msgstr "Konfigurace levého panelu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:240
 msgid "OptionsMisc"
-msgstr "OptionsMisc"
+msgstr "Konfigurace různých možností"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:241
 msgid "OptionsPanel"
-msgstr "Panel možností"
+msgstr "Konfigurace panelů"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:243
 msgid "OptionsPreview"
-msgstr "Možnosti Náhled"
+msgstr "Konfigurace náhledu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:244
 msgid "OptionsRightPanel"
-msgstr "MožnostiPravýPanel"
+msgstr "Konfigurace pravého panelu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:245
 msgid "OptionsTabs"
-msgstr "Karty Možnosti"
+msgstr "Konfigurovat karty"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:248
 msgid "OptionsTree"
-msgstr "Strom možností"
+msgstr "Konfigurace stromového zobrazení"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:249
 msgid "OptionsView"
-msgstr "MožnostiZobrazit"
+msgstr "Konfigurace možností zobrazení"
 
 msgid "Orange"
 msgstr "Oranžová"
@@ -8919,7 +8919,7 @@ msgid "Pattern"
 msgstr "Vzor"
 
 msgid "Pattern:"
-msgstr "vzor:"
+msgstr "Vzor:"
 
 #: src/atbcmder/ui/dialogs.py:96 src/atbcmder/ui/dialogs.py:123
 #: src/atbcmder/ui/dialogs.py:201
@@ -8936,7 +8936,7 @@ msgstr "Pozastavit sledování"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
-msgstr "PauseCopy"
+msgstr "Pozastavit operaci kopírování"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:367
 msgid "Paused"
@@ -8989,7 +8989,7 @@ msgstr "umístění:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:285
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:384
 msgid "Play"
-msgstr "hrát"
+msgstr "Přehrát"
 
 #: src/atbcmder/ui/main_window.py:2885
 #: src/atbcmder/ui/audio_player_dialog.py:190
@@ -9143,15 +9143,15 @@ msgstr "Předchozí (P)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:255
 msgid "PrevField"
-msgstr "PrevField"
+msgstr "Přejděte na předchozí pole"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:258
 msgid "PrevView"
-msgstr "PrevView"
+msgstr "Přepněte do režimu předchozího zobrazení"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
-msgstr "Miniatury souborů"
+msgstr "Náhled"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "Náhled (Ctrl+Shift+V)"
@@ -9220,7 +9220,7 @@ msgstr "Předchozí položka zachována na: %s"
 #: src/atbcmder/ui/editor/replace_bar.py:283
 #: src/atbcmder/ui/editor/replace_bar.py:303
 msgid "Previous match (Shift+F3)"
-msgstr "Předchozí zápas (Shift+F3)"
+msgstr "Předchozí shoda (Shift+F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:256
 msgid "Previous tab"
@@ -9413,19 +9413,19 @@ msgstr "Rychlý náhled (náhled)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:262
 msgid "QuickFilter checkAll"
-msgstr "QuickFilter checkAll"
+msgstr "Rychlý filtr: Zaškrtněte vše"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:263
 msgid "QuickFilter uncheckAll"
-msgstr "QuickFilter zrušte zaškrtnutí políčka Vše"
+msgstr "Rychlý filtr: Zrušte zaškrtnutí Vše"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:266
 msgid "QuickSearch checkAll"
-msgstr "QuickSearch checkAll"
+msgstr "Rychlé vyhledávání: Zaškrtněte vše"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:267
 msgid "QuickSearch uncheckAll"
-msgstr "Rychlé vyhledávání zrušte zaškrtnutí políčka Vše"
+msgstr "Rychlé vyhledávání: Zrušte zaškrtnutí Vše"
 
 msgid "RAM"
 msgstr "RAM"
@@ -9561,7 +9561,7 @@ msgstr "Obnovit aktivní panel"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
-msgstr "Obnovit hotlist adresáře"
+msgstr "Obnovit oblíbené složky"
 
 msgid "Refresh Interval"
 msgstr "Interval obnovy"
@@ -9601,7 +9601,7 @@ msgstr "Obnovit panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:271
 msgid "RefreshNoClear"
-msgstr "RefreshNoClear"
+msgstr "Obnovit bez vymazání výběru"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:75
 #: src/atbcmder/ui/universal_viewer/search_bar.py:180
@@ -9691,14 +9691,14 @@ msgstr "Odebrat"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:315
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr "Odstraňte irelevantní položky seznamu Hotlist"
+msgstr "Odebrat z oblíbených neexistující složky"
 
 msgid "Remove Watermark"
 msgstr "Odstraňte vodoznak"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
-msgstr "Odstraňte irelevantní hotlist dir"
+msgstr "Odebrat z oblíbených neexistující složky"
 
 #: src/atbcmder/ui/main_window.py:1219 src/atbcmder/ui/main_window.py:1990
 #: src/atbcmder/ui/dialogs.py:251 src/atbcmder/ui/dialogs.py:303
@@ -9757,7 +9757,7 @@ msgstr "Přejmenujte vybraný soubor nebo složku na místě."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
-msgstr "PřejmenovatNoDialog"
+msgstr "Přejmenujte soubor na místě"
 
 #: src/atbcmder/ui/editor/status_bar.py:138
 #: src/atbcmder/ui/editor/status_bar.py:376
@@ -9784,7 +9784,7 @@ msgstr "Nahradit vše"
 #: src/atbcmder/ui/editor/replace_bar.py:297
 #: src/atbcmder/ui/editor/replace_bar.py:318
 msgid "Replace all matches"
-msgstr "Vyměňte všechny zápalky"
+msgstr "Nahradit všechny shody"
 
 #: src/atbcmder/ui/editor/replace_bar.py:132
 #: src/atbcmder/ui/editor/replace_bar.py:295
@@ -9812,7 +9812,7 @@ msgid "Reserve space"
 msgstr "Rezervovat místo"
 
 msgid "Reset"
-msgstr "Vrátit"
+msgstr "Obnovit"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
@@ -9886,11 +9886,11 @@ msgstr "Obnovit okno"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:274
 msgid "RestoreSelection"
-msgstr "Obnovit výběr"
+msgstr "Obnovit předchozí výběr"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:275
 msgid "RestoreTabs"
-msgstr "RestoreTabs"
+msgstr "Obnovit karty"
 
 #: src/atbcmder/ui/dialogs.py:125 src/atbcmder/ui/dialogs.py:206
 msgid "Resume"
@@ -9941,7 +9941,7 @@ msgstr "Opačné pořadí řazení"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:277
 msgid "ReverseOrder"
-msgstr "ReverseOrder"
+msgstr "Obrácené pořadí řazení"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:282
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
@@ -9949,7 +9949,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "Přetočit o 10 s (šipka doleva)"
 
 msgid "Right"
-msgstr "Správně"
+msgstr "Vpravo"
 
 msgid "Right Date"
 msgstr "Správné datum"
@@ -9959,7 +9959,7 @@ msgstr "Správné datum"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
-msgstr "Pravé otevřené disky"
+msgstr "Seznam jednotek (pravý panel)"
 
 msgid "Right Size"
 msgstr "Správná velikost"
@@ -10036,7 +10036,7 @@ msgstr "Spusťte skript"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:280
 msgid "Run Terminal"
-msgstr "Spusťte Terminál"
+msgstr "Spustit Terminál"
 
 msgid "Run a complete comparison before synchronizing."
 msgstr "Před synchronizací proveďte úplné srovnání."
@@ -10278,23 +10278,23 @@ msgstr "Uložit pomocí kódování"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:286
 msgid "SaveCommandLine"
-msgstr "SaveCommandLine"
+msgstr "Uložit historii příkazového řádku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:287
 msgid "SaveFilePosition"
-msgstr "SaveFilePosition"
+msgstr "Uložit pozici souboru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:288
 msgid "SaveSelection"
-msgstr "UložitVýběr"
+msgstr "Uložit aktuální výběr"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:289
 msgid "SaveSelectionToFile"
-msgstr "UložitSelectionToFile"
+msgstr "Uložit výběr do souboru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:291
 msgid "SaveTabs"
-msgstr "SaveTabs"
+msgstr "Uložit všechny karty"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
@@ -10517,11 +10517,11 @@ msgstr "Hledat:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:294
 msgid "SearchInNext"
-msgstr "SearchInNext"
+msgstr "Hledat v další položce"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:295
 msgid "SearchInPrev"
-msgstr "SearchInPrev"
+msgstr "Hledat v předchozí položce"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
@@ -10631,9 +10631,9 @@ msgid ""
 " star icon above the panel, or press %s to quickly bookmark and "
 "jump to frequently used directories."
 msgstr ""
-"Vyberte Příkazy → Hotlist adresářů z lišty nabídek, klikněte na "
-"ikonu hvězdičky nad panelem nebo stiskněte %s pro rychlé vytvoře"
-"ní záložek a přeskočení na často používané adresáře."
+"V nabídce zvolte Příkazy → Oblíbené složky, klikněte na hvězdičk"
+"u nad panelem nebo stiskněte %s a často používané složky si rych"
+"le uložíte a otevřete."
 
 msgid ""
 "Select Commands → Go to Parent Directory from the menu bar, pres"
@@ -10770,7 +10770,7 @@ msgstr "Vyberte Levý adresář"
 
 #: src/atbcmder/ui/main_window.py:1342
 msgid "Select Matching Extension"
-msgstr "Vyberte Odpovídající rozšíření"
+msgstr "Vybrat soubory se stejnou příponou"
 
 #: src/atbcmder/ui/split_link_dlg.py:257
 msgid "Select Output Directory"
@@ -10883,11 +10883,11 @@ msgstr "Vyberte podle data"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:265
 msgid "Select by Extension (Check)"
-msgstr "Vybrat podle rozšíření (zaškrtnout)"
+msgstr "Vybrat podle přípony (zaškrtnout)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:266
 msgid "Select by Extension (Uncheck)"
-msgstr "Vybrat podle rozšíření (zrušit zaškrtnutí)"
+msgstr "Vybrat podle přípony (zrušit zaškrtnutí)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:260
 msgid "Select by Size"
@@ -10928,11 +10928,11 @@ msgid "Select the target directory on the right"
 msgstr "Vpravo vyberte cílový adresář"
 
 msgid "SelectAll"
-msgstr "Vybrat vše"
+msgstr "Vyberte Všechny soubory"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 msgid "SelectSave"
-msgstr "Vyberte Uložit"
+msgstr "Uložit stav výběru"
 
 #: src/atbcmder/ui/main_window.py:5613
 msgid "Selected"
@@ -11022,11 +11022,11 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
-msgstr "Odeslat e-mailem"
+msgstr "Odeslat vybrané e-mailem"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:94
 msgid "Sensitive"
-msgstr "Citlivý"
+msgstr "Rozlišovat velikost písmen"
 
 #: src/atbcmder/ui/options/page_toolbar.py:239
 msgid "Separator"
@@ -11128,7 +11128,7 @@ msgstr "Nastavit barvu souboru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:301
 msgid "SetAllFileProperties"
-msgstr "SetAllFileProperties"
+msgstr "Nastavte všechny vlastnosti souboru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:302
 msgid "SetBookmarks"
@@ -11136,43 +11136,43 @@ msgstr "Nastavit záložky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:304
 msgid "SetExportCommand"
-msgstr "SetExportCommand"
+msgstr "Nastavte příkaz Export"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:307
 msgid "SetHomeDir"
-msgstr "SetHomeDir"
+msgstr "Nastavit domovský adresář"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:308
 msgid "SetImportCommand"
-msgstr "SetImportCommand"
+msgstr "Nastavte příkaz Import"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:309
 msgid "SetLocale"
-msgstr "SetLocale"
+msgstr "Nastavit národní prostředí aplikace"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:310
 msgid "SetMarkSelection"
-msgstr "SetMarkSelection"
+msgstr "Nastavte výběr značky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:311
 msgid "SetNewDir"
-msgstr "SetNewDir"
+msgstr "Nastavit nový adresář"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:312
 msgid "SetPath"
-msgstr "SetPath"
+msgstr "Nastavit cestu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:313
 msgid "SetPathFromHistory"
-msgstr "SetPathFromHistory"
+msgstr "Nastavte cestu z historie"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:314
 msgid "SetPathFromPanel"
-msgstr "SetPathFromPanel"
+msgstr "Nastavte cestu z panelu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:315
 msgid "SetRelativePath"
-msgstr "SetRelativePath"
+msgstr "Nastavte relativní cestu"
 
 #: src/atbcmder/ui/checksum_dlg.py:80 src/atbcmder/ui/checksum_dlg.py:257
 msgid "Settings"
@@ -11187,7 +11187,7 @@ msgid "Setup Plugins"
 msgstr "Nastavení pluginů"
 
 msgid "Share"
-msgstr "Sdílejte"
+msgstr "Podíl"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -11207,7 +11207,7 @@ msgstr "Konflikt klávesových zkratek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:316
 msgid "ShortcutBar"
-msgstr "Panel zástupců"
+msgstr "Zobrazit panel zástupců"
 
 #: src/atbcmder/ui/main_window.py:1243
 msgid "Show &File Properties"
@@ -11291,7 +11291,7 @@ msgstr "Zobrazit historii adresáře"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:158
 msgid "Show Directory Hotlist"
-msgstr "Zobrazit hotlist adresáře"
+msgstr "Zobrazit oblíbené složky"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:414
 msgid "Show Directory Tree Panel"
@@ -11502,7 +11502,7 @@ msgstr "Zobrazit historii adresáře"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:64
 msgid "Show directory hotlist"
-msgstr "Zobrazit hotlist adresáře"
+msgstr "Zobrazit oblíbené složky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:75
 msgid "Show drive list"
@@ -11583,7 +11583,7 @@ msgstr "Zobrazit osiřelé soubory, které existují pouze na jedné straně"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
-msgstr "Zobrazit cestu ve vyskakovacím seznamu hotlist"
+msgstr "Zobrazovat cestu v nabídce oblíbených"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
@@ -11649,15 +11649,15 @@ msgstr "Zobrazit zaškrtávací políčka"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:320
 msgid "ShowContextMenu"
-msgstr "ShowContextMenu"
+msgstr "Zobrazit kontextovou nabídku"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:321
 msgid "ShowCopyDialog"
-msgstr "ShowCopyDialog"
+msgstr "Zobrazit dialogové okno Kopírovat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:322
 msgid "ShowCustomFieldsDialog"
-msgstr "ShowCustomFieldsDialog"
+msgstr "Zobrazit dialogové okno Vlastní pole"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:323
 msgid "ShowDifferences"
@@ -11665,23 +11665,23 @@ msgstr "Zobrazit rozdíly"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:326
 msgid "ShowExtendedByPattern"
-msgstr "ShowExtendedByPattern"
+msgstr "Zobrazit rozšířený výběr podle vzoru"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:327
 msgid "ShowExtendedView"
-msgstr "ShowExtendedView"
+msgstr "Zobrazit rozšířené zobrazení"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:328
 msgid "ShowFilter"
-msgstr "ShowFilter"
+msgstr "Zobrazit filtr"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:329
 msgid "ShowFolderInfo"
-msgstr "ShowFolderInfo"
+msgstr "Zobrazit informace o složce"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:331
 msgid "ShowHorizontalTab"
-msgstr "ShowHorizontalTab"
+msgstr "Zobrazit vodorovné záložky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:334
 msgid "ShowMessage"
@@ -11689,23 +11689,23 @@ msgstr "Zobrazit zprávu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:335
 msgid "ShowMouseMessage"
-msgstr "ShowMouseMessage"
+msgstr "Zobrazit zprávu myši"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:336
 msgid "ShowMoveDialog"
-msgstr "ShowMoveDialog"
+msgstr "Zobrazit dialog přesunutí"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:337
 msgid "ShowNewTabDialog"
-msgstr "ShowNewTabDialog"
+msgstr "Zobrazit dialogové okno Nová karta"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:338
 msgid "ShowOptions"
-msgstr "Zobrazit Možnosti"
+msgstr "Zobrazit dialogové okno Možnosti"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:339
 msgid "ShowPanel"
-msgstr "ShowPanel"
+msgstr "Zobrazit panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:340
 msgid "ShowPath"
@@ -11713,27 +11713,27 @@ msgstr "Zobrazit cestu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:341
 msgid "ShowProgressBar"
-msgstr "ZobrazitProgressBar"
+msgstr "Zobrazit ukazatel průběhu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:343
 msgid "ShowRenameDialog"
-msgstr "ShowRenameDialog"
+msgstr "Zobrazit dialogové okno Přejmenovat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:345
 msgid "ShowString"
-msgstr "ShowString"
+msgstr "Zobrazit řetězec"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:348
 msgid "ShowTabBar"
-msgstr "ZobrazitTabBar"
+msgstr "Zobrazit panel karet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:351
 msgid "ShowTreePanel"
-msgstr "ShowTreePanel"
+msgstr "Zobrazit panel stromu"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:352
 msgid "ShowVerticalTabs"
-msgstr "ZobrazitVerticalTabs"
+msgstr "Zobrazit svislé karty"
 
 msgid "Showing extracted text preview for legacy format (%s)."
 msgstr "Zobrazuje se náhled extrahovaného textu pro starší formát (%s)."
@@ -11857,7 +11857,7 @@ msgstr "Seřadit sestupně"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:165
 msgid "Sort Directory Hotlist"
-msgstr "Hotlist řazení adresářů"
+msgstr "Seřadit oblíbené složky"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:453
 msgid "Sort Folders First"
@@ -11905,7 +11905,7 @@ msgstr "Řadit podle výchozího nastavení"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:448
 msgid "Sort by Extension"
-msgstr "Seřadit podle rozšíření"
+msgstr "Seřadit podle přípony"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:449
 msgid "Sort by Name"
@@ -11954,11 +11954,11 @@ msgstr "Seřadit..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:353
 msgid "SortBy"
-msgstr "Řadit podle"
+msgstr "Seřadit podle..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:355
 msgid "SortByByDefault"
-msgstr "SortByByDefault"
+msgstr "Řadit podle výchozího nastavení"
 
 #: src/atbcmder/ui/options/page_fileview.py:121
 msgid "Sorted"
@@ -12038,7 +12038,7 @@ msgstr "Rozdělit na soubory"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:367
 msgid "SplitToFiles"
-msgstr "SplitToFiles"
+msgstr "Rozdělit na soubory"
 
 #: src/atbcmder/ui/split_link_dlg.py:304
 msgid "Splitting file..."
@@ -12129,7 +12129,7 @@ msgstr "krok:"
 #: src/atbcmder/ui/split_link_dlg.py:226
 #: src/atbcmder/ui/split_link_dlg.py:369
 msgid "Stop"
-msgstr "Přestaň"
+msgstr "Zastavit"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:458
 msgid "Stop Copy Operation"
@@ -12140,7 +12140,7 @@ msgstr "Zastavit operaci kopírování"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
-msgstr "StopCopy"
+msgstr "Zastavit operaci kopírování"
 
 msgid "Stopping operation…"
 msgstr "Zastavování operace…"
@@ -12153,7 +12153,7 @@ msgstr "Objemy úložiště"
 
 #: src/atbcmder/ui/archive_dlg.py:276 src/atbcmder/ui/archive_dlg.py:465
 msgid "Store"
-msgstr "Obchod"
+msgstr "Bez komprese"
 
 msgid "StoreKit unavailable in this environment"
 msgstr "StoreKit není v tomto prostředí dostupný"
@@ -12186,7 +12186,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
-msgstr "StringToFile"
+msgstr "Napište řetězec do souboru"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:98
 msgid "Subject:"
@@ -12260,7 +12260,7 @@ msgid "Swap Left and Right directories and re-compare"
 msgstr "Zaměňte levý a pravý adresář a znovu porovnejte"
 
 msgid "Swap Panels"
-msgstr "Vyměňte panely"
+msgstr "Prohodit panely"
 
 msgid ""
 "Swap directories, tabs, and selection state between left and rig"
@@ -12346,11 +12346,11 @@ msgstr "Synchronizujte cílový adresář se zdrojem"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:372
 msgid "SyncDirList"
-msgstr "SyncDirList"
+msgstr "Synchronizovat seznam adresářů"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:375
 msgid "SyncWithExternal"
-msgstr "SyncWithExternal"
+msgstr "Synchronizace s externím nástrojem"
 
 msgid "Synchronization Completed"
 msgstr "Synchronizace dokončena"
@@ -12492,16 +12492,16 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
-msgstr "OCAS"
+msgstr "SLEDOVÁNÍ"
 
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "Karta '%s' je uzamčena. Opravdu to chcete zavřít?"
 
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab (přepínací panel), Ctrl+R (obnovení), Ctrl+D (horký seznam)"
+msgstr "Tab (přepnutí panelu), Ctrl+R (obnovit), Ctrl+D (oblíbené složky)"
 
 msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (přepínací panel), ⌘R (obnovení), ⌘D (horký seznam)"
+msgstr "Tab (přepnutí panelu), ⌘R (obnovit), ⌘D (oblíbené složky)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -12538,11 +12538,11 @@ msgstr "Tabulky a pohledy"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:376
 msgid "TabsList"
-msgstr "TabsList"
+msgstr "Zobrazit seznam karet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:377
 msgid "TabsPopup"
-msgstr "TabsPopup"
+msgstr "Zobrazit vyskakovací okno karet"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Tag"
@@ -12555,11 +12555,11 @@ msgstr "Rozbalit štítek"
 #: src/atbcmder/ui/universal_viewer/dialog.py:99
 #: src/atbcmder/ui/universal_viewer/dialog.py:165
 msgid "Tail (F5)"
-msgstr "Ocas (F5)"
+msgstr "Sledování konce (F5)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:252
 msgid "Tail mode active (auto-refresh)"
-msgstr "Režim ocasu je aktivní (automatické obnovení)"
+msgstr "Sledování konce zapnuto (automatické obnovování)"
 
 msgid ""
 "Take a quick 2-minute tour to learn the essential dual-panel ope"
@@ -12586,7 +12586,7 @@ msgid "Target file already exists. Overwrite?"
 msgstr "Cílový soubor již existuje. Přepsat?"
 
 msgid "Target:"
-msgstr "cíl:"
+msgstr "Cíl:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:246
 msgid "Terminal configuration"
@@ -12827,7 +12827,7 @@ msgid "Thumbnails view"
 msgstr "Zobrazení miniatur"
 
 msgid "Tiled"
-msgstr "Kachlová"
+msgstr "Dlaždice"
 
 msgid "Tiled Anti-Copy"
 msgstr "Tiched Anti-Copy"
@@ -12927,7 +12927,7 @@ msgstr "Přepněte Stav systému na liště Toolbar"
 #: src/atbcmder/ui/universal_viewer/dialog.py:100
 #: src/atbcmder/ui/universal_viewer/dialog.py:166
 msgid "Toggle Tail Mode (F5)"
-msgstr "Přepnout režim ocasu (F5)"
+msgstr "Přepnout sledování konce souboru (F5)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:90
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
@@ -13011,15 +13011,15 @@ msgstr "Přepnout panel karet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:383
 msgid "ToggleHidden"
-msgstr "ToggleHidden"
+msgstr "Přepnout skryté soubory"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:384
 msgid "ToggleShowHide"
-msgstr "ToggleShowHide"
+msgstr "Přepnout Zobrazit/Skrýt soubory"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:385
 msgid "ToolBar"
-msgstr "ToolBar"
+msgstr "Zobrazit lištu nástrojů"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 #: src/atbcmder/ui/options/page_toolbar.py:602
@@ -13032,7 +13032,7 @@ msgstr "Přizpůsobení panelu nástrojů"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:386
 msgid "ToolbarRestoreDefault"
-msgstr "ToolbarRestoreDefault"
+msgstr "Obnovit výchozí lištu nástrojů"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:93
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -13051,7 +13051,7 @@ msgstr "Popisek:"
 #: src/atbcmder/ui/options/page_fileview.py:122
 #: src/atbcmder/ui/options/page_fileview.py:125
 msgid "Top"
-msgstr "Nahoru"
+msgstr "Nahoře"
 
 msgid "Top Left"
 msgstr "Vlevo nahoře"
@@ -13151,7 +13151,7 @@ msgstr "Režim stromového zobrazení"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:389
 msgid "Tree view"
-msgstr "Pohled na strom"
+msgstr "Stromové zobrazení"
 
 #: src/atbcmder/ui/main_window.py:4927
 msgid "Tree view menu color configuration is not yet available."
@@ -13163,7 +13163,7 @@ msgstr "Nastavení nabídek stromového zobrazení není ještě dostupné."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:388
 msgid "TreeList refresh"
-msgstr "Aktualizace TreeList"
+msgstr "Obnovit seznam stromů"
 
 msgid "Trial Expired - Buy Pro"
 msgstr "Zkušební verze vypršela – kupte Pro"
@@ -13251,7 +13251,7 @@ msgstr "Vrátit zpět poslední výběr"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
-msgstr "Vrátit zpět výběr"
+msgstr "Vrátit zpět poslední výběr"
 
 msgid "Unencrypted Credentials Warning"
 msgstr "Upozornění na nezašifrované přihlašovací údaje"
@@ -13335,7 +13335,7 @@ msgstr "Neznámý název"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:95
 msgid "Unmark Current Extension"
-msgstr "Zrušte označení aktuálního rozšíření"
+msgstr "Zrušit označení souborů s aktuální příponou"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:394
 msgid "Unmark all files"
@@ -13358,11 +13358,11 @@ msgid "Unmark group by pattern"
 msgstr "Zrušte označení skupiny podle vzoru"
 
 msgid "UnmarkAll"
-msgstr "Odznačit vše"
+msgstr "Zrušte výběr všech položek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 msgid "UnmarkEverything"
-msgstr "Odznačit vše"
+msgstr "Zrušte výběr Vše"
 
 msgid "Unpack archive contents into the active or opposite panel."
 msgstr "Rozbalte obsah archivu do aktivního nebo protějšího panelu."
@@ -13437,7 +13437,7 @@ msgstr "Rychlost nahrávání:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:399
 msgid "UploadFiles"
-msgstr "UploadFiles"
+msgstr "Nahrát soubory"
 
 msgid "Usage"
 msgstr "Využití"
@@ -13668,7 +13668,7 @@ msgstr "Zobrazit všechny obrázky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:403
 msgid "ViewFileDetails"
-msgstr "ViewFileDetails"
+msgstr "Zobrazit podrobnosti souboru"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:601
 #: src/atbcmder/ui/options/page_viewer.py:15
@@ -13849,7 +13849,7 @@ msgid "Whole Word"
 msgstr "Celé Slovo"
 
 msgid "Width:"
-msgstr "šířka:"
+msgstr "Šířka:"
 
 #~ msgid "Wildcard filter, e.g. *.py;*.txt"
 #~ msgstr "Filtr zástupných znaků, např. *.py;*.txt"
@@ -14052,7 +14052,7 @@ msgstr "Oddálit"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:416
 msgid "ZoomReset"
-msgstr "ZoomReset"
+msgstr "Obnovit přiblížení"
 
 msgid "[Comparison incomplete: %d paths could not be read]"
 msgstr "[Srovnání není dokončeno: %d cest nelze přečíst]"

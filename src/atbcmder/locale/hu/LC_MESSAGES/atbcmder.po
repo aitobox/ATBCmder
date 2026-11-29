@@ -148,7 +148,7 @@ msgstr "%s %d egyező elem"
 
 #: src/atbcmder/ui/file_panel.py:1303
 msgid "%s / %s Free"
-msgstr "%s / %s Ingyenes"
+msgstr "%s / %s szabad"
 
 #: src/atbcmder/ui/main_window.py:3355
 msgid "%s Progress"
@@ -766,10 +766,11 @@ msgstr ""
 "séhez:\n%s\n\n💡 Két kapcsoló a teljes fájl szuperképességek felo"
 "ldásához:\n1. Full Disk Access (FDA) – feloldja a rendszer által"
 " védett felhasználói adatok zárolását.\n2. Külső lemezek (/kötet"
-"ek) – felszabadítja az App Store sandboxból az összes mappát.\n\\\nTudjuk, hogy ez a „kétlépcsős engedélytánc” kissé butaságnak "
-"tűnik, de az Apple szigorú homokozó-irányelvei nem hagynak nekün"
-"k más választást. Millió köszönet a türelmedért, nagyszerű felha"
-"sználó! (つд⊂)"
+"ek) – felszabadítja az App Store sandboxból az összes mappát.\n"
+"\nTudjuk, hogy ez a „kétlépcsős engedélytánc” kissé butaságnak t"
+"űnik, de az Apple szigorú homokozó-irányelvei nem hagynak nekünk"
+" más választást. Millió köszönet a türelmedért, nagyszerű felhas"
+"ználó! (つд⊂)"
 
 #~ msgid ""
 #~ "ATBCmder requires your permission to access the following locati"
@@ -824,7 +825,7 @@ msgstr "Megszakítás"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
-msgstr "Körülbelül"
+msgstr "Névjegy"
 
 #: src/atbcmder/ui/dialogs.py:23 src/atbcmder/ui/dialogs.py:50
 #: src/atbcmder/ui/options/page_hotkeys.py:99
@@ -920,7 +921,7 @@ msgstr "Aktuális könyvtár hozzáadása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:100
 msgid "Add Current Directory to Hotlist"
-msgstr "Adja hozzá az aktuális könyvtárat a Hotlisthez"
+msgstr "Aktuális mappa hozzáadása a kedvencekhez"
 
 msgid "Add File Association"
 msgstr "Fájltársítás hozzáadása"
@@ -961,7 +962,7 @@ msgstr "Új kapcsolat hozzáadása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:5
 msgid "Add current dir to hotlist"
-msgstr "Jelenlegi könyvtár hozzáadása a kedvencekhez"
+msgstr "Aktuális mappa hozzáadása a kedvencekhez"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:6
 msgid "Add path to command line"
@@ -969,11 +970,11 @@ msgstr "Adjon hozzá elérési utat a parancssorhoz"
 
 #: src/atbcmder/ui/options/page_hotlist.py:80
 msgid "Add target panel to hotlist entries"
-msgstr "Célpanel hozzáadása a kedvencekhez"
+msgstr "A célpanel útvonalának hozzáadása a kedvencekhez"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:160
 msgid "Add to Directory Hotlist"
-msgstr "Hozzáadás a Directory Hotlisthez"
+msgstr "Hozzáadás a kedvenc mappákhoz"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
@@ -1017,7 +1018,7 @@ msgstr "Minden keresési párbeszédpanel bezárva"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:7
 msgid "AllFileOperations"
-msgstr "AllFileOperations"
+msgstr "Összes fájlművelet megjelenítése"
 
 msgid "Already exists: %s"
 msgstr "Már létezik: %s"
@@ -1055,7 +1056,7 @@ msgid "Analysis is incomplete. Some folders could not be read."
 msgstr "Az elemzés nem teljes. Egyes mappákat nem sikerült beolvasni."
 
 msgid "Analyze"
-msgstr "Elemezze"
+msgstr "Elemzés"
 
 msgid "Analyze Disk Usage..."
 msgstr "Lemezhasználat elemzése..."
@@ -1137,7 +1138,7 @@ msgid "Application state is unknown"
 msgstr "Az alkalmazás állapota ismeretlen"
 
 msgid "Application:"
-msgstr "Jelentkezés:"
+msgstr "Alkalmazás:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
@@ -1150,7 +1151,7 @@ msgid "Apply"
 msgstr "Alkalmaz"
 
 msgid "Apply Crop"
-msgstr "Alkalmazza a Vágást"
+msgstr "Körülvágás alkalmazása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:103
 msgid "Apply File Attributes"
@@ -1169,7 +1170,7 @@ msgstr "Alkalmazza a shell parancsot a fájlra"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:8
 msgid "ApplyFileAttr"
-msgstr "ApplyFileAttr"
+msgstr "Fájl attribútumok alkalmazása"
 
 msgid "Archive"
 msgstr "Archívum"
@@ -1199,7 +1200,7 @@ msgstr "Kibontandó archívum:"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Archives"
-msgstr "Archívum"
+msgstr "Archívumok"
 
 #: src/atbcmder/ui/archive_dlg.py:319
 msgid ""
@@ -1485,7 +1486,7 @@ msgstr "Biztonsági mentés fájlok"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:12
 msgid "BackupRestore"
-msgstr "BackupRestore"
+msgstr "Biztonsági másolat visszaállítása"
 
 #: src/atbcmder/ui/main_window.py:4630
 msgid "Bar Files (*.bar);;All Files (*)"
@@ -1827,15 +1828,15 @@ msgstr "Feladat megszakítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:16
 msgid "CancelCopy"
-msgstr "MégseMásolás"
+msgstr "A másolási művelet megszakítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:17
 msgid "CancelFileOperation"
-msgstr "CancelFileOperation"
+msgstr "Az aktuális fájlművelet megszakítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:18
 msgid "CancelFileSearch"
-msgstr "Mégse FileSearch"
+msgstr "Fájlkeresés megszakítása"
 
 #: src/atbcmder/ui/archive_dlg.py:70 src/atbcmder/ui/archive_dlg.py:167
 #: src/atbcmder/ui/sync_dirs_dlg.py:237 src/atbcmder/ui/split_link_dlg.py:65
@@ -1984,11 +1985,11 @@ msgstr "Váltás a gyökérkönyvtárba"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:23
 msgid "ChangeFileAttr"
-msgstr "ChangeFileAttr"
+msgstr "Fájl attribútumok módosítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:24
 msgid "ChangePanelRoot"
-msgstr "ChangePanelRoot"
+msgstr "Módosítsa a panel gyökérkönyvtárát"
 
 #: src/atbcmder/ui/options/page_language.py:52
 msgid "Changes apply immediately. Switch back anytime here."
@@ -2038,7 +2039,7 @@ msgstr "Szabad hely ellenőrzése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:26
 msgid "CheckForNewVersion"
-msgstr "CheckForNewVersion"
+msgstr "Ellenőrizze az új verziót"
 
 #: src/atbcmder/ui/upgrade_dialog.py:58
 msgid "Checking for updates..."
@@ -2120,7 +2121,7 @@ msgid "Cleanup was incomplete: %1"
 msgstr "A tisztítás nem fejeződött be teljesen: %1"
 
 msgid "Clear"
-msgstr "Világos"
+msgstr "Törlés"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
@@ -2184,7 +2185,7 @@ msgstr "Ügyfél titka:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
-msgstr "ClientParameters"
+msgstr "Ügyfél paraméterei"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:328
 #: src/atbcmder/ui/image_viewer.py:144 src/atbcmder/ui/image_viewer.py:413
@@ -2275,7 +2276,7 @@ msgstr "Zárja be a címtár-szinkronizálási párbeszédpanelt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
-msgstr "Ablak bezárása"
+msgstr "Zárja be az ablakot"
 
 msgid "Cloud"
 msgstr "Felhő"
@@ -2285,7 +2286,7 @@ msgstr "Felhőtárhely"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
-msgstr "CmdLineInPath"
+msgstr "Parancssor az aktuális útvonalban"
 
 msgid "CocoaPods Caches"
 msgstr "CocoaPods gyorsítótárak"
@@ -2471,7 +2472,7 @@ msgstr "Összehasonlítás — %s ↔ %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:39
 msgid "CompareFileEntries"
-msgstr "CompareFileEntries"
+msgstr "Fájlbejegyzések összehasonlítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:40
 msgid "CompareFiles"
@@ -2499,7 +2500,7 @@ msgstr "Az összehasonlítás frissítést igényel"
 #~ msgstr "Összehasonlítás befejeződött. %d különbség találva."
 
 msgid "Complete"
-msgstr "Teljes"
+msgstr "Kész"
 
 msgid "Completed %d archives, %d failed."
 msgstr "%d archiválás befejezve, %d sikertelen."
@@ -2577,7 +2578,7 @@ msgstr "Archiválók beállítása"
 
 #: src/atbcmder/ui/main_window.py:1721
 msgid "Configuration of Directory Hotlist"
-msgstr "Könyvtár Hotlist beállítása"
+msgstr "Kedvenc mappák beállítása"
 
 #: src/atbcmder/ui/main_window.py:1712 src/atbcmder/ui/file_panel.py:1397
 msgid "Configuration of Favorite Tabs"
@@ -2610,11 +2611,11 @@ msgstr "Egyéni oszlopok konfigurálása"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr "Címtár Hotlist konfigurálása"
+msgstr "Kedvenc mappák beállítása"
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
-msgstr "Könyvtár gyorslista beállítása..."
+msgstr "Kedvenc mappák beállítása..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:316
 msgid "Configure Directory Sorting"
@@ -2635,7 +2636,7 @@ msgstr "Fájltársítások konfigurálása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:320
 msgid "Configure File Hotlist"
-msgstr "Fájl Hotlist konfigurálása"
+msgstr "Kedvenc fájlok beállítása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:204
 msgid "Configure File Name Colors"
@@ -2742,7 +2743,7 @@ msgstr ""
 "ásokat és a bővítménykiterjesztéseket."
 
 msgid "Configure directory hotlist"
-msgstr "Címtár hotlist konfigurálása"
+msgstr "Kedvenc mappák beállítása"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -3220,35 +3221,35 @@ msgstr "Másolás/Áthelyezés/Link/Szimlink létrehozása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:42
 msgid "CopyByPanel 1"
-msgstr "CopyByPanel 1"
+msgstr "Másolás az 1. panel használatával"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:43
 msgid "CopyByPanel 2"
-msgstr "CopyByPanel 2"
+msgstr "Másolás a 2. panel használatával"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:44
 msgid "CopyDetails"
-msgstr "CopyDetails"
+msgstr "Fájl részleteinek másolása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:45
 msgid "CopyDialog"
-msgstr "CopyDialog"
+msgstr "Másolás párbeszédpanel megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:50
 msgid "CopyNames"
-msgstr "CopyNames"
+msgstr "Nevek másolása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:53
 msgid "CopyProgressCancel"
-msgstr "CopyProgressCancel"
+msgstr "A másolási folyamat megszakítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:54
 msgid "CopyRightPanel"
-msgstr "CopyRightPanel"
+msgstr "Jobb oldali panel másolása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:56
 msgid "CopyToClipboard"
-msgstr "CopyToClipboard"
+msgstr "A kijelöltek másolása a vágólapra"
 
 #: src/atbcmder/ui/copy_dialog.py:179
 #: src/atbcmder/ui/options/page_operations.py:150
@@ -3360,7 +3361,7 @@ msgstr "Nem sikerült megírni a jelentésfájlt:\n%1"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
-msgstr "Gróf"
+msgstr "Darabszám"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:35
 msgid "Count Directory Content"
@@ -3564,7 +3565,7 @@ msgstr "Vágás vágólapra"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
-msgstr "CutToClipboard"
+msgstr "A kijelöltek kivágása a vágólapra"
 
 #~ msgid "DO NOT COPY / 严禁复制"
 #~ msgstr "NE MÁSOLJON / 严禁复制"
@@ -3761,11 +3762,11 @@ msgstr "Törlés..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:60
 msgid "DeleteFullFilesList"
-msgstr "DeleteFullFilesList"
+msgstr "A teljes fájllista törlése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:61
 msgid "DeleteSelectedFilesList"
-msgstr "DeleteSelectedFilesList"
+msgstr "Törölje a kiválasztott fájlok listáját"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
@@ -3901,16 +3902,16 @@ msgstr "Mappa"
 
 #: src/atbcmder/ui/main_window.py:1433
 msgid "Directory &Hotlist"
-msgstr "Kedvenc &mappák"
+msgstr "&Kedvenc mappák"
 
 msgid "Directory Already Exists"
 msgstr "A címtár már létezik"
 
 msgid "Directory Bookmarks (Hotlist)"
-msgstr "Könyvjelzők könyvtárában (hotlist)"
+msgstr "Mappakönyvjelzők (kedvencek)"
 
 msgid "Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"
-msgstr "Könyvjelzők könyvtára / Hotlist.\n\nParancsikon: Ctrl+D"
+msgstr "Mappakönyvjelzők / kedvenc mappák.\n\nBillentyűparancs: Ctrl+D"
 
 msgid "Directory History List"
 msgstr "Címtárelőzmények listája"
@@ -3925,7 +3926,7 @@ msgstr "Kedvenc mappák"
 
 #: src/atbcmder/ui/options/page_hotlist.py:27
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr "Könyvtár gyorslista (átrendezés fogd és vidd módszerrel)"
+msgstr "Kedvenc mappák (sorrend húzással módosítható)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
@@ -3940,7 +3941,7 @@ msgstr "Címtárfa nézet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
-msgstr "Könyvtár kedvencek konfigurációja"
+msgstr "Kedvenc mappák beállítása"
 
 #~ msgid "Directory not empty"
 #~ msgstr "A könyvtár nem üres"
@@ -3960,31 +3961,31 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
-msgstr "DirectoryHotlist"
+msgstr "Kedvenc mappák"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:66
 msgid "DirectoryHotlistAdd"
-msgstr "DirectoryHotlistAdd"
+msgstr "Hozzáadás a kedvenc mappákhoz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:67
 msgid "DirectoryHotlistConfigure"
-msgstr "DirectoryHotlistConfigure"
+msgstr "Kedvenc mappák beállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:68
 msgid "DirectoryHotlistExpandAll"
-msgstr "DirectoryHotlistExpandAll"
+msgstr "Összes kedvenc mappa kibontása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:69
 msgid "DirectoryHotlistInsert"
-msgstr "DirectoryHotlistInsert"
+msgstr "Beszúrás a kedvenc mappákba"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:70
 msgid "DirectoryHotlistRefresh"
-msgstr "DirectoryHotlistRefresh"
+msgstr "Kedvenc mappák frissítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:71
 msgid "DirectoryHotlistSortBy"
-msgstr "DirectoryHotlistSortBy"
+msgstr "Kedvenc mappák rendezése"
 
 #: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
@@ -4089,7 +4090,7 @@ msgstr "Lemezhasználat-elemző"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
-msgstr "DiskOperation"
+msgstr "Lemezművelet"
 
 msgid "Dismiss dialog"
 msgstr "Párbeszéd elvetése"
@@ -4244,7 +4245,7 @@ msgstr ""
 "jezéséhez"
 
 msgid "Drive"
-msgstr "Hajtás"
+msgstr "Meghajtó"
 
 msgid "Drive and Volume Selector"
 msgstr "Meghajtó és hangerő választó"
@@ -4467,31 +4468,31 @@ msgstr "Szerkesztés..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:80
 msgid "EditCopy"
-msgstr "EditCopy"
+msgstr "Kijelölés másolása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:81
 msgid "EditCut"
-msgstr "EditCut"
+msgstr "Kijelölés kivágása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:82
 msgid "EditNew"
-msgstr "Szerkesztés Új"
+msgstr "Új fájl létrehozása és szerkesztése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:83
 msgid "EditPaste"
-msgstr "EditPaste"
+msgstr "Beillesztés a vágólapról"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:84
 msgid "EditPlainText"
-msgstr "EditPlainText"
+msgstr "Szerkesztés egyszerű szövegként"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:85
 msgid "EditRedo"
-msgstr "EditRedo"
+msgstr "Utolsó akció újraindítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:87
 msgid "EditUndo"
-msgstr "Szerkesztés visszavonása"
+msgstr "Utolsó művelet visszavonása"
 
 #: src/atbcmder/ui/main_window.py:2224 src/atbcmder/ui/main_window.py:2249
 #: src/atbcmder/ui/options/page_hotkeys.py:602
@@ -4522,7 +4523,7 @@ msgstr "Adathordozó kiadása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:89
 msgid "EjectDisk"
-msgstr "EjectDisk"
+msgstr "Lemez kiadása"
 
 msgid "Email file is empty or missing."
 msgstr "Az e-mail fájl üres vagy hiányzik."
@@ -4560,15 +4561,15 @@ msgstr "Méretalapú naplóforgatás engedélyezése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:90
 msgid "EnableMaximizeWindow"
-msgstr "EnableMaximizeWindow"
+msgstr "Engedélyezze az Ablak maximalizálását"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:91
 msgid "EnableMinimizeWindow"
-msgstr "EnableMinimizeWindow"
+msgstr "Engedélyezze az Ablak minimalizálását"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:92
 msgid "EnableRestoreWindow"
-msgstr "EnableRestoreWindow"
+msgstr "Engedélyezze a visszaállítási ablakot"
 
 #: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Enabled"
@@ -4827,7 +4828,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:94
 msgid "ExecuteDOSCommand"
-msgstr "Végezze el a DOSParancsot"
+msgstr "Hajtsa végre a DOS parancsot"
 
 #: src/atbcmder/ui/main_window.py:5466
 msgid "Executed"
@@ -4865,7 +4866,7 @@ msgstr "Kilépés az alkalmazásból (F10 / Fn+F10 macOS-en)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:97
 msgid "ExitGracefully"
-msgstr "Exit Gracefully"
+msgstr "Lépjen ki az alkalmazásból"
 
 msgid "Expand All"
 msgstr "Bontsa ki az összeset"
@@ -4876,7 +4877,7 @@ msgstr "Bontsa ki az Összes könyvtárat"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:162
 msgid "Expand All in Directory Hotlist"
-msgstr "Bontsa ki az Összes elemet a Címtár Hotlistában"
+msgstr "Összes kedvenc mappa kibontása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:468
 msgid "Expand Tag"
@@ -4884,7 +4885,7 @@ msgstr "Bontsa ki a Címke elemet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:98
 msgid "ExpandAll"
-msgstr "Expand All"
+msgstr "Bontsa ki az Összes könyvtárat"
 
 #~ msgid ""
 #~ "Explore more features: File Archiving (File → Pack Files...), Fu"
@@ -4955,7 +4956,7 @@ msgstr "%d elem sikeresen exportálva ide:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
-msgstr "Kit"
+msgstr "Kiterj."
 
 #: src/atbcmder/ui/main_window.py:2045
 msgid "Extension"
@@ -4992,7 +4993,7 @@ msgid "External command line execution"
 msgstr "Külső parancssori futtatás"
 
 msgid "Extract"
-msgstr "Kivonat"
+msgstr "Kibontás"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
@@ -5021,7 +5022,7 @@ msgstr "Kibontás könyvtárba:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:101
 msgid "ExtractFilesFromArchive"
-msgstr "ExtractFilesFromArchive"
+msgstr "Fájlok kibontása az archívumból"
 
 msgid "Extracted Presentation Text"
 msgstr "Kivont prezentációs szöveg"
@@ -5401,11 +5402,11 @@ msgstr "Fájl: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:105
 msgid "FileAssoc"
-msgstr "FileAssoc"
+msgstr "Fájltársítások"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:108
 msgid "FileInfo"
-msgstr "FileInfo"
+msgstr "Fájlinformációk megjelenítése"
 
 #: src/atbcmder/ui/options/page_hotlist.py:104
 #: src/atbcmder/ui/options/page_plugins.py:98
@@ -5414,7 +5415,7 @@ msgstr "Fájlnév stílus:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:112
 msgid "FilenameList"
-msgstr "Fájlnévlista"
+msgstr "Fájlnévlista megjelenítése"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -5545,27 +5546,27 @@ msgstr "Szűrő:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
-msgstr "FilterByDate"
+msgstr "Fájlok szűrése dátum szerint"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:114
 msgid "FilterByExt"
-msgstr "FilterByExt"
+msgstr "Fájlok szűrése kiterjesztés szerint"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:115
 msgid "FilterByName"
-msgstr "FilterByName"
+msgstr "Fájlok szűrése név szerint"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:116
 msgid "FilterByPattern"
-msgstr "FilterByPattern"
+msgstr "Fájlok szűrése minta szerint"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:117
 msgid "FilterClear"
-msgstr "FilterClear"
+msgstr "Fájlszűrő törlése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:46
 msgid "Find"
-msgstr "Keresse meg"
+msgstr "Keresés"
 
 #: src/atbcmder/ui/multi_rename.py:90 src/atbcmder/ui/multi_rename.py:330
 msgid "Find & Replace"
@@ -5645,7 +5646,7 @@ msgstr "Keresés:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:118
 msgid "FindDupes"
-msgstr "FindDupes"
+msgstr "Keresse meg az ismétlődő fájlokat"
 
 msgid "Finish"
 msgstr "Befejezés"
@@ -5674,7 +5675,7 @@ msgstr "Az első darabolt fájlnak .001 kiterjesztésűnek kell lennie."
 
 #: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
 msgid "Fit"
-msgstr "Illeszkedés"
+msgstr "Illesztés"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -5701,7 +5702,7 @@ msgid "Fixed"
 msgstr "Javítva"
 
 msgid "Flat View"
-msgstr "Lapos kilátás"
+msgstr "Lapos nézet"
 
 msgid "Flat View (Branch View)"
 msgstr "Lapos nézet (ági nézet)"
@@ -5716,7 +5717,7 @@ msgstr "Lapos gombok"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:119
 msgid "Flat view"
-msgstr "Lapos kilátás"
+msgstr "Lapos nézet"
 
 msgid "Flat view (selected directories)"
 msgstr "Lapos nézet (kiválasztott könyvtárak)"
@@ -5735,7 +5736,7 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/image_panel.py:205
 #: src/atbcmder/ui/universal_viewer/image_panel.py:326
 msgid "Flip Horizontal"
-msgstr "Flip vízszintes"
+msgstr "Vízszintes tükrözés"
 
 #~ msgid "Flip V"
 #~ msgstr "Flip V"
@@ -5871,7 +5872,7 @@ msgid "Free"
 msgstr "Szabad"
 
 msgid "Free Drag"
-msgstr "Ingyenes húzás"
+msgstr "Szabad elhelyezés (húzással)"
 
 msgid "Free:"
 msgstr "Szabad:"
@@ -5930,7 +5931,7 @@ msgstr "Teljes képernyő (F11)"
 
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
-msgstr "Kedvencek fa teljes kibontása megnyitáskor"
+msgstr "A kedvencek fájának teljes kibontása megnyitáskor"
 
 msgid "GB"
 msgstr "GB"
@@ -5984,7 +5985,7 @@ msgid ""
 "ithout restart."
 msgstr ""
 "Globális gyorsbillentyű a főablak megjelenítéséhez vagy elrejtés"
-"éhez.\nMacOS rendszeren: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Contr"
+"éhez.\nmacOS rendszeren: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Contr"
 "ol.\nÚjraindítás nélkül azonnal érvénybe lép."
 
 #~ msgid "Go To File"
@@ -6196,7 +6197,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
-msgstr "GotoNextFile"
+msgstr "Lépjen a Következő fájlra"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:138
 msgid "GotoPrevFile"
@@ -6257,7 +6258,7 @@ msgstr "Csoportosítás kategória szerint"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:139
 msgid "GroupRename"
-msgstr "GroupRename"
+msgstr "Több csoport átnevezése"
 
 #: src/atbcmder/ui/main_window.py:5531
 msgid "Grouping applied"
@@ -6427,7 +6428,7 @@ msgstr "Hogyan akarod ezt kezelni?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:147
 msgid "ICoConfig"
-msgstr "ICoConfig"
+msgstr "Ikon konfiguráció"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:241
 msgid "Icon Configuration"
@@ -6598,11 +6599,11 @@ msgstr "Fájlbejegyzés beszúrása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:163
 msgid "Insert into Directory Hotlist"
-msgstr "Beszúrás a Directory Hotlistba"
+msgstr "Beszúrás a kedvenc mappákba"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:150
 msgid "InsertFileEntry"
-msgstr "InsertFileEntry"
+msgstr "Fájlbejegyzés beszúrása"
 
 msgid "Insights & Recommendations:"
 msgstr "Betekintések és ajánlások:"
@@ -6637,7 +6638,7 @@ msgstr "Telepítési hiba"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:153
 msgid "InstallDSXPlugin"
-msgstr "Telepítse a DSX bővítményt"
+msgstr "Telepítse a DSX plugint"
 
 msgid "Installed Applications"
 msgstr "Telepített alkalmazások"
@@ -6677,7 +6678,7 @@ msgstr "Belső parancs"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
-msgstr "InternalViewer"
+msgstr "Nyissa meg a Belső megjelenítőt"
 
 msgid "Invalid Destination"
 msgstr "Érvénytelen úti cél"
@@ -6879,7 +6880,7 @@ msgstr "Bal dátum"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
-msgstr "Nyissa meg a meghajtókat"
+msgstr "Meghajtólista (bal panel)"
 
 msgid "Left Size"
 msgstr "Bal méret"
@@ -7069,11 +7070,11 @@ msgstr "Lapok betöltése a Kedvenc lapokból"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:158
 msgid "LoadSelectionFromFile"
-msgstr "LoadSelectionFromFile"
+msgstr "Kijelölés betöltése fájlból"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:160
 msgid "LoadTabs"
-msgstr "LoadTabs"
+msgstr "Lapok betöltése fájlból"
 
 msgid "Loaded %1 applications."
 msgstr "%1 alkalmazás betöltve."
@@ -7154,7 +7155,7 @@ msgstr "Naplóablak kiürítve"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:161
 msgid "LogCmdLineParameters"
-msgstr "LogCmdLineParameters"
+msgstr "Parancssori paraméterek naplózása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:256
 msgid "Logging Setup"
@@ -7162,7 +7163,7 @@ msgstr "Naplózás beállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:162
 msgid "LoggingSetup"
-msgstr "LoggingSetup"
+msgstr "Naplózás beállítása"
 
 #: src/atbcmder/ui/options/page_fileview.py:133
 msgid "Long datetime format:"
@@ -7206,7 +7207,7 @@ msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
-msgstr "Fő"
+msgstr "Főablak"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
@@ -7279,31 +7280,31 @@ msgstr "Csoport kijelölése minta szerint"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:171
 msgid "MarkEverything"
-msgstr "MarkEverything"
+msgstr "Válassza a Mindent"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:172
 msgid "MarkExtension check"
-msgstr "MarkExtension ellenőrzés"
+msgstr "Kiterjesztés szerinti kijelölés (ellenőrzés)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:173
 msgid "MarkExtension uncheck"
-msgstr "MarkExtension törölje a jelölést"
+msgstr "Kiterjesztés szerinti kijelölés (törölje a bejelölést)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:177
 msgid "MarkMarkAll minus"
-msgstr "MarkMarkAll mínusz"
+msgstr "Törölje az Összes elem kijelölését"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "Összes kijelölése (plusz)"
+msgstr "Válassza az Összes elemet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
-msgstr "MarkMarkGroup"
+msgstr "Csoport kijelölése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:182
 msgid "MarkUnMarkAll"
-msgstr "MarkUnMarkAll"
+msgstr "Törölje az Összes elem kijelölését"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
@@ -7347,11 +7348,11 @@ msgstr "Csak egész szavakat egyeztessen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:183
 msgid "MatchInSelection"
-msgstr "MatchInSelection"
+msgstr "Egyezés a kijelölésben"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:184
 msgid "MatchPattern"
-msgstr "MatchPattern"
+msgstr "Egyezés mintával"
 
 msgid "Matched modification time"
 msgstr "Egyező módosítási idő"
@@ -7532,7 +7533,7 @@ msgstr "Egér beállításai"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:189
 msgid "MouseOptions"
-msgstr "MouseOptions"
+msgstr "Egér beállításai"
 
 #: src/atbcmder/ui/main_window.py:1203 src/atbcmder/ui/main_window.py:1980
 #: src/atbcmder/ui/main_window.py:3146 src/atbcmder/ui/main_window.py:3346
@@ -7645,7 +7646,7 @@ msgstr "Fájlok áthelyezése/átnevezése (F6 / Fn+F6 macOS rendszeren)"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
-msgstr "Elköltözött"
+msgstr "Áthelyezve"
 
 msgid "Moved to Trash. Search again to refresh folder sizes."
 msgstr "A kukába helyezve. A mappaméretek frissítéséhez keressen újra."
@@ -7924,7 +7925,7 @@ msgstr "Következő a történelemben"
 #: src/atbcmder/ui/editor/replace_bar.py:285
 #: src/atbcmder/ui/editor/replace_bar.py:305
 msgid "Next match (F3)"
-msgstr "Következő mérkőzés (F3)"
+msgstr "Következő egyezés (F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:204
 msgid "Next tab"
@@ -7951,15 +7952,15 @@ msgstr "Következő ▶"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
-msgstr "Következő mező"
+msgstr "Lépjen a Következő mezőre"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:203
 msgid "NextSelected"
-msgstr "KövetkezőKiválasztva"
+msgstr "Ugrás a Következő kiválasztott elemre"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:206
 msgid "NextView"
-msgstr "Következőnézet"
+msgstr "Váltson a Következő nézet módba"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:988
@@ -8156,7 +8157,7 @@ msgstr "Nincs kiválasztott sáv"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
-msgstr "NoFilter"
+msgstr "Fájlszűrő törlése"
 
 msgid "Nominal"
 msgstr "Névleges"
@@ -8467,7 +8468,8 @@ msgstr ""
 "onsole.cloud.google.com/apis/credentials);\nGyőződjön meg arról,"
 " hogy a Google Drive API engedélyezve van a projektben;\nKattint"
 "son a Hitelesítési adatok létrehozása -> OAuth-ügyfélazonosító e"
-"lemre;\nVálassza ki az Asztali alkalmazást Alkalmazástípusként;\\nMásolja ki a generált ügyfél-azonosítót és ügyféltitkot.\n\nMe"
+"lemre;\nVálassza ki az Asztali alkalmazást Alkalmazástípusként;"
+"\nMásolja ki a generált ügyfél-azonosítót és ügyféltitkot.\n\nMe"
 "gjegyzés: A böngésző engedélyezési lépésében a Google biztonsági"
 " figyelmeztetést jelenít meg. Ez normális. Bontsa ki a lehetőség"
 "eket, és kattintson a „Folytatás” gombra a folytatáshoz."
@@ -8695,11 +8697,11 @@ msgstr "Műveletfigyelő"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:215
 msgid "OperationsConfig"
-msgstr "OperationsConfig"
+msgstr "Fájlműveletek konfigurációja"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:217
 msgid "OperationsPanel"
-msgstr "OperationsPanel"
+msgstr "Műveleti panel megtekintése"
 
 #: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
 #: src/atbcmder/ui/archive_dlg.py:474
@@ -8718,47 +8720,47 @@ msgstr "Beállítások"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:225
 msgid "OptionsDirectory SortCheck"
-msgstr "OptionsDirectory SortCheck"
+msgstr "Címtárrendezés konfigurálása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:229
 msgid "OptionsFileHotlist"
-msgstr "OptionsFileHotlist"
+msgstr "Kedvenc fájlok beállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:235
 msgid "OptionsIgnoreList"
-msgstr "OptionsIgnoreList"
+msgstr "Ignore List konfigurálása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
-msgstr "OptionsLeftPanel"
+msgstr "Bal oldali panel konfigurálása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:240
 msgid "OptionsMisc"
-msgstr "OptionsMisc"
+msgstr "Egyéb beállítások konfigurálása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:241
 msgid "OptionsPanel"
-msgstr "Options Panel"
+msgstr "Panelek konfigurálása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:243
 msgid "OptionsPreview"
-msgstr "OptionsPreview"
+msgstr "Előnézet konfigurálása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:244
 msgid "OptionsRightPanel"
-msgstr "OptionsRightPanel"
+msgstr "Konfigurálja a jobb oldali panelt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:245
 msgid "OptionsTabs"
-msgstr "Beállítások lapok"
+msgstr "Lapok konfigurálása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:248
 msgid "OptionsTree"
-msgstr "OptionsTree"
+msgstr "Fanézet konfigurálása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:249
 msgid "OptionsView"
-msgstr "OptionsView"
+msgstr "Nézetbeállítások konfigurálása"
 
 msgid "Orange"
 msgstr "Narancssárga"
@@ -8872,7 +8874,7 @@ msgstr "Csomagolt"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
-msgstr "Csomagoló"
+msgstr "Tömörítő"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:252
 msgid "Packer configuration"
@@ -8975,7 +8977,7 @@ msgid "Path: %s"
 msgstr "Útvonal: %s"
 
 msgid "Paths"
-msgstr "Utak"
+msgstr "Elérési utak"
 
 msgid "Pattern"
 msgstr "Minta"
@@ -8998,7 +9000,7 @@ msgstr "Megfigyelés szüneteltetése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
-msgstr "PauseCopy"
+msgstr "A másolási művelet szüneteltetése"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:367
 msgid "Paused"
@@ -9205,11 +9207,11 @@ msgstr "Előző (P)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:255
 msgid "PrevField"
-msgstr "PrevField"
+msgstr "Lépjen az Előző mezőre"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:258
 msgid "PrevView"
-msgstr "PrevView"
+msgstr "Váltson előző nézet módba"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
@@ -9282,7 +9284,7 @@ msgstr "Az előző elem megőrzése: %s"
 #: src/atbcmder/ui/editor/replace_bar.py:283
 #: src/atbcmder/ui/editor/replace_bar.py:303
 msgid "Previous match (Shift+F3)"
-msgstr "Előző mérkőzés (Shift+F3)"
+msgstr "Előző egyezés (Shift+F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:256
 msgid "Previous tab"
@@ -9475,19 +9477,19 @@ msgstr "Gyorsnézet (előnézet)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:262
 msgid "QuickFilter checkAll"
-msgstr "QuickFilter check All"
+msgstr "Gyorsszűrő: Mindent kijelöl"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:263
 msgid "QuickFilter uncheckAll"
-msgstr "A QuickFilter törölje az Összes bejelölését"
+msgstr "Gyorsszűrő: Törölje az Összes bejelölését"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:266
 msgid "QuickSearch checkAll"
-msgstr "QuickSearch check All"
+msgstr "Gyorskeresés: Mindent kijelöl"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:267
 msgid "QuickSearch uncheckAll"
-msgstr "Gyorskeresés törölje az Összes jelölést"
+msgstr "Gyorskeresés: Törölje az Összes bejelölését"
 
 msgid "RAM"
 msgstr "RAM"
@@ -9625,7 +9627,7 @@ msgstr "Aktív panel frissítése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
-msgstr "A Directory Hotlist frissítése"
+msgstr "Kedvenc mappák frissítése"
 
 msgid "Refresh Interval"
 msgstr "Frissítési időköz"
@@ -9665,7 +9667,7 @@ msgstr "Panel frissítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:271
 msgid "RefreshNoClear"
-msgstr "RefreshNoClear"
+msgstr "Frissítés a kijelölés törlése nélkül"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:75
 #: src/atbcmder/ui/universal_viewer/search_bar.py:180
@@ -9680,7 +9682,7 @@ msgstr "Reguláris kifejezés"
 
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "Relative"
-msgstr "Rokon"
+msgstr "Relatív"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
 msgid "Relative Path"
@@ -9757,14 +9759,14 @@ msgstr "Távolítsa el"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:315
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr "Távolítsa el az irreleváns Hotlist bejegyzéseket"
+msgstr "Már nem létező mappák eltávolítása a kedvencekből"
 
 msgid "Remove Watermark"
 msgstr "Távolítsa el a vízjelet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
-msgstr "Irreleváns dir hotlist eltávolítása"
+msgstr "Már nem létező mappák eltávolítása a kedvencekből"
 
 #: src/atbcmder/ui/main_window.py:1219 src/atbcmder/ui/main_window.py:1990
 #: src/atbcmder/ui/dialogs.py:251 src/atbcmder/ui/dialogs.py:303
@@ -9823,7 +9825,7 @@ msgstr "A kiválasztott fájl vagy mappa átnevezése a helyén."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
-msgstr "RenameNoDialog"
+msgstr "Helyben nevezze át a fájlt"
 
 #: src/atbcmder/ui/editor/status_bar.py:138
 #: src/atbcmder/ui/editor/status_bar.py:376
@@ -9850,13 +9852,13 @@ msgstr "Cserélje ki az összeset"
 #: src/atbcmder/ui/editor/replace_bar.py:297
 #: src/atbcmder/ui/editor/replace_bar.py:318
 msgid "Replace all matches"
-msgstr "Cserélje ki az összes egyezést"
+msgstr "Összes egyezés cseréje"
 
 #: src/atbcmder/ui/editor/replace_bar.py:132
 #: src/atbcmder/ui/editor/replace_bar.py:295
 #: src/atbcmder/ui/editor/replace_bar.py:316
 msgid "Replace current match"
-msgstr "Cserélje ki az aktuális egyezést"
+msgstr "Aktuális egyezés cseréje"
 
 #: src/atbcmder/ui/editor/replace_bar.py:124
 #: src/atbcmder/ui/editor/replace_bar.py:293
@@ -9952,11 +9954,11 @@ msgstr "Ablak visszaállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:274
 msgid "RestoreSelection"
-msgstr "RestoreSelection"
+msgstr "Előző kijelölés visszaállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:275
 msgid "RestoreTabs"
-msgstr "RestoreTabs"
+msgstr "Lapok visszaállítása"
 
 #: src/atbcmder/ui/dialogs.py:125 src/atbcmder/ui/dialogs.py:206
 msgid "Resume"
@@ -10007,7 +10009,7 @@ msgstr "Fordított rendezési sorrend"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:277
 msgid "ReverseOrder"
-msgstr "ReverseOrder"
+msgstr "Fordított rendezési sorrend"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:282
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
@@ -10015,7 +10017,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "10 mp visszatekerése (balra nyíl)"
 
 msgid "Right"
-msgstr "Igaz"
+msgstr "Jobb"
 
 msgid "Right Date"
 msgstr "Helyes dátum"
@@ -10025,7 +10027,7 @@ msgstr "Helyes dátum"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
-msgstr "Jobb oldali nyitott meghajtók"
+msgstr "Meghajtólista (jobb panel)"
 
 msgid "Right Size"
 msgstr "Megfelelő méret"
@@ -10102,7 +10104,7 @@ msgstr "Futtassa a szkriptet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:280
 msgid "Run Terminal"
-msgstr "Futtassa a Terminált"
+msgstr "Terminál indítása"
 
 msgid "Run a complete comparison before synchronizing."
 msgstr "A szinkronizálás előtt futtasson egy teljes összehasonlítást."
@@ -10349,23 +10351,23 @@ msgstr "Mentés kódolással"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:286
 msgid "SaveCommandLine"
-msgstr "SaveCommandLine"
+msgstr "Parancssori előzmények mentése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:287
 msgid "SaveFilePosition"
-msgstr "SaveFilePosition"
+msgstr "Mentse el a fájl pozícióját"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:288
 msgid "SaveSelection"
-msgstr "SaveSelection"
+msgstr "Az aktuális kijelölés mentése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:289
 msgid "SaveSelectionToFile"
-msgstr "SaveSelectionToFile"
+msgstr "Kijelölés mentése fájlba"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:291
 msgid "SaveTabs"
-msgstr "SaveTabs"
+msgstr "Mentse az összes lapot"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
@@ -10593,11 +10595,11 @@ msgstr "Keresés:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:294
 msgid "SearchInNext"
-msgstr "SearchInNext"
+msgstr "Keresés a következő tételben"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:295
 msgid "SearchInPrev"
-msgstr "SearchInPrev"
+msgstr "Keresés az előző tételben"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
@@ -10707,10 +10709,9 @@ msgid ""
 " star icon above the panel, or press %s to quickly bookmark and "
 "jump to frequently used directories."
 msgstr ""
-"Válassza a Parancsok → Címtár Hotlist menüpontot a menüsorban, k"
-"attintson a panel feletti csillag ikonra, vagy nyomja meg a %s g"
-"ombot a gyors könyvjelzők közé helyezéséhez és a gyakran használ"
-"t könyvtárakhoz való ugráshoz."
+"Válassza a menüsor Parancsok → Kedvenc mappák pontját, kattintso"
+"n a panel feletti csillagra, vagy nyomja meg a(z) %s billentyűt,"
+" hogy a gyakran használt mappákat gyorsan elmentse és megnyissa."
 
 msgid ""
 "Select Commands → Go to Parent Directory from the menu bar, pres"
@@ -11014,11 +11015,11 @@ msgid "Select the target directory on the right"
 msgstr "Válassza ki a célkönyvtárat a jobb oldalon"
 
 msgid "SelectAll"
-msgstr "Select All"
+msgstr "Válassza az Összes fájl lehetőséget"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 msgid "SelectSave"
-msgstr "Válassza a Mentés lehetőséget"
+msgstr "Kijelölés állapotának mentése"
 
 #: src/atbcmder/ui/main_window.py:5613
 msgid "Selected"
@@ -11108,7 +11109,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
-msgstr "SendByEmail"
+msgstr "Kiválasztott küldése e-mailben"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:94
 msgid "Sensitive"
@@ -11212,51 +11213,51 @@ msgstr "Állítsa be a fájlnév színét"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:301
 msgid "SetAllFileProperties"
-msgstr "SetAllFileProperties"
+msgstr "Állítsa be az összes fájltulajdonságot"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:302
 msgid "SetBookmarks"
-msgstr "Könyvjelzők beállítása"
+msgstr "Állítsa be a könyvjelzőket"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:304
 msgid "SetExportCommand"
-msgstr "SetExportCommand"
+msgstr "Állítsa be az Exportálási parancsot"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:307
 msgid "SetHomeDir"
-msgstr "SetHomeDir"
+msgstr "Állítsa be a kezdőkönyvtárat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:308
 msgid "SetImportCommand"
-msgstr "SetImportCommand"
+msgstr "Állítsa be az Import parancsot"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:309
 msgid "SetLocale"
-msgstr "SetLocale"
+msgstr "Állítsa be az Alkalmazás területi beállítását"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:310
 msgid "SetMarkSelection"
-msgstr "SetMarkSelection"
+msgstr "Jelölés kiválasztása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:311
 msgid "SetNewDir"
-msgstr "SetNewDir"
+msgstr "Új könyvtár beállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:312
 msgid "SetPath"
-msgstr "SetPath"
+msgstr "Útvonal beállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:313
 msgid "SetPathFromHistory"
-msgstr "SetPathFromHistory"
+msgstr "Útvonal beállítása a történelemből"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:314
 msgid "SetPathFromPanel"
-msgstr "SetPathFromPanel"
+msgstr "Útvonal beállítása a panelről"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:315
 msgid "SetRelativePath"
-msgstr "SetRelativePath"
+msgstr "Relatív útvonal beállítása"
 
 #: src/atbcmder/ui/checksum_dlg.py:80 src/atbcmder/ui/checksum_dlg.py:257
 msgid "Settings"
@@ -11271,7 +11272,7 @@ msgid "Setup Plugins"
 msgstr "Beépülő bővítmények"
 
 msgid "Share"
-msgstr "Megosztás"
+msgstr "Arány"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -11291,7 +11292,7 @@ msgstr "Billentyűparancs ütközés"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:316
 msgid "ShortcutBar"
-msgstr "ShortcutBar"
+msgstr "Parancsikonsor megjelenítése"
 
 #: src/atbcmder/ui/main_window.py:1243
 msgid "Show &File Properties"
@@ -11375,7 +11376,7 @@ msgstr "Címtárelőzmények megjelenítése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:158
 msgid "Show Directory Hotlist"
-msgstr "Címtár Hotlist megjelenítése"
+msgstr "Kedvenc mappák megjelenítése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:414
 msgid "Show Directory Tree Panel"
@@ -11586,7 +11587,7 @@ msgstr "Könyvtár előzmények"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:64
 msgid "Show directory hotlist"
-msgstr "Könyvtár kedvencek"
+msgstr "Kedvenc mappák megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:75
 msgid "Show drive list"
@@ -11665,7 +11666,7 @@ msgstr "Csak az egyik oldalon létező árva fájlok megjelenítése"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
-msgstr "Útvonal mutatása a kedvencek felugró ablakban"
+msgstr "Útvonal megjelenítése a kedvencek felugró listájában"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
@@ -11727,95 +11728,95 @@ msgstr "Megjelenítés:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:318
 msgid "ShowCheckBoxes"
-msgstr "ShowCheckBoxes"
+msgstr "Jelölőnégyzetek megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:320
 msgid "ShowContextMenu"
-msgstr "ShowContextMenu"
+msgstr "Helyi menü megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:321
 msgid "ShowCopyDialog"
-msgstr "ShowCopyDialog"
+msgstr "Másolás párbeszédpanel megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:322
 msgid "ShowCustomFieldsDialog"
-msgstr "ShowCustomFieldsDialog"
+msgstr "Egyéni mezők párbeszédpanel megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:323
 msgid "ShowDifferences"
-msgstr "ShowDifferences"
+msgstr "Különbségek megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:326
 msgid "ShowExtendedByPattern"
-msgstr "ShowExtendedByPattern"
+msgstr "Kibővített kijelölés megjelenítése minta szerint"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:327
 msgid "ShowExtendedView"
-msgstr "ShowExtendedView"
+msgstr "Kibővített nézet megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:328
 msgid "ShowFilter"
-msgstr "ShowFilter"
+msgstr "Szűrő megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:329
 msgid "ShowFolderInfo"
-msgstr "ShowFolderInfo"
+msgstr "Mappainformációk megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:331
 msgid "ShowHorizontalTab"
-msgstr "ShowHorizontalTab"
+msgstr "Vízszintes lapok megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:334
 msgid "ShowMessage"
-msgstr "ShowMessage"
+msgstr "Üzenet megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:335
 msgid "ShowMouseMessage"
-msgstr "ShowMouseMessage"
+msgstr "Mutasd az egérüzenetet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:336
 msgid "ShowMoveDialog"
-msgstr "ShowMoveDialog"
+msgstr "Áthelyezés párbeszédpanel megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:337
 msgid "ShowNewTabDialog"
-msgstr "ShowNewTabDialog"
+msgstr "Új lap párbeszédpanel megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:338
 msgid "ShowOptions"
-msgstr "ShowOptions"
+msgstr "Beállítások párbeszédpanel megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:339
 msgid "ShowPanel"
-msgstr "ShowPanel"
+msgstr "Panel megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:340
 msgid "ShowPath"
-msgstr "ShowPath"
+msgstr "Útvonal megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:341
 msgid "ShowProgressBar"
-msgstr "ShowProgressBar"
+msgstr "A folyamatjelző sáv megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:343
 msgid "ShowRenameDialog"
-msgstr "ShowRenameDialog"
+msgstr "Átnevezési párbeszédpanel megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:345
 msgid "ShowString"
-msgstr "ShowString"
+msgstr "Karakterlánc megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:348
 msgid "ShowTabBar"
-msgstr "ShowTabBar"
+msgstr "Lapsáv megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:351
 msgid "ShowTreePanel"
-msgstr "ShowTreePanel"
+msgstr "Fa panel megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:352
 msgid "ShowVerticalTabs"
-msgstr "ShowVerticalTabs"
+msgstr "Függőleges lapok megjelenítése"
 
 msgid "Showing extracted text preview for legacy format (%s)."
 msgstr "A régi formátum (%s) kivonatolt szöveg előnézetének megjelenítése."
@@ -11943,7 +11944,7 @@ msgstr "Csökkenő rendezés"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:165
 msgid "Sort Directory Hotlist"
-msgstr "Címtár Hotlist rendezése"
+msgstr "Kedvenc mappák rendezése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:453
 msgid "Sort Folders First"
@@ -12040,11 +12041,11 @@ msgstr "Rendezés..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:353
 msgid "SortBy"
-msgstr "Rendezés"
+msgstr "Rendezés..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:355
 msgid "SortByByDefault"
-msgstr "SortByDefault"
+msgstr "Rendezés alapértelmezés szerint"
 
 #: src/atbcmder/ui/options/page_fileview.py:121
 msgid "Sorted"
@@ -12124,7 +12125,7 @@ msgstr "Felosztás Fájlokra"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:367
 msgid "SplitToFiles"
-msgstr "SplitToFiles"
+msgstr "Felosztás Fájlokra"
 
 #: src/atbcmder/ui/split_link_dlg.py:304
 msgid "Splitting file..."
@@ -12215,7 +12216,7 @@ msgstr "Lépés:"
 #: src/atbcmder/ui/split_link_dlg.py:226
 #: src/atbcmder/ui/split_link_dlg.py:369
 msgid "Stop"
-msgstr "Állj"
+msgstr "Leállítás"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:458
 msgid "Stop Copy Operation"
@@ -12226,7 +12227,7 @@ msgstr "A másolási művelet leállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
-msgstr "StopCopy"
+msgstr "A másolási művelet leállítása"
 
 msgid "Stopping operation…"
 msgstr "Működés leállítása…"
@@ -12272,7 +12273,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
-msgstr "StringToFile"
+msgstr "Írja be a karakterláncot a fájlba"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:98
 msgid "Subject:"
@@ -12438,11 +12439,11 @@ msgstr "Célkönyvtár szinkronizálása a forrással"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:372
 msgid "SyncDirList"
-msgstr "SyncDirList"
+msgstr "Címtárlista szinkronizálása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:375
 msgid "SyncWithExternal"
-msgstr "SyncWithExternal"
+msgstr "Szinkronizálás külső eszközzel"
 
 msgid "Synchronization Completed"
 msgstr "A szinkronizálás befejeződött"
@@ -12583,16 +12584,16 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
-msgstr "FAROK"
+msgstr "KÖVETÉS"
 
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "A „%s” lap zárolva van. Tényleg be akarod zárni?"
 
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab (kapcsolópanel), Ctrl+R (frissítés), Ctrl+D (forrólista)"
+msgstr "Tab (panelváltás), Ctrl+R (frissítés), Ctrl+D (kedvenc mappák)"
 
 msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (kapcsolópanel), ⌘R (frissítés), ⌘D (forrólista)"
+msgstr "Tab (panelváltás), ⌘R (frissítés), ⌘D (kedvenc mappák)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -12629,11 +12630,11 @@ msgstr "Táblázatok és nézetek"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:376
 msgid "TabsList"
-msgstr "TabsList"
+msgstr "Lapok listája megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:377
 msgid "TabsPopup"
-msgstr "TabsPopup"
+msgstr "Lapok megjelenítése előugró ablak"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Tag"
@@ -12646,11 +12647,11 @@ msgstr "Címke kibontása"
 #: src/atbcmder/ui/universal_viewer/dialog.py:99
 #: src/atbcmder/ui/universal_viewer/dialog.py:165
 msgid "Tail (F5)"
-msgstr "Farok (F5)"
+msgstr "Fájlvég követése (F5)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:252
 msgid "Tail mode active (auto-refresh)"
-msgstr "Farok mód aktív (automatikus frissítés)"
+msgstr "Követés bekapcsolva (automatikus frissítés)"
 
 msgid ""
 "Take a quick 2-minute tour to learn the essential dual-panel ope"
@@ -12924,7 +12925,7 @@ msgid "Thumbnails view"
 msgstr "Bélyegkép nézet"
 
 msgid "Tiled"
-msgstr "Csempézett"
+msgstr "Mozaikszerű"
 
 msgid "Tiled Anti-Copy"
 msgstr "Csempézett másolásgátló"
@@ -13024,7 +13025,7 @@ msgstr "Kapcsolja be a Rendszer állapotát az Eszköztáron"
 #: src/atbcmder/ui/universal_viewer/dialog.py:100
 #: src/atbcmder/ui/universal_viewer/dialog.py:166
 msgid "Toggle Tail Mode (F5)"
-msgstr "Farok mód váltása (F5)"
+msgstr "Fájlvég követésének be-/kikapcsolása (F5)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:90
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
@@ -13106,15 +13107,15 @@ msgstr "Fülsor váltása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:383
 msgid "ToggleHidden"
-msgstr "ToggleHidden"
+msgstr "Rejtett fájlok váltása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:384
 msgid "ToggleShowHide"
-msgstr "ToggleShowHide"
+msgstr "Fájlok megjelenítése/elrejtése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:385
 msgid "ToolBar"
-msgstr "Eszköztár"
+msgstr "Eszköztár megjelenítése"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 #: src/atbcmder/ui/options/page_toolbar.py:602
@@ -13127,7 +13128,7 @@ msgstr "Eszköztár testreszabása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:386
 msgid "ToolbarRestoreDefault"
-msgstr "ToolbarRestoreDefault"
+msgstr "Alapértelmezett eszköztár visszaállítása"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:93
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -13258,7 +13259,7 @@ msgstr "A fa nézet menü beállítása még nem érhető el."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:388
 msgid "TreeList refresh"
-msgstr "TreeList frissítés"
+msgstr "Frissítse a falistát"
 
 msgid "Trial Expired - Buy Pro"
 msgstr "A próbaidőszak lejárt – Vásároljon Pro-t"
@@ -13348,7 +13349,7 @@ msgstr "Utolsó kijelölés visszavonása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
-msgstr "Kijelölés visszavonása"
+msgstr "Utolsó kijelölés visszavonása"
 
 msgid "Unencrypted Credentials Warning"
 msgstr "Figyelmeztetés titkosítatlan hitelesítő adatokra"
@@ -13455,11 +13456,11 @@ msgid "Unmark group by pattern"
 msgstr "Csoport kijelölésének megszüntetése minta szerint"
 
 msgid "UnmarkAll"
-msgstr "Minden jelölés törlése"
+msgstr "Törölje az Összes elem kijelölését"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 msgid "UnmarkEverything"
-msgstr "Minden jelölés törlése"
+msgstr "Törölje a Minden kijelölését"
 
 msgid "Unpack archive contents into the active or opposite panel."
 msgstr ""
@@ -13768,7 +13769,7 @@ msgstr "Összes kép megtekintése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:403
 msgid "ViewFileDetails"
-msgstr "ViewFileDetails"
+msgstr "Fájl részleteinek megtekintése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:601
 #: src/atbcmder/ui/options/page_viewer.py:15
@@ -14148,7 +14149,7 @@ msgstr "Kicsinyítés"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:416
 msgid "ZoomReset"
-msgstr "ZoomReset"
+msgstr "Állítsa vissza a nagyítást"
 
 msgid "[Comparison incomplete: %d paths could not be read]"
 msgstr "[Az összehasonlítás nem teljes: %d elérési út nem olvasható]"
@@ -14191,7 +14192,7 @@ msgid "cd: directory not found: %s"
 msgstr "cd: könyvtár nem található: %s"
 
 msgid "days"
-msgstr "napokon"
+msgstr "nap"
 
 msgid "download failed"
 msgstr "letöltés sikertelen"
@@ -14452,7 +14453,7 @@ msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
-msgstr "⚡️ Reflektorfényben keres..."
+msgstr "⚡️ Keresés a Spotlighttal..."
 
 msgid "✓ Authorized (%s)"
 msgstr "✓ Engedélyezett (%s)"

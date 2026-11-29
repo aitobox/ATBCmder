@@ -146,7 +146,7 @@ msgstr "%s %d eşleşen öğe"
 
 #: src/atbcmder/ui/file_panel.py:1303
 msgid "%s / %s Free"
-msgstr "%s / %s Ücretsiz"
+msgstr "%s / %s boş"
 
 #: src/atbcmder/ui/main_window.py:3355
 msgid "%s Progress"
@@ -624,7 +624,7 @@ msgstr "Bu isimde bir dizin zaten mevcut."
 
 #: src/atbcmder/ui/dialogs.py:36 src/atbcmder/ui/dialogs.py:53
 msgid "A dual-pane file manager for macOS."
-msgstr "MacOS için çift bölmeli bir dosya yöneticisi."
+msgstr "macOS için çift bölmeli bir dosya yöneticisi."
 
 msgid "A path changed since comparison. Compare again before synchronizing."
 msgstr ""
@@ -738,10 +738,11 @@ msgid ""
 "You can open System Settings below and manually allow ATBCmder t"
 "o access protected data."
 msgstr ""
-"ATBCmder'ın aşağıdakilere erişmek için izninize ihtiyacı var:\n\\\n%s\n\nmacOS, bazı kullanıcı verilerini normal dosya sistemi i"
-"zinlerinden ayrı olarak korur. Aşağıda Sistem Ayarlarını açabili"
-"r ve ATBCmder'ın korumalı verilere erişmesine manuel olarak izin"
-" verebilirsiniz."
+"ATBCmder'ın aşağıdakilere erişmek için izninize ihtiyacı var:\n"
+"\n%s\n\nmacOS, bazı kullanıcı verilerini normal dosya sistemi iz"
+"inlerinden ayrı olarak korur. Aşağıda Sistem Ayarlarını açabilir"
+" ve ATBCmder'ın korumalı verilere erişmesine manuel olarak izin "
+"verebilirsiniz."
 
 msgid ""
 "ATBCmder needs your permission to access:\n%s\n\n💡 Two switches "
@@ -909,7 +910,7 @@ msgstr "Geçerli Dizini Ekle"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:100
 msgid "Add Current Directory to Hotlist"
-msgstr "Geçerli Dizini Hotlist'e Ekle"
+msgstr "Geçerli klasörü sık kullanılanlara ekle"
 
 msgid "Add File Association"
 msgstr "Dosya İlişkilendirmesi Ekle"
@@ -950,7 +951,7 @@ msgstr "Yeni bir bağlantı ekle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:5
 msgid "Add current dir to hotlist"
-msgstr "Geçerli dizini sıcak listeye ekle"
+msgstr "Geçerli klasörü sık kullanılanlara ekle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:6
 msgid "Add path to command line"
@@ -958,11 +959,11 @@ msgstr "Komut satırına yol ekleyin"
 
 #: src/atbcmder/ui/options/page_hotlist.py:80
 msgid "Add target panel to hotlist entries"
-msgstr "Hotlist girişlerine hedef paneli ekleyin"
+msgstr "Hedef panelin yolunu sık kullanılanlara ekle"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:160
 msgid "Add to Directory Hotlist"
-msgstr "Dizin Etkin Listesine Ekle"
+msgstr "Sık kullanılan klasörlere ekle"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
@@ -1006,7 +1007,7 @@ msgstr "Tüm arama pencereleri kapatıldı"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:7
 msgid "AllFileOperations"
-msgstr "TümDosyaİşlemleri"
+msgstr "Tüm Dosya İşlemlerini Göster"
 
 msgid "Already exists: %s"
 msgstr "Zaten mevcut: %s"
@@ -1105,7 +1106,7 @@ msgid "Appearance"
 msgstr "Görünüm"
 
 msgid "Application"
-msgstr "Başvuru"
+msgstr "Uygulama"
 
 msgid "Application Details & Leftovers"
 msgstr "Başvuru Detayları ve Kalanlar"
@@ -1159,7 +1160,7 @@ msgstr "Dosyaya kabuk komutunu uygula"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:8
 msgid "ApplyFileAttr"
-msgstr "ApplyFileAttr"
+msgstr "Dosya Niteliklerini Uygula"
 
 msgid "Archive"
 msgstr "Arşiv"
@@ -1474,7 +1475,7 @@ msgstr "Dosyaları Yedekle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:12
 msgid "BackupRestore"
-msgstr "YedeklemeGeri Yükleme"
+msgstr "Yedeklemeyi Geri Yükle"
 
 #: src/atbcmder/ui/main_window.py:4630
 msgid "Bar Files (*.bar);;All Files (*)"
@@ -1579,7 +1580,7 @@ msgstr "Başlangıç (ad ilk yazılan karakterle başlamalıdır)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 msgid "Benchmark"
-msgstr "Karşılaştırma"
+msgstr "Performans testi"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "İkili karşılaştırma modu: düzenleme ve birleştirme devre dışı."
@@ -1667,7 +1668,7 @@ msgstr "Arabellek boyutu (bayt):"
 
 #: src/atbcmder/ui/main_window.py:5390
 msgid "Building Flat View..."
-msgstr "Bina Düz Görünümü..."
+msgstr "Düz görünüm oluşturuluyor..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
@@ -1815,15 +1816,15 @@ msgstr "Görevi İptal Et"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:16
 msgid "CancelCopy"
-msgstr "İptalKopyala"
+msgstr "Kopyalama İşlemini İptal Et"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:17
 msgid "CancelFileOperation"
-msgstr "Dosya İşlemini İptal Et"
+msgstr "Geçerli Dosya İşlemini İptal Et"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:18
 msgid "CancelFileSearch"
-msgstr "İptalDosyaAra"
+msgstr "Dosya Aramayı İptal Et"
 
 #: src/atbcmder/ui/archive_dlg.py:70 src/atbcmder/ui/archive_dlg.py:167
 #: src/atbcmder/ui/sync_dirs_dlg.py:237 src/atbcmder/ui/split_link_dlg.py:65
@@ -1974,11 +1975,11 @@ msgstr "Kök olarak değiştir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:23
 msgid "ChangeFileAttr"
-msgstr "DosyaAttr'yi Değiştir"
+msgstr "Dosya Niteliklerini Değiştir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:24
 msgid "ChangePanelRoot"
-msgstr "PanelKökünü Değiştir"
+msgstr "Panel Kök Dizinini Değiştir"
 
 #: src/atbcmder/ui/options/page_language.py:52
 msgid "Changes apply immediately. Switch back anytime here."
@@ -2171,7 +2172,7 @@ msgstr "Müşteri Sırrı:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
-msgstr "İstemciParametreleri"
+msgstr "İstemci Parametreleri"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:328
 #: src/atbcmder/ui/image_viewer.py:144 src/atbcmder/ui/image_viewer.py:413
@@ -2272,7 +2273,7 @@ msgstr "Bulut Sürücüsü"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
-msgstr "CmdLineInPath"
+msgstr "Geçerli Yoldaki Komut Satırı"
 
 msgid "CocoaPods Caches"
 msgstr "CocoaPod'lar Önbellekleri"
@@ -2458,7 +2459,7 @@ msgstr "Karşılaştır — %s ↔ %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:39
 msgid "CompareFileEntries"
-msgstr "Dosya Girişlerini Karşılaştır"
+msgstr "Dosya Girişlerini Karşılaştırın"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:40
 msgid "CompareFiles"
@@ -2486,7 +2487,7 @@ msgstr "Karşılaştırmanın Yenilenmesi Gerekiyor"
 #~ msgstr "Karşılaştırma bitti. %d fark bulundu."
 
 msgid "Complete"
-msgstr "Tam"
+msgstr "Tamamlandı"
 
 msgid "Completed %d archives, %d failed."
 msgstr "%d arşiv tamamlandı, %d başarısız oldu."
@@ -2528,7 +2529,7 @@ msgstr "Gizli Damga"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
-msgstr "Yapılandırma Dizini Sıcak Listesi"
+msgstr "Sık kullanılan klasörleri yapılandır"
 
 #: src/atbcmder/ui/options/page_log.py:31
 msgid "Configuration"
@@ -2564,7 +2565,7 @@ msgstr "Arşivleyicilerin Yapılandırması"
 
 #: src/atbcmder/ui/main_window.py:1721
 msgid "Configuration of Directory Hotlist"
-msgstr "Dizin Erişim Listesinin Yapılandırılması"
+msgstr "Sık kullanılan klasörleri yapılandır"
 
 #: src/atbcmder/ui/main_window.py:1712 src/atbcmder/ui/file_panel.py:1397
 msgid "Configuration of Favorite Tabs"
@@ -2597,11 +2598,11 @@ msgstr "Özel Sütunları Yapılandırma"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr "Dizin Erişim Listesini Yapılandır"
+msgstr "Sık kullanılan klasörleri yapılandır"
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
-msgstr "Dizin Hotlist'ini Yapılandır..."
+msgstr "Sık kullanılan klasörleri yapılandır..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:316
 msgid "Configure Directory Sorting"
@@ -2622,7 +2623,7 @@ msgstr "Dosya İlişkilendirmelerini Yapılandırma"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:320
 msgid "Configure File Hotlist"
-msgstr "Dosya Erişim Listesini Yapılandır"
+msgstr "Sık kullanılan dosyaları yapılandır"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:204
 msgid "Configure File Name Colors"
@@ -2729,7 +2730,7 @@ msgstr ""
 "antılarını yapılandırın."
 
 msgid "Configure directory hotlist"
-msgstr "Dizin etkin listesini yapılandırın"
+msgstr "Sık kullanılan klasörleri yapılandır"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -3205,27 +3206,27 @@ msgstr "Kopyala/Taşı/Bağlantı/sembolik bağlantı oluştur"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:42
 msgid "CopyByPanel 1"
-msgstr "CopyByPanel 1"
+msgstr "Panel 1'i Kullanarak Kopyalama"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:43
 msgid "CopyByPanel 2"
-msgstr "CopyByPanel 2"
+msgstr "Panel 2'yi Kullanarak Kopyalama"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:44
 msgid "CopyDetails"
-msgstr "Ayrıntıları Kopyala"
+msgstr "Dosya Ayrıntılarını Kopyala"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:45
 msgid "CopyDialog"
-msgstr "CopyDialog"
+msgstr "Kopyalama İletişim Kutusunu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:50
 msgid "CopyNames"
-msgstr "İsimleri Kopyala"
+msgstr "Adları Kopyala"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:53
 msgid "CopyProgressCancel"
-msgstr "Kopyalamaİlerlemeİptal"
+msgstr "Kopyalama İlerlemesini İptal Et"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:54
 msgid "CopyRightPanel"
@@ -3233,7 +3234,7 @@ msgstr "Sağ Paneli Kopyala"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:56
 msgid "CopyToClipboard"
-msgstr "Panoya Kopyala"
+msgstr "Seçileni Panoya Kopyala"
 
 #: src/atbcmder/ui/copy_dialog.py:179
 #: src/atbcmder/ui/options/page_operations.py:150
@@ -3343,7 +3344,7 @@ msgstr "Rapor dosyası yazılamadı:\n%1"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
-msgstr "Sayım"
+msgstr "Sayı"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:35
 msgid "Count Directory Content"
@@ -3542,14 +3543,14 @@ msgstr "Seçileni Panoya Kes"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:175
 msgid "Cut Selection"
-msgstr "Kesim Seçimi"
+msgstr "Seçimi kes"
 
 msgid "Cut to clipboard"
 msgstr "Panoya kes"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
-msgstr "Panoya Kes"
+msgstr "Seçileni Panoya Kes"
 
 #~ msgid "DO NOT COPY / 严禁复制"
 #~ msgstr "KOPYALAMAYIN / 严禁复制"
@@ -3886,16 +3887,16 @@ msgstr "Dizin"
 
 #: src/atbcmder/ui/main_window.py:1433
 msgid "Directory &Hotlist"
-msgstr "&Sık Kullanılan Dizinler"
+msgstr "&Sık Kullanılan Klasörler"
 
 msgid "Directory Already Exists"
 msgstr "Dizin Zaten Mevcut"
 
 msgid "Directory Bookmarks (Hotlist)"
-msgstr "Dizin Yer İmleri (Hotlist)"
+msgstr "Klasör yer imleri (sık kullanılanlar)"
 
 msgid "Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"
-msgstr "Dizin Yer İmleri / Hotlist.\n\nKısayol: Ctrl+D"
+msgstr "Klasör yer imleri / sık kullanılan klasörler.\n\nKısayol: Ctrl+D"
 
 msgid "Directory History List"
 msgstr "Dizin Geçmişi Listesi"
@@ -3906,11 +3907,11 @@ msgstr "Dizin Geçmişi.\n\nKısayol: Alt+Down\nGeri: Alt+Left\nİleri: Alt+Righ
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14
 msgid "Directory Hotlist"
-msgstr "Sık Kullanılan Dizinler"
+msgstr "Sık Kullanılan Klasörler"
 
 #: src/atbcmder/ui/options/page_hotlist.py:27
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr "Dizin Hotlist (sürükle ve bırak yöntemiyle yeniden sıralayın)"
+msgstr "Sık kullanılan klasörler (sürükleyerek sıralayın)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
@@ -3925,7 +3926,7 @@ msgstr "Dizin Ağacı Görünümü"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
-msgstr "Dizin etkin listesi yapılandırması"
+msgstr "Sık kullanılan klasörleri yapılandır"
 
 #~ msgid "Directory not empty"
 #~ msgstr "Dizin boş değil"
@@ -3945,31 +3946,31 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
-msgstr "Dizin Hotlist'i"
+msgstr "Sık Kullanılan Klasörler"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:66
 msgid "DirectoryHotlistAdd"
-msgstr "DizinHotlistEkle"
+msgstr "Sık kullanılan klasörlere ekle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:67
 msgid "DirectoryHotlistConfigure"
-msgstr "DizinHotlistYapılandır"
+msgstr "Sık kullanılan klasörleri yapılandır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:68
 msgid "DirectoryHotlistExpandAll"
-msgstr "DizinHotlistExpandAll"
+msgstr "Tüm sık kullanılan klasörleri genişlet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:69
 msgid "DirectoryHotlistInsert"
-msgstr "DizinHotlistEkle"
+msgstr "Sık kullanılan klasörlere ekle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:70
 msgid "DirectoryHotlistRefresh"
-msgstr "DizinHotlistYenile"
+msgstr "Sık kullanılan klasörleri yenile"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:71
 msgid "DirectoryHotlistSortBy"
-msgstr "DizinHotlistSıralama Ölçütü"
+msgstr "Sık kullanılan klasörleri sırala"
 
 #: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
@@ -4074,7 +4075,7 @@ msgstr "Disk kullanımı analizörü"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
 msgid "DiskOperation"
-msgstr "Diskİşlemi"
+msgstr "Disk Operasyonu"
 
 msgid "Dismiss dialog"
 msgstr "İletişim kutusunu kapat"
@@ -4231,7 +4232,7 @@ msgstr ""
 "e sürükleyin"
 
 msgid "Drive"
-msgstr "Sürüş"
+msgstr "Sürücü"
 
 msgid "Drive and Volume Selector"
 msgstr "Sürücü ve Ses Seviyesi Seçici"
@@ -4454,31 +4455,31 @@ msgstr "Düzenle..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:80
 msgid "EditCopy"
-msgstr "DüzenleKopyala"
+msgstr "Seçimi Kopyala"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:81
 msgid "EditCut"
-msgstr "DüzenleKes"
+msgstr "Seçimi kes"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:82
 msgid "EditNew"
-msgstr "DüzenleYeni"
+msgstr "Yeni Dosya Oluşturun ve Düzenleyin"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:83
 msgid "EditPaste"
-msgstr "DüzenleYapıştır"
+msgstr "Panodan yapıştır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:84
 msgid "EditPlainText"
-msgstr "Düz Metni Düzenle"
+msgstr "Düz Metin Olarak Düzenle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:85
 msgid "EditRedo"
-msgstr "DüzenleYeniden Yap"
+msgstr "Son Eylemi Yeniden Yap"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:87
 msgid "EditUndo"
-msgstr "DüzenleGeri Al"
+msgstr "Son Eylemi Geri Al"
 
 #: src/atbcmder/ui/main_window.py:2224 src/atbcmder/ui/main_window.py:2249
 #: src/atbcmder/ui/options/page_hotkeys.py:602
@@ -4486,7 +4487,7 @@ msgstr "DüzenleGeri Al"
 #: src/atbcmder/ui/editor/window.py:316
 #: src/atbcmder/ui/editor/window.py:1084
 msgid "Editor"
-msgstr "Araç Düzenleyicisi"
+msgstr "Düzenleyici"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
@@ -4547,7 +4548,7 @@ msgstr "Boyuta dayalı günlük döndürmeyi etkinleştir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:90
 msgid "EnableMaximizeWindow"
-msgstr "EnableMaximizeWindow'u Etkinleştir"
+msgstr "Pencereyi Büyüt'ü Etkinleştir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:91
 msgid "EnableMinimizeWindow"
@@ -4555,7 +4556,7 @@ msgstr "Pencereyi Küçült'ü Etkinleştir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:92
 msgid "EnableRestoreWindow"
-msgstr "RestorePencereyi Etkinleştir"
+msgstr "Geri Yükleme Penceresini Etkinleştir"
 
 #: src/atbcmder/ui/options/page_plugins.py:90
 msgid "Enabled"
@@ -4784,7 +4785,7 @@ msgstr "Yürütülebilir Dosyalar (*.exe);;Tüm Dosyalar (*)"
 #: src/atbcmder/ui/quick_view_panel.py:276
 #: src/atbcmder/ui/quick_view_panel.py:279
 msgid "Execute"
-msgstr "Yürüt"
+msgstr "Çalıştırma"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:188
 msgid "Execute DOS Command"
@@ -4815,7 +4816,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:94
 msgid "ExecuteDOSCommand"
-msgstr "DOSKomutunu Çalıştır"
+msgstr "DOS Komutunu Çalıştır"
 
 #: src/atbcmder/ui/main_window.py:5466
 msgid "Executed"
@@ -4827,7 +4828,7 @@ msgstr "Mevcut:"
 #: src/atbcmder/ui/main_window.py:661 src/atbcmder/ui/main_window.py:989
 #: src/atbcmder/ui/main_window.py:1305
 msgid "Exit"
-msgstr "Çıkış F10"
+msgstr "Çıkış"
 
 msgid "Exit ATBCmder"
 msgstr "ATBCmder'dan çık"
@@ -4838,7 +4839,7 @@ msgstr "Uygulamadan Çık"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:191
 msgid "Exit Application Gracefully"
-msgstr "Uygulamadan Zarif Bir Şekilde Çıkın"
+msgstr "Uygulamadan düzgün çık"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:42
 msgid "Exit Viewer"
@@ -4853,7 +4854,7 @@ msgstr "Uygulamadan çıkış (macOS'ta F10 / Fn+F10)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:97
 msgid "ExitGracefully"
-msgstr "Zarif bir şekilde çıkın"
+msgstr "Uygulamadan düzgün çık"
 
 msgid "Expand All"
 msgstr "Tümünü Genişlet"
@@ -4864,7 +4865,7 @@ msgstr "Tüm Dizinleri Genişlet"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:162
 msgid "Expand All in Directory Hotlist"
-msgstr "Dizin Erişim Listesindekilerin Tümünü Genişlet"
+msgstr "Tüm sık kullanılan klasörleri genişlet"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:468
 msgid "Expand Tag"
@@ -4872,7 +4873,7 @@ msgstr "Etiketi Genişlet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:98
 msgid "ExpandAll"
-msgstr "Tümünü Genişlet"
+msgstr "Tüm Dizinleri Genişlet"
 
 #~ msgid ""
 #~ "Explore more features: File Archiving (File → Pack Files...), Fu"
@@ -4943,7 +4944,7 @@ msgstr "%d öğe başarıyla şuraya aktarıldı:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
-msgstr "Dahili"
+msgstr "Uzantı"
 
 #: src/atbcmder/ui/main_window.py:2045
 msgid "Extension"
@@ -5009,7 +5010,7 @@ msgstr "Dizine çıkart:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:101
 msgid "ExtractFilesFromArchive"
-msgstr "Dosyaları Arşivden Çıkart"
+msgstr "Arşivden Dosya Çıkarma"
 
 msgid "Extracted Presentation Text"
 msgstr "Çıkarılan Sunum Metni"
@@ -5385,11 +5386,11 @@ msgstr "Dosya: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:105
 msgid "FileAssoc"
-msgstr "DosyaAssoc"
+msgstr "Dosya İlişkilendirmeleri"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:108
 msgid "FileInfo"
-msgstr "Dosya Bilgileri"
+msgstr "Dosya Bilgilerini Göster"
 
 #: src/atbcmder/ui/options/page_hotlist.py:104
 #: src/atbcmder/ui/options/page_plugins.py:98
@@ -5398,7 +5399,7 @@ msgstr "Dosya adı stili:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:112
 msgid "FilenameList"
-msgstr "Dosya Adı Listesi"
+msgstr "Dosya Adı Listesini Göster"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
 #: src/atbcmder/ui/split_link_dlg.py:163
@@ -5528,23 +5529,23 @@ msgstr "Filtre:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
-msgstr "Tarihe Göre Filtrele"
+msgstr "Dosyaları Tarihe Göre Filtrele"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:114
 msgid "FilterByExt"
-msgstr "FiltrelemeByExt"
+msgstr "Dosyaları Uzantıya Göre Filtrele"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:115
 msgid "FilterByName"
-msgstr "Ada Göre Filtrele"
+msgstr "Dosyaları Ada Göre Filtrele"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:116
 msgid "FilterByPattern"
-msgstr "Desene Göre Filtrele"
+msgstr "Dosyaları Desene Göre Filtrele"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:117
 msgid "FilterClear"
-msgstr "FiltreTemizle"
+msgstr "Dosya Filtresini Temizle"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:46
 msgid "Find"
@@ -5628,7 +5629,7 @@ msgstr "Bul:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:118
 msgid "FindDupes"
-msgstr "Çiftleri Bul"
+msgstr "Yinelenen Dosyaları Bul"
 
 msgid "Finish"
 msgstr "Bitiş"
@@ -5854,7 +5855,7 @@ msgid "Free"
 msgstr "Boş"
 
 msgid "Free Drag"
-msgstr "Ücretsiz Sürükle"
+msgstr "Serbest konum (sürükle)"
 
 msgid "Free:"
 msgstr "Boş:"
@@ -5913,7 +5914,7 @@ msgstr "Tam Ekran (F11)"
 
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
-msgstr "Açık durumda etkin liste ağacını tamamen genişlet"
+msgstr "Açılışta sık kullanılanlar ağacını tamamen genişlet"
 
 msgid "GB"
 msgstr "GB"
@@ -5967,7 +5968,7 @@ msgid ""
 "ithout restart."
 msgstr ""
 "Ana pencereyi göstermek veya gizlemek için genel kısayol tuşu.\n"
-"MacOS'ta: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\nYeniden ba"
+"macOS'ta: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\nYeniden ba"
 "şlatmaya gerek kalmadan hemen etkili olur."
 
 #~ msgid "Go To File"
@@ -6135,13 +6136,14 @@ msgid ""
 "Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
 "E_CLIENT_SECRET in your environment)."
 msgstr ""
-"Google Drive, kayıtlı bir OAuth 2.0 İstemci Kimliği gerektirir.\\\n\nErişime izin vermek için:\n1. Google Cloud Console'u ziyare"
-"t edin (https://console.cloud.google.com/apis/credentials)\n2. '"
-"Masaüstü uygulaması' için bir OAuth 2.0 İstemci Kimliği oluşturu"
-"n\\n3. Google Cloud projenizde Google Drive API'sini etkinleştir"
-"in\\n4. Müşteri Kimliğinizi ve Müşteri Sırrınızı aşağıdaki alanl"
-"ara girin (veya GOOGLE_CLIENT_ID ve GOOGLE_CLIENT_SECRET'i ortam"
-"ınıza aktarın)."
+"Google Drive, kayıtlı bir OAuth 2.0 İstemci Kimliği gerektirir."
+"\n\nErişime izin vermek için:\n1. Google Cloud Console'u ziyaret"
+" edin (https://console.cloud.google.com/apis/credentials)\n2. 'M"
+"asaüstü uygulaması' için bir OAuth 2.0 İstemci Kimliği oluşturun"
+"\n3. Google Cloud projenizde Google Drive API'sini etkinleştirin"
+"\n4. Müşteri Kimliğinizi ve Müşteri Sırrınızı aşağıdaki alanlara"
+" girin (veya GOOGLE_CLIENT_ID ve GOOGLE_CLIENT_SECRET'i ortamını"
+"za aktarın)."
 
 #: src/atbcmder/vfs/gdrive_vfs.py
 msgid ""
@@ -6175,11 +6177,11 @@ msgstr "Google OAuth İstemci Sırrı (veya GOOGLE_CLIENT_SECRET aracılığıyl
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
-msgstr "SonrakiDosyaya Git"
+msgstr "Sonraki Dosyaya Git"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:138
 msgid "GotoPrevFile"
-msgstr "ÖncekiDosyaya Git"
+msgstr "Önceki Dosyaya Git"
 
 msgid "Grant Access"
 msgstr "Erişim İzni Ver"
@@ -6236,7 +6238,7 @@ msgstr "Kategoriye göre grupla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:139
 msgid "GroupRename"
-msgstr "GrupYeniden Adlandır"
+msgstr "Çoklu Yeniden Adlandırma Grubu"
 
 #: src/atbcmder/ui/main_window.py:5531
 msgid "Grouping applied"
@@ -6304,7 +6306,7 @@ msgstr "Yardım – ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr "Altıgen (2)"
+msgstr "Onaltılık (2)"
 
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
@@ -6387,7 +6389,7 @@ msgstr "Ana makine gerekli."
 #: src/atbcmder/ui/connection_manager_dialog.py:126
 #: src/atbcmder/ui/network_connection_dialog.py:84
 msgid "Host:"
-msgstr "Ev sahibi:"
+msgstr "Sunucu:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:591
 msgid "Hotkey Context:"
@@ -6406,7 +6408,7 @@ msgstr "Bunu nasıl halletmek istiyorsun?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:147
 msgid "ICoConfig"
-msgstr "ICoYapılandırması"
+msgstr "Simge Yapılandırması"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:241
 msgid "Icon Configuration"
@@ -6569,7 +6571,7 @@ msgstr "Giriş Dosyası:"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:95
 msgid "Insensitive"
-msgstr "Duyarsız"
+msgstr "Büyük/küçük harfe duyarsız"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:244
 msgid "Insert File Entry"
@@ -6577,11 +6579,11 @@ msgstr "Dosya Girişi Ekle"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:163
 msgid "Insert into Directory Hotlist"
-msgstr "Dizin Erişim Listesine Ekle"
+msgstr "Sık kullanılan klasörlere ekle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:150
 msgid "InsertFileEntry"
-msgstr "Dosya Girişini Ekle"
+msgstr "Dosya Girişi Ekle"
 
 msgid "Insights & Recommendations:"
 msgstr "Analizler ve Öneriler:"
@@ -6656,7 +6658,7 @@ msgstr "Dahili komut"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
-msgstr "Dahili Görüntüleyici"
+msgstr "Dahili Görüntüleyiciyi Aç"
 
 msgid "Invalid Destination"
 msgstr "Geçersiz Hedef"
@@ -6779,7 +6781,7 @@ msgstr "Etiket:"
 #: src/atbcmder/ui/options/page_language.py:50
 #: src/atbcmder/ui/options/page_language.py:16
 msgid "Language"
-msgstr "lisan "
+msgstr "Dil"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:236
 msgid "Language selection"
@@ -6856,7 +6858,7 @@ msgstr "Ayrılma Tarihi"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
-msgstr "Sol Açık Sürücüler"
+msgstr "Sürücü listesi (sol panel)"
 
 msgid "Left Size"
 msgstr "Sol Boyut"
@@ -7044,11 +7046,11 @@ msgstr "Favori Sekmelerden sekmeleri yükle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:158
 msgid "LoadSelectionFromFile"
-msgstr "SelectionFromFile'ı Yükle"
+msgstr "Seçimi Dosyadan Yükle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:160
 msgid "LoadTabs"
-msgstr "Yükleme Sekmeleri"
+msgstr "Sekmeleri Dosyadan Yükle"
 
 msgid "Loaded %1 applications."
 msgstr "%1 uygulama yüklendi."
@@ -7129,7 +7131,7 @@ msgstr "Günlük penceresi temizlendi"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:161
 msgid "LogCmdLineParameters"
-msgstr "LogCmdLineParametreler"
+msgstr "Komut Satırı Parametrelerini Günlüğe Kaydet"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:256
 msgid "Logging Setup"
@@ -7181,7 +7183,7 @@ msgstr "MD5:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
-msgstr "Ana Sayfa"
+msgstr "Ana pencere"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
@@ -7207,7 +7209,7 @@ msgstr "Ağ Sürücüsüne Bağlan"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr "işaret"
+msgstr "İşaretle"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
@@ -7254,35 +7256,35 @@ msgstr "Grubu desene göre işaretle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:171
 msgid "MarkEverything"
-msgstr "Herşeyi İşaretle"
+msgstr "Herşeyi Seç"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:172
 msgid "MarkExtension check"
-msgstr "MarkExtension kontrolü"
+msgstr "Uzantıya Göre Seç (Kontrol Et)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:173
 msgid "MarkExtension uncheck"
-msgstr "MarkExtension'ın işaretini kaldırın"
+msgstr "Uzantıya göre seç (İşareti kaldır)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:177
 msgid "MarkMarkAll minus"
-msgstr "MarkMarkTüm eksi"
+msgstr "Tüm Öğelerin Seçimini Kaldır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:178
 msgid "MarkMarkAll plus"
-msgstr "MarkMarkTüm artı"
+msgstr "Tüm Öğeleri Seç"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkMarkGroup"
-msgstr "MarkMarkGroup"
+msgstr "Grup Seç"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:182
 msgid "MarkUnMarkAll"
-msgstr "İşaretleİşareti KaldırTümünü"
+msgstr "Tüm Öğelerin Seçimini Kaldır"
 
 #: src/atbcmder/ui/quick_search_overlay.py:43
 msgid "Match Beginning"
-msgstr "Maç Başlangıcı"
+msgstr "Başlangıcı eşleştir"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:67
 #: src/atbcmder/ui/universal_viewer/search_bar.py:176
@@ -7290,15 +7292,15 @@ msgstr "Maç Başlangıcı"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr "Maç Durumu"
+msgstr "Büyük/küçük harf eşleştir"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
-msgstr "Maç Bitişi"
+msgstr "Sonu eşleştir"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:275
 msgid "Match Pattern"
-msgstr "Maç Deseni"
+msgstr "Desenle eşleştir"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Match beginning of filename"
@@ -7322,11 +7324,11 @@ msgstr "Yalnızca tam kelimeleri eşleştir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:183
 msgid "MatchInSelection"
-msgstr "MatchInSelection"
+msgstr "Seçimde Eşleştir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:184
 msgid "MatchPattern"
-msgstr "Eşleştirme Deseni"
+msgstr "Desenle eşleştir"
 
 msgid "Matched modification time"
 msgstr "Eşleşen değişiklik zamanı"
@@ -7398,7 +7400,7 @@ msgstr "Bellek (RAM)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:242
 msgid "Menu"
-msgstr "Menü F9"
+msgstr "Menü"
 
 #: src/atbcmder/ui/copy_dialog.py:150
 #: src/atbcmder/ui/options/page_operations.py:47
@@ -7473,7 +7475,7 @@ msgstr "Son olarak değiştirildi:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:103
 msgid "Modified:"
-msgstr "Değişiklik yap"
+msgstr "Değiştirilme:"
 
 msgid ""
 "Monitor real-time CPU, RAM, and network status in the toolbar ca"
@@ -7506,7 +7508,7 @@ msgstr "Fare Seçenekleri"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:189
 msgid "MouseOptions"
-msgstr "FareSeçenekleri"
+msgstr "Fare Seçenekleri"
 
 #: src/atbcmder/ui/main_window.py:1203 src/atbcmder/ui/main_window.py:1980
 #: src/atbcmder/ui/main_window.py:3146 src/atbcmder/ui/main_window.py:3346
@@ -7897,7 +7899,7 @@ msgstr "Tarihte Sonraki"
 #: src/atbcmder/ui/editor/replace_bar.py:285
 #: src/atbcmder/ui/editor/replace_bar.py:305
 msgid "Next match (F3)"
-msgstr "Sonraki maç (F3)"
+msgstr "Sonraki eşleşme (F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:204
 msgid "Next tab"
@@ -7924,15 +7926,15 @@ msgstr "Sonraki ▶"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
-msgstr "SonrakiAlan"
+msgstr "Sonraki Alana Git"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:203
 msgid "NextSelected"
-msgstr "SonrakiSeçili"
+msgstr "Sonraki Seçilen Öğeye Git"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:206
 msgid "NextView"
-msgstr "Sonraki Görünüm"
+msgstr "Sonraki Görünüm Moduna Geç"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:988
@@ -8129,7 +8131,7 @@ msgstr "Parça seçilmedi"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
-msgstr "Filtre Yok"
+msgstr "Dosya Filtresini Temizle"
 
 msgid "Nominal"
 msgstr "Normal"
@@ -8617,7 +8619,7 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:152
 #: src/atbcmder/ui/split_link_dlg.py:344
 msgid "Operation"
-msgstr "Operasyon"
+msgstr "İşlem"
 
 #: src/atbcmder/ui/main_window.py:3448
 msgid "Operation Failed"
@@ -8665,11 +8667,11 @@ msgstr "İşlemler İzleyici"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:215
 msgid "OperationsConfig"
-msgstr "Operasyon Yapılandırması"
+msgstr "Dosya İşlemleri Yapılandırması"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:217
 msgid "OperationsPanel"
-msgstr "Operasyon Paneli"
+msgstr "Operasyon Panelini Görüntüle"
 
 #: src/atbcmder/ui/archive_dlg.py:251 src/atbcmder/ui/archive_dlg.py:285
 #: src/atbcmder/ui/archive_dlg.py:474
@@ -8688,47 +8690,47 @@ msgstr "Seçenekler"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:225
 msgid "OptionsDirectory SortCheck"
-msgstr "Seçenekler Dizin Sıralama Kontrolü"
+msgstr "Dizin Sıralamasını Yapılandırma"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:229
 msgid "OptionsFileHotlist"
-msgstr "SeçeneklerDosyaHotlist"
+msgstr "Sık kullanılan dosyaları yapılandır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:235
 msgid "OptionsIgnoreList"
-msgstr "SeçenekYoksayListesi"
+msgstr "Yoksay Listesini Yapılandır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
-msgstr "SeçeneklerSolPanel"
+msgstr "Sol Paneli Yapılandır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:240
 msgid "OptionsMisc"
-msgstr "SeçeneklerÇeşitli"
+msgstr "Çeşitli Seçenekleri Yapılandırma"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:241
 msgid "OptionsPanel"
-msgstr "SeçeneklerPanel"
+msgstr "Panelleri Yapılandır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:243
 msgid "OptionsPreview"
-msgstr "SeçeneklerÖnizleme"
+msgstr "Önizlemeyi Yapılandır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:244
 msgid "OptionsRightPanel"
-msgstr "SeçeneklerSağPanel"
+msgstr "Sağ Paneli Yapılandır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:245
 msgid "OptionsTabs"
-msgstr "SeçeneklerSekmeler"
+msgstr "Sekmeleri Yapılandır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:248
 msgid "OptionsTree"
-msgstr "SeçeneklerAğaç"
+msgstr "Ağaç Görünümünü Yapılandır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:249
 msgid "OptionsView"
-msgstr "SeçeneklerGörünüm"
+msgstr "Görünüm Seçeneklerini Yapılandır"
 
 msgid "Orange"
 msgstr "Turuncu"
@@ -8808,7 +8810,7 @@ msgid "PID"
 msgstr "PID"
 
 msgid "Pack"
-msgstr "Paket"
+msgstr "Paketle"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"
@@ -8870,7 +8872,7 @@ msgstr "Sayfa Boyutu (Sayfa 1):"
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
 msgid "Parameters:"
-msgstr "Değişkenler:"
+msgstr "Parametreler:"
 
 msgid "Parent Directory"
 msgstr "Ana Dizin"
@@ -8948,10 +8950,10 @@ msgid "Paths"
 msgstr "Yollar"
 
 msgid "Pattern"
-msgstr "Desen"
+msgstr "Kalıp"
 
 msgid "Pattern:"
-msgstr "Desen:"
+msgstr "Kalıp:"
 
 #: src/atbcmder/ui/dialogs.py:96 src/atbcmder/ui/dialogs.py:123
 #: src/atbcmder/ui/dialogs.py:201
@@ -8968,7 +8970,7 @@ msgstr "İzlemeyi Duraklat"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:253
 msgid "PauseCopy"
-msgstr "Kopyalamayı Duraklat"
+msgstr "Kopyalama İşlemini Duraklat"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:367
 msgid "Paused"
@@ -9021,7 +9023,7 @@ msgstr "Yerleştirme:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:285
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:384
 msgid "Play"
-msgstr "Oyna"
+msgstr "Oynat"
 
 #: src/atbcmder/ui/main_window.py:2885
 #: src/atbcmder/ui/audio_player_dialog.py:190
@@ -9173,11 +9175,11 @@ msgstr "Önceki (P)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:255
 msgid "PrevField"
-msgstr "ÖncekiAlan"
+msgstr "Önceki Alana Git"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:258
 msgid "PrevView"
-msgstr "ÖncekiGörünüm"
+msgstr "Önceki Görünüm Moduna Geç"
 
 #: src/atbcmder/ui/options/page_toolbar.py:76
 msgid "Preview"
@@ -9250,7 +9252,7 @@ msgstr "Önceki öğenin saklandığı yer: %s"
 #: src/atbcmder/ui/editor/replace_bar.py:283
 #: src/atbcmder/ui/editor/replace_bar.py:303
 msgid "Previous match (Shift+F3)"
-msgstr "Önceki maç (Shift+F3)"
+msgstr "Önceki eşleşme (Shift+F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:256
 msgid "Previous tab"
@@ -9284,7 +9286,7 @@ msgid "Private Key:"
 msgstr "Özel Anahtar:"
 
 msgid "Pro"
-msgstr "Profesyonel"
+msgstr "Pro"
 
 msgid "Process Name"
 msgstr "Süreç Adı"
@@ -9443,19 +9445,19 @@ msgstr "Hızlı görünüm (önizleme)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:262
 msgid "QuickFilter checkAll"
-msgstr "Hızlı Filtre kontrolüTümü"
+msgstr "Hızlı Filtre: Tümünü Kontrol Et"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:263
 msgid "QuickFilter uncheckAll"
-msgstr "QuickFilter işaretini kaldırTümü"
+msgstr "Hızlı Filtre: Tümünün İşaretini Kaldır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:266
 msgid "QuickSearch checkAll"
-msgstr "Hızlı Arama checkTümü"
+msgstr "Hızlı Arama: Tümünü Kontrol Et"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:267
 msgid "QuickSearch uncheckAll"
-msgstr "Hızlı Arama Tümünün işaretini kaldırın"
+msgstr "Hızlı Arama: Tümünün İşaretini Kaldır"
 
 msgid "RAM"
 msgstr "RAM"
@@ -9591,7 +9593,7 @@ msgstr "Aktif Paneli Yenile"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:164
 msgid "Refresh Directory Hotlist"
-msgstr "Dizin Etkin Listesini Yenile"
+msgstr "Sık kullanılan klasörleri yenile"
 
 msgid "Refresh Interval"
 msgstr "Yenileme Aralığı"
@@ -9631,7 +9633,7 @@ msgstr "Paneli yenile"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:271
 msgid "RefreshNoClear"
-msgstr "YenileHayırTemizle"
+msgstr "Seçimi Temizlemeden Yenile"
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:75
 #: src/atbcmder/ui/universal_viewer/search_bar.py:180
@@ -9646,7 +9648,7 @@ msgstr "Normal İfade"
 
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "Relative"
-msgstr "akraba"
+msgstr "Göreli"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
 msgid "Relative Path"
@@ -9654,7 +9656,7 @@ msgstr "Göreli Yol"
 
 #: src/atbcmder/ui/main_window.py:1797
 msgid "Release &Notes"
-msgstr "Sürüm veNotlar"
+msgstr "Sürüm &Notları"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:71
 msgid "Reload"
@@ -9723,14 +9725,14 @@ msgstr "Kaldır"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:315
 msgid "Remove Irrelevant Hotlist Entries"
-msgstr "İlgisiz Erişim Listesi Girişlerini Kaldır"
+msgstr "Artık var olmayan klasörleri sık kullanılanlardan kaldır"
 
 msgid "Remove Watermark"
 msgstr "Filigranı Kaldır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
-msgstr "İlgisiz dizin sıcak listesini kaldırın"
+msgstr "Artık var olmayan klasörleri sık kullanılanlardan kaldır"
 
 #: src/atbcmder/ui/main_window.py:1219 src/atbcmder/ui/main_window.py:1990
 #: src/atbcmder/ui/dialogs.py:251 src/atbcmder/ui/dialogs.py:303
@@ -9789,7 +9791,7 @@ msgstr "Seçilen dosyayı veya klasörü yerinde yeniden adlandırın."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
-msgstr "NoDialog'u yeniden adlandır"
+msgstr "Dosyayı Yerinde Yeniden Adlandırın"
 
 #: src/atbcmder/ui/editor/status_bar.py:138
 #: src/atbcmder/ui/editor/status_bar.py:376
@@ -9918,7 +9920,7 @@ msgstr "Pencereyi geri yükle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:274
 msgid "RestoreSelection"
-msgstr "Seçimi Geri Yükle"
+msgstr "Önceki Seçimi Geri Yükle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:275
 msgid "RestoreTabs"
@@ -9973,7 +9975,7 @@ msgstr "Ters sıralama düzeni"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:277
 msgid "ReverseOrder"
-msgstr "Ters Sıralama"
+msgstr "Ters Sıralama Düzeni"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:282
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
@@ -9991,7 +9993,7 @@ msgstr "Doğru Tarih"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
-msgstr "Sağ Açık Sürücüler"
+msgstr "Sürücü listesi (sağ panel)"
 
 msgid "Right Size"
 msgstr "Doğru Boyut"
@@ -10118,8 +10120,8 @@ msgid ""
 "SMB connection requires a share name in path (e.g. smb://host/Sh"
 "areName)"
 msgstr ""
-"SMB bağlantısı, yolda bir paylaşım adı gerektirir (ör. smb://Ana"
-" Bilgisayar/PaylaşımAdı)"
+"SMB bağlantısı, yolda bir paylaşım adı gerektirir (ör. smb://sun"
+"ucu/PaylaşımAdı)"
 
 msgid "SSH host key rejected for %s. Connection aborted."
 msgstr "%s için SSH ana makine anahtarı reddedildi. Bağlantı iptal edildi."
@@ -10313,7 +10315,7 @@ msgstr "Kodlamayla Kaydet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:286
 msgid "SaveCommandLine"
-msgstr "Komut Satırını Kaydet"
+msgstr "Komut Satırı Geçmişini Kaydet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:287
 msgid "SaveFilePosition"
@@ -10321,15 +10323,15 @@ msgstr "Dosya Konumunu Kaydet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:288
 msgid "SaveSelection"
-msgstr "Seçimi Kaydet"
+msgstr "Mevcut Seçimi Kaydet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:289
 msgid "SaveSelectionToFile"
-msgstr "SeçimiDosyaya Kaydet"
+msgstr "Seçimi Dosyaya Kaydet"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:291
 msgid "SaveTabs"
-msgstr "Kaydetme Sekmeleri"
+msgstr "Tüm Sekmeleri Kaydet"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
@@ -10550,11 +10552,11 @@ msgstr "Arama:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:294
 msgid "SearchInNext"
-msgstr "SearchInNext"
+msgstr "Sonraki Öğede Ara"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:295
 msgid "SearchInPrev"
-msgstr "SearchInPrev"
+msgstr "Önceki Öğede Ara"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
@@ -10664,9 +10666,9 @@ msgid ""
 " star icon above the panel, or press %s to quickly bookmark and "
 "jump to frequently used directories."
 msgstr ""
-"Menü çubuğundan Komutlar → Dizin Erişim Listesi'ni seçin, paneli"
-"n üzerindeki yıldız simgesine tıklayın veya sık kullanılan dizin"
-"lere hızla yer işareti koymak ve atlamak için %s tuşuna basın."
+"Menü çubuğundan Komutlar → Sık Kullanılan Klasörler'i seçin, pan"
+"elin üstündeki yıldıza tıklayın veya sık kullandığınız klasörler"
+"i hızla kaydedip açmak için %s tuşuna basın."
 
 msgid ""
 "Select Commands → Go to Parent Directory from the menu bar, pres"
@@ -10963,11 +10965,11 @@ msgid "Select the target directory on the right"
 msgstr "Sağdaki hedef dizini seçin"
 
 msgid "SelectAll"
-msgstr "Tümünü Seç"
+msgstr "Tüm Dosyaları Seç"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 msgid "SelectSave"
-msgstr "Kaydet'i seçin"
+msgstr "Seçim Durumunu Kaydet"
 
 #: src/atbcmder/ui/main_window.py:5613
 msgid "Selected"
@@ -11057,11 +11059,11 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
-msgstr "E-postayla Gönder"
+msgstr "Seçilenleri E-postayla Gönder"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:94
 msgid "Sensitive"
-msgstr "Hassas"
+msgstr "Büyük/küçük harfe duyarlı"
 
 #: src/atbcmder/ui/options/page_toolbar.py:239
 msgid "Separator"
@@ -11167,47 +11169,47 @@ msgstr "Tüm Dosya Özelliklerini Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:302
 msgid "SetBookmarks"
-msgstr "Yer İmlerini Ayarla"
+msgstr "Yer İşaretlerini Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:304
 msgid "SetExportCommand"
-msgstr "SetExportCommand"
+msgstr "Dışa Aktarma Komutunu Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:307
 msgid "SetHomeDir"
-msgstr "SetHomeDir"
+msgstr "Ana Dizini Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:308
 msgid "SetImportCommand"
-msgstr "SetImportCommand"
+msgstr "İçe Aktarma Komutunu Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:309
 msgid "SetLocale"
-msgstr "Yerel Ayarla"
+msgstr "Uygulama Yerel Ayarını Ayarlayın"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:310
 msgid "SetMarkSelection"
-msgstr "SetMarkSelection"
+msgstr "İşaret Seçimini Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:311
 msgid "SetNewDir"
-msgstr "Yeni Dizini Ayarla"
+msgstr "Yeni Dizin Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:312
 msgid "SetPath"
-msgstr "Yol Ayarla"
+msgstr "Yolu Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:313
 msgid "SetPathFromHistory"
-msgstr "SetPathFromHistory"
+msgstr "Geçmişten Yolu Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:314
 msgid "SetPathFromPanel"
-msgstr "PathFromPanel'ı Ayarla"
+msgstr "Panelden Yolu Ayarla"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:315
 msgid "SetRelativePath"
-msgstr "GöreliYolu Ayarla"
+msgstr "Göreli Yolu Ayarla"
 
 #: src/atbcmder/ui/checksum_dlg.py:80 src/atbcmder/ui/checksum_dlg.py:257
 msgid "Settings"
@@ -11222,7 +11224,7 @@ msgid "Setup Plugins"
 msgstr "Eklentileri Kur"
 
 msgid "Share"
-msgstr "Paylaş"
+msgstr "Pay"
 
 #: src/atbcmder/ui/network_connection_dialog.py:158
 msgid "Share Name Required"
@@ -11242,7 +11244,7 @@ msgstr "Kısayol Çakışması"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:316
 msgid "ShortcutBar"
-msgstr "Kısayol Çubuğu"
+msgstr "Kısayol Çubuğunu Göster"
 
 #: src/atbcmder/ui/main_window.py:1243
 msgid "Show &File Properties"
@@ -11326,7 +11328,7 @@ msgstr "Dizin Geçmişini Göster"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:158
 msgid "Show Directory Hotlist"
-msgstr "Dizin Erişim Listesini Göster"
+msgstr "Sık kullanılan klasörleri göster"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:414
 msgid "Show Directory Tree Panel"
@@ -11537,7 +11539,7 @@ msgstr "Dizin geçmişini göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:64
 msgid "Show directory hotlist"
-msgstr "Dizin etkin listesini göster"
+msgstr "Sık kullanılan klasörleri göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:75
 msgid "Show drive list"
@@ -11618,7 +11620,7 @@ msgstr "Yalnızca bir tarafta bulunan yetim dosyaları göster"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
-msgstr "Hotlist açılır penceresinde yolu göster"
+msgstr "Sık kullanılanlar menüsünde yolu göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:347
 msgid "Show system info"
@@ -11680,19 +11682,19 @@ msgstr "Göster:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:318
 msgid "ShowCheckBoxes"
-msgstr "Kontrol Kutularını Göster"
+msgstr "Onay Kutularını Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:320
 msgid "ShowContextMenu"
-msgstr "Bağlam Menüsünü Göster"
+msgstr "İçerik Menüsünü Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:321
 msgid "ShowCopyDialog"
-msgstr "KopyalaDialog'u Göster"
+msgstr "Kopyalama İletişim Kutusunu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:322
 msgid "ShowCustomFieldsDialog"
-msgstr "Özel Alanları Göster İletişim Kutusu"
+msgstr "Özel Alanlar İletişim Kutusunu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:323
 msgid "ShowDifferences"
@@ -11700,7 +11702,7 @@ msgstr "Farklılıkları Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:326
 msgid "ShowExtendedByPattern"
-msgstr "ShowExtulatedByPattern"
+msgstr "Genişletilmiş Seçimi Desene Göre Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:327
 msgid "ShowExtendedView"
@@ -11716,7 +11718,7 @@ msgstr "Klasör Bilgilerini Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:331
 msgid "ShowHorizontalTab"
-msgstr "Yatay Sekmeyi Göster"
+msgstr "Yatay Sekmeleri Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:334
 msgid "ShowMessage"
@@ -11724,11 +11726,11 @@ msgstr "Mesajı Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:335
 msgid "ShowMouseMessage"
-msgstr "FareMesajını Göster"
+msgstr "Fare Mesajını Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:336
 msgid "ShowMoveDialog"
-msgstr "ShowMoveDialog'u göster"
+msgstr "Taşıma İletişim Kutusunu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:337
 msgid "ShowNewTabDialog"
@@ -11736,15 +11738,15 @@ msgstr "Yeni Sekme İletişim Kutusunu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:338
 msgid "ShowOptions"
-msgstr "Seçenekleri Göster"
+msgstr "Seçenekler İletişim Kutusunu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:339
 msgid "ShowPanel"
-msgstr "Gösteri Paneli"
+msgstr "Paneli Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:340
 msgid "ShowPath"
-msgstr "Gösteri Yolu"
+msgstr "Yolu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:341
 msgid "ShowProgressBar"
@@ -11752,11 +11754,11 @@ msgstr "İlerleme Çubuğunu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:343
 msgid "ShowRenameDialog"
-msgstr "GösterYeniden AdlandırDialog"
+msgstr "Yeniden Adlandırma İletişim Kutusunu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:345
 msgid "ShowString"
-msgstr "ShowString"
+msgstr "Dizeyi Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:348
 msgid "ShowTabBar"
@@ -11764,7 +11766,7 @@ msgstr "Sekme Çubuğunu Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:351
 msgid "ShowTreePanel"
-msgstr "ShowTreePanel"
+msgstr "Ağaç Panelini Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:352
 msgid "ShowVerticalTabs"
@@ -11892,7 +11894,7 @@ msgstr "Azalan Sıralama"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:165
 msgid "Sort Directory Hotlist"
-msgstr "Dizin Etkin Listesini Sırala"
+msgstr "Sık kullanılan klasörleri sırala"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:453
 msgid "Sort Folders First"
@@ -11989,7 +11991,7 @@ msgstr "Sırala..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:353
 msgid "SortBy"
-msgstr "Sıralama ölçütü"
+msgstr "Sırala..."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:355
 msgid "SortByByDefault"
@@ -12002,7 +12004,7 @@ msgstr "Sıralanmış"
 #: src/atbcmder/ui/options/page_fileview.py:111
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Sorting"
-msgstr "Sınıflandır"
+msgstr "Sıralama"
 
 #: src/atbcmder/ui/main_window.py:5513
 msgid "Sorting applied"
@@ -12081,7 +12083,7 @@ msgstr "Dosya bölünüyor..."
 
 #: src/atbcmder/ui/main_window.py:2996 src/atbcmder/ui/main_window.py:3004
 msgid "Spotlight Search"
-msgstr "Gündem Araması"
+msgstr "Spotlight Araması"
 
 #: src/atbcmder/ui/main_window.py:3017
 msgid "Spotlight Search – %d result(s)"
@@ -12175,7 +12177,7 @@ msgstr "Kopyalama İşlemini Durdurun"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
-msgstr "Kopyalamayı Durdur"
+msgstr "Kopyalama İşlemini Durdurun"
 
 msgid "Stopping operation…"
 msgstr "Operasyon durduruluyor…"
@@ -12188,7 +12190,7 @@ msgstr "Depolama Birimleri"
 
 #: src/atbcmder/ui/archive_dlg.py:276 src/atbcmder/ui/archive_dlg.py:465
 msgid "Store"
-msgstr "Mağaza"
+msgstr "Sıkıştırmasız"
 
 msgid "StoreKit unavailable in this environment"
 msgstr "StoreKit bu ortamda kullanılamıyor"
@@ -12221,7 +12223,7 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
-msgstr "DizedenDosyaya"
+msgstr "Dizeyi Dosyaya Yaz"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:98
 msgid "Subject:"
@@ -12383,11 +12385,11 @@ msgstr "Hedef dizini kaynakla senkronize edin"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:372
 msgid "SyncDirList"
-msgstr "Senkronizasyon Dizini Listesi"
+msgstr "Dizin Listesini Senkronize Et"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:375
 msgid "SyncWithExternal"
-msgstr "Harici İle Senkronizasyon"
+msgstr "Harici Araçla Senkronize Et"
 
 msgid "Synchronization Completed"
 msgstr "Senkronizasyon Tamamlandı"
@@ -12525,16 +12527,18 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
-msgstr "KUYRUK"
+msgstr "İZLEME"
 
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "'%s' sekmesi kilitli. Gerçekten kapatmak istiyor musun?"
 
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Sekme (anahtar paneli), Ctrl+R (yenile), Ctrl+D (hotlist)"
+msgstr ""
+"Tab (panel değiştir), Ctrl+R (yenile), Ctrl+D (sık kullanılan kl"
+"asörler)"
 
 msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Sekme (anahtar paneli), ⌘R (yenileme), ⌘D (hotlist)"
+msgstr "Tab (panel değiştir), ⌘R (yenile), ⌘D (sık kullanılan klasörler)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -12571,11 +12575,11 @@ msgstr "Tablolar ve Görünümler"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:376
 msgid "TabsList"
-msgstr "SekmelerListesi"
+msgstr "Sekme Listesini Göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:377
 msgid "TabsPopup"
-msgstr "SekmelerAçılır Pencere"
+msgstr "Sekmeler Açılır Penceresini Göster"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Tag"
@@ -12588,11 +12592,11 @@ msgstr "Etiket Genişlet"
 #: src/atbcmder/ui/universal_viewer/dialog.py:99
 #: src/atbcmder/ui/universal_viewer/dialog.py:165
 msgid "Tail (F5)"
-msgstr "Kuyruk (F5)"
+msgstr "Sonu izle (F5)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:252
 msgid "Tail mode active (auto-refresh)"
-msgstr "Kuyruk modu etkin (otomatik yenileme)"
+msgstr "İzleme modu etkin (otomatik yenileme)"
 
 msgid ""
 "Take a quick 2-minute tour to learn the essential dual-panel ope"
@@ -12640,7 +12644,7 @@ msgstr "İşlemi Sonlandır (SIGTERM)"
 #: src/atbcmder/ui/network_connection_dialog.py:182
 #: src/atbcmder/core/commands/dummy_i18n.py:380
 msgid "Test"
-msgstr "testi"
+msgstr "Test et"
 
 #: src/atbcmder/ui/main_window.py:4108 src/atbcmder/ui/main_window.py:4115
 #: src/atbcmder/ui/main_window.py:4122
@@ -12862,7 +12866,7 @@ msgid "Thumbnails view"
 msgstr "Küçük resimler görünümü"
 
 msgid "Tiled"
-msgstr "kiremitli"
+msgstr "Döşeme"
 
 msgid "Tiled Anti-Copy"
 msgstr "Döşenmiş Kopyalama Önleme"
@@ -12962,7 +12966,7 @@ msgstr "Araç Çubuğunda Sistem Durumunu Değiştir"
 #: src/atbcmder/ui/universal_viewer/dialog.py:100
 #: src/atbcmder/ui/universal_viewer/dialog.py:166
 msgid "Toggle Tail Mode (F5)"
-msgstr "Kuyruk Modunu Değiştir (F5)"
+msgstr "Dosya sonunu izlemeyi aç/kapat (F5)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:90
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
@@ -13044,15 +13048,15 @@ msgstr "Sekme çubuğunu değiştir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:383
 msgid "ToggleHidden"
-msgstr "GeçişGizli"
+msgstr "Gizli Dosyaları Değiştir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:384
 msgid "ToggleShowHide"
-msgstr "GösterGizle'yi aç/kapat"
+msgstr "Dosyaları Göster/Gizle seçeneğini etkinleştirin"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:385
 msgid "ToolBar"
-msgstr "Araç Çubuğu"
+msgstr "Araç Çubuğunu Göster"
 
 #: src/atbcmder/ui/options/page_toolbar.py:153
 #: src/atbcmder/ui/options/page_toolbar.py:602
@@ -13065,7 +13069,7 @@ msgstr "Araç çubuğu özelleştirmesi"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:386
 msgid "ToolbarRestoreDefault"
-msgstr "Araç ÇubuğuRestoreDefault"
+msgstr "Varsayılan Araç Çubuğunu Geri Yükle"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:93
 #: src/atbcmder/ui/options/page_viewer.py:16
@@ -13196,7 +13200,7 @@ msgstr "Ağaç görünümü menüsü yapılandırması henüz mevcut değil."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:388
 msgid "TreeList refresh"
-msgstr "Ağaç Listesi yenileme"
+msgstr "Ağaç Listesini Yenile"
 
 msgid "Trial Expired - Buy Pro"
 msgstr "Deneme Süresi Sona Erdi - Pro Satın Alın"
@@ -13282,7 +13286,7 @@ msgstr "Son Seçimi Geri Al"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
-msgstr "Seçimi Geri Al"
+msgstr "Son Seçimi Geri Al"
 
 msgid "Unencrypted Credentials Warning"
 msgstr "Şifrelenmemiş Kimlik Bilgileri Uyarısı"
@@ -13389,11 +13393,11 @@ msgid "Unmark group by pattern"
 msgstr "Desene göre grubun işaretini kaldır"
 
 msgid "UnmarkAll"
-msgstr "Tümünün işaretini kaldır"
+msgstr "Tüm Öğelerin Seçimini Kaldır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 msgid "UnmarkEverything"
-msgstr "Her Şeyin İşaretini Kaldır"
+msgstr "Her Şeyin Seçimini Kaldır"
 
 msgid "Unpack archive contents into the active or opposite panel."
 msgstr "Arşiv içeriğini aktif veya karşı panele açın."
@@ -13434,8 +13438,9 @@ msgid ""
 "Update downloaded successfully. Do you want to install it now?\n"
 "(Please restart ATBCmder manually after installation)"
 msgstr ""
-"Güncelleme başarıyla indirildi. Şimdi yüklemek istiyor musunuz?\\\\n(Lütfen kurulumdan sonra ATBCmder'ı manuel olarak yeniden ba"
-"şlatın)"
+"Güncelleme başarıyla indirildi. Şimdi yüklemek istiyor musunuz?"
+"\n(Lütfen kurulumdan sonra ATBCmder'ı manuel olarak yeniden başl"
+"atın)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:266
 msgid ""
@@ -13695,7 +13700,7 @@ msgstr "Görünüm — İşleyici Bulunamadı"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:402
 msgid "ViewAllImages"
-msgstr "Tüm Resimleri Görüntüle"
+msgstr "Tüm Görselleri Görüntüle"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:403
 msgid "ViewFileDetails"
@@ -13706,7 +13711,7 @@ msgstr "Dosya Ayrıntılarını Görüntüle"
 #: src/atbcmder/ui/universal_viewer/dialog.py:74
 #: src/atbcmder/ui/universal_viewer/dialog.py:156
 msgid "Viewer"
-msgstr "Göster"
+msgstr "Görüntüleyici"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:250
 msgid "Viewer configuration"
@@ -14081,7 +14086,7 @@ msgstr "Uzaklaştır"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:416
 msgid "ZoomReset"
-msgstr "YakınlaştırmaSıfırla"
+msgstr "Yakınlaştırmayı Sıfırla"
 
 msgid "[Comparison incomplete: %d paths could not be read]"
 msgstr "[Karşılaştırma tamamlanmadı: %d yol okunamadı]"
@@ -14124,7 +14129,7 @@ msgid "cd: directory not found: %s"
 msgstr "cd: dizin bulunamadı: %s"
 
 msgid "days"
-msgstr "günler"
+msgstr "gün"
 
 msgid "download failed"
 msgstr "indirme başarısız oldu"
@@ -15963,7 +15968,7 @@ msgstr "Gizli araç çubuğu düğmelerini göster"
 
 #: src/atbcmder/ui/main_window_navigation.py:113
 msgid "Added to Directory Hotlist: %s"
-msgstr "Dizin sık kullanılanlarına eklendi: %s"
+msgstr "Sık kullanılan klasörlere eklendi: %s"
 
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."

@@ -32,7 +32,7 @@ from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets
 
 _log = logging.getLogger(__name__)
 
@@ -315,7 +315,7 @@ class DocumentPanel(BaseViewerPanel):
             "QFrame#ErrorBanner { background-color: #fff3cd; border-bottom: 1px solid #ffeeba; padding: 4px; }"
         )
         banner_layout = QHBoxLayout(self.error_banner)
-        banner_layout.setContentsMargins(8, 4, 8, 4)
+        banner_layout.setContentsMargins(*insets("md", "xs"))
         self.error_label = QLabel(self.error_banner)
         self.error_label.setStyleSheet("color: #856404; font-weight: 500;")
         banner_layout.addWidget(self.error_label)

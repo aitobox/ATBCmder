@@ -35,7 +35,7 @@ from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 from .spreadsheet_panel import VirtualSpreadsheetModel
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 
@@ -256,7 +256,7 @@ class SqlitePanel(BaseViewerPanel):
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("SqliteErrorBanner")
         eb_layout = QHBoxLayout(self.error_banner)
-        eb_layout.setContentsMargins(12, 6, 12, 6)
+        eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
@@ -270,8 +270,8 @@ class SqlitePanel(BaseViewerPanel):
         # Left panel: Search filter + Tables & Views List
         left_widget = QWidget(self.splitter)
         left_layout = QVBoxLayout(left_widget)
-        left_layout.setContentsMargins(8, 8, 4, 8)
-        left_layout.setSpacing(6)
+        left_layout.setContentsMargins(*insets("md", "md", "xs", "md"))
+        left_layout.setSpacing(space("sm"))
 
         self.left_header = QLabel(tr("Tables & Views"), left_widget)
         left_layout.addWidget(self.left_header)
@@ -290,8 +290,8 @@ class SqlitePanel(BaseViewerPanel):
         # Right panel: Table data + DDL schema view
         right_widget = QWidget(self.splitter)
         right_layout = QVBoxLayout(right_widget)
-        right_layout.setContentsMargins(4, 8, 8, 8)
-        right_layout.setSpacing(6)
+        right_layout.setContentsMargins(*insets("xs", "md", "md", "md"))
+        right_layout.setSpacing(space("sm"))
 
         # Right top bar
         top_bar = QHBoxLayout()

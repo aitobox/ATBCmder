@@ -18,10 +18,17 @@ Parent Epic: #297 (Step 7 of 7). Low priority; items are partly opportunistic.
   playlist popup. #300 covered the other touched files. Content colours (slide/EPUB
   rendering) and the queue's "running" status colour stay as they are.
 
+- **Margins → spacing tokens (on-scale values, follow-up PR)**: `theme_metrics` gains
+  `space(step)`, `insets(...)` (CSS-style 1/2/4 steps in Qt's left, top, right, bottom order)
+  and a `none` step. Every `setContentsMargins` / `setSpacing` literal in `ui/` whose values
+  are all on the 4-point scale (0, 2, 4, 6, 8, 12, 16, 24) now uses them: 235 call sites in
+  66 files, with no visual change. `(0, 0, 0, 0)` and `setSpacing(0)` stay literal;
+  `code_viewer.py` is skipped because it binds a local named `space`.
+
 ## Not done (needs a design decision or new artwork)
-- **Margins → spacing tokens**: the tokens exist (#301). Values already on the scale could
-  be swapped mechanically without visual change, but the off-scale values (3, 5, 10, 14, 18,
-  20) need a visual review; left for opportunistic moves.
+- **Off-scale margins**: 41 `setContentsMargins` calls (mostly 10, 14, 20 px) and 28
+  `setSpacing` calls (mostly 10) are not on the scale; moving them changes the layout and
+  needs a visual review.
 - **@2x PNG icons**: the 24×24 legacy fallbacks need new @2x artwork or SVG replacements;
   upscaling would only blur them.
 
@@ -29,5 +36,6 @@ Parent Epic: #297 (Step 7 of 7). Low priority; items are partly opportunistic.
 - [x] Menu title mnemonics consistent (none) + translations
 - [x] fn hint verified and tested
 - [x] Accent blues in touched files follow the system accent
-- [ ] Margins to spacing tokens (opportunistic, follow-up)
+- [x] On-scale margins and spacing use the tokens
+- [ ] Off-scale margins (visual review)
 - [ ] @2x / SVG for legacy PNG icons (needs artwork, follow-up)

@@ -53,7 +53,7 @@ from .file_table_view import (  # noqa: F401
 )
 from .file_panel_tab import FilePanelTab
 from .file_panel_tabbar import ATBTabBar, DriveComboBox, DriveCornerContainer  # noqa: F401
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -176,7 +176,7 @@ class FilePanel(QWidget):
         # Drives/shortcuts bar
         self.drive_layout = QHBoxLayout()
         self.drive_layout.setContentsMargins(0, 0, 0, 0)
-        self.drive_layout.setSpacing(2)
+        self.drive_layout.setSpacing(space("xxs"))
         
         self.drive_combo = DriveComboBox(self)
         self.drive_combo.setObjectName("DriveComboBox")
@@ -291,8 +291,8 @@ class FilePanel(QWidget):
         # Container for background operation progress indicators (rightmost).
         self.bg_ops_container = QWidget(self)
         bg_ops_layout = QHBoxLayout(self.bg_ops_container)
-        bg_ops_layout.setContentsMargins(4, 0, 4, 0)
-        bg_ops_layout.setSpacing(2)
+        bg_ops_layout.setContentsMargins(*insets("xs", "none"))
+        bg_ops_layout.setSpacing(space("xxs"))
         self.bg_ops_container.setVisible(False)
         self.drive_layout.addWidget(self.bg_ops_container)
 
@@ -344,8 +344,8 @@ class FilePanel(QWidget):
             self._navigation_row.setObjectName("PanelNavigationRow")
             self._navigation_row.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             nav = QHBoxLayout(self._navigation_row)
-            nav.setContentsMargins(0, 2, 0, 2)
-            nav.setSpacing(2)
+            nav.setContentsMargins(*insets("none", "xxs"))
+            nav.setSpacing(space("xxs"))
             self._nav_overflow = OverflowController(self._navigation_row)
             self._header_theme = None
         buttons = (self.btn_edit_path, self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal)

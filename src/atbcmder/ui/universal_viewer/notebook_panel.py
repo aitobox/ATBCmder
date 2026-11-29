@@ -24,7 +24,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 
@@ -282,7 +282,7 @@ class NotebookPanel(BaseViewerPanel):
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("NotebookErrorBanner")
         eb_layout = QHBoxLayout(self.error_banner)
-        eb_layout.setContentsMargins(12, 6, 12, 6)
+        eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
@@ -292,8 +292,8 @@ class NotebookPanel(BaseViewerPanel):
         self.header_card = QFrame(self)
         self.header_card.setObjectName("NotebookHeaderCard")
         hc_layout = QHBoxLayout(self.header_card)
-        hc_layout.setContentsMargins(16, 8, 16, 8)
-        hc_layout.setSpacing(12)
+        hc_layout.setContentsMargins(*insets("xl", "md"))
+        hc_layout.setSpacing(space("lg"))
 
         self.kernel_badge = QLabel(self.header_card)
         hc_layout.addWidget(self.kernel_badge)

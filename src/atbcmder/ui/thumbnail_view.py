@@ -33,6 +33,7 @@ from .file_table_view import (
 )
 from .swipe_gesture_indicator import show_swipe_indicator
 from .trackpad_navigation import BACK
+from atbcmder.core.theme_metrics import space
 
 
 class ThumbnailView(QListView):
@@ -100,7 +101,7 @@ class ThumbnailView(QListView):
         self._apply_sizes(self._current_thumb_size)
         self.setWrapping(True)
         self.setWordWrap(True)
-        self.setSpacing(6)
+        self.setSpacing(space("sm"))
 
         # Batched layout helps ensure items render even with async model data
         self.setLayoutMode(QListView.LayoutMode.Batched)

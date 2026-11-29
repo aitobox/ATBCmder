@@ -69,7 +69,7 @@ from atbcmder.core.atbsys.schemas import (
 )
 from atbcmder.ui.system_tools.status_popup import format_rate_compact, get_threshold_color
 from atbcmder.utils.qt_utils import clear_layout, safe_disconnect, safe_qthread_cleanup
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -395,7 +395,7 @@ class SystemStatusPanel(QDialog):
         """Construct all monitor cards and tabular views."""
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(14, 14, 14, 14)
-        main_layout.setSpacing(12)
+        main_layout.setSpacing(space("lg"))
 
         # Header bar
         header_layout = QHBoxLayout()
@@ -434,7 +434,7 @@ class SystemStatusPanel(QDialog):
 
         # Top section grid: CPU & Memory cards
         top_grid = QGridLayout()
-        top_grid.setSpacing(12)
+        top_grid.setSpacing(space("lg"))
         top_grid.setColumnStretch(0, 1)
         top_grid.setColumnStretch(1, 1)
 
@@ -450,7 +450,7 @@ class SystemStatusPanel(QDialog):
 
         # Middle section: Disks & Network
         mid_grid = QGridLayout()
-        mid_grid.setSpacing(12)
+        mid_grid.setSpacing(space("lg"))
         mid_grid.setColumnStretch(0, 1)
         mid_grid.setColumnStretch(1, 1)
 
@@ -494,7 +494,7 @@ class SystemStatusPanel(QDialog):
         box.setObjectName("appsSection")
         layout = QVBoxLayout(box)
         layout.setContentsMargins(10, 10, 10, 10)
-        layout.setSpacing(8)
+        layout.setSpacing(space("md"))
 
         # Search bar
         search_layout = QHBoxLayout()
@@ -813,7 +813,7 @@ class SystemStatusPanel(QDialog):
         box.setObjectName("cpuSection")
         layout = QVBoxLayout(box)
         layout.setContentsMargins(10, 10, 10, 10)
-        layout.setSpacing(6)
+        layout.setSpacing(space("sm"))
 
         # Details line
         top_line = QHBoxLayout()
@@ -854,7 +854,7 @@ class SystemStatusPanel(QDialog):
         box.setObjectName("memSection")
         layout = QVBoxLayout(box)
         layout.setContentsMargins(10, 10, 10, 10)
-        layout.setSpacing(6)
+        layout.setSpacing(space("sm"))
 
         # Header info line with pressure badge
         top_line = QHBoxLayout()
@@ -928,7 +928,7 @@ class SystemStatusPanel(QDialog):
         box.setObjectName("diskSection")
         layout = QVBoxLayout(box)
         layout.setContentsMargins(10, 10, 10, 10)
-        layout.setSpacing(6)
+        layout.setSpacing(space("sm"))
 
         self.disk_table = QTableWidget()
         self.disk_table.setColumnCount(5)
@@ -959,7 +959,7 @@ class SystemStatusPanel(QDialog):
         box.setObjectName("netSection")
         layout = QVBoxLayout(box)
         layout.setContentsMargins(10, 10, 10, 10)
-        layout.setSpacing(6)
+        layout.setSpacing(space("sm"))
 
         net_grid = QGridLayout()
         net_grid.setHorizontalSpacing(12)
@@ -1018,7 +1018,7 @@ class SystemStatusPanel(QDialog):
         box.setObjectName("procSection")
         layout = QVBoxLayout(box)
         layout.setContentsMargins(10, 10, 10, 10)
-        layout.setSpacing(8)
+        layout.setSpacing(space("md"))
 
         # Search bar
         search_layout = QHBoxLayout()
@@ -1319,8 +1319,8 @@ class SystemStatusPanel(QDialog):
             if bar_container is None:
                 bar_container = QWidget()
                 bar_layout = QHBoxLayout(bar_container)
-                bar_layout.setContentsMargins(4, 2, 4, 2)
-                bar_layout.setSpacing(4)
+                bar_layout.setContentsMargins(*insets("xs", "xxs"))
+                bar_layout.setSpacing(space("xs"))
 
                 pbar = QProgressBar()
                 pbar.setRange(0, 100)

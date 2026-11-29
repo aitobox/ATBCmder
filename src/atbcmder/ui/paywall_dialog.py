@@ -19,7 +19,7 @@ from ..core.license_service import get_license_service, LicenseState
 from ..core.theme_manager import ThemeManager
 from ..core.theme_styles import accent_button_qss
 from .theme_binding import bind_style, bind_theme
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, space
 
 
 class PaywallDialog(QDialog):
@@ -68,7 +68,7 @@ class PaywallDialog(QDialog):
         )
         price_layout = QVBoxLayout(self.price_box)
         price_layout.setContentsMargins(20, 16, 20, 16)
-        price_layout.setSpacing(8)
+        price_layout.setSpacing(space("md"))
 
         self.price_title = QLabel()
         self.price_title.setAlignment(Qt.AlignCenter)
@@ -99,7 +99,7 @@ class PaywallDialog(QDialog):
 
         # Action Buttons
         button_layout = QHBoxLayout()
-        button_layout.setSpacing(12)
+        button_layout.setSpacing(space("lg"))
 
         self.later_button = QPushButton()
         self.later_button.setStyleSheet(

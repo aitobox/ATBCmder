@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import tr
 from atbcmder.ui.utils import _is_dark_mode, lucide_icon
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, space
 from atbcmder.ui.theme_binding import accent_fill
 
 
@@ -55,7 +55,7 @@ class PaginationCapsule(QFrame):
 
         self._layout = QHBoxLayout(self)
         self._layout.setContentsMargins(3, 2, 3, 2)
-        self._layout.setSpacing(2)
+        self._layout.setSpacing(space("xxs"))
 
         # 1. Previous button
         self.prev_btn = QPushButton(self)

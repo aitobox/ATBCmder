@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import insets, space
 
 try:
     from PySide6.QtPdf import QPdfDocument
@@ -78,15 +79,15 @@ class PdfPropertiesDialog(QDialog):
 
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(15, 15, 15, 15)
-        main_layout.setSpacing(12)
+        main_layout.setSpacing(space("lg"))
 
         self._tabs = QTabWidget(self)
 
         # Tab 1: Description / Metadata
         tab_desc = QWidget()
         form_desc = QFormLayout(tab_desc)
-        form_desc.setContentsMargins(12, 12, 12, 12)
-        form_desc.setSpacing(8)
+        form_desc.setContentsMargins(*insets("lg"))
+        form_desc.setSpacing(space("md"))
 
         title = self._get_meta(QPdfDocument.MetaDataField.Title) if (QTPDF_AVAILABLE and doc) else ""
         author = self._get_meta(QPdfDocument.MetaDataField.Author) if (QTPDF_AVAILABLE and doc) else ""
@@ -111,8 +112,8 @@ class PdfPropertiesDialog(QDialog):
         # Tab 2: Document / File Details
         tab_details = QWidget()
         form_details = QFormLayout(tab_details)
-        form_details.setContentsMargins(12, 12, 12, 12)
-        form_details.setSpacing(8)
+        form_details.setContentsMargins(*insets("lg"))
+        form_details.setSpacing(space("md"))
 
         filename = os.path.basename(filepath)
         size_bytes: Optional[int] = None

@@ -15,6 +15,7 @@ from ..core.theme_manager import ThemeManager
 from ..utils.qt_utils import safe_disconnect
 from .icons import get_symbol_icon
 from .typography import font_for
+from atbcmder.core.theme_metrics import insets, space
 
 
 class EmptyStateWidget(QWidget):
@@ -39,8 +40,8 @@ class EmptyStateWidget(QWidget):
 
         layout = QVBoxLayout(self)
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(8)
+        layout.setContentsMargins(*insets("xxl"))
+        layout.setSpacing(space("md"))
 
         # Icon
         self.icon_label = QLabel(self)

@@ -28,7 +28,7 @@ from atbcmder.core.media_helpers import (
     PlaybackHistoryManager
 )
 from atbcmder.ui.utils import _is_dark_mode
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, space
 
 logger = logging.getLogger(__name__)
 
@@ -188,7 +188,7 @@ class AudioWidget(QWidget):
 
         self.layout = QVBoxLayout(self)
         self.layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.layout.setSpacing(16)
+        self.layout.setSpacing(space("xl"))
 
         self.cover_label = QLabel(self)
         self.cover_label.setAlignment(Qt.AlignmentFlag.AlignCenter)

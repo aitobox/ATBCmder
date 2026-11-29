@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import on_language_changed, safe_tr, tr
 from ..core.thumbnail_manager import SUPPORTED_EXTENSIONS
+from atbcmder.core.theme_metrics import insets
 
 logger = logging.getLogger(__name__)
 
@@ -128,7 +129,7 @@ class ImageViewerDialog(QMainWindow):
 
         # --- Bottom bar ---
         bottom_layout = QHBoxLayout()
-        bottom_layout.setContentsMargins(8, 4, 8, 4)
+        bottom_layout.setContentsMargins(*insets("md", "xs"))
 
         self.prev_btn = QPushButton("◀ " + tr("Prev"), central)
         self.prev_btn.clicked.connect(self._prev_image)

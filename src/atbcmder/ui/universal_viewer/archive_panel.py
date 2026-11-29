@@ -35,7 +35,7 @@ from atbcmder.core.archive_drivers import decode_tar_filename, decode_zip_filena
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 
@@ -175,7 +175,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("ArchiveErrorBanner")
         eb_layout = QHBoxLayout(self.error_banner)
-        eb_layout.setContentsMargins(12, 6, 12, 6)
+        eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
@@ -185,8 +185,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.summary_card = QFrame(self)
         self.summary_card.setObjectName("ArchiveSummaryCard")
         sc_layout = QHBoxLayout(self.summary_card)
-        sc_layout.setContentsMargins(12, 8, 12, 8)
-        sc_layout.setSpacing(16)
+        sc_layout.setContentsMargins(*insets("lg", "md"))
+        sc_layout.setSpacing(space("xl"))
 
         self.format_badge = QLabel(self.summary_card)
         sc_layout.addWidget(self.format_badge)

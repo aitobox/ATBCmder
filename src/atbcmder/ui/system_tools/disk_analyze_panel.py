@@ -51,6 +51,7 @@ from atbcmder.utils.qt_utils import safe_disconnect
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
 from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
+from atbcmder.core.theme_metrics import insets, space
 
 logger = logging.getLogger(__name__)
 _INVALID_INDEX = QModelIndex()
@@ -351,14 +352,14 @@ class DiskAnalyzePanel(QDialog):
         self.setMinimumSize(720, 480)
 
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(12, 12, 12, 12)
+        main_layout.setContentsMargins(*insets("lg"))
         main_layout.setSpacing(10)
 
         # ------------------------------------------------------------------
         # 1. Top Bar: Path input + Browse + Analyze + Refresh + Progress
         # ------------------------------------------------------------------
         top_bar = QHBoxLayout()
-        top_bar.setSpacing(8)
+        top_bar.setSpacing(space("md"))
 
         lbl_path = remember_translation(QLabel(tr("Path:"), self), 'Path:')
         lbl_path.setFont(QFont("", -1, QFont.Weight.Bold))
@@ -435,8 +436,8 @@ class DiskAnalyzePanel(QDialog):
         bottom_frame = QFrame(self)
         bottom_frame.setFrameShape(QFrame.Shape.StyledPanel)
         bottom_layout = QVBoxLayout(bottom_frame)
-        bottom_layout.setContentsMargins(8, 8, 8, 8)
-        bottom_layout.setSpacing(6)
+        bottom_layout.setContentsMargins(*insets("md"))
+        bottom_layout.setSpacing(space("sm"))
 
         insights_header = remember_translation(QLabel(tr("Insights & Recommendations:"), bottom_frame), 'Insights & Recommendations:')
         insights_header.setFont(QFont("", -1, QFont.Weight.Bold))

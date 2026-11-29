@@ -22,7 +22,7 @@ from shiboken6 import isValid as shiboken_is_valid
 
 from atbcmder.core.background_call import BackgroundCall
 from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill, accent_text
 
 logger = logging.getLogger(__name__)
@@ -475,7 +475,7 @@ class BreadcrumbFolderMenu(QFrame):
 
         self._layout = QHBoxLayout(self._container)
         self._layout.setContentsMargins(0, 0, 0, 0)
-        self._layout.setSpacing(2)
+        self._layout.setSpacing(space("xxs"))
         self._layout.setSizeConstraint(QHBoxLayout.SizeConstraint.SetFixedSize)
 
         self._scroll_area.setWidget(self._container)
@@ -1038,7 +1038,7 @@ class MacBreadcrumbBar(QWidget):
 
         # Outer layout
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(4, 2, 4, 2)
+        layout.setContentsMargins(*insets("xs", "xxs"))
         layout.setSpacing(0)
 
         self._stack = QStackedWidget(self)
@@ -1049,7 +1049,7 @@ class MacBreadcrumbBar(QWidget):
         self._container = BreadcrumbContainerWidget(self)
         self._container.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self._segment_layout = QHBoxLayout(self._container)
-        self._segment_layout.setContentsMargins(2, 0, 2, 0)
+        self._segment_layout.setContentsMargins(*insets("xxs", "none"))
         self._segment_layout.setSpacing(1)
         self._container.double_clicked.connect(self.enable_edit_mode)
 

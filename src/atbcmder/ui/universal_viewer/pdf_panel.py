@@ -27,7 +27,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
 from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill
 
 _log = logging.getLogger(__name__)
@@ -93,7 +93,7 @@ class PdfPanel(BaseViewerPanel):
         self.views_container = QWidget(self)
         self.views_layout = QHBoxLayout(self.views_container)
         self.views_layout.setContentsMargins(0, 0, 0, 0)
-        self.views_layout.setSpacing(2)
+        self.views_layout.setSpacing(space("xxs"))
 
         self.view = QPdfView(self.views_container)
         self.view.setDocument(self.doc)
@@ -207,8 +207,8 @@ class PdfPanel(BaseViewerPanel):
         """Create top toolbar widgets with all controls."""
         self.toolbar_widget = QWidget(self)
         self.toolbar_layout = QHBoxLayout(self.toolbar_widget)
-        self.toolbar_layout.setContentsMargins(6, 4, 6, 4)
-        self.toolbar_layout.setSpacing(4)
+        self.toolbar_layout.setContentsMargins(*insets("sm", "xs"))
+        self.toolbar_layout.setSpacing(space("xs"))
 
         # Sidebar toggle
         self.toggle_bookmarks_btn = QPushButton(tr("Sidebar"))
@@ -379,14 +379,14 @@ class PdfPanel(BaseViewerPanel):
         """Create multi-tab collapsible sidebar containing bookmarks, thumbnails, and search results."""
         self.sidebar_widget = QWidget(self)
         sidebar_layout = QVBoxLayout(self.sidebar_widget)
-        sidebar_layout.setContentsMargins(4, 4, 4, 4)
-        sidebar_layout.setSpacing(4)
+        sidebar_layout.setContentsMargins(*insets("xs"))
+        sidebar_layout.setSpacing(space("xs"))
 
         # Tab selector buttons
         tab_btn_container = QWidget(self.sidebar_widget)
         tab_btn_layout = QHBoxLayout(tab_btn_container)
         tab_btn_layout.setContentsMargins(0, 0, 0, 0)
-        tab_btn_layout.setSpacing(2)
+        tab_btn_layout.setSpacing(space("xxs"))
 
         self.tab_group = QButtonGroup(self)
         self.btn_tab_bookmarks = QPushButton(tr("Bookmarks"), tab_btn_container)
@@ -445,8 +445,8 @@ class PdfPanel(BaseViewerPanel):
             }
         """)
         search_layout = QHBoxLayout(self.search_bar_widget)
-        search_layout.setContentsMargins(8, 4, 8, 4)
-        search_layout.setSpacing(6)
+        search_layout.setContentsMargins(*insets("md", "xs"))
+        search_layout.setSpacing(space("sm"))
 
         self.search_lbl = QLabel(tr("Find:"), self.search_bar_widget)
         search_layout.addWidget(self.search_lbl)

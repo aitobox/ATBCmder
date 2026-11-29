@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui.theme_binding import bind_style
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 
 def format_time_ms(ms: int) -> str:
@@ -261,12 +261,12 @@ class VideoOsdControls(QFrame):
         """)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 4, 8, 4)
-        layout.setSpacing(4)
+        layout.setContentsMargins(*insets("md", "xs"))
+        layout.setSpacing(space("xs"))
 
         # Timeline row
         time_row = QHBoxLayout()
-        time_row.setSpacing(8)
+        time_row.setSpacing(space("md"))
         self.lbl_current_time = QLabel("00:00", self)
         self.lbl_total_time = QLabel("00:00", self)
         self.progress_slider = JumpSlider(Qt.Orientation.Horizontal, self)
@@ -280,7 +280,7 @@ class VideoOsdControls(QFrame):
 
         # Main controls row
         ctrl_row = QHBoxLayout()
-        ctrl_row.setSpacing(6)
+        ctrl_row.setSpacing(space("sm"))
 
         # Left playback navigation
         self.btn_prev = QPushButton("⏮", self)

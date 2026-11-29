@@ -15,6 +15,7 @@ from PySide6.QtWidgets import QHBoxLayout, QProgressBar, QToolButton, QWidget
 
 from ..core.i18n import safe_tr
 from ..core.transfer_queue import ACTIVE_STATUSES, TransferQueueManager, TransferTask
+from atbcmder.core.theme_metrics import insets, space
 
 
 class QueueIndicator(QWidget):
@@ -29,8 +30,8 @@ class QueueIndicator(QWidget):
         self._active = False
 
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(2, 0, 2, 0)
-        layout.setSpacing(4)
+        layout.setContentsMargins(*insets("xxs", "none"))
+        layout.setSpacing(space("xs"))
 
         self.button = QToolButton(self)
         self.button.setAutoRaise(True)

@@ -26,6 +26,7 @@ from ..utils.qt_utils import delete_thread_when_finished, safe_qthread_cleanup
 from .dialogs import DirConflictDialog, OverwriteDialog
 from ..core.transfer_queue import STATUS_CANCELLED, TransferTask, get_queue_manager
 from .main_window_support import TrashUnavailableDialog, _safe_delete_later
+from atbcmder.core.theme_metrics import insets, space
 
 if TYPE_CHECKING:
     # Annotations only: tests patch ``main_window.FileOpProgressDialog``.
@@ -228,8 +229,8 @@ class FileOperationsMixin:
         """Add a small progress button to the right panel's drive bar for a backgrounded operation."""
         container = QWidget(self.right_panel)
         container_layout = QHBoxLayout(container)
-        container_layout.setContentsMargins(2, 0, 2, 0)
-        container_layout.setSpacing(4)
+        container_layout.setContentsMargins(*insets("xxs", "none"))
+        container_layout.setSpacing(space("xs"))
 
         btn = QToolButton(container)
         btn.setText(f"{title}  0%")

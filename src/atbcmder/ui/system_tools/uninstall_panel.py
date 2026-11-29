@@ -45,7 +45,7 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AppInfo, UninstallPreview, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 from atbcmder.utils.qt_utils import delete_thread_when_finished, safe_disconnect
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, space
 
 logger = logging.getLogger(__name__)
 
@@ -198,7 +198,7 @@ class UninstallPanel(QDialog):
 
         # Top Bar: Search / filter
         top_bar = QHBoxLayout()
-        top_bar.setSpacing(8)
+        top_bar.setSpacing(space("md"))
 
         search_label = remember_translation(QLabel(tr("Filter:"), self), 'Filter:')
         top_bar.addWidget(search_label)
@@ -220,7 +220,7 @@ class UninstallPanel(QDialog):
         self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
         fda_layout = QHBoxLayout(self.fda_banner)
         fda_layout.setContentsMargins(10, 6, 10, 6)
-        fda_layout.setSpacing(8)
+        fda_layout.setSpacing(space("md"))
 
         fda_icon = QLabel("⚠️", self.fda_banner)
         fda_icon.setStyleSheet(f"font-size: {font_px('callout')}px;")
@@ -254,7 +254,7 @@ class UninstallPanel(QDialog):
         left_widget = QWidget(self.splitter)
         left_layout = QVBoxLayout(left_widget)
         left_layout.setContentsMargins(0, 0, 0, 0)
-        left_layout.setSpacing(6)
+        left_layout.setSpacing(space("sm"))
 
         self.left_header = remember_translation(QLabel(tr("Installed Applications"), left_widget), 'Installed Applications')
         left_layout.addWidget(self.left_header)
@@ -292,7 +292,7 @@ class UninstallPanel(QDialog):
         right_widget = QWidget(self.splitter)
         right_layout = QVBoxLayout(right_widget)
         right_layout.setContentsMargins(0, 0, 0, 0)
-        right_layout.setSpacing(8)
+        right_layout.setSpacing(space("md"))
 
         self.right_header = remember_translation(QLabel(tr("Application Details & Leftovers"), right_widget), 'Application Details & Leftovers')
         right_layout.addWidget(self.right_header)
@@ -302,7 +302,7 @@ class UninstallPanel(QDialog):
         info_card.setFrameShape(QFrame.Shape.StyledPanel)
         info_layout = QVBoxLayout(info_card)
         info_layout.setContentsMargins(10, 8, 10, 8)
-        info_layout.setSpacing(4)
+        info_layout.setSpacing(space("xs"))
 
         self.detail_name_label = remember_translation(QLabel(tr("No application selected"), info_card), 'No application selected')
         name_font = QFont()
@@ -359,7 +359,7 @@ class UninstallPanel(QDialog):
         prog_frame.setFrameShape(QFrame.Shape.StyledPanel)
         prog_layout = QVBoxLayout(prog_frame)
         prog_layout.setContentsMargins(10, 6, 10, 6)
-        prog_layout.setSpacing(4)
+        prog_layout.setSpacing(space("xs"))
 
         self.step_label = remember_translation(QLabel(tr("Ready"), self), 'Ready')
         prog_layout.addWidget(self.step_label)
@@ -375,7 +375,7 @@ class UninstallPanel(QDialog):
 
         # Bottom Actions Bar
         bottom_bar = QHBoxLayout()
-        bottom_bar.setSpacing(8)
+        bottom_bar.setSpacing(space("md"))
 
         self.app_count_label = QLabel("", self)
         bottom_bar.addWidget(self.app_count_label)

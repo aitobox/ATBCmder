@@ -30,6 +30,7 @@ from atbcmder.core.copy_options import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.transfer_queue import get_queue_manager
 from atbcmder.utils.path_utils import real_home
+from atbcmder.core.theme_metrics import space
 
 
 @dataclass
@@ -68,7 +69,7 @@ class CopyDialog(QDialog):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setSpacing(8)
+        layout.setSpacing(space("md"))
 
         # --- Section 1: Header & Destination ---
         count = len(self._sources)

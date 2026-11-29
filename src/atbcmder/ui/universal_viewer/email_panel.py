@@ -30,7 +30,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill
 
 _log = logging.getLogger(__name__)
@@ -167,7 +167,7 @@ class EmailPanel(BaseViewerPanel):
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("EmailErrorBanner")
         eb_layout = QHBoxLayout(self.error_banner)
-        eb_layout.setContentsMargins(12, 6, 12, 6)
+        eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
@@ -177,8 +177,8 @@ class EmailPanel(BaseViewerPanel):
         self.header_card = QFrame(self)
         self.header_card.setObjectName("EmailHeaderCard")
         hc_layout = QVBoxLayout(self.header_card)
-        hc_layout.setContentsMargins(16, 12, 16, 12)
-        hc_layout.setSpacing(6)
+        hc_layout.setContentsMargins(*insets("xl", "lg"))
+        hc_layout.setSpacing(space("sm"))
 
         # Subject
         self.subject_label = QLabel(tr("No Subject"), self.header_card)
@@ -209,8 +209,8 @@ class EmailPanel(BaseViewerPanel):
         self.attach_frame = QFrame(self)
         self.attach_frame.setObjectName("EmailAttachFrame")
         af_layout = QHBoxLayout(self.attach_frame)
-        af_layout.setContentsMargins(16, 6, 16, 6)
-        af_layout.setSpacing(8)
+        af_layout.setContentsMargins(*insets("xl", "sm"))
+        af_layout.setSpacing(space("md"))
 
         self.af_title = QLabel(tr("📎 Attachments:"), self.attach_frame)
         af_layout.addWidget(self.af_title)

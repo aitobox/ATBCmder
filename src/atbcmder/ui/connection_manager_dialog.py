@@ -38,6 +38,7 @@ from .network_connection_dialog import (
     _SCHEME_DEFAULTS,  # noqa: F401 - re-exported for tests
     _SCHEME_ICONS,
 )
+from atbcmder.core.theme_metrics import insets, space
 
 
 _LUCIDE_DIR = Path(__file__).parent.parent / "resources" / "icons" / "lucide"
@@ -399,7 +400,7 @@ class ConnectionManagerDialog(QDialog):
         left = QWidget()
         left_layout = QVBoxLayout(left)
         left_layout.setContentsMargins(0, 0, 0, 0)
-        left_layout.setSpacing(4)
+        left_layout.setSpacing(space("xs"))
 
         self._lbl_saved = QLabel(tr("Saved Connections"))
         font = QFont()
@@ -441,7 +442,7 @@ class ConnectionManagerDialog(QDialog):
         # ---- Right panel: edit form ----
         right = QWidget()
         right_layout = QVBoxLayout(right)
-        right_layout.setContentsMargins(4, 0, 0, 0)
+        right_layout.setContentsMargins(*insets("xs", "none", "none", "none"))
 
         self._edit = _EditPanel()
         self._edit._cm = self._cm

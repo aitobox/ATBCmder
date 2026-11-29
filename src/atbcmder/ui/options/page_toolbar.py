@@ -14,6 +14,7 @@ from ...core.toolbar_manager import ToolbarManager, ToolbarItem
 from ...core.commands import get_registry
 from ..utils import get_action_icon
 from ...core.i18n import tr
+from atbcmder.core.theme_metrics import insets, space
 
 class IconPickerDialog(QDialog):
     """Dialog to select an icon from resources/icons.
@@ -38,8 +39,8 @@ class IconPickerDialog(QDialog):
 
         # ── Root layout ──────────────────────────────────────────────────
         root = QVBoxLayout(self)
-        root.setSpacing(8)
-        root.setContentsMargins(12, 12, 12, 12)
+        root.setSpacing(space("md"))
+        root.setContentsMargins(*insets("lg"))
 
         # ── Search bar ───────────────────────────────────────────────────
         search_row = QHBoxLayout()
@@ -53,7 +54,7 @@ class IconPickerDialog(QDialog):
 
         # ── Content: grid + preview side-by-side ─────────────────────────
         content = QHBoxLayout()
-        content.setSpacing(12)
+        content.setSpacing(space("lg"))
 
         # Grid list
         self.list_widget = QListWidget()
@@ -72,7 +73,7 @@ class IconPickerDialog(QDialog):
         preview_panel.setFixedWidth(160)
         preview_layout = QVBoxLayout(preview_panel)
         preview_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
-        preview_layout.setSpacing(8)
+        preview_layout.setSpacing(space("md"))
 
         self._preview_title = QLabel(tr("Preview"))
         self._preview_title.setAlignment(Qt.AlignmentFlag.AlignHCenter)
@@ -242,7 +243,7 @@ class ToolbarEditorBase(QWidget):
         tree_layout.addWidget(self.tree)
 
         buttons_layout = QVBoxLayout()
-        buttons_layout.setSpacing(4)
+        buttons_layout.setSpacing(space("xs"))
         self.btn_add = QPushButton(tr("Add"))
         self.btn_remove = QPushButton(tr("Remove"))
         self.btn_move_up = QPushButton(tr("Move Up"))
@@ -262,8 +263,8 @@ class ToolbarEditorBase(QWidget):
         form_layout = QFormLayout(self.form_group)
         form_layout.setLabelAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         form_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
-        form_layout.setContentsMargins(12, 12, 12, 12)
-        form_layout.setSpacing(8)
+        form_layout.setContentsMargins(*insets("lg"))
+        form_layout.setSpacing(space("md"))
         self.form_group.setEnabled(False)
         
         # Type radio buttons

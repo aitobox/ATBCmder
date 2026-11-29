@@ -5,7 +5,8 @@ Font sizes are named roles (after the macOS text styles) whose pixel sizes scale
 smaller base scales every role proportionally, so ``font_px("caption")`` follows the
 user's setting instead of being a fixed ``11px``.
 
-The spacing scale is a fixed 4-point grid for margins and layout spacing.
+The spacing scale is a fixed 4-point grid for margins and layout spacing: ``space(step)``
+for ``setSpacing`` and ``insets(...)`` for ``setContentsMargins``.
 """
 from __future__ import annotations
 
@@ -31,9 +32,10 @@ FONT_ROLES: dict[str, int] = {
     "title1": 20,
 }
 
-SpacingStep = Literal["xxs", "xs", "sm", "md", "lg", "xl", "xxl"]
+SpacingStep = Literal["none", "xxs", "xs", "sm", "md", "lg", "xl", "xxl"]
 
 SPACING: dict[str, int] = {
+    "none": 0,
     "xxs": 2,
     "xs": 4,
     "sm": 6,
@@ -63,6 +65,28 @@ def font_px(role: FontRole, base: int | None = None) -> int:
     return max(MIN_FONT_PX, round(FONT_ROLES[role] * base / REFERENCE_BASE))
 
 
-def spacing(step: SpacingStep) -> int:
+def space(step: SpacingStep) -> int:
     """Pixel value of a spacing step on the 4-point grid."""
     return SPACING[step]
+
+
+# Longer name used by ThemeManager.spacing(); layout code uses the short ``space``.
+spacing = space
+
+
+def insets(*steps: SpacingStep) -> tuple[int, int, int, int]:
+    """Margins in Qt order (left, top, right, bottom) from spacing steps.
+
+    One step applies to all sides; two are (horizontal, vertical); four are
+    (left, top, right, bottom). Use as ``layout.setContentsMargins(*insets("lg"))``.
+    """
+    if len(steps) == 1:
+        left = top = right = bottom = steps[0]
+    elif len(steps) == 2:
+        left = right = steps[0]
+        top = bottom = steps[1]
+    elif len(steps) == 4:
+        left, top, right, bottom = steps
+    else:
+        raise TypeError(f"insets() takes 1, 2 or 4 steps, got {len(steps)}")
+    return SPACING[left], SPACING[top], SPACING[right], SPACING[bottom]

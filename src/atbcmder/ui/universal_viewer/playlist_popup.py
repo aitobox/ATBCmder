@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill
 
 logger = logging.getLogger(__name__)
@@ -46,8 +46,8 @@ class PlaylistPopup(QDialog):
         self.setMinimumWidth(280)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 12, 12, 12)
-        layout.setSpacing(8)
+        layout.setContentsMargins(*insets("lg"))
+        layout.setSpacing(space("md"))
 
         # Header
         header_row = QHBoxLayout()

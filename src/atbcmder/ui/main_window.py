@@ -67,6 +67,7 @@ from .utils import get_action_icon, get_app_icon, get_tray_icon, generate_fallba
 from .dialogs import FileOpProgressDialog
 from .image_viewer import is_image_file
 from .rich_tooltip import update_rich_tooltip
+from atbcmder.core.theme_metrics import insets, space
 
 def _make_lazy_dialog(module_path: str, class_name: str):
     """Create a lazy class proxy that loads the target class only on first instantiation or attr access.
@@ -521,8 +522,8 @@ class MainWindow(
         central_widget.setObjectName("centralWidget")
         self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
-        main_layout.setContentsMargins(6, 6, 6, 6)
-        main_layout.setSpacing(6)
+        main_layout.setContentsMargins(*insets("sm"))
+        main_layout.setSpacing(space("sm"))
 
         # Dual Panels in Splitter or Container
         self._search_dialogs = []
@@ -725,7 +726,7 @@ class MainWindow(
         self.cmd_line_layout.setSizeConstraint(QLayout.SizeConstraint.SetNoConstraint)
         self.cmd_line_widget.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self.cmd_line_layout.setContentsMargins(4, 1, 4, 1)
-        self.cmd_line_layout.setSpacing(6)
+        self.cmd_line_layout.setSpacing(space("sm"))
         self.cmd_prompt = QLabel(self.cmd_line_widget)
         self.cmd_prompt.setObjectName("CmdPrompt")
         self.cmd_prompt.setSizePolicy(
@@ -784,7 +785,7 @@ class MainWindow(
         # Footer layout combining command line and function keys with compact spacing
         self.footer_layout = QVBoxLayout()
         self.footer_layout.setContentsMargins(0, 0, 0, 0)
-        self.footer_layout.setSpacing(2)
+        self.footer_layout.setSpacing(space("xxs"))
         self.footer_layout.addWidget(self.cmd_line_widget)
         self.footer_layout.addWidget(self.fkeys_widget)
 

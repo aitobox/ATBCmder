@@ -29,7 +29,7 @@ from .universal_viewer.presentation_panel import PresentationPanel
 from .universal_viewer.spreadsheet_panel import SpreadsheetPanel
 from .universal_viewer.image_panel import ImagePanel
 from .image_viewer import is_image_file
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets
 
 logger = logging.getLogger(__name__)
 
@@ -129,7 +129,7 @@ class QuickViewPropertiesWidget(QWidget):
         self._hash_values: tuple[str, str] = ("", "")
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setContentsMargins(*insets("lg"))
         layout.setSpacing(10)
 
         # Header card (Icon + Name + Path)

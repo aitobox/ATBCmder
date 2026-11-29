@@ -51,6 +51,23 @@ _APPEARANCE_ROWS = {
     "ar": ("المظهر:", "اتبع مظهر macOS، أو استخدم الوضع الفاتح أو الداكن دائمًا. ينطبق على سمة macOS الأصلية.", "حسب النظام"),
 }
 
+# Issue #304: curated menu titles where the derived (mnemonic-stripped) translation of the
+# old title is poor; every other catalog derives "Show"/"Tabs"/"Favorites" automatically.
+_MENU_TITLE_FIXES: dict[str, dict[str, str]] = {
+    "ar": {"Favorites": "المفضلة"},
+    "bg": {"Tabs": "Раздели"},
+    "de": {"Favorites": "Favoriten"},
+    "it": {"Tabs": "Schede"},
+    "ro": {"Favorites": "Favorite"},
+    "sr": {"Tabs": "Картице"},
+    "sr@latin": {"Tabs": "Kartice", "Favorites": "Omiljeno"},
+    "zh_TW": {"Favorites": "我的最愛"},
+}
+# Existing translations of plain menu titles that still carried a mnemonic.
+_MNEMONIC_CLEANUP: dict[str, dict[str, str]] = {
+    "de": {"Edit": "Bearbeiten"},
+}
+
 _GROUPS: tuple[tuple[tuple[str, ...], dict[str, tuple[str, ...]]], ...] = (
     (APPEARANCE, _APPEARANCE_ROWS),
 )
@@ -65,6 +82,38 @@ def _build() -> dict[str, dict[str, str]]:
 
 
 TRANSLATIONS: dict[str, dict[str, str]] = _build()
+for _language, _fixes in _MENU_TITLE_FIXES.items():
+    TRANSLATIONS.setdefault(_language, {}).update(_fixes)
+
+# Issue #304: macOS menu titles carry no mnemonics. The new msgids reuse each catalog's
+# translation of the old mnemonic title with the mnemonic removed.
+MNEMONIC_FREE_TITLES = {
+    "Show": "&Show",
+    "Tabs": "&Tabs",
+    "Favorites": "F&avorites",
+}
+_CJK_MNEMONIC_RE = re.compile(r"\s*[(（]&\w[)）]")
+
+
+def strip_mnemonic(text: str) -> str:
+    """Remove a Qt mnemonic: "显示(&S)" -> "显示", "&Anzeigen" -> "Anzeigen"; "&&" stays "&"."""
+    text = _CJK_MNEMONIC_RE.sub("", text)
+    return text.replace("&&", "\0").replace("&", "").replace("\0", "&").strip()
+
+
+def _msgstr(text: str, msgid: str) -> str:
+    match = re.search(r'^msgid "' + re.escape(msgid) + r'"\nmsgstr ((?:".*"\n)+)', text, re.MULTILINE)
+    return _decode(match.group(1)) if match else ""
+
+
+def derived_translations(text: str) -> dict[str, str]:
+    """Translations for MNEMONIC_FREE_TITLES derived from a catalog's existing entries."""
+    result = {}
+    for new, old in MNEMONIC_FREE_TITLES.items():
+        translated = strip_mnemonic(_msgstr(text, old))
+        if translated:
+            result[new] = translated
+    return result
 
 # msgid (single or wrapped) followed by an empty msgstr.
 _ENTRY_RE = re.compile(r'^msgid ((?:".*"\n)+)msgstr ""\n', re.MULTILINE)
@@ -78,9 +127,10 @@ def apply(locale_dir: Path = Path("src/atbcmder/locale")) -> None:
     """Fill the empty msgstrs of these messages in each catalog and recompile its .mo."""
     from scripts.compile_mo import compile_po_to_mo
 
-    for language, messages in TRANSLATIONS.items():
+    for language, curated in TRANSLATIONS.items():
         po_path = locale_dir / language / "LC_MESSAGES" / "atbcmder.po"
         text = po_path.read_text(encoding="utf-8")
+        messages = {**derived_translations(text), **curated}
 
         def fill(match: re.Match[str], messages: dict[str, str] = messages) -> str:
             msgstr = messages.get(_decode(match.group(1)))
@@ -89,7 +139,13 @@ def apply(locale_dir: Path = Path("src/atbcmder/locale")) -> None:
             escaped = msgstr.replace("\\", "\\\\").replace('"', '\\"')
             return f'msgid {match.group(1)}msgstr "{escaped}"\n'
 
-        po_path.write_text(_ENTRY_RE.sub(fill, text), encoding="utf-8")
+        text = _ENTRY_RE.sub(fill, text)
+        for msgid, msgstr in _MNEMONIC_CLEANUP.get(language, {}).items():
+            text = re.sub(
+                r'^(msgid "' + re.escape(msgid) + r'"\n)msgstr ".*&.*"\n',
+                lambda m, v=msgstr: f'{m.group(1)}msgstr "{v}"\n', text, flags=re.MULTILINE,
+            )
+        po_path.write_text(text, encoding="utf-8")
         compile_po_to_mo(po_path, po_path.with_suffix(".mo"))
 
 

@@ -26,6 +26,7 @@ from atbcmder.core.i18n import on_language_changed, tr
 from atbcmder.ui.utils import get_app_icon
 from atbcmder.utils.qt_utils import safe_disconnect
 from atbcmder.core.theme_metrics import font_px
+from atbcmder.ui.theme_binding import accent_fill, accent_pressed, accent_text
 
 logger = logging.getLogger(__name__)
 
@@ -206,7 +207,7 @@ class TutorialWelcomeDialog(QDialog):
                         border-radius: 10px;
                     }}
                     QLabel#TutorialWelcomeBulletDot {{
-                        color: #0A84FF;
+                        color: {accent_text()};
                         font-size: {font_px('caption')}px;
                     }}
                     QLabel#TutorialWelcomeBulletText {{
@@ -233,7 +234,7 @@ class TutorialWelcomeDialog(QDialog):
                         background-color: #48484A;
                     }}
                     QPushButton#TutorialWelcomeStartBtn {{
-                        background-color: #0A84FF;
+                        background-color: {accent_fill()};
                         color: #FFFFFF;
                         border: none;
                         border-radius: 6px;
@@ -269,7 +270,7 @@ class TutorialWelcomeDialog(QDialog):
                         border-radius: 10px;
                     }}
                     QLabel#TutorialWelcomeBulletDot {{
-                        color: #007AFF;
+                        color: {accent_text()};
                         font-size: {font_px('caption')}px;
                     }}
                     QLabel#TutorialWelcomeBulletText {{
@@ -296,7 +297,7 @@ class TutorialWelcomeDialog(QDialog):
                         background-color: #D6D6DC;
                     }}
                     QPushButton#TutorialWelcomeStartBtn {{
-                        background-color: #007AFF;
+                        background-color: {accent_fill()};
                         color: #FFFFFF;
                         border: none;
                         border-radius: 6px;
@@ -305,7 +306,7 @@ class TutorialWelcomeDialog(QDialog):
                         font-weight: 600;
                     }}
                     QPushButton#TutorialWelcomeStartBtn:hover {{
-                        background-color: #0062CC;
+                        background-color: {accent_pressed()};
                     }}
                     QPushButton#TutorialWelcomeStartBtn:pressed {{
                         background-color: #004FB0;

@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.core.theme_metrics import font_px
+from atbcmder.ui.theme_binding import accent_fill
 
 logger = logging.getLogger(__name__)
 
@@ -103,14 +104,14 @@ class PlaylistPopup(QDialog):
                 search_style = (
                     "QLineEdit { background-color: #2C2C2E; color: #F5F5F7; border: 1px solid #48484E; "
                     "border-radius: 6px; padding: 4px 8px; } "
-                    "QLineEdit:focus { border-color: #0A84FF; }"
+                    f"QLineEdit:focus {{ border-color: {accent_fill()}; }}"
                 )
                 list_style = (
                     "QListWidget { background-color: #242426; color: #F5F5F7; border: 1px solid #3A3A3C; "
                     "border-radius: 6px; padding: 2px; } "
                     "QListWidget::item { color: #F5F5F7; padding: 4px 8px; border-radius: 4px; } "
                     "QListWidget::item:hover { background-color: #323236; color: #FFFFFF; } "
-                    "QListWidget::item:selected { background-color: #0A84FF; color: #FFFFFF; }"
+                    f"QListWidget::item:selected {{ background-color: {accent_fill()}; color: #FFFFFF; }}"
                 )
             else:
                 root_style = (
@@ -126,14 +127,14 @@ class PlaylistPopup(QDialog):
                 search_style = (
                     "QLineEdit { background-color: #F8FAFC; color: #0F172A; border: 1px solid #CBD5E1; "
                     "border-radius: 6px; padding: 4px 8px; } "
-                    "QLineEdit:focus { border-color: #007AFF; }"
+                    f"QLineEdit:focus {{ border-color: {accent_fill()}; }}"
                 )
                 list_style = (
                     "QListWidget { background-color: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; "
                     "border-radius: 6px; padding: 2px; } "
                     "QListWidget::item { color: #0F172A; padding: 4px 8px; border-radius: 4px; } "
                     "QListWidget::item:hover { background-color: #EEF2FF; color: #0F172A; } "
-                    "QListWidget::item:selected { background-color: #007AFF; color: #FFFFFF; }"
+                    f"QListWidget::item:selected {{ background-color: {accent_fill()}; color: #FFFFFF; }}"
                 )
 
             for widget, style in (

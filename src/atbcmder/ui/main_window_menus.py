@@ -280,7 +280,7 @@ class MenusMixin:
         cm_EditPaste/cm_EditRedo are internal-editor commands (feditor.pas), so they
         stay editor stubs instead of becoming aliases of these.
         """
-        edit_menu = menubar.addMenu(tr("&Edit"))
+        edit_menu = menubar.addMenu(tr("Edit"))
 
         self._act_edit_undo = QAction(tr("&Undo"), self)
         self._act_edit_undo.setShortcut(QKeySequence("Ctrl+Z"))  # Cmd+Z; text fields claim it first
@@ -597,7 +597,7 @@ class MenusMixin:
     def _build_show_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Show menu."""
         # 4. Show Menu
-        show_menu = menubar.addMenu(tr("&Show"))
+        show_menu = menubar.addMenu(tr("Show"))
         self.show_menu = show_menu  # expose for TutorialEngine target resolution
 
         act_brief = QAction(tr("Brief view"), self, checkable=True)
@@ -740,7 +740,7 @@ class MenusMixin:
     def _build_network_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Network menu."""
         # 5. Network Menu
-        network_menu = menubar.addMenu(tr("&Network"))
+        network_menu = menubar.addMenu(tr("Network"))
         act_net_connect = QAction(tr("&Quick Connect..."), self)
         act_net_connect.setToolTip(tr("Connect without saving.\n\nEnter host details directly to establish a temporary connection."))
         act_net_connect.triggered.connect(self.cmd_NetworkConnect)
@@ -769,7 +769,7 @@ class MenusMixin:
     def _build_tabs_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Tabs menu."""
         # 6. Tabs Menu
-        tabs_menu = menubar.addMenu(tr("&Tabs"))
+        tabs_menu = menubar.addMenu(tr("Tabs"))
         act_new_tab = QAction(tr("&New Tab"), self)
         act_new_tab.triggered.connect(self.cmd_NewTab)
         tabs_menu.addAction(act_new_tab)
@@ -856,7 +856,7 @@ class MenusMixin:
     def _build_fav_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Favorites menu."""
         # 7. Favorites Menu
-        self._fav_menu = menubar.addMenu(tr("F&avorites"))
+        self._fav_menu = menubar.addMenu(tr("Favorites"))
 
         self._fav_menu.addAction(self._act_fav_save)  # shared with the Tabs menu
 
@@ -881,7 +881,7 @@ class MenusMixin:
     def _build_tools_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Tools menu."""
         # 8. Tools Menu
-        self.tools_menu = menubar.addMenu(tr("&Tools"))
+        self.tools_menu = menubar.addMenu(tr("Tools"))
         act_system_status = QAction(tr("System Status..."), self)
         act_system_status.setShortcut(QKeySequence("Ctrl+Shift+M"))
         act_system_status.triggered.connect(self.cmd_SystemStatus)
@@ -914,7 +914,7 @@ class MenusMixin:
     def _build_config_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Configuration menu."""
         # 9. Configuration Menu
-        config_menu = menubar.addMenu(tr("C&onfiguration"))
+        config_menu = menubar.addMenu(tr("Configuration"))
         act_conf_hotlist = QAction(tr("Configuration of Directory Hotlist"), self)
         act_conf_hotlist.triggered.connect(self.cmd_ConfigDirHotList)
         config_menu.addAction(act_conf_hotlist)
@@ -988,7 +988,7 @@ class MenusMixin:
     def _build_help_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Help menu."""
         # 9. Help Menu
-        help_menu = menubar.addMenu(tr("&Help"))
+        help_menu = menubar.addMenu(tr("Help"))
         act_contents = QAction(tr("&Contents"), self)
         act_contents.triggered.connect(self.cmd_HelpIndex)
         help_menu.addAction(act_contents)

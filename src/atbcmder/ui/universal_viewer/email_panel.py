@@ -31,6 +31,7 @@ from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 from atbcmder.core.theme_metrics import font_px
+from atbcmder.ui.theme_binding import accent_fill
 
 _log = logging.getLogger(__name__)
 
@@ -270,7 +271,7 @@ class EmailPanel(BaseViewerPanel):
                         "QListWidget::item { background: #2c2c2e; color: #f5f5f7; border: 1px solid #48484e; "
                         "border-radius: 4px; padding: 2px 8px; margin-right: 6px; } "
                         "QListWidget::item:hover { background: #36363a; color: #ffffff; border-color: #62a8ff; } "
-                        "QListWidget::item:selected { background: #0a84ff; color: #ffffff; border-color: #0a84ff; }",
+                        f"QListWidget::item:selected {{ background: {accent_fill()}; color: #ffffff; border-color: {accent_fill()}; }}",
                     ),
                     (self.browser, "QTextBrowser { border: none; background-color: #1e1e20; color: #e6edf3; }"),
                 ]

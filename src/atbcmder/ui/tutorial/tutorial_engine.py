@@ -666,7 +666,7 @@ class TutorialEngine(QObject):
                                     return menu
                     try:
                         from atbcmder.core.i18n import tr
-                        translated_show = tr("&Show").replace("&", "").strip().lower()
+                        translated_show = tr("Show").replace("&", "").strip().lower()
                         for act in mb.actions():
                             if act.text().replace("&", "").strip().lower() == translated_show:
                                 if act.menu() is not None:
@@ -693,7 +693,7 @@ class TutorialEngine(QObject):
                                     return menu
                     try:
                         from atbcmder.core.i18n import tr
-                        translated_tools = tr("&Tools").replace("&", "").strip().lower()
+                        translated_tools = tr("Tools").replace("&", "").strip().lower()
                         for act in mb.actions():
                             if act.text().replace("&", "").strip().lower() == translated_tools:
                                 if act.menu() is not None:

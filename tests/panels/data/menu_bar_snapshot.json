@@ -233,7 +233,7 @@
    ]
   },
   {
-   "title": "&Edit",
+   "title": "Edit",
    "visible": true,
    "items": [
     {
@@ -702,7 +702,7 @@
    ]
   },
   {
-   "title": "&Show",
+   "title": "Show",
    "visible": true,
    "items": [
     {
@@ -940,7 +940,7 @@
    ]
   },
   {
-   "title": "&Network",
+   "title": "Network",
    "visible": true,
    "items": [
     {
@@ -1002,7 +1002,7 @@
    ]
   },
   {
-   "title": "&Tabs",
+   "title": "Tabs",
    "visible": true,
    "items": [
     {
@@ -1152,7 +1152,7 @@
    ]
   },
   {
-   "title": "F&avorites",
+   "title": "Favorites",
    "visible": true,
    "items": [
     {
@@ -1193,7 +1193,7 @@
    ]
   },
   {
-   "title": "&Tools",
+   "title": "Tools",
    "visible": true,
    "items": [
     {
@@ -1245,7 +1245,7 @@
    ]
   },
   {
-   "title": "C&onfiguration",
+   "title": "Configuration",
    "visible": true,
    "items": [
     {
@@ -1366,7 +1366,7 @@
    ]
   },
   {
-   "title": "&Help",
+   "title": "Help",
    "visible": true,
    "items": [
     {

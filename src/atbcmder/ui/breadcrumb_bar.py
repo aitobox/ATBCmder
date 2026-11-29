@@ -23,6 +23,7 @@ from shiboken6 import isValid as shiboken_is_valid
 from atbcmder.core.background_call import BackgroundCall
 from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
 from atbcmder.core.theme_metrics import font_px
+from atbcmder.ui.theme_binding import accent_fill, accent_text
 
 logger = logging.getLogger(__name__)
 
@@ -232,7 +233,7 @@ class SegmentButton(QToolButton):
                     font-size: {font_px('body')}px;
                 }}
                 QMenu#SegmentContextMenu::item:selected {{
-                    background-color: #0A84FF;
+                    background-color: {accent_fill()};
                     color: #FFFFFF;
                 }}
                 QMenu#SegmentContextMenu::separator {{
@@ -256,7 +257,7 @@ class SegmentButton(QToolButton):
                     font-size: {font_px('body')}px;
                 }}
                 QMenu#SegmentContextMenu::item:selected {{
-                    background-color: #007AFF;
+                    background-color: {accent_fill()};
                     color: #FFFFFF;
                 }}
                 QMenu#SegmentContextMenu::separator {{
@@ -395,7 +396,7 @@ class BreadcrumbFolderDelegate(QStyledItemDelegate):
 
         is_hover = bool(opt.state & (QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_Selected))
         if is_hover:
-            accent = QColor("#0A84FF" if is_dark else "#007AFF")
+            accent = QColor(accent_text())
             r = opt.rect.adjusted(2, 1, -2, -1)
             painter.setBrush(accent)
             painter.setPen(Qt.PenStyle.NoPen)
@@ -836,7 +837,7 @@ class ChevronButton(QToolButton):
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         text_color = "rgba(235, 235, 245, 0.45)" if is_dark else "rgba(60, 60, 67, 0.45)"
-        hover_color = "#0A84FF" if is_dark else "#007AFF"
+        hover_color = accent_text()
         hover_bg = "rgba(255, 255, 255, 0.10)" if is_dark else "rgba(0, 0, 0, 0.05)"
         pressed_bg = "rgba(255, 255, 255, 0.18)" if is_dark else "rgba(0, 0, 0, 0.10)"
 
@@ -912,7 +913,7 @@ class EllipsisButton(QToolButton):
             }}
             QToolButton:hover {{
                 background: {hover_bg};
-                color: {"#0A84FF" if is_dark else "#007AFF"};
+                color: {accent_text()};
             }}
             QToolButton:pressed {{
                 background: {pressed_bg};
@@ -947,7 +948,7 @@ class EllipsisButton(QToolButton):
                     font-size: {font_px('body')}px;
                 }}
                 QMenu#BreadcrumbEllipsisMenu::item:selected {{
-                    background-color: #0A84FF;
+                    background-color: {accent_fill()};
                     color: #FFFFFF;
                 }}
             """)
@@ -966,7 +967,7 @@ class EllipsisButton(QToolButton):
                     font-size: {font_px('body')}px;
                 }}
                 QMenu#BreadcrumbEllipsisMenu::item:selected {{
-                    background-color: #007AFF;
+                    background-color: {accent_fill()};
                     color: #FFFFFF;
                 }}
             """)

@@ -16261,3 +16261,16 @@ msgstr "Ακολουθεί την εμφάνιση του macOS ή χρησιμ�
 #: src/atbcmder/ui/options/page_general.py:211
 msgid "System"
 msgstr "Όπως το σύστημα"
+
+#: src/atbcmder/ui/main_window_menus.py:859
+msgid "Favorites"
+msgstr "Αγαπημένα"
+
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "Εμφάνιση"
+
+#: src/atbcmder/ui/main_window_menus.py:772
+msgid "Tabs"
+msgstr "Καρτέλες"

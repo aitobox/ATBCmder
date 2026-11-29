@@ -102,7 +102,7 @@ def test_quit_and_preferences_default_shortcuts(main_win) -> None:
 
 def test_edit_menu_is_real_and_follows_file(main_win) -> None:
     tops = [a for a in main_win.menuBar().actions() if a.menu() is not None]
-    assert [a.text() for a in tops[:3]] == ["File", "&Edit", "Mark"]
+    assert [a.text() for a in tops[:3]] == ["File", "Edit", "Mark"]
     assert all(a.isVisible() for a in tops)
 
     items = [a.text() for a in _edit_menu(main_win).actions() if not a.isSeparator()]

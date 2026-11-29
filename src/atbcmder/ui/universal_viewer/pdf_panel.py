@@ -28,6 +28,7 @@ from atbcmder.core.config import Config
 from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from atbcmder.core.theme_metrics import font_px
+from atbcmder.ui.theme_binding import accent_fill
 
 _log = logging.getLogger(__name__)
 _SESSION_PASSWORDS: dict[str, str] = {}
@@ -189,7 +190,7 @@ class PdfPanel(BaseViewerPanel):
             border = "rgba(255, 255, 255, 0.22)" if dark else "rgba(0, 0, 0, 0.15)"
             style = (
                 f"QSpinBox {{ border: 1px solid {border}; border-radius: 4px; padding: 1px 2px; }} "
-                "QSpinBox:focus { border: 1.5px solid #007aff; } "
+                f"QSpinBox:focus {{ border: 1.5px solid {accent_fill()}; }} "
                 "QSpinBox::up-button, QSpinBox::down-button { width: 0px; height: 0px; border: none; }"
             )
             if self.page_spin.styleSheet() != style:
@@ -322,7 +323,7 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.page_spin.setStyleSheet(
             "QSpinBox { border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 4px; padding: 1px 2px; } "
-            "QSpinBox:focus { border: 1.5px solid #007aff; } "
+            f"QSpinBox:focus {{ border: 1.5px solid {accent_fill()}; }} "
             "QSpinBox::up-button, QSpinBox::down-button { width: 0px; height: 0px; border: none; }"
         )
         self.page_spin.editingFinished.connect(self._jump_to_spin_page)

@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.core.theme_metrics import font_px
+from atbcmder.ui.theme_binding import accent_fill, accent_pressed, accent_text
 
 if TYPE_CHECKING:
     from atbcmder.ui.tutorial.tutorial_steps import TutorialStep
@@ -263,7 +264,7 @@ class TutorialCard(QFrame):
                     }}
                     QPushButton#TutorialSkipBtn {{
                         background-color: transparent;
-                        color: #0A84FF;
+                        color: {accent_text()};
                         border: 1px solid #3A3A3C;
                         border-radius: 6px;
                         padding: 5px 12px;
@@ -274,7 +275,7 @@ class TutorialCard(QFrame):
                         background-color: #2C2C2E;
                     }}
                     QPushButton#TutorialNextBtn {{
-                        background-color: #0A84FF;
+                        background-color: {accent_fill()};
                         color: #FFFFFF;
                         border: none;
                         border-radius: 6px;
@@ -301,7 +302,7 @@ class TutorialCard(QFrame):
                     }}
                     QLabel#TutorialStepBadge {{
                         background-color: #E8F2FF;
-                        color: #007AFF;
+                        color: {accent_text()};
                         border-radius: 6px;
                         padding: 3px 8px;
                         font-size: {font_px('caption')}px;
@@ -366,7 +367,7 @@ class TutorialCard(QFrame):
                     }}
                     QPushButton#TutorialSkipBtn {{
                         background-color: transparent;
-                        color: #007AFF;
+                        color: {accent_text()};
                         border: 1px solid #D1D1D6;
                         border-radius: 6px;
                         padding: 5px 12px;
@@ -377,7 +378,7 @@ class TutorialCard(QFrame):
                         background-color: #F2F2F7;
                     }}
                     QPushButton#TutorialNextBtn {{
-                        background-color: #007AFF;
+                        background-color: {accent_fill()};
                         color: #FFFFFF;
                         border: none;
                         border-radius: 6px;
@@ -386,7 +387,7 @@ class TutorialCard(QFrame):
                         font-weight: 600;
                     }}
                     QPushButton#TutorialNextBtn:hover {{
-                        background-color: #0062CC;
+                        background-color: {accent_pressed()};
                     }}
                     QPushButton#TutorialNextBtn:pressed {{
                         background-color: #004FB0;

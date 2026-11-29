@@ -88,3 +88,18 @@ def bind_style(widget: QWidget, template: str) -> None:
             target.setStyleSheet(template.format(**theme_tokens()))
 
     bind_theme(widget, apply)
+
+
+def accent_fill() -> str:
+    """The system accent for fills, borders and selections (follows the macOS accent)."""
+    return ThemeManager.instance().tokens().selection
+
+
+def accent_text() -> str:
+    """The system accent as a text colour, contrast-checked against the surface."""
+    return ThemeManager.instance().tokens().accent
+
+
+def accent_pressed() -> str:
+    """A darker accent for hover/pressed fills."""
+    return QColor(accent_fill()).darker(112).name()

@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import tr
 from atbcmder.ui.utils import _is_dark_mode, lucide_icon
 from atbcmder.core.theme_metrics import font_px
+from atbcmder.ui.theme_binding import accent_fill
 
 
 class PaginationSpinBox(QSpinBox):
@@ -192,11 +193,11 @@ class PaginationCapsule(QFrame):
                     f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  color: #f5f5f7;"
-                    "  selection-background-color: #0a84ff;"
+                    f"  selection-background-color: {accent_fill()};"
                     "  selection-color: #ffffff;"
                     "}"
                     "QSpinBox#PaginationSpin:focus {"
-                    "  border: 1.5px solid #0a84ff;"
+                    f"  border: 1.5px solid {accent_fill()};"
                     "  background-color: #363638;"
                     "}"
                     "QSpinBox#PaginationSpin::up-button, QSpinBox#PaginationSpin::down-button {"
@@ -245,11 +246,11 @@ class PaginationCapsule(QFrame):
                     f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  color: #1d1d1f;"
-                    "  selection-background-color: #007aff;"
+                    f"  selection-background-color: {accent_fill()};"
                     "  selection-color: #ffffff;"
                     "}"
                     "QSpinBox#PaginationSpin:focus {"
-                    "  border: 1.5px solid #007aff;"
+                    f"  border: 1.5px solid {accent_fill()};"
                     "  background-color: #ffffff;"
                     "}"
                     "QSpinBox#PaginationSpin::up-button, QSpinBox#PaginationSpin::down-button {"

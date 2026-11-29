@@ -83,16 +83,16 @@ def test_main_window_tools_menu_live_retranslate(qapp):
     window = MainWindow()
     try:
         assert window.tools_menu is not None
-        assert window.tools_menu.title() == "工具(&T)"
+        assert window.tools_menu.title() == "工具"
 
         i18n.change_language("fr")
-        assert window.tools_menu.title() == "&Outils"
+        assert window.tools_menu.title() == "Outils"
 
         i18n.change_language("ru")
-        assert window.tools_menu.title() == "&Инструменты"
+        assert window.tools_menu.title() == "Инструменты"
 
         i18n.change_language("en")
-        assert window.tools_menu.title() == "&Tools"
+        assert window.tools_menu.title() == "Tools"
     finally:
         window._i18n_unsub()
         window.close()

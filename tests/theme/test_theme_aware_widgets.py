@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 import shiboken6
 from PySide6.QtGui import QTextDocument
-from PySide6.QtWidgets import QLabel
+from PySide6.QtWidgets import QLabel, QWidget
 
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_styles import accent_button_qss
@@ -208,3 +208,24 @@ def test_fixed_files_have_no_hard_coded_theme_colours(rel):
     text = Path(ATBCMDER_ROOT / rel).read_text(encoding="utf-8").lower()
     for literal in _FIXED[rel]:
         assert literal.lower() not in text, f"{rel} still hard-codes {literal}"
+
+
+# ---------------------------------------------------------------------------
+# #304: fixed system-blue accents follow the user's macOS accent colour
+# ---------------------------------------------------------------------------
+
+def test_controls_follow_a_custom_system_accent(qtbot, manager):
+    from unittest.mock import patch
+
+    from atbcmder.core.theme_tokens import AppearanceState
+    from atbcmder.ui.universal_viewer.pagination_capsule import PaginationCapsule
+
+    purple = AppearanceState(dark=False, accent="#8844BB")
+    with patch.object(manager._appearance_provider, "read", return_value=purple):
+        manager.apply("stylish", "light")
+        capsule = PaginationCapsule()
+        qtbot.addWidget(capsule)
+        capsule.apply_theme()
+        qss = " ".join(w.styleSheet() for w in [capsule, *capsule.findChildren(QWidget)])
+        assert manager.tokens().selection in qss
+        assert "#007aff" not in qss.lower()

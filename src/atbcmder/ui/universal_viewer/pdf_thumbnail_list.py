@@ -10,6 +10,7 @@ from PySide6.QtCore import Qt, Signal, QSize, QTimer
 from PySide6.QtGui import QIcon, QPixmap, QImage, QPainter, QColor, QShowEvent, QHideEvent, QResizeEvent
 
 from atbcmder.ui.theme_binding import bind_style
+from atbcmder.core.theme_metrics import space
 
 
 try:
@@ -43,7 +44,7 @@ class PdfThumbnailList(QListWidget):
         self.setMovement(QListWidget.Movement.Static)
         self.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
-        self.setSpacing(8)
+        self.setSpacing(space("md"))
         self.setWordWrap(True)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)

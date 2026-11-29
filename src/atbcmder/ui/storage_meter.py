@@ -8,6 +8,7 @@ from ..core.i18n import current_language, tr
 from ..core.theme_manager import ThemeManager
 from ..core.theme_tokens import ensure_contrast
 from .typography import font_for
+from atbcmder.core.theme_metrics import insets, space
 
 
 def _format_capacity(size_bytes: int) -> str:
@@ -26,8 +27,8 @@ class MacStorageMeter(QWidget):
         self._compact = False
         self._display_text = self._description = ""
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(0, 0, 4, 0)
-        layout.setSpacing(6)
+        layout.setContentsMargins(*insets("none", "none", "xs", "none"))
+        layout.setSpacing(space("sm"))
         self.bar = QProgressBar(self)
         self.bar.setFixedSize(48, 6)
         self.bar.setRange(0, 100)

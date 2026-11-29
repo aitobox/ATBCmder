@@ -32,7 +32,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 
@@ -177,7 +177,7 @@ class DataPanel(BaseViewerPanel):
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("DataErrorBanner")
         eb_layout = QHBoxLayout(self.error_banner)
-        eb_layout.setContentsMargins(12, 6, 12, 6)
+        eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
@@ -187,8 +187,8 @@ class DataPanel(BaseViewerPanel):
         self.top_bar = QFrame(self)
         self.top_bar.setObjectName("DataTopBar")
         tb_layout = QHBoxLayout(self.top_bar)
-        tb_layout.setContentsMargins(8, 4, 8, 4)
-        tb_layout.setSpacing(6)
+        tb_layout.setContentsMargins(*insets("md", "xs"))
+        tb_layout.setSpacing(space("sm"))
 
         self.filter_edit = QLineEdit(self.top_bar)
         filter_holder = tr("Filter keys & values (⌘F)...") if sys.platform == "darwin" else tr("Filter keys & values (Ctrl+F)...")

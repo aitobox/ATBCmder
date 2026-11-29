@@ -29,7 +29,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 _NUMERIC_RE = re.compile(r"^-?\$?\d+([.,]\d+)?%?$")
@@ -245,7 +245,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("ErrorBanner")
         banner_layout = QHBoxLayout(self.error_banner)
-        banner_layout.setContentsMargins(8, 4, 8, 4)
+        banner_layout.setContentsMargins(*insets("md", "xs"))
         self.error_label = QLabel(self.error_banner)
         banner_layout.addWidget(self.error_label)
         banner_layout.addStretch()
@@ -267,8 +267,8 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.bottom_bar = QWidget(self)
         self.bottom_bar.setObjectName("SpreadsheetBottomBar")
         bottom_bar_layout = QHBoxLayout(self.bottom_bar)
-        bottom_bar_layout.setContentsMargins(4, 2, 4, 2)
-        bottom_bar_layout.setSpacing(8)
+        bottom_bar_layout.setContentsMargins(*insets("xs", "xxs"))
+        bottom_bar_layout.setSpacing(space("md"))
 
         self.tab_bar = QTabBar(self.bottom_bar)
         self.tab_bar.setDrawBase(False)

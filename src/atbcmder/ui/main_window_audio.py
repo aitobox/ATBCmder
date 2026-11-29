@@ -16,6 +16,7 @@ import shiboken6
 from ..core.i18n import on_language_changed, tr
 from ..core.fs_model import FileSystemModel
 from .main_window_support import AUDIO_EXTS, _safe_delete_later
+from atbcmder.core.theme_metrics import insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -95,8 +96,8 @@ class AudioMixin:
         if not hasattr(self, '_audio_bg_widget'):
             self._audio_bg_widget = QWidget(self.right_panel.bg_ops_container)
             bg_layout = QHBoxLayout(self._audio_bg_widget)
-            bg_layout.setContentsMargins(2, 2, 2, 2)
-            bg_layout.setSpacing(4)
+            bg_layout.setContentsMargins(*insets("xxs"))
+            bg_layout.setSpacing(space("xs"))
 
             self._audio_prev_btn = QToolButton()
             self._audio_prev_btn.setText("⏮")

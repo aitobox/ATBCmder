@@ -36,7 +36,7 @@ from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcut
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 
@@ -341,8 +341,8 @@ class MarkdownPanel(BaseViewerPanel):
         self.top_bar = QFrame(self)
         self.top_bar.setObjectName("MarkdownTopBar")
         tb_layout = QHBoxLayout(self.top_bar)
-        tb_layout.setContentsMargins(8, 4, 12, 4)
-        tb_layout.setSpacing(8)
+        tb_layout.setContentsMargins(*insets("md", "xs", "lg", "xs"))
+        tb_layout.setSpacing(space("md"))
 
         outline_text = tr("Outline (⌥O)") if sys.platform == "darwin" else tr("Outline (Alt+O)")
         outline_tip = tr("Toggle Document Outline Sidebar (⌥O)") if sys.platform == "darwin" else tr("Toggle Document Outline Sidebar (Alt+O)")
@@ -372,8 +372,8 @@ class MarkdownPanel(BaseViewerPanel):
         self.outline_frame = QFrame(self.splitter)
         self.outline_frame.setObjectName("MarkdownOutlineFrame")
         outline_layout = QVBoxLayout(self.outline_frame)
-        outline_layout.setContentsMargins(6, 6, 6, 6)
-        outline_layout.setSpacing(6)
+        outline_layout.setContentsMargins(*insets("sm"))
+        outline_layout.setSpacing(space("sm"))
 
         # Outline filter input directly at top
         self.outline_filter_edit = QLineEdit(self.outline_frame)

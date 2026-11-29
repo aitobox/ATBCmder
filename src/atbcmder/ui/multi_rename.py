@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 
 from ..core.file_ops import rename_file
 from ..core.i18n import on_language_changed, safe_tr, tr, ntr
+from atbcmder.core.theme_metrics import insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -45,7 +46,7 @@ class MultiRenameDialog(QDialog):
         self._preview_timer.timeout.connect(self._preview_rename)
         
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setContentsMargins(*insets("xl"))
         layout.setSpacing(10)
         
         # Grid of files being renamed (takes majority of vertical height)
@@ -57,11 +58,11 @@ class MultiRenameDialog(QDialog):
         
         # Settings Container: 2-column layout
         settings_layout = QHBoxLayout()
-        settings_layout.setSpacing(12)
+        settings_layout.setSpacing(space("lg"))
 
         # Left Column: Templates + Counter
         left_col = QVBoxLayout()
-        left_col.setSpacing(8)
+        left_col.setSpacing(space("md"))
 
         # Group 1: Rename Masks & Templates
         self.template_group = QGroupBox(tr("Rename Templates"), self)
@@ -113,7 +114,7 @@ class MultiRenameDialog(QDialog):
         
         # Right Column: Find/Replace + Case Conversion
         right_col = QVBoxLayout()
-        right_col.setSpacing(8)
+        right_col.setSpacing(space("md"))
 
         # Group 3: Find & Replace
         self.fr_group = QGroupBox(re.sub(r"(?<!&)&(?!&)", "&&", tr("Find & Replace")), self)
@@ -174,7 +175,7 @@ class MultiRenameDialog(QDialog):
         self.start_btn.clicked.connect(self._start_rename)
         
         self.button_box = QDialogButtonBox(self)
-        self.button_box.setContentsMargins(0, 4, 0, 0)
+        self.button_box.setContentsMargins(*insets("none", "xs", "none", "none"))
         self.button_box.addButton(self.close_btn, QDialogButtonBox.ButtonRole.RejectRole)
         self.button_box.addButton(self.start_btn, QDialogButtonBox.ButtonRole.AcceptRole)
 

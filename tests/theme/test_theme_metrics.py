@@ -13,6 +13,8 @@ from atbcmder.core.theme_metrics import (
     SPACING,
     base_font_size,
     font_px,
+    insets,
+    space,
     spacing,
 )
 from tests._paths import ATBCMDER_ROOT
@@ -58,6 +60,26 @@ def test_spacing_scale_is_a_four_point_grid():
     assert all(v % 2 == 0 for v in SPACING.values())
     assert spacing("md") == 8
     assert ThemeManager.spacing("lg") == 12
+
+
+@pytest.mark.parametrize("steps, expected", [
+    (("lg",), (12, 12, 12, 12)),
+    (("md", "xs"), (8, 4, 8, 4)),
+    (("none", "xs", "none", "none"), (0, 4, 0, 0)),
+    (("xxs", "none"), (2, 0, 2, 0)),
+])
+def test_insets_use_qt_order(steps, expected):
+    assert insets(*steps) == expected
+
+
+def test_insets_reject_three_steps():
+    with pytest.raises(TypeError):
+        insets("md", "md", "md")  # type: ignore[call-arg]
+
+
+def test_space_and_spacing_agree():
+    assert space("sm") == spacing("sm") == 6
+    assert space("none") == 0
 
 
 def test_new_dialog_uses_the_configured_size(qtbot):

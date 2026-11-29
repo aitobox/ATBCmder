@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, space
 
 
 class ExportConfigDialog(QDialog):
@@ -39,7 +39,7 @@ class ExportConfigDialog(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setSpacing(12)
+        layout.setSpacing(space("lg"))
 
         # 1. Target file selection
         self.grp_file = QGroupBox(self)
@@ -63,7 +63,7 @@ class ExportConfigDialog(QDialog):
         self.grp_encryption = QGroupBox(self)
         self.grp_encryption.setEnabled(False)
         enc_layout = QFormLayout(self.grp_encryption)
-        enc_layout.setSpacing(8)
+        enc_layout.setSpacing(space("md"))
 
         self.lbl_password = QLabel(self.grp_encryption)
         self.txt_password = QLineEdit(self.grp_encryption)

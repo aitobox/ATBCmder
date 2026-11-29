@@ -37,6 +37,7 @@ from atbcmder.core.upgrade_manager import (
 )
 from atbcmder.core.version_manager import get_current_version
 from atbcmder.utils.qt_utils import delete_thread_when_finished
+from atbcmder.core.theme_metrics import insets, space
 
 
 class CheckUpdateDialog(QDialog):
@@ -58,7 +59,7 @@ class CheckUpdateDialog(QDialog):
 
         layout = QVBoxLayout(self)
         layout.setSpacing(10)
-        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setContentsMargins(*insets("xl"))
 
         self.status_label = QLabel(self)
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -203,8 +204,8 @@ class DownloadProgressDialog(QDialog):
         self.setFixedSize(420, 160)
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(8)
-        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(space("md"))
+        layout.setContentsMargins(*insets("xl"))
 
         self.label = QLabel(self)
         self.label.setWordWrap(True)

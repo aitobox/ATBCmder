@@ -33,7 +33,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import DiskInfo, ProcessInfo, StatusSnapshot
 from atbcmder.platform.macos_sandbox import is_sandboxed
 from atbcmder.ui.theme_binding import bind_theme
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -127,7 +127,7 @@ class StatusPopup(QWidget):
 
         card_layout = QVBoxLayout(self.card)
         card_layout.setContentsMargins(16, 14, 16, 14)
-        card_layout.setSpacing(8)
+        card_layout.setSpacing(space("md"))
 
         # 1. Header row
         header_row = QHBoxLayout()
@@ -207,8 +207,8 @@ class StatusPopup(QWidget):
         # Disk Container
         self.disk_container = QWidget()
         self.disk_layout = QVBoxLayout(self.disk_container)
-        self.disk_layout.setContentsMargins(0, 2, 0, 2)
-        self.disk_layout.setSpacing(4)
+        self.disk_layout.setContentsMargins(*insets("none", "xxs"))
+        self.disk_layout.setSpacing(space("xs"))
         card_layout.addWidget(self.disk_container)
 
         # Separator line

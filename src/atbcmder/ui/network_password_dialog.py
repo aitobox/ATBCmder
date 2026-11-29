@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import space
 
 
 _SCHEME_ICONS: dict[str, str] = {
@@ -68,12 +69,12 @@ class NetworkPasswordDialog(QDialog):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setSpacing(12)
+        layout.setSpacing(space("lg"))
         layout.setContentsMargins(18, 18, 18, 18)
 
         # Header area
         header_layout = QHBoxLayout()
-        header_layout.setSpacing(12)
+        header_layout.setSpacing(space("lg"))
 
         icon_char = _SCHEME_ICONS.get(self._scheme, "🔌")
         self.icon_label = QLabel(icon_char)
@@ -120,7 +121,7 @@ class NetworkPasswordDialog(QDialog):
 
         # Password row with eye toggle
         pass_row = QHBoxLayout()
-        pass_row.setSpacing(4)
+        pass_row.setSpacing(space("xs"))
         self.pass_edit = QLineEdit()
         self.pass_edit.setEchoMode(QLineEdit.EchoMode.Password)
         self.pass_edit.setPlaceholderText(tr("password"))

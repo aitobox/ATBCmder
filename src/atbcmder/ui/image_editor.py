@@ -32,7 +32,7 @@ from ..core.jpeg_metadata import transplant_metadata
 from ..core.theme_manager import ThemeManager
 from ..utils.atomic_write import atomic_write_bytes
 from ..utils.qt_utils import safe_disconnect
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 _JPEG_SAVE_QUALITY = 95
@@ -850,8 +850,8 @@ class ImageEditorDialog(QMainWindow):
         self.icon_strip.setObjectName("ImageEditorIconStrip")
         self.icon_strip.setFixedWidth(64)
         strip_layout = QVBoxLayout(self.icon_strip)
-        strip_layout.setContentsMargins(0, 16, 0, 16)
-        strip_layout.setSpacing(16)
+        strip_layout.setContentsMargins(*insets("none", "xl"))
+        strip_layout.setSpacing(space("xl"))
         strip_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
 
         self._btn_tool_crop = self._add_tool_button(strip_layout, tr("Crop"),      "image-crop.png",        0)
@@ -864,8 +864,8 @@ class ImageEditorDialog(QMainWindow):
     def _create_watermark_panel(self) -> QWidget:
         panel = QWidget()
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(12, 12, 12, 12)
-        layout.setSpacing(8)
+        layout.setContentsMargins(*insets("lg"))
+        layout.setSpacing(space("md"))
 
         # Header with Title and Clear button
         header_layout = QHBoxLayout()
@@ -891,7 +891,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Mode Switcher (Add Watermark vs Remove Watermark) - one button per line
         mode_layout = QVBoxLayout()
-        mode_layout.setSpacing(4)
+        mode_layout.setSpacing(space("xs"))
         self._btn_mode_add = _btn("document-properties.png", tr("Add Watermark"), checkable=True)
         self._btn_mode_add.setChecked(True)
         self._btn_mode_remove = _btn("image-red-eye.png", tr("Remove Watermark"), checkable=True)
@@ -905,13 +905,13 @@ class ImageEditorDialog(QMainWindow):
         widget_add = QWidget()
         add_layout = QVBoxLayout(widget_add)
         add_layout.setContentsMargins(0, 0, 0, 0)
-        add_layout.setSpacing(6)
+        add_layout.setSpacing(space("sm"))
 
         # Presets
         self._lbl_wm_presets = QLabel(tr("Presets:"))
         add_layout.addWidget(self._lbl_wm_presets)
         preset_layout = QVBoxLayout()
-        preset_layout.setSpacing(4)
+        preset_layout.setSpacing(space("xs"))
         self._btn_pre_tiled = _btn("document-properties.png", tr("Tiled Anti-Copy"))
         self._btn_pre_stamp = _btn("cm_checksumverify.png", tr("Confidential Stamp"))
         self._btn_pre_banner = _btn("cm_view.png", tr("Audit Banner"))
@@ -1030,7 +1030,7 @@ class ImageEditorDialog(QMainWindow):
         widget_remove = QWidget()
         remove_layout = QVBoxLayout(widget_remove)
         remove_layout.setContentsMargins(0, 0, 0, 0)
-        remove_layout.setSpacing(6)
+        remove_layout.setSpacing(space("sm"))
         widget_remove.hide()
 
         self._lbl_wm_removal = QLabel(tr("Removal Tools:"))
@@ -1060,7 +1060,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Save row
         action_layout = QVBoxLayout()
-        action_layout.setSpacing(4)
+        action_layout.setSpacing(space("xs"))
         self._btn_wm_overwrite = _btn("document-save.png",    tr("Overwrite"))
         self._btn_wm_save_as   = _btn("document-save-as.png", tr("Save As"))
         self._btn_wm_overwrite.clicked.connect(self._save_overwrite)
@@ -1298,8 +1298,8 @@ class ImageEditorDialog(QMainWindow):
     def _create_heal_panel(self) -> QWidget:
         panel = QWidget()
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(12, 12, 12, 12)
-        layout.setSpacing(8)
+        layout.setContentsMargins(*insets("lg"))
+        layout.setSpacing(space("md"))
 
         self._lbl_heal_title = QLabel(tr("Touch-up / Healing"))
         self._lbl_heal_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px; margin-bottom: 4px;")
@@ -1328,7 +1328,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Action buttons
         btn_layout = QVBoxLayout()
-        btn_layout.setSpacing(4)
+        btn_layout.setSpacing(space("xs"))
 
         self._btn_contrast = _btn("cm_checksumverify.png", tr("Contrast Enhance"))
         self._btn_contrast.clicked.connect(lambda: self._apply_cv_filter("text_contrast_enhance", slider_intensity.value() / 100.0))
@@ -1355,7 +1355,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Save row
         action_layout = QVBoxLayout()
-        action_layout.setSpacing(4)
+        action_layout.setSpacing(space("xs"))
         self._btn_heal_overwrite = _btn("document-save.png",    tr("Overwrite"))
         self._btn_heal_save_as   = _btn("document-save-as.png", tr("Save As"))
         self._btn_heal_overwrite.clicked.connect(self._save_overwrite)
@@ -1399,8 +1399,8 @@ class ImageEditorDialog(QMainWindow):
     def _create_crop_panel(self) -> QWidget:
         panel = QWidget()
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(12, 12, 12, 12)
-        layout.setSpacing(8)
+        layout.setContentsMargins(*insets("lg"))
+        layout.setSpacing(space("md"))
 
         self._lbl_crop_title = QLabel(tr("Crop & Transform"))
         self._lbl_crop_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px; margin-bottom: 4px;")
@@ -1416,7 +1416,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Crop row
         crop_layout = QVBoxLayout()
-        crop_layout.setSpacing(4)
+        crop_layout.setSpacing(space("xs"))
 
         ratio_layout = QHBoxLayout()
         self._lbl_aspect_ratio = QLabel(tr("Aspect Ratio:"))
@@ -1447,12 +1447,12 @@ class ImageEditorDialog(QMainWindow):
         self._resize_group = QGroupBox(tr("Resize Image"))
         resize_group = self._resize_group
         resize_group_layout = QVBoxLayout(resize_group)
-        resize_group_layout.setContentsMargins(8, 8, 8, 8)
-        resize_group_layout.setSpacing(6)
+        resize_group_layout.setContentsMargins(*insets("md"))
+        resize_group_layout.setSpacing(space("sm"))
 
         # Mode selector: Proportional | Custom Size
         mode_row = QHBoxLayout()
-        mode_row.setSpacing(6)
+        mode_row.setSpacing(space("sm"))
         self._radio_proportional = QRadioButton(tr("Proportional"))
         self._radio_custom_size  = QRadioButton(tr("Custom Size"))
         self._radio_proportional.setChecked(True)
@@ -1466,7 +1466,7 @@ class ImageEditorDialog(QMainWindow):
 
         # W × H inputs
         wh_layout = QHBoxLayout()
-        wh_layout.setSpacing(4)
+        wh_layout.setSpacing(space("xs"))
 
         self._lbl_w = QLabel(tr("W:"))
         wh_layout.addWidget(self._lbl_w)
@@ -1486,7 +1486,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Scale % row (only meaningful in Proportional mode)
         scale_row = QHBoxLayout()
-        scale_row.setSpacing(4)
+        scale_row.setSpacing(space("xs"))
         self._lbl_scale = QLabel(tr("Scale:"))
         scale_row.addWidget(self._lbl_scale)
         self._spin_scale = QSpinBox()
@@ -1500,7 +1500,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Quick preset buttons: 25%, 50%, 75%, 150%, 200%
         preset_row = QHBoxLayout()
-        preset_row.setSpacing(4)
+        preset_row.setSpacing(space("xs"))
 
         def _preset_btn(pct: int) -> QPushButton:
             b = QPushButton(f"{pct}%")
@@ -1544,7 +1544,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Rotate row
         rot_layout = QVBoxLayout()
-        rot_layout.setSpacing(4)
+        rot_layout.setSpacing(space("xs"))
 
         # Straighten slider
         fine_rot_header = QHBoxLayout()
@@ -1603,7 +1603,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Flip row
         flip_layout = QVBoxLayout()
-        flip_layout.setSpacing(4)
+        flip_layout.setSpacing(space("xs"))
         self._btn_flip_h = _btn("object-flip-horizontal.png", tr("Flip Horizontal"))
         self._btn_flip_v = _btn("object-flip-horizontal.png", tr("Flip Vertical"))
         flip_layout.addWidget(self._btn_flip_h)
@@ -1623,7 +1623,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Save row
         action_layout = QVBoxLayout()
-        action_layout.setSpacing(4)
+        action_layout.setSpacing(space("xs"))
         self._btn_crop_overwrite = _btn("document-save.png",    tr("Overwrite"))
         self._btn_crop_save_as   = _btn("document-save-as.png", tr("Save As"))
         self._btn_crop_overwrite.clicked.connect(self._save_overwrite)
@@ -1638,8 +1638,8 @@ class ImageEditorDialog(QMainWindow):
     def _create_annotation_panel(self) -> QWidget:
         panel = QWidget()
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(12, 12, 12, 12)
-        layout.setSpacing(8)
+        layout.setContentsMargins(*insets("lg"))
+        layout.setSpacing(space("md"))
 
         # ── Title ──────────────────────────────────────────────
         self._lbl_anno_title = QLabel(tr("Annotations & Mosaic"))
@@ -1648,7 +1648,7 @@ class ImageEditorDialog(QMainWindow):
 
         # ── Undo / Redo row ────────────────────────────────────
         ur_layout = QHBoxLayout()
-        ur_layout.setSpacing(4)
+        ur_layout.setSpacing(space("xs"))
         self._btn_undo = QPushButton(self._get_icon("edit-undo.png"), tr("Undo"))
         self._btn_redo = QPushButton(self._get_icon("edit-redo.png"), tr("Redo"))
         self._btn_undo.setIconSize(QSize(16, 16))
@@ -1662,7 +1662,7 @@ class ImageEditorDialog(QMainWindow):
         # ── Tool buttons (2×3 grid) ────────────────────
         from PySide6.QtWidgets import QGridLayout
         tools_layout = QGridLayout()
-        tools_layout.setSpacing(4)
+        tools_layout.setSpacing(space("xs"))
 
         def _tb(icon: str, label: str) -> QPushButton:
             b = QPushButton(self._get_icon(icon), label)
@@ -1698,7 +1698,7 @@ class ImageEditorDialog(QMainWindow):
 
         # ── Color row ──────────────────────────────────────────
         color_layout = QHBoxLayout()
-        color_layout.setSpacing(4)
+        color_layout.setSpacing(space("xs"))
         self._lbl_color = QLabel(tr("Color:"))
         color_layout.addWidget(self._lbl_color)
 
@@ -1733,7 +1733,7 @@ class ImageEditorDialog(QMainWindow):
 
         # ── Width slider ───────────────────────────────────────
         width_layout = QHBoxLayout()
-        width_layout.setSpacing(6)
+        width_layout.setSpacing(space("sm"))
         self._lbl_width = QLabel(tr("Width:"))
         width_layout.addWidget(self._lbl_width)
         self._width_slider = QSlider(Qt.Orientation.Horizontal)
@@ -1749,7 +1749,7 @@ class ImageEditorDialog(QMainWindow):
         # ── Font controls (Text Tool) ──────────────────────────
         from PySide6.QtWidgets import QFontComboBox, QSpinBox
         font_layout = QHBoxLayout()
-        font_layout.setSpacing(6)
+        font_layout.setSpacing(space("sm"))
         self._lbl_font = QLabel(tr("Font:"))
         font_layout.addWidget(self._lbl_font)
 
@@ -1780,7 +1780,7 @@ class ImageEditorDialog(QMainWindow):
         self._anno_group.setChecked(False)
         self._anno_group.setFlat(True)
         anno_group_layout = QVBoxLayout(self._anno_group)
-        anno_group_layout.setContentsMargins(0, 4, 0, 0)
+        anno_group_layout.setContentsMargins(*insets("none", "xs", "none", "none"))
 
         self._anno_list = QListWidget()
         self._anno_list.setMaximumHeight(120)
@@ -1797,7 +1797,7 @@ class ImageEditorDialog(QMainWindow):
 
         # ── Save row ───────────────────────────────────────────
         action_layout = QHBoxLayout()
-        action_layout.setSpacing(4)
+        action_layout.setSpacing(space("xs"))
         self._btn_anno_overwrite = QPushButton(self._get_icon("document-save.png"),    tr("Overwrite"))
         self._btn_anno_save_as   = QPushButton(self._get_icon("document-save-as.png"), tr("Save As"))
         self._btn_anno_overwrite.setIconSize(QSize(16, 16))
@@ -2103,7 +2103,7 @@ class ImageEditorDialog(QMainWindow):
         bar.setMinimumHeight(30)
         layout = QHBoxLayout(bar)
         layout.setContentsMargins(10, 0, 10, 0)
-        layout.setSpacing(6)
+        layout.setSpacing(space("sm"))
 
         self.lbl_image_info = QLabel()
         layout.addWidget(self.lbl_image_info)

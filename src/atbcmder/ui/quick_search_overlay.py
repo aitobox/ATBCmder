@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QSizePolicy, QToolButton, 
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import tr
 from atbcmder.core.quick_search import QuickSearchOptions
+from atbcmder.core.theme_metrics import insets, space
 
 
 class QuickSearchOverlay(QWidget):
@@ -26,8 +27,8 @@ class QuickSearchOverlay(QWidget):
         self.implicit_mode = False
 
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(2, 2, 2, 2)
-        layout.setSpacing(2)
+        layout.setContentsMargins(*insets("xxs"))
+        layout.setSpacing(space("xxs"))
 
         self.edit = QLineEdit(self)
         self.edit.setToolTip(tr("Enter text to filter the current panel.\n\nType letters to quickly jump to matching files."))

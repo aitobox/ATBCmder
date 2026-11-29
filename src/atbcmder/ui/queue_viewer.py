@@ -28,6 +28,7 @@ from atbcmder.core.transfer_queue import (
 )
 from .empty_state import EmptyStateWidget
 from .queue_viewer_format import queue_tab_title, status_label, task_details
+from atbcmder.core.theme_metrics import insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -107,8 +108,8 @@ class _QueueTab(QWidget):
         self.rows: dict[int, QTreeWidgetItem] = {}
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 8, 8, 8)
-        layout.setSpacing(8)
+        layout.setContentsMargins(*insets("md"))
+        layout.setSpacing(space("md"))
 
         self.tree = QTreeWidget(self)
         self.tree.setColumnCount(4)
@@ -256,7 +257,7 @@ class QueueViewerDialog(QDialog):
     # ── UI ────────────────────────────────────────────────────────────
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setContentsMargins(*insets("xl"))
         layout.setSpacing(10)
 
         self.tab_widget = QTabWidget(self)
@@ -274,7 +275,7 @@ class QueueViewerDialog(QDialog):
         layout.addWidget(self.tab_widget)
 
         bottom_bar = QHBoxLayout()
-        bottom_bar.setContentsMargins(0, 4, 0, 0)
+        bottom_bar.setContentsMargins(*insets("none", "xs", "none", "none"))
         self.status_label = QLabel(self)
         self.status_label.setWordWrap(True)
         self.close_btn = QPushButton(self)

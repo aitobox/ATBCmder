@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...core.i18n import tr
+from atbcmder.core.theme_metrics import insets, space
 
 
 class ViewerSearchBar(QWidget):
@@ -36,8 +37,8 @@ class ViewerSearchBar(QWidget):
     def _setup_ui(self) -> None:
         """Initialize UI layout and child widgets."""
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(6, 4, 6, 4)
-        layout.setSpacing(6)
+        layout.setContentsMargins(*insets("sm", "xs"))
+        layout.setSpacing(space("sm"))
 
         # Search Input
         self.search_input = QLineEdit(self)

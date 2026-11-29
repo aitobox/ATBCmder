@@ -19,6 +19,7 @@ from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.file_associations import (
     AssociationManager, FileAction, FileAssociation, _escape_in_double_quotes,
 )
+from atbcmder.core.theme_metrics import space
 
 
 def _parse_external_command(command: str | None) -> tuple[str, str]:
@@ -62,7 +63,7 @@ class AssociationEditDialog(QDialog):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setSpacing(12)
+        layout.setSpacing(space("lg"))
         form_layout = QFormLayout()
 
         # Pattern

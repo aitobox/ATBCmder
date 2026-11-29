@@ -23,7 +23,7 @@ from ..core.theme_manager import ThemeManager
 from ..core.theme_styles import accent_button_qss
 from .theme_binding import bind_theme
 from .utils import get_app_icon
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -378,8 +378,8 @@ class DirConflictDialog(QDialog):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setSpacing(12)
-        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(space("lg"))
+        layout.setContentsMargins(*insets("xl"))
 
         self.msg_label = QLabel(self._build_msg_text(), self)
         self.msg_label.setTextFormat(Qt.TextFormat.RichText)
@@ -449,7 +449,7 @@ class OverwriteDialog(QDialog):
 
         layout = QVBoxLayout(self)
         layout.setSpacing(14)
-        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setContentsMargins(*insets("xl"))
 
         # Message with size/date comparison.
         self.msg_label = QLabel(self._build_msg_text(), self)
@@ -483,7 +483,7 @@ class OverwriteDialog(QDialog):
 
         # Row 1: Batch / secondary options (affirmative Overwrite All before Skip All)
         batch_layout = QHBoxLayout()
-        batch_layout.setSpacing(6)
+        batch_layout.setSpacing(space("sm"))
         batch_layout.addWidget(self.btn_overwrite_all)
         batch_layout.addWidget(self.btn_skip_all)
         batch_layout.addWidget(self.btn_rename)
@@ -586,8 +586,8 @@ class ReleaseNotesDialog(QDialog):
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(16, 16, 16, 16)
-        layout.setSpacing(12)
+        layout.setContentsMargins(*insets("xl"))
+        layout.setSpacing(space("lg"))
 
         # Header layout
         header_layout = QHBoxLayout()
@@ -600,7 +600,7 @@ class ReleaseNotesDialog(QDialog):
         header_layout.addWidget(self.icon_label)
 
         title_vbox = QVBoxLayout()
-        title_vbox.setSpacing(2)
+        title_vbox.setSpacing(space("xxs"))
         self.title_label = QLabel(self)
         self.title_label.setStyleSheet(f"font-size: {font_px('title3')}px; font-weight: bold;")
         self.subtitle_label = QLabel(self)

@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...core.i18n import tr
+from atbcmder.core.theme_metrics import insets, space
 
 
 class EditorReplaceBar(QWidget):
@@ -47,8 +48,8 @@ class EditorReplaceBar(QWidget):
     def _setup_ui(self) -> None:
         """Initialize find and replace layouts and child widgets."""
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(6, 4, 6, 4)
-        main_layout.setSpacing(4)
+        main_layout.setContentsMargins(*insets("sm", "xs"))
+        main_layout.setSpacing(space("xs"))
 
         # -------------------------------------------------------------
         # Row 1: Find Row
@@ -56,7 +57,7 @@ class EditorReplaceBar(QWidget):
         find_widget = QWidget(self)
         find_layout = QHBoxLayout(find_widget)
         find_layout.setContentsMargins(0, 0, 0, 0)
-        find_layout.setSpacing(6)
+        find_layout.setSpacing(space("sm"))
 
         # Search Input
         self.search_input = QLineEdit(find_widget)
@@ -117,7 +118,7 @@ class EditorReplaceBar(QWidget):
         self.replace_widget = QWidget(self)
         replace_layout = QHBoxLayout(self.replace_widget)
         replace_layout.setContentsMargins(0, 0, 0, 0)
-        replace_layout.setSpacing(6)
+        replace_layout.setSpacing(space("sm"))
 
         # Replace Input
         self.replace_input = QLineEdit(self.replace_widget)

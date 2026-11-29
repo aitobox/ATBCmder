@@ -12,7 +12,7 @@ from PySide6.QtGui import QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
 from atbcmder.ui.utils import _is_dark_mode
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 
 class CenteredFooterBar(QWidget):
@@ -32,22 +32,22 @@ class CenteredFooterBar(QWidget):
         self.left_box = QWidget(self)
         self.left_box.setObjectName("FooterLeftBox")
         self.left_layout = QHBoxLayout(self.left_box)
-        self.left_layout.setContentsMargins(8, 0, 4, 0)
-        self.left_layout.setSpacing(6)
+        self.left_layout.setContentsMargins(*insets("md", "none", "xs", "none"))
+        self.left_layout.setSpacing(space("sm"))
 
         # 2. Center container (page/slide jump controls)
         self.center_box = QWidget(self)
         self.center_box.setObjectName("FooterCenterBox")
         self.center_layout = QHBoxLayout(self.center_box)
         self.center_layout.setContentsMargins(0, 0, 0, 0)
-        self.center_layout.setSpacing(6)
+        self.center_layout.setSpacing(space("sm"))
 
         # 3. Right container (metrics, word count, slider, etc.)
         self.right_box = QWidget(self)
         self.right_box.setObjectName("FooterRightBox")
         self.right_layout = QHBoxLayout(self.right_box)
-        self.right_layout.setContentsMargins(4, 0, 8, 0)
-        self.right_layout.setSpacing(6)
+        self.right_layout.setContentsMargins(*insets("xs", "none", "md", "none"))
+        self.right_layout.setSpacing(space("sm"))
         self.right_layout.addStretch(1)
         self.apply_theme()
 

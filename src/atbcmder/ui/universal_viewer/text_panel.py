@@ -38,6 +38,7 @@ from .highlighter_pygments import PygmentsHighlighter
 from .search_bar import ViewerSearchBar
 from .status_bar import ViewerStatusBar
 from .tail_watcher import FileTailWatcher
+from atbcmder.core.theme_metrics import insets, space
 
 
 class _SpecialFileError(OSError):
@@ -452,8 +453,8 @@ class TextPanel(BaseViewerPanel):
         # 4. Pagination/Chunking Navigation Bar (Visible only when file > auto_stream_threshold)
         self.nav_widget = QWidget(self)
         self.nav_layout = QHBoxLayout(self.nav_widget)
-        self.nav_layout.setContentsMargins(6, 4, 6, 4)
-        self.nav_layout.setSpacing(8)
+        self.nav_layout.setContentsMargins(*insets("sm", "xs"))
+        self.nav_layout.setSpacing(space("md"))
 
         self.prev_btn = QPushButton(tr("⏪ Prev 1MB"), self.nav_widget)
         self.slider = QSlider(Qt.Orientation.Horizontal, self.nav_widget)

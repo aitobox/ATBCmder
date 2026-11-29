@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from ...core.file_ops import _format_size
 from ...core.i18n import safe_tr, tr
 from ...core.theme_manager import ThemeManager
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 STANDARD_ENCODINGS: list[str] = [
     "UTF-8",
@@ -94,8 +94,8 @@ class EditorStatusBar(QWidget):
     def _setup_ui(self) -> None:
         """Initialize child widgets and status layout."""
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(8, 2, 8, 2)
-        layout.setSpacing(12)
+        layout.setContentsMargins(*insets("md", "xxs"))
+        layout.setSpacing(space("lg"))
 
         # Left side: Position, Selection info, and Dirty badge
         self.pos_label = QLabel(self)

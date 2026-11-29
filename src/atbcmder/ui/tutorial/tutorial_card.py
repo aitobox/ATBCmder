@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill, accent_pressed, accent_text
 
 if TYPE_CHECKING:
@@ -100,7 +100,7 @@ class TutorialCard(QFrame):
         # Top row: Step badge and Shortcut badge
         header_layout = QHBoxLayout()
         header_layout.setContentsMargins(0, 0, 0, 0)
-        header_layout.setSpacing(8)
+        header_layout.setSpacing(space("md"))
 
         self.step_badge = QLabel(self)
         self.step_badge.setObjectName("TutorialStepBadge")
@@ -138,8 +138,8 @@ class TutorialCard(QFrame):
 
         # Action Button Row (Exit on left; Back, Skip, Next on right)
         btn_layout = QHBoxLayout()
-        btn_layout.setContentsMargins(0, 4, 0, 0)
-        btn_layout.setSpacing(8)
+        btn_layout.setContentsMargins(*insets("none", "xs", "none", "none"))
+        btn_layout.setSpacing(space("md"))
 
         self.exit_btn = QPushButton(self)
         self.exit_btn.setObjectName("TutorialExitBtn")

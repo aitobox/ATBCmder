@@ -28,7 +28,7 @@ from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets
 
 logger = logging.getLogger(__name__)
 
@@ -570,7 +570,7 @@ class PresentationPanel(BaseViewerPanel):
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("ErrorBanner")
         banner_layout = QHBoxLayout(self.error_banner)
-        banner_layout.setContentsMargins(8, 4, 8, 4)
+        banner_layout.setContentsMargins(*insets("md", "xs"))
         self.error_label = QLabel(self.error_banner)
         banner_layout.addWidget(self.error_label)
         banner_layout.addStretch()

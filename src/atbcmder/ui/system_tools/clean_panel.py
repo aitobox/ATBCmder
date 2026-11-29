@@ -48,7 +48,7 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import CleanCategory, CleanResult, CleanScanResult, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -89,7 +89,7 @@ class WhitelistDialog(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setContentsMargins(*insets("lg"))
         layout.setSpacing(10)
 
         info_label = remember_translation(QLabel(
@@ -258,7 +258,7 @@ class CleanPanel(QDialog):
         self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
         fda_layout = QHBoxLayout(self.fda_banner)
         fda_layout.setContentsMargins(10, 6, 10, 6)
-        fda_layout.setSpacing(8)
+        fda_layout.setSpacing(space("md"))
 
         fda_icon = QLabel("⚠️", self.fda_banner)
         fda_icon.setStyleSheet(f"font-size: {font_px('callout')}px;")
@@ -323,7 +323,7 @@ class CleanPanel(QDialog):
         prog_frame.setFrameShape(QFrame.Shape.StyledPanel)
         prog_layout = QVBoxLayout(prog_frame)
         prog_layout.setContentsMargins(10, 8, 10, 8)
-        prog_layout.setSpacing(4)
+        prog_layout.setSpacing(space("xs"))
 
         status_line = QHBoxLayout()
         self.step_label = remember_translation(QLabel(tr("Ready to scan"), self), 'Ready to scan')
@@ -344,7 +344,7 @@ class CleanPanel(QDialog):
 
         # Bottom Bar: Summary + Actions
         bottom_layout = QHBoxLayout()
-        bottom_layout.setSpacing(8)
+        bottom_layout.setSpacing(space("md"))
 
         self.total_size_label = remember_translation(QLabel(tr("Total Reclaimable: 0 B"), self), 'Total Reclaimable: 0 B')
         self.total_size_label.setStyleSheet(f"font-weight: bold; font-size: {font_px('body')}px;")

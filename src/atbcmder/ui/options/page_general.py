@@ -10,6 +10,7 @@ from atbcmder.core.config import Config
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import normalize_appearance, normalize_theme
 from atbcmder.ui.options.base_page import BaseOptionsPage
+from atbcmder.core.theme_metrics import space
 
 # Default global hotkey in Qt portable-text format.
 # On macOS: Ctrl=⌘Command, Alt=⌥Option → "Ctrl+Alt+H" = ⌘⌥H
@@ -63,7 +64,7 @@ class GeneralPage(BaseOptionsPage):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setSpacing(12)
+        layout.setSpacing(space("lg"))
 
         # 1. View / File Lists
         self._view_box = QGroupBox(self)

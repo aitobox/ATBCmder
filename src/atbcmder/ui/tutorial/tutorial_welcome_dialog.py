@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import on_language_changed, tr
 from atbcmder.ui.utils import get_app_icon
 from atbcmder.utils.qt_utils import safe_disconnect
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill, accent_pressed, accent_text
 
 logger = logging.getLogger(__name__)
@@ -76,7 +76,7 @@ class TutorialWelcomeDialog(QDialog):
 
         # Header section: App Icon + Titles
         top_layout = QHBoxLayout()
-        top_layout.setSpacing(16)
+        top_layout.setSpacing(space("xl"))
         top_layout.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
 
         self.icon_label = QLabel(self)
@@ -93,7 +93,7 @@ class TutorialWelcomeDialog(QDialog):
         top_layout.addWidget(self.icon_label)
 
         titles_layout = QVBoxLayout()
-        titles_layout.setSpacing(4)
+        titles_layout.setSpacing(space("xs"))
 
         self.header_label = QLabel(self)
         self.header_label.setObjectName("TutorialWelcomeHeader")
@@ -151,8 +151,8 @@ class TutorialWelcomeDialog(QDialog):
 
         # Action Buttons row: [Maybe Later] [Start Tour]
         btn_layout = QHBoxLayout()
-        btn_layout.setSpacing(12)
-        btn_layout.setContentsMargins(0, 8, 0, 0)
+        btn_layout.setSpacing(space("lg"))
+        btn_layout.setContentsMargins(*insets("none", "md", "none", "none"))
 
         btn_layout.addStretch()
 

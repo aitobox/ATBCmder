@@ -25,7 +25,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import StatusSnapshot
 from atbcmder.ui.system_tools.status_popup import StatusPopup, format_rate_compact, get_threshold_color
 from atbcmder.utils.qt_utils import safe_disconnect
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -154,7 +154,7 @@ class StatusBarWidget(QWidget):
         )
 
         root_layout = QHBoxLayout(self)
-        root_layout.setContentsMargins(4, 4, 4, 4)
+        root_layout.setContentsMargins(*insets("xs"))
         root_layout.setSpacing(0)
         root_layout.addWidget(self.container, 0, Qt.AlignmentFlag.AlignVCenter)
         self.compact_button = QToolButton(self)
@@ -168,7 +168,7 @@ class StatusBarWidget(QWidget):
 
         layout = QHBoxLayout(self.container)
         layout.setContentsMargins(8, 3, 8, 3)
-        layout.setSpacing(4)
+        layout.setSpacing(space("xs"))
 
         # 1. CPU
         self.cpu_tag = QLabel(tr("CPU"))

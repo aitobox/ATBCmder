@@ -14,6 +14,7 @@ from PySide6.QtWidgets import QMessageBox
 from ..core.i18n import tr
 from .file_panel import FilePanel
 from .main_window_support import _safe_delete_later
+from atbcmder.core.theme_metrics import insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -114,8 +115,8 @@ class ArchiveMixin:
 
         container = QWidget(self.right_panel)
         container_layout = QHBoxLayout(container)
-        container_layout.setContentsMargins(2, 0, 2, 0)
-        container_layout.setSpacing(4)
+        container_layout.setContentsMargins(*insets("xxs", "none"))
+        container_layout.setSpacing(space("xs"))
 
         btn = QToolButton(container)
         btn.setText(f"{title}  {initial_pct}%")

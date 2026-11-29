@@ -14,6 +14,7 @@ from atbcmder.ui.segmented_control import MacSegmentedControl
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
 from atbcmder.ui.tooltip_registry import get_tooltip_data
+from atbcmder.core.theme_metrics import insets, space
 
 # Minimum hit target for toolbar buttons (Apple HIG: at least 24pt on macOS).
 MIN_HIT_TARGET = 24
@@ -33,7 +34,7 @@ class MiddleToolBar(QWidget):
     def _setup_ui(self) -> None:
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(2)
+        layout.setSpacing(space("xxs"))
 
         self.btn_equal_left = QToolButton(self)
         self.btn_equal_left.setText("=")
@@ -91,8 +92,8 @@ class MiddleToolBarWidget(QWidget):
         self.setMinimumHeight(100)
 
         self.layout = QBoxLayout(QBoxLayout.Direction.TopToBottom, self)
-        self.layout.setContentsMargins(2, 4, 2, 4)
-        self.layout.setSpacing(2)
+        self.layout.setContentsMargins(*insets("xxs", "xs"))
+        self.layout.setSpacing(space("xxs"))
 
         self._dragging = False
         self._drag_start_pos = 0

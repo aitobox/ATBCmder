@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import insets
 
 
 class PropertiesDialog(QDialog):
@@ -49,7 +50,7 @@ class PropertiesDialog(QDialog):
         self.path_lbl.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
         self.path_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.path_lbl.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-        self.path_lbl.setContentsMargins(0, 2, 0, 4)
+        self.path_lbl.setContentsMargins(*insets("none", "xxs", "none", "xs"))
         self.path_lbl.setMinimumWidth(260)
         self.lbl_full_path = QLabel(tr("Full Path:"))
         meta_form.addRow(self.lbl_full_path, self.path_lbl)

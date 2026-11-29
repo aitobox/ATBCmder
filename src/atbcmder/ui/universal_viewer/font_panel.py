@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 
@@ -171,7 +171,7 @@ class FontPanel(BaseViewerPanel):
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("FontErrorBanner")
         eb_layout = QHBoxLayout(self.error_banner)
-        eb_layout.setContentsMargins(12, 6, 12, 6)
+        eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
@@ -181,8 +181,8 @@ class FontPanel(BaseViewerPanel):
         self.header_frame = QFrame(self)
         self.header_frame.setObjectName("FontHeaderFrame")
         hf_layout = QVBoxLayout(self.header_frame)
-        hf_layout.setContentsMargins(16, 12, 16, 12)
-        hf_layout.setSpacing(4)
+        hf_layout.setContentsMargins(*insets("xl", "lg"))
+        hf_layout.setSpacing(space("xs"))
 
         self.font_title_label = QLabel(tr("No Font Loaded"), self.header_frame)
         hf_layout.addWidget(self.font_title_label)
@@ -192,8 +192,8 @@ class FontPanel(BaseViewerPanel):
 
         # Custom text input row
         input_row = QHBoxLayout()
-        input_row.setContentsMargins(0, 8, 0, 0)
-        input_row.setSpacing(8)
+        input_row.setContentsMargins(*insets("none", "md", "none", "none"))
+        input_row.setSpacing(space("md"))
 
         self.input_lbl = QLabel(tr("Preview Text:"), self.header_frame)
         input_row.addWidget(self.input_lbl)
@@ -230,7 +230,7 @@ class FontPanel(BaseViewerPanel):
         self.alpha_card.setObjectName("FontAlphaCard")
         ac_layout = QVBoxLayout(self.alpha_card)
         ac_layout.setContentsMargins(12, 10, 12, 10)
-        ac_layout.setSpacing(6)
+        ac_layout.setSpacing(space("sm"))
 
         self.ac_title = QLabel(tr("GLYPH OVERVIEW"), self.alpha_card)
         ac_layout.addWidget(self.ac_title)
@@ -252,8 +252,8 @@ class FontPanel(BaseViewerPanel):
             row_frame = QFrame(self.scroll_content)
             row_frame.setObjectName("FontWaterfallRow")
             r_layout = QVBoxLayout(row_frame)
-            r_layout.setContentsMargins(0, 4, 0, 4)
-            r_layout.setSpacing(4)
+            r_layout.setContentsMargins(*insets("none", "xs"))
+            r_layout.setSpacing(space("xs"))
 
             tag_lbl = QLabel(f"{size} pt", row_frame)
             r_layout.addWidget(tag_lbl)

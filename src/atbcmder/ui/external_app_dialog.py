@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import space
 
 
 class ExternalAppChoice(Enum):
@@ -137,7 +138,7 @@ class ExternalAppDialog(QDialog):
         self.setWindowFlags(self.windowFlags() & ~Qt.WindowType.WindowContextHelpButtonHint)
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(12)
+        layout.setSpacing(space("lg"))
         layout.setContentsMargins(20, 16, 20, 16)
 
         # Icon + message
@@ -169,7 +170,7 @@ class ExternalAppDialog(QDialog):
 
         # Buttons
         btn_layout = QHBoxLayout()
-        btn_layout.setSpacing(8)
+        btn_layout.setSpacing(space("md"))
 
         self._btn_open = QPushButton(self)
         self._btn_open.setDefault(True)
@@ -309,7 +310,7 @@ class NoExternalAppDialog(QDialog):
         self.setWindowFlags(self.windowFlags() & ~Qt.WindowType.WindowContextHelpButtonHint)
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(12)
+        layout.setSpacing(space("lg"))
         layout.setContentsMargins(20, 16, 20, 16)
 
         self._msg_label = QLabel(self)
@@ -328,7 +329,7 @@ class NoExternalAppDialog(QDialog):
         layout.addSpacing(4)
 
         self._btn_layout = QHBoxLayout()
-        self._btn_layout.setSpacing(8)
+        self._btn_layout.setSpacing(space("md"))
 
         self._btn_text = QPushButton(self)
         self._btn_text.setDefault(True)

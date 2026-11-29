@@ -59,6 +59,7 @@ from .sync_dirs_subdialogs import (
     SyncPerformDialog,
     SyncErrorsDialog,
 )
+from atbcmder.core.theme_metrics import space
 
 
 class SyncDirsDialog(QDialog):
@@ -200,7 +201,7 @@ class SyncDirsDialog(QDialog):
 
         # -- Display filter check buttons --
         filter_bar = QHBoxLayout()
-        filter_bar.setSpacing(16)
+        filter_bar.setSpacing(space("xl"))
         self.show_label = QLabel(tr("Show:"), self)
         filter_bar.addWidget(self.show_label)
 

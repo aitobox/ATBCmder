@@ -35,6 +35,7 @@ from atbcmder.utils.qt_utils import retire_cancelled_thread
 
 logger = logging.getLogger(__name__)
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+from atbcmder.core.theme_metrics import insets, space
 
 _ASYNC_DIFF_THRESHOLD = 2 * 1024 * 1024  # 2 MiB
 _ORIG_READ_FILE_INFO = getattr(TextDiffer.read_file_info, "__func__", TextDiffer.read_file_info)
@@ -543,8 +544,8 @@ class DiffViewerDialog(QDialog):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(4, 4, 4, 4)
-        layout.setSpacing(2)
+        layout.setContentsMargins(*insets("xs"))
+        layout.setSpacing(space("xxs"))
 
         # Toolbar
         self._toolbar = QToolBar()

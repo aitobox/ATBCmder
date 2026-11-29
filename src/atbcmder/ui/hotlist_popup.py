@@ -13,6 +13,7 @@ from atbcmder.core.i18n import tr
 from atbcmder.core.hotlist_config import HotlistConfig
 from .icons import get_symbol_icon
 from .empty_state import EmptyStateWidget
+from atbcmder.core.theme_metrics import insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -50,8 +51,8 @@ class HotlistPopup(QFrame):
         """)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 8, 8, 8)
-        layout.setSpacing(6)
+        layout.setContentsMargins(*insets("md"))
+        layout.setSpacing(space("sm"))
         
         self.search_edit = QLineEdit()
         self.search_edit.setPlaceholderText(tr("Search bookmarks..."))
@@ -72,7 +73,7 @@ class HotlistPopup(QFrame):
             parent=self
         )
         self.empty_state.title_label.setWordWrap(True)
-        self.empty_state.layout().setContentsMargins(12, 12, 12, 12)
+        self.empty_state.layout().setContentsMargins(*insets("lg"))
         layout.addWidget(self.empty_state)
         self.empty_state.hide()
         

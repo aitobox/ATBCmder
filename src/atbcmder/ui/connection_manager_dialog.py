@@ -19,7 +19,7 @@ from PySide6.QtCore import QEvent, Qt, QThread, Signal
 from PySide6.QtGui import QFont, QIcon, QImage, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
-    QDialog, QHBoxLayout, QVBoxLayout, QLabel, QPushButton, QListWidget, QListWidgetItem, QMessageBox,
+    QDialog, QDialogButtonBox, QHBoxLayout, QVBoxLayout, QLabel, QPushButton, QListWidget, QListWidgetItem, QMessageBox,
     QSplitter, QWidget, QAbstractItemView,
 )
 from shiboken6 import isValid
@@ -447,36 +447,36 @@ class ConnectionManagerDialog(QDialog):
         self._edit._cm = self._cm
         right_layout.addWidget(self._edit)
 
-        # Action buttons at bottom of form
-        action_bar = QHBoxLayout()
+        # Action buttons at bottom of form; platform order via roles
+        # (macOS: [Test][Save] ... [Close][Connect]).
+        action_bar = QDialogButtonBox()
         self._btn_test = QPushButton(tr("Test Connection"))
         self._btn_test.setAutoDefault(False)
         self._btn_test.setEnabled(False)
         self._btn_test.clicked.connect(self._on_test)
-        action_bar.addWidget(self._btn_test)
-
-        action_bar.addStretch()
+        action_bar.addButton(self._btn_test, QDialogButtonBox.ButtonRole.ActionRole)
 
         self._btn_save = QPushButton(tr("Save"))
         self._btn_save.setAutoDefault(False)
         self._btn_save.setToolTip(tr("Save changes to this connection"))
         self._btn_save.setEnabled(False)
         self._btn_save.clicked.connect(self._on_save)
-        action_bar.addWidget(self._btn_save)
+        action_bar.addButton(self._btn_save, QDialogButtonBox.ButtonRole.ActionRole)
 
         self._btn_connect = QPushButton(tr("Connect"))
         self._btn_connect.setToolTip(tr("Save and connect to this server"))
         self._btn_connect.setEnabled(False)
         self._btn_connect.setDefault(True)
         self._btn_connect.clicked.connect(self._on_connect)
-        action_bar.addWidget(self._btn_connect)
+        action_bar.addButton(self._btn_connect, QDialogButtonBox.ButtonRole.AcceptRole)
 
         self._btn_cancel = QPushButton(tr("Close"))
         self._btn_cancel.setAutoDefault(False)
         self._btn_cancel.clicked.connect(self.reject)
-        action_bar.addWidget(self._btn_cancel)
+        action_bar.addButton(self._btn_cancel, QDialogButtonBox.ButtonRole.RejectRole)
+        self._action_bar = action_bar
 
-        right_layout.addLayout(action_bar)
+        right_layout.addWidget(action_bar)
         splitter.addWidget(right)
 
         splitter.setSizes([260, 540])

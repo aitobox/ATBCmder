@@ -25,7 +25,7 @@ from PySide6.QtGui import QPainter, QColor, QBrush, QPen
 
 from atbcmder.core import config as cfg_module
 from atbcmder.core.config import Config
-from atbcmder.core.theme_manager import ThemeManager, create_dark_palette, _STYLISH_DARK_TEMPLATE
+from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core import i18n
 from atbcmder.core.cmd_registry import get_registry
 
@@ -155,9 +155,7 @@ def main():
     cfg_module.Config._instance = None
 
     app = QApplication.instance() or QApplication(sys.argv)
-    app.setStyle("Fusion")
-    app.setPalette(create_dark_palette())
-    app.setStyleSheet(_STYLISH_DARK_TEMPLATE)
+    ThemeManager.instance().apply("stylish", "dark")
 
     i18n.setup(language="zh_CN")
 

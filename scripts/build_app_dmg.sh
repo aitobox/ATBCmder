@@ -184,7 +184,6 @@ build_single_arch() {
         --include-package=atbcmder \
         --include-package-data=atbcmder \
         --include-package-data=pypinyin \
-        --include-package-data=qdarktheme \
         --include-package-data=docx \
         --include-package-data=pptx \
         --include-package=fsspec \

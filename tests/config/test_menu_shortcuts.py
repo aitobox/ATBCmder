@@ -251,13 +251,13 @@ def test_menu_shortcuts_dual_locations(qapp, monkeypatch):
         # 1. Flat View (cm_FlatView) appears in both Commands and Show menus
         flat = _menu_actions(win, "cm_FlatView")
         assert len(flat) == 1, "cm_FlatView must be a single QAction shared by two menus"
-        assert sorted(_menus_containing(win, flat[0])) == ["&Show", "Commands"]
+        assert sorted(_menus_containing(win, flat[0])) == ["Commands", "Show"]
         assert flat[0].shortcut().toString() in ("Ctrl+B", "⌘B", "Cmd+B")
 
         # 2. Save Favorite Tabs (cm_SaveFavoriteTabs) appears in Tabs and Favorites menus
         fav = _menu_actions(win, "cm_SaveFavoriteTabs")
         assert len(fav) == 1, "cm_SaveFavoriteTabs must be a single QAction shared by two menus"
-        assert sorted(_menus_containing(win, fav[0])) == ["&Tabs", "F&avorites"]
+        assert sorted(_menus_containing(win, fav[0])) == ["Favorites", "Tabs"]
         sc = fav[0].shortcut().toString()
         assert "Shift+D" in sc or "⇧⌘D" in sc, f"Save fav tabs action missing shortcut, got '{sc}'"
 

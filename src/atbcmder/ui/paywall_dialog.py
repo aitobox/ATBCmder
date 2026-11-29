@@ -16,6 +16,10 @@ from PySide6.QtWidgets import (
 import shiboken6
 from ..core.i18n import tr, safe_tr
 from ..core.license_service import get_license_service, LicenseState
+from ..core.theme_manager import ThemeManager
+from ..core.theme_styles import accent_button_qss
+from .theme_binding import bind_style, bind_theme
+from atbcmder.core.theme_metrics import font_px
 
 
 class PaywallDialog(QDialog):
@@ -68,11 +72,11 @@ class PaywallDialog(QDialog):
 
         self.price_title = QLabel()
         self.price_title.setAlignment(Qt.AlignCenter)
-        self.price_title.setStyleSheet("font-weight: bold; font-size: 14px;")
+        self.price_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px;")
 
         self.price_desc = QLabel()
         self.price_desc.setAlignment(Qt.AlignCenter)
-        self.price_desc.setStyleSheet("font-size: 13px;")
+        self.price_desc.setStyleSheet(f"font-size: {font_px('body')}px;")
         self.price_desc.setWordWrap(True)
 
         price_layout.addWidget(self.price_title)
@@ -81,7 +85,7 @@ class PaywallDialog(QDialog):
 
         # Error / Status Label
         self.status_label = QLabel("")
-        self.status_label.setStyleSheet("color: #d9534f;")
+        bind_style(self.status_label, "color: {danger};")
         self.status_label.setWordWrap(True)
         self.status_label.setAlignment(Qt.AlignCenter)
         self.status_label.setVisible(False)
@@ -99,22 +103,19 @@ class PaywallDialog(QDialog):
 
         self.later_button = QPushButton()
         self.later_button.setStyleSheet(
-            "QPushButton { border-radius: 6px; padding: 6px 14px; font-size: 13px; min-height: 20px; }"
+            f"QPushButton {{ border-radius: 6px; padding: 6px 14px; font-size: {font_px('body')}px; min-height: 20px; }}"
         )
         self.later_button.clicked.connect(self._on_later_clicked)
 
         self.restore_button = QPushButton()
         self.restore_button.setStyleSheet(
-            "QPushButton { border-radius: 6px; padding: 6px 14px; font-size: 13px; min-height: 20px; }"
+            f"QPushButton {{ border-radius: 6px; padding: 6px 14px; font-size: {font_px('body')}px; min-height: 20px; }}"
         )
         self.restore_button.clicked.connect(self._on_restore)
 
         self.purchase_button = QPushButton()
         self.purchase_button.setDefault(True)
-        self.purchase_button.setStyleSheet(
-            "QPushButton { background-color: #007aff; color: white; border-radius: 6px; padding: 6px 16px; font-weight: bold; font-size: 13px; min-height: 20px; }"
-            "QPushButton:hover { background-color: #0062cc; }"
-        )
+        bind_theme(self.purchase_button, self._style_purchase_button)
         self.purchase_button.clicked.connect(self._on_purchase)
 
         button_layout.addWidget(self.later_button)
@@ -123,6 +124,11 @@ class PaywallDialog(QDialog):
         button_layout.addWidget(self.purchase_button)
 
         layout.addLayout(button_layout)
+
+    def _style_purchase_button(self) -> None:
+        self.purchase_button.setStyleSheet(accent_button_qss(
+            ThemeManager.instance().tokens(), extra=f"font-size: {font_px('body')}px; min-height: 20px;"
+        ))
 
     def retranslate_ui(self) -> None:
         """Apply localized strings to dialog widgets based on current license state."""

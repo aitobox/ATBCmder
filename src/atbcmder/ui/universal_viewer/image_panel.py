@@ -26,6 +26,7 @@ from .base_panel import BaseViewerPanel
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.thumbnail_manager import SUPPORTED_EXTENSIONS
 from atbcmder.ui.utils import _is_dark_mode
+from atbcmder.core.theme_metrics import font_px
 
 try:
     from PIL import Image, ExifTags
@@ -421,11 +422,11 @@ class ImagePanel(BaseViewerPanel):
                 )
                 btn_style = (
                     "QPushButton { color: #F5F5F7; background: transparent; border: none; "
-                    "font-size: 13px; font-weight: 600; padding: 4px 6px; border-radius: 4px; } "
+                    f"font-size: {font_px('body')}px; font-weight: 600; padding: 4px 6px; border-radius: 4px; }} "
                     "QPushButton:hover { background-color: rgba(255, 255, 255, 0.16); }"
                 )
                 info_style = (
-                    "background-color: rgba(255, 255, 255, 0.06); padding: 4px; font-size: 11px; "
+                    f"background-color: rgba(255, 255, 255, 0.06); padding: 4px; font-size: {font_px('caption')}px; "
                     "color: #AEAEB2; border-top: 1px solid rgba(255, 255, 255, 0.10);"
                 )
             else:
@@ -436,11 +437,11 @@ class ImagePanel(BaseViewerPanel):
                 )
                 btn_style = (
                     "QPushButton { color: #1C1C1E; background: transparent; border: none; "
-                    "font-size: 13px; font-weight: 600; padding: 4px 6px; border-radius: 4px; } "
+                    f"font-size: {font_px('body')}px; font-weight: 600; padding: 4px 6px; border-radius: 4px; }} "
                     "QPushButton:hover { background-color: rgba(0, 0, 0, 0.08); }"
                 )
                 info_style = (
-                    "background-color: rgba(0, 0, 0, 0.04); padding: 4px; font-size: 11px; "
+                    f"background-color: rgba(0, 0, 0, 0.04); padding: 4px; font-size: {font_px('caption')}px; "
                     "color: #57606A; border-top: 1px solid rgba(0, 0, 0, 0.08);"
                 )
 

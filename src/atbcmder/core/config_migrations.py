@@ -11,6 +11,23 @@ _MIGRATION_REGISTRY: dict[tuple[int, ...], Callable[[dict[str, Any]], dict[str, 
 }
 
 
+def migrate_legacy_theme(config_data: dict[str, Any]) -> bool:
+    """Map the retired qdarktheme themes onto ``stylish`` with a forced appearance.
+
+    ``ui/theme = dark`` becomes ``stylish`` + ``ui/appearance = dark`` (likewise ``light``).
+    Runs on every load and import regardless of version; returns True when it changed data.
+    """
+    ui = config_data.get("ui")
+    if not isinstance(ui, dict):
+        return False
+    theme = str(ui.get("theme") or "").strip().lower()
+    if theme not in ("dark", "light"):
+        return False
+    ui["theme"] = "stylish"
+    ui["appearance"] = theme
+    return True
+
+
 def _parse_version(version_str: str) -> tuple[int, ...]:
     """Parse a semantic version string into an integer tuple (major, minor, patch).
 

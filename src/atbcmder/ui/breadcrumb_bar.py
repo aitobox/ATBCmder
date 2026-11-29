@@ -22,6 +22,8 @@ from shiboken6 import isValid as shiboken_is_valid
 
 from atbcmder.core.background_call import BackgroundCall
 from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
+from atbcmder.core.theme_metrics import font_px
+from atbcmder.ui.theme_binding import accent_fill, accent_text
 
 logger = logging.getLogger(__name__)
 
@@ -217,52 +219,52 @@ class SegmentButton(QToolButton):
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         if is_dark:
-            menu.setStyleSheet("""
-                QMenu#SegmentContextMenu {
+            menu.setStyleSheet(f"""
+                QMenu#SegmentContextMenu {{
                     background-color: #2C2C2E;
                     border: 1px solid #3A3A3C;
                     border-radius: 8px;
                     padding: 4px;
-                }
-                QMenu#SegmentContextMenu::item {
+                }}
+                QMenu#SegmentContextMenu::item {{
                     padding: 5px 24px 5px 8px;
                     border-radius: 4px;
                     color: #FFFFFF;
-                    font-size: 13px;
-                }
-                QMenu#SegmentContextMenu::item:selected {
-                    background-color: #0A84FF;
+                    font-size: {font_px('body')}px;
+                }}
+                QMenu#SegmentContextMenu::item:selected {{
+                    background-color: {accent_fill()};
                     color: #FFFFFF;
-                }
-                QMenu#SegmentContextMenu::separator {
+                }}
+                QMenu#SegmentContextMenu::separator {{
                     height: 1px;
                     background: #3A3A3C;
                     margin: 4px 6px;
-                }
+                }}
             """)
         else:
-            menu.setStyleSheet("""
-                QMenu#SegmentContextMenu {
+            menu.setStyleSheet(f"""
+                QMenu#SegmentContextMenu {{
                     background-color: #FFFFFF;
                     border: 1px solid #D0D0D4;
                     border-radius: 8px;
                     padding: 4px;
-                }
-                QMenu#SegmentContextMenu::item {
+                }}
+                QMenu#SegmentContextMenu::item {{
                     padding: 5px 24px 5px 8px;
                     border-radius: 4px;
                     color: #1A1A1A;
-                    font-size: 13px;
-                }
-                QMenu#SegmentContextMenu::item:selected {
-                    background-color: #007AFF;
+                    font-size: {font_px('body')}px;
+                }}
+                QMenu#SegmentContextMenu::item:selected {{
+                    background-color: {accent_fill()};
                     color: #FFFFFF;
-                }
-                QMenu#SegmentContextMenu::separator {
+                }}
+                QMenu#SegmentContextMenu::separator {{
                     height: 1px;
                     background: #E5E5EA;
                     margin: 4px 6px;
-                }
+                }}
             """)
 
         # 1. Copy Path
@@ -394,7 +396,7 @@ class BreadcrumbFolderDelegate(QStyledItemDelegate):
 
         is_hover = bool(opt.state & (QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_Selected))
         if is_hover:
-            accent = QColor("#0A84FF" if is_dark else "#007AFF")
+            accent = QColor(accent_text())
             r = opt.rect.adjusted(2, 1, -2, -1)
             painter.setBrush(accent)
             painter.setPen(Qt.PenStyle.NoPen)
@@ -523,28 +525,28 @@ class BreadcrumbFolderMenu(QFrame):
                     min-width: 20px;
                 }
             """)
-            self._container.setStyleSheet("""
-                QFrame#CascadeContainer {
+            self._container.setStyleSheet(f"""
+                QFrame#CascadeContainer {{
                     background: transparent;
-                }
-                QListWidget {
+                }}
+                QListWidget {{
                     background-color: #2C2C2E;
                     border: 1px solid #3A3A3C;
                     border-radius: 8px;
                     outline: none;
-                    font-size: 13px;
+                    font-size: {font_px('body')}px;
                     color: #FFFFFF;
-                }
-                QScrollBar:vertical {
+                }}
+                QScrollBar:vertical {{
                     background: transparent;
                     width: 7px;
                     margin: 2px 0;
-                }
-                QScrollBar::handle:vertical {
+                }}
+                QScrollBar::handle:vertical {{
                     background: rgba(255, 255, 255, 0.25);
                     border-radius: 3px;
                     min-height: 20px;
-                }
+                }}
             """)
         else:
             self._scroll_area.setStyleSheet("""
@@ -566,28 +568,28 @@ class BreadcrumbFolderMenu(QFrame):
                     min-width: 20px;
                 }
             """)
-            self._container.setStyleSheet("""
-                QFrame#CascadeContainer {
+            self._container.setStyleSheet(f"""
+                QFrame#CascadeContainer {{
                     background: transparent;
-                }
-                QListWidget {
+                }}
+                QListWidget {{
                     background-color: #FFFFFF;
                     border: 1px solid #D0D0D4;
                     border-radius: 8px;
                     outline: none;
-                    font-size: 13px;
+                    font-size: {font_px('body')}px;
                     color: #1A1A1A;
-                }
-                QScrollBar:vertical {
+                }}
+                QScrollBar:vertical {{
                     background: transparent;
                     width: 7px;
                     margin: 2px 0;
-                }
-                QScrollBar::handle:vertical {
+                }}
+                QScrollBar::handle:vertical {{
                     background: rgba(0, 0, 0, 0.25);
                     border-radius: 3px;
                     min-height: 20px;
-                }
+                }}
             """)
 
     def _populate(self) -> None:
@@ -835,7 +837,7 @@ class ChevronButton(QToolButton):
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         text_color = "rgba(235, 235, 245, 0.45)" if is_dark else "rgba(60, 60, 67, 0.45)"
-        hover_color = "#0A84FF" if is_dark else "#007AFF"
+        hover_color = accent_text()
         hover_bg = "rgba(255, 255, 255, 0.10)" if is_dark else "rgba(0, 0, 0, 0.05)"
         pressed_bg = "rgba(255, 255, 255, 0.18)" if is_dark else "rgba(0, 0, 0, 0.10)"
 
@@ -905,13 +907,13 @@ class EllipsisButton(QToolButton):
                 background: transparent;
                 padding: 3px 6px;
                 border-radius: 4px;
-                font-size: 13px;
+                font-size: {font_px('body')}px;
                 font-weight: bold;
                 color: {text_color};
             }}
             QToolButton:hover {{
                 background: {hover_bg};
-                color: {"#0A84FF" if is_dark else "#007AFF"};
+                color: {accent_text()};
             }}
             QToolButton:pressed {{
                 background: {pressed_bg};
@@ -932,42 +934,42 @@ class EllipsisButton(QToolButton):
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         if is_dark:
-            menu.setStyleSheet("""
-                QMenu#BreadcrumbEllipsisMenu {
+            menu.setStyleSheet(f"""
+                QMenu#BreadcrumbEllipsisMenu {{
                     background-color: #2C2C2E;
                     border: 1px solid #3A3A3C;
                     border-radius: 8px;
                     padding: 4px;
-                }
-                QMenu#BreadcrumbEllipsisMenu::item {
+                }}
+                QMenu#BreadcrumbEllipsisMenu::item {{
                     padding: 5px 24px 5px 8px;
                     border-radius: 4px;
                     color: #FFFFFF;
-                    font-size: 13px;
-                }
-                QMenu#BreadcrumbEllipsisMenu::item:selected {
-                    background-color: #0A84FF;
+                    font-size: {font_px('body')}px;
+                }}
+                QMenu#BreadcrumbEllipsisMenu::item:selected {{
+                    background-color: {accent_fill()};
                     color: #FFFFFF;
-                }
+                }}
             """)
         else:
-            menu.setStyleSheet("""
-                QMenu#BreadcrumbEllipsisMenu {
+            menu.setStyleSheet(f"""
+                QMenu#BreadcrumbEllipsisMenu {{
                     background-color: #FFFFFF;
                     border: 1px solid #D0D0D4;
                     border-radius: 8px;
                     padding: 4px;
-                }
-                QMenu#BreadcrumbEllipsisMenu::item {
+                }}
+                QMenu#BreadcrumbEllipsisMenu::item {{
                     padding: 5px 24px 5px 8px;
                     border-radius: 4px;
                     color: #1A1A1A;
-                    font-size: 13px;
-                }
-                QMenu#BreadcrumbEllipsisMenu::item:selected {
-                    background-color: #007AFF;
+                    font-size: {font_px('body')}px;
+                }}
+                QMenu#BreadcrumbEllipsisMenu::item:selected {{
+                    background-color: {accent_fill()};
                     color: #FFFFFF;
-                }
+                }}
             """)
 
         icon_provider = QFileIconProvider()
@@ -1349,7 +1351,7 @@ class MacBreadcrumbBar(QWidget):
                         border: 2px solid {error_color};
                         border-radius: 4px;
                         padding: 2px 6px;
-                        font-size: 12px;
+                        font-size: {font_px('footnote')}px;
                         background: palette(base);
                     }}
                 """)
@@ -1358,14 +1360,14 @@ class MacBreadcrumbBar(QWidget):
         if theme == "stylish":
             self._line_edit.setStyleSheet("")
         else:
-            self._line_edit.setStyleSheet("""
-                QLineEdit {
+            self._line_edit.setStyleSheet(f"""
+                QLineEdit {{
                     border: 1px solid #3498DB;
                     border-radius: 4px;
                     padding: 2px 6px;
-                    font-size: 12px;
+                    font-size: {font_px('footnote')}px;
                     background: palette(base);
-                }
+                }}
             """)
 
     def set_input_error(self, has_error: bool, message: str = "") -> None:

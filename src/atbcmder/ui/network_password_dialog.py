@@ -10,6 +10,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QDialog,
+    QDialogButtonBox,
     QVBoxLayout,
     QHBoxLayout,
     QFormLayout,
@@ -143,19 +144,18 @@ class NetworkPasswordDialog(QDialog):
         layout.addSpacing(6)
 
         # Bottom buttons
-        btn_layout = QHBoxLayout()
-        btn_layout.addStretch()
-
         self.btn_cancel = QPushButton(tr("Cancel"))
+        self.btn_cancel.setAutoDefault(False)
         self.btn_cancel.clicked.connect(self.reject)
-        btn_layout.addWidget(self.btn_cancel)
 
         self.btn_connect = QPushButton(tr("Connect"))
         self.btn_connect.setDefault(True)
         self.btn_connect.clicked.connect(self.accept)
-        btn_layout.addWidget(self.btn_connect)
 
-        layout.addLayout(btn_layout)
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.btn_cancel, QDialogButtonBox.ButtonRole.RejectRole)
+        self.button_box.addButton(self.btn_connect, QDialogButtonBox.ButtonRole.AcceptRole)
+        layout.addWidget(self.button_box)
 
         # Initial focus
         if not self._user:

@@ -32,6 +32,8 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import DiskInfo, ProcessInfo, StatusSnapshot
 from atbcmder.platform.macos_sandbox import is_sandboxed
+from atbcmder.ui.theme_binding import bind_theme
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -52,13 +54,23 @@ def format_rate_compact(bps: int) -> str:
     return f"{val:.1f}G"
 
 
+# macOS systemRed / systemOrange / systemGreen for the light and dark appearance.
+_THRESHOLD_COLORS = {
+    False: ("#ff3b30", "#ff9500", "#34c759"),
+    True: ("#ff453a", "#ff9f0a", "#30d158"),
+}
+
+
 def get_threshold_color(val: float) -> str:
     """Return color hex code based on resource utilization percentage."""
+    from atbcmder.core.theme_manager import ThemeManager
+
+    red, orange, green = _THRESHOLD_COLORS[ThemeManager.instance().is_dark()]
     if val > 90.0:
-        return "#ff3b30"  # macOS red
+        return red
     if val >= 75.0:
-        return "#ff9500"  # macOS orange
-    return "#34c759"  # macOS green
+        return orange
+    return green
 
 
 class StatusPopup(QWidget):
@@ -133,7 +145,7 @@ class StatusPopup(QWidget):
         self.btn_close.setFlat(True)
         self.btn_close.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_close.setStyleSheet(
-            "QPushButton { border: none; font-size: 11px; color: gray; border-radius: 10px; }"
+            f"QPushButton {{ border: none; font-size: {font_px('caption')}px; color: gray; border-radius: 10px; }}"
             "QPushButton:hover { background-color: rgba(128, 128, 128, 0.25); color: palette(window-text); }"
         )
         self.btn_close.clicked.connect(self._dismiss_explicitly)
@@ -215,7 +227,7 @@ class StatusPopup(QWidget):
         proc_header_row.addWidget(self.proc_title_label)
         proc_header_row.addStretch()
         self.proc_scope_label = QLabel(tr("Current user processes"))
-        self.proc_scope_label.setStyleSheet("color: gray; font-size: 11px;")
+        self.proc_scope_label.setStyleSheet(f"color: gray; font-size: {font_px('caption')}px;")
         self.proc_scope_label.setVisible(is_sandboxed())
         proc_header_row.addWidget(self.proc_scope_label)
         card_layout.addLayout(proc_header_row)
@@ -236,34 +248,25 @@ class StatusPopup(QWidget):
         self.proc_table.setSelectionMode(QTableWidget.SelectionMode.NoSelection)
         self.proc_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.proc_table.setFixedHeight(145)
-        self.proc_table.setStyleSheet("QTableWidget { border: 1px solid palette(midlight); border-radius: 4px; font-size: 11px; }")
+        self.proc_table.setStyleSheet(f"QTableWidget {{ border: 1px solid palette(midlight); border-radius: 4px; font-size: {font_px('caption')}px; }}")
         card_layout.addWidget(self.proc_table)
 
         # 7. Action Button
         self.btn_open_full = QPushButton(tr("Open Full System Monitor →"))
         self.btn_open_full.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_open_full.setStyleSheet(
-            """
-            QPushButton {
-                background-color: #007aff;
-                color: white;
-                border: none;
-                border-radius: 6px;
-                padding: 6px 12px;
-                font-weight: 500;
-            }
-            QPushButton:hover {
-                background-color: #0063cc;
-            }
-            QPushButton:pressed {
-                background-color: #004fb0;
-            }
-            """
-        )
+        bind_theme(self.btn_open_full, self._style_open_full_button)
         self.btn_open_full.clicked.connect(self._on_open_full)
         card_layout.addWidget(self.btn_open_full)
 
         root_layout.addWidget(self.card)
+
+    def _style_open_full_button(self) -> None:
+        from atbcmder.core.theme_manager import ThemeManager
+        from atbcmder.core.theme_styles import accent_button_qss
+
+        self.btn_open_full.setStyleSheet(accent_button_qss(
+            ThemeManager.instance().tokens(), padding="6px 12px", extra="font-weight: 500;"
+        ))
 
     def _style_bar(self, bar: QProgressBar, percent: float) -> None:
         """Apply adaptive threshold coloring to progress bar with tier caching."""
@@ -349,7 +352,7 @@ class StatusPopup(QWidget):
             row = QHBoxLayout()
             row.setContentsMargins(0, 0, 0, 0)
             mount_lbl = QLabel()
-            mount_lbl.setStyleSheet("font-size: 11px;")
+            mount_lbl.setStyleSheet(f"font-size: {font_px('caption')}px;")
             row.addWidget(mount_lbl)
             row.addStretch()
 

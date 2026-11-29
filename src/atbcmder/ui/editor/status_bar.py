@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
 from ...core.file_ops import _format_size
 from ...core.i18n import safe_tr, tr
 from ...core.theme_manager import ThemeManager
+from atbcmder.core.theme_metrics import font_px
 
 STANDARD_ENCODINGS: list[str] = [
     "UTF-8",
@@ -229,7 +230,7 @@ class EditorStatusBar(QWidget):
             self.setStyleSheet(f"""
                 EditorStatusBar {{
                     border-top: 1px solid palette(midlight);
-                    font-size: 11px;
+                    font-size: {font_px('caption')}px;
                 }}
                 QLabel {{
                     padding: 0 4px;
@@ -246,7 +247,7 @@ class EditorStatusBar(QWidget):
                     padding: 1px 6px;
                     border: 1px solid transparent;
                     border-radius: 3px;
-                    font-size: 11px;
+                    font-size: {font_px('caption')}px;
                 }}
                 #EncodingButton:hover, #EolButton:hover {{
                     border-color: palette(mid);

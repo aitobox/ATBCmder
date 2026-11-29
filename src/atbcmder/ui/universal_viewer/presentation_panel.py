@@ -28,6 +28,7 @@ from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -118,7 +119,7 @@ body {{
     display: inline-block;
     background-color: {badge_bg};
     color: #ffffff;
-    font-size: 11px;
+    font-size: {font_px('caption')}px;
     font-weight: 600;
     padding: 2px 10px;
     border-radius: 12px;
@@ -127,7 +128,7 @@ body {{
     display: inline-block;
     background-color: {subtag_bg};
     color: {accent};
-    font-size: 11px;
+    font-size: {font_px('caption')}px;
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 4px;
@@ -142,7 +143,7 @@ body {{
     line-height: 1.3;
 }}
 .slide-body {{
-    font-size: 14px;
+    font-size: {font_px('callout')}px;
     line-height: 1.6;
     color: {body_text};
 }}
@@ -188,7 +189,7 @@ body {{
     display: inline-block;
     background: {meta_bg};
     color: {meta_col};
-    font-size: 12px;
+    font-size: {font_px('footnote')}px;
     padding: 3px 10px;
     border-radius: 4px;
     margin-right: 8px;
@@ -205,7 +206,7 @@ body {{
     border: 1px solid {tbl_border};
     padding: 8px 12px;
     text-align: left;
-    font-size: 13px;
+    font-size: {font_px('body')}px;
     color: {body_text};
 }}
 .slide-table th {{
@@ -232,7 +233,7 @@ body {{
     background-color: {notes_bg};
     border-left: 4px solid {accent};
     border-radius: 0 6px 6px 0;
-    font-size: 12px;
+    font-size: {font_px('footnote')}px;
     color: {notes_col};
 }}
 .notes-title {{
@@ -643,7 +644,7 @@ class PresentationPanel(BaseViewerPanel):
                         "QFrame#ErrorBanner { background-color: #3b2f10; border-bottom: 1px solid #6b531c; padding: 4px; }",
                     ),
                     (self.error_label, "color: #ffd666; font-weight: 500; background: transparent;"),
-                    (self.info_lbl, "color: #98989d; font-size: 11px; background: transparent;"),
+                    (self.info_lbl, f"color: #98989d; font-size: {font_px('caption')}px; background: transparent;"),
                     (self.browser, "QTextBrowser { border: none; background-color: #18181b; color: #e6edf3; }"),
                 ]
             else:
@@ -653,7 +654,7 @@ class PresentationPanel(BaseViewerPanel):
                         "QFrame#ErrorBanner { background-color: #fff3cd; border-bottom: 1px solid #ffeeba; padding: 4px; }",
                     ),
                     (self.error_label, "color: #856404; font-weight: 500; background: transparent;"),
-                    (self.info_lbl, "color: #57606a; font-size: 11px; background: transparent;"),
+                    (self.info_lbl, f"color: #57606a; font-size: {font_px('caption')}px; background: transparent;"),
                     (self.browser, "QTextBrowser { border: none; background-color: #f1f3f5; color: #24292e; }"),
                 ]
 

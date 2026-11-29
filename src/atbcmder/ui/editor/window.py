@@ -188,7 +188,7 @@ class EditorWindow(QMainWindow):
         menubar = self.menuBar()
 
         # --- File Menu ---
-        self._menu_file = menubar.addMenu(tr("&File"))
+        self._menu_file = menubar.addMenu(tr("File"))
 
         self._action_save = QAction(tr("&Save"), self)
         self._action_save.setShortcut(QKeySequence.StandardKey.Save)
@@ -213,7 +213,7 @@ class EditorWindow(QMainWindow):
         self._menu_file.addAction(self._action_close)
 
         # --- Edit Menu ---
-        self._menu_edit = menubar.addMenu(tr("&Edit"))
+        self._menu_edit = menubar.addMenu(tr("Edit"))
 
         self._action_undo = QAction(tr("&Undo"), self)
         self._action_undo.setShortcut(QKeySequence.StandardKey.Undo)
@@ -264,7 +264,7 @@ class EditorWindow(QMainWindow):
         self.code_editor.addAction(self._action_unindent)
 
         # --- Search Menu ---
-        self._menu_search = menubar.addMenu(tr("&Search"))
+        self._menu_search = menubar.addMenu(tr("Search"))
 
         self._action_find = QAction(tr("&Find..."), self)
         self._action_find.setShortcut(QKeySequence.StandardKey.Find)
@@ -294,7 +294,7 @@ class EditorWindow(QMainWindow):
         self._menu_search.addAction(self._action_goto_line)
 
         # --- View Menu ---
-        self._menu_view = menubar.addMenu(tr("&View"))
+        self._menu_view = menubar.addMenu(tr("View"))
 
         self._action_wrap = QAction(tr("&Word Wrap"), self)
         self._action_wrap.setCheckable(True)
@@ -328,7 +328,7 @@ class EditorWindow(QMainWindow):
         self._menu_view.addAction(self._action_zoom_reset)
 
         # --- Help Menu ---
-        self._menu_help = menubar.addMenu(tr("&Help"))
+        self._menu_help = menubar.addMenu(tr("Help"))
 
         self._action_about = QAction(tr("&About Editor"), self)
         self._action_about.triggered.connect(self._show_about_dialog)
@@ -1484,13 +1484,13 @@ class EditorWindow(QMainWindow):
         self._update_title()
 
         # Menus
-        self._menu_file.setTitle(tr("&File"))
+        self._menu_file.setTitle(tr("File"))
         self._action_save.setText(tr("&Save"))
         self._action_save_as.setText(tr("Save &As..."))
         self._action_reload.setText(tr("&Reload / Revert"))
         self._action_close.setText(tr("&Close"))
 
-        self._menu_edit.setTitle(tr("&Edit"))
+        self._menu_edit.setTitle(tr("Edit"))
         self._action_undo.setText(tr("&Undo"))
         self._action_redo.setText(tr("&Redo"))
         self._action_cut.setText(tr("Cu&t"))
@@ -1500,21 +1500,21 @@ class EditorWindow(QMainWindow):
         self._action_indent.setText(tr("Indent Selection"))
         self._action_unindent.setText(tr("Unindent Selection"))
 
-        self._menu_search.setTitle(tr("&Search"))
+        self._menu_search.setTitle(tr("Search"))
         self._action_find.setText(tr("&Find..."))
         self._action_replace.setText(tr("&Replace..."))
         self._action_find_next.setText(tr("Find &Next"))
         self._action_find_prev.setText(tr("Find &Previous"))
         self._action_goto_line.setText(tr("&Go to Line..."))
 
-        self._menu_view.setTitle(tr("&View"))
+        self._menu_view.setTitle(tr("View"))
         self._action_wrap.setText(tr("&Word Wrap"))
         self._action_line_nums.setText(tr("&Line Numbers"))
         self._action_zoom_in.setText(tr("Zoom &In"))
         self._action_zoom_out.setText(tr("Zoom &Out"))
         self._action_zoom_reset.setText(tr("&Reset Zoom"))
 
-        self._menu_help.setTitle(tr("&Help"))
+        self._menu_help.setTitle(tr("Help"))
         self._action_about.setText(tr("&About Editor"))
 
         # Toolbar

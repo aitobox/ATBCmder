@@ -12,6 +12,9 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
+from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.ui.theme_binding import bind_style
+from atbcmder.core.theme_metrics import font_px
 
 
 def format_time_ms(ms: int) -> str:
@@ -142,7 +145,9 @@ class VideoHudFeedback(QWidget):
             val = max(0, min(100, self._progress))
             fill_w = bar_w * (val / 100.0)
             fill_rect = QRectF(bar_x, bar_y, fill_w, bar_h)
-            painter.setBrush(QBrush(QColor(59, 130, 246, 230)))
+            accent = QColor(ThemeManager.instance().tokens().selection)
+            accent.setAlpha(230)
+            painter.setBrush(QBrush(accent))
             painter.drawRoundedRect(fill_rect, 3.0, 3.0)
         else:
             painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, full_text)
@@ -176,81 +181,83 @@ class VideoOsdControls(QFrame):
         self._is_playing: bool = False
         self._loop_mode: str = "initial"
         self.setObjectName("VideoOsdControls")
-        self.setStyleSheet("""
-            QFrame#VideoOsdControls {
+        # The HUD is always dark (it sits over video, like QuickTime); its accent and its
+        # popup menu follow the theme.
+        bind_style(self, f"""
+            QFrame#VideoOsdControls {{{{
                 background-color: rgba(18, 24, 38, 0.92);
                 border: 1px solid rgba(255, 255, 255, 0.12);
                 border-radius: 12px;
                 padding: 6px 12px;
-            }
-            QLabel {
+            }}}}
+            QLabel {{{{
                 color: #E2E8F0;
-                font-size: 12px;
-            }
-            QPushButton {
+                font-size: {font_px('footnote')}px;
+            }}}}
+            QPushButton {{{{
                 background-color: rgba(255, 255, 255, 0.08);
                 color: #F8FAFC;
                 border: 1px solid rgba(255, 255, 255, 0.15);
                 border-radius: 6px;
                 padding: 4px 8px;
-                font-size: 12px;
+                font-size: {font_px('footnote')}px;
                 font-weight: 500;
-            }
-            QPushButton:hover {
+            }}}}
+            QPushButton:hover {{{{
                 background-color: rgba(255, 255, 255, 0.22);
                 border-color: rgba(255, 255, 255, 0.35);
-            }
-            QPushButton:pressed {
+            }}}}
+            QPushButton:pressed {{{{
                 background-color: rgba(255, 255, 255, 0.05);
-            }
-            QSlider::groove:horizontal {
+            }}}}
+            QSlider::groove:horizontal {{{{
                 height: 5px;
                 background: rgba(255, 255, 255, 0.25);
                 border-radius: 2px;
-            }
-            QSlider::sub-page:horizontal {
-                background: #3B82F6;
+            }}}}
+            QSlider::sub-page:horizontal {{{{
+                background: {{selection}};
                 border-radius: 2px;
-            }
-            QSlider::handle:horizontal {
+            }}}}
+            QSlider::handle:horizontal {{{{
                 background: #FFFFFF;
                 border: 1px solid #94A3B8;
                 width: 12px;
                 margin: -4px 0;
                 border-radius: 6px;
-            }
-            QSlider::handle:horizontal:hover {
-                background: #60A5FA;
+            }}}}
+            QSlider::handle:horizontal:hover {{{{
+                background: {{selection}};
                 width: 14px;
                 margin: -5px 0;
                 border-radius: 7px;
-            }
-            QMenu {
-                background-color: #FFFFFF;
-                color: #0F172A;
-                border: 1px solid #CBD5E1;
+            }}}}
+            QMenu {{{{
+                background-color: {{surface}};
+                color: {{text}};
+                border: 1px solid {{separator}};
                 border-radius: 8px;
                 padding: 4px;
-            }
-            QMenu::item {
+            }}}}
+            QMenu::item {{{{
                 background-color: transparent;
-                color: #0F172A;
+                color: {{text}};
                 padding: 6px 24px 6px 20px;
                 border-radius: 4px;
-                font-size: 13px;
-            }
-            QMenu::item:selected {
-                background-color: #3B82F6;
-                color: #FFFFFF;
-            }
-            QMenu::item:disabled {
-                color: #94A3B8;
-            }
-            QMenu::separator {
+                font-size: {font_px('body')}px;
+            }}}}
+            QMenu::item:selected {{{{
+                background-color: {{selection}};
+                color: {{selection_text}};
+            }}}}
+            QMenu::item:disabled {{{{
+                color: {{disabled_text}};
+            }}}}
+            QMenu::separator {{{{
                 height: 1px;
-                background-color: #E2E8F0;
+                background-color: {{separator}};
                 margin: 4px 8px;
-            }
+            }}}}
         """)
 
         layout = QVBoxLayout(self)

@@ -15,7 +15,7 @@ from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtCore import QEvent, Qt, QTimer
 from PySide6.QtGui import QColor, QBrush
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
+    QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QCheckBox, QTableWidget, QTableWidgetItem,
     QGroupBox, QFormLayout, QComboBox, QSpinBox, QMessageBox,
     QHeaderView
@@ -165,9 +165,7 @@ class MultiRenameDialog(QDialog):
 
         layout.addLayout(settings_layout, stretch=0)
         
-        # Action Buttons (macOS standard: Cancel on left/middle, Primary on right)
-        btn_layout = QHBoxLayout()
-        btn_layout.setContentsMargins(0, 4, 0, 0)
+        # Action Buttons: platform order via roles (macOS: Cancel left of the primary button)
         self.close_btn = QPushButton(tr("Cancel"), self)
         self.close_btn.setAutoDefault(False)
         self.close_btn.clicked.connect(self.reject)
@@ -175,14 +173,15 @@ class MultiRenameDialog(QDialog):
         self.start_btn.setDefault(True)
         self.start_btn.clicked.connect(self._start_rename)
         
-        btn_layout.addStretch()
-        btn_layout.addWidget(self.close_btn)
-        btn_layout.addWidget(self.start_btn)
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.setContentsMargins(0, 4, 0, 0)
+        self.button_box.addButton(self.close_btn, QDialogButtonBox.ButtonRole.RejectRole)
+        self.button_box.addButton(self.start_btn, QDialogButtonBox.ButtonRole.AcceptRole)
 
         from .rich_tooltip import attach_rich_tooltip
         attach_rich_tooltip(self.start_btn, "dlg_mrename_start")
         
-        layout.addLayout(btn_layout)
+        layout.addWidget(self.button_box)
         
         # Initialize table and load list
         self._load_table()

@@ -53,6 +53,7 @@ from .file_table_view import (  # noqa: F401
 )
 from .file_panel_tab import FilePanelTab
 from .file_panel_tabbar import ATBTabBar, DriveComboBox, DriveCornerContainer  # noqa: F401
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -261,7 +262,7 @@ class FilePanel(QWidget):
 
         # Space info label
         self.drive_info_label = QLabel(self)
-        self.drive_info_label.setStyleSheet("QLabel { font-size: 12px; margin-left: 5px; }")
+        self.drive_info_label.setStyleSheet(f"QLabel {{ font-size: {font_px('footnote')}px; margin-left: 5px; }}")
         self.drive_layout.addWidget(self.drive_info_label)
         
         self.storage_meter = MacStorageMeter(self)

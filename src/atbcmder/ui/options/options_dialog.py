@@ -1,7 +1,8 @@
 """Scrollable preferences with a consistent form reading width."""
 import logging
 
-from PySide6.QtCore import QSize, Qt
+from PySide6.QtCore import QSize, Qt, QTimer
+from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QStackedWidget,
     QDialogButtonBox, QScrollArea, QFrame, QListWidgetItem
@@ -26,7 +27,8 @@ from .page_auto_refresh import AutoRefreshPage
 from .page_log import LogPage
 from ...core.i18n import tr, current_language, change_language
 from ...core.config import Config
-from ...core.theme_manager import ThemeManager
+from ...core.theme_manager import ThemeManager, normalize_appearance, normalize_theme
+from ..accessibility import apply_visual_tab_order
 from ..utils import get_app_icon_by_name
 
 logger = logging.getLogger(__name__)
@@ -64,9 +66,12 @@ class OptionsDialog(QDialog):
 
         self._pages: list = []
         
-        self._original_theme = Config().get("ui", "theme", default="stylish")
-        if not self._original_theme:
-            self._original_theme = "stylish"
+        self._original_theme, legacy_appearance = normalize_theme(
+            Config().get("ui", "theme", default="stylish")
+        )
+        self._original_appearance = normalize_appearance(
+            legacy_appearance or Config().get("ui", "appearance", default="system")
+        )
 
         main_layout = QVBoxLayout(self)
 
@@ -124,6 +129,7 @@ class OptionsDialog(QDialog):
             self.toolbar_page.show_status_capsule_check.toggled.connect(self.general_page.show_status_capsule_cb.setChecked)
 
         self._list.currentRowChanged.connect(self._stacked.setCurrentIndex)
+        self._stacked.currentChanged.connect(self._schedule_tab_order)
         self._list.setCurrentRow(0)
 
         split_layout.addWidget(self._list)
@@ -169,6 +175,8 @@ class OptionsDialog(QDialog):
         scroll = QScrollArea(self._stacked)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
+        # The scroll area is only a container; Tab should go straight to the page's controls.
+        scroll.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         from .base_page import apply_page_metrics
         apply_page_metrics(page)
         scroll.setAlignment(Qt.AlignmentFlag.AlignLeading | Qt.AlignmentFlag.AlignTop)
@@ -203,6 +211,22 @@ class OptionsDialog(QDialog):
         self._save_pages()
         self.accept()
 
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self._schedule_tab_order()
+
+    def _schedule_tab_order(self, *_args: object) -> None:
+        # Wait for the page to be laid out so positions are final.
+        QTimer.singleShot(0, self._order_current_page)
+
+    def _order_current_page(self) -> None:
+        """Tab through the visible page in reading order (top-to-bottom, left-to-right)."""
+        if not shiboken_is_valid(self):
+            return
+        page = self._stacked.currentWidget()
+        if page is not None and page.isVisible():
+            apply_visual_tab_order(page)
+
     def _on_apply(self) -> None:
         self._save_pages()
         parent = self.parent()
@@ -213,13 +237,14 @@ class OptionsDialog(QDialog):
         # Only restore the theme if a live preview actually changed it; re-applying
         # the global stylesheet is expensive and re-polishes every widget.
         manager = ThemeManager.instance()
-        if manager.get_theme() != self._original_theme:
-            manager.apply(self._original_theme)
+        if (manager.get_theme(), manager.get_appearance_mode()) != (
+            self._original_theme, self._original_appearance
+        ):
+            manager.apply(self._original_theme, self._original_appearance)
         super().reject()
 
     def _save_pages(self) -> None:
         old_lang = current_language()
-        old_theme = Config().get("ui", "theme", default="stylish")
 
         for page in self._pages:
             page.save_settings()
@@ -236,10 +261,11 @@ class OptionsDialog(QDialog):
                     if callable(method):
                         method()
 
-        # Apply new theme
-        new_theme = Config().get("ui", "theme", default="stylish")
-        if new_theme != old_theme:
-            self._original_theme = new_theme
+        # The saved theme and appearance are what Cancel restores from now on.
+        self._original_theme = normalize_theme(Config().get("ui", "theme", default="stylish"))[0]
+        self._original_appearance = normalize_appearance(
+            Config().get("ui", "appearance", default="system")
+        )
 
         # Persist all options changes to disk
         Config().save()

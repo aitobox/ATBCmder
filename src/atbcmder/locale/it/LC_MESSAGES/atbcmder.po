@@ -16135,3 +16135,31 @@ msgstr "Aggiunto all'elenco rapido delle directory: %s"
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."
 msgstr "Configura colonne..."
+
+#: src/atbcmder/ui/options/page_general.py:181
+msgid "Appearance:"
+msgstr "Aspetto:"
+
+#: src/atbcmder/ui/options/page_general.py:183
+msgid ""
+"Follow the macOS appearance, or always use Light or Dark. Applie"
+"s to the macOS Native theme."
+msgstr "Segui l'aspetto di macOS oppure usa sempre Chiaro o Scuro. Vale per il tema nativo macOS."
+
+#: src/atbcmder/ui/options/page_general.py:106
+#: src/atbcmder/ui/options/page_general.py:211
+msgid "System"
+msgstr "Sistema"
+
+#: src/atbcmder/ui/main_window_menus.py:859
+msgid "Favorites"
+msgstr "Preferiti"
+
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "Visualizzazione"
+
+#: src/atbcmder/ui/main_window_menus.py:772
+msgid "Tabs"
+msgstr "Schede"

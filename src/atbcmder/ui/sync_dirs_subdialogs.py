@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import ntr, tr, safe_tr
+from .theme_binding import bind_style
 
 from .sync_dirs_common import (
     OP_COPY_RIGHT,
@@ -24,6 +25,7 @@ from .sync_dirs_common import (
     _format_file_size,
     _format_mtime,
 )
+from atbcmder.core.theme_metrics import font_px
 
 
 class OverwriteConfirmDialog(QDialog):
@@ -47,7 +49,7 @@ class OverwriteConfirmDialog(QDialog):
 
         layout = QVBoxLayout(self)
         self._msg_lbl = QLabel(self)
-        self._msg_lbl.setStyleSheet("font-weight: bold; font-size: 13px;")
+        self._msg_lbl.setStyleSheet(f"font-weight: bold; font-size: {font_px('body')}px;")
         layout.addWidget(self._msg_lbl)
 
         self._info_gb = QGroupBox(self)
@@ -190,7 +192,7 @@ class SyncPerformDialog(QDialog):
         self.lbl_skipped: QLabel | None = None
         if self.skipped_count > 0:
             self.lbl_skipped = QLabel(self)
-            self.lbl_skipped.setStyleSheet("color: #888888; font-style: italic;")
+            bind_style(self.lbl_skipped, "color: {secondary}; font-style: italic;")
             ops_layout.addWidget(self.lbl_skipped)
 
         layout.addWidget(self._ops_gb)

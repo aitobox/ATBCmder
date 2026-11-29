@@ -199,10 +199,14 @@ class ConfigCommandsMixin:
             logger.warning("Failed to apply imported language: %s", exc)
 
         try:
-            from ..core.theme_manager import ThemeManager
+            from ..core.theme_manager import ThemeManager, normalize_appearance, normalize_theme
             imported_theme = self._cfg.get("ui", "theme", default="")
-            if imported_theme and imported_theme != ThemeManager.instance().get_theme():
-                ThemeManager.instance().apply(imported_theme)
+            if imported_theme:
+                theme, legacy = normalize_theme(imported_theme)
+                appearance = normalize_appearance(legacy or self._cfg.get("ui", "appearance", default="system"))
+                manager = ThemeManager.instance()
+                if (theme, appearance) != (manager.get_theme(), manager.get_appearance_mode()):
+                    manager.apply(theme, appearance)
         except (RuntimeError, ValueError) as exc:
             logger.warning("Failed to apply imported theme: %s", exc)
 

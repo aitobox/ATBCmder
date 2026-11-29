@@ -1052,13 +1052,16 @@ class ArchiveDialog(QDialog):
         msg.setText(safe_tr("File already exists: %s", filename))
         msg.setInformativeText(tr("What would you like to do?"))
 
-        btn_overwrite = msg.addButton(tr("Overwrite"), QMessageBox.ButtonRole.AcceptRole)
-        btn_skip = msg.addButton(tr("Skip"), QMessageBox.ButtonRole.RejectRole)
-        btn_overwrite_all = msg.addButton(tr("Overwrite All"), QMessageBox.ButtonRole.AcceptRole)
-        btn_skip_all = msg.addButton(tr("Skip All"), QMessageBox.ButtonRole.RejectRole)
-        btn_auto_rename = msg.addButton(tr("Auto Rename"), QMessageBox.ButtonRole.AcceptRole)
-        msg.addButton(tr("Cancel"), QMessageBox.ButtonRole.DestructiveRole)
+        # Roles drive the platform order (macOS: alternatives left, [Cancel][Skip] right);
+        # Skip stays the safe default and Esc cancels.
+        btn_overwrite = msg.addButton(tr("Overwrite"), QMessageBox.ButtonRole.ActionRole)
+        btn_overwrite_all = msg.addButton(tr("Overwrite All"), QMessageBox.ButtonRole.ActionRole)
+        btn_skip_all = msg.addButton(tr("Skip All"), QMessageBox.ButtonRole.ActionRole)
+        btn_auto_rename = msg.addButton(tr("Auto Rename"), QMessageBox.ButtonRole.ActionRole)
+        btn_cancel = msg.addButton(tr("Cancel"), QMessageBox.ButtonRole.RejectRole)
+        btn_skip = msg.addButton(tr("Skip"), QMessageBox.ButtonRole.AcceptRole)
         msg.setDefaultButton(btn_skip)
+        msg.setEscapeButton(btn_cancel)
 
         self._active_conflict_msg = msg
         try:

@@ -35,6 +35,7 @@ from atbcmder.core.archive_drivers import decode_tar_filename, decode_zip_filena
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 
@@ -128,10 +129,10 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             )
             self.format_badge.setStyleSheet(
                 f"background-color: {badge_bg}; color: {badge_fg}; font-weight: 600; "
-                "border-radius: 4px; padding: 3px 8px; font-size: 11px;"
+                f"border-radius: 4px; padding: 3px 8px; font-size: {font_px('caption')}px;"
             )
             self.summary_stats_label.setStyleSheet(
-                f"color: {stats_fg}; font-size: 13px; font-weight: 500; background: transparent;"
+                f"color: {stats_fg}; font-size: {font_px('body')}px; font-weight: 500; background: transparent;"
             )
         finally:
             self._updating_theme = False

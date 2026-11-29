@@ -69,12 +69,11 @@ def test_file_panel_dynamic_delegate_swapping(qtbot, tmp_path):
         delegate = tab.table_view.itemDelegate()
         assert isinstance(delegate, MacFileItemDelegate)
 
-    # Switch to dark theme
+    # The retired "dark" theme is stylish with a dark appearance: same delegate.
     ThemeManager.instance().apply("dark")
     for tab in panel.tabs:
         delegate = tab.table_view.itemDelegate()
-        assert isinstance(delegate, RenameDelegate)
-        assert not isinstance(delegate, MacFileItemDelegate)
+        assert isinstance(delegate, MacFileItemDelegate)
 
     # Cleanup
     ThemeManager.instance().apply("classic")

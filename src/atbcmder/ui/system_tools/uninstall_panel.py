@@ -45,6 +45,7 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AppInfo, UninstallPreview, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 from atbcmder.utils.qt_utils import delete_thread_when_finished, safe_disconnect
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -222,7 +223,7 @@ class UninstallPanel(QDialog):
         fda_layout.setSpacing(8)
 
         fda_icon = QLabel("⚠️", self.fda_banner)
-        fda_icon.setStyleSheet("font-size: 14px;")
+        fda_icon.setStyleSheet(f"font-size: {font_px('callout')}px;")
         fda_layout.addWidget(fda_icon)
 
         self.fda_label = remember_translation(QLabel(
@@ -409,21 +410,21 @@ class UninstallPanel(QDialog):
         if is_dark:
             self.fda_banner.setStyleSheet(
                 "QFrame { background-color: #332B14; border: 1px solid #D99B00; border-radius: 6px; }"
-                f"QLabel {{ color: {tokens.text}; font-size: 12px; }}"
+                f"QLabel {{ color: {tokens.text}; font-size: {font_px('footnote')}px; }}"
             )
         else:
             self.fda_banner.setStyleSheet(
                 "QFrame { background-color: #FEF7E0; border: 1px solid #F9AB00; border-radius: 6px; }"
-                "QLabel { color: #3C4043; font-size: 12px; }"
+                f"QLabel {{ color: #3C4043; font-size: {font_px('footnote')}px; }}"
             )
         self.left_header.setStyleSheet(f"font-weight: bold; color: {tokens.text};")
         self.right_header.setStyleSheet(f"font-weight: bold; color: {tokens.text};")
-        self.detail_bundle_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
-        self.detail_path_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
+        self.detail_bundle_label.setStyleSheet(f"color: {tokens.secondary}; font-size: {font_px('caption')}px;")
+        self.detail_path_label.setStyleSheet(f"color: {tokens.secondary}; font-size: {font_px('caption')}px;")
         self.total_footprint_label.setStyleSheet(f"font-weight: bold; color: {tokens.accent}; margin-top: 4px;")
-        self.remnants_title.setStyleSheet(f"font-weight: 500; font-size: 11px; color: {tokens.secondary};")
+        self.remnants_title.setStyleSheet(f"font-weight: 500; font-size: {font_px('caption')}px; color: {tokens.secondary};")
         self.step_label.setStyleSheet(f"font-weight: 500; color: {tokens.text};")
-        self.app_count_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
+        self.app_count_label.setStyleSheet(f"color: {tokens.secondary}; font-size: {font_px('caption')}px;")
 
         sec_color = QColor(tokens.secondary)
         app_blocked = self.app_table.signalsBlocked()

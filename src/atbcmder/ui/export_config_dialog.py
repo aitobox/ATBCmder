@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
+from atbcmder.core.theme_metrics import font_px
 
 
 class ExportConfigDialog(QDialog):
@@ -73,7 +74,7 @@ class ExportConfigDialog(QDialog):
         self.txt_confirm.setEchoMode(QLineEdit.EchoMode.Password)
 
         self.lbl_hint = QLabel(self.grp_encryption)
-        self.lbl_hint.setStyleSheet("color: gray; font-size: 11px;")
+        self.lbl_hint.setStyleSheet(f"color: gray; font-size: {font_px('caption')}px;")
         self.lbl_hint.setWordWrap(True)
 
         enc_layout.addRow(self.lbl_password, self.txt_password)

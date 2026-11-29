@@ -12,6 +12,7 @@ from PySide6.QtGui import QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
 from atbcmder.ui.utils import _is_dark_mode
+from atbcmder.core.theme_metrics import font_px
 
 
 class CenteredFooterBar(QWidget):
@@ -76,7 +77,7 @@ class CenteredFooterBar(QWidget):
                 f"  background: transparent;"
                 f"}}"
                 f"QLabel {{"
-                f"  font-size: 12px;"
+                f"  font-size: {font_px('footnote')}px;"
                 f"  color: {text_col};"
                 f"}}"
             )

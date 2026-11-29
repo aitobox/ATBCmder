@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QKeyEvent, QKeySequence
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_manager import normalize_appearance, normalize_theme
 from atbcmder.ui.options.base_page import BaseOptionsPage
 
 # Default global hotkey in Qt portable-text format.
@@ -97,10 +98,15 @@ class GeneralPage(BaseOptionsPage):
 
         self.theme_combo = QComboBox(self._ui_box)
         self.theme_combo.addItem(tr("Classic"), "classic")
-        self.theme_combo.addItem(tr("Light"), "light")
-        self.theme_combo.addItem(tr("Dark"), "dark")
         self.theme_combo.addItem(tr("macOS Native (Stylish)"), "stylish")
         self.theme_combo.currentIndexChanged.connect(self._on_theme_changed)
+
+        # Appearance of the macOS Native theme: follow macOS, or force Light/Dark.
+        self.appearance_combo = QComboBox(self._ui_box)
+        self.appearance_combo.addItem(tr("System"), "system")
+        self.appearance_combo.addItem(tr("Light"), "light")
+        self.appearance_combo.addItem(tr("Dark"), "dark")
+        self.appearance_combo.currentIndexChanged.connect(self._on_theme_changed)
 
         self.font_spin = QSpinBox(self._ui_box)
         self.font_spin.setRange(8, 32)
@@ -139,8 +145,13 @@ class GeneralPage(BaseOptionsPage):
         self.global_hotkey_edit.keySequenceChanged.connect(self._mark_user_dirty)
 
         self._theme_label = QLabel()
+        self._appearance_label = QLabel()
         self._font_label = QLabel()
+        self._theme_label.setBuddy(self.theme_combo)
+        self._appearance_label.setBuddy(self.appearance_combo)
+        self._font_label.setBuddy(self.font_spin)
         ui_layout.addRow(self._theme_label, self.theme_combo)
+        ui_layout.addRow(self._appearance_label, self.appearance_combo)
         ui_layout.addRow(self._font_label, self.font_spin)
         ui_layout.addRow(self.show_status_capsule_cb)
         ui_layout.addRow(self.show_cmd_line_cb)
@@ -167,6 +178,11 @@ class GeneralPage(BaseOptionsPage):
 
         self._ui_box.setTitle(tr("General Layout"))
         self._theme_label.setText(tr("Application Theme:"))
+        self._appearance_label.setText(tr("Appearance:"))
+        self.appearance_combo.setToolTip(
+            tr("Follow the macOS appearance, or always use Light or Dark. "
+               "Applies to the macOS Native theme.")
+        )
         self._font_label.setText(tr("Default Font Size:"))
         self.show_status_capsule_cb.setText(tr("Show system status capsule on toolbar"))
         self.show_status_capsule_cb.setToolTip(
@@ -191,9 +207,10 @@ class GeneralPage(BaseOptionsPage):
         )
 
         self.theme_combo.setItemText(0, tr("Classic"))
-        self.theme_combo.setItemText(1, tr("Light"))
-        self.theme_combo.setItemText(2, tr("Dark"))
-        self.theme_combo.setItemText(3, tr("macOS Native (Stylish)"))
+        self.theme_combo.setItemText(1, tr("macOS Native (Stylish)"))
+        self.appearance_combo.setItemText(0, tr("System"))
+        self.appearance_combo.setItemText(1, tr("Light"))
+        self.appearance_combo.setItemText(2, tr("Dark"))
 
     def _mark_user_dirty(self, *_args: object) -> None:
         if not getattr(self, "_loading", False):
@@ -210,12 +227,17 @@ class GeneralPage(BaseOptionsPage):
             self.use_trash_cb.setChecked(self._cfg.get("operations", "use_trash", default=True))
             self.buffer_spin.setValue(self._cfg.get("operations", "copy_buffer_size", default=524288))
 
-            theme = self._cfg.get("ui", "theme", default="stylish").lower()
-            idx = self.theme_combo.findData(theme)
-            if idx >= 0:
-                self.theme_combo.blockSignals(True)
-                self.theme_combo.setCurrentIndex(idx)
-                self.theme_combo.blockSignals(False)
+            theme, legacy_appearance = normalize_theme(self._cfg.get("ui", "theme", default="stylish"))
+            appearance = normalize_appearance(
+                legacy_appearance or self._cfg.get("ui", "appearance", default="system")
+            )
+            for combo, value in ((self.theme_combo, theme), (self.appearance_combo, appearance)):
+                idx = combo.findData(value)
+                if idx >= 0:
+                    combo.blockSignals(True)
+                    combo.setCurrentIndex(idx)
+                    combo.blockSignals(False)
+            self._update_appearance_enabled()
             self.font_spin.setValue(self._cfg.get("ui", "font_size", default=13))
 
             self.show_status_capsule_cb.setChecked(
@@ -250,6 +272,7 @@ class GeneralPage(BaseOptionsPage):
         self._cfg.set("operations", "copy_buffer_size", self.buffer_spin.value())
 
         self._cfg.set("ui", "theme", self.theme_combo.currentData())
+        self._cfg.set("ui", "appearance", self.appearance_combo.currentData())
         self._cfg.set("ui", "font_size", self.font_spin.value())
         status_capsule_visible = self.show_status_capsule_cb.isChecked()
         self._cfg.set("ui", "status_widget_visible", status_capsule_visible)
@@ -283,10 +306,14 @@ class GeneralPage(BaseOptionsPage):
     def _on_reset_global_hotkey(self) -> None:
         self.global_hotkey_edit.setKeySequence(QKeySequence(_DEFAULT_GLOBAL_HOTKEY))
 
+    def _update_appearance_enabled(self) -> None:
+        self.appearance_combo.setEnabled(self.theme_combo.currentData() == "stylish")
+
     def _on_theme_changed(self) -> None:
+        """Live-preview the selected theme and appearance."""
         from atbcmder.core.theme_manager import ThemeManager
-        theme = self.theme_combo.currentData()
-        if not theme:
-            theme = "stylish"
-        ThemeManager.instance().apply(theme)
+        theme = self.theme_combo.currentData() or "stylish"
+        appearance = self.appearance_combo.currentData() or "system"
+        self._update_appearance_enabled()
+        ThemeManager.instance().apply(theme, appearance)
         self._mark_user_dirty()

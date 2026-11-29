@@ -15587,3 +15587,31 @@ msgstr "디렉터리 즐겨찾기에 추가됨: %s"
 #: src/atbcmder/ui/file_table_view.py:176
 msgid "Configure Columns..."
 msgstr "열 구성..."
+
+#: src/atbcmder/ui/options/page_general.py:181
+msgid "Appearance:"
+msgstr "화면 모드:"
+
+#: src/atbcmder/ui/options/page_general.py:183
+msgid ""
+"Follow the macOS appearance, or always use Light or Dark. Applie"
+"s to the macOS Native theme."
+msgstr "macOS 화면 모드를 따르거나 항상 라이트 또는 다크를 사용합니다. macOS 네이티브 테마에 적용됩니다."
+
+#: src/atbcmder/ui/options/page_general.py:106
+#: src/atbcmder/ui/options/page_general.py:211
+msgid "System"
+msgstr "시스템 설정"
+
+#: src/atbcmder/ui/main_window_menus.py:859
+msgid "Favorites"
+msgstr "즐겨찾기"
+
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "표시"
+
+#: src/atbcmder/ui/main_window_menus.py:772
+msgid "Tabs"
+msgstr "탭"

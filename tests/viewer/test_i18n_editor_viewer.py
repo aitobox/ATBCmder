@@ -135,22 +135,22 @@ def test_editor_window_dynamic_i18n(tmp_path, qtbot):
         win.show()
 
         assert "Edit - sample.py" in win.windowTitle()
-        assert win._menu_file.title() == "&File"
-        assert win._menu_edit.title() == "&Edit"
-        assert win._menu_search.title() == "&Search"
-        assert win._menu_view.title() == "&View"
-        assert win._menu_help.title() == "&Help"
+        assert win._menu_file.title() == "File"
+        assert win._menu_edit.title() == "Edit"
+        assert win._menu_search.title() == "Search"
+        assert win._menu_view.title() == "View"
+        assert win._menu_help.title() == "Help"
         assert win._action_save.text() == "&Save"
 
         # Switch language dynamically
         change_language("zh_CN")
 
         assert "编辑 - sample.py" in win.windowTitle()
-        assert win._menu_file.title() == "文件(&F)"
-        assert win._menu_edit.title() == "编辑(&E)"
-        assert win._menu_search.title() == "搜索(&S)"
-        assert win._menu_view.title() == "视图(&V)"
-        assert win._menu_help.title() == "帮助(&H)"
+        assert win._menu_file.title() == "文件"
+        assert win._menu_edit.title() == "编辑"
+        assert win._menu_search.title() == "搜索"
+        assert win._menu_view.title() == "视图"
+        assert win._menu_help.title() == "帮助"
         assert win._action_save.text() == "保存(&S)"
         assert win._action_find.text() == "查找(&F)..."
         assert win._action_replace.text() == "替换(&R)..."

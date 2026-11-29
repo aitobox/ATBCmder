@@ -32,6 +32,7 @@ from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 
@@ -62,7 +63,7 @@ def _build_doc_css(is_dark: bool) -> str:
     return f"""
 <style>
 body {{
-    font-size: 14px;
+    font-size: {font_px('callout')}px;
     line-height: 1.6;
     color: {fg_body};
     background-color: {bg_body};
@@ -82,7 +83,7 @@ body {{
     padding-bottom: 6px;
     margin-bottom: 20px;
     text-align: right;
-    font-size: 11px;
+    font-size: {font_px('caption')}px;
     color: {muted_col};
     font-weight: 500;
 }}
@@ -116,7 +117,7 @@ pre {{
     border-radius: 6px;
     padding: 12px 16px;
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: 13px;
+    font-size: {font_px('body')}px;
     line-height: 1.45;
 }}
 ul, ol {{
@@ -354,7 +355,7 @@ class DocumentPanel(BaseViewerPanel):
         self.footer_widget.center_layout.addWidget(self.pagination)
 
         self.info_lbl = QLabel(self.footer_widget)
-        self.info_lbl.setStyleSheet("color: #8c959f; font-size: 11px;")
+        self.info_lbl.setStyleSheet(f"color: #8c959f; font-size: {font_px('caption')}px;")
         self.footer_widget.right_layout.addWidget(self.info_lbl)
 
         layout.addWidget(self.footer_widget)
@@ -395,13 +396,13 @@ class DocumentPanel(BaseViewerPanel):
                     "QFrame#ErrorBanner { background-color: #3f3217; border-bottom: 1px solid #6b5323; padding: 4px; }"
                 )
                 self.error_label.setStyleSheet("color: #f6d57a; font-weight: 500;")
-                self.info_lbl.setStyleSheet("color: #9da5b0; font-size: 11px;")
+                self.info_lbl.setStyleSheet(f"color: #9da5b0; font-size: {font_px('caption')}px;")
             else:
                 self.error_banner.setStyleSheet(
                     "QFrame#ErrorBanner { background-color: #fff3cd; border-bottom: 1px solid #ffeeba; padding: 4px; }"
                 )
                 self.error_label.setStyleSheet("color: #856404; font-weight: 500;")
-                self.info_lbl.setStyleSheet("color: #8c959f; font-size: 11px;")
+                self.info_lbl.setStyleSheet(f"color: #8c959f; font-size: {font_px('caption')}px;")
         finally:
             self._updating_theme = False
         if self._last_pages:

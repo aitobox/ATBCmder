@@ -24,6 +24,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 
@@ -93,7 +94,7 @@ def _build_notebook_css(dark: bool) -> str:
     return f"""
 <style>
 body {{
-    font-size: 14px;
+    font-size: {font_px('callout')}px;
     line-height: 1.6;
     color: {body_text};
     background-color: {body_bg};
@@ -115,14 +116,14 @@ body {{
 .prompt-in {{
     color: {prompt_in};
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: 12px;
+    font-size: {font_px('footnote')}px;
     font-weight: 600;
     margin-bottom: 4px;
 }}
 .prompt-out {{
     color: {prompt_out};
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: 12px;
+    font-size: {font_px('footnote')}px;
     font-weight: 600;
     margin-top: 8px;
     margin-bottom: 4px;
@@ -134,7 +135,7 @@ body {{
     border-radius: 6px;
     padding: 12px 14px;
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: 13px;
+    font-size: {font_px('body')}px;
     line-height: 1.45;
     overflow: auto;
     margin: 4px 0 8px 0;
@@ -144,7 +145,7 @@ body {{
     border-left: 3px solid {prompt_in};
     padding: 6px 12px;
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: 12px;
+    font-size: {font_px('footnote')}px;
     color: {body_text};
     margin: 4px 0;
 }}
@@ -153,7 +154,7 @@ body {{
     border-left: 3px solid {err_text};
     padding: 8px 12px;
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: 12px;
+    font-size: {font_px('footnote')}px;
     color: {err_text};
     margin: 4px 0;
 }}
@@ -168,7 +169,7 @@ body {{
 table {{
     border-collapse: collapse;
     margin: 8px 0;
-    font-size: 13px;
+    font-size: {font_px('body')}px;
 }}
 th, td {{
     border: 1px solid {border};
@@ -182,7 +183,7 @@ th {{
 table.dataframe {{
     border-collapse: collapse;
     margin: 10px 0;
-    font-size: 13px;
+    font-size: {font_px('body')}px;
     border: 1px solid {border};
 }}
 table.dataframe th, table.dataframe td {{
@@ -203,7 +204,7 @@ table.dataframe tbody tr:nth-child(even) {{
     border-radius: 6px;
     padding: 12px 14px;
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: 13px;
+    font-size: {font_px('body')}px;
     line-height: 1.45;
 }}
 blockquote {{
@@ -335,9 +336,9 @@ class NotebookPanel(BaseViewerPanel):
                     (
                         self.kernel_badge,
                         "background-color: #da3633; color: #ffffff; font-weight: 600; "
-                        "border-radius: 4px; padding: 3px 8px; font-size: 11px;",
+                        f"border-radius: 4px; padding: 3px 8px; font-size: {font_px('caption')}px;",
                     ),
-                    (self.stats_label, "color: #a7a7ad; font-size: 12px; font-weight: 500; background: transparent;"),
+                    (self.stats_label, f"color: #a7a7ad; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;"),
                     (self.browser, "QTextBrowser { border: none; background-color: #18181b; color: #e6edf3; }"),
                 ]
             else:
@@ -352,9 +353,9 @@ class NotebookPanel(BaseViewerPanel):
                     (
                         self.kernel_badge,
                         "background-color: #da3633; color: #ffffff; font-weight: 600; "
-                        "border-radius: 4px; padding: 3px 8px; font-size: 11px;",
+                        f"border-radius: 4px; padding: 3px 8px; font-size: {font_px('caption')}px;",
                     ),
-                    (self.stats_label, "color: #57606a; font-size: 12px; font-weight: 500; background: transparent;"),
+                    (self.stats_label, f"color: #57606a; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;"),
                     (self.browser, "QTextBrowser { border: none; background-color: #f6f8fa; color: #24292e; }"),
                 ]
 

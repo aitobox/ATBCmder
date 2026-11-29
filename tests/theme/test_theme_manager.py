@@ -1,12 +1,10 @@
-import sys
 import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 from PySide6.QtWidgets import QApplication
 from atbcmder.core.theme_tokens import AppearanceState
 from atbcmder.core.theme_styles import build_stylish_qss
 from atbcmder.core.theme_manager import (
     ThemeManager, CLASSIC_QSS, STYLISH_QSS, STYLISH_LIGHT_QSS, STYLISH_DARK_QSS,
-    DARK_EXTRA_QSS, LIGHT_EXTRA_QSS, create_dark_palette, create_light_palette,
 )
 from tests._paths import REPO_ROOT
 
@@ -23,31 +21,19 @@ def test_theme_manager_classic(qapp: QApplication) -> None:
     assert qapp.styleSheet() == CLASSIC_QSS
 
 
-def test_theme_manager_qdarktheme_success(qapp: QApplication) -> None:
-    manager = ThemeManager.instance()
-    
-    # Mock qdarktheme
-    mock_qdarktheme = MagicMock()
-    with patch.dict("sys.modules", {"qdarktheme": mock_qdarktheme}):
-        manager.apply("dark")
-        mock_qdarktheme.setup_theme.assert_called_with("dark", additional_qss=DARK_EXTRA_QSS)
-        
-        manager.apply("light")
-        mock_qdarktheme.setup_theme.assert_called_with("light", additional_qss=LIGHT_EXTRA_QSS)
-
-
-def test_theme_manager_qdarktheme_import_error(qapp: QApplication) -> None:
-    qapp.setStyle("Windows")
+@pytest.mark.parametrize("legacy, dark", [("dark", True), ("light", False)])
+def test_theme_manager_legacy_dark_light_map_to_stylish(qapp: QApplication, legacy: str, dark: bool) -> None:
+    """The retired qdarktheme themes apply as stylish with a forced appearance."""
     qapp.setStyleSheet("QWidget { background: red; }")
     manager = ThemeManager.instance()
-    
-    # Force ImportError by setting module to None in sys.modules
-    with patch.dict("sys.modules", {"qdarktheme": None}):
-        manager.apply("dark")
-        
-    # Should fallback to stylish (adapting to system mode)
-    expected = build_stylish_qss(manager.tokens())
-    assert qapp.styleSheet() == expected
+    try:
+        manager.apply(legacy)
+        assert manager.get_theme() == "stylish"
+        assert manager.get_appearance_mode() == legacy
+        assert manager.is_dark() is dark
+        assert qapp.styleSheet() == build_stylish_qss(manager.tokens())
+    finally:
+        manager.apply("stylish", "system")
 
 
 def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
@@ -130,8 +116,6 @@ def test_theme_manager_no_missing_font_families(qapp: QApplication) -> None:
         ("STYLISH_LIGHT_QSS", STYLISH_LIGHT_QSS),
         ("STYLISH_DARK_QSS", STYLISH_DARK_QSS),
         ("CLASSIC_QSS", CLASSIC_QSS),
-        ("DARK_EXTRA_QSS", DARK_EXTRA_QSS),
-        ("LIGHT_EXTRA_QSS", LIGHT_EXTRA_QSS),
     ]:
         for font in forbidden:
             assert font not in qss, f"{qss_name} contains invalid font family '{font}'"
@@ -208,42 +192,14 @@ def test_spinbox_widget_render(qtbot, qapp: QApplication) -> None:
 
 def test_theme_manager_apple_tooltip_style(qapp: QApplication) -> None:
     """Verify Apple macOS capsule pill tooltip styling and palette across themes."""
-    from PySide6.QtGui import QPalette
-
-    # Verify palettes
-    dark_pal = create_dark_palette()
-    assert dark_pal.color(QPalette.ColorRole.ToolTipBase).name().upper() == "#2C2C2E"
-    assert dark_pal.color(QPalette.ColorRole.ToolTipText).name().upper() == "#F5F5F7"
-
-    light_pal = create_light_palette()
-    assert light_pal.color(QPalette.ColorRole.ToolTipBase).name().upper() == "#FFFFFF"
-    assert light_pal.color(QPalette.ColorRole.ToolTipText).name().upper() == "#1D1D1F"
-
-    # Verify light themes have white capsule pill
+    # Verify the classic theme has a white capsule pill
     for qss_name, qss in [
         ("CLASSIC_QSS", CLASSIC_QSS),
-        ("LIGHT_EXTRA_QSS", LIGHT_EXTRA_QSS),
     ]:
         assert "QToolTip {" in qss, f"{qss_name} missing QToolTip rule"
         assert "background-color: #FFFFFF;" in qss, f"{qss_name} missing white background"
         assert "color: #1D1D1F;" in qss, f"{qss_name} missing dark text color"
         assert "border: 1px solid rgba(0, 0, 0, 0.15);" in qss, f"{qss_name} missing border"
-        assert "border-radius: 12px;" in qss, f"{qss_name} missing 12px capsule radius"
-        assert "padding: 4px 12px;" in qss, f"{qss_name} missing compact padding"
-        assert "qproperty-margin: 0;" in qss, f"{qss_name} missing qproperty-margin: 0"
-        assert "qproperty-alignment: AlignCenter;" in qss, f"{qss_name} missing qproperty-alignment"
-        assert "font-size: 13px;" in qss, f"{qss_name} missing 13px font size"
-        assert "font-weight: 500;" in qss, f"{qss_name} missing 500 font weight"
-        assert "SF Pro Text" in qss, f"{qss_name} missing SF Pro Text font"
-
-    # Verify dark themes have dark capsule pill
-    for qss_name, qss in [
-        ("DARK_EXTRA_QSS", DARK_EXTRA_QSS),
-    ]:
-        assert "QToolTip {" in qss, f"{qss_name} missing QToolTip rule"
-        assert "background-color: #2C2C2E;" in qss, f"{qss_name} missing dark background"
-        assert "color: #F5F5F7;" in qss, f"{qss_name} missing light text color"
-        assert "border: 1px solid rgba(255, 255, 255, 0.16);" in qss, f"{qss_name} missing border"
         assert "border-radius: 12px;" in qss, f"{qss_name} missing 12px capsule radius"
         assert "padding: 4px 12px;" in qss, f"{qss_name} missing compact padding"
         assert "qproperty-margin: 0;" in qss, f"{qss_name} missing qproperty-margin: 0"
@@ -313,8 +269,6 @@ def test_theme_manager_tabbar_no_divider_lines() -> None:
     for qss_name, qss in [
         ("stylish", stylish_qss),
         ("classic", CLASSIC_QSS),
-        ("dark", DARK_EXTRA_QSS),
-        ("light", LIGHT_EXTRA_QSS),
     ]:
         # Match QTabBar block (not QTabBar::tab)
         match = re.search(r"(?:^|[^\w:])QTabBar\s*\{([^}]+)\}", qss)

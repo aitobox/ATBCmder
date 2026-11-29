@@ -15,6 +15,11 @@ from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
 from atbcmder.ui.tooltip_registry import get_tooltip_data
 
+# Minimum hit target for toolbar buttons (Apple HIG: at least 24pt on macOS).
+MIN_HIT_TARGET = 24
+_BUTTON_BORDER = 1
+_BUTTON_PADDING = 1
+
 
 class MiddleToolBar(QWidget):
     """
@@ -462,8 +467,10 @@ class MiddleToolBarWidget(QWidget):
         flat_buttons = cfg.get("middle_toolbar", "flat_buttons", default=True)
         show_captions = cfg.get("middle_toolbar", "show_captions", default=False)
 
-        # Button size must comfortably house icon_size without crushing
-        btn_size = max(24, bar_size, icon_size + 4)
+        # The button must hold the icon at full size: icon + 2 * (border + padding).
+        # The global QToolButton style adds 3px padding; these buttons use 1px (see
+        # _BUTTON_PADDING) so a 24px icon is never scaled down inside a small button.
+        btn_size = max(MIN_HIT_TARGET, bar_size, icon_size + 2 * (_BUTTON_BORDER + _BUTTON_PADDING))
 
         if self._is_horizontal_panels:
             h = max(28, btn_size + 4)
@@ -497,19 +504,19 @@ class MiddleToolBarWidget(QWidget):
                     else Qt.ToolButtonStyle.ToolButtonIconOnly)
                 if ThemeManager.instance().get_theme() == "stylish":
                     t = ThemeManager.instance().tokens()
-                    w_btn.setStyleSheet(f"QToolButton {{ border: 1px solid transparent; background: transparent; border-radius: 5px; }} QToolButton:hover {{ background: {t.hover}; }} QToolButton:focus {{ border-color: {t.focus}; }}")
+                    w_btn.setStyleSheet(f"QToolButton {{ border: 1px solid transparent; background: transparent; border-radius: 5px; padding: {_BUTTON_PADDING}px; }} QToolButton:hover {{ background: {t.hover}; }} QToolButton:focus {{ border-color: {t.focus}; }}")
                 elif flat_buttons:
                     t = ThemeManager.instance().tokens()
                     w_btn.setStyleSheet(
                         f"QToolButton {{ border: 1px solid transparent; background: transparent; color: {t.text};"
-                        " border-radius: 4px; }"
+                        f" border-radius: 4px; padding: {_BUTTON_PADDING}px; }}"
                         f" QToolButton:hover {{ background: {t.hover};"
                         f" border-color: {t.border}; }}")
                 else:
                     t = ThemeManager.instance().tokens()
                     w_btn.setStyleSheet(
                         f"QToolButton {{ border: 1px solid {t.border}; border-radius: 4px;"
-                        f" background: {t.surface}; color: {t.text}; }}"
+                        f" background: {t.surface}; color: {t.text}; padding: {_BUTTON_PADDING}px; }}"
                         f" QToolButton:hover {{ background: {t.hover}; border-color: {t.focus}; }}"
                         f" QToolButton:pressed {{ background: {t.inactive}; }}")
                 w_btn.setCursor(Qt.CursorShape.PointingHandCursor)

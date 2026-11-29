@@ -12,7 +12,7 @@ import warnings
 from typing import Any, BinaryIO, Optional
 
 from PySide6.QtCore import QEvent, QUrl, Qt
-from PySide6.QtGui import QFontDatabase, QKeySequence, QPalette, QShortcut, QTextDocument
+from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut, QTextDocument
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -36,6 +36,7 @@ from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcut
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
+from atbcmder.core.theme_metrics import font_px
 
 _log = logging.getLogger(__name__)
 
@@ -93,7 +94,7 @@ def _build_markdown_css(is_dark: bool) -> str:
     return f"""
 <style>
 body {{
-    font-size: 14px;
+    font-size: {font_px('callout')}px;
     line-height: 1.6;
     color: {body_fg};
     background-color: {body_bg};
@@ -140,7 +141,7 @@ pre {{
     padding: 16px;
     overflow: auto;
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: 13px;
+    font-size: {font_px('body')}px;
     line-height: 1.45;
 }}
 pre code {{
@@ -240,10 +241,10 @@ class MarkdownPanel(BaseViewerPanel):
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
             return True
+        # The application palette is updated synchronously by ThemeManager; the widget's
+        # own palette may still be the previous appearance while theme_changed is delivered.
         app = QApplication.instance()
-        if app is not None and app.palette().window().color().lightness() < 128:
-            return True
-        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+        return app is not None and app.palette().window().color().lightness() < 128
 
     def _apply_theme(self) -> None:
         """Apply paired theme foreground/background colors across toolbar, outline, and preview."""
@@ -271,7 +272,7 @@ class MarkdownPanel(BaseViewerPanel):
                 f"QFrame#MarkdownTopBar {{ background-color: {bar_bg}; color: {bar_fg}; border-bottom: 1px solid {bar_border}; }}"
             )
             self.info_label.setStyleSheet(
-                f"color: {secondary_fg}; font-size: 12px; font-weight: 500; background: transparent;"
+                f"color: {secondary_fg}; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;"
             )
             self.outline_frame.setStyleSheet(
                 f"QFrame#MarkdownOutlineFrame {{ background-color: {outline_bg}; color: {bar_fg}; border-right: 1px solid {outline_border}; }}"
@@ -283,7 +284,7 @@ class MarkdownPanel(BaseViewerPanel):
                 f"QTreeWidget::item:selected {{ background-color: {sel_bg}; color: {sel_fg}; }}"
             )
             self.empty_outline_lbl.setStyleSheet(
-                f"color: {secondary_fg}; font-size: 12px; padding: 20px 0; background: transparent;"
+                f"color: {secondary_fg}; font-size: {font_px('footnote')}px; padding: 20px 0; background: transparent;"
             )
             self.browser.setStyleSheet(
                 f"QTextBrowser {{ background-color: {browser_bg}; color: {browser_fg}; border: none; }}"

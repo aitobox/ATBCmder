@@ -10,6 +10,7 @@ from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.i18n import (list_available_languages, tr, detect_system_language,
                                   get_language_display_name)
 from atbcmder.core.i18n import safe_tr
+from atbcmder.ui.theme_binding import bind_theme, theme_tokens
 
 
 class LanguageComboBox(QComboBox):
@@ -71,6 +72,12 @@ class LanguagePage(BaseOptionsPage):
         layout.addStretch()
 
         self.retranslate_ui()
+        bind_theme(self, self._restyle_hint)
+
+    def _restyle_hint(self) -> None:
+        """Re-colour the detection hint for the current appearance."""
+        if self._lang_combo.count() > 0:
+            self._on_combo_changed(self._lang_combo.currentIndex())
 
     def retranslate_ui(self) -> None:
         self._group.setTitle(tr("Language"))
@@ -129,10 +136,10 @@ class LanguagePage(BaseOptionsPage):
             lang_base = sys_lang.split('_')[0] if sys_lang else "en"
             display_sys_lang = get_language_display_name(sys_lang)
             if sys_lang in avail or lang_base in avail:
-                self._lang_hint.setStyleSheet("color: #2196F3; font-weight: bold;")
+                self._lang_hint.setStyleSheet(f"color: {theme_tokens()['accent']}; font-weight: bold;")
                 self._lang_hint.setText(safe_tr("Detected system language: %s", display_sys_lang))
             else:
-                self._lang_hint.setStyleSheet("color: #FF9800; font-weight: bold;")
+                self._lang_hint.setStyleSheet(f"color: {theme_tokens()['warning']}; font-weight: bold;")
                 self._lang_hint.setText(safe_tr("Your system language (%s) is not supported — displaying in English", display_sys_lang))
             self._lang_hint.show()
         else:

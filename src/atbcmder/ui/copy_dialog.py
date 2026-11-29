@@ -19,7 +19,7 @@ from typing import Optional
 from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton,
+    QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton,
     QGroupBox, QCheckBox, QComboBox, QFormLayout, QFileDialog,
     QToolButton, QMenu, QWidget,
 )
@@ -135,12 +135,16 @@ class CopyDialog(QDialog):
         self.cancel_btn = QPushButton(tr("Cancel"), self)
         self.cancel_btn.setAutoDefault(False)
         self.cancel_btn.clicked.connect(self.reject)
-        btn_layout.addWidget(self.cancel_btn)
 
         self.start_btn = QPushButton(tr("Start"), self)
         self.start_btn.setDefault(True)
         self.start_btn.clicked.connect(self._on_start)
-        btn_layout.addWidget(self.start_btn)
+
+        # Platform order via roles (macOS: Cancel left of the default Start button).
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.cancel_btn, QDialogButtonBox.ButtonRole.RejectRole)
+        self.button_box.addButton(self.start_btn, QDialogButtonBox.ButtonRole.AcceptRole)
+        btn_layout.addWidget(self.button_box)
 
         layout.addLayout(btn_layout)
 

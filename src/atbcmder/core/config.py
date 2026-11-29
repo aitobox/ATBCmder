@@ -23,7 +23,7 @@ from defusedxml import DefusedXmlException
 import defusedxml.ElementTree as defused_ET
 from .version_manager import get_current_version
 from .toolbar_appearance import normalize_visual_config
-from .config_migrations import run_migrations, _parse_version
+from .config_migrations import migrate_legacy_theme, run_migrations, _parse_version
 
 
 _CONFIG_PATH_ENV = "ATBCMDER_CONFIG_PATH"
@@ -170,7 +170,8 @@ _DEFAULTS: dict[str, Any] = {
         "verify_algorithm": "sha256",
     },
     "ui": {
-        "theme": "stylish",  # stylish (macOS Native), classic, light, dark
+        "theme": "stylish",  # stylish (macOS Native), classic
+        "appearance": "system",  # stylish appearance: system, light, dark
         "font_size": 14,
         "default_visual_version": 4,
         "toolbar_visible": True,
@@ -565,6 +566,7 @@ class Config:
                     if isinstance(saved, dict):
                         saved, visual_changed = normalize_visual_config(saved)
                         needs_save |= visual_changed
+                        needs_save |= migrate_legacy_theme(saved)
                         # Run migrations if older version
                         if _parse_version(loaded_version) < _parse_version(current_version):
                             saved = run_migrations(saved, loaded_version, current_version)
@@ -667,6 +669,7 @@ class Config:
             raise ValueError("Config file does not contain a valid config structure")
             
         saved, _ = normalize_visual_config(saved)
+        migrate_legacy_theme(saved)
         if _parse_version(loaded_version) < _parse_version(current_version):
             saved = run_migrations(saved, loaded_version, current_version)
             

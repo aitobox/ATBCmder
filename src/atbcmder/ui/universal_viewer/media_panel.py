@@ -28,6 +28,7 @@ from atbcmder.core.media_helpers import (
     PlaybackHistoryManager
 )
 from atbcmder.ui.utils import _is_dark_mode
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -250,7 +251,7 @@ class AudioWidget(QWidget):
                 title_style = "color: #F8FAFC; background: transparent;"
                 artist_style = "color: #CBD5E1; background: transparent;"
                 album_style = "color: #94A3B8; background: transparent;"
-                tech_style = "color: #38BDF8; font-size: 12px; font-weight: 500; margin-top: 4px; background: transparent;"
+                tech_style = f"color: #38BDF8; font-size: {font_px('footnote')}px; font-weight: 500; margin-top: 4px; background: transparent;"
             else:
                 root_style = "QWidget#AudioWidget { background-color: #F8FAFC; }"
                 if self._has_cover_art:
@@ -260,7 +261,7 @@ class AudioWidget(QWidget):
                 title_style = "color: #0F172A; background: transparent;"
                 artist_style = "color: #334155; background: transparent;"
                 album_style = "color: #64748B; background: transparent;"
-                tech_style = "color: #0284C7; font-size: 12px; font-weight: 500; margin-top: 4px; background: transparent;"
+                tech_style = f"color: #0284C7; font-size: {font_px('footnote')}px; font-weight: 500; margin-top: 4px; background: transparent;"
 
             for widget, style in (
                 (self, root_style),

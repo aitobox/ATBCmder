@@ -13,7 +13,7 @@ from unittest.mock import MagicMock
 import numpy as np
 import pytest
 from PySide6.QtGui import QImage
-from PySide6.QtWidgets import QApplication, QDialog, QDialogButtonBox, QStyle, QTextEdit
+from PySide6.QtWidgets import QApplication, QDialog, QStyle, QTextEdit
 
 from atbcmder.core.clipboard_service import ClipboardService
 from atbcmder.core.cmd_registry import CommandRegistry
@@ -49,7 +49,7 @@ from atbcmder.ui.universal_viewer.highlighter_pygments import PygmentsHighlighte
 from atbcmder.ui.upgrade_dialog import CheckUpdateDialog, DownloadProgressDialog
 from atbcmder.ui.utils import get_action_icon, get_app_icon_by_name
 from atbcmder.utils.cv_tools import inpaint_mask, qimage_to_cv
-from atbcmder.utils.qmessagebox_patch import UnifiedDialogButtonStyle, patched_dialog_exec
+from atbcmder.utils.qmessagebox_patch import NativeDialogStyle, patched_dialog_exec
 from atbcmder.utils.shortcut_formatter import _parse_shortcut_chord
 from atbcmder.vfs.vfs_manager import VFSManager
 from tests._paths import REPO_ROOT
@@ -105,12 +105,11 @@ def test_p1_145_vfs_manager_parse_url_unquotes_and_preserves_hash_query() -> Non
     assert parsed_file["clean_path"] == "/tmp/my dir/file#1?v=2"
 
 
-def test_p1_81_unified_style_hides_mnemonics_on_macos(monkeypatch: pytest.MonkeyPatch) -> None:
-    """P1-81: UnifiedDialogButtonStyle preserves WinLayout and suppresses underline mnemonics on macOS."""
-    style = UnifiedDialogButtonStyle()
-    assert (
-        style.styleHint(QStyle.StyleHint.SH_DialogButtonLayout)
-        == QDialogButtonBox.ButtonLayout.WinLayout.value
+def test_p1_81_native_style_hides_mnemonics_on_macos(monkeypatch: pytest.MonkeyPatch) -> None:
+    """P1-81: NativeDialogStyle keeps the platform button layout and hides mnemonics on macOS."""
+    style = NativeDialogStyle()
+    assert style.styleHint(QStyle.StyleHint.SH_DialogButtonLayout) == (
+        style.baseStyle().styleHint(QStyle.StyleHint.SH_DialogButtonLayout)
     )
     monkeypatch.setattr(sys, "platform", "darwin")
     assert style.styleHint(QStyle.StyleHint.SH_UnderlineShortcut) == 0

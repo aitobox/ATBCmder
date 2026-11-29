@@ -168,7 +168,7 @@ def test_export_does_not_modify_active_config(tmp_path):
 def test_import_from_replaces_config(tmp_path):
     cfg = Config()
     cfg.set("window", "width", 100)
-    cfg.set("ui", "theme", "dark")
+    cfg.set("ui", "theme", "classic")
     export_path = tmp_path / "backup.xml"
     cfg.export_to(export_path)
 
@@ -176,11 +176,11 @@ def test_import_from_replaces_config(tmp_path):
     Config._instance = None
     cfg2 = Config()
     cfg2.set("window", "width", 999)
-    cfg2.set("ui", "theme", "light")
+    cfg2.set("ui", "theme", "stylish")
     assert cfg2.get("window", "width") == 999
     cfg2.import_from(export_path)
     assert cfg2.get("window", "width") == 100
-    assert cfg2.get("ui", "theme") == "dark"
+    assert cfg2.get("ui", "theme") == "classic"
 
 
 def test_import_persists_to_disk(tmp_path):

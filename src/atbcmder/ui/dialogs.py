@@ -9,7 +9,7 @@ import os
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
+    QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QProgressBar, QTextBrowser, QWidget
 )
 
@@ -19,7 +19,11 @@ from ..core.version_manager import (
     get_all_release_notes,
     get_incremental_release_notes,
 )
+from ..core.theme_manager import ThemeManager
+from ..core.theme_styles import accent_button_qss
+from .theme_binding import bind_theme
 from .utils import get_app_icon
+from atbcmder.core.theme_metrics import font_px
 
 logger = logging.getLogger(__name__)
 
@@ -51,10 +55,7 @@ class AboutDialog(QDialog):
         self.license_label = QLabel(self)
         self.buy_btn = QPushButton(tr("Buy Pro..."), self)
         self.buy_btn.setAutoDefault(False)
-        self.buy_btn.setStyleSheet(
-            "QPushButton { background-color: #007aff; color: white; border-radius: 4px; padding: 3px 10px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #0062cc; }"
-        )
+        bind_theme(self.buy_btn, self._style_buy_button)
         self.buy_btn.clicked.connect(self._open_buy_dialog)
         self.license_layout.addWidget(self.license_label)
         self.license_layout.addWidget(self.buy_btn)
@@ -75,6 +76,11 @@ class AboutDialog(QDialog):
         layout.addWidget(self.author_label)
         layout.addSpacing(10)
         layout.addWidget(self.ok_btn, alignment=Qt.AlignmentFlag.AlignCenter)
+
+    def _style_buy_button(self) -> None:
+        self.buy_btn.setStyleSheet(
+            accent_button_qss(ThemeManager.instance().tokens(), radius=4, padding="3px 10px")
+        )
 
     def _update_license_info(self) -> None:
         try:
@@ -182,12 +188,12 @@ class FileOpProgressDialog(QDialog):
         self.bg_btn.clicked.connect(self.background_requested.emit)
         self.bg_btn.setVisible(False)
 
-        btn_layout = QHBoxLayout()
-        btn_layout.addStretch()
-        btn_layout.addWidget(self.bg_btn)
-        btn_layout.addWidget(self.pause_btn)
-        btn_layout.addWidget(self.cancel_btn)
-        layout.addLayout(btn_layout)
+        # Platform order via roles (macOS: [Background][Pause] ... [Cancel]).
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.bg_btn, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.pause_btn, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.cancel_btn, QDialogButtonBox.ButtonRole.RejectRole)
+        layout.addWidget(self.button_box)
 
         # Hide metrics and pause button by default
         self._is_paused = False
@@ -391,19 +397,18 @@ class DirConflictDialog(QDialog):
         batch_row.addStretch()
         layout.addLayout(batch_row)
 
-        # Action row
-        action_row = QHBoxLayout()
+        # Action row: platform order via roles (macOS: [Skip] ... [Cancel][Merge]).
         self.btn_cancel = QPushButton(tr("Cancel"), self)
         self.btn_cancel.setAutoDefault(False)
         self.btn_skip = QPushButton(tr("Skip"), self)
         self.btn_skip.setAutoDefault(False)
         self.btn_merge = QPushButton(tr("Merge"), self)
         self.btn_merge.setDefault(True)
-        action_row.addWidget(self.btn_cancel)
-        action_row.addStretch()
-        action_row.addWidget(self.btn_skip)
-        action_row.addWidget(self.btn_merge)
-        layout.addLayout(action_row)
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.btn_skip, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.btn_cancel, QDialogButtonBox.ButtonRole.RejectRole)
+        self.button_box.addButton(self.btn_merge, QDialogButtonBox.ButtonRole.AcceptRole)
+        layout.addWidget(self.button_box)
 
         self.btn_merge.clicked.connect(lambda: self._resolve("merge"))
         self.btn_merge_all.clicked.connect(lambda: self._resolve("merge_all"))
@@ -486,14 +491,13 @@ class OverwriteDialog(QDialog):
         batch_layout.addStretch()
         layout.addLayout(batch_layout)
 
-        # Row 2: Current action decisions (affirmative Overwrite before Skip, Cancel on right)
-        action_layout = QHBoxLayout()
-        action_layout.setSpacing(8)
-        action_layout.addWidget(self.btn_overwrite)
-        action_layout.addWidget(self.btn_skip)
-        action_layout.addStretch()
-        action_layout.addWidget(self.btn_cancel)
-        layout.addLayout(action_layout)
+        # Row 2: current-file decisions, platform order via roles
+        # (macOS: [Skip] ... [Cancel][Overwrite]).
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.btn_skip, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.btn_cancel, QDialogButtonBox.ButtonRole.RejectRole)
+        self.button_box.addButton(self.btn_overwrite, QDialogButtonBox.ButtonRole.AcceptRole)
+        layout.addWidget(self.button_box)
 
     def _build_msg_text(self) -> str:
         """Build the comparison message with size and date info."""
@@ -598,9 +602,9 @@ class ReleaseNotesDialog(QDialog):
         title_vbox = QVBoxLayout()
         title_vbox.setSpacing(2)
         self.title_label = QLabel(self)
-        self.title_label.setStyleSheet("font-size: 16px; font-weight: bold;")
+        self.title_label.setStyleSheet(f"font-size: {font_px('title3')}px; font-weight: bold;")
         self.subtitle_label = QLabel(self)
-        self.subtitle_label.setStyleSheet("color: gray; font-size: 12px;")
+        self.subtitle_label.setStyleSheet(f"color: gray; font-size: {font_px('footnote')}px;")
         title_vbox.addWidget(self.title_label)
         title_vbox.addWidget(self.subtitle_label)
         header_layout.addLayout(title_vbox)
@@ -611,23 +615,22 @@ class ReleaseNotesDialog(QDialog):
         # Text Browser for Markdown
         self.browser = QTextBrowser(self)
         self.browser.setOpenExternalLinks(True)
-        self.browser.setStyleSheet("QTextBrowser { font-size: 13px; line-height: 1.4; }")
+        self.browser.setStyleSheet(f"QTextBrowser {{ font-size: {font_px('body')}px; line-height: 1.4; }}")
         layout.addWidget(self.browser)
 
-        # Button bar
-        btn_layout = QHBoxLayout()
+        # Button bar: platform order via roles (history toggle left, OK right)
         self.toggle_btn = QPushButton(self)
         self.toggle_btn.setAutoDefault(False)
         self.toggle_btn.clicked.connect(self.toggle_history_mode)
-        btn_layout.addWidget(self.toggle_btn)
-        btn_layout.addStretch()
 
         self.ok_btn = QPushButton(tr("OK"), self)
         self.ok_btn.setDefault(True)
         self.ok_btn.clicked.connect(self.accept)
-        btn_layout.addWidget(self.ok_btn)
 
-        layout.addLayout(btn_layout)
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self.toggle_btn, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self.ok_btn, QDialogButtonBox.ButtonRole.AcceptRole)
+        layout.addWidget(self.button_box)
 
         self.retranslate_ui()
 

@@ -22,6 +22,8 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import tr
 from atbcmder.ui.utils import _is_dark_mode, lucide_icon
+from atbcmder.core.theme_metrics import font_px
+from atbcmder.ui.theme_binding import accent_fill
 
 
 class PaginationSpinBox(QSpinBox):
@@ -59,7 +61,7 @@ class PaginationCapsule(QFrame):
         self.prev_btn = QPushButton(self)
         self.prev_btn.setObjectName("PaginationPrevBtn")
         self.prev_btn.setFixedSize(24, 22)
-        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.prev_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.prev_btn.setAutoDefault(False)
         self.prev_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.prev_btn.setEnabled(False)
@@ -89,7 +91,7 @@ class PaginationCapsule(QFrame):
         self.next_btn = QPushButton(self)
         self.next_btn.setObjectName("PaginationNextBtn")
         self.next_btn.setFixedSize(24, 22)
-        self.next_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.next_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.next_btn.setAutoDefault(False)
         self.next_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.next_btn.setEnabled(False)
@@ -188,14 +190,14 @@ class PaginationCapsule(QFrame):
                     "  border: 1px solid rgba(255, 255, 255, 0.16);"
                     "  border-radius: 4px;"
                     "  padding: 0px 2px;"
-                    "  font-size: 12px;"
+                    f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  color: #f5f5f7;"
-                    "  selection-background-color: #0a84ff;"
+                    f"  selection-background-color: {accent_fill()};"
                     "  selection-color: #ffffff;"
                     "}"
                     "QSpinBox#PaginationSpin:focus {"
-                    "  border: 1.5px solid #0a84ff;"
+                    f"  border: 1.5px solid {accent_fill()};"
                     "  background-color: #363638;"
                     "}"
                     "QSpinBox#PaginationSpin::up-button, QSpinBox#PaginationSpin::down-button {"
@@ -205,7 +207,7 @@ class PaginationCapsule(QFrame):
                     "}"
                     "QLabel#PaginationTotalLabel {"
                     "  color: #98989d;"
-                    "  font-size: 12px;"
+                    f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  padding-left: 2px;"
                     "  padding-right: 4px;"
@@ -241,14 +243,14 @@ class PaginationCapsule(QFrame):
                     "  border: 1px solid rgba(0, 0, 0, 0.14);"
                     "  border-radius: 4px;"
                     "  padding: 0px 2px;"
-                    "  font-size: 12px;"
+                    f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  color: #1d1d1f;"
-                    "  selection-background-color: #007aff;"
+                    f"  selection-background-color: {accent_fill()};"
                     "  selection-color: #ffffff;"
                     "}"
                     "QSpinBox#PaginationSpin:focus {"
-                    "  border: 1.5px solid #007aff;"
+                    f"  border: 1.5px solid {accent_fill()};"
                     "  background-color: #ffffff;"
                     "}"
                     "QSpinBox#PaginationSpin::up-button, QSpinBox#PaginationSpin::down-button {"
@@ -258,7 +260,7 @@ class PaginationCapsule(QFrame):
                     "}"
                     "QLabel#PaginationTotalLabel {"
                     "  color: #6e6e73;"
-                    "  font-size: 12px;"
+                    f"  font-size: {font_px('footnote')}px;"
                     "  font-weight: 500;"
                     "  padding-left: 2px;"
                     "  padding-right: 4px;"

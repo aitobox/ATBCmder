@@ -230,6 +230,20 @@ def test_network_names_for_mounted_shares() -> None:
     assert network_name("vfs:///Users/me/a.zip/inner.txt", lookup) is None
 
 
+def test_network_names_look_each_folder_up_once() -> None:
+    from atbcmder.core.net_names import network_names
+
+    calls: list[str] = []
+
+    def lookup(path: str):
+        calls.append(path)
+        return ("smbfs", "/Volumes/S", "//nas/S")
+
+    names = network_names(["/Volumes/S/a.txt", "/Volumes/S/b.txt", "/Volumes/S/sub/c.txt"], lookup)
+    assert names == ["smb://nas/S/a.txt", "smb://nas/S/b.txt", "smb://nas/S/sub/c.txt"]
+    assert len(calls) == 2
+
+
 def test_copy_net_names_copies_only_network_files(main_win: MainWindow) -> None:
     from PySide6.QtWidgets import QApplication
 
@@ -753,3 +767,13 @@ def test_plugin_commands_are_wont_port(main_win: MainWindow) -> None:
 def test_no_command_is_a_stub(main_win: MainWindow) -> None:
     infos = main_win.command_registry._commands.values()
     assert sorted(i.id for i in infos if i.status != "implemented") == []
+
+
+def test_closing_the_window_stops_the_console_shell(main_win: MainWindow) -> None:
+    from atbcmder.ui.terminal_widget import TerminalWidget
+
+    with patch.object(TerminalWidget, "start"):
+        main_win.command_registry.execute("cm_ToggleFullscreenConsole")
+    with patch.object(TerminalWidget, "_stop_process") as stop:
+        main_win.close()
+    stop.assert_called()

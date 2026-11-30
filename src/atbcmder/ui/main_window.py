@@ -3372,6 +3372,9 @@ class MainWindow(
         if has_active_operations:
             self._cancel_all_operations()
         self._stop_script_runs()
+        console = getattr(self, "_fullscreen_console", None)
+        if console is not None:
+            console.close()  # stops the shell (cm_ToggleFullscreenConsole)
 
         for calc_attr in ("_active_space_calc", "_active_dir_calc"):
             calc = getattr(self, calc_attr, None)

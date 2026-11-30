@@ -51,3 +51,16 @@ def network_name(path: str, mount: MountInfo = mount_info) -> str | None:
     if fstype == "webdav" and "://" in mounted_from:
         return mounted_from.rstrip("/") + suffix
     return None
+
+
+def network_names(paths: list[str], mount: MountInfo = mount_info) -> list[str]:
+    """Network URLs of *paths* (local ones left out), looking each folder's volume up once."""
+    cache: dict[str, tuple[str, str, str] | None] = {}
+
+    def cached(path: str) -> tuple[str, str, str] | None:
+        folder = os.path.dirname(os.path.abspath(path))
+        if folder not in cache:
+            cache[folder] = mount(path)
+        return cache[folder]
+
+    return [name for name in (network_name(p, cached) for p in paths) if name]

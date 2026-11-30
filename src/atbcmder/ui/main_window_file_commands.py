@@ -527,12 +527,12 @@ class FileCommandsMixin:
 
     def cmd_CopyNetNamesToClip(self) -> None:
         """Copy the network URLs (smb://, nfs://, sftp://...) of the selected files to the clipboard."""
-        from ..core.net_names import network_name
+        from ..core.net_names import network_names
 
         paths = self._get_selected_or_current_paths()
         if not paths:
             return
-        names = [name for name in (network_name(p) for p in paths) if name]
+        names = network_names(paths)
         if not names:
             self._show_panel_message(tr("The selected files are not on a network share."), 4000)
             return

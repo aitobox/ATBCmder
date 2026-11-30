@@ -150,3 +150,88 @@ def test_remove_irrelevant_reports_a_clean_hotlist(main_win: MainWindow, tmp_pat
         main_win.command_registry.execute("cm_OptionsDirectoryHotlist_RemoveIrrelevant")
     info.assert_called_once()
     question.assert_not_called()
+
+
+def test_go_to_next_and_previous_drive_cycle_local_drives(main_win: MainWindow) -> None:
+    combo = main_win.active_panel.drive_combo
+    combo.blockSignals(True)
+    combo.clear()
+    combo.addItem("Macintosh HD", "/")
+    combo.addItem("server", "vfs://sftp://host/")
+    combo.addItem("Home", "/Users")
+    combo.addItem("USB", "/Volumes/USB")
+    combo.setCurrentIndex(0)
+    combo.blockSignals(False)
+    opened: list[int] = []
+    with patch.object(MainWindow, "cmd_OpenDriveByIndex", lambda self, i: (opened.append(i), combo.setCurrentIndex(i))):
+        main_win.command_registry.execute("cm_GoToNextDrive")
+        main_win.command_registry.execute("cm_GoToNextDrive")
+        main_win.command_registry.execute("cm_GoToNextDrive")
+        main_win.command_registry.execute("cm_GoToPrevDrive")
+    assert opened == [2, 3, 0, 3]
+
+
+def test_maximize_panel_toggles_and_restores_the_split(main_win: MainWindow) -> None:
+    calls: list[int] = []
+    with (
+        patch.object(MainWindow, "cmd_PanelsSplitterPerPos", lambda self, pct=50: calls.append(pct)),
+        patch.object(MainWindow, "_current_panel_ratio", lambda self: 0.4),
+    ):
+        main_win._set_active_panel(main_win.right_panel)
+        main_win.command_registry.execute("cm_MaximizePanel")
+        main_win.command_registry.execute("cm_MaximizePanel")
+        main_win._set_active_panel(main_win.left_panel)
+        main_win.command_registry.execute("cm_MaximizePanel")
+    assert calls == [5, 40, 95]
+
+
+def test_move_no_confirm_starts_a_move_to_the_opposite_panel(main_win: MainWindow, tmp_path: Path) -> None:
+    src = tmp_path / "left" / "a.txt"
+    src.write_text("a")
+    with (
+        patch.object(MainWindow, "_get_selected_or_current_paths", return_value=[str(src)]),
+        patch.object(MainWindow, "_start_copy_move_worker") as start,
+        patch("atbcmder.core.transfer_dispatcher.TransferDispatcher.create_worker") as create,
+    ):
+        main_win.command_registry.execute("cm_MoveNoConfirm")
+    assert create.call_args.args[:2] == ([str(src)], str(tmp_path / "right"))
+    assert create.call_args.kwargs["move"] is True
+    start.assert_called_once()
+
+
+def test_move_no_confirm_refuses_the_same_folder(main_win: MainWindow, tmp_path: Path) -> None:
+    src = tmp_path / "right" / "a.txt"
+    src.write_text("a")
+    with (
+        patch.object(MainWindow, "_get_selected_or_current_paths", return_value=[str(src)]),
+        patch.object(MainWindow, "_start_copy_move_worker") as start,
+        patch("atbcmder.ui.main_window.QMessageBox.warning") as warning,
+    ):
+        main_win.command_registry.execute("cm_MoveNoConfirm")
+    start.assert_not_called()
+    warning.assert_called_once()
+
+
+def test_sort_descending_sorts_the_current_column_descending(main_win: MainWindow) -> None:
+    from PySide6.QtCore import Qt
+
+    model = main_win.active_panel.current_model()
+    with patch.object(MainWindow, "_apply_panel_sort") as apply_sort:
+        main_win.command_registry.execute("cm_SortDescending")
+    apply_sort.assert_called_once_with(main_win.active_panel, model._sort_col, Qt.SortOrder.DescendingOrder)
+
+
+def test_sort_toggles_flip_their_settings(main_win: MainWindow) -> None:
+    cfg = main_win._cfg
+    cfg.set("view", "sort_case_sensitive", False)
+    cfg.set("view", "sort_folder_mode", "folders_first")
+    with patch.object(MainWindow, "_resort_all_tabs") as resort:
+        main_win.command_registry.execute("cm_SortCaseSensitive")
+        main_win.command_registry.execute("cm_SortFolderFirst")
+        assert cfg.get("view", "sort_case_sensitive") is True
+        assert cfg.get("view", "sort_folder_mode") == "mixed"
+        main_win.command_registry.execute("cm_SortCaseSensitive")
+        main_win.command_registry.execute("cm_SortFolderFirst")
+    assert cfg.get("view", "sort_case_sensitive") is False
+    assert cfg.get("view", "sort_folder_mode") == "folders_first"
+    assert resort.call_count == 4

@@ -33,11 +33,13 @@ placeholder names. Every stub now has one outcome:
 | `cm_CmdLineInPath` | `cm_AddPathToCmdLine` |
 | `cm_CompareFileEntries` | `cm_CompareContents` |
 | `cm_CopyDetails` | `cm_CopyFileDetailsToClip` |
+| `cm_CopyNoConfirm` | `cm_CopyNoAsk` |
 | `cm_EditPlainText` | `cm_Edit` |
 | `cm_EnableMaximizeWindow` | `cm_MaximizeWindow` |
 | `cm_EnableMinimizeWindow` | `cm_MinimizeWindow` |
 | `cm_EnableRestoreWindow` | `cm_RestoreWindow` |
 | `cm_FileInfo` | `cm_FileProperties` |
+| `cm_FileLink` | `cm_SymLink` |
 | `cm_FileNameColor` | `cm_OptionsColors` |
 | `cm_GotoNextFile` | `cm_GoToNextEntry` |
 | `cm_GotoPrevFile` | `cm_GoToPrevEntry` |
@@ -47,18 +49,27 @@ placeholder names. Every stub now has one outcome:
 | `cm_History_prev` | `cm_ViewHistoryPrev` |
 | `cm_InternalViewer` | `cm_View` |
 | `cm_ListView` | `cm_BriefView` |
+| `cm_LoadTab` | `cm_LoadTabs` |
 | `cm_LogCmdLineParameters` | `cm_DebugShowCommandParameters` |
+| `cm_MarkCopyNames` | `cm_CopyNamesToClip` |
 | `cm_MarkExtension_check` | `cm_MarkCurrentExtension` |
 | `cm_MarkExtension_uncheck` | `cm_UnmarkCurrentExtension` |
 | `cm_MarkMarkGroup` | `cm_MarkPlus` |
 | `cm_NetworkBrowser` | `cm_ManageConnections` |
+| `cm_OpenDrive` | `cm_SrcOpenDrives` |
+| `cm_OpenPathFromHistory` | `cm_DirHistory` |
+| `cm_OpenTab` | `cm_NewTab` |
+| `cm_OperationsLog` | `cm_ViewLogFile` |
 | `cm_OptionsCheckForUpdate` | `cm_CheckForUpdates` |
 | `cm_RefreshNoClear` | `cm_Refresh` |
 | `cm_RenameNoDialog` | `cm_RenameOnly` |
 | `cm_RestoreTabs` | `cm_LoadTabs` |
+| `cm_SaveTab` | `cm_SaveTabs` |
 | `cm_SelectSave` | `cm_SaveSelection` |
 | `cm_SetAllFileProperties` | `cm_SetFileProperties` |
 | `cm_SetBookmarks` | `cm_AddDirToHotlist` |
+| `cm_SetCurDir` | `cm_EditPath` |
+| `cm_SetFileDate` | `cm_SetFileProperties` |
 | `cm_SetHomeDir` | `cm_ChangeDirToHome` |
 | `cm_SetLocale` | `cm_OptionsLanguage` |
 | `cm_SetMarkSelection` | `cm_MarkPlus` |
@@ -74,6 +85,7 @@ placeholder names. Every stub now has one outcome:
 | `cm_ShowNewTabDialog` | `cm_NewTab` |
 | `cm_SplitToFiles` | `cm_FileSpliter` |
 | `cm_SyncDirList` | `cm_SyncDirs` |
+| `cm_SyncSlaveDir` | `cm_TargetEqualSource` |
 | `cm_UI_SetFont` | `cm_OptionsFonts` |
 | `cm_UndoSelection` | `cm_RestoreSelection` |
 | `cm_ViewFileDetails` | `cm_FileProperties` |
@@ -96,6 +108,10 @@ placeholder names. Every stub now has one outcome:
 | `cm_FTPQuickConnect` | Opens the connect dialog with FTP selected. |
 | `cm_GDriveConnect` | Opens the connect dialog with Google Drive selected. |
 | `cm_GDriveDisconnect` | Same, for Google Drive. |
+| `cm_GoToNextDrive` | Opens the next local drive in the active panel's drive list, wrapping around (network entries are skipped so no password prompt appears). |
+| `cm_GoToPrevDrive` | Same, backwards. |
+| `cm_MaximizePanel` | Gives the active panel 95% of the window; running it again restores the previous split. |
+| `cm_MoveNoConfirm` | Moves the selection to the opposite panel without the dialog, overwriting existing files; refuses a move into the same folder. |
 | `cm_OptionsDirectoryHotlist_RemoveIrrelevant` | Lists the hotlist entries whose local folder no longer exists and removes them after confirmation. |
 | `cm_RefreshNetwork` | Reloads saved connections into both drive lists and the Saved Connections menu. |
 | `cm_SambaConnect` | Opens the connect dialog with SMB selected. |
@@ -103,6 +119,9 @@ placeholder names. Every stub now has one outcome:
 | `cm_SFTPConnect` | Opens the connect dialog with SFTP selected. |
 | `cm_SFTPDisconnect` | Same, for SFTP. |
 | `cm_ShowDriveButtons` | Shows or hides the drive bar above both panels (classic header layout). |
+| `cm_SortCaseSensitive` | Toggles case-sensitive name sorting and re-sorts both panels. |
+| `cm_SortDescending` | Sorts the current column in descending order. |
+| `cm_SortFolderFirst` | Toggles between folders first and folders mixed with files, then re-sorts both panels. |
 | `cm_WebDAVConnect` | Opens the connect dialog with WebDAV selected. |
 | `cm_WebDAVDisconnect` | Same, for WebDAV/WebDAVS. |
 | `cm_ZoomReset` | Resets the main font to its default size (14 pt). |
@@ -123,6 +142,7 @@ iCloud, Reveal in Finder and the per-tab option commands).
 
 | Command | Reason |
 |---|---|
+| `cm_ApplyFileCommand` | Not a Double Commander command; type the command in the command line instead. |
 | `cm_ArchiveView` | Not a Double Commander command; opening a file as an archive is DC's cm_OpenArchive (#348). |
 | `cm_CancelCopy` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
 | `cm_CancelFileOperation` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
@@ -147,6 +167,7 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_EditRedo` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
 | `cm_EditUndo` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
 | `cm_ExecuteDOSCommand` | DOS-specific; ATBCmder runs on macOS only. |
+| `cm_ExecuteShellCommand` | Not a Double Commander command; type the command in the command line instead. |
 | `cm_ExpandAll` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_FilenameList` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_FilterByDate` | Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering. |
@@ -159,6 +180,10 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_Index` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_InsertFileEntry` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_Install` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_MarkByAttr` | Not a Double Commander command; cm_MarkPlus selects by wildcard pattern. |
+| `cm_MarkByContent` | Not a Double Commander command; Find Files searches by content. |
+| `cm_MarkByDate` | Not a Double Commander command; cm_MarkPlus selects by wildcard pattern. |
+| `cm_MarkBySize` | Not a Double Commander command; cm_MarkPlus selects by wildcard pattern. |
 | `cm_MatchInSelection` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_MatchPattern` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_MouseOptions` | Not a Double Commander command; the port has no separate mouse settings. |
@@ -167,6 +192,7 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_NextView` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_NoFilter` | Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering. |
 | `cm_Numlock` | Mac keyboards have no Num Lock key. |
+| `cm_OpenTabBarrier` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_OptionsDirectory_SortCheck` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_OptionsMenu` | Not a Double Commander command; the port has no menu settings page. |
 | `cm_OptionsTerminal` | Not a Double Commander command; the port has no terminal settings page. |
@@ -179,6 +205,7 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_QuickFilter_uncheckAll` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_QuickSearch_checkAll` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_QuickSearch_uncheckAll` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_RuntimeProperties` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_SaveCommandLine` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_SaveFilePosition` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_SearchInNext` | Not a Double Commander command and no defined behaviour to port. |
@@ -202,6 +229,8 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_ShowVerticalTabs` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_SortBy` | Not a Double Commander command; use cm_SortByName, cm_SortByExt, cm_SortBySize, cm_SortByDate or cm_SortByAttr. |
 | `cm_SortByByDefault` | Not a Double Commander command; use cm_SortByName, cm_SortByExt, cm_SortBySize, cm_SortByDate or cm_SortByAttr. |
+| `cm_SortByContent` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SortNone` | Not a Double Commander command; panels are always sorted by a column. |
 | `cm_StopCopy` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
 | `cm_StringToFile` | Developer-only placeholder with no user-facing behaviour. |
 | `cm_SyncWithExternal` | Not a Double Commander command and no defined behaviour to port. |

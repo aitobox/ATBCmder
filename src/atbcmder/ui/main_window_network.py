@@ -88,6 +88,31 @@ class NetworkMixin:
             panel.drive_combo.setCurrentIndex(index)
             panel._on_drive_combo_changed(index)
 
+    def cmd_GoToNextDrive(self) -> None:
+        """Open the next local drive in the active panel's drive list (wraps around)."""
+        self._step_drive(1)
+
+    def cmd_GoToPrevDrive(self) -> None:
+        """Open the previous local drive in the active panel's drive list (wraps around)."""
+        self._step_drive(-1)
+
+    def _step_drive(self, step: int) -> None:
+        panel = self.active_panel
+        combo = getattr(panel, "drive_combo", None) if panel else None
+        if combo is None:
+            return
+        # Network entries may prompt for a password, so cycling stays on local volumes.
+        drives = [i for i in range(combo.count()) if combo.itemData(i) and "://" not in str(combo.itemData(i))]
+        if not drives:
+            return
+        current = combo.currentIndex()
+        if current in drives:
+            target = drives[(drives.index(current) + step) % len(drives)]
+        else:
+            later = [i for i in drives if (i > current if step > 0 else i < current)]
+            target = (later[0] if step > 0 else later[-1]) if later else drives[0 if step > 0 else -1]
+        self.cmd_OpenDriveByIndex(target)
+
     def cmd_SrcOpenDrives(self) -> None:
         """Show drives popup for active panel."""
         panel = self.active_panel

@@ -2699,23 +2699,36 @@ class MainWindow(
         self._op_dialog.exec()
 
     def cmd_CopyNoAsk(self) -> None:
+        self._transfer_to_opposite_without_dialog(move=False)
+
+    def cmd_MoveNoConfirm(self) -> None:
+        """Move the selection to the opposite panel without the dialog, overwriting existing files."""
+        self._transfer_to_opposite_without_dialog(move=True)
+
+    def _transfer_to_opposite_without_dialog(self, move: bool) -> None:
         sources = self._get_selected_or_current_paths()
         dest = self._opposite_panel().current_model().current_path
+        title = tr("Move") if move else tr("Copy")
         if dest.startswith("search://"):
             # A search tab is a virtual listing, not a directory (issue #230).
-            QMessageBox.warning(self, tr("Copy"), tr("Cannot copy into search results. Choose a real folder as the target."))
+            QMessageBox.warning(self, title, tr("Cannot copy into search results. Choose a real folder as the target."))
             return
         if sources and dest:
             is_vfs = any(s.startswith("vfs://") for s in sources) or dest.startswith("vfs://") or "://" in dest
+            if move and not is_vfs and all(
+                os.path.normpath(os.path.dirname(s)) == os.path.normpath(dest) for s in sources
+            ):
+                QMessageBox.warning(self, title, tr("The source and target folders are the same."))
+                return
             if is_vfs:
                 from ..core.stream_copy_worker import StreamCopyWorker
-                worker = StreamCopyWorker(sources, dest, is_move=False)
+                worker = StreamCopyWorker(sources, dest, is_move=move)
             else:
                 from ..core.transfer_dispatcher import TransferDispatcher
                 from ..core.copy_options import CopyOptions, ConflictMode
                 opts = CopyOptions(conflict_file=ConflictMode.OVERWRITE)
-                worker = TransferDispatcher.create_worker(sources, dest, move=False, options=opts)
-            self._start_copy_move_worker(worker, tr("Copy Progress"))
+                worker = TransferDispatcher.create_worker(sources, dest, move=move, options=opts)
+            self._start_copy_move_worker(worker, tr("Move") if move else tr("Copy Progress"))
 
     def cmd_CopySamePanel(self) -> None:
         sources = self._get_selected_or_current_paths()

@@ -21,7 +21,6 @@ _COMMANDS = [
     ("cm_CompareFiles", "Compare files by content", ['Meta+Shift+F12'], "Main", "document-compare"),
     ("cm_CompareByContent", "Compare by content", [], "Main", "document-compare"),
     ("cm_FileDiff", "Compare files", [], "Main", "document-compare"),
-    ("cm_RuntimeProperties", "Runtime properties", [], "Main", ""),
     ("cm_OperationsLog", "Show operations log", [], "Main", ""),
     ("cm_ShowSysInfo", "Show system info", [], "Main", ""),
     ("cm_RunTerm", "Run Terminal", ['Ctrl+J'], "Main", "utilities-terminal"),

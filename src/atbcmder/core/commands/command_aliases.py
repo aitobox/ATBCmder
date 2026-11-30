@@ -34,6 +34,9 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_RenameNoDialog": "cm_RenameOnly",
     "cm_ShowMoveDialog": "cm_Move",
     "cm_SplitToFiles": "cm_FileSpliter",
+    "cm_CopyNoConfirm": "cm_CopyNoAsk",
+    "cm_SetFileDate": "cm_SetFileProperties",
+    "cm_MarkCopyNames": "cm_CopyNamesToClip",
     # Panel / navigation
     "cm_ChangePanelRoot": "cm_ChangeDirToRoot",
     "cm_CmdLineInPath": "cm_AddPathToCmdLine",
@@ -48,6 +51,10 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_SetPathFromHistory": "cm_DirHistory",
     "cm_SetPathFromPanel": "cm_TargetEqualSource",
     "cm_ShowFilter": "cm_QuickFilter",
+    "cm_OpenDrive": "cm_SrcOpenDrives",
+    "cm_OpenPathFromHistory": "cm_DirHistory",
+    "cm_SetCurDir": "cm_EditPath",
+    "cm_SyncSlaveDir": "cm_TargetEqualSource",
     # Mark
     "cm_MarkExtension_check": "cm_MarkCurrentExtension",
     "cm_MarkExtension_uncheck": "cm_UnmarkCurrentExtension",
@@ -69,10 +76,15 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_EnableRestoreWindow": "cm_RestoreWindow",
     "cm_RestoreTabs": "cm_LoadTabs",
     "cm_ShowNewTabDialog": "cm_NewTab",
+    "cm_OpenTab": "cm_NewTab",
+    "cm_LoadTab": "cm_LoadTabs",
+    "cm_SaveTab": "cm_SaveTabs",
     # Operations / tools
     "cm_AllFileOperations": "cm_OperationsViewer",
     "cm_LogCmdLineParameters": "cm_DebugShowCommandParameters",
     "cm_SyncDirList": "cm_SyncDirs",
+    "cm_FileLink": "cm_SymLink",
+    "cm_OperationsLog": "cm_ViewLogFile",
     # Network
     "cm_NetworkBrowser": "cm_ManageConnections",
     # Configuration
@@ -197,4 +209,15 @@ WONT_PORT: dict[str, str] = {
     "cm_ArchiveView": "Not a Double Commander command; opening a file as an archive is DC's cm_OpenArchive (#348).",
     "cm_ShowMenuBar": "Not a Double Commander command; the macOS menu bar cannot be hidden by an app.",
     "cm_TwoDrives": _NOT_DC,
+    # Panel, Window, File, Mark, Sort and Operations group (#322)
+    "cm_OpenTabBarrier": _NOT_DC,
+    "cm_ApplyFileCommand": "Not a Double Commander command; type the command in the command line instead.",
+    "cm_ExecuteShellCommand": "Not a Double Commander command; type the command in the command line instead.",
+    "cm_MarkByAttr": "Not a Double Commander command; cm_MarkPlus selects by wildcard pattern.",
+    "cm_MarkByContent": "Not a Double Commander command; Find Files searches by content.",
+    "cm_MarkByDate": "Not a Double Commander command; cm_MarkPlus selects by wildcard pattern.",
+    "cm_MarkBySize": "Not a Double Commander command; cm_MarkPlus selects by wildcard pattern.",
+    "cm_SortByContent": _NOT_DC,
+    "cm_SortNone": "Not a Double Commander command; panels are always sorted by a column.",
+    "cm_RuntimeProperties": _NOT_DC,
 }

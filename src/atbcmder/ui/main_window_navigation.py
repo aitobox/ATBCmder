@@ -470,6 +470,26 @@ class NavigationMixin:
                     self.panels_layout.setStretch(2, int((1 - ratio) * 1000))
                 self.middle_toolbar_bar.panel_ratio_changed.emit(ratio)
 
+    def cmd_MaximizePanel(self) -> None:
+        """Give the active panel almost the whole window; run it again to restore the split."""
+        saved = getattr(self, "_ratio_before_maximize", None)
+        if saved is not None:
+            self._ratio_before_maximize = None
+            self.cmd_PanelsSplitterPerPos(int(round(saved * 100)))
+            return
+        self._ratio_before_maximize = self._current_panel_ratio()
+        self.cmd_PanelsSplitterPerPos(95 if self.active_panel is self.left_panel else 5)
+
+    def _current_panel_ratio(self) -> float:
+        """Share of the window the left (or top) panel takes now."""
+        if hasattr(self, "splitter"):
+            sizes = self.splitter.sizes()
+            if sum(sizes) > 0:
+                return sizes[0] / sum(sizes)
+        elif hasattr(self, "middle_toolbar_bar"):
+            return float(self.middle_toolbar_bar.get_ratio())
+        return float(self._cfg.get("window", "panel_ratio", default=0.5) or 0.5)
+
     @stub_command
     def cmd_Benchmark(self) -> None: pass
     @stub_command

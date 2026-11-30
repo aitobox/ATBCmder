@@ -593,3 +593,129 @@ def test_eject_leaves_the_volume_and_offers_force_when_busy(main_win: MainWindow
         qtbot.waitUntil(lambda: calls == [False, True] and not main_win._eject_threads, timeout=5000)
     ask.assert_called_once()
     assert "ejected" in message.call_args.args[0]
+
+
+# --- #351 Commands missing from the registry ----------------------------------------------
+
+_DC_ONLY_IDS = (
+    "cm_AddToStash", "cm_RemoveFromStash", "cm_EmptyStash", "cm_AirDrop", "cm_Share", "cm_OpeniCloud",
+    "cm_RevealInSystemFileManager", "cm_SetTabOptionDirsInNewTab", "cm_SetTabOptionPathLocked",
+    "cm_SetTabOptionPathResets", "cm_SetAllTabsOptionNormal", "cm_SetAllTabsOptionDirsInNewTab",
+    "cm_SetAllTabsOptionPathLocked", "cm_SetAllTabsOptionPathResets",
+)
+
+
+def test_dc_commands_are_registered(main_win: MainWindow) -> None:
+    _assert_implemented(main_win, *_DC_ONLY_IDS)
+    for cmd_id in _DC_ONLY_IDS:
+        assert main_win.command_registry.get_info(cmd_id).category != "Misc", cmd_id
+
+
+def test_stash_links_files_and_never_deletes_them(tmp_path: Path) -> None:
+    from atbcmder.core import stash
+
+    stash_dir = tmp_path / "stash"
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    first, second = tmp_path / "a" / "doc.txt", tmp_path / "b" / "doc.txt"
+    first.write_text("1")
+    second.write_text("2")
+
+    added = stash.add(str(stash_dir), [str(first), str(second), str(first), "vfs://sftp://h/x", str(tmp_path / "gone")])
+    assert added.done == [str(first), str(second)]
+    assert sorted(p.name for p in stash_dir.iterdir()) == ["doc (2).txt", "doc.txt"]
+    assert (stash_dir / "doc.txt").resolve() == first
+
+    (stash_dir / "real.txt").write_text("someone put a real file here")
+    removed = stash.remove(str(stash_dir), [str(stash_dir / "doc.txt"), str(stash_dir / "real.txt"), str(first)])
+    assert removed.done == [str(stash_dir / "doc.txt")]
+    assert first.exists()
+
+    cleared = stash.clear(str(stash_dir))
+    assert cleared.done == [str(stash_dir / "doc (2).txt")]
+    assert sorted(p.name for p in stash_dir.iterdir()) == ["real.txt"]
+    assert first.exists() and second.exists()
+
+
+def test_stash_commands(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    stash_dir = tmp_path / "cfg" / "stash"
+    target = tmp_path / "left" / "keep.txt"
+    target.write_text("k")
+    with (
+        patch.object(MainWindow, "_stash_dir", return_value=stash_dir),
+        patch.object(MainWindow, "_get_selected_or_current_paths", return_value=[str(target)]),
+        patch.object(MainWindow, "_show_panel_message") as message,
+    ):
+        main_win.command_registry.execute("cm_AddToStash")
+        assert (stash_dir / "keep.txt").is_symlink()
+        main_win.command_registry.execute("cm_AddToStash")
+        assert "already" in message.call_args.args[0]
+        main_win.command_registry.execute("cm_RemoveFromStash")  # not in the stash: refused
+        assert (stash_dir / "keep.txt").is_symlink()
+        main_win.command_registry.execute("cm_EmptyStash")
+        assert list(stash_dir.iterdir()) == []
+        main_win.command_registry.execute("cm_EmptyStash")
+        assert "empty" in message.call_args.args[0]
+    assert target.exists()
+
+
+def test_share_and_airdrop_report_unavailable_services(main_win: MainWindow, tmp_path: Path) -> None:
+    target = tmp_path / "left" / "a.txt"
+    target.write_text("a")
+    with (
+        patch.object(MainWindow, "_get_selected_or_current_paths", return_value=[str(target)]),
+        patch("atbcmder.platform.macos_share.show_share_picker", return_value=False) as picker,
+        patch("atbcmder.platform.macos_share.send_via_airdrop", return_value=False) as airdrop,
+        patch.object(MainWindow, "_show_panel_message") as message,
+    ):
+        main_win.command_registry.execute("cm_Share")
+        main_win.command_registry.execute("cm_AirDrop")
+    assert picker.call_args.args[0] == [str(target)]
+    assert airdrop.call_args.args[0] == [str(target)]
+    assert message.call_count == 2
+
+    with (
+        patch.object(MainWindow, "_get_selected_or_current_paths", return_value=["vfs://sftp://h/a"]),
+        patch("atbcmder.platform.macos_share.send_via_airdrop") as airdrop,
+        patch.object(MainWindow, "_show_panel_message"),
+    ):
+        main_win.command_registry.execute("cm_AirDrop")
+    airdrop.assert_not_called()
+
+
+def test_open_icloud_and_reveal(main_win: MainWindow, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    home = tmp_path / "home"
+    icloud = home / "Library" / "Mobile Documents" / "com~apple~CloudDocs"
+    with (
+        patch.object(MainWindow, "_get_selected_or_current_paths", return_value=[]),
+        patch.object(MainWindow, "_reveal_in_finder") as reveal,
+    ):
+        main_win.command_registry.execute("cm_RevealInSystemFileManager")
+    reveal.assert_called_once_with([str(tmp_path / "left")])
+
+    monkeypatch.setattr("atbcmder.ui.main_window_navigation.expand_user", lambda p: p.replace("~", str(home), 1))
+    with patch.object(MainWindow, "_show_panel_message") as message:
+        main_win.command_registry.execute("cm_OpeniCloud")
+    message.assert_called_once()
+    icloud.mkdir(parents=True)
+    tabs = len(main_win.active_panel.tabs)
+    main_win.command_registry.execute("cm_OpeniCloud")
+    assert len(main_win.active_panel.tabs) == tabs + 1
+
+
+def test_tab_option_aliases_and_all_tabs_options(main_win: MainWindow) -> None:
+    with patch.object(MainWindow, "cmd_SetTabOptionLockNoNavigation") as locked:
+        main_win.command_registry.execute("cm_SetTabOptionPathLocked")
+    locked.assert_called_once()
+
+    main_win.left_panel.add_tab(main_win.left_panel.current_model().current_path)
+    main_win.command_registry.execute("cm_SetAllTabsOptionPathLocked")
+    assert {t.lock_mode for t in main_win.left_panel.tabs} == {"locked_no_nav"}
+    assert {t.lock_mode for t in main_win.right_panel.tabs} == {"normal"}
+    main_win.command_registry.execute("cm_SetAllTabsOptionDirsInNewTab", "side=both")
+    assert {t.lock_mode for p in (main_win.left_panel, main_win.right_panel) for t in p.tabs} == {"locked"}
+    main_win.command_registry.execute("cm_SetAllTabsOptionPathResets", "RightTabs")
+    assert {t.lock_mode for t in main_win.right_panel.tabs} == {"locked_with_subdirs"}
+    main_win.command_registry.execute("cm_SetAllTabsOptionNormal", "side=inactive")
+    assert {t.lock_mode for t in main_win.right_panel.tabs} == {"normal"}
+    assert {t.lock_mode for t in main_win.left_panel.tabs} == {"locked"}

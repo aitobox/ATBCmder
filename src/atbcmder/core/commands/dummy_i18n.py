@@ -504,6 +504,17 @@ tr("Show/Hide Toolbar")
 tr("Hash Benchmark")
 tr("Toggle Full-Window Terminal")
 tr("Eject Volume")
+tr("Add to Stash")
+tr("Remove from Stash")
+tr("Empty Stash")
+tr("Share...")
+tr("AirDrop...")
+tr("Reveal in Finder")
+tr("Open iCloud Drive")
+tr("Unlock All Tabs")
+tr("Lock All Tabs")
+tr("Lock All Tabs, No Folder Changes")
+tr("Lock All Tabs, Folder Changes Allowed")
 
 # Strings translated through a variable outside the command registry.
 # Hotkey editor fallback name for cm_DuplicateTab, which has no description.

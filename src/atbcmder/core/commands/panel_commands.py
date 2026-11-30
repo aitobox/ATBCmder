@@ -53,6 +53,7 @@ _COMMANDS = [
     ("cm_FocusTreeView", "Focus Folder Tree", [], "Main", ""),
     ("cm_SwitchIgnoreList", "Toggle Ignore List", [], "Main", ""),
     ("cm_Eject", "Eject Volume", [], "Main", ""),
+    ("cm_OpeniCloud", "Open iCloud Drive", [], "Main", ""),
 ]
 
 

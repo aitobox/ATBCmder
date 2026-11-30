@@ -173,13 +173,114 @@ class NavigationMixin:
         cfg.save()
         self._show_panel_message(tr("Removed the missing folders from the Directory Hotlist."), 4000)
 
+    def _stash_dir(self) -> Path:
+        return Path(self._cfg.get("config", "config_dir", default=expand_user("~/.config/atbcmder"))) / "stash"
+
     def cmd_OpenStash(self) -> None:
         """Open the stash directory (temporary file holding area) in active panel."""
-        stash_dir = Path(self._cfg.get("config", "config_dir", default=expand_user("~/.config/atbcmder"))) / "stash"
+        stash_dir = self._stash_dir()
         stash_dir.mkdir(parents=True, exist_ok=True)
         model = self.active_panel.current_model()
         if model:
             model.navigate_to(str(stash_dir))
+
+    def _in_stash(self) -> bool:
+        model = self.active_panel.current_model() if self.active_panel else None
+        return bool(model) and os.path.normpath(model.current_path) == os.path.normpath(str(self._stash_dir()))
+
+    def _report_stash(self, result, done_msg: str) -> None:
+        if result.errors:
+            QMessageBox.warning(self, tr("Stash"), "\n".join(result.errors))
+        elif result.done:
+            self._show_panel_message(done_msg, 3000)
+        if self._in_stash():
+            self.active_panel.current_model().refresh()
+
+    def cmd_AddToStash(self) -> None:
+        """Keep a reference (a link) to the selected files in the stash; the files stay where they are."""
+        from ..core import stash
+
+        if self._in_stash():
+            return
+        paths = self._get_selected_or_current_paths()
+        local = [p for p in paths if "://" not in p]
+        if not local:
+            if paths:
+                self._show_panel_message(tr("Only files on this Mac can be stashed."), 3000)
+            return
+        result = stash.add(str(self._stash_dir()), local)
+        if not result.done and not result.errors:
+            self._show_panel_message(tr("These files are already in the stash."), 3000)
+            return
+        self._report_stash(result, tr("Added to the stash."))
+
+    def cmd_RemoveFromStash(self) -> None:
+        """Remove the selected references from the stash (open it first); the files themselves stay."""
+        from ..core import stash
+
+        if not self._in_stash():
+            self._show_panel_message(tr("Open the stash first."), 3000)
+            return
+        result = stash.remove(str(self._stash_dir()), self._get_selected_or_current_paths())
+        self._report_stash(result, tr("Removed from the stash."))
+
+    def cmd_EmptyStash(self) -> None:
+        """Remove every reference from the stash; the files themselves stay."""
+        from ..core import stash
+
+        result = stash.clear(str(self._stash_dir()))
+        if not result.done and not result.errors:
+            self._show_panel_message(tr("The stash is already empty."), 3000)
+            return
+        self._report_stash(result, tr("Removed from the stash."))
+
+    def _local_selection(self) -> list[str]:
+        return [p for p in self._get_selected_or_current_paths() if p and "://" not in p and os.path.lexists(p)]
+
+    def cmd_Share(self) -> None:
+        """Share the selected files with the macOS Share menu (Mail, Messages, AirDrop...)."""
+        from ..platform.macos_share import show_share_picker
+
+        paths = self._local_selection()
+        if not paths:
+            self._show_panel_message(tr("Select files on this Mac to share."), 3000)
+            return
+        view = self.active_panel.current_view()
+        index = view.currentIndex() if view is not None else None
+        rect = view.visualRect(index) if index is not None and index.isValid() else None
+        point = view.viewport().mapTo(self, rect.center()) if rect is not None else self.rect().center()
+        if not show_share_picker(paths, int(self.winId()), point.x(), point.y()):
+            self._show_panel_message(tr("Sharing is not available."), 3000)
+
+    def cmd_AirDrop(self) -> None:
+        """Send the selected files with AirDrop."""
+        from ..platform.macos_share import send_via_airdrop
+
+        paths = self._local_selection()
+        if not paths:
+            self._show_panel_message(tr("Select files on this Mac to send."), 3000)
+            return
+        if not send_via_airdrop(paths):
+            self._show_panel_message(tr("AirDrop is not available. Check that Wi-Fi and Bluetooth are on."), 4000)
+
+    def cmd_OpeniCloud(self) -> None:
+        """Open iCloud Drive in a new tab of the active panel."""
+        path = expand_user("~/Library/Mobile Documents/com~apple~CloudDocs")
+        if not os.path.isdir(path):
+            self._show_panel_message(tr("iCloud Drive is not turned on for this Mac."), 4000)
+            return
+        if self.active_panel is not None:
+            self.active_panel.add_tab(path)
+
+    def cmd_RevealInSystemFileManager(self) -> None:
+        """Show the selected files in Finder (the current folder when nothing is selected)."""
+        paths = self._local_selection()
+        if not paths:
+            model = self.active_panel.current_model() if self.active_panel else None
+            current = model.current_path if model else ""
+            paths = [current] if current and "://" not in current else []
+        if paths:
+            self._reveal_in_finder(paths)
 
     def cmd_ViewHistory(self) -> None:
         """Show navigation history popup (same as DirHistory)."""

@@ -558,6 +558,44 @@ class PanelCommandsMixin:
         """Fully lock current tab — directory changes are refused."""
         self._set_current_tab_lock_mode("locked_no_nav")
 
+    def _panels_for_tab_params(self, params: tuple[str, ...]) -> list:
+        """Panels named by DC's ``side=`` (left, right, active, inactive, both) or legacy ``LeftTabs``... words."""
+        from ..core.command_params import param_value
+
+        first = params[0] if params else ""
+        if first and "=" not in first:
+            side = {"LeftTabs": "left", "RightTabs": "right", "InactiveTabs": "inactive", "BothTabs": "both"}.get(first, "active")
+        else:
+            side = param_value(params, "side") or "active"
+        panels = {
+            "left": [self.left_panel],
+            "right": [self.right_panel],
+            "inactive": [self._opposite_panel()],
+            "both": [self.left_panel, self.right_panel],
+        }.get(side, [self.active_panel])
+        return [p for p in panels if p is not None]
+
+    def _set_all_tabs_lock_mode(self, mode: str, params: tuple[str, ...]) -> None:
+        for panel in self._panels_for_tab_params(params):
+            for index in range(len(panel.tabs)):
+                panel.set_tab_lock_mode(index, mode)
+
+    def cmd_SetAllTabsOptionNormal(self, *params: str) -> None:
+        """Unlock every tab of the active panel (DC ``side=`` picks left, right, inactive or both)."""
+        self._set_all_tabs_lock_mode("normal", params)
+
+    def cmd_SetAllTabsOptionDirsInNewTab(self, *params: str) -> None:
+        """Lock every tab so that folder changes open in a new tab."""
+        self._set_all_tabs_lock_mode("locked", params)
+
+    def cmd_SetAllTabsOptionPathLocked(self, *params: str) -> None:
+        """Lock every tab and refuse folder changes."""
+        self._set_all_tabs_lock_mode("locked_no_nav", params)
+
+    def cmd_SetAllTabsOptionPathResets(self, *params: str) -> None:
+        """Lock every tab, allowing folder changes that reset to the tab's folder."""
+        self._set_all_tabs_lock_mode("locked_with_subdirs", params)
+
     def cmd_ToggleLockTab(self) -> None:
         """Toggle lock state of current tab: unlocked -> locked, any locked mode -> normal."""
         from ..core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NORMAL

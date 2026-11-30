@@ -51,6 +51,12 @@ _COMMANDS = [
     ("cm_OpenArchive", "Open Archive", [], "Main", ""),
     ("cm_TransferLeft", "Transfer to Left Panel", [], "Main", ""),
     ("cm_TransferRight", "Transfer to Right Panel", [], "Main", ""),
+    ("cm_AddToStash", "Add to Stash", [], "Main", ""),
+    ("cm_RemoveFromStash", "Remove from Stash", [], "Main", ""),
+    ("cm_EmptyStash", "Empty Stash", [], "Main", ""),
+    ("cm_Share", "Share...", [], "Main", ""),
+    ("cm_AirDrop", "AirDrop...", [], "Main", ""),
+    ("cm_RevealInSystemFileManager", "Reveal in Finder", [], "Main", ""),
 ]
 
 

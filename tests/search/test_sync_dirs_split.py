@@ -1,7 +1,7 @@
 """Guards the split of ``ui/sync_dirs_dlg.py`` (issue #130) and the move of its workers to ``core/``.
 
-``sync_dirs_dlg`` must keep re-exporting the names that moved to ``core.sync_dirs_common``,
-``core.sync_dirs_workers``, ``ui.sync_dirs_common`` and ``ui.sync_dirs_subdialogs`` as the
+``sync_dirs_dlg`` must keep re-exporting the names that moved to ``core.sync_dirs_common``, the
+worker classes in ``core.sync_dirs_workers``, ``ui.sync_dirs_common`` and ``ui.sync_dirs_subdialogs`` as the
 *same objects*, so legacy imports and class-level monkeypatching still work. The ``core``
 modules must stay free of widget code.
 """
@@ -28,9 +28,7 @@ def _top_level_names(module) -> list[str]:
     return names
 
 
-@pytest.mark.parametrize(
-    "module", [core_sync_dirs_common, sync_dirs_common, sync_dirs_workers, sync_dirs_subdialogs]
-)
+@pytest.mark.parametrize("module", [core_sync_dirs_common, sync_dirs_common, sync_dirs_subdialogs])
 def test_sync_dirs_dlg_reexports_every_moved_name(module) -> None:
     names = _top_level_names(module)
     assert names, module.__name__
@@ -42,6 +40,8 @@ def test_split_modules_own_their_classes() -> None:
     assert sync_dirs_dlg.SyncDirsDialog.__module__ == "atbcmder.ui.sync_dirs_dlg"
     assert sync_dirs_dlg.SyncCompareWorker.__module__ == "atbcmder.core.sync_dirs_workers"
     assert sync_dirs_dlg.SyncExecuteWorker.__module__ == "atbcmder.core.sync_dirs_workers"
+    assert sync_dirs_dlg.SyncCompareWorker is sync_dirs_workers.SyncCompareWorker
+    assert sync_dirs_dlg.SyncExecuteWorker is sync_dirs_workers.SyncExecuteWorker
     assert sync_dirs_dlg.SyncErrorsDialog.__module__ == "atbcmder.ui.sync_dirs_subdialogs"
     assert sync_dirs_dlg.SyncDiffItem.__module__ == "atbcmder.core.sync_dirs_common"
     assert sync_dirs_dlg.SyncTableWidgetItem.__module__ == "atbcmder.ui.sync_dirs_common"

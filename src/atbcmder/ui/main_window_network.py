@@ -5,11 +5,15 @@ Split out of ``main_window.py`` (issue #130).
 """
 from __future__ import annotations
 
+from PySide6.QtCore import QThread, Signal
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMessageBox
 
+from ..core import volume_eject
+
 from ..core.i18n import safe_tr, tr
 from ..utils.path_utils import real_home
+from ..utils.qt_utils import delete_thread_when_finished
 from .main_window_support import _safe_delete_later
 
 # Protocol family -> (display name, URL schemes). Display names are product names, not translated.
@@ -20,6 +24,21 @@ _PROTOCOL_FAMILIES: dict[str, tuple[str, tuple[str, ...]]] = {
     "webdav": ("WebDAV", ("webdav", "webdavs")),
     "gdrive": ("Google Drive", ("gdrive",)),
 }
+
+
+class _EjectThread(QThread):
+    """Run ``diskutil`` for :func:`volume_eject.eject` off the GUI thread."""
+
+    done = Signal(bool, str)
+
+    def __init__(self, volume: volume_eject.Volume, force: bool) -> None:
+        super().__init__()
+        self.volume = volume
+        self.force = force
+
+    def run(self) -> None:
+        ok, message = volume_eject.eject(self.volume, self.force)
+        self.done.emit(ok, message)
 
 
 class NetworkMixin:
@@ -87,6 +106,61 @@ class NetworkMixin:
         if panel and 0 <= index < panel.drive_combo.count():
             panel.drive_combo.setCurrentIndex(index)
             panel._on_drive_combo_changed(index)
+
+    def cmd_Eject(self) -> None:
+        """Eject (or, for a network share, unmount) the volume the active panel shows."""
+        model = self.active_panel.current_model() if self.active_panel else None
+        path = model.current_path if model else ""
+        volume = volume_eject.ejectable_volume(path)
+        if volume is None:
+            self._show_panel_message(tr("This folder is not on a volume that can be ejected."), 4000)
+            return
+        self._start_eject(volume, force=False)
+
+    def _start_eject(self, volume: volume_eject.Volume, force: bool) -> None:
+        threads: set[_EjectThread] | None = getattr(self, "_eject_threads", None)
+        if threads is None:
+            threads = self._eject_threads = set()
+        if any(t.volume == volume for t in threads):
+            return
+        # Leave the volume first, or ATBCmder's own folder watchers keep it busy.
+        home = real_home()
+        for panel in (self.left_panel, self.right_panel):
+            for model in panel.all_models() if panel else []:
+                if volume_eject.is_on_volume(model.current_path, volume):
+                    model.navigate_to(home)
+        thread = _EjectThread(volume, force)
+        thread.done.connect(lambda ok, message, t=thread: self._on_eject_done(t, ok, message))
+        threads.add(thread)
+        self._show_panel_message(safe_tr("Ejecting %s...", volume.name), 3000)
+        thread.start()
+
+    def _on_eject_done(self, thread: _EjectThread, ok: bool, message: str) -> None:
+        getattr(self, "_eject_threads", set()).discard(thread)
+        delete_thread_when_finished(thread)
+        volume = thread.volume
+        if ok:
+            self._show_panel_message(safe_tr("%s was ejected. You can remove it now.", volume.name), 5000)
+            return
+        if thread.force:
+            QMessageBox.warning(
+                self, tr("Eject"), safe_tr("Could not eject %s:\n\n%s", volume.name, message or tr("Unknown error"))
+            )
+            return
+        answer = QMessageBox.question(
+            self,
+            tr("Eject"),
+            safe_tr(
+                "Could not eject %s, probably because a program is using it:\n\n%s\n\n"
+                "Force the eject? Programs with open files on it may lose unsaved changes.",
+                volume.name,
+                message or tr("Unknown error"),
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer == QMessageBox.StandardButton.Yes:
+            self._start_eject(volume, force=True)
 
     def cmd_GoToNextDrive(self) -> None:
         """Open the next local drive in the active panel's drive list (wraps around)."""

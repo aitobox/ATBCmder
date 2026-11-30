@@ -8,9 +8,9 @@ from __future__ import annotations
 import os
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QMessageBox, QInputDialog
+from PySide6.QtWidgets import QApplication, QMessageBox, QInputDialog
 
-from ..core.cmd_registry import stub_command
+from ..core.command_params import bool_value, param_value
 from ..core.i18n import tr
 from ..utils.path_utils import expand_path, real_home
 from .image_viewer import is_image_file
@@ -161,9 +161,20 @@ class PanelCommandsMixin:
     def cmd_FocusSwap(self) -> None:
         self.toggle_panel_focus()
 
-    @stub_command
     def cmd_FocusTreeView(self) -> None:
-        pass  # Stub: Tree view is not implemented yet
+        """Move the focus between the folder tree and the file list of the active panel."""
+        tab = self.active_panel.current_tab() if self.active_panel else None
+        if tab is None:
+            return
+        if tab.get_tree_mode() != "split":
+            self._show_panel_message(tr("Show the folder tree beside the files first: Show > Tree View (Split)."), 4000)
+            return
+        tree = tab.tree_view
+        focused = QApplication.focusWidget()
+        if focused is not None and (focused is tree or tree.isAncestorOf(focused)):
+            tab.view.setFocus()
+        else:
+            tree.setFocus()
 
     def cmd_Exchange(self) -> None:
         if not self.left_panel or not self.right_panel:
@@ -253,10 +264,70 @@ class PanelCommandsMixin:
         """Alias for cmd_ReverseOrder."""
         self.cmd_ReverseOrder()
 
-    @stub_command
-    def cmd_SetSortMode(self) -> None: pass
-    @stub_command
-    def cmd_UniversalSingleDirectSort(self) -> None: pass
+    def cmd_SetSortMode(self, *params: str) -> None:
+        """Change the global sort settings from DC ``key=value`` parameters and re-sort.
+
+        Keys (as in DC's ``cm_SetSortMode``): ``casesensitivity`` (notsensitive, locale,
+        charvalue), ``foldermode`` (nameshowfirst, likefileshowfirst, likefile),
+        ``natural`` and ``special`` (booleans), ``newfiles`` (top, topafterdirectories,
+        sortedposition, bottom) and ``updatedfiles`` (nochange, sameasnewfiles,
+        sortedposition). Unknown values are ignored, like DC does.
+        """
+        cfg = self._cfg
+        case = param_value(params, "casesensitivity")
+        if case in ("notsensitive", "locale"):
+            cfg.set("view", "sort_case_sensitive", False)
+        elif case == "charvalue":
+            cfg.set("view", "sort_case_sensitive", True)
+        folder_mode = {
+            "nameshowfirst": "folders_first",
+            "likefileshowfirst": "folders_first",
+            "likefile": "mixed",
+        }.get(param_value(params, "foldermode") or "")
+        if folder_mode:
+            cfg.set("view", "sort_folder_mode", folder_mode)
+        for key, cfg_key in (("natural", "sort_natural"), ("special", "sort_special")):
+            state = bool_value(param_value(params, key))
+            if state is not None:
+                cfg.set("view", cfg_key, state)
+        new_files = {
+            "top": "top",
+            "topafterdirectories": "top",
+            "sortedposition": "sorted",
+            "bottom": "bottom",
+        }.get(param_value(params, "newfiles") or "")
+        if new_files:
+            cfg.set("view", "new_files_position", new_files)
+        updated = param_value(params, "updatedfiles")
+        if updated == "nochange":
+            cfg.set("view", "updated_files_position", "no_change")
+        elif updated == "sameasnewfiles":
+            # The port's "updated files" setting has no sorted position: keep it unchanged then.
+            same = cfg.get("view", "new_files_position", default="sorted")
+            if same in ("top", "bottom"):
+                cfg.set("view", "updated_files_position", same)
+        cfg.save()
+        self._resort_all_tabs()
+
+    def cmd_UniversalSingleDirectSort(self, *params: str) -> None:
+        """Sort one panel by one column (DC ``panel=``, ``column=`` and ``order=`` parameters).
+
+        Defaults: the active panel, the name column, ascending. ``panel`` is active,
+        inactive, left or right; ``column`` is name, ext, size or datetime; ``order`` is
+        ascending or descending.
+        """
+        panel = {
+            "inactive": self._opposite_panel(),
+            "left": self.left_panel,
+            "right": self.right_panel,
+        }.get(param_value(params, "panel") or "", self.active_panel)
+        column = {"ext": 1, "size": 2, "datetime": 3}.get(param_value(params, "column") or "", 0)
+        order = (
+            Qt.SortOrder.DescendingOrder
+            if param_value(params, "order") == "descending"
+            else Qt.SortOrder.AscendingOrder
+        )
+        self._apply_panel_sort(panel, column, order)
 
     # Panel-specific sorting commands
     def cmd_LeftSortByName(self) -> None:
@@ -338,9 +409,21 @@ class PanelCommandsMixin:
     def cmd_MarkCurrentNameExt(self) -> None:
         self._mark_current_name_ext(select=True)
 
-    @stub_command
+    def _mark_current_path(self, select: bool) -> None:
+        """Select or deselect every file in the same folder as the file under the cursor."""
+        panel = getattr(self, "active_panel", None)
+        model = panel.current_model() if panel else None
+        view = panel.current_view() if panel else None
+        if not model or not view:
+            return
+        entry = model.entry_at(view.currentIndex().row())
+        if entry is None or entry.name == "..":
+            return
+        model.select_files_in_dir(os.path.dirname(os.path.normpath(entry.path)), select)
+
     def cmd_MarkCurrentPath(self) -> None:
-        pass # Stub: current path selection is folder selection
+        """Select all files in the folder of the file under the cursor (useful in flat view)."""
+        self._mark_current_path(select=True)
 
     def cmd_UnmarkCurrentName(self) -> None:
         model = self.active_panel.current_model()
@@ -355,9 +438,9 @@ class PanelCommandsMixin:
     def cmd_UnmarkCurrentNameExt(self) -> None:
         self._mark_current_name_ext(select=False)
 
-    @stub_command
     def cmd_UnmarkCurrentPath(self) -> None:
-        pass
+        """Deselect all files in the folder of the file under the cursor."""
+        self._mark_current_path(select=False)
 
     def cmd_CloseAllTabs(self) -> None:
         panel = self.active_panel
@@ -474,6 +557,44 @@ class PanelCommandsMixin:
     def cmd_SetTabOptionLockNoNavigation(self) -> None:
         """Fully lock current tab — directory changes are refused."""
         self._set_current_tab_lock_mode("locked_no_nav")
+
+    def _panels_for_tab_params(self, params: tuple[str, ...]) -> list:
+        """Panels named by DC's ``side=`` (left, right, active, inactive, both) or legacy ``LeftTabs``... words."""
+        from ..core.command_params import param_value
+
+        first = params[0] if params else ""
+        if first and "=" not in first:
+            side = {"LeftTabs": "left", "RightTabs": "right", "InactiveTabs": "inactive", "BothTabs": "both"}.get(first, "active")
+        else:
+            side = param_value(params, "side") or "active"
+        panels = {
+            "left": [self.left_panel],
+            "right": [self.right_panel],
+            "inactive": [self._opposite_panel()],
+            "both": [self.left_panel, self.right_panel],
+        }.get(side, [self.active_panel])
+        return [p for p in panels if p is not None]
+
+    def _set_all_tabs_lock_mode(self, mode: str, params: tuple[str, ...]) -> None:
+        for panel in self._panels_for_tab_params(params):
+            for index in range(len(panel.tabs)):
+                panel.set_tab_lock_mode(index, mode)
+
+    def cmd_SetAllTabsOptionNormal(self, *params: str) -> None:
+        """Unlock every tab of the active panel (DC ``side=`` picks left, right, inactive or both)."""
+        self._set_all_tabs_lock_mode("normal", params)
+
+    def cmd_SetAllTabsOptionDirsInNewTab(self, *params: str) -> None:
+        """Lock every tab so that folder changes open in a new tab."""
+        self._set_all_tabs_lock_mode("locked", params)
+
+    def cmd_SetAllTabsOptionPathLocked(self, *params: str) -> None:
+        """Lock every tab and refuse folder changes."""
+        self._set_all_tabs_lock_mode("locked_no_nav", params)
+
+    def cmd_SetAllTabsOptionPathResets(self, *params: str) -> None:
+        """Lock every tab, allowing folder changes that reset to the tab's folder."""
+        self._set_all_tabs_lock_mode("locked_with_subdirs", params)
 
     def cmd_ToggleLockTab(self) -> None:
         """Toggle lock state of current tab: unlocked -> locked, any locked mode -> normal."""

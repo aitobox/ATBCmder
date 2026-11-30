@@ -939,9 +939,8 @@ msgstr "Добавяне на път и име на файл към команд
 msgid "Add Path to Command Line"
 msgstr "Добавяне на път към командния ред"
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "Add Plugin"
-msgstr "Добавяне на приставка"
+#~ msgid "Add Plugin"
+#~ msgstr "Добавяне на приставка"
 
 #: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
 msgid "Add To Queue #1"
@@ -1584,9 +1583,8 @@ msgstr ""
 msgid "Beginning (name must start with first typed character)"
 msgstr "Начало (името трябва да започва с първия въведен знак)"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:13
-msgid "Benchmark"
-msgstr "Тест за производителност"
+#~ msgid "Benchmark"
+#~ msgstr "Тест за производителност"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr ""
@@ -8732,9 +8730,8 @@ msgstr "Конфигуриране на сортиране на директор
 msgid "OptionsFileHotlist"
 msgstr "Настройка на бързодостъпните файлове"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:235
-msgid "OptionsIgnoreList"
-msgstr "Конфигурирайте списъка за игнориране"
+#~ msgid "OptionsIgnoreList"
+#~ msgstr "Конфигурирайте списъка за игнориране"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
@@ -9146,10 +9143,8 @@ msgstr "Моля, посочете път към директория за ан�
 msgid "Plugins"
 msgstr "Приставки"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:242
-#: src/atbcmder/core/commands/dummy_i18n.py:254
-msgid "Plugins configuration"
-msgstr "Конфигурация на плъгини"
+#~ msgid "Plugins configuration"
+#~ msgstr "Конфигурация на плъгини"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:25
 msgid "Polling interval (seconds):"
@@ -16418,3 +16413,324 @@ msgstr "Тези записи в „Бързодостъпни папки“ с�
 #: src/atbcmder/ui/disk_benchmark_dialog.py:179
 msgid "This folder is read-only. Choose a folder you can write to."
 msgstr "Тази папка е само за четене. Изберете папка, в която можете да записвате."
+
+#: src/atbcmder/ui/main_window_app_commands.py:369
+msgid "%s is not an archive ATBCmder can open."
+msgstr "%s не е архив, който ATBCmder може да отвори."
+
+#: src/atbcmder/ui/main_window_network.py:143
+msgid "%s was ejected. You can remove it now."
+msgstr "%s е изваден. Вече можете да го премахнете."
+
+#: src/atbcmder/ui/options/page_ignore_list.py:71
+msgid "Add Selected Names"
+msgstr "Добавяне на избраните имена"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:72
+msgid "Add Selected Names with Full Path"
+msgstr "Добавяне на избраните имена с пълния път"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:499
+#: cmd:cm_AddToStash:0
+msgid "Add to Stash"
+msgstr "Добавяне в склада"
+
+#: src/atbcmder/ui/main_window_navigation.py:215
+msgid "Added to the stash."
+msgstr "Добавено в склада."
+
+#: src/atbcmder/ui/main_window_navigation.py:264
+msgid "AirDrop is not available. Check that Wi-Fi and Bluetooth are on."
+msgstr "AirDrop не е наличен. Проверете дали Wi-Fi и Bluetooth са включени."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:503
+#: cmd:cm_AirDrop:0
+msgid "AirDrop..."
+msgstr "AirDrop…"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:77
+msgid "Benchmark data size: %d MB"
+msgstr "Обем данни на теста: %d МБ"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:485
+#: cmd:cm_CopyNetNamesToClip:0
+msgid "Copy Network Names to Clipboard"
+msgstr "Копиране на мрежовите имена в клипборда"
+
+#: src/atbcmder/ui/main_window_network.py:153
+msgid ""
+"Could not eject %s, probably because a program is using it:\n\n%"
+"s\n\nForce the eject? Programs with open files on it may lose un"
+"saved changes."
+msgstr "%s не може да бъде изваден, вероятно го използва програма:\n\n%s\n\nПринудително изваждане? Програмите с отворени файлове на него може да загубят незаписани промени."
+
+#: src/atbcmder/ui/main_window_network.py:147
+msgid "Could not eject %s:\n\n%s"
+msgstr "%s не може да бъде изваден:\n\n%s"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+msgid "Could not save the ignore list: %s"
+msgstr "Списъкът за игнориране не може да бъде записан: %s"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:498
+#: cmd:cm_Eject:0
+msgid "Eject Volume"
+msgstr "Изваждане на тома"
+
+#: src/atbcmder/ui/main_window_network.py:135
+msgid "Ejecting %s..."
+msgstr "Изваждане на %s…"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:501
+#: cmd:cm_EmptyStash:0
+msgid "Empty Stash"
+msgstr "Изпразване на склада"
+
+#: src/atbcmder/ui/main_window_file_commands.py:541
+msgid "Files on local disks were left out."
+msgstr "Файловете на локалните дискове са пропуснати."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:490
+#: cmd:cm_FocusTreeView:0
+msgid "Focus Folder Tree"
+msgstr "Фокус върху дървото с папки"
+
+#~ msgid "Hash"
+#~ msgstr "Хеш"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:76
+#: src/atbcmder/core/commands/dummy_i18n.py:496
+#: cmd:cm_Benchmark:0
+msgid "Hash Benchmark"
+msgstr "Тест за скорост на хеширане"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:66
+msgid "Hide these files and folders in the panels:"
+msgstr "Скриване на тези файлове и папки в панелите:"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+#: src/atbcmder/ui/options/page_ignore_list.py:19
+#: src/atbcmder/core/commands/dummy_i18n.py:493
+msgid "Ignore List"
+msgstr "Списък за игнориране"
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is off."
+msgstr "Списъкът за игнориране е изключен."
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is on: matching files are hidden."
+msgstr "Списъкът за игнориране е включен: съвпадащите файлове са скрити."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:507
+#: cmd:cm_SetAllTabsOptionDirsInNewTab:0
+msgid "Lock All Tabs"
+msgstr "Заключване на всички раздели"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:509
+#: cmd:cm_SetAllTabsOptionPathResets:0
+msgid "Lock All Tabs, Folder Changes Allowed"
+msgstr "Заключване на всички раздели, смяна на папка разрешена"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:508
+#: cmd:cm_SetAllTabsOptionPathLocked:0
+msgid "Lock All Tabs, No Folder Changes"
+msgstr "Заключване на всички раздели, без смяна на папка"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:67
+msgid ""
+"One mask per line, such as *.tmp. A mask that starts with / matc"
+"hes the full path; a mask that ends with / matches folders only."
+msgstr "По една маска на ред, например *.tmp. Маска, започваща с /, се сравнява с пълния път; маска, завършваща с /, — само с папки."
+
+#: src/atbcmder/ui/main_window_navigation.py:209
+msgid "Only files on this Mac can be stashed."
+msgstr "В склада могат да се добавят само файлове от този Mac."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:505
+#: cmd:cm_OpeniCloud:0
+msgid "Open iCloud Drive"
+msgstr "Отваряне на iCloud Drive"
+
+#: src/atbcmder/ui/main_window_navigation.py:222
+msgid "Open the stash first."
+msgstr "Първо отворете склада."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:500
+#: cmd:cm_RemoveFromStash:0
+msgid "Remove from Stash"
+msgstr "Премахване от склада"
+
+#: src/atbcmder/ui/main_window_navigation.py:225
+#: src/atbcmder/ui/main_window_navigation.py:235
+msgid "Removed from the stash."
+msgstr "Премахнато от склада."
+
+#: cmd:cm_RenameNoAsk:0
+msgid "RenameNoAsk"
+msgstr "Преместване без питане"
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/main_window_app_commands.py:325
+msgid "Save File Details"
+msgstr "Записване на данните за файловете"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:484
+#: cmd:cm_SaveFileDetailsToFile:0
+msgid "Save File Details to File"
+msgstr "Записване на данните за файловете във файл"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:73
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Save list in:"
+msgstr "Записване на списъка в:"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:480
+#: cmd:cm_MarkCurrentPath:0
+msgid "Select all files in the same folder"
+msgstr "Избиране на всички файлове в същата папка"
+
+#: src/atbcmder/ui/main_window_navigation.py:261
+msgid "Select files on this Mac to send."
+msgstr "Изберете файлове от този Mac за изпращане."
+
+#: src/atbcmder/ui/main_window_navigation.py:246
+msgid "Select files on this Mac to share."
+msgstr "Изберете файлове от този Mac за споделяне."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:482
+#: cmd:cm_SetSortMode:0
+msgid "Set sort options"
+msgstr "Задаване на опциите за сортиране"
+
+#: cmd:cm_SetTabOptionDirsInNewTab:0
+msgid "SetTabOptionDirsInNewTab"
+msgstr "Заключване на този раздел"
+
+#: cmd:cm_SetTabOptionPathLocked:0
+msgid "SetTabOptionPathLocked"
+msgstr "Заключване на раздела (без навигация)"
+
+#: cmd:cm_SetTabOptionPathResets:0
+msgid "SetTabOptionPathResets"
+msgstr "Заключен, смяна на папка разрешена"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:502
+#: cmd:cm_Share:0
+msgid "Share..."
+msgstr "Споделяне…"
+
+#: src/atbcmder/ui/main_window_navigation.py:253
+msgid "Sharing is not available."
+msgstr "Споделянето не е налично."
+
+#~ msgid "Show the folder tree beside the files first (View > Tree View)."
+#~ msgstr ""
+
+#: src/atbcmder/core/commands/dummy_i18n.py:483
+#: cmd:cm_UniversalSingleDirectSort:0
+msgid "Sort panel by column"
+msgstr "Сортиране на панела по колона"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Speed (MB/s)"
+msgstr "Скорост (МБ/с)"
+
+#: src/atbcmder/ui/main_window_navigation.py:193
+msgid "Stash"
+msgstr "Склад"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+#: cmd:cm_SyncChangeDir:0
+msgid "Synchronous Navigation"
+msgstr "Синхронна навигация"
+
+#: src/atbcmder/ui/main_window_file_commands.py:611
+msgid "Synchronous navigation is off: the panels no longer match."
+msgstr "Синхронната навигация е изключена: панелите вече не си съответстват."
+
+#: src/atbcmder/ui/main_window_file_commands.py:580
+msgid "Synchronous navigation is on."
+msgstr "Синхронната навигация е включена."
+
+#: src/atbcmder/ui/main_window_file_commands.py:577
+msgid "Synchronous navigation works only between local folders."
+msgstr "Синхронната навигация работи само между локални папки."
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Text files (*.txt);;All files (*)"
+msgstr "Текстови файлове (*.txt);;Всички файлове (*)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:346
+msgid "The ignore list is empty. Add masks in Preferences > Ignore List."
+msgstr "Списъкът за игнориране е празен. Добавете маски в Настройки > Списък за игнориране."
+
+#: src/atbcmder/ui/main_window_file_commands.py:537
+msgid "The selected files are not on a network share."
+msgstr "Избраните файлове не са в мрежово споделяне."
+
+#: src/atbcmder/ui/main_window_navigation.py:233
+msgid "The stash is already empty."
+msgstr "Складът вече е празен."
+
+#: src/atbcmder/ui/main_window_navigation.py:213
+msgid "These files are already in the stash."
+msgstr "Тези файлове вече са в склада."
+
+#: src/atbcmder/ui/main_window_network.py:116
+msgid "This folder is not on a volume that can be ejected."
+msgstr "Тази папка не е на том, който може да бъде изваден."
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Time (ms)"
+msgstr "Време (мс)"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:497
+#: cmd:cm_ToggleFullscreenConsole:0
+msgid "Toggle Full-Window Terminal"
+msgstr "Превключване на терминал на цял прозорец"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:491
+#: cmd:cm_SwitchIgnoreList:0
+msgid "Toggle Ignore List"
+msgstr "Превключване на списъка за игнориране"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:487
+#: cmd:cm_TransferLeft:0
+msgid "Transfer to Left Panel"
+msgstr "Прехвърляне в левия панел"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:488
+#: cmd:cm_TransferRight:0
+msgid "Transfer to Right Panel"
+msgstr "Прехвърляне в десния панел"
+
+#: src/atbcmder/ui/main_window_network.py:147
+#: src/atbcmder/ui/main_window_network.py:157
+msgid "Unknown error"
+msgstr "Неизвестна грешка"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:506
+#: cmd:cm_SetAllTabsOptionNormal:0
+msgid "Unlock All Tabs"
+msgstr "Отключване на всички раздели"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:481
+#: cmd:cm_UnmarkCurrentPath:0
+msgid "Unselect all files in the same folder"
+msgstr "Премахване на избора на всички файлове в същата папка"
+
+#: src/atbcmder/ui/main_window_navigation.py:270
+msgid "iCloud Drive is not turned on for this Mac."
+msgstr "iCloud Drive не е включен на този Mac."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:170
+msgid ""
+"Show the folder tree beside the files first: Show > Tree View (S"
+"plit)."
+msgstr "Първо покажете дървото с папки до файловете: Изглед > Дървовиден изглед (разделен)."
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Algorithm"
+msgstr "Алгоритъм"

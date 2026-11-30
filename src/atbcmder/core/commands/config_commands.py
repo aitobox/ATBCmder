@@ -27,6 +27,7 @@ _COMMANDS = [
     ("cm_OptionsEditor", "Editor configuration", [], "Main", ""),
     ("cm_OptionsButtons", "Buttons bar configuration", [], "Main", ""),
     ("cm_OptionsLayout", "Layout configuration", [], "Main", ""),
+    ("cm_OptionsIgnoreList", "Configure Ignore List", [], "Main", ""),
     ("cm_ExportConfiguration", "Export configuration to file", [], "Main", "document-export"),
     ("cm_ImportConfiguration", "Import configuration from file", [], "Main", "document-import"),
     ("cm_ConfigSaveSettings", "Save Settings", [], "Main", ""),

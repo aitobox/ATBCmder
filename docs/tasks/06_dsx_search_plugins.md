@@ -6,7 +6,28 @@ Implement the DSX (Search) plugin interface that extends the search dialog with 
 
 ## Status
 
-🟡 MEDIUM Priority | Not Started
+🟡 Phases 1–2 in code, Phase 3 not started. The plugin classes and `DSXPluginManager` exist in
+`src/atbcmder/plugins/dsx/`, but Find Files does not call them and the Plugins options page
+(`ui/options/page_plugins.py`) is not added to Preferences.
+
+### Decision on plugin support (#352)
+
+ATBCmder has **no plugin host**:
+
+- DC's native plugins (WCX archivers, WDX content fields, WFX file systems, WLX listers) are
+  shared libraries built against DC's C plugin API. Loading them is out of scope for a Python port,
+  and the port covers their features natively: archives (`vfs/`, `core/archive_drivers.py`),
+  network file systems (`vfs/`) and the viewer.
+- The DSX search plugins are Python classes, not DC DSX libraries, and only make sense once Find
+  Files uses them (Phase 3 below). User plugins would run third-party Python code inside
+  ATBCmder, so installing one needs a warning and a review step of its own.
+
+So `cm_ConfigPlugins` and `cm_AddPlugin` are won't-port (`WONT_PORT` in
+`src/atbcmder/core/commands/command_aliases.py`), like the placeholder IDs `cm_DsxConfig`,
+`cm_DsxOptions`, `cm_InstallDSX`, `cm_InstallDSXPlugin`, `cm_WdxConfig`, `cm_WfxConfig`,
+`cm_WlxConfig`, `cm_PluginsSetup` and `cm_OptionsPlugins`. If Phase 3 ships, register
+`cm_ConfigPlugins` again to open a DSX-only Plugins page and move `cm_AddPlugin` back with the
+install warning and name-collision handling.
 
 ## Requirements
 

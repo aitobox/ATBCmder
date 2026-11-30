@@ -954,9 +954,8 @@ msgstr "Aggiungi percorso e nome file alla riga di comando"
 msgid "Add Path to Command Line"
 msgstr "Aggiungi percorso alla riga di comando"
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "Add Plugin"
-msgstr "Aggiungi Plugin"
+#~ msgid "Add Plugin"
+#~ msgstr "Aggiungi Plugin"
 
 #: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
 msgid "Add To Queue #1"
@@ -1606,9 +1605,8 @@ msgstr ""
 msgid "Beginning (name must start with first typed character)"
 msgstr "Inizio (il nome deve iniziare con il primo carattere digitato)"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:13
-msgid "Benchmark"
-msgstr "Test delle prestazioni"
+#~ msgid "Benchmark"
+#~ msgstr "Test delle prestazioni"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "Modalità di confronto binario: modifica e unione disabilitate."
@@ -8779,9 +8777,8 @@ msgstr "Configura l'ordinamento delle directory"
 msgid "OptionsFileHotlist"
 msgstr "Configura file preferiti"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:235
-msgid "OptionsIgnoreList"
-msgstr "Configura l'elenco da ignorare"
+#~ msgid "OptionsIgnoreList"
+#~ msgstr "Configura l'elenco da ignorare"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
@@ -9196,10 +9193,8 @@ msgstr "Specificare un percorso di directory da analizzare."
 msgid "Plugins"
 msgstr "Plugin"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:242
-#: src/atbcmder/core/commands/dummy_i18n.py:254
-msgid "Plugins configuration"
-msgstr "Configurazione plugin"
+#~ msgid "Plugins configuration"
+#~ msgstr "Configurazione plugin"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:25
 msgid "Polling interval (seconds):"
@@ -16401,3 +16396,324 @@ msgstr "Queste voci delle Cartelle preferite puntano a cartelle che non esistono
 #: src/atbcmder/ui/disk_benchmark_dialog.py:179
 msgid "This folder is read-only. Choose a folder you can write to."
 msgstr "Questa cartella è di sola lettura. Scegli una cartella in cui puoi scrivere."
+
+#: src/atbcmder/ui/main_window_app_commands.py:369
+msgid "%s is not an archive ATBCmder can open."
+msgstr "%s non è un archivio che ATBCmder può aprire."
+
+#: src/atbcmder/ui/main_window_network.py:143
+msgid "%s was ejected. You can remove it now."
+msgstr "%s è stato espulso. Ora puoi rimuoverlo."
+
+#: src/atbcmder/ui/options/page_ignore_list.py:71
+msgid "Add Selected Names"
+msgstr "Aggiungi i nomi selezionati"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:72
+msgid "Add Selected Names with Full Path"
+msgstr "Aggiungi i nomi selezionati con il percorso completo"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:499
+#: cmd:cm_AddToStash:0
+msgid "Add to Stash"
+msgstr "Aggiungi alla riserva"
+
+#: src/atbcmder/ui/main_window_navigation.py:215
+msgid "Added to the stash."
+msgstr "Aggiunto alla riserva."
+
+#: src/atbcmder/ui/main_window_navigation.py:264
+msgid "AirDrop is not available. Check that Wi-Fi and Bluetooth are on."
+msgstr "AirDrop non è disponibile. Controlla che Wi-Fi e Bluetooth siano attivi."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:503
+#: cmd:cm_AirDrop:0
+msgid "AirDrop..."
+msgstr "AirDrop…"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:77
+msgid "Benchmark data size: %d MB"
+msgstr "Quantità di dati del test: %d MB"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:485
+#: cmd:cm_CopyNetNamesToClip:0
+msgid "Copy Network Names to Clipboard"
+msgstr "Copia i nomi di rete negli appunti"
+
+#: src/atbcmder/ui/main_window_network.py:153
+msgid ""
+"Could not eject %s, probably because a program is using it:\n\n%"
+"s\n\nForce the eject? Programs with open files on it may lose un"
+"saved changes."
+msgstr "Impossibile espellere %s, probabilmente perché un programma lo sta usando:\n\n%s\n\nForzare l'espulsione? I programmi con file aperti su di esso potrebbero perdere le modifiche non salvate."
+
+#: src/atbcmder/ui/main_window_network.py:147
+msgid "Could not eject %s:\n\n%s"
+msgstr "Impossibile espellere %s:\n\n%s"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+msgid "Could not save the ignore list: %s"
+msgstr "Impossibile salvare l'elenco da ignorare: %s"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:498
+#: cmd:cm_Eject:0
+msgid "Eject Volume"
+msgstr "Espelli volume"
+
+#: src/atbcmder/ui/main_window_network.py:135
+msgid "Ejecting %s..."
+msgstr "Espulsione di %s…"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:501
+#: cmd:cm_EmptyStash:0
+msgid "Empty Stash"
+msgstr "Svuota la riserva"
+
+#: src/atbcmder/ui/main_window_file_commands.py:541
+msgid "Files on local disks were left out."
+msgstr "I file sui dischi locali sono stati esclusi."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:490
+#: cmd:cm_FocusTreeView:0
+msgid "Focus Folder Tree"
+msgstr "Attiva l'albero delle cartelle"
+
+#~ msgid "Hash"
+#~ msgstr "Hash"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:76
+#: src/atbcmder/core/commands/dummy_i18n.py:496
+#: cmd:cm_Benchmark:0
+msgid "Hash Benchmark"
+msgstr "Benchmark dell'hash"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:66
+msgid "Hide these files and folders in the panels:"
+msgstr "Nascondi questi file e cartelle nei pannelli:"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+#: src/atbcmder/ui/options/page_ignore_list.py:19
+#: src/atbcmder/core/commands/dummy_i18n.py:493
+msgid "Ignore List"
+msgstr "Elenco da ignorare"
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is off."
+msgstr "L'elenco da ignorare è disattivato."
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is on: matching files are hidden."
+msgstr "L'elenco da ignorare è attivo: i file corrispondenti sono nascosti."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:507
+#: cmd:cm_SetAllTabsOptionDirsInNewTab:0
+msgid "Lock All Tabs"
+msgstr "Blocca tutte le schede"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:509
+#: cmd:cm_SetAllTabsOptionPathResets:0
+msgid "Lock All Tabs, Folder Changes Allowed"
+msgstr "Blocca tutte le schede, cambi di cartella consentiti"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:508
+#: cmd:cm_SetAllTabsOptionPathLocked:0
+msgid "Lock All Tabs, No Folder Changes"
+msgstr "Blocca tutte le schede, nessun cambio di cartella"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:67
+msgid ""
+"One mask per line, such as *.tmp. A mask that starts with / matc"
+"hes the full path; a mask that ends with / matches folders only."
+msgstr "Una maschera per riga, ad esempio *.tmp. Una maschera che inizia con / si confronta con il percorso completo; una che termina con / solo con le cartelle."
+
+#: src/atbcmder/ui/main_window_navigation.py:209
+msgid "Only files on this Mac can be stashed."
+msgstr "Si possono mettere in riserva solo i file di questo Mac."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:505
+#: cmd:cm_OpeniCloud:0
+msgid "Open iCloud Drive"
+msgstr "Apri iCloud Drive"
+
+#: src/atbcmder/ui/main_window_navigation.py:222
+msgid "Open the stash first."
+msgstr "Apri prima la riserva."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:500
+#: cmd:cm_RemoveFromStash:0
+msgid "Remove from Stash"
+msgstr "Rimuovi dalla riserva"
+
+#: src/atbcmder/ui/main_window_navigation.py:225
+#: src/atbcmder/ui/main_window_navigation.py:235
+msgid "Removed from the stash."
+msgstr "Rimosso dalla riserva."
+
+#: cmd:cm_RenameNoAsk:0
+msgid "RenameNoAsk"
+msgstr "Sposta senza chiedere"
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/main_window_app_commands.py:325
+msgid "Save File Details"
+msgstr "Salva i dettagli dei file"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:484
+#: cmd:cm_SaveFileDetailsToFile:0
+msgid "Save File Details to File"
+msgstr "Salva i dettagli dei file in un file"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:73
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Save list in:"
+msgstr "Salva l'elenco in:"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:480
+#: cmd:cm_MarkCurrentPath:0
+msgid "Select all files in the same folder"
+msgstr "Seleziona tutti i file della stessa cartella"
+
+#: src/atbcmder/ui/main_window_navigation.py:261
+msgid "Select files on this Mac to send."
+msgstr "Seleziona i file di questo Mac da inviare."
+
+#: src/atbcmder/ui/main_window_navigation.py:246
+msgid "Select files on this Mac to share."
+msgstr "Seleziona i file di questo Mac da condividere."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:482
+#: cmd:cm_SetSortMode:0
+msgid "Set sort options"
+msgstr "Imposta le opzioni di ordinamento"
+
+#: cmd:cm_SetTabOptionDirsInNewTab:0
+msgid "SetTabOptionDirsInNewTab"
+msgstr "Blocca questa scheda"
+
+#: cmd:cm_SetTabOptionPathLocked:0
+msgid "SetTabOptionPathLocked"
+msgstr "Blocca la scheda (nessuna navigazione)"
+
+#: cmd:cm_SetTabOptionPathResets:0
+msgid "SetTabOptionPathResets"
+msgstr "Bloccata, cambi di cartella consentiti"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:502
+#: cmd:cm_Share:0
+msgid "Share..."
+msgstr "Condividi…"
+
+#: src/atbcmder/ui/main_window_navigation.py:253
+msgid "Sharing is not available."
+msgstr "La condivisione non è disponibile."
+
+#~ msgid "Show the folder tree beside the files first (View > Tree View)."
+#~ msgstr ""
+
+#: src/atbcmder/core/commands/dummy_i18n.py:483
+#: cmd:cm_UniversalSingleDirectSort:0
+msgid "Sort panel by column"
+msgstr "Ordina il pannello per colonna"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Speed (MB/s)"
+msgstr "Velocità (MB/s)"
+
+#: src/atbcmder/ui/main_window_navigation.py:193
+msgid "Stash"
+msgstr "Riserva"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+#: cmd:cm_SyncChangeDir:0
+msgid "Synchronous Navigation"
+msgstr "Navigazione sincronizzata"
+
+#: src/atbcmder/ui/main_window_file_commands.py:611
+msgid "Synchronous navigation is off: the panels no longer match."
+msgstr "Navigazione sincronizzata disattivata: i pannelli non corrispondono più."
+
+#: src/atbcmder/ui/main_window_file_commands.py:580
+msgid "Synchronous navigation is on."
+msgstr "Navigazione sincronizzata attivata."
+
+#: src/atbcmder/ui/main_window_file_commands.py:577
+msgid "Synchronous navigation works only between local folders."
+msgstr "La navigazione sincronizzata funziona solo tra cartelle locali."
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Text files (*.txt);;All files (*)"
+msgstr "File di testo (*.txt);;Tutti i file (*)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:346
+msgid "The ignore list is empty. Add masks in Preferences > Ignore List."
+msgstr "L'elenco da ignorare è vuoto. Aggiungi maschere in Preferenze > Elenco da ignorare."
+
+#: src/atbcmder/ui/main_window_file_commands.py:537
+msgid "The selected files are not on a network share."
+msgstr "I file selezionati non si trovano su una condivisione di rete."
+
+#: src/atbcmder/ui/main_window_navigation.py:233
+msgid "The stash is already empty."
+msgstr "La riserva è già vuota."
+
+#: src/atbcmder/ui/main_window_navigation.py:213
+msgid "These files are already in the stash."
+msgstr "Questi file sono già nella riserva."
+
+#: src/atbcmder/ui/main_window_network.py:116
+msgid "This folder is not on a volume that can be ejected."
+msgstr "Questa cartella non si trova su un volume espellibile."
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Time (ms)"
+msgstr "Tempo (ms)"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:497
+#: cmd:cm_ToggleFullscreenConsole:0
+msgid "Toggle Full-Window Terminal"
+msgstr "Attiva/disattiva il terminale a finestra intera"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:491
+#: cmd:cm_SwitchIgnoreList:0
+msgid "Toggle Ignore List"
+msgstr "Attiva/disattiva l'elenco da ignorare"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:487
+#: cmd:cm_TransferLeft:0
+msgid "Transfer to Left Panel"
+msgstr "Trasferisci al pannello sinistro"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:488
+#: cmd:cm_TransferRight:0
+msgid "Transfer to Right Panel"
+msgstr "Trasferisci al pannello destro"
+
+#: src/atbcmder/ui/main_window_network.py:147
+#: src/atbcmder/ui/main_window_network.py:157
+msgid "Unknown error"
+msgstr "Errore sconosciuto"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:506
+#: cmd:cm_SetAllTabsOptionNormal:0
+msgid "Unlock All Tabs"
+msgstr "Sblocca tutte le schede"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:481
+#: cmd:cm_UnmarkCurrentPath:0
+msgid "Unselect all files in the same folder"
+msgstr "Deseleziona tutti i file della stessa cartella"
+
+#: src/atbcmder/ui/main_window_navigation.py:270
+msgid "iCloud Drive is not turned on for this Mac."
+msgstr "iCloud Drive non è attivo su questo Mac."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:170
+msgid ""
+"Show the folder tree beside the files first: Show > Tree View (S"
+"plit)."
+msgstr "Mostra prima l'albero delle cartelle accanto ai file: Visualizzazione > Visualizzazione ad albero (divisa)."
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Algorithm"
+msgstr "Algoritmo"

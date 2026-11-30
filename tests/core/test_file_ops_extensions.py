@@ -29,7 +29,8 @@ def test_file_ops_extensions(qtbot, monkeypatch):
             # Verify presence of all file operations extensions command methods
             assert hasattr(window, "cmd_CopyNoAsk")
             assert hasattr(window, "cmd_CopySamePanel")
-            assert hasattr(window, "cmd_RenameNoAsk")
+            # cm_RenameNoAsk aliases cm_MoveNoConfirm (Epic #318 follow-up #348).
+            assert window.command_registry.get_info("cm_RenameNoAsk").status == "implemented"
             assert hasattr(window, "cmd_RenameOnly")
             assert hasattr(window, "cmd_EditNew")
             assert hasattr(window, "cmd_EditComment")

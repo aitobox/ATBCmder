@@ -1,4 +1,4 @@
-"""Regression tests for Batch 6 FS/Command fixes (P1-13, P1-14, P1-79, stub demotion, P2-12)."""
+"""Regression tests for Batch 6 FS/Command fixes (P1-13, P1-14, P1-79, P2-12)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,28 +10,6 @@ from atbcmder.core.cmd_registry import get_registry, reset_registry
 from atbcmder.core.fs_model import DirectoryLoader, FileEntry, FileSystemModel, _format_plural_status
 from atbcmder.core.session_manager import SessionManager
 from atbcmder.ui.main_window import MainWindow
-
-
-DEMOTED_STUB_COMMANDS: list[tuple[str, str]] = [
-    ("cm_SaveFileDetailsToFile", "cmd_SaveFileDetailsToFile"),
-    ("cm_SwitchIgnoreList", "cmd_SwitchIgnoreList"),
-    ("cm_OpenArchive", "cmd_OpenArchive"),
-    ("cm_CopyNetNamesToClip", "cmd_CopyNetNamesToClip"),
-    ("cm_SyncChangeDir", "cmd_SyncChangeDir"),
-    ("cm_TransferLeft", "cmd_TransferLeft"),
-    ("cm_TransferRight", "cmd_TransferRight"),
-    ("cm_ContextMenu", "cmd_ContextMenu"),
-    ("cm_ShowButtonMenu", "cmd_ShowButtonMenu"),
-    ("cm_RenameNoAsk", "cmd_RenameNoAsk"),
-    ("cm_ToggleFullscreenConsole", "cmd_ToggleFullscreenConsole"),
-    ("cm_Benchmark", "cmd_Benchmark"),
-    ("cm_ExecuteToolbarItem", "cmd_ExecuteToolbarItem"),
-    ("cm_FocusTreeView", "cmd_FocusTreeView"),
-    ("cm_SetSortMode", "cmd_SetSortMode"),
-    ("cm_UniversalSingleDirectSort", "cmd_UniversalSingleDirectSort"),
-    ("cm_MarkCurrentPath", "cmd_MarkCurrentPath"),
-    ("cm_UnmarkCurrentPath", "cmd_UnmarkCurrentPath"),
-]
 
 
 @pytest.fixture
@@ -388,18 +366,6 @@ def test_p1_79_flat_roots_rollback_on_load_error(qtbot, tmp_path: Path) -> None:
 # ---------------------------------------------------------------------------
 # Demoted DC stub commands + P2-12 malformed entry removal
 # ---------------------------------------------------------------------------
-
-
-def test_demoted_commands_keep_methods_and_have_stub_status(
-    isolated_main_win: MainWindow,
-) -> None:
-    reg = isolated_main_win.command_registry
-    for cm_name, method_name in DEMOTED_STUB_COMMANDS:
-        assert hasattr(isolated_main_win, method_name), f"Missing {method_name}"
-        assert callable(getattr(isolated_main_win, method_name))
-        info = reg.get_info(cm_name)
-        assert info is not None, f"{cm_name} missing from registry"
-        assert info.status == "stub", f"{cm_name} expected stub, got {info.status}"
 
 
 def test_p2_12_malformed_cm_focuson_safest_absent() -> None:

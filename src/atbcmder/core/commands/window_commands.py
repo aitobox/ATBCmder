@@ -54,6 +54,11 @@ _COMMANDS = [
     ("cm_SetTabOptionLock", "Lock this tab", [], "Main", ""),
     ("cm_SetTabOptionLockWithSubdirs", "Locked, but directory changes allowed", [], "Main", ""),
     ("cm_SetTabOptionLockNoNavigation", "Lock tab (no navigation)", [], "Main", ""),
+    ("cm_ContextMenu", "Show Context Menu", [], "Main", ""),
+    ("cm_SetAllTabsOptionNormal", "Unlock All Tabs", [], "Main", ""),
+    ("cm_SetAllTabsOptionDirsInNewTab", "Lock All Tabs", [], "Main", ""),
+    ("cm_SetAllTabsOptionPathLocked", "Lock All Tabs, No Folder Changes", [], "Main", ""),
+    ("cm_SetAllTabsOptionPathResets", "Lock All Tabs, Folder Changes Allowed", [], "Main", ""),
 ]
 
 

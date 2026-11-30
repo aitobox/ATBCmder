@@ -493,11 +493,19 @@ def test_p2_30_38_66_74_76_cleanup_regressions(qapp, tmp_path: Path, monkeypatch
         orig_lang = current_language()
         try:
             change_language("en")
-            mw.cmd_OpenArchive()
+            from atbcmder.core.cmd_registry import stub_command
+
+            # Every real command is implemented (Epic #318): use a synthetic placeholder.
+            mw.command_registry.register_stub("cm_FakeRetranslationStub", description="Fake Retranslation Stub")
+
+            @stub_command
+            def cmd_FakeRetranslationStub(self) -> None:
+                pass
+
+            cmd_FakeRetranslationStub(mw)
             msg = mw.statusBar().currentMessage()
-            assert "Open Archive" in msg and "cm_" not in msg
-            info = mw.command_registry.get_info("cm_OpenArchive")
-            assert info is not None and info.status == "stub"
+            assert "Fake Retranslation Stub" in msg and "cm_" not in msg
+            mw.command_registry._commands.pop("cm_FakeRetranslationStub", None)
 
             change_language("zh_CN")
             assert tr("Copy (to clipboard)") == "复制到剪贴板"

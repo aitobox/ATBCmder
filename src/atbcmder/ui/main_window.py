@@ -704,6 +704,9 @@ class MainWindow(
         # Update Semantic prompt when path changes
         self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
         self.right_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
+        # Synchronous navigation (cm_SyncChangeDir).
+        self.left_panel.path_changed.connect(lambda p: self._on_panel_path_for_sync(self.left_panel, p))
+        self.right_panel.path_changed.connect(lambda p: self._on_panel_path_for_sync(self.right_panel, p))
 
         # Transfer Queue finished and conflict events
         for q in get_queue_manager().queues:
@@ -3369,6 +3372,9 @@ class MainWindow(
         if has_active_operations:
             self._cancel_all_operations()
         self._stop_script_runs()
+        console = getattr(self, "_fullscreen_console", None)
+        if console is not None:
+            console.close()  # stops the shell (cm_ToggleFullscreenConsole)
 
         for calc_attr in ("_active_space_calc", "_active_dir_calc"):
             calc = getattr(self, calc_attr, None)

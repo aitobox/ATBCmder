@@ -1636,6 +1636,29 @@ class FileSystemModel(QAbstractTableModel):
     def deselect_by_pattern(self, pattern: str) -> None:
         self.select_by_pattern(pattern, select=False)
 
+    def select_files_in_dir(self, dir_path: str, select: bool = True) -> bool:
+        """Select or deselect every file (not folder) whose parent folder is *dir_path*.
+
+        Mirrors DC's ``TFileView.MarkCurrentPath``; it matters in flat view and search
+        results, where one listing holds files from many folders. Returns whether any
+        entry matched.
+        """
+        target = os.path.normcase(os.path.normpath(dir_path))
+        matched = False
+        for i, entry in enumerate(self._entries):
+            if entry.is_dir or entry.name == "..":
+                continue
+            if os.path.normcase(os.path.dirname(os.path.normpath(entry.path))) == target:
+                matched = True
+                if select:
+                    self._selected.add(i)
+                else:
+                    self._selected.discard(i)
+        if matched:
+            self.dataChanged.emit(self.index(0, 0), self.index(len(self._entries) - 1, NUM_COLS - 1))
+            self._emit_selection_changed()
+        return matched
+
 
     @property
     def show_hidden(self) -> bool:
@@ -1783,6 +1806,10 @@ class FileSystemModel(QAbstractTableModel):
 
     def _apply_filter(self, emit_reset: bool = True) -> None:
         source = self._all_entries
+        from atbcmder.core.ignore_list import active_masks, is_ignored
+        ignored = active_masks(self._cfg)
+        if ignored:
+            source = [e for e in source if not is_ignored(e.name, e.path, e.is_dir, ignored)]
         masks = getattr(self, "_file_masks", None)
         if masks:
             source = [

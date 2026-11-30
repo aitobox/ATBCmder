@@ -555,7 +555,7 @@ class TestOptionsDialogIntegration:
         from atbcmder.ui.options.options_dialog import OptionsDialog
         dlg = OptionsDialog()
         qtbot.addWidget(dlg)
-        assert len(dlg._pages) == 18
+        assert len(dlg._pages) == 19
 
     def test_log_page_layout_no_squish(self, qtbot):
         from atbcmder.ui.options.options_dialog import OptionsDialog

@@ -10,7 +10,6 @@ import os
 
 from PySide6.QtWidgets import QLineEdit, QMessageBox, QInputDialog, QApplication, QFileDialog
 
-from ..core.cmd_registry import stub_command
 from ..core.i18n import tr, safe_tr
 from ..core.fs_model import NUM_COLS
 from ..core.session_manager import SessionManager, SessionState
@@ -22,19 +21,9 @@ logger = logging.getLogger("atbcmder.ui.main_window")
 class ConfigCommandsMixin:
     """Configuration, import/export, permissions, search and multi-file commands. Mixed into ``MainWindow``."""
 
-    # Plugin installation and the Options "Plugins" page are not ported yet: keep
-    # both as stubs so command editors hide them instead of opening a dead end.
-    @stub_command
-    def cmd_AddPlugin(self) -> None:
-        """Add a VFS plugin."""
-
     def cmd_ConfigHotKeys(self) -> None:
         """Open options dialog on Hot Keys page."""
         self.cmd_Options("Hotkeys")
-
-    @stub_command
-    def cmd_ConfigPlugins(self) -> None:
-        """Open options dialog on Plugins page."""
 
     def cmd_ConfigToolbars(self) -> None:
         """Open options dialog on Toolbar page."""
@@ -313,9 +302,15 @@ class ConfigCommandsMixin:
             QApplication.clipboard().setText("\n".join(paths))
 
     def cmd_CopyFileDetailsToClip(self) -> None:
+        lines = self._file_details_lines()
+        if lines:
+            QApplication.clipboard().setText("\n".join(lines))
+
+    def _file_details_lines(self) -> list[str]:
+        """Tab-separated details of the selected entries, or of the one under the cursor."""
         model = self.active_panel.current_model()
         if not model:
-            return
+            return []
         entries = model.selected_entries()
         if not entries:
             view = self.active_panel.current_view()
@@ -325,11 +320,10 @@ class ConfigCommandsMixin:
                     entry = model.entry_at(row)
                     if entry:
                         entries = [entry]
-        if entries:
-            details = []
-            for e in entries:
-                details.append(f"{e.name}\t{e.size_str}\t{e.mtime_str}\t{e.perm_str}\t{e.owner}")
-            QApplication.clipboard().setText("\n".join(details))
+        return [
+            f"{e.name}\t{e.size_str}\t{e.mtime_str}\t{e.perm_str}\t{e.owner}"
+            for e in entries if e.name != ".."
+        ]
 
     def cmd_CompareDirectories(self) -> None:
         model_act = self.active_panel.current_model()

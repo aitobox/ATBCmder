@@ -965,9 +965,8 @@ msgstr "Προσθήκη διαδρομής και ονόματος αρχείο
 msgid "Add Path to Command Line"
 msgstr "Προσθήκη διαδρομής στη γραμμή εντολών"
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "Add Plugin"
-msgstr "Προσθήκη Προσθέτου"
+#~ msgid "Add Plugin"
+#~ msgstr "Προσθήκη Προσθέτου"
 
 #: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
 msgid "Add To Queue #1"
@@ -1624,9 +1623,8 @@ msgstr ""
 "Αρχή (το όνομα πρέπει να ξεκινά με τον πρώτο πληκτρολογημένο χαρ"
 "ακτήρα)"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:13
-msgid "Benchmark"
-msgstr "Δοκιμή επιδόσεων"
+#~ msgid "Benchmark"
+#~ msgstr "Δοκιμή επιδόσεων"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr ""
@@ -8806,9 +8804,8 @@ msgstr "Ρύθμιση ταξινόμησης καταλόγων"
 msgid "OptionsFileHotlist"
 msgstr "Ρύθμιση αγαπημένων αρχείων"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:235
-msgid "OptionsIgnoreList"
-msgstr "Ρύθμιση λίστας παράβλεψης"
+#~ msgid "OptionsIgnoreList"
+#~ msgstr "Ρύθμιση λίστας παράβλεψης"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
@@ -9220,10 +9217,8 @@ msgstr "Καθορίστε μια διαδρομή καταλόγου για α�
 msgid "Plugins"
 msgstr "Πρόσθετα"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:242
-#: src/atbcmder/core/commands/dummy_i18n.py:254
-msgid "Plugins configuration"
-msgstr "Διαμόρφωση προσθηκών"
+#~ msgid "Plugins configuration"
+#~ msgstr "Διαμόρφωση προσθηκών"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:25
 msgid "Polling interval (seconds):"
@@ -16515,3 +16510,324 @@ msgstr "Αυτές οι καταχωρίσεις στους Αγαπημένου
 #: src/atbcmder/ui/disk_benchmark_dialog.py:179
 msgid "This folder is read-only. Choose a folder you can write to."
 msgstr "Αυτός ο φάκελος είναι μόνο για ανάγνωση. Επιλέξτε έναν φάκελο στον οποίο μπορείτε να γράψετε."
+
+#: src/atbcmder/ui/main_window_app_commands.py:369
+msgid "%s is not an archive ATBCmder can open."
+msgstr "Το %s δεν είναι αρχείο συμπίεσης που μπορεί να ανοίξει το ATBCmder."
+
+#: src/atbcmder/ui/main_window_network.py:143
+msgid "%s was ejected. You can remove it now."
+msgstr "Το %s εξήχθη. Μπορείτε τώρα να το αφαιρέσετε."
+
+#: src/atbcmder/ui/options/page_ignore_list.py:71
+msgid "Add Selected Names"
+msgstr "Προσθήκη επιλεγμένων ονομάτων"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:72
+msgid "Add Selected Names with Full Path"
+msgstr "Προσθήκη επιλεγμένων ονομάτων με πλήρη διαδρομή"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:499
+#: cmd:cm_AddToStash:0
+msgid "Add to Stash"
+msgstr "Προσθήκη στην αποθήκη"
+
+#: src/atbcmder/ui/main_window_navigation.py:215
+msgid "Added to the stash."
+msgstr "Προστέθηκε στην αποθήκη."
+
+#: src/atbcmder/ui/main_window_navigation.py:264
+msgid "AirDrop is not available. Check that Wi-Fi and Bluetooth are on."
+msgstr "Το AirDrop δεν είναι διαθέσιμο. Ελέγξτε ότι το Wi-Fi και το Bluetooth είναι ενεργά."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:503
+#: cmd:cm_AirDrop:0
+msgid "AirDrop..."
+msgstr "AirDrop…"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:77
+msgid "Benchmark data size: %d MB"
+msgstr "Όγκος δεδομένων δοκιμής: %d MB"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:485
+#: cmd:cm_CopyNetNamesToClip:0
+msgid "Copy Network Names to Clipboard"
+msgstr "Αντιγραφή ονομάτων δικτύου στο πρόχειρο"
+
+#: src/atbcmder/ui/main_window_network.py:153
+msgid ""
+"Could not eject %s, probably because a program is using it:\n\n%"
+"s\n\nForce the eject? Programs with open files on it may lose un"
+"saved changes."
+msgstr "Δεν ήταν δυνατή η εξαγωγή του %s, πιθανώς επειδή το χρησιμοποιεί κάποιο πρόγραμμα:\n\n%s\n\nΑναγκαστική εξαγωγή; Προγράμματα με ανοιχτά αρχεία σε αυτό μπορεί να χάσουν μη αποθηκευμένες αλλαγές."
+
+#: src/atbcmder/ui/main_window_network.py:147
+msgid "Could not eject %s:\n\n%s"
+msgstr "Δεν ήταν δυνατή η εξαγωγή του %s:\n\n%s"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+msgid "Could not save the ignore list: %s"
+msgstr "Δεν ήταν δυνατή η αποθήκευση της λίστας παράβλεψης: %s"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:498
+#: cmd:cm_Eject:0
+msgid "Eject Volume"
+msgstr "Εξαγωγή τόμου"
+
+#: src/atbcmder/ui/main_window_network.py:135
+msgid "Ejecting %s..."
+msgstr "Εξαγωγή του %s…"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:501
+#: cmd:cm_EmptyStash:0
+msgid "Empty Stash"
+msgstr "Άδειασμα αποθήκης"
+
+#: src/atbcmder/ui/main_window_file_commands.py:541
+msgid "Files on local disks were left out."
+msgstr "Τα αρχεία σε τοπικούς δίσκους παραλείφθηκαν."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:490
+#: cmd:cm_FocusTreeView:0
+msgid "Focus Folder Tree"
+msgstr "Εστίαση στο δέντρο φακέλων"
+
+#~ msgid "Hash"
+#~ msgstr "Hash"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:76
+#: src/atbcmder/core/commands/dummy_i18n.py:496
+#: cmd:cm_Benchmark:0
+msgid "Hash Benchmark"
+msgstr "Δοκιμή επιδόσεων hash"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:66
+msgid "Hide these files and folders in the panels:"
+msgstr "Απόκρυψη αυτών των αρχείων και φακέλων στα πλαίσια:"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+#: src/atbcmder/ui/options/page_ignore_list.py:19
+#: src/atbcmder/core/commands/dummy_i18n.py:493
+msgid "Ignore List"
+msgstr "Λίστα παράβλεψης"
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is off."
+msgstr "Η λίστα παράβλεψης είναι ανενεργή."
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is on: matching files are hidden."
+msgstr "Η λίστα παράβλεψης είναι ενεργή: τα αρχεία που ταιριάζουν αποκρύπτονται."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:507
+#: cmd:cm_SetAllTabsOptionDirsInNewTab:0
+msgid "Lock All Tabs"
+msgstr "Κλείδωμα όλων των καρτελών"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:509
+#: cmd:cm_SetAllTabsOptionPathResets:0
+msgid "Lock All Tabs, Folder Changes Allowed"
+msgstr "Κλείδωμα όλων των καρτελών, με αλλαγή φακέλου"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:508
+#: cmd:cm_SetAllTabsOptionPathLocked:0
+msgid "Lock All Tabs, No Folder Changes"
+msgstr "Κλείδωμα όλων των καρτελών, χωρίς αλλαγή φακέλου"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:67
+msgid ""
+"One mask per line, such as *.tmp. A mask that starts with / matc"
+"hes the full path; a mask that ends with / matches folders only."
+msgstr "Μία μάσκα ανά γραμμή, π.χ. *.tmp. Μάσκα που αρχίζει με / ταιριάζει με την πλήρη διαδρομή· μάσκα που τελειώνει σε / μόνο με φακέλους."
+
+#: src/atbcmder/ui/main_window_navigation.py:209
+msgid "Only files on this Mac can be stashed."
+msgstr "Μόνο αρχεία αυτού του Mac μπορούν να μπουν στην αποθήκη."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:505
+#: cmd:cm_OpeniCloud:0
+msgid "Open iCloud Drive"
+msgstr "Άνοιγμα iCloud Drive"
+
+#: src/atbcmder/ui/main_window_navigation.py:222
+msgid "Open the stash first."
+msgstr "Ανοίξτε πρώτα την αποθήκη."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:500
+#: cmd:cm_RemoveFromStash:0
+msgid "Remove from Stash"
+msgstr "Αφαίρεση από την αποθήκη"
+
+#: src/atbcmder/ui/main_window_navigation.py:225
+#: src/atbcmder/ui/main_window_navigation.py:235
+msgid "Removed from the stash."
+msgstr "Αφαιρέθηκε από την αποθήκη."
+
+#: cmd:cm_RenameNoAsk:0
+msgid "RenameNoAsk"
+msgstr "Μετακίνηση χωρίς ερώτηση"
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/main_window_app_commands.py:325
+msgid "Save File Details"
+msgstr "Αποθήκευση λεπτομερειών αρχείων"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:484
+#: cmd:cm_SaveFileDetailsToFile:0
+msgid "Save File Details to File"
+msgstr "Αποθήκευση λεπτομερειών αρχείων σε αρχείο"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:73
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Save list in:"
+msgstr "Αποθήκευση λίστας σε:"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:480
+#: cmd:cm_MarkCurrentPath:0
+msgid "Select all files in the same folder"
+msgstr "Επιλογή όλων των αρχείων του ίδιου φακέλου"
+
+#: src/atbcmder/ui/main_window_navigation.py:261
+msgid "Select files on this Mac to send."
+msgstr "Επιλέξτε αρχεία αυτού του Mac για αποστολή."
+
+#: src/atbcmder/ui/main_window_navigation.py:246
+msgid "Select files on this Mac to share."
+msgstr "Επιλέξτε αρχεία αυτού του Mac για κοινή χρήση."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:482
+#: cmd:cm_SetSortMode:0
+msgid "Set sort options"
+msgstr "Ορισμός επιλογών ταξινόμησης"
+
+#: cmd:cm_SetTabOptionDirsInNewTab:0
+msgid "SetTabOptionDirsInNewTab"
+msgstr "Κλείδωμα αυτής της καρτέλας"
+
+#: cmd:cm_SetTabOptionPathLocked:0
+msgid "SetTabOptionPathLocked"
+msgstr "Κλείδωμα καρτέλας (χωρίς πλοήγηση)"
+
+#: cmd:cm_SetTabOptionPathResets:0
+msgid "SetTabOptionPathResets"
+msgstr "Κλειδωμένη, με αλλαγή φακέλου"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:502
+#: cmd:cm_Share:0
+msgid "Share..."
+msgstr "Κοινή χρήση…"
+
+#: src/atbcmder/ui/main_window_navigation.py:253
+msgid "Sharing is not available."
+msgstr "Η κοινή χρήση δεν είναι διαθέσιμη."
+
+#~ msgid "Show the folder tree beside the files first (View > Tree View)."
+#~ msgstr ""
+
+#: src/atbcmder/core/commands/dummy_i18n.py:483
+#: cmd:cm_UniversalSingleDirectSort:0
+msgid "Sort panel by column"
+msgstr "Ταξινόμηση πλαισίου κατά στήλη"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Speed (MB/s)"
+msgstr "Ταχύτητα (MB/s)"
+
+#: src/atbcmder/ui/main_window_navigation.py:193
+msgid "Stash"
+msgstr "Αποθήκη"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+#: cmd:cm_SyncChangeDir:0
+msgid "Synchronous Navigation"
+msgstr "Συγχρονισμένη πλοήγηση"
+
+#: src/atbcmder/ui/main_window_file_commands.py:611
+msgid "Synchronous navigation is off: the panels no longer match."
+msgstr "Η συγχρονισμένη πλοήγηση απενεργοποιήθηκε: τα πλαίσια δεν αντιστοιχούν πια."
+
+#: src/atbcmder/ui/main_window_file_commands.py:580
+msgid "Synchronous navigation is on."
+msgstr "Η συγχρονισμένη πλοήγηση είναι ενεργή."
+
+#: src/atbcmder/ui/main_window_file_commands.py:577
+msgid "Synchronous navigation works only between local folders."
+msgstr "Η συγχρονισμένη πλοήγηση λειτουργεί μόνο μεταξύ τοπικών φακέλων."
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Text files (*.txt);;All files (*)"
+msgstr "Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:346
+msgid "The ignore list is empty. Add masks in Preferences > Ignore List."
+msgstr "Η λίστα παράβλεψης είναι κενή. Προσθέστε μάσκες στο Προτιμήσεις > Λίστα παράβλεψης."
+
+#: src/atbcmder/ui/main_window_file_commands.py:537
+msgid "The selected files are not on a network share."
+msgstr "Τα επιλεγμένα αρχεία δεν βρίσκονται σε κοινόχρηστο δικτύου."
+
+#: src/atbcmder/ui/main_window_navigation.py:233
+msgid "The stash is already empty."
+msgstr "Η αποθήκη είναι ήδη άδεια."
+
+#: src/atbcmder/ui/main_window_navigation.py:213
+msgid "These files are already in the stash."
+msgstr "Αυτά τα αρχεία βρίσκονται ήδη στην αποθήκη."
+
+#: src/atbcmder/ui/main_window_network.py:116
+msgid "This folder is not on a volume that can be ejected."
+msgstr "Αυτός ο φάκελος δεν βρίσκεται σε τόμο που μπορεί να εξαχθεί."
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Time (ms)"
+msgstr "Χρόνος (ms)"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:497
+#: cmd:cm_ToggleFullscreenConsole:0
+msgid "Toggle Full-Window Terminal"
+msgstr "Εναλλαγή τερματικού σε όλο το παράθυρο"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:491
+#: cmd:cm_SwitchIgnoreList:0
+msgid "Toggle Ignore List"
+msgstr "Εναλλαγή λίστας παράβλεψης"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:487
+#: cmd:cm_TransferLeft:0
+msgid "Transfer to Left Panel"
+msgstr "Μεταφορά στο αριστερό πλαίσιο"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:488
+#: cmd:cm_TransferRight:0
+msgid "Transfer to Right Panel"
+msgstr "Μεταφορά στο δεξί πλαίσιο"
+
+#: src/atbcmder/ui/main_window_network.py:147
+#: src/atbcmder/ui/main_window_network.py:157
+msgid "Unknown error"
+msgstr "Άγνωστο σφάλμα"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:506
+#: cmd:cm_SetAllTabsOptionNormal:0
+msgid "Unlock All Tabs"
+msgstr "Ξεκλείδωμα όλων των καρτελών"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:481
+#: cmd:cm_UnmarkCurrentPath:0
+msgid "Unselect all files in the same folder"
+msgstr "Αποεπιλογή όλων των αρχείων του ίδιου φακέλου"
+
+#: src/atbcmder/ui/main_window_navigation.py:270
+msgid "iCloud Drive is not turned on for this Mac."
+msgstr "Το iCloud Drive δεν είναι ενεργό σε αυτό το Mac."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:170
+msgid ""
+"Show the folder tree beside the files first: Show > Tree View (S"
+"plit)."
+msgstr "Εμφανίστε πρώτα το δέντρο φακέλων δίπλα στα αρχεία: Εμφάνιση > Προβολή δέντρου (Split)."
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Algorithm"
+msgstr "Αλγόριθμος"

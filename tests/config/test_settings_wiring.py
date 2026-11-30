@@ -541,3 +541,72 @@ class TestViewerMaxTextWidth(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------------------
+# Preferences apply with minimize_to_tray: hotkey worker retirement must not
+# abort the apply pipeline before the Quick Search overlays are synced.
+# ---------------------------------------------------------------------------
+
+class TestPreferencesApplyWithTray(_MainWindowTestCase):
+    """Apply/Cancel with ``minimize_to_tray`` enabled restarts the global hotkey worker."""
+
+    def _enable_tray_with_running_worker(self) -> None:
+        self.cfg.set("ui", "minimize_to_tray", True)
+        self.win._minimize_to_tray_enabled = True
+        self.win._update_global_hotkey_status()
+        self.assertIsNotNone(self.win.hotkey_worker)
+        # A different key forces the old worker to be retired on the next update.
+        self.cfg.set("ui", "global_hotkey", "Ctrl+Alt+J")
+
+    def test_hotkey_worker_restart_does_not_raise(self) -> None:
+        self._enable_tray_with_running_worker()
+        old = self.win.hotkey_worker
+        self.win._update_global_hotkey_status()
+        self.assertIsNot(self.win.hotkey_worker, old)
+        self.assertTrue(self.win.hotkey_worker.isRunning())
+
+    def test_disabling_tray_retires_worker(self) -> None:
+        self._enable_tray_with_running_worker()
+        self.win._minimize_to_tray_enabled = False
+        self.win._update_global_hotkey_status()
+        self.assertIsNone(self.win.hotkey_worker)
+
+    def test_apply_syncs_quick_search_overlays(self) -> None:
+        from atbcmder.core.quick_search import matches_name
+
+        self._enable_tray_with_running_worker()
+        self.cfg.set("quick_search", "match_beginning", False)
+        self.cfg.set("quick_search", "match_ending", False)
+        self.win._apply_options_changes()
+        for panel in (self.win.left_panel, self.win.right_panel):
+            overlay = panel.quick_search_overlay
+            self.assertFalse(overlay.match_beginning_button.isChecked())
+            self.assertFalse(overlay.match_ending_button.isChecked())
+            options = overlay.current_options()
+            self.assertTrue(matches_name("ATBOffice", "office", options))
+            self.assertTrue(matches_name("ATBOffice", "office", options, filter_mode=True))
+
+    def test_cancel_with_tray_enabled_does_not_raise(self) -> None:
+        from PySide6.QtWidgets import QDialog
+        from atbcmder.ui.options import options_dialog
+
+        class _CancelledDialog:
+            def __init__(self, parent) -> None:
+                pass
+
+            def _switch_to_page(self, title: str) -> None:
+                pass
+
+            def exec(self):
+                return QDialog.DialogCode.Rejected
+
+        self._enable_tray_with_running_worker()
+        with patch.object(options_dialog, "OptionsDialog", _CancelledDialog):
+            self.win.cmd_Options()
+        self.assertTrue(self.win.hotkey_worker.isRunning())
+
+    def test_semantic_provider_preferences_use_cmd_options(self) -> None:
+        with patch.object(type(self.win), "cmd_Options") as cmd_options:
+            self.win._open_semantic_provider_preferences()
+        cmd_options.assert_called_once_with("Semantic Filter")

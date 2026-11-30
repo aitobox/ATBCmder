@@ -40,6 +40,7 @@ _COMMANDS = [
     ("cm_HorizontalPanels", "Horizontal file panels", [], "Main", ""),
     ("cm_TreeViewBoth", "Tree View (Both Panels)", [], "Main", ""),
     ("cm_TreeViewSplit", "Tree View (Split)", [], "Main", ""),
+    ("cm_ToggleFullscreenConsole", "Toggle Full-Window Terminal", [], "Main", ""),
 ]
 
 

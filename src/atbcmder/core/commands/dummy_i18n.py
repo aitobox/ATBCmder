@@ -499,6 +499,10 @@ tr("Focus Folder Tree")
 tr("Toggle Ignore List")
 tr("Configure Ignore List")
 tr("Ignore List")
+tr("Show Context Menu")
+tr("Show/Hide Toolbar")
+tr("Hash Benchmark")
+tr("Toggle Full-Window Terminal")
 
 # Strings translated through a variable outside the command registry.
 # Hotkey editor fallback name for cm_DuplicateTab, which has no description.

@@ -54,6 +54,7 @@ _COMMANDS = [
     ("cm_SetTabOptionLock", "Lock this tab", [], "Main", ""),
     ("cm_SetTabOptionLockWithSubdirs", "Locked, but directory changes allowed", [], "Main", ""),
     ("cm_SetTabOptionLockNoNavigation", "Lock tab (no navigation)", [], "Main", ""),
+    ("cm_ContextMenu", "Show Context Menu", [], "Main", ""),
 ]
 
 

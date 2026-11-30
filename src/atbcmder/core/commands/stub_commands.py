@@ -86,7 +86,6 @@ _COMMANDS: dict[str, str] = {
     "cm_ShowCustomFieldsDialog": "View",
     "cm_ShowTabBar": "View",
     "cm_ShowTreePanel": "View",
-    "cm_ToggleFullscreenConsole": "View",
     "cm_ToggleHidden": "View",
     "cm_ToggleShowHide": "View",
     "cm_ToolBar": "View",
@@ -96,7 +95,6 @@ _COMMANDS: dict[str, str] = {
     "cm_ZoomReset": "View",
     # Window
     "cm_CloseWindow": "Window",
-    "cm_ContextMenu": "Window",
     "cm_Duplicatetab": "Window",
     "cm_EnableMaximizeWindow": "Window",
     "cm_EnableMinimizeWindow": "Window",
@@ -113,11 +111,8 @@ _COMMANDS: dict[str, str] = {
     "cm_TabsPopup": "Window",
     # Operations
     "cm_AllFileOperations": "Operations",
-    "cm_Benchmark": "Operations",
-    "cm_ExecuteToolbarItem": "Operations",
     "cm_LogCmdLineParameters": "Operations",
     "cm_OperationsPanel": "Operations",
-    "cm_ShowButtonMenu": "Operations",
     "cm_SyncDirList": "Operations",
     # Configuration
     "cm_Backup": "Configuration",
@@ -140,19 +135,9 @@ _COMMANDS: dict[str, str] = {
 }
 
 
-# Double Commander commands whose ``cmd_*`` method on MainWindow is still a placeholder. They
-# keep an empty description (the status bar spells out the ID) until they are implemented.
-_PENDING_DC_COMMANDS: frozenset[str] = frozenset({
-    "cm_ContextMenu", "cm_ExecuteToolbarItem", "cm_ShowButtonMenu", "cm_ToggleFullscreenConsole",
-})
-
-
 def register(reg: CommandRegistry) -> None:
     for cmd_id, category in _COMMANDS.items():
         if reg.is_registered(cmd_id):
             continue
-        if cmd_id in _PENDING_DC_COMMANDS:
-            description = ""
-        else:
-            description = cmd_id.replace("cm_", "").replace("_", " ")
+        description = cmd_id.replace("cm_", "").replace("_", " ")
         reg.register_stub(cmd_id, description=description, category=category)

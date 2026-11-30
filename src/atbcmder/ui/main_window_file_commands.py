@@ -9,7 +9,8 @@ import logging
 import os
 from pathlib import Path
 
-from PySide6.QtCore import QEventLoop, QObject, QThread, Signal
+from PySide6.QtCore import QEventLoop, QObject, QPoint, QThread, Signal
+from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
     QLineEdit,
     QMessageBox,
@@ -17,10 +18,10 @@ from PySide6.QtWidgets import (
     QInputDialog,
     QApplication,
     QFileDialog,
+    QMenu,
     QWidget,
 )
 
-from ..core.cmd_registry import stub_command
 from ..core.theme_manager import ThemeManager
 from ..core.i18n import tr, safe_tr
 from ..core.config import Config
@@ -670,9 +671,23 @@ class FileCommandsMixin:
     def cmd_Minimize(self) -> None:
         self.showMinimized()
 
-    @stub_command
     def cmd_ContextMenu(self) -> None:
-        pass
+        """Open the file context menu at the entry under the cursor (keyboard access to the right-click menu)."""
+        panel = self.active_panel
+        view = panel.current_view() if panel else None
+        model = panel.current_model() if panel else None
+        if view is None or model is None:
+            return
+        index = view.currentIndex()
+        viewport = view.viewport()
+        if index.isValid():
+            rect = view.visualRect(index)
+            local = QPoint(rect.left() + rect.height(), rect.bottom())
+        else:
+            local = viewport.rect().center()
+        entry = model.entry_at(index.row()) if index.isValid() else None
+        background = (entry is None or entry.name == "..") and not model.selected_entries()
+        self.show_context_menu(viewport.mapToGlobal(local), panel, background=background)
 
     def cmd_ShowSysFiles(self, checked: bool | None = None) -> None:
         self._toggle_show_hidden(checked)
@@ -746,9 +761,40 @@ class FileCommandsMixin:
     def cmd_ShowMainMenu(self, checked: bool) -> None:
         self.menuBar().setVisible(checked)
 
-    @stub_command
-    def cmd_ShowButtonMenu(self) -> None:
-        pass
+    def cmd_ShowButtonMenu(self, *params: str) -> None:
+        """Show or hide the toolbar (``toolbar=on|off``), or with ``treeview=on`` pick a button from a menu."""
+        from ..core.command_params import bool_value, param_value
+
+        if bool_value(param_value(params, "treeview")):
+            self._show_toolbar_button_menu()
+            return
+        wanted = bool_value(param_value(params, "toolbar"))
+        self.cmd_VisButtonbar(self.main_toolbar.isHidden() if wanted is None else wanted)
+
+    def _toolbar_button_actions(self) -> list[QAction]:
+        """The main toolbar's buttons in order, including the ones in the overflow menu."""
+        overflow = getattr(self, "_toolbar_overflow", None)
+        chevron = overflow.chevron_action if overflow is not None else None
+        actions = [
+            a for a in self.main_toolbar.actions()
+            if a is not chevron and not a.property("toolbar_aux") and not a.property("toolbar_spacer")
+        ]
+        if overflow is not None:
+            actions += [item.action for item in overflow.hidden_items() if item.action is not None]
+        return actions
+
+    def _show_toolbar_button_menu(self) -> None:
+        menu = QMenu(self)
+        for action in self._toolbar_button_actions():
+            if action.isSeparator():
+                menu.addSeparator()
+            elif action.isVisible() and (action.text() or action.menu()):
+                menu.addAction(action)
+        if menu.isEmpty():
+            menu.deleteLater()
+            return
+        menu.exec(self.mapToGlobal(self.rect().center()))
+        menu.deleteLater()
 
     def cmd_RenameOnly(self) -> None:
         self.cmd_Rename()

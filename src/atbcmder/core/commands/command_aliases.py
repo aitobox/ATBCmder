@@ -80,6 +80,7 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_OpenTab": "cm_NewTab",
     "cm_LoadTab": "cm_LoadTabs",
     "cm_SaveTab": "cm_SaveTabs",
+    "cm_ShowContextMenu": "cm_ContextMenu",
     # Operations / tools
     "cm_AllFileOperations": "cm_OperationsViewer",
     "cm_LogCmdLineParameters": "cm_DebugShowCommandParameters",
@@ -236,4 +237,9 @@ WONT_PORT: dict[str, str] = {
     "cm_WlxConfig": _NO_PLUGIN_HOST,
     "cm_PluginsSetup": _NO_PLUGIN_HOST,
     "cm_OptionsPlugins": _NO_PLUGIN_HOST,
+    # Window and Tools group (#349)
+    "cm_ExecuteToolbarItem": (
+        "DC-internal command that clicks a toolbar button by its ID (DC stores it when a button gets "
+        "a hotkey); ATBCmder toolbar buttons have no IDs, and their commands take hotkeys directly."
+    ),
 }

@@ -15,7 +15,6 @@ from typing import TYPE_CHECKING
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QBoxLayout, QMessageBox, QInputDialog, QApplication
 
-from ..core.cmd_registry import stub_command
 from ..core.theme_manager import ThemeManager
 from ..core.i18n import tr, safe_tr
 from ..core.operation_log import LogCategory, LogStatus, write_log
@@ -70,9 +69,39 @@ class NavigationMixin:
     def cmd_ConfirmCommandLine(self) -> None:
         self._execute_cmd()
 
-    @stub_command
     def cmd_ToggleFullscreenConsole(self) -> None:
-        pass
+        """Show a shell in place of the panels, or bring the panels back (DC ToggleFullscreenConsole).
+
+        The shell starts in the active panel's folder and keeps running while hidden.
+        """
+        panels = getattr(self, "splitter", None) if getattr(self, "use_classic_splitter", False) else getattr(self, "panels_container", None)
+        if panels is None:
+            return
+        console = getattr(self, "_fullscreen_console", None)
+        if console is not None and console.isVisible():
+            console.hide()
+            panels.show()
+            view = self.active_panel.current_view() if self.active_panel else None
+            if view is not None:
+                view.setFocus()
+            return
+        model = self.active_panel.current_model() if self.active_panel else None
+        path = model.current_path if model else ""
+        cwd = path if path and "://" not in path and os.path.isdir(path) else real_home()
+        if console is None:
+            from .terminal_widget import TerminalWidget
+
+            central = self.centralWidget()
+            console = TerminalWidget(central)
+            layout = central.layout()
+            layout.insertWidget(layout.indexOf(panels) + 1, console, 1)
+            self._fullscreen_console = console
+            console.start(cwd)
+        else:
+            console.sync_directory(cwd)
+        panels.hide()
+        console.show()
+        console.setFocus()
 
     def cmd_DirHistory(self) -> None:
         """Show a popup of recent navigation history paths for the active panel."""
@@ -490,10 +519,17 @@ class NavigationMixin:
             return float(self.middle_toolbar_bar.get_ratio())
         return float(self._cfg.get("window", "panel_ratio", default=0.5) or 0.5)
 
-    @stub_command
-    def cmd_Benchmark(self) -> None: pass
-    @stub_command
-    def cmd_ExecuteToolbarItem(self) -> None: pass
+    def cmd_Benchmark(self) -> None:
+        """Measure how fast each checksum algorithm hashes data (DC cm_Benchmark)."""
+        from .hash_benchmark_dialog import HashBenchmarkDialog
+        from .main_window_support import _safe_delete_later
+
+        dlg = HashBenchmarkDialog(self)
+        try:
+            dlg.exec()
+        finally:
+            _safe_delete_later(dlg)
+
     def cmd_DoAnyCmCommand(self, cmd_name: str, *args) -> None:
         method_name = f"cmd_{cmd_name.replace('cm_', '')}"
         if hasattr(self, method_name):

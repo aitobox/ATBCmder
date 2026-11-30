@@ -24,6 +24,8 @@ _COMMANDS = [
     ("cm_OperationsLog", "Show operations log", [], "Main", ""),
     ("cm_ShowSysInfo", "Show system info", [], "Main", ""),
     ("cm_RunTerm", "Run Terminal", ['Ctrl+J'], "Main", "utilities-terminal"),
+    ("cm_ShowButtonMenu", "Show/Hide Toolbar", [], "Main", ""),
+    ("cm_Benchmark", "Hash Benchmark", [], "Main", ""),
 ]
 
 

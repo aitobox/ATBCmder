@@ -406,3 +406,115 @@ def test_ignore_list_page_round_trips_masks(qtbot, tmp_path: Path) -> None:
     qtbot.addWidget(again)
     assert again.masks_edit.toPlainText() == "*.bak\nnode_modules/"
     again.retranslate_ui()
+
+
+# --- #349 Window and Tools ----------------------------------------------------------------
+
+
+def test_window_and_tool_commands_are_implemented(main_win: MainWindow) -> None:
+    _assert_implemented(
+        main_win, "cm_ContextMenu", "cm_ShowContextMenu", "cm_ShowButtonMenu",
+        "cm_ToggleFullscreenConsole", "cm_Benchmark",
+    )
+    assert not main_win.command_registry.is_registered("cm_ExecuteToolbarItem")
+
+
+def test_context_menu_opens_at_the_cursor_entry(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    (tmp_path / "left" / "a.txt").write_text("a")
+    model = main_win.active_panel.current_model()
+    model.refresh()
+    _wait_loaded(qtbot, model)
+    _focus_path(main_win, str(tmp_path / "left" / "a.txt"))
+    with patch.object(MainWindow, "show_context_menu") as show:
+        main_win.command_registry.execute("cm_ContextMenu")
+        main_win.command_registry.execute("cm_ShowContextMenu")
+    assert show.call_count == 2
+    assert show.call_args.args[1] is main_win.active_panel
+    assert show.call_args.kwargs["background"] is False
+
+    main_win.active_panel.current_view().setCurrentIndex(model.index(0, 0))  # ".."
+    with patch.object(MainWindow, "show_context_menu") as show:
+        main_win.command_registry.execute("cm_ContextMenu")
+    assert show.call_args.kwargs["background"] is True
+
+
+def test_show_button_menu_toggles_the_toolbar(main_win: MainWindow) -> None:
+    with patch.object(MainWindow, "cmd_VisButtonbar") as vis:
+        main_win.command_registry.execute("cm_ShowButtonMenu")
+        main_win.command_registry.execute("cm_ShowButtonMenu", "toolbar=off")
+        main_win.command_registry.execute("cm_ShowButtonMenu", "toolbar=on")
+    assert vis.call_args_list[0].args == (main_win.main_toolbar.isHidden(),)
+    assert [c.args for c in vis.call_args_list[1:]] == [(False,), (True,)]
+
+
+def test_show_button_menu_lists_toolbar_buttons(main_win: MainWindow) -> None:
+    from PySide6.QtWidgets import QMenu
+
+    shown: list[list[str]] = []
+
+    class RecordingMenu(QMenu):
+        def exec(self, *args) -> None:
+            shown.append([a.text() for a in self.actions() if not a.isSeparator()])
+
+    with patch("atbcmder.ui.main_window_file_commands.QMenu", RecordingMenu):
+        main_win.command_registry.execute("cm_ShowButtonMenu", "treeview=on")
+    assert shown and shown[0]
+    expected = [a.text() for a in main_win._toolbar_button_actions() if not a.isSeparator() and a.isVisible() and (a.text() or a.menu())]
+    assert shown[0] == expected
+
+
+def test_fullscreen_console_swaps_panels_and_shell(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    from atbcmder.ui.terminal_widget import TerminalWidget
+
+    main_win.show()
+    qtbot.waitExposed(main_win)
+    panels = main_win.splitter if main_win.use_classic_splitter else main_win.panels_container
+    with patch.object(TerminalWidget, "start") as start:
+        main_win.command_registry.execute("cm_ToggleFullscreenConsole")
+        console = main_win._fullscreen_console
+        assert console.isVisible() and not panels.isVisible()
+        start.assert_called_once_with(str(tmp_path / "left"))
+        main_win.command_registry.execute("cm_ToggleFullscreenConsole")
+        assert not console.isVisible() and panels.isVisible()
+        with patch.object(TerminalWidget, "sync_directory") as sync:
+            main_win.command_registry.execute("cm_ToggleFullscreenConsole")
+        sync.assert_called_once_with(str(tmp_path / "left"))
+        assert start.call_count == 1
+
+
+def test_hash_benchmark_times_every_algorithm() -> None:
+    from atbcmder.core import hash_benchmark
+
+    progress: list[int] = []
+    results = hash_benchmark.run_benchmark(
+        data_size=64 * 1024, block_size=1024, on_progress=lambda _n, p: progress.append(p)
+    )
+    assert sorted(r.name for r in results) == sorted(hash_benchmark.ALGORITHMS)
+    assert [r.time_ms for r in results] == sorted(r.time_ms for r in results)
+    assert all(r.speed_mbps > 0 for r in results)
+    assert progress[-1] == 100
+    assert hash_benchmark.run_benchmark(data_size=4096, block_size=1024, is_cancelled=lambda: True) == []
+
+
+def test_hash_benchmark_dialog_shows_results(qtbot) -> None:
+    from atbcmder.ui.hash_benchmark_dialog import HashBenchmarkDialog
+
+    dlg = HashBenchmarkDialog(data_size=1024 * 1024)
+    qtbot.addWidget(dlg)
+    dlg.show()
+    qtbot.waitUntil(lambda: not dlg.is_running and dlg.table.rowCount() > 0, timeout=10000)
+    assert dlg.table.rowCount() == len(dlg.results)
+    dlg.retranslate_ui()
+    dlg.reject()
+
+
+def test_hash_benchmark_dialog_stops_when_closed(qtbot) -> None:
+    from atbcmder.ui.hash_benchmark_dialog import HashBenchmarkDialog
+
+    dlg = HashBenchmarkDialog(data_size=512 * 1024 * 1024)
+    qtbot.addWidget(dlg)
+    dlg.show()
+    thread = dlg._thread
+    dlg.reject()
+    assert dlg._thread is None and thread.cancelled
+    qtbot.waitUntil(lambda: thread.isFinished(), timeout=10000)

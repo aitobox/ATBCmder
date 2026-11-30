@@ -18,7 +18,6 @@ from PySide6.QtWidgets import (
     QInputDialog,
     QApplication,
     QFileDialog,
-    QMenu,
     QWidget,
 )
 
@@ -784,6 +783,9 @@ class FileCommandsMixin:
         return actions
 
     def _show_toolbar_button_menu(self) -> None:
+        # Local import: tests patch atbcmder.ui.main_window.QMenu, so mixins keep it out of module scope.
+        from PySide6.QtWidgets import QMenu
+
         menu = QMenu(self)
         for action in self._toolbar_button_actions():
             if action.isSeparator():

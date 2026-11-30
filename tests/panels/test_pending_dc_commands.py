@@ -470,7 +470,7 @@ def test_show_button_menu_lists_toolbar_buttons(main_win: MainWindow) -> None:
         def exec(self, *args) -> None:
             shown.append([a.text() for a in self.actions() if not a.isSeparator()])
 
-    with patch("atbcmder.ui.main_window_file_commands.QMenu", RecordingMenu):
+    with patch("PySide6.QtWidgets.QMenu", RecordingMenu):
         main_win.command_registry.execute("cm_ShowButtonMenu", "treeview=on")
     assert shown and shown[0]
     expected = [a.text() for a in main_win._toolbar_button_actions() if not a.isSeparator() and a.isVisible() and (a.text() or a.menu())]

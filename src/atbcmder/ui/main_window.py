@@ -500,7 +500,29 @@ class MainWindow(
 
     def __init__(self) -> None:
         super().__init__()
+        # The phases run in this order on purpose: later ones read widgets and state
+        # created by earlier ones (the menu needs the toolbar and command line; the
+        # command registry binds cmd_* handlers that the shortcuts and toolbar use).
+        self._init_window_state()
+        main_layout = self._init_central_layout()
+        self._init_panels(main_layout)
+        self._restore_session()
+        self._connect_panel_signals()
+        self._init_command_line()
+        self._init_footer(main_layout)
+        self._init_main_toolbar()
+        self._init_status_monitoring()
+        self._init_menu()
+        self._update_cmd_prompt()
+        self._init_system_tray()
+        self._init_operation_state()
+        self._init_window_shortcuts()
+        self._register_commands()
+        self._init_toolbar_items()
+        self._finish_startup()
 
+    def _init_window_state(self) -> None:
+        """Config, window title/size and the window-level flags the other phases read."""
         self._cfg = Config()
         self.clipboard_service = self._cfg.clipboard_service
         self.setWindowTitle(tr("ATBCmder"))
@@ -519,15 +541,18 @@ class MainWindow(
             self._cfg.get("window", "height", default=800)
         )
 
-        # Central widget layout
+    def _init_central_layout(self) -> QVBoxLayout:
+        """Create the central widget; returns the layout the panels and footer go into."""
         central_widget = QWidget(self)
         central_widget.setObjectName("centralWidget")
         self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
         main_layout.setContentsMargins(*insets("sm"))
         main_layout.setSpacing(space("sm"))
+        return main_layout
 
-        # Dual Panels in Splitter or Container
+    def _init_panels(self, main_layout: QVBoxLayout) -> None:
+        """Create both file panels at their startup paths and lay them out."""
         self._search_dialogs = []
         self._active_audio_player: AudioPlayerDialog | None = None
         # Non-modal viewer windows: keep strong references so Python's GC
@@ -537,30 +562,7 @@ class MainWindow(
         # doesn't destroy them immediately after creation.
         self._open_editors: list = []
 
-        # Load paths from config
-        from ..core.config import _default_panel_path
-        _safe_fallback = _default_panel_path()
-        left_path = self._cfg.get("panels", "left_path", default=_safe_fallback)
-        right_path = self._cfg.get("panels", "right_path", default=_safe_fallback)
-
-        from ..platform.macos_sandbox import is_dir_readable, is_sandboxed
-        from ..utils.path_utils import real_home
-        _real_home = real_home() if is_sandboxed() else None
-        for _label, _path_val in [("left", left_path), ("right", right_path)]:
-            if (
-                _real_home
-                and "/Library/Containers/" in _path_val
-                and _path_val.rstrip("/").endswith("/Data")
-                and is_dir_readable(_real_home)
-            ):
-                _path_val = _real_home
-            elif not is_dir_readable(_path_val):
-                _path_val = _safe_fallback
-            if _label == "left":
-                left_path = _path_val
-            else:
-                right_path = _path_val
-
+        left_path, right_path = self._startup_panel_paths()
         self.left_panel = FilePanel(left_path, self, side="left")
         self.right_panel = FilePanel(right_path, self, side="right")
 
@@ -615,7 +617,34 @@ class MainWindow(
 
         self._window_edge_resize = WindowEdgeResizeController(self)
 
-        # Restore full session if available
+    def _startup_panel_paths(self) -> tuple[str, str]:
+        """Configured panel paths, falling back when one is unreadable or a sandbox container."""
+        from ..core.config import _default_panel_path
+        _safe_fallback = _default_panel_path()
+        left_path = self._cfg.get("panels", "left_path", default=_safe_fallback)
+        right_path = self._cfg.get("panels", "right_path", default=_safe_fallback)
+
+        from ..platform.macos_sandbox import is_dir_readable, is_sandboxed
+        from ..utils.path_utils import real_home
+        _real_home = real_home() if is_sandboxed() else None
+        for _label, _path_val in [("left", left_path), ("right", right_path)]:
+            if (
+                _real_home
+                and "/Library/Containers/" in _path_val
+                and _path_val.rstrip("/").endswith("/Data")
+                and is_dir_readable(_real_home)
+            ):
+                _path_val = _real_home
+            elif not is_dir_readable(_path_val):
+                _path_val = _safe_fallback
+            if _label == "left":
+                left_path = _path_val
+            else:
+                right_path = _path_val
+        return left_path, right_path
+
+    def _restore_session(self) -> None:
+        """Restore tabs, window geometry and the panel ratio from the saved session."""
         try:
             session = SessionManager.load()
             if session:
@@ -659,7 +688,8 @@ class MainWindow(
         except Exception as e:
             logger.warning("Failed to restore session state: %s", e)
 
-        # Track active panel
+    def _connect_panel_signals(self) -> None:
+        """Active-panel tracking, panel signals, quick view and transfer-queue hooks."""
         self._last_active_panel = self.left_panel
         self.left_panel.set_active_appearance(True)
         # Track focus globally to always know which panel is active
@@ -721,7 +751,8 @@ class MainWindow(
         self._queue_indicator.active_changed.connect(lambda _active: self._sync_background_indicators_visibility())
         self._sync_background_indicators_visibility()
 
-        # Command line shell executor
+    def _init_command_line(self) -> None:
+        """Build the command line (prompt + semantic command edit) and its state."""
         self.cmd_line_widget = QWidget(self)
         self.cmd_line_widget.setObjectName("CmdLineWidget")
         self.cmd_line_widget.setSizePolicy(
@@ -779,7 +810,8 @@ class MainWindow(
         self.cmd_line_layout.addWidget(self.cmd_prompt)
         self.cmd_line_layout.addWidget(self.cmd_edit, 1)
 
-        # Bottom function keys widget & layout
+    def _init_footer(self, main_layout: QVBoxLayout) -> None:
+        """Function-key bar, the footer that holds it and the command line, and the hidden status bar."""
         self.fkeys_widget = QWidget(self)
         self.fkeys_widget.setObjectName("FKeysWidget")
         self.fkeys_layout = QHBoxLayout(self.fkeys_widget)
@@ -810,7 +842,8 @@ class MainWindow(
         _sb.setSizeGripEnabled(False)
         _sb.hide()
 
-        # Initialize and build Main Toolbar
+    def _init_main_toolbar(self) -> None:
+        """Main toolbar with the license badge, status widget and overflow handling."""
         self.main_toolbar = QToolBar("Main Toolbar", self)
         self.main_toolbar.setObjectName("MainToolBar")
         self.main_toolbar.setIconSize(QSize(32, 32))
@@ -876,7 +909,8 @@ class MainWindow(
         self._recent_changes_panel = None
         self._uninstall_panel = None
 
-        # ATBSys system status monitoring
+    def _init_status_monitoring(self) -> None:
+        """Connect the ATBSys status bridge to the toolbar status widget."""
         from atbcmder.core.atbsys.bridge import AtbSysBridge
         self._atbsys_bridge = AtbSysBridge.instance()
         self._mole_bridge = self._atbsys_bridge  # compatibility alias
@@ -886,12 +920,8 @@ class MainWindow(
         if "pytest" not in sys.modules and not os.environ.get("PYTEST_CURRENT_TEST"):
             self._atbsys_bridge.start_status_watch()
 
-        # Initialize menu actions
-        self._init_menu()
-        self._update_cmd_prompt()
-        self._init_system_tray()
-
-        # Status operations worker
+    def _init_operation_state(self) -> None:
+        """Bookkeeping for running and backgrounded file operations."""
         self._op_worker = None
         self._op_dialog = None
         self._worker_dialogs: dict = {}
@@ -903,7 +933,8 @@ class MainWindow(
         self._audio_vfs_temps: set[str] = set()
         self._active_vfs_uploads: set[str] = set()
 
-        # Define Tab key shortcut for toggling panel focus
+    def _init_window_shortcuts(self) -> None:
+        """Window-level actions for panel focus and tab management."""
         self.act_toggle_focus = QAction(self)
         self.act_toggle_focus.triggered.connect(self.toggle_panel_focus)
         self.addAction(self.act_toggle_focus)
@@ -917,20 +948,42 @@ class MainWindow(
         self.act_close_tab.triggered.connect(self.cmd_CloseTab)
         self.addAction(self.act_close_tab)
 
-        # Initialize Command Registry and bind commands to existing stubs
+    def _make_cmd_wrapper(self, method_name: str):
+        """Wrap a method for the command registry.
+
+        The dynamic lookup respects runtime patching in tests, and the exposed method
+        name lets execute_command inspect the real signature.
+        """
+        def _wrapper(*args, **kwargs):
+            return getattr(self, method_name)(*args, **kwargs)
+
+        _wrapper._target_method_name = method_name  # type: ignore[attr-defined]
+        return _wrapper
+
+    def _make_options_wrapper(self, page_title: str | None = None):
+        def _opt_wrapper(*args, **kwargs):
+            return self.cmd_Options(page_title) if page_title else self.cmd_Options()
+
+        _opt_wrapper._target_method_name = "cmd_Options"  # type: ignore[attr-defined]
+        return _opt_wrapper
+
+    def _bind_command(self, name: str, func) -> None:
+        if self.command_registry.is_registered(name):
+            self.command_registry.bind_handler(name, func)
+        else:
+            self.command_registry.register(name, func)
+
+    def _register_commands(self) -> None:
+        """Bind every cmd_* method and the legacy/alias command IDs in the registry."""
         from atbcmder.core.cmd_registry import get_registry
         import atbcmder.core.commands  # noqa: F401 - Ensure all stubs are registered
         self.command_registry = get_registry()
+        self._bind_cmd_methods()
+        self._bind_command_aliases()
+        self.command_registry.stub_executed.connect(self._on_stub_command_executed)
 
-        def _make_cmd_wrapper(method_name: str):
-            # Dynamic lookup wrapper respects runtime patching in tests while exposing
-            # the underlying method name so execute_command inspects its real signature.
-            def _wrapper(*args, **kwargs):
-                return getattr(self, method_name)(*args, **kwargs)
-
-            _wrapper._target_method_name = method_name  # type: ignore[attr-defined]
-            return _wrapper
-
+    def _bind_cmd_methods(self) -> None:
+        """Register each cmd_<Name> method as cm_<Name>, plus the renamed handlers."""
         for attr_name in dir(self):
             if attr_name.startswith("cmd_"):
                 attr = getattr(self, attr_name)
@@ -940,58 +993,47 @@ class MainWindow(
                         if not self.command_registry.is_registered(cm_name):
                             self.command_registry.register_stub(cm_name)
                         continue
-                    wrapper = _make_cmd_wrapper(attr_name)
+                    wrapper = self._make_cmd_wrapper(attr_name)
                     if self.command_registry.is_registered(cm_name):
                         self.command_registry.bind_handler(cm_name, wrapper)
                     else:
                         self.command_registry.register(cm_name, wrapper)
 
-        def _bind(name, func):
-            if self.command_registry.is_registered(name):
-                self.command_registry.bind_handler(name, func)
-            else:
-                self.command_registry.register(name, func)
+        self._bind_command("cm_SwitchPanel", self._make_cmd_wrapper("toggle_panel_focus"))
+        self._bind_command("cm_SelectOrDeselectFile", self._make_cmd_wrapper("cmd_SelectOrDeselectFile"))
+        self._bind_command("cm_Open", self._make_cmd_wrapper("cmd_Open"))
+        self._bind_command("toggle_panel_focus", self._make_cmd_wrapper("toggle_panel_focus"))
+        self._bind_command("cm_MkDir", self._make_cmd_wrapper("cmd_MakeDir"))
+        self._bind_command("cm_MakeDir", self._make_cmd_wrapper("cmd_MakeDir"))
+        self._bind_command("cm_ShowHiddenFiles", self._make_cmd_wrapper("_toggle_show_hidden"))
+        self._bind_command("cm_ShowSysFiles", self._make_cmd_wrapper("_toggle_show_hidden"))
+        self._bind_command("cm_CalculateChecksum", self._make_cmd_wrapper("cmd_ChecksumCalc"))
+        self._bind_command("cm_CheckSumCalc", self._make_cmd_wrapper("cmd_ChecksumCalc"))
+        self._bind_command("cm_VerifyChecksum", self._make_cmd_wrapper("cmd_ChecksumVerify"))
+        self._bind_command("cm_CheckSumVerify", self._make_cmd_wrapper("cmd_ChecksumVerify"))
+        self._bind_command("cm_FileSearch", self._make_cmd_wrapper("cmd_Search"))
+        self._bind_command("cm_ClearAll", self._make_cmd_wrapper("cmd_ClearAll"))
+        self._bind_command("cm_FullScreen", self._make_cmd_wrapper("cmd_FullScreen"))
+        self._bind_command("cm_Drives", self._make_cmd_wrapper("cmd_Drives"))
+        self._bind_command("cm_HelpContents", self._make_cmd_wrapper("cmd_HelpContents"))
+        self._bind_command("cm_FTPConnect", self._make_cmd_wrapper("cmd_FTPConnect"))
+        self._bind_command("cm_FileDiff", self._make_cmd_wrapper("cmd_FileDiff"))
+        self._bind_command("cm_CompareFiles", self._make_cmd_wrapper("cmd_CompareFiles"))
+        self._bind_command("cm_CompareByContent", self._make_cmd_wrapper("cmd_CompareByContent"))
+        self._bind_command("cm_NextTabCtrl", self._make_cmd_wrapper("cmd_NextTabCtrl"))
+        self._bind_command("cm_PrevTabCtrl", self._make_cmd_wrapper("cmd_PrevTabCtrl"))
+        self._bind_command("cm_NextTab", self._make_cmd_wrapper("cmd_NextTab"))
+        self._bind_command("cm_PrevTab", self._make_cmd_wrapper("cmd_PrevTab"))
+        self._bind_command("cm_FocusSwap", self._make_cmd_wrapper("cmd_FocusSwap"))
+        self._bind_command("cm_ToggleBetweenPanels", self._make_cmd_wrapper("cmd_ToggleBetweenPanels"))
+        self._bind_command("cm_GoToFirst", self._make_cmd_wrapper("cmd_GoToFirst"))
+        self._bind_command("cm_GoToLast", self._make_cmd_wrapper("cmd_GoToLast"))
+        self._bind_command("cm_GoToHome", self._make_cmd_wrapper("cmd_GoToHome"))
+        self._bind_command("cm_GoToRoot", self._make_cmd_wrapper("cmd_GoToRoot"))
+        self._bind_command("cm_GoToParent", self._make_cmd_wrapper("cmd_GoToParent"))
 
-        _bind("cm_SwitchPanel", _make_cmd_wrapper("toggle_panel_focus"))
-        _bind("cm_SelectOrDeselectFile", _make_cmd_wrapper("cmd_SelectOrDeselectFile"))
-        _bind("cm_Open", _make_cmd_wrapper("cmd_Open"))
-        _bind("toggle_panel_focus", _make_cmd_wrapper("toggle_panel_focus"))
-        _bind("cm_MkDir", _make_cmd_wrapper("cmd_MakeDir"))
-        _bind("cm_MakeDir", _make_cmd_wrapper("cmd_MakeDir"))
-        _bind("cm_ShowHiddenFiles", _make_cmd_wrapper("_toggle_show_hidden"))
-        _bind("cm_ShowSysFiles", _make_cmd_wrapper("_toggle_show_hidden"))
-        _bind("cm_CalculateChecksum", _make_cmd_wrapper("cmd_ChecksumCalc"))
-        _bind("cm_CheckSumCalc", _make_cmd_wrapper("cmd_ChecksumCalc"))
-        _bind("cm_VerifyChecksum", _make_cmd_wrapper("cmd_ChecksumVerify"))
-        _bind("cm_CheckSumVerify", _make_cmd_wrapper("cmd_ChecksumVerify"))
-        _bind("cm_FileSearch", _make_cmd_wrapper("cmd_Search"))
-        _bind("cm_ClearAll", _make_cmd_wrapper("cmd_ClearAll"))
-        _bind("cm_FullScreen", _make_cmd_wrapper("cmd_FullScreen"))
-        _bind("cm_Drives", _make_cmd_wrapper("cmd_Drives"))
-        _bind("cm_HelpContents", _make_cmd_wrapper("cmd_HelpContents"))
-        _bind("cm_FTPConnect", _make_cmd_wrapper("cmd_FTPConnect"))
-        _bind("cm_FileDiff", _make_cmd_wrapper("cmd_FileDiff"))
-        _bind("cm_CompareFiles", _make_cmd_wrapper("cmd_CompareFiles"))
-        _bind("cm_CompareByContent", _make_cmd_wrapper("cmd_CompareByContent"))
-        _bind("cm_NextTabCtrl", _make_cmd_wrapper("cmd_NextTabCtrl"))
-        _bind("cm_PrevTabCtrl", _make_cmd_wrapper("cmd_PrevTabCtrl"))
-        _bind("cm_NextTab", _make_cmd_wrapper("cmd_NextTab"))
-        _bind("cm_PrevTab", _make_cmd_wrapper("cmd_PrevTab"))
-        _bind("cm_FocusSwap", _make_cmd_wrapper("cmd_FocusSwap"))
-        _bind("cm_ToggleBetweenPanels", _make_cmd_wrapper("cmd_ToggleBetweenPanels"))
-        _bind("cm_GoToFirst", _make_cmd_wrapper("cmd_GoToFirst"))
-        _bind("cm_GoToLast", _make_cmd_wrapper("cmd_GoToLast"))
-        _bind("cm_GoToHome", _make_cmd_wrapper("cmd_GoToHome"))
-        _bind("cm_GoToRoot", _make_cmd_wrapper("cmd_GoToRoot"))
-        _bind("cm_GoToParent", _make_cmd_wrapper("cmd_GoToParent"))
-
-        def _make_options_wrapper(page_title: str | None = None):
-            def _opt_wrapper(*args, **kwargs):
-                return self.cmd_Options(page_title) if page_title else self.cmd_Options()
-
-            _opt_wrapper._target_method_name = "cmd_Options"  # type: ignore[attr-defined]
-            return _opt_wrapper
-
+    def _bind_command_aliases(self) -> None:
+        """Legacy command IDs, Options-page shortcuts and former placeholder IDs."""
         # Legacy command aliases (issue #265)
         _alias_method_map = {
             # Clipboard / File
@@ -1045,7 +1087,7 @@ class MainWindow(
             "cm_TabsPopup": "cmd_ShowTabsList",
         }
         for alias_name, target_method in _alias_method_map.items():
-            _bind(alias_name, _make_cmd_wrapper(target_method))
+            self._bind_command(alias_name, self._make_cmd_wrapper(target_method))
 
         _options_page_aliases = {
             "cm_OpenAssoc": "File Associations",
@@ -1074,7 +1116,7 @@ class MainWindow(
 
         _options_page_aliases.update(OPTIONS_PAGE_ALIASES)
         for alias_name, page_title in _options_page_aliases.items():
-            _bind(alias_name, _make_options_wrapper(page_title))
+            self._bind_command(alias_name, self._make_options_wrapper(page_title))
 
         # Former placeholder IDs that run an existing command (Epic #318).
         for alias_name, target_name in COMMAND_ALIASES.items():
@@ -1082,14 +1124,13 @@ class MainWindow(
             if target_info is None or target_info.status != "implemented" or target_info.handler is None:
                 logger.warning("Alias %s targets %s, which is not implemented", alias_name, target_name)
                 continue
-            _bind(alias_name, target_info.handler)
+            self._bind_command(alias_name, target_info.handler)
             alias_info = self.command_registry.get_info(alias_name)
             if alias_info is not None and target_info.description:
                 alias_info.description = target_info.description
 
-        self.command_registry.stub_executed.connect(self._on_stub_command_executed)
-
-        # Populate toolbar items
+    def _init_toolbar_items(self) -> None:
+        """Fill the toolbars and drop non-menu QAction shortcuts so keyPressEvent resolves keys."""
         self.toolbar_mgr = ToolbarManager()
         self.populate_toolbar()
         self.apply_toolbar_appearance()
@@ -1104,6 +1145,8 @@ class MainWindow(
             if id(action) not in menu_actions:
                 action.setShortcut(QKeySequence())
 
+    def _finish_startup(self) -> None:
+        """Focus the left panel, log the start and kick off the deferred startup checks."""
         # Prevent test suite from writing config to disk
         if "pytest" in sys.modules:
             self._cfg.save = lambda: None

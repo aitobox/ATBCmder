@@ -12,11 +12,13 @@ import tempfile
 import threading
 import uuid
 from contextlib import ExitStack
+from dataclasses import dataclass
+from typing import BinaryIO, Iterator, cast
 
 from PySide6.QtCore import QThread, Signal
 
-from ..core.i18n import ntr, tr, safe_tr
-from ..core.operation_log import LogCategory, LogStatus, log_operation
+from .i18n import ntr, tr, safe_tr
+from .operation_log import LogCategory, LogStatus, log_operation
 
 from .sync_dirs_common import (
     _MTIME_TOLERANCE_SECS,
@@ -37,6 +39,77 @@ from .sync_dirs_common import (
     _path_parent_within_root,
     _StaleSyncActionError,
 )
+
+
+@dataclass(frozen=True)
+class _CopyScope:
+    """Sync roots and snapshot policy that every file of one copy, children included, must respect."""
+    validate_snapshots: bool = False
+    source_root: str = ""
+    destination_root: str = ""
+    expected_source_root: str = ""
+    expected_destination_root: str = ""
+    expected_source_identity: tuple[object, ...] | None = None
+    expected_destination_identity: tuple[object, ...] | None = None
+
+
+@dataclass
+class _CopySource:
+    """An opened copy source; ``fd`` is None for a symlink, whose target is in ``link_target``."""
+    stat: os.stat_result
+    is_symlink: bool
+    link_target: str
+    fd: int | None
+
+
+@dataclass
+class _StagingArea:
+    """Private directory a payload is written into before it replaces the destination."""
+    path: str = ""
+    root_fd: int | None = None
+    fd: int | None = None
+    name: str = ""
+    created: bool = False
+
+    @property
+    def payload_path(self) -> str:
+        return os.path.join(self.path, "payload")
+
+
+def _int_field(entry: tuple[object, ...], index: int) -> int:
+    """Read an integer stat field from a snapshot/fingerprint tuple (typed ``object``)."""
+    return int(cast(int, entry[index]))
+
+
+def _content_identity(st: os.stat_result) -> tuple[int, int, int, int, int]:
+    """Fields that change when a file is replaced or written to."""
+    return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+def _direct_children(
+    tree_snapshot: tuple[tuple[object, ...], ...],
+) -> Iterator[tuple[str, bool, tuple[tuple[object, ...], ...]]]:
+    """Yield ``(name, is_directory, subtree_snapshot)`` for each direct child, sorted by name.
+
+    ``subtree_snapshot`` is rebased so the child itself has the empty relative path, the
+    shape ``_path_snapshot`` returns for that child.
+    """
+    direct = sorted(
+        (entry for entry in tree_snapshot if entry[0] and os.path.dirname(str(entry[0])) == ""),
+        key=lambda entry: str(entry[0]),
+    )
+    for child_entry in direct:
+        child_relative = str(child_entry[0])
+        child_prefix = child_relative + os.sep
+        child_snapshot = tuple(
+            (
+                str(entry[0])[len(child_prefix):] if str(entry[0]) != child_relative else "",
+                *entry[1:],
+            )
+            for entry in tree_snapshot
+            if str(entry[0]) == child_relative or str(entry[0]).startswith(child_prefix)
+        )
+        yield child_relative, stat.S_ISDIR(_int_field(child_entry, 3)), child_snapshot
 
 
 class SyncCompareWorker(QThread):
@@ -249,12 +322,12 @@ class SyncCompareWorker(QThread):
             l_exists = l_observed is not None
             r_exists = r_observed is not None
 
-            l_is_dir = bool(l_observed and stat.S_ISDIR(int(l_observed[4])))
-            r_is_dir = bool(r_observed and stat.S_ISDIR(int(r_observed[4])))
-            l_size = int(l_observed[5]) if l_observed else -1
-            l_mtime = int(l_observed[6]) / 1_000_000_000 if l_observed else 0.0
-            r_size = int(r_observed[5]) if r_observed else -1
-            r_mtime = int(r_observed[6]) / 1_000_000_000 if r_observed else 0.0
+            l_is_dir = bool(l_observed and stat.S_ISDIR(_int_field(l_observed, 4)))
+            r_is_dir = bool(r_observed and stat.S_ISDIR(_int_field(r_observed, 4)))
+            l_size = _int_field(l_observed, 5) if l_observed else -1
+            l_mtime = _int_field(l_observed, 6) / 1_000_000_000 if l_observed else 0.0
+            r_size = _int_field(r_observed, 5) if r_observed else -1
+            r_mtime = _int_field(r_observed, 6) / 1_000_000_000 if r_observed else 0.0
 
             if l_exists and r_exists:
                 if l_is_dir and r_is_dir:
@@ -472,10 +545,10 @@ class SyncCompareWorker(QThread):
         """Compare two existing files and record their differences."""
         l_observed = self._observed_entries.get(l_path)
         r_observed = self._observed_entries.get(r_path)
-        l_size = int(l_observed[5]) if l_observed else -1
-        l_mtime = int(l_observed[6]) / 1_000_000_000 if l_observed else 0.0
-        r_size = int(r_observed[5]) if r_observed else -1
-        r_mtime = int(r_observed[6]) / 1_000_000_000 if r_observed else 0.0
+        l_size = _int_field(l_observed, 5) if l_observed else -1
+        l_mtime = _int_field(l_observed, 6) / 1_000_000_000 if l_observed else 0.0
+        r_size = _int_field(r_observed, 5) if r_observed else -1
+        r_mtime = _int_field(r_observed, 6) / 1_000_000_000 if r_observed else 0.0
 
         if l_size < 0 or r_size < 0:
             return
@@ -1448,90 +1521,172 @@ class SyncExecuteWorker(QThread):
         expected_destination_identity: tuple[object, ...] | None = None,
     ) -> bool:
         """Copy in cancellable chunks and replace a file only after a complete copy."""
+        scope = _CopyScope(
+            validate_snapshots=validate_snapshots,
+            source_root=source_root,
+            destination_root=destination_root,
+            expected_source_root=expected_source_root,
+            expected_destination_root=expected_destination_root,
+            expected_source_identity=expected_source_identity,
+            expected_destination_identity=expected_destination_identity,
+        )
+        return self._copy_entry(
+            src, dst, src_is_dir, scope, expected_source_snapshot, expected_destination_snapshot
+        )
+
+    def _assert_source_in_scope(self, path: str, scope: _CopyScope) -> None:
+        self._assert_path_within_root(
+            path, scope.source_root, scope.expected_source_root, scope.expected_source_identity
+        )
+
+    def _assert_destination_in_scope(self, path: str, scope: _CopyScope) -> None:
+        self._assert_path_within_root(
+            path,
+            scope.destination_root,
+            scope.expected_destination_root,
+            scope.expected_destination_identity,
+        )
+
+    def _copy_entry(
+        self,
+        src: str,
+        dst: str,
+        src_is_dir: bool,
+        scope: _CopyScope,
+        source_snapshot: tuple[tuple[object, ...], ...] | None,
+        destination_snapshot: tuple[tuple[object, ...], ...] | None,
+    ) -> bool:
+        """Copy one file, symlink or directory tree; False means the user cancelled."""
         if self._cancelled:
             return False
 
-        self._assert_path_within_root(src, source_root, expected_source_root, expected_source_identity)
-        self._assert_path_within_root(dst, destination_root, expected_destination_root, expected_destination_identity)
-        if validate_snapshots:
-            self._assert_snapshot(src, expected_source_snapshot)
-            self._assert_snapshot(dst, expected_destination_snapshot)
+        self._assert_source_in_scope(src, scope)
+        self._assert_destination_in_scope(dst, scope)
+        if scope.validate_snapshots:
+            self._assert_snapshot(src, source_snapshot)
+            self._assert_snapshot(dst, destination_snapshot)
         if self._cancelled:
             return False
 
         if src_is_dir:
-            self._assert_path_within_root(src, source_root, expected_source_root, expected_source_identity)
-            self._assert_path_within_root(dst, destination_root, expected_destination_root, expected_destination_identity)
-            if validate_snapshots:
-                if expected_source_snapshot is None:
-                    raise _StaleSyncActionError(safe_tr("%s has no captured source snapshot", src))
-                self._assert_snapshot(src, expected_source_snapshot)
-            self._make_directory_safely(
-                dst,
-                destination_root,
-                expected_destination_root,
-                expected_destination_identity,
-                expected_destination_snapshot,
-                validate_snapshots,
-            )
-            source_tree_snapshot = expected_source_snapshot
-            if source_tree_snapshot is None:
-                source_tree_snapshot = _path_snapshot(src, lambda: self._cancelled)
-            if source_tree_snapshot is None:
-                raise _StaleSyncActionError(safe_tr("%s disappeared during synchronization", src))
-            direct_children = sorted(
-                (entry for entry in source_tree_snapshot if entry[0] and os.path.dirname(str(entry[0])) == ""),
-                key=lambda entry: str(entry[0]),
-            )
-            for child_entry in direct_children:
-                if self._cancelled:
-                    return False
-                child_relative = str(child_entry[0])
-                child_prefix = child_relative + os.sep
-                child_snapshot = tuple(
-                    (
-                        str(entry[0])[len(child_prefix):] if str(entry[0]) != child_relative else "",
-                        *entry[1:],
-                    )
-                    for entry in source_tree_snapshot
-                    if str(entry[0]) == child_relative
-                    or str(entry[0]).startswith(child_prefix)
-                )
-                child_source = os.path.join(src, child_relative)
-                child_destination = os.path.join(dst, child_relative)
-                child_is_directory = stat.S_ISDIR(int(child_entry[3]))
-                if not self._copy_item(
-                    child_source,
-                    child_destination,
-                    child_is_directory,
-                    False,
-                    validate_snapshots=validate_snapshots,
-                    expected_source_snapshot=child_snapshot,
-                    expected_destination_snapshot=None,
-                    source_root=source_root,
-                    destination_root=destination_root,
-                    expected_source_root=expected_source_root,
-                    expected_destination_root=expected_destination_root,
-                    expected_source_identity=expected_source_identity,
-                    expected_destination_identity=expected_destination_identity,
-                ):
-                    return False
-            if validate_snapshots:
-                self._assert_snapshot(src, expected_source_snapshot)
-            self._assert_path_within_root(dst, destination_root, expected_destination_root, expected_destination_identity)
-            return not self._cancelled
+            return self._copy_directory_tree(src, dst, scope, source_snapshot, destination_snapshot)
+        return self._copy_file_entry(src, dst, scope, source_snapshot, destination_snapshot)
 
+    def _copy_directory_tree(
+        self,
+        src: str,
+        dst: str,
+        scope: _CopyScope,
+        source_snapshot: tuple[tuple[object, ...], ...] | None,
+        destination_snapshot: tuple[tuple[object, ...], ...] | None,
+    ) -> bool:
+        """Create ``dst`` and copy the reviewed children of ``src`` into it, depth first."""
+        self._assert_source_in_scope(src, scope)
+        self._assert_destination_in_scope(dst, scope)
+        if scope.validate_snapshots:
+            if source_snapshot is None:
+                raise _StaleSyncActionError(safe_tr("%s has no captured source snapshot", src))
+            self._assert_snapshot(src, source_snapshot)
+        self._make_directory_safely(
+            dst,
+            scope.destination_root,
+            scope.expected_destination_root,
+            scope.expected_destination_identity,
+            destination_snapshot,
+            scope.validate_snapshots,
+        )
+        source_tree_snapshot = source_snapshot
+        if source_tree_snapshot is None:
+            source_tree_snapshot = _path_snapshot(src, lambda: self._cancelled)
+        if source_tree_snapshot is None:
+            raise _StaleSyncActionError(safe_tr("%s disappeared during synchronization", src))
+        for child_relative, child_is_directory, child_snapshot in _direct_children(source_tree_snapshot):
+            if self._cancelled:
+                return False
+            if not self._copy_entry(
+                os.path.join(src, child_relative),
+                os.path.join(dst, child_relative),
+                child_is_directory,
+                scope,
+                child_snapshot,
+                None,
+            ):
+                return False
+        if scope.validate_snapshots:
+            self._assert_snapshot(src, source_snapshot)
+        self._assert_destination_in_scope(dst, scope)
+        return not self._cancelled
+
+    def _copy_file_entry(
+        self,
+        src: str,
+        dst: str,
+        scope: _CopyScope,
+        source_snapshot: tuple[tuple[object, ...], ...] | None,
+        destination_snapshot: tuple[tuple[object, ...], ...] | None,
+    ) -> bool:
+        """Copy a regular file or symlink through a private staging directory, then commit it."""
         dst_dir = os.path.dirname(dst) or "."
         self._ensure_parent_directories(
             dst,
-            destination_root,
-            expected_destination_root,
-            expected_destination_identity,
+            scope.destination_root,
+            scope.expected_destination_root,
+            scope.expected_destination_identity,
         )
-        self._assert_path_within_root(src, source_root, expected_source_root, expected_source_identity)
-        self._assert_path_within_root(dst, destination_root, expected_destination_root, expected_destination_identity)
+        self._assert_source_in_scope(src, scope)
+        self._assert_destination_in_scope(dst, scope)
+        source = self._open_copy_source(src, scope, source_snapshot)
+
+        stage = _StagingArea()
+        try:
+            with ExitStack() as resources:
+                source_file = (
+                    resources.enter_context(os.fdopen(source.fd, "rb"))
+                    if source.fd is not None
+                    else None
+                )
+                source.fd = None
+                self._create_staging_area(stage, resources, dst, dst_dir, scope)
+
+                if source.is_symlink:
+                    self._write_symlink_payload(stage, source)
+                elif not self._write_file_payload(stage, source_file, source, src, dst, scope):
+                    return False
+
+                if self._cancelled:
+                    return False
+
+                if scope.validate_snapshots:
+                    self._assert_snapshot(src, source_snapshot)
+                    self._assert_snapshot(dst, destination_snapshot)
+                if self._cancelled:
+                    return False
+
+                self._assert_source_in_scope(src, scope)
+                self._assert_destination_in_scope(dst, scope)
+                self._commit_staged_file(
+                    stage.path,
+                    stage.fd,
+                    dst,
+                    scope.destination_root,
+                    scope.expected_destination_root,
+                    scope.expected_destination_identity,
+                    destination_snapshot,
+                    scope.validate_snapshots,
+                )
+            return True
+        finally:
+            self._release_staging_area(stage)
+
+    def _open_copy_source(
+        self,
+        src: str,
+        scope: _CopyScope,
+        source_snapshot: tuple[tuple[object, ...], ...] | None,
+    ) -> _CopySource:
+        """Open ``src`` without following links and check it still matches the reviewed snapshot."""
         source_parent_fd, source_name = self._open_parent_directory_fd(
-            src, source_root, expected_source_root, expected_source_identity
+            src, scope.source_root, scope.expected_source_root, scope.expected_source_identity
         )
         source_file_fd: int | None = None
         try:
@@ -1568,7 +1723,7 @@ class SyncExecuteWorker(QThread):
                 if (opened_stat.st_dev, opened_stat.st_ino) != (source_stat.st_dev, source_stat.st_ino):
                     raise _StaleSyncActionError(src)
                 source_stat = opened_stat
-            expected_source = expected_source_snapshot[0] if expected_source_snapshot else None
+            expected_source = source_snapshot[0] if source_snapshot else None
             captured_source = (
                 "",
                 source_stat.st_dev,
@@ -1579,7 +1734,7 @@ class SyncExecuteWorker(QThread):
                 source_stat.st_mtime_ns,
                 source_stat.st_ctime_ns,
             )
-            if validate_snapshots and expected_source is not None and captured_source != expected_source:
+            if scope.validate_snapshots and expected_source is not None and captured_source != expected_source:
                 raise _StaleSyncActionError(src)
         except Exception:
             if source_file_fd is not None:
@@ -1589,182 +1744,129 @@ class SyncExecuteWorker(QThread):
         finally:
             if source_parent_fd is not None:
                 os.close(source_parent_fd)
+        return _CopySource(source_stat, source_is_symlink, source_link_target, source_file_fd)
 
-        temp_dir = ""
-        stage_root_fd: int | None = None
-        stage_fd: int | None = None
-        stage_name = ""
-        stage_created = False
+    def _create_staging_area(
+        self,
+        stage: _StagingArea,
+        resources: ExitStack,
+        dst: str,
+        dst_dir: str,
+        scope: _CopyScope,
+    ) -> None:
+        """Make a private directory beside ``dst`` that the payload is written into first.
+
+        ``stage`` is filled in as each step succeeds so the caller can clean up after a
+        partial failure.
+        """
+        if bool(scope.destination_root) and self._supports_dir_fd():
+            stage.root_fd, stage_root = self._open_staging_anchor_fd(
+                dst,
+                scope.destination_root,
+                scope.expected_destination_root,
+                scope.expected_destination_identity,
+            )
+            stage.name = f".atbcmder-sync-{uuid.uuid4().hex}"
+            os.mkdir(stage.name, 0o700, dir_fd=stage.root_fd)
+            stage.created = True
+            stage_flags = (
+                os.O_RDONLY
+                | getattr(os, "O_DIRECTORY", 0)
+                | getattr(os, "O_NOFOLLOW", 0)
+            )
+            stage.fd = os.open(stage.name, stage_flags, dir_fd=stage.root_fd)
+            stage.path = os.path.join(stage_root, stage.name)
+        else:
+            stage.path = resources.enter_context(
+                tempfile.TemporaryDirectory(prefix=".atbcmder-sync-", dir=dst_dir)
+            )
+
+    def _release_staging_area(self, stage: _StagingArea) -> None:
+        if stage.fd is not None:
+            os.close(stage.fd)
+        if stage.root_fd is not None:
+            try:
+                if stage.created and not self._remove_entry_at(
+                    stage.root_fd, stage.name, ignore_cancellation=True
+                ):
+                    raise OSError(safe_tr("Previous item preserved at: %s", stage.path))
+            finally:
+                os.close(stage.root_fd)
+
+    @staticmethod
+    def _apply_payload_times(stage: _StagingArea, source_stat: os.stat_result) -> None:
+        """Copy access/modification times onto the staged payload (best effort)."""
+        times = (source_stat.st_atime_ns, source_stat.st_mtime_ns)
         try:
-            with ExitStack() as resources:
-                source_file = (
-                    resources.enter_context(os.fdopen(source_file_fd, "rb"))
-                    if source_file_fd is not None
-                    else None
-                )
-                source_file_fd = None
-                use_dirfd_stage = bool(destination_root) and self._supports_dir_fd()
-                if use_dirfd_stage:
-                    stage_root_fd, stage_root = self._open_staging_anchor_fd(
-                        dst,
-                        destination_root,
-                        expected_destination_root,
-                        expected_destination_identity,
-                    )
-                    stage_name = f".atbcmder-sync-{uuid.uuid4().hex}"
-                    os.mkdir(stage_name, 0o700, dir_fd=stage_root_fd)
-                    stage_created = True
-                    stage_flags = (
-                        os.O_RDONLY
-                        | getattr(os, "O_DIRECTORY", 0)
-                        | getattr(os, "O_NOFOLLOW", 0)
-                    )
-                    stage_fd = os.open(stage_name, stage_flags, dir_fd=stage_root_fd)
-                    temp_dir = os.path.join(stage_root, stage_name)
-                else:
-                    stage_root = dst_dir
-                    temp_dir = resources.enter_context(
-                        tempfile.TemporaryDirectory(
-                            prefix=".atbcmder-sync-", dir=stage_root
-                        )
-                    )
+            if stage.fd is not None:
+                os.utime("payload", ns=times, dir_fd=stage.fd, follow_symlinks=False)
+            else:
+                os.utime(stage.payload_path, ns=times, follow_symlinks=False)
+        except (NotImplementedError, OSError):  # metadata/preallocation is best-effort; the data itself was written
+            pass
 
-                temp_target = os.path.join(temp_dir, "payload")
-                if source_is_symlink:
-                    if stage_fd is not None:
-                        os.symlink(source_link_target, "payload", dir_fd=stage_fd)
-                        try:
-                            os.utime(
-                                "payload",
-                                ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns),
-                                dir_fd=stage_fd,
-                                follow_symlinks=False,
-                            )
-                        except (NotImplementedError, OSError):  # metadata/preallocation is best-effort; the data itself was written
-                            pass
-                    else:
-                        os.symlink(source_link_target, temp_target)
-                        try:
-                            os.utime(
-                                temp_target,
-                                ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns),
-                                follow_symlinks=False,
-                            )
-                        except (NotImplementedError, OSError):  # metadata/preallocation is best-effort; the data itself was written
-                            pass
-                else:
-                    if source_file is None:
-                        raise OSError(tr("Could not open source file for synchronization."))
-                    target_fd = (
-                        os.open(
-                            "payload",
-                            os.O_WRONLY | os.O_CREAT | os.O_EXCL,
-                            0o600,
-                            dir_fd=stage_fd,
-                        )
-                        if stage_fd is not None
-                        else os.open(
-                            temp_target,
-                            os.O_WRONLY | os.O_CREAT | os.O_EXCL,
-                            0o600,
-                        )
-                    )
-                    with os.fdopen(target_fd, "wb") as target_file:
-                        initial_stat = os.fstat(source_file.fileno())
-                        total_bytes = initial_stat.st_size
-                        copied_bytes = 0
-                        while not self._cancelled:
-                            chunk = source_file.read(1024 * 1024)
-                            if not chunk:
-                                break
-                            self._assert_path_within_root(
-                                dst,
-                                destination_root,
-                                expected_destination_root,
-                                expected_destination_identity,
-                            )
-                            target_file.write(chunk)
-                            copied_bytes += len(chunk)
-                            self.progress_bytes.emit(src, copied_bytes, total_bytes)
-                        if self._cancelled:
-                            return False
-                        final_stat = os.fstat(source_file.fileno())
-                        identity_before = (
-                            initial_stat.st_dev,
-                            initial_stat.st_ino,
-                            initial_stat.st_size,
-                            initial_stat.st_mtime_ns,
-                            initial_stat.st_ctime_ns,
-                        )
-                        identity_after = (
-                            final_stat.st_dev,
-                            final_stat.st_ino,
-                            final_stat.st_size,
-                            final_stat.st_mtime_ns,
-                            final_stat.st_ctime_ns,
-                        )
-                        if identity_before != identity_after:
-                            raise OSError(tr("Source file changed while it was being copied."))
-                        target_file.flush()
-                        if stage_fd is not None:
-                            os.fchmod(target_file.fileno(), stat.S_IMODE(source_stat.st_mode))
-                        else:
-                            os.chmod(temp_target, stat.S_IMODE(source_stat.st_mode))
-                    try:
-                        if stage_fd is not None:
-                            os.utime(
-                                "payload",
-                                ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns),
-                                dir_fd=stage_fd,
-                                follow_symlinks=False,
-                            )
-                        else:
-                            os.utime(
-                                temp_target,
-                                ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns),
-                                follow_symlinks=False,
-                            )
-                    except (NotImplementedError, OSError):  # metadata/preallocation is best-effort; the data itself was written
-                        pass
+    def _write_symlink_payload(self, stage: _StagingArea, source: _CopySource) -> None:
+        if stage.fd is not None:
+            os.symlink(source.link_target, "payload", dir_fd=stage.fd)
+        else:
+            os.symlink(source.link_target, stage.payload_path)
+        self._apply_payload_times(stage, source.stat)
 
-                if self._cancelled:
-                    return False
+    def _write_file_payload(
+        self,
+        stage: _StagingArea,
+        source_file: BinaryIO | None,
+        source: _CopySource,
+        src: str,
+        dst: str,
+        scope: _CopyScope,
+    ) -> bool:
+        """Stream the source into the staged payload; False means the user cancelled."""
+        if source_file is None:
+            raise OSError(tr("Could not open source file for synchronization."))
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+        target_fd = (
+            os.open("payload", flags, 0o600, dir_fd=stage.fd)
+            if stage.fd is not None
+            else os.open(stage.payload_path, flags, 0o600)
+        )
+        with os.fdopen(target_fd, "wb") as target_file:
+            if not self._stream_source(source_file, target_file, src, dst, scope):
+                return False
+            target_file.flush()
+            if stage.fd is not None:
+                os.fchmod(target_file.fileno(), stat.S_IMODE(source.stat.st_mode))
+            else:
+                os.chmod(stage.payload_path, stat.S_IMODE(source.stat.st_mode))
+        self._apply_payload_times(stage, source.stat)
+        return True
 
-                if validate_snapshots:
-                    self._assert_snapshot(src, expected_source_snapshot)
-                    self._assert_snapshot(dst, expected_destination_snapshot)
-                if self._cancelled:
-                    return False
-
-                self._assert_path_within_root(src, source_root, expected_source_root, expected_source_identity)
-                self._assert_path_within_root(dst, destination_root, expected_destination_root, expected_destination_identity)
-                self._commit_staged_file(
-                    temp_dir,
-                    stage_fd,
-                    dst,
-                    destination_root,
-                    expected_destination_root,
-                    expected_destination_identity,
-                    expected_destination_snapshot,
-                    validate_snapshots,
-                )
-            return True
-        finally:
-            if stage_fd is not None:
-                os.close(stage_fd)
-            if stage_root_fd is not None:
-                try:
-                    if stage_created and not self._remove_entry_at(
-                        stage_root_fd, stage_name, ignore_cancellation=True
-                    ):
-                        raise OSError(
-                            safe_tr(
-                                "Previous item preserved at: %s",
-                                os.path.join(temp_dir),
-                            )
-                        )
-                finally:
-                    os.close(stage_root_fd)
+    def _stream_source(
+        self,
+        source_file: BinaryIO,
+        target_file: BinaryIO,
+        src: str,
+        dst: str,
+        scope: _CopyScope,
+    ) -> bool:
+        """Copy 1 MiB chunks, reporting progress; reject a source that changed mid-copy."""
+        initial_stat = os.fstat(source_file.fileno())
+        total_bytes = initial_stat.st_size
+        copied_bytes = 0
+        while not self._cancelled:
+            chunk = source_file.read(1024 * 1024)
+            if not chunk:
+                break
+            self._assert_destination_in_scope(dst, scope)
+            target_file.write(chunk)
+            copied_bytes += len(chunk)
+            self.progress_bytes.emit(src, copied_bytes, total_bytes)
+        if self._cancelled:
+            return False
+        final_stat = os.fstat(source_file.fileno())
+        if _content_identity(initial_stat) != _content_identity(final_stat):
+            raise OSError(tr("Source file changed while it was being copied."))
+        return True
 
     def _await_overwrite_decision(
         self, event: threading.Event, response: list[str]
@@ -1967,34 +2069,8 @@ class SyncExecuteWorker(QThread):
         candidate_right_dirs: set[str] = set()
         candidate_left_dirs: set[str] = set()
 
-        if not self.allow_type_replacement:
-            for diff in self.diffs:
-                if diff.operation not in (OP_COPY_RIGHT, OP_COPY_LEFT):
-                    continue
-                source = diff.left_path if diff.operation == OP_COPY_RIGHT else diff.right_path
-                destination = diff.right_path if diff.operation == OP_COPY_RIGHT else diff.left_path
-                try:
-                    source_st = os.lstat(source)
-                    destination_st = os.lstat(destination)
-                except (FileNotFoundError, NotADirectoryError):
-                    continue
-                except OSError as exc:
-                    err_msg = f"{diff.rel_path}: {exc}"
-                    self.errors.append(err_msg)
-                    log_operation(
-                        f"Sync pre-check error on {diff.rel_path}: {exc}",
-                        [LogCategory.COPY_MOVE_LINK],
-                        LogStatus.ERROR,
-                    )
-                    self.finished_sync.emit(False, err_msg, len(self.errors))
-                    return
-                source_is_dir = stat.S_ISDIR(source_st.st_mode)
-                destination_is_dir = stat.S_ISDIR(destination_st.st_mode)
-                if source_is_dir != destination_is_dir:
-                    message = tr("Type conflicts require explicit confirmation before synchronization.")
-                    self.errors.append(f"{diff.rel_path}: {message}")
-                    self.finished_sync.emit(False, message, len(self.errors))
-                    return
+        if not self.allow_type_replacement and not self._precheck_type_conflicts():
+            return
 
         for idx, diff in enumerate(self.diffs):
             if self._cancelled:
@@ -2003,219 +2079,8 @@ class SyncExecuteWorker(QThread):
             self.progress.emit(diff.rel_path, idx, total)
 
             try:
-                if diff.operation in (
-                    OP_COPY_RIGHT,
-                    OP_COPY_LEFT,
-                    OP_DELETE_RIGHT,
-                    OP_DELETE_LEFT,
-                    OP_DELETE_BOTH,
-                ) and not self._verify_diff_snapshot(diff):
+                if not self._execute_diff(diff, candidate_left_dirs, candidate_right_dirs):
                     break
-
-                if diff.operation == OP_COPY_RIGHT:
-                    if os.path.lexists(diff.left_path):
-                        if (
-                            self.confirm_overwrites
-                            and not diff.is_directory
-                            and os.path.lexists(diff.right_path)
-                            and not self._overwrite_all
-                        ):
-                            if self._skip_all:
-                                continue
-                            event = threading.Event()
-                            resp = ["overwrite"]
-                            dst_st = os.lstat(diff.right_path)
-                            self.request_overwrite_confirm.emit(
-                                diff.left_path,
-                                diff.right_path,
-                                diff.left_size,
-                                diff.left_mtime,
-                                dst_st.st_size,
-                                dst_st.st_mtime,
-                                event,
-                                resp,
-                            )
-                            decision = self._await_overwrite_decision(event, resp)
-                            if decision is None:
-                                break
-                            if decision == "cancel":
-                                self._cancelled = True
-                                break
-                            elif decision == "skip":
-                                continue
-                            elif decision == "skip_all":
-                                self._skip_all = True
-                                continue
-                            elif decision == "overwrite_all":
-                                self._overwrite_all = True
-
-                        if not self._verify_diff_snapshot(diff):
-                            break
-                        copied = self._copy_item(
-                            diff.left_path,
-                            diff.right_path,
-                            diff.left_is_dir if hasattr(diff, "left_is_dir") else diff.is_directory,
-                            diff.right_is_dir if hasattr(diff, "right_is_dir") else diff.is_directory,
-                            validate_snapshots=diff.snapshot_captured,
-                            expected_source_snapshot=diff.left_snapshot,
-                            expected_destination_snapshot=diff.right_snapshot,
-                            source_root=self.left_dir,
-                            destination_root=self.right_dir,
-                            expected_source_root=self._expected_root(diff, "left")[0],
-                            expected_destination_root=self._expected_root(diff, "right")[0],
-                            expected_source_identity=self._expected_root(diff, "left")[1],
-                            expected_destination_identity=self._expected_root(diff, "right")[1],
-                        )
-                        if not copied:
-                            break
-                        log_operation(
-                            f"Copy {diff.left_path} -> {diff.right_path}",
-                            [LogCategory.COPY_MOVE_LINK],
-                            LogStatus.SUCCESS,
-                        )
-                        self.success_count += 1
-                elif diff.operation == OP_COPY_LEFT:
-                    if os.path.lexists(diff.right_path):
-                        if (
-                            self.confirm_overwrites
-                            and not diff.is_directory
-                            and os.path.lexists(diff.left_path)
-                            and not self._overwrite_all
-                        ):
-                            if self._skip_all:
-                                continue
-                            event = threading.Event()
-                            resp = ["overwrite"]
-                            dst_st = os.lstat(diff.left_path)
-                            self.request_overwrite_confirm.emit(
-                                diff.right_path,
-                                diff.left_path,
-                                diff.right_size,
-                                diff.right_mtime,
-                                dst_st.st_size,
-                                dst_st.st_mtime,
-                                event,
-                                resp,
-                            )
-                            decision = self._await_overwrite_decision(event, resp)
-                            if decision is None:
-                                break
-                            if decision == "cancel":
-                                self._cancelled = True
-                                break
-                            elif decision == "skip":
-                                continue
-                            elif decision == "skip_all":
-                                self._skip_all = True
-                                continue
-                            elif decision == "overwrite_all":
-                                self._overwrite_all = True
-
-                        if not self._verify_diff_snapshot(diff):
-                            break
-                        copied = self._copy_item(
-                            diff.right_path,
-                            diff.left_path,
-                            diff.right_is_dir if hasattr(diff, "right_is_dir") else diff.is_directory,
-                            diff.left_is_dir if hasattr(diff, "left_is_dir") else diff.is_directory,
-                            validate_snapshots=diff.snapshot_captured,
-                            expected_source_snapshot=diff.right_snapshot,
-                            expected_destination_snapshot=diff.left_snapshot,
-                            source_root=self.right_dir,
-                            destination_root=self.left_dir,
-                            expected_source_root=self._expected_root(diff, "right")[0],
-                            expected_destination_root=self._expected_root(diff, "left")[0],
-                            expected_source_identity=self._expected_root(diff, "right")[1],
-                            expected_destination_identity=self._expected_root(diff, "left")[1],
-                        )
-                        if not copied:
-                            break
-                        log_operation(
-                            f"Copy {diff.right_path} -> {diff.left_path}",
-                            [LogCategory.COPY_MOVE_LINK],
-                            LogStatus.SUCCESS,
-                        )
-                        self.success_count += 1
-                elif diff.operation == OP_DELETE_RIGHT:
-                    if os.path.lexists(diff.right_path):
-                        candidate_right_dirs.add(os.path.dirname(diff.right_path))
-                        deleted = self._delete_item(
-                            diff.right_path,
-                            diff.is_directory,
-                            self.right_dir,
-                            self._expected_root(diff, "right")[0],
-                            self._expected_root(diff, "right")[1],
-                            diff.right_snapshot if diff.snapshot_captured else None,
-                        )
-                        if not deleted:
-                            break
-                        action = "Remove directory" if diff.is_directory else "Delete file"
-                        categories = [LogCategory.DELETE]
-                        if diff.is_directory:
-                            categories.append(LogCategory.DIRECTORY_OPERATIONS)
-                        log_operation(
-                            f"{action} {diff.right_path}",
-                            categories,
-                            LogStatus.SUCCESS,
-                        )
-                        self.success_count += 1
-                elif diff.operation == OP_DELETE_LEFT:
-                    if os.path.lexists(diff.left_path):
-                        candidate_left_dirs.add(os.path.dirname(diff.left_path))
-                        deleted = self._delete_item(
-                            diff.left_path,
-                            diff.is_directory,
-                            self.left_dir,
-                            self._expected_root(diff, "left")[0],
-                            self._expected_root(diff, "left")[1],
-                            diff.left_snapshot if diff.snapshot_captured else None,
-                        )
-                        if not deleted:
-                            break
-                        action = "Remove directory" if diff.is_directory else "Delete file"
-                        categories = [LogCategory.DELETE]
-                        if diff.is_directory:
-                            categories.append(LogCategory.DIRECTORY_OPERATIONS)
-                        log_operation(
-                            f"{action} {diff.left_path}",
-                            categories,
-                            LogStatus.SUCCESS,
-                        )
-                        self.success_count += 1
-                elif diff.operation == OP_DELETE_BOTH:
-                    if os.path.lexists(diff.left_path):
-                        candidate_left_dirs.add(os.path.dirname(diff.left_path))
-                        if not self._delete_item(
-                            diff.left_path,
-                            diff.is_directory,
-                            self.left_dir,
-                            self._expected_root(diff, "left")[0],
-                            self._expected_root(diff, "left")[1],
-                            diff.left_snapshot if diff.snapshot_captured else None,
-                        ):
-                            break
-                    if os.path.lexists(diff.right_path):
-                        candidate_right_dirs.add(os.path.dirname(diff.right_path))
-                        if not self._delete_item(
-                            diff.right_path,
-                            diff.is_directory,
-                            self.right_dir,
-                            self._expected_root(diff, "right")[0],
-                            self._expected_root(diff, "right")[1],
-                            diff.right_snapshot if diff.snapshot_captured else None,
-                        ):
-                            break
-                    categories = [LogCategory.DELETE]
-                    if diff.is_directory:
-                        categories.append(LogCategory.DIRECTORY_OPERATIONS)
-                    log_operation(
-                        f"Delete both {diff.left_path} & {diff.right_path}",
-                        categories,
-                        LogStatus.SUCCESS,
-                    )
-                    self.success_count += 1
-                elif diff.operation in (OP_DO_NOTHING, OP_EQUAL, OP_CONFLICT):
-                    pass
             except _StaleSyncActionError as e:
                 self.errors.append(
                     f"{diff.rel_path}: {tr('A path changed since comparison. Compare again before synchronizing.')} ({e})"
@@ -2227,7 +2092,191 @@ class SyncExecuteWorker(QThread):
                 self.errors.append(err_msg)
                 log_operation(f"Sync error on {diff.rel_path}: {e}", [LogCategory.COPY_MOVE_LINK], LogStatus.ERROR)
 
-        # Bottom-up pruning of empty directories
+        self._prune_after_sync(candidate_left_dirs, candidate_right_dirs)
+        self._finalize_type_replacements()
+        self._emit_finished()
+
+    def _precheck_type_conflicts(self) -> bool:
+        """Refuse to start when a copy would replace a file with a directory or vice versa.
+
+        Returns False after emitting ``finished_sync`` with the reason.
+        """
+        for diff in self.diffs:
+            if diff.operation not in (OP_COPY_RIGHT, OP_COPY_LEFT):
+                continue
+            source = diff.left_path if diff.operation == OP_COPY_RIGHT else diff.right_path
+            destination = diff.right_path if diff.operation == OP_COPY_RIGHT else diff.left_path
+            try:
+                source_st = os.lstat(source)
+                destination_st = os.lstat(destination)
+            except (FileNotFoundError, NotADirectoryError):
+                continue
+            except OSError as exc:
+                err_msg = f"{diff.rel_path}: {exc}"
+                self.errors.append(err_msg)
+                log_operation(
+                    f"Sync pre-check error on {diff.rel_path}: {exc}",
+                    [LogCategory.COPY_MOVE_LINK],
+                    LogStatus.ERROR,
+                )
+                self.finished_sync.emit(False, err_msg, len(self.errors))
+                return False
+            source_is_dir = stat.S_ISDIR(source_st.st_mode)
+            destination_is_dir = stat.S_ISDIR(destination_st.st_mode)
+            if source_is_dir != destination_is_dir:
+                message = tr("Type conflicts require explicit confirmation before synchronization.")
+                self.errors.append(f"{diff.rel_path}: {message}")
+                self.finished_sync.emit(False, message, len(self.errors))
+                return False
+        return True
+
+    def _execute_diff(
+        self, diff: SyncDiffItem, candidate_left_dirs: set[str], candidate_right_dirs: set[str]
+    ) -> bool:
+        """Apply one reviewed action. False stops the whole run (cancel or failed check)."""
+        if diff.operation in (
+            OP_COPY_RIGHT,
+            OP_COPY_LEFT,
+            OP_DELETE_RIGHT,
+            OP_DELETE_LEFT,
+            OP_DELETE_BOTH,
+        ) and not self._verify_diff_snapshot(diff):
+            return False
+
+        if diff.operation == OP_COPY_RIGHT:
+            return self._copy_diff(diff, "left", "right")
+        if diff.operation == OP_COPY_LEFT:
+            return self._copy_diff(diff, "right", "left")
+        if diff.operation == OP_DELETE_RIGHT:
+            return self._delete_diff_side(diff, "right", candidate_right_dirs)
+        if diff.operation == OP_DELETE_LEFT:
+            return self._delete_diff_side(diff, "left", candidate_left_dirs)
+        if diff.operation == OP_DELETE_BOTH:
+            return self._delete_diff_both(diff, candidate_left_dirs, candidate_right_dirs)
+        return True
+
+    def _confirm_overwrite(self, src: str, dst: str, src_size: int, src_mtime: float) -> str:
+        """Ask the GUI about replacing ``dst``: returns ``"proceed"``, ``"skip"`` or ``"stop"``."""
+        if self._skip_all:
+            return "skip"
+        event = threading.Event()
+        resp = ["overwrite"]
+        dst_st = os.lstat(dst)
+        self.request_overwrite_confirm.emit(
+            src, dst, src_size, src_mtime, dst_st.st_size, dst_st.st_mtime, event, resp
+        )
+        decision = self._await_overwrite_decision(event, resp)
+        if decision is None:
+            return "stop"
+        if decision == "cancel":
+            self._cancelled = True
+            return "stop"
+        if decision == "skip":
+            return "skip"
+        if decision == "skip_all":
+            self._skip_all = True
+            return "skip"
+        if decision == "overwrite_all":
+            self._overwrite_all = True
+        return "proceed"
+
+    def _copy_diff(self, diff: SyncDiffItem, source_side: str, destination_side: str) -> bool:
+        """Copy ``diff`` from ``source_side`` (``"left"``/``"right"``) onto the other side."""
+        src = getattr(diff, f"{source_side}_path")
+        dst = getattr(diff, f"{destination_side}_path")
+        if not os.path.lexists(src):
+            return True
+        if (
+            self.confirm_overwrites
+            and not diff.is_directory
+            and os.path.lexists(dst)
+            and not self._overwrite_all
+        ):
+            answer = self._confirm_overwrite(
+                src,
+                dst,
+                getattr(diff, f"{source_side}_size"),
+                getattr(diff, f"{source_side}_mtime"),
+            )
+            if answer == "stop":
+                return False
+            if answer == "skip":
+                return True
+
+        if not self._verify_diff_snapshot(diff):
+            return False
+        source_root, source_identity = self._expected_root(diff, source_side)
+        destination_root, destination_identity = self._expected_root(diff, destination_side)
+        copied = self._copy_item(
+            src,
+            dst,
+            getattr(diff, f"{source_side}_is_dir", diff.is_directory),
+            getattr(diff, f"{destination_side}_is_dir", diff.is_directory),
+            validate_snapshots=diff.snapshot_captured,
+            expected_source_snapshot=getattr(diff, f"{source_side}_snapshot"),
+            expected_destination_snapshot=getattr(diff, f"{destination_side}_snapshot"),
+            source_root=self.left_dir if source_side == "left" else self.right_dir,
+            destination_root=self.left_dir if destination_side == "left" else self.right_dir,
+            expected_source_root=source_root,
+            expected_destination_root=destination_root,
+            expected_source_identity=source_identity,
+            expected_destination_identity=destination_identity,
+        )
+        if not copied:
+            return False
+        log_operation(f"Copy {src} -> {dst}", [LogCategory.COPY_MOVE_LINK], LogStatus.SUCCESS)
+        self.success_count += 1
+        return True
+
+    def _delete_side_path(self, diff: SyncDiffItem, side: str, candidates: set[str]) -> bool:
+        """Delete ``diff``'s path on ``side`` (the caller checked it exists); False stops the run."""
+        path = getattr(diff, f"{side}_path")
+        candidates.add(os.path.dirname(path))
+        expected_root, expected_identity = self._expected_root(diff, side)
+        return self._delete_item(
+            path,
+            diff.is_directory,
+            self.left_dir if side == "left" else self.right_dir,
+            expected_root,
+            expected_identity,
+            getattr(diff, f"{side}_snapshot") if diff.snapshot_captured else None,
+        )
+
+    @staticmethod
+    def _delete_log_categories(diff: SyncDiffItem) -> list[LogCategory]:
+        categories = [LogCategory.DELETE]
+        if diff.is_directory:
+            categories.append(LogCategory.DIRECTORY_OPERATIONS)
+        return categories
+
+    def _delete_diff_side(self, diff: SyncDiffItem, side: str, candidates: set[str]) -> bool:
+        path = getattr(diff, f"{side}_path")
+        if not os.path.lexists(path):
+            return True
+        if not self._delete_side_path(diff, side, candidates):
+            return False
+        action = "Remove directory" if diff.is_directory else "Delete file"
+        log_operation(f"{action} {path}", self._delete_log_categories(diff), LogStatus.SUCCESS)
+        self.success_count += 1
+        return True
+
+    def _delete_diff_both(
+        self, diff: SyncDiffItem, candidate_left_dirs: set[str], candidate_right_dirs: set[str]
+    ) -> bool:
+        if os.path.lexists(diff.left_path) and not self._delete_side_path(diff, "left", candidate_left_dirs):
+            return False
+        if os.path.lexists(diff.right_path) and not self._delete_side_path(diff, "right", candidate_right_dirs):
+            return False
+        log_operation(
+            f"Delete both {diff.left_path} & {diff.right_path}",
+            self._delete_log_categories(diff),
+            LogStatus.SUCCESS,
+        )
+        self.success_count += 1
+        return True
+
+    def _prune_after_sync(self, candidate_left_dirs: set[str], candidate_right_dirs: set[str]) -> None:
+        """Bottom-up pruning of directories emptied by deletes (skipped after a cancel)."""
         if not self._cancelled and candidate_right_dirs and self.right_dir:
             self._prune_empty_directories(
                 candidate_right_dirs,
@@ -2243,8 +2292,7 @@ class SyncExecuteWorker(QThread):
                 self._left_root_identity,
             )
 
-        self._finalize_type_replacements()
-
+    def _emit_finished(self) -> None:
         error_count = len(self.errors)
         if self._cancelled:
             self.finished_sync.emit(False, tr("Cancelled."), error_count)
@@ -2261,5 +2309,3 @@ class SyncExecuteWorker(QThread):
                 err_noun = ntr("error", "errors", error_count)
                 msg += " " + safe_tr("%d %s occurred.", error_count, err_noun)
             self.finished_sync.emit(error_count == 0, msg, error_count)
-
-

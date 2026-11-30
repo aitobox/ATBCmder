@@ -2298,7 +2298,15 @@ class ImageEditorDialog(QMainWindow):
     def _flip_image(self, horizontal: bool, vertical: bool) -> None:
         if not self.current_image.isNull():
             self._push_undo()
-            self.current_image = self.current_image.mirrored(horizontal, vertical)
+            if hasattr(QImage, "flipped"):  # Qt 6.9+; mirrored() is deprecated there
+                orientations = Qt.Orientation(0)
+                if horizontal:
+                    orientations |= Qt.Orientation.Horizontal
+                if vertical:
+                    orientations |= Qt.Orientation.Vertical
+                self.current_image = self.current_image.flipped(orientations)
+            else:
+                self.current_image = self.current_image.mirrored(horizontal, vertical)
             self._reset_fine_rot_ui()
             self.canvas.set_image(self.current_image)
             self._update_image_info_label()

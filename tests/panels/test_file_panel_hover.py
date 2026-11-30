@@ -22,8 +22,8 @@ def test_file_table_view_hover_tracking_mouse_move(qtbot, tmp_path):
     view = FileTableView(model)
     qtbot.addWidget(view)
     view.resize(600, 400)
-    view.show()
-    qtbot.waitForWindowShown(view)
+    with qtbot.waitExposed(view):
+        view.show()
 
     assert view.hasMouseTracking() is True
     assert view.viewport().hasMouseTracking() is True

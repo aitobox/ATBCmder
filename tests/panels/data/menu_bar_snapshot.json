@@ -1216,6 +1216,14 @@
      "visible": true
     },
     {
+     "text": "Disk Benchmark...",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
      "text": "View Recently Modified Files/Folders...",
      "shortcuts": [],
      "role": "NoRole",
@@ -1541,6 +1549,9 @@
   ],
   "cm_DirHotList": [
    "Directory &Hotlist"
+  ],
+  "cm_DiskBenchmark": [
+   "Disk Benchmark..."
   ],
   "cm_DiskUsageAnalyzer": [
    "Disk Usage Analyzer..."

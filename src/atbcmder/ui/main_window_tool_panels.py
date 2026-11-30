@@ -5,6 +5,7 @@ Split out of ``main_window.py`` (issue #130).
 """
 from __future__ import annotations
 
+import os
 from typing import Any
 
 from shiboken6 import isValid as shiboken_is_valid
@@ -86,6 +87,20 @@ class ToolPanelsMixin:
         if self.active_panel and self.active_panel.current_model():
             path = self.active_panel.current_model().current_path
         self._open_disk_analyze_panel(path or real_home())
+
+    def cmd_DiskBenchmark(self) -> None:
+        """Measure disk speed in the active panel's folder (local folders only)."""
+        from .disk_benchmark_dialog import DiskBenchmarkDialog
+
+        model = self.active_panel.current_model() if self.active_panel else None
+        path = getattr(model, "current_path", "") or ""
+        if not path or "://" in path or not os.path.isdir(path):
+            path = real_home()
+        dlg = DiskBenchmarkDialog(self, folder=path)
+        try:
+            dlg.exec()
+        finally:
+            _safe_delete_later(dlg)
 
     def _open_disk_analyze_panel(self, target_path: str | None = None) -> Any:
         """Open or activate DiskAnalyzePanel dialog."""

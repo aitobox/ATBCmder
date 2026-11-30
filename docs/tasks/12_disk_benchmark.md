@@ -6,7 +6,8 @@ Implement a built-in disk read/write speed benchmark. Tests sequential and rando
 
 ## Status
 
-🟡 MEDIUM Priority | Not Started
+✅ Done (#325): engine in `tool/benchmark_tool.py`, dialog in `ui/disk_benchmark_dialog.py`, Tools > Disk Benchmark...
+Not done: saving and comparing results as CSV (requirement 7, Phase 3 step 10).
 
 ## Requirements
 

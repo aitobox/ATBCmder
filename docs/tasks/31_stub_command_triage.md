@@ -106,6 +106,7 @@ placeholder names. Every stub now has one outcome:
 
 | Command | Behaviour |
 |---|---|
+| `cm_DiskBenchmark` | Opens the Disk Benchmark (Tools menu) on the active panel's local folder: sequential write/read speed and random 4 KiB read/write IOPS, with Stop and guaranteed test-file cleanup. |
 | `cm_EditScript` | Asks for a .lua file and opens it in the editor. |
 | `cm_ExecuteScript` | DC's command: the first parameter is the script, the rest become the Lua `arg` table; without parameters it behaves like cm_RunScript. |
 | `cm_FTPDisconnect` | Closes the active panel's FTP/FTPS session, the only open one, or one the user picks. |

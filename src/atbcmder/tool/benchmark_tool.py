@@ -9,9 +9,11 @@ from __future__ import annotations
 import logging
 import os
 import random
+import shutil
 import tempfile
 import time
 from dataclasses import dataclass
+from typing import Optional
 
 from PySide6.QtCore import QObject, Signal
 
@@ -35,6 +37,41 @@ class BenchmarkResult:
     errors: list[str] = None
 
 
+# The four tests run_all() performs, in order.
+TEST_TYPES = ("seq_write", "seq_read", "random_read", "random_write")
+
+# Free space a run needs beyond the test file itself.
+_FREE_SPACE_MARGIN = 0.1
+
+
+def _bypass_cache(f: object) -> None:
+    """Ask macOS not to cache this file, so reads hit the disk instead of RAM."""
+    try:
+        import fcntl
+
+        flag = getattr(fcntl, "F_NOCACHE", None)
+        if flag is not None:
+            fcntl.fcntl(f.fileno(), flag, 1)  # type: ignore[attr-defined]
+    except (ImportError, OSError, ValueError) as exc:
+        logger.debug("F_NOCACHE not applied: %s", exc)
+
+
+def check_target(folder: str, size_mb: float) -> Optional[str]:
+    """Return why *folder* cannot host a *size_mb* test file ("missing", "read_only",
+    "no_space"), or None when it can."""
+    if not folder or "://" in folder or not os.path.isdir(folder):
+        return "missing"
+    if not os.access(folder, os.W_OK | os.X_OK):
+        return "read_only"
+    try:
+        free = shutil.disk_usage(folder).free
+    except OSError:
+        return "missing"
+    if free < size_mb * 1024 * 1024 * (1 + _FREE_SPACE_MARGIN):
+        return "no_space"
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Benchmark worker
 # ---------------------------------------------------------------------------
@@ -42,7 +79,8 @@ class BenchmarkResult:
 class BenchmarkWorker(QObject):
     """Disk benchmark worker — sequential + random I/O tests."""
 
-    progress = Signal(int)              # 0-100
+    progress = Signal(int)              # 0-100 within the current test
+    stage = Signal(str)                 # test type about to run (see TEST_TYPES)
     result_ready = Signal(BenchmarkResult)
     finished = Signal()
 
@@ -52,6 +90,10 @@ class BenchmarkWorker(QObject):
 
     def cancel(self) -> None:
         self._cancelled = True
+
+    @property
+    def cancelled(self) -> bool:
+        return self._cancelled
 
     # --- sequential write ---
 
@@ -66,6 +108,7 @@ class BenchmarkWorker(QObject):
         completed = 0
         try:
             with open(path, "wb") as f:
+                _bypass_cache(f)
                 for i in range(iterations):
                     if self._cancelled:
                         break
@@ -118,6 +161,7 @@ class BenchmarkWorker(QObject):
         completed = 0
         try:
             with open(path, "rb") as f:
+                _bypass_cache(f)
                 for i in range(iterations):
                     if self._cancelled:
                         break
@@ -167,6 +211,7 @@ class BenchmarkWorker(QObject):
         completed = 0
         try:
             with open(path, "r+b") as f:
+                _bypass_cache(f)
                 for i in range(num_ops):
                     if self._cancelled:
                         break
@@ -211,6 +256,7 @@ class BenchmarkWorker(QObject):
 
         try:
             # Write test (also removes test_path when finished)
+            self.stage.emit("seq_write")
             results.append(self.run_sequential_write(test_path, size_mb, buffer_kb))
 
             if self._cancelled:
@@ -218,7 +264,11 @@ class BenchmarkWorker(QObject):
                 return results
 
             # Read test
+            self.stage.emit("seq_read")
             self._create_test_file(test_path, size_mb, buffer_kb)
+            if self._cancelled:
+                self.finished.emit()
+                return results
             results.append(self.run_sequential_read(test_path, buffer_kb))
 
             if self._cancelled:
@@ -226,9 +276,15 @@ class BenchmarkWorker(QObject):
                 return results
 
             # Random read
+            self.stage.emit("random_read")
             results.append(self.run_random_io(test_path, io_size_kb=4, num_ops=500, write=False))
 
+            if self._cancelled:
+                self.finished.emit()
+                return results
+
             # Random write
+            self.stage.emit("random_write")
             results.append(self.run_random_io(test_path, io_size_kb=4, num_ops=500, write=True))
         finally:
             try:
@@ -246,7 +302,12 @@ class BenchmarkWorker(QObject):
         iterations = total_bytes // len(buffer)
         try:
             with open(path, "wb") as f:
+                _bypass_cache(f)  # keep the file out of RAM so the read test measures the disk
                 for _ in range(iterations):
+                    if self._cancelled:
+                        break
                     f.write(buffer)
+                f.flush()
+                os.fsync(f.fileno())
         except Exception as exc:
             logger.warning("Failed to create benchmark test file %s: %s", path, exc)

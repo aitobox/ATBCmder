@@ -518,3 +518,78 @@ def test_hash_benchmark_dialog_stops_when_closed(qtbot) -> None:
     dlg.reject()
     assert dlg._thread is None and thread.cancelled
     qtbot.waitUntil(lambda: thread.isFinished(), timeout=10000)
+
+
+# --- #350 Eject ---------------------------------------------------------------------------
+
+
+def test_ejectable_volume_refuses_boot_and_system_volumes() -> None:
+    from atbcmder.core import volume_eject
+
+    mounts = {
+        "/Users/me": ("apfs", "/System/Volumes/Data", "/dev/disk3s5"),
+        "/": ("apfs", "/", "/dev/disk3s1s1"),
+        "/Volumes/USB/docs": ("msdos", "/Volumes/USB", "/dev/disk4s1"),
+        "/Volumes/Share/x": ("smbfs", "/Volumes/Share", "//nas/Share"),
+    }
+    assert volume_eject.ejectable_volume("/Users/me", mounts.get) is None
+    assert volume_eject.ejectable_volume("/", mounts.get) is None
+    assert volume_eject.ejectable_volume("vfs://sftp://host/", mounts.get) is None
+    usb = volume_eject.ejectable_volume("/Volumes/USB/docs", mounts.get)
+    assert usb == volume_eject.Volume("/Volumes/USB", "msdos") and usb.name == "USB"
+    share = volume_eject.ejectable_volume("/Volumes/Share/x", mounts.get)
+    assert volume_eject.eject_command(usb) == ["/usr/sbin/diskutil", "eject", "/Volumes/USB"]
+    assert volume_eject.eject_command(share, force=True) == ["/usr/sbin/diskutil", "unmount", "force", "/Volumes/Share"]
+    assert volume_eject.is_on_volume("/Volumes/USB/docs", usb)
+    assert not volume_eject.is_on_volume("/Volumes/USB2", usb)
+
+
+def test_eject_reports_diskutil_failures() -> None:
+    import subprocess
+
+    from atbcmder.core import volume_eject
+
+    usb = volume_eject.Volume("/Volumes/USB", "msdos")
+    busy = subprocess.CompletedProcess([], 1, stdout="", stderr="Volume USB failed to eject: dissented by PID 42")
+    with patch("atbcmder.core.volume_eject.subprocess.run", return_value=busy):
+        assert volume_eject.eject(usb) == (False, "Volume USB failed to eject: dissented by PID 42")
+    with patch("atbcmder.core.volume_eject.subprocess.run", side_effect=subprocess.TimeoutExpired("diskutil", 60)):
+        assert volume_eject.eject(usb)[0] is False
+
+
+def test_eject_command_refuses_local_folders(main_win: MainWindow) -> None:
+    _assert_implemented(main_win, "cm_Eject", "cm_EjectDisk")
+    with (
+        patch("atbcmder.core.volume_eject.mount_info", return_value=("apfs", "/System/Volumes/Data", "/dev/x")),
+        patch.object(MainWindow, "_show_panel_message") as message,
+        patch.object(MainWindow, "_start_eject") as start,
+    ):
+        main_win.command_registry.execute("cm_EjectDisk")
+    start.assert_not_called()
+    message.assert_called_once()
+
+
+def test_eject_leaves_the_volume_and_offers_force_when_busy(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    from PySide6.QtWidgets import QMessageBox
+
+    from atbcmder.core import volume_eject
+
+    volume = volume_eject.Volume(str(tmp_path / "left"), "msdos")
+    calls: list[bool] = []
+
+    def fake_eject(vol, force=False):
+        calls.append(force)
+        return (force, "busy")
+
+    with (
+        patch("atbcmder.core.volume_eject.ejectable_volume", return_value=volume),
+        patch("atbcmder.core.volume_eject.eject", side_effect=fake_eject),
+        patch("atbcmder.ui.main_window_network.QMessageBox.question", return_value=QMessageBox.StandardButton.Yes) as ask,
+        patch("atbcmder.ui.main_window_network.real_home", return_value=str(tmp_path / "right")),
+        patch.object(MainWindow, "_show_panel_message") as message,
+    ):
+        main_win.command_registry.execute("cm_Eject")
+        qtbot.waitUntil(lambda: main_win.left_panel.current_model().current_path == str(tmp_path / "right"), timeout=5000)
+        qtbot.waitUntil(lambda: calls == [False, True] and not main_win._eject_threads, timeout=5000)
+    ask.assert_called_once()
+    assert "ejected" in message.call_args.args[0]

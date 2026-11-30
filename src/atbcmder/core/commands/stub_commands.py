@@ -50,7 +50,6 @@ _COMMANDS: dict[str, str] = {
     "cm_CmdLineInPath": "Panel",
     "cm_DirectoryHotlist": "Panel",
     "cm_DirectoryHotlistAdd": "Panel",
-    "cm_Eject": "Panel",
     "cm_EjectDisk": "Panel",
     "cm_GotoNextFile": "Panel",
     "cm_GotoPrevFile": "Panel",

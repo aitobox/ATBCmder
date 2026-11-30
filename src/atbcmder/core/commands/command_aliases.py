@@ -40,6 +40,7 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_RenameNoAsk": "cm_MoveNoConfirm",
     # Panel / navigation
     "cm_ChangePanelRoot": "cm_ChangeDirToRoot",
+    "cm_EjectDisk": "cm_Eject",
     "cm_CmdLineInPath": "cm_AddPathToCmdLine",
     "cm_GotoNextFile": "cm_GoToNextEntry",
     "cm_GotoPrevFile": "cm_GoToPrevEntry",

@@ -503,6 +503,7 @@ tr("Show Context Menu")
 tr("Show/Hide Toolbar")
 tr("Hash Benchmark")
 tr("Toggle Full-Window Terminal")
+tr("Eject Volume")
 
 # Strings translated through a variable outside the command registry.
 # Hotkey editor fallback name for cm_DuplicateTab, which has no description.

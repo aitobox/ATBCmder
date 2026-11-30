@@ -85,6 +85,9 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_SyncDirList": "cm_SyncDirs",
     "cm_FileLink": "cm_SymLink",
     "cm_OperationsLog": "cm_ViewLogFile",
+    # Plugins
+    "cm_PackerConfig": "cm_ConfigArchivers",
+    "cm_WcxConfig": "cm_ConfigArchivers",
     # Network
     "cm_NetworkBrowser": "cm_ManageConnections",
     # Configuration
@@ -113,6 +116,7 @@ _PROGRESS = "Running operations are paused or cancelled from their progress dial
 _FILTER = "Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering."
 _HOTLIST_EDITOR = "Directory Hotlist editor action in DC, not a main-window command."
 _DEV = "Developer-only placeholder with no user-facing behaviour."
+_NO_PLUGIN_HOST = "Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352)."
 
 # Former stub IDs that are no longer registered, with the reason.
 WONT_PORT: dict[str, str] = {
@@ -220,4 +224,14 @@ WONT_PORT: dict[str, str] = {
     "cm_SortByContent": _NOT_DC,
     "cm_SortNone": "Not a Double Commander command; panels are always sorted by a column.",
     "cm_RuntimeProperties": _NOT_DC,
+    # Plugins group (#323)
+    "cm_DsxConfig": _NO_PLUGIN_HOST,
+    "cm_DsxOptions": _NO_PLUGIN_HOST,
+    "cm_InstallDSX": _NO_PLUGIN_HOST,
+    "cm_InstallDSXPlugin": _NO_PLUGIN_HOST,
+    "cm_WdxConfig": _NO_PLUGIN_HOST,
+    "cm_WfxConfig": _NO_PLUGIN_HOST,
+    "cm_WlxConfig": _NO_PLUGIN_HOST,
+    "cm_PluginsSetup": _NO_PLUGIN_HOST,
+    "cm_OptionsPlugins": _NO_PLUGIN_HOST,
 }

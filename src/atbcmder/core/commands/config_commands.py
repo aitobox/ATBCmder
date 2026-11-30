@@ -23,7 +23,6 @@ _COMMANDS = [
     ("cm_OptionsFonts", "Fonts configuration", [], "Main", ""),
     ("cm_OptionsFileOperations", "File operations settings", [], "Main", ""),
     ("cm_OptionsFavorites", "Favorites configuration", [], "Main", ""),
-    ("cm_OptionsPlugins", "Plugins configuration", [], "Main", ""),
     ("cm_OptionsViewer", "Viewer configuration", [], "Main", ""),
     ("cm_OptionsEditor", "Editor configuration", [], "Main", ""),
     ("cm_OptionsButtons", "Buttons bar configuration", [], "Main", ""),

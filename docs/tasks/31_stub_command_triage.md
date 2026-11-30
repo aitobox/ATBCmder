@@ -61,6 +61,7 @@ placeholder names. Every stub now has one outcome:
 | `cm_OpenTab` | `cm_NewTab` |
 | `cm_OperationsLog` | `cm_ViewLogFile` |
 | `cm_OptionsCheckForUpdate` | `cm_CheckForUpdates` |
+| `cm_PackerConfig` | `cm_ConfigArchivers` |
 | `cm_RefreshNoClear` | `cm_Refresh` |
 | `cm_RenameNoDialog` | `cm_RenameOnly` |
 | `cm_RestoreTabs` | `cm_LoadTabs` |
@@ -89,6 +90,7 @@ placeholder names. Every stub now has one outcome:
 | `cm_UI_SetFont` | `cm_OptionsFonts` |
 | `cm_UndoSelection` | `cm_RestoreSelection` |
 | `cm_ViewFileDetails` | `cm_FileProperties` |
+| `cm_WcxConfig` | `cm_ConfigArchivers` |
 | `cm_ZoomIn` | `cm_MainFontZoomIn` |
 | `cm_ZoomOut` | `cm_MainFontZoomOut` |
 | `cm_LoggingSetup` | Preferences > Log |
@@ -134,6 +136,7 @@ placeholder names. Every stub now has one outcome:
 | #348 File and Panel | `cm_SaveFileDetailsToFile` `cm_CopyNetNamesToClip` `cm_OpenArchive` `cm_RenameNoAsk` `cm_TransferLeft` `cm_TransferRight` `cm_SyncChangeDir` `cm_FocusTreeView` `cm_SwitchIgnoreList` `cm_OptionsIgnoreList` |
 | #349 Window and Tools | `cm_ContextMenu` `cm_ShowContextMenu` `cm_ShowButtonMenu` `cm_ExecuteToolbarItem` `cm_ToggleFullscreenConsole` `cm_Benchmark` |
 | #350 Eject | `cm_Eject` `cm_EjectDisk` |
+| #352 Plugins | `cm_ConfigPlugins` `cm_AddPlugin` |
 
 #351 also tracks 14 DC commands that are missing from the registry altogether (stash, sharing,
 iCloud, Reveal in Finder and the per-tab option commands).
@@ -161,6 +164,8 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_DirectoryHotlistSortBy` | Directory Hotlist editor action in DC, not a main-window command. |
 | `cm_DiskOperation` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_DownloadFiles` | Not a Double Commander command; cm_Copy downloads from a network panel. |
+| `cm_DsxConfig` | Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352). |
+| `cm_DsxOptions` | Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352). |
 | `cm_EditCopy` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
 | `cm_EditCut` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
 | `cm_EditPaste` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
@@ -180,6 +185,8 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_Index` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_InsertFileEntry` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_Install` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_InstallDSX` | Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352). |
+| `cm_InstallDSXPlugin` | Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352). |
 | `cm_MarkByAttr` | Not a Double Commander command; cm_MarkPlus selects by wildcard pattern. |
 | `cm_MarkByContent` | Not a Double Commander command; Find Files searches by content. |
 | `cm_MarkByDate` | Not a Double Commander command; cm_MarkPlus selects by wildcard pattern. |
@@ -195,9 +202,11 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_OpenTabBarrier` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_OptionsDirectory_SortCheck` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_OptionsMenu` | Not a Double Commander command; the port has no menu settings page. |
+| `cm_OptionsPlugins` | Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352). |
 | `cm_OptionsTerminal` | Not a Double Commander command; the port has no terminal settings page. |
 | `cm_OptionsTree` | Not a Double Commander command; the port has no tree view settings page. |
 | `cm_PauseCopy` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
+| `cm_PluginsSetup` | Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352). |
 | `cm_PrevField` | Not a Double Commander command; Shift+Tab moves focus between fields. |
 | `cm_PrevView` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_Printer` | Not a Double Commander command and no defined behaviour to port. |
@@ -244,3 +253,6 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_UploadFiles` | Not a Double Commander command; cm_Copy uploads to a network panel. |
 | `cm_ViewAllImages` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_Wave` | Developer-only placeholder with no user-facing behaviour. |
+| `cm_WdxConfig` | Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352). |
+| `cm_WfxConfig` | Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352). |
+| `cm_WlxConfig` | Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352). |

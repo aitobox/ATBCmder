@@ -151,7 +151,6 @@ _COMMANDS: dict[str, str] = {
     "cm_ShowOptions": "Configuration",
     # Plugins
     "cm_ExecuteScript": "Plugins",
-    "cm_InstallDSXPlugin": "Plugins",
 }
 
 

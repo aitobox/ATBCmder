@@ -236,6 +236,9 @@ def test_copy_no_ask_refuses_search_destination(qapp) -> None:
         _opposite_panel=lambda: opposite,
         _start_copy_move_worker=MagicMock(),
     )
+    host._transfer_to_opposite_without_dialog = (
+        lambda move: MainWindow._transfer_to_opposite_without_dialog(host, move)
+    )
     with patch("atbcmder.ui.main_window.QMessageBox.warning") as warning:
         MainWindow.cmd_CopyNoAsk(host)
     warning.assert_called_once()

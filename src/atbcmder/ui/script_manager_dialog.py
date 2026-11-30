@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Optional
 from PySide6.QtCore import QObject, Qt, Signal
 from PySide6.QtWidgets import (
     QAbstractItemView,
+    QApplication,
     QDialog,
     QDialogButtonBox,
     QHBoxLayout,
@@ -73,8 +74,12 @@ class ScriptRun(QObject):
     def is_running(self) -> bool:
         return self._runner is not None and self._runner.isRunning()
 
+    def _ui_parent(self) -> QWidget:
+        """The Script Manager when it is open, so dialogs are not hidden behind it."""
+        return QApplication.activeModalWidget() or self._window
+
     def start(self) -> None:
-        self._progress = QProgressDialog(tr("Running script..."), tr("Stop"), 0, 0, self._window)
+        self._progress = QProgressDialog(tr("Running script..."), tr("Stop"), 0, 0, self._ui_parent())
         self._progress.setWindowTitle(tr("Run Script"))
         self._progress.setWindowModality(Qt.WindowModality.WindowModal)
         self._progress.setMinimumDuration(400)
@@ -127,13 +132,13 @@ class ScriptRun(QObject):
         window = self._window
         if ok:
             if text:
-                QMessageBox.information(window, tr("Script Output"), text)
+                QMessageBox.information(self._ui_parent(), tr("Script Output"), text)
             else:
                 window._show_panel_message(tr("The script finished."), 3000)
         elif self._cancel_requested:
             window._show_panel_message(text, 3000)
         else:
-            QMessageBox.warning(window, tr("Error"), text)
+            QMessageBox.warning(self._ui_parent(), tr("Error"), text)
         self._apply_panel_changes()
         self.done.emit()
 

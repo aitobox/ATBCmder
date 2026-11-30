@@ -86,8 +86,14 @@ markers = [
     "packaging: CI workflow, Nuitka/DMG/PKG, and repository hygiene checks (applied to tests/packaging/)",
     "i18n: translation catalog integrity and runtime localization tests (applied to tests/i18n/)",
 ]
+# Deprecations stay visible (#316): a blanket ignore hid PySide6 deprecations until an
+# upgrade broke them. One raised from atbcmder code fails the test; fix the call (keep a
+# fallback for the oldest supported PySide6) rather than suppressing it. Silence a
+# third-party package only by module, e.g. "ignore::DeprecationWarning:somepkg.*", and
+# say why.
 filterwarnings = [
-    "ignore::DeprecationWarning",
+    "default::DeprecationWarning",
+    "error::DeprecationWarning:atbcmder",
 ]
 
 [tool.coverage.run]

@@ -26,46 +26,11 @@ IGNORED_ROOT_DIRS = frozenset({"__pycache__", "tmp"})
 def _ignored_root_entry(name: str) -> bool:
     return name.startswith(".") or name in IGNORED_ROOT_DIRS
 
-# Catch-all review/batch files that predate the domain layout. Phase 3 of #253 splits them
-# into feature tests; this list may only shrink. Never add a new entry.
-LEGACY_CATCH_ALL = frozenset({
-    "core/test_batch1_local_transfer.py",
-    "core/test_batch3_core_misc.py",
-    "core/test_batch3_core_ops.py",
-    "core/test_batch7_core_hygiene.py",
-    "core/test_batch8_option_a.py",
-    "core/test_issue201_small_fixes.py",
-    "core/test_issue234_robustness.py",
-    "core/test_p0_file_ops_and_threads.py",
-    "core/test_p1_core_i18n_ui.py",
-    "core/test_post_2_3_9_review_fixes.py",
-    "config/test_batch1_sec_config.py",
-    "config/test_batch5_opts_net.py",
-    "panels/test_batch5_dialogs.py",
-    "panels/test_batch5_main_cmds.py",
-    "panels/test_batch5_main_core.py",
-    "panels/test_batch6_cmds.py",
-    "panels/test_issue_165_post_split_polish.py",
-    "vfs/test_batch1_vfs_stream.py",
-    "vfs/test_batch3_vfs_conn.py",
-    "vfs/test_batch3_vfs_proto.py",
-    "vfs/test_p0_security_and_vfs.py",
-    "archive/test_batch2_fs_7z.py",
-    "archive/test_batch2_split_qv.py",
-    "viewer/test_batch2_viewer.py",
-    "viewer/test_batch4_editors.py",
-    "viewer/test_batch4_viewer_media.py",
-    "viewer/test_batch4_viewer_text.py",
-    "viewer/test_batch9_perf_viewer.py",
-    "system_tools/test_batch4_sys_tools.py",
-    "system_tools/test_batch7_qt_warnings.py",
-    "i18n/test_batch10_ui_i18n.py",
-    "i18n/test_batch6_i18n_catalogs.py",
-    "i18n/test_batch6_i18n_src.py",
-    "packaging/test_batch6_ci_pkg.py",
-    "packaging/test_batch7_hygiene.py",
-})
-CATCH_ALL_NAME = re.compile(r"^test_(batch\d|issue_?\d|p\d_|fix|scratch|category\d|post_\d)")
+# Batch, issue, review and audit-bucket names (#253, #315). Name a test after its feature.
+CATCH_ALL_NAME = re.compile(
+    r"^test_(batch\d|issue_?\d|p\d_|fix|scratch|category\d|post_\d)"
+    r"|^test_\w*(batch\d|_review_|option_[a-z]\b|option_[a-z]_)"
+)
 
 # A bare ``__file__`` (not ``some_module.__file__``) ties a test to its directory depth.
 BARE_FILE = re.compile(r"(?<![\w.])__file__\b")
@@ -108,15 +73,9 @@ def test_every_test_module_lives_in_a_domain() -> None:
     assert not misplaced, f"test modules must be tests/<domain>/test_*.py: {misplaced}"
 
 
-def test_no_new_catch_all_files() -> None:
-    catch_all = {rel for rel in _test_files() if CATCH_ALL_NAME.match(rel.rsplit("/", 1)[-1])}
-    new = sorted(catch_all - LEGACY_CATCH_ALL)
-    assert not new, f"name tests after the feature they cover, not a batch/issue/review: {new}"
-
-
-def test_legacy_catch_all_list_is_current() -> None:
-    gone = sorted(rel for rel in LEGACY_CATCH_ALL if not (TESTS_ROOT / rel).is_file())
-    assert not gone, f"remove split/deleted files from LEGACY_CATCH_ALL: {gone}"
+def test_no_catch_all_files() -> None:
+    catch_all = sorted(rel for rel in _test_files() if CATCH_ALL_NAME.match(rel.rsplit("/", 1)[-1]))
+    assert not catch_all, f"name tests after the feature they cover, not a batch/issue/review: {catch_all}"
 
 
 def test_no_file_relative_repo_paths() -> None:

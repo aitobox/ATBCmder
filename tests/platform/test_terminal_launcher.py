@@ -406,6 +406,9 @@ def test_prefill_launcher_failure_returns_false():
     sys.platform == "win32" or not os.path.exists("/bin/zsh") or not os.path.exists("/bin/bash"),
     reason="requires a POSIX pty with zsh",
 )
+# The pty child execs a shell straight away, so the stdlib's forkpty-in-a-threaded-process
+# warning (Qt's threads are alive under pytest-qt) does not apply to it.
+@pytest.mark.filterwarnings("ignore:This process .* is multi-threaded:DeprecationWarning")
 def test_prefill_zsh_waits_for_return(tmp_path):
     """Drive the real launcher in a pty: nothing runs until Return is pressed."""
     import pty

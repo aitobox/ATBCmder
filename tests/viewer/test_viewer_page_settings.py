@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import os
-from PySide6.QtCore import Qt, QPoint
+from PySide6.QtCore import Qt, QPointF
 from PySide6.QtGui import QFont, QPixmap, QColor, QMouseEvent
 from PySide6.QtWidgets import QApplication, QPlainTextEdit
 
@@ -121,7 +121,8 @@ def test_code_viewer_auto_copy(qtbot):
     # Simulate mouse release
     event = QMouseEvent(
         QMouseEvent.Type.MouseButtonRelease,
-        QPoint(10, 10),
+        QPointF(10, 10),
+        QPointF(10, 10),
         Qt.MouseButton.LeftButton,
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier,

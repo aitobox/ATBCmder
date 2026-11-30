@@ -303,6 +303,7 @@ def test_p1_117_dirty_widths_proxy_selection_and_thumbnail_view_parity(qtbot, tm
     ev = QMouseEvent(
         QEvent.Type.MouseButtonPress,
         row3_center.toPointF(),
+        row3_center.toPointF(),
         Qt.MouseButton.LeftButton,
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.ShiftModifier,
@@ -329,6 +330,7 @@ def test_p1_117_dirty_widths_proxy_selection_and_thumbnail_view_parity(qtbot, tm
     t_center = thumb.visualRect(proxy.index(3, 0)).center()
     tev = QMouseEvent(
         QEvent.Type.MouseButtonPress,
+        t_center.toPointF(),
         t_center.toPointF(),
         Qt.MouseButton.LeftButton,
         Qt.MouseButton.LeftButton,
@@ -371,6 +373,7 @@ def test_p1_117_dirty_widths_proxy_selection_and_thumbnail_view_parity(qtbot, tm
         QMouseEvent(
             QEvent.Type.MouseButtonPress,
             bg_pos.toPointF(),
+            bg_pos.toPointF(),
             Qt.MouseButton.LeftButton,
             Qt.MouseButton.LeftButton,
             Qt.KeyboardModifier.NoModifier,
@@ -379,6 +382,7 @@ def test_p1_117_dirty_widths_proxy_selection_and_thumbnail_view_parity(qtbot, tm
     thumb.mouseMoveEvent(
         QMouseEvent(
             QEvent.Type.MouseMove,
+            parent_rect.topLeft().toPointF(),
             parent_rect.topLeft().toPointF(),
             Qt.MouseButton.LeftButton,
             Qt.MouseButton.LeftButton,
@@ -391,6 +395,7 @@ def test_p1_117_dirty_widths_proxy_selection_and_thumbnail_view_parity(qtbot, tm
     thumb.mouseReleaseEvent(
         QMouseEvent(
             QEvent.Type.MouseButtonRelease,
+            parent_rect.topLeft().toPointF(),
             parent_rect.topLeft().toPointF(),
             Qt.MouseButton.LeftButton,
             Qt.MouseButton.NoButton,

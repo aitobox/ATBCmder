@@ -9,11 +9,10 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-from PySide6.QtCore import QCoreApplication, QEvent, QObject, QSize, Qt, QTimer
+from PySide6.QtCore import QCoreApplication, QEvent, QObject, Qt
 from PySide6.QtWidgets import QApplication, QGroupBox, QHeaderView, QMessageBox, QPushButton, QTableWidget
 
 from atbcmder.core import i18n
-from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui.archive_dlg import ArchiveDialog, ExtractWorker, PackWorker
 from atbcmder.ui.checksum_dlg import ChecksumVerifyWorker, ChecksumWorker
 from atbcmder.ui.connection_manager_dialog import ConnectionManagerDialog, _EditPanel, _TestWorker
@@ -45,16 +44,6 @@ def restore_language():
         yield
     finally:
         i18n.set_language(prev)
-
-
-@pytest.fixture()
-def restore_theme():
-    tm = ThemeManager.instance()
-    prev = tm.get_theme()
-    try:
-        yield tm
-    finally:
-        tm.apply(prev)
 
 
 # ---------------------------------------------------------------------------
@@ -753,16 +742,15 @@ def test_p1_85_credentials_helper_exact_user_and_remember_adhoc(qapp: QApplicati
 
 
 # ---------------------------------------------------------------------------
-# P1-125: ConnectionManagerDialog themed vector icons (no Unicode emoji)
+# P1-125: ConnectionManagerDialog plain-text buttons (no icons or Unicode emoji)
 # ---------------------------------------------------------------------------
 
 
-def test_p1_125_connection_manager_themed_vector_icons(qapp: QApplication, restore_theme, monkeypatch) -> None:
+def test_p1_125_connection_manager_plain_text_buttons(qapp: QApplication, monkeypatch) -> None:
     fake_cm = MagicMock()
     fake_cm.list_connections.return_value = []
     monkeypatch.setattr("atbcmder.ui.connection_manager_dialog.ConnectionManager", lambda: fake_cm)
 
-    restore_theme.apply("light")
     dlg = ConnectionManagerDialog()
     try:
         buttons = [
@@ -772,17 +760,18 @@ def test_p1_125_connection_manager_themed_vector_icons(qapp: QApplication, resto
             dlg._btn_test,
             dlg._btn_save,
             dlg._btn_connect,
+            dlg._btn_cancel,
         ]
         for btn in buttons:
-            assert not btn.icon().isNull()
+            assert btn.icon().isNull()
+            assert btn.text().strip() != ""
             for emoji in ("➕", "⧉", "🗑", "🔍", "💾", "🔗"):
                 assert emoji not in btn.text()
 
-        light_bytes = bytes(dlg._btn_new.icon().pixmap(QSize(16, 16)).toImage().constBits())
-        restore_theme.apply("dark")
-        QTimer.singleShot(0, lambda: None)
-        qapp.processEvents()
-        dark_bytes = bytes(dlg._btn_new.icon().pixmap(QSize(16, 16)).toImage().constBits())
-        assert light_bytes != dark_bytes
+        dlg.retranslate_ui()
+        for btn in buttons:
+            assert btn.icon().isNull()
+            for emoji in ("➕", "⧉", "🗑", "🔍", "💾", "🔗"):
+                assert emoji not in btn.text()
     finally:
         dlg.done(0)

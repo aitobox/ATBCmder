@@ -7,17 +7,13 @@ Supports Add, Edit, Delete, Duplicate, Test, and Connect.
 
 from __future__ import annotations
 
-from pathlib import Path
 import logging
-import re
 import threading
 import time
 from typing import Optional
-import weakref
 
-from PySide6.QtCore import QEvent, Qt, QThread, Signal
-from PySide6.QtGui import QFont, QIcon, QImage, QPainter, QPixmap
-from PySide6.QtSvg import QSvgRenderer
+from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QDialog, QDialogButtonBox, QHBoxLayout, QVBoxLayout, QLabel, QPushButton, QListWidget, QListWidgetItem, QMessageBox,
     QSplitter, QWidget, QAbstractItemView,
@@ -25,7 +21,6 @@ from PySide6.QtWidgets import (
 from shiboken6 import isValid
 
 from ..core.i18n import safe_tr, tr
-from ..core.theme_manager import ThemeManager
 from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread, safe_disconnect
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..vfs.base_network import parse_vfs_url
@@ -39,86 +34,6 @@ from .network_connection_dialog import (
     _SCHEME_ICONS,
 )
 from atbcmder.core.theme_metrics import insets, space
-
-
-_LUCIDE_DIR = Path(__file__).parent.parent / "resources" / "icons" / "lucide"
-_GLYPH_GROUP_RE = re.compile(r"<g\b[^>]*>(.*?)</g>", re.DOTALL)
-_INLINE_BUTTON_SVGS: dict[str, str] = {
-    "plus": (
-        '<path d="M5 12h14"/>'
-        '<path d="M12 5v14"/>'
-    ),
-    "link": (
-        '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>'
-        '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'
-    ),
-    "edit-copy": (
-        '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>'
-        '<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
-    ),
-    "edit-delete": (
-        '<path d="M10 11v6"/>'
-        '<path d="M14 11v6"/>'
-        '<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>'
-        '<path d="M3 6h18"/>'
-        '<path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
-    ),
-    "edit-find": (
-        '<path d="m21 21-4.34-4.34"/>'
-        '<circle cx="11" cy="11" r="8"/>'
-    ),
-    "document-save": (
-        '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>'
-        '<path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>'
-        '<path d="M7 3v4a1 1 0 0 0 1 1h7"/>'
-    ),
-}
-
-
-def _load_vector_glyph_body(name: str) -> str:
-    """Load monochrome Lucide stroke paths from resources or inline fallback."""
-    svg_path = _LUCIDE_DIR / f"{name}.svg"
-    if svg_path.is_file():
-        try:
-            raw = svg_path.read_text(encoding="utf-8")
-            match = _GLYPH_GROUP_RE.search(raw)
-            if match:
-                return match.group(1).strip()
-        except OSError:
-            pass
-    return _INLINE_BUTTON_SVGS.get(name, "")
-
-
-def _render_vector_button_icon(name: str, *, primary: bool = False, size: int = 16) -> QIcon:
-    """Render a crisp theme-aware Lucide vector QIcon for action buttons."""
-    body = _load_vector_glyph_body(name)
-    if not body:
-        return QIcon()
-
-    tokens = ThemeManager.instance().tokens()
-    normal_color = tokens.selection_text if primary else tokens.text
-    disabled_color = tokens.disabled_text
-
-    icon = QIcon()
-    for mode, color in (
-        (QIcon.Mode.Normal, normal_color),
-        (QIcon.Mode.Disabled, disabled_color),
-    ):
-        svg_bytes = (
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" '
-            f'viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" '
-            f'stroke-linecap="round" stroke-linejoin="round">{body}</svg>'
-        ).encode("utf-8")
-        renderer = QSvgRenderer(svg_bytes)
-        for scale in (1, 2):
-            img = QImage(size * scale, size * scale, QImage.Format.Format_ARGB32_Premultiplied)
-            img.setDevicePixelRatio(scale)
-            img.fill(Qt.GlobalColor.transparent)
-            painter = QPainter(img)
-            renderer.render(painter)
-            painter.end()
-            icon.addPixmap(QPixmap.fromImage(img), mode)
-    return icon
 
 
 # ---------------------------------------------------------------------------
@@ -342,50 +257,9 @@ class ConnectionManagerDialog(QDialog):
         self._current_label: Optional[str] = None   # label of the connection being edited
         self._is_new = False
         self._test_worker: Optional[_TestWorker] = None
-        self._theme_connected: bool = False
-
-        dialog_ref = weakref.ref(self)
-
-        def _on_theme_changed_cb(_theme_name: str = "") -> None:
-            dlg = dialog_ref()
-            if dlg is not None and isValid(dlg):
-                dlg._refresh_button_icons()
-            else:
-                try:
-                    ThemeManager.instance().theme_changed.disconnect(_on_theme_changed_cb)
-                except (RuntimeError, TypeError):
-                    pass
-
-        self._theme_changed_cb = _on_theme_changed_cb
 
         self._build_ui()
-        self._connect_theme()
-        self._refresh_button_icons()
         self._populate_list()
-
-    def _connect_theme(self) -> None:
-        if self._theme_connected:
-            return
-        ThemeManager.instance().theme_changed.connect(self._theme_changed_cb)
-        self._theme_connected = True
-
-    def _disconnect_theme(self) -> None:
-        if not self._theme_connected:
-            return
-        try:
-            ThemeManager.instance().theme_changed.disconnect(self._theme_changed_cb)
-        except (RuntimeError, TypeError):
-            pass
-        self._theme_connected = False
-
-    def _refresh_button_icons(self) -> None:
-        """Apply theme-aware crisp vector icons to CRUD and form action buttons."""
-        self._btn_new.setIcon(_render_vector_button_icon("plus"))
-        self._btn_dup.setIcon(_render_vector_button_icon("edit-copy"))
-        self._btn_delete.setIcon(_render_vector_button_icon("edit-delete"))
-        self._btn_test.setIcon(_render_vector_button_icon("edit-find"))
-        self._btn_save.setIcon(_render_vector_button_icon("document-save"))
-        self._btn_connect.setIcon(_render_vector_button_icon("link", primary=True))
 
     # ------------------------------------------------------------------
     # UI construction
@@ -540,7 +414,6 @@ class ConnectionManagerDialog(QDialog):
         self._btn_connect.setText(tr("Connect"))
         self._btn_connect.setToolTip(tr("Save and connect to this server"))
         self._btn_cancel.setText(tr("Close"))
-        self._refresh_button_icons()
         if hasattr(self, "_edit"):
             self._edit.retranslate_ui()
 
@@ -795,33 +668,15 @@ class ConnectionManagerDialog(QDialog):
         self.connect_uri = cfg.uri
         self.accept()
 
-    def showEvent(self, event) -> None:
-        super().showEvent(event)
-        self._connect_theme()
-        self._refresh_button_icons()
-
-    def changeEvent(self, event: QEvent) -> None:
-        super().changeEvent(event)
-        if event is not None and event.type() in (
-            QEvent.Type.PaletteChange,
-            QEvent.Type.ApplicationPaletteChange,
-            QEvent.Type.ThemeChange,
-            QEvent.Type.StyleChange,
-        ):
-            self._refresh_button_icons()
-
     def reject(self) -> None:
         self._retire_workers()
-        self._disconnect_theme()
         super().reject()
 
     def done(self, result: int) -> None:
         self._retire_workers()
-        self._disconnect_theme()
         super().done(result)
 
     def closeEvent(self, event) -> None:
         """Stop running OAuth and Test workers on dialog close to prevent leaks and dangling callbacks."""
         self._retire_workers()
-        self._disconnect_theme()
         super().closeEvent(event)

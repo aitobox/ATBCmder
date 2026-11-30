@@ -187,8 +187,10 @@ def test_ui_editors_filter_unimplemented_stubs_and_preserve_legacy_items(qtbot, 
     win = MainWindow()
     qtbot.addWidget(win)
     reg = get_registry()
+    # Every real command is implemented now (Epic #318): exercise the filter with a synthetic stub.
+    reg.register_stub("cm_FakeEditorTestStub", description="Fake Editor Test Stub")
     stubs = set(reg.list_stubs())
-    assert stubs
+    assert stubs == {"cm_FakeEditorTestStub"}
 
     # HotkeysPage exposes 0 stubs by default, but keeps existing bound stubs
     hk_page = HotkeysPage()

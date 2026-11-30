@@ -1,6 +1,6 @@
 """
-Commands that have no category module of their own: aliases of implemented commands,
-Double Commander commands still waiting for an implementation, and IDs bound by ``MainWindow``.
+Commands that have no category module of their own: aliases of implemented commands and IDs
+bound by ``MainWindow``.
 
 Each ID carries the category of its DC menu group. Former placeholder IDs that were dropped are
 listed with the reason in :data:`atbcmder.core.commands.command_aliases.WONT_PORT`.

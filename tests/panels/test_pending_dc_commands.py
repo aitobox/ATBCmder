@@ -611,6 +611,23 @@ def test_dc_commands_are_registered(main_win: MainWindow) -> None:
         assert main_win.command_registry.get_info(cmd_id).category != "Misc", cmd_id
 
 
+def test_dc_ids_in_umaincommands_are_all_registered(main_win: MainWindow) -> None:
+    import re
+
+    from atbcmder.core.commands.command_aliases import WONT_PORT
+    from tests._paths import REPO_ROOT
+
+    source = (REPO_ROOT / ".doublecmd" / "src" / "umaincommands.pas")
+    if not source.exists():
+        pytest.skip("Double Commander sources are not checked out")
+    dc_ids = set(re.findall(r"^procedure TMainCommands\.(cm_\w+)\(", source.read_text(errors="replace"), re.M))
+    reg = main_win.command_registry
+    missing = sorted(i for i in dc_ids if not reg.is_registered(i) and i not in WONT_PORT)
+    stubs = sorted(i for i in dc_ids if reg.is_registered(i) and reg.get_info(i).status != "implemented")
+    assert missing == []
+    assert stubs == []
+
+
 def test_stash_links_files_and_never_deletes_them(tmp_path: Path) -> None:
     from atbcmder.core import stash
 
@@ -719,3 +736,20 @@ def test_tab_option_aliases_and_all_tabs_options(main_win: MainWindow) -> None:
     main_win.command_registry.execute("cm_SetAllTabsOptionNormal", "side=inactive")
     assert {t.lock_mode for t in main_win.right_panel.tabs} == {"normal"}
     assert {t.lock_mode for t in main_win.left_panel.tabs} == {"locked"}
+
+
+# --- #352 Plugin decision -----------------------------------------------------------------
+
+
+def test_plugin_commands_are_wont_port(main_win: MainWindow) -> None:
+    from atbcmder.core.commands.command_aliases import WONT_PORT
+
+    for cmd_id in ("cm_ConfigPlugins", "cm_AddPlugin"):
+        assert "no plugin host" in WONT_PORT[cmd_id]
+        assert not main_win.command_registry.is_registered(cmd_id)
+        assert not hasattr(main_win, "cmd_" + cmd_id[3:])
+
+
+def test_no_command_is_a_stub(main_win: MainWindow) -> None:
+    infos = main_win.command_registry._commands.values()
+    assert sorted(i.id for i in infos if i.status != "implemented") == []

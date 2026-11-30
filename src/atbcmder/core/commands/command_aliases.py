@@ -123,7 +123,11 @@ _PROGRESS = "Running operations are paused or cancelled from their progress dial
 _FILTER = "Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering."
 _HOTLIST_EDITOR = "Directory Hotlist editor action in DC, not a main-window command."
 _DEV = "Developer-only placeholder with no user-facing behaviour."
-_NO_PLUGIN_HOST = "Not a Double Commander command; the port has no plugin host yet (DC's cm_ConfigPlugins, #352)."
+_NO_PLUGIN_HOST = "Not a Double Commander command; the port has no plugin host (see cm_ConfigPlugins)."
+_PLUGINS = (
+    "ATBCmder has no plugin host (#352): DC's WCX/WDX/WFX/WLX plugins are native libraries for DC's "
+    "plugin API, and archives, network file systems and viewers are built in. See docs/tasks/06."
+)
 
 # Former stub IDs that are no longer registered, with the reason.
 WONT_PORT: dict[str, str] = {
@@ -241,6 +245,9 @@ WONT_PORT: dict[str, str] = {
     "cm_WlxConfig": _NO_PLUGIN_HOST,
     "cm_PluginsSetup": _NO_PLUGIN_HOST,
     "cm_OptionsPlugins": _NO_PLUGIN_HOST,
+    # Plugin decision (#352)
+    "cm_ConfigPlugins": _PLUGINS,
+    "cm_AddPlugin": _PLUGINS,
     # Window and Tools group (#349)
     "cm_ExecuteToolbarItem": (
         "DC-internal command that clicks a toolbar button by its ID (DC stores it when a button gets "

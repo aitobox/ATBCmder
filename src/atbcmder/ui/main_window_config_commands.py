@@ -10,7 +10,6 @@ import os
 
 from PySide6.QtWidgets import QLineEdit, QMessageBox, QInputDialog, QApplication, QFileDialog
 
-from ..core.cmd_registry import stub_command
 from ..core.i18n import tr, safe_tr
 from ..core.fs_model import NUM_COLS
 from ..core.session_manager import SessionManager, SessionState
@@ -22,19 +21,9 @@ logger = logging.getLogger("atbcmder.ui.main_window")
 class ConfigCommandsMixin:
     """Configuration, import/export, permissions, search and multi-file commands. Mixed into ``MainWindow``."""
 
-    # Plugin installation and the Options "Plugins" page are not ported yet: keep
-    # both as stubs so command editors hide them instead of opening a dead end.
-    @stub_command
-    def cmd_AddPlugin(self) -> None:
-        """Add a VFS plugin."""
-
     def cmd_ConfigHotKeys(self) -> None:
         """Open options dialog on Hot Keys page."""
         self.cmd_Options("Hotkeys")
-
-    @stub_command
-    def cmd_ConfigPlugins(self) -> None:
-        """Open options dialog on Plugins page."""
 
     def cmd_ConfigToolbars(self) -> None:
         """Open options dialog on Toolbar page."""

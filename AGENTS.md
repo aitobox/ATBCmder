@@ -105,7 +105,7 @@ _Last verified against the source tree on 2026-11-24 (Batch 6). The `## Status` 
 - **Former task files now implemented**: 01 network VFS (`vfs/`: FTP, SFTP, Samba, WebDAV,
   Google Drive, Dropbox, connection manager), 02 elevation (`core/elevation.py`,
   `core/elevated_helper.py`), 03 file diff (`core/differ.py`, `ui/diff_viewer.py`),
-  06 DSX search plugins (`plugins/dsx/`), 07 hotkey editor (`ui/options/page_hotkeys.py`),
+  06 DSX search plugins (`plugins/dsx/`, not yet used by Find Files), 07 hotkey editor (`ui/options/page_hotkeys.py`),
   08 toolbar editor (`ui/options/page_toolbar.py`), 09 i18n (`core/i18n.py`, 31 catalogs in
   `locale/`), 10 thumbnails (`core/thumbnail_manager.py`, `ui/thumbnail_view.py`),
   11 file associations (`core/file_associations.py`), 13 compare by content
@@ -119,7 +119,7 @@ _Last verified against the source tree on 2026-11-24 (Batch 6). The `## Status` 
 ### 🟡 Partial
 | Task | Gap |
 |------|-----|
-| 04 command system | 472 `cm_*` commands registered, 448 bound to handlers, 24 still stubs, each tracked by #347–#352 (count with `get_registry()._commands` after building `MainWindow`). Epic #318 aliased, implemented or dropped the placeholder IDs; decisions are in `docs/tasks/31_stub_command_triage.md`. |
+| 04 command system | 483 `cm_*` commands registered, all bound to handlers, no stubs left (count with `get_registry()._commands` after building `MainWindow`). Epic #318 and its follow-ups #347–#352 aliased, implemented or dropped every placeholder ID; decisions are in `docs/tasks/31_stub_command_triage.md`. Not done: plugin hosting (#352 decided won't-port, `docs/tasks/06`). |
 | 05 Lua scripting | Engine in `scripting/` (sandbox and timeout hardened in 2.8.0, #207); Script Manager dialog and cm_RunScript/cm_EditScript/cm_ExecuteScript shipped in #324. Not done: Scripts context submenu, per-script hotkeys, auto-trigger scripts. |
 | 15 custom columns | Column visibility and order shipped in 2.8.0 (epic #214) plus the header menu in 3.0.0 (#269); named presets, WDX columns, the column editor dialog and per-directory auto-switch are still missing. |
 | 18 path autocomplete | Command line has semantic completion; the path bar has no path completion yet. |

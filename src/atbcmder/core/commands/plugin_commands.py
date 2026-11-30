@@ -7,8 +7,6 @@ from __future__ import annotations
 from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
-    ("cm_ConfigPlugins", "Plugins configuration", [], "Main", ""),
-    ("cm_AddPlugin", "Add Plugin", [], "Main", ""),
     ("cm_PackerConfig", "Packer configuration", [], "Main", ""),
     ("cm_WcxConfig", "WCX plugin config", [], "Main", ""),
     ("cm_FileAssociation", "File association", [], "Main", ""),

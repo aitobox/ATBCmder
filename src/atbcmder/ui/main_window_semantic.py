@@ -70,12 +70,7 @@ class SemanticFilterMixin:
         prompt.open()
 
     def _open_semantic_provider_preferences(self) -> None:
-        from .options.options_dialog import OptionsDialog
-        dlg = OptionsDialog(self)
-        dlg._switch_to_page("Semantic Filter")
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            self.left_panel.current_model().refresh()
-            self.right_panel.current_model().refresh()
+        self.cmd_Options("Semantic Filter")
 
     def _on_semantic_escape(self) -> None:
         if self._semantic_completion.close_popup():

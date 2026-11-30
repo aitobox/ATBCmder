@@ -88,3 +88,13 @@ def test_unsaved_control_changes_last_for_current_session(qtbot):
     overlay.show_for_mode("filter")
 
     assert not overlay.match_beginning_button.isChecked()
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_current_options_reads_pinyin_search_from_config(qtbot, enabled: bool) -> None:
+    from atbcmder.core.config import Config
+
+    Config().set("quick_search", "pinyin_search", enabled)
+    overlay = QuickSearchOverlay()
+    qtbot.addWidget(overlay)
+    assert overlay.current_options().pinyin_search is enabled

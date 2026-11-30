@@ -116,6 +116,7 @@ class QuickSearchOverlay(QWidget):
             case_sensitive=self.case_sensitive_button.isChecked(),
             items=items,
             diacritics=self._cfg.get("quick_search", "diacritics", default=True),
+            pinyin_search=bool(self._cfg.get("quick_search", "pinyin_search", default=True)),
         )
 
     def show_for_mode(self, mode: str, text: str | None = None, *, implicit: bool = False) -> None:

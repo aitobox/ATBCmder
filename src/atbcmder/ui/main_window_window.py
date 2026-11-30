@@ -56,7 +56,7 @@ class WindowStateMixin:
                     safe_disconnect(old_worker.hotkey_triggered, self._on_global_hotkey)
                     if old_worker.isRunning():
                         old_worker.stop()
-                    retire_cancelled_thread(old_worker, timeout_ms=500)
+                    retire_cancelled_thread(old_worker, wait_ms=500)
                 self.hotkey_worker = GlobalHotkeyWorker(pynput_key, self)
                 self.hotkey_worker.hotkey_triggered.connect(self._on_global_hotkey)
                 self.hotkey_worker.start()
@@ -66,7 +66,7 @@ class WindowStateMixin:
                 safe_disconnect(old_worker.hotkey_triggered, self._on_global_hotkey)
                 if old_worker.isRunning():
                     old_worker.stop()
-                retire_cancelled_thread(old_worker, timeout_ms=500)
+                retire_cancelled_thread(old_worker, wait_ms=500)
 
     def _on_global_hotkey(self) -> None:
         """Toggle the visibility of the main window."""

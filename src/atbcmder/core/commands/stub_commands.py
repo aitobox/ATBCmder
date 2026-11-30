@@ -73,7 +73,6 @@ _COMMANDS: dict[str, str] = {
     "cm_SyncChangeDir": "Panel",
     # Mark
     "cm_LoadSelectionFromFile": "Mark",
-    "cm_MarkCurrentPath": "Mark",
     "cm_MarkEverything": "Mark",
     "cm_MarkExtension_check": "Mark",
     "cm_MarkExtension_uncheck": "Mark",
@@ -87,12 +86,9 @@ _COMMANDS: dict[str, str] = {
     "cm_UndoSelection": "Mark",
     "cm_UnmarkAll": "Mark",
     "cm_UnmarkCurrentName": "Mark",
-    "cm_UnmarkCurrentPath": "Mark",
     "cm_UnmarkEverything": "Mark",
     # Sort
     "cm_ReverseOrder": "Sort",
-    "cm_SetSortMode": "Sort",
-    "cm_UniversalSingleDirectSort": "Sort",
     # View
     "cm_ShortcutBar": "View",
     "cm_ShowCustomFieldsDialog": "View",
@@ -157,10 +153,9 @@ _COMMANDS: dict[str, str] = {
 # keep an empty description (the status bar spells out the ID) until they are implemented.
 _PENDING_DC_COMMANDS: frozenset[str] = frozenset({
     "cm_ContextMenu", "cm_CopyNetNamesToClip", "cm_ExecuteToolbarItem", "cm_FocusTreeView",
-    "cm_MarkCurrentPath", "cm_OpenArchive", "cm_RenameNoAsk", "cm_SaveFileDetailsToFile",
-    "cm_SetSortMode", "cm_ShowButtonMenu", "cm_SwitchIgnoreList", "cm_SyncChangeDir",
+    "cm_OpenArchive", "cm_RenameNoAsk", "cm_SaveFileDetailsToFile",
+    "cm_ShowButtonMenu", "cm_SwitchIgnoreList", "cm_SyncChangeDir",
     "cm_ToggleFullscreenConsole", "cm_TransferLeft", "cm_TransferRight",
-    "cm_UniversalSingleDirectSort", "cm_UnmarkCurrentPath",
 })
 
 

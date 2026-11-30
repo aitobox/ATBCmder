@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMessageBox, QInputDialog
 
 from ..core.cmd_registry import stub_command
+from ..core.command_params import bool_value, param_value
 from ..core.i18n import tr
 from ..utils.path_utils import expand_path, real_home
 from .image_viewer import is_image_file
@@ -253,10 +254,70 @@ class PanelCommandsMixin:
         """Alias for cmd_ReverseOrder."""
         self.cmd_ReverseOrder()
 
-    @stub_command
-    def cmd_SetSortMode(self) -> None: pass
-    @stub_command
-    def cmd_UniversalSingleDirectSort(self) -> None: pass
+    def cmd_SetSortMode(self, *params: str) -> None:
+        """Change the global sort settings from DC ``key=value`` parameters and re-sort.
+
+        Keys (as in DC's ``cm_SetSortMode``): ``casesensitivity`` (notsensitive, locale,
+        charvalue), ``foldermode`` (nameshowfirst, likefileshowfirst, likefile),
+        ``natural`` and ``special`` (booleans), ``newfiles`` (top, topafterdirectories,
+        sortedposition, bottom) and ``updatedfiles`` (nochange, sameasnewfiles,
+        sortedposition). Unknown values are ignored, like DC does.
+        """
+        cfg = self._cfg
+        case = param_value(params, "casesensitivity")
+        if case in ("notsensitive", "locale"):
+            cfg.set("view", "sort_case_sensitive", False)
+        elif case == "charvalue":
+            cfg.set("view", "sort_case_sensitive", True)
+        folder_mode = {
+            "nameshowfirst": "folders_first",
+            "likefileshowfirst": "folders_first",
+            "likefile": "mixed",
+        }.get(param_value(params, "foldermode") or "")
+        if folder_mode:
+            cfg.set("view", "sort_folder_mode", folder_mode)
+        for key, cfg_key in (("natural", "sort_natural"), ("special", "sort_special")):
+            state = bool_value(param_value(params, key))
+            if state is not None:
+                cfg.set("view", cfg_key, state)
+        new_files = {
+            "top": "top",
+            "topafterdirectories": "top",
+            "sortedposition": "sorted",
+            "bottom": "bottom",
+        }.get(param_value(params, "newfiles") or "")
+        if new_files:
+            cfg.set("view", "new_files_position", new_files)
+        updated = param_value(params, "updatedfiles")
+        if updated == "nochange":
+            cfg.set("view", "updated_files_position", "no_change")
+        elif updated == "sameasnewfiles":
+            # The port's "updated files" setting has no sorted position: keep it unchanged then.
+            same = cfg.get("view", "new_files_position", default="sorted")
+            if same in ("top", "bottom"):
+                cfg.set("view", "updated_files_position", same)
+        cfg.save()
+        self._resort_all_tabs()
+
+    def cmd_UniversalSingleDirectSort(self, *params: str) -> None:
+        """Sort one panel by one column (DC ``panel=``, ``column=`` and ``order=`` parameters).
+
+        Defaults: the active panel, the name column, ascending. ``panel`` is active,
+        inactive, left or right; ``column`` is name, ext, size or datetime; ``order`` is
+        ascending or descending.
+        """
+        panel = {
+            "inactive": self._opposite_panel(),
+            "left": self.left_panel,
+            "right": self.right_panel,
+        }.get(param_value(params, "panel") or "", self.active_panel)
+        column = {"ext": 1, "size": 2, "datetime": 3}.get(param_value(params, "column") or "", 0)
+        order = (
+            Qt.SortOrder.DescendingOrder
+            if param_value(params, "order") == "descending"
+            else Qt.SortOrder.AscendingOrder
+        )
+        self._apply_panel_sort(panel, column, order)
 
     # Panel-specific sorting commands
     def cmd_LeftSortByName(self) -> None:
@@ -338,9 +399,21 @@ class PanelCommandsMixin:
     def cmd_MarkCurrentNameExt(self) -> None:
         self._mark_current_name_ext(select=True)
 
-    @stub_command
+    def _mark_current_path(self, select: bool) -> None:
+        """Select or deselect every file in the same folder as the file under the cursor."""
+        panel = getattr(self, "active_panel", None)
+        model = panel.current_model() if panel else None
+        view = panel.current_view() if panel else None
+        if not model or not view:
+            return
+        entry = model.entry_at(view.currentIndex().row())
+        if entry is None or entry.name == "..":
+            return
+        model.select_files_in_dir(os.path.dirname(os.path.normpath(entry.path)), select)
+
     def cmd_MarkCurrentPath(self) -> None:
-        pass # Stub: current path selection is folder selection
+        """Select all files in the folder of the file under the cursor (useful in flat view)."""
+        self._mark_current_path(select=True)
 
     def cmd_UnmarkCurrentName(self) -> None:
         model = self.active_panel.current_model()
@@ -355,9 +428,9 @@ class PanelCommandsMixin:
     def cmd_UnmarkCurrentNameExt(self) -> None:
         self._mark_current_name_ext(select=False)
 
-    @stub_command
     def cmd_UnmarkCurrentPath(self) -> None:
-        pass
+        """Deselect all files in the folder of the file under the cursor."""
+        self._mark_current_path(select=False)
 
     def cmd_CloseAllTabs(self) -> None:
         panel = self.active_panel

@@ -484,6 +484,12 @@ tr("Combine Files")
 tr("Split File")
 tr("Copy File Details")
 
+# Command descriptions added by the Epic #318 follow-ups (#347-#352).
+tr("Select all files in the same folder")
+tr("Unselect all files in the same folder")
+tr("Set sort options")
+tr("Sort panel by column")
+
 # Strings translated through a variable outside the command registry.
 # Hotkey editor fallback name for cm_DuplicateTab, which has no description.
 tr("Duplicate Tab")

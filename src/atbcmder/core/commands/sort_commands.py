@@ -16,6 +16,8 @@ _COMMANDS = [
     ("cm_SortCaseSensitive", "Toggle case-sensitive sort", [], "Main", ""),
     ("cm_SortFolderFirst", "Folders first", [], "Main", ""),
     ("cm_SortDescending", "Sort descending", [], "Main", ""),
+    ("cm_SetSortMode", "Set sort options", [], "Main", ""),
+    ("cm_UniversalSingleDirectSort", "Sort panel by column", [], "Main", ""),
 ]
 
 

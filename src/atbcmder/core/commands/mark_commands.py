@@ -30,6 +30,8 @@ _COMMANDS = [
     ("cm_UnmarkCurrentNameExt", "Unselect All with Same Name and Extension", [], "Main", ""),
     ("cm_UnmarkCurrentExtension", "Unmark Current Extension", [], "Main", ""),
     ("cm_LoadSelectionFromClip", "Load Selection from Clipboard", [], "Main", ""),
+    ("cm_MarkCurrentPath", "Select all files in the same folder", [], "Main", ""),
+    ("cm_UnmarkCurrentPath", "Unselect all files in the same folder", [], "Main", ""),
 ]
 
 

@@ -2229,10 +2229,8 @@ class SyncExecuteWorker(QThread):
         return True
 
     def _delete_side_path(self, diff: SyncDiffItem, side: str, candidates: set[str]) -> bool:
-        """Delete ``diff``'s path on ``side`` if it still exists; False stops the run."""
+        """Delete ``diff``'s path on ``side`` (the caller checked it exists); False stops the run."""
         path = getattr(diff, f"{side}_path")
-        if not os.path.lexists(path):
-            return True
         candidates.add(os.path.dirname(path))
         expected_root, expected_identity = self._expected_root(diff, side)
         return self._delete_item(
@@ -2265,9 +2263,9 @@ class SyncExecuteWorker(QThread):
     def _delete_diff_both(
         self, diff: SyncDiffItem, candidate_left_dirs: set[str], candidate_right_dirs: set[str]
     ) -> bool:
-        if not self._delete_side_path(diff, "left", candidate_left_dirs):
+        if os.path.lexists(diff.left_path) and not self._delete_side_path(diff, "left", candidate_left_dirs):
             return False
-        if not self._delete_side_path(diff, "right", candidate_right_dirs):
+        if os.path.lexists(diff.right_path) and not self._delete_side_path(diff, "right", candidate_right_dirs):
             return False
         log_operation(
             f"Delete both {diff.left_path} & {diff.right_path}",

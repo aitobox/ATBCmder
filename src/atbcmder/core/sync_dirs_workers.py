@@ -15,8 +15,8 @@ from contextlib import ExitStack
 
 from PySide6.QtCore import QThread, Signal
 
-from ..core.i18n import ntr, tr, safe_tr
-from ..core.operation_log import LogCategory, LogStatus, log_operation
+from .i18n import ntr, tr, safe_tr
+from .operation_log import LogCategory, LogStatus, log_operation
 
 from .sync_dirs_common import (
     _MTIME_TOLERANCE_SECS,

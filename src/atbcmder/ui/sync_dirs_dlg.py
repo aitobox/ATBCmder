@@ -26,7 +26,7 @@ from .diff_viewer import DiffViewerDialog
 from .universal_viewer import UniversalViewerDialog
 
 # Re-exports keep the historical ``atbcmder.ui.sync_dirs_dlg`` import paths working.
-from .sync_dirs_common import (  # noqa: F401
+from ..core.sync_dirs_common import (  # noqa: F401
     _MTIME_TOLERANCE_SECS,
     OP_EQUAL,
     OP_COPY_RIGHT,
@@ -45,14 +45,16 @@ from .sync_dirs_common import (  # noqa: F401
     _directories_overlap,
     _path_parent_within_root,
     _StaleSyncActionError,
+)
+from ..core.sync_dirs_workers import (
+    SyncCompareWorker,
+    SyncExecuteWorker,
+)
+from .sync_dirs_common import (
     SyncTableWidgetItem,
     _format_file_size,
     _format_mtime,
     _reveal_in_finder,
-)
-from .sync_dirs_workers import (
-    SyncCompareWorker,
-    SyncExecuteWorker,
 )
 from .sync_dirs_subdialogs import (
     OverwriteConfirmDialog,

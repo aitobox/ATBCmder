@@ -15,16 +15,15 @@ from PySide6.QtWidgets import (
 from ..core.i18n import ntr, tr, safe_tr
 from .theme_binding import bind_style
 
-from .sync_dirs_common import (
+from ..core.sync_dirs_common import (
     OP_COPY_RIGHT,
     OP_COPY_LEFT,
     OP_DELETE_RIGHT,
     OP_DELETE_LEFT,
     OP_DELETE_BOTH,
     SyncDiffItem,
-    _format_file_size,
-    _format_mtime,
 )
+from .sync_dirs_common import _format_file_size, _format_mtime
 from atbcmder.core.theme_metrics import font_px
 
 

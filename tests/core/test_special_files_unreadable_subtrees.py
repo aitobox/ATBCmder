@@ -13,7 +13,7 @@ import pytest
 
 from atbcmder.core.copy_options import CopyOptions
 from atbcmder.core.stream_copy_worker import StreamCopyWorker
-from atbcmder.ui.sync_dirs_workers import SyncCompareWorker
+from atbcmder.core.sync_dirs_workers import SyncCompareWorker
 from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.worker.ipc_protocol import IPCMessageType, deserialize_ipc_message, serialize_ipc_message
 from tests._paths import REPO_ROOT

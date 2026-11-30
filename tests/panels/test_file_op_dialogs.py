@@ -33,7 +33,7 @@ from atbcmder.ui.diff_viewer import DiffViewerDialog
 from atbcmder.ui.multi_rename import MultiRenameDialog
 from atbcmder.ui.properties_dlg import PropertiesDialog
 from atbcmder.ui.search_dlg import SearchDialog
-from atbcmder.ui.sync_dirs_common import (
+from atbcmder.core.sync_dirs_common import (
     OP_CONFLICT,
     OP_COPY_LEFT,
     OP_COPY_RIGHT,
@@ -43,7 +43,7 @@ from atbcmder.ui.sync_dirs_common import (
     SyncDiffItem,
 )
 from atbcmder.ui.sync_dirs_dlg import SyncDirsDialog
-from atbcmder.ui.sync_dirs_workers import SyncCompareWorker, SyncExecuteWorker
+from atbcmder.core.sync_dirs_workers import SyncCompareWorker, SyncExecuteWorker
 from atbcmder.ui.system_tools.clean_panel import CleanPanel
 from atbcmder.ui.system_tools.recent_changes_panel import RecentChangesPanel
 from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
@@ -699,7 +699,7 @@ def test_p1_108_sync_execute_precheck_oserror_and_per_diff_snapshot_captured(
     good.write_text("good", encoding="utf-8")
 
     # Test per-diff snapshot_captured in SyncCompareWorker
-    from atbcmder.ui import sync_dirs_workers as sdw
+    from atbcmder.core import sync_dirs_workers as sdw
 
     real_snapshot = sdw._path_snapshot
 

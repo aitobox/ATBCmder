@@ -24,7 +24,12 @@ def bridge(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 def invoke(bridge: Path, home: Path, control: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run([str(bridge), *args, "--home", str(home)],
-                          env={**os.environ, "HOME": str(control), "ATBSYS_PLAN_HOME": str(control)},
+                          env={
+                              **os.environ,
+                              "HOME": str(control),
+                              "ATBSYS_PLAN_HOME": str(control),
+                              "APP_SANDBOX_CONTAINER_ID": "com.aitobox.atbcmder",
+                          },
                           capture_output=True, text=True, timeout=25)
 
 
@@ -103,7 +108,10 @@ def test_cleanup_executes_the_container_plan_against_its_original_home(bridge: P
     control.mkdir()
     preview = invoke(bridge, home, control, "clean", "--dry-run", "--json")
     assert preview.returncode == 0, preview.stderr
-    plan = json.loads(preview.stdout)["plan_id"]
+    preview_data = json.loads(preview.stdout)
+    ready_paths = {item["path"] for item in preview_data.get("items", []) if item.get("eligibility") == "ready"}
+    assert str(cache.resolve()) in ready_paths, preview_data.get("items")
+    plan = preview_data["plan_id"]
     result = invoke(bridge, home, control, "clean", "--execute", "--plan-id", plan, str(cache))
     assert result.returncode == 0, result.stderr
     assert not json.loads(result.stdout.splitlines()[-1])["errors"]
@@ -139,7 +147,13 @@ def test_uninstall_consumes_the_original_plan_from_container_storage(bridge: Pat
     preview = invoke(bridge, home, control, "uninstall", "--dry-run", str(app))
     assert preview.returncode == 0, preview.stderr
     result = subprocess.run([str(bridge), "uninstall", "--execute", str(app), "--plan-stdin", "--home", str(home)],
-                            input=preview.stdout, env={**os.environ, "HOME": str(control), "ATBSYS_PLAN_HOME": str(control)},
+                            input=preview.stdout,
+                            env={
+                                **os.environ,
+                                "HOME": str(control),
+                                "ATBSYS_PLAN_HOME": str(control),
+                                "APP_SANDBOX_CONTAINER_ID": "com.aitobox.atbcmder",
+                            },
                             capture_output=True, text=True, timeout=25)
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout.splitlines()[-1])["success"]

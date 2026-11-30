@@ -369,12 +369,12 @@ func openHandleState(path string, complete bool) string {
 		return "unknown"
 	}
 	if complete {
-		output, err := commandOutput(time.Second, tool, "-F", "pu", "-p", "1")
+		output, err := commandOutput(3*time.Second, tool, "-n", "-P", "-w", "-F", "pu", "-p", "1")
 		if err != nil || !strings.Contains(string(output), "p1\n") || !strings.Contains(string(output), "u0\n") {
 			return "unknown"
 		}
 	}
-	args := []string{"-F", "n"}
+	args := []string{"-n", "-P", "-w", "-F", "n"}
 	if info, err := os.Lstat(path); err != nil {
 		return "unknown"
 	} else if info.IsDir() {
@@ -382,7 +382,7 @@ func openHandleState(path string, complete bool) string {
 	} else {
 		args = append(args, "--", path)
 	}
-	output, err := commandOutput(2*time.Second, tool, args...)
+	output, err := commandOutput(6*time.Second, tool, args...)
 	for _, line := range strings.Split(string(output), "\n") {
 		if strings.HasPrefix(line, "n") && len(line) > 1 {
 			return "active"
@@ -502,16 +502,6 @@ func ExecuteCleanPlanWithHome(paths []string, homeDir, planID string, stream boo
 			if rule != nil && (plan == nil || plan.Version != 2 || plan.Rules[path] != rule.ID) {
 				return fmt.Errorf("application cleanup requires its current reviewed rule; rescan required")
 			}
-			owner := environment.owner(policy.Home, path, "", rule)
-			if plan != nil && plan.Version == 2 {
-				expected := plan.Apps[path]
-				if expected == "" || (expected != "system" && expected != "unidentified" && expected != owner.ID) {
-					return fmt.Errorf("reviewed application identity changed; rescan required")
-				}
-			}
-			if state := environment.ownerState(ctx, owner); state != "idle" {
-				return fmt.Errorf("application state is %s; keeping target", state)
-			}
 			if plan != nil {
 				snapshot = plan.Candidates[path]
 				if snapshot == nil || snapshot.Path != path {
@@ -522,6 +512,16 @@ func ExecuteCleanPlanWithHome(paths []string, homeDir, planID string, stream boo
 				if err != nil {
 					return err
 				}
+			}
+			owner := environment.owner(policy.Home, path, "", rule)
+			if plan != nil && plan.Version == 2 {
+				expected := plan.Apps[path]
+				if expected == "" || (expected != "system" && expected != "unidentified" && expected != owner.ID) {
+					return fmt.Errorf("reviewed application identity changed; rescan required")
+				}
+			}
+			if state := environment.ownerState(ctx, owner); state != "idle" {
+				return fmt.Errorf("application state is %s; keeping target", state)
 			}
 			if err := snapshot.Validate(); err != nil {
 				return err

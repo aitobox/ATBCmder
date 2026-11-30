@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/aitobox/atbcmder/mole-bridge/internal/safety"
 )
 
 func TestScanCleanableWithHome(t *testing.T) {
@@ -711,6 +713,86 @@ func TestApplicationCandidatesSkipsWildcardSymlinkButFlagsFixedLeafSymlink(t *te
 	}
 	if !sawCodeSymlink {
 		t.Errorf("expected fixed leaf symlink %s to report contains_symlink", codeCacheSymlink)
+	}
+}
+
+func TestOpenHandleStateIdleAndActive(t *testing.T) {
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("APP_SANDBOX_CONTAINER_ID", "")
+	t.Setenv("HOME", dir)
+
+	sample := filepath.Join(dir, "sample.dat")
+	if err := os.WriteFile(sample, []byte("data"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if got := openHandleState(dir, false); got != "idle" {
+		t.Fatalf("expected idle for closed directory, got %q", got)
+	}
+
+	handle, err := os.Open(sample)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer handle.Close()
+	if got := openHandleState(dir, false); got != "active" {
+		t.Fatalf("expected active while file handle is open, got %q", got)
+	}
+
+	if err := handle.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if got := openHandleState(dir, false); got != "idle" {
+		t.Fatalf("expected idle after closing file handle, got %q", got)
+	}
+}
+
+func TestExecuteCleanPlanReportsMissingPathBeforeIdentityError(t *testing.T) {
+	home, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("ATBSYS_PLAN_HOME", home)
+
+	cache := filepath.Join(home, "Library", "Caches", "Disposable")
+	if err := os.MkdirAll(cache, 0755); err != nil {
+		t.Fatal(err)
+	}
+	payload := filepath.Join(cache, "payload")
+	if err := os.WriteFile(payload, []byte("cache"), 0600); err != nil {
+		t.Fatal(err)
+	}
+
+	plan := &cleanPlan{
+		Home:       home,
+		Created:    time.Now(),
+		Version:    2,
+		Candidates: map[string]*safety.Snapshot{},
+		Rules:      map[string]string{},
+		Apps:       map[string]string{},
+	}
+	planID, err := savePlan(home, plan)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	result, err := ExecuteCleanPlanWithHome([]string{cache}, home, planID, false)
+	if err != nil {
+		t.Fatalf("ExecuteCleanPlanWithHome returned error: %v", err)
+	}
+	if len(result.Errors) != 1 {
+		t.Fatalf("expected 1 error, got %v", result.Errors)
+	}
+	if !strings.Contains(result.Errors[0], "path was not in the reviewed plan") {
+		t.Fatalf("expected missing-plan-path error, got %q", result.Errors[0])
+	}
+	if strings.Contains(result.Errors[0], "reviewed application identity changed") {
+		t.Fatalf("unexpected identity-changed error: %q", result.Errors[0])
+	}
+	if _, err := os.Stat(payload); err != nil {
+		t.Fatalf("unreviewed cache payload was removed: %v", err)
 	}
 }
 

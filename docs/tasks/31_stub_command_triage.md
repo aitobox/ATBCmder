@@ -1,0 +1,193 @@
+# Task: Stub command triage (Epic #318)
+
+## Overview
+
+After `MainWindow` was built, the registry held 238 stub commands, 169 of them in a catch-all
+Misc bucket. Only 21 of the 238 IDs are real Double Commander commands
+(`procedure TMainCommands.cm_*` in `.doublecmd/src/umaincommands.pas`); the rest were
+placeholder names. Every stub now has one outcome:
+
+- **Alias**: runs an existing command. Listed in `COMMAND_ALIASES` and `OPTIONS_PAGE_ALIASES`
+  (`src/atbcmder/core/commands/command_aliases.py`).
+- **Implemented**: has its own `cmd_*` handler.
+- **Follow-up**: a DC command (or a useful macOS command) still registered as a stub, tracked by a
+  child issue of #318 and categorized in `src/atbcmder/core/commands/stub_commands.py`.
+- **Won't port**: dropped from the registry. Listed with the reason in `WONT_PORT`.
+
+`tests/panels/test_command_parity.py` keeps the code and these decisions in step.
+
+## Status
+
+✅ Done for the Misc bucket (#319); the other groups are covered by #320–#325.
+
+## Aliases
+
+| Command | Runs |
+|---|---|
+| `cm_AllFileOperations` | `cm_OperationsViewer` |
+| `cm_ApplyFileAttr` | `cm_SetFileProperties` |
+| `cm_Backup` | `cm_ExportConfiguration` |
+| `cm_BackupRestore` | `cm_ImportConfiguration` |
+| `cm_ChangeFileAttr` | `cm_SetFileProperties` |
+| `cm_ChangePanelRoot` | `cm_ChangeDirToRoot` |
+| `cm_CmdLineInPath` | `cm_AddPathToCmdLine` |
+| `cm_CompareFileEntries` | `cm_CompareContents` |
+| `cm_CopyDetails` | `cm_CopyFileDetailsToClip` |
+| `cm_EditPlainText` | `cm_Edit` |
+| `cm_EnableMaximizeWindow` | `cm_MaximizeWindow` |
+| `cm_EnableMinimizeWindow` | `cm_MinimizeWindow` |
+| `cm_EnableRestoreWindow` | `cm_RestoreWindow` |
+| `cm_FileInfo` | `cm_FileProperties` |
+| `cm_GotoNextFile` | `cm_GoToNextEntry` |
+| `cm_GotoPrevFile` | `cm_GoToPrevEntry` |
+| `cm_GroupRename` | `cm_MultiRename` |
+| `cm_GUISettings` | `cm_Options` |
+| `cm_History_next` | `cm_ViewHistoryNext` |
+| `cm_History_prev` | `cm_ViewHistoryPrev` |
+| `cm_InternalViewer` | `cm_View` |
+| `cm_LogCmdLineParameters` | `cm_DebugShowCommandParameters` |
+| `cm_MarkExtension_check` | `cm_MarkCurrentExtension` |
+| `cm_MarkExtension_uncheck` | `cm_UnmarkCurrentExtension` |
+| `cm_MarkMarkGroup` | `cm_MarkPlus` |
+| `cm_RefreshNoClear` | `cm_Refresh` |
+| `cm_RenameNoDialog` | `cm_RenameOnly` |
+| `cm_RestoreTabs` | `cm_LoadTabs` |
+| `cm_SelectSave` | `cm_SaveSelection` |
+| `cm_SetAllFileProperties` | `cm_SetFileProperties` |
+| `cm_SetBookmarks` | `cm_AddDirToHotlist` |
+| `cm_SetHomeDir` | `cm_ChangeDirToHome` |
+| `cm_SetLocale` | `cm_OptionsLanguage` |
+| `cm_SetMarkSelection` | `cm_MarkPlus` |
+| `cm_SetPath` | `cm_EditPath` |
+| `cm_SetPathFromHistory` | `cm_DirHistory` |
+| `cm_SetPathFromPanel` | `cm_TargetEqualSource` |
+| `cm_ShortcutBar` | `cm_VisKeyButtons` |
+| `cm_ShowCustomFieldsDialog` | `cm_OptionsColumns` |
+| `cm_ShowDifferences` | `cm_CompareContents` |
+| `cm_ShowFilter` | `cm_QuickFilter` |
+| `cm_ShowFolderInfo` | `cm_FileProperties` |
+| `cm_ShowMoveDialog` | `cm_Move` |
+| `cm_ShowNewTabDialog` | `cm_NewTab` |
+| `cm_SplitToFiles` | `cm_FileSpliter` |
+| `cm_SyncDirList` | `cm_SyncDirs` |
+| `cm_UI_SetFont` | `cm_OptionsFonts` |
+| `cm_UndoSelection` | `cm_RestoreSelection` |
+| `cm_ViewFileDetails` | `cm_FileProperties` |
+| `cm_ZoomIn` | `cm_MainFontZoomIn` |
+| `cm_ZoomOut` | `cm_MainFontZoomOut` |
+| `cm_LoggingSetup` | Preferences > Log |
+| `cm_OptionsFileHotlist` | Preferences > Directory Hotlist |
+| `cm_OptionsLeftPanel` | Preferences > File Views |
+| `cm_OptionsMisc` | Preferences > first page |
+| `cm_OptionsPanel` | Preferences > File Views |
+| `cm_OptionsRightPanel` | Preferences > File Views |
+
+## Implemented
+
+| Command | Behaviour |
+|---|---|
+| `cm_ZoomReset` | Resets the main font to its default size (14 pt). |
+
+## Follow-ups
+
+| Issue | Commands |
+|---|---|
+| #347 Mark and Sort | `cm_MarkCurrentPath` `cm_UnmarkCurrentPath` `cm_SetSortMode` `cm_UniversalSingleDirectSort` |
+| #348 File and Panel | `cm_SaveFileDetailsToFile` `cm_CopyNetNamesToClip` `cm_OpenArchive` `cm_RenameNoAsk` `cm_TransferLeft` `cm_TransferRight` `cm_SyncChangeDir` `cm_FocusTreeView` `cm_SwitchIgnoreList` `cm_OptionsIgnoreList` |
+| #349 Window and Tools | `cm_ContextMenu` `cm_ShowContextMenu` `cm_ShowButtonMenu` `cm_ExecuteToolbarItem` `cm_ToggleFullscreenConsole` `cm_Benchmark` |
+| #350 Eject | `cm_Eject` `cm_EjectDisk` |
+
+#351 also tracks 14 DC commands that are missing from the registry altogether (stash, sharing,
+iCloud, Reveal in Finder and the per-tab option commands).
+
+## Won't port
+
+| Command | Reason |
+|---|---|
+| `cm_CancelCopy` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
+| `cm_CancelFileOperation` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
+| `cm_CancelFileSearch` | Find Files has its own Cancel button. |
+| `cm_ClientParameters` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_CopyByPanel_1` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_CopyByPanel_2` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_CopyProgressCancel` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
+| `cm_CopyRightPanel` | Not a Double Commander command; cm_Copy already copies to the opposite panel. |
+| `cm_Debug` | Developer-only placeholder with no user-facing behaviour. |
+| `cm_DeleteFullFilesList` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_DeleteSelectedFilesList` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_DirectoryHotlistExpandAll` | Directory Hotlist editor action in DC, not a main-window command. |
+| `cm_DirectoryHotlistInsert` | Directory Hotlist editor action in DC, not a main-window command. |
+| `cm_DirectoryHotlistRefresh` | Directory Hotlist editor action in DC, not a main-window command. |
+| `cm_DirectoryHotlistSortBy` | Directory Hotlist editor action in DC, not a main-window command. |
+| `cm_DiskOperation` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_DownloadFiles` | Not a Double Commander command; cm_Copy downloads from a network panel. |
+| `cm_EditCopy` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
+| `cm_EditCut` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
+| `cm_EditPaste` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
+| `cm_EditRedo` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
+| `cm_EditUndo` | Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it. |
+| `cm_ExecuteDOSCommand` | DOS-specific; ATBCmder runs on macOS only. |
+| `cm_ExpandAll` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_FilenameList` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_FilterByDate` | Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering. |
+| `cm_FilterByExt` | Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering. |
+| `cm_FilterByName` | Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering. |
+| `cm_FilterByPattern` | Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering. |
+| `cm_FilterClear` | Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering. |
+| `cm_FindDupes` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ICoConfig` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_Index` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_InsertFileEntry` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_Install` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_MatchInSelection` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_MatchPattern` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_MouseOptions` | Not a Double Commander command; the port has no separate mouse settings. |
+| `cm_NextField` | Not a Double Commander command; Tab moves focus between fields. |
+| `cm_NextSelected` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_NextView` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_NoFilter` | Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering. |
+| `cm_Numlock` | Mac keyboards have no Num Lock key. |
+| `cm_OptionsDirectory_SortCheck` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_OptionsTree` | Not a Double Commander command; the port has no tree view settings page. |
+| `cm_PauseCopy` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
+| `cm_PrevField` | Not a Double Commander command; Shift+Tab moves focus between fields. |
+| `cm_PrevView` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_Printer` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_QuickFilter_checkAll` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_QuickFilter_uncheckAll` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_QuickSearch_checkAll` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_QuickSearch_uncheckAll` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SaveCommandLine` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SaveFilePosition` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SearchInNext` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SearchInPrev` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SendByEmail` | Not a Double Commander command; macOS sharing is DC's cm_Share (tracked separately). |
+| `cm_SetExportCommand` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SetImportCommand` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SetNewDir` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SetRelativePath` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ShowCheckBoxes` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ShowExtendedByPattern` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ShowExtendedView` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ShowHorizontalTab` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ShowMessage` | Developer-only placeholder with no user-facing behaviour. |
+| `cm_ShowMouseMessage` | Developer-only placeholder with no user-facing behaviour. |
+| `cm_ShowPanel` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ShowPath` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ShowProgressBar` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ShowString` | Developer-only placeholder with no user-facing behaviour. |
+| `cm_ShowVerticalTabs` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_SortBy` | Not a Double Commander command; use cm_SortByName, cm_SortByExt, cm_SortBySize, cm_SortByDate or cm_SortByAttr. |
+| `cm_SortByByDefault` | Not a Double Commander command; use cm_SortByName, cm_SortByExt, cm_SortBySize, cm_SortByDate or cm_SortByAttr. |
+| `cm_StopCopy` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
+| `cm_StringToFile` | Developer-only placeholder with no user-facing behaviour. |
+| `cm_SyncWithExternal` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_Tag_Expand` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_Test` | Developer-only placeholder with no user-facing behaviour. |
+| `cm_ToolbarRestoreDefault` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_Translate` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_TreeList_refresh` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_UI_SetFont_defaults` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_UploadFiles` | Not a Double Commander command; cm_Copy uploads to a network panel. |
+| `cm_ViewAllImages` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_Wave` | Developer-only placeholder with no user-facing behaviour. |

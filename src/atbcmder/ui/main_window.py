@@ -1065,8 +1065,22 @@ class MainWindow(
             "cm_OptionsFileOperations": "Operations",
             "cm_OperationsConfig": "Operations",
         }
+        from atbcmder.core.commands.command_aliases import COMMAND_ALIASES, OPTIONS_PAGE_ALIASES
+
+        _options_page_aliases.update(OPTIONS_PAGE_ALIASES)
         for alias_name, page_title in _options_page_aliases.items():
             _bind(alias_name, _make_options_wrapper(page_title))
+
+        # Former placeholder IDs that run an existing command (Epic #318).
+        for alias_name, target_name in COMMAND_ALIASES.items():
+            target_info = self.command_registry.get_info(target_name)
+            if target_info is None or target_info.status != "implemented" or target_info.handler is None:
+                logger.warning("Alias %s targets %s, which is not implemented", alias_name, target_name)
+                continue
+            _bind(alias_name, target_info.handler)
+            alias_info = self.command_registry.get_info(alias_name)
+            if alias_info is not None and target_info.description:
+                alias_info.description = target_info.description
 
         self.command_registry.stub_executed.connect(self._on_stub_command_executed)
 

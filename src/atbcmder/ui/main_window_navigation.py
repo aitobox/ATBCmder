@@ -357,25 +357,17 @@ class NavigationMixin:
 
     def cmd_MainFontZoomIn(self) -> None:
         size = self._cfg.get("ui", "font_size", default=14)
-        new_size = min(size + 1, 32)
-        self._cfg.set("ui", "font_size", new_size)
-        self._cfg.set("view", "font_size", new_size)
-        self._cfg.save()
-        app = QApplication.instance()
-        if app is not None:
-            font = app.font()
-            font.setPointSize(new_size)
-            app.setFont(font)
-        else:
-            font = self.font()
-            font.setPointSize(new_size)
-            self.setFont(font)
-        ThemeManager.instance().refresh()
-        self._apply_footer_metrics()
+        self._set_main_font_size(min(size + 1, 32))
 
     def cmd_MainFontZoomOut(self) -> None:
         size = self._cfg.get("ui", "font_size", default=14)
-        new_size = max(size - 1, 8)
+        self._set_main_font_size(max(size - 1, 8))
+
+    def cmd_ZoomReset(self) -> None:
+        """Return the main font to its default size (14 pt)."""
+        self._set_main_font_size(14)
+
+    def _set_main_font_size(self, new_size: int) -> None:
         self._cfg.set("ui", "font_size", new_size)
         self._cfg.set("view", "font_size", new_size)
         self._cfg.save()

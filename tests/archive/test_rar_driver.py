@@ -78,6 +78,37 @@ def test_compressed_members_extract_via_bsdtar(fixture, tmp_path):
 
 
 @needs_bsdtar
+def test_bsdtar_extracts_to_scratch_file_not_stdout(monkeypatch, tmp_path):
+    import subprocess
+
+    captured_cmds: list[list[str]] = []
+    orig_run = subprocess.run
+
+    def _spy_run(cmd, *args, **kwargs):
+        captured_cmds.append(list(cmd))
+        return orig_run(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", _spy_run)
+    driver = _open("rar5-crc.rar")
+    try:
+        member = next(m for m in driver.get_members() if m.name == "stest1.txt")
+        driver.extract_member(member, str(tmp_path))
+    finally:
+        driver.close()
+
+    assert len(captured_cmds) == 1
+    cmd = captured_cmds[0]
+    assert "-O" not in cmd
+    assert "-C" in cmd
+    assert "-s" in cmd
+    scratch_dir = cmd[cmd.index("-C") + 1]
+    assert os.path.basename(scratch_dir).startswith("atbcmder_rar_")
+    assert not os.path.exists(scratch_dir)
+    assert (tmp_path / "stest1.txt").stat().st_size == 2048
+    assert not list(tmp_path.rglob("*.atbpart"))
+
+
+@needs_bsdtar
 def test_rar4_solid_without_unrar_reports_missing_tool(tmp_path):
     driver = _open("rar3-solid.rar")
     try:

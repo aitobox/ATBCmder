@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt, QSize, QRect
 from PySide6.QtGui import (
-    QMouseEvent, QMoveEvent,
+    QMouseEvent, QMoveEvent, QResizeEvent,
     QPainter, QPaintEvent, QColor
 )
 from PySide6.QtWidgets import (
@@ -171,6 +171,8 @@ class DriveComboBox(QComboBox):
 
     # Stylesheet padding (10 + 24), border (2), margin-right (8) and icon gap (4).
     _CHROME_W = 48
+    #: Gap reserved between the corner drive selector and the first tab.
+    _CORNER_GAP = 7
     #: Widest the selector grows for a long name before eliding it in the middle.
     MAX_WIDTH = 260
 
@@ -218,13 +220,18 @@ class DriveComboBox(QComboBox):
         )
         painter.drawControl(QStyle.ControlElement.CE_ComboBoxLabel, opt)
 
-    def sizeHint(self) -> QSize:
+    def _base_width(self) -> int:
         sh = super().sizeHint()
         base_w = min(max(sh.width(), self._content_width()), self.maximumWidth())
         if self.minimumWidth() > base_w:
             base_w = self.minimumWidth()
+        return base_w
+
+    def sizeHint(self) -> QSize:
+        sh = super().sizeHint()
+        base_w = self._base_width()
         if isinstance(self.parentWidget(), QTabWidget):
-            return QSize(base_w + 7, sh.height())
+            return QSize(base_w + self._CORNER_GAP, sh.height())
         return QSize(base_w, sh.height())
 
     def minimumSizeHint(self) -> QSize:
@@ -233,8 +240,15 @@ class DriveComboBox(QComboBox):
         if self.minimumWidth() > base_w:
             base_w = self.minimumWidth()
         if isinstance(self.parentWidget(), QTabWidget):
-            return QSize(base_w + 7, msh.height())
+            return QSize(base_w + self._CORNER_GAP, msh.height())
         return QSize(base_w, msh.height())
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        if isinstance(self.parentWidget(), QTabWidget):
+            target_w = self._base_width()
+            if self.width() > target_w:
+                self.resize(target_w, self.height())
 
     def moveEvent(self, event: QMoveEvent) -> None:
         super().moveEvent(event)

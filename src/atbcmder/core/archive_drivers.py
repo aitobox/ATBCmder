@@ -822,22 +822,45 @@ class RarDriver(ArchiveDriver):
         bsdtar = _bsdtar_path()
         if bsdtar is None:
             raise RarToolMissingError(tr("Extracting this RAR file needs unrar, unar or 7-Zip (for example \"brew install unar\")."))
-        cmd = [bsdtar, "-x", "-O", "-q", "-f", self.path, "--", _bsdtar_pattern(info.filename)]
-        written = 0
-        with tempfile.TemporaryFile() as err:
-            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=err, stdin=subprocess.DEVNULL)
-            stdout = proc.stdout
-            assert stdout is not None
-            try:
-                while chunk := stdout.read(_RAR_READ_CHUNK):
-                    out.write(chunk)
-                    written += len(chunk)
-            finally:
-                stdout.close()
-                rc = proc.wait()
-            err.seek(0)
-            message = err.read().decode("utf-8", "replace").strip()
-        if rc != 0 or written != info.file_size:
+        # Extract to a scratch file instead of `-O` (stdout): Apple's libarchive 3.5.x
+        # (macOS 12/13) leaves `target_offset` uninitialized in `archive_read_data_into_fd`
+        # when RAR5 decompression yields an initial zero-byte chunk, streaming NULs.
+        with tempfile.TemporaryDirectory(prefix="atbcmder_rar_") as tmpdir:
+            extracted = os.path.join(tmpdir, "member")
+            cmd = [
+                bsdtar, "-x", "-q",
+                "--no-same-owner", "--no-same-permissions",
+                "--no-fflags", "--no-xattrs",
+            ]
+            if sys.platform == "darwin":
+                cmd.append("--no-mac-metadata")
+            cmd.extend([
+                "-f", self.path,
+                "-C", tmpdir,
+                "-s", ",^.*$,member,",
+                "--", _bsdtar_pattern(info.filename),
+            ])
+            proc = subprocess.run(
+                cmd,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+                stdin=subprocess.DEVNULL,
+            )
+            message = proc.stderr.decode("utf-8", "replace").strip()
+            if proc.returncode == 0 and os.path.isfile(extracted) and not os.path.islink(extracted):
+                if not os.access(extracted, os.R_OK):
+                    try:
+                        os.chmod(extracted, 0o600)
+                    except OSError:
+                        pass
+                written = 0
+                with open(extracted, "rb") as src:
+                    while chunk := src.read(_RAR_READ_CHUNK):
+                        out.write(chunk)
+                        written += len(chunk)
+            else:
+                written = -1
+        if proc.returncode != 0 or written != info.file_size:
             if "solid" in message.lower() or self.arc.is_solid():
                 raise RarToolMissingError(tr("Extracting this RAR file needs unrar, unar or 7-Zip (for example \"brew install unar\")."))
             raise RuntimeError(tr("Could not extract \"{name}\" from the RAR archive: {error}").format(

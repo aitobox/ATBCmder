@@ -960,6 +960,61 @@ def test_drive_combo_and_tab_bar_alignment_and_spacing(qtbot, tmp_path):
     panel.current_model().shutdown()
 
 
+def test_drive_combo_tab_bar_spacing_with_short_drive_names(qtbot, tmp_path):
+    """Corner gap stays >= 6px when DriveComboBox is narrower than MAX_WIDTH, long, or compact."""
+    from PySide6.QtWidgets import QApplication
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.ui.file_panel import FilePanel
+
+    ThemeManager.instance().apply("stylish")
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.resize(800, 500)
+    panel.show()
+    QApplication.processEvents()
+
+    def _assert_aligned_and_spaced() -> None:
+        combo = panel.drive_combo
+        tab_bar = panel.tab_bar
+        tr0 = tab_bar.tabRect(0)
+        assert combo.height() == 28
+        assert tr0.height() == 28
+        combo_map = combo.mapTo(panel.tab_widget, combo.rect().topLeft())
+        combo_bottom = combo_map.y() + combo.height() - 1
+        tab0_bottom = tab_bar.geometry().top() + tr0.bottom()
+        assert combo_bottom == tab0_bottom
+        combo_right = combo_map.x() + combo.width() - 1
+        tab0_left = tab_bar.geometry().left() + tr0.left()
+        spacing = tab0_left - combo_right - 1
+        assert 6 <= spacing <= 50
+
+    # 1. Short drive name (< MAX_WIDTH)
+    panel.drive_combo.blockSignals(True)
+    panel.drive_combo.clear()
+    panel.drive_combo.addItem("/", "/")
+    panel.drive_combo.setCurrentIndex(0)
+    panel.drive_combo.blockSignals(False)
+    panel.drive_combo.updateGeometry()
+    QApplication.processEvents()
+    _assert_aligned_and_spaced()
+
+    # 2. Long drive name (> MAX_WIDTH)
+    panel.drive_combo.blockSignals(True)
+    panel.drive_combo.addItem("Very Long External Thunderbolt Storage Volume Name", str(tmp_path))
+    panel.drive_combo.setCurrentIndex(1)
+    panel.drive_combo.blockSignals(False)
+    panel.drive_combo.updateGeometry()
+    QApplication.processEvents()
+    _assert_aligned_and_spaced()
+
+    # 3. Compact panel width (< 560px)
+    panel.resize(400, 500)
+    QApplication.processEvents()
+    _assert_aligned_and_spaced()
+
+    panel.current_model().shutdown()
+
+
 def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
     """Test DriveComboBox lifecycle when switching between Stylish, Classic, Dark, and Light themes."""
     from PySide6.QtCore import Qt

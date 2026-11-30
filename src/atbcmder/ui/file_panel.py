@@ -1360,6 +1360,7 @@ class FilePanel(QWidget):
                 act_props.triggered.connect(window.cmd_FileProperties)
         else:
             act_refresh = menu.addAction(get_action_icon("cm_Refresh"), tr("Refresh"))
+            act_refresh.setShortcut(QKeySequence("F9"))
             if hasattr(window, "cmd_Refresh"):
                 act_refresh.triggered.connect(window.cmd_Refresh)
 

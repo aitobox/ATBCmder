@@ -12622,13 +12622,13 @@ msgstr "SEGUIR"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "A guia '%s' está bloqueada. Você realmente quer fechá-lo?"
 
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr ""
-"Tab (trocar de painel), Ctrl+R (atualizar), Ctrl+D (pastas favor"
-"itas)"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr ""
+#~ "Tab (trocar de painel), Ctrl+R (atualizar), Ctrl+D (pastas favor"
+#~ "itas)"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (trocar de painel), ⌘R (atualizar), ⌘D (pastas favoritas)"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab (trocar de painel), ⌘R (atualizar), ⌘D (pastas favoritas)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16683,3 +16683,11 @@ msgstr "Mostre primeiro a árvore de pastas ao lado dos arquivos: Mostrar > Visu
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "Algoritmo"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab (trocar de painel), F9 / Ctrl+R (atualizar), Ctrl+D (pastas favoritas)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (trocar de painel), F9 / ⌘R (atualizar), ⌘D (pastas favoritas)"

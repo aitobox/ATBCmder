@@ -12221,11 +12221,11 @@ msgstr "추적"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "탭 '%s'이(가) 잠겨 있습니다. 정말 닫으시겠어요?"
 
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab(패널 전환), Ctrl+R(새로 고침), Ctrl+D(즐겨찾는 폴더)"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr "Tab(패널 전환), Ctrl+R(새로 고침), Ctrl+D(즐겨찾는 폴더)"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab(패널 전환), ⌘R(새로 고침), ⌘D(즐겨찾는 폴더)"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab(패널 전환), ⌘R(새로 고침), ⌘D(즐겨찾는 폴더)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16165,3 +16165,11 @@ msgstr "먼저 파일 옆에 폴더 트리를 표시하십시오: 표시 > 트�
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "알고리즘"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab(패널 전환), F9 / Ctrl+R(새로 고침), Ctrl+D(즐겨찾는 폴더)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab(패널 전환), F9 / ⌘R(새로 고침), ⌘D(즐겨찾는 폴더)"

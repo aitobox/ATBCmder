@@ -73,7 +73,7 @@ def test_tooltip_definitions_dict() -> None:
 def test_registry_contains_new_core_commands():
     new_cmds = [
         ("cm_Exchange", "Exchange Panels", "⌘U"),
-        ("cm_Refresh", "Refresh Panel", "⌘R"),
+        ("cm_Refresh", "Refresh Panel", "F9"),
         ("cm_FlatView", "Flat View", "⌘B"),
         ("cm_SyncDirs", "Synchronize Directories", "⇧F12"),
         ("cm_TargetEqualSource", "Target Equal Source", "⌘←"),

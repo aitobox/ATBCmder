@@ -12524,13 +12524,13 @@ msgstr "İZLEME"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "'%s' sekmesi kilitli. Gerçekten kapatmak istiyor musun?"
 
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr ""
-"Tab (panel değiştir), Ctrl+R (yenile), Ctrl+D (sık kullanılan kl"
-"asörler)"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr ""
+#~ "Tab (panel değiştir), Ctrl+R (yenile), Ctrl+D (sık kullanılan kl"
+#~ "asörler)"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (panel değiştir), ⌘R (yenile), ⌘D (sık kullanılan klasörler)"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab (panel değiştir), ⌘R (yenile), ⌘D (sık kullanılan klasörler)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16639,3 +16639,11 @@ msgstr "Önce klasör ağacını dosyaların yanında gösterin: Görünüm > A�
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "Algoritma"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab (panel değiştir), F9 / Ctrl+R (yenile), Ctrl+D (sık kullanılan klasörler)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (panel değiştir), F9 / ⌘R (yenile), ⌘D (sık kullanılan klasörler)"

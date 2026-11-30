@@ -12310,11 +12310,11 @@ msgstr "即時監聽"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "分頁 '%s' 已鎖定。確定要關閉嗎？"
 
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab（切換面板）、Ctrl+R（重新整理）、Ctrl+D（常用目錄）"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr "Tab（切換面板）、Ctrl+R（重新整理）、Ctrl+D（常用目錄）"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab（切換面板）、⌘R（重新整理）、⌘D（常用目錄）"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab（切換面板）、⌘R（重新整理）、⌘D（常用目錄）"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16017,3 +16017,11 @@ msgstr "請先在檔案旁顯示檔案夾樹：顯示 > 樹狀檢視 (分割)。
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "演算法"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab（切換面板）、F9 / Ctrl+R（重新整理）、Ctrl+D（常用目錄）"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab（切換面板）、F9 / ⌘R（重新整理）、⌘D（常用目錄）"

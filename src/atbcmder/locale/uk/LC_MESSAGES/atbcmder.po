@@ -12520,11 +12520,11 @@ msgstr "СТЕЖЕННЯ"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "Вкладка \"%s\" заблокована. Ви дійсно хочете його закрити?"
 
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab (змінити панель), Ctrl+R (оновити), Ctrl+D (вибрані каталоги)"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr "Tab (змінити панель), Ctrl+R (оновити), Ctrl+D (вибрані каталоги)"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (змінити панель), ⌘R (оновити), ⌘D (вибрані каталоги)"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab (змінити панель), ⌘R (оновити), ⌘D (вибрані каталоги)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16631,3 +16631,11 @@ msgstr "Спочатку покажіть дерево тек поруч із ф
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "Алгоритм"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab (змінити панель), F9 / Ctrl+R (оновити), Ctrl+D (вибрані каталоги)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (змінити панель), F9 / ⌘R (оновити), ⌘D (вибрані каталоги)"

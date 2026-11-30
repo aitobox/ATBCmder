@@ -855,6 +855,7 @@
     {
      "text": "&Refresh",
      "shortcuts": [
+      "F9",
       "Ctrl+R"
      ],
      "role": "NoRole",

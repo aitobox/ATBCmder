@@ -114,7 +114,7 @@ msgid ""
 "emoved. Scan again to remove them."
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:2262
+#: src/atbcmder/core/sync_dirs_workers.py:2310
 msgid "%d %s occurred."
 msgstr ""
 
@@ -141,7 +141,7 @@ msgstr ""
 msgid "%d file(s) could not be moved and remain in the source folder."
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1660
+#: src/atbcmder/ui/file_panel.py:1661
 msgid "%d files"
 msgstr ""
 
@@ -239,7 +239,7 @@ msgid ""
 "%f = full path, %d = directory, %n = name without ext, %e = extension"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1483
+#: src/atbcmder/ui/main_window.py:1526
 msgid "%s $"
 msgstr ""
 
@@ -256,7 +256,7 @@ msgstr ""
 msgid "%s / %s Free"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2583
+#: src/atbcmder/ui/main_window.py:2626
 msgid "%s Progress"
 msgstr ""
 
@@ -268,7 +268,7 @@ msgstr ""
 msgid "%s [read-only: undecodable bytes]"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:1853
+#: src/atbcmder/core/sync_dirs_workers.py:1955
 msgid "%s appeared after comparison and was not reviewed"
 msgstr ""
 
@@ -276,43 +276,43 @@ msgstr ""
 msgid "%s bytes (%s)"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:901
-#: src/atbcmder/core/sync_dirs_workers.py:966
-#: src/atbcmder/core/sync_dirs_workers.py:1048
+#: src/atbcmder/core/sync_dirs_workers.py:974
+#: src/atbcmder/core/sync_dirs_workers.py:1039
+#: src/atbcmder/core/sync_dirs_workers.py:1121
 msgid "%s changed after comparison"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:855
+#: src/atbcmder/core/sync_dirs_workers.py:928
 msgid "%s changed during cleanup"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:931
-#: src/atbcmder/core/sync_dirs_workers.py:993
-#: src/atbcmder/core/sync_dirs_workers.py:1069
-#: src/atbcmder/core/sync_dirs_workers.py:1180
-#: src/atbcmder/core/sync_dirs_workers.py:1293
+#: src/atbcmder/core/sync_dirs_workers.py:1004
+#: src/atbcmder/core/sync_dirs_workers.py:1066
+#: src/atbcmder/core/sync_dirs_workers.py:1142
+#: src/atbcmder/core/sync_dirs_workers.py:1253
+#: src/atbcmder/core/sync_dirs_workers.py:1366
 msgid "%s changed during synchronization"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:926
-#: src/atbcmder/core/sync_dirs_workers.py:988
+#: src/atbcmder/core/sync_dirs_workers.py:999
+#: src/atbcmder/core/sync_dirs_workers.py:1061
 msgid "%s changed during synchronization; item preserved at %s"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:897
-#: src/atbcmder/core/sync_dirs_workers.py:962
+#: src/atbcmder/core/sync_dirs_workers.py:970
+#: src/atbcmder/core/sync_dirs_workers.py:1035
 msgid "%s changed type during synchronization"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:1045
+#: src/atbcmder/core/sync_dirs_workers.py:1118
 msgid "%s disappeared after comparison"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:1481
+#: src/atbcmder/core/sync_dirs_workers.py:1602
 msgid "%s disappeared during synchronization"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:1467
+#: src/atbcmder/core/sync_dirs_workers.py:1588
 msgid "%s has no captured source snapshot"
 msgstr ""
 
@@ -320,16 +320,16 @@ msgstr ""
 msgid "%s is not an archive ATBCmder can open."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3318
+#: src/atbcmder/ui/main_window.py:3361
 #: src/atbcmder/core/cmd_registry.py:301
 msgid "%s is not yet implemented."
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:688
-#: src/atbcmder/core/sync_dirs_workers.py:737
-#: src/atbcmder/core/sync_dirs_workers.py:815
-#: src/atbcmder/core/sync_dirs_workers.py:1413
-#: src/atbcmder/core/sync_dirs_workers.py:1791
+#: src/atbcmder/core/sync_dirs_workers.py:761
+#: src/atbcmder/core/sync_dirs_workers.py:810
+#: src/atbcmder/core/sync_dirs_workers.py:888
+#: src/atbcmder/core/sync_dirs_workers.py:1486
+#: src/atbcmder/core/sync_dirs_workers.py:1893
 msgid "%s is outside its synchronization root"
 msgstr ""
 
@@ -341,14 +341,14 @@ msgstr ""
 msgid "%s was ejected. You can remove it now."
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:703
-#: src/atbcmder/core/sync_dirs_workers.py:749
-#: src/atbcmder/core/sync_dirs_workers.py:1420
-#: src/atbcmder/core/sync_dirs_workers.py:1797
+#: src/atbcmder/core/sync_dirs_workers.py:776
+#: src/atbcmder/core/sync_dirs_workers.py:822
+#: src/atbcmder/core/sync_dirs_workers.py:1493
+#: src/atbcmder/core/sync_dirs_workers.py:1899
 msgid "%s was replaced after comparison"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:800
+#: src/atbcmder/core/sync_dirs_workers.py:873
 msgid "%s was replaced before staging"
 msgstr ""
 
@@ -358,11 +358,11 @@ msgstr ""
 msgid "%s: %s (%s)"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:111
+#: src/atbcmder/core/sync_dirs_workers.py:184
 msgid "%s: entry changed while it was being compared"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:939
+#: src/atbcmder/core/sync_dirs_workers.py:1012
 msgid "%s; item preserved at %s"
 msgstr ""
 
@@ -445,7 +445,7 @@ msgstr ""
 msgid "&Flat view"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1706
+#: src/atbcmder/ui/main_window.py:1749
 #: src/atbcmder/ui/search_dlg.py:220
 #: src/atbcmder/ui/search_dlg.py:656
 msgid "&Go to File"
@@ -864,8 +864,8 @@ msgstr ""
 msgid "A background queue operation failed: %s"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:668
-#: src/atbcmder/ui/connection_manager_dialog.py:686
+#: src/atbcmder/ui/connection_manager_dialog.py:541
+#: src/atbcmder/ui/connection_manager_dialog.py:559
 msgid ""
 "A connection named '%s' already exists.\n"
 "Use a different label."
@@ -883,16 +883,16 @@ msgstr ""
 msgid "A dual-pane file manager for macOS."
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:783
-#: src/atbcmder/core/sync_dirs_workers.py:826
-#: src/atbcmder/core/sync_dirs_workers.py:1318
-#: src/atbcmder/core/sync_dirs_workers.py:1790
-#: src/atbcmder/core/sync_dirs_workers.py:1817
-#: src/atbcmder/core/sync_dirs_workers.py:2221
+#: src/atbcmder/core/sync_dirs_workers.py:856
+#: src/atbcmder/core/sync_dirs_workers.py:899
+#: src/atbcmder/core/sync_dirs_workers.py:1391
+#: src/atbcmder/core/sync_dirs_workers.py:1892
+#: src/atbcmder/core/sync_dirs_workers.py:1919
+#: src/atbcmder/core/sync_dirs_workers.py:2086
 msgid "A path changed since comparison. Compare again before synchronizing."
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:2254
+#: src/atbcmder/core/sync_dirs_workers.py:2302
 msgid ""
 "A path changed since comparison. Synchronization stopped; compar"
 "e again before retrying."
@@ -989,9 +989,9 @@ msgstr ""
 msgid "API key:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:506
-#: src/atbcmder/ui/main_window.py:1557
-#: src/atbcmder/ui/main_window.py:1568
+#: src/atbcmder/ui/main_window.py:528
+#: src/atbcmder/ui/main_window.py:1600
+#: src/atbcmder/ui/main_window.py:1611
 #: src/atbcmder/ui/dialogs.py:43
 #: src/atbcmder/ui/dialogs.py:129
 #: src/atbcmder/ui/dialogs.py:659
@@ -1100,7 +1100,7 @@ msgstr ""
 msgid "Accessory"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:635
+#: src/atbcmder/ui/connection_manager_dialog.py:508
 #: src/atbcmder/ui/network_connection_dialog.py:1026
 msgid "Account Required"
 msgstr ""
@@ -1233,8 +1233,8 @@ msgstr ""
 msgid "Add Watermark"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:421
-#: src/atbcmder/ui/connection_manager_dialog.py:532
+#: src/atbcmder/ui/connection_manager_dialog.py:295
+#: src/atbcmder/ui/connection_manager_dialog.py:406
 msgid "Add a new connection"
 msgstr ""
 
@@ -1403,10 +1403,10 @@ msgstr ""
 msgid "Analyze"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1822
-#: src/atbcmder/ui/main_window.py:1883
+#: src/atbcmder/ui/main_window.py:1865
+#: src/atbcmder/ui/main_window.py:1926
 #: src/atbcmder/ui/file_panel.py:1354
-#: src/atbcmder/ui/file_panel.py:1378
+#: src/atbcmder/ui/file_panel.py:1379
 msgid "Analyze Disk Usage..."
 msgstr ""
 
@@ -1622,13 +1622,13 @@ msgid ""
 "s are not used."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2683
+#: src/atbcmder/ui/main_window.py:2726
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2638
+#: src/atbcmder/ui/main_window.py:2681
 msgid ""
 "Are you sure you want to PERMANENTLY delete the selected files f"
 "rom the network share?\n"
@@ -1645,7 +1645,7 @@ msgid ""
 "Along with %3 remnant item(s) (%4 total space to reclaim)."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2597
+#: src/atbcmder/ui/main_window.py:2640
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr ""
 
@@ -1741,7 +1741,7 @@ msgstr ""
 msgid "Attachment saved successfully."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1853
+#: src/atbcmder/ui/main_window.py:1896
 msgid "Attributes"
 msgstr ""
 
@@ -1929,7 +1929,7 @@ msgstr ""
 msgid "BackupRestore"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2932
+#: src/atbcmder/ui/main_window.py:2975
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr ""
 
@@ -2133,7 +2133,7 @@ msgstr ""
 msgid "Buffer size (bytes):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3259
+#: src/atbcmder/ui/main_window.py:3302
 msgid "Building Flat View..."
 msgstr ""
 
@@ -2366,7 +2366,7 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:281
 #: src/atbcmder/ui/split_link_dlg.py:598
 #: src/atbcmder/core/archive_drivers.py:1002
-#: src/atbcmder/core/sync_dirs_workers.py:2250
+#: src/atbcmder/core/sync_dirs_workers.py:2298
 msgid "Cancelled."
 msgstr ""
 
@@ -2409,9 +2409,9 @@ msgid "Cannot copy folder \"%s\" into itself."
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:92
-#: src/atbcmder/ui/main_window.py:2472
-#: src/atbcmder/ui/main_window.py:2719
-#: src/atbcmder/ui/main_window.py:2746
+#: src/atbcmder/ui/main_window.py:2515
+#: src/atbcmder/ui/main_window.py:2762
+#: src/atbcmder/ui/main_window.py:2789
 #: src/atbcmder/ui/main_window_archive.py:174
 #: src/atbcmder/ui/main_window_archive.py:197
 #: src/atbcmder/ui/main_window_file_commands.py:813
@@ -2937,8 +2937,8 @@ msgstr ""
 msgid "ClientParameters"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:474
-#: src/atbcmder/ui/connection_manager_dialog.py:542
+#: src/atbcmder/ui/connection_manager_dialog.py:348
+#: src/atbcmder/ui/connection_manager_dialog.py:416
 #: src/atbcmder/ui/image_viewer.py:161
 #: src/atbcmder/ui/image_viewer.py:528
 #: src/atbcmder/ui/checksum_dlg.py:483
@@ -2993,7 +2993,7 @@ msgstr ""
 msgid "Close Duplicate Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1760
+#: src/atbcmder/ui/file_panel.py:1761
 msgid "Close Locked Tab"
 msgstr ""
 
@@ -3208,11 +3208,11 @@ msgstr ""
 msgid "Compare"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2789
-#: src/atbcmder/ui/main_window.py:2812
-#: src/atbcmder/ui/main_window.py:2826
 #: src/atbcmder/ui/main_window.py:2832
-#: src/atbcmder/ui/main_window.py:2838
+#: src/atbcmder/ui/main_window.py:2855
+#: src/atbcmder/ui/main_window.py:2869
+#: src/atbcmder/ui/main_window.py:2875
+#: src/atbcmder/ui/main_window.py:2881
 #: src/atbcmder/ui/options/page_hotkeys.py:34
 #: src/atbcmder/core/commands/dummy_i18n.py:473
 #: cmd:cm_CompareContents:0
@@ -3263,7 +3263,7 @@ msgstr ""
 msgid "Compare by content"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2827
+#: src/atbcmder/ui/main_window.py:2870
 msgid "Compare by contents currently only supports local files."
 msgstr ""
 
@@ -3307,11 +3307,11 @@ msgstr ""
 msgid "CompareFiles"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:456
+#: src/atbcmder/core/sync_dirs_workers.py:529
 msgid "Comparing file content: %s"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:218
+#: src/atbcmder/core/sync_dirs_workers.py:291
 msgid "Comparing: %s (%d items)"
 msgstr ""
 
@@ -3392,11 +3392,11 @@ msgstr ""
 msgid "Configuration / options"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3039
+#: src/atbcmder/ui/main_window.py:3082
 msgid "Configuration and credentials successfully exported to %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3041
+#: src/atbcmder/ui/main_window.py:3084
 msgid "Configuration exported to %s"
 msgstr ""
 
@@ -3460,7 +3460,7 @@ msgstr ""
 msgid "Configure Directory Hotlist"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2877
+#: src/atbcmder/ui/main_window.py:2920
 msgid "Configure Directory Hotlist..."
 msgstr ""
 
@@ -3563,7 +3563,7 @@ msgstr ""
 msgid "Configure Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3296
+#: src/atbcmder/ui/main_window.py:3339
 msgid "Configure Toolbar..."
 msgstr ""
 
@@ -3610,12 +3610,12 @@ msgstr ""
 msgid "Confirm Cleanup"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2596
+#: src/atbcmder/ui/main_window.py:2639
 #: src/atbcmder/ui/options/page_file_associations.py:513
 msgid "Confirm Delete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3343
+#: src/atbcmder/ui/main_window.py:3386
 msgid "Confirm Exit"
 msgstr ""
 
@@ -3625,7 +3625,7 @@ msgstr ""
 msgid "Confirm File Overwrite"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2637
+#: src/atbcmder/ui/main_window.py:2680
 msgid "Confirm Network Delete"
 msgstr ""
 
@@ -3637,7 +3637,7 @@ msgstr ""
 msgid "Confirm Reset"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2682
+#: src/atbcmder/ui/main_window.py:2725
 msgid "Confirm Wipe"
 msgstr ""
 
@@ -3673,7 +3673,7 @@ msgstr ""
 msgid "Conflict (%s)"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:548
+#: src/atbcmder/core/sync_dirs_workers.py:621
 msgid "Conflict (same time, different content)"
 msgstr ""
 
@@ -3685,8 +3685,8 @@ msgstr ""
 msgid "Congratulations!"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:467
-#: src/atbcmder/ui/connection_manager_dialog.py:540
+#: src/atbcmder/ui/connection_manager_dialog.py:341
+#: src/atbcmder/ui/connection_manager_dialog.py:414
 #: src/atbcmder/ui/network_password_dialog.py:152
 #: src/atbcmder/ui/network_password_dialog.py:202
 #: src/atbcmder/ui/network_connection_dialog.py:944
@@ -3749,11 +3749,11 @@ msgid ""
 "Enter host details directly to establish a temporary connection."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2133
+#: src/atbcmder/ui/main_window.py:2176
 msgid "Connecting to Remote Server"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:700
+#: src/atbcmder/ui/connection_manager_dialog.py:573
 #: src/atbcmder/ui/network_connection_dialog.py:1128
 msgid "Connection '%s' saved."
 msgstr ""
@@ -3770,7 +3770,7 @@ msgid ""
 "Add, edit, delete and connect to saved FTP/SFTP/Samba connections."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:265
+#: src/atbcmder/ui/connection_manager_dialog.py:180
 #: src/atbcmder/ui/network_connection_dialog.py:210
 msgid "Connection failed"
 msgstr ""
@@ -3779,7 +3779,7 @@ msgstr ""
 msgid "Connection failed: %s"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:263
+#: src/atbcmder/ui/connection_manager_dialog.py:178
 #: src/atbcmder/ui/network_connection_dialog.py:208
 msgid "Connection successful ✓"
 msgstr ""
@@ -3833,11 +3833,11 @@ msgid "Copied"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:186
-#: src/atbcmder/ui/main_window.py:1749
-#: src/atbcmder/ui/main_window.py:2471
-#: src/atbcmder/ui/main_window.py:2568
-#: src/atbcmder/ui/main_window.py:2716
-#: src/atbcmder/ui/main_window.py:2745
+#: src/atbcmder/ui/main_window.py:1792
+#: src/atbcmder/ui/main_window.py:2514
+#: src/atbcmder/ui/main_window.py:2611
+#: src/atbcmder/ui/main_window.py:2759
+#: src/atbcmder/ui/main_window.py:2788
 #: src/atbcmder/ui/paste_rename_dialog.py:67
 #: src/atbcmder/ui/main_window_menus.py:156
 #: src/atbcmder/ui/main_window_file_commands.py:506
@@ -3845,7 +3845,7 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1783
+#: src/atbcmder/ui/main_window.py:1826
 msgid "Copy (to clipboard)"
 msgstr ""
 
@@ -3951,8 +3951,8 @@ msgstr ""
 msgid "Copy Path (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2736
-#: src/atbcmder/ui/main_window.py:2759
+#: src/atbcmder/ui/main_window.py:2779
+#: src/atbcmder/ui/main_window.py:2802
 msgid "Copy Progress"
 msgstr ""
 
@@ -4225,8 +4225,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:232
 #: src/atbcmder/ui/main_window.py:337
 #: src/atbcmder/ui/main_window.py:435
-#: src/atbcmder/ui/main_window.py:2183
-#: src/atbcmder/ui/main_window.py:2289
+#: src/atbcmder/ui/main_window.py:2226
+#: src/atbcmder/ui/main_window.py:2332
 msgid "Could not connect to network share."
 msgstr ""
 
@@ -4299,12 +4299,12 @@ msgstr ""
 msgid "Could not open SQLite database: %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2239
-#: src/atbcmder/ui/main_window.py:2352
+#: src/atbcmder/ui/main_window.py:2282
+#: src/atbcmder/ui/main_window.py:2395
 msgid "Could not open file with default application: %s"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:1657
+#: src/atbcmder/core/sync_dirs_workers.py:1826
 msgid "Could not open source file for synchronization."
 msgstr ""
 
@@ -4650,7 +4650,7 @@ msgstr ""
 msgid "Custom time range"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1778
+#: src/atbcmder/ui/main_window.py:1821
 msgid "Cut"
 msgstr ""
 
@@ -4716,7 +4716,7 @@ msgstr ""
 msgid "Database file is empty or missing."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1849
+#: src/atbcmder/ui/main_window.py:1892
 #: src/atbcmder/core/vfs_table_model.py:335
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Date"
@@ -4789,7 +4789,7 @@ msgstr ""
 msgid "Default format:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1759
+#: src/atbcmder/ui/main_window.py:1802
 #: src/atbcmder/ui/main_window_menus.py:172
 #: src/atbcmder/ui/script_manager_dialog.py:218
 #: src/atbcmder/ui/main_window_support.py:132
@@ -4802,15 +4802,15 @@ msgstr ""
 msgid "Delete App & Remnants"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:613
+#: src/atbcmder/ui/connection_manager_dialog.py:486
 msgid "Delete Connection"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:395
+#: src/atbcmder/core/sync_dirs_workers.py:468
 msgid "Delete Directory"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:369
+#: src/atbcmder/core/sync_dirs_workers.py:442
 msgid "Delete Empty Directory"
 msgstr ""
 
@@ -4825,11 +4825,11 @@ msgstr ""
 msgid "Delete Full Files List"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2657
+#: src/atbcmder/ui/main_window.py:2700
 msgid "Delete Network Files"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2618
+#: src/atbcmder/ui/main_window.py:2661
 msgid "Delete Progress"
 msgstr ""
 
@@ -4846,7 +4846,7 @@ msgstr ""
 msgid "Delete Selected Files List"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:614
+#: src/atbcmder/ui/connection_manager_dialog.py:487
 msgid "Delete connection '%s'?"
 msgstr ""
 
@@ -4894,8 +4894,8 @@ msgstr ""
 msgid "Delete on Right (X-)"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:434
-#: src/atbcmder/ui/connection_manager_dialog.py:536
+#: src/atbcmder/ui/connection_manager_dialog.py:308
+#: src/atbcmder/ui/connection_manager_dialog.py:410
 msgid "Delete selected connection"
 msgstr ""
 
@@ -4930,7 +4930,7 @@ msgstr ""
 msgid "Deleted %d item(s), skipped %d"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3224
+#: src/atbcmder/ui/main_window.py:3267
 msgid "Describe files to find..."
 msgstr ""
 
@@ -5029,7 +5029,7 @@ msgstr ""
 msgid "Difference %d of %d"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:529
+#: src/atbcmder/core/sync_dirs_workers.py:602
 msgid "Different (date ignored)"
 msgstr ""
 
@@ -5038,11 +5038,11 @@ msgstr ""
 msgid "Digits:"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:281
-#: src/atbcmder/core/sync_dirs_workers.py:1164
-#: src/atbcmder/core/sync_dirs_workers.py:1205
-#: src/atbcmder/core/sync_dirs_workers.py:1280
-#: src/atbcmder/core/sync_dirs_workers.py:1329
+#: src/atbcmder/core/sync_dirs_workers.py:354
+#: src/atbcmder/core/sync_dirs_workers.py:1237
+#: src/atbcmder/core/sync_dirs_workers.py:1278
+#: src/atbcmder/core/sync_dirs_workers.py:1353
+#: src/atbcmder/core/sync_dirs_workers.py:1402
 msgid "Dir/File Conflict"
 msgstr ""
 
@@ -5265,7 +5265,7 @@ msgstr ""
 msgid "Disconnect from WebDAV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2983
+#: src/atbcmder/ui/main_window.py:3026
 #: src/atbcmder/ui/main_window_network.py:293
 msgid "Disconnected from %s"
 msgstr ""
@@ -5446,10 +5446,10 @@ msgstr ""
 msgid "Download Complete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2082
-#: src/atbcmder/ui/main_window.py:2087
-#: src/atbcmder/ui/main_window.py:2182
-#: src/atbcmder/ui/main_window.py:2288
+#: src/atbcmder/ui/main_window.py:2125
+#: src/atbcmder/ui/main_window.py:2130
+#: src/atbcmder/ui/main_window.py:2225
+#: src/atbcmder/ui/main_window.py:2331
 #: src/atbcmder/ui/upgrade_dialog.py:416
 msgid "Download Error"
 msgstr ""
@@ -5475,7 +5475,7 @@ msgstr ""
 msgid "Downloaded iOS/macOS pod dependencies in CocoaPods cache"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2062
+#: src/atbcmder/ui/main_window.py:2105
 msgid "Downloading Remote File"
 msgstr ""
 
@@ -5599,8 +5599,8 @@ msgstr ""
 msgid "Duplicate Tab"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:427
-#: src/atbcmder/ui/connection_manager_dialog.py:534
+#: src/atbcmder/ui/connection_manager_dialog.py:301
+#: src/atbcmder/ui/connection_manager_dialog.py:408
 msgid "Duplicate selected connection"
 msgstr ""
 
@@ -5770,8 +5770,8 @@ msgstr ""
 msgid "EditUndo"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1957
-#: src/atbcmder/ui/main_window.py:1979
+#: src/atbcmder/ui/main_window.py:2000
+#: src/atbcmder/ui/main_window.py:2022
 #: src/atbcmder/ui/options/page_hotkeys.py:631
 #: src/atbcmder/ui/options/page_editor.py:16
 #: src/atbcmder/ui/editor/window.py:339
@@ -5821,8 +5821,8 @@ msgid "Email file is empty or missing."
 msgstr ""
 
 #: src/atbcmder/ui/file_panel_tab.py:302
-#: src/atbcmder/core/sync_dirs_workers.py:305
-#: src/atbcmder/core/sync_dirs_workers.py:369
+#: src/atbcmder/core/sync_dirs_workers.py:378
+#: src/atbcmder/core/sync_dirs_workers.py:442
 msgid "Empty Directory"
 msgstr ""
 
@@ -6001,7 +6001,7 @@ msgstr ""
 msgid "Enter path to analyze..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:750
+#: src/atbcmder/ui/main_window.py:781
 #: src/atbcmder/ui/main_window_semantic.py:240
 #: src/atbcmder/ui/main_window_semantic.py:414
 #: src/atbcmder/ui/options/page_file_associations.py:214
@@ -6028,7 +6028,7 @@ msgid "Enter wildcard pattern (e.g. *.txt):"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:784
-#: src/atbcmder/core/sync_dirs_workers.py:509
+#: src/atbcmder/core/sync_dirs_workers.py:582
 msgid "Equal"
 msgstr ""
 
@@ -6050,8 +6050,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_ops.py:119
 #: src/atbcmder/ui/main_window_file_ops.py:127
 #: src/atbcmder/ui/main_window_file_ops.py:137
-#: src/atbcmder/ui/main_window.py:2050
-#: src/atbcmder/ui/main_window.py:2095
+#: src/atbcmder/ui/main_window.py:2093
+#: src/atbcmder/ui/main_window.py:2138
 #: src/atbcmder/ui/main_window_toolbar.py:211
 #: src/atbcmder/ui/viewer.py:135
 #: src/atbcmder/ui/main_window_scripts.py:51
@@ -6121,7 +6121,7 @@ msgstr ""
 msgid "Error deleting file: "
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2011
+#: src/atbcmder/ui/file_panel.py:2012
 msgid "Error loading directory: %s"
 msgstr ""
 
@@ -6165,7 +6165,7 @@ msgstr ""
 msgid "Error: %1"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1705
+#: src/atbcmder/ui/file_panel.py:1706
 msgid "Error: %s"
 msgstr ""
 
@@ -6245,8 +6245,8 @@ msgstr ""
 msgid "Execute shell command"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:741
-#: src/atbcmder/ui/main_window.py:1479
+#: src/atbcmder/ui/main_window.py:772
+#: src/atbcmder/ui/main_window.py:1522
 msgid ""
 "Execute system commands directly.\n"
 "\n"
@@ -6266,8 +6266,8 @@ msgstr ""
 msgid "Existing:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1171
-#: src/atbcmder/ui/main_window.py:1571
+#: src/atbcmder/ui/main_window.py:1214
+#: src/atbcmder/ui/main_window.py:1614
 #: src/atbcmder/ui/main_window_menus.py:266
 #: src/atbcmder/ui/tutorial/tutorial_card.py:465
 msgid "Exit"
@@ -6358,7 +6358,7 @@ msgstr ""
 msgid "Export Comparison to CSV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3033
+#: src/atbcmder/ui/main_window.py:3076
 #: src/atbcmder/ui/export_config_dialog.py:110
 #: src/atbcmder/ui/export_config_dialog.py:130
 #: src/atbcmder/ui/options/page_hotkeys.py:198
@@ -6411,7 +6411,7 @@ msgstr ""
 msgid "Ext"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1841
+#: src/atbcmder/ui/main_window.py:1884
 msgid "Extension"
 msgstr ""
 
@@ -6443,7 +6443,7 @@ msgstr ""
 msgid "External command line execution"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3159
+#: src/atbcmder/ui/main_window.py:3202
 msgid "Extract"
 msgstr ""
 
@@ -6468,7 +6468,7 @@ msgstr ""
 msgid "Extract files from archive"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1738
+#: src/atbcmder/ui/main_window.py:1781
 msgid "Extract here..."
 msgstr ""
 
@@ -6543,7 +6543,7 @@ msgstr ""
 msgid "F9 Refresh"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2047
+#: src/atbcmder/ui/file_panel.py:2048
 msgid "FILTER"
 msgstr ""
 
@@ -6594,7 +6594,7 @@ msgstr ""
 msgid "Failed to download file:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2082
+#: src/atbcmder/ui/main_window.py:2125
 msgid "Failed to download remote file."
 msgstr ""
 
@@ -6608,7 +6608,7 @@ msgstr ""
 msgid "Failed to drop readonly flag for '%s': %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3034
+#: src/atbcmder/ui/main_window.py:3077
 msgid "Failed to export configuration: %s"
 msgstr ""
 
@@ -6724,11 +6724,11 @@ msgstr ""
 msgid "Failed to upload file:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2112
+#: src/atbcmder/ui/main_window.py:2155
 msgid "Failed to upload remote file."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:779
+#: src/atbcmder/ui/connection_manager_dialog.py:652
 #: src/atbcmder/ui/archive_dlg.py:282
 msgid "Failed: %s"
 msgstr ""
@@ -6912,8 +6912,8 @@ msgstr ""
 msgid "File not found on Google Drive: %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2833
-#: src/atbcmder/ui/main_window.py:2839
+#: src/atbcmder/ui/main_window.py:2876
+#: src/atbcmder/ui/main_window.py:2882
 #: src/atbcmder/ui/main_window_scripts.py:51
 msgid "File not found: %s"
 msgstr ""
@@ -8185,7 +8185,7 @@ msgstr ""
 msgid "Horizontal file panels"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:644
+#: src/atbcmder/ui/connection_manager_dialog.py:517
 #: src/atbcmder/ui/network_connection_dialog.py:1035
 msgid "Host is required."
 msgstr ""
@@ -8284,7 +8284,7 @@ msgstr ""
 msgid "Image Center"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1977
+#: src/atbcmder/ui/main_window.py:2020
 #: src/atbcmder/ui/image_editor.py:722
 #: src/atbcmder/ui/image_editor.py:2383
 #: src/atbcmder/ui/image_editor.py:2440
@@ -8542,21 +8542,21 @@ msgstr ""
 msgid "Invalid Path"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:231
+#: src/atbcmder/ui/connection_manager_dialog.py:146
 #: src/atbcmder/ui/network_connection_dialog.py:170
 msgid "Invalid URI"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2050
-#: src/atbcmder/ui/main_window.py:2095
+#: src/atbcmder/ui/main_window.py:2093
+#: src/atbcmder/ui/main_window.py:2138
 #: src/atbcmder/ui/main_window_file_commands.py:1137
 #: src/atbcmder/core/fs_loaders.py:507
 msgid "Invalid VFS path: %s"
 msgstr ""
 
 #: src/atbcmder/core/stream_copy_worker.py:766
-#: src/atbcmder/core/sync_dirs_workers.py:708
-#: src/atbcmder/core/sync_dirs_workers.py:754
+#: src/atbcmder/core/sync_dirs_workers.py:781
+#: src/atbcmder/core/sync_dirs_workers.py:827
 msgid "Invalid path component in %s"
 msgstr ""
 
@@ -8665,7 +8665,7 @@ msgstr ""
 msgid "Keyboard shortcuts help"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:630
+#: src/atbcmder/ui/connection_manager_dialog.py:503
 #: src/atbcmder/ui/network_credentials_helper.py:138
 #: src/atbcmder/ui/network_credentials_helper.py:161
 #: src/atbcmder/ui/network_connection_dialog.py:1126
@@ -8807,7 +8807,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:566
+#: src/atbcmder/core/sync_dirs_workers.py:639
 msgid "Left is newer"
 msgstr ""
 
@@ -8816,7 +8816,7 @@ msgid "Left margin:"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:907
-#: src/atbcmder/core/sync_dirs_workers.py:420
+#: src/atbcmder/core/sync_dirs_workers.py:493
 msgid "Left missing"
 msgstr ""
 
@@ -8843,8 +8843,8 @@ msgstr ""
 msgid "Letter Landscape"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:849
-#: src/atbcmder/ui/main_window.py:1563
+#: src/atbcmder/ui/main_window.py:882
+#: src/atbcmder/ui/main_window.py:1606
 #: src/atbcmder/ui/main_window_toolbar.py:411
 msgid "License"
 msgstr ""
@@ -9112,7 +9112,7 @@ msgstr ""
 msgid "Log Command Line Parameters"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2929
+#: src/atbcmder/ui/main_window.py:2972
 #: src/atbcmder/ui/main_window_app_commands.py:181
 #: src/atbcmder/ui/main_window_app_commands.py:191
 #: src/atbcmder/ui/main_window_app_commands.py:193
@@ -9128,7 +9128,7 @@ msgstr ""
 msgid "Log file cleared"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2929
+#: src/atbcmder/ui/main_window.py:2972
 #: src/atbcmder/ui/options/page_log.py:218
 msgid "Log file does not exist yet."
 msgstr ""
@@ -9260,8 +9260,8 @@ msgstr ""
 msgid "Manage Connections..."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:337
-#: src/atbcmder/ui/connection_manager_dialog.py:528
+#: src/atbcmder/ui/connection_manager_dialog.py:252
+#: src/atbcmder/ui/connection_manager_dialog.py:402
 msgid "Manage Network Connections"
 msgstr ""
 
@@ -9358,7 +9358,7 @@ msgstr ""
 msgid "MarkUnMarkAll"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2286
+#: src/atbcmder/ui/file_panel.py:2287
 msgid "Mask: %s"
 msgstr ""
 
@@ -9600,7 +9600,7 @@ msgid ""
 "press %s) for detailed diagnostics."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1619
+#: src/atbcmder/ui/main_window.py:1662
 msgid "More"
 msgstr ""
 
@@ -9633,11 +9633,11 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:186
 #: src/atbcmder/ui/main_window_file_ops.py:404
-#: src/atbcmder/ui/main_window.py:1744
-#: src/atbcmder/ui/main_window.py:2471
-#: src/atbcmder/ui/main_window.py:2568
-#: src/atbcmder/ui/main_window.py:2716
-#: src/atbcmder/ui/main_window.py:2736
+#: src/atbcmder/ui/main_window.py:1787
+#: src/atbcmder/ui/main_window.py:2514
+#: src/atbcmder/ui/main_window.py:2611
+#: src/atbcmder/ui/main_window.py:2759
+#: src/atbcmder/ui/main_window.py:2779
 #: src/atbcmder/ui/main_window_menus.py:161
 msgid "Move"
 msgstr ""
@@ -9778,7 +9778,7 @@ msgstr ""
 msgid "Multi-&Rename Tool"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3080
+#: src/atbcmder/ui/main_window.py:3123
 msgid "Multi-Rename"
 msgstr ""
 
@@ -9831,7 +9831,7 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1837
+#: src/atbcmder/ui/main_window.py:1880
 #: src/atbcmder/ui/script_manager_dialog.py:214
 #: src/atbcmder/core/fs_entry.py:60
 #: src/atbcmder/core/tree_model.py:182
@@ -9925,8 +9925,8 @@ msgstr ""
 msgid "Network Browser"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2990
-#: src/atbcmder/ui/main_window.py:2999
+#: src/atbcmder/ui/main_window.py:3033
+#: src/atbcmder/ui/main_window.py:3042
 #: src/atbcmder/ui/main_window_network.py:266
 #: src/atbcmder/ui/main_window_network.py:273
 msgid "Network Disconnect"
@@ -9968,25 +9968,25 @@ msgstr ""
 msgid "New Bookmark"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:330
-#: src/atbcmder/core/sync_dirs_workers.py:395
+#: src/atbcmder/core/sync_dirs_workers.py:403
+#: src/atbcmder/core/sync_dirs_workers.py:468
 msgid "New Directory"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:96
-#: src/atbcmder/ui/main_window.py:1771
-#: src/atbcmder/ui/main_window.py:1864
+#: src/atbcmder/ui/main_window.py:1814
+#: src/atbcmder/ui/main_window.py:1907
 #: src/atbcmder/ui/main_window_file_commands.py:817
 #: src/atbcmder/ui/file_panel.py:1278
 #: src/atbcmder/ui/file_panel.py:1348
-#: src/atbcmder/ui/file_panel.py:1371
+#: src/atbcmder/ui/file_panel.py:1372
 msgid "New File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1766
-#: src/atbcmder/ui/main_window.py:1859
+#: src/atbcmder/ui/main_window.py:1809
+#: src/atbcmder/ui/main_window.py:1902
 #: src/atbcmder/ui/file_panel.py:1344
-#: src/atbcmder/ui/file_panel.py:1367
+#: src/atbcmder/ui/file_panel.py:1368
 msgid "New Folder"
 msgstr ""
 
@@ -10237,7 +10237,7 @@ msgstr ""
 msgid "No active %s connections."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2991
+#: src/atbcmder/ui/main_window.py:3034
 msgid "No active network connections found."
 msgstr ""
 
@@ -10256,7 +10256,7 @@ msgid ""
 "ork Connection Manager."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:639
+#: src/atbcmder/ui/connection_manager_dialog.py:512
 #: src/atbcmder/ui/network_connection_dialog.py:1030
 msgid ""
 "No authorization token found for %s. Please click 'Log in with Browser...'."
@@ -10310,7 +10310,7 @@ msgstr ""
 msgid "No disk usage data available"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:256
+#: src/atbcmder/ui/connection_manager_dialog.py:171
 msgid "No driver for scheme: %s"
 msgstr ""
 
@@ -10422,7 +10422,7 @@ msgstr ""
 msgid "Normal (Deflated)"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:639
+#: src/atbcmder/ui/connection_manager_dialog.py:512
 #: src/atbcmder/ui/network_connection_dialog.py:428
 #: src/atbcmder/ui/network_connection_dialog.py:719
 #: src/atbcmder/ui/network_connection_dialog.py:1030
@@ -10562,7 +10562,7 @@ msgid ""
 "Existing target items will be replaced. Do you want to continue?"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2288
+#: src/atbcmder/ui/file_panel.py:2289
 msgid ""
 "Only files matching this mask are shown. Use Show > Show All Fil"
 "es to see everything."
@@ -10572,7 +10572,7 @@ msgstr ""
 msgid "Only files on this Mac can be stashed."
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:1561
+#: src/atbcmder/core/sync_dirs_workers.py:1716
 msgid "Only regular files and symbolic links can be synchronized."
 msgstr ""
 
@@ -10600,7 +10600,7 @@ msgstr ""
 msgid "Opacity:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1711
+#: src/atbcmder/ui/main_window.py:1754
 #: src/atbcmder/ui/file_panel.py:1339
 #: src/atbcmder/core/commands/dummy_i18n.py:426
 msgid "Open"
@@ -10700,8 +10700,8 @@ msgid ""
 "en enable ATBCmder manually."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1890
-#: src/atbcmder/ui/file_panel.py:1382
+#: src/atbcmder/ui/main_window.py:1933
+#: src/atbcmder/ui/file_panel.py:1383
 msgid "Open System Terminal Here"
 msgstr ""
 
@@ -10717,11 +10717,11 @@ msgstr ""
 msgid "Open Terminal Window"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2932
+#: src/atbcmder/ui/main_window.py:2975
 msgid "Open Toolbar File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1716
+#: src/atbcmder/ui/main_window.py:1759
 msgid "Open With"
 msgstr ""
 
@@ -11037,8 +11037,8 @@ msgstr ""
 msgid "Optional, for encrypted archives"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1166
-#: src/atbcmder/ui/main_window.py:1570
+#: src/atbcmder/ui/main_window.py:1209
+#: src/atbcmder/ui/main_window.py:1613
 #: src/atbcmder/ui/copy_dialog.py:105
 #: src/atbcmder/ui/copy_dialog.py:153
 #: src/atbcmder/ui/copy_dialog.py:410
@@ -11109,7 +11109,7 @@ msgstr ""
 msgid "Other options"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1728
+#: src/atbcmder/ui/main_window.py:1771
 msgid "Other..."
 msgstr ""
 
@@ -11217,7 +11217,7 @@ msgstr ""
 msgid "PID"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3159
+#: src/atbcmder/ui/main_window.py:3202
 msgid "Pack"
 msgstr ""
 
@@ -11236,7 +11236,7 @@ msgstr ""
 msgid "Pack files into archive"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1733
+#: src/atbcmder/ui/main_window.py:1776
 msgid "Pack here..."
 msgstr ""
 
@@ -11330,8 +11330,8 @@ msgstr ""
 msgid "Password:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1788
-#: src/atbcmder/ui/main_window.py:1869
+#: src/atbcmder/ui/main_window.py:1831
+#: src/atbcmder/ui/main_window.py:1912
 msgid "Paste"
 msgstr ""
 
@@ -11554,7 +11554,7 @@ msgstr ""
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:635
+#: src/atbcmder/ui/connection_manager_dialog.py:508
 #: src/atbcmder/ui/network_connection_dialog.py:1026
 msgid ""
 "Please log in with browser to authorize your account before connecting."
@@ -11564,12 +11564,12 @@ msgstr ""
 msgid "Please select an item to move to Trash."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3080
+#: src/atbcmder/ui/main_window.py:3123
 msgid "Please select files to rename first."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2790
-#: src/atbcmder/ui/main_window.py:2813
+#: src/atbcmder/ui/main_window.py:2833
+#: src/atbcmder/ui/main_window.py:2856
 msgid ""
 "Please select two files to compare (one in each panel, or two in"
 " the active panel)."
@@ -11650,8 +11650,8 @@ msgid ""
 "een the two panels (or use Commands → Swap Panels to swap them)."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:742
-#: src/atbcmder/ui/main_window.py:1480
+#: src/atbcmder/ui/main_window.py:773
+#: src/atbcmder/ui/main_window.py:1523
 msgid "Press '/' to activate command mode."
 msgstr ""
 
@@ -11763,12 +11763,12 @@ msgstr ""
 msgid "Previous in History"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:951
-#: src/atbcmder/core/sync_dirs_workers.py:999
-#: src/atbcmder/core/sync_dirs_workers.py:1012
-#: src/atbcmder/core/sync_dirs_workers.py:1132
-#: src/atbcmder/core/sync_dirs_workers.py:1381
-#: src/atbcmder/core/sync_dirs_workers.py:1761
+#: src/atbcmder/core/sync_dirs_workers.py:1024
+#: src/atbcmder/core/sync_dirs_workers.py:1072
+#: src/atbcmder/core/sync_dirs_workers.py:1085
+#: src/atbcmder/core/sync_dirs_workers.py:1205
+#: src/atbcmder/core/sync_dirs_workers.py:1454
+#: src/atbcmder/core/sync_dirs_workers.py:1792
 msgid "Previous item preserved at: %s"
 msgstr ""
 
@@ -11851,8 +11851,8 @@ msgstr ""
 msgid "Progress"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1795
-#: src/atbcmder/ui/main_window.py:1876
+#: src/atbcmder/ui/main_window.py:1838
+#: src/atbcmder/ui/main_window.py:1919
 #: src/atbcmder/ui/file_panel.py:1358
 #: src/atbcmder/ui/options/page_toolbar.py:262
 #: src/atbcmder/ui/options/page_toolbar.py:665
@@ -12231,7 +12231,7 @@ msgstr ""
 msgid "Redo last edit (⇧⌘Z)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1830
+#: src/atbcmder/ui/main_window.py:1873
 #: src/atbcmder/ui/script_manager_dialog.py:220
 #: src/atbcmder/ui/file_panel.py:1362
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:383
@@ -12446,7 +12446,7 @@ msgstr ""
 msgid "Removed the missing folders from the Directory Hotlist."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1754
+#: src/atbcmder/ui/main_window.py:1797
 #: src/atbcmder/ui/main_window_menus.py:178
 #: src/atbcmder/ui/dialogs.py:469
 #: src/atbcmder/ui/dialogs.py:534
@@ -12742,7 +12742,7 @@ msgstr ""
 msgid "Reveal Right in Finder"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1802
+#: src/atbcmder/ui/main_window.py:1845
 #: src/atbcmder/ui/breadcrumb_bar.py:288
 #: src/atbcmder/ui/script_manager_dialog.py:219
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:458
@@ -12807,12 +12807,12 @@ msgid ""
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:927
-#: src/atbcmder/core/sync_dirs_workers.py:605
+#: src/atbcmder/core/sync_dirs_workers.py:678
 msgid "Right is newer"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:926
-#: src/atbcmder/core/sync_dirs_workers.py:587
+#: src/atbcmder/core/sync_dirs_workers.py:660
 msgid "Right is newer (skipped in asymmetric)"
 msgstr ""
 
@@ -12820,7 +12820,7 @@ msgstr ""
 msgid "Right margin:"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:349
+#: src/atbcmder/core/sync_dirs_workers.py:422
 msgid "Right missing"
 msgstr ""
 
@@ -12931,7 +12931,7 @@ msgstr ""
 msgid "SAMPLE"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:2049
+#: src/atbcmder/ui/file_panel.py:2050
 msgid "SEARCH"
 msgstr ""
 
@@ -12949,7 +12949,7 @@ msgstr ""
 msgid "SMB VFS"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:652
+#: src/atbcmder/ui/connection_manager_dialog.py:525
 #: src/atbcmder/ui/network_connection_dialog.py:1047
 msgid ""
 "SMB connection requires a share name in Remote Path.\n"
@@ -12983,7 +12983,7 @@ msgstr ""
 msgid "Safe file operations (new folder, copy, move)"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:885
+#: src/atbcmder/core/sync_dirs_workers.py:958
 msgid ""
 "Safe synchronization deletion is unavailable because this platfo"
 "rm does not support secure directory-relative operations. The it"
@@ -13001,8 +13001,8 @@ msgstr ""
 msgid "Samba"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:460
-#: src/atbcmder/ui/connection_manager_dialog.py:538
+#: src/atbcmder/ui/connection_manager_dialog.py:334
+#: src/atbcmder/ui/connection_manager_dialog.py:412
 #: src/atbcmder/core/commands/dummy_i18n.py:422
 msgid "Save"
 msgstr ""
@@ -13175,8 +13175,8 @@ msgid ""
 "nly quit the application."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:468
-#: src/atbcmder/ui/connection_manager_dialog.py:541
+#: src/atbcmder/ui/connection_manager_dialog.py:342
+#: src/atbcmder/ui/connection_manager_dialog.py:415
 msgid "Save and connect to this server"
 msgstr ""
 
@@ -13192,8 +13192,8 @@ msgstr ""
 msgid "Save changes to right file (Ctrl+S when right focused)"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:462
-#: src/atbcmder/ui/connection_manager_dialog.py:539
+#: src/atbcmder/ui/connection_manager_dialog.py:336
+#: src/atbcmder/ui/connection_manager_dialog.py:413
 msgid "Save changes to this connection"
 msgstr ""
 
@@ -13276,7 +13276,7 @@ msgstr ""
 msgid "SaveTabs"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:700
+#: src/atbcmder/ui/connection_manager_dialog.py:573
 #: src/atbcmder/ui/network_connection_dialog.py:1128
 #: src/atbcmder/ui/universal_viewer/email_panel.py:535
 msgid "Saved"
@@ -13290,8 +13290,8 @@ msgstr ""
 msgid "Saved %s"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:405
-#: src/atbcmder/ui/connection_manager_dialog.py:530
+#: src/atbcmder/ui/connection_manager_dialog.py:279
+#: src/atbcmder/ui/connection_manager_dialog.py:404
 msgid "Saved Connections"
 msgstr ""
 
@@ -13479,8 +13479,8 @@ msgstr ""
 msgid "Search Files"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1505
-#: src/atbcmder/ui/file_panel.py:1653
+#: src/atbcmder/ui/file_panel.py:1506
+#: src/atbcmder/ui/file_panel.py:1654
 msgid "Search Results"
 msgstr ""
 
@@ -13619,7 +13619,7 @@ msgstr ""
 msgid "Searching remnant files for %1..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3279
+#: src/atbcmder/ui/main_window.py:3322
 #: src/atbcmder/ui/main_window_open.py:415
 msgid "Searching with Spotlight..."
 msgstr ""
@@ -14017,7 +14017,7 @@ msgstr ""
 msgid "Select log file"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3000
+#: src/atbcmder/ui/main_window.py:3043
 #: src/atbcmder/ui/main_window_network.py:274
 msgid "Select network connection to disconnect:"
 msgstr ""
@@ -14096,7 +14096,7 @@ msgstr ""
 msgid "Semantic Command History"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3228
+#: src/atbcmder/ui/main_window.py:3271
 #: src/atbcmder/ui/options/page_semantic_filter.py:223
 #: src/atbcmder/ui/options/page_semantic_filter.py:122
 #: src/atbcmder/ui/options/page_hotkeys.py:396
@@ -14113,11 +14113,11 @@ msgstr ""
 msgid "Semantic Filter closed"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3217
+#: src/atbcmder/ui/main_window.py:3260
 msgid "Semantic Filter is disabled in Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3237
+#: src/atbcmder/ui/main_window.py:3280
 msgid "Semantic Filter only supports local macOS folders"
 msgstr ""
 
@@ -14352,7 +14352,7 @@ msgstr ""
 msgid "Share"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:651
+#: src/atbcmder/ui/connection_manager_dialog.py:524
 #: src/atbcmder/ui/network_connection_dialog.py:1046
 msgid "Share Name Required"
 msgstr ""
@@ -14554,8 +14554,8 @@ msgstr ""
 msgid "Show Left in File Manager"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1161
-#: src/atbcmder/ui/main_window.py:1569
+#: src/atbcmder/ui/main_window.py:1204
+#: src/atbcmder/ui/main_window.py:1612
 #: src/atbcmder/ui/main_window_window.py:198
 msgid "Show Main Window"
 msgstr ""
@@ -14642,7 +14642,7 @@ msgstr ""
 msgid "Show System Information"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3289
+#: src/atbcmder/ui/main_window.py:3332
 #: src/atbcmder/ui/main_window_menus.py:657
 msgid "Show System Status in Toolbar"
 msgstr ""
@@ -14891,7 +14891,7 @@ msgstr ""
 msgid "Show/Hide &Function Key Buttons"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3299
+#: src/atbcmder/ui/main_window.py:3342
 #: src/atbcmder/ui/main_window_menus.py:651
 msgid "Show/Hide &Toolbar"
 msgstr ""
@@ -15054,7 +15054,7 @@ msgstr ""
 msgid "Singles"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1845
+#: src/atbcmder/ui/main_window.py:1888
 #: src/atbcmder/core/fs_entry.py:62
 #: src/atbcmder/core/tree_model.py:182
 #: src/atbcmder/core/vfs_table_model.py:335
@@ -15268,7 +15268,7 @@ msgstr ""
 msgid "Sort Folders First"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1835
+#: src/atbcmder/ui/main_window.py:1878
 msgid "Sort by"
 msgstr ""
 
@@ -15401,7 +15401,7 @@ msgstr ""
 msgid "Source code"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:1707
+#: src/atbcmder/core/sync_dirs_workers.py:1868
 msgid "Source file changed while it was being copied."
 msgstr ""
 
@@ -15941,7 +15941,7 @@ msgstr ""
 msgid "Synchronize with External Tool"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:2259
+#: src/atbcmder/core/sync_dirs_workers.py:2307
 msgid "Synchronized %d %s successfully."
 msgstr ""
 
@@ -16028,8 +16028,8 @@ msgstr ""
 msgid "System Status & Live Monitor"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:848
-#: src/atbcmder/ui/main_window.py:1562
+#: src/atbcmder/ui/main_window.py:881
+#: src/atbcmder/ui/main_window.py:1605
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:254
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:306
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:310
@@ -16072,16 +16072,16 @@ msgstr ""
 msgid "TAIL"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1761
+#: src/atbcmder/ui/file_panel.py:1762
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_app_commands.py:71
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_app_commands.py:64
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_tabs.py:99
@@ -16228,9 +16228,9 @@ msgstr ""
 msgid "Test Archive"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:454
-#: src/atbcmder/ui/connection_manager_dialog.py:537
-#: src/atbcmder/ui/connection_manager_dialog.py:775
+#: src/atbcmder/ui/connection_manager_dialog.py:328
+#: src/atbcmder/ui/connection_manager_dialog.py:411
+#: src/atbcmder/ui/connection_manager_dialog.py:648
 #: src/atbcmder/ui/network_connection_dialog.py:938
 #: src/atbcmder/ui/network_connection_dialog.py:966
 #: src/atbcmder/ui/network_connection_dialog.py:1099
@@ -16245,8 +16245,8 @@ msgstr ""
 msgid "Test Model API"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:777
-#: src/atbcmder/ui/connection_manager_dialog.py:779
+#: src/atbcmder/ui/connection_manager_dialog.py:650
+#: src/atbcmder/ui/connection_manager_dialog.py:652
 msgid "Test Result"
 msgstr ""
 
@@ -16267,7 +16267,7 @@ msgstr ""
 msgid "Testing: %s"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:748
+#: src/atbcmder/ui/connection_manager_dialog.py:621
 msgid "Testing…"
 msgstr ""
 
@@ -16324,7 +16324,7 @@ msgstr ""
 msgid "The RAR archive is damaged or incomplete: {error}"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:183
+#: src/atbcmder/ui/connection_manager_dialog.py:98
 #: src/atbcmder/ui/network_connection_dialog.py:128
 #: src/atbcmder/vfs/sftp_vfs.py:97
 msgid ""
@@ -16485,7 +16485,7 @@ msgid ""
 "Do you want to overwrite it?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2726
+#: src/atbcmder/ui/main_window.py:2769
 msgid "The source and target folders are the same."
 msgstr ""
 
@@ -16543,7 +16543,7 @@ msgid ""
 "Do you want to permanently delete this item?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3346
+#: src/atbcmder/ui/main_window.py:3389
 msgid ""
 "There are %d file operation(s) still in progress.\n"
 "\n"
@@ -16604,7 +16604,7 @@ msgid ""
 "he first part (.part1.rar or .rar) instead."
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1595
+#: src/atbcmder/ui/file_panel.py:1596
 msgid "This tab is locked; directory changes are disabled."
 msgstr ""
 
@@ -17141,7 +17141,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:1994
+#: src/atbcmder/core/sync_dirs_workers.py:2127
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr ""
 
@@ -17327,7 +17327,7 @@ msgstr ""
 msgid "Unknown Author"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:192
+#: src/atbcmder/ui/connection_manager_dialog.py:107
 #: src/atbcmder/ui/network_connection_dialog.py:137
 #: src/atbcmder/vfs/sftp_vfs.py:107
 msgid "Unknown SSH Host Key"
@@ -17480,8 +17480,8 @@ msgstr ""
 msgid "Upgraded from v{0}"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2112
-#: src/atbcmder/ui/main_window.py:2118
+#: src/atbcmder/ui/main_window.py:2155
+#: src/atbcmder/ui/main_window.py:2161
 msgid "Upload Error"
 msgstr ""
 
@@ -17498,7 +17498,7 @@ msgstr ""
 msgid "UploadFiles"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2103
+#: src/atbcmder/ui/main_window.py:2146
 msgid "Uploading Remote File"
 msgstr ""
 
@@ -17579,9 +17579,9 @@ msgstr ""
 msgid "Validate server SSL/TLS certificates against trusted authorities"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:644
-#: src/atbcmder/ui/connection_manager_dialog.py:667
-#: src/atbcmder/ui/connection_manager_dialog.py:685
+#: src/atbcmder/ui/connection_manager_dialog.py:517
+#: src/atbcmder/ui/connection_manager_dialog.py:540
+#: src/atbcmder/ui/connection_manager_dialog.py:558
 #: src/atbcmder/ui/options/page_file_associations.py:204
 #: src/atbcmder/ui/options/page_file_associations.py:213
 #: src/atbcmder/ui/options/page_file_associations.py:222
@@ -18033,7 +18033,7 @@ msgstr ""
 msgid "Window position and session saved"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2690
+#: src/atbcmder/ui/main_window.py:2733
 msgid "Wipe Progress"
 msgstr ""
 
@@ -18275,7 +18275,7 @@ msgstr ""
 msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:1483
+#: src/atbcmder/ui/main_window.py:1526
 msgid "[Semantic] %s $"
 msgstr ""
 
@@ -18338,7 +18338,7 @@ msgid ""
 "  pip install ebooklib PySide6-WebEngine"
 msgstr ""
 
-#: src/atbcmder/core/sync_dirs_workers.py:2261
+#: src/atbcmder/core/sync_dirs_workers.py:2309
 msgid "error"
 msgid_plural "errors"
 msgstr[0] ""
@@ -18374,7 +18374,7 @@ msgstr ""
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:223
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:226
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:229
-#: src/atbcmder/core/sync_dirs_workers.py:2258
+#: src/atbcmder/core/sync_dirs_workers.py:2306
 msgid "item"
 msgid_plural "items"
 msgstr[0] ""
@@ -18611,13 +18611,13 @@ msgstr ""
 msgid "✨ ATBCmder Pro Activated"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:419
-#: src/atbcmder/ui/connection_manager_dialog.py:531
+#: src/atbcmder/ui/connection_manager_dialog.py:293
+#: src/atbcmder/ui/connection_manager_dialog.py:405
 msgid "➕ New"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:425
-#: src/atbcmder/ui/connection_manager_dialog.py:533
+#: src/atbcmder/ui/connection_manager_dialog.py:299
+#: src/atbcmder/ui/connection_manager_dialog.py:407
 msgid "⧉ Duplicate"
 msgstr ""
 
@@ -18648,8 +18648,8 @@ msgstr ""
 msgid "🔄 Re-compare"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:432
-#: src/atbcmder/ui/connection_manager_dialog.py:535
+#: src/atbcmder/ui/connection_manager_dialog.py:306
+#: src/atbcmder/ui/connection_manager_dialog.py:409
 msgid "🗑 Delete"
 msgstr ""
 

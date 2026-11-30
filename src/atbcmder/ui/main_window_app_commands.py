@@ -61,14 +61,14 @@ class AppCommandsMixin:
         browser.setOpenExternalLinks(True)
 
         if sys.platform == "darwin":
-            nav_shortcuts = tr("Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)")
+            nav_shortcuts = tr("Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)")
             tab_shortcuts = tr("⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)")
             sel_shortcuts = tr("⌘A (all), ⌘⇧A (invert), Space (toggle)")
             arc_shortcuts = tr("⌥F5 (pack), ⌥F9 (extract)")
             tool_shortcuts = tr("⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)")
             cfg_shortcuts = tr("⌘, (Preferences), Save Settings, Save Position")
         else:
-            nav_shortcuts = tr("Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)")
+            nav_shortcuts = tr("Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)")
             tab_shortcuts = tr("Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)")
             sel_shortcuts = tr("Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)")
             arc_shortcuts = tr("Alt+F5 (pack), Alt+F9 (extract)")

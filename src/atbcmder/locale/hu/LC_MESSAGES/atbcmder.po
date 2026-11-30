@@ -12581,11 +12581,11 @@ msgstr "KÖVETÉS"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "A „%s” lap zárolva van. Tényleg be akarod zárni?"
 
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab (panelváltás), Ctrl+R (frissítés), Ctrl+D (kedvenc mappák)"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr "Tab (panelváltás), Ctrl+R (frissítés), Ctrl+D (kedvenc mappák)"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (panelváltás), ⌘R (frissítés), ⌘D (kedvenc mappák)"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab (panelváltás), ⌘R (frissítés), ⌘D (kedvenc mappák)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16711,3 +16711,11 @@ msgstr "Előbb jelenítse meg a mappafát a fájlok mellett: Megjelenítés > Fa
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "Algoritmus"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab (panelváltás), F9 / Ctrl+R (frissítés), Ctrl+D (kedvenc mappák)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (panelváltás), F9 / ⌘R (frissítés), ⌘D (kedvenc mappák)"

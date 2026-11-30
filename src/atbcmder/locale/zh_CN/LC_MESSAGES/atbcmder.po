@@ -12423,12 +12423,11 @@ msgstr "实时监听"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "标签页 '%s' 已锁定。确定要关闭吗？"
 
-#: src/atbcmder/ui/main_window.py:5501
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab (切换面板), Ctrl+R (刷新), Ctrl+D (路径收藏夹)"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr "Tab (切换面板), Ctrl+R (刷新), Ctrl+D (路径收藏夹)"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (切换面板), ⌘R (刷新), ⌘D (路径收藏夹)"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab (切换面板), ⌘R (刷新), ⌘D (路径收藏夹)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16140,3 +16139,11 @@ msgstr "请先在文件旁显示文件夹树：显示 > 树状视图 (分割)。
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "算法"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab (切换面板), F9 / Ctrl+R (刷新), Ctrl+D (路径收藏夹)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (切换面板), F9 / ⌘R (刷新), ⌘D (路径收藏夹)"

@@ -12586,11 +12586,11 @@ msgstr "ŚLEDZENIE"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "Zakładka '%s' jest zablokowana. Czy naprawdę chcesz to zamknąć?"
 
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab (przełącz panel), Ctrl+R (odśwież), Ctrl+D (ulubione katalogi)"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr "Tab (przełącz panel), Ctrl+R (odśwież), Ctrl+D (ulubione katalogi)"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (przełącz panel), ⌘R (odśwież), ⌘D (ulubione katalogi)"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab (przełącz panel), ⌘R (odśwież), ⌘D (ulubione katalogi)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16638,3 +16638,11 @@ msgstr "Najpierw pokaż drzewo folderów obok plików: Widok > Widok drzewa (pod
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "Algorytm"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab (przełącz panel), F9 / Ctrl+R (odśwież), Ctrl+D (ulubione katalogi)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (przełącz panel), F9 / ⌘R (odśwież), ⌘D (ulubione katalogi)"

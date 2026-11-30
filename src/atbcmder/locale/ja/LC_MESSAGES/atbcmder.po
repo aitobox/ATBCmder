@@ -12232,11 +12232,11 @@ msgstr "追従"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "タブ '%s' はロックされています。本当に閉じますか？"
 
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab（パネル切り替え）、Ctrl+R（更新）、Ctrl+D（お気に入りフォルダー）"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr "Tab（パネル切り替え）、Ctrl+R（更新）、Ctrl+D（お気に入りフォルダー）"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab（パネル切り替え）、⌘R（更新）、⌘D（お気に入りフォルダー）"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab（パネル切り替え）、⌘R（更新）、⌘D（お気に入りフォルダー）"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16178,3 +16178,11 @@ msgstr "先にファイルの横にフォルダツリーを表示してくださ
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "アルゴリズム"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab（パネル切り替え）、F9 / Ctrl+R（更新）、Ctrl+D（お気に入りフォルダー）"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab（パネル切り替え）、F9 / ⌘R（更新）、⌘D（お気に入りフォルダー）"

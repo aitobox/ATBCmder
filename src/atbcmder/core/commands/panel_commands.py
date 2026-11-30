@@ -8,7 +8,7 @@ from __future__ import annotations
 from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
-    ("cm_Refresh", "Refresh panel", ['Ctrl+R'], "Main", "view-refresh"),
+    ("cm_Refresh", "Refresh panel", ['F9', 'Ctrl+R'], "Main", "view-refresh"),
     ("cm_ChangeDir", "Change directory", [], "Main", ""),
     ("cm_Drives", "Show drive list", ['Alt+D'], "Main", "drive-harddisk"),
     ("cm_LeftOpenDrives", "Open drive list on left panel", ['Alt+F1'], "Main", "drive-harddisk"),

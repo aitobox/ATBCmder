@@ -168,7 +168,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_Refresh": TooltipData(
             title=tr("Refresh Panel"),
             description=tr("Reload current directory listing, file sizes, and storage information."),
-            shortcut=_shortcut("⌘R", "Ctrl+R"),
+            shortcut="F9",
             doc_url=f"{base_url}/docs/features#panels",
         ),
         "cm_FlatView": TooltipData(

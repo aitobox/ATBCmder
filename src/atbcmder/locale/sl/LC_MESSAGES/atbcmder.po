@@ -12532,11 +12532,11 @@ msgstr "SLEDENJE"
 msgid "Tab '%s' is locked. Do you really want to close it?"
 msgstr "Zavihek »%s« je zaklenjen. Ali ga res želite zapreti?"
 
-msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-msgstr "Tab (preklop plošče), Ctrl+R (osveži), Ctrl+D (priljubljene mape)"
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr "Tab (preklop plošče), Ctrl+R (osveži), Ctrl+D (priljubljene mape)"
 
-msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-msgstr "Tab (preklop plošče), ⌘R (osveži), ⌘D (priljubljene mape)"
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab (preklop plošče), ⌘R (osveži), ⌘D (priljubljene mape)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -16637,3 +16637,11 @@ msgstr "Najprej prikažite drevo map ob datotekah: Pokaži > Drevesni pogled (ra
 #: src/atbcmder/ui/hash_benchmark_dialog.py:78
 msgid "Algorithm"
 msgstr "Algoritem"
+
+#: src/atbcmder/ui/main_window_app_commands.py:71
+msgid "Tab (switch panel), F9 / Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab (preklop plošče), F9 / Ctrl+R (osveži), Ctrl+D (priljubljene mape)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:64
+msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (preklop plošče), F9 / ⌘R (osveži), ⌘D (priljubljene mape)"

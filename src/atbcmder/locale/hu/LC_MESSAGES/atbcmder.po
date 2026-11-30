@@ -16234,3 +16234,164 @@ msgstr "A rar nem található. A RAR-archívumok továbbra is kibonthatók; lét
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/rar/tar)"
 msgstr "Archívum (zip/7z/rar/tar)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:266
+msgid "A script with this name already exists, or the name is not valid."
+msgstr "Már van ilyen nevű parancsfájl, vagy a név érvénytelen."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:241
+msgid "Benchmark failed: %s"
+msgstr "A teljesítményteszt sikertelen: %s"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:244
+msgid "Benchmark finished."
+msgstr "A teljesítményteszt befejeződött."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:239
+msgid "Benchmark stopped. The test file was removed."
+msgstr "A teljesítményteszt leállt. A tesztfájl törölve."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:140
+msgid "Block size:"
+msgstr "Blokkméret:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is off."
+msgstr "A kis- és nagybetűket megkülönböztető rendezés kikapcsolva."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is on."
+msgstr "A kis- és nagybetűket megkülönböztető rendezés bekapcsolva."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:176
+msgid "Choose an existing local folder to test."
+msgstr "Válasszon egy létező helyi mappát a teszthez."
+
+#: src/atbcmder/ui/script_manager_dialog.py:305
+msgid "Could not move to the Trash: %s"
+msgstr "Nem sikerült a Kukába helyezni: %s"
+
+#: src/atbcmder/ui/main_window_scripts.py:63
+msgid "Could not read the script: %s"
+msgstr "A parancsfájl nem olvasható: %s"
+
+#: src/atbcmder/ui/main_window_menus.py:896
+msgid "Disk Benchmark..."
+msgstr "Lemez-benchmark..."
+
+#: src/atbcmder/ui/main_window_navigation.py:127
+msgid "Every Directory Hotlist entry points to an existing folder."
+msgstr "A Kedvenc mappák minden bejegyzése létező mappára mutat."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:137
+msgid "Folder:"
+msgstr "Mappa:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted first."
+msgstr "A mappák kerülnek előre."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted together with files."
+msgstr "A mappák a fájlokkal együtt rendeződnek."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Latency"
+msgstr "Késleltetés"
+
+#: src/atbcmder/ui/main_window_scripts.py:82
+msgid "Lua scripts (*.lua)"
+msgstr "Lua-parancsfájlok (*.lua)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:295
+msgid "Move the script \"%s\" to the Trash?"
+msgstr "Áthelyezi a(z) „%s” parancsfájlt a Kukába?"
+
+#: src/atbcmder/ui/main_window_network.py:177
+msgid "Network connections refreshed."
+msgstr "A hálózati kapcsolatok frissítve."
+
+#: src/atbcmder/ui/script_manager_dialog.py:210
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "New Script..."
+msgstr "Új parancsfájl..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:219
+msgid "No Lua scripts in %s yet."
+msgstr "Itt még nincs Lua-parancsfájl: %s"
+
+#: src/atbcmder/ui/main_window_network.py:193
+msgid "No active %s connections."
+msgstr "Nincs aktív %s-kapcsolat."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:182
+msgid "Not enough free space: the test needs about %s."
+msgstr "Nincs elég szabad hely: a tesztnek nagyjából %s kell."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:65
+msgid "Random read (4 KiB)"
+msgstr "Véletlenszerű olvasás (4 KiB)"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:66
+msgid "Random write (4 KiB)"
+msgstr "Véletlenszerű írás (4 KiB)"
+
+#: src/atbcmder/ui/main_window_navigation.py:145
+msgid "Removed the missing folders from the Directory Hotlist."
+msgstr "A már nem létező mappák törölve a Kedvenc mappák közül."
+
+#: src/atbcmder/ui/script_manager_dialog.py:77
+msgid "Running script..."
+msgstr "A parancsfájl fut..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:130
+msgid "Script Output"
+msgstr "A parancsfájl kimenete"
+
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "Script name:"
+msgstr "Parancsfájl neve:"
+
+#: src/atbcmder/ui/script_manager_dialog.py:208
+msgid ""
+"Scripts can read, change and delete your files. Run only scripts"
+" you trust."
+msgstr "A parancsfájlok olvashatják, módosíthatják és törölhetik a fájljait. Csak megbízható parancsfájlokat futtasson."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:64
+msgid "Sequential read"
+msgstr "Szekvenciális olvasás"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:63
+msgid "Sequential write"
+msgstr "Szekvenciális írás"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Speed"
+msgstr "Sebesség"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:139
+msgid "Test size:"
+msgstr "Tesztméret:"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:207
+msgid "Testing: %s"
+msgstr "Tesztelés: %s"
+
+#: src/atbcmder/ui/script_manager_dialog.py:132
+msgid "The script finished."
+msgstr "A parancsfájl befejeződött."
+
+#: src/atbcmder/ui/main_window.py:2723
+msgid "The source and target folders are the same."
+msgstr "A forrás- és a célmappa ugyanaz."
+
+#: src/atbcmder/ui/main_window_navigation.py:135
+msgid ""
+"These Directory Hotlist entries point to folders that no longer "
+"exist:\n\n%s\n\nRemove them?"
+msgstr "A Kedvenc mappák alábbi bejegyzései már nem létező mappákra mutatnak:\n\n%s\n\nTörli őket?"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:179
+msgid "This folder is read-only. Choose a folder you can write to."
+msgstr "Ez a mappa csak olvasható. Válasszon egy írható mappát."

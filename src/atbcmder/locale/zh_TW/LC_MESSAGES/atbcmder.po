@@ -15543,3 +15543,164 @@ msgstr "找不到 rar。仍可解壓縮 RAR 壓縮檔；若要建立，請安裝
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/rar/tar)"
 msgstr "封存壓縮檔 (zip/7z/rar/tar)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:266
+msgid "A script with this name already exists, or the name is not valid."
+msgstr "已有同名的指令碼，或名稱無效。"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:241
+msgid "Benchmark failed: %s"
+msgstr "效能評測失敗：%s"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:244
+msgid "Benchmark finished."
+msgstr "效能評測已完成。"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:239
+msgid "Benchmark stopped. The test file was removed."
+msgstr "效能評測已停止，測試檔案已刪除。"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:140
+msgid "Block size:"
+msgstr "區塊大小："
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is off."
+msgstr "已關閉區分大小寫排序。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is on."
+msgstr "已開啟區分大小寫排序。"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:176
+msgid "Choose an existing local folder to test."
+msgstr "請選擇一個存在的本機檔案夾進行測試。"
+
+#: src/atbcmder/ui/script_manager_dialog.py:305
+msgid "Could not move to the Trash: %s"
+msgstr "無法移到垃圾桶：%s"
+
+#: src/atbcmder/ui/main_window_scripts.py:63
+msgid "Could not read the script: %s"
+msgstr "無法讀取指令碼：%s"
+
+#: src/atbcmder/ui/main_window_menus.py:896
+msgid "Disk Benchmark..."
+msgstr "磁碟效能評測..."
+
+#: src/atbcmder/ui/main_window_navigation.py:127
+msgid "Every Directory Hotlist entry points to an existing folder."
+msgstr "常用目錄中的每一項都指向存在的檔案夾。"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:137
+msgid "Folder:"
+msgstr "檔案夾："
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted first."
+msgstr "檔案夾排在最前面。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted together with files."
+msgstr "檔案夾與檔案混合排序。"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Latency"
+msgstr "延遲"
+
+#: src/atbcmder/ui/main_window_scripts.py:82
+msgid "Lua scripts (*.lua)"
+msgstr "Lua 指令碼 (*.lua)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:295
+msgid "Move the script \"%s\" to the Trash?"
+msgstr "要將指令碼「%s」移到垃圾桶嗎？"
+
+#: src/atbcmder/ui/main_window_network.py:177
+msgid "Network connections refreshed."
+msgstr "網路連線已重新整理。"
+
+#: src/atbcmder/ui/script_manager_dialog.py:210
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "New Script..."
+msgstr "新增指令碼..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:219
+msgid "No Lua scripts in %s yet."
+msgstr "%s 中還沒有 Lua 指令碼。"
+
+#: src/atbcmder/ui/main_window_network.py:193
+msgid "No active %s connections."
+msgstr "沒有作用中的 %s 連線。"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:182
+msgid "Not enough free space: the test needs about %s."
+msgstr "可用空間不足：測試大約需要 %s。"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:65
+msgid "Random read (4 KiB)"
+msgstr "隨機讀取 (4 KiB)"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:66
+msgid "Random write (4 KiB)"
+msgstr "隨機寫入 (4 KiB)"
+
+#: src/atbcmder/ui/main_window_navigation.py:145
+msgid "Removed the missing folders from the Directory Hotlist."
+msgstr "已從常用目錄中移除失效的檔案夾。"
+
+#: src/atbcmder/ui/script_manager_dialog.py:77
+msgid "Running script..."
+msgstr "正在執行指令碼..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:130
+msgid "Script Output"
+msgstr "指令碼輸出"
+
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "Script name:"
+msgstr "指令碼名稱："
+
+#: src/atbcmder/ui/script_manager_dialog.py:208
+msgid ""
+"Scripts can read, change and delete your files. Run only scripts"
+" you trust."
+msgstr "指令碼可以讀取、修改和刪除您的檔案。請只執行您信任的指令碼。"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:64
+msgid "Sequential read"
+msgstr "循序讀取"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:63
+msgid "Sequential write"
+msgstr "循序寫入"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Speed"
+msgstr "速度"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:139
+msgid "Test size:"
+msgstr "測試大小："
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:207
+msgid "Testing: %s"
+msgstr "正在測試：%s"
+
+#: src/atbcmder/ui/script_manager_dialog.py:132
+msgid "The script finished."
+msgstr "指令碼已執行完畢。"
+
+#: src/atbcmder/ui/main_window.py:2723
+msgid "The source and target folders are the same."
+msgstr "來源與目標檔案夾相同。"
+
+#: src/atbcmder/ui/main_window_navigation.py:135
+msgid ""
+"These Directory Hotlist entries point to folders that no longer "
+"exist:\n\n%s\n\nRemove them?"
+msgstr "以下常用目錄項目指向的檔案夾已不存在：\n\n%s\n\n要移除它們嗎？"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:179
+msgid "This folder is read-only. Choose a folder you can write to."
+msgstr "此檔案夾為唯讀。請選擇一個可寫入的檔案夾。"

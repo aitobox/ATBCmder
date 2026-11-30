@@ -16257,3 +16257,164 @@ msgstr "rar не е намерена. RAR архивите все още мог�
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/rar/tar)"
 msgstr "Архив (zip/7z/rar/tar)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:266
+msgid "A script with this name already exists, or the name is not valid."
+msgstr "Вече има скрипт с това име или името е невалидно."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:241
+msgid "Benchmark failed: %s"
+msgstr "Бенчмаркът е неуспешен: %s"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:244
+msgid "Benchmark finished."
+msgstr "Бенчмаркът приключи."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:239
+msgid "Benchmark stopped. The test file was removed."
+msgstr "Бенчмаркът е спрян. Тестовият файл е изтрит."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:140
+msgid "Block size:"
+msgstr "Размер на блока:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is off."
+msgstr "Сортирането с различаване на главни и малки букви е изключено."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is on."
+msgstr "Сортирането с различаване на главни и малки букви е включено."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:176
+msgid "Choose an existing local folder to test."
+msgstr "Изберете съществуваща локална папка за теста."
+
+#: src/atbcmder/ui/script_manager_dialog.py:305
+msgid "Could not move to the Trash: %s"
+msgstr "Неуспешно преместване в Кошчето: %s"
+
+#: src/atbcmder/ui/main_window_scripts.py:63
+msgid "Could not read the script: %s"
+msgstr "Скриптът не може да бъде прочетен: %s"
+
+#: src/atbcmder/ui/main_window_menus.py:896
+msgid "Disk Benchmark..."
+msgstr "Дисков бенчмарк..."
+
+#: src/atbcmder/ui/main_window_navigation.py:127
+msgid "Every Directory Hotlist entry points to an existing folder."
+msgstr "Всички записи в „Бързодостъпни папки“ сочат към съществуващи папки."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:137
+msgid "Folder:"
+msgstr "Папка:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted first."
+msgstr "Папките се подреждат първи."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted together with files."
+msgstr "Папките се подреждат заедно с файловете."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Latency"
+msgstr "Закъснение"
+
+#: src/atbcmder/ui/main_window_scripts.py:82
+msgid "Lua scripts (*.lua)"
+msgstr "Скриптове на Lua (*.lua)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:295
+msgid "Move the script \"%s\" to the Trash?"
+msgstr "Да се премести ли скриптът „%s“ в Кошчето?"
+
+#: src/atbcmder/ui/main_window_network.py:177
+msgid "Network connections refreshed."
+msgstr "Мрежовите връзки са опреснени."
+
+#: src/atbcmder/ui/script_manager_dialog.py:210
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "New Script..."
+msgstr "Нов скрипт..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:219
+msgid "No Lua scripts in %s yet."
+msgstr "В %s все още няма скриптове на Lua."
+
+#: src/atbcmder/ui/main_window_network.py:193
+msgid "No active %s connections."
+msgstr "Няма активни връзки %s."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:182
+msgid "Not enough free space: the test needs about %s."
+msgstr "Няма достатъчно свободно място: тестът изисква около %s."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:65
+msgid "Random read (4 KiB)"
+msgstr "Произволно четене (4 KiB)"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:66
+msgid "Random write (4 KiB)"
+msgstr "Произволен запис (4 KiB)"
+
+#: src/atbcmder/ui/main_window_navigation.py:145
+msgid "Removed the missing folders from the Directory Hotlist."
+msgstr "Несъществуващите папки са премахнати от „Бързодостъпни папки“."
+
+#: src/atbcmder/ui/script_manager_dialog.py:77
+msgid "Running script..."
+msgstr "Изпълнява се скрипт..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:130
+msgid "Script Output"
+msgstr "Изход от скрипта"
+
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "Script name:"
+msgstr "Име на скрипта:"
+
+#: src/atbcmder/ui/script_manager_dialog.py:208
+msgid ""
+"Scripts can read, change and delete your files. Run only scripts"
+" you trust."
+msgstr "Скриптовете могат да четат, променят и изтриват файловете ви. Изпълнявайте само скриптове, на които имате доверие."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:64
+msgid "Sequential read"
+msgstr "Последователно четене"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:63
+msgid "Sequential write"
+msgstr "Последователен запис"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Speed"
+msgstr "Скорост"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:139
+msgid "Test size:"
+msgstr "Размер на теста:"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:207
+msgid "Testing: %s"
+msgstr "Тества се: %s"
+
+#: src/atbcmder/ui/script_manager_dialog.py:132
+msgid "The script finished."
+msgstr "Скриптът приключи."
+
+#: src/atbcmder/ui/main_window.py:2723
+msgid "The source and target folders are the same."
+msgstr "Изходната и целевата папка са една и съща."
+
+#: src/atbcmder/ui/main_window_navigation.py:135
+msgid ""
+"These Directory Hotlist entries point to folders that no longer "
+"exist:\n\n%s\n\nRemove them?"
+msgstr "Тези записи в „Бързодостъпни папки“ сочат към папки, които вече не съществуват:\n\n%s\n\nДа се премахнат ли?"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:179
+msgid "This folder is read-only. Choose a folder you can write to."
+msgstr "Тази папка е само за четене. Изберете папка, в която можете да записвате."

@@ -128,7 +128,7 @@ class PdfPropertiesDialog(QDialog):
         if doc and page_count > 0:
             try:
                 page_point_size = doc.pagePointSize(0)
-            except Exception as exc:
+            except Exception as exc:  # Page size shows as a dash.
                 logger.debug("Failed to read PDF page point size: %s", exc)
 
         def _size_text() -> str:
@@ -139,7 +139,7 @@ class PdfPropertiesDialog(QDialog):
                 return "—"
             try:
                 return _format_page_size(page_point_size)
-            except Exception:
+            except Exception:  # Page size shows as a dash.
                 return "—"
 
         protected = bool(doc and doc.password())
@@ -192,7 +192,7 @@ class PdfPropertiesDialog(QDialog):
             if isinstance(val, (QDateTime, QDate)):
                 return val.toString(Qt.DateFormat.ISODate) if val.isValid() else ""
             return str(val)
-        except Exception:
+        except Exception:  # Field shows as blank.
             return ""
 
     def _add_readonly_row(

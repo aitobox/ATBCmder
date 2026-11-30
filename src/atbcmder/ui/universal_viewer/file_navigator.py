@@ -78,7 +78,7 @@ class ViewerFileNavigator:
                 try:
                     if os.path.isfile(full_path):
                         files.append(full_path)
-                except OSError:
+                except OSError:  # Unreadable entry: leave it out of navigation.
                     continue
 
             files.sort(key=lambda p: _natural_sort_key(os.path.basename(p)))

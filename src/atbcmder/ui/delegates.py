@@ -330,7 +330,7 @@ class MacComboBoxDelegate(QStyledItemDelegate):
             from ..core.theme_manager import ThemeManager
             if ThemeManager.instance().is_dark():
                 is_dark = True
-        except Exception as exc:
+        except Exception as exc:  # Theme lookup is cosmetic; fall back to the light palette.
             logger.debug("ThemeManager dark check failed: %s", exc)
         if not is_dark and option.widget:
             is_dark = option.widget.palette().color(QPalette.ColorRole.Base).lightness() < 128

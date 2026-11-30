@@ -88,7 +88,7 @@ class MacSegmentedControl(QWidget):
             from ..core.theme_manager import ThemeManager
             if ThemeManager.instance().is_dark():
                 return True
-        except Exception as exc:
+        except Exception as exc:  # Theme lookup is cosmetic; fall back to the light palette.
             logger.debug("ThemeManager dark check failed: %s", exc)
         return self.palette().color(QPalette.ColorRole.Base).lightness() < 128
 

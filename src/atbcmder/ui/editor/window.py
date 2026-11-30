@@ -676,7 +676,7 @@ class EditorWindow(QMainWindow):
         try:
             if os.path.exists(actual_target):
                 orig_mode = os.stat(actual_target).st_mode & 0o777
-        except OSError:
+        except OSError:  # Mode is optional; the saved file keeps default permissions.
             pass
 
         tmp_path: str | None = None
@@ -1441,7 +1441,7 @@ class EditorWindow(QMainWindow):
         if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
             try:
                 self._unsubscribe_i18n()
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 _log.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
         manager = getattr(self, "_theme_manager", None)

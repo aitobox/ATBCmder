@@ -473,7 +473,7 @@ class UninstallPanel(QDialog):
             delete_thread_when_finished(worker)
         try:
             AtbSysBridge.instance().cancel_uninstall()
-        except Exception as exc:
+        except Exception as exc:  # Best-effort teardown; nothing left to clean up.
             logger.debug("Failed to cancel uninstall on close: %s", exc)
         if self._theme_connected:
             self._theme_connected = False
@@ -624,7 +624,7 @@ class UninstallPanel(QDialog):
         bridge = AtbSysBridge.instance()
         try:
             bridge.cancel_uninstall()
-        except Exception as exc:
+        except Exception as exc:  # No previous preview to cancel.
             logger.debug("Failed to cancel previous uninstall preview: %s", exc)
 
         if app.path and os.path.exists(app.path) and app.path.endswith(".app"):

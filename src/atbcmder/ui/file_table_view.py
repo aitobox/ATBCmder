@@ -323,7 +323,7 @@ class FileTableView(QTableView):
             cs = self._cfg.clipboard_service
             if cs:
                 cs.clipboard_changed.connect(self.viewport().update)
-        except Exception as exc:
+        except Exception as exc:  # Cut-state repaint is cosmetic; items still paste correctly.
             logger.debug("Failed to connect clipboard_changed signal: %s", exc)
 
         # Detect manual user drags to auto-disable auto-fit and persist widths.

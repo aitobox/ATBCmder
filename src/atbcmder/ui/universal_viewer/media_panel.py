@@ -46,7 +46,7 @@ def _media_is_dark() -> bool:
     try:
         from atbcmder.core.theme_manager import ThemeManager
         return ThemeManager.instance().is_dark()
-    except Exception:
+    except Exception:  # Theme lookup is cosmetic; fall back to the light palette.
         return False
 
 
@@ -229,7 +229,7 @@ class AudioWidget(QWidget):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
@@ -398,7 +398,7 @@ class AudioWidget(QWidget):
                     self.cover_label.setPixmap(pixmap)
                     self.cover_label.setText("")
                     self.apply_theme()
-        except Exception as exc:
+        except Exception as exc:  # Cover art is optional; the default cover stays.
             logger.debug("Failed to extract media cover art: %s", exc)
 
 
@@ -518,7 +518,7 @@ class MediaPanel(BaseViewerPanel):
                 self.player.stop()
                 self.show_hud("⚠️", safe_tr("Skipped special file '%s': not a regular file", filepath))
                 return
-        except OSError:
+        except OSError:  # Let the player report its own load error.
             pass
 
         ext = os.path.splitext(self.filepath)[1].lower()

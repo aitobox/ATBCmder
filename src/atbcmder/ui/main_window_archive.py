@@ -110,7 +110,7 @@ class ArchiveMixin:
                 val = dialog.progress_bar.value()
                 if isinstance(val, int):
                     initial_pct = max(0, min(100, val))
-            except Exception as exc:
+            except Exception as exc:  # Progress starts at 0 instead.
                 logger.debug("Failed to read archive progress bar value: %s", exc)
 
         container = QWidget(self.right_panel)

@@ -150,7 +150,7 @@ class SplitWorker(QThread):
                     mode = 0o644
                     try:
                         mode = stat.S_IMODE(os.stat(part_path).st_mode)
-                    except OSError:
+                    except OSError:  # Keep the default 0o644 mode.
                         pass
                     try:
                         os.chmod(tmp_path, mode)
@@ -452,7 +452,7 @@ class SplitLinkDialog(QDialog):
             return None
         try:
             st = os.stat(input_file)
-        except OSError:
+        except OSError:  # Missing input: no existing parts to report.
             return None
         if not stat.S_ISREG(st.st_mode) or st.st_size <= 0:
             return None
@@ -465,7 +465,7 @@ class SplitLinkDialog(QDialog):
         prefix_lower = prefix.lower()
         try:
             entries = os.listdir(output_dest)
-        except OSError:
+        except OSError:  # Unlistable output dir: no existing parts to report.
             return None
 
         lowest_num: int | None = None

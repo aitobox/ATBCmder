@@ -323,7 +323,7 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None, size: 
                 fallback = generate_fallback_icon(command_id, size)
                 if not fallback.isNull():
                     return fallback
-        except Exception as exc:
+        except Exception as exc:  # Caller falls back to an empty icon.
             logger.debug("Fallback icon generation failed for %s: %s", command_id, exc)
 
     return QIcon()
@@ -497,7 +497,7 @@ def get_tray_icon() -> QIcon:
             palette = QGuiApplication.palette()
             if palette.windowText().color().lightness() > 128:
                 is_dark_theme = True
-        except Exception as exc:
+        except Exception as exc:  # Assume light theme.
             logger.debug("Failed to read QGuiApplication palette: %s", exc)
 
     # Order candidates: prefer dedicated monochrome tray_icon SVG/PNG

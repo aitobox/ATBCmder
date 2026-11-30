@@ -71,7 +71,7 @@ def _classify_local_path(target: str) -> tuple[str, str]:
         os.stat(target)
     except PermissionError:
         return ("permission", target)
-    except OSError:
+    except OSError:  # Any other stat failure means the target is unreachable.
         return ("missing", target)
     return ("missing", target)
 
@@ -607,7 +607,7 @@ class FilePanel(QWidget):
                             vol_info.detail_name,
                             Qt.ItemDataRole.UserRole + 2,
                         )
-            except OSError:
+            except OSError:  # Volume vanished mid-listing; skip it.
                 pass
 
         try:
@@ -633,7 +633,7 @@ class FilePanel(QWidget):
                         Qt.ItemDataRole.ToolTipRole,
                     )
         except Exception as exc:
-            logger.debug("Failed to populate cloud drives in drive combo: %s", exc)
+            logger.warning("Failed to populate cloud drives in drive combo: %s", exc)
 
         try:
             from ..vfs.connection_manager import ConnectionManager
@@ -651,7 +651,7 @@ class FilePanel(QWidget):
                     Qt.ItemDataRole.UserRole + 2,
                 )
         except Exception as exc:
-            logger.debug("Failed to populate volumes in drive combo: %s", exc)
+            logger.warning("Failed to populate volumes in drive combo: %s", exc)
             
         self.drive_combo.blockSignals(False)
         self.drive_combo.updateGeometry()
@@ -1491,7 +1491,7 @@ class FilePanel(QWidget):
                 return get_symbol_icon("home", size=16)
             if norm in ("/", os.path.abspath(os.sep)):
                 return get_symbol_icon("root", size=16)
-        except Exception as exc:
+        except Exception as exc:  # Generic folder icon below is a fine fallback.
             logger.debug("Failed to resolve icon for path %r: %s", path, exc)
         return get_symbol_icon("folder", size=16)
 

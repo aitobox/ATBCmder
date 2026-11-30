@@ -1258,7 +1258,7 @@ class MainWindow(
                     invalidate_icon_cache()
                     from ..core.fs_model import _icon_cache_clear
                     _icon_cache_clear()
-                except Exception as exc:
+                except Exception as exc:  # Stale icons refresh on the next repaint.
                     logger.debug("Failed to invalidate icon cache on PaletteChange: %s", exc)
                 if ThemeManager.instance().get_theme() != "stylish":
                     QTimer.singleShot(0, self.populate_toolbar)
@@ -3008,7 +3008,7 @@ class MainWindow(
             has_sessions = bool(list(VFSSessionCache.iter_session_items()))
             if hasattr(self, "act_net_disconnect"):
                 self.act_net_disconnect.setEnabled(is_network or has_sessions)
-        except Exception as exc:
+        except Exception as exc:  # Menu enablement is cosmetic; the command re-checks state.
             logger.debug("Failed to update network menu state: %s", exc)
 
     def cmd_NetworkDisconnect(self) -> None:
@@ -3433,7 +3433,7 @@ class MainWindow(
         try:
             from atbcmder.vfs.vfs_manager import VFSManager
             VFSManager.get_instance().clear_cache()
-        except Exception as e:
+        except Exception as e:  # Process is exiting; the cache dies with it.
             logger.debug(f"Failed to clear VFS cache on exit: {e}")
 
         self._cfg.set("panels", "left_path", self.left_panel.current_model().current_path)
@@ -3468,7 +3468,7 @@ class MainWindow(
         if hasattr(self, "_i18n_unsub") and callable(self._i18n_unsub):
             try:
                 self._i18n_unsub()
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 logger.debug("Failed to unsubscribe i18n on close: %s", exc)
         app = QApplication.instance()
         if app is not None:
@@ -3498,7 +3498,7 @@ class MainWindow(
         try:
             from atbcmder.core.atbsys.bridge import AtbSysBridge
             AtbSysBridge.instance().stop_all()
-        except Exception as e:
+        except Exception as e:  # Process is exiting; bridge workers die with it.
             logger.debug("Failed to stop AtbSysBridge on exit: %s", e)
 
         for attr in ("_system_status_panel", "_disk_analyze_panel", "_clean_panel"):

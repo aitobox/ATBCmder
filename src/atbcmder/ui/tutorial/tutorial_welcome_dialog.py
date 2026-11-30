@@ -57,7 +57,7 @@ class TutorialWelcomeDialog(QDialog):
             from atbcmder.core.theme_manager import ThemeManager
 
             ThemeManager.instance().theme_changed.connect(self._apply_theme_style)
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
         # Apply initial theme styling
@@ -177,7 +177,7 @@ class TutorialWelcomeDialog(QDialog):
 
             if ThemeManager.instance().is_dark():
                 return True
-        except Exception as exc:
+        except Exception as exc:  # Theme lookup is cosmetic; fall back to the light palette.
             logger.debug("ThemeManager dark check failed: %s", exc)
         return self.palette().window().color().lightness() < 128
 
@@ -363,7 +363,7 @@ class TutorialWelcomeDialog(QDialog):
             from atbcmder.core.theme_manager import ThemeManager
 
             safe_disconnect(ThemeManager.instance().theme_changed, self._apply_theme_style)
-        except Exception as exc:
+        except Exception as exc:  # Best-effort teardown; nothing left to clean up.
             logger.debug("Failed to disconnect ThemeManager.theme_changed: %s", exc)
 
     def accept(self) -> None:

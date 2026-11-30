@@ -525,7 +525,7 @@ def _cmd_desc(cmd: str) -> str:
         info = get_registry().get_info(cmd)
         if info and info.description:
             return tr(info.description)  # i18n: dynamic
-    except Exception as exc:
+    except Exception as exc:  # Falls back to the raw command name.
         logger.debug("Registry description lookup failed for %s: %s", cmd, exc)
 
     if cmd.startswith("cm_"):

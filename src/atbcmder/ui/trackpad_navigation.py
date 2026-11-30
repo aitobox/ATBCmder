@@ -79,12 +79,12 @@ class TrackpadNavigationFilter(QObject):
                 pt = event.delta()
                 if hasattr(pt, "x"):
                     dx = float(pt.x())
-            except Exception as exc:
+            except Exception as exc:  # Event lacks a delta; try value() next.
                 logger.debug("Failed to read native gesture delta: %s", exc)
         if dx == 0.0 and hasattr(event, "value"):
             try:
                 dx = float(event.value())
-            except Exception as exc:
+            except Exception as exc:  # No usable delta; the gesture is ignored.
                 logger.debug("Failed to read native gesture value: %s", exc)
 
         if dx == 0.0:

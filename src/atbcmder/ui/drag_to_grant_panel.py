@@ -85,7 +85,7 @@ class DragToGrantPanel(QObject):
         try:
             from ..platform.macos_native_drag_panel import hide_native_panel
             hide_native_panel()
-        except Exception as exc:
+        except Exception as exc:  # Panel may already be gone; hiding is best-effort.
             logger.debug("Failed to hide native drag panel: %s", exc)
 
     def close(self) -> None:
@@ -106,7 +106,7 @@ class DragToGrantPanel(QObject):
                     on_drag_started=self._on_drag_started,
                     on_dismissed=self._on_dismissed,
                 )
-        except Exception as exc:
+        except Exception as exc:  # Re-raising the panel is cosmetic; the poll timer keeps running.
             logger.debug("Failed to re-raise native drag panel: %s", exc)
 
     def _on_drag_started(self) -> None:
@@ -129,7 +129,7 @@ class DragToGrantPanel(QObject):
             try:
                 from ..platform.macos_native_drag_panel import hide_native_panel
                 hide_native_panel()
-            except Exception as exc:
+            except Exception as exc:  # Panel may already be gone; access was granted regardless.
                 logger.debug("Failed to hide native drag panel after grant: %s", exc)
             self.granted.emit()
         elif self._poll_count >= self._POLL_MAX:

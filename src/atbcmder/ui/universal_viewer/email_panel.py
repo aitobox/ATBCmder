@@ -42,7 +42,7 @@ def _decode_header_str(raw_header: Optional[str]) -> str:
         return ""
     try:
         return str(make_header(decode_header(raw_header)))
-    except Exception:
+    except Exception:  # Malformed header: show it raw.
         return str(raw_header)
 
 
@@ -73,7 +73,7 @@ def _panel_is_dark() -> bool:
     try:
         from atbcmder.core.theme_manager import ThemeManager
         return ThemeManager.instance().is_dark()
-    except Exception:
+    except Exception:  # Theme lookup is cosmetic; fall back to the light palette.
         return False
 
 
@@ -155,7 +155,7 @@ class EmailPanel(BaseViewerPanel):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             _log.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _setup_ui(self) -> None:

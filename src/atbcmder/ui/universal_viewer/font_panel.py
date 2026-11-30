@@ -363,7 +363,7 @@ class FontPanel(BaseViewerPanel):
         if self._font_id >= 0:
             try:
                 QFontDatabase.removeApplicationFont(self._font_id)
-            except Exception as exc:
+            except Exception as exc:  # Font already unregistered.
                 _log.debug("Failed to remove application font %s: %s", self._font_id, exc)
             self._font_id = -1
             self._font_family = ""

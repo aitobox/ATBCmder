@@ -121,7 +121,7 @@ class DragPayloadHelper:
                     if os.path.isdir(full_path) and full_path != current_root:
                         # Previous runs' caches can be large; purge them off the startup path.
                         _remove_tree_in_background(full_path)
-        except Exception as exc:
+        except Exception as exc:  # Stale cache purge is opportunistic; retried next launch.
             logger.debug("Failed to clean stale drag temp dirs: %s", exc)
 
     @classmethod

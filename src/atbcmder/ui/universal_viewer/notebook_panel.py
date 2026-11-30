@@ -38,7 +38,7 @@ def _notebook_is_dark() -> bool:
     try:
         from atbcmder.core.theme_manager import ThemeManager
         return ThemeManager.instance().is_dark()
-    except Exception:
+    except Exception:  # Theme lookup is cosmetic; fall back to the light palette.
         return False
 
 
@@ -245,7 +245,7 @@ def _highlight_code(code_str: str, lang: str = "python") -> str:
         lexer = get_lexer_by_name(lang, stripall=True)
         formatter = HtmlFormatter(nowrap=True)
         return pygments.highlight(code_str, lexer, formatter)
-    except Exception:
+    except Exception:  # Unknown language: show the code unhighlighted.
         return html.escape(code_str)
 
 
@@ -270,7 +270,7 @@ class NotebookPanel(BaseViewerPanel):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             _log.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _setup_ui(self) -> None:
@@ -538,7 +538,7 @@ class NotebookPanel(BaseViewerPanel):
                 src,
                 extensions=["extra", "tables", "fenced_code"],
             )
-        except Exception:
+        except Exception:  # No markdown module or bad input: show plain text.
             return f"<p>{html.escape(src).replace(chr(10), '<br/>')}</p>"
 
     def _render_code_cell(self, cell: dict[str, Any], lang: str) -> str:

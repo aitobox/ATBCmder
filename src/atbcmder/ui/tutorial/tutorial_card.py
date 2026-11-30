@@ -76,7 +76,7 @@ class TutorialCard(QFrame):
 
             ThemeManager.instance().theme_changed.connect(self._apply_theme_style)
             self._theme_connected = True
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
         # Apply initial theme styling
@@ -177,7 +177,7 @@ class TutorialCard(QFrame):
 
             if ThemeManager.instance().is_dark():
                 return True
-        except Exception as exc:
+        except Exception as exc:  # Theme lookup is cosmetic; fall back to the light palette.
             logger.debug("ThemeManager dark check failed: %s", exc)
         return self.palette().window().color().lightness() < 128
 
@@ -448,7 +448,7 @@ class TutorialCard(QFrame):
                         else:
                             self.shortcut_badge.setText("")
                             self.shortcut_badge.setVisible(False)
-            except Exception as exc:
+            except Exception as exc:  # Badge keeps its previous text.
                 logger.debug("Failed to resolve tutorial shortcut badge: %s", exc)
 
         if self._total_steps > 0:
@@ -489,7 +489,7 @@ class TutorialCard(QFrame):
         if self._unsubscribe_i18n:
             try:
                 self._unsubscribe_i18n()
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 logger.debug("Failed to unsubscribe tutorial card i18n listener: %s", exc)
             self._unsubscribe_i18n = None
         if self._theme_connected:
@@ -497,7 +497,7 @@ class TutorialCard(QFrame):
                 from atbcmder.core.theme_manager import ThemeManager
 
                 ThemeManager.instance().theme_changed.disconnect(self._apply_theme_style)
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 logger.debug("Failed to disconnect tutorial card theme listener: %s", exc)
             self._theme_connected = False
 

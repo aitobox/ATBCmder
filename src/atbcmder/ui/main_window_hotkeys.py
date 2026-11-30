@@ -339,7 +339,7 @@ def _load_pynput_hotkeys() -> type | None:
 
             _pud.keycode_context = _safe_keycode_context
             _pkd.keycode_context = _safe_keycode_context
-        except Exception as e:  # Workaround patch only; pynput still works without it.
+        except Exception as e:  # Optional workaround; pynput keeps its stock keycode_context.
             logger.debug("Failed to patch Darwin keycode_context: %s", e)
 
     class _PlatformGlobalHotKeys(pynput_keyboard.GlobalHotKeys):

@@ -119,14 +119,14 @@ _Last verified against the source tree on 2026-11-24 (Batch 6). The `## Status` 
 ### 🟡 Partial
 | Task | Gap |
 |------|-----|
-| 04 command system | 583 `cm_*` commands registered, 347 bound to handlers, 236 still stubs (count with `get_registry()._commands` after building `MainWindow`). |
-| 05 Lua scripting | Engine exists in `scripting/`; sandbox and timeout hardened in 2.8.0 (#207); no UI entry point yet (`cm_ScriptManager` is a stub). |
+| 04 command system | 472 `cm_*` commands registered, 448 bound to handlers, 24 still stubs, each tracked by #347–#352 (count with `get_registry()._commands` after building `MainWindow`). Epic #318 aliased, implemented or dropped the placeholder IDs; decisions are in `docs/tasks/31_stub_command_triage.md`. |
+| 05 Lua scripting | Engine in `scripting/` (sandbox and timeout hardened in 2.8.0, #207); Script Manager dialog and cm_RunScript/cm_EditScript/cm_ExecuteScript shipped in #324. Not done: Scripts context submenu, per-script hotkeys, auto-trigger scripts. |
 | 15 custom columns | Column visibility and order shipped in 2.8.0 (epic #214) plus the header menu in 3.0.0 (#269); named presets, WDX columns, the column editor dialog and per-directory auto-switch are still missing. |
 | 18 path autocomplete | Command line has semantic completion; the path bar has no path completion yet. |
 | 22–30 menu/command groups | Mixed; many listed commands are among the stubs above. Per-command tables are in each task file. |
 
 ### 🔴 Not Implemented
-- 12 disk benchmark (`cm_DiskBenchmark` is a stub).
+- None of the numbered tasks. 12 disk benchmark shipped in #325 without saving or comparing results.
 
 ## Task Implementation Pattern
 

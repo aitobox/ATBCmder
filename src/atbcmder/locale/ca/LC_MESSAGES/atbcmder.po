@@ -16267,3 +16267,164 @@ msgstr "No s'ha trobat rar. Els arxius RAR es poden continuar extraient; per cre
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/rar/tar)"
 msgstr "Arxiu (zip/7z/rar/tar)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:266
+msgid "A script with this name already exists, or the name is not valid."
+msgstr "Ja hi ha un script amb aquest nom, o el nom no és vàlid."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:241
+msgid "Benchmark failed: %s"
+msgstr "La prova de rendiment ha fallat: %s"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:244
+msgid "Benchmark finished."
+msgstr "Prova de rendiment acabada."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:239
+msgid "Benchmark stopped. The test file was removed."
+msgstr "Prova de rendiment aturada. S’ha suprimit el fitxer de prova."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:140
+msgid "Block size:"
+msgstr "Mida del bloc:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is off."
+msgstr "Ordenació que distingeix majúscules desactivada."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is on."
+msgstr "Ordenació que distingeix majúscules activada."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:176
+msgid "Choose an existing local folder to test."
+msgstr "Trieu una carpeta local existent per a la prova."
+
+#: src/atbcmder/ui/script_manager_dialog.py:305
+msgid "Could not move to the Trash: %s"
+msgstr "No s’ha pogut moure a la Paperera: %s"
+
+#: src/atbcmder/ui/main_window_scripts.py:63
+msgid "Could not read the script: %s"
+msgstr "No s’ha pogut llegir l’script: %s"
+
+#: src/atbcmder/ui/main_window_menus.py:896
+msgid "Disk Benchmark..."
+msgstr "Benchmark de disc..."
+
+#: src/atbcmder/ui/main_window_navigation.py:127
+msgid "Every Directory Hotlist entry points to an existing folder."
+msgstr "Totes les entrades de Carpetes preferides apunten a carpetes existents."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:137
+msgid "Folder:"
+msgstr "Carpeta:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted first."
+msgstr "Les carpetes s’ordenen primer."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted together with files."
+msgstr "Les carpetes s’ordenen juntament amb els fitxers."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Latency"
+msgstr "Latència"
+
+#: src/atbcmder/ui/main_window_scripts.py:82
+msgid "Lua scripts (*.lua)"
+msgstr "Scripts Lua (*.lua)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:295
+msgid "Move the script \"%s\" to the Trash?"
+msgstr "Voleu moure l’script «%s» a la Paperera?"
+
+#: src/atbcmder/ui/main_window_network.py:177
+msgid "Network connections refreshed."
+msgstr "S’han actualitzat les connexions de xarxa."
+
+#: src/atbcmder/ui/script_manager_dialog.py:210
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "New Script..."
+msgstr "Script nou..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:219
+msgid "No Lua scripts in %s yet."
+msgstr "Encara no hi ha cap script Lua a %s."
+
+#: src/atbcmder/ui/main_window_network.py:193
+msgid "No active %s connections."
+msgstr "No hi ha cap connexió %s activa."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:182
+msgid "Not enough free space: the test needs about %s."
+msgstr "No hi ha prou espai lliure: la prova necessita uns %s."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:65
+msgid "Random read (4 KiB)"
+msgstr "Lectura aleatòria (4 KiB)"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:66
+msgid "Random write (4 KiB)"
+msgstr "Escriptura aleatòria (4 KiB)"
+
+#: src/atbcmder/ui/main_window_navigation.py:145
+msgid "Removed the missing folders from the Directory Hotlist."
+msgstr "S’han tret de Carpetes preferides les carpetes que ja no existeixen."
+
+#: src/atbcmder/ui/script_manager_dialog.py:77
+msgid "Running script..."
+msgstr "S’està executant l’script..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:130
+msgid "Script Output"
+msgstr "Sortida de l’script"
+
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "Script name:"
+msgstr "Nom de l’script:"
+
+#: src/atbcmder/ui/script_manager_dialog.py:208
+msgid ""
+"Scripts can read, change and delete your files. Run only scripts"
+" you trust."
+msgstr "Els scripts poden llegir, canviar i suprimir els vostres fitxers. Executeu només scripts de confiança."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:64
+msgid "Sequential read"
+msgstr "Lectura seqüencial"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:63
+msgid "Sequential write"
+msgstr "Escriptura seqüencial"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Speed"
+msgstr "Velocitat"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:139
+msgid "Test size:"
+msgstr "Mida de la prova:"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:207
+msgid "Testing: %s"
+msgstr "S’està provant: %s"
+
+#: src/atbcmder/ui/script_manager_dialog.py:132
+msgid "The script finished."
+msgstr "L’script ha acabat."
+
+#: src/atbcmder/ui/main_window.py:2723
+msgid "The source and target folders are the same."
+msgstr "Les carpetes d’origen i de destinació són la mateixa."
+
+#: src/atbcmder/ui/main_window_navigation.py:135
+msgid ""
+"These Directory Hotlist entries point to folders that no longer "
+"exist:\n\n%s\n\nRemove them?"
+msgstr "Aquestes entrades de Carpetes preferides apunten a carpetes que ja no existeixen:\n\n%s\n\nVoleu treure-les?"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:179
+msgid "This folder is read-only. Choose a folder you can write to."
+msgstr "Aquesta carpeta és només de lectura. Trieu una carpeta on pugueu escriure."

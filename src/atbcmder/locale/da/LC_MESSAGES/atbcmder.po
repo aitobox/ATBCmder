@@ -16104,3 +16104,164 @@ msgstr "rar blev ikke fundet. RAR-arkiver kan stadig udpakkes; installer rar for
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/rar/tar)"
 msgstr "Arkiv (zip/7z/rar/tar)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:266
+msgid "A script with this name already exists, or the name is not valid."
+msgstr "Der findes allerede et script med dette navn, eller navnet er ugyldigt."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:241
+msgid "Benchmark failed: %s"
+msgstr "Ydelsestesten mislykkedes: %s"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:244
+msgid "Benchmark finished."
+msgstr "Ydelsestesten er færdig."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:239
+msgid "Benchmark stopped. The test file was removed."
+msgstr "Ydelsestesten blev stoppet. Testfilen er fjernet."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:140
+msgid "Block size:"
+msgstr "Blokstørrelse:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is off."
+msgstr "Sortering med forskel på store og små bogstaver er slået fra."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is on."
+msgstr "Sortering med forskel på store og små bogstaver er slået til."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:176
+msgid "Choose an existing local folder to test."
+msgstr "Vælg en eksisterende lokal mappe at teste."
+
+#: src/atbcmder/ui/script_manager_dialog.py:305
+msgid "Could not move to the Trash: %s"
+msgstr "Kunne ikke flytte til Papirkurv: %s"
+
+#: src/atbcmder/ui/main_window_scripts.py:63
+msgid "Could not read the script: %s"
+msgstr "Kunne ikke læse scriptet: %s"
+
+#: src/atbcmder/ui/main_window_menus.py:896
+msgid "Disk Benchmark..."
+msgstr "Ydelsestest af disk..."
+
+#: src/atbcmder/ui/main_window_navigation.py:127
+msgid "Every Directory Hotlist entry points to an existing folder."
+msgstr "Alle poster i Favoritmapper peger på eksisterende mapper."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:137
+msgid "Folder:"
+msgstr "Mappe:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted first."
+msgstr "Mapper sorteres først."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted together with files."
+msgstr "Mapper sorteres sammen med filer."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Latency"
+msgstr "Forsinkelse"
+
+#: src/atbcmder/ui/main_window_scripts.py:82
+msgid "Lua scripts (*.lua)"
+msgstr "Lua-scripts (*.lua)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:295
+msgid "Move the script \"%s\" to the Trash?"
+msgstr "Flyt scriptet “%s” til Papirkurv?"
+
+#: src/atbcmder/ui/main_window_network.py:177
+msgid "Network connections refreshed."
+msgstr "Netværksforbindelserne er opdateret."
+
+#: src/atbcmder/ui/script_manager_dialog.py:210
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "New Script..."
+msgstr "Nyt script..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:219
+msgid "No Lua scripts in %s yet."
+msgstr "Der er endnu ingen Lua-scripts i %s."
+
+#: src/atbcmder/ui/main_window_network.py:193
+msgid "No active %s connections."
+msgstr "Ingen aktive %s-forbindelser."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:182
+msgid "Not enough free space: the test needs about %s."
+msgstr "Ikke nok ledig plads: testen kræver cirka %s."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:65
+msgid "Random read (4 KiB)"
+msgstr "Tilfældig læsning (4 KiB)"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:66
+msgid "Random write (4 KiB)"
+msgstr "Tilfældig skrivning (4 KiB)"
+
+#: src/atbcmder/ui/main_window_navigation.py:145
+msgid "Removed the missing folders from the Directory Hotlist."
+msgstr "Mapper, der ikke længere findes, er fjernet fra Favoritmapper."
+
+#: src/atbcmder/ui/script_manager_dialog.py:77
+msgid "Running script..."
+msgstr "Kører script..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:130
+msgid "Script Output"
+msgstr "Scriptoutput"
+
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "Script name:"
+msgstr "Scriptnavn:"
+
+#: src/atbcmder/ui/script_manager_dialog.py:208
+msgid ""
+"Scripts can read, change and delete your files. Run only scripts"
+" you trust."
+msgstr "Scripts kan læse, ændre og slette dine filer. Kør kun scripts, du stoler på."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:64
+msgid "Sequential read"
+msgstr "Sekventiel læsning"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:63
+msgid "Sequential write"
+msgstr "Sekventiel skrivning"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Speed"
+msgstr "Hastighed"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:139
+msgid "Test size:"
+msgstr "Teststørrelse:"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:207
+msgid "Testing: %s"
+msgstr "Tester: %s"
+
+#: src/atbcmder/ui/script_manager_dialog.py:132
+msgid "The script finished."
+msgstr "Scriptet er færdigt."
+
+#: src/atbcmder/ui/main_window.py:2723
+msgid "The source and target folders are the same."
+msgstr "Kilde- og destinationsmappen er den samme."
+
+#: src/atbcmder/ui/main_window_navigation.py:135
+msgid ""
+"These Directory Hotlist entries point to folders that no longer "
+"exist:\n\n%s\n\nRemove them?"
+msgstr "Disse poster i Favoritmapper peger på mapper, der ikke længere findes:\n\n%s\n\nFjern dem?"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:179
+msgid "This folder is read-only. Choose a folder you can write to."
+msgstr "Denne mappe er skrivebeskyttet. Vælg en mappe, du kan skrive i."

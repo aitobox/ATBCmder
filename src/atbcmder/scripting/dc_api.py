@@ -47,6 +47,11 @@ class DCApi:
 
     # --- panel ---
 
+    def set_context(self, current_path: str, selected_files: list[str]) -> None:
+        """Seed the panel state a script sees (called on the GUI thread before a run)."""
+        self._current_path = current_path
+        self._selected_files = list(selected_files)
+
     def get_current_path(self) -> str:
         """Return the path of the active panel."""
         return self._current_path

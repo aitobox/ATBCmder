@@ -141,6 +141,7 @@ from .main_window_file_commands import FileCommandsMixin
 from .main_window_navigation import NavigationMixin
 from .main_window_app_commands import AppCommandsMixin
 from .main_window_network import NetworkMixin
+from .main_window_scripts import ScriptsMixin
 from .main_window_config_commands import ConfigCommandsMixin
 from .main_window_archive import ArchiveMixin
 from .main_window_view_modes import ViewModesMixin
@@ -480,6 +481,7 @@ class MainWindow(
     NavigationMixin,
     AppCommandsMixin,
     NetworkMixin,
+    ScriptsMixin,
     ConfigCommandsMixin,
     ArchiveMixin,
     ViewModesMixin,
@@ -1065,8 +1067,22 @@ class MainWindow(
             "cm_OptionsFileOperations": "Operations",
             "cm_OperationsConfig": "Operations",
         }
+        from atbcmder.core.commands.command_aliases import COMMAND_ALIASES, OPTIONS_PAGE_ALIASES
+
+        _options_page_aliases.update(OPTIONS_PAGE_ALIASES)
         for alias_name, page_title in _options_page_aliases.items():
             _bind(alias_name, _make_options_wrapper(page_title))
+
+        # Former placeholder IDs that run an existing command (Epic #318).
+        for alias_name, target_name in COMMAND_ALIASES.items():
+            target_info = self.command_registry.get_info(target_name)
+            if target_info is None or target_info.status != "implemented" or target_info.handler is None:
+                logger.warning("Alias %s targets %s, which is not implemented", alias_name, target_name)
+                continue
+            _bind(alias_name, target_info.handler)
+            alias_info = self.command_registry.get_info(alias_name)
+            if alias_info is not None and target_info.description:
+                alias_info.description = target_info.description
 
         self.command_registry.stub_executed.connect(self._on_stub_command_executed)
 
@@ -2685,23 +2701,36 @@ class MainWindow(
         self._op_dialog.exec()
 
     def cmd_CopyNoAsk(self) -> None:
+        self._transfer_to_opposite_without_dialog(move=False)
+
+    def cmd_MoveNoConfirm(self) -> None:
+        """Move the selection to the opposite panel without the dialog, overwriting existing files."""
+        self._transfer_to_opposite_without_dialog(move=True)
+
+    def _transfer_to_opposite_without_dialog(self, move: bool) -> None:
         sources = self._get_selected_or_current_paths()
         dest = self._opposite_panel().current_model().current_path
+        title = tr("Move") if move else tr("Copy")
         if dest.startswith("search://"):
             # A search tab is a virtual listing, not a directory (issue #230).
-            QMessageBox.warning(self, tr("Copy"), tr("Cannot copy into search results. Choose a real folder as the target."))
+            QMessageBox.warning(self, title, tr("Cannot copy into search results. Choose a real folder as the target."))
             return
         if sources and dest:
             is_vfs = any(s.startswith("vfs://") for s in sources) or dest.startswith("vfs://") or "://" in dest
+            if move and not is_vfs and all(
+                os.path.normpath(os.path.dirname(s)) == os.path.normpath(dest) for s in sources
+            ):
+                QMessageBox.warning(self, title, tr("The source and target folders are the same."))
+                return
             if is_vfs:
                 from ..core.stream_copy_worker import StreamCopyWorker
-                worker = StreamCopyWorker(sources, dest, is_move=False)
+                worker = StreamCopyWorker(sources, dest, is_move=move)
             else:
                 from ..core.transfer_dispatcher import TransferDispatcher
                 from ..core.copy_options import CopyOptions, ConflictMode
                 opts = CopyOptions(conflict_file=ConflictMode.OVERWRITE)
-                worker = TransferDispatcher.create_worker(sources, dest, move=False, options=opts)
-            self._start_copy_move_worker(worker, tr("Copy Progress"))
+                worker = TransferDispatcher.create_worker(sources, dest, move=move, options=opts)
+            self._start_copy_move_worker(worker, tr("Move") if move else tr("Copy Progress"))
 
     def cmd_CopySamePanel(self) -> None:
         sources = self._get_selected_or_current_paths()
@@ -2971,11 +3000,7 @@ class MainWindow(
             False,
         )
         if ok and item:
-            VFSSessionCache.disconnect(item)
-            for p in (self.left_panel, self.right_panel):
-                if p and p.current_model() and item in p.current_model().current_path:
-                    p.current_model().navigate_to(real_home())
-            self._show_panel_message(safe_tr("Disconnected from %s", item), 4000)
+            self._close_network_session(item)
 
     def cmd_ExportConfiguration(self) -> None:
         """Export the full configuration to a ZIP backup file with optional Keychain credentials."""
@@ -3343,6 +3368,7 @@ class MainWindow(
             get_memory_reclaim_coordinator(QApplication.instance()).stop()
         if has_active_operations:
             self._cancel_all_operations()
+        self._stop_script_runs()
 
         for calc_attr in ("_active_space_calc", "_active_dir_calc"):
             calc = getattr(self, calc_attr, None)

@@ -117,6 +117,11 @@ class _VFSSessionCache:
         with self._lock:
             return list(self._temp_private_keys.items())
 
+    def session_key(self, uri: str) -> str:
+        """Return the cache key a session for *uri* is stored under, or "" for a non-network URI."""
+        url_obj = parse_vfs_url(uri)
+        return self._get_key(url_obj) if url_obj else ""
+
     def get_session(self, uri: str) -> Optional[BaseNetworkVFS]:
         """Return the active connected driver for *uri*, or None (never blocks/connects)."""
         url_obj = parse_vfs_url(uri)
@@ -305,6 +310,27 @@ class _VFSSessionCache:
             vm.close_archives_backed_by(uri)
         except Exception as exc:
             logger.debug("VFSManager cache eviction failed for %s: %s", uri, exc)  # VFSManager cache eviction is best-effort
+
+    def disconnect_key(self, key: str, uri: str = "") -> None:
+        """Close the session stored under cache *key* (from :meth:`iter_session_items`).
+
+        *uri* is any URI on that session; it lets VFSManager release its handles too.
+        """
+        with self._lock:
+            driver = self._sessions.pop(key, None)
+        if driver:
+            try:
+                driver.close()
+            except Exception as exc:
+                logger.debug("Closing disconnected VFS driver failed: %s", exc)  # driver may already be closed
+        try:
+            from atbcmder.vfs.vfs_manager import VFSManager
+            vm = VFSManager.get_instance()
+            target = uri or f"vfs://{key}"
+            vm.remove_from_cache(target, _from_session=True)
+            vm.close_archives_backed_by(target)
+        except Exception as exc:
+            logger.debug("VFSManager cache eviction failed for %s: %s", key, exc)  # best-effort
 
     def close_all(self) -> None:
         with self._lock:

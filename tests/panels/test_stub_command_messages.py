@@ -8,8 +8,8 @@ from atbcmder.ui.main_window_config_commands import ConfigCommandsMixin
 
 def test_display_name_uses_the_registered_description() -> None:
     reg = get_registry()
-    assert reg.get_info("cm_PluginsSetup").description == "Plugins configuration"
-    assert command_display_name("cm_PluginsSetup") == i18n.tr("Plugins configuration")
+    assert reg.get_info("cm_ConfigPlugins").description == "Plugins configuration"
+    assert command_display_name("cm_ConfigPlugins") == i18n.tr("Plugins configuration")
 
 
 def test_display_name_splits_raw_ids_without_a_translation() -> None:
@@ -18,7 +18,7 @@ def test_display_name_splits_raw_ids_without_a_translation() -> None:
 
 def test_display_name_is_translated(monkeypatch) -> None:
     monkeypatch.setattr(i18n, "tr", lambda s: {"Plugins configuration": "插件配置"}.get(s, s))
-    assert command_display_name("cm_PluginsSetup") == "插件配置"
+    assert command_display_name("cm_ConfigPlugins") == "插件配置"
 
 
 def test_plugin_dead_ends_are_registered_as_stubs() -> None:

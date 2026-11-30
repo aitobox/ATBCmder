@@ -215,6 +215,40 @@ class PanelCommandsMixin:
             order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
             self._apply_panel_sort(panel, model._sort_col, order)
 
+    def cmd_SortDescending(self) -> None:
+        """Sort the active panel's current column in descending order."""
+        panel = self.active_panel
+        model = panel.current_model() if panel else None
+        if model:
+            self._apply_panel_sort(panel, model._sort_col, Qt.SortOrder.DescendingOrder)
+
+    def cmd_SortCaseSensitive(self) -> None:
+        """Toggle case-sensitive name sorting (Preferences > File Views) and re-sort both panels."""
+        enabled = not self._cfg.get("view", "sort_case_sensitive", default=False)
+        self._cfg.set("view", "sort_case_sensitive", enabled)
+        self._cfg.save()
+        self._resort_all_tabs()
+        self._show_panel_message(
+            tr("Case-sensitive sorting is on.") if enabled else tr("Case-sensitive sorting is off."), 3000
+        )
+
+    def cmd_SortFolderFirst(self) -> None:
+        """Toggle between folders first and folders mixed with files, then re-sort both panels."""
+        folders_first = self._cfg.get("view", "sort_folder_mode", default="folders_first") != "folders_first"
+        self._cfg.set("view", "sort_folder_mode", "folders_first" if folders_first else "mixed")
+        self._cfg.save()
+        self._resort_all_tabs()
+        self._show_panel_message(
+            tr("Folders are sorted first.") if folders_first else tr("Folders are sorted together with files."), 3000
+        )
+
+    def _resort_all_tabs(self) -> None:
+        for panel in (self.left_panel, self.right_panel):
+            for tab in getattr(panel, "tabs", []) if panel else []:
+                model = getattr(tab, "model", None)
+                if model is not None:
+                    model.sort(model._sort_col, model._sort_order)
+
     def cmd_SortReverse(self) -> None:
         """Alias for cmd_ReverseOrder."""
         self.cmd_ReverseOrder()

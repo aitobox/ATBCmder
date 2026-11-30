@@ -115,6 +115,35 @@ class NavigationMixin:
         if hasattr(self, "_show_panel_message"):
             self._show_panel_message(safe_tr("Added to Directory Hotlist: %s", name), 3000)
 
+    def cmd_OptionsDirectoryHotlist_RemoveIrrelevant(self) -> None:
+        """Remove Directory Hotlist entries whose folder no longer exists, after confirmation."""
+        from ..core.hotlist_config import HotlistConfig, find_missing_hotlist_items
+
+        cfg = HotlistConfig()
+        items = list(cfg.get("hotlist", "items", default=[]))
+        missing = find_missing_hotlist_items(items)
+        if not missing:
+            QMessageBox.information(self, tr("Directory Hotlist"),
+                                    tr("Every Directory Hotlist entry points to an existing folder."))
+            return
+        shown = [f"{item.get('name') or item.get('path')}  ({item.get('path')})" for item in missing[:15]]
+        if len(missing) > len(shown):
+            shown.append("…")
+        answer = QMessageBox.question(
+            self,
+            tr("Directory Hotlist"),
+            safe_tr("These Directory Hotlist entries point to folders that no longer exist:\n\n%s\n\nRemove them?",
+                    "\n".join(shown)),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        missing_ids = {id(item) for item in missing}
+        cfg.set("hotlist", "items", [item for item in items if id(item) not in missing_ids])
+        cfg.save()
+        self._show_panel_message(tr("Removed the missing folders from the Directory Hotlist."), 4000)
+
     def cmd_OpenStash(self) -> None:
         """Open the stash directory (temporary file holding area) in active panel."""
         stash_dir = Path(self._cfg.get("config", "config_dir", default=expand_user("~/.config/atbcmder"))) / "stash"
@@ -357,25 +386,17 @@ class NavigationMixin:
 
     def cmd_MainFontZoomIn(self) -> None:
         size = self._cfg.get("ui", "font_size", default=14)
-        new_size = min(size + 1, 32)
-        self._cfg.set("ui", "font_size", new_size)
-        self._cfg.set("view", "font_size", new_size)
-        self._cfg.save()
-        app = QApplication.instance()
-        if app is not None:
-            font = app.font()
-            font.setPointSize(new_size)
-            app.setFont(font)
-        else:
-            font = self.font()
-            font.setPointSize(new_size)
-            self.setFont(font)
-        ThemeManager.instance().refresh()
-        self._apply_footer_metrics()
+        self._set_main_font_size(min(size + 1, 32))
 
     def cmd_MainFontZoomOut(self) -> None:
         size = self._cfg.get("ui", "font_size", default=14)
-        new_size = max(size - 1, 8)
+        self._set_main_font_size(max(size - 1, 8))
+
+    def cmd_ZoomReset(self) -> None:
+        """Return the main font to its default size (14 pt)."""
+        self._set_main_font_size(14)
+
+    def _set_main_font_size(self, new_size: int) -> None:
         self._cfg.set("ui", "font_size", new_size)
         self._cfg.set("view", "font_size", new_size)
         self._cfg.save()
@@ -449,10 +470,28 @@ class NavigationMixin:
                     self.panels_layout.setStretch(2, int((1 - ratio) * 1000))
                 self.middle_toolbar_bar.panel_ratio_changed.emit(ratio)
 
+    def cmd_MaximizePanel(self) -> None:
+        """Give the active panel almost the whole window; run it again to restore the split."""
+        saved = getattr(self, "_ratio_before_maximize", None)
+        if saved is not None:
+            self._ratio_before_maximize = None
+            self.cmd_PanelsSplitterPerPos(int(round(saved * 100)))
+            return
+        self._ratio_before_maximize = self._current_panel_ratio()
+        self.cmd_PanelsSplitterPerPos(95 if self.active_panel is self.left_panel else 5)
+
+    def _current_panel_ratio(self) -> float:
+        """Share of the window the left (or top) panel takes now."""
+        if hasattr(self, "splitter"):
+            sizes = self.splitter.sizes()
+            if sum(sizes) > 0:
+                return sizes[0] / sum(sizes)
+        elif hasattr(self, "middle_toolbar_bar"):
+            return float(self.middle_toolbar_bar.get_ratio())
+        return float(self._cfg.get("window", "panel_ratio", default=0.5) or 0.5)
+
     @stub_command
     def cmd_Benchmark(self) -> None: pass
-    @stub_command
-    def cmd_ExecuteScript(self) -> None: pass
     @stub_command
     def cmd_ExecuteToolbarItem(self) -> None: pass
     def cmd_DoAnyCmCommand(self, cmd_name: str, *args) -> None:

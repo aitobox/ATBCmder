@@ -23,7 +23,6 @@ _COMMANDS = [
     ("cm_MoveTabRight", "Move tab to right", [], "Main", ""),
     ("cm_MoveTabToOtherPanel", "Move tab to other panel", [], "Main", ""),
     ("cm_OpenTab", "Open tab", [], "Main", ""),
-    ("cm_OpenTabBarrier", "Open tab barrier", [], "Main", ""),
     ("cm_SaveTab", "Save tab", [], "Main", ""),
     ("cm_LoadTab", "Load saved tab", [], "Main", ""),
     ("cm_CopyTabToOtherPanel", "Copy tab to other panel", [], "Main", ""),

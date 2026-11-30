@@ -893,6 +893,11 @@ class MenusMixin:
         self.tools_menu.addAction(act_disk_analyze)
         self._add_cmd_action("cm_DiskUsageAnalyzer", act_disk_analyze)
 
+        act_disk_benchmark = QAction(tr("Disk Benchmark..."), self)
+        act_disk_benchmark.triggered.connect(self.cmd_DiskBenchmark)
+        self.tools_menu.addAction(act_disk_benchmark)
+        self._add_cmd_action("cm_DiskBenchmark", act_disk_benchmark)
+
         act_recent_changes = QAction(tr("View Recently Modified Files/Folders..."), self)
         act_recent_changes.triggered.connect(self.cmd_RecentChanges)
         self.tools_menu.addAction(act_recent_changes)

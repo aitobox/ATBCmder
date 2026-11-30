@@ -16354,3 +16354,164 @@ msgstr "Το rar δεν βρέθηκε. Τα αρχεία RAR εξάγονται
 #: src/atbcmder/ui/main_window_network.py:29
 msgid "Archive (zip/7z/rar/tar)"
 msgstr "Αρχείο (zip/7z/rar/tar)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:266
+msgid "A script with this name already exists, or the name is not valid."
+msgstr "Υπάρχει ήδη σενάριο με αυτό το όνομα ή το όνομα δεν είναι έγκυρο."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:241
+msgid "Benchmark failed: %s"
+msgstr "Η συγκριτική αξιολόγηση απέτυχε: %s"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:244
+msgid "Benchmark finished."
+msgstr "Η συγκριτική αξιολόγηση ολοκληρώθηκε."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:239
+msgid "Benchmark stopped. The test file was removed."
+msgstr "Η συγκριτική αξιολόγηση διακόπηκε. Το δοκιμαστικό αρχείο αφαιρέθηκε."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:140
+msgid "Block size:"
+msgstr "Μέγεθος μπλοκ:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is off."
+msgstr "Η ταξινόμηση με διάκριση πεζών-κεφαλαίων είναι ανενεργή."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:232
+msgid "Case-sensitive sorting is on."
+msgstr "Η ταξινόμηση με διάκριση πεζών-κεφαλαίων είναι ενεργή."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:176
+msgid "Choose an existing local folder to test."
+msgstr "Επιλέξτε έναν υπάρχοντα τοπικό φάκελο για τη δοκιμή."
+
+#: src/atbcmder/ui/script_manager_dialog.py:305
+msgid "Could not move to the Trash: %s"
+msgstr "Δεν ήταν δυνατή η μετακίνηση στον Κάδο: %s"
+
+#: src/atbcmder/ui/main_window_scripts.py:63
+msgid "Could not read the script: %s"
+msgstr "Δεν ήταν δυνατή η ανάγνωση του σεναρίου: %s"
+
+#: src/atbcmder/ui/main_window_menus.py:896
+msgid "Disk Benchmark..."
+msgstr "Συγκριτική αξιολόγηση δίσκου..."
+
+#: src/atbcmder/ui/main_window_navigation.py:127
+msgid "Every Directory Hotlist entry points to an existing folder."
+msgstr "Όλες οι καταχωρίσεις στους Αγαπημένους φακέλους δείχνουν σε υπάρχοντες φακέλους."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:137
+msgid "Folder:"
+msgstr "Φάκελος:"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted first."
+msgstr "Οι φάκελοι ταξινομούνται πρώτοι."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:242
+msgid "Folders are sorted together with files."
+msgstr "Οι φάκελοι ταξινομούνται μαζί με τα αρχεία."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Latency"
+msgstr "Καθυστέρηση"
+
+#: src/atbcmder/ui/main_window_scripts.py:82
+msgid "Lua scripts (*.lua)"
+msgstr "Σενάρια Lua (*.lua)"
+
+#: src/atbcmder/ui/script_manager_dialog.py:295
+msgid "Move the script \"%s\" to the Trash?"
+msgstr "Μετακίνηση του σεναρίου «%s» στον Κάδο;"
+
+#: src/atbcmder/ui/main_window_network.py:177
+msgid "Network connections refreshed."
+msgstr "Οι συνδέσεις δικτύου ανανεώθηκαν."
+
+#: src/atbcmder/ui/script_manager_dialog.py:210
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "New Script..."
+msgstr "Νέο σενάριο..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:219
+msgid "No Lua scripts in %s yet."
+msgstr "Δεν υπάρχουν ακόμη σενάρια Lua στο %s."
+
+#: src/atbcmder/ui/main_window_network.py:193
+msgid "No active %s connections."
+msgstr "Δεν υπάρχουν ενεργές συνδέσεις %s."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:182
+msgid "Not enough free space: the test needs about %s."
+msgstr "Ανεπαρκής ελεύθερος χώρος: η δοκιμή χρειάζεται περίπου %s."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:65
+msgid "Random read (4 KiB)"
+msgstr "Τυχαία ανάγνωση (4 KiB)"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:66
+msgid "Random write (4 KiB)"
+msgstr "Τυχαία εγγραφή (4 KiB)"
+
+#: src/atbcmder/ui/main_window_navigation.py:145
+msgid "Removed the missing folders from the Directory Hotlist."
+msgstr "Οι φάκελοι που δεν υπάρχουν πια αφαιρέθηκαν από τους Αγαπημένους φακέλους."
+
+#: src/atbcmder/ui/script_manager_dialog.py:77
+msgid "Running script..."
+msgstr "Εκτέλεση σεναρίου..."
+
+#: src/atbcmder/ui/script_manager_dialog.py:130
+msgid "Script Output"
+msgstr "Έξοδος σεναρίου"
+
+#: src/atbcmder/ui/script_manager_dialog.py:258
+msgid "Script name:"
+msgstr "Όνομα σεναρίου:"
+
+#: src/atbcmder/ui/script_manager_dialog.py:208
+msgid ""
+"Scripts can read, change and delete your files. Run only scripts"
+" you trust."
+msgstr "Τα σενάρια μπορούν να διαβάζουν, να αλλάζουν και να διαγράφουν τα αρχεία σας. Εκτελείτε μόνο σενάρια που εμπιστεύεστε."
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:64
+msgid "Sequential read"
+msgstr "Σειριακή ανάγνωση"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:63
+msgid "Sequential write"
+msgstr "Σειριακή εγγραφή"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:141
+msgid "Speed"
+msgstr "Ταχύτητα"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:139
+msgid "Test size:"
+msgstr "Μέγεθος δοκιμής:"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:207
+msgid "Testing: %s"
+msgstr "Δοκιμή: %s"
+
+#: src/atbcmder/ui/script_manager_dialog.py:132
+msgid "The script finished."
+msgstr "Το σενάριο ολοκληρώθηκε."
+
+#: src/atbcmder/ui/main_window.py:2723
+msgid "The source and target folders are the same."
+msgstr "Ο φάκελος προέλευσης και ο φάκελος προορισμού είναι ίδιοι."
+
+#: src/atbcmder/ui/main_window_navigation.py:135
+msgid ""
+"These Directory Hotlist entries point to folders that no longer "
+"exist:\n\n%s\n\nRemove them?"
+msgstr "Αυτές οι καταχωρίσεις στους Αγαπημένους φακέλους δείχνουν σε φακέλους που δεν υπάρχουν πια:\n\n%s\n\nΝα αφαιρεθούν;"
+
+#: src/atbcmder/ui/disk_benchmark_dialog.py:179
+msgid "This folder is read-only. Choose a folder you can write to."
+msgstr "Αυτός ο φάκελος είναι μόνο για ανάγνωση. Επιλέξτε έναν φάκελο στον οποίο μπορείτε να γράψετε."

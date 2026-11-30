@@ -167,7 +167,7 @@ class PanelCommandsMixin:
         if tab is None:
             return
         if tab.get_tree_mode() != "split":
-            self._show_panel_message(tr("Show the folder tree beside the files first (View > Tree View)."), 4000)
+            self._show_panel_message(tr("Show the folder tree beside the files first: Show > Tree View (Split)."), 4000)
             return
         tree = tab.tree_view
         focused = QApplication.focusWidget()

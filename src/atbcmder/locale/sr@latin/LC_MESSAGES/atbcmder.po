@@ -954,9 +954,8 @@ msgstr "Dodajte putanju i ime datoteke u komandnu liniju"
 msgid "Add Path to Command Line"
 msgstr "Dodajte putanju u komandnu liniju"
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "Add Plugin"
-msgstr "Dodaj dodatak"
+#~ msgid "Add Plugin"
+#~ msgstr "Dodaj dodatak"
 
 #: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
 msgid "Add To Queue #1"
@@ -1597,9 +1596,8 @@ msgstr ""
 msgid "Beginning (name must start with first typed character)"
 msgstr "Početak (ime mora da počinje prvim upisanim znakom)"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:13
-msgid "Benchmark"
-msgstr "Test performansi"
+#~ msgid "Benchmark"
+#~ msgstr "Test performansi"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "Režim binarnog poređenja: uređivanje i spajanje je onemogućeno."
@@ -8697,9 +8695,8 @@ msgstr "Konfigurišite sortiranje direktorijuma"
 msgid "OptionsFileHotlist"
 msgstr "Podesi omiljene datoteke"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:235
-msgid "OptionsIgnoreList"
-msgstr "Konfigurišite listu ignorisanja"
+#~ msgid "OptionsIgnoreList"
+#~ msgstr "Konfigurišite listu ignorisanja"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
@@ -9109,10 +9106,8 @@ msgstr "Navedite putanju direktorijuma za analizu."
 msgid "Plugins"
 msgstr "Priključci"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:242
-#: src/atbcmder/core/commands/dummy_i18n.py:254
-msgid "Plugins configuration"
-msgstr "Konfiguracija dodataka"
+#~ msgid "Plugins configuration"
+#~ msgstr "Konfiguracija dodataka"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:25
 msgid "Polling interval (seconds):"
@@ -16318,3 +16313,324 @@ msgstr "Ovi unosi u Omiljenim fasciklama upućuju na fascikle koje više ne post
 #: src/atbcmder/ui/disk_benchmark_dialog.py:179
 msgid "This folder is read-only. Choose a folder you can write to."
 msgstr "Ova fascikla je samo za čitanje. Izaberite fasciklu u koju možete da pišete."
+
+#: src/atbcmder/ui/main_window_app_commands.py:369
+msgid "%s is not an archive ATBCmder can open."
+msgstr "%s nije arhiva koju ATBCmder može da otvori."
+
+#: src/atbcmder/ui/main_window_network.py:143
+msgid "%s was ejected. You can remove it now."
+msgstr "%s je izbačen. Sada možete da ga uklonite."
+
+#: src/atbcmder/ui/options/page_ignore_list.py:71
+msgid "Add Selected Names"
+msgstr "Dodaj izabrana imena"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:72
+msgid "Add Selected Names with Full Path"
+msgstr "Dodaj izabrana imena sa punom putanjom"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:499
+#: cmd:cm_AddToStash:0
+msgid "Add to Stash"
+msgstr "Dodaj u ostavu"
+
+#: src/atbcmder/ui/main_window_navigation.py:215
+msgid "Added to the stash."
+msgstr "Dodato u ostavu."
+
+#: src/atbcmder/ui/main_window_navigation.py:264
+msgid "AirDrop is not available. Check that Wi-Fi and Bluetooth are on."
+msgstr "AirDrop nije dostupan. Proverite da li su Wi-Fi i Bluetooth uključeni."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:503
+#: cmd:cm_AirDrop:0
+msgid "AirDrop..."
+msgstr "AirDrop…"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:77
+msgid "Benchmark data size: %d MB"
+msgstr "Količina podataka testa: %d MB"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:485
+#: cmd:cm_CopyNetNamesToClip:0
+msgid "Copy Network Names to Clipboard"
+msgstr "Kopiraj mrežna imena u ostavu za isecanje"
+
+#: src/atbcmder/ui/main_window_network.py:153
+msgid ""
+"Could not eject %s, probably because a program is using it:\n\n%"
+"s\n\nForce the eject? Programs with open files on it may lose un"
+"saved changes."
+msgstr "Nije moguće izbaciti %s, verovatno ga koristi neki program:\n\n%s\n\nPrinudno izbaciti? Programi sa otvorenim datotekama na njemu mogu izgubiti nesačuvane izmene."
+
+#: src/atbcmder/ui/main_window_network.py:147
+msgid "Could not eject %s:\n\n%s"
+msgstr "Nije moguće izbaciti %s:\n\n%s"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+msgid "Could not save the ignore list: %s"
+msgstr "Nije moguće sačuvati listu ignorisanja: %s"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:498
+#: cmd:cm_Eject:0
+msgid "Eject Volume"
+msgstr "Izbaci volumen"
+
+#: src/atbcmder/ui/main_window_network.py:135
+msgid "Ejecting %s..."
+msgstr "Izbacivanje %s…"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:501
+#: cmd:cm_EmptyStash:0
+msgid "Empty Stash"
+msgstr "Isprazni ostavu"
+
+#: src/atbcmder/ui/main_window_file_commands.py:541
+msgid "Files on local disks were left out."
+msgstr "Datoteke na lokalnim diskovima su izostavljene."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:490
+#: cmd:cm_FocusTreeView:0
+msgid "Focus Folder Tree"
+msgstr "Fokusiraj stablo fascikli"
+
+#~ msgid "Hash"
+#~ msgstr "Heš"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:76
+#: src/atbcmder/core/commands/dummy_i18n.py:496
+#: cmd:cm_Benchmark:0
+msgid "Hash Benchmark"
+msgstr "Test brzine heširanja"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:66
+msgid "Hide these files and folders in the panels:"
+msgstr "Sakrij ove datoteke i fascikle u panelima:"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+#: src/atbcmder/ui/options/page_ignore_list.py:19
+#: src/atbcmder/core/commands/dummy_i18n.py:493
+msgid "Ignore List"
+msgstr "Lista ignorisanja"
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is off."
+msgstr "Lista ignorisanja je isključena."
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is on: matching files are hidden."
+msgstr "Lista ignorisanja je uključena: odgovarajuće datoteke su skrivene."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:507
+#: cmd:cm_SetAllTabsOptionDirsInNewTab:0
+msgid "Lock All Tabs"
+msgstr "Zaključaj sve kartice"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:509
+#: cmd:cm_SetAllTabsOptionPathResets:0
+msgid "Lock All Tabs, Folder Changes Allowed"
+msgstr "Zaključaj sve kartice, promena fascikle dozvoljena"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:508
+#: cmd:cm_SetAllTabsOptionPathLocked:0
+msgid "Lock All Tabs, No Folder Changes"
+msgstr "Zaključaj sve kartice, bez promene fascikle"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:67
+msgid ""
+"One mask per line, such as *.tmp. A mask that starts with / matc"
+"hes the full path; a mask that ends with / matches folders only."
+msgstr "Jedna maska po redu, na primer *.tmp. Maska koja počinje sa / odnosi se na punu putanju; maska koja se završava sa / samo na fascikle."
+
+#: src/atbcmder/ui/main_window_navigation.py:209
+msgid "Only files on this Mac can be stashed."
+msgstr "U ostavu se mogu dodati samo datoteke sa ovog Mac-a."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:505
+#: cmd:cm_OpeniCloud:0
+msgid "Open iCloud Drive"
+msgstr "Otvori iCloud Drive"
+
+#: src/atbcmder/ui/main_window_navigation.py:222
+msgid "Open the stash first."
+msgstr "Najpre otvorite ostavu."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:500
+#: cmd:cm_RemoveFromStash:0
+msgid "Remove from Stash"
+msgstr "Ukloni iz ostave"
+
+#: src/atbcmder/ui/main_window_navigation.py:225
+#: src/atbcmder/ui/main_window_navigation.py:235
+msgid "Removed from the stash."
+msgstr "Uklonjeno iz ostave."
+
+#: cmd:cm_RenameNoAsk:0
+msgid "RenameNoAsk"
+msgstr "Premesti bez pitanja"
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/main_window_app_commands.py:325
+msgid "Save File Details"
+msgstr "Sačuvaj detalje datoteka"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:484
+#: cmd:cm_SaveFileDetailsToFile:0
+msgid "Save File Details to File"
+msgstr "Sačuvaj detalje datoteka u datoteku"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:73
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Save list in:"
+msgstr "Sačuvaj listu u:"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:480
+#: cmd:cm_MarkCurrentPath:0
+msgid "Select all files in the same folder"
+msgstr "Izaberi sve datoteke u istoj fascikli"
+
+#: src/atbcmder/ui/main_window_navigation.py:261
+msgid "Select files on this Mac to send."
+msgstr "Izaberite datoteke sa ovog Mac-a za slanje."
+
+#: src/atbcmder/ui/main_window_navigation.py:246
+msgid "Select files on this Mac to share."
+msgstr "Izaberite datoteke sa ovog Mac-a za deljenje."
+
+#: src/atbcmder/core/commands/dummy_i18n.py:482
+#: cmd:cm_SetSortMode:0
+msgid "Set sort options"
+msgstr "Podesi opcije sortiranja"
+
+#: cmd:cm_SetTabOptionDirsInNewTab:0
+msgid "SetTabOptionDirsInNewTab"
+msgstr "Zaključaj ovu karticu"
+
+#: cmd:cm_SetTabOptionPathLocked:0
+msgid "SetTabOptionPathLocked"
+msgstr "Zaključaj karticu (bez navigacije)"
+
+#: cmd:cm_SetTabOptionPathResets:0
+msgid "SetTabOptionPathResets"
+msgstr "Zaključano, promena fascikle dozvoljena"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:502
+#: cmd:cm_Share:0
+msgid "Share..."
+msgstr "Podeli…"
+
+#: src/atbcmder/ui/main_window_navigation.py:253
+msgid "Sharing is not available."
+msgstr "Deljenje nije dostupno."
+
+#~ msgid "Show the folder tree beside the files first (View > Tree View)."
+#~ msgstr ""
+
+#: src/atbcmder/core/commands/dummy_i18n.py:483
+#: cmd:cm_UniversalSingleDirectSort:0
+msgid "Sort panel by column"
+msgstr "Sortiraj panel po koloni"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Speed (MB/s)"
+msgstr "Brzina (MB/s)"
+
+#: src/atbcmder/ui/main_window_navigation.py:193
+msgid "Stash"
+msgstr "Ostava"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+#: cmd:cm_SyncChangeDir:0
+msgid "Synchronous Navigation"
+msgstr "Sinhrona navigacija"
+
+#: src/atbcmder/ui/main_window_file_commands.py:611
+msgid "Synchronous navigation is off: the panels no longer match."
+msgstr "Sinhrona navigacija je isključena: paneli se više ne podudaraju."
+
+#: src/atbcmder/ui/main_window_file_commands.py:580
+msgid "Synchronous navigation is on."
+msgstr "Sinhrona navigacija je uključena."
+
+#: src/atbcmder/ui/main_window_file_commands.py:577
+msgid "Synchronous navigation works only between local folders."
+msgstr "Sinhrona navigacija radi samo između lokalnih fascikli."
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Text files (*.txt);;All files (*)"
+msgstr "Tekstualne datoteke (*.txt);;Sve datoteke (*)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:346
+msgid "The ignore list is empty. Add masks in Preferences > Ignore List."
+msgstr "Lista ignorisanja je prazna. Dodajte maske u Podešavanja > Lista ignorisanja."
+
+#: src/atbcmder/ui/main_window_file_commands.py:537
+msgid "The selected files are not on a network share."
+msgstr "Izabrane datoteke nisu na mrežnom deljenju."
+
+#: src/atbcmder/ui/main_window_navigation.py:233
+msgid "The stash is already empty."
+msgstr "Ostava je već prazna."
+
+#: src/atbcmder/ui/main_window_navigation.py:213
+msgid "These files are already in the stash."
+msgstr "Ove datoteke su već u ostavi."
+
+#: src/atbcmder/ui/main_window_network.py:116
+msgid "This folder is not on a volume that can be ejected."
+msgstr "Ova fascikla nije na volumenu koji može da se izbaci."
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Time (ms)"
+msgstr "Vreme (ms)"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:497
+#: cmd:cm_ToggleFullscreenConsole:0
+msgid "Toggle Full-Window Terminal"
+msgstr "Uključi/isključi terminal preko celog prozora"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:491
+#: cmd:cm_SwitchIgnoreList:0
+msgid "Toggle Ignore List"
+msgstr "Uključi/isključi listu ignorisanja"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:487
+#: cmd:cm_TransferLeft:0
+msgid "Transfer to Left Panel"
+msgstr "Prenesi u levi panel"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:488
+#: cmd:cm_TransferRight:0
+msgid "Transfer to Right Panel"
+msgstr "Prenesi u desni panel"
+
+#: src/atbcmder/ui/main_window_network.py:147
+#: src/atbcmder/ui/main_window_network.py:157
+msgid "Unknown error"
+msgstr "Nepoznata greška"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:506
+#: cmd:cm_SetAllTabsOptionNormal:0
+msgid "Unlock All Tabs"
+msgstr "Otključaj sve kartice"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:481
+#: cmd:cm_UnmarkCurrentPath:0
+msgid "Unselect all files in the same folder"
+msgstr "Poništi izbor svih datoteka u istoj fascikli"
+
+#: src/atbcmder/ui/main_window_navigation.py:270
+msgid "iCloud Drive is not turned on for this Mac."
+msgstr "iCloud Drive nije uključen na ovom Mac-u."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:170
+msgid ""
+"Show the folder tree beside the files first: Show > Tree View (S"
+"plit)."
+msgstr "Najpre prikažite stablo fascikli pored datoteka: Prikaži > Prikaz stabla (podela)."
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Algorithm"
+msgstr "Algoritam"

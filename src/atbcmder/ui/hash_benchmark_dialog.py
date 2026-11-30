@@ -75,7 +75,7 @@ class HashBenchmarkDialog(QDialog):
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Hash Benchmark"))
         self.size_label.setText(safe_tr("Benchmark data size: %d MB", self._data_size // (1024 * 1024)))
-        self.table.setHorizontalHeaderLabels([tr("Hash"), tr("Time (ms)"), tr("Speed (MB/s)")])
+        self.table.setHorizontalHeaderLabels([tr("Algorithm"), tr("Time (ms)"), tr("Speed (MB/s)")])
         self.button_box.button(QDialogButtonBox.StandardButton.Close).setText(tr("Close"))
 
     @property

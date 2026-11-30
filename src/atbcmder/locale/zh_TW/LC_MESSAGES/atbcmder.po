@@ -906,9 +906,8 @@ msgstr "新增完整路徑與檔案名稱至指令列"
 msgid "Add Path to Command Line"
 msgstr "將路徑添加到命令列"
 
-#: src/atbcmder/ui/main_window.py:4779
-msgid "Add Plugin"
-msgstr "添加外掛程式"
+#~ msgid "Add Plugin"
+#~ msgstr "添加外掛程式"
 
 #: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
 msgid "Add To Queue #1"
@@ -1514,9 +1513,8 @@ msgstr "在指定目錄中依設定條件開始搜尋符合的檔案。"
 msgid "Beginning (name must start with first typed character)"
 msgstr "開頭 (名稱必須以第一個輸入的字元開頭)"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:13
-msgid "Benchmark"
-msgstr "磁碟效能基準測試"
+#~ msgid "Benchmark"
+#~ msgstr "磁碟效能基準測試"
 
 msgid "Binary comparison mode: editing and merging disabled."
 msgstr "二進位比較模式：禁用編輯和合併。"
@@ -8516,9 +8514,8 @@ msgstr "設定目錄排序"
 msgid "OptionsFileHotlist"
 msgstr "設定常用檔案"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:235
-msgid "OptionsIgnoreList"
-msgstr "設定忽略清單"
+#~ msgid "OptionsIgnoreList"
+#~ msgstr "設定忽略清單"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:238
 msgid "OptionsLeftPanel"
@@ -8919,10 +8916,8 @@ msgstr "請指定要分析的目錄路徑。"
 msgid "Plugins"
 msgstr "外掛程式"
 
-#: src/atbcmder/core/commands/dummy_i18n.py:242
-#: src/atbcmder/core/commands/dummy_i18n.py:254
-msgid "Plugins configuration"
-msgstr "外掛程式設定"
+#~ msgid "Plugins configuration"
+#~ msgstr "外掛程式設定"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:25
 msgid "Polling interval (seconds):"
@@ -15704,3 +15699,321 @@ msgstr "以下常用目錄項目指向的檔案夾已不存在：\n\n%s\n\n要�
 #: src/atbcmder/ui/disk_benchmark_dialog.py:179
 msgid "This folder is read-only. Choose a folder you can write to."
 msgstr "此檔案夾為唯讀。請選擇一個可寫入的檔案夾。"
+
+#: src/atbcmder/ui/main_window_app_commands.py:369
+msgid "%s is not an archive ATBCmder can open."
+msgstr "%s 不是 ATBCmder 能開啟的壓縮檔。"
+
+#: src/atbcmder/ui/main_window_network.py:143
+msgid "%s was ejected. You can remove it now."
+msgstr "%s 已退出，現在可以移除了。"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:71
+msgid "Add Selected Names"
+msgstr "加入所選名稱"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:72
+msgid "Add Selected Names with Full Path"
+msgstr "加入所選名稱（含完整路徑）"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:499
+#: cmd:cm_AddToStash:0
+msgid "Add to Stash"
+msgstr "加入暫存區"
+
+#: src/atbcmder/ui/main_window_navigation.py:215
+msgid "Added to the stash."
+msgstr "已加入暫存區。"
+
+#: src/atbcmder/ui/main_window_navigation.py:264
+msgid "AirDrop is not available. Check that Wi-Fi and Bluetooth are on."
+msgstr "AirDrop 無法使用。請確認 Wi-Fi 和藍牙已開啟。"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:503
+#: cmd:cm_AirDrop:0
+msgid "AirDrop..."
+msgstr "AirDrop…"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:77
+msgid "Benchmark data size: %d MB"
+msgstr "測試資料量：%d MB"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:485
+#: cmd:cm_CopyNetNamesToClip:0
+msgid "Copy Network Names to Clipboard"
+msgstr "拷貝網路名稱到剪貼簿"
+
+#: src/atbcmder/ui/main_window_network.py:153
+msgid ""
+"Could not eject %s, probably because a program is using it:\n\n%"
+"s\n\nForce the eject? Programs with open files on it may lose un"
+"saved changes."
+msgstr "無法退出 %s，可能有程式正在使用它：\n\n%s\n\n要強制退出嗎？在其上有開啟檔案的程式可能會遺失未儲存的變更。"
+
+#: src/atbcmder/ui/main_window_network.py:147
+msgid "Could not eject %s:\n\n%s"
+msgstr "無法退出 %s：\n\n%s"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+msgid "Could not save the ignore list: %s"
+msgstr "無法儲存忽略清單：%s"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:498
+#: cmd:cm_Eject:0
+msgid "Eject Volume"
+msgstr "退出卷宗"
+
+#: src/atbcmder/ui/main_window_network.py:135
+msgid "Ejecting %s..."
+msgstr "正在退出 %s…"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:501
+#: cmd:cm_EmptyStash:0
+msgid "Empty Stash"
+msgstr "清空暫存區"
+
+#: src/atbcmder/ui/main_window_file_commands.py:541
+msgid "Files on local disks were left out."
+msgstr "本機磁碟上的檔案已略過。"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:490
+#: cmd:cm_FocusTreeView:0
+msgid "Focus Folder Tree"
+msgstr "聚焦檔案夾樹"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:76
+#: src/atbcmder/core/commands/dummy_i18n.py:496
+#: cmd:cm_Benchmark:0
+msgid "Hash Benchmark"
+msgstr "雜湊效能評測"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:66
+msgid "Hide these files and folders in the panels:"
+msgstr "在面板中隱藏下列檔案和檔案夾："
+
+#: src/atbcmder/ui/options/page_ignore_list.py:123
+#: src/atbcmder/ui/options/page_ignore_list.py:19
+#: src/atbcmder/core/commands/dummy_i18n.py:493
+msgid "Ignore List"
+msgstr "忽略清單"
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is off."
+msgstr "忽略清單已關閉。"
+
+#: src/atbcmder/ui/main_window_app_commands.py:349
+msgid "Ignore list is on: matching files are hidden."
+msgstr "忽略清單已開啟：符合的檔案已隱藏。"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:507
+#: cmd:cm_SetAllTabsOptionDirsInNewTab:0
+msgid "Lock All Tabs"
+msgstr "鎖定所有分頁"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:509
+#: cmd:cm_SetAllTabsOptionPathResets:0
+msgid "Lock All Tabs, Folder Changes Allowed"
+msgstr "鎖定所有分頁，但允許切換目錄"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:508
+#: cmd:cm_SetAllTabsOptionPathLocked:0
+msgid "Lock All Tabs, No Folder Changes"
+msgstr "鎖定所有分頁，禁止切換目錄"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:67
+msgid ""
+"One mask per line, such as *.tmp. A mask that starts with / matc"
+"hes the full path; a mask that ends with / matches folders only."
+msgstr "每行一個遮罩，例如 *.tmp。以 / 開頭的遮罩比對完整路徑；以 / 結尾的遮罩只比對檔案夾。"
+
+#: src/atbcmder/ui/main_window_navigation.py:209
+msgid "Only files on this Mac can be stashed."
+msgstr "只能暫存這台 Mac 上的檔案。"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:505
+#: cmd:cm_OpeniCloud:0
+msgid "Open iCloud Drive"
+msgstr "開啟 iCloud 雲碟"
+
+#: src/atbcmder/ui/main_window_navigation.py:222
+msgid "Open the stash first."
+msgstr "請先開啟暫存區。"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:500
+#: cmd:cm_RemoveFromStash:0
+msgid "Remove from Stash"
+msgstr "從暫存區移除"
+
+#: src/atbcmder/ui/main_window_navigation.py:225
+#: src/atbcmder/ui/main_window_navigation.py:235
+msgid "Removed from the stash."
+msgstr "已從暫存區移除。"
+
+#: cmd:cm_RenameNoAsk:0
+msgid "RenameNoAsk"
+msgstr "搬移且不詢問"
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/main_window_app_commands.py:325
+msgid "Save File Details"
+msgstr "儲存檔案詳細資訊"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:484
+#: cmd:cm_SaveFileDetailsToFile:0
+msgid "Save File Details to File"
+msgstr "將檔案詳細資訊儲存為檔案"
+
+#: src/atbcmder/ui/options/page_ignore_list.py:73
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Save list in:"
+msgstr "清單儲存位置："
+
+#: src/atbcmder/core/commands/dummy_i18n.py:480
+#: cmd:cm_MarkCurrentPath:0
+msgid "Select all files in the same folder"
+msgstr "選取同一檔案夾中的所有檔案"
+
+#: src/atbcmder/ui/main_window_navigation.py:261
+msgid "Select files on this Mac to send."
+msgstr "請選取這台 Mac 上要傳送的檔案。"
+
+#: src/atbcmder/ui/main_window_navigation.py:246
+msgid "Select files on this Mac to share."
+msgstr "請選取這台 Mac 上要分享的檔案。"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:482
+#: cmd:cm_SetSortMode:0
+msgid "Set sort options"
+msgstr "設定排序選項"
+
+#: cmd:cm_SetTabOptionDirsInNewTab:0
+msgid "SetTabOptionDirsInNewTab"
+msgstr "鎖定此分頁"
+
+#: cmd:cm_SetTabOptionPathLocked:0
+msgid "SetTabOptionPathLocked"
+msgstr "鎖定分頁（禁止瀏覽）"
+
+#: cmd:cm_SetTabOptionPathResets:0
+msgid "SetTabOptionPathResets"
+msgstr "鎖定，但允許切換目錄"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:502
+#: cmd:cm_Share:0
+msgid "Share..."
+msgstr "分享…"
+
+#: src/atbcmder/ui/main_window_navigation.py:253
+msgid "Sharing is not available."
+msgstr "分享功能無法使用。"
+
+#~ msgid "Show the folder tree beside the files first (View > Tree View)."
+#~ msgstr ""
+
+#: src/atbcmder/core/commands/dummy_i18n.py:483
+#: cmd:cm_UniversalSingleDirectSort:0
+msgid "Sort panel by column"
+msgstr "依欄位排序面板"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Speed (MB/s)"
+msgstr "速度 (MB/s)"
+
+#: src/atbcmder/ui/main_window_navigation.py:193
+msgid "Stash"
+msgstr "暫存區"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:489
+#: cmd:cm_SyncChangeDir:0
+msgid "Synchronous Navigation"
+msgstr "同步瀏覽"
+
+#: src/atbcmder/ui/main_window_file_commands.py:611
+msgid "Synchronous navigation is off: the panels no longer match."
+msgstr "同步瀏覽已關閉：兩側面板已不再對應。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:580
+msgid "Synchronous navigation is on."
+msgstr "同步瀏覽已開啟。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:577
+msgid "Synchronous navigation works only between local folders."
+msgstr "同步瀏覽只能在本機檔案夾之間使用。"
+
+#: src/atbcmder/ui/main_window_app_commands.py:317
+#: src/atbcmder/ui/options/page_ignore_list.py:100
+msgid "Text files (*.txt);;All files (*)"
+msgstr "文字檔 (*.txt);;所有檔案 (*)"
+
+#: src/atbcmder/ui/main_window_app_commands.py:346
+msgid "The ignore list is empty. Add masks in Preferences > Ignore List."
+msgstr "忽略清單是空的。請在 偏好設定 > 忽略清單 中加入遮罩。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:537
+msgid "The selected files are not on a network share."
+msgstr "所選檔案不在網路共享上。"
+
+#: src/atbcmder/ui/main_window_navigation.py:233
+msgid "The stash is already empty."
+msgstr "暫存區已經是空的。"
+
+#: src/atbcmder/ui/main_window_navigation.py:213
+msgid "These files are already in the stash."
+msgstr "這些檔案已在暫存區中。"
+
+#: src/atbcmder/ui/main_window_network.py:116
+msgid "This folder is not on a volume that can be ejected."
+msgstr "此檔案夾所在的卷宗無法退出。"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Time (ms)"
+msgstr "時間 (ms)"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:497
+#: cmd:cm_ToggleFullscreenConsole:0
+msgid "Toggle Full-Window Terminal"
+msgstr "切換全視窗終端機"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:491
+#: cmd:cm_SwitchIgnoreList:0
+msgid "Toggle Ignore List"
+msgstr "切換忽略清單"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:487
+#: cmd:cm_TransferLeft:0
+msgid "Transfer to Left Panel"
+msgstr "傳送到左側面板"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:488
+#: cmd:cm_TransferRight:0
+msgid "Transfer to Right Panel"
+msgstr "傳送到右側面板"
+
+#: src/atbcmder/ui/main_window_network.py:147
+#: src/atbcmder/ui/main_window_network.py:157
+msgid "Unknown error"
+msgstr "未知的錯誤"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:506
+#: cmd:cm_SetAllTabsOptionNormal:0
+msgid "Unlock All Tabs"
+msgstr "解除鎖定所有分頁"
+
+#: src/atbcmder/core/commands/dummy_i18n.py:481
+#: cmd:cm_UnmarkCurrentPath:0
+msgid "Unselect all files in the same folder"
+msgstr "取消選取同一檔案夾中的所有檔案"
+
+#: src/atbcmder/ui/main_window_navigation.py:270
+msgid "iCloud Drive is not turned on for this Mac."
+msgstr "這台 Mac 未開啟 iCloud 雲碟。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:170
+msgid ""
+"Show the folder tree beside the files first: Show > Tree View (S"
+"plit)."
+msgstr "請先在檔案旁顯示檔案夾樹：顯示 > 樹狀檢視 (分割)。"
+
+#: src/atbcmder/ui/hash_benchmark_dialog.py:78
+msgid "Algorithm"
+msgstr "演算法"

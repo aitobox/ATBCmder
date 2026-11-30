@@ -77,7 +77,6 @@ def test_dropdown_overflow_preserves_nested_actions_and_external_args(qtbot):
     original = next(a for a in hidden if a.menu())
     assert original in _open_overflow_menu(win)
     assert not set(hidden) & set(aux)
-    # Hold the submenu: nested toolbar menus can be garbage-collected (pre-existing, tracked separately).
     nested_menu = original.menu().actions()[0].menu()
     children = nested_menu.actions()
     children[1].setChecked(True)

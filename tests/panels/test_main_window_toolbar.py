@@ -37,3 +37,37 @@ def test_toolbar_execute_external(qtbot) -> None:
         with patch('atbcmder.ui.main_window.QProcess.startDetached') as mock_start:
             win._execute_external(ext_item)
             mock_start.assert_called_once_with("echo", ["/test/active/path"])
+
+
+def test_nested_toolbar_menu_survives_gc(qtbot) -> None:
+    """Nested toolbar submenus keep their actions after gc.collect() with no Python refs held."""
+    import gc
+
+    win = MainWindow()
+    qtbot.addWidget(win)
+    nested = ToolbarItem(item_type="menu", tooltip="Tools", children=[
+        ToolbarItem(item_type="menu", tooltip="Nested", children=[
+            ToolbarItem(item_type="external", command_id="echo", command_args="x"),
+            ToolbarItem(command_id="cm_FlatView"),
+        ]),
+    ])
+    win.toolbar_mgr._toolbars["main"] = ToolbarDef(name="main", items=[nested])
+    win.populate_toolbar()
+
+    top_action = next(a for a in win.main_toolbar.actions() if a.menu())
+    # Touch the nested submenu once (as the overflow menu does), then drop every reference.
+    assert top_action.menu().actions()[0].menu() is not None
+    gc.collect()
+
+    top_menu = top_action.menu()
+    assert len(top_menu.actions()) == 1
+    nested_menu = top_menu.actions()[0].menu()
+    assert nested_menu is not None
+    children = nested_menu.actions()
+    assert len(children) == 2
+    with patch('atbcmder.ui.main_window.QProcess.startDetached') as launch:
+        children[0].trigger()
+        launch.assert_called_once_with("echo", ["x"])
+    with patch.object(win.command_registry, "execute") as execute:
+        children[1].trigger()
+        execute.assert_called_once_with("cm_FlatView", checked=True)

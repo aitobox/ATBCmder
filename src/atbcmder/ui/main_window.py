@@ -1661,13 +1661,22 @@ class MainWindow(
         if item.item_type == "menu":
             label = tr("More") if item.tooltip == "More" and not item.label_override else tr(item.label_override or item.tooltip or "")  # i18n: dynamic
             menu = QMenu(label, parent)
+            # Use a separate action instead of menu.menuAction(): PySide parents the
+            # menuAction wrapper to the menu and the menu wrapper to that action once
+            # action.menu() is called, and gc.collect() then destroys that isolated
+            # cycle (and the C++ submenu) for nested menus. A parent-owned action with
+            # setMenu() keeps both wrappers anchored to the parent's ownership tree.
+            menu_action = QAction(label, parent)
             if item.icon_name:
-                menu.setIcon(get_action_icon(item.command_id or "", item.icon_name, size=icon_sz))
+                icon = get_action_icon(item.command_id or "", item.icon_name, size=icon_sz)
+                menu.setIcon(icon)
+                menu_action.setIcon(icon)
+            menu_action.setMenu(menu)
             for child in item.children:
                 child_action = self._create_toolbar_action(child, menu)
                 if child_action:
                     menu.addAction(child_action)
-            return menu.menuAction()
+            return menu_action
 
         if item.command_id is None and item.item_type not in ("separator", "menu", "spacer"):
             return None

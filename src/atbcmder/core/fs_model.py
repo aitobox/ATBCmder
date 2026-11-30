@@ -1919,7 +1919,7 @@ class FileSystemModel(QAbstractTableModel):
             if obj is not None:
                 import shiboken6
                 if shiboken6.isValid(obj):
-                    obj._on_progress(nd, nf, cur)
+                    obj._on_progress(nd, nf, cur, t)
         def _on_error_weakref(msg, path, t=token):
             obj = weak_self()
             if obj is not None:
@@ -1995,7 +1995,12 @@ class FileSystemModel(QAbstractTableModel):
             self._entries.extend(entries)  # append, no sort/filter during streaming
             self.endInsertRows()
 
-    def _on_progress(self, ndirs: int, nfiles: int, current: str) -> None:
+    def _on_progress(self, ndirs: int, nfiles: int, current: str, token: int) -> None:
+        # Progress is queued from the loader thread and may arrive after the
+        # scan was finalised (soft cap hit, or superseded by a newer load).
+        # The terminal status must stay sticky, so drop stale updates.
+        if token != self._loader_token or self._flat_capped or not self._is_loading_flag:
+            return
         self.status_changed.emit(
             safe_tr("Scanning... %d dirs, %d files", ndirs, nfiles)
         )

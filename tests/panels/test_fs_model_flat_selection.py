@@ -60,6 +60,12 @@ def test_soft_cap_warning_is_final_status(qtbot, tmp_path):
         assert model._flat_capped
         assert len(model.entries) <= 21  # cap + ".."
         assert "truncated" in statuses[-1]
+
+        # A progress signal the loader queued before the cap took effect
+        # (stale token) must not overwrite the terminal status.
+        model._on_progress(0, 80, str(tmp_path), model._loader_token - 1)
+        model._on_progress(0, 80, str(tmp_path), model._loader_token)
+        assert "truncated" in statuses[-1]
     finally:
         model.shutdown()
 

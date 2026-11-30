@@ -489,6 +489,16 @@ tr("Select all files in the same folder")
 tr("Unselect all files in the same folder")
 tr("Set sort options")
 tr("Sort panel by column")
+tr("Save File Details to File")
+tr("Copy Network Names to Clipboard")
+tr("Open Archive")
+tr("Transfer to Left Panel")
+tr("Transfer to Right Panel")
+tr("Synchronous Navigation")
+tr("Focus Folder Tree")
+tr("Toggle Ignore List")
+tr("Configure Ignore List")
+tr("Ignore List")
 
 # Strings translated through a variable outside the command registry.
 # Hotkey editor fallback name for cm_DuplicateTab, which has no description.

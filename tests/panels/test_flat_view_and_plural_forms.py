@@ -13,24 +13,11 @@ from atbcmder.ui.main_window import MainWindow
 
 
 DEMOTED_STUB_COMMANDS: list[tuple[str, str]] = [
-    ("cm_SaveFileDetailsToFile", "cmd_SaveFileDetailsToFile"),
-    ("cm_SwitchIgnoreList", "cmd_SwitchIgnoreList"),
-    ("cm_OpenArchive", "cmd_OpenArchive"),
-    ("cm_CopyNetNamesToClip", "cmd_CopyNetNamesToClip"),
-    ("cm_SyncChangeDir", "cmd_SyncChangeDir"),
-    ("cm_TransferLeft", "cmd_TransferLeft"),
-    ("cm_TransferRight", "cmd_TransferRight"),
     ("cm_ContextMenu", "cmd_ContextMenu"),
     ("cm_ShowButtonMenu", "cmd_ShowButtonMenu"),
-    ("cm_RenameNoAsk", "cmd_RenameNoAsk"),
     ("cm_ToggleFullscreenConsole", "cmd_ToggleFullscreenConsole"),
     ("cm_Benchmark", "cmd_Benchmark"),
     ("cm_ExecuteToolbarItem", "cmd_ExecuteToolbarItem"),
-    ("cm_FocusTreeView", "cmd_FocusTreeView"),
-    ("cm_SetSortMode", "cmd_SetSortMode"),
-    ("cm_UniversalSingleDirectSort", "cmd_UniversalSingleDirectSort"),
-    ("cm_MarkCurrentPath", "cmd_MarkCurrentPath"),
-    ("cm_UnmarkCurrentPath", "cmd_UnmarkCurrentPath"),
 ]
 
 

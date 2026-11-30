@@ -46,6 +46,11 @@ _COMMANDS = [
     ("cm_FileLinker", "Combine Files", [], "Main", ""),
     ("cm_FileSpliter", "Split File", [], "Main", ""),
     ("cm_CopyFileDetailsToClip", "Copy File Details", [], "Main", ""),
+    ("cm_SaveFileDetailsToFile", "Save File Details to File", [], "Main", ""),
+    ("cm_CopyNetNamesToClip", "Copy Network Names to Clipboard", [], "Main", ""),
+    ("cm_OpenArchive", "Open Archive", [], "Main", ""),
+    ("cm_TransferLeft", "Transfer to Left Panel", [], "Main", ""),
+    ("cm_TransferRight", "Transfer to Right Panel", [], "Main", ""),
 ]
 
 

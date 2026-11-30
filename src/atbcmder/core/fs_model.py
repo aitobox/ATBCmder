@@ -1806,6 +1806,10 @@ class FileSystemModel(QAbstractTableModel):
 
     def _apply_filter(self, emit_reset: bool = True) -> None:
         source = self._all_entries
+        from atbcmder.core.ignore_list import active_masks, is_ignored
+        ignored = active_masks(self._cfg)
+        if ignored:
+            source = [e for e in source if not is_ignored(e.name, e.path, e.is_dir, ignored)]
         masks = getattr(self, "_file_masks", None)
         if masks:
             source = [

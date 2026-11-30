@@ -313,9 +313,15 @@ class ConfigCommandsMixin:
             QApplication.clipboard().setText("\n".join(paths))
 
     def cmd_CopyFileDetailsToClip(self) -> None:
+        lines = self._file_details_lines()
+        if lines:
+            QApplication.clipboard().setText("\n".join(lines))
+
+    def _file_details_lines(self) -> list[str]:
+        """Tab-separated details of the selected entries, or of the one under the cursor."""
         model = self.active_panel.current_model()
         if not model:
-            return
+            return []
         entries = model.selected_entries()
         if not entries:
             view = self.active_panel.current_view()
@@ -325,11 +331,10 @@ class ConfigCommandsMixin:
                     entry = model.entry_at(row)
                     if entry:
                         entries = [entry]
-        if entries:
-            details = []
-            for e in entries:
-                details.append(f"{e.name}\t{e.size_str}\t{e.mtime_str}\t{e.perm_str}\t{e.owner}")
-            QApplication.clipboard().setText("\n".join(details))
+        return [
+            f"{e.name}\t{e.size_str}\t{e.mtime_str}\t{e.perm_str}\t{e.owner}"
+            for e in entries if e.name != ".."
+        ]
 
     def cmd_CompareDirectories(self) -> None:
         model_act = self.active_panel.current_model()

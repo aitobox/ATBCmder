@@ -13,7 +13,6 @@ from pathlib import Path
 from PySide6.QtCore import QUrl
 from PySide6.QtWidgets import QMessageBox, QFileDialog
 
-from ..core.cmd_registry import stub_command
 from ..core.i18n import tr, safe_tr
 from ..core.operation_log import actual_log_path
 from .main_window_support import _safe_delete_later
@@ -302,9 +301,71 @@ class AppCommandsMixin:
                 tr("Save Tabs"),
                 safe_tr("Failed to save file '%s':\n%s", filename, str(exc)),
             )
-    @stub_command
-    def cmd_SaveFileDetailsToFile(self) -> None: pass
-    @stub_command
-    def cmd_SwitchIgnoreList(self) -> None: pass
-    @stub_command
-    def cmd_OpenArchive(self) -> None: pass
+    def cmd_SaveFileDetailsToFile(self, *params: str) -> None:
+        """Save the details of the selected files (or the file under the cursor) to a text file.
+
+        The lines match cm_CopyFileDetailsToClip. The first parameter, if given, is the file name.
+        """
+        lines = self._file_details_lines()
+        if not lines:
+            return
+        filename = params[0] if params and params[0] else ""
+        if not filename:
+            model = self.active_panel.current_model()
+            start = os.path.join(model.current_path, "file_details.txt") if model and "://" not in model.current_path else "file_details.txt"
+            filename, _ = QFileDialog.getSaveFileName(
+                self, tr("Save File Details"), start, tr("Text files (*.txt);;All files (*)")
+            )
+            if not filename:
+                return
+        try:
+            Path(filename).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        except OSError as exc:
+            QMessageBox.critical(
+                self, tr("Save File Details"), safe_tr("Failed to save file '%s':\n%s", filename, str(exc))
+            )
+
+    def cmd_SwitchIgnoreList(self, *params: str) -> None:
+        """Turn the ignore list on or off (DC parameter ``ignorelist=on|off``) and reload both panels."""
+        from ..core import ignore_list
+        from ..core.command_params import bool_value, param_value
+
+        current = ignore_list.is_enabled(self._cfg)
+        wanted = bool_value(param_value(params, "ignorelist")) if params else None
+        wanted = (not current) if wanted is None else wanted
+        if wanted == current:
+            return
+        self._cfg.set(ignore_list.SECTION, "enabled", wanted)
+        self._cfg.save()
+        self._sync_cmd_actions_checked("cm_SwitchIgnoreList", wanted)
+        for panel in (self.left_panel, self.right_panel):
+            model = panel.current_model() if panel else None
+            if model is not None:
+                model.refresh()
+        if wanted and not ignore_list.list_file(self._cfg).exists():
+            self._show_panel_message(tr("The ignore list is empty. Add masks in Preferences > Ignore List."), 5000)
+        else:
+            self._show_panel_message(
+                tr("Ignore list is on: matching files are hidden.") if wanted else tr("Ignore list is off."), 3000
+            )
+
+    def cmd_OpenArchive(self) -> None:
+        """Open the archive under the cursor as a folder; on a folder, enter it (DC cm_OpenArchive)."""
+        from ..core.fs_loaders import archive_vfs_uri
+
+        panel = self.active_panel
+        model = panel.current_model() if panel else None
+        view = panel.current_view() if panel else None
+        if model is None or view is None:
+            return
+        entry = model.entry_at(view.currentIndex().row())
+        if entry is None or entry.name == "..":
+            return
+        if entry.is_dir:
+            model.navigate_to(entry.path)
+            return
+        uri = archive_vfs_uri(entry.path)
+        if uri is None:
+            self._show_panel_message(safe_tr("%s is not an archive ATBCmder can open.", entry.name), 4000)
+            return
+        model.navigate_to(uri)

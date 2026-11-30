@@ -162,3 +162,247 @@ def test_set_sort_mode_maps_dc_values_to_settings(main_win: MainWindow) -> None:
     assert cfg.get("view", "sort_special") is True
     assert cfg.get("view", "new_files_position") == "top"
     assert cfg.get("view", "updated_files_position") == "no_change"
+
+
+# --- #348 File and Panel ------------------------------------------------------------------
+
+
+def test_file_and_panel_commands_are_implemented(main_win: MainWindow) -> None:
+    _assert_implemented(
+        main_win,
+        "cm_SaveFileDetailsToFile", "cm_CopyNetNamesToClip", "cm_OpenArchive", "cm_RenameNoAsk",
+        "cm_TransferLeft", "cm_TransferRight", "cm_SyncChangeDir", "cm_FocusTreeView",
+        "cm_SwitchIgnoreList", "cm_OptionsIgnoreList",
+    )
+
+
+def test_rename_no_ask_moves_without_dialog(main_win: MainWindow) -> None:
+    with patch.object(MainWindow, "cmd_MoveNoConfirm") as move:
+        main_win.command_registry.execute("cm_RenameNoAsk")
+    move.assert_called_once()
+
+
+def test_options_ignore_list_opens_its_page(main_win: MainWindow) -> None:
+    with patch.object(MainWindow, "cmd_Options") as options:
+        main_win.command_registry.execute("cm_OptionsIgnoreList")
+    options.assert_called_once_with("Ignore List")
+
+
+def test_save_file_details_writes_the_clipboard_lines(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    (tmp_path / "left" / "a.txt").write_text("abc")
+    model = main_win.active_panel.current_model()
+    model.refresh()
+    _wait_loaded(qtbot, model)
+    _focus_path(main_win, str(tmp_path / "left" / "a.txt"))
+    out = tmp_path / "details.txt"
+    main_win.command_registry.execute("cm_SaveFileDetailsToFile", str(out))
+    lines = out.read_text(encoding="utf-8").splitlines()
+    assert lines == main_win._file_details_lines()
+    assert lines[0].startswith("a.txt\t")
+
+
+def test_save_file_details_reports_write_errors(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    (tmp_path / "left" / "a.txt").write_text("abc")
+    model = main_win.active_panel.current_model()
+    model.refresh()
+    _wait_loaded(qtbot, model)
+    _focus_path(main_win, str(tmp_path / "left" / "a.txt"))
+    with patch("atbcmder.ui.main_window_app_commands.QMessageBox.critical") as critical:
+        main_win.command_registry.execute("cm_SaveFileDetailsToFile", str(tmp_path / "missing" / "x.txt"))
+    critical.assert_called_once()
+
+
+def test_network_names_for_mounted_shares() -> None:
+    from atbcmder.core.net_names import network_name
+
+    mounts = {
+        "/Volumes/Projects/a b.txt": ("smbfs", "/Volumes/Projects", "//alice;WG@nas.local/Projects"),
+        "/Volumes/export/x": ("nfs", "/Volumes/export", "nas:/srv/export"),
+        "/Volumes/dav/f.txt": ("webdav", "/Volumes/dav", "https://dav.example.com/files/"),
+        "/Users/me/local.txt": ("apfs", "/System/Volumes/Data", "/dev/disk3s5"),
+    }
+    lookup = mounts.get
+    assert network_name("/Volumes/Projects/a b.txt", lookup) == "smb://nas.local/Projects/a%20b.txt"
+    assert network_name("/Volumes/export/x", lookup) == "nfs://nas/srv/export/x"
+    assert network_name("/Volumes/dav/f.txt", lookup) == "https://dav.example.com/files/f.txt"
+    assert network_name("/Users/me/local.txt", lookup) is None
+    assert network_name("vfs://sftp://host/home/a.txt", lookup) == "sftp://host/home/a.txt"
+    assert network_name("vfs:///Users/me/a.zip/inner.txt", lookup) is None
+
+
+def test_copy_net_names_copies_only_network_files(main_win: MainWindow) -> None:
+    from PySide6.QtWidgets import QApplication
+
+    QApplication.clipboard().setText("before")
+    with (
+        patch.object(MainWindow, "_get_selected_or_current_paths", return_value=["/tmp/local.txt"]),
+        patch.object(MainWindow, "_show_panel_message") as message,
+    ):
+        main_win.command_registry.execute("cm_CopyNetNamesToClip")
+    assert QApplication.clipboard().text() == "before"
+    message.assert_called_once()
+
+    with patch.object(
+        MainWindow, "_get_selected_or_current_paths", return_value=["vfs://sftp://host/a.txt", "/tmp/local.txt"]
+    ):
+        main_win.command_registry.execute("cm_CopyNetNamesToClip")
+    assert QApplication.clipboard().text() == "sftp://host/a.txt"
+
+
+def test_open_archive_enters_folders_and_opens_archives(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    import zipfile
+
+    left = tmp_path / "left"
+    (left / "sub").mkdir()
+    with zipfile.ZipFile(left / "pack.dat.zip", "w") as zf:
+        zf.writestr("inner.txt", "x")
+    (left / "plain.txt").write_text("x")
+    model = main_win.active_panel.current_model()
+    model.refresh()
+    _wait_loaded(qtbot, model)
+
+    with patch.object(FileSystemModel, "navigate_to") as navigate:
+        _focus_path(main_win, str(left / "sub"))
+        main_win.command_registry.execute("cm_OpenArchive")
+        _focus_path(main_win, str(left / "pack.dat.zip"))
+        main_win.command_registry.execute("cm_OpenArchive")
+        with patch.object(MainWindow, "_show_panel_message") as message:
+            _focus_path(main_win, str(left / "plain.txt"))
+            main_win.command_registry.execute("cm_OpenArchive")
+    assert [c.args[0] for c in navigate.call_args_list] == [str(left / "sub"), f"vfs://{left / 'pack.dat.zip'}/"]
+    message.assert_called_once()
+
+
+def test_transfer_left_and_right(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    left, right = tmp_path / "left", tmp_path / "right"
+    (left / "sub").mkdir()
+    model = main_win.left_panel.current_model()
+    model.refresh()
+    _wait_loaded(qtbot, model)
+    _focus_path(main_win, str(left / "sub"))
+
+    # Active left panel: the folder under the cursor opens on the right.
+    main_win.command_registry.execute("cm_TransferRight")
+    qtbot.waitUntil(lambda: main_win.right_panel.current_model().current_path == str(left / "sub"), timeout=5000)
+
+    # The inactive right panel is the source: the left panel opens its folder.
+    main_win.right_panel.current_model().navigate_to(str(right))
+    qtbot.waitUntil(lambda: main_win.right_panel.current_model().current_path == str(right), timeout=5000)
+    main_win.command_registry.execute("cm_TransferLeft")
+    qtbot.waitUntil(lambda: main_win.left_panel.current_model().current_path == str(right), timeout=5000)
+
+
+def test_sync_change_dir_mirrors_subfolders_and_parent(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    left, right = tmp_path / "left", tmp_path / "right"
+    for root in (left, right):
+        (root / "src" / "core").mkdir(parents=True)
+    lm, rm = main_win.left_panel.current_model(), main_win.right_panel.current_model()
+
+    main_win.command_registry.execute("cm_SyncChangeDir")
+    assert main_win._sync_change_dir_path == str(left)
+
+    lm.navigate_to(str(left / "src"))
+    qtbot.waitUntil(lambda: rm.current_path == str(right / "src"), timeout=5000)
+    lm.navigate_to(str(left / "src" / "core"))
+    qtbot.waitUntil(lambda: rm.current_path == str(right / "src" / "core"), timeout=5000)
+    lm.navigate_to(str(left / "src"))
+    qtbot.waitUntil(lambda: rm.current_path == str(right / "src"), timeout=5000)
+
+    # A jump elsewhere breaks the link, as in DC.
+    lm.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: main_win._sync_change_dir_path == "", timeout=5000)
+    assert rm.current_path == str(right / "src")
+
+
+def test_sync_change_dir_stops_when_the_other_side_has_no_such_folder(
+    main_win: MainWindow, qtbot, tmp_path: Path
+) -> None:
+    (tmp_path / "left" / "only_left").mkdir()
+    lm, rm = main_win.left_panel.current_model(), main_win.right_panel.current_model()
+    main_win.command_registry.execute("cm_SyncChangeDir")
+    lm.navigate_to(str(tmp_path / "left" / "only_left"))
+    qtbot.waitUntil(lambda: main_win._sync_change_dir_path == "", timeout=5000)
+    assert rm.current_path == str(tmp_path / "right")
+    main_win.command_registry.execute("cm_SyncChangeDir")
+    main_win.command_registry.execute("cm_SyncChangeDir")
+    assert main_win._sync_change_dir_path == ""
+
+
+def test_focus_tree_view_toggles_between_tree_and_files(main_win: MainWindow, qtbot) -> None:
+    main_win.show()
+    qtbot.waitExposed(main_win)
+    tab = main_win.active_panel.current_tab()
+    with patch.object(MainWindow, "_show_panel_message") as message:
+        main_win.command_registry.execute("cm_FocusTreeView")
+    message.assert_called_once()
+
+    tab.set_tree_mode("split")
+    tab.view.setFocus()
+    main_win.command_registry.execute("cm_FocusTreeView")
+    qtbot.waitUntil(lambda: tab.tree_view.hasFocus(), timeout=2000)
+    main_win.command_registry.execute("cm_FocusTreeView")
+    qtbot.waitUntil(lambda: tab.view.hasFocus(), timeout=2000)
+
+
+def test_ignore_list_masks_follow_dc_rules(tmp_path: Path) -> None:
+    from atbcmder.core import ignore_list
+
+    masks = ignore_list._compile(["*.TMP", "build/", "/secret/plan.txt", ".DS_Store;Thumbs.db"])
+    assert ignore_list.is_ignored("a.tmp", "/x/a.tmp", False, masks)
+    assert ignore_list.is_ignored("build", "/x/build", True, masks)
+    assert not ignore_list.is_ignored("build", "/x/build", False, masks)
+    assert ignore_list.is_ignored("plan.txt", "/secret/plan.txt", False, masks)
+    assert not ignore_list.is_ignored("plan.txt", "/other/plan.txt", False, masks)
+    assert ignore_list.is_ignored("Thumbs.db", "/x/Thumbs.db", False, masks)
+    assert not ignore_list.is_ignored("..", "/x", True, masks)
+
+
+def test_switch_ignore_list_hides_matching_files(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
+    from atbcmder.core import ignore_list
+
+    left = tmp_path / "left"
+    (left / "keep.txt").write_text("k")
+    (left / "drop.tmp").write_text("d")
+    list_path = tmp_path / "ignore.txt"
+    ignore_list.write_masks(list_path, ["*.tmp"])
+    cfg = main_win._cfg
+    cfg.set(ignore_list.SECTION, "file", str(list_path))
+    cfg.set(ignore_list.SECTION, "enabled", False)
+    model = main_win.left_panel.current_model()
+    model.refresh()
+    _wait_loaded(qtbot, model)
+
+    def names() -> set[str]:
+        return {e.name for e in model.entries}
+
+    assert "drop.tmp" in names()
+    main_win.command_registry.execute("cm_SwitchIgnoreList")
+    qtbot.waitUntil(lambda: "drop.tmp" not in names() and "keep.txt" in names(), timeout=5000)
+    assert cfg.get(ignore_list.SECTION, "enabled") is True
+    main_win.command_registry.execute("cm_SwitchIgnoreList", "ignorelist=on")
+    assert cfg.get(ignore_list.SECTION, "enabled") is True
+    main_win.command_registry.execute("cm_SwitchIgnoreList", "ignorelist=off")
+    qtbot.waitUntil(lambda: "drop.tmp" in names(), timeout=5000)
+
+
+def test_ignore_list_page_round_trips_masks(qtbot, tmp_path: Path) -> None:
+    from atbcmder.core import ignore_list
+    from atbcmder.core.config import Config
+    from atbcmder.ui.options.page_ignore_list import IgnoreListPage
+
+    list_path = tmp_path / "lists" / "ignore.txt"
+    Config().set(ignore_list.SECTION, "file", str(list_path))
+    page = IgnoreListPage()
+    qtbot.addWidget(page)
+    assert not page.masks_edit.isEnabled()
+    page.enable_check.setChecked(True)
+    assert page.masks_edit.isEnabled()
+    page.masks_edit.setPlainText("*.bak\n\n  node_modules/  \n")
+    page.save_settings()
+    assert list_path.read_text(encoding="utf-8") == "*.bak\nnode_modules/\n"
+    assert ignore_list.is_enabled() is True
+
+    again = IgnoreListPage()
+    qtbot.addWidget(again)
+    assert again.masks_edit.toPlainText() == "*.bak\nnode_modules/"
+    again.retranslate_ui()

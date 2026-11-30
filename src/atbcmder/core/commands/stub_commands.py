@@ -20,7 +20,6 @@ _COMMANDS: dict[str, str] = {
     "cm_CopyDialog": "File",
     "cm_CopyFullNamesToClip": "File",
     "cm_CopyNames": "File",
-    "cm_CopyNetNamesToClip": "File",
     "cm_CopyToClipboard": "File",
     "cm_CutToClipboard": "File",
     "cm_EditNew": "File",
@@ -32,13 +31,11 @@ _COMMANDS: dict[str, str] = {
     "cm_GroupRename": "File",
     "cm_HardLink": "File",
     "cm_InternalViewer": "File",
-    "cm_OpenArchive": "File",
     "cm_PackFiles": "File",
     "cm_Properties": "File",
     "cm_QuickView": "File",
     "cm_RenameNoAsk": "File",
     "cm_RenameNoDialog": "File",
-    "cm_SaveFileDetailsToFile": "File",
     "cm_SetAllFileProperties": "File",
     "cm_ShowCopyDialog": "File",
     "cm_ShowDifferences": "File",
@@ -47,8 +44,6 @@ _COMMANDS: dict[str, str] = {
     "cm_ShowRenameDialog": "File",
     "cm_SplitToFiles": "File",
     "cm_SymLink": "File",
-    "cm_TransferLeft": "File",
-    "cm_TransferRight": "File",
     "cm_ViewFileDetails": "File",
     # Panel
     "cm_ChangePanelRoot": "Panel",
@@ -57,7 +52,6 @@ _COMMANDS: dict[str, str] = {
     "cm_DirectoryHotlistAdd": "Panel",
     "cm_Eject": "Panel",
     "cm_EjectDisk": "Panel",
-    "cm_FocusTreeView": "Panel",
     "cm_GotoNextFile": "Panel",
     "cm_GotoPrevFile": "Panel",
     "cm_History_next": "Panel",
@@ -69,8 +63,6 @@ _COMMANDS: dict[str, str] = {
     "cm_SetPathFromHistory": "Panel",
     "cm_SetPathFromPanel": "Panel",
     "cm_ShowFilter": "Panel",
-    "cm_SwitchIgnoreList": "Panel",
-    "cm_SyncChangeDir": "Panel",
     # Mark
     "cm_LoadSelectionFromFile": "Mark",
     "cm_MarkEverything": "Mark",
@@ -135,7 +127,6 @@ _COMMANDS: dict[str, str] = {
     "cm_LoggingSetup": "Configuration",
     "cm_OperationsConfig": "Configuration",
     "cm_OptionsFileHotlist": "Configuration",
-    "cm_OptionsIgnoreList": "Configuration",
     "cm_OptionsLeftPanel": "Configuration",
     "cm_OptionsMisc": "Configuration",
     "cm_OptionsPanel": "Configuration",
@@ -152,10 +143,7 @@ _COMMANDS: dict[str, str] = {
 # Double Commander commands whose ``cmd_*`` method on MainWindow is still a placeholder. They
 # keep an empty description (the status bar spells out the ID) until they are implemented.
 _PENDING_DC_COMMANDS: frozenset[str] = frozenset({
-    "cm_ContextMenu", "cm_CopyNetNamesToClip", "cm_ExecuteToolbarItem", "cm_FocusTreeView",
-    "cm_OpenArchive", "cm_RenameNoAsk", "cm_SaveFileDetailsToFile",
-    "cm_ShowButtonMenu", "cm_SwitchIgnoreList", "cm_SyncChangeDir",
-    "cm_ToggleFullscreenConsole", "cm_TransferLeft", "cm_TransferRight",
+    "cm_ContextMenu", "cm_ExecuteToolbarItem", "cm_ShowButtonMenu", "cm_ToggleFullscreenConsole",
 })
 
 

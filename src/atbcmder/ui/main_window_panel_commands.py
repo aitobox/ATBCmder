@@ -8,9 +8,8 @@ from __future__ import annotations
 import os
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QMessageBox, QInputDialog
+from PySide6.QtWidgets import QApplication, QMessageBox, QInputDialog
 
-from ..core.cmd_registry import stub_command
 from ..core.command_params import bool_value, param_value
 from ..core.i18n import tr
 from ..utils.path_utils import expand_path, real_home
@@ -162,9 +161,20 @@ class PanelCommandsMixin:
     def cmd_FocusSwap(self) -> None:
         self.toggle_panel_focus()
 
-    @stub_command
     def cmd_FocusTreeView(self) -> None:
-        pass  # Stub: Tree view is not implemented yet
+        """Move the focus between the folder tree and the file list of the active panel."""
+        tab = self.active_panel.current_tab() if self.active_panel else None
+        if tab is None:
+            return
+        if tab.get_tree_mode() != "split":
+            self._show_panel_message(tr("Show the folder tree beside the files first (View > Tree View)."), 4000)
+            return
+        tree = tab.tree_view
+        focused = QApplication.focusWidget()
+        if focused is not None and (focused is tree or tree.isAncestorOf(focused)):
+            tab.view.setFocus()
+        else:
+            tree.setFocus()
 
     def cmd_Exchange(self) -> None:
         if not self.left_panel or not self.right_panel:

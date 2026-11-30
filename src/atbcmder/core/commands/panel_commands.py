@@ -49,6 +49,9 @@ _COMMANDS = [
     ("cm_FocusSwap", "Swap focus between panels", [], "Main", ""),
     ("cm_SwitchPanel", "Swap focus between panels (alias)", ['Tab'], "Main", ""),
     ("cm_OpenPathFromHistory", "Open path from history", [], "Main", ""),
+    ("cm_SyncChangeDir", "Synchronous Navigation", [], "Main", ""),
+    ("cm_FocusTreeView", "Focus Folder Tree", [], "Main", ""),
+    ("cm_SwitchIgnoreList", "Toggle Ignore List", [], "Main", ""),
 ]
 
 

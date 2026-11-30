@@ -167,6 +167,25 @@ def is_network_filesystem(path: str) -> bool:
     return False
 
 
+def mount_info(path: str) -> tuple[str, str, str] | None:
+    """Return ``(fstype, mounted_on, mounted_from)`` of the volume holding *path* (macOS only)."""
+    if sys.platform != "darwin" or _statfs is None or not path or path.startswith("vfs://"):
+        return None
+    st = _DarwinStatFS()
+    try:
+        ret = _statfs(os.path.abspath(path).encode("utf-8", "surrogateescape"), ctypes.byref(st))
+    except (OSError, ValueError) as exc:
+        logger.debug("statfs failed for %s: %s", path, exc)
+        return None
+    if ret != 0:
+        return None
+
+    def _text(raw: bytes) -> str:
+        return raw.rstrip(b"\x00").decode("utf-8", "surrogateescape")
+
+    return _text(st.f_fstypename).lower(), _text(st.f_mntonname), _text(st.f_mntfromname)
+
+
 def has_xattr_support() -> bool:
     """Return True if xattr operations are available on this platform."""
     return _HAS_XATTR

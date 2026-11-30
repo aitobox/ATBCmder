@@ -25,6 +25,7 @@ from .page_toolbar import ToolbarOptionsPage, MiddleToolbarOptionsPage
 from .page_operations import OperationsPage
 from .page_auto_refresh import AutoRefreshPage
 from .page_log import LogPage
+from .page_ignore_list import IgnoreListPage
 from ...core.i18n import tr, current_language, change_language
 from ...core.config import Config
 from ...core.theme_manager import ThemeManager, normalize_appearance, normalize_theme
@@ -53,6 +54,7 @@ PAGE_ICON_MAP: dict[str, str] = {
     "Middle Toolbar": "opt-middle-toolbar",
     "Operations": "opt-operations",
     "Log": "opt-log",
+    "Ignore List": "opt-quicksearch",
 }
 
 class OptionsDialog(QDialog):
@@ -108,6 +110,7 @@ class OptionsDialog(QDialog):
         self._add_page(FileAssociationsPage())
         self._add_page(DirectoryHotlistPage())
         self._add_page(QuickSearchPage())
+        self._add_page(IgnoreListPage())
         self.semantic_filter_page = SemanticFilterPage(self)
         self._add_page(self.semantic_filter_page)
         # TODO: We have not implemented this feature yet, implement in the next version

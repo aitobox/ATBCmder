@@ -37,6 +37,7 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_CopyNoConfirm": "cm_CopyNoAsk",
     "cm_SetFileDate": "cm_SetFileProperties",
     "cm_MarkCopyNames": "cm_CopyNamesToClip",
+    "cm_RenameNoAsk": "cm_MoveNoConfirm",
     # Panel / navigation
     "cm_ChangePanelRoot": "cm_ChangeDirToRoot",
     "cm_CmdLineInPath": "cm_AddPathToCmdLine",
@@ -108,6 +109,7 @@ OPTIONS_PAGE_ALIASES: dict[str, str | None] = {
     "cm_OptionsMisc": None,
     "cm_OptionsIcons": "General",
     "cm_OptionsLayout": "General",
+    "cm_OptionsIgnoreList": "Ignore List",
 }
 
 _NOT_DC = "Not a Double Commander command and no defined behaviour to port."

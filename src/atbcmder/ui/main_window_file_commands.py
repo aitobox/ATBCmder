@@ -524,9 +524,20 @@ class FileCommandsMixin:
     def cmd_CopyPathNoSepOfFilesToClip(self) -> None:
         self.cmd_CopyPathOfFilesToClip()
 
-    @stub_command
     def cmd_CopyNetNamesToClip(self) -> None:
-        pass
+        """Copy the network URLs (smb://, nfs://, sftp://...) of the selected files to the clipboard."""
+        from ..core.net_names import network_name
+
+        paths = self._get_selected_or_current_paths()
+        if not paths:
+            return
+        names = [name for name in (network_name(p) for p in paths) if name]
+        if not names:
+            self._show_panel_message(tr("The selected files are not on a network share."), 4000)
+            return
+        QApplication.clipboard().setText("\n".join(names))
+        if len(names) < len(paths):
+            self._show_panel_message(tr("Files on local disks were left out."), 4000)
 
     def cmd_TargetEqualSource(self) -> None:
         source_model = self.active_panel.current_model()
@@ -552,17 +563,76 @@ class FileCommandsMixin:
         left_path = self.left_panel.current_model().current_path
         self.right_panel.current_model().navigate_to(left_path)
 
-    @stub_command
-    def cmd_SyncChangeDir(self, checked: bool) -> None:
-        pass
+    def cmd_SyncChangeDir(self, checked: bool | None = None) -> None:
+        """Toggle synchronous navigation: the other panel follows into subfolders and back up.
 
-    @stub_command
+        Like DC, the link breaks (and the command turns off) as soon as the panels can no
+        longer mirror each other: a jump elsewhere, a missing folder or a non-local path.
+        """
+        enabled = not self._sync_change_dir_path if checked is None else bool(checked)
+        path = self.active_panel.current_model().current_path if enabled and self.active_panel else ""
+        if enabled and not self._is_local_dir(path):
+            enabled = False
+            self._show_panel_message(tr("Synchronous navigation works only between local folders."), 4000)
+        self._set_sync_change_dir(os.path.normpath(path) if enabled else "")
+        if enabled:
+            self._show_panel_message(tr("Synchronous navigation is on."), 3000)
+
+    @staticmethod
+    def _is_local_dir(path: str) -> bool:
+        return bool(path) and "://" not in path and os.path.isdir(path)
+
+    _sync_change_dir_path = ""
+
+    def _set_sync_change_dir(self, path: str) -> None:
+        self._sync_change_dir_path = path
+        self._sync_cmd_actions_checked("cm_SyncChangeDir", bool(path))
+
+    def _on_panel_path_for_sync(self, panel: FilePanel, path: str) -> None:
+        """Mirror a directory change of the active panel in the other panel (DC FileViewAfterChangePath)."""
+        current = self._sync_change_dir_path
+        if not current or panel is not self.active_panel or not path:
+            return
+        new = os.path.normpath(path)
+        if new == current:
+            return
+        other = self._opposite_panel()
+        other_model = other.current_model() if other else None
+        other_path = other_model.current_path if other_model else ""
+        target = ""
+        if self._is_local_dir(new) and self._is_local_dir(other_path):
+            if os.path.dirname(new) == current:
+                target = os.path.join(other_path, os.path.basename(new))
+            elif new == os.path.dirname(current):
+                target = os.path.dirname(os.path.normpath(other_path))
+        if not target or not os.path.isdir(target) or os.path.normpath(target) == os.path.normpath(other_path):
+            self._set_sync_change_dir("")
+            self._show_panel_message(tr("Synchronous navigation is off: the panels no longer match."), 4000)
+            return
+        self._sync_change_dir_path = new
+        other_model.navigate_to(target)
+
+    def _transfer_path(self, source: FilePanel, target: FilePanel) -> None:
+        """Open in *target* the folder under the cursor of *source*, or *source*'s folder (DC DoTransferPath)."""
+        target_model = target.current_model() if target else None
+        source_model = source.current_model() if source else None
+        if target_model is None or source_model is None:
+            return
+        if source is self.active_panel:
+            path, focus_name = transfer_target(source_model, self._focused_entry(source))
+        else:
+            path, focus_name = source_model.current_path, ""
+        if focus_name and path != target_model.current_path:
+            target_model.request_focus(focus_name)
+        target_model.navigate_to(path)
+
     def cmd_TransferLeft(self) -> None:
-        pass
+        """Show in the left panel what is under the cursor in the right panel (or the right panel's folder)."""
+        self._transfer_path(self.right_panel, self.left_panel)
 
-    @stub_command
     def cmd_TransferRight(self) -> None:
-        pass
+        """Show in the right panel what is under the cursor in the left panel (or the left panel's folder)."""
+        self._transfer_path(self.left_panel, self.right_panel)
 
     def cmd_RunTerm(self, *, panel: FilePanel | None = None) -> None:
         target_panel = panel if panel is not None else self.active_panel
@@ -678,10 +748,6 @@ class FileCommandsMixin:
 
     @stub_command
     def cmd_ShowButtonMenu(self) -> None:
-        pass
-
-    @stub_command
-    def cmd_RenameNoAsk(self) -> None:
         pass
 
     def cmd_RenameOnly(self) -> None:

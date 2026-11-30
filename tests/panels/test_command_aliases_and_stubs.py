@@ -168,13 +168,13 @@ def test_main_window_stub_feedback_without_duplicate_messages(qtbot, isolated_en
     with patch.object(win.statusBar(), "showMessage", side_effect=lambda msg, *_: shown.append(msg)):
         win.execute_command("cm_FakeUnwiredTestStub")
         reg.execute("cm_FakeUnwiredTestStub")
-        win.execute_command("cm_FocusTreeView")
+        win.execute_command("cm_ContextMenu")
 
     assert len(shown) == 3
     assert "Fake Unwired Test Stub" in shown[0] and "cm_" not in shown[0]
     assert shown[1] == shown[0]
     from atbcmder.core.cmd_registry import command_display_name
-    assert command_display_name("cm_FocusTreeView") in shown[2] and "cm_" not in shown[2]
+    assert command_display_name("cm_ContextMenu") in shown[2] and "cm_" not in shown[2]
     win.close()
 
 

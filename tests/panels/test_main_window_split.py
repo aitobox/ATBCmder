@@ -93,3 +93,41 @@ def test_formerly_duplicated_commands_defined_once() -> None:
     src = inspect.getsource(mw)
     assert src.count("def cmd_SetFileProperties") == 1
     assert src.count("def cmd_ToggleBetweenPanels") == 1
+
+
+STARTUP_PHASES = (
+    "_init_window_state", "_init_central_layout", "_init_panels", "_restore_session",
+    "_connect_panel_signals", "_init_command_line", "_init_footer", "_init_main_toolbar",
+    "_init_status_monitoring", "_init_menu", "_update_cmd_prompt", "_init_system_tray",
+    "_init_operation_state", "_init_window_shortcuts", "_register_commands",
+    "_init_toolbar_items", "_finish_startup",
+)
+
+
+def test_init_is_an_ordered_list_of_named_setup_phases() -> None:
+    """``MainWindow.__init__`` (once 618 lines) only calls its setup phases, in a fixed order."""
+    # Parse the module: conftest wraps ``MainWindow.__init__`` with an instance tracker.
+    cls = next(
+        node for node in ast.parse(inspect.getsource(main_window)).body
+        if isinstance(node, ast.ClassDef) and node.name == "MainWindow"
+    )
+    init = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == "__init__")
+    calls = [
+        node.value.func.attr
+        for node in init.body
+        if isinstance(node, (ast.Expr, ast.Assign))
+        and isinstance(node.value, ast.Call)
+        and isinstance(node.value.func, ast.Attribute)
+        and isinstance(node.value.func.value, ast.Name)
+        and node.value.func.value.id == "self"
+    ]
+    assert calls == list(STARTUP_PHASES)
+    assert init.end_lineno - init.lineno < 30
+
+
+def test_startup_phases_have_one_definition_each() -> None:
+    mw = main_window.MainWindow
+    own = [name for name in STARTUP_PHASES if name in vars(mw)]
+    src = inspect.getsource(mw)
+    for name in own:
+        assert src.count(f"def {name}(") == 1, name

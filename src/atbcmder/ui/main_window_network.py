@@ -8,8 +8,18 @@ from __future__ import annotations
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMessageBox
 
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
+from ..utils.path_utils import real_home
 from .main_window_support import _safe_delete_later
+
+# Protocol family -> (display name, URL schemes). Display names are product names, not translated.
+_PROTOCOL_FAMILIES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "ftp": ("FTP", ("ftp", "ftps")),
+    "sftp": ("SFTP", ("sftp",)),
+    "smb": ("Samba", ("smb",)),
+    "webdav": ("WebDAV", ("webdav", "webdavs")),
+    "gdrive": ("Google Drive", ("gdrive",)),
+}
 
 
 class NetworkMixin:
@@ -102,8 +112,95 @@ class NetworkMixin:
 
     def cmd_NetworkConnect(self) -> None:
         """Quick-connect: open a lightweight dialog to connect without saving."""
+        self._open_network_connect_dialog()
+
+    def cmd_FTPQuickConnect(self) -> None:
+        self._open_network_connect_dialog("ftp")
+
+    def cmd_SFTPConnect(self) -> None:
+        self._open_network_connect_dialog("sftp")
+
+    def cmd_SambaConnect(self) -> None:
+        self._open_network_connect_dialog("smb")
+
+    def cmd_WebDAVConnect(self) -> None:
+        self._open_network_connect_dialog("webdav")
+
+    def cmd_GDriveConnect(self) -> None:
+        self._open_network_connect_dialog("gdrive")
+
+    def cmd_FTPDisconnect(self) -> None:
+        self._disconnect_protocol("ftp")
+
+    def cmd_SFTPDisconnect(self) -> None:
+        self._disconnect_protocol("sftp")
+
+    def cmd_SambaDisconnect(self) -> None:
+        self._disconnect_protocol("smb")
+
+    def cmd_WebDAVDisconnect(self) -> None:
+        self._disconnect_protocol("webdav")
+
+    def cmd_GDriveDisconnect(self) -> None:
+        self._disconnect_protocol("gdrive")
+
+    def cmd_RefreshNetwork(self) -> None:
+        """Reload saved connections into the drive lists and the Saved Connections menu."""
+        self.left_panel._refresh_drive_list()
+        self.right_panel._refresh_drive_list()
+        self._rebuild_saved_connections_menu()
+        self._show_panel_message(tr("Network connections refreshed."), 3000)
+
+    def _disconnect_protocol(self, family: str) -> None:
+        """Close one live session of *family*: the active panel's, the only one, or a chosen one."""
+        from ..vfs.session_cache import VFSSessionCache
+
+        label, schemes = _PROTOCOL_FAMILIES[family]
+        panel = self.active_panel
+        model = panel.current_model() if panel else None
+        current_key = VFSSessionCache.session_key(model.current_path) if model else ""
+        keys = [key for key, _driver in VFSSessionCache.iter_session_items()
+                if key.split("://", 1)[0] in schemes]
+        if current_key and current_key.split("://", 1)[0] in schemes:
+            key = current_key
+        elif not keys:
+            QMessageBox.information(self, tr("Network Disconnect"),
+                                    safe_tr("No active %s connections.", label))
+            return
+        elif len(keys) == 1:
+            key = keys[0]
+        else:
+            from PySide6.QtWidgets import QInputDialog
+            key, ok = QInputDialog.getItem(self, tr("Network Disconnect"),
+                                           tr("Select network connection to disconnect:"), keys, 0, False)
+            if not ok or not key:
+                return
+        self._close_network_session(key)
+
+    def _close_network_session(self, key: str) -> None:
+        """Disconnect session *key* and send every panel tab browsing it back to the home folder."""
+        from ..vfs.session_cache import VFSSessionCache
+
+        models = [
+            model
+            for panel in (self.left_panel, self.right_panel) if panel
+            for tab in panel.tabs
+            if (model := getattr(tab, "model", None)) is not None
+            and VFSSessionCache.session_key(model.current_path) == key
+        ]
+        VFSSessionCache.disconnect_key(key, models[0].current_path if models else "")
+        for model in models:
+            model.navigate_to(real_home())
+        self._show_panel_message(safe_tr("Disconnected from %s", key), 4000)
+
+    def _open_network_connect_dialog(self, scheme: str | None = None) -> None:
+        """Open the connect dialog, with *scheme* preselected when given."""
         from .network_connection_dialog import NetworkConnectionDialog
         dlg = NetworkConnectionDialog(self)
+        if scheme:
+            index = dlg.scheme_combo.findText(scheme)
+            if index >= 0:
+                dlg.scheme_combo.setCurrentIndex(index)
         try:
             if dlg.exec():
                 self.left_panel._refresh_drive_list()

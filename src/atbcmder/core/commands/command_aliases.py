@@ -71,6 +71,8 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_AllFileOperations": "cm_OperationsViewer",
     "cm_LogCmdLineParameters": "cm_DebugShowCommandParameters",
     "cm_SyncDirList": "cm_SyncDirs",
+    # Network
+    "cm_NetworkBrowser": "cm_ManageConnections",
     # Configuration
     "cm_Backup": "cm_ExportConfiguration",
     "cm_BackupRestore": "cm_ImportConfiguration",

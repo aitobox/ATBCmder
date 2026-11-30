@@ -2985,11 +2985,7 @@ class MainWindow(
             False,
         )
         if ok and item:
-            VFSSessionCache.disconnect(item)
-            for p in (self.left_panel, self.right_panel):
-                if p and p.current_model() and item in p.current_model().current_path:
-                    p.current_model().navigate_to(real_home())
-            self._show_panel_message(safe_tr("Disconnected from %s", item), 4000)
+            self._close_network_session(item)
 
     def cmd_ExportConfiguration(self) -> None:
         """Export the full configuration to a ZIP backup file with optional Keychain credentials."""

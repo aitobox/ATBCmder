@@ -49,6 +49,7 @@ placeholder names. Every stub now has one outcome:
 | `cm_MarkExtension_check` | `cm_MarkCurrentExtension` |
 | `cm_MarkExtension_uncheck` | `cm_UnmarkCurrentExtension` |
 | `cm_MarkMarkGroup` | `cm_MarkPlus` |
+| `cm_NetworkBrowser` | `cm_ManageConnections` |
 | `cm_RefreshNoClear` | `cm_Refresh` |
 | `cm_RenameNoDialog` | `cm_RenameOnly` |
 | `cm_RestoreTabs` | `cm_LoadTabs` |
@@ -86,6 +87,17 @@ placeholder names. Every stub now has one outcome:
 
 | Command | Behaviour |
 |---|---|
+| `cm_FTPDisconnect` | Closes the active panel's FTP/FTPS session, the only open one, or one the user picks. |
+| `cm_FTPQuickConnect` | Opens the connect dialog with FTP selected. |
+| `cm_GDriveConnect` | Opens the connect dialog with Google Drive selected. |
+| `cm_GDriveDisconnect` | Same, for Google Drive. |
+| `cm_RefreshNetwork` | Reloads saved connections into both drive lists and the Saved Connections menu. |
+| `cm_SambaConnect` | Opens the connect dialog with SMB selected. |
+| `cm_SambaDisconnect` | Same, for SMB. |
+| `cm_SFTPConnect` | Opens the connect dialog with SFTP selected. |
+| `cm_SFTPDisconnect` | Same, for SFTP. |
+| `cm_WebDAVConnect` | Opens the connect dialog with WebDAV selected. |
+| `cm_WebDAVDisconnect` | Same, for WebDAV/WebDAVS. |
 | `cm_ZoomReset` | Resets the main font to its default size (14 pt). |
 
 ## Follow-ups

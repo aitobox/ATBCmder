@@ -293,11 +293,11 @@ def test_cmd_network_disconnect_via_dialog_selection(qtbot):
     qtbot.addWidget(window)
 
     window.active_panel.current_model()._path = "/tmp"
-    session_uri = "vfs://ftp://ftp.example.com/pub"
+    session_key = "ftp://ftp.example.com:21"  # VFSSessionCache keys carry no vfs:// prefix
 
-    with patch("atbcmder.vfs.session_cache.VFSSessionCache.iter_session_items", return_value=[(session_uri, MagicMock())]):
-        with patch("PySide6.QtWidgets.QInputDialog.getItem", return_value=(session_uri, True)):
-            with patch("atbcmder.vfs.session_cache.VFSSessionCache.disconnect") as mock_disconnect:
+    with patch("atbcmder.vfs.session_cache.VFSSessionCache.iter_session_items", return_value=[(session_key, MagicMock())]):
+        with patch("PySide6.QtWidgets.QInputDialog.getItem", return_value=(session_key, True)):
+            with patch("atbcmder.vfs.session_cache.VFSSessionCache.disconnect_key") as mock_disconnect:
                 window.cmd_NetworkDisconnect()
-                mock_disconnect.assert_called_once_with(session_uri)
+                mock_disconnect.assert_called_once_with(session_key, "")
 

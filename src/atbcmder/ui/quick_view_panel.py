@@ -40,7 +40,7 @@ def _is_regular_file(filepath: str) -> bool:
         return False
     try:
         return stat.S_ISREG(os.stat(filepath).st_mode)
-    except OSError:
+    except OSError:  # Unreadable path counts as not a regular file.
         return False
 
 
@@ -106,7 +106,7 @@ class DirStatsWorker(QThread):
                             dirs_cnt += 1
                         elif entry.is_file(follow_symlinks=True):
                             files_cnt += 1
-                    except OSError:
+                    except OSError:  # Entry vanished or is unreadable; skip it in the counts.
                         continue
             if not self._cancelled and not self.isInterruptionRequested():
                 self.finished_stats.emit(self.filepath, files_cnt, dirs_cnt)
@@ -390,7 +390,7 @@ class QuickViewPropertiesWidget(QWidget):
         if callable(unsub):
             try:
                 unsub()
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 logger.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
 
@@ -525,7 +525,7 @@ class QuickViewContainer(QWidget):
                 chunk = f.read(1024)
                 if b"\x00" not in chunk:  # text file heuristic
                     return TextPanel(self)
-        except OSError:
+        except OSError:  # Unreadable file: fall back to the info panel.
             pass
         return None
 

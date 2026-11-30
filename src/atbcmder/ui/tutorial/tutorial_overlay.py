@@ -77,7 +77,7 @@ class NativeMenuHighlight(QWidget):
             if ns_win is not None:
                 ns_win.setIgnoresMouseEvents_(True)
                 return
-        except Exception as exc:
+        except Exception as exc:  # Fall back to the AppKit window scan below.
             logger.debug("Direct NSView mouse-transparency setup failed: %s", exc)
         try:
             from AppKit import NSApplication
@@ -90,10 +90,10 @@ class NativeMenuHighlight(QWidget):
                         if int(objc.pyobjc_id(content_view)) == win_id:
                             win.setIgnoresMouseEvents_(True)
                             return
-                    except Exception as exc:
+                    except Exception as exc:  # Try the next window.
                         logger.debug("AppKit window match failed during overlay setup: %s", exc)
         except Exception as exc:
-            logger.debug("AppKit mouse-transparency fallback failed: %s", exc)
+            logger.warning("AppKit mouse-transparency fallback failed: %s", exc)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
         event.ignore()

@@ -196,7 +196,7 @@ class OptionsDialog(QDialog):
             try:
                 page.load_settings()
             except Exception as exc:
-                logger.debug("Failed to load settings for page %s: %s", type(page).__name__, exc)
+                logger.warning("Failed to load settings for page %s: %s", type(page).__name__, exc)
 
     def _get_page_titles(self) -> list[str]:
         """Return all page titles in their raw (English source) form."""

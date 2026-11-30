@@ -40,7 +40,7 @@ def _presentation_is_dark() -> bool:
     try:
         from atbcmder.core.theme_manager import ThemeManager
         return ThemeManager.instance().is_dark()
-    except Exception:
+    except Exception:  # Theme lookup is cosmetic; fall back to the light palette.
         return False
 
 
@@ -407,7 +407,7 @@ def _format_slide_content(slide: Any, main_title: str, sub_title: str, slide_w: 
                         ct = getattr(img, "content_type", "image/png")
                         b64 = base64.b64encode(blob).decode("ascii")
                         card_parts.append(f'<div class="slide-image-wrap"><img src="data:{ct};base64,{b64}"/></div>')
-                except Exception as exc:
+                except Exception as exc:  # Slide renders without this image.
                     logger.debug("Failed to encode slide image: %s", exc)
 
         if card_parts:
@@ -624,7 +624,7 @@ class PresentationPanel(BaseViewerPanel):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
@@ -881,7 +881,7 @@ class PresentationPanel(BaseViewerPanel):
                 try:
                     if slide.has_notes_slide and slide.notes_slide.notes_text_frame:
                         notes_text = slide.notes_slide.notes_text_frame.text.strip()
-                except Exception as exc:
+                except Exception as exc:  # Slide renders without notes.
                     logger.debug("Failed to extract slide notes: %s", exc)
 
                 # Build slide card HTML

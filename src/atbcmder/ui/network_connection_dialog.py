@@ -244,13 +244,13 @@ class CloudOAuthWorker(QThread):
                 try:
                     with socket.create_connection(("127.0.0.1", int(port)), timeout=0.2):
                         pass
-                except OSError:
+                except OSError:  # Wake-up poke only; the server may already be down.
                     pass
             server = info.get("server")
             if server is not None and hasattr(server, "server_close"):
                 try:
                     server.server_close()
-                except Exception as exc:
+                except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                     logger.debug("Failed to close OAuth callback server: %s", exc)
 
     def run(self):
@@ -328,7 +328,7 @@ class CloudOAuthWorker(QThread):
                 if server is not None and hasattr(server, "server_close"):
                     try:
                         server.server_close()
-                    except Exception as exc:
+                    except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                         logger.debug("Failed to close OAuth callback server during cancel: %s", exc)
 
 
@@ -780,7 +780,7 @@ class NetworkConnectionForm(QWidget):
             try:
                 from atbcmder.vfs.session_cache import VFSSessionCache
                 VFSSessionCache.disconnect(f"vfs://{scheme}://{account}/")
-            except Exception as exc:
+            except Exception as exc:  # No cached session to drop; the next connect uses the new token.
                 logger.debug("Failed to clear VFS session cache after OAuth grant: %s", exc)
             self.changed.emit()
             QMessageBox.information(self, tr("Authorization Successful"), safe_tr("Successfully authorized account: %s", account))

@@ -195,7 +195,7 @@ class HotlistPopup(QFrame):
             if app:
                 try:
                     app.removeEventFilter(self)
-                except Exception as exc:
+                except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                     logger.debug("Failed to remove app event filter: %s", exc)
 
     def __del__(self) -> None:
@@ -203,7 +203,7 @@ class HotlistPopup(QFrame):
             return
         try:
             self._remove_app_filter()
-        except Exception as exc:
+        except Exception as exc:  # Best-effort teardown; nothing left to clean up.
             logger.debug("HotlistPopup __del__ cleanup failed: %s", exc)
 
     def changeEvent(self, event: QEvent) -> None:

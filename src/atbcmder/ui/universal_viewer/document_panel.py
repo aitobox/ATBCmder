@@ -369,7 +369,7 @@ class DocumentPanel(BaseViewerPanel):
         try:
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
             self._theme_connected = True
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             _log.debug("ThemeManager subscription skipped: %s", exc)
         self._apply_theme()
 
@@ -909,7 +909,7 @@ class DocumentPanel(BaseViewerPanel):
             self._theme_connected = False
             try:
                 safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 _log.debug("ThemeManager disconnect skipped: %s", exc)
         self._last_pages = []
         self._last_total_words = 0

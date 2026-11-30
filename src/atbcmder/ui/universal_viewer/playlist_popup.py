@@ -26,7 +26,7 @@ def _popup_is_dark() -> bool:
     try:
         from atbcmder.core.theme_manager import ThemeManager
         return ThemeManager.instance().is_dark()
-    except Exception:
+    except Exception:  # Theme lookup is cosmetic; fall back to the light palette.
         return False
 
 
@@ -77,7 +77,7 @@ class PlaylistPopup(QDialog):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _on_theme_changed(self, _theme: str = "") -> None:

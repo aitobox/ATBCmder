@@ -51,7 +51,7 @@ class PanelCommandsMixin:
         d = os.path.dirname(filepath)
         try:
             names = sorted(os.listdir(d))
-        except OSError:
+        except OSError:  # Unlistable parent: view just this file.
             return [filepath], 0
         image_list = [os.path.join(d, n) for n in names
                       if os.path.isfile(os.path.join(d, n)) and is_image_file(os.path.join(d, n))]

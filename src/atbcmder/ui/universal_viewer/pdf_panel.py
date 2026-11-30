@@ -167,7 +167,7 @@ class PdfPanel(BaseViewerPanel):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_ui_theme_changed)
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             _log.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _on_ui_theme_changed(self, _theme: str = "") -> None:
@@ -672,7 +672,7 @@ class PdfPanel(BaseViewerPanel):
             page = index.data(int(QPdfBookmarkModel.Role.Page))
             if page is not None and isinstance(page, int):
                 self.nav.jump(page, QPointF(), self.nav.currentZoom())
-        except Exception as exc:
+        except Exception as exc:  # Bookmark without a valid page: stay put.
             _log.debug("Failed to navigate to PDF bookmark: %s", exc)
 
     def _on_thumbnail_page_selected(self, page: int) -> None:

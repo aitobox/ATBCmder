@@ -170,20 +170,20 @@ class PygmentsHighlighter(QSyntaxHighlighter):
         try:
             if "." in name or "/" in name or "\\" in name or name in ("Dockerfile", "Makefile", "CMakeLists.txt"):
                 return get_lexer_for_filename(name, stripnl=False)
-        except Exception as exc:
+        except Exception as exc:  # Try the next lookup strategy.
             logger.debug("Pygments filename lexer lookup failed for %s: %s", name, exc)
 
         # 2. Try by language alias / name
         try:
             return get_lexer_by_name(name, stripnl=False)
-        except Exception as exc:
+        except Exception as exc:  # Try the next lookup strategy.
             logger.debug("Pygments alias lexer lookup failed for %s: %s", name, exc)
 
         # 3. Try with prepended dummy extension
         if not name.startswith("."):
             try:
                 return get_lexer_for_filename("dummy." + name, stripnl=False)
-            except Exception as exc:
+            except Exception as exc:  # No lexer: text shows unhighlighted.
                 logger.debug("Pygments dummy-ext lexer lookup failed for %s: %s", name, exc)
 
         return None
@@ -225,7 +225,7 @@ class PygmentsHighlighter(QSyntaxHighlighter):
                     fmt.setFontItalic(True)
                 if style_def.get("underline"):
                     fmt.setFontUnderline(True)
-            except Exception as exc:
+            except Exception as exc:  # Token keeps the default format.
                 logger.debug("Failed to resolve Pygments style for %s: %s", token_type, exc)
 
         self._format_cache[token_type] = fmt

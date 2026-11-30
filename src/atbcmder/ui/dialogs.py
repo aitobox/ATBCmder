@@ -122,7 +122,7 @@ class AboutDialog(QDialog):
             dlg.exec()
             self._update_license_info()
         except Exception as exc:
-            logger.debug("Paywall dialog failed: %s", exc)
+            logger.warning("Paywall dialog failed: %s", exc)
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("About ATBCmder"))

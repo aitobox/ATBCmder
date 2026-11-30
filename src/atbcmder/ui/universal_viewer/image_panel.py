@@ -113,7 +113,7 @@ def _panel_is_dark() -> bool:
     try:
         from atbcmder.core.theme_manager import ThemeManager
         return ThemeManager.instance().is_dark()
-    except Exception:
+    except Exception:  # Theme lookup is cosmetic; fall back to the light palette.
         return False
 
 
@@ -401,7 +401,7 @@ class ImagePanel(BaseViewerPanel):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:
+        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
@@ -576,7 +576,7 @@ class ImagePanel(BaseViewerPanel):
                         if isinstance(value, bytes):
                             continue # Skip binary data
                         self.metadata[decoded] = value
-        except Exception as exc:
+        except Exception as exc:  # EXIF is optional; the image still shows.
             logger.debug("Failed to extract EXIF metadata: %s", exc)
 
     def _update_info_label(self, w: int, h: int) -> None:

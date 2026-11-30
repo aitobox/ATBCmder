@@ -48,7 +48,7 @@ def _is_regular_file(filepath: str) -> bool:
         return False
     try:
         return stat.S_ISREG(os.stat(filepath).st_mode)
-    except OSError:
+    except OSError:  # Unreadable path counts as not a regular file.
         return False
 
 
@@ -570,7 +570,7 @@ class AudioPlayerDialog(QDialog):
         if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
             try:
                 self._unsubscribe_i18n()
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 _log.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
         player = getattr(self, "player", None)

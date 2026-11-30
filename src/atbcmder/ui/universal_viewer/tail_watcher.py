@@ -143,7 +143,7 @@ class FileTailWatcher(QObject):
                     f.seek(self._offset)
                     read_bytes = f.read(to_read)
                     self._offset = f.tell()
-            except OSError:
+            except OSError:  # File rotated or briefly locked; retried on the next poll.
                 return
 
             if read_bytes:

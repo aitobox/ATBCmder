@@ -456,7 +456,7 @@ class CleanPanel(QDialog):
         if self._is_cleaning or self._is_scanning:
             try:
                 AtbSysBridge.instance().cancel_clean()
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 logger.debug("Failed to cancel clean on close: %s", exc)
         if self._theme_connected:
             self._theme_connected = False

@@ -420,7 +420,7 @@ class MultiRenameDialog(QDialog):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception as exc:
+        except Exception as exc:  # Theme lookup is cosmetic; fall back to the light palette.
             logger.debug("ThemeManager dark check failed: %s", exc)
 
         collision_bg = QColor("#4A1515" if is_dark else "#FFEBEB")

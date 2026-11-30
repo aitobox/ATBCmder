@@ -22,7 +22,7 @@ def _get_theme_icon_color(color: QColor | str | None = None) -> QColor:
             return QColor(manager.tokens().text)
         if manager.is_dark():
             return QColor("#E5E5EA")
-    except Exception as exc:
+    except Exception as exc:  # Theme lookup is cosmetic; fall back to the light palette.
         logger.debug("ThemeManager icon color lookup failed: %s", exc)
     return QColor("#2C2C2E")
 

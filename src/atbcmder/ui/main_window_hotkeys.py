@@ -195,7 +195,7 @@ class _CarbonGlobalHotkeyListener:
             if self._callback is not None:
                 self._callback()
         except Exception as e:
-            logger.debug("Error in Carbon hotkey callback: %s", e)
+            logger.warning("Error in Carbon hotkey callback: %s", e)
         return 0
 
     def start(self) -> bool:
@@ -298,12 +298,12 @@ class _CarbonGlobalHotkeyListener:
             try:
                 if hk_ref is not None and hk_ref.value:
                     carbon.UnregisterEventHotKey(hk_ref)
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 logger.debug("Failed to unregister Carbon hotkey: %s", exc)
             try:
                 if handler_ref is not None and handler_ref.value:
                     carbon.RemoveEventHandler(handler_ref)
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 logger.debug("Failed to remove Carbon event handler: %s", exc)
         self._upp = None
 
@@ -339,7 +339,7 @@ def _load_pynput_hotkeys() -> type | None:
 
             _pud.keycode_context = _safe_keycode_context
             _pkd.keycode_context = _safe_keycode_context
-        except Exception as e:
+        except Exception as e:  # Optional workaround; pynput keeps its stock keycode_context.
             logger.debug("Failed to patch Darwin keycode_context: %s", e)
 
     class _PlatformGlobalHotKeys(pynput_keyboard.GlobalHotKeys):
@@ -411,7 +411,7 @@ class GlobalHotkeyWorker(QObject):
             try:
                 listener.stop()
                 listener.join(timeout=1.0)
-            except Exception as e:
+            except Exception as e:  # Best-effort teardown; nothing left to clean up.
                 logger.debug("Error stopping global hotkey listener: %s", e)
 
     def wait(self, msecs: int = 1000) -> bool:

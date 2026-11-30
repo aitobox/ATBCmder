@@ -56,7 +56,7 @@ def _validate_readable_regular_file(path: str) -> tuple[bool, int, ErrorSpec | N
         return False, 0, ("special", ("<empty>",))
     try:
         st = os.stat(path)
-    except OSError as exc:
+    except OSError as exc:  # Error is returned to the caller and shown.
         return False, 0, ("read_error", (f"{os.path.basename(path) or path}: {exc}",))
     if not stat.S_ISREG(st.st_mode):
         return False, 0, ("special", (path,))
@@ -69,7 +69,7 @@ def _validate_readable_regular_file(path: str) -> tuple[bool, int, ErrorSpec | N
                 return False, 0, ("special", (path,))
         finally:
             os.close(fd)
-    except OSError as exc:
+    except OSError as exc:  # Error is returned to the caller and shown.
         return False, 0, ("read_error", (f"{os.path.basename(path) or path}: {exc}",))
     return True, st.st_size, None
 
@@ -291,7 +291,7 @@ class DiffEditor(QPlainTextEdit):
         try:
             from ..core.theme_manager import ThemeManager
             return ThemeManager.instance().is_dark()
-        except Exception as exc:
+        except Exception as exc:  # Falls through to the palette check below.
             logger.debug("ThemeManager dark check failed: %s", exc)
         return self.palette().color(QPalette.ColorRole.Base).lightness() < 128
 

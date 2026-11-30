@@ -511,7 +511,7 @@ class StatusPopup(QWidget):
             if app:
                 try:
                     app.removeEventFilter(self)
-                except Exception as exc:
+                except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                     logger.debug("Failed to remove StatusPopup event filter: %s", exc)
 
     def __del__(self) -> None:

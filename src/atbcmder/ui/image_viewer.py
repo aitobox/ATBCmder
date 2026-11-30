@@ -268,7 +268,7 @@ class ImageViewerDialog(QMainWindow):
             st = os.stat(path)
             if not stat.S_ISREG(st.st_mode):
                 is_special = True
-        except OSError:
+        except OSError:  # Unknown file type: let the loader report its own error.
             pass
 
         if is_special:
@@ -536,7 +536,7 @@ class ImageViewerDialog(QMainWindow):
         if callable(unsub):
             try:
                 unsub()
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 logger.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
 

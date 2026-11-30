@@ -132,7 +132,7 @@ class SemanticFilterMixin:
                 return
             try:
                 entries = sorted(os.listdir(panel_dir))
-            except OSError:
+            except OSError:  # Unlistable directory: nothing to filter.
                 return
             for name in entries:
                 if os.path.isdir(os.path.join(panel_dir, name)):

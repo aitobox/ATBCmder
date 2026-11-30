@@ -185,7 +185,7 @@ class RunningAppsWorker(QThread):
                             p = url.path()
                             if p:
                                 bundle_path = str(p)
-                    except Exception as exc:
+                    except Exception as exc:  # Optional info row; left blank.
                         logger.debug("Error reading app bundleURL: %s", exc)
 
                     # Launch date
@@ -197,7 +197,7 @@ class RunningAppsWorker(QThread):
                             # Truncate to date+time only (first 19 chars of ISO-like repr)
                             if len(launch_date) > 19:
                                 launch_date = launch_date[:19]
-                    except Exception as exc:
+                    except Exception as exc:  # Optional info row; left blank.
                         logger.debug("Error reading app launchDate: %s", exc)
 
                     result.append(RunningAppInfo(

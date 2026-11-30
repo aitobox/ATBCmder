@@ -240,7 +240,7 @@ class DiskTreeModel(QAbstractItemModel):
             try:
                 from ...core.fs_icons import system_icon
                 return system_icon(not node.is_file)
-            except Exception:
+            except Exception:  # Icon is decorative; show the row without one.
                 return None
 
         elif role == Qt.ItemDataRole.UserRole:

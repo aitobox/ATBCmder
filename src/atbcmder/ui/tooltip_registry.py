@@ -352,7 +352,7 @@ def format_badge_shortcut(shortcut: str) -> str:
         if parsed:
             win_str, mac_sym, _ = parsed
             return (mac_sym or win_str) if sys.platform == "darwin" else (win_str or shortcut)
-    except Exception as exc:
+    except Exception as exc:  # Show the shortcut string unformatted.
         logger.debug("Failed to parse shortcut chord %r: %s", shortcut, exc)
     return shortcut
 
@@ -396,7 +396,7 @@ def get_tooltip_data(key: str, fallback: bool = True) -> Optional[TooltipData]:
                     shortcut=format_badge_shortcut(keys[0]),
                     doc_url=data.doc_url,
                 )
-        except Exception as exc:
+        except Exception as exc:  # Keep the static tooltip without a live badge.
             logger.debug("Failed to resolve live hotkey badge for %s: %s", key, exc)
         return data
 
@@ -429,7 +429,7 @@ def get_tooltip_data(key: str, fallback: bool = True) -> Optional[TooltipData]:
                 shortcut=sc_str,
                 doc_url="https://cmder.aitobox.com/docs",
             )
-    except Exception as exc:
+    except Exception as exc:  # No tooltip for this key; Qt shows none.
         logger.debug("Failed to build fallback tooltip data for %s: %s", key, exc)
 
     return None

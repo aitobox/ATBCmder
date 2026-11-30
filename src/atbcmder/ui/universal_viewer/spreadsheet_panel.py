@@ -380,7 +380,7 @@ class SpreadsheetPanel(BaseViewerPanel):
                     self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
                     self._load_empty_model()
                     return
-            except OSError:
+            except OSError:  # Let the workbook loader report its own error.
                 pass
 
         ext = os.path.splitext(filepath)[1].lower()
@@ -740,7 +740,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         if self._current_xls_book:
             try:
                 self._current_xls_book.release_resources()
-            except Exception as exc:
+            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
                 _log.debug("Failed to release XLS workbook resources: %s", exc)
             self._current_xls_book = None
 

@@ -134,7 +134,7 @@ class AppCommandsMixin:
         try:
             cfg.save()
         except Exception as exc:
-            logger.debug("Failed to persist tutorial welcome_shown config: %s", exc)
+            logger.warning("Failed to persist tutorial welcome_shown config: %s", exc)
 
         if dlg.exec() == QDialog.DialogCode.Accepted:
             QTimer.singleShot(200, self.cmd_Tutorial)

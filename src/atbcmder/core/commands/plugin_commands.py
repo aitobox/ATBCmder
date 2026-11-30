@@ -15,6 +15,7 @@ _COMMANDS = [
     ("cm_RunScript", "Run Lua script", [], "Main", ""),
     ("cm_ScriptManager", "Script manager", [], "Main", ""),
     ("cm_EditScript", "Edit script", [], "Main", ""),
+    ("cm_ExecuteScript", "Run Lua script", [], "Main", ""),
 ]
 
 

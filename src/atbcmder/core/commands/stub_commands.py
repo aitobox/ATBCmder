@@ -150,14 +150,13 @@ _COMMANDS: dict[str, str] = {
     "cm_SetLocale": "Configuration",
     "cm_ShowOptions": "Configuration",
     # Plugins
-    "cm_ExecuteScript": "Plugins",
 }
 
 
 # Double Commander commands whose ``cmd_*`` method on MainWindow is still a placeholder. They
 # keep an empty description (the status bar spells out the ID) until they are implemented.
 _PENDING_DC_COMMANDS: frozenset[str] = frozenset({
-    "cm_ContextMenu", "cm_CopyNetNamesToClip", "cm_ExecuteScript", "cm_ExecuteToolbarItem", "cm_FocusTreeView",
+    "cm_ContextMenu", "cm_CopyNetNamesToClip", "cm_ExecuteToolbarItem", "cm_FocusTreeView",
     "cm_MarkCurrentPath", "cm_OpenArchive", "cm_RenameNoAsk", "cm_SaveFileDetailsToFile",
     "cm_SetSortMode", "cm_ShowButtonMenu", "cm_SwitchIgnoreList", "cm_SyncChangeDir",
     "cm_ToggleFullscreenConsole", "cm_TransferLeft", "cm_TransferRight",

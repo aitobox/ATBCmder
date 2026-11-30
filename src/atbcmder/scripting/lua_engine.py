@@ -211,6 +211,11 @@ class LuaEngine:
             self._interrupt = None
             self._cancel_event.clear()
 
+    def set_args(self, args: list[str]) -> None:
+        """Expose *args* to the script as the 1-based global table ``arg`` (DC's ExecuteScript)."""
+        runtime = self._get_runtime()
+        runtime.globals().arg = runtime.table_from(list(args))
+
     # --- execution -----------------------------------------------------------
 
     def execute(self, script_source: str, timeout: float = DEFAULT_TIMEOUT) -> Any:

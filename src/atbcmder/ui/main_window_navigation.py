@@ -493,8 +493,6 @@ class NavigationMixin:
     @stub_command
     def cmd_Benchmark(self) -> None: pass
     @stub_command
-    def cmd_ExecuteScript(self) -> None: pass
-    @stub_command
     def cmd_ExecuteToolbarItem(self) -> None: pass
     def cmd_DoAnyCmCommand(self, cmd_name: str, *args) -> None:
         method_name = f"cmd_{cmd_name.replace('cm_', '')}"

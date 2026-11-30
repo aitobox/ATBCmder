@@ -25,7 +25,6 @@ DEMOTED_STUB_COMMANDS: list[tuple[str, str]] = [
     ("cm_RenameNoAsk", "cmd_RenameNoAsk"),
     ("cm_ToggleFullscreenConsole", "cmd_ToggleFullscreenConsole"),
     ("cm_Benchmark", "cmd_Benchmark"),
-    ("cm_ExecuteScript", "cmd_ExecuteScript"),
     ("cm_ExecuteToolbarItem", "cmd_ExecuteToolbarItem"),
     ("cm_FocusTreeView", "cmd_FocusTreeView"),
     ("cm_SetSortMode", "cmd_SetSortMode"),
@@ -387,11 +386,11 @@ def test_p1_79_flat_roots_rollback_on_load_error(qtbot, tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Demoted 19 stub commands + P2-12 malformed entry removal
+# Demoted DC stub commands + P2-12 malformed entry removal
 # ---------------------------------------------------------------------------
 
 
-def test_19_demoted_commands_keep_methods_and_have_stub_status(
+def test_demoted_commands_keep_methods_and_have_stub_status(
     isolated_main_win: MainWindow,
 ) -> None:
     reg = isolated_main_win.command_registry

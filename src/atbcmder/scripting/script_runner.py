@@ -89,9 +89,11 @@ class ScriptRunner(QThread):
         confirm: Optional[Callable[[str], bool]] = None,
         dc_api: Optional[DCApi] = None,
         parent: Optional[QObject] = None,
+        args: Optional[list[str]] = None,
     ) -> None:
         super().__init__(parent)
         self._source = source
+        self._args = list(args or [])
         self._timeout = timeout
         self._confirmer = _GuiConfirmer(confirm or ask_user_to_run_command)
         api = dc_api or DCApi()
@@ -105,6 +107,8 @@ class ScriptRunner(QThread):
 
     def run(self) -> None:
         try:
+            if self._args:
+                self._engine.set_args(self._args)
             result = self._engine.execute(self._source, timeout=self._timeout)
         except ScriptTimeoutError:
             self.failed.emit(safe_tr("The script was stopped after running for %s seconds.",

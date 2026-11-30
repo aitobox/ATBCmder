@@ -141,6 +141,7 @@ from .main_window_file_commands import FileCommandsMixin
 from .main_window_navigation import NavigationMixin
 from .main_window_app_commands import AppCommandsMixin
 from .main_window_network import NetworkMixin
+from .main_window_scripts import ScriptsMixin
 from .main_window_config_commands import ConfigCommandsMixin
 from .main_window_archive import ArchiveMixin
 from .main_window_view_modes import ViewModesMixin
@@ -480,6 +481,7 @@ class MainWindow(
     NavigationMixin,
     AppCommandsMixin,
     NetworkMixin,
+    ScriptsMixin,
     ConfigCommandsMixin,
     ArchiveMixin,
     ViewModesMixin,
@@ -3366,6 +3368,7 @@ class MainWindow(
             get_memory_reclaim_coordinator(QApplication.instance()).stop()
         if has_active_operations:
             self._cancel_all_operations()
+        self._stop_script_runs()
 
         for calc_attr in ("_active_space_calc", "_active_dir_calc"):
             calc = getattr(self, calc_attr, None)

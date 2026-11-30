@@ -106,6 +106,8 @@ placeholder names. Every stub now has one outcome:
 
 | Command | Behaviour |
 |---|---|
+| `cm_EditScript` | Asks for a .lua file and opens it in the editor. |
+| `cm_ExecuteScript` | DC's command: the first parameter is the script, the rest become the Lua `arg` table; without parameters it behaves like cm_RunScript. |
 | `cm_FTPDisconnect` | Closes the active panel's FTP/FTPS session, the only open one, or one the user picks. |
 | `cm_FTPQuickConnect` | Opens the connect dialog with FTP selected. |
 | `cm_GDriveConnect` | Opens the connect dialog with Google Drive selected. |
@@ -116,8 +118,10 @@ placeholder names. Every stub now has one outcome:
 | `cm_MoveNoConfirm` | Moves the selection to the opposite panel without the dialog, overwriting existing files; refuses a move into the same folder. |
 | `cm_OptionsDirectoryHotlist_RemoveIrrelevant` | Lists the hotlist entries whose local folder no longer exists and removes them after confirmation. |
 | `cm_RefreshNetwork` | Reloads saved connections into both drive lists and the Saved Connections menu. |
+| `cm_RunScript` | Asks for a .lua file and runs it behind a cancellable progress dialog. |
 | `cm_SambaConnect` | Opens the connect dialog with SMB selected. |
 | `cm_SambaDisconnect` | Same, for SMB. |
+| `cm_ScriptManager` | Opens the Script Manager: lists the Lua scripts in the scripts folder and creates, edits, runs, reveals or trashes them. |
 | `cm_SFTPConnect` | Opens the connect dialog with SFTP selected. |
 | `cm_SFTPDisconnect` | Same, for SFTP. |
 | `cm_ShowDriveButtons` | Shows or hides the drive bar above both panels (classic header layout). |

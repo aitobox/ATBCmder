@@ -187,3 +187,24 @@ class HotlistConfig:
     def update(self, overrides: dict[str, Any]) -> None:
         """Recursively update configuration with a dictionary of changes."""
         _deep_merge(self._data, overrides)
+
+
+def find_missing_hotlist_items(items: list[Any]) -> list[dict[str, Any]]:
+    """Return the hotlist entries whose local folder no longer exists.
+
+    Network and archive URIs and paths with an unresolved variable (``%COMMANDER_PATH%``)
+    are kept: their existence cannot be checked from here.
+    """
+    missing: list[dict[str, Any]] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        path = str(item.get("path") or "").strip()
+        if not path or "://" in path:
+            continue
+        expanded = os.path.expanduser(os.path.expandvars(path))
+        if "%" in expanded or "$" in expanded:
+            continue
+        if not os.path.isdir(expanded):
+            missing.append(item)
+    return missing

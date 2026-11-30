@@ -115,6 +115,35 @@ class NavigationMixin:
         if hasattr(self, "_show_panel_message"):
             self._show_panel_message(safe_tr("Added to Directory Hotlist: %s", name), 3000)
 
+    def cmd_OptionsDirectoryHotlist_RemoveIrrelevant(self) -> None:
+        """Remove Directory Hotlist entries whose folder no longer exists, after confirmation."""
+        from ..core.hotlist_config import HotlistConfig, find_missing_hotlist_items
+
+        cfg = HotlistConfig()
+        items = list(cfg.get("hotlist", "items", default=[]))
+        missing = find_missing_hotlist_items(items)
+        if not missing:
+            QMessageBox.information(self, tr("Directory Hotlist"),
+                                    tr("Every Directory Hotlist entry points to an existing folder."))
+            return
+        shown = [f"{item.get('name') or item.get('path')}  ({item.get('path')})" for item in missing[:15]]
+        if len(missing) > len(shown):
+            shown.append("…")
+        answer = QMessageBox.question(
+            self,
+            tr("Directory Hotlist"),
+            safe_tr("These Directory Hotlist entries point to folders that no longer exist:\n\n%s\n\nRemove them?",
+                    "\n".join(shown)),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        missing_ids = {id(item) for item in missing}
+        cfg.set("hotlist", "items", [item for item in items if id(item) not in missing_ids])
+        cfg.save()
+        self._show_panel_message(tr("Removed the missing folders from the Directory Hotlist."), 4000)
+
     def cmd_OpenStash(self) -> None:
         """Open the stash directory (temporary file holding area) in active panel."""
         stash_dir = Path(self._cfg.get("config", "config_dir", default=expand_user("~/.config/atbcmder"))) / "stash"

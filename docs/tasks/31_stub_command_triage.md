@@ -38,6 +38,7 @@ placeholder names. Every stub now has one outcome:
 | `cm_EnableMinimizeWindow` | `cm_MinimizeWindow` |
 | `cm_EnableRestoreWindow` | `cm_RestoreWindow` |
 | `cm_FileInfo` | `cm_FileProperties` |
+| `cm_FileNameColor` | `cm_OptionsColors` |
 | `cm_GotoNextFile` | `cm_GoToNextEntry` |
 | `cm_GotoPrevFile` | `cm_GoToPrevEntry` |
 | `cm_GroupRename` | `cm_MultiRename` |
@@ -45,11 +46,13 @@ placeholder names. Every stub now has one outcome:
 | `cm_History_next` | `cm_ViewHistoryNext` |
 | `cm_History_prev` | `cm_ViewHistoryPrev` |
 | `cm_InternalViewer` | `cm_View` |
+| `cm_ListView` | `cm_BriefView` |
 | `cm_LogCmdLineParameters` | `cm_DebugShowCommandParameters` |
 | `cm_MarkExtension_check` | `cm_MarkCurrentExtension` |
 | `cm_MarkExtension_uncheck` | `cm_UnmarkCurrentExtension` |
 | `cm_MarkMarkGroup` | `cm_MarkPlus` |
 | `cm_NetworkBrowser` | `cm_ManageConnections` |
+| `cm_OptionsCheckForUpdate` | `cm_CheckForUpdates` |
 | `cm_RefreshNoClear` | `cm_Refresh` |
 | `cm_RenameNoDialog` | `cm_RenameOnly` |
 | `cm_RestoreTabs` | `cm_LoadTabs` |
@@ -78,6 +81,8 @@ placeholder names. Every stub now has one outcome:
 | `cm_ZoomOut` | `cm_MainFontZoomOut` |
 | `cm_LoggingSetup` | Preferences > Log |
 | `cm_OptionsFileHotlist` | Preferences > Directory Hotlist |
+| `cm_OptionsIcons` | Preferences > General |
+| `cm_OptionsLayout` | Preferences > General |
 | `cm_OptionsLeftPanel` | Preferences > File Views |
 | `cm_OptionsMisc` | Preferences > first page |
 | `cm_OptionsPanel` | Preferences > File Views |
@@ -91,11 +96,13 @@ placeholder names. Every stub now has one outcome:
 | `cm_FTPQuickConnect` | Opens the connect dialog with FTP selected. |
 | `cm_GDriveConnect` | Opens the connect dialog with Google Drive selected. |
 | `cm_GDriveDisconnect` | Same, for Google Drive. |
+| `cm_OptionsDirectoryHotlist_RemoveIrrelevant` | Lists the hotlist entries whose local folder no longer exists and removes them after confirmation. |
 | `cm_RefreshNetwork` | Reloads saved connections into both drive lists and the Saved Connections menu. |
 | `cm_SambaConnect` | Opens the connect dialog with SMB selected. |
 | `cm_SambaDisconnect` | Same, for SMB. |
 | `cm_SFTPConnect` | Opens the connect dialog with SFTP selected. |
 | `cm_SFTPDisconnect` | Same, for SFTP. |
+| `cm_ShowDriveButtons` | Shows or hides the drive bar above both panels (classic header layout). |
 | `cm_WebDAVConnect` | Opens the connect dialog with WebDAV selected. |
 | `cm_WebDAVDisconnect` | Same, for WebDAV/WebDAVS. |
 | `cm_ZoomReset` | Resets the main font to its default size (14 pt). |
@@ -116,6 +123,7 @@ iCloud, Reveal in Finder and the per-tab option commands).
 
 | Command | Reason |
 |---|---|
+| `cm_ArchiveView` | Not a Double Commander command; opening a file as an archive is DC's cm_OpenArchive (#348). |
 | `cm_CancelCopy` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
 | `cm_CancelFileOperation` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
 | `cm_CancelFileSearch` | Find Files has its own Cancel button. |
@@ -160,6 +168,8 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_NoFilter` | Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering. |
 | `cm_Numlock` | Mac keyboards have no Num Lock key. |
 | `cm_OptionsDirectory_SortCheck` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_OptionsMenu` | Not a Double Commander command; the port has no menu settings page. |
+| `cm_OptionsTerminal` | Not a Double Commander command; the port has no terminal settings page. |
 | `cm_OptionsTree` | Not a Double Commander command; the port has no tree view settings page. |
 | `cm_PauseCopy` | Running operations are paused or cancelled from their progress dialog or the Operations viewer. |
 | `cm_PrevField` | Not a Double Commander command; Shift+Tab moves focus between fields. |
@@ -182,6 +192,7 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_ShowExtendedByPattern` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_ShowExtendedView` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_ShowHorizontalTab` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_ShowMenuBar` | Not a Double Commander command; the macOS menu bar cannot be hidden by an app. |
 | `cm_ShowMessage` | Developer-only placeholder with no user-facing behaviour. |
 | `cm_ShowMouseMessage` | Developer-only placeholder with no user-facing behaviour. |
 | `cm_ShowPanel` | Not a Double Commander command and no defined behaviour to port. |
@@ -199,6 +210,7 @@ iCloud, Reveal in Finder and the per-tab option commands).
 | `cm_ToolbarRestoreDefault` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_Translate` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_TreeList_refresh` | Not a Double Commander command and no defined behaviour to port. |
+| `cm_TwoDrives` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_UI_SetFont_defaults` | Not a Double Commander command and no defined behaviour to port. |
 | `cm_UploadFiles` | Not a Double Commander command; cm_Copy uploads to a network panel. |
 | `cm_ViewAllImages` | Not a Double Commander command and no defined behaviour to port. |

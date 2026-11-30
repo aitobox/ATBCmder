@@ -107,3 +107,46 @@ def test_zoom_reset_restores_default_font_size(main_win: MainWindow) -> None:
     main_win.command_registry.execute("cm_ZoomReset")
     assert main_win._cfg.get("ui", "font_size") == 14
     assert main_win.command_registry.get_info("cm_ZoomReset").status == "implemented"
+
+
+def test_show_drive_buttons_toggles_the_drive_bar(main_win: MainWindow) -> None:
+    main_win._cfg.set("ui", "drive_bar_visible", True)
+    main_win.command_registry.execute("cm_ShowDriveButtons")
+    assert main_win._cfg.get("ui", "drive_bar_visible") is False
+    for panel in (main_win.left_panel, main_win.right_panel):
+        if panel._header_theme != "stylish":
+            assert panel.drive_container.isHidden()
+    main_win.command_registry.execute("cm_ShowDriveButtons")
+    assert main_win._cfg.get("ui", "drive_bar_visible") is True
+
+
+def test_remove_irrelevant_hotlist_entries_after_confirmation(main_win: MainWindow, tmp_path: Path) -> None:
+    from PySide6.QtWidgets import QMessageBox
+
+    from atbcmder.core.hotlist_config import HotlistConfig
+
+    kept = {"name": "kept", "path": str(tmp_path)}
+    gone = {"name": "gone", "path": str(tmp_path / "missing")}
+    cfg = HotlistConfig()
+    cfg.set("hotlist", "items", [kept, gone])
+    target = "atbcmder.ui.main_window_navigation.QMessageBox.question"
+    with patch(target, return_value=QMessageBox.StandardButton.No):
+        main_win.command_registry.execute("cm_OptionsDirectoryHotlist_RemoveIrrelevant")
+    assert len(cfg.get("hotlist", "items")) == 2
+    with patch(target, return_value=QMessageBox.StandardButton.Yes) as question:
+        main_win.command_registry.execute("cm_OptionsDirectoryHotlist_RemoveIrrelevant")
+    assert "gone" in question.call_args.args[2]
+    assert [i["name"] for i in cfg.get("hotlist", "items")] == ["kept"]
+
+
+def test_remove_irrelevant_reports_a_clean_hotlist(main_win: MainWindow, tmp_path: Path) -> None:
+    from atbcmder.core.hotlist_config import HotlistConfig
+
+    HotlistConfig().set("hotlist", "items", [{"name": "here", "path": str(tmp_path)}])
+    with (
+        patch("atbcmder.ui.main_window_navigation.QMessageBox.information") as info,
+        patch("atbcmder.ui.main_window_navigation.QMessageBox.question") as question,
+    ):
+        main_win.command_registry.execute("cm_OptionsDirectoryHotlist_RemoveIrrelevant")
+    info.assert_called_once()
+    question.assert_not_called()

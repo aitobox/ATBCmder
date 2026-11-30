@@ -122,6 +122,15 @@ class ViewModesMixin:
     def cmd_SemanticFilter(self) -> None:
         self.show_semantic_filter()
 
+    def cmd_ShowDriveButtons(self) -> None:
+        """Show or hide the drive bar above both panels (classic header layout)."""
+        visible = not self._cfg.get("ui", "drive_bar_visible", default=True)
+        self._cfg.set("ui", "drive_bar_visible", visible)
+        self._cfg.save()
+        for panel in (self.left_panel, self.right_panel):
+            if panel is not None and getattr(panel, "_header_theme", None) != "stylish":
+                panel.drive_container.setVisible(visible)
+
     def cmd_QuickFilter(self) -> None:
         self.command_executed.emit("cm_QuickFilter")
         if self.active_panel:

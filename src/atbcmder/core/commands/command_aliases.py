@@ -56,6 +56,8 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_SelectSave": "cm_SaveSelection",
     "cm_UndoSelection": "cm_RestoreSelection",
     # View
+    "cm_FileNameColor": "cm_OptionsColors",
+    "cm_ListView": "cm_BriefView",
     "cm_ShortcutBar": "cm_VisKeyButtons",
     "cm_ShowCustomFieldsDialog": "cm_OptionsColumns",
     "cm_UI_SetFont": "cm_OptionsFonts",
@@ -78,6 +80,7 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_BackupRestore": "cm_ImportConfiguration",
     "cm_GUISettings": "cm_Options",
     "cm_SetLocale": "cm_OptionsLanguage",
+    "cm_OptionsCheckForUpdate": "cm_CheckForUpdates",
 }
 
 # alias command -> Preferences page title (None opens the first page).
@@ -88,6 +91,8 @@ OPTIONS_PAGE_ALIASES: dict[str, str | None] = {
     "cm_OptionsRightPanel": "File Views",
     "cm_OptionsPanel": "File Views",
     "cm_OptionsMisc": None,
+    "cm_OptionsIcons": "General",
+    "cm_OptionsLayout": "General",
 }
 
 _NOT_DC = "Not a Double Commander command and no defined behaviour to port."
@@ -186,4 +191,10 @@ WONT_PORT: dict[str, str] = {
     "cm_TreeList_refresh": _NOT_DC,
     "cm_UI_SetFont_defaults": _NOT_DC,
     "cm_ViewAllImages": _NOT_DC,
+    # Configuration and View group (#321)
+    "cm_OptionsMenu": "Not a Double Commander command; the port has no menu settings page.",
+    "cm_OptionsTerminal": "Not a Double Commander command; the port has no terminal settings page.",
+    "cm_ArchiveView": "Not a Double Commander command; opening a file as an archive is DC's cm_OpenArchive (#348).",
+    "cm_ShowMenuBar": "Not a Double Commander command; the macOS menu bar cannot be hidden by an app.",
+    "cm_TwoDrives": _NOT_DC,
 }

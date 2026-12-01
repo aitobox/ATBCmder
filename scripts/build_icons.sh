@@ -1,37 +1,35 @@
 #!/bin/bash
-# Generate macOS AppIcon.icns from logo.png
+# Regenerate resource/AppIcon.icns and the derived branding PNGs from the SVG
+# sources in resource/images/ (AppIcon.svg, AppIcon-small.svg, tray_icon*.svg).
+#
+# Manual-only: run this after editing the artwork and commit the results. The
+# committed AppIcon.icns is the single source of truth for packaging (#184), so
+# no build or CI script may call this.
 
 set -e
 
 PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
-IMG_SRC="${PROJECT_ROOT}/resource/images/IconComposer-iOS-Default-1024x1024@1x.png"
 ICON_SET="${PROJECT_ROOT}/resource/AppIcon.iconset"
 DEST_ICNS="${PROJECT_ROOT}/resource/AppIcon.icns"
 
-if [ ! -f "$IMG_SRC" ]; then
-    echo "Error: Source image $IMG_SRC not found."
-    exit 1
+for src in AppIcon.svg AppIcon-small.svg; do
+    if [ ! -f "${PROJECT_ROOT}/resource/images/${src}" ]; then
+        echo "Error: Source artwork resource/images/${src} not found."
+        exit 1
+    fi
+done
+
+rm -rf "$ICON_SET"
+trap 'rm -rf "$ICON_SET"' EXIT
+
+echo "Rendering iconset and branding assets from SVG..."
+if [ -n "$PYTHON_BIN" ]; then
+    "$PYTHON_BIN" "${PROJECT_ROOT}/scripts/render_icons.py" "$ICON_SET"
+else
+    conda run -n ATBCmder python "${PROJECT_ROOT}/scripts/render_icons.py" "$ICON_SET"
 fi
-
-echo "Creating iconset directory..."
-mkdir -p "$ICON_SET"
-
-echo "Generating multi-resolution icons..."
-sips -z 16 16     "$IMG_SRC" --out "${ICON_SET}/icon_16x16.png" > /dev/null
-sips -z 32 32     "$IMG_SRC" --out "${ICON_SET}/icon_16x16@2x.png" > /dev/null
-sips -z 32 32     "$IMG_SRC" --out "${ICON_SET}/icon_32x32.png" > /dev/null
-sips -z 64 64     "$IMG_SRC" --out "${ICON_SET}/icon_32x32@2x.png" > /dev/null
-sips -z 128 128   "$IMG_SRC" --out "${ICON_SET}/icon_128x128.png" > /dev/null
-sips -z 256 256   "$IMG_SRC" --out "${ICON_SET}/icon_128x128@2x.png" > /dev/null
-sips -z 256 256   "$IMG_SRC" --out "${ICON_SET}/icon_256x256.png" > /dev/null
-sips -z 512 512   "$IMG_SRC" --out "${ICON_SET}/icon_256x256@2x.png" > /dev/null
-sips -z 512 512   "$IMG_SRC" --out "${ICON_SET}/icon_512x512.png" > /dev/null
-sips -z 1024 1024 "$IMG_SRC" --out "${ICON_SET}/icon_512x512@2x.png" > /dev/null
 
 echo "Converting iconset to icns..."
 iconutil -c icns "$ICON_SET" -o "$DEST_ICNS"
-
-# Cleanup
-rm -rf "$ICON_SET"
 
 echo "Successfully generated $DEST_ICNS"

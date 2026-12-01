@@ -154,6 +154,32 @@ def test_p1_41_file_op_progress_dialog_restores_range_and_retranslate(qapp, qtbo
     dlg.close()
 
 
+def test_file_op_progress_dialog_long_path_does_not_clip_buttons(qapp, qtbot) -> None:
+    dlg = FileOpProgressDialog("Copy")
+    qtbot.addWidget(dlg)
+    dlg.show()
+    qtbot.waitExposed(dlg)
+    width_before = dlg.width()
+
+    long_path = "/Volumes/NASPool/work/" + "very_long_directory_name/" * 12 + "archive.zip"
+    dlg.enable_detailed_metrics(True)
+    dlg.update_progress_detailed(long_path, 67.0, 136.0, 0, 1, 17.58e6, 3.0)
+    qapp.processEvents()
+
+    # Long path stays on one line (elided) and never widens the dialog.
+    assert dlg.width() == width_before
+    assert dlg.file_label.text().endswith(long_path)
+    assert long_path in dlg.file_label.toolTip()
+    assert dlg.file_label.height() <= dlg.file_label.fontMetrics().height() * 2
+
+    # Dialog grew to fit the newly visible metrics row and buttons.
+    assert dlg.height() >= dlg.layout().minimumSize().height()
+    for btn in (dlg.pause_btn, dlg.bg_btn, dlg.cancel_btn):
+        bottom = btn.mapTo(dlg, btn.rect().bottomLeft()).y()
+        assert bottom <= dlg.height()
+    dlg.close()
+
+
 # ---------------------------------------------------------------------------
 # P1-42: DirConflictDialog / OverwriteDialog HTML escaping & lstat
 # ---------------------------------------------------------------------------

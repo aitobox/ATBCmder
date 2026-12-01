@@ -7,10 +7,11 @@ import html
 import logging
 import os
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QSize, Qt, Signal
+from PySide6.QtGui import QPainter, QPaintEvent
 from PySide6.QtWidgets import (
-    QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
-    QProgressBar, QTextBrowser, QWidget
+    QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QLabel, QLayout,
+    QPushButton, QProgressBar, QSizePolicy, QTextBrowser, QWidget
 )
 
 from ..core.i18n import tr, safe_tr
@@ -134,6 +135,40 @@ class AboutDialog(QDialog):
         self.ok_btn.setText(tr("OK"))
 
 
+class _ElidedLabel(QLabel):
+    """Single-line label that elides its text in the middle to fit its width.
+
+    ``text()`` still returns the full string and the full string is shown as a
+    tooltip, so long paths never overflow or force the dialog to resize.
+    """
+
+    def __init__(self, text: str = "", parent: QWidget | None = None) -> None:
+        super().__init__(text, parent)
+        self.setWordWrap(False)
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        self.setTextFormat(Qt.TextFormat.PlainText)
+        self.setToolTip(text)
+
+    def setText(self, text: str) -> None:
+        super().setText(text)
+        self.setToolTip(text)
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(0, super().minimumSizeHint().height())
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        painter = QPainter(self)
+        rect = self.contentsRect()
+        elided = self.fontMetrics().elidedText(
+            self.text(), Qt.TextElideMode.ElideMiddle, rect.width()
+        )
+        self.style().drawItemText(
+            painter, rect,
+            int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
+            self.palette(), self.isEnabled(), elided, self.foregroundRole(),
+        )
+
+
 class FileOpProgressDialog(QDialog):
     """
     Dialog displaying current progress of Copy/Move/Delete operations.
@@ -147,15 +182,18 @@ class FileOpProgressDialog(QDialog):
         super().__init__(parent)
         self._title = title
         self.setWindowTitle(title)
-        self.setMinimumWidth(480)
+        self.setMinimumWidth(520)
         self.setModal(True)
 
         layout = QVBoxLayout(self)
         layout.setSpacing(space("md"))
+        # Grow the window whenever the content's minimum size grows (e.g. when
+        # the speed/ETA row and Pause/Background buttons become visible), so
+        # buttons are never clipped at the bottom.
+        layout.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
 
         self._init_file_text = tr("Initializing...")
-        self.file_label = QLabel(self._init_file_text, self)
-        self.file_label.setWordWrap(True)
+        self.file_label = _ElidedLabel(self._init_file_text, self)
         layout.addWidget(self.file_label)
 
         self.progress_bar = QProgressBar(self)
@@ -200,6 +238,7 @@ class FileOpProgressDialog(QDialog):
         self._cancel_pending = False
         self._closing_programmatically = False
         self.enable_detailed_metrics(False)
+        self.resize(600, self.sizeHint().height())
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(self._title)

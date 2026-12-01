@@ -15,8 +15,8 @@ msgstr "(%d مركز)"
 msgid " bytes"
 msgstr "بايت"
 
-msgid " ms"
-msgstr " م ث"
+#~ msgid " ms"
+#~ msgstr " م ث"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= الصراع / التخطي"
@@ -3789,8 +3789,8 @@ msgstr "أدخل رقم السطر (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "أدخل اسمًا لمجموعة علامات التبويب:"
 
-msgid "Enter name of new file:"
-msgstr "أدخل اسم الملف الجديد:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "أدخل اسم الملف الجديد:"
 
 msgid "Enter new tab name:"
 msgstr "أدخل اسم علامة التبويب الجديدة:"
@@ -11084,8 +11084,8 @@ msgstr "تكوين البرنامج المساعد WLX"
 msgid "WLX plugin config"
 msgstr "تكوين البرنامج المساعد WLX"
 
-msgid "Wait time before open:"
-msgstr "وقت الانتظار قبل الفتح:"
+#~ msgid "Wait time before open:"
+#~ msgstr "وقت الانتظار قبل الفتح:"
 
 msgid "Waiting for browser authorization..."
 msgstr "في انتظار ترخيص المتصفح..."
@@ -13829,3 +13829,122 @@ msgstr "Tab (التبديل بين اللوحتين)، F9 / Ctrl+R (تحديث)�
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (التبديل بين اللوحتين)، F9 / ⌘R (تحديث)، ⌘D (المجلدات المفضلة)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (الملف المحدد)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "تم تغيير \"%(name)s\" في تطبيق خارجي.\n\nهل تريد رفعه مجددًا إلى %(remote)s؟"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "لا يمكن إنشاء ملف في نتائج البحث. افتح مجلدًا حقيقيًا أولًا."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "لم تُرفع التغييرات"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "اختيار تطبيق"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "لا يمكن تعديل التعليقات إلا للملفات الموجودة على قرص محلي."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "تعذّر استخراج %s من الأرشيف."
+
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "محرر خارجي"
+
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "عارض خارجي"
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "لا يمكن إنشاء ملفات داخل أرشيف. استخرجه إلى مجلد أولًا."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "الملفات داخل الأرشيف للقراءة فقط. استخرج الملف لتعديله."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "متابعة التحرير"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "فتح الملفات بمحرر خارجي بدلًا من المحرر المدمج (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "فتح الملفات بعارض خارجي بدلًا من العارض المدمج (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "ملف للقراءة فقط"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "فشل الحفظ"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "حفظ نسخة محلية"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "حفظ نسخة محلية…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "يفتح Shift+F3 العارض المدمج دائمًا."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "هذا الملف داخل أرشيف ويُفتح للقراءة فقط. لتعديله، استخرجه إلى مجلد أولًا (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "رفع التغييرات؟"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "فشل الرفع"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "عرض الملف بالعارض المدمج"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "تعذّر رفع تغييراتك إلى %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "لم تُرفع تغييراتك على %(remote)s.\n\nاحتُفظ بنسخة محلية في:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "ما زالت تعديلاتك مفتوحة في المحرر. أعد محاولة الرفع أو احفظ نسخة محلية."

@@ -1,3 +1,4 @@
+import os
 import pytest
 from unittest.mock import patch, MagicMock, ANY
 from PySide6.QtWidgets import QMainWindow
@@ -89,13 +90,16 @@ def test_cmd_edit_vfs_file(mock_editor, mock_tempfile, mock_cache, qtbot):
     mock_editor.assert_called_with("/tmp/test.txt", window)
     mock_dlg.show.assert_called_once()
 
-@patch("atbcmder.ui.main_window.QMessageBox.critical")
-def test_open_vfs_file_invalid_path(mock_critical, qtbot):
+def test_open_vfs_file_invalid_path(qtbot):
+    """A vfs:// path naming no real archive member reports the failure instead of opening anything."""
     window = MainWindow()
     qtbot.addWidget(window)
-    
-    window._open_file("vfs://invalid_path_without_scheme")
-    qtbot.waitUntil(lambda: mock_critical.called, timeout=5000)
+
+    with patch.object(window, "_show_panel_message") as message, \
+            patch.object(window, "_show_viewer") as show_viewer:
+        window._open_file("vfs://invalid_path_without_scheme")
+    message.assert_called_once()
+    show_viewer.assert_not_called()
 
 @patch("atbcmder.ui.main_window.VFSSessionCache")
 @patch("atbcmder.ui.main_window.QMessageBox.critical")
@@ -301,3 +305,152 @@ def test_cmd_network_disconnect_via_dialog_selection(qtbot):
                 window.cmd_NetworkDisconnect()
                 mock_disconnect.assert_called_once_with(session_key, "")
 
+
+
+# ---------------------------------------------------------------------------
+# Archive VFS (vfs:///abs/archive.zip/member), upload failures, Shift+F3 (#365)
+# ---------------------------------------------------------------------------
+
+def _make_zip(tmp_path, member="docs/readme.txt", text="hello from the archive\n"):
+    import zipfile
+    archive = tmp_path / "bundle.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr(member, text)
+    return archive, f"vfs://{archive}/{member}"
+
+
+def test_is_archive_vfs_path_distinguishes_network_paths():
+    from atbcmder.core.fs_loaders import is_archive_vfs_path
+    assert is_archive_vfs_path("vfs:///Users/me/a.zip/inner.txt")
+    assert not is_archive_vfs_path("vfs://sftp://host/path/file.txt")
+    assert not is_archive_vfs_path("/Users/me/a.zip")
+
+
+def test_discard_vfs_temp_removes_archive_extract_folder(tmp_path):
+    from atbcmder.core.vfs_temp import discard_vfs_temp, make_archive_temp_dir
+    session = make_archive_temp_dir()
+    nested = os.path.join(session, "docs", "readme.txt")
+    os.makedirs(os.path.dirname(nested))
+    open(nested, "w").close()
+    discard_vfs_temp(nested)
+    assert not os.path.exists(session)
+
+
+def test_cmd_view_archive_member_opens_extracted_copy(tmp_path, qtbot):
+    _archive, uri = _make_zip(tmp_path)
+    window = MainWindow()
+    qtbot.addWidget(window)
+    entry = FileEntry.virtual("readme.txt", is_dir=False, size=10, path=uri)
+    model = window.active_panel.current_model()
+    model._entries = [entry]
+    window.active_panel.current_view().setCurrentIndex(model.index(0, 0))
+
+    with patch.object(window, "_show_viewer") as show_viewer, \
+            patch.object(window, "_connect_vfs_in_background") as connect:
+        window.cmd_View()
+    connect.assert_not_called()  # archive members never touch the network path
+    viewer = show_viewer.call_args[0][0]
+    assert viewer.filepath.endswith("readme.txt")
+    with open(viewer.filepath, encoding="utf-8") as fh:
+        assert fh.read() == "hello from the archive\n"
+    viewer.close()
+
+
+def test_edit_archive_member_is_read_only_with_banner(tmp_path, qtbot):
+    _archive, uri = _make_zip(tmp_path)
+    window = MainWindow()
+    qtbot.addWidget(window)
+    with patch.object(window, "_show_editor") as show_editor:
+        editor = window._open_editor(uri)
+    show_editor.assert_called_once()
+    assert editor.code_editor.isReadOnly()
+    assert editor._notice_label.isVisibleTo(editor)
+    assert "archive" in editor._notice_label.text().lower()
+    with patch("atbcmder.ui.editor.window.QMessageBox.information") as info:
+        assert editor.save_file() is False
+    info.assert_called_once()
+    tmp_copy = editor.filepath
+    editor.close()
+    assert not os.path.exists(tmp_copy)
+
+
+def test_failed_upload_keeps_editor_dirty_and_temp_file(tmp_path, qtbot):
+    from PySide6.QtCore import QObject, Signal
+
+    class _FakeEditor(QObject):
+        file_saved = Signal(str)
+        closed = Signal()
+
+        def __init__(self):
+            super().__init__()
+            self.unsaved = False
+
+        def mark_unsaved(self):
+            self.unsaved = True
+
+    window = MainWindow()
+    qtbot.addWidget(window)
+    tmp_file = tmp_path / "remote.txt"
+    tmp_file.write_text("edited", encoding="utf-8")
+    editor = _FakeEditor()
+    window._wire_vfs_editor_temp_lifecycle(editor, "vfs://sftp://h/remote.txt", str(tmp_file))
+
+    with patch.object(window, "_upload_vfs_temp", return_value=False) as upload, \
+            patch.object(window, "_ask_retry_failed_upload", side_effect=[True, False]):
+        editor.file_saved.emit(str(tmp_file))
+    assert upload.call_count == 2  # one retry, then the user kept editing
+    assert editor.unsaved is True
+
+    with patch("atbcmder.ui.main_window.QMessageBox.warning") as warn:
+        editor.closed.emit()
+    warn.assert_called_once()
+    assert tmp_file.exists()  # the only up-to-date copy is never deleted
+
+
+def test_successful_upload_retry_clears_failure(tmp_path, qtbot):
+    from PySide6.QtCore import QObject, Signal
+
+    class _FakeEditor(QObject):
+        file_saved = Signal(str)
+        closed = Signal()
+
+    window = MainWindow()
+    qtbot.addWidget(window)
+    tmp_file = tmp_path / "remote.txt"
+    tmp_file.write_text("edited", encoding="utf-8")
+    editor = _FakeEditor()
+    window._wire_vfs_editor_temp_lifecycle(editor, "vfs://sftp://h/remote.txt", str(tmp_file))
+    with patch.object(window, "_upload_vfs_temp", side_effect=[False, True]), \
+            patch.object(window, "_ask_retry_failed_upload", return_value=True):
+        editor.file_saved.emit(str(tmp_file))
+    editor.closed.emit()
+    assert not tmp_file.exists()
+
+
+def test_shift_f3_is_its_own_command(qtbot):
+    from atbcmder.core.cmd_registry import get_registry
+    window = MainWindow()
+    qtbot.addWidget(window)
+    reg = get_registry()
+    assert "Shift+F3" not in reg.get_info("cm_View").default_shortcuts
+    assert "Shift+F3" in reg.get_info("cm_InternalViewer").default_shortcuts
+
+
+def test_internal_viewer_skips_external_associations(tmp_path, qtbot):
+    target = tmp_path / "notes.txt"
+    target.write_text("x", encoding="utf-8")
+    window = MainWindow()
+    qtbot.addWidget(window)
+    entry = FileEntry(filepath=str(target))
+    model = window.active_panel.current_model()
+    model._entries = [entry]
+    window.active_panel.current_view().setCurrentIndex(model.index(0, 0))
+
+    with patch.object(window, "_launch_associated_action") as launch, \
+            patch.object(window, "_show_viewer") as show_viewer, \
+            patch("atbcmder.core.file_associations.AssociationManager.get_action_for_mode",
+                  return_value=MagicMock(is_internal=False)):
+        window.cmd_InternalViewer()
+    launch.assert_not_called()
+    show_viewer.assert_called_once()
+    show_viewer.call_args[0][0].close()

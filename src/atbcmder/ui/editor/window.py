@@ -30,6 +30,7 @@ from PySide6.QtGui import (
     QCloseEvent,
     QColor,
     QKeySequence,
+    QPalette,
     QShowEvent,
     QTextCursor,
     QTextFormat,
@@ -37,6 +38,7 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import (
     QFileDialog,
     QInputDialog,
+    QLabel,
     QMainWindow,
     QMessageBox,
     QTextEdit,
@@ -84,6 +86,8 @@ class EditorWindow(QMainWindow):
         # then read-only and saving is refused, so the replacement characters never
         # overwrite the original bytes.
         self._lossy_decode: bool = False
+        # True for a temp copy of an archive member: edits cannot be written back.
+        self._archive_read_only: bool = False
 
         # Search state
         self._search_matches: list[tuple[int, int]] = []
@@ -167,6 +171,17 @@ class EditorWindow(QMainWindow):
         layout = QVBoxLayout(central_widget)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
+
+        # 0. Notice banner (e.g. read-only archive member), hidden by default
+        self._notice_label = QLabel(central_widget)
+        self._notice_label.setObjectName("EditorNoticeBanner")
+        self._notice_label.setWordWrap(True)
+        self._notice_label.setAutoFillBackground(True)
+        self._notice_label.setBackgroundRole(QPalette.ColorRole.ToolTipBase)
+        self._notice_label.setForegroundRole(QPalette.ColorRole.ToolTipText)
+        self._notice_label.setContentsMargins(10, 6, 10, 6)
+        self._notice_label.hide()
+        layout.addWidget(self._notice_label)
 
         # 1. Code Editor Widget
         self.code_editor = CodeEditorWidget(self)
@@ -611,6 +626,9 @@ class EditorWindow(QMainWindow):
         Returns:
             True if saved successfully, False otherwise.
         """
+        if self._archive_read_only and (filepath is None or os.path.abspath(filepath) == self.filepath):
+            QMessageBox.information(self, tr("Read-Only File"), self._archive_notice_text())
+            return False
         if self._lossy_decode:
             QMessageBox.warning(
                 self,
@@ -801,8 +819,24 @@ class EditorWindow(QMainWindow):
     def _set_lossy(self, lossy: bool) -> None:
         """Lock the buffer read-only while it holds a lossy decode of the file."""
         self._lossy_decode = lossy
-        self.code_editor.setReadOnly(lossy)
-        self._sync_read_only_actions(lossy)
+        read_only = lossy or self._archive_read_only
+        self.code_editor.setReadOnly(read_only)
+        self._sync_read_only_actions(read_only)
+
+    def set_archive_read_only(self) -> None:
+        """Show a temp copy of an archive member read-only, with a banner saying how to edit it."""
+        self._archive_read_only = True
+        self.code_editor.setReadOnly(True)
+        self._sync_read_only_actions(True)
+        self._notice_label.setText(self._archive_notice_text())
+        self._notice_label.show()
+
+    @staticmethod
+    def _archive_notice_text() -> str:
+        return tr(
+            "This file is inside an archive and opens read-only. "
+            "To edit it, extract it to a folder first (Alt+F9)."
+        )
 
     def _sync_read_only_actions(self, read_only: bool | None = None) -> None:
         """Enable/disable edit and replace actions according to read-only state."""
@@ -1237,11 +1271,6 @@ class EditorWindow(QMainWindow):
     # View & Navigation Actions
     # ------------------------------------------------------------------
 
-    @property
-    def wait_time_ms(self) -> int:
-        """Return wait time before open in milliseconds."""
-        return getattr(self.code_editor, "_wait_time_ms", 2000)
-
     def toggle_word_wrap(self) -> None:
         """Toggle word wrap on the code editor."""
         self.code_editor.toggle_word_wrap(not self.code_editor.is_word_wrap_enabled)
@@ -1300,6 +1329,10 @@ class EditorWindow(QMainWindow):
     # ------------------------------------------------------------------
     # Status & Event Handlers
     # ------------------------------------------------------------------
+
+    def mark_unsaved(self) -> None:
+        """Keep the document marked unsaved (e.g. its upload back to a network VFS failed)."""
+        self._set_dirty(True)
 
     def _set_dirty(self, is_dirty: bool) -> None:
         """Update dirty modification flag and UI indicators."""
@@ -1482,6 +1515,8 @@ class EditorWindow(QMainWindow):
         if getattr(self, "_toolbar_overflow", None) is not None:
             self._toolbar_overflow.retranslate_ui()
         self._update_title()
+        if self._archive_read_only:
+            self._notice_label.setText(self._archive_notice_text())
 
         # Menus
         self._menu_file.setTitle(tr("File"))

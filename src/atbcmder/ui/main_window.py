@@ -10,6 +10,7 @@ import logging
 import os
 import platform
 import sys
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -29,7 +30,9 @@ from ..core.config import Config
 from ..core.copy_options import CopyOptions
 from ..core.theme_manager import ThemeManager
 from ..core import i18n
-from ..core.vfs_temp import vfs_temp_dir
+from ..core.vfs_temp import discard_vfs_temp as _discard_vfs_temp, make_archive_temp_dir, vfs_temp_dir
+from ..core.file_type_registry import EditorKind, resolve_editor_kind
+from ..core.fs_loaders import is_archive_vfs_path
 from ..core.i18n import tr, safe_tr
 from ..core.retranslate import retranslate_all
 from .. import __version__
@@ -1963,18 +1966,18 @@ class MainWindow(
         return menu
 
     def _wire_vfs_editor_temp_lifecycle(self, editor: EditorWindow, vfs_path: str, tmp_path: str) -> None:
-        """Upload temp edits back to VFS and defer temp-file removal while uploads run."""
-        state = {"active_uploads": 0, "pending_unlink": False}
+        """Upload temp edits back to VFS and defer temp-file removal while uploads run.
+
+        A failed or cancelled upload keeps the editor dirty and the temp file on
+        disk, so closing the window can never silently drop the user's edits.
+        """
+        state = {"active_uploads": 0, "pending_unlink": False, "upload_failed": False}
 
         def _unlink_if_idle() -> None:
             if state["active_uploads"] > 0:
                 state["pending_unlink"] = True
                 return
-            if os.path.exists(tmp_path):
-                try:
-                    os.unlink(tmp_path)
-                except OSError:  # best-effort cleanup; the operation's own result is already reported
-                    pass
+            _discard_vfs_temp(tmp_path)
 
         def _on_save(_saved_path: str = "") -> None:
             state["active_uploads"] += 1
@@ -1982,8 +1985,17 @@ class MainWindow(
                 self._active_vfs_uploads = set()
             self._active_vfs_uploads.add(tmp_path)
             try:
-                self._upload_vfs_temp(vfs_path, tmp_path)
-                self._on_editor_file_saved(vfs_path)
+                while not self._upload_vfs_temp(vfs_path, tmp_path):
+                    state["upload_failed"] = True
+                    if not self._ask_retry_failed_upload(editor, vfs_path, tmp_path):
+                        break
+                else:
+                    state["upload_failed"] = False
+                    self._on_editor_file_saved(vfs_path)
+                if state["upload_failed"]:
+                    mark_unsaved = getattr(editor, "mark_unsaved", None)
+                    if callable(mark_unsaved):
+                        mark_unsaved()
             finally:
                 state["active_uploads"] = max(0, state["active_uploads"] - 1)
                 if state["active_uploads"] == 0:
@@ -1993,11 +2005,48 @@ class MainWindow(
                         _unlink_if_idle()
 
         def _on_closed() -> None:
-            _unlink_if_idle()
+            if state["upload_failed"] and os.path.exists(tmp_path):
+                # Keep the only up-to-date copy and tell the user where it is.
+                QMessageBox.warning(
+                    self if isinstance(self, QWidget) else None,
+                    tr("Changes Not Uploaded"),
+                    safe_tr(
+                        "Your changes to %(remote)s were not uploaded.\n\nA local copy was kept at:\n%(local)s",
+                        {"remote": vfs_path, "local": tmp_path},
+                    ),
+                )
+            else:
+                _unlink_if_idle()
             self._on_editor_file_saved(vfs_path)
 
         editor.file_saved.connect(_on_save)
         editor.closed.connect(_on_closed)
+
+    def _ask_retry_failed_upload(self, editor: QWidget, vfs_path: str, tmp_path: str) -> bool:
+        """Offer Retry / Save a Local Copy / Keep Editing after a failed upload; True means retry."""
+        box = QMessageBox(editor if isinstance(editor, QWidget) else None)
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setWindowTitle(tr("Upload Failed"))
+        box.setText(safe_tr("Your changes could not be uploaded to %s.", vfs_path))
+        box.setInformativeText(tr("Your edits are still open in the editor. Retry the upload or save a local copy."))
+        retry = box.addButton(tr("Retry"), QMessageBox.ButtonRole.AcceptRole)
+        save_copy = box.addButton(tr("Save Local Copy…"), QMessageBox.ButtonRole.ActionRole)
+        box.addButton(tr("Keep Editing"), QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(retry)
+        box.exec()
+        clicked = box.clickedButton()
+        if clicked is save_copy:
+            dest, _ = QFileDialog.getSaveFileName(
+                box.parentWidget(), tr("Save Local Copy"),
+                os.path.join(os.path.expanduser("~"), os.path.basename(tmp_path)),
+            )
+            if dest:
+                try:
+                    shutil.copy2(tmp_path, dest)
+                except OSError as exc:
+                    QMessageBox.critical(box.parentWidget(), tr("Save Failed"), str(exc))
+            return False
+        return clicked is retry
 
     def _open_new_vfs_editor(self, vfs_path: str, filename: str) -> EditorWindow:
         """Create a new temporary file for a new VFS entry and open non-modal editor."""
@@ -2013,21 +2062,18 @@ class MainWindow(
         return editor
 
     def _open_vfs_editor(self, vfs_path: str) -> EditorWindow | None:
-        """Download and open a remote or archive VFS file for non-modal editing."""
+        """Download and open a remote VFS file for non-modal editing."""
         tmp_path = self._download_vfs_temp(vfs_path)
         if not tmp_path:
             return None
 
-        if is_image_file(tmp_path):
+        filename = os.path.basename(vfs_path.split("://")[-1])
+        if resolve_editor_kind(tmp_path) is EditorKind.IMAGE:
             from .image_editor import ImageEditorDialog
             editor = ImageEditorDialog(tmp_path, self)
-        else:
-            editor = EditorDialog(tmp_path, self)
-
-        filename = os.path.basename(vfs_path.split("://")[-1])
-        if is_image_file(tmp_path):
             editor.setWindowTitle(f"{filename} — {tr('Image Editor')}")
         else:
+            editor = EditorDialog(tmp_path, self)
             editor.setWindowTitle(f"{filename} — {tr('Editor')}")
 
         self._wire_vfs_editor_temp_lifecycle(editor, vfs_path, tmp_path)
@@ -2035,26 +2081,68 @@ class MainWindow(
         self._show_editor(editor)
         return editor
 
+    def _extract_archive_vfs_temp(self, vfs_path: str) -> str | None:
+        """Extract one archive member into a private temp folder; ``None`` after telling the user why."""
+        from .drag_helper import DragPayloadHelper
+        session_dir = make_archive_temp_dir()
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            extracted = DragPayloadHelper.extract_vfs_file(vfs_path, session_dir)
+        finally:
+            QApplication.restoreOverrideCursor()
+        if extracted and os.path.isfile(extracted):
+            return extracted
+        shutil.rmtree(session_dir, ignore_errors=True)
+        self._show_panel_message(
+            safe_tr("Could not extract %s from the archive.", os.path.basename(vfs_path.rstrip("/"))), 4000
+        )
+        return None
+
+    def _open_archive_vfs_editor(self, vfs_path: str) -> EditorWindow | None:
+        """F4 on an archive member: open an extracted copy read-only with an explanatory banner."""
+        tmp_path = self._extract_archive_vfs_temp(vfs_path)
+        if not tmp_path:
+            return None
+        if resolve_editor_kind(tmp_path) is not EditorKind.TEXT:
+            # Images and binaries cannot be shown read-only in an editor: preview instead.
+            self._show_panel_message(
+                tr("Files inside an archive are read-only. Extract the file to edit it."), 5000
+            )
+            self._show_vfs_temp_in_viewer(tmp_path, vfs_path, force_internal=True)
+            return None
+        try:
+            os.chmod(tmp_path, 0o444)
+        except OSError:  # best effort; the editor is read-only regardless
+            pass
+        editor = EditorDialog(tmp_path, self)
+        editor.setWindowTitle(f"{os.path.basename(tmp_path)} — {tr('Editor')}")
+        editor.set_archive_read_only()
+        editor.closed.connect(lambda: _discard_vfs_temp(tmp_path))
+        editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        self._show_editor(editor)
+        return editor
+
     def _open_editor(self, filepath: str) -> EditorWindow | None:
         """Open an editor window for the given filepath (local or VFS), tracking the instance."""
-        if filepath.startswith("vfs://") and "://" in filepath[6:]:
+        if is_archive_vfs_path(filepath):
+            return self._open_archive_vfs_editor(filepath)
+        if filepath.startswith("vfs://"):
             return self._open_vfs_editor(filepath)
 
-        # 1. Check if user configured a custom external association for edit mode
+        # 1. User association for edit mode, or the global external editor from Options
         from atbcmder.core.file_associations import AssociationManager
         assoc_mgr = AssociationManager()
         custom_action = assoc_mgr.get_action_for_mode(filepath, mode="edit")
         if custom_action and not custom_action.is_internal:
-            if self._launch_associated_action(custom_action, filepath):
+            if self._launch_associated_action(custom_action, filepath, mode="edit"):
                 return None
 
-        if is_image_file(filepath):
+        kind = resolve_editor_kind(filepath)
+        if kind is EditorKind.IMAGE:
             from .image_editor import ImageEditorDialog
             editor = ImageEditorDialog(filepath, self)
         else:
-            # Check if the file is a type our built-in editor handles
-            from atbcmder.core.external_app_finder import is_builtin_editable
-            if not is_builtin_editable(filepath):
+            if kind is EditorKind.EXTERNAL_ONLY:
                 if self._try_external_app_fallback(filepath, mode="edit"):
                     return None
             editor = EditorDialog(filepath, self)
@@ -2216,14 +2304,21 @@ class MainWindow(
             return None, "", True
         return worker.driver, worker.error_msg, False
 
-    def _open_vfs_file(self, vfs_path: str) -> None:
-        """Download and open a remote VFS file for viewing.
+    def _open_vfs_file(self, vfs_path: str, force_internal: bool = False) -> None:
+        """Open a network or archive VFS file for viewing.
 
         For mount-based drivers (e.g. SambaMounter via ``mount_smbfs``) the
         remote file is already accessible as a regular local path — we use
         that directly so the media player can stream / seek without waiting
-        for the whole file to download first.
+        for the whole file to download first. Archive members are extracted
+        to a private temp folder.
         """
+        if is_archive_vfs_path(vfs_path):
+            tmp_path = self._extract_archive_vfs_temp(vfs_path)
+            if tmp_path:
+                self._show_vfs_temp_in_viewer(tmp_path, vfs_path, force_internal)
+            return
+
         # --- Connect off the GUI thread (reuses a live session instantly) -----
         driver, error, cancelled = self._connect_vfs_in_background(vfs_path)
         if cancelled:
@@ -2236,68 +2331,67 @@ class MainWindow(
             return
 
         # --- Fast path: driver exposes a real local mount path ---------------
-        if driver is not None:
-            url_obj = parse_vfs_url(vfs_path)
-            if url_obj:
-                mounted_path = driver.local_path(url_obj.path)
-                if mounted_path and os.path.isfile(mounted_path):
-                    # Open the mounted file directly — no temp copy needed.
-                    if is_image_file(mounted_path):
-                        dlg = ImageViewerDialog(mounted_path, [mounted_path], 0, self)
-                        dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-                        self._show_viewer(dlg)
-                        return
-
-                    from atbcmder.core.file_type_detector import is_viewer_supported
-                    if not is_viewer_supported(mounted_path):
-                        from PySide6.QtCore import QUrl
-                        from PySide6.QtGui import QDesktopServices
-                        QDesktopServices.openUrl(QUrl.fromLocalFile(mounted_path))
-                        return
-
-                    viewer = UniversalViewerDialog(mounted_path, self)
-                    self._show_viewer(viewer)
+        url_obj = parse_vfs_url(vfs_path)
+        if url_obj:
+            mounted_path = driver.local_path(url_obj.path)
+            if mounted_path and os.path.isfile(mounted_path):
+                # Open the mounted file directly — no temp copy needed.
+                if is_image_file(mounted_path):
+                    dlg = ImageViewerDialog(mounted_path, [mounted_path], 0, self)
+                    dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+                    self._show_viewer(dlg)
                     return
+
+                from atbcmder.core.file_type_detector import is_viewer_supported
+                if not force_internal and not is_viewer_supported(mounted_path):
+                    from PySide6.QtCore import QUrl
+                    from PySide6.QtGui import QDesktopServices
+                    QDesktopServices.openUrl(QUrl.fromLocalFile(mounted_path))
+                    return
+
+                viewer = UniversalViewerDialog(mounted_path, self)
+                self._show_viewer(viewer)
+                return
 
         # --- Slow path: download to temp file first --------------------------
         tmp_path = self._download_vfs_temp(vfs_path, driver)
-        if not tmp_path:
-            return
+        if tmp_path:
+            self._show_vfs_temp_in_viewer(tmp_path, vfs_path, force_internal)
 
-        def _cleanup_temp() -> None:
-            if os.path.exists(tmp_path):
-                try:
-                    os.unlink(tmp_path)
-                except OSError:  # best-effort cleanup; the operation's own result is already reported
-                    pass
-
+    def _show_vfs_temp_in_viewer(self, tmp_path: str, vfs_path: str, force_internal: bool = False) -> None:
+        """View a downloaded/extracted VFS temp copy and delete it when the viewer goes away."""
         if is_image_file(tmp_path):
             dlg = ImageViewerDialog(tmp_path, [tmp_path], 0, self)
             dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-            dlg.destroyed.connect(lambda: _cleanup_temp())
+            dlg.destroyed.connect(lambda: _discard_vfs_temp(tmp_path))
             self._show_viewer(dlg)
             return
 
         from atbcmder.core.file_type_detector import is_viewer_supported
-        if not is_viewer_supported(tmp_path):
+        if not force_internal and not is_viewer_supported(tmp_path):
             from PySide6.QtCore import QUrl
             from PySide6.QtGui import QDesktopServices
             if QDesktopServices.openUrl(QUrl.fromLocalFile(tmp_path)):
-                if not hasattr(self, "_external_vfs_temps"):
-                    self._external_vfs_temps = set()
-                self._external_vfs_temps.add(tmp_path)
+                # The external app may still read it: delete on exit instead.
+                self._track_external_vfs_temp(tmp_path)
             else:
-                _cleanup_temp()
+                _discard_vfs_temp(tmp_path)
                 self._show_panel_message(safe_tr("Could not open file with default application: %s", vfs_path), 4000)
             return
 
         dlg = UniversalViewerDialog(tmp_path, self)
         dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        dlg.destroyed.connect(lambda: _cleanup_temp())
+        dlg.destroyed.connect(lambda: _discard_vfs_temp(tmp_path))
         self._show_viewer(dlg)
 
+    def _track_external_vfs_temp(self, tmp_path: str) -> None:
+        """Remember a temp copy handed to an external app so it is deleted on exit."""
+        if not hasattr(self, "_external_vfs_temps"):
+            self._external_vfs_temps = set()
+        self._external_vfs_temps.add(tmp_path)
+
     def _cleanup_temp_paths(self, attr_name: str) -> None:
-        """Unlink tracked scratch files unless an upload is actively using them."""
+        """Delete tracked scratch files unless an upload is actively using them."""
         paths = getattr(self, attr_name, None)
         if not paths:
             return
@@ -2305,11 +2399,7 @@ class MainWindow(
         for tmp_path in list(paths):
             if tmp_path in active_uploads:
                 continue
-            if os.path.exists(tmp_path):
-                try:
-                    os.unlink(tmp_path)
-                except OSError:  # best-effort cleanup; the operation's own result is already reported
-                    pass
+            _discard_vfs_temp(tmp_path)
             paths.discard(tmp_path)
 
     def _open_audio_paths(self, audio_paths: list[str]) -> None:
@@ -2441,6 +2531,14 @@ class MainWindow(
 
 
     def cmd_View(self) -> None:
+        """F3: view the current file, honouring associations and the external viewer."""
+        self._view_current(force_internal=False)
+
+    def cmd_InternalViewer(self) -> None:
+        """Shift+F3: always use the built-in viewer, skipping associations and external tools."""
+        self._view_current(force_internal=True)
+
+    def _view_current(self, force_internal: bool) -> None:
         model = self.active_panel.current_model()
         view = self.active_panel.current_view()
         if not model or not view:
@@ -2459,7 +2557,9 @@ class MainWindow(
         if not entries:
             return
 
-        raw_audio_paths = [e.path for e in entries if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS)]
+        raw_audio_paths = [] if force_internal else [
+            e.path for e in entries if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS)
+        ]
 
         if raw_audio_paths:
             audio_paths: list[str] = []
@@ -2475,17 +2575,18 @@ class MainWindow(
         if entry is None or getattr(entry, "name", "") == "..":
             entry = entries[0]
         if entry and not entry.is_dir:
-            if entry.path.startswith("vfs://") and "://" in entry.path[6:]:
-                self._open_vfs_file(entry.path)
+            if entry.path.startswith("vfs://"):
+                self._open_vfs_file(entry.path, force_internal=force_internal)
                 return
 
-            # Check if user configured a custom external association for view mode
-            from atbcmder.core.file_associations import AssociationManager
-            assoc_mgr = AssociationManager()
-            custom_action = assoc_mgr.get_action_for_mode(entry.path, mode="view")
-            if custom_action and not custom_action.is_internal:
-                if self._launch_associated_action(custom_action, entry.path):
-                    return
+            if not force_internal:
+                # User association for view mode, or the global external viewer from Options
+                from atbcmder.core.file_associations import AssociationManager
+                assoc_mgr = AssociationManager()
+                custom_action = assoc_mgr.get_action_for_mode(entry.path, mode="view")
+                if custom_action and not custom_action.is_internal:
+                    if self._launch_associated_action(custom_action, entry.path, mode="view"):
+                        return
 
             if is_image_file(entry.path):
                 image_list, current_idx = self._build_image_list(entry.path)
@@ -2494,10 +2595,11 @@ class MainWindow(
 
             file_list = self._get_panel_file_list()
             # Check if file type is natively viewable; if not, try external app
-            from atbcmder.core.external_app_finder import is_builtin_viewable
-            if not is_builtin_viewable(entry.path):
-                if self._try_external_app_fallback(entry.path, mode="view"):
-                    return
+            if not force_internal:
+                from atbcmder.core.external_app_finder import is_builtin_viewable
+                if not is_builtin_viewable(entry.path):
+                    if self._try_external_app_fallback(entry.path, mode="view"):
+                        return
             self._show_viewer(UniversalViewerDialog(entry.path, self, file_list=file_list))
 
     def _handle_copy_move(self, move: bool) -> None:
@@ -3416,6 +3518,14 @@ class MainWindow(
                     return
             except RuntimeError:
                 pass
+
+        # Viewers have nothing to save; closing them runs each panel's cleanup().
+        for viewer in list(getattr(self, "_open_viewers", ())):
+            if shiboken_is_valid(viewer):
+                try:
+                    viewer.close()
+                except RuntimeError:
+                    pass
 
         # Exit is committed after confirmation, before cancellation pumps events.
         # aboutToQuit remains the fallback; non-exiting closes only suspend.

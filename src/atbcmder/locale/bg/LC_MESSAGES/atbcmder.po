@@ -17,9 +17,8 @@ msgstr "(%d ядра)"
 msgid " bytes"
 msgstr "байтове"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " мс"
+#~ msgid " ms"
+#~ msgstr " мс"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Конфликт / Пропускане"
@@ -4630,9 +4629,8 @@ msgstr "Въведете номер на ред (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Въведете име за набора от раздели:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Въведете името на новия файл:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Въведете името на новия файл:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4989,11 +4987,13 @@ msgstr "Външни програми за архивиране"
 msgid "External Disks Access Granted ✓"
 msgstr "Разрешен достъп до външни дискове ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Външен редактор"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Външен редактор"
 
-#~ msgid "External Viewer"
-#~ msgstr "Външен преглед"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Външен преглед"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -13858,9 +13858,8 @@ msgstr "Настройка на приставки WLX"
 msgid "WLX plugin config"
 msgstr "Конфигурация на плъгин WLX"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Време за изчакване преди отваряне:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Време за изчакване преди отваряне:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Изчаква се оторизация на браузъра..."
@@ -16742,3 +16741,114 @@ msgstr "Tab (смяна на панела), F9 / Ctrl+R (опресняване)
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (смяна на панела), F9 / ⌘R (опресняване), ⌘D (бързодостъпни папки)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (избраният файл)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "„%(name)s“ е променен във външна програма.\n\nДа се качи ли обратно в %(remote)s?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "Не може да се създаде файл в резултати от търсене. Първо отворете истинска папка."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Промените не са качени"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Избор на програма"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Коментари могат да се редактират само за файлове на локален диск."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "%s не може да бъде извлечен от архива."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Не могат да се създават файлове в архив. Първо го разархивирайте в папка."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Файловете в архив са само за четене. Извлечете файла, за да го редактирате."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Продължаване на редакцията"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Отваряне на файловете с външен редактор вместо вградения (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Отваряне на файловете с външна програма за преглед вместо вградената (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Файл само за четене"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "Неуспешно запазване"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Запазване на локално копие"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Запазване на локално копие…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Shift+F3 винаги отваря вградения преглед."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Този файл е в архив и се отваря само за четене. За да го редактирате, първо го извлечете в папка (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Да се качат ли промените?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "Неуспешно качване"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Преглед на файла с вградения преглед"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "Промените не можаха да бъдат качени в %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Промените ви в %(remote)s не бяха качени.\n\nЛокално копие е запазено в:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Промените ви все още са отворени в редактора. Опитайте качването отново или запазете локално копие."

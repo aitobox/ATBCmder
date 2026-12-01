@@ -17,9 +17,8 @@ msgstr "(%d kjerner)"
 msgid " bytes"
 msgstr "bytes"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Konflikt / Hopp over"
@@ -4577,9 +4576,8 @@ msgstr "Skriv inn linjenummer (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Oppgje namn på fanesett:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Skriv inn navnet på den nye filen:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Skriv inn navnet på den nye filen:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4933,11 +4931,13 @@ msgstr "Eksterne arkivprogrammer"
 msgid "External Disks Access Granted ✓"
 msgstr "Tilgang til eksterne disker gitt ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Ekstern redaktør"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Ekstern redaktør"
 
-#~ msgid "External Viewer"
-#~ msgstr "Ekstern Viewer"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Ekstern Viewer"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -13715,9 +13715,8 @@ msgstr "WLX-pluginkonfigurasjon"
 msgid "WLX plugin config"
 msgstr "WLX-pluginkonfigurasjon"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Ventetid før åpning:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Ventetid før åpning:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Venter på nettleserautorisasjon..."
@@ -16581,3 +16580,114 @@ msgstr "Tab (byt panel), F9 / Ctrl+R (oppdater), Ctrl+D (favorittmapper)"
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (byt panel), F9 / ⌘R (oppdater), ⌘D (favorittmapper)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (den valde fila)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "«%(name)s» vart endra i eit eksternt program.\n\nLaste ho opp att til %(remote)s?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "Kan ikkje lage ei fil i søkjeresultat. Opne ei ekte mappe først."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Endringar ikkje lasta opp"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Vel program"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Kommentarar kan berre redigerast for filer på ein lokal disk."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "Klarte ikkje å pakke ut %s frå arkivet."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Kan ikkje lage filer inne i eit arkiv. Pakk det ut til ei mappe først."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Filer i eit arkiv er skriveverna. Pakk ut fila for å redigere ho."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Hald fram med redigeringa"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Opne filer med eit eksternt redigeringsprogram i staden for det innebygde (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Opne filer med eit eksternt visingsprogram i staden for det innebygde (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Skriveverna fil"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "Lagringa mislukkast"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Lagra lokal kopi"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Lagra lokal kopi …"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Shift+F3 opnar alltid det innebygde visingsprogrammet."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Denne fila ligg i eit arkiv og blir opna skriveverna. Pakk ho ut til ei mappe først for å redigere ho (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Laste opp endringane?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "Opplastinga mislukkast"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Vis fila i det innebygde visingsprogrammet"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "Endringane dine kunne ikkje lastast opp til %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Endringane dine i %(remote)s vart ikkje lasta opp.\n\nEin lokal kopi er teken vare på her:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Endringane dine er framleis opne i redigeringsprogrammet. Prøv å laste opp igjen, eller lagra ein lokal kopi."

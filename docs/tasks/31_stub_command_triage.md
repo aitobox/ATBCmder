@@ -36,7 +36,8 @@ registered and implemented, or listed in `WONT_PORT`.
 | `cm_CopyDetails` | `cm_CopyFileDetailsToClip` |
 | `cm_CopyNoConfirm` | `cm_CopyNoAsk` |
 | `cm_EditPlainText` | `cm_Edit` |
-| `cm_EjectDisk` | `cm_Eject` |
+| `cm_EjectDisk` | `cm_InternalViewer` | Shift+F3: opens the built-in viewer, skipping file associations, the external viewer and the audio player (#365). |
+| `cm_Eject` |
 | `cm_EnableMaximizeWindow` | `cm_MaximizeWindow` |
 | `cm_EnableMinimizeWindow` | `cm_MinimizeWindow` |
 | `cm_EnableRestoreWindow` | `cm_RestoreWindow` |
@@ -49,7 +50,6 @@ registered and implemented, or listed in `WONT_PORT`.
 | `cm_GUISettings` | `cm_Options` |
 | `cm_History_next` | `cm_ViewHistoryNext` |
 | `cm_History_prev` | `cm_ViewHistoryPrev` |
-| `cm_InternalViewer` | `cm_View` |
 | `cm_ListView` | `cm_BriefView` |
 | `cm_LoadTab` | `cm_LoadTabs` |
 | `cm_LogCmdLineParameters` | `cm_DebugShowCommandParameters` |

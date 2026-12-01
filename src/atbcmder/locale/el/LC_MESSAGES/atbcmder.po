@@ -17,9 +17,8 @@ msgstr "(%d πυρήνες)"
 msgid " bytes"
 msgstr "byte"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Σύγκρουση / Παράλειψη"
@@ -4681,9 +4680,8 @@ msgstr "Εισαγάγετε τον αριθμό γραμμής (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Εισαγάγετε όνομα για το σύνολο καρτελών:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Εισαγάγετε το όνομα του νέου αρχείου:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Εισαγάγετε το όνομα του νέου αρχείου:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -5041,11 +5039,13 @@ msgstr "Προγράμματα Εξωτερικών Αρχείων"
 msgid "External Disks Access Granted ✓"
 msgstr "Παραχωρήθηκε πρόσβαση σε εξωτερικούς δίσκους ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Εξωτερικός επεξεργαστής"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Εξωτερικός επεξεργαστής"
 
-#~ msgid "External Viewer"
-#~ msgstr "Εξωτερικό πρόγραμμα προβολής"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Εξωτερικό πρόγραμμα προβολής"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -13943,9 +13943,8 @@ msgstr "Διαμόρφωση πρόσθετου WLX"
 msgid "WLX plugin config"
 msgstr "Ρύθμιση προσθήκης WLX"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Χρόνος αναμονής πριν ανοίξει:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Χρόνος αναμονής πριν ανοίξει:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Αναμονή για εξουσιοδότηση προγράμματος περιήγησης..."
@@ -16839,3 +16838,114 @@ msgstr "Tab (εναλλαγή πίνακα), F9 / Ctrl+R (ανανέωση), Ctr
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (εναλλαγή πίνακα), F9 / ⌘R (ανανέωση), ⌘D (αγαπημένοι φάκελοι)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (το επιλεγμένο αρχείο)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "Το «%(name)s» τροποποιήθηκε σε εξωτερική εφαρμογή.\n\nΝα σταλεί πίσω στο %(remote)s;"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "Δεν είναι δυνατή η δημιουργία αρχείου στα αποτελέσματα αναζήτησης. Ανοίξτε πρώτα έναν πραγματικό φάκελο."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Οι αλλαγές δεν στάλθηκαν"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Επιλογή εφαρμογής"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Τα σχόλια μπορούν να επεξεργαστούν μόνο για αρχεία σε τοπικό δίσκο."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "Δεν ήταν δυνατή η εξαγωγή του %s από την αρχειοθήκη."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Δεν είναι δυνατή η δημιουργία αρχείων μέσα σε αρχειοθήκη. Αποσυμπιέστε την πρώτα σε φάκελο."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Τα αρχεία μέσα σε αρχειοθήκη είναι μόνο για ανάγνωση. Εξαγάγετε το αρχείο για να το επεξεργαστείτε."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Συνέχεια επεξεργασίας"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Άνοιγμα αρχείων με εξωτερικό επεξεργαστή αντί του ενσωματωμένου (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Άνοιγμα αρχείων με εξωτερικό πρόγραμμα προβολής αντί του ενσωματωμένου (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Αρχείο μόνο για ανάγνωση"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "Η αποθήκευση απέτυχε"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Αποθήκευση τοπικού αντιγράφου"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Αποθήκευση τοπικού αντιγράφου…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Το Shift+F3 ανοίγει πάντα το ενσωματωμένο πρόγραμμα προβολής."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Αυτό το αρχείο βρίσκεται μέσα σε αρχειοθήκη και ανοίγει μόνο για ανάγνωση. Για να το επεξεργαστείτε, εξαγάγετέ το πρώτα σε φάκελο (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Αποστολή αλλαγών;"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "Η αποστολή απέτυχε"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Προβολή αρχείου με το ενσωματωμένο πρόγραμμα προβολής"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "Δεν ήταν δυνατή η αποστολή των αλλαγών σας στο %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Οι αλλαγές σας στο %(remote)s δεν στάλθηκαν.\n\nΈνα τοπικό αντίγραφο διατηρήθηκε στο:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Οι αλλαγές σας παραμένουν ανοιχτές στον επεξεργαστή. Δοκιμάστε ξανά την αποστολή ή αποθηκεύστε ένα τοπικό αντίγραφο."

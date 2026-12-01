@@ -17,9 +17,8 @@ msgstr "(%d nuclis)"
 msgid " bytes"
 msgstr "bytes"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Conflicte / Saltar"
@@ -4634,9 +4633,8 @@ msgstr "Introduïu el número de línia (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Introduïu el nom per al grup de pestanyes:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Introduïu el nom del fitxer nou:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Introduïu el nom del fitxer nou:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4993,11 +4991,13 @@ msgstr "Programes d'arxiu externs"
 msgid "External Disks Access Granted ✓"
 msgstr "Accés a discs externs concedit ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Editor extern"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Editor extern"
 
-#~ msgid "External Viewer"
-#~ msgstr "Visor extern"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Visor extern"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -13865,9 +13865,8 @@ msgstr "Configuració del connector WLX"
 msgid "WLX plugin config"
 msgstr "Configuració del connector WLX"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Temps d'espera abans d'obrir:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Temps d'espera abans d'obrir:"
 
 msgid "Waiting for browser authorization..."
 msgstr "S'està esperant l'autorització del navegador..."
@@ -16752,3 +16751,114 @@ msgstr "Tab (canvia de tauler), F9 / Ctrl+R (actualitza), Ctrl+D (carpetes prefe
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (canvia de tauler), F9 / ⌘R (actualitza), ⌘D (carpetes preferides)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (el fitxer seleccionat)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "«%(name)s» s'ha modificat en una aplicació externa.\n\nVoleu tornar-lo a pujar a %(remote)s?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "No es pot crear un fitxer als resultats de cerca. Obriu primer una carpeta real."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Canvis no pujats"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Trieu una aplicació"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Els comentaris només es poden editar per a fitxers d'un disc local."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "No s'ha pogut extreure %s de l'arxiu."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "No es poden crear fitxers dins d'un arxiu. Extraieu-lo primer a una carpeta."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Els fitxers d'un arxiu són de només lectura. Extraieu el fitxer per editar-lo."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Continua editant"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Obre els fitxers amb un editor extern en lloc de l'integrat (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Obre els fitxers amb un visualitzador extern en lloc de l'integrat (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Fitxer de només lectura"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "No s'ha pogut desar"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Desa una còpia local"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Desa una còpia local…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Maj+F3 sempre obre el visualitzador integrat."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Aquest fitxer és dins d'un arxiu i s'obre en només lectura. Per editar-lo, extraieu-lo primer a una carpeta (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Voleu pujar els canvis?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "No s'ha pogut pujar"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Mostra el fitxer amb el visualitzador integrat"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "No s'han pogut pujar els canvis a %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Els canvis a %(remote)s no s'han pujat.\n\nS'ha conservat una còpia local a:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Els vostres canvis encara són oberts a l'editor. Torneu a provar la pujada o deseu una còpia local."

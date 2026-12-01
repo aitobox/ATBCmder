@@ -2311,10 +2311,16 @@ class ImageEditorDialog(QMainWindow):
             self.canvas.set_image(self.current_image)
             self._update_image_info_label()
 
+    def mark_unsaved(self) -> None:
+        """Treat the image as unsaved (e.g. its upload back to a network VFS failed)."""
+        self._force_unsaved = True
+
     def _is_modified(self) -> bool:
         """Check if any destructive changes or vector annotations have been added."""
         if not self.current_image or self.current_image.isNull():
             return False
+        if getattr(self, "_force_unsaved", False):
+            return True
         if bool(self._undo_stack):
             return True
         if hasattr(self.canvas, 'watermark_item') and self.canvas.watermark_item.isVisible():
@@ -2362,6 +2368,7 @@ class ImageEditorDialog(QMainWindow):
         self._commit_baked_image(baked)
         self._undo_stack.clear()
         self._redo_stack.clear()
+        self._force_unsaved = False
         self.file_saved.emit(self.filepath)
         return True
 

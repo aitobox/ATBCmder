@@ -30,7 +30,6 @@ _COMMANDS: dict[str, str] = {
     "cm_FileLink": "File",
     "cm_GroupRename": "File",
     "cm_HardLink": "File",
-    "cm_InternalViewer": "File",
     "cm_PackFiles": "File",
     "cm_Properties": "File",
     "cm_QuickView": "File",

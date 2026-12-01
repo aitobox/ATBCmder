@@ -17,9 +17,8 @@ msgstr "(%d jezgre)"
 msgid " bytes"
 msgstr "bajtova"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Sukob / Preskoči"
@@ -4605,9 +4604,8 @@ msgstr "Unesite broj retka (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Unesite naziv za skup kartica:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Unesite naziv nove datoteke:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Unesite naziv nove datoteke:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4964,11 +4962,13 @@ msgstr "Programi za vanjsko arhiviranje"
 msgid "External Disks Access Granted ✓"
 msgstr "Odobren pristup vanjskim diskovima ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Vanjski urednik"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Vanjski urednik"
 
-#~ msgid "External Viewer"
-#~ msgstr "Vanjski preglednik"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Vanjski preglednik"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -13773,9 +13773,8 @@ msgstr "WLX konfiguracija dodatka"
 msgid "WLX plugin config"
 msgstr "WLX konfiguracija dodatka"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Vrijeme čekanja prije otvaranja:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Vrijeme čekanja prije otvaranja:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Čeka se autorizacija preglednika..."
@@ -16646,3 +16645,114 @@ msgstr "Tab (promjena ploče), F9 / Ctrl+R (osvježi), Ctrl+D (omiljene mape)"
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (promjena ploče), F9 / ⌘R (osvježi), ⌘D (omiljene mape)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (odabrana datoteka)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "Datoteka „%(name)s” promijenjena je u vanjskoj aplikaciji.\n\nPrenijeti je natrag na %(remote)s?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "U rezultatima pretraživanja nije moguće stvoriti datoteku. Najprije otvorite stvarnu mapu."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Promjene nisu prenesene"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Odaberi aplikaciju"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Komentari se mogu uređivati samo za datoteke na lokalnom disku."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "Nije moguće izdvojiti %s iz arhive."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Unutar arhive nije moguće stvarati datoteke. Najprije je raspakirajte u mapu."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Datoteke unutar arhive služe samo za čitanje. Raspakirajte datoteku da biste je uredili."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Nastavi uređivati"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Otvaraj datoteke vanjskim uređivačem umjesto ugrađenog (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Otvaraj datoteke vanjskim preglednikom umjesto ugrađenog (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Datoteka samo za čitanje"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "Spremanje nije uspjelo"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Spremi lokalnu kopiju"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Spremi lokalnu kopiju…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Shift+F3 uvijek otvara ugrađeni preglednik."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Ova se datoteka nalazi u arhivi i otvara se samo za čitanje. Da biste je uredili, najprije je raspakirajte u mapu (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Prenijeti promjene?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "Prijenos nije uspio"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Prikaži datoteku u ugrađenom pregledniku"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "Promjene nije bilo moguće prenijeti na %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Vaše promjene u %(remote)s nisu prenesene.\n\nLokalna kopija zadržana je ovdje:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Vaše su izmjene i dalje otvorene u uređivaču. Ponovite prijenos ili spremite lokalnu kopiju."

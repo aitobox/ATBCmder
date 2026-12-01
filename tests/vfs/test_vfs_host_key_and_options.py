@@ -4,7 +4,7 @@ Category 1 Fixes Tests:
 1.2 Advanced connection options (verify_ssl, passive_mode, timeout, encoding) propagation
 1.3 BaseNetworkVFS.rmtree, CloudVFSAdapter.rm(recursive=True), and VFSDeleteWorker recursive non-empty directory deletion
 1.4 NetworkPasswordDialog modified username rewritten back into target URI
-1.5 FilePanel.cmd_EditNew creating empty files on VFS paths without local open() error
+1.5 cmd_EditNew on network VFS paths opens a remote editor
 """
 
 from __future__ import annotations
@@ -291,29 +291,23 @@ def test_resolve_or_prompt_network_credentials_rewrites_uri_when_username_entere
 
 
 # ---------------------------------------------------------------------------
-# 1.5 FilePanel.cmd_EditNew on VFS Path
+# 1.5 cmd_EditNew on a network VFS path
 # ---------------------------------------------------------------------------
 
-def test_file_panel_cmd_edit_new_on_vfs_creates_remote_file(monkeypatch, qapp, tmp_path):
-    """FilePanel.cmd_EditNew on a vfs:// path should create the empty file via VFSManager instead of local open()."""
-    from atbcmder.ui.file_panel import FilePanel
+def test_cmd_edit_new_on_network_vfs_opens_remote_editor(monkeypatch, qapp):
+    """Shift+F4 in a network panel opens a VFS editor; the remote file is created on first save."""
+    from types import SimpleNamespace
 
-    panel = FilePanel(str(tmp_path), side="left")
-    model = panel.current_model()
-    model._path = "vfs://sftp://alice@host:22/remote/dir"
+    from atbcmder.ui.main_window_file_commands import FileCommandsMixin
 
+    model = SimpleNamespace(current_path="vfs://sftp://alice@host:22/remote/dir")
+    opened: list[tuple[str, str]] = []
+    host = SimpleNamespace(
+        active_panel=SimpleNamespace(current_model=lambda: model),
+        _open_new_vfs_editor=lambda uri, name: opened.append((uri, name)),
+    )
     monkeypatch.setattr("PySide6.QtWidgets.QInputDialog.getText", lambda *a, **kw: ("newfile.txt", True))
 
-    mock_fs = MagicMock()
-    mock_fs.isdir.return_value = False
-    mock_fs.exists.return_value = False
-    mock_file = MagicMock()
-    mock_fs.open.return_value.__enter__.return_value = mock_file
+    FileCommandsMixin.cmd_EditNew(host)
 
-    vm = VFSManager.get_instance()
-    monkeypatch.setattr(vm, "get_fs", lambda uri: (mock_fs, "/remote/dir/newfile.txt"))
-    monkeypatch.setattr(model, "refresh", lambda: None)
-    monkeypatch.setattr(model, "request_focus", lambda name: None)
-
-    panel.cmd_EditNew()
-    mock_fs.open.assert_called_once_with("/remote/dir/newfile.txt", "wb")
+    assert opened == [("vfs://sftp://alice@host:22/remote/dir/newfile.txt", "newfile.txt")]

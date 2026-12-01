@@ -43,7 +43,6 @@ class CodeEditorWidget(CodeViewerWidget):
         self._right_edge: int = 0
         self._block_indent: int = 0
         self._find_word_at_cursor: bool = True
-        self._wait_time_ms: int = 2000
         self._auto_indent: bool = True
 
         # Pygments syntax highlighter
@@ -94,7 +93,6 @@ class CodeEditorWidget(CodeViewerWidget):
 
         self._auto_indent = bool(cfg.get("editor", "auto_indent", default=True))
         self._find_word_at_cursor = bool(cfg.get("editor", "find_word_at_cursor", default=True))
-        self._wait_time_ms = int(cfg.get("editor", "wait_time_ms", default=2000))
 
     def paintEvent(self, event: QPaintEvent) -> None:
         super().paintEvent(event)

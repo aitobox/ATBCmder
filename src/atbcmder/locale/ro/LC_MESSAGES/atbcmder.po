@@ -17,9 +17,8 @@ msgstr "(%d nuclee)"
 msgid " bytes"
 msgstr "octeți"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Conflict / Omite"
@@ -4639,9 +4638,8 @@ msgstr "Introduceți numărul rândului (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Introduceți numele pentru setul de file:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Introduceți numele noului fișier:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Introduceți numele noului fișier:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4998,11 +4996,13 @@ msgstr "Programe de arhivare externe"
 msgid "External Disks Access Granted ✓"
 msgstr "Accesul la discuri externe este permis ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Editor extern"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Editor extern"
 
-#~ msgid "External Viewer"
-#~ msgstr "Vizualizator extern"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Vizualizator extern"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -13847,9 +13847,8 @@ msgstr "Configurare plugin WLX"
 msgid "WLX plugin config"
 msgstr "Configurare plugin WLX"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Timp de așteptare înainte de deschidere:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Timp de așteptare înainte de deschidere:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Se așteaptă autorizarea browserului..."
@@ -16733,3 +16732,114 @@ msgstr "Tab (comută panoul), F9 / Ctrl+R (reîmprospătare), Ctrl+D (dosare fav
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (comută panoul), F9 / ⌘R (reîmprospătare), ⌘D (dosare favorite)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (fișierul selectat)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "„%(name)s” a fost modificat într-o aplicație externă.\n\nÎl încărcați înapoi în %(remote)s?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "Nu se poate crea un fișier în rezultatele căutării. Deschideți mai întâi un dosar real."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Modificări neîncărcate"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Alegeți aplicația"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Comentariile pot fi editate doar pentru fișierele de pe un disc local."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "Nu s-a putut extrage %s din arhivă."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Nu se pot crea fișiere în interiorul unei arhive. Extrageți-o mai întâi într-un dosar."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Fișierele dintr-o arhivă sunt doar pentru citire. Extrageți fișierul pentru a-l edita."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Continuă editarea"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Deschide fișierele cu un editor extern în locul celui integrat (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Deschide fișierele cu un vizualizator extern în locul celui integrat (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Fișier doar pentru citire"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "Salvarea a eșuat"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Salvează o copie locală"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Salvează o copie locală…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Shift+F3 deschide întotdeauna vizualizatorul integrat."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Acest fișier se află într-o arhivă și se deschide doar pentru citire. Pentru a-l edita, extrageți-l mai întâi într-un dosar (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Încărcați modificările?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "Încărcarea a eșuat"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Vizualizează fișierul cu vizualizatorul integrat"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "Modificările nu au putut fi încărcate în %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Modificările aduse lui %(remote)s nu au fost încărcate.\n\nO copie locală a fost păstrată la:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Modificările sunt încă deschise în editor. Reîncercați încărcarea sau salvați o copie locală."

@@ -17,9 +17,8 @@ msgstr "（%d 個核心）"
 msgid " bytes"
 msgstr " 位元組"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " 毫秒"
+#~ msgid " ms"
+#~ msgstr " 毫秒"
 
 msgid " s"
 msgstr " 秒"
@@ -4501,9 +4500,8 @@ msgstr "輸入行號 (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "輸入標籤組的名稱："
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "輸入新檔案名稱:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "輸入新檔案名稱:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4842,11 +4840,13 @@ msgstr "外部壓縮程式"
 msgid "External Disks Access Granted ✓"
 msgstr "已授予外部磁碟存取權限 ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "外部編輯器"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "外部編輯器"
 
-#~ msgid "External Viewer"
-#~ msgstr "外部查看器"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "外部查看器"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -13549,9 +13549,8 @@ msgstr "WLX 外掛程式設定"
 msgid "WLX plugin config"
 msgstr "WLX 外掛程式 設定"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "開啟前的等待時間:"
+#~ msgid "Wait time before open:"
+#~ msgstr "開啟前的等待時間:"
 
 msgid "Waiting for browser authorization..."
 msgstr "等待瀏覽器授權..."
@@ -16025,3 +16024,114 @@ msgstr "Tab（切換面板）、F9 / Ctrl+R（重新整理）、Ctrl+D（常用�
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab（切換面板）、F9 / ⌘R（重新整理）、⌘D（常用目錄）"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f（所選檔案）"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "「%(name)s」已在外部應用程式中被修改。\n\n是否上傳回 %(remote)s？"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "無法在搜尋結果中新增檔案，請先開啟一個實際的資料夾。"
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "修改未上傳"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "選擇應用程式"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "只能為本機磁碟上的檔案編輯註解。"
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "無法從壓縮檔中解壓縮 %s。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "無法在壓縮檔內新增檔案，請先將其解壓縮到資料夾。"
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "壓縮檔內的檔案為唯讀，請先解壓縮後再編輯。"
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr "壓縮檔內的檔案為唯讀，如需保留修改，請先解壓縮該檔案。"
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "繼續編輯"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "使用外部編輯器取代內建編輯器開啟檔案（F4）"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "使用外部檢視器取代內建檢視器開啟檔案（F3）"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "唯讀檔案"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "儲存失敗"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "儲存本機副本"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "儲存本機副本…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Shift+F3 一律使用內建檢視器開啟。"
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "此檔案位於壓縮檔內，以唯讀方式開啟。如需編輯，請先將其解壓縮到資料夾（Alt+F9）。"
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "上傳修改？"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "上傳失敗"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "用內建檢視器檢視檔案"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "你的修改未能上傳到 %s。"
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "你對 %(remote)s 的修改尚未上傳。\n\n本機副本已保留在：\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "你的修改仍保留在編輯器中。可以重試上傳，或另存一份本機副本。"

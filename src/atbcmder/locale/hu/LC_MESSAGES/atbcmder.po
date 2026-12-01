@@ -17,9 +17,8 @@ msgstr "(%d mag)"
 msgid " bytes"
 msgstr " bájt"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Konfliktus / Kihagyás"
@@ -4617,9 +4616,8 @@ msgstr "Írja be a sor számát (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Fülkészlet neve:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Adja meg az új fájl nevét:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Adja meg az új fájl nevét:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4975,11 +4973,13 @@ msgstr "Külső archívum programok"
 msgid "External Disks Access Granted ✓"
 msgstr "Külső lemez hozzáférés biztosított ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Külső szerkesztő"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Külső szerkesztő"
 
-#~ msgid "External Viewer"
-#~ msgstr "Külső nézegető"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Külső nézegető"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -13832,9 +13832,8 @@ msgstr "WLX beépülő modul konfigurációja"
 msgid "WLX plugin config"
 msgstr "WLX bővítmény konfigurációja"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Várakozási idő megnyitás előtt:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Várakozási idő megnyitás előtt:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Várakozás a böngésző engedélyezésére..."
@@ -16719,3 +16718,114 @@ msgstr "Tab (panelváltás), F9 / Ctrl+R (frissítés), Ctrl+D (kedvenc mappák)
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (panelváltás), F9 / ⌘R (frissítés), ⌘D (kedvenc mappák)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (a kijelölt fájl)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "A(z) „%(name)s” egy külső alkalmazásban módosult.\n\nVisszatölti ide: %(remote)s?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "Keresési találatok között nem hozható létre fájl. Előbb nyisson meg egy valódi mappát."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "A módosítások nincsenek feltöltve"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Alkalmazás kiválasztása"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Megjegyzést csak helyi lemezen lévő fájlokhoz lehet szerkeszteni."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "A(z) %s nem bontható ki az archívumból."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Archívumon belül nem hozhatók létre fájlok. Előbb bontsa ki egy mappába."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Az archívumban lévő fájlok csak olvashatók. A szerkesztéshez bontsa ki a fájlt."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Szerkesztés folytatása"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Fájlok megnyitása külső szerkesztővel a beépített helyett (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Fájlok megnyitása külső megjelenítővel a beépített helyett (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Csak olvasható fájl"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "A mentés nem sikerült"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Helyi másolat mentése"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Helyi másolat mentése…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "A Shift+F3 mindig a beépített megjelenítőt nyitja meg."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Ez a fájl egy archívumban van, ezért csak olvasásra nyílik meg. A szerkesztéshez előbb bontsa ki egy mappába (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Feltölti a módosításokat?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "A feltöltés nem sikerült"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Fájl megtekintése a beépített megjelenítővel"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "A módosításokat nem sikerült feltölteni ide: %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "A(z) %(remote)s módosításai nem lettek feltöltve.\n\nA helyi másolat itt maradt:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "A módosításai továbbra is nyitva vannak a szerkesztőben. Próbálja újra a feltöltést, vagy mentsen helyi másolatot."

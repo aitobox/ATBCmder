@@ -502,9 +502,8 @@ msgstr "100 MB (ZIP-schijf)"
 msgid "10s ⏩"
 msgstr "10s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2x HD-upscaling"
@@ -1874,9 +1873,8 @@ msgstr "Kan bestand '%s' niet naar zichzelf kopiëren"
 msgid "Cannot create directory '%s': %s"
 msgstr "Kan map '%s' niet aanmaken: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Kan afbeelding niet laden:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Kan afbeelding niet laden:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3305,9 +3303,8 @@ msgstr "Kan geen link maken voor %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Kan map: %s niet laden"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Kan bestand niet laden:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Kan bestand niet laden:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5648,9 +5645,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Tekst in bestanden zoeken..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Zoek tekst..."
+#~ msgid "Find text..."
+#~ msgstr "Zoek tekst..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5697,9 +5693,8 @@ msgstr "Eerste letter hoofdletter"
 msgid "First split file must end with .001 extension."
 msgstr "Het eerste gesplitste bestand moet eindigen met de extensie .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Passend maken"
+#~ msgid "Fit"
+#~ msgstr "Passend maken"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6348,9 +6343,8 @@ msgstr "Help — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hexadecimaal (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Hex-weergave"
+#~ msgid "Hex View"
+#~ msgstr "Hex-weergave"
 
 msgid "Hide Details..."
 msgstr "Details verbergen..."
@@ -6503,10 +6497,8 @@ msgstr "Afbeelding centrum"
 msgid "Image Editor"
 msgstr "Afbeeldingseditor"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Afbeelding weergeven — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Afbeelding weergeven — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7893,9 +7885,8 @@ msgstr "Nieuwe versie beschikbaar:"
 msgid "New:"
 msgstr "Nieuw:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Volgende"
+#~ msgid "Next"
+#~ msgstr "Volgende"
 
 msgid "Next (N)"
 msgstr "Volgende (N)"
@@ -9222,9 +9213,8 @@ msgstr "Druk op '/' om de opdrachtmodus te activeren."
 msgid "Pressure:"
 msgstr "Druk:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Vorige"
+#~ msgid "Prev"
+#~ msgstr "Vorige"
 
 msgid "Prev (P)"
 msgstr "Vorige (P)"
@@ -12760,9 +12750,8 @@ msgstr "Testen…"
 msgid "Text"
 msgstr "Tekst"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Tekst '%s' niet gevonden."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Tekst '%s' niet gevonden."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15719,10 +15708,8 @@ msgstr "Programma's (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Parsefout: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Voorbeeld afgekapt (bestand overschrijdt de groottelimiet)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Voorbeeld afgekapt (bestand overschrijdt de groottelimiet)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Onbekende opdracht: %s"
@@ -16830,3 +16817,13 @@ msgstr "Deze afbeelding is te groot om 2x te vergroten. Verklein hem eerst."
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Controlesommen berekenen"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Dit bestand openen in de editor (F4)"

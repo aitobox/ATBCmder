@@ -418,8 +418,8 @@ msgstr "100 ميجابايت (محرك مضغوط)"
 msgid "10s ⏩"
 msgstr "10ث ⏩"
 
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2x HD الراقي"
@@ -1551,8 +1551,8 @@ msgstr "لا يمكن نسخ الملف '%s' على نفسه"
 msgid "Cannot create directory '%s': %s"
 msgstr "لا يمكن إنشاء الدليل '%s': %s"
 
-msgid "Cannot load image:\n%s"
-msgstr "لا يمكن تحميل الصورة:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "لا يمكن تحميل الصورة:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "لا يمكن تعديل الملف الأيسر: حماية القراءة فقط نشطة"
@@ -2674,8 +2674,8 @@ msgstr "تعذر إنشاء رابط لـ %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "تعذر تحميل الدليل: %s"
 
-msgid "Could not load file:\n%s"
-msgstr "لا يمكن تحميل الملف:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "لا يمكن تحميل الملف:\n%s"
 
 msgid "Could not load image file."
 msgstr "لا يمكن تحميل ملف الصورة."
@@ -4594,8 +4594,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "البحث عن نص داخل الملفات..."
 
-msgid "Find text..."
-msgstr "البحث عن نص..."
+#~ msgid "Find text..."
+#~ msgstr "البحث عن نص..."
 
 msgid "Find word at cursor"
 msgstr "البحث عن كلمة في المؤشر"
@@ -4630,8 +4630,8 @@ msgstr "الحرف الأول كبير"
 msgid "First split file must end with .001 extension."
 msgstr "يجب أن ينتهي الملف المقسم الأول بامتداد .001."
 
-msgid "Fit"
-msgstr "ملاءمة"
+#~ msgid "Fit"
+#~ msgstr "ملاءمة"
 
 msgid "Fit height"
 msgstr "الارتفاع المناسب"
@@ -5144,8 +5144,8 @@ msgstr "مساعدة — ATBCmder"
 msgid "Hex (2)"
 msgstr "ست عشري (2)"
 
-msgid "Hex View"
-msgstr "عرض سداسي عشري"
+#~ msgid "Hex View"
+#~ msgstr "عرض سداسي عشري"
 
 msgid "Hide Details..."
 msgstr "أخفِ التّفاصيل..."
@@ -5273,8 +5273,8 @@ msgstr "مركز الصور"
 msgid "Image Editor"
 msgstr "محرر الصور"
 
-msgid "Image View — %s"
-msgstr "عرض الصور — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "عرض الصور — %s"
 
 msgid "Image Viewing"
 msgstr "عرض الصور"
@@ -6351,8 +6351,8 @@ msgstr "الإصدار الجديد متاح:"
 msgid "New:"
 msgstr "جديد:"
 
-msgid "Next"
-msgstr "التالي"
+#~ msgid "Next"
+#~ msgstr "التالي"
 
 msgid "Next (N)"
 msgstr "التالي (ن)"
@@ -7419,8 +7419,8 @@ msgstr "اضغط على \"/\" لتنشيط وضع الأوامر."
 msgid "Pressure:"
 msgstr "الضغط:"
 
-msgid "Prev"
-msgstr "السابق"
+#~ msgid "Prev"
+#~ msgstr "السابق"
 
 msgid "Prev (P)"
 msgstr "السابق (ف)"
@@ -10218,8 +10218,8 @@ msgstr "اختبار…"
 msgid "Text"
 msgstr "نص"
 
-msgid "Text '%s' not found."
-msgstr "لم يتم العثور على النص '%s'."
+#~ msgid "Text '%s' not found."
+#~ msgstr "لم يتم العثور على النص '%s'."
 
 msgid "Text (1)"
 msgstr "نص (1)"
@@ -12886,10 +12886,8 @@ msgstr "التطبيقات (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "خطأ في التحليل: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "تم اقتطاع المعاينة (يتجاوز الملف حد الحجم)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "تم اقتطاع المعاينة (يتجاوز الملف حد الحجم)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "أمر غير معروف: %s"
@@ -13997,3 +13995,13 @@ msgstr "هذه الصورة أكبر من أن تُكبَّر مرتين. صغّ
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "حساب المجاميع الاختبارية"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "فتح هذا الملف في المحرر (F4)"

@@ -35,7 +35,6 @@ from atbcmder.ui.universal_viewer.pdf_properties_dialog import PdfPropertiesDial
 from atbcmder.ui.universal_viewer.status_bar import ViewerStatusBar
 from atbcmder.ui.universal_viewer.subtitle_overlay import SubtitleOverlayWidget
 from atbcmder.ui.universal_viewer.video_osd_overlay import VideoOsdControls
-from atbcmder.ui.viewer import ViewerDialog
 from atbcmder.worker.io_engine import ProcessIOEngine
 
 
@@ -295,11 +294,3 @@ def test_p2_113_115_116_117_118_119_120_123_viewers(qapp, tmp_path: Path) -> Non
     assert "Single" in osd.btn_loop.toolTip() or "(L)" in osd.btn_loop.toolTip()
     osd.deleteLater()
 
-    big = tmp_path / "big.txt"
-    big.write_bytes(b"A" * 128)
-    with pytest.warns(DeprecationWarning):
-        vd = ViewerDialog(str(big))
-    vd.MAX_TEXT_SIZE = 32  # type: ignore[misc]
-    vd._load_file(hex_mode=False)
-    assert "truncated" in vd.text_edit.toPlainText().lower() or "截断" in vd.text_edit.toPlainText()
-    vd.close()

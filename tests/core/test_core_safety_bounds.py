@@ -34,7 +34,6 @@ from atbcmder.plugins.dsx.image_metadata import ImageMetadataPlugin
 from atbcmder.plugins.dsx.office_plugin import OfficePlugin
 from atbcmder.plugins.dsx.pdf_plugin import PDFPlugin
 from atbcmder.scripting.dc_api import DCApi
-from atbcmder.ui.highlighter import CodeHighlighter
 from atbcmder.ui.main_window_file_commands import FileCommandsMixin
 from atbcmder.ui.main_window_panel_commands import PanelCommandsMixin
 from atbcmder.ui.options.page_operations import OperationsPage
@@ -489,10 +488,6 @@ def test_p2_43_47_48_finder_dsx_and_dc_api(tmp_path: Path, monkeypatch: pytest.M
 def test_p2_67_highlighters_do_not_treat_braces_as_comments_in_python(qapp) -> None:
     """P2-67: { ... } is not a multi-line comment in Python/JSON/C."""
     edit = QTextEdit()
-    CodeHighlighter(edit.document())
-    edit.setPlainText("x = {1: 2}")
-    assert edit.document().firstBlock().userState() == 0
-
     phl = PygmentsHighlighter(edit.document())
     phl.set_language("sample.py")
     assert phl._comment_start_expression is None

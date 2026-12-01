@@ -501,9 +501,8 @@ msgstr "100 MB (unitat ZIP)"
 msgid "10s ⏩"
 msgstr "10 segons ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2x HD de luxe"
@@ -1863,9 +1862,8 @@ msgstr "No es pot copiar el fitxer '%s' a si mateix"
 msgid "Cannot create directory '%s': %s"
 msgstr "No es pot crear el directori '%s': %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "No es pot carregar la imatge:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "No es pot carregar la imatge:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3290,9 +3288,8 @@ msgstr "No s'ha pogut crear l'enllaç per a %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "No s'ha pogut carregar el directori: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "No s'ha pogut carregar el fitxer:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "No s'ha pogut carregar el fitxer:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5637,9 +5634,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Cerca text dins dels fitxers..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Cerca text..."
+#~ msgid "Find text..."
+#~ msgstr "Cerca text..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5686,9 +5682,8 @@ msgstr "Primera lletra majúscula"
 msgid "First split file must end with .001 extension."
 msgstr "El primer fitxer dividit ha d'acabar amb l'extensió .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Ajusta"
+#~ msgid "Fit"
+#~ msgstr "Ajusta"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6341,9 +6336,8 @@ msgstr "Ajuda — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hexadecimal (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Vista hexadecimal"
+#~ msgid "Hex View"
+#~ msgstr "Vista hexadecimal"
 
 msgid "Hide Details..."
 msgstr "Oculta els detalls..."
@@ -6491,10 +6485,8 @@ msgstr "Centre d'Imatge"
 msgid "Image Editor"
 msgstr "Editor d'imatges"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Visualització d'imatge — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Visualització d'imatge — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7879,9 +7871,8 @@ msgstr "Nova versió disponible:"
 msgid "New:"
 msgstr "Nou:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "A continuació"
+#~ msgid "Next"
+#~ msgstr "A continuació"
 
 msgid "Next (N)"
 msgstr "Següent (N)"
@@ -9211,9 +9202,8 @@ msgstr "Premeu '/' per activar el mode d'ordres."
 msgid "Pressure:"
 msgstr "Pressió:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Anterior"
+#~ msgid "Prev"
+#~ msgstr "Anterior"
 
 msgid "Prev (P)"
 msgstr "Anterior (P)"
@@ -12756,9 +12746,8 @@ msgstr "S'està provant…"
 msgid "Text"
 msgstr "Text"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "No s'ha trobat el text '%s'."
+#~ msgid "Text '%s' not found."
+#~ msgstr "No s'ha trobat el text '%s'."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15800,10 +15789,8 @@ msgstr "Aplicacions (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Error d'anàlisi: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Previsualització truncada (el fitxer supera el límit de mida)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Previsualització truncada (el fitxer supera el límit de mida)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ordre desconeguda: %s"
@@ -16911,3 +16898,13 @@ msgstr "Aquesta imatge és massa gran per ampliar-la 2x. Reduïu-la primer."
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Calcula les sumes de verificació"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Obre aquest fitxer a l'editor (F4)"

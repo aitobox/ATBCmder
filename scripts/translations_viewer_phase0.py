@@ -998,10 +998,52 @@ ROWS_368: dict[str, tuple[str, ...]] = {
 }
 
 
+# #369 — viewer Edit handoff and Quick View
+MSGIDS_369: tuple[str, ...] = (
+    "Open this file in the editor (F4)",
+    "Calculate Checksums",
+)
+
+ROWS_369: dict[str, tuple[str, ...]] = {
+    "zh_CN": ("在编辑器中打开此文件（F4）", "计算校验和"),
+    "zh_TW": ("在編輯器中開啟此檔案（F4）", "計算檢查碼"),
+    "ja": ("このファイルをエディターで開く（F4）", "チェックサムを計算"),
+    "ko": ("이 파일을 편집기에서 열기(F4)", "체크섬 계산"),
+    "de": ("Diese Datei im Editor öffnen (F4)", "Prüfsummen berechnen"),
+    "fr": ("Ouvrir ce fichier dans l'éditeur (F4)", "Calculer les sommes de contrôle"),
+    "es": ("Abrir este archivo en el editor (F4)", "Calcular sumas de comprobación"),
+    "it": ("Apri questo file nell'editor (F4)", "Calcola checksum"),
+    "pt": ("Abrir este ficheiro no editor (F4)", "Calcular somas de verificação"),
+    "pt_BR": ("Abrir este arquivo no editor (F4)", "Calcular somas de verificação"),
+    "nl": ("Dit bestand openen in de editor (F4)", "Controlesommen berekenen"),
+    "ru": ("Открыть файл в редакторе (F4)", "Вычислить контрольные суммы"),
+    "uk": ("Відкрити файл у редакторі (F4)", "Обчислити контрольні суми"),
+    "be": ("Адкрыць файл у рэдактары (F4)", "Вылічыць кантрольныя сумы"),
+    "bg": ("Отваряне на файла в редактора (F4)", "Изчисляване на контролни суми"),
+    "pl": ("Otwórz ten plik w edytorze (F4)", "Oblicz sumy kontrolne"),
+    "cs": ("Otevřít soubor v editoru (F4)", "Vypočítat kontrolní součty"),
+    "sk": ("Otvoriť súbor v editore (F4)", "Vypočítať kontrolné súčty"),
+    "sl": ("Odpri datoteko v urejevalniku (F4)", "Izračunaj kontrolne vsote"),
+    "hr": ("Otvori ovu datoteku u uređivaču (F4)", "Izračunaj kontrolne zbrojeve"),
+    "sr": ("Отвори ову датотеку у уређивачу (F4)", "Израчунај контролне суме"),
+    "sr@latin": ("Otvori ovu datoteku u uređivaču (F4)", "Izračunaj kontrolne sume"),
+    "hu": ("Fájl megnyitása a szerkesztőben (F4)", "Ellenőrzőösszegek kiszámítása"),
+    "ro": ("Deschide acest fișier în editor (F4)", "Calculează sumele de control"),
+    "tr": ("Bu dosyayı düzenleyicide aç (F4)", "Sağlama toplamlarını hesapla"),
+    "el": ("Άνοιγμα αυτού του αρχείου στον επεξεργαστή (F4)", "Υπολογισμός αθροισμάτων ελέγχου"),
+    "da": ("Åbn filen i editoren (F4)", "Beregn kontrolsummer"),
+    "nb": ("Åpne filen i redigeringsprogrammet (F4)", "Beregn kontrollsummer"),
+    "nn": ("Opne fila i redigeringsprogrammet (F4)", "Rekn ut kontrollsummar"),
+    "ca": ("Obre aquest fitxer a l'editor (F4)", "Calcula les sumes de verificació"),
+    "ar": ("فتح هذا الملف في المحرر (F4)", "حساب المجاميع الاختبارية"),
+}
+
+
 BATCHES: tuple[tuple[tuple[str, ...], dict[str, tuple[str, ...]]], ...] = (
     (MSGIDS, ROWS),
     (MSGIDS_366, ROWS_366),
     (MSGIDS_368, ROWS_368),
+    (MSGIDS_369, ROWS_369),
 )
 
 

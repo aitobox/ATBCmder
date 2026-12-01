@@ -499,9 +499,8 @@ msgstr "100 MB (disk ZIP)"
 msgid "10s ⏩"
 msgstr "10s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "Zvětšení HD 2x"
@@ -1841,9 +1840,8 @@ msgstr "Nelze zkopírovat soubor '%s' do sebe"
 msgid "Cannot create directory '%s': %s"
 msgstr "Nelze vytvořit adresář '%s': %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Nelze načíst obrázek:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Nelze načíst obrázek:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "Nelze upravit levý soubor: ochrana pouze pro čtení je aktivní"
@@ -3253,9 +3251,8 @@ msgstr "Nelze vytvořit odkaz pro %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Nelze načíst adresář: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Nelze načíst soubor:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Nelze načíst soubor:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5580,9 +5577,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Najít text v souborech..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Najít text..."
+#~ msgid "Find text..."
+#~ msgstr "Najít text..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5629,9 +5625,8 @@ msgstr "První písmeno velké"
 msgid "First split file must end with .001 extension."
 msgstr "První rozdělený soubor musí končit příponou .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Přizpůsobit"
+#~ msgid "Fit"
+#~ msgstr "Přizpůsobit"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6282,9 +6277,8 @@ msgstr "Nápověda — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hexadecimální (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Hexadecimální pohled"
+#~ msgid "Hex View"
+#~ msgstr "Hexadecimální pohled"
 
 msgid "Hide Details..."
 msgstr "Skrýt podrobnosti..."
@@ -6432,10 +6426,8 @@ msgstr "Centrum obrázků"
 msgid "Image Editor"
 msgstr "Editor obrázků"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Zobrazení obrázku — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Zobrazení obrázku — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7805,9 +7797,8 @@ msgstr "K dispozici nová verze:"
 msgid "New:"
 msgstr "Nové:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Další"
+#~ msgid "Next"
+#~ msgstr "Další"
 
 msgid "Next (N)"
 msgstr "Další (N)"
@@ -9126,9 +9117,8 @@ msgstr "Stisknutím '/' aktivujte příkazový režim."
 msgid "Pressure:"
 msgstr "tlak:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Předchozí"
+#~ msgid "Prev"
+#~ msgstr "Předchozí"
 
 msgid "Prev (P)"
 msgstr "Předchozí (P)"
@@ -12640,9 +12630,8 @@ msgstr "Testování…"
 msgid "Text"
 msgstr "Text"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Text '%s' nebyl nalezen."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Text '%s' nebyl nalezen."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15658,10 +15647,8 @@ msgstr "Aplikace (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Chyba analýzy: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Náhled zkrácen (soubor překračuje limit velikosti)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Náhled zkrácen (soubor překračuje limit velikosti)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Neznámý příkaz: %s"
@@ -16769,3 +16756,13 @@ msgstr "Tento obrázek je příliš velký na dvojnásobné zvětšení. Nejprve
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Vypočítat kontrolní součty"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Otevřít soubor v editoru (F4)"

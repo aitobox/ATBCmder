@@ -13,7 +13,6 @@ from PySide6.QtWidgets import QApplication, QMessageBox, QInputDialog
 from ..core.command_params import bool_value, param_value
 from ..core.i18n import tr
 from ..utils.path_utils import expand_path, real_home
-from .image_viewer import is_image_file
 from .main_window_support import _sort_model_once
 
 
@@ -28,40 +27,6 @@ class PanelCommandsMixin:
         if not model or not hasattr(model, "entries"):
             return None
         return [e.path for e in model.entries if not e.is_dir and getattr(e, "name", "") != ".."]
-
-    def _build_image_list(self, filepath: str) -> tuple[list[str], int]:
-        """Build a list of image files for next/prev navigation.
-
-        In flat view, the list is built from the model's displayed entries
-        (which may span many subdirectories).  Otherwise it falls back to
-        scanning the file's parent directory on disk.
-        """
-        model = self.active_panel.current_model() if self.active_panel else None
-        if model and getattr(model, "_flat_view", False):
-            image_list = [e.path for e in model.entries
-                          if not e.is_dir and is_image_file(e.path)]
-            if not image_list:
-                return [filepath], 0
-            try:
-                idx = image_list.index(filepath)
-            except ValueError:
-                idx = 0
-            return image_list, idx
-        # Non-flat: scan the parent directory on disk.
-        d = os.path.dirname(filepath)
-        try:
-            names = sorted(os.listdir(d))
-        except OSError:  # Unlistable parent: view just this file.
-            return [filepath], 0
-        image_list = [os.path.join(d, n) for n in names
-                      if os.path.isfile(os.path.join(d, n)) and is_image_file(os.path.join(d, n))]
-        if not image_list:
-            return [filepath], 0
-        try:
-            idx = image_list.index(filepath)
-        except ValueError:
-            idx = 0
-        return image_list, idx
 
     def cmd_TargetOpenDrives(self) -> None:
         target = self.right_panel if self.active_panel == self.left_panel else self.left_panel

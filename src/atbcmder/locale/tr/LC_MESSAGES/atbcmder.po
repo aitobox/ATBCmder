@@ -497,9 +497,8 @@ msgstr "100 MB (ZIP Sürücüsü)"
 msgid "10s ⏩"
 msgstr "10sn ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2x HD Yükseltme"
@@ -1849,9 +1848,8 @@ msgstr "'%s' dosyası kendi üzerine kopyalanamıyor"
 msgid "Cannot create directory '%s': %s"
 msgstr "'%s' dizini oluşturulamıyor: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Resim yüklenemiyor:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Resim yüklenemiyor:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "Soldaki dosya değiştirilemiyor: salt okunur koruma etkin"
@@ -3268,9 +3266,8 @@ msgstr "%s için bağlantı oluşturulamadı:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Dizin yüklenemedi: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Dosya yüklenemedi:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Dosya yüklenemedi:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5604,9 +5601,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Dosyaların içindeki metni bulun..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Metin bul..."
+#~ msgid "Find text..."
+#~ msgstr "Metin bul..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5653,9 +5649,8 @@ msgstr "İlk harf büyük"
 msgid "First split file must end with .001 extension."
 msgstr "İlk bölünmüş dosya .001 uzantısıyla bitmelidir."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Sığdır"
+#~ msgid "Fit"
+#~ msgstr "Sığdır"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6305,9 +6300,8 @@ msgstr "Yardım – ATBCmder"
 msgid "Hex (2)"
 msgstr "Onaltılık (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Onaltılı Görünüm"
+#~ msgid "Hex View"
+#~ msgstr "Onaltılı Görünüm"
 
 msgid "Hide Details..."
 msgstr "Ayrıntıları Gizle…"
@@ -6457,10 +6451,8 @@ msgstr "Görüntü Merkezi"
 msgid "Image Editor"
 msgstr "Resim Düzenleyici"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Resim Görünümü — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Resim Görünümü — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7833,9 +7825,8 @@ msgstr "Yeni sürüm mevcut:"
 msgid "New:"
 msgstr "Yeni:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Sonraki"
+#~ msgid "Next"
+#~ msgstr "Sonraki"
 
 msgid "Next (N)"
 msgstr "Sonraki (N)"
@@ -9158,9 +9149,8 @@ msgstr "Komut modunu etkinleştirmek için '/' tuşuna basın."
 msgid "Pressure:"
 msgstr "Basınç:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Önceki"
+#~ msgid "Prev"
+#~ msgstr "Önceki"
 
 msgid "Prev (P)"
 msgstr "Önceki (P)"
@@ -12677,9 +12667,8 @@ msgstr "Test ediliyor…"
 msgid "Text"
 msgstr "Metin"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "'%s' metni bulunamadı."
+#~ msgid "Text '%s' not found."
+#~ msgstr "'%s' metni bulunamadı."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15695,10 +15684,8 @@ msgstr "Uygulamalar (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Ayrıştırma hatası: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Ön izleme kısaltıldı (dosya boyut sınırını aşıyor)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Ön izleme kısaltıldı (dosya boyut sınırını aşıyor)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Bilinmeyen komut: %s"
@@ -16806,3 +16793,13 @@ msgstr "Bu görüntü 2 kat büyütülemeyecek kadar büyük. Önce küçültün
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Sağlama toplamlarını hesapla"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Bu dosyayı düzenleyicide aç (F4)"

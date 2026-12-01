@@ -19,7 +19,6 @@ from atbcmder.ui.editor import (
     EditorStatusBar,
     EditorWindow,
 )
-from atbcmder.ui.editor.editor_dialog import EditorDialog as ED_Alias, EditorWindow as EW_Alias
 from atbcmder.ui.main_window import MainWindow
 from PySide6.QtWidgets import QMessageBox
 
@@ -80,7 +79,6 @@ def test_editor_package_exports_and_aliases():
     assert EditorStatusBar is not None
 
     assert issubclass(EditorDialog, EditorWindow) or EditorDialog is EditorWindow
-    assert ED_Alias is EW_Alias or issubclass(ED_Alias, EW_Alias)
 
 
 def test_editor_backward_compatibility_dialog_api(tmp_path, qtbot):

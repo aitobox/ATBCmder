@@ -501,9 +501,8 @@ msgstr "100 MB (ZIP meghajtó)"
 msgid "10s ⏩"
 msgstr "10mp ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "HD felskálázás 2x"
@@ -1859,9 +1858,8 @@ msgstr "A '%s' fájl nem másolható önmagába"
 msgid "Cannot create directory '%s': %s"
 msgstr "Nem lehet létrehozni a '%s' könyvtárat: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Kép nem tölthető be:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Kép nem tölthető be:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "A bal oldali fájl nem módosítható: az írásvédett védelem aktív"
@@ -3283,9 +3281,8 @@ msgstr "Nem sikerült létrehozni a linket a(z) %s számára:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Nem sikerült betölteni a következő könyvtárat: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Nem sikerült betölteni a fájlt:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Nem sikerült betölteni a fájlt:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5621,9 +5618,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Szöveg keresése a fájlokban..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Szöveg keresése..."
+#~ msgid "Find text..."
+#~ msgstr "Szöveg keresése..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5670,9 +5666,8 @@ msgstr "Első betű nagybetűs"
 msgid "First split file must end with .001 extension."
 msgstr "Az első darabolt fájlnak .001 kiterjesztésűnek kell lennie."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Illesztés"
+#~ msgid "Fit"
+#~ msgstr "Illesztés"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6325,9 +6320,8 @@ msgstr "Súgó — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hexa (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Hex nézet"
+#~ msgid "Hex View"
+#~ msgstr "Hex nézet"
 
 msgid "Hide Details..."
 msgstr "Részletek elrejtése…"
@@ -6477,10 +6471,8 @@ msgstr "Képközpont"
 msgid "Image Editor"
 msgstr "Képszerkesztő"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Képnéző — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Képnéző — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7859,9 +7851,8 @@ msgstr "Új verzió érhető el:"
 msgid "New:"
 msgstr "Új:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Következő"
+#~ msgid "Next"
+#~ msgstr "Következő"
 
 msgid "Next (N)"
 msgstr "Következő (N)"
@@ -9190,9 +9181,8 @@ msgstr "Nyomja meg a '/' gombot a parancs mód aktiválásához."
 msgid "Pressure:"
 msgstr "Nyomás:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Előző"
+#~ msgid "Prev"
+#~ msgstr "Előző"
 
 msgid "Prev (P)"
 msgstr "Előző (P)"
@@ -12732,9 +12722,8 @@ msgstr "Tesztelés..."
 msgid "Text"
 msgstr "Szöveg"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "A(z) '%s' szöveg nem található."
+#~ msgid "Text '%s' not found."
+#~ msgstr "A(z) '%s' szöveg nem található."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15767,10 +15756,8 @@ msgstr "Alkalmazások (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Feldolgozási hiba: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Az előnézet csonkolva (a fájl túllépi a méretkorlátot)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Az előnézet csonkolva (a fájl túllépi a méretkorlátot)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ismeretlen parancs: %s"
@@ -16878,3 +16865,13 @@ msgstr "A kép túl nagy a kétszeres nagyításhoz. Előbb kicsinyítse le."
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Ellenőrzőösszegek kiszámítása"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Fájl megnyitása a szerkesztőben (F4)"

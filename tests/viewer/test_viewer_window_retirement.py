@@ -11,7 +11,6 @@ from pytestqt.qtbot import QtBot
 from shiboken6 import isValid
 
 from atbcmder.ui.main_window import MainWindow
-from atbcmder.ui.image_viewer import ImageViewerDialog
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
 from atbcmder.ui.universal_viewer.image_panel import ImagePanel
 
@@ -43,8 +42,8 @@ def test_managed_viewers_do_not_accumulate_closed_windows(
     qtbot.addWidget(owner)
     owner._open_viewers = []
     path = make_file(tmp_path, kind)
-    viewer_type = ImageViewerDialog if kind in {"image", "gif"} else UniversalViewerDialog
-    other = ImageViewerDialog(str(make_file(tmp_path, "image")), parent=owner)
+    viewer_type = UniversalViewerDialog  # images open in the universal viewer too
+    other = UniversalViewerDialog(str(make_file(tmp_path, "image")), parent=owner)
     MainWindow._show_viewer(owner, other)
     for _ in range(20):
         viewer = viewer_type(str(path), parent=owner)
@@ -54,22 +53,22 @@ def test_managed_viewers_do_not_accumulate_closed_windows(
         drain()
         assert not isValid(viewer)
         assert other.isVisible()
-        assert owner.findChildren(viewer_type) == ([other] if viewer_type is ImageViewerDialog else [])
+        assert owner.findChildren(viewer_type) == [other]
     other.close()
     drain()
     assert not owner._open_viewers
 
 
-@pytest.mark.parametrize("viewer_type", [ImageViewerDialog, UniversalViewerDialog])
 def test_rejected_managed_close_preserves_content_and_tracking(
-    qtbot: QtBot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, viewer_type: type
+    qtbot: QtBot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    viewer_type = UniversalViewerDialog
     owner = QMainWindow()
     qtbot.addWidget(owner)
     owner._open_viewers = []
     viewer = viewer_type(str(make_file(tmp_path, "image")), parent=owner)
     MainWindow._show_viewer(owner, viewer)
-    panel = viewer.stack.currentWidget() if isinstance(viewer, UniversalViewerDialog) else None
+    panel = viewer.stack.currentWidget()
     with monkeypatch.context() as scope:
         scope.setattr(QMainWindow, "closeEvent", lambda window, event: event.ignore())
         assert not viewer.close()
@@ -77,26 +76,12 @@ def test_rejected_managed_close_preserves_content_and_tracking(
         assert isValid(viewer)
         assert viewer.isVisible()
         assert viewer in owner._open_viewers
-        if panel is not None:
-            assert isinstance(panel, ImagePanel)
-            assert isValid(panel)
-            assert panel.view.has_image()
-        else:
-            assert not viewer.image_label.pixmap().isNull()
+        assert isinstance(panel, ImagePanel)
+        assert isValid(panel)
+        assert panel.view.has_image()
     viewer.close()
     drain()
     assert not isValid(viewer)
-
-
-def test_unmanaged_image_viewer_remains_explicitly_reusable(qtbot: QtBot, tmp_path: Path) -> None:
-    viewer = ImageViewerDialog(str(make_file(tmp_path, "image")))
-    qtbot.addWidget(viewer)
-    viewer.close()
-    drain()
-    assert isValid(viewer)
-    viewer._load_current()
-    assert not viewer.image_label.pixmap().isNull()
-    viewer.close()
 
 
 def test_managed_destruction_runs_existing_temporary_file_cleanup(
@@ -106,7 +91,7 @@ def test_managed_destruction_runs_existing_temporary_file_cleanup(
     qtbot.addWidget(owner)
     owner._open_viewers = []
     path = make_file(tmp_path, "image")
-    viewer = ImageViewerDialog(str(path), parent=owner)
+    viewer = UniversalViewerDialog(str(path), parent=owner)
     viewer.destroyed.connect(lambda: path.unlink())
     MainWindow._show_viewer(owner, viewer)
     viewer.close()

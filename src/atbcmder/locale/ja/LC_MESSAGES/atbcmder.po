@@ -500,9 +500,8 @@ msgstr "100 MB (ZIP ドライブ)"
 msgid "10s ⏩"
 msgstr "10代⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2倍超解像拡大"
@@ -1792,9 +1791,8 @@ msgstr "ファイル '%s' をそれ自体にコピーできません"
 msgid "Cannot create directory '%s': %s"
 msgstr "ディレクトリ '%s' を作成できません: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "画像を読み込めません：\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "画像を読み込めません：\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "左側のファイルを変更できません: 読み取り専用保護が有効です"
@@ -3184,9 +3182,8 @@ msgstr "%s のリンクを作成できませんでした:\n%s"
 msgid "Could not load directory: %s"
 msgstr "ディレクトリをロードできませんでした: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "ファイルをロードできませんでした:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "ファイルをロードできませんでした:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5467,9 +5464,8 @@ msgstr "最近変更されたファイルとフォルダーを検索し、ディ
 msgid "Find text inside files..."
 msgstr "ファイル内のテキストを検索..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "テキストを検索..."
+#~ msgid "Find text..."
+#~ msgstr "テキストを検索..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5516,9 +5512,8 @@ msgstr "先頭文字を大文字にする"
 msgid "First split file must end with .001 extension."
 msgstr "最初の分割ファイルは .001 拡張子で終わる必要があります。"
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "ウィンドウに合わせる"
+#~ msgid "Fit"
+#~ msgstr "ウィンドウに合わせる"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6154,9 +6149,8 @@ msgstr "ヘルプ — ATBCmder"
 msgid "Hex (2)"
 msgstr "16進数 (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "16進数表示"
+#~ msgid "Hex View"
+#~ msgstr "16進数表示"
 
 msgid "Hide Details..."
 msgstr "詳細を隠す..."
@@ -6305,10 +6299,8 @@ msgstr "画像センター"
 msgid "Image Editor"
 msgstr "画像エディター"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "画像表示 — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "画像表示 — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7662,9 +7654,8 @@ msgstr "新しいバージョンが利用可能:"
 msgid "New:"
 msgstr "新規:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "次へ"
+#~ msgid "Next"
+#~ msgstr "次へ"
 
 msgid "Next (N)"
 msgstr "次へ (N)"
@@ -8940,9 +8931,8 @@ msgstr "'/' キーを押してコマンドモードをアクティブにしま�
 msgid "Pressure:"
 msgstr "圧力:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "前へ"
+#~ msgid "Prev"
+#~ msgstr "前へ"
 
 msgid "Prev (P)"
 msgstr "前へ(P)"
@@ -12381,9 +12371,8 @@ msgstr "テスト中…"
 msgid "Text"
 msgstr "テキスト"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "テキスト「%s」が見つかりません。"
+#~ msgid "Text '%s' not found."
+#~ msgstr "テキスト「%s」が見つかりません。"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15234,10 +15223,8 @@ msgstr "アプリケーション (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "解析エラー: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "プレビューが切り詰められました（ファイルがサイズ上限を超えています）。"
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "プレビューが切り詰められました（ファイルがサイズ上限を超えています）。"
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "不明なコマンド: %s"
@@ -16345,3 +16332,13 @@ msgstr "この画像は大きすぎて 2 倍に拡大できません。先に縮
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "チェックサムを計算"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "このファイルをエディターで開く（F4）"

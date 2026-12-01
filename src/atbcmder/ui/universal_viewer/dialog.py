@@ -146,6 +146,15 @@ class UniversalViewerDialog(QMainWindow):
 
         self.toolbar.addSeparator()
 
+        # Hand the file to the F4 editor (image or text)
+        self._action_edit = QAction(get_app_icon_by_name("document-edit", 20), tr("Edit (F4)"), self)
+        self._action_edit.setShortcut(QKeySequence(Qt.Key.Key_F4))
+        self._action_edit.setShortcutContext(Qt.ShortcutContext.WindowShortcut)
+        self._action_edit.setToolTip(tr("Open this file in the editor (F4)"))
+        self._action_edit.triggered.connect(self.edit_current_file)
+        self.toolbar.addAction(self._action_edit)
+        self.addAction(self._action_edit)  # F4 also works while the toolbar is hidden
+
         # Open in System Default
         open_sys_text = tr("Open in System (⌘O)") if sys.platform == "darwin" else tr("Open in System (Ctrl+O)")
         open_sys_tip = tr("Open file in default system application (⌘O)") if sys.platform == "darwin" else tr("Open file in default system application (Ctrl+O)")
@@ -164,6 +173,33 @@ class UniversalViewerDialog(QMainWindow):
         # Hidden buttons collapse into a rightmost dropdown on narrow windows.
         self._toolbar_overflow = OverflowController(self.toolbar)
 
+    def _can_edit_current_file(self) -> bool:
+        """F4 handoff is offered for editable files that are not VFS temp copies."""
+        from atbcmder.core.file_type_registry import EditorKind, resolve_editor_kind
+        from atbcmder.core.vfs_temp import vfs_temp_root
+        try:
+            is_temp = os.path.commonpath([self.filepath, str(vfs_temp_root())]) == str(vfs_temp_root())
+        except ValueError:
+            is_temp = False
+        return not is_temp and resolve_editor_kind(self.filepath) is not EditorKind.EXTERNAL_ONLY
+
+    def edit_current_file(self) -> None:
+        """Open the viewed file in the image or text editor (F4)."""
+        if not self._can_edit_current_file():
+            return
+        owner = self.parent()
+        if owner is not None and hasattr(owner, "_open_editor"):
+            owner._open_editor(self.filepath)
+            return
+        from atbcmder.core.file_type_registry import EditorKind, resolve_editor_kind
+        if resolve_editor_kind(self.filepath) is EditorKind.IMAGE:
+            from ..image_editor import ImageEditorDialog
+            editor: QWidget = ImageEditorDialog(self.filepath, owner)
+        else:
+            from ..editor import EditorWindow
+            editor = EditorWindow(self.filepath, owner)
+        editor.show()
+
     def _update_title(self) -> None:
         """Update window title with filename and current index / total files if multiple."""
         filename = os.path.basename(self.filepath)
@@ -180,6 +216,9 @@ class UniversalViewerDialog(QMainWindow):
         self._action_next.setEnabled(self.navigator.has_next())
 
     def retranslate_ui(self, lang: Optional[str] = None) -> None:
+        if hasattr(self, "_action_edit"):
+            self._action_edit.setText(tr("Edit (F4)"))
+            self._action_edit.setToolTip(tr("Open this file in the editor (F4)"))
         """Re-apply translations to window title, toolbar, and child panels."""
         if getattr(self, "_toolbar_overflow", None) is not None:
             self._toolbar_overflow.retranslate_ui()
@@ -270,6 +309,10 @@ class UniversalViewerDialog(QMainWindow):
         """Update top toolbar visibility and action states based on current panel type."""
         if not hasattr(self, "toolbar") or not self.toolbar:
             return
+
+        can_edit = self._can_edit_current_file()
+        self._action_edit.setVisible(can_edit)
+        self._action_edit.setEnabled(can_edit)
 
         panel_type = type(panel).__name__ if panel else ""
         if panel_type in ("MediaPanel", "PdfPanel", "EpubPanel", "SimpleEpubPanel"):

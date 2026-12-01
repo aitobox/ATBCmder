@@ -499,9 +499,8 @@ msgstr "100 MB (ZIP устройство)"
 msgid "10s ⏩"
 msgstr "10 секунди ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "HD увеличение 2x"
@@ -1860,9 +1859,8 @@ msgstr "Файлът „%s“ не може да се копира върху с
 msgid "Cannot create directory '%s': %s"
 msgstr "Не може да се създаде директория „%s“: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Изображението не може да се зареди:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Изображението не може да се зареди:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3289,9 +3287,8 @@ msgstr "Не може да се създаде връзка за %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Не можа да се зареди директория: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Файлът не можа да се зареди:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Файлът не можа да се зареди:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5633,9 +5630,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Намиране на текст във файлове..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Търсене на текст..."
+#~ msgid "Find text..."
+#~ msgstr "Търсене на текст..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5682,9 +5678,8 @@ msgstr "Първа буква главна"
 msgid "First split file must end with .001 extension."
 msgstr "Първият разделен файл трябва да завършва с разширение .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Напасване"
+#~ msgid "Fit"
+#~ msgstr "Напасване"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6335,9 +6330,8 @@ msgstr "Помощ — ATBCmder"
 msgid "Hex (2)"
 msgstr "Шестнадесетичен (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Шестнадесетичен изглед"
+#~ msgid "Hex View"
+#~ msgstr "Шестнадесетичен изглед"
 
 msgid "Hide Details..."
 msgstr "По-малко…"
@@ -6487,10 +6481,8 @@ msgstr "Център за изображения"
 msgid "Image Editor"
 msgstr "Редактор на изображения"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Преглед на изображение — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Преглед на изображение — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7869,9 +7861,8 @@ msgstr "Налична нова версия:"
 msgid "New:"
 msgstr "ново:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Следваща"
+#~ msgid "Next"
+#~ msgstr "Следваща"
 
 msgid "Next (N)"
 msgstr "Следващ (N)"
@@ -9201,9 +9192,8 @@ msgstr "Натиснете '/', за да активирате командни�
 msgid "Pressure:"
 msgstr "налягане:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Предишен"
+#~ msgid "Prev"
+#~ msgstr "Предишен"
 
 msgid "Prev (P)"
 msgstr "Предишна (P)"
@@ -12752,9 +12742,8 @@ msgstr "Тестване..."
 msgid "Text"
 msgstr "Текст"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Текстът „%s“ не е намерен."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Текстът „%s“ не е намерен."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15790,10 +15779,8 @@ msgstr "Приложения (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Грешка при разбор: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Прегледът е съкратен (файлът надвишава ограничения размер)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Прегледът е съкратен (файлът надвишава ограничения размер)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Непозната команда: %s"
@@ -16901,3 +16888,13 @@ msgstr "Изображението е твърде голямо за двукр�
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Изчисляване на контролни суми"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Отваряне на файла в редактора (F4)"

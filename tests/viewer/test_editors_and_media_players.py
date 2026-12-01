@@ -21,7 +21,6 @@ from atbcmder.ui.audio_player_dialog import AudioPlayerDialog
 from atbcmder.ui.diff_viewer import DiffViewerDialog
 from atbcmder.ui.editor.window import EditorWindow
 from atbcmder.ui.image_editor import CheckerboardScene, ImageEditorDialog, ToolType
-from atbcmder.ui.image_viewer import ImageViewerDialog
 from atbcmder.ui.quick_view_panel import QuickViewContainer, QuickViewPropertiesWidget
 
 
@@ -536,67 +535,6 @@ def test_image_editor_checkerboard_respects_theme_polarity(qtbot, tmp_path: Path
         assert dlg._theme_connected is False
     finally:
         _restore_theme(was_dark)
-
-
-# ---------------------------------------------------------------------------
-# P1-56: ImageViewerDialog error label clearing, index clamping, i18n
-# ---------------------------------------------------------------------------
-
-
-def test_image_viewer_error_preserves_text_clamps_index_and_unsubscribes(qtbot, tmp_path: Path) -> None:
-    """Error after scaled QMovie preserves text, out-of-range index clamps cleanly, and close unsubscribes."""
-    # 1x1 valid animated-like or regular PNG first, then corrupt file.
-    good = tmp_path / "good.png"
-    bad = tmp_path / "broken.png"
-    _create_test_png(good, 32, 32)
-    bad.write_bytes(b"not-a-valid-image")
-
-    prev_lang = current_language()
-    try:
-        change_language("en")
-        # Pass out-of-range index -> must clamp instead of crashing or showing wrong index.
-        dlg = ImageViewerDialog(str(bad), file_list=[str(good), str(bad)], current_index=999)
-        qtbot.addWidget(dlg)
-
-        assert dlg._current_idx == 1
-        assert dlg._load_error is True
-        assert "broken.png" in dlg.image_label.text()
-        assert "Cannot load image" in dlg.image_label.text()
-        assert dlg.image_label.pixmap() is None or dlg.image_label.pixmap().isNull()
-        assert dlg.image_label.hasScaledContents() is False
-
-        # Live language change retranslates the active error text.
-        en_err = dlg.image_label.text()
-        change_language("zh_CN")
-        QApplication.processEvents()
-        assert dlg.image_label.text() != en_err
-        assert "broken.png" in dlg.image_label.text()
-
-        # Navigating backward loads good image and clears error state.
-        dlg._prev_image()
-        assert dlg._current_idx == 0
-        assert dlg._load_error is False
-        assert dlg.image_label.pixmap() is not None
-        assert not dlg.image_label.pixmap().isNull()
-
-        # Simulate animated GIF sizing constraints prior to navigating to corrupt image.
-        dlg.image_label.setScaledContents(True)
-        dlg.image_label.setFixedSize(120, 120)
-
-        # Navigating forward again cleanly resets sizing constraints and re-shows error.
-        dlg._next_image()
-        assert dlg._load_error is True
-        assert dlg.image_label.hasScaledContents() is False
-        assert dlg.image_label.minimumWidth() < 120
-        assert "broken.png" in dlg.image_label.text()
-
-        assert dlg._unsubscribe_i18n is not None
-        dlg.close()
-        QApplication.processEvents()
-        assert dlg._unsubscribe_i18n is None
-    finally:
-        set_language(prev_lang)
-        change_language(prev_lang)
 
 
 # ---------------------------------------------------------------------------

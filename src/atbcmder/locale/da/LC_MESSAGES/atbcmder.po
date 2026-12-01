@@ -497,9 +497,8 @@ msgstr "100 MB (ZIP-drev)"
 msgid "10s ⏩"
 msgstr "10s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2x HD opskalere"
@@ -1847,9 +1846,8 @@ msgstr "Kan ikke kopiere filen '%s' til sig selv"
 msgid "Cannot create directory '%s': %s"
 msgstr "Kan ikke oprette mappe '%s': %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Kan ikke indlæse billede:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Kan ikke indlæse billede:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "Kan ikke ændre venstre fil: skrivebeskyttet beskyttelse aktiv"
@@ -3259,9 +3257,8 @@ msgstr "Kunne ikke oprette link til %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Kunne ikke indlæse mappen: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Kunne ikke indlæse filen:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Kunne ikke indlæse filen:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5579,9 +5576,8 @@ msgstr "Find nyligt ændrede filer og mapper, sorteret efter diskforbrug."
 msgid "Find text inside files..."
 msgstr "Find tekst i filer..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Find tekst..."
+#~ msgid "Find text..."
+#~ msgstr "Find tekst..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5628,9 +5624,8 @@ msgstr "Første bogstav stort"
 msgid "First split file must end with .001 extension."
 msgstr "Første delte fil skal slutte med .001 filtypenavnet."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Tilpas"
+#~ msgid "Fit"
+#~ msgstr "Tilpas"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6279,9 +6274,8 @@ msgstr "Hjælp — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hex (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Hex-visning"
+#~ msgid "Hex View"
+#~ msgstr "Hex-visning"
 
 msgid "Hide Details..."
 msgstr "Skjul detaljer..."
@@ -6431,10 +6425,8 @@ msgstr "Billedcenter"
 msgid "Image Editor"
 msgstr "Billededitor"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Billedvisning — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Billedvisning — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7806,9 +7798,8 @@ msgstr "Ny version tilgængelig:"
 msgid "New:"
 msgstr "Nyt:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Næste"
+#~ msgid "Next"
+#~ msgstr "Næste"
 
 msgid "Next (N)"
 msgstr "Næste (N)"
@@ -9122,9 +9113,8 @@ msgstr "Tryk på '/' for at aktivere kommandotilstand."
 msgid "Pressure:"
 msgstr "Tryk:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Forrige"
+#~ msgid "Prev"
+#~ msgstr "Forrige"
 
 msgid "Prev (P)"
 msgstr "Forrige (P)"
@@ -12626,9 +12616,8 @@ msgstr "Tester..."
 msgid "Text"
 msgstr "Tekst"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Teksten '%s' blev ikke fundet."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Teksten '%s' blev ikke fundet."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15637,10 +15626,8 @@ msgstr "Programmer (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Fortolkningsfejl: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Forhåndsvisning afkortet (filen overstiger størrelsesgrænsen)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Forhåndsvisning afkortet (filen overstiger størrelsesgrænsen)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ukendt kommando: %s"
@@ -16748,3 +16735,13 @@ msgstr "Billedet er for stort til at blive forstørret 2x. Formindsk det først.
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Beregn kontrolsummer"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Åbn filen i editoren (F4)"

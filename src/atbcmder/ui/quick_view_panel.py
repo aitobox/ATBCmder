@@ -9,23 +9,34 @@ import hashlib
 import logging
 import os
 import stat
-from pathlib import Path
 
-from PySide6.QtCore import QThread, Signal, QEvent
+import shutil
+
+from PySide6.QtCore import QFileInfo, QThread, Signal, QEvent
+from PySide6.QtGui import QPalette
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QStackedWidget, QLabel,
-    QGroupBox, QFormLayout, QCheckBox, QFrame, QStyle, QApplication
+    QGroupBox, QFormLayout, QCheckBox, QFrame, QFileIconProvider, QPushButton
 )
 
 from ..core.i18n import safe_tr, tr, on_language_changed
 from ..core.fs_model import FileEntry
 from ..utils.qt_utils import retire_cancelled_thread, safe_disconnect
 from ..core.file_type_registry import resolve_viewer_panel
+from ..core.fs_loaders import is_archive_vfs_path
+from ..core.vfs_temp import make_archive_temp_dir
 from .universal_viewer.media_panel import MediaPanel
 from .universal_viewer.panel_factory import panel_class_for_file
+from .universal_viewer.text_panel import TextPanel
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
+
+# Files above this are not hashed automatically on every cursor move; a
+# "Calculate Checksums" button starts it on demand.
+AUTO_HASH_LIMIT: int = 256 * 1024 * 1024
+# Archive members up to this size are extracted for a Quick View preview.
+ARCHIVE_PREVIEW_LIMIT: int = 32 * 1024 * 1024
 
 
 def _is_regular_file(filepath: str) -> bool:
@@ -141,7 +152,9 @@ class QuickViewPropertiesWidget(QWidget):
         self.filename_lbl.setWordWrap(True)
 
         self.path_lbl = QLabel(header_box)
-        self.path_lbl.setStyleSheet(f"color: gray; font-size: {font_px('caption')}px;")
+        # Secondary text from the palette, so it stays readable in dark mode.
+        self.path_lbl.setStyleSheet(f"font-size: {font_px('caption')}px;")
+        self.path_lbl.setForegroundRole(QPalette.ColorRole.PlaceholderText)
         self.path_lbl.setWordWrap(True)
 
         info_layout.addWidget(self.filename_lbl)
@@ -229,6 +242,10 @@ class QuickViewPropertiesWidget(QWidget):
         self.lbl_sha256_val = QLabel(tr("Calculating..."), self.hash_group)
         hash_form.addRow(self.lbl_md5_title, self.lbl_md5_val)
         hash_form.addRow(self.lbl_sha256_title, self.lbl_sha256_val)
+        self.btn_calc_hash = QPushButton(tr("Calculate Checksums"), self.hash_group)
+        self.btn_calc_hash.clicked.connect(self._start_hash_worker)
+        self.btn_calc_hash.hide()
+        hash_form.addRow(self.btn_calc_hash)
         layout.addWidget(self.hash_group)
 
         layout.addStretch()
@@ -246,13 +263,10 @@ class QuickViewPropertiesWidget(QWidget):
         if self._hash_worker:
             self._stop_hash_worker()
 
-        # Set default icon
-        style = QApplication.style()
-        if os.path.isdir(filepath):
-            icon = style.standardIcon(QStyle.StandardPixmap.SP_DirIcon)
-        else:
-            icon = style.standardIcon(QStyle.StandardPixmap.SP_FileIcon)
+        # The system's own icon for this file (follows light/dark mode)
+        icon = QFileIconProvider().icon(QFileInfo(filepath))
         self.icon_lbl.setPixmap(icon.pixmap(48, 48))
+        self.btn_calc_hash.hide()
 
         try:
             st = os.stat(filepath, follow_symlinks=False)
@@ -287,12 +301,12 @@ class QuickViewPropertiesWidget(QWidget):
             self._dir_counts = None
             self._hash_state = ""
             self._hash_values = ("", "")
-            if _is_regular_file(filepath):
-                self._hash_state = "calculating"
-                self._set_hash_labels(tr("Calculating..."), tr("Calculating..."))
-                self._hash_worker = HashWorker(filepath)
-                self._hash_worker.finished_hash.connect(self._on_hash_finished)
-                self._hash_worker.start()
+            if _is_regular_file(filepath) and size_bytes > AUTO_HASH_LIMIT:
+                self._hash_state = "manual"
+                self._set_hash_labels("—", "—")
+                self.btn_calc_hash.show()
+            elif _is_regular_file(filepath):
+                self._start_hash_worker()
             elif os.path.isdir(filepath):
                 self._is_dir_entry = True
                 self._hash_state = "calculating"
@@ -313,6 +327,15 @@ class QuickViewPropertiesWidget(QWidget):
             self.lbl_size_val.setText(safe_tr("Error reading file: %s", str(e)))
             self._set_hash_labels(tr("N/A"), tr("N/A"))
 
+    def _start_hash_worker(self) -> None:
+        self._stop_hash_worker()
+        self.btn_calc_hash.hide()
+        self._hash_state = "calculating"
+        self._set_hash_labels(tr("Calculating..."), tr("Calculating..."))
+        self._hash_worker = HashWorker(self.filepath)
+        self._hash_worker.finished_hash.connect(self._on_hash_finished)
+        self._hash_worker.start()
+
     def _set_hash_labels(self, md5: str, sha256: str) -> None:
         self.lbl_md5_title.setText(tr("MD5:"))
         self.lbl_md5_val.setText(md5)
@@ -321,6 +344,10 @@ class QuickViewPropertiesWidget(QWidget):
 
     def _on_hash_finished(self, md5: str, sha256: str) -> None:
         if self._is_dir_entry:
+            return
+        # A queued result from a worker for a previous file must not overwrite this one.
+        sender = self.sender()
+        if isinstance(sender, HashWorker) and (sender is not self._hash_worker or sender.filepath != self.filepath):
             return
         if md5 == "N/A" and sha256 == "N/A":
             self._hash_state = "na"
@@ -418,6 +445,7 @@ class QuickViewPropertiesWidget(QWidget):
         self.chk_other_w.setText(tr("Write"))
         self.chk_other_x.setText(tr("Execute"))
         self.hash_group.setTitle(tr("Checksums / Stats"))
+        self.btn_calc_hash.setText(tr("Calculate Checksums"))
         if self._is_dir_entry:
             self.lbl_size_val.setText(tr("Directory"))
             if self._hash_state == "calculating":
@@ -443,12 +471,18 @@ class QuickViewPropertiesWidget(QWidget):
 
 
 class QuickViewContainer(QWidget):
-    """Host container for Quick View embedded preview or fallback properties."""
+    """Host container for Quick View embedded preview or fallback properties.
+
+    Uses the same panel factory as the F3 viewer, keeps the current panel when
+    the next file needs the same kind, and falls back to TextPanel when a
+    panel fails to load.
+    """
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.current_filepath: str = ""
         self._current_viewer_panel: QWidget | None = None
+        self._archive_preview_dir: str = ""
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -462,41 +496,93 @@ class QuickViewContainer(QWidget):
         # Index 1: Properties Fallback Widget
         self.properties_widget = QuickViewPropertiesWidget(self.stack)
         self.stack.addWidget(self.properties_widget)
+        self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
     def load_file(self, filepath: str, entry: FileEntry | None = None) -> None:
+        if getattr(self, "_unsubscribe_i18n", None) is None:
+            self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
         self.current_filepath = filepath
-        self._cleanup_viewer_panel()
         self.properties_widget._stop_hash_worker()
         self.properties_widget._stop_dir_stats_worker()
 
-        if not filepath or not _is_regular_file(filepath):
-            self.properties_widget.load_file(filepath, entry)
-            self.stack.setCurrentIndex(1)
-            return
-
-        ext = Path(filepath).suffix.lower()
-        panel = self._create_viewer_panel(ext, filepath)
-        if panel is not None:
-            self._current_viewer_panel = panel
-            self.stack.addWidget(panel)
-            self.stack.setCurrentWidget(panel)
-            if hasattr(panel, "load"):
-                panel.load(filepath)
-        else:
+        local_path = self._local_preview_path(filepath, entry)
+        panel_cls = self._panel_class_for(local_path) if local_path else None
+        if panel_cls is None:
+            self._cleanup_viewer_panel()
             self.properties_widget.load_file(filepath, entry)
             self.stack.setCurrentWidget(self.properties_widget)
+            return
 
-    def _create_viewer_panel(self, ext: str, filepath: str) -> QWidget | None:
-        """Build the shared-registry panel for *filepath*; ``None`` shows file properties."""
-        if not _is_regular_file(filepath):
-            return None
+        panel = self._current_viewer_panel
+        if panel is None or type(panel) is not panel_cls:
+            self._cleanup_viewer_panel()
+            panel = self._mount_panel(panel_cls)
+        self.stack.setCurrentWidget(panel)
+        try:
+            panel.load(local_path)
+        except Exception:
+            logger.exception("Quick View panel %s failed on %r", type(panel).__name__, local_path)
+            if isinstance(panel, TextPanel):
+                raise
+            self._cleanup_viewer_panel()
+            fallback = self._mount_panel(TextPanel)
+            self.stack.setCurrentWidget(fallback)
+            fallback.load(local_path)
+
+    def _local_preview_path(self, filepath: str, entry: FileEntry | None) -> str:
+        """A local file to preview for *filepath*; archive members are extracted (size-capped)."""
+        if not filepath:
+            return ""
+        if not filepath.startswith("vfs://"):
+            return filepath if _is_regular_file(filepath) else ""
+        if not is_archive_vfs_path(filepath) or entry is None or getattr(entry, "is_dir", False):
+            return ""  # network files would need a download on every cursor move
+        if getattr(entry, "size", 0) > ARCHIVE_PREVIEW_LIMIT:
+            return ""
+        from .drag_helper import DragPayloadHelper
+        self._discard_archive_preview()
+        self._archive_preview_dir = make_archive_temp_dir()
+        extracted = DragPayloadHelper.extract_vfs_file(filepath, self._archive_preview_dir)
+        return extracted if extracted and _is_regular_file(extracted) else ""
+
+    def _discard_archive_preview(self) -> None:
+        if self._archive_preview_dir:
+            shutil.rmtree(self._archive_preview_dir, ignore_errors=True)
+            self._archive_preview_dir = ""
+
+    @staticmethod
+    def _panel_class_for(filepath: str) -> type | None:
         if not resolve_viewer_panel(filepath).viewable:
             return None
-        panel = panel_class_for_file(filepath)(self)
+        return panel_class_for_file(filepath)
+
+    def _mount_panel(self, panel_cls: type) -> QWidget:
+        panel = panel_cls(self)
+        if isinstance(panel, MediaPanel):
+            panel.audio_output.setMuted(True)
+            panel.osd_controls.set_volume_display(100, muted=True)
+        self._current_viewer_panel = panel
+        self.stack.addWidget(panel)
+        return panel
+
+    def _create_viewer_panel(self, ext: str, filepath: str) -> QWidget | None:
+        """Build a fresh panel for *filepath*; ``None`` means show file properties."""
+        if not _is_regular_file(filepath):
+            return None
+        panel_cls = self._panel_class_for(filepath)
+        if panel_cls is None:
+            return None
+        panel = panel_cls(self)
         if isinstance(panel, MediaPanel):
             panel.audio_output.setMuted(True)
             panel.osd_controls.set_volume_display(100, muted=True)
         return panel
+
+    def retranslate_ui(self, lang: str | None = None) -> None:
+        panel = self._current_viewer_panel
+        retranslate = getattr(panel, "retranslate_ui", None)
+        if callable(retranslate):
+            retranslate()
 
     def clear(self) -> None:
         self.cleanup()
@@ -513,3 +599,8 @@ class QuickViewContainer(QWidget):
     def cleanup(self) -> None:
         self.properties_widget.cleanup()
         self._cleanup_viewer_panel()
+        self._discard_archive_preview()
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if callable(unsub):
+            unsub()
+        self._unsubscribe_i18n = None

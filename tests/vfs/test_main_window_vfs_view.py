@@ -454,3 +454,26 @@ def test_internal_viewer_skips_external_associations(tmp_path, qtbot):
     launch.assert_not_called()
     show_viewer.assert_called_once()
     show_viewer.call_args[0][0].close()
+
+
+def test_cmd_view_opens_images_in_universal_viewer(tmp_path, qtbot):
+    from PySide6.QtGui import QColor, QImage
+    from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+    from atbcmder.ui.universal_viewer.image_panel import ImagePanel
+
+    img_path = tmp_path / "photo.png"
+    img = QImage(8, 8, QImage.Format.Format_RGB32)
+    img.fill(QColor("red"))
+    img.save(str(img_path))
+    window = MainWindow()
+    qtbot.addWidget(window)
+    model = window.active_panel.current_model()
+    model._entries = [FileEntry(filepath=str(img_path))]
+    window.active_panel.current_view().setCurrentIndex(model.index(0, 0))
+    with patch.object(window, "_show_viewer") as show_viewer, \
+            patch("atbcmder.core.file_associations.AssociationManager.get_action_for_mode", return_value=None):
+        window.cmd_View()
+    viewer = show_viewer.call_args[0][0]
+    assert isinstance(viewer, UniversalViewerDialog)
+    assert isinstance(viewer.stack.currentWidget(), ImagePanel)
+    viewer.close()

@@ -519,9 +519,8 @@ msgstr "100 MB (unitate ZIP)"
 msgid "10s ⏩"
 msgstr "10s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "Mărire HD 2x"
@@ -1876,9 +1875,8 @@ msgstr "Nu se poate copia fișierul „%s” pe sine"
 msgid "Cannot create directory '%s': %s"
 msgstr "Nu se poate crea directorul „%s”: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Nu se poate încărca imaginea:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Nu se poate încărca imaginea:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3298,9 +3296,8 @@ msgstr "Nu s-a putut crea linkul pentru %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Nu s-a putut încărca directorul: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Nu s-a putut încărca fișierul:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Nu s-a putut încărca fișierul:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5647,9 +5644,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Găsiți text în fișiere..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Găsiți text..."
+#~ msgid "Find text..."
+#~ msgstr "Găsiți text..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5696,9 +5692,8 @@ msgstr "Prima literă majusculă"
 msgid "First split file must end with .001 extension."
 msgstr "Primul fișier divizat trebuie să se încheie cu extensia .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Potrivire"
+#~ msgid "Fit"
+#~ msgstr "Potrivire"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6350,9 +6345,8 @@ msgstr "Ajutor — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hexazecimal (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Vizualizare hexazecimală"
+#~ msgid "Hex View"
+#~ msgstr "Vizualizare hexazecimală"
 
 msgid "Hide Details..."
 msgstr "Ascunde detalii..."
@@ -6502,10 +6496,8 @@ msgstr "Centru de imagine"
 msgid "Image Editor"
 msgstr "Editor de imagini"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Vizualizare imagine — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Vizualizare imagine — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7885,9 +7877,8 @@ msgstr "Versiune nouă disponibilă:"
 msgid "New:"
 msgstr "Nou:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "În continuare"
+#~ msgid "Next"
+#~ msgstr "În continuare"
 
 msgid "Next (N)"
 msgstr "Următorul (N)"
@@ -9198,9 +9189,8 @@ msgstr "Apăsați „/” pentru a activa modul de comandă."
 msgid "Pressure:"
 msgstr "Presiune:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Precedent"
+#~ msgid "Prev"
+#~ msgstr "Precedent"
 
 msgid "Prev (P)"
 msgstr "Anterior (P)"
@@ -12744,9 +12734,8 @@ msgstr "Se testează…"
 msgid "Text"
 msgstr "Text"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Textul „%s” nu a fost găsit."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Textul „%s” nu a fost găsit."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15781,10 +15770,8 @@ msgstr "Aplicații (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Eroare de analiză: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Previzualizare trunchiată (fișierul depășește limita de dimensiune)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Previzualizare trunchiată (fișierul depășește limita de dimensiune)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Comandă necunoscută: %s"
@@ -16892,3 +16879,13 @@ msgstr "Imaginea este prea mare pentru a fi mărită de 2 ori. Micșorați-o mai
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Calculează sumele de control"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Deschide acest fișier în editor (F4)"

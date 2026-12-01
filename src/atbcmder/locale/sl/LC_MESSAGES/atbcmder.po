@@ -519,9 +519,8 @@ msgstr "100 MB (pogon ZIP)"
 msgid "10s ⏩"
 msgstr "10 s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "Povečava HD 2x"
@@ -1867,9 +1866,8 @@ msgstr "Datoteke '%s' ni mogoče kopirati vase"
 msgid "Cannot create directory '%s': %s"
 msgstr "Ni mogoče ustvariti imenika '%s': %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Slike ni mogoče naložiti:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Slike ni mogoče naložiti:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3286,9 +3284,8 @@ msgstr "Ni bilo mogoče ustvariti povezave za %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Ni bilo mogoče naložiti imenika: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Ni bilo mogoče naložiti datoteke:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Ni bilo mogoče naložiti datoteke:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5623,9 +5620,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Iskanje besedila v datotekah ..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Poišči besedilo ..."
+#~ msgid "Find text..."
+#~ msgstr "Poišči besedilo ..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5672,9 +5668,8 @@ msgstr "Prva črka velika"
 msgid "First split file must end with .001 extension."
 msgstr "Prva razdeljena datoteka se mora končati s pripono .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Prilagodi"
+#~ msgid "Fit"
+#~ msgstr "Prilagodi"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6321,9 +6316,8 @@ msgstr "Pomoč — ATBCmder"
 msgid "Hex (2)"
 msgstr "Šestnajstiško (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Hex pogled"
+#~ msgid "Hex View"
+#~ msgstr "Hex pogled"
 
 msgid "Hide Details..."
 msgstr "Skrij podrobnosti..."
@@ -6473,10 +6467,8 @@ msgstr "Center za slike"
 msgid "Image Editor"
 msgstr "Urejevalnik slik"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Pogled slike — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Pogled slike — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7849,9 +7841,8 @@ msgstr "Na voljo nova različica:"
 msgid "New:"
 msgstr "Novo:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Naslednja"
+#~ msgid "Next"
+#~ msgstr "Naslednja"
 
 msgid "Next (N)"
 msgstr "Naprej (N)"
@@ -9169,9 +9160,8 @@ msgstr "Pritisnite '/', da aktivirate ukazni način."
 msgid "Pressure:"
 msgstr "Tlak:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Nazaj"
+#~ msgid "Prev"
+#~ msgstr "Nazaj"
 
 msgid "Prev (P)"
 msgstr "Nazaj (P)"
@@ -12683,9 +12673,8 @@ msgstr "Testiranje ..."
 msgid "Text"
 msgstr "Besedilo"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Besedilo '%s' ni bilo mogoče najti."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Besedilo '%s' ni bilo mogoče najti."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15693,10 +15682,8 @@ msgstr "Programi (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Napaka razčlenjevanja: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Predogled je skrajšan (datoteka presega omejitev velikosti)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Predogled je skrajšan (datoteka presega omejitev velikosti)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Neznan ukaz: %s"
@@ -16804,3 +16791,13 @@ msgstr "Slika je prevelika za dvakratno povečavo. Najprej jo pomanjšajte."
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Izračunaj kontrolne vsote"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Odpri datoteko v urejevalniku (F4)"

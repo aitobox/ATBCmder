@@ -517,9 +517,8 @@ msgstr "100 Мб (ZIP-дыск)"
 msgid "10s ⏩"
 msgstr "10 с ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "Павелічэнне HD 2x"
@@ -1863,9 +1862,8 @@ msgstr "Немагчыма скапіяваць файл '%s' на сябе"
 msgid "Cannot create directory '%s': %s"
 msgstr "Немагчыма стварыць каталог '%s': %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Нельга загрузіць выяву:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Нельга загрузіць выяву:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "Немагчыма змяніць левы файл: уключана абарона толькі для чытання"
@@ -3283,9 +3281,8 @@ msgstr "Не атрымалася стварыць спасылку для %s:\n
 msgid "Could not load directory: %s"
 msgstr "Немагчыма загрузіць каталог: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Не атрымалася загрузіць файл:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Не атрымалася загрузіць файл:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5618,9 +5615,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Знайсці тэкст у файлах..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Знайсці тэкст..."
+#~ msgid "Find text..."
+#~ msgstr "Знайсці тэкст..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5667,9 +5663,8 @@ msgstr "Першая літара вялікая"
 msgid "First split file must end with .001 extension."
 msgstr "Першы разбіты файл павінен заканчвацца пашырэннем .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Упісаць"
+#~ msgid "Fit"
+#~ msgstr "Упісаць"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6319,9 +6314,8 @@ msgstr "Даведка — ATBCmder"
 msgid "Hex (2)"
 msgstr "Шаснаццатковы (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Шаснаццатковы выгляд"
+#~ msgid "Hex View"
+#~ msgstr "Шаснаццатковы выгляд"
 
 msgid "Hide Details..."
 msgstr "Схаваць падрабязнасці..."
@@ -6471,10 +6465,8 @@ msgstr "Цэнтр малюнкаў"
 msgid "Image Editor"
 msgstr "Рэдактар малюнкаў"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Прагляд выявы — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Прагляд выявы — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7849,9 +7841,8 @@ msgstr "Даступная новая версія:"
 msgid "New:"
 msgstr "Новае:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Наступная"
+#~ msgid "Next"
+#~ msgstr "Наступная"
 
 msgid "Next (N)"
 msgstr "Далей (N)"
@@ -9175,9 +9166,8 @@ msgstr "Каб уключыць камандны рэжым, націсніце 
 msgid "Pressure:"
 msgstr "Ціск:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Папярэдні"
+#~ msgid "Prev"
+#~ msgstr "Папярэдні"
 
 msgid "Prev (P)"
 msgstr "Папярэдняя (P)"
@@ -12698,9 +12688,8 @@ msgstr "Тэставанне..."
 msgid "Text"
 msgstr "Тэкст"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Тэкст '%s' не знойдзены."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Тэкст '%s' не знойдзены."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15719,10 +15708,8 @@ msgstr "Праграмы (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Памылка разбору: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Папярэдні прагляд абрэзаны (файл перавышае ліміт памеру)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Папярэдні прагляд абрэзаны (файл перавышае ліміт памеру)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Невядомая каманда: %s"
@@ -16830,3 +16817,13 @@ msgstr "Відарыс занадта вялікі для павелічэння
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Вылічыць кантрольныя сумы"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Адкрыць файл у рэдактары (F4)"

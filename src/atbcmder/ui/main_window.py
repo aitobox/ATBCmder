@@ -68,7 +68,6 @@ from .resize_interaction import WindowEdgeResizeController
 
 from .utils import get_action_icon, get_app_icon, get_tray_icon, generate_fallback_icon
 from .dialogs import FileOpProgressDialog
-from .image_viewer import is_image_file
 from .rich_tooltip import update_rich_tooltip
 from atbcmder.core.theme_metrics import insets, space
 
@@ -111,7 +110,6 @@ def _make_lazy_dialog(module_path: str, class_name: str):
 
 
 UniversalViewerDialog = _make_lazy_dialog("atbcmder.ui.universal_viewer", "UniversalViewerDialog")
-ImageViewerDialog = _make_lazy_dialog("atbcmder.ui.image_viewer", "ImageViewerDialog")
 EditorDialog = _make_lazy_dialog("atbcmder.ui.editor", "EditorDialog")
 EditorWindow = _make_lazy_dialog("atbcmder.ui.editor", "EditorWindow")
 AudioPlayerDialog = _make_lazy_dialog("atbcmder.ui.audio_player_dialog", "AudioPlayerDialog")
@@ -2336,12 +2334,6 @@ class MainWindow(
             mounted_path = driver.local_path(url_obj.path)
             if mounted_path and os.path.isfile(mounted_path):
                 # Open the mounted file directly — no temp copy needed.
-                if is_image_file(mounted_path):
-                    dlg = ImageViewerDialog(mounted_path, [mounted_path], 0, self)
-                    dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-                    self._show_viewer(dlg)
-                    return
-
                 from atbcmder.core.file_type_detector import is_viewer_supported
                 if not force_internal and not is_viewer_supported(mounted_path):
                     from PySide6.QtCore import QUrl
@@ -2360,13 +2352,6 @@ class MainWindow(
 
     def _show_vfs_temp_in_viewer(self, tmp_path: str, vfs_path: str, force_internal: bool = False) -> None:
         """View a downloaded/extracted VFS temp copy and delete it when the viewer goes away."""
-        if is_image_file(tmp_path):
-            dlg = ImageViewerDialog(tmp_path, [tmp_path], 0, self)
-            dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-            dlg.destroyed.connect(lambda: _discard_vfs_temp(tmp_path))
-            self._show_viewer(dlg)
-            return
-
         from atbcmder.core.file_type_detector import is_viewer_supported
         if not force_internal and not is_viewer_supported(tmp_path):
             from PySide6.QtCore import QUrl
@@ -2494,11 +2479,6 @@ class MainWindow(
                 self._show_panel_message(safe_tr("Could not open file with default application: %s", filepath), 4000)
             return
 
-        if is_image_file(filepath):
-            image_list, current_idx = self._build_image_list(filepath)
-            self._show_viewer(ImageViewerDialog(filepath, image_list, current_idx, self))
-            return
-
         if filepath.lower().endswith(AUDIO_EXTS):
             self._open_audio_paths([filepath])
             return
@@ -2587,11 +2567,6 @@ class MainWindow(
                 if custom_action and not custom_action.is_internal:
                     if self._launch_associated_action(custom_action, entry.path, mode="view"):
                         return
-
-            if is_image_file(entry.path):
-                image_list, current_idx = self._build_image_list(entry.path)
-                self._show_viewer(ImageViewerDialog(entry.path, image_list, current_idx, self))
-                return
 
             file_list = self._get_panel_file_list()
             # Check if file type is natively viewable; if not, try external app
@@ -3222,9 +3197,6 @@ class MainWindow(
                 self._active_audio_player.track_changed.connect(self._on_audio_track_changed)
                 self._active_audio_player.finished.connect(self._on_audio_player_finished)
                 self._active_audio_player.show()
-            return
-        if is_image_file(filepath):
-            self._show_viewer(ImageViewerDialog(filepath, [filepath], 0, self))
             return
         self._show_viewer(UniversalViewerDialog(filepath, self))
 

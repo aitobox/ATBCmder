@@ -519,9 +519,8 @@ msgstr "100 MB (μονάδα ZIP)"
 msgid "10s ⏩"
 msgstr "10 ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "Μεγέθυνση HD 2x"
@@ -1899,9 +1898,8 @@ msgstr "Δεν είναι δυνατή η αντιγραφή του αρχείο
 msgid "Cannot create directory '%s': %s"
 msgstr "Δεν είναι δυνατή η δημιουργία καταλόγου '%s': %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Αδυναμία φόρτωσης εικόνας:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Αδυναμία φόρτωσης εικόνας:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3332,9 +3330,8 @@ msgstr "Δεν ήταν δυνατή η δημιουργία συνδέσμου 
 msgid "Could not load directory: %s"
 msgstr "Δεν ήταν δυνατή η φόρτωση του καταλόγου: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Δεν ήταν δυνατή η φόρτωση του αρχείου:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Δεν ήταν δυνατή η φόρτωση του αρχείου:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5687,9 +5684,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Εύρεση κειμένου μέσα στα αρχεία..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Εύρεση κειμένου..."
+#~ msgid "Find text..."
+#~ msgstr "Εύρεση κειμένου..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5736,9 +5732,8 @@ msgstr "Πρώτο γράμμα κεφαλαίο"
 msgid "First split file must end with .001 extension."
 msgstr "Το πρώτο αρχείο διαχωρισμού πρέπει να τελειώνει με επέκταση .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Προσαρμογή"
+#~ msgid "Fit"
+#~ msgstr "Προσαρμογή"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6390,9 +6385,8 @@ msgstr "Βοήθεια — ATBCmder"
 msgid "Hex (2)"
 msgstr "Δεκαεξαδική (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Δεκαεξαδική προβολή"
+#~ msgid "Hex View"
+#~ msgstr "Δεκαεξαδική προβολή"
 
 msgid "Hide Details..."
 msgstr "Απόκρυψη λεπτομερειών..."
@@ -6542,10 +6536,8 @@ msgstr "Κέντρο εικόνας"
 msgid "Image Editor"
 msgstr "Επεξεργαστής εικόνας"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Προβολή εικόνας — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Προβολή εικόνας — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7936,9 +7928,8 @@ msgstr "Νέα έκδοση διαθέσιμη:"
 msgid "New:"
 msgstr "Νέο:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Επόμενο"
+#~ msgid "Next"
+#~ msgstr "Επόμενο"
 
 msgid "Next (N)"
 msgstr "Επόμενο (Ν)"
@@ -9273,9 +9264,8 @@ msgstr "Πατήστε '/' για να ενεργοποιήσετε τη λει�
 msgid "Pressure:"
 msgstr "Πίεση:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Προηγούμενο"
+#~ msgid "Prev"
+#~ msgstr "Προηγούμενο"
 
 msgid "Prev (P)"
 msgstr "Προηγούμενο (P)"
@@ -12834,9 +12824,8 @@ msgstr "Δοκιμή…"
 msgid "Text"
 msgstr "Κείμενο"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Το κείμενο '%s' δεν βρέθηκε."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Το κείμενο '%s' δεν βρέθηκε."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15887,10 +15876,8 @@ msgstr "Εφαρμογές (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Σφάλμα ανάλυσης: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Η προεπισκόπηση περικόπηκε (το αρχείο υπερβαίνει το όριο μεγέθους)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Η προεπισκόπηση περικόπηκε (το αρχείο υπερβαίνει το όριο μεγέθους)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Άγνωστη εντολή: %s"
@@ -16998,3 +16985,13 @@ msgstr "Η εικόνα είναι πολύ μεγάλη για διπλασια
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Υπολογισμός αθροισμάτων ελέγχου"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Άνοιγμα αυτού του αρχείου στον επεξεργαστή (F4)"

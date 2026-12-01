@@ -500,9 +500,8 @@ msgstr "100 MB (ZIP 磁碟)"
 msgid "10s ⏩"
 msgstr "10秒 ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2倍超高畫質放大"
@@ -1788,9 +1787,8 @@ msgstr "無法將檔案“%s”複製到自身上"
 msgid "Cannot create directory '%s': %s"
 msgstr "無法建立目錄“%s”：%s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "無法載入圖片：\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "無法載入圖片：\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "無法修改左側檔案：唯讀保護已啟用"
@@ -3183,9 +3181,8 @@ msgstr "無法為 %s 建立連結:\n%s"
 msgid "Could not load directory: %s"
 msgstr "無法載入目錄：%s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "無法載入檔案:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "無法載入檔案:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5493,9 +5490,8 @@ msgstr "尋找文字 (⌘F)"
 msgid "Find text inside files..."
 msgstr "在檔案內尋找文字..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "尋找文字..."
+#~ msgid "Find text..."
+#~ msgstr "尋找文字..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5542,9 +5538,8 @@ msgstr "首字母大寫"
 msgid "First split file must end with .001 extension."
 msgstr "第一個拆分檔案必須以 .001 副檔名結尾。"
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "符合視窗"
+#~ msgid "Fit"
+#~ msgstr "符合視窗"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6182,9 +6177,8 @@ msgstr "說明 — ATBCmder"
 msgid "Hex (2)"
 msgstr "十六進位 (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "十六進位檢視"
+#~ msgid "Hex View"
+#~ msgstr "十六進位檢視"
 
 msgid "Hide Details..."
 msgstr "隱藏詳細資訊..."
@@ -6333,10 +6327,8 @@ msgstr "影像居中"
 msgid "Image Editor"
 msgstr "圖片編輯器"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "檢視圖片 — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "檢視圖片 — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7703,9 +7695,8 @@ msgstr "新版本可用："
 msgid "New:"
 msgstr "新檔案:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "下一個"
+#~ msgid "Next"
+#~ msgstr "下一個"
 
 msgid "Next (N)"
 msgstr "下一個 (N)"
@@ -8969,9 +8960,8 @@ msgstr "按 '/' 啟用指令模式。"
 msgid "Pressure:"
 msgstr "記憶體壓力:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "上一個"
+#~ msgid "Prev"
+#~ msgstr "上一個"
 
 msgid "Prev (P)"
 msgstr "上一頁 (P)"
@@ -12459,9 +12449,8 @@ msgstr "正在測試…"
 msgid "Text"
 msgstr "文字"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "未找到文字 '%s'。"
+#~ msgid "Text '%s' not found."
+#~ msgstr "未找到文字 '%s'。"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15116,10 +15105,8 @@ msgstr "應用程式 (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "剖析錯誤：%s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "預覽已截斷（檔案超出大小上限）。"
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "預覽已截斷（檔案超出大小上限）。"
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "未知命令：%s"
@@ -16224,3 +16211,13 @@ msgstr "此影像過大，無法放大 2 倍。請先將其縮小。"
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "計算檢查碼"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "在編輯器中開啟此檔案（F4）"

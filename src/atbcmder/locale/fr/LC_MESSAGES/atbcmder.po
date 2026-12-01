@@ -504,9 +504,8 @@ msgstr "100 Mo (Lecteur ZIP)"
 msgid "10s ⏩"
 msgstr "10s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "Agrandissement HD 2x"
@@ -1889,9 +1888,8 @@ msgstr "Impossible de copier le fichier '%s' sur lui-même"
 msgid "Cannot create directory '%s': %s"
 msgstr "Impossible de créer le répertoire '%s' : %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Impossible de charger l'image :\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Impossible de charger l'image :\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3336,9 +3334,8 @@ msgstr "Impossible de créer le lien pour %s :\n%s"
 msgid "Could not load directory: %s"
 msgstr "Impossible de charger le répertoire : %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Impossible de charger le fichier :\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Impossible de charger le fichier :\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -5699,9 +5696,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Rechercher du texte dans des fichiers..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Rechercher du texte..."
+#~ msgid "Find text..."
+#~ msgstr "Rechercher du texte..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5750,9 +5746,8 @@ msgstr ""
 "Le premier fichier fractionné doit se terminer par l’extension ."
 "001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Adapter à la fenêtre"
+#~ msgid "Fit"
+#~ msgstr "Adapter à la fenêtre"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6403,9 +6398,8 @@ msgstr "Aide — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hexa (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Vue hexadécimale"
+#~ msgid "Hex View"
+#~ msgstr "Vue hexadécimale"
 
 msgid "Hide Details..."
 msgstr "Masquer les détails…"
@@ -6560,10 +6554,8 @@ msgstr "Centre d'images"
 msgid "Image Editor"
 msgstr "Éditeur d'images"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Vue de l'image — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Vue de l'image — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7960,9 +7952,8 @@ msgstr "Nouvelle version disponible :"
 msgid "New:"
 msgstr "Nouveau :"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Prochain"
+#~ msgid "Next"
+#~ msgstr "Prochain"
 
 msgid "Next (N)"
 msgstr "Suivant (N)"
@@ -9297,9 +9288,8 @@ msgstr "Appuyez sur '/' pour activer le mode commande."
 msgid "Pressure:"
 msgstr "Pression :"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Précédent"
+#~ msgid "Prev"
+#~ msgstr "Précédent"
 
 msgid "Prev (P)"
 msgstr "Précédent (P)"
@@ -12860,9 +12850,8 @@ msgstr "Test en cours…"
 msgid "Text"
 msgstr "Texte"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Le texte '%s' est introuvable."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Le texte '%s' est introuvable."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -15839,10 +15828,8 @@ msgstr "Applications (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Erreur d'analyse : %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Aperçu tronqué (le fichier dépasse la taille maximale)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Aperçu tronqué (le fichier dépasse la taille maximale)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Commande inconnue : %s"
@@ -16950,3 +16937,13 @@ msgstr "Cette image est trop grande pour être agrandie 2x. Réduisez-la d'abord
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Calculer les sommes de contrôle"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Ouvrir ce fichier dans l'éditeur (F4)"

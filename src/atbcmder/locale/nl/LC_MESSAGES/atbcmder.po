@@ -227,8 +227,9 @@ msgstr "&Configuratie exporteren..."
 msgid "&Extract Files..."
 msgstr "Bestanden uitpakken..."
 
-#~ msgid "&File"
-#~ msgstr "Bestand"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "Bestand"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -401,8 +402,9 @@ msgstr "&Ongedaan maken"
 msgid "&Verify Checksum..."
 msgstr "Verifieer checksum..."
 
-#~ msgid "&View"
-#~ msgstr "&Tonen"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Tonen"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16827,3 +16829,15 @@ msgstr "Controlesommen berekenen"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Dit bestand openen in de editor (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Ga naar"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Voorbeeld (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Terug naar het opgemaakte voorbeeld (3)"

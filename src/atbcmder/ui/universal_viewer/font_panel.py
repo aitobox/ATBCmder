@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
@@ -46,6 +46,8 @@ class FontPanel(BaseViewerPanel):
     """Panel providing live typography preview, waterfalls, and glyph sets for font files."""
 
     SUPPORTED_EXTENSIONS = frozenset({".ttf", ".otf", ".woff", ".woff2", ".ttc"})
+
+    CAPABILITIES = ViewerCapabilities.ZOOM
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -359,6 +361,7 @@ class FontPanel(BaseViewerPanel):
                 lbl.setFont(QFont(self._font_family, size))
 
     def cleanup(self) -> None:
+        super().cleanup()
         self._disconnect_theme_signal()
         if self._font_id >= 0:
             try:

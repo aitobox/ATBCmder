@@ -227,8 +227,9 @@ msgstr "导出配置(&E)..."
 msgid "&Extract Files..."
 msgstr "解压缩文件(&E)..."
 
-#~ msgid "&File"
-#~ msgstr "文件(&F)"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "文件(&F)"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -401,8 +402,9 @@ msgstr "撤销(&U)"
 msgid "&Verify Checksum..."
 msgstr "验证校验码(&V)..."
 
-#~ msgid "&View"
-#~ msgstr "视图(&V)"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "视图(&V)"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16343,3 +16345,15 @@ msgstr "计算校验和"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "在编辑器中打开此文件（F4）"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "前往(&G)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "预览 (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "切回富文本预览 (3)"

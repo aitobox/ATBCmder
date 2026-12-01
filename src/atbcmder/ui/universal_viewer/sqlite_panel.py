@@ -32,7 +32,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .search_bar import ViewerSearchBar
 from .spreadsheet_panel import VirtualSpreadsheetModel
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -169,6 +169,8 @@ class SqlitePanel(BaseViewerPanel):
     """Panel providing structured schema and data view for SQLite database files."""
 
     SUPPORTED_EXTENSIONS = frozenset({".sqlite", ".sqlite3", ".db"})
+
+    CAPABILITIES = ViewerCapabilities.SEARCH
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -748,6 +750,7 @@ class SqlitePanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Close readers and release all rows before resetting the panel UI."""
+        super().cleanup()
         self._disconnect_theme_signal()
         self._release_data_source()
         self._all_objects.clear()

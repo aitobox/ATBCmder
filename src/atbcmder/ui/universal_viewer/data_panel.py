@@ -31,7 +31,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from ..overflow_toolbar import OverflowController
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
@@ -88,6 +88,8 @@ class DataPanel(BaseViewerPanel):
     MAX_PREVIEW_ITEMS: int = MAX_PREVIEW_ITEMS
 
     SUPPORTED_EXTENSIONS = frozenset({".json", ".toml", ".yaml", ".yml", ".xml", ".plist"})
+
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -511,6 +513,7 @@ class DataPanel(BaseViewerPanel):
             self.summary_label.setText("")
 
     def cleanup(self) -> None:
+        super().cleanup()
         self._disconnect_theme_signal()
         self.filter_edit.clear()
         self.tree.clear()

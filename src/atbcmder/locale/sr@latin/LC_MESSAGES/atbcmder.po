@@ -227,8 +227,9 @@ msgstr "&Izvezi konfiguraciju..."
 msgid "&Extract Files..."
 msgstr "&Izvuci datoteke..."
 
-#~ msgid "&File"
-#~ msgstr "&Datoteka"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Datoteka"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -416,8 +417,9 @@ msgstr "&Opozovi"
 msgid "&Verify Checksum..."
 msgstr "Provera zbira..."
 
-#~ msgid "&View"
-#~ msgstr "&Pregled"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Pregled"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16798,3 +16800,15 @@ msgstr "Izračunaj kontrolne sume"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Otvori ovu datoteku u uređivaču (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Idi"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Pregled (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Nazad na formatirani pregled (3)"

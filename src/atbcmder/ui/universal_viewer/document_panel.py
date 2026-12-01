@@ -28,7 +28,7 @@ from PySide6.QtGui import QKeySequence, QPalette, QShortcut, QTextDocument
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.qt_utils import safe_disconnect
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
@@ -284,6 +284,8 @@ class DocumentPanel(BaseViewerPanel):
     MAX_RENDER_SIZE: int = 10 * 1024 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".docx", ".doc", ".rtf", ".odt"})
     REQUIRED_PACKAGES = ["python-docx"]
+
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.EDIT_HANDOFF
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -902,6 +904,7 @@ class DocumentPanel(BaseViewerPanel):
             self._render_pages([], 0)
 
     def cleanup(self) -> None:
+        super().cleanup()
         self._textutil_generation += 1
         if hasattr(self, "_jump_timer") and self._jump_timer.isActive():
             self._jump_timer.stop()

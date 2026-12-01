@@ -224,8 +224,9 @@ msgstr "&Exportovat konfiguraci..."
 msgid "&Extract Files..."
 msgstr "&Rozbalit soubory..."
 
-#~ msgid "&File"
-#~ msgstr "&Soubor"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Soubor"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -398,8 +399,9 @@ msgstr "&Vrátit zpět"
 msgid "&Verify Checksum..."
 msgstr "&Ověřit kontrolní součet..."
 
-#~ msgid "&View"
-#~ msgstr "&Zobrazit"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Zobrazit"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16766,3 +16768,15 @@ msgstr "Vypočítat kontrolní součty"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Otevřít soubor v editoru (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Přejít"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Náhled (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Zpět na bohatý náhled (3)"

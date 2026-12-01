@@ -18,10 +18,11 @@ from PySide6.QtWidgets import (
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtMultimediaWidgets import QGraphicsVideoItem
 
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .subtitle_overlay import SubtitleOverlayWidget
 from .video_osd_overlay import VideoOsdControls, VideoHudFeedback, format_time_ms
 from .playlist_popup import PlaylistPopup
+from .theme_subscription import ThemeSubscription
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.media_helpers import (
     SubtitleTrack, find_subtitles_for_video, find_sibling_videos,
@@ -226,14 +227,14 @@ class AudioWidget(QWidget):
 
         self.setDefaultCover()
         self.apply_theme()
-        try:
-            from atbcmder.core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
-            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
+        self._theme_subscription = ThemeSubscription(self)
+        self._theme_subscription.bind(self._on_theme_changed)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self.apply_theme()
+
+    def release_theme(self) -> None:
+        self._theme_subscription.release()
 
     def apply_theme(self) -> None:
         """Apply cohesive light/dark palette colors to AudioWidget and labels."""
@@ -413,6 +414,8 @@ class MediaPanel(BaseViewerPanel):
     REQUIRED_PACKAGES = []
 
     file_changed = Signal(str)
+
+    CAPABILITIES = ViewerCapabilities.FULLSCREEN_AUTO_HIDE
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -855,11 +858,9 @@ class MediaPanel(BaseViewerPanel):
             self._enter_fullscreen_mode(win)
 
     def _enter_fullscreen_mode(self, win: QWidget) -> None:
-        if isinstance(win, QMainWindow):
-            if hasattr(win, "toolbar") and win.toolbar:
-                win.toolbar.hide()
-            if hasattr(win, "statusBar") and win.statusBar():
-                win.statusBar().hide()
+        # The host's top bar stays up with the OSD and hides with it on inactivity.
+        if isinstance(win, QMainWindow) and win.statusBar():
+            win.statusBar().hide()
         self.video_container.video_widget.setFocus()
         self._inactivity_timer.start()
 
@@ -872,19 +873,16 @@ class MediaPanel(BaseViewerPanel):
         self._inactivity_timer.stop()
         self._set_video_cursor(Qt.CursorShape.ArrowCursor)
         self.osd_controls.show()
-        if isinstance(win, QMainWindow):
-            if hasattr(win, "_update_toolbar_for_panel"):
-                win._update_toolbar_for_panel(self)
-            elif hasattr(win, "toolbar") and win.toolbar:
-                win.toolbar.show()
-            if hasattr(win, "statusBar") and win.statusBar():
-                win.statusBar().show()
+        self.chrome_visibility_requested.emit(True)
+        if isinstance(win, QMainWindow) and win.statusBar():
+            win.statusBar().show()
 
     def on_user_active(self) -> None:
         """Wake up controls and restore cursor on mouse movement."""
         self._set_video_cursor(Qt.CursorShape.ArrowCursor)
         self.osd_controls.show()
         if self.window() and self.window().isFullScreen():
+            self.chrome_visibility_requested.emit(True)
             self._inactivity_timer.start()
 
     def _on_inactivity_timeout(self) -> None:
@@ -893,6 +891,7 @@ class MediaPanel(BaseViewerPanel):
         if win and win.isFullScreen():
             self._set_video_cursor(Qt.CursorShape.BlankCursor)
             self.osd_controls.hide()
+            self.chrome_visibility_requested.emit(False)
 
     @property
     def controls_widget(self) -> QWidget:
@@ -1033,6 +1032,9 @@ class MediaPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Save history and release media resources cleanly."""
+        super().cleanup()
+        if hasattr(self, "audio_widget"):
+            self.audio_widget.release_theme()
         self._is_active = False
         self._inactivity_timer.stop()
         self._resume_timer.stop()

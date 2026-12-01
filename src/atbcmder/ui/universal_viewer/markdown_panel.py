@@ -34,7 +34,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..overflow_toolbar import OverflowController
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .search_bar import ViewerSearchBar
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -221,6 +221,8 @@ class MarkdownPanel(BaseViewerPanel):
     MAX_RENDER_SIZE: int = 5 * 1024 * 1024
 
     SUPPORTED_EXTENSIONS = frozenset({".md", ".markdown"})
+
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -727,6 +729,7 @@ class MarkdownPanel(BaseViewerPanel):
             self.empty_outline_lbl.show()
 
     def cleanup(self) -> None:
+        super().cleanup()
         self._disconnect_theme_signal()
         self.search_bar.clear_search()
         self.search_bar.hide()

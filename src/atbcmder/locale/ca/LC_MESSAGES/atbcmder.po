@@ -226,8 +226,9 @@ msgstr "&Exporta la configuració..."
 msgid "&Extract Files..."
 msgstr "&Extreu fitxers..."
 
-#~ msgid "&File"
-#~ msgstr "&Fitxer"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Fitxer"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -400,8 +401,9 @@ msgstr "&Desfer"
 msgid "&Verify Checksum..."
 msgstr "Verifica suma de comprovació"
 
-#~ msgid "&View"
-#~ msgstr "&Visualització"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Visualització"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16908,3 +16910,15 @@ msgstr "Calcula les sumes de verificació"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Obre aquest fitxer a l'editor (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Vés"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Previsualització (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Torna a la previsualització enriquida (3)"

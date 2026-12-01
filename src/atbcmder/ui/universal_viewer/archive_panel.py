@@ -34,7 +34,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.archive_drivers import decode_tar_filename, decode_zip_filename, get_driver
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
@@ -80,6 +80,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
     _TAR_EXTENSIONS = frozenset({".tar", ".tgz", ".tbz2", ".txz"})
     _SINGLE_STREAM_EXTENSIONS = frozenset({".gz", ".bz2", ".xz"})
     _TAR_COMPOUND_SUFFIXES = (".tar.gz", ".tar.bz2", ".tar.xz")
+
+    CAPABILITIES = ViewerCapabilities.SEARCH
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -567,6 +569,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             item.setHidden(bool(query and query not in name))
 
     def cleanup(self) -> None:
+        super().cleanup()
         self._disconnect_theme_signal()
         self.filter_edit.clear()
         self.tree.clear()

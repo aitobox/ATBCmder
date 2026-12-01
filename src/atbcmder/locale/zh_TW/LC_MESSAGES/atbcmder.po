@@ -227,8 +227,9 @@ msgstr "匯出設定(&E)..."
 msgid "&Extract Files..."
 msgstr "解壓縮檔案(&E)..."
 
-#~ msgid "&File"
-#~ msgstr "檔案(&F)"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "檔案(&F)"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -401,8 +402,9 @@ msgstr "復原(&U)"
 msgid "&Verify Checksum..."
 msgstr "驗證總和檢查碼(&V)..."
 
-#~ msgid "&View"
-#~ msgstr "视图(&V)"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "檢視(&V)"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16221,3 +16223,15 @@ msgstr "計算檢查碼"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "在編輯器中開啟此檔案（F4）"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "前往(&G)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "預覽 (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "切回豐富預覽 (3)"

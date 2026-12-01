@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .search_bar import ViewerSearchBar
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -255,6 +255,8 @@ class NotebookPanel(BaseViewerPanel):
     MAX_RENDER_SIZE: int = 20 * 1024 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".ipynb"})
 
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("NotebookPanel")
@@ -267,11 +269,7 @@ class NotebookPanel(BaseViewerPanel):
         self._setup_ui()
         self._connect_signals()
         self._apply_theme()
-        try:
-            from atbcmder.core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
-            _log.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
+        self.bind_theme(self._on_theme_changed)
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -615,6 +613,7 @@ class NotebookPanel(BaseViewerPanel):
         doc.setDefaultFont(font)
 
     def cleanup(self) -> None:
+        super().cleanup()
         self.search_bar.clear_search()
         self.search_bar.hide()
         self.browser.clear()

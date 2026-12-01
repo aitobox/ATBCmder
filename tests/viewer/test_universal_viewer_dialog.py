@@ -339,8 +339,8 @@ def test_universal_viewer_dialog_fallback_on_load_error(tmp_path, qtbot, monkeyp
     assert isinstance(dlg.stack.currentWidget(), TextPanel)
 
 
-def test_universal_viewer_dialog_media_toolbar_hidden(tmp_path, qtbot):
-    """Test that top toolbar is hidden for media files and restored for text files."""
+def test_universal_viewer_dialog_media_toolbar_stays_visible(tmp_path, qtbot):
+    """The compact top bar stays up for media and adapts when switching to text."""
     from atbcmder.ui.universal_viewer.media_panel import MediaPanel
     vid_file = tmp_path / "movie.mp4"
     txt_file = tmp_path / "readme.txt"
@@ -351,27 +351,27 @@ def test_universal_viewer_dialog_media_toolbar_hidden(tmp_path, qtbot):
     qtbot.addWidget(dlg)
     dlg.show()
 
-    # When opening video, current widget is MediaPanel and toolbar must be hidden
     assert isinstance(dlg.stack.currentWidget(), MediaPanel)
-    assert dlg.toolbar.isHidden()
+    assert not dlg.toolbar.isHidden()
+    assert not dlg._action_wrap.isVisible()
+    assert dlg._action_preview_mode.isChecked()
 
-    # Navigate to text file, toolbar must become visible with text actions
     dlg.navigate_next_file()
     assert isinstance(dlg.stack.currentWidget(), TextPanel)
     assert not dlg.toolbar.isHidden()
     assert dlg._action_text_mode.isVisible()
     assert dlg._action_wrap.isVisible()
+    assert not dlg._action_preview_mode.isVisible()
 
-    # Navigate back to video file, toolbar must hide again
     dlg.navigate_prev_file()
     assert isinstance(dlg.stack.currentWidget(), MediaPanel)
-    assert dlg.toolbar.isHidden()
+    assert not dlg.toolbar.isHidden()
 
     dlg.close()
 
 
-def test_universal_viewer_dialog_pdf_toolbar_hidden(tmp_path, qtbot):
-    """Test that PDF files hide the top viewer toolbar since PdfPanel has its own toolbar."""
+def test_universal_viewer_dialog_pdf_toolbar_visible(tmp_path, qtbot):
+    """PDF keeps the shared top bar (navigation, mode selector, file actions)."""
     from atbcmder.ui.universal_viewer.pdf_panel import QTPDF_AVAILABLE, PdfPanel
     if not QTPDF_AVAILABLE:
         return
@@ -384,7 +384,8 @@ def test_universal_viewer_dialog_pdf_toolbar_hidden(tmp_path, qtbot):
     dlg.show()
 
     assert isinstance(dlg.stack.currentWidget(), PdfPanel)
-    assert dlg.toolbar.isHidden()
+    assert not dlg.toolbar.isHidden()
+    assert dlg._action_search.isVisible()
     dlg.close()
 
 

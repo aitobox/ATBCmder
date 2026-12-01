@@ -227,8 +227,9 @@ msgstr "設定をエクスポート(&E)..."
 msgid "&Extract Files..."
 msgstr "ファイルを解凍・抽出(&E)…"
 
-#~ msgid "&File"
-#~ msgstr "ファイル(&F)"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "ファイル(&F)"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -401,8 +402,9 @@ msgstr "元に戻す(&U)"
 msgid "&Verify Checksum..."
 msgstr "チェックサムを検証(&V)…"
 
-#~ msgid "&View"
-#~ msgstr "表示(&V)"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "表示(&V)"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16342,3 +16344,15 @@ msgstr "チェックサムを計算"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "このファイルをエディターで開く（F4）"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "移動(&G)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "プレビュー (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "リッチプレビューに戻す (3)"

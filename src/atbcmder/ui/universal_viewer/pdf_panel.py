@@ -19,7 +19,7 @@ from PySide6.QtCore import Qt, QPoint, QPointF, QEvent, QCoreApplication, QObjec
 from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent, QPainter, QColor, QKeySequence
 
 from ..overflow_toolbar import OverflowController
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .pdf_password_dialog import PdfPasswordDialog
 from .pdf_properties_dialog import PdfPropertiesDialog
 from .pdf_thumbnail_list import PdfThumbnailList
@@ -59,6 +59,8 @@ class PdfPanel(BaseViewerPanel):
 
     SUPPORTED_EXTENSIONS = frozenset({".pdf"})
     REQUIRED_PACKAGES = []
+
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -164,18 +166,30 @@ class PdfPanel(BaseViewerPanel):
         self._shortcut_props.activated.connect(self.show_properties)
 
         self._apply_ui_theme()
-        try:
-            from atbcmder.core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_ui_theme_changed)
-        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
-            _log.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
+        self.bind_theme(self._on_ui_theme_changed)
 
     def _on_ui_theme_changed(self, _theme: str = "") -> None:
         self._apply_ui_theme()
 
+    def _apply_toolbar_icons(self) -> None:
+        """Tint the monochrome Lucide toolbar icons for the current appearance."""
+        from ..utils import lucide_icon
+        for attr, icon_name in (
+            ("rotate_btn", "viewer-rotate-cw"),
+            ("history_back_btn", "edit-undo"),
+            ("prev_btn", "chevron-left"),
+            ("next_btn", "chevron-right"),
+            ("history_forward_btn", "edit-redo"),
+        ):
+            button = getattr(self, attr, None)
+            icon = lucide_icon(icon_name, 16)
+            if button is not None and icon is not None:
+                button.setIcon(icon)
+
     def _apply_ui_theme(self) -> None:
         if not QTPDF_AVAILABLE or not hasattr(self, "page_spin"):
             return
+        self._apply_toolbar_icons()
         if getattr(self, "_updating_theme", False):
             return
         self._updating_theme = True
@@ -242,7 +256,7 @@ class PdfPanel(BaseViewerPanel):
 
         # Rotate button (hidden & disabled when QPdfView lacks native rotation)
         self._rotation_supported = hasattr(self.view, "setRotation")
-        self.rotate_btn = QPushButton("🔄")
+        self.rotate_btn = QPushButton("")
         self.rotate_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.rotate_btn.setAutoDefault(False)
         self.rotate_btn.setToolTip(
@@ -296,7 +310,7 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout.addStretch()
 
         # Page Navigation
-        self.history_back_btn = QPushButton("↩")
+        self.history_back_btn = QPushButton("")
         self.history_back_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.history_back_btn.setAutoDefault(False)
         self.history_back_btn.setToolTip(tr("Jump Back"))
@@ -306,7 +320,7 @@ class PdfPanel(BaseViewerPanel):
         self.history_back_btn.clicked.connect(self._nav_history_back)
         self.toolbar_layout.addWidget(self.history_back_btn)
 
-        self.prev_btn = QPushButton("←")
+        self.prev_btn = QPushButton("")
         self.prev_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.prev_btn.setAutoDefault(False)
         self.prev_btn.setToolTip(tr("Previous Page"))
@@ -332,7 +346,7 @@ class PdfPanel(BaseViewerPanel):
         self.total_lbl = QLabel("/ 0")
         self.toolbar_layout.addWidget(self.total_lbl)
 
-        self.next_btn = QPushButton("→")
+        self.next_btn = QPushButton("")
         self.next_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.next_btn.setAutoDefault(False)
         self.next_btn.setToolTip(tr("Next Page"))
@@ -341,7 +355,7 @@ class PdfPanel(BaseViewerPanel):
         self.next_btn.clicked.connect(self._nav_next)
         self.toolbar_layout.addWidget(self.next_btn)
 
-        self.history_forward_btn = QPushButton("↪")
+        self.history_forward_btn = QPushButton("")
         self.history_forward_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.history_forward_btn.setAutoDefault(False)
         self.history_forward_btn.setToolTip(tr("Jump Forward"))
@@ -568,6 +582,7 @@ class PdfPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Save state and release document resources."""
+        super().cleanup()
         self._save_reading_state()
         if hasattr(self, 'thumbnail_list') and self.thumbnail_list:
             self.thumbnail_list.setDocument(None)
@@ -698,6 +713,19 @@ class PdfPanel(BaseViewerPanel):
         """Hide search bar and clear focus."""
         self.search_bar_widget.hide()
         self.search_btn.setChecked(False)
+        self.view.setFocus()
+
+    def get_search_widget(self) -> QWidget | None:
+        return self.search_bar_widget
+
+    def close_search_bar(self) -> None:
+        self.hide_search_bar()
+
+    def reset_search(self) -> None:
+        self.hide_search_bar()
+        self.search_input.clear()
+
+    def focus_content(self) -> None:
         self.view.setFocus()
 
     def _on_search_text_changed(self, text: str) -> None:
@@ -917,6 +945,9 @@ class PdfPanel(BaseViewerPanel):
         """Reset zoom to Fit to Width (Ctrl+0)."""
         self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
         self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+
+    def reset_zoom(self) -> None:
+        self.zoom_reset()
 
     def _apply_zoom_factor(self, factor: float) -> None:
         if self.view.zoomMode() != QPdfView.ZoomMode.Custom:

@@ -37,10 +37,10 @@ def test_pdf_panel_toolbar_layout(qtbot) -> None:
     assert hasattr(panel, 'props_btn')
 
     assert panel.toggle_bookmarks_btn.parent() == panel.toolbar_widget
-    assert panel.history_back_btn.text() == "↩"
-    assert panel.prev_btn.text() == "←"
-    assert panel.next_btn.text() == "→"
-    assert panel.history_forward_btn.text() == "↪"
+    # Navigation buttons use monochrome Lucide icons instead of raw glyphs.
+    for btn in (panel.history_back_btn, panel.prev_btn, panel.next_btn, panel.history_forward_btn):
+        assert btn.text() == ""
+        assert not btn.icon().isNull()
     for nav_btn in (
         panel.history_back_btn,
         panel.prev_btn,

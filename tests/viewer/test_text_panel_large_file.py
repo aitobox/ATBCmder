@@ -74,8 +74,8 @@ def test_base_panel_is_loaded_property(tmp_path):
     assert not panel.is_loaded
     panel._is_loaded = True
     assert panel.is_loaded
-    panel.cleanup()  # Base class cleanup is a no-op
-    assert panel.is_loaded
+    panel.cleanup()  # Base cleanup resets the loaded flag for every panel
+    assert not panel.is_loaded
 
 def test_data_panel_is_loaded(qtbot, tmp_path):
     file_path = tmp_path / "test.json"

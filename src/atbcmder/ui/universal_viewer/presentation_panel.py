@@ -24,7 +24,7 @@ from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
@@ -548,6 +548,8 @@ class PresentationPanel(BaseViewerPanel):
     SUPPORTED_EXTENSIONS = frozenset({".pptx", ".ppt"})
     REQUIRED_PACKAGES = ["python-pptx"]
 
+    CAPABILITIES = ViewerCapabilities.SEARCH
+
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.filepath: str = ""
@@ -621,11 +623,7 @@ class PresentationPanel(BaseViewerPanel):
         self._zoom_out.activated.connect(self.browser.zoomOut)
 
         self._apply_theme()
-        try:
-            from atbcmder.core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
-            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
+        self.bind_theme(self._on_theme_changed)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()
@@ -975,6 +973,7 @@ class PresentationPanel(BaseViewerPanel):
             self._update_footer_state(0)
 
     def cleanup(self) -> None:
+        super().cleanup()
         self._jump_timer.stop()
         self._current_slide_idx = 1
         self._total_slides = 0

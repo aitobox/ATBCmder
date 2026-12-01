@@ -229,8 +229,9 @@ msgstr "&Konfiguration exportieren..."
 msgid "&Extract Files..."
 msgstr "Dateien entpacken …"
 
-#~ msgid "&File"
-#~ msgstr "&Datei"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Datei"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -403,8 +404,9 @@ msgstr "&Rückgängig machen"
 msgid "&Verify Checksum..."
 msgstr "Prüfsumme &verifizieren …"
 
-#~ msgid "&View"
-#~ msgstr "&Anzeigen"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Anzeigen"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16954,3 +16956,15 @@ msgstr "Prüfsummen berechnen"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Diese Datei im Editor öffnen (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Gehe zu"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Vorschau (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Zurück zur formatierten Vorschau (3)"

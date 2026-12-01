@@ -15,6 +15,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill
+from .theme_subscription import ThemeSubscription
 
 logger = logging.getLogger(__name__)
 
@@ -74,11 +75,8 @@ class PlaylistPopup(QDialog):
 
         self._populate_items()
         self._apply_theme()
-        try:
-            from atbcmder.core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
-            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
+        self._theme_subscription = ThemeSubscription(self)
+        self._theme_subscription.bind(self._on_theme_changed)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()

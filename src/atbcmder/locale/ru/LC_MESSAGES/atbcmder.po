@@ -229,8 +229,9 @@ msgstr "&Экспортировать конфигурацию..."
 msgid "&Extract Files..."
 msgstr "Р&аспаковать..."
 
-#~ msgid "&File"
-#~ msgstr "&Файл"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Файл"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -403,8 +404,9 @@ msgstr "&Отменить"
 msgid "&Verify Checksum..."
 msgstr "Про&верить контрольные суммы..."
 
-#~ msgid "&View"
-#~ msgstr "&Вид"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Вид"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16814,3 +16816,15 @@ msgstr "Вычислить контрольные суммы"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Открыть файл в редакторе (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "П&ереход"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Просмотр (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Вернуться к полноценному просмотру (3)"

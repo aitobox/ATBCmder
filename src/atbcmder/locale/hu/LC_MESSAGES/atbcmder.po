@@ -226,8 +226,9 @@ msgstr "Konfiguráció exportálása(&E)..."
 msgid "&Extract Files..."
 msgstr "Fájlok kibontása..."
 
-#~ msgid "&File"
-#~ msgstr "&Fájl"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Fájl"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -400,8 +401,9 @@ msgstr "&Visszavonás"
 msgid "&Verify Checksum..."
 msgstr "Ellenőrzőösszeg &ellenőrzése..."
 
-#~ msgid "&View"
-#~ msgstr "&Nézet"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Nézet"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16875,3 +16877,15 @@ msgstr "Ellenőrzőösszegek kiszámítása"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Fájl megnyitása a szerkesztőben (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Ugrás"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Előnézet (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Vissza a formázott előnézethez (3)"

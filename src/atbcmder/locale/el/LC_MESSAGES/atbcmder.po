@@ -226,8 +226,9 @@ msgstr "&Εξαγωγή διαμόρφωσης..."
 msgid "&Extract Files..."
 msgstr "Εξαγωγή Αρχείων..."
 
-#~ msgid "&File"
-#~ msgstr "Αρχείο"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "Αρχείο"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -415,8 +416,9 @@ msgstr "&Αναίρεση"
 msgid "&Verify Checksum..."
 msgstr "Επιβεβαίωση αθροίσματος ελέγχου..."
 
-#~ msgid "&View"
-#~ msgstr "Προβολή"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "Προβολή"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16995,3 +16997,15 @@ msgstr "Υπολογισμός αθροισμάτων ελέγχου"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Άνοιγμα αυτού του αρχείου στον επεξεργαστή (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Μετάβαση"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Προεπισκόπηση (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Επιστροφή στην πλήρη προεπισκόπηση (3)"

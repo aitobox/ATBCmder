@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .search_bar import ViewerSearchBar
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -228,6 +228,8 @@ class SpreadsheetPanel(BaseViewerPanel):
     SUPPORTED_EXTENSIONS = frozenset({".csv", ".tsv", ".xlsx", ".xls"})
     REQUIRED_PACKAGES = ["openpyxl"]
     MAX_SEARCH_ROWS: int = 200_000
+
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.EDIT_HANDOFF
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -728,6 +730,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.table_view.scrollTo(idx)
 
     def cleanup(self) -> None:
+        super().cleanup()
         self._disconnect_theme_signal()
         # Close the row iterator before closing the workbook it reads from.
         self._set_model(None)

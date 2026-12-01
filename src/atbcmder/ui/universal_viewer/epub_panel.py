@@ -22,8 +22,9 @@ from PySide6.QtWidgets import (
     QPushButton, QLineEdit, QLabel, QMessageBox, QSlider, QSpinBox,
     QTextBrowser
 )
-from PySide6.QtGui import QStandardItemModel, QStandardItem, QTextDocument
+from PySide6.QtGui import QIcon, QStandardItemModel, QStandardItem, QTextDocument
 from ..overflow_toolbar import OverflowController
+from ..utils import lucide_icon
 from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from atbcmder.core.i18n import safe_tr, tr
@@ -385,11 +386,13 @@ class EpubPanel(BaseViewerPanel):
         tb.setContentsMargins(*insets("xs"))
         tb.setSpacing(space("xs"))
 
-        self.prev_btn = QPushButton("◀")
+        self.prev_btn = QPushButton("")
+        self.prev_btn.setIcon(lucide_icon("chevron-left", 16) or QIcon())
         self.prev_btn.setToolTip(tr("Previous chapter"))
         self.prev_btn.clicked.connect(self._nav_prev)
 
-        self.next_btn = QPushButton("▶")
+        self.next_btn = QPushButton("")
+        self.next_btn.setIcon(lucide_icon("chevron-right", 16) or QIcon())
         self.next_btn.setToolTip(tr("Next chapter"))
         self.next_btn.clicked.connect(self._nav_next)
 
@@ -584,10 +587,8 @@ class EpubPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Save reading progress and release Qt resources."""
-        if not EBOOK_AVAILABLE or not WEBENGINE_AVAILABLE:
-            return
-
-        self._save_current_progress_sync()
+        if EBOOK_AVAILABLE and WEBENGINE_AVAILABLE:
+            self._save_current_progress_sync()
         super().cleanup()
 
     # -----------------------------------------------------------------------
@@ -851,10 +852,12 @@ class SimpleEpubPanel(BaseViewerPanel):
         tb = QHBoxLayout(self._toolbar)
         tb.setContentsMargins(*insets("xs"))
         tb.setSpacing(space("xs"))
-        self.prev_btn = QPushButton("◀")
+        self.prev_btn = QPushButton("")
+        self.prev_btn.setIcon(lucide_icon("chevron-left", 16) or QIcon())
         self.prev_btn.setToolTip(tr("Previous chapter"))
         self.prev_btn.clicked.connect(self._prev_chapter)
-        self.next_btn = QPushButton("▶")
+        self.next_btn = QPushButton("")
+        self.next_btn.setIcon(lucide_icon("chevron-right", 16) or QIcon())
         self.next_btn.setToolTip(tr("Next chapter"))
         self.next_btn.clicked.connect(self._next_chapter)
         self.zoom_out_btn = QPushButton("A-")

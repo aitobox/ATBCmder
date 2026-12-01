@@ -224,8 +224,9 @@ msgstr "&Eksporter konfigurasjon..."
 msgid "&Extract Files..."
 msgstr "&Pakk ut filer..."
 
-#~ msgid "&File"
-#~ msgstr "&Filer"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Filer"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -413,8 +414,9 @@ msgstr "&Angre"
 msgid "&Verify Checksum..."
 msgstr "&Verifisér kontrollsum (fra kontrollsumfil)..."
 
-#~ msgid "&View"
-#~ msgstr "&Visning"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Visning"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -16742,3 +16744,15 @@ msgstr "Beregn kontrollsummer"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Åpne filen i redigeringsprogrammet (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Gå"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Forhåndsvisning (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Bytt tilbake til den formaterte visningen (3)"

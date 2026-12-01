@@ -16912,3 +16912,18 @@ msgstr "Volume (↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "Deze werkmap is te groot voor een voorbeeld (%.0f MB; limiet %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Geopend als alleen-lezen momentopname: deze database gebruikt write-ahead logging in een map waarin je niet kunt schrijven, dus nog niet verwerkte wijzigingen worden niet getoond."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Archief lezen…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Alleen de eerste %d items worden getoond."

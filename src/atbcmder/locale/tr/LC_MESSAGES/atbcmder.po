@@ -16888,3 +16888,18 @@ msgstr "Ses düzeyi (↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "Bu çalışma kitabı önizleme için çok büyük (%.0f MB; sınır %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Salt okunur anlık görüntü olarak açıldı: bu veritabanı yazma izniniz olmayan bir klasörde önceden yazma günlüğü kullanıyor, bu yüzden henüz işlenmemiş değişiklikler gösterilmiyor."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Arşiv okunuyor…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Yalnızca ilk %d öğe gösteriliyor."

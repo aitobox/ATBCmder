@@ -146,7 +146,7 @@ msgstr ""
 msgid "%d files, %d folders"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:555
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:475
 msgid "%d files, %d folders | Total: %s | Packed: %s | %s"
 msgstr ""
 
@@ -209,7 +209,7 @@ msgstr ""
 msgid "%d results via %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:596
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:657
 msgid "%d rows"
 msgstr ""
 
@@ -1609,8 +1609,8 @@ msgstr ""
 msgid "Archive Parameters"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:298
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:306
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:333
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:341
 msgid "Archive file is empty or missing."
 msgstr ""
 
@@ -2220,8 +2220,8 @@ msgstr ""
 msgid "CR (Classic Mac)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:218
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:591
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:251
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:512
 msgid "CRC / Mode"
 msgstr ""
 
@@ -3904,11 +3904,11 @@ msgstr ""
 msgid "Copy Buffer"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:433
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:491
 msgid "Copy Cell Value"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:461
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:519
 msgid "Copy DDL (Schema)"
 msgstr ""
 
@@ -3964,7 +3964,7 @@ msgstr ""
 msgid "Copy Left To Right"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:261
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:294
 msgid "Copy Name"
 msgstr ""
 
@@ -4027,11 +4027,11 @@ msgstr ""
 msgid "Copy Selection"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:437
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:495
 msgid "Copy Selection (TSV)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:267
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:300
 msgid "Copy Size (%s)"
 msgstr ""
 
@@ -4039,7 +4039,7 @@ msgstr ""
 msgid "Copy Tab to Other Panel"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:454
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:512
 msgid "Copy Table Name"
 msgstr ""
 
@@ -4325,7 +4325,7 @@ msgstr ""
 msgid "Could not move to the Trash: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:543
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:604
 msgid "Could not open SQLite database: %s"
 msgstr ""
 
@@ -4375,7 +4375,7 @@ msgstr ""
 msgid "Could not read PPTX presentation: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:333
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:399
 msgid "Could not read archive: %s"
 msgstr ""
 
@@ -4737,12 +4737,12 @@ msgstr ""
 msgid "Data Mode:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:531
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:592
 msgid "Database contains no tables or views."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:498
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:508
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:556
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:566
 msgid "Database file is empty or missing."
 msgstr ""
 
@@ -6156,7 +6156,9 @@ msgstr ""
 msgid "Error loading spreadsheet: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:681
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:726
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:761
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:810
 msgid "Error loading table data: %s"
 msgstr ""
 
@@ -6659,7 +6661,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:314
+#: src/atbcmder/ui/universal_viewer/font_panel.py:318
 msgid "Failed to load font from file."
 msgstr ""
 
@@ -7102,13 +7104,13 @@ msgstr ""
 msgid "Filter failed: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:202
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:583
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:235
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:504
 msgid "Filter files (Ctrl+F)..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:202
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:583
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:235
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:504
 msgid "Filter files (⌘F)..."
 msgstr ""
 
@@ -7140,8 +7142,8 @@ msgstr ""
 msgid "Filter results by name or path; display only, scan scope unchanged"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:249
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:746
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:307
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:879
 msgid "Filter tables..."
 msgstr ""
 
@@ -7472,12 +7474,12 @@ msgid ""
 "s to the macOS Native theme."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:320
+#: src/atbcmder/ui/universal_viewer/font_panel.py:324
 msgid "Font does not contain any valid family names."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:298
-#: src/atbcmder/ui/universal_viewer/font_panel.py:306
+#: src/atbcmder/ui/universal_viewer/font_panel.py:302
+#: src/atbcmder/ui/universal_viewer/font_panel.py:310
 msgid "Font file is empty or missing."
 msgstr ""
 
@@ -7646,8 +7648,8 @@ msgstr ""
 msgid "GB"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:237
-#: src/atbcmder/ui/universal_viewer/font_panel.py:390
+#: src/atbcmder/ui/universal_viewer/font_panel.py:241
+#: src/atbcmder/ui/universal_viewer/font_panel.py:426
 msgid "GLYPH OVERVIEW"
 msgstr ""
 
@@ -8094,8 +8096,8 @@ msgstr ""
 msgid "Hide Main Window"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:479
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:757
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:537
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:890
 msgid "Hide Schema DDL"
 msgstr ""
 
@@ -9039,6 +9041,7 @@ msgstr ""
 #: src/atbcmder/ui/breadcrumb_bar.py:723
 #: src/atbcmder/ui/diff_viewer.py:743
 #: src/atbcmder/ui/diff_viewer.py:1115
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:741
 msgid "Loading…"
 msgstr ""
 
@@ -9573,8 +9576,8 @@ msgid "Model:"
 msgstr ""
 
 #: src/atbcmder/core/fs_entry.py:88
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:217
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:590
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:250
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:511
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Modified"
 msgstr ""
@@ -9839,8 +9842,8 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/status_popup.py:238
 #: src/atbcmder/ui/system_tools/status_popup.py:438
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:60
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:213
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:586
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:246
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:507
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Name"
 msgstr ""
@@ -10157,14 +10160,14 @@ msgstr ""
 msgid "No Bundle Identifier"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:692
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:750
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:821
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:883
 msgid "No Data"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:189
-#: src/atbcmder/ui/universal_viewer/font_panel.py:374
-#: src/atbcmder/ui/universal_viewer/font_panel.py:392
+#: src/atbcmder/ui/universal_viewer/font_panel.py:192
+#: src/atbcmder/ui/universal_viewer/font_panel.py:410
+#: src/atbcmder/ui/universal_viewer/font_panel.py:428
 msgid "No Font Loaded"
 msgstr ""
 
@@ -10198,8 +10201,8 @@ msgstr ""
 msgid "No Subtitles Available"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:268
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:750
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:326
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:883
 msgid "No Table Selected"
 msgstr ""
 
@@ -10926,6 +10929,13 @@ msgstr ""
 msgid "Open with built-in text viewer"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr ""
+
 #: src/atbcmder/core/archive_drivers.py:734
 msgid "Opening encrypted RAR headers needs the cryptography package."
 msgstr ""
@@ -11245,8 +11255,8 @@ msgid ""
 "-downloading)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:215
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:588
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:248
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:509
 msgid "Packed"
 msgstr ""
 
@@ -11694,8 +11704,8 @@ msgstr ""
 msgid "Preview Contents:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:200
-#: src/atbcmder/ui/universal_viewer/font_panel.py:389
+#: src/atbcmder/ui/universal_viewer/font_panel.py:203
+#: src/atbcmder/ui/universal_viewer/font_panel.py:425
 msgid "Preview Text:"
 msgstr ""
 
@@ -12067,8 +12077,8 @@ msgstr ""
 msgid "Random write (4 KiB)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:216
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:589
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:249
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:510
 msgid "Ratio"
 msgstr ""
 
@@ -12111,6 +12121,10 @@ msgstr ""
 #: src/atbcmder/ui/main_window_network.py:58
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
 msgstr ""
 
 #: src/atbcmder/ui/diff_viewer.py:693
@@ -12553,8 +12567,8 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:1779
 #: src/atbcmder/ui/image_editor.py:2745
 #: src/atbcmder/ui/options/page_general.py:202
-#: src/atbcmder/ui/universal_viewer/font_panel.py:208
-#: src/atbcmder/ui/universal_viewer/font_panel.py:387
+#: src/atbcmder/ui/universal_viewer/font_panel.py:212
+#: src/atbcmder/ui/universal_viewer/font_panel.py:423
 #: src/atbcmder/core/commands/dummy_i18n.py:434
 msgid "Reset"
 msgstr ""
@@ -13226,7 +13240,7 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:550
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:470
 msgid "Saved %0.1f%%"
 msgstr ""
 
@@ -13351,8 +13365,8 @@ msgstr ""
 msgid "Scanning: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:303
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:747
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:361
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:880
 msgid "Schema definition (DDL) will appear here."
 msgstr ""
 
@@ -14559,9 +14573,9 @@ msgstr ""
 msgid "Show Right in File Manager"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:276
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:479
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:759
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:334
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:537
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:892
 msgid "Show Schema DDL"
 msgstr ""
 
@@ -14973,6 +14987,10 @@ msgstr ""
 msgid "Showing extracted text preview for legacy format (.ppt)."
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr ""
+
 #: src/atbcmder/ui/audio_player_dialog.py:768
 msgid "Shuffle"
 msgstr ""
@@ -15011,8 +15029,8 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:667
 #: src/atbcmder/ui/system_tools/treemap_widget.py:341
 #: src/atbcmder/ui/system_tools/application_clean_view.py:372
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:214
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:587
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:247
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:508
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Size"
 msgstr ""
@@ -15106,9 +15124,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1053
 #: src/atbcmder/ui/universal_viewer/image_panel.py:505
 #: src/atbcmder/ui/universal_viewer/image_panel.py:626
-#: src/atbcmder/ui/universal_viewer/font_panel.py:302
+#: src/atbcmder/ui/universal_viewer/font_panel.py:306
 #: src/atbcmder/ui/universal_viewer/document_panel.py:501
-#: src/atbcmder/ui/universal_viewer/archive_panel.py:302
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:337
 #: src/atbcmder/ui/universal_viewer/text_panel.py:221
 #: src/atbcmder/ui/universal_viewer/text_panel.py:307
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
@@ -15116,7 +15134,7 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/email_panel.py:553
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:421
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:614
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:503
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:561
 #: src/atbcmder/ui/universal_viewer/data_panel.py:315
 #: src/atbcmder/ui/universal_viewer/data_panel.py:375
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:592
@@ -15620,7 +15638,7 @@ msgstr ""
 msgid "StringToFile"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:383
+#: src/atbcmder/ui/universal_viewer/font_panel.py:419
 msgid "Styles: %s"
 msgstr ""
 
@@ -16056,8 +16074,8 @@ msgstr ""
 msgid "Tab width:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:245
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:745
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:303
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:878
 msgid "Tables & Views"
 msgstr ""
 
@@ -17097,7 +17115,8 @@ msgstr ""
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:388
+#: src/atbcmder/ui/universal_viewer/font_panel.py:207
+#: src/atbcmder/ui/universal_viewer/font_panel.py:424
 msgid "Type here to preview custom text..."
 msgstr ""
 

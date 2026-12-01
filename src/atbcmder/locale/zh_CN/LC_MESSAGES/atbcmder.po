@@ -16428,3 +16428,18 @@ msgstr "音量（↑ / ↓）"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "此工作簿过大，无法预览（%.0f MB，上限 %.0f MB）。"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "已以只读快照方式打开：此数据库在你无写入权限的文件夹中使用预写日志（WAL），尚未合并的更改不会显示。"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "正在读取压缩包…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "仅显示前 %d 项。"

@@ -16899,3 +16899,18 @@ msgstr "Громкость (↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "Книга слишком велика для просмотра (%.0f МБ; предел %.0f МБ)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Открыто как снимок только для чтения: база использует журнал упреждающей записи в папке без прав на запись, поэтому неперенесённые изменения не показаны."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Чтение архива…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Показаны только первые %d записей."

@@ -16966,3 +16966,18 @@ msgstr "Volume (↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "Questa cartella di lavoro è troppo grande per l’anteprima (%.0f MB; limite %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Aperto come istantanea in sola lettura: questo database usa il write-ahead logging in una cartella in cui non puoi scrivere, quindi le modifiche non ancora consolidate non sono visibili."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Lettura dell’archivio…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Vengono mostrate solo le prime %d voci."

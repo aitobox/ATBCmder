@@ -841,11 +841,178 @@ ROWS_375: dict[str, tuple[str, ...]] = {
 }
 
 
+# #376 — archive background listing and SQLite snapshot notice.
+MSGIDS_376: tuple[str, ...] = (
+    'Opened as a read-only snapshot: this database uses write-ahead logging in a folder you cannot write to, so changes not yet checkpointed are not shown.',
+    'Reading archive…',
+    'Showing the first %d entries only.',
+)
+
+ROWS_376: dict[str, tuple[str, ...]] = {
+    "ar": (
+        'فُتحت لقطة للقراءة فقط: تستخدم قاعدة البيانات هذه سجلّ الكتابة المسبقة في مجلد لا يمكنك الكتابة فيه، لذا لا تظهر التغييرات التي لم تُدمج بعد.',
+        'جارٍ قراءة الأرشيف…',
+        'يُعرض أول %d عنصر فقط.',
+    ),
+    "be": (
+        'Адкрыта як здымак толькі для чытання: база выкарыстоўвае журнал папярэдняга запісу ў папцы без правоў на запіс, таму не ўнесеныя змены не паказваюцца.',
+        'Чытанне архіва…',
+        'Паказаны толькі першыя %d запісаў.',
+    ),
+    "bg": (
+        'Отворено като моментна снимка само за четене: базата използва журнал с изпреварващ запис в папка без права за запис, затова неприложените промени не се показват.',
+        'Четене на архива…',
+        'Показани са само първите %d записа.',
+    ),
+    "ca": (
+        'S’ha obert com a instantània de només lectura: aquesta base de dades fa servir registre anticipat en una carpeta on no podeu escriure, així que no es mostren els canvis encara no consolidats.',
+        'S’està llegint l’arxiu…',
+        'Només es mostren les primeres %d entrades.',
+    ),
+    "cs": (
+        'Otevřeno jako snímek jen pro čtení: databáze používá zápis s předstihem ve složce, do které nemůžete zapisovat, takže nezapsané změny se nezobrazí.',
+        'Čtení archivu…',
+        'Zobrazeno je jen prvních %d položek.',
+    ),
+    "da": (
+        'Åbnet som et skrivebeskyttet øjebliksbillede: databasen bruger write-ahead-log i en mappe, du ikke kan skrive i, så ændringer, der endnu ikke er skrevet til databasen, vises ikke.',
+        'Læser arkiv…',
+        'Viser kun de første %d poster.',
+    ),
+    "de": (
+        'Als schreibgeschützte Momentaufnahme geöffnet: Diese Datenbank nutzt Write-Ahead-Logging in einem Ordner ohne Schreibrecht, daher fehlen noch nicht übernommene Änderungen.',
+        'Archiv wird gelesen …',
+        'Es werden nur die ersten %d Einträge angezeigt.',
+    ),
+    "el": (
+        'Άνοιξε ως στιγμιότυπο μόνο για ανάγνωση: η βάση χρησιμοποιεί καταγραφή προεγγραφής σε φάκελο χωρίς δικαίωμα εγγραφής, οπότε δεν εμφανίζονται αλλαγές που δεν έχουν ενσωματωθεί.',
+        'Ανάγνωση αρχείου…',
+        'Εμφανίζονται μόνο οι πρώτες %d εγγραφές.',
+    ),
+    "es": (
+        'Abierta como instantánea de solo lectura: esta base de datos usa registro de escritura anticipada en una carpeta donde no puedes escribir, así que no se muestran los cambios aún no consolidados.',
+        'Leyendo el archivo…',
+        'Solo se muestran las primeras %d entradas.',
+    ),
+    "fr": (
+        'Ouverte en instantané en lecture seule : cette base utilise la journalisation anticipée dans un dossier où vous ne pouvez pas écrire, les modifications non encore intégrées ne sont donc pas affichées.',
+        'Lecture de l’archive…',
+        'Seules les %d premières entrées sont affichées.',
+    ),
+    "hr": (
+        'Otvoreno kao snimka samo za čitanje: baza koristi zapisivanje unaprijed u mapi u koju ne možete pisati, pa se nepohranjene promjene ne prikazuju.',
+        'Čitanje arhive…',
+        'Prikazano je samo prvih %d stavki.',
+    ),
+    "hu": (
+        'Csak olvasható pillanatképként megnyitva: az adatbázis előre írásos naplózást használ egy írásvédett mappában, ezért a még át nem vezetett módosítások nem látszanak.',
+        'Archívum olvasása…',
+        'Csak az első %d elem látható.',
+    ),
+    "it": (
+        'Aperto come istantanea in sola lettura: questo database usa il write-ahead logging in una cartella in cui non puoi scrivere, quindi le modifiche non ancora consolidate non sono visibili.',
+        'Lettura dell’archivio…',
+        'Vengono mostrate solo le prime %d voci.',
+    ),
+    "ja": (
+        '読み取り専用のスナップショットとして開きました：このデータベースは書き込みできないフォルダーでログ先行書き込み（WAL）を使用しているため、未反映の変更は表示されません。',
+        'アーカイブを読み込み中…',
+        '最初の %d 件のみ表示しています。',
+    ),
+    "ko": (
+        '읽기 전용 스냅숏으로 열었습니다. 이 데이터베이스는 쓰기 권한이 없는 폴더에서 WAL(미리 쓰기 로그)을 사용하므로 아직 반영되지 않은 변경 사항은 표시되지 않습니다.',
+        '아카이브 읽는 중…',
+        '처음 %d개 항목만 표시합니다.',
+    ),
+    "nb": (
+        'Åpnet som et skrivebeskyttet øyeblikksbilde: databasen bruker write-ahead-logg i en mappe du ikke kan skrive til, så endringer som ikke er overført ennå, vises ikke.',
+        'Leser arkiv …',
+        'Viser bare de første %d oppføringene.',
+    ),
+    "nl": (
+        'Geopend als alleen-lezen momentopname: deze database gebruikt write-ahead logging in een map waarin je niet kunt schrijven, dus nog niet verwerkte wijzigingen worden niet getoond.',
+        'Archief lezen…',
+        'Alleen de eerste %d items worden getoond.',
+    ),
+    "nn": (
+        'Opna som eit skriveverna augneblinksbilete: databasen brukar write-ahead-logg i ei mappe du ikkje kan skrive til, så endringar som ikkje er overførte enno, blir ikkje viste.',
+        'Les arkiv …',
+        'Viser berre dei første %d oppføringane.',
+    ),
+    "pl": (
+        'Otwarto jako migawkę tylko do odczytu: baza używa dziennika zapisu z wyprzedzeniem w folderze bez prawa zapisu, więc niezatwierdzone zmiany nie są widoczne.',
+        'Odczytywanie archiwum…',
+        'Wyświetlono tylko pierwsze %d pozycji.',
+    ),
+    "pt": (
+        'Aberta como instantâneo só de leitura: esta base de dados usa registo de escrita antecipada numa pasta onde não pode escrever, pelo que as alterações ainda não consolidadas não são mostradas.',
+        'A ler o arquivo…',
+        'A mostrar apenas as primeiras %d entradas.',
+    ),
+    "pt_BR": (
+        'Aberto como instantâneo somente leitura: este banco de dados usa registro de gravação antecipada em uma pasta onde você não pode gravar, então alterações ainda não consolidadas não aparecem.',
+        'Lendo o arquivo…',
+        'Mostrando apenas as primeiras %d entradas.',
+    ),
+    "ro": (
+        'Deschisă ca instantaneu doar în citire: baza de date folosește jurnalizare anticipată într-un dosar în care nu poți scrie, deci modificările neconsolidate nu apar.',
+        'Se citește arhiva…',
+        'Se afișează doar primele %d intrări.',
+    ),
+    "ru": (
+        'Открыто как снимок только для чтения: база использует журнал упреждающей записи в папке без прав на запись, поэтому неперенесённые изменения не показаны.',
+        'Чтение архива…',
+        'Показаны только первые %d записей.',
+    ),
+    "sk": (
+        'Otvorené ako snímka len na čítanie: databáza používa zápis vopred v priečinku, do ktorého nemôžete zapisovať, preto sa nezapísané zmeny nezobrazia.',
+        'Čítanie archívu…',
+        'Zobrazuje sa len prvých %d položiek.',
+    ),
+    "sl": (
+        'Odprto kot posnetek samo za branje: zbirka uporablja dnevnik vnaprejšnjega pisanja v mapi, kamor ne morete pisati, zato neprenesenih sprememb ni videti.',
+        'Branje arhiva …',
+        'Prikazanih je le prvih %d vnosov.',
+    ),
+    "sr": (
+        'Отворено као снимак само за читање: база користи унапред вођени дневник у фасцикли у коју не можете да пишете, па се непренете измене не приказују.',
+        'Читање архиве…',
+        'Приказано је само првих %d ставки.',
+    ),
+    "sr@latin": (
+        'Otvoreno kao snimak samo za čitanje: baza koristi unapred vođeni dnevnik u fascikli u koju ne možete da pišete, pa se neprenete izmene ne prikazuju.',
+        'Čitanje arhive…',
+        'Prikazano je samo prvih %d stavki.',
+    ),
+    "tr": (
+        'Salt okunur anlık görüntü olarak açıldı: bu veritabanı yazma izniniz olmayan bir klasörde önceden yazma günlüğü kullanıyor, bu yüzden henüz işlenmemiş değişiklikler gösterilmiyor.',
+        'Arşiv okunuyor…',
+        'Yalnızca ilk %d öğe gösteriliyor.',
+    ),
+    "uk": (
+        'Відкрито як знімок лише для читання: база використовує журнал попереднього запису в теці без прав на запис, тому неперенесені зміни не показано.',
+        'Читання архіву…',
+        'Показано лише перші %d записів.',
+    ),
+    "zh_CN": (
+        '已以只读快照方式打开：此数据库在你无写入权限的文件夹中使用预写日志（WAL），尚未合并的更改不会显示。',
+        '正在读取压缩包…',
+        '仅显示前 %d 项。',
+    ),
+    "zh_TW": (
+        '已以唯讀快照方式開啟：此資料庫在你無寫入權限的資料夾中使用預寫日誌（WAL），尚未合併的變更不會顯示。',
+        '正在讀取壓縮檔…',
+        '僅顯示前 %d 項。',
+    ),
+}
+
+
 BATCHES: tuple[tuple[tuple[str, ...], dict[str, tuple[str, ...]]], ...] = (
     (MSGIDS_371, ROWS_371),
     (MSGIDS_373, ROWS_373),
     (MSGIDS_374, ROWS_374),
     (MSGIDS_375, ROWS_375),
+    (MSGIDS_376, ROWS_376),
 )
 
 

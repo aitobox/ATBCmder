@@ -16974,3 +16974,18 @@ msgstr "Volum (↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "Registrul este prea mare pentru previzualizare (%.0f MB; limită %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Deschisă ca instantaneu doar în citire: baza de date folosește jurnalizare anticipată într-un dosar în care nu poți scrie, deci modificările neconsolidate nu apar."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Se citește arhiva…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Se afișează doar primele %d intrări."

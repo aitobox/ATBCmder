@@ -16993,3 +16993,18 @@ msgstr "Volum (↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "Aquest llibre és massa gran per previsualitzar-lo (%.0f MB; límit %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "S’ha obert com a instantània de només lectura: aquesta base de dades fa servir registre anticipat en una carpeta on no podeu escriure, així que no es mostren els canvis encara no consolidats."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "S’està llegint l’arxiu…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Només es mostren les primeres %d entrades."

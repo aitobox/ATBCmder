@@ -111,7 +111,7 @@ IMAGE_EDITABLE_EXTENSIONS: frozenset[str] = frozenset({
 })
 # Matches ArchiveInspectorPanel; other archive types fall back to the system app.
 ARCHIVE_EXTENSIONS: frozenset[str] = frozenset({
-    ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".7z", ".rar",
+    ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".lzma", ".7z", ".rar",
     ".whl", ".jar", ".apk",
 })
 
@@ -185,7 +185,7 @@ KNOWN_BINARY_EXTENSIONS: frozenset[str] = frozenset({
     ".dmg", ".pkg", ".app", ".exe", ".msi", ".deb", ".rpm", ".ipa",
     ".iso", ".img", ".vdi", ".vmdk", ".qcow2",
     ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyc", ".pyd",
-    ".zst", ".lz4", ".lzma", ".cab", ".cpio",
+    ".zst", ".lz4", ".cab", ".cpio",
     ".pages", ".numbers", ".key", ".vsd", ".sketch", ".ai", ".blend", ".max", ".3ds",
     ".eot",
 })

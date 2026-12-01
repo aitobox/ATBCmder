@@ -16903,3 +16903,18 @@ msgstr "Hlasitosť (↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "Zošit je na náhľad príliš veľký (%.0f MB; limit %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Otvorené ako snímka len na čítanie: databáza používa zápis vopred v priečinku, do ktorého nemôžete zapisovať, preto sa nezapísané zmeny nezobrazia."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Čítanie archívu…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Zobrazuje sa len prvých %d položiek."

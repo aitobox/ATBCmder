@@ -16,7 +16,6 @@ from PySide6.QtCore import QEvent, QThread, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QApplication
 
-import atbcmder.ui.universal_viewer.archive_panel as archive_panel_mod
 from atbcmder.core.i18n import change_language, safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from tests.viewer._palettes import create_dark_palette, create_light_palette
@@ -130,7 +129,8 @@ def test_p1_119_archive_driver_delegation_and_fifo_guard(
         def close(self) -> None:
             closed.append(True)
 
-    monkeypatch.setattr(archive_panel_mod, "get_driver", lambda _p: _FakeDriver)
+    from atbcmder.ui.universal_viewer import archive_listing
+    monkeypatch.setattr(archive_listing, "get_driver", lambda _p: _FakeDriver)
 
     custom_arc = tmp_path / "sample.cab"
     custom_arc.write_bytes(b"custom")

@@ -1,21 +1,15 @@
 """ArchiveInspectorPanel — Fast archive manifest and compression summary viewer."""
 from __future__ import annotations
 
-import bz2
-import datetime
-import gzip
 import logging
-import lzma
 import os
 import stat
-import struct
 import sys
-import tarfile
+import threading
 import warnings
-import zipfile
 from typing import Optional
 
-from PySide6.QtCore import QEvent, Qt
+from PySide6.QtCore import QEvent, QObject, QRunnable, QThreadPool, Qt, Signal
 from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
@@ -31,13 +25,48 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.archive_drivers import decode_tar_filename, decode_zip_filename, get_driver
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .archive_listing import (
+    MAX_ENTRIES as MAX_LISTED_ENTRIES,
+    SUPPORTED_EXTENSIONS as LISTABLE_EXTENSIONS,
+    ArchiveListing,
+    ListingCancelled,
+    list_archive,
+)
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
+
+
+class _ListingSignals(QObject):
+    finished = Signal(int, object)  # generation, ArchiveListing
+    failed = Signal(int, str)       # generation, message
+
+
+class _ListingRunnable(QRunnable):
+    """Lists an archive on a pool thread; stops early when *cancel* is set."""
+
+    def __init__(self, filepath: str, generation: int, cancel: threading.Event, max_entries: int) -> None:
+        super().__init__()
+        self.signals = _ListingSignals()
+        self._filepath = filepath
+        self._generation = generation
+        self._cancel = cancel
+        self._max_entries = max_entries
+
+    def run(self) -> None:
+        try:
+            listing = list_archive(self._filepath, cancelled=self._cancel.is_set,
+                                   max_entries=self._max_entries)
+        except ListingCancelled:
+            return
+        except Exception as exc:  # Reported to the panel as an inline error.
+            self.signals.failed.emit(self._generation, str(exc))
+            return
+        if not self._cancel.is_set():
+            self.signals.finished.emit(self._generation, listing)
 
 
 def _format_size(size_bytes: int) -> str:
@@ -73,13 +102,12 @@ class ArchiveTreeWidgetItem(QTreeWidgetItem):
 class ArchiveInspectorPanel(BaseViewerPanel):
     """Panel displaying archive manifest, compression ratios, and directory structure."""
 
-    SUPPORTED_EXTENSIONS = frozenset({
-        ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".7z", ".rar", ".whl", ".jar", ".apk"
-    })
-    _ZIP_EXTENSIONS = frozenset({".zip", ".whl", ".jar", ".apk"})
-    _TAR_EXTENSIONS = frozenset({".tar", ".tgz", ".tbz2", ".txz"})
-    _SINGLE_STREAM_EXTENSIONS = frozenset({".gz", ".bz2", ".xz"})
-    _TAR_COMPOUND_SUFFIXES = (".tar.gz", ".tar.bz2", ".tar.xz")
+    SUPPORTED_EXTENSIONS = LISTABLE_EXTENSIONS
+    #: Archives up to this size are listed synchronously; larger ones (and
+    #: compressed tarballs that must be decompressed to list) use a worker.
+    SYNC_LIST_LIMIT: int = 1024 * 1024
+    #: Most entries shown for one archive.
+    MAX_ENTRIES: int = MAX_LISTED_ENTRIES
 
     CAPABILITIES = ViewerCapabilities.SEARCH
 
@@ -89,6 +117,11 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
         self._entries: list[tuple[str, int, int, str, str, bool]] = []
         self._all_items: list[QTreeWidgetItem] = []
+        self._truncated: bool = False
+        self._listing_generation: int = 0
+        self._listing_cancel: Optional[threading.Event] = None
+        # Signal objects of running jobs, kept alive until they report back.
+        self._listing_signals: dict[int, QObject] = {}
         self._summary_stats: Optional[tuple[int, int, int, int]] = None
         self._updating_theme: bool = False
         self._theme_connected: bool = False
@@ -282,6 +315,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         self._connect_theme_signal()
+        self._cancel_listing()
         self.filepath = filepath
         self._is_loaded = True
         self.error_banner.hide()
@@ -289,6 +323,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._entries.clear()
         self._all_items.clear()
         self._summary_stats = None
+        self._truncated = False
         self.summary_stats_label.setText("")
         self.format_badge.setText("")
 
@@ -307,183 +342,68 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             return
 
         ext = os.path.splitext(filepath)[1].lower()
-        lower_name = os.path.basename(filepath).lower()
-        file_size = st.st_size
-
-        try:
-            if ext in self._ZIP_EXTENSIONS:
-                self._load_zip(filepath)
-            elif ext == ".7z":
-                self._load_7z(filepath)
-            elif ext == ".rar":
-                self._load_rar(filepath)
-            elif ext in self._TAR_EXTENSIONS or lower_name.endswith(self._TAR_COMPOUND_SUFFIXES):
-                self._load_tar(filepath, allow_single_stream=False)
-            elif ext in self._SINGLE_STREAM_EXTENSIONS:
-                self._load_tar(filepath, allow_single_stream=True)
-            else:
-                self._load_via_driver(filepath, ext)
-
-            self._populate_tree(file_size, ext)
-        except Exception as e:
-            _log.warning("Failed to inspect archive %s: %s", filepath, e)
-            self.format_badge.setText(ext.upper().replace(".", "") or "-")
-            self.summary_stats_label.setText("")
-            self._summary_stats = None
-            self._show_error(safe_tr("Could not read archive: %s", str(e)))
-
-    def _load_via_driver(self, filepath: str, ext: str) -> None:
-        """Delegate supported archive formats to archive_drivers or fail cleanly on unsupported ones."""
-        try:
-            driver_cls = get_driver(filepath)
-        except ValueError as exc:
-            raise ValueError(f"{exc} ({ext or os.path.basename(filepath)})") from exc
-        driver = driver_cls(filepath, "r")
-        try:
-            for member in driver.get_members():
-                dt = (
-                    datetime.datetime.fromtimestamp(member.mtime).strftime("%Y-%m-%d %H:%M:%S")
-                    if member.mtime > 0
-                    else "-"
-                )
-                self._entries.append((
-                    member.name,
-                    member.size,
-                    member.size,
-                    dt,
-                    "-",
-                    member.is_dir,
-                ))
-        finally:
-            driver.close()
-
-    def _load_zip(self, filepath: str) -> None:
-        with zipfile.ZipFile(filepath, "r") as zf:
-            for info in zf.infolist():
-                is_dir = info.is_dir()
-                try:
-                    dt = datetime.datetime(*info.date_time).strftime("%Y-%m-%d %H:%M:%S")
-                except Exception:
-                    dt = "-"
-                crc_str = f"{info.CRC:08X}" if info.CRC else "-"
-                filename = decode_zip_filename(info)
-                self._entries.append((
-                    filename,
-                    info.file_size,
-                    info.compress_size,
-                    dt,
-                    crc_str,
-                    is_dir,
-                ))
-
-    def _load_tar(self, filepath: str, *, allow_single_stream: bool = False) -> None:
-        try:
-            with tarfile.open(filepath, "r:*", encoding="utf-8", errors="surrogateescape") as tf:
-                for member in tf.getmembers():
-                    is_dir = member.isdir()
-                    try:
-                        dt = datetime.datetime.fromtimestamp(member.mtime).strftime("%Y-%m-%d %H:%M:%S")
-                    except Exception:
-                        dt = "-"
-                    mode_str = oct(member.mode)[-4:]
-                    member_name = decode_tar_filename(member.name)
-                    self._entries.append((
-                        member_name,
-                        member.size,
-                        member.size,  # TAR members are uncompressed within container
-                        dt,
-                        mode_str,
-                        is_dir,
-                    ))
-        except (tarfile.ReadError, tarfile.CompressionError):
-            if not allow_single_stream:
-                raise
-            self._load_single_compressed(filepath)
-
-    def _load_single_compressed(self, filepath: str) -> None:
-        ext = os.path.splitext(filepath)[1].lower()
-        if ext not in self._SINGLE_STREAM_EXTENSIONS:
-            raise ValueError(f"Unsupported single-stream format: {ext or os.path.basename(filepath)}")
-
-        packed_size = os.path.getsize(filepath)
-        try:
-            dt = datetime.datetime.fromtimestamp(os.path.getmtime(filepath)).strftime("%Y-%m-%d %H:%M:%S")
-        except Exception:
-            dt = "-"
-
-        uncompressed_size = packed_size
-        inner_name = os.path.basename(filepath)
-        if inner_name.lower().endswith(ext):
-            inner_name = inner_name[:-len(ext)]
-
-        if ext == ".gz":
-            with gzip.open(filepath, "rb") as gf:
-                gf.read(1)
+        self.format_badge.setText(ext.upper().replace(".", "") or "-")
+        if st.st_size <= self.SYNC_LIST_LIMIT:
+            # Small archives list instantly; no "reading" flicker.
             try:
-                with open(filepath, "rb") as raw:
-                    if packed_size >= 4:
-                        raw.seek(-4, os.SEEK_END)
-                        uncompressed_size = struct.unpack("<I", raw.read(4))[0]
-            except OSError:
-                uncompressed_size = packed_size
-        elif ext == ".bz2":
-            with bz2.open(filepath, "rb") as bf:
-                bf.read(1)
-        elif ext == ".xz":
-            with lzma.open(filepath, "rb") as xf:
-                xf.read(1)
+                listing = list_archive(filepath, max_entries=self.MAX_ENTRIES)
+            except Exception as exc:
+                self._on_listing_failed(self._listing_generation, filepath, str(exc))
+                return
+            self._show_listing(listing, st.st_size, ext)
+            return
 
-        self._entries.append((
-            inner_name,
-            uncompressed_size,
-            packed_size,
-            dt,
-            "-",
-            False,
-        ))
+        self._listing_generation += 1
+        generation = self._listing_generation
+        cancel_flag = threading.Event()
+        self._listing_cancel = cancel_flag
+        job = _ListingRunnable(filepath, generation, cancel_flag, self.MAX_ENTRIES)
+        job.signals.finished.connect(
+            lambda gen, listing, size=st.st_size, ext=ext: self._on_listing_finished(gen, listing, size, ext),
+            Qt.ConnectionType.QueuedConnection,
+        )
+        job.signals.failed.connect(
+            lambda gen, message, path=filepath: self._on_listing_failed(gen, path, message),
+            Qt.ConnectionType.QueuedConnection,
+        )
+        self._listing_signals[generation] = job.signals
+        self.summary_stats_label.setText(tr("Reading archive…"))
+        QThreadPool.globalInstance().start(job)
 
-    def _load_7z(self, filepath: str) -> None:
-        import py7zr
+    @property
+    def is_listing(self) -> bool:
+        """True while a background listing is running."""
+        return self._listing_cancel is not None and not self._listing_cancel.is_set()
 
-        with py7zr.SevenZipFile(filepath, "r") as sz:
-            for f in sz.list():
-                is_dir = f.is_directory
-                dt = f.creationtime.strftime("%Y-%m-%d %H:%M:%S") if f.creationtime else "-"
-                crc_str = f"{f.crc32:08X}" if f.crc32 else "-"
-                self._entries.append((
-                    f.filename,
-                    f.uncompressed or 0,
-                    f.compressed or 0,
-                    dt,
-                    crc_str,
-                    is_dir,
-                ))
+    def _cancel_listing(self) -> None:
+        if self._listing_cancel is not None:
+            self._listing_cancel.set()
+            self._listing_cancel = None
+        self._listing_generation += 1
 
-    def _load_rar(self, filepath: str) -> None:
-        from atbcmder.core.archive_drivers import RarDriver
+    def _on_listing_finished(self, generation: int, listing: object, size: int, ext: str) -> None:
+        self._listing_signals.pop(generation, None)
+        if generation != self._listing_generation or not isinstance(listing, ArchiveListing):
+            return  # superseded by a newer load or cleanup
+        self._listing_cancel = None
+        self._show_listing(listing, size, ext)
 
-        driver = RarDriver(filepath, "r")
-        try:
-            for member in driver.get_members():
-                packed, crc, encrypted = driver.member_details(member)
-                dt = (
-                    datetime.datetime.fromtimestamp(member.mtime).strftime("%Y-%m-%d %H:%M:%S")
-                    if member.mtime > 0
-                    else "-"
-                )
-                crc_str = f"{crc:08X}" if crc and not member.is_dir else "-"
-                if encrypted:
-                    crc_str = f"🔒 {crc_str}"
-                self._entries.append((
-                    member.name.rstrip("/"),
-                    member.size,
-                    0 if member.is_dir else packed,
-                    dt,
-                    crc_str,
-                    member.is_dir,
-                ))
-        finally:
-            driver.close()
+    def _on_listing_failed(self, generation: int, filepath: str, message: str) -> None:
+        self._listing_signals.pop(generation, None)
+        if generation != self._listing_generation:
+            return
+        self._listing_cancel = None
+        _log.warning("Failed to inspect archive %s: %s", filepath, message)
+        self.summary_stats_label.setText("")
+        self._summary_stats = None
+        self._show_error(safe_tr("Could not read archive: %s", message))
+
+    def _show_listing(self, listing: ArchiveListing, size: int, ext: str) -> None:
+        self._entries = list(listing.entries)
+        self._truncated = listing.truncated
+        self._populate_tree(size, ext)
+        if listing.truncated:
+            self._show_error(safe_tr("Showing the first %d entries only.", self.MAX_ENTRIES))
 
     def _populate_tree(self, archive_file_size: int, ext: str) -> None:
         total_uncompressed = 0
@@ -570,6 +490,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         super().cleanup()
+        self._cancel_listing()
         self._disconnect_theme_signal()
         self.filter_edit.clear()
         self.tree.clear()

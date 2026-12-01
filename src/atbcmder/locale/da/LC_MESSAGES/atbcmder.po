@@ -16830,3 +16830,18 @@ msgstr "Lydstyrke (↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "Projektmappen er for stor til forhåndsvisning (%.0f MB; grænse %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Åbnet som et skrivebeskyttet øjebliksbillede: databasen bruger write-ahead-log i en mappe, du ikke kan skrive i, så ændringer, der endnu ikke er skrevet til databasen, vises ikke."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Læser arkiv…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Viser kun de første %d poster."

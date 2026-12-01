@@ -7,7 +7,7 @@ import stat
 import warnings
 from typing import Optional
 
-from PySide6.QtCore import QEvent
+from PySide6.QtCore import QByteArray, QEvent
 from PySide6.QtGui import QFont, QFontDatabase, QPalette
 from PySide6.QtWidgets import (
     QApplication,
@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .font_woff import WoffError, woff_to_sfnt
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
@@ -46,6 +47,8 @@ class FontPanel(BaseViewerPanel):
     """Panel providing live typography preview, waterfalls, and glyph sets for font files."""
 
     SUPPORTED_EXTENSIONS = frozenset({".ttf", ".otf", ".woff", ".woff2", ".ttc"})
+    #: Largest font file read into memory for WOFF conversion.
+    MAX_FONT_BYTES: int = 64 * 1024 * 1024
 
     CAPABILITIES = ViewerCapabilities.ZOOM
 
@@ -201,6 +204,7 @@ class FontPanel(BaseViewerPanel):
         input_row.addWidget(self.input_lbl)
 
         self.preview_input = QLineEdit(self.header_frame)
+        self.preview_input.setPlaceholderText(tr("Type here to preview custom text..."))
         self.preview_input.setText(DEFAULT_PREVIEW_TEXT)
         self.preview_input.setClearButtonEnabled(True)
         input_row.addWidget(self.preview_input, 1)
@@ -309,7 +313,7 @@ class FontPanel(BaseViewerPanel):
         file_size = st.st_size
         ext = os.path.splitext(filepath)[1].upper().replace(".", "")
 
-        font_id = QFontDatabase.addApplicationFont(filepath)
+        font_id = self._register_font(filepath)
         if font_id < 0:
             self._show_error(tr("Failed to load font from file."))
             return
@@ -339,6 +343,25 @@ class FontPanel(BaseViewerPanel):
             wf_font = QFont(family_name, size)
             lbl.setFont(wf_font)
 
+    def _register_font(self, filepath: str) -> int:
+        """Register the font with Qt; WOFF 1.0 is unpacked in memory first."""
+        if filepath.lower().endswith(".woff"):
+            try:
+                with open(filepath, "rb") as fh:
+                    raw = fh.read(self.MAX_FONT_BYTES + 1)
+                if len(raw) > self.MAX_FONT_BYTES:
+                    return -1
+                return QFontDatabase.addApplicationFontFromData(QByteArray(woff_to_sfnt(raw)))
+            except (OSError, WoffError) as exc:
+                _log.debug("WOFF conversion failed for %s: %s", filepath, exc)
+                return -1
+        return QFontDatabase.addApplicationFont(filepath)
+
+    def _sync_waterfall_tags(self) -> None:
+        """Keep the "N pt" captions equal to the size each sample is drawn at."""
+        for tag, (_size, lbl) in zip(self._waterfall_tags, self._waterfall_labels, strict=False):
+            tag.setText(f"{lbl.font().pointSize()} pt")
+
     def show_search_bar(self) -> None:
         self.preview_input.setFocus()
         self.preview_input.selectAll()
@@ -348,17 +371,20 @@ class FontPanel(BaseViewerPanel):
             font = lbl.font()
             font.setPointSize(min(96, font.pointSize() + 2))
             lbl.setFont(font)
+        self._sync_waterfall_tags()
 
     def zoom_out(self) -> None:
         for _size, lbl in self._waterfall_labels:
             font = lbl.font()
             font.setPointSize(max(8, font.pointSize() - 2))
             lbl.setFont(font)
+        self._sync_waterfall_tags()
 
     def reset_zoom(self) -> None:
         if self._font_family:
             for size, lbl in self._waterfall_labels:
                 lbl.setFont(QFont(self._font_family, size))
+        self._sync_waterfall_tags()
 
     def cleanup(self) -> None:
         super().cleanup()
@@ -370,6 +396,16 @@ class FontPanel(BaseViewerPanel):
                 _log.debug("Failed to remove application font %s: %s", self._font_id, exc)
             self._font_id = -1
             self._font_family = ""
+
+        # Drop every QFont that still names the unregistered family.
+        default_font = self.font()
+        for lbl in (self.alpha_upper, self.alpha_lower, self.alpha_num):
+            lbl.setFont(default_font)
+        for size, lbl in self._waterfall_labels:
+            sized = QFont(default_font)
+            sized.setPointSize(size)
+            lbl.setFont(sized)
+        self._sync_waterfall_tags()
 
         self.font_title_label.setText(tr("No Font Loaded"))
         self._font_info = None

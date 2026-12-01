@@ -16414,3 +16414,18 @@ msgstr "음량(↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "통합 문서가 너무 커서 미리 볼 수 없습니다(%.0f MB, 한도 %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "읽기 전용 스냅숏으로 열었습니다. 이 데이터베이스는 쓰기 권한이 없는 폴더에서 WAL(미리 쓰기 로그)을 사용하므로 아직 반영되지 않은 변경 사항은 표시되지 않습니다."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "아카이브 읽는 중…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "처음 %d개 항목만 표시합니다."

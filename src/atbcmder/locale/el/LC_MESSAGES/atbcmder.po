@@ -17080,3 +17080,18 @@ msgstr "Ένταση (↑ / ↓)"
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr "Το βιβλίο εργασίας είναι πολύ μεγάλο για προεπισκόπηση (%.0f MB· όριο %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Άνοιξε ως στιγμιότυπο μόνο για ανάγνωση: η βάση χρησιμοποιεί καταγραφή προεγγραφής σε φάκελο χωρίς δικαίωμα εγγραφής, οπότε δεν εμφανίζονται αλλαγές που δεν έχουν ενσωματωθεί."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Ανάγνωση αρχείου…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Εμφανίζονται μόνο οι πρώτες %d εγγραφές."

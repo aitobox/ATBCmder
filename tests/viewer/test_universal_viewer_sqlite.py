@@ -179,3 +179,96 @@ def test_sqlite_copy_and_retranslate(tmp_path, qapp: QApplication):
     panel.cleanup()
     panel.deleteLater()
 
+
+
+# ---------------------------------------------------------------------------
+# Read-only hardening, WAL snapshot fallback, async table loads
+# ---------------------------------------------------------------------------
+
+def _make_db(path, *, wal: bool = False) -> None:
+    conn = sqlite3.connect(str(path))
+    if wal:
+        conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("CREATE TABLE items (id INTEGER, name TEXT)")
+    conn.executemany("INSERT INTO items VALUES (?, ?)", [(i, f"n{i}") for i in range(5)])
+    conn.execute("CREATE TABLE other (x INTEGER)")
+    conn.commit()
+    conn.close()
+
+
+def test_read_only_connection_refuses_writes(tmp_path):
+    import pytest
+    from atbcmder.ui.universal_viewer.sqlite_readonly import open_read_only
+    db = tmp_path / "a.db"
+    _make_db(db)
+    opened = open_read_only(str(db))
+    conn = opened.connection
+    assert not opened.snapshot
+    assert conn.execute("SELECT count(*) FROM items").fetchone()[0] == 5
+    for statement in ("DELETE FROM items", "DROP TABLE items",
+                      "CREATE TABLE evil (x)", "ATTACH DATABASE ':memory:' AS m",
+                      "PRAGMA query_only = OFF"):
+        with pytest.raises(sqlite3.DatabaseError):
+            conn.execute(statement)
+    conn.close()
+    assert sqlite3.connect(str(db)).execute("SELECT count(*) FROM items").fetchone()[0] == 5
+
+
+def test_wal_database_in_read_only_folder_opens_as_snapshot(tmp_path, qtbot):
+    from atbcmder.ui.universal_viewer.sqlite_readonly import open_read_only
+    folder = tmp_path / "ro"
+    folder.mkdir()
+    db = folder / "wal.db"
+    _make_db(db, wal=True)
+    for leftover in (folder / "wal.db-wal", folder / "wal.db-shm"):
+        if leftover.exists():
+            leftover.unlink()
+    folder.chmod(0o555)
+    try:
+        opened = open_read_only(str(db))
+        assert opened.snapshot
+        assert opened.connection.execute("SELECT count(*) FROM items").fetchone()[0] == 5
+        opened.connection.close()
+
+        panel = SqlitePanel()
+        qtbot.addWidget(panel)
+        panel.load(str(db))
+        assert panel.error_banner.isHidden(), panel.error_label.text()
+        assert not panel.notice_label.isHidden()
+        panel.cleanup()
+        assert panel.notice_label.isHidden()
+    finally:
+        folder.chmod(0o755)
+
+
+def test_table_switch_clears_stale_error(tmp_path, qtbot):
+    db = tmp_path / "a.db"
+    _make_db(db)
+    panel = SqlitePanel()
+    qtbot.addWidget(panel)
+    panel.load(str(db))
+    panel._show_error("old failure")
+    assert not panel.error_banner.isHidden()
+    panel._switch_to_table("other")
+    assert panel.error_banner.isHidden()
+    panel.cleanup()
+
+
+def test_large_databases_load_tables_in_background(tmp_path, qtbot, monkeypatch):
+    db = tmp_path / "a.db"
+    _make_db(db)
+    monkeypatch.setattr(SqlitePanel, "ASYNC_TABLE_LOAD_SIZE", 0)
+    panel = SqlitePanel()
+    qtbot.addWidget(panel)
+    panel.load(str(db))
+    qtbot.waitUntil(lambda: panel.table_view.model() is not None
+                    and panel.table_view.model().rowCount() == 5, timeout=5000)
+    assert panel._table_conn is not None
+    # A superseded load never replaces the current table.
+    panel._switch_to_table("other")
+    panel._switch_to_table("items")
+    qtbot.waitUntil(lambda: not panel._table_jobs, timeout=5000)
+    assert panel._current_table == "items"
+    assert panel.table_view.model().rowCount() == 5
+    panel.cleanup()
+    assert panel._table_conn is None

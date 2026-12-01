@@ -240,3 +240,67 @@ def test_archive_panel_rar_marks_encrypted_members(qapp: QApplication):
     panel.load(str(RAR_FIXTURES_DIR / "rar5-psw.rar"))
     assert panel.error_banner.isHidden()
     assert all("🔒" in panel.tree.topLevelItem(i).text(5) for i in range(panel.tree.topLevelItemCount()))
+
+
+# ---------------------------------------------------------------------------
+# Background listing, entry cap, .lzma and true single-stream sizes
+# ---------------------------------------------------------------------------
+
+def test_lzma_and_bz2_report_true_uncompressed_size(tmp_path):
+    import bz2
+    import lzma
+    from atbcmder.ui.universal_viewer.archive_listing import list_archive
+    payload = b"abc" * 100_000
+    (tmp_path / "data.lzma").write_bytes(lzma.compress(payload, format=lzma.FORMAT_ALONE))
+    (tmp_path / "data.bz2").write_bytes(bz2.compress(payload))
+    (tmp_path / "data.xz").write_bytes(lzma.compress(payload))
+    for name in ("data.lzma", "data.bz2", "data.xz"):
+        listing = list_archive(str(tmp_path / name))
+        (entry,) = listing.entries
+        assert entry[0] == "data"
+        assert entry[1] == len(payload)
+        assert entry[2] < len(payload)
+
+
+def test_lzma_routes_to_archive_panel(tmp_path):
+    from atbcmder.core.file_type_registry import PanelId, panel_for_extension
+    assert panel_for_extension(".lzma") is PanelId.ARCHIVE
+
+
+def test_listing_honours_cap_and_cancellation(tmp_path):
+    import pytest
+    import zipfile
+    from atbcmder.ui.universal_viewer.archive_listing import ListingCancelled, list_archive
+    zpath = tmp_path / "many.zip"
+    with zipfile.ZipFile(zpath, "w") as zf:
+        for i in range(50):
+            zf.writestr(f"f{i}.txt", "x")
+    capped = list_archive(str(zpath), max_entries=10)
+    assert len(capped.entries) == 10 and capped.truncated
+    with pytest.raises(ListingCancelled):
+        list_archive(str(zpath), cancelled=lambda: True)
+
+
+def test_large_tar_gz_lists_in_background(tmp_path, qtbot, monkeypatch):
+    import io
+    import tarfile
+    tpath = tmp_path / "big.tar.gz"
+    with tarfile.open(tpath, "w:gz") as tf:
+        for i in range(20):
+            data = b"y" * 100
+            info = tarfile.TarInfo(f"dir/file{i}.txt")
+            info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+    monkeypatch.setattr(ArchiveInspectorPanel, "SYNC_LIST_LIMIT", 0)
+    panel = ArchiveInspectorPanel()
+    qtbot.addWidget(panel)
+    panel.load(str(tpath))
+    assert panel.tree.topLevelItemCount() == 0  # GUI thread returned immediately
+    qtbot.waitUntil(lambda: panel.tree.topLevelItemCount() == 20, timeout=5000)
+    assert not panel.is_listing
+
+    # Cleanup during a listing drops its late result.
+    panel.load(str(tpath))
+    panel.cleanup()
+    qtbot.wait(200)
+    assert panel.tree.topLevelItemCount() == 0

@@ -209,6 +209,9 @@ class FileTableView(QTableView):
         self._width_dirty = False
         self._user_resized_cols = False
         self._last_fitted_vp_width = -1
+        self._natural_widths_cache: dict[int, int] | None = None
+        self._natural_widths_cache_key: tuple | None = None
+        self._date_width_cache: tuple[tuple[str, str], int] | None = None
         self._brief_view = False
         self._init_done = False
         self._header_mouse_pressed = False
@@ -442,6 +445,7 @@ class FileTableView(QTableView):
     def set_brief_view(self, enabled: bool) -> None:
         self._brief_view = enabled
         self._user_resized_cols = False
+        self._invalidate_natural_widths_cache()
         # Brief view hides the secondary columns (ext, size, modified,
         # permissions, owner); leaving it restores the user's column layout.
         # Path is managed exclusively by flat-view toggling and color_tag by
@@ -463,6 +467,7 @@ class FileTableView(QTableView):
         if self._brief_view:
             return
         self._user_resized_cols = False
+        self._invalidate_natural_widths_cache()
         order, visible = load_column_config(self._cfg)
         header = self.horizontalHeader()
         name_col = COL_IDX["name"]
@@ -499,6 +504,25 @@ class FileTableView(QTableView):
     _MIN_WIDTH = 24
     _MAX_SAMPLE = 500  # cap rows sampled for average-text-width computation
 
+    def _invalidate_natural_widths_cache(self) -> None:
+        """Drop cached unclamped column widths so the next fit re-measures rows."""
+        self._natural_widths_cache = None
+        self._natural_widths_cache_key = None
+        self._date_width_cache = None
+
+    def setModel(self, model) -> None:
+        self._invalidate_natural_widths_cache()
+        super().setModel(model)
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() in (
+            QEvent.Type.FontChange,
+            QEvent.Type.LanguageChange,
+            QEvent.Type.StyleChange,
+        ):
+            self._invalidate_natural_widths_cache()
+        super().changeEvent(event)
+
     def _on_model_about_to_reset(self) -> None:
         safe_hide_tooltip()
         self._saved_vscroll = self.verticalScrollBar().value()
@@ -512,7 +536,10 @@ class FileTableView(QTableView):
         # If the feature is disabled in config, column must ALWAYS stay hidden
         if not self._cfg.get("view", "show_color_tags", default=False):
             visible = False
+        was_hidden = self.isColumnHidden(col)
         self.setColumnHidden(col, not visible)
+        if was_hidden != (not visible):
+            self._invalidate_natural_widths_cache()
         if visible:
             fallback = self._FALLBACK_WIDTHS.get(col, 40)
             # Ensure the column stays compact (never blown up by text metrics)
@@ -567,6 +594,7 @@ class FileTableView(QTableView):
         # the full listing instead of re-measuring every cell per keystroke.
         if not getattr(self.model(), "filter_reset_in_progress", False):
             self._user_resized_cols = False
+            self._invalidate_natural_widths_cache()
             self._apply_column_widths()
         if hasattr(self, "_saved_vscroll"):
             self.verticalScrollBar().setValue(self._saved_vscroll)
@@ -576,26 +604,39 @@ class FileTableView(QTableView):
 
     def _apply_column_widths(self) -> None:
         """Apply either auto-fit or restored fixed widths to all visible columns."""
+        self._invalidate_natural_widths_cache()
         mode = self._cfg.get("view", "auto_fit_mode", default="average")
         if mode in ("max", "average"):
             self._auto_fit_columns(mode)
         else:
             self._restore_fixed_widths()
 
-    def _date_column_width(self, fm: QFontMetrics | None = None) -> int:
-        """Width that fits a timestamp in the configured date format at the current font."""
-        fm = fm or QFontMetrics(self.font())
-        fmt = (
+    def _configured_date_format(self) -> str:
+        return (
             self._cfg.get("view", "datetime_format_long", default="")
             or self._cfg.get("view", "date_format", default="%Y-%m-%d %H:%M")
         )
+
+    def _date_column_width(self, fm: QFontMetrics | None = None) -> int:
+        """Width that fits a timestamp in the configured date format at the current font."""
+        fmt = self._configured_date_format()
+        if fm is None:
+            cache_key = (self.font().key(), fmt)
+            if self._date_width_cache is not None and self._date_width_cache[0] == cache_key:
+                return self._date_width_cache[1]
+            fm = QFontMetrics(self.font())
+        else:
+            cache_key = None
         # Wide sample: two-digit fields, a long month/weekday name, late hour.
         sample_dt = datetime.datetime(2026, 9, 28, 23, 58, 58)
         try:
             sample = sample_dt.strftime(fmt)
         except ValueError:
             sample = sample_dt.strftime("%Y-%m-%d %H:%M")
-        return fm.horizontalAdvance(sample) + 30  # cell padding plus sort-indicator room
+        width = fm.horizontalAdvance(sample) + 30  # cell padding plus sort-indicator room
+        if cache_key is not None:
+            self._date_width_cache = (cache_key, width)
+        return width
 
     def _clamp_columns_to_viewport(self, widths: dict[int, int], vp_w: int) -> dict[int, int]:
         """Scale desired column widths proportionally when their sum exceeds *vp_w*."""
@@ -667,11 +708,23 @@ class FileTableView(QTableView):
         if vp_w != self._last_fitted_vp_width:
             self._auto_fit_columns("average")
 
-    def _auto_fit_columns(self, mode: str) -> None:
-        """Size each visible column based on the chosen mode (max or average)."""
-        model = self.model()
-        if model is None or (model.rowCount() == 0 and not self.isVisible()):
-            return
+    def _natural_widths_key(self, model, mode: str) -> tuple:
+        padding = float(self._cfg.get("view", "auto_fit_padding", default=1.0))
+        visible_cols = tuple(
+            col for col in range(model.columnCount()) if not self.isColumnHidden(col)
+        )
+        return (
+            id(model),
+            model.rowCount(),
+            self.font().key(),
+            mode,
+            padding,
+            visible_cols,
+            self._configured_date_format(),
+        )
+
+    def _compute_natural_widths(self, model, mode: str) -> dict[int, int]:
+        """Measure unclamped desired widths for every visible column."""
         fm = QFontMetrics(self.font())
         padding = float(self._cfg.get("view", "auto_fit_padding", default=1.0))
         n_rows = model.rowCount()
@@ -736,6 +789,20 @@ class FileTableView(QTableView):
             if col == COL_IDX.get("modified", 3):
                 w = max(w, self._date_column_width(fm))
             desired_widths[col] = w
+        return desired_widths
+
+    def _auto_fit_columns(self, mode: str) -> None:
+        """Size each visible column based on the chosen mode (max or average)."""
+        model = self.model()
+        if model is None or (model.rowCount() == 0 and not self.isVisible()):
+            return
+        cache_key = self._natural_widths_key(model, mode)
+        if self._natural_widths_cache is not None and self._natural_widths_cache_key == cache_key:
+            desired_widths = self._natural_widths_cache
+        else:
+            desired_widths = self._compute_natural_widths(model, mode)
+            self._natural_widths_cache = desired_widths
+            self._natural_widths_cache_key = cache_key
 
         vp_w = self.viewport().width()
         if mode == "average" and self.isVisible() and vp_w > 0:
@@ -745,7 +812,8 @@ class FileTableView(QTableView):
         self._auto_fitting = True
         try:
             for col, w in desired_widths.items():
-                self.setColumnWidth(col, w)
+                if self.columnWidth(col) != w:
+                    self.setColumnWidth(col, w)
         finally:
             self._auto_fitting = False
 
@@ -759,17 +827,26 @@ class FileTableView(QTableView):
                 if self.isColumnHidden(col):
                     continue
                 col_name = self._col_name_for(col)
+                target_w: int | None = None
                 if col_name and col_name in saved and saved[col_name] > 0:
-                    self.setColumnWidth(col, int(saved[col_name]))
+                    target_w = int(saved[col_name])
                 elif col == COL_IDX.get("modified", 3):
-                    self.setColumnWidth(col, max(self._FALLBACK_WIDTHS[col], self._date_column_width()))
+                    target_w = max(self._FALLBACK_WIDTHS[col], self._date_column_width())
                 elif col in self._FALLBACK_WIDTHS:
-                    self.setColumnWidth(col, self._FALLBACK_WIDTHS[col])
+                    target_w = self._FALLBACK_WIDTHS[col]
+                if target_w is not None and self.columnWidth(col) != target_w:
+                    self.setColumnWidth(col, target_w)
         finally:
             self._auto_fitting = False
 
     def _on_section_resized(self, logical: int, old: int, new: int) -> None:
-        if self._init_done and new != old and not self._header_mouse_pressed:
+        if (
+            self._init_done
+            and new != old
+            and not self._header_mouse_pressed
+            and not self._auto_fitting
+            and logical == COL_IDX.get("name", 0)
+        ):
             self._check_and_show_selection_tooltip()
         # Ignore our own programmatic resizes (auto-fit / restore) and any
         # no-op emissions (Qt can fire with old == new).

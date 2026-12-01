@@ -28,6 +28,7 @@ class ToolbarLayoutController(QObject):
         self.toolbar, self.status_widget, self.license_widget = toolbar, status_widget, license_widget
         self.overflow = overflow
         self._updating = False
+        self._last_compact: bool | None = None
         toolbar.installEventFilter(self)
         self.update()
 
@@ -41,14 +42,18 @@ class ToolbarLayoutController(QObject):
             return
         self._updating = True
         try:
-            self.status_widget.set_compact(
+            target_compact = (
                 self._expanded_width() > self.toolbar.width()
                 or self.toolbar.fontMetrics().height() > 24
             )
-            self.status_widget.updateGeometry()
-            self.license_widget.updateGeometry()
-            if self.overflow is not None:
-                self.overflow.update()
+            previous_compact = getattr(self.status_widget, "_compact", self._last_compact)
+            self.status_widget.set_compact(target_compact)
+            self._last_compact = target_compact
+            if previous_compact != target_compact:
+                self.status_widget.updateGeometry()
+                self.license_widget.updateGeometry()
+                if self.overflow is not None:
+                    self.overflow.update()
         finally:
             self._updating = False
 

@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING
 
-from PySide6.QtCore import Qt, QSize, QRect
+from PySide6.QtCore import QEvent, Qt, QSize, QRect
 from PySide6.QtGui import (
     QMouseEvent, QMoveEvent, QResizeEvent,
     QPainter, QPaintEvent, QColor
@@ -107,9 +107,10 @@ class ATBTabBar(QTabBar):
         super().tabLayoutChange()
         self._adjust_close_buttons()
 
-    def resizeEvent(self, event) -> None:
-        super().resizeEvent(event)
-        self._adjust_close_buttons()
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.LanguageChange:
+            self._adjust_close_buttons(force=True)
+        super().changeEvent(event)
 
     def paintEvent(self, event: QPaintEvent) -> None:
         super().paintEvent(event)
@@ -150,14 +151,23 @@ class ATBTabBar(QTabBar):
         finally:
             painter.end()
 
-    def _adjust_close_buttons(self) -> None:
+    def _adjust_close_buttons(self, *, force: bool = False) -> None:
+        close_label = tr("Close Tab")
         for i in range(self.count()):
             btn = self.tabButton(i, QTabBar.ButtonPosition.RightSide)
-            if btn:
+            if not btn:
+                continue
+            if not force and btn.property("_atb_close_btn_configured") and btn.toolTip() == close_label:
+                continue
+            if btn.minimumWidth() != 20 or btn.minimumHeight() != 20:
                 btn.setMinimumSize(20, 20)
-                btn.setAccessibleName(tr("Close Tab"))
-                btn.setToolTip(tr("Close Tab"))
+            if btn.accessibleName() != close_label:
+                btn.setAccessibleName(close_label)
+            if btn.toolTip() != close_label:
+                btn.setToolTip(close_label)
+            if btn.focusPolicy() != Qt.FocusPolicy.StrongFocus:
                 btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            btn.setProperty("_atb_close_btn_configured", True)
 
 
 

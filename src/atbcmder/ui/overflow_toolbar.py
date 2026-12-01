@@ -40,8 +40,8 @@ _RELAYOUT_EVENTS = {
     QEvent.Type.StyleChange,
     QEvent.Type.LayoutDirectionChange,
 }
-_GEOMETRY_EVENTS = {QEvent.Type.Resize, QEvent.Type.Show}
 _ACTION_EVENTS = {QEvent.Type.ActionAdded, QEvent.Type.ActionRemoved, QEvent.Type.ActionChanged}
+_RESIZE_THROTTLE_MS = 16
 
 
 class OverflowButton(QToolButton):
@@ -97,6 +97,10 @@ class OverflowController(QObject):
         self._timer.setSingleShot(True)
         self._timer.setInterval(0)
         self._timer.timeout.connect(self._flush)
+        self._resize_timer = QTimer(self)
+        self._resize_timer.setSingleShot(True)
+        self._resize_timer.setInterval(_RESIZE_THROTTLE_MS)
+        self._resize_timer.timeout.connect(self.update)
         self._mutating = True
         try:
             if isinstance(container, QToolBar):
@@ -160,10 +164,30 @@ class OverflowController(QObject):
             action.setText(self.overflow_button.accessibleName())
             action.setToolTip(self.overflow_button.toolTip())
 
+    def _current_hidden_indices(self) -> set[int]:
+        backend = self._backend
+        if isinstance(backend, ToolBarBackend):
+            return {idx for idx, item in enumerate(backend.items) if item.action in backend.removed}
+        return {idx for idx, item in enumerate(backend.items) if item.widget in backend.hidden_widgets}
+
+    def _ensure_chevron_visibility(self, visible: bool) -> None:
+        backend = self._backend
+        if isinstance(backend, ToolBarBackend):
+            if backend.chevron_action.isVisible() != visible:
+                self._mutate(lambda: backend.set_chevron_visible(visible))
+        elif (not backend.chevron.isHidden()) != visible:
+            self._mutate(lambda: backend.set_chevron_visible(visible))
+
+    def _schedule_resize_update(self) -> None:
+        if not self._resize_timer.isActive():
+            self._resize_timer.start()
+
     def update(self) -> None:
         """Fit the current items into the available width."""
         if self._updating:
             return
+        if self._resize_timer.isActive():
+            self._resize_timer.stop()
         # Never re-insert actions a QToolBar.clear() threw away before _flush() ran.
         self._apply_pending_forget()
         backend = self._backend
@@ -175,19 +199,25 @@ class OverflowController(QObject):
         self._updating = True
         try:
             if not backend.is_horizontal():
-                self._restore()
-                self._mutate(lambda: backend.set_chevron_visible(False))
+                if self._current_hidden_indices():
+                    self._restore()
+                self._ensure_chevron_visibility(False)
                 return
             if isinstance(backend, RowBackend):
-                self.container.setMinimumWidth(backend.minimum_width())
+                min_w = backend.minimum_width()
+                if self.container.minimumWidth() != min_w:
+                    self.container.setMinimumWidth(min_w)
             # A second pass re-measures actions that were just re-inserted, whose
             # cached width may be stale after a text or icon change.
             for _ in range(2):
                 entries = [(backend.measure(item), item.kind) for item in backend.items]
                 hidden = compute_hidden(entries, backend.available(), backend.spacing(),
                                         backend.chevron_width())
+                if hidden == self._current_hidden_indices():
+                    self._ensure_chevron_visibility(bool(hidden))
+                    break
                 reinserted = self._mutate(lambda h=hidden: backend.apply(h))
-                self._mutate(lambda h=hidden: backend.set_chevron_visible(bool(h)))
+                self._ensure_chevron_visibility(bool(hidden))
                 self._recreated |= reinserted
                 if not reinserted:
                     break
@@ -242,8 +272,10 @@ class OverflowController(QObject):
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         if watched is self.container:
             etype = event.type()
-            if etype in _GEOMETRY_EVENTS:
+            if etype == QEvent.Type.Show:
                 self.update()
+            elif etype == QEvent.Type.Resize:
+                self._schedule_resize_update()
             elif etype in _RELAYOUT_EVENTS:
                 self._schedule_refresh()
             elif etype == QEvent.Type.LayoutRequest and not self._mutating:

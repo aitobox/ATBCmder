@@ -382,6 +382,7 @@ class FilePanel(QWidget):
             self.drive_container.setVisible(self._cfg.get("ui", "drive_bar_visible", default=True))
             self.breadcrumb_bar.show()
         self._header_theme = theme
+        self._header_compact: bool | None = None
         self._update_header_compactness()
         self._drive_overflow.refresh()
         self._nav_overflow.refresh()
@@ -407,8 +408,12 @@ class FilePanel(QWidget):
     def _update_header_compactness(self) -> None:
         """Size the drive combo and storage meter; button overflow is the controllers' job."""
         if not hasattr(self, "_nav_overflow") or ThemeManager.instance().get_theme() != "stylish":
+            self._header_compact = None
             return
         compact = self.width() < 560
+        if getattr(self, "_header_compact", None) == compact:
+            return
+        self._header_compact = compact
         self.drive_combo.setMinimumWidth(80 if compact else 100)
         self.drive_combo.setMaximumWidth(120 if compact else DriveComboBox.MAX_WIDTH)
         if hasattr(self.storage_meter, "set_compact"):

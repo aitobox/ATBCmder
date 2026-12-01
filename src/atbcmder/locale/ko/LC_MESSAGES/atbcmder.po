@@ -16410,3 +16410,7 @@ msgstr "이 파일을 재생할 수 없습니다: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "음량(↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "통합 문서가 너무 커서 미리 볼 수 없습니다(%.0f MB, 한도 %.0f MB)."

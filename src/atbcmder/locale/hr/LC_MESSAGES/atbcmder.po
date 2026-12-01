@@ -16883,3 +16883,7 @@ msgstr "Ova se datoteka ne može reproducirati: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Glasnoća (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Radna knjiga je prevelika za pregled (%.0f MB; ograničenje %.0f MB)."

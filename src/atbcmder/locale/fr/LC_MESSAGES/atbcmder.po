@@ -17028,3 +17028,7 @@ msgstr "Impossible de lire ce fichier : %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Volume (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Ce classeur est trop volumineux pour l’aperçu (%.0f Mo ; limite %.0f Mo)."

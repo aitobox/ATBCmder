@@ -16989,3 +16989,7 @@ msgstr "Aquest fitxer no es pot reproduir: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Volum (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Aquest llibre és massa gran per previsualitzar-lo (%.0f MB; límit %.0f MB)."

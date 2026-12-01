@@ -16818,3 +16818,7 @@ msgstr "Denne fila kan ikkje spelast av: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Volum (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Arbeidsboka er for stor til førehandsvising (%.0f MB; grense %.0f MB)."

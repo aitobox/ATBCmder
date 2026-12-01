@@ -117,6 +117,8 @@ def test_spreadsheet_search_bar(tmp_path, qapp: QApplication) -> None:
 
     # Search for "Engineer"
     panel.search_bar.search_input.setText("Engineer")
+    assert panel._search_debounce.isActive()  # typing is debounced
+    panel._search_debounce.timeout.emit()
     # Matches should be found (2 matches)
     assert "1/2" in panel.search_bar.match_label.text()
     assert panel.table_view.currentIndex().row() == 1

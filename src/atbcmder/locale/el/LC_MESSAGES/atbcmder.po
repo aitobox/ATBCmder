@@ -17076,3 +17076,7 @@ msgstr "Δεν είναι δυνατή η αναπαραγωγή αυτού το
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Ένταση (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Το βιβλίο εργασίας είναι πολύ μεγάλο για προεπισκόπηση (%.0f MB· όριο %.0f MB)."

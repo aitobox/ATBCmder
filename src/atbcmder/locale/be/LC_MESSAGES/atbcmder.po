@@ -16908,3 +16908,7 @@ msgstr "Немагчыма прайграць гэты файл: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Гучнасць (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Кніга занадта вялікая для прагляду (%.0f МБ; ліміт %.0f МБ)."

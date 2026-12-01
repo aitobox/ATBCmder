@@ -11,7 +11,7 @@ import warnings
 import zipfile
 from typing import Any, Iterator, Optional, Sequence
 
-from PySide6.QtCore import QAbstractTableModel, QEvent, QModelIndex, Qt, Signal
+from PySide6.QtCore import QAbstractTableModel, QEvent, QModelIndex, Qt, QTimer, Signal
 from PySide6.QtGui import QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
@@ -29,6 +29,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .search_bar import ViewerSearchBar
+from .document_search import compile_query
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
@@ -48,6 +49,57 @@ def _col_idx_to_letter(col_idx: int) -> str:
 
 _SNIFF_BYTES = 16384
 _SNIFF_ENCODINGS = ("utf-8-sig", "utf-8", "gb18030", "latin1")
+
+
+#: Largest single CSV field accepted (the stdlib default of 128 KiB rejects
+#: legitimate exports with long text cells).
+CSV_FIELD_LIMIT = 64 * 1024 * 1024
+
+
+def raise_csv_field_limit() -> int:
+    """Raise ``csv.field_size_limit`` to CSV_FIELD_LIMIT (never lowering it)."""
+    current = csv.field_size_limit()
+    if current < CSV_FIELD_LIMIT:
+        csv.field_size_limit(CSV_FIELD_LIMIT)
+    return csv.field_size_limit()
+
+
+def format_cell_value(value: Any) -> str:
+    """Display text for an openpyxl / xlrd cell value."""
+    import datetime as _dt
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "TRUE" if value else "FALSE"
+    if isinstance(value, _dt.datetime):
+        if value.time() == _dt.time(0, 0):
+            return value.date().isoformat()
+        return value.isoformat(sep=" ", timespec="seconds")
+    if isinstance(value, (_dt.date, _dt.time)):
+        return value.isoformat()
+    if isinstance(value, float):
+        if value.is_integer() and abs(value) < 1e15:
+            return str(int(value))
+        return repr(value)
+    return str(value)
+
+
+def xls_cell_text(book: Any, cell: Any) -> str:
+    """Decode an xlrd cell: dates, integers, booleans and error codes included."""
+    import xlrd
+    ctype = cell.ctype
+    if ctype == xlrd.XL_CELL_DATE:
+        try:
+            return format_cell_value(xlrd.xldate.xldate_as_datetime(cell.value, book.datemode))
+        except (ValueError, OverflowError, xlrd.xldate.XLDateError):
+            return format_cell_value(cell.value)
+    if ctype == xlrd.XL_CELL_BOOLEAN:
+        return "TRUE" if cell.value else "FALSE"
+    if ctype == xlrd.XL_CELL_ERROR:
+        return xlrd.error_text_from_code.get(cell.value, "#ERR")
+    if ctype in (xlrd.XL_CELL_EMPTY, xlrd.XL_CELL_BLANK):
+        return ""
+    return format_cell_value(cell.value)
 
 
 def sniff_encoding(sample: bytes, truncated: bool) -> str:
@@ -229,7 +281,11 @@ class SpreadsheetPanel(BaseViewerPanel):
     REQUIRED_PACKAGES = ["openpyxl"]
     MAX_SEARCH_ROWS: int = 200_000
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.EDIT_HANDOFF
+
+    #: Size cap for .xlsx/.xls workbooks, which are parsed in one go.
+    MAX_WORKBOOK_SIZE: int = 50 * 1024 * 1024
+    SEARCH_DEBOUNCE_MS: int = 200
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -286,7 +342,14 @@ class SpreadsheetPanel(BaseViewerPanel):
         # 4. Search bar (Ctrl+F)
         self.search_bar = ViewerSearchBar(self)
         self.search_bar.hide()
-        self.search_bar.search_text_changed.connect(lambda t: self._find_cell(t, forward=True))
+        # Typing re-searches after a short pause instead of on every keystroke.
+        self._search_debounce = QTimer(self)
+        self._search_debounce.setSingleShot(True)
+        self._search_debounce.setInterval(self.SEARCH_DEBOUNCE_MS)
+        self._search_debounce.timeout.connect(
+            lambda: self._find_cell(self.search_bar.search_input.text(), forward=True))
+        self.search_bar.search_text_changed.connect(lambda _t: self._search_debounce.start())
+        self.search_bar.options_changed.connect(lambda *_: self._search_debounce.start())
         self.search_bar.find_next_requested.connect(lambda: self._find_cell(self.search_bar.search_input.text(), forward=True))
         self.search_bar.find_prev_requested.connect(lambda: self._find_cell(self.search_bar.search_input.text(), forward=False))
         self.search_bar.closed.connect(self._on_search_closed)
@@ -386,6 +449,18 @@ class SpreadsheetPanel(BaseViewerPanel):
                 pass
 
         ext = os.path.splitext(filepath)[1].lower()
+        if ext in {".xlsx", ".xls"}:
+            try:
+                size = os.path.getsize(filepath)
+            except OSError:
+                size = 0
+            if size > self.MAX_WORKBOOK_SIZE:
+                # Workbooks are parsed as a whole; CSV/TSV stream and have no cap.
+                self._show_error(safe_tr(
+                    "This workbook is too large to preview (%.0f MB; limit %.0f MB).",
+                    size / (1024 * 1024), self.MAX_WORKBOOK_SIZE / (1024 * 1024)))
+                self._load_empty_model()
+                return
         try:
             if ext in {".csv", ".tsv"}:
                 self._load_csv(filepath, ext == ".tsv")
@@ -476,6 +551,8 @@ class SpreadsheetPanel(BaseViewerPanel):
         except Exception:
             delimiter = "\t" if is_tsv else ","
 
+        raise_csv_field_limit()
+
         def csv_generator() -> Iterator[list[str]]:
             with open(filepath, "r", encoding=encoding, errors="replace", newline="") as f:
                 reader = csv.reader(f, delimiter=delimiter)
@@ -512,7 +589,7 @@ class SpreadsheetPanel(BaseViewerPanel):
 
         def sheet_generator() -> Iterator[list[str]]:
             for row in ws.iter_rows(values_only=True):
-                yield [str(cell) if cell is not None else "" for cell in row]
+                yield [format_cell_value(cell) for cell in row]
 
         model = VirtualSpreadsheetModel(sheet_generator(), batch_size=500, parent=self)
         self._set_model(model)
@@ -521,11 +598,12 @@ class SpreadsheetPanel(BaseViewerPanel):
         if not self._current_xls_book:
             return
 
-        sheet = self._current_xls_book.sheet_by_index(sheet_idx)
+        book = self._current_xls_book
+        sheet = book.sheet_by_index(sheet_idx)
 
         def xls_gen() -> Iterator[list[str]]:
             for r in range(sheet.nrows):
-                yield [str(sheet.cell_value(r, c)) for c in range(sheet.ncols)]
+                yield [xls_cell_text(book, sheet.cell(r, c)) for c in range(sheet.ncols)]
 
         model = VirtualSpreadsheetModel(xls_gen(), batch_size=500, parent=self)
         self._set_model(model)
@@ -668,8 +746,17 @@ class SpreadsheetPanel(BaseViewerPanel):
 
     def _find_cell(self, text: str, forward: bool = True) -> None:
         """Locate and select matching cells across loaded and lazily buffered rows."""
+        self._search_debounce.stop()
         if not text:
             self.search_bar.set_match_info(0, 0)
+            return
+        try:
+            pattern = compile_query(text, case_sensitive=self.search_bar.case_sensitive,
+                                    whole_word=self.search_bar.whole_word,
+                                    is_regex=self.search_bar.is_regex)
+        except re.error as exc:
+            self.search_bar.set_match_info(0, 0)
+            self.search_bar.set_regex_error(str(exc))
             return
 
         model = self.table_view.model()
@@ -688,11 +775,10 @@ class SpreadsheetPanel(BaseViewerPanel):
             self.search_bar.set_match_info(0, 0)
             return
 
-        text_lower = text.lower()
         matches: list[tuple[int, int]] = []
         for r_idx, row in enumerate(model._loaded_rows):
             for c_idx, cell_val in enumerate(row):
-                if text_lower in cell_val.lower():
+                if pattern.search(cell_val):
                     matches.append((r_idx, c_idx))
 
         if not matches:

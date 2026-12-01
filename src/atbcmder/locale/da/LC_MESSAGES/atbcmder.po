@@ -16826,3 +16826,7 @@ msgstr "Filen kan ikke afspilles: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Lydstyrke (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Projektmappen er for stor til forhåndsvisning (%.0f MB; grænse %.0f MB)."

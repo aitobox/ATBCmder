@@ -801,10 +801,51 @@ ROWS_374: dict[str, tuple[str, ...]] = {
 }
 
 
+# #375 — spreadsheet workbook size guard.
+MSGIDS_375: tuple[str, ...] = (
+    'This workbook is too large to preview (%.0f MB; limit %.0f MB).',
+)
+
+ROWS_375: dict[str, tuple[str, ...]] = {
+    "ar": ('المصنف كبير جدًا للمعاينة (%.0f ميغابايت؛ الحد %.0f ميغابايت).',),
+    "be": ('Кніга занадта вялікая для прагляду (%.0f МБ; ліміт %.0f МБ).',),
+    "bg": ('Работната книга е твърде голяма за преглед (%.0f МБ; ограничение %.0f МБ).',),
+    "ca": ('Aquest llibre és massa gran per previsualitzar-lo (%.0f MB; límit %.0f MB).',),
+    "cs": ('Sešit je pro náhled příliš velký (%.0f MB; limit %.0f MB).',),
+    "da": ('Projektmappen er for stor til forhåndsvisning (%.0f MB; grænse %.0f MB).',),
+    "de": ('Diese Arbeitsmappe ist zu groß für die Vorschau (%.0f MB; Limit %.0f MB).',),
+    "el": ('Το βιβλίο εργασίας είναι πολύ μεγάλο για προεπισκόπηση (%.0f MB· όριο %.0f MB).',),
+    "es": ('Este libro es demasiado grande para la vista previa (%.0f MB; límite %.0f MB).',),
+    "fr": ('Ce classeur est trop volumineux pour l’aperçu (%.0f Mo ; limite %.0f Mo).',),
+    "hr": ('Radna knjiga je prevelika za pregled (%.0f MB; ograničenje %.0f MB).',),
+    "hu": ('A munkafüzet túl nagy az előnézethez (%.0f MB; korlát: %.0f MB).',),
+    "it": ('Questa cartella di lavoro è troppo grande per l’anteprima (%.0f MB; limite %.0f MB).',),
+    "ja": ('このブックはプレビューするには大きすぎます（%.0f MB、上限 %.0f MB）。',),
+    "ko": ('통합 문서가 너무 커서 미리 볼 수 없습니다(%.0f MB, 한도 %.0f MB).',),
+    "nb": ('Arbeidsboken er for stor til forhåndsvisning (%.0f MB; grense %.0f MB).',),
+    "nl": ('Deze werkmap is te groot voor een voorbeeld (%.0f MB; limiet %.0f MB).',),
+    "nn": ('Arbeidsboka er for stor til førehandsvising (%.0f MB; grense %.0f MB).',),
+    "pl": ('Skoroszyt jest zbyt duży, by wyświetlić podgląd (%.0f MB; limit %.0f MB).',),
+    "pt": ('Este livro é demasiado grande para pré-visualizar (%.0f MB; limite %.0f MB).',),
+    "pt_BR": ('Esta pasta de trabalho é grande demais para visualizar (%.0f MB; limite %.0f MB).',),
+    "ro": ('Registrul este prea mare pentru previzualizare (%.0f MB; limită %.0f MB).',),
+    "ru": ('Книга слишком велика для просмотра (%.0f МБ; предел %.0f МБ).',),
+    "sk": ('Zošit je na náhľad príliš veľký (%.0f MB; limit %.0f MB).',),
+    "sl": ('Delovni zvezek je prevelik za predogled (%.0f MB; omejitev %.0f MB).',),
+    "sr": ('Радна свеска је превелика за преглед (%.0f MB; ограничење %.0f MB).',),
+    "sr@latin": ('Radna sveska je prevelika za pregled (%.0f MB; ograničenje %.0f MB).',),
+    "tr": ('Bu çalışma kitabı önizleme için çok büyük (%.0f MB; sınır %.0f MB).',),
+    "uk": ('Книга завелика для перегляду (%.0f МБ; ліміт %.0f МБ).',),
+    "zh_CN": ('此工作簿过大，无法预览（%.0f MB，上限 %.0f MB）。',),
+    "zh_TW": ('此活頁簿過大，無法預覽（%.0f MB，上限 %.0f MB）。',),
+}
+
+
 BATCHES: tuple[tuple[tuple[str, ...], dict[str, tuple[str, ...]]], ...] = (
     (MSGIDS_371, ROWS_371),
     (MSGIDS_373, ROWS_373),
     (MSGIDS_374, ROWS_374),
+    (MSGIDS_375, ROWS_375),
 )
 
 

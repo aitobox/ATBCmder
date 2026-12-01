@@ -16882,3 +16882,7 @@ msgstr "Ова датотека не може да се пусти: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Јачина звука (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Радна свеска је превелика за преглед (%.0f MB; ограничење %.0f MB)."

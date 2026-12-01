@@ -1,7 +1,6 @@
 """DocumentPanel — Rich structured document viewer for DOCX, DOC, RTF, and ODT files."""
 from __future__ import annotations
 
-import base64
 import bisect
 import html
 import io
@@ -12,7 +11,7 @@ import stat
 import subprocess
 import sys
 import zipfile
-from typing import Any, BinaryIO, Optional
+from typing import BinaryIO, Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRunnable, QThreadPool, QTimer, Qt, Signal
 from PySide6.QtWidgets import (
@@ -33,6 +32,7 @@ from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
+from .docx_render import DocxRenderer
 from atbcmder.core.theme_metrics import font_px, insets
 
 _log = logging.getLogger(__name__)
@@ -173,27 +173,11 @@ img {{
 _DOC_CSS = _build_doc_css(False)
 
 
-def _get_rel_id(elem: Any) -> Optional[str]:
-    """Extract OpenXML relationship ID (r:embed or r:id) from an XML element."""
-    for k, v in elem.attrib.items():
-        if k.endswith("}embed") or k.endswith("}id") or k in ("embed", "id"):
-            return str(v)
-    return None
-
-
-def _extract_image_from_part(doc: Any, r_id: str) -> Optional[str]:
-    """Extract image bytes as a base64 data URI img tag from document part relationships."""
-    if not r_id or not hasattr(doc, "part") or not hasattr(doc.part, "related_parts"):
-        return None
-    part = doc.part.related_parts.get(r_id)
-    if not part or not hasattr(part, "blob"):
-        return None
-    blob = part.blob
-    if not blob or len(blob) > 20 * 1024 * 1024:
-        return None
-    content_type = getattr(part, "content_type", "image/png")
-    b64 = base64.b64encode(blob).decode("ascii")
-    return f'<p align="center"><img src="data:{content_type};base64,{b64}"/></p>'
+#: Top-level blocks textutil emits (headings and lists were dropped before).
+_TEXTUTIL_BLOCK_RE = re.compile(
+    r"<(h[1-6]|p|div|table|ul|ol|dl|pre|blockquote)\b[^>]*>.*?</\1>",
+    re.DOTALL | re.IGNORECASE,
+)
 
 
 def _extract_printable_text(raw_bytes: bytes) -> str:
@@ -630,155 +614,8 @@ class DocumentPanel(BaseViewerPanel):
 
             with _open_regular_binary(filepath) as fh:
                 doc = docx.Document(fh)
-            pages: list[str] = []
-            current_page_items: list[str] = []
-            current_page_chars: int = 0
-            current_page_has_image: bool = False
-            total_words: int = 0
-
-            def finish_page() -> None:
-                nonlocal current_page_items, current_page_chars, current_page_has_image
-                if current_page_items:
-                    pages.append("".join(current_page_items))
-                    current_page_items = []
-                    current_page_chars = 0
-                    current_page_has_image = False
-
-            found_rids: set[str] = set()
-
-            for elem in doc.element.body:
-                tag = elem.tag.split("}")[-1] if "}" in elem.tag else elem.tag
-                if tag == "p":
-                    p = docx.text.paragraph.Paragraph(elem, doc)
-                    style_name = p.style.name.lower() if p.style and p.style.name else ""
-
-                    pPr = elem.find("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}pPr")
-                    if pPr is not None and pPr.find("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}pageBreakBefore") is not None:
-                        finish_page()
-
-                    if ("heading 1" in style_name or "title" in style_name) and current_page_chars > 300:
-                        finish_page()
-
-                    p_text_parts: list[str] = []
-
-                    for run in p.runs:
-                        has_page_break = False
-                        for _ in run._element.xpath(
-                            ".//*[local-name()='br' and @*[local-name()='type']='page'] | .//*[local-name()='lastRenderedPageBreak']"
-                        ):
-                            has_page_break = True
-                            break
-                        if has_page_break:
-                            if p_text_parts:
-                                current_page_items.append(f'<p>{"".join(p_text_parts)}</p>')
-                                p_text_parts = []
-                            finish_page()
-
-                        run_imgs: list[str] = []
-                        for node in run._element.xpath(".//*[local-name()='blip' or local-name()='imagedata']"):
-                            r_id = _get_rel_id(node)
-                            if r_id and r_id not in found_rids:
-                                found_rids.add(r_id)
-                                img_tag = _extract_image_from_part(doc, r_id)
-                                if img_tag:
-                                    run_imgs.append(img_tag)
-
-                        t = run.text
-                        if t:
-                            words = len(re.findall(r"\b\w+\b", t))
-                            total_words += words
-                            run_escaped = html.escape(t)
-                            if run.bold:
-                                run_escaped = f"<b>{run_escaped}</b>"
-                            if run.italic:
-                                run_escaped = f"<i>{run_escaped}</i>"
-                            if run.underline:
-                                run_escaped = f"<u>{run_escaped}</u>"
-                            if run.font.name and any(
-                                mono in run.font.name.lower()
-                                for mono in ("consolas", "courier", "mono", "menlo", "monaco")
-                            ):
-                                run_escaped = f"<code>{run_escaped}</code>"
-                            p_text_parts.append(run_escaped)
-                            current_page_chars += len(t)
-
-                        if run_imgs:
-                            if current_page_chars > 0 or current_page_has_image:
-                                if p_text_parts:
-                                    current_page_items.append(f'<p>{"".join(p_text_parts)}</p>')
-                                    p_text_parts = []
-                                finish_page()
-                            for img in run_imgs:
-                                if current_page_has_image:
-                                    finish_page()
-                                current_page_items.append(img)
-                                current_page_has_image = True
-                                finish_page()
-
-                    for node in p._element.xpath(".//*[local-name()='blip' or local-name()='imagedata']"):
-                        r_id = _get_rel_id(node)
-                        if r_id and r_id not in found_rids:
-                            found_rids.add(r_id)
-                            img_tag = _extract_image_from_part(doc, r_id)
-                            if img_tag:
-                                if current_page_chars > 0 or current_page_has_image:
-                                    if p_text_parts:
-                                        current_page_items.append(f'<p>{"".join(p_text_parts)}</p>')
-                                        p_text_parts = []
-                                    finish_page()
-                                current_page_items.append(img_tag)
-                                current_page_has_image = True
-                                finish_page()
-
-                    if p_text_parts:
-                        joined = "".join(p_text_parts).strip()
-                        if joined:
-                            if "heading 1" in style_name:
-                                current_page_items.append(f"<h2>{joined}</h2>")
-                            elif "heading 2" in style_name:
-                                current_page_items.append(f"<h3>{joined}</h3>")
-                            elif "heading 3" in style_name:
-                                current_page_items.append(f"<h4>{joined}</h4>")
-                            elif "title" in style_name:
-                                current_page_items.append(f"<h1>{joined}</h1>")
-                            elif "quote" in style_name:
-                                current_page_items.append(f"<blockquote><p>{joined}</p></blockquote>")
-                            elif "code" in style_name or "macro" in style_name:
-                                current_page_items.append(f"<pre><code>{joined}</code></pre>")
-                            else:
-                                current_page_items.append(f"<p>{joined}</p>")
-
-                    if current_page_chars >= 2000:
-                        finish_page()
-
-                elif tag == "tbl":
-                    tbl = docx.table.Table(elem, doc)
-                    t_html = ["<table>"]
-                    t_chars = 0
-                    for r_idx, row in enumerate(tbl.rows):
-                        t_html.append("<tr>")
-                        cell_tag = "th" if r_idx == 0 else "td"
-                        for cell in row.cells:
-                            c_text = html.escape(cell.text.strip())
-                            t_chars += len(c_text)
-                            cell_words = len(re.findall(r"\b\w+\b", c_text))
-                            total_words += cell_words
-                            cell_imgs = []
-                            for node in cell._element.xpath(".//*[local-name()='blip' or local-name()='imagedata']"):
-                                r_id = _get_rel_id(node)
-                                img_tag = _extract_image_from_part(doc, r_id)
-                                if img_tag:
-                                    cell_imgs.append(img_tag)
-                            cell_content = (c_text + "".join(cell_imgs)) if (c_text or cell_imgs) else ""
-                            t_html.append(f"<{cell_tag}>{cell_content}</{cell_tag}>")
-                        t_html.append("</tr>")
-                    t_html.append("</table>")
-                    current_page_items.append("".join(t_html))
-                    current_page_chars += t_chars
-                    if current_page_chars >= 2000:
-                        finish_page()
-
-            finish_page()
+            max_width = max(240, self.browser.viewport().width() - 80) if self.browser.viewport().width() > 0 else 720
+            pages, total_words = DocxRenderer(doc, max_image_width=max_width).render()
 
             if not pages:
                 self.browser.setHtml(
@@ -827,13 +664,16 @@ class DocumentPanel(BaseViewerPanel):
     def _render_textutil_html(self, html_text: str) -> None:
         body_match = re.search(r"<body[^>]*>(.*?)</body>", html_text, re.DOTALL | re.IGNORECASE)
         body_html = body_match.group(1) if body_match else html_text
-        p_tags = re.findall(
-            r"<p[^>]*>.*?</p>|<div[^>]*>.*?</div>|<table[^>]*>.*?</table>",
-            body_html,
-            re.DOTALL | re.IGNORECASE,
-        )
-        if not p_tags:
-            p_tags = [body_html]
+        # textutil puts paragraph / heading classes in a <head><style> block;
+        # carry it into every page so headings and fonts keep their look.
+        styles = "".join(re.findall(r"<style[^>]*>.*?</style>", html_text, re.DOTALL | re.IGNORECASE))
+        blocks = [
+            m.group(0)
+            for m in _TEXTUTIL_BLOCK_RE.finditer(body_html)
+        ]
+        p_tags = blocks or [body_html]
+        if styles:
+            p_tags[0] = styles + p_tags[0]
         pages: list[str] = []
         curr_page: list[str] = []
         curr_chars = 0

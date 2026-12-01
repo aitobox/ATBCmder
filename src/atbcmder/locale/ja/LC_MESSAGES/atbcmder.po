@@ -16423,3 +16423,7 @@ msgstr "このファイルは再生できません：%s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "音量（↑ / ↓）"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "このブックはプレビューするには大きすぎます（%.0f MB、上限 %.0f MB）。"

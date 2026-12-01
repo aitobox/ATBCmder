@@ -365,14 +365,28 @@ def test_epub_text_browser_load_resource_image(qapp):
     model = _EpubModel()
     mock_book = MagicMock()
     mock_item = MagicMock()
-    mock_item.get_content.return_value = b"\x89PNG\r\n\x1a\nfakeimage"
+    from PySide6.QtCore import QBuffer, QIODevice
+    from PySide6.QtGui import QImage
+    png = QImage(4, 3, QImage.Format.Format_RGB32)
+    png.fill(0xFF0000)
+    data = QByteArray()
+    buf = QBuffer(data)
+    buf.open(QIODevice.OpenModeFlag.WriteOnly)
+    png.save(buf, "PNG")
+    mock_item.get_content.return_value = bytes(data.data())
     mock_book.get_item_with_href.return_value = mock_item
     model.book = mock_book
 
     browser = EpubTextBrowser(model)
     res = browser.loadResource(QTextDocument.ResourceType.ImageResource, QUrl("/images/cover.png"))
-    assert res == QByteArray(b"\x89PNG\r\n\x1a\nfakeimage")
+    # Images come back decoded, so QTextDocument never re-guesses the format.
+    assert isinstance(res, QImage) and res.size().width() == 4
     mock_book.get_item_with_href.assert_called_with("images/cover.png")
+
+    # Relative image paths resolve against the current chapter's folder.
+    browser.base_href = "OEBPS/text/ch1.xhtml"
+    browser.loadResource(QTextDocument.ResourceType.ImageResource, QUrl("../images/%E5%9B%BE.png"))
+    mock_book.get_item_with_href.assert_called_with("OEBPS/images/图.png")
 
 
 def test_epub_text_browser_load_resource_css(qapp):
@@ -388,7 +402,7 @@ def test_epub_text_browser_load_resource_css(qapp):
 
     browser = EpubTextBrowser(model)
     res = browser.loadResource(QTextDocument.ResourceType.StyleSheetResource, QUrl("style.css"))
-    assert res == QByteArray(b"body { color: red; }")
+    assert res == "body { color: red; }"
     mock_book.get_item_with_href.assert_called_with("style.css")
 
 

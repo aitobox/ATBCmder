@@ -16424,3 +16424,7 @@ msgstr "无法播放此文件：%s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "音量（↑ / ↓）"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "此工作簿过大，无法预览（%.0f MB，上限 %.0f MB）。"

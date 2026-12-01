@@ -16895,3 +16895,7 @@ msgstr "Не удаётся воспроизвести этот файл: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Громкость (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Книга слишком велика для просмотра (%.0f МБ; предел %.0f МБ)."

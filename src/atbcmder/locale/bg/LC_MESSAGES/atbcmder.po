@@ -16979,3 +16979,7 @@ msgstr "Този файл не може да се възпроизведе: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Сила на звука (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Работната книга е твърде голяма за преглед (%.0f МБ; ограничение %.0f МБ)."

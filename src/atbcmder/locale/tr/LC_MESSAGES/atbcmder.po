@@ -16884,3 +16884,7 @@ msgstr "Bu dosya oynatılamıyor: %s"
 #: src/atbcmder/ui/audio_player_dialog.py:774
 msgid "Volume (↑ / ↓)"
 msgstr "Ses düzeyi (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Bu çalışma kitabı önizleme için çok büyük (%.0f MB; sınır %.0f MB)."

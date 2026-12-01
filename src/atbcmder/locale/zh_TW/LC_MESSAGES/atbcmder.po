@@ -16235,3 +16235,25 @@ msgstr "預覽 (3)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:248
 msgid "Switch back to the rich preview (3)"
 msgstr "切回豐富預覽 (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "為保障安全，未打開此連結：\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "連結已封鎖"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "打開本機檔案？"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "此文件連結到你 Mac 上的檔案：\n%s\n\n要用預設應用程式打開嗎？"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[影像資料無效]"

@@ -35,6 +35,8 @@ from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .html_sanitizer import sanitize_html
+from .link_policy import LinkPolicy
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -412,8 +414,6 @@ class MarkdownPanel(BaseViewerPanel):
 
         # Preview: QTextBrowser
         self.browser = QTextBrowser(self.stack)
-        self.browser.setOpenExternalLinks(False)
-        self.browser.setOpenLinks(True)
         self.stack.addWidget(self.browser)
 
         # Source: QPlainTextEdit
@@ -439,7 +439,8 @@ class MarkdownPanel(BaseViewerPanel):
         self.outline_filter_edit.textChanged.connect(self._apply_outline_filter)
         self.outline_tree.itemClicked.connect(self._on_outline_item_clicked)
 
-        self.browser.anchorClicked.connect(self._on_browser_anchor_clicked)
+        self._link_policy = LinkPolicy(
+            self.browser, lambda: self.filepath or "", open_in_viewer=self._open_markdown_in_viewer)
         self._doc_search = DocumentSearch(self.search_bar, lambda: (self.browser if self._is_preview_mode else self.source_edit))
         self.search_bar.closed.connect(self._on_search_closed)
 
@@ -450,33 +451,20 @@ class MarkdownPanel(BaseViewerPanel):
         self._connect_theme_signal()
 
     def _on_browser_anchor_clicked(self, url: QUrl) -> None:
-        scheme = url.scheme().lower()
-        if scheme in ("http", "https", "mailto"):
-            from PySide6.QtGui import QDesktopServices
-            QDesktopServices.openUrl(url)
-            return
+        """Route a clicked link through the shared viewer link policy."""
+        self._link_policy.handle(url)
 
-        if url.fragment():
-            url_path = url.toLocalFile() if scheme == "file" else url.path()
-            same_doc = not url_path or (
-                self.filepath and os.path.abspath(url_path) == os.path.abspath(self.filepath)
-            )
-            if same_doc:
-                self.browser.scrollToAnchor(url.fragment())
-                return
-
-        if scheme == "file" or not scheme:
-            raw_path = url.toLocalFile() if scheme == "file" else (url.path() or url.toString())
-            if not raw_path:
-                return
-            if not os.path.isabs(raw_path) and self.filepath:
-                base_dir = os.path.dirname(os.path.abspath(self.filepath))
-                local_path = os.path.normpath(os.path.join(base_dir, raw_path))
-            else:
-                local_path = raw_path
-            if os.path.exists(local_path):
-                from PySide6.QtGui import QDesktopServices
-                QDesktopServices.openUrl(QUrl.fromLocalFile(local_path))
+    def _open_markdown_in_viewer(self, path: str) -> bool:
+        """Open a linked Markdown document in the hosting viewer window."""
+        window = self.window()
+        open_file = getattr(window, "open_file", None)
+        if window is self or not callable(open_file):
+            return False
+        open_file(path)
+        sync = getattr(window, "sync_current_file", None)
+        if callable(sync):
+            sync(path)
+        return True
 
     def zoom_in(self) -> None:
         if self._is_preview_mode:
@@ -630,7 +618,7 @@ class MarkdownPanel(BaseViewerPanel):
                 md = markdown.Markdown(
                     extensions=["extra", "tables", "fenced_code", "toc", "sane_lists"],
                 )
-                raw_html = md.convert(content)
+                raw_html = sanitize_html(md.convert(content))
                 toc_tokens = getattr(md, "toc_tokens", [])
             except ImportError:
                 raw_html = f"<pre>{html.escape(content)}</pre>"

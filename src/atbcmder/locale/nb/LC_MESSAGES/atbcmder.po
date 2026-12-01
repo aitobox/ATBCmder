@@ -16756,3 +16756,25 @@ msgstr "Forhåndsvisning (3)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:248
 msgid "Switch back to the rich preview (3)"
 msgstr "Bytt tilbake til den formaterte visningen (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "Av sikkerhetshensyn ble denne lenken ikke åpnet:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "Lenke blokkert"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "Åpne lokal fil?"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "Dette dokumentet lenker til en fil på Mac-en din:\n%s\n\nVil du åpne den med standardprogrammet?"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[Ugyldige bildedata]"

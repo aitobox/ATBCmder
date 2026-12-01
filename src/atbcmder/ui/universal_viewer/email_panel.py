@@ -29,6 +29,8 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .html_sanitizer import sanitize_html
+from .link_policy import LinkPolicy
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -227,7 +229,7 @@ class EmailPanel(BaseViewerPanel):
 
         # 4. Email Body Browser
         self.browser = QTextBrowser(self)
-        self.browser.setOpenExternalLinks(True)
+        self._link_policy = LinkPolicy(self.browser, lambda: self.filepath)
         layout.addWidget(self.browser, 1)
 
         # 5. Search Bar
@@ -473,7 +475,7 @@ class EmailPanel(BaseViewerPanel):
 
             # Set Body
             if html_body:
-                self._body_fragment = html_body
+                self._body_fragment = sanitize_html(html_body)
             elif text_body:
                 escaped_text = html.escape(text_body).replace("\n", "<br/>")
                 self._body_fragment = f"<p>{escaped_text}</p>"

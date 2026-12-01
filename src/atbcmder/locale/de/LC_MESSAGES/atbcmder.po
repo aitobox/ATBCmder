@@ -16968,3 +16968,25 @@ msgstr "Vorschau (3)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:248
 msgid "Switch back to the rich preview (3)"
 msgstr "Zurück zur formatierten Vorschau (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "Zu deiner Sicherheit wurde dieser Link nicht geöffnet:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "Link blockiert"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "Lokale Datei öffnen?"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "Dieses Dokument verweist auf eine Datei auf deinem Mac:\n%s\n\nMit der Standard-App öffnen?"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[Ungültige Bilddaten]"

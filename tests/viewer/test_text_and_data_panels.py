@@ -444,6 +444,10 @@ def test_p1_126_markdown_panel_macos_label_dark_css_links_and_fifo(
 
         opened_urls: list[QUrl] = []
         monkeypatch.setattr(QDesktopServices, "openUrl", lambda u: opened_urls.append(u) or True)
+        # Local files are only handed to the OS after an explicit confirmation.
+        from PySide6.QtWidgets import QMessageBox
+        monkeypatch.setattr(QMessageBox, "question",
+                            lambda *a, **k: QMessageBox.StandardButton.Open)
 
         panel._on_browser_anchor_clicked(QUrl("docs/guide.txt"))
         assert len(opened_urls) == 1

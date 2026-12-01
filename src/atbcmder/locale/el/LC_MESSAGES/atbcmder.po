@@ -17009,3 +17009,25 @@ msgstr "Προεπισκόπηση (3)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:248
 msgid "Switch back to the rich preview (3)"
 msgstr "Επιστροφή στην πλήρη προεπισκόπηση (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "Για την ασφάλειά σας αυτός ο σύνδεσμος δεν άνοιξε:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "Ο σύνδεσμος αποκλείστηκε"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "Άνοιγμα τοπικού αρχείου;"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "Αυτό το έγγραφο παραπέμπει σε αρχείο στο Mac σας:\n%s\n\nΝα ανοίξει με την προεπιλεγμένη εφαρμογή;"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[Μη έγκυρα δεδομένα εικόνας]"

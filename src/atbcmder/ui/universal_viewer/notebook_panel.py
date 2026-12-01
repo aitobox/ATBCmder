@@ -23,6 +23,8 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .html_sanitizer import safe_data_image_uri, sanitize_html
+from .link_policy import LinkPolicy
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -305,7 +307,7 @@ class NotebookPanel(BaseViewerPanel):
 
         # 3. Main Browser
         self.browser = QTextBrowser(self)
-        self.browser.setOpenExternalLinks(True)
+        self._link_policy = LinkPolicy(self.browser, lambda: self.filepath)
         layout.addWidget(self.browser, 1)
 
         # 4. Search Bar
@@ -507,10 +509,10 @@ class NotebookPanel(BaseViewerPanel):
         try:
             import markdown
 
-            return markdown.markdown(
+            return sanitize_html(markdown.markdown(
                 src,
                 extensions=["extra", "tables", "fenced_code"],
-            )
+            ))
         except Exception:  # No markdown module or bad input: show plain text.
             return f"<p>{html.escape(src).replace(chr(10), '<br/>')}</p>"
 
@@ -552,14 +554,14 @@ class NotebookPanel(BaseViewerPanel):
                 svg_code = _clean_source(data["image/svg+xml"])
                 encoded_svg = urllib.parse.quote(svg_code)
                 return f'<p><img class="output-img" src="data:image/svg+xml;utf8,{encoded_svg}"/></p>'
-            if "image/png" in data:
-                b64 = _clean_source(data["image/png"]).strip().replace("\n", "").replace("\r", "")
-                return f'<p><img class="output-img" src="data:image/png;base64,{b64}"/></p>'
-            if "image/jpeg" in data:
-                b64 = _clean_source(data["image/jpeg"]).strip().replace("\n", "").replace("\r", "")
-                return f'<p><img class="output-img" src="data:image/jpeg;base64,{b64}"/></p>'
+            for mime, subtype in (("image/png", "png"), ("image/jpeg", "jpeg")):
+                if mime in data:
+                    uri = safe_data_image_uri(subtype, _clean_source(data[mime]))
+                    if uri is None:
+                        return f'<div class="output-stream"><pre>{html.escape(tr("[Invalid image data]"))}</pre></div>'
+                    return f'<p><img class="output-img" src="{html.escape(uri, quote=True)}"/></p>'
             if "text/html" in data:
-                html_snippet = _clean_source(data["text/html"])
+                html_snippet = sanitize_html(_clean_source(data["text/html"]))
                 return f'<div class="output-html">{html_snippet}</div>'
             if "text/plain" in data:
                 plain_text = _clean_source(data["text/plain"])

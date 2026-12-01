@@ -124,8 +124,8 @@ msgid_plural "%d Semantic Filter results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:475
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:605
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:477
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:607
 msgid "%d cells (%d code, %d markdown)"
 msgstr ""
 
@@ -165,8 +165,8 @@ msgstr[1] ""
 msgid "%d items"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:660
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:735
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:648
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:723
 msgid "%d lines, %d words, %d headings"
 msgstr ""
 
@@ -682,11 +682,11 @@ msgstr ""
 msgid "(Document contains no readable content)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:376
+#: src/atbcmder/ui/universal_viewer/email_panel.py:378
 msgid "(No Subject)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:364
+#: src/atbcmder/ui/universal_viewer/email_panel.py:366
 msgid "(No content)"
 msgstr ""
 
@@ -694,8 +694,8 @@ msgstr ""
 msgid "(No history yet)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:396
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:729
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:398
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:717
 msgid "(No outline headings)"
 msgstr ""
 
@@ -1763,7 +1763,7 @@ msgstr ""
 msgid "Asymmetric (Left -> Right Mirror)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:508
+#: src/atbcmder/ui/universal_viewer/email_panel.py:510
 msgid "Attachment saved successfully."
 msgstr ""
 
@@ -4352,9 +4352,9 @@ msgstr ""
 msgid "Could not parse file (%s): %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:433
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:504
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:614
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:435
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:506
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:616
 msgid "Could not parse notebook file: %s"
 msgstr ""
 
@@ -4377,8 +4377,8 @@ msgstr ""
 msgid "Could not read archive: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:494
-#: src/atbcmder/ui/universal_viewer/email_panel.py:553
+#: src/atbcmder/ui/universal_viewer/email_panel.py:496
+#: src/atbcmder/ui/universal_viewer/email_panel.py:555
 msgid "Could not read email file: %s"
 msgstr ""
 
@@ -5842,9 +5842,9 @@ msgstr ""
 msgid "Ejecting %s..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:405
-#: src/atbcmder/ui/universal_viewer/email_panel.py:415
-#: src/atbcmder/ui/universal_viewer/email_panel.py:549
+#: src/atbcmder/ui/universal_viewer/email_panel.py:407
+#: src/atbcmder/ui/universal_viewer/email_panel.py:417
+#: src/atbcmder/ui/universal_viewer/email_panel.py:551
 msgid "Email file is empty or missing."
 msgstr ""
 
@@ -6091,7 +6091,7 @@ msgstr ""
 #: src/atbcmder/ui/options/page_favorite_tabs.py:209
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1165
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:749
-#: src/atbcmder/ui/universal_viewer/email_panel.py:510
+#: src/atbcmder/ui/universal_viewer/email_panel.py:512
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:535
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:978
 #: src/atbcmder/ui/editor/window.py:484
@@ -6168,8 +6168,8 @@ msgstr ""
 msgid "Error reading file: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:609
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:674
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:597
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:662
 msgid "Error rendering: %s"
 msgstr ""
 
@@ -6699,7 +6699,7 @@ msgstr ""
 msgid "Failed to remove source file '%s': %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:510
+#: src/atbcmder/ui/universal_viewer/email_panel.py:512
 msgid "Failed to save attachment: %s"
 msgstr ""
 
@@ -6900,7 +6900,7 @@ msgstr ""
 msgid "File character encoding (Click to change)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:600
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:588
 msgid "File does not exist."
 msgstr ""
 
@@ -7110,8 +7110,8 @@ msgstr ""
 msgid "Filter files (⌘F)..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:383
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:728
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:385
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:716
 msgid "Filter headings..."
 msgstr ""
 
@@ -7515,6 +7515,12 @@ msgstr ""
 msgid "For the following paths and their subdirectories:"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid ""
+"For your safety this link was not opened:\n"
+"%s"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1126
 msgid "Force Kill Process"
 msgstr ""
@@ -7586,7 +7592,7 @@ msgstr ""
 msgid "Freehand"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:380
+#: src/atbcmder/ui/universal_viewer/email_panel.py:382
 msgid "From:"
 msgstr ""
 
@@ -8701,7 +8707,7 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:794
 #: src/atbcmder/ui/universal_viewer/image_panel.py:510
 #: src/atbcmder/ui/universal_viewer/image_panel.py:628
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:429
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:431
 #: src/atbcmder/ui/editor/window.py:747
 msgid "Large File"
 msgstr ""
@@ -8917,6 +8923,10 @@ msgstr ""
 
 #: src/atbcmder/ui/editor/window.py:1270
 msgid "Line number (1-%d):"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_commands.py:314
@@ -9221,8 +9231,8 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:794
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:795
 #: src/atbcmder/ui/universal_viewer/image_panel.py:585
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:429
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:430
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:431
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:432
 msgid "MB"
 msgstr ""
 
@@ -10185,8 +10195,8 @@ msgstr ""
 msgid "No Sorting"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:183
-#: src/atbcmder/ui/universal_viewer/email_panel.py:370
+#: src/atbcmder/ui/universal_viewer/email_panel.py:185
+#: src/atbcmder/ui/universal_viewer/email_panel.py:372
 msgid "No Subject"
 msgstr ""
 
@@ -10438,9 +10448,9 @@ msgstr ""
 msgid "Not implemented"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:414
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:424
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:610
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:416
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:426
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:612
 msgid "Notebook file is empty or missing."
 msgstr ""
 
@@ -10638,6 +10648,10 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:253
 msgid "Open Internal Viewer"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:295
@@ -11103,13 +11117,13 @@ msgstr ""
 msgid "Others"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:350
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:726
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:352
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:714
 msgid "Outline (Alt+O)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:350
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:723
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:352
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:711
 msgid "Outline (⌥O)"
 msgstr ""
 
@@ -11669,11 +11683,11 @@ msgstr ""
 msgid "Preview (3)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:215
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:217
 msgid "Preview (Ctrl+Shift+V)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:215
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:217
 msgid "Preview (⌘⇧V)"
 msgstr ""
 
@@ -12976,12 +12990,12 @@ msgstr ""
 msgid "Save As"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:503
+#: src/atbcmder/ui/universal_viewer/email_panel.py:505
 msgid "Save Attachment"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:222
-#: src/atbcmder/ui/universal_viewer/email_panel.py:543
+#: src/atbcmder/ui/universal_viewer/email_panel.py:224
+#: src/atbcmder/ui/universal_viewer/email_panel.py:545
 msgid "Save Attachment..."
 msgstr ""
 
@@ -13203,7 +13217,7 @@ msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:573
 #: src/atbcmder/ui/network_connection_dialog.py:1128
-#: src/atbcmder/ui/universal_viewer/email_panel.py:508
+#: src/atbcmder/ui/universal_viewer/email_panel.py:510
 msgid "Saved"
 msgstr ""
 
@@ -15090,15 +15104,15 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/text_panel.py:221
 #: src/atbcmder/ui/universal_viewer/text_panel.py:307
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
-#: src/atbcmder/ui/universal_viewer/email_panel.py:410
-#: src/atbcmder/ui/universal_viewer/email_panel.py:551
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:419
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:612
+#: src/atbcmder/ui/universal_viewer/email_panel.py:412
+#: src/atbcmder/ui/universal_viewer/email_panel.py:553
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:421
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:614
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:503
 #: src/atbcmder/ui/universal_viewer/data_panel.py:315
 #: src/atbcmder/ui/universal_viewer/data_panel.py:375
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:604
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:669
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:592
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:657
 #: src/atbcmder/ui/editor/window.py:500
 msgid "Skipped special file '%s': not a regular file"
 msgstr ""
@@ -15310,11 +15324,11 @@ msgstr ""
 msgid "Sorting applied"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:214
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:216
 msgid "Source (Ctrl+Shift+V)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:214
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:216
 msgid "Source (⌘⇧V)"
 msgstr ""
 
@@ -16510,6 +16524,14 @@ msgid ""
 "(or click Cancel to skip credentials and restore only XML settings):"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n"
+"%s\n"
+"\n"
+"Open it with its default application?"
+msgstr ""
+
 #: src/atbcmder/ui/editor/window.py:775
 msgid ""
 "This file is inside an archive and opens read-only. To edit it, "
@@ -16611,7 +16633,7 @@ msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:88
 #: src/atbcmder/ui/copy_dialog.py:409
-#: src/atbcmder/ui/universal_viewer/email_panel.py:381
+#: src/atbcmder/ui/universal_viewer/email_panel.py:383
 msgid "To:"
 msgstr ""
 
@@ -16623,13 +16645,13 @@ msgstr ""
 msgid "Toggle Button Bar Visibility"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:351
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:727
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:353
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:715
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:351
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:724
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:353
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:712
 msgid "Toggle Document Outline Sidebar (⌥O)"
 msgstr ""
 
@@ -16731,8 +16753,8 @@ msgstr ""
 msgid "Toggle between panels"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:363
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:731
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:365
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:719
 msgid "Toggle between rendered preview and raw Markdown source"
 msgstr ""
 
@@ -17243,7 +17265,7 @@ msgstr ""
 msgid "Unknown SSH Host Key"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:377
+#: src/atbcmder/ui/universal_viewer/email_panel.py:379
 msgid "Unknown Sender"
 msgstr ""
 
@@ -18169,6 +18191,10 @@ msgstr ""
 msgid "[File '%s' exceeds maximum diff size limit]"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr ""
+
 #: src/atbcmder/ui/multi_rename.py:72
 #: src/atbcmder/ui/multi_rename.py:604
 msgid ""
@@ -18542,8 +18568,8 @@ msgstr ""
 msgid "💾 Save Right"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:214
-#: src/atbcmder/ui/universal_viewer/email_panel.py:542
+#: src/atbcmder/ui/universal_viewer/email_panel.py:216
+#: src/atbcmder/ui/universal_viewer/email_panel.py:544
 msgid "📎 Attachments:"
 msgstr ""
 

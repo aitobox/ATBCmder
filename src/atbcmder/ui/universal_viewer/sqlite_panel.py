@@ -729,7 +729,7 @@ class SqlitePanel(BaseViewerPanel):
     def _load_tables_in_background(self) -> bool:
         try:
             return os.path.getsize(self.filepath) > self.ASYNC_TABLE_LOAD_SIZE
-        except OSError:
+        except OSError:  # Unknown size: query synchronously as before.
             return False
 
     def _start_table_job(self, table_name: str) -> None:

@@ -48,7 +48,7 @@ class ArchiveListing:
 def _stamp(ts: float) -> str:
     try:
         return datetime.datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M:%S") if ts > 0 else "-"
-    except (OverflowError, OSError, ValueError):
+    except (OverflowError, OSError, ValueError):  # Out-of-range archive timestamp.
         return "-"
 
 

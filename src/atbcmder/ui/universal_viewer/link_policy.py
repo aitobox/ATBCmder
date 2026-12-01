@@ -59,7 +59,7 @@ def _is_executable(path: str) -> bool:
         return True
     try:
         st = os.stat(path)
-    except OSError:
+    except OSError:  # Missing target: not executable (it cannot be opened anyway).
         return False
     if stat.S_ISDIR(st.st_mode):
         return True  # Folders (and .app bundles) are launched, not viewed.

@@ -190,5 +190,5 @@ def prefetch_file_head(path: str, limit: int = PREFETCH_BYTES) -> int:
             return 0
         with open(path, "rb", buffering=0) as handle:
             return len(handle.read(limit))
-    except OSError:
+    except OSError:  # Prefetch is best-effort; the viewer reports real errors.
         return 0

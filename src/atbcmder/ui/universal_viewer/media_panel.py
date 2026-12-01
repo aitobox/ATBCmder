@@ -768,11 +768,9 @@ class MediaPanel(BaseViewerPanel):
             self.sibling_index = idx
             self.load(target_file)
             self.file_changed.emit(target_file)
-            win = self.window()
-            if hasattr(win, "open_file"):
-                win.filepath = target_file
-                if hasattr(win, "_update_title"):
-                    win._update_title()
+            sync = getattr(self.window(), "sync_current_file", None)
+            if callable(sync):
+                sync(target_file)
 
     def _on_playlist_video_selected(self, path: str) -> None:
         target_abs = os.path.abspath(path)
@@ -971,10 +969,12 @@ class MediaPanel(BaseViewerPanel):
         elif key in (Qt.Key.Key_C, Qt.Key.Key_V):
             self.cycle_subtitles()
             return True
-        elif key in (Qt.Key.Key_N, Qt.Key.Key_PageDown):
+        elif key == Qt.Key.Key_PageDown:
+            # N / P belong to the viewer's file navigator; PageDown / PageUp
+            # step through the sibling-video playlist.
             self.next_video()
             return True
-        elif key in (Qt.Key.Key_P, Qt.Key.Key_PageUp):
+        elif key == Qt.Key.Key_PageUp:
             self.prev_video()
             return True
         elif key == Qt.Key.Key_L:

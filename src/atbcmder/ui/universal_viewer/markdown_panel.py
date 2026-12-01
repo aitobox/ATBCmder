@@ -12,7 +12,7 @@ import warnings
 from typing import Any, BinaryIO, Optional
 
 from PySide6.QtCore import QEvent, QUrl, Qt
-from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut, QTextDocument
+from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -36,6 +36,7 @@ from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcut
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .search_bar import ViewerSearchBar
+from .document_search import DocumentSearch
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
@@ -222,7 +223,7 @@ class MarkdownPanel(BaseViewerPanel):
 
     SUPPORTED_EXTENSIONS = frozenset({".md", ".markdown"})
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -439,13 +440,7 @@ class MarkdownPanel(BaseViewerPanel):
         self.outline_tree.itemClicked.connect(self._on_outline_item_clicked)
 
         self.browser.anchorClicked.connect(self._on_browser_anchor_clicked)
-        self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
-        self.search_bar.find_next_requested.connect(
-            lambda: self._find_text(self.search_bar.search_input.text(), forward=True)
-        )
-        self.search_bar.find_prev_requested.connect(
-            lambda: self._find_text(self.search_bar.search_input.text(), forward=False)
-        )
+        self._doc_search = DocumentSearch(self.search_bar, lambda: (self.browser if self._is_preview_mode else self.source_edit))
         self.search_bar.closed.connect(self._on_search_closed)
 
         # Shortcuts
@@ -582,29 +577,8 @@ class MarkdownPanel(BaseViewerPanel):
             self.source_edit.setFocus()
 
     def _find_text(self, text: str, forward: bool = True) -> None:
-        if not text:
-            self.search_bar.set_match_info(0, 0)
-            return
-
-        flags = QTextDocument.FindFlag(0)
-        if not forward:
-            flags |= QTextDocument.FindFlag.FindBackward
-
-        widget = self.browser if self._is_preview_mode else self.source_edit
-        found = widget.find(text, flags)
-        if not found:
-            cursor = widget.textCursor()
-            if forward:
-                cursor.movePosition(cursor.MoveOperation.Start)
-            else:
-                cursor.movePosition(cursor.MoveOperation.End)
-            widget.setTextCursor(cursor)
-            found = widget.find(text, flags)
-
-        if found:
-            self.search_bar.set_match_info(1, 1)
-        else:
-            self.search_bar.set_match_info(0, 0)
+        """Search *text* in the rendered content (counted, highlighted, wrapping)."""
+        self._doc_search.search(text, forward)
 
     def load(self, filepath: str) -> None:
         self._connect_theme_signal()

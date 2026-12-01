@@ -36,8 +36,10 @@ def test_viewer_search_bar_i18n(qtbot):
         assert search_bar.case_checkbox.text() == "区分大小写"
         assert search_bar.whole_word_checkbox.text() == "全字匹配"
         assert search_bar.regex_checkbox.text() == "正则表达式"
-        assert search_bar.prev_button.text() == "◀ 上一个"
-        assert search_bar.next_button.text() == "下一个 ▶"
+        # Icon-only navigation buttons carry translated tooltips / accessible names.
+        assert search_bar.prev_button.toolTip() == tr("Previous match (Shift+F3)")
+        assert search_bar.next_button.accessibleName() == tr("Next match (F3)")
+        assert search_bar.prev_button.toolTip() != "Previous match (Shift+F3)"
     finally:
         change_language("en")
 

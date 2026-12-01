@@ -4,7 +4,6 @@ spreadsheet, sqlite, archive, font, tail watcher, and dialog P1 fixes.
 from __future__ import annotations
 
 import gzip
-import inspect
 import json
 import os
 import sqlite3
@@ -32,7 +31,7 @@ from atbcmder.ui.universal_viewer.spreadsheet_panel import (
     SpreadsheetPanel,
     VirtualSpreadsheetModel,
 )
-from atbcmder.ui.universal_viewer.sqlite_panel import SqlitePanel, _iter_search_cells
+from atbcmder.ui.universal_viewer.sqlite_panel import SqlitePanel
 from atbcmder.ui.universal_viewer.tail_watcher import FileTailWatcher
 from atbcmder.ui.universal_viewer.text_panel import FileLoaderWorker, TextPanel
 
@@ -542,8 +541,6 @@ def test_p1_135_spreadsheet_surfaces_iterator_errors_and_searches_unloaded_rows(
 def test_p1_136_sqlite_lazy_search_and_retranslate_ui(
     tmp_path: Path, qapp: QApplication
 ) -> None:
-    assert inspect.isgeneratorfunction(_iter_search_cells)
-
     db_path = tmp_path / "sample.db"
     conn = sqlite3.connect(str(db_path))
     conn.execute("CREATE TABLE items (id INT, label TEXT)")

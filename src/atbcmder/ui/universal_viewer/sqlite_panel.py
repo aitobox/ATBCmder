@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import sqlite3
 import stat
 import threading
@@ -34,6 +35,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .search_bar import ViewerSearchBar
+from .document_search import compile_query
 from .spreadsheet_panel import VirtualSpreadsheetModel
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -130,47 +132,12 @@ def _object_item_text(obj_type: str, name: str, count: int) -> str:
     return f"{type_tag} {name}{count_str}"
 
 
-def _iter_search_cells(
-    rows: int,
-    cols: int,
-    start_row: int,
-    start_col: int,
-    forward: bool,
-) -> Iterator[tuple[int, int]]:
-    """Lazily yield ``(row, col)`` cell coordinates in wrap-around search order."""
-    if rows <= 0 or cols <= 0:
-        return
-
-    if forward:
-        for c in range(max(0, start_col + 1), cols):
-            yield (start_row, c)
-        for r in range(start_row + 1, rows):
-            for c in range(cols):
-                yield (r, c)
-        for r in range(start_row):
-            for c in range(cols):
-                yield (r, c)
-        for c in range(0, min(max(0, start_col + 1), cols)):
-            yield (start_row, c)
-    else:
-        for c in range(start_col - 1, -1, -1):
-            yield (start_row, c)
-        for r in range(start_row - 1, -1, -1):
-            for c in range(cols - 1, -1, -1):
-                yield (r, c)
-        for r in range(rows - 1, start_row, -1):
-            for c in range(cols - 1, -1, -1):
-                yield (r, c)
-        for c in range(cols - 1, max(-1, start_col - 1), -1):
-            yield (start_row, c)
-
-
 class SqlitePanel(BaseViewerPanel):
     """Panel providing structured schema and data view for SQLite database files."""
 
     SUPPORTED_EXTENSIONS = frozenset({".sqlite", ".sqlite3", ".db"})
 
-    CAPABILITIES = ViewerCapabilities.SEARCH
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -359,6 +326,9 @@ class SqlitePanel(BaseViewerPanel):
         self.search_bar.find_prev_requested.connect(
             lambda: self._find_text(self.search_bar.search_input.text(), forward=False)
         )
+        self.search_bar.options_changed.connect(
+            lambda *_: self._find_text(self.search_bar.search_input.text(), forward=True)
+        )
         self.search_bar.closed.connect(self._on_search_closed)
 
         # Keyboard shortcuts
@@ -373,45 +343,54 @@ class SqlitePanel(BaseViewerPanel):
         self.search_bar.hide()
         self.table_view.setFocus()
 
+    #: Upper bound of cells scanned per search so huge result sets stay responsive.
+    MAX_SEARCH_CELLS = 500_000
+
     def _find_text(self, text: str, forward: bool = True) -> None:
-        if not text:
+        """Find *text* in the loaded rows, honouring the search options; wraps around."""
+        model = self.table_view.model()
+        if not text or not model:
             self.search_bar.set_match_info(0, 0)
             return
-
-        model = self.table_view.model()
-        if not model:
+        try:
+            pattern = compile_query(text, case_sensitive=self.search_bar.case_sensitive,
+                                    whole_word=self.search_bar.whole_word,
+                                    is_regex=self.search_bar.is_regex)
+        except re.error as exc:
             self.search_bar.set_match_info(0, 0)
+            self.search_bar.set_regex_error(str(exc))
             return
 
         rows = model.rowCount()
         cols = model.columnCount()
-        if rows == 0 or cols == 0:
+        matches: list[tuple[int, int]] = []
+        scanned = 0
+        for r in range(rows):
+            for c in range(cols):
+                value = model.data(model.index(r, c), Qt.ItemDataRole.DisplayRole)
+                if value is not None and pattern.search(str(value)):
+                    matches.append((r, c))
+            scanned += cols
+            if scanned >= self.MAX_SEARCH_CELLS:
+                break
+        if not matches:
             self.search_bar.set_match_info(0, 0)
             return
 
         current_idx = self.table_view.currentIndex()
-        if current_idx.isValid():
-            start_row = max(0, min(current_idx.row(), rows - 1))
-            start_col = max(0, min(current_idx.column(), cols - 1))
+        current = (current_idx.row(), current_idx.column()) if current_idx.isValid() else None
+        if current is None:
+            pos = 0 if forward else len(matches) - 1
+        elif forward:
+            pos = next((k for k, m in enumerate(matches) if m > current), 0)
         else:
-            start_row = 0
-            start_col = -1 if forward else 0
-
-        query = text.lower()
-        found = False
-
-        for r, c in _iter_search_cells(rows, cols, start_row, start_col, forward):
-            val = str(model.data(model.index(r, c), Qt.ItemDataRole.DisplayRole) or "").lower()
-            if query in val:
-                idx = model.index(r, c)
-                self.table_view.setCurrentIndex(idx)
-                self.table_view.scrollTo(idx)
-                self.search_bar.set_match_info(1, 1)
-                found = True
-                break
-
-        if not found:
-            self.search_bar.set_match_info(0, 0)
+            pos = next((k for k in range(len(matches) - 1, -1, -1) if matches[k] < current),
+                       len(matches) - 1)
+        r, c = matches[pos]
+        idx = model.index(r, c)
+        self.table_view.setCurrentIndex(idx)
+        self.table_view.scrollTo(idx)
+        self.search_bar.set_match_info(pos + 1, len(matches))
 
     def copy_selection_to_clipboard(self) -> None:
         """Copy selected table cells to clipboard as Tab-Separated Values (TSV)."""

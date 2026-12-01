@@ -897,6 +897,7 @@ class TextPanel(BaseViewerPanel):
         is_regex = self.search_bar.is_regex
 
         matches: list[tuple[int, int]] = []
+        regex_error = ""
         try:
             if is_regex:
                 flags = 0 if case_sensitive else re.IGNORECASE
@@ -920,13 +921,18 @@ class TextPanel(BaseViewerPanel):
                 matches.append((u16_start, u16_len))
                 if len(matches) >= self.MAX_SEARCH_MATCHES:
                     break
-        except re.error:
+        except re.error as exc:
             matches = []
+            regex_error = str(exc)
 
         self._search_matches = matches
         total_count = len(matches)
 
-        if total_count == 0:
+        if regex_error:
+            self._current_match_index = -1
+            self.search_bar.set_match_info(0, 0)
+            self.search_bar.set_regex_error(regex_error)
+        elif total_count == 0:
             self._current_match_index = -1
             self.search_bar.set_match_info(0, 0)
             if not self._stream_eof and self._file_size > 0:

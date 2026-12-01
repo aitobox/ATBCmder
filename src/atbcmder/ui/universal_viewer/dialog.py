@@ -27,8 +27,9 @@ from ..utils import get_app_icon_by_name
 from ..overflow_toolbar import OverflowController
 from ..window_geometry import restore_window_geometry, save_window_geometry
 from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .file_navigator import ViewerFileNavigator
+from .file_navigator import ViewerFileNavigator, normalize_viewer_path, prefetch_file_head
 from .panel_factory import panel_class_for_file
+from .search_bar import ViewerSearchBar
 from .text_panel import TextPanel
 
 _log = logging.getLogger(__name__)
@@ -78,8 +79,13 @@ class UniversalViewerDialog(QMainWindow):
         file_list: Optional[list[str]] = None,
     ) -> None:
         super().__init__(parent, Qt.WindowType.Window)
-        self.filepath: str = os.path.abspath(filepath)
-        self.navigator: ViewerFileNavigator = ViewerFileNavigator(self.filepath, file_list)
+        from ...core.config import Config
+        cfg = Config()
+        self.filepath: str = normalize_viewer_path(filepath)
+        self.navigator: ViewerFileNavigator = ViewerFileNavigator(
+            self.filepath, file_list, wrap=bool(cfg.get("viewer", "navigator_wrap", default=False)))
+        self._sync_panel_cursor = bool(cfg.get("viewer", "sync_panel_cursor", default=False))
+        self._prefetch_adjacent = bool(cfg.get("viewer", "prefetch_adjacent", default=True))
         self._panel_actions: list[QAction] = []
 
         self.resize(800, 600)
@@ -433,6 +439,9 @@ class UniversalViewerDialog(QMainWindow):
         for action in (self._action_wrap, self._action_line_nums, self._action_tail, self._action_goto_line):
             action.setVisible(is_text)
         self._action_search.setVisible(ViewerCapabilities.SEARCH in caps)
+        search_widget = panel.get_search_widget() if panel is not None else None
+        if isinstance(search_widget, ViewerSearchBar):
+            search_widget.set_options_visible(ViewerCapabilities.SEARCH_OPTIONS in caps)
         zoom = ViewerCapabilities.ZOOM in caps
         for action in (self._action_zoom_in, self._action_zoom_out, self._action_zoom_reset):
             action.setEnabled(zoom)
@@ -509,7 +518,7 @@ class UniversalViewerDialog(QMainWindow):
 
     def open_file(self, filepath: str) -> None:
         """Open a new file in the viewer, reusing or switching panels as appropriate."""
-        self.filepath = os.path.abspath(filepath)
+        self.filepath = normalize_viewer_path(filepath)
         self._update_title()
         self._update_nav_actions()
 
@@ -536,12 +545,39 @@ class UniversalViewerDialog(QMainWindow):
         next_path = self.navigator.next_file()
         if next_path:
             self.open_file(next_path)
+            self._after_navigation()
 
     def navigate_prev_file(self) -> None:
         """Move to previous file in navigator and load it."""
         prev_path = self.navigator.prev_file()
         if prev_path:
             self.open_file(prev_path)
+            self._after_navigation()
+
+    def sync_current_file(self, filepath: str) -> None:
+        """A panel switched files on its own (e.g. a video playlist); follow it."""
+        self.filepath = normalize_viewer_path(filepath)
+        self.navigator.select(self.filepath)
+        self._update_title()
+        self._update_nav_actions()
+        self._after_navigation()
+
+    def _after_navigation(self) -> None:
+        """Optionally move the file panel cursor and warm the neighbours' cache."""
+        if self._sync_panel_cursor:
+            panel = getattr(self.parent(), "active_panel", None)
+            focus_file = getattr(panel, "focus_file", None)
+            if callable(focus_file):
+                try:
+                    focus_file(self.filepath)
+                except Exception:  # The panel may be mid-navigation; never block viewing.
+                    _log.debug("File panel cursor sync failed", exc_info=True)
+        if self._prefetch_adjacent:
+            from PySide6.QtCore import QThreadPool
+            for neighbour in {self.navigator.peek_next(), self.navigator.peek_prev()}:
+                if neighbour and neighbour != self.filepath:
+                    QThreadPool.globalInstance().start(
+                        lambda path=neighbour: prefetch_file_head(path))
 
     def _apply_panel_accessibility(self, *_args: object) -> None:
         from ..accessibility import apply_accessibility
@@ -718,11 +754,19 @@ class UniversalViewerDialog(QMainWindow):
             event.accept()
             return
 
-        # 4. Ctrl+G (Go to line dialog)
-        if ctrl and key == Qt.Key.Key_G and is_text:
-            self._goto_line_dialog()
-            event.accept()
-            return
+        # 4. ⌘G / ⇧⌘G find again while searching; otherwise ⌘G is Go to Line.
+        if ctrl and key == Qt.Key.Key_G and current is not None:
+            if current.is_search_visible():
+                if shift:
+                    current.find_prev()
+                else:
+                    current.find_next()
+                event.accept()
+                return
+            if is_text:
+                self._goto_line_dialog()
+                event.accept()
+                return
 
         # 4b. Ctrl+O (Open with system default application)
         if ctrl and key == Qt.Key.Key_O:

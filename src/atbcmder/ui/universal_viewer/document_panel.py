@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from PySide6.QtGui import QKeySequence, QPalette, QShortcut, QTextDocument
+from PySide6.QtGui import QKeySequence, QPalette, QShortcut
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
@@ -32,6 +32,7 @@ from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
+from .document_search import DocumentSearch
 from atbcmder.core.theme_metrics import font_px, insets
 
 _log = logging.getLogger(__name__)
@@ -285,7 +286,7 @@ class DocumentPanel(BaseViewerPanel):
     SUPPORTED_EXTENSIONS = frozenset({".docx", ".doc", ".rtf", ".odt"})
     REQUIRED_PACKAGES = ["python-docx"]
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.EDIT_HANDOFF
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -335,9 +336,7 @@ class DocumentPanel(BaseViewerPanel):
         # 3. Search Bar
         self.search_bar = ViewerSearchBar(self)
         self.search_bar.hide()
-        self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
-        self.search_bar.find_next_requested.connect(lambda: self._find_text(self.search_bar.search_input.text(), forward=True))
-        self.search_bar.find_prev_requested.connect(lambda: self._find_text(self.search_bar.search_input.text(), forward=False))
+        self._doc_search = DocumentSearch(self.search_bar, lambda: self.browser)
         self.search_bar.closed.connect(self._on_search_closed)
         layout.addWidget(self.search_bar)
 
@@ -496,26 +495,8 @@ class DocumentPanel(BaseViewerPanel):
         self.browser.setFocus()
 
     def _find_text(self, text: str, forward: bool = True) -> None:
-        if not text:
-            self.search_bar.set_match_info(0, 0)
-            return
-        flags = QTextDocument.FindFlag(0)
-        if not forward:
-            flags |= QTextDocument.FindFlag.FindBackward
-        found = self.browser.find(text, flags)
-        if not found:
-            cursor = self.browser.textCursor()
-            if forward:
-                cursor.movePosition(cursor.MoveOperation.Start)
-            else:
-                cursor.movePosition(cursor.MoveOperation.End)
-            self.browser.setTextCursor(cursor)
-            found = self.browser.find(text, flags)
-
-        if found:
-            self.search_bar.set_match_info(1, 1)
-        else:
-            self.search_bar.set_match_info(0, 0)
+        """Search *text* in the rendered content (counted, highlighted, wrapping)."""
+        self._doc_search.search(text, forward)
 
     def load(self, filepath: str) -> None:
         """Load and display document content."""

@@ -30,6 +30,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .search_bar import ViewerSearchBar
+from .document_search import DocumentSearch
 from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill
 
@@ -135,7 +136,7 @@ class EmailPanel(BaseViewerPanel):
 
     SUPPORTED_EXTENSIONS = frozenset({".eml"})
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -325,13 +326,7 @@ class EmailPanel(BaseViewerPanel):
     def _connect_signals(self) -> None:
         self.btn_save_attach.clicked.connect(self._save_selected_attachment)
         self.attach_list.itemDoubleClicked.connect(lambda _: self._save_selected_attachment())
-        self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
-        self.search_bar.find_next_requested.connect(
-            lambda: self._find_text(self.search_bar.search_input.text(), forward=True)
-        )
-        self.search_bar.find_prev_requested.connect(
-            lambda: self._find_text(self.search_bar.search_input.text(), forward=False)
-        )
+        self._doc_search = DocumentSearch(self.search_bar, lambda: self.browser)
         self.search_bar.closed.connect(self._on_search_closed)
 
         find_sc = QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
@@ -345,28 +340,8 @@ class EmailPanel(BaseViewerPanel):
         self.browser.setFocus()
 
     def _find_text(self, text: str, forward: bool = True) -> None:
-        if not text:
-            self.search_bar.set_match_info(0, 0)
-            return
-
-        flags = QTextDocument.FindFlag(0)
-        if not forward:
-            flags |= QTextDocument.FindFlag.FindBackward
-
-        found = self.browser.find(text, flags)
-        if not found:
-            cursor = self.browser.textCursor()
-            if forward:
-                cursor.movePosition(cursor.MoveOperation.Start)
-            else:
-                cursor.movePosition(cursor.MoveOperation.End)
-            self.browser.setTextCursor(cursor)
-            found = self.browser.find(text, flags)
-
-        if found:
-            self.search_bar.set_match_info(1, 1)
-        else:
-            self.search_bar.set_match_info(0, 0)
+        """Search *text* in the rendered content (counted, highlighted, wrapping)."""
+        self._doc_search.search(text, forward)
 
     def _show_error(self, message: str) -> None:
         self.error_label.setText(message)

@@ -807,6 +807,14 @@ class FilePanel(QWidget):
         kind, resolved = result if isinstance(result, tuple) and len(result) == 2 else ("missing", fallback_target)
         self._handle_classified_local_path(token, tab, kind, resolved)
 
+    def focus_file(self, path: str) -> bool:
+        """Move the cursor to *path* if it is listed in the current directory."""
+        model = self.current_model()
+        if model is None or not same_path(os.path.dirname(path), model.current_path):
+            return False
+        self._focus_file_in_current_dir(model, os.path.basename(path))
+        return True
+
     def _focus_file_in_current_dir(self, model: FileSystemModel, filename: str) -> None:
         idx = model.index_of_name(filename)
         if idx < 0:

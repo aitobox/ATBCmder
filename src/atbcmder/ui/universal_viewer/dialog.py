@@ -18,132 +18,16 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-import importlib
-
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
 from .file_navigator import ViewerFileNavigator
+from .panel_factory import panel_class_for_file
 from .text_panel import TextPanel
 
 _log = logging.getLogger(__name__)
-
-# Static extension-to-panel mapping for lazy module loading
-_EXT_TO_PANEL_MAP: dict[str, tuple[str, str]] = {
-    # ImagePanel
-    ".ico": ("image_panel", "ImagePanel"),
-    ".jfif": ("image_panel", "ImagePanel"),
-    ".webp": ("image_panel", "ImagePanel"),
-    ".svg": ("image_panel", "ImagePanel"),
-    ".bmp": ("image_panel", "ImagePanel"),
-    ".gif": ("image_panel", "ImagePanel"),
-    ".png": ("image_panel", "ImagePanel"),
-    ".jpg": ("image_panel", "ImagePanel"),
-    ".jpeg": ("image_panel", "ImagePanel"),
-    ".tiff": ("image_panel", "ImagePanel"),
-    ".tif": ("image_panel", "ImagePanel"),
-    ".heic": ("image_panel", "ImagePanel"),
-    ".heif": ("image_panel", "ImagePanel"),
-    ".cr2": ("image_panel", "ImagePanel"),
-    ".nef": ("image_panel", "ImagePanel"),
-    ".arw": ("image_panel", "ImagePanel"),
-    ".dng": ("image_panel", "ImagePanel"),
-    ".rw2": ("image_panel", "ImagePanel"),
-    ".orf": ("image_panel", "ImagePanel"),
-    ".psd": ("image_panel", "ImagePanel"),
-
-    # MediaPanel
-    ".mp3": ("media_panel", "MediaPanel"),
-    ".wav": ("media_panel", "MediaPanel"),
-    ".ogg": ("media_panel", "MediaPanel"),
-    ".flac": ("media_panel", "MediaPanel"),
-    ".m4a": ("media_panel", "MediaPanel"),
-    ".aac": ("media_panel", "MediaPanel"),
-    ".wma": ("media_panel", "MediaPanel"),
-    ".mp4": ("media_panel", "MediaPanel"),
-    ".mkv": ("media_panel", "MediaPanel"),
-    ".avi": ("media_panel", "MediaPanel"),
-    ".mov": ("media_panel", "MediaPanel"),
-    ".wmv": ("media_panel", "MediaPanel"),
-    ".webm": ("media_panel", "MediaPanel"),
-    ".m4v": ("media_panel", "MediaPanel"),
-    ".ts": ("media_panel", "MediaPanel"),
-    ".mp2": ("media_panel", "MediaPanel"),
-    ".flv": ("media_panel", "MediaPanel"),
-    ".opus": ("media_panel", "MediaPanel"),
-    ".ape": ("media_panel", "MediaPanel"),
-    ".aiff": ("media_panel", "MediaPanel"),
-
-    # SpreadsheetPanel
-    ".csv": ("spreadsheet_panel", "SpreadsheetPanel"),
-    ".tsv": ("spreadsheet_panel", "SpreadsheetPanel"),
-    ".xlsx": ("spreadsheet_panel", "SpreadsheetPanel"),
-    ".xls": ("spreadsheet_panel", "SpreadsheetPanel"),
-
-    # DocumentPanel
-    ".docx": ("document_panel", "DocumentPanel"),
-    ".doc": ("document_panel", "DocumentPanel"),
-    ".rtf": ("document_panel", "DocumentPanel"),
-    ".odt": ("document_panel", "DocumentPanel"),
-
-    # PresentationPanel
-    ".pptx": ("presentation_panel", "PresentationPanel"),
-    ".ppt": ("presentation_panel", "PresentationPanel"),
-
-    # SqlitePanel
-    ".sqlite": ("sqlite_panel", "SqlitePanel"),
-    ".sqlite3": ("sqlite_panel", "SqlitePanel"),
-    ".db": ("sqlite_panel", "SqlitePanel"),
-
-    # MarkdownPanel
-    ".md": ("markdown_panel", "MarkdownPanel"),
-    ".markdown": ("markdown_panel", "MarkdownPanel"),
-
-    # ArchiveInspectorPanel
-    ".zip": ("archive_panel", "ArchiveInspectorPanel"),
-    ".tar": ("archive_panel", "ArchiveInspectorPanel"),
-    ".gz": ("archive_panel", "ArchiveInspectorPanel"),
-    ".tgz": ("archive_panel", "ArchiveInspectorPanel"),
-    ".bz2": ("archive_panel", "ArchiveInspectorPanel"),
-    ".tbz2": ("archive_panel", "ArchiveInspectorPanel"),
-    ".xz": ("archive_panel", "ArchiveInspectorPanel"),
-    ".txz": ("archive_panel", "ArchiveInspectorPanel"),
-    ".7z": ("archive_panel", "ArchiveInspectorPanel"),
-    ".rar": ("archive_panel", "ArchiveInspectorPanel"),
-    ".iso": ("archive_panel", "ArchiveInspectorPanel"),
-    ".cpio": ("archive_panel", "ArchiveInspectorPanel"),
-    ".cab": ("archive_panel", "ArchiveInspectorPanel"),
-    ".lzma": ("archive_panel", "ArchiveInspectorPanel"),
-    ".zst": ("archive_panel", "ArchiveInspectorPanel"),
-    ".lz4": ("archive_panel", "ArchiveInspectorPanel"),
-    ".whl": ("archive_panel", "ArchiveInspectorPanel"),
-    ".jar": ("archive_panel", "ArchiveInspectorPanel"),
-    ".apk": ("archive_panel", "ArchiveInspectorPanel"),
-
-    # FontPanel
-    ".ttf": ("font_panel", "FontPanel"),
-    ".otf": ("font_panel", "FontPanel"),
-    ".woff": ("font_panel", "FontPanel"),
-    ".woff2": ("font_panel", "FontPanel"),
-    ".ttc": ("font_panel", "FontPanel"),
-
-    # EmailPanel
-    ".eml": ("email_panel", "EmailPanel"),
-
-    # NotebookPanel
-    ".ipynb": ("notebook_panel", "NotebookPanel"),
-
-    # DataPanel
-    ".json": ("data_panel", "DataPanel"),
-    ".toml": ("data_panel", "DataPanel"),
-    ".yaml": ("data_panel", "DataPanel"),
-    ".yml": ("data_panel", "DataPanel"),
-    ".xml": ("data_panel", "DataPanel"),
-    ".plist": ("data_panel", "DataPanel"),
-}
-
 
 class UniversalViewerDialog(QMainWindow):
     """Non-modal, multi-instance file viewer window.
@@ -262,6 +146,15 @@ class UniversalViewerDialog(QMainWindow):
 
         self.toolbar.addSeparator()
 
+        # Hand the file to the F4 editor (image or text)
+        self._action_edit = QAction(get_app_icon_by_name("document-edit", 20), tr("Edit (F4)"), self)
+        self._action_edit.setShortcut(QKeySequence(Qt.Key.Key_F4))
+        self._action_edit.setShortcutContext(Qt.ShortcutContext.WindowShortcut)
+        self._action_edit.setToolTip(tr("Open this file in the editor (F4)"))
+        self._action_edit.triggered.connect(self.edit_current_file)
+        self.toolbar.addAction(self._action_edit)
+        self.addAction(self._action_edit)  # F4 also works while the toolbar is hidden
+
         # Open in System Default
         open_sys_text = tr("Open in System (⌘O)") if sys.platform == "darwin" else tr("Open in System (Ctrl+O)")
         open_sys_tip = tr("Open file in default system application (⌘O)") if sys.platform == "darwin" else tr("Open file in default system application (Ctrl+O)")
@@ -280,6 +173,33 @@ class UniversalViewerDialog(QMainWindow):
         # Hidden buttons collapse into a rightmost dropdown on narrow windows.
         self._toolbar_overflow = OverflowController(self.toolbar)
 
+    def _can_edit_current_file(self) -> bool:
+        """F4 handoff is offered for editable files that are not VFS temp copies."""
+        from atbcmder.core.file_type_registry import EditorKind, resolve_editor_kind
+        from atbcmder.core.vfs_temp import vfs_temp_root
+        try:
+            is_temp = os.path.commonpath([self.filepath, str(vfs_temp_root())]) == str(vfs_temp_root())
+        except ValueError:
+            is_temp = False
+        return not is_temp and resolve_editor_kind(self.filepath) is not EditorKind.EXTERNAL_ONLY
+
+    def edit_current_file(self) -> None:
+        """Open the viewed file in the image or text editor (F4)."""
+        if not self._can_edit_current_file():
+            return
+        owner = self.parent()
+        if owner is not None and hasattr(owner, "_open_editor"):
+            owner._open_editor(self.filepath)
+            return
+        from atbcmder.core.file_type_registry import EditorKind, resolve_editor_kind
+        if resolve_editor_kind(self.filepath) is EditorKind.IMAGE:
+            from ..image_editor import ImageEditorDialog
+            editor: QWidget = ImageEditorDialog(self.filepath, owner)
+        else:
+            from ..editor import EditorWindow
+            editor = EditorWindow(self.filepath, owner)
+        editor.show()
+
     def _update_title(self) -> None:
         """Update window title with filename and current index / total files if multiple."""
         filename = os.path.basename(self.filepath)
@@ -296,6 +216,9 @@ class UniversalViewerDialog(QMainWindow):
         self._action_next.setEnabled(self.navigator.has_next())
 
     def retranslate_ui(self, lang: Optional[str] = None) -> None:
+        if hasattr(self, "_action_edit"):
+            self._action_edit.setText(tr("Edit (F4)"))
+            self._action_edit.setToolTip(tr("Open this file in the editor (F4)"))
         """Re-apply translations to window title, toolbar, and child panels."""
         if getattr(self, "_toolbar_overflow", None) is not None:
             self._toolbar_overflow.retranslate_ui()
@@ -368,55 +291,17 @@ class UniversalViewerDialog(QMainWindow):
         if hasattr(current, "retranslate_ui"):
             current.retranslate_ui()
 
-    def _panel_class_for_ext(self, ext: str) -> type[BaseViewerPanel]:
-        """Determine panel class corresponding to file extension lazily."""
-        ext_lower = ext.lower()
-        if ext_lower == ".epub":
-            from .epub_panel import get_epub_panel_class
-            return get_epub_panel_class()
-
-        if ext_lower == ".pdf":
-            try:
-                from PySide6.QtPdfWidgets import QPdfView  # noqa: F401
-                from .pdf_panel import PdfPanel
-                return PdfPanel
-            except ImportError:
-                return TextPanel
-
-        entry = _EXT_TO_PANEL_MAP.get(ext_lower)
-        if entry:
-            mod_name, cls_name = entry
-            mod = importlib.import_module(f".{mod_name}", __package__)
-            item = getattr(mod, cls_name)
-            if callable(item) and not isinstance(item, type):
-                return item()
-            return item
-
-        return TextPanel
-
     def _panel_class_for_file(self, filepath: str) -> type[BaseViewerPanel]:
-        """Panel class for *filepath*, honouring a panel's ``MAX_RENDER_SIZE`` cap.
+        """Panel class for *filepath* from the shared registry, honouring size caps.
 
         Panels that render whole files on the GUI thread declare a size cap;
         larger files fall back to TextPanel, which loads in chunks.
         """
-        return self._apply_size_cap(self._panel_class_for_ext(Path(filepath).suffix), filepath)
-
-    @staticmethod
-    def _apply_size_cap(cls: type[BaseViewerPanel], filepath: str) -> type[BaseViewerPanel]:
-        limit = getattr(cls, "MAX_RENDER_SIZE", None)
-        if limit is not None:
-            try:
-                if os.path.getsize(filepath) > limit:
-                    return TextPanel
-            except OSError:
-                pass  # missing/unreadable: let the panel report it
-        return cls
+        return panel_class_for_file(filepath)
 
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
-        """Instantiate appropriate viewer panel for the given extension."""
-        cls = self._apply_size_cap(self._panel_class_for_ext(ext), self.filepath)
-        panel = cls(self)
+        """Instantiate the viewer panel for the current file (*ext* kept for overrides)."""
+        panel = self._panel_class_for_file(self.filepath)(self)
         panel.request_next_file.connect(self.navigate_next_file)
         return panel
 
@@ -424,6 +309,10 @@ class UniversalViewerDialog(QMainWindow):
         """Update top toolbar visibility and action states based on current panel type."""
         if not hasattr(self, "toolbar") or not self.toolbar:
             return
+
+        can_edit = self._can_edit_current_file()
+        self._action_edit.setVisible(can_edit)
+        self._action_edit.setEnabled(can_edit)
 
         panel_type = type(panel).__name__ if panel else ""
         if panel_type in ("MediaPanel", "PdfPanel", "EpubPanel", "SimpleEpubPanel"):

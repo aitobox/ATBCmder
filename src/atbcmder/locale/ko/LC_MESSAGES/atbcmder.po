@@ -17,9 +17,8 @@ msgstr "(%d개의 코어)"
 msgid " bytes"
 msgstr "바이트"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 msgid " s"
 msgstr "초"
@@ -501,9 +500,8 @@ msgstr "100 MB (ZIP 드라이브)"
 msgid "10s ⏩"
 msgstr "10대 ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2배 초고해상도 확대"
@@ -1797,9 +1795,8 @@ msgstr "'%s' 파일을 자신에게 복사할 수 없습니다."
 msgid "Cannot create directory '%s': %s"
 msgstr "'%s' 디렉터리를 생성할 수 없습니다: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "이미지를 불러올 수 없습니다:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "이미지를 불러올 수 없습니다:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "왼쪽 파일을 수정할 수 없습니다: 읽기 전용 보호가 활성화되어 있습니다"
@@ -3187,9 +3184,8 @@ msgstr "%s에 대한 링크를 생성할 수 없습니다:\n%s"
 msgid "Could not load directory: %s"
 msgstr "디렉터리를 로드할 수 없습니다: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "파일을 로드할 수 없습니다:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "파일을 로드할 수 없습니다:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -4494,9 +4490,8 @@ msgstr "줄 번호 입력 (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "탭 세트 이름 입력:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "새 파일 이름 입력:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "새 파일 이름 입력:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4840,11 +4835,13 @@ msgstr "외부 아카이브 프로그램"
 msgid "External Disks Access Granted ✓"
 msgstr "외부 디스크 액세스 허용됨 ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "외부 편집자"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "외부 편집자"
 
-#~ msgid "External Viewer"
-#~ msgstr "외부 뷰어"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "외부 뷰어"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5469,9 +5466,8 @@ msgstr "최근 수정한 파일과 폴더를 찾아 디스크 사용량이 큰 �
 msgid "Find text inside files..."
 msgstr "파일 내에서 텍스트 찾기..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "텍스트 찾기..."
+#~ msgid "Find text..."
+#~ msgstr "텍스트 찾기..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5518,9 +5514,8 @@ msgstr "첫 글자 대문자"
 msgid "First split file must end with .001 extension."
 msgstr "첫 번째 분할 파일은 .001 확장자로 끝나야 합니다."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "창에 맞춤"
+#~ msgid "Fit"
+#~ msgstr "창에 맞춤"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6152,9 +6147,8 @@ msgstr "도움말 — ATBCmder"
 msgid "Hex (2)"
 msgstr "16진수 (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "16진수 보기"
+#~ msgid "Hex View"
+#~ msgstr "16진수 보기"
 
 msgid "Hide Details..."
 msgstr "자세한 정보 숨기기..."
@@ -6303,10 +6297,8 @@ msgstr "이미지 센터"
 msgid "Image Editor"
 msgstr "이미지 편집기"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "이미지 보기 — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "이미지 보기 — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7660,9 +7652,8 @@ msgstr "사용 가능한 새 버전:"
 msgid "New:"
 msgstr "새로운 기능:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "다음"
+#~ msgid "Next"
+#~ msgstr "다음"
 
 msgid "Next (N)"
 msgstr "다음(N)"
@@ -8931,9 +8922,8 @@ msgstr "명령 모드를 활성화하려면 '/'를 누르세요."
 msgid "Pressure:"
 msgstr "압력:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "이전"
+#~ msgid "Prev"
+#~ msgstr "이전"
 
 msgid "Prev (P)"
 msgstr "이전 (P)"
@@ -12370,9 +12360,8 @@ msgstr "테스트 중…"
 msgid "Text"
 msgstr "텍스트"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "텍스트 '%s'을(를) 찾을 수 없습니다."
+#~ msgid "Text '%s' not found."
+#~ msgstr "텍스트 '%s'을(를) 찾을 수 없습니다."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -13440,9 +13429,8 @@ msgstr "WLX 플러그인 구성"
 msgid "WLX plugin config"
 msgstr "WLX 플러그인 구성"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "오픈 전 대기 시간:"
+#~ msgid "Wait time before open:"
+#~ msgstr "오픈 전 대기 시간:"
 
 msgid "Waiting for browser authorization..."
 msgstr "브라우저 승인을 기다리는 중..."
@@ -14565,15 +14553,11 @@ msgstr "원격 파일 다운로드 중"
 msgid "Encoding:"
 msgstr "인코딩:"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "찾기 (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "찾기 (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "찾기 (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "찾기 (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -14609,15 +14593,11 @@ msgstr "글꼴 크기 늘리기 (⌘+)"
 msgid "Overwrite File"
 msgstr "파일 덮어쓰기"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "다시 실행 (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "다시 실행 (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "다시 실행 (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "다시 실행 (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -14629,15 +14609,11 @@ msgstr "마지막 편집 다시 실행 (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "마지막 편집 다시 실행 (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "다시 불러오기 (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "다시 불러오기 (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "다시 불러오기 (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "다시 불러오기 (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -14649,25 +14625,17 @@ msgstr "디스크에서 다시 불러오기 / 되돌리기 (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "디스크에서 다시 불러오기 / 되돌리기 (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "바꾸기 (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "바꾸기 (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "바꾸기 (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "바꾸기 (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "줌 재설정 (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "줌 재설정 (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "줌 재설정 (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "줌 재설정 (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -14679,25 +14647,17 @@ msgstr "글꼴 크기를 기본값으로 재설정 (Ctrl+0)"
 msgid "Reset font size to default (⌘0)"
 msgstr "글꼴 크기를 기본값으로 재설정 (⌘0)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "저장 (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "저장 (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "저장 (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "저장 (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "다른 이름으로 저장 (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "다른 이름으로 저장 (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "다른 이름으로 저장 (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "다른 이름으로 저장 (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -14731,15 +14691,11 @@ msgstr "사용자 지정 파일 표시(마스크 기준)"
 msgid "The output file must not be one of the split parts: %s"
 msgstr "출력 파일은 분할된 파일 조각 중 하나일 수 없습니다: %s"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "실행 취소 (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "실행 취소 (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "실행 취소 (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "실행 취소 (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -14755,25 +14711,17 @@ msgstr "마지막 편집 실행 취소 (⌘Z)"
 msgid "Uploading Remote File"
 msgstr "원격 파일 업로드 중"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "확대 (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "확대 (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "확대 (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "확대 (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "축소 (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "축소 (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "축소 (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "축소 (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15262,10 +15210,8 @@ msgstr "응용 프로그램 (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "구문 분석 오류: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "미리 보기가 잘렸습니다(파일이 크기 제한을 초과함)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "미리 보기가 잘렸습니다(파일이 크기 제한을 초과함)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "알 수 없는 명령: %s"
@@ -16173,3 +16119,213 @@ msgstr "Tab(패널 전환), F9 / Ctrl+R(새로 고침), Ctrl+D(즐겨찾는 폴�
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab(패널 전환), F9 / ⌘R(새로 고침), ⌘D(즐겨찾는 폴더)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f(선택한 파일)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "'%(name)s' 파일이 외부 응용 프로그램에서 변경되었습니다.\n\n%(remote)s에 다시 업로드할까요?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "검색 결과에는 파일을 만들 수 없습니다. 먼저 실제 폴더를 여세요."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "변경 사항이 업로드되지 않음"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "응용 프로그램 선택"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "주석은 로컬 디스크에 있는 파일에만 편집할 수 있습니다."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "압축 파일에서 %s의 압축을 풀 수 없습니다."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "압축 파일 안에는 파일을 만들 수 없습니다. 먼저 폴더에 압축을 푸세요."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "압축 파일 안의 파일은 읽기 전용입니다. 편집하려면 압축을 푸세요."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "계속 편집"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "내장 편집기 대신 외부 편집기로 파일 열기(F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "내장 뷰어 대신 외부 뷰어로 파일 열기(F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "읽기 전용 파일"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "저장 실패"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "로컬 사본 저장"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "로컬 사본 저장…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Shift+F3은 항상 내장 뷰어로 엽니다."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "이 파일은 압축 파일 안에 있어 읽기 전용으로 열립니다. 편집하려면 먼저 폴더에 압축을 푸세요(Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "변경 사항을 업로드할까요?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "업로드 실패"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "내장 뷰어로 파일 보기"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "변경 사항을 %s에 업로드하지 못했습니다."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "%(remote)s에 대한 변경 사항이 업로드되지 않았습니다.\n\n로컬 사본 위치:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "편집 내용은 편집기에 그대로 남아 있습니다. 업로드를 다시 시도하거나 로컬 사본을 저장하세요."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "'%s' 파일은 읽기 전용이거나 변경할 권한이 없습니다.\n\n'다른 이름으로 저장'으로 다른 위치에 사본을 저장하세요."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "잘못된 정규식"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2619
+msgid "Animated GIF"
+msgstr "애니메이션 GIF"
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1581
+msgid "Applying filter…"
+msgstr "필터 적용 중…"
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1568
+msgid "Image Too Large"
+msgstr "이미지가 너무 큼"
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1468
+#: src/atbcmder/ui/image_editor.py:1482
+msgid "Removing watermark…"
+msgstr "워터마크 제거 중…"
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2620
+msgid ""
+"This GIF is animated. Saving it here keeps only the current fram"
+"e and loses the animation.\n\nSave anyway? (Use Save As to keep "
+"the original.)"
+msgstr "애니메이션 GIF입니다. 여기에 저장하면 현재 프레임만 남고 애니메이션은 사라집니다.\n\n그래도 저장할까요? (원본을 유지하려면 '다른 이름으로 저장'을 사용하세요.)"
+
+#: src/atbcmder/ui/image_editor.py:1569
+msgid "This image is too large to upscale 2x. Resize it smaller first."
+msgstr "이미지가 너무 커서 2배로 확대할 수 없습니다. 먼저 크기를 줄이세요."
+
+#~ msgid "no result"
+#~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "체크섬 계산"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "이 파일을 편집기에서 열기(F4)"

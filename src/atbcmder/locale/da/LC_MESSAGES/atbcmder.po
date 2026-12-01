@@ -17,9 +17,8 @@ msgstr "(%d kerner)"
 msgid " bytes"
 msgstr "bytes"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Konflikt / Spring over"
@@ -498,9 +497,8 @@ msgstr "100 MB (ZIP-drev)"
 msgid "10s ⏩"
 msgstr "10s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2x HD opskalere"
@@ -1848,9 +1846,8 @@ msgstr "Kan ikke kopiere filen '%s' til sig selv"
 msgid "Cannot create directory '%s': %s"
 msgstr "Kan ikke oprette mappe '%s': %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Kan ikke indlæse billede:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Kan ikke indlæse billede:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "Kan ikke ændre venstre fil: skrivebeskyttet beskyttelse aktiv"
@@ -3260,9 +3257,8 @@ msgstr "Kunne ikke oprette link til %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Kunne ikke indlæse mappen: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Kunne ikke indlæse filen:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Kunne ikke indlæse filen:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -4579,9 +4575,8 @@ msgstr "Indtast linjenummer (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Indtast navn på fanesæt:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Indtast navn på ny fil:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Indtast navn på ny fil:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4937,11 +4932,13 @@ msgstr "Eksterne arkivprogrammer"
 msgid "External Disks Access Granted ✓"
 msgstr "Eksterne diske adgang givet ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Ekstern redaktør"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Ekstern redaktør"
 
-#~ msgid "External Viewer"
-#~ msgstr "Ekstern fremviser"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Ekstern fremviser"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5579,9 +5576,8 @@ msgstr "Find nyligt ændrede filer og mapper, sorteret efter diskforbrug."
 msgid "Find text inside files..."
 msgstr "Find tekst i filer..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Find tekst..."
+#~ msgid "Find text..."
+#~ msgstr "Find tekst..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5628,9 +5624,8 @@ msgstr "Første bogstav stort"
 msgid "First split file must end with .001 extension."
 msgstr "Første delte fil skal slutte med .001 filtypenavnet."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Tilpas"
+#~ msgid "Fit"
+#~ msgstr "Tilpas"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6279,9 +6274,8 @@ msgstr "Hjælp — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hex (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Hex-visning"
+#~ msgid "Hex View"
+#~ msgstr "Hex-visning"
 
 msgid "Hide Details..."
 msgstr "Skjul detaljer..."
@@ -6431,10 +6425,8 @@ msgstr "Billedcenter"
 msgid "Image Editor"
 msgstr "Billededitor"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Billedvisning — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Billedvisning — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7806,9 +7798,8 @@ msgstr "Ny version tilgængelig:"
 msgid "New:"
 msgstr "Nyt:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Næste"
+#~ msgid "Next"
+#~ msgstr "Næste"
 
 msgid "Next (N)"
 msgstr "Næste (N)"
@@ -9122,9 +9113,8 @@ msgstr "Tryk på '/' for at aktivere kommandotilstand."
 msgid "Pressure:"
 msgstr "Tryk:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Forrige"
+#~ msgid "Prev"
+#~ msgstr "Forrige"
 
 msgid "Prev (P)"
 msgstr "Forrige (P)"
@@ -12626,9 +12616,8 @@ msgstr "Tester..."
 msgid "Text"
 msgstr "Tekst"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Teksten '%s' blev ikke fundet."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Teksten '%s' blev ikke fundet."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -13717,9 +13706,8 @@ msgstr "WLX Plugin-konfiguration"
 msgid "WLX plugin config"
 msgstr "WLX plugin konfiguration"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Ventetid før åbning:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Ventetid før åbning:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Venter på browsergodkendelse..."
@@ -14893,15 +14881,11 @@ msgstr "Kodning:"
 msgid "Enter authentication password for %s"
 msgstr "Indtast godkendelsesadgangskode for %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Find (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Find (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Find (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Find (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -14957,15 +14941,11 @@ msgstr "Overskriv fil"
 msgid "Passive mode (PASV)"
 msgstr "Passiv tilstand (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Gentag (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Gentag (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Gentag (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Gentag (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -14977,15 +14957,11 @@ msgstr "Gentag sidste redigering (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Gentag sidste redigering (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Genindlæs (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Genindlæs (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Genindlæs (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Genindlæs (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -14997,25 +14973,17 @@ msgstr "Genindlæs / gendan fra disk (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Genindlæs / gendan fra disk (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Erstat (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Erstat (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Erstat (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Erstat (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Nulstil zoom (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Nulstil zoom (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Nulstil zoom (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Nulstil zoom (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15032,25 +15000,17 @@ msgstr "Nulstil skriftstørrelse til standard (⌘0)"
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Gem (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Gem (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Gem (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Gem (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Gem som (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Gem som (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Gem som (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Gem som (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15095,15 +15055,11 @@ msgstr "Outputfilen må ikke være en af de opdelte dele: %s"
 msgid "Timeout:"
 msgstr "Timeout:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Fortryd (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Fortryd (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Fortryd (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Fortryd (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15138,25 +15094,17 @@ msgstr ""
 msgid "Verify SSL certificate"
 msgstr "Bekræft SSL-certifikat"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Zoom ind (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Zoom ind (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Zoom ind (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Zoom ind (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Zoom ud (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Zoom ud (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Zoom ud (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Zoom ud (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -15678,10 +15626,8 @@ msgstr "Programmer (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Fortolkningsfejl: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Forhåndsvisning afkortet (filen overstiger størrelsesgrænsen)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Forhåndsvisning afkortet (filen overstiger størrelsesgrænsen)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ukendt kommando: %s"
@@ -16589,3 +16535,213 @@ msgstr "Tab (skift panel), F9 / Ctrl+R (opdater), Ctrl+D (favoritmapper)"
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (skift panel), F9 / ⌘R (opdater), ⌘D (favoritmapper)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (den valgte fil)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "\"%(name)s\" blev ændret i et eksternt program.\n\nUpload den tilbage til %(remote)s?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "Der kan ikke oprettes en fil i søgeresultater. Åbn først en rigtig mappe."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Ændringer ikke uploadet"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Vælg program"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Kommentarer kan kun redigeres for filer på en lokal disk."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "%s kunne ikke udpakkes fra arkivet."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Der kan ikke oprettes filer i et arkiv. Udpak det først til en mappe."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Filer i et arkiv er skrivebeskyttede. Udpak filen for at redigere den."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Fortsæt redigering"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Åbn filer med en ekstern editor i stedet for den indbyggede (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Åbn filer med en ekstern fremviser i stedet for den indbyggede (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Skrivebeskyttet fil"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "Gem mislykkedes"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Gem lokal kopi"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Gem lokal kopi…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Skift+F3 åbner altid den indbyggede fremviser."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Denne fil ligger i et arkiv og åbnes skrivebeskyttet. Udpak den først til en mappe for at redigere den (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Upload ændringer?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "Upload mislykkedes"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Vis fil med den indbyggede fremviser"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "Dine ændringer kunne ikke uploades til %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Dine ændringer af %(remote)s blev ikke uploadet.\n\nEn lokal kopi er gemt her:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Dine ændringer er stadig åbne i editoren. Prøv at uploade igen, eller gem en lokal kopi."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "\"%s\" er skrivebeskyttet, eller du har ikke tilladelse til at ændre den.\n\nBrug Gem som for at gemme en kopi et andet sted."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Ugyldigt regulært udtryk"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2619
+msgid "Animated GIF"
+msgstr "Animeret GIF"
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1581
+msgid "Applying filter…"
+msgstr "Anvender filter…"
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1568
+msgid "Image Too Large"
+msgstr "Billedet er for stort"
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1468
+#: src/atbcmder/ui/image_editor.py:1482
+msgid "Removing watermark…"
+msgstr "Fjerner vandmærke…"
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2620
+msgid ""
+"This GIF is animated. Saving it here keeps only the current fram"
+"e and loses the animation.\n\nSave anyway? (Use Save As to keep "
+"the original.)"
+msgstr "Denne GIF er animeret. Gemmes den her, bevares kun det aktuelle billede, og animationen går tabt.\n\nGem alligevel? (Brug Gem som for at beholde originalen.)"
+
+#: src/atbcmder/ui/image_editor.py:1569
+msgid "This image is too large to upscale 2x. Resize it smaller first."
+msgstr "Billedet er for stort til at blive forstørret 2x. Formindsk det først."
+
+#~ msgid "no result"
+#~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Beregn kontrolsummer"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Åbn filen i editoren (F4)"

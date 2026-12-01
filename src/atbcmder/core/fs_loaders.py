@@ -583,6 +583,14 @@ def archive_vfs_uri(path: str) -> str | None:
     return f"vfs://{path}/"
 
 
+def is_archive_vfs_path(path: str) -> bool:
+    """True for a local-archive VFS path such as ``vfs:///abs/a.zip/inner.txt``.
+
+    Network VFS paths carry a second scheme (``vfs://sftp://host/...``).
+    """
+    return path.startswith("vfs://") and "://" not in path[6:]
+
+
 def split_archive_vfs_path(uri: str) -> tuple[str, str]:
     """Split ``vfs:///path/to/archive.zip/inner`` into ``(archive_path, inner)``.
 

@@ -421,3 +421,71 @@ def test_editor_window_autodetect_chinese_gbk_readme_with_box_borders(tmp_path: 
     win.close()
 
 
+
+
+# --- #366: shortcuts, Tab, dirty tracking, shared actions -------------------
+
+def test_go_to_line_does_not_collide_with_find_next(qtbot) -> None:
+    import sys
+    from PySide6.QtGui import QKeySequence
+    win = EditorWindowDirect("")
+    qtbot.addWidget(win)
+    goto = {s.toString() for s in win._action_goto_line.shortcuts()}
+    find_next = {s.toString() for s in win._action_find_next.shortcuts()}
+    assert goto and not goto & find_next
+    if sys.platform == "darwin":
+        assert QKeySequence("Meta+G").toString() in goto
+        assert QKeySequence("Ctrl+L").toString() in goto
+
+
+def test_tab_mid_line_inserts_a_tab_instead_of_indenting(qtbot) -> None:
+    from PySide6.QtTest import QTest
+    win = EditorWindowDirect("")
+    qtbot.addWidget(win)
+    assert not any(a.shortcut().toString() == "Tab" for a in win.code_editor.actions())
+    win.code_editor.setPlainText("ab")
+    cursor = win.code_editor.textCursor()
+    cursor.setPosition(1)
+    win.code_editor.setTextCursor(cursor)
+    QTest.keyClick(win.code_editor, Qt.Key.Key_Tab)
+    text = win.code_editor.toPlainText()
+    assert text.startswith("a") and text.endswith("b") and len(text) > 2
+
+
+def test_undo_back_to_saved_text_clears_dirty(tmp_path: Path, qtbot) -> None:
+    f = tmp_path / "a.txt"
+    f.write_text("hello", encoding="utf-8")
+    win = EditorWindowDirect(str(f))
+    qtbot.addWidget(win)
+    assert win._is_dirty is False
+    win.code_editor.textCursor().insertText("X")
+    assert win._is_dirty is True
+    win.code_editor.undo()
+    assert win._is_dirty is False
+    win._on_eol_format_selected("CRLF")
+    assert win._is_dirty is True  # format change alone is unsaved
+    win._on_eol_format_selected("LF")
+    assert win._is_dirty is False
+
+
+def test_undo_redo_copy_follow_availability(tmp_path: Path, qtbot) -> None:
+    f = tmp_path / "a.txt"
+    f.write_text("hello", encoding="utf-8")
+    win = EditorWindowDirect(str(f))
+    qtbot.addWidget(win)
+    assert not win._action_undo.isEnabled()
+    assert not win._action_copy.isEnabled()
+    win.code_editor.textCursor().insertText("X")
+    assert win._action_undo.isEnabled()
+    win.code_editor.selectAll()
+    assert win._action_copy.isEnabled() and win._action_cut.isEnabled()
+    win.code_editor.undo()
+    assert win._action_redo.isEnabled()
+
+
+def test_toolbar_reuses_menu_actions(qtbot) -> None:
+    win = EditorWindowDirect("")
+    qtbot.addWidget(win)
+    assert win._tb_action_undo is win._action_undo
+    assert win._tb_action_wrap is win._action_wrap
+    assert win._action_save in win.toolbar.actions()

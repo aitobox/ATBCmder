@@ -30,7 +30,6 @@ COMMAND_ALIASES: dict[str, str] = {
     "cm_ViewFileDetails": "cm_FileProperties",
     "cm_ShowFolderInfo": "cm_FileProperties",
     "cm_GroupRename": "cm_MultiRename",
-    "cm_InternalViewer": "cm_View",
     "cm_RenameNoDialog": "cm_RenameOnly",
     "cm_ShowMoveDialog": "cm_Move",
     "cm_SplitToFiles": "cm_FileSpliter",

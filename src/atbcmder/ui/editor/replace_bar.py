@@ -260,8 +260,19 @@ class EditorReplaceBar(QWidget):
         """Alias for close_bar."""
         self.close_bar()
 
+    def set_pattern_error(self, message: str) -> None:
+        """Flag an invalid regular expression in the match counter; empty *message* clears it."""
+        if message:
+            self.match_label.setText(tr("Invalid regex"))
+            self.match_label.setToolTip(message)
+            self.match_label.setStyleSheet("color: #d93025;")
+        else:
+            self.match_label.setToolTip("")
+            self.match_label.setStyleSheet("")
+
     def set_match_info(self, current_idx: int, total_count: int) -> None:
         """Update match count display (e.g. '3/10' or '0/0')."""
+        self.set_pattern_error("")
         if total_count <= 0 or current_idx <= 0:
             self.match_label.setText("0/0")
         else:

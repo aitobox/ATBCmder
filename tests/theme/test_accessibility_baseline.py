@@ -250,21 +250,6 @@ def test_main_window_icon_buttons_are_named(qtbot):
     _assert_accessible(win)
 
 
-def test_image_viewer_controls_are_keyboard_reachable(qtbot, tmp_path):
-    from PySide6.QtGui import QImage
-
-    from atbcmder.ui.image_viewer import ImageViewerDialog
-
-    img = tmp_path / "a.png"
-    image = QImage(8, 8, QImage.Format.Format_RGB32)
-    image.fill(0)
-    image.save(str(img))
-    viewer = ImageViewerDialog(str(img))
-    qtbot.addWidget(viewer)
-    for btn in (viewer.prev_btn, viewer.next_btn, viewer.zoom_in_btn, viewer.zoom_out_btn, viewer.fit_btn):
-        assert btn.focusPolicy() & Qt.FocusPolicy.TabFocus
-
-
 def test_pdf_controls_are_keyboard_reachable_and_named(qtbot):
     from atbcmder.ui.universal_viewer.pdf_panel import PdfPanel
 

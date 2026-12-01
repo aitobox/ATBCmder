@@ -17,9 +17,8 @@ msgstr "(%d コア)"
 msgid " bytes"
 msgstr "バイト"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ミリ秒"
+#~ msgid " ms"
+#~ msgstr " ミリ秒"
 
 msgid " s"
 msgstr " 秒"
@@ -501,9 +500,8 @@ msgstr "100 MB (ZIP ドライブ)"
 msgid "10s ⏩"
 msgstr "10代⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2倍超解像拡大"
@@ -1793,9 +1791,8 @@ msgstr "ファイル '%s' をそれ自体にコピーできません"
 msgid "Cannot create directory '%s': %s"
 msgstr "ディレクトリ '%s' を作成できません: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "画像を読み込めません：\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "画像を読み込めません：\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "左側のファイルを変更できません: 読み取り専用保護が有効です"
@@ -3185,9 +3182,8 @@ msgstr "%s のリンクを作成できませんでした:\n%s"
 msgid "Could not load directory: %s"
 msgstr "ディレクトリをロードできませんでした: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "ファイルをロードできませんでした:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "ファイルをロードできませんでした:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -4493,9 +4489,8 @@ msgstr "行番号を入力 (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "タブセットの名前を入力してください："
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "新規ファイル名を入力:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "新規ファイル名を入力:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4838,11 +4833,13 @@ msgstr "外部アーカイブ プログラム"
 msgid "External Disks Access Granted ✓"
 msgstr "外部ディスクアクセスの許可 ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "外部エディター"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "外部エディター"
 
-#~ msgid "External Viewer"
-#~ msgstr "外部ビューア"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "外部ビューア"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5467,9 +5464,8 @@ msgstr "最近変更されたファイルとフォルダーを検索し、ディ
 msgid "Find text inside files..."
 msgstr "ファイル内のテキストを検索..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "テキストを検索..."
+#~ msgid "Find text..."
+#~ msgstr "テキストを検索..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5516,9 +5512,8 @@ msgstr "先頭文字を大文字にする"
 msgid "First split file must end with .001 extension."
 msgstr "最初の分割ファイルは .001 拡張子で終わる必要があります。"
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "ウィンドウに合わせる"
+#~ msgid "Fit"
+#~ msgstr "ウィンドウに合わせる"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6154,9 +6149,8 @@ msgstr "ヘルプ — ATBCmder"
 msgid "Hex (2)"
 msgstr "16進数 (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "16進数表示"
+#~ msgid "Hex View"
+#~ msgstr "16進数表示"
 
 msgid "Hide Details..."
 msgstr "詳細を隠す..."
@@ -6305,10 +6299,8 @@ msgstr "画像センター"
 msgid "Image Editor"
 msgstr "画像エディター"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "画像表示 — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "画像表示 — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7662,9 +7654,8 @@ msgstr "新しいバージョンが利用可能:"
 msgid "New:"
 msgstr "新規:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "次へ"
+#~ msgid "Next"
+#~ msgstr "次へ"
 
 msgid "Next (N)"
 msgstr "次へ (N)"
@@ -8940,9 +8931,8 @@ msgstr "'/' キーを押してコマンドモードをアクティブにしま�
 msgid "Pressure:"
 msgstr "圧力:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "前へ"
+#~ msgid "Prev"
+#~ msgstr "前へ"
 
 msgid "Prev (P)"
 msgstr "前へ(P)"
@@ -12381,9 +12371,8 @@ msgstr "テスト中…"
 msgid "Text"
 msgstr "テキスト"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "テキスト「%s」が見つかりません。"
+#~ msgid "Text '%s' not found."
+#~ msgstr "テキスト「%s」が見つかりません。"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -13453,9 +13442,8 @@ msgstr "WLX プラグインの構成"
 msgid "WLX plugin config"
 msgstr "WLXプラグイン構成"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "オープンまでの待ち時間："
+#~ msgid "Wait time before open:"
+#~ msgstr "オープンまでの待ち時間："
 
 msgid "Waiting for browser authorization..."
 msgstr "ブラウザの認証を待っています..."
@@ -14578,15 +14566,11 @@ msgstr "リモートファイルをダウンロード中"
 msgid "Encoding:"
 msgstr "文字コード:"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "検索 (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "検索 (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "検索 (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "検索 (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -14622,15 +14606,11 @@ msgstr "フォントサイズを大きくする (⌘+)"
 msgid "Overwrite File"
 msgstr "ファイルを上書き"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "やり直し (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "やり直し (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "やり直し (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "やり直し (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -14642,15 +14622,11 @@ msgstr "直前の編集をやり直す (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "直前の編集をやり直す (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "再読み込み (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "再読み込み (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "再読み込み (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "再読み込み (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -14662,25 +14638,17 @@ msgstr "ディスクから再読み込み / 元に戻す (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "ディスクから再読み込み / 元に戻す (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "置換 (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "置換 (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "置換 (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "置換 (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "ズームをリセット (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "ズームをリセット (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "ズームをリセット (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "ズームをリセット (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -14692,25 +14660,17 @@ msgstr "フォントサイズをデフォルトに戻す (Ctrl+0)"
 msgid "Reset font size to default (⌘0)"
 msgstr "フォントサイズをデフォルトに戻す (⌘0)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "保存 (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "保存 (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "保存 (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "保存 (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "別名で保存 (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "別名で保存 (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "別名で保存 (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "別名で保存 (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -14744,15 +14704,11 @@ msgstr "カスタムファイルを表示（マスク指定）"
 msgid "The output file must not be one of the split parts: %s"
 msgstr "出力ファイルは分割パーツのいずれかであってはなりません: %s"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "元に戻す (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "元に戻す (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "元に戻す (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "元に戻す (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -14768,25 +14724,17 @@ msgstr "直前の編集を元に戻す (⌘Z)"
 msgid "Uploading Remote File"
 msgstr "リモートファイルをアップロード中"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "拡大 (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "拡大 (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "拡大 (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "拡大 (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "縮小 (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "縮小 (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "縮小 (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "縮小 (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15275,10 +15223,8 @@ msgstr "アプリケーション (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "解析エラー: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "プレビューが切り詰められました（ファイルがサイズ上限を超えています）。"
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "プレビューが切り詰められました（ファイルがサイズ上限を超えています）。"
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "不明なコマンド: %s"
@@ -16186,3 +16132,213 @@ msgstr "Tab（パネル切り替え）、F9 / Ctrl+R（更新）、Ctrl+D（お�
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab（パネル切り替え）、F9 / ⌘R（更新）、⌘D（お気に入りフォルダー）"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f（選択したファイル）"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "「%(name)s」が外部アプリケーションで変更されました。\n\n%(remote)s にアップロードし直しますか?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "検索結果の中にはファイルを作成できません。先に実際のフォルダーを開いてください。"
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "変更はアップロードされていません"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "アプリケーションを選択"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "コメントを編集できるのはローカルディスク上のファイルだけです。"
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "アーカイブから %s を展開できませんでした。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "アーカイブ内にはファイルを作成できません。先にフォルダーへ展開してください。"
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "アーカイブ内のファイルは読み取り専用です。編集するには展開してください。"
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr "アーカイブ内のファイルは読み取り専用です。変更を残すにはファイルを展開してください。"
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "編集を続ける"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "内蔵エディターの代わりに外部エディターでファイルを開く（F4）"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "内蔵ビューアーの代わりに外部ビューアーでファイルを開く（F3）"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "読み取り専用ファイル"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "保存に失敗しました"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "ローカルコピーを保存"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "ローカルコピーを保存…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Shift+F3 では常に内蔵ビューアーで開きます。"
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "このファイルはアーカイブ内にあるため読み取り専用で開いています。編集するには先にフォルダーへ展開してください（Alt+F9）。"
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "変更をアップロードしますか?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "アップロードに失敗しました"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "内蔵ビューアーでファイルを表示"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "変更を %s にアップロードできませんでした。"
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "%(remote)s への変更はアップロードされていません。\n\nローカルコピーの保存場所:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "編集内容はエディターに残っています。アップロードを再試行するか、ローカルにコピーを保存してください。"
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "「%s」は読み取り専用か、変更する権限がありません。\n\n「別名で保存」で別の場所にコピーを保存してください。"
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "正規表現が無効です"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2619
+msgid "Animated GIF"
+msgstr "アニメーション GIF"
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1581
+msgid "Applying filter…"
+msgstr "フィルターを適用中…"
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1568
+msgid "Image Too Large"
+msgstr "画像が大きすぎます"
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1468
+#: src/atbcmder/ui/image_editor.py:1482
+msgid "Removing watermark…"
+msgstr "透かしを除去中…"
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2620
+msgid ""
+"This GIF is animated. Saving it here keeps only the current fram"
+"e and loses the animation.\n\nSave anyway? (Use Save As to keep "
+"the original.)"
+msgstr "この GIF はアニメーションです。ここに保存すると現在のフレームだけが残り、アニメーションは失われます。\n\n保存しますか?（元のファイルを残すには「別名で保存」を使用してください。）"
+
+#: src/atbcmder/ui/image_editor.py:1569
+msgid "This image is too large to upscale 2x. Resize it smaller first."
+msgstr "この画像は大きすぎて 2 倍に拡大できません。先に縮小してください。"
+
+#~ msgid "no result"
+#~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "チェックサムを計算"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "このファイルをエディターで開く（F4）"

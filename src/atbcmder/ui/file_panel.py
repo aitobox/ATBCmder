@@ -1265,56 +1265,13 @@ class FilePanel(QWidget):
             model.refresh()
 
     def cmd_EditNew(self) -> None:
-        """Create a new file in the current model's path and open editor."""
+        """Create and edit a new file; the main window owns the single implementation."""
         window = self.window()
-        if hasattr(window, "cmd_EditNew") and window != self:
-            if hasattr(window, "_set_active_panel"):
-                window._set_active_panel(self)
-            window.cmd_EditNew()
+        if window is self or not hasattr(window, "cmd_EditNew"):
             return
-        model = self.current_model()
-        if not model:
-            return
-        name, ok = QInputDialog.getText(self, tr("New File"), tr("Enter filename:"))
-        if ok and name:
-            filename = name.strip()
-            if not filename:
-                return
-            if model.current_path.startswith("vfs://"):
-                from atbcmder.vfs.vfs_manager import VFSManager, join_vfs_uri
-                filepath = join_vfs_uri(model.current_path, filename)
-                try:
-                    vm = VFSManager.get_instance()
-                    fs, clean_path = vm.get_fs(filepath)
-                    if fs.isdir(clean_path):
-                        QMessageBox.critical(self, tr("Error"), tr("A directory with that name already exists."))
-                        return
-                    if not fs.exists(clean_path):
-                        with fs.open(clean_path, "wb") as f:
-                            f.write(b"")
-                except Exception as e:
-                    QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", str(e)))
-                    return
-                model.refresh()
-                model.request_focus(filename)
-                return
-            else:
-                filepath = os.path.join(model.current_path, filename)
-
-            if os.path.isdir(filepath):
-                QMessageBox.critical(self, tr("Error"), tr("A directory with that name already exists."))
-                return
-
-            if not os.path.exists(filepath):
-                try:
-                    with open(filepath, "w", encoding="utf-8") as f:
-                        f.write("")
-                except OSError as e:
-                    QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", str(e)))
-                    return
-                model.refresh()
-                model.request_focus(filename)
-
+        if hasattr(window, "_set_active_panel"):
+            window._set_active_panel(self)
+        window.cmd_EditNew()
 
     def _create_context_menu(
         self,

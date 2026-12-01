@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (QFormLayout, QCheckBox, QSpinBox,
                                 QVBoxLayout, QGroupBox, QLabel, QFontComboBox)
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.external_tool_group import ExternalToolGroup
 from atbcmder.core.i18n import tr
 
 
@@ -94,6 +95,9 @@ class ViewerPage(BaseOptionsPage):
         img_form.addRow(self._center_check)
 
         layout.addWidget(self._img_group)
+
+        self._external_group = ExternalToolGroup("viewer", self.mark_dirty, self)
+        layout.addWidget(self._external_group)
         layout.addStretch()
 
         self.retranslate_ui()
@@ -115,6 +119,7 @@ class ViewerPage(BaseOptionsPage):
         self._exif_check.setText(tr("Auto-rotate by EXIF"))
         self._transparency_check.setText(tr("Show transparency"))
         self._center_check.setText(tr("Center images"))
+        self._external_group.retranslate_ui()
 
     def load_settings(self) -> None:
         from atbcmder.core.config import Config
@@ -129,13 +134,14 @@ class ViewerPage(BaseOptionsPage):
         self._maxwidth_spin.setValue(cfg.get("viewer", "max_text_width", default=1024))
         self._margin_spin.setValue(cfg.get("viewer", "left_margin", default=4))
         self._caret_check.setChecked(cfg.get("viewer", "show_caret", default=True))
-        self._autocopy_check.setChecked(cfg.get("viewer", "auto_copy", default=True))
+        self._autocopy_check.setChecked(cfg.get("viewer", "auto_copy", default=False))
 
         self._stretch_check.setChecked(cfg.get("viewer", "image_stretch", default=False))
         self._stretch_large_check.setChecked(cfg.get("viewer", "image_stretch_only_large", default=True))
         self._exif_check.setChecked(cfg.get("viewer", "image_exif_rotate", default=True))
         self._transparency_check.setChecked(cfg.get("viewer", "image_show_transparency", default=False))
         self._center_check.setChecked(cfg.get("viewer", "image_center", default=True))
+        self._external_group.load(cfg)
         self.mark_clean()
 
     def save_settings(self) -> None:
@@ -156,5 +162,6 @@ class ViewerPage(BaseOptionsPage):
         cfg.set("viewer", "image_exif_rotate", self._exif_check.isChecked())
         cfg.set("viewer", "image_show_transparency", self._transparency_check.isChecked())
         cfg.set("viewer", "image_center", self._center_check.isChecked())
+        self._external_group.save(cfg)
         cfg.save()
         self.mark_clean()

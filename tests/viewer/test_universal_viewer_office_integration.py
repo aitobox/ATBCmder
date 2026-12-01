@@ -1,6 +1,8 @@
 """Integration tests verifying office document panels in UniversalViewerDialog and QuickViewContainer."""
 from __future__ import annotations
 
+from atbcmder.ui.universal_viewer.panel_factory import panel_class_for_extension
+
 import os
 import pytest
 from PySide6.QtWidgets import QApplication
@@ -14,18 +16,18 @@ from atbcmder.ui.quick_view_panel import QuickViewContainer
 
 def test_dialog_panel_routing(qapp: QApplication) -> None:
     """Verify UniversalViewerDialog routes office extensions to correct panels."""
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".csv") == SpreadsheetPanel
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".tsv") == SpreadsheetPanel
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".xlsx") == SpreadsheetPanel
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".xls") == SpreadsheetPanel
+    assert panel_class_for_extension(".csv") == SpreadsheetPanel
+    assert panel_class_for_extension(".tsv") == SpreadsheetPanel
+    assert panel_class_for_extension(".xlsx") == SpreadsheetPanel
+    assert panel_class_for_extension(".xls") == SpreadsheetPanel
 
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".docx") == DocumentPanel
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".doc") == DocumentPanel
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".rtf") == DocumentPanel
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".odt") == DocumentPanel
+    assert panel_class_for_extension(".docx") == DocumentPanel
+    assert panel_class_for_extension(".doc") == DocumentPanel
+    assert panel_class_for_extension(".rtf") == DocumentPanel
+    assert panel_class_for_extension(".odt") == DocumentPanel
 
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".pptx") == PresentationPanel
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".ppt") == PresentationPanel
+    assert panel_class_for_extension(".pptx") == PresentationPanel
+    assert panel_class_for_extension(".ppt") == PresentationPanel
 
 
 def test_quick_view_panel_routing(tmp_path, qapp: QApplication) -> None:

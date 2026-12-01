@@ -37,7 +37,9 @@ def test_editor_page_save_and_load(qtbot):
     page._indent_spin.setValue(4)
     page._wordwrap_check.setChecked(True)
     page._findcursor_check.setChecked(False)
-    page._wait_spin.setValue(3500)
+    page._external_group.enabled_check.setChecked(True)
+    page._external_group.path_edit.setText("/Applications/TextEdit.app")
+    page._external_group.params_edit.setText("%f")
 
     page.save_settings()
 
@@ -48,7 +50,9 @@ def test_editor_page_save_and_load(qtbot):
     assert cfg.get("editor", "block_indent") == 4
     assert cfg.get("editor", "word_wrap") is True
     assert cfg.get("editor", "find_word_at_cursor") is False
-    assert cfg.get("editor", "wait_time_ms") == 3500
+    assert cfg.get("tools", "editor") == "/Applications/TextEdit.app"
+    assert cfg.get("tools", "editor_enabled") is True
+    assert cfg.get("tools", "editor_params") == "%f"
 
     # Test load_settings
     page._font_size_spin.setValue(12)
@@ -59,7 +63,8 @@ def test_editor_page_save_and_load(qtbot):
     assert page._indent_spin.value() == 4
     assert page._wordwrap_check.isChecked() is True
     assert page._findcursor_check.isChecked() is False
-    assert page._wait_spin.value() == 3500
+    assert page._external_group.enabled_check.isChecked() is True
+    assert page._external_group.path_edit.text() == "/Applications/TextEdit.app"
 
 
 def test_code_editor_applies_settings(qtbot):
@@ -72,7 +77,6 @@ def test_code_editor_applies_settings(qtbot):
     cfg.set("editor", "block_indent", 3)
     cfg.set("editor", "word_wrap", True)
     cfg.set("editor", "find_word_at_cursor", True)
-    cfg.set("editor", "wait_time_ms", 1500)
 
     widget = CodeEditorWidget()
     widget.apply_editor_settings(cfg)
@@ -85,7 +89,6 @@ def test_code_editor_applies_settings(qtbot):
     assert widget.lineWrapMode() == QPlainTextEdit.LineWrapMode.WidgetWidth
     assert widget.is_word_wrap_enabled is True
     assert widget._find_word_at_cursor is True
-    assert widget._wait_time_ms == 1500
 
     # Toggle wrap off
     cfg.set("editor", "word_wrap", False)
@@ -159,3 +162,15 @@ def test_editor_window_find_word_at_cursor(qtbot):
     win.show_find()
     assert win.replace_bar.search_input.text() == ""
     win.close()
+
+
+def test_external_editor_needs_a_path_to_be_enabled(qtbot):
+    """Ticking 'external editor' without choosing an application leaves it off."""
+    cfg = Config()
+    page = EditorPage()
+    qtbot.addWidget(page)
+    page._external_group.enabled_check.setChecked(True)
+    page._external_group.path_edit.setText("   ")
+    page.save_settings()
+    assert cfg.get("tools", "editor_enabled") is False
+    cfg.set("tools", "editor", "")

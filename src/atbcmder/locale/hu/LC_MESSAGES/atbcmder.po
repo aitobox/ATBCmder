@@ -17,9 +17,8 @@ msgstr "(%d mag)"
 msgid " bytes"
 msgstr " bájt"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Konfliktus / Kihagyás"
@@ -502,9 +501,8 @@ msgstr "100 MB (ZIP meghajtó)"
 msgid "10s ⏩"
 msgstr "10mp ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "HD felskálázás 2x"
@@ -1860,9 +1858,8 @@ msgstr "A '%s' fájl nem másolható önmagába"
 msgid "Cannot create directory '%s': %s"
 msgstr "Nem lehet létrehozni a '%s' könyvtárat: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Kép nem tölthető be:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Kép nem tölthető be:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "A bal oldali fájl nem módosítható: az írásvédett védelem aktív"
@@ -3284,9 +3281,8 @@ msgstr "Nem sikerült létrehozni a linket a(z) %s számára:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Nem sikerült betölteni a következő könyvtárat: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Nem sikerült betölteni a fájlt:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Nem sikerült betölteni a fájlt:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -4617,9 +4613,8 @@ msgstr "Írja be a sor számát (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Fülkészlet neve:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Adja meg az új fájl nevét:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Adja meg az új fájl nevét:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4975,11 +4970,13 @@ msgstr "Külső archívum programok"
 msgid "External Disks Access Granted ✓"
 msgstr "Külső lemez hozzáférés biztosított ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Külső szerkesztő"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Külső szerkesztő"
 
-#~ msgid "External Viewer"
-#~ msgstr "Külső nézegető"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Külső nézegető"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5621,9 +5618,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Szöveg keresése a fájlokban..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Szöveg keresése..."
+#~ msgid "Find text..."
+#~ msgstr "Szöveg keresése..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5670,9 +5666,8 @@ msgstr "Első betű nagybetűs"
 msgid "First split file must end with .001 extension."
 msgstr "Az első darabolt fájlnak .001 kiterjesztésűnek kell lennie."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Illesztés"
+#~ msgid "Fit"
+#~ msgstr "Illesztés"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6325,9 +6320,8 @@ msgstr "Súgó — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hexa (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Hex nézet"
+#~ msgid "Hex View"
+#~ msgstr "Hex nézet"
 
 msgid "Hide Details..."
 msgstr "Részletek elrejtése…"
@@ -6477,10 +6471,8 @@ msgstr "Képközpont"
 msgid "Image Editor"
 msgstr "Képszerkesztő"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Képnéző — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Képnéző — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7859,9 +7851,8 @@ msgstr "Új verzió érhető el:"
 msgid "New:"
 msgstr "Új:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Következő"
+#~ msgid "Next"
+#~ msgstr "Következő"
 
 msgid "Next (N)"
 msgstr "Következő (N)"
@@ -9190,9 +9181,8 @@ msgstr "Nyomja meg a '/' gombot a parancs mód aktiválásához."
 msgid "Pressure:"
 msgstr "Nyomás:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Előző"
+#~ msgid "Prev"
+#~ msgstr "Előző"
 
 msgid "Prev (P)"
 msgstr "Előző (P)"
@@ -12732,9 +12722,8 @@ msgstr "Tesztelés..."
 msgid "Text"
 msgstr "Szöveg"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "A(z) '%s' szöveg nem található."
+#~ msgid "Text '%s' not found."
+#~ msgstr "A(z) '%s' szöveg nem található."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -13832,9 +13821,8 @@ msgstr "WLX beépülő modul konfigurációja"
 msgid "WLX plugin config"
 msgstr "WLX bővítmény konfigurációja"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Várakozási idő megnyitás előtt:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Várakozási idő megnyitás előtt:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Várakozás a böngésző engedélyezésére..."
@@ -15013,15 +15001,11 @@ msgstr "Kódolás:"
 msgid "Enter authentication password for %s"
 msgstr "Adja meg a hitelesítési jelszót ehhez: %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Keresés (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Keresés (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Keresés (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Keresés (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15077,15 +15061,11 @@ msgstr "Fájl felülírása"
 msgid "Passive mode (PASV)"
 msgstr "Passzív mód (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Újra (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Újra (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Újra (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Újra (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15097,15 +15077,11 @@ msgstr "Utolsó szerkesztés megismétlése (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Utolsó szerkesztés megismétlése (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Újratöltés (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Újratöltés (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Újratöltés (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Újratöltés (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15117,25 +15093,17 @@ msgstr "Újratöltés / visszaállítás lemezről (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Újratöltés / visszaállítás lemezről (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Csere (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Csere (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Csere (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Csere (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Nagyítás visszaállítása (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Nagyítás visszaállítása (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Nagyítás visszaállítása (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Nagyítás visszaállítása (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15152,25 +15120,17 @@ msgstr "Betűméret visszaállítása alapértelmezettre (⌘0)"
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Mentés (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Mentés (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Mentés (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Mentés (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Mentés másként (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Mentés másként (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Mentés másként (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Mentés másként (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15215,15 +15175,11 @@ msgstr "A kimeneti fájl nem lehet a darabolt részek egyike: %s"
 msgid "Timeout:"
 msgstr "Időtúllépés:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Visszavonás (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Visszavonás (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Visszavonás (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Visszavonás (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15258,25 +15214,17 @@ msgstr ""
 msgid "Verify SSL certificate"
 msgstr "SSL-tanúsítvány ellenőrzése"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Nagyítás (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Nagyítás (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Nagyítás (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Nagyítás (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Kicsinyítés (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Kicsinyítés (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Kicsinyítés (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Kicsinyítés (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -15808,10 +15756,8 @@ msgstr "Alkalmazások (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Feldolgozási hiba: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Az előnézet csonkolva (a fájl túllépi a méretkorlátot)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Az előnézet csonkolva (a fájl túllépi a méretkorlátot)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Ismeretlen parancs: %s"
@@ -16719,3 +16665,213 @@ msgstr "Tab (panelváltás), F9 / Ctrl+R (frissítés), Ctrl+D (kedvenc mappák)
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (panelváltás), F9 / ⌘R (frissítés), ⌘D (kedvenc mappák)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (a kijelölt fájl)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "A(z) „%(name)s” egy külső alkalmazásban módosult.\n\nVisszatölti ide: %(remote)s?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "Keresési találatok között nem hozható létre fájl. Előbb nyisson meg egy valódi mappát."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "A módosítások nincsenek feltöltve"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Alkalmazás kiválasztása"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Megjegyzést csak helyi lemezen lévő fájlokhoz lehet szerkeszteni."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "A(z) %s nem bontható ki az archívumból."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Archívumon belül nem hozhatók létre fájlok. Előbb bontsa ki egy mappába."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Az archívumban lévő fájlok csak olvashatók. A szerkesztéshez bontsa ki a fájlt."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Szerkesztés folytatása"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Fájlok megnyitása külső szerkesztővel a beépített helyett (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Fájlok megnyitása külső megjelenítővel a beépített helyett (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Csak olvasható fájl"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "A mentés nem sikerült"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Helyi másolat mentése"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Helyi másolat mentése…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "A Shift+F3 mindig a beépített megjelenítőt nyitja meg."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Ez a fájl egy archívumban van, ezért csak olvasásra nyílik meg. A szerkesztéshez előbb bontsa ki egy mappába (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Feltölti a módosításokat?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "A feltöltés nem sikerült"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Fájl megtekintése a beépített megjelenítővel"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "A módosításokat nem sikerült feltölteni ide: %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "A(z) %(remote)s módosításai nem lettek feltöltve.\n\nA helyi másolat itt maradt:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "A módosításai továbbra is nyitva vannak a szerkesztőben. Próbálja újra a feltöltést, vagy mentsen helyi másolatot."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "A(z) „%s” csak olvasható, vagy nincs jogosultsága a módosításához.\n\nA Mentés másként paranccsal mentsen másolatot máshová."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Érvénytelen reguláris kifejezés"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2619
+msgid "Animated GIF"
+msgstr "Animált GIF"
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1581
+msgid "Applying filter…"
+msgstr "Szűrő alkalmazása…"
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1568
+msgid "Image Too Large"
+msgstr "Túl nagy kép"
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1468
+#: src/atbcmder/ui/image_editor.py:1482
+msgid "Removing watermark…"
+msgstr "Vízjel eltávolítása…"
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2620
+msgid ""
+"This GIF is animated. Saving it here keeps only the current fram"
+"e and loses the animation.\n\nSave anyway? (Use Save As to keep "
+"the original.)"
+msgstr "Ez a GIF animált. Ha ide menti, csak az aktuális képkocka marad meg, az animáció elvész.\n\nMégis menti? (Az eredeti megtartásához használja a Mentés másként parancsot.)"
+
+#: src/atbcmder/ui/image_editor.py:1569
+msgid "This image is too large to upscale 2x. Resize it smaller first."
+msgstr "A kép túl nagy a kétszeres nagyításhoz. Előbb kicsinyítse le."
+
+#~ msgid "no result"
+#~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Ellenőrzőösszegek kiszámítása"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Fájl megnyitása a szerkesztőben (F4)"

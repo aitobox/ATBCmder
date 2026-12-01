@@ -11,6 +11,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QEventLoop, QObject, QPoint, QThread, Signal
 from PySide6.QtGui import QAction
+from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QLineEdit,
     QMessageBox,
@@ -24,7 +25,7 @@ from PySide6.QtWidgets import (
 from ..core.theme_manager import ThemeManager
 from ..core.i18n import tr, safe_tr
 from ..core.config import Config
-from ..core.fs_loaders import archive_vfs_uri
+from ..core.fs_loaders import archive_vfs_uri, is_archive_vfs_path
 from ..core.fs_model import NUM_COLS, COL_IDX, FileEntry, FileSystemModel
 from ..core.file_ops import CopyMoveWorker, make_directory, rename_file
 from ..core.operation_log import LogCategory, LogStatus, log_operation
@@ -250,6 +251,29 @@ class FileCommandsMixin:
         self.apply_middle_toolbar_appearance()
         ThemeManager.instance().refresh()
         self._apply_footer_metrics()
+        self._apply_viewer_editor_settings()
+
+    def _apply_viewer_editor_settings(self) -> None:
+        """Push Viewer/Editor option changes into open viewers, editors and Quick View."""
+        from .quick_view_panel import QuickViewContainer
+        from .universal_viewer.dialog import UniversalViewerDialog
+
+        panels: list[QWidget] = []
+        for viewer in list(getattr(self, "_open_viewers", ())):
+            if shiboken_is_valid(viewer) and isinstance(viewer, UniversalViewerDialog):
+                panels += [viewer.stack.widget(i) for i in range(viewer.stack.count())]
+        for container in self.findChildren(QuickViewContainer):
+            if container._current_viewer_panel is not None:
+                panels.append(container._current_viewer_panel)
+        for panel in panels:
+            apply = getattr(panel, "apply_viewer_settings", None)
+            if callable(apply):
+                apply()
+
+        for editor in list(getattr(self, "_open_editors", ())):
+            code_editor = getattr(editor, "code_editor", None) if shiboken_is_valid(editor) else None
+            if code_editor is not None:
+                code_editor.apply_editor_settings()
 
     def cmd_Options(self, initial_page: str = None) -> None:
         # Temporarily pause the global hotkey listener while OptionsDialog is open
@@ -802,6 +826,7 @@ class FileCommandsMixin:
         self.cmd_Rename()
 
     def cmd_EditNew(self) -> None:
+        """Shift+F4 (and F4 on ".."): ask for a file name, create it if needed, and edit it."""
         model = self.active_panel.current_model()
         if not model:
             return
@@ -810,47 +835,48 @@ class FileCommandsMixin:
             QMessageBox.warning(
                 self,
                 tr("Warning"),
-                tr("Cannot copy into search results. Choose a real folder as the target."),
+                tr("Cannot create a file in search results. Open a real folder first."),
+            )
+            return
+        if is_archive_vfs_path(cur_path):
+            QMessageBox.warning(
+                self,
+                tr("Warning"),
+                tr("Files cannot be created inside an archive. Extract it to a folder first."),
             )
             return
 
         filename, ok = QInputDialog.getText(self, tr("New File"), tr("Enter filename:"))
-        if ok and filename:
-            filename = filename.strip()
-            if not filename:
-                return
-            if cur_path.startswith("vfs://"):
-                from atbcmder.vfs.vfs_manager import join_vfs_uri
-                filepath = join_vfs_uri(cur_path, filename)
-                if "://" in filepath[6:]:
-                    self._open_new_vfs_editor(filepath, filename)
-                    return
-                QMessageBox.warning(
-                    self,
-                    tr("Error"),
-                    safe_tr("Could not create file: %s", filepath),
-                )
-                return
+        filename = filename.strip() if ok and filename else ""
+        if not filename:
+            return
 
-            filepath = os.path.join(cur_path, filename)
+        if cur_path.startswith("vfs://"):
+            from atbcmder.vfs.vfs_manager import join_vfs_uri
+            # The remote file is created when the editor first saves.
+            self._open_new_vfs_editor(join_vfs_uri(cur_path, filename), filename)
+            return
 
-            if os.path.isdir(filepath):
-                QMessageBox.critical(self, tr("Error"), tr("A directory with that name already exists."))
-                return
-            if os.path.islink(filepath):
-                QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", filepath))
-                return
+        filepath = os.path.join(cur_path, filename)
+        if os.path.isdir(filepath):
+            QMessageBox.critical(self, tr("Error"), tr("A directory with that name already exists."))
+            return
+        if os.path.islink(filepath) and not os.path.exists(filepath):
+            QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", filepath))
+            return
 
-            if not os.path.exists(filepath):
-                try:
-                    with open(filepath, "w", encoding="utf-8") as f:
-                        f.write("")
-                except OSError as e:
-                    QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", str(e)))
-                    return
-                model.refresh()
-                model.request_focus(filename)
-            self._open_editor(filepath)
+        if not os.path.exists(filepath):
+            try:
+                with open(filepath, "x", encoding="utf-8"):
+                    pass
+            except FileExistsError:
+                pass  # created concurrently: just open it
+            except OSError as e:
+                QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", str(e)))
+                return
+            model.refresh()
+            model.request_focus(filename)
+        self._open_editor(filepath)
 
     def cmd_EditComment(self) -> None:
         """Edit a comment/description for the selected file (stored in descript.ion format)."""
@@ -876,7 +902,7 @@ class FileCommandsMixin:
             QMessageBox.warning(
                 self,
                 tr("Warning"),
-                tr("Links cannot be created on virtual/network filesystems."),
+                tr("Comments can only be edited for files on a local disk."),
             )
             return
 

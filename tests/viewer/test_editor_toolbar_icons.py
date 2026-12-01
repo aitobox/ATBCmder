@@ -43,7 +43,8 @@ def test_editor_toolbar_icon_size_and_actions(tmp_path: Path, qtbot) -> None:
 
     for action in tb_actions:
         assert not action.icon().isNull(), f"Action {action.text()} should have a non-null icon"
-        assert "&" not in action.text(), f"Action {action.text()} should not contain raw ampersand"
+        # Toolbar buttons show iconText(), which drops the menu's & mnemonic.
+        assert "&" not in action.iconText(), f"Action {action.text()} should not contain raw ampersand"
         assert action.toolTip(), f"Action {action.text()} should have a tooltip"
 
     win.close()

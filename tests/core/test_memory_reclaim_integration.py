@@ -17,7 +17,7 @@ from shiboken6 import isValid
 from atbcmder.core.memory_reclaim import MemoryReclaimCoordinator, ReclaimReason
 from atbcmder.platform.macos_memory import MemoryCompactionReport
 from atbcmder.ui.editor import EditorWindow
-from atbcmder.ui.image_viewer import ImageViewerDialog
+from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
 from atbcmder.ui.main_window import MainWindow
 
 
@@ -63,11 +63,11 @@ def test_twenty_accepted_viewer_closes_are_one_batch_without_retaining_windows(
     owner = QMainWindow()
     qtbot.addWidget(owner)
     owner._open_viewers = []
-    other = ImageViewerDialog(str(path), parent=owner)
+    other = UniversalViewerDialog(str(path), parent=owner)
     MainWindow._show_viewer(owner, other)
     refs = []
     for _ in range(20):
-        viewer = ImageViewerDialog(str(path), parent=owner)
+        viewer = UniversalViewerDialog(str(path), parent=owner)
         MainWindow._show_viewer(owner, viewer)
         refs.append(weakref.ref(viewer))
         assert viewer.close()
@@ -98,13 +98,13 @@ def test_rejected_viewer_close_never_submits_a_reclamation_hint(
     owner = QMainWindow()
     qtbot.addWidget(owner)
     owner._open_viewers = []
-    viewer = ImageViewerDialog(str(path), parent=owner)
+    viewer = UniversalViewerDialog(str(path), parent=owner)
     MainWindow._show_viewer(owner, viewer)
     with monkeypatch.context() as scope:
         scope.setattr(QMainWindow, "closeEvent", lambda window, event: event.ignore())
         assert not viewer.close()
     assert controller.pending_count == 0 and not executions
-    assert viewer.isVisible() and not viewer.image_label.pixmap().isNull()
+    assert viewer.isVisible() and viewer.stack.currentWidget().view.has_image()
     viewer.close()
     assert controller.pending_count == 1
     drain_deletions()

@@ -92,34 +92,6 @@ def test_accent_button_uses_selection_colour(manager):
 
 
 # ---------------------------------------------------------------------------
-# Viewer syntax highlighter
-# ---------------------------------------------------------------------------
-
-def test_highlighter_switches_colour_set_live(qapp, manager):
-    from atbcmder.ui.highlighter import DARK_COLORS, LIGHT_COLORS, CodeHighlighter
-
-    manager.apply("stylish", "light")
-    doc = QTextDocument("def f():\n    return 'x'\n")
-    hl = CodeHighlighter(doc)
-    assert hl._formats["keyword"].foreground().color().name().upper() == LIGHT_COLORS["keyword"]
-    manager.apply("stylish", "dark")
-    assert hl._formats["keyword"].foreground().color().name().upper() == DARK_COLORS["keyword"]
-    assert hl._formats["string"].foreground().color().name().upper() == DARK_COLORS["string"]
-
-
-def test_dark_highlight_colours_are_readable_on_dark_surface(manager):
-    from atbcmder.core.theme_tokens import AppearanceState, contrast_ratio, resolve_tokens
-    from atbcmder.ui.highlighter import DARK_COLORS, LIGHT_COLORS
-
-    dark_surface = resolve_tokens(AppearanceState(dark=True)).surface
-    light_surface = resolve_tokens(AppearanceState(dark=False)).surface
-    for role, color in DARK_COLORS.items():
-        assert contrast_ratio(color, dark_surface) >= 4.5, role
-    for role, color in LIGHT_COLORS.items():
-        assert contrast_ratio(color, light_surface) >= 3.0, role
-
-
-# ---------------------------------------------------------------------------
 # Accent-coloured controls and status colours
 # ---------------------------------------------------------------------------
 

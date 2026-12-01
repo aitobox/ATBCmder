@@ -286,8 +286,8 @@ def test_p1_121_dialog_show_event_fallback_cleans_up_previous_panel(
 
     monkeypatch.setattr(
         UniversalViewerDialog,
-        "_panel_class_for_ext",
-        lambda self, ext: _FailingPanel if ext == ".png" else TextPanel,
+        "_panel_class_for_file",
+        lambda self, fp: _FailingPanel if fp.endswith(".png") else TextPanel,
     )
 
     nav_called: list[bool] = []

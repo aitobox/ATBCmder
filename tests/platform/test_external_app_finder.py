@@ -13,8 +13,6 @@ import pytest
 
 from atbcmder.core.external_app_finder import (
     ExternalAppInfo,
-    _BUILTIN_TEXT_EXTENSIONS,
-    _BUILTIN_TEXT_NAMES,
     find_external_app,
     is_builtin_editable,
     is_builtin_text_file,

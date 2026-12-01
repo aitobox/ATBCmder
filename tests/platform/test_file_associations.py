@@ -95,6 +95,38 @@ class TestAssociationManager:
             assert view_act.command == "cm_View"
             assert edit_act.command == "cm_Edit"
 
+    def test_global_external_viewer_applies_to_unassociated_files(self, tmp_path):
+        from atbcmder.core.config import Config
+        cfg = Config()
+        try:
+            with patch("atbcmder.core.file_associations.associations_file_path", return_value=tmp_path / "assoc.xml"):
+                mgr = AssociationManager()
+                # Set after construction: Options edits apply live, without any migration.
+                cfg.set("tools", "viewer", "/Applications/Preview.app")
+                cfg.set("tools", "viewer_enabled", True)
+                cfg.set("tools", "viewer_params", "")
+                action = mgr.get_action_for_mode("photo.heic", mode="view")
+                assert action is not None and not action.is_internal
+                assert "Preview.app" in action.command and action.command.endswith("%f")
+                # No global editor configured: F4 keeps the built-in editor.
+                assert mgr.get_action_for_mode("photo.heic", mode="edit") is None
+                # A specific association still wins over the global tool.
+                assert mgr.get_action_for_mode("notes.txt", mode="view").command == "cm_View"
+                cfg.set("tools", "viewer_enabled", False)
+                assert mgr.get_action_for_mode("photo.heic", mode="view") is None
+        finally:
+            cfg.set("tools", "viewer", "")
+            cfg.set("tools", "viewer_enabled", False)
+
+    def test_catch_all_external_action_matches_exact_mode(self, tmp_path):
+        with patch("atbcmder.core.file_associations.associations_file_path", return_value=tmp_path / "assoc.xml"):
+            mgr = AssociationManager()
+            catch_all = next(a for a in mgr.list_associations() if a.pattern == "*")
+            catch_all.actions.insert(0, FileAction(label="Edit with Zed", command='"zed" %f', mode="edit"))
+            assert mgr.get_action_for_mode("data.bin", mode="edit").label == "Edit with Zed"
+            # The built-in catch-all "Open" (mode both) never counts as a view action.
+            assert mgr.get_action_for_mode("data.bin", mode="view") is None
+
     def test_default_action(self, tmp_path):
         with patch("atbcmder.core.file_associations.associations_file_path", return_value=tmp_path / "assoc.xml"):
             mgr = AssociationManager()

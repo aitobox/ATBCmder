@@ -17,9 +17,8 @@ msgstr "(%d cœurs)"
 msgid " bytes"
 msgstr "octets"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 msgid " s"
 msgstr " s"
@@ -505,9 +504,8 @@ msgstr "100 Mo (Lecteur ZIP)"
 msgid "10s ⏩"
 msgstr "10s ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "Agrandissement HD 2x"
@@ -1890,9 +1888,8 @@ msgstr "Impossible de copier le fichier '%s' sur lui-même"
 msgid "Cannot create directory '%s': %s"
 msgstr "Impossible de créer le répertoire '%s' : %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Impossible de charger l'image :\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Impossible de charger l'image :\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3337,9 +3334,8 @@ msgstr "Impossible de créer le lien pour %s :\n%s"
 msgid "Could not load directory: %s"
 msgstr "Impossible de charger le répertoire : %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Impossible de charger le fichier :\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Impossible de charger le fichier :\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -4694,9 +4690,8 @@ msgstr "Entrez le numéro de ligne (1-%d) :"
 msgid "Enter name for tab set:"
 msgstr "Saisir le nom du jeu d'onglets :"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Nom du nouveau fichier :"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Nom du nouveau fichier :"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -5053,11 +5048,13 @@ msgstr "Programmes d'archivage externes"
 msgid "External Disks Access Granted ✓"
 msgstr "Accès aux disques externes accordé ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Éditeur externe"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Éditeur externe"
 
-#~ msgid "External Viewer"
-#~ msgstr "Visionneuse externe"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Visionneuse externe"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5699,9 +5696,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Rechercher du texte dans des fichiers..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Rechercher du texte..."
+#~ msgid "Find text..."
+#~ msgstr "Rechercher du texte..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5750,9 +5746,8 @@ msgstr ""
 "Le premier fichier fractionné doit se terminer par l’extension ."
 "001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Adapter à la fenêtre"
+#~ msgid "Fit"
+#~ msgstr "Adapter à la fenêtre"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6403,9 +6398,8 @@ msgstr "Aide — ATBCmder"
 msgid "Hex (2)"
 msgstr "Hexa (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Vue hexadécimale"
+#~ msgid "Hex View"
+#~ msgstr "Vue hexadécimale"
 
 msgid "Hide Details..."
 msgstr "Masquer les détails…"
@@ -6560,10 +6554,8 @@ msgstr "Centre d'images"
 msgid "Image Editor"
 msgstr "Éditeur d'images"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Vue de l'image — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Vue de l'image — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7960,9 +7952,8 @@ msgstr "Nouvelle version disponible :"
 msgid "New:"
 msgstr "Nouveau :"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Prochain"
+#~ msgid "Next"
+#~ msgstr "Prochain"
 
 msgid "Next (N)"
 msgstr "Suivant (N)"
@@ -9297,9 +9288,8 @@ msgstr "Appuyez sur '/' pour activer le mode commande."
 msgid "Pressure:"
 msgstr "Pression :"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Précédent"
+#~ msgid "Prev"
+#~ msgstr "Précédent"
 
 msgid "Prev (P)"
 msgstr "Précédent (P)"
@@ -12860,9 +12850,8 @@ msgstr "Test en cours…"
 msgid "Text"
 msgstr "Texte"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Le texte '%s' est introuvable."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Le texte '%s' est introuvable."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -13982,9 +13971,8 @@ msgstr "Configuration du plug-in WLX"
 msgid "WLX plugin config"
 msgstr "Configuration du plugin WLX"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Temps d'attente avant ouverture :"
+#~ msgid "Wait time before open:"
+#~ msgstr "Temps d'attente avant ouverture :"
 
 msgid "Waiting for browser authorization..."
 msgstr "En attente de l'autorisation du navigateur..."
@@ -15148,15 +15136,11 @@ msgstr "Téléchargement du fichier distant"
 msgid "Encoding:"
 msgstr "Encodage :"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Rechercher (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Rechercher (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Rechercher (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Rechercher (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15192,15 +15176,11 @@ msgstr "Augmenter la taille de police (⌘+)"
 msgid "Overwrite File"
 msgstr "Écraser le fichier"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Rétablir (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Rétablir (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Rétablir (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Rétablir (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15212,15 +15192,11 @@ msgstr "Rétablir la dernière modification (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Rétablir la dernière modification (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Recharger (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Recharger (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Recharger (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Recharger (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15232,25 +15208,17 @@ msgstr "Recharger / rétablir depuis le disque (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Recharger / rétablir depuis le disque (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Remplacer (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Remplacer (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Remplacer (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Remplacer (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Réinitialiser le zoom (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Réinitialiser le zoom (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Réinitialiser le zoom (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Réinitialiser le zoom (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15262,25 +15230,17 @@ msgstr "Réinitialiser la taille de police par défaut (Ctrl+0)"
 msgid "Reset font size to default (⌘0)"
 msgstr "Réinitialiser la taille de police par défaut (⌘0)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Enregistrer (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Enregistrer (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Enregistrer (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Enregistrer (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Enregistrer sous (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Enregistrer sous (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Enregistrer sous (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Enregistrer sous (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15316,15 +15276,11 @@ msgstr ""
 "Le fichier de sortie ne doit pas être l'une des parties fraction"
 "nées : %s"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Annuler (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Annuler (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Annuler (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Annuler (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15340,25 +15296,17 @@ msgstr "Annuler la dernière modification (⌘Z)"
 msgid "Uploading Remote File"
 msgstr "Envoi du fichier distant"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Zoom avant (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Zoom avant (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Zoom avant (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Zoom avant (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Zoom arrière (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Zoom arrière (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Zoom arrière (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Zoom arrière (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15880,10 +15828,8 @@ msgstr "Applications (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Erreur d'analyse : %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Aperçu tronqué (le fichier dépasse la taille maximale)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Aperçu tronqué (le fichier dépasse la taille maximale)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Commande inconnue : %s"
@@ -16791,3 +16737,213 @@ msgstr "Tab (changer de panneau), F9 / Ctrl+R (actualiser), Ctrl+D (dossiers fav
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (changer de panneau), F9 / ⌘R (actualiser), ⌘D (dossiers favoris)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (le fichier sélectionné)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "« %(name)s » a été modifié dans une application externe.\n\nLe renvoyer vers %(remote)s ?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "Impossible de créer un fichier dans des résultats de recherche. Ouvrez d'abord un vrai dossier."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Modifications non envoyées"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Choisir une application"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Les commentaires ne peuvent être modifiés que pour des fichiers sur un disque local."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "Impossible d'extraire %s de l'archive."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Impossible de créer des fichiers dans une archive. Extrayez-la d'abord dans un dossier."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Les fichiers d'une archive sont en lecture seule. Extrayez le fichier pour le modifier."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Continuer la modification"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Ouvrir les fichiers avec un éditeur externe au lieu de l'éditeur intégré (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Ouvrir les fichiers avec une visionneuse externe au lieu de la visionneuse intégrée (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Fichier en lecture seule"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "Échec de l'enregistrement"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Enregistrer une copie locale"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Enregistrer une copie locale…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Maj+F3 ouvre toujours la visionneuse intégrée."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Ce fichier se trouve dans une archive et s'ouvre en lecture seule. Pour le modifier, extrayez-le d'abord dans un dossier (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Envoyer les modifications ?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "Échec de l'envoi"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Afficher le fichier avec la visionneuse intégrée"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "Vos modifications n'ont pas pu être envoyées vers %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Vos modifications de %(remote)s n'ont pas été envoyées.\n\nUne copie locale a été conservée ici :\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Vos modifications sont toujours ouvertes dans l'éditeur. Réessayez l'envoi ou enregistrez une copie locale."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "« %s » est en lecture seule ou vous n'avez pas le droit de le modifier.\n\nUtilisez Enregistrer sous pour enregistrer une copie ailleurs."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Expression régulière non valide"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2619
+msgid "Animated GIF"
+msgstr "GIF animé"
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1581
+msgid "Applying filter…"
+msgstr "Application du filtre…"
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1568
+msgid "Image Too Large"
+msgstr "Image trop grande"
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1468
+#: src/atbcmder/ui/image_editor.py:1482
+msgid "Removing watermark…"
+msgstr "Suppression du filigrane…"
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2620
+msgid ""
+"This GIF is animated. Saving it here keeps only the current fram"
+"e and loses the animation.\n\nSave anyway? (Use Save As to keep "
+"the original.)"
+msgstr "Ce GIF est animé. L'enregistrer ici ne conserve que l'image actuelle et perd l'animation.\n\nEnregistrer quand même ? (Utilisez Enregistrer sous pour garder l'original.)"
+
+#: src/atbcmder/ui/image_editor.py:1569
+msgid "This image is too large to upscale 2x. Resize it smaller first."
+msgstr "Cette image est trop grande pour être agrandie 2x. Réduisez-la d'abord."
+
+#~ msgid "no result"
+#~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Calculer les sommes de contrôle"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Ouvrir ce fichier dans l'éditeur (F4)"

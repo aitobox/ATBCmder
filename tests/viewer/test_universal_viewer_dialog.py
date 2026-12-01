@@ -327,8 +327,8 @@ def test_universal_viewer_dialog_fallback_on_load_error(tmp_path, qtbot, monkeyp
 
     monkeypatch.setattr(
         UniversalViewerDialog,
-        "_panel_class_for_ext",
-        lambda self, ext: FailingPanel if ext == ".png" else TextPanel,
+        "_panel_class_for_file",
+        lambda self, fp: FailingPanel if fp.endswith(".png") else TextPanel,
     )
 
     dlg = UniversalViewerDialog(str(img_file))
@@ -624,27 +624,6 @@ def test_universal_viewer_switch_file_resets_data_filter(tmp_path, qtbot, monkey
     assert len(closed) == 1
 
 
-def test_image_viewer_dialog_esc_shortcut(tmp_path, qtbot, monkeypatch):
-    """Test that standalone ImageViewerDialog has window-level ESC shortcut that closes it."""
-    from atbcmder.ui.image_viewer import ImageViewerDialog
-    from PySide6.QtGui import QImage
-
-    img_path = tmp_path / "test.png"
-    img = QImage(100, 100, QImage.Format.Format_RGB32)
-    img.fill(0xFF0000)
-    img.save(str(img_path))
-
-    dlg = ImageViewerDialog(str(img_path))
-    qtbot.addWidget(dlg)
-    dlg.show()
-
-    closed = []
-    monkeypatch.setattr(dlg, "close", lambda: closed.append(True))
-
-    dlg._esc_shortcut.activated.emit()
-    assert len(closed) == 1
-
-
 def test_universal_viewer_dialog_focuses_code_viewer_with_caret(tmp_path, qtbot):
     """Test that UniversalViewerDialog gives focus to code_viewer with visible 1px caret."""
     txt_file = tmp_path / "hello.txt"
@@ -692,3 +671,39 @@ def test_universal_viewer_dialog_f6_toggles_caret(tmp_path, qtbot):
 
 
 
+
+
+def test_viewer_edit_action_hands_image_to_owner_editor(tmp_path, qtbot):
+    from PySide6.QtGui import QColor, QImage
+    from PySide6.QtWidgets import QMainWindow
+
+    img_path = tmp_path / "photo.png"
+    img = QImage(8, 8, QImage.Format.Format_RGB32)
+    img.fill(QColor("red"))
+    img.save(str(img_path))
+
+    class _Owner(QMainWindow):
+        def __init__(self):
+            super().__init__()
+            self.opened: list[str] = []
+
+        def _open_editor(self, path):
+            self.opened.append(path)
+
+    owner = _Owner()
+    qtbot.addWidget(owner)
+    dlg = UniversalViewerDialog(str(img_path), owner)
+    qtbot.addWidget(dlg)
+    assert dlg._action_edit.isVisible()
+    dlg._action_edit.trigger()
+    assert owner.opened == [str(img_path)]
+    dlg.close()
+
+
+def test_viewer_edit_action_hidden_for_non_editable_files(tmp_path, qtbot):
+    f = tmp_path / "sheet.xlsx"
+    f.write_bytes(b"PK\x03\x04")
+    dlg = UniversalViewerDialog(str(f))
+    qtbot.addWidget(dlg)
+    assert not dlg._action_edit.isEnabled()
+    dlg.close()

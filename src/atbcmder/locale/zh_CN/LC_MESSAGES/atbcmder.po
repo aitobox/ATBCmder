@@ -17,9 +17,8 @@ msgstr "（%d 个核心）"
 msgid " bytes"
 msgstr " 字节"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " 毫秒"
+#~ msgid " ms"
+#~ msgstr " 毫秒"
 
 msgid " s"
 msgstr " 秒"
@@ -501,9 +500,8 @@ msgstr "100 MB (ZIP 驱动盘)"
 msgid "10s ⏩"
 msgstr "10秒 ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2倍超清放大"
@@ -1802,9 +1800,8 @@ msgstr "无法将文件“%s”复制到自身上"
 msgid "Cannot create directory '%s': %s"
 msgstr "无法创建目录“%s”：%s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "无法加载图片：\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "无法加载图片：\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "无法修改左侧文件：只读保护已激活"
@@ -3198,9 +3195,8 @@ msgstr "无法为 %s 创建链接:\n%s"
 msgid "Could not load directory: %s"
 msgstr "无法加载目录：%s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "无法加载文件:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "无法加载文件:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -4532,9 +4528,8 @@ msgstr "输入行号 (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "输入标签组的名称："
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "输入新文件名称:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "输入新文件名称:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4873,11 +4868,13 @@ msgstr "外部压缩程序"
 msgid "External Disks Access Granted ✓"
 msgstr "已授予外部磁盘访问权限 ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "外部编辑器"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "外部编辑器"
 
-#~ msgid "External Viewer"
-#~ msgstr "外部查看器"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "外部查看器"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5468,11 +5465,11 @@ msgstr "查找下一个(&N)"
 msgid "Find &Previous"
 msgstr "查找上一个(&P)"
 
-msgid "Find (Ctrl+F)"
-msgstr "查找 (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "查找 (Ctrl+F)"
 
-msgid "Find (⌘F)"
-msgstr "查找 (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "查找 (⌘F)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:212
 msgid "Find Duplicate Files"
@@ -5524,9 +5521,8 @@ msgstr "查找文本 (⌘F)"
 msgid "Find text inside files..."
 msgstr "在文件内查找文本..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "查找文本..."
+#~ msgid "Find text..."
+#~ msgstr "查找文本..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5573,9 +5569,8 @@ msgstr "首字母大写"
 msgid "First split file must end with .001 extension."
 msgstr "第一个拆分文件必须以 .001 扩展名结尾。"
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "适应窗口"
+#~ msgid "Fit"
+#~ msgstr "适应窗口"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6213,9 +6208,8 @@ msgstr "帮助 — ATBCmder"
 msgid "Hex (2)"
 msgstr "十六进制 (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "十六进制视图"
+#~ msgid "Hex View"
+#~ msgstr "十六进制视图"
 
 msgid "Hide Details..."
 msgstr "隐藏详情..."
@@ -6364,10 +6358,8 @@ msgstr "图像居中"
 msgid "Image Editor"
 msgstr "图片编辑器"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "查看图片 — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "查看图片 — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7756,9 +7748,8 @@ msgstr "有新版本可用:"
 msgid "New:"
 msgstr "新文件:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "下一个"
+#~ msgid "Next"
+#~ msgstr "下一个"
 
 msgid "Next (N)"
 msgstr "下一个 (N)"
@@ -9036,9 +9027,8 @@ msgstr "按 '/' 激活命令模式。"
 msgid "Pressure:"
 msgstr "内存压力:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "上一个"
+#~ msgid "Prev"
+#~ msgstr "上一个"
 
 msgid "Prev (P)"
 msgstr "上一页 (P)"
@@ -9455,11 +9445,11 @@ msgstr "红色"
 msgid "Redo"
 msgstr "重做"
 
-msgid "Redo (Ctrl+Y)"
-msgstr "重做 (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "重做 (Ctrl+Y)"
 
-msgid "Redo (⇧⌘Z)"
-msgstr "重做 (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "重做 (⇧⌘Z)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
@@ -9549,11 +9539,11 @@ msgstr "发行说明(&N)"
 msgid "Reload"
 msgstr "重新加载"
 
-msgid "Reload (Ctrl+R)"
-msgstr "重新加载 (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "重新加载 (Ctrl+R)"
 
-msgid "Reload (⌘R)"
-msgstr "重新加载 (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "重新加载 (⌘R)"
 
 msgid "Reload / revert from disk (Ctrl+R)"
 msgstr "重新从磁盘加载 / 还原 (Ctrl+R)"
@@ -9713,11 +9703,11 @@ msgstr "打包时重复密码"
 msgid "Replace"
 msgstr "替换"
 
-msgid "Replace (Ctrl+H)"
-msgstr "替换 (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "替换 (Ctrl+H)"
 
-msgid "Replace (⌥⌘F)"
-msgstr "替换 (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "替换 (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/replace_bar.py:136
 #: src/atbcmder/ui/editor/replace_bar.py:296
@@ -9771,11 +9761,11 @@ msgstr "恢复默认"
 msgid "Reset Zoom"
 msgstr "重置缩放"
 
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "重置缩放 (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "重置缩放 (Ctrl+0)"
 
-msgid "Reset Zoom (⌘0)"
-msgstr "重置缩放 (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "重置缩放 (⌘0)"
 
 msgid "Reset font size to default (Ctrl+0)"
 msgstr "重置字号为默认大小 (Ctrl+0)"
@@ -10087,11 +10077,11 @@ msgstr "全部保存"
 msgid "Save &As..."
 msgstr "另存为(&A)..."
 
-msgid "Save (Ctrl+S)"
-msgstr "保存 (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "保存 (Ctrl+S)"
 
-msgid "Save (⌘S)"
-msgstr "保存 (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "保存 (⌘S)"
 
 msgid "Save All"
 msgstr "全部保存"
@@ -10108,11 +10098,11 @@ msgstr "保存压缩包"
 msgid "Save As"
 msgstr "另存为"
 
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "另存为 (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "另存为 (Ctrl+Shift+S)"
 
-msgid "Save As (⇧⌘S)"
-msgstr "另存为 (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "另存为 (⇧⌘S)"
 
 msgid "Save Attachment"
 msgstr "保存附件"
@@ -12572,9 +12562,8 @@ msgstr "正在测试…"
 msgid "Text"
 msgstr "文字"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "未找到文本 '%s'。"
+#~ msgid "Text '%s' not found."
+#~ msgstr "未找到文本 '%s'。"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -13140,11 +13129,11 @@ msgstr "无法显示演示文稿。"
 msgid "Undo"
 msgstr "撤销"
 
-msgid "Undo (Ctrl+Z)"
-msgstr "撤销 (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "撤销 (Ctrl+Z)"
 
-msgid "Undo (⌘Z)"
-msgstr "撤销 (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "撤销 (⌘Z)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
@@ -13668,9 +13657,8 @@ msgstr "WLX 插件配置"
 msgid "WLX plugin config"
 msgstr "WLX 插件 配置"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "打开前的等待时间:"
+#~ msgid "Wait time before open:"
+#~ msgstr "打开前的等待时间:"
 
 msgid "Waiting for browser authorization..."
 msgstr "等待浏览器授权..."
@@ -13926,11 +13914,11 @@ msgstr "缩小(&O)"
 msgid "Zoom In"
 msgstr "放大"
 
-msgid "Zoom In (Ctrl++)"
-msgstr "放大 (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "放大 (Ctrl++)"
 
-msgid "Zoom In (⌘+)"
-msgstr "放大 (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "放大 (⌘+)"
 
 #: src/atbcmder/ui/image_viewer.py:128 src/atbcmder/ui/image_viewer.py:410
 #: src/atbcmder/ui/options/page_hotkeys.py:504
@@ -13939,11 +13927,11 @@ msgstr "放大 (⌘+)"
 msgid "Zoom Out"
 msgstr "缩小"
 
-msgid "Zoom Out (Ctrl+-)"
-msgstr "缩小 (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "缩小 (Ctrl+-)"
 
-msgid "Zoom Out (⌘-)"
-msgstr "缩小 (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "缩小 (⌘-)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:205
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
@@ -15239,10 +15227,8 @@ msgstr "应用程序 (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "解析错误：%s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "预览已截断（文件超出大小限制）。"
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "预览已截断（文件超出大小限制）。"
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "未知命令：%s"
@@ -16147,3 +16133,213 @@ msgstr "Tab (切换面板), F9 / Ctrl+R (刷新), Ctrl+D (路径收藏夹)"
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (切换面板), F9 / ⌘R (刷新), ⌘D (路径收藏夹)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f（所选文件）"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "“%(name)s”已在外部应用程序中被修改。\n\n是否上传回 %(remote)s？"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "无法在搜索结果中新建文件，请先打开一个实际的文件夹。"
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "修改未上传"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "选择应用程序"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "只能为本地磁盘上的文件编辑注释。"
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "无法从压缩包中解压 %s。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "无法在压缩包内新建文件，请先将其解压到文件夹。"
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "压缩包内的文件为只读，请先解压后再编辑。"
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr "压缩包内的文件为只读，如需保留修改，请先解压该文件。"
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "继续编辑"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "使用外部编辑器代替内置编辑器打开文件（F4）"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "使用外部查看器代替内置查看器打开文件（F3）"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "只读文件"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "保存失败"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "保存本地副本"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "保存本地副本…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Shift+F3 始终使用内置查看器打开。"
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "此文件位于压缩包内，以只读方式打开。如需编辑，请先将其解压到文件夹（Alt+F9）。"
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "上传修改？"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "上传失败"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "用内置查看器查看文件"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "你的修改未能上传到 %s。"
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "你对 %(remote)s 的修改尚未上传。\n\n本地副本已保留在：\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "你的修改仍保留在编辑器中。可以重试上传，或另存一份本地副本。"
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "“%s”为只读文件，或你没有修改它的权限。\n\n请使用“另存为”将副本保存到其他位置。"
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "正则表达式无效"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2619
+msgid "Animated GIF"
+msgstr "GIF 动画"
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1581
+msgid "Applying filter…"
+msgstr "正在应用滤镜…"
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1568
+msgid "Image Too Large"
+msgstr "图像过大"
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1468
+#: src/atbcmder/ui/image_editor.py:1482
+msgid "Removing watermark…"
+msgstr "正在去除水印…"
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2620
+msgid ""
+"This GIF is animated. Saving it here keeps only the current fram"
+"e and loses the animation.\n\nSave anyway? (Use Save As to keep "
+"the original.)"
+msgstr "这是一个 GIF 动画。在此保存只会保留当前帧，动画将丢失。\n\n仍要保存吗？（使用“另存为”可保留原文件。）"
+
+#: src/atbcmder/ui/image_editor.py:1569
+msgid "This image is too large to upscale 2x. Resize it smaller first."
+msgstr "此图像过大，无法放大 2 倍。请先将其缩小。"
+
+#~ msgid "no result"
+#~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "计算校验和"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "在编辑器中打开此文件（F4）"

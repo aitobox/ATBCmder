@@ -105,3 +105,29 @@ def purge_stale_vfs_temp_dirs() -> int:
         except OSError as exc:
             logger.warning("Cannot remove stale VFS temp dir %s: %s", child, exc)
     return removed
+
+
+ARCHIVE_TEMP_PREFIX = "arc-"
+
+
+def make_archive_temp_dir() -> str:
+    """Create a private folder under :func:`vfs_temp_dir` for one extracted archive member."""
+    return tempfile.mkdtemp(prefix=ARCHIVE_TEMP_PREFIX, dir=vfs_temp_dir())
+
+
+def discard_vfs_temp(tmp_path: str) -> None:
+    """Delete a VFS temp copy; an extracted archive member takes its private folder with it."""
+    try:
+        rel = os.path.relpath(tmp_path, vfs_temp_dir())
+    except ValueError:
+        rel = ".."
+    top = rel.split(os.sep, 1)[0]
+    if not rel.startswith("..") and top.startswith(ARCHIVE_TEMP_PREFIX) and top != rel:
+        shutil.rmtree(vfs_temp_dir() / top, ignore_errors=True)
+        return
+    try:
+        os.unlink(tmp_path)
+    except FileNotFoundError:
+        pass
+    except OSError as exc:  # best-effort cleanup; the file is purged on next start
+        logger.debug("Could not delete VFS temp %s: %s", tmp_path, exc)

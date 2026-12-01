@@ -13,9 +13,11 @@ from typing import TYPE_CHECKING, Any
 from PySide6.QtCore import QEventLoop, QObject, QThread, Qt, QUrl, Signal
 from PySide6.QtWidgets import QMessageBox, QInputDialog, QApplication, QWidget
 
+from ..core.fs_loaders import is_archive_vfs_path
 from ..core.i18n import tr, safe_tr
 from ..core.memory_reclaim import ReclaimReason, get_memory_reclaim_coordinator
 from ..core.operation_log import LogCategory, LogStatus, write_log
+from ..core.vfs_temp import discard_vfs_temp
 from ..utils.qt_utils import delete_thread_when_finished
 from .main_window_support import _MACOS_AVAILABLE, _safe_delete_later
 
@@ -226,27 +228,93 @@ class OpenFilesMixin:
         if hasattr(self, "right_panel") and self.right_panel.current_model():
             self.right_panel.current_model().refresh()
 
-    def _launch_associated_action(self, action: Any, filepath: str) -> bool:
+    def _local_copy_for_external_app(self, filepath: str, mode: str) -> str | None:
+        """Local path an external app can open for *filepath*; VFS files get a tracked temp copy.
+
+        Archive members are extracted read-only. A network file opened for
+        editing is watched so saving it in the external app offers an upload.
+        """
+        if not filepath.startswith("vfs://"):
+            return filepath
+        if is_archive_vfs_path(filepath):
+            local_path = self._extract_archive_vfs_temp(filepath)
+            if local_path and mode == "edit":
+                try:
+                    os.chmod(local_path, 0o444)
+                except OSError:  # best effort; the copy is discarded anyway
+                    pass
+                self._show_panel_message(
+                    tr("Files inside an archive are read-only. Extract the file to edit it."), 5000
+                )
+        else:
+            local_path = self._download_vfs_temp(filepath)
+            if local_path and mode == "edit":
+                self._watch_external_vfs_edit(filepath, local_path)
+        if local_path:
+            self._track_external_vfs_temp(local_path)
+        return local_path
+
+    def _watch_external_vfs_edit(self, vfs_path: str, local_path: str) -> None:
+        """Offer to upload *local_path* back to *vfs_path* whenever an external editor saves it."""
+        from PySide6.QtCore import QFileSystemWatcher
+        watcher = getattr(self, "_external_edit_watcher", None)
+        if watcher is None:
+            watcher = QFileSystemWatcher(self)
+            watcher.fileChanged.connect(self._on_external_vfs_temp_changed)
+            self._external_edit_watcher = watcher
+            self._external_edit_targets: dict[str, str] = {}
+            self._external_edit_pending: set[str] = set()
+        self._external_edit_targets[local_path] = vfs_path
+        watcher.addPath(local_path)
+
+    def _on_external_vfs_temp_changed(self, local_path: str) -> None:
+        # Editors often save by replacing the file, which drops it from the watcher.
+        # Debounce so one save that touches the file several times prompts once.
+        if local_path in self._external_edit_pending:
+            return
+        self._external_edit_pending.add(local_path)
+        from PySide6.QtCore import QTimer
+        QTimer.singleShot(500, lambda: self._prompt_external_vfs_upload(local_path))
+
+    def _prompt_external_vfs_upload(self, local_path: str) -> None:
+        self._external_edit_pending.discard(local_path)
+        vfs_path = self._external_edit_targets.get(local_path)
+        if vfs_path is None or not os.path.exists(local_path):
+            return
+        watcher = self._external_edit_watcher
+        if local_path not in watcher.files():
+            watcher.addPath(local_path)
+        res = QMessageBox.question(
+            self,
+            tr("Upload Changes?"),
+            safe_tr(
+                "'%(name)s' was changed in an external application.\n\nUpload it back to %(remote)s?",
+                {"name": os.path.basename(local_path), "remote": vfs_path},
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes,
+        )
+        if res == QMessageBox.StandardButton.Yes and self._upload_vfs_temp(vfs_path, local_path):
+            self._on_editor_file_saved(vfs_path)
+
+    def _launch_associated_action(self, action: Any, filepath: str, mode: str = "view") -> bool:
         """Launch an associated external action for a file, handling VFS files if needed."""
         import subprocess
         from atbcmder.core.file_associations import substitute_tokens
 
-        local_path = filepath
-        temp_cleanup = None
+        local_path = self._local_copy_for_external_app(filepath, mode)
+        if not local_path:
+            return False
 
-        if filepath.startswith("vfs://"):
-            downloaded = self._download_vfs_temp(filepath)
-            if not downloaded:
-                return False
-            local_path = downloaded
-
-            def _cleanup() -> None:
-                if os.path.exists(local_path):
-                    try:
-                        os.unlink(local_path)
-                    except OSError:  # best-effort cleanup; the operation's own result is already reported
-                        pass
-            temp_cleanup = _cleanup
+        def _cleanup() -> None:
+            if local_path == filepath:
+                return
+            self._external_vfs_temps.discard(local_path)
+            targets = getattr(self, "_external_edit_targets", None)
+            if targets is not None and targets.pop(local_path, None) is not None:
+                self._external_edit_watcher.removePath(local_path)
+            discard_vfs_temp(local_path)
+        temp_cleanup = _cleanup
 
         cmd = substitute_tokens(action.command, local_path)
         try:
@@ -306,18 +374,15 @@ class OpenFilesMixin:
         ext = os.path.splitext(filepath)[1].lower()
 
         # Handle VFS: download/extract to a temporary location for external app access
-        local_filepath = filepath
-        if filepath.startswith("vfs://"):
-            downloaded = self._download_vfs_temp(filepath)
-            if not downloaded:
-                return False
-            local_filepath = downloaded
+        local_filepath = self._local_copy_for_external_app(filepath, mode)
+        if not local_filepath:
+            return False
 
         # 1. Check for a previously remembered or configured external app choice
         assoc_mgr = AssociationManager()
         remembered = assoc_mgr.get_remembered_app(filepath, mode)
         if remembered:
-            if self._launch_associated_action(remembered, local_filepath):
+            if self._launch_associated_action(remembered, local_filepath, mode=mode):
                 return True
             # If launch failed, fall through to re-discover/ask user
 

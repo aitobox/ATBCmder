@@ -11,7 +11,6 @@ from atbcmder.ui.options.page_viewer import ViewerPage
 from atbcmder.ui.universal_viewer.code_viewer import CodeViewerWidget
 from atbcmder.ui.universal_viewer.image_panel import InteractiveImageView, ImagePanel
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
-from atbcmder.ui.image_viewer import ImageViewerDialog
 
 
 def test_viewer_page_save_and_load(qtbot):
@@ -157,29 +156,6 @@ def test_image_view_applies_settings(qtbot):
 
     assert view.alignment() == (Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
     assert view.backgroundBrush() == Qt.GlobalColor.black
-
-
-def test_image_viewer_dialog_applies_settings(qtbot, tmp_path):
-    """Test ImageViewerDialog loads config options for stretch, center, transparency."""
-    cfg = Config()
-    cfg.set("viewer", "image_stretch", False)
-    cfg.set("viewer", "image_stretch_only_large", True)
-    cfg.set("viewer", "image_center", True)
-    cfg.set("viewer", "image_show_transparency", True)
-
-    img_file = tmp_path / "test.png"
-    pixmap = QPixmap(100, 100)
-    pixmap.fill(QColor(255, 0, 0))
-    pixmap.save(str(img_file), "PNG")
-
-    dlg = ImageViewerDialog(str(img_file))
-    qtbot.addWidget(dlg)
-
-    assert dlg._image_stretch is False
-    assert dlg._image_stretch_only_large is True
-    assert dlg._image_center is True
-    assert dlg._image_show_transparency is True
-    assert dlg.image_label.alignment() == Qt.AlignmentFlag.AlignCenter
 
 
 def test_universal_viewer_dialog_wrap_action_sync(qtbot, tmp_path):

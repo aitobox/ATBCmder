@@ -7,7 +7,9 @@ to regex-based CodeHighlighter rules when pygments is missing or for unknown for
 from __future__ import annotations
 
 import logging
-from typing import Any, Optional
+import os
+import re
+from typing import Any, Iterator, Optional
 
 from PySide6.QtCore import QRegularExpression
 from PySide6.QtGui import (
@@ -16,7 +18,10 @@ from PySide6.QtGui import (
 
 try:
     import pygments  # noqa: F401 - availability probe
+    from pygments.lexer import ExtendedRegexLexer, RegexLexer
     from pygments.lexers import get_lexer_by_name, get_lexer_for_filename
+    from pygments.token import Comment as _CommentToken, Error as _ErrorToken, String as _StringToken
+    from pygments.token import Whitespace as _WhitespaceToken, _TokenType
     from pygments.styles import get_style_by_name
     from pygments.util import ClassNotFound
     PYGMENTS_AVAILABLE: bool = True
@@ -24,6 +29,122 @@ except ImportError:
     PYGMENTS_AVAILABLE = False
 
 logger = logging.getLogger(__name__)
+
+# Lines longer than this (minified JS/JSON/CSS) are left unhighlighted so a
+# single block can never stall the GUI thread.
+MAX_HIGHLIGHT_LINE_LENGTH: int = 8192
+
+# Lexer stacks deeper than this are truncated so the state table stays small.
+_MAX_STACK_DEPTH: int = 32
+
+# Languages that get no fallback regex colouring: highlighting English words
+# in a log or README is noise, not syntax.
+_PLAIN_LANGUAGES: frozenset[str] = frozenset({
+    "", "text", "txt", "log", "out", "err", "csv", "tsv", "md", "markdown", "rst", "plain",
+})
+
+# Lexers that match a whole block comment with one regex lose it when the
+# comment spans lines; these delimiters let the highlighter carry it over.
+_HTML_COMMENT: tuple[str, str] = ("<!--", "-->")
+_C_COMMENT: tuple[str, str] = ("/*", "*/")
+_BLOCK_COMMENTS: dict[str, tuple[str, str]] = {
+    **{lang: _HTML_COMMENT for lang in ("html", "xml", "xhtml", "svg", "vue", "xslt")},
+    **{lang: _C_COMMENT for lang in (
+        "c", "cpp", "c++", "objective-c", "objective-c++", "java", "javascript", "js",
+        "typescript", "ts", "tsx", "jsx", "css", "scss", "less", "go", "rust", "swift",
+        "kotlin", "scala", "csharp", "c#", "php", "dart", "groovy", "sql", "glsl", "cuda",
+    )},
+}
+_IN_BLOCK_COMMENT = "#atb-block-comment"
+
+_SHEBANG_RE = re.compile(r"^#!\s*(\S+)(?:\s+(\S+))?")
+
+
+def _shebang_language(filepath: str) -> str:
+    """Interpreter named by a ``#!`` line (``python``, ``bash``, ...), or ``""``."""
+    try:
+        with open(filepath, "rb") as fh:
+            first = fh.readline(256).decode("utf-8", errors="replace")
+    except OSError:  # Unreadable: no shebang lexer; extension rules still apply.
+        return ""
+    match = _SHEBANG_RE.match(first)
+    if not match:
+        return ""
+    interpreter = os.path.basename(match.group(1))
+    if interpreter == "env" and match.group(2):
+        interpreter = match.group(2)
+    # python3.12 -> python, node -> node
+    return re.sub(r"[\d.]+$", "", interpreter)
+
+
+def _utf16_offsets(text: str) -> Optional[list[int]]:
+    """Code-point index -> UTF-16 offset table, or ``None`` when they coincide."""
+    if text.isascii() or not any(ord(ch) > 0xFFFF for ch in text):
+        return None
+    offsets = [0] * (len(text) + 1)
+    unit = 0
+    for i, ch in enumerate(text):
+        offsets[i] = unit
+        unit += 2 if ord(ch) > 0xFFFF else 1
+    offsets[len(text)] = unit
+    return offsets
+
+
+def _regex_tokens(lexer: Any, text: str, stack: tuple[str, ...]) -> tuple[list[tuple[int, Any, str]], tuple[str, ...]]:
+    """Run a RegexLexer from *stack* and also return the stack it ends in.
+
+    Mirrors ``RegexLexer.get_tokens_unprocessed`` (Pygments, BSD licence), which
+    keeps its state stack private; the end stack is what lets a docstring or
+    block comment carry on into the next line.
+    """
+    tokens: list[tuple[int, Any, str]] = []
+    tokendefs = lexer._tokens
+    statestack = list(stack)
+    statetokens = tokendefs[statestack[-1]]
+    pos = 0
+    while True:
+        for rexmatch, action, new_state in statetokens:
+            m = rexmatch(text, pos)
+            if not m:
+                continue
+            if action is not None:
+                if type(action) is _TokenType:
+                    tokens.append((pos, action, m.group()))
+                else:
+                    tokens.extend(action(lexer, m))
+            pos = m.end()
+            if new_state is not None:
+                if isinstance(new_state, tuple):
+                    for state in new_state:
+                        if state == "#pop":
+                            if len(statestack) > 1:
+                                statestack.pop()
+                        elif state == "#push":
+                            statestack.append(statestack[-1])
+                        else:
+                            statestack.append(state)
+                elif isinstance(new_state, int):
+                    if abs(new_state) >= len(statestack):
+                        del statestack[1:]
+                    else:
+                        del statestack[new_state:]
+                elif new_state == "#push":
+                    statestack.append(statestack[-1])
+                statetokens = tokendefs[statestack[-1]]
+            break
+        else:
+            if pos >= len(text):
+                break
+            if text[pos] == "\n":
+                statestack = ["root"]
+                statetokens = tokendefs["root"]
+                tokens.append((pos, _WhitespaceToken, "\n"))
+            else:
+                tokens.append((pos, _ErrorToken, text[pos]))
+            pos += 1
+    if len(statestack) > _MAX_STACK_DEPTH:
+        statestack = statestack[:1] + statestack[-(_MAX_STACK_DEPTH - 1):]
+    return tokens, tuple(statestack)
 
 
 class PygmentsHighlighter(QSyntaxHighlighter):
@@ -41,6 +162,11 @@ class PygmentsHighlighter(QSyntaxHighlighter):
         self._lexer: Any = None
         self._current_style: Any = None
         self._format_cache: dict[Any, QTextCharFormat] = {}
+        # Lexer state stacks are stored as small ints in QTextBlock::userState so
+        # Qt re-highlights the following lines whenever a line's end state changes.
+        self._state_ids: dict[tuple[str, ...], int] = {}
+        self._states: list[tuple[str, ...]] = []
+        self._block_comment: Optional[tuple[str, str]] = None
 
         # Fallback regex rules and formats
         self._fallback_rules: list[tuple[QRegularExpression, QTextCharFormat]] = []
@@ -85,6 +211,10 @@ class PygmentsHighlighter(QSyntaxHighlighter):
         lexer = None
         if PYGMENTS_AVAILABLE:
             lexer = self._find_pygments_lexer(raw_name)
+            if (lexer is None or getattr(lexer, "name", "") == "Text only") and not os.path.splitext(raw_name)[1]:
+                interpreter = _shebang_language(raw_name) if os.path.isfile(raw_name) else ""
+                if interpreter:
+                    lexer = self._find_pygments_lexer(interpreter)
 
         if lexer is not None:
             self._lexer = lexer
@@ -103,6 +233,9 @@ class PygmentsHighlighter(QSyntaxHighlighter):
             else:
                 self._current_language = raw_name.lower() if raw_name else "text"
 
+        self._state_ids.clear()
+        self._states.clear()
+        self._block_comment = _BLOCK_COMMENTS.get(self._current_language.lower())
         self._update_comment_delimiters()
         self.rehighlight()
 
@@ -137,32 +270,104 @@ class PygmentsHighlighter(QSyntaxHighlighter):
         self.rehighlight()
 
     def highlightBlock(self, text: str) -> None:
-        """Highlight a single block of text using Pygments or fallback regex rules."""
-        if not text:
-            self.setCurrentBlockState(max(0, self.previousBlockState()))
+        """Highlight one line, carrying multi-line lexer state over from the previous line."""
+        if not text or len(text) > MAX_HIGHLIGHT_LINE_LENGTH:
+            # Keep the incoming state so a docstring around this line still continues.
+            self.setCurrentBlockState(self.previousBlockState())
             return
 
         if self.is_using_pygments:
             try:
-                for index, token_type, value in self._lexer.get_tokens_unprocessed(text):
-                    length = len(value)
-                    if length <= 0:
-                        continue
-                    fmt = self._get_format_for_token(token_type)
-                    if (
-                        fmt.hasProperty(QTextFormat.Property.Foreground)
-                        or fmt.hasProperty(QTextFormat.Property.Background)
-                        or fmt.fontWeight() == QFont.Weight.Bold
-                        or fmt.fontItalic()
-                        or fmt.fontUnderline()
-                    ):
-                        self.setFormat(index, length, fmt)
+                self._highlight_pygments_block(text)
                 return
             except Exception as exc:
                 # If Pygments lexer fails on a particular line, fallback to regex
                 logger.debug("Pygments highlightBlock failed, falling back to regex: %s", exc)
 
+        if self._current_language.lower() in _PLAIN_LANGUAGES:
+            self.setCurrentBlockState(-1)
+            return
         self._highlight_fallback_block(text)
+
+    def _state_id(self, stack: tuple[str, ...]) -> int:
+        state_id = self._state_ids.get(stack)
+        if state_id is None:
+            state_id = len(self._states)
+            self._state_ids[stack] = state_id
+            self._states.append(stack)
+        return state_id
+
+    def _set_format_cp(self, start: int, length: int, fmt: QTextCharFormat, offsets: Optional[list[int]]) -> None:
+        """setFormat() with code-point *start*/*length* converted to UTF-16 units."""
+        if offsets is not None:
+            begin, end = offsets[start], offsets[start + length]
+            self.setFormat(begin, end - begin, fmt)
+        else:
+            self.setFormat(start, length, fmt)
+
+    def _highlight_pygments_block(self, text: str) -> None:
+        lexer = self._lexer
+        offsets = _utf16_offsets(text)
+        if not (isinstance(lexer, RegexLexer) and not isinstance(lexer, ExtendedRegexLexer)):
+            self.setCurrentBlockState(-1)
+            self._apply_tokens(lexer.get_tokens_unprocessed(text), text, offsets)
+            return
+
+        prev = self.previousBlockState()
+        stack = self._states[prev] if 0 <= prev < len(self._states) else ("root",)
+        delims = self._block_comment
+        comment_fmt = self._get_format_for_token(_CommentToken.Multiline)
+        start_at = 0
+        if stack[-1] == _IN_BLOCK_COMMENT:
+            stack = stack[:-1] or ("root",)
+            close = text.find(delims[1]) if delims else -1
+            if close == -1:
+                self._set_format_cp(0, len(text), comment_fmt, offsets)
+                self.setCurrentBlockState(self._state_id(stack + (_IN_BLOCK_COMMENT,)))
+                return
+            start_at = close + len(delims[1])
+            self._set_format_cp(0, start_at, comment_fmt, offsets)
+
+        # The trailing newline lets states such as triple-quoted strings see the line end.
+        tokens, end_stack = _regex_tokens(lexer, text[start_at:] + "\n", stack)
+        if start_at:
+            tokens = [(pos + start_at, tok, val) for pos, tok, val in tokens]
+
+        opener = self._unterminated_comment_start(text, tokens) if delims else -1
+        if opener >= 0:
+            tokens = [tok for tok in tokens if tok[0] < opener]
+            self._set_format_cp(opener, len(text) - opener, comment_fmt, offsets)
+            end_stack = stack + (_IN_BLOCK_COMMENT,)
+        self.setCurrentBlockState(self._state_id(end_stack))
+        self._apply_tokens(iter(tokens), text, offsets)
+
+    def _unterminated_comment_start(self, text: str, tokens: list[tuple[int, Any, str]]) -> int:
+        """Position of a block-comment opener that is not closed on this line, or -1."""
+        assert self._block_comment is not None
+        opener, closer = self._block_comment
+        for pos, token_type, _value in tokens:
+            if pos >= len(text) or token_type in _StringToken or token_type in _CommentToken.Single:
+                continue
+            if text.startswith(opener, pos) and text.find(closer, pos + len(opener)) == -1:
+                return pos
+        return -1
+
+    def _apply_tokens(self, token_iter: Iterator[tuple[int, Any, str]], text: str, offsets: Optional[list[int]]) -> None:
+        text_len = len(text)
+        for index, token_type, value in token_iter:
+            if index >= text_len:
+                break
+            length = min(len(value), text_len - index)
+            if length <= 0:
+                continue
+            fmt = self._get_format_for_token(token_type)
+            if (
+                fmt.hasProperty(QTextFormat.Property.ForegroundBrush)
+                or fmt.fontWeight() == QFont.Weight.Bold
+                or fmt.fontItalic()
+                or fmt.fontUnderline()
+            ):
+                self._set_format_cp(index, length, fmt, offsets)
 
     def _find_pygments_lexer(self, name: str) -> Any:
         """Find Pygments lexer by filename, alias, or extension."""
@@ -216,9 +421,8 @@ class PygmentsHighlighter(QSyntaxHighlighter):
                 color = style_def.get("color")
                 if color:
                     fmt.setForeground(QColor(f"#{color}"))
-                bgcolor = style_def.get("bgcolor")
-                if bgcolor:
-                    fmt.setBackground(QColor(f"#{bgcolor}"))
+                # Style backgrounds are ignored: they clash with the editor's
+                # own light/dark palette (e.g. Monokai's error/string boxes).
                 if style_def.get("bold"):
                     fmt.setFontWeight(QFont.Weight.Bold)
                 if style_def.get("italic"):
@@ -291,21 +495,26 @@ class PygmentsHighlighter(QSyntaxHighlighter):
         # Numbers
         self._fallback_rules.append((QRegularExpression(r"\b[0-9]+(?:\.[0-9]+)?\b"), number_fmt))
 
-        # Single line comments
-        self._fallback_rules.append((QRegularExpression(r"#[^\n]*"), comment_fmt))
-        self._fallback_rules.append((QRegularExpression(r"//[^\n]*"), comment_fmt))
-
-        # Strings
-        self._fallback_rules.append((QRegularExpression(r'"[^"\\]*(?:\\.[^"\\]*)*"'), string_fmt))
-        self._fallback_rules.append((QRegularExpression(r"'[^'\\]*(?:\\.[^'\\]*)*'"), string_fmt))
+        # Strings and line comments in one alternation, so whichever starts first
+        # wins: "#" inside a string stays a string, a quote in a comment stays a comment.
+        self._fallback_string_format = string_fmt
+        self._string_or_comment = QRegularExpression(
+            r'"[^"\\]*(?:\\.[^"\\]*)*"|\'[^\'\\]*(?:\\.[^\'\\]*)*\'|#[^\n]*|//[^\n]*'
+        )
 
     def _highlight_fallback_block(self, text: str) -> None:
-        """Apply fallback regex rules to a text block."""
+        """Apply fallback regex rules to a text block (QRegularExpression offsets are UTF-16)."""
         for pattern, fmt in self._fallback_rules:
             match_iterator = pattern.globalMatch(text)
             while match_iterator.hasNext():
                 match = match_iterator.next()
                 self.setFormat(match.capturedStart(), match.capturedLength(), fmt)
+
+        match_iterator = self._string_or_comment.globalMatch(text)
+        while match_iterator.hasNext():
+            match = match_iterator.next()
+            fmt = self._fallback_string_format if match.captured(0)[:1] in "\"'" else self._fallback_comment_format
+            self.setFormat(match.capturedStart(), match.capturedLength(), fmt)
 
         # Multi-line comment block highlighting
         self.setCurrentBlockState(0)

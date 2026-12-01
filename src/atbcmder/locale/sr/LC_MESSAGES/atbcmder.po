@@ -17,9 +17,8 @@ msgstr " (%d језгара)"
 msgid " bytes"
 msgstr "бајтова"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " мс"
+#~ msgid " ms"
+#~ msgstr " мс"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Конфликт / Прескочи"
@@ -520,9 +519,8 @@ msgstr "100 MB (ZIP диск)"
 msgid "10s ⏩"
 msgstr "10с ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "2× HD увећање"
@@ -1869,9 +1867,8 @@ msgstr "Датотека „%s” не може да се умножи сама 
 msgid "Cannot create directory '%s': %s"
 msgstr "Није могуће направити фасциклу „%s”: %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Не може се учитати слика:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Не може се учитати слика:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3290,9 +3287,8 @@ msgstr "Није могуће направити везу за %s:\n%s"
 msgid "Could not load directory: %s"
 msgstr "Није могуће учитати директоријум: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Није могуће учитати датотеку:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Није могуће учитати датотеку:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -4617,9 +4613,8 @@ msgstr "Унесите број реда (1–%d):"
 msgid "Enter name for tab set:"
 msgstr "Унесите назив скупа картица:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Унесите име нове датотеке:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Унесите име нове датотеке:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -4976,11 +4971,13 @@ msgstr "Екстерни архивски програми"
 msgid "External Disks Access Granted ✓"
 msgstr "Одобрен приступ спољним дисковима ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Ектернал Едитор"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Ектернал Едитор"
 
-#~ msgid "External Viewer"
-#~ msgstr "Ектернал Виевер"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Ектернал Виевер"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5620,9 +5617,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Пронађи текст унутар датотека..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Пронађи текст..."
+#~ msgid "Find text..."
+#~ msgstr "Пронађи текст..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5669,9 +5665,8 @@ msgstr "Прво слово велико"
 msgid "First split file must end with .001 extension."
 msgstr "Прва подељена датотека мора да се завршава екстензијом .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Уклопи"
+#~ msgid "Fit"
+#~ msgstr "Уклопи"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6319,9 +6314,8 @@ msgstr "Помоћ — ATBCmder"
 msgid "Hex (2)"
 msgstr "Хексадецимално (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Хексадецимални приказ"
+#~ msgid "Hex View"
+#~ msgstr "Хексадецимални приказ"
 
 msgid "Hide Details..."
 msgstr "Сакриј детаље..."
@@ -6471,10 +6465,8 @@ msgstr "Центар за слике"
 msgid "Image Editor"
 msgstr "Уређивач слика"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Приказ слике — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Приказ слике — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7844,9 +7836,8 @@ msgstr "Доступна нова верзија:"
 msgid "New:"
 msgstr "Ново:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Следеће"
+#~ msgid "Next"
+#~ msgstr "Следеће"
 
 msgid "Next (N)"
 msgstr "Следећи (Н)"
@@ -9166,9 +9157,8 @@ msgstr "Притисните '/' да активирате командни ре
 msgid "Pressure:"
 msgstr "притисак:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Претходно"
+#~ msgid "Prev"
+#~ msgstr "Претходно"
 
 msgid "Prev (P)"
 msgstr "Претходно (P)"
@@ -12682,9 +12672,8 @@ msgstr "Тестирање…"
 msgid "Text"
 msgstr "Текст"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Текст „%s“ није пронађен."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Текст „%s“ није пронађен."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -13775,9 +13764,8 @@ msgstr "Конфигурација WLX додатка"
 msgid "WLX plugin config"
 msgstr "Конфигурација WLX додатка"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Време чекања пре отварања:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Време чекања пре отварања:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Чека се ауторизација претраживача..."
@@ -14950,15 +14938,11 @@ msgstr "Кодирање:"
 msgid "Enter authentication password for %s"
 msgstr "Унесите лозинку за проверу аутентичности за %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Пронађи (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Пронађи (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Пронађи (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Пронађи (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15014,15 +14998,11 @@ msgstr "Препиши датотеку"
 msgid "Passive mode (PASV)"
 msgstr "Пасивни режим (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Понови (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Понови (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Понови (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Понови (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15034,15 +15014,11 @@ msgstr "Понови последњу измену (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Понови последњу измену (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Поново учитај (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Поново учитај (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Поново учитај (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Поново учитај (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15054,25 +15030,17 @@ msgstr "Поново учитај / врати са диска (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Поново учитај / врати са диска (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Замени (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Замени (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Замени (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Замени (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Ресетуј зум (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Ресетуј зум (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Ресетуј зум (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Ресетуј зум (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15089,25 +15057,17 @@ msgstr "Врати подразумевану величину фонта (⌘0)
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Сачувај (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Сачувај (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Сачувај (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Сачувај (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Сачувај као (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Сачувај као (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Сачувај као (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Сачувај као (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15152,15 +15112,11 @@ msgstr "Излазна датотека не сме бити један од п�
 msgid "Timeout:"
 msgstr "Временско ограничење:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Поништи (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Поништи (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Поништи (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Поништи (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15193,25 +15149,17 @@ msgstr "Провери SSL/TLS сертификате сервера код по
 msgid "Verify SSL certificate"
 msgstr "Провери SSL сертификат"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Увећај (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Увећај (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Увећај (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Увећај (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Умањи (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Умањи (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Умањи (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Умањи (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -15734,10 +15682,8 @@ msgstr "Апликације (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Грешка при рашчлањивању: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Преглед је скраћен (датотека премашује ограничење величине)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Преглед је скраћен (датотека премашује ограничење величине)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Непозната наредба: %s"
@@ -16645,3 +16591,213 @@ msgstr "Tab (промена панела), F9 / Ctrl+R (освежи), Ctrl+D (�
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (промена панела), F9 / ⌘R (освежи), ⌘D (омиљене фасцикле)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (изабрана датотека)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "Датотека „%(name)s” је измењена у спољном програму.\n\nОтпремити је назад на %(remote)s?"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "У резултатима претраге није могуће направити датотеку. Прво отворите стварну фасциклу."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Измене нису отпремљене"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Изабери програм"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Коментари се могу уређивати само за датотеке на локалном диску."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "Није могуће издвојити %s из архиве."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Унутар архиве није могуће правити датотеке. Прво је распакујте у фасциклу."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Датотеке унутар архиве су само за читање. Распакујте датотеку да бисте је уредили."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Настави уређивање"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Отварај датотеке спољним уређивачем уместо уграђеног (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Отварај датотеке спољним прегледачем уместо уграђеног (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Датотека само за читање"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "Чување није успело"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Сачувај локалну копију"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Сачувај локалну копију…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Shift+F3 увек отвара уграђени прегледач."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Ова датотека се налази у архиви и отвара се само за читање. Да бисте је уредили, прво је распакујте у фасциклу (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Отпремити измене?"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "Отпремање није успело"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Прикажи датотеку у уграђеном прегледачу"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "Измене није било могуће отпремити на %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Ваше измене у %(remote)s нису отпремљене.\n\nЛокална копија је сачувана овде:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Ваше измене су и даље отворене у уређивачу. Покушајте поново да отпремите или сачувајте локалну копију."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "Датотека „%s” је само за читање или немате дозволу да је мењате.\n\nКористите „Сачувај као” да бисте копију сачували негде другде."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Неисправан регуларни израз"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2619
+msgid "Animated GIF"
+msgstr "Анимирани GIF"
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1581
+msgid "Applying filter…"
+msgstr "Примена филтера…"
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1568
+msgid "Image Too Large"
+msgstr "Слика је превелика"
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1468
+#: src/atbcmder/ui/image_editor.py:1482
+msgid "Removing watermark…"
+msgstr "Уклањање воденог жига…"
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2620
+msgid ""
+"This GIF is animated. Saving it here keeps only the current fram"
+"e and loses the animation.\n\nSave anyway? (Use Save As to keep "
+"the original.)"
+msgstr "Овај GIF је анимиран. Ако га сачувате овде, остаће само тренутни кадар, а анимација ће се изгубити.\n\nИпак сачувати? (Користите „Сачувај као” да бисте задржали оригинал.)"
+
+#: src/atbcmder/ui/image_editor.py:1569
+msgid "This image is too large to upscale 2x. Resize it smaller first."
+msgstr "Слика је превелика да би се увећала два пута. Прво је смањите."
+
+#~ msgid "no result"
+#~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Израчунај контролне суме"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Отвори ову датотеку у уређивачу (F4)"

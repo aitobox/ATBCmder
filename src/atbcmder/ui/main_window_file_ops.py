@@ -14,7 +14,6 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QWidget,
     QMessageBox,
-    QInputDialog,
     QApplication,
     QToolButton,
     QProgressBar,
@@ -84,60 +83,7 @@ class FileOperationsMixin:
         row = view.currentIndex().row()
         entry = model.entry_at(row) if row >= 0 else None
         if row < 0 or (entry and entry.name == ".."):
-            cur_path = getattr(model, "current_path", "") or ""
-            if cur_path.startswith("search://"):
-                QMessageBox.warning(
-                    self,
-                    tr("Warning"),
-                    tr("Cannot copy into search results. Choose a real folder as the target."),
-                )
-                return
-
-            name, ok = QInputDialog.getText(self, tr("New File"), tr("Enter name of new file:"))
-            if ok and name:
-                name = name.strip()
-                if not name:
-                    return
-                if cur_path.startswith("vfs://"):
-                    from ..vfs.vfs_manager import join_vfs_uri
-                    filepath = join_vfs_uri(cur_path, name)
-                    if "://" in filepath[6:]:
-                        self._open_new_vfs_editor(filepath, name)
-                        return
-                    QMessageBox.warning(
-                        self,
-                        tr("Error"),
-                        safe_tr("Could not create file: %s", filepath),
-                    )
-                    return
-
-                filepath = os.path.join(cur_path, name)
-
-                if os.path.isdir(filepath):
-                    QMessageBox.critical(
-                        self,
-                        tr("Error"),
-                        tr("A directory with that name already exists."),
-                    )
-                    return
-
-                if os.path.islink(filepath) and not os.path.exists(filepath):
-                    QMessageBox.critical(
-                        self,
-                        tr("Error"),
-                        safe_tr("Could not create file: %s", filepath),
-                    )
-                    return
-
-                if not os.path.exists(filepath):
-                    try:
-                        with open(filepath, "w", encoding="utf-8") as f:
-                            f.write("")
-                    except OSError as e:
-                        QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", str(e)))
-                        return
-                    model.refresh()
-                self._open_editor(filepath)
+            self.cmd_EditNew()
             return
 
         if entry and not entry.is_dir:

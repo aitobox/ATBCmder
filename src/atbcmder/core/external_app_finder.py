@@ -17,6 +17,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from atbcmder.core.file_type_registry import EditorKind, resolve_editor_kind, resolve_viewer_panel
+
 _log = logging.getLogger(__name__)
 
 
@@ -31,147 +33,23 @@ class ExternalAppInfo:
         return self.name
 
 
-# ---------------------------------------------------------------------------
-# Known text / code extensions that the built-in editor handles well
-# ---------------------------------------------------------------------------
-
-_BUILTIN_TEXT_EXTENSIONS: frozenset[str] = frozenset({
-    # Programming languages
-    ".py", ".pyw", ".pyi", ".pyx",
-    ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs",
-    ".c", ".h", ".cpp", ".hpp", ".cc", ".hh", ".cxx", ".hxx",
-    ".java", ".kt", ".kts", ".scala",
-    ".go", ".rs", ".rb", ".php", ".pl", ".pm",
-    ".swift", ".m", ".mm",
-    ".r", ".R", ".jl",
-    ".lua", ".tcl", ".awk", ".sed",
-    ".pas", ".pp", ".lpr", ".dpr", ".inc",
-    ".cs", ".fs", ".fsx",
-    ".zig", ".nim", ".v", ".d",
-    ".dart", ".groovy", ".clj", ".cljs", ".erl", ".ex", ".exs",
-    ".hs", ".ml", ".mli", ".elm",
-    # Web / markup
-    ".html", ".htm", ".xhtml",
-    ".css", ".scss", ".sass", ".less", ".styl",
-    ".vue", ".svelte", ".astro",
-    # Shell / scripts
-    ".sh", ".bash", ".zsh", ".fish", ".ps1", ".psm1", ".bat", ".cmd",
-    # Config / data (text-based)
-    ".json", ".jsonc", ".json5",
-    ".yaml", ".yml",
-    ".toml",
-    ".xml", ".xsl", ".xslt", ".xsd", ".dtd",
-    ".ini", ".cfg", ".conf", ".properties",
-    ".env", ".envrc",
-    ".plist",
-    # Documentation / text
-    ".txt", ".text", ".log", ".out",
-    ".md", ".markdown", ".rst", ".adoc", ".asciidoc",
-    ".tex", ".latex", ".bib",
-    ".org",
-    # Data / table
-    ".csv", ".tsv",
-    ".sql",
-    # Build / project
-    ".makefile", ".mk", ".cmake",
-    ".gradle", ".sbt",
-    ".dockerfile",
-    # Misc
-    ".diff", ".patch",
-    ".gitignore", ".gitattributes", ".gitmodules",
-    ".editorconfig",
-    ".htaccess",
-    ".svg",  # XML-based, editable as text
-})
-
-# Extensions with no suffix that we recognize as text
-_BUILTIN_TEXT_NAMES: frozenset[str] = frozenset({
-    "Makefile", "Dockerfile", "Vagrantfile", "Gemfile",
-    "Rakefile", "Procfile", "Brewfile",
-    "LICENSE", "README", "CHANGELOG", "AUTHORS", "CONTRIBUTORS",
-    "TODO", "COPYING", "NOTICE", "INSTALL",
-    ".gitignore", ".gitattributes", ".editorconfig",
-    ".dockerignore", ".npmrc", ".yarnrc",
-})
-
-
 def is_builtin_text_file(filepath: str) -> bool:
     """Check whether the file is a text/code type our built-in editor handles well."""
-    name = os.path.basename(filepath)
-    if name in _BUILTIN_TEXT_NAMES:
-        return True
-    ext = Path(filepath).suffix.lower()
-    if not ext:
-        # No extension — may still be a text file; we'll try the editor
-        return True
-    return ext in _BUILTIN_TEXT_EXTENSIONS
+    return resolve_editor_kind(filepath) is EditorKind.TEXT
 
 
 def is_builtin_viewable(filepath: str) -> bool:
-    """Check whether the file can be viewed by our built-in UniversalViewer.
+    """Check whether the built-in UniversalViewer renders the file meaningfully.
 
-    The viewer already handles: images, PDF, EPUB, audio/video, spreadsheets,
-    documents (docx/odt/rtf), presentations, SQLite, markdown, archives,
-    fonts, emails, notebooks, data files (json/yaml/xml), and all text.
-    For these, it has dedicated panels — no need for external fallback.
+    False for installers, compiled binaries and unknown binary content, which
+    get an external-app fallback instead of a raw hex view.
     """
-    ext = Path(filepath).suffix.lower()
-    if not ext:
-        # No extension → TextPanel handles it
-        return True
-
-    # Lazy import to avoid circular deps at module level
-    try:
-        from atbcmder.ui.universal_viewer.image_panel import ImagePanel
-        from atbcmder.ui.universal_viewer.pdf_panel import PdfPanel
-        from atbcmder.ui.universal_viewer.epub_panel import EpubPanel
-        from atbcmder.ui.universal_viewer.media_panel import MediaPanel
-        from atbcmder.ui.universal_viewer.spreadsheet_panel import SpreadsheetPanel
-        from atbcmder.ui.universal_viewer.document_panel import DocumentPanel
-        from atbcmder.ui.universal_viewer.presentation_panel import PresentationPanel
-        from atbcmder.ui.universal_viewer.sqlite_panel import SqlitePanel
-        from atbcmder.ui.universal_viewer.markdown_panel import MarkdownPanel
-        from atbcmder.ui.universal_viewer.archive_panel import ArchiveInspectorPanel
-        from atbcmder.ui.universal_viewer.font_panel import FontPanel
-        from atbcmder.ui.universal_viewer.email_panel import EmailPanel
-        from atbcmder.ui.universal_viewer.notebook_panel import NotebookPanel
-        from atbcmder.ui.universal_viewer.data_panel import DataPanel
-        from atbcmder.ui.universal_viewer.text_panel import TextPanel
-
-        _VIEWER_EXTENSIONS: set[str] = set()
-        for panel_cls in (
-            ImagePanel, PdfPanel, EpubPanel, MediaPanel,
-            SpreadsheetPanel, DocumentPanel, PresentationPanel,
-            SqlitePanel, MarkdownPanel, ArchiveInspectorPanel,
-            FontPanel, EmailPanel, NotebookPanel, DataPanel,
-            TextPanel,
-        ):
-            _VIEWER_EXTENSIONS.update(panel_cls.SUPPORTED_EXTENSIONS)
-
-        if ext in _VIEWER_EXTENSIONS:
-            return True
-    except ImportError:
-        _log.debug("Could not import viewer panels for extension check")
-
-    # Text/code files → TextPanel can handle them
-    return is_builtin_text_file(filepath)
+    return resolve_viewer_panel(filepath).viewable
 
 
 def is_builtin_editable(filepath: str) -> bool:
-    """Check whether the file can be edited by our built-in editor.
-
-    The editor handles text/code files and images (via ImageEditorDialog).
-    For other types, we need an external app.
-    """
-    # Image editor handles images
-    try:
-        from atbcmder.ui.image_viewer import is_image_file
-        if is_image_file(filepath):
-            return True
-    except ImportError:
-        pass
-
-    return is_builtin_text_file(filepath)
+    """Check whether F4 can open the file in the text or image editor."""
+    return resolve_editor_kind(filepath) is not EditorKind.EXTERNAL_ONLY
 
 
 # ---------------------------------------------------------------------------

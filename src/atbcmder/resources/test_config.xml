@@ -562,11 +562,9 @@
     <wrap_text Value="false"/>
     <tab_size Value="8"/>
     <max_text_width Value="1024"/>
-    <max_code_size Value="128"/>
     <left_margin Value="4"/>
-    <line_spacing Value="0"/>
     <show_caret Value="true"/>
-    <auto_copy Value="true"/>
+    <auto_copy Value="false"/>
     <font_name Value="Menlo"/>
     <font_size Value="14"/>
     <image_stretch Value="false"/>
@@ -574,8 +572,6 @@
     <image_stretch_only_large Value="true"/>
     <image_show_transparency Value="false"/>
     <image_center Value="true"/>
-    <preview_visible Value="false"/>
-    <jpeg_quality Value="80"/>
   </viewer>
   <editor>
     <tab_width Value="8"/>
@@ -585,7 +581,6 @@
     <word_wrap Value="false"/>
     <font_name Value="Menlo"/>
     <font_size Value="14"/>
-    <wait_time_ms Value="2000"/>
     <auto_indent Value="true"/>
   </editor>
   <hotlist>

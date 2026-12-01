@@ -205,13 +205,13 @@ def test_image_save_error_is_reported_and_state_kept(editor) -> None:
     dlg, path = editor
     before = path.read_bytes()
     dlg._flip_image(True, False)
-    undo_depth = len(dlg._undo_stack)
+    undo_depth = dlg._undo_stack.count()
     with patch("atbcmder.utils.atomic_write.os.replace", side_effect=OSError("read-only")), \
          patch.object(QMessageBox, "critical") as critical:
         assert dlg._save_overwrite(confirm=False) is False
     critical.assert_called_once()
     assert path.read_bytes() == before
-    assert len(dlg._undo_stack) == undo_depth
+    assert dlg._undo_stack.count() == undo_depth
 
 
 def test_image_unsupported_format_reported(editor, tmp_path: Path) -> None:

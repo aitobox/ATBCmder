@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (QFormLayout, QCheckBox, QSpinBox,
 from PySide6.QtGui import QFont
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.external_tool_group import ExternalToolGroup
 from atbcmder.core.i18n import tr
 
 
@@ -69,13 +70,10 @@ class EditorPage(BaseOptionsPage):
         self._findcursor_check.toggled.connect(self.mark_dirty)
         int_form.addRow(self._findcursor_check)
 
-        self._wait_spin = QSpinBox()
-        self._wait_spin.setRange(0, 10000)
-        self._wait_spin.valueChanged.connect(self.mark_dirty)
-        self._wait_label = QLabel()
-        int_form.addRow(self._wait_label, self._wait_spin)
-
         layout.addWidget(self._int_group)
+
+        self._external_group = ExternalToolGroup("editor", self.mark_dirty, self)
+        layout.addWidget(self._external_group)
         layout.addStretch()
 
         self.retranslate_ui()
@@ -92,8 +90,7 @@ class EditorPage(BaseOptionsPage):
         self._auto_indent_check.setText(tr("Auto indent"))
         self._wordwrap_check.setText(tr("Word wrap"))
         self._findcursor_check.setText(tr("Find word at cursor"))
-        self._wait_label.setText(tr("Wait time before open:"))
-        self._wait_spin.setSuffix(tr(" ms"))
+        self._external_group.retranslate_ui()
 
     def load_settings(self) -> None:
         from atbcmder.core.config import Config
@@ -107,7 +104,7 @@ class EditorPage(BaseOptionsPage):
         self._auto_indent_check.setChecked(cfg.get("editor", "auto_indent", default=True))
         self._wordwrap_check.setChecked(cfg.get("editor", "word_wrap", default=False))
         self._findcursor_check.setChecked(cfg.get("editor", "find_word_at_cursor", default=True))
-        self._wait_spin.setValue(cfg.get("editor", "wait_time_ms", default=2000))
+        self._external_group.load(cfg)
         self.mark_clean()
 
     def save_settings(self) -> None:
@@ -122,6 +119,6 @@ class EditorPage(BaseOptionsPage):
         cfg.set("editor", "auto_indent", self._auto_indent_check.isChecked())
         cfg.set("editor", "word_wrap", self._wordwrap_check.isChecked())
         cfg.set("editor", "find_word_at_cursor", self._findcursor_check.isChecked())
-        cfg.set("editor", "wait_time_ms", self._wait_spin.value())
+        self._external_group.save(cfg)
         cfg.save()
         self.mark_clean()

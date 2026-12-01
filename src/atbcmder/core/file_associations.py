@@ -522,22 +522,54 @@ class AssociationManager:
     def get_action_for_mode(self, filepath: str, mode: str = "view") -> Optional[FileAction]:
         """Return the best action for *filepath* matching *mode* ('view' or 'edit').
 
-        Skips the generic catch-all '*' pattern so specific user associations
-        take precedence. Checks action.mode ('view', 'edit', 'both') or
-        label matching.
+        Specific patterns win. After them come the global external viewer or
+        editor from Options (``tools.viewer`` / ``tools.editor``), then external
+        actions on the catch-all ``*`` pattern whose mode is exactly *mode*;
+        the built-in catch-all "Open" never matches.
         """
         mode_lower = mode.lower()
-        matches = self.match(filepath)
-        for assoc in matches:
+        catch_all: list[FileAssociation] = []
+        for assoc in self.match(filepath):
             if assoc.pattern == "*":
-                continue  # Skip generic catch-all fallback
+                catch_all.append(assoc)
+                continue
             for action in assoc.actions:
                 act_mode = (action.mode or "both").lower()
                 if act_mode in (mode_lower, "both"):
                     return action
                 if mode_lower in action.label.lower():
                     return action
+
+        global_tool = self.global_external_tool(mode_lower)
+        if global_tool is not None:
+            return global_tool
+
+        for assoc in catch_all:
+            for action in assoc.actions:
+                if not action.is_internal and (action.mode or "").lower() == mode_lower:
+                    return action
         return None
+
+    @staticmethod
+    def global_external_tool(mode: str) -> Optional[FileAction]:
+        """The enabled external viewer (``mode="view"``) or editor (``"edit"``) from Options."""
+        key = {"view": "viewer", "edit": "editor"}.get(mode.lower())
+        if key is None:
+            return None
+        cfg = Config()
+        app_path = str(cfg.get("tools", key, default="") or "").strip()
+        if not app_path or not cfg.get("tools", f"{key}_enabled", default=False):
+            return None
+        params = str(cfg.get("tools", f"{key}_params", default="") or "").strip() or "%f"
+        app_name = Path(app_path).name
+        if app_name.endswith(".app"):
+            app_name = app_name[:-4]
+        return FileAction(
+            label=f"{mode.title()} with {app_name}",
+            command=_format_app_command(app_path, params, require_app_bundle=True),
+            is_internal=False,
+            mode=mode.lower(),
+        )
 
     # --- CRUD ---
 

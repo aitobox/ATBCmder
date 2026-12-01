@@ -33,7 +33,6 @@ class TestConfigDefaults:
         assert cfg.get("editor", "word_wrap", default=None) is False
         assert cfg.get("editor", "font_name", default=None) == "Menlo"
         assert cfg.get("editor", "font_size", default=None) == 14
-        assert cfg.get("editor", "wait_time_ms", default=None) == 2000
         assert cfg.get("editor", "auto_indent", default=None) is True
 
     def test_hotlist_defaults(self):

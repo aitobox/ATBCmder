@@ -197,3 +197,108 @@ def test_pygments_highlighter_multiline_fallback_with_empty_lines(monkeypatch):
     block4 = doc.findBlockByNumber(4)
     assert block4.userState() == 0
 
+
+
+# --- Multi-line state, UTF-16 offsets, long lines, shebangs -----------------
+
+def _formats(doc: QTextDocument, line: int) -> list:
+    return doc.findBlockByNumber(line).layout().formats()
+
+
+def _color_at(doc: QTextDocument, line: int, utf16_pos: int):
+    for rng in _formats(doc, line):
+        if rng.start <= utf16_pos < rng.start + rng.length:
+            return rng.format.foreground().color().name()
+    return None
+
+
+def test_python_docstring_continues_across_lines():
+    doc = QTextDocument()
+    doc.setPlainText('x = 1\n"""start\nmiddle line\n\nend"""\ny = 2\n')
+    hl = PygmentsHighlighter(doc)
+    hl.set_language("sample.py")
+    string_color = _color_at(doc, 1, 0)
+    assert string_color is not None
+    assert _color_at(doc, 2, 0) == string_color  # inside the docstring
+    assert _color_at(doc, 4, 0) == string_color  # after a blank line
+    assert _color_at(doc, 5, 0) != string_color  # closed again
+
+
+@pytest.mark.parametrize("name,text", [
+    ("a.c", "int a;\n/* first\nsecond */\nint b;\n"),
+    ("a.html", "<p>\n<!-- first\nsecond -->\n<p>\n"),
+])
+def test_block_comments_continue_across_lines(name, text):
+    doc = QTextDocument()
+    doc.setPlainText(text)
+    hl = PygmentsHighlighter(doc)
+    hl.set_language(name)
+    assert _color_at(doc, 2, 0) is not None
+    assert _color_at(doc, 2, 0) == _color_at(doc, 1, 0)
+
+
+def test_emoji_does_not_shift_token_colors():
+    doc = QTextDocument()
+    doc.setPlainText('s = "😀"; return 42\n')
+    hl = PygmentsHighlighter(doc)
+    hl.set_language("sample.py")
+    line = doc.findBlockByNumber(0).text()
+    keyword_pos = line.index("return")
+    utf16_pos = len(line[:keyword_pos].encode("utf-16-le")) // 2
+    keyword_color = _color_at(doc, 0, utf16_pos)
+    assert keyword_color is not None
+    assert _color_at(doc, 0, utf16_pos + len("return") - 1) == keyword_color
+    # The space before "return" is not part of the keyword run.
+    assert _color_at(doc, 0, utf16_pos - 1) != keyword_color
+
+
+def test_very_long_line_is_left_unhighlighted():
+    from atbcmder.ui.universal_viewer.highlighter_pygments import MAX_HIGHLIGHT_LINE_LENGTH
+    import time
+    doc = QTextDocument()
+    doc.setPlainText('{"k": 1, ' * (MAX_HIGHLIGHT_LINE_LENGTH // 4) + "}\n")
+    hl = PygmentsHighlighter(doc)
+    started = time.perf_counter()
+    hl.set_language("data.json")
+    assert time.perf_counter() - started < 2.0
+    assert _formats(doc, 0) == []
+
+
+def test_shebang_selects_lexer_for_extensionless_script(tmp_path):
+    script = tmp_path / "deploy"
+    script.write_text("#!/usr/bin/env python3\nprint('hi')\n", encoding="utf-8")
+    doc = QTextDocument()
+    hl = PygmentsHighlighter(doc)
+    hl.set_language(str(script))
+    assert hl.current_language in ("python", "python3", "py")
+
+
+def test_plain_text_gets_no_fallback_keywords(monkeypatch):
+    import atbcmder.ui.universal_viewer.highlighter_pygments as mod
+    monkeypatch.setattr(mod, "PYGMENTS_AVAILABLE", False)
+    doc = QTextDocument()
+    doc.setPlainText("if this is not for the class we import\n")
+    hl = PygmentsHighlighter(doc)
+    hl.set_language("notes.txt")
+    assert _formats(doc, 0) == []
+
+
+def test_fallback_hash_inside_string_stays_string(monkeypatch):
+    import atbcmder.ui.universal_viewer.highlighter_pygments as mod
+    monkeypatch.setattr(mod, "PYGMENTS_AVAILABLE", False)
+    doc = QTextDocument()
+    doc.setPlainText('x = "a # b"\n')
+    hl = PygmentsHighlighter(doc)
+    hl.set_language("unknownlang")
+    line = doc.findBlockByNumber(0).text()
+    assert _color_at(doc, 0, line.index("#")) == _color_at(doc, 0, line.index('"'))
+
+
+def test_style_backgrounds_are_not_applied():
+    doc = QTextDocument()
+    doc.setPlainText("x = 1 $ 2\n")
+    hl = PygmentsHighlighter(doc)
+    hl.set_theme(True)
+    hl.set_language("sample.py")
+    for rng in _formats(doc, 0):
+        assert rng.format.background().style() == rng.format.background().style().NoBrush

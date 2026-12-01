@@ -17,9 +17,8 @@ msgstr "(%d πυρήνες)"
 msgid " bytes"
 msgstr "byte"
 
-#: src/atbcmder/ui/options/page_editor.py:121
-msgid " ms"
-msgstr " ms"
+#~ msgid " ms"
+#~ msgstr " ms"
 
 #~ msgid "!= Conflict / Skip"
 #~ msgstr "!= Σύγκρουση / Παράλειψη"
@@ -520,9 +519,8 @@ msgstr "100 MB (μονάδα ZIP)"
 msgid "10s ⏩"
 msgstr "10 ⏩"
 
-#: src/atbcmder/ui/image_viewer.py:140
-msgid "1:1"
-msgstr "1:1"
+#~ msgid "1:1"
+#~ msgstr "1:1"
 
 msgid "2x HD Upscale"
 msgstr "Μεγέθυνση HD 2x"
@@ -1900,9 +1898,8 @@ msgstr "Δεν είναι δυνατή η αντιγραφή του αρχείο
 msgid "Cannot create directory '%s': %s"
 msgstr "Δεν είναι δυνατή η δημιουργία καταλόγου '%s': %s"
 
-#: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "Αδυναμία φόρτωσης εικόνας:\n%s"
+#~ msgid "Cannot load image:\n%s"
+#~ msgstr "Αδυναμία φόρτωσης εικόνας:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
@@ -3333,9 +3330,8 @@ msgstr "Δεν ήταν δυνατή η δημιουργία συνδέσμου 
 msgid "Could not load directory: %s"
 msgstr "Δεν ήταν δυνατή η φόρτωση του καταλόγου: %s"
 
-#: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "Δεν ήταν δυνατή η φόρτωση του αρχείου:\n%s"
+#~ msgid "Could not load file:\n%s"
+#~ msgstr "Δεν ήταν δυνατή η φόρτωση του αρχείου:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -4681,9 +4677,8 @@ msgstr "Εισαγάγετε τον αριθμό γραμμής (1-%d):"
 msgid "Enter name for tab set:"
 msgstr "Εισαγάγετε όνομα για το σύνολο καρτελών:"
 
-#: src/atbcmder/ui/main_window.py:3035
-msgid "Enter name of new file:"
-msgstr "Εισαγάγετε το όνομα του νέου αρχείου:"
+#~ msgid "Enter name of new file:"
+#~ msgstr "Εισαγάγετε το όνομα του νέου αρχείου:"
 
 #: src/atbcmder/ui/main_window.py:2742
 msgid "Enter new tab name:"
@@ -5041,11 +5036,13 @@ msgstr "Προγράμματα Εξωτερικών Αρχείων"
 msgid "External Disks Access Granted ✓"
 msgstr "Παραχωρήθηκε πρόσβαση σε εξωτερικούς δίσκους ✓"
 
-#~ msgid "External Editor"
-#~ msgstr "Εξωτερικός επεξεργαστής"
+#: src/atbcmder/ui/options/external_tool_group.py:64
+msgid "External Editor"
+msgstr "Εξωτερικός επεξεργαστής"
 
-#~ msgid "External Viewer"
-#~ msgstr "Εξωτερικό πρόγραμμα προβολής"
+#: src/atbcmder/ui/options/external_tool_group.py:61
+msgid "External Viewer"
+msgstr "Εξωτερικό πρόγραμμα προβολής"
 
 #: src/atbcmder/ui/options/page_toolbar.py:241
 msgid "External command"
@@ -5687,9 +5684,8 @@ msgstr ""
 msgid "Find text inside files..."
 msgstr "Εύρεση κειμένου μέσα στα αρχεία..."
 
-#: src/atbcmder/ui/viewer.py:37 src/atbcmder/ui/viewer.py:73
-msgid "Find text..."
-msgstr "Εύρεση κειμένου..."
+#~ msgid "Find text..."
+#~ msgstr "Εύρεση κειμένου..."
 
 #: src/atbcmder/ui/options/page_editor.py:119
 msgid "Find word at cursor"
@@ -5736,9 +5732,8 @@ msgstr "Πρώτο γράμμα κεφαλαίο"
 msgid "First split file must end with .001 extension."
 msgstr "Το πρώτο αρχείο διαχωρισμού πρέπει να τελειώνει με επέκταση .001."
 
-#: src/atbcmder/ui/image_viewer.py:136 src/atbcmder/ui/image_viewer.py:412
-msgid "Fit"
-msgstr "Προσαρμογή"
+#~ msgid "Fit"
+#~ msgstr "Προσαρμογή"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:808
@@ -6390,9 +6385,8 @@ msgstr "Βοήθεια — ATBCmder"
 msgid "Hex (2)"
 msgstr "Δεκαεξαδική (2)"
 
-#: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
-msgid "Hex View"
-msgstr "Δεκαεξαδική προβολή"
+#~ msgid "Hex View"
+#~ msgstr "Δεκαεξαδική προβολή"
 
 msgid "Hide Details..."
 msgstr "Απόκρυψη λεπτομερειών..."
@@ -6542,10 +6536,8 @@ msgstr "Κέντρο εικόνας"
 msgid "Image Editor"
 msgstr "Επεξεργαστής εικόνας"
 
-#: src/atbcmder/ui/image_viewer.py:56 src/atbcmder/ui/image_viewer.py:181
-#: src/atbcmder/ui/image_viewer.py:407
-msgid "Image View — %s"
-msgstr "Προβολή εικόνας — %s"
+#~ msgid "Image View — %s"
+#~ msgstr "Προβολή εικόνας — %s"
 
 #: src/atbcmder/ui/options/page_viewer.py:156
 msgid "Image Viewing"
@@ -7936,9 +7928,8 @@ msgstr "Νέα έκδοση διαθέσιμη:"
 msgid "New:"
 msgstr "Νέο:"
 
-#: src/atbcmder/ui/image_viewer.py:121 src/atbcmder/ui/image_viewer.py:409
-msgid "Next"
-msgstr "Επόμενο"
+#~ msgid "Next"
+#~ msgstr "Επόμενο"
 
 msgid "Next (N)"
 msgstr "Επόμενο (Ν)"
@@ -9273,9 +9264,8 @@ msgstr "Πατήστε '/' για να ενεργοποιήσετε τη λει�
 msgid "Pressure:"
 msgstr "Πίεση:"
 
-#: src/atbcmder/ui/image_viewer.py:117 src/atbcmder/ui/image_viewer.py:408
-msgid "Prev"
-msgstr "Προηγούμενο"
+#~ msgid "Prev"
+#~ msgstr "Προηγούμενο"
 
 msgid "Prev (P)"
 msgstr "Προηγούμενο (P)"
@@ -12834,9 +12824,8 @@ msgstr "Δοκιμή…"
 msgid "Text"
 msgstr "Κείμενο"
 
-#: src/atbcmder/ui/viewer.py:117
-msgid "Text '%s' not found."
-msgstr "Το κείμενο '%s' δεν βρέθηκε."
+#~ msgid "Text '%s' not found."
+#~ msgstr "Το κείμενο '%s' δεν βρέθηκε."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -13943,9 +13932,8 @@ msgstr "Διαμόρφωση πρόσθετου WLX"
 msgid "WLX plugin config"
 msgstr "Ρύθμιση προσθήκης WLX"
 
-#: src/atbcmder/ui/options/page_editor.py:120
-msgid "Wait time before open:"
-msgstr "Χρόνος αναμονής πριν ανοίξει:"
+#~ msgid "Wait time before open:"
+#~ msgstr "Χρόνος αναμονής πριν ανοίξει:"
 
 msgid "Waiting for browser authorization..."
 msgstr "Αναμονή για εξουσιοδότηση προγράμματος περιήγησης..."
@@ -15134,15 +15122,11 @@ msgstr "Κωδικοποίηση:"
 msgid "Enter authentication password for %s"
 msgstr "Εισαγάγετε τον κωδικό πρόσβασης ελέγχου ταυτότητας για %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Εύρεση (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Εύρεση (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Εύρεση (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Εύρεση (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15198,15 +15182,11 @@ msgstr "Αντικατάσταση αρχείου"
 msgid "Passive mode (PASV)"
 msgstr "Παθητική λειτουργία (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Επανάληψη (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Επανάληψη (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Επανάληψη (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Επανάληψη (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15218,15 +15198,11 @@ msgstr "Επανάληψη τελευταίας επεξεργασίας (Ctrl+Y
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Επανάληψη τελευταίας επεξεργασίας (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Επαναφόρτωση (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Επαναφόρτωση (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Επαναφόρτωση (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Επαναφόρτωση (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15238,25 +15214,17 @@ msgstr "Επαναφόρτωση / επαναφορά από δίσκο (Ctrl+R)
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Επαναφόρτωση / επαναφορά από δίσκο (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Αντικατάσταση (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Αντικατάσταση (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Αντικατάσταση (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Αντικατάσταση (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Επαναφορά ζουμ (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Επαναφορά ζουμ (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Επαναφορά ζουμ (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Επαναφορά ζουμ (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15273,25 +15241,17 @@ msgstr "Επαναφορά μεγέθους γραμματοσειράς στο 
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Αποθήκευση (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Αποθήκευση (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Αποθήκευση (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Αποθήκευση (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Αποθήκευση ως (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Αποθήκευση ως (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Αποθήκευση ως (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Αποθήκευση ως (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15338,15 +15298,11 @@ msgstr ""
 msgid "Timeout:"
 msgstr "Χρονικό όριο:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Αναίρεση (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Αναίρεση (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Αναίρεση (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Αναίρεση (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15381,25 +15337,17 @@ msgstr ""
 msgid "Verify SSL certificate"
 msgstr "Επαλήθευση πιστοποιητικού SSL"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Μεγέθυνση (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Μεγέθυνση (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Μεγέθυνση (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Μεγέθυνση (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Σμίκρυνση (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Σμίκρυνση (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Σμίκρυνση (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Σμίκρυνση (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -15928,10 +15876,8 @@ msgstr "Εφαρμογές (*.app)"
 #~ msgid "Parse error: %s"
 #~ msgstr "Σφάλμα ανάλυσης: %s"
 
-#: src/atbcmder/ui/viewer.py:120
-#: src/atbcmder/ui/viewer.py:132
-msgid "Preview truncated (file exceeds size limit)."
-msgstr "Η προεπισκόπηση περικόπηκε (το αρχείο υπερβαίνει το όριο μεγέθους)."
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "Η προεπισκόπηση περικόπηκε (το αρχείο υπερβαίνει το όριο μεγέθους)."
 
 #~ msgid "Unknown command: %s"
 #~ msgstr "Άγνωστη εντολή: %s"
@@ -16839,3 +16785,213 @@ msgstr "Tab (εναλλαγή πίνακα), F9 / Ctrl+R (ανανέωση), Ctr
 #: src/atbcmder/ui/main_window_app_commands.py:64
 msgid "Tab (switch panel), F9 / ⌘R (refresh), ⌘D (hotlist)"
 msgstr "Tab (εναλλαγή πίνακα), F9 / ⌘R (ανανέωση), ⌘D (αγαπημένοι φάκελοι)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:69
+msgid "%f (the selected file)"
+msgstr "%f (το επιλεγμένο αρχείο)"
+
+#: src/atbcmder/ui/main_window_open.py:290
+msgid ""
+"'%(name)s' was changed in an external application.\n\nUpload it "
+"back to %(remote)s?"
+msgstr "Το «%(name)s» τροποποιήθηκε σε εξωτερική εφαρμογή.\n\nΝα σταλεί πίσω στο %(remote)s;"
+
+#: src/atbcmder/ui/main_window_file_commands.py:838
+msgid "Cannot create a file in search results. Open a real folder first."
+msgstr "Δεν είναι δυνατή η δημιουργία αρχείου στα αποτελέσματα αναζήτησης. Ανοίξτε πρώτα έναν πραγματικό φάκελο."
+
+#: src/atbcmder/ui/main_window.py:2012
+msgid "Changes Not Uploaded"
+msgstr "Οι αλλαγές δεν στάλθηκαν"
+
+#: src/atbcmder/ui/options/external_tool_group.py:79
+msgid "Choose Application"
+msgstr "Επιλογή εφαρμογής"
+
+#: src/atbcmder/ui/main_window_file_commands.py:905
+msgid "Comments can only be edited for files on a local disk."
+msgstr "Τα σχόλια μπορούν να επεξεργαστούν μόνο για αρχεία σε τοπικό δίσκο."
+
+#: src/atbcmder/ui/main_window.py:2097
+msgid "Could not extract %s from the archive."
+msgstr "Δεν ήταν δυνατή η εξαγωγή του %s από την αρχειοθήκη."
+
+#: src/atbcmder/ui/main_window_file_commands.py:845
+msgid ""
+"Files cannot be created inside an archive. Extract it to a folde"
+"r first."
+msgstr "Δεν είναι δυνατή η δημιουργία αρχείων μέσα σε αρχειοθήκη. Αποσυμπιέστε την πρώτα σε φάκελο."
+
+#: src/atbcmder/ui/main_window.py:2109
+msgid "Files inside an archive are read-only. Extract the file to edit it."
+msgstr "Τα αρχεία μέσα σε αρχειοθήκη είναι μόνο για ανάγνωση. Εξαγάγετε το αρχείο για να το επεξεργαστείτε."
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep "
+#~ "your changes."
+#~ msgstr ""
+
+#: src/atbcmder/ui/main_window.py:2034
+msgid "Keep Editing"
+msgstr "Συνέχεια επεξεργασίας"
+
+#: src/atbcmder/ui/options/external_tool_group.py:65
+msgid "Open files with an external editor instead of the built-in one (F4)"
+msgstr "Άνοιγμα αρχείων με εξωτερικό επεξεργαστή αντί του ενσωματωμένου (F4)"
+
+#: src/atbcmder/ui/options/external_tool_group.py:62
+msgid "Open files with an external viewer instead of the built-in one (F3)"
+msgstr "Άνοιγμα αρχείων με εξωτερικό πρόγραμμα προβολής αντί του ενσωματωμένου (F3)"
+
+#: src/atbcmder/ui/editor/window.py:630
+msgid "Read-Only File"
+msgstr "Αρχείο μόνο για ανάγνωση"
+
+#: src/atbcmder/ui/main_window.py:2047
+msgid "Save Failed"
+msgstr "Η αποθήκευση απέτυχε"
+
+#: src/atbcmder/ui/main_window.py:2040
+msgid "Save Local Copy"
+msgstr "Αποθήκευση τοπικού αντιγράφου"
+
+#: src/atbcmder/ui/main_window.py:2033
+msgid "Save Local Copy…"
+msgstr "Αποθήκευση τοπικού αντιγράφου…"
+
+#: src/atbcmder/ui/options/external_tool_group.py:70
+msgid "Shift+F3 always opens the built-in viewer."
+msgstr "Το Shift+F3 ανοίγει πάντα το ενσωματωμένο πρόγραμμα προβολής."
+
+#: src/atbcmder/ui/editor/window.py:836
+msgid ""
+"This file is inside an archive and opens read-only. To edit it, "
+"extract it to a folder first (Alt+F9)."
+msgstr "Αυτό το αρχείο βρίσκεται μέσα σε αρχειοθήκη και ανοίγει μόνο για ανάγνωση. Για να το επεξεργαστείτε, εξαγάγετέ το πρώτα σε φάκελο (Alt+F9)."
+
+#: src/atbcmder/ui/main_window_open.py:289
+msgid "Upload Changes?"
+msgstr "Αποστολή αλλαγών;"
+
+#: src/atbcmder/ui/main_window.py:2029
+msgid "Upload Failed"
+msgstr "Η αποστολή απέτυχε"
+
+#: cmd:cm_InternalViewer:0
+msgid "View file with the built-in viewer"
+msgstr "Προβολή αρχείου με το ενσωματωμένο πρόγραμμα προβολής"
+
+#: src/atbcmder/ui/main_window.py:2030
+msgid "Your changes could not be uploaded to %s."
+msgstr "Δεν ήταν δυνατή η αποστολή των αλλαγών σας στο %s."
+
+#: src/atbcmder/ui/main_window.py:2013
+msgid ""
+"Your changes to %(remote)s were not uploaded.\n\nA local copy wa"
+"s kept at:\n%(local)s"
+msgstr "Οι αλλαγές σας στο %(remote)s δεν στάλθηκαν.\n\nΈνα τοπικό αντίγραφο διατηρήθηκε στο:\n%(local)s"
+
+#: src/atbcmder/ui/main_window.py:2031
+msgid ""
+"Your edits are still open in the editor. Retry the upload or sav"
+"e a local copy."
+msgstr "Οι αλλαγές σας παραμένουν ανοιχτές στον επεξεργαστή. Δοκιμάστε ξανά την αποστολή ή αποθηκεύστε ένα τοπικό αντίγραφο."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "Το «%s» είναι μόνο για ανάγνωση ή δεν έχετε δικαίωμα να το αλλάξετε.\n\nΧρησιμοποιήστε την Αποθήκευση ως για να αποθηκεύσετε ένα αντίγραφο αλλού."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Μη έγκυρη κανονική έκφραση"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2619
+msgid "Animated GIF"
+msgstr "Κινούμενο GIF"
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1581
+msgid "Applying filter…"
+msgstr "Εφαρμογή φίλτρου…"
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1568
+msgid "Image Too Large"
+msgstr "Πολύ μεγάλη εικόνα"
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1468
+#: src/atbcmder/ui/image_editor.py:1482
+msgid "Removing watermark…"
+msgstr "Αφαίρεση υδατογραφήματος…"
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2620
+msgid ""
+"This GIF is animated. Saving it here keeps only the current fram"
+"e and loses the animation.\n\nSave anyway? (Use Save As to keep "
+"the original.)"
+msgstr "Αυτό το GIF είναι κινούμενο. Η αποθήκευση εδώ κρατά μόνο το τρέχον καρέ και χάνεται η κίνηση.\n\nΝα αποθηκευτεί παρ' όλα αυτά; (Χρησιμοποιήστε την Αποθήκευση ως για να κρατήσετε το πρωτότυπο.)"
+
+#: src/atbcmder/ui/image_editor.py:1569
+msgid "This image is too large to upscale 2x. Resize it smaller first."
+msgstr "Η εικόνα είναι πολύ μεγάλη για διπλασιασμό. Μικρύνετέ την πρώτα."
+
+#~ msgid "no result"
+#~ msgstr ""
+
+#: src/atbcmder/ui/quick_view_panel.py:245
+#: src/atbcmder/ui/quick_view_panel.py:448
+msgid "Calculate Checksums"
+msgstr "Υπολογισμός αθροισμάτων ελέγχου"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:153
+#: src/atbcmder/ui/universal_viewer/dialog.py:221
+msgid "Open this file in the editor (F4)"
+msgstr "Άνοιγμα αυτού του αρχείου στον επεξεργαστή (F4)"

@@ -75,6 +75,10 @@ class MiddleToolBarWidget(QWidget):
     # The cursor we always want while the mouse is inside this widget
     _SPLIT_CURSOR_H = Qt.CursorShape.SplitHCursor
     _SPLIT_CURSOR_V = Qt.CursorShape.SplitVCursor
+    _DOT_COLOR_DARK = QColor("#636366")
+    _DOT_COLOR_LIGHT = QColor("#8AABCC")
+    _GRIP_START_OFFSETS = (8, 14, 20)
+    _GRIP_END_OFFSETS = (22, 16, 10)
 
     def __init__(self, left_panel: QWidget | None = None, right_panel: QWidget | None = None,
                  parent: QWidget | None = None) -> None:
@@ -96,6 +100,8 @@ class MiddleToolBarWidget(QWidget):
         self.layout.setSpacing(space("xxs"))
 
         self._dragging = False
+        self._drag_ratio_changed = False
+        self._drag_start_ratio = 0.5
         self._drag_start_pos = 0
         self._start_left_size = 0
         self._start_right_size = 0
@@ -235,28 +241,44 @@ class MiddleToolBarWidget(QWidget):
 
     def paintEvent(self, event) -> None:
         super().paintEvent(event)
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        is_dark = ThemeManager.instance().is_dark()
-        dot_color = QColor("#636366" if is_dark else "#8AABCC")
-        painter.setBrush(dot_color)
-        painter.setPen(Qt.PenStyle.NoPen)
-
         w = self.width()
         h = self.height()
+        dirty = event.rect() if event is not None else self.rect()
 
         if not self._is_horizontal_panels:
-            cx = w // 2
-            for dy in [8, 14, 20]:
-                painter.drawEllipse(cx - 1, dy, 3, 3)
-            for dy in [h - 22, h - 16, h - 10]:
-                painter.drawEllipse(cx - 1, dy, 3, 3)
+            draw_first = dirty.top() <= 24 and dirty.bottom() >= 7
+            draw_last = dirty.top() <= h - 6 and dirty.bottom() >= h - 23
+            if not (draw_first or draw_last):
+                return
         else:
-            cy = h // 2
-            for dx in [8, 14, 20]:
-                painter.drawEllipse(dx, cy - 1, 3, 3)
-            for dx in [w - 22, w - 16, w - 10]:
-                painter.drawEllipse(dx, cy - 1, 3, 3)
+            draw_first = dirty.left() <= 24 and dirty.right() >= 7
+            draw_last = dirty.left() <= w - 6 and dirty.right() >= w - 23
+            if not (draw_first or draw_last):
+                return
+
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setBrush(
+            self._DOT_COLOR_DARK if ThemeManager.instance().is_dark() else self._DOT_COLOR_LIGHT
+        )
+        painter.setPen(Qt.PenStyle.NoPen)
+
+        if not self._is_horizontal_panels:
+            cx = w // 2 - 1
+            if draw_first:
+                for dy in self._GRIP_START_OFFSETS:
+                    painter.drawEllipse(cx, dy, 3, 3)
+            if draw_last:
+                for offset in self._GRIP_END_OFFSETS:
+                    painter.drawEllipse(cx, h - offset, 3, 3)
+        else:
+            cy = h // 2 - 1
+            if draw_first:
+                for dx in self._GRIP_START_OFFSETS:
+                    painter.drawEllipse(dx, cy, 3, 3)
+            if draw_last:
+                for offset in self._GRIP_END_OFFSETS:
+                    painter.drawEllipse(w - offset, cy, 3, 3)
 
     # ------------------------------------------------------------------
     # Ratio helpers
@@ -302,14 +324,16 @@ class MiddleToolBarWidget(QWidget):
     def _start_drag(self, event: QMouseEvent) -> None:
         if not self._dragging:
             self._dragging = True
+            self._drag_ratio_changed = False
+            self._drag_start_ratio = self._ratio
             if self._is_horizontal_panels:
                 self._drag_start_pos = event.globalPosition().y()
-                self._start_left_size = self._left_panel.height()
-                self._start_right_size = self._right_panel.height()
+                self._start_left_size = self._left_panel.height() if self._left_panel is not None else 0
+                self._start_right_size = self._right_panel.height() if self._right_panel is not None else 0
             else:
                 self._drag_start_pos = event.globalPosition().x()
-                self._start_left_size = self._left_panel.width()
-                self._start_right_size = self._right_panel.width()
+                self._start_left_size = self._left_panel.width() if self._left_panel is not None else 0
+                self._start_right_size = self._right_panel.width() if self._right_panel is not None else 0
             QApplication.setOverrideCursor(
                 self._SPLIT_CURSOR_V if self._is_horizontal_panels else self._SPLIT_CURSOR_H
             )
@@ -317,6 +341,7 @@ class MiddleToolBarWidget(QWidget):
     def _stop_drag(self) -> None:
         if self._dragging:
             self._dragging = False
+            self._drag_ratio_changed = False
             QApplication.restoreOverrideCursor()
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
@@ -341,25 +366,37 @@ class MiddleToolBarWidget(QWidget):
                         else event.globalPosition().x())
             delta = curr_pos - self._drag_start_pos
             total_size = self._start_left_size + self._start_right_size
-            if total_size == 0:
+            if total_size <= 0:
                 return
 
             new_left = max(50, min(self._start_left_size + delta, total_size - 50))
-            self._ratio = new_left / total_size
+            new_ratio = new_left / total_size
+            if new_ratio != self._ratio:
+                self._ratio = new_ratio
+                self._drag_ratio_changed = True
 
             parent_layout = self.parentWidget().layout() if self.parentWidget() else None
-            if parent_layout:
-                parent_layout.setStretch(0, int(self._ratio * 1000))
-                parent_layout.setStretch(2, int((1 - self._ratio) * 1000))
+            if parent_layout is not None:
+                left_stretch = int(self._ratio * 1000)
+                right_stretch = int((1 - self._ratio) * 1000)
+                if (
+                    not hasattr(parent_layout, "stretch")
+                    or parent_layout.stretch(0) != left_stretch
+                    or parent_layout.stretch(2) != right_stretch
+                ):
+                    parent_layout.setStretch(0, left_stretch)
+                    parent_layout.setStretch(2, right_stretch)
 
-            self.panel_ratio_changed.emit(self._ratio)
             event.accept()
         else:
             super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton and self._dragging:
+            should_emit = self._drag_ratio_changed and self._ratio != self._drag_start_ratio
             self._stop_drag()
+            if should_emit:
+                self.panel_ratio_changed.emit(self._ratio)
             event.accept()
         else:
             super().mouseReleaseEvent(event)

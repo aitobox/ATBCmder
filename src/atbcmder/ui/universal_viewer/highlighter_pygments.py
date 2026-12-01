@@ -65,7 +65,7 @@ def _shebang_language(filepath: str) -> str:
     try:
         with open(filepath, "rb") as fh:
             first = fh.readline(256).decode("utf-8", errors="replace")
-    except OSError:
+    except OSError:  # Unreadable: no shebang lexer; extension rules still apply.
         return ""
     match = _SHEBANG_RE.match(first)
     if not match:

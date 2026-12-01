@@ -48,6 +48,7 @@ from PySide6.QtWidgets import (
 
 from ...core.i18n import on_language_changed, safe_tr, tr
 from ...core.theme_manager import ThemeManager
+from ...core.theme_metrics import insets
 from ...utils.encoding_utils import (
     ENCODING_CODEC_MAP,  # noqa: F401  re-exported for callers of the editor module
     detect_text_encoding,
@@ -195,7 +196,7 @@ class EditorWindow(QMainWindow):
         self._notice_label.setAutoFillBackground(True)
         self._notice_label.setBackgroundRole(QPalette.ColorRole.ToolTipBase)
         self._notice_label.setForegroundRole(QPalette.ColorRole.ToolTipText)
-        self._notice_label.setContentsMargins(10, 6, 10, 6)
+        self._notice_label.setContentsMargins(*insets("md", "sm"))
         self._notice_label.hide()
         layout.addWidget(self._notice_label)
 

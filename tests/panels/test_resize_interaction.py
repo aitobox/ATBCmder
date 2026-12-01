@@ -1,7 +1,8 @@
-from PySide6.QtCore import QEvent, QPoint, Qt
-from PySide6.QtGui import QCursor, QStandardItemModel
+from PySide6.QtCore import QEvent, QPoint, QPointF, Qt
+from PySide6.QtGui import QCursor, QMouseEvent, QStandardItemModel
 from PySide6.QtWidgets import (
     QApplication,
+    QBoxLayout,
     QHeaderView,
     QMainWindow,
     QTableView,
@@ -196,3 +197,171 @@ def test_divider_header_view_renders_hairline_dividers(qapp) -> None:
     assert divider_c0 != bg_c, "Divider between section 0 and 1 should be visible"
     assert divider_c1 != bg_c, "Divider between section 1 and 2 should be visible"
     table.close()
+
+
+def test_window_edge_event_filter_short_circuits_non_mouse_events(qapp) -> None:
+    window = QMainWindow()
+    window.setGeometry(100, 100, 400, 300)
+    controller = WindowEdgeResizeController(window)
+
+    class _SpyWidget(QWidget):
+        def __init__(self, parent: QWidget | None = None) -> None:
+            super().__init__(parent)
+            self.window_calls = 0
+
+        def window(self) -> QWidget:
+            self.window_calls += 1
+            return super().window()
+
+    spy = _SpyWidget(window)
+    for event_type in (
+        QEvent.Type.Paint,
+        QEvent.Type.UpdateRequest,
+        QEvent.Type.LayoutRequest,
+        QEvent.Type.Timer,
+        QEvent.Type.PolishRequest,
+    ):
+        assert controller.eventFilter(spy, QEvent(event_type)) is False
+    assert spy.window_calls == 0
+
+    # A handled event type proceeds past the fast-path guard and queries window().
+    assert controller.eventFilter(spy, QEvent(QEvent.Type.Leave)) is False
+    assert spy.window_calls == 1
+    controller.dispose()
+
+
+def test_window_edge_heal_timer_runs_only_while_override_active(qapp) -> None:
+    window = QMainWindow()
+    window.setGeometry(100, 100, 400, 300)
+    window.show()
+    qapp.processEvents()
+    controller = WindowEdgeResizeController(window)
+
+    assert not controller._heal_timer.isActive()
+
+    controller._set_cursor(Qt.Edge.LeftEdge)
+    assert controller._heal_timer.isActive()
+    assert QApplication.overrideCursor().shape() == Qt.CursorShape.SizeHorCursor
+
+    controller._set_cursor(Qt.Edge.LeftEdge | Qt.Edge.TopEdge)
+    assert controller._heal_timer.isActive()
+    assert QApplication.overrideCursor().shape() == Qt.CursorShape.SizeFDiagCursor
+
+    controller._clear_cursor()
+    assert not controller._heal_timer.isActive()
+    assert QApplication.overrideCursor() is None
+
+    # Activating again and disposing must also stop the timer and restore cursor.
+    controller._set_cursor(Qt.Edge.RightEdge)
+    assert controller._heal_timer.isActive()
+    controller.dispose()
+    assert not controller._heal_timer.isActive()
+    assert QApplication.overrideCursor() is None
+    window.close()
+
+
+def test_middle_toolbar_drag_updates_stretch_live_and_emits_on_release(qapp) -> None:
+    container = QWidget()
+    layout = QBoxLayout(QBoxLayout.Direction.LeftToRight, container)
+    left = QWidget(container)
+    right = QWidget(container)
+    toolbar = MiddleToolBarWidget(left, right, container)
+    layout.addWidget(left)
+    layout.addWidget(toolbar)
+    layout.addWidget(right)
+
+    left.resize(200, 100)
+    right.resize(200, 100)
+    toolbar.set_ratio(0.5)
+    layout.setStretch(0, 500)
+    layout.setStretch(2, 500)
+
+    emitted: list[float] = []
+    toolbar.panel_ratio_changed.connect(emitted.append)
+
+    def _mouse_event(
+        etype: QEvent.Type,
+        global_x: float,
+        button: Qt.MouseButton,
+        buttons: Qt.MouseButton,
+    ) -> QMouseEvent:
+        return QMouseEvent(
+            etype,
+            QPointF(5, 5),
+            QPointF(global_x, 50),
+            button,
+            buttons,
+            Qt.KeyboardModifier.NoModifier,
+        )
+
+    toolbar.mousePressEvent(
+        _mouse_event(
+            QEvent.Type.MouseButtonPress,
+            200.0,
+            Qt.MouseButton.LeftButton,
+            Qt.MouseButton.LeftButton,
+        )
+    )
+    assert toolbar._dragging is True
+    assert emitted == []
+
+    # First drag pixel batch updates layout stretch live without emitting signal yet.
+    toolbar.mouseMoveEvent(
+        _mouse_event(
+            QEvent.Type.MouseMove,
+            240.0,
+            Qt.MouseButton.NoButton,
+            Qt.MouseButton.LeftButton,
+        )
+    )
+    assert layout.stretch(0) == 600
+    assert layout.stretch(2) == 400
+    assert emitted == []
+
+    # Second drag move updates layout stretch live again, still without emitting.
+    toolbar.mouseMoveEvent(
+        _mouse_event(
+            QEvent.Type.MouseMove,
+            280.0,
+            Qt.MouseButton.NoButton,
+            Qt.MouseButton.LeftButton,
+        )
+    )
+    assert layout.stretch(0) == 700
+    assert layout.stretch(2) == 300
+    assert emitted == []
+
+    # Releasing emits panel_ratio_changed exactly once with the final ratio.
+    toolbar.mouseReleaseEvent(
+        _mouse_event(
+            QEvent.Type.MouseButtonRelease,
+            280.0,
+            Qt.MouseButton.LeftButton,
+            Qt.MouseButton.NoButton,
+        )
+    )
+    assert toolbar._dragging is False
+    assert QApplication.overrideCursor() is None
+    assert len(emitted) == 1
+    assert abs(emitted[0] - 0.7) < 1e-6
+
+    # Click without moving does not emit panel_ratio_changed.
+    emitted.clear()
+    toolbar.mousePressEvent(
+        _mouse_event(
+            QEvent.Type.MouseButtonPress,
+            280.0,
+            Qt.MouseButton.LeftButton,
+            Qt.MouseButton.LeftButton,
+        )
+    )
+    toolbar.mouseReleaseEvent(
+        _mouse_event(
+            QEvent.Type.MouseButtonRelease,
+            280.0,
+            Qt.MouseButton.LeftButton,
+            Qt.MouseButton.NoButton,
+        )
+    )
+    assert emitted == []
+    container.close()

@@ -2,23 +2,157 @@
 from __future__ import annotations
 
 import logging
+import weakref
 
-from PySide6.QtCore import Qt, QEvent, QModelIndex, QRect, QSize
+from PySide6.QtCore import QAbstractProxyModel, QEvent, QModelIndex, QRect, QSize, Qt
+from PySide6.QtGui import (
+    QBrush,
+    QColor,
+    QFont,
+    QFontDatabase,
+    QIcon,
+    QPainter,
+    QPalette,
+    QPen,
+    QPixmap,
+)
 from PySide6.QtWidgets import (
-    QWidget,
-    QStyledItemDelegate,
-    QStyleOptionViewItem,
-    QLineEdit,
-    QToolTip,
     QAbstractItemView,
     QApplication,
+    QLineEdit,
+    QStyle,
+    QStyledItemDelegate,
+    QStyleOptionViewItem,
+    QTableView,
+    QToolTip,
+    QWidget,
 )
 
-from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush, QFontDatabase, QIcon, QPixmap, QPen
 from atbcmder.core.config import Config
-from .file_row_style import RowState
+from atbcmder.core.fs_model import COL_IDX, FileSystemModel
+from atbcmder.core.theme_manager import ThemeManager
+from .file_row_style import RowState, resolve_row_style
+
+try:
+    from atbcmder.platform.macos_color_tags import resolve_tag_color as _resolve_tag_color
+except ImportError:
+    _resolve_tag_color = None
 
 logger = logging.getLogger(__name__)
+
+_COL_NAME: int = COL_IDX["name"]
+_COL_SIZE: int = COL_IDX["size"]
+_COL_MODIFIED: int = COL_IDX["modified"]
+_COL_COLOR_TAG: int = COL_IDX["color_tag"]
+
+_TNUM_TAG = (
+    QFont.Tag.fromString("tnum")
+    if hasattr(QFont, "Tag") and hasattr(QFont.Tag, "fromString")
+    else None
+)
+_HAS_FONT_SET_FEATURE: bool = hasattr(QFont, "setFeature")
+_TNUM_FONT_CACHE: dict[tuple[str, float, int, int, bool], QFont] = {}
+_ELIDE_CACHE: dict[tuple[str, bool, Qt.TextElideMode, int, str], str] = {}
+_ELIDE_CACHE_MAX = 2048
+
+_QCOLOR_CACHE: dict[str, QColor] = {}
+_OVERLAY_CACHE: weakref.WeakKeyDictionary[
+    QWidget,
+    tuple[weakref.ref[QWidget] | None, weakref.ref[QWidget] | None],
+] = weakref.WeakKeyDictionary()
+
+_ALIGN_DEFAULT = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
+_ALIGN_RIGHT = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+_TEXT_SINGLE_LINE = int(Qt.TextFlag.TextSingleLine)
+
+# Horizontal metrics matching Fusion + STYLISH_QSS (padding: 2px 4px)
+_ITEM_PAD_X = 4
+_ICON_PAD_LEFT = 3
+_ICON_TEXT_GAP = 6
+
+
+def _qcolor(hex_str: str) -> QColor:
+    """Return a cached immutable-by-convention QColor for *hex_str*."""
+    color = _QCOLOR_CACHE.get(hex_str)
+    if color is None:
+        color = QColor(hex_str)
+        if len(_QCOLOR_CACHE) > 128:
+            _QCOLOR_CACHE.clear()
+        _QCOLOR_CACHE[hex_str] = color
+    return color
+
+
+def _with_tnum_font(base: QFont) -> QFont:
+    """Return a cached QFont copy with OpenType tabular numerals enabled."""
+    if _TNUM_TAG is None or not _HAS_FONT_SET_FEATURE:
+        return base
+    key = (base.family(), base.pointSizeF(), base.pixelSize(), int(base.weight()), base.italic())
+    cached = _TNUM_FONT_CACHE.get(key)
+    if cached is not None:
+        return cached
+    font = QFont(base)
+    font.setFeature(_TNUM_TAG, 1)
+    if len(_TNUM_FONT_CACHE) > 32:
+        _TNUM_FONT_CACHE.clear()
+    _TNUM_FONT_CACHE[key] = font
+    return font
+
+
+def _find_quick_search_overlay(widget: QWidget) -> QWidget | None:
+    """Find the enclosing FilePanel's quick_search_overlay with a weak per-widget cache."""
+    parent = widget.parentWidget()
+    cached = _OVERLAY_CACHE.get(widget)
+    if cached is not None:
+        cached_parent_ref, cached_overlay_ref = cached
+        cached_parent = cached_parent_ref() if cached_parent_ref is not None else None
+        if cached_parent is parent:
+            return cached_overlay_ref() if cached_overlay_ref is not None else None
+    cur = parent
+    overlay: QWidget | None = None
+    while cur is not None:
+        ov = getattr(cur, "quick_search_overlay", None)
+        if ov is not None:
+            overlay = ov
+            break
+        cur = cur.parentWidget()
+    try:
+        _OVERLAY_CACHE[widget] = (
+            weakref.ref(parent) if parent is not None else None,
+            weakref.ref(overlay) if overlay is not None else None,
+        )
+    except TypeError:
+        pass
+    return overlay
+
+
+def _visible_edge_columns(widget: QWidget | None, model: object) -> tuple[int, int]:
+    """Return ``(first_visible_logical_col, last_visible_logical_col)`` without allocating a list."""
+    if widget is not None:
+        header = widget.horizontalHeader() if isinstance(widget, QTableView) else (
+            widget.horizontalHeader() if hasattr(widget, "horizontalHeader") else None
+        )
+        if header is not None:
+            count = header.count()
+            first = -1
+            for i in range(count):
+                logical = header.logicalIndex(i)
+                if not header.isSectionHidden(logical):
+                    first = logical
+                    break
+            if first < 0:
+                return -1, -1
+            last = first
+            for i in range(count - 1, -1, -1):
+                logical = header.logicalIndex(i)
+                if not header.isSectionHidden(logical):
+                    last = logical
+                    break
+            return first, last
+    if model is not None:
+        col_count = model.columnCount()
+        if col_count > 0:
+            return 0, col_count - 1
+    return -1, -1
 
 
 def safe_hide_tooltip() -> None:
@@ -33,43 +167,88 @@ def safe_hide_tooltip() -> None:
 
 def source_index(index: QModelIndex) -> QModelIndex:
     """Unwrap any proxy chain without guessing source row numbers."""
-    while index.isValid() and hasattr(index.model(), "mapToSource"):
-        index = index.model().mapToSource(index)
+    while index.isValid():
+        model = index.model()
+        if isinstance(model, QAbstractProxyModel):
+            index = model.mapToSource(index)
+        else:
+            break
     return index
 
 
-def _row_state(option: QStyleOptionViewItem, index: QModelIndex) -> RowState:
-    from PySide6.QtWidgets import QStyle
-    from .file_row_style import RowState
-    source = source_index(index)
+def _row_state(
+    option: QStyleOptionViewItem,
+    index: QModelIndex,
+    source: QModelIndex | None = None,
+) -> RowState:
+    if source is None:
+        source = source_index(index)
     model = source.model()
+    src_row = source.row()
+    idx_row = index.row()
     widget = option.widget
     focused = widget.hasFocus() if widget else bool(option.state & QStyle.StateFlag.State_HasFocus)
     if widget and not focused:
-        parent = widget.parentWidget()
-        while parent and not hasattr(parent, "quick_search_overlay"):
-            parent = parent.parentWidget()
-        if parent:
-            overlay = parent.quick_search_overlay
+        overlay = _find_quick_search_overlay(widget)
+        if overlay is not None and overlay.isVisible():
             focus = QApplication.focusWidget()
-            focused = bool(focus and overlay.isVisible() and (focus is overlay.edit or overlay.isAncestorOf(focus)))
+            focused = bool(focus and (focus is overlay.edit or overlay.isAncestorOf(focus)))
     # State_Active reflects native window activation; headless delegate callers have no widget.
-    active = bool(widget.window().isActiveWindow()) if widget and widget.window().isVisible() else True
+    if widget is not None:
+        window = widget.window()
+        active = bool(window.isActiveWindow()) if window.isVisible() else True
+        hovered_row = getattr(widget, "_hovered_row", -1)
+        drop_target_row = getattr(widget, "_drop_target_row", -1)
+    else:
+        active = True
+        hovered_row = -1
+        drop_target_row = -1
+    if isinstance(model, FileSystemModel):
+        active_row = model._active_row
+        selected = model._selected
+    else:
+        active_row = getattr(model, "_active_row", -1)
+        selected = getattr(model, "_selected", None)
     return RowState(
-        current=source.row() == getattr(model, "_active_row", -1) or bool(option.state & QStyle.StateFlag.State_Selected),
-        marked=source.row() in getattr(model, "_selected", set()),
-        hovered=index.row() == getattr(widget, "_hovered_row", -1) or bool(option.state & QStyle.StateFlag.State_MouseOver),
-        focused=focused, active_window=active,
-        drop_target=index.row() == getattr(widget, "_drop_target_row", -1),
+        current=(src_row == active_row) or bool(option.state & QStyle.StateFlag.State_Selected),
+        marked=(src_row in selected) if selected else False,
+        hovered=(idx_row == hovered_row) or bool(option.state & QStyle.StateFlag.State_MouseOver),
+        focused=focused,
+        active_window=active,
+        drop_target=(idx_row == drop_target_row),
     )
 
 
-def _dim_cut_icon(option: QStyleOptionViewItem, index: QModelIndex) -> None:
-    source = source_index(index)
+def _is_entry_cut(index: QModelIndex, source: QModelIndex | None = None) -> bool:
+    """Return True if *index* refers to a path currently marked as cut on the clipboard."""
+    cfg = Config()
+    clipboard = getattr(cfg, "_clipboard_service", None)
+    if clipboard is None:
+        return False
+    cut_paths = getattr(clipboard, "_cut_paths", None)
+    if cut_paths is not None and not cut_paths:
+        return False
+    if source is None:
+        source = source_index(index)
     model = source.model()
-    entry = model.entry_at(source.row()) if hasattr(model, "entry_at") else None
-    clipboard = getattr(Config(), "clipboard_service", None)
-    if not entry or not clipboard or option.icon.isNull() or not clipboard.is_path_cut(entry.path):
+    if isinstance(model, FileSystemModel):
+        entry = model.entry_at(source.row())
+    else:
+        entry_at = getattr(model, "entry_at", None)
+        entry = entry_at(source.row()) if entry_at is not None else None
+    if not entry:
+        return False
+    return bool(clipboard.is_path_cut(entry.path))
+
+
+def _dim_cut_icon(
+    option: QStyleOptionViewItem,
+    index: QModelIndex,
+    source: QModelIndex | None = None,
+) -> None:
+    if index.column() != _COL_NAME or option.icon.isNull():
+        return
+    if not _is_entry_cut(index, source):
         return
     size = option.decorationSize
     if not size.isValid():
@@ -87,11 +266,10 @@ def _dim_cut_icon(option: QStyleOptionViewItem, index: QModelIndex) -> None:
 
 class RenameDelegate(QStyledItemDelegate):
     """Custom delegate to handle visual cut feedback (opacity) and prevent QAbstractItemView from intercepting Home/End keys while renaming."""
-    
+
     def paint(
         self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex
     ) -> None:
-        from PySide6.QtWidgets import QStyle
         opt = QStyleOptionViewItem(option)
         self.initStyleOption(opt, index)
         _dim_cut_icon(opt, index)
@@ -142,18 +320,21 @@ class RenameDelegate(QStyledItemDelegate):
         if event.type() == QEvent.Type.ToolTip:
             model = index.model()
             row = index.row()
-            from atbcmder.core.fs_model import COL_IDX
-            name_col = COL_IDX.get("name", 0)
+            name_col = _COL_NAME
             name_idx = index.siblingAtColumn(name_col) if hasattr(index, "siblingAtColumn") else model.index(row, name_col)
 
             entry = None
-            if hasattr(model, "mapToSource"):
+            if isinstance(model, QAbstractProxyModel):
                 src_idx = model.mapToSource(name_idx)
                 src_model = model.sourceModel()
-                if hasattr(src_model, "entry_at"):
+                if isinstance(src_model, FileSystemModel):
+                    entry = src_model.entry_at(src_idx.row())
+                elif hasattr(src_model, "entry_at"):
                     entry = src_model.entry_at(src_idx.row())
                 elif hasattr(src_model, "data"):
                     entry = src_model.data(src_idx, Qt.ItemDataRole.UserRole)
+            elif isinstance(model, FileSystemModel):
+                entry = model.entry_at(row)
             elif hasattr(model, "entry_at"):
                 entry = model.entry_at(row)
             elif hasattr(model, "data"):
@@ -215,7 +396,6 @@ class RenameDelegate(QStyledItemDelegate):
         return super().helpEvent(event, view, option, index)
 
 
-
 _MONO_FAMILIES: list[str] | None = None
 
 
@@ -236,72 +416,148 @@ def _get_monospace_families() -> list[str]:
 
 
 class MacFileItemDelegate(RenameDelegate):
-    """Draw each semantic state once, then let Qt render icon and text."""
+    """Draw each semantic state and cell content directly with QPainter."""
+
     CORNER_RADIUS = 5
     INSET_MARGIN_X = 4
     MARK_SLOT_WIDTH = 22
 
     def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex) -> QSize:
         size = super().sizeHint(option, index)
-        from ..core.fs_model import COL_IDX
-        if index.column() == COL_IDX.get("name", 0):
+        if index.column() == _COL_NAME:
             size.setWidth(size.width() + self.MARK_SLOT_WIDTH)
         return size
 
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         super().initStyleOption(option, index)
-        from ..core.fs_model import COL_IDX
-        if index.column() == COL_IDX.get("size", 2):
-            option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+        col = index.column()
+        if col == _COL_SIZE:
+            option.displayAlignment = _ALIGN_RIGHT
         # OpenType tabular numerals are available only in newer Qt releases.
-        if index.column() in (COL_IDX.get("size", 2), COL_IDX.get("modified", 3)) and hasattr(option.font, "setFeature") and hasattr(QFont, "Tag") and hasattr(QFont.Tag, "fromString"):
-            option.font.setFeature(QFont.Tag.fromString("tnum"), 1)
+        if col in (_COL_SIZE, _COL_MODIFIED) and _TNUM_TAG is not None and _HAS_FONT_SET_FEATURE:
+            option.font.setFeature(_TNUM_TAG, 1)
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
-        from PySide6.QtWidgets import QStyle
-        from ..core.theme_manager import ThemeManager
-        from ..core.fs_model import COL_IDX
-        from .file_row_style import resolve_row_style
-        opt = QStyleOptionViewItem(option)
-        self.initStyleOption(opt, index)
-        state = _row_state(option, index)
-        tokens = ThemeManager.instance().tokens()
-        row = resolve_row_style(tokens, state)
+        source = source_index(index)
+        state = _row_state(option, index, source)
+        tm = ThemeManager._instance
+        if tm is None:
+            tm = ThemeManager.instance()
+        row = resolve_row_style(tm.tokens(), state)
+
+        cell_rect = option.rect
+        col = index.column()
+        bg_color = _qcolor(row.background)
+        fg_color = _qcolor(row.foreground)
+
         painter.save()
-        painter.fillRect(opt.rect, QColor(row.background))
+        painter.fillRect(cell_rect, bg_color)
         if row.outline:
-            painter.setPen(QPen(QColor(row.outline), 2 if state.drop_target else 1))
-            rect = opt.rect.adjusted(0, 1, 0, -1)
-            painter.drawLine(rect.topLeft(), rect.topRight())
-            painter.drawLine(rect.bottomLeft(), rect.bottomRight())
-            widget = opt.widget
-            if widget and hasattr(widget, "horizontalHeader"):
-                header = widget.horizontalHeader()
-                columns = [header.logicalIndex(i) for i in range(header.count()) if not header.isSectionHidden(header.logicalIndex(i))]
-            else:
-                columns = list(range(index.model().columnCount()))
-            if columns and index.column() == columns[0]:
-                painter.drawLine(rect.topLeft(), rect.bottomLeft())
-            if columns and index.column() == columns[-1]:
-                painter.drawLine(rect.topRight(), rect.bottomRight())
-        opt.state &= ~(QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_MouseOver)
-        for role in (QPalette.ColorRole.Text, QPalette.ColorRole.WindowText, QPalette.ColorRole.HighlightedText):
-            opt.palette.setColor(QPalette.ColorGroup.All, role, QColor(row.foreground))
-        opt.backgroundBrush = QBrush(QColor(row.background))
-        if index.column() == COL_IDX.get("name", 0):
+            painter.setPen(QPen(_qcolor(row.outline), 2 if state.drop_target else 1))
+            outline_rect = cell_rect.adjusted(0, 1, 0, -1)
+            painter.drawLine(outline_rect.topLeft(), outline_rect.topRight())
+            painter.drawLine(outline_rect.bottomLeft(), outline_rect.bottomRight())
+            first_col, last_col = _visible_edge_columns(option.widget, index.model())
+            if col == first_col:
+                painter.drawLine(outline_rect.topLeft(), outline_rect.bottomLeft())
+            if col == last_col:
+                painter.drawLine(outline_rect.topRight(), outline_rect.bottomRight())
+
+        # ColorTagDelegate calls MacFileItemDelegate.paint with empty text to share row chrome.
+        if isinstance(self, ColorTagDelegate):
+            painter.restore()
+            return
+
+        content_rect = QRect(cell_rect)
+        if col == _COL_NAME:
             # Reserve the same space on every name so batch marks never shift text.
-            badge = QRect(opt.rect.left() + 5, opt.rect.center().y() - 6, 12, 12)
-            opt.rect.adjust(self.MARK_SLOT_WIDTH, 0, 0, 0)
+            badge_x = content_rect.left() + 5
+            badge_y = content_rect.center().y() - 6
+            content_rect.adjust(MacFileItemDelegate.MARK_SLOT_WIDTH, 0, 0, 0)
             if row.show_mark:
-                painter.setBrush(QColor(row.foreground))
+                painter.setBrush(fg_color)
                 painter.setPen(Qt.PenStyle.NoPen)
-                painter.drawRoundedRect(badge, 2, 2)
-                painter.setPen(QPen(QColor(row.background), 1.6))
-                painter.drawLine(badge.left() + 2, badge.top() + 6, badge.left() + 5, badge.top() + 9)
-                painter.drawLine(badge.left() + 5, badge.top() + 9, badge.left() + 10, badge.top() + 3)
-        _dim_cut_icon(opt, index)
-        style = opt.widget.style() if opt.widget else QApplication.style()
-        style.drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, opt.widget)
+                painter.drawRoundedRect(QRect(badge_x, badge_y, 12, 12), 2, 2)
+                painter.setPen(QPen(bg_color, 1.6))
+                painter.drawLine(badge_x + 2, badge_y + 6, badge_x + 5, badge_y + 9)
+                painter.drawLine(badge_x + 5, badge_y + 9, badge_x + 10, badge_y + 3)
+
+        src_model = source.model()
+        icon: QIcon | None = None
+        text = ""
+        font = option.font
+        alignment = _ALIGN_RIGHT if col == _COL_SIZE else _ALIGN_DEFAULT
+        deco_size = option.decorationSize
+        elide_mode = option.textElideMode
+
+        if type(self) is MacFileItemDelegate and isinstance(src_model, FileSystemModel):
+            entry = src_model.entry_at(source.row())
+            if entry is not None:
+                if col == _COL_NAME:
+                    raw_icon = src_model._icon_for_row(entry)
+                    if isinstance(raw_icon, QIcon):
+                        icon = raw_icon
+                if col != _COL_COLOR_TAG:
+                    text = src_model._cell_text(entry, col)
+            if col in (_COL_SIZE, _COL_MODIFIED):
+                font = _with_tnum_font(font)
+        else:
+            opt = QStyleOptionViewItem(option)
+            self.initStyleOption(opt, index)
+            if not opt.icon.isNull():
+                icon = opt.icon
+            text = opt.text
+            font = opt.font
+            alignment = opt.displayAlignment
+            if not (alignment & Qt.AlignmentFlag.AlignVertical_Mask):
+                alignment |= Qt.AlignmentFlag.AlignVCenter
+            if not (alignment & Qt.AlignmentFlag.AlignHorizontal_Mask):
+                alignment |= Qt.AlignmentFlag.AlignLeft
+            deco_size = opt.decorationSize
+            elide_mode = opt.textElideMode
+
+        if (
+            icon is not None
+            and not icon.isNull()
+            and deco_size.isValid()
+            and deco_size.width() > 0
+            and deco_size.height() > 0
+        ):
+            icon_w = deco_size.width()
+            icon_h = deco_size.height()
+            icon_x = content_rect.left() + _ICON_PAD_LEFT
+            icon_y = content_rect.top() + (content_rect.height() - icon_h) // 2
+            icon_rect = QRect(icon_x, icon_y, icon_w, icon_h)
+            if col == _COL_NAME and _is_entry_cut(index, source):
+                prev_opacity = painter.opacity()
+                painter.setOpacity(0.5)
+                icon.paint(painter, icon_rect, Qt.AlignmentFlag.AlignCenter)
+                painter.setOpacity(prev_opacity)
+            else:
+                icon.paint(painter, icon_rect, Qt.AlignmentFlag.AlignCenter)
+            text_left = icon_x + icon_w + _ICON_TEXT_GAP
+        else:
+            text_left = content_rect.left() + _ITEM_PAD_X
+
+        if text:
+            text_right = content_rect.right() - _ITEM_PAD_X
+            text_w = text_right - text_left + 1
+            if text_w > 0:
+                painter.setFont(font)
+                painter.setPen(fg_color)
+                if elide_mode != Qt.TextElideMode.ElideNone:
+                    elide_key = (font.key(), col in (_COL_SIZE, _COL_MODIFIED), elide_mode, text_w, text)
+                    display_text = _ELIDE_CACHE.get(elide_key)
+                    if display_text is None:
+                        display_text = painter.fontMetrics().elidedText(text, elide_mode, text_w)
+                        if len(_ELIDE_CACHE) >= _ELIDE_CACHE_MAX:
+                            _ELIDE_CACHE.clear()
+                        _ELIDE_CACHE[elide_key] = display_text
+                else:
+                    display_text = text
+                text_rect = QRect(text_left, content_rect.top(), text_w, content_rect.height())
+                painter.drawText(text_rect, int(alignment) | _TEXT_SINGLE_LINE, display_text)
+
         painter.restore()
 
 
@@ -320,15 +576,13 @@ class MacComboBoxDelegate(QStyledItemDelegate):
             option.text = str(detail)
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
-        from PySide6.QtWidgets import QStyle
-
         opt = QStyleOptionViewItem(option)
         self.initStyleOption(opt, index)
 
         is_dark = False
         try:
-            from ..core.theme_manager import ThemeManager
-            if ThemeManager.instance().is_dark():
+            tm = ThemeManager._instance or ThemeManager.instance()
+            if tm.is_dark():
                 is_dark = True
         except Exception as exc:  # Theme lookup is cosmetic; fall back to the light palette.
             logger.debug("ThemeManager dark check failed: %s", exc)
@@ -341,13 +595,13 @@ class MacComboBoxDelegate(QStyledItemDelegate):
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
             r = opt.rect.adjusted(2, 1, -2, -1)
             if is_dark:
-                painter.setBrush(QColor("#0A84FF"))
-                painter.setPen(QColor("#0071E3"))
-                text_color = QColor("#FFFFFF")
+                painter.setBrush(_qcolor("#0A84FF"))
+                painter.setPen(_qcolor("#0071E3"))
+                text_color = _qcolor("#FFFFFF")
             else:
-                painter.setBrush(QColor("#DCEBFC"))
-                painter.setPen(QColor("#B5D6FD"))
-                text_color = QColor("#1D1D1F")
+                painter.setBrush(_qcolor("#DCEBFC"))
+                painter.setPen(_qcolor("#B5D6FD"))
+                text_color = _qcolor("#1D1D1F")
             painter.drawRoundedRect(r, 4, 4)
             painter.restore()
 
@@ -366,31 +620,34 @@ class ThumbnailItemDelegate(RenameDelegate):
     CORNER_RADIUS = 6
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
-        from PySide6.QtWidgets import QStyle
-        from ..core.theme_manager import ThemeManager
-        from .file_row_style import resolve_row_style
         opt = QStyleOptionViewItem(option)
         self.initStyleOption(opt, index)
-        state = _row_state(option, index)
-        row = resolve_row_style(ThemeManager.instance().tokens(), state)
+        source = source_index(index)
+        state = _row_state(option, index, source)
+        tm = ThemeManager._instance
+        if tm is None:
+            tm = ThemeManager.instance()
+        row = resolve_row_style(tm.tokens(), state)
+        bg_color = _qcolor(row.background)
+        fg_color = _qcolor(row.foreground)
         painter.save()
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         card = opt.rect.adjusted(2, 2, -2, -2)
-        painter.setBrush(QColor(row.background))
-        painter.setPen(QPen(QColor(row.outline), 2) if row.outline else Qt.PenStyle.NoPen)
+        painter.setBrush(bg_color)
+        painter.setPen(QPen(_qcolor(row.outline), 2) if row.outline else Qt.PenStyle.NoPen)
         painter.drawRoundedRect(card, 6, 6)
         opt.state &= ~(QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_MouseOver)
-        opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, QColor(row.foreground))
+        opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, fg_color)
         opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
-        _dim_cut_icon(opt, index)
+        _dim_cut_icon(opt, index, source)
         style = opt.widget.style() if opt.widget else QApplication.style()
         style.drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, opt.widget)
         if row.show_mark:
             badge = QRect(card.right() - 21, card.top() + 3, 18, 18)
             painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(QColor(row.foreground))
+            painter.setBrush(fg_color)
             painter.drawEllipse(badge)
-            painter.setPen(QPen(QColor(row.background), 2))
+            painter.setPen(QPen(bg_color, 2))
             cx, cy = badge.center().x(), badge.center().y()
             painter.drawLine(cx - 4, cy, cx - 1, cy + 3)
             painter.drawLine(cx - 1, cy + 3, cx + 5, cy - 3)
@@ -420,25 +677,22 @@ class ColorTagDelegate(QStyledItemDelegate):
         if not index.isValid():
             return
 
-        from ..core.theme_manager import ThemeManager
-        if ThemeManager.instance().get_theme() == "stylish":
+        tm = ThemeManager._instance
+        if tm is None:
+            tm = ThemeManager.instance()
+        if tm.get_theme() == "stylish":
             MacFileItemDelegate.paint(self, painter, option, index)
         else:
             super().paint(painter, option, index)
 
         tags = index.data(Qt.ItemDataRole.DisplayRole)
-        if not tags or not isinstance(tags, list):
-            return
-
-        try:
-            from atbcmder.platform.macos_color_tags import resolve_tag_color
-        except ImportError:
+        if not tags or not isinstance(tags, list) or _resolve_tag_color is None:
             return
 
         # Filter to only color tags we know how to paint (resolves localized names e.g. 红色)
         color_dots: list[tuple[int, int, int]] = []
         for t in tags:
-            rgb = resolve_tag_color(t)
+            rgb = _resolve_tag_color(t)
             if rgb is not None:
                 color_dots.append(rgb)
             if len(color_dots) >= self._MAX_DOTS:
@@ -460,13 +714,11 @@ class ColorTagDelegate(QStyledItemDelegate):
         start_x = rect.left() + (rect.width() - total_w) // 2
 
         for i, rgb in enumerate(color_dots):
-            color = QColor(rgb[0], rgb[1], rgb[2])
-            painter.setBrush(QBrush(color))
+            painter.setBrush(QColor(rgb[0], rgb[1], rgb[2]))
             cx = start_x + i * self._DOT_SPACING + r
             painter.drawEllipse(cx - r, cy - r, d, d)
 
         painter.restore()
 
-    def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex) -> "QSize":  # type: ignore[override]
-        from PySide6.QtCore import QSize
+    def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex) -> QSize:
         return QSize(self._COL_WIDTH, option.rect.height() if option.rect.height() > 0 else 22)

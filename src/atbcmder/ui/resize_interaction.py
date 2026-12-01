@@ -5,6 +5,8 @@ from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QTimer
 from PySide6.QtGui import QColor, QCursor, QMouseEvent, QPainter, QPalette
 from PySide6.QtWidgets import QApplication, QHeaderView, QMainWindow, QWidget
 
+from ..core.theme_manager import ThemeManager
+
 
 class DividerHeaderView(QHeaderView):
     """Header view that draws subtle, inset column dividers (Finder style).
@@ -31,12 +33,10 @@ class DividerHeaderView(QHeaderView):
         else:
             return  # last visible section: no trailing divider
         try:
-            from ..core.theme_manager import ThemeManager
             tokens = ThemeManager.instance().tokens()
-            base_color = QColor(tokens.border)
+            color = QColor(tokens.border)
         except Exception:
-            base_color = QColor(self.palette().color(QPalette.ColorRole.WindowText))
-        color = QColor(base_color)
+            color = QColor(self.palette().color(QPalette.ColorRole.WindowText))
         color.setAlpha(self.DIVIDER_ALPHA)
         height = max(8, int(rect.height() * self.DIVIDER_HEIGHT_RATIO))
         top = rect.top() + (rect.height() - height) // 2
@@ -158,6 +158,14 @@ class WindowEdgeResizeController(QObject):
     """Extend top-level resize feedback and dragging into the client edge."""
 
     HIT_WIDTH = 16
+    _HANDLED_EVENTS = frozenset(
+        {
+            QEvent.Type.MouseMove,
+            QEvent.Type.MouseButtonPress,
+            QEvent.Type.MouseButtonRelease,
+            QEvent.Type.Leave,
+        }
+    )
 
     def __init__(self, window: QMainWindow) -> None:
         super().__init__(window)
@@ -168,13 +176,17 @@ class WindowEdgeResizeController(QObject):
         self._drag_origin = QPoint()
         self._drag_geometry = QRect()
         self._enable_mouse_tracking(window)
-        QApplication.instance().installEventFilter(self)
+        app = QApplication.instance()
+        if app is not None:
+            app.installEventFilter(self)
         self._heal_timer = QTimer(self)
         self._heal_timer.setInterval(150)
         self._heal_timer.timeout.connect(self._heal_cursor)
-        self._heal_timer.start()
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        etype = event.type()
+        if etype not in self._HANDLED_EVENTS:
+            return False
         if not hasattr(self, "_window"):
             return False
         if not isinstance(watched, QWidget) or watched.window() is not self._window:
@@ -183,13 +195,13 @@ class WindowEdgeResizeController(QObject):
             self._clear_cursor()
             return False
 
-        if event.type() == QEvent.Type.MouseMove and isinstance(event, QMouseEvent):
+        if etype == QEvent.Type.MouseMove and isinstance(event, QMouseEvent):
             global_pos = event.globalPosition().toPoint()
             if self._drag_edges:
                 self._resize_manually(global_pos)
                 return True
             self._set_cursor(self._edges_at(global_pos))
-        elif event.type() == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
+        elif etype == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
             if event.button() == Qt.MouseButton.LeftButton:
                 edges = self._edges_at(event.globalPosition().toPoint())
                 if edges:
@@ -200,7 +212,7 @@ class WindowEdgeResizeController(QObject):
                     self._drag_geometry = self._window.geometry()
                     self._window.grabMouse()
                     return True
-        elif event.type() == QEvent.Type.MouseButtonRelease and isinstance(event, QMouseEvent):
+        elif etype == QEvent.Type.MouseButtonRelease and isinstance(event, QMouseEvent):
             if event.button() == Qt.MouseButton.LeftButton and self._drag_edges:
                 self._drag_edges = Qt.Edge(0)
                 self._window.releaseMouse()
@@ -208,7 +220,7 @@ class WindowEdgeResizeController(QObject):
                     self._edges_at(event.globalPosition().toPoint())
                 )
                 return True
-        elif event.type() == QEvent.Type.Leave and not self._drag_edges:
+        elif etype == QEvent.Type.Leave and not self._drag_edges:
             # Only clear when the pointer actually left the window. Qt also
             # delivers Leave events when the pointer moves between child
             # widgets (e.g. tab bar -> table), and clearing on those made the
@@ -225,7 +237,9 @@ class WindowEdgeResizeController(QObject):
 
     def dispose(self) -> None:
         self._heal_timer.stop()
-        QApplication.instance().removeEventFilter(self)
+        app = QApplication.instance()
+        if app is not None:
+            app.removeEventFilter(self)
         self._clear_cursor()
 
     def _edges_at(self, global_pos: QPoint) -> Qt.Edge:
@@ -253,6 +267,8 @@ class WindowEdgeResizeController(QObject):
             QApplication.setOverrideCursor(shape)
             self._active = True
             self._current_shape = shape
+            if not self._heal_timer.isActive():
+                self._heal_timer.start()
 
     @staticmethod
     def _cursor_for_edges(edges: Qt.Edge) -> Qt.CursorShape | None:
@@ -290,6 +306,8 @@ class WindowEdgeResizeController(QObject):
             QApplication.restoreOverrideCursor()
             self._active = False
             self._current_shape = None
+        if self._heal_timer.isActive():
+            self._heal_timer.stop()
 
     def _heal_cursor(self) -> None:
         if self._drag_edges:

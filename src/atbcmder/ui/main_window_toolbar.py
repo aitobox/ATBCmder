@@ -249,22 +249,56 @@ class ToolbarMixin:
             self._fkey_buttons.append((msgid, btn))
 
     def _apply_footer_metrics(self) -> None:
+        """Apply fonts and minimum heights to footer controls (init, theme, font, language)."""
         if not hasattr(self, "cmd_edit") or not hasattr(self, "_fkey_buttons"):
             return
         from .typography import font_for
         base = self._cfg.get("ui", "font_size", default=14)
-        self.cmd_edit.setFont(font_for("control", base))
+        ctrl_font = font_for("control", base)
+        cap_font = font_for("caption", base)
+        self.cmd_edit.setFont(ctrl_font)
         self.cmd_edit.setMinimumHeight(max(28, self.cmd_edit.fontMetrics().height() + 10))
-        self.cmd_prompt.setFont(font_for("caption", base))
-        for _, button in self._fkey_buttons:
-            button.setFont(font_for("caption", base))
-            button.setMinimumHeight(max(28, button.fontMetrics().height() + 10))
-        count = len(self._fkey_buttons)
-        available = max(1, (self.width() - 32 - self.fkeys_layout.spacing() * (count - 1)) // max(1, count))
-        compact = any(button.fontMetrics().horizontalAdvance(tr(msgid)) + 20 > available for msgid, button in self._fkey_buttons)  # i18n: dynamic
+        self.cmd_prompt.setFont(cap_font)
+        cap_metrics = self.cmd_prompt.fontMetrics()
+        cap_min_h = max(28, cap_metrics.height() + 10)
+        max_fkey_w = 0
         for msgid, button in self._fkey_buttons:
-            button.setText(msgid.split()[0] if compact else tr(msgid))  # i18n: dynamic
-        self._update_cmd_prompt()
+            button.setFont(cap_font)
+            button.setMinimumHeight(cap_min_h)
+            w = cap_metrics.horizontalAdvance(tr(msgid)) + 20  # i18n: dynamic
+            if w > max_fkey_w:
+                max_fkey_w = w
+        self._fkey_max_label_width = max_fkey_w
+        self._fkey_compact_state = None
+        self._update_footer_layout(force_cmd_prompt=True)
+
+    def _update_footer_layout(self, *, force_cmd_prompt: bool = False) -> None:
+        """Lightweight width-only footer update called on window resize."""
+        if not hasattr(self, "cmd_edit") or not hasattr(self, "_fkey_buttons"):
+            return
+        count = len(self._fkey_buttons)
+        if count > 0:
+            available = max(1, (self.width() - 32 - self.fkeys_layout.spacing() * (count - 1)) // count)
+            max_w = getattr(self, "_fkey_max_label_width", None)
+            if max_w is None:
+                max_w = max(
+                    button.fontMetrics().horizontalAdvance(tr(msgid)) + 20  # i18n: dynamic
+                    for msgid, button in self._fkey_buttons
+                )
+                self._fkey_max_label_width = max_w
+            compact = max_w > available
+            if getattr(self, "_fkey_compact_state", None) != compact:
+                self._fkey_compact_state = compact
+                for msgid, button in self._fkey_buttons:
+                    new_text = msgid.split()[0] if compact else tr(msgid)  # i18n: dynamic
+                    if button.text() != new_text:
+                        button.setText(new_text)
+        cmd_widget = getattr(self, "cmd_line_widget", None)
+        if force_cmd_prompt:
+            if cmd_widget is None or not cmd_widget.isHidden():
+                self._update_cmd_prompt()
+        elif cmd_widget is not None and cmd_widget.isVisible():
+            self._update_cmd_prompt()
 
     def _sync_cmd_actions_checked(self, cmd_name: str, checked: bool) -> None:
         """Keep menu/toolbar checkable actions synchronized with *checked*."""
@@ -307,7 +341,9 @@ class ToolbarMixin:
         if not isinstance(checked, bool):
             checked = self.cmd_line_widget.isHidden()
         self.cmd_line_widget.setVisible(checked)
-        if not checked:
+        if checked:
+            self._update_cmd_prompt()
+        else:
             self._semantic_completion.close_popup()
         self._sync_cmd_actions_checked("cm_VisSemanticCommand", checked)
         self._sync_cmd_actions_checked("cm_VisCmdLine", checked)

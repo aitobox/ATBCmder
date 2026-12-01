@@ -1030,6 +1030,17 @@ class MacBreadcrumbBar(QWidget):
         self._current_path = initial_path
         self._segments: list[tuple[str, str]] = []
         self._last_rendered_config: tuple | None = None
+        self._last_structural_config: tuple | None = None
+        self._root_btn: SegmentButton | None = None
+        self._tail_btn: SegmentButton | None = None
+        self._cached_font: QFont | None = None
+        self._cached_fm: QFontMetrics | None = None
+        self._cached_bold_font: QFont | None = None
+        self._cached_bold_fm: QFontMetrics | None = None
+        self._cached_font_key: tuple[int, str] | None = None
+        self._cached_raw_seg_widths: list[int] | None = None
+        self._cached_root_text_w: int = 0
+        self._cached_seg_widths_key: tuple[str, tuple[int, str]] | None = None
         self._has_input_error: bool = False
         self._toggle_buddy: QWidget | None = None
         self._buddy_cancelled: bool = False
@@ -1078,9 +1089,47 @@ class MacBreadcrumbBar(QWidget):
         self._apply_line_edit_style()
         self.set_path(initial_path)
 
+    def _invalidate_metrics_cache(self) -> None:
+        self._cached_font = None
+        self._cached_fm = None
+        self._cached_bold_font = None
+        self._cached_bold_fm = None
+        self._cached_font_key = None
+        self._cached_raw_seg_widths = None
+        self._cached_root_text_w = 0
+        self._cached_seg_widths_key = None
+
+    def _reset_rendered_layout(self) -> None:
+        self._last_rendered_config = None
+        self._last_structural_config = None
+        self._root_btn = None
+        self._tail_btn = None
+
+    def _get_font_metrics(self) -> tuple[QFontMetrics, QFontMetrics, tuple[int, str]]:
+        from ..core.config import Config
+        from .typography import font_for
+        font_size = Config().get("ui", "font_size", default=14)
+        key = (font_size, self.font().key())
+        if self._cached_font_key != key or self._cached_fm is None or self._cached_bold_fm is None:
+            font = font_for("control", font_size)
+            fm = QFontMetrics(font)
+            bold_font = QFont(font)
+            bold_font.setWeight(QFont.Weight.DemiBold)
+            bold_fm = QFontMetrics(bold_font)
+            self._cached_font = font
+            self._cached_fm = fm
+            self._cached_bold_font = bold_font
+            self._cached_bold_fm = bold_fm
+            self._cached_font_key = key
+            self._cached_raw_seg_widths = None
+            self._cached_seg_widths_key = None
+        return self._cached_fm, self._cached_bold_fm, key
+
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.LanguageChange:
             self.retranslate_ui()
+        elif event.type() == QEvent.Type.FontChange:
+            self._invalidate_metrics_cache()
         super().changeEvent(event)
 
     def minimumSizeHint(self) -> QSize:
@@ -1094,9 +1143,10 @@ class MacBreadcrumbBar(QWidget):
         self._relayout_for_width(event.size().width())
 
     def _on_theme_changed(self, theme: str) -> None:
+        self._invalidate_metrics_cache()
         self._update_style()
         self._apply_line_edit_style()
-        self._last_rendered_config = None
+        self._reset_rendered_layout()
         w = self._container.width() or self.width() or 800
         self._relayout_for_width(w)
 
@@ -1143,7 +1193,9 @@ class MacBreadcrumbBar(QWidget):
         self.setAccessibleName(self._current_path)
         self.setAccessibleDescription(self._current_path)
         self._segments = _parse_path_segments(self._current_path)
-        self._last_rendered_config = None
+        self._cached_raw_seg_widths = None
+        self._cached_seg_widths_key = None
+        self._reset_rendered_layout()
         w = self._container.width()
         if w <= 10:
             w = self.width()
@@ -1155,7 +1207,7 @@ class MacBreadcrumbBar(QWidget):
 
     def _rebuild_segments(self) -> None:
         """Rebuild segments (delegates to width-aware relayout)."""
-        self._last_rendered_config = None
+        self._reset_rendered_layout()
         w = self._container.width() or self.width() or 800
         self._relayout_for_width(w)
 
@@ -1173,24 +1225,24 @@ class MacBreadcrumbBar(QWidget):
         total_segments = len(self._segments)
         content_w = max(40, available_width - 20)
 
-        font = self.font()
-        from ..core.config import Config
-        from .typography import font_for
-        font = font_for("control", Config().get("ui", "font_size", default=14))
-        fm = QFontMetrics(font)
-        bold_font = QFont(font)
-        bold_font.setWeight(QFont.Weight.DemiBold)
-        bold_fm = QFontMetrics(bold_font)
+        fm, bold_fm, font_key = self._get_font_metrics()
 
-        # Measure each segment (button text + padding + chevron + spacing)
-        seg_widths: list[int] = []
-        for idx, (_path, name) in enumerate(self._segments):
-            is_last = (idx == total_segments - 1)
-            metric = bold_fm if is_last else fm
-            txt_w = metric.horizontalAdvance(name)
-            btn_w = txt_w + 14
-            seg_w = btn_w + 28 + 2
-            seg_widths.append(seg_w)
+        # Measure each segment once per (path, font) and reuse across resizes.
+        seg_key = (self._current_path, font_key)
+        if self._cached_seg_widths_key != seg_key or self._cached_raw_seg_widths is None:
+            raw_widths: list[int] = []
+            for idx, (_path, name) in enumerate(self._segments):
+                is_last = (idx == total_segments - 1)
+                metric = bold_fm if is_last else fm
+                txt_w = metric.horizontalAdvance(name)
+                btn_w = txt_w + 14
+                seg_w = btn_w + 28 + 2
+                raw_widths.append(seg_w)
+            self._cached_raw_seg_widths = raw_widths
+            self._cached_root_text_w = fm.horizontalAdvance(self._segments[0][1])
+            self._cached_seg_widths_key = seg_key
+
+        seg_widths = list(self._cached_raw_seg_widths)
 
         if seg_widths:
             seg_widths[0] = min(seg_widths[0], max(56, content_w // 4 + 30)) if total_segments > 1 else min(seg_widths[0], content_w)
@@ -1231,15 +1283,60 @@ class MacBreadcrumbBar(QWidget):
                 tail_name = self._segments[-1][1]
                 tail_elided_text = bold_fm.elidedText(tail_name, Qt.TextElideMode.ElideRight, tail_max_w)
 
-        render_config = (
+        root_path, root_name = self._segments[0]
+        root_limit = (
+            max(28, content_w - 40)
+            if total_segments == 1
+            else min(max(28, content_w // 4), self._cached_root_text_w + 14)
+        )
+        root_avail = max(14, root_limit - 14)
+        if self._cached_root_text_w <= root_avail:
+            root_display = root_name
+        else:
+            root_display = fm.elidedText(root_name, Qt.TextElideMode.ElideMiddle, root_avail)
+
+        if total_segments >= 2:
+            tail_path, tail_name = self._segments[-1]
+            tail_display: str | None = (
+                tail_elided_text if (tail_elided_text and tail_elided_text != tail_name) else tail_name
+            )
+        else:
+            tail_path = ""
+            tail_name = ""
+            tail_display = None
+
+        structural_config = (
             self._current_path,
             tuple(collapsed_indices),
             tuple(kept_intermediate),
-            tail_elided_text,
+        )
+        render_config = (
+            structural_config,
+            root_display,
+            tail_display,
         )
         if render_config == self._last_rendered_config:
             return
+
+        # Fast path: structural layout is unchanged; update elided text/tooltip in-place.
+        if (
+            structural_config == self._last_structural_config
+            and self._root_btn is not None
+            and shiboken_is_valid(self._root_btn)
+            and (total_segments < 2 or (self._tail_btn is not None and shiboken_is_valid(self._tail_btn)))
+        ):
+            self._last_rendered_config = render_config
+            if self._root_btn.text() != root_display:
+                self._root_btn.set_display_text(root_display)
+            if total_segments >= 2 and self._tail_btn is not None and tail_display is not None:
+                if self._tail_btn.text() != tail_display:
+                    self._tail_btn.set_display_text(tail_display)
+            return
+
+        self._last_structural_config = structural_config
         self._last_rendered_config = render_config
+        self._root_btn = None
+        self._tail_btn = None
 
         # Clear layout
         while self._segment_layout.count() > 0:
@@ -1250,13 +1347,13 @@ class MacBreadcrumbBar(QWidget):
                 w.deleteLater()
 
         # 1. Root segment
-        root_path, root_name = self._segments[0]
-        root_limit = max(28, content_w - 40) if total_segments == 1 else min(max(28, content_w // 4), fm.horizontalAdvance(root_name) + 14)
-        root_display = fm.elidedText(root_name, Qt.TextElideMode.ElideMiddle, max(14, root_limit - 14))
-        root_btn = SegmentButton(root_display, root_path, is_last=(total_segments == 1), parent=self._container)
+        root_btn = SegmentButton(root_name, root_path, is_last=(total_segments == 1), parent=self._container)
+        if root_display != root_name:
+            root_btn.set_display_text(root_display)
         root_btn.clicked.connect(lambda checked=False, p=root_path: self.path_selected.emit(p))
         root_btn.open_in_new_tab_requested.connect(self.open_in_new_tab_requested)
         self._segment_layout.addWidget(root_btn)
+        self._root_btn = root_btn
 
         if total_segments > 1:
             root_chev = ChevronButton(root_path, self._container)
@@ -1289,14 +1386,13 @@ class MacBreadcrumbBar(QWidget):
 
         # 4. Tail segment
         if total_segments >= 2:
-            tail_path, tail_name = self._segments[-1]
-            disp_text = tail_elided_text if (tail_elided_text and tail_elided_text != tail_name) else tail_name
-            tail_btn = SegmentButton(disp_text, tail_path, is_last=True, parent=self._container)
-            if disp_text != tail_name:
-                tail_btn.setToolTip(f"{tail_name}\n{tail_path}")
+            tail_btn = SegmentButton(tail_name, tail_path, is_last=True, parent=self._container)
+            if tail_display is not None and tail_display != tail_name:
+                tail_btn.set_display_text(tail_display)
             tail_btn.clicked.connect(lambda checked=False, p=tail_path: self.path_selected.emit(p))
             tail_btn.open_in_new_tab_requested.connect(self.open_in_new_tab_requested)
             self._segment_layout.addWidget(tail_btn)
+            self._tail_btn = tail_btn
 
         self._segment_layout.addStretch()
 

@@ -1227,7 +1227,7 @@ class MainWindow(
         super().resizeEvent(event)
         self._update_tracked_geometry()
         if getattr(self, "_init_complete", False):
-            self._apply_footer_metrics()
+            self._update_footer_layout()
 
     def showEvent(self, event: QEvent) -> None:
         super().showEvent(event)
@@ -1236,6 +1236,8 @@ class MainWindow(
         self._update_tray_visibility(is_visible=True)
         self._position_toolbar_right_widgets()
         self._update_tracked_geometry()
+        if getattr(self, "_init_complete", False):
+            self._update_footer_layout()
 
     def hideEvent(self, event: QEvent) -> None:
         super().hideEvent(event)
@@ -1516,13 +1518,17 @@ class MainWindow(
             p = p.parentWidget()
 
     def _update_cmd_prompt(self) -> None:
+        if hasattr(self, "cmd_line_widget") and self.cmd_line_widget.isHidden():
+            return
         if self.active_panel and self.active_panel.current_model():
             model = self.active_panel.current_model()
             path = model.current_path
-            self.cmd_prompt.setToolTip(
+            tooltip = (
                 f"{tr('Execute system commands directly.\n\nUse \'cd\' to quickly change the panel\'s directory.\nUse UP/DOWN arrows for command history.')}\n"
                 f"{tr('Press \'/\' to activate command mode.')}\n{path}"
             )
+            if self.cmd_prompt.toolTip() != tooltip:
+                self.cmd_prompt.setToolTip(tooltip)
             prompt_format = (
                 tr("[Semantic] %s $") if model.is_semantic_results else tr("%s $")
             )
@@ -1534,7 +1540,7 @@ class MainWindow(
             if full_width <= maximum:
                 display_path = path
                 display_text = prefix + display_path + suffix
-                actual_width = metrics.horizontalAdvance(display_text)
+                actual_width = full_width
             else:
                 path_width = max(
                     1, maximum - metrics.horizontalAdvance(prefix + suffix)
@@ -1545,8 +1551,13 @@ class MainWindow(
                 display_text = prefix + display_path + suffix
                 # For elided paths, set exactly to MAX_WIDTH (elide guarantees it fits)
                 actual_width = maximum
-            self.cmd_prompt.setFixedWidth(actual_width)
-            self.cmd_prompt.setText(display_text)
+            if (
+                self.cmd_prompt.minimumWidth() != actual_width
+                or self.cmd_prompt.maximumWidth() != actual_width
+            ):
+                self.cmd_prompt.setFixedWidth(actual_width)
+            if self.cmd_prompt.text() != display_text:
+                self.cmd_prompt.setText(display_text)
 
     @property
     def active_panel(self) -> FilePanel | None:

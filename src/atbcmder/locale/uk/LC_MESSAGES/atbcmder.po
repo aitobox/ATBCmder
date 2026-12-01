@@ -14939,15 +14939,11 @@ msgstr "Кодування:"
 msgid "Enter authentication password for %s"
 msgstr "Введіть пароль автентифікації для %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Знайти (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Знайти (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Знайти (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Знайти (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15003,15 +14999,11 @@ msgstr "Перезаписати файл"
 msgid "Passive mode (PASV)"
 msgstr "Пасивний режим (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Повторити (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Повторити (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Повторити (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Повторити (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15023,15 +15015,11 @@ msgstr "Повторити останню дію (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Повторити останню дію (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Перезавантажити (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Перезавантажити (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Перезавантажити (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Перезавантажити (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15043,25 +15031,17 @@ msgstr "Перезавантажити / повернути з диска (Ctrl+
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Перезавантажити / повернути з диска (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Замінити (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Замінити (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Замінити (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Замінити (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Скинути масштаб (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Скинути масштаб (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Скинути масштаб (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Скинути масштаб (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15078,25 +15058,17 @@ msgstr "Скинути розмір шрифту до типового (⌘0)"
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Зберегти (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Зберегти (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Зберегти (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Зберегти (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Зберегти як (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Зберегти як (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Зберегти як (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Зберегти як (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15141,15 +15113,11 @@ msgstr "Вихідний файл не повинен бути однією з �
 msgid "Timeout:"
 msgstr "Тайм-аут:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Скасувати (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Скасувати (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Скасувати (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Скасувати (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15184,25 +15152,17 @@ msgstr ""
 msgid "Verify SSL certificate"
 msgstr "Перевіряти сертифікат SSL"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Збільшити (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Збільшити (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Збільшити (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Збільшити (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Зменшити (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Зменшити (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Зменшити (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Зменшити (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -16749,3 +16709,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Ваші правки досі відкриті в редакторі. Повторіть надсилання або збережіть локальну копію."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "Файл «%s» лише для читання або у вас немає прав на його зміну.\n\nСкористайтеся «Зберегти як», щоб зберегти копію в іншому місці."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Неправильний регулярний вираз"

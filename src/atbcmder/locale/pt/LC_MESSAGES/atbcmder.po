@@ -15058,15 +15058,11 @@ msgstr "A transferir ficheiro remoto"
 msgid "Encoding:"
 msgstr "Codificação:"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Procurar (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Procurar (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Procurar (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Procurar (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15102,15 +15098,11 @@ msgstr "Aumentar tamanho do tipo de letra (⌘+)"
 msgid "Overwrite File"
 msgstr "Substituir ficheiro"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Refazer (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Refazer (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Refazer (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Refazer (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15122,15 +15114,11 @@ msgstr "Refazer última edição (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Refazer última edição (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Recarregar (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Recarregar (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Recarregar (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Recarregar (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15142,25 +15130,17 @@ msgstr "Recarregar / reverter a partir do disco (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Recarregar / reverter a partir do disco (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Substituir (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Substituir (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Substituir (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Substituir (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Repor zoom (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Repor zoom (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Repor zoom (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Repor zoom (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15172,25 +15152,17 @@ msgstr "Repor tamanho predefinido do tipo de letra (Ctrl+0)"
 msgid "Reset font size to default (⌘0)"
 msgstr "Repor tamanho predefinido do tipo de letra (⌘0)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Guardar (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Guardar (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Guardar (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Guardar (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Guardar como (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Guardar como (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Guardar como (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Guardar como (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15224,15 +15196,11 @@ msgstr "Mostrar ficheiros personalizados (por máscara)"
 msgid "The output file must not be one of the split parts: %s"
 msgstr "O ficheiro de saída não pode ser uma das partes divididas: %s"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Desfazer (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Desfazer (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Desfazer (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Desfazer (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15248,25 +15216,17 @@ msgstr "Desfazer última edição (⌘Z)"
 msgid "Uploading Remote File"
 msgstr "A enviar ficheiro remoto"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Ampliar (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Ampliar (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Ampliar (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Ampliar (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Reduzir (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Reduzir (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Reduzir (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Reduzir (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -16810,3 +16770,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "As suas alterações continuam abertas no editor. Tente enviar novamente ou guarde uma cópia local."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "\"%s\" é só de leitura ou não tem permissão para o alterar.\n\nUse Guardar como para guardar uma cópia noutro local."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Expressão regular inválida"

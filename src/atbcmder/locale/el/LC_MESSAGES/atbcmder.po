@@ -15133,15 +15133,11 @@ msgstr "Κωδικοποίηση:"
 msgid "Enter authentication password for %s"
 msgstr "Εισαγάγετε τον κωδικό πρόσβασης ελέγχου ταυτότητας για %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Εύρεση (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Εύρεση (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Εύρεση (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Εύρεση (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15197,15 +15193,11 @@ msgstr "Αντικατάσταση αρχείου"
 msgid "Passive mode (PASV)"
 msgstr "Παθητική λειτουργία (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Επανάληψη (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Επανάληψη (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Επανάληψη (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Επανάληψη (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15217,15 +15209,11 @@ msgstr "Επανάληψη τελευταίας επεξεργασίας (Ctrl+Y
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Επανάληψη τελευταίας επεξεργασίας (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Επαναφόρτωση (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Επαναφόρτωση (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Επαναφόρτωση (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Επαναφόρτωση (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15237,25 +15225,17 @@ msgstr "Επαναφόρτωση / επαναφορά από δίσκο (Ctrl+R)
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Επαναφόρτωση / επαναφορά από δίσκο (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Αντικατάσταση (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Αντικατάσταση (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Αντικατάσταση (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Αντικατάσταση (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Επαναφορά ζουμ (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Επαναφορά ζουμ (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Επαναφορά ζουμ (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Επαναφορά ζουμ (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15272,25 +15252,17 @@ msgstr "Επαναφορά μεγέθους γραμματοσειράς στο 
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Αποθήκευση (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Αποθήκευση (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Αποθήκευση (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Αποθήκευση (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Αποθήκευση ως (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Αποθήκευση ως (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Αποθήκευση ως (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Αποθήκευση ως (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15337,15 +15309,11 @@ msgstr ""
 msgid "Timeout:"
 msgstr "Χρονικό όριο:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Αναίρεση (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Αναίρεση (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Αναίρεση (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Αναίρεση (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15380,25 +15348,17 @@ msgstr ""
 msgid "Verify SSL certificate"
 msgstr "Επαλήθευση πιστοποιητικού SSL"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Μεγέθυνση (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Μεγέθυνση (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Μεγέθυνση (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Μεγέθυνση (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Σμίκρυνση (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Σμίκρυνση (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Σμίκρυνση (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Σμίκρυνση (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -16949,3 +16909,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Οι αλλαγές σας παραμένουν ανοιχτές στον επεξεργαστή. Δοκιμάστε ξανά την αποστολή ή αποθηκεύστε ένα τοπικό αντίγραφο."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "Το «%s» είναι μόνο για ανάγνωση ή δεν έχετε δικαίωμα να το αλλάξετε.\n\nΧρησιμοποιήστε την Αποθήκευση ως για να αποθηκεύσετε ένα αντίγραφο αλλού."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Μη έγκυρη κανονική έκφραση"

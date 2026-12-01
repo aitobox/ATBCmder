@@ -13,6 +13,7 @@ Features:
 """
 from __future__ import annotations
 
+import codecs
 import errno
 import io
 import logging
@@ -20,7 +21,6 @@ import os
 import re
 import stat
 import sys
-import tempfile
 from typing import Any, Optional
 
 import shiboken6
@@ -54,6 +54,7 @@ from ...utils.encoding_utils import (
     format_display_encoding,
     resolve_codec_name,
 )
+from ...utils.atomic_write import atomic_write_bytes
 from ...utils.path_utils import real_home
 from ...utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
@@ -66,6 +67,16 @@ _log = logging.getLogger(__name__)
 
 # Files larger than this prompt before being loaded on the GUI thread
 MAX_EDIT_FILE_SIZE = 32 * 1024 * 1024
+
+
+_UTF16_32_BOMS: tuple[bytes, ...] = (
+    codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE, codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE,
+)
+
+
+def _is_explicit_utf16_32(codec_name: str) -> bool:
+    """True for endian-specific UTF-16/32 codecs, which neither strip nor write a BOM."""
+    return codec_name.lower().replace("_", "-") in ("utf-16-le", "utf-16-be", "utf-32-le", "utf-32-be")
 
 
 class EditorWindow(QMainWindow):
@@ -82,6 +93,11 @@ class EditorWindow(QMainWindow):
         self._is_loading: bool = False
         self._current_encoding: str = "UTF-8"
         self._eol_format: str = "LF"
+        # Encoding/EOL as last loaded or saved; differing from it makes the buffer dirty.
+        self._saved_format: tuple[str, str] = (self._current_encoding, self._eol_format)
+        self._force_dirty: bool = False
+        # True when a UTF-16/UTF-32 file had a BOM; it is kept out of the text and re-added on save.
+        self._has_bom: bool = False
         # True when the file had bytes the chosen codec could not decode; the buffer is
         # then read-only and saving is refused, so the replacement characters never
         # overwrite the original bytes.
@@ -264,19 +280,16 @@ class EditorWindow(QMainWindow):
 
         self._menu_edit.addSeparator()
 
+        # No Tab/Shift+Tab shortcuts here: an action would swallow Tab before
+        # CodeEditorWidget.keyPressEvent, which inserts a tab mid-line and only
+        # indents whole lines when several are selected.
         self._action_indent = QAction(tr("Indent Selection"), self)
-        self._action_indent.setShortcut(QKeySequence(Qt.Key.Key_Tab))
-        self._action_indent.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
         self._action_indent.triggered.connect(self.indent_selection)
         self._menu_edit.addAction(self._action_indent)
-        self.code_editor.addAction(self._action_indent)
 
         self._action_unindent = QAction(tr("Unindent Selection"), self)
-        self._action_unindent.setShortcut(QKeySequence(Qt.Key.Key_Backtab))
-        self._action_unindent.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
         self._action_unindent.triggered.connect(self.unindent_selection)
         self._menu_edit.addAction(self._action_unindent)
-        self.code_editor.addAction(self._action_unindent)
 
         # --- Search Menu ---
         self._menu_search = menubar.addMenu(tr("Search"))
@@ -304,7 +317,11 @@ class EditorWindow(QMainWindow):
         self._menu_search.addSeparator()
 
         self._action_goto_line = QAction(tr("&Go to Line..."), self)
-        self._action_goto_line.setShortcut(QKeySequence("Ctrl+G"))
+        if sys.platform == "darwin":
+            # Qt's "Ctrl" is ⌘ and "Meta" is ⌃ on macOS; ⌘G stays Find Next.
+            self._action_goto_line.setShortcuts([QKeySequence("Meta+G"), QKeySequence("Ctrl+L")])
+        else:
+            self._action_goto_line.setShortcut(QKeySequence("Ctrl+G"))
         self._action_goto_line.triggered.connect(lambda: self.goto_line())
         self._menu_search.addAction(self._action_goto_line)
 
@@ -349,116 +366,56 @@ class EditorWindow(QMainWindow):
         self._action_about.triggered.connect(self._show_about_dialog)
         self._menu_help.addAction(self._action_about)
 
+    # (menu action attribute, icon name) per toolbar group. The toolbar shows the
+    # menu's own QActions, so enabled/checked state can never drift apart.
+    _TOOLBAR_GROUPS: tuple[tuple[tuple[str, str], ...], ...] = (
+        (("_action_save", "document-save"), ("_action_save_as", "document-save-as"),
+         ("_action_reload", "view-refresh")),
+        (("_action_undo", "edit-undo"), ("_action_redo", "edit-redo")),
+        (("_action_find", "edit-find"), ("_action_replace", "editor-replace")),
+        (("_action_wrap", "viewer-wrap"), ("_action_line_nums", "viewer-linenums")),
+        (("_action_zoom_in", "viewer-zoom-in"), ("_action_zoom_out", "viewer-zoom-out"),
+         ("_action_zoom_reset", "editor-zoom-reset")),
+    )
+
     def _build_toolbar(self) -> None:
-        """Build top quick-action toolbar with squircle icons and dual-shortcut tooltips."""
+        """Build the quick-action toolbar from the menu actions, with dual-shortcut tooltips."""
         self.toolbar = self.addToolBar(tr("Editor"))
         self.toolbar.setObjectName("EditorToolBar")
         self.toolbar.setMovable(False)
         self.toolbar.setIconSize(QSize(20, 20))
 
-        # 1. File actions
-        save_text = tr("Save (⌘S)") if sys.platform == "darwin" else tr("Save (Ctrl+S)")
-        save_tip = tr("Save file (⌘S)") if sys.platform == "darwin" else tr("Save file (Ctrl+S)")
-        self._tb_action_save = QAction(get_app_icon_by_name("document-save", 20), save_text, self)
-        self._tb_action_save.setToolTip(enhance_tooltip_with_dual_shortcuts(save_tip))
-        self._tb_action_save.triggered.connect(lambda: self.save_file())
-        self.toolbar.addAction(self._tb_action_save)
-
-        save_as_text = tr("Save As (⇧⌘S)") if sys.platform == "darwin" else tr("Save As (Ctrl+Shift+S)")
-        save_as_tip = tr("Save file as (⇧⌘S)") if sys.platform == "darwin" else tr("Save file as (Ctrl+Shift+S)")
-        self._tb_action_save_as = QAction(get_app_icon_by_name("document-save-as", 20), save_as_text, self)
-        self._tb_action_save_as.setToolTip(enhance_tooltip_with_dual_shortcuts(save_as_tip))
-        self._tb_action_save_as.triggered.connect(self.save_file_as)
-        self.toolbar.addAction(self._tb_action_save_as)
-
-        reload_text = tr("Reload (⌘R)") if sys.platform == "darwin" else tr("Reload (Ctrl+R)")
-        reload_tip = tr("Reload / revert from disk (⌘R)") if sys.platform == "darwin" else tr("Reload / revert from disk (Ctrl+R)")
-        self._tb_action_reload = QAction(get_app_icon_by_name("view-refresh", 20), reload_text, self)
-        self._tb_action_reload.setToolTip(enhance_tooltip_with_dual_shortcuts(reload_tip))
-        self._tb_action_reload.triggered.connect(lambda: self.reload_file())
-        self.toolbar.addAction(self._tb_action_reload)
-
-        self.toolbar.addSeparator()
-
-        # 2. Edit actions
-        undo_text = tr("Undo (⌘Z)") if sys.platform == "darwin" else tr("Undo (Ctrl+Z)")
-        undo_tip = tr("Undo last edit (⌘Z)") if sys.platform == "darwin" else tr("Undo last edit (Ctrl+Z)")
-        self._tb_action_undo = QAction(get_app_icon_by_name("edit-undo", 20), undo_text, self)
-        self._tb_action_undo.setToolTip(enhance_tooltip_with_dual_shortcuts(undo_tip))
-        self._tb_action_undo.triggered.connect(self.code_editor.undo)
-        self.toolbar.addAction(self._tb_action_undo)
-
-        redo_text = tr("Redo (⇧⌘Z)") if sys.platform == "darwin" else tr("Redo (Ctrl+Y)")
-        redo_tip = tr("Redo last edit (⇧⌘Z)") if sys.platform == "darwin" else tr("Redo last edit (Ctrl+Y)")
-        self._tb_action_redo = QAction(get_app_icon_by_name("edit-redo", 20), redo_text, self)
-        self._tb_action_redo.setToolTip(enhance_tooltip_with_dual_shortcuts(redo_tip))
-        self._tb_action_redo.triggered.connect(self.code_editor.redo)
-        self.toolbar.addAction(self._tb_action_redo)
-
-        self.toolbar.addSeparator()
-
-        # 3. Search actions
-        find_text = tr("Find (⌘F)") if sys.platform == "darwin" else tr("Find (Ctrl+F)")
-        find_tip = tr("Find text (⌘F)") if sys.platform == "darwin" else tr("Find text (Ctrl+F)")
-        self._tb_action_find = QAction(get_app_icon_by_name("edit-find", 20), find_text, self)
-        self._tb_action_find.setToolTip(enhance_tooltip_with_dual_shortcuts(find_tip))
-        self._tb_action_find.triggered.connect(self.show_find)
-        self.toolbar.addAction(self._tb_action_find)
-
-        replace_text = tr("Replace (⌥⌘F)") if sys.platform == "darwin" else tr("Replace (Ctrl+H)")
-        replace_tip = tr("Find and replace text (⌥⌘F)") if sys.platform == "darwin" else tr("Find and replace text (Ctrl+H)")
-        self._tb_action_replace = QAction(get_app_icon_by_name("editor-replace", 20), replace_text, self)
-        self._tb_action_replace.setToolTip(enhance_tooltip_with_dual_shortcuts(replace_tip))
-        self._tb_action_replace.triggered.connect(self.show_replace)
-        self.toolbar.addAction(self._tb_action_replace)
-
-        self.toolbar.addSeparator()
-
-        # 4. View actions
-        wrap_text = tr("Wrap (⌥W)") if sys.platform == "darwin" else tr("Wrap (Alt+W)")
-        wrap_tip = tr("Toggle Word Wrap (⌥W)") if sys.platform == "darwin" else tr("Toggle Word Wrap (Alt+W)")
-        self._tb_action_wrap = QAction(get_app_icon_by_name("viewer-wrap", 20), wrap_text, self)
-        self._tb_action_wrap.setToolTip(enhance_tooltip_with_dual_shortcuts(wrap_tip))
-        self._tb_action_wrap.setCheckable(True)
-        self._tb_action_wrap.setChecked(self.code_editor.is_word_wrap_enabled)
-        self._tb_action_wrap.triggered.connect(self.toggle_word_wrap)
-        self.toolbar.addAction(self._tb_action_wrap)
-
-        line_nums_text = tr("Line Numbers (⌥L)") if sys.platform == "darwin" else tr("Line Numbers (Alt+L)")
-        line_nums_tip = tr("Toggle Line Numbers (⌥L)") if sys.platform == "darwin" else tr("Toggle Line Numbers (Alt+L)")
-        self._tb_action_line_nums = QAction(get_app_icon_by_name("viewer-linenums", 20), line_nums_text, self)
-        self._tb_action_line_nums.setToolTip(enhance_tooltip_with_dual_shortcuts(line_nums_tip))
-        self._tb_action_line_nums.setCheckable(True)
-        self._tb_action_line_nums.setChecked(self.code_editor.line_numbers_visible)
-        self._tb_action_line_nums.triggered.connect(self.toggle_line_numbers)
-        self.toolbar.addAction(self._tb_action_line_nums)
-
-        self.toolbar.addSeparator()
-
-        # 5. Zoom actions
-        zoom_in_text = tr("Zoom In (⌘+)") if sys.platform == "darwin" else tr("Zoom In (Ctrl++)")
-        zoom_in_tip = tr("Increase font size (⌘+)") if sys.platform == "darwin" else tr("Increase font size (Ctrl++)")
-        self._tb_action_zoom_in = QAction(get_app_icon_by_name("viewer-zoom-in", 20), zoom_in_text, self)
-        self._tb_action_zoom_in.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_in_tip))
-        self._tb_action_zoom_in.triggered.connect(self.zoom_in)
-        self.toolbar.addAction(self._tb_action_zoom_in)
-
-        zoom_out_text = tr("Zoom Out (⌘-)") if sys.platform == "darwin" else tr("Zoom Out (Ctrl+-)")
-        zoom_out_tip = tr("Decrease font size (⌘-)") if sys.platform == "darwin" else tr("Decrease font size (Ctrl+-)")
-        self._tb_action_zoom_out = QAction(get_app_icon_by_name("viewer-zoom-out", 20), zoom_out_text, self)
-        self._tb_action_zoom_out.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_out_tip))
-        self._tb_action_zoom_out.triggered.connect(self.zoom_out)
-        self.toolbar.addAction(self._tb_action_zoom_out)
-
-        zoom_reset_text = tr("Reset Zoom (⌘0)") if sys.platform == "darwin" else tr("Reset Zoom (Ctrl+0)")
-        zoom_reset_tip = tr("Reset font size to default (⌘0)") if sys.platform == "darwin" else tr("Reset font size to default (Ctrl+0)")
-        self._tb_action_zoom_reset = QAction(get_app_icon_by_name("editor-zoom-reset", 20), zoom_reset_text, self)
-        self._tb_action_zoom_reset.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_reset_tip))
-        self._tb_action_zoom_reset.triggered.connect(self.zoom_reset)
-        self.toolbar.addAction(self._tb_action_zoom_reset)
+        for index, group in enumerate(self._TOOLBAR_GROUPS):
+            if index:
+                self.toolbar.addSeparator()
+            for attr, icon_name in group:
+                action: QAction = getattr(self, attr)
+                action.setIcon(get_app_icon_by_name(icon_name, 20))
+                self.toolbar.addAction(action)
+                setattr(self, "_tb" + attr, action)  # kept for callers and tests
+        self._apply_toolbar_tooltips()
 
         # Hidden buttons collapse into a rightmost dropdown on narrow windows.
         self._toolbar_overflow = OverflowController(self.toolbar)
+
+    def _apply_toolbar_tooltips(self) -> None:
+        mac = sys.platform == "darwin"
+        tips = {
+            "_action_save": tr("Save file (⌘S)") if mac else tr("Save file (Ctrl+S)"),
+            "_action_save_as": tr("Save file as (⇧⌘S)") if mac else tr("Save file as (Ctrl+Shift+S)"),
+            "_action_reload": tr("Reload / revert from disk (⌘R)") if mac else tr("Reload / revert from disk (Ctrl+R)"),
+            "_action_undo": tr("Undo last edit (⌘Z)") if mac else tr("Undo last edit (Ctrl+Z)"),
+            "_action_redo": tr("Redo last edit (⇧⌘Z)") if mac else tr("Redo last edit (Ctrl+Y)"),
+            "_action_find": tr("Find text (⌘F)") if mac else tr("Find text (Ctrl+F)"),
+            "_action_replace": tr("Find and replace text (⌥⌘F)") if mac else tr("Find and replace text (Ctrl+H)"),
+            "_action_wrap": tr("Toggle Word Wrap (⌥W)") if mac else tr("Toggle Word Wrap (Alt+W)"),
+            "_action_line_nums": tr("Toggle Line Numbers (⌥L)") if mac else tr("Toggle Line Numbers (Alt+L)"),
+            "_action_zoom_in": tr("Increase font size (⌘+)") if mac else tr("Increase font size (Ctrl++)"),
+            "_action_zoom_out": tr("Decrease font size (⌘-)") if mac else tr("Decrease font size (Ctrl+-)"),
+            "_action_zoom_reset": tr("Reset font size to default (⌘0)") if mac else tr("Reset font size to default (Ctrl+0)"),
+        }
+        for attr, tip in tips.items():
+            getattr(self, attr).setToolTip(enhance_tooltip_with_dual_shortcuts(tip))
 
     def _connect_signals(self) -> None:
         """Connect child widget signals to internal handlers."""
@@ -466,6 +423,10 @@ class EditorWindow(QMainWindow):
         self.code_editor.cursorPositionChanged.connect(self._on_cursor_position_changed)
         self.code_editor.textChanged.connect(self._on_text_changed)
         self.code_editor.read_only_changed.connect(self._sync_read_only_actions)
+        self.code_editor.document().modificationChanged.connect(self._on_modification_changed)
+        self.code_editor.undoAvailable.connect(self._sync_edit_availability)
+        self.code_editor.redoAvailable.connect(self._sync_edit_availability)
+        self.code_editor.copyAvailable.connect(self._sync_edit_availability)
 
         # Replace bar signals
         self.replace_bar.search_text_changed.connect(self._on_search_query_changed)
@@ -592,18 +553,25 @@ class EditorWindow(QMainWindow):
                 )
                 return False
 
-            # Detect EOL format
+            # An endian-specific UTF-16/32 codec keeps the BOM as U+FEFF: keep it out
+            # of the editable text and write it back on save.
+            has_bom = _is_explicit_utf16_32(codec_name) and raw.startswith(_UTF16_32_BOMS)
+            if has_bom and content.startswith("\ufeff"):
+                content = content[1:]
+
+            # Detect EOL on the decoded text: raw bytes miss UTF-16/32 line breaks
             eol = "LF"
-            if b"\r\n" in raw:
+            if "\r\n" in content:
                 eol = "CRLF"
-            elif b"\n" in raw:
+            elif "\n" in content:
                 eol = "LF"
-            elif b"\r" in raw:
+            elif "\r" in content:
                 eol = "CR"
 
             self.filepath = abs_path
             self._current_encoding = enc_name
             self._eol_format = eol
+            self._has_bom = has_bom
 
             self.code_editor.setPlainText(content)
             self.code_editor.set_language(abs_path)
@@ -663,6 +631,8 @@ class EditorWindow(QMainWindow):
         codec_name = resolve_codec_name(cur_enc)
         try:
             raw_data = encoded_text.encode(codec_name)
+            if self._has_bom and _is_explicit_utf16_32(codec_name):
+                raw_data = "\ufeff".encode(codec_name) + raw_data
         except UnicodeEncodeError as exc:
             QMessageBox.critical(
                 self,
@@ -685,56 +655,22 @@ class EditorWindow(QMainWindow):
             )
             return False
 
-        # 3. Atomic safe write via tempfile in same directory
-        # If target_path is a symlink, write to the real canonical target to preserve the symlink
-        actual_target = os.path.realpath(target_path) if os.path.islink(target_path) else target_path
-        target_dir = os.path.dirname(actual_target) or "."
-
-        orig_mode: int | None = None
+        # 3. Atomic write: never truncates the old file, keeps a symlink and the
+        # permission bits, and refuses read-only files instead of replacing them.
         try:
-            if os.path.exists(actual_target):
-                orig_mode = os.stat(actual_target).st_mode & 0o777
-        except OSError:  # Mode is optional; the saved file keeps default permissions.
-            pass
-
-        tmp_path: str | None = None
-        try:
-            os.makedirs(target_dir, exist_ok=True)
-            with tempfile.NamedTemporaryFile(
-                dir=target_dir,
-                delete=False,
-                prefix=".tmp_atb_edit_",
-                mode="wb",
-            ) as tmp:
-                tmp_path = tmp.name
-                tmp.write(raw_data)
-                tmp.flush()
-                os.fsync(tmp.fileno())
-
-            # Preserve original permissions (e.g. +x for executables/scripts)
-            if orig_mode is not None:
-                try:
-                    os.chmod(tmp_path, orig_mode)
-                except OSError:  # metadata/preallocation is best-effort; the data itself was written
-                    pass
-            else:
-                try:
-                    current_umask = os.umask(0)
-                    os.umask(current_umask)
-                    os.chmod(tmp_path, 0o666 & ~current_umask)
-                except OSError:  # metadata/preallocation is best-effort; the data itself was written
-                    pass
-
-            os.replace(tmp_path, actual_target)
-        except BaseException as exc:
-            # Clean up temp file if present, whatever the failure was
-            if tmp_path is not None and os.path.exists(tmp_path):
-                try:
-                    os.unlink(tmp_path)
-                except OSError:  # best-effort cleanup; the operation's own result is already reported
-                    pass
-            if not isinstance(exc, OSError):
-                raise
+            atomic_write_bytes(target_path, raw_data)
+        except PermissionError:
+            QMessageBox.critical(
+                self,
+                tr("Save Error"),
+                safe_tr(
+                    "'%s' is read-only or you do not have permission to change it.\n\n"
+                    "Use Save As to save a copy somewhere else.",
+                    os.path.basename(target_path),
+                ),
+            )
+            return False
+        except OSError as exc:
             QMessageBox.critical(
                 self,
                 tr("Save Error"),
@@ -838,6 +774,18 @@ class EditorWindow(QMainWindow):
             "To edit it, extract it to a folder first (Alt+F9)."
         )
 
+    def _sync_edit_availability(self, *_args: object) -> None:
+        """Enable Undo/Redo/Cut/Copy only when the editor can act on them."""
+        if not hasattr(self, "_action_undo"):
+            return
+        doc = self.code_editor.document()
+        editable = not self.code_editor.isReadOnly()
+        has_selection = self.code_editor.textCursor().hasSelection()
+        self._action_undo.setEnabled(editable and doc.isUndoAvailable())
+        self._action_redo.setEnabled(editable and doc.isRedoAvailable())
+        self._action_cut.setEnabled(editable and has_selection)
+        self._action_copy.setEnabled(has_selection)
+
     def _sync_read_only_actions(self, read_only: bool | None = None) -> None:
         """Enable/disable edit and replace actions according to read-only state."""
         is_ro = self.code_editor.isReadOnly() if read_only is None else bool(read_only)
@@ -864,6 +812,8 @@ class EditorWindow(QMainWindow):
             self.replace_bar.replace_input.setEnabled(editable)
             if not editable and self.replace_bar.is_replace_visible:
                 self.replace_bar.replace_widget.hide()
+
+        self._sync_edit_availability()
 
     def indent_selection(self) -> None:
         """Indent selected lines if the editor is writable."""
@@ -966,9 +916,12 @@ class EditorWindow(QMainWindow):
                     matches = [(mapping[m.start()], mapping[m.end()] - mapping[m.start()]) for m in raw_matches]
                 else:
                     matches = [(m.start(), m.end() - m.start()) for m in raw_matches]
-        except re.error:
+        except re.error as exc:
             matches = []
             raw_matches = []
+            pattern_error = str(exc)
+        else:
+            pattern_error = ""
 
         self._search_matches = matches
         self._search_match_objs = raw_matches
@@ -977,6 +930,7 @@ class EditorWindow(QMainWindow):
         if total_count == 0:
             self._current_match_index = -1
             self.replace_bar.set_match_info(0, 0)
+            self.replace_bar.set_pattern_error(pattern_error)
         else:
             # Pick match closest to or at current cursor position
             current_pos = self.code_editor.textCursor().selectionStart()
@@ -1335,7 +1289,41 @@ class EditorWindow(QMainWindow):
         self._set_dirty(True)
 
     def _set_dirty(self, is_dirty: bool) -> None:
-        """Update dirty modification flag and UI indicators."""
+        """Mark the buffer saved (``False``: new baseline) or force it unsaved (``True``)."""
+        if is_dirty:
+            self._force_dirty = True
+        else:
+            self._force_dirty = False
+            self._saved_format = (self._current_encoding, self._eol_format)
+            self._resetting_modified = True
+            try:
+                self.code_editor.document().setModified(False)
+            finally:
+                self._resetting_modified = False
+        self._refresh_dirty()
+
+    def _on_modification_changed(self, modified: bool) -> None:
+        doc = self.code_editor.document()
+        if (
+            not modified
+            and not self._is_loading
+            and not getattr(self, "_resetting_modified", False)
+            and not doc.isUndoAvailable()
+            and not doc.isRedoAvailable()
+        ):
+            # setPlainText() from outside a load: Qt clears the flag and the undo
+            # history, but the text no longer matches the file.
+            doc.setModified(True)
+            return
+        self._refresh_dirty()
+
+    def _refresh_dirty(self) -> None:
+        """Dirty = text differs from the saved state (undo back clears it), or encoding/EOL changed."""
+        is_dirty = (
+            getattr(self, "_force_dirty", False)
+            or self.code_editor.document().isModified()
+            or (self._current_encoding, self._eol_format) != getattr(self, "_saved_format", None)
+        )
         self._is_dirty = is_dirty
         self.status_bar.set_dirty(is_dirty)
         self._update_title()
@@ -1353,8 +1341,6 @@ class EditorWindow(QMainWindow):
         """Handle text modifications in the editor buffer."""
         if self._is_loading:
             return
-        if not self._is_dirty:
-            self._set_dirty(True)
         if not getattr(self, "_in_replace", False):
             self._search_matches_stale = True
             self._edited_since_last_find = True
@@ -1388,14 +1374,14 @@ class EditorWindow(QMainWindow):
         changed = encoding_name != self._current_encoding
         self._current_encoding = encoding_name
         if changed and not self._is_loading:
-            self._set_dirty(True)
+            self._refresh_dirty()
 
     def _on_eol_format_selected(self, eol_code: str) -> None:
         """Handle user selection of EOL format from status bar menu."""
         changed = eol_code != self._eol_format
         self._eol_format = eol_code
         if changed and not self._is_loading:
-            self._set_dirty(True)
+            self._refresh_dirty()
 
     def _show_about_dialog(self) -> None:
         """Show about editor dialog information."""
@@ -1459,6 +1445,7 @@ class EditorWindow(QMainWindow):
                 self._modal_loop.quit()
             if hasattr(self, "code_editor") and self.code_editor is not None:
                 self.code_editor.blockSignals(True)
+                self.code_editor.document().blockSignals(True)
                 self.code_editor.clear()
             self.closed.emit()
             self.deleteLater()
@@ -1555,77 +1542,7 @@ class EditorWindow(QMainWindow):
         # Toolbar
         self.toolbar.setWindowTitle(tr("Editor"))
         if hasattr(self, "_tb_action_save"):
-            save_text = tr("Save (⌘S)") if sys.platform == "darwin" else tr("Save (Ctrl+S)")
-            save_tip = tr("Save file (⌘S)") if sys.platform == "darwin" else tr("Save file (Ctrl+S)")
-            self._tb_action_save.setText(save_text)
-            self._tb_action_save.setIcon(get_app_icon_by_name("document-save", 20))
-            self._tb_action_save.setToolTip(enhance_tooltip_with_dual_shortcuts(save_tip))
-
-            save_as_text = tr("Save As (⇧⌘S)") if sys.platform == "darwin" else tr("Save As (Ctrl+Shift+S)")
-            save_as_tip = tr("Save file as (⇧⌘S)") if sys.platform == "darwin" else tr("Save file as (Ctrl+Shift+S)")
-            self._tb_action_save_as.setText(save_as_text)
-            self._tb_action_save_as.setIcon(get_app_icon_by_name("document-save-as", 20))
-            self._tb_action_save_as.setToolTip(enhance_tooltip_with_dual_shortcuts(save_as_tip))
-
-            reload_text = tr("Reload (⌘R)") if sys.platform == "darwin" else tr("Reload (Ctrl+R)")
-            reload_tip = tr("Reload / revert from disk (⌘R)") if sys.platform == "darwin" else tr("Reload / revert from disk (Ctrl+R)")
-            self._tb_action_reload.setText(reload_text)
-            self._tb_action_reload.setIcon(get_app_icon_by_name("view-refresh", 20))
-            self._tb_action_reload.setToolTip(enhance_tooltip_with_dual_shortcuts(reload_tip))
-
-            undo_text = tr("Undo (⌘Z)") if sys.platform == "darwin" else tr("Undo (Ctrl+Z)")
-            undo_tip = tr("Undo last edit (⌘Z)") if sys.platform == "darwin" else tr("Undo last edit (Ctrl+Z)")
-            self._tb_action_undo.setText(undo_text)
-            self._tb_action_undo.setIcon(get_app_icon_by_name("edit-undo", 20))
-            self._tb_action_undo.setToolTip(enhance_tooltip_with_dual_shortcuts(undo_tip))
-
-            redo_text = tr("Redo (⇧⌘Z)") if sys.platform == "darwin" else tr("Redo (Ctrl+Y)")
-            redo_tip = tr("Redo last edit (⇧⌘Z)") if sys.platform == "darwin" else tr("Redo last edit (Ctrl+Y)")
-            self._tb_action_redo.setText(redo_text)
-            self._tb_action_redo.setIcon(get_app_icon_by_name("edit-redo", 20))
-            self._tb_action_redo.setToolTip(enhance_tooltip_with_dual_shortcuts(redo_tip))
-
-            find_text = tr("Find (⌘F)") if sys.platform == "darwin" else tr("Find (Ctrl+F)")
-            find_tip = tr("Find text (⌘F)") if sys.platform == "darwin" else tr("Find text (Ctrl+F)")
-            self._tb_action_find.setText(find_text)
-            self._tb_action_find.setIcon(get_app_icon_by_name("edit-find", 20))
-            self._tb_action_find.setToolTip(enhance_tooltip_with_dual_shortcuts(find_tip))
-
-            replace_text = tr("Replace (⌥⌘F)") if sys.platform == "darwin" else tr("Replace (Ctrl+H)")
-            replace_tip = tr("Find and replace text (⌥⌘F)") if sys.platform == "darwin" else tr("Find and replace text (Ctrl+H)")
-            self._tb_action_replace.setText(replace_text)
-            self._tb_action_replace.setIcon(get_app_icon_by_name("editor-replace", 20))
-            self._tb_action_replace.setToolTip(enhance_tooltip_with_dual_shortcuts(replace_tip))
-
-            wrap_text = tr("Wrap (⌥W)") if sys.platform == "darwin" else tr("Wrap (Alt+W)")
-            wrap_tip = tr("Toggle Word Wrap (⌥W)") if sys.platform == "darwin" else tr("Toggle Word Wrap (Alt+W)")
-            self._tb_action_wrap.setText(wrap_text)
-            self._tb_action_wrap.setIcon(get_app_icon_by_name("viewer-wrap", 20))
-            self._tb_action_wrap.setToolTip(enhance_tooltip_with_dual_shortcuts(wrap_tip))
-
-            line_nums_text = tr("Line Numbers (⌥L)") if sys.platform == "darwin" else tr("Line Numbers (Alt+L)")
-            line_nums_tip = tr("Toggle Line Numbers (⌥L)") if sys.platform == "darwin" else tr("Toggle Line Numbers (Alt+L)")
-            self._tb_action_line_nums.setText(line_nums_text)
-            self._tb_action_line_nums.setIcon(get_app_icon_by_name("viewer-linenums", 20))
-            self._tb_action_line_nums.setToolTip(enhance_tooltip_with_dual_shortcuts(line_nums_tip))
-
-            zoom_in_text = tr("Zoom In (⌘+)") if sys.platform == "darwin" else tr("Zoom In (Ctrl++)")
-            zoom_in_tip = tr("Increase font size (⌘+)") if sys.platform == "darwin" else tr("Increase font size (Ctrl++)")
-            self._tb_action_zoom_in.setText(zoom_in_text)
-            self._tb_action_zoom_in.setIcon(get_app_icon_by_name("viewer-zoom-in", 20))
-            self._tb_action_zoom_in.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_in_tip))
-
-            zoom_out_text = tr("Zoom Out (⌘-)") if sys.platform == "darwin" else tr("Zoom Out (Ctrl+-)")
-            zoom_out_tip = tr("Decrease font size (⌘-)") if sys.platform == "darwin" else tr("Decrease font size (Ctrl+-)")
-            self._tb_action_zoom_out.setText(zoom_out_text)
-            self._tb_action_zoom_out.setIcon(get_app_icon_by_name("viewer-zoom-out", 20))
-            self._tb_action_zoom_out.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_out_tip))
-
-            zoom_reset_text = tr("Reset Zoom (⌘0)") if sys.platform == "darwin" else tr("Reset Zoom (Ctrl+0)")
-            zoom_reset_tip = tr("Reset font size to default (⌘0)") if sys.platform == "darwin" else tr("Reset font size to default (Ctrl+0)")
-            self._tb_action_zoom_reset.setText(zoom_reset_text)
-            self._tb_action_zoom_reset.setIcon(get_app_icon_by_name("editor-zoom-reset", 20))
-            self._tb_action_zoom_reset.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_reset_tip))
+            self._apply_toolbar_tooltips()
 
         # Child components
         self.replace_bar.retranslate_ui()

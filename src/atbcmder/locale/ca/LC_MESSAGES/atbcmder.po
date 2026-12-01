@@ -15049,15 +15049,11 @@ msgstr "Codificació:"
 msgid "Enter authentication password for %s"
 msgstr "Introduïu la contrasenya d'autenticació per a %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Cerca (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Cerca (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Cerca (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Cerca (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15113,15 +15109,11 @@ msgstr "Sobreescriu el fitxer"
 msgid "Passive mode (PASV)"
 msgstr "Mode passiu (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Refés (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Refés (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Refés (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Refés (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15133,15 +15125,11 @@ msgstr "Refés l'última edició (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Refés l'última edició (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Torna a carregar (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Torna a carregar (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Torna a carregar (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Torna a carregar (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15153,25 +15141,17 @@ msgstr "Torna a carregar / reverteix des del disc (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Torna a carregar / reverteix des del disc (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Substitueix (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Substitueix (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Substitueix (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Substitueix (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Restableix el zoom (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Restableix el zoom (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Restableix el zoom (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Restableix el zoom (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15188,25 +15168,17 @@ msgstr "Restableix la mida de la lletra per defecte (⌘0)"
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Desa (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Desa (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Desa (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Desa (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Anomena i desa (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Anomena i desa (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Anomena i desa (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Anomena i desa (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15251,15 +15223,11 @@ msgstr "El fitxer de sortida no pot ser una de les parts dividides: %s"
 msgid "Timeout:"
 msgstr "Temps d'espera:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Desfés (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Desfés (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Desfés (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Desfés (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15294,25 +15262,17 @@ msgstr ""
 msgid "Verify SSL certificate"
 msgstr "Verifica el certificat SSL"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Apropa (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Apropa (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Apropa (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Apropa (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Allunya (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Allunya (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Allunya (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Allunya (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -16862,3 +16822,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Els vostres canvis encara són oberts a l'editor. Torneu a provar la pujada o deseu una còpia local."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "«%s» és de només lectura o no teniu permís per modificar-lo.\n\nFeu servir Anomena i desa per desar-ne una còpia en un altre lloc."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Expressió regular no vàlida"

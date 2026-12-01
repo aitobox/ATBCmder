@@ -14947,15 +14947,11 @@ msgstr "Kodiranje:"
 msgid "Enter authentication password for %s"
 msgstr "Unesite lozinku za provjeru autentičnosti za %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Pronađi (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Pronađi (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Pronađi (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Pronađi (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15011,15 +15007,11 @@ msgstr "Prebriši datoteku"
 msgid "Passive mode (PASV)"
 msgstr "Pasivni način rada (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Ponovi (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Ponovi (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Ponovi (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Ponovi (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15031,15 +15023,11 @@ msgstr "Ponovi zadnju izmjenu (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Ponovi zadnju izmjenu (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Ponovno učitaj (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Ponovno učitaj (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Ponovno učitaj (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Ponovno učitaj (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15051,25 +15039,17 @@ msgstr "Ponovno učitaj / vrati s diska (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Ponovno učitaj / vrati s diska (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Zamijeni (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Zamijeni (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Zamijeni (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Zamijeni (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Resetiraj zumiranje (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Resetiraj zumiranje (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Resetiraj zumiranje (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Resetiraj zumiranje (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15086,25 +15066,17 @@ msgstr "Vrati zadanu veličinu fonta (⌘0)"
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Spremi (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Spremi (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Spremi (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Spremi (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Spremi kao (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Spremi kao (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Spremi kao (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Spremi kao (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15149,15 +15121,11 @@ msgstr "Izlazna datoteka ne smije biti jedan od podijeljenih dijelova: %s"
 msgid "Timeout:"
 msgstr "Vremensko ograničenje:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Poništi (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Poništi (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Poništi (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Poništi (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15190,25 +15158,17 @@ msgstr "Provjeri SSL/TLS certifikate poslužitelja kod pouzdanih autoriteta"
 msgid "Verify SSL certificate"
 msgstr "Provjeri SSL certifikat"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Povećaj (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Povećaj (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Povećaj (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Povećaj (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Smanji (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Smanji (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Smanji (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Smanji (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -16756,3 +16716,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Vaše su izmjene i dalje otvorene u uređivaču. Ponovite prijenos ili spremite lokalnu kopiju."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "Datoteka „%s” služi samo za čitanje ili je nemate dopuštenje mijenjati.\n\nUpotrijebite Spremi kao da biste kopiju spremili negdje drugdje."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Neispravan regularni izraz"

@@ -14577,15 +14577,11 @@ msgstr "リモートファイルをダウンロード中"
 msgid "Encoding:"
 msgstr "文字コード:"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "検索 (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "検索 (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "検索 (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "検索 (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -14621,15 +14617,11 @@ msgstr "フォントサイズを大きくする (⌘+)"
 msgid "Overwrite File"
 msgstr "ファイルを上書き"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "やり直し (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "やり直し (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "やり直し (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "やり直し (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -14641,15 +14633,11 @@ msgstr "直前の編集をやり直す (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "直前の編集をやり直す (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "再読み込み (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "再読み込み (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "再読み込み (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "再読み込み (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -14661,25 +14649,17 @@ msgstr "ディスクから再読み込み / 元に戻す (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "ディスクから再読み込み / 元に戻す (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "置換 (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "置換 (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "置換 (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "置換 (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "ズームをリセット (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "ズームをリセット (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "ズームをリセット (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "ズームをリセット (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -14691,25 +14671,17 @@ msgstr "フォントサイズをデフォルトに戻す (Ctrl+0)"
 msgid "Reset font size to default (⌘0)"
 msgstr "フォントサイズをデフォルトに戻す (⌘0)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "保存 (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "保存 (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "保存 (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "保存 (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "別名で保存 (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "別名で保存 (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "別名で保存 (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "別名で保存 (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -14743,15 +14715,11 @@ msgstr "カスタムファイルを表示（マスク指定）"
 msgid "The output file must not be one of the split parts: %s"
 msgstr "出力ファイルは分割パーツのいずれかであってはなりません: %s"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "元に戻す (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "元に戻す (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "元に戻す (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "元に戻す (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -14767,25 +14735,17 @@ msgstr "直前の編集を元に戻す (⌘Z)"
 msgid "Uploading Remote File"
 msgstr "リモートファイルをアップロード中"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "拡大 (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "拡大 (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "拡大 (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "拡大 (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "縮小 (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "縮小 (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "縮小 (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "縮小 (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -16296,3 +16256,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "編集内容はエディターに残っています。アップロードを再試行するか、ローカルにコピーを保存してください。"
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "「%s」は読み取り専用か、変更する権限がありません。\n\n「別名で保存」で別の場所にコピーを保存してください。"
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "正規表現が無効です"

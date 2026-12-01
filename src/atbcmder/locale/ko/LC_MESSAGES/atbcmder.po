@@ -14564,15 +14564,11 @@ msgstr "원격 파일 다운로드 중"
 msgid "Encoding:"
 msgstr "인코딩:"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "찾기 (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "찾기 (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "찾기 (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "찾기 (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -14608,15 +14604,11 @@ msgstr "글꼴 크기 늘리기 (⌘+)"
 msgid "Overwrite File"
 msgstr "파일 덮어쓰기"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "다시 실행 (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "다시 실행 (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "다시 실행 (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "다시 실행 (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -14628,15 +14620,11 @@ msgstr "마지막 편집 다시 실행 (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "마지막 편집 다시 실행 (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "다시 불러오기 (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "다시 불러오기 (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "다시 불러오기 (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "다시 불러오기 (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -14648,25 +14636,17 @@ msgstr "디스크에서 다시 불러오기 / 되돌리기 (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "디스크에서 다시 불러오기 / 되돌리기 (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "바꾸기 (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "바꾸기 (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "바꾸기 (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "바꾸기 (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "줌 재설정 (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "줌 재설정 (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "줌 재설정 (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "줌 재설정 (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -14678,25 +14658,17 @@ msgstr "글꼴 크기를 기본값으로 재설정 (Ctrl+0)"
 msgid "Reset font size to default (⌘0)"
 msgstr "글꼴 크기를 기본값으로 재설정 (⌘0)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "저장 (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "저장 (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "저장 (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "저장 (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "다른 이름으로 저장 (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "다른 이름으로 저장 (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "다른 이름으로 저장 (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "다른 이름으로 저장 (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -14730,15 +14702,11 @@ msgstr "사용자 지정 파일 표시(마스크 기준)"
 msgid "The output file must not be one of the split parts: %s"
 msgstr "출력 파일은 분할된 파일 조각 중 하나일 수 없습니다: %s"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "실행 취소 (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "실행 취소 (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "실행 취소 (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "실행 취소 (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -14754,25 +14722,17 @@ msgstr "마지막 편집 실행 취소 (⌘Z)"
 msgid "Uploading Remote File"
 msgstr "원격 파일 업로드 중"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "확대 (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "확대 (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "확대 (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "확대 (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "축소 (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "축소 (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "축소 (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "축소 (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -16283,3 +16243,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "편집 내용은 편집기에 그대로 남아 있습니다. 업로드를 다시 시도하거나 로컬 사본을 저장하세요."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "'%s' 파일은 읽기 전용이거나 변경할 권한이 없습니다.\n\n'다른 이름으로 저장'으로 다른 위치에 사본을 저장하세요."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "잘못된 정규식"

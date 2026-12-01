@@ -49,7 +49,7 @@ class CodeViewerWidget(QPlainTextEdit):
         self._default_font_size: int = self.DEFAULT_FONT_SIZE
         self._left_margin: int = 4
         self._show_caret: bool = True
-        self._auto_copy: bool = True
+        self._auto_copy: bool = False  # opt-in via viewer.auto_copy
         self._max_text_width: int = 1024
 
         # Set default monospace font
@@ -122,7 +122,7 @@ class CodeViewerWidget(QPlainTextEdit):
             self.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             self.setCursorWidth(0)
 
-        self._auto_copy = bool(cfg.get("viewer", "auto_copy", default=True))
+        self._auto_copy = bool(cfg.get("viewer", "auto_copy", default=False))
         self._max_text_width = int(cfg.get("viewer", "max_text_width", default=1024))
 
     def setPlainText(self, text: str) -> None:
@@ -388,7 +388,7 @@ class CodeViewerWidget(QPlainTextEdit):
             self._handle_auto_copy()
 
     def _handle_auto_copy(self) -> None:
-        if getattr(self, "_auto_copy", True) and self.textCursor().hasSelection():
+        if getattr(self, "_auto_copy", False) and self.textCursor().hasSelection():
             text = self.textCursor().selectedText().replace("\u2029", "\n")
             if text:
                 from PySide6.QtWidgets import QApplication

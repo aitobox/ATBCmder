@@ -241,7 +241,7 @@ _DEFAULTS: dict[str, Any] = {
         "max_text_width": 1024,
         "left_margin": 4,
         "show_caret": True,
-        "auto_copy": True,
+        "auto_copy": False,
         "font_name": "Menlo",
         "font_size": 14,
         "image_stretch": False,

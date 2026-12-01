@@ -234,3 +234,48 @@ def test_diff_lossy_side_is_read_only_and_not_saved(qapp, tmp_path: Path) -> Non
         assert left.read_bytes() == original
     finally:
         dlg.close()
+
+
+# --- Editor: UTF-16/32 BOM, EOL detection, read-only targets ---------------
+
+@pytest.mark.parametrize("codec,bom", [
+    ("utf-16-le", b"\xff\xfe"),
+    ("utf-16-be", b"\xfe\xff"),
+    ("utf-32-le", b"\xff\xfe\x00\x00"),
+])
+def test_bom_stays_out_of_text_and_survives_save(tmp_path: Path, qtbot, codec: str, bom: bytes) -> None:
+    original = bom + "line one\r\nline two\r\n".encode(codec)
+    f = tmp_path / "bom.txt"
+    f.write_bytes(original)
+    win = _editor(qtbot, f)
+    assert not win.code_editor.toPlainText().startswith("﻿")
+    assert win.eol_format == "CRLF"  # detected on decoded text, not raw bytes
+    assert win.save_file() is True
+    assert f.read_bytes() == original
+
+
+def test_read_only_file_is_not_overwritten(tmp_path: Path, qtbot, monkeypatch) -> None:
+    f = tmp_path / "locked.txt"
+    f.write_text("keep me\n", encoding="utf-8")
+    f.chmod(0o444)
+    try:
+        win = _editor(qtbot, f)
+        win.code_editor.setPlainText("changed\n")
+        errors: list[str] = []
+        monkeypatch.setattr(editor_window.QMessageBox, "critical", lambda _p, _t, msg, *a, **k: errors.append(msg))
+        assert win.save_file() is False
+        assert errors and "read-only" in errors[0]
+        assert f.read_text(encoding="utf-8") == "keep me\n"
+        assert oct(f.stat().st_mode & 0o777) == oct(0o444)
+    finally:
+        f.chmod(0o644)
+
+
+def test_save_preserves_executable_bit(tmp_path: Path, qtbot) -> None:
+    f = tmp_path / "run.sh"
+    f.write_text("#!/bin/sh\n", encoding="utf-8")
+    f.chmod(0o755)
+    win = _editor(qtbot, f)
+    win.code_editor.setPlainText("#!/bin/sh\necho hi\n")
+    assert win.save_file() is True
+    assert f.stat().st_mode & 0o777 == 0o755

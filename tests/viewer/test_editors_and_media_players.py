@@ -276,9 +276,9 @@ def test_editor_tab_shortcut_does_not_hijack_replace_bar_focus(qtbot, tmp_path: 
     qtbot.waitExposed(win)
 
     try:
-        assert win._action_indent.shortcutContext() == Qt.ShortcutContext.WidgetShortcut
-        assert win._action_unindent.shortcutContext() == Qt.ShortcutContext.WidgetShortcut
-        assert win._action_indent in win.code_editor.actions()
+        # Tab is handled by CodeEditorWidget.keyPressEvent, never by a shortcut action.
+        assert win._action_indent.shortcut().isEmpty()
+        assert win._action_unindent.shortcut().isEmpty()
 
         win.show_replace()
         QApplication.processEvents()

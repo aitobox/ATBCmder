@@ -268,7 +268,7 @@
     <max_text_width Value="1024"/>
     <left_margin Value="4"/>
     <show_caret Value="true"/>
-    <auto_copy Value="true"/>
+    <auto_copy Value="false"/>
     <font_name Value="Menlo"/>
     <font_size Value="14"/>
     <image_stretch Value="false"/>

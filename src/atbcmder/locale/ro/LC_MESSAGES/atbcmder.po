@@ -15029,15 +15029,11 @@ msgstr "Codificare:"
 msgid "Enter authentication password for %s"
 msgstr "Introduceți parola de autentificare pentru %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Găsire (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Găsire (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Găsire (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Găsire (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15093,15 +15089,11 @@ msgstr "Suprascriere fișier"
 msgid "Passive mode (PASV)"
 msgstr "Mod pasiv (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Refacere (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Refacere (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Refacere (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Refacere (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15113,15 +15105,11 @@ msgstr "Refă ultima editare (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Refă ultima editare (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Reîncărcare (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Reîncărcare (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Reîncărcare (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Reîncărcare (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15133,25 +15121,17 @@ msgstr "Reîncărcare / revenire de pe disc (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Reîncărcare / revenire de pe disc (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Înlocuire (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Înlocuire (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Înlocuire (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Înlocuire (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Resetare zoom (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Resetare zoom (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Resetare zoom (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Resetare zoom (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15168,25 +15148,17 @@ msgstr "Resetare dimensiune font la implicit (⌘0)"
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Salvare (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Salvare (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Salvare (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Salvare (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Salvare ca (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Salvare ca (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Salvare ca (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Salvare ca (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15233,15 +15205,11 @@ msgstr ""
 msgid "Timeout:"
 msgstr "Timp de expirare:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Anulare (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Anulare (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Anulare (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Anulare (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15276,25 +15244,17 @@ msgstr ""
 msgid "Verify SSL certificate"
 msgstr "Verificare certificat SSL"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Mărire (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Mărire (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Mărire (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Mărire (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Micșorare (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Micșorare (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Micșorare (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Micșorare (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -16843,3 +16803,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Modificările sunt încă deschise în editor. Reîncercați încărcarea sau salvați o copie locală."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "„%s” este doar pentru citire sau nu aveți permisiunea de a-l modifica.\n\nFolosiți Salvare ca pentru a salva o copie în altă parte."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Expresie regulată nevalidă"

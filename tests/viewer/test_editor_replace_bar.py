@@ -174,3 +174,17 @@ def test_editor_replace_bar_keyboard_shortcuts(qtbot) -> None:
     with qtbot.waitSignal(bar.closed):
         qtbot.keyClick(bar.search_input, Qt.Key.Key_Escape)
     assert bar.isVisible() is False
+
+
+def test_invalid_regex_is_reported_in_match_counter(qtbot) -> None:
+    from atbcmder.ui.editor.window import EditorWindow
+    win = EditorWindow("")
+    qtbot.addWidget(win)
+    win.code_editor.setPlainText("abc")
+    win.replace_bar.is_regex = True
+    win.replace_bar.search_text = "a(("
+    win._update_search_matches(move_cursor=False)
+    assert win.replace_bar.match_label.toolTip()  # the re.error message
+    win.replace_bar.search_text = "a"
+    win._update_search_matches(move_cursor=False)
+    assert win.replace_bar.match_label.toolTip() == ""

@@ -14892,15 +14892,11 @@ msgstr "Koding:"
 msgid "Enter authentication password for %s"
 msgstr "Skriv inn autentiseringspassord for %s"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Finn (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Finn (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Finn (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Finn (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -14956,15 +14952,11 @@ msgstr "Overskriv fil"
 msgid "Passive mode (PASV)"
 msgstr "Passiv modus (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Gjenta (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Gjenta (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Gjenta (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Gjenta (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -14976,15 +14968,11 @@ msgstr "Gjenta siste redigering (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Gjenta siste redigering (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Last inn på nytt (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Last inn på nytt (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Last inn på nytt (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Last inn på nytt (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -14996,25 +14984,17 @@ msgstr "Last inn på nytt / tilbakestill fra disk (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Last inn på nytt / tilbakestill fra disk (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Erstatt (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Erstatt (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Erstatt (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Erstatt (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Tilbakestill zoom (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Tilbakestill zoom (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Tilbakestill zoom (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Tilbakestill zoom (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15031,25 +15011,17 @@ msgstr "Tilbakestill skriftstørrelse til standard (⌘0)"
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Lagre (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Lagre (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Lagre (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Lagre (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Lagre som (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Lagre som (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Lagre som (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Lagre som (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15094,15 +15066,11 @@ msgstr "Utdatafilen kan ikke være en av de delte delene: %s"
 msgid "Timeout:"
 msgstr "Tidsavbrudd:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Angre (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Angre (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Angre (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Angre (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15135,25 +15103,17 @@ msgstr ""
 msgid "Verify SSL certificate"
 msgstr "Bekreft SSL-sertifikat"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Zoom inn (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Zoom inn (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Zoom inn (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Zoom inn (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Zoom ut (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Zoom ut (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Zoom ut (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Zoom ut (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -16696,3 +16656,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Endringene dine er fortsatt åpne i redigeringsprogrammet. Prøv å laste opp igjen, eller lagre en lokal kopi."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "«%s» er skrivebeskyttet, eller du har ikke tillatelse til å endre den.\n\nBruk Lagre som for å lagre en kopi et annet sted."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Ugyldig regulært uttrykk"

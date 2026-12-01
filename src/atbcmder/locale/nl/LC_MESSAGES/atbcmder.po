@@ -15029,15 +15029,11 @@ msgstr "Extern bestand downloaden"
 msgid "Encoding:"
 msgstr "Codering:"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Zoeken (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Zoeken (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Zoeken (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Zoeken (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15073,15 +15069,11 @@ msgstr "Lettergrootte vergroten (⌘+)"
 msgid "Overwrite File"
 msgstr "Bestand overschrijven"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Opnieuw (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Opnieuw (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Opnieuw (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Opnieuw (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15093,15 +15085,11 @@ msgstr "Laatste bewerking opnieuw uitvoeren (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Laatste bewerking opnieuw uitvoeren (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Herladen (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Herladen (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Herladen (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Herladen (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15113,25 +15101,17 @@ msgstr "Herladen / terugzetten vanaf schijf (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Herladen / terugzetten vanaf schijf (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Vervangen (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Vervangen (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Vervangen (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Vervangen (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Zoom opnieuw instellen (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Zoom opnieuw instellen (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Zoom opnieuw instellen (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Zoom opnieuw instellen (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15143,25 +15123,17 @@ msgstr "Lettergrootte herstellen naar standaard (Ctrl+0)"
 msgid "Reset font size to default (⌘0)"
 msgstr "Lettergrootte herstellen naar standaard (⌘0)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Opslaan (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Opslaan (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Opslaan (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Opslaan (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Opslaan als (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Opslaan als (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Opslaan als (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Opslaan als (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15195,15 +15167,11 @@ msgstr "Aangepaste bestanden tonen (op masker)"
 msgid "The output file must not be one of the split parts: %s"
 msgstr "Het uitvoerbestand mag geen van de gesplitste delen zijn: %s"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Ongedaan maken (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Ongedaan maken (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Ongedaan maken (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Ongedaan maken (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15219,25 +15187,17 @@ msgstr "Laatste bewerking ongedaan maken (⌘Z)"
 msgid "Uploading Remote File"
 msgstr "Extern bestand uploaden"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Inzoomen (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Inzoomen (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Inzoomen (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Inzoomen (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Uitzoomen (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Uitzoomen (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Uitzoomen (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Uitzoomen (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -16781,3 +16741,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Uw wijzigingen staan nog open in de editor. Probeer opnieuw te uploaden of sla een lokale kopie op."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "'%s' is alleen-lezen of u hebt geen toestemming om het te wijzigen.\n\nGebruik Opslaan als om een kopie ergens anders op te slaan."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Ongeldige reguliere expressie"

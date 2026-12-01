@@ -14947,15 +14947,11 @@ msgstr "Kodlama:"
 msgid "Enter authentication password for %s"
 msgstr "%s için kimlik doğrulama parolasını girin"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Bul (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Bul (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Bul (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Bul (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15011,15 +15007,11 @@ msgstr "Dosyanın Üzerine Yaz"
 msgid "Passive mode (PASV)"
 msgstr "Pasif mod (PASV)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Yinele (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Yinele (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Yinele (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Yinele (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15031,15 +15023,11 @@ msgstr "Son düzenlemeyi yinele (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Son düzenlemeyi yinele (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Yeniden yükle (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Yeniden yükle (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Yeniden yükle (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Yeniden yükle (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15051,25 +15039,17 @@ msgstr "Yeniden yükle / diskten geri al (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Yeniden yükle / diskten geri al (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Değiştir (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Değiştir (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Değiştir (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Değiştir (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Yakınlaştırmayı Sıfırla (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Yakınlaştırmayı Sıfırla (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Yakınlaştırmayı Sıfırla (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Yakınlaştırmayı Sıfırla (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15086,25 +15066,17 @@ msgstr "Yazı tipi boyutunu varsayılana sıfırla (⌘0)"
 msgid "SSL/TLS:"
 msgstr "SSL/TLS:"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Kaydet (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Kaydet (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Kaydet (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Kaydet (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Farklı Kaydet (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Farklı Kaydet (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Farklı Kaydet (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Farklı Kaydet (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15149,15 +15121,11 @@ msgstr "Çıktı dosyası bölünmüş parçalardan biri olmamalıdır: %s"
 msgid "Timeout:"
 msgstr "Zaman aşımı:"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Geri al (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Geri al (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Geri al (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Geri al (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15190,25 +15158,17 @@ msgstr "Sunucu SSL/TLS sertifikalarını güvenilir makamlara göre doğrula"
 msgid "Verify SSL certificate"
 msgstr "SSL sertifikasını doğrula"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Yakınlaştır (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Yakınlaştır (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Yakınlaştır (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Yakınlaştır (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Uzaklaştır (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Uzaklaştır (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Uzaklaştır (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Uzaklaştır (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
@@ -16757,3 +16717,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Değişiklikleriniz düzenleyicide açık duruyor. Yüklemeyi yeniden deneyin veya yerel bir kopya kaydedin."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "'%s' salt okunur veya değiştirme izniniz yok.\n\nBaşka bir yere kopya kaydetmek için Farklı Kaydet'i kullanın."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Geçersiz düzenli ifade"

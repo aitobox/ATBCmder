@@ -15021,15 +15021,11 @@ msgstr "Загрузка удалённого файла"
 msgid "Encoding:"
 msgstr "Кодировка:"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Найти (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Найти (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Найти (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Найти (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15065,15 +15061,11 @@ msgstr "Увеличить размер шрифта (⌘+)"
 msgid "Overwrite File"
 msgstr "Перезаписать файл"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Повторить (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Повторить (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Повторить (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Повторить (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15085,15 +15077,11 @@ msgstr "Повторить последнее действие (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Повторить последнее действие (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Перезагрузить (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Перезагрузить (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Перезагрузить (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Перезагрузить (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15105,25 +15093,17 @@ msgstr "Перезагрузить / восстановить с диска (Ctr
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Перезагрузить / восстановить с диска (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Заменить (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Заменить (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Заменить (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Заменить (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Сбросить масштаб (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Сбросить масштаб (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Сбросить масштаб (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Сбросить масштаб (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15135,25 +15115,17 @@ msgstr "Сбросить размер шрифта по умолчанию (Ctrl
 msgid "Reset font size to default (⌘0)"
 msgstr "Сбросить размер шрифта по умолчанию (⌘0)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Сохранить (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Сохранить (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Сохранить (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Сохранить (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Сохранить как (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Сохранить как (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Сохранить как (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Сохранить как (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15187,15 +15159,11 @@ msgstr "Показать выбранные файлы (по маске)"
 msgid "The output file must not be one of the split parts: %s"
 msgstr "Выходной файл не должен быть одной из разделённых частей: %s"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Отменить (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Отменить (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Отменить (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Отменить (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15211,25 +15179,17 @@ msgstr "Отменить последнее действие (⌘Z)"
 msgid "Uploading Remote File"
 msgstr "Отправка удалённого файла"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Увеличить (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Увеличить (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Увеличить (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Увеличить (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Уменьшить (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Уменьшить (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Уменьшить (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Уменьшить (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -16768,3 +16728,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Ваши правки по-прежнему открыты в редакторе. Повторите отправку или сохраните локальную копию."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "Файл «%s» доступен только для чтения или у вас нет прав на его изменение.\n\nИспользуйте «Сохранить как», чтобы сохранить копию в другом месте."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Недопустимое регулярное выражение"

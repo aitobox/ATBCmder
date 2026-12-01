@@ -15005,15 +15005,11 @@ msgstr "Pobieranie pliku zdalnego"
 msgid "Encoding:"
 msgstr "Kodowanie:"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (Ctrl+F)"
-msgstr "Znajdź (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "Znajdź (Ctrl+F)"
 
-#: src/atbcmder/ui/editor/window.py:376
-#: src/atbcmder/ui/editor/window.py:1359
-msgid "Find (⌘F)"
-msgstr "Znajdź (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "Znajdź (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
@@ -15049,15 +15045,11 @@ msgstr "Zwiększ rozmiar czcionki (⌘+)"
 msgid "Overwrite File"
 msgstr "Zastąp plik"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (Ctrl+Y)"
-msgstr "Powtórz (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "Powtórz (Ctrl+Y)"
 
-#: src/atbcmder/ui/editor/window.py:366
-#: src/atbcmder/ui/editor/window.py:1353
-msgid "Redo (⇧⌘Z)"
-msgstr "Powtórz (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "Powtórz (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
@@ -15069,15 +15061,11 @@ msgstr "Powtórz ostatnią zmianę (Ctrl+Y)"
 msgid "Redo last edit (⇧⌘Z)"
 msgstr "Powtórz ostatnią zmianę (⇧⌘Z)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (Ctrl+R)"
-msgstr "Załaduj ponownie (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "Załaduj ponownie (Ctrl+R)"
 
-#: src/atbcmder/ui/editor/window.py:349
-#: src/atbcmder/ui/editor/window.py:1341
-msgid "Reload (⌘R)"
-msgstr "Załaduj ponownie (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "Załaduj ponownie (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
@@ -15089,25 +15077,17 @@ msgstr "Załaduj ponownie / przywróć z dysku (Ctrl+R)"
 msgid "Reload / revert from disk (⌘R)"
 msgstr "Załaduj ponownie / przywróć z dysku (⌘R)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (Ctrl+H)"
-msgstr "Zamień (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "Zamień (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:383
-#: src/atbcmder/ui/editor/window.py:1365
-msgid "Replace (⌥⌘F)"
-msgstr "Zamień (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "Zamień (⌥⌘F)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "Resetuj powiększenie (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "Resetuj powiększenie (Ctrl+0)"
 
-#: src/atbcmder/ui/editor/window.py:428
-#: src/atbcmder/ui/editor/window.py:1395
-msgid "Reset Zoom (⌘0)"
-msgstr "Resetuj powiększenie (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "Resetuj powiększenie (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
@@ -15119,25 +15099,17 @@ msgstr "Przywróć domyślny rozmiar czcionki (Ctrl+0)"
 msgid "Reset font size to default (⌘0)"
 msgstr "Przywróć domyślny rozmiar czcionki (⌘0)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (Ctrl+S)"
-msgstr "Zachowaj (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "Zachowaj (Ctrl+S)"
 
-#: src/atbcmder/ui/editor/window.py:335
-#: src/atbcmder/ui/editor/window.py:1329
-msgid "Save (⌘S)"
-msgstr "Zachowaj (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "Zachowaj (⌘S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "Zapisz jako (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "Zapisz jako (Ctrl+Shift+S)"
 
-#: src/atbcmder/ui/editor/window.py:342
-#: src/atbcmder/ui/editor/window.py:1335
-msgid "Save As (⇧⌘S)"
-msgstr "Zapisz jako (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "Zapisz jako (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
@@ -15171,15 +15143,11 @@ msgstr "Pokaż wybrane pliki (według maski)"
 msgid "The output file must not be one of the split parts: %s"
 msgstr "Plik wyjściowy nie może być jedną z podzielonych części: %s"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (Ctrl+Z)"
-msgstr "Cofnij (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "Cofnij (Ctrl+Z)"
 
-#: src/atbcmder/ui/editor/window.py:359
-#: src/atbcmder/ui/editor/window.py:1347
-msgid "Undo (⌘Z)"
-msgstr "Cofnij (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "Cofnij (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
@@ -15195,25 +15163,17 @@ msgstr "Cofnij ostatnią zmianę (⌘Z)"
 msgid "Uploading Remote File"
 msgstr "Wysyłanie pliku zdalnego"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (Ctrl++)"
-msgstr "Powiększ (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "Powiększ (Ctrl++)"
 
-#: src/atbcmder/ui/editor/window.py:414
-#: src/atbcmder/ui/editor/window.py:1383
-msgid "Zoom In (⌘+)"
-msgstr "Powiększ (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "Powiększ (⌘+)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (Ctrl+-)"
-msgstr "Pomniejsz (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "Pomniejsz (Ctrl+-)"
 
-#: src/atbcmder/ui/editor/window.py:421
-#: src/atbcmder/ui/editor/window.py:1389
-msgid "Zoom Out (⌘-)"
-msgstr "Pomniejsz (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "Pomniejsz (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -16756,3 +16716,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "Twoje zmiany są nadal otwarte w edytorze. Ponów wysyłanie lub zapisz kopię lokalną."
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "Plik „%s” jest tylko do odczytu lub nie masz uprawnień do jego zmiany.\n\nUżyj „Zapisz jako”, aby zapisać kopię w innym miejscu."
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "Nieprawidłowe wyrażenie regularne"

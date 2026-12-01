@@ -134,7 +134,7 @@ class ViewerPage(BaseOptionsPage):
         self._maxwidth_spin.setValue(cfg.get("viewer", "max_text_width", default=1024))
         self._margin_spin.setValue(cfg.get("viewer", "left_margin", default=4))
         self._caret_check.setChecked(cfg.get("viewer", "show_caret", default=True))
-        self._autocopy_check.setChecked(cfg.get("viewer", "auto_copy", default=True))
+        self._autocopy_check.setChecked(cfg.get("viewer", "auto_copy", default=False))
 
         self._stretch_check.setChecked(cfg.get("viewer", "image_stretch", default=False))
         self._stretch_large_check.setChecked(cfg.get("viewer", "image_stretch_only_large", default=True))

@@ -5468,11 +5468,11 @@ msgstr "查找下一个(&N)"
 msgid "Find &Previous"
 msgstr "查找上一个(&P)"
 
-msgid "Find (Ctrl+F)"
-msgstr "查找 (Ctrl+F)"
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "查找 (Ctrl+F)"
 
-msgid "Find (⌘F)"
-msgstr "查找 (⌘F)"
+#~ msgid "Find (⌘F)"
+#~ msgstr "查找 (⌘F)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:212
 msgid "Find Duplicate Files"
@@ -9455,11 +9455,11 @@ msgstr "红色"
 msgid "Redo"
 msgstr "重做"
 
-msgid "Redo (Ctrl+Y)"
-msgstr "重做 (Ctrl+Y)"
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "重做 (Ctrl+Y)"
 
-msgid "Redo (⇧⌘Z)"
-msgstr "重做 (⇧⌘Z)"
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "重做 (⇧⌘Z)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
@@ -9549,11 +9549,11 @@ msgstr "发行说明(&N)"
 msgid "Reload"
 msgstr "重新加载"
 
-msgid "Reload (Ctrl+R)"
-msgstr "重新加载 (Ctrl+R)"
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "重新加载 (Ctrl+R)"
 
-msgid "Reload (⌘R)"
-msgstr "重新加载 (⌘R)"
+#~ msgid "Reload (⌘R)"
+#~ msgstr "重新加载 (⌘R)"
 
 msgid "Reload / revert from disk (Ctrl+R)"
 msgstr "重新从磁盘加载 / 还原 (Ctrl+R)"
@@ -9713,11 +9713,11 @@ msgstr "打包时重复密码"
 msgid "Replace"
 msgstr "替换"
 
-msgid "Replace (Ctrl+H)"
-msgstr "替换 (Ctrl+H)"
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "替换 (Ctrl+H)"
 
-msgid "Replace (⌥⌘F)"
-msgstr "替换 (⌥⌘F)"
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "替换 (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/replace_bar.py:136
 #: src/atbcmder/ui/editor/replace_bar.py:296
@@ -9771,11 +9771,11 @@ msgstr "恢复默认"
 msgid "Reset Zoom"
 msgstr "重置缩放"
 
-msgid "Reset Zoom (Ctrl+0)"
-msgstr "重置缩放 (Ctrl+0)"
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "重置缩放 (Ctrl+0)"
 
-msgid "Reset Zoom (⌘0)"
-msgstr "重置缩放 (⌘0)"
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "重置缩放 (⌘0)"
 
 msgid "Reset font size to default (Ctrl+0)"
 msgstr "重置字号为默认大小 (Ctrl+0)"
@@ -10087,11 +10087,11 @@ msgstr "全部保存"
 msgid "Save &As..."
 msgstr "另存为(&A)..."
 
-msgid "Save (Ctrl+S)"
-msgstr "保存 (Ctrl+S)"
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "保存 (Ctrl+S)"
 
-msgid "Save (⌘S)"
-msgstr "保存 (⌘S)"
+#~ msgid "Save (⌘S)"
+#~ msgstr "保存 (⌘S)"
 
 msgid "Save All"
 msgstr "全部保存"
@@ -10108,11 +10108,11 @@ msgstr "保存压缩包"
 msgid "Save As"
 msgstr "另存为"
 
-msgid "Save As (Ctrl+Shift+S)"
-msgstr "另存为 (Ctrl+Shift+S)"
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "另存为 (Ctrl+Shift+S)"
 
-msgid "Save As (⇧⌘S)"
-msgstr "另存为 (⇧⌘S)"
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "另存为 (⇧⌘S)"
 
 msgid "Save Attachment"
 msgstr "保存附件"
@@ -13140,11 +13140,11 @@ msgstr "无法显示演示文稿。"
 msgid "Undo"
 msgstr "撤销"
 
-msgid "Undo (Ctrl+Z)"
-msgstr "撤销 (Ctrl+Z)"
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "撤销 (Ctrl+Z)"
 
-msgid "Undo (⌘Z)"
-msgstr "撤销 (⌘Z)"
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "撤销 (⌘Z)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
@@ -13925,11 +13925,11 @@ msgstr "缩小(&O)"
 msgid "Zoom In"
 msgstr "放大"
 
-msgid "Zoom In (Ctrl++)"
-msgstr "放大 (Ctrl++)"
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "放大 (Ctrl++)"
 
-msgid "Zoom In (⌘+)"
-msgstr "放大 (⌘+)"
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "放大 (⌘+)"
 
 #: src/atbcmder/ui/image_viewer.py:128 src/atbcmder/ui/image_viewer.py:410
 #: src/atbcmder/ui/options/page_hotkeys.py:504
@@ -13938,11 +13938,11 @@ msgstr "放大 (⌘+)"
 msgid "Zoom Out"
 msgstr "缩小"
 
-msgid "Zoom Out (Ctrl+-)"
-msgstr "缩小 (Ctrl+-)"
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "缩小 (Ctrl+-)"
 
-msgid "Zoom Out (⌘-)"
-msgstr "缩小 (⌘-)"
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "缩小 (⌘-)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:205
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
@@ -16257,3 +16257,13 @@ msgid ""
 "Your edits are still open in the editor. Retry the upload or sav"
 "e a local copy."
 msgstr "你的修改仍保留在编辑器中。可以重试上传，或另存一份本地副本。"
+
+#: src/atbcmder/ui/editor/window.py:666
+msgid ""
+"'%s' is read-only or you do not have permission to change it.\n"
+"\nUse Save As to save a copy somewhere else."
+msgstr "“%s”为只读文件，或你没有修改它的权限。\n\n请使用“另存为”将副本保存到其他位置。"
+
+#: src/atbcmder/ui/editor/replace_bar.py:266
+msgid "Invalid regex"
+msgstr "正则表达式无效"

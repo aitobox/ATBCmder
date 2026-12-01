@@ -913,12 +913,60 @@ ROWS: dict[str, tuple[str, ...]] = {
 }
 
 
+# #366 — F4 text editor
+MSGIDS_366: tuple[str, ...] = (
+    "Invalid regex",
+    "'%s' is read-only or you do not have permission to change it.\n\nUse Save As to save a copy somewhere else.",
+)
+
+ROWS_366: dict[str, tuple[str, ...]] = {
+    "zh_CN": ("正则表达式无效", "“%s”为只读文件，或你没有修改它的权限。\n\n请使用“另存为”将副本保存到其他位置。"),
+    "zh_TW": ("規則運算式無效", "「%s」為唯讀檔案，或你沒有修改它的權限。\n\n請使用「另存新檔」將副本儲存到其他位置。"),
+    "ja": ("正規表現が無効です", "「%s」は読み取り専用か、変更する権限がありません。\n\n「別名で保存」で別の場所にコピーを保存してください。"),
+    "ko": ("잘못된 정규식", "'%s' 파일은 읽기 전용이거나 변경할 권한이 없습니다.\n\n'다른 이름으로 저장'으로 다른 위치에 사본을 저장하세요."),
+    "de": ("Ungültiger regulärer Ausdruck", "„%s“ ist schreibgeschützt oder Sie dürfen die Datei nicht ändern.\n\nSpeichern Sie mit „Speichern unter“ eine Kopie an einem anderen Ort."),
+    "fr": ("Expression régulière non valide", "« %s » est en lecture seule ou vous n'avez pas le droit de le modifier.\n\nUtilisez Enregistrer sous pour enregistrer une copie ailleurs."),
+    "es": ("Expresión regular no válida", "«%s» es de solo lectura o no tiene permiso para modificarlo.\n\nUse Guardar como para guardar una copia en otra ubicación."),
+    "it": ("Espressione regolare non valida", "«%s» è di sola lettura o non hai il permesso di modificarlo.\n\nUsa Salva con nome per salvarne una copia altrove."),
+    "pt": ("Expressão regular inválida", "\"%s\" é só de leitura ou não tem permissão para o alterar.\n\nUse Guardar como para guardar uma cópia noutro local."),
+    "pt_BR": ("Expressão regular inválida", "\"%s\" é somente leitura ou você não tem permissão para alterá-lo.\n\nUse Salvar como para salvar uma cópia em outro local."),
+    "nl": ("Ongeldige reguliere expressie", "'%s' is alleen-lezen of u hebt geen toestemming om het te wijzigen.\n\nGebruik Opslaan als om een kopie ergens anders op te slaan."),
+    "ru": ("Недопустимое регулярное выражение", "Файл «%s» доступен только для чтения или у вас нет прав на его изменение.\n\nИспользуйте «Сохранить как», чтобы сохранить копию в другом месте."),
+    "uk": ("Неправильний регулярний вираз", "Файл «%s» лише для читання або у вас немає прав на його зміну.\n\nСкористайтеся «Зберегти як», щоб зберегти копію в іншому місці."),
+    "be": ("Няправільны рэгулярны выраз", "Файл «%s» даступны толькі для чытання або ў вас няма правоў на яго змяненне.\n\nСкарыстайцеся «Захаваць як», каб захаваць копію ў іншым месцы."),
+    "bg": ("Невалиден регулярен израз", "„%s“ е само за четене или нямате права да го променяте.\n\nИзползвайте „Запазване като“, за да запазите копие на друго място."),
+    "pl": ("Nieprawidłowe wyrażenie regularne", "Plik „%s” jest tylko do odczytu lub nie masz uprawnień do jego zmiany.\n\nUżyj „Zapisz jako”, aby zapisać kopię w innym miejscu."),
+    "cs": ("Neplatný regulární výraz", "Soubor „%s“ je jen pro čtení nebo nemáte oprávnění jej měnit.\n\nPomocí „Uložit jako“ uložte kopii jinam."),
+    "sk": ("Neplatný regulárny výraz", "Súbor „%s“ je len na čítanie alebo nemáte oprávnenie ho meniť.\n\nPomocou „Uložiť ako“ uložte kópiu inam."),
+    "sl": ("Neveljaven regularni izraz", "Datoteka »%s« je samo za branje ali nimate dovoljenja za spreminjanje.\n\nZ ukazom Shrani kot shranite kopijo drugam."),
+    "hr": ("Neispravan regularni izraz", "Datoteka „%s” služi samo za čitanje ili je nemate dopuštenje mijenjati.\n\nUpotrijebite Spremi kao da biste kopiju spremili negdje drugdje."),
+    "sr": ("Неисправан регуларни израз", "Датотека „%s” је само за читање или немате дозволу да је мењате.\n\nКористите „Сачувај као” да бисте копију сачували негде другде."),
+    "sr@latin": ("Neispravan regularni izraz", "Datoteka „%s” je samo za čitanje ili nemate dozvolu da je menjate.\n\nKoristite „Sačuvaj kao” da biste kopiju sačuvali negde drugde."),
+    "hu": ("Érvénytelen reguláris kifejezés", "A(z) „%s” csak olvasható, vagy nincs jogosultsága a módosításához.\n\nA Mentés másként paranccsal mentsen másolatot máshová."),
+    "ro": ("Expresie regulată nevalidă", "„%s” este doar pentru citire sau nu aveți permisiunea de a-l modifica.\n\nFolosiți Salvare ca pentru a salva o copie în altă parte."),
+    "tr": ("Geçersiz düzenli ifade", "'%s' salt okunur veya değiştirme izniniz yok.\n\nBaşka bir yere kopya kaydetmek için Farklı Kaydet'i kullanın."),
+    "el": ("Μη έγκυρη κανονική έκφραση", "Το «%s» είναι μόνο για ανάγνωση ή δεν έχετε δικαίωμα να το αλλάξετε.\n\nΧρησιμοποιήστε την Αποθήκευση ως για να αποθηκεύσετε ένα αντίγραφο αλλού."),
+    "da": ("Ugyldigt regulært udtryk", "\"%s\" er skrivebeskyttet, eller du har ikke tilladelse til at ændre den.\n\nBrug Gem som for at gemme en kopi et andet sted."),
+    "nb": ("Ugyldig regulært uttrykk", "«%s» er skrivebeskyttet, eller du har ikke tillatelse til å endre den.\n\nBruk Lagre som for å lagre en kopi et annet sted."),
+    "nn": ("Ugyldig regulært uttrykk", "«%s» er skriveverna, eller du har ikkje løyve til å endre ho.\n\nBruk Lagra som for å lagra ein kopi ein annan stad."),
+    "ca": ("Expressió regular no vàlida", "«%s» és de només lectura o no teniu permís per modificar-lo.\n\nFeu servir Anomena i desa per desar-ne una còpia en un altre lloc."),
+    "ar": ("تعبير نمطي غير صالح", "الملف \"%s\" للقراءة فقط أو ليس لديك إذن بتغييره.\n\nاستخدم \"حفظ باسم\" لحفظ نسخة في مكان آخر."),
+}
+
+BATCHES: tuple[tuple[tuple[str, ...], dict[str, tuple[str, ...]]], ...] = (
+    (MSGIDS, ROWS),
+    (MSGIDS_366, ROWS_366),
+)
+
+
 def apply(locale_dir: Path = Path("src/atbcmder/locale")) -> None:
     """Fill the empty msgstrs of these messages in each catalog and recompile its .mo."""
     from scripts.compile_mo import compile_po_to_mo
 
-    for language, row in ROWS.items():
-        messages = dict(zip(MSGIDS, row, strict=True))
+    for language in ROWS:
+        messages: dict[str, str] = {}
+        for msgids, rows in BATCHES:
+            messages.update(zip(msgids, rows[language], strict=True))
         po_path = locale_dir / language / "LC_MESSAGES" / "atbcmder.po"
         text = po_path.read_text(encoding="utf-8")
 

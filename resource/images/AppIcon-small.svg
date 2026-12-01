@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!--
+    ATBCmder application icon, small-size variant for the 16px, 16@2x and 32px slots.
+    Nearly full-bleed baseplate without a shadow, thicker strokes, and no divider
+    segments: only the window frame and the bidirectional transfer arrow remain.
+  -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#plate)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="176" y="208" width="672" height="608" rx="96" stroke-width="96"/>
+    <g stroke-width="88">
+      <path d="M320 412 H704 M640 348 L704 412 L640 476"/>
+      <path d="M704 612 H320 M384 548 L320 612 L384 676"/>
+    </g>
+  </g>
+</svg>

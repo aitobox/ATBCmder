@@ -460,3 +460,58 @@ def test_code_editor_cursor_visibility_and_width(qtbot):
     assert editor.cursorWidth() == 1
 
 
+
+
+def _select_old_content(editor: CodeEditorWidget) -> None:
+    editor.setPlainText("before OLD_CONTENT after")
+    cursor = editor.textCursor()
+    cursor.setPosition(len("before "))
+    cursor.setPosition(len("before OLD_CONTENT"), QTextCursor.MoveMode.KeepAnchor)
+    editor.setTextCursor(cursor)
+
+
+def test_code_editor_mouse_selection_keeps_clipboard_for_paste(qtbot):
+    """#360: releasing the mouse after selecting must not copy, so Cmd+V replaces the selection."""
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    QApplication.clipboard().setText("NEW_CONTENT")
+    _select_old_content(editor)
+
+    qtbot.mouseRelease(editor.viewport(), Qt.MouseButton.LeftButton, pos=QPoint(1, 1))
+    assert QApplication.clipboard().text() == "NEW_CONTENT"
+
+    _select_old_content(editor)
+    editor.paste()
+    assert editor.toPlainText() == "before NEW_CONTENT after"
+
+
+def test_code_editor_keyboard_selection_keeps_clipboard_for_paste(qtbot):
+    """#360: Shift+Arrow selection must not copy, so Cmd+V replaces the selection."""
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    QApplication.clipboard().setText("NEW_CONTENT")
+    editor.setPlainText("before OLD_CONTENT after")
+    cursor = editor.textCursor()
+    cursor.setPosition(len("before "))
+    editor.setTextCursor(cursor)
+
+    for _ in range(len("OLD_CONTENT")):
+        qtbot.keyClick(editor, Qt.Key.Key_Right, Qt.KeyboardModifier.ShiftModifier)
+    qtbot.keyRelease(editor, Qt.Key.Key_Shift)
+    assert editor.textCursor().selectedText() == "OLD_CONTENT"
+    assert QApplication.clipboard().text() == "NEW_CONTENT"
+
+    editor.paste()
+    assert editor.toPlainText() == "before NEW_CONTENT after"
+
+
+def test_code_editor_ignores_viewer_auto_copy_setting(qtbot):
+    """#360: viewer.auto_copy is a viewer-only preference (fviewer.pas); the editor never auto-copies."""
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    assert editor._auto_copy is False
+    QApplication.clipboard().setText("NEW_CONTENT")
+    _select_old_content(editor)
+    editor._auto_copy = True  # even if something re-enables the flag
+    editor._handle_auto_copy()
+    assert QApplication.clipboard().text() == "NEW_CONTENT"

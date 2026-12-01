@@ -33,6 +33,9 @@ class CodeEditorWidget(CodeViewerWidget):
         # The viewer splits very long lines for display; an editable buffer must hold the
         # file verbatim, or saving would insert line breaks into it (#232).
         self._max_text_width = 0
+        # Auto-copy on selection is a viewer-only preference (gViewerAutoCopy); in the editor it
+        # would overwrite the clipboard before Cmd+V could replace the selection (#360).
+        self._auto_copy = False
         self.setReadOnly(False)
         self.setTextInteractionFlags(Qt.TextInteractionFlag.TextEditorInteraction)
         self.setCursorWidth(1)
@@ -49,6 +52,9 @@ class CodeEditorWidget(CodeViewerWidget):
     def apply_viewer_settings(self, cfg: Any = None) -> None:
         """Override to prevent viewer settings (e.g. show_caret=False) from affecting editor."""
         pass
+
+    def _handle_auto_copy(self) -> None:
+        """Never copy selections to the clipboard in the editor (#360)."""
 
     def apply_editor_settings(self, cfg: Any = None) -> None:
         """Apply editor configuration options from settings dialog."""

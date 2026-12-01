@@ -327,8 +327,8 @@ def test_universal_viewer_dialog_fallback_on_load_error(tmp_path, qtbot, monkeyp
 
     monkeypatch.setattr(
         UniversalViewerDialog,
-        "_panel_class_for_ext",
-        lambda self, ext: FailingPanel if ext == ".png" else TextPanel,
+        "_panel_class_for_file",
+        lambda self, fp: FailingPanel if fp.endswith(".png") else TextPanel,
     )
 
     dlg = UniversalViewerDialog(str(img_file))

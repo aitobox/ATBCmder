@@ -9,6 +9,7 @@ Unit tests verifying Category 3 memory optimizations:
 import sys
 from pathlib import Path
 from PySide6.QtGui import QIcon, QColor
+from atbcmder.ui.universal_viewer.panel_factory import panel_class_for_extension
 
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
 from atbcmder.ui.universal_viewer.text_panel import TextPanel
@@ -33,28 +34,29 @@ def test_panel_class_for_ext_lazy_resolution(tmp_path):
     dlg = UniversalViewerDialog.__new__(UniversalViewerDialog)
     
     # Text file
-    txt_cls = dlg._panel_class_for_ext(".txt")
+    txt_cls = panel_class_for_extension(".txt")
     assert txt_cls.__name__ == "TextPanel"
     
     # Image file
-    img_cls = dlg._panel_class_for_ext(".png")
+    img_cls = panel_class_for_extension(".png")
     assert img_cls.__name__ == "ImagePanel"
     
     # Markdown file
-    md_cls = dlg._panel_class_for_ext(".md")
+    md_cls = panel_class_for_extension(".md")
     assert md_cls.__name__ == "MarkdownPanel"
     
     # Data file
-    data_cls = dlg._panel_class_for_ext(".json")
+    data_cls = panel_class_for_extension(".json")
     assert data_cls.__name__ == "DataPanel"
 
     # Verify .psd maps to ImagePanel
-    psd_cls = dlg._panel_class_for_ext(".psd")
+    psd_cls = panel_class_for_extension(".psd")
     assert psd_cls.__name__ == "ImagePanel"
 
-    # Verify media formats map to MediaPanel
-    for ext in [".ts", ".mp2", ".flv", ".opus", ".ape", ".aiff"]:
-        media_cls = dlg._panel_class_for_ext(ext)
+    # Verify media formats map to MediaPanel (.ts is TypeScript unless sniffed as MPEG-TS)
+    assert panel_class_for_extension(".ts").__name__ == "TextPanel"
+    for ext in [".mp2", ".flv", ".opus", ".ape", ".aiff"]:
+        media_cls = panel_class_for_extension(ext)
         assert media_cls.__name__ == "MediaPanel", f"Expected MediaPanel for {ext}, got {media_cls}"
 
 

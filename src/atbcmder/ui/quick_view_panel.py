@@ -20,15 +20,9 @@ from PySide6.QtWidgets import (
 from ..core.i18n import safe_tr, tr, on_language_changed
 from ..core.fs_model import FileEntry
 from ..utils.qt_utils import retire_cancelled_thread, safe_disconnect
-from .universal_viewer.text_panel import TextPanel
+from ..core.file_type_registry import resolve_viewer_panel
 from .universal_viewer.media_panel import MediaPanel
-from .universal_viewer.pdf_panel import PdfPanel
-from .universal_viewer.data_panel import DataPanel
-from .universal_viewer.document_panel import DocumentPanel
-from .universal_viewer.presentation_panel import PresentationPanel
-from .universal_viewer.spreadsheet_panel import SpreadsheetPanel
-from .universal_viewer.image_panel import ImagePanel
-from .image_viewer import is_image_file
+from .universal_viewer.panel_factory import panel_class_for_file
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
@@ -493,41 +487,16 @@ class QuickViewContainer(QWidget):
             self.stack.setCurrentWidget(self.properties_widget)
 
     def _create_viewer_panel(self, ext: str, filepath: str) -> QWidget | None:
+        """Build the shared-registry panel for *filepath*; ``None`` shows file properties."""
         if not _is_regular_file(filepath):
             return None
-        if ext in PdfPanel.SUPPORTED_EXTENSIONS:
-            try:
-                from PySide6.QtPdfWidgets import QPdfView  # noqa: F401
-                return PdfPanel(self)
-            except ImportError:
-                pass
-        if ext in MediaPanel.SUPPORTED_EXTENSIONS:
-            panel = MediaPanel(self)
+        if not resolve_viewer_panel(filepath).viewable:
+            return None
+        panel = panel_class_for_file(filepath)(self)
+        if isinstance(panel, MediaPanel):
             panel.audio_output.setMuted(True)
             panel.osd_controls.set_volume_display(100, muted=True)
-            return panel
-        if ext in SpreadsheetPanel.SUPPORTED_EXTENSIONS:
-            return SpreadsheetPanel(self)
-        if ext in DocumentPanel.SUPPORTED_EXTENSIONS:
-            return DocumentPanel(self)
-        if ext in PresentationPanel.SUPPORTED_EXTENSIONS:
-            return PresentationPanel(self)
-        if ext in DataPanel.SUPPORTED_EXTENSIONS:
-            return DataPanel(self)
-        if ext in ImagePanel.SUPPORTED_EXTENSIONS or is_image_file(filepath):
-            return ImagePanel(self)
-        if ext in TextPanel.SUPPORTED_EXTENSIONS:
-            return TextPanel(self)
-
-        # Check if plain text (filepath already verified regular at entry)
-        try:
-            with open(filepath, "rb") as f:
-                chunk = f.read(1024)
-                if b"\x00" not in chunk:  # text file heuristic
-                    return TextPanel(self)
-        except OSError:  # Unreadable file: fall back to the info panel.
-            pass
-        return None
+        return panel
 
     def clear(self) -> None:
         self.cleanup()

@@ -349,13 +349,13 @@ def test_simple_epub_panel_instantiation(qapp):
 
 def test_dialog_routes_to_epub_panel_class(monkeypatch):
     from atbcmder.ui.universal_viewer import epub_panel
-    from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+    from atbcmder.ui.universal_viewer.panel_factory import panel_class_for_extension
 
     monkeypatch.setattr(epub_panel, "WEBENGINE_AVAILABLE", True)
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".epub") is epub_panel.EpubPanel
+    assert panel_class_for_extension(".epub") is epub_panel.EpubPanel
 
     monkeypatch.setattr(epub_panel, "WEBENGINE_AVAILABLE", False)
-    assert UniversalViewerDialog._panel_class_for_ext(None, ".epub") is epub_panel.SimpleEpubPanel
+    assert panel_class_for_extension(".epub") is epub_panel.SimpleEpubPanel
 
 
 def test_epub_text_browser_load_resource_image(qapp):

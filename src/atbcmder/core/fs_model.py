@@ -47,6 +47,63 @@ from .fs_loaders import (  # noqa: F401
     _attr_key, scan_attr_snapshot, split_archive_vfs_path,
 )
 
+# Pre-resolved column indices, flags, alignments, and colors for paint hot paths.
+_COL_NAME: int = COL_IDX["name"]
+_COL_EXT: int = COL_IDX["ext"]
+_COL_SIZE: int = COL_IDX["size"]
+_COL_MODIFIED: int = COL_IDX["modified"]
+_COL_PERMISSIONS: int = COL_IDX["permissions"]
+_COL_OWNER: int = COL_IDX["owner"]
+_COL_PATH: int = COL_IDX["path"]
+_COL_COLOR_TAG: int = COL_IDX["color_tag"]
+
+_ALIGN_LEFT: int = int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+_ALIGN_RIGHT: int = int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+
+_BASE_FLAGS: Qt.ItemFlag = (
+    Qt.ItemFlag.ItemIsEnabled
+    | Qt.ItemFlag.ItemIsSelectable
+    | Qt.ItemFlag.ItemNeverHasChildren
+)
+_DRAG_FLAGS: Qt.ItemFlag = _BASE_FLAGS | Qt.ItemFlag.ItemIsDragEnabled
+_DRAG_EDIT_FLAGS: Qt.ItemFlag = _DRAG_FLAGS | Qt.ItemFlag.ItemIsEditable
+
+_COLOR_WHITE = QColor("#FFFFFF")
+_FG_SELECTED_STYLISH_DARK = QColor("#99CCFF")
+_FG_SELECTED_STYLISH_LIGHT = QColor("#004085")
+_FG_LINK_DIR_LIGHT = QColor("#E74C3C")
+_FG_LINK_DIR_DARK = QColor("#F1948A")
+_FG_LINK_FILE_LIGHT = QColor("#2980B9")
+_FG_LINK_FILE_DARK = QColor("#5DADE2")
+_FG_DIR_LIGHT = QColor("#2C3E50")
+_FG_DIR_DARK = QColor("#85C1E9")
+_FG_FILE_LIGHT = QColor("#555555")
+_FG_FILE_DARK = QColor("#D0D3D4")
+
+_BG_ACT_SEL_LIGHT = QColor("#E67E22")
+_BG_ACT_SEL_DARK = QColor("#CA6F1E")
+_BG_SEL_LIGHT = QColor("#D35400")
+_BG_SEL_DARK = QColor("#BA4A00")
+_BG_ACT_LIGHT = QColor("#EAEDED")
+_BG_ACT_DARK = QColor("#2C3E50")
+
+_REAL_CONFIG_CLS = Config
+_REAL_CONFIG_GET = Config.get
+
+
+def _show_icons_enabled(cfg: Config) -> bool:
+    """Read view/show_icons without per-cell Config.get lock overhead."""
+    if (
+        type(cfg) is _REAL_CONFIG_CLS
+        and _REAL_CONFIG_CLS.get is _REAL_CONFIG_GET
+        and "get" not in cfg.__dict__
+    ):
+        view = cfg._data.get("view")
+        if isinstance(view, dict):
+            return bool(view.get("show_icons", True))
+        return True
+    return bool(cfg.get("view", "show_icons", default=True))
+
 def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, token: int, flat_view: bool | None = None) -> None:
     try:
         model_ref._on_isdir_result(path, is_dir, push_history, token, flat_view)
@@ -692,9 +749,7 @@ class FileSystemModel(QAbstractTableModel):
                 if 0 <= section < len(names):
                     return names[section]
             elif role == Qt.ItemDataRole.TextAlignmentRole:
-                if section == COL_IDX.get("size", 2):
-                    return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-                return int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+                return _ALIGN_RIGHT if section == _COL_SIZE else _ALIGN_LEFT
         return None
 
     def match(self, start: QModelIndex, role: int, value: object, hits: int = 1, flags: Qt.MatchFlag = Qt.MatchFlag.MatchStartsWith | Qt.MatchFlag.MatchWrap) -> list[QModelIndex]:
@@ -739,25 +794,85 @@ class FileSystemModel(QAbstractTableModel):
                 
         return super().match(start, role, value, hits, flags)
 
+    def _icon_for_row(self, entry: FileEntry) -> object:
+        """Return the icon or thumbnail for *entry* honoring view/show_icons."""
+        if not _show_icons_enabled(self._cfg):
+            return None
+        if self._thumbnail_mode:
+            thumb = _thumbnail_for_entry(entry)
+            if thumb is not None:
+                return thumb
+        return _icon_for_entry(entry)
+
     def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> object:
         if not index.isValid():
             return None
-        row, col = index.row(), index.column()
-        if row >= len(self._entries):
+        row = index.row()
+        entries = self._entries
+        if row >= len(entries):
             return None
-        entry = self._entries[row]
+        entry = entries[row]
+        col = index.column()
 
-        if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.EditRole):
+        if role == Qt.ItemDataRole.DisplayRole or role == Qt.ItemDataRole.EditRole:
             # Color tag column: return cached tag list (never blocks — loaded in background)
-            if col == COL_IDX.get("color_tag", 7):
-                path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+            if col == _COL_COLOR_TAG:
+                path = entry.path or getattr(entry, "full_path", None)
                 if path:
                     return self._color_tag_cache.get(path, [])
                 return []
             return self._cell_text(entry, col)
 
-        if role == Qt.ItemDataRole.ToolTipRole and col == COL_IDX.get("color_tag", 7):
-            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+        if role == Qt.ItemDataRole.DecorationRole:
+            if col != _COL_NAME:
+                return None
+            return self._icon_for_row(entry)
+
+        if role == Qt.ItemDataRole.TextAlignmentRole:
+            return _ALIGN_RIGHT if col == _COL_SIZE else _ALIGN_LEFT
+
+        if role == Qt.ItemDataRole.BackgroundRole:
+            tm = ThemeManager._instance
+            if tm is None:
+                tm = ThemeManager.instance()
+            if tm._current_theme == "stylish":
+                return None
+            is_dark = tm.is_dark()
+            is_sel = row in self._selected
+            is_act = (row == self._active_row) and self._is_active_panel
+            if is_sel and is_act:
+                return _BG_ACT_SEL_DARK if is_dark else _BG_ACT_SEL_LIGHT
+            if is_sel:
+                return _BG_SEL_DARK if is_dark else _BG_SEL_LIGHT
+            if is_act:
+                return _BG_ACT_DARK if is_dark else _BG_ACT_LIGHT
+            return None
+
+        if role == Qt.ItemDataRole.ForegroundRole:
+            tm = ThemeManager._instance
+            if tm is None:
+                tm = ThemeManager.instance()
+            theme = tm._current_theme
+            is_dark = tm.is_dark()
+            if row in self._selected:
+                if theme == "stylish":
+                    if row == self._active_row and self._is_active_panel:
+                        return _COLOR_WHITE
+                    return _FG_SELECTED_STYLISH_DARK if is_dark else _FG_SELECTED_STYLISH_LIGHT
+                return _COLOR_WHITE
+            if entry.is_link:
+                if entry.is_dir:
+                    return _FG_LINK_DIR_DARK if is_dark else _FG_LINK_DIR_LIGHT
+                return _FG_LINK_FILE_DARK if is_dark else _FG_LINK_FILE_LIGHT
+            if entry.is_dir:
+                return _FG_DIR_DARK if is_dark else _FG_DIR_LIGHT
+            return _FG_FILE_DARK if is_dark else _FG_FILE_LIGHT
+
+        if role == Qt.ItemDataRole.UserRole:
+            return entry
+
+        if role == Qt.ItemDataRole.ToolTipRole and col == _COL_COLOR_TAG:
+            path = entry.path or getattr(entry, "full_path", None)
             tags = self._color_tag_cache.get(path, []) if path else []
             if tags:
                 from atbcmder.platform.macos_color_tags import localize_tag_name
@@ -766,68 +881,16 @@ class FileSystemModel(QAbstractTableModel):
                     return ", ".join(names)
             return tr("No tag")
 
-        if role == Qt.ItemDataRole.DecorationRole and col == 0:
-            # Respect the "show_icons" setting — return None to suppress icons.
-            if not self._cfg.get("view", "show_icons", default=True):
-                return None
-            if self._thumbnail_mode:
-                thumb = _thumbnail_for_entry(entry)
-                if thumb is not None:
-                    return thumb
-            return _icon_for_entry(entry)
-
-        if role == Qt.ItemDataRole.ForegroundRole:
-            theme = ThemeManager.instance().get_theme()
-            is_dark = ThemeManager.instance().is_dark()
-            if row in self._selected:
-                if theme == "stylish":
-                    return QColor("#FFFFFF") if (row == self._active_row and getattr(self, "_is_active_panel", True)) else QColor("#99CCFF" if is_dark else "#004085")
-                return QColor("#FFFFFF")
-            if entry.is_link:
-                if entry.is_dir:
-                    return QColor("#E74C3C" if not is_dark else "#F1948A")
-                return QColor("#2980B9" if not is_dark else "#5DADE2")
-            if entry.is_dir:
-                return QColor("#2C3E50" if not is_dark else "#85C1E9")
-            return QColor("#555555" if not is_dark else "#D0D3D4")
-
-        if role == Qt.ItemDataRole.BackgroundRole:
-            theme = ThemeManager.instance().get_theme()
-            if theme == "stylish":
-                return None
-            is_dark = ThemeManager.instance().is_dark()
-            is_sel = row in self._selected
-            is_act = (row == self._active_row) and getattr(self, "_is_active_panel", True)
-            if is_sel and is_act:
-                return QColor("#E67E22" if not is_dark else "#CA6F1E")  # Active selected
-            elif is_sel:
-                return QColor("#D35400" if not is_dark else "#BA4A00")  # Selected
-            elif is_act:
-                return QColor("#EAEDED" if not is_dark else "#2C3E50")  # Active focused
-            return None
-
-        if role == Qt.ItemDataRole.TextAlignmentRole:
-            if col == COL_IDX.get("size", 2):
-                return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            return int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
-
-        if role == Qt.ItemDataRole.UserRole:
-            return entry
-
         return None
 
     def flags(self, index: QModelIndex) -> Qt.ItemFlag:
-        default_flags = super().flags(index)
         if not index.isValid():
-            return default_flags
-        row, col = index.row(), index.column()
-        if row < len(self._entries):
-            entry = self._entries[row]
-            if entry.name != "..":
-                default_flags |= Qt.ItemFlag.ItemIsDragEnabled
-            if col == COL_IDX.get("name", 0) and entry.name != "..":
-                default_flags |= Qt.ItemFlag.ItemIsEditable
-        return default_flags
+            return Qt.ItemFlag.NoItemFlags
+        row = index.row()
+        entries = self._entries
+        if row < len(entries) and entries[row].name != "..":
+            return _DRAG_EDIT_FLAGS if index.column() == _COL_NAME else _DRAG_FLAGS
+        return _BASE_FLAGS
 
     def setData(self, index: QModelIndex, value: object, role: int = Qt.ItemDataRole.EditRole) -> bool:
         if role == Qt.ItemDataRole.EditRole and index.isValid():
@@ -2512,22 +2575,22 @@ class FileSystemModel(QAbstractTableModel):
             self._entries = rest
 
     def _cell_text(self, entry: FileEntry, col: int) -> str:
-        if col == COL_IDX.get("name", 0):
-            if self.is_semantic_results and entry.rel_dir and entry.rel_dir != ".":
+        if col == _COL_NAME:
+            if self._semantic_snapshot is not None and entry.rel_dir and entry.rel_dir != ".":
                 return entry.rel_dir + "/" + entry.name
             return entry.name
-        if col == COL_IDX.get("ext", 1):
+        if col == _COL_EXT:
             return entry.ext
-        if col == COL_IDX.get("size", 2):
+        if col == _COL_SIZE:
             return entry.size_str
-        if col == COL_IDX.get("modified", 3):
+        if col == _COL_MODIFIED:
             return entry.mtime_str
-        if col == COL_IDX.get("permissions", 4):
+        if col == _COL_PERMISSIONS:
             return entry.perm_str
-        if col == COL_IDX.get("owner", 5):
+        if col == _COL_OWNER:
             return entry.owner
-        if col == COL_IDX.get("path", 6):
-            if self.is_search_results:
+        if col == _COL_PATH:
+            if self._path.startswith("search://"):
                 return entry.path
             if entry.rel_dir and entry.rel_dir != ".":
                 return entry.rel_dir + "/" + entry.name

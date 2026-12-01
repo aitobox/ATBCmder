@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 from ..core.theme_tokens import ThemeTokens, ensure_contrast
 
@@ -24,6 +25,7 @@ class RowStyle:
     show_mark: bool
 
 
+@lru_cache(maxsize=256)
 def resolve_row_style(tokens: ThemeTokens, state: RowState) -> RowStyle:
     if state.current:
         if state.focused and state.active_window:

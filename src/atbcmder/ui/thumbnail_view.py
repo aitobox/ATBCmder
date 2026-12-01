@@ -98,6 +98,7 @@ class ThumbnailView(QListView):
         self.setViewMode(QListView.ViewMode.IconMode)
         self.setFlow(QListView.Flow.LeftToRight)
         self.setResizeMode(QListView.ResizeMode.Adjust)
+        self.setUniformItemSizes(True)
         self._apply_sizes(self._current_thumb_size)
         self.setWrapping(True)
         self.setWordWrap(True)

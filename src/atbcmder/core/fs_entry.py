@@ -13,6 +13,31 @@ import unicodedata
 from .config import Config
 from .i18n import tr
 
+_REAL_CONFIG_CLS = Config
+_REAL_CONFIG_GET = Config.get
+_DEFAULT_DATE_FORMAT = "%Y-%m-%d %H:%M"
+
+
+def _active_datetime_format() -> str:
+    """Return the active datetime format string without per-cell lock overhead."""
+    cfg = Config()
+    if (
+        type(cfg) is _REAL_CONFIG_CLS
+        and _REAL_CONFIG_CLS.get is _REAL_CONFIG_GET
+        and "get" not in cfg.__dict__
+    ):
+        view = cfg._data.get("view")
+        if isinstance(view, dict):
+            fmt = view.get("datetime_format_long", "")
+            if fmt:
+                return fmt
+            return view.get("date_format", _DEFAULT_DATE_FORMAT)
+        return _DEFAULT_DATE_FORMAT
+    return (
+        cfg.get("view", "datetime_format_long", default="")
+        or cfg.get("view", "date_format", default=_DEFAULT_DATE_FORMAT)
+    )
+
 
 
 # ---------------------------------------------------------------------------
@@ -75,12 +100,17 @@ class FileEntry:
         "name", "path", "is_dir", "is_link", "is_hidden",
         "size", "mtime", "mode", "owner", "_pinyin", "_pinyin_full",
         "rel_dir",
+        "_ext_cache", "_size_cache", "_mtime_cache", "_perm_cache",
     )
 
     def __init__(self, entry: os.DirEntry | None = None, filepath: str | None = None,
                  display_name: str | None = None, *, root: str | None = None) -> None:
         self._pinyin = None
         self._pinyin_full = None
+        self._ext_cache: tuple[str, str] | None = None
+        self._size_cache: tuple[int, str] | None = None
+        self._mtime_cache: tuple[float, str, str] | None = None
+        self._perm_cache: tuple[int, str] | None = None
         if entry is not None:
             self.name = entry.name
             self.path = entry.path
@@ -144,36 +174,63 @@ class FileEntry:
         entry.rel_dir = ""
         entry._pinyin = None
         entry._pinyin_full = None
+        entry._ext_cache = None
+        entry._size_cache = None
+        entry._mtime_cache = None
+        entry._perm_cache = None
         return entry
 
     @property
     def ext(self) -> str:
         if self.is_dir:
             return ""
-        _, ext = os.path.splitext(self.name)
-        return ext.lstrip(".").lower()
+        name = self.name
+        try:
+            cached = self._ext_cache
+        except AttributeError:
+            cached = None
+        if cached is not None and cached[0] == name:
+            return cached[1]
+        _, ext = os.path.splitext(name)
+        result = ext.lstrip(".").lower()
+        self._ext_cache = (name, result)
+        return result
 
     @property
     def size_str(self) -> str:
-        if self.is_dir and self.size == -1:
+        size = self.size
+        if self.is_dir and size == -1:
             return tr("<DIR>")
-        if self.size == -2:
+        if size == -2:
             return tr("⏳...")
-        return _format_size(self.size)
+        try:
+            cached = self._size_cache
+        except AttributeError:
+            cached = None
+        if cached is not None and cached[0] == size:
+            return cached[1]
+        result = _format_size(size)
+        self._size_cache = (size, result)
+        return result
 
     @property
     def mtime_str(self) -> str:
-        if self.mtime == 0:
+        mtime = self.mtime
+        if mtime == 0:
             return ""
-        # Prefer the user-configurable long format; fall back to the short date_format.
-        fmt = (
-            Config().get("view", "datetime_format_long", default="")
-            or Config().get("view", "date_format", default="%Y-%m-%d %H:%M")
-        )
+        fmt = _active_datetime_format()
         try:
-            return datetime.datetime.fromtimestamp(self.mtime).strftime(fmt)
+            cached = self._mtime_cache
+        except AttributeError:
+            cached = None
+        if cached is not None and cached[0] == mtime and cached[1] == fmt:
+            return cached[2]
+        try:
+            result = datetime.datetime.fromtimestamp(mtime).strftime(fmt)
         except (OverflowError, OSError, ValueError):
-            return ""
+            result = ""
+        self._mtime_cache = (mtime, fmt, result)
+        return result
 
     @property
     def pinyin_initials(self) -> str:
@@ -203,8 +260,18 @@ class FileEntry:
 
     @property
     def perm_str(self) -> str:
-
-        return stat.filemode(self.mode) if self.mode else "----------"
+        mode = self.mode
+        if not mode:
+            return "----------"
+        try:
+            cached = self._perm_cache
+        except AttributeError:
+            cached = None
+        if cached is not None and cached[0] == mode:
+            return cached[1]
+        result = stat.filemode(mode)
+        self._perm_cache = (mode, result)
+        return result
 
 
 

@@ -252,11 +252,15 @@ msgstr ""
 msgid "%s %d matching items"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr ""
+
 #: src/atbcmder/ui/file_panel.py:1049
 msgid "%s / %s Free"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2723
+#: src/atbcmder/ui/main_window.py:2724
 msgid "%s Progress"
 msgstr ""
 
@@ -320,7 +324,7 @@ msgstr ""
 msgid "%s is not an archive ATBCmder can open."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3455
+#: src/atbcmder/ui/main_window.py:3457
 #: src/atbcmder/core/cmd_registry.py:301
 msgid "%s is not yet implemented."
 msgstr ""
@@ -366,7 +370,7 @@ msgstr ""
 msgid "%s; item preserved at %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:631
+#: src/atbcmder/ui/universal_viewer/media_panel.py:678
 msgid "%sx Speed"
 msgstr ""
 
@@ -776,11 +780,6 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:345
 #: src/atbcmder/ui/split_link_dlg.py:634
 msgid "100 MB (ZIP Drive)"
-msgstr ""
-
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:298
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:459
-msgid "10s ⏩"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:1544
@@ -1648,13 +1647,13 @@ msgid ""
 "s are not used."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2823
+#: src/atbcmder/ui/main_window.py:2824
 msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2778
+#: src/atbcmder/ui/main_window.py:2779
 msgid ""
 "Are you sure you want to PERMANENTLY delete the selected files f"
 "rom the network share?\n"
@@ -1671,7 +1670,7 @@ msgid ""
 "Along with %3 remnant item(s) (%4 total space to reclaim)."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2737
+#: src/atbcmder/ui/main_window.py:2738
 msgid "Are you sure you want to delete %d item(s)?"
 msgstr ""
 
@@ -1740,8 +1739,7 @@ msgstr ""
 msgid "Ask"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:352
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:467
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
 msgid "Aspect Ratio (A)"
 msgstr ""
 
@@ -1750,11 +1748,11 @@ msgstr ""
 msgid "Aspect Ratio:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:693
+#: src/atbcmder/ui/universal_viewer/media_panel.py:740
 msgid "Aspect Ratio: Keep Proportion"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:690
+#: src/atbcmder/ui/universal_viewer/media_panel.py:737
 msgid "Aspect Ratio: Stretch Fill"
 msgstr ""
 
@@ -1775,12 +1773,12 @@ msgstr ""
 msgid "Audio"
 msgstr ""
 
-#: src/atbcmder/ui/audio_player_dialog.py:185
-#: src/atbcmder/ui/audio_player_dialog.py:534
+#: src/atbcmder/ui/audio_player_dialog.py:245
+#: src/atbcmder/ui/audio_player_dialog.py:761
 msgid "Audio Player"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_audio.py:74
+#: src/atbcmder/ui/main_window_audio.py:72
 msgid "Audio Playing"
 msgstr ""
 
@@ -1915,8 +1913,8 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: src/atbcmder/ui/audio_player_dialog.py:239
-#: src/atbcmder/ui/audio_player_dialog.py:535
+#: src/atbcmder/ui/audio_player_dialog.py:311
+#: src/atbcmder/ui/audio_player_dialog.py:762
 #: src/atbcmder/ui/archive_dlg.py:842
 #: src/atbcmder/ui/archive_dlg.py:1293
 #: src/atbcmder/ui/dialogs.py:224
@@ -1955,7 +1953,7 @@ msgstr ""
 msgid "BackupRestore"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3072
+#: src/atbcmder/ui/main_window.py:3073
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr ""
 
@@ -2160,7 +2158,7 @@ msgstr ""
 msgid "Buffer size (bytes):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3396
+#: src/atbcmder/ui/main_window.py:3398
 msgid "Building Flat View..."
 msgstr ""
 
@@ -2441,9 +2439,9 @@ msgstr ""
 msgid "Cannot copy folder \"%s\" into itself."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2612
-#: src/atbcmder/ui/main_window.py:2859
-#: src/atbcmder/ui/main_window.py:2886
+#: src/atbcmder/ui/main_window.py:2613
+#: src/atbcmder/ui/main_window.py:2860
+#: src/atbcmder/ui/main_window.py:2887
 #: src/atbcmder/ui/main_window_archive.py:174
 #: src/atbcmder/ui/main_window_archive.py:197
 msgid "Cannot copy into search results. Choose a real folder as the target."
@@ -2501,6 +2499,11 @@ msgstr ""
 #: src/atbcmder/vfs/network_transfer.py:1245
 #: src/atbcmder/core/file_ops.py:756
 msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
 msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:978
@@ -2589,8 +2592,7 @@ msgstr ""
 msgid "Capacity unavailable"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:357
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:468
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:475
 msgid "Capture Snapshot (S)"
 msgstr ""
 
@@ -3244,11 +3246,11 @@ msgstr ""
 msgid "Compare"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2929
-#: src/atbcmder/ui/main_window.py:2952
-#: src/atbcmder/ui/main_window.py:2966
-#: src/atbcmder/ui/main_window.py:2972
-#: src/atbcmder/ui/main_window.py:2978
+#: src/atbcmder/ui/main_window.py:2930
+#: src/atbcmder/ui/main_window.py:2953
+#: src/atbcmder/ui/main_window.py:2967
+#: src/atbcmder/ui/main_window.py:2973
+#: src/atbcmder/ui/main_window.py:2979
 #: src/atbcmder/ui/options/page_hotkeys.py:34
 #: src/atbcmder/core/commands/dummy_i18n.py:473
 #: cmd:cm_CompareContents:0
@@ -3299,7 +3301,7 @@ msgstr ""
 msgid "Compare by content"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2967
+#: src/atbcmder/ui/main_window.py:2968
 msgid "Compare by contents currently only supports local files."
 msgstr ""
 
@@ -3428,11 +3430,11 @@ msgstr ""
 msgid "Configuration / options"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3179
+#: src/atbcmder/ui/main_window.py:3180
 msgid "Configuration and credentials successfully exported to %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3181
+#: src/atbcmder/ui/main_window.py:3182
 msgid "Configuration exported to %s"
 msgstr ""
 
@@ -3496,7 +3498,7 @@ msgstr ""
 msgid "Configure Directory Hotlist"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3017
+#: src/atbcmder/ui/main_window.py:3018
 msgid "Configure Directory Hotlist..."
 msgstr ""
 
@@ -3599,7 +3601,7 @@ msgstr ""
 msgid "Configure Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3433
+#: src/atbcmder/ui/main_window.py:3435
 msgid "Configure Toolbar..."
 msgstr ""
 
@@ -3646,12 +3648,12 @@ msgstr ""
 msgid "Confirm Cleanup"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2736
+#: src/atbcmder/ui/main_window.py:2737
 #: src/atbcmder/ui/options/page_file_associations.py:513
 msgid "Confirm Delete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3480
+#: src/atbcmder/ui/main_window.py:3482
 msgid "Confirm Exit"
 msgstr ""
 
@@ -3661,7 +3663,7 @@ msgstr ""
 msgid "Confirm File Overwrite"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2777
+#: src/atbcmder/ui/main_window.py:2778
 msgid "Confirm Network Delete"
 msgstr ""
 
@@ -3673,7 +3675,7 @@ msgstr ""
 msgid "Confirm Reset"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2822
+#: src/atbcmder/ui/main_window.py:2823
 msgid "Confirm Wipe"
 msgstr ""
 
@@ -3870,10 +3872,10 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:132
 #: src/atbcmder/ui/main_window.py:1813
-#: src/atbcmder/ui/main_window.py:2611
-#: src/atbcmder/ui/main_window.py:2708
-#: src/atbcmder/ui/main_window.py:2856
-#: src/atbcmder/ui/main_window.py:2885
+#: src/atbcmder/ui/main_window.py:2612
+#: src/atbcmder/ui/main_window.py:2709
+#: src/atbcmder/ui/main_window.py:2857
+#: src/atbcmder/ui/main_window.py:2886
 #: src/atbcmder/ui/paste_rename_dialog.py:67
 #: src/atbcmder/ui/main_window_menus.py:156
 #: src/atbcmder/ui/main_window_file_commands.py:530
@@ -3987,8 +3989,8 @@ msgstr ""
 msgid "Copy Path (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2876
-#: src/atbcmder/ui/main_window.py:2899
+#: src/atbcmder/ui/main_window.py:2877
+#: src/atbcmder/ui/main_window.py:2900
 msgid "Copy Progress"
 msgstr ""
 
@@ -4262,7 +4264,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:338
 #: src/atbcmder/ui/main_window.py:436
 #: src/atbcmder/ui/main_window.py:2339
-#: src/atbcmder/ui/main_window.py:2427
+#: src/atbcmder/ui/main_window.py:2428
 msgid "Could not connect to network share."
 msgstr ""
 
@@ -4328,7 +4330,7 @@ msgid "Could not open SQLite database: %s"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:2375
-#: src/atbcmder/ui/main_window.py:2490
+#: src/atbcmder/ui/main_window.py:2491
 msgid "Could not open file with default application: %s"
 msgstr ""
 
@@ -4851,11 +4853,11 @@ msgstr ""
 msgid "Delete Full Files List"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2797
+#: src/atbcmder/ui/main_window.py:2798
 msgid "Delete Network Files"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2758
+#: src/atbcmder/ui/main_window.py:2759
 msgid "Delete Progress"
 msgstr ""
 
@@ -4956,7 +4958,7 @@ msgstr ""
 msgid "Deleted %d item(s), skipped %d"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3361
+#: src/atbcmder/ui/main_window.py:3363
 msgid "Describe files to find..."
 msgstr ""
 
@@ -5150,8 +5152,7 @@ msgstr ""
 msgid "Directory Hotlist (reorder by drag & drop)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:362
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
 msgid "Directory Playlist"
 msgstr ""
 
@@ -5291,7 +5292,7 @@ msgstr ""
 msgid "Disconnect from WebDAV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3123
+#: src/atbcmder/ui/main_window.py:3124
 #: src/atbcmder/ui/main_window_network.py:293
 msgid "Disconnected from %s"
 msgstr ""
@@ -5475,7 +5476,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2231
 #: src/atbcmder/ui/main_window.py:2236
 #: src/atbcmder/ui/main_window.py:2338
-#: src/atbcmder/ui/main_window.py:2426
+#: src/atbcmder/ui/main_window.py:2427
 #: src/atbcmder/ui/upgrade_dialog.py:416
 msgid "Download Error"
 msgstr ""
@@ -6371,7 +6372,7 @@ msgstr ""
 msgid "Export Comparison to CSV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3173
+#: src/atbcmder/ui/main_window.py:3174
 #: src/atbcmder/ui/export_config_dialog.py:110
 #: src/atbcmder/ui/export_config_dialog.py:130
 #: src/atbcmder/ui/options/page_hotkeys.py:198
@@ -6464,7 +6465,7 @@ msgstr ""
 msgid "External command line execution"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3296
+#: src/atbcmder/ui/main_window.py:3298
 msgid "Extract"
 msgstr ""
 
@@ -6583,8 +6584,8 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:814
-#: src/atbcmder/ui/universal_viewer/media_panel.py:820
+#: src/atbcmder/ui/universal_viewer/media_panel.py:875
+#: src/atbcmder/ui/universal_viewer/media_panel.py:880
 msgid "Failed to capture snapshot"
 msgstr ""
 
@@ -6629,7 +6630,7 @@ msgstr ""
 msgid "Failed to drop readonly flag for '%s': %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3174
+#: src/atbcmder/ui/main_window.py:3175
 msgid "Failed to export configuration: %s"
 msgstr ""
 
@@ -6671,7 +6672,7 @@ msgstr ""
 msgid "Failed to move to Trash: %1"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:736
+#: src/atbcmder/ui/universal_viewer/media_panel.py:783
 msgid "Failed to parse subtitle"
 msgstr ""
 
@@ -6927,14 +6928,18 @@ msgstr ""
 msgid "File names pattern:"
 msgstr ""
 
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr ""
+
 #: src/atbcmder/vfs/gdrive_vfs.py:552
 #: src/atbcmder/vfs/gdrive_vfs.py:748
 #: src/atbcmder/vfs/gdrive_vfs.py:796
 msgid "File not found on Google Drive: %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2973
-#: src/atbcmder/ui/main_window.py:2979
+#: src/atbcmder/ui/main_window.py:2974
+#: src/atbcmder/ui/main_window.py:2980
 #: src/atbcmder/ui/main_window_scripts.py:51
 msgid "File not found: %s"
 msgstr ""
@@ -7544,8 +7549,7 @@ msgid ""
 " %H=hour, %M=minute, %S=second"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:299
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:460
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:468
 msgid "Forward 10s (Right Arrow)"
 msgstr ""
 
@@ -7625,13 +7629,11 @@ msgstr ""
 msgid "Fullscreen"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:367
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:470
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:464
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:367
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:470
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:464
 msgid "Fullscreen (F / ⌥↩)"
 msgstr ""
 
@@ -8960,7 +8962,7 @@ msgstr ""
 msgid "Ln %d/%d, Col %d"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:451
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:459
 msgid "Load External Subtitle..."
 msgstr ""
 
@@ -9112,7 +9114,7 @@ msgstr ""
 msgid "Log Command Line Parameters"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3069
+#: src/atbcmder/ui/main_window.py:3070
 #: src/atbcmder/ui/main_window_app_commands.py:181
 #: src/atbcmder/ui/main_window_app_commands.py:191
 #: src/atbcmder/ui/main_window_app_commands.py:193
@@ -9128,7 +9130,7 @@ msgstr ""
 msgid "Log file cleared"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3069
+#: src/atbcmder/ui/main_window.py:3070
 #: src/atbcmder/ui/options/page_log.py:218
 msgid "Log file does not exist yet."
 msgstr ""
@@ -9188,32 +9190,31 @@ msgstr ""
 msgid "Long datetime format:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:342
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:410
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:416
 msgid "Loop Mode: Off (L)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:405
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:411
 msgid "Loop: Entire Playlist (L)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:679
+#: src/atbcmder/ui/universal_viewer/media_panel.py:726
 msgid "Loop: Off"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:408
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:414
 msgid "Loop: Off (L)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:675
+#: src/atbcmder/ui/universal_viewer/media_panel.py:722
 msgid "Loop: Playlist"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:671
+#: src/atbcmder/ui/universal_viewer/media_panel.py:718
 msgid "Loop: Single Track"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:402
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:408
 msgid "Loop: Single Track (L)"
 msgstr ""
 
@@ -9632,10 +9633,10 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_ops.py:132
 #: src/atbcmder/ui/main_window_file_ops.py:350
 #: src/atbcmder/ui/main_window.py:1808
-#: src/atbcmder/ui/main_window.py:2611
-#: src/atbcmder/ui/main_window.py:2708
-#: src/atbcmder/ui/main_window.py:2856
-#: src/atbcmder/ui/main_window.py:2876
+#: src/atbcmder/ui/main_window.py:2612
+#: src/atbcmder/ui/main_window.py:2709
+#: src/atbcmder/ui/main_window.py:2857
+#: src/atbcmder/ui/main_window.py:2877
 #: src/atbcmder/ui/main_window_menus.py:161
 msgid "Move"
 msgstr ""
@@ -9776,7 +9777,7 @@ msgstr ""
 msgid "Multi-&Rename Tool"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3217
+#: src/atbcmder/ui/main_window.py:3219
 msgid "Multi-Rename"
 msgstr ""
 
@@ -9797,12 +9798,12 @@ msgstr ""
 msgid "Multi-rename tool"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:314
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:462
+#: src/atbcmder/ui/audio_player_dialog.py:769
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:470
 msgid "Mute / Unmute (M)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:663
+#: src/atbcmder/ui/universal_viewer/media_panel.py:710
 msgid "Muted"
 msgstr ""
 
@@ -9923,8 +9924,8 @@ msgstr ""
 msgid "Network Browser"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3130
-#: src/atbcmder/ui/main_window.py:3139
+#: src/atbcmder/ui/main_window.py:3131
+#: src/atbcmder/ui/main_window.py:3140
 #: src/atbcmder/ui/main_window_network.py:266
 #: src/atbcmder/ui/main_window_network.py:273
 msgid "Network Disconnect"
@@ -10078,15 +10079,13 @@ msgstr ""
 msgid "Next Step"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_audio.py:86
-#: src/atbcmder/ui/audio_player_dialog.py:238
-#: src/atbcmder/ui/audio_player_dialog.py:539
+#: src/atbcmder/ui/main_window_audio.py:84
+#: src/atbcmder/ui/audio_player_dialog.py:767
 msgid "Next Track"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:303
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:461
-msgid "Next Video (N)"
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:396
@@ -10200,7 +10199,7 @@ msgstr ""
 msgid "No Subject"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:740
+#: src/atbcmder/ui/universal_viewer/media_panel.py:787
 msgid "No Subtitles Available"
 msgstr ""
 
@@ -10221,7 +10220,7 @@ msgstr ""
 msgid "No active %s connections."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3131
+#: src/atbcmder/ui/main_window.py:3132
 msgid "No active network connections found."
 msgstr ""
 
@@ -10372,8 +10371,8 @@ msgstr ""
 msgid "No to All"
 msgstr ""
 
-#: src/atbcmder/ui/audio_player_dialog.py:208
-#: src/atbcmder/ui/audio_player_dialog.py:542
+#: src/atbcmder/ui/audio_player_dialog.py:268
+#: src/atbcmder/ui/audio_player_dialog.py:778
 msgid "No track selected"
 msgstr ""
 
@@ -10513,7 +10512,7 @@ msgstr ""
 msgid "Octal Mode:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:445
 msgid "Off"
 msgstr ""
 
@@ -10706,7 +10705,7 @@ msgstr ""
 msgid "Open Terminal Window"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3072
+#: src/atbcmder/ui/main_window.py:3073
 msgid "Open Toolbar File"
 msgstr ""
 
@@ -10811,6 +10810,10 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:242
 msgid "Open in System (⌘O)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
 msgstr ""
 
 #: src/atbcmder/ui/breadcrumb_bar.py:283
@@ -11214,7 +11217,7 @@ msgstr ""
 msgid "PID"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3296
+#: src/atbcmder/ui/main_window.py:3298
 msgid "Pack"
 msgstr ""
 
@@ -11415,10 +11418,11 @@ msgid "Pattern:"
 msgstr ""
 
 #: src/atbcmder/ui/queue_viewer.py:332
+#: src/atbcmder/ui/audio_player_dialog.py:728
 #: src/atbcmder/ui/dialogs.py:216
 #: src/atbcmder/ui/dialogs.py:261
 #: src/atbcmder/ui/dialogs.py:344
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:393
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:399
 msgid "Pause"
 msgstr ""
 
@@ -11436,7 +11440,7 @@ msgstr ""
 
 #: src/atbcmder/ui/queue_viewer_format.py:62
 #: src/atbcmder/ui/queue_viewer_format.py:83
-#: src/atbcmder/ui/universal_viewer/media_panel.py:603
+#: src/atbcmder/ui/universal_viewer/media_panel.py:650
 msgid "Paused"
 msgstr ""
 
@@ -11491,19 +11495,16 @@ msgstr ""
 msgid "Placement:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:395
+#: src/atbcmder/ui/audio_player_dialog.py:728
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:399
 msgid "Play"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_audio.py:85
-#: src/atbcmder/ui/audio_player_dialog.py:236
-#: src/atbcmder/ui/audio_player_dialog.py:538
+#: src/atbcmder/ui/main_window_audio.py:83
 msgid "Play / Pause"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:295
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:472
+#: src/atbcmder/ui/audio_player_dialog.py:766
 msgid "Play / Pause (Space)"
 msgstr ""
 
@@ -11511,9 +11512,8 @@ msgstr ""
 msgid "Play Wave File"
 msgstr ""
 
-#: src/atbcmder/ui/audio_player_dialog.py:240
-#: src/atbcmder/ui/audio_player_dialog.py:536
-msgid "Play in background"
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:378
@@ -11522,12 +11522,15 @@ msgstr ""
 msgid "Play/Pause Slideshow"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:331
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:463
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:471
 msgid "Playback Speed ([ / ])"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:606
+#: src/atbcmder/ui/universal_viewer/media_panel.py:653
 msgid "Playing"
 msgstr ""
 
@@ -11562,12 +11565,12 @@ msgstr ""
 msgid "Please select an item to move to Trash."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3217
+#: src/atbcmder/ui/main_window.py:3219
 msgid "Please select files to rename first."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2930
-#: src/atbcmder/ui/main_window.py:2953
+#: src/atbcmder/ui/main_window.py:2931
+#: src/atbcmder/ui/main_window.py:2954
 msgid ""
 "Please select two files to compare (one in each panel, or two in"
 " the active panel)."
@@ -11725,15 +11728,13 @@ msgstr ""
 msgid "Previous Slide"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_audio.py:84
-#: src/atbcmder/ui/audio_player_dialog.py:234
-#: src/atbcmder/ui/audio_player_dialog.py:537
+#: src/atbcmder/ui/main_window_audio.py:82
+#: src/atbcmder/ui/audio_player_dialog.py:765
 msgid "Previous Track"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:287
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:456
-msgid "Previous Video (P)"
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:391
@@ -12502,6 +12503,18 @@ msgstr ""
 msgid "Repeat password when packing"
 msgstr ""
 
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr ""
+
 #: src/atbcmder/ui/editor/replace_bar.py:132
 #: src/atbcmder/ui/editor/replace_bar.py:307
 msgid "Replace"
@@ -12586,7 +12599,7 @@ msgstr ""
 msgid "Restart ATBCmder Now"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_audio.py:87
+#: src/atbcmder/ui/main_window_audio.py:85
 msgid "Restore Audio Player"
 msgstr ""
 
@@ -12663,7 +12676,7 @@ msgstr ""
 msgid "Resume Monitoring"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:573
+#: src/atbcmder/ui/universal_viewer/media_panel.py:621
 msgid "Resumed from %s"
 msgstr ""
 
@@ -12726,8 +12739,7 @@ msgstr ""
 msgid "ReverseOrder"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:291
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:458
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:467
 msgid "Rewind 10s (Left Arrow)"
 msgstr ""
 
@@ -12793,8 +12805,7 @@ msgstr ""
 msgid "Root Directory"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:347
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:473
 msgid "Rotate 90° (R)"
 msgstr ""
 
@@ -12819,7 +12830,7 @@ msgstr ""
 msgid "Rotate Right"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:684
+#: src/atbcmder/ui/universal_viewer/media_panel.py:731
 msgid "Rotate: %d°"
 msgstr ""
 
@@ -13550,7 +13561,7 @@ msgstr ""
 msgid "Searching remnant files for %1..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3416
+#: src/atbcmder/ui/main_window.py:3418
 #: src/atbcmder/ui/main_window_open.py:480
 msgid "Searching with Spotlight..."
 msgstr ""
@@ -13845,7 +13856,7 @@ msgid ""
 "in the active panel."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:714
+#: src/atbcmder/ui/universal_viewer/media_panel.py:761
 msgid "Select Subtitle File"
 msgstr ""
 
@@ -13948,7 +13959,7 @@ msgstr ""
 msgid "Select log file"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3140
+#: src/atbcmder/ui/main_window.py:3141
 #: src/atbcmder/ui/main_window_network.py:274
 msgid "Select network connection to disconnect:"
 msgstr ""
@@ -14027,7 +14038,7 @@ msgstr ""
 msgid "Semantic Command History"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3365
+#: src/atbcmder/ui/main_window.py:3367
 #: src/atbcmder/ui/options/page_semantic_filter.py:223
 #: src/atbcmder/ui/options/page_semantic_filter.py:122
 #: src/atbcmder/ui/options/page_hotkeys.py:396
@@ -14044,11 +14055,11 @@ msgstr ""
 msgid "Semantic Filter closed"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3354
+#: src/atbcmder/ui/main_window.py:3356
 msgid "Semantic Filter is disabled in Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3374
+#: src/atbcmder/ui/main_window.py:3376
 msgid "Semantic Filter only supports local macOS folders"
 msgstr ""
 
@@ -14577,7 +14588,7 @@ msgstr ""
 msgid "Show System Information"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3426
+#: src/atbcmder/ui/main_window.py:3428
 #: src/atbcmder/ui/main_window_menus.py:657
 msgid "Show System Status in Toolbar"
 msgstr ""
@@ -14826,7 +14837,7 @@ msgstr ""
 msgid "Show/Hide &Function Key Buttons"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3436
+#: src/atbcmder/ui/main_window.py:3438
 #: src/atbcmder/ui/main_window_menus.py:651
 msgid "Show/Hide &Toolbar"
 msgstr ""
@@ -14969,6 +14980,10 @@ msgstr ""
 msgid "Showing extracted text preview for legacy format (.ppt)."
 msgstr ""
 
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:228
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1186
 msgid "Sidebar"
@@ -15090,7 +15105,7 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:79
 #: src/atbcmder/core/file_ops.py:512
 #: src/atbcmder/worker/io_engine.py:488
-#: src/atbcmder/ui/universal_viewer/media_panel.py:522
+#: src/atbcmder/ui/universal_viewer/media_panel.py:568
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:382
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:782
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:834
@@ -15164,12 +15179,12 @@ msgstr ""
 msgid "Smart Box"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:831
-#: src/atbcmder/ui/universal_viewer/media_panel.py:841
+#: src/atbcmder/ui/universal_viewer/media_panel.py:890
+#: src/atbcmder/ui/universal_viewer/media_panel.py:900
 msgid "Snapshot error"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:839
+#: src/atbcmder/ui/universal_viewer/media_panel.py:898
 msgid "Snapshot saved & copied"
 msgstr ""
 
@@ -15621,21 +15636,15 @@ msgstr ""
 msgid "Subject:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:335
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:464
-msgid "Subtitles"
-msgstr ""
-
-#: src/atbcmder/ui/universal_viewer/media_panel.py:716
+#: src/atbcmder/ui/universal_viewer/media_panel.py:763
 msgid "Subtitles (*.srt *.vtt)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:336
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:465
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:472
 msgid "Subtitles (C / V)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:708
+#: src/atbcmder/ui/universal_viewer/media_panel.py:755
 msgid "Subtitles Off"
 msgstr ""
 
@@ -16415,7 +16424,7 @@ msgid ""
 "Do you want to overwrite it?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2866
+#: src/atbcmder/ui/main_window.py:2867
 msgid "The source and target folders are the same."
 msgstr ""
 
@@ -16473,7 +16482,7 @@ msgid ""
 "Do you want to permanently delete this item?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3483
+#: src/atbcmder/ui/main_window.py:3485
 msgid ""
 "There are %d file operation(s) still in progress.\n"
 "\n"
@@ -16530,6 +16539,10 @@ msgid ""
 "%s\n"
 "\n"
 "Open it with its default application?"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
 msgstr ""
 
 #: src/atbcmder/ui/editor/window.py:775
@@ -17231,12 +17244,12 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: src/atbcmder/ui/audio_player_dialog.py:112
-#: src/atbcmder/ui/audio_player_dialog.py:126
-#: src/atbcmder/ui/audio_player_dialog.py:365
-#: src/atbcmder/ui/universal_viewer/media_panel.py:211
-#: src/atbcmder/ui/universal_viewer/media_panel.py:301
-#: src/atbcmder/ui/universal_viewer/media_panel.py:308
+#: src/atbcmder/ui/audio_player_dialog.py:118
+#: src/atbcmder/ui/audio_player_dialog.py:132
+#: src/atbcmder/ui/audio_player_dialog.py:572
+#: src/atbcmder/ui/universal_viewer/media_panel.py:214
+#: src/atbcmder/ui/universal_viewer/media_panel.py:309
+#: src/atbcmder/ui/universal_viewer/media_panel.py:316
 msgid "Unknown Album"
 msgstr ""
 
@@ -17244,14 +17257,12 @@ msgstr ""
 msgid "Unknown Application"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_audio.py:72
-#: src/atbcmder/ui/main_window_audio.py:183
-#: src/atbcmder/ui/audio_player_dialog.py:111
-#: src/atbcmder/ui/audio_player_dialog.py:125
-#: src/atbcmder/ui/audio_player_dialog.py:364
-#: src/atbcmder/ui/universal_viewer/media_panel.py:205
-#: src/atbcmder/ui/universal_viewer/media_panel.py:299
-#: src/atbcmder/ui/universal_viewer/media_panel.py:306
+#: src/atbcmder/ui/audio_player_dialog.py:117
+#: src/atbcmder/ui/audio_player_dialog.py:131
+#: src/atbcmder/ui/audio_player_dialog.py:571
+#: src/atbcmder/ui/universal_viewer/media_panel.py:208
+#: src/atbcmder/ui/universal_viewer/media_panel.py:307
+#: src/atbcmder/ui/universal_viewer/media_panel.py:314
 msgid "Unknown Artist"
 msgstr ""
 
@@ -17269,14 +17280,16 @@ msgstr ""
 msgid "Unknown Sender"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/media_panel.py:198
-#: src/atbcmder/ui/universal_viewer/media_panel.py:297
+#: src/atbcmder/ui/universal_viewer/media_panel.py:201
+#: src/atbcmder/ui/universal_viewer/media_panel.py:305
 msgid "Unknown Title"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_network.py:147
 #: src/atbcmder/ui/main_window_network.py:157
+#: src/atbcmder/ui/audio_player_dialog.py:477
 #: src/atbcmder/ui/image_editor.py:1620
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1093
 msgid "Unknown error"
 msgstr ""
 
@@ -17765,6 +17778,10 @@ msgstr ""
 msgid "Visit homepage"
 msgstr ""
 
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr ""
+
 #: src/atbcmder/ui/image_editor.py:1698
 #: src/atbcmder/ui/image_editor.py:2735
 msgid "W:"
@@ -17970,7 +17987,7 @@ msgstr ""
 msgid "Window position and session saved"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2830
+#: src/atbcmder/ui/main_window.py:2831
 msgid "Wipe Progress"
 msgstr ""
 
@@ -18477,11 +18494,6 @@ msgstr ""
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:290
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:457
-msgid "⏪ 10s"
-msgstr ""
-
 #: src/atbcmder/ui/universal_viewer/text_panel.py:461
 #: src/atbcmder/ui/universal_viewer/text_panel.py:841
 msgid "⏪ Prev 1MB"
@@ -18556,7 +18568,7 @@ msgstr ""
 msgid "🎉 Support ATBCmder Development"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_audio.py:115
+#: src/atbcmder/ui/main_window_audio.py:113
 msgid "🎵 Audio Playing"
 msgstr ""
 

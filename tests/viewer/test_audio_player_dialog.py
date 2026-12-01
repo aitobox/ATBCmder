@@ -23,9 +23,11 @@ def make_player(qtbot):
         return dlg
 
     yield _factory
+    import shiboken6
     for dlg in dialogs:
-        dlg.cleanup()
-        dlg.close()
+        if shiboken6.isValid(dlg):  # qtbot may already have closed shown dialogs
+            dlg.cleanup()
+            dlg.close()
 
 
 def test_audio_player_dialog_initialization(make_player: Any) -> None:
@@ -37,33 +39,31 @@ def test_audio_player_dialog_initialization(make_player: Any) -> None:
     assert hasattr(dlg, "background_btn")
 
 
-def test_audio_player_append_tracks_inserts_front_and_plays_immediately(qtbot: Any, make_player: Any) -> None:
+def test_audio_player_append_tracks_queues_without_interrupting(qtbot: Any, make_player: Any, monkeypatch) -> None:
     dlg = make_player(["/dummy/1.mp3"], 0)
+    monkeypatch.setattr(dlg.player, "playbackState", lambda: QMediaPlayer.PlaybackState.PlayingState)
+    changed: list[str] = []
+    dlg.track_changed.connect(changed.append)
 
-    assert dlg.playlist_widget.count() == 1
+    dlg.append_tracks(["/dummy/2.mp3", "/dummy/3.mp3"])
+
+    assert changed == []  # the current track keeps playing
+    assert dlg.filepaths == ["/dummy/1.mp3", "/dummy/2.mp3", "/dummy/3.mp3"]
     assert dlg.current_index == 0
+    assert dlg.playlist_widget.currentRow() == 0
+    assert [dlg.playlist_widget.item(i).text() for i in range(3)] == ["1.mp3", "2.mp3", "3.mp3"]
+
+
+def test_audio_player_append_tracks_starts_when_idle(qtbot: Any, make_player: Any, monkeypatch) -> None:
+    dlg = make_player(["/dummy/1.mp3", "/dummy/2.mp3"], 0)
+    monkeypatch.setattr(dlg.player, "playbackState", lambda: QMediaPlayer.PlaybackState.StoppedState)
 
     with qtbot.waitSignal(dlg.track_changed, timeout=1000) as blocker:
-        dlg.append_tracks(["/dummy/2.mp3", "/dummy/3.mp3"])
+        dlg.append_tracks(["/dummy/2.mp3", "/dummy/3.mp3", "/dummy/2.mp3"])
 
     assert blocker.args == ["/dummy/2.mp3"]
-    assert dlg.playlist_widget.count() == 3
-    assert dlg.filepaths == ["/dummy/2.mp3", "/dummy/3.mp3", "/dummy/1.mp3"]
-    assert dlg.current_index == 0
-    assert dlg.playlist_widget.currentRow() == 0
-    assert dlg.playlist_widget.item(0).text() == "2.mp3"
-    assert dlg.playlist_widget.item(1).text() == "3.mp3"
-    assert dlg.playlist_widget.item(2).text() == "1.mp3"
-    assert dlg.track_name_label.text() == "2.mp3"
-
-
-def test_audio_player_append_tracks_with_duplicates(make_player: Any) -> None:
-    dlg = make_player(["/dummy/1.mp3", "/dummy/2.mp3"], 0)
-
-    dlg.append_tracks(["/dummy/2.mp3", "/dummy/3.mp3", "/dummy/2.mp3"])
-    assert dlg.filepaths == ["/dummy/2.mp3", "/dummy/3.mp3", "/dummy/1.mp3"]
-    assert dlg.current_index == 0
-    assert dlg.playlist_widget.currentRow() == 0
+    assert dlg.filepaths == ["/dummy/1.mp3", "/dummy/2.mp3", "/dummy/3.mp3"]
+    assert dlg.current_index == 1
     assert dlg.track_name_label.text() == "2.mp3"
 
 
@@ -75,3 +75,107 @@ def test_audio_player_append_empty(make_player: Any) -> None:
     assert dlg.playlist_widget.count() == 1
     assert dlg.current_index == 0
 
+
+
+# ---------------------------------------------------------------------------
+# Epic #370 / #374 regressions
+# ---------------------------------------------------------------------------
+
+def test_double_click_plays_the_track_once(qtbot: Any, make_player: Any) -> None:
+    dlg = make_player(["/dummy/1.mp3", "/dummy/2.mp3"], 0)
+    started: list[str] = []
+    dlg.track_changed.connect(started.append)
+    item = dlg.playlist_widget.item(1)
+    rect = dlg.playlist_widget.visualItemRect(item)
+    from PySide6.QtTest import QTest
+    from PySide6.QtCore import Qt
+    dlg.show()
+    QTest.mouseDClick(dlg.playlist_widget.viewport(), Qt.MouseButton.LeftButton,
+                      Qt.KeyboardModifier.NoModifier, rect.center())
+    assert started.count("/dummy/2.mp3") <= 1
+
+
+def test_position_updates_do_not_fight_a_drag(make_player: Any, monkeypatch) -> None:
+    dlg = make_player(["/dummy/1.mp3"], 0)
+    dlg.progress_slider.setRange(0, 100_000)
+    seeks: list[int] = []
+    monkeypatch.setattr(dlg.player, "setPosition", lambda pos: seeks.append(pos))
+    dlg.progress_slider.setSliderDown(True)
+    dlg.progress_slider.setSliderPosition(60_000)
+    dlg._on_position_changed(1_000)
+    assert dlg.progress_slider.sliderPosition() == 60_000
+    assert seeks == []  # dragging previews only
+    dlg.progress_slider.setSliderDown(False)
+    assert seeks == [60_000]
+
+
+def test_metadata_cache_is_bounded() -> None:
+    from atbcmder.ui.audio_player_dialog import _MetadataCache
+    cache = _MetadataCache()
+    cache.MAX_ART_BYTES = 1000
+    for i in range(10):
+        cache[f"/m/{i}.mp3"] = (f"t{i}", None, None, b"x" * 300)
+    assert cache.art_bytes <= 1000
+    assert "/m/9.mp3" in cache and "/m/0.mp3" not in cache
+    cache.MAX_ENTRIES = 2
+    cache["/m/new.mp3"] = ("n", None, None, None)
+    assert len(cache) == 2
+
+
+def test_player_error_is_shown(make_player: Any) -> None:
+    from PySide6.QtMultimedia import QMediaPlayer as QMP
+    dlg = make_player(["/dummy/1.mp3"], 0)
+    dlg._on_player_error(QMP.Error.ResourceError, "boom")
+    assert not dlg.error_label.isHidden()
+    assert "boom" in dlg.error_label.text()
+
+
+def test_escape_while_playing_moves_to_background(make_player: Any, monkeypatch) -> None:
+    dlg = make_player(["/dummy/1.mp3"], 0)
+    dlg.show()
+    monkeypatch.setattr(dlg.player, "playbackState", lambda: QMediaPlayer.PlaybackState.PlayingState)
+    requested: list[bool] = []
+    dlg.background_requested.connect(lambda: requested.append(True))
+    dlg.reject()
+    assert requested == [True]
+    assert not dlg._cleaning_up
+
+
+def test_repeat_shuffle_volume_and_speed(make_player: Any, monkeypatch) -> None:
+    dlg = make_player(["/dummy/1.mp3", "/dummy/2.mp3", "/dummy/3.mp3"], 2)
+    assert dlg.repeat_mode == "all"
+    dlg.cycle_repeat_mode()
+    assert dlg.repeat_mode == "one"
+    dlg.cycle_repeat_mode()
+    assert dlg.repeat_mode == "off"
+    # Repeat off stops at the end of the list.
+    started: list[str] = []
+    dlg.track_changed.connect(started.append)
+    dlg._on_media_status_changed(QMediaPlayer.MediaStatus.EndOfMedia)
+    assert started == []
+
+    dlg.shuffle_btn.setChecked(True)
+    dlg._on_media_status_changed(QMediaPlayer.MediaStatus.EndOfMedia)
+    assert started and started[0] != "/dummy/3.mp3"
+
+    dlg.set_volume(30)
+    assert abs(dlg.audio_output.volume() - 0.3) < 0.01
+    dlg.toggle_mute()
+    assert dlg.audio_output.isMuted()
+    assert dlg.mute_btn.property("lucide_icon") == "volume-x"
+
+    dlg.set_playback_rate(1.5)
+    assert dlg.speed_btn.text() == "1.5x"
+
+
+def test_keyboard_shortcuts_and_long_durations(make_player: Any, monkeypatch) -> None:
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QKeyEvent
+    dlg = make_player(["/dummy/1.mp3"], 0)
+    toggled: list[bool] = []
+    monkeypatch.setattr(dlg, "_toggle_play", lambda: toggled.append(True))
+    dlg.keyPressEvent(QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Space, Qt.KeyboardModifier.NoModifier))
+    assert toggled == [True]
+    dlg.keyPressEvent(QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_M, Qt.KeyboardModifier.NoModifier))
+    assert dlg.audio_output.isMuted()
+    assert dlg._format_time(3_725_000) == "01:02:05"

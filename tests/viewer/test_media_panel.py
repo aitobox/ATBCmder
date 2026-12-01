@@ -47,14 +47,14 @@ def test_video_osd_controls(qapp):
     assert osd.btn_speed.text() == "1.5x"
 
     osd.set_play_state(True)
-    assert tr("Pause") in osd.btn_play_pause.text() or "⏸" in osd.btn_play_pause.text()
+    assert osd.btn_play_pause.accessibleName() == tr("Pause")
     osd.set_play_state(False)
-    assert tr("Play") in osd.btn_play_pause.text() or "▶" in osd.btn_play_pause.text()
+    assert osd.btn_play_pause.accessibleName() == tr("Play")
 
     osd.set_volume_display(50, muted=False)
-    assert osd.btn_volume.text() == "🔊"
+    assert osd.btn_volume.property("osd_icon") == "volume-2"
     osd.set_volume_display(50, muted=True)
-    assert osd.btn_volume.text() == "🔇"
+    assert osd.btn_volume.property("osd_icon") == "volume-x"
 
     osd.update_time(5000, 60000)
     assert osd.lbl_current_time.text() == "00:05"
@@ -153,3 +153,123 @@ def test_media_panel_loading_and_hotkeys(qapp):
 
         # Cleanup
         panel.cleanup()
+
+
+# ---------------------------------------------------------------------------
+# Epic #370 / #374 regressions
+# ---------------------------------------------------------------------------
+
+def test_speed_labels_have_a_single_x(qtbot):
+    from atbcmder.ui.universal_viewer.video_osd_overlay import format_speed
+    assert format_speed(1.0) == "1x"
+    assert format_speed(1.25) == "1.25x"
+    assert format_speed(0.5) == "0.5x"
+    osd = VideoOsdControls()
+    qtbot.addWidget(osd)
+    labels = [a.text() for a in osd.btn_speed.menu().actions()]
+    assert "1x" in labels and not any(text.endswith("xx") for text in labels)
+
+
+def test_jump_slider_click_seeks_to_the_clicked_spot(qtbot):
+    from PySide6.QtCore import QPoint
+    from PySide6.QtTest import QTest
+    from atbcmder.ui.universal_viewer.video_osd_overlay import JumpSlider
+    slider = JumpSlider()
+    qtbot.addWidget(slider)
+    slider.resize(200, 20)
+    slider.setRange(0, 1000)
+    slider.show()
+    moved: list[int] = []
+    slider.sliderMoved.connect(moved.append)
+    QTest.mouseClick(slider, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QPoint(150, 10))
+    assert moved and abs(moved[-1] - 750) <= 10
+    assert abs(slider.value() - 750) <= 10
+    assert not slider.isSliderDown()
+
+
+def test_osd_is_a_floating_overlay_with_icon_buttons(tmp_path, qtbot):
+    panel = MediaPanel()
+    qtbot.addWidget(panel)
+    panel.resize(640, 400)
+    assert panel.main_layout.indexOf(panel.osd_controls) == -1
+    for btn in (panel.osd_controls.btn_prev, panel.osd_controls.btn_play_pause,
+                panel.osd_controls.btn_snapshot, panel.osd_controls.btn_fullscreen):
+        assert btn.text() == ""
+        assert not btn.icon().isNull()
+        assert btn.accessibleName()
+    panel.cleanup()
+
+
+def test_cleanup_releases_source_and_reuse_reattaches_outputs(tmp_path, qtbot):
+    from PySide6.QtCore import QUrl
+    v = tmp_path / "a.mp4"
+    v.write_bytes(b"0")
+    from PySide6.QtWidgets import QVBoxLayout, QWidget
+    host = QWidget()
+    qtbot.addWidget(host)
+    panel = MediaPanel(host)
+    QVBoxLayout(host).addWidget(panel)
+    host.show()
+    panel.load(str(v))
+    assert panel._installed_window is host
+    panel.cleanup()
+    assert panel.player.source() == QUrl()
+    assert panel.player.audioOutput() is None
+    assert panel._installed_window is None
+
+    panel.load(str(v))
+    assert panel.player.audioOutput() is panel.audio_output
+    assert panel.player.videoOutput() is not None
+    panel.cleanup()
+
+
+def test_player_error_shows_banner_with_system_fallback(tmp_path, qtbot, monkeypatch):
+    from PySide6.QtGui import QDesktopServices
+    from PySide6.QtMultimedia import QMediaPlayer
+    v = tmp_path / "broken.mp4"
+    v.write_bytes(b"0")
+    panel = MediaPanel()
+    qtbot.addWidget(panel)
+    panel.load(str(v))
+    panel._on_player_error(QMediaPlayer.Error.FormatError, "Unsupported codec")
+    assert not panel.error_banner.isHidden()
+    assert "Unsupported codec" in panel.error_label.text()
+    opened = []
+    monkeypatch.setattr(QDesktopServices, "openUrl", lambda u: opened.append(u) or True)
+    panel.btn_open_system.click()
+    assert opened and opened[0].toLocalFile() == str(v)
+    panel.load(str(v))
+    assert panel.error_banner.isHidden()
+    panel.cleanup()
+
+
+def test_audio_mode_has_sibling_playlist_and_hud(tmp_path, qtbot):
+    a = tmp_path / "a.mp3"
+    b = tmp_path / "b.mp3"
+    for f in (a, b):
+        f.write_bytes(b"0")
+    (tmp_path / "c.mp4").write_bytes(b"0")
+    panel = MediaPanel()
+    qtbot.addWidget(panel)
+    panel.load(str(a))
+    assert panel.sibling_videos == [str(a), str(b)]
+    assert panel.osd_controls.btn_next.isEnabled()
+    shown: list[str] = []
+    panel.audio_widget.hud_feedback.show_feedback = lambda icon, text, progress=None: shown.append(text)
+    panel.show_hud("🔊", "50%")
+    assert shown == ["50%"]
+    panel.cleanup()
+
+
+def test_snapshot_falls_back_to_writable_folder(tmp_path, monkeypatch):
+    from atbcmder.ui.universal_viewer import media_panel as mp
+    read_only = tmp_path / "ro"
+    read_only.mkdir()
+    read_only.chmod(0o500)
+    try:
+        target = mp._writable_snapshot_dir(str(read_only))
+        assert target != str(read_only)
+        assert os.access(target, os.W_OK)
+        assert mp._writable_snapshot_dir(str(tmp_path)) == str(tmp_path)
+    finally:
+        read_only.chmod(0o700)

@@ -498,10 +498,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (unitat ZIP)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10 segons ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10 segons ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7910,10 +7908,8 @@ msgstr "Següent pas"
 msgid "Next Track"
 msgstr "Pista següent"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "Vídeo següent (N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "Vídeo següent (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -9078,10 +9074,8 @@ msgstr "Reproduir/Pausa (espai)"
 msgid "Play Wave File"
 msgstr "Reprodueix Wave File"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "Juga en segon pla"
+#~ msgid "Play in background"
+#~ msgstr "Juga en segon pla"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -9261,10 +9255,8 @@ msgstr "Diapositiva anterior"
 msgid "Previous Track"
 msgstr "Pista anterior"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "Vídeo anterior (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "Vídeo anterior (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -12286,10 +12278,8 @@ msgstr "Escriu una cadena al fitxer"
 msgid "Subject:"
 msgstr "Assumpte:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "Subtítols"
+#~ msgid "Subtitles"
+#~ msgstr "Subtítols"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "Subtítols (*.srt *.vtt)"
@@ -14409,10 +14399,8 @@ msgstr "⌘T (pestanya nova), ⌘W (tanca la pestanya), ⌃Tab (pestanya següen
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (paquet), ⌥F9 (extracte)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10 segons"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10 segons"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16944,3 +16932,60 @@ msgstr "Aquest document enllaça a un fitxer del vostre Mac:\n%s\n\nVoleu obrir-
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
 msgid "[Invalid image data]"
 msgstr "[Dades d’imatge no vàlides]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s (Espai)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "No es pot reproduir «%s»: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "No s’ha trobat el fitxer"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "Vídeo següent (Av Pàg)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "Obre al reproductor del sistema"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "Reprodueix en segon pla (Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "Velocitat de reproducció"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "Vídeo anterior (Re Pàg)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "Repetició: totes"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "Repetició: desactivada"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "Repetició: una"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "Aleatori"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "Aquest fitxer no es pot reproduir: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "Volum (↑ / ↓)"

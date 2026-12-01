@@ -497,10 +497,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (ZIP 磁碟)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10秒 ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10秒 ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7734,10 +7732,8 @@ msgstr "下一步"
 msgid "Next Track"
 msgstr "下一首"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "下一個影片 (N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "下一個影片 (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -8847,10 +8843,8 @@ msgstr "播放 / 暫停 (空格鍵)"
 msgid "Play Wave File"
 msgstr "播放波形檔案"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "背景播放"
+#~ msgid "Play in background"
+#~ msgstr "背景播放"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -9019,10 +9013,8 @@ msgstr "上一張投影片"
 msgid "Previous Track"
 msgstr "上一首"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "上一個影片 (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "上一個影片 (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -12012,10 +12004,8 @@ msgstr "寫入字串到檔案"
 msgid "Subject:"
 msgstr "主題:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "字幕"
+#~ msgid "Subtitles"
+#~ msgstr "字幕"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "字幕檔案 (*.srt *.vtt)"
@@ -14070,10 +14060,8 @@ msgstr "⌘T (新增分頁), ⌘W (關閉分頁), ⌃Tab (下一分頁)"
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (封裝)、⌥F9 (解壓縮)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10秒"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10秒"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16257,3 +16245,60 @@ msgstr "此文件連結到你 Mac 上的檔案：\n%s\n\n要用預設應用程�
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
 msgid "[Invalid image data]"
 msgstr "[影像資料無效]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s（空白鍵）"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "無法播放「%s」：%s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "找不到檔案"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "下一個影片（Page Down）"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "在系統播放器中打開"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "背景播放（Esc）"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "播放速度"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "上一個影片（Page Up）"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "重複：全部"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "重複：關閉"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "重複：單曲"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "隨機播放"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "無法播放此檔案：%s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "音量（↑ / ↓）"

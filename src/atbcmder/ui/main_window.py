@@ -2408,6 +2408,7 @@ class MainWindow(
             self._active_audio_player = AudioPlayerDialog(audio_paths, 0, self)
             self._active_audio_player.background_requested.connect(self._on_audio_background_requested)
             self._active_audio_player.track_changed.connect(self._on_audio_track_changed)
+            self._active_audio_player.metadata_updated.connect(self._on_audio_metadata_updated)
             self._active_audio_player.finished.connect(self._on_audio_player_finished)
             self._active_audio_player.finished.connect(lambda *_a: self._cleanup_temp_paths("_audio_vfs_temps"))
             self._active_audio_player.show()
@@ -3206,6 +3207,7 @@ class MainWindow(
                 self._active_audio_player = AudioPlayerDialog([filepath], 0, self)
                 self._active_audio_player.background_requested.connect(self._on_audio_background_requested)
                 self._active_audio_player.track_changed.connect(self._on_audio_track_changed)
+                self._active_audio_player.metadata_updated.connect(self._on_audio_metadata_updated)
                 self._active_audio_player.finished.connect(self._on_audio_player_finished)
                 self._active_audio_player.show()
             return

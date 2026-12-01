@@ -174,6 +174,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "error",
     }),
     "fr": frozenset({
+        "Volume (↑ / ↓)",
         "%1 applications",
         "%d pages",
         "Annotations (%d)",
@@ -225,6 +226,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Port:",
     }),
     "it": frozenset({
+        "Volume (↑ / ↓)",
         "Audio",
         "Backup",
         "Debug",
@@ -258,6 +260,8 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Video",
     }),
     "nl": frozenset({
+        "Shuffle",
+        "Volume (↑ / ↓)",
         " / %d items",
         "%.1f KB (%s bytes)",
         "%.2f GB (%s bytes)",
@@ -325,6 +329,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Terminal:",
     }),
     "pt": frozenset({
+        "Volume (↑ / ↓)",
         "%.1f KB (%s bytes)",
         "%.2f GB (%s bytes)",
         "%.2f MB (%s bytes)",
@@ -341,6 +346,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "bytes",
     }),
     "pt_BR": frozenset({
+        "Volume (↑ / ↓)",
         "%.1f KB (%s bytes)",
         "%.2f GB (%s bytes)",
         "%.2f MB (%s bytes)",

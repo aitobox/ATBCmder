@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (
     QMenu, QToolTip, QFrame
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui.theme_binding import bind_style
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -27,6 +27,21 @@ def format_time_ms(ms: int) -> str:
     return f"{m:02d}:{s:02d}"
 
 
+def format_speed(rate: float) -> str:
+    """'1x', '1.25x', '0.5x' — trailing zeros trimmed, one 'x'."""
+    return f"{rate:.2f}".rstrip("0").rstrip(".") + "x"
+
+
+#: Stroke colour of OSD icons; the OSD is always dark glass.
+OSD_ICON_COLOR = "#F8FAFC"
+
+
+def osd_icon(name: str, size: int = 18):
+    from PySide6.QtGui import QIcon
+    from ..utils import lucide_icon
+    return lucide_icon(name, size, OSD_ICON_COLOR) or QIcon()
+
+
 class JumpSlider(QSlider):
     """Horizontal slider allowing direct click-to-seek and hover timestamp tooltip."""
     
@@ -37,25 +52,43 @@ class JumpSlider(QSlider):
         self.setMouseTracking(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
+    def _value_at(self, x: float) -> int:
+        span = self.maximum() - self.minimum()
+        ratio = max(0.0, min(1.0, x / self.width())) if self.width() > 0 else 0.0
+        return int(self.minimum() + ratio * span)
+
     def mousePressEvent(self, ev) -> None:
-        if ev.button() == Qt.MouseButton.LeftButton:
-            if self.maximum() > self.minimum() and self.width() > 0:
-                pos_x = ev.position().x()
-                ratio = max(0.0, min(1.0, pos_x / self.width()))
-                val = int(self.minimum() + ratio * (self.maximum() - self.minimum()))
-                self.setValue(val)
-                self.sliderMoved.emit(val)
+        """Jump straight to the clicked position and start dragging from there.
+
+        The base class would treat a click off the handle as a page step and
+        move the value away from where the user clicked, so it is not called.
+        """
+        if ev.button() == Qt.MouseButton.LeftButton and self.maximum() > self.minimum():
+            self.setSliderDown(True)
+            self.setSliderPosition(self._value_at(ev.position().x()))  # emits sliderMoved
+            ev.accept()
+            return
         super().mousePressEvent(ev)
+
+    def mouseReleaseEvent(self, ev) -> None:
+        if ev.button() == Qt.MouseButton.LeftButton and self.isSliderDown():
+            self.setSliderDown(False)  # emits sliderReleased
+            ev.accept()
+            return
+        super().mouseReleaseEvent(ev)
 
     def mouseMoveEvent(self, ev) -> None:
         if self.maximum() > self.minimum() and self.width() > 0:
             pos_x = ev.position().x()
-            ratio = max(0.0, min(1.0, pos_x / self.width()))
-            ms_val = int(self.minimum() + ratio * (self.maximum() - self.minimum()))
+            ms_val = self._value_at(pos_x)
+            if self.isSliderDown():
+                self.setSliderPosition(ms_val)
             self.hover_position.emit(ms_val)
-            time_str = format_time_ms(ms_val)
             global_pos = self.mapToGlobal(QPoint(int(pos_x), -25))
-            QToolTip.showText(global_pos, time_str, self)
+            QToolTip.showText(global_pos, format_time_ms(ms_val), self)
+            if self.isSliderDown():
+                ev.accept()
+                return
         super().mouseMoveEvent(ev)
 
     def leaveEvent(self, ev) -> None:
@@ -278,104 +311,78 @@ class VideoOsdControls(QFrame):
         time_row.addWidget(self.lbl_total_time)
         layout.addLayout(time_row)
 
-        # Main controls row
-        ctrl_row = QHBoxLayout()
+        # Main controls row (in its own widget so it can overflow into a chevron menu)
+        self.ctrl_widget = QWidget(self)
+        ctrl_row = QHBoxLayout(self.ctrl_widget)
+        ctrl_row.setContentsMargins(0, 0, 0, 0)
         ctrl_row.setSpacing(space("sm"))
 
+        def icon_button(icon: str, slot) -> QPushButton:
+            button = QPushButton(self.ctrl_widget)
+            button.setIcon(osd_icon(icon))
+            button.setProperty("osd_icon", icon)
+            button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            if slot is not None:
+                button.clicked.connect(slot)
+            return button
+
         # Left playback navigation
-        self.btn_prev = QPushButton("⏮", self)
-        self.btn_prev.setToolTip(tr("Previous Video (P)"))
-        self.btn_prev.clicked.connect(self.prev_video_clicked.emit)
-
-        self.btn_rewind = QPushButton(tr("⏪ 10s"), self)
-        self.btn_rewind.setToolTip(tr("Rewind 10s (Left Arrow)"))
-        self.btn_rewind.clicked.connect(lambda: self.skip_relative_requested.emit(-10000))
-
-        self.btn_play_pause = QPushButton("▶ " + tr("Play"), self)
-        self.btn_play_pause.setToolTip(tr("Play / Pause (Space)"))
-        self.btn_play_pause.clicked.connect(self.play_pause_clicked.emit)
-
-        self.btn_forward = QPushButton(tr("10s ⏩"), self)
-        self.btn_forward.setToolTip(tr("Forward 10s (Right Arrow)"))
-        self.btn_forward.clicked.connect(lambda: self.skip_relative_requested.emit(10000))
-
-        self.btn_next = QPushButton("⏭", self)
-        self.btn_next.setToolTip(tr("Next Video (N)"))
-        self.btn_next.clicked.connect(self.next_video_clicked.emit)
-
-        ctrl_row.addWidget(self.btn_prev)
-        ctrl_row.addWidget(self.btn_rewind)
-        ctrl_row.addWidget(self.btn_play_pause)
-        ctrl_row.addWidget(self.btn_forward)
-        ctrl_row.addWidget(self.btn_next)
+        self.btn_prev = icon_button("skip-back", self.prev_video_clicked.emit)
+        self.btn_rewind = icon_button("rewind", lambda: self.skip_relative_requested.emit(-10000))
+        self.btn_play_pause = icon_button("play", self.play_pause_clicked.emit)
+        self.btn_forward = icon_button("fast-forward", lambda: self.skip_relative_requested.emit(10000))
+        self.btn_next = icon_button("skip-forward", self.next_video_clicked.emit)
+        for button in (self.btn_prev, self.btn_rewind, self.btn_play_pause, self.btn_forward, self.btn_next):
+            ctrl_row.addWidget(button)
 
         # Volume controls
-        self.btn_volume = QPushButton("🔊", self)
-        self.btn_volume.setToolTip(tr("Mute / Unmute (M)"))
-        self.btn_volume.setFixedWidth(32)
-        self.btn_volume.clicked.connect(self.mute_toggled.emit)
-
-        self.volume_slider = QSlider(Qt.Orientation.Horizontal, self)
+        self.btn_volume = icon_button("volume-2", self.mute_toggled.emit)
+        self.volume_slider = QSlider(Qt.Orientation.Horizontal, self.ctrl_widget)
         self.volume_slider.setRange(0, 100)
         self.volume_slider.setValue(100)
         self.volume_slider.setFixedWidth(70)
         self.volume_slider.valueChanged.connect(self.volume_changed.emit)
-
         ctrl_row.addWidget(self.btn_volume)
         ctrl_row.addWidget(self.volume_slider)
-
         ctrl_row.addStretch()
 
         # Advanced tools (Speed, Subtitles, Loop, Rotate, Aspect, Snapshot, Playlist, Fullscreen)
-        self.btn_speed = QPushButton("1.0x", self)
-        self.btn_speed.setToolTip(tr("Playback Speed ([ / ])"))
+        self.btn_speed = QPushButton("1x", self.ctrl_widget)
+        self.btn_speed.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self._setup_speed_menu()
         ctrl_row.addWidget(self.btn_speed)
 
-        self.btn_subtitles = QPushButton("💬 " + tr("Subtitles"), self)
-        self.btn_subtitles.setToolTip(tr("Subtitles (C / V)"))
+        self.btn_subtitles = icon_button("captions", None)
         self.subtitles_menu = QMenu(self)
         self.btn_subtitles.setMenu(self.subtitles_menu)
         ctrl_row.addWidget(self.btn_subtitles)
 
-        self.btn_loop = QPushButton("🔁", self)
-        self.btn_loop.setToolTip(tr("Loop Mode: Off (L)"))
-        self.btn_loop.clicked.connect(self.loop_mode_toggled.emit)
-        ctrl_row.addWidget(self.btn_loop)
+        self.btn_loop = icon_button("arrow-right", self.loop_mode_toggled.emit)
+        self.btn_rotate = icon_button("viewer-rotate-cw", self.rotate_clicked.emit)
+        self.btn_aspect = icon_button("ratio", self.aspect_ratio_clicked.emit)
+        self.btn_snapshot = icon_button("camera", self.snapshot_clicked.emit)
+        self.btn_playlist = icon_button("list-video", self.playlist_clicked.emit)
+        self.btn_fullscreen = icon_button("maximize", self.fullscreen_toggled.emit)
+        for button in (self.btn_loop, self.btn_rotate, self.btn_aspect, self.btn_snapshot,
+                       self.btn_playlist, self.btn_fullscreen):
+            ctrl_row.addWidget(button)
 
-        self.btn_rotate = QPushButton("🔄", self)
-        self.btn_rotate.setToolTip(tr("Rotate 90° (R)"))
-        self.btn_rotate.clicked.connect(self.rotate_clicked.emit)
-        ctrl_row.addWidget(self.btn_rotate)
+        layout.addWidget(self.ctrl_widget)
 
-        self.btn_aspect = QPushButton("📐", self)
-        self.btn_aspect.setToolTip(tr("Aspect Ratio (A)"))
-        self.btn_aspect.clicked.connect(self.aspect_ratio_clicked.emit)
-        ctrl_row.addWidget(self.btn_aspect)
+        from ..overflow_toolbar import OverflowController
+        self._overflow = OverflowController(
+            self.ctrl_widget, pinned=[self.btn_play_pause, self.btn_volume, self.volume_slider])
+        self.retranslate_ui()
 
-        self.btn_snapshot = QPushButton("📸", self)
-        self.btn_snapshot.setToolTip(tr("Capture Snapshot (S)"))
-        self.btn_snapshot.clicked.connect(self.snapshot_clicked.emit)
-        ctrl_row.addWidget(self.btn_snapshot)
-
-        self.btn_playlist = QPushButton("📑", self)
-        self.btn_playlist.setToolTip(tr("Directory Playlist"))
-        self.btn_playlist.clicked.connect(self.playlist_clicked.emit)
-        ctrl_row.addWidget(self.btn_playlist)
-
-        self.btn_fullscreen = QPushButton("⛶", self)
-        fs_tip = tr("Fullscreen (F / ⌥↩)") if sys.platform == "darwin" else tr("Fullscreen (F / Alt+Enter)")
-        self.btn_fullscreen.setToolTip(fs_tip)
-        self.btn_fullscreen.clicked.connect(self.fullscreen_toggled.emit)
-        ctrl_row.addWidget(self.btn_fullscreen)
-
-        layout.addLayout(ctrl_row)
+    def _set_icon(self, button: QPushButton, icon: str) -> None:
+        button.setIcon(osd_icon(icon))
+        button.setProperty("osd_icon", icon)
 
     def _setup_speed_menu(self) -> None:
         menu = QMenu(self)
         speeds = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
         for spd in speeds:
-            act = menu.addAction(f"{spd:.2f}x".rstrip('0').rstrip('.') + "x")
+            act = menu.addAction(format_speed(spd))
             act.triggered.connect(lambda checked=False, s=spd: self._on_speed_selected(s))
         self.btn_speed.setMenu(menu)
 
@@ -384,40 +391,41 @@ class VideoOsdControls(QFrame):
         self.speed_changed.emit(spd)
 
     def set_speed_display(self, spd: float) -> None:
-        text = f"{spd:.2f}".rstrip('0').rstrip('.') + "x"
-        self.btn_speed.setText(text)
+        self.btn_speed.setText(format_speed(spd))
 
     def set_play_state(self, playing: bool) -> None:
         self._is_playing = bool(playing)
-        if self._is_playing:
-            self.btn_play_pause.setText("⏸ " + tr("Pause"))
-        else:
-            self.btn_play_pause.setText("▶ " + tr("Play"))
+        self._set_icon(self.btn_play_pause, "pause" if self._is_playing else "play")
+        label = tr("Pause") if self._is_playing else tr("Play")
+        self.btn_play_pause.setAccessibleName(label)
+        self.btn_play_pause.setToolTip(safe_tr("%s (Space)", label))
 
     def set_loop_mode(self, mode: str) -> None:
         """Update loop button glyph, tooltip, and tracked state."""
         self._loop_mode = mode
         if mode == "single":
-            self.btn_loop.setText("🔂")
-            self.btn_loop.setToolTip(tr("Loop: Single Track (L)"))
+            self._set_icon(self.btn_loop, "repeat-1")
+            tip = tr("Loop: Single Track (L)")
         elif mode == "playlist":
-            self.btn_loop.setText("🔁")
-            self.btn_loop.setToolTip(tr("Loop: Entire Playlist (L)"))
+            self._set_icon(self.btn_loop, "repeat")
+            tip = tr("Loop: Entire Playlist (L)")
         elif mode == "none":
-            self.btn_loop.setText("➡️")
-            self.btn_loop.setToolTip(tr("Loop: Off (L)"))
+            self._set_icon(self.btn_loop, "arrow-right")
+            tip = tr("Loop: Off (L)")
         else:
-            self.btn_loop.setToolTip(tr("Loop Mode: Off (L)"))
+            tip = tr("Loop Mode: Off (L)")
+        self.btn_loop.setToolTip(tip)
+        self.btn_loop.setAccessibleName(tip)
 
     def set_volume_display(self, vol: int, muted: bool = False) -> None:
         if not self.volume_slider.isSliderDown():
             self.volume_slider.setValue(vol)
         if muted or vol == 0:
-            self.btn_volume.setText("🔇")
+            self._set_icon(self.btn_volume, "volume-x")
         elif vol < 40:
-            self.btn_volume.setText("🔉")
+            self._set_icon(self.btn_volume, "volume-1")
         else:
-            self.btn_volume.setText("🔊")
+            self._set_icon(self.btn_volume, "volume-2")
 
     def update_time(self, position_ms: int, duration_ms: int) -> None:
         dur = max(0, int(duration_ms))
@@ -452,23 +460,24 @@ class VideoOsdControls(QFrame):
         load_act.triggered.connect(lambda: self.subtitle_track_selected.emit(-2))
 
     def retranslate_ui(self) -> None:
-        """Update translated tooltips and labels."""
-        self.btn_prev.setToolTip(tr("Previous Video (P)"))
-        self.btn_rewind.setText(tr("⏪ 10s"))
-        self.btn_rewind.setToolTip(tr("Rewind 10s (Left Arrow)"))
-        self.btn_forward.setText(tr("10s ⏩"))
-        self.btn_forward.setToolTip(tr("Forward 10s (Right Arrow)"))
-        self.btn_next.setToolTip(tr("Next Video (N)"))
-        self.btn_volume.setToolTip(tr("Mute / Unmute (M)"))
-        self.btn_speed.setToolTip(tr("Playback Speed ([ / ])"))
-        self.btn_subtitles.setText("💬 " + tr("Subtitles"))
-        self.btn_subtitles.setToolTip(tr("Subtitles (C / V)"))
-        self.btn_rotate.setToolTip(tr("Rotate 90° (R)"))
-        self.btn_aspect.setToolTip(tr("Aspect Ratio (A)"))
-        self.btn_snapshot.setToolTip(tr("Capture Snapshot (S)"))
-        self.btn_playlist.setToolTip(tr("Directory Playlist"))
+        """Update translated tooltips, accessible names and labels."""
         fs_tip = tr("Fullscreen (F / ⌥↩)") if sys.platform == "darwin" else tr("Fullscreen (F / Alt+Enter)")
-        self.btn_fullscreen.setToolTip(fs_tip)
-        self.btn_play_pause.setToolTip(tr("Play / Pause (Space)"))
+        for button, tip in (
+            (self.btn_prev, tr("Previous Video (Page Up)")),
+            (self.btn_rewind, tr("Rewind 10s (Left Arrow)")),
+            (self.btn_forward, tr("Forward 10s (Right Arrow)")),
+            (self.btn_next, tr("Next Video (Page Down)")),
+            (self.btn_volume, tr("Mute / Unmute (M)")),
+            (self.btn_speed, tr("Playback Speed ([ / ])")),
+            (self.btn_subtitles, tr("Subtitles (C / V)")),
+            (self.btn_rotate, tr("Rotate 90° (R)")),
+            (self.btn_aspect, tr("Aspect Ratio (A)")),
+            (self.btn_snapshot, tr("Capture Snapshot (S)")),
+            (self.btn_playlist, tr("Directory Playlist")),
+            (self.btn_fullscreen, fs_tip),
+        ):
+            button.setToolTip(tip)
+            button.setAccessibleName(tip)
+        self._overflow.retranslate_ui()
         self.set_play_state(self._is_playing)
         self.set_loop_mode(self._loop_mode)

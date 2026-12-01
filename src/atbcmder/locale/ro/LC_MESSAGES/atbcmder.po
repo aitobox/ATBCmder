@@ -516,10 +516,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (unitate ZIP)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10s ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10s ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7916,10 +7914,8 @@ msgstr "Următorul pas"
 msgid "Next Track"
 msgstr "Următoarea piesă"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "Următorul videoclip (N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "Următorul videoclip (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -9063,10 +9059,8 @@ msgstr "Redare/Pauză (Spațiu)"
 msgid "Play Wave File"
 msgstr "Redă fișierul WAV"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "Joacă în fundal"
+#~ msgid "Play in background"
+#~ msgstr "Joacă în fundal"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -9248,10 +9242,8 @@ msgstr "Slide anterior"
 msgid "Previous Track"
 msgstr "Piesa anterioară"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "Videoclipul precedent (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "Videoclipul precedent (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -12276,10 +12268,8 @@ msgstr "Scrieți șirul în fișier"
 msgid "Subject:"
 msgstr "Subiect:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "Subtitrări"
+#~ msgid "Subtitles"
+#~ msgstr "Subtitrări"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "Subtitrări (*.srt *.vtt)"
@@ -14389,10 +14379,8 @@ msgstr "⌘T (filă nouă), ⌘W (închide fila), ⌃Tab (fila următoare)"
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (pachet), ⌥F9 (extras)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10s"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10s"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16925,3 +16913,60 @@ msgstr "Acest document trimite la un fișier de pe Mac:\n%s\n\nÎl deschideți c
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
 msgid "[Invalid image data]"
 msgstr "[Date de imagine nevalide]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s (Spațiu)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "Nu se poate reda „%s”: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "Fișierul nu a fost găsit"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "Videoclipul următor (Page Down)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "Deschide în playerul sistemului"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "Redă în fundal (Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "Viteza de redare"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "Videoclipul anterior (Page Up)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "Repetare: toate"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "Repetare: dezactivată"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "Repetare: una"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "Amestecare"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "Acest fișier nu poate fi redat: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "Volum (↑ / ↓)"

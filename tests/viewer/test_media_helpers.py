@@ -83,11 +83,9 @@ def test_find_subtitles_and_videos():
                 fp.write("dummy")
 
         subs = find_subtitles_for_video(vid1)
-        assert len(subs) == 3
-        # movie.srt and movie.zh.vtt must come before other.srt
-        assert subs[0] in (sub1, sub2)
-        assert subs[1] in (sub1, sub2)
-        assert subs[2] == sub3
+        # Only subtitles named after the video are auto-loaded; other.srt belongs elsewhere.
+        assert sorted(subs) == sorted([sub1, sub2])
+        assert sub3 not in subs
 
         videos, idx = find_sibling_videos(vid1, {".mp4", ".mkv"})
         assert len(videos) == 2

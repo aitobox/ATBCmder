@@ -497,10 +497,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (ZIP ドライブ)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10代⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10代⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7693,10 +7691,8 @@ msgstr "次のステップ"
 msgid "Next Track"
 msgstr "次のトラック"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "次のビデオ (N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "次のビデオ (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -8816,10 +8812,8 @@ msgstr "再生/一時停止(スペース)"
 msgid "Play Wave File"
 msgstr "Wave ファイルを再生する"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "バックグラウンド再生"
+#~ msgid "Play in background"
+#~ msgstr "バックグラウンド再生"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -8990,10 +8984,8 @@ msgstr "前のスライド"
 msgid "Previous Track"
 msgstr "前のトラック"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "前のビデオ (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "前のビデオ (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -11933,10 +11925,8 @@ msgstr "文字列をファイルに書き込む"
 msgid "Subject:"
 msgstr "件名:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "字幕"
+#~ msgid "Subtitles"
+#~ msgstr "字幕"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "字幕 (*.srt *.vtt)"
@@ -13970,10 +13960,8 @@ msgstr "⌘T (新規タブ), ⌘W (タブを閉じる), ⌃Tab (次のタブ)"
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (圧縮)、⌥F9 (解凍)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪10秒"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪10秒"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16378,3 +16366,60 @@ msgstr "このドキュメントは Mac 上のファイルにリンクしてい�
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
 msgid "[Invalid image data]"
 msgstr "[無効な画像データ]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s（スペース）"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "「%s」を再生できません：%s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "ファイルが見つかりません"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "次のビデオ（Page Down）"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "システムのプレーヤーで開く"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "バックグラウンドで再生（Esc）"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "再生速度"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "前のビデオ（Page Up）"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "リピート：すべて"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "リピート：オフ"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "リピート：1曲"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "シャッフル"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "このファイルは再生できません：%s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "音量（↑ / ↓）"

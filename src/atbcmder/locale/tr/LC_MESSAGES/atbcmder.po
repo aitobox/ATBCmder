@@ -494,10 +494,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (ZIP Sürücüsü)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10sn ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10sn ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7864,10 +7862,8 @@ msgstr "Sonraki Adım"
 msgid "Next Track"
 msgstr "Sonraki Parça"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "Sonraki Video (N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "Sonraki Video (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -9027,10 +9023,8 @@ msgstr "Oynat / Duraklat (Boşluk)"
 msgid "Play Wave File"
 msgstr "Wave Dosyasını Oynat"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "Arka planda oynat"
+#~ msgid "Play in background"
+#~ msgstr "Arka planda oynat"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -9208,10 +9202,8 @@ msgstr "Önceki Slayt"
 msgid "Previous Track"
 msgstr "Önceki Parça"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "Önceki Video (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "Önceki Video (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -12213,10 +12205,8 @@ msgstr "Dizeyi Dosyaya Yaz"
 msgid "Subject:"
 msgstr "Konu:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "Altyazılar"
+#~ msgid "Subtitles"
+#~ msgstr "Altyazılar"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "Altyazılar (*.srt *.vtt)"
@@ -14309,10 +14299,8 @@ msgstr "⌘T (yeni sekme), ⌘W (sekmeyi kapat), ⌃Sekme (sonraki sekme)"
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (paket), ⌥F9 (çıkar)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10s"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10s"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16839,3 +16827,60 @@ msgstr "Bu belge Mac’inizdeki bir dosyaya bağlantı veriyor:\n%s\n\nVarsayıl
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
 msgid "[Invalid image data]"
 msgstr "[Geçersiz görüntü verisi]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s (Boşluk)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "“%s” oynatılamıyor: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "Dosya bulunamadı"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "Sonraki video (Page Down)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "Sistem oynatıcısında aç"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "Arka planda çal (Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "Oynatma hızı"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "Önceki video (Page Up)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "Tekrarla: tümü"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "Tekrarla: kapalı"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "Tekrarla: tek parça"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "Karıştır"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "Bu dosya oynatılamıyor: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "Ses düzeyi (↑ / ↓)"

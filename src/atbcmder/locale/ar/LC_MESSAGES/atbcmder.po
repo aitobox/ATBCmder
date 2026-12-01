@@ -13918,3 +13918,82 @@ msgstr "الملف \"%s\" للقراءة فقط أو ليس لديك إذن بت
 #: src/atbcmder/ui/editor/replace_bar.py:266
 msgid "Invalid regex"
 msgstr "تعبير نمطي غير صالح"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2619
+msgid "Animated GIF"
+msgstr "صورة GIF متحركة"
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1581
+msgid "Applying filter…"
+msgstr "جارٍ تطبيق المرشح…"
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1568
+msgid "Image Too Large"
+msgstr "الصورة كبيرة جدًا"
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1468
+#: src/atbcmder/ui/image_editor.py:1482
+msgid "Removing watermark…"
+msgstr "جارٍ إزالة العلامة المائية…"
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:2620
+msgid ""
+"This GIF is animated. Saving it here keeps only the current fram"
+"e and loses the animation.\n\nSave anyway? (Use Save As to keep "
+"the original.)"
+msgstr "صورة GIF هذه متحركة. حفظها هنا يُبقي الإطار الحالي فقط وتضيع الحركة.\n\nهل تريد الحفظ على أي حال؟ (استخدم \"حفظ باسم\" للاحتفاظ بالأصل.)"
+
+#: src/atbcmder/ui/image_editor.py:1569
+msgid "This image is too large to upscale 2x. Resize it smaller first."
+msgstr "هذه الصورة أكبر من أن تُكبَّر مرتين. صغّرها أولًا."
+
+#~ msgid "no result"
+#~ msgstr ""

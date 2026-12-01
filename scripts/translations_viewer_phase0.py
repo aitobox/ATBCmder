@@ -953,9 +953,55 @@ ROWS_366: dict[str, tuple[str, ...]] = {
     "ar": ("تعبير نمطي غير صالح", "الملف \"%s\" للقراءة فقط أو ليس لديك إذن بتغييره.\n\nاستخدم \"حفظ باسم\" لحفظ نسخة في مكان آخر."),
 }
 
+# #368 — F4 image editor
+MSGIDS_368: tuple[str, ...] = (
+    "Animated GIF",
+    "This GIF is animated. Saving it here keeps only the current frame and loses the animation.\n\nSave anyway? (Use Save As to keep the original.)",
+    "Image Too Large",
+    "This image is too large to upscale 2x. Resize it smaller first.",
+    "Applying filter…",
+    "Removing watermark…",
+)
+
+ROWS_368: dict[str, tuple[str, ...]] = {
+    "zh_CN": ("GIF 动画", "这是一个 GIF 动画。在此保存只会保留当前帧，动画将丢失。\n\n仍要保存吗？（使用“另存为”可保留原文件。）", "图像过大", "此图像过大，无法放大 2 倍。请先将其缩小。", "正在应用滤镜…", "正在去除水印…"),
+    "zh_TW": ("GIF 動畫", "這是一個 GIF 動畫。在此儲存只會保留目前影格，動畫將會遺失。\n\n仍要儲存嗎？（使用「另存新檔」可保留原檔案。）", "影像過大", "此影像過大，無法放大 2 倍。請先將其縮小。", "正在套用濾鏡…", "正在移除浮水印…"),
+    "ja": ("アニメーション GIF", "この GIF はアニメーションです。ここに保存すると現在のフレームだけが残り、アニメーションは失われます。\n\n保存しますか?（元のファイルを残すには「別名で保存」を使用してください。）", "画像が大きすぎます", "この画像は大きすぎて 2 倍に拡大できません。先に縮小してください。", "フィルターを適用中…", "透かしを除去中…"),
+    "ko": ("애니메이션 GIF", "애니메이션 GIF입니다. 여기에 저장하면 현재 프레임만 남고 애니메이션은 사라집니다.\n\n그래도 저장할까요? (원본을 유지하려면 '다른 이름으로 저장'을 사용하세요.)", "이미지가 너무 큼", "이미지가 너무 커서 2배로 확대할 수 없습니다. 먼저 크기를 줄이세요.", "필터 적용 중…", "워터마크 제거 중…"),
+    "de": ("Animiertes GIF", "Dieses GIF ist animiert. Beim Speichern an dieser Stelle bleibt nur das aktuelle Bild erhalten, die Animation geht verloren.\n\nTrotzdem speichern? (Mit „Speichern unter“ bleibt das Original erhalten.)", "Bild zu groß", "Dieses Bild ist zu groß, um es zu verdoppeln. Verkleinern Sie es zuerst.", "Filter wird angewendet…", "Wasserzeichen wird entfernt…"),
+    "fr": ("GIF animé", "Ce GIF est animé. L'enregistrer ici ne conserve que l'image actuelle et perd l'animation.\n\nEnregistrer quand même ? (Utilisez Enregistrer sous pour garder l'original.)", "Image trop grande", "Cette image est trop grande pour être agrandie 2x. Réduisez-la d'abord.", "Application du filtre…", "Suppression du filigrane…"),
+    "es": ("GIF animado", "Este GIF es animado. Si lo guarda aquí, solo se conservará el fotograma actual y se perderá la animación.\n\n¿Guardar de todos modos? (Use Guardar como para conservar el original.)", "Imagen demasiado grande", "Esta imagen es demasiado grande para ampliarla al doble. Redúzcala primero.", "Aplicando filtro…", "Quitando marca de agua…"),
+    "it": ("GIF animata", "Questa GIF è animata. Salvandola qui resterà solo il fotogramma corrente e l'animazione andrà persa.\n\nSalvare comunque? (Usa Salva con nome per conservare l'originale.)", "Immagine troppo grande", "Questa immagine è troppo grande per essere ingrandita 2x. Riducila prima.", "Applicazione del filtro…", "Rimozione della filigrana…"),
+    "pt": ("GIF animado", "Este GIF é animado. Guardá-lo aqui mantém apenas a imagem atual e perde a animação.\n\nGuardar mesmo assim? (Use Guardar como para manter o original.)", "Imagem demasiado grande", "Esta imagem é demasiado grande para ampliar 2x. Reduza-a primeiro.", "A aplicar filtro…", "A remover marca de água…"),
+    "pt_BR": ("GIF animado", "Este GIF é animado. Salvá-lo aqui mantém apenas o quadro atual e perde a animação.\n\nSalvar mesmo assim? (Use Salvar como para manter o original.)", "Imagem grande demais", "Esta imagem é grande demais para ampliar 2x. Reduza-a primeiro.", "Aplicando filtro…", "Removendo marca d'água…"),
+    "nl": ("Geanimeerde GIF", "Deze GIF is geanimeerd. Hier opslaan bewaart alleen het huidige frame; de animatie gaat verloren.\n\nToch opslaan? (Gebruik Opslaan als om het origineel te behouden.)", "Afbeelding te groot", "Deze afbeelding is te groot om 2x te vergroten. Verklein hem eerst.", "Filter toepassen…", "Watermerk verwijderen…"),
+    "ru": ("Анимированный GIF", "Этот GIF анимирован. При сохранении здесь останется только текущий кадр, анимация будет потеряна.\n\nВсё равно сохранить? (Чтобы сохранить оригинал, используйте «Сохранить как».)", "Слишком большое изображение", "Изображение слишком велико для увеличения в 2 раза. Сначала уменьшите его.", "Применение фильтра…", "Удаление водяного знака…"),
+    "uk": ("Анімований GIF", "Цей GIF анімований. Якщо зберегти його тут, залишиться лише поточний кадр, а анімацію буде втрачено.\n\nУсе одно зберегти? (Щоб зберегти оригінал, скористайтеся «Зберегти як».)", "Завелике зображення", "Зображення завелике для збільшення вдвічі. Спершу зменште його.", "Застосування фільтра…", "Видалення водяного знака…"),
+    "be": ("Аніміраваны GIF", "Гэты GIF аніміраваны. Пры захаванні тут застанецца толькі бягучы кадр, анімацыя знікне.\n\nУсё роўна захаваць? (Каб захаваць арыгінал, скарыстайцеся «Захаваць як».)", "Занадта вялікі відарыс", "Відарыс занадта вялікі для павелічэння ў 2 разы. Спачатку паменшыце яго.", "Ужыванне фільтра…", "Выдаленне вадзянога знака…"),
+    "bg": ("Анимиран GIF", "Този GIF е анимиран. Ако го запазите тук, ще остане само текущият кадър и анимацията ще се загуби.\n\nДа се запази ли въпреки това? (Използвайте „Запазване като“, за да запазите оригинала.)", "Изображението е твърде голямо", "Изображението е твърде голямо за двукратно увеличение. Първо го намалете.", "Прилагане на филтър…", "Премахване на воден знак…"),
+    "pl": ("Animowany GIF", "Ten GIF jest animowany. Zapisanie go tutaj zachowa tylko bieżącą klatkę i usunie animację.\n\nZapisać mimo to? (Użyj „Zapisz jako”, aby zachować oryginał.)", "Obraz jest za duży", "Ten obraz jest za duży, aby powiększyć go 2x. Najpierw go zmniejsz.", "Stosowanie filtra…", "Usuwanie znaku wodnego…"),
+    "cs": ("Animovaný GIF", "Tento GIF je animovaný. Uložením sem se zachová jen aktuální snímek a animace se ztratí.\n\nPřesto uložit? (Chcete-li zachovat originál, použijte Uložit jako.)", "Obrázek je příliš velký", "Tento obrázek je příliš velký na dvojnásobné zvětšení. Nejprve jej zmenšete.", "Použití filtru…", "Odstraňování vodoznaku…"),
+    "sk": ("Animovaný GIF", "Tento GIF je animovaný. Uložením sem sa zachová len aktuálna snímka a animácia sa stratí.\n\nPredsa uložiť? (Ak chcete zachovať originál, použite Uložiť ako.)", "Obrázok je príliš veľký", "Tento obrázok je príliš veľký na dvojnásobné zväčšenie. Najprv ho zmenšite.", "Použitie filtra…", "Odstraňovanie vodoznaku…"),
+    "sl": ("Animirani GIF", "Ta GIF je animiran. Če ga shranite tukaj, ostane le trenutna sličica, animacija pa se izgubi.\n\nVseeno shranim? (Z ukazom Shrani kot ohranite izvirnik.)", "Slika je prevelika", "Slika je prevelika za dvakratno povečavo. Najprej jo pomanjšajte.", "Uveljavljanje filtra …", "Odstranjevanje vodnega žiga …"),
+    "hr": ("Animirani GIF", "Ovaj GIF je animiran. Spremanjem ovdje ostaje samo trenutačni kadar, a animacija se gubi.\n\nSvejedno spremiti? (Upotrijebite Spremi kao da biste zadržali izvornik.)", "Slika je prevelika", "Slika je prevelika za dvostruko povećanje. Najprije je smanjite.", "Primjena filtra…", "Uklanjanje vodenog žiga…"),
+    "sr": ("Анимирани GIF", "Овај GIF је анимиран. Ако га сачувате овде, остаће само тренутни кадар, а анимација ће се изгубити.\n\nИпак сачувати? (Користите „Сачувај као” да бисте задржали оригинал.)", "Слика је превелика", "Слика је превелика да би се увећала два пута. Прво је смањите.", "Примена филтера…", "Уклањање воденог жига…"),
+    "sr@latin": ("Animirani GIF", "Ovaj GIF je animiran. Ako ga sačuvate ovde, ostaće samo trenutni kadar, a animacija će se izgubiti.\n\nIpak sačuvati? (Koristite „Sačuvaj kao” da biste zadržali original.)", "Slika je prevelika", "Slika je prevelika da bi se uvećala dva puta. Prvo je smanjite.", "Primena filtera…", "Uklanjanje vodenog žiga…"),
+    "hu": ("Animált GIF", "Ez a GIF animált. Ha ide menti, csak az aktuális képkocka marad meg, az animáció elvész.\n\nMégis menti? (Az eredeti megtartásához használja a Mentés másként parancsot.)", "Túl nagy kép", "A kép túl nagy a kétszeres nagyításhoz. Előbb kicsinyítse le.", "Szűrő alkalmazása…", "Vízjel eltávolítása…"),
+    "ro": ("GIF animat", "Acest GIF este animat. Salvarea aici păstrează doar cadrul curent și pierde animația.\n\nSalvați oricum? (Folosiți Salvare ca pentru a păstra originalul.)", "Imagine prea mare", "Imaginea este prea mare pentru a fi mărită de 2 ori. Micșorați-o mai întâi.", "Se aplică filtrul…", "Se elimină filigranul…"),
+    "tr": ("Hareketli GIF", "Bu GIF hareketli. Buraya kaydetmek yalnızca geçerli kareyi tutar ve animasyonu kaybeder.\n\nYine de kaydedilsin mi? (Orijinali korumak için Farklı Kaydet'i kullanın.)", "Görüntü çok büyük", "Bu görüntü 2 kat büyütülemeyecek kadar büyük. Önce küçültün.", "Filtre uygulanıyor…", "Filigran kaldırılıyor…"),
+    "el": ("Κινούμενο GIF", "Αυτό το GIF είναι κινούμενο. Η αποθήκευση εδώ κρατά μόνο το τρέχον καρέ και χάνεται η κίνηση.\n\nΝα αποθηκευτεί παρ' όλα αυτά; (Χρησιμοποιήστε την Αποθήκευση ως για να κρατήσετε το πρωτότυπο.)", "Πολύ μεγάλη εικόνα", "Η εικόνα είναι πολύ μεγάλη για διπλασιασμό. Μικρύνετέ την πρώτα.", "Εφαρμογή φίλτρου…", "Αφαίρεση υδατογραφήματος…"),
+    "da": ("Animeret GIF", "Denne GIF er animeret. Gemmes den her, bevares kun det aktuelle billede, og animationen går tabt.\n\nGem alligevel? (Brug Gem som for at beholde originalen.)", "Billedet er for stort", "Billedet er for stort til at blive forstørret 2x. Formindsk det først.", "Anvender filter…", "Fjerner vandmærke…"),
+    "nb": ("Animert GIF", "Denne GIF-en er animert. Lagrer du den her, beholdes bare det gjeldende bildet, og animasjonen går tapt.\n\nLagre likevel? (Bruk Lagre som for å beholde originalen.)", "Bildet er for stort", "Bildet er for stort til å forstørres 2x. Gjør det mindre først.", "Bruker filter …", "Fjerner vannmerke …"),
+    "nn": ("Animert GIF", "Denne GIF-en er animert. Lagrar du han her, blir berre det gjeldande biletet teke vare på, og animasjonen går tapt.\n\nLagra likevel? (Bruk Lagra som for å halde på originalen.)", "Biletet er for stort", "Biletet er for stort til å forstørrast 2x. Gjer det mindre først.", "Bruker filter …", "Fjernar vassmerke …"),
+    "ca": ("GIF animat", "Aquest GIF és animat. Si el deseu aquí, només es conservarà el fotograma actual i es perdrà l'animació.\n\nVoleu desar-lo igualment? (Feu servir Anomena i desa per conservar l'original.)", "Imatge massa gran", "Aquesta imatge és massa gran per ampliar-la 2x. Reduïu-la primer.", "S'està aplicant el filtre…", "S'està eliminant la marca d'aigua…"),
+    "ar": ("صورة GIF متحركة", "صورة GIF هذه متحركة. حفظها هنا يُبقي الإطار الحالي فقط وتضيع الحركة.\n\nهل تريد الحفظ على أي حال؟ (استخدم \"حفظ باسم\" للاحتفاظ بالأصل.)", "الصورة كبيرة جدًا", "هذه الصورة أكبر من أن تُكبَّر مرتين. صغّرها أولًا.", "جارٍ تطبيق المرشح…", "جارٍ إزالة العلامة المائية…"),
+}
+
+
 BATCHES: tuple[tuple[tuple[str, ...], dict[str, tuple[str, ...]]], ...] = (
     (MSGIDS, ROWS),
     (MSGIDS_366, ROWS_366),
+    (MSGIDS_368, ROWS_368),
 )
 
 

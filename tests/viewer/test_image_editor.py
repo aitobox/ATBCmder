@@ -243,7 +243,7 @@ def test_watermark_editor_integration(qtbot, tmp_path):
     assert dialog.panel_watermark is not None
 
     # Test watermark modification detection
-    dialog.canvas.watermark_item.setVisible(True)
+    dialog._set_watermark_visible(True)
     assert dialog._is_modified()
 
     # Bake annotations

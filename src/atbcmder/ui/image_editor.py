@@ -13,29 +13,220 @@ import os
 import datetime
 from enum import Enum
 import numpy as np
-from PySide6.QtCore import QBuffer, QByteArray, QEvent, QIODevice, Qt, QRectF, QSize, Signal, QObject, QRunnable, QThreadPool, QPointF, QRect
+from typing import Callable
+
+from PySide6.QtCore import (
+    QBuffer, QByteArray, QEvent, QEventLoop, QIODevice, Qt, QRectF, QSize, Signal, QObject,
+    QRunnable, QThread, QThreadPool, QPointF, QRect,
+)
 from PySide6.QtGui import (
     QPixmap, QImageReader, QPainter, QColor, QIcon, QImage,
     QTransform, QPainterPath, QPen, QFont, QKeySequence, QShortcut,
-    QCloseEvent, QImageWriter
+    QCloseEvent, QImageWriter, QUndoCommand, QUndoStack,
 )
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QApplication,
     QGraphicsView, QGraphicsScene, QGraphicsItem, QGraphicsPixmapItem, QGraphicsTextItem,
     QGraphicsLineItem, QGraphicsRectItem, QGraphicsPathItem,
     QStackedWidget, QPushButton, QLabel, QMessageBox,
-    QSlider, QColorDialog, QListWidget, QListWidgetItem, QGroupBox, QLineEdit, QComboBox
+    QSlider, QColorDialog, QListWidget, QListWidgetItem, QGroupBox, QLineEdit, QComboBox,
+    QProgressDialog, QScrollArea, QFrame,
 )
 
 from ..core.i18n import tr, safe_tr, on_language_changed
 from ..core.jpeg_metadata import transplant_metadata
 from ..core.theme_manager import ThemeManager
 from ..utils.atomic_write import atomic_write_bytes
-from ..utils.qt_utils import safe_disconnect
+from ..utils.qt_utils import delete_thread_when_finished, safe_disconnect
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 _JPEG_SAVE_QUALITY = 95
+# Undo keeps full image snapshots; the step limit is derived from the image size
+# so the history stays under this budget (and between these bounds).
+_UNDO_MEMORY_BUDGET = 768 * 1024 * 1024
+_UNDO_MIN_STEPS = 5
+_UNDO_MAX_STEPS = 25
+# 2x upscale is refused above this many output pixels (~64 MP, ~256 MB RGBA).
+_MAX_UPSCALE_PIXELS = 64_000_000
+
+
+def _undo_limit_for(image: QImage) -> int:
+    per_step = max(1, image.sizeInBytes()) * 2  # before + after snapshot
+    return max(_UNDO_MIN_STEPS, min(_UNDO_MAX_STEPS, _UNDO_MEMORY_BUDGET // per_step))
+
+
+def _style_snapshot(item: object) -> tuple:
+    """Everything the colour/width/font controls can change on an annotation."""
+    if isinstance(item, QGraphicsTextItem):
+        return ("text", item.toHtml(), QFont(item.font()), QColor(item.defaultTextColor()))
+    if hasattr(item, "pen"):
+        return ("shape", QPen(item.pen()))
+    return ("other",)
+
+
+def _style_restore(item: object, snapshot: tuple) -> None:
+    if snapshot[0] == "text" and isinstance(item, QGraphicsTextItem):
+        item.setFont(snapshot[2])
+        item.setDefaultTextColor(snapshot[3])
+        item.setHtml(snapshot[1])
+    elif snapshot[0] == "shape" and hasattr(item, "setPen"):
+        item.setPen(snapshot[1])
+
+
+class _ImageChangeCommand(QUndoCommand):
+    """A pixel change (crop, filter, mosaic...).
+
+    The caller changes the image right after pushing; the result is captured at
+    the first undo. The stack is strictly chronological, so the image shown at
+    that moment is exactly this command's result.
+    """
+
+    def __init__(self, editor: "ImageEditorDialog", before: QImage, text: str) -> None:
+        super().__init__(text)
+        self._editor = editor
+        self._before = before
+        self._after: QImage | None = None
+        self._applied = False
+
+    def redo(self) -> None:
+        if not self._applied:
+            self._applied = True
+            return
+        if self._after is not None:
+            self._editor._show_image(self._after)
+
+    def undo(self) -> None:
+        self._after = self._editor.current_image
+        self._editor._show_image(self._before)
+
+
+class _BakeCommand(QUndoCommand):
+    """Flatten annotations and the watermark into the pixels (before a transform)."""
+
+    def __init__(self, editor: "ImageEditorDialog") -> None:
+        super().__init__("Flatten annotations")
+        self._editor = editor
+        self._items = list(editor._annotations)
+        watermark = getattr(editor.canvas, "watermark_item", None)
+        self._watermark_visible = bool(watermark is not None and watermark.isVisible())
+        self._before = editor.current_image
+        self._after = editor._render_annotated_image()
+
+    def redo(self) -> None:
+        self._editor._commit_baked_image(self._after)
+
+    def undo(self) -> None:
+        editor = self._editor
+        for item, _label in self._items:
+            if item.scene() is None:
+                editor.canvas.scene.addItem(item)
+        editor._annotations = list(self._items)
+        editor._refresh_annotation_list()
+        watermark = getattr(editor.canvas, "watermark_item", None)
+        if watermark is not None:
+            watermark.setVisible(self._watermark_visible)
+        editor._show_image(self._before)
+
+
+class _AnnotationCommand(QUndoCommand):
+    """Add (``add=True``) or delete a vector annotation."""
+
+    def __init__(self, editor: "ImageEditorDialog", item: object, label: str, add: bool) -> None:
+        super().__init__("Add annotation" if add else "Delete annotation")
+        self._editor = editor
+        self._item = item
+        self._label = label
+        self._add = add
+        self._index = -1
+
+    def _attach(self) -> None:
+        editor = self._editor
+        if self._item.scene() is None:
+            editor.canvas.scene.addItem(self._item)
+        if all(item is not self._item for item, _ in editor._annotations):
+            index = self._index if 0 <= self._index <= len(editor._annotations) else len(editor._annotations)
+            editor._annotations.insert(index, (self._item, self._label))
+        editor._refresh_annotation_list()
+
+    def _detach(self) -> None:
+        editor = self._editor
+        for i, (item, _label) in enumerate(editor._annotations):
+            if item is self._item:
+                self._index = i
+                del editor._annotations[i]
+                break
+        if self._item.scene() is not None:
+            self._item.scene().removeItem(self._item)
+        editor._refresh_annotation_list()
+
+    def redo(self) -> None:
+        self._attach() if self._add else self._detach()
+
+    def undo(self) -> None:
+        self._detach() if self._add else self._attach()
+
+
+class _StyleCommand(QUndoCommand):
+    """Colour, line width or font change on the selected annotations."""
+
+    _ID = 7301
+
+    def __init__(self, items: list, before: list[tuple], after: list[tuple], text: str) -> None:
+        super().__init__(text)
+        self._items = items
+        self._before = before
+        self._after = after
+
+    def id(self) -> int:
+        return self._ID
+
+    def mergeWith(self, other: QUndoCommand) -> bool:
+        # Dragging the width slider or font size spinner is one undo step.
+        if not isinstance(other, _StyleCommand) or other.text() != self.text():
+            return False
+        if [id(i) for i in other._items] != [id(i) for i in self._items]:
+            return False
+        self._after = other._after
+        return True
+
+    def redo(self) -> None:
+        for item, snap in zip(self._items, self._after, strict=True):
+            _style_restore(item, snap)
+
+    def undo(self) -> None:
+        for item, snap in zip(self._items, self._before, strict=True):
+            _style_restore(item, snap)
+
+
+class _WatermarkVisibilityCommand(QUndoCommand):
+    def __init__(self, item: QGraphicsItem, visible: bool) -> None:
+        super().__init__("Add watermark" if visible else "Remove watermark")
+        self._item = item
+        self._visible = visible
+
+    def redo(self) -> None:
+        self._item.setVisible(self._visible)
+
+    def undo(self) -> None:
+        self._item.setVisible(not self._visible)
+
+
+class _ImageJob(QThread):
+    """Runs a slow image operation (OpenCV filter, inpaint, upscale) off the GUI thread."""
+
+    def __init__(self, func: Callable[[QImage], QImage], image: QImage) -> None:
+        super().__init__()
+        self._func = func
+        self._image = image
+        self.result: QImage | None = None
+        self.error = ""
+
+    def run(self) -> None:
+        try:
+            self.result = self._func(self._image)
+        except Exception as exc:  # reported to the user by the caller
+            self.error = str(exc)
 
 
 class CheckerboardScene(QGraphicsScene):
@@ -495,9 +686,8 @@ class ImageCanvas(QGraphicsView):
         if self.scene.sceneRect().isValid() and not self.scene.sceneRect().isEmpty():
             self.resetTransform()
             self.fitInView(self.scene.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
-            view_w = self.viewport().width()
-            scene_w = max(1, self.scene.sceneRect().width())
-            self._zoom = view_w / scene_w
+            # The fitted scale may be limited by height (portrait images), so read it back.
+            self._zoom = self.transform().m11()
             self._notify_zoom()
 
     def _notify_zoom(self) -> None:
@@ -689,7 +879,11 @@ class ImageCanvas(QGraphicsView):
         super().mouseReleaseEvent(event)
 
     def keyPressEvent(self, event):
-        if event.key() in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace):
+        focus = self.scene.focusItem()
+        editing_text = isinstance(focus, QGraphicsTextItem) and bool(
+            focus.textInteractionFlags() & Qt.TextInteractionFlag.TextEditable
+        )
+        if event.key() in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace) and not editing_text:
             dialog = self.window()
             if hasattr(dialog, '_delete_selected_annotation'):
                 dialog._delete_selected_annotation()
@@ -721,6 +915,8 @@ class ImageEditorDialog(QMainWindow):
         self.filename = os.path.basename(filepath)
         self.setWindowTitle(tr("Image Editor") + " - " + self.filename)
         self.resize(1000, 700)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        self._closing = False
 
         central_widget = QWidget(self)
         self.setCentralWidget(central_widget)
@@ -757,9 +953,11 @@ class ImageEditorDialog(QMainWindow):
         
         self.current_image = QImage()
         self._fine_rot_base_image: QImage | None = None
-        # Undo/Redo stacks: each entry is (QImage snapshot, [graphics items removed])
-        self._undo_stack: list[tuple[QImage, list]] = []
-        self._redo_stack: list[tuple[QImage, list]] = []
+        # One chronological history for pixel edits, transforms, annotations and the
+        # watermark; its step limit is set from the image size once it has loaded.
+        self._undo_stack = QUndoStack(self)
+        self._undo_stack.setUndoLimit(_UNDO_MAX_STEPS)
+        self._straighten_index: int | None = None
         # Track live annotation graphics items: list of (QGraphicsItem, label_str)
         self._annotations: list[tuple[object, str]] = []
 
@@ -773,7 +971,13 @@ class ImageEditorDialog(QMainWindow):
         self.tools_stack.addWidget(self.panel_annotation)
         self.tools_stack.addWidget(self.panel_watermark)
 
-        right_layout.addWidget(self.tools_stack, stretch=1)
+        # Scroll the tool panels so small windows never clip their controls.
+        tools_scroll = QScrollArea(right_panel)
+        tools_scroll.setWidgetResizable(True)
+        tools_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        tools_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        tools_scroll.setWidget(self.tools_stack)
+        right_layout.addWidget(tools_scroll, stretch=1)
         self._init_tool_strip(right_panel, right_layout)
         main_layout.addWidget(right_panel)
 
@@ -1077,9 +1281,9 @@ class ImageEditorDialog(QMainWindow):
             widget_remove.setVisible(not is_add)
             if is_add:
                 self.canvas.set_tool(ToolType.NONE)
-                self.canvas.watermark_item.setVisible(True)
+                self._set_watermark_visible(True)
             else:
-                self.canvas.watermark_item.setVisible(False)
+                self._set_watermark_visible(False)
                 if not btn_brush_remove.isChecked() and not btn_box_remove.isChecked():
                     btn_brush_remove.setChecked(True)
                     self.canvas.set_tool(ToolType.WATERMARK_BRUSH)
@@ -1089,7 +1293,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Clear button
         def _on_clear_watermark():
-            self.canvas.watermark_item.setVisible(False)
+            self._set_watermark_visible(False)
             self.canvas.watermark_item.set_pixmap(None)
             self.canvas.set_tool(ToolType.NONE)
             if btn_brush_remove.isChecked():
@@ -1101,8 +1305,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Helper to activate watermark
         def _ensure_watermark_active():
-            if not self.canvas.watermark_item.isVisible():
-                self.canvas.watermark_item.setVisible(True)
+            self._set_watermark_visible(True)
 
         def _on_type_changed(idx: int):
             t = combo_type.itemData(idx)
@@ -1257,21 +1460,12 @@ class ImageEditorDialog(QMainWindow):
         bpl = mask_img.bytesPerLine()
         mask_arr = np.frombuffer(ptr, np.uint8).reshape((h, bpl))[:, :w].copy()
         
-        try:
-            from atbcmder.utils import cv_tools
-            QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            mat = cv_tools.qimage_to_cv(self.current_image)
-            inpainted_mat = cv_tools.inpaint_mask(mat, mask_arr)
-            new_img = cv_tools.cv_to_qimage(inpainted_mat)
-            self._push_undo()
-            self.current_image = new_img
-            self._reset_fine_rot_ui()
-            self.canvas.set_image(self.current_image)
-        except Exception as e:
-            import logging
-            logging.error(f"Inpainting failed: {e}")
-        finally:
-            QApplication.restoreOverrideCursor()
+        from atbcmder.utils import cv_tools
+
+        def job(image: QImage) -> QImage:
+            return cv_tools.cv_to_qimage(cv_tools.inpaint_mask(cv_tools.qimage_to_cv(image), mask_arr))
+
+        self._apply_image_job(tr("Removing watermark…"), "Remove watermark", job)
 
     def _apply_box_inpaint(self, rect: QRect):
         if self.current_image.isNull() or rect.width() <= 0 or rect.height() <= 0:
@@ -1279,21 +1473,19 @@ class ImageEditorDialog(QMainWindow):
         img_rect = rect.intersected(self.current_image.rect())
         if img_rect.width() <= 0 or img_rect.height() <= 0:
             return
-        try:
-            from atbcmder.utils import cv_tools
-            QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            mat = cv_tools.qimage_to_cv(self.current_image)
-            inpainted_mat = cv_tools.inpaint_smart_rect(mat, (img_rect.x(), img_rect.y(), img_rect.width(), img_rect.height()))
-            new_img = cv_tools.cv_to_qimage(inpainted_mat)
-            self._push_undo()
-            self.current_image = new_img
-            self._reset_fine_rot_ui()
-            self.canvas.set_image(self.current_image)
-        except Exception as e:
-            import logging
-            logging.error(f"Smart box inpainting failed: {e}")
-        finally:
-            QApplication.restoreOverrideCursor()
+        from atbcmder.utils import cv_tools
+        box = (img_rect.x(), img_rect.y(), img_rect.width(), img_rect.height())
+
+        def job(image: QImage) -> QImage:
+            return cv_tools.cv_to_qimage(cv_tools.inpaint_smart_rect(cv_tools.qimage_to_cv(image), box))
+
+        self._apply_image_job(tr("Removing watermark…"), "Remove watermark", job)
+
+    def _set_watermark_visible(self, visible: bool) -> None:
+        """Show or hide the watermark as an undoable step (no-op if unchanged)."""
+        item = self.canvas.watermark_item
+        if item.isVisible() != visible:
+            self._undo_stack.push(_WatermarkVisibilityCommand(item, visible))
 
     def _create_heal_panel(self) -> QWidget:
         panel = QWidget()
@@ -1369,32 +1561,64 @@ class ImageEditorDialog(QMainWindow):
     def _apply_cv_filter(self, filter_name: str, intensity: float | None = None):
         if self.current_image.isNull():
             return
-            
-        try:
-            from atbcmder.utils import cv_tools
-            QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            
-            mat = cv_tools.qimage_to_cv(self.current_image)
-            func = getattr(cv_tools, filter_name)
-            
+        if filter_name == "hd_upscale_lanczos":
+            out_pixels = self.current_image.width() * self.current_image.height() * 4
+            if out_pixels > _MAX_UPSCALE_PIXELS:
+                QMessageBox.information(
+                    self, tr("Image Too Large"),
+                    tr("This image is too large to upscale 2x. Resize it smaller first."),
+                )
+                return
+        from atbcmder.utils import cv_tools
+        func = getattr(cv_tools, filter_name)
+
+        def job(image: QImage) -> QImage:
+            mat = cv_tools.qimage_to_cv(image)
             if intensity is not None and filter_name in ("text_contrast_enhance", "soft_enhance", "portrait_beautify"):
-                processed_mat = func(mat, intensity=intensity)
-            else:
-                processed_mat = func(mat)
-            
-            new_image = cv_tools.cv_to_qimage(processed_mat)
-            self._push_undo()
-            self.current_image = new_image
-            self._reset_fine_rot_ui()
-            self.canvas.set_image(self.current_image)
-            self._update_image_info_label()
-        except Exception as e:
-            import logging
-            logging.error(f"Failed to apply {filter_name}: {e}")
-            from PySide6.QtWidgets import QMessageBox
-            QMessageBox.warning(self, tr("Error"), safe_tr("Filter failed: %s", e))
-        finally:
-            QApplication.restoreOverrideCursor()
+                return cv_tools.cv_to_qimage(func(mat, intensity=intensity))
+            return cv_tools.cv_to_qimage(func(mat))
+
+        self._apply_image_job(tr("Applying filter…"), "Apply filter", job)
+
+    def _apply_image_job(self, progress_text: str, undo_text: str, job: Callable[[QImage], QImage]) -> bool:
+        """Run *job* on a copy of the image in a worker thread, behind a cancellable progress dialog.
+
+        The result replaces the image (one undo step) unless the user cancelled
+        or the job failed. Returns True when the image changed.
+        """
+        worker = _ImageJob(job, self.current_image.copy())
+        dlg = QProgressDialog(progress_text, tr("Cancel"), 0, 0, self)
+        dlg.setWindowModality(Qt.WindowModality.WindowModal)
+        dlg.setMinimumDuration(300)
+        loop = QEventLoop(self)
+        state = {"done": False}
+
+        def _finished() -> None:
+            state["done"] = True
+            loop.quit()
+
+        worker.finished.connect(_finished)
+        dlg.canceled.connect(loop.quit)
+        worker.start()
+        if not state["done"]:
+            loop.exec()
+        cancelled = not state["done"] and not worker.isFinished()
+        dlg.close()
+        dlg.deleteLater()
+        if cancelled:
+            # OpenCV cannot be interrupted: let the thread finish and drop its result.
+            delete_thread_when_finished(worker)
+            return False
+        worker.wait()
+        result, error = worker.result, worker.error
+        worker.deleteLater()
+        if error or result is None or result.isNull():
+            _log.error("Image operation failed: %s", error)
+            QMessageBox.warning(self, tr("Error"), safe_tr("Filter failed: %s", error or tr("Unknown error")))
+            return False
+        self._push_undo(undo_text)
+        self._show_image(result)
+        return True
 
     def _create_crop_panel(self) -> QWidget:
         panel = QWidget()
@@ -1568,8 +1792,9 @@ class ImageEditorDialog(QMainWindow):
             if self.current_image.isNull():
                 return
             if self._fine_rot_base_image is None or self._fine_rot_base_image.isNull():
+                self._push_undo("Straighten", bake=True)
+                self._straighten_index = self._undo_stack.index()
                 self._fine_rot_base_image = self.current_image.copy()
-                self._push_undo()
 
             if angle == 0:
                 self.current_image = self._fine_rot_base_image.copy()
@@ -1581,9 +1806,14 @@ class ImageEditorDialog(QMainWindow):
 
         def _on_reset_fine_rot():
             if self._fine_rot_base_image is not None and not self._fine_rot_base_image.isNull():
-                self.current_image = self._fine_rot_base_image.copy()
-                self.canvas.set_image(self.current_image)
-                self._update_image_info_label()
+                if self._straighten_index is not None and self._undo_stack.index() == self._straighten_index:
+                    # Drop the straighten step itself so Reset leaves no phantom change.
+                    self._undo_stack.undo()
+                else:
+                    self.current_image = self._fine_rot_base_image.copy()
+                    self.canvas.set_image(self.current_image)
+                    self._update_image_info_label()
+            self._straighten_index = None
             self._fine_rot_base_image = None
             self._slider_fine_rot.blockSignals(True)
             self._slider_fine_rot.setValue(0)
@@ -1606,6 +1836,10 @@ class ImageEditorDialog(QMainWindow):
         flip_layout.setSpacing(space("xs"))
         self._btn_flip_h = _btn("object-flip-horizontal.png", tr("Flip Horizontal"))
         self._btn_flip_v = _btn("object-flip-horizontal.png", tr("Flip Vertical"))
+        # There is no vertical flip icon: show the horizontal one turned 90°.
+        flip_pixmap = self._btn_flip_v.icon().pixmap(ICON_SZ * 2)
+        if not flip_pixmap.isNull():
+            self._btn_flip_v.setIcon(QIcon(flip_pixmap.transformed(QTransform().rotate(90))))
         flip_layout.addWidget(self._btn_flip_h)
         flip_layout.addWidget(self._btn_flip_v)
         layout.addLayout(flip_layout)
@@ -1822,11 +2056,18 @@ class ImageEditorDialog(QMainWindow):
 
     # ── Color helpers ──────────────────────────────────────────────────────────
 
-    def _update_selected_items(self, apply_fn) -> None:
+    def _update_selected_items(self, apply_fn, text: str = "") -> None:
         if not hasattr(self.canvas, "scene"):
             return
-        for item in self.canvas.scene.selectedItems():
+        items = [i for i in self.canvas.scene.selectedItems() if self._is_annotation_item(i)]
+        if not items:
+            return
+        before = [_style_snapshot(i) for i in items]
+        for item in items:
             apply_fn(item)
+        after = [_style_snapshot(i) for i in items]
+        if after != before:
+            self._undo_stack.push(_StyleCommand(items, before, after, text or "Change style"))
 
     def _set_color(self, color: QColor) -> None:
         self.canvas.anno_color = color
@@ -1847,7 +2088,7 @@ class ImageEditorDialog(QMainWindow):
                 pen = item.pen()
                 pen.setColor(color)
                 item.setPen(pen)
-        self._update_selected_items(apply_color)
+        self._update_selected_items(apply_color, "Change color")
 
     def _pick_color(self) -> None:
         color = QColorDialog.getColor(self.canvas.anno_color, self, tr("Choose Color"))
@@ -1862,7 +2103,7 @@ class ImageEditorDialog(QMainWindow):
                 pen = item.pen()
                 pen.setWidth(value)
                 item.setPen(pen)
-        self._update_selected_items(apply_width)
+        self._update_selected_items(apply_width, "Change line width")
 
     def _on_font_family_changed(self, font: QFont) -> None:
         self.canvas.anno_font_family = font.family()
@@ -1878,7 +2119,7 @@ class ImageEditorDialog(QMainWindow):
                 fmt.setFontFamily(font.family())
                 cursor.mergeCharFormat(fmt)
                 item.setTextCursor(cursor)
-        self._update_selected_items(apply_font)
+        self._update_selected_items(apply_font, "Change font")
 
     def _on_font_size_changed(self, value: int) -> None:
         self.canvas.anno_font_size = value
@@ -1894,87 +2135,75 @@ class ImageEditorDialog(QMainWindow):
                 fmt.setFontPointSize(value)
                 cursor.mergeCharFormat(fmt)
                 item.setTextCursor(cursor)
-        self._update_selected_items(apply_size)
+        self._update_selected_items(apply_size, "Change font size")
 
     # ── Annotation list management ─────────────────────────────────────────────
 
-    def _on_annotation_added(self, item: object, tool: ToolType, label: str) -> None:
-        """Called when canvas emits annotation_added."""
-        self._annotations.append((item, label))
-        list_item = QListWidgetItem(label)
-        list_item.setData(Qt.ItemDataRole.UserRole, id(item))
-        self._anno_list.addItem(list_item)
-        # Update group box title
+    def _refresh_annotation_list(self) -> None:
+        """Rebuild the annotation list widget from ``self._annotations``."""
+        if not hasattr(self, "_anno_list"):
+            return
+        self._anno_list.clear()
+        for item, label in self._annotations:
+            list_item = QListWidgetItem(label)
+            list_item.setData(Qt.ItemDataRole.UserRole, id(item))
+            self._anno_list.addItem(list_item)
         self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
-        self._redo_stack.clear()
+
+    def _on_annotation_added(self, item: object, tool: ToolType, label: str) -> None:
+        """Called when canvas emits annotation_added (the item is already in the scene)."""
+        self._undo_stack.push(_AnnotationCommand(self, item, label, add=True))
 
     def _delete_selected_annotation(self) -> None:
         row = self._anno_list.currentRow()
         if row < 0 or row >= len(self._annotations):
             return
-        item_obj, label = self._annotations.pop(row)
-        self._anno_list.takeItem(row)
-        self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
-        # Remove from scene
-        try:
-            self.canvas.scene.removeItem(item_obj)
-        except Exception as exc:  # Item may already be detached from the scene.
-            _log.debug("Failed to remove annotation item from scene: %s", exc)
+        item_obj, label = self._annotations[row]
+        self._undo_stack.push(_AnnotationCommand(self, item_obj, label, add=False))
 
     # ── Undo / Redo ────────────────────────────────────────────────────────────
 
-    def _push_undo(self) -> None:
-        """Snapshot current image state for undo."""
-        if not self.current_image.isNull():
-            self._undo_stack.append(self.current_image.copy())
-            self._redo_stack.clear()
+    def _push_undo(self, text: str = "", bake: bool = False) -> None:
+        """Record the current image before a pixel change the caller makes next.
+
+        *text* names the step internally (no undo menu shows it, so it is not translated).
+
+        *bake* first flattens annotations and the watermark into the pixels, as
+        transforms (crop, resize, rotate, flip, straighten) would misplace them.
+        """
+        if self.current_image.isNull():
+            return
+        label = text or "Edit image"
+        has_overlay = bool(self._annotations) or (
+            hasattr(self.canvas, "watermark_item") and self.canvas.watermark_item.isVisible()
+        )
+        if bake and has_overlay:
+            self._undo_stack.beginMacro(label)
+            self._undo_stack.push(_BakeCommand(self))
+            self._undo_stack.push(_ImageChangeCommand(self, self.current_image, label))
+            self._undo_stack.endMacro()
+        else:
+            self._undo_stack.push(_ImageChangeCommand(self, self.current_image, label))
+
+    def _show_image(self, image: QImage) -> None:
+        self.current_image = image
+        self._reset_fine_rot_ui()
+        self.canvas.set_image(image)
+        self._update_image_info_label()
 
     def _undo(self) -> None:
-        """Undo last annotation or destructive operation."""
-        # First try to undo the last vector annotation item
-        if self._annotations:
-            item_obj, label = self._annotations.pop()
-            # Remove matching list entry (prefer item identity, fallback to label)
-            matched_idx = -1
-            for i in range(self._anno_list.count() - 1, -1, -1):
-                if self._anno_list.item(i).data(Qt.ItemDataRole.UserRole) == id(item_obj):
-                    matched_idx = i
-                    break
-            if matched_idx < 0:
-                for i in range(self._anno_list.count() - 1, -1, -1):
-                    if self._anno_list.item(i).text() == label:
-                        matched_idx = i
-                        break
-            if matched_idx >= 0:
-                self._anno_list.takeItem(matched_idx)
-            self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
-            try:
-                self.canvas.scene.removeItem(item_obj)
-            except Exception as exc:  # Item may already be detached from the scene.
-                _log.debug("Failed to undo annotation item from scene: %s", exc)
-            return
-        # Then try to undo a pixel-level operation (crop, mosaic, rotate…)
-        if self._undo_stack:
-            self._redo_stack.append(self.current_image.copy())
-            self.current_image = self._undo_stack.pop()
-            self._reset_fine_rot_ui()
-            self.canvas.set_image(self.current_image)
-            self._update_image_info_label()
+        """Undo the most recent edit of any kind."""
+        self._undo_stack.undo()
 
     def _redo(self) -> None:
-        """Redo last undone pixel-level operation."""
-        if self._redo_stack:
-            self._undo_stack.append(self.current_image.copy())
-            self.current_image = self._redo_stack.pop()
-            self._reset_fine_rot_ui()
-            self.canvas.set_image(self.current_image)
-            self._update_image_info_label()
+        """Redo the most recently undone edit."""
+        self._undo_stack.redo()
 
     def _apply_mosaic(self, rect: QRect) -> None:
         if not self.current_image.isNull() and rect.width() > 0 and rect.height() > 0:
             img_rect = rect.intersected(self.current_image.rect())
             if img_rect.width() > 0 and img_rect.height() > 0:
-                self._push_undo()
+                self._push_undo("Mosaic")
                 mosaic_region = self.current_image.copy(img_rect)
                 scale_w = max(1, img_rect.width() // 15)
                 scale_h = max(1, img_rect.height() // 15)
@@ -2058,6 +2287,14 @@ class ImageEditorDialog(QMainWindow):
                 safe_tr("Cannot save '%s': unsupported image format.", os.path.basename(path)),
             )
             return False
+        if fmt == "jpg" and image.hasAlphaChannel():
+            # JPEG has no alpha: Qt would turn transparent pixels black.
+            flat = QImage(image.size(), QImage.Format.Format_RGB32)
+            flat.fill(QColor(Qt.GlobalColor.white))
+            painter = QPainter(flat)
+            painter.drawImage(0, 0, image)
+            painter.end()
+            image = flat
         data = QByteArray()
         buffer = QBuffer(data)
         buffer.open(QIODevice.OpenModeFlag.WriteOnly)
@@ -2252,7 +2489,7 @@ class ImageEditorDialog(QMainWindow):
         if target_w == self.current_image.width() and target_h == self.current_image.height():
             return
 
-        self._push_undo()
+        self._push_undo("Resize", bake=True)
         self.current_image = self.current_image.scaled(
             target_w, target_h,
             Qt.AspectRatioMode.IgnoreAspectRatio,
@@ -2264,9 +2501,15 @@ class ImageEditorDialog(QMainWindow):
         self._sync_resize_inputs()
 
     def _on_image_loaded_callback(self, img: QImage):
+        if self._closing:
+            return
         self.current_image = img
         self._reset_fine_rot_ui()
         self._update_image_info_label()
+        # canvas.set_image() ran before current_image was set, so sync again now.
+        self._sync_resize_inputs()
+        self._undo_stack.clear()
+        self._undo_stack.setUndoLimit(_undo_limit_for(img))
         self.canvas.zoom_fit_window()
 
     def _apply_crop(self) -> None:
@@ -2275,7 +2518,7 @@ class ImageEditorDialog(QMainWindow):
             scene_rect = self.canvas.current_item.rect()
             img_rect = scene_rect.toRect().intersected(self.current_image.rect())
             if img_rect.width() > 0 and img_rect.height() > 0:
-                self._push_undo()
+                self._push_undo("Crop", bake=True)
                 self.current_image = self.current_image.copy(img_rect)
                 self._reset_fine_rot_ui()
                 if hasattr(self, '_btn_start_crop') and self._btn_start_crop.isChecked():
@@ -2288,7 +2531,7 @@ class ImageEditorDialog(QMainWindow):
 
     def _rotate_image(self, angle: int) -> None:
         if not self.current_image.isNull():
-            self._push_undo()
+            self._push_undo("Rotate", bake=True)
             transform = QTransform().rotate(angle)
             self.current_image = self.current_image.transformed(transform, Qt.TransformationMode.SmoothTransformation)
             self._reset_fine_rot_ui()
@@ -2297,7 +2540,7 @@ class ImageEditorDialog(QMainWindow):
 
     def _flip_image(self, horizontal: bool, vertical: bool) -> None:
         if not self.current_image.isNull():
-            self._push_undo()
+            self._push_undo("Flip", bake=True)
             if hasattr(QImage, "flipped"):  # Qt 6.9+; mirrored() is deprecated there
                 orientations = Qt.Orientation(0)
                 if horizontal:
@@ -2321,14 +2564,7 @@ class ImageEditorDialog(QMainWindow):
             return False
         if getattr(self, "_force_unsaved", False):
             return True
-        if bool(self._undo_stack):
-            return True
-        if hasattr(self.canvas, 'watermark_item') and self.canvas.watermark_item.isVisible():
-            return True
-        for item in self.canvas.scene.items():
-            if self._is_annotation_item(item):
-                return True
-        return False
+        return not self._undo_stack.isClean()
 
     def _clear_active_crop_tool(self) -> None:
         if hasattr(self, '_btn_start_crop') and self._btn_start_crop.isChecked():
@@ -2361,16 +2597,34 @@ class ImageEditorDialog(QMainWindow):
             )
             if answer != QMessageBox.StandardButton.Yes:
                 return False
+        if not self._confirm_flatten_animation(self.filepath):
+            return False
         self._clear_active_crop_tool()
         baked = self._render_annotated_image()
         if not self._write_image(baked, self.filepath):
             return False
         self._commit_baked_image(baked)
         self._undo_stack.clear()
-        self._redo_stack.clear()
         self._force_unsaved = False
         self.file_saved.emit(self.filepath)
         return True
+
+    def _confirm_flatten_animation(self, target: str) -> bool:
+        """Ask before overwriting an animated GIF, which would keep only the current frame."""
+        if os.path.abspath(target) != os.path.abspath(self.filepath) or not target.lower().endswith(".gif"):
+            return True
+        reader = QImageReader(self.filepath)
+        if reader.imageCount() <= 1:
+            return True
+        answer = QMessageBox.warning(
+            self,
+            tr("Animated GIF"),
+            tr("This GIF is animated. Saving it here keeps only the current frame and loses "
+               "the animation.\n\nSave anyway? (Use Save As to keep the original.)"),
+            QMessageBox.StandardButton.Save | QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Cancel,
+        )
+        return answer == QMessageBox.StandardButton.Save
 
     def _save_as(self) -> bool:
         from PySide6.QtWidgets import QFileDialog
@@ -2378,7 +2632,7 @@ class ImageEditorDialog(QMainWindow):
             return False
         # The native dialog already confirms replacing an existing file.
         path, _ = QFileDialog.getSaveFileName(self, tr("Save Image As"), self.filepath)
-        if not path:
+        if not path or not self._confirm_flatten_animation(path):
             return False
         self._clear_active_crop_tool()
         baked = self._render_annotated_image()
@@ -2389,7 +2643,6 @@ class ImageEditorDialog(QMainWindow):
         self.filename = os.path.basename(path)
         self.setWindowTitle(f"{tr('Image Editor')} - {self.filename}")
         self._undo_stack.clear()
-        self._redo_stack.clear()
         self.file_saved.emit(path)
         self._update_image_info_label()
         return True
@@ -2438,6 +2691,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Close accepted: only now stop following language/theme changes, so a
         # cancelled close leaves the window fully live-translatable.
+        self._closing = True
         self._disconnect_listeners()
         self.closed.emit()
         event.accept()

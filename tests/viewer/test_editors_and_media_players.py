@@ -424,7 +424,7 @@ def test_editor_theme_init_reactivity_and_unsubscribe(qtbot, tmp_path: Path) -> 
 
 
 def test_image_editor_undo_restores_clean_state(qtbot, tmp_path: Path) -> None:
-    """Adding an annotation and calling _undo() empties the undo stack and marks the document unmodified."""
+    """Adding an annotation and calling _undo() removes it and returns the document to its clean state."""
     img_path = tmp_path / "pic.png"
     _create_test_png(img_path, 40, 40)
 
@@ -443,14 +443,14 @@ def test_image_editor_undo_restores_clean_state(qtbot, tmp_path: Path) -> None:
 
     assert dlg._is_modified() is True
     assert len(dlg._annotations) == 1
-    assert len(dlg._undo_stack) == 0
+    assert dlg._undo_stack.index() == 1  # one chronological step: the annotation
     assert dlg._anno_list.count() == 1
 
     dlg._undo()
     QApplication.processEvents()
 
     assert len(dlg._annotations) == 0
-    assert len(dlg._undo_stack) == 0
+    assert dlg._undo_stack.index() == 0
     assert dlg._anno_list.count() == 0
     assert dlg._is_modified() is False
     dlg.close()

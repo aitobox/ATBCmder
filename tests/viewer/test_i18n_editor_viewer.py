@@ -94,6 +94,7 @@ def test_editor_replace_bar_i18n(qtbot):
         assert replace_bar.case_checkbox.text() == "区分大小写"
         assert replace_bar.whole_word_checkbox.text() == "全字匹配"
         assert replace_bar.regex_checkbox.text() == "正则表达式"
+        assert replace_bar.in_selection_checkbox.text() == "仅选区内"
     finally:
         change_language("en")
 
@@ -122,6 +123,11 @@ def test_editor_status_bar_i18n(qtbot):
         # Check submenus
         assert bar._reload_menu.title() == "以指定编码重新打开"
         assert bar._save_menu.title() == "以指定编码保存"
+        bar.set_read_only(True)
+        bar.retranslate_ui()
+        assert bar.readonly_label.text() == "只读"
+        assert "空格" in bar.indent_btn.text()
+        assert "纯文本" in bar.language_btn.text()
     finally:
         change_language("en")
 
@@ -158,6 +164,15 @@ def test_editor_window_dynamic_i18n(tmp_path, qtbot):
         assert win._action_replace.text() == "替换(&R)..."
         assert win._action_wrap.text() == "自动换行(&W)"
         assert win._action_line_nums.text() == "行号(&L)"
+        assert win._action_show_whitespace.text() == "显示空白符与换行符(&W)"
+        assert win._action_diff_unsaved.text() == "对比未保存更改(&D)..."
+        assert win._action_read_only.text() == "只读模式(&O)"
+        assert win._action_duplicate_line.text() == "复制当前行(&D)"
+        assert win._action_toggle_comment.text() == "切换注释(&C)"
+
+        win.external_change_banner.show_modified()
+        assert win.external_change_banner.reload_btn.text() == "重新加载"
+        assert win.external_change_banner.diff_btn.text() == "对比差异"
 
         win.close()
     finally:

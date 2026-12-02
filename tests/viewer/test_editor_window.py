@@ -489,3 +489,263 @@ def test_toolbar_reuses_menu_actions(qtbot) -> None:
     assert win._tb_action_undo is win._action_undo
     assert win._tb_action_wrap is win._action_wrap
     assert win._action_save in win.toolbar.actions()
+    assert win._action_diff_unsaved in win.toolbar.actions()
+
+
+# --- #378: watcher, diff, status controls, read-only, search, macOS polish --
+
+def test_external_change_watcher_modify_atomic_delete_and_self_save(tmp_path: Path, qtbot) -> None:
+    f = tmp_path / "watched.txt"
+    f.write_text("v1\n", encoding="utf-8")
+
+    win = EditorWindowDirect(str(f))
+    qtbot.addWidget(win)
+    win.show()
+    assert win.external_change_banner.isVisible() is False
+
+    # 1. Self-save must NOT trigger the external change banner
+    win.code_editor.setPlainText("v2 self-saved\n")
+    assert win.save_file() is True
+    win._file_watcher._on_self_save_cooldown_done()
+    win._file_watcher.check_now()
+    assert win.external_change_banner.isVisible() is False
+
+    # 2. External atomic-replace save triggers modified banner
+    tmp_ext = tmp_path / "watched.tmp"
+    tmp_ext.write_text("v3 external atomic content\n", encoding="utf-8")
+    os.replace(tmp_ext, f)
+    win._file_watcher.check_now()
+    assert win.external_change_banner.isVisible() is True
+    assert win.external_change_banner.mode == "modified"
+    assert win.external_change_banner.reload_btn.isEnabled() is True
+    assert win.external_change_banner.diff_btn.isEnabled() is True
+
+    # Ignore dismisses banner and acknowledges current stat
+    win.external_change_banner.ignore_btn.click()
+    assert win.external_change_banner.isVisible() is False
+    win._file_watcher.check_now()
+    assert win.external_change_banner.isVisible() is False
+
+    # Subsequent external modification re-shows banner; Reload loads new text
+    f.write_text("v4 reloaded content\n", encoding="utf-8")
+    win._file_watcher.check_now()
+    assert win.external_change_banner.isVisible() is True
+    win.external_change_banner.reload_btn.click()
+    assert win.external_change_banner.isVisible() is False
+    assert win.code_editor.toPlainText() == "v4 reloaded content\n"
+
+    # 3. External deletion shows deleted notice with Reload & Diff disabled
+    f.unlink()
+    win._file_watcher.check_now()
+    assert win.external_change_banner.isVisible() is True
+    assert win.external_change_banner.mode == "deleted"
+    assert win.external_change_banner.reload_btn.isEnabled() is False
+    assert win.external_change_banner.diff_btn.isEnabled() is False
+
+    # Saving recreates the deleted file and dismisses banner
+    assert win.save_file() is True
+    assert f.exists()
+    assert win.external_change_banner.isVisible() is False
+
+    # 4. Closing cleans up watcher
+    win.close()
+    assert win._file_watcher.watched_path == ""
+    assert win._file_watcher.watcher.files() == []
+    assert win._file_watcher.watcher.directories() == []
+
+
+def test_diff_unsaved_changes_and_banner_diff(tmp_path: Path, qtbot) -> None:
+    from atbcmder.ui.diff_viewer import DiffViewerDialog
+
+    # Untitled buffer -> informs user
+    untitled = EditorWindowDirect("")
+    qtbot.addWidget(untitled)
+    infos: list[str] = []
+    with patch("atbcmder.ui.editor.window.QMessageBox.information", side_effect=lambda _p, _t, msg: infos.append(msg)):
+        assert untitled.diff_unsaved_changes() is None
+    assert len(infos) == 1
+    untitled.close()
+
+    # File with no changes -> informs user
+    f = tmp_path / "diff_me.py"
+    f.write_text("a = 1\nb = 2\n", encoding="utf-8")
+    win = EditorWindowDirect(str(f))
+    qtbot.addWidget(win)
+    win.show()
+    infos.clear()
+    with patch("atbcmder.ui.editor.window.QMessageBox.information", side_effect=lambda _p, _t, msg: infos.append(msg)):
+        assert win.diff_unsaved_changes() is None
+    assert len(infos) == 1
+    assert win._diff_temp_files == set()
+
+    # Unsaved local edit -> opens DiffViewerDialog and cleans up temp file on close
+    win.code_editor.setPlainText("a = 1\nb = 999\n")
+    dlg = win.diff_unsaved_changes()
+    assert isinstance(dlg, DiffViewerDialog)
+    assert len(win._diff_temp_files) == 1
+    tmp_diff_path = next(iter(win._diff_temp_files))
+    assert os.path.exists(tmp_diff_path)
+    assert dlg._editor_right.isReadOnly() is True
+    assert "999" in dlg._editor_right.toPlainText()
+    assert "2" in dlg._editor_left.toPlainText()
+
+    dlg.close()
+    qtbot.waitUntil(lambda: not os.path.exists(tmp_diff_path), timeout=2000)
+    assert win._diff_temp_files == set()
+
+    # External modification -> banner Diff button opens DiffViewerDialog
+    assert win.save_file() is True
+    win._file_watcher._on_self_save_cooldown_done()
+    f.write_text("a = 1\nb = 7777\n", encoding="utf-8")
+    win._file_watcher.check_now()
+    assert win.external_change_banner.isVisible() is True
+    win.external_change_banner.diff_btn.click()
+    assert len(win._diff_dialogs) >= 1
+    banner_dlg = win._diff_dialogs[-1]
+    assert "7777" in banner_dlg._editor_left.toPlainText()
+    assert "999" in banner_dlg._editor_right.toPlainText()
+    banner_dlg.close()
+
+    # Deleted file on disk -> informs user
+    f.unlink()
+    infos.clear()
+    with patch("atbcmder.ui.editor.window.QMessageBox.information", side_effect=lambda _p, _t, msg: infos.append(msg)):
+        assert win.diff_unsaved_changes() is None
+    assert len(infos) == 1
+    win.close()
+
+
+def test_status_bar_language_indent_and_readonly_toggle(tmp_path: Path, qtbot) -> None:
+    f = tmp_path / "script.py"
+    f.write_text("x = 1\n", encoding="utf-8")
+    win = EditorWindowDirect(str(f))
+    qtbot.addWidget(win)
+    win.show()
+
+    # Initial auto-detected language
+    assert "Python" in win.status_bar.language_btn.text()
+
+    # Override to JavaScript via status bar
+    win.status_bar._on_language_action_triggered("javascript")
+    assert win.code_editor.highlighter.current_language in ("javascript", "js")
+    assert "JavaScript" in win.status_bar.language_btn.text()
+
+    # Override to Plain Text
+    win.status_bar._on_language_action_triggered("text")
+    assert win.code_editor.highlighter.current_language == "text"
+    assert "Plain Text" in win.status_bar.language_btn.text()
+
+    # Back to Auto restores Python
+    win.status_bar._on_language_action_triggered("auto")
+    assert win.code_editor.highlighter.current_language in ("python", "py")
+
+    # Indent switcher updates code_editor
+    win.status_bar._on_indent_style_triggered(False)
+    win.status_bar._on_indent_width_triggered(2)
+    assert win.code_editor.use_spaces is False
+    assert win.code_editor.tab_size == 2
+
+    # Read-Only toggle disables editing & line actions and shows badge
+    assert win.code_editor.isReadOnly() is False
+    assert win.status_bar.is_read_only is False
+    win.toggle_read_only(True)
+    assert win.code_editor.isReadOnly() is True
+    assert win.status_bar.is_read_only is True
+    assert win._action_read_only.isChecked() is True
+    assert win._action_duplicate_line.isEnabled() is False
+    assert win._action_toggle_comment.isEnabled() is False
+    win.toggle_read_only(False)
+    assert win.code_editor.isReadOnly() is False
+    assert win.status_bar.is_read_only is False
+    assert win._action_duplicate_line.isEnabled() is True
+
+    # Archive read-only cannot be unlocked
+    win.set_archive_read_only()
+    assert win.toggle_read_only(False) is True
+    assert win.code_editor.isReadOnly() is True
+    assert win._action_read_only.isEnabled() is False
+    win.close()
+
+
+def test_debounced_search_and_find_in_selection(tmp_path: Path, qtbot) -> None:
+    from PySide6.QtTest import QTest
+
+    f = tmp_path / "search_sel.txt"
+    f.write_text("foo one\n🚀 foo two\nfoo three\nfoo four\n", encoding="utf-8")
+    win = EditorWindowDirect(str(f))
+    qtbot.addWidget(win)
+    win.show()
+    win.replace_bar.debounce_ms = 80
+
+    # Debounced live typing
+    win.show_find()
+    win.replace_bar.search_input.clear()
+    QTest.keyClicks(win.replace_bar.search_input, "foo")
+    assert win._search_matches == []  # still debouncing
+    qtbot.waitUntil(lambda: len(win._search_matches) == 4, timeout=1000)
+    assert win.replace_bar.match_label.text() == "1/4"
+
+    # Select middle two lines ("🚀 foo two\nfoo three") and enable In Selection
+    win.replace_bar.close_bar()
+    text = win.code_editor.toPlainText()
+    # Compute UTF-16 offsets for lines 2..3
+    line1_len = len("foo one\n")
+    sel_text = "🚀 foo two\nfoo three"
+    sel_u16_len = sum(2 if ord(ch) > 0xFFFF else 1 for ch in sel_text)
+    c = win.code_editor.textCursor()
+    c.setPosition(line1_len)
+    c.setPosition(line1_len + sel_u16_len, QTextCursor.MoveMode.KeepAnchor)
+    win.code_editor.setTextCursor(c)
+
+    win.show_replace()
+    win.replace_bar.in_selection = True
+    win.replace_bar.search_text = "foo"
+    win.replace_bar.replace_text = "BAR"
+
+    # Only the 2 matches inside the selection are found
+    assert len(win._search_matches) == 2
+    assert win.replace_bar.match_label.text() == "1/2"
+
+    # Replace All operates strictly within the selection
+    replaced = win.perform_replace_all()
+    assert replaced == 2
+    assert win.code_editor.toPlainText() == "foo one\n🚀 BAR two\nBAR three\nfoo four\n"
+    win.close()
+
+
+def test_macos_proxy_icon_window_modified_and_whitespace_action(tmp_path: Path, qtbot) -> None:
+    # Untitled window has empty windowFilePath
+    untitled = EditorWindowDirect("")
+    qtbot.addWidget(untitled)
+    assert untitled.windowFilePath() == ""
+    assert untitled.isWindowModified() is False
+    untitled.close()
+
+    f = tmp_path / "polish.py"
+    f.write_text("print(1)\n", encoding="utf-8")
+    win = EditorWindowDirect(str(f))
+    qtbot.addWidget(win)
+    win.show()
+
+    assert os.path.samefile(win.windowFilePath(), str(f))
+    assert win.isWindowModified() is False
+    assert "[*]" not in win.windowTitle()
+
+    # Modifying sets windowModified and adds [*] placeholder
+    win.code_editor.textCursor().insertText("# edit\n")
+    assert win.is_dirty is True
+    assert win.isWindowModified() is True
+    assert "[*]" in win.windowTitle()
+
+    # Saving clears windowModified
+    assert win.save_file() is True
+    assert win.isWindowModified() is False
+    assert "[*]" not in win.windowTitle()
+
+    # View menu whitespace toggle
+    assert win.code_editor.show_whitespace is False
+    win._action_show_whitespace.trigger()
+    assert win.code_editor.show_whitespace is True
+    win._action_show_whitespace.trigger()
+    assert win.code_editor.show_whitespace is False
+    win.close()

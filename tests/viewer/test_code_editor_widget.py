@@ -515,3 +515,240 @@ def test_code_editor_ignores_viewer_auto_copy_setting(qtbot):
     editor._auto_copy = True  # even if something re-enables the flag
     editor._handle_auto_copy()
     assert QApplication.clipboard().text() == "NEW_CONTENT"
+
+
+# --- #378: bracket matching, indent guides, whitespace, line actions -------
+
+def test_code_editor_matching_bracket_highlight(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.setPlainText("fn(a[0], {k: (1 + 2)})")
+
+    # Cursor at opening '(' (index 2) -> matches closing ')' at index 21
+    c = editor.textCursor()
+    c.setPosition(2)
+    editor.setTextCursor(c)
+    assert editor.find_matching_bracket() == (2, 21)
+    assert len(editor.bracket_match_selections()) == 2
+    assert len(editor.extraSelections()) >= 3  # current line + 2 brackets
+
+    # Cursor right after closing ']' (index 7 -> checks index 6 ']')
+    c.setPosition(7)
+    editor.setTextCursor(c)
+    assert editor.find_matching_bracket() == (4, 6)
+
+    # Nested '{' at index 9 -> '}' at index 20
+    c.setPosition(9)
+    editor.setTextCursor(c)
+    assert editor.find_matching_bracket() == (9, 20)
+
+    # Unmatched bracket -> None
+    editor.setPlainText("(unclosed")
+    c = editor.textCursor()
+    c.setPosition(0)
+    editor.setTextCursor(c)
+    assert editor.find_matching_bracket() is None
+    assert editor.bracket_match_selections() == []
+
+    # Bounded scan prevents freezing on huge spans
+    editor.setPlainText("(" + "x" * 100 + ")")
+    c = editor.textCursor()
+    c.setPosition(0)
+    editor.setTextCursor(c)
+    assert editor.find_matching_bracket(max_scan=20) is None
+    assert editor.find_matching_bracket(max_scan=200) == (0, 101)
+
+
+def test_code_editor_indent_guides_and_whitespace_toggle(qtbot):
+    from PySide6.QtGui import QTextOption
+
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.setPlainText("def f():\n    if x:\n        return 1\n\t\tpass\n")
+    editor.resize(400, 300)
+    editor.show()
+
+    # Indent guides enabled by default and paint cleanly in light & dark mode
+    assert editor.show_indent_guides is True
+    editor.grab()
+    editor.set_theme(True)
+    editor.grab()
+    editor.set_show_indent_guides(False)
+    assert editor.show_indent_guides is False
+    editor.grab()
+
+    # Whitespace & EOL visibility toggle
+    assert editor.show_whitespace is False
+    assert editor.toggle_whitespace() is True
+    flags = editor.document().defaultTextOption().flags()
+    assert bool(flags & QTextOption.Flag.ShowTabsAndSpaces)
+    assert bool(flags & QTextOption.Flag.ShowLineAndParagraphSeparators)
+
+    assert editor.toggle_whitespace(False) is False
+    flags = editor.document().defaultTextOption().flags()
+    assert not bool(flags & QTextOption.Flag.ShowTabsAndSpaces)
+    assert not bool(flags & QTextOption.Flag.ShowLineAndParagraphSeparators)
+
+
+def test_code_editor_indent_spaces_vs_tabs(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.set_indent_settings(use_spaces=False, tab_size=2)
+    assert editor.use_spaces is False
+    assert editor.tab_size == 2
+
+    editor.setPlainText("abc")
+    c = editor.textCursor()
+    c.setPosition(0)
+    editor.setTextCursor(c)
+    editor.insert_tab()
+    assert editor.toPlainText() == "\tabc"
+
+    editor.setPlainText("a\nb")
+    c = editor.textCursor()
+    c.select(QTextCursor.SelectionType.Document)
+    editor.setTextCursor(c)
+    editor.indent_selection()
+    assert editor.toPlainText() == "\ta\n\tb"
+
+
+def test_code_editor_duplicate_lines_and_undo(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.setPlainText("one\ntwo\nthree")
+
+    # Single line duplicate
+    c = editor.textCursor()
+    c.setPosition(5)  # inside "two"
+    editor.setTextCursor(c)
+    assert editor.duplicate_lines() is True
+    assert editor.toPlainText() == "one\ntwo\ntwo\nthree"
+
+    # Single-step undo
+    editor.undo()
+    assert editor.toPlainText() == "one\ntwo\nthree"
+
+    # Multi-line selection duplicate
+    c = editor.textCursor()
+    c.setPosition(0)
+    c.setPosition(7, QTextCursor.MoveMode.KeepAnchor)  # "one\ntwo"
+    editor.setTextCursor(c)
+    assert editor.duplicate_lines() is True
+    assert editor.toPlainText() == "one\ntwo\none\ntwo\nthree"
+    editor.undo()
+    assert editor.toPlainText() == "one\ntwo\nthree"
+
+
+def test_code_editor_move_lines_up_and_down(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+    editor.setPlainText("L1\nL2\nL3\nL4")
+
+    # Move L1 up -> top boundary no-op
+    c = editor.textCursor()
+    c.setPosition(0)
+    editor.setTextCursor(c)
+    assert editor.move_lines_up() is False
+    assert editor.toPlainText() == "L1\nL2\nL3\nL4"
+
+    # Move L2 up -> swaps with L1
+    c.setPosition(4)
+    editor.setTextCursor(c)
+    assert editor.move_lines_up() is True
+    assert editor.toPlainText() == "L2\nL1\nL3\nL4"
+    editor.undo()
+    assert editor.toPlainText() == "L1\nL2\nL3\nL4"
+
+    # Move multi-line selection (L2..L3) down -> L1, L4, L2, L3
+    c = editor.textCursor()
+    c.setPosition(3)
+    c.setPosition(8, QTextCursor.MoveMode.KeepAnchor)
+    editor.setTextCursor(c)
+    assert editor.move_lines_down() is True
+    assert editor.toPlainText() == "L1\nL4\nL2\nL3"
+
+    # Already at bottom -> no-op
+    assert editor.move_lines_down() is False
+
+    # Undo restores in one step
+    editor.undo()
+    assert editor.toPlainText() == "L1\nL2\nL3\nL4"
+
+
+def test_code_editor_toggle_comment_language_aware(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+
+    # Python (#) multi-line toggle on & off
+    editor.set_language("demo.py")
+    editor.setPlainText("    a = 1\n    b = 2\n")
+    c = editor.textCursor()
+    c.setPosition(0)
+    c.setPosition(19, QTextCursor.MoveMode.KeepAnchor)
+    editor.setTextCursor(c)
+
+    assert editor.toggle_comment() is True
+    assert editor.toPlainText() == "    # a = 1\n    # b = 2\n"
+    assert editor.toggle_comment() is True
+    assert editor.toPlainText() == "    a = 1\n    b = 2\n"
+    editor.undo()
+    assert editor.toPlainText() == "    # a = 1\n    # b = 2\n"
+
+    # JavaScript (//)
+    editor.set_language("app.js")
+    editor.setPlainText("const x = 1;")
+    assert editor.toggle_comment() is True
+    assert editor.toPlainText() == "// const x = 1;"
+    assert editor.toggle_comment() is True
+    assert editor.toPlainText() == "const x = 1;"
+
+    # SQL (--)
+    editor.set_language("query.sql")
+    editor.setPlainText("SELECT 1;")
+    assert editor.toggle_comment() is True
+    assert editor.toPlainText() == "-- SELECT 1;"
+
+    # Unknown extension falls back to '#'
+    editor.set_language("")
+    editor.setPlainText("plain line")
+    assert editor.toggle_comment(filepath="notes.unknownext") is True
+    assert editor.toPlainText() == "# plain line"
+
+
+def test_code_editor_sort_lines_and_trim_trailing_ws(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+
+    # Sort entire document preserving trailing newline
+    editor.setPlainText("cherry\napple\nbanana\n")
+    assert editor.sort_lines() is True
+    assert editor.toPlainText() == "apple\nbanana\ncherry\n"
+    editor.undo()
+    assert editor.toPlainText() == "cherry\napple\nbanana\n"
+
+    # Sort only selected lines
+    editor.setPlainText("header\nzebra\nant\nfooter")
+    c = editor.textCursor()
+    c.setPosition(7)  # start of zebra
+    c.setPosition(16, QTextCursor.MoveMode.KeepAnchor)  # end of ant
+    editor.setTextCursor(c)
+    assert editor.sort_lines() is True
+    assert editor.toPlainText() == "header\nant\nzebra\nfooter"
+
+    # Trim trailing whitespace across whole doc
+    editor.setPlainText("a   \nb\t\t\nc  \t\n")
+    assert editor.trim_trailing_whitespace() is True
+    assert editor.toPlainText() == "a\nb\nc\n"
+    # Second call is a clean no-op
+    assert editor.trim_trailing_whitespace() is False
+    editor.undo()
+    assert editor.toPlainText() == "a   \nb\t\t\nc  \t\n"
+
+    # Read-only editor blocks all line actions
+    editor.setReadOnly(True)
+    assert editor.duplicate_lines() is False
+    assert editor.move_lines_up() is False
+    assert editor.move_lines_down() is False
+    assert editor.toggle_comment() is False
+    assert editor.sort_lines() is False
+    assert editor.trim_trailing_whitespace() is False

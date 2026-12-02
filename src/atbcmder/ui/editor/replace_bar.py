@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from PySide6.QtCore import QEvent, QObject, Qt, Signal
+from PySide6.QtCore import QEvent, QObject, Qt, QTimer, Signal
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -29,18 +29,28 @@ from atbcmder.core.theme_metrics import insets, space
 class EditorReplaceBar(QWidget):
     """Interactive Find and Replace bar for code and text editor."""
 
+    SEARCH_DEBOUNCE_MS: int = 130
+
     search_text_changed = Signal(str)
+    search_query_debounced = Signal(str)
     replace_text_changed = Signal(str)
     find_next_requested = Signal()
     find_prev_requested = Signal()
     replace_requested = Signal(str, str)  # (find_text, replace_text)
     replace_all_requested = Signal(str, str)  # (find_text, replace_text)
     options_changed = Signal(bool, bool, bool)  # (case_sensitive, whole_word, regex)
+    in_selection_changed = Signal(bool)
     closed = Signal()
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("EditorReplaceBar")
+
+        self._from_user_edit: bool = False
+        self._search_debounce_timer = QTimer(self)
+        self._search_debounce_timer.setSingleShot(True)
+        self._search_debounce_timer.setInterval(self.SEARCH_DEBOUNCE_MS)
+        self._search_debounce_timer.timeout.connect(self._on_search_debounce_timeout)
 
         self._setup_ui()
         self._connect_signals()
@@ -102,6 +112,11 @@ class EditorReplaceBar(QWidget):
         self.regex_cb = self.regex_checkbox
         find_layout.addWidget(self.regex_checkbox)
 
+        self.in_selection_checkbox = QCheckBox(tr("In Selection"), find_widget)
+        self.in_selection_checkbox.setToolTip(tr("Search and replace only within the selected text"))
+        self.in_selection_cb = self.in_selection_checkbox
+        find_layout.addWidget(self.in_selection_checkbox)
+
         # Close Button
         self.close_button = QToolButton(find_widget)
         self.close_button.setText("✕")
@@ -143,24 +158,56 @@ class EditorReplaceBar(QWidget):
 
     def _connect_signals(self) -> None:
         """Connect UI signals to internal handlers and public signals."""
+        # textEdited fires right before textChanged only for interactive typing.
+        self.search_input.textEdited.connect(self._on_search_text_edited)
         self.search_input.textChanged.connect(self._on_search_text_changed)
         self.replace_input.textChanged.connect(self._on_replace_text_changed)
 
-        self.prev_button.clicked.connect(self.find_prev_requested.emit)
-        self.next_button.clicked.connect(self.find_next_requested.emit)
+        self.prev_button.clicked.connect(self._request_find_prev)
+        self.next_button.clicked.connect(self._request_find_next)
 
         self.case_checkbox.toggled.connect(self._on_option_toggled)
         self.whole_word_checkbox.toggled.connect(self._on_option_toggled)
         self.regex_checkbox.toggled.connect(self._on_option_toggled)
+        self.in_selection_checkbox.toggled.connect(self.in_selection_changed.emit)
 
         self.replace_btn.clicked.connect(self._on_replace_clicked)
         self.replace_all_btn.clicked.connect(self._on_replace_all_clicked)
 
         self.close_button.clicked.connect(self.close_bar)
 
+    def _on_search_text_edited(self, _text: str) -> None:
+        """Mark the upcoming textChanged as coming from interactive user input."""
+        self._from_user_edit = True
+
     def _on_search_text_changed(self, text: str) -> None:
-        """Handle search text change."""
+        """Handle search text change, debouncing interactive typing."""
+        from_user = self._from_user_edit
+        self._from_user_edit = False
         self.search_text_changed.emit(text)
+        if from_user and self._search_debounce_timer.interval() > 0:
+            self._search_debounce_timer.start()
+        else:
+            self._search_debounce_timer.stop()
+            self.search_query_debounced.emit(text)
+
+    def _on_search_debounce_timeout(self) -> None:
+        """Emit debounced search query once typing pauses."""
+        self.search_query_debounced.emit(self.search_text)
+
+    def flush_pending_search(self) -> None:
+        """Immediately execute any pending debounced search."""
+        if self._search_debounce_timer.isActive():
+            self._search_debounce_timer.stop()
+            self.search_query_debounced.emit(self.search_text)
+
+    def _request_find_next(self) -> None:
+        self.flush_pending_search()
+        self.find_next_requested.emit()
+
+    def _request_find_prev(self) -> None:
+        self.flush_pending_search()
+        self.find_prev_requested.emit()
 
     def _on_replace_text_changed(self, text: str) -> None:
         """Handle replace text change."""
@@ -168,15 +215,27 @@ class EditorReplaceBar(QWidget):
 
     def _on_option_toggled(self, _: bool) -> None:
         """Emit options_changed when any checkbox is toggled."""
+        self._search_debounce_timer.stop()
         self.options_changed.emit(self.case_sensitive, self.whole_word, self.is_regex)
 
     def _on_replace_clicked(self) -> None:
         """Emit replace_requested with search text and replace text."""
+        self.flush_pending_search()
         self.replace_requested.emit(self.search_text, self.replace_text)
 
     def _on_replace_all_clicked(self) -> None:
         """Emit replace_all_requested with search text and replace text."""
+        self.flush_pending_search()
         self.replace_all_requested.emit(self.search_text, self.replace_text)
+
+    @property
+    def debounce_ms(self) -> int:
+        """Return incremental search debounce interval in milliseconds."""
+        return self._search_debounce_timer.interval()
+
+    @debounce_ms.setter
+    def debounce_ms(self, ms: int) -> None:
+        self._search_debounce_timer.setInterval(max(0, int(ms)))
 
     @property
     def search_text(self) -> str:
@@ -229,6 +288,16 @@ class EditorReplaceBar(QWidget):
         self.regex_checkbox.setChecked(enabled)
 
     @property
+    def in_selection(self) -> bool:
+        """Return whether Find in Selection mode is enabled."""
+        return self.in_selection_checkbox.isChecked()
+
+    @in_selection.setter
+    def in_selection(self, enabled: bool) -> None:
+        """Set whether Find in Selection mode is enabled."""
+        self.in_selection_checkbox.setChecked(enabled)
+
+    @property
     def is_replace_visible(self) -> bool:
         """Return whether the replace row is currently visible."""
         return self.replace_widget.isVisible()
@@ -253,6 +322,7 @@ class EditorReplaceBar(QWidget):
 
     def close_bar(self) -> None:
         """Hide search/replace bar and emit closed signal."""
+        self._search_debounce_timer.stop()
         self.hide()
         self.closed.emit()
 
@@ -301,6 +371,8 @@ class EditorReplaceBar(QWidget):
         self.whole_word_checkbox.setToolTip(tr("Match whole words only"))
         self.regex_checkbox.setText(tr("Regex"))
         self.regex_checkbox.setToolTip(tr("Use regular expressions"))
+        self.in_selection_checkbox.setText(tr("In Selection"))
+        self.in_selection_checkbox.setToolTip(tr("Search and replace only within the selected text"))
         self.close_button.setToolTip(tr("Close (Esc)"))
 
         self.replace_input.setPlaceholderText(tr("Replace with..."))
@@ -330,16 +402,16 @@ class EditorReplaceBar(QWidget):
             if watched is self.search_input:
                 if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
                     if modifiers & Qt.KeyboardModifier.ShiftModifier:
-                        self.find_prev_requested.emit()
+                        self._request_find_prev()
                     else:
-                        self.find_next_requested.emit()
+                        self._request_find_next()
                     return True
 
                 if key == Qt.Key.Key_F3:
                     if modifiers & Qt.KeyboardModifier.ShiftModifier:
-                        self.find_prev_requested.emit()
+                        self._request_find_prev()
                     else:
-                        self.find_next_requested.emit()
+                        self._request_find_next()
                     return True
 
             elif watched is self.replace_input:

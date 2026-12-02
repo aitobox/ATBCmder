@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
     QGraphicsLineItem, QGraphicsRectItem, QGraphicsPathItem,
     QStackedWidget, QPushButton, QLabel, QMessageBox,
     QSlider, QColorDialog, QListWidget, QListWidgetItem, QGroupBox, QLineEdit, QComboBox,
-    QProgressDialog, QScrollArea, QFrame,
+    QProgressDialog, QScrollArea, QFrame, QSizePolicy,
 )
 
 from ..core.i18n import tr, safe_tr, on_language_changed
@@ -50,7 +50,7 @@ from .image_editor_annotations import (
 from .image_editor_color import ColorAdjustments, ColorTonePanel, apply_color_adjustments
 from .image_editor_crop import CropOverlayItem, cursor_for_crop_mode, default_crop_rect
 from .image_editor_export import ExifInspectorDialog, ImageExportDialog
-from .window_geometry import restore_window_geometry, save_window_geometry
+from .window_geometry import clamp_window_to_screen, restore_window_geometry, save_window_geometry
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
@@ -1123,9 +1123,10 @@ class ImageEditorDialog(QMainWindow):
         self.filename = os.path.basename(filepath)
         self.setWindowTitle(tr("Image Editor") + " - " + self.filename)
         self.resize(1000, 700)
-        restore_window_geometry(self, "image_editor")
+        restored_geom = restore_window_geometry(self, "image_editor")
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self._closing = False
+        self._clamped_on_show = False
 
         central_widget = QWidget(self)
         self.setCentralWidget(central_widget)
@@ -1150,6 +1151,7 @@ class ImageEditorDialog(QMainWindow):
 
         # 2. Right Side Panel
         right_panel = QWidget(self)
+        self._right_panel = right_panel
         right_panel.setObjectName("ImageEditorRightPanel")
         right_panel.setFixedWidth(340)
         
@@ -1203,6 +1205,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Scroll the tool panels so small windows never clip their controls.
         tools_scroll = QScrollArea(right_panel)
+        self._tools_scroll = tools_scroll
         tools_scroll.setWidgetResizable(True)
         tools_scroll.setFrameShape(QFrame.Shape.NoFrame)
         tools_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -1210,6 +1213,9 @@ class ImageEditorDialog(QMainWindow):
         right_layout.addWidget(tools_scroll, stretch=1)
         self._init_tool_strip(right_panel, right_layout)
         main_layout.addWidget(right_panel)
+
+        if not restored_geom:
+            clamp_window_to_screen(self)
 
         self.tools_stack.currentChanged.connect(self._on_tool_panel_changed)
 
@@ -1347,6 +1353,7 @@ class ImageEditorDialog(QMainWindow):
             b = QPushButton(self._get_icon(icon_name), label)
             b.setCheckable(checkable)
             b.setIconSize(ICON_SZ)
+            b.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             return b
 
         # Mode Switcher (Add Watermark vs Remove Watermark) - one button per line
@@ -1391,9 +1398,14 @@ class ImageEditorDialog(QMainWindow):
         self._lbl_wm_type = QLabel(tr("Type:"))
         type_layout.addWidget(self._lbl_wm_type)
         self._combo_wm_type = QComboBox()
+        self._combo_wm_type.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
+        self._combo_wm_type.setMinimumContentsLength(8)
+        self._combo_wm_type.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._combo_wm_type.addItem(tr("Text Watermark"), "text")
         self._combo_wm_type.addItem(tr("Image Watermark"), "image")
-        type_layout.addWidget(self._combo_wm_type)
+        type_layout.addWidget(self._combo_wm_type, stretch=1)
         add_layout.addLayout(type_layout)
         combo_type = self._combo_wm_type
 
@@ -1414,13 +1426,18 @@ class ImageEditorDialog(QMainWindow):
         place_layout = QHBoxLayout()
         self._lbl_wm_place = QLabel(tr("Placement:"))
         self._combo_wm_place = QComboBox()
+        self._combo_wm_place.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
+        self._combo_wm_place.setMinimumContentsLength(8)
+        self._combo_wm_place.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._combo_wm_place.addItem(tr("Tiled"), WatermarkPlacement.TILED)
         self._combo_wm_place.addItem(tr("Center"), WatermarkPlacement.CENTER)
         self._combo_wm_place.addItem(tr("Bottom Right"), WatermarkPlacement.BOTTOM_RIGHT)
         self._combo_wm_place.addItem(tr("Top Left"), WatermarkPlacement.TOP_LEFT)
         self._combo_wm_place.addItem(tr("Free Drag"), WatermarkPlacement.FREE)
         place_layout.addWidget(self._lbl_wm_place)
-        place_layout.addWidget(self._combo_wm_place)
+        place_layout.addWidget(self._combo_wm_place, stretch=1)
         add_layout.addLayout(place_layout)
         combo_place = self._combo_wm_place
 
@@ -1772,6 +1789,7 @@ class ImageEditorDialog(QMainWindow):
         def _btn(icon_name: str, label: str) -> QPushButton:
             b = QPushButton(self._get_icon(icon_name), label)
             b.setIconSize(ICON_SZ)
+            b.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             return b
 
         # Action buttons
@@ -1892,6 +1910,7 @@ class ImageEditorDialog(QMainWindow):
             b = QPushButton(self._get_icon(icon_name), label)
             b.setCheckable(checkable)
             b.setIconSize(ICON_SZ)
+            b.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             return b
 
         # Crop row
@@ -1902,13 +1921,18 @@ class ImageEditorDialog(QMainWindow):
         self._lbl_aspect_ratio = QLabel(tr("Aspect Ratio:"))
         ratio_layout.addWidget(self._lbl_aspect_ratio)
         self._combo_ratio = QComboBox()
+        self._combo_ratio.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
+        self._combo_ratio.setMinimumContentsLength(8)
+        self._combo_ratio.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._combo_ratio.addItem(tr("Freeform"), None)
         self._combo_ratio.addItem("1:1", 1.0)
         self._combo_ratio.addItem("4:3", 4.0 / 3.0)
         self._combo_ratio.addItem("16:9", 16.0 / 9.0)
         self._combo_ratio.addItem("3:2", 3.0 / 2.0)
         self._combo_ratio.addItem("9:16", 9.0 / 16.0)
-        ratio_layout.addWidget(self._combo_ratio)
+        ratio_layout.addWidget(self._combo_ratio, stretch=1)
         crop_layout.addLayout(ratio_layout)
         combo_ratio = self._combo_ratio
 
@@ -1930,9 +1954,9 @@ class ImageEditorDialog(QMainWindow):
         resize_group_layout.setContentsMargins(*insets("md"))
         resize_group_layout.setSpacing(space("sm"))
 
-        # Mode selector: Proportional | Custom Size
-        mode_row = QHBoxLayout()
-        mode_row.setSpacing(space("sm"))
+        # Mode selector: stack vertically so long localized labels never clip.
+        mode_row = QVBoxLayout()
+        mode_row.setSpacing(space("xs"))
         self._radio_proportional = QRadioButton(tr("Proportional"))
         self._radio_custom_size  = QRadioButton(tr("Custom Size"))
         self._radio_proportional.setChecked(True)
@@ -1941,7 +1965,6 @@ class ImageEditorDialog(QMainWindow):
         self._resize_mode_group.addButton(self._radio_custom_size,  1)
         mode_row.addWidget(self._radio_proportional)
         mode_row.addWidget(self._radio_custom_size)
-        mode_row.addStretch()
         resize_group_layout.addLayout(mode_row)
 
         # W × H inputs
@@ -1952,15 +1975,19 @@ class ImageEditorDialog(QMainWindow):
         wh_layout.addWidget(self._lbl_w)
         self._spin_resize_w = QSpinBox()
         self._spin_resize_w.setRange(1, 32768)
+        self._spin_resize_w.setMinimumWidth(0)
+        self._spin_resize_w.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._spin_resize_w.setValue(self.current_image.width() if not self.current_image.isNull() else 100)
-        wh_layout.addWidget(self._spin_resize_w)
+        wh_layout.addWidget(self._spin_resize_w, stretch=1)
 
         self._lbl_h = QLabel(tr("H:"))
         wh_layout.addWidget(self._lbl_h)
         self._spin_resize_h = QSpinBox()
         self._spin_resize_h.setRange(1, 32768)
+        self._spin_resize_h.setMinimumWidth(0)
+        self._spin_resize_h.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._spin_resize_h.setValue(self.current_image.height() if not self.current_image.isNull() else 100)
-        wh_layout.addWidget(self._spin_resize_h)
+        wh_layout.addWidget(self._spin_resize_h, stretch=1)
 
         resize_group_layout.addLayout(wh_layout)
 
@@ -1980,12 +2007,14 @@ class ImageEditorDialog(QMainWindow):
 
         # Quick preset buttons: 25%, 50%, 75%, 150%, 200%
         preset_row = QHBoxLayout()
-        preset_row.setSpacing(space("xs"))
+        preset_row.setSpacing(space("xxs"))
 
         def _preset_btn(pct: int) -> QPushButton:
             b = QPushButton(f"{pct}%")
             b.setFixedHeight(22)
-            b.setStyleSheet(f"padding: 0 4px; font-size: {font_px('caption')}px;")
+            b.setMinimumWidth(0)
+            b.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+            b.setStyleSheet(f"padding: 0 2px; font-size: {font_px('caption')}px;")
             b.clicked.connect(lambda: self._on_resize_preset(pct))
             return b
 
@@ -2017,6 +2046,7 @@ class ImageEditorDialog(QMainWindow):
         # Apply Resize button
         self._btn_apply_resize = QPushButton(self._get_icon("image-crop.png"), tr("Apply Resize"))
         self._btn_apply_resize.setIconSize(ICON_SZ)
+        self._btn_apply_resize.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._btn_apply_resize.clicked.connect(self._apply_resize)
         resize_group_layout.addWidget(self._btn_apply_resize)
 
@@ -2188,7 +2218,7 @@ class ImageEditorDialog(QMainWindow):
 
         # ── Color row ──────────────────────────────────────────
         color_layout = QHBoxLayout()
-        color_layout.setSpacing(space("xs"))
+        color_layout.setSpacing(space("xxs"))
         self._lbl_color = QLabel(tr("Color:"))
         color_layout.addWidget(self._lbl_color)
 
@@ -2237,32 +2267,40 @@ class ImageEditorDialog(QMainWindow):
         layout.addLayout(width_layout)
 
         # ── Font controls (Text Tool) ──────────────────────────
-        from PySide6.QtWidgets import QFontComboBox, QSpinBox
-        font_layout = QHBoxLayout()
-        font_layout.setSpacing(space("sm"))
-        self._lbl_font = QLabel(tr("Font:"))
-        font_layout.addWidget(self._lbl_font)
+        from PySide6.QtWidgets import QCompleter, QFontComboBox, QSpinBox
 
-        from PySide6.QtWidgets import QCompleter
+        font_family_layout = QHBoxLayout()
+        font_family_layout.setSpacing(space("sm"))
+        self._lbl_font = QLabel(tr("Font:"))
+        font_family_layout.addWidget(self._lbl_font)
+
         self._font_combo = QFontComboBox()
+        self._font_combo.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
+        self._font_combo.setMinimumContentsLength(10)
+        self._font_combo.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._font_combo.setCurrentFont(QFont(self.canvas.anno_font_family))
         completer = self._font_combo.completer()
         if completer:
             completer.setFilterMode(Qt.MatchFlag.MatchContains)
             completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
         self._font_combo.currentFontChanged.connect(self._on_font_family_changed)
-        font_layout.addWidget(self._font_combo, stretch=1)
+        font_family_layout.addWidget(self._font_combo, stretch=1)
+        layout.addLayout(font_family_layout)
 
+        font_size_layout = QHBoxLayout()
+        font_size_layout.setSpacing(space("sm"))
         self._lbl_size = QLabel(tr("Size:"))
-        font_layout.addWidget(self._lbl_size)
+        font_size_layout.addWidget(self._lbl_size)
         self._font_size_spin = QSpinBox()
         self._font_size_spin.setRange(8, 144)
         self._font_size_spin.setValue(self.canvas.anno_font_size)
-        self._font_size_spin.setFixedWidth(58)
+        self._font_size_spin.setFixedWidth(64)
         self._font_size_spin.valueChanged.connect(self._on_font_size_changed)
-        font_layout.addWidget(self._font_size_spin)
-        
-        layout.addLayout(font_layout)
+        font_size_layout.addWidget(self._font_size_spin)
+        font_size_layout.addStretch()
+        layout.addLayout(font_size_layout)
 
         # ── Annotation list (collapsible) ──────────────────────
         self._anno_group = QGroupBox(safe_tr("Annotations (%d)", 0))
@@ -2288,12 +2326,14 @@ class ImageEditorDialog(QMainWindow):
         layout.addStretch()
 
         # ── Save row ───────────────────────────────────────────
-        action_layout = QHBoxLayout()
+        action_layout = QVBoxLayout()
         action_layout.setSpacing(space("xs"))
         self._btn_anno_overwrite = QPushButton(self._get_icon("document-save.png"),    tr("Overwrite"))
         self._btn_anno_save_as   = QPushButton(self._get_icon("document-save-as.png"), tr("Save As"))
         self._btn_anno_overwrite.setIconSize(QSize(16, 16))
         self._btn_anno_save_as.setIconSize(QSize(16, 16))
+        self._btn_anno_overwrite.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        self._btn_anno_save_as.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._btn_anno_overwrite.clicked.connect(self._save_overwrite)
         self._btn_anno_save_as.clicked.connect(self._save_as)
         action_layout.addWidget(self._btn_anno_overwrite)
@@ -3160,6 +3200,12 @@ class ImageEditorDialog(QMainWindow):
         if getattr(self, '_theme_connected', False):
             safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
             self._theme_connected = False
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        if not self._clamped_on_show:
+            self._clamped_on_show = True
+            clamp_window_to_screen(self)
 
     def changeEvent(self, event: QEvent) -> None:
         super().changeEvent(event)

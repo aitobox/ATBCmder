@@ -15,6 +15,7 @@ from PySide6.QtGui import (
     QGuiApplication,
     QIcon,
     QImage,
+    QKeyEvent,
     QMouseEvent,
     QMovie,
     QPainter,
@@ -173,6 +174,7 @@ class InteractiveImageView(QGraphicsView):
     zoom_changed = Signal(float)
     pixel_hovered = Signal(object)  # PixelColorInfo | None
     pixel_picked = Signal(object)   # PixelColorInfo
+    pointer_moved = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -188,6 +190,7 @@ class InteractiveImageView(QGraphicsView):
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setBackgroundBrush(Qt.GlobalColor.black)
         self.setFrameShape(QFrame.Shape.NoFrame)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setMouseTracking(True)
         self.viewport().setMouseTracking(True)
 
@@ -195,6 +198,7 @@ class InteractiveImageView(QGraphicsView):
         self._svg_item: Optional[QGraphicsSvgItem] = None
         self._svg_renderer: Optional[QSvgRenderer] = None
         self._source_image: Optional[QImage] = None
+        self._last_pointer_pos: Optional[QPointF] = None
 
         self._image_stretch: bool = False
         self._image_stretch_only_large: bool = True
@@ -488,10 +492,22 @@ class InteractiveImageView(QGraphicsView):
         )
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        pos = event.position()
+        if self._last_pointer_pos is None or pos != self._last_pointer_pos:
+            self._last_pointer_pos = QPointF(pos)
+            self.pointer_moved.emit()
         if self.has_image():
-            info = self._sample_pixel_at(event.position())
+            info = self._sample_pixel_at(pos)
             self.pixel_hovered.emit(info)
         super().mouseMoveEvent(event)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() in (Qt.Key.Key_Left, Qt.Key.Key_Right):
+            plain = not (event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier)
+            if plain:
+                event.ignore()
+                return
+        super().keyPressEvent(event)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
         if self._eyedropper_active and event.button() == Qt.MouseButton.LeftButton and self.has_image():
@@ -586,7 +602,11 @@ class ImagePanel(BaseViewerPanel):
     ASYNC_DECODE_THRESHOLD: int = ASYNC_DECODE_THRESHOLD
     SUPPORTED_EXTENSIONS = IMAGE_EXTENSIONS
 
-    CAPABILITIES = ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = (
+        ViewerCapabilities.ZOOM
+        | ViewerCapabilities.EDIT_HANDOFF
+        | ViewerCapabilities.FULLSCREEN_AUTO_HIDE
+    )
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -612,6 +632,19 @@ class ImagePanel(BaseViewerPanel):
         self._flash_timer.setSingleShot(True)
         self._flash_timer.timeout.connect(self._clear_status_flash)
 
+        # Fullscreen chrome auto-hide & refit timers
+        self._installed_window: Optional[QWidget] = None
+        self._in_fullscreen: bool = False
+        self._fullscreen_idle_timer = QTimer(self)
+        self._fullscreen_idle_timer.setSingleShot(True)
+        self._fullscreen_idle_timer.setInterval(2500)
+        self._fullscreen_idle_timer.timeout.connect(self._on_fullscreen_idle)
+
+        self._refit_timer = QTimer(self)
+        self._refit_timer.setSingleShot(True)
+        self._refit_timer.setInterval(0)
+        self._refit_timer.timeout.connect(self._refit_for_viewport)
+
         self.slideshow_timer = QTimer(self)
         self.slideshow_timer.setInterval(3000)  # 3 seconds default
         self.slideshow_timer.timeout.connect(self._on_slideshow_timeout)
@@ -629,6 +662,7 @@ class ImagePanel(BaseViewerPanel):
         self.view.zoom_changed.connect(self._on_zoom_changed)
         self.view.pixel_hovered.connect(self._on_pixel_hovered)
         self.view.pixel_picked.connect(self._on_pixel_picked)
+        self.view.pointer_moved.connect(self.on_user_active)
         content_row.addWidget(self.view, 1)
 
         self.inspector = ImageInspectorSidebar(self)
@@ -706,8 +740,10 @@ class ImagePanel(BaseViewerPanel):
             self.btn_eyedropper, self.btn_inspector, self.btn_exif,
         ]
         for w in toolbar_widgets:
-            if isinstance(w, QPushButton) and w is not self.btn_1to1:
-                w.setIconSize(QSize(16, 16))
+            if isinstance(w, QPushButton):
+                w.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+                if w is not self.btn_1to1:
+                    w.setIconSize(QSize(16, 16))
             t_layout.addWidget(w)
 
         self._set_multipage_controls_visible(False)
@@ -724,6 +760,7 @@ class ImagePanel(BaseViewerPanel):
         self.retranslate_ui()
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
+        self._install_window_filter()
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()
@@ -1243,7 +1280,7 @@ class ImagePanel(BaseViewerPanel):
         )
 
     def enterEvent(self, event) -> None:
-        if self._is_loaded:
+        if self._is_loaded and not self._in_fullscreen:
             self._reposition_toolbar()
             self.toolbar.show()
         super().enterEvent(event)
@@ -1252,6 +1289,117 @@ class ImagePanel(BaseViewerPanel):
         if QApplication.activePopupWidget() is None:
             self.toolbar.hide()
         super().leaveEvent(event)
+
+    # ------------------------------------------------------------------
+    # Keyboard & Fullscreen handling
+    # ------------------------------------------------------------------
+
+    def focus_content(self) -> None:
+        self.view.setFocus()
+
+    def handle_key_event(self, event: QKeyEvent) -> bool:
+        plain = not (event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier)
+        if plain and event.key() == Qt.Key.Key_Left:
+            self.request_prev_file.emit()
+            return True
+        if plain and event.key() == Qt.Key.Key_Right:
+            self.request_next_file.emit()
+            return True
+        return super().handle_key_event(event)
+
+    def _install_window_filter(self) -> None:
+        win = self.window()
+        if win is self._installed_window:
+            return
+        self._remove_window_filter()
+        if win is not None and win is not self:
+            win.installEventFilter(self)
+            self._installed_window = win
+
+    def _remove_window_filter(self) -> None:
+        win = self._installed_window
+        self._installed_window = None
+        if win is not None:
+            try:
+                win.removeEventFilter(self)
+            except RuntimeError:  # Window already deleted.
+                pass
+
+    def _sync_fullscreen_state(self) -> None:
+        win = self.window()
+        is_fs = bool(win is not None and win is not self and win.isFullScreen())
+        if is_fs and not self._in_fullscreen:
+            self._enter_fullscreen_mode()
+        elif not is_fs and self._in_fullscreen:
+            self._exit_fullscreen_mode()
+
+    def _refit_for_viewport(self) -> None:
+        if not self.view.has_image():
+            return
+        if self.view.is_fit_mode():
+            self.view.fit_to_window()
+
+    def _restore_view_cursor(self) -> None:
+        if self.view._eyedropper_active:
+            self.view.viewport().setCursor(Qt.CursorShape.CrossCursor)
+        else:
+            self.view.viewport().unsetCursor()
+
+    def _enter_fullscreen_mode(self) -> None:
+        self._in_fullscreen = True
+        self._fullscreen_idle_timer.stop()
+        self.info_lbl.hide()
+        self.toolbar.hide()
+        self.chrome_visibility_requested.emit(False)
+        self.view.setFocus()
+        self._refit_for_viewport()
+        self._refit_timer.start()
+
+    def _exit_fullscreen_mode(self) -> None:
+        self._in_fullscreen = False
+        self._fullscreen_idle_timer.stop()
+        self._restore_view_cursor()
+        self.info_lbl.show()
+        self.chrome_visibility_requested.emit(True)
+        self._refit_for_viewport()
+        self._refit_timer.start()
+
+    def on_user_active(self) -> None:
+        """Reveal overlay chrome on pointer movement in fullscreen and arm idle auto-hide."""
+        if not self._in_fullscreen:
+            return
+        win = self.window()
+        if win is None or not win.isFullScreen():
+            return
+        self._restore_view_cursor()
+        if self._is_loaded:
+            self._reposition_toolbar()
+            self.toolbar.show()
+        self.chrome_visibility_requested.emit(True)
+        self._fullscreen_idle_timer.start()
+
+    def _on_fullscreen_idle(self) -> None:
+        """Hide overlay chrome and cursor after inactivity in fullscreen."""
+        win = self.window()
+        if not self._in_fullscreen or win is None or not win.isFullScreen():
+            return
+        if QApplication.activePopupWidget() is not None:
+            self._fullscreen_idle_timer.start()
+            return
+        self.toolbar.hide()
+        self.chrome_visibility_requested.emit(False)
+        if not self.view._eyedropper_active:
+            self.view.viewport().setCursor(Qt.CursorShape.BlankCursor)
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self._install_window_filter()
+        self._sync_fullscreen_state()
+
+    def eventFilter(self, watched: object, event: QEvent) -> bool:
+        if watched is self._installed_window and event.type() == QEvent.Type.WindowStateChange:
+            self._sync_fullscreen_state()
+        return super().eventFilter(watched, event)
 
     def toggle_slideshow(self) -> None:
         icon_color = getattr(self, "_icon_color", "#1C1C1E")
@@ -1269,6 +1417,11 @@ class ImagePanel(BaseViewerPanel):
         super().cleanup()
         self._cancel_pending_decode()
         self._flash_timer.stop()
+        self._fullscreen_idle_timer.stop()
+        self._refit_timer.stop()
+        self._remove_window_filter()
+        self._in_fullscreen = False
+        self._restore_view_cursor()
         self.slideshow_timer.stop()
         icon_color = getattr(self, "_icon_color", "#1C1C1E")
         self.btn_play.setIcon(_render_monochrome_toolbar_icon("play", icon_color, 16))

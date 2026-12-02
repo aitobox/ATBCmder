@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QPushButton,
+    QSizePolicy,
     QSlider,
     QVBoxLayout,
     QWidget,
@@ -138,6 +139,7 @@ class ColorTonePanel(QWidget):
         # Compact Before / After comparison toggle
         self.btn_before_after = QPushButton(tr("Before / After"))
         self.btn_before_after.setCheckable(True)
+        self.btn_before_after.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self.btn_before_after.setToolTip(tr("Toggle comparison with the unadjusted image"))
         self.btn_before_after.toggled.connect(self._on_before_after_toggled)
         layout.addWidget(self.btn_before_after)
@@ -169,12 +171,15 @@ class ColorTonePanel(QWidget):
         save_layout.setSpacing(space("xs"))
         self.btn_overwrite = QPushButton(icon_loader("document-save.png"), tr("Overwrite"))
         self.btn_overwrite.setIconSize(icon_sz)
+        self.btn_overwrite.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self.btn_overwrite.clicked.connect(on_overwrite)
         self.btn_save_as = QPushButton(icon_loader("document-save-as.png"), tr("Save As"))
         self.btn_save_as.setIconSize(icon_sz)
+        self.btn_save_as.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self.btn_save_as.clicked.connect(on_save_as)
         self.btn_export = QPushButton(icon_loader("document-save-as.png"), tr("Export…"))
         self.btn_export.setIconSize(icon_sz)
+        self.btn_export.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self.btn_export.clicked.connect(on_export)
         save_layout.addWidget(self.btn_overwrite)
         save_layout.addWidget(self.btn_save_as)

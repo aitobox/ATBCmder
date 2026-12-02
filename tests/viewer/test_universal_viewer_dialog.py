@@ -708,3 +708,144 @@ def test_viewer_edit_action_hidden_for_non_editable_files(tmp_path, qtbot):
     qtbot.addWidget(dlg)
     assert not dlg._action_edit.isEnabled()
     dlg.close()
+
+
+def _save_solid_png(path: Path, color: Qt.GlobalColor, size: tuple[int, int] = (40, 30)) -> str:
+    img = QImage(size[0], size[1], QImage.Format.Format_RGB32)
+    img.fill(color)
+    assert img.save(str(path))
+    return str(path)
+
+
+def test_image_viewer_left_right_arrow_navigation(tmp_path, qtbot):
+    """Left/Right arrows navigate images even when InteractiveImageView holds focus."""
+    from PySide6.QtWidgets import QApplication
+
+    p1 = _save_solid_png(tmp_path / "img1.png", Qt.GlobalColor.red)
+    p2 = _save_solid_png(tmp_path / "img2.png", Qt.GlobalColor.green)
+    p3 = _save_solid_png(tmp_path / "img3.png", Qt.GlobalColor.blue)
+
+    dlg = UniversalViewerDialog(p1, file_list=[p1, p2, p3])
+    qtbot.addWidget(dlg)
+    dlg.show()
+    dlg.activateWindow()
+    QApplication.processEvents()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, ImagePanel)
+    panel.view.setFocus()
+    QApplication.processEvents()
+    assert dlg.focusWidget() is panel.view
+
+    # Right arrow (including macOS KeypadModifier) moves to img2 and keeps focus usable.
+    qtbot.keyClick(panel.view, Qt.Key.Key_Right, Qt.KeyboardModifier.KeypadModifier)
+    assert dlg.filepath == p2
+    assert "img2.png" in dlg.windowTitle()
+    assert dlg.focusWidget() is panel.view
+
+    # Second Right arrow advances to img3; a third stays at boundary (wrap=False).
+    qtbot.keyClick(panel.view, Qt.Key.Key_Right)
+    assert dlg.filepath == p3
+    qtbot.keyClick(panel.view, Qt.Key.Key_Right)
+    assert dlg.filepath == p3
+
+    # Left arrow steps back through img2 -> img1 and stops at boundary.
+    qtbot.keyClick(panel.view, Qt.Key.Key_Left, Qt.KeyboardModifier.KeypadModifier)
+    assert dlg.filepath == p2
+    qtbot.keyClick(panel.view, Qt.Key.Key_Left)
+    assert dlg.filepath == p1
+    qtbot.keyClick(panel.view, Qt.Key.Key_Left)
+    assert dlg.filepath == p1
+
+    # Modified arrows must not hijack navigation.
+    qtbot.keyClick(panel.view, Qt.Key.Key_Right, Qt.KeyboardModifier.ShiftModifier)
+    assert dlg.filepath == p1
+
+    # Text entry focus guard: Left/Right must yield when a QLineEdit has focus.
+    edit = QLineEdit(panel)
+    edit.show()
+    edit.setFocus()
+    QApplication.processEvents()
+    assert dlg.focusWidget() is edit
+    dlg.keyPressEvent(QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Right, Qt.KeyboardModifier.NoModifier))
+    assert dlg.filepath == p1
+    edit.hide()
+
+    # Wrap behavior matches P / N when navigator wrap is enabled.
+    dlg.navigator.wrap = True
+    panel.view.setFocus()
+    qtbot.keyClick(panel.view, Qt.Key.Key_Left)
+    assert dlg.filepath == p3
+    qtbot.keyClick(panel.view, Qt.Key.Key_Right)
+    assert dlg.filepath == p1
+    dlg.close()
+
+
+def test_image_viewer_fullscreen_hides_and_restores_chrome(tmp_path, qtbot):
+    """ImagePanel enters clean fullscreen, hides/reveals chrome, refits, and restores cleanly."""
+    from PySide6.QtWidgets import QApplication, QMainWindow
+    from atbcmder.ui.universal_viewer.base_panel import ViewerCapabilities
+
+    img_path = _save_solid_png(tmp_path / "photo.png", Qt.GlobalColor.darkCyan, size=(1600, 1000))
+    owner = QMainWindow()
+    qtbot.addWidget(owner)
+    owner.show()
+
+    dlg = UniversalViewerDialog(img_path, parent=owner, file_list=[img_path])
+    qtbot.addWidget(dlg)
+    dlg.resize(600, 400)
+    dlg.show()
+    QApplication.processEvents()
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, ImagePanel)
+    assert panel.supports(ViewerCapabilities.FULLSCREEN_AUTO_HIDE)
+    # Ownership stays on owner while QWindow transientParent is detached for macOS fullscreen.
+    assert dlg.parent() is owner
+    if dlg.windowHandle() is not None:
+        assert dlg.windowHandle().transientParent() is None
+
+    assert not dlg.toolbar.isHidden()
+    assert not panel.info_lbl.isHidden()
+
+    # Enter fullscreen via F11 -> top toolbar, info bar, and floating overlay hide.
+    dlg.keyPressEvent(QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_F11, Qt.KeyboardModifier.NoModifier))
+    qtbot.waitUntil(dlg.isFullScreen, timeout=2000)
+    QApplication.processEvents()
+
+    assert dlg.toolbar.isHidden()
+    assert panel.info_lbl.isHidden()
+    assert panel.toolbar.isHidden()
+    assert panel.view.is_fit_mode()
+
+    # Pointer movement reveals overlay chrome; idle timeout hides it again.
+    panel.on_user_active()
+    assert not panel.toolbar.isHidden()
+    assert not dlg.toolbar.isHidden()
+    panel._on_fullscreen_idle()
+    assert panel.toolbar.isHidden()
+    assert dlg.toolbar.isHidden()
+
+    # Exit fullscreen via Esc -> restores toolbar, info_lbl, and stays visible.
+    dlg._handle_escape()
+    qtbot.waitUntil(lambda: not dlg.isFullScreen(), timeout=2000)
+    QApplication.processEvents()
+
+    assert dlg.isVisible()
+    assert not dlg.toolbar.isHidden()
+    assert not panel.info_lbl.isHidden()
+
+    # Alt+Enter also toggles fullscreen on and back off cleanly.
+    alt_enter = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Return, Qt.KeyboardModifier.AltModifier)
+    dlg.keyPressEvent(alt_enter)
+    qtbot.waitUntil(dlg.isFullScreen, timeout=2000)
+    QApplication.processEvents()
+    assert dlg.toolbar.isHidden()
+    assert panel.info_lbl.isHidden()
+
+    dlg.keyPressEvent(alt_enter)
+    qtbot.waitUntil(lambda: not dlg.isFullScreen(), timeout=2000)
+    QApplication.processEvents()
+    assert not dlg.toolbar.isHidden()
+    assert not panel.info_lbl.isHidden()
+    dlg.close()

@@ -48,6 +48,9 @@ class BaseViewerPanel(QWidget):
       subscription is dropped automatically.
     """
 
+    #: Emitted when the panel requests the viewer to move to the previous file
+    request_prev_file = Signal()
+
     #: Emitted when the panel requests the viewer to advance to the next file (e.g. slideshow)
     request_next_file = Signal()
 

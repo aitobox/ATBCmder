@@ -130,6 +130,12 @@ class DeepScanWorker(BaseSearchWorker):
                 raw_patterns = [p.strip() for p in self.pattern.split(";") if p.strip()]
                 # If a pattern doesn't contain * or ?, wrap with * for fuzzy substring search
                 patterns = [p if ("*" in p or "?" in p) else f"*{p}*" for p in raw_patterns]
+        # Lower-case once here rather than per file inside the walk.
+        patterns_lower = [p.lower() for p in patterns]
+        # Only size/date/content filters need the stat() result.
+        needs_stat = (
+            self.min_size > 0 or self.max_size >= 0 or self.days_old > 0 or bool(self.content_text)
+        )
 
         batch: list[str] = []
         last_emit_time = time.time()
@@ -157,16 +163,17 @@ class DeepScanWorker(BaseSearchWorker):
                 if self.is_regex:
                     if regex is not None and not regex.search(name):
                         continue
-                elif patterns:
-                    matched = any(fnmatch.fnmatchcase(name.lower(), p.lower()) for p in patterns)
+                elif patterns_lower:
+                    name_lower = name.lower()
+                    matched = any(fnmatch.fnmatchcase(name_lower, p) for p in patterns_lower)
                     if not matched:
                         continue
                         
                 filepath = os.path.join(root, name)
                 
                 try:
-                    st = os.stat(filepath)
-                    if not is_dir:
+                    st = os.stat(filepath) if needs_stat else None
+                    if st is not None and not is_dir:
                         # Size filter (files only)
                         if self.min_size > 0 and st.st_size < self.min_size:
                             continue
@@ -174,13 +181,13 @@ class DeepScanWorker(BaseSearchWorker):
                             continue
                         
                     # Date filter
-                    if self.days_old > 0:
+                    if st is not None and self.days_old > 0:
                         item_date = datetime.datetime.fromtimestamp(st.st_mtime)
                         if (now - item_date).days > self.days_old:
                             continue
                             
                     # Content text filter (regular files only)
-                    if self.content_text:
+                    if st is not None and self.content_text:
                         if is_dir or not stat.S_ISREG(st.st_mode):
                             continue
                         found_content = False
@@ -199,7 +206,11 @@ class DeepScanWorker(BaseSearchWorker):
                                     chunk = f.read(chunk_size)
                                     if not chunk:
                                         break
-                                    bytes_read += len(chunk.encode("utf-8", errors="ignore"))
+                                    # ASCII text is one byte per char: skip the re-encode.
+                                    bytes_read += (
+                                        len(chunk) if chunk.isascii()
+                                        else len(chunk.encode("utf-8", errors="ignore"))
+                                    )
                                     text = carry + chunk
                                     search_in = text if self.case_sensitive else text.lower()
                                     if target in search_in:

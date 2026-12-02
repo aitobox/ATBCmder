@@ -511,6 +511,9 @@ class BinaryDiffer:
                     rc = rf.read(self.CHUNK_SIZE)
                     if not lc and not rc:
                         return -1
+                    if lc == rc:  # C-speed block compare; only scan blocks that differ
+                        offset += len(lc)
+                        continue
                     if len(lc) != len(rc):
                         return offset + min(len(lc), len(rc))
                     for i in range(len(lc)):

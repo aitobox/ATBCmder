@@ -2921,8 +2921,8 @@ msgstr "名前をクリップボードにコピー"
 msgid "Copy Path"
 msgstr "パスのコピー"
 
-msgid "Copy Path (%s)"
-msgstr "コピーパス (%s)"
+#~ msgid "Copy Path (%s)"
+#~ msgstr "コピーパス (%s)"
 
 #: src/atbcmder/ui/main_window.py:3844 src/atbcmder/ui/main_window.py:3859
 msgid "Copy Progress"
@@ -7654,8 +7654,10 @@ msgstr "新しいバージョンが利用可能:"
 msgid "New:"
 msgstr "新規:"
 
-#~ msgid "Next"
-#~ msgstr "次へ"
+#: src/atbcmder/ui/universal_viewer/font_panel.py:433
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1161
+msgid "Next"
+msgstr "次へ"
 
 msgid "Next (N)"
 msgstr "次へ (N)"
@@ -8820,10 +8822,8 @@ msgstr "Wave ファイルを再生する"
 msgid "Play/Pause Slideshow"
 msgstr "スライドショーの再生/一時停止"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:322
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:435
-msgid "Playback Speed ([ / ])"
-msgstr "再生速度([ / ])"
+#~ msgid "Playback Speed ([ / ])"
+#~ msgstr "再生速度([ / ])"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:370
 msgid "Playing"
@@ -8927,8 +8927,10 @@ msgstr "'/' キーを押してコマンドモードをアクティブにしま�
 msgid "Pressure:"
 msgstr "圧力:"
 
-#~ msgid "Prev"
-#~ msgstr "前へ"
+#: src/atbcmder/ui/universal_viewer/font_panel.py:429
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1160
+msgid "Prev"
+msgstr "前へ"
 
 msgid "Prev (P)"
 msgstr "前へ(P)"
@@ -11928,13 +11930,11 @@ msgstr "件名:"
 #~ msgid "Subtitles"
 #~ msgstr "字幕"
 
-msgid "Subtitles (*.srt *.vtt)"
-msgstr "字幕 (*.srt *.vtt)"
+#~ msgid "Subtitles (*.srt *.vtt)"
+#~ msgstr "字幕 (*.srt *.vtt)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
-msgid "Subtitles (C / V)"
-msgstr "字幕(C/V)"
+#~ msgid "Subtitles (C / V)"
+#~ msgstr "字幕(C/V)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:474
 msgid "Subtitles Off"
@@ -16442,3 +16442,1960 @@ msgstr "アーカイブを読み込み中…"
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:406
 msgid "Showing the first %d entries only."
 msgstr "最初の %d 件のみ表示しています。"
+
+#: src/atbcmder/ui/editor/window.py:1054
+msgid "%s (On Disk)"
+msgstr "%s（ディスク上）"
+
+#: src/atbcmder/ui/editor/window.py:1055
+msgid "%s (Unsaved Buffer)"
+msgstr "%s（未保存バッファ）"
+
+#: src/atbcmder/ui/editor/window.py:307
+#: src/atbcmder/ui/editor/window.py:2002
+msgid "&Diff Unsaved Changes..."
+msgstr "未保存の変更を差分表示(&D)..."
+
+#: src/atbcmder/ui/editor/window.py:378
+#: src/atbcmder/ui/editor/window.py:2015
+msgid "&Duplicate Line"
+msgstr "行を複製(&D)"
+
+#: src/atbcmder/ui/editor/window.py:398
+#: src/atbcmder/ui/editor/window.py:2019
+msgid "&Sort Lines"
+msgstr "行を並べ替え(&S)"
+
+#: src/atbcmder/ui/editor/status_bar.py:296
+#: src/atbcmder/ui/editor/status_bar.py:705
+msgid "Auto"
+msgstr "自動"
+
+#: src/atbcmder/ui/editor/status_bar.py:696
+msgid "Buffer is read-only"
+msgstr "バッファは読み取り専用です"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:160
+msgid "Compare editor buffer with the modified file on disk"
+msgstr "エディタの内容とディスク上の変更済みファイルを比較"
+
+#: src/atbcmder/ui/editor/window.py:1034
+msgid "Could not prepare diff preview:\n%s"
+msgstr "差分プレビューを準備できませんでした:\n%s"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:159
+msgid "Diff"
+msgstr "差分"
+
+#: src/atbcmder/ui/editor/window.py:1006
+#: src/atbcmder/ui/editor/window.py:1014
+#: src/atbcmder/ui/editor/window.py:1033
+#: src/atbcmder/ui/editor/window.py:1046
+msgid "Diff Unsaved Changes"
+msgstr "未保存の変更を差分表示"
+
+#: src/atbcmder/ui/editor/window.py:528
+msgid "Diff unsaved changes against disk (Alt+D)"
+msgstr "ディスク上のファイルと未保存の変更を比較 (Alt+D)"
+
+#: src/atbcmder/ui/editor/window.py:528
+msgid "Diff unsaved changes against disk (⌥D)"
+msgstr "ディスク上のファイルと未保存の変更を比較 (⌥D)"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:173
+msgid "Dismiss notice and keep current editor content"
+msgstr "通知を閉じて現在のエディタ内容を保持"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:167
+msgid "Dismiss notice and keep the buffer open"
+msgstr "通知を閉じてバッファを開いたままにする"
+
+#: src/atbcmder/ui/editor/replace_bar.py:115
+#: src/atbcmder/ui/editor/replace_bar.py:374
+msgid "In Selection"
+msgstr "選択範囲内のみ"
+
+#: src/atbcmder/ui/editor/status_bar.py:334
+#: src/atbcmder/ui/editor/status_bar.py:707
+msgid "Indent Using Spaces"
+msgstr "スペースでインデント"
+
+#: src/atbcmder/ui/editor/status_bar.py:343
+#: src/atbcmder/ui/editor/status_bar.py:708
+msgid "Indent Using Tabs"
+msgstr "タブでインデント"
+
+#: src/atbcmder/ui/editor/status_bar.py:698
+msgid "Indentation style and width (Click to change)"
+msgstr "インデント方式と幅（クリックで変更）"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:166
+msgid "Keep Open"
+msgstr "開いたままにする"
+
+#: src/atbcmder/ui/editor/window.py:383
+#: src/atbcmder/ui/editor/window.py:2016
+msgid "Move Line &Up"
+msgstr "行を上へ移動(&U)"
+
+#: src/atbcmder/ui/editor/window.py:388
+#: src/atbcmder/ui/editor/window.py:2017
+msgid "Move Line Do&wn"
+msgstr "行を下へ移動(&W)"
+
+#: src/atbcmder/ui/editor/window.py:1047
+msgid "No differences between the editor buffer and the file on disk."
+msgstr "エディタの内容とディスク上のファイルに差分はありません。"
+
+#: src/atbcmder/ui/editor/status_bar.py:306
+#: src/atbcmder/ui/editor/status_bar.py:596
+#: src/atbcmder/ui/editor/status_bar.py:706
+msgid "Plain Text"
+msgstr "プレーンテキスト"
+
+#: src/atbcmder/ui/editor/window.py:314
+#: src/atbcmder/ui/editor/window.py:2003
+msgid "Read-&Only Mode"
+msgstr "読み取り専用モード(&O)"
+
+#: src/atbcmder/ui/editor/status_bar.py:587
+msgid "Read-Only"
+msgstr "読み取り専用"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:158
+msgid "Reload the file from disk"
+msgstr "ディスクからファイルを再読み込み"
+
+#: src/atbcmder/ui/editor/replace_bar.py:116
+#: src/atbcmder/ui/editor/replace_bar.py:375
+msgid "Search and replace only within the selected text"
+msgstr "選択したテキスト内のみで検索・置換"
+
+#: src/atbcmder/ui/editor/window.py:457
+#: src/atbcmder/ui/editor/window.py:2032
+msgid "Show &Whitespace and EOL"
+msgstr "空白文字と改行を表示(&W)"
+
+#: src/atbcmder/ui/editor/status_bar.py:625
+msgid "Spaces: %d"
+msgstr "スペース: %d"
+
+#: src/atbcmder/ui/editor/status_bar.py:697
+msgid "Syntax highlighting language (Click to change)"
+msgstr "シンタックスハイライト言語（クリックで変更）"
+
+#: src/atbcmder/ui/editor/status_bar.py:357
+#: src/atbcmder/ui/editor/status_bar.py:710
+msgid "Tab Width: %d"
+msgstr "タブ幅: %d"
+
+#: src/atbcmder/ui/editor/status_bar.py:627
+msgid "Tabs: %d"
+msgstr "タブ: %d"
+
+#: src/atbcmder/ui/editor/window.py:1015
+msgid "The file '%s' no longer exists on disk."
+msgstr "ファイル「%s」はディスク上に存在しません。"
+
+#: src/atbcmder/ui/editor/window.py:1007
+msgid "This document has not been saved to disk yet."
+msgstr "このドキュメントはまだディスクに保存されていません。"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:170
+msgid "This file has been modified on disk by another program."
+msgstr "このファイルは別のプログラムによってディスク上で変更されました。"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:164
+msgid ""
+"This file was deleted or moved on disk. Save to recreate it, or "
+"keep it open."
+msgstr "このファイルはディスク上で削除または移動されました。保存して再作成するか、開いたままにできます。"
+
+#: src/atbcmder/ui/editor/window.py:393
+#: src/atbcmder/ui/editor/window.py:2018
+msgid "Toggle &Comment"
+msgstr "コメントを切り替え(&C)"
+
+#: src/atbcmder/ui/editor/window.py:402
+#: src/atbcmder/ui/editor/window.py:2020
+msgid "Trim Trailing &Whitespace"
+msgstr "行末の空白を削除(&W)"
+
+#: src/atbcmder/ui/image_editor_export.py:210
+#: src/atbcmder/ui/image_editor_export.py:410
+msgid "Background Fill:"
+msgstr "背景の塗りつぶし:"
+
+#: src/atbcmder/ui/image_editor_color.py:139
+#: src/atbcmder/ui/image_editor_color.py:246
+msgid "Before / After"
+msgstr "比較（元画像）"
+
+#: src/atbcmder/ui/image_editor_export.py:218
+#: src/atbcmder/ui/image_editor_export.py:412
+msgid "Black"
+msgstr "黒"
+
+#: src/atbcmder/ui/image_editor_color.py:103
+msgid "Brightness"
+msgstr "明るさ"
+
+#: src/atbcmder/ui/image_editor_export.py:138
+msgid "Camera & Lens"
+msgstr "カメラとレンズ"
+
+#: src/atbcmder/ui/image_editor_export.py:307
+msgid "Choose Background Color"
+msgstr "背景色を選択"
+
+#: src/atbcmder/ui/image_editor_color.py:134
+#: src/atbcmder/ui/image_editor_color.py:268
+#: src/atbcmder/ui/image_editor.py:1301
+#: src/atbcmder/ui/image_editor.py:3230
+msgid "Color & Tone"
+msgstr "カラーとトーン"
+
+#: src/atbcmder/ui/image_editor_color.py:104
+msgid "Contrast"
+msgstr "コントラスト"
+
+#: src/atbcmder/ui/image_editor_export.py:220
+#: src/atbcmder/ui/image_editor_export.py:413
+msgid "Custom…"
+msgstr "カスタム…"
+
+#: src/atbcmder/ui/image_editor_export.py:440
+#: src/atbcmder/ui/image_editor_export.py:512
+#: src/atbcmder/ui/image_editor.py:1310
+#: src/atbcmder/ui/image_editor.py:3232
+msgid "EXIF & Image Metadata"
+msgstr "EXIF と画像メタデータ"
+
+#: src/atbcmder/ui/image_editor_export.py:233
+#: src/atbcmder/ui/image_editor_export.py:414
+msgid "Estimated Size:"
+msgstr "推定サイズ:"
+
+#: src/atbcmder/ui/image_editor_export.py:373
+#: src/atbcmder/ui/image_editor_export.py:382
+msgid "Export Error"
+msgstr "エクスポートエラー"
+
+#: src/atbcmder/ui/image_editor_export.py:161
+#: src/atbcmder/ui/image_editor_export.py:395
+#: src/atbcmder/ui/image_editor_export.py:407
+msgid "Export Image"
+msgstr "画像をエクスポート"
+
+#: src/atbcmder/ui/image_editor_color.py:176
+#: src/atbcmder/ui/image_editor_color.py:277
+#: src/atbcmder/ui/image_editor_export.py:258
+#: src/atbcmder/ui/image_editor_export.py:420
+#: src/atbcmder/ui/image_editor.py:1318
+#: src/atbcmder/ui/image_editor.py:3234
+msgid "Export…"
+msgstr "エクスポート…"
+
+#: src/atbcmder/ui/image_editor_export.py:139
+msgid "Exposure"
+msgstr "露出"
+
+#: src/atbcmder/ui/image_editor_export.py:137
+msgid "File & Dimensions"
+msgstr "ファイルと解像度"
+
+#: src/atbcmder/ui/image_editor_export.py:177
+#: src/atbcmder/ui/image_editor_export.py:408
+msgid "Format:"
+msgstr "形式:"
+
+#: src/atbcmder/ui/image_editor_export.py:140
+msgid "GPS Location"
+msgstr "GPS 位置情報"
+
+#: src/atbcmder/ui/image_editor_export.py:480
+msgid "No EXIF metadata found; showing basic image properties."
+msgstr "EXIF メタデータが見つかりません。基本画像プロパティのみ表示します。"
+
+#: src/atbcmder/ui/image_editor_export.py:141
+msgid "Other Metadata"
+msgstr "その他のメタデータ"
+
+#: src/atbcmder/ui/image_editor_export.py:192
+#: src/atbcmder/ui/image_editor_export.py:409
+msgid "Quality:"
+msgstr "画質:"
+
+#: src/atbcmder/ui/image_editor_export.py:247
+#: src/atbcmder/ui/image_editor_export.py:417
+msgid ""
+"Recommended when sharing images online. Uncheck to keep camera E"
+"XIF (embedded thumbnails are always scrubbed)."
+msgstr "オンラインで画像を共有する場合に推奨します。カメラの EXIF を残すにはチェックを外してください（埋め込みサムネイルは常に削除されます）。"
+
+#: src/atbcmder/ui/image_editor_color.py:105
+msgid "Saturation"
+msgstr "彩度"
+
+#: src/atbcmder/ui/image_editor_color.py:107
+msgid "Sharpen"
+msgstr "シャープ"
+
+#: src/atbcmder/ui/image_editor_export.py:476
+msgid "Showing %d metadata fields."
+msgstr "%d 件のメタデータ項目を表示中。"
+
+#: src/atbcmder/ui/image_editor_color.py:244
+msgid "Showing Original (Before)"
+msgstr "元画像を表示中（調整前）"
+
+#: src/atbcmder/ui/image_editor_export.py:241
+#: src/atbcmder/ui/image_editor_export.py:415
+msgid "Strip EXIF, GPS & thumbnail metadata"
+msgstr "EXIF・GPS・サムネイルのメタデータを削除"
+
+#: src/atbcmder/ui/image_editor_color.py:106
+msgid "Temperature"
+msgstr "色温度"
+
+#: src/atbcmder/ui/image_editor_color.py:141
+#: src/atbcmder/ui/image_editor_color.py:270
+msgid "Toggle comparison with the unadjusted image"
+msgstr "未調整の画像との比較を切り替え"
+
+#: src/atbcmder/ui/image_editor_export.py:216
+#: src/atbcmder/ui/image_editor_export.py:411
+msgid "White"
+msgstr "白"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
+msgid "%s (Line %d)"
+msgstr "%s（%d 行目）"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:608
+msgid "Copy JSONPath (%s)"
+msgstr "JSONPath をコピー (%s)"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:612
+msgid "Copy Subtree"
+msgstr "サブツリーをコピー"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:603
+msgid "Copy XPath (%s)"
+msgstr "XPath をコピー (%s)"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
+msgid "Could not export HTML to '%s'."
+msgstr "HTML を「%s」にエクスポートできませんでした。"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
+msgid "Could not export PDF to '%s'."
+msgstr "PDF を「%s」にエクスポートできませんでした。"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:521
+msgid "Could not load raw source: %s"
+msgstr "生ソースを読み込めませんでした: %s"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
+msgid "Data Inspector:"
+msgstr "データインスペクタ:"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1113
+msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
+msgstr "バイトオフセットを 16 進数 (0x...) または 10 進数で入力 (0 - 0x%X):"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
+msgid "Export Markdown as HTML"
+msgstr "Markdown を HTML としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
+msgid "Export Markdown as PDF"
+msgstr "Markdown を PDF としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
+msgid "Export as HTML…"
+msgstr "HTML としてエクスポート…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
+msgid "Export as PDF…"
+msgstr "PDF としてエクスポート…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
+msgid "Export rendered Markdown as HTML or PDF"
+msgstr "レンダリング済み Markdown を HTML または PDF でエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
+msgid "Export ▾"
+msgstr "エクスポート ▾"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1587
+msgid "File rotated — reloaded from start"
+msgstr "ファイルがローテーションされました — 先頭から再読み込みしました"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1581
+msgid "File truncated — reloaded from start"
+msgstr "ファイルが切り詰められました — 先頭から再読み込みしました"
+
+#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
+msgid "Frontmatter"
+msgstr "フロントマター"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1112
+msgid "Go to Offset"
+msgstr "オフセットへ移動"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
+msgid "Go to Offset…"
+msgstr "オフセットへ移動…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
+msgid "HTML Files (*.html *.htm);;All Files (*)"
+msgstr "HTML ファイル (*.html *.htm);;すべてのファイル (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1120
+msgid "Invalid offset value"
+msgstr "無効なオフセット値です"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
+msgid "Jump to a byte offset in hex (0x...) or decimal"
+msgstr "16 進数 (0x...) または 10 進数のバイトオフセットへ移動"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
+msgid "PDF Files (*.pdf);;All Files (*)"
+msgstr "PDF ファイル (*.pdf);;すべてのファイル (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:586
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1196
+msgid "Paused — Resume Tail"
+msgstr "一時停止中 — リアルタイム追跡を再開"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:374
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Raw Source"
+msgstr "生ソース"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
+msgid "Show side-by-side synced Source and Preview"
+msgstr "ソースとプレビューを並べて同期表示"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
+msgid "Split"
+msgstr "分割"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:339
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1012
+msgid ""
+"Structure truncated for performance — switch to Raw Source to in"
+"spect full file."
+msgstr "パフォーマンス維持のため構造表示を省略しました — 全体を確認するには「生ソース」に切り替えてください。"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:376
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1009
+msgid "Toggle between structured Tree View and formatted Raw Source"
+msgstr "構造化ツリー表示と整形済み生ソースを切り替え"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Tree View"
+msgstr "ツリー表示"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1592
+msgid "Watched file was deleted or moved"
+msgstr "監視中のファイルが削除または移動されました"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:808
+msgid "%d matching rows"
+msgstr "%d 件の一致する行"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:530
+msgid "%d rows in %.1f ms"
+msgstr "%d 行（%.1f ms）"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:814
+msgid "%d%s matching rows"
+msgstr "%d%s 件の一致する行"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:526
+msgid "%d+ rows (truncated) in %.1f ms"
+msgstr "%d+ 行（省略あり・%.1f ms）"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1108
+msgid "(%d files)"
+msgstr "（%d ファイル）"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:54
+msgid "... truncated (%d bytes total)"
+msgstr "... 省略されました（合計 %d バイト）"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:543
+msgid "Archive Password"
+msgstr "アーカイブのパスワード"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:644
+msgid "Blocked unsafe archive path: %s"
+msgstr "安全でないアーカイブパスをブロックしました: %s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:403
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1204
+msgid "Browse in Panel"
+msgstr "パネルで閲覧"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:867
+msgid "Browse in Panel (vfs://)"
+msgstr "パネルで閲覧 (vfs://)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:518
+msgid "Cancelled (%.1f ms)"
+msgstr "キャンセル済み（%.1f ms）"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:649
+msgid ""
+"Cannot preview '%s': exceeds %s preview limit. Extract the file "
+"instead."
+msgstr "「%s」をプレビューできません：%s のプレビュー上限を超えています。ファイルを展開して確認してください。"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
+msgid "Columns (%d)"
+msgstr "列 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:655
+msgid "Could not preview file: %s"
+msgstr "ファイルをプレビューできませんでした: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:606
+msgid "DDL"
+msgstr "DDL（定義文）"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:635
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1490
+msgid "Data"
+msgstr "データ"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:345
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1199
+msgid "Enter Password…"
+msgstr "パスワードを入力…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:540
+msgid "Enter password for archive:"
+msgstr "アーカイブのパスワードを入力:"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:797
+msgid "Enter password to extract from '%s':"
+msgstr "「%s」を展開するパスワードを入力:"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:558
+msgid "Enter password to open '%s':"
+msgstr "「%s」を開くパスワードを入力:"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:625
+msgid "Enter password to preview '%s':"
+msgstr "「%s」をプレビューするパスワードを入力:"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:619
+msgid "Enter read-only SELECT / PRAGMA SQL query…"
+msgstr "読み取り専用の SELECT / PRAGMA SQL クエリを入力…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:508
+msgid "Error (%.1f ms): %s"
+msgstr "エラー（%.1f ms）: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:633
+msgid "Event / SQL"
+msgstr "イベント / SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:612
+msgid "Execute read-only SQL query (⌘↩ / Ctrl+Enter)"
+msgstr "読み取り専用 SQL クエリを実行 (⌘↩ / Ctrl+Enter)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
+msgid "Export Query Results as CSV"
+msgstr "クエリ結果を CSV としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
+msgid "Export Query Results as JSON"
+msgstr "クエリ結果を JSON としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
+msgid "Export Query Results as SQL"
+msgstr "クエリ結果を SQL としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:972
+msgid "Export Table as CSV"
+msgstr "テーブルを CSV としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
+msgid "Export Table as JSON"
+msgstr "テーブルを JSON としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
+msgid "Export Table as SQL"
+msgstr "テーブルを SQL としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1487
+msgid "Export as CSV…"
+msgstr "CSV としてエクスポート…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1488
+msgid "Export as JSON…"
+msgstr "JSON としてエクスポート…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:618
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:591
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1489
+msgid "Export as SQL (INSERT)…"
+msgstr "SQL (INSERT) としてエクスポート…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:601
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:984
+msgid "Export failed: %s"
+msgstr "エクスポートに失敗しました: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:599
+msgid "Exported %d rows"
+msgstr "%d 行をエクスポートしました"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:728
+msgid "Extract All Files To…"
+msgstr "すべてのファイルを展開先へ…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:399
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:863
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1203
+msgid "Extract All…"
+msgstr "すべて展開…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:843
+msgid "Extract Folder…"
+msgstr "フォルダを展開…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:717
+msgid "Extract Selected Items To…"
+msgstr "選択項目を展開先へ…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:395
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:843
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1202
+msgid "Extract Selected…"
+msgstr "選択項目を展開…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:782
+msgid "Extracted %d items"
+msgstr "%d 項目を展開しました"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:774
+msgid "Extracting %d/%d…"
+msgstr "展開中 %d/%d…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:768
+msgid "Extracting…"
+msgstr "展開中…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:804
+msgid "Extraction failed: %s"
+msgstr "展開に失敗しました: %s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:492
+msgid "Flat List"
+msgstr "フラット一覧"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:604
+msgid "Foreign Keys (%d)"
+msgstr "外部キー (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
+msgid "From"
+msgstr "参照元列"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:312
+msgid "Hex"
+msgstr "16 進数"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:624
+msgid "ID"
+msgstr "ID"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:310
+msgid "Image"
+msgstr "画像"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:633
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:639
+msgid "Incorrect password for encrypted archive member."
+msgstr "暗号化アーカイブ内のファイルのパスワードが正しくありません。"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:636
+msgid "Incorrect password. Enter password for '%s':"
+msgstr "パスワードが正しくありません。「%s」のパスワードを入力してください:"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:603
+msgid "Indexes (%d)"
+msgstr "インデックス (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:555
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1027
+msgid "Inspect Cell / BLOB…"
+msgstr "セル / BLOB を検査…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:303
+msgid "Inspect Cell — %s"
+msgstr "セルを検査 — %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
+msgid "Inspect Cell…"
+msgstr "セルを検査…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
+msgid "Interrupt running query"
+msgstr "実行中のクエリを中断"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:308
+msgid "JSON"
+msgstr "JSON"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
+msgid "JSON Files (*.json);;All Files (*)"
+msgstr "JSON ファイル (*.json);;すべてのファイル (*)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:613
+msgid "NOT NULL"
+msgstr "NOT NULL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:629
+msgid "ON DELETE"
+msgstr "ON DELETE"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:628
+msgid "ON UPDATE"
+msgstr "ON UPDATE"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:620
+msgid "Origin"
+msgstr "由来"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:622
+msgid "Password is required to preview this encrypted file."
+msgstr "この暗号化ファイルをプレビューするにはパスワードが必要です。"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:838
+msgid "Preview File"
+msgstr "ファイルをプレビュー"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:615
+msgid "Primary Key"
+msgstr "主キー"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:415
+msgid "Query History…"
+msgstr "クエリ履歴…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:475
+msgid "Query cancelled"
+msgstr "クエリがキャンセルされました"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1053
+msgid "Query in SQL Console"
+msgstr "SQL コンソールでクエリ"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:392
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:624
+msgid "Read-only SQL sandbox ready"
+msgstr "読み取り専用 SQL サンドボックス準備完了"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:611
+msgid "Run Query"
+msgstr "クエリを実行"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:464
+msgid "Running query…"
+msgstr "クエリを実行中…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:643
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1492
+msgid "SQL Console"
+msgstr "SQL コンソール"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
+msgid "SQL Files (*.sql);;All Files (*)"
+msgstr "SQL ファイル (*.sql);;すべてのファイル (*)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:292
+msgid "Save BLOB to File"
+msgstr "BLOB をファイルに保存"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:314
+msgid "Save BLOB…"
+msgstr "BLOB を保存…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:639
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1491
+msgid "Schema"
+msgstr "スキーマ"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:825
+msgid "Search failed: %s"
+msgstr "検索に失敗しました: %s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:493
+msgid "Switch to flat file list view"
+msgstr "フラットなファイル一覧表示に切り替え"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:496
+msgid "Switch to hierarchical directory tree view"
+msgstr "階層ディレクトリツリー表示に切り替え"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:626
+msgid "Target Table"
+msgstr "参照先テーブル"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:627
+msgid "To"
+msgstr "参照先列"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:605
+msgid "Triggers (%d)"
+msgstr "トリガー (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
+msgid "Unique"
+msgstr "一意"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
+msgid "Word Wrap"
+msgstr "右端で折り返す"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:62
+msgid "%s %d"
+msgstr "%s %d"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:594
+msgid "A-B Loop ([ / ] / \\)"
+msgstr "A-B ループ ([ / ] / \\)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:763
+msgid "A-B Loop Cleared"
+msgstr "A-B ループを解除しました"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:736
+#: src/atbcmder/ui/universal_viewer/media_panel.py:757
+msgid "A-B Loop: %s → %s"
+msgstr "A-B ループ：%s → %s"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:770
+msgid "A-B Loop: Off"
+msgstr "A-B ループ：オフ"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:143
+msgid "Album"
+msgstr "アルバム"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:142
+msgid "Artist"
+msgstr "アーティスト"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:235
+msgid "Audio #%d"
+msgstr "音声トラック #%d"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:211
+msgid "Audio Bitrate"
+msgstr "音声ビットレート"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:183
+msgid "Audio Codec"
+msgstr "音声コーデック"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:794
+#: src/atbcmder/ui/universal_viewer/media_panel.py:819
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:232
+msgid "Audio Track"
+msgstr "音声トラック"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:595
+msgid "Audio Tracks"
+msgstr "音声トラック一覧"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:215
+msgid "Channels"
+msgstr "チャンネル"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:479
+msgid "Clear A-B Loop (\\)"
+msgstr "A-B ループをクリア (\\)"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:292
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:472
+msgid "Click image in eyedropper mode to copy HEX"
+msgstr "スポイトモードで画像をクリックすると HEX 値をコピーします"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:464
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:465
+msgid "Close Inspector"
+msgstr "インスペクタを閉じる"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:123
+msgid "Container / Format"
+msgstr "コンテナ / 形式"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1122
+msgid "Copied %s"
+msgstr "%s をコピーしました"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:471
+msgid "Copy HEX color to clipboard"
+msgstr "HEX カラーをクリップボードにコピー"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:514
+msgid "Default Audio Track"
+msgstr "デフォルト音声トラック"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:138
+msgid "Duration"
+msgstr "再生時間"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:297
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:473
+msgid "EXIF & Metadata"
+msgstr "EXIF とメタデータ"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:805
+#: src/atbcmder/ui/universal_viewer/media_panel.py:841
+msgid "Embedded Subtitle"
+msgstr "埋め込み字幕"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:550
+msgid "Embedded Subtitles"
+msgstr "埋め込み字幕トラック"
+
+#: src/atbcmder/ui/audio_player_dialog.py:965
+msgid "Export current playlist to M3U8"
+msgstr "現在のプレイリストを M3U8 にエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:253
+msgid "External Subtitle #%d"
+msgstr "外部字幕 #%d"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:259
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:468
+msgid "Eyedropper"
+msgstr "スポイト"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1195
+msgid "Eyedropper Color Picker"
+msgstr "スポイトカラーピッカー"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
+msgid "File Name"
+msgstr "ファイル名"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
+msgid "File Size"
+msgstr "ファイルサイズ"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:862
+msgid "Frame %d / %d"
+msgstr "フレーム %d / %d"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:169
+msgid "Frame Rate"
+msgstr "フレームレート"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
+msgid "HDR"
+msgstr "HDR"
+
+#: src/atbcmder/ui/audio_player_dialog.py:963
+msgid "Import tracks from M3U / M3U8 playlist"
+msgstr "M3U / M3U8 プレイリストからトラックを読み込む"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:237
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:463
+msgid "Inspector"
+msgstr "インスペクタ"
+
+#: src/atbcmder/ui/audio_player_dialog.py:732
+msgid "Load Playlist"
+msgstr "プレイリストを読み込む"
+
+#: src/atbcmder/ui/audio_player_dialog.py:405
+#: src/atbcmder/ui/audio_player_dialog.py:962
+msgid "Load Playlist..."
+msgstr "プレイリストを読み込む..."
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:967
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1212
+msgid "Loading image..."
+msgstr "画像を読み込み中..."
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:742
+msgid "Loop Point A: %s"
+msgstr "ループ始点 A: %s"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:750
+msgid "Loop Point B must be after Point A"
+msgstr "ループ終点 B は始点 A より後に設定してください"
+
+#: src/atbcmder/ui/audio_lyrics.py:215
+#: src/atbcmder/ui/audio_lyrics.py:311
+#: src/atbcmder/ui/audio_player_dialog.py:362
+#: src/atbcmder/ui/audio_player_dialog.py:960
+msgid "Lyrics"
+msgstr "歌詞"
+
+#: src/atbcmder/ui/audio_player_dialog.py:746
+msgid "M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"
+msgstr "M3U8 プレイリスト (*.m3u8);;M3U プレイリスト (*.m3u)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:271
+msgid "Media Information"
+msgstr "メディア情報"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:600
+msgid "Media Information (I)"
+msgstr "メディア情報 (I)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
+msgid "Mono (1)"
+msgstr "モノラル (1)"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1194
+msgid "Next Frame"
+msgstr "次のフレーム"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
+msgid "No histogram data"
+msgstr "ヒストグラムデータなし"
+
+#: src/atbcmder/ui/audio_lyrics.py:221
+#: src/atbcmder/ui/audio_lyrics.py:312
+msgid "No lyrics found for this track"
+msgstr "このトラックの歌詞が見つかりません"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:469
+msgid "Pick pixel color from image"
+msgstr "画像からピクセル色を取得"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:258
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:467
+msgid "Pixel Color"
+msgstr "ピクセル色"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1193
+msgid "Play/Pause Animation"
+msgstr "アニメーション再生/一時停止"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:593
+msgid "Playback Speed (- / =)"
+msgstr "再生速度 (- / =)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:734
+msgid "Playlists (*.m3u *.m3u8)"
+msgstr "プレイリスト (*.m3u *.m3u8)"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:276
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:382
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:476
+msgid "Pos: —"
+msgstr "座標: —"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1192
+msgid "Previous Frame"
+msgstr "前のフレーム"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:250
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:466
+msgid "RGB Histogram"
+msgstr "RGB ヒストグラム"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:576
+msgid "Reset Subtitle Delay"
+msgstr "字幕の遅延をリセット"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:160
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:162
+msgid "Resolution"
+msgstr "解像度"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
+msgid "Sample Rate"
+msgstr "サンプルレート"
+
+#: src/atbcmder/ui/audio_player_dialog.py:744
+msgid "Save Playlist"
+msgstr "プレイリストを保存"
+
+#: src/atbcmder/ui/audio_player_dialog.py:406
+#: src/atbcmder/ui/audio_player_dialog.py:964
+msgid "Save Playlist..."
+msgstr "プレイリストを保存..."
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
+msgid "Set Loop Point A ([)"
+msgstr "ループ始点 A を設定 ([)"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
+msgid "Set Loop Point B (])"
+msgstr "ループ終点 B を設定 (])"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:204
+msgid "Stereo (2)"
+msgstr "ステレオ (2)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:250
+msgid "Subtitle #%d"
+msgstr "字幕 #%d"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:851
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:570
+msgid "Subtitle Delay: %s ms"
+msgstr "字幕の遅延: %s ms"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:858
+msgid "Subtitle Delay: 0 ms"
+msgstr "字幕の遅延: 0 ms"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:572
+msgid "Subtitle Earlier -100 ms (G)"
+msgstr "字幕を早める -100 ms (G)"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:574
+msgid "Subtitle Later +100 ms (H)"
+msgstr "字幕を遅らせる +100 ms (H)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:247
+msgid "Subtitle Track"
+msgstr "字幕トラック"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:965
+msgid "Subtitles (*.srt *.vtt *.ass *.ssa)"
+msgstr "字幕ファイル (*.srt *.vtt *.ass *.ssa)"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:596
+msgid "Subtitles (C / V, Delay G / H)"
+msgstr "字幕 (C / V、遅延 G / H)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:141
+msgid "Title"
+msgstr "タイトル"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1196
+msgid "Toggle Inspector"
+msgstr "インスペクタを切り替え"
+
+#: src/atbcmder/ui/audio_player_dialog.py:961
+msgid "Toggle Lyrics Panel"
+msgstr "歌詞パネルを切り替え"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:256
+msgid "Tracks"
+msgstr "トラック"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:172
+msgid "Video Bitrate"
+msgstr "映像ビットレート"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:157
+msgid "Video Codec"
+msgstr "映像コーデック"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1196
+msgid "Apple Keynote preview"
+msgstr "Apple Keynote プレビュー"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:814
+msgid "Apple Numbers preview"
+msgstr "Apple Numbers プレビュー"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:764
+msgid "Apple Pages preview"
+msgstr "Apple Pages プレビュー"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:360
+msgid "Author(s):"
+msgstr "著者:"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:549
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:806
+msgid "Book Cover & Metadata"
+msgstr "表紙とメタデータ"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:320
+msgid "Book Info & Metadata"
+msgstr "書籍情報とメタデータ"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
+msgid "CSV Files (*.csv)"
+msgstr "CSV ファイル (*.csv)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:500
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1541
+msgid "Cell formula or value"
+msgstr "セルの数式または値"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:365
+msgid "Chapters:"
+msgstr "章の数:"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:565
+msgid "Chart"
+msgstr "グラフ"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:495
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1672
+msgid "Copy Selected Text"
+msgstr "選択テキストをコピー"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
+msgid "Count: %d"
+msgstr "件数: %d"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
+msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
+msgstr "件数: %d  |  合計: %s  |  平均: %s  |  最小: %s  |  最大: %s"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
+msgid "Cover Offset"
+msgstr "表紙オフセット"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:378
+msgid "Description:"
+msgstr "説明:"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:337
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1656
+msgid "Display Page 1 Solo as Book Cover in Dual View"
+msgstr "見開き表示で 1 ページ目を表紙として単独表示"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1544
+msgid "Export Active Sheet as CSV, JSON, or Markdown"
+msgstr "現在のシートを CSV、JSON、または Markdown としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:493
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1670
+msgid "Export Current Page or Copy Selected Text"
+msgstr "現在のページをエクスポートまたは選択テキストをコピー"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
+msgid "Export Page as PNG"
+msgstr "ページを PNG としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:497
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1674
+msgid "Export Page as PNG…"
+msgstr "ページを PNG で書き出し…"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1446
+msgid "Export Page as Text"
+msgstr "ページをテキストとしてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:499
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1676
+msgid "Export Page as Text…"
+msgstr "ページをテキストで書き出し…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
+msgid "Export Sheet as CSV"
+msgstr "シートを CSV としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
+msgid "Export Sheet as JSON"
+msgstr "シートを JSON としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
+msgid "Export Sheet as Markdown"
+msgstr "シートを Markdown としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:473
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
+msgid "Export as Markdown…"
+msgstr "Markdown としてエクスポート…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
+msgid "Failed to export sheet: %s"
+msgstr "シートのエクスポートに失敗しました: %s"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:458
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1539
+msgid "Filter rows…"
+msgstr "行をフィルタ…"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:505
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:819
+msgid "Follow System"
+msgstr "システムに従う"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:522
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:803
+msgid "Font Family"
+msgstr "フォントファミリー"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:426
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1524
+msgid "Formulas"
+msgstr "数式"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:440
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1530
+msgid "Freeze Col A"
+msgstr "A 列を固定"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1531
+msgid "Freeze First Column While Scrolling"
+msgstr "スクロール時に先頭列を固定"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1528
+msgid "Freeze First Row While Scrolling"
+msgstr "スクロール時に先頭行を固定"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:433
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1527
+msgid "Freeze Row 1"
+msgstr "1 行目を固定"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:539
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:829
+msgid "Full Width"
+msgstr "全幅"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:924
+#: src/atbcmder/ui/universal_viewer/document_panel.py:636
+msgid "Generating QuickLook preview…"
+msgstr "QuickLook プレビューを生成中…"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:364
+msgid "Identifier:"
+msgstr "識別子:"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
+msgid "JSON Files (*.json)"
+msgstr "JSON ファイル (*.json)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:530
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:804
+msgid "Line Height"
+msgstr "行の高さ"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1539
+msgid "Loading chapter…"
+msgstr "章を読み込み中…"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:862
+msgid "Loading document…"
+msgstr "ドキュメントを読み込み中…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
+msgid "Loading workbook…"
+msgstr "ワークブックを読み込み中…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
+msgid "Markdown Files (*.md)"
+msgstr "Markdown ファイル (*.md)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:537
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:827
+msgid "Medium"
+msgstr "標準"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:516
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:824
+msgid "Monospace"
+msgstr "等幅"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:536
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:826
+msgid "Narrow"
+msgstr "狭い"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:566
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:808
+msgid "Next Match"
+msgstr "次の一致"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:343
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:345
+msgid "No Cover"
+msgstr "表紙なし"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:382
+msgid "No description available."
+msgstr "説明はありません。"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1187
+msgid "No embedded QuickLook preview found in this Keynote presentation."
+msgstr "この Keynote プレゼンテーションには埋め込み QuickLook プレビューが見つかりませんでした。"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:805
+msgid "No embedded QuickLook preview found in this Numbers document."
+msgstr "この Numbers ドキュメントには埋め込み QuickLook プレビューが見つかりませんでした。"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:754
+msgid "No embedded QuickLook preview found in this Pages document."
+msgstr "この Pages ドキュメントには埋め込み QuickLook プレビューが見つかりませんでした。"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:352
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1045
+msgid "Outline"
+msgstr "アウトライン"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:327
+msgid "PDF preview engine is not available."
+msgstr "PDF プレビューエンジンが利用できません。"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1419
+msgid "PNG Images (*.png)"
+msgstr "PNG 画像 (*.png)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:561
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:807
+msgid "Previous Match"
+msgstr "前の一致"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1665
+msgid "Print"
+msgstr "プリント"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
+msgid "Print Document (Ctrl+P)"
+msgstr "ドキュメントをプリント (Ctrl+P)"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
+msgid "Print Document (⌘P)"
+msgstr "ドキュメントをプリント (⌘P)"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:363
+msgid "Published:"
+msgstr "出版日:"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:361
+msgid "Publisher:"
+msgstr "出版社:"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:711
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1442
+#: src/atbcmder/ui/universal_viewer/document_panel.py:359
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1048
+msgid "QuickLook"
+msgstr "クイックルック"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:237
+msgid "QuickLook did not generate a preview for this file."
+msgstr "QuickLook はこのファイルのプレビューを生成できませんでした。"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:953
+#: src/atbcmder/ui/universal_viewer/document_panel.py:665
+msgid "QuickLook fallback to built-in view: %s"
+msgstr "QuickLook から内蔵ビューにフォールバックしました: %s"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
+#: src/atbcmder/ui/universal_viewer/document_panel.py:664
+msgid "QuickLook preview failed."
+msgstr "QuickLook プレビューに失敗しました。"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:198
+msgid "QuickLook preview is only available on macOS."
+msgstr "QuickLook プレビューは macOS でのみ利用できます。"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:215
+msgid "QuickLook preview timed out."
+msgstr "QuickLook プレビューがタイムアウトしました。"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:507
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:802
+msgid "Reader Theme"
+msgstr "リーダーテーマ"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:544
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:805
+msgid "Reading Width"
+msgstr "本文幅"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1661
+msgid "Rotate 90° Counter-Clockwise"
+msgstr "反時計回りに 90° 回転"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:515
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:823
+msgid "Sans-Serif"
+msgstr "サンセリフ"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:503
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:817
+msgid "Sepia"
+msgstr "セピア"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:514
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:822
+msgid "Serif"
+msgstr "セリフ"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
+msgid "Slide %d"
+msgstr "スライド %d"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
+msgid "Slide Mode (16:9)"
+msgstr "スライドモード (16:9)"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
+msgid "Slides"
+msgstr "スライド"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:589
+msgid "SmartArt"
+msgstr "SmartArt 図形"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1534
+msgid "Sort Active Column Ascending"
+msgstr "現在の列を昇順で並べ替え"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:453
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1537
+msgid "Sort Active Column Descending"
+msgstr "現在の列を降順で並べ替え"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:447
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1533
+msgid "Sort A→Z"
+msgstr "昇順 A→Z"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1536
+msgid "Sort Z→A"
+msgstr "降順 Z→A"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:513
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:821
+msgid "System Font"
+msgstr "システムフォント"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:707
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1440
+msgid "Toggle 16:9 Single-Slide Presentation Mode"
+msgstr "16:9 単一スライド表示モードを切り替え"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1525
+msgid "Toggle Between Evaluated Values and Formulas"
+msgstr "計算結果と数式の表示を切り替え"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:355
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1046
+msgid "Toggle Heading Outline Sidebar"
+msgstr "見出しアウトラインサイドバーを切り替え"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:700
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1437
+msgid "Toggle Slide Outline Sidebar"
+msgstr "スライドアウトラインサイドバーを切り替え"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:714
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1443
+#: src/atbcmder/ui/universal_viewer/document_panel.py:362
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1049
+msgid "Toggle macOS QuickLook High-Fidelity Preview"
+msgstr "macOS QuickLook 高精細プレビューを切り替え"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1199
+msgid "Unable to display embedded Keynote preview."
+msgstr "埋め込み Keynote プレビューを表示できません。"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
+msgid "Unable to display embedded Numbers preview."
+msgstr "埋め込み Numbers プレビューを表示できません。"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:768
+msgid "Unable to display embedded Pages preview."
+msgstr "埋め込み Pages プレビューを表示できません。"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1563
+msgid "Unable to load chapter."
+msgstr "章を読み込めませんでした。"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:332
+msgid "Unable to render preview image."
+msgstr "プレビュー画像をレンダリングできません。"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:538
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:828
+msgid "Wide"
+msgstr "広い"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:201
+msgid "macOS QuickLook (qlmanage) is not available."
+msgstr "macOS QuickLook (qlmanage) は利用できません。"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
+#: src/atbcmder/ui/universal_viewer/document_panel.py:629
+msgid "macOS QuickLook preview is not available in this environment."
+msgstr "この環境では macOS QuickLook プレビューを利用できません。"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:802
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1172
+msgid "%d glyphs"
+msgstr "%d グリフ"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:602
+msgid "(No plain text content)"
+msgstr "（プレーンテキストなし）"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:824
+msgid ""
+"Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent"
+": %.1f"
+msgstr "送り幅: %.1f px • 境界: %.1f×%.1f px • アセント: %.1f • ディセント: %.1f"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:899
+msgid "Ascent / Descent / Line Gap"
+msgstr "アセント / ディセント / 行間"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:901
+msgid "Bounding Box"
+msgstr "バウンディングボックス"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:635
+msgid "Cc:"
+msgstr "CC:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:459
+#: src/atbcmder/ui/universal_viewer/font_panel.py:763
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1118
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1169
+msgid "Click a glyph to inspect metrics and copy"
+msgstr "グリフをクリックしてメトリクスを確認・コピー"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
+msgid "Code"
+msgstr "コード"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:880
+msgid "Collection Faces"
+msgstr "コレクション書体数"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:869
+msgid "Container Format"
+msgstr "コンテナ形式"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:849
+msgid "Copied: %s"
+msgstr "コピーしました: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:467
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1162
+msgid "Copy Char"
+msgstr "文字をコピー"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:471
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1163
+msgid "Copy Codepoint"
+msgstr "コードポイントをコピー"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:913
+msgid "Copyright"
+msgstr "著作権"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:889
+msgid "Could not preview attachment: %s"
+msgstr "添付ファイルをプレビューできませんでした: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:909
+msgid "Designer"
+msgstr "デザイナー"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:335
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1140
+msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
+msgstr "OS のフォントフォールバック (NoFontMerging) を無効にして欠落グリフを確認"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:76
+msgid "Discretionary Ligatures (dlig)"
+msgstr "任意合字 (dlig)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:762
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1003
+msgid "Email file is too large to render (%s)."
+msgstr "メールファイルが大きすぎるため表示できません (%s)。"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
+msgid "Export .html"
+msgstr ".html をエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
+msgid "Export .py"
+msgstr ".py をエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
+msgid "Export Notebook as HTML"
+msgstr "Notebook を HTML としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
+msgid "Export Notebook as Python Script"
+msgstr "Notebook を Python スクリプトとしてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
+msgid "Export notebook as a Python script (.py)"
+msgstr "Notebook を Python スクリプト (.py) としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
+msgid "Export notebook as a standalone HTML document (.html)"
+msgstr "Notebook を単体 HTML ドキュメント (.html) としてエクスポート"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Exported"
+msgstr "エクスポート完了"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
+msgid "Failed to export notebook: %s"
+msgstr "Notebook のエクスポートに失敗しました: %s"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:870
+msgid "Failed to save attachments: %s"
+msgstr "添付ファイルの保存に失敗しました: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:872
+msgid "Families"
+msgstr "ファミリー一覧"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:882
+msgid "Family"
+msgstr "ファミリー"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:317
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1136
+msgid "Family:"
+msgstr "ファミリー:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:422
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1158
+msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
+msgstr "文字、U+XXXX、または Unicode 名でグリフを絞り込み..."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:892
+msgid "Font Revision"
+msgstr "フォントリビジョン"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1030
+msgid "Font file is too large to load (%s)."
+msgstr "フォントファイルが大きすぎるため読み込めません (%s)。"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:272
+#: src/atbcmder/ui/universal_viewer/email_panel.py:982
+msgid "Force a light paper background for HTML emails in dark mode"
+msgstr "ダークモードでも HTML メールに明るい紙背景を適用"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:886
+msgid "Full Name"
+msgstr "フルネーム"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:894
+msgid "Glyph Count"
+msgstr "グリフ数"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:476
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1154
+msgid "Glyphs"
+msgstr "グリフ一覧"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:253
+#: src/atbcmder/ui/universal_viewer/email_panel.py:978
+msgid "HTML"
+msgstr "HTML"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
+msgid "HTML Files (*.html *.htm)"
+msgstr "HTML ファイル (*.html *.htm)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:80
+msgid "Kerning (kern)"
+msgstr "カーニング (kern)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:268
+#: src/atbcmder/ui/universal_viewer/email_panel.py:981
+msgid "Light Paper"
+msgstr "明るい紙面"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:769
+msgid "Loading email…"
+msgstr "メールを読み込み中…"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
+msgid "Loading notebook…"
+msgstr "Notebook を読み込み中…"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:911
+msgid "Manufacturer"
+msgstr "製造元"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:331
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1138
+msgid "No Fallback"
+msgstr "フォールバック無効"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Notebook exported successfully."
+msgstr "Notebook をエクスポートしました。"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:917
+msgid "OpenType Tables"
+msgstr "OpenType テーブル"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:340
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1142
+msgid "OpenType:"
+msgstr "OpenType 機能:"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
+msgid "Outputs"
+msgstr "出力"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:888
+msgid "PostScript Name"
+msgstr "PostScript 名"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:691
+#: src/atbcmder/ui/universal_viewer/email_panel.py:992
+msgid "Preview attachment '%s'"
+msgstr "添付ファイル「%s」をプレビュー"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
+msgid "Python Files (*.py)"
+msgstr "Python ファイル (*.py)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:641
+msgid "Reply-To:"
+msgstr "返信先:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:386
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1150
+msgid "Reset Axes"
+msgstr "軸をリセット"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:878
+msgid "SFNT Format"
+msgstr "SFNT 形式"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:858
+msgid "Save All Attachments"
+msgstr "すべての添付ファイルを保存"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:300
+#: src/atbcmder/ui/universal_viewer/email_panel.py:986
+msgid "Save All..."
+msgstr "すべて保存..."
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:697
+#: src/atbcmder/ui/universal_viewer/email_panel.py:993
+msgid "Save attachment '%s'"
+msgstr "添付ファイル「%s」を保存"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:866
+msgid "Saved %d attachment(s) successfully."
+msgstr "%d 件の添付ファイルを保存しました。"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
+msgid "Show or hide code cell inputs"
+msgstr "コードセルの入力を表示/非表示"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
+msgid "Show or hide code cell outputs"
+msgstr "コードセルの出力を表示/非表示"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
+msgid "Show or hide the cell outline sidebar"
+msgstr "セルアウトラインのサイドバーを表示/非表示"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:79
+msgid "Slashed Zero (zero)"
+msgstr "スラッシュ付きゼロ (zero)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:77
+msgid "Small Caps (smcp)"
+msgstr "スモールキャップ (smcp)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:75
+msgid "Standard Ligatures (liga)"
+msgstr "標準合字 (liga)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:324
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1137
+msgid "Style:"
+msgstr "スタイル:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:874
+msgid "Styles"
+msgstr "スタイル一覧"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:884
+msgid "Subfamily"
+msgstr "サブファミリー"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:78
+msgid "Tabular Figures (tnum)"
+msgstr "等幅数字 (tnum)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:896
+msgid "Unicode Codepoints"
+msgstr "Unicode コードポイント数"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:898
+msgid "Units per EM"
+msgstr "EM あたりの単位数 (UPEM)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:810
+msgid "Unnamed"
+msgstr "名称未設定"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:383
+#: src/atbcmder/ui/universal_viewer/font_panel.py:907
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1149
+msgid "Variable Axes"
+msgstr "バリアブル軸"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1032
+msgid ""
+"WOFF2 preview requires optional 'fonttools' and 'brotli' package"
+"s (pip install fonttools brotli)."
+msgstr "WOFF2 プレビューにはオプションパッケージ「fonttools」および「brotli」が必要です (pip install fonttools brotli)。"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:410
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1153
+msgid "Waterfall"
+msgstr "ウォーターフォール"

@@ -3002,8 +3002,8 @@ msgstr "Adları Panoya Kopyala"
 msgid "Copy Path"
 msgstr "Yolu Kopyala"
 
-msgid "Copy Path (%s)"
-msgstr "Yolu Kopyala (%s)"
+#~ msgid "Copy Path (%s)"
+#~ msgstr "Yolu Kopyala (%s)"
 
 #: src/atbcmder/ui/main_window.py:3844 src/atbcmder/ui/main_window.py:3859
 msgid "Copy Progress"
@@ -7825,8 +7825,10 @@ msgstr "Yeni sürüm mevcut:"
 msgid "New:"
 msgstr "Yeni:"
 
-#~ msgid "Next"
-#~ msgstr "Sonraki"
+#: src/atbcmder/ui/universal_viewer/font_panel.py:433
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1161
+msgid "Next"
+msgstr "Sonraki"
 
 msgid "Next (N)"
 msgstr "Sonraki (N)"
@@ -9031,10 +9033,8 @@ msgstr "Wave Dosyasını Oynat"
 msgid "Play/Pause Slideshow"
 msgstr "Slayt Gösterisini Oynat/Duraklat"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:322
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:435
-msgid "Playback Speed ([ / ])"
-msgstr "Oynatma Hızı ([ / ])"
+#~ msgid "Playback Speed ([ / ])"
+#~ msgstr "Oynatma Hızı ([ / ])"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:370
 msgid "Playing"
@@ -9145,8 +9145,10 @@ msgstr "Komut modunu etkinleştirmek için '/' tuşuna basın."
 msgid "Pressure:"
 msgstr "Basınç:"
 
-#~ msgid "Prev"
-#~ msgstr "Önceki"
+#: src/atbcmder/ui/universal_viewer/font_panel.py:429
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1160
+msgid "Prev"
+msgstr "Önceki"
 
 msgid "Prev (P)"
 msgstr "Önceki (P)"
@@ -12208,13 +12210,11 @@ msgstr "Konu:"
 #~ msgid "Subtitles"
 #~ msgstr "Altyazılar"
 
-msgid "Subtitles (*.srt *.vtt)"
-msgstr "Altyazılar (*.srt *.vtt)"
+#~ msgid "Subtitles (*.srt *.vtt)"
+#~ msgstr "Altyazılar (*.srt *.vtt)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
-msgid "Subtitles (C / V)"
-msgstr "Altyazılar (C/V)"
+#~ msgid "Subtitles (C / V)"
+#~ msgstr "Altyazılar (C/V)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:474
 msgid "Subtitles Off"
@@ -16903,3 +16903,1960 @@ msgstr "Arşiv okunuyor…"
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:406
 msgid "Showing the first %d entries only."
 msgstr "Yalnızca ilk %d öğe gösteriliyor."
+
+#: src/atbcmder/ui/editor/window.py:1054
+msgid "%s (On Disk)"
+msgstr "%s (Diskteki)"
+
+#: src/atbcmder/ui/editor/window.py:1055
+msgid "%s (Unsaved Buffer)"
+msgstr "%s (Kaydedilmemiş Tampon)"
+
+#: src/atbcmder/ui/editor/window.py:307
+#: src/atbcmder/ui/editor/window.py:2002
+msgid "&Diff Unsaved Changes..."
+msgstr "Kaydedilmemiş Değişiklikleri &Karşılaştır..."
+
+#: src/atbcmder/ui/editor/window.py:378
+#: src/atbcmder/ui/editor/window.py:2015
+msgid "&Duplicate Line"
+msgstr "Satırı &Çoğalt"
+
+#: src/atbcmder/ui/editor/window.py:398
+#: src/atbcmder/ui/editor/window.py:2019
+msgid "&Sort Lines"
+msgstr "Satırları &Sırala"
+
+#: src/atbcmder/ui/editor/status_bar.py:296
+#: src/atbcmder/ui/editor/status_bar.py:705
+msgid "Auto"
+msgstr "Otomatik"
+
+#: src/atbcmder/ui/editor/status_bar.py:696
+msgid "Buffer is read-only"
+msgstr "Tampon salt okunur"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:160
+msgid "Compare editor buffer with the modified file on disk"
+msgstr "Düzenleyici içeriğini diskteki değiştirilmiş dosyayla karşılaştır"
+
+#: src/atbcmder/ui/editor/window.py:1034
+msgid "Could not prepare diff preview:\n%s"
+msgstr "Fark önizlemesi hazırlanamadı:\n%s"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:159
+msgid "Diff"
+msgstr "Fark"
+
+#: src/atbcmder/ui/editor/window.py:1006
+#: src/atbcmder/ui/editor/window.py:1014
+#: src/atbcmder/ui/editor/window.py:1033
+#: src/atbcmder/ui/editor/window.py:1046
+msgid "Diff Unsaved Changes"
+msgstr "Kaydedilmemiş Değişiklikleri Karşılaştır"
+
+#: src/atbcmder/ui/editor/window.py:528
+msgid "Diff unsaved changes against disk (Alt+D)"
+msgstr "Kaydedilmemiş değişiklikleri diskle karşılaştır (Alt+D)"
+
+#: src/atbcmder/ui/editor/window.py:528
+msgid "Diff unsaved changes against disk (⌥D)"
+msgstr "Kaydedilmemiş değişiklikleri diskle karşılaştır (⌥D)"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:173
+msgid "Dismiss notice and keep current editor content"
+msgstr "Bildirimi kapat ve mevcut düzenleyici içeriğini koru"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:167
+msgid "Dismiss notice and keep the buffer open"
+msgstr "Bildirimi kapat ve tamponu açık tut"
+
+#: src/atbcmder/ui/editor/replace_bar.py:115
+#: src/atbcmder/ui/editor/replace_bar.py:374
+msgid "In Selection"
+msgstr "Seçim İçinde"
+
+#: src/atbcmder/ui/editor/status_bar.py:334
+#: src/atbcmder/ui/editor/status_bar.py:707
+msgid "Indent Using Spaces"
+msgstr "Boşluklarla Girintile"
+
+#: src/atbcmder/ui/editor/status_bar.py:343
+#: src/atbcmder/ui/editor/status_bar.py:708
+msgid "Indent Using Tabs"
+msgstr "Sekmelerle Girintile"
+
+#: src/atbcmder/ui/editor/status_bar.py:698
+msgid "Indentation style and width (Click to change)"
+msgstr "Girinti stili ve genişliği (Değiştirmek için tıklayın)"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:166
+msgid "Keep Open"
+msgstr "Açık Tut"
+
+#: src/atbcmder/ui/editor/window.py:383
+#: src/atbcmder/ui/editor/window.py:2016
+msgid "Move Line &Up"
+msgstr "Satırı &Yukarı Taşı"
+
+#: src/atbcmder/ui/editor/window.py:388
+#: src/atbcmder/ui/editor/window.py:2017
+msgid "Move Line Do&wn"
+msgstr "Satırı &Aşağı Taşı"
+
+#: src/atbcmder/ui/editor/window.py:1047
+msgid "No differences between the editor buffer and the file on disk."
+msgstr "Düzenleyici içeriği ile diskteki dosya arasında fark yok."
+
+#: src/atbcmder/ui/editor/status_bar.py:306
+#: src/atbcmder/ui/editor/status_bar.py:596
+#: src/atbcmder/ui/editor/status_bar.py:706
+msgid "Plain Text"
+msgstr "Düz Metin"
+
+#: src/atbcmder/ui/editor/window.py:314
+#: src/atbcmder/ui/editor/window.py:2003
+msgid "Read-&Only Mode"
+msgstr "&Salt Okunur Mod"
+
+#: src/atbcmder/ui/editor/status_bar.py:587
+msgid "Read-Only"
+msgstr "Salt Okunur"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:158
+msgid "Reload the file from disk"
+msgstr "Dosyayı diskten yeniden yükle"
+
+#: src/atbcmder/ui/editor/replace_bar.py:116
+#: src/atbcmder/ui/editor/replace_bar.py:375
+msgid "Search and replace only within the selected text"
+msgstr "Yalnızca seçili metin içinde bul ve değiştir"
+
+#: src/atbcmder/ui/editor/window.py:457
+#: src/atbcmder/ui/editor/window.py:2032
+msgid "Show &Whitespace and EOL"
+msgstr "&Boşlukları ve Satır Sonlarını Göster"
+
+#: src/atbcmder/ui/editor/status_bar.py:625
+msgid "Spaces: %d"
+msgstr "Boşluk: %d"
+
+#: src/atbcmder/ui/editor/status_bar.py:697
+msgid "Syntax highlighting language (Click to change)"
+msgstr "Sözdizimi vurgulama dili (Değiştirmek için tıklayın)"
+
+#: src/atbcmder/ui/editor/status_bar.py:357
+#: src/atbcmder/ui/editor/status_bar.py:710
+msgid "Tab Width: %d"
+msgstr "Sekme Genişliği: %d"
+
+#: src/atbcmder/ui/editor/status_bar.py:627
+msgid "Tabs: %d"
+msgstr "Sekme: %d"
+
+#: src/atbcmder/ui/editor/window.py:1015
+msgid "The file '%s' no longer exists on disk."
+msgstr "'%s' dosyası artık diskte mevcut değil."
+
+#: src/atbcmder/ui/editor/window.py:1007
+msgid "This document has not been saved to disk yet."
+msgstr "Bu belge henüz diske kaydedilmedi."
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:170
+msgid "This file has been modified on disk by another program."
+msgstr "Bu dosya diskte başka bir program tarafından değiştirildi."
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:164
+msgid ""
+"This file was deleted or moved on disk. Save to recreate it, or "
+"keep it open."
+msgstr "Bu dosya diskten silindi veya taşındı. Yeniden oluşturmak için kaydedin veya açık tutun."
+
+#: src/atbcmder/ui/editor/window.py:393
+#: src/atbcmder/ui/editor/window.py:2018
+msgid "Toggle &Comment"
+msgstr "&Yorumu Aç/Kapat"
+
+#: src/atbcmder/ui/editor/window.py:402
+#: src/atbcmder/ui/editor/window.py:2020
+msgid "Trim Trailing &Whitespace"
+msgstr "Satır Sonu &Boşluklarını Kırp"
+
+#: src/atbcmder/ui/image_editor_export.py:210
+#: src/atbcmder/ui/image_editor_export.py:410
+msgid "Background Fill:"
+msgstr "Arka Plan Dolgusu:"
+
+#: src/atbcmder/ui/image_editor_color.py:139
+#: src/atbcmder/ui/image_editor_color.py:246
+msgid "Before / After"
+msgstr "Önce / Sonra"
+
+#: src/atbcmder/ui/image_editor_export.py:218
+#: src/atbcmder/ui/image_editor_export.py:412
+msgid "Black"
+msgstr "Siyah"
+
+#: src/atbcmder/ui/image_editor_color.py:103
+msgid "Brightness"
+msgstr "Parlaklık"
+
+#: src/atbcmder/ui/image_editor_export.py:138
+msgid "Camera & Lens"
+msgstr "Kamera ve Lens"
+
+#: src/atbcmder/ui/image_editor_export.py:307
+msgid "Choose Background Color"
+msgstr "Arka Plan Rengini Seç"
+
+#: src/atbcmder/ui/image_editor_color.py:134
+#: src/atbcmder/ui/image_editor_color.py:268
+#: src/atbcmder/ui/image_editor.py:1301
+#: src/atbcmder/ui/image_editor.py:3230
+msgid "Color & Tone"
+msgstr "Renk ve Ton"
+
+#: src/atbcmder/ui/image_editor_color.py:104
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: src/atbcmder/ui/image_editor_export.py:220
+#: src/atbcmder/ui/image_editor_export.py:413
+msgid "Custom…"
+msgstr "Özel…"
+
+#: src/atbcmder/ui/image_editor_export.py:440
+#: src/atbcmder/ui/image_editor_export.py:512
+#: src/atbcmder/ui/image_editor.py:1310
+#: src/atbcmder/ui/image_editor.py:3232
+msgid "EXIF & Image Metadata"
+msgstr "EXIF ve Görüntü Meta Verileri"
+
+#: src/atbcmder/ui/image_editor_export.py:233
+#: src/atbcmder/ui/image_editor_export.py:414
+msgid "Estimated Size:"
+msgstr "Tahmini Boyut:"
+
+#: src/atbcmder/ui/image_editor_export.py:373
+#: src/atbcmder/ui/image_editor_export.py:382
+msgid "Export Error"
+msgstr "Dışa Aktarma Hatası"
+
+#: src/atbcmder/ui/image_editor_export.py:161
+#: src/atbcmder/ui/image_editor_export.py:395
+#: src/atbcmder/ui/image_editor_export.py:407
+msgid "Export Image"
+msgstr "Görüntüyü Dışa Aktar"
+
+#: src/atbcmder/ui/image_editor_color.py:176
+#: src/atbcmder/ui/image_editor_color.py:277
+#: src/atbcmder/ui/image_editor_export.py:258
+#: src/atbcmder/ui/image_editor_export.py:420
+#: src/atbcmder/ui/image_editor.py:1318
+#: src/atbcmder/ui/image_editor.py:3234
+msgid "Export…"
+msgstr "Dışa Aktar…"
+
+#: src/atbcmder/ui/image_editor_export.py:139
+msgid "Exposure"
+msgstr "Pozlama"
+
+#: src/atbcmder/ui/image_editor_export.py:137
+msgid "File & Dimensions"
+msgstr "Dosya ve Boyutlar"
+
+#: src/atbcmder/ui/image_editor_export.py:177
+#: src/atbcmder/ui/image_editor_export.py:408
+msgid "Format:"
+msgstr "Biçim:"
+
+#: src/atbcmder/ui/image_editor_export.py:140
+msgid "GPS Location"
+msgstr "GPS Konumu"
+
+#: src/atbcmder/ui/image_editor_export.py:480
+msgid "No EXIF metadata found; showing basic image properties."
+msgstr "EXIF meta verisi bulunamadı; temel görüntü özellikleri gösteriliyor."
+
+#: src/atbcmder/ui/image_editor_export.py:141
+msgid "Other Metadata"
+msgstr "Diğer Meta Veriler"
+
+#: src/atbcmder/ui/image_editor_export.py:192
+#: src/atbcmder/ui/image_editor_export.py:409
+msgid "Quality:"
+msgstr "Kalite:"
+
+#: src/atbcmder/ui/image_editor_export.py:247
+#: src/atbcmder/ui/image_editor_export.py:417
+msgid ""
+"Recommended when sharing images online. Uncheck to keep camera E"
+"XIF (embedded thumbnails are always scrubbed)."
+msgstr "Görüntüleri çevrimiçi paylaşırken önerilir. Kamera EXIF bilgilerini korumak için işareti kaldırın (gömülü küçük resimler her zaman silinir)."
+
+#: src/atbcmder/ui/image_editor_color.py:105
+msgid "Saturation"
+msgstr "Doygunluk"
+
+#: src/atbcmder/ui/image_editor_color.py:107
+msgid "Sharpen"
+msgstr "Keskinleştir"
+
+#: src/atbcmder/ui/image_editor_export.py:476
+msgid "Showing %d metadata fields."
+msgstr "%d meta veri alanı gösteriliyor."
+
+#: src/atbcmder/ui/image_editor_color.py:244
+msgid "Showing Original (Before)"
+msgstr "Özgün Gösteriliyor (Önce)"
+
+#: src/atbcmder/ui/image_editor_export.py:241
+#: src/atbcmder/ui/image_editor_export.py:415
+msgid "Strip EXIF, GPS & thumbnail metadata"
+msgstr "EXIF, GPS ve küçük resim meta verilerini temizle"
+
+#: src/atbcmder/ui/image_editor_color.py:106
+msgid "Temperature"
+msgstr "Renk Sıcaklığı"
+
+#: src/atbcmder/ui/image_editor_color.py:141
+#: src/atbcmder/ui/image_editor_color.py:270
+msgid "Toggle comparison with the unadjusted image"
+msgstr "Ayarlanmamış görüntüyle karşılaştırmayı aç/kapat"
+
+#: src/atbcmder/ui/image_editor_export.py:216
+#: src/atbcmder/ui/image_editor_export.py:411
+msgid "White"
+msgstr "Beyaz"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
+msgid "%s (Line %d)"
+msgstr "%s (Satır %d)"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:608
+msgid "Copy JSONPath (%s)"
+msgstr "JSONPath Kopyala (%s)"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:612
+msgid "Copy Subtree"
+msgstr "Alt Ağacı Kopyala"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:603
+msgid "Copy XPath (%s)"
+msgstr "XPath Kopyala (%s)"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
+msgid "Could not export HTML to '%s'."
+msgstr "HTML '%s' konumuna dışa aktarılamadı."
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
+msgid "Could not export PDF to '%s'."
+msgstr "PDF '%s' konumuna dışa aktarılamadı."
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:521
+msgid "Could not load raw source: %s"
+msgstr "Ham kaynak yüklenemedi: %s"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
+msgid "Data Inspector:"
+msgstr "Veri Denetçisi:"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1113
+msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
+msgstr "Onaltılık (0x...) veya ondalık bayt konumu girin (0 - 0x%X):"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
+msgid "Export Markdown as HTML"
+msgstr "Markdown'ı HTML Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
+msgid "Export Markdown as PDF"
+msgstr "Markdown'ı PDF Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
+msgid "Export as HTML…"
+msgstr "HTML Olarak Dışa Aktar…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
+msgid "Export as PDF…"
+msgstr "PDF Olarak Dışa Aktar…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
+msgid "Export rendered Markdown as HTML or PDF"
+msgstr "İşlenmiş Markdown'ı HTML veya PDF olarak dışa aktar"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
+msgid "Export ▾"
+msgstr "Dışa Aktar ▾"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1587
+msgid "File rotated — reloaded from start"
+msgstr "Dosya döndürüldü — baştan yeniden yüklendi"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1581
+msgid "File truncated — reloaded from start"
+msgstr "Dosya kırpıldı — baştan yeniden yüklendi"
+
+#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
+msgid "Frontmatter"
+msgstr "Üst Meta Veriler"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1112
+msgid "Go to Offset"
+msgstr "Konuma Git"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
+msgid "Go to Offset…"
+msgstr "Konuma Git…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
+msgid "HTML Files (*.html *.htm);;All Files (*)"
+msgstr "HTML Dosyaları (*.html *.htm);;Tüm Dosyalar (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1120
+msgid "Invalid offset value"
+msgstr "Geçersiz konum değeri"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
+msgid "Jump to a byte offset in hex (0x...) or decimal"
+msgstr "Onaltılık (0x...) veya ondalık bayt konumuna atla"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
+msgid "PDF Files (*.pdf);;All Files (*)"
+msgstr "PDF Dosyaları (*.pdf);;Tüm Dosyalar (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:586
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1196
+msgid "Paused — Resume Tail"
+msgstr "Duraklatıldı — İzlemeyi Sürdür"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:374
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Raw Source"
+msgstr "Ham Kaynak"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
+msgid "Show side-by-side synced Source and Preview"
+msgstr "Eşzamanlı Kaynak ve Önizlemeyi yan yana göster"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
+msgid "Split"
+msgstr "Bölünmüş"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:339
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1012
+msgid ""
+"Structure truncated for performance — switch to Raw Source to in"
+"spect full file."
+msgstr "Performans için yapı kısaltıldı — dosyanın tamamını incelemek için Ham Kaynak görünümüne geçin."
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:376
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1009
+msgid "Toggle between structured Tree View and formatted Raw Source"
+msgstr "Yapılandırılmış Ağaç Görünümü ile biçimlendirilmiş Ham Kaynak arasında geçiş yap"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Tree View"
+msgstr "Ağaç Görünümü"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1592
+msgid "Watched file was deleted or moved"
+msgstr "İzlenen dosya silindi veya taşındı"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:808
+msgid "%d matching rows"
+msgstr "%d eşleşen satır"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:530
+msgid "%d rows in %.1f ms"
+msgstr "%d satır (%.1f ms)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:814
+msgid "%d%s matching rows"
+msgstr "%d%s eşleşen satır"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:526
+msgid "%d+ rows (truncated) in %.1f ms"
+msgstr "%d+ satır (kısaltıldı, %.1f ms)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1108
+msgid "(%d files)"
+msgstr "(%d dosya)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:54
+msgid "... truncated (%d bytes total)"
+msgstr "... kısaltıldı (toplam %d bayt)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:543
+msgid "Archive Password"
+msgstr "Arşiv Parolası"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:644
+msgid "Blocked unsafe archive path: %s"
+msgstr "Güvenli olmayan arşiv yolu engellendi: %s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:403
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1204
+msgid "Browse in Panel"
+msgstr "Panelde Gözat"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:867
+msgid "Browse in Panel (vfs://)"
+msgstr "Panelde Gözat (vfs://)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:518
+msgid "Cancelled (%.1f ms)"
+msgstr "İptal edildi (%.1f ms)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:649
+msgid ""
+"Cannot preview '%s': exceeds %s preview limit. Extract the file "
+"instead."
+msgstr "'%s' önizlenemiyor: %s önizleme sınırını aşıyor. Bunun yerine dosyayı dışarı çıkarın."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
+msgid "Columns (%d)"
+msgstr "Sütunlar (%d)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:655
+msgid "Could not preview file: %s"
+msgstr "Dosya önizlenemedi: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:606
+msgid "DDL"
+msgstr "DDL Tanımı"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:635
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1490
+msgid "Data"
+msgstr "Veri"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:345
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1199
+msgid "Enter Password…"
+msgstr "Parola Gir…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:540
+msgid "Enter password for archive:"
+msgstr "Arşiv parolasını girin:"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:797
+msgid "Enter password to extract from '%s':"
+msgstr "'%s' arşivini çıkarmak için parolayı girin:"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:558
+msgid "Enter password to open '%s':"
+msgstr "'%s' dosyasını açmak için parolayı girin:"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:625
+msgid "Enter password to preview '%s':"
+msgstr "'%s' dosyasını önizlemek için parolayı girin:"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:619
+msgid "Enter read-only SELECT / PRAGMA SQL query…"
+msgstr "Salt okunur SELECT / PRAGMA SQL sorgusu girin…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:508
+msgid "Error (%.1f ms): %s"
+msgstr "Hata (%.1f ms): %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:633
+msgid "Event / SQL"
+msgstr "Olay / SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:612
+msgid "Execute read-only SQL query (⌘↩ / Ctrl+Enter)"
+msgstr "Salt okunur SQL sorgusunu çalıştır (⌘↩ / Ctrl+Enter)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
+msgid "Export Query Results as CSV"
+msgstr "Sorgu Sonuçlarını CSV Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
+msgid "Export Query Results as JSON"
+msgstr "Sorgu Sonuçlarını JSON Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
+msgid "Export Query Results as SQL"
+msgstr "Sorgu Sonuçlarını SQL Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:972
+msgid "Export Table as CSV"
+msgstr "Tabloyu CSV Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
+msgid "Export Table as JSON"
+msgstr "Tabloyu JSON Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
+msgid "Export Table as SQL"
+msgstr "Tabloyu SQL Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1487
+msgid "Export as CSV…"
+msgstr "CSV Olarak Dışa Aktar…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1488
+msgid "Export as JSON…"
+msgstr "JSON Olarak Dışa Aktar…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:618
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:591
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1489
+msgid "Export as SQL (INSERT)…"
+msgstr "SQL (INSERT) Olarak Dışa Aktar…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:601
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:984
+msgid "Export failed: %s"
+msgstr "Dışa aktarma başarısız: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:599
+msgid "Exported %d rows"
+msgstr "%d satır dışa aktarıldı"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:728
+msgid "Extract All Files To…"
+msgstr "Tüm Dosyaları Şuraya Çıkar…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:399
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:863
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1203
+msgid "Extract All…"
+msgstr "Tümünü Çıkar…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:843
+msgid "Extract Folder…"
+msgstr "Klasörü Çıkar…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:717
+msgid "Extract Selected Items To…"
+msgstr "Seçili Öğeleri Şuraya Çıkar…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:395
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:843
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1202
+msgid "Extract Selected…"
+msgstr "Seçileni Çıkar…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:782
+msgid "Extracted %d items"
+msgstr "%d öğe çıkarıldı"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:774
+msgid "Extracting %d/%d…"
+msgstr "Çıkarılıyor %d/%d…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:768
+msgid "Extracting…"
+msgstr "Çıkarılıyor…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:804
+msgid "Extraction failed: %s"
+msgstr "Çıkarma başarısız: %s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:492
+msgid "Flat List"
+msgstr "Düz Liste"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:604
+msgid "Foreign Keys (%d)"
+msgstr "Yabancı Anahtarlar (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
+msgid "From"
+msgstr "Kaynak"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:312
+msgid "Hex"
+msgstr "Onaltılık"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:624
+msgid "ID"
+msgstr "Kimlik"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:310
+msgid "Image"
+msgstr "Görüntü"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:633
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:639
+msgid "Incorrect password for encrypted archive member."
+msgstr "Şifreli arşiv öğesi için parola hatalı."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:636
+msgid "Incorrect password. Enter password for '%s':"
+msgstr "Hatalı parola. '%s' için parolayı girin:"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:603
+msgid "Indexes (%d)"
+msgstr "Dizinler (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:555
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1027
+msgid "Inspect Cell / BLOB…"
+msgstr "Hücreyi / BLOB'u İncele…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:303
+msgid "Inspect Cell — %s"
+msgstr "Hücreyi İncele — %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
+msgid "Inspect Cell…"
+msgstr "Hücreyi İncele…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
+msgid "Interrupt running query"
+msgstr "Çalışan sorguyu kes"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:308
+msgid "JSON"
+msgstr "JSON"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
+msgid "JSON Files (*.json);;All Files (*)"
+msgstr "JSON Dosyaları (*.json);;Tüm Dosyalar (*)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:613
+msgid "NOT NULL"
+msgstr "Boş Değil (NOT NULL)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:629
+msgid "ON DELETE"
+msgstr "Silindiğinde (ON DELETE)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:628
+msgid "ON UPDATE"
+msgstr "Güncellendiğinde (ON UPDATE)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:620
+msgid "Origin"
+msgstr "Köken"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:622
+msgid "Password is required to preview this encrypted file."
+msgstr "Bu şifreli dosyayı önizlemek için parola gereklidir."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:838
+msgid "Preview File"
+msgstr "Dosyayı Önizle"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:615
+msgid "Primary Key"
+msgstr "Birincil Anahtar"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:415
+msgid "Query History…"
+msgstr "Sorgu Geçmişi…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:475
+msgid "Query cancelled"
+msgstr "Sorgu iptal edildi"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1053
+msgid "Query in SQL Console"
+msgstr "SQL Konsolunda Sorgula"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:392
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:624
+msgid "Read-only SQL sandbox ready"
+msgstr "Salt okunur SQL korumalı alanı hazır"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:611
+msgid "Run Query"
+msgstr "Sorguyu Çalıştır"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:464
+msgid "Running query…"
+msgstr "Sorgu çalıştırılıyor…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:643
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1492
+msgid "SQL Console"
+msgstr "SQL Konsolu"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
+msgid "SQL Files (*.sql);;All Files (*)"
+msgstr "SQL Dosyaları (*.sql);;Tüm Dosyalar (*)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:292
+msgid "Save BLOB to File"
+msgstr "BLOB'u Dosyaya Kaydet"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:314
+msgid "Save BLOB…"
+msgstr "BLOB Kaydet…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:639
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1491
+msgid "Schema"
+msgstr "Şema"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:825
+msgid "Search failed: %s"
+msgstr "Arama başarısız: %s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:493
+msgid "Switch to flat file list view"
+msgstr "Düz dosya listesi görünümüne geç"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:496
+msgid "Switch to hierarchical directory tree view"
+msgstr "Hiyerarşik dizin ağacı görünümüne geç"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:626
+msgid "Target Table"
+msgstr "Hedef Tablo"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:627
+msgid "To"
+msgstr "Hedef"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:605
+msgid "Triggers (%d)"
+msgstr "Tetikleyiciler (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
+msgid "Unique"
+msgstr "Benzersiz"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
+msgid "Word Wrap"
+msgstr "Sözcük Kaydırma"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:62
+msgid "%s %d"
+msgstr "%s %d"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:594
+msgid "A-B Loop ([ / ] / \\)"
+msgstr "A-B Döngüsü ([ / ] / \\)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:763
+msgid "A-B Loop Cleared"
+msgstr "A-B Döngüsü Temizlendi"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:736
+#: src/atbcmder/ui/universal_viewer/media_panel.py:757
+msgid "A-B Loop: %s → %s"
+msgstr "A-B Döngüsü: %s → %s"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:770
+msgid "A-B Loop: Off"
+msgstr "A-B Döngüsü: Kapalı"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:143
+msgid "Album"
+msgstr "Albüm"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:142
+msgid "Artist"
+msgstr "Sanatçı"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:235
+msgid "Audio #%d"
+msgstr "Ses #%d"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:211
+msgid "Audio Bitrate"
+msgstr "Ses Bit Hızı"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:183
+msgid "Audio Codec"
+msgstr "Ses Kodeki"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:794
+#: src/atbcmder/ui/universal_viewer/media_panel.py:819
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:232
+msgid "Audio Track"
+msgstr "Ses Parçası"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:595
+msgid "Audio Tracks"
+msgstr "Ses Parçaları"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:215
+msgid "Channels"
+msgstr "Kanallar"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:479
+msgid "Clear A-B Loop (\\)"
+msgstr "A-B Döngüsünü Temizle (\\)"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:292
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:472
+msgid "Click image in eyedropper mode to copy HEX"
+msgstr "HEX kopyalamak için damlalık modunda görüntüye tıklayın"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:464
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:465
+msgid "Close Inspector"
+msgstr "Denetçiyi Kapat"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:123
+msgid "Container / Format"
+msgstr "Kapsayıcı / Biçim"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1122
+msgid "Copied %s"
+msgstr "%s kopyalandı"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:471
+msgid "Copy HEX color to clipboard"
+msgstr "HEX rengini panoya kopyala"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:514
+msgid "Default Audio Track"
+msgstr "Varsayılan Ses Parçası"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:138
+msgid "Duration"
+msgstr "Süre"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:297
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:473
+msgid "EXIF & Metadata"
+msgstr "EXIF ve Meta Veriler"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:805
+#: src/atbcmder/ui/universal_viewer/media_panel.py:841
+msgid "Embedded Subtitle"
+msgstr "Gömülü Altyazı"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:550
+msgid "Embedded Subtitles"
+msgstr "Gömülü Altyazılar"
+
+#: src/atbcmder/ui/audio_player_dialog.py:965
+msgid "Export current playlist to M3U8"
+msgstr "Geçerli çalma listesini M3U8 olarak dışa aktar"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:253
+msgid "External Subtitle #%d"
+msgstr "Harici Altyazı #%d"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:259
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:468
+msgid "Eyedropper"
+msgstr "Damlalık"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1195
+msgid "Eyedropper Color Picker"
+msgstr "Damlalık Renk Seçici"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
+msgid "File Name"
+msgstr "Dosya Adı"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
+msgid "File Size"
+msgstr "Dosya Boyutu"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:862
+msgid "Frame %d / %d"
+msgstr "Kare %d / %d"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:169
+msgid "Frame Rate"
+msgstr "Kare Hızı"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
+msgid "HDR"
+msgstr "HDR"
+
+#: src/atbcmder/ui/audio_player_dialog.py:963
+msgid "Import tracks from M3U / M3U8 playlist"
+msgstr "M3U / M3U8 çalma listesinden parçaları içe aktar"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:237
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:463
+msgid "Inspector"
+msgstr "Denetçi"
+
+#: src/atbcmder/ui/audio_player_dialog.py:732
+msgid "Load Playlist"
+msgstr "Çalma Listesi Yükle"
+
+#: src/atbcmder/ui/audio_player_dialog.py:405
+#: src/atbcmder/ui/audio_player_dialog.py:962
+msgid "Load Playlist..."
+msgstr "Çalma Listesi Yükle..."
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:967
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1212
+msgid "Loading image..."
+msgstr "Görüntü yükleniyor..."
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:742
+msgid "Loop Point A: %s"
+msgstr "Döngü Noktası A: %s"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:750
+msgid "Loop Point B must be after Point A"
+msgstr "Döngü Noktası B, A Noktasından sonra olmalıdır"
+
+#: src/atbcmder/ui/audio_lyrics.py:215
+#: src/atbcmder/ui/audio_lyrics.py:311
+#: src/atbcmder/ui/audio_player_dialog.py:362
+#: src/atbcmder/ui/audio_player_dialog.py:960
+msgid "Lyrics"
+msgstr "Şarkı Sözleri"
+
+#: src/atbcmder/ui/audio_player_dialog.py:746
+msgid "M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"
+msgstr "M3U8 Çalma Listesi (*.m3u8);;M3U Çalma Listesi (*.m3u)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:271
+msgid "Media Information"
+msgstr "Ortam Bilgileri"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:600
+msgid "Media Information (I)"
+msgstr "Ortam Bilgileri (I)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
+msgid "Mono (1)"
+msgstr "Tek Kanal (1)"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1194
+msgid "Next Frame"
+msgstr "Sonraki Kare"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
+msgid "No histogram data"
+msgstr "Histogram verisi yok"
+
+#: src/atbcmder/ui/audio_lyrics.py:221
+#: src/atbcmder/ui/audio_lyrics.py:312
+msgid "No lyrics found for this track"
+msgstr "Bu parça için şarkı sözü bulunamadı"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:469
+msgid "Pick pixel color from image"
+msgstr "Görüntüden piksel rengi seç"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:258
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:467
+msgid "Pixel Color"
+msgstr "Piksel Rengi"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1193
+msgid "Play/Pause Animation"
+msgstr "Animasyonu Oynat/Duraklat"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:593
+msgid "Playback Speed (- / =)"
+msgstr "Oynatma Hızı (- / =)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:734
+msgid "Playlists (*.m3u *.m3u8)"
+msgstr "Çalma Listeleri (*.m3u *.m3u8)"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:276
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:382
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:476
+msgid "Pos: —"
+msgstr "Konum: —"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1192
+msgid "Previous Frame"
+msgstr "Önceki Kare"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:250
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:466
+msgid "RGB Histogram"
+msgstr "RGB Histogramı"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:576
+msgid "Reset Subtitle Delay"
+msgstr "Altyazı Gecikmesini Sıfırla"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:160
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:162
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
+msgid "Sample Rate"
+msgstr "Örnekleme Hızı"
+
+#: src/atbcmder/ui/audio_player_dialog.py:744
+msgid "Save Playlist"
+msgstr "Çalma Listesini Kaydet"
+
+#: src/atbcmder/ui/audio_player_dialog.py:406
+#: src/atbcmder/ui/audio_player_dialog.py:964
+msgid "Save Playlist..."
+msgstr "Çalma Listesini Kaydet..."
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
+msgid "Set Loop Point A ([)"
+msgstr "Döngü Noktası A'yı Ayarla ([)"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
+msgid "Set Loop Point B (])"
+msgstr "Döngü Noktası B'yi Ayarla (])"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:204
+msgid "Stereo (2)"
+msgstr "Stereo (2 kanal)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:250
+msgid "Subtitle #%d"
+msgstr "Altyazı #%d"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:851
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:570
+msgid "Subtitle Delay: %s ms"
+msgstr "Altyazı Gecikmesi: %s ms"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:858
+msgid "Subtitle Delay: 0 ms"
+msgstr "Altyazı Gecikmesi: 0 ms"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:572
+msgid "Subtitle Earlier -100 ms (G)"
+msgstr "Altyazıyı Öne Al -100 ms (G)"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:574
+msgid "Subtitle Later +100 ms (H)"
+msgstr "Altyazıyı Geciktir +100 ms (H)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:247
+msgid "Subtitle Track"
+msgstr "Altyazı Parçası"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:965
+msgid "Subtitles (*.srt *.vtt *.ass *.ssa)"
+msgstr "Altyazılar (*.srt *.vtt *.ass *.ssa)"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:596
+msgid "Subtitles (C / V, Delay G / H)"
+msgstr "Altyazılar (C / V, Gecikme G / H)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:141
+msgid "Title"
+msgstr "Başlık"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1196
+msgid "Toggle Inspector"
+msgstr "Denetçiyi Aç/Kapat"
+
+#: src/atbcmder/ui/audio_player_dialog.py:961
+msgid "Toggle Lyrics Panel"
+msgstr "Şarkı Sözleri Panelini Aç/Kapat"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:256
+msgid "Tracks"
+msgstr "Parçalar"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:172
+msgid "Video Bitrate"
+msgstr "Video Bit Hızı"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:157
+msgid "Video Codec"
+msgstr "Video Kodeki"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1196
+msgid "Apple Keynote preview"
+msgstr "Apple Keynote önizlemesi"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:814
+msgid "Apple Numbers preview"
+msgstr "Apple Numbers önizlemesi"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:764
+msgid "Apple Pages preview"
+msgstr "Apple Pages önizlemesi"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:360
+msgid "Author(s):"
+msgstr "Yazar(lar):"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:549
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:806
+msgid "Book Cover & Metadata"
+msgstr "Kitap Kapağı ve Meta Veriler"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:320
+msgid "Book Info & Metadata"
+msgstr "Kitap Bilgileri ve Meta Veriler"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
+msgid "CSV Files (*.csv)"
+msgstr "CSV Dosyaları (*.csv)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:500
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1541
+msgid "Cell formula or value"
+msgstr "Hücre formülü veya değeri"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:365
+msgid "Chapters:"
+msgstr "Bölümler:"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:565
+msgid "Chart"
+msgstr "Grafik"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:495
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1672
+msgid "Copy Selected Text"
+msgstr "Seçili Metni Kopyala"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
+msgid "Count: %d"
+msgstr "Sayı: %d"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
+msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
+msgstr "Sayı: %d  |  Toplam: %s  |  Ort.: %s  |  En Az: %s  |  En Çok: %s"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
+msgid "Cover Offset"
+msgstr "Kapak Kaydırması"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:378
+msgid "Description:"
+msgstr "Açıklama:"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:337
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1656
+msgid "Display Page 1 Solo as Book Cover in Dual View"
+msgstr "Çift Sayfa Görünümünde 1. Sayfayı Kitap Kapağı Olarak Tek Göster"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1544
+msgid "Export Active Sheet as CSV, JSON, or Markdown"
+msgstr "Etkin Sayfayı CSV, JSON veya Markdown Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:493
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1670
+msgid "Export Current Page or Copy Selected Text"
+msgstr "Geçerli Sayfayı Dışa Aktar veya Seçili Metni Kopyala"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
+msgid "Export Page as PNG"
+msgstr "Sayfayı PNG Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:497
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1674
+msgid "Export Page as PNG…"
+msgstr "Sayfayı PNG Olarak Dışa Aktar…"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1446
+msgid "Export Page as Text"
+msgstr "Sayfayı Metin Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:499
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1676
+msgid "Export Page as Text…"
+msgstr "Sayfayı Metin Olarak Dışa Aktar…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
+msgid "Export Sheet as CSV"
+msgstr "Çalışma Sayfasını CSV Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
+msgid "Export Sheet as JSON"
+msgstr "Çalışma Sayfasını JSON Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
+msgid "Export Sheet as Markdown"
+msgstr "Çalışma Sayfasını Markdown Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:473
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
+msgid "Export as Markdown…"
+msgstr "Markdown Olarak Dışa Aktar…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
+msgid "Failed to export sheet: %s"
+msgstr "Çalışma sayfası dışa aktarılamadı: %s"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:458
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1539
+msgid "Filter rows…"
+msgstr "Satırları filtrele…"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:505
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:819
+msgid "Follow System"
+msgstr "Sistemi İzle"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:522
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:803
+msgid "Font Family"
+msgstr "Yazı Tipi Ailesi"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:426
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1524
+msgid "Formulas"
+msgstr "Formüller"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:440
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1530
+msgid "Freeze Col A"
+msgstr "A Sütununu Dondur"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1531
+msgid "Freeze First Column While Scrolling"
+msgstr "Kaydırırken İlk Sütunu Dondur"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1528
+msgid "Freeze First Row While Scrolling"
+msgstr "Kaydırırken İlk Satırı Dondur"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:433
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1527
+msgid "Freeze Row 1"
+msgstr "1. Satırı Dondur"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:539
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:829
+msgid "Full Width"
+msgstr "Tam Genişlik"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:924
+#: src/atbcmder/ui/universal_viewer/document_panel.py:636
+msgid "Generating QuickLook preview…"
+msgstr "Hızlı Bakış önizlemesi oluşturuluyor…"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:364
+msgid "Identifier:"
+msgstr "Tanımlayıcı:"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
+msgid "JSON Files (*.json)"
+msgstr "JSON Dosyaları (*.json)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:530
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:804
+msgid "Line Height"
+msgstr "Satır Yüksekliği"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1539
+msgid "Loading chapter…"
+msgstr "Bölüm yükleniyor…"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:862
+msgid "Loading document…"
+msgstr "Belge yükleniyor…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
+msgid "Loading workbook…"
+msgstr "Çalışma kitabı yükleniyor…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
+msgid "Markdown Files (*.md)"
+msgstr "Markdown Dosyaları (*.md)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:537
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:827
+msgid "Medium"
+msgstr "Orta"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:516
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:824
+msgid "Monospace"
+msgstr "Eşit Genişlikli"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:536
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:826
+msgid "Narrow"
+msgstr "Dar"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:566
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:808
+msgid "Next Match"
+msgstr "Sonraki Eşleşme"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:343
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:345
+msgid "No Cover"
+msgstr "Kapak Yok"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:382
+msgid "No description available."
+msgstr "Açıklama mevcut değil."
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1187
+msgid "No embedded QuickLook preview found in this Keynote presentation."
+msgstr "Bu Keynote sunumunda gömülü Hızlı Bakış önizlemesi bulunamadı."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:805
+msgid "No embedded QuickLook preview found in this Numbers document."
+msgstr "Bu Numbers belgesinde gömülü Hızlı Bakış önizlemesi bulunamadı."
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:754
+msgid "No embedded QuickLook preview found in this Pages document."
+msgstr "Bu Pages belgesinde gömülü Hızlı Bakış önizlemesi bulunamadı."
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:352
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1045
+msgid "Outline"
+msgstr "Anahat"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:327
+msgid "PDF preview engine is not available."
+msgstr "PDF önizleme motoru kullanılamıyor."
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1419
+msgid "PNG Images (*.png)"
+msgstr "PNG Görüntüleri (*.png)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:561
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:807
+msgid "Previous Match"
+msgstr "Önceki Eşleşme"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1665
+msgid "Print"
+msgstr "Yazdır"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
+msgid "Print Document (Ctrl+P)"
+msgstr "Belgeyi Yazdır (Ctrl+P)"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
+msgid "Print Document (⌘P)"
+msgstr "Belgeyi Yazdır (⌘P)"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:363
+msgid "Published:"
+msgstr "Yayın Tarihi:"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:361
+msgid "Publisher:"
+msgstr "Yayıncı:"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:711
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1442
+#: src/atbcmder/ui/universal_viewer/document_panel.py:359
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1048
+msgid "QuickLook"
+msgstr "Hızlı Bakış"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:237
+msgid "QuickLook did not generate a preview for this file."
+msgstr "Hızlı Bakış bu dosya için önizleme oluşturamadı."
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:953
+#: src/atbcmder/ui/universal_viewer/document_panel.py:665
+msgid "QuickLook fallback to built-in view: %s"
+msgstr "Hızlı Bakış yerleşik görünüme geri döndü: %s"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
+#: src/atbcmder/ui/universal_viewer/document_panel.py:664
+msgid "QuickLook preview failed."
+msgstr "Hızlı Bakış önizlemesi başarısız oldu."
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:198
+msgid "QuickLook preview is only available on macOS."
+msgstr "Hızlı Bakış önizlemesi yalnızca macOS üzerinde kullanılabilir."
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:215
+msgid "QuickLook preview timed out."
+msgstr "Hızlı Bakış önizlemesi zaman aşımına uğradı."
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:507
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:802
+msgid "Reader Theme"
+msgstr "Okuyucu Teması"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:544
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:805
+msgid "Reading Width"
+msgstr "Okuma Genişliği"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1661
+msgid "Rotate 90° Counter-Clockwise"
+msgstr "Saat Yönünün Tersine 90° Döndür"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:515
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:823
+msgid "Sans-Serif"
+msgstr "Tırnaksız"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:503
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:817
+msgid "Sepia"
+msgstr "Sepya"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:514
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:822
+msgid "Serif"
+msgstr "Tırnaklı"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
+msgid "Slide %d"
+msgstr "Slayt %d"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
+msgid "Slide Mode (16:9)"
+msgstr "Slayt Modu (16:9)"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
+msgid "Slides"
+msgstr "Slaytlar"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:589
+msgid "SmartArt"
+msgstr "SmartArt Grafiği"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1534
+msgid "Sort Active Column Ascending"
+msgstr "Etkin Sütunu Artan Sırala"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:453
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1537
+msgid "Sort Active Column Descending"
+msgstr "Etkin Sütunu Azalan Sırala"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:447
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1533
+msgid "Sort A→Z"
+msgstr "Sırala A→Z"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1536
+msgid "Sort Z→A"
+msgstr "Sırala Z→A"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:513
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:821
+msgid "System Font"
+msgstr "Sistem Yazı Tipi"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:707
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1440
+msgid "Toggle 16:9 Single-Slide Presentation Mode"
+msgstr "16:9 Tek Slayt Sunum Modunu Aç/Kapat"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1525
+msgid "Toggle Between Evaluated Values and Formulas"
+msgstr "Hesaplanan Değerler ile Formüller Arasında Geçiş Yap"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:355
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1046
+msgid "Toggle Heading Outline Sidebar"
+msgstr "Başlık Anahattı Kenar Çubuğunu Aç/Kapat"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:700
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1437
+msgid "Toggle Slide Outline Sidebar"
+msgstr "Slayt Anahattı Kenar Çubuğunu Aç/Kapat"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:714
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1443
+#: src/atbcmder/ui/universal_viewer/document_panel.py:362
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1049
+msgid "Toggle macOS QuickLook High-Fidelity Preview"
+msgstr "macOS Hızlı Bakış Yüksek Kaliteli Önizlemeyi Aç/Kapat"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1199
+msgid "Unable to display embedded Keynote preview."
+msgstr "Gömülü Keynote önizlemesi görüntülenemiyor."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
+msgid "Unable to display embedded Numbers preview."
+msgstr "Gömülü Numbers önizlemesi görüntülenemiyor."
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:768
+msgid "Unable to display embedded Pages preview."
+msgstr "Gömülü Pages önizlemesi görüntülenemiyor."
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1563
+msgid "Unable to load chapter."
+msgstr "Bölüm yüklenemedi."
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:332
+msgid "Unable to render preview image."
+msgstr "Önizleme görüntüsü işlenemedi."
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:538
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:828
+msgid "Wide"
+msgstr "Geniş"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:201
+msgid "macOS QuickLook (qlmanage) is not available."
+msgstr "macOS Hızlı Bakış (qlmanage) kullanılamıyor."
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
+#: src/atbcmder/ui/universal_viewer/document_panel.py:629
+msgid "macOS QuickLook preview is not available in this environment."
+msgstr "macOS Hızlı Bakış önizlemesi bu ortamda kullanılamıyor."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:802
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1172
+msgid "%d glyphs"
+msgstr "%d glif"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:602
+msgid "(No plain text content)"
+msgstr "(Düz metin içeriği yok)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:824
+msgid ""
+"Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent"
+": %.1f"
+msgstr "İlerleme: %.1f px • Sınırlar: %.1f×%.1f px • Üst Çıkıntı: %.1f • Alt Çıkıntı: %.1f"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:899
+msgid "Ascent / Descent / Line Gap"
+msgstr "Üst Çıkıntı / Alt Çıkıntı / Satır Boşluğu"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:901
+msgid "Bounding Box"
+msgstr "Sınırlayıcı Kutu"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:635
+msgid "Cc:"
+msgstr "Bilgi:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:459
+#: src/atbcmder/ui/universal_viewer/font_panel.py:763
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1118
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1169
+msgid "Click a glyph to inspect metrics and copy"
+msgstr "Ölçümleri incelemek ve kopyalamak için bir glife tıklayın"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
+msgid "Code"
+msgstr "Kod"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:880
+msgid "Collection Faces"
+msgstr "Koleksiyon Yazı Yüzleri"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:869
+msgid "Container Format"
+msgstr "Kapsayıcı Biçimi"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:849
+msgid "Copied: %s"
+msgstr "Kopyalandı: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:467
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1162
+msgid "Copy Char"
+msgstr "Karakteri Kopyala"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:471
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1163
+msgid "Copy Codepoint"
+msgstr "Kod Noktasını Kopyala"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:913
+msgid "Copyright"
+msgstr "Telif Hakkı"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:889
+msgid "Could not preview attachment: %s"
+msgstr "Ek önizlenemedi: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:909
+msgid "Designer"
+msgstr "Tasarımcı"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:335
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1140
+msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
+msgstr "Eksik glifleri göstermek için sistem yazı tipi yedeğini (NoFontMerging) devre dışı bırak"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:76
+msgid "Discretionary Ligatures (dlig)"
+msgstr "İsteğe Bağlı Bitişik Harfler (dlig)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:762
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1003
+msgid "Email file is too large to render (%s)."
+msgstr "E-posta dosyası işlenemeyecek kadar büyük (%s)."
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
+msgid "Export .html"
+msgstr ".html Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
+msgid "Export .py"
+msgstr ".py Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
+msgid "Export Notebook as HTML"
+msgstr "Notebook'u HTML Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
+msgid "Export Notebook as Python Script"
+msgstr "Notebook'u Python Betiği Olarak Dışa Aktar"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
+msgid "Export notebook as a Python script (.py)"
+msgstr "Notebook'u Python betiği (.py) olarak dışa aktar"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
+msgid "Export notebook as a standalone HTML document (.html)"
+msgstr "Notebook'u bağımsız HTML belgesi (.html) olarak dışa aktar"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Exported"
+msgstr "Dışa Aktarıldı"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
+msgid "Failed to export notebook: %s"
+msgstr "Notebook dışa aktarılamadı: %s"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:870
+msgid "Failed to save attachments: %s"
+msgstr "Ekler kaydedilemedi: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:872
+msgid "Families"
+msgstr "Aileler"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:882
+msgid "Family"
+msgstr "Aile"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:317
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1136
+msgid "Family:"
+msgstr "Aile:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:422
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1158
+msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
+msgstr "Glifleri karaktere, U+XXXX veya Unicode adına göre filtrele..."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:892
+msgid "Font Revision"
+msgstr "Yazı Tipi Sürümü"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1030
+msgid "Font file is too large to load (%s)."
+msgstr "Yazı tipi dosyası yüklenemeyecek kadar büyük (%s)."
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:272
+#: src/atbcmder/ui/universal_viewer/email_panel.py:982
+msgid "Force a light paper background for HTML emails in dark mode"
+msgstr "Koyu modda HTML e-postaları için açık kağıt arka planını zorla"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:886
+msgid "Full Name"
+msgstr "Tam Ad"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:894
+msgid "Glyph Count"
+msgstr "Glif Sayısı"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:476
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1154
+msgid "Glyphs"
+msgstr "Glifler"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:253
+#: src/atbcmder/ui/universal_viewer/email_panel.py:978
+msgid "HTML"
+msgstr "HTML"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
+msgid "HTML Files (*.html *.htm)"
+msgstr "HTML Dosyaları (*.html *.htm)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:80
+msgid "Kerning (kern)"
+msgstr "Karakter Aralığı (kern)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:268
+#: src/atbcmder/ui/universal_viewer/email_panel.py:981
+msgid "Light Paper"
+msgstr "Açık Kağıt"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:769
+msgid "Loading email…"
+msgstr "E-posta yükleniyor…"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
+msgid "Loading notebook…"
+msgstr "Notebook yükleniyor…"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:911
+msgid "Manufacturer"
+msgstr "Üretici"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:331
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1138
+msgid "No Fallback"
+msgstr "Yedek Yok"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Notebook exported successfully."
+msgstr "Notebook başarıyla dışa aktarıldı."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:917
+msgid "OpenType Tables"
+msgstr "OpenType Tabloları"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:340
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1142
+msgid "OpenType:"
+msgstr "OpenType Özellikleri:"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
+msgid "Outputs"
+msgstr "Çıktılar"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:888
+msgid "PostScript Name"
+msgstr "PostScript Adı"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:691
+#: src/atbcmder/ui/universal_viewer/email_panel.py:992
+msgid "Preview attachment '%s'"
+msgstr "'%s' ekini önizle"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
+msgid "Python Files (*.py)"
+msgstr "Python Dosyaları (*.py)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:641
+msgid "Reply-To:"
+msgstr "Yanıt Adresi:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:386
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1150
+msgid "Reset Axes"
+msgstr "Eksenleri Sıfırla"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:878
+msgid "SFNT Format"
+msgstr "SFNT Biçimi"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:858
+msgid "Save All Attachments"
+msgstr "Tüm Ekleri Kaydet"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:300
+#: src/atbcmder/ui/universal_viewer/email_panel.py:986
+msgid "Save All..."
+msgstr "Tümünü Kaydet..."
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:697
+#: src/atbcmder/ui/universal_viewer/email_panel.py:993
+msgid "Save attachment '%s'"
+msgstr "'%s' ekini kaydet"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:866
+msgid "Saved %d attachment(s) successfully."
+msgstr "%d ek başarıyla kaydedildi."
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
+msgid "Show or hide code cell inputs"
+msgstr "Kod hücresi girdilerini göster veya gizle"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
+msgid "Show or hide code cell outputs"
+msgstr "Kod hücresi çıktılarını göster veya gizle"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
+msgid "Show or hide the cell outline sidebar"
+msgstr "Hücre anahattı kenar çubuğunu göster veya gizle"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:79
+msgid "Slashed Zero (zero)"
+msgstr "Çizgili Sıfır (zero)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:77
+msgid "Small Caps (smcp)"
+msgstr "Küçük Büyük Harfler (smcp)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:75
+msgid "Standard Ligatures (liga)"
+msgstr "Standart Bitişik Harfler (liga)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:324
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1137
+msgid "Style:"
+msgstr "Stil:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:874
+msgid "Styles"
+msgstr "Stiller"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:884
+msgid "Subfamily"
+msgstr "Alt Aile"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:78
+msgid "Tabular Figures (tnum)"
+msgstr "Tablo Rakamları (tnum)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:896
+msgid "Unicode Codepoints"
+msgstr "Unicode Kod Noktaları"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:898
+msgid "Units per EM"
+msgstr "EM Başına Birim"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:810
+msgid "Unnamed"
+msgstr "Adsız"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:383
+#: src/atbcmder/ui/universal_viewer/font_panel.py:907
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1149
+msgid "Variable Axes"
+msgstr "Değişken Eksenler"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1032
+msgid ""
+"WOFF2 preview requires optional 'fonttools' and 'brotli' package"
+"s (pip install fonttools brotli)."
+msgstr "WOFF2 önizlemesi için isteğe bağlı 'fonttools' ve 'brotli' paketleri gereklidir (pip install fonttools brotli)."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:410
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1153
+msgid "Waterfall"
+msgstr "Şelale Görünümü"

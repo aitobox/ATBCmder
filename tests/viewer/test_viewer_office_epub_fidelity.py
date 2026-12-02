@@ -351,3 +351,83 @@ def test_legacy_ppt_text_atoms_decode_utf16():
     raw = (b"junk" + struct.pack("<HHI", 0, 0x0FA0, len(chars)) + chars
            + struct.pack("<HHI", 0, 0x0FA8, 5) + b"Hello")
     assert extract_ppt_text_atoms(raw) == ["季度总结 Q3", "Hello"]
+
+
+def test_qlmanage_runnable_cleans_up_temp_dir_when_cancelled(tmp_path, monkeypatch):
+    import threading
+    from atbcmder.ui.universal_viewer import iwork_quicklook as iq
+
+    created_dir = tmp_path / "ql_out"
+    created_dir.mkdir()
+    preview_file = created_dir / "preview.png"
+    preview_file.write_bytes(b"\x89PNG\r\n\x1a\n")
+
+    cancel = threading.Event()
+
+    def _fake_run(filepath: str, *, size: int = 1600):
+        # Simulate cancellation arriving while qlmanage is running.
+        cancel.set()
+        return str(preview_file), str(created_dir), None
+
+    monkeypatch.setattr(iq, "run_qlmanage_preview", _fake_run)
+    emitted: list[tuple] = []
+    job = iq.QlmanageRunnable("sample.docx", 1, cancel=cancel)
+    job.signals.finished.connect(lambda *args: emitted.append(args))
+    job.run()
+
+    assert not created_dir.exists()
+    assert emitted == []
+
+
+def test_workbook_load_runnable_closes_handles_when_cancelled(tmp_path, monkeypatch):
+    import threading
+    from atbcmder.ui.universal_viewer import spreadsheet_helpers as sh
+
+    closed: list[str] = []
+
+    class _FakeWb:
+        def __init__(self, tag: str) -> None:
+            self._tag = tag
+
+        def close(self) -> None:
+            closed.append(self._tag)
+
+    cancel = threading.Event()
+    calls = 0
+
+    def _fake_load(_path: str, *, read_only: bool = True, data_only: bool = True):
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            cancel.set()
+        return _FakeWb("values" if data_only else "formulas")
+
+    import openpyxl
+    monkeypatch.setattr(openpyxl, "load_workbook", _fake_load)
+
+    emitted: list[tuple] = []
+    job = sh.WorkbookLoadRunnable(str(tmp_path / "book.xlsx"), ".xlsx", 1, cancel=cancel)
+    job.signals.finished.connect(lambda *args: emitted.append(args))
+    job.run()
+
+    assert set(closed) == {"values", "formulas"}
+    assert emitted == []
+
+
+def test_document_panel_reconnects_theme_after_cleanup_reload(tmp_path, qtbot):
+    from docx import Document
+    from atbcmder.ui.universal_viewer.document_panel import DocumentPanel
+
+    path = tmp_path / "theme_reload.docx"
+    doc = Document()
+    doc.add_paragraph("Hello")
+    doc.save(path)
+
+    panel = DocumentPanel()
+    qtbot.addWidget(panel)
+    assert panel._theme_connected is True
+    panel.cleanup()
+    assert panel._theme_connected is False
+    panel.load(str(path), async_load=False)
+    assert panel._theme_connected is True
+    panel.cleanup()

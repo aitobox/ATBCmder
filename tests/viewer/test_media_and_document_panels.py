@@ -740,10 +740,10 @@ def test_p1_132_pdf_panel_password_remember_zoom_restore_and_rotation(
     assert panel.view.zoomMode() == QPdfView.ZoomMode.Custom
     assert panel.view.zoomFactor() == pytest.approx(1.75, abs=0.05)
 
-    # 3. Rotation button is hidden & disabled when unsupported
-    assert panel._rotation_supported is False
-    assert panel.rotate_btn.isHidden()
-    assert not panel.rotate_btn.isEnabled()
+    # 3. Rotation button is enabled and rotates via DPR-aware rendered page view
+    assert panel._rotation_supported is True
+    assert panel.rotate_btn.isEnabled()
+    assert panel.rotate_ccw_btn.isEnabled()
 
     _SESSION_PASSWORDS.clear()
     panel.cleanup()

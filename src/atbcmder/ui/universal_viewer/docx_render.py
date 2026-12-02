@@ -95,6 +95,75 @@ class DocxRenderer:
         self.max_image_width = max(64, max_image_width)
         self._image_cache: dict[str, Optional[tuple[str, int]]] = {}
         self._num_formats: dict[tuple[str, int], str] = self._read_numbering()
+        self._footnotes: dict[str, str] = self._read_footnotes()
+        self._used_footnotes: list[tuple[int, str]] = []
+        self._footnote_numbers: dict[str, int] = {}
+
+    # -- footnotes ---------------------------------------------------------
+
+    def _read_footnotes(self) -> dict[str, str]:
+        """Parse ``word/footnotes.xml`` if present in the DOCX OPC package."""
+        notes: dict[str, str] = {}
+        part = getattr(self.doc, "part", None)
+        if part is None:
+            return notes
+
+        fn_blob: Optional[bytes] = None
+        # Check direct relationships first
+        rels = getattr(part, "rels", None)
+        if rels:
+            for rel in rels.values():
+                if getattr(rel, "is_external", False):
+                    continue
+                reltype = (getattr(rel, "reltype", "") or "").lower()
+                if "footnotes" in reltype:
+                    target = getattr(rel, "target_part", None)
+                    blob = getattr(target, "blob", None)
+                    if blob:
+                        fn_blob = bytes(blob)
+                        break
+
+        # Fallback: scan package parts for /word/footnotes.xml
+        if fn_blob is None:
+            pkg = getattr(part, "package", None)
+            for p in getattr(pkg, "parts", []) or []:
+                if str(getattr(p, "partname", "")).lower().endswith("/footnotes.xml"):
+                    blob = getattr(p, "blob", None)
+                    if blob:
+                        fn_blob = bytes(blob)
+                        break
+
+        if not fn_blob:
+            return notes
+
+        import defusedxml.ElementTree as ET
+        try:
+            root = ET.fromstring(fn_blob)
+        except Exception:  # malformed footnotes.xml; render document without footnotes
+            return notes
+
+        for fn in root.findall(f"{_W}footnote"):
+            fn_id = fn.get(f"{_W}id")
+            fn_type = (fn.get(f"{_W}type") or "").lower()
+            if not fn_id or fn_type in ("separator", "continuationseparator"):
+                continue
+            texts = [t.text for t in fn.iter(f"{_W}t") if t.text]
+            joined = "".join(texts).strip()
+            if joined:
+                notes[fn_id] = joined
+        return notes
+
+    def _register_footnote_ref(self, fn_id: str) -> str:
+        """Register a footnote reference and return its linked superscript HTML."""
+        if fn_id not in self._footnotes:
+            return ""
+        if fn_id not in self._footnote_numbers:
+            num = len(self._used_footnotes) + 1
+            self._footnote_numbers[fn_id] = num
+            self._used_footnotes.append((num, fn_id))
+        num = self._footnote_numbers[fn_id]
+        safe_id = html.escape(fn_id, quote=True)
+        return f'<sup class="footnote-ref"><a name="fnref_{safe_id}"></a><a href="#fn_{safe_id}">[{num}]</a></sup>'
 
     # -- numbering ---------------------------------------------------------
 
@@ -216,6 +285,12 @@ class DocxRenderer:
             if any(mono in font for mono in _MONO_FONTS):
                 escaped = f"<code>{escaped}</code>"
             parts.append(escaped)
+        for fn_ref in run_elem.findall(f"{_W}footnoteReference"):
+            fn_id = fn_ref.get(f"{_W}id")
+            if fn_id:
+                ref_html = self._register_footnote_ref(fn_id)
+                if ref_html:
+                    parts.append(ref_html)
         parts.extend(self._image_tags(run_elem))
         return "".join(parts), page_break
 
@@ -293,23 +368,91 @@ class DocxRenderer:
             state.finish_page()
 
     def _render_table(self, tbl_elem: Any, state: _State) -> None:
+        """Render a DOCX table honoring both horizontal (gridSpan) and vertical (vMerge) cell merges."""
         state.flush_list()
-        rows: list[str] = ["<table>"]
-        for r_idx, tr_elem in enumerate(tbl_elem.findall(f"{_W}tr")):
+        tr_elems = tbl_elem.findall(f"{_W}tr")
+        if not tr_elems:
+            return
+
+        # Pre-pass: build cell descriptors with accurate rowspan and colspan.
+        grid_rows: list[list[dict[str, Any]]] = []
+        active_vmerge: dict[int, dict[str, Any]] = {}
+
+        for r_idx, tr_elem in enumerate(tr_elems):
             cell_tag = "th" if r_idx == 0 else "td"
-            cells: list[str] = []
+            row_cells: list[dict[str, Any]] = []
+            col_cursor = 0
             for tc in tr_elem.findall(f"{_W}tc"):
-                span = tc.find(f"{_W}tcPr/{_W}gridSpan")
-                colspan = f' colspan="{span.get(f"{_W}val")}"' if span is not None else ""
+                tc_pr = tc.find(f"{_W}tcPr")
+                span_el = tc_pr.find(f"{_W}gridSpan") if tc_pr is not None else None
+                try:
+                    colspan = max(1, int(span_el.get(f"{_W}val", "1"))) if span_el is not None else 1
+                except ValueError:
+                    colspan = 1
+
+                vmerge_el = tc_pr.find(f"{_W}vMerge") if tc_pr is not None else None
+                vmerge_val = (vmerge_el.get(f"{_W}val", "") or "").lower() if vmerge_el is not None else None
+
                 content = "".join(
                     f"<p>{self._paragraph_html(p, state)[0]}</p>" for p in tc.findall(f"{_W}p")
                 )
-                cells.append(f"<{cell_tag}{colspan}>{content}</{cell_tag}>")
-            rows.append("<tr>" + "".join(cells) + "</tr>")
-        rows.append("</table>")
-        state.items.append("".join(rows))
+
+                if vmerge_el is not None and vmerge_val != "restart":
+                    # Continue vertical merge from the originating cell above
+                    origin = active_vmerge.get(col_cursor)
+                    if origin is not None:
+                        origin["rowspan"] += 1
+                        col_cursor += colspan
+                        continue
+                    # Orphan continue cell without restart above: render normally
+
+                cell_desc: dict[str, Any] = {
+                    "tag": cell_tag,
+                    "colspan": colspan,
+                    "rowspan": 1,
+                    "content": content,
+                }
+                row_cells.append(cell_desc)
+
+                if vmerge_el is not None and vmerge_val == "restart":
+                    for c in range(col_cursor, col_cursor + colspan):
+                        active_vmerge[c] = cell_desc
+                else:
+                    for c in range(col_cursor, col_cursor + colspan):
+                        active_vmerge.pop(c, None)
+
+                col_cursor += colspan
+            grid_rows.append(row_cells)
+
+        rows_html: list[str] = ["<table>"]
+        for row_cells in grid_rows:
+            cells_html: list[str] = []
+            for cell in row_cells:
+                attrs = ""
+                if cell["colspan"] > 1:
+                    attrs += f' colspan="{cell["colspan"]}"'
+                if cell["rowspan"] > 1:
+                    attrs += f' rowspan="{cell["rowspan"]}"'
+                cells_html.append(f'<{cell["tag"]}{attrs}>{cell["content"]}</{cell["tag"]}>')
+            rows_html.append("<tr>" + "".join(cells_html) + "</tr>")
+        rows_html.append("</table>")
+        state.items.append("".join(rows_html))
         if state.chars >= PAGE_CHARS:
             state.finish_page()
+
+    def _render_footnotes_section(self) -> str:
+        """Render all referenced footnotes as a linked section at the end of the document."""
+        if not self._used_footnotes:
+            return ""
+        items: list[str] = []
+        for _num, fn_id in self._used_footnotes:
+            text = html.escape(self._footnotes.get(fn_id, ""))
+            safe_id = html.escape(fn_id, quote=True)
+            items.append(
+                f'<li><a name="fn_{safe_id}"></a>'
+                f'{text} <a href="#fnref_{safe_id}" class="footnote-back">↩</a></li>'
+            )
+        return '<div class="doc-footnotes"><hr/><ol>' + "".join(items) + "</ol></div>"
 
     def render(self) -> tuple[list[str], int]:
         state = _State()
@@ -319,19 +462,21 @@ class DocxRenderer:
                 self._render_paragraph(elem, state)
             elif name == "tbl":
                 self._render_table(elem, state)
+        fn_html = self._render_footnotes_section()
+        if fn_html:
+            state.flush_list()
+            state.items.append(fn_html)
         state.finish_page()
         return state.pages, state.words
 
 
 def _wrap_block(inner: str, style_name: str) -> str:
-    if "heading 1" in style_name:
-        return f"<h2>{inner}</h2>"
-    if "heading 2" in style_name:
-        return f"<h3>{inner}</h3>"
-    if "heading 3" in style_name:
-        return f"<h4>{inner}</h4>"
     if style_name == "title":
         return f"<h1>{inner}</h1>"
+    match = re.search(r"heading\s*([1-6])", style_name)
+    if match:
+        lvl = min(6, int(match.group(1)) + 1)
+        return f"<h{lvl}>{inner}</h{lvl}>"
     if "quote" in style_name:
         return f"<blockquote><p>{inner}</p></blockquote>"
     if "code" in style_name or "macro" in style_name:
@@ -344,3 +489,37 @@ def _rel_id(elem: Any) -> Optional[str]:
         if key.endswith("}embed") or key.endswith("}id") or key in ("embed", "id"):
             return str(value)
     return None
+
+
+_HEADING_TAG_RE = re.compile(r"<(h([1-6]))(\b[^>]*)>(.*?)</\1>", re.IGNORECASE | re.DOTALL)
+_STRIP_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def extract_and_anchor_headings(
+    pages: list[str],
+) -> tuple[list[str], list[tuple[int, str, str]]]:
+    """Inject ``<a name="doc_heading_N"></a>`` before each H1–H6 and return heading outline.
+
+    Returns ``(anchored_pages, headings)`` where each heading entry is
+    ``(level: int 1..6, plain_text: str, anchor_name: str)``.
+    """
+    headings: list[tuple[int, str, str]] = []
+    anchored_pages: list[str] = []
+
+    def _replace(match: re.Match[str]) -> str:
+        tag = match.group(1)
+        level = int(match.group(2))
+        attrs = match.group(3)
+        inner = match.group(4)
+        plain = html.unescape(_STRIP_TAG_RE.sub("", inner)).strip()
+        if not plain:
+            return match.group(0)
+        anchor = f"doc_heading_{len(headings)}"
+        headings.append((level, plain, anchor))
+        # Place the anchor at the end of the heading so Qt's rich-text engine
+        # does not split the first character of the heading into its own span.
+        return f'<{tag}{attrs}>{inner}<a name="{anchor}"></a></{tag}>'
+
+    for page_html in pages:
+        anchored_pages.append(_HEADING_TAG_RE.sub(_replace, page_html))
+    return anchored_pages, headings

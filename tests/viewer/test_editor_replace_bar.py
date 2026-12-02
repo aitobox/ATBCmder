@@ -188,3 +188,38 @@ def test_invalid_regex_is_reported_in_match_counter(qtbot) -> None:
     win.replace_bar.search_text = "a"
     win._update_search_matches(move_cursor=False)
     assert win.replace_bar.match_label.toolTip() == ""
+
+
+def test_editor_replace_bar_debounce_and_in_selection(qtbot) -> None:
+    from PySide6.QtTest import QTest
+
+    bar = EditorReplaceBar()
+    qtbot.addWidget(bar)
+    bar.show_find()
+    bar.debounce_ms = 80
+
+    debounced: list[str] = []
+    bar.search_query_debounced.connect(debounced.append)
+
+    # Interactive typing debounces instead of emitting on every keystroke
+    QTest.keyClicks(bar.search_input, "abc")
+    assert debounced == []
+    assert bar._search_debounce_timer.isActive() is True
+
+    qtbot.waitUntil(lambda: debounced == ["abc"], timeout=1000)
+    assert debounced == ["abc"]
+
+    # Pressing Enter flushes pending debounced search immediately
+    debounced.clear()
+    QTest.keyClicks(bar.search_input, "d")
+    assert debounced == []
+    with qtbot.waitSignal(bar.find_next_requested):
+        qtbot.keyClick(bar.search_input, Qt.Key.Key_Return)
+    assert debounced == ["abcd"]
+
+    # In Selection checkbox property and signal
+    assert bar.in_selection is False
+    with qtbot.waitSignal(bar.in_selection_changed) as blocker:
+        bar.in_selection_checkbox.setChecked(True)
+    assert blocker.args == [True]
+    assert bar.in_selection is True

@@ -168,7 +168,8 @@ class _Sanitizer(HTMLParser):
                 value = safe
             parts.append(f'{name}="{html.escape(value, quote=True)}"')
         if tag == "input":
-            parts.append('disabled="disabled"')
+            if not any(part.startswith("disabled=") for part in parts[1:]):
+                parts.append('disabled="disabled"')
         self.out.append("<" + " ".join(parts) + (" />" if tag in _VOID_TAGS else ">"))
 
     def handle_endtag(self, tag: str) -> None:

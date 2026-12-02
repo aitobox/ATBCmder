@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import Callable, Optional
 
-from PySide6.QtCore import Qt, QSize, Signal
+from PySide6.QtCore import QEvent, Qt, QSize, Signal
 from PySide6.QtGui import QAction, QActionGroup, QKeyEvent, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractSpinBox,
@@ -25,7 +25,7 @@ from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
 from ..overflow_toolbar import OverflowController
-from ..window_geometry import restore_window_geometry, save_window_geometry
+from ..window_geometry import clamp_window_to_screen, restore_window_geometry, save_window_geometry
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .file_navigator import ViewerFileNavigator, normalize_viewer_path, prefetch_file_head
 from .panel_factory import panel_class_for_file
@@ -82,6 +82,7 @@ class UniversalViewerDialog(QMainWindow):
     """
 
     closed = Signal()
+    browse_archive_requested = Signal(str)
 
     def __init__(
         self,
@@ -89,7 +90,7 @@ class UniversalViewerDialog(QMainWindow):
         parent: Optional[QWidget] = None,
         file_list: Optional[list[str]] = None,
     ) -> None:
-        super().__init__(parent, Qt.WindowType.Window)
+        super().__init__(parent, Qt.WindowType.Window | Qt.WindowType.WindowFullscreenButtonHint)
         from ...core.config import Config
         cfg = Config()
         self.filepath: str = normalize_viewer_path(filepath)
@@ -100,7 +101,8 @@ class UniversalViewerDialog(QMainWindow):
         self._panel_actions: list[QAction] = []
 
         self.resize(800, 600)
-        restore_window_geometry(self, GEOMETRY_SECTION)
+        if not restore_window_geometry(self, GEOMETRY_SECTION):
+            clamp_window_to_screen(self)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         # Central widget + layout
@@ -378,8 +380,28 @@ class UniversalViewerDialog(QMainWindow):
         return panel_class_for_file(filepath)
 
     def _connect_panel(self, panel: BaseViewerPanel) -> None:
+        panel.request_prev_file.connect(self.navigate_prev_file)
         panel.request_next_file.connect(self.navigate_next_file)
         panel.chrome_visibility_requested.connect(self._on_chrome_visibility_requested)
+        browse_sig = getattr(panel, "browse_archive_requested", None)
+        if browse_sig is not None:
+            browse_sig.connect(self._on_browse_archive_requested)
+
+    def _on_browse_archive_requested(self, vfs_uri: str) -> None:
+        """Forward archive VFS navigation to the parent MainWindow's active panel if available."""
+        self.browse_archive_requested.emit(vfs_uri)
+        owner = self.parent()
+        active_panel = getattr(owner, "active_panel", None) if owner is not None else None
+        if active_panel is None:
+            return
+        current_model = active_panel.current_model() if callable(getattr(active_panel, "current_model", None)) else None
+        if current_model is not None and callable(getattr(current_model, "navigate_to", None)):
+            current_model.navigate_to(vfs_uri)
+            if callable(getattr(owner, "raise_", None)):
+                owner.raise_()
+                owner.activateWindow()
+        elif callable(getattr(active_panel, "navigate_to", None)):
+            active_panel.navigate_to(vfs_uri)
 
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
         """Instantiate the viewer panel for the current file (*ext* kept for overrides)."""
@@ -468,7 +490,7 @@ class UniversalViewerDialog(QMainWindow):
         self._install_panel_actions(panel)
         self._prune_separators()
         self._toolbar_overflow.refresh()
-        if not self.isFullScreen():
+        if not self.isFullScreen() or panel is None or not panel.supports(ViewerCapabilities.FULLSCREEN_AUTO_HIDE):
             self.toolbar.show()
 
     def _on_chrome_visibility_requested(self, visible: bool) -> None:
@@ -549,6 +571,8 @@ class UniversalViewerDialog(QMainWindow):
 
         panel = self._load_into(panel)
         self._sync_mode_actions()
+        if self.isVisible():
+            panel.focus_content()
 
     def _reset_panel_search_state(self, panel: Optional[QWidget]) -> None:
         """Reset and hide any search bar or filter field on the panel when switching files."""
@@ -598,9 +622,55 @@ class UniversalViewerDialog(QMainWindow):
         from ..accessibility import apply_accessibility
         apply_accessibility(self)
 
+    def _ensure_independent_fullscreen_window(self) -> None:
+        """Detach transient/child NSWindow linkage so macOS enters true fullscreen Space.
+
+        Keeping the Qt QObject parent preserves ownership/lookup, while clearing
+        the QWindow transientParent and enabling
+        ``NSWindowCollectionBehaviorFullScreenPrimary`` lets macOS present this
+        window edge-to-edge without stuck titlebar, menu bar, or dock chrome.
+        """
+        handle = self.windowHandle()
+        if handle is not None and handle.transientParent() is not None:
+            handle.setTransientParent(None)
+
+        if not _MAC:
+            return
+        from PySide6.QtGui import QGuiApplication
+
+        app = QGuiApplication.instance()
+        if app is None or app.platformName() != "cocoa":
+            return
+        try:
+            win_id = int(self.winId())
+            if win_id <= 4096:
+                return
+            import AppKit
+            import objc
+
+            ns_view = objc.objc_object(c_void_p=win_id)
+            ns_win = ns_view.window()
+            if ns_win is None:
+                return
+            parent_win = ns_win.parentWindow()
+            if parent_win is not None:
+                parent_win.removeChildWindow_(ns_win)
+            primary = int(getattr(AppKit, "NSWindowCollectionBehaviorFullScreenPrimary", 1 << 7))
+            auxiliary = int(getattr(AppKit, "NSWindowCollectionBehaviorFullScreenAuxiliary", 1 << 8))
+            behavior = (int(ns_win.collectionBehavior()) & ~auxiliary) | primary
+            ns_win.setCollectionBehavior_(behavior)
+        except Exception as exc:  # Best-effort native macOS hint; never block fullscreen.
+            _log.debug("macOS fullscreen collectionBehavior setup skipped: %s", exc)
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.WindowStateChange and not self.isFullScreen():
+            self.toolbar.show()
+
     def showEvent(self, event) -> None:
         """Trigger file loading when the window is shown if not yet loaded."""
         super().showEvent(event)
+        self._ensure_independent_fullscreen_window()
         self._apply_panel_accessibility()
         panel = self._current_panel()
         if panel is not None and not panel.is_loaded:
@@ -708,6 +778,7 @@ class UniversalViewerDialog(QMainWindow):
         if self.isFullScreen():
             self.showNormal()
         else:
+            self._ensure_independent_fullscreen_window()
             self.showFullScreen()
 
     def _setup_shortcuts(self) -> None:

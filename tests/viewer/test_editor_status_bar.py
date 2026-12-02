@@ -147,7 +147,65 @@ def test_editor_status_bar_retranslate(qtbot):
     bar.show()
 
     bar.set_dirty(True)
+    bar.set_read_only(True)
     bar.retranslate_ui()
     assert bar.pos_label.text() != ""
     assert bar.dirty_label.isVisible() is True
+    assert bar.readonly_label.isVisible() is True
     assert bar.pos_label.toolTip() != ""
+    assert bar.language_btn.toolTip() != ""
+    assert bar.indent_btn.toolTip() != ""
+
+
+def test_editor_status_bar_language_and_indent_menus(qtbot):
+    bar = EditorStatusBar()
+    qtbot.addWidget(bar)
+    bar.show()
+
+    # Language switcher
+    lang_actions = {a.data(): a for a in bar.language_menu.actions() if not a.isSeparator()}
+    assert "auto" in lang_actions
+    assert "text" in lang_actions
+    assert "python" in lang_actions
+
+    with qtbot.waitSignal(bar.language_changed) as blocker:
+        lang_actions["python"].trigger()
+    assert blocker.args == ["python"]
+    assert "Python" in bar.language_btn.text()
+    assert bar.current_language == "python"
+
+    with qtbot.waitSignal(bar.language_changed) as blocker:
+        lang_actions["text"].trigger()
+    assert blocker.args == ["text"]
+    assert "Plain Text" in bar.language_btn.text()
+
+    with qtbot.waitSignal(bar.language_changed) as blocker:
+        lang_actions["auto"].trigger()
+    assert blocker.args == ["auto"]
+
+    # Indent switcher (Spaces vs Tabs and width 2/4/8)
+    assert bar.indent_use_spaces is True
+    assert bar.indent_width == 4
+    assert "Spaces: 4" in bar.indent_btn.text()
+
+    with qtbot.waitSignal(bar.indent_changed) as blocker:
+        bar._indent_tabs_action.trigger()
+    assert blocker.args == [False, 4]
+    assert bar.indent_use_spaces is False
+    assert "Tabs: 4" in bar.indent_btn.text()
+
+    width_2_act = next(a for a, w in bar._indent_width_actions if w == 2)
+    with qtbot.waitSignal(bar.indent_changed) as blocker:
+        width_2_act.trigger()
+    assert blocker.args == [False, 2]
+    assert bar.indent_width == 2
+    assert "Tabs: 2" in bar.indent_btn.text()
+
+    # Read-only badge
+    assert bar.is_read_only is False
+    assert bar.readonly_label.isVisible() is False
+    bar.set_read_only(True)
+    assert bar.is_read_only is True
+    assert bar.readonly_label.isVisible() is True
+    bar.set_read_only(False)
+    assert bar.readonly_label.isVisible() is False

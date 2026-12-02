@@ -452,6 +452,123 @@ def test_cv_tools_unaligned_stride(qtbot, tmp_path):
     dialog.close()
 
 
+@pytest.mark.parametrize("lang", ["en", "zh_CN", "de", "fr", "ru", "bg"])
+def test_image_editor_right_panel_fits_viewport_all_tabs(qtbot, tmp_path, lang):
+    """All 5 stacked tool panels and their visible children stay within tools_scroll with zero clipping."""
+    from PySide6.QtGui import QColor, QImage
+    from PySide6.QtWidgets import QApplication, QWidget
+    from atbcmder.core.i18n import current_language, set_language
+    from atbcmder.ui.image_editor import ImageEditorDialog
+
+    img_path = tmp_path / f"panel_bounds_{lang}.png"
+    img = QImage(100, 80, QImage.Format.Format_RGB32)
+    img.fill(QColor("navy"))
+    assert img.save(str(img_path))
+
+    prev_lang = current_language()
+    try:
+        set_language(lang)
+        dialog = ImageEditorDialog(str(img_path))
+        qtbot.addWidget(dialog)
+        # Use a short height so vertical scrollbars appear and narrow the viewport.
+        dialog.resize(800, 480)
+        dialog.show()
+        QApplication.processEvents()
+
+        scroll = dialog._tools_scroll
+        for idx in range(dialog.tools_stack.count()):
+            dialog.tools_stack.setCurrentIndex(idx)
+            QApplication.processEvents()
+            page = dialog.tools_stack.widget(idx)
+            vp_w = scroll.viewport().width()
+            assert page.minimumSizeHint().width() <= vp_w, (
+                f"[{lang}] tab {idx} minHintW={page.minimumSizeHint().width()} > vp_w={vp_w}"
+            )
+            assert page.width() <= vp_w, f"[{lang}] tab {idx} width={page.width()} > vp_w={vp_w}"
+            for child in page.findChildren(QWidget):
+                if child.isVisible():
+                    right_x = child.mapTo(page, child.rect().topRight()).x() + 1
+                    assert right_x <= vp_w, (
+                        f"[{lang}] tab {idx} child {type(child).__name__} right={right_x} > vp_w={vp_w}"
+                    )
+
+        # Annotation Font combo and Size spinbox live on separate rows.
+        dialog.tools_stack.setCurrentIndex(2)
+        QApplication.processEvents()
+        assert dialog._font_size_spin.geometry().top() > dialog._font_combo.geometry().top()
+        dialog.close()
+    finally:
+        set_language(prev_lang)
+
+
+def test_restore_window_geometry_and_editor_clamped_to_screen(qtbot, tmp_path, monkeypatch):
+    """restore_window_geometry() and initial ImageEditorDialog clamp cleanly inside availableGeometry()."""
+    from types import SimpleNamespace
+    from PySide6.QtCore import QRect
+    from PySide6.QtGui import QColor, QImage
+    from PySide6.QtWidgets import QApplication, QMainWindow
+    from atbcmder.ui import window_geometry as wg
+    from atbcmder.ui.image_editor import ImageEditorDialog
+
+    avail = QRect(0, 25, 760, 540)
+    fake_screen = SimpleNamespace(availableGeometry=lambda: QRect(avail))
+    monkeypatch.setattr(wg, "_target_screen_for_window", lambda _win: fake_screen)
+
+    # 1. Save an oversized & off-screen geometry, then restore onto the smaller screen.
+    section = "test_clamp_geom"
+    src = QMainWindow()
+    qtbot.addWidget(src)
+    src.setGeometry(2400, 1800, 1600, 1200)
+    wg.save_window_geometry(src, section)
+
+    dst = QMainWindow()
+    qtbot.addWidget(dst)
+    assert wg.restore_window_geometry(dst, section) is True
+    g = dst.geometry()
+    assert g.width() <= avail.width()
+    assert g.height() <= avail.height()
+    assert g.left() >= avail.left()
+    assert g.top() >= avail.top()
+    assert g.right() <= avail.right()
+    assert g.bottom() <= avail.bottom()
+
+    # 2. Negative off-screen coordinates are also brought back inside availableGeometry().
+    src.setGeometry(-600, -300, 500, 400)
+    wg.save_window_geometry(src, section)
+    dst2 = QMainWindow()
+    qtbot.addWidget(dst2)
+    assert wg.restore_window_geometry(dst2, section) is True
+    g2 = dst2.geometry()
+    assert g2.left() >= avail.left()
+    assert g2.top() >= avail.top()
+    assert g2.right() <= avail.right()
+    assert g2.bottom() <= avail.bottom()
+
+    # 3. Initial ImageEditorDialog with no saved geometry clamps to small screen so right_panel stays visible.
+    from atbcmder.core.config import Config
+
+    Config().set("image_editor", wg.GEOMETRY_KEY, "")
+    img_path = tmp_path / "small_screen.png"
+    img = QImage(60, 60, QImage.Format.Format_RGB32)
+    img.fill(QColor("teal"))
+    assert img.save(str(img_path))
+
+    editor = ImageEditorDialog(str(img_path))
+    qtbot.addWidget(editor)
+    editor.show()
+    QApplication.processEvents()
+    eg = editor.geometry()
+    assert eg.width() <= avail.width()
+    assert eg.height() <= avail.height()
+    assert eg.left() >= avail.left()
+    assert eg.top() >= avail.top()
+    assert eg.right() <= avail.right()
+    assert eg.bottom() <= avail.bottom()
+    assert editor._right_panel.geometry().right() < editor.width()
+    assert editor.icon_strip.mapTo(editor, editor.icon_strip.rect().topRight()).x() < editor.width()
+    editor.close()
+
+
 
 
 

@@ -201,7 +201,15 @@ class VideoOsdControls(QFrame):
     speed_changed = Signal(float)
     volume_changed = Signal(int)  # 0 to 100
     mute_toggled = Signal()
-    subtitle_track_selected = Signal(int)  # index or -1 for off, -2 for load external
+    subtitle_track_selected = Signal(int)  # external index, -1 for off, -2 for load external
+    embedded_subtitle_track_selected = Signal(int)  # embedded QMediaPlayer subtitle track index
+    audio_track_selected = Signal(int)  # embedded QMediaPlayer audio track index
+    subtitle_delay_delta_requested = Signal(int)  # ms delta (e.g. -100, +100)
+    subtitle_delay_reset_requested = Signal()
+    ab_loop_set_a_requested = Signal()
+    ab_loop_set_b_requested = Signal()
+    ab_loop_clear_requested = Signal()
+    info_clicked = Signal()
     loop_mode_toggled = Signal()
     rotate_clicked = Signal()
     aspect_ratio_clicked = Signal()
@@ -213,6 +221,16 @@ class VideoOsdControls(QFrame):
         super().__init__(parent)
         self._is_playing: bool = False
         self._loop_mode: str = "initial"
+        self._ab_a_ms: Optional[int] = None
+        self._ab_b_ms: Optional[int] = None
+        self._ab_active: bool = False
+        self._audio_tracks: list[str] = []
+        self._active_audio_track: int = -1
+        self._ext_sub_tracks: list[str] = []
+        self._active_ext_sub_track: int = -1
+        self._emb_sub_tracks: list[str] = []
+        self._active_emb_sub_track: int = -1
+        self._sub_delay_ms: int = 0
         self.setObjectName("VideoOsdControls")
         # The HUD is always dark (it sits over video, like QuickTime); its accent and its
         # popup menu follow the theme.
@@ -346,11 +364,24 @@ class VideoOsdControls(QFrame):
         ctrl_row.addWidget(self.volume_slider)
         ctrl_row.addStretch()
 
-        # Advanced tools (Speed, Subtitles, Loop, Rotate, Aspect, Snapshot, Playlist, Fullscreen)
+        # Advanced tools (Speed, A-B Loop, Audio Tracks, Subtitles, Loop, Rotate, Aspect, Snapshot, Info, Playlist, Fullscreen)
         self.btn_speed = QPushButton("1x", self.ctrl_widget)
         self.btn_speed.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self._setup_speed_menu()
         ctrl_row.addWidget(self.btn_speed)
+
+        self.btn_ab_loop = QPushButton("A-B", self.ctrl_widget)
+        self.btn_ab_loop.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.ab_loop_menu = QMenu(self)
+        self.btn_ab_loop.setMenu(self.ab_loop_menu)
+        self._rebuild_ab_loop_menu()
+        ctrl_row.addWidget(self.btn_ab_loop)
+
+        self.btn_audio_tracks = icon_button("panel-audio", None)
+        self.audio_tracks_menu = QMenu(self)
+        self.btn_audio_tracks.setMenu(self.audio_tracks_menu)
+        self.update_audio_tracks_menu([], -1)
+        ctrl_row.addWidget(self.btn_audio_tracks)
 
         self.btn_subtitles = icon_button("captions", None)
         self.subtitles_menu = QMenu(self)
@@ -361,10 +392,11 @@ class VideoOsdControls(QFrame):
         self.btn_rotate = icon_button("viewer-rotate-cw", self.rotate_clicked.emit)
         self.btn_aspect = icon_button("ratio", self.aspect_ratio_clicked.emit)
         self.btn_snapshot = icon_button("camera", self.snapshot_clicked.emit)
+        self.btn_info = icon_button("document-properties", self.info_clicked.emit)
         self.btn_playlist = icon_button("list-video", self.playlist_clicked.emit)
         self.btn_fullscreen = icon_button("maximize", self.fullscreen_toggled.emit)
         for button in (self.btn_loop, self.btn_rotate, self.btn_aspect, self.btn_snapshot,
-                       self.btn_playlist, self.btn_fullscreen):
+                       self.btn_info, self.btn_playlist, self.btn_fullscreen):
             ctrl_row.addWidget(button)
 
         layout.addWidget(self.ctrl_widget)
@@ -437,23 +469,113 @@ class VideoOsdControls(QFrame):
             self.progress_slider.setValue(pos)
         self.lbl_current_time.setText(format_time_ms(pos))
 
-    def update_subtitles_menu(self, tracks: list[str], active_index: int) -> None:
-        """Populate subtitle menu options."""
+    def _rebuild_ab_loop_menu(self) -> None:
+        self.ab_loop_menu.clear()
+        act_a = self.ab_loop_menu.addAction(tr("Set Loop Point A ([)"))
+        act_a.triggered.connect(self.ab_loop_set_a_requested.emit)
+        act_b = self.ab_loop_menu.addAction(tr("Set Loop Point B (])"))
+        act_b.triggered.connect(self.ab_loop_set_b_requested.emit)
+        self.ab_loop_menu.addSeparator()
+        act_clear = self.ab_loop_menu.addAction(tr("Clear A-B Loop (\\)"))
+        act_clear.setEnabled(self._ab_a_ms is not None or self._ab_b_ms is not None)
+        act_clear.triggered.connect(self.ab_loop_clear_requested.emit)
+
+    def set_ab_loop_display(
+        self,
+        a_ms: Optional[int],
+        b_ms: Optional[int],
+        active: bool,
+    ) -> None:
+        """Update the A-B loop button badge and menu enabled states."""
+        self._ab_a_ms = a_ms
+        self._ab_b_ms = b_ms
+        self._ab_active = bool(active)
+        if active and a_ms is not None and b_ms is not None:
+            self.btn_ab_loop.setText(f"A-B {format_time_ms(a_ms)}-{format_time_ms(b_ms)}")
+            self.btn_ab_loop.setStyleSheet(
+                "background-color: rgba(10, 132, 255, 0.45); border-color: rgba(10, 132, 255, 0.85);"
+            )
+        elif a_ms is not None:
+            self.btn_ab_loop.setText(f"A:{format_time_ms(a_ms)}")
+            self.btn_ab_loop.setStyleSheet(
+                "background-color: rgba(255, 159, 10, 0.35); border-color: rgba(255, 159, 10, 0.75);"
+            )
+        else:
+            self.btn_ab_loop.setText("A-B")
+            self.btn_ab_loop.setStyleSheet("")
+        self._rebuild_ab_loop_menu()
+
+    def update_audio_tracks_menu(self, tracks: list[str], active_index: int) -> None:
+        """Populate embedded audio track menu."""
+        self._audio_tracks = list(tracks)
+        self._active_audio_track = active_index
+        self.audio_tracks_menu.clear()
+        if not tracks:
+            empty_act = self.audio_tracks_menu.addAction(tr("Default Audio Track"))
+            empty_act.setEnabled(False)
+            return
+        for idx, track_name in enumerate(tracks):
+            act = self.audio_tracks_menu.addAction(track_name)
+            act.setCheckable(True)
+            act.setChecked(active_index == idx)
+            act.triggered.connect(lambda checked=False, i=idx: self.audio_track_selected.emit(i))
+
+    def update_subtitles_menu(
+        self,
+        tracks: list[str],
+        active_index: int,
+        *,
+        embedded_tracks: Optional[list[str]] = None,
+        active_embedded_index: int = -1,
+        delay_ms: int = 0,
+    ) -> None:
+        """Populate subtitle menu with Off, embedded tracks, external tracks, and timing delay controls."""
+        self._ext_sub_tracks = list(tracks)
+        self._active_ext_sub_track = active_index
+        if embedded_tracks is not None:
+            self._emb_sub_tracks = list(embedded_tracks)
+            self._active_emb_sub_track = active_embedded_index
+        self._sub_delay_ms = int(delay_ms)
+
         self.subtitles_menu.clear()
 
         # Disable subtitle option
         off_act = self.subtitles_menu.addAction(tr("Off"))
         off_act.setCheckable(True)
-        off_act.setChecked(active_index == -1)
+        off_act.setChecked(active_index == -1 and self._active_emb_sub_track == -1)
         off_act.triggered.connect(lambda: self.subtitle_track_selected.emit(-1))
 
-        self.subtitles_menu.addSeparator()
+        if self._emb_sub_tracks:
+            self.subtitles_menu.addSeparator()
+            hdr = self.subtitles_menu.addAction(tr("Embedded Subtitles"))
+            hdr.setEnabled(False)
+            for idx, track_name in enumerate(self._emb_sub_tracks):
+                act = self.subtitles_menu.addAction(track_name)
+                act.setCheckable(True)
+                act.setChecked(self._active_emb_sub_track == idx)
+                act.triggered.connect(
+                    lambda checked=False, i=idx: self.embedded_subtitle_track_selected.emit(i)
+                )
 
-        for idx, track_name in enumerate(tracks):
-            act = self.subtitles_menu.addAction(track_name)
-            act.setCheckable(True)
-            act.setChecked(active_index == idx)
-            act.triggered.connect(lambda checked=False, i=idx: self.subtitle_track_selected.emit(i))
+        if tracks:
+            self.subtitles_menu.addSeparator()
+            for idx, track_name in enumerate(tracks):
+                act = self.subtitles_menu.addAction(track_name)
+                act.setCheckable(True)
+                act.setChecked(active_index == idx)
+                act.triggered.connect(lambda checked=False, i=idx: self.subtitle_track_selected.emit(i))
+
+        self.subtitles_menu.addSeparator()
+        delay_sign = f"{self._sub_delay_ms:+d}" if self._sub_delay_ms != 0 else "0"
+        delay_info = self.subtitles_menu.addAction(safe_tr("Subtitle Delay: %s ms", delay_sign))
+        delay_info.setEnabled(False)
+        earlier_act = self.subtitles_menu.addAction(tr("Subtitle Earlier -100 ms (G)"))
+        earlier_act.triggered.connect(lambda: self.subtitle_delay_delta_requested.emit(-100))
+        later_act = self.subtitles_menu.addAction(tr("Subtitle Later +100 ms (H)"))
+        later_act.triggered.connect(lambda: self.subtitle_delay_delta_requested.emit(100))
+        reset_delay_act = self.subtitles_menu.addAction(tr("Reset Subtitle Delay"))
+        reset_delay_act.setEnabled(self._sub_delay_ms != 0)
+        reset_delay_act.triggered.connect(self.subtitle_delay_reset_requested.emit)
 
         self.subtitles_menu.addSeparator()
         load_act = self.subtitles_menu.addAction(tr("Load External Subtitle..."))
@@ -468,16 +590,28 @@ class VideoOsdControls(QFrame):
             (self.btn_forward, tr("Forward 10s (Right Arrow)")),
             (self.btn_next, tr("Next Video (Page Down)")),
             (self.btn_volume, tr("Mute / Unmute (M)")),
-            (self.btn_speed, tr("Playback Speed ([ / ])")),
-            (self.btn_subtitles, tr("Subtitles (C / V)")),
+            (self.btn_speed, tr("Playback Speed (- / =)")),
+            (self.btn_ab_loop, tr("A-B Loop ([ / ] / \\)")),
+            (self.btn_audio_tracks, tr("Audio Tracks")),
+            (self.btn_subtitles, tr("Subtitles (C / V, Delay G / H)")),
             (self.btn_rotate, tr("Rotate 90° (R)")),
             (self.btn_aspect, tr("Aspect Ratio (A)")),
             (self.btn_snapshot, tr("Capture Snapshot (S)")),
+            (self.btn_info, tr("Media Information (I)")),
             (self.btn_playlist, tr("Directory Playlist")),
             (self.btn_fullscreen, fs_tip),
         ):
             button.setToolTip(tip)
             button.setAccessibleName(tip)
+        self._rebuild_ab_loop_menu()
+        self.update_audio_tracks_menu(self._audio_tracks, self._active_audio_track)
+        self.update_subtitles_menu(
+            self._ext_sub_tracks,
+            self._active_ext_sub_track,
+            embedded_tracks=self._emb_sub_tracks,
+            active_embedded_index=self._active_emb_sub_track,
+            delay_ms=self._sub_delay_ms,
+        )
         self._overflow.retranslate_ui()
         self.set_play_state(self._is_playing)
         self.set_loop_mode(self._loop_mode)

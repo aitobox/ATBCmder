@@ -137,3 +137,45 @@ def test_image_editor_dynamic_retranslation(qtbot, tmp_path):
     assert dialog._btn_flip_v.text() == "垂直翻转"
     assert dialog._btn_undo.text() == "撤销"
     assert dialog._btn_wm_clear.text() == "清除"
+
+    # Color & Tone panel + tool strip buttons retranslate live
+    assert dialog.panel_color.lbl_title.text() == "色彩与影调"
+    assert dialog.panel_color.btn_before_after.text() == "对比原图"
+    assert dialog.panel_color.btn_export.text() == "导出…"
+    assert dialog._btn_tool_color.toolTip() == "色彩与影调"
+    assert dialog._btn_exif_info.toolTip() == "EXIF 与图像元数据"
+    assert dialog._btn_export_dlg.toolTip() == "导出…"
+
+    change_language("en")
+    assert dialog.panel_color.lbl_title.text() == "Color & Tone"
+    assert dialog.panel_color.btn_before_after.text() == "Before / After"
+    assert dialog.panel_color.btn_export.text() == "Export…"
+
+
+def test_export_and_exif_dialogs_retranslate_ui(qtbot, tmp_path):
+    """Verify ImageExportDialog and ExifInspectorDialog support zh_CN and live retranslate_ui."""
+    from atbcmder.ui.image_editor_export import ExifInspectorDialog, ImageExportDialog
+
+    set_language("zh_CN")
+    img_path = tmp_path / "i18n_export.png"
+    img = QImage(64, 48, QImage.Format.Format_ARGB32)
+    img.fill(QColor("purple"))
+    img.save(str(img_path))
+
+    export_dlg = ImageExportDialog(img, source_filepath=str(img_path))
+    qtbot.addWidget(export_dlg)
+    assert export_dlg.windowTitle() == "导出图片"
+    assert export_dlg.chk_strip_metadata.text() == "清除 EXIF、GPS 与缩略图元数据"
+    assert export_dlg.btn_export.text() == "导出…"
+
+    exif_dlg = ExifInspectorDialog(str(img_path), image=img)
+    qtbot.addWidget(exif_dlg)
+    assert exif_dlg.windowTitle() == "EXIF 与图像元数据"
+
+    set_language("en")
+    export_dlg.retranslate_ui()
+    exif_dlg.retranslate_ui()
+    assert export_dlg.windowTitle() == "Export Image"
+    assert export_dlg.chk_strip_metadata.text() == "Strip EXIF, GPS & thumbnail metadata"
+    assert export_dlg.btn_export.text() == "Export…"
+    assert exif_dlg.windowTitle() == "EXIF & Image Metadata"

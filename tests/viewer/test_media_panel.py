@@ -117,14 +117,22 @@ def test_media_panel_loading_and_hotkeys(qapp):
         ev_m = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_M, Qt.KeyboardModifier.NoModifier)
         assert panel.handle_key_event(ev_m) is True
 
-        # Speed rate [ / ]
-        ev_bracket_r = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_BracketRight, Qt.KeyboardModifier.NoModifier)
-        assert panel.handle_key_event(ev_bracket_r) is True
+        # Speed rate - / = (and Shift+[ / Shift+])
+        ev_equal = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Equal, Qt.KeyboardModifier.NoModifier)
+        assert panel.handle_key_event(ev_equal) is True
         assert panel.player.playbackRate() > 1.0
 
         ev_zero = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_0, Qt.KeyboardModifier.NoModifier)
         assert panel.handle_key_event(ev_zero) is True
         assert panel.player.playbackRate() == 1.0
+
+        # A-B Loop markers [ / ] / \
+        ev_a = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_BracketLeft, Qt.KeyboardModifier.NoModifier)
+        assert panel.handle_key_event(ev_a) is True
+        assert panel.ab_loop_a_ms is not None
+        ev_clear = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Backslash, Qt.KeyboardModifier.NoModifier)
+        assert panel.handle_key_event(ev_clear) is True
+        assert panel.ab_loop_a_ms is None
 
         # Loop mode (L)
         assert panel.loop_mode == "none"

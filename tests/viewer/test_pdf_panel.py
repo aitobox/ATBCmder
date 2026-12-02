@@ -354,3 +354,180 @@ def test_pdf_keyboard_navigation_and_escape(qtbot) -> None:
     left_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Left, Qt.KeyboardModifier.NoModifier, "")
     QCoreApplication.sendEvent(panel.view, left_event)
     panel.nav.jump.assert_called_with(0, QPointF(), panel.nav.currentZoom())
+
+
+def _create_real_pdf(path: str, pages: list[str]) -> None:
+    """Create a real multi-page PDF file using Qt's native QPdfWriter."""
+    from PySide6.QtGui import QPdfWriter, QPainter, QFont
+    from PySide6.QtCore import QRect
+
+    writer = QPdfWriter(path)
+    painter = QPainter(writer)
+    painter.setFont(QFont("Helvetica", 18))
+    for i, text in enumerate(pages):
+        if i > 0:
+            writer.newPage()
+        painter.drawText(QRect(100, 100, 4000, 1000), Qt.AlignmentFlag.AlignLeft, text)
+    painter.end()
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_selection_copy_links_export_and_rotation(tmp_path, qtbot, monkeypatch) -> None:
+    from PySide6.QtCore import QRectF, QUrl
+    from PySide6.QtGui import QDesktopServices
+    from PySide6.QtWidgets import QApplication
+
+    pdf_path = tmp_path / "real.pdf"
+    _create_real_pdf(str(pdf_path), ["Hello Selection World", "Second Page Text"])
+
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+    panel.resize(640, 480)
+    panel.load(str(pdf_path))
+    assert panel.doc.pageCount() == 2
+
+    # 1. Text selection & Cmd+C copy
+    fake_sel = MagicMock()
+    fake_sel.isValid.return_value = True
+    fake_sel.text.return_value = "Hello Selection"
+    fake_sel.bounds.return_value = [QRectF(10, 10, 120, 20)]
+    monkeypatch.setattr(panel.doc, "getSelection", lambda page, p1, p2: fake_sel)
+
+    selected = panel.select_text_range(panel.view, 0, QPointF(10, 10), QPointF(130, 25))
+    assert selected == "Hello Selection"
+    assert panel.copy_selection() is True
+    assert QApplication.clipboard().text() == "Hello Selection"
+
+    # 2. Clickable links (internal page link + external https link)
+    internal_link = MagicMock()
+    internal_link.isValid.return_value = True
+    internal_link.url.return_value = QUrl()
+    internal_link.page.return_value = 1
+    internal_link.location.return_value = QPointF(0, 0)
+    internal_link.zoom.return_value = 0.0
+    monkeypatch.setattr(panel.link_model, "linkAt", lambda _pt: internal_link)
+    panel.nav.jump = MagicMock()
+    assert panel.activate_link_at(0, QPointF(20, 20)) is True
+    panel.nav.jump.assert_called_once()
+    assert panel.nav.jump.call_args[0][0] == 1
+
+    ext_link = MagicMock()
+    ext_link.isValid.return_value = True
+    ext_link.url.return_value = QUrl("https://example.com/pdf-guide")
+    ext_link.page.return_value = -1
+    monkeypatch.setattr(panel.link_model, "linkAt", lambda _pt: ext_link)
+    opened_urls: list[QUrl] = []
+    monkeypatch.setattr(QDesktopServices, "openUrl", lambda u: opened_urls.append(u) or True)
+    assert panel.activate_link_at(0, QPointF(20, 20)) is True
+    assert opened_urls == [QUrl("https://example.com/pdf-guide")]
+
+    # 3. Rotation switches to DPR-aware rotated view and back at 0°
+    panel.rotate_clockwise()
+    assert panel._rotation_angle == 90
+    assert panel.view_stack.currentWidget() is panel.rotated_scroll
+    assert not panel.rotated_left_lbl.pixmap().isNull()
+    panel.rotate_counter_clockwise()
+    assert panel._rotation_angle == 0
+    assert panel.view_stack.currentWidget() is panel.views_container
+
+    # 4. Export PNG & Export Text
+    png_out = tmp_path / "page1.png"
+    txt_out = tmp_path / "page1.txt"
+    assert panel.export_current_page_png(str(png_out)) is True
+    assert png_out.exists() and png_out.stat().st_size > 100
+    assert panel.export_current_page_text(str(txt_out)) is True
+    assert "Hello Selection World" in txt_out.read_text(encoding="utf-8")
+
+    panel.cleanup()
+
+
+@pytest.mark.skipif(not QTPDF_AVAILABLE, reason="QtPdf not installed")
+def test_pdf_dpr_dark_mode_dual_spread_lru_and_async_thumbnails(tmp_path, qtbot) -> None:
+    from atbcmder.ui.universal_viewer.pdf_helpers import (
+        compute_dual_spread,
+        invert_qimage_dpr_aware,
+        prune_pdf_state_entries,
+        print_pdf_document,
+    )
+
+    # 1. DPR-aware image inversion preserves devicePixelRatio=2.0
+    img = QImage(20, 20, QImage.Format.Format_ARGB32)
+    img.fill(0xFFFFFFFF)
+    img.setDevicePixelRatio(2.0)
+    inverted = invert_qimage_dpr_aware(img)
+    assert inverted.devicePixelRatio() == pytest.approx(2.0)
+    assert inverted.pixelColor(5, 5).red() == 0
+
+    # 2. Dual spread cover-page offset & blank trailing page
+    assert compute_dual_spread(0, 3, cover_offset=False) == (0, 1)
+    assert compute_dual_spread(2, 3, cover_offset=False) == (2, None)
+    assert compute_dual_spread(0, 3, cover_offset=True) == (0, None)
+    assert compute_dual_spread(1, 3, cover_offset=True) == (1, 2)
+    assert compute_dual_spread(3, 4, cover_offset=True) == (3, None)
+
+    pdf_path = tmp_path / "three_pages.pdf"
+    _create_real_pdf(str(pdf_path), ["Cover Page", "Page Two", "Page Three"])
+
+    panel = PdfPanel()
+    qtbot.addWidget(panel)
+    panel.resize(700, 500)
+    panel.show()
+    panel.load(str(pdf_path))
+
+    # Enable single-page + dual view + cover offset: page 0 is solo -> right slot blank
+    panel.toggle_page_mode_btn.setChecked(True)
+    panel._toggle_page_mode()
+    panel.toggle_dual_btn.setChecked(True)
+    panel._toggle_dual_mode()
+    panel.set_dual_cover_offset(True)
+    assert panel.view_right.isHidden()
+    assert not panel.view_right_blank.isHidden()
+
+    # Jump to page 1 (pair 1,2): right slot visible
+    panel.nav.jump(1, QPointF(), panel.nav.currentZoom())
+    panel._sync_pages()
+    assert not panel.view_right.isHidden()
+    assert panel.view_right_blank.isHidden()
+
+    # Disable cover offset & jump to last unpaired page 2: right slot blank
+    panel.set_dual_cover_offset(False)
+    panel.nav.jump(2, QPointF(), panel.nav.currentZoom())
+    panel._sync_pages()
+    assert panel.view_right.isHidden()
+    assert not panel.view_right_blank.isHidden()
+
+    # 3. Off-thread Retina thumbnail worker renders real PDF asynchronously
+    panel.toggle_bookmarks_btn.setChecked(True)
+    panel._toggle_sidebar()
+    panel.btn_tab_thumbnails.click()
+    qtbot.waitUntil(lambda: len(panel.thumbnail_list._cache) > 0, timeout=4000)
+    assert 0 in panel.thumbnail_list._cache
+
+    # 4. Native QPrinter print helper renders to PDF printer without error
+    from PySide6.QtPrintSupport import QPrinter
+    out_printed = tmp_path / "printed.pdf"
+    printer = QPrinter(QPrinter.PrinterMode.ScreenResolution)
+    printer.setOutputFormat(QPrinter.OutputFormat.PdfFormat)
+    printer.setOutputFileName(str(out_printed))
+    assert print_pdf_document(panel.doc, printer, rotation_angle=90) is True
+    assert out_printed.exists() and out_printed.stat().st_size > 0
+
+    # 5. 100-entry LRU cap on pdf_state_* config keys
+    cfg = Config()
+    with cfg._lock:
+        viewer_cfg = cfg._data.setdefault("viewer", {})
+        for i in range(115):
+            viewer_cfg[f"pdf_state_lru_test_{i:03d}"] = {"page": i, "last_accessed": float(1000 + i)}
+    removed = prune_pdf_state_entries(cfg, max_entries=100)
+    assert len(removed) >= 15
+    with cfg._lock:
+        remaining = [k for k in cfg._data["viewer"] if k.startswith("pdf_state_")]
+        assert len(remaining) <= 100
+        # Oldest entry evicted, newest retained
+        assert "pdf_state_lru_test_000" not in cfg._data["viewer"]
+        assert "pdf_state_lru_test_114" in cfg._data["viewer"]
+        for k in list(cfg._data["viewer"]):
+            if k.startswith("pdf_state_lru_test_"):
+                del cfg._data["viewer"][k]
+
+    panel.cleanup()

@@ -21,11 +21,18 @@ def test_binary_blacklist_rejected():
     assert is_known_binary_extension(".pkg") is True
     assert is_known_binary_extension(".exe") is True
     assert is_known_binary_extension(".iso") is True
-    assert is_known_binary_extension(".pages") is True
+    assert is_known_binary_extension(".sketch") is True
     assert is_viewer_supported("installer.dmg") is False
     assert is_viewer_supported("archive.iso") is False
     assert is_viewer_supported("program.exe") is False
-    assert is_viewer_supported("document.pages") is False
+    assert is_viewer_supported("design.sketch") is False
+    # Apple iWork and ODF/macro formats are routed to built-in Office panels
+    assert is_viewer_supported("document.pages") is True
+    assert is_viewer_supported("sheet.numbers") is True
+    assert is_viewer_supported("deck.key") is True
+    assert is_viewer_supported("macro.xlsm") is True
+    assert is_viewer_supported("calc.ods") is True
+    assert is_viewer_supported("slides.odp") is True
 
 def test_code_and_text_extensions_supported():
     assert is_known_text_extension(".py") is True

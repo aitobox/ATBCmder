@@ -1,45 +1,81 @@
-"""
-ImagePanel — Universal viewer panel for image files.
-Displays PNG, JPG, WEBP, GIF, SVG, BMP, ICO and other image formats.
-"""
+"""ImagePanel — Universal viewer panel for raster, vector SVG, animated, multi-page, and RAW/HEIC images."""
 from __future__ import annotations
 
+import gzip
 import logging
 import os
 import stat
-from typing import Any, Dict
+import threading
+from typing import Any, Dict, Optional
 
-from PySide6.QtCore import QByteArray, QEvent, QRectF, QSize, Qt, QTimer
+from PySide6.QtCore import QByteArray, QEvent, QPointF, QRectF, QSize, Qt, QThreadPool, QTimer, Signal
 from PySide6.QtGui import (
-    QBrush, QColor, QIcon, QImageReader, QMovie,
-    QPainter, QPixmap, QResizeEvent, QWheelEvent,
+    QBrush,
+    QColor,
+    QGuiApplication,
+    QIcon,
+    QImage,
+    QKeyEvent,
+    QMouseEvent,
+    QMovie,
+    QPainter,
+    QPixmap,
+    QResizeEvent,
+    QTransform,
+    QWheelEvent,
 )
 from PySide6.QtSvg import QSvgRenderer
+from PySide6.QtSvgWidgets import QGraphicsSvgItem
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame,
-    QGraphicsView, QGraphicsScene, QGraphicsPixmapItem,
-    QPushButton, QDialog, QTableWidget, QTableWidgetItem, QHeaderView
+    QApplication,
+    QDialog,
+    QFrame,
+    QGraphicsPixmapItem,
+    QGraphicsScene,
+    QGraphicsView,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QPushButton,
+    QTableWidget,
+    QTableWidgetItem,
+    QVBoxLayout,
+    QWidget,
 )
 
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .image_decoder import (
+    ASYNC_DECODE_THRESHOLD,
+    CG_PREFERRED_EXTENSIONS,
+    SVG_EXTENSIONS,
+    ImageDecodeResult,
+    ImageDecodeRunnable,
+    decode_image_page,
+    inspect_image_frames,
+)
+from .image_inspector_sidebar import ImageInspectorSidebar, PixelColorInfo
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.image_metadata import extract_image_metadata, has_exif_metadata
+from atbcmder.core.theme_metrics import font_px, insets
 from atbcmder.core.thumbnail_manager import SUPPORTED_EXTENSIONS
 from atbcmder.ui.utils import _is_dark_mode
-from atbcmder.core.theme_metrics import font_px, insets
-
-try:
-    from PIL import Image, ExifTags
-    HAS_PILLOW = True
-except ImportError:
-    HAS_PILLOW = False
 
 logger = logging.getLogger(__name__)
 
 
 IMAGE_EXTENSIONS = frozenset(
-    SUPPORTED_EXTENSIONS | {".ico", ".jfif", ".webp", ".svg", ".bmp", ".gif", ".png", ".jpg", ".jpeg", ".tiff"}
+    SUPPORTED_EXTENSIONS
+    | {
+        ".ico", ".icns", ".jfif", ".webp", ".svg", ".svgz", ".bmp", ".gif",
+        ".png", ".jpg", ".jpeg", ".tif", ".tiff",
+        ".heic", ".heif", ".psd",
+        ".cr2", ".nef", ".arw", ".dng", ".raf", ".orf", ".rw2",
+    }
 )
+
+MIN_ZOOM: float = 0.05   # 5%
+MAX_ZOOM: float = 32.0   # 3200%
 
 _IMAGE_TOOLBAR_SVGS: dict[str, str] = {
     "zoom_out": (
@@ -78,6 +114,18 @@ _IMAGE_TOOLBAR_SVGS: dict[str, str] = {
         '<circle cx="12" cy="12" r="10"/>'
         '<path d="M12 16v-4"/><path d="M12 8h.01"/>'
     ),
+    "inspector": (
+        '<rect x="3" y="3" width="18" height="18" rx="2"/>'
+        '<line x1="15" x2="15" y1="3" y2="21"/>'
+    ),
+    "eyedropper": (
+        '<path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/>'
+        '<path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>'
+    ),
+    "prev": '<polyline points="15 18 9 12 15 6"/>',
+    "next": '<polyline points="9 18 15 12 9 6"/>',
+    "step_back": '<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/>',
+    "step_forward": '<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/>',
 }
 
 
@@ -118,7 +166,15 @@ def _panel_is_dark() -> bool:
 
 
 class InteractiveImageView(QGraphicsView):
-    """A QGraphicsView that supports zooming, panning, and transformations."""
+    """QGraphicsView supporting clamped zoom, Retina 1:1, pinch gestures, vector SVG, and eyedropper."""
+
+    MIN_ZOOM: float = MIN_ZOOM
+    MAX_ZOOM: float = MAX_ZOOM
+
+    zoom_changed = Signal(float)
+    pixel_hovered = Signal(object)  # PixelColorInfo | None
+    pixel_picked = Signal(object)   # PixelColorInfo
+    pointer_moved = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -134,25 +190,50 @@ class InteractiveImageView(QGraphicsView):
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setBackgroundBrush(Qt.GlobalColor.black)
         self.setFrameShape(QFrame.Shape.NoFrame)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.setMouseTracking(True)
+        self.viewport().setMouseTracking(True)
 
-        self._pixmap_item: QGraphicsPixmapItem | None = None
+        self._pixmap_item: Optional[QGraphicsPixmapItem] = None
+        self._svg_item: Optional[QGraphicsSvgItem] = None
+        self._svg_renderer: Optional[QSvgRenderer] = None
+        self._source_image: Optional[QImage] = None
+        self._last_pointer_pos: Optional[QPointF] = None
+
         self._image_stretch: bool = False
         self._image_stretch_only_large: bool = True
         self._image_center: bool = True
         self._image_show_transparency: bool = False
 
+        # Transform & zoom state
+        self._fit_mode: bool = True
+        self._zoom_factor: float = 1.0
+        self._rotation_angle: float = 0.0
+        self._flip_h: bool = False
+        self._flip_v: bool = False
+        self._eyedropper_active: bool = False
+
         self.apply_viewer_settings()
 
     @staticmethod
     def _checker_brush() -> QBrush:
-        """Create a transparency checkerboard pattern."""
+        """Create a theme-aware transparency checkerboard pattern."""
+        dark = _panel_is_dark()
+        c1 = QColor(48, 48, 52) if dark else QColor(240, 240, 240)
+        c2 = QColor(36, 36, 40) if dark else QColor(200, 200, 200)
         pm = QPixmap(16, 16)
-        pm.fill(QColor(240, 240, 240))
+        pm.fill(c1)
         p = QPainter(pm)
-        p.fillRect(0, 0, 8, 8, QColor(200, 200, 200))
-        p.fillRect(8, 8, 8, 8, QColor(200, 200, 200))
+        p.fillRect(0, 0, 8, 8, c2)
+        p.fillRect(8, 8, 8, 8, c2)
         p.end()
         return QBrush(pm)
+
+    def refresh_background(self) -> None:
+        if self._image_show_transparency:
+            self.setBackgroundBrush(self._checker_brush())
+        else:
+            self.setBackgroundBrush(Qt.GlobalColor.black)
 
     def apply_viewer_settings(self, cfg: Any = None) -> None:
         """Apply viewer options (stretch, center, transparency) from config."""
@@ -176,14 +257,37 @@ class InteractiveImageView(QGraphicsView):
             else (Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
         )
         self.setAlignment(align)
-
-        if self._image_show_transparency:
-            self.setBackgroundBrush(self._checker_brush())
-        else:
-            self.setBackgroundBrush(Qt.GlobalColor.black)
+        self.refresh_background()
 
         if self.has_image():
             self.apply_stretch_mode()
+
+    def _apply_transform(self, scale: float) -> float:
+        """Apply clamped *scale* while preserving rotation and horizontal/vertical flip."""
+        clamped = max(self.MIN_ZOOM, min(self.MAX_ZOOM, float(scale)))
+        t = QTransform()
+        t.rotate(self._rotation_angle)
+        t.scale(-clamped if self._flip_h else clamped, -clamped if self._flip_v else clamped)
+        self.setTransform(t)
+        self._zoom_factor = clamped
+        self.zoom_changed.emit(clamped)
+        return clamped
+
+    def current_zoom(self) -> float:
+        """Return the active zoom factor in ``[MIN_ZOOM, MAX_ZOOM]``."""
+        return self._zoom_factor
+
+    def is_fit_mode(self) -> bool:
+        return self._fit_mode
+
+    def set_eyedropper_mode(self, enabled: bool) -> None:
+        self._eyedropper_active = bool(enabled)
+        if self._eyedropper_active:
+            self.setDragMode(QGraphicsView.DragMode.NoDrag)
+            self.viewport().setCursor(Qt.CursorShape.CrossCursor)
+        else:
+            self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
+            self.viewport().unsetCursor()
 
     def apply_stretch_mode(self) -> None:
         """Apply stretch / fit / 1:1 depending on configuration and image size."""
@@ -201,7 +305,10 @@ class InteractiveImageView(QGraphicsView):
         if self._image_stretch:
             self.fit_to_window()
         elif self._image_stretch_only_large:
-            if pw > vw or ph > vh:
+            dpr = max(1.0, float(self.devicePixelRatioF()))
+            logical_w = pw / dpr
+            logical_h = ph / dpr
+            if logical_w > vw or logical_h > vh:
                 self.fit_to_window()
             else:
                 self.zoom_1_to_1()
@@ -209,76 +316,258 @@ class InteractiveImageView(QGraphicsView):
             self.zoom_1_to_1()
 
     def clear_image(self) -> None:
-        """Release scene-owned pixels and invalidate the corresponding item reference."""
+        """Release scene-owned pixels/vector items and reset view transform state."""
         self._pixmap_item = None
+        self._svg_item = None
+        self._svg_renderer = None
+        self._source_image = None
+        self._rotation_angle = 0.0
+        self._flip_h = False
+        self._flip_v = False
+        self._zoom_factor = 1.0
+        self._fit_mode = True
+        self.resetTransform()
         self.scene_obj.clear()
         self.scene_obj.setSceneRect(QRectF())
 
-    def set_pixmap(self, pixmap: QPixmap) -> None:
-        self.clear_image()
+    def set_pixmap(self, pixmap: QPixmap, *, source_image: Optional[QImage] = None, preserve_view: bool = False) -> None:
+        """Display a raster *pixmap* in the scene."""
+        saved = (self._zoom_factor, self._rotation_angle, self._flip_h, self._flip_v, self._fit_mode)
+        self._pixmap_item = None
+        self._svg_item = None
+        self._svg_renderer = None
+        self.scene_obj.clear()
         self._pixmap_item = self.scene_obj.addPixmap(pixmap)
+        self._source_image = source_image if (source_image is not None and not source_image.isNull()) else pixmap.toImage()
         self.scene_obj.setSceneRect(QRectF(pixmap.rect()))
-        self.apply_stretch_mode()
+
+        if preserve_view:
+            self._zoom_factor, self._rotation_angle, self._flip_h, self._flip_v, self._fit_mode = saved
+            if self._fit_mode:
+                self.fit_to_window()
+            else:
+                self._apply_transform(self._zoom_factor)
+        else:
+            self._rotation_angle = 0.0
+            self._flip_h = False
+            self._flip_v = False
+            self.apply_stretch_mode()
+
+    def update_animation_pixmap(self, pixmap: QPixmap) -> None:
+        """Swap the current frame pixmap of an animated image without disturbing zoom/rotation."""
+        if self._pixmap_item is None:
+            self.set_pixmap(pixmap)
+            return
+        self._pixmap_item.setPixmap(pixmap)
+        self._source_image = pixmap.toImage()
+
+    def set_svg(self, filepath: str) -> bool:
+        """Load a vector ``.svg`` / ``.svgz`` using ``QGraphicsSvgItem`` for crisp 3200% zoom."""
+        try:
+            ext = os.path.splitext(filepath)[1].lower()
+            if ext == ".svgz":
+                with gzip.open(filepath, "rb") as fh:
+                    raw = fh.read()
+                renderer = QSvgRenderer(QByteArray(raw))
+            else:
+                renderer = QSvgRenderer(filepath)
+            if not renderer.isValid():
+                return False
+
+            default_size = renderer.defaultSize()
+            if default_size.isEmpty() or default_size.width() <= 0 or default_size.height() <= 0:
+                return False
+
+            svg_item = QGraphicsSvgItem()
+            svg_item.setSharedRenderer(renderer)
+            bounds = svg_item.boundingRect()
+            if bounds.isEmpty():
+                bounds = QRectF(0.0, 0.0, float(default_size.width()), float(default_size.height()))
+
+            self.clear_image()
+            self._svg_renderer = renderer
+            self._svg_item = svg_item
+            self.scene_obj.addItem(svg_item)
+            self.scene_obj.setSceneRect(bounds)
+
+            # Rasterize a bounded copy for RGB histogram and eyedropper sampling.
+            sample_w = max(1, min(1024, int(round(bounds.width()))))
+            sample_h = max(1, min(1024, int(round(bounds.height()))))
+            sample_img = QImage(sample_w, sample_h, QImage.Format.Format_ARGB32_Premultiplied)
+            sample_img.fill(Qt.GlobalColor.transparent)
+            p = QPainter(sample_img)
+            renderer.render(p, QRectF(0, 0, sample_w, sample_h))
+            p.end()
+            self._source_image = sample_img
+
+            self.apply_stretch_mode()
+            return True
+        except Exception as exc:
+            logger.debug("Vector SVG load failed for %s: %s", filepath, exc)
+            return False
+
+    def image_size(self) -> QSize:
+        """Return logical pixel dimensions of the displayed raster or vector item."""
+        if self._pixmap_item is not None:
+            return self._pixmap_item.pixmap().size()
+        if self._svg_item is not None:
+            br = self._svg_item.boundingRect()
+            return QSize(max(1, int(round(br.width()))), max(1, int(round(br.height()))))
+        return QSize(0, 0)
+
+    def source_image(self) -> Optional[QImage]:
+        return self._source_image
 
     def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
-        if self._image_stretch or self._image_stretch_only_large:
-            self.apply_stretch_mode()
+        # Only re-fit on resize when in fit-to-window mode; preserve manual zoom & rotation!
+        if self._fit_mode and self.has_image():
+            self.fit_to_window()
 
     def has_image(self) -> bool:
-        return self._pixmap_item is not None
+        return self._pixmap_item is not None or self._svg_item is not None
+
+    def _zoom_by_factor(self, factor: float, anchor_pos: Optional[QPointF] = None) -> float:
+        if not self.has_image():
+            return self._zoom_factor
+        old_scene_pos = self.mapToScene(anchor_pos.toPoint()) if anchor_pos is not None else None
+        self._fit_mode = False
+        new_zoom = self._apply_transform(self._zoom_factor * factor)
+        if anchor_pos is not None and old_scene_pos is not None:
+            new_scene_pos = self.mapToScene(anchor_pos.toPoint())
+            delta = new_scene_pos - old_scene_pos
+            self.translate(delta.x(), delta.y())
+        return new_zoom
+
+    def set_zoom(self, zoom: float) -> float:
+        if not self.has_image():
+            return self._zoom_factor
+        self._fit_mode = False
+        return self._apply_transform(zoom)
 
     def wheelEvent(self, event: QWheelEvent) -> None:
         if not self.has_image():
             return
-        # Zoom in/out
+        delta_y = event.angleDelta().y()
+        if delta_y == 0:
+            return
         zoom_in_factor = 1.15
-        zoom_out_factor = 1.0 / zoom_in_factor
-        
-        # Save the scene pos
-        old_pos = self.mapToScene(event.position().toPoint())
-        
-        if event.angleDelta().y() > 0:
-            zoom_factor = zoom_in_factor
-        else:
-            zoom_factor = zoom_out_factor
+        factor = zoom_in_factor if delta_y > 0 else (1.0 / zoom_in_factor)
+        self._zoom_by_factor(factor, event.position())
+        event.accept()
 
-        self.scale(zoom_factor, zoom_factor)
+    def viewportEvent(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.NativeGesture and self.has_image():
+            gesture_type = getattr(event, "gestureType", None)
+            if callable(gesture_type) and gesture_type() == Qt.NativeGestureType.ZoomNativeGesture:
+                value = float(event.value())  # type: ignore[attr-defined]
+                factor = max(0.5, min(2.0, 1.0 + value))
+                pos = event.position() if hasattr(event, "position") else None  # type: ignore[attr-defined]
+                self._zoom_by_factor(factor, pos)
+                event.accept()
+                return True
+        return super().viewportEvent(event)
 
-        # Get the new position
-        new_pos = self.mapToScene(event.position().toPoint())
-        
-        # Move scene to old position
-        delta = new_pos - old_pos
-        self.translate(delta.x(), delta.y())
+    def _sample_pixel_at(self, viewport_pos: QPointF) -> Optional[PixelColorInfo]:
+        if not self.has_image() or self._source_image is None or self._source_image.isNull():
+            return None
+        scene_pt = self.mapToScene(viewport_pos.toPoint())
+        rect = self.scene_obj.sceneRect()
+        if not rect.contains(scene_pt) or rect.width() <= 0 or rect.height() <= 0:
+            return None
+        # Map scene coordinates to _source_image pixel coordinates (handles SVG sample scaling too)
+        rel_x = (scene_pt.x() - rect.left()) / rect.width()
+        rel_y = (scene_pt.y() - rect.top()) / rect.height()
+        img = self._source_image
+        ix = max(0, min(img.width() - 1, int(rel_x * img.width())))
+        iy = max(0, min(img.height() - 1, int(rel_y * img.height())))
+        color = img.pixelColor(ix, iy)
+        return PixelColorInfo(
+            x=int(scene_pt.x()),
+            y=int(scene_pt.y()),
+            r=color.red(),
+            g=color.green(),
+            b=color.blue(),
+            a=color.alpha(),
+        )
+
+    def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        pos = event.position()
+        if self._last_pointer_pos is None or pos != self._last_pointer_pos:
+            self._last_pointer_pos = QPointF(pos)
+            self.pointer_moved.emit()
+        if self.has_image():
+            info = self._sample_pixel_at(pos)
+            self.pixel_hovered.emit(info)
+        super().mouseMoveEvent(event)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() in (Qt.Key.Key_Left, Qt.Key.Key_Right):
+            plain = not (event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier)
+            if plain:
+                event.ignore()
+                return
+        super().keyPressEvent(event)
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        if self._eyedropper_active and event.button() == Qt.MouseButton.LeftButton and self.has_image():
+            info = self._sample_pixel_at(event.position())
+            if info is not None:
+                cb = QGuiApplication.clipboard()
+                if cb is not None:
+                    cb.setText(info.hex_rgb)
+                self.pixel_hovered.emit(info)
+                self.pixel_picked.emit(info)
+            event.accept()
+            return
+        super().mousePressEvent(event)
 
     def fit_to_window(self) -> None:
         if not self.has_image():
             return
-        self.fitInView(self.scene_obj.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
+        rect = self.scene_obj.sceneRect()
+        vw = float(max(1, self.viewport().width()))
+        vh = float(max(1, self.viewport().height()))
+        rot = int(round(self._rotation_angle)) % 180
+        rw, rh = (rect.height(), rect.width()) if rot == 90 else (rect.width(), rect.height())
+        if rw <= 0 or rh <= 0:
+            return
+        scale = min(vw / rw, vh / rh)
+        self._fit_mode = True
+        self._apply_transform(scale)
+        self.centerOn(rect.center())
 
     def zoom_1_to_1(self) -> None:
+        """Render at exact 1:1 physical pixel scale accounting for macOS Retina DPR."""
         if not self.has_image():
             return
-        self.resetTransform()
-        
+        dpr = max(1.0, float(self.devicePixelRatioF()))
+        self._fit_mode = False
+        self._apply_transform(1.0 / dpr)
+
     def zoom_in(self) -> None:
-        self.scale(1.15, 1.15)
-        
+        self._zoom_by_factor(1.15)
+
     def zoom_out(self) -> None:
-        self.scale(1.0 / 1.15, 1.0 / 1.15)
+        self._zoom_by_factor(1.0 / 1.15)
 
     def rotate_image(self, angle: float) -> None:
         if not self.has_image():
             return
-        self.rotate(angle)
+        self._rotation_angle = (self._rotation_angle + angle) % 360.0
+        if self._fit_mode:
+            self.fit_to_window()
+        else:
+            self._apply_transform(self._zoom_factor)
 
     def flip_image(self, horizontal: bool, vertical: bool) -> None:
         if not self.has_image():
             return
-        sx = -1.0 if horizontal else 1.0
-        sy = -1.0 if vertical else 1.0
-        self.scale(sx, sy)
+        if horizontal:
+            self._flip_h = not self._flip_h
+        if vertical:
+            self._flip_v = not self._flip_v
+        self._apply_transform(self._zoom_factor)
 
 
 class ExifDialog(QDialog):
@@ -307,18 +596,55 @@ class ExifDialog(QDialog):
 
 
 class ImagePanel(BaseViewerPanel):
-    """Panel for viewing image files."""
+    """Panel for viewing raster, vector SVG, animated GIF/WebP, multi-page TIFF/ICO, and RAW/HEIC images."""
 
     MAX_RENDER_SIZE: int = 50 * 1024 * 1024
+    ASYNC_DECODE_THRESHOLD: int = ASYNC_DECODE_THRESHOLD
     SUPPORTED_EXTENSIONS = IMAGE_EXTENSIONS
 
-    CAPABILITIES = ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = (
+        ViewerCapabilities.ZOOM
+        | ViewerCapabilities.EDIT_HANDOFF
+        | ViewerCapabilities.FULLSCREEN_AUTO_HIDE
+    )
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.filepath: str = ""
         self.metadata: Dict[str, Any] = {}
         self._error_kind: str = ""
+        self._movie: Optional[QMovie] = None
+        self._movie_paused: bool = False
+
+        # Multi-page state (TIFF / ICO / ICNS)
+        self._page_index: int = 0
+        self._page_count: int = 1
+        self._decoder_used: str = ""
+
+        # Async decode cancellation / generation guard
+        self._decode_generation: int = 0
+        self._decode_cancel: Optional[threading.Event] = None
+        self._is_decoding_async: bool = False
+
+        # Transient feedback (e.g. "Copied #RRGGBB")
+        self._status_flash: str = ""
+        self._flash_timer = QTimer(self)
+        self._flash_timer.setSingleShot(True)
+        self._flash_timer.timeout.connect(self._clear_status_flash)
+
+        # Fullscreen chrome auto-hide & refit timers
+        self._installed_window: Optional[QWidget] = None
+        self._in_fullscreen: bool = False
+        self._fullscreen_idle_timer = QTimer(self)
+        self._fullscreen_idle_timer.setSingleShot(True)
+        self._fullscreen_idle_timer.setInterval(2500)
+        self._fullscreen_idle_timer.timeout.connect(self._on_fullscreen_idle)
+
+        self._refit_timer = QTimer(self)
+        self._refit_timer.setSingleShot(True)
+        self._refit_timer.setInterval(0)
+        self._refit_timer.timeout.connect(self._refit_for_viewport)
+
         self.slideshow_timer = QTimer(self)
         self.slideshow_timer.setInterval(3000)  # 3 seconds default
         self.slideshow_timer.timeout.connect(self._on_slideshow_timeout)
@@ -327,9 +653,25 @@ class ImagePanel(BaseViewerPanel):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
-        # Main interactive view
+        # Center area: InteractiveImageView + dockable right Inspector sidebar
+        content_row = QHBoxLayout()
+        content_row.setContentsMargins(0, 0, 0, 0)
+        content_row.setSpacing(0)
+
         self.view = InteractiveImageView(self)
-        layout.addWidget(self.view)
+        self.view.zoom_changed.connect(self._on_zoom_changed)
+        self.view.pixel_hovered.connect(self._on_pixel_hovered)
+        self.view.pixel_picked.connect(self._on_pixel_picked)
+        self.view.pointer_moved.connect(self.on_user_active)
+        content_row.addWidget(self.view, 1)
+
+        self.inspector = ImageInspectorSidebar(self)
+        self.inspector.eyedropper_toggled.connect(self.set_eyedropper_mode)
+        self.inspector.close_requested.connect(lambda: self.set_inspector_visible(False))
+        self.inspector.hide()
+        content_row.addWidget(self.inspector)
+
+        layout.addLayout(content_row, 1)
 
         # Toolbar overlay
         self.toolbar = QWidget(self.view)
@@ -340,55 +682,72 @@ class ImagePanel(BaseViewerPanel):
 
         # Toolbar actions (monochrome vector icons + accessible names)
         self.btn_zoom_out = QPushButton("", self.toolbar)
-        self.btn_zoom_out.setToolTip(tr("Zoom Out"))
-        self.btn_zoom_out.setAccessibleName(tr("Zoom Out"))
         self.btn_zoom_out.clicked.connect(self.view.zoom_out)
 
         self.btn_zoom_in = QPushButton("", self.toolbar)
-        self.btn_zoom_in.setToolTip(tr("Zoom In"))
-        self.btn_zoom_in.setAccessibleName(tr("Zoom In"))
         self.btn_zoom_in.clicked.connect(self.view.zoom_in)
 
         self.btn_1to1 = QPushButton("1:1", self.toolbar)
-        self.btn_1to1.setToolTip(tr("Original Size"))
-        self.btn_1to1.setAccessibleName(tr("Original Size"))
         self.btn_1to1.clicked.connect(self.view.zoom_1_to_1)
 
         self.btn_fit = QPushButton("", self.toolbar)
-        self.btn_fit.setToolTip(tr("Fit to Window"))
-        self.btn_fit.setAccessibleName(tr("Fit to Window"))
         self.btn_fit.clicked.connect(self.view.fit_to_window)
 
         self.btn_rot_l = QPushButton("", self.toolbar)
-        self.btn_rot_l.setToolTip(tr("Rotate Left"))
-        self.btn_rot_l.setAccessibleName(tr("Rotate Left"))
         self.btn_rot_l.clicked.connect(lambda: self.view.rotate_image(-90))
 
         self.btn_rot_r = QPushButton("", self.toolbar)
-        self.btn_rot_r.setToolTip(tr("Rotate Right"))
-        self.btn_rot_r.setAccessibleName(tr("Rotate Right"))
         self.btn_rot_r.clicked.connect(lambda: self.view.rotate_image(90))
 
         self.btn_flip_h = QPushButton("", self.toolbar)
-        self.btn_flip_h.setToolTip(tr("Flip Horizontal"))
-        self.btn_flip_h.setAccessibleName(tr("Flip Horizontal"))
         self.btn_flip_h.clicked.connect(lambda: self.view.flip_image(True, False))
 
         self.btn_play = QPushButton("", self.toolbar)
-        self.btn_play.setToolTip(tr("Play/Pause Slideshow"))
-        self.btn_play.setAccessibleName(tr("Play/Pause Slideshow"))
         self.btn_play.clicked.connect(self.toggle_slideshow)
 
+        # Multi-page navigator controls (shown for multi-page TIFF / ICO / ICNS)
+        self.btn_prev_page = QPushButton("", self.toolbar)
+        self.btn_prev_page.clicked.connect(self.prev_page)
+        self.lbl_page = QLabel("", self.toolbar)
+        self.btn_next_page = QPushButton("", self.toolbar)
+        self.btn_next_page.clicked.connect(self.next_page)
+
+        # Animation playback & frame-step controls (shown for multi-frame GIF / WebP)
+        self.btn_anim_prev = QPushButton("", self.toolbar)
+        self.btn_anim_prev.clicked.connect(lambda: self.step_animation_frame(-1))
+        self.btn_anim_play = QPushButton("", self.toolbar)
+        self.btn_anim_play.clicked.connect(self.toggle_animation_play)
+        self.btn_anim_next = QPushButton("", self.toolbar)
+        self.btn_anim_next.clicked.connect(lambda: self.step_animation_frame(1))
+        self.lbl_anim_frame = QLabel("", self.toolbar)
+
+        self.btn_eyedropper = QPushButton("", self.toolbar)
+        self.btn_eyedropper.setCheckable(True)
+        self.btn_eyedropper.toggled.connect(self.set_eyedropper_mode)
+
+        self.btn_inspector = QPushButton("", self.toolbar)
+        self.btn_inspector.setCheckable(True)
+        self.btn_inspector.toggled.connect(self.set_inspector_visible)
+
         self.btn_exif = QPushButton("", self.toolbar)
-        self.btn_exif.setToolTip(tr("EXIF Metadata"))
-        self.btn_exif.setAccessibleName(tr("EXIF Metadata"))
         self.btn_exif.clicked.connect(self.show_exif)
 
-        for btn in [self.btn_zoom_out, self.btn_zoom_in, self.btn_1to1, self.btn_fit,
-                    self.btn_rot_l, self.btn_rot_r, self.btn_flip_h, self.btn_play, self.btn_exif]:
-            if btn is not self.btn_1to1:
-                btn.setIconSize(QSize(16, 16))
-            t_layout.addWidget(btn)
+        toolbar_widgets = [
+            self.btn_zoom_out, self.btn_zoom_in, self.btn_1to1, self.btn_fit,
+            self.btn_rot_l, self.btn_rot_r, self.btn_flip_h, self.btn_play,
+            self.btn_prev_page, self.lbl_page, self.btn_next_page,
+            self.btn_anim_prev, self.btn_anim_play, self.btn_anim_next, self.lbl_anim_frame,
+            self.btn_eyedropper, self.btn_inspector, self.btn_exif,
+        ]
+        for w in toolbar_widgets:
+            if isinstance(w, QPushButton):
+                w.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+                if w is not self.btn_1to1:
+                    w.setIconSize(QSize(16, 16))
+            t_layout.addWidget(w)
+
+        self._set_multipage_controls_visible(False)
+        self._set_animation_controls_visible(False)
 
         self._toolbar_overflow = OverflowController(self.toolbar)
         self.toolbar.hide()  # Initial hide
@@ -396,11 +755,12 @@ class ImagePanel(BaseViewerPanel):
         # Info bar at bottom
         self.info_lbl = QLabel(self)
         self.info_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
         layout.addWidget(self.info_lbl)
 
+        self.retranslate_ui()
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
+        self._install_window_filter()
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()
@@ -417,11 +777,13 @@ class ImagePanel(BaseViewerPanel):
                 tb_style = (
                     "QWidget#ImageToolbar { background-color: rgba(36, 36, 40, 225); "
                     "border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px; }"
+                    f"QWidget#ImageToolbar QLabel {{ color: #F5F5F7; font-size: {font_px('caption')}px; padding: 0 4px; }}"
                 )
                 btn_style = (
                     "QPushButton { color: #F5F5F7; background: transparent; border: none; "
                     f"font-size: {font_px('body')}px; font-weight: 600; padding: 4px 6px; border-radius: 4px; }} "
-                    "QPushButton:hover { background-color: rgba(255, 255, 255, 0.16); }"
+                    "QPushButton:hover { background-color: rgba(255, 255, 255, 0.16); } "
+                    "QPushButton:checked { background-color: rgba(10, 132, 255, 0.55); }"
                 )
                 info_style = (
                     f"background-color: rgba(255, 255, 255, 0.06); padding: 4px; font-size: {font_px('caption')}px; "
@@ -432,11 +794,13 @@ class ImagePanel(BaseViewerPanel):
                 tb_style = (
                     "QWidget#ImageToolbar { background-color: rgba(255, 255, 255, 235); "
                     "border: 1px solid rgba(0, 0, 0, 0.16); border-radius: 8px; }"
+                    f"QWidget#ImageToolbar QLabel {{ color: #1C1C1E; font-size: {font_px('caption')}px; padding: 0 4px; }}"
                 )
                 btn_style = (
                     "QPushButton { color: #1C1C1E; background: transparent; border: none; "
                     f"font-size: {font_px('body')}px; font-weight: 600; padding: 4px 6px; border-radius: 4px; }} "
-                    "QPushButton:hover { background-color: rgba(0, 0, 0, 0.08); }"
+                    "QPushButton:hover { background-color: rgba(0, 0, 0, 0.08); } "
+                    "QPushButton:checked { background-color: rgba(10, 132, 255, 0.25); }"
                 )
                 info_style = (
                     f"background-color: rgba(0, 0, 0, 0.04); padding: 4px; font-size: {font_px('caption')}px; "
@@ -450,6 +814,7 @@ class ImagePanel(BaseViewerPanel):
                 self.info_lbl.setStyleSheet(info_style)
 
             play_key = "pause" if self.slideshow_timer.isActive() else "play"
+            anim_key = "play" if self._movie_paused else "pause"
             icon_map = [
                 (self.btn_zoom_out, "zoom_out"),
                 (self.btn_zoom_in, "zoom_in"),
@@ -458,6 +823,13 @@ class ImagePanel(BaseViewerPanel):
                 (self.btn_rot_r, "rotate_right"),
                 (self.btn_flip_h, "flip_h"),
                 (self.btn_play, play_key),
+                (self.btn_prev_page, "prev"),
+                (self.btn_next_page, "next"),
+                (self.btn_anim_prev, "step_back"),
+                (self.btn_anim_play, anim_key),
+                (self.btn_anim_next, "step_forward"),
+                (self.btn_eyedropper, "eyedropper"),
+                (self.btn_inspector, "inspector"),
                 (self.btn_exif, "info"),
             ]
             if self.btn_1to1.styleSheet() != btn_style:
@@ -467,6 +839,9 @@ class ImagePanel(BaseViewerPanel):
                     btn.setStyleSheet(btn_style)
                 btn.setIcon(_render_monochrome_toolbar_icon(icon_name, icon_color, 16))
                 btn.setIconSize(QSize(16, 16))
+
+            self.view.refresh_background()
+            self.inspector.apply_theme()
         finally:
             self._updating_theme = False
 
@@ -479,17 +854,68 @@ class ImagePanel(BaseViewerPanel):
         """Apply viewer settings to image view."""
         self.view.apply_viewer_settings(cfg)
 
-    def load(self, filepath: str) -> None:
-        self.filepath = filepath
-        self.metadata.clear()
-        self._error_kind = ""
+    def _cancel_pending_decode(self) -> None:
+        self._decode_generation += 1
+        if self._decode_cancel is not None:
+            self._decode_cancel.set()
+            self._decode_cancel = None
+        self._is_decoding_async = False
 
-        if hasattr(self, '_movie') and self._movie:
+    def _stop_movie(self) -> None:
+        if self._movie is not None:
             self._movie.stop()
             self._movie.deleteLater()
             self._movie = None
+        self._movie_paused = False
+        self._set_animation_controls_visible(False)
+
+    def _set_multipage_controls_visible(self, visible: bool) -> None:
+        self.btn_prev_page.setVisible(visible)
+        self.lbl_page.setVisible(visible)
+        self.btn_next_page.setVisible(visible)
+
+    def _set_animation_controls_visible(self, visible: bool) -> None:
+        self.btn_anim_prev.setVisible(visible)
+        self.btn_anim_play.setVisible(visible)
+        self.btn_anim_next.setVisible(visible)
+        self.lbl_anim_frame.setVisible(visible)
+
+    def _update_page_controls(self) -> None:
+        show_pages = self._page_count > 1 and self._movie is None
+        self._set_multipage_controls_visible(show_pages)
+        if show_pages:
+            self.lbl_page.setText(safe_tr("Page %d / %d", self._page_index + 1, self._page_count))
+            self.btn_prev_page.setEnabled(self._page_index > 0)
+            self.btn_next_page.setEnabled(self._page_index < self._page_count - 1)
+        self._reposition_toolbar()
+
+    def _update_animation_controls(self) -> None:
+        if self._movie is None:
+            self._set_animation_controls_visible(False)
+            return
+        self._set_animation_controls_visible(True)
+        total = max(1, self._movie.frameCount())
+        curr = max(0, self._movie.currentFrameNumber()) + 1
+        self.lbl_anim_frame.setText(safe_tr("Frame %d / %d", curr, total))
+        icon_color = getattr(self, "_icon_color", "#1C1C1E")
+        self.btn_anim_play.setIcon(_render_monochrome_toolbar_icon("play" if self._movie_paused else "pause", icon_color, 16))
+        self._reposition_toolbar()
+
+    def load(self, filepath: str) -> None:
+        self._cancel_pending_decode()
+        self._stop_movie()
+
+        self.filepath = filepath
+        self.metadata.clear()
+        self._error_kind = ""
+        self._page_index = 0
+        self._page_count = 1
+        self._decoder_used = ""
+        self._status_flash = ""
 
         self.view.clear_image()
+        self.inspector.clear()
+        self._set_multipage_controls_visible(False)
         self._is_loaded = False
         self.info_lbl.clear()
 
@@ -510,83 +936,268 @@ class ImagePanel(BaseViewerPanel):
             self.info_lbl.setText(f"{tr('Could not load image file.')} ({tr('Large File')})")
             return
 
+        ext = os.path.splitext(filepath)[1].lower()
+
+        # 1. Vector SVG / SVGZ via QGraphicsSvgItem (crisp up to 3200% zoom)
+        if ext in SVG_EXTENSIONS:
+            if self.view.set_svg(filepath):
+                self._is_loaded = True
+                self._decoder_used = "svg"
+                sz = self.view.image_size()
+                self.metadata = extract_image_metadata(filepath, width=sz.width(), height=sz.height())
+                self.metadata.setdefault("Format", "SVG")
+                self.inspector.set_image_data(
+                    self.view.source_image(), self.metadata, filepath, width=sz.width(), height=sz.height()
+                )
+                self._update_info_label(sz.width(), sz.height())
+                return
+            # Safe fallback to raster decode if QGraphicsSvgItem fails
+
+        # 2. Multi-frame animations (only trigger QMovie when frame/image count > 1)
+        is_animated, frame_count = inspect_image_frames(filepath)
+        if is_animated:
+            movie = QMovie(filepath)
+            if not movie.isValid() or (movie.frameCount() == 1):
+                movie.deleteLater()
+            else:
+                self._movie = movie
+                self._movie_paused = False
+                self._movie.frameChanged.connect(self._on_movie_frame)
+                self._is_loaded = True
+                self._decoder_used = "movie"
+                self._movie.start()
+                self._extract_metadata()
+                self._update_animation_controls()
+                return
+
+        self._page_count = max(1, frame_count)
+        self._load_static_page(0, file_size=st.st_size)
+
+    def _load_static_page(self, page_index: int, *, file_size: Optional[int] = None) -> None:
         from ...core.config import Config
         cfg = Config()
         exif_rotate = bool(cfg.get("viewer", "image_exif_rotate", default=True))
 
-        reader = QImageReader(filepath)
-        reader.setAutoTransform(exif_rotate)  # Auto-apply EXIF orientation if enabled
+        ext = os.path.splitext(self.filepath)[1].lower()
+        if file_size is None:
+            try:
+                file_size = os.path.getsize(self.filepath)
+            except OSError:
+                file_size = 0
 
-        if reader.supportsAnimation():
-            self._movie = QMovie(filepath)
-            if not self._movie.isValid():
-                self._movie.deleteLater()
-                self._movie = None
-                self._error_kind = "load_failed"
-                self.info_lbl.setText(tr("Could not load image file."))
-                return
-            self._movie.frameChanged.connect(self._on_movie_frame)
-            self._is_loaded = True
-            self._movie.start()
-            self._extract_metadata()
-        else:
-            img = reader.read()
+        use_async = (
+            file_size > self.ASYNC_DECODE_THRESHOLD
+            or ext in CG_PREFERRED_EXTENSIONS
+            or self.ASYNC_DECODE_THRESHOLD <= 0
+        )
 
-            if img.isNull():
-                self._error_kind = "load_failed"
-                self.info_lbl.setText(tr("Could not load image file."))
-                self._is_loaded = False
-                return
+        if not use_async:
+            result = decode_image_page(self.filepath, page_index, exif_rotate=exif_rotate)
+            self._apply_decode_result(result)
+            return
 
-            pixmap = QPixmap.fromImage(img)
-            self.view.set_pixmap(pixmap)
-            self._is_loaded = True
+        self._cancel_pending_decode()
+        gen = self._decode_generation
+        cancel_ev = threading.Event()
+        self._decode_cancel = cancel_ev
+        self._is_decoding_async = True
+        self.info_lbl.setText(tr("Loading image..."))
 
-            self._extract_metadata()
-            self._update_info_label(pixmap.width(), pixmap.height())
+        task = ImageDecodeRunnable(
+            self.filepath,
+            gen,
+            cancel_ev,
+            page_index=page_index,
+            exif_rotate=exif_rotate,
+        )
+        task.signals.finished.connect(self._on_async_decode_finished)
+        QThreadPool.globalInstance().start(task)
+
+    def _on_async_decode_finished(self, generation: int, result: object) -> None:
+        if generation != self._decode_generation or not isinstance(result, ImageDecodeResult):
+            return
+        self._is_decoding_async = False
+        self._decode_cancel = None
+        if result.filepath != self.filepath or result.error == "cancelled":
+            return
+        self._apply_decode_result(result)
+
+    def _apply_decode_result(self, result: ImageDecodeResult) -> None:
+        if result.image is None or result.image.isNull():
+            self._error_kind = "load_failed"
+            self._is_loaded = False
+            self.view.clear_image()
+            self.inspector.clear()
+            self._set_multipage_controls_visible(False)
+            self.info_lbl.setText(tr("Could not load image file."))
+            return
+
+        self._page_index = result.page_index
+        self._page_count = max(1, result.page_count)
+        self._decoder_used = result.decoder
+        self.metadata = dict(result.metadata)
+
+        pixmap = QPixmap.fromImage(result.image)
+        self.view.set_pixmap(pixmap, source_image=result.image)
+        self._is_loaded = True
+
+        self.inspector.set_image_data(
+            result.image,
+            self.metadata,
+            self.filepath,
+            width=result.image.width(),
+            height=result.image.height(),
+        )
+        self._update_page_controls()
+        self._update_info_label(pixmap.width(), pixmap.height())
+
+    # ------------------------------------------------------------------
+    # Multi-page TIFF / ICO navigation
+    # ------------------------------------------------------------------
+
+    def go_to_page(self, page_index: int) -> None:
+        if not self.filepath or self._page_count <= 1 or self._movie is not None:
+            return
+        target = max(0, min(page_index, self._page_count - 1))
+        if target == self._page_index and self._is_loaded:
+            return
+        self._load_static_page(target)
+
+    def prev_page(self) -> None:
+        if self._page_index > 0:
+            self.go_to_page(self._page_index - 1)
+
+    def next_page(self) -> None:
+        if self._page_index < self._page_count - 1:
+            self.go_to_page(self._page_index + 1)
+
+    # ------------------------------------------------------------------
+    # Animated GIF / WebP controls
+    # ------------------------------------------------------------------
 
     def _on_movie_frame(self, frame_number: int) -> None:
-        if not hasattr(self, '_movie') or not self._movie:
+        if self._movie is None:
             return
         pixmap = self._movie.currentPixmap()
         if pixmap.isNull():
             return
-        
+
         if not self.view.has_image():
             self.view.set_pixmap(pixmap)
+            self.inspector.set_image_data(
+                pixmap.toImage(),
+                self.metadata,
+                self.filepath,
+                width=pixmap.width(),
+                height=pixmap.height(),
+            )
             self._update_info_label(pixmap.width(), pixmap.height())
         else:
-            if self.view._pixmap_item:
-                self.view._pixmap_item.setPixmap(pixmap)
+            self.view.update_animation_pixmap(pixmap)
+        self._update_animation_controls()
+
+    def toggle_animation_play(self) -> None:
+        if self._movie is None:
+            return
+        if self._movie_paused or self._movie.state() != QMovie.MovieState.Running:
+            self._movie_paused = False
+            self._movie.setPaused(False)
+            if self._movie.state() != QMovie.MovieState.Running:
+                self._movie.start()
+        else:
+            self._movie_paused = True
+            self._movie.setPaused(True)
+        self._update_animation_controls()
+
+    def step_animation_frame(self, delta: int) -> None:
+        if self._movie is None:
+            return
+        total = self._movie.frameCount()
+        if total <= 1:
+            return
+        self._movie_paused = True
+        self._movie.setPaused(True)
+        curr = max(0, self._movie.currentFrameNumber())
+        target = (curr + delta) % total
+        self._movie.jumpToFrame(target)
+        # Ensure view updates immediately even if QMovie coalesces frameChanged
+        self._on_movie_frame(target)
+
+    # ------------------------------------------------------------------
+    # Inspector & Eyedropper
+    # ------------------------------------------------------------------
+
+    def set_inspector_visible(self, visible: bool) -> None:
+        visible = bool(visible)
+        self.inspector.setVisible(visible)
+        if self.btn_inspector.isChecked() != visible:
+            self.btn_inspector.blockSignals(True)
+            self.btn_inspector.setChecked(visible)
+            self.btn_inspector.blockSignals(False)
+        self._reposition_toolbar()
+
+    def toggle_inspector(self) -> None:
+        self.set_inspector_visible(not self.inspector.isVisible())
+
+    def set_eyedropper_mode(self, enabled: bool) -> None:
+        enabled = bool(enabled)
+        self.view.set_eyedropper_mode(enabled)
+        if self.btn_eyedropper.isChecked() != enabled:
+            self.btn_eyedropper.blockSignals(True)
+            self.btn_eyedropper.setChecked(enabled)
+            self.btn_eyedropper.blockSignals(False)
+        self.inspector.set_eyedropper_checked(enabled)
+        if enabled and not self.inspector.isVisible():
+            self.set_inspector_visible(True)
+
+    def _on_pixel_hovered(self, info: object) -> None:
+        if isinstance(info, PixelColorInfo) or info is None:
+            self.inspector.set_pixel_color(info)
+
+    def _on_pixel_picked(self, info: object) -> None:
+        if isinstance(info, PixelColorInfo):
+            self._status_flash = safe_tr("Copied %s", info.hex_rgb)
+            self._refresh_info_label()
+            self._flash_timer.start(1800)
+
+    def _clear_status_flash(self) -> None:
+        self._status_flash = ""
+        self._refresh_info_label()
+
+    def _on_zoom_changed(self, _zoom: float) -> None:
+        self._refresh_info_label()
 
     def _extract_metadata(self) -> None:
-        if not HAS_PILLOW or not self.filepath:
+        if not self.filepath:
             return
-        try:
-            with Image.open(self.filepath) as img:
-                self.metadata["Format"] = img.format
-                self.metadata["Mode"] = img.mode
-                self.metadata["Size"] = f"{img.width} x {img.height}"
-                info = img.getexif()
-                if info:
-                    for tag, value in info.items():
-                        decoded = ExifTags.TAGS.get(tag, tag)
-                        if isinstance(value, bytes):
-                            continue # Skip binary data
-                        self.metadata[decoded] = value
-        except Exception as exc:  # EXIF is optional; the image still shows.
-            logger.debug("Failed to extract EXIF metadata: %s", exc)
+        self.metadata = extract_image_metadata(self.filepath)
+
+    def _refresh_info_label(self) -> None:
+        if not self._is_loaded or not self.view.has_image():
+            return
+        sz = self.view.image_size()
+        if sz.width() > 0 and sz.height() > 0:
+            self._update_info_label(sz.width(), sz.height())
 
     def _update_info_label(self, w: int, h: int) -> None:
         if not self._is_loaded:
             return
         file_size = os.path.getsize(self.filepath) if self.filepath and os.path.exists(self.filepath) else 0
         size_mb = file_size / (1024 * 1024)
-        self.info_lbl.setText(f"{w} × {h} px | {size_mb:.2f} {tr('MB')} ({file_size:,} {tr('bytes')})")
-        
-        # Hide EXIF button if no metadata (other than format/mode/size)
-        has_exif = len(self.metadata) > 3
-        self.btn_exif.setVisible(has_exif)
+        zoom_pct = int(round(self.view.current_zoom() * 100))
+        parts = [
+            f"{w} × {h} px",
+            f"{zoom_pct}%",
+            f"{size_mb:.2f} {tr('MB')} ({file_size:,} {tr('bytes')})",
+        ]
+        if self._page_count > 1 and self._movie is None:
+            parts.append(safe_tr("Page %d / %d", self._page_index + 1, self._page_count))
+        if self._status_flash:
+            parts.append(self._status_flash)
+        self.info_lbl.setText(" | ".join(parts))
+
+        # Hide EXIF popup button if no metadata beyond basic file info
+        self.btn_exif.setVisible(has_exif_metadata(self.metadata))
 
     def zoom_in(self) -> None:
         self.view.zoom_in()
@@ -613,55 +1224,182 @@ class ImagePanel(BaseViewerPanel):
             (self.btn_rot_r, tr("Rotate Right")),
             (self.btn_flip_h, tr("Flip Horizontal")),
             (self.btn_play, tr("Play/Pause Slideshow")),
+            (self.btn_prev_page, tr("Previous Page")),
+            (self.btn_next_page, tr("Next Page")),
+            (self.btn_anim_prev, tr("Previous Frame")),
+            (self.btn_anim_play, tr("Play/Pause Animation")),
+            (self.btn_anim_next, tr("Next Frame")),
+            (self.btn_eyedropper, tr("Eyedropper Color Picker")),
+            (self.btn_inspector, tr("Toggle Inspector")),
             (self.btn_exif, tr("EXIF Metadata")),
         ]
         for btn, label in buttons:
             btn.setToolTip(label)
             btn.setAccessibleName(label)
 
+        self.inspector.retranslate_ui()
+        self._update_page_controls()
+        if self._movie is not None:
+            self._update_animation_controls()
+
         if not self._is_loaded and not self.filepath:
             return
         if not self._is_loaded:
-            if self._error_kind == "special_file":
+            if self._is_decoding_async:
+                self.info_lbl.setText(tr("Loading image..."))
+            elif self._error_kind == "special_file":
                 self.info_lbl.setText(safe_tr("Skipped special file '%s': not a regular file", self.filepath))
             elif self._error_kind == "too_large":
                 self.info_lbl.setText(f"{tr('Could not load image file.')} ({tr('Large File')})")
             else:
                 self.info_lbl.setText(tr("Could not load image file."))
+            return
 
-        if self._is_loaded and self.view.has_image():
-            if hasattr(self, '_movie') and self._movie:
-                w, h = self._movie.currentPixmap().width(), self._movie.currentPixmap().height()
-            else:
-                w, h = self.view._pixmap_item.pixmap().width(), self.view._pixmap_item.pixmap().height()
-            self._update_info_label(w, h)
+        self._refresh_info_label()
 
-    def resizeEvent(self, event) -> None:
-        super().resizeEvent(event)
-        # Re-center toolbar overlay at the bottom of the view
+    def _reposition_toolbar(self) -> None:
         tb_w = min(self._toolbar_natural_width(), max(self.view.width() - 20, 0))
         tb_w = max(tb_w, self.toolbar.minimumWidth())
         tb_h = self.toolbar.sizeHint().height()
-        x = (self.view.width() - tb_w) // 2
-        y = self.view.height() - tb_h - 20
+        x = max(10, (self.view.width() - tb_w) // 2)
+        y = max(10, self.view.height() - tb_h - 20)
         self.toolbar.setGeometry(x, y, tb_w, tb_h)
 
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._reposition_toolbar()
+
     def _toolbar_natural_width(self) -> int:
-        """Overlay width with every button shown, even those now in the overflow menu."""
+        """Overlay width with every visible button shown, even those now in the overflow menu."""
         layout = self.toolbar.layout()
         widths = [w for _item, w in self._toolbar_overflow.item_widths() if w > 0]
         margins = layout.contentsMargins()
-        return (margins.left() + margins.right() + sum(widths)
-                + max(layout.spacing(), 0) * max(len(widths) - 1, 0))
+        return (
+            margins.left() + margins.right() + sum(widths)
+            + max(layout.spacing(), 0) * max(len(widths) - 1, 0)
+        )
 
     def enterEvent(self, event) -> None:
-        if self._is_loaded:
+        if self._is_loaded and not self._in_fullscreen:
+            self._reposition_toolbar()
             self.toolbar.show()
         super().enterEvent(event)
 
     def leaveEvent(self, event) -> None:
-        self.toolbar.hide()
+        if QApplication.activePopupWidget() is None:
+            self.toolbar.hide()
         super().leaveEvent(event)
+
+    # ------------------------------------------------------------------
+    # Keyboard & Fullscreen handling
+    # ------------------------------------------------------------------
+
+    def focus_content(self) -> None:
+        self.view.setFocus()
+
+    def handle_key_event(self, event: QKeyEvent) -> bool:
+        plain = not (event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier)
+        if plain and event.key() == Qt.Key.Key_Left:
+            self.request_prev_file.emit()
+            return True
+        if plain and event.key() == Qt.Key.Key_Right:
+            self.request_next_file.emit()
+            return True
+        return super().handle_key_event(event)
+
+    def _install_window_filter(self) -> None:
+        win = self.window()
+        if win is self._installed_window:
+            return
+        self._remove_window_filter()
+        if win is not None and win is not self:
+            win.installEventFilter(self)
+            self._installed_window = win
+
+    def _remove_window_filter(self) -> None:
+        win = self._installed_window
+        self._installed_window = None
+        if win is not None:
+            try:
+                win.removeEventFilter(self)
+            except RuntimeError:  # Window already deleted.
+                pass
+
+    def _sync_fullscreen_state(self) -> None:
+        win = self.window()
+        is_fs = bool(win is not None and win is not self and win.isFullScreen())
+        if is_fs and not self._in_fullscreen:
+            self._enter_fullscreen_mode()
+        elif not is_fs and self._in_fullscreen:
+            self._exit_fullscreen_mode()
+
+    def _refit_for_viewport(self) -> None:
+        if not self.view.has_image():
+            return
+        if self.view.is_fit_mode():
+            self.view.fit_to_window()
+
+    def _restore_view_cursor(self) -> None:
+        if self.view._eyedropper_active:
+            self.view.viewport().setCursor(Qt.CursorShape.CrossCursor)
+        else:
+            self.view.viewport().unsetCursor()
+
+    def _enter_fullscreen_mode(self) -> None:
+        self._in_fullscreen = True
+        self._fullscreen_idle_timer.stop()
+        self.info_lbl.hide()
+        self.toolbar.hide()
+        self.chrome_visibility_requested.emit(False)
+        self.view.setFocus()
+        self._refit_for_viewport()
+        self._refit_timer.start()
+
+    def _exit_fullscreen_mode(self) -> None:
+        self._in_fullscreen = False
+        self._fullscreen_idle_timer.stop()
+        self._restore_view_cursor()
+        self.info_lbl.show()
+        self.chrome_visibility_requested.emit(True)
+        self._refit_for_viewport()
+        self._refit_timer.start()
+
+    def on_user_active(self) -> None:
+        """Reveal overlay chrome on pointer movement in fullscreen and arm idle auto-hide."""
+        if not self._in_fullscreen:
+            return
+        win = self.window()
+        if win is None or not win.isFullScreen():
+            return
+        self._restore_view_cursor()
+        if self._is_loaded:
+            self._reposition_toolbar()
+            self.toolbar.show()
+        self.chrome_visibility_requested.emit(True)
+        self._fullscreen_idle_timer.start()
+
+    def _on_fullscreen_idle(self) -> None:
+        """Hide overlay chrome and cursor after inactivity in fullscreen."""
+        win = self.window()
+        if not self._in_fullscreen or win is None or not win.isFullScreen():
+            return
+        if QApplication.activePopupWidget() is not None:
+            self._fullscreen_idle_timer.start()
+            return
+        self.toolbar.hide()
+        self.chrome_visibility_requested.emit(False)
+        if not self.view._eyedropper_active:
+            self.view.viewport().setCursor(Qt.CursorShape.BlankCursor)
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self._install_window_filter()
+        self._sync_fullscreen_state()
+
+    def eventFilter(self, watched: object, event: QEvent) -> bool:
+        if watched is self._installed_window and event.type() == QEvent.Type.WindowStateChange:
+            self._sync_fullscreen_state()
+        return super().eventFilter(watched, event)
 
     def toggle_slideshow(self) -> None:
         icon_color = getattr(self, "_icon_color", "#1C1C1E")
@@ -671,18 +1409,27 @@ class ImagePanel(BaseViewerPanel):
         else:
             self.slideshow_timer.start()
             self.btn_play.setIcon(_render_monochrome_toolbar_icon("pause", icon_color, 16))
-            
+
     def _on_slideshow_timeout(self) -> None:
         self.request_next_file.emit()
 
     def cleanup(self) -> None:
         super().cleanup()
+        self._cancel_pending_decode()
+        self._flash_timer.stop()
+        self._fullscreen_idle_timer.stop()
+        self._refit_timer.stop()
+        self._remove_window_filter()
+        self._in_fullscreen = False
+        self._restore_view_cursor()
         self.slideshow_timer.stop()
         icon_color = getattr(self, "_icon_color", "#1C1C1E")
         self.btn_play.setIcon(_render_monochrome_toolbar_icon("play", icon_color, 16))
-        if hasattr(self, '_movie') and self._movie:
-            self._movie.stop()
-            self._movie.deleteLater()
-            self._movie = None
+        self._stop_movie()
+        self.set_eyedropper_mode(False)
         self.view.clear_image()
+        self.inspector.clear()
+        self._set_multipage_controls_visible(False)
+        self._page_index = 0
+        self._page_count = 1
         self._is_loaded = False

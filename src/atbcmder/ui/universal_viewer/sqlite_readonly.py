@@ -23,21 +23,53 @@ _ALLOWED_ACTIONS = frozenset({
     sqlite3.SQLITE_FUNCTION,
     getattr(sqlite3, "SQLITE_RECURSIVE", 33),
 })
-#: PRAGMAs that only read state.
-_READ_PRAGMAS = frozenset({
+#: Schema introspection PRAGMAs that are strictly read-only and accept a table/index name in ``arg2``.
+_READ_INTROSPECT_PRAGMAS = frozenset({
     "table_info", "table_xinfo", "index_list", "index_info", "index_xinfo",
-    "foreign_key_list", "database_list", "collation_list", "function_list",
-    "compile_options", "page_count", "page_size", "encoding", "user_version",
-    "application_id", "schema_version", "freelist_count", "journal_mode",
+    "foreign_key_list",
 })
+#: PRAGMAs that read state only when invoked without a value argument (``arg2 is None``).
+_READ_NOARG_PRAGMAS = frozenset({
+    "database_list", "collation_list", "function_list", "compile_options",
+    "page_count", "page_size", "encoding", "user_version", "application_id",
+    "schema_version", "freelist_count", "journal_mode",
+})
+#: Union kept for backwards compatibility.
+_READ_PRAGMAS = _READ_INTROSPECT_PRAGMAS | _READ_NOARG_PRAGMAS
+
+
+def quote_sqlite_identifier(name: str) -> str:
+    """Safely double-quote a SQLite table or column identifier."""
+    if "\x00" in name:
+        raise ValueError("SQLite identifier cannot contain NUL bytes")
+    return '"' + name.replace('"', '""') + '"'
+
+
+def escape_like_pattern(query: str, escape_char: str = "\\") -> str:
+    """Escape LIKE wildcards (``%``, ``_``, and *escape_char*) for substring search."""
+    escaped = query.replace(escape_char, escape_char + escape_char)
+    escaped = escaped.replace("%", escape_char + "%")
+    escaped = escaped.replace("_", escape_char + "_")
+    return f"%{escaped}%"
 
 
 def _authorizer(action: int, arg1: str | None, arg2: str | None,
                 _db: str | None, _trigger: str | None) -> int:
+    """Strict allowlist authorizer permitting only read-only SQLite operations.
+
+    Explicitly denies INSERT, UPDATE, DELETE, CREATE_*, DROP_*, ALTER_*,
+    ATTACH, DETACH, REINDEX, VACUUM, SAVEPOINT, TRANSACTION, and mutating
+    PRAGMA statements (any PRAGMA outside the read-only allowlist or passing
+    a value to a state-reading PRAGMA).
+    """
     if action in _ALLOWED_ACTIONS:
         return sqlite3.SQLITE_OK
-    if action == sqlite3.SQLITE_PRAGMA and arg1 and arg1.lower() in _READ_PRAGMAS and arg2 is None:
-        return sqlite3.SQLITE_OK
+    if action == sqlite3.SQLITE_PRAGMA and arg1:
+        pragma = arg1.lower()
+        if pragma in _READ_INTROSPECT_PRAGMAS:
+            return sqlite3.SQLITE_OK
+        if pragma in _READ_NOARG_PRAGMAS and arg2 is None:
+            return sqlite3.SQLITE_OK
     return sqlite3.SQLITE_DENY
 
 

@@ -2923,8 +2923,8 @@ msgstr "클립보드에 이름 복사"
 msgid "Copy Path"
 msgstr "경로 복사"
 
-msgid "Copy Path (%s)"
-msgstr "경로 복사(%s)"
+#~ msgid "Copy Path (%s)"
+#~ msgstr "경로 복사(%s)"
 
 #: src/atbcmder/ui/main_window.py:3844 src/atbcmder/ui/main_window.py:3859
 msgid "Copy Progress"
@@ -7652,8 +7652,10 @@ msgstr "사용 가능한 새 버전:"
 msgid "New:"
 msgstr "새로운 기능:"
 
-#~ msgid "Next"
-#~ msgstr "다음"
+#: src/atbcmder/ui/universal_viewer/font_panel.py:433
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1161
+msgid "Next"
+msgstr "다음"
 
 msgid "Next (N)"
 msgstr "다음(N)"
@@ -8811,10 +8813,8 @@ msgstr "웨이브 파일 재생"
 msgid "Play/Pause Slideshow"
 msgstr "슬라이드 쇼 재생/일시 중지"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:322
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:435
-msgid "Playback Speed ([ / ])"
-msgstr "재생 속도([ / ])"
+#~ msgid "Playback Speed ([ / ])"
+#~ msgstr "재생 속도([ / ])"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:370
 msgid "Playing"
@@ -8918,8 +8918,10 @@ msgstr "명령 모드를 활성화하려면 '/'를 누르세요."
 msgid "Pressure:"
 msgstr "압력:"
 
-#~ msgid "Prev"
-#~ msgstr "이전"
+#: src/atbcmder/ui/universal_viewer/font_panel.py:429
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1160
+msgid "Prev"
+msgstr "이전"
 
 msgid "Prev (P)"
 msgstr "이전 (P)"
@@ -11917,13 +11919,11 @@ msgstr "제목:"
 #~ msgid "Subtitles"
 #~ msgstr "자막"
 
-msgid "Subtitles (*.srt *.vtt)"
-msgstr "자막(*.srt *.vtt)"
+#~ msgid "Subtitles (*.srt *.vtt)"
+#~ msgstr "자막(*.srt *.vtt)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
-msgid "Subtitles (C / V)"
-msgstr "자막(C/V)"
+#~ msgid "Subtitles (C / V)"
+#~ msgstr "자막(C/V)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:474
 msgid "Subtitles Off"
@@ -16429,3 +16429,1960 @@ msgstr "아카이브 읽는 중…"
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:406
 msgid "Showing the first %d entries only."
 msgstr "처음 %d개 항목만 표시합니다."
+
+#: src/atbcmder/ui/editor/window.py:1054
+msgid "%s (On Disk)"
+msgstr "%s (디스크 버전)"
+
+#: src/atbcmder/ui/editor/window.py:1055
+msgid "%s (Unsaved Buffer)"
+msgstr "%s (저장되지 않은 버퍼)"
+
+#: src/atbcmder/ui/editor/window.py:307
+#: src/atbcmder/ui/editor/window.py:2002
+msgid "&Diff Unsaved Changes..."
+msgstr "저장되지 않은 변경 사항 비교(&D)..."
+
+#: src/atbcmder/ui/editor/window.py:378
+#: src/atbcmder/ui/editor/window.py:2015
+msgid "&Duplicate Line"
+msgstr "줄 복제(&D)"
+
+#: src/atbcmder/ui/editor/window.py:398
+#: src/atbcmder/ui/editor/window.py:2019
+msgid "&Sort Lines"
+msgstr "줄 정렬(&S)"
+
+#: src/atbcmder/ui/editor/status_bar.py:296
+#: src/atbcmder/ui/editor/status_bar.py:705
+msgid "Auto"
+msgstr "자동"
+
+#: src/atbcmder/ui/editor/status_bar.py:696
+msgid "Buffer is read-only"
+msgstr "버퍼가 읽기 전용입니다"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:160
+msgid "Compare editor buffer with the modified file on disk"
+msgstr "편집기 내용과 디스크의 수정된 파일 비교"
+
+#: src/atbcmder/ui/editor/window.py:1034
+msgid "Could not prepare diff preview:\n%s"
+msgstr "차이점 미리보기를 준비할 수 없습니다:\n%s"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:159
+msgid "Diff"
+msgstr "차이 비교"
+
+#: src/atbcmder/ui/editor/window.py:1006
+#: src/atbcmder/ui/editor/window.py:1014
+#: src/atbcmder/ui/editor/window.py:1033
+#: src/atbcmder/ui/editor/window.py:1046
+msgid "Diff Unsaved Changes"
+msgstr "저장되지 않은 변경 사항 비교"
+
+#: src/atbcmder/ui/editor/window.py:528
+msgid "Diff unsaved changes against disk (Alt+D)"
+msgstr "디스크 파일과 저장되지 않은 변경 사항 비교 (Alt+D)"
+
+#: src/atbcmder/ui/editor/window.py:528
+msgid "Diff unsaved changes against disk (⌥D)"
+msgstr "디스크 파일과 저장되지 않은 변경 사항 비교 (⌥D)"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:173
+msgid "Dismiss notice and keep current editor content"
+msgstr "알림을 닫고 현재 편집기 내용 유지"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:167
+msgid "Dismiss notice and keep the buffer open"
+msgstr "알림을 닫고 버퍼를 열린 상태로 유지"
+
+#: src/atbcmder/ui/editor/replace_bar.py:115
+#: src/atbcmder/ui/editor/replace_bar.py:374
+msgid "In Selection"
+msgstr "선택 영역 내"
+
+#: src/atbcmder/ui/editor/status_bar.py:334
+#: src/atbcmder/ui/editor/status_bar.py:707
+msgid "Indent Using Spaces"
+msgstr "공백으로 들여쓰기"
+
+#: src/atbcmder/ui/editor/status_bar.py:343
+#: src/atbcmder/ui/editor/status_bar.py:708
+msgid "Indent Using Tabs"
+msgstr "탭으로 들여쓰기"
+
+#: src/atbcmder/ui/editor/status_bar.py:698
+msgid "Indentation style and width (Click to change)"
+msgstr "들여쓰기 방식 및 너비 (클릭하여 변경)"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:166
+msgid "Keep Open"
+msgstr "열린 상태로 유지"
+
+#: src/atbcmder/ui/editor/window.py:383
+#: src/atbcmder/ui/editor/window.py:2016
+msgid "Move Line &Up"
+msgstr "줄 위로 이동(&U)"
+
+#: src/atbcmder/ui/editor/window.py:388
+#: src/atbcmder/ui/editor/window.py:2017
+msgid "Move Line Do&wn"
+msgstr "줄 아래로 이동(&W)"
+
+#: src/atbcmder/ui/editor/window.py:1047
+msgid "No differences between the editor buffer and the file on disk."
+msgstr "편집기 내용과 디스크 파일 간에 차이가 없습니다."
+
+#: src/atbcmder/ui/editor/status_bar.py:306
+#: src/atbcmder/ui/editor/status_bar.py:596
+#: src/atbcmder/ui/editor/status_bar.py:706
+msgid "Plain Text"
+msgstr "일반 텍스트"
+
+#: src/atbcmder/ui/editor/window.py:314
+#: src/atbcmder/ui/editor/window.py:2003
+msgid "Read-&Only Mode"
+msgstr "읽기 전용 모드(&O)"
+
+#: src/atbcmder/ui/editor/status_bar.py:587
+msgid "Read-Only"
+msgstr "읽기 전용"
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:158
+msgid "Reload the file from disk"
+msgstr "디스크에서 파일 다시 불러오기"
+
+#: src/atbcmder/ui/editor/replace_bar.py:116
+#: src/atbcmder/ui/editor/replace_bar.py:375
+msgid "Search and replace only within the selected text"
+msgstr "선택한 텍스트 내에서만 찾기 및 바꾸기"
+
+#: src/atbcmder/ui/editor/window.py:457
+#: src/atbcmder/ui/editor/window.py:2032
+msgid "Show &Whitespace and EOL"
+msgstr "공백 문자 및 줄 끝 표시(&W)"
+
+#: src/atbcmder/ui/editor/status_bar.py:625
+msgid "Spaces: %d"
+msgstr "공백: %d"
+
+#: src/atbcmder/ui/editor/status_bar.py:697
+msgid "Syntax highlighting language (Click to change)"
+msgstr "구문 강조 언어 (클릭하여 변경)"
+
+#: src/atbcmder/ui/editor/status_bar.py:357
+#: src/atbcmder/ui/editor/status_bar.py:710
+msgid "Tab Width: %d"
+msgstr "탭 너비: %d"
+
+#: src/atbcmder/ui/editor/status_bar.py:627
+msgid "Tabs: %d"
+msgstr "탭: %d"
+
+#: src/atbcmder/ui/editor/window.py:1015
+msgid "The file '%s' no longer exists on disk."
+msgstr "파일 '%s'이(가) 더 이상 디스크에 존재하지 않습니다."
+
+#: src/atbcmder/ui/editor/window.py:1007
+msgid "This document has not been saved to disk yet."
+msgstr "이 문서는 아직 디스크에 저장되지 않았습니다."
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:170
+msgid "This file has been modified on disk by another program."
+msgstr "다른 프로그램에 의해 디스크의 이 파일이 수정되었습니다."
+
+#: src/atbcmder/ui/editor/file_watcher_banner.py:164
+msgid ""
+"This file was deleted or moved on disk. Save to recreate it, or "
+"keep it open."
+msgstr "이 파일이 디스크에서 삭제되거나 이동되었습니다. 저장하여 다시 생성하거나 열린 상태로 유지할 수 있습니다."
+
+#: src/atbcmder/ui/editor/window.py:393
+#: src/atbcmder/ui/editor/window.py:2018
+msgid "Toggle &Comment"
+msgstr "주석 전환(&C)"
+
+#: src/atbcmder/ui/editor/window.py:402
+#: src/atbcmder/ui/editor/window.py:2020
+msgid "Trim Trailing &Whitespace"
+msgstr "후행 공백 제거(&W)"
+
+#: src/atbcmder/ui/image_editor_export.py:210
+#: src/atbcmder/ui/image_editor_export.py:410
+msgid "Background Fill:"
+msgstr "배경 채우기:"
+
+#: src/atbcmder/ui/image_editor_color.py:139
+#: src/atbcmder/ui/image_editor_color.py:246
+msgid "Before / After"
+msgstr "원본 비교"
+
+#: src/atbcmder/ui/image_editor_export.py:218
+#: src/atbcmder/ui/image_editor_export.py:412
+msgid "Black"
+msgstr "검정"
+
+#: src/atbcmder/ui/image_editor_color.py:103
+msgid "Brightness"
+msgstr "밝기"
+
+#: src/atbcmder/ui/image_editor_export.py:138
+msgid "Camera & Lens"
+msgstr "카메라 및 렌즈"
+
+#: src/atbcmder/ui/image_editor_export.py:307
+msgid "Choose Background Color"
+msgstr "배경색 선택"
+
+#: src/atbcmder/ui/image_editor_color.py:134
+#: src/atbcmder/ui/image_editor_color.py:268
+#: src/atbcmder/ui/image_editor.py:1301
+#: src/atbcmder/ui/image_editor.py:3230
+msgid "Color & Tone"
+msgstr "색상 및 톤"
+
+#: src/atbcmder/ui/image_editor_color.py:104
+msgid "Contrast"
+msgstr "대비"
+
+#: src/atbcmder/ui/image_editor_export.py:220
+#: src/atbcmder/ui/image_editor_export.py:413
+msgid "Custom…"
+msgstr "사용자 지정…"
+
+#: src/atbcmder/ui/image_editor_export.py:440
+#: src/atbcmder/ui/image_editor_export.py:512
+#: src/atbcmder/ui/image_editor.py:1310
+#: src/atbcmder/ui/image_editor.py:3232
+msgid "EXIF & Image Metadata"
+msgstr "EXIF 및 이미지 메타데이터"
+
+#: src/atbcmder/ui/image_editor_export.py:233
+#: src/atbcmder/ui/image_editor_export.py:414
+msgid "Estimated Size:"
+msgstr "예상 크기:"
+
+#: src/atbcmder/ui/image_editor_export.py:373
+#: src/atbcmder/ui/image_editor_export.py:382
+msgid "Export Error"
+msgstr "내보내기 오류"
+
+#: src/atbcmder/ui/image_editor_export.py:161
+#: src/atbcmder/ui/image_editor_export.py:395
+#: src/atbcmder/ui/image_editor_export.py:407
+msgid "Export Image"
+msgstr "이미지 내보내기"
+
+#: src/atbcmder/ui/image_editor_color.py:176
+#: src/atbcmder/ui/image_editor_color.py:277
+#: src/atbcmder/ui/image_editor_export.py:258
+#: src/atbcmder/ui/image_editor_export.py:420
+#: src/atbcmder/ui/image_editor.py:1318
+#: src/atbcmder/ui/image_editor.py:3234
+msgid "Export…"
+msgstr "내보내기…"
+
+#: src/atbcmder/ui/image_editor_export.py:139
+msgid "Exposure"
+msgstr "노출"
+
+#: src/atbcmder/ui/image_editor_export.py:137
+msgid "File & Dimensions"
+msgstr "파일 및 해상도"
+
+#: src/atbcmder/ui/image_editor_export.py:177
+#: src/atbcmder/ui/image_editor_export.py:408
+msgid "Format:"
+msgstr "형식:"
+
+#: src/atbcmder/ui/image_editor_export.py:140
+msgid "GPS Location"
+msgstr "GPS 위치"
+
+#: src/atbcmder/ui/image_editor_export.py:480
+msgid "No EXIF metadata found; showing basic image properties."
+msgstr "EXIF 메타데이터가 없습니다. 기본 이미지 속성만 표시합니다."
+
+#: src/atbcmder/ui/image_editor_export.py:141
+msgid "Other Metadata"
+msgstr "기타 메타데이터"
+
+#: src/atbcmder/ui/image_editor_export.py:192
+#: src/atbcmder/ui/image_editor_export.py:409
+msgid "Quality:"
+msgstr "품질:"
+
+#: src/atbcmder/ui/image_editor_export.py:247
+#: src/atbcmder/ui/image_editor_export.py:417
+msgid ""
+"Recommended when sharing images online. Uncheck to keep camera E"
+"XIF (embedded thumbnails are always scrubbed)."
+msgstr "온라인에 이미지를 공유할 때 권장합니다. 카메라 EXIF를 유지하려면 선택을 해제하세요(내장 축소판은 항상 제거됩니다)."
+
+#: src/atbcmder/ui/image_editor_color.py:105
+msgid "Saturation"
+msgstr "채도"
+
+#: src/atbcmder/ui/image_editor_color.py:107
+msgid "Sharpen"
+msgstr "선명하게"
+
+#: src/atbcmder/ui/image_editor_export.py:476
+msgid "Showing %d metadata fields."
+msgstr "메타데이터 필드 %d개 표시 중."
+
+#: src/atbcmder/ui/image_editor_color.py:244
+msgid "Showing Original (Before)"
+msgstr "원본 표시 중 (조정 전)"
+
+#: src/atbcmder/ui/image_editor_export.py:241
+#: src/atbcmder/ui/image_editor_export.py:415
+msgid "Strip EXIF, GPS & thumbnail metadata"
+msgstr "EXIF, GPS 및 축소판 메타데이터 제거"
+
+#: src/atbcmder/ui/image_editor_color.py:106
+msgid "Temperature"
+msgstr "색온도"
+
+#: src/atbcmder/ui/image_editor_color.py:141
+#: src/atbcmder/ui/image_editor_color.py:270
+msgid "Toggle comparison with the unadjusted image"
+msgstr "조정 전 이미지와의 비교 전환"
+
+#: src/atbcmder/ui/image_editor_export.py:216
+#: src/atbcmder/ui/image_editor_export.py:411
+msgid "White"
+msgstr "흰색"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
+msgid "%s (Line %d)"
+msgstr "%s (%d번째 줄)"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:608
+msgid "Copy JSONPath (%s)"
+msgstr "JSONPath 복사 (%s)"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:612
+msgid "Copy Subtree"
+msgstr "하위 트리 복사"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:603
+msgid "Copy XPath (%s)"
+msgstr "XPath 복사 (%s)"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
+msgid "Could not export HTML to '%s'."
+msgstr "HTML을 '%s'(으)로 내보낼 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
+msgid "Could not export PDF to '%s'."
+msgstr "PDF를 '%s'(으)로 내보낼 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:521
+msgid "Could not load raw source: %s"
+msgstr "원본 소스를 불러올 수 없습니다: %s"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
+msgid "Data Inspector:"
+msgstr "데이터 인스펙터:"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1113
+msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
+msgstr "16진수(0x...) 또는 10진수로 바이트 오프셋 입력 (0 - 0x%X):"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
+msgid "Export Markdown as HTML"
+msgstr "Markdown을 HTML로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
+msgid "Export Markdown as PDF"
+msgstr "Markdown을 PDF로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
+msgid "Export as HTML…"
+msgstr "HTML로 내보내기…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
+msgid "Export as PDF…"
+msgstr "PDF로 내보내기…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
+msgid "Export rendered Markdown as HTML or PDF"
+msgstr "렌더링된 Markdown을 HTML 또는 PDF로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
+msgid "Export ▾"
+msgstr "내보내기 ▾"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1587
+msgid "File rotated — reloaded from start"
+msgstr "파일이 로테이션됨 — 처음부터 다시 불러왔습니다"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1581
+msgid "File truncated — reloaded from start"
+msgstr "파일이 잘림 — 처음부터 다시 불러왔습니다"
+
+#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
+msgid "Frontmatter"
+msgstr "프런트매터"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1112
+msgid "Go to Offset"
+msgstr "오프셋으로 이동"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
+msgid "Go to Offset…"
+msgstr "오프셋으로 이동…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
+msgid "HTML Files (*.html *.htm);;All Files (*)"
+msgstr "HTML 파일 (*.html *.htm);;모든 파일 (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1120
+msgid "Invalid offset value"
+msgstr "잘못된 오프셋 값입니다"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
+msgid "Jump to a byte offset in hex (0x...) or decimal"
+msgstr "16진수(0x...) 또는 10진수 바이트 오프셋으로 이동"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
+msgid "PDF Files (*.pdf);;All Files (*)"
+msgstr "PDF 파일 (*.pdf);;모든 파일 (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:586
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1196
+msgid "Paused — Resume Tail"
+msgstr "일시 중지됨 — 실시간 추적 재개"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:374
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Raw Source"
+msgstr "원본 소스"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
+msgid "Show side-by-side synced Source and Preview"
+msgstr "소스와 미리보기를 나란히 동기화하여 표시"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
+msgid "Split"
+msgstr "분할"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:339
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1012
+msgid ""
+"Structure truncated for performance — switch to Raw Source to in"
+"spect full file."
+msgstr "성능을 위해 구조 표시가 일부 생략되었습니다 — 전체 파일을 보려면 원본 소스로 전환하세요."
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:376
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1009
+msgid "Toggle between structured Tree View and formatted Raw Source"
+msgstr "구조화된 트리 보기와 서식 있는 원본 소스 간 전환"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Tree View"
+msgstr "트리 보기"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1592
+msgid "Watched file was deleted or moved"
+msgstr "감시 중인 파일이 삭제되거나 이동되었습니다"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:808
+msgid "%d matching rows"
+msgstr "일치하는 행 %d개"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:530
+msgid "%d rows in %.1f ms"
+msgstr "%d개 행 (%.1f ms)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:814
+msgid "%d%s matching rows"
+msgstr "일치하는 행 %d%s개"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:526
+msgid "%d+ rows (truncated) in %.1f ms"
+msgstr "%d+개 행 (일부 생략, %.1f ms)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1108
+msgid "(%d files)"
+msgstr "(%d개 파일)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:54
+msgid "... truncated (%d bytes total)"
+msgstr "... 생략됨 (총 %d바이트)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:543
+msgid "Archive Password"
+msgstr "아카이브 암호"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:644
+msgid "Blocked unsafe archive path: %s"
+msgstr "안전하지 않은 아카이브 경로가 차단되었습니다: %s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:403
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1204
+msgid "Browse in Panel"
+msgstr "패널에서 탐색"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:867
+msgid "Browse in Panel (vfs://)"
+msgstr "패널에서 탐색 (vfs://)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:518
+msgid "Cancelled (%.1f ms)"
+msgstr "취소됨 (%.1f ms)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:649
+msgid ""
+"Cannot preview '%s': exceeds %s preview limit. Extract the file "
+"instead."
+msgstr "'%s'을(를) 미리볼 수 없습니다: %s 미리보기 한도를 초과합니다. 압축을 풀어 확인하세요."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
+msgid "Columns (%d)"
+msgstr "열 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:655
+msgid "Could not preview file: %s"
+msgstr "파일을 미리볼 수 없습니다: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:606
+msgid "DDL"
+msgstr "DDL 정의"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:635
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1490
+msgid "Data"
+msgstr "데이터"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:345
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1199
+msgid "Enter Password…"
+msgstr "암호 입력…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:540
+msgid "Enter password for archive:"
+msgstr "아카이브 암호 입력:"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:797
+msgid "Enter password to extract from '%s':"
+msgstr "'%s'의 압축을 풀려면 암호를 입력하세요:"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:558
+msgid "Enter password to open '%s':"
+msgstr "'%s'을(를) 열려면 암호를 입력하세요:"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:625
+msgid "Enter password to preview '%s':"
+msgstr "'%s'을(를) 미리보려면 암호를 입력하세요:"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:619
+msgid "Enter read-only SELECT / PRAGMA SQL query…"
+msgstr "읽기 전용 SELECT / PRAGMA SQL 쿼리 입력…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:508
+msgid "Error (%.1f ms): %s"
+msgstr "오류 (%.1f ms): %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:633
+msgid "Event / SQL"
+msgstr "이벤트 / SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:612
+msgid "Execute read-only SQL query (⌘↩ / Ctrl+Enter)"
+msgstr "읽기 전용 SQL 쿼리 실행 (⌘↩ / Ctrl+Enter)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
+msgid "Export Query Results as CSV"
+msgstr "쿼리 결과를 CSV로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
+msgid "Export Query Results as JSON"
+msgstr "쿼리 결과를 JSON으로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
+msgid "Export Query Results as SQL"
+msgstr "쿼리 결과를 SQL로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:972
+msgid "Export Table as CSV"
+msgstr "테이블을 CSV로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
+msgid "Export Table as JSON"
+msgstr "테이블을 JSON으로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
+msgid "Export Table as SQL"
+msgstr "테이블을 SQL로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1487
+msgid "Export as CSV…"
+msgstr "CSV로 내보내기…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1488
+msgid "Export as JSON…"
+msgstr "JSON으로 내보내기…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:618
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:591
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1489
+msgid "Export as SQL (INSERT)…"
+msgstr "SQL (INSERT)로 내보내기…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:601
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:984
+msgid "Export failed: %s"
+msgstr "내보내기 실패: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:599
+msgid "Exported %d rows"
+msgstr "%d개 행을 내보냈습니다"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:728
+msgid "Extract All Files To…"
+msgstr "모든 파일 압축 풀기 위치…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:399
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:863
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1203
+msgid "Extract All…"
+msgstr "모두 압축 풀기…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:843
+msgid "Extract Folder…"
+msgstr "폴더 압축 풀기…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:717
+msgid "Extract Selected Items To…"
+msgstr "선택한 항목 압축 풀기 위치…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:395
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:843
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1202
+msgid "Extract Selected…"
+msgstr "선택 항목 압축 풀기…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:782
+msgid "Extracted %d items"
+msgstr "%d개 항목의 압축을 풀었습니다"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:774
+msgid "Extracting %d/%d…"
+msgstr "압축 푸는 중 %d/%d…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:768
+msgid "Extracting…"
+msgstr "압축 푸는 중…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:804
+msgid "Extraction failed: %s"
+msgstr "압축 풀기 실패: %s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:492
+msgid "Flat List"
+msgstr "평면 목록"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:604
+msgid "Foreign Keys (%d)"
+msgstr "외래 키 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
+msgid "From"
+msgstr "원본 열"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:312
+msgid "Hex"
+msgstr "16진수"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:624
+msgid "ID"
+msgstr "ID"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:310
+msgid "Image"
+msgstr "이미지"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:633
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:639
+msgid "Incorrect password for encrypted archive member."
+msgstr "암호화된 아카이브 항목의 암호가 올바르지 않습니다."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:636
+msgid "Incorrect password. Enter password for '%s':"
+msgstr "암호가 올바르지 않습니다. '%s'의 암호를 다시 입력하세요:"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:603
+msgid "Indexes (%d)"
+msgstr "인덱스 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:555
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1027
+msgid "Inspect Cell / BLOB…"
+msgstr "셀 / BLOB 검사…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:303
+msgid "Inspect Cell — %s"
+msgstr "셀 검사 — %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
+msgid "Inspect Cell…"
+msgstr "셀 검사…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
+msgid "Interrupt running query"
+msgstr "실행 중인 쿼리 중단"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:308
+msgid "JSON"
+msgstr "JSON"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
+msgid "JSON Files (*.json);;All Files (*)"
+msgstr "JSON 파일 (*.json);;모든 파일 (*)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:613
+msgid "NOT NULL"
+msgstr "NOT NULL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:629
+msgid "ON DELETE"
+msgstr "ON DELETE"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:628
+msgid "ON UPDATE"
+msgstr "ON UPDATE"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:620
+msgid "Origin"
+msgstr "출처"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:622
+msgid "Password is required to preview this encrypted file."
+msgstr "이 암호화된 파일을 미리보려면 암호가 필요합니다."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:838
+msgid "Preview File"
+msgstr "파일 미리보기"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:615
+msgid "Primary Key"
+msgstr "기본 키"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:415
+msgid "Query History…"
+msgstr "쿼리 기록…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:475
+msgid "Query cancelled"
+msgstr "쿼리가 취소되었습니다"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1053
+msgid "Query in SQL Console"
+msgstr "SQL 콘솔에서 쿼리"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:392
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:624
+msgid "Read-only SQL sandbox ready"
+msgstr "읽기 전용 SQL 샌드박스 준비 완료"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:611
+msgid "Run Query"
+msgstr "쿼리 실행"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:464
+msgid "Running query…"
+msgstr "쿼리 실행 중…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:643
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1492
+msgid "SQL Console"
+msgstr "SQL 콘솔"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
+msgid "SQL Files (*.sql);;All Files (*)"
+msgstr "SQL 파일 (*.sql);;모든 파일 (*)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:292
+msgid "Save BLOB to File"
+msgstr "BLOB을 파일로 저장"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:314
+msgid "Save BLOB…"
+msgstr "BLOB 저장…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:639
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1491
+msgid "Schema"
+msgstr "스키마"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:825
+msgid "Search failed: %s"
+msgstr "검색 실패: %s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:493
+msgid "Switch to flat file list view"
+msgstr "평면 파일 목록 보기로 전환"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:496
+msgid "Switch to hierarchical directory tree view"
+msgstr "계층적 디렉터리 트리 보기로 전환"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:626
+msgid "Target Table"
+msgstr "대상 테이블"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:627
+msgid "To"
+msgstr "대상 열"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:605
+msgid "Triggers (%d)"
+msgstr "트리거 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
+msgid "Unique"
+msgstr "고유"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
+msgid "Word Wrap"
+msgstr "자동 줄 바꿈"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:62
+msgid "%s %d"
+msgstr "%s %d"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:594
+msgid "A-B Loop ([ / ] / \\)"
+msgstr "A-B 구간 반복 ([ / ] / \\)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:763
+msgid "A-B Loop Cleared"
+msgstr "A-B 구간 반복 해제됨"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:736
+#: src/atbcmder/ui/universal_viewer/media_panel.py:757
+msgid "A-B Loop: %s → %s"
+msgstr "A-B 반복: %s → %s"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:770
+msgid "A-B Loop: Off"
+msgstr "A-B 반복: 끔"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:143
+msgid "Album"
+msgstr "앨범"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:142
+msgid "Artist"
+msgstr "아티스트"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:235
+msgid "Audio #%d"
+msgstr "오디오 트랙 #%d"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:211
+msgid "Audio Bitrate"
+msgstr "오디오 비트레이트"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:183
+msgid "Audio Codec"
+msgstr "오디오 코덱"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:794
+#: src/atbcmder/ui/universal_viewer/media_panel.py:819
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:232
+msgid "Audio Track"
+msgstr "오디오 트랙"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:595
+msgid "Audio Tracks"
+msgstr "오디오 트랙 목록"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:215
+msgid "Channels"
+msgstr "채널"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:479
+msgid "Clear A-B Loop (\\)"
+msgstr "A-B 구간 반복 해제 (\\)"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:292
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:472
+msgid "Click image in eyedropper mode to copy HEX"
+msgstr "스포이드 모드에서 이미지를 클릭하면 HEX 색상이 복사됩니다"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:464
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:465
+msgid "Close Inspector"
+msgstr "인스펙터 닫기"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:123
+msgid "Container / Format"
+msgstr "컨테이너 / 형식"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1122
+msgid "Copied %s"
+msgstr "%s 복사됨"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:471
+msgid "Copy HEX color to clipboard"
+msgstr "HEX 색상을 클립보드에 복사"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:514
+msgid "Default Audio Track"
+msgstr "기본 오디오 트랙"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:138
+msgid "Duration"
+msgstr "재생 시간"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:297
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:473
+msgid "EXIF & Metadata"
+msgstr "EXIF 및 메타데이터"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:805
+#: src/atbcmder/ui/universal_viewer/media_panel.py:841
+msgid "Embedded Subtitle"
+msgstr "내장 자막"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:550
+msgid "Embedded Subtitles"
+msgstr "내장 자막 트랙"
+
+#: src/atbcmder/ui/audio_player_dialog.py:965
+msgid "Export current playlist to M3U8"
+msgstr "현재 재생목록을 M3U8로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:253
+msgid "External Subtitle #%d"
+msgstr "외부 자막 #%d"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:259
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:468
+msgid "Eyedropper"
+msgstr "스포이드"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1195
+msgid "Eyedropper Color Picker"
+msgstr "스포이드 색상 추출기"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
+msgid "File Name"
+msgstr "파일 이름"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
+msgid "File Size"
+msgstr "파일 크기"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:862
+msgid "Frame %d / %d"
+msgstr "프레임 %d / %d"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:169
+msgid "Frame Rate"
+msgstr "프레임 속도"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
+msgid "HDR"
+msgstr "HDR"
+
+#: src/atbcmder/ui/audio_player_dialog.py:963
+msgid "Import tracks from M3U / M3U8 playlist"
+msgstr "M3U / M3U8 재생목록에서 트랙 가져오기"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:237
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:463
+msgid "Inspector"
+msgstr "인스펙터"
+
+#: src/atbcmder/ui/audio_player_dialog.py:732
+msgid "Load Playlist"
+msgstr "재생목록 불러오기"
+
+#: src/atbcmder/ui/audio_player_dialog.py:405
+#: src/atbcmder/ui/audio_player_dialog.py:962
+msgid "Load Playlist..."
+msgstr "재생목록 불러오기..."
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:967
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1212
+msgid "Loading image..."
+msgstr "이미지 불러오는 중..."
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:742
+msgid "Loop Point A: %s"
+msgstr "반복 시작점 A: %s"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:750
+msgid "Loop Point B must be after Point A"
+msgstr "반복 끝점 B는 시작점 A보다 뒤여야 합니다"
+
+#: src/atbcmder/ui/audio_lyrics.py:215
+#: src/atbcmder/ui/audio_lyrics.py:311
+#: src/atbcmder/ui/audio_player_dialog.py:362
+#: src/atbcmder/ui/audio_player_dialog.py:960
+msgid "Lyrics"
+msgstr "가사"
+
+#: src/atbcmder/ui/audio_player_dialog.py:746
+msgid "M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"
+msgstr "M3U8 재생목록 (*.m3u8);;M3U 재생목록 (*.m3u)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:271
+msgid "Media Information"
+msgstr "미디어 정보"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:600
+msgid "Media Information (I)"
+msgstr "미디어 정보 (I)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
+msgid "Mono (1)"
+msgstr "모노 (1)"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1194
+msgid "Next Frame"
+msgstr "다음 프레임"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
+msgid "No histogram data"
+msgstr "히스토그램 데이터 없음"
+
+#: src/atbcmder/ui/audio_lyrics.py:221
+#: src/atbcmder/ui/audio_lyrics.py:312
+msgid "No lyrics found for this track"
+msgstr "이 트랙의 가사를 찾을 수 없습니다"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:469
+msgid "Pick pixel color from image"
+msgstr "이미지에서 픽셀 색상 추출"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:258
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:467
+msgid "Pixel Color"
+msgstr "픽셀 색상"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1193
+msgid "Play/Pause Animation"
+msgstr "애니메이션 재생/일시 정지"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:593
+msgid "Playback Speed (- / =)"
+msgstr "재생 속도 (- / =)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:734
+msgid "Playlists (*.m3u *.m3u8)"
+msgstr "재생목록 (*.m3u *.m3u8)"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:276
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:382
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:476
+msgid "Pos: —"
+msgstr "위치: —"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1192
+msgid "Previous Frame"
+msgstr "이전 프레임"
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:250
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:466
+msgid "RGB Histogram"
+msgstr "RGB 히스토그램"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:576
+msgid "Reset Subtitle Delay"
+msgstr "자막 지연 재설정"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:160
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:162
+msgid "Resolution"
+msgstr "해상도"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
+msgid "Sample Rate"
+msgstr "샘플링 레이트"
+
+#: src/atbcmder/ui/audio_player_dialog.py:744
+msgid "Save Playlist"
+msgstr "재생목록 저장"
+
+#: src/atbcmder/ui/audio_player_dialog.py:406
+#: src/atbcmder/ui/audio_player_dialog.py:964
+msgid "Save Playlist..."
+msgstr "재생목록 저장..."
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
+msgid "Set Loop Point A ([)"
+msgstr "반복 시작점 A 설정 ([)"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
+msgid "Set Loop Point B (])"
+msgstr "반복 끝점 B 설정 (])"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:204
+msgid "Stereo (2)"
+msgstr "스테레오 (2)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:250
+msgid "Subtitle #%d"
+msgstr "자막 #%d"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:851
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:570
+msgid "Subtitle Delay: %s ms"
+msgstr "자막 지연: %s ms"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:858
+msgid "Subtitle Delay: 0 ms"
+msgstr "자막 지연: 0 ms"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:572
+msgid "Subtitle Earlier -100 ms (G)"
+msgstr "자막 빠르게 -100 ms (G)"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:574
+msgid "Subtitle Later +100 ms (H)"
+msgstr "자막 느리게 +100 ms (H)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:247
+msgid "Subtitle Track"
+msgstr "자막 트랙"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:965
+msgid "Subtitles (*.srt *.vtt *.ass *.ssa)"
+msgstr "자막 파일 (*.srt *.vtt *.ass *.ssa)"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:596
+msgid "Subtitles (C / V, Delay G / H)"
+msgstr "자막 (C / V, 지연 G / H)"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:141
+msgid "Title"
+msgstr "제목"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1196
+msgid "Toggle Inspector"
+msgstr "인스펙터 전환"
+
+#: src/atbcmder/ui/audio_player_dialog.py:961
+msgid "Toggle Lyrics Panel"
+msgstr "가사 패널 전환"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:256
+msgid "Tracks"
+msgstr "트랙"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:172
+msgid "Video Bitrate"
+msgstr "비디오 비트레이트"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:157
+msgid "Video Codec"
+msgstr "비디오 코덱"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1196
+msgid "Apple Keynote preview"
+msgstr "Apple Keynote 미리보기"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:814
+msgid "Apple Numbers preview"
+msgstr "Apple Numbers 미리보기"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:764
+msgid "Apple Pages preview"
+msgstr "Apple Pages 미리보기"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:360
+msgid "Author(s):"
+msgstr "저자:"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:549
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:806
+msgid "Book Cover & Metadata"
+msgstr "도서 표지 및 메타데이터"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:320
+msgid "Book Info & Metadata"
+msgstr "도서 정보 및 메타데이터"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
+msgid "CSV Files (*.csv)"
+msgstr "CSV 파일 (*.csv)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:500
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1541
+msgid "Cell formula or value"
+msgstr "셀 수식 또는 값"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:365
+msgid "Chapters:"
+msgstr "챕터:"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:565
+msgid "Chart"
+msgstr "차트"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:495
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1672
+msgid "Copy Selected Text"
+msgstr "선택한 텍스트 복사"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
+msgid "Count: %d"
+msgstr "개수: %d"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
+msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
+msgstr "개수: %d  |  합계: %s  |  평균: %s  |  최소: %s  |  최대: %s"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
+msgid "Cover Offset"
+msgstr "표지 오프셋"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:378
+msgid "Description:"
+msgstr "설명:"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:337
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1656
+msgid "Display Page 1 Solo as Book Cover in Dual View"
+msgstr "두 페이지 보기에서 1페이지를 책 표지로 단독 표시"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1544
+msgid "Export Active Sheet as CSV, JSON, or Markdown"
+msgstr "현재 시트를 CSV, JSON 또는 Markdown으로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:493
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1670
+msgid "Export Current Page or Copy Selected Text"
+msgstr "현재 페이지 내보내기 또는 선택한 텍스트 복사"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
+msgid "Export Page as PNG"
+msgstr "페이지를 PNG로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:497
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1674
+msgid "Export Page as PNG…"
+msgstr "페이지를 PNG로 내보내기…"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1446
+msgid "Export Page as Text"
+msgstr "페이지를 텍스트로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:499
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1676
+msgid "Export Page as Text…"
+msgstr "페이지를 텍스트로 내보내기…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
+msgid "Export Sheet as CSV"
+msgstr "시트를 CSV로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
+msgid "Export Sheet as JSON"
+msgstr "시트를 JSON으로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
+msgid "Export Sheet as Markdown"
+msgstr "시트를 Markdown으로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:473
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
+msgid "Export as Markdown…"
+msgstr "Markdown으로 내보내기…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
+msgid "Failed to export sheet: %s"
+msgstr "시트 내보내기 실패: %s"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:458
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1539
+msgid "Filter rows…"
+msgstr "행 필터링…"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:505
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:819
+msgid "Follow System"
+msgstr "시스템 설정 따름"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:522
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:803
+msgid "Font Family"
+msgstr "글꼴 패밀리"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:426
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1524
+msgid "Formulas"
+msgstr "수식"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:440
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1530
+msgid "Freeze Col A"
+msgstr "A열 고정"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1531
+msgid "Freeze First Column While Scrolling"
+msgstr "스크롤 시 첫 번째 열 고정"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1528
+msgid "Freeze First Row While Scrolling"
+msgstr "스크롤 시 첫 번째 행 고정"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:433
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1527
+msgid "Freeze Row 1"
+msgstr "1행 고정"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:539
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:829
+msgid "Full Width"
+msgstr "전체 너비"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:924
+#: src/atbcmder/ui/universal_viewer/document_panel.py:636
+msgid "Generating QuickLook preview…"
+msgstr "빠른 보기 미리보기 생성 중…"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:364
+msgid "Identifier:"
+msgstr "식별자:"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
+msgid "JSON Files (*.json)"
+msgstr "JSON 파일 (*.json)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:530
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:804
+msgid "Line Height"
+msgstr "줄 높이"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1539
+msgid "Loading chapter…"
+msgstr "챕터 불러오는 중…"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:862
+msgid "Loading document…"
+msgstr "문서 불러오는 중…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
+msgid "Loading workbook…"
+msgstr "통합 문서 불러오는 중…"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
+msgid "Markdown Files (*.md)"
+msgstr "Markdown 파일 (*.md)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:537
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:827
+msgid "Medium"
+msgstr "보통"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:516
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:824
+msgid "Monospace"
+msgstr "고정폭"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:536
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:826
+msgid "Narrow"
+msgstr "좁게"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:566
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:808
+msgid "Next Match"
+msgstr "다음 일치 항목"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:343
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:345
+msgid "No Cover"
+msgstr "표지 없음"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:382
+msgid "No description available."
+msgstr "설명이 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1187
+msgid "No embedded QuickLook preview found in this Keynote presentation."
+msgstr "이 Keynote 프레젠테이션에 내장된 빠른 보기 미리보기가 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:805
+msgid "No embedded QuickLook preview found in this Numbers document."
+msgstr "이 Numbers 문서에 내장된 빠른 보기 미리보기가 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:754
+msgid "No embedded QuickLook preview found in this Pages document."
+msgstr "이 Pages 문서에 내장된 빠른 보기 미리보기가 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:352
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1045
+msgid "Outline"
+msgstr "개요"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:327
+msgid "PDF preview engine is not available."
+msgstr "PDF 미리보기 엔진을 사용할 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1419
+msgid "PNG Images (*.png)"
+msgstr "PNG 이미지 (*.png)"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:561
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:807
+msgid "Previous Match"
+msgstr "이전 일치 항목"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1665
+msgid "Print"
+msgstr "프린트"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
+msgid "Print Document (Ctrl+P)"
+msgstr "문서 프린트 (Ctrl+P)"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
+msgid "Print Document (⌘P)"
+msgstr "문서 프린트 (⌘P)"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:363
+msgid "Published:"
+msgstr "출판일:"
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:361
+msgid "Publisher:"
+msgstr "출판사:"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:711
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1442
+#: src/atbcmder/ui/universal_viewer/document_panel.py:359
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1048
+msgid "QuickLook"
+msgstr "빠른 보기"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:237
+msgid "QuickLook did not generate a preview for this file."
+msgstr "빠른 보기가 이 파일의 미리보기를 생성하지 못했습니다."
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:953
+#: src/atbcmder/ui/universal_viewer/document_panel.py:665
+msgid "QuickLook fallback to built-in view: %s"
+msgstr "빠른 보기에서 내장 보기로 전환됨: %s"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
+#: src/atbcmder/ui/universal_viewer/document_panel.py:664
+msgid "QuickLook preview failed."
+msgstr "빠른 보기 미리보기에 실패했습니다."
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:198
+msgid "QuickLook preview is only available on macOS."
+msgstr "빠른 보기 미리보기는 macOS에서만 사용할 수 있습니다."
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:215
+msgid "QuickLook preview timed out."
+msgstr "빠른 보기 미리보기 시간이 초과되었습니다."
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:507
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:802
+msgid "Reader Theme"
+msgstr "읽기 테마"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:544
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:805
+msgid "Reading Width"
+msgstr "읽기 너비"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1661
+msgid "Rotate 90° Counter-Clockwise"
+msgstr "반시계 방향으로 90° 회전"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:515
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:823
+msgid "Sans-Serif"
+msgstr "산세리프"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:503
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:817
+msgid "Sepia"
+msgstr "세피아"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:514
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:822
+msgid "Serif"
+msgstr "세리프"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
+msgid "Slide %d"
+msgstr "슬라이드 %d"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
+msgid "Slide Mode (16:9)"
+msgstr "슬라이드 모드 (16:9)"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
+msgid "Slides"
+msgstr "슬라이드"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:589
+msgid "SmartArt"
+msgstr "SmartArt 그래픽"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1534
+msgid "Sort Active Column Ascending"
+msgstr "현재 열 오름차순 정렬"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:453
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1537
+msgid "Sort Active Column Descending"
+msgstr "현재 열 내림차순 정렬"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:447
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1533
+msgid "Sort A→Z"
+msgstr "정렬 A→Z"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1536
+msgid "Sort Z→A"
+msgstr "정렬 Z→A"
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:513
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:821
+msgid "System Font"
+msgstr "시스템 글꼴"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:707
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1440
+msgid "Toggle 16:9 Single-Slide Presentation Mode"
+msgstr "16:9 단일 슬라이드 프레젠테이션 모드 전환"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1525
+msgid "Toggle Between Evaluated Values and Formulas"
+msgstr "계산된 값과 수식 간 전환"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:355
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1046
+msgid "Toggle Heading Outline Sidebar"
+msgstr "제목 개요 사이드바 전환"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:700
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1437
+msgid "Toggle Slide Outline Sidebar"
+msgstr "슬라이드 개요 사이드바 전환"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:714
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1443
+#: src/atbcmder/ui/universal_viewer/document_panel.py:362
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1049
+msgid "Toggle macOS QuickLook High-Fidelity Preview"
+msgstr "macOS 빠른 보기 고화질 미리보기 전환"
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1199
+msgid "Unable to display embedded Keynote preview."
+msgstr "내장된 Keynote 미리보기를 표시할 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
+msgid "Unable to display embedded Numbers preview."
+msgstr "내장된 Numbers 미리보기를 표시할 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:768
+msgid "Unable to display embedded Pages preview."
+msgstr "내장된 Pages 미리보기를 표시할 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1563
+msgid "Unable to load chapter."
+msgstr "챕터를 불러올 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:332
+msgid "Unable to render preview image."
+msgstr "미리보기 이미지를 렌더링할 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:538
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:828
+msgid "Wide"
+msgstr "넓게"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:201
+msgid "macOS QuickLook (qlmanage) is not available."
+msgstr "macOS 빠른 보기(qlmanage)를 사용할 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
+#: src/atbcmder/ui/universal_viewer/document_panel.py:629
+msgid "macOS QuickLook preview is not available in this environment."
+msgstr "이 환경에서는 macOS 빠른 보기 미리보기를 사용할 수 없습니다."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:802
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1172
+msgid "%d glyphs"
+msgstr "%d개 글리프"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:602
+msgid "(No plain text content)"
+msgstr "(일반 텍스트 내용 없음)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:824
+msgid ""
+"Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent"
+": %.1f"
+msgstr "전진 폭: %.1f px • 경계: %.1f×%.1f px • 어센트: %.1f • 디센트: %.1f"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:899
+msgid "Ascent / Descent / Line Gap"
+msgstr "어센트 / 디센트 / 행간"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:901
+msgid "Bounding Box"
+msgstr "경계 상자"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:635
+msgid "Cc:"
+msgstr "참조:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:459
+#: src/atbcmder/ui/universal_viewer/font_panel.py:763
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1118
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1169
+msgid "Click a glyph to inspect metrics and copy"
+msgstr "글리프를 클릭하여 메트릭을 확인하고 복사합니다"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
+msgid "Code"
+msgstr "코드"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:880
+msgid "Collection Faces"
+msgstr "컬렉션 서체 수"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:869
+msgid "Container Format"
+msgstr "컨테이너 형식"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:849
+msgid "Copied: %s"
+msgstr "복사됨: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:467
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1162
+msgid "Copy Char"
+msgstr "문자 복사"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:471
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1163
+msgid "Copy Codepoint"
+msgstr "코드포인트 복사"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:913
+msgid "Copyright"
+msgstr "저작권"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:889
+msgid "Could not preview attachment: %s"
+msgstr "첨부 파일을 미리볼 수 없습니다: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:909
+msgid "Designer"
+msgstr "디자이너"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:335
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1140
+msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
+msgstr "누락된 글리프를 확인하기 위해 OS 글꼴 대체(NoFontMerging) 비활성화"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:76
+msgid "Discretionary Ligatures (dlig)"
+msgstr "선택적 합자 (dlig)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:762
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1003
+msgid "Email file is too large to render (%s)."
+msgstr "이메일 파일이 너무 커서 렌더링할 수 없습니다 (%s)."
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
+msgid "Export .html"
+msgstr ".html 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
+msgid "Export .py"
+msgstr ".py 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
+msgid "Export Notebook as HTML"
+msgstr "Notebook을 HTML로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
+msgid "Export Notebook as Python Script"
+msgstr "Notebook을 Python 스크립트로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
+msgid "Export notebook as a Python script (.py)"
+msgstr "Notebook을 Python 스크립트(.py)로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
+msgid "Export notebook as a standalone HTML document (.html)"
+msgstr "Notebook을 독립 실행형 HTML 문서(.html)로 내보내기"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Exported"
+msgstr "내보내기 완료"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
+msgid "Failed to export notebook: %s"
+msgstr "Notebook 내보내기 실패: %s"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:870
+msgid "Failed to save attachments: %s"
+msgstr "첨부 파일 저장 실패: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:872
+msgid "Families"
+msgstr "글꼴 패밀리 목록"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:882
+msgid "Family"
+msgstr "패밀리"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:317
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1136
+msgid "Family:"
+msgstr "패밀리:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:422
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1158
+msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
+msgstr "문자, U+XXXX 또는 Unicode 이름으로 글리프 필터링..."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:892
+msgid "Font Revision"
+msgstr "글꼴 리비전"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1030
+msgid "Font file is too large to load (%s)."
+msgstr "글꼴 파일이 너무 커서 불러올 수 없습니다 (%s)."
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:272
+#: src/atbcmder/ui/universal_viewer/email_panel.py:982
+msgid "Force a light paper background for HTML emails in dark mode"
+msgstr "다크 모드에서도 HTML 이메일에 밝은 종이 배경 적용"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:886
+msgid "Full Name"
+msgstr "전체 이름"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:894
+msgid "Glyph Count"
+msgstr "글리프 수"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:476
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1154
+msgid "Glyphs"
+msgstr "글리프"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:253
+#: src/atbcmder/ui/universal_viewer/email_panel.py:978
+msgid "HTML"
+msgstr "HTML"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
+msgid "HTML Files (*.html *.htm)"
+msgstr "HTML 파일 (*.html *.htm)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:80
+msgid "Kerning (kern)"
+msgstr "커닝 (kern)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:268
+#: src/atbcmder/ui/universal_viewer/email_panel.py:981
+msgid "Light Paper"
+msgstr "밝은 종이"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:769
+msgid "Loading email…"
+msgstr "이메일 불러오는 중…"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
+msgid "Loading notebook…"
+msgstr "Notebook 불러오는 중…"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:911
+msgid "Manufacturer"
+msgstr "제조사"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:331
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1138
+msgid "No Fallback"
+msgstr "대체 비활성화"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Notebook exported successfully."
+msgstr "Notebook을 성공적으로 내보냈습니다."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:917
+msgid "OpenType Tables"
+msgstr "OpenType 테이블"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:340
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1142
+msgid "OpenType:"
+msgstr "OpenType 기능:"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
+msgid "Outputs"
+msgstr "출력"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:888
+msgid "PostScript Name"
+msgstr "PostScript 이름"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:691
+#: src/atbcmder/ui/universal_viewer/email_panel.py:992
+msgid "Preview attachment '%s'"
+msgstr "첨부 파일 '%s' 미리보기"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
+msgid "Python Files (*.py)"
+msgstr "Python 파일 (*.py)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:641
+msgid "Reply-To:"
+msgstr "회신 주소:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:386
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1150
+msgid "Reset Axes"
+msgstr "축 재설정"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:878
+msgid "SFNT Format"
+msgstr "SFNT 형식"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:858
+msgid "Save All Attachments"
+msgstr "모든 첨부 파일 저장"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:300
+#: src/atbcmder/ui/universal_viewer/email_panel.py:986
+msgid "Save All..."
+msgstr "모두 저장..."
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:697
+#: src/atbcmder/ui/universal_viewer/email_panel.py:993
+msgid "Save attachment '%s'"
+msgstr "첨부 파일 '%s' 저장"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:866
+msgid "Saved %d attachment(s) successfully."
+msgstr "첨부 파일 %d개를 저장했습니다."
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
+msgid "Show or hide code cell inputs"
+msgstr "코드 셀 입력 표시 또는 숨기기"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
+msgid "Show or hide code cell outputs"
+msgstr "코드 셀 출력 표시 또는 숨기기"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
+msgid "Show or hide the cell outline sidebar"
+msgstr "셀 개요 사이드바 표시 또는 숨기기"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:79
+msgid "Slashed Zero (zero)"
+msgstr "빗금 0 (zero)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:77
+msgid "Small Caps (smcp)"
+msgstr "작은 대문자 (smcp)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:75
+msgid "Standard Ligatures (liga)"
+msgstr "표준 합자 (liga)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:324
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1137
+msgid "Style:"
+msgstr "스타일:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:874
+msgid "Styles"
+msgstr "스타일 목록"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:884
+msgid "Subfamily"
+msgstr "하위 패밀리"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:78
+msgid "Tabular Figures (tnum)"
+msgstr "고정폭 숫자 (tnum)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:896
+msgid "Unicode Codepoints"
+msgstr "Unicode 코드포인트 수"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:898
+msgid "Units per EM"
+msgstr "EM당 단위 수 (UPEM)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:810
+msgid "Unnamed"
+msgstr "이름 없음"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:383
+#: src/atbcmder/ui/universal_viewer/font_panel.py:907
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1149
+msgid "Variable Axes"
+msgstr "가변 축"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1032
+msgid ""
+"WOFF2 preview requires optional 'fonttools' and 'brotli' package"
+"s (pip install fonttools brotli)."
+msgstr "WOFF2 미리보기에는 선택 패키지 'fonttools' 및 'brotli'가 필요합니다 (pip install fonttools brotli)."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:410
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1153
+msgid "Waterfall"
+msgstr "워터폴"

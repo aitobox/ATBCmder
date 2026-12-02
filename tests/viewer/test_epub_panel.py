@@ -512,3 +512,134 @@ def test_simple_epub_panel_progress_save_and_restore(qapp, monkeypatch):
     assert new_panel._pending_scroll_value == 250
 
 
+def test_epub_lazy_chapter_load_cross_chapter_search_themes_typography_and_metadata(
+    tmp_path, qtbot, monkeypatch
+) -> None:
+    import atbcmder.ui.universal_viewer.epub_panel as ep
+    from atbcmder.ui.universal_viewer.epub_helpers import EpubMetadataDialog
+    from PySide6.QtCore import QBuffer, QByteArray, QIODevice
+    from PySide6.QtGui import QImage
+
+    # Create cover PNG bytes
+    img = QImage(40, 60, QImage.Format.Format_RGB32)
+    img.fill(0x2244AA)
+    ba = QByteArray()
+    buf = QBuffer(ba)
+    buf.open(QIODevice.OpenModeFlag.WriteOnly)
+    img.save(buf, "PNG")
+    cover_png = bytes(ba.data())
+
+    # Build a mock book whose chapters track whether get_content() was called eagerly
+    book = MagicMock()
+    book.get_metadata.side_effect = lambda dc, key: {
+        ("DC", "title"): [("Deep Space Odyssey", {})],
+        ("DC", "creator"): [("Ada Lovelace", {}), ("Alan Turing", {})],
+        ("DC", "language"): [("en", {})],
+        ("DC", "date"): [("2026-05-01", {})],
+        ("DC", "publisher"): [("Orbit Press", {})],
+        ("DC", "identifier"): ["urn:isbn:978-0-00-000001-0"],
+        ("DC", "description"): [("An epic voyage across chapters.", {})],
+        ("OPF", "cover"): [("", {"content": "cover_img"})],
+    }.get((dc, key), [])
+
+    item1 = MagicMock()
+    item1.title = "Chapter 1"
+    item1.file_name = "ch1.xhtml"
+    item1.content = b"<html><body><h1>Chapter 1</h1><p>Alpha starlight shines here.</p></body></html>"
+    item1.get_content.return_value = item1.content
+    item1.media_type = "application/xhtml+xml"
+
+    item2 = MagicMock()
+    item2.title = "Chapter 2"
+    item2.file_name = "ch2.xhtml"
+    item2.content = b"<html><body><h1>Chapter 2</h1><p>Second starlight appears in chapter two.</p></body></html>"
+    item2.get_content.return_value = item2.content
+    item2.media_type = "application/xhtml+xml"
+
+    cover_item = MagicMock()
+    cover_item.id = "cover_img"
+    cover_item.file_name = "images/cover.png"
+    cover_item.media_type = "image/png"
+    cover_item.get_content.return_value = cover_png
+
+    book.spine = [("ch1", True), ("ch2", True)]
+    book.get_item_with_id.side_effect = lambda item_id: {
+        "ch1": item1,
+        "ch2": item2,
+        "cover_img": cover_item,
+    }.get(item_id)
+    book.get_items.return_value = [item1, item2, cover_item]
+    link1 = MagicMock(title="Chapter 1", href="ch1.xhtml")
+    link2 = MagicMock(title="Chapter 2", href="ch2.xhtml")
+    book.toc = [link1, link2]
+
+    monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
+    monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=book)), raising=False)
+    epub_path = tmp_path / "odyssey.epub"
+    epub_path.write_bytes(b"PK")
+
+    # 1. Lazy model load: get_content() is NOT eagerly called on all spine items
+    model = _EpubModel()
+    model.load(str(epub_path))
+    assert item1.get_content.call_count == 0
+    assert item2.get_content.call_count == 0
+    assert model.spine[0].is_loaded is False
+    assert model.metadata.publisher == "Orbit Press"
+    assert model.metadata.authors == ["Ada Lovelace", "Alan Turing"]
+    assert model.cover_bytes == cover_png
+
+    # 2. Async chapter loading in SimpleEpubPanel
+    panel = SimpleEpubPanel()
+    qtbot.addWidget(panel)
+    panel.resize(900, 600)
+    panel.load(str(epub_path))
+    qtbot.waitUntil(lambda: "Alpha starlight" in panel.text_browser.toPlainText(), timeout=3000)
+    # Chapter 2 is STILL not loaded until navigated or searched
+    assert panel.model.spine[1].is_loaded is False
+
+    # 3. Full-book cross-chapter search jumps seamlessly across chapters
+    panel.search_input.setText("starlight")
+    panel.find_next()
+    assert panel._current_chapter_index == 0
+    assert panel.search_count_lbl.text() == "1/2"
+
+    panel.find_next()
+    assert panel._current_chapter_index == 1
+    assert panel.search_count_lbl.text() == "2/2"
+    assert "Second starlight" in panel.text_browser.toPlainText()
+
+    panel.find_prev()
+    assert panel._current_chapter_index == 0
+    assert panel.search_count_lbl.text() == "1/2"
+
+    # 4. Reader themes (Light, Sepia, Dark, Follow System)
+    panel.set_reader_theme("sepia")
+    assert "#f4ecd8" in panel.text_browser.styleSheet()
+    panel.set_reader_theme("dark")
+    assert "#1e1e1e" in panel.text_browser.styleSheet()
+    panel.set_reader_theme("light")
+    assert "#ffffff" in panel.text_browser.styleSheet()
+    panel.set_reader_theme("system")
+    assert panel._theme_mode == "system"
+
+    # 5. Typography controls (font family, line height, column width)
+    panel.set_font_family("serif")
+    assert panel._font_family_key == "serif"
+    panel.set_line_height(2.0)
+    assert panel._line_height == pytest.approx(2.0)
+    panel.set_column_width(580)
+    assert panel._column_width_px == 580
+
+    # 6. Cover & Metadata dialog renders cover + all bibliographic fields
+    dlg = EpubMetadataDialog(panel.model, parent=panel)
+    qtbot.addWidget(dlg)
+    assert not dlg.cover_label.pixmap().isNull()
+    assert dlg._fields["title"].text() == "Deep Space Odyssey"
+    assert "Ada Lovelace" in dlg._fields["author"].text()
+    assert dlg._fields["publisher"].text() == "Orbit Press"
+    assert "An epic voyage" in dlg.description_view.toPlainText()
+
+    panel.retranslate_ui()
+    panel.cleanup()
+
+

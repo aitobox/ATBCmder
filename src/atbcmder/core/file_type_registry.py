@@ -102,7 +102,8 @@ VIDEO_EXTENSIONS: frozenset[str] = frozenset({
 })
 IMAGE_EXTENSIONS: frozenset[str] = frozenset({
     ".jpg", ".jpeg", ".jfif", ".png", ".gif", ".bmp", ".webp", ".tiff", ".tif",
-    ".svg", ".ico", ".heic", ".psd",
+    ".svg", ".svgz", ".ico", ".icns", ".heic", ".heif", ".psd",
+    ".cr2", ".nef", ".arw", ".dng", ".raf", ".orf", ".rw2",
 })
 # Raster formats the F4 image editor can open and write back.
 IMAGE_EDITABLE_EXTENSIONS: frozenset[str] = frozenset({
@@ -120,11 +121,11 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.MEDIA: AUDIO_EXTENSIONS | VIDEO_EXTENSIONS,
     PanelId.PDF: frozenset({".pdf"}),
     PanelId.EPUB: frozenset({".epub"}),
-    PanelId.DOCUMENT: frozenset({".docx", ".doc", ".rtf", ".odt"}),
-    PanelId.SPREADSHEET: frozenset({".csv", ".tsv", ".xlsx", ".xls"}),
-    PanelId.PRESENTATION: frozenset({".pptx", ".ppt"}),
+    PanelId.DOCUMENT: frozenset({".docx", ".doc", ".rtf", ".odt", ".pages"}),
+    PanelId.SPREADSHEET: frozenset({".csv", ".tsv", ".xlsx", ".xls", ".xlsm", ".ods", ".numbers"}),
+    PanelId.PRESENTATION: frozenset({".pptx", ".ppt", ".odp", ".key"}),
     PanelId.MARKDOWN: frozenset({".md", ".markdown"}),
-    PanelId.DATA: frozenset({".json", ".toml", ".yaml", ".yml", ".xml", ".plist"}),
+    PanelId.DATA: frozenset({".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist"}),
     PanelId.SQLITE: frozenset({".sqlite", ".sqlite3", ".db"}),
     PanelId.ARCHIVE: ARCHIVE_EXTENSIONS,
     PanelId.EMAIL: frozenset({".eml"}),
@@ -157,7 +158,7 @@ TEXT_EXTENSIONS: frozenset[str] = frozenset({
     # Shell & scripts
     ".sh", ".bash", ".zsh", ".fish", ".ps1", ".psm1", ".bat", ".cmd",
     # Config & serialization
-    ".json", ".jsonc", ".json5", ".yaml", ".yml", ".toml",
+    ".json", ".jsonl", ".ndjson", ".jsonc", ".json5", ".yaml", ".yml", ".toml",
     ".xml", ".xsl", ".xslt", ".xsd", ".dtd", ".plist",
     ".ini", ".cfg", ".conf", ".properties", ".env", ".envrc",
     ".proto", ".graphql", ".gql",
@@ -186,7 +187,7 @@ KNOWN_BINARY_EXTENSIONS: frozenset[str] = frozenset({
     ".iso", ".img", ".vdi", ".vmdk", ".qcow2",
     ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyc", ".pyd",
     ".zst", ".lz4", ".cab", ".cpio",
-    ".pages", ".numbers", ".key", ".vsd", ".sketch", ".ai", ".blend", ".max", ".3ds",
+    ".vsd", ".sketch", ".ai", ".blend", ".max", ".3ds",
     ".eot",
 })
 

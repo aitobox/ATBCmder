@@ -35,11 +35,76 @@ STANDARD_ENCODINGS: list[str] = [
     "Auto-detect",
 ]
 
+SYNTAX_LANGUAGES: list[tuple[str, str]] = [
+    ("python", "Python"),
+    ("javascript", "JavaScript"),
+    ("typescript", "TypeScript"),
+    ("json", "JSON"),
+    ("yaml", "YAML"),
+    ("toml", "TOML"),
+    ("xml", "XML"),
+    ("html", "HTML"),
+    ("css", "CSS"),
+    ("markdown", "Markdown"),
+    ("bash", "Shell / Bash"),
+    ("c", "C"),
+    ("cpp", "C++"),
+    ("go", "Go"),
+    ("rust", "Rust"),
+    ("java", "Java"),
+    ("swift", "Swift"),
+    ("sql", "SQL"),
+    ("pascal", "Pascal"),
+    ("ini", "INI / Config"),
+    ("properties", "Properties"),
+    ("diff", "Diff"),
+    ("dockerfile", "Dockerfile"),
+    ("makefile", "Makefile"),
+]
+
+_LANGUAGE_ALIAS_MAP: dict[str, str] = {
+    "py": "python",
+    "python3": "python",
+    "js": "javascript",
+    "jsx": "javascript",
+    "ts": "typescript",
+    "tsx": "typescript",
+    "yml": "yaml",
+    "htm": "html",
+    "md": "markdown",
+    "sh": "bash",
+    "zsh": "bash",
+    "shell": "bash",
+    "c++": "cpp",
+    "cxx": "cpp",
+    "golang": "go",
+    "rs": "rust",
+    "pas": "pascal",
+    "delphi": "pascal",
+    "cfg": "ini",
+    "conf": "ini",
+    "dosini": "ini",
+    "jproperties": "properties",
+    "docker": "dockerfile",
+    "make": "makefile",
+    "txt": "text",
+    "plain": "text",
+    "": "text",
+}
+
+
+def _normalize_language_key(lang_key: str) -> str:
+    raw = (lang_key or "").strip().lower()
+    if raw == "auto":
+        return "auto"
+    return _LANGUAGE_ALIAS_MAP.get(raw, raw)
+
 
 class ViewerStatusBar(QWidget):
     """Bottom status bar widget for Universal Viewer and CodeViewerWidget."""
 
     encoding_changed = Signal(str)
+    language_changed = Signal(str)
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -53,6 +118,8 @@ class ViewerStatusBar(QWidget):
         self._char_count: int = 0
         self._byte_count: int = 0
         self._current_encoding: str = "UTF-8"
+        self._current_language: str = "text"
+        self._language_is_auto: bool = True
         self._eol_format: str = "LF"
         self._file_size: int = 0
         self._progress_pct: float = 100.0
@@ -65,6 +132,7 @@ class ViewerStatusBar(QWidget):
         self._message_timer.setSingleShot(True)
         self._message_timer.timeout.connect(self.clear_message)
         self._build_encoding_menu()
+        self._build_language_menu()
         self._apply_styles()
         self.retranslate_ui()
 
@@ -92,12 +160,18 @@ class ViewerStatusBar(QWidget):
         # Spacer to push indicators to the right
         layout.addStretch(1)
 
-        # Right side: Tail status, EOL format, Encoding dropdown, File Size / Progress
+        # Right side: Tail status, Syntax Language, EOL format, Encoding dropdown, File Size / Progress
         self.tail_label = QLabel(self)
         self.tail_label.setObjectName("TailLabel")
         self.tail_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.tail_label.hide()
         layout.addWidget(self.tail_label)
+
+        self.language_btn = QPushButton(self)
+        self.language_btn.setObjectName("LanguageButton")
+        self.language_btn.setFlat(True)
+        self.language_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        layout.addWidget(self.language_btn)
 
         self.eol_label = QLabel(self)
         self.eol_label.setObjectName("EolLabel")
@@ -138,6 +212,44 @@ class ViewerStatusBar(QWidget):
             self._encoding_menu.addAction(action)
 
         self.encoding_btn.setMenu(self._encoding_menu)
+
+    def _build_language_menu(self) -> None:
+        """Create the popup QMenu for syntax highlighting language override."""
+        self._language_menu = QMenu(self)
+        self._language_action_group = QActionGroup(self)
+        self._language_action_group.setExclusive(True)
+
+        self._lang_auto_action = QAction(tr("Auto"), self._language_menu)
+        self._lang_auto_action.setData("auto")
+        self._lang_auto_action.setCheckable(True)
+        self._lang_auto_action.setChecked(True)
+        self._lang_auto_action.triggered.connect(
+            lambda checked=False: self._on_language_action_triggered("auto")
+        )
+        self._language_action_group.addAction(self._lang_auto_action)
+        self._language_menu.addAction(self._lang_auto_action)
+
+        self._lang_plain_action = QAction(tr("Plain Text"), self._language_menu)
+        self._lang_plain_action.setData("text")
+        self._lang_plain_action.setCheckable(True)
+        self._lang_plain_action.triggered.connect(
+            lambda checked=False: self._on_language_action_triggered("text")
+        )
+        self._language_action_group.addAction(self._lang_plain_action)
+        self._language_menu.addAction(self._lang_plain_action)
+        self._language_menu.addSeparator()
+
+        for lang_key, lang_label in SYNTAX_LANGUAGES:
+            action = QAction(lang_label, self._language_menu)
+            action.setData(lang_key)
+            action.setCheckable(True)
+            action.triggered.connect(
+                lambda checked=False, key=lang_key: self._on_language_action_triggered(key)
+            )
+            self._language_action_group.addAction(action)
+            self._language_menu.addAction(action)
+
+        self.language_btn.setMenu(self._language_menu)
 
     def _is_dark_mode(self) -> bool:
         try:
@@ -187,17 +299,17 @@ class ViewerStatusBar(QWidget):
                     border: 1px solid {tail_border};
                     border-radius: 3px;
                 }}
-                #EncodingButton {{
+                #EncodingButton, #LanguageButton {{
                     padding: 1px 6px;
                     border: 1px solid transparent;
                     border-radius: 3px;
                     font-size: {font_px('caption')}px;
                 }}
-                #EncodingButton:hover {{
+                #EncodingButton:hover, #LanguageButton:hover {{
                     border-color: palette(mid);
                     background-color: palette(midlight);
                 }}
-                #EncodingButton::menu-indicator {{
+                #EncodingButton::menu-indicator, #LanguageButton::menu-indicator {{
                     image: none;
                     width: 0;
                 }}
@@ -211,14 +323,70 @@ class ViewerStatusBar(QWidget):
         return self._encoding_menu
 
     @property
+    def language_menu(self) -> QMenu:
+        """Return the syntax language QMenu instance."""
+        return self._language_menu
+
+    @property
     def current_encoding(self) -> str:
         """Return the currently selected encoding name."""
         return self._current_encoding
+
+    @property
+    def current_language(self) -> str:
+        """Return the currently active syntax language key."""
+        return self._current_language
 
     def _on_encoding_action_triggered(self, encoding_name: str) -> None:
         """Handle user selection from the encoding dropdown menu."""
         self.update_encoding(encoding_name)
         self.encoding_changed.emit(encoding_name)
+
+    def _on_language_action_triggered(self, lang_key: str) -> None:
+        """Handle user selection from the syntax language dropdown menu."""
+        if lang_key == "auto":
+            self._language_is_auto = True
+        else:
+            self.update_language(lang_key, is_auto=False)
+        self.language_changed.emit(lang_key)
+
+    def _format_language_display(self, lang_key: str) -> str:
+        norm = _normalize_language_key(lang_key)
+        if norm in ("text", "plain", ""):
+            return tr("Plain Text")
+        for key, label in SYNTAX_LANGUAGES:
+            if key == norm:
+                return label
+        return norm.upper() if len(norm) <= 3 else norm.capitalize()
+
+    def update_language(self, lang_key: str, *, is_auto: bool = False) -> None:
+        """Update displayed syntax language and sync dropdown checkmarks."""
+        norm = _normalize_language_key(lang_key)
+        if norm == "auto":
+            self._language_is_auto = True
+            norm = self._current_language or "text"
+        else:
+            self._current_language = norm
+            self._language_is_auto = is_auto
+
+        display = self._format_language_display(self._current_language)
+        self.language_btn.setText(f"{display} ▾")
+
+        target_data = "auto" if self._language_is_auto else self._current_language
+        matched = False
+        for action in self._language_action_group.actions():
+            if str(action.data() or "").lower() == target_data.lower():
+                action.setChecked(True)
+                matched = True
+                break
+        if not matched:
+            checked = self._language_action_group.checkedAction()
+            if checked is not None:
+                checked.setChecked(False)
+
+    def set_language_visible(self, visible: bool) -> None:
+        """Show or hide the syntax language selector button."""
+        self.language_btn.setVisible(visible)
 
     def update_position(self, line: int, col: int, total_lines: int = 0) -> None:
         """Update cursor line, column, and total line count display."""
@@ -316,9 +484,13 @@ class ViewerStatusBar(QWidget):
         self.pos_label.setToolTip(tr("Cursor line and column position"))
         self.sel_label.setToolTip(tr("Selected characters and byte size"))
         self.tail_label.setToolTip(tr("Tail mode active (auto-refresh)"))
+        self.language_btn.setToolTip(tr("Syntax highlighting language (Click to change)"))
         self.eol_label.setToolTip(tr("Line ending format (LF / CRLF / CR)"))
         self.encoding_btn.setToolTip(tr("File character encoding (Click to change)"))
         self.size_label.setToolTip(tr("File size and viewing progress"))
+
+        self._lang_auto_action.setText(tr("Auto"))
+        self._lang_plain_action.setText(tr("Plain Text"))
 
         for action in self._encoding_action_group.actions():
             enc_key = action.data() or action.text()
@@ -327,6 +499,7 @@ class ViewerStatusBar(QWidget):
 
         self.update_position(self._current_line, self._current_col, self._total_lines)
         self.update_selection(self._char_count, self._byte_count)
+        self.update_language(self._current_language, is_auto=self._language_is_auto)
         self.update_encoding(self._current_encoding)
         self.update_eol_format(self._eol_format)
         self.update_file_info(self._file_size, self._progress_pct)

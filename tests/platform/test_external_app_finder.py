@@ -102,13 +102,15 @@ class TestIsBuiltinViewable:
         "/tmp/font.ttf",
         "/tmp/mail.eml",
         "/tmp/notebook.ipynb",
+        "/tmp/document.pages",
+        "/tmp/sheet.numbers",
+        "/tmp/deck.key",
     ])
     def test_rich_media_viewable(self, filepath: str) -> None:
         assert is_builtin_viewable(filepath) is True
 
     @pytest.mark.parametrize("filepath", [
         "/tmp/design.sketch",
-        "/tmp/document.pages",
         "/tmp/model.blend",
         "/tmp/binary.exe",
     ])

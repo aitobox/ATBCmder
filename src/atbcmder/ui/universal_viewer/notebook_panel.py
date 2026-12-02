@@ -1,37 +1,64 @@
-"""NotebookPanel — Native Jupyter Notebook (.ipynb) offline viewer with syntax highlighting and output cards."""
+"""NotebookPanel — Native Jupyter Notebook (.ipynb) offline viewer with syntax highlighting,
+ANSI tracebacks, outline sidebar, cell/output toggles, and .py/.html export.
+"""
 from __future__ import annotations
 
-import html
-import json
 import logging
 import os
-import re
 import stat
-from typing import Any, Optional
+from typing import Optional
 
-from PySide6.QtCore import QEvent, Qt
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtCore import QEvent, QThreadPool, QUrl, Qt
+from PySide6.QtGui import QImage, QKeySequence, QShortcut, QTextDocument
 from PySide6.QtWidgets import (
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
+    QMessageBox,
+    QPushButton,
+    QSplitter,
     QTextBrowser,
+    QTreeWidget,
+    QTreeWidgetItem,
     QVBoxLayout,
     QWidget,
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import font_px, insets, space
+from atbcmder.ui.theme_binding import accent_fill
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .html_sanitizer import safe_data_image_uri, sanitize_html
-from .link_policy import LinkPolicy
-from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
-from atbcmder.core.theme_metrics import font_px, insets, space
+from .link_policy import LinkPolicy
+from .notebook_helpers import (
+    NotebookOutlineEntry,
+    NotebookParseRunnable,
+    NotebookParseSignals,
+    ParsedNotebook,
+    RenderedNotebook,
+    build_notebook_css as _build_notebook_css,
+    clean_source as _clean_source,
+    export_notebook_to_html,
+    export_notebook_to_python,
+    highlight_code as _highlight_code,
+    parse_notebook_file,
+    rasterize_svg_to_image,
+    render_notebook,
+)
+from .search_bar import ViewerSearchBar
 
 _log = logging.getLogger(__name__)
 
-_ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[a-zA-Z]")
+_NOTEBOOK_CSS = _build_notebook_css(False)
+
+__all__ = [
+    "NotebookPanel",
+    "_build_notebook_css",
+    "_clean_source",
+    "_highlight_code",
+]
 
 
 def _notebook_is_dark() -> bool:
@@ -45,228 +72,36 @@ def _notebook_is_dark() -> bool:
         return False
 
 
-def _build_notebook_css(dark: bool) -> str:
-    """Build light- or dark-mode HTML stylesheet for notebook cells."""
-    if dark:
-        body_text = "#e6edf3"
-        body_bg = "#18181b"
-        card_bg = "#1e1e20"
-        border = "#3a3a3c"
-        inner_border = "#30323a"
-        prompt_in = "#62a8ff"
-        prompt_out = "#ff8a80"
-        code_bg = "#252529"
-        stream_bg = "#222226"
-        err_bg = "#3d1b1e"
-        err_text = "#ff8a80"
-        img_bg = "#ffffff"
-        th_bg = "#2c2c2e"
-        even_bg = "#242428"
-        quote_text = "#a7a7ad"
-        kw = "#ff7b72"
-        fn = "#d2a8ff"
-        str_col = "#a5d6ff"
-        num_col = "#79c0ff"
-        cmt_col = "#8b949e"
-        op_col = "#ff7b72"
-        nb_col = "#ffa657"
-    else:
-        body_text = "#24292e"
-        body_bg = "#f6f8fa"
-        card_bg = "#ffffff"
-        border = "#d0d7de"
-        inner_border = "#e1e4e8"
-        prompt_in = "#0969da"
-        prompt_out = "#cf222e"
-        code_bg = "#f6f8fa"
-        stream_bg = "#ffffff"
-        err_bg = "#fff8f7"
-        err_text = "#cf222e"
-        img_bg = "transparent"
-        th_bg = "#f6f8fa"
-        even_bg = "#fcfcfc"
-        quote_text = "#57606a"
-        kw = "#cf222e"
-        fn = "#8250df"
-        str_col = "#0a3069"
-        num_col = "#0550ae"
-        cmt_col = "#6e7781"
-        op_col = "#cf222e"
-        nb_col = "#953800"
-
-    return f"""
-<style>
-body {{
-    font-size: {font_px('callout')}px;
-    line-height: 1.6;
-    color: {body_text};
-    background-color: {body_bg};
-    padding: 20px;
-    margin: 0;
-}}
-.cell-container {{
-    background: {card_bg};
-    color: {body_text};
-    border: 1px solid {border};
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 16px;
-    max-width: 920px;
-    margin-left: auto;
-    margin-right: auto;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-}}
-.prompt-in {{
-    color: {prompt_in};
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: {font_px('footnote')}px;
-    font-weight: 600;
-    margin-bottom: 4px;
-}}
-.prompt-out {{
-    color: {prompt_out};
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: {font_px('footnote')}px;
-    font-weight: 600;
-    margin-top: 8px;
-    margin-bottom: 4px;
-}}
-.code-block {{
-    background-color: {code_bg};
-    color: {body_text};
-    border: 1px solid {inner_border};
-    border-radius: 6px;
-    padding: 12px 14px;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: {font_px('body')}px;
-    line-height: 1.45;
-    overflow: auto;
-    margin: 4px 0 8px 0;
-}}
-.output-stream {{
-    background-color: {stream_bg};
-    border-left: 3px solid {prompt_in};
-    padding: 6px 12px;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: {font_px('footnote')}px;
-    color: {body_text};
-    margin: 4px 0;
-}}
-.output-error {{
-    background-color: {err_bg};
-    border-left: 3px solid {err_text};
-    padding: 8px 12px;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: {font_px('footnote')}px;
-    color: {err_text};
-    margin: 4px 0;
-}}
-.output-img {{
-    max-width: 100%;
-    height: auto;
-    margin: 8px 0;
-    background-color: {img_bg};
-    border: 1px solid {inner_border};
-    border-radius: 4px;
-}}
-table {{
-    border-collapse: collapse;
-    margin: 8px 0;
-    font-size: {font_px('body')}px;
-}}
-th, td {{
-    border: 1px solid {border};
-    padding: 6px 10px;
-    text-align: left;
-}}
-th {{
-    background-color: {th_bg};
-    font-weight: 600;
-}}
-table.dataframe {{
-    border-collapse: collapse;
-    margin: 10px 0;
-    font-size: {font_px('body')}px;
-    border: 1px solid {border};
-}}
-table.dataframe th, table.dataframe td {{
-    padding: 6px 12px;
-    border: 1px solid {inner_border};
-}}
-table.dataframe th {{
-    background-color: {th_bg};
-    font-weight: 600;
-}}
-table.dataframe tbody tr:nth-child(even) {{
-    background-color: {even_bg};
-}}
-.output-raw {{
-    background-color: {code_bg};
-    color: {body_text};
-    border: 1px solid {inner_border};
-    border-radius: 6px;
-    padding: 12px 14px;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: {font_px('body')}px;
-    line-height: 1.45;
-}}
-blockquote {{
-    border-left: 3px solid {border};
-    color: {quote_text};
-    padding-left: 12px;
-    margin: 8px 0;
-}}
-/* Pygments syntax token styles */
-.k {{ color: {kw}; font-weight: 600; }}
-.nf {{ color: {fn}; font-weight: 600; }}
-.s, .s2, .s1 {{ color: {str_col}; }}
-.mi, .mf {{ color: {num_col}; }}
-.c, .c1 {{ color: {cmt_col}; font-style: italic; }}
-.o {{ color: {op_col}; }}
-.nb {{ color: {nb_col}; }}
-</style>
-"""
-
-
-_NOTEBOOK_CSS = _build_notebook_css(False)
-
-
-def _clean_source(source: Any) -> str:
-    """Normalize notebook cell source (list of lines or single string)."""
-    if isinstance(source, list):
-        return "".join(str(item) for item in source if item is not None)
-    return str(source) if source is not None else ""
-
-
-def _highlight_code(code_str: str, lang: str = "python") -> str:
-    """Highlight code string using Pygments if available."""
-    try:
-        import pygments
-        from pygments.lexers import get_lexer_by_name
-        from pygments.formatters import HtmlFormatter
-
-        lexer = get_lexer_by_name(lang, stripall=True)
-        formatter = HtmlFormatter(nowrap=True)
-        return pygments.highlight(code_str, lexer, formatter)
-    except Exception:  # Unknown language: show the code unhighlighted.
-        return html.escape(code_str)
-
-
 class NotebookPanel(BaseViewerPanel):
     """Panel providing rich offline preview for Jupyter Notebooks (.ipynb) with cell cards and outputs."""
 
     MAX_RENDER_SIZE: int = 20 * 1024 * 1024
+    ASYNC_PARSE_THRESHOLD: int = 64 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".ipynb"})
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = (
+        ViewerCapabilities.SEARCH
+        | ViewerCapabilities.SEARCH_OPTIONS
+        | ViewerCapabilities.ZOOM
+        | ViewerCapabilities.EDIT_HANDOFF
+    )
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("NotebookPanel")
 
         self.filepath: str = ""
+        self.async_parse_threshold: int = self.ASYNC_PARSE_THRESHOLD
+        self._load_generation: int = 0
+        self._active_runnable: Optional[NotebookParseRunnable] = None
+        self._pending_signals: dict[int, NotebookParseSignals] = {}
+
+        self._parsed: Optional[ParsedNotebook] = None
         self._last_stats: Optional[tuple[int, int, int]] = None
         self._last_cards_html: Optional[str] = None
+        self._outline_entries: list[NotebookOutlineEntry] = []
+        self._show_code: bool = True
+        self._show_outputs: bool = True
         self._error_state: Optional[tuple[str, str]] = None
 
         self._setup_ui()
@@ -285,16 +120,17 @@ class NotebookPanel(BaseViewerPanel):
         eb_layout = QHBoxLayout(self.error_banner)
         eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
+        self.error_label.setWordWrap(True)
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
-        # 2. Top Header Status Card
+        # 2. Top Header Status Card & Controls
         self.header_card = QFrame(self)
         self.header_card.setObjectName("NotebookHeaderCard")
         hc_layout = QHBoxLayout(self.header_card)
         hc_layout.setContentsMargins(*insets("xl", "md"))
-        hc_layout.setSpacing(space("lg"))
+        hc_layout.setSpacing(space("md"))
 
         self.kernel_badge = QLabel(self.header_card)
         hc_layout.addWidget(self.kernel_badge)
@@ -303,12 +139,66 @@ class NotebookPanel(BaseViewerPanel):
         hc_layout.addWidget(self.stats_label)
 
         hc_layout.addStretch(1)
+
+        self.btn_toggle_outline = QPushButton(tr("Outline"), self.header_card)
+        self.btn_toggle_outline.setCheckable(True)
+        self.btn_toggle_outline.setChecked(True)
+        self.btn_toggle_outline.setToolTip(tr("Show or hide the cell outline sidebar"))
+        hc_layout.addWidget(self.btn_toggle_outline)
+
+        self.btn_toggle_code = QPushButton(tr("Code"), self.header_card)
+        self.btn_toggle_code.setCheckable(True)
+        self.btn_toggle_code.setChecked(True)
+        self.btn_toggle_code.setToolTip(tr("Show or hide code cell inputs"))
+        hc_layout.addWidget(self.btn_toggle_code)
+
+        self.btn_toggle_outputs = QPushButton(tr("Outputs"), self.header_card)
+        self.btn_toggle_outputs.setCheckable(True)
+        self.btn_toggle_outputs.setChecked(True)
+        self.btn_toggle_outputs.setToolTip(tr("Show or hide code cell outputs"))
+        hc_layout.addWidget(self.btn_toggle_outputs)
+
+        self.btn_export_py = QPushButton(tr("Export .py"), self.header_card)
+        self.btn_export_py.setToolTip(tr("Export notebook as a Python script (.py)"))
+        hc_layout.addWidget(self.btn_export_py)
+
+        self.btn_export_html = QPushButton(tr("Export .html"), self.header_card)
+        self.btn_export_html.setToolTip(tr("Export notebook as a standalone HTML document (.html)"))
+        hc_layout.addWidget(self.btn_export_html)
+
         layout.addWidget(self.header_card)
 
-        # 3. Main Browser
-        self.browser = QTextBrowser(self)
+        # 3. Splitter: Cell Outline Sidebar + Main Browser
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        self.splitter.setChildrenCollapsible(True)
+
+        self.outline_panel = QFrame(self.splitter)
+        self.outline_panel.setObjectName("NotebookOutlinePanel")
+        self.outline_panel.setMinimumWidth(160)
+        self.outline_panel.setMaximumWidth(340)
+        ol_layout = QVBoxLayout(self.outline_panel)
+        ol_layout.setContentsMargins(*insets("md", "sm"))
+        ol_layout.setSpacing(space("xs"))
+
+        self.outline_title = QLabel(tr("Outline"), self.outline_panel)
+        ol_layout.addWidget(self.outline_title)
+
+        self.outline_tree = QTreeWidget(self.outline_panel)
+        self.outline_tree.setHeaderHidden(True)
+        self.outline_tree.setRootIsDecorated(False)
+        self.outline_tree.setIndentation(12)
+        ol_layout.addWidget(self.outline_tree, 1)
+
+        self.browser = QTextBrowser(self.splitter)
         self._link_policy = LinkPolicy(self.browser, lambda: self.filepath)
-        layout.addWidget(self.browser, 1)
+
+        self.splitter.addWidget(self.outline_panel)
+        self.splitter.addWidget(self.browser)
+        self.splitter.setStretchFactor(0, 0)
+        self.splitter.setStretchFactor(1, 1)
+        self.splitter.setSizes([220, 760])
+
+        layout.addWidget(self.splitter, 1)
 
         # 4. Search Bar
         self.search_bar = ViewerSearchBar(self)
@@ -325,7 +215,14 @@ class NotebookPanel(BaseViewerPanel):
         self._updating_theme = True
         try:
             dark = _notebook_is_dark()
+            accent = accent_fill()
             if dark:
+                btn_qss = (
+                    f"QPushButton {{ background: #2c2c2e; color: #e5e5ea; border: 1px solid #48484e; "
+                    f"border-radius: 5px; padding: 3px 9px; font-size: {font_px('caption')}px; }} "
+                    "QPushButton:hover { background: #36363a; border-color: #62a8ff; } "
+                    f"QPushButton:checked {{ background: {accent}; color: #ffffff; border-color: {accent}; }}"
+                )
                 styles = [
                     (self.error_banner, "background-color: #3d1b1e; border-bottom: 1px solid #a33b41;"),
                     (self.error_label, "color: #ff8a80; font-weight: 500; background: transparent;"),
@@ -339,10 +236,35 @@ class NotebookPanel(BaseViewerPanel):
                         "background-color: #da3633; color: #ffffff; font-weight: 600; "
                         f"border-radius: 4px; padding: 3px 8px; font-size: {font_px('caption')}px;",
                     ),
-                    (self.stats_label, f"color: #a7a7ad; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;"),
+                    (
+                        self.stats_label,
+                        f"color: #a7a7ad; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;",
+                    ),
+                    (
+                        self.outline_panel,
+                        "QFrame#NotebookOutlinePanel { background-color: #1f1f23; border-right: 1px solid #3a3a3c; }",
+                    ),
+                    (
+                        self.outline_title,
+                        f"color: #a7a7ad; font-size: {font_px('caption')}px; font-weight: 700; background: transparent;",
+                    ),
+                    (
+                        self.outline_tree,
+                        f"QTreeWidget {{ background-color: #1f1f23; color: #e5e5ea; border: none; "
+                        f"font-size: {font_px('footnote')}px; }} "
+                        "QTreeWidget::item { padding: 4px 6px; border-radius: 4px; } "
+                        "QTreeWidget::item:hover { background-color: #2c2c30; } "
+                        f"QTreeWidget::item:selected {{ background-color: {accent}; color: #ffffff; }}",
+                    ),
                     (self.browser, "QTextBrowser { border: none; background-color: #18181b; color: #e6edf3; }"),
                 ]
             else:
+                btn_qss = (
+                    f"QPushButton {{ background: #ffffff; color: #24292e; border: 1px solid #d0d7de; "
+                    f"border-radius: 5px; padding: 3px 9px; font-size: {font_px('caption')}px; }} "
+                    "QPushButton:hover { background: #eef2ff; border-color: #0969da; } "
+                    "QPushButton:checked { background: #0969da; color: #ffffff; border-color: #0969da; }"
+                )
                 styles = [
                     (self.error_banner, "background-color: #ffebe9; border-bottom: 1px solid #ff8182;"),
                     (self.error_label, "color: #cf222e; font-weight: 500; background: transparent;"),
@@ -356,18 +278,44 @@ class NotebookPanel(BaseViewerPanel):
                         "background-color: #da3633; color: #ffffff; font-weight: 600; "
                         f"border-radius: 4px; padding: 3px 8px; font-size: {font_px('caption')}px;",
                     ),
-                    (self.stats_label, f"color: #57606a; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;"),
+                    (
+                        self.stats_label,
+                        f"color: #57606a; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;",
+                    ),
+                    (
+                        self.outline_panel,
+                        "QFrame#NotebookOutlinePanel { background-color: #f6f8fa; border-right: 1px solid #d0d7de; }",
+                    ),
+                    (
+                        self.outline_title,
+                        f"color: #57606a; font-size: {font_px('caption')}px; font-weight: 700; background: transparent;",
+                    ),
+                    (
+                        self.outline_tree,
+                        f"QTreeWidget {{ background-color: #f6f8fa; color: #24292e; border: none; "
+                        f"font-size: {font_px('footnote')}px; }} "
+                        "QTreeWidget::item { padding: 4px 6px; border-radius: 4px; } "
+                        "QTreeWidget::item:hover { background-color: #eaeef2; } "
+                        "QTreeWidget::item:selected { background-color: #0969da; color: #ffffff; }",
+                    ),
                     (self.browser, "QTextBrowser { border: none; background-color: #f6f8fa; color: #24292e; }"),
                 ]
+
+            for btn in (
+                self.btn_toggle_outline,
+                self.btn_toggle_code,
+                self.btn_toggle_outputs,
+                self.btn_export_py,
+                self.btn_export_html,
+            ):
+                styles.append((btn, btn_qss))
 
             for widget, style in styles:
                 if widget.styleSheet() != style:
                     widget.setStyleSheet(style)
 
-            if self._last_cards_html is not None and getattr(self, "_rendered_dark", None) != dark:
-                self._rendered_dark = dark
-                css = _build_notebook_css(dark)
-                self.browser.setHtml(f"<html><head>{css}</head><body>{self._last_cards_html}</body></html>")
+            if self._parsed is not None and getattr(self, "_rendered_dark", None) != dark:
+                self._render_current_notebook()
         finally:
             self._updating_theme = False
 
@@ -377,11 +325,88 @@ class NotebookPanel(BaseViewerPanel):
             self._apply_theme()
 
     def _connect_signals(self) -> None:
+        self.btn_toggle_outline.toggled.connect(self._set_outline_visible)
+        self.btn_toggle_code.toggled.connect(self.set_show_code)
+        self.btn_toggle_outputs.toggled.connect(self.set_show_outputs)
+        self.btn_export_py.clicked.connect(self._on_export_python)
+        self.btn_export_html.clicked.connect(self._on_export_html)
+        self.outline_tree.itemClicked.connect(self._on_outline_item_clicked)
+
         self._doc_search = DocumentSearch(self.search_bar, lambda: self.browser)
         self.search_bar.closed.connect(self._on_search_closed)
 
         find_sc = QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
         find_sc.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+
+    def _set_outline_visible(self, visible: bool) -> None:
+        self.outline_panel.setVisible(bool(visible))
+
+    def set_show_code(self, show: bool) -> None:
+        """Toggle visibility of code cell inputs and re-render."""
+        self._show_code = bool(show)
+        self.btn_toggle_code.blockSignals(True)
+        self.btn_toggle_code.setChecked(self._show_code)
+        self.btn_toggle_code.blockSignals(False)
+        if self._parsed is not None:
+            self._render_current_notebook()
+
+    def set_show_outputs(self, show: bool) -> None:
+        """Toggle visibility of code cell outputs and re-render."""
+        self._show_outputs = bool(show)
+        self.btn_toggle_outputs.blockSignals(True)
+        self.btn_toggle_outputs.setChecked(self._show_outputs)
+        self.btn_toggle_outputs.blockSignals(False)
+        if self._parsed is not None:
+            self._render_current_notebook()
+
+    def _on_outline_item_clicked(self, item: QTreeWidgetItem, _column: int) -> None:
+        anchor = item.data(0, Qt.ItemDataRole.UserRole)
+        if isinstance(anchor, str) and anchor:
+            self.browser.scrollToAnchor(anchor)
+
+    def _populate_outline(self, entries: list[NotebookOutlineEntry]) -> None:
+        self.outline_tree.clear()
+        self._outline_entries = list(entries)
+        for entry in entries:
+            indent = "  " * max(0, entry.level - 1)
+            prefix = "• " if entry.kind == "code" else ""
+            item = QTreeWidgetItem([f"{indent}{prefix}{entry.title}"])
+            item.setData(0, Qt.ItemDataRole.UserRole, entry.anchor)
+            item.setToolTip(0, entry.title)
+            self.outline_tree.addTopLevelItem(item)
+
+    def _register_resources(self, rendered: RenderedNotebook) -> None:
+        doc = self.browser.document()
+        for cid, svg_bytes in rendered.svg_resources:
+            img = rasterize_svg_to_image(svg_bytes)
+            if img is not None and not img.isNull():
+                doc.addResource(QTextDocument.ResourceType.ImageResource, QUrl(cid), img)
+        for cid, raw_bytes in rendered.image_resources:
+            img = QImage.fromData(raw_bytes)
+            if not img.isNull():
+                doc.addResource(QTextDocument.ResourceType.ImageResource, QUrl(cid), img)
+
+    def _render_current_notebook(self) -> None:
+        if self._parsed is None:
+            return
+        dark = _notebook_is_dark()
+        self._rendered_dark = dark
+        rendered = render_notebook(
+            self._parsed,
+            dark=dark,
+            show_code=self._show_code,
+            show_outputs=self._show_outputs,
+            invalid_image_label=tr("[Invalid image data]"),
+        )
+        self._last_cards_html = rendered.cards_html
+        self._populate_outline(rendered.outline)
+        self._register_resources(rendered)
+
+        css = _build_notebook_css(dark)
+        full_html = f"<html><head>{css}</head><body>{rendered.cards_html}</body></html>"
+        self.browser.setHtml(full_html)
+        if hasattr(self, "_doc_search") and self.search_bar.isVisible() and self.search_bar.search_text:
+            self._doc_search.refresh()
 
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
@@ -398,15 +423,27 @@ class NotebookPanel(BaseViewerPanel):
         self.error_label.setText(message)
         self.error_banner.show()
 
-    def load(self, filepath: str) -> None:
+    def _cancel_active_parse(self) -> None:
+        if self._active_runnable is not None:
+            self._active_runnable.cancel()
+            self._active_runnable = None
+
+    def load(self, filepath: str, *, async_load: Optional[bool] = None) -> None:
+        self._load_generation += 1
+        current_gen = self._load_generation
+        self._cancel_active_parse()
+
         self.filepath = filepath
         self._is_loaded = True
+        self._parsed = None
         self._last_stats = None
         self._last_cards_html = None
+        self._outline_entries.clear()
         self._error_state = None
         self.error_banner.hide()
         self.kernel_badge.setText("")
         self.stats_label.setText("")
+        self.outline_tree.clear()
         self.browser.clear()
 
         try:
@@ -435,147 +472,116 @@ class NotebookPanel(BaseViewerPanel):
             self._show_error(safe_tr("Could not parse notebook file: %s", size_detail))
             return
 
+        use_async = (
+            async_load if async_load is not None else (st.st_size >= self.async_parse_threshold)
+        )
+        if use_async:
+            self.stats_label.setText(tr("Loading notebook…"))
+            runnable = NotebookParseRunnable(current_gen, filepath)
+            self._active_runnable = runnable
+            self._pending_signals[current_gen] = runnable.signals
+            runnable.signals.finished.connect(self._on_async_parsed, Qt.ConnectionType.QueuedConnection)
+            runnable.signals.failed.connect(self._on_async_failed, Qt.ConnectionType.QueuedConnection)
+            QThreadPool.globalInstance().start(runnable)
+            return
+
         try:
-            with open(filepath, "r", encoding="utf-8", errors="replace") as f:
-                nb = json.load(f)
-
-            if not isinstance(nb, dict):
-                raise ValueError("Invalid notebook structure: root must be a JSON object")
-
-            meta = nb.get("metadata")
-            if not isinstance(meta, dict):
-                meta = {}
-
-            lang_info = meta.get("language_info")
-            if not isinstance(lang_info, dict):
-                lang_info = {}
-
-            lang_name_raw = lang_info.get("name", "python")
-            lang_name = lang_name_raw if isinstance(lang_name_raw, str) and lang_name_raw else "python"
-
-            kernelspec = meta.get("kernelspec")
-            if not isinstance(kernelspec, dict):
-                kernelspec = {}
-            kernel_display = kernelspec.get("display_name")
-            kernel_name = (
-                kernel_display
-                if isinstance(kernel_display, str) and kernel_display
-                else lang_name.upper()
-            )
-
-            self.kernel_badge.setText(kernel_name)
-
-            cells_raw = nb.get("cells", [])
-            if not isinstance(cells_raw, list):
-                raise ValueError("Invalid notebook structure: 'cells' must be a list")
-            cells = [c for c in cells_raw if isinstance(c, dict)]
-
-            code_count = sum(1 for c in cells if c.get("cell_type") == "code")
-            md_count = sum(1 for c in cells if c.get("cell_type") == "markdown")
-            self._last_stats = (len(cells), code_count, md_count)
-            self.stats_label.setText(
-                safe_tr("%d cells (%d code, %d markdown)", len(cells), code_count, md_count)
-            )
-
-            cards_html = []
-            for cell in cells:
-                cell_type = cell.get("cell_type", "code")
-                src = _clean_source(cell.get("source", ""))
-
-                if cell_type == "markdown":
-                    md_html = self._render_markdown_cell(src)
-                    cards_html.append(f'<div class="cell-container">{md_html}</div>')
-                elif cell_type == "code":
-                    code_card = self._render_code_cell(cell, lang_name)
-                    cards_html.append(f'<div class="cell-container">{code_card}</div>')
-                elif cell_type == "raw":
-                    cards_html.append(
-                        f'<div class="cell-container"><div class="output-raw"><pre><code>{html.escape(src)}</code></pre></div></div>'
-                    )
-
-            self._last_cards_html = "".join(cards_html)
-            dark = _notebook_is_dark()
-            self._rendered_dark = dark
-            css = _build_notebook_css(dark)
-            full_html = f"<html><head>{css}</head><body>{self._last_cards_html}</body></html>"
-            self.browser.setHtml(full_html)
-
+            parsed = parse_notebook_file(filepath)
+            self._apply_parsed_notebook(parsed)
         except Exception as e:
             _log.warning("Failed to render notebook %s: %s", filepath, e)
             self._error_state = ("parse_error", str(e))
             self._show_error(safe_tr("Could not parse notebook file: %s", str(e)))
 
-    def _render_markdown_cell(self, src: str) -> str:
+    def _on_async_parsed(self, generation: int, parsed: object) -> None:
+        self._pending_signals.pop(generation, None)
+        if generation != self._load_generation:
+            return
+        self._active_runnable = None
+        if isinstance(parsed, ParsedNotebook):
+            self._apply_parsed_notebook(parsed)
+
+    def _on_async_failed(self, generation: int, kind: str, detail: str) -> None:
+        self._pending_signals.pop(generation, None)
+        if generation != self._load_generation:
+            return
+        self._active_runnable = None
+        self._error_state = (kind, detail)
+        self._show_error(safe_tr("Could not parse notebook file: %s", detail))
+
+    def _apply_parsed_notebook(self, parsed: ParsedNotebook) -> None:
+        self._parsed = parsed
+        self.kernel_badge.setText(parsed.kernel_name)
+        self._last_stats = (len(parsed.cells), parsed.code_count, parsed.markdown_count)
+        self.stats_label.setText(
+            safe_tr("%d cells (%d code, %d markdown)", *self._last_stats)
+        )
+        self._render_current_notebook()
+
+    def export_to_python(self, dest_path: str) -> bool:
+        """Write the loaded notebook as a percent-formatted Python script to *dest_path*."""
+        if self._parsed is None:
+            return False
+        content = export_notebook_to_python(self._parsed)
+        with open(dest_path, "w", encoding="utf-8") as fh:
+            fh.write(content)
+        return True
+
+    def export_to_html(self, dest_path: str) -> bool:
+        """Write the loaded notebook as a standalone HTML document to *dest_path*."""
+        if self._parsed is None:
+            return False
+        title = os.path.basename(self.filepath) if self.filepath else "Notebook"
+        content = export_notebook_to_html(
+            self._parsed,
+            dark=_notebook_is_dark(),
+            show_code=self._show_code,
+            show_outputs=self._show_outputs,
+            title=title,
+        )
+        with open(dest_path, "w", encoding="utf-8") as fh:
+            fh.write(content)
+        return True
+
+    def _default_export_name(self, ext: str) -> str:
+        if not self.filepath:
+            return f"notebook{ext}"
+        stem, _ = os.path.splitext(self.filepath)
+        return f"{stem}{ext}"
+
+    def _on_export_python(self) -> None:
+        if self._parsed is None:
+            return
+        dest, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("Export Notebook as Python Script"),
+            self._default_export_name(".py"),
+            tr("Python Files (*.py)"),
+        )
+        if not dest:
+            return
         try:
-            import markdown
+            self.export_to_python(dest)
+            QMessageBox.information(self, tr("Exported"), tr("Notebook exported successfully."))
+        except Exception as exc:
+            QMessageBox.warning(self, tr("Error"), safe_tr("Failed to export notebook: %s", str(exc)))
 
-            return sanitize_html(markdown.markdown(
-                src,
-                extensions=["extra", "tables", "fenced_code"],
-            ))
-        except Exception:  # No markdown module or bad input: show plain text.
-            return f"<p>{html.escape(src).replace(chr(10), '<br/>')}</p>"
-
-    def _render_code_cell(self, cell: dict[str, Any], lang: str) -> str:
-        src = _clean_source(cell.get("source", ""))
-        exec_count = cell.get("execution_count")
-        count_tag = f"[{exec_count}]" if exec_count is not None else "[ ]"
-
-        highlighted = _highlight_code(src, lang)
-
-        parts = [
-            f'<div class="prompt-in">In {count_tag}:</div>',
-            f'<div class="code-block"><pre><code>{highlighted}</code></pre></div>',
-        ]
-
-        outputs = cell.get("outputs", [])
-        if isinstance(outputs, list) and outputs:
-            parts.append(f'<div class="prompt-out">Out {count_tag}:</div>')
-            for out in outputs:
-                if isinstance(out, dict):
-                    parts.append(self._render_output_item(out))
-
-        return "".join(parts)
-
-    def _render_output_item(self, out: dict[str, Any]) -> str:
-        out_type = out.get("output_type", "")
-
-        if out_type == "stream":
-            text = _clean_source(out.get("text", ""))
-            clean_text = _ANSI_ESCAPE_RE.sub("", text)
-            return f'<div class="output-stream"><pre>{html.escape(clean_text)}</pre></div>'
-
-        if out_type in ("execute_result", "display_data"):
-            data = out.get("data", {})
-            if not isinstance(data, dict):
-                return ""
-            if "image/svg+xml" in data:
-                import urllib.parse
-                svg_code = _clean_source(data["image/svg+xml"])
-                encoded_svg = urllib.parse.quote(svg_code)
-                return f'<p><img class="output-img" src="data:image/svg+xml;utf8,{encoded_svg}"/></p>'
-            for mime, subtype in (("image/png", "png"), ("image/jpeg", "jpeg")):
-                if mime in data:
-                    uri = safe_data_image_uri(subtype, _clean_source(data[mime]))
-                    if uri is None:
-                        return f'<div class="output-stream"><pre>{html.escape(tr("[Invalid image data]"))}</pre></div>'
-                    return f'<p><img class="output-img" src="{html.escape(uri, quote=True)}"/></p>'
-            if "text/html" in data:
-                html_snippet = sanitize_html(_clean_source(data["text/html"]))
-                return f'<div class="output-html">{html_snippet}</div>'
-            if "text/plain" in data:
-                plain_text = _clean_source(data["text/plain"])
-                clean_text = _ANSI_ESCAPE_RE.sub("", plain_text)
-                return f'<div class="output-stream"><pre>{html.escape(clean_text)}</pre></div>'
-
-        if out_type == "error":
-            traceback = out.get("traceback", [])
-            if not isinstance(traceback, list):
-                traceback = [traceback] if traceback else []
-            clean_tb = "\n".join(_ANSI_ESCAPE_RE.sub("", str(line)) for line in traceback)
-            return f'<div class="output-error"><pre>{html.escape(clean_tb)}</pre></div>'
-
-        return ""
+    def _on_export_html(self) -> None:
+        if self._parsed is None:
+            return
+        dest, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("Export Notebook as HTML"),
+            self._default_export_name(".html"),
+            tr("HTML Files (*.html *.htm)"),
+        )
+        if not dest:
+            return
+        try:
+            self.export_to_html(dest)
+            QMessageBox.information(self, tr("Exported"), tr("Notebook exported successfully."))
+        except Exception as exc:
+            QMessageBox.warning(self, tr("Error"), safe_tr("Failed to export notebook: %s", str(exc)))
 
     def zoom_in(self) -> None:
         self.browser.zoomIn(1)
@@ -590,19 +596,36 @@ class NotebookPanel(BaseViewerPanel):
         doc.setDefaultFont(font)
 
     def cleanup(self) -> None:
+        self._load_generation += 1
+        self._cancel_active_parse()
+        self._pending_signals.clear()
         super().cleanup()
         self.search_bar.clear_search()
         self.search_bar.hide()
         self.browser.clear()
+        self.outline_tree.clear()
         self.kernel_badge.setText("")
         self.stats_label.setText("")
+        self._parsed = None
         self._last_stats = None
         self._last_cards_html = None
+        self._outline_entries.clear()
         self._error_state = None
 
     def retranslate_ui(self) -> None:
+        self.btn_toggle_outline.setText(tr("Outline"))
+        self.btn_toggle_outline.setToolTip(tr("Show or hide the cell outline sidebar"))
+        self.btn_toggle_code.setText(tr("Code"))
+        self.btn_toggle_code.setToolTip(tr("Show or hide code cell inputs"))
+        self.btn_toggle_outputs.setText(tr("Outputs"))
+        self.btn_toggle_outputs.setToolTip(tr("Show or hide code cell outputs"))
+        self.btn_export_py.setText(tr("Export .py"))
+        self.btn_export_py.setToolTip(tr("Export notebook as a Python script (.py)"))
+        self.btn_export_html.setText(tr("Export .html"))
+        self.btn_export_html.setToolTip(tr("Export notebook as a standalone HTML document (.html)"))
+        self.outline_title.setText(tr("Outline"))
         self.search_bar.retranslate_ui()
-        if getattr(self, "_last_stats", None):
+        if self._last_stats is not None:
             self.stats_label.setText(
                 safe_tr("%d cells (%d code, %d markdown)", *self._last_stats)
             )

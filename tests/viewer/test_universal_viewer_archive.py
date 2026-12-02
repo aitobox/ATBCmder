@@ -304,3 +304,350 @@ def test_large_tar_gz_lists_in_background(tmp_path, qtbot, monkeypatch):
     panel.cleanup()
     qtbot.wait(200)
     assert panel.tree.topLevelItemCount() == 0
+
+
+# ---------------------------------------------------------------------------
+# Issue #381: Tree/Flat toggle with folder aggregate sizes, Zip-Slip protection,
+# preview size cap, safe in-archive preview, Extract Selected/All, Browse vfs://,
+# encrypted indicators & password prompt
+# ---------------------------------------------------------------------------
+
+def test_archive_tree_view_aggregates_folder_sizes_and_preserves_filter(tmp_path, qtbot):
+    zip_path = str(tmp_path / "nested.zip")
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("src/a.py", "A" * 100)
+        zf.writestr("src/sub/b.py", "B" * 250)
+        zf.writestr("README.md", "R" * 50)
+
+    panel = ArchiveInspectorPanel()
+    qtbot.addWidget(panel)
+    panel.load(zip_path)
+
+    # Default flat view shows 3 top-level file entries
+    assert not panel.is_tree_mode
+    assert panel.tree.topLevelItemCount() == 3
+
+    # Switch to Tree View
+    panel.set_view_mode(True)
+    assert panel.is_tree_mode
+    assert panel.tree.topLevelItemCount() == 2  # 'src' folder + 'README.md'
+
+    src_item = next(
+        panel.tree.topLevelItem(i)
+        for i in range(panel.tree.topLevelItemCount())
+        if panel.tree.topLevelItem(i).data(0, Qt.ItemDataRole.UserRole) == "src"
+    )
+    assert src_item.data(1, Qt.ItemDataRole.UserRole) == 350
+    assert "(2 files)" in src_item.text(0)
+    assert src_item.childCount() == 2  # 'sub' + 'a.py'
+
+    sub_item = next(
+        src_item.child(i)
+        for i in range(src_item.childCount())
+        if src_item.child(i).data(0, Qt.ItemDataRole.UserRole) == "src/sub"
+    )
+    assert sub_item.data(1, Qt.ItemDataRole.UserRole) == 250
+    assert "(1 files)" in sub_item.text(0)
+
+    # Filter in Tree View keeps matching parent folders visible & expanded
+    panel.filter_edit.setText("b.py")
+    assert not src_item.isHidden()
+    assert not sub_item.isHidden()
+    readme_item = next(
+        panel.tree.topLevelItem(i)
+        for i in range(panel.tree.topLevelItemCount())
+        if panel.tree.topLevelItem(i).data(0, Qt.ItemDataRole.UserRole) == "README.md"
+    )
+    assert readme_item.isHidden()
+
+    # Switching back to Flat View preserves active filter
+    panel.set_view_mode(False)
+    visible_flat = [
+        panel.tree.topLevelItem(i).data(0, Qt.ItemDataRole.UserRole)
+        for i in range(panel.tree.topLevelItemCount())
+        if not panel.tree.topLevelItem(i).isHidden()
+    ]
+    assert visible_flat == ["src/sub/b.py"]
+    panel.cleanup()
+
+
+def test_archive_zip_slip_path_traversal_rejected(tmp_path, qtbot):
+    from atbcmder.ui.universal_viewer.archive_tree_helper import (
+        UnsafeArchivePathError,
+        validate_archive_member_path,
+    )
+
+    dest = tmp_path / "dest"
+    dest.mkdir()
+    bad_paths = [
+        "../escape.txt",
+        "a/../../escape.txt",
+        "/etc/passwd",
+        "\\Windows\\System32\\cmd.exe",
+        "C:evil.txt",
+        "C:\\evil.txt",
+        "foo\\..\\..\\bar.txt",
+        "bad\x00name.txt",
+        "",
+        ".",
+    ]
+    for bad in bad_paths:
+        with pytest.raises(UnsafeArchivePathError):
+            validate_archive_member_path(bad, str(dest))
+
+    # Symlink escape inside destination folder is also rejected
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    os.symlink(str(outside), str(dest / "link"))
+    with pytest.raises(UnsafeArchivePathError):
+        validate_archive_member_path("link/payload.txt", str(dest))
+
+    # Archive containing Zip-Slip entry cannot be previewed or extracted
+    evil_zip = str(tmp_path / "evil.zip")
+    with zipfile.ZipFile(evil_zip, "w") as zf:
+        zf.writestr("../../pwned.txt", "malicious")
+
+    panel = ArchiveInspectorPanel()
+    qtbot.addWidget(panel)
+    panel.load(evil_zip)
+    assert panel.preview_member("../../pwned.txt", open_dialog=False) is None
+    assert not panel.error_banner.isHidden()
+    assert not (tmp_path / "pwned.txt").exists()
+    panel.cleanup()
+
+
+def test_archive_preview_size_cap_and_safe_temp_cleanup(tmp_path, qtbot, monkeypatch):
+    zip_path = str(tmp_path / "preview.zip")
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("notes/small.txt", "hello archive preview")
+        zf.writestr("notes/large.bin", b"X" * 2048)
+
+    panel = ArchiveInspectorPanel()
+    qtbot.addWidget(panel)
+    panel.load(zip_path)
+
+    # Oversized entry refused cleanly
+    monkeypatch.setattr(panel, "MAX_PREVIEW_MEMBER_BYTES", 512)
+    assert panel.preview_member("notes/large.bin", open_dialog=False) is None
+    assert not panel.error_banner.isHidden()
+    assert "preview limit" in panel.error_label.text().lower() or "512" in panel.error_label.text()
+
+    # Small entry previews safely and opens UniversalViewerDialog
+    opened_paths: list[str] = []
+    panel.preview_opened.connect(opened_paths.append)
+    extracted = panel.preview_member("notes/small.txt", open_dialog=True)
+    assert extracted is not None
+    assert os.path.isfile(extracted)
+    assert open(extracted, encoding="utf-8").read() == "hello archive preview"
+    assert opened_paths == [extracted]
+    assert len(panel._preview_dialogs) == 1
+    temp_dir = panel._preview_temp_dirs[0]
+    assert os.path.isdir(temp_dir)
+
+    # Cleanup guarantees temporary directory deletion
+    panel.cleanup()
+    assert not os.path.exists(temp_dir)
+
+
+def test_archive_extract_selected_and_extract_all(tmp_path, qtbot):
+    zip_path = str(tmp_path / "pack.zip")
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("docs/one.txt", "content one")
+        zf.writestr("docs/two.txt", "content two")
+        zf.writestr("root.txt", "root content")
+
+    panel = ArchiveInspectorPanel()
+    qtbot.addWidget(panel)
+    panel.load(zip_path)
+
+    # Extract Selected
+    out_sel = tmp_path / "out_sel"
+    finished: list[tuple[int, str]] = []
+    panel.extraction_finished.connect(lambda cnt, d: finished.append((cnt, d)))
+    panel.extract_to_directory(str(out_sel), member_names=["docs/one.txt"])
+    qtbot.waitUntil(lambda: len(finished) == 1, timeout=5000)
+    assert (out_sel / "docs" / "one.txt").read_text(encoding="utf-8") == "content one"
+    assert not (out_sel / "docs" / "two.txt").exists()
+
+    # Extract All
+    out_all = tmp_path / "out_all"
+    panel.extract_to_directory(str(out_all), member_names=None)
+    qtbot.waitUntil(lambda: len(finished) == 2, timeout=5000)
+    assert (out_all / "docs" / "one.txt").exists()
+    assert (out_all / "docs" / "two.txt").exists()
+    assert (out_all / "root.txt").read_text(encoding="utf-8") == "root content"
+    panel.cleanup()
+
+
+def test_archive_browse_in_panel_vfs_signal_wired_through_dialog(tmp_path, qtbot):
+    zip_path = str(tmp_path / "browse.zip")
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("hello.txt", "hi")
+
+    navigated: list[str] = []
+
+    class _FakeModel:
+        def navigate_to(self, uri: str) -> None:
+            navigated.append(uri)
+
+    class _FakePanel:
+        def current_model(self):
+            return _FakeModel()
+
+    from PySide6.QtWidgets import QWidget
+
+    class _FakeMainWindow(QWidget):
+        def __init__(self) -> None:
+            super().__init__()
+            self.active_panel = _FakePanel()
+
+    owner = _FakeMainWindow()
+    qtbot.addWidget(owner)
+    dlg = UniversalViewerDialog(zip_path, parent=owner)
+    qtbot.addWidget(dlg)
+    dlg.show()
+
+    received: list[str] = []
+    dlg.browse_archive_requested.connect(received.append)
+
+    panel = dlg.stack.currentWidget()
+    assert isinstance(panel, ArchiveInspectorPanel)
+    qtbot.waitUntil(lambda: panel.is_loaded, timeout=5000)
+    panel.btn_browse_vfs.click()
+
+    expected_uri = f"vfs://{os.path.abspath(zip_path)}/"
+    assert received == [expected_uri]
+    assert navigated == [expected_uri]
+    dlg.close()
+
+
+def test_archive_encrypted_zip_and_7z_indicators_and_password_prompt(tmp_path, qtbot, monkeypatch):
+    pyzipper = pytest.importorskip("pyzipper")
+    from PySide6.QtWidgets import QInputDialog
+
+    # 1. Encrypted ZIP shows 🔒 indicator and prompts once, caching session password
+    enc_zip = str(tmp_path / "secret.zip")
+    with pyzipper.AESZipFile(enc_zip, "w", compression=pyzipper.ZIP_DEFLATED, encryption=pyzipper.WZ_AES) as zf:
+        zf.setpassword(b"s3cr3t")
+        zf.writestr("a.txt", "top secret A")
+        zf.writestr("b.txt", "top secret B")
+
+    panel = ArchiveInspectorPanel()
+    qtbot.addWidget(panel)
+    panel.load(enc_zip)
+    assert panel.error_banner.isHidden()
+    assert panel.tree.topLevelItemCount() == 2
+    assert all("🔒" in panel.tree.topLevelItem(i).text(5) for i in range(2))
+    assert all("🔒" in panel.tree.topLevelItem(i).text(0) for i in range(2))
+
+    prompts: list[str] = []
+
+    def _fake_get_text(*args, **kwargs):
+        prompts.append(str(args[2] if len(args) > 2 else ""))
+        return "s3cr3t", True
+
+    monkeypatch.setattr(QInputDialog, "getText", _fake_get_text)
+
+    first = panel.preview_member("a.txt", open_dialog=False)
+    assert first is not None and open(first, encoding="utf-8").read() == "top secret A"
+    assert len(prompts) == 1
+    assert panel.session_password == "s3cr3t"
+
+    # Second encrypted member uses cached session password without re-prompting
+    second = panel.preview_member("b.txt", open_dialog=False)
+    assert second is not None and open(second, encoding="utf-8").read() == "top secret B"
+    assert len(prompts) == 1
+
+    # 2. Encrypted-header 7z shows password button & unlocks via prompt
+    enc_7z = str(tmp_path / "header_secret.7z")
+    with py7zr.SevenZipFile(enc_7z, "w", password="seven") as sz:
+        sz.set_encoded_header_mode(True)
+        sz.set_encrypted_header(True)
+        sz.writestr(b"hidden payload", "inside.txt")
+
+    panel.load(enc_7z)
+    assert panel.session_password is None  # reset on new archive load
+    assert not panel.error_banner.isHidden()
+    assert not panel.btn_enter_password.isHidden()
+
+    monkeypatch.setattr(QInputDialog, "getText", lambda *a, **kw: ("seven", True))
+    assert panel.request_password_and_reload() is True
+    assert panel.error_banner.isHidden()
+    assert panel.tree.topLevelItemCount() == 1
+    assert "🔒" in panel.tree.topLevelItem(0).text(5)
+
+    extracted_7z = panel.preview_member("inside.txt", open_dialog=False)
+    assert extracted_7z is not None
+    assert open(extracted_7z, "rb").read() == b"hidden payload"
+
+    # Verify i18n retranslate_ui on ArchiveInspectorPanel
+    from atbcmder.core.i18n import change_language
+    try:
+        change_language("zh_CN")
+        panel.retranslate_ui()
+        assert panel.btn_browse_vfs.text() == "在面板中浏览"
+        assert panel.btn_extract_all.text() == "全部解压…"
+    finally:
+        change_language("en")
+        panel.retranslate_ui()
+
+    panel.cleanup()
+
+
+def test_archive_async_listing_safe_when_panel_cleaned_up_mid_load(tmp_path, qtbot, monkeypatch):
+    import threading
+    from atbcmder.ui.universal_viewer import archive_panel as ap
+    from atbcmder.ui.universal_viewer.archive_listing import ArchiveListing
+
+    zip_path = str(tmp_path / "slow.zip")
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("a.txt", "hello")
+
+    entered = threading.Event()
+    release = threading.Event()
+
+    def _slow_list(path, *, cancelled=lambda: False, max_entries=1000, password=None):
+        entered.set()
+        release.wait(timeout=3.0)
+        return ArchiveListing(entries=[("a.txt", 5, 5, "-", "-", False)], truncated=False)
+
+    monkeypatch.setattr(ap, "list_archive", _slow_list)
+
+    panel = ArchiveInspectorPanel()
+    qtbot.addWidget(panel)
+    panel.SYNC_LIST_LIMIT = 0
+    panel.load(zip_path)
+    assert entered.wait(timeout=3.0)
+    panel.cleanup()
+    panel.deleteLater()
+    release.set()
+    qtbot.wait(50)
+
+
+def test_archive_extract_rar_rejects_symlink_member(tmp_path, monkeypatch):
+    from atbcmder.ui.universal_viewer import archive_tree_helper as ath
+    from atbcmder.core.archive_drivers import ArchiveMember
+
+    class _FakeRarInfo:
+        def is_symlink(self) -> bool:
+            return True
+
+    class _FakeRarDriver:
+        def __init__(self, *args, **kwargs) -> None:
+            pass
+
+        def get_members(self) -> list[ArchiveMember]:
+            return [ArchiveMember(name="evil_link", size=0, is_dir=False, original_obj="evil_link", mtime=0.0)]
+
+        def _info_for(self, _member: ArchiveMember) -> _FakeRarInfo:
+            return _FakeRarInfo()
+
+        def extract_member(self, _member: ArchiveMember, _dest: str) -> None:
+            raise AssertionError("extract_member must not be called for symlink members")
+
+        def close(self) -> None:
+            pass
+
+    monkeypatch.setattr(ath, "RarDriver", _FakeRarDriver)
+    with pytest.raises(ath.UnsafeArchivePathError):
+        ath.extract_archive_members(str(tmp_path / "dummy.rar"), str(tmp_path / "out"))

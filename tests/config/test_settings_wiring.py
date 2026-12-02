@@ -521,22 +521,20 @@ class TestEditorAutoIndent(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 class TestViewerMaxTextWidth(unittest.TestCase):
-    """CodeViewerWidget should wrap lines exceeding _max_text_width."""
+    """CodeViewerWidget should read viewer.max_text_width without destructively mutating plain text."""
 
-    def test_long_line_wrapped(self):
+    def test_max_text_width_loaded_without_destructive_newlines(self):
         mock_cfg = _make_cfg({
             "viewer.max_text_width": 20,
         })
         with patch("atbcmder.core.config.Config", return_value=mock_cfg):
             from atbcmder.ui.universal_viewer.code_viewer import CodeViewerWidget
             viewer = CodeViewerWidget()
+            self.assertEqual(viewer._max_text_width, 20)
             long_text = "a" * 50
             viewer.setPlainText(long_text)
-            lines = viewer.toPlainText().split("\n")
-            self.assertEqual(len(lines), 3)
-            self.assertEqual(len(lines[0]), 20)
-            self.assertEqual(len(lines[1]), 20)
-            self.assertEqual(len(lines[2]), 10)
+            self.assertEqual(viewer.toPlainText(), long_text)
+            self.assertNotIn("\n", viewer.toPlainText())
 
 
 if __name__ == "__main__":

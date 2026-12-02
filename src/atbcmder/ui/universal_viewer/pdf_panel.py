@@ -10,16 +10,33 @@ import time
 from typing import Optional
 
 from PySide6.QtWidgets import (
+    QApplication, QFileDialog, QMenu, QScrollArea,
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit, QComboBox,
     QSlider, QStackedWidget, QListWidget, QListWidgetItem, QGraphicsColorizeEffect,
-    QGraphicsEffect, QButtonGroup, QFrame
+    QButtonGroup, QFrame
 )
-from PySide6.QtCore import Qt, QPoint, QPointF, QEvent, QCoreApplication, QObject, QModelIndex
-from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent, QPainter, QColor, QKeySequence
+from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject, QModelIndex, QRectF
+from PySide6.QtGui import (
+    QAction, QWheelEvent, QKeyEvent, QResizeEvent, QColor, QKeySequence,
+    QDesktopServices, QPixmap,
+)
 
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .pdf_helpers import (
+    DprInvertColorEffect,
+    MAX_PDF_STATE_ENTRIES,
+    PdfSelectionOverlay,
+    compute_dual_spread,
+    find_link_at,
+    pdf_rects_to_viewport,
+    print_pdf_document,
+    prune_pdf_state_entries,
+    render_pdf_page_image,
+    stamp_pdf_state,
+    viewport_to_pdf_point,
+)
 from .pdf_password_dialog import PdfPasswordDialog
 from .pdf_properties_dialog import PdfPropertiesDialog
 from .pdf_thumbnail_list import PdfThumbnailList
@@ -35,24 +52,20 @@ _log = logging.getLogger(__name__)
 _SESSION_PASSWORDS: dict[str, str] = {}
 
 try:
-    from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel, QPdfLink
+    from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel, QPdfLink, QPdfLinkModel
     from PySide6.QtPdfWidgets import QPdfView
     QTPDF_AVAILABLE = True
 except ImportError:
     QTPDF_AVAILABLE = False
 
+try:
+    from PySide6.QtPrintSupport import QPrinter, QPrintDialog
+    QTPRINT_AVAILABLE = True
+except ImportError:
+    QTPRINT_AVAILABLE = False
 
-class InvertColorEffect(QGraphicsEffect):
-    """Night / Dark mode effect inverting RGB pixels for high contrast reading."""
-
-    def draw(self, painter: QPainter) -> None:
-        offset = QPoint()
-        pixmap = self.sourcePixmap(Qt.CoordinateSystem.LogicalCoordinates, offset)
-        if pixmap.isNull():
-            return
-        img = pixmap.toImage()
-        img.invertPixels(img.InvertMode.InvertRgb)
-        painter.drawImage(offset, img)
+# Backwards-compatible alias for the DPR-aware night mode effect.
+InvertColorEffect = DprInvertColorEffect
 
 
 class PdfPanel(BaseViewerPanel):
@@ -83,6 +96,20 @@ class PdfPanel(BaseViewerPanel):
         self._search_current_index: int = -1
         self._current_theme: str = "normal"
         self._rotation_angle: int = 0
+        self._dual_cover_offset: bool = False
+
+        # Text selection & link tracking state
+        self.link_model: Optional[QPdfLinkModel] = None
+        self._drag_active: bool = False
+        self._drag_moved: bool = False
+        self._drag_view: Optional[QPdfView] = None
+        self._drag_page: int = -1
+        self._drag_start_pdf: QPointF = QPointF()
+        self._drag_start_vp: QPointF = QPointF()
+        self._selected_text: str = ""
+        self._selected_page: int = -1
+        self._selected_bounds: list[QRectF] = []
+        self._selected_view: Optional[QPdfView] = None
 
         if not QTPDF_AVAILABLE:
             error_lbl = QLabel(tr("PySide6.QtPdf is not available in this environment."))
@@ -92,8 +119,11 @@ class PdfPanel(BaseViewerPanel):
 
         self.doc = QPdfDocument(self)
 
+        # ── View stack (native QPdfView vs rotated DPR-rendered view) ─
+        self.view_stack = QStackedWidget(self)
+
         # ── Views container ──────────────────────────────────────────
-        self.views_container = QWidget(self)
+        self.views_container = QWidget(self.view_stack)
         self.views_layout = QHBoxLayout(self.views_container)
         self.views_layout.setContentsMargins(0, 0, 0, 0)
         self.views_layout.setSpacing(space("xxs"))
@@ -102,18 +132,59 @@ class PdfPanel(BaseViewerPanel):
         self.view.setDocument(self.doc)
         self.view.setPageMode(QPdfView.PageMode.MultiPage)
         self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        self.view.viewport().setMouseTracking(True)
 
         self.view_right = QPdfView(self.views_container)
         self.view_right.setDocument(self.doc)
         self.view_right.setPageMode(QPdfView.PageMode.MultiPage)
         self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        self.view_right.viewport().setMouseTracking(True)
         self.view_right.hide()
 
-        self.views_layout.addWidget(self.view)
-        self.views_layout.addWidget(self.view_right)
+        # Blank right-hand slot shown on solo cover or unpaired trailing page in Dual View
+        self.view_right_blank = QWidget(self.views_container)
+        self.view_right_blank.setObjectName("PdfBlankTrailingSlot")
+        self.view_right_blank.hide()
+
+        self.views_layout.addWidget(self.view, 1)
+        self.views_layout.addWidget(self.view_right, 1)
+        self.views_layout.addWidget(self.view_right_blank, 1)
+
+        # Translucent selection overlays on both viewports
+        self.selection_overlay_left = PdfSelectionOverlay(self.view.viewport())
+        self.selection_overlay_left.setGeometry(self.view.viewport().rect())
+        self.selection_overlay_left.hide()
+        self.selection_overlay_right = PdfSelectionOverlay(self.view_right.viewport())
+        self.selection_overlay_right.setGeometry(self.view_right.viewport().rect())
+        self.selection_overlay_right.hide()
+
+        self.view_stack.addWidget(self.views_container)
+
+        # Index 1: Rotated page view (used when _rotation_angle % 360 != 0)
+        self.rotated_scroll = QScrollArea(self.view_stack)
+        self.rotated_scroll.setWidgetResizable(True)
+        self.rotated_scroll.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._rotated_container = QWidget(self.rotated_scroll)
+        self._rotated_layout = QHBoxLayout(self._rotated_container)
+        self._rotated_layout.setContentsMargins(12, 12, 12, 12)
+        self._rotated_layout.setSpacing(12)
+        self._rotated_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.rotated_left_lbl = QLabel(self._rotated_container)
+        self.rotated_left_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.rotated_right_lbl = QLabel(self._rotated_container)
+        self.rotated_right_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.rotated_right_lbl.hide()
+        self._rotated_layout.addWidget(self.rotated_left_lbl)
+        self._rotated_layout.addWidget(self.rotated_right_lbl)
+        self.rotated_scroll.setWidget(self._rotated_container)
+        self.view_stack.addWidget(self.rotated_scroll)
 
         self.nav = self.view.pageNavigator()
         self.nav_right = self.view_right.pageNavigator()
+
+        # Link Model Setup
+        self.link_model = QPdfLinkModel(self)
+        self.link_model.setDocument(self.doc)
 
         # Search Model Setup
         self.search_model = QPdfSearchModel(self)
@@ -131,7 +202,7 @@ class PdfPanel(BaseViewerPanel):
         # ── Main Splitter ───────────────────────────────────────────
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
         self.splitter.addWidget(self.sidebar_widget)
-        self.splitter.addWidget(self.views_container)
+        self.splitter.addWidget(self.view_stack)
         self.splitter.setStretchFactor(0, 1)
         self.splitter.setStretchFactor(1, 4)
         self.layout.addWidget(self.splitter, stretch=1)
@@ -147,6 +218,10 @@ class PdfPanel(BaseViewerPanel):
 
         self.view.verticalScrollBar().valueChanged.connect(self._sync_scroll)
         self.view_right.verticalScrollBar().valueChanged.connect(self._sync_scroll)
+        self.view.verticalScrollBar().valueChanged.connect(self._refresh_selection_overlay)
+        self.view.horizontalScrollBar().valueChanged.connect(self._refresh_selection_overlay)
+        self.view_right.verticalScrollBar().valueChanged.connect(self._refresh_selection_overlay)
+        self.view_right.horizontalScrollBar().valueChanged.connect(self._refresh_selection_overlay)
 
         # Event Filters
         self.bookmark_view.viewport().installEventFilter(self)
@@ -166,6 +241,14 @@ class PdfPanel(BaseViewerPanel):
         self._shortcut_props.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
         self._shortcut_props.activated.connect(self.show_properties)
 
+        self._shortcut_copy = QShortcut(QKeySequence.StandardKey.Copy, self)
+        self._shortcut_copy.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+        self._shortcut_copy.activated.connect(self.copy_selection)
+
+        self._shortcut_print = QShortcut(QKeySequence.StandardKey.Print, self)
+        self._shortcut_print.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+        self._shortcut_print.activated.connect(self.print_document)
+
         self._apply_ui_theme()
         self.bind_theme(self._on_ui_theme_changed)
 
@@ -176,6 +259,7 @@ class PdfPanel(BaseViewerPanel):
         """Tint the monochrome Lucide toolbar icons for the current appearance."""
         from ..utils import lucide_icon
         for attr, icon_name in (
+            ("rotate_ccw_btn", "viewer-rotate-ccw"),
             ("rotate_btn", "viewer-rotate-cw"),
             ("history_back_btn", "edit-undo"),
             ("prev_btn", "chevron-left"),
@@ -244,6 +328,17 @@ class PdfPanel(BaseViewerPanel):
         self.toggle_dual_btn.clicked.connect(self._toggle_dual_mode)
         self.toolbar_layout.addWidget(self.toggle_dual_btn)
 
+        # Cover page offset toggle (Dual View only)
+        self.toggle_cover_offset_btn = QPushButton(tr("Cover Offset"))
+        self.toggle_cover_offset_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.toggle_cover_offset_btn.setAutoDefault(False)
+        self.toggle_cover_offset_btn.setCheckable(True)
+        self.toggle_cover_offset_btn.setChecked(False)
+        self.toggle_cover_offset_btn.setToolTip(tr("Display Page 1 Solo as Book Cover in Dual View"))
+        self.toggle_cover_offset_btn.clicked.connect(self._toggle_cover_offset)
+        self.toggle_cover_offset_btn.hide()
+        self.toolbar_layout.addWidget(self.toggle_cover_offset_btn)
+
         # Single / Continuous page mode toggle
         self.toggle_page_mode_btn = QPushButton(tr("Single Page"))
         self.toggle_page_mode_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
@@ -255,21 +350,24 @@ class PdfPanel(BaseViewerPanel):
 
         compact_btn_style = "padding: 2px 4px;"
 
-        # Rotate button (hidden & disabled when QPdfView lacks native rotation)
-        self._rotation_supported = hasattr(self.view, "setRotation")
+        # Rotation buttons (rendered via DPR-aware QPdfDocument.render when rotated)
+        self._rotation_supported = True
+        self.rotate_ccw_btn = QPushButton("")
+        self.rotate_ccw_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.rotate_ccw_btn.setAutoDefault(False)
+        self.rotate_ccw_btn.setToolTip(tr("Rotate 90° Counter-Clockwise"))
+        self.rotate_ccw_btn.setFixedWidth(32)
+        self.rotate_ccw_btn.setStyleSheet(compact_btn_style)
+        self.rotate_ccw_btn.clicked.connect(self.rotate_counter_clockwise)
+        self.toolbar_layout.addWidget(self.rotate_ccw_btn)
+
         self.rotate_btn = QPushButton("")
         self.rotate_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.rotate_btn.setAutoDefault(False)
-        self.rotate_btn.setToolTip(
-            tr("Rotate 90° Clockwise")
-            if self._rotation_supported
-            else tr("These options are not supported yet and have no effect.")
-        )
+        self.rotate_btn.setToolTip(tr("Rotate 90° Clockwise"))
         self.rotate_btn.setFixedWidth(32)
         self.rotate_btn.setStyleSheet(compact_btn_style)
         self.rotate_btn.clicked.connect(self.rotate_clockwise)
-        self.rotate_btn.setEnabled(self._rotation_supported)
-        self.rotate_btn.setVisible(self._rotation_supported)
         self.toolbar_layout.addWidget(self.rotate_btn)
 
         # Theme Selector
@@ -377,6 +475,35 @@ class PdfPanel(BaseViewerPanel):
         self.search_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(search_tip))
         self.search_btn.clicked.connect(self._toggle_search_bar)
         self.toolbar_layout.addWidget(self.search_btn)
+
+        # Print button
+        self.print_btn = QPushButton(tr("Print"))
+        self.print_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.print_btn.setAutoDefault(False)
+        print_tip = tr("Print Document (⌘P)") if sys.platform == "darwin" else tr("Print Document (Ctrl+P)")
+        self.print_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(print_tip))
+        self.print_btn.clicked.connect(self.print_document)
+        self.print_btn.setEnabled(QTPRINT_AVAILABLE)
+        self.toolbar_layout.addWidget(self.print_btn)
+
+        # Export / Copy menu button
+        self.export_btn = QPushButton(tr("Export"))
+        self.export_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.export_btn.setAutoDefault(False)
+        self.export_btn.setToolTip(tr("Export Current Page or Copy Selected Text"))
+        self.export_menu = QMenu(self.export_btn)
+        self.action_copy_selection = QAction(tr("Copy Selected Text"), self)
+        self.action_copy_selection.triggered.connect(self.copy_selection)
+        self.action_export_png = QAction(tr("Export Page as PNG…"), self)
+        self.action_export_png.triggered.connect(lambda: self.export_current_page_png())
+        self.action_export_text = QAction(tr("Export Page as Text…"), self)
+        self.action_export_text.triggered.connect(lambda: self.export_current_page_text())
+        self.export_menu.addAction(self.action_copy_selection)
+        self.export_menu.addSeparator()
+        self.export_menu.addAction(self.action_export_png)
+        self.export_menu.addAction(self.action_export_text)
+        self.export_btn.setMenu(self.export_menu)
+        self.toolbar_layout.addWidget(self.export_btn)
 
         # Properties button
         self.props_btn = QPushButton(tr("Info"))
@@ -545,8 +672,12 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.setMaximum(total if total > 0 else 1)
         self.total_lbl.setText(f"/ {total}")
 
-        # Update thumbnail list (lazy until visible)
-        self.thumbnail_list.setDocument(self.doc)
+        # Update thumbnail list (lazy until visible, off-thread Retina rendering)
+        effective_pw = _SESSION_PASSWORDS.get(self.filepath, "")
+        self.thumbnail_list.setDocument(self.doc, filepath=self.filepath, password=effective_pw)
+        self._clear_selection()
+        self._rotation_angle = 0
+        self.view_stack.setCurrentWidget(self.views_container)
 
         if self.bookmark_model.rowCount() > 0:
             self.bookmark_view.expandToDepth(0)
@@ -592,6 +723,7 @@ class PdfPanel(BaseViewerPanel):
         """Save state and release document resources."""
         super().cleanup()
         self._save_reading_state()
+        self._clear_selection()
         if hasattr(self, 'thumbnail_list') and self.thumbnail_list:
             self.thumbnail_list.setDocument(None)
         if self.doc:
@@ -606,22 +738,25 @@ class PdfPanel(BaseViewerPanel):
         return "pdf_state_" + hashlib.md5(self.filepath.encode("utf-8")).hexdigest()[:12]
 
     def _save_reading_state(self) -> None:
-        """Save current reading position, zoom, and theme to Config."""
+        """Save current reading position, zoom, and theme to Config with 100-entry LRU cap."""
         key = self._get_doc_key()
         if not key or not self.doc or self.doc.pageCount() <= 0:
             return
 
-        state = {
+        state = stamp_pdf_state({
             "page": self.nav.currentPage() if self.nav else 0,
             "zoom_factor": self.view.zoomFactor() if self.view else 1.0,
             "zoom_mode": self.view.zoomMode().value if self.view else 0,
             "dual_mode": bool(self.toggle_dual_btn.isChecked()),
+            "dual_cover_offset": bool(self._dual_cover_offset),
             "page_mode": bool(self.toggle_page_mode_btn.isChecked()),
             "theme": self._current_theme,
             "sidebar_visible": bool(self.toggle_bookmarks_btn.isChecked()),
             "sidebar_tab": self.sidebar_stack.currentIndex(),
-        }
-        Config().set("viewer", key, state)
+        })
+        cfg = Config()
+        cfg.set("viewer", key, state)
+        prune_pdf_state_entries(cfg, max_entries=MAX_PDF_STATE_ENTRIES)
 
     def _restore_reading_state(self) -> None:
         """Restore saved reading position, zoom, and theme from Config."""
@@ -651,6 +786,10 @@ class PdfPanel(BaseViewerPanel):
         theme_map = {"normal": 0, "sepia": 1, "night": 2}
         if saved_theme in theme_map:
             self.theme_combo.setCurrentIndex(theme_map[saved_theme])
+
+        self._dual_cover_offset = bool(state.get("dual_cover_offset", False))
+        if hasattr(self, "toggle_cover_offset_btn"):
+            self.toggle_cover_offset_btn.setChecked(self._dual_cover_offset)
 
         if state.get("dual_mode", False) and not self.toggle_dual_btn.isChecked():
             self.toggle_dual_btn.setChecked(True)
@@ -868,9 +1007,29 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.setValue(page + 1)
         self.page_spin.blockSignals(False)
         self.thumbnail_list.setCurrentPage(page)
+        self._clear_selection()
         self._sync_pages()
+        if self._rotation_angle % 360 != 0:
+            self._render_rotated_view()
 
     # ── Display Modes & Dual View ────────────────────────────────────
+
+    def _toggle_cover_offset(self) -> None:
+        self._dual_cover_offset = bool(self.toggle_cover_offset_btn.isChecked())
+        self._sync_pages()
+        if self._rotation_angle % 360 != 0:
+            self._render_rotated_view()
+
+    def set_dual_cover_offset(self, enabled: bool) -> None:
+        """Programmatically toggle Dual View cover-page offset."""
+        self._dual_cover_offset = bool(enabled)
+        if hasattr(self, "toggle_cover_offset_btn"):
+            self.toggle_cover_offset_btn.blockSignals(True)
+            self.toggle_cover_offset_btn.setChecked(self._dual_cover_offset)
+            self.toggle_cover_offset_btn.blockSignals(False)
+        self._sync_pages()
+        if self._rotation_angle % 360 != 0:
+            self._render_rotated_view()
 
     def _toggle_page_mode(self) -> None:
         if self.toggle_page_mode_btn.isChecked():
@@ -883,37 +1042,61 @@ class PdfPanel(BaseViewerPanel):
 
     def _sync_pages(self) -> None:
         if not hasattr(self, 'toggle_dual_btn') or not self.toggle_dual_btn.isChecked():
+            if hasattr(self, 'view_right_blank'):
+                self.view_right_blank.hide()
             return
-        if not hasattr(self, 'toggle_page_mode_btn') or not self.toggle_page_mode_btn.isChecked():
+        if not self.doc or self.doc.pageCount() <= 0:
+            self.view_right.hide()
+            self.view_right_blank.show()
             return
 
         curr = self.nav.currentPage()
-        if curr + 1 < self.doc.pageCount():
-            self.nav_right.jump(curr + 1, QPointF(), self.nav_right.currentZoom())
+        left_page, right_page = compute_dual_spread(curr, self.doc.pageCount(), self._dual_cover_offset)
+        if left_page != curr and self.toggle_page_mode_btn.isChecked():
+            self.nav.jump(left_page, QPointF(), self.nav.currentZoom())
+            return
+
+        if right_page is None:
+            # Clear right-hand slot completely on solo cover or unpaired trailing page
+            self.view_right.hide()
+            self.view_right_blank.show()
+        else:
+            self.view_right_blank.hide()
+            self.view_right.show()
+            if self.toggle_page_mode_btn.isChecked():
+                self.nav_right.jump(right_page, QPointF(), self.nav_right.currentZoom())
 
     def _toggle_dual_mode(self) -> None:
         if self.toggle_dual_btn.isChecked():
+            self.toggle_cover_offset_btn.show()
             self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-            self.view_right.show()
             self._syncing_scroll = True
 
             if self.toggle_page_mode_btn.isChecked():
                 self._sync_pages()
             else:
-                sb_left = self.view.verticalScrollBar()
-                sb_right = self.view_right.verticalScrollBar()
-                total_h = sb_left.maximum() + self.view.viewport().height()
-                page_count = self.doc.pageCount()
-                if page_count > 0:
-                    page_h = total_h / page_count
-                    sb_right.setValue(int(sb_left.value() + page_h))
+                self._sync_pages()
+                if self.view_right.isVisible():
+                    sb_left = self.view.verticalScrollBar()
+                    sb_right = self.view_right.verticalScrollBar()
+                    total_h = sb_left.maximum() + self.view.viewport().height()
+                    page_count = self.doc.pageCount()
+                    if page_count > 0:
+                        page_h = total_h / page_count
+                        sb_right.setValue(int(sb_left.value() + page_h))
             self._syncing_scroll = False
         else:
+            self.toggle_cover_offset_btn.hide()
             self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
             self.view_right.hide()
+            self.view_right_blank.hide()
+        if self._rotation_angle % 360 != 0:
+            self._render_rotated_view()
 
     def _sync_scroll(self) -> None:
         if self._syncing_scroll or not self.toggle_dual_btn.isChecked() or self.toggle_page_mode_btn.isChecked():
+            return
+        if not self.view_right.isVisible():
             return
 
         page_count = self.doc.pageCount()
@@ -953,6 +1136,8 @@ class PdfPanel(BaseViewerPanel):
         """Reset zoom to Fit to Width (Ctrl+0)."""
         self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
         self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        if self._rotation_angle % 360 != 0:
+            self._render_rotated_view()
 
     def reset_zoom(self) -> None:
         self.zoom_reset()
@@ -963,6 +1148,8 @@ class PdfPanel(BaseViewerPanel):
             self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
         self.view.setZoomFactor(factor)
         self.view_right.setZoomFactor(factor)
+        if self._rotation_angle % 360 != 0:
+            self._render_rotated_view()
 
     def rotate_clockwise(self) -> None:
         """Rotate page view 90° clockwise."""
@@ -975,13 +1162,63 @@ class PdfPanel(BaseViewerPanel):
         self._apply_rotation()
 
     def _apply_rotation(self) -> None:
-        """Apply rotation if supported by the active QPdfView backend."""
-        if getattr(self, "_rotation_supported", False) and hasattr(self.view, "setRotation"):
-            self.view.setRotation(self._rotation_angle)
-            if hasattr(self, "view_right") and hasattr(self.view_right, "setRotation"):
-                self.view_right.setRotation(self._rotation_angle)
+        """Switch to DPR-aware rotated page rendering when rotated, or native QPdfView at 0°."""
+        self._clear_selection()
+        if self._rotation_angle % 360 == 0:
+            self.view_stack.setCurrentWidget(self.views_container)
+            return
+        self.view_stack.setCurrentWidget(self.rotated_scroll)
+        self._render_rotated_view()
+
+    def _render_rotated_view(self) -> None:
+        """Render active page (and spread right page in Dual View) at current rotation & DPR."""
+        if not self.doc or self.doc.pageCount() <= 0:
+            self.rotated_left_lbl.clear()
+            self.rotated_right_lbl.hide()
+            return
+        dpr = max(1.0, float(self.devicePixelRatioF()))
+        zoom = max(0.25, float(self.view.zoomFactor() or 1.0))
+        curr = self.nav.currentPage() if self.nav else 0
+        if self.toggle_dual_btn.isChecked():
+            left_page, right_page = compute_dual_spread(curr, self.doc.pageCount(), self._dual_cover_offset)
         else:
-            _log.debug("QPdfView does not expose native page rotation; ignoring %d°", self._rotation_angle)
+            left_page, right_page = curr, None
+
+        left_img = render_pdf_page_image(
+            self.doc,
+            left_page,
+            zoom_factor=zoom,
+            rotation_angle=self._rotation_angle,
+            dpr=dpr,
+            theme=self._current_theme,
+        )
+        if not left_img.isNull():
+            pix = QPixmap.fromImage(left_img)
+            pix.setDevicePixelRatio(dpr)
+            self.rotated_left_lbl.setPixmap(pix)
+        else:
+            self.rotated_left_lbl.clear()
+
+        if right_page is not None:
+            right_img = render_pdf_page_image(
+                self.doc,
+                right_page,
+                zoom_factor=zoom,
+                rotation_angle=self._rotation_angle,
+                dpr=dpr,
+                theme=self._current_theme,
+            )
+            if not right_img.isNull():
+                rpix = QPixmap.fromImage(right_img)
+                rpix.setDevicePixelRatio(dpr)
+                self.rotated_right_lbl.setPixmap(rpix)
+                self.rotated_right_lbl.show()
+            else:
+                self.rotated_right_lbl.clear()
+                self.rotated_right_lbl.hide()
+        else:
+            self.rotated_right_lbl.clear()
+            self.rotated_right_lbl.hide()
 
     def _on_zoom_combo_activated(self, index: int = -1) -> None:
         if isinstance(index, int) and 0 <= index < self.zoom_combo.count():
@@ -1039,13 +1276,13 @@ class PdfPanel(BaseViewerPanel):
             self.set_theme(theme_names[index])
 
     def set_theme(self, theme: str) -> None:
-        """Apply reading color theme to viewports."""
+        """Apply reading color theme to viewports (DPR-aware night mode)."""
         self._current_theme = theme
         views = [self.view, self.view_right]
 
         if theme == "night":
             for v in views:
-                effect = InvertColorEffect(v)
+                effect = DprInvertColorEffect(v)
                 v.viewport().setGraphicsEffect(effect)
         elif theme == "sepia":
             for v in views:
@@ -1056,6 +1293,171 @@ class PdfPanel(BaseViewerPanel):
         else:
             for v in views:
                 v.viewport().setGraphicsEffect(None)
+
+        if self._rotation_angle % 360 != 0:
+            self._render_rotated_view()
+
+    # ── Selection, Links, Printing & Export ──────────────────────────
+
+    def _overlay_for_view(self, view: Optional[QPdfView]) -> Optional[PdfSelectionOverlay]:
+        if view is self.view:
+            return getattr(self, "selection_overlay_left", None)
+        if view is self.view_right:
+            return getattr(self, "selection_overlay_right", None)
+        return None
+
+    def _clear_selection(self) -> None:
+        self._drag_active = False
+        self._drag_moved = False
+        self._drag_view = None
+        self._drag_page = -1
+        self._selected_text = ""
+        self._selected_page = -1
+        self._selected_bounds = []
+        self._selected_view = None
+        for overlay in (
+            getattr(self, "selection_overlay_left", None),
+            getattr(self, "selection_overlay_right", None),
+        ):
+            if overlay is not None:
+                overlay.clear_selection()
+
+    def _refresh_selection_overlay(self) -> None:
+        if self._selected_view is None or self._selected_page < 0 or not self._selected_bounds:
+            return
+        overlay = self._overlay_for_view(self._selected_view)
+        if overlay is None:
+            return
+        overlay.setGeometry(self._selected_view.viewport().rect())
+        vp_rects = pdf_rects_to_viewport(
+            self._selected_view, self.doc, self._selected_page, self._selected_bounds
+        )
+        overlay.set_selection_rects(vp_rects)
+
+    def select_text_range(self, view: QPdfView, page: int, start_pt: QPointF, end_pt: QPointF) -> str:
+        """Select text on *page* between *start_pt* and *end_pt* in PDF points and draw highlight."""
+        if not self.doc or page < 0 or page >= self.doc.pageCount():
+            return ""
+        sel = self.doc.getSelection(page, start_pt, end_pt)
+        text = sel.text() if sel and sel.isValid() else ""
+        if text:
+            self._selected_text = text
+            self._selected_page = page
+            self._selected_view = view
+            bounds = list(sel.bounds()) if hasattr(sel, "bounds") else []
+            if not bounds and hasattr(sel, "boundingRectangle"):
+                br = sel.boundingRectangle()
+                if br.isValid():
+                    bounds = [br]
+            self._selected_bounds = bounds
+            other = self.view_right if view is self.view else self.view
+            other_ov = self._overlay_for_view(other)
+            if other_ov is not None:
+                other_ov.clear_selection()
+            self._refresh_selection_overlay()
+        else:
+            self._selected_text = ""
+            self._selected_bounds = []
+            ov = self._overlay_for_view(view)
+            if ov is not None:
+                ov.clear_selection()
+        return text
+
+    def copy_selection(self) -> bool:
+        """Copy the currently selected PDF text to the system clipboard."""
+        if not self._selected_text:
+            return False
+        clipboard = QApplication.clipboard()
+        if clipboard is not None:
+            clipboard.setText(self._selected_text)
+            return True
+        return False
+
+    def activate_link_at(self, page: int, pdf_point: QPointF) -> bool:
+        """Activate a PDF link at *pdf_point* on *page* (internal jump or external http/https URL)."""
+        link = find_link_at(self.link_model, page, pdf_point)
+        if link is None:
+            return False
+        url = link.url()
+        if url.isValid() and url.scheme().lower() in ("http", "https"):
+            QDesktopServices.openUrl(url)
+            return True
+        target_page = link.page()
+        if isinstance(target_page, int) and 0 <= target_page < self.doc.pageCount():
+            loc = link.location() if hasattr(link, "location") else QPointF()
+            zoom = link.zoom() if hasattr(link, "zoom") and link.zoom() > 0 else self.nav.currentZoom()
+            self.nav.jump(target_page, loc, zoom)
+            return True
+        return False
+
+    def print_document(self) -> bool:
+        """Open native QPrintDialog and print the loaded PDF document via QPrinter."""
+        if not QTPRINT_AVAILABLE or not self.doc or self.doc.pageCount() <= 0:
+            return False
+        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        printer.setFromTo(1, self.doc.pageCount())
+        dlg = QPrintDialog(printer, self)
+        try:
+            if dlg.exec() != QPrintDialog.DialogCode.Accepted:
+                return False
+            return print_pdf_document(self.doc, printer, rotation_angle=self._rotation_angle)
+        finally:
+            _safe_delete_later(dlg)
+
+    def export_current_page_png(self, dest_path: Optional[str] = None) -> bool:
+        """Render the current page to a PNG file respecting current rotation."""
+        if not self.doc or self.doc.pageCount() <= 0:
+            return False
+        page = self.nav.currentPage() if self.nav else 0
+        if dest_path is None:
+            stem = os.path.splitext(os.path.basename(self.filepath or "document"))[0]
+            default_name = f"{stem}_page_{page + 1}.png"
+            dest_path, _ = QFileDialog.getSaveFileName(
+                self,
+                tr("Export Page as PNG"),
+                default_name,
+                tr("PNG Images (*.png)"),
+            )
+            if not dest_path:
+                return False
+        img = render_pdf_page_image(
+            self.doc,
+            page,
+            zoom_factor=1.0,
+            rotation_angle=self._rotation_angle,
+            dpr=1.0,
+            theme="normal",
+            dpi_scale=2.0,
+        )
+        if img.isNull():
+            return False
+        return bool(img.save(dest_path, "PNG"))
+
+    def export_current_page_text(self, dest_path: Optional[str] = None) -> bool:
+        """Extract all text from the current page via QPdfDocument.getAllText() and save as UTF-8 .txt."""
+        if not self.doc or self.doc.pageCount() <= 0:
+            return False
+        page = self.nav.currentPage() if self.nav else 0
+        if dest_path is None:
+            stem = os.path.splitext(os.path.basename(self.filepath or "document"))[0]
+            default_name = f"{stem}_page_{page + 1}.txt"
+            dest_path, _ = QFileDialog.getSaveFileName(
+                self,
+                tr("Export Page as Text"),
+                default_name,
+                tr("Text Files (*.txt)"),
+            )
+            if not dest_path:
+                return False
+        sel = self.doc.getAllText(page)
+        text = sel.text() if sel and hasattr(sel, "text") else ""
+        try:
+            with open(dest_path, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            return True
+        except OSError as exc:
+            _log.warning("Failed to export PDF page text to %s: %s", dest_path, exc)
+            return False
 
     # ── Properties Dialog ────────────────────────────────────────────
 
@@ -1078,6 +1480,56 @@ class PdfPanel(BaseViewerPanel):
             if event.key() == Qt.Key.Key_Escape and not self.search_bar_widget.isHidden():
                 self.hide_search_bar()
                 return True
+
+        # 0b. Mouse text selection & clickable link handling on viewports
+        if obj in (self.view.viewport(), self.view_right.viewport()):
+            target_view = self.view if obj == self.view.viewport() else self.view_right
+            etype = event.type()
+            if etype == QEvent.Type.Resize:
+                ov = self._overlay_for_view(target_view)
+                if ov is not None:
+                    ov.setGeometry(target_view.viewport().rect())
+                    self._refresh_selection_overlay()
+            elif etype == QEvent.Type.MouseButtonPress and event.button() == Qt.MouseButton.LeftButton:
+                vp_pos = event.position()
+                page, pdf_pt = viewport_to_pdf_point(target_view, self.doc, vp_pos)
+                if page >= 0:
+                    self._clear_selection()
+                    self._drag_active = True
+                    self._drag_moved = False
+                    self._drag_view = target_view
+                    self._drag_page = page
+                    self._drag_start_pdf = pdf_pt
+                    self._drag_start_vp = vp_pos
+            elif etype == QEvent.Type.MouseMove:
+                vp_pos = event.position()
+                if self._drag_active and self._drag_view is target_view:
+                    dx = vp_pos.x() - self._drag_start_vp.x()
+                    dy = vp_pos.y() - self._drag_start_vp.y()
+                    if dx * dx + dy * dy >= 16.0:
+                        self._drag_moved = True
+                    if self._drag_moved:
+                        page, pdf_pt = viewport_to_pdf_point(target_view, self.doc, vp_pos)
+                        if page == self._drag_page:
+                            self.select_text_range(target_view, page, self._drag_start_pdf, pdf_pt)
+                            return True
+                elif self.doc and self.doc.pageCount() > 0:
+                    page, pdf_pt = viewport_to_pdf_point(target_view, self.doc, vp_pos)
+                    link = find_link_at(self.link_model, page, pdf_pt)
+                    target_view.viewport().setCursor(
+                        Qt.CursorShape.PointingHandCursor if link is not None else Qt.CursorShape.IBeamCursor
+                    )
+            elif etype == QEvent.Type.MouseButtonRelease and event.button() == Qt.MouseButton.LeftButton:
+                if self._drag_active and self._drag_view is target_view:
+                    was_moved = self._drag_moved
+                    drag_page = self._drag_page
+                    start_pdf = self._drag_start_pdf
+                    self._drag_active = False
+                    self._drag_moved = False
+                    self._drag_view = None
+                    if not was_moved and drag_page >= 0:
+                        if self.activate_link_at(drag_page, start_pdf):
+                            return True
 
         # 1. Forward bookmark scroll to PDF view
         if obj == self.bookmark_view.viewport():
@@ -1199,15 +1651,29 @@ class PdfPanel(BaseViewerPanel):
         if hasattr(self, 'toggle_dual_btn'):
             self.toggle_dual_btn.setText(tr("Dual View"))
             self.toggle_dual_btn.setToolTip(tr("Two-Page Spread View"))
+        if hasattr(self, 'toggle_cover_offset_btn'):
+            self.toggle_cover_offset_btn.setText(tr("Cover Offset"))
+            self.toggle_cover_offset_btn.setToolTip(tr("Display Page 1 Solo as Book Cover in Dual View"))
         if hasattr(self, 'toggle_page_mode_btn'):
             self.toggle_page_mode_btn.setText(tr("Single Page"))
             self.toggle_page_mode_btn.setToolTip(tr("Toggle Single Page / Continuous Scroll"))
+        if hasattr(self, 'rotate_ccw_btn'):
+            self.rotate_ccw_btn.setToolTip(tr("Rotate 90° Counter-Clockwise"))
         if hasattr(self, 'rotate_btn'):
-            self.rotate_btn.setToolTip(
-                tr("Rotate 90° Clockwise")
-                if getattr(self, "_rotation_supported", False)
-                else tr("These options are not supported yet and have no effect.")
-            )
+            self.rotate_btn.setToolTip(tr("Rotate 90° Clockwise"))
+        if hasattr(self, 'print_btn'):
+            self.print_btn.setText(tr("Print"))
+            print_tip = tr("Print Document (⌘P)") if sys.platform == "darwin" else tr("Print Document (Ctrl+P)")
+            self.print_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(print_tip))
+        if hasattr(self, 'export_btn'):
+            self.export_btn.setText(tr("Export"))
+            self.export_btn.setToolTip(tr("Export Current Page or Copy Selected Text"))
+        if hasattr(self, 'action_copy_selection'):
+            self.action_copy_selection.setText(tr("Copy Selected Text"))
+        if hasattr(self, 'action_export_png'):
+            self.action_export_png.setText(tr("Export Page as PNG…"))
+        if hasattr(self, 'action_export_text'):
+            self.action_export_text.setText(tr("Export Page as Text…"))
         if hasattr(self, 'theme_combo'):
             self.theme_combo.setItemText(0, tr("Default Theme"))
             self.theme_combo.setItemText(1, tr("Sepia Theme"))

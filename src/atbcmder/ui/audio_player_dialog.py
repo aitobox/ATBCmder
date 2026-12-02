@@ -9,12 +9,14 @@ from collections import OrderedDict
 
 from PySide6.QtCore import QEvent, QModelIndex, QRectF, QThread, QUrl, Qt, Signal
 from PySide6.QtGui import (
-    QCloseEvent, QFont, QKeyEvent, QKeySequence, QPainter, QPainterPath, QPixmap, QShortcut,
+    QCloseEvent, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFont, QKeyEvent, QKeySequence,
+    QPainter, QPainterPath, QPixmap, QShortcut,
 )
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QDialog,
+    QFileDialog,
     QHBoxLayout,
     QLabel,
     QListWidget,
@@ -29,6 +31,14 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import insets, space
+from atbcmder.ui.audio_lyrics import LyricsPanelWidget, load_lyrics_for_track
+from atbcmder.ui.audio_playlist_io import (
+    PlaylistEntry,
+    collect_audio_files_from_paths,
+    parse_m3u,
+    write_m3u8,
+)
+from atbcmder.ui.audio_visualizer import AudioVisualizerWidget
 from atbcmder.utils.qt_utils import retire_cancelled_thread
 from atbcmder.ui.universal_viewer.video_osd_overlay import JumpSlider, format_speed, format_time_ms
 
@@ -221,6 +231,43 @@ def _rounded_cover(source: QPixmap, size: int, dpr: float) -> QPixmap:
     return out
 
 
+class AudioPlaylistWidget(QListWidget):
+    """Playlist QListWidget supporting both internal drag-reorder and external file/folder drops."""
+
+    files_dropped = Signal(list)  # list[str] local file/folder paths
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setAcceptDrops(True)
+        self.setDragEnabled(True)
+        self.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
+
+    def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        if event.source() is not self and event.mimeData().hasUrls():
+            event.acceptProposedAction()
+            return
+        super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event: QDragMoveEvent) -> None:
+        if event.source() is not self and event.mimeData().hasUrls():
+            event.acceptProposedAction()
+            return
+        super().dragMoveEvent(event)
+
+    def dropEvent(self, event: QDropEvent) -> None:
+        if event.source() is not self and event.mimeData().hasUrls():
+            local_paths = [
+                url.toLocalFile()
+                for url in event.mimeData().urls()
+                if url.isLocalFile() and url.toLocalFile()
+            ]
+            if local_paths:
+                self.files_dropped.emit(local_paths)
+            event.acceptProposedAction()
+            return
+        super().dropEvent(event)
+
+
 class AudioPlayerDialog(QDialog):
     background_requested = Signal()
     track_changed = Signal(str)
@@ -243,7 +290,8 @@ class AudioPlayerDialog(QDialog):
         self._theme_connected: bool = False
 
         self.setWindowTitle(tr("Audio Player"))
-        self.resize(800, 500)
+        self.resize(840, 560)
+        self.setAcceptDrops(True)
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
         self.setObjectName("AudioPlayerDialog")
@@ -252,7 +300,7 @@ class AudioPlayerDialog(QDialog):
         main_layout.setContentsMargins(*insets("window"))
         main_layout.setSpacing(space("window"))
 
-        # Left Panel (Cover / Info & Controls)
+        # Left Panel (Cover / Visualizer / Info & Controls)
         left_layout = QVBoxLayout()
         left_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -278,6 +326,9 @@ class AudioPlayerDialog(QDialog):
         aa_font.setPointSize(12)
         self.artist_album_label.setFont(aa_font)
         self.artist_album_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        # Waveform / Spectrum Visualizer
+        self.visualizer = AudioVisualizerWidget(self)
 
         # Progress Bar and Time Labels
         progress_layout = QHBoxLayout()
@@ -308,10 +359,12 @@ class AudioPlayerDialog(QDialog):
         for rate in PLAYBACK_RATES:
             speed_menu.addAction(format_speed(rate), lambda r=rate: self.set_playback_rate(r))
         self.speed_btn.setMenu(speed_menu)
+        self.lyrics_btn = QPushButton(tr("Lyrics"))
+        self.lyrics_btn.setCheckable(True)
         self.background_btn = QPushButton(tr("Background"))
 
         for widget in (self.shuffle_btn, self.prev_btn, self.play_btn, self.next_btn,
-                       self.repeat_btn, self.speed_btn, self.background_btn):
+                       self.repeat_btn, self.speed_btn, self.lyrics_btn, self.background_btn):
             controls_layout.addWidget(widget)
 
         # Volume row
@@ -327,22 +380,45 @@ class AudioPlayerDialog(QDialog):
         volume_layout.addStretch()
 
         left_layout.addStretch()
-        left_layout.addWidget(self.cover_label)
-        left_layout.addSpacing(20)
+        left_layout.addWidget(self.cover_label, alignment=Qt.AlignmentFlag.AlignCenter)
+        left_layout.addSpacing(12)
         left_layout.addWidget(self.track_name_label)
         left_layout.addWidget(self.artist_album_label)
-        left_layout.addSpacing(20)
+        left_layout.addSpacing(10)
+        left_layout.addWidget(self.visualizer)
+        left_layout.addSpacing(10)
         left_layout.addWidget(self.error_label)
         left_layout.addLayout(progress_layout)
-        left_layout.addSpacing(20)
+        left_layout.addSpacing(12)
         left_layout.addLayout(controls_layout)
         left_layout.addLayout(volume_layout)
         left_layout.addStretch()
 
-        # Right Panel (Playlist)
-        self.playlist_widget = QListWidget(self)
-        self.playlist_widget.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
+        # Right Panel (Playlist toolbar + Playlist + toggleable Lyrics panel)
+        right_layout = QVBoxLayout()
+        right_layout.setContentsMargins(0, 0, 0, 0)
+        right_layout.setSpacing(space("xs"))
+
+        playlist_bar = QHBoxLayout()
+        playlist_bar.setContentsMargins(0, 0, 0, 0)
+        playlist_bar.setSpacing(space("xs"))
+        self.load_playlist_btn = QPushButton(tr("Load Playlist..."), self)
+        self.save_playlist_btn = QPushButton(tr("Save Playlist..."), self)
+        playlist_bar.addWidget(self.load_playlist_btn)
+        playlist_bar.addWidget(self.save_playlist_btn)
+        playlist_bar.addStretch()
+        right_layout.addLayout(playlist_bar)
+
+        self.playlist_widget = AudioPlaylistWidget(self)
+        self.playlist_widget.files_dropped.connect(self._on_paths_dropped)
         self._populate_playlist_items()
+        right_layout.addWidget(self.playlist_widget, stretch=1)
+
+        # Toggleable synced lyrics panel
+        self.lyrics_panel = LyricsPanelWidget(self)
+        self.lyrics_panel.setMinimumWidth(220)
+        self.lyrics_panel.hide()
+        self.lyrics_panel.seek_requested.connect(self._on_lyric_seek_requested)
 
         # Delete shortcut
         self.delete_shortcut = QShortcut(QKeySequence(Qt.Key.Key_Delete), self.playlist_widget)
@@ -351,7 +427,8 @@ class AudioPlayerDialog(QDialog):
         self.backspace_shortcut.activated.connect(self._delete_selected_track)
 
         main_layout.addLayout(left_layout, stretch=3)
-        main_layout.addWidget(self.playlist_widget, stretch=2)
+        main_layout.addLayout(right_layout, stretch=2)
+        main_layout.addWidget(self.lyrics_panel, stretch=2)
 
         self.player = QMediaPlayer(self)
         self.audio_output = QAudioOutput(self)
@@ -370,6 +447,9 @@ class AudioPlayerDialog(QDialog):
         self.play_btn.clicked.connect(self._toggle_play)
         self.prev_btn.clicked.connect(self.play_previous)
         self.next_btn.clicked.connect(self.play_next)
+        self.lyrics_btn.toggled.connect(self.set_lyrics_visible)
+        self.load_playlist_btn.clicked.connect(self._on_load_playlist_clicked)
+        self.save_playlist_btn.clicked.connect(self._on_save_playlist_clicked)
         self.background_btn.clicked.connect(self._on_background_clicked)
         # Dragging only previews the time; the seek happens on release so the
         # player's position updates never fight the user's drag.
@@ -593,6 +673,114 @@ class AudioPlayerDialog(QDialog):
             f"background-color: {tokens.inactive}; color: {tokens.inactive_text}; border-radius: 15px;"
         )
         self.artist_album_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.visualizer.apply_theme()
+        self.lyrics_panel.apply_theme()
+
+    # -- Drag & Drop, Lyrics, M3U Playlist I/O ----------------------------
+
+    def set_lyrics_visible(self, visible: bool) -> None:
+        visible = bool(visible)
+        self.lyrics_panel.setVisible(visible)
+        if self.lyrics_btn.isChecked() != visible:
+            self.lyrics_btn.blockSignals(True)
+            self.lyrics_btn.setChecked(visible)
+            self.lyrics_btn.blockSignals(False)
+
+    def _on_lyric_seek_requested(self, position_ms: int) -> None:
+        self.player.setPosition(max(0, int(position_ms)))
+
+    def _load_track_lyrics(self, filepath: str) -> None:
+        doc = load_lyrics_for_track(filepath) if filepath else None
+        self.lyrics_panel.set_lyrics(doc)
+
+    def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        if event.mimeData().hasUrls():
+            event.acceptProposedAction()
+            return
+        super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event: QDragMoveEvent) -> None:
+        if event.mimeData().hasUrls():
+            event.acceptProposedAction()
+            return
+        super().dragMoveEvent(event)
+
+    def dropEvent(self, event: QDropEvent) -> None:
+        if event.mimeData().hasUrls():
+            local_paths = [
+                url.toLocalFile()
+                for url in event.mimeData().urls()
+                if url.isLocalFile() and url.toLocalFile()
+            ]
+            if local_paths:
+                self._on_paths_dropped(local_paths)
+            event.acceptProposedAction()
+            return
+        super().dropEvent(event)
+
+    def _on_paths_dropped(self, paths: list[str]) -> int:
+        audio_files = collect_audio_files_from_paths(paths)
+        if not audio_files:
+            return 0
+        self.append_tracks(audio_files)
+        return len(audio_files)
+
+    def _on_load_playlist_clicked(self) -> None:
+        start_dir = os.path.dirname(self._current_filepath) if self._current_filepath else ""
+        filepath, _ = QFileDialog.getOpenFileName(
+            self,
+            tr("Load Playlist"),
+            start_dir,
+            tr("Playlists (*.m3u *.m3u8)"),
+        )
+        if filepath:
+            self.load_playlist_file(filepath)
+
+    def _on_save_playlist_clicked(self) -> None:
+        start_dir = os.path.dirname(self._current_filepath) if self._current_filepath else ""
+        default_path = os.path.join(start_dir, "playlist.m3u8") if start_dir else "playlist.m3u8"
+        filepath, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("Save Playlist"),
+            default_path,
+            tr("M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"),
+        )
+        if filepath:
+            if not filepath.lower().endswith((".m3u8", ".m3u")):
+                filepath += ".m3u8"
+            self.save_playlist_file(filepath)
+
+    def load_playlist_file(self, filepath: str, *, replace: bool = False) -> int:
+        """Import tracks from an ``.m3u`` or ``.m3u8`` playlist file. Returns count of tracks loaded."""
+        entries = parse_m3u(filepath)
+        if not entries:
+            return 0
+        paths = [entry.path for entry in entries if entry.path]
+        if not paths:
+            return 0
+        if replace:
+            self.filepaths = list(paths)
+            self.current_index = 0
+            self._populate_playlist_items()
+            self.play_track(0)
+            return len(paths)
+        self.append_tracks(paths)
+        return len(paths)
+
+    def save_playlist_file(self, filepath: str) -> bool:
+        """Export the current playlist to an ``.m3u8`` file."""
+        if not filepath or not self.filepaths:
+            return False
+        entries: list[PlaylistEntry] = []
+        for path in self.filepaths:
+            title = self.display_title(path) or os.path.splitext(os.path.basename(path))[0]
+            entries.append(PlaylistEntry(path=path, title=title, duration_sec=-1))
+        try:
+            write_m3u8(filepath, entries)
+            return True
+        except OSError as exc:
+            _log.warning("Failed to save playlist to %s: %s", filepath, exc)
+            return False
 
     def changeEvent(self, event: QEvent) -> None:
         super().changeEvent(event)
@@ -617,6 +805,8 @@ class AudioPlayerDialog(QDialog):
             self.filepaths.extend(new_tracks)
             self._populate_playlist_items()
             self.playlist_widget.setCurrentRow(self.current_index)
+            if any(_is_regular_file(p) for p in new_tracks):
+                self._schedule_metadata_extraction()
 
         idle = self.player.playbackState() == QMediaPlayer.PlaybackState.StoppedState
         if idle:
@@ -634,6 +824,8 @@ class AudioPlayerDialog(QDialog):
 
             filepath = self.filepaths[index]
             self._current_filepath = filepath
+            self.visualizer.set_track(filepath)
+            self._load_track_lyrics(filepath)
 
             cached = self._metadata_cache.get(filepath)
             if cached is not None:
@@ -727,6 +919,7 @@ class AudioPlayerDialog(QDialog):
         self._apply_button_icon(self.play_btn, "pause" if playing else "play")
         label = tr("Pause") if playing else tr("Play")
         self.play_btn.setAccessibleName(label)
+        self.visualizer.set_playing(playing)
 
     def _on_media_status_changed(self, status: QMediaPlayer.MediaStatus) -> None:
         if status != QMediaPlayer.MediaStatus.EndOfMedia:
@@ -740,6 +933,8 @@ class AudioPlayerDialog(QDialog):
             self.play_track(self.current_index + 1)
 
     def _on_position_changed(self, position: int) -> None:
+        self.visualizer.set_progress(position, self.player.duration())
+        self.lyrics_panel.update_position(position)
         if self.progress_slider.isSliderDown():
             return  # The user is dragging; don't yank the handle back.
         self.progress_slider.setValue(position)
@@ -748,6 +943,7 @@ class AudioPlayerDialog(QDialog):
     def _on_duration_changed(self, duration: int) -> None:
         self.progress_slider.setMaximum(duration)
         self.time_total_label.setText(self._format_time(duration))
+        self.visualizer.set_progress(self.player.position(), duration)
 
     def _format_time(self, ms: int) -> str:
         return format_time_ms(ms)
@@ -761,6 +957,13 @@ class AudioPlayerDialog(QDialog):
         self.setWindowTitle(tr("Audio Player"))
         self.background_btn.setText(tr("Background"))
         self.background_btn.setToolTip(tr("Play in background (Esc)"))
+        self.lyrics_btn.setText(tr("Lyrics"))
+        self.lyrics_btn.setToolTip(tr("Toggle Lyrics Panel"))
+        self.load_playlist_btn.setText(tr("Load Playlist..."))
+        self.load_playlist_btn.setToolTip(tr("Import tracks from M3U / M3U8 playlist"))
+        self.save_playlist_btn.setText(tr("Save Playlist..."))
+        self.save_playlist_btn.setToolTip(tr("Export current playlist to M3U8"))
+        self.lyrics_panel.retranslate_ui()
         for button, tip in (
             (self.prev_btn, tr("Previous Track")),
             (self.play_btn, tr("Play / Pause (Space)")),
@@ -797,6 +1000,8 @@ class AudioPlayerDialog(QDialog):
         """Release audio, worker thread, theme, and i18n resources cleanly."""
         self._cleaning_up = True
         self._retire_metadata_worker()
+        if hasattr(self, "visualizer") and (shiboken6 is None or shiboken6.isValid(self.visualizer)):
+            self.visualizer.cleanup()
         if getattr(self, "_theme_connected", False):
             try:
                 ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)

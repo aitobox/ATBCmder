@@ -45,7 +45,7 @@ _log = logging.getLogger(__name__)
 _JPEG_SAVE_QUALITY = 95
 # Undo keeps full image snapshots; the step limit is derived from the image size
 # so the history stays under this budget (and between these bounds).
-_UNDO_MEMORY_BUDGET = 768 * 1024 * 1024
+_UNDO_MEMORY_BUDGET = 256 * 1024 * 1024
 _UNDO_MIN_STEPS = 5
 _UNDO_MAX_STEPS = 25
 # 2x upscale is refused above this many output pixels (~64 MP, ~256 MB RGBA).

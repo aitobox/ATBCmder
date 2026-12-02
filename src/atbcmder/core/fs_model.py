@@ -208,7 +208,10 @@ class FileSystemModel(QAbstractTableModel):
         self._dir_size_pending: set[str] = set()
         # A results tab hidden behind another tab is not re-checked on every
         # refresh; it is marked stale and refreshed when shown (issue #231).
+        # Any hidden tab also pauses its 30 s attribute/color-tag polling (#397).
         self._results_visible = True
+        # An app-activation refresh that arrived while the tab was hidden.
+        self._deferred_app_refresh = False
         self._results_refresh_pending = False
         self._file_op_in_progress = False  # suppress watcher refreshes during file ops
         self._muted_paths: set[str] = set()  # paths muted from dir_watcher events
@@ -385,7 +388,7 @@ class FileSystemModel(QAbstractTableModel):
 
     def _apply_color_tag_poll_config(self) -> None:
         """Read config and start/stop the color tag polling timer accordingly."""
-        if not self._color_tag_enabled or sys.platform != "darwin":
+        if not self._color_tag_enabled or sys.platform != "darwin" or not self._results_visible:
             self._color_tag_poll_timer.stop()
             return
         cfg = Config()
@@ -506,7 +509,9 @@ class FileSystemModel(QAbstractTableModel):
                 pass
             else:
                 self._update_attr_snapshot()
-                self._attr_poll_timer.start(interval * 1000)
+                self._attr_poll_timer.setInterval(interval * 1000)
+                if self._results_visible:
+                    self._attr_poll_timer.start()
         else:
             self._attr_poll_timer.stop()
         self._update_watcher_path()
@@ -570,7 +575,10 @@ class FileSystemModel(QAbstractTableModel):
         cfg = Config()
         if cfg.get("auto_refresh", "watch_only_foreground"):
             if active and cfg.get("auto_refresh", "watch_attributes_change"):
-                if not self._flat_view and os.path.isdir(self._path) and not self._is_path_excluded(self._path) and not self._file_op_in_progress:
+                if not self._results_visible:
+                    # Hidden tab: refresh once when it is shown instead of now.
+                    self._deferred_app_refresh = True
+                elif not self._flat_view and os.path.isdir(self._path) and not self._is_path_excluded(self._path) and not self._file_op_in_progress:
                     self._update_attr_snapshot()
                     self._attr_poll_timer.start()
                     self._do_refresh()
@@ -1346,11 +1354,38 @@ class FileSystemModel(QAbstractTableModel):
         return True
 
     def set_results_visible(self, visible: bool) -> None:
-        """Tell a search/semantic results model whether its tab is on screen."""
+        """Tell the model whether its tab is on screen.
+
+        Hidden tabs defer results refreshes and pause background polling; the
+        QFileSystemWatcher keeps running so renames/creations still reload.
+        """
+        was_visible = self._results_visible
         self._results_visible = visible
-        if visible and self._results_refresh_pending:
+        if not visible:
+            self._attr_poll_timer.stop()
+            self._color_tag_poll_timer.stop()
+            return
+        if self._results_refresh_pending:
             self._results_refresh_pending = False
             self.refresh()
+        if not was_visible:
+            self._resume_polling()
+
+    def _resume_polling(self) -> None:
+        """Restart polling for a tab that was just shown and catch up asynchronously."""
+        if self._deferred_app_refresh:
+            self._deferred_app_refresh = False
+            if self._app_is_active and not self._flat_view and os.path.isdir(self._path) \
+                    and not self._is_path_excluded(self._path) and not self._file_op_in_progress:
+                self._update_attr_snapshot()
+                self._do_refresh()
+        self.apply_auto_refresh_config()
+        self._apply_color_tag_poll_config()
+        # One catch-up tick each; both scan on worker threads, never here.
+        if self._attr_poll_timer.isActive():
+            self._poll_attributes()
+        if self._color_tag_poll_timer.isActive():
+            self._poll_color_tags()
 
     def refresh(self) -> None:
         if (self.is_semantic_results or self.is_search_results) and not self._results_visible:

@@ -248,6 +248,8 @@ class FileSystemModel(QAbstractTableModel):
         self._tag_generation: int = 0
         self._poll_tag_loader: ColorTagLoader | None = None
         self._poll_tag_generation: int = 0
+        # path -> row snapshot for the in-flight viewport color-tag poll.
+        self._poll_tag_rows: dict[str, int] = {}
         # Live-sync polling timer (Issue #24); only starts if feature is enabled
         self._color_tag_poll_timer = QTimer(self)
         self._color_tag_poll_timer.setSingleShot(False)
@@ -357,7 +359,8 @@ class FileSystemModel(QAbstractTableModel):
         - If any file has a tag → show col 7 + start polling
         - If no files have tags  → hide col 7 + stop polling (saves CPU)
         """
-        self._color_tag_cache.update(tags)
+        # Untagged files are the common case; keep only non-empty tag lists.
+        self._color_tag_cache.update({path: value for path, value in tags.items() if value})
         col = COL_IDX.get("color_tag", 7)
 
         # Determine whether any file in the current view has a tag
@@ -417,6 +420,7 @@ class FileSystemModel(QAbstractTableModel):
             rows_to_check = range(len(self._entries))
 
         slice_entries = []
+        polled_rows: dict[str, int] = {}
         for row in rows_to_check:
             entry = self._entries[row]
             if entry.name == "..":
@@ -425,12 +429,14 @@ class FileSystemModel(QAbstractTableModel):
             if not path or path.startswith("vfs://"):
                 continue
             slice_entries.append(entry)
+            polled_rows[path] = row
 
         if not slice_entries:
             return
 
         self._poll_tag_generation += 1
         generation = self._poll_tag_generation
+        self._poll_tag_rows = polled_rows
         loader = ColorTagLoader(slice_entries, self)
         loader.tags_ready.connect(
             functools.partial(self._on_poll_tags_ready, generation)
@@ -448,22 +454,20 @@ class FileSystemModel(QAbstractTableModel):
         if generation != self._poll_tag_generation:
             return
         col = COL_IDX.get("color_tag", 7)
-        path_to_row: dict[str, int] = {}
-        for row, entry in enumerate(self._entries):
-            if entry.name == "..":
-                continue
-            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
-            if path and not path.startswith("vfs://"):
-                path_to_row[path] = row
-
-        changed_rows: list[int] = []
+        changed_paths: list[str] = []
         for path, new_tags in tags.items():
-            old_tags = self._color_tag_cache.get(path)
-            if new_tags != old_tags:
+            if new_tags == self._color_tag_cache.get(path, []):
+                continue
+            if new_tags:
                 self._color_tag_cache[path] = new_tags
-                row = path_to_row.get(path)
-                if row is not None:
-                    changed_rows.append(row)
+            else:
+                self._color_tag_cache.pop(path, None)
+            changed_paths.append(path)
+
+        changed_rows = [
+            row for row in (self._row_for_polled_path(path) for path in changed_paths)
+            if row is not None
+        ]
 
         for row in changed_rows:
             idx = self.index(row, col)
@@ -472,6 +476,22 @@ class FileSystemModel(QAbstractTableModel):
         if changed_rows:
             has_any_tag = any(v for v in self._color_tag_cache.values() if v)
             self.color_tag_column_visibility_changed.emit(has_any_tag)
+
+    def _row_for_polled_path(self, path: str) -> int | None:
+        """Resolve *path* to its row using the rows recorded by the last poll.
+
+        Falls back to a scan only when the listing changed since the poll started.
+        """
+        row = self._poll_tag_rows.get(path)
+        entries = self._entries
+        if row is not None and row < len(entries):
+            entry = entries[row]
+            if (getattr(entry, "path", None) or getattr(entry, "full_path", None)) == path:
+                return row
+        for index, entry in enumerate(entries):
+            if (getattr(entry, "path", None) or getattr(entry, "full_path", None)) == path:
+                return index
+        return None
 
     def apply_auto_refresh_config(self) -> None:
         cfg = Config()
@@ -675,6 +695,8 @@ class FileSystemModel(QAbstractTableModel):
             except Exception as exc:
                 logger.debug("Poll tag loader blockSignals failed during shutdown: %s", exc)
             safe_qthread_cleanup(poll_loader, wait_ms=200)
+        self._color_tag_cache.clear()
+        self._poll_tag_rows = {}
 
         try:
             self._watcher.blockSignals(True)

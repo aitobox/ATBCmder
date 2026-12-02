@@ -79,17 +79,25 @@ def prepare_filter_patterns(text: str, options: QuickSearchOptions, filter_mode:
     ]
 
 
-@lru_cache(maxsize=16384)
 def pinyin_candidates(name: str) -> tuple[str, ...]:
     """Return pinyin match candidates for *name*, or ``()`` when it has no CJK text.
+
+    Pure-ASCII names short-circuit before the cache so they never occupy a slot.
+    """
+    if not name or name.isascii():
+        return ()
+    return _pinyin_candidates_cached(name)
+
+
+@lru_cache(maxsize=4096)
+def _pinyin_candidates_cached(name: str) -> tuple[str, ...]:
+    """Cached worker behind :func:`pinyin_candidates` (non-ASCII names only).
 
     The result holds the whole-name initials and full-syllable strings plus
     their suffixes starting at every Chinese character, so a prefix mask such
     as ``gz*`` matches ``2024工作总结`` or ``部门工资条`` at a syllable boundary.
     Non-CJK text (digits, punctuation, extensions) is carried through as-is.
     """
-    if name.isascii():
-        return ()
     try:
         from pypinyin import Style, lazy_pinyin
     except ImportError:

@@ -2145,6 +2145,28 @@ class FilePanel(QWidget):
                     view.activated_entry.emit(entry)
         self._cancel_quick_search()
 
+    def _widget_in_quick_search(self, widget: QWidget | None) -> bool:
+        if widget is None:
+            return False
+        overlay = self.quick_search_overlay
+        return widget is overlay or overlay.isAncestorOf(widget)
+
+    def _window_focus_widget(self) -> QWidget | None:
+        win = self.window()
+        return win.focusWidget() if win is not None else None
+
+    def _hide_quick_search_overlay(self, *, restore_focus: bool) -> None:
+        # Move focus to the panel view *before* hiding the overlay so Qt never
+        # leaves MainWindow.focusWidget() pointing at a hidden QLineEdit and
+        # falls through to the next widget in the focus chain (DriveComboBox /
+        # header buttons) when the window reactivates.
+        self.quick_search_overlay.focus_timer.stop()
+        if restore_focus:
+            view = self.current_view()
+            if view is not None:
+                view.setFocus()
+        self.quick_search_overlay.hide()
+
     def _cancel_quick_search(self, restore_focus: bool = True) -> None:
         model = self.current_model()
         background_filter = self._background_filter
@@ -2153,15 +2175,12 @@ class FilePanel(QWidget):
         elif model:
             model.set_filter("")
         self.quick_search_overlay.edit.clear()
-        self.quick_search_overlay.hide()
+        self._hide_quick_search_overlay(restore_focus=restore_focus)
         if background_filter and self.quick_search_overlay.mode == "search":
             self._set_quick_status("FILTER", background_filter[0])
         else:
             self.quick_status_label.hide()
         self._background_filter = None
-        view = self.current_view()
-        if restore_focus and view:
-            view.setFocus()
 
     def clear_quick_filter(self) -> None:
         """Drop the quick filter and close quick search (issue #254).
@@ -2172,7 +2191,8 @@ class FilePanel(QWidget):
         """
         overlay = self.quick_search_overlay
         focus = QApplication.focusWidget()
-        had_focus = focus is not None and (focus is overlay or overlay.isAncestorOf(focus))
+        win_focus = self._window_focus_widget()
+        had_focus = self._widget_in_quick_search(focus) or self._widget_in_quick_search(win_focus)
         self._background_filter = None
         model = self.current_model()
         if model is not None and getattr(model, "_filter_text", ""):
@@ -2184,11 +2204,8 @@ class FilePanel(QWidget):
             overlay.edit.clear()
         finally:
             overlay.edit.blockSignals(False)
-        overlay.hide()
+        self._hide_quick_search_overlay(restore_focus=had_focus)
         self.quick_status_label.hide()
-        view = self.current_view()
-        if had_focus and view is not None:
-            view.setFocus()
 
     def _on_tab_directory_entered(self, tab: FilePanelTab) -> None:
         if tab is self.current_tab():
@@ -2208,14 +2225,16 @@ class FilePanel(QWidget):
         if not self.quick_search_overlay.isVisible():
             return
         focus = QApplication.focusWidget()
-        if focus is not None and (focus is self.quick_search_overlay or self.quick_search_overlay.isAncestorOf(focus)):
+        if self._widget_in_quick_search(focus):
             return
+        win_focus = self._window_focus_widget()
+        restore_view_focus = win_focus is None or self._widget_in_quick_search(win_focus)
         text = self.quick_search_overlay.edit.text()
         if self.quick_search_overlay.mode == "filter" and text:
             if self._cfg.get("quick_filter", "auto_hide", default=True):
-                self.quick_search_overlay.hide()
+                self._hide_quick_search_overlay(restore_focus=restore_view_focus)
             return
-        self._cancel_quick_search()
+        self._cancel_quick_search(restore_focus=restore_view_focus)
 
     def show_quick_search(self) -> None:
         win = self.window()

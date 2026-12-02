@@ -5,6 +5,7 @@ Renders crisp, resolution-independent monochrome vector icons with full theme ad
 from __future__ import annotations
 
 import logging
+import sys
 
 from PySide6.QtCore import Qt, QRectF, QPointF
 from PySide6.QtGui import QIcon, QPixmap, QPainter, QPainterPath, QColor, QPen, QBrush
@@ -27,6 +28,9 @@ def _get_theme_icon_color(color: QColor | str | None = None) -> QColor:
     return QColor("#2C2C2E")
 
 
+# Mac displays top out at DPR 2.0; a 3x raster is never shown there.
+_SYMBOL_DPR = 2 if sys.platform == "darwin" else 3
+
 _symbol_icon_cache: dict[tuple[str, int, str], QIcon] = {}
 
 
@@ -45,8 +49,8 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
     if cache_key in _symbol_icon_cache:
         return _symbol_icon_cache[cache_key]
 
-    pixmap = QPixmap(size * 3, size * 3)
-    pixmap.setDevicePixelRatio(3)
+    pixmap = QPixmap(size * _SYMBOL_DPR, size * _SYMBOL_DPR)
+    pixmap.setDevicePixelRatio(_SYMBOL_DPR)
     pixmap.fill(Qt.GlobalColor.transparent)
 
     painter = QPainter(pixmap)

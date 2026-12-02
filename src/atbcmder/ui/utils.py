@@ -12,12 +12,19 @@ from __future__ import annotations
 import logging
 import os
 import re
+import sys
 from pathlib import Path
 from functools import lru_cache
 
 from PySide6.QtCore import Qt, QByteArray, QRectF
 from PySide6.QtGui import QGuiApplication, QIcon, QPainter, QPixmap, QColor, QBrush, QPen, QFont
 from PySide6.QtSvg import QSvgRenderer
+
+# Mac displays top out at DPR 2.0, so a 3x raster would never be shown there.
+_ICON_RENDER_SCALES: tuple[int, ...] = (1, 2) if sys.platform == "darwin" else (1, 2, 3)
+
+# (id of the QGuiApplication it was built for, decoded app icon).
+_app_icon_cache: tuple[int, QIcon] | None = None
 
 logger = logging.getLogger(__name__)
 
@@ -66,7 +73,7 @@ def _render_svg_icon(svg_path: str, dark: bool, size: int, color: str | None = N
     render_sizes = {size, 16} if size != 16 else {16}
     for s in render_sizes:
         target_rect = QRectF(0, 0, s, s)
-        for scale in (1, 2, 3):
+        for scale in _ICON_RENDER_SCALES:
             px = s * scale
             pixmap = QPixmap(px, px)
             pixmap.setDevicePixelRatio(scale)
@@ -362,7 +369,7 @@ def generate_fallback_icon(text: str, size: int = 24) -> QIcon:
     icon = QIcon()
     render_sizes = {size, 16} if size != 16 else {16}
     for s in render_sizes:
-        for scale in (1, 2, 3):
+        for scale in _ICON_RENDER_SCALES:
             px = s * scale
             pixmap = QPixmap(px, px)
             pixmap.setDevicePixelRatio(scale)
@@ -404,6 +411,8 @@ def get_app_icon_by_name(name: str, size: int = 24) -> QIcon:
 
 def invalidate_icon_cache() -> None:
     """Clear the SVG render cache (e.g. after theme/palette change)."""
+    global _app_icon_cache
+    _app_icon_cache = None
     _render_svg_icon.cache_clear()
     from .icons import clear_symbol_icon_cache
     clear_symbol_icon_cache()
@@ -459,12 +468,21 @@ def get_app_icon() -> QIcon:
     primary pixmap so Qt 6.8/6.9's ``QCocoaIntegration::setApplicationIcon``
     never selects the 16x16 representation when ``availableSizes()[0]`` is queried.
     """
-    import sys
-    from PySide6.QtGui import QGuiApplication
-
-    if QGuiApplication.instance() is None:
+    global _app_icon_cache
+    app = QGuiApplication.instance()
+    if app is None:
         return QIcon()
+    # The decode is ~16 MB at 2x: build it once per QGuiApplication instance.
+    cached = _app_icon_cache
+    if cached is not None and cached[0] == id(app):
+        return cached[1]
+    icon = _load_app_icon()
+    _app_icon_cache = (id(app), icon)
+    return icon
 
+
+def _load_app_icon() -> QIcon:
+    """Decode the application icon (uncached helper for :func:`get_app_icon`)."""
     p = get_app_icon_path()
     if p is not None:
         raw_icon = QIcon(str(p))

@@ -92,7 +92,7 @@ def test_dropbox_listdir_pagination(mock_dropbox):
 
 
 def test_dropbox_upload_small_file(mock_dropbox, tmp_path):
-    """Verify that files <= 150MB use direct files_upload."""
+    """Verify that files <= 8 MiB use direct files_upload."""
     test_file = tmp_path / "small.txt"
     test_file.write_text("hello dropbox")
 
@@ -336,3 +336,27 @@ def test_dropbox_listdir_opportunistic_quota_refresh(mock_dropbox):
     assert vfs._storage_quota == (1000, 100, 900)
 
 
+
+
+def test_dropbox_upload_above_8mib_uses_session(mock_dropbox, tmp_path):
+    """Files above 8 MiB stream through the upload session instead of one f.read()."""
+    from atbcmder.vfs import dropbox_vfs
+
+    assert dropbox_vfs.LARGE_FILE_THRESHOLD == dropbox_vfs.CHUNK_SIZE == 8 * 1024 * 1024
+    size = dropbox_vfs.CHUNK_SIZE * 2 + 123
+    test_file = tmp_path / "big.bin"
+    test_file.write_bytes(b"\0" * size)
+    mock_dropbox.files_upload_session_start.return_value = MagicMock(session_id="sid")
+
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+    progress: list[tuple[int, int]] = []
+    assert vfs.upload(str(test_file), "/big.bin", progress_callback=lambda d, t: progress.append((d, t)))
+
+    assert not mock_dropbox.files_upload.called
+    assert mock_dropbox.files_upload_session_start.called
+    assert mock_dropbox.files_upload_session_append_v2.call_count == 1
+    assert mock_dropbox.files_upload_session_finish.called
+    assert progress[-1] == (size, size)
+    assert [d for d, _ in progress] == sorted(d for d, _ in progress)

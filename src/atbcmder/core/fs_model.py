@@ -21,7 +21,7 @@ from PySide6.QtGui import QColor
 from .config import Config
 from .quick_search import QuickSearchOptions, item_type_matches, matches_file_masks, parse_file_masks, prepare_filter_patterns, matches_prepared_patterns
 from .navigation_history import NavigationHistory
-from .i18n import ntr, safe_tr, tr
+from .i18n import current_language as i18n_current_language, ntr, safe_tr, tr
 from .theme_manager import ThemeManager
 from atbcmder.utils.path_utils import expand_path
 from atbcmder.utils.qt_utils import delete_thread_when_finished, is_thread_running, safe_qthread_cleanup
@@ -195,6 +195,10 @@ class FileSystemModel(QAbstractTableModel):
         self._thumb_mgr = None  # shared ThumbnailManager, connected on first use
         # Coalesce thumbnail_ready bursts into a single column-0 repaint.
         self._thumb_repaint_timer = QTimer(self)
+        # Paths whose thumbnails arrived since the last repaint tick.
+        self._thumb_dirty_paths: set[str] = set()
+        # (language, translated column headers) for headerData().
+        self._header_names_cache: tuple[str, list[str]] | None = None
         self._thumb_repaint_timer.setSingleShot(True)
         self._thumb_repaint_timer.setInterval(50)
         self._thumb_repaint_timer.timeout.connect(self._emit_thumbnail_repaint)
@@ -204,7 +208,10 @@ class FileSystemModel(QAbstractTableModel):
         self._dir_size_pending: set[str] = set()
         # A results tab hidden behind another tab is not re-checked on every
         # refresh; it is marked stale and refreshed when shown (issue #231).
+        # Any hidden tab also pauses its 30 s attribute/color-tag polling (#397).
         self._results_visible = True
+        # An app-activation refresh that arrived while the tab was hidden.
+        self._deferred_app_refresh = False
         self._results_refresh_pending = False
         self._file_op_in_progress = False  # suppress watcher refreshes during file ops
         self._muted_paths: set[str] = set()  # paths muted from dir_watcher events
@@ -248,6 +255,8 @@ class FileSystemModel(QAbstractTableModel):
         self._tag_generation: int = 0
         self._poll_tag_loader: ColorTagLoader | None = None
         self._poll_tag_generation: int = 0
+        # path -> row snapshot for the in-flight viewport color-tag poll.
+        self._poll_tag_rows: dict[str, int] = {}
         # Live-sync polling timer (Issue #24); only starts if feature is enabled
         self._color_tag_poll_timer = QTimer(self)
         self._color_tag_poll_timer.setSingleShot(False)
@@ -357,7 +366,8 @@ class FileSystemModel(QAbstractTableModel):
         - If any file has a tag → show col 7 + start polling
         - If no files have tags  → hide col 7 + stop polling (saves CPU)
         """
-        self._color_tag_cache.update(tags)
+        # Untagged files are the common case; keep only non-empty tag lists.
+        self._color_tag_cache.update({path: value for path, value in tags.items() if value})
         col = COL_IDX.get("color_tag", 7)
 
         # Determine whether any file in the current view has a tag
@@ -378,7 +388,7 @@ class FileSystemModel(QAbstractTableModel):
 
     def _apply_color_tag_poll_config(self) -> None:
         """Read config and start/stop the color tag polling timer accordingly."""
-        if not self._color_tag_enabled or sys.platform != "darwin":
+        if not self._color_tag_enabled or sys.platform != "darwin" or not self._results_visible:
             self._color_tag_poll_timer.stop()
             return
         cfg = Config()
@@ -417,6 +427,7 @@ class FileSystemModel(QAbstractTableModel):
             rows_to_check = range(len(self._entries))
 
         slice_entries = []
+        polled_rows: dict[str, int] = {}
         for row in rows_to_check:
             entry = self._entries[row]
             if entry.name == "..":
@@ -425,12 +436,14 @@ class FileSystemModel(QAbstractTableModel):
             if not path or path.startswith("vfs://"):
                 continue
             slice_entries.append(entry)
+            polled_rows[path] = row
 
         if not slice_entries:
             return
 
         self._poll_tag_generation += 1
         generation = self._poll_tag_generation
+        self._poll_tag_rows = polled_rows
         loader = ColorTagLoader(slice_entries, self)
         loader.tags_ready.connect(
             functools.partial(self._on_poll_tags_ready, generation)
@@ -448,22 +461,20 @@ class FileSystemModel(QAbstractTableModel):
         if generation != self._poll_tag_generation:
             return
         col = COL_IDX.get("color_tag", 7)
-        path_to_row: dict[str, int] = {}
-        for row, entry in enumerate(self._entries):
-            if entry.name == "..":
-                continue
-            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
-            if path and not path.startswith("vfs://"):
-                path_to_row[path] = row
-
-        changed_rows: list[int] = []
+        changed_paths: list[str] = []
         for path, new_tags in tags.items():
-            old_tags = self._color_tag_cache.get(path)
-            if new_tags != old_tags:
+            if new_tags == self._color_tag_cache.get(path, []):
+                continue
+            if new_tags:
                 self._color_tag_cache[path] = new_tags
-                row = path_to_row.get(path)
-                if row is not None:
-                    changed_rows.append(row)
+            else:
+                self._color_tag_cache.pop(path, None)
+            changed_paths.append(path)
+
+        changed_rows = [
+            row for row in (self._row_for_polled_path(path) for path in changed_paths)
+            if row is not None
+        ]
 
         for row in changed_rows:
             idx = self.index(row, col)
@@ -472,6 +483,22 @@ class FileSystemModel(QAbstractTableModel):
         if changed_rows:
             has_any_tag = any(v for v in self._color_tag_cache.values() if v)
             self.color_tag_column_visibility_changed.emit(has_any_tag)
+
+    def _row_for_polled_path(self, path: str) -> int | None:
+        """Resolve *path* to its row using the rows recorded by the last poll.
+
+        Falls back to a scan only when the listing changed since the poll started.
+        """
+        row = self._poll_tag_rows.get(path)
+        entries = self._entries
+        if row is not None and row < len(entries):
+            entry = entries[row]
+            if (getattr(entry, "path", None) or getattr(entry, "full_path", None)) == path:
+                return row
+        for index, entry in enumerate(entries):
+            if (getattr(entry, "path", None) or getattr(entry, "full_path", None)) == path:
+                return index
+        return None
 
     def apply_auto_refresh_config(self) -> None:
         cfg = Config()
@@ -482,7 +509,9 @@ class FileSystemModel(QAbstractTableModel):
                 pass
             else:
                 self._update_attr_snapshot()
-                self._attr_poll_timer.start(interval * 1000)
+                self._attr_poll_timer.setInterval(interval * 1000)
+                if self._results_visible:
+                    self._attr_poll_timer.start()
         else:
             self._attr_poll_timer.stop()
         self._update_watcher_path()
@@ -546,7 +575,10 @@ class FileSystemModel(QAbstractTableModel):
         cfg = Config()
         if cfg.get("auto_refresh", "watch_only_foreground"):
             if active and cfg.get("auto_refresh", "watch_attributes_change"):
-                if not self._flat_view and os.path.isdir(self._path) and not self._is_path_excluded(self._path) and not self._file_op_in_progress:
+                if not self._results_visible:
+                    # Hidden tab: refresh once when it is shown instead of now.
+                    self._deferred_app_refresh = True
+                elif not self._flat_view and os.path.isdir(self._path) and not self._is_path_excluded(self._path) and not self._file_op_in_progress:
                     self._update_attr_snapshot()
                     self._attr_poll_timer.start()
                     self._do_refresh()
@@ -675,6 +707,8 @@ class FileSystemModel(QAbstractTableModel):
             except Exception as exc:
                 logger.debug("Poll tag loader blockSignals failed during shutdown: %s", exc)
             safe_qthread_cleanup(poll_loader, wait_ms=200)
+        self._color_tag_cache.clear()
+        self._poll_tag_rows = {}
 
         try:
             self._watcher.blockSignals(True)
@@ -741,11 +775,20 @@ class FileSystemModel(QAbstractTableModel):
             return 0
         return NUM_COLS
 
+    def _header_names(self) -> list[str]:
+        """Translated column headers, rebuilt only when the UI language changes."""
+        lang = i18n_current_language()
+        cached = self._header_names_cache
+        if cached is None or cached[0] != lang:
+            cached = (lang, _col_names())
+            self._header_names_cache = cached
+        return cached[1]
+
     def headerData(self, section: int, orientation: Qt.Orientation,
                    role: int = Qt.ItemDataRole.DisplayRole) -> object:
         if orientation == Qt.Orientation.Horizontal:
             if role == Qt.ItemDataRole.DisplayRole:
-                names = _col_names()
+                names = self._header_names()
                 if 0 <= section < len(names):
                     return names[section]
             elif role == Qt.ItemDataRole.TextAlignmentRole:
@@ -1311,11 +1354,38 @@ class FileSystemModel(QAbstractTableModel):
         return True
 
     def set_results_visible(self, visible: bool) -> None:
-        """Tell a search/semantic results model whether its tab is on screen."""
+        """Tell the model whether its tab is on screen.
+
+        Hidden tabs defer results refreshes and pause background polling; the
+        QFileSystemWatcher keeps running so renames/creations still reload.
+        """
+        was_visible = self._results_visible
         self._results_visible = visible
-        if visible and self._results_refresh_pending:
+        if not visible:
+            self._attr_poll_timer.stop()
+            self._color_tag_poll_timer.stop()
+            return
+        if self._results_refresh_pending:
             self._results_refresh_pending = False
             self.refresh()
+        if not was_visible:
+            self._resume_polling()
+
+    def _resume_polling(self) -> None:
+        """Restart polling for a tab that was just shown and catch up asynchronously."""
+        if self._deferred_app_refresh:
+            self._deferred_app_refresh = False
+            if self._app_is_active and not self._flat_view and os.path.isdir(self._path) \
+                    and not self._is_path_excluded(self._path) and not self._file_op_in_progress:
+                self._update_attr_snapshot()
+                self._do_refresh()
+        self.apply_auto_refresh_config()
+        self._apply_color_tag_poll_config()
+        # One catch-up tick each; both scan on worker threads, never here.
+        if self._attr_poll_timer.isActive():
+            self._poll_attributes()
+        if self._color_tag_poll_timer.isActive():
+            self._poll_color_tags()
 
     def refresh(self) -> None:
         if (self.is_semantic_results or self.is_search_results) and not self._results_visible:
@@ -1767,16 +1837,27 @@ class FileSystemModel(QAbstractTableModel):
         self._is_navigation = True
         self._load_directory()
 
-    def _on_thumbnail_ready(self, _path: str, _pixmap: object) -> None:
-        if self._thumbnail_mode and not self._thumb_repaint_timer.isActive():
+    def _on_thumbnail_ready(self, path: str, _pixmap: object) -> None:
+        if not self._thumbnail_mode:
+            return
+        self._thumb_dirty_paths.add(path)
+        if not self._thumb_repaint_timer.isActive():
             self._thumb_repaint_timer.start()
 
     def _emit_thumbnail_repaint(self) -> None:
-        if self._thumbnail_mode and self._entries:
-            self.dataChanged.emit(
-                self.index(0, 0), self.index(len(self._entries) - 1, 0),
-                [Qt.ItemDataRole.DecorationRole],
-            )
+        """Repaint only the rows whose thumbnails arrived since the last tick."""
+        dirty = self._thumb_dirty_paths
+        self._thumb_dirty_paths = set()
+        if not (self._thumbnail_mode and self._entries and dirty):
+            return
+        # The thumbnail manager is shared, so most paths may belong to other panels.
+        rows = [row for row, entry in enumerate(self._entries) if entry.path in dirty]
+        if not rows:
+            return
+        self.dataChanged.emit(
+            self.index(rows[0], 0), self.index(rows[-1], 0),
+            [Qt.ItemDataRole.DecorationRole],
+        )
 
     def set_thumbnail_mode(self, enabled: bool) -> None:
         """Toggle thumbnail mode — image files show actual content thumbnails."""

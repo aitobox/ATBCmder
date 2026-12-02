@@ -34,6 +34,7 @@ from .network_connection_dialog import (
     _SCHEME_ICONS,
 )
 from atbcmder.core.theme_metrics import insets, space
+from .main_window_support import _safe_delete_later
 
 
 # ---------------------------------------------------------------------------
@@ -115,6 +116,7 @@ class _TestWorker(QThread):
             ret = box.exec()
         finally:
             self._active_host_key_box = None
+            _safe_delete_later(box)
         if self._cancelled or self.isInterruptionRequested():
             self._host_key_decision = False
         else:

@@ -411,3 +411,43 @@ def test_gdrive_upload_fails_when_existing_file_lookup_errors(mock_google_drive,
         assert vfs.upload(str(local_test_file), "/dup.txt") is False
     assert "quota exceeded" in vfs.last_error
     files_mock.create.assert_not_called()
+
+
+def test_gdrive_caches_are_bounded_lru(monkeypatch):
+    """Path/meta/dir caches evict least recently used entries; root aliases stay pinned."""
+    from atbcmder.vfs import gdrive_vfs
+
+    monkeypatch.setattr(gdrive_vfs, "_PATH_CACHE_MAX", 4)
+    monkeypatch.setattr(gdrive_vfs, "_META_CACHE_MAX", 2)
+    monkeypatch.setattr(gdrive_vfs, "_DIR_ENTRIES_CACHE_MAX", 1)
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+
+    with vfs._lock:
+        for i in range(4):
+            vfs._path_cache[f"/f{i}"] = f"id{i}"
+            vfs._meta_cache[f"id{i}"] = {"name": f"f{i}"}
+            vfs._dir_entries_cache[f"/d{i}"] = []
+        vfs._trim_caches()
+
+    assert list(vfs._path_cache) == ["/", "", "/f2", "/f3"]
+    assert list(vfs._meta_cache) == ["id2", "id3"]
+    assert list(vfs._dir_entries_cache) == ["/d3"]
+
+    # A cache hit refreshes recency, so the other entry is evicted next.
+    assert vfs._resolve_id("/f2") == "id2"
+    with vfs._lock:
+        vfs._path_cache["/f4"] = "id4"
+        vfs._trim_caches()
+    assert list(vfs._path_cache) == ["/", "", "/f2", "/f4"]
+
+
+def test_gdrive_invalidate_cache_keeps_root_pins():
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    vfs._path_cache["/a"] = "A"
+    vfs._path_cache["/a/b"] = "B"
+    vfs.invalidate_cache("/a")
+    assert dict(vfs._path_cache) == {"/": "root", "": "root", "/a": "A"}
+    vfs.invalidate_cache()
+    assert dict(vfs._path_cache) == {"/": "root", "": "root"}

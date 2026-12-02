@@ -47,7 +47,8 @@ def test_split_modules_own_their_classes() -> None:
 
 def test_panel_resolves_patched_helpers_through_its_own_namespace() -> None:
     """Tests patch ``file_panel.QMenu`` / ``get_cloud_drives`` / ``get_drive_icon``; FilePanel must look them up there."""
-    src = inspect.getsource(file_panel.FilePanel)
+    # Drive enumeration lives in the module-level collect_drive_snapshot() (#398).
+    src = inspect.getsource(file_panel.FilePanel) + inspect.getsource(file_panel.collect_drive_snapshot)
     for name in ("QMenu(", "get_cloud_drives(", "get_drive_icon("):
         assert name in src, name
     for name in ("QMenu", "get_cloud_drives", "get_drive_icon"):

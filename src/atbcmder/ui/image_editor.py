@@ -45,7 +45,7 @@ _log = logging.getLogger(__name__)
 _JPEG_SAVE_QUALITY = 95
 # Undo keeps full image snapshots; the step limit is derived from the image size
 # so the history stays under this budget (and between these bounds).
-_UNDO_MEMORY_BUDGET = 768 * 1024 * 1024
+_UNDO_MEMORY_BUDGET = 256 * 1024 * 1024
 _UNDO_MIN_STEPS = 5
 _UNDO_MAX_STEPS = 25
 # 2x upscale is refused above this many output pixels (~64 MP, ~256 MB RGBA).
@@ -2699,6 +2699,17 @@ class ImageEditorDialog(QMainWindow):
         self._disconnect_listeners()
         self.closed.emit()
         event.accept()
+        self._release_image_buffers()
+
+    def _release_image_buffers(self) -> None:
+        """Drop undo snapshots and pixel buffers once a close has been accepted."""
+        self._undo_stack.clear()
+        self.current_image = QImage()
+        self._fine_rot_base_image = None
+        canvas = self.canvas
+        if canvas.pixmap_item is not None:
+            canvas.scene.removeItem(canvas.pixmap_item)
+            canvas.pixmap_item = None
 
     def retranslate_ui(self, lang: str | None = None) -> None:
         """Dynamically retranslate all labels, buttons, tooltips and titles."""

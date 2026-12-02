@@ -58,6 +58,17 @@ def _is_text_entry(widget: Optional[QWidget]) -> bool:
     return isinstance(parent, (QAbstractSpinBox, QComboBox))
 
 
+def _request_editor_reclaim() -> None:
+    """Ask the memory reclaim coordinator to trim after a standalone editor closes."""
+    from PySide6.QtWidgets import QApplication
+
+    from atbcmder.core.memory_reclaim import ReclaimReason, get_memory_reclaim_coordinator
+
+    app = QApplication.instance()
+    if isinstance(app, QApplication):
+        get_memory_reclaim_coordinator(app).request_reclaim(ReclaimReason.EDITOR_CLOSED)
+
+
 class UniversalViewerDialog(QMainWindow):
     """Non-modal, multi-instance file viewer window.
 
@@ -304,7 +315,11 @@ class UniversalViewerDialog(QMainWindow):
         from atbcmder.core.file_type_registry import EditorKind, resolve_editor_kind
         if resolve_editor_kind(self.filepath) is EditorKind.IMAGE:
             from ..image_editor import ImageEditorDialog
-            editor: QWidget = ImageEditorDialog(self.filepath, owner)
+            image_editor = ImageEditorDialog(self.filepath, owner)
+            # No MainWindow owner routes this editor through _show_editor(), so
+            # submit its reclaim hint here (exactly once, on accepted close).
+            image_editor.closed.connect(_request_editor_reclaim, Qt.ConnectionType.SingleShotConnection)
+            editor: QWidget = image_editor
         else:
             from ..editor import EditorWindow
             editor = EditorWindow(self.filepath, owner)

@@ -286,6 +286,8 @@ def test_p2_85_86_87_88_89_90_93_98_options_search_and_network(qapp, tmp_path: P
         fake_files.list.return_value.execute.return_value = {"files": batch}
         g._connected = True
         g._service = fake_svc
+        from atbcmder.vfs import gdrive_vfs
+        monkeypatch.setattr(gdrive_vfs, "_META_CACHE_MAX", 2000)
         g.listdir("/")
         assert len(g._meta_cache) <= 2000
 

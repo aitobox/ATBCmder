@@ -11,7 +11,7 @@ from collections import OrderedDict
 # C1-5 fix: use defusedxml to prevent XXE / billion-laughs attacks when
 # parsing user-provided template files.
 import defusedxml.ElementTree as defused_ET  # type: ignore[import]
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from PySide6.QtCore import QFileSystemWatcher, QObject, QTimer, Signal
@@ -61,7 +61,8 @@ class _AliasEntry:
     locale: str
     priority: int
     has_alnum: bool = False
-    word_pattern: re.Pattern[str] | None = None
+    # True when the alias must match on word boundaries (it contains [a-z0-9]).
+    word_bounded: bool = False
     tokens: tuple[str, ...] = ()
     casefold_val: str = ""
 
@@ -83,6 +84,28 @@ def normalize_template_text(value: str) -> str:
     normalized = normalized.replace("‘", "'").replace("’", "'")
     normalized = re.sub(r"\s+", " ", normalized).strip()
     return normalized.casefold()
+
+
+def _is_word_char(char: str) -> bool:
+    """Match regex ``\\w`` for str patterns: Unicode alphanumerics and underscore."""
+    return char.isalnum() or char == "_"
+
+
+def _contains_word(text: str, word: str) -> bool:
+    """Same result as ``re.search(rf"(?<!\\w){re.escape(word)}(?!\\w)", text)``.
+
+    A plain scan avoids keeping one compiled regex per alias per locale in RAM.
+    """
+    size = len(word)
+    start = text.find(word)
+    while start >= 0:
+        end = start + size
+        if (start == 0 or not _is_word_char(text[start - 1])) and (
+            end == len(text) or not _is_word_char(text[end])
+        ):
+            return True
+        start = text.find(word, start + 1)
+    return False
 
 
 def _clean_translation(value: str) -> str:
@@ -462,11 +485,6 @@ class SemanticTemplateCatalog(QObject):
                 if not normalized or len(normalized) > 160:
                     continue
                 has_alnum = bool(re.search(r"[a-z0-9]", normalized))
-                word_pattern = (
-                    re.compile(rf"(?<!\w){re.escape(normalized)}(?!\w)")
-                    if has_alnum
-                    else None
-                )
                 split_tokens = [t for t in normalized.split() if len(t) > 1]
                 tokens = tuple(split_tokens) if len(split_tokens) >= 2 else ()
                 casefold_val = value.casefold()
@@ -479,7 +497,7 @@ class SemanticTemplateCatalog(QObject):
                     locale=locale,
                     priority=definition.priority,
                     has_alnum=has_alnum,
-                    word_pattern=word_pattern,
+                    word_bounded=has_alnum,
                     tokens=tokens,
                     casefold_val=casefold_val,
                 )
@@ -649,10 +667,7 @@ class SemanticTemplateCatalog(QObject):
         if not alias or not text:
             return False
         if alias in text:
-            if entry.word_pattern is not None:
-                if entry.word_pattern.search(text):
-                    return True
-            else:
+            if not entry.word_bounded or _contains_word(text, alias):
                 return True
 
         if entry.tokens:
@@ -766,7 +781,7 @@ class SemanticTemplateCatalog(QObject):
                 summary=example.summary or self._summary_for(
                     example.action_id, example.canonical or example.text, locale
                 ),
-                canonical_text=self.canonicalize(completion),
+                canonical_text="",  # filled in below for the survivors only
                 score=score + definition.priority,
                 locale=example.locale,
                 executable="<" not in example.text,
@@ -778,11 +793,16 @@ class SemanticTemplateCatalog(QObject):
             previous = deduplicated.get(key)
             if previous is None or candidate.score > previous.score:
                 deduplicated[key] = candidate
-        return sorted(
+        ranked = sorted(
             deduplicated.values(),
             key=lambda candidate: (candidate.score, candidate.action_id),
             reverse=True,
         )[:limit]
+        # canonicalize() runs every alias regex: only pay it for returned rows.
+        return [
+            replace(candidate, canonical_text=self.canonicalize(candidate.completion))
+            for candidate in ranked
+        ]
 
     @staticmethod
     def _example_score(query: str, example: str) -> int:

@@ -1,6 +1,7 @@
 """Lazy directory tree model; child scans run off the GUI thread."""
 from __future__ import annotations
 import os
+from collections import OrderedDict
 import logging
 import typing
 from datetime import datetime
@@ -18,6 +19,21 @@ _FETCH_GRACE_MS = 150
 _INVALID_INDEX = QModelIndex()
 
 
+# Upper bound on per-path icons held by DirTreeModel (LRU-evicted beyond this).
+_ICON_CACHE_MAX = 512
+
+
+def _dir_entry_is_dir(de: os.DirEntry) -> bool:
+    """Mirror FileEntry's is_dir resolution (follow symlinks, fall back to lstat)."""
+    try:
+        return de.is_dir(follow_symlinks=True)
+    except OSError:
+        try:
+            return de.is_dir(follow_symlinks=False)
+        except OSError:
+            return False
+
+
 def _scan_entries(path: str, show_files: bool) -> list[FileEntry]:
     """Scan *path* for tree children.  Safe to call from a worker thread."""
     entries: list[FileEntry] = []
@@ -29,6 +45,8 @@ def _scan_entries(path: str, show_files: bool) -> list[FileEntry]:
     try:
         with os.scandir(path) as it:
             for de in it:
+                if not show_files and not _dir_entry_is_dir(de):
+                    continue  # skip the lstat + owner lookup for files we would drop
                 e = FileEntry(entry=de)
                 if show_files or e.is_dir:
                     entries.append(e)
@@ -69,7 +87,7 @@ class DirTreeModel(QAbstractItemModel):
         self.icon_provider = QFileIconProvider()
         self.sort_column = 0
         self.sort_order = Qt.SortOrder.AscendingOrder
-        self._icon_cache: dict[str, QIcon] = {}
+        self._icon_cache: OrderedDict[str, QIcon] = OrderedDict()
         # In-flight background scans (kept alive until they report back).
         self._pending_fetches: set[BackgroundCall] = set()
         # Path whose resolution is waiting for an in-flight scan.
@@ -225,7 +243,9 @@ class DirTreeModel(QAbstractItemModel):
         else:
             key = entry.path
         icon = self._icon_cache.get(key)
-        if icon is None:
+        if icon is not None:
+            self._icon_cache.move_to_end(key)
+        else:
             if entry.path.startswith("vfs://"):
                 icon = self.icon_provider.icon(
                     QFileIconProvider.IconType.Folder if entry.is_dir else QFileIconProvider.IconType.File
@@ -233,6 +253,8 @@ class DirTreeModel(QAbstractItemModel):
             else:
                 icon = self.icon_provider.icon(QFileInfo(entry.path))
             self._icon_cache[key] = icon
+            if len(self._icon_cache) > _ICON_CACHE_MAX:
+                self._icon_cache.popitem(last=False)
         return icon
 
     def hasChildren(self, parent: QModelIndex = _INVALID_INDEX) -> bool:

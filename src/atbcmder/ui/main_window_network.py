@@ -243,10 +243,16 @@ class NetworkMixin:
     def cmd_GDriveDisconnect(self) -> None:
         self._disconnect_protocol("gdrive")
 
+    def _refresh_drive_lists(self) -> None:
+        """Re-sample drives once and repopulate both panels' drive combos."""
+        from .file_panel import collect_drive_snapshot
+        drives = collect_drive_snapshot()
+        self.left_panel._refresh_drive_list(drives)
+        self.right_panel._refresh_drive_list(drives)
+
     def cmd_RefreshNetwork(self) -> None:
         """Reload saved connections into the drive lists and the Saved Connections menu."""
-        self.left_panel._refresh_drive_list()
-        self.right_panel._refresh_drive_list()
+        self._refresh_drive_lists()
         self._rebuild_saved_connections_menu()
         self._show_panel_message(tr("Network connections refreshed."), 3000)
 
@@ -302,8 +308,7 @@ class NetworkMixin:
                 dlg.scheme_combo.setCurrentIndex(index)
         try:
             if dlg.exec():
-                self.left_panel._refresh_drive_list()
-                self.right_panel._refresh_drive_list()
+                self._refresh_drive_lists()
                 self._rebuild_saved_connections_menu()
                 if dlg.result_url:
                     self._navigate_vfs(dlg.result_url)
@@ -317,15 +322,13 @@ class NetworkMixin:
         try:
             if dlg.exec():
                 # User clicked Connect
-                self.left_panel._refresh_drive_list()
-                self.right_panel._refresh_drive_list()
+                self._refresh_drive_lists()
                 self._rebuild_saved_connections_menu()
                 if dlg.connect_uri:
                     self._navigate_vfs(dlg.connect_uri)
             else:
                 # User closed — still refresh in case they saved/deleted connections
-                self.left_panel._refresh_drive_list()
-                self.right_panel._refresh_drive_list()
+                self._refresh_drive_lists()
                 self._rebuild_saved_connections_menu()
         finally:
             _safe_delete_later(dlg)

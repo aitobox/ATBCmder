@@ -20,6 +20,7 @@ from atbcmder.core.file_associations import (
     AssociationManager, FileAction, FileAssociation, _escape_in_double_quotes,
 )
 from atbcmder.core.theme_metrics import space
+from ..main_window_support import _safe_delete_later
 
 
 def _parse_external_command(command: str | None) -> tuple[str, str]:
@@ -464,10 +465,13 @@ class FileAssociationsPage(BaseOptionsPage):
 
     def _on_add(self) -> None:
         dlg = AssociationEditDialog(self, is_new=True)
-        if dlg.exec():
-            data = dlg.get_data()
-            self._apply_dialog_data(data)
-            self.mark_dirty()
+        try:
+            if dlg.exec():
+                data = dlg.get_data()
+                self._apply_dialog_data(data)
+                self.mark_dirty()
+        finally:
+            _safe_delete_later(dlg)
 
     def _on_edit(self, item: Any = None) -> None:
         items = self.table.selectedItems()
@@ -498,10 +502,13 @@ class FileAssociationsPage(BaseOptionsPage):
         dlg = AssociationEditDialog(self, is_new=False)
         dlg.set_data(data)
 
-        if dlg.exec():
-            new_data = dlg.get_data()
-            self._apply_dialog_data(new_data, row)
-            self.mark_dirty()
+        try:
+            if dlg.exec():
+                new_data = dlg.get_data()
+                self._apply_dialog_data(new_data, row)
+                self.mark_dirty()
+        finally:
+            _safe_delete_later(dlg)
 
     def _on_delete(self) -> None:
         rows = sorted(list(set(item.row() for item in self.table.selectedItems())), reverse=True)

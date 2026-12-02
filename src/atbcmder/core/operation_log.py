@@ -101,6 +101,21 @@ def _delete_rotation_backups(path: Path, minimum_index: int = 1) -> None:
         pass
 
 
+# (log path, maximum_files) last pruned by write_log(); globbing the log
+# directory on every line is wasted I/O once the backups are in range.
+_last_backup_prune: tuple[Path, int] | None = None
+
+
+def _prune_backups_once(path: Path, maximum_files: int) -> None:
+    """Drop out-of-range rotation backups when the log or its limit changes."""
+    global _last_backup_prune
+    state = (path, maximum_files)
+    if state == _last_backup_prune:
+        return
+    _delete_rotation_backups(path, maximum_files)
+    _last_backup_prune = state
+
+
 def _delete_log_family(path: Path) -> None:
     try:
         path.unlink()
@@ -193,7 +208,7 @@ def write_log(
                 1,
                 int(cfg.get("log", "rotation_file_count", default=5)),
             )
-            _delete_rotation_backups(log_path, maximum_files)
+            _prune_backups_once(log_path, maximum_files)
             if existed:
                 try:
                     exceeds_limit = (

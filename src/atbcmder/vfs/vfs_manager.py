@@ -8,9 +8,12 @@ import logging
 import io
 import os
 import posixpath
+import sys
 import tempfile
 import threading
 import urllib.parse
+import weakref
+from collections import OrderedDict
 from typing import Any, Dict, Optional, Tuple, TYPE_CHECKING
 
 import fsspec
@@ -19,6 +22,7 @@ from fsspec.implementations.zip import ZipFileSystem
 
 # Imported for its side effect: registers the custom 7z fsspec backend.
 import atbcmder.vfs.sevenzip_fs  # noqa: F401
+from atbcmder.vfs.sevenzip_fs import SevenZipFileSystem
 from atbcmder.vfs.rar_fs import RarFileSystem, parse_panel_rar_path
 from atbcmder.vfs.zip_fs import parse_panel_zip_path, prepare_zip_filesystem
 
@@ -481,6 +485,25 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
         return reader
 
 
+# Archive filesystems kept open in VFSManager._fs_cache (least recently used
+# beyond this are evicted). Network connections are never evicted.
+MAX_CACHED_ARCHIVES = 16
+_ARCHIVE_FS_TYPES = (ZipFileSystem, SevenZipFileSystem, RarFileSystem)
+
+
+def _close_zip_handles(zf: Any, opened: Any) -> None:
+    """weakref.finalize callback: release a ZipFileSystem's handles without the fs."""
+    try:
+        zf.close()
+    except Exception as exc:
+        logger.debug("Evicted ZIP close failed: %s", exc)  # already closed
+    if opened is not None and hasattr(opened, "__exit__"):
+        try:
+            opened.__exit__(None, None, None)
+        except Exception as exc:
+            logger.debug("Evicted ZIP backing file close failed: %s", exc)  # already closed
+
+
 class VFSManager:
     """
     Singleton manager for creating, caching, and retrieving fsspec AbstractFileSystem instances.
@@ -490,7 +513,7 @@ class VFSManager:
     _instance_lock: threading.Lock = threading.Lock()
 
     def __init__(self) -> None:
-        self._fs_cache: Dict[str, AbstractFileSystem] = {}
+        self._fs_cache: OrderedDict[str, AbstractFileSystem] = OrderedDict()
         self._cache_lock: threading.Lock = threading.Lock()
         self._local_fs: LocalFileSystem = LocalFileSystem()
 
@@ -816,8 +839,11 @@ class VFSManager:
 
         cache_key = parsed["cache_key"]
         with self._cache_lock:
-            if cache_key in self._fs_cache:
-                return self._fs_cache[cache_key], clean_path
+            cached = self._fs_cache.get(cache_key)
+            if cached is not None:
+                if isinstance(cached, _ARCHIVE_FS_TYPES):
+                    self._fs_cache.move_to_end(cache_key)
+                return cached, clean_path
 
         fs_kwargs = dict(parsed["fs_kwargs"])
         fs_kwargs.update(kwargs)
@@ -879,7 +905,38 @@ class VFSManager:
                     fs.close()
                 return self._fs_cache[cache_key], clean_path
             self._fs_cache[cache_key] = fs
-            return fs, clean_path
+            evicted = self._pop_lru_archives_locked() if isinstance(fs, _ARCHIVE_FS_TYPES) else []
+        if evicted:
+            self._release_evicted(evicted)
+        return fs, clean_path
+
+    def _pop_lru_archives_locked(self) -> list[Any]:
+        """Remove the least recently used archives beyond MAX_CACHED_ARCHIVES (lock held)."""
+        archive_keys = [k for k, v in self._fs_cache.items() if isinstance(v, _ARCHIVE_FS_TYPES)]
+        excess = len(archive_keys) - MAX_CACHED_ARCHIVES
+        return [self._fs_cache.pop(k) for k in archive_keys[:excess]] if excess > 0 else []
+
+    @staticmethod
+    def _release_evicted(evicted: list[Any]) -> None:
+        """Close evicted archives nobody is using; leave in-flight ones to finalizers.
+
+        A worker may still be reading an evicted archive through the reference
+        get_fs() handed it, so closing it here would break that read. Only the
+        local below and getrefcount's own argument reference an idle archive.
+        """
+        while evicted:
+            fs = evicted.pop()
+            if sys.getrefcount(fs) <= 2:
+                try:
+                    fs.close()
+                except Exception as exc:
+                    logger.debug("Evicted archive close failed: %s", exc)  # already closed
+            elif isinstance(fs, ZipFileSystem):
+                # Release the handles once the last holder drops the fs, without
+                # the callback itself keeping the fs alive.
+                weakref.finalize(fs, _close_zip_handles, fs.zip, getattr(fs, "of", None))
+            # SevenZip/Rar filesystems close themselves (and RAR temp copies) in __del__.
+            del fs
 
     def clear_cache(self) -> None:
         """

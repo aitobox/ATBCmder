@@ -10,6 +10,8 @@ import os
 import posixpath
 import threading
 import time
+from collections import OrderedDict
+from itertools import islice
 from typing import Any, Callable, Optional
 
 logger = logging.getLogger(__name__)
@@ -79,6 +81,27 @@ def _parse_iso_time(iso_str: str) -> float:
         return 0.0
 
 
+# Upper bounds for GDriveVFS's metadata caches while browsing large drives.
+_PATH_CACHE_MAX = 4096
+_META_CACHE_MAX = 4096
+_DIR_ENTRIES_CACHE_MAX = 256
+_ROOT_PATH_KEYS = ("/", "")
+
+
+def _root_path_cache() -> OrderedDict[str, str]:
+    """A fresh path->id cache holding only the pinned root aliases."""
+    return OrderedDict((key, "root") for key in _ROOT_PATH_KEYS)
+
+
+def _trim_lru(cache: OrderedDict, limit: int, pinned: tuple[str, ...] = ()) -> None:
+    """Drop the oldest unpinned entries until *cache* holds at most *limit* items."""
+    excess = len(cache) - limit
+    if excess <= 0:
+        return
+    for key in list(islice((k for k in cache if k not in pinned), excess)):
+        del cache[key]
+
+
 class GDriveVFS(BaseNetworkVFS):
     """Google Drive VFS driver with bidirectional PathCache and Google Docs export."""
 
@@ -129,9 +152,10 @@ class GDriveVFS(BaseNetworkVFS):
         self._service: Any = None
         self._creds: Any = None
         self._thread_local = threading.local()
-        self._path_cache: dict[str, str] = {"/": "root", "": "root"}
-        self._meta_cache: dict[str, dict] = {}
-        self._dir_entries_cache: dict[str, list[RemoteEntry]] = {}
+        # Bounded LRU caches (see the _*_CACHE_MAX limits); "/" and "" stay pinned.
+        self._path_cache: OrderedDict[str, str] = _root_path_cache()
+        self._meta_cache: OrderedDict[str, dict] = OrderedDict()
+        self._dir_entries_cache: OrderedDict[str, list[RemoteEntry]] = OrderedDict()
         self._storage_quota: tuple[int, int, int] = (0, 0, 0)
         self._storage_quota_time: float = 0.0
         self._lock = threading.RLock()
@@ -307,7 +331,7 @@ class GDriveVFS(BaseNetworkVFS):
             service = self._service
             self._service = None
             self._creds = None
-            self._path_cache = {"/": "root", "": "root"}
+            self._path_cache = _root_path_cache()
             self._meta_cache.clear()
             self._dir_entries_cache.clear()
             self._storage_quota = (0, 0, 0)
@@ -333,6 +357,7 @@ class GDriveVFS(BaseNetworkVFS):
             return "root"
         with self._lock:
             if norm in self._path_cache:
+                self._path_cache.move_to_end(norm)
                 return self._path_cache[norm]
 
         # Traverse path hierarchy without holding _lock across listdir network I/O
@@ -342,6 +367,7 @@ class GDriveVFS(BaseNetworkVFS):
             child_path = posixpath.join(curr, part)
             with self._lock:
                 if child_path in self._path_cache:
+                    self._path_cache.move_to_end(child_path)
                     curr = child_path
                     continue
 
@@ -358,12 +384,18 @@ class GDriveVFS(BaseNetworkVFS):
         with self._lock:
             return self._path_cache.get(norm)
 
+    def _trim_caches(self) -> None:
+        """Evict least recently used cache entries beyond their limits (lock held)."""
+        _trim_lru(self._path_cache, _PATH_CACHE_MAX, _ROOT_PATH_KEYS)
+        _trim_lru(self._meta_cache, _META_CACHE_MAX)
+        _trim_lru(self._dir_entries_cache, _DIR_ENTRIES_CACHE_MAX)
+
     def invalidate_cache(self, dir_path: Optional[str] = None) -> None:
         """Invalidate directory caches for dir_path or entire VFS if dir_path is empty/root."""
         with self._lock:
             if not dir_path or dir_path in ("/", ""):
                 self._dir_entries_cache.clear()
-                self._path_cache = {"/": "root", "": "root"}
+                self._path_cache = _root_path_cache()
                 self._meta_cache.clear()
             else:
                 self._invalidate_dir(dir_path)
@@ -478,10 +510,14 @@ class GDriveVFS(BaseNetworkVFS):
             with self._lock:
                 if self._connected and self._service is service:
                     self._path_cache.update(new_paths)
+                    for key in new_paths:
+                        self._path_cache.move_to_end(key)
                     self._meta_cache.update(new_metas)
-                    while len(self._meta_cache) > 2000:
-                        self._meta_cache.pop(next(iter(self._meta_cache)))
+                    for key in new_metas:
+                        self._meta_cache.move_to_end(key)
                     self._dir_entries_cache[norm] = entries
+                    self._dir_entries_cache.move_to_end(norm)
+                    self._trim_caches()
             return entries
 
         except Exception as ex:
@@ -553,7 +589,10 @@ class GDriveVFS(BaseNetworkVFS):
             return False
 
         with self._lock:
-            meta = dict(self._meta_cache.get(file_id, {}))
+            cached_meta = self._meta_cache.get(file_id)
+            if cached_meta is not None:
+                self._meta_cache.move_to_end(file_id)
+            meta = dict(cached_meta or {})
         mime = meta.get("mimeType", "")
         http = self._get_thread_http(service)
 
@@ -667,6 +706,7 @@ class GDriveVFS(BaseNetworkVFS):
                     self._invalidate_dir(parent_dir)
                     if response and response.get("id"):
                         self._path_cache[norm] = response["id"]
+                        self._trim_caches()
             return True
         except VFSTransferCancelledError:
             with self._lock:
@@ -721,6 +761,7 @@ class GDriveVFS(BaseNetworkVFS):
                     self._invalidate_dir(parent_dir)
                     if new_id:
                         self._path_cache[norm] = new_id
+                        self._trim_caches()
             return True
         except Exception as ex:
             with self._lock:

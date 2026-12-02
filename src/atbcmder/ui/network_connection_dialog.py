@@ -29,6 +29,7 @@ from ..vfs.cloud_auth import (
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..core.i18n import safe_tr, tr
 from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
+from .main_window_support import _safe_delete_later
 
 logger = logging.getLogger(__name__)
 
@@ -146,6 +147,7 @@ class ConnectionTestWorker(QThread):
             if self._active_host_key_msg is box:
                 self._active_host_key_msg = None
         self._host_key_decision = (not self._cancelled and box.clickedButton() == yes_btn)
+        _safe_delete_later(box)
         self._host_key_event.set()
 
     def _host_key_callback(self, hostname: str, fingerprint: str, key_type: str) -> bool:

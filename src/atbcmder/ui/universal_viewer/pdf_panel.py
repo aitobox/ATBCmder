@@ -29,6 +29,7 @@ from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill
+from ..main_window_support import _safe_delete_later
 
 _log = logging.getLogger(__name__)
 _SESSION_PASSWORDS: dict[str, str] = {}
@@ -564,6 +565,13 @@ class PdfPanel(BaseViewerPanel):
         if initial_error:
             dlg.show_error(tr("Incorrect password. Please try again."))
 
+        try:
+            self._run_password_prompt(dlg)
+        finally:
+            _safe_delete_later(dlg)
+
+    def _run_password_prompt(self, dlg: "PdfPasswordDialog") -> None:
+        """Loop on *dlg* until the document opens or the user cancels."""
         while self.doc.error() == QPdfDocument.Error.IncorrectPassword:
             if dlg.exec() == PdfPasswordDialog.DialogCode.Accepted:
                 password = dlg.get_password()
@@ -1054,7 +1062,10 @@ class PdfPanel(BaseViewerPanel):
     def show_properties(self) -> None:
         """Display metadata and document attributes dialog."""
         dlg = PdfPropertiesDialog(self.doc, self.filepath, parent=self)
-        dlg.exec()
+        try:
+            dlg.exec()
+        finally:
+            _safe_delete_later(dlg)
 
     # ── Event Filter ─────────────────────────────────────────────────
 

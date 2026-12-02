@@ -10,6 +10,7 @@ import shutil
 import stat
 import tempfile
 import threading
+import time
 import uuid
 from contextlib import ExitStack
 from dataclasses import dataclass
@@ -112,6 +113,10 @@ def _direct_children(
         yield child_relative, stat.S_ISDIR(_int_field(child_entry, 3)), child_snapshot
 
 
+# Minimum spacing between SyncCompareWorker progress signals.
+_PROGRESS_INTERVAL_SECS = 0.075
+
+
 class SyncCompareWorker(QThread):
     """Background worker that compares two directory trees."""
     progress = Signal(str)
@@ -146,22 +151,43 @@ class SyncCompareWorker(QThread):
         self._observed_entries: dict[str, tuple[object, ...] | None] = {}
         self.left_root_identity: tuple[object, ...] | None = None
         self.right_root_identity: tuple[object, ...] | None = None
+        # Parsed (include, exclude) patterns, keyed by the filter text they came from.
+        self._parsed_filter: tuple[str, list[str], list[str]] | None = None
+        self._last_progress_at = 0.0
 
     def cancel(self) -> None:
         self._cancelled = True
+
+    def _progress_due(self) -> bool:
+        """Rate-limit progress signals so huge trees do not flood the GUI thread."""
+        now = time.monotonic()
+        if now - self._last_progress_at < _PROGRESS_INTERVAL_SECS:
+            return False
+        self._last_progress_at = now
+        return True
+
+    def _filter_patterns(self) -> tuple[list[str], list[str]]:
+        """Parse ``file_filter`` once per distinct value instead of once per file."""
+        text = self.file_filter
+        cached = self._parsed_filter
+        if cached is not None and cached[0] == text:
+            return cached[1], cached[2]
+        if "|" in text:
+            inc_part, _, exc_part = text.partition("|")
+            inc_patterns = [p.strip() for p in inc_part.split(";") if p.strip()]
+            exc_patterns = [p.strip() for p in exc_part.split(";") if p.strip()]
+        else:
+            inc_patterns = [p.strip() for p in text.split(";") if p.strip()]
+            exc_patterns = []
+        self._parsed_filter = (text, inc_patterns, exc_patterns)
+        return inc_patterns, exc_patterns
 
     def _matches_filter(self, name: str) -> bool:
         """Return True if *name* passes the file-name filter, supporting '|' exclusion patterns."""
         if not self.file_filter or self.file_filter in ("*", "*.*"):
             return True
 
-        if "|" in self.file_filter:
-            inc_part, _, exc_part = self.file_filter.partition("|")
-            inc_patterns = [p.strip() for p in inc_part.split(";") if p.strip()]
-            exc_patterns = [p.strip() for p in exc_part.split(";") if p.strip()]
-        else:
-            inc_patterns = [p.strip() for p in self.file_filter.split(";") if p.strip()]
-            exc_patterns = []
+        inc_patterns, exc_patterns = self._filter_patterns()
 
         if inc_patterns:
             if not any(fnmatch.fnmatch(name, pat) for pat in inc_patterns):
@@ -287,9 +313,10 @@ class SyncCompareWorker(QThread):
         l_dir = os.path.join(left_base, rel_path) if rel_path else left_base
         r_dir = os.path.join(right_base, rel_path) if rel_path else right_base
 
-        self.progress.emit(
-            safe_tr("Comparing: %s (%d items)", rel_path or "/", self._scanned_count)
-        )
+        if self._progress_due():
+            self.progress.emit(
+                safe_tr("Comparing: %s (%d items)", rel_path or "/", self._scanned_count)
+            )
 
         # A failed listing is unknown data, never an empty directory.
         l_items = self._list_directory(l_dir, expected_to_exist=left_expected)
@@ -536,7 +563,8 @@ class SyncCompareWorker(QThread):
                 if not left_chunk:
                     return True
                 compared_bytes += len(left_chunk)
-                self.progress_bytes.emit(left_path, compared_bytes, total_bytes)
+                if compared_bytes >= total_bytes or self._progress_due():
+                    self.progress_bytes.emit(left_path, compared_bytes, total_bytes)
         return False
 
     def _compare_files(
@@ -563,7 +591,8 @@ class SyncCompareWorker(QThread):
                 self._record_scan_error(l_path, exc)
         elif self.by_content and self._is_regular_file(l_path) and self._is_regular_file(r_path):
             try:
-                equal = self._files_equal_by_content(l_path, r_path)
+                # Different sizes can never be equal: skip reading either file.
+                equal = l_size == r_size and self._files_equal_by_content(l_path, r_path)
             except OSError as exc:
                 self._record_scan_error(l_path, exc)
         else:

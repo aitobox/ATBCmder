@@ -62,6 +62,7 @@ from .sync_dirs_subdialogs import (
     SyncErrorsDialog,
 )
 from atbcmder.core.theme_metrics import space
+from .main_window_support import _safe_delete_later
 
 
 class SyncDirsDialog(QDialog):
@@ -1420,10 +1421,12 @@ class SyncDirsDialog(QDialog):
         perform_dlg = SyncPerformDialog(
             actionable, self.left_dir, self.right_dir, self, skipped_count=skipped_count
         )
-        if perform_dlg.exec() != QDialog.DialogCode.Accepted:
-            return
-
-        enabled_ops = perform_dlg.enabled_operations()
+        try:
+            if perform_dlg.exec() != QDialog.DialogCode.Accepted:
+                return
+            enabled_ops = perform_dlg.enabled_operations()
+        finally:
+            _safe_delete_later(perform_dlg)
         to_execute = [d for d in actionable if d.operation in enabled_ops]
         if not to_execute:
             QMessageBox.information(self, tr("Nothing to Synchronize"), tr("No operational directions were selected."))
@@ -1479,9 +1482,12 @@ class SyncDirsDialog(QDialog):
         resp_container,
     ) -> None:
         dlg = OverwriteConfirmDialog(src, dst, src_size, src_mtime, dst_size, dst_mtime, self)
-        dlg.exec()
-        resp_container[0] = dlg.decision
-        event.set()
+        try:
+            dlg.exec()
+            resp_container[0] = dlg.decision
+        finally:
+            _safe_delete_later(dlg)
+            event.set()
 
     def _on_sync_progress(self, filename: str, idx: int, total: int) -> None:
         self.status_lbl.setText(safe_tr("Synchronizing: %s", filename))
@@ -1516,7 +1522,11 @@ class SyncDirsDialog(QDialog):
             self._needs_recompare_after_sync = True
         else:
             if error_count > 0 and self.exec_worker and self.exec_worker.errors:
-                SyncErrorsDialog(self.exec_worker.errors, message, self).exec()
+                errors_dlg = SyncErrorsDialog(self.exec_worker.errors, message, self)
+                try:
+                    errors_dlg.exec()
+                finally:
+                    _safe_delete_later(errors_dlg)
             else:
                 QMessageBox.warning(self, tr("Synchronization Results"), message)
             self.status_lbl.setText(tr("Ready."))

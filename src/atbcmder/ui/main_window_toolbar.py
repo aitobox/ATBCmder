@@ -129,12 +129,18 @@ class ToolbarMixin:
             if action.property("toolbar_item_command") is not None:
                 self._decorate_toolbar_widget(action)
 
-    def apply_toolbar_appearance(self) -> None:
-        """Update toolbar appearance based on config settings."""
+    def apply_toolbar_appearance(self, *, reload_definition: bool = True) -> None:
+        """Rebuild the main toolbar and apply appearance settings from config.
+
+        Runtime callers (Preferences, theme/language switch, reset) reload the
+        toolbar definition from disk; startup passes ``reload_definition=False``
+        because the freshly created ToolbarManager has just loaded it.
+        """
         self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
         if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
             self._act_show_status_widget.setChecked(self._status_widget_visible)
-        self.toolbar_mgr.load()
+        if reload_definition:
+            self.toolbar_mgr.load()
         self.populate_toolbar()
 
         metrics = self._toolbar_metrics()
@@ -176,9 +182,10 @@ class ToolbarMixin:
             if tb_def:
                 self.middle_toolbar_bar.populate(tb_def, self.execute_command, self)
 
-    def apply_middle_toolbar_appearance(self) -> None:
+    def apply_middle_toolbar_appearance(self, *, reload_definition: bool = True) -> None:
         if hasattr(self, 'middle_toolbar_bar'):
-            self.toolbar_mgr.load()
+            if reload_definition:
+                self.toolbar_mgr.load()
             self.populate_middle_toolbar()
             self.middle_toolbar_bar.apply_appearance(self._cfg)
 

@@ -59,7 +59,7 @@ from ..core.semantic_filter import (
 from ..core.semantic_templates import CompletionCandidate, SemanticTemplateCatalog
 from ..core.semantic_history import SemanticCommandHistory
 from .command_parser import CommandHistory
-from .file_panel import FilePanel
+from .file_panel import FilePanel, collect_drive_snapshot
 from .semantic_completion import SemanticCompletionPopup
 from ..utils.path_utils import real_home
 from ..utils.qt_utils import delete_thread_when_finished, safe_disconnect
@@ -564,8 +564,9 @@ class MainWindow(
         self._open_editors: list = []
 
         left_path, right_path = self._startup_panel_paths()
-        self.left_panel = FilePanel(left_path, self, side="left")
-        self.right_panel = FilePanel(right_path, self, side="right")
+        drives = collect_drive_snapshot()
+        self.left_panel = FilePanel(left_path, self, side="left", drive_snapshot=drives)
+        self.right_panel = FilePanel(right_path, self, side="right", drive_snapshot=drives)
 
         show_tb = self._cfg.get("middle_toolbar", "show_toolbar", default=None)
         classic = self._cfg.get("middle_toolbar", "use_classic_splitter", default=None)
@@ -1132,10 +1133,10 @@ class MainWindow(
 
     def _init_toolbar_items(self) -> None:
         """Fill the toolbars and drop non-menu QAction shortcuts so keyPressEvent resolves keys."""
+        # ToolbarManager() already loaded the definitions: build each toolbar once.
         self.toolbar_mgr = ToolbarManager()
-        self.populate_toolbar()
-        self.apply_toolbar_appearance()
-        self.apply_middle_toolbar_appearance()
+        self.apply_toolbar_appearance(reload_definition=False)
+        self.apply_middle_toolbar_appearance(reload_definition=False)
 
         # Clear all hardcoded QAction shortcuts to let keyPressEvent resolve them contextually.
         # Menu bar actions keep theirs (Edit > Undo, Spotlight Search), exactly as they do

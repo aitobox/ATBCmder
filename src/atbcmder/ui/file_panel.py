@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import logging
 import os
+from dataclasses import dataclass
 from typing import Any
 from PySide6.QtCore import Qt, Signal, QEvent, QObject, QItemSelectionModel, QTimer, QPoint, QSize
 from PySide6.QtGui import (
@@ -76,6 +77,106 @@ def _classify_local_path(target: str) -> tuple[str, str]:
     return ("missing", target)
 
 
+@dataclass(frozen=True)
+class DriveItem:
+    """One drive-combo row: a mounted volume, cloud folder or saved connection."""
+
+    icon: QIcon
+    text: str
+    data: str
+    detail: str
+    is_cloud: bool = False
+    tooltip: str = ""
+
+
+def collect_drive_snapshot() -> tuple[DriveItem, ...]:
+    """Enumerate mounts, cloud folders and saved connections once.
+
+    Both file panels populate their drive combos from the same snapshot so
+    startup does not enumerate volumes (and read saved connections) twice.
+    """
+    items: list[DriveItem] = []
+    try:
+        import psutil
+
+        # Filesystem types that are purely virtual / kernel bookkeeping
+        ignore_fs = {"devfs", "autofs", "nullfs", "synthfs", "devicefs"}
+
+        # Mount-point prefixes that are internal macOS implementation details
+        # and are not useful to end users in a file manager:
+        #   /System/Volumes/*  — APFS internal sub-volumes (VM, Preboot, Update,
+        #                        xarts, iSCPreboot, Hardware, Data, …)
+        #   /Library/Developer/CoreSimulator/  — Xcode simulator disk images
+        ignore_prefixes = (
+            "/System/Volumes/",
+            "/Library/Developer/CoreSimulator/",
+            "/private/var/folders/",    # macOS tmp overlays
+        )
+
+        seen_mounts: set[str] = set()
+        for p in psutil.disk_partitions(all=True):
+            if p.fstype in ignore_fs:
+                continue
+            mp = p.mountpoint
+            if any(mp.startswith(pfx) for pfx in ignore_prefixes):
+                continue
+            if mp in seen_mounts:
+                continue
+            seen_mounts.add(mp)
+
+            vol_info = get_volume_info(mp, device=p.device, fstype=p.fstype)
+            is_net = p.fstype.lower() in ("smbfs", "nfs", "cifs", "afp")
+            icon = get_drive_icon(mp, is_network=is_net)
+            items.append(DriveItem(icon, vol_info.short_name, mp, vol_info.detail_name))
+
+    except ImportError:
+        # Fallback when psutil is unavailable
+        root_info = get_volume_info("/")
+        items.append(DriveItem(get_drive_icon("/"), root_info.short_name, "/", root_info.detail_name))
+
+        home_path = real_home()
+        home_info = get_volume_info(home_path)
+        items.append(DriveItem(get_drive_icon(home_path), home_info.short_name, home_path, home_info.detail_name))
+        try:
+            for vol in os.listdir("/Volumes"):
+                vol_path = os.path.join("/Volumes", vol)
+                if os.path.isdir(vol_path) and not vol.startswith("."):
+                    vol_info = get_volume_info(vol_path)
+                    items.append(DriveItem(get_drive_icon(vol_path), vol_info.short_name, vol_path, vol_info.detail_name))
+        except OSError:  # Volume vanished mid-listing; skip it.
+            pass
+
+    try:
+        for cloud in get_cloud_drives():
+            c_icon = get_drive_icon(cloud.mountpoint)
+            short_text = f"☁️ {cloud.short_name}"
+            detail_text = f"☁️ {cloud.detail_name}"
+            if not cloud.accessible:
+                detail_text = f"{detail_text} — {tr('Access required')}"
+            items.append(DriveItem(
+                c_icon, short_text, cloud.mountpoint, detail_text, is_cloud=True,
+                tooltip="" if cloud.accessible
+                else tr("Select to grant ATBCmder access to this cloud drive."),
+            ))
+    except Exception as exc:
+        logger.warning("Failed to populate cloud drives in drive combo: %s", exc)
+
+    try:
+        from ..vfs.connection_manager import ConnectionManager
+        cm = ConnectionManager()
+        for conn in cm.list_connections():
+            label = conn.label or conn.host
+            scheme_upper = conn.scheme.upper()
+            short_text = f"[{scheme_upper}] {label}"
+            detail_text = f"[{scheme_upper}] {label} ({conn.uri})"
+            net_icon = get_drive_icon("", is_network=True)
+            items.append(DriveItem(net_icon, short_text, conn.uri, detail_text))
+    except Exception as exc:
+        logger.warning("Failed to populate volumes in drive combo: %s", exc)
+
+    return tuple(items)
+
+
 class FilePanel(QWidget):
     """
     FilePanel container containing the drive bar, current path line,
@@ -89,7 +190,8 @@ class FilePanel(QWidget):
     switch_panel_requested = Signal()
     active_item_changed = Signal(str)
 
-    def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left") -> None:
+    def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left",
+                 drive_snapshot: tuple[DriveItem, ...] | None = None) -> None:
         super().__init__(parent)
         self._cfg = Config()
         self._side = side
@@ -302,8 +404,8 @@ class FilePanel(QWidget):
         # Shortcut buttons that do not fit collapse into a rightmost dropdown (#276).
         self._drive_overflow = OverflowController(self.drive_container)
         
-        # Initialize drives list
-        self._refresh_drive_list()
+        # Initialize drives list (MainWindow shares one snapshot between both panels)
+        self._refresh_drive_list(drive_snapshot)
 
         self._is_active_panel = False
 
@@ -541,125 +643,23 @@ class FilePanel(QWidget):
         if self._quick_view_active and self._quick_view_container:
             self._quick_view_container.load_file(filepath, entry)
 
-    def _refresh_drive_list(self) -> None:
-        self.drive_combo.blockSignals(True)
-        self.drive_combo.clear()
-
-        try:
-            import psutil
-
-            # Filesystem types that are purely virtual / kernel bookkeeping
-            ignore_fs = {"devfs", "autofs", "nullfs", "synthfs", "devicefs"}
-
-            # Mount-point prefixes that are internal macOS implementation details
-            # and are not useful to end users in a file manager:
-            #   /System/Volumes/*  — APFS internal sub-volumes (VM, Preboot, Update,
-            #                        xarts, iSCPreboot, Hardware, Data, …)
-            #   /Library/Developer/CoreSimulator/  — Xcode simulator disk images
-            ignore_prefixes = (
-                "/System/Volumes/",
-                "/Library/Developer/CoreSimulator/",
-                "/private/var/folders/",    # macOS tmp overlays
-            )
-
-            seen_mounts: set[str] = set()
-            for p in psutil.disk_partitions(all=True):
-                if p.fstype in ignore_fs:
-                    continue
-                mp = p.mountpoint
-                if any(mp.startswith(pfx) for pfx in ignore_prefixes):
-                    continue
-                if mp in seen_mounts:
-                    continue
-                seen_mounts.add(mp)
-
-                vol_info = get_volume_info(mp, device=p.device, fstype=p.fstype)
-                is_net = p.fstype.lower() in ("smbfs", "nfs", "cifs", "afp")
-                icon = get_drive_icon(mp, is_network=is_net)
-                self.drive_combo.addItem(icon, vol_info.short_name, mp)
-                self.drive_combo.setItemData(
-                    self.drive_combo.count() - 1,
-                    vol_info.detail_name,
-                    Qt.ItemDataRole.UserRole + 2,
-                )
-
-        except ImportError:
-            # Fallback when psutil is unavailable
-            root_info = get_volume_info("/")
-            self.drive_combo.addItem(get_drive_icon("/"), root_info.short_name, "/")
-            self.drive_combo.setItemData(
-                self.drive_combo.count() - 1,
-                root_info.detail_name,
-                Qt.ItemDataRole.UserRole + 2,
-            )
-
-            home_path = real_home()
-            home_info = get_volume_info(home_path)
-            self.drive_combo.addItem(get_drive_icon(home_path), home_info.short_name, home_path)
-            self.drive_combo.setItemData(
-                self.drive_combo.count() - 1,
-                home_info.detail_name,
-                Qt.ItemDataRole.UserRole + 2,
-            )
-            try:
-                for vol in os.listdir("/Volumes"):
-                    vol_path = os.path.join("/Volumes", vol)
-                    if os.path.isdir(vol_path) and not vol.startswith("."):
-                        vol_info = get_volume_info(vol_path)
-                        self.drive_combo.addItem(get_drive_icon(vol_path), vol_info.short_name, vol_path)
-                        self.drive_combo.setItemData(
-                            self.drive_combo.count() - 1,
-                            vol_info.detail_name,
-                            Qt.ItemDataRole.UserRole + 2,
-                        )
-            except OSError:  # Volume vanished mid-listing; skip it.
-                pass
-
-        try:
-            for cloud in get_cloud_drives():
-                c_icon = get_drive_icon(cloud.mountpoint)
-                short_text = f"☁️ {cloud.short_name}"
-                detail_text = f"☁️ {cloud.detail_name}"
-                if not cloud.accessible:
-                    detail_text = f"{detail_text} — {tr('Access required')}"
-                self.drive_combo.addItem(c_icon, short_text, cloud.mountpoint)
-                self.drive_combo.setItemData(
-                    self.drive_combo.count() - 1,
-                    detail_text,
-                    Qt.ItemDataRole.UserRole + 2,
-                )
-                self.drive_combo.setItemData(
-                    self.drive_combo.count() - 1, True, _CLOUD_ITEM_ROLE
-                )
-                if not cloud.accessible:
-                    self.drive_combo.setItemData(
-                        self.drive_combo.count() - 1,
-                        tr("Select to grant ATBCmder access to this cloud drive."),
-                        Qt.ItemDataRole.ToolTipRole,
-                    )
-        except Exception as exc:
-            logger.warning("Failed to populate cloud drives in drive combo: %s", exc)
-
-        try:
-            from ..vfs.connection_manager import ConnectionManager
-            cm = ConnectionManager()
-            for conn in cm.list_connections():
-                label = conn.label or conn.host
-                scheme_upper = conn.scheme.upper()
-                short_text = f"[{scheme_upper}] {label}"
-                detail_text = f"[{scheme_upper}] {label} ({conn.uri})"
-                net_icon = get_drive_icon("", is_network=True)
-                self.drive_combo.addItem(net_icon, short_text, conn.uri)
-                self.drive_combo.setItemData(
-                    self.drive_combo.count() - 1,
-                    detail_text,
-                    Qt.ItemDataRole.UserRole + 2,
-                )
-        except Exception as exc:
-            logger.warning("Failed to populate volumes in drive combo: %s", exc)
-            
-        self.drive_combo.blockSignals(False)
-        self.drive_combo.updateGeometry()
+    def _refresh_drive_list(self, snapshot: tuple[DriveItem, ...] | None = None) -> None:
+        """Fill the drive combo from *snapshot*, or from a fresh one when omitted."""
+        if snapshot is None:
+            snapshot = collect_drive_snapshot()
+        combo = self.drive_combo
+        combo.blockSignals(True)
+        combo.clear()
+        for item in snapshot:
+            combo.addItem(item.icon, item.text, item.data)
+            row = combo.count() - 1
+            combo.setItemData(row, item.detail, Qt.ItemDataRole.UserRole + 2)
+            if item.is_cloud:
+                combo.setItemData(row, True, _CLOUD_ITEM_ROLE)
+            if item.tooltip:
+                combo.setItemData(row, item.tooltip, Qt.ItemDataRole.ToolTipRole)
+        combo.blockSignals(False)
+        combo.updateGeometry()
 
     def _on_drive_combo_changed(self, index: int) -> None:
         path = self.drive_combo.itemData(index)
@@ -1501,7 +1501,8 @@ class FilePanel(QWidget):
         return title
 
     def add_tab(self, path: str, tab_state: TabState | None = None, reuse_existing: bool = False,
-                index: int | None = None) -> None:
+                index: int | None = None, activate: bool = True) -> None:
+        """Open a tab for *path*; ``activate=False`` adds it behind the current tab."""
         # Check if an existing unlocked tab can be reused
         if (
             reuse_existing
@@ -1537,7 +1538,10 @@ class FilePanel(QWidget):
         idx = self.tab_widget.indexOf(tab)
         if idx >= 0:
             self.tab_widget.setTabToolTip(idx, self._get_tab_tooltip(path, tab))
-        self.tab_widget.setCurrentWidget(tab)
+        if activate:
+            self.tab_widget.setCurrentWidget(tab)
+        elif self.tab_widget.currentWidget() is not tab:
+            tab.model.set_results_visible(False)  # hidden tab: no background polling
         self._update_tab_bar_visibility()
 
     def _new_tab_index(self) -> int:
@@ -1772,13 +1776,18 @@ class FilePanel(QWidget):
         else:
             self.add_tab(first_state.path, tab_state=first_state)
 
-        # Add remaining tabs
+        # Add remaining tabs in order without activating each one: activation
+        # rebuilds the breadcrumb, queries disk usage, etc. for every tab.
         for tab_state in state.tabs[1:]:
-            self.add_tab(tab_state.path, tab_state=tab_state)
+            self.add_tab(tab_state.path, tab_state=tab_state, index=len(self.tabs), activate=False)
 
-        # Set active tab
-        if 0 <= state.active_tab < len(self.tabs):
-            self.tab_widget.setCurrentIndex(state.active_tab)
+        # Activate the saved tab once (the last one when the index is invalid,
+        # matching the old add-and-activate behaviour).
+        active = state.active_tab if 0 <= state.active_tab < len(self.tabs) else len(self.tabs) - 1
+        if self.tab_widget.currentIndex() == active:
+            self._on_tab_changed(active)  # no currentChanged: sync the panel once by hand
+        else:
+            self.tab_widget.setCurrentIndex(active)
 
     def _on_tab_changed(self, index: int) -> None:
         self._path_submit_token += 1

@@ -2761,9 +2761,6 @@ msgstr "复制名称到剪贴板"
 msgid "Copy Path"
 msgstr "复制路径"
 
-#~ msgid "Copy Path (%s)"
-#~ msgstr "复制路径（%s）"
-
 #: src/atbcmder/ui/main_window.py:3844 src/atbcmder/ui/main_window.py:3859
 msgid "Copy Progress"
 msgstr "复制进度"
@@ -15851,6 +15848,662 @@ msgstr "切换注释(&C)"
 msgid "Trim Trailing &Whitespace"
 msgstr "清除行尾空白(&W)"
 
+#: src/atbcmder/ui/image_editor_export.py:210
+#: src/atbcmder/ui/image_editor_export.py:410
+msgid "Background Fill:"
+msgstr "透明底填充色:"
+
+#: src/atbcmder/ui/image_editor_color.py:139
+#: src/atbcmder/ui/image_editor_color.py:246
+msgid "Before / After"
+msgstr "对比原图"
+
+#: src/atbcmder/ui/image_editor_export.py:218
+#: src/atbcmder/ui/image_editor_export.py:412
+msgid "Black"
+msgstr "黑色"
+
+#: src/atbcmder/ui/image_editor_color.py:103
+msgid "Brightness"
+msgstr "亮度"
+
+#: src/atbcmder/ui/image_editor_export.py:138
+msgid "Camera & Lens"
+msgstr "相机与镜头"
+
+#: src/atbcmder/ui/image_editor_export.py:307
+msgid "Choose Background Color"
+msgstr "选择背景填充色"
+
+#: src/atbcmder/ui/image_editor_color.py:134
+#: src/atbcmder/ui/image_editor_color.py:268
+#: src/atbcmder/ui/image_editor.py:1301 src/atbcmder/ui/image_editor.py:3230
+msgid "Color & Tone"
+msgstr "色彩与影调"
+
+#: src/atbcmder/ui/image_editor_color.py:104
+msgid "Contrast"
+msgstr "对比度"
+
+#: src/atbcmder/ui/image_editor_export.py:220
+#: src/atbcmder/ui/image_editor_export.py:413
+msgid "Custom…"
+msgstr "自定义…"
+
+#: src/atbcmder/ui/image_editor_export.py:440
+#: src/atbcmder/ui/image_editor_export.py:512
+#: src/atbcmder/ui/image_editor.py:1310 src/atbcmder/ui/image_editor.py:3232
+msgid "EXIF & Image Metadata"
+msgstr "EXIF 与图像元数据"
+
+#: src/atbcmder/ui/image_editor_export.py:233
+#: src/atbcmder/ui/image_editor_export.py:414
+msgid "Estimated Size:"
+msgstr "预估大小:"
+
+#: src/atbcmder/ui/image_editor_export.py:373
+#: src/atbcmder/ui/image_editor_export.py:382
+msgid "Export Error"
+msgstr "导出失败"
+
+#: src/atbcmder/ui/image_editor_export.py:161
+#: src/atbcmder/ui/image_editor_export.py:395
+#: src/atbcmder/ui/image_editor_export.py:407
+msgid "Export Image"
+msgstr "导出图片"
+
+#: src/atbcmder/ui/image_editor_color.py:176
+#: src/atbcmder/ui/image_editor_color.py:277
+#: src/atbcmder/ui/image_editor_export.py:258
+#: src/atbcmder/ui/image_editor_export.py:420
+#: src/atbcmder/ui/image_editor.py:1318 src/atbcmder/ui/image_editor.py:3234
+msgid "Export…"
+msgstr "导出…"
+
+#: src/atbcmder/ui/image_editor_export.py:139
+msgid "Exposure"
+msgstr "曝光参数"
+
+#: src/atbcmder/ui/image_editor_export.py:137
+msgid "File & Dimensions"
+msgstr "文件与尺寸"
+
+#: src/atbcmder/ui/image_editor_export.py:177
+#: src/atbcmder/ui/image_editor_export.py:408
+msgid "Format:"
+msgstr "格式:"
+
+#: src/atbcmder/ui/image_editor_export.py:140
+msgid "GPS Location"
+msgstr "GPS 位置"
+
+#: src/atbcmder/ui/image_editor_export.py:480
+msgid "No EXIF metadata found; showing basic image properties."
+msgstr "未检测到 EXIF 元数据，仅显示基本图像属性。"
+
+#: src/atbcmder/ui/image_editor_export.py:141
+msgid "Other Metadata"
+msgstr "其他元数据"
+
+#: src/atbcmder/ui/image_editor_export.py:192
+#: src/atbcmder/ui/image_editor_export.py:409
+msgid "Quality:"
+msgstr "画质:"
+
+#: src/atbcmder/ui/image_editor_export.py:247
+#: src/atbcmder/ui/image_editor_export.py:417
+msgid ""
+"Recommended when sharing images online. Uncheck to keep camera EXIF "
+"(embedded thumbnails are always scrubbed)."
+msgstr "在线分享图片时建议勾选。取消勾选将保留相机 EXIF（嵌入的旧缩略图始终会被清除）。"
+
+#: src/atbcmder/ui/image_editor_color.py:105
+msgid "Saturation"
+msgstr "饱和度"
+
+#: src/atbcmder/ui/image_editor_color.py:107
+msgid "Sharpen"
+msgstr "锐化"
+
+#: src/atbcmder/ui/image_editor_export.py:476
+msgid "Showing %d metadata fields."
+msgstr "共显示 %d 项元数据。"
+
+#: src/atbcmder/ui/image_editor_color.py:244
+msgid "Showing Original (Before)"
+msgstr "正在查看原图"
+
+#: src/atbcmder/ui/image_editor_export.py:241
+#: src/atbcmder/ui/image_editor_export.py:415
+msgid "Strip EXIF, GPS & thumbnail metadata"
+msgstr "清除 EXIF、GPS 与缩略图元数据"
+
+#: src/atbcmder/ui/image_editor_color.py:106
+msgid "Temperature"
+msgstr "色温"
+
+#: src/atbcmder/ui/image_editor_color.py:141
+#: src/atbcmder/ui/image_editor_color.py:270
+msgid "Toggle comparison with the unadjusted image"
+msgstr "切换对比调整前的图像"
+
+#: src/atbcmder/ui/image_editor_export.py:216
+#: src/atbcmder/ui/image_editor_export.py:411
+msgid "White"
+msgstr "白色"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
+msgid "%s (Line %d)"
+msgstr "%s（第 %d 行）"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:608
+msgid "Copy JSONPath (%s)"
+msgstr "复制 JSONPath（%s）"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:612
+msgid "Copy Subtree"
+msgstr "复制子树"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:603
+msgid "Copy XPath (%s)"
+msgstr "复制 XPath（%s）"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
+msgid "Could not export HTML to '%s'."
+msgstr "无法导出 HTML 到“%s”。"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
+msgid "Could not export PDF to '%s'."
+msgstr "无法导出 PDF 到“%s”。"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:521
+msgid "Could not load raw source: %s"
+msgstr "无法加载原始源码：%s"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
+msgid "Data Inspector:"
+msgstr "数据检视器："
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1113
+msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
+msgstr "请输入十六进制 (0x...) 或十进制字节偏移量（0 - 0x%X）："
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
+msgid "Export Markdown as HTML"
+msgstr "将 Markdown 导出为 HTML"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
+msgid "Export Markdown as PDF"
+msgstr "将 Markdown 导出为 PDF"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
+msgid "Export as HTML…"
+msgstr "导出为 HTML…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
+msgid "Export as PDF…"
+msgstr "导出为 PDF…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
+msgid "Export rendered Markdown as HTML or PDF"
+msgstr "将渲染后的 Markdown 导出为 HTML 或 PDF"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
+msgid "Export ▾"
+msgstr "导出 ▾"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1587
+msgid "File rotated — reloaded from start"
+msgstr "文件已轮转 — 已从开头重新加载"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1581
+msgid "File truncated — reloaded from start"
+msgstr "文件已截断 — 已从开头重新加载"
+
+#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
+msgid "Frontmatter"
+msgstr "文档元数据"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1112
+msgid "Go to Offset"
+msgstr "跳转到偏移量"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
+msgid "Go to Offset…"
+msgstr "跳转偏移…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
+msgid "HTML Files (*.html *.htm);;All Files (*)"
+msgstr "HTML 文件 (*.html *.htm);;所有文件 (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1120
+msgid "Invalid offset value"
+msgstr "无效的偏移量"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
+msgid "Jump to a byte offset in hex (0x...) or decimal"
+msgstr "跳转到十六进制 (0x...) 或十进制字节偏移位置"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
+msgid "PDF Files (*.pdf);;All Files (*)"
+msgstr "PDF 文件 (*.pdf);;所有文件 (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:586
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1196
+msgid "Paused — Resume Tail"
+msgstr "已暂停 — 恢复实时追踪"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:374
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Raw Source"
+msgstr "原始源码"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
+msgid "Show side-by-side synced Source and Preview"
+msgstr "并排分屏显示并同步滚动源码与预览"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
+msgid "Split"
+msgstr "分屏"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:339
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1012
+msgid ""
+"Structure truncated for performance — switch to Raw Source to inspect full "
+"file."
+msgstr "为保障性能已截断结构展示 — 可切换至“原始源码”查看完整文件内容。"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:376
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1009
+msgid "Toggle between structured Tree View and formatted Raw Source"
+msgstr "在结构化树视图与格式化原始源码之间切换"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Tree View"
+msgstr "树视图"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1592
+msgid "Watched file was deleted or moved"
+msgstr "正在追踪的文件已被删除或移动"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:808
+msgid "%d matching rows"
+msgstr "%d 条匹配记录"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:530
+msgid "%d rows in %.1f ms"
+msgstr "共 %d 行（耗时 %.1f 毫秒）"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:814
+msgid "%d%s matching rows"
+msgstr "%d%s 条匹配记录"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:526
+msgid "%d+ rows (truncated) in %.1f ms"
+msgstr "%d+ 行（已截断，耗时 %.1f 毫秒）"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1108
+msgid "(%d files)"
+msgstr "（%d 个文件）"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:54
+msgid "... truncated (%d bytes total)"
+msgstr "……已截断（共 %d 字节）"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:543
+msgid "Archive Password"
+msgstr "压缩包密码"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:644
+msgid "Blocked unsafe archive path: %s"
+msgstr "已拦截不安全的压缩包路径：%s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:403
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1204
+msgid "Browse in Panel"
+msgstr "在面板中浏览"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:867
+msgid "Browse in Panel (vfs://)"
+msgstr "在文件面板中浏览 (vfs://)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:518
+msgid "Cancelled (%.1f ms)"
+msgstr "已取消（%.1f 毫秒）"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:649
+msgid ""
+"Cannot preview '%s': exceeds %s preview limit. Extract the file instead."
+msgstr "无法预览“%s”：大小超出 %s 预览上限，请先解压后再查看。"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
+msgid "Columns (%d)"
+msgstr "列 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:655
+msgid "Could not preview file: %s"
+msgstr "无法预览文件：%s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:606
+msgid "DDL"
+msgstr "建表语句 (DDL)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:635
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1490
+msgid "Data"
+msgstr "数据"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:345
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1199
+msgid "Enter Password…"
+msgstr "输入密码…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:540
+msgid "Enter password for archive:"
+msgstr "请输入压缩包密码："
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:797
+msgid "Enter password to extract from '%s':"
+msgstr "请输入密码以解压“%s”："
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:558
+msgid "Enter password to open '%s':"
+msgstr "请输入密码以打开“%s”："
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:625
+msgid "Enter password to preview '%s':"
+msgstr "请输入密码以预览“%s”："
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:619
+msgid "Enter read-only SELECT / PRAGMA SQL query…"
+msgstr "输入只读 SELECT / PRAGMA 查询语句…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:508
+msgid "Error (%.1f ms): %s"
+msgstr "查询出错（%.1f 毫秒）：%s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:633
+msgid "Event / SQL"
+msgstr "触发事件 / SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:612
+msgid "Execute read-only SQL query (⌘↩ / Ctrl+Enter)"
+msgstr "执行只读 SQL 查询 (⌘↩ / Ctrl+Enter)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
+msgid "Export Query Results as CSV"
+msgstr "将查询结果导出为 CSV"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
+msgid "Export Query Results as JSON"
+msgstr "将查询结果导出为 JSON"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
+msgid "Export Query Results as SQL"
+msgstr "将查询结果导出为 SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:972
+msgid "Export Table as CSV"
+msgstr "将当前表导出为 CSV"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
+msgid "Export Table as JSON"
+msgstr "将当前表导出为 JSON"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
+msgid "Export Table as SQL"
+msgstr "将当前表导出为 SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1487
+msgid "Export as CSV…"
+msgstr "导出为 CSV…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1488
+msgid "Export as JSON…"
+msgstr "导出为 JSON…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:618
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:591
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1489
+msgid "Export as SQL (INSERT)…"
+msgstr "导出为 SQL (INSERT)…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:601
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:984
+msgid "Export failed: %s"
+msgstr "导出失败：%s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:599
+msgid "Exported %d rows"
+msgstr "已导出 %d 行"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:728
+msgid "Extract All Files To…"
+msgstr "将全部文件解压至…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:399
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:863
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1203
+msgid "Extract All…"
+msgstr "全部解压…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:843
+msgid "Extract Folder…"
+msgstr "解压文件夹…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:717
+msgid "Extract Selected Items To…"
+msgstr "将所选项目解压至…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:395
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:843
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1202
+msgid "Extract Selected…"
+msgstr "解压所选…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:782
+msgid "Extracted %d items"
+msgstr "已解压 %d 项"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:774
+msgid "Extracting %d/%d…"
+msgstr "正在解压 %d/%d…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:768
+msgid "Extracting…"
+msgstr "正在解压…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:804
+msgid "Extraction failed: %s"
+msgstr "解压失败：%s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:492
+msgid "Flat List"
+msgstr "平铺列表"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:604
+msgid "Foreign Keys (%d)"
+msgstr "外键 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
+msgid "From"
+msgstr "源列"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:312
+msgid "Hex"
+msgstr "十六进制"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:624
+msgid "ID"
+msgstr "编号"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:310
+msgid "Image"
+msgstr "图像"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:633
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:639
+msgid "Incorrect password for encrypted archive member."
+msgstr "加密压缩包成员的密码不正确。"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:636
+msgid "Incorrect password. Enter password for '%s':"
+msgstr "密码错误，请重新输入“%s”的密码："
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:603
+msgid "Indexes (%d)"
+msgstr "索引 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:555
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1027
+msgid "Inspect Cell / BLOB…"
+msgstr "检视单元格 / BLOB…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:303
+msgid "Inspect Cell — %s"
+msgstr "检视单元格 — %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
+msgid "Inspect Cell…"
+msgstr "检视单元格…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
+msgid "Interrupt running query"
+msgstr "中断正在执行的查询"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:308
+msgid "JSON"
+msgstr "JSON"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
+msgid "JSON Files (*.json);;All Files (*)"
+msgstr "JSON 文件 (*.json);;所有文件 (*)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:613
+msgid "NOT NULL"
+msgstr "非空约束"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:629
+msgid "ON DELETE"
+msgstr "删除级联"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:628
+msgid "ON UPDATE"
+msgstr "更新级联"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:620
+msgid "Origin"
+msgstr "来源"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:622
+msgid "Password is required to preview this encrypted file."
+msgstr "需要输入密码才能预览此加密文件。"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:838
+msgid "Preview File"
+msgstr "预览文件"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:615
+msgid "Primary Key"
+msgstr "主键"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:415
+msgid "Query History…"
+msgstr "查询历史…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:475
+msgid "Query cancelled"
+msgstr "查询已取消"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1053
+msgid "Query in SQL Console"
+msgstr "在 SQL 控制台查询"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:392
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:624
+msgid "Read-only SQL sandbox ready"
+msgstr "只读 SQL 沙盒就绪"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:611
+msgid "Run Query"
+msgstr "运行查询"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:464
+msgid "Running query…"
+msgstr "正在执行查询…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:643
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1492
+msgid "SQL Console"
+msgstr "SQL 控制台"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
+msgid "SQL Files (*.sql);;All Files (*)"
+msgstr "SQL 文件 (*.sql);;所有文件 (*)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:292
+msgid "Save BLOB to File"
+msgstr "将 BLOB 保存为文件"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:314
+msgid "Save BLOB…"
+msgstr "保存 BLOB…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:639
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1491
+msgid "Schema"
+msgstr "表结构"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:825
+msgid "Search failed: %s"
+msgstr "搜索失败：%s"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:493
+msgid "Switch to flat file list view"
+msgstr "切换为平铺文件列表视图"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:496
+msgid "Switch to hierarchical directory tree view"
+msgstr "切换为层级目录树视图"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:626
+msgid "Target Table"
+msgstr "目标表"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:627
+msgid "To"
+msgstr "目标列"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:605
+msgid "Triggers (%d)"
+msgstr "触发器 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
+msgid "Unique"
+msgstr "唯一"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
+msgid "Word Wrap"
+msgstr "自动换行"
+
+#~ msgid "Copy Path (%s)"
+#~ msgstr "复制路径（%s）"
+
 #~ msgid " ms"
 #~ msgstr " 毫秒"
 
@@ -16877,292 +17530,3 @@ msgstr "清除行尾空白(&W)"
 
 #~ msgid "no result"
 #~ msgstr ""
-
-#: src/atbcmder/ui/image_editor_export.py:210
-#: src/atbcmder/ui/image_editor_export.py:410
-msgid "Background Fill:"
-msgstr "透明底填充色:"
-
-#: src/atbcmder/ui/image_editor_color.py:139
-#: src/atbcmder/ui/image_editor_color.py:246
-msgid "Before / After"
-msgstr "对比原图"
-
-#: src/atbcmder/ui/image_editor_export.py:218
-#: src/atbcmder/ui/image_editor_export.py:412
-msgid "Black"
-msgstr "黑色"
-
-#: src/atbcmder/ui/image_editor_color.py:103
-msgid "Brightness"
-msgstr "亮度"
-
-#: src/atbcmder/ui/image_editor_export.py:138
-msgid "Camera & Lens"
-msgstr "相机与镜头"
-
-#: src/atbcmder/ui/image_editor_export.py:307
-msgid "Choose Background Color"
-msgstr "选择背景填充色"
-
-#: src/atbcmder/ui/image_editor_color.py:134
-#: src/atbcmder/ui/image_editor_color.py:268
-#: src/atbcmder/ui/image_editor.py:1301
-#: src/atbcmder/ui/image_editor.py:3230
-msgid "Color & Tone"
-msgstr "色彩与影调"
-
-#: src/atbcmder/ui/image_editor_color.py:104
-msgid "Contrast"
-msgstr "对比度"
-
-#: src/atbcmder/ui/image_editor_export.py:220
-#: src/atbcmder/ui/image_editor_export.py:413
-msgid "Custom…"
-msgstr "自定义…"
-
-#: src/atbcmder/ui/image_editor_export.py:440
-#: src/atbcmder/ui/image_editor_export.py:512
-#: src/atbcmder/ui/image_editor.py:1310
-#: src/atbcmder/ui/image_editor.py:3232
-msgid "EXIF & Image Metadata"
-msgstr "EXIF 与图像元数据"
-
-#: src/atbcmder/ui/image_editor_export.py:233
-#: src/atbcmder/ui/image_editor_export.py:414
-msgid "Estimated Size:"
-msgstr "预估大小:"
-
-#: src/atbcmder/ui/image_editor_export.py:373
-#: src/atbcmder/ui/image_editor_export.py:382
-msgid "Export Error"
-msgstr "导出失败"
-
-#: src/atbcmder/ui/image_editor_export.py:161
-#: src/atbcmder/ui/image_editor_export.py:395
-#: src/atbcmder/ui/image_editor_export.py:407
-msgid "Export Image"
-msgstr "导出图片"
-
-#: src/atbcmder/ui/image_editor_color.py:176
-#: src/atbcmder/ui/image_editor_color.py:277
-#: src/atbcmder/ui/image_editor_export.py:258
-#: src/atbcmder/ui/image_editor_export.py:420
-#: src/atbcmder/ui/image_editor.py:1318
-#: src/atbcmder/ui/image_editor.py:3234
-msgid "Export…"
-msgstr "导出…"
-
-#: src/atbcmder/ui/image_editor_export.py:139
-msgid "Exposure"
-msgstr "曝光参数"
-
-#: src/atbcmder/ui/image_editor_export.py:137
-msgid "File & Dimensions"
-msgstr "文件与尺寸"
-
-#: src/atbcmder/ui/image_editor_export.py:177
-#: src/atbcmder/ui/image_editor_export.py:408
-msgid "Format:"
-msgstr "格式:"
-
-#: src/atbcmder/ui/image_editor_export.py:140
-msgid "GPS Location"
-msgstr "GPS 位置"
-
-#: src/atbcmder/ui/image_editor_export.py:480
-msgid "No EXIF metadata found; showing basic image properties."
-msgstr "未检测到 EXIF 元数据，仅显示基本图像属性。"
-
-#: src/atbcmder/ui/image_editor_export.py:141
-msgid "Other Metadata"
-msgstr "其他元数据"
-
-#: src/atbcmder/ui/image_editor_export.py:192
-#: src/atbcmder/ui/image_editor_export.py:409
-msgid "Quality:"
-msgstr "画质:"
-
-#: src/atbcmder/ui/image_editor_export.py:247
-#: src/atbcmder/ui/image_editor_export.py:417
-msgid ""
-"Recommended when sharing images online. Uncheck to keep camera E"
-"XIF (embedded thumbnails are always scrubbed)."
-msgstr "在线分享图片时建议勾选。取消勾选将保留相机 EXIF（嵌入的旧缩略图始终会被清除）。"
-
-#: src/atbcmder/ui/image_editor_color.py:105
-msgid "Saturation"
-msgstr "饱和度"
-
-#: src/atbcmder/ui/image_editor_color.py:107
-msgid "Sharpen"
-msgstr "锐化"
-
-#: src/atbcmder/ui/image_editor_export.py:476
-msgid "Showing %d metadata fields."
-msgstr "共显示 %d 项元数据。"
-
-#: src/atbcmder/ui/image_editor_color.py:244
-msgid "Showing Original (Before)"
-msgstr "正在查看原图"
-
-#: src/atbcmder/ui/image_editor_export.py:241
-#: src/atbcmder/ui/image_editor_export.py:415
-msgid "Strip EXIF, GPS & thumbnail metadata"
-msgstr "清除 EXIF、GPS 与缩略图元数据"
-
-#: src/atbcmder/ui/image_editor_color.py:106
-msgid "Temperature"
-msgstr "色温"
-
-#: src/atbcmder/ui/image_editor_color.py:141
-#: src/atbcmder/ui/image_editor_color.py:270
-msgid "Toggle comparison with the unadjusted image"
-msgstr "切换对比调整前的图像"
-
-#: src/atbcmder/ui/image_editor_export.py:216
-#: src/atbcmder/ui/image_editor_export.py:411
-msgid "White"
-msgstr "白色"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
-msgid "%s (Line %d)"
-msgstr "%s（第 %d 行）"
-
-#: src/atbcmder/ui/universal_viewer/data_panel.py:608
-msgid "Copy JSONPath (%s)"
-msgstr "复制 JSONPath（%s）"
-
-#: src/atbcmder/ui/universal_viewer/data_panel.py:612
-msgid "Copy Subtree"
-msgstr "复制子树"
-
-#: src/atbcmder/ui/universal_viewer/data_panel.py:603
-msgid "Copy XPath (%s)"
-msgstr "复制 XPath（%s）"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
-msgid "Could not export HTML to '%s'."
-msgstr "无法导出 HTML 到“%s”。"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
-msgid "Could not export PDF to '%s'."
-msgstr "无法导出 PDF 到“%s”。"
-
-#: src/atbcmder/ui/universal_viewer/data_panel.py:521
-msgid "Could not load raw source: %s"
-msgstr "无法加载原始源码：%s"
-
-#: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
-msgid "Data Inspector:"
-msgstr "数据检视器："
-
-#: src/atbcmder/ui/universal_viewer/text_panel.py:1113
-msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
-msgstr "请输入十六进制 (0x...) 或十进制字节偏移量（0 - 0x%X）："
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
-msgid "Export Markdown as HTML"
-msgstr "将 Markdown 导出为 HTML"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
-msgid "Export Markdown as PDF"
-msgstr "将 Markdown 导出为 PDF"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
-msgid "Export as HTML…"
-msgstr "导出为 HTML…"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
-msgid "Export as PDF…"
-msgstr "导出为 PDF…"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
-msgid "Export rendered Markdown as HTML or PDF"
-msgstr "将渲染后的 Markdown 导出为 HTML 或 PDF"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
-msgid "Export ▾"
-msgstr "导出 ▾"
-
-#: src/atbcmder/ui/universal_viewer/text_panel.py:1587
-msgid "File rotated — reloaded from start"
-msgstr "文件已轮转 — 已从开头重新加载"
-
-#: src/atbcmder/ui/universal_viewer/text_panel.py:1581
-msgid "File truncated — reloaded from start"
-msgstr "文件已截断 — 已从开头重新加载"
-
-#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
-msgid "Frontmatter"
-msgstr "文档元数据"
-
-#: src/atbcmder/ui/universal_viewer/text_panel.py:1112
-msgid "Go to Offset"
-msgstr "跳转到偏移量"
-
-#: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
-msgid "Go to Offset…"
-msgstr "跳转偏移…"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
-msgid "HTML Files (*.html *.htm);;All Files (*)"
-msgstr "HTML 文件 (*.html *.htm);;所有文件 (*)"
-
-#: src/atbcmder/ui/universal_viewer/text_panel.py:1120
-msgid "Invalid offset value"
-msgstr "无效的偏移量"
-
-#: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
-msgid "Jump to a byte offset in hex (0x...) or decimal"
-msgstr "跳转到十六进制 (0x...) 或十进制字节偏移位置"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
-msgid "PDF Files (*.pdf);;All Files (*)"
-msgstr "PDF 文件 (*.pdf);;所有文件 (*)"
-
-#: src/atbcmder/ui/universal_viewer/text_panel.py:586
-#: src/atbcmder/ui/universal_viewer/text_panel.py:1196
-msgid "Paused — Resume Tail"
-msgstr "已暂停 — 恢复实时追踪"
-
-#: src/atbcmder/ui/universal_viewer/data_panel.py:374
-#: src/atbcmder/ui/universal_viewer/data_panel.py:495
-#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
-msgid "Raw Source"
-msgstr "原始源码"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
-msgid "Show side-by-side synced Source and Preview"
-msgstr "并排分屏显示并同步滚动源码与预览"
-
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
-msgid "Split"
-msgstr "分屏"
-
-#: src/atbcmder/ui/universal_viewer/data_panel.py:339
-#: src/atbcmder/ui/universal_viewer/data_panel.py:1012
-msgid ""
-"Structure truncated for performance — switch to Raw Source to in"
-"spect full file."
-msgstr "为保障性能已截断结构展示 — 可切换至“原始源码”查看完整文件内容。"
-
-#: src/atbcmder/ui/universal_viewer/data_panel.py:376
-#: src/atbcmder/ui/universal_viewer/data_panel.py:1009
-msgid "Toggle between structured Tree View and formatted Raw Source"
-msgstr "在结构化树视图与格式化原始源码之间切换"
-
-#: src/atbcmder/ui/universal_viewer/data_panel.py:495
-#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
-msgid "Tree View"
-msgstr "树视图"
-
-#: src/atbcmder/ui/universal_viewer/text_panel.py:1592
-msgid "Watched file was deleted or moved"
-msgstr "正在追踪的文件已被删除或移动"

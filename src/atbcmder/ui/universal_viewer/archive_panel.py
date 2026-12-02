@@ -1,33 +1,44 @@
-"""ArchiveInspectorPanel — Fast archive manifest and compression summary viewer."""
+"""ArchiveInspectorPanel — Hierarchical archive browser, safe preview, and extraction viewer."""
 from __future__ import annotations
 
 import logging
 import os
+import shutil
 import stat
 import sys
 import threading
 import warnings
-from typing import Optional
+from typing import Optional, Sequence
 
-from PySide6.QtCore import QEvent, QObject, QRunnable, QThreadPool, Qt, Signal
+from PySide6.QtCore import QEvent, QObject, QRunnable, Qt, QThreadPool, Signal
 from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
+    QAbstractItemView,
     QApplication,
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QHeaderView,
+    QInputDialog,
     QLabel,
     QLineEdit,
     QMenu,
+    QPushButton,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
     QWidget,
 )
 
+from atbcmder.core.archive_drivers import (
+    ArchivePasswordError,
+    ArchivePasswordRequired,
+    ArchiveWrongPassword,
+)
+from atbcmder.core.fs_loaders import archive_vfs_uri
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
-from .base_panel import BaseViewerPanel, ViewerCapabilities
+from atbcmder.core.theme_metrics import font_px, insets, space
 from .archive_listing import (
     MAX_ENTRIES as MAX_LISTED_ENTRIES,
     SUPPORTED_EXTENSIONS as LISTABLE_EXTENSIONS,
@@ -35,38 +46,120 @@ from .archive_listing import (
     ListingCancelled,
     list_archive,
 )
-from atbcmder.core.theme_metrics import font_px, insets, space
+from .archive_tree_helper import (
+    MAX_PREVIEW_MEMBER_BYTES,
+    ArchivePreviewTooLargeError,
+    ArchiveTreeNode,
+    ExtractionCancelled,
+    UnsafeArchivePathError,
+    build_archive_tree,
+    extract_archive_members,
+    extract_member_for_preview,
+)
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 
 _log = logging.getLogger(__name__)
+
+ROLE_FULL_PATH = Qt.ItemDataRole.UserRole
+ROLE_IS_DIR = Qt.ItemDataRole.UserRole + 1
+ROLE_ENCRYPTED = Qt.ItemDataRole.UserRole + 2
+ROLE_ITEM_COUNT = Qt.ItemDataRole.UserRole + 3
 
 
 class _ListingSignals(QObject):
     finished = Signal(int, object)  # generation, ArchiveListing
-    failed = Signal(int, str)       # generation, message
+    failed = Signal(int, str, bool)  # generation, message, needs_password
 
 
 class _ListingRunnable(QRunnable):
     """Lists an archive on a pool thread; stops early when *cancel* is set."""
 
-    def __init__(self, filepath: str, generation: int, cancel: threading.Event, max_entries: int) -> None:
+    def __init__(
+        self,
+        filepath: str,
+        generation: int,
+        cancel: threading.Event,
+        max_entries: int,
+        password: Optional[str] = None,
+    ) -> None:
         super().__init__()
         self.signals = _ListingSignals()
         self._filepath = filepath
         self._generation = generation
         self._cancel = cancel
         self._max_entries = max_entries
+        self._password = password
 
     def run(self) -> None:
         try:
-            listing = list_archive(self._filepath, cancelled=self._cancel.is_set,
-                                   max_entries=self._max_entries)
+            listing = list_archive(
+                self._filepath,
+                cancelled=self._cancel.is_set,
+                max_entries=self._max_entries,
+                password=self._password,
+            )
         except ListingCancelled:
             return
+        except ArchivePasswordError as exc:
+            self.signals.failed.emit(self._generation, str(exc), True)
+            return
         except Exception as exc:  # Reported to the panel as an inline error.
-            self.signals.failed.emit(self._generation, str(exc))
+            self.signals.failed.emit(self._generation, str(exc), False)
             return
         if not self._cancel.is_set():
             self.signals.finished.emit(self._generation, listing)
+
+
+class _ExtractSignals(QObject):
+    progress = Signal(int, int, int, str)  # generation, done, total, current_name
+    finished = Signal(int, int, str)       # generation, extracted_count, dest_dir
+    failed = Signal(int, str, bool)        # generation, message, needs_password
+
+
+class _ExtractRunnable(QRunnable):
+    """Extracts selected or all archive members safely on a pool thread."""
+
+    def __init__(
+        self,
+        archive_path: str,
+        dest_dir: str,
+        member_names: Optional[Sequence[str]],
+        generation: int,
+        cancel: threading.Event,
+        password: Optional[str] = None,
+    ) -> None:
+        super().__init__()
+        self.setAutoDelete(True)
+        self.signals = _ExtractSignals()
+        self._archive_path = archive_path
+        self._dest_dir = dest_dir
+        self._member_names = list(member_names) if member_names is not None else None
+        self._generation = generation
+        self._cancel = cancel
+        self._password = password
+
+    def run(self) -> None:
+        try:
+            extracted = extract_archive_members(
+                self._archive_path,
+                self._dest_dir,
+                self._member_names,
+                password=self._password,
+                cancelled=self._cancel.is_set,
+                progress_cb=lambda done, total, name: self.signals.progress.emit(
+                    self._generation, done, total, name
+                ),
+            )
+        except ExtractionCancelled:
+            return
+        except ArchivePasswordError as exc:
+            self.signals.failed.emit(self._generation, str(exc), True)
+            return
+        except Exception as exc:
+            self.signals.failed.emit(self._generation, str(exc), False)
+            return
+        if not self._cancel.is_set():
+            self.signals.finished.emit(self._generation, len(extracted), self._dest_dir)
 
 
 def _format_size(size_bytes: int) -> str:
@@ -75,11 +168,12 @@ def _format_size(size_bytes: int) -> str:
         return "-"
     if size_bytes < 1024:
         return f"{size_bytes} B"
+    val = float(size_bytes)
     for unit in ["KB", "MB", "GB", "TB"]:
-        size_bytes /= 1024.0
-        if size_bytes < 1024.0 or unit == "TB":
-            return f"{size_bytes:.1f} {unit}"
-    return f"{size_bytes:.1f} PB"
+        val /= 1024.0
+        if val < 1024.0 or unit == "TB":
+            return f"{val:.1f} {unit}"
+    return f"{val:.1f} PB"
 
 
 class ArchiveTreeWidgetItem(QTreeWidgetItem):
@@ -100,7 +194,7 @@ class ArchiveTreeWidgetItem(QTreeWidgetItem):
 
 
 class ArchiveInspectorPanel(BaseViewerPanel):
-    """Panel displaying archive manifest, compression ratios, and directory structure."""
+    """Panel displaying archive manifest, hierarchical tree view, safe preview, and extraction."""
 
     SUPPORTED_EXTENSIONS = LISTABLE_EXTENSIONS
     #: Archives up to this size are listed synchronously; larger ones (and
@@ -108,20 +202,50 @@ class ArchiveInspectorPanel(BaseViewerPanel):
     SYNC_LIST_LIMIT: int = 1024 * 1024
     #: Most entries shown for one archive.
     MAX_ENTRIES: int = MAX_LISTED_ENTRIES
+    #: Maximum single-member size allowed for in-archive preview.
+    MAX_PREVIEW_MEMBER_BYTES: int = MAX_PREVIEW_MEMBER_BYTES
 
     CAPABILITIES = ViewerCapabilities.SEARCH
+
+    #: Emitted with ``vfs://{abs_path}/`` when user clicks "Browse in Panel".
+    browse_archive_requested = Signal(str)
+    #: Emitted with the extracted temp path when an in-archive preview opens.
+    preview_opened = Signal(str)
+    #: Emitted with ``(extracted_count, dest_dir)`` when extraction completes.
+    extraction_finished = Signal(int, str)
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("ArchiveInspectorPanel")
 
+        self.filepath: str = ""
         self._entries: list[tuple[str, int, int, str, str, bool]] = []
+        self._encrypted_names: set[str] = set()
         self._all_items: list[QTreeWidgetItem] = []
         self._truncated: bool = False
+        self._tree_mode: bool = False
+        self._archive_file_size: int = 0
+        self._archive_ext: str = ""
+
+        # Session password cache (cleared on load of different archive or cleanup)
+        self._password: Optional[str] = None
+        self._needs_password_for_listing: bool = False
+
+        # Background listing state
         self._listing_generation: int = 0
         self._listing_cancel: Optional[threading.Event] = None
-        # Signal objects of running jobs, kept alive until they report back.
         self._listing_signals: dict[int, QObject] = {}
+
+        # Background extraction state
+        self._extract_generation: int = 0
+        self._extract_cancel: Optional[threading.Event] = None
+        self._extract_signals: dict[int, QObject] = {}
+        self._pending_extract_request: Optional[tuple[str, Optional[list[str]]]] = None
+
+        # Managed preview temp dirs & child preview windows
+        self._preview_temp_dirs: list[str] = []
+        self._preview_dialogs: list[QWidget] = []
+
         self._summary_stats: Optional[tuple[int, int, int, int]] = None
         self._updating_theme: bool = False
         self._theme_connected: bool = False
@@ -169,6 +293,9 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self.summary_stats_label.setStyleSheet(
                 f"color: {stats_fg}; font-size: {font_px('body')}px; font-weight: 500; background: transparent;"
             )
+            self.action_status_label.setStyleSheet(
+                f"color: {stats_fg}; font-size: {font_px('footnote')}px; background: transparent;"
+            )
         finally:
             self._updating_theme = False
 
@@ -206,22 +333,33 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
-        # 1. Error Banner
+        # 1. Error Banner (with optional Enter Password button for encrypted headers)
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("ArchiveErrorBanner")
         eb_layout = QHBoxLayout(self.error_banner)
         eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
-        eb_layout.addWidget(self.error_label)
+        self.error_label.setWordWrap(True)
+        eb_layout.addWidget(self.error_label, 1)
+
+        self.btn_enter_password = QPushButton(tr("Enter Password…"), self.error_banner)
+        self.btn_enter_password.setObjectName("ArchivePasswordButton")
+        self.btn_enter_password.hide()
+        eb_layout.addWidget(self.btn_enter_password)
+
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
-        # 2. Summary Card Header
+        # 2. Summary Card Header + Action Toolbar Row
         self.summary_card = QFrame(self)
         self.summary_card.setObjectName("ArchiveSummaryCard")
-        sc_layout = QHBoxLayout(self.summary_card)
-        sc_layout.setContentsMargins(*insets("lg", "md"))
-        sc_layout.setSpacing(space("xl"))
+        card_vbox = QVBoxLayout(self.summary_card)
+        card_vbox.setContentsMargins(*insets("lg", "sm"))
+        card_vbox.setSpacing(space("sm"))
+
+        sc_layout = QHBoxLayout()
+        sc_layout.setContentsMargins(0, 0, 0, 0)
+        sc_layout.setSpacing(space("lg"))
 
         self.format_badge = QLabel(self.summary_card)
         sc_layout.addWidget(self.format_badge)
@@ -237,10 +375,45 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.filter_edit.setClearButtonEnabled(True)
         self.filter_edit.setMaximumWidth(260)
         sc_layout.addWidget(self.filter_edit)
+        card_vbox.addLayout(sc_layout)
+
+        # Action toolbar row
+        actions_layout = QHBoxLayout()
+        actions_layout.setContentsMargins(0, 0, 0, 0)
+        actions_layout.setSpacing(space("sm"))
+
+        self.btn_view_mode = QPushButton(tr("Tree View"), self.summary_card)
+        self.btn_view_mode.setObjectName("ArchiveViewModeButton")
+        self.btn_view_mode.setCheckable(True)
+        self.btn_view_mode.setChecked(False)
+        actions_layout.addWidget(self.btn_view_mode)
+
+        self.btn_preview = QPushButton(tr("Preview"), self.summary_card)
+        self.btn_preview.setObjectName("ArchivePreviewButton")
+        actions_layout.addWidget(self.btn_preview)
+
+        self.btn_extract_selected = QPushButton(tr("Extract Selected…"), self.summary_card)
+        self.btn_extract_selected.setObjectName("ArchiveExtractSelectedButton")
+        actions_layout.addWidget(self.btn_extract_selected)
+
+        self.btn_extract_all = QPushButton(tr("Extract All…"), self.summary_card)
+        self.btn_extract_all.setObjectName("ArchiveExtractAllButton")
+        actions_layout.addWidget(self.btn_extract_all)
+
+        self.btn_browse_vfs = QPushButton(tr("Browse in Panel"), self.summary_card)
+        self.btn_browse_vfs.setObjectName("ArchiveBrowseVfsButton")
+        actions_layout.addWidget(self.btn_browse_vfs)
+
+        actions_layout.addStretch(1)
+
+        self.action_status_label = QLabel("", self.summary_card)
+        self.action_status_label.setObjectName("ArchiveActionStatusLabel")
+        actions_layout.addWidget(self.action_status_label)
+        card_vbox.addLayout(actions_layout)
 
         layout.addWidget(self.summary_card)
 
-        # 3. File List Tree Widget
+        # 3. File List / Hierarchical Tree Widget
         self.tree = QTreeWidget(self)
         self.tree.setHeaderLabels([
             tr("Name"),
@@ -252,6 +425,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         ])
         self.tree.setAlternatingRowColors(True)
         self.tree.setSortingEnabled(True)
+        self.tree.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        self.tree.setRootIsDecorated(False)
 
         header = self.tree.header()
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
@@ -277,29 +452,421 @@ class ArchiveInspectorPanel(BaseViewerPanel):
     def _connect_signals(self) -> None:
         self.filter_edit.textChanged.connect(self._apply_filter)
         self.tree.customContextMenuRequested.connect(self._show_context_menu)
+        self.tree.itemDoubleClicked.connect(self._on_item_double_clicked)
+        self.btn_view_mode.toggled.connect(self.set_view_mode)
+        self.btn_preview.clicked.connect(self.preview_selected_member)
+        self.btn_extract_selected.clicked.connect(self.extract_selected_dialog)
+        self.btn_extract_all.clicked.connect(self.extract_all_dialog)
+        self.btn_browse_vfs.clicked.connect(self.request_browse_in_panel)
+        self.btn_enter_password.clicked.connect(self.request_password_and_reload)
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
         self._connect_theme_signal()
+
+    # ------------------------------------------------------------------
+    # View mode (Tree vs Flat)
+    # ------------------------------------------------------------------
+
+    @property
+    def is_tree_mode(self) -> bool:
+        return self._tree_mode
+
+    def set_view_mode(self, tree_mode: bool) -> None:
+        """Toggle between hierarchical Tree View (True) and Flat List View (False)."""
+        tree_mode = bool(tree_mode)
+        if self._tree_mode == tree_mode:
+            return
+        self._tree_mode = tree_mode
+        self.btn_view_mode.blockSignals(True)
+        try:
+            self.btn_view_mode.setChecked(tree_mode)
+        finally:
+            self.btn_view_mode.blockSignals(False)
+        self._update_view_mode_button_text()
+        self.tree.setRootIsDecorated(tree_mode)
+        if self._entries:
+            self._rebuild_tree_view()
+            self._apply_filter()
+
+    def _update_view_mode_button_text(self) -> None:
+        if self._tree_mode:
+            self.btn_view_mode.setText(tr("Flat List"))
+            self.btn_view_mode.setToolTip(tr("Switch to flat file list view"))
+        else:
+            self.btn_view_mode.setText(tr("Tree View"))
+            self.btn_view_mode.setToolTip(tr("Switch to hierarchical directory tree view"))
+
+    # ------------------------------------------------------------------
+    # Search / Filter
+    # ------------------------------------------------------------------
 
     def show_search_bar(self) -> None:
         self.filter_edit.setFocus()
         self.filter_edit.selectAll()
 
-    def _show_context_menu(self, pos) -> None:
-        item = self.tree.itemAt(pos)
-        if not item:
+    def _apply_filter(self) -> None:
+        query = self.filter_edit.text().strip().lower()
+        if not self._tree_mode:
+            for item in self._all_items:
+                name = str(item.data(0, ROLE_FULL_PATH) or "").lower()
+                item.setHidden(bool(query and query not in name))
             return
 
-        menu = QMenu(self)
-        name = item.data(0, Qt.ItemDataRole.UserRole) or item.text(0)
-        action_copy_name = QAction(tr("Copy Name"), menu)
-        action_copy_name.triggered.connect(lambda: self._copy_to_clipboard(str(name)))
-        menu.addAction(action_copy_name)
+        def _filter_node(item: QTreeWidgetItem) -> bool:
+            full_path = str(item.data(0, ROLE_FULL_PATH) or "").lower()
+            own_match = (not query) or (query in full_path)
+            child_match = False
+            for i in range(item.childCount()):
+                if _filter_node(item.child(i)):
+                    child_match = True
+            visible = own_match or child_match
+            item.setHidden(not visible)
+            if query and child_match:
+                item.setExpanded(True)
+            return visible
 
-        size_text = item.text(1)
-        if size_text and size_text != "-":
-            action_copy_size = QAction(safe_tr("Copy Size (%s)", size_text), menu)
-            action_copy_size.triggered.connect(lambda: self._copy_to_clipboard(size_text))
-            menu.addAction(action_copy_size)
+        for i in range(self.tree.topLevelItemCount()):
+            _filter_node(self.tree.topLevelItem(i))
+
+    # ------------------------------------------------------------------
+    # Password prompt & session cache
+    # ------------------------------------------------------------------
+
+    @property
+    def session_password(self) -> Optional[str]:
+        return self._password
+
+    def prompt_for_password(self, reason: str = "") -> Optional[str]:
+        """Ask the user for an archive password using QInputDialog in Password echo mode."""
+        prompt_text = reason or tr("Enter password for archive:")
+        pwd, ok = QInputDialog.getText(
+            self,
+            tr("Archive Password"),
+            prompt_text,
+            QLineEdit.EchoMode.Password,
+            "",
+        )
+        if not ok or not pwd:
+            return None
+        self._password = pwd
+        return pwd
+
+    def request_password_and_reload(self) -> bool:
+        """Prompt for a password and reload the current archive."""
+        if not self.filepath:
+            return False
+        pwd = self.prompt_for_password(
+            safe_tr("Enter password to open '%s':", os.path.basename(self.filepath))
+        )
+        if not pwd:
+            return False
+        self.load(self.filepath, _preserve_password=True)
+        return True
+
+    # ------------------------------------------------------------------
+    # Safe single-file in-archive preview
+    # ------------------------------------------------------------------
+
+    def _selected_member_names(self) -> list[str]:
+        names: list[str] = []
+        for item in self.tree.selectedItems():
+            full_path = item.data(0, ROLE_FULL_PATH)
+            if isinstance(full_path, str) and full_path:
+                names.append(full_path)
+        return names
+
+    def _on_item_double_clicked(self, item: QTreeWidgetItem, _column: int) -> None:
+        if not item:
+            return
+        is_dir = bool(item.data(0, ROLE_IS_DIR))
+        if is_dir:
+            return
+        member_name = item.data(0, ROLE_FULL_PATH)
+        if isinstance(member_name, str) and member_name:
+            self.preview_member(member_name)
+
+    def preview_selected_member(self) -> Optional[str]:
+        """Preview the currently selected file member in a safe UniversalViewerDialog."""
+        item = self.tree.currentItem()
+        if item is None:
+            selected = self.tree.selectedItems()
+            item = selected[0] if selected else None
+        if item is None or bool(item.data(0, ROLE_IS_DIR)):
+            return None
+        member_name = item.data(0, ROLE_FULL_PATH)
+        if not isinstance(member_name, str) or not member_name:
+            return None
+        return self.preview_member(member_name)
+
+    def preview_member(self, member_name: str, *, open_dialog: bool = True) -> Optional[str]:
+        """Safely extract *member_name* (with Zip-Slip & size cap checks) and preview it.
+
+        Returns the extracted file path on success, or ``None`` if rejected/cancelled.
+        """
+        if not self.filepath or not member_name:
+            return None
+
+        self.error_banner.hide()
+        self.btn_enter_password.hide()
+
+        attempt_pwd = self._password
+        for attempt in range(2):
+            try:
+                temp_dir, extracted_path = extract_member_for_preview(
+                    self.filepath,
+                    member_name,
+                    password=attempt_pwd,
+                    max_bytes=self.MAX_PREVIEW_MEMBER_BYTES,
+                )
+            except ArchivePasswordRequired:
+                if attempt > 0:
+                    self._show_error(tr("Password is required to preview this encrypted file."))
+                    return None
+                attempt_pwd = self.prompt_for_password(
+                    safe_tr("Enter password to preview '%s':", os.path.basename(member_name))
+                )
+                if not attempt_pwd:
+                    return None
+                continue
+            except ArchiveWrongPassword:
+                self._password = None
+                if attempt > 0:
+                    self._show_error(tr("Incorrect password for encrypted archive member."))
+                    return None
+                attempt_pwd = self.prompt_for_password(
+                    safe_tr("Incorrect password. Enter password for '%s':", os.path.basename(member_name))
+                )
+                if not attempt_pwd:
+                    self._show_error(tr("Incorrect password for encrypted archive member."))
+                    return None
+                continue
+            except UnsafeArchivePathError as exc:
+                _log.warning("Rejected unsafe archive path %r: %s", member_name, exc)
+                self._show_error(safe_tr("Blocked unsafe archive path: %s", member_name))
+                return None
+            except ArchivePreviewTooLargeError:
+                limit_str = _format_size(self.MAX_PREVIEW_MEMBER_BYTES)
+                self._show_error(
+                    safe_tr("Cannot preview '%s': exceeds %s preview limit. Extract the file instead.",
+                            os.path.basename(member_name), limit_str)
+                )
+                return None
+            except Exception as exc:
+                _log.warning("Failed to extract preview for %r: %s", member_name, exc)
+                self._show_error(safe_tr("Could not preview file: %s", str(exc)))
+                return None
+
+            self._preview_temp_dirs.append(temp_dir)
+            if open_dialog:
+                self._open_preview_dialog(extracted_path, temp_dir)
+            self.preview_opened.emit(extracted_path)
+            return extracted_path
+        return None
+
+    def _open_preview_dialog(self, extracted_path: str, temp_dir: str) -> None:
+        from .dialog import UniversalViewerDialog
+
+        dlg = UniversalViewerDialog(extracted_path, parent=self.window())
+        self._preview_dialogs.append(dlg)
+
+        def _on_preview_closed() -> None:
+            if dlg in self._preview_dialogs:
+                self._preview_dialogs.remove(dlg)
+            self._remove_preview_temp_dir(temp_dir)
+
+        dlg.closed.connect(_on_preview_closed, Qt.ConnectionType.SingleShotConnection)
+        dlg.show()
+        dlg.raise_()
+        dlg.activateWindow()
+
+    def _remove_preview_temp_dir(self, temp_dir: str) -> None:
+        if temp_dir in self._preview_temp_dirs:
+            self._preview_temp_dirs.remove(temp_dir)
+        shutil.rmtree(temp_dir, ignore_errors=True)
+
+    def _cleanup_preview_resources(self) -> None:
+        for dlg in list(self._preview_dialogs):
+            try:
+                dlg.close()
+            except RuntimeError:
+                pass
+        self._preview_dialogs.clear()
+        for temp_dir in list(self._preview_temp_dirs):
+            shutil.rmtree(temp_dir, ignore_errors=True)
+        self._preview_temp_dirs.clear()
+
+    # ------------------------------------------------------------------
+    # Extract Selected / Extract All
+    # ------------------------------------------------------------------
+
+    @property
+    def is_extracting(self) -> bool:
+        return self._extract_cancel is not None and not self._extract_cancel.is_set()
+
+    def _cancel_extraction(self) -> None:
+        if self._extract_cancel is not None:
+            self._extract_cancel.set()
+            self._extract_cancel = None
+        self._extract_generation += 1
+
+    def extract_selected_dialog(self) -> None:
+        selected = self._selected_member_names()
+        if not selected:
+            return
+        dest = QFileDialog.getExistingDirectory(
+            self,
+            tr("Extract Selected Items To…"),
+            os.path.dirname(self.filepath) if self.filepath else "",
+        )
+        if dest:
+            self.extract_to_directory(dest, member_names=selected)
+
+    def extract_all_dialog(self) -> None:
+        if not self.filepath:
+            return
+        dest = QFileDialog.getExistingDirectory(
+            self,
+            tr("Extract All Files To…"),
+            os.path.dirname(self.filepath) if self.filepath else "",
+        )
+        if dest:
+            self.extract_to_directory(dest, member_names=None)
+
+    def extract_to_directory(
+        self,
+        dest_dir: str,
+        member_names: Optional[Sequence[str]] = None,
+    ) -> None:
+        """Run safe background extraction of *member_names* (or all entries) into *dest_dir*."""
+        if not self.filepath or not dest_dir:
+            return
+        self._cancel_extraction()
+        self.error_banner.hide()
+        self.btn_enter_password.hide()
+
+        self._extract_generation += 1
+        gen = self._extract_generation
+        cancel_ev = threading.Event()
+        self._extract_cancel = cancel_ev
+        self._pending_extract_request = (
+            dest_dir,
+            list(member_names) if member_names is not None else None,
+        )
+
+        job = _ExtractRunnable(
+            self.filepath,
+            dest_dir,
+            member_names,
+            gen,
+            cancel_ev,
+            password=self._password,
+        )
+        self._extract_signals[gen] = job.signals
+        job.signals.progress.connect(self._on_extract_progress, Qt.ConnectionType.QueuedConnection)
+        job.signals.finished.connect(self._on_extract_finished, Qt.ConnectionType.QueuedConnection)
+        job.signals.failed.connect(self._on_extract_failed, Qt.ConnectionType.QueuedConnection)
+
+        self.action_status_label.setText(tr("Extracting…"))
+        QThreadPool.globalInstance().start(job)
+
+    def _on_extract_progress(self, generation: int, done: int, total: int, _name: str) -> None:
+        if generation != self._extract_generation:
+            return
+        self.action_status_label.setText(safe_tr("Extracting %d/%d…", done, total))
+
+    def _on_extract_finished(self, generation: int, count: int, dest_dir: str) -> None:
+        self._extract_signals.pop(generation, None)
+        if generation != self._extract_generation:
+            return
+        self._extract_cancel = None
+        self._pending_extract_request = None
+        self.action_status_label.setText(safe_tr("Extracted %d items", count))
+        self.extraction_finished.emit(count, dest_dir)
+
+    def _on_extract_failed(self, generation: int, message: str, needs_password: bool) -> None:
+        self._extract_signals.pop(generation, None)
+        if generation != self._extract_generation:
+            return
+        self._extract_cancel = None
+        pending = self._pending_extract_request
+        self._pending_extract_request = None
+        self.action_status_label.setText("")
+
+        if needs_password and pending is not None:
+            self._password = None
+            pwd = self.prompt_for_password(
+                safe_tr("Enter password to extract from '%s':", os.path.basename(self.filepath))
+            )
+            if pwd:
+                dest_dir, member_names = pending
+                self.extract_to_directory(dest_dir, member_names=member_names)
+                return
+
+        self._show_error(safe_tr("Extraction failed: %s", message))
+
+    # ------------------------------------------------------------------
+    # Browse in Panel (vfs://)
+    # ------------------------------------------------------------------
+
+    def get_vfs_uri(self) -> Optional[str]:
+        if not self.filepath:
+            return None
+        uri = archive_vfs_uri(self.filepath)
+        if uri:
+            return uri
+        return f"vfs://{os.path.abspath(self.filepath)}/"
+
+    def request_browse_in_panel(self) -> Optional[str]:
+        """Emit ``browse_archive_requested`` with the archive's ``vfs://`` URI."""
+        uri = self.get_vfs_uri()
+        if uri:
+            self.browse_archive_requested.emit(uri)
+        return uri
+
+    # ------------------------------------------------------------------
+    # Context Menu & Clipboard
+    # ------------------------------------------------------------------
+
+    def _show_context_menu(self, pos) -> None:
+        item = self.tree.itemAt(pos)
+        menu = QMenu(self)
+
+        if item is not None:
+            is_dir = bool(item.data(0, ROLE_IS_DIR))
+            full_path = str(item.data(0, ROLE_FULL_PATH) or item.text(0))
+
+            if not is_dir:
+                action_preview = QAction(tr("Preview File"), menu)
+                action_preview.triggered.connect(lambda: self.preview_member(full_path))
+                menu.addAction(action_preview)
+
+            action_extract_sel = QAction(
+                tr("Extract Folder…") if is_dir else tr("Extract Selected…"),
+                menu,
+            )
+            action_extract_sel.triggered.connect(self.extract_selected_dialog)
+            menu.addAction(action_extract_sel)
+
+            menu.addSeparator()
+
+            action_copy_name = QAction(tr("Copy Name"), menu)
+            action_copy_name.triggered.connect(lambda: self._copy_to_clipboard(full_path))
+            menu.addAction(action_copy_name)
+
+            size_text = item.text(1)
+            if size_text and size_text != "-":
+                action_copy_size = QAction(safe_tr("Copy Size (%s)", size_text), menu)
+                action_copy_size.triggered.connect(lambda: self._copy_to_clipboard(size_text))
+                menu.addAction(action_copy_size)
+
+            menu.addSeparator()
+
+        action_extract_all = QAction(tr("Extract All…"), menu)
+        action_extract_all.triggered.connect(self.extract_all_dialog)
+        menu.addAction(action_extract_all)
+
+        action_browse = QAction(tr("Browse in Panel (vfs://)"), menu)
+        action_browse.triggered.connect(self.request_browse_in_panel)
+        menu.addAction(action_browse)
 
         menu.exec(self.tree.viewport().mapToGlobal(pos))
 
@@ -309,18 +876,31 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             if clipboard:
                 clipboard.setText(text)
 
-    def _show_error(self, message: str) -> None:
+    def _show_error(self, message: str, *, show_password_button: bool = False) -> None:
         self.error_label.setText(message)
+        self.btn_enter_password.setVisible(show_password_button)
         self.error_banner.show()
 
-    def load(self, filepath: str) -> None:
+    # ------------------------------------------------------------------
+    # Loading & Listing
+    # ------------------------------------------------------------------
+
+    def load(self, filepath: str, *, _preserve_password: bool = False) -> None:
         self._connect_theme_signal()
         self._cancel_listing()
+        self._cancel_extraction()
+        if not _preserve_password or filepath != self.filepath:
+            self._password = None
+        self._needs_password_for_listing = False
+
         self.filepath = filepath
         self._is_loaded = True
         self.error_banner.hide()
+        self.btn_enter_password.hide()
+        self.action_status_label.setText("")
         self.tree.clear()
         self._entries.clear()
+        self._encrypted_names.clear()
         self._all_items.clear()
         self._summary_stats = None
         self._truncated = False
@@ -342,13 +922,19 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             return
 
         ext = os.path.splitext(filepath)[1].lower()
+        self._archive_file_size = st.st_size
+        self._archive_ext = ext
         self.format_badge.setText(ext.upper().replace(".", "") or "-")
+
         if st.st_size <= self.SYNC_LIST_LIMIT:
             # Small archives list instantly; no "reading" flicker.
             try:
-                listing = list_archive(filepath, max_entries=self.MAX_ENTRIES)
+                listing = list_archive(filepath, max_entries=self.MAX_ENTRIES, password=self._password)
+            except ArchivePasswordError as exc:
+                self._on_listing_failed(self._listing_generation, filepath, str(exc), needs_password=True)
+                return
             except Exception as exc:
-                self._on_listing_failed(self._listing_generation, filepath, str(exc))
+                self._on_listing_failed(self._listing_generation, filepath, str(exc), needs_password=False)
                 return
             self._show_listing(listing, st.st_size, ext)
             return
@@ -357,13 +943,21 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         generation = self._listing_generation
         cancel_flag = threading.Event()
         self._listing_cancel = cancel_flag
-        job = _ListingRunnable(filepath, generation, cancel_flag, self.MAX_ENTRIES)
+        job = _ListingRunnable(
+            filepath,
+            generation,
+            cancel_flag,
+            self.MAX_ENTRIES,
+            password=self._password,
+        )
         job.signals.finished.connect(
             lambda gen, listing, size=st.st_size, ext=ext: self._on_listing_finished(gen, listing, size, ext),
             Qt.ConnectionType.QueuedConnection,
         )
         job.signals.failed.connect(
-            lambda gen, message, path=filepath: self._on_listing_failed(gen, path, message),
+            lambda gen, message, needs_pwd, path=filepath: self._on_listing_failed(
+                gen, path, message, needs_password=needs_pwd
+            ),
             Qt.ConnectionType.QueuedConnection,
         )
         self._listing_signals[generation] = job.signals
@@ -388,7 +982,14 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._listing_cancel = None
         self._show_listing(listing, size, ext)
 
-    def _on_listing_failed(self, generation: int, filepath: str, message: str) -> None:
+    def _on_listing_failed(
+        self,
+        generation: int,
+        filepath: str,
+        message: str,
+        *,
+        needs_password: bool = False,
+    ) -> None:
         self._listing_signals.pop(generation, None)
         if generation != self._listing_generation:
             return
@@ -396,35 +997,65 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         _log.warning("Failed to inspect archive %s: %s", filepath, message)
         self.summary_stats_label.setText("")
         self._summary_stats = None
-        self._show_error(safe_tr("Could not read archive: %s", message))
+        self._needs_password_for_listing = needs_password
+        if needs_password:
+            self._password = None
+            self._show_error(safe_tr("Could not read archive: %s", message), show_password_button=True)
+            # Only auto-prompt when interactively visible; hidden loads keep banner non-blocking.
+            if self.isVisible():
+                self.request_password_and_reload()
+        else:
+            self._show_error(safe_tr("Could not read archive: %s", message))
 
     def _show_listing(self, listing: ArchiveListing, size: int, ext: str) -> None:
         self._entries = list(listing.entries)
+        self._encrypted_names = set(listing.encrypted_names)
         self._truncated = listing.truncated
-        self._populate_tree(size, ext)
+        self._archive_file_size = size
+        self._archive_ext = ext
+        self._rebuild_tree_view()
+        self._apply_filter()
         if listing.truncated:
             self._show_error(safe_tr("Showing the first %d entries only.", self.MAX_ENTRIES))
 
-    def _populate_tree(self, archive_file_size: int, ext: str) -> None:
+    def _rebuild_tree_view(self) -> None:
+        self.tree.clear()
+        self._all_items.clear()
+        self.format_badge.setText(self._archive_ext.upper().replace(".", ""))
+
         total_uncompressed = 0
         total_files = 0
         total_dirs = 0
-
-        self.format_badge.setText(ext.upper().replace(".", ""))
+        for _name, size, _packed, _dt, _crc_mode, is_dir in self._entries:
+            if is_dir:
+                total_dirs += 1
+            else:
+                total_files += 1
+                total_uncompressed += size
 
         self.tree.setSortingEnabled(False)
         self.tree.setUpdatesEnabled(False)
+        try:
+            if self._tree_mode:
+                self._populate_hierarchical_tree()
+            else:
+                self._populate_flat_list()
+        finally:
+            self.tree.setUpdatesEnabled(True)
+            self.tree.setSortingEnabled(True)
 
+        self._summary_stats = (total_files, total_dirs, total_uncompressed, self._archive_file_size)
+        self._update_summary_stats()
+
+    def _populate_flat_list(self) -> None:
         for name, size, packed, dt, crc_mode, is_dir in self._entries:
             pct = 0.0
+            is_encrypted = (name in self._encrypted_names) or ("🔒" in crc_mode)
             if is_dir:
-                total_dirs += 1
                 ratio_str = "-"
                 size_str = "-"
                 packed_str = "-"
             else:
-                total_files += 1
-                total_uncompressed += size
                 size_str = _format_size(size)
                 packed_str = _format_size(packed)
                 if size > 0:
@@ -433,7 +1064,13 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                 else:
                     ratio_str = "0%"
 
-            display_name = f"📁 {name}" if is_dir else f"📄 {name}"
+            if is_dir:
+                display_name = f"📁 {name}"
+            elif is_encrypted:
+                display_name = f"🔒 {name}"
+            else:
+                display_name = f"📄 {name}"
+
             item = ArchiveTreeWidgetItem([
                 display_name,
                 size_str,
@@ -442,11 +1079,12 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                 dt,
                 crc_mode,
             ])
-            # Right-align numeric columns
             item.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             item.setTextAlignment(2, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             item.setTextAlignment(3, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            item.setData(0, Qt.ItemDataRole.UserRole, name)
+            item.setData(0, ROLE_FULL_PATH, name)
+            item.setData(0, ROLE_IS_DIR, is_dir)
+            item.setData(0, ROLE_ENCRYPTED, is_encrypted)
             item.setData(1, Qt.ItemDataRole.UserRole, size if not is_dir else -1)
             item.setData(2, Qt.ItemDataRole.UserRole, packed if not is_dir else -1)
             item.setData(3, Qt.ItemDataRole.UserRole, pct if not is_dir else -1.0)
@@ -454,11 +1092,66 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self.tree.addTopLevelItem(item)
             self._all_items.append(item)
 
-        self.tree.setUpdatesEnabled(True)
-        self.tree.setSortingEnabled(True)
+    def _populate_hierarchical_tree(self) -> None:
+        root_node = build_archive_tree(self._entries, self._encrypted_names)
 
-        self._summary_stats = (total_files, total_dirs, total_uncompressed, archive_file_size)
-        self._update_summary_stats()
+        def _make_item(node: ArchiveTreeNode) -> ArchiveTreeWidgetItem:
+            if node.is_dir:
+                size_val = node.total_size
+                packed_val = node.total_packed
+                if size_val > 0:
+                    pct = max(0.0, min(100.0, (1.0 - (packed_val / size_val)) * 100.0))
+                    ratio_str = f"{pct:.1f}%"
+                else:
+                    pct = 0.0
+                    ratio_str = "-"
+                count_suffix = safe_tr("(%d files)", node.file_count)
+                display_name = f"📁 {node.name} {count_suffix}"
+                item = ArchiveTreeWidgetItem([
+                    display_name,
+                    _format_size(size_val),
+                    _format_size(packed_val),
+                    ratio_str,
+                    node.modified,
+                    node.crc_mode,
+                ])
+                item.setData(0, ROLE_ITEM_COUNT, node.file_count)
+            else:
+                size_val = node.size
+                packed_val = node.packed
+                if size_val > 0:
+                    pct = max(0.0, min(100.0, (1.0 - (packed_val / size_val)) * 100.0))
+                    ratio_str = f"{pct:.1f}%"
+                else:
+                    pct = 0.0
+                    ratio_str = "0%"
+                display_name = f"🔒 {node.name}" if node.encrypted else f"📄 {node.name}"
+                item = ArchiveTreeWidgetItem([
+                    display_name,
+                    _format_size(size_val),
+                    _format_size(packed_val),
+                    ratio_str,
+                    node.modified,
+                    node.crc_mode,
+                ])
+
+            item.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            item.setTextAlignment(2, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            item.setTextAlignment(3, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            item.setData(0, ROLE_FULL_PATH, node.full_path)
+            item.setData(0, ROLE_IS_DIR, node.is_dir)
+            item.setData(0, ROLE_ENCRYPTED, node.encrypted)
+            item.setData(1, Qt.ItemDataRole.UserRole, size_val)
+            item.setData(2, Qt.ItemDataRole.UserRole, packed_val)
+            item.setData(3, Qt.ItemDataRole.UserRole, pct)
+
+            self._all_items.append(item)
+            for child in node.sorted_children():
+                item.addChild(_make_item(child))
+            return item
+
+        for child in root_node.sorted_children():
+            self.tree.addTopLevelItem(_make_item(child))
 
     def _update_summary_stats(self) -> None:
         if self._summary_stats is None:
@@ -482,27 +1175,33 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             )
         )
 
-    def _apply_filter(self) -> None:
-        query = self.filter_edit.text().strip().lower()
-        for item in self._all_items:
-            name = str(item.data(0, Qt.ItemDataRole.UserRole) or "").lower()
-            item.setHidden(bool(query and query not in name))
-
     def cleanup(self) -> None:
         super().cleanup()
         self._cancel_listing()
+        self._cancel_extraction()
+        self._cleanup_preview_resources()
         self._disconnect_theme_signal()
+        self._password = None
+        self._needs_password_for_listing = False
         self.filter_edit.clear()
         self.tree.clear()
         self._entries.clear()
+        self._encrypted_names.clear()
         self._all_items.clear()
         self._summary_stats = None
         self.summary_stats_label.setText("")
+        self.action_status_label.setText("")
         self.format_badge.setText("")
 
     def retranslate_ui(self) -> None:
         filter_holder = tr("Filter files (⌘F)...") if sys.platform == "darwin" else tr("Filter files (Ctrl+F)...")
         self.filter_edit.setPlaceholderText(filter_holder)
+        self.btn_enter_password.setText(tr("Enter Password…"))
+        self._update_view_mode_button_text()
+        self.btn_preview.setText(tr("Preview"))
+        self.btn_extract_selected.setText(tr("Extract Selected…"))
+        self.btn_extract_all.setText(tr("Extract All…"))
+        self.btn_browse_vfs.setText(tr("Browse in Panel"))
         self.tree.setHeaderLabels([
             tr("Name"),
             tr("Size"),
@@ -511,4 +1210,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             tr("Modified"),
             tr("CRC / Mode"),
         ])
+        if self._tree_mode and self._entries:
+            self._rebuild_tree_view()
+            self._apply_filter()
         self._update_summary_stats()

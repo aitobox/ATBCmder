@@ -82,6 +82,7 @@ class UniversalViewerDialog(QMainWindow):
     """
 
     closed = Signal()
+    browse_archive_requested = Signal(str)
 
     def __init__(
         self,
@@ -380,6 +381,25 @@ class UniversalViewerDialog(QMainWindow):
     def _connect_panel(self, panel: BaseViewerPanel) -> None:
         panel.request_next_file.connect(self.navigate_next_file)
         panel.chrome_visibility_requested.connect(self._on_chrome_visibility_requested)
+        browse_sig = getattr(panel, "browse_archive_requested", None)
+        if browse_sig is not None:
+            browse_sig.connect(self._on_browse_archive_requested)
+
+    def _on_browse_archive_requested(self, vfs_uri: str) -> None:
+        """Forward archive VFS navigation to the parent MainWindow's active panel if available."""
+        self.browse_archive_requested.emit(vfs_uri)
+        owner = self.parent()
+        active_panel = getattr(owner, "active_panel", None) if owner is not None else None
+        if active_panel is None:
+            return
+        current_model = active_panel.current_model() if callable(getattr(active_panel, "current_model", None)) else None
+        if current_model is not None and callable(getattr(current_model, "navigate_to", None)):
+            current_model.navigate_to(vfs_uri)
+            if callable(getattr(owner, "raise_", None)):
+                owner.raise_()
+                owner.activateWindow()
+        elif callable(getattr(active_panel, "navigate_to", None)):
+            active_panel.navigate_to(vfs_uri)
 
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
         """Instantiate the viewer panel for the current file (*ext* kept for overrides)."""

@@ -2,9 +2,9 @@
 
 ``list_archive`` reads the member table of zip/jar/whl/apk, tar (plain or
 gz/bz2/xz compressed), single-stream .gz/.bz2/.xz/.lzma, 7z and rar files.  It
-checks a cancellation callback between members, stops after ``max_entries``
-and reports the true uncompressed size of single-stream files (bz2/xz/lzma
-have no size trailer, so they are streamed through the decompressor).
+checks a cancellation callback between members, stops after ``max_entries``,
+detects encrypted members (ZIP, 7z, RAR), supports optional passwords for
+encrypted headers, and reports the true uncompressed size of single-stream files.
 """
 from __future__ import annotations
 
@@ -17,9 +17,15 @@ import struct
 import tarfile
 import zipfile
 from dataclasses import dataclass, field
-from typing import BinaryIO, Callable
+from typing import BinaryIO, Callable, Optional
 
-from atbcmder.core.archive_drivers import decode_tar_filename, decode_zip_filename, get_driver
+from atbcmder.core.archive_drivers import (
+    ArchivePasswordRequired,
+    ArchiveWrongPassword,
+    decode_tar_filename,
+    decode_zip_filename,
+    get_driver,
+)
 
 #: (name, size, packed, modified, crc_or_mode, is_dir)
 Entry = tuple[str, int, int, str, str, bool]
@@ -43,6 +49,7 @@ class ListingCancelled(Exception):
 class ArchiveListing:
     entries: list[Entry] = field(default_factory=list)
     truncated: bool = False
+    encrypted_names: set[str] = field(default_factory=set)
 
 
 def _stamp(ts: float) -> str:
@@ -58,7 +65,7 @@ class _Collector:
         self.max_entries = max_entries
         self.listing = ArchiveListing()
 
-    def add(self, entry: Entry) -> bool:
+    def add(self, entry: Entry, *, encrypted: bool = False) -> bool:
         """Append *entry*; return False once the cap is reached."""
         if self.cancelled():
             raise ListingCancelled
@@ -66,6 +73,8 @@ class _Collector:
             self.listing.truncated = True
             return False
         self.listing.entries.append(entry)
+        if encrypted:
+            self.listing.encrypted_names.add(entry[0])
         return True
 
 
@@ -77,8 +86,12 @@ def _list_zip(path: str, out: _Collector) -> None:
             except (ValueError, TypeError):
                 dt = "-"
             crc = f"{info.CRC:08X}" if info.CRC else "-"
-            if not out.add((decode_zip_filename(info), info.file_size, info.compress_size,
-                            dt, crc, info.is_dir())):
+            is_dir = info.is_dir()
+            encrypted = bool(info.flag_bits & 0x1) and not is_dir
+            if encrypted:
+                crc = f"🔒 {crc}"
+            name = decode_zip_filename(info)
+            if not out.add((name, info.file_size, info.compress_size, dt, crc, is_dir), encrypted=encrypted):
                 return
 
 
@@ -127,38 +140,69 @@ def _list_single(path: str, ext: str, out: _Collector) -> None:
     out.add((inner, size, packed, _stamp(os.path.getmtime(path)), "-", False))
 
 
-def _list_7z(path: str, out: _Collector) -> None:
+def _list_7z(path: str, out: _Collector, password: Optional[str] = None) -> None:
     import py7zr
-    with py7zr.SevenZipFile(path, "r") as sz:
-        for f in sz.list():
+    try:
+        sz = py7zr.SevenZipFile(path, "r", password=password)
+    except py7zr.exceptions.PasswordRequired as exc:
+        raise ArchivePasswordRequired(
+            "This 7z archive is password-protected. Enter the password to open it."
+        ) from exc
+    except (py7zr.exceptions.Bad7zFile, lzma.LZMAError, TypeError, ValueError) as exc:
+        if password:
+            raise ArchiveWrongPassword("Wrong password for this 7z archive.") from exc
+        raise
+    with sz:
+        try:
+            archive_encrypted = bool(sz.needs_password())
+            file_infos = sz.list()
+        except py7zr.exceptions.PasswordRequired as exc:
+            raise ArchivePasswordRequired(
+                "This 7z archive is password-protected. Enter the password to open it."
+            ) from exc
+        except (py7zr.exceptions.Bad7zFile, lzma.LZMAError, TypeError, ValueError) as exc:
+            if password:
+                raise ArchiveWrongPassword("Wrong password for this 7z archive.") from exc
+            raise
+        for f in file_infos:
             dt = f.creationtime.strftime("%Y-%m-%d %H:%M:%S") if f.creationtime else "-"
             crc = f"{f.crc32:08X}" if f.crc32 else "-"
-            if not out.add((f.filename, f.uncompressed or 0, f.compressed or 0, dt, crc, f.is_directory)):
+            encrypted = (archive_encrypted or bool(getattr(f, "encrypted", False))) and not f.is_directory
+            if encrypted:
+                crc = f"🔒 {crc}"
+            if not out.add(
+                (f.filename, f.uncompressed or 0, f.compressed or 0, dt, crc, f.is_directory),
+                encrypted=encrypted,
+            ):
                 return
 
 
-def _list_rar(path: str, out: _Collector) -> None:
+def _list_rar(path: str, out: _Collector, password: Optional[str] = None) -> None:
     from atbcmder.core.archive_drivers import RarDriver
-    driver = RarDriver(path, "r")
+    driver = RarDriver(path, "r", password=password)
     try:
         for member in driver.get_members():
             packed, crc, encrypted = driver.member_details(member)
             crc_str = f"{crc:08X}" if crc and not member.is_dir else "-"
             if encrypted:
                 crc_str = f"🔒 {crc_str}"
-            if not out.add((member.name.rstrip("/"), member.size, 0 if member.is_dir else packed,
-                            _stamp(member.mtime), crc_str, member.is_dir)):
+            clean_name = member.name.rstrip("/")
+            if not out.add(
+                (clean_name, member.size, 0 if member.is_dir else packed,
+                 _stamp(member.mtime), crc_str, member.is_dir),
+                encrypted=encrypted,
+            ):
                 return
     finally:
         driver.close()
 
 
-def _list_via_driver(path: str, ext: str, out: _Collector) -> None:
+def _list_via_driver(path: str, ext: str, out: _Collector, password: Optional[str] = None) -> None:
     try:
         driver_cls = get_driver(path)
     except ValueError as exc:
         raise ValueError(f"{exc} ({ext or os.path.basename(path)})") from exc
-    driver = driver_cls(path, "r")
+    driver = driver_cls(path, "r", password=password) if password is not None else driver_cls(path, "r")
     try:
         for member in driver.get_members():
             if not out.add((member.name, member.size, member.size, _stamp(member.mtime), "-", member.is_dir)):
@@ -167,12 +211,18 @@ def _list_via_driver(path: str, ext: str, out: _Collector) -> None:
         driver.close()
 
 
-def list_archive(path: str, *, cancelled: Cancelled = lambda: False,
-                 max_entries: int = MAX_ENTRIES) -> ArchiveListing:
+def list_archive(
+    path: str,
+    *,
+    cancelled: Cancelled = lambda: False,
+    max_entries: int = MAX_ENTRIES,
+    password: Optional[str] = None,
+) -> ArchiveListing:
     """List the members of the archive at *path*.
 
-    Raises ListingCancelled when *cancelled* returns True, or the format's own
-    error for corrupt / unsupported files.
+    Raises ``ListingCancelled`` when *cancelled* returns True,
+    ``ArchivePasswordRequired`` / ``ArchiveWrongPassword`` for encrypted headers,
+    or the format's own error for corrupt / unsupported files.
     """
     ext = os.path.splitext(path)[1].lower()
     lower = os.path.basename(path).lower()
@@ -180,9 +230,9 @@ def list_archive(path: str, *, cancelled: Cancelled = lambda: False,
     if ext in ZIP_EXTENSIONS:
         _list_zip(path, out)
     elif ext == ".7z":
-        _list_7z(path, out)
+        _list_7z(path, out, password=password)
     elif ext == ".rar":
-        _list_rar(path, out)
+        _list_rar(path, out, password=password)
     elif ext in TAR_EXTENSIONS or lower.endswith(TAR_COMPOUND_SUFFIXES):
         _list_tar(path, out)
     elif ext in SINGLE_STREAM_EXTENSIONS:
@@ -195,5 +245,5 @@ def list_archive(path: str, *, cancelled: Cancelled = lambda: False,
                 out.listing = ArchiveListing()
                 _list_single(path, ext, out)
     else:
-        _list_via_driver(path, ext, out)
+        _list_via_driver(path, ext, out, password=password)
     return out.listing

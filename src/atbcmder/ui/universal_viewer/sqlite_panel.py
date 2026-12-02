@@ -1,4 +1,4 @@
-"""SqlitePanel — High-performance SQLite database viewer for .sqlite, .sqlite3, and .db files."""
+"""SqlitePanel — High-performance read-only SQLite explorer for .sqlite, .sqlite3, and .db files."""
 from __future__ import annotations
 
 import logging
@@ -10,10 +10,11 @@ import threading
 import warnings
 from typing import Any, Iterator, Optional, Sequence
 
-from PySide6.QtCore import QEvent, QObject, QRunnable, QThreadPool, Qt, Signal
+from PySide6.QtCore import QEvent, QModelIndex, QObject, QRunnable, Qt, QThreadPool, QTimer, Signal
 from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QHeaderView,
@@ -26,18 +27,32 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSplitter,
     QTableView,
+    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
-from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .search_bar import ViewerSearchBar
-from .document_search import compile_query
-from .sqlite_readonly import open_read_only
-from .spreadsheet_panel import VirtualSpreadsheetModel
 from atbcmder.core.theme_metrics import font_px, insets, space
+from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .document_search import compile_query
+from .search_bar import ViewerSearchBar
+from .spreadsheet_panel import VirtualSpreadsheetModel
+from .sqlite_export import (
+    build_table_select_sql,
+    export_to_csv,
+    export_to_json,
+    export_to_sql,
+    stream_table_rows,
+)
+from .sqlite_inspector import (
+    CellBlobInspectorDialog,
+    SchemaExplorerWidget,
+    load_table_schema,
+)
+from .sqlite_query_console import SqlQueryConsoleWidget
+from .sqlite_readonly import open_read_only, quote_sqlite_identifier
 
 _log = logging.getLogger(__name__)
 
@@ -54,10 +69,45 @@ def _format_cell_value(val: Any) -> str:
 ROW_COUNT_UNKNOWN = -1  # count failed (e.g. a broken view)
 ROW_COUNT_PENDING = -2  # still being counted in the background
 
+#: Debounce interval for full-table background LIKE search.
+SEARCH_DEBOUNCE_MS = 180
+#: Maximum matching rows materialized by a full-table background search.
+MAX_TABLE_SEARCH_ROWS = 20_000
+
 
 def _open_read_only(filepath: str) -> sqlite3.Connection:
     """Open *filepath* read-only (see sqlite_readonly for the guarantees)."""
     return open_read_only(filepath).connection
+
+
+class SqliteTableModel(VirtualSpreadsheetModel):
+    """Virtual table model keeping raw SQLite values alongside formatted strings for inspection."""
+
+    def __init__(
+        self,
+        row_generator: Iterator[Sequence[str]],
+        raw_rows: list[tuple[Any, ...]],
+        batch_size: int = 500,
+        headers: Optional[Sequence[str]] = None,
+        parent: Optional[QWidget] = None,
+    ) -> None:
+        self._raw_rows = raw_rows
+        super().__init__(row_generator, batch_size=batch_size, headers=headers, parent=parent)
+
+    @property
+    def headers(self) -> list[str]:
+        return list(self._headers or [])
+
+    def raw_value(self, row: int, col: int) -> Any:
+        if 0 <= row < len(self._raw_rows):
+            r = self._raw_rows[row]
+            if 0 <= col < len(r):
+                return r[col]
+        return None
+
+    def close(self) -> None:
+        super().close()
+        self._raw_rows.clear()
 
 
 class _TableLoadSignals(QObject):
@@ -77,23 +127,37 @@ class _TableLoadResult:
 
 
 class _TableLoadRunnable(QRunnable):
-    """Runs ``SELECT *`` and the first batch on a pool thread with its own connection."""
+    """Runs ``SELECT *`` (with optional ORDER BY) and the first batch on a pool thread."""
 
-    def __init__(self, filepath: str, table: str, generation: int, batch: int) -> None:
+    def __init__(
+        self,
+        filepath: str,
+        table: str,
+        generation: int,
+        batch: int,
+        sort_column: Optional[str] = None,
+        sort_ascending: bool = True,
+    ) -> None:
         super().__init__()
         self.signals = _TableLoadSignals()
         self._filepath = filepath
         self._table = table
         self._generation = generation
         self._batch = batch
+        self._sort_column = sort_column
+        self._sort_ascending = sort_ascending
 
     def run(self) -> None:
         conn: Optional[sqlite3.Connection] = None
         try:
             conn = open_read_only(self._filepath).connection
             cur = conn.cursor()
-            escaped = self._table.replace('"', '""')
-            cur.execute(f'SELECT * FROM "{escaped}"')
+            sql, params = build_table_select_sql(
+                self._table,
+                sort_column=self._sort_column,
+                sort_ascending=self._sort_ascending,
+            )
+            cur.execute(sql, params)
             headers = [d[0] for d in cur.description] if cur.description else []
             rows = cur.fetchmany(self._batch)
         except sqlite3.Error as exc:
@@ -102,6 +166,170 @@ class _TableLoadRunnable(QRunnable):
             self.signals.failed.emit(self._generation, str(exc))
             return
         self.signals.loaded.emit(self._generation, _TableLoadResult(conn, cur, headers, rows))
+
+
+class _TableSearchSignals(QObject):
+    finished = Signal(int, object)  # (generation, _TableSearchResult)
+    failed = Signal(int, str)
+
+
+class _TableSearchResult:
+    __slots__ = ("headers", "rows", "match_cells", "truncated")
+
+    def __init__(
+        self,
+        headers: list[str],
+        rows: list[tuple[Any, ...]],
+        match_cells: list[tuple[int, int]],
+        truncated: bool = False,
+    ) -> None:
+        self.headers = headers
+        self.rows = rows
+        self.match_cells = match_cells
+        self.truncated = truncated
+
+
+class _TableSearchRunnable(QRunnable):
+    """Full-table parameterized background ``LIKE`` search with generation & interrupt cancel."""
+
+    def __init__(
+        self,
+        filepath: str,
+        table: str,
+        columns: Sequence[str],
+        query: str,
+        generation: int,
+        *,
+        case_sensitive: bool = False,
+        whole_word: bool = False,
+        is_regex: bool = False,
+        sort_column: Optional[str] = None,
+        sort_ascending: bool = True,
+        max_rows: int = MAX_TABLE_SEARCH_ROWS,
+    ) -> None:
+        super().__init__()
+        self.setAutoDelete(True)
+        self.signals = _TableSearchSignals()
+        self._filepath = filepath
+        self._table = table
+        self._columns = list(columns)
+        self._query = query
+        self._generation = generation
+        self._case_sensitive = case_sensitive
+        self._whole_word = whole_word
+        self._is_regex = is_regex
+        self._sort_column = sort_column
+        self._sort_ascending = sort_ascending
+        self._max_rows = max_rows
+        self._cancelled = False
+        self._lock = threading.Lock()
+        self._conn: Optional[sqlite3.Connection] = None
+
+    def cancel(self) -> None:
+        with self._lock:
+            self._cancelled = True
+            if self._conn is not None:
+                try:
+                    self._conn.interrupt()
+                except sqlite3.Error:
+                    pass
+
+    def run(self) -> None:
+        try:
+            pattern = compile_query(
+                self._query,
+                case_sensitive=self._case_sensitive,
+                whole_word=self._whole_word,
+                is_regex=self._is_regex,
+            )
+        except re.error as exc:
+            self.signals.failed.emit(self._generation, f"regex:{exc}")
+            return
+
+        conn: Optional[sqlite3.Connection] = None
+        cur: Optional[sqlite3.Cursor] = None
+        try:
+            with self._lock:
+                if self._cancelled:
+                    return
+                conn = open_read_only(self._filepath).connection
+                self._conn = conn
+
+            cur = conn.cursor()
+            cols = list(self._columns)
+            if not cols:
+                probe = conn.execute(f"SELECT * FROM {quote_sqlite_identifier(self._table)} LIMIT 0")
+                cols = [d[0] for d in probe.description] if probe.description else []
+                probe.close()
+
+            # Use SQLite parameterized LIKE pre-filter for non-regex searches so
+            # SQLite filters across the entire table instead of only loaded rows.
+            like_query = None if self._is_regex else self._query
+            sql, params = build_table_select_sql(
+                self._table,
+                cols,
+                search_text=like_query,
+                sort_column=self._sort_column,
+                sort_ascending=self._sort_ascending,
+            )
+            cur.execute(sql, params)
+            headers = [d[0] for d in cur.description] if cur.description else cols
+            rows: list[tuple[Any, ...]] = []
+            match_cells: list[tuple[int, int]] = []
+            truncated = False
+
+            while True:
+                if self._cancelled:
+                    return
+                batch = cur.fetchmany(500)
+                if not batch:
+                    break
+                for raw_row in batch:
+                    if self._cancelled:
+                        return
+                    row_matches: list[int] = []
+                    for c_idx, cell in enumerate(raw_row):
+                        disp = _format_cell_value(cell)
+                        if pattern.search(disp):
+                            row_matches.append(c_idx)
+                    # If SQLite LIKE matched a row (e.g. case-insensitive) but
+                    # case_sensitive/whole_word/regex didn't match, skip the row.
+                    if not row_matches:
+                        continue
+                    if len(rows) >= self._max_rows:
+                        truncated = True
+                        break
+                    r_idx = len(rows)
+                    rows.append(tuple(raw_row))
+                    for c_idx in row_matches:
+                        match_cells.append((r_idx, c_idx))
+                if truncated:
+                    break
+
+            if not self._cancelled:
+                self.signals.finished.emit(
+                    self._generation,
+                    _TableSearchResult(headers, rows, match_cells, truncated),
+                )
+        except sqlite3.OperationalError as exc:
+            if not self._cancelled and "interrupted" not in str(exc).lower():
+                self.signals.failed.emit(self._generation, str(exc))
+        except sqlite3.Error as exc:
+            if not self._cancelled:
+                self.signals.failed.emit(self._generation, str(exc))
+        finally:
+            if cur is not None:
+                try:
+                    cur.close()
+                except sqlite3.Error:
+                    pass
+            with self._lock:
+                self._conn = None
+            if conn is not None:
+                try:
+                    conn.close()
+                except sqlite3.Error:
+                    pass
 
 
 class _RowCountSignals(QObject):
@@ -175,7 +403,7 @@ def _object_item_text(obj_type: str, name: str, count: int) -> str:
 
 
 class SqlitePanel(BaseViewerPanel):
-    """Panel providing structured schema and data view for SQLite database files."""
+    """Panel providing structured schema, data browsing, full-table search, export, and read-only SQL console."""
 
     SUPPORTED_EXTENSIONS = frozenset({".sqlite", ".sqlite3", ".db"})
 
@@ -188,9 +416,11 @@ class SqlitePanel(BaseViewerPanel):
         super().__init__(parent)
         self.setObjectName("SqlitePanel")
 
+        self.filepath: str = ""
         self._conn: Optional[sqlite3.Connection] = None
         self._active_cursor: Optional[sqlite3.Cursor] = None
         self._current_table: Optional[str] = None
+        self._current_headers: list[str] = []
         self._no_data_state: bool = False
         self._all_objects: list[tuple[str, str, int, str]] = []  # (type, name, row_count, ddl)
         self._count_generation = 0
@@ -199,6 +429,20 @@ class SqlitePanel(BaseViewerPanel):
         self._table_generation: int = 0
         self._table_conn: Optional[sqlite3.Connection] = None
         self._table_jobs: dict[int, QObject] = {}
+
+        # Sort & full-table background LIKE search state
+        self._sort_column: Optional[str] = None
+        self._sort_order: Qt.SortOrder = Qt.SortOrder.AscendingOrder
+        self._search_generation: int = 0
+        self._search_job: Optional[_TableSearchRunnable] = None
+        self._search_signals: dict[int, QObject] = {}
+        self._search_matches: list[tuple[int, int]] = []
+        self._search_match_pos: int = -1
+        self._active_search_query: str = ""
+        self._search_timer = QTimer(self)
+        self._search_timer.setSingleShot(True)
+        self._search_timer.setInterval(SEARCH_DEBOUNCE_MS)
+
         self._updating_theme: bool = False
         self._theme_connected: bool = False
 
@@ -214,7 +458,7 @@ class SqlitePanel(BaseViewerPanel):
         return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
 
     def _apply_theme(self) -> None:
-        """Apply theme-aware colors to error banner and secondary labels."""
+        """Apply theme-aware colors to error banner, secondary labels, and syntax highlighters."""
         if self._updating_theme:
             return
         self._updating_theme = True
@@ -232,7 +476,11 @@ class SqlitePanel(BaseViewerPanel):
             )
             self.error_label.setStyleSheet(f"color: {err_fg}; font-weight: 500; background: transparent;")
             self.left_header.setStyleSheet(f"font-weight: 600; color: {secondary_fg}; background: transparent;")
-            self.row_count_label.setStyleSheet(f"color: {secondary_fg}; font-size: {font_px('footnote')}px; background: transparent;")
+            self.row_count_label.setStyleSheet(
+                f"color: {secondary_fg}; font-size: {font_px('footnote')}px; background: transparent;"
+            )
+            self.schema_explorer.apply_theme(dark)
+            self.sql_console.apply_theme(dark)
         finally:
             self._updating_theme = False
 
@@ -314,7 +562,7 @@ class SqlitePanel(BaseViewerPanel):
         left_layout.addWidget(self.table_list, 1)
         self.splitter.addWidget(left_widget)
 
-        # Right panel: Table data + DDL schema view
+        # Right panel: Top bar + Tabs (Data / Schema / SQL Console)
         right_widget = QWidget(self.splitter)
         right_layout = QVBoxLayout(right_widget)
         right_layout.setContentsMargins(*insets("xs", "md", "md", "md"))
@@ -331,28 +579,50 @@ class SqlitePanel(BaseViewerPanel):
         top_bar.addWidget(self.row_count_label)
         top_bar.addStretch(1)
 
+        self.btn_inspect_cell = QPushButton(tr("Inspect Cell…"), right_widget)
+        self.btn_inspect_cell.setObjectName("SqliteInspectCellButton")
+        top_bar.addWidget(self.btn_inspect_cell)
+
+        self.btn_export = QPushButton(tr("Export…"), right_widget)
+        self.btn_export.setObjectName("SqliteExportButton")
+        self.export_menu = QMenu(self.btn_export)
+        self.action_export_csv = QAction(tr("Export as CSV…"), self.export_menu)
+        self.action_export_json = QAction(tr("Export as JSON…"), self.export_menu)
+        self.action_export_sql = QAction(tr("Export as SQL (INSERT)…"), self.export_menu)
+        self.export_menu.addAction(self.action_export_csv)
+        self.export_menu.addAction(self.action_export_json)
+        self.export_menu.addAction(self.action_export_sql)
+        self.btn_export.setMenu(self.export_menu)
+        top_bar.addWidget(self.btn_export)
+
         self.btn_toggle_ddl = QPushButton(tr("Show Schema DDL"), right_widget)
         self.btn_toggle_ddl.setCheckable(True)
         self.btn_toggle_ddl.setChecked(False)
         top_bar.addWidget(self.btn_toggle_ddl)
         right_layout.addLayout(top_bar)
 
-        # Right vertical splitter (Table view + DDL pane)
-        self.right_splitter = QSplitter(Qt.Orientation.Vertical, right_widget)
-        self.right_splitter.setChildrenCollapsible(False)
-        right_layout.addWidget(self.right_splitter, 1)
+        # Tabbed workspace: Data | Schema | SQL Console
+        self.view_tabs = QTabWidget(right_widget)
+        self.view_tabs.setObjectName("SqliteViewTabs")
+        right_layout.addWidget(self.view_tabs, 1)
 
-        # Table view
+        # Tab 0: Data (Table view + optional inline DDL splitter)
+        self.right_splitter = QSplitter(Qt.Orientation.Vertical, self.view_tabs)
+        self.right_splitter.setChildrenCollapsible(False)
+
         self.table_view = QTableView(self.right_splitter)
         self.table_view.setAlternatingRowColors(True)
         self.table_view.setSelectionMode(QTableView.SelectionMode.ExtendedSelection)
         self.table_view.setSelectionBehavior(QTableView.SelectionBehavior.SelectItems)
-        self.table_view.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-        self.table_view.horizontalHeader().setStretchLastSection(True)
+        header = self.table_view.horizontalHeader()
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        header.setStretchLastSection(True)
+        header.setSectionsClickable(True)
+        header.setSortIndicatorShown(True)
         self.table_view.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.right_splitter.addWidget(self.table_view)
 
-        # DDL preview text
+        # Inline DDL preview pane (preserved for toggle button compatibility)
         self.ddl_edit = QPlainTextEdit(self.right_splitter)
         self.ddl_edit.setReadOnly(True)
         mono_font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
@@ -361,6 +631,16 @@ class SqlitePanel(BaseViewerPanel):
         self.ddl_edit.setPlaceholderText(tr("Schema definition (DDL) will appear here."))
         self.ddl_edit.hide()
         self.right_splitter.addWidget(self.ddl_edit)
+
+        self.view_tabs.addTab(self.right_splitter, tr("Data"))
+
+        # Tab 1: Structured Schema Explorer
+        self.schema_explorer = SchemaExplorerWidget(self.view_tabs)
+        self.view_tabs.addTab(self.schema_explorer, tr("Schema"))
+
+        # Tab 2: Sandboxed Read-Only SQL Console
+        self.sql_console = SqlQueryConsoleWidget(self.view_tabs)
+        self.view_tabs.addTab(self.sql_console, tr("SQL Console"))
 
         self.splitter.addWidget(right_widget)
         self.splitter.setSizes([220, 680])
@@ -376,17 +656,19 @@ class SqlitePanel(BaseViewerPanel):
         self.table_list.currentRowChanged.connect(self._on_table_selected)
         self.table_list.customContextMenuRequested.connect(self._show_table_context_menu)
         self.table_view.customContextMenuRequested.connect(self._show_cell_context_menu)
+        self.table_view.doubleClicked.connect(self._on_cell_double_clicked)
+        self.table_view.horizontalHeader().sectionClicked.connect(self._on_header_clicked)
         self.btn_toggle_ddl.toggled.connect(self._on_toggle_ddl)
-        self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
-        self.search_bar.find_next_requested.connect(
-            lambda: self._find_text(self.search_bar.search_input.text(), forward=True)
-        )
-        self.search_bar.find_prev_requested.connect(
-            lambda: self._find_text(self.search_bar.search_input.text(), forward=False)
-        )
-        self.search_bar.options_changed.connect(
-            lambda *_: self._find_text(self.search_bar.search_input.text(), forward=True)
-        )
+        self.btn_inspect_cell.clicked.connect(self.inspect_current_cell)
+        self.action_export_csv.triggered.connect(lambda: self._export_table_dialog("csv"))
+        self.action_export_json.triggered.connect(lambda: self._export_table_dialog("json"))
+        self.action_export_sql.triggered.connect(lambda: self._export_table_dialog("sql"))
+
+        self._search_timer.timeout.connect(self._execute_table_search)
+        self.search_bar.search_text_changed.connect(self._on_search_text_changed)
+        self.search_bar.find_next_requested.connect(self._on_find_next)
+        self.search_bar.find_prev_requested.connect(self._on_find_prev)
+        self.search_bar.options_changed.connect(lambda *_: self._schedule_table_search(immediate=True))
         self.search_bar.closed.connect(self._on_search_closed)
 
         # Keyboard shortcuts
@@ -394,26 +676,206 @@ class SqlitePanel(BaseViewerPanel):
         QShortcut(QKeySequence.StandardKey.Copy, self.table_view, self.copy_selection_to_clipboard)
         self._connect_theme_signal()
 
+    # ------------------------------------------------------------------
+    # Search (full-table background parameterized LIKE + match stepping)
+    # ------------------------------------------------------------------
+
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
 
     def _on_search_closed(self) -> None:
         self.search_bar.hide()
+        if self._active_search_query:
+            self._active_search_query = ""
+            self._cancel_table_search()
+            if self._current_table:
+                self._reload_current_table()
         self.table_view.setFocus()
 
-    #: Upper bound of cells scanned per search so huge result sets stay responsive.
+    def _on_search_text_changed(self, text: str) -> None:
+        if not text:
+            self._cancel_table_search()
+            self.search_bar.set_match_info(0, 0)
+            if self._active_search_query and self._current_table:
+                self._active_search_query = ""
+                self._reload_current_table()
+            return
+        self._schedule_table_search(immediate=False)
+
+    def _schedule_table_search(self, *, immediate: bool = False) -> None:
+        if not self._current_table or not self.filepath:
+            return
+        self._search_timer.stop()
+        if immediate:
+            self._execute_table_search()
+        else:
+            self._search_timer.start()
+
+    def search_table_full(self, query: str) -> None:
+        """Run a full-table background parameterized ``LIKE`` search for *query* immediately."""
+        self.search_bar.search_input.blockSignals(True)
+        try:
+            self.search_bar.search_input.setText(query)
+        finally:
+            self.search_bar.search_input.blockSignals(False)
+        if not query:
+            self._cancel_table_search()
+            self.search_bar.set_match_info(0, 0)
+            if self._active_search_query and self._current_table:
+                self._active_search_query = ""
+                self._reload_current_table()
+            return
+        self._execute_table_search()
+
+    def _execute_table_search(self) -> None:
+        text = self.search_bar.search_input.text()
+        if not text or not self._current_table or not self.filepath:
+            self.search_bar.set_match_info(0, 0)
+            return
+
+        # Validate regex early before dispatching worker
+        try:
+            compile_query(
+                text,
+                case_sensitive=self.search_bar.case_sensitive,
+                whole_word=self.search_bar.whole_word,
+                is_regex=self.search_bar.is_regex,
+            )
+        except re.error as exc:
+            self.search_bar.set_match_info(0, 0)
+            self.search_bar.set_regex_error(str(exc))
+            return
+
+        self._cancel_table_search()
+        self._active_search_query = text
+        gen = self._search_generation
+        job = _TableSearchRunnable(
+            self.filepath,
+            self._current_table,
+            self._current_headers,
+            text,
+            gen,
+            case_sensitive=self.search_bar.case_sensitive,
+            whole_word=self.search_bar.whole_word,
+            is_regex=self.search_bar.is_regex,
+            sort_column=self._sort_column,
+            sort_ascending=self._sort_order == Qt.SortOrder.AscendingOrder,
+        )
+        self._search_job = job
+        self._search_signals[gen] = job.signals
+        job.signals.finished.connect(self._on_table_search_finished, Qt.ConnectionType.QueuedConnection)
+        job.signals.failed.connect(self._on_table_search_failed, Qt.ConnectionType.QueuedConnection)
+        QThreadPool.globalInstance().start(job)
+
+    def _cancel_table_search(self) -> None:
+        self._search_timer.stop()
+        self._search_generation += 1
+        job = self._search_job
+        self._search_job = None
+        if job is not None:
+            job.cancel()
+        self._search_matches.clear()
+        self._search_match_pos = -1
+
+    @property
+    def is_searching(self) -> bool:
+        return self._search_job is not None
+
+    def _on_table_search_finished(self, generation: int, result: object) -> None:
+        self._search_signals.pop(generation, None)
+        if generation != self._search_generation or not isinstance(result, _TableSearchResult):
+            return
+        self._search_job = None
+        self._set_model(None)
+        self._close_active_cursor()
+
+        raw_rows = list(result.rows)
+        display_rows = ([_format_cell_value(cell) for cell in row] for row in raw_rows)
+        model = SqliteTableModel(
+            display_rows,
+            raw_rows,
+            batch_size=500,
+            headers=result.headers,
+            parent=self,
+        )
+        self._set_model(model)
+        self._resize_table_columns(model)
+
+        self._search_matches = list(result.match_cells)
+        if not self._search_matches:
+            self._search_match_pos = -1
+            self.search_bar.set_match_info(0, 0)
+            self.row_count_label.setText(safe_tr("%d matching rows", 0))
+            return
+
+        self._search_match_pos = 0
+        self._focus_search_match(0)
+        suffix = "+" if result.truncated else ""
+        self.row_count_label.setText(safe_tr("%d%s matching rows", len(raw_rows), suffix))
+
+    def _on_table_search_failed(self, generation: int, message: str) -> None:
+        self._search_signals.pop(generation, None)
+        if generation != self._search_generation:
+            return
+        self._search_job = None
+        if message.startswith("regex:"):
+            self.search_bar.set_match_info(0, 0)
+            self.search_bar.set_regex_error(message[6:])
+        else:
+            self._show_error(safe_tr("Search failed: %s", message))
+
+    def _focus_search_match(self, pos: int) -> None:
+        model = self.table_view.model()
+        if not self._search_matches or model is None:
+            self.search_bar.set_match_info(0, 0)
+            return
+        pos = pos % len(self._search_matches)
+        self._search_match_pos = pos
+        r, c = self._search_matches[pos]
+        while r >= model.rowCount() and model.canFetchMore():
+            model.fetchMore()
+        if r < model.rowCount() and c < model.columnCount():
+            idx = model.index(r, c)
+            self.table_view.setCurrentIndex(idx)
+            self.table_view.scrollTo(idx)
+        self.search_bar.set_match_info(pos + 1, len(self._search_matches))
+
+    def _on_find_next(self) -> None:
+        text = self.search_bar.search_input.text()
+        if not text:
+            return
+        if text != self._active_search_query or self._search_timer.isActive():
+            self._schedule_table_search(immediate=True)
+            return
+        if self._search_matches:
+            self._focus_search_match(self._search_match_pos + 1)
+
+    def _on_find_prev(self) -> None:
+        text = self.search_bar.search_input.text()
+        if not text:
+            return
+        if text != self._active_search_query or self._search_timer.isActive():
+            self._schedule_table_search(immediate=True)
+            return
+        if self._search_matches:
+            self._focus_search_match(self._search_match_pos - 1)
+
+    #: Upper bound of cells scanned per in-memory search fallback.
     MAX_SEARCH_CELLS = 500_000
 
     def _find_text(self, text: str, forward: bool = True) -> None:
-        """Find *text* in the loaded rows, honouring the search options; wraps around."""
+        """Find *text* in loaded rows synchronously; falls back to full-table LIKE search when needed."""
         model = self.table_view.model()
         if not text or not model:
             self.search_bar.set_match_info(0, 0)
             return
         try:
-            pattern = compile_query(text, case_sensitive=self.search_bar.case_sensitive,
-                                    whole_word=self.search_bar.whole_word,
-                                    is_regex=self.search_bar.is_regex)
+            pattern = compile_query(
+                text,
+                case_sensitive=self.search_bar.case_sensitive,
+                whole_word=self.search_bar.whole_word,
+                is_regex=self.search_bar.is_regex,
+            )
         except re.error as exc:
             self.search_bar.set_match_info(0, 0)
             self.search_bar.set_regex_error(str(exc))
@@ -432,7 +894,10 @@ class SqlitePanel(BaseViewerPanel):
             if scanned >= self.MAX_SEARCH_CELLS:
                 break
         if not matches:
-            self.search_bar.set_match_info(0, 0)
+            if model.canFetchMore():
+                self.search_table_full(text)
+            else:
+                self.search_bar.set_match_info(0, 0)
             return
 
         current_idx = self.table_view.currentIndex()
@@ -442,13 +907,128 @@ class SqlitePanel(BaseViewerPanel):
         elif forward:
             pos = next((k for k, m in enumerate(matches) if m > current), 0)
         else:
-            pos = next((k for k in range(len(matches) - 1, -1, -1) if matches[k] < current),
-                       len(matches) - 1)
+            pos = next(
+                (k for k in range(len(matches) - 1, -1, -1) if matches[k] < current),
+                len(matches) - 1,
+            )
         r, c = matches[pos]
         idx = model.index(r, c)
         self.table_view.setCurrentIndex(idx)
         self.table_view.scrollTo(idx)
         self.search_bar.set_match_info(pos + 1, len(matches))
+
+    # ------------------------------------------------------------------
+    # Clickable column ORDER BY sorting
+    # ------------------------------------------------------------------
+
+    @property
+    def sort_column(self) -> Optional[str]:
+        return self._sort_column
+
+    @property
+    def sort_order(self) -> Qt.SortOrder:
+        return self._sort_order
+
+    def _on_header_clicked(self, logical_index: int) -> None:
+        if not self._current_table or logical_index < 0 or logical_index >= len(self._current_headers):
+            return
+        col_name = self._current_headers[logical_index]
+        if self._sort_column == col_name:
+            self._sort_order = (
+                Qt.SortOrder.DescendingOrder
+                if self._sort_order == Qt.SortOrder.AscendingOrder
+                else Qt.SortOrder.AscendingOrder
+            )
+        else:
+            self._sort_column = col_name
+            self._sort_order = Qt.SortOrder.AscendingOrder
+        self.table_view.horizontalHeader().setSortIndicator(logical_index, self._sort_order)
+
+        if self._active_search_query:
+            self._execute_table_search()
+        else:
+            self._reload_current_table()
+
+    # ------------------------------------------------------------------
+    # Cell / BLOB Inspector & Export
+    # ------------------------------------------------------------------
+
+    def _get_cell_for_inspection(self, index: QModelIndex) -> Optional[tuple[str, Any]]:
+        model = self.table_view.model()
+        if not index.isValid() or model is None:
+            return None
+        col = index.column()
+        col_name = self._current_headers[col] if 0 <= col < len(self._current_headers) else f"col_{col}"
+        if isinstance(model, SqliteTableModel):
+            return col_name, model.raw_value(index.row(), col)
+        return col_name, model.data(index, Qt.ItemDataRole.DisplayRole)
+
+    def create_cell_inspector(self, index: QModelIndex) -> Optional[CellBlobInspectorDialog]:
+        """Build a ``CellBlobInspectorDialog`` for *index* without blocking."""
+        cell = self._get_cell_for_inspection(index)
+        if cell is None:
+            return None
+        col_name, raw_val = cell
+        return CellBlobInspectorDialog(col_name, raw_val, self)
+
+    def _on_cell_double_clicked(self, index: QModelIndex) -> None:
+        dlg = self.create_cell_inspector(index)
+        if dlg is not None:
+            dlg.exec()
+
+    def inspect_current_cell(self) -> None:
+        """Open the Cell / BLOB Inspector for the currently focused table cell."""
+        idx = self.table_view.currentIndex()
+        if not idx.isValid():
+            model = self.table_view.model()
+            if model is not None and model.rowCount() > 0 and model.columnCount() > 0:
+                idx = model.index(0, 0)
+            else:
+                return
+        self._on_cell_double_clicked(idx)
+
+    def export_current_table(self, fmt: str, target_path: str) -> int:
+        """Export the current table (respecting active search & ORDER BY) to CSV, JSON, or SQL."""
+        if not self.filepath or not self._current_table:
+            return 0
+        headers, rows_iter = stream_table_rows(
+            self.filepath,
+            self._current_table,
+            columns=self._current_headers,
+            search_text=self._active_search_query or None,
+            sort_column=self._sort_column,
+            sort_ascending=self._sort_order == Qt.SortOrder.AscendingOrder,
+        )
+        if fmt == "csv":
+            return export_to_csv(target_path, headers, rows_iter)
+        if fmt == "json":
+            return export_to_json(target_path, headers, rows_iter)
+        if fmt == "sql":
+            return export_to_sql(target_path, self._current_table, headers, rows_iter)
+        raise ValueError(f"Unsupported export format: {fmt}")
+
+    def _export_table_dialog(self, fmt: str) -> None:
+        if not self._current_table:
+            return
+        safe_base = re.sub(r"[^\w.-]+", "_", self._current_table)
+        filters = {
+            "csv": (tr("Export Table as CSV"), f"{safe_base}.csv", tr("CSV Files (*.csv);;All Files (*)")),
+            "json": (tr("Export Table as JSON"), f"{safe_base}.json", tr("JSON Files (*.json);;All Files (*)")),
+            "sql": (tr("Export Table as SQL"), f"{safe_base}.sql", tr("SQL Files (*.sql);;All Files (*)")),
+        }
+        title, default_name, file_filter = filters[fmt]
+        path, _ = QFileDialog.getSaveFileName(self, title, default_name, file_filter)
+        if not path:
+            return
+        try:
+            self.export_current_table(fmt, path)
+        except Exception as exc:
+            _log.warning("Export failed for table %s: %s", self._current_table, exc)
+            self._show_error(safe_tr("Export failed: %s", str(exc)))
+
+    # ------------------------------------------------------------------
+    # Clipboard & Context Menus
+    # ------------------------------------------------------------------
 
     def copy_selection_to_clipboard(self) -> None:
         """Copy selected table cells to clipboard as Tab-Separated Values (TSV)."""
@@ -487,6 +1067,10 @@ class SqlitePanel(BaseViewerPanel):
         menu = QMenu(self)
 
         if index.isValid():
+            action_inspect = QAction(tr("Inspect Cell / BLOB…"), menu)
+            action_inspect.triggered.connect(lambda: self._on_cell_double_clicked(index))
+            menu.addAction(action_inspect)
+
             val = str(self.table_view.model().data(index, Qt.ItemDataRole.DisplayRole) or "")
             action_copy_cell = QAction(tr("Copy Cell Value"), menu)
             action_copy_cell.triggered.connect(lambda: self._copy_to_clipboard(val))
@@ -509,6 +1093,10 @@ class SqlitePanel(BaseViewerPanel):
             return
 
         menu = QMenu(self)
+        action_query = QAction(tr("Query in SQL Console"), menu)
+        action_query.triggered.connect(lambda: self._open_table_in_sql_console(str(table_name)))
+        menu.addAction(action_query)
+
         action_copy_name = QAction(tr("Copy Table Name"), menu)
         action_copy_name.triggered.connect(lambda: self._copy_to_clipboard(str(table_name)))
         menu.addAction(action_copy_name)
@@ -521,6 +1109,12 @@ class SqlitePanel(BaseViewerPanel):
             menu.addAction(action_copy_ddl)
 
         menu.exec(self.table_list.viewport().mapToGlobal(pos))
+
+    def _open_table_in_sql_console(self, table_name: str) -> None:
+        quoted = quote_sqlite_identifier(table_name)
+        self.sql_console.set_query(f"SELECT * FROM {quoted} LIMIT 100;")
+        self.view_tabs.setCurrentWidget(self.sql_console)
+        self.sql_console.editor.setFocus()
 
     def _copy_to_clipboard(self, text: str) -> None:
         if text:
@@ -538,6 +1132,10 @@ class SqlitePanel(BaseViewerPanel):
         if checked:
             self.right_splitter.setSizes([450, 150])
 
+    # ------------------------------------------------------------------
+    # Database loading & table navigation
+    # ------------------------------------------------------------------
+
     def load(self, filepath: str) -> None:
         self._release_data_source()
         self._connect_theme_signal()
@@ -546,8 +1144,13 @@ class SqlitePanel(BaseViewerPanel):
         self.error_banner.hide()
         self.table_list.clear()
         self.ddl_edit.clear()
+        self.schema_explorer.clear()
         self._all_objects.clear()
         self._current_table = None
+        self._current_headers = []
+        self._sort_column = None
+        self._sort_order = Qt.SortOrder.AscendingOrder
+        self._active_search_query = ""
         self._no_data_state = False
 
         try:
@@ -573,6 +1176,7 @@ class SqlitePanel(BaseViewerPanel):
             self._conn = opened.connection
             self._snapshot_mode = opened.snapshot
             self._update_notice()
+            self.sql_console.set_database(filepath)
 
             cur = self._conn.cursor()
             cur.execute(
@@ -649,7 +1253,7 @@ class SqlitePanel(BaseViewerPanel):
             if item.data(Qt.ItemDataRole.UserRole) == name:
                 item.setText(_object_item_text(obj_type, name, count))
                 break
-        if self._current_table == name:
+        if self._current_table == name and not self._active_search_query:
             self._set_row_count_label(count)
 
     def _set_row_count_label(self, row_count: int) -> None:
@@ -692,8 +1296,14 @@ class SqlitePanel(BaseViewerPanel):
         if not self._conn or not table_name:
             return
 
-        # A failure on the previous table must not linger over this one.
+        # A failure or search on the previous table must not linger over this one.
         self.error_banner.hide()
+        self._cancel_table_search()
+        self._active_search_query = ""
+        self._sort_column = None
+        self._sort_order = Qt.SortOrder.AscendingOrder
+        self.table_view.horizontalHeader().setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
+
         self._no_data_state = False
         self._current_table = table_name
 
@@ -706,6 +1316,18 @@ class SqlitePanel(BaseViewerPanel):
         self._set_row_count_label(row_count)
 
         self.ddl_edit.setPlainText(ddl)
+        try:
+            self.schema_explorer.set_schema(load_table_schema(self._conn, table_name, ddl=ddl))
+        except Exception as exc:
+            _log.debug("Failed to populate schema explorer for %s: %s", table_name, exc)
+            self.schema_explorer.clear()
+
+        self._reload_current_table()
+
+    def _reload_current_table(self) -> None:
+        table_name = self._current_table
+        if not self._conn or not table_name:
+            return
 
         self._set_model(None)
         self._close_active_cursor()
@@ -717,9 +1339,14 @@ class SqlitePanel(BaseViewerPanel):
 
         try:
             cur = self._conn.cursor()
-            escaped_name = table_name.replace('"', '""')
-            cur.execute(f'SELECT * FROM "{escaped_name}"')
+            sql, params = build_table_select_sql(
+                table_name,
+                sort_column=self._sort_column,
+                sort_ascending=self._sort_order == Qt.SortOrder.AscendingOrder,
+            )
+            cur.execute(sql, params)
             headers = [desc[0] for desc in cur.description] if cur.description else []
+            self._current_headers = list(headers)
             self._show_table_rows(cur, headers, [])
         except Exception as e:
             _log.warning("Failed to query table %s: %s", table_name, e)
@@ -734,7 +1361,14 @@ class SqlitePanel(BaseViewerPanel):
 
     def _start_table_job(self, table_name: str) -> None:
         generation = self._table_generation
-        job = _TableLoadRunnable(self.filepath, table_name, generation, 500)
+        job = _TableLoadRunnable(
+            self.filepath,
+            table_name,
+            generation,
+            500,
+            sort_column=self._sort_column,
+            sort_ascending=self._sort_order == Qt.SortOrder.AscendingOrder,
+        )
         job.signals.loaded.connect(self._on_table_loaded, Qt.ConnectionType.QueuedConnection)
         job.signals.failed.connect(self._on_table_failed, Qt.ConnectionType.QueuedConnection)
         self._table_jobs[generation] = job.signals
@@ -750,6 +1384,7 @@ class SqlitePanel(BaseViewerPanel):
             return
         self._close_table_conn()
         self._table_conn = result.conn
+        self._current_headers = list(result.headers)
         obj_meta = next((m for m in self._all_objects if m[1] == self._current_table), None)
         self._set_row_count_label(obj_meta[2] if obj_meta else -1)
         self._show_table_rows(result.cursor, result.headers, result.first_rows)
@@ -770,18 +1405,30 @@ class SqlitePanel(BaseViewerPanel):
             except sqlite3.Error:
                 pass
 
+    def _resize_table_columns(self, model: VirtualSpreadsheetModel) -> None:
+        cols = min(model.columnCount(), 50)
+        for c in range(cols):
+            self.table_view.resizeColumnToContents(c)
+            if self.table_view.columnWidth(c) < 60:
+                self.table_view.setColumnWidth(c, 60)
+            elif self.table_view.columnWidth(c) > 300:
+                self.table_view.setColumnWidth(c, 300)
+
     def _show_table_rows(self, cur: sqlite3.Cursor, headers: list[str], first_rows: list[tuple]) -> None:
         self._active_cursor = cur
+        raw_rows: list[tuple[Any, ...]] = []
         try:
             def row_generator() -> Iterator[list[str]]:
                 try:
                     for row in first_rows:
+                        raw_rows.append(tuple(row))
                         yield [_format_cell_value(cell) for cell in row]
                     while True:
                         batch = cur.fetchmany(500)
                         if not batch:
                             break
                         for row in batch:
+                            raw_rows.append(tuple(row))
                             yield [_format_cell_value(cell) for cell in row]
                 finally:
                     try:
@@ -789,21 +1436,15 @@ class SqlitePanel(BaseViewerPanel):
                     except Exception as exc:  # best-effort teardown; the process/stream may already be gone
                         _log.debug("Failed to close SQLite cursor: %s", exc)
 
-            model = VirtualSpreadsheetModel(
+            model = SqliteTableModel(
                 row_generator(),
+                raw_rows,
                 batch_size=500,
                 headers=headers,
                 parent=self,
             )
             self._set_model(model)
-
-            cols = min(model.columnCount(), 50)
-            for c in range(cols):
-                self.table_view.resizeColumnToContents(c)
-                if self.table_view.columnWidth(c) < 60:
-                    self.table_view.setColumnWidth(c, 60)
-                elif self.table_view.columnWidth(c) > 300:
-                    self.table_view.setColumnWidth(c, 300)
+            self._resize_table_columns(model)
 
         except Exception as e:
             _log.warning("Failed to show table %s: %s", self._current_table, e)
@@ -814,7 +1455,7 @@ class SqlitePanel(BaseViewerPanel):
         def empty_gen() -> Iterator[list[str]]:
             return iter([])
 
-        model = VirtualSpreadsheetModel(empty_gen(), batch_size=50, headers=[], parent=self)
+        model = SqliteTableModel(empty_gen(), [], batch_size=50, headers=[], parent=self)
         self._set_model(model)
         self._close_active_cursor()
         self._no_data_state = True
@@ -846,6 +1487,8 @@ class SqlitePanel(BaseViewerPanel):
     def _release_data_source(self) -> None:
         """Release readers before their connection without resetting user filters."""
         self._cancel_row_counts()
+        self._cancel_table_search()
+        self.sql_console.cleanup()
         self._table_generation += 1
         self._set_model(None)
         self._close_active_cursor()
@@ -865,11 +1508,15 @@ class SqlitePanel(BaseViewerPanel):
         self._release_data_source()
         self._all_objects.clear()
         self._current_table = None
+        self._current_headers = []
+        self._sort_column = None
+        self._active_search_query = ""
         self._no_data_state = False
         self._snapshot_mode = False
         self.notice_label.hide()
         self.table_list.clear()
         self.ddl_edit.clear()
+        self.schema_explorer.clear()
         self.filter_edit.clear()
         self.search_bar.clear_search()
         self.search_bar.hide()
@@ -878,6 +1525,16 @@ class SqlitePanel(BaseViewerPanel):
         self.left_header.setText(tr("Tables & Views"))
         self.filter_edit.setPlaceholderText(tr("Filter tables..."))
         self.ddl_edit.setPlaceholderText(tr("Schema definition (DDL) will appear here."))
+        self.btn_inspect_cell.setText(tr("Inspect Cell…"))
+        self.btn_export.setText(tr("Export…"))
+        self.action_export_csv.setText(tr("Export as CSV…"))
+        self.action_export_json.setText(tr("Export as JSON…"))
+        self.action_export_sql.setText(tr("Export as SQL (INSERT)…"))
+        self.view_tabs.setTabText(0, tr("Data"))
+        self.view_tabs.setTabText(1, tr("Schema"))
+        self.view_tabs.setTabText(2, tr("SQL Console"))
+        self.schema_explorer.retranslate_ui()
+        self.sql_console.retranslate_ui()
         self.search_bar.retranslate_ui()
         if self._current_table is None:
             self.table_title_label.setText(tr("No Data") if self._no_data_state else tr("No Table Selected"))

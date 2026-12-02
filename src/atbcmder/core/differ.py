@@ -277,18 +277,26 @@ class TextDiffer:
             except UnicodeDecodeError:
                 text = raw.decode(encoding, errors="replace")
                 info.lossy = True
+            del raw  # do not hold the bytes and the decoded text at once
         except (OSError, LookupError) as exc:
             logger.warning("Failed to read lines from %s: %s", path, exc)
             return info
 
         info.newline = _predominant_newline(text, newline)
         info.final_newline = text.endswith(("\n", "\r"))
-        lines = _LINE_BREAK_RE.split(text) if text else []
-        if info.final_newline:
-            lines.pop()
-        if len(lines) > cls.MAX_DIFF_LINES:
-            lines = lines[: cls.MAX_DIFF_LINES]
-            lines.append(safe_tr("[Truncated: Exceeded %d lines limit]", cls.MAX_DIFF_LINES))
+        limit = cls.MAX_DIFF_LINES
+        # Stop splitting just past the cap instead of materialising every line.
+        lines = _LINE_BREAK_RE.split(text, maxsplit=limit + 1) if text else []
+        del text
+        if lines and _LINE_BREAK_RE.search(lines[-1]):
+            truncated = True  # the tail is an unsplit remainder: well over the cap
+        else:
+            if info.final_newline:
+                lines.pop()
+            truncated = len(lines) > limit
+        if truncated:
+            lines = lines[:limit]
+            lines.append(safe_tr("[Truncated: Exceeded %d lines limit]", limit))
             info.is_truncated = True
         info.lines = lines
         return info
@@ -375,6 +383,9 @@ class TextDiffer:
 
     def _filter_lines(self, lines: list[str]) -> tuple[list[str], list[int]]:
         """Apply ignore filters to produce comparison lines and index map."""
+        if not (self._ignore_ws or self._ignore_case or self._ignore_blank):
+            # Nothing to normalise: compare the lines as-is without copying them.
+            return lines, list(range(len(lines)))
         result: list[str] = []
         index_map: list[int] = []
         for orig_idx, line in enumerate(lines):

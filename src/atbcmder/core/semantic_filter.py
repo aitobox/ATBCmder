@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -467,36 +468,67 @@ class MDFindRunner:
         except (FileNotFoundError, OSError) as exc:
             raise SemanticFilterError(tr("mdfind is not available on this Mac")) from exc
 
+        # Stream stdout on a helper thread so a huge result set is never buffered
+        # whole; the subprocess is stopped as soon as max_results paths arrive.
+        results: list[str] = []
+        seen: set[str] = set()
+        limit_hit = threading.Event()
+        reader_done = threading.Event()
+
+        def _collect(lines) -> None:
+            for raw_path in lines:
+                path = raw_path.strip()
+                if path and os.path.isabs(path) and path not in seen:
+                    seen.add(path)
+                    results.append(path)
+                    if max_results > 0 and len(results) >= max_results:
+                        limit_hit.set()
+                        return
+
+        def _reader() -> None:
+            try:
+                if process.stdout is not None:
+                    _collect(process.stdout)
+            except (OSError, ValueError):
+                pass  # pipe closed underneath us by kill()
+            finally:
+                reader_done.set()
+
+        reader = threading.Thread(target=_reader, name="mdfind-reader", daemon=True)
+        reader.start()
+
+        def _stop() -> None:
+            process.kill()
+            reader.join(timeout=1.0)  # kill() closes the pipe, so the reader exits
+            process.communicate()
+
         deadline = time.monotonic() + timeout_seconds
         while True:
             if cancelled and cancelled():
-                process.kill()
-                process.communicate()
+                _stop()
                 raise SemanticFilterError(tr("Search cancelled"))
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                process.kill()
-                process.communicate()
+                _stop()
                 raise SemanticFilterError(tr("mdfind timed out"))
-            try:
-                stdout, stderr = process.communicate(timeout=min(0.1, remaining))
+            if reader_done.wait(min(0.1, remaining)):
                 break
-            except subprocess.TimeoutExpired:
-                continue
+
+        if limit_hit.is_set():
+            _stop()
+            return results
+
+        try:
+            stdout, stderr = process.communicate(timeout=max(0.1, deadline - time.monotonic()))
+        except subprocess.TimeoutExpired:
+            _stop()
+            raise SemanticFilterError(tr("mdfind timed out")) from None
         if process.returncode != 0:
             raise SemanticFilterError(
-                stderr.strip() or safe_tr("mdfind exited with code %d", process.returncode)
+                (stderr or "").strip() or safe_tr("mdfind exited with code %d", process.returncode)
             )
-
-        results: list[str] = []
-        seen: set[str] = set()
-        for raw_path in stdout.splitlines():
-            path = raw_path.strip()
-            if path and os.path.isabs(path) and path not in seen:
-                seen.add(path)
-                results.append(path)
-                if max_results > 0 and len(results) >= max_results:
-                    break
+        if stdout:  # normally empty: the reader drained the pipe
+            _collect(stdout.splitlines())
         return results
 
 

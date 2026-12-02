@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Optional, Any
 
 from PySide6.QtCore import Qt, QObject, QThreadPool, QRunnable, Signal
-from PySide6.QtGui import QIcon, QPixmap, QImage
+from PySide6.QtGui import QIcon, QPixmap, QImage, QImageReader
 
 
 
@@ -37,6 +37,10 @@ NEGATIVE_CACHE_SIZE = 4096  # failed decodes remembered (keyed with mtime)
 DISK_CACHE_MAX_BYTES = 256 * 1024 * 1024  # LRU-pruned above this total size
 DISK_CACHE_MAX_AGE_SECONDS = 60 * 24 * 3600  # unused for 60 days -> pruned
 PRUNE_EVERY_WRITES = 500  # re-run pruning after this many newly generated thumbnails
+# Refuse sources above Pillow's decompression-bomb error threshold (2 x its
+# default MAX_IMAGE_PIXELS); a corrupt header must not trigger a giant decode.
+_MAX_SOURCE_PIXELS = 178_956_970
+
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".svg", ".heic", ".psd"}
 
 
@@ -446,28 +450,51 @@ class ThumbnailManager(QObject):
 
     @staticmethod
     def _generate_image(filepath: str, size: int) -> Optional[QImage]:
-        """Generate an image thumbnail using PIL or QImage (thread-safe, returns QImage)."""
-        # Try PIL first
-        try:
-            from PIL import Image  # type: ignore[import-untyped]
-            from PIL.ImageQt import ImageQt  # type: ignore[import-untyped]
+        """Generate an image thumbnail using PIL or QImage (thread-safe, returns QImage).
 
-            with Image.open(filepath) as img:
-                img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
-                # Convert to QImage cleanly and detach before file handle closes
-                return QImage(ImageQt(img)).copy()
-        except Exception as e:
-            logging.debug("PIL thumbnail generation failed for %s: %s", filepath, e)
+        Both paths decode at (or near) thumbnail size instead of full resolution so a
+        batch of 24-50 MP photos on the worker pool does not spike RAM.
+        """
+        # SVG is not raster: PIL cannot open it, so go straight to Qt's renderer.
+        if not filepath.lower().endswith((".svg", ".svgz")):
+            try:
+                from PIL import Image  # type: ignore[import-untyped]
+                from PIL.ImageQt import ImageQt  # type: ignore[import-untyped]
 
-        # Fall back to QImage directly (thread-safe on worker threads)
-        qimg = QImage(filepath)
-        if not qimg.isNull():
-            return qimg.scaled(
+                with Image.open(filepath) as img:
+                    if img.format in ("JPEG", "MPO"):
+                        # Let libjpeg decode at a 1/2..1/8 scale close to the target.
+                        img.draft("RGB", (size * 2, size * 2))
+                    width, height = img.size
+                    if width * height > _MAX_SOURCE_PIXELS:
+                        logging.debug("Skipping thumbnail for oversized image %s (%dx%d)",
+                                      filepath, width, height)
+                        return None
+                    img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
+                    # Convert to QImage cleanly and detach before file handle closes
+                    return QImage(ImageQt(img)).copy()
+            except Exception as e:
+                logging.debug("PIL thumbnail generation failed for %s: %s", filepath, e)
+
+        # Fall back to Qt (thread-safe on worker threads), asking the reader to
+        # decode straight to thumbnail size when the source is larger.
+        reader = QImageReader(filepath)
+        source = reader.size()
+        if source.isValid():
+            if source.width() * source.height() > _MAX_SOURCE_PIXELS:
+                return None
+            if source.width() > size or source.height() > size:
+                reader.setScaledSize(source.scaled(size, size, Qt.AspectRatioMode.KeepAspectRatio))
+        qimg = reader.read()
+        if qimg.isNull():
+            return None
+        if qimg.width() > size or qimg.height() > size:  # reader ignored setScaledSize
+            qimg = qimg.scaled(
                 size, size,
                 Qt.AspectRatioMode.KeepAspectRatio,
                 Qt.TransformationMode.SmoothTransformation,
             )
-        return None
+        return qimg
 
     # --- memory cache management ---
 

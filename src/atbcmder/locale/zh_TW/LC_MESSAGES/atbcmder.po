@@ -8487,10 +8487,8 @@ msgstr "播放波形檔案"
 msgid "Play/Pause Slideshow"
 msgstr "播放/暫停投影片"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:322
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:435
-msgid "Playback Speed ([ / ])"
-msgstr "播放倍速 ([ / ])"
+#~ msgid "Playback Speed ([ / ])"
+#~ msgstr "播放倍速 ([ / ])"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:370
 msgid "Playing"
@@ -11479,13 +11477,11 @@ msgstr "寫入字串到檔案"
 msgid "Subject:"
 msgstr "主題:"
 
-msgid "Subtitles (*.srt *.vtt)"
-msgstr "字幕檔案 (*.srt *.vtt)"
+#~ msgid "Subtitles (*.srt *.vtt)"
+#~ msgstr "字幕檔案 (*.srt *.vtt)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
-msgid "Subtitles (C / V)"
-msgstr "字幕 (C / V)"
+#~ msgid "Subtitles (C / V)"
+#~ msgstr "字幕 (C / V)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:474
 msgid "Subtitles Off"
@@ -17413,4 +17409,338 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
 msgid "Word Wrap"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:62
+msgid "%s %d"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:594
+msgid "A-B Loop ([ / ] / \\)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:763
+msgid "A-B Loop Cleared"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:736
+#: src/atbcmder/ui/universal_viewer/media_panel.py:757
+msgid "A-B Loop: %s → %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:770
+msgid "A-B Loop: Off"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:143
+msgid "Album"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:142
+msgid "Artist"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:235
+msgid "Audio #%d"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:211
+msgid "Audio Bitrate"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:183
+msgid "Audio Codec"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:794
+#: src/atbcmder/ui/universal_viewer/media_panel.py:819
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:232
+msgid "Audio Track"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:595
+msgid "Audio Tracks"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:215
+msgid "Channels"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:479
+msgid "Clear A-B Loop (\\)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:292
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:472
+msgid "Click image in eyedropper mode to copy HEX"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:464
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:465
+msgid "Close Inspector"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:123
+msgid "Container / Format"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1122
+msgid "Copied %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:471
+msgid "Copy HEX color to clipboard"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:514
+msgid "Default Audio Track"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:138
+msgid "Duration"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:297
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:473
+msgid "EXIF & Metadata"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:805
+#: src/atbcmder/ui/universal_viewer/media_panel.py:841
+msgid "Embedded Subtitle"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:550
+msgid "Embedded Subtitles"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:965
+msgid "Export current playlist to M3U8"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:253
+msgid "External Subtitle #%d"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:259
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:468
+msgid "Eyedropper"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1195
+msgid "Eyedropper Color Picker"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
+msgid "File Name"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
+msgid "File Size"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:862
+msgid "Frame %d / %d"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:169
+msgid "Frame Rate"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
+msgid "HDR"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:963
+msgid "Import tracks from M3U / M3U8 playlist"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:237
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:463
+msgid "Inspector"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:732
+msgid "Load Playlist"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:405
+#: src/atbcmder/ui/audio_player_dialog.py:962
+msgid "Load Playlist..."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:967
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1212
+msgid "Loading image..."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:742
+msgid "Loop Point A: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:750
+msgid "Loop Point B must be after Point A"
+msgstr ""
+
+#: src/atbcmder/ui/audio_lyrics.py:215
+#: src/atbcmder/ui/audio_lyrics.py:311
+#: src/atbcmder/ui/audio_player_dialog.py:362
+#: src/atbcmder/ui/audio_player_dialog.py:960
+msgid "Lyrics"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:746
+msgid "M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:271
+msgid "Media Information"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:600
+msgid "Media Information (I)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
+msgid "Mono (1)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1194
+msgid "Next Frame"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
+msgid "No histogram data"
+msgstr ""
+
+#: src/atbcmder/ui/audio_lyrics.py:221
+#: src/atbcmder/ui/audio_lyrics.py:312
+msgid "No lyrics found for this track"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:469
+msgid "Pick pixel color from image"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:258
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:467
+msgid "Pixel Color"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1193
+msgid "Play/Pause Animation"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:593
+msgid "Playback Speed (- / =)"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:734
+msgid "Playlists (*.m3u *.m3u8)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:276
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:382
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:476
+msgid "Pos: —"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1192
+msgid "Previous Frame"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:250
+#: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:466
+msgid "RGB Histogram"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:576
+msgid "Reset Subtitle Delay"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:160
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:162
+msgid "Resolution"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
+msgid "Sample Rate"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:744
+msgid "Save Playlist"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:406
+#: src/atbcmder/ui/audio_player_dialog.py:964
+msgid "Save Playlist..."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
+msgid "Set Loop Point A ([)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
+msgid "Set Loop Point B (])"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:204
+msgid "Stereo (2)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:250
+msgid "Subtitle #%d"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:851
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:570
+msgid "Subtitle Delay: %s ms"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:858
+msgid "Subtitle Delay: 0 ms"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:572
+msgid "Subtitle Earlier -100 ms (G)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:574
+msgid "Subtitle Later +100 ms (H)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:247
+msgid "Subtitle Track"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:965
+msgid "Subtitles (*.srt *.vtt *.ass *.ssa)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:596
+msgid "Subtitles (C / V, Delay G / H)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:141
+msgid "Title"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1196
+msgid "Toggle Inspector"
+msgstr ""
+
+#: src/atbcmder/ui/audio_player_dialog.py:961
+msgid "Toggle Lyrics Panel"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:256
+msgid "Tracks"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:172
+msgid "Video Bitrate"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:157
+msgid "Video Codec"
 msgstr ""

@@ -102,7 +102,8 @@ VIDEO_EXTENSIONS: frozenset[str] = frozenset({
 })
 IMAGE_EXTENSIONS: frozenset[str] = frozenset({
     ".jpg", ".jpeg", ".jfif", ".png", ".gif", ".bmp", ".webp", ".tiff", ".tif",
-    ".svg", ".ico", ".heic", ".psd",
+    ".svg", ".svgz", ".ico", ".icns", ".heic", ".heif", ".psd",
+    ".cr2", ".nef", ".arw", ".dng", ".raf", ".orf", ".rw2",
 })
 # Raster formats the F4 image editor can open and write back.
 IMAGE_EDITABLE_EXTENSIONS: frozenset[str] = frozenset({

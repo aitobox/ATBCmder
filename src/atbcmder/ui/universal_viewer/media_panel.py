@@ -16,10 +16,11 @@ from PySide6.QtWidgets import (
     QFileDialog, QFrame, QGraphicsScene, QGraphicsView, QHBoxLayout, QLabel, QMainWindow,
     QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
-from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
+from PySide6.QtMultimedia import QAudioOutput, QMediaMetaData, QMediaPlayer
 from PySide6.QtMultimediaWidgets import QGraphicsVideoItem
 
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .media_info_dialog import MediaInfoDialog, collect_media_info, format_track_label
 from .subtitle_overlay import SubtitleOverlayWidget
 from .video_osd_overlay import VideoOsdControls, VideoHudFeedback, format_time_ms
 from .playlist_popup import PlaylistPopup
@@ -443,10 +444,19 @@ class MediaPanel(BaseViewerPanel):
         self.sibling_videos: list[str] = []
         self.sibling_index: int = -1
 
-        # Subtitle state
+        # Subtitle & embedded track state
         self.subtitle_paths: list[str] = []
         self.current_subtitle_track: Optional[SubtitleTrack] = None
         self.active_subtitle_index: int = -1
+        self.active_embedded_subtitle_index: int = -1
+        self.embedded_audio_labels: list[str] = []
+        self.embedded_subtitle_labels: list[str] = []
+        self.subtitle_delay_ms: int = 0
+
+        # A-B Loop marker state
+        self.ab_loop_a_ms: Optional[int] = None
+        self.ab_loop_b_ms: Optional[int] = None
+        self.ab_loop_active: bool = False
 
         # Playback configuration
         self.playback_rates: list[float] = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
@@ -522,6 +532,7 @@ class MediaPanel(BaseViewerPanel):
         self.player.playbackStateChanged.connect(self._on_playback_state_changed)
         self.player.mediaStatusChanged.connect(self._on_media_status_changed)
         self.player.errorOccurred.connect(self._on_player_error)
+        self.player.tracksChanged.connect(self._refresh_embedded_tracks)
 
         # OSD Controls signals
         self.osd_controls.play_pause_clicked.connect(self.toggle_play)
@@ -533,6 +544,14 @@ class MediaPanel(BaseViewerPanel):
         self.osd_controls.volume_changed.connect(self.set_volume)
         self.osd_controls.mute_toggled.connect(self.toggle_mute)
         self.osd_controls.subtitle_track_selected.connect(self.select_subtitle_track)
+        self.osd_controls.embedded_subtitle_track_selected.connect(self.select_embedded_subtitle_track)
+        self.osd_controls.audio_track_selected.connect(self.select_audio_track)
+        self.osd_controls.subtitle_delay_delta_requested.connect(self.adjust_subtitle_delay)
+        self.osd_controls.subtitle_delay_reset_requested.connect(self.reset_subtitle_delay)
+        self.osd_controls.ab_loop_set_a_requested.connect(self.set_ab_loop_a)
+        self.osd_controls.ab_loop_set_b_requested.connect(self.set_ab_loop_b)
+        self.osd_controls.ab_loop_clear_requested.connect(self.clear_ab_loop)
+        self.osd_controls.info_clicked.connect(self.show_media_info)
         self.osd_controls.loop_mode_toggled.connect(self.toggle_loop_mode)
         self.osd_controls.rotate_clicked.connect(self.rotate_video)
         self.osd_controls.aspect_ratio_clicked.connect(self.cycle_aspect_ratio)
@@ -549,6 +568,12 @@ class MediaPanel(BaseViewerPanel):
         self._is_active = True
         self.filepath = os.path.abspath(filepath)
         self.rotation_degrees = 0
+        self.subtitle_delay_ms = 0
+        self.active_embedded_subtitle_index = -1
+        self.embedded_audio_labels = []
+        self.embedded_subtitle_labels = []
+        self._reset_ab_loop_state()
+        self.osd_controls.update_audio_tracks_menu([], -1)
         self.error_banner.hide()
         self._last_error = ""
         if self._installed_window is None and self.isVisible():
@@ -630,7 +655,7 @@ class MediaPanel(BaseViewerPanel):
             self.current_subtitle_track = None
             self.active_subtitle_index = -1
             self.video_container.subtitle_overlay.clear_text()
-            self.osd_controls.update_subtitles_menu([], -1)
+            self._sync_subtitles_menu()
 
     def _load_playlist(self) -> None:
         extensions = self.VIDEO_EXTENSIONS if self.is_video_mode else self.AUDIO_EXTENSIONS
@@ -664,12 +689,189 @@ class MediaPanel(BaseViewerPanel):
         text = f"{sign}{offset_ms // 1000}s ({format_time_ms(new_pos)} / {format_time_ms(dur)})"
         self.show_hud(icon, text)
 
+    def frame_step_ms(self) -> int:
+        """Return single-frame duration in milliseconds from video FPS (fallback 33 ms / ~30 fps)."""
+        try:
+            fps_val = self.player.metaData().value(QMediaMetaData.Key.VideoFrameRate)
+            fps = float(fps_val) if fps_val is not None else 0.0
+            if 1.0 <= fps <= 240.0:
+                return max(1, int(round(1000.0 / fps)))
+        except (TypeError, ValueError, RuntimeError):
+            pass
+        return 33
+
     def step_frame(self, forward: bool = True) -> None:
-        """Step video frame-by-frame forward or backward (approx 100ms per step)."""
+        """Step video frame-by-frame forward or backward using true video FPS."""
         if self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:
             self.player.pause()
-        offset = 100 if forward else -100
-        self.skip_relative(offset)
+        step = self.frame_step_ms()
+        offset = step if forward else -step
+        dur = self.player.duration()
+        cur = self.player.position()
+        new_pos = max(0, min(cur + offset, dur)) if dur > 0 else max(0, cur + offset)
+        self.player.setPosition(new_pos)
+        icon = "⏩" if forward else "⏪"
+        sign = "+" if forward else "-"
+        self.show_hud(icon, f"{sign}{step} ms ({format_time_ms(new_pos)})")
+
+    # ------------------------------------------------------------------
+    # A-B Loop Markers
+    # ------------------------------------------------------------------
+
+    def _reset_ab_loop_state(self) -> None:
+        self.ab_loop_a_ms = None
+        self.ab_loop_b_ms = None
+        self.ab_loop_active = False
+        self.osd_controls.set_ab_loop_display(None, None, False)
+
+    def set_ab_loop_a(self, pos_ms: Optional[int] = None) -> None:
+        """Set A-B loop start marker at *pos_ms* (or current playback position)."""
+        pos = max(0, int(self.player.position() if pos_ms is None else pos_ms))
+        self.ab_loop_a_ms = pos
+        if self.ab_loop_b_ms is not None and self.ab_loop_b_ms > pos:
+            self.ab_loop_active = True
+            self.osd_controls.set_ab_loop_display(self.ab_loop_a_ms, self.ab_loop_b_ms, True)
+            self.show_hud(
+                "🔁",
+                safe_tr("A-B Loop: %s → %s", format_time_ms(self.ab_loop_a_ms), format_time_ms(self.ab_loop_b_ms)),
+            )
+        else:
+            self.ab_loop_b_ms = None
+            self.ab_loop_active = False
+            self.osd_controls.set_ab_loop_display(self.ab_loop_a_ms, None, False)
+            self.show_hud("🅰️", safe_tr("Loop Point A: %s", format_time_ms(pos)))
+
+    def set_ab_loop_b(self, pos_ms: Optional[int] = None) -> None:
+        """Set A-B loop end marker at *pos_ms* (or current playback position) and activate loop."""
+        pos = max(0, int(self.player.position() if pos_ms is None else pos_ms))
+        if self.ab_loop_a_ms is None:
+            self.ab_loop_a_ms = 0
+        if pos <= self.ab_loop_a_ms:
+            self.show_hud("⚠️", tr("Loop Point B must be after Point A"))
+            return
+        self.ab_loop_b_ms = pos
+        self.ab_loop_active = True
+        self.osd_controls.set_ab_loop_display(self.ab_loop_a_ms, self.ab_loop_b_ms, True)
+        self.show_hud(
+            "🔁",
+            safe_tr("A-B Loop: %s → %s", format_time_ms(self.ab_loop_a_ms), format_time_ms(self.ab_loop_b_ms)),
+        )
+
+    def clear_ab_loop(self) -> None:
+        """Clear both A and B loop markers."""
+        self._reset_ab_loop_state()
+        self.show_hud("🔁", tr("A-B Loop Cleared"))
+
+    def toggle_or_clear_ab_loop(self) -> None:
+        """Clear active A-B loop markers (or re-enable if paused)."""
+        if self.ab_loop_a_ms is not None or self.ab_loop_b_ms is not None:
+            self.clear_ab_loop()
+        else:
+            self.show_hud("🔁", tr("A-B Loop: Off"))
+
+    # ------------------------------------------------------------------
+    # Embedded Audio & Subtitle Tracks + Subtitle Timing Offset
+    # ------------------------------------------------------------------
+
+    def _sync_subtitles_menu(self) -> None:
+        self.osd_controls.update_subtitles_menu(
+            [os.path.basename(p) for p in self.subtitle_paths],
+            self.active_subtitle_index,
+            embedded_tracks=self.embedded_subtitle_labels,
+            active_embedded_index=self.active_embedded_subtitle_index,
+            delay_ms=self.subtitle_delay_ms,
+        )
+
+    def _refresh_embedded_tracks(self) -> None:
+        """Populate embedded audio and subtitle track menus from ``QMediaPlayer``."""
+        try:
+            audio_tracks = list(self.player.audioTracks())
+            active_audio = int(self.player.activeAudioTrack())
+        except Exception:
+            audio_tracks = []
+            active_audio = -1
+        self.embedded_audio_labels = [
+            format_track_label(meta, i, tr("Audio Track")) for i, meta in enumerate(audio_tracks)
+        ]
+        self.osd_controls.update_audio_tracks_menu(self.embedded_audio_labels, active_audio)
+
+        try:
+            sub_tracks = list(self.player.subtitleTracks())
+            active_sub = int(self.player.activeSubtitleTrack())
+        except Exception:
+            sub_tracks = []
+            active_sub = -1
+        self.embedded_subtitle_labels = [
+            format_track_label(meta, i, tr("Embedded Subtitle")) for i, meta in enumerate(sub_tracks)
+        ]
+        if self.active_subtitle_index == -1:
+            self.active_embedded_subtitle_index = active_sub if 0 <= active_sub < len(sub_tracks) else -1
+        self._sync_subtitles_menu()
+
+    def select_audio_track(self, track_index: int) -> None:
+        """Switch the active embedded audio track on ``QMediaPlayer``."""
+        try:
+            tracks = list(self.player.audioTracks())
+        except Exception:
+            tracks = []
+        if 0 <= track_index < len(tracks):
+            self.player.setActiveAudioTrack(track_index)
+            label = format_track_label(tracks[track_index], track_index, tr("Audio Track"))
+            self.osd_controls.update_audio_tracks_menu(self.embedded_audio_labels, track_index)
+            self.show_hud("🎧", label)
+
+    def select_embedded_subtitle_track(self, track_index: int) -> None:
+        """Select an embedded subtitle track from the media container (or -1 to disable)."""
+        self.current_subtitle_track = None
+        self.active_subtitle_index = -1
+        self.video_container.subtitle_overlay.clear_text()
+        if track_index < 0:
+            self.active_embedded_subtitle_index = -1
+            self.player.setActiveSubtitleTrack(-1)
+            self._sync_subtitles_menu()
+            self.show_hud("💬", tr("Subtitles Off"))
+            return
+        try:
+            tracks = list(self.player.subtitleTracks())
+        except Exception:
+            tracks = []
+        if 0 <= track_index < len(tracks):
+            self.player.setActiveSubtitleTrack(track_index)
+            self.active_embedded_subtitle_index = track_index
+            label = format_track_label(tracks[track_index], track_index, tr("Embedded Subtitle"))
+            self._sync_subtitles_menu()
+            self.show_hud("💬", label)
+
+    def adjust_subtitle_delay(self, delta_ms: int) -> None:
+        """Shift external subtitle timing by *delta_ms* (typically -100 ms / +100 ms)."""
+        self.subtitle_delay_ms += int(delta_ms)
+        self._sync_subtitles_menu()
+        self._update_subtitle_at(self.player.position())
+        delay_str = f"{self.subtitle_delay_ms:+d}" if self.subtitle_delay_ms != 0 else "0"
+        self.show_hud("⏱", safe_tr("Subtitle Delay: %s ms", delay_str))
+
+    def reset_subtitle_delay(self) -> None:
+        """Reset external subtitle timing offset back to 0 ms."""
+        self.subtitle_delay_ms = 0
+        self._sync_subtitles_menu()
+        self._update_subtitle_at(self.player.position())
+        self.show_hud("⏱", tr("Subtitle Delay: 0 ms"))
+
+    def _update_subtitle_at(self, pos_ms: int) -> None:
+        if self.current_subtitle_track:
+            effective_ms = pos_ms - self.subtitle_delay_ms
+            sub_text = self.current_subtitle_track.get_text_at(effective_ms)
+            self.video_container.subtitle_overlay.set_text(sub_text)
+
+    def show_media_info(self) -> None:
+        """Open the Media Information dialog with metadata and track details."""
+        sections = collect_media_info(
+            self.filepath,
+            self.player,
+            external_subtitles=self.subtitle_paths,
+        )
+        dialog = MediaInfoDialog(sections, self)
+        dialog.exec()
 
     def set_playback_rate(self, rate: float) -> None:
         self.player.setPlaybackRate(rate)
@@ -745,13 +947,13 @@ class MediaPanel(BaseViewerPanel):
 
     def select_subtitle_track(self, track_index: int) -> None:
         if track_index == -1:
-            # Disable subtitles
+            # Disable both external and embedded subtitles
             self.current_subtitle_track = None
             self.active_subtitle_index = -1
+            self.active_embedded_subtitle_index = -1
+            self.player.setActiveSubtitleTrack(-1)
             self.video_container.subtitle_overlay.clear_text()
-            self.osd_controls.update_subtitles_menu(
-                [os.path.basename(p) for p in self.subtitle_paths], -1
-            )
+            self._sync_subtitles_menu()
             self.show_hud("💬", tr("Subtitles Off"))
             return
 
@@ -760,7 +962,7 @@ class MediaPanel(BaseViewerPanel):
             path, _ = QFileDialog.getOpenFileName(
                 self, tr("Select Subtitle File"),
                 os.path.dirname(self.filepath),
-                tr("Subtitles (*.srt *.vtt)")
+                tr("Subtitles (*.srt *.vtt *.ass *.ssa)")
             )
             if path and os.path.exists(path):
                 if path not in self.subtitle_paths:
@@ -775,9 +977,10 @@ class MediaPanel(BaseViewerPanel):
             if track:
                 self.current_subtitle_track = track
                 self.active_subtitle_index = track_index
-                self.osd_controls.update_subtitles_menu(
-                    [os.path.basename(p) for p in self.subtitle_paths], track_index
-                )
+                self.active_embedded_subtitle_index = -1
+                self.player.setActiveSubtitleTrack(-1)
+                self._sync_subtitles_menu()
+                self._update_subtitle_at(self.player.position())
                 self.show_hud("💬", os.path.basename(sub_file))
             else:
                 self.show_hud("⚠️", tr("Failed to parse subtitle"))
@@ -1008,13 +1211,43 @@ class MediaPanel(BaseViewerPanel):
             self.toggle_mute()
             return True
         elif key == Qt.Key.Key_BracketLeft:
-            self.cycle_playback_rate(increase=False)
+            if shift:
+                self.cycle_playback_rate(increase=False)
+            else:
+                self.set_ab_loop_a()
             return True
         elif key == Qt.Key.Key_BracketRight:
+            if shift:
+                self.cycle_playback_rate(increase=True)
+            else:
+                self.set_ab_loop_b()
+            return True
+        elif key == Qt.Key.Key_Backslash:
+            self.toggle_or_clear_ab_loop()
+            return True
+        elif key == Qt.Key.Key_Minus:
+            self.cycle_playback_rate(increase=False)
+            return True
+        elif key in (Qt.Key.Key_Equal, Qt.Key.Key_Plus):
             self.cycle_playback_rate(increase=True)
             return True
         elif key in (Qt.Key.Key_0, Qt.Key.Key_Backspace):
             self.reset_playback_rate()
+            return True
+        elif key == Qt.Key.Key_G:
+            if shift:
+                self.reset_subtitle_delay()
+            else:
+                self.adjust_subtitle_delay(-100)
+            return True
+        elif key == Qt.Key.Key_H:
+            if shift:
+                self.reset_subtitle_delay()
+            else:
+                self.adjust_subtitle_delay(100)
+            return True
+        elif key == Qt.Key.Key_I:
+            self.show_media_info()
             return True
         elif key == Qt.Key.Key_Comma:
             self.step_frame(forward=False)
@@ -1056,13 +1289,22 @@ class MediaPanel(BaseViewerPanel):
     # ------------------------------------------------------------------
 
     def _on_position_changed(self, pos_ms: int) -> None:
+        # Enforce A-B loop wrap-around when active
+        if (
+            self.ab_loop_active
+            and self.ab_loop_a_ms is not None
+            and self.ab_loop_b_ms is not None
+            and self.ab_loop_a_ms < self.ab_loop_b_ms
+            and pos_ms >= self.ab_loop_b_ms
+        ):
+            self.player.setPosition(self.ab_loop_a_ms)
+            pos_ms = self.ab_loop_a_ms
+
         dur = self.player.duration()
         self.osd_controls.update_time(pos_ms, dur)
 
-        # Update subtitle text
-        if self.current_subtitle_track:
-            sub_text = self.current_subtitle_track.get_text_at(pos_ms)
-            self.video_container.subtitle_overlay.set_text(sub_text)
+        # Update subtitle text (respecting subtitle_delay_ms offset)
+        self._update_subtitle_at(pos_ms)
 
     def _on_duration_changed(self, duration_ms: int) -> None:
         pos = self.player.position()
@@ -1075,6 +1317,7 @@ class MediaPanel(BaseViewerPanel):
     def _on_media_status_changed(self, status: QMediaPlayer.MediaStatus) -> None:
         if status in (QMediaPlayer.MediaStatus.LoadedMedia, QMediaPlayer.MediaStatus.BufferedMedia):
             self._apply_pending_resume()
+            self._refresh_embedded_tracks()
         elif status == QMediaPlayer.MediaStatus.InvalidMedia:
             self._pending_resume_filepath = ""
         if status == QMediaPlayer.MediaStatus.EndOfMedia:
@@ -1152,6 +1395,8 @@ class MediaPanel(BaseViewerPanel):
         self._inactivity_timer.stop()
         self._pending_resume_filepath = ""
         self._pending_resume_pos_ms = 0
+        self._reset_ab_loop_state()
+        self.subtitle_delay_ms = 0
         self._save_current_position()
         self._remove_window_filter()
         self.player.stop()

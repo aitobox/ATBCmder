@@ -34,22 +34,56 @@ def parse_timestamp_ms(time_str: str) -> Optional[int]:
         if len(parts) == 3:
             h = int(parts[0])
             m = int(parts[1])
-            return int(h * 3600000 + m * 60000 + float(parts[2]) * 1000)
+            return int(round(h * 3600000 + m * 60000 + float(parts[2]) * 1000))
         elif len(parts) == 2:
             m = int(parts[0])
-            return int(m * 60000 + float(parts[1]) * 1000)
+            return int(round(m * 60000 + float(parts[1]) * 1000))
     except (ValueError, IndexError, OverflowError):
         return None
     return None
 
 
+def parse_ass_timestamp_ms(time_str: str) -> Optional[int]:
+    """Parse an ASS/SSA timestamp (``H:MM:SS.cc`` or ``H:MM:SS.mmm``) into milliseconds."""
+    cleaned = time_str.strip().replace(",", ".")
+    parts = cleaned.split(":")
+    if len(parts) != 3:
+        return None
+    try:
+        hours = int(parts[0])
+        minutes = int(parts[1])
+        sec_str = parts[2]
+        if "." in sec_str:
+            whole_s, frac = sec_str.split(".", 1)
+            seconds = int(whole_s)
+            frac_digits = re.sub(r"\D", "", frac)
+            if len(frac_digits) == 2:
+                ms = int(frac_digits) * 10
+            elif len(frac_digits) == 1:
+                ms = int(frac_digits) * 100
+            elif len(frac_digits) >= 3:
+                ms = int(frac_digits[:3])
+            else:
+                ms = 0
+            return hours * 3600000 + minutes * 60000 + seconds * 1000 + ms
+        return int(round(hours * 3600000 + minutes * 60000 + float(sec_str) * 1000))
+    except (ValueError, IndexError, OverflowError):
+        return None
+
+
+_ASS_DRAWING_RE = re.compile(r"\{[^}]*\\p([1-9]\d*)[^}]*\}")
+
+
 def clean_subtitle_text(text: str) -> str:
-    """Remove HTML/formatting tags and clean up whitespace."""
+    """Remove HTML/formatting tags, decode ASS line breaks, and clean up whitespace."""
+    # Convert ASS/SSA explicit line breaks & hard spaces before stripping tags
+    cleaned = text.replace("\\N", "\n").replace("\\n", "\n").replace("\\h", " ")
     # Remove HTML tags like <i>, </b>, <font color="...">
-    cleaned = re.sub(r"<[^>]+>", "", text)
-    # Remove SSA/ASS style override tags like {\an8}
-    cleaned = re.sub(r"\{[^\}]+\}", "", cleaned)
-    return cleaned.strip()
+    cleaned = re.sub(r"<[^>]+>", "", cleaned)
+    # Remove SSA/ASS style override tags like {\an8} or {\pos(100,200)}
+    cleaned = re.sub(r"\{[^}]*\}", "", cleaned)
+    lines = [line.strip() for line in cleaned.splitlines()]
+    return "\n".join(line for line in lines if line).strip()
 
 
 class SubtitleTrack:
@@ -84,7 +118,7 @@ class SubtitleTrack:
 
     @classmethod
     def from_file(cls, filepath: str) -> Optional[SubtitleTrack]:
-        """Parse subtitle file (.srt or .vtt) with multiple encoding fallback."""
+        """Parse subtitle file (.srt, .vtt, .ass, or .ssa) with encoding fallback."""
         try:
             st = os.stat(filepath)
         except OSError:
@@ -92,11 +126,11 @@ class SubtitleTrack:
         if not stat.S_ISREG(st.st_mode):
             return None
         ext = os.path.splitext(filepath)[1].lower()
-        if ext not in {".srt", ".vtt"}:
+        if ext not in {".srt", ".vtt", ".ass", ".ssa"}:
             return None
 
         content = None
-        for enc in ("utf-8", "utf-8-sig", "gb18030", "latin1", "cp1252"):
+        for enc in ("utf-8-sig", "utf-8", "utf-16", "gb18030", "latin1", "cp1252"):
             try:
                 with open(filepath, "r", encoding=enc) as f:
                     content = f.read()
@@ -109,6 +143,8 @@ class SubtitleTrack:
 
         if ext == ".vtt":
             items = cls.parse_vtt(content)
+        elif ext in {".ass", ".ssa"}:
+            items = cls.parse_ass(content)
         else:
             items = cls.parse_srt(content)
 
@@ -164,11 +200,69 @@ class SubtitleTrack:
         blocks = re.split(r"\r?\n\r?\n+", stripped.strip())
         return cls._parse_cue_blocks(blocks)
 
+    @classmethod
+    def parse_ass(cls, content: str) -> list[SubtitleItem]:
+        """Parse SubStation Alpha (.ass / .ssa) ``[Events]`` ``Dialogue:`` lines."""
+        items: list[SubtitleItem] = []
+        in_events = False
+        has_events_header = "[events]" in content.lower()
+        start_idx = 1
+        end_idx = 2
+        text_idx = 9
+        col_count = 10
+
+        for raw_line in content.splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith(";"):
+                continue
+            if line.startswith("[") and line.endswith("]"):
+                in_events = line.lower() == "[events]"
+                continue
+            if has_events_header and not in_events:
+                continue
+
+            lower = line.lower()
+            if lower.startswith("format:"):
+                cols = [c.strip().lower() for c in line.split(":", 1)[1].split(",")]
+                col_count = len(cols)
+                if "start" in cols:
+                    start_idx = cols.index("start")
+                if "end" in cols:
+                    end_idx = cols.index("end")
+                if "text" in cols:
+                    text_idx = cols.index("text")
+                continue
+
+            if not lower.startswith("dialogue:"):
+                continue
+
+            payload = line.split(":", 1)[1].lstrip()
+            parts = payload.split(",", max(col_count - 1, text_idx))
+            if len(parts) <= max(start_idx, end_idx, text_idx):
+                continue
+
+            start_ms = parse_ass_timestamp_ms(parts[start_idx])
+            end_ms = parse_ass_timestamp_ms(parts[end_idx])
+            if start_ms is None or end_ms is None or start_ms > end_ms:
+                continue
+
+            raw_text = parts[text_idx]
+            if _ASS_DRAWING_RE.search(raw_text):
+                continue
+            cleaned = clean_subtitle_text(raw_text)
+            if cleaned:
+                items.append(SubtitleItem(start_ms=start_ms, end_ms=end_ms, text=cleaned))
+
+        return items
+
+
+SUBTITLE_EXTENSIONS: frozenset[str] = frozenset({".srt", ".vtt", ".ass", ".ssa"})
+
 
 def find_subtitles_for_video(video_path: str) -> list[str]:
     """Find subtitle files next to the video whose name starts with the video's stem.
 
-    ``movie.srt``, ``movie.en.srt`` and ``movie_zh.vtt`` match ``movie.mp4``;
+    ``movie.srt``, ``movie.en.srt``, ``movie.ass`` and ``movie_zh.vtt`` match ``movie.mp4``;
     subtitles of other videos in the same folder are never auto-loaded (they
     remain available through "Load External Subtitle...").
     """
@@ -185,7 +279,7 @@ def find_subtitles_for_video(video_path: str) -> list[str]:
             if not entry.is_file():
                 continue
             ext = os.path.splitext(entry.name)[1].lower()
-            if ext in {".srt", ".vtt"}:
+            if ext in SUBTITLE_EXTENSIONS:
                 stem = os.path.splitext(entry.name)[0].lower()
                 full_path = os.path.abspath(entry.path)
                 if stem == base_stem or stem.startswith(base_stem + ".") or stem.startswith(base_stem + "_") or stem.startswith(base_stem + "-"):

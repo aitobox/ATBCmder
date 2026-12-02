@@ -3019,8 +3019,8 @@ msgstr "Копирайте имената в клипборда"
 msgid "Copy Path"
 msgstr "Копиране на пътя"
 
-msgid "Copy Path (%s)"
-msgstr "Копиране на пътя (%s)"
+#~ msgid "Copy Path (%s)"
+#~ msgstr "Копиране на пътя (%s)"
 
 #: src/atbcmder/ui/main_window.py:3844 src/atbcmder/ui/main_window.py:3859
 msgid "Copy Progress"
@@ -17322,4 +17322,146 @@ msgstr ""
 #: src/atbcmder/ui/image_editor_export.py:216
 #: src/atbcmder/ui/image_editor_export.py:411
 msgid "White"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
+msgid "%s (Line %d)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:608
+msgid "Copy JSONPath (%s)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:612
+msgid "Copy Subtree"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:603
+msgid "Copy XPath (%s)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
+msgid "Could not export HTML to '%s'."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
+msgid "Could not export PDF to '%s'."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:521
+msgid "Could not load raw source: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
+msgid "Data Inspector:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1113
+msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
+msgid "Export Markdown as HTML"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
+msgid "Export Markdown as PDF"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
+msgid "Export as HTML…"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
+msgid "Export as PDF…"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
+msgid "Export rendered Markdown as HTML or PDF"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
+msgid "Export ▾"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1587
+msgid "File rotated — reloaded from start"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1581
+msgid "File truncated — reloaded from start"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
+msgid "Frontmatter"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1112
+msgid "Go to Offset"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
+msgid "Go to Offset…"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
+msgid "HTML Files (*.html *.htm);;All Files (*)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1120
+msgid "Invalid offset value"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
+msgid "Jump to a byte offset in hex (0x...) or decimal"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
+msgid "PDF Files (*.pdf);;All Files (*)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:586
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1196
+msgid "Paused — Resume Tail"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:374
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Raw Source"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
+msgid "Show side-by-side synced Source and Preview"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
+msgid "Split"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:339
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1012
+msgid ""
+"Structure truncated for performance — switch to Raw Source to in"
+"spect full file."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:376
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1009
+msgid "Toggle between structured Tree View and formatted Raw Source"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Tree View"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1592
+msgid "Watched file was deleted or moved"
 msgstr ""

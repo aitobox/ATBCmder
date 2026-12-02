@@ -124,7 +124,7 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.SPREADSHEET: frozenset({".csv", ".tsv", ".xlsx", ".xls"}),
     PanelId.PRESENTATION: frozenset({".pptx", ".ppt"}),
     PanelId.MARKDOWN: frozenset({".md", ".markdown"}),
-    PanelId.DATA: frozenset({".json", ".toml", ".yaml", ".yml", ".xml", ".plist"}),
+    PanelId.DATA: frozenset({".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist"}),
     PanelId.SQLITE: frozenset({".sqlite", ".sqlite3", ".db"}),
     PanelId.ARCHIVE: ARCHIVE_EXTENSIONS,
     PanelId.EMAIL: frozenset({".eml"}),
@@ -157,7 +157,7 @@ TEXT_EXTENSIONS: frozenset[str] = frozenset({
     # Shell & scripts
     ".sh", ".bash", ".zsh", ".fish", ".ps1", ".psm1", ".bat", ".cmd",
     # Config & serialization
-    ".json", ".jsonc", ".json5", ".yaml", ".yml", ".toml",
+    ".json", ".jsonl", ".ndjson", ".jsonc", ".json5", ".yaml", ".yml", ".toml",
     ".xml", ".xsl", ".xslt", ".xsd", ".dtd", ".plist",
     ".ini", ".cfg", ".conf", ".properties", ".env", ".envrc",
     ".proto", ".graphql", ".gql",

@@ -324,8 +324,9 @@ def test_text_panel_ini_file_view(tmp_path, qtbot):
     assert "[Settings]" in panel.code_viewer.toPlainText()
     assert "Theme=Dark" in panel.code_viewer.toPlainText()
     assert not panel.is_hex_mode
-    # Plain text extensions should disable syntax highlighter
-    assert panel.highlighter.document() is None
+    # Config files (.ini/.cfg/.conf/.properties) receive Pygments syntax highlighting
+    assert panel.highlighter.document() is panel.code_viewer.document()
+    assert panel.highlighter.current_language in ("ini", "cfg", "dosini")
     assert ".ini" in TextPanel.SUPPORTED_EXTENSIONS
 
     panel.cleanup()

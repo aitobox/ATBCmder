@@ -20,6 +20,7 @@ class FileTailWatcher(QObject):
 
     tail_appended = Signal(str)
     file_truncated = Signal()
+    file_rotated = Signal()
     file_deleted = Signal()
 
     def __init__(self, parent: QObject | None = None) -> None:
@@ -29,6 +30,9 @@ class FileTailWatcher(QObject):
         self._encoding: str = "utf-8"
         self._is_tailing: bool = False
         self._decoder: codecs.IncrementalDecoder = self._make_decoder(self._encoding)
+        self._last_inode: tuple[int, int] | None = None
+        self._last_mtime_ns: int | None = None
+        self._was_missing: bool = False
 
         self._watcher = QFileSystemWatcher(self)
         self._watcher.fileChanged.connect(self._on_file_changed)
@@ -89,9 +93,19 @@ class FileTailWatcher(QObject):
         self._encoding = encoding or "utf-8"
         self._reset_decoder()
         self._is_tailing = True
+        self._last_inode = None
+        self._last_mtime_ns = None
+        self._was_missing = False
 
         if os.path.exists(self._filepath):
             self._watcher.addPath(self._filepath)
+            try:
+                st = os.stat(self._filepath)
+                if stat.S_ISREG(st.st_mode):
+                    self._last_inode = (st.st_dev, st.st_ino)
+                    self._last_mtime_ns = st.st_mtime_ns
+            except OSError:
+                pass
 
         self._timer.start()
 
@@ -100,13 +114,25 @@ class FileTailWatcher(QObject):
         self._is_tailing = False
         self._timer.stop()
         self._reset_decoder()
+        self._last_inode = None
+        self._last_mtime_ns = None
+        self._was_missing = False
 
         watched_files = self._watcher.files()
         if watched_files:
             self._watcher.removePaths(watched_files)
 
+    def _rearm_watcher(self) -> None:
+        """Re-register filepath in QFileSystemWatcher so a newly created inode is tracked."""
+        if not self._filepath:
+            return
+        if self._filepath in self._watcher.files():
+            self._watcher.removePath(self._filepath)
+        if os.path.exists(self._filepath):
+            self._watcher.addPath(self._filepath)
+
     def poll_now(self) -> None:
-        """Check the watched file immediately for size changes, truncation, or deletion."""
+        """Check the watched file immediately for append, rotation, truncation, or deletion."""
         if not self._is_tailing or not self._filepath:
             return
 
@@ -114,6 +140,7 @@ class FileTailWatcher(QObject):
             watched_files = self._watcher.files()
             if self._filepath in watched_files:
                 self._watcher.removePath(self._filepath)
+            self._was_missing = True
             self.file_deleted.emit()
             return
 
@@ -126,11 +153,28 @@ class FileTailWatcher(QObject):
             if not stat.S_ISREG(st.st_mode):
                 return
             current_size = st.st_size
+            current_inode = (st.st_dev, st.st_ino)
+            current_mtime_ns = st.st_mtime_ns
         except OSError:  # file briefly missing (log rotation): wait for the next change event
             return
 
+        # Detect inode change (log rotation via rename + create) or file recreation after delete
+        if self._was_missing or (self._last_inode is not None and current_inode != self._last_inode):
+            self._was_missing = False
+            self._last_inode = current_inode
+            self._last_mtime_ns = current_mtime_ns
+            self._offset = 0
+            self._reset_decoder()
+            self._rearm_watcher()
+            self.file_rotated.emit()
+            return
+
+        if self._last_inode is None:
+            self._last_inode = current_inode
+        self._last_mtime_ns = current_mtime_ns
+
         if current_size < self._offset:
-            # File was truncated or rotated
+            # File was truncated in-place
             self._offset = 0
             self._reset_decoder()
             self.file_truncated.emit()

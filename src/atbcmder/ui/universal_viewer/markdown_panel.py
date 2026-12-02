@@ -1,7 +1,8 @@
-"""MarkdownPanel — Native rich text, source preview, and outline sidebar for Markdown files."""
+"""MarkdownPanel — Native rich text, split preview/source, Pygments highlighting,
+outline sidebar, and HTML/PDF export for Markdown files.
+"""
 from __future__ import annotations
 
-import html
 import io
 import logging
 import os
@@ -12,14 +13,16 @@ import warnings
 from typing import Any, BinaryIO, Optional
 
 from PySide6.QtCore import QEvent, QUrl, Qt
-from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
     QLineEdit,
-    QPlainTextEdit,
+    QMenu,
+    QMessageBox,
     QPushButton,
     QSplitter,
     QStackedWidget,
@@ -35,13 +38,25 @@ from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .html_sanitizer import sanitize_html
-from .link_policy import LinkPolicy
-from .search_bar import ViewerSearchBar
+from .code_viewer import CodeViewerWidget
 from .document_search import DocumentSearch
+from .highlighter_pygments import PygmentsHighlighter
+from .link_policy import LinkPolicy
+from .markdown_renderer import (
+    build_full_markdown_html,
+    build_markdown_css as _build_markdown_css,
+    render_markdown,
+)
+from .search_bar import ViewerSearchBar
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
+
+_MARKDOWN_CSS = _build_markdown_css(False)
+
+MODE_PREVIEW = "preview"
+MODE_SOURCE = "source"
+MODE_SPLIT = "split"
 
 
 class _SpecialFileError(OSError):
@@ -65,151 +80,6 @@ def _open_regular_binary(filepath: str) -> BinaryIO:
         raise
 
 
-def _build_markdown_css(is_dark: bool) -> str:
-    """Build theme-aware stylesheet for rendered Markdown preview."""
-    if is_dark:
-        body_fg = "#e6edf3"
-        body_bg = "#161b22"
-        card_bg = "#1c222b"
-        card_border = "#30363d"
-        heading_fg = "#f0f6fc"
-        code_bg = "#262c36"
-        code_border = "#3d444d"
-        row_even_bg = "#21262e"
-        quote_fg = "#9da7b3"
-        quote_bg = "#21262e"
-        quote_border = "#3d4b60"
-        link_fg = "#58a6ff"
-    else:
-        body_fg = "#24292e"
-        body_bg = "#f6f8fa"
-        card_bg = "#ffffff"
-        card_border = "#d0d7de"
-        heading_fg = "#1f2328"
-        code_bg = "#f6f8fa"
-        code_border = "#eaecef"
-        row_even_bg = "#fcfcfc"
-        quote_fg = "#57606a"
-        quote_bg = "#f6f8fa"
-        quote_border = "#d0d7de"
-        link_fg = "#0969da"
-
-    return f"""
-<style>
-body {{
-    font-size: {font_px('callout')}px;
-    line-height: 1.6;
-    color: {body_fg};
-    background-color: {body_bg};
-    padding: 24px;
-    margin: 0;
-}}
-.markdown-body {{
-    background-color: {card_bg};
-    color: {body_fg};
-    border: 1px solid {card_border};
-    border-radius: 8px;
-    padding: 32px 40px;
-    margin: 0 auto;
-    max-width: 880px;
-}}
-h1, h2, h3, h4, h5, h6 {{
-    color: {heading_fg};
-    margin-top: 24px;
-    margin-bottom: 14px;
-    font-weight: 600;
-}}
-h1 {{ font-size: 2em; border-bottom: 1px solid {card_border}; padding-bottom: 0.3em; }}
-h2 {{ font-size: 1.5em; border-bottom: 1px solid {card_border}; padding-bottom: 0.3em; }}
-h3 {{ font-size: 1.25em; }}
-h4 {{ font-size: 1em; }}
-p {{
-    margin-top: 0;
-    margin-bottom: 16px;
-}}
-code {{
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: 0.9em;
-    color: {body_fg};
-    background-color: {code_bg};
-    padding: 2px 6px;
-    border-radius: 4px;
-    border: 1px solid {code_border};
-}}
-pre {{
-    background-color: {code_bg};
-    color: {body_fg};
-    border: 1px solid {card_border};
-    border-radius: 6px;
-    padding: 16px;
-    overflow: auto;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
-    font-size: {font_px('body')}px;
-    line-height: 1.45;
-}}
-pre code {{
-    background: transparent;
-    color: {body_fg};
-    padding: 0;
-    border: 0;
-}}
-ul, ol {{
-    margin-top: 0;
-    margin-bottom: 16px;
-    padding-left: 2em;
-}}
-li {{
-    margin-bottom: 4px;
-}}
-table {{
-    border-collapse: collapse;
-    width: 100%;
-    margin-top: 12px;
-    margin-bottom: 16px;
-}}
-th, td {{
-    border: 1px solid {card_border};
-    color: {body_fg};
-    padding: 8px 12px;
-    text-align: left;
-}}
-th {{
-    background-color: {code_bg};
-    color: {heading_fg};
-    font-weight: 600;
-}}
-tr:nth-child(even) td {{
-    background-color: {row_even_bg};
-}}
-blockquote {{
-    border-left: 4px solid {quote_border};
-    padding: 4px 16px;
-    color: {quote_fg};
-    margin: 16px 0;
-    background-color: {quote_bg};
-}}
-hr {{
-    border: 0;
-    height: 1px;
-    background-color: {card_border};
-    margin: 24px 0;
-}}
-img {{
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-}}
-a {{
-    color: {link_fg};
-    text-decoration: none;
-}}
-</style>
-"""
-
-
-_MARKDOWN_CSS = _build_markdown_css(False)
-
-
 def _mode_button_text(preview_mode: bool) -> str:
     """Return platform-aware toggle button label for preview/source mode."""
     if preview_mode:
@@ -218,23 +88,33 @@ def _mode_button_text(preview_mode: bool) -> str:
 
 
 class MarkdownPanel(BaseViewerPanel):
-    """Rich viewer for Markdown files supporting styled HTML preview, raw source, and outline tree sidebar."""
+    """Rich viewer for Markdown files supporting styled HTML preview, synced split view,
+    syntax-highlighted raw source, outline sidebar, and HTML/PDF export.
+    """
 
     # Conversion and layout run on the GUI thread; larger files open in TextPanel.
     MAX_RENDER_SIZE: int = 5 * 1024 * 1024
 
     SUPPORTED_EXTENSIONS = frozenset({".md", ".markdown"})
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = (
+        ViewerCapabilities.SEARCH
+        | ViewerCapabilities.SEARCH_OPTIONS
+        | ViewerCapabilities.ZOOM
+        | ViewerCapabilities.EDIT_HANDOFF
+    )
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("MarkdownPanel")
 
+        self.filepath: str = ""
         self._raw_content: str = ""
         self._raw_html_body: str = ""
         self._rendered_html: str = ""
         self._is_preview_mode: bool = True
+        self._view_mode: str = MODE_PREVIEW
+        self._syncing_scroll: bool = False
         self._outline_items: list[QTreeWidgetItem] = []
         self._stats_info: Optional[tuple[int, int, int]] = None
         self._updating_theme: bool = False
@@ -242,6 +122,11 @@ class MarkdownPanel(BaseViewerPanel):
 
         self._setup_ui()
         self._connect_signals()
+
+    @property
+    def view_mode(self) -> str:
+        """Return active view mode: ``'preview'``, ``'source'``, or ``'split'``."""
+        return self._view_mode
 
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
@@ -252,7 +137,7 @@ class MarkdownPanel(BaseViewerPanel):
         return app is not None and app.palette().window().color().lightness() < 128
 
     def _apply_theme(self) -> None:
-        """Apply paired theme foreground/background colors across toolbar, outline, and preview."""
+        """Apply paired theme foreground/background colors across toolbar, outline, source, and preview."""
         if self._updating_theme:
             return
         self._updating_theme = True
@@ -294,14 +179,23 @@ class MarkdownPanel(BaseViewerPanel):
             self.browser.setStyleSheet(
                 f"QTextBrowser {{ background-color: {browser_bg}; color: {browser_fg}; border: none; }}"
             )
-            if self._raw_html_body:
+            self.source_highlighter.set_theme(dark)
+
+            if self._raw_content:
                 sb = self.browser.verticalScrollBar()
                 scroll_val = sb.value()
-                css = _build_markdown_css(dark)
-                full_html = (
-                    f"<html><head>{css}</head>"
-                    f"<body><div class=\"markdown-body\">{self._raw_html_body}</div></body></html>"
-                )
+                rendered = render_markdown(self._raw_content, is_dark=dark)
+                self._raw_html_body = rendered.body_html
+                title = os.path.basename(self.filepath) if self.filepath else ""
+                full_html = build_full_markdown_html(self._raw_html_body, is_dark=dark, title=title)
+                self._rendered_html = full_html
+                self.browser.setHtml(full_html)
+                sb.setValue(scroll_val)
+            elif self._raw_html_body:
+                sb = self.browser.verticalScrollBar()
+                scroll_val = sb.value()
+                title = os.path.basename(self.filepath) if self.filepath else ""
+                full_html = build_full_markdown_html(self._raw_html_body, is_dark=dark, title=title)
                 self._rendered_html = full_html
                 self.browser.setHtml(full_html)
                 sb.setValue(scroll_val)
@@ -333,7 +227,7 @@ class MarkdownPanel(BaseViewerPanel):
         if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
             self._apply_theme()
 
-    def closeEvent(self, event) -> None:
+    def closeEvent(self, event: Any) -> None:
         self._disconnect_theme_signal()
         super().closeEvent(event)
 
@@ -350,7 +244,11 @@ class MarkdownPanel(BaseViewerPanel):
         tb_layout.setSpacing(space("md"))
 
         outline_text = tr("Outline (⌥O)") if sys.platform == "darwin" else tr("Outline (Alt+O)")
-        outline_tip = tr("Toggle Document Outline Sidebar (⌥O)") if sys.platform == "darwin" else tr("Toggle Document Outline Sidebar (Alt+O)")
+        outline_tip = (
+            tr("Toggle Document Outline Sidebar (⌥O)")
+            if sys.platform == "darwin"
+            else tr("Toggle Document Outline Sidebar (Alt+O)")
+        )
         self.btn_toggle_outline = QPushButton(outline_text, self.top_bar)
         self.btn_toggle_outline.setCheckable(True)
         self.btn_toggle_outline.setChecked(True)
@@ -361,9 +259,25 @@ class MarkdownPanel(BaseViewerPanel):
         tb_layout.addWidget(self.info_label)
         tb_layout.addStretch(1)
 
+        self.btn_split_mode = QPushButton(tr("Split"), self.top_bar)
+        self.btn_split_mode.setCheckable(True)
+        self.btn_split_mode.setToolTip(tr("Show side-by-side synced Source and Preview"))
+        tb_layout.addWidget(self.btn_split_mode)
+
         self.btn_toggle_mode = QPushButton(_mode_button_text(True), self.top_bar)
         self.btn_toggle_mode.setToolTip(tr("Toggle between rendered preview and raw Markdown source"))
         tb_layout.addWidget(self.btn_toggle_mode)
+
+        self.btn_export = QPushButton(tr("Export ▾"), self.top_bar)
+        self.btn_export.setToolTip(tr("Export rendered Markdown as HTML or PDF"))
+        self._export_menu = QMenu(self.btn_export)
+        self._action_export_html = QAction(tr("Export as HTML…"), self._export_menu)
+        self._action_export_pdf = QAction(tr("Export as PDF…"), self._export_menu)
+        self._export_menu.addAction(self._action_export_html)
+        self._export_menu.addAction(self._action_export_pdf)
+        self.btn_export.setMenu(self._export_menu)
+        tb_layout.addWidget(self.btn_export)
+
         self._toolbar_overflow = OverflowController(self.top_bar)
 
         layout.addWidget(self.top_bar)
@@ -380,13 +294,11 @@ class MarkdownPanel(BaseViewerPanel):
         outline_layout.setContentsMargins(*insets("sm"))
         outline_layout.setSpacing(space("sm"))
 
-        # Outline filter input directly at top
         self.outline_filter_edit = QLineEdit(self.outline_frame)
         self.outline_filter_edit.setPlaceholderText(tr("Filter headings..."))
         self.outline_filter_edit.setClearButtonEnabled(True)
         outline_layout.addWidget(self.outline_filter_edit)
 
-        # Outline tree widget
         self.outline_tree = QTreeWidget(self.outline_frame)
         self.outline_tree.setHeaderHidden(True)
         self.outline_tree.setAlternatingRowColors(True)
@@ -394,7 +306,6 @@ class MarkdownPanel(BaseViewerPanel):
         self.outline_tree.setIndentation(14)
         outline_layout.addWidget(self.outline_tree, 1)
 
-        # Empty outline state label
         self.empty_outline_lbl = QLabel(tr("(No outline headings)"), self.outline_frame)
         self.empty_outline_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.empty_outline_lbl.hide()
@@ -408,21 +319,39 @@ class MarkdownPanel(BaseViewerPanel):
         content_layout.setContentsMargins(0, 0, 0, 0)
         content_layout.setSpacing(0)
 
-        # Main content stack
+        # Main content stack: 0 = Preview, 1 = Source, 2 = Split (Source | Preview)
         self.stack = QStackedWidget(content_widget)
         content_layout.addWidget(self.stack, 1)
 
-        # Preview: QTextBrowser
-        self.browser = QTextBrowser(self.stack)
-        self.stack.addWidget(self.browser)
+        self._preview_host = QWidget(self.stack)
+        self._preview_host_layout = QVBoxLayout(self._preview_host)
+        self._preview_host_layout.setContentsMargins(0, 0, 0, 0)
+        self._preview_host_layout.setSpacing(0)
 
-        # Source: QPlainTextEdit
-        self.source_edit = QPlainTextEdit(self.stack)
+        self._source_host = QWidget(self.stack)
+        self._source_host_layout = QVBoxLayout(self._source_host)
+        self._source_host_layout.setContentsMargins(0, 0, 0, 0)
+        self._source_host_layout.setSpacing(0)
+
+        self.split_view = QSplitter(Qt.Orientation.Horizontal, self.stack)
+        self.split_view.setChildrenCollapsible(False)
+
+        # Preview: QTextBrowser
+        self.browser = QTextBrowser(self._preview_host)
+        self._preview_host_layout.addWidget(self.browser)
+
+        # Source: CodeViewerWidget + PygmentsHighlighter
+        self.source_edit = CodeViewerWidget(self._source_host)
         self.source_edit.setReadOnly(True)
-        mono_font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
-        mono_font.setPointSize(12)
-        self.source_edit.setFont(mono_font)
-        self.stack.addWidget(self.source_edit)
+        self.source_edit.setUndoRedoEnabled(False)
+        self.source_highlighter = PygmentsHighlighter(self.source_edit.document())
+        self.source_highlighter.set_theme(self._is_dark_theme())
+        self.source_highlighter.set_language("markdown")
+        self._source_host_layout.addWidget(self.source_edit)
+
+        self.stack.addWidget(self._preview_host)  # index 0
+        self.stack.addWidget(self._source_host)   # index 1
+        self.stack.addWidget(self.split_view)     # index 2
 
         # Search Bar
         self.search_bar = ViewerSearchBar(content_widget)
@@ -436,12 +365,23 @@ class MarkdownPanel(BaseViewerPanel):
     def _connect_signals(self) -> None:
         self.btn_toggle_outline.toggled.connect(self._on_toggle_outline)
         self.btn_toggle_mode.clicked.connect(self._toggle_mode)
+        self.btn_split_mode.clicked.connect(self._on_split_button_clicked)
+        self._action_export_html.triggered.connect(self.export_html_dialog)
+        self._action_export_pdf.triggered.connect(self.export_pdf_dialog)
         self.outline_filter_edit.textChanged.connect(self._apply_outline_filter)
         self.outline_tree.itemClicked.connect(self._on_outline_item_clicked)
 
+        # Bidirectional proportional scroll synchronization for Split view
+        self.source_edit.verticalScrollBar().valueChanged.connect(self._on_source_scrolled)
+        self.browser.verticalScrollBar().valueChanged.connect(self._on_browser_scrolled)
+
         self._link_policy = LinkPolicy(
-            self.browser, lambda: self.filepath or "", open_in_viewer=self._open_markdown_in_viewer)
-        self._doc_search = DocumentSearch(self.search_bar, lambda: (self.browser if self._is_preview_mode else self.source_edit))
+            self.browser, lambda: self.filepath or "", open_in_viewer=self._open_markdown_in_viewer
+        )
+        self._doc_search = DocumentSearch(
+            self.search_bar,
+            lambda: (self.source_edit if self._view_mode == MODE_SOURCE else self.browser),
+        )
         self.search_bar.closed.connect(self._on_search_closed)
 
         # Shortcuts
@@ -449,6 +389,88 @@ class MarkdownPanel(BaseViewerPanel):
         QShortcut(QKeySequence("Ctrl+Shift+V"), self, self._toggle_mode)
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
         self._connect_theme_signal()
+
+    # ------------------------------------------------------------------
+    # View Modes & Scroll Sync
+    # ------------------------------------------------------------------
+
+    def set_view_mode(self, mode: str) -> None:
+        """Switch between ``'preview'``, ``'source'``, and ``'split'`` modes."""
+        target = mode if mode in (MODE_PREVIEW, MODE_SOURCE, MODE_SPLIT) else MODE_PREVIEW
+        self._view_mode = target
+        self._is_preview_mode = target == MODE_PREVIEW
+
+        if target == MODE_SPLIT:
+            self._preview_host_layout.removeWidget(self.browser)
+            self._source_host_layout.removeWidget(self.source_edit)
+            self.split_view.addWidget(self.source_edit)
+            self.split_view.addWidget(self.browser)
+            self.source_edit.show()
+            self.browser.show()
+            half = max(200, self.stack.width() // 2)
+            self.split_view.setSizes([half, half])
+            self.stack.setCurrentIndex(2)
+            self.btn_split_mode.setChecked(True)
+            self.btn_toggle_mode.setText(_mode_button_text(True))
+        elif target == MODE_SOURCE:
+            self._source_host_layout.addWidget(self.source_edit)
+            self._preview_host_layout.addWidget(self.browser)
+            self.source_edit.show()
+            self.stack.setCurrentIndex(1)
+            self.btn_split_mode.setChecked(False)
+            self.btn_toggle_mode.setText(_mode_button_text(False))
+        else:
+            self._preview_host_layout.addWidget(self.browser)
+            self._source_host_layout.addWidget(self.source_edit)
+            self.browser.show()
+            self.stack.setCurrentIndex(0)
+            self.btn_split_mode.setChecked(False)
+            self.btn_toggle_mode.setText(_mode_button_text(True))
+
+    def _toggle_mode(self) -> None:
+        if self._view_mode == MODE_PREVIEW:
+            self.set_view_mode(MODE_SOURCE)
+        else:
+            self.set_view_mode(MODE_PREVIEW)
+
+    def _on_split_button_clicked(self, checked: bool) -> None:
+        self.set_view_mode(MODE_SPLIT if checked else MODE_PREVIEW)
+
+    def _on_source_scrolled(self, value: int) -> None:
+        if self._view_mode != MODE_SPLIT or self._syncing_scroll:
+            return
+        src_sb = self.source_edit.verticalScrollBar()
+        dst_sb = self.browser.verticalScrollBar()
+        src_max = src_sb.maximum()
+        dst_max = dst_sb.maximum()
+        if src_max <= 0 or dst_max <= 0:
+            return
+        self._syncing_scroll = True
+        try:
+            ratio = value / float(src_max)
+            dst_sb.setValue(int(round(ratio * dst_max)))
+        finally:
+            self._syncing_scroll = False
+
+    def _on_browser_scrolled(self, value: int) -> None:
+        if self._view_mode != MODE_SPLIT or self._syncing_scroll:
+            return
+        src_sb = self.browser.verticalScrollBar()
+        dst_sb = self.source_edit.verticalScrollBar()
+        src_max = src_sb.maximum()
+        dst_max = dst_sb.maximum()
+        if src_max <= 0 or dst_max <= 0:
+            return
+        self._syncing_scroll = True
+        try:
+            ratio = value / float(src_max)
+            dst_sb.setValue(int(round(ratio * dst_max)))
+        finally:
+            self._syncing_scroll = False
+
+    # ------------------------------------------------------------------
+    # Links, Zoom, Export
+    # ------------------------------------------------------------------
 
     def _on_browser_anchor_clicked(self, url: QUrl) -> None:
         """Route a clicked link through the shared viewer link policy."""
@@ -467,25 +489,101 @@ class MarkdownPanel(BaseViewerPanel):
         return True
 
     def zoom_in(self) -> None:
-        if self._is_preview_mode:
+        if self._view_mode == MODE_SOURCE:
+            self.source_edit.zoom_in()
+        elif self._view_mode == MODE_SPLIT:
             self.browser.zoomIn(1)
+            self.source_edit.zoom_in()
         else:
-            self.source_edit.zoomIn(1)
+            self.browser.zoomIn(1)
 
     def zoom_out(self) -> None:
-        if self._is_preview_mode:
+        if self._view_mode == MODE_SOURCE:
+            self.source_edit.zoom_out()
+        elif self._view_mode == MODE_SPLIT:
             self.browser.zoomOut(1)
+            self.source_edit.zoom_out()
         else:
-            self.source_edit.zoomOut(1)
+            self.browser.zoomOut(1)
 
     def reset_zoom(self) -> None:
         doc = self.browser.document()
         font = doc.defaultFont()
         font.setPointSize(14)
         doc.setDefaultFont(font)
-        source_font = self.source_edit.font()
-        source_font.setPointSize(12)
-        self.source_edit.setFont(source_font)
+        self.source_edit.zoom_reset()
+
+    def export_html(self, output_path: str) -> bool:
+        """Write self-contained rendered HTML to *output_path*."""
+        if not output_path or not self._rendered_html:
+            return False
+        try:
+            with open(output_path, "w", encoding="utf-8") as fh:
+                fh.write(self._rendered_html)
+            return True
+        except OSError as exc:
+            _log.warning("Failed to export Markdown HTML to %s: %s", output_path, exc)
+            return False
+
+    def export_pdf(self, output_path: str) -> bool:
+        """Print rendered Markdown preview to a PDF file using ``QPrinter``."""
+        if not output_path or not self._rendered_html:
+            return False
+        try:
+            from PySide6.QtPrintSupport import QPrinter
+
+            printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+            printer.setOutputFormat(QPrinter.OutputFormat.PdfFormat)
+            printer.setOutputFileName(output_path)
+            self.browser.document().print_(printer)
+            return os.path.isfile(output_path) and os.path.getsize(output_path) > 0
+        except Exception as exc:
+            _log.warning("Failed to export Markdown PDF to %s: %s", output_path, exc)
+            return False
+
+    def export_html_dialog(self) -> None:
+        """Prompt user for a destination HTML path and export rendered preview."""
+        if not self._rendered_html:
+            return
+        stem = os.path.splitext(self.filepath)[0] if self.filepath else "document"
+        target, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("Export Markdown as HTML"),
+            f"{stem}.html",
+            tr("HTML Files (*.html *.htm);;All Files (*)"),
+        )
+        if not target:
+            return
+        if not self.export_html(target):
+            QMessageBox.warning(
+                self,
+                tr("Export Failed"),
+                safe_tr("Could not export HTML to '%s'.", target),
+            )
+
+    def export_pdf_dialog(self) -> None:
+        """Prompt user for a destination PDF path and export rendered preview."""
+        if not self._rendered_html:
+            return
+        stem = os.path.splitext(self.filepath)[0] if self.filepath else "document"
+        target, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("Export Markdown as PDF"),
+            f"{stem}.pdf",
+            tr("PDF Files (*.pdf);;All Files (*)"),
+        )
+        if not target:
+            return
+        if not self.export_pdf(target):
+            QMessageBox.warning(
+                self,
+                tr("Export Failed"),
+                safe_tr("Could not export PDF to '%s'.", target),
+            )
+
+    # ------------------------------------------------------------------
+    # Outline & Navigation
+    # ------------------------------------------------------------------
 
     def _toggle_outline_shortcut(self) -> None:
         self.btn_toggle_outline.setChecked(not self.btn_toggle_outline.isChecked())
@@ -526,13 +624,18 @@ class MarkdownPanel(BaseViewerPanel):
             return
         anchor_id = item.data(0, Qt.ItemDataRole.UserRole)
         heading_name = item.data(0, Qt.ItemDataRole.UserRole + 1)
+        line_number = item.data(0, Qt.ItemDataRole.UserRole + 2)
 
-        if self._is_preview_mode:
-            if anchor_id:
-                self.browser.scrollToAnchor(anchor_id)
-        else:
-            if heading_name:
-                self._jump_to_source_heading(heading_name)
+        if self._view_mode in (MODE_PREVIEW, MODE_SPLIT) and anchor_id:
+            self.browser.scrollToAnchor(str(anchor_id))
+
+        if self._view_mode in (MODE_SOURCE, MODE_SPLIT):
+            if isinstance(line_number, int) and line_number >= 1:
+                self.source_edit.goto_line(line_number)
+                if self._view_mode == MODE_SOURCE:
+                    self.source_edit.setFocus()
+            elif heading_name:
+                self._jump_to_source_heading(str(heading_name))
 
     def _jump_to_source_heading(self, heading_name: str) -> None:
         doc = self.source_edit.document()
@@ -549,24 +652,23 @@ class MarkdownPanel(BaseViewerPanel):
                     self.source_edit.setFocus()
                     break
 
-    def _toggle_mode(self) -> None:
-        self._is_preview_mode = not self._is_preview_mode
-        self.stack.setCurrentIndex(0 if self._is_preview_mode else 1)
-        self.btn_toggle_mode.setText(_mode_button_text(self._is_preview_mode))
-
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
 
     def _on_search_closed(self) -> None:
         self.search_bar.hide()
-        if self._is_preview_mode:
-            self.browser.setFocus()
-        else:
+        if self._view_mode == MODE_SOURCE:
             self.source_edit.setFocus()
+        else:
+            self.browser.setFocus()
 
     def _find_text(self, text: str, forward: bool = True) -> None:
         """Search *text* in the rendered content (counted, highlighted, wrapping)."""
         self._doc_search.search(text, forward)
+
+    # ------------------------------------------------------------------
+    # Load & Cleanup
+    # ------------------------------------------------------------------
 
     def load(self, filepath: str) -> None:
         self._connect_theme_signal()
@@ -603,6 +705,7 @@ class MarkdownPanel(BaseViewerPanel):
 
         try:
             from ...utils.encoding_utils import detect_text_encoding
+
             with _open_regular_binary(filepath) as f:
                 raw_bytes = f.read()
             codec, _ = detect_text_encoding(raw_bytes)
@@ -610,34 +713,23 @@ class MarkdownPanel(BaseViewerPanel):
             self._raw_content = content
             self.source_edit.setPlainText(content)
 
-            # Convert markdown to HTML and extract TOC
-            toc_tokens: list[dict[str, Any]] = []
-            try:
-                import markdown
-
-                md = markdown.Markdown(
-                    extensions=["extra", "tables", "fenced_code", "toc", "sane_lists"],
-                )
-                raw_html = sanitize_html(md.convert(content))
-                toc_tokens = getattr(md, "toc_tokens", [])
-            except ImportError:
-                raw_html = f"<pre>{html.escape(content)}</pre>"
-
-            self._raw_html_body = raw_html
-            css = _build_markdown_css(self._is_dark_theme())
-            full_html = (
-                f"<html><head>{css}</head>"
-                f"<body><div class=\"markdown-body\">{raw_html}</div></body></html>"
+            dark = self._is_dark_theme()
+            rendered = render_markdown(content, is_dark=dark)
+            self._raw_html_body = rendered.body_html
+            full_html = build_full_markdown_html(
+                self._raw_html_body,
+                is_dark=dark,
+                title=os.path.basename(filepath),
             )
             self._rendered_html = full_html
 
-            # Configure local base URL for relative images
+            # Configure local base URL for relative images BEFORE setHtml
             base_dir = os.path.dirname(os.path.abspath(filepath))
             self.browser.document().setBaseUrl(QUrl.fromLocalFile(base_dir + os.sep))
             self.browser.setHtml(full_html)
 
-            # Populate outline tree
-            self._build_outline(toc_tokens)
+            # Populate outline tree with exact line numbers
+            self._build_outline(rendered.toc_tokens)
 
             # Stats
             words = len(re.findall(r"\b\w+\b", content))
@@ -649,16 +741,14 @@ class MarkdownPanel(BaseViewerPanel):
             )
 
             # Default to preview
-            self._is_preview_mode = True
-            self.stack.setCurrentIndex(0)
-            self.btn_toggle_mode.setText(_mode_button_text(True))
+            self.set_view_mode(MODE_PREVIEW)
 
         except _SpecialFileError:
             self.info_label.setText(safe_tr("Skipped special file '%s': not a regular file", filepath))
         except Exception as e:
             _log.warning("Failed to render Markdown file %s: %s", filepath, e)
             self.source_edit.setPlainText(self._raw_content)
-            self.stack.setCurrentIndex(1)
+            self.set_view_mode(MODE_SOURCE)
             self.info_label.setText(safe_tr("Error rendering: %s", str(e)))
 
     def _build_outline(self, tokens: list[dict[str, Any]]) -> None:
@@ -668,12 +758,17 @@ class MarkdownPanel(BaseViewerPanel):
 
         def _add_nodes(tok_list: list[dict[str, Any]], parent_node: Any) -> None:
             for tok in tok_list:
-                name = tok.get("name", "").strip()
-                anchor_id = tok.get("id", "")
+                name = str(tok.get("name", "")).strip()
+                anchor_id = str(tok.get("id", ""))
+                line_no = tok.get("line")
                 item = QTreeWidgetItem(parent_node, [name])
-                item.setToolTip(0, name)
+                if isinstance(line_no, int) and line_no >= 1:
+                    item.setToolTip(0, safe_tr("%s (Line %d)", name, line_no))
+                else:
+                    item.setToolTip(0, name)
                 item.setData(0, Qt.ItemDataRole.UserRole, anchor_id)
                 item.setData(0, Qt.ItemDataRole.UserRole + 1, name)
+                item.setData(0, Qt.ItemDataRole.UserRole + 2, line_no)
                 self._outline_items.append(item)
                 children = tok.get("children", [])
                 if children:
@@ -709,14 +804,24 @@ class MarkdownPanel(BaseViewerPanel):
     def retranslate_ui(self) -> None:
         if sys.platform == "darwin":
             self.btn_toggle_outline.setText(tr("Outline (⌥O)"))
-            self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (⌥O)")))
+            self.btn_toggle_outline.setToolTip(
+                enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (⌥O)"))
+            )
         else:
             self.btn_toggle_outline.setText(tr("Outline (Alt+O)"))
-            self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (Alt+O)")))
+            self.btn_toggle_outline.setToolTip(
+                enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (Alt+O)"))
+            )
         self.outline_filter_edit.setPlaceholderText(tr("Filter headings..."))
         self.empty_outline_lbl.setText(tr("(No outline headings)"))
-        self.btn_toggle_mode.setText(_mode_button_text(self._is_preview_mode))
+        self.btn_split_mode.setText(tr("Split"))
+        self.btn_split_mode.setToolTip(tr("Show side-by-side synced Source and Preview"))
+        self.btn_toggle_mode.setText(_mode_button_text(self._view_mode != MODE_SOURCE))
         self.btn_toggle_mode.setToolTip(tr("Toggle between rendered preview and raw Markdown source"))
+        self.btn_export.setText(tr("Export ▾"))
+        self.btn_export.setToolTip(tr("Export rendered Markdown as HTML or PDF"))
+        self._action_export_html.setText(tr("Export as HTML…"))
+        self._action_export_pdf.setText(tr("Export as PDF…"))
         self.search_bar.retranslate_ui()
         if self._stats_info is not None:
             self.info_label.setText(

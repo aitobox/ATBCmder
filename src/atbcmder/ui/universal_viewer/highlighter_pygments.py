@@ -57,6 +57,18 @@ _BLOCK_COMMENTS: dict[str, tuple[str, str]] = {
 }
 _IN_BLOCK_COMMENT = "#atb-block-comment"
 
+_EXTRA_LEXER_ALIASES: dict[str, str] = {
+    ".ini": "ini",
+    "ini": "ini",
+    ".cfg": "ini",
+    "cfg": "ini",
+    ".conf": "ini",
+    "conf": "ini",
+    ".properties": "properties",
+    "properties": "properties",
+}
+
+
 _SHEBANG_RE = re.compile(r"^#!\s*(\S+)(?:\s+(\S+))?")
 
 
@@ -371,6 +383,15 @@ class PygmentsHighlighter(QSyntaxHighlighter):
 
     def _find_pygments_lexer(self, name: str) -> Any:
         """Find Pygments lexer by filename, alias, or extension."""
+        # 0. Explicit config/ini aliases (e.g. .conf has no default filename glob in Pygments)
+        ext = os.path.splitext(name)[1].lower()
+        alias = _EXTRA_LEXER_ALIASES.get(ext) or _EXTRA_LEXER_ALIASES.get(name.lower())
+        if alias:
+            try:
+                return get_lexer_by_name(alias, stripnl=False)
+            except Exception as exc:
+                logger.debug("Pygments explicit alias lookup failed for %s -> %s: %s", name, alias, exc)
+
         # 1. Try filename / path if contains dot, slash, or matches well-known files
         try:
             if "." in name or "/" in name or "\\" in name or name in ("Dockerfile", "Makefile", "CMakeLists.txt"):

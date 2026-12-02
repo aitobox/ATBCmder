@@ -2761,8 +2761,8 @@ msgstr "复制名称到剪贴板"
 msgid "Copy Path"
 msgstr "复制路径"
 
-msgid "Copy Path (%s)"
-msgstr "复制路径（%s）"
+#~ msgid "Copy Path (%s)"
+#~ msgstr "复制路径（%s）"
 
 #: src/atbcmder/ui/main_window.py:3844 src/atbcmder/ui/main_window.py:3859
 msgid "Copy Progress"
@@ -17024,3 +17024,145 @@ msgstr "切换对比调整前的图像"
 #: src/atbcmder/ui/image_editor_export.py:411
 msgid "White"
 msgstr "白色"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
+msgid "%s (Line %d)"
+msgstr "%s（第 %d 行）"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:608
+msgid "Copy JSONPath (%s)"
+msgstr "复制 JSONPath（%s）"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:612
+msgid "Copy Subtree"
+msgstr "复制子树"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:603
+msgid "Copy XPath (%s)"
+msgstr "复制 XPath（%s）"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
+msgid "Could not export HTML to '%s'."
+msgstr "无法导出 HTML 到“%s”。"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
+msgid "Could not export PDF to '%s'."
+msgstr "无法导出 PDF 到“%s”。"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:521
+msgid "Could not load raw source: %s"
+msgstr "无法加载原始源码：%s"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
+msgid "Data Inspector:"
+msgstr "数据检视器："
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1113
+msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
+msgstr "请输入十六进制 (0x...) 或十进制字节偏移量（0 - 0x%X）："
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
+msgid "Export Markdown as HTML"
+msgstr "将 Markdown 导出为 HTML"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
+msgid "Export Markdown as PDF"
+msgstr "将 Markdown 导出为 PDF"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
+msgid "Export as HTML…"
+msgstr "导出为 HTML…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
+msgid "Export as PDF…"
+msgstr "导出为 PDF…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
+msgid "Export rendered Markdown as HTML or PDF"
+msgstr "将渲染后的 Markdown 导出为 HTML 或 PDF"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
+msgid "Export ▾"
+msgstr "导出 ▾"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1587
+msgid "File rotated — reloaded from start"
+msgstr "文件已轮转 — 已从开头重新加载"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1581
+msgid "File truncated — reloaded from start"
+msgstr "文件已截断 — 已从开头重新加载"
+
+#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
+msgid "Frontmatter"
+msgstr "文档元数据"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1112
+msgid "Go to Offset"
+msgstr "跳转到偏移量"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
+msgid "Go to Offset…"
+msgstr "跳转偏移…"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
+msgid "HTML Files (*.html *.htm);;All Files (*)"
+msgstr "HTML 文件 (*.html *.htm);;所有文件 (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1120
+msgid "Invalid offset value"
+msgstr "无效的偏移量"
+
+#: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
+msgid "Jump to a byte offset in hex (0x...) or decimal"
+msgstr "跳转到十六进制 (0x...) 或十进制字节偏移位置"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
+msgid "PDF Files (*.pdf);;All Files (*)"
+msgstr "PDF 文件 (*.pdf);;所有文件 (*)"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:586
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1196
+msgid "Paused — Resume Tail"
+msgstr "已暂停 — 恢复实时追踪"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:374
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Raw Source"
+msgstr "原始源码"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
+msgid "Show side-by-side synced Source and Preview"
+msgstr "并排分屏显示并同步滚动源码与预览"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
+msgid "Split"
+msgstr "分屏"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:339
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1012
+msgid ""
+"Structure truncated for performance — switch to Raw Source to in"
+"spect full file."
+msgstr "为保障性能已截断结构展示 — 可切换至“原始源码”查看完整文件内容。"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:376
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1009
+msgid "Toggle between structured Tree View and formatted Raw Source"
+msgstr "在结构化树视图与格式化原始源码之间切换"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:495
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1007
+msgid "Tree View"
+msgstr "树视图"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1592
+msgid "Watched file was deleted or moved"
+msgstr "正在追踪的文件已被删除或移动"

@@ -126,19 +126,7 @@ class CodeViewerWidget(QPlainTextEdit):
         self._max_text_width = int(cfg.get("viewer", "max_text_width", default=1024))
 
     def setPlainText(self, text: str) -> None:
-        """Set plain text, wrapping lines exceeding _max_text_width to prevent rendering lockup."""
-        max_w = getattr(self, "_max_text_width", 1024)
-        if max_w > 0 and text and len(text) > max_w:
-            lines = text.split("\n")
-            if any(len(l) > max_w for l in lines):
-                wrapped: list[str] = []
-                for line in lines:
-                    if len(line) <= max_w:
-                        wrapped.append(line)
-                    else:
-                        for i in range(0, len(line), max_w):
-                            wrapped.append(line[i:i + max_w])
-                text = "\n".join(wrapped)
+        """Set plain text directly without injecting synthetic line breaks."""
         super().setPlainText(text)
 
     @property
@@ -200,10 +188,10 @@ class CodeViewerWidget(QPlainTextEdit):
         is_dark = base_bg.lightness() < 128
         if is_dark:
             gutter_bg = palette.color(self.backgroundRole()).lighter(110)
-            text_color = palette.color(self.foregroundRole()).darker(140)
+            text_color = QColor("#8b949e")
         else:
             gutter_bg = palette.color(self.backgroundRole()).darker(105)
-            text_color = palette.color(self.foregroundRole()).lighter(160)
+            text_color = QColor("#6e7781")
 
         painter.fillRect(event.rect(), gutter_bg)
 

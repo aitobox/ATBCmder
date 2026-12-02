@@ -16845,247 +16845,247 @@ msgstr "Viser bare de første %d oppføringene."
 
 #: src/atbcmder/ui/editor/window.py:1054
 msgid "%s (On Disk)"
-msgstr ""
+msgstr "%s (på disk)"
 
 #: src/atbcmder/ui/editor/window.py:1055
 msgid "%s (Unsaved Buffer)"
-msgstr ""
+msgstr "%s (ulagret buffer)"
 
 #: src/atbcmder/ui/editor/window.py:307
 #: src/atbcmder/ui/editor/window.py:2002
 msgid "&Diff Unsaved Changes..."
-msgstr ""
+msgstr "&Sammenlign ulagrede endringer..."
 
 #: src/atbcmder/ui/editor/window.py:378
 #: src/atbcmder/ui/editor/window.py:2015
 msgid "&Duplicate Line"
-msgstr ""
+msgstr "&Dupliser linje"
 
 #: src/atbcmder/ui/editor/window.py:398
 #: src/atbcmder/ui/editor/window.py:2019
 msgid "&Sort Lines"
-msgstr ""
+msgstr "&Sorter linjer"
 
 #: src/atbcmder/ui/editor/status_bar.py:296
 #: src/atbcmder/ui/editor/status_bar.py:705
 msgid "Auto"
-msgstr ""
+msgstr "Automatisk"
 
 #: src/atbcmder/ui/editor/status_bar.py:696
 msgid "Buffer is read-only"
-msgstr ""
+msgstr "Bufferen er skrivebeskyttet"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:160
 msgid "Compare editor buffer with the modified file on disk"
-msgstr ""
+msgstr "Sammenlign redigeringsbufferen med den endrede filen på disken"
 
 #: src/atbcmder/ui/editor/window.py:1034
 msgid "Could not prepare diff preview:\n%s"
-msgstr ""
+msgstr "Kunne ikke klargjøre forskjellsvisning:\n%s"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:159
 msgid "Diff"
-msgstr ""
+msgstr "Forskjell"
 
 #: src/atbcmder/ui/editor/window.py:1006
 #: src/atbcmder/ui/editor/window.py:1014
 #: src/atbcmder/ui/editor/window.py:1033
 #: src/atbcmder/ui/editor/window.py:1046
 msgid "Diff Unsaved Changes"
-msgstr ""
+msgstr "Sammenlign ulagrede endringer"
 
 #: src/atbcmder/ui/editor/window.py:528
 msgid "Diff unsaved changes against disk (Alt+D)"
-msgstr ""
+msgstr "Sammenlign ulagrede endringer med disk (Alt+D)"
 
 #: src/atbcmder/ui/editor/window.py:528
 msgid "Diff unsaved changes against disk (⌥D)"
-msgstr ""
+msgstr "Sammenlign ulagrede endringer med disk (⌥D)"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:173
 msgid "Dismiss notice and keep current editor content"
-msgstr ""
+msgstr "Avvis varsel og behold gjeldende innhold i redigeringsvinduet"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:167
 msgid "Dismiss notice and keep the buffer open"
-msgstr ""
+msgstr "Avvis varsel og hold bufferen åpen"
 
 #: src/atbcmder/ui/editor/replace_bar.py:115
 #: src/atbcmder/ui/editor/replace_bar.py:374
 msgid "In Selection"
-msgstr ""
+msgstr "I utvalg"
 
 #: src/atbcmder/ui/editor/status_bar.py:334
 #: src/atbcmder/ui/editor/status_bar.py:707
 msgid "Indent Using Spaces"
-msgstr ""
+msgstr "Innrykk med mellomrom"
 
 #: src/atbcmder/ui/editor/status_bar.py:343
 #: src/atbcmder/ui/editor/status_bar.py:708
 msgid "Indent Using Tabs"
-msgstr ""
+msgstr "Innrykk med tabulatorer"
 
 #: src/atbcmder/ui/editor/status_bar.py:698
 msgid "Indentation style and width (Click to change)"
-msgstr ""
+msgstr "Innrykksstil og -bredde (klikk for å endre)"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:166
 msgid "Keep Open"
-msgstr ""
+msgstr "Hold åpen"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:2016
 msgid "Move Line &Up"
-msgstr ""
+msgstr "Flytt linje &opp"
 
 #: src/atbcmder/ui/editor/window.py:388
 #: src/atbcmder/ui/editor/window.py:2017
 msgid "Move Line Do&wn"
-msgstr ""
+msgstr "Flytt linje &ned"
 
 #: src/atbcmder/ui/editor/window.py:1047
 msgid "No differences between the editor buffer and the file on disk."
-msgstr ""
+msgstr "Ingen forskjeller mellom redigeringsbufferen og filen på disken."
 
 #: src/atbcmder/ui/editor/status_bar.py:306
 #: src/atbcmder/ui/editor/status_bar.py:596
 #: src/atbcmder/ui/editor/status_bar.py:706
 msgid "Plain Text"
-msgstr ""
+msgstr "Ren tekst"
 
 #: src/atbcmder/ui/editor/window.py:314
 #: src/atbcmder/ui/editor/window.py:2003
 msgid "Read-&Only Mode"
-msgstr ""
+msgstr "&Skrivebeskyttet modus"
 
 #: src/atbcmder/ui/editor/status_bar.py:587
 msgid "Read-Only"
-msgstr ""
+msgstr "Skrivebeskyttet"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:158
 msgid "Reload the file from disk"
-msgstr ""
+msgstr "Last inn filen på nytt fra disken"
 
 #: src/atbcmder/ui/editor/replace_bar.py:116
 #: src/atbcmder/ui/editor/replace_bar.py:375
 msgid "Search and replace only within the selected text"
-msgstr ""
+msgstr "Søk og erstatt bare innenfor den merkede teksten"
 
 #: src/atbcmder/ui/editor/window.py:457
 #: src/atbcmder/ui/editor/window.py:2032
 msgid "Show &Whitespace and EOL"
-msgstr ""
+msgstr "Vis &blanktegn og linjeskift"
 
 #: src/atbcmder/ui/editor/status_bar.py:625
 msgid "Spaces: %d"
-msgstr ""
+msgstr "Mellomrom: %d"
 
 #: src/atbcmder/ui/editor/status_bar.py:697
 msgid "Syntax highlighting language (Click to change)"
-msgstr ""
+msgstr "Språk for syntaksutheving (klikk for å endre)"
 
 #: src/atbcmder/ui/editor/status_bar.py:357
 #: src/atbcmder/ui/editor/status_bar.py:710
 msgid "Tab Width: %d"
-msgstr ""
+msgstr "Tabulatorbredde: %d"
 
 #: src/atbcmder/ui/editor/status_bar.py:627
 msgid "Tabs: %d"
-msgstr ""
+msgstr "Tabulatorer: %d"
 
 #: src/atbcmder/ui/editor/window.py:1015
 msgid "The file '%s' no longer exists on disk."
-msgstr ""
+msgstr "Filen '%s' finnes ikke lenger på disken."
 
 #: src/atbcmder/ui/editor/window.py:1007
 msgid "This document has not been saved to disk yet."
-msgstr ""
+msgstr "Dette dokumentet er ennå ikke lagret på disken."
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:170
 msgid "This file has been modified on disk by another program."
-msgstr ""
+msgstr "Denne filen er blitt endret på disken av et annet program."
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:164
 msgid ""
 "This file was deleted or moved on disk. Save to recreate it, or "
 "keep it open."
-msgstr ""
+msgstr "Denne filen ble slettet eller flyttet på disken. Lagre for å opprette den på nytt, eller hold den åpen."
 
 #: src/atbcmder/ui/editor/window.py:393
 #: src/atbcmder/ui/editor/window.py:2018
 msgid "Toggle &Comment"
-msgstr ""
+msgstr "Slå &kommentar av/på"
 
 #: src/atbcmder/ui/editor/window.py:402
 #: src/atbcmder/ui/editor/window.py:2020
 msgid "Trim Trailing &Whitespace"
-msgstr ""
+msgstr "Fjern etterfølgende &blanktegn"
 
 #: src/atbcmder/ui/image_editor_export.py:210
 #: src/atbcmder/ui/image_editor_export.py:410
 msgid "Background Fill:"
-msgstr ""
+msgstr "Bakgrunnsfyll:"
 
 #: src/atbcmder/ui/image_editor_color.py:139
 #: src/atbcmder/ui/image_editor_color.py:246
 msgid "Before / After"
-msgstr ""
+msgstr "Før / Etter"
 
 #: src/atbcmder/ui/image_editor_export.py:218
 #: src/atbcmder/ui/image_editor_export.py:412
 msgid "Black"
-msgstr ""
+msgstr "Svart"
 
 #: src/atbcmder/ui/image_editor_color.py:103
 msgid "Brightness"
-msgstr ""
+msgstr "Lysstyrke"
 
 #: src/atbcmder/ui/image_editor_export.py:138
 msgid "Camera & Lens"
-msgstr ""
+msgstr "Kamera og objektiv"
 
 #: src/atbcmder/ui/image_editor_export.py:307
 msgid "Choose Background Color"
-msgstr ""
+msgstr "Velg bakgrunnsfarge"
 
 #: src/atbcmder/ui/image_editor_color.py:134
 #: src/atbcmder/ui/image_editor_color.py:268
 #: src/atbcmder/ui/image_editor.py:1301
 #: src/atbcmder/ui/image_editor.py:3230
 msgid "Color & Tone"
-msgstr ""
+msgstr "Farge og tone"
 
 #: src/atbcmder/ui/image_editor_color.py:104
 msgid "Contrast"
-msgstr ""
+msgstr "Kontrast"
 
 #: src/atbcmder/ui/image_editor_export.py:220
 #: src/atbcmder/ui/image_editor_export.py:413
 msgid "Custom…"
-msgstr ""
+msgstr "Egendefinert…"
 
 #: src/atbcmder/ui/image_editor_export.py:440
 #: src/atbcmder/ui/image_editor_export.py:512
 #: src/atbcmder/ui/image_editor.py:1310
 #: src/atbcmder/ui/image_editor.py:3232
 msgid "EXIF & Image Metadata"
-msgstr ""
+msgstr "EXIF og bildemetadata"
 
 #: src/atbcmder/ui/image_editor_export.py:233
 #: src/atbcmder/ui/image_editor_export.py:414
 msgid "Estimated Size:"
-msgstr ""
+msgstr "Anslått størrelse:"
 
 #: src/atbcmder/ui/image_editor_export.py:373
 #: src/atbcmder/ui/image_editor_export.py:382
 msgid "Export Error"
-msgstr ""
+msgstr "Eksportfeil"
 
 #: src/atbcmder/ui/image_editor_export.py:161
 #: src/atbcmder/ui/image_editor_export.py:395
 #: src/atbcmder/ui/image_editor_export.py:407
 msgid "Export Image"
-msgstr ""
+msgstr "Eksporter bilde"
 
 #: src/atbcmder/ui/image_editor_color.py:176
 #: src/atbcmder/ui/image_editor_color.py:277
@@ -17094,1708 +17094,1708 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:1318
 #: src/atbcmder/ui/image_editor.py:3234
 msgid "Export…"
-msgstr ""
+msgstr "Eksporter…"
 
 #: src/atbcmder/ui/image_editor_export.py:139
 msgid "Exposure"
-msgstr ""
+msgstr "Eksponering"
 
 #: src/atbcmder/ui/image_editor_export.py:137
 msgid "File & Dimensions"
-msgstr ""
+msgstr "Fil og dimensjoner"
 
 #: src/atbcmder/ui/image_editor_export.py:177
 #: src/atbcmder/ui/image_editor_export.py:408
 msgid "Format:"
-msgstr ""
+msgstr "Filformat:"
 
 #: src/atbcmder/ui/image_editor_export.py:140
 msgid "GPS Location"
-msgstr ""
+msgstr "GPS-posisjon"
 
 #: src/atbcmder/ui/image_editor_export.py:480
 msgid "No EXIF metadata found; showing basic image properties."
-msgstr ""
+msgstr "Ingen EXIF-metadata funnet; viser grunnleggende bildeegenskaper."
 
 #: src/atbcmder/ui/image_editor_export.py:141
 msgid "Other Metadata"
-msgstr ""
+msgstr "Øvrige metadata"
 
 #: src/atbcmder/ui/image_editor_export.py:192
 #: src/atbcmder/ui/image_editor_export.py:409
 msgid "Quality:"
-msgstr ""
+msgstr "Kvalitet:"
 
 #: src/atbcmder/ui/image_editor_export.py:247
 #: src/atbcmder/ui/image_editor_export.py:417
 msgid ""
 "Recommended when sharing images online. Uncheck to keep camera E"
 "XIF (embedded thumbnails are always scrubbed)."
-msgstr ""
+msgstr "Anbefales ved deling av bilder på nettet. Fjern merket for å beholde kamera-EXIF (innebygde miniatyrbilder fjernes alltid)."
 
 #: src/atbcmder/ui/image_editor_color.py:105
 msgid "Saturation"
-msgstr ""
+msgstr "Fargemetning"
 
 #: src/atbcmder/ui/image_editor_color.py:107
 msgid "Sharpen"
-msgstr ""
+msgstr "Skarphet"
 
 #: src/atbcmder/ui/image_editor_export.py:476
 msgid "Showing %d metadata fields."
-msgstr ""
+msgstr "Viser %d metadatafelt."
 
 #: src/atbcmder/ui/image_editor_color.py:244
 msgid "Showing Original (Before)"
-msgstr ""
+msgstr "Viser original (før)"
 
 #: src/atbcmder/ui/image_editor_export.py:241
 #: src/atbcmder/ui/image_editor_export.py:415
 msgid "Strip EXIF, GPS & thumbnail metadata"
-msgstr ""
+msgstr "Fjern EXIF-, GPS- og miniatyrmetadata"
 
 #: src/atbcmder/ui/image_editor_color.py:106
 msgid "Temperature"
-msgstr ""
+msgstr "Fargetemperatur"
 
 #: src/atbcmder/ui/image_editor_color.py:141
 #: src/atbcmder/ui/image_editor_color.py:270
 msgid "Toggle comparison with the unadjusted image"
-msgstr ""
+msgstr "Slå sammenligning med det ujusterte bildet av/på"
 
 #: src/atbcmder/ui/image_editor_export.py:216
 #: src/atbcmder/ui/image_editor_export.py:411
 msgid "White"
-msgstr ""
+msgstr "Hvit"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
 msgid "%s (Line %d)"
-msgstr ""
+msgstr "%s (linje %d)"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:608
 msgid "Copy JSONPath (%s)"
-msgstr ""
+msgstr "Kopier JSONPath (%s)"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:612
 msgid "Copy Subtree"
-msgstr ""
+msgstr "Kopier undertre"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:603
 msgid "Copy XPath (%s)"
-msgstr ""
+msgstr "Kopier XPath (%s)"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
 msgid "Could not export HTML to '%s'."
-msgstr ""
+msgstr "Kunne ikke eksportere HTML til '%s'."
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
 msgid "Could not export PDF to '%s'."
-msgstr ""
+msgstr "Kunne ikke eksportere PDF til '%s'."
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:521
 msgid "Could not load raw source: %s"
-msgstr ""
+msgstr "Kunne ikke laste inn rå kildekode: %s"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
 msgid "Data Inspector:"
-msgstr ""
+msgstr "Datainspektør:"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1113
 msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
-msgstr ""
+msgstr "Skriv inn byteforskyvning i heksadesimal (0x...) eller desimal (0 - 0x%X):"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
 msgid "Export Markdown as HTML"
-msgstr ""
+msgstr "Eksporter Markdown som HTML"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
 msgid "Export Markdown as PDF"
-msgstr ""
+msgstr "Eksporter Markdown som PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
 msgid "Export as HTML…"
-msgstr ""
+msgstr "Eksporter som HTML…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
 msgid "Export as PDF…"
-msgstr ""
+msgstr "Eksporter som PDF…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
 msgid "Export rendered Markdown as HTML or PDF"
-msgstr ""
+msgstr "Eksporter gjengitt Markdown som HTML eller PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
 msgid "Export ▾"
-msgstr ""
+msgstr "Eksporter ▾"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1587
 msgid "File rotated — reloaded from start"
-msgstr ""
+msgstr "Fil rotert — lastet inn på nytt fra begynnelsen"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1581
 msgid "File truncated — reloaded from start"
-msgstr ""
+msgstr "Fil avkortet — lastet inn på nytt fra begynnelsen"
 
 #: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
 msgid "Frontmatter"
-msgstr ""
+msgstr "Dokumentmetadata"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1112
 msgid "Go to Offset"
-msgstr ""
+msgstr "Gå til forskyvning"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
 msgid "Go to Offset…"
-msgstr ""
+msgstr "Gå til forskyvning…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
 msgid "HTML Files (*.html *.htm);;All Files (*)"
-msgstr ""
+msgstr "HTML-filer (*.html *.htm);;Alle filer (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1120
 msgid "Invalid offset value"
-msgstr ""
+msgstr "Ugyldig forskyvningsverdi"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
 msgid "Jump to a byte offset in hex (0x...) or decimal"
-msgstr ""
+msgstr "Hopp til en byteforskyvning i heksadesimal (0x...) eller desimal"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
 msgid "PDF Files (*.pdf);;All Files (*)"
-msgstr ""
+msgstr "PDF-filer (*.pdf);;Alle filer (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:586
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1196
 msgid "Paused — Resume Tail"
-msgstr ""
+msgstr "Satt på pause — Gjenoppta sanntidsfølging"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:374
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Raw Source"
-msgstr ""
+msgstr "Rå kildekode"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
 msgid "Show side-by-side synced Source and Preview"
-msgstr ""
+msgstr "Vis synkronisert kilde og forhåndsvisning side om side"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
 msgid "Split"
-msgstr ""
+msgstr "Delt"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:339
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1012
 msgid ""
 "Structure truncated for performance — switch to Raw Source to in"
 "spect full file."
-msgstr ""
+msgstr "Strukturen er avkortet av hensyn til ytelsen — bytt til Rå kildekode for å inspisere hele filen."
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:376
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1009
 msgid "Toggle between structured Tree View and formatted Raw Source"
-msgstr ""
+msgstr "Bytt mellom strukturert trevisning og formatert rå kildekode"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Tree View"
-msgstr ""
+msgstr "Trevisning"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1592
 msgid "Watched file was deleted or moved"
-msgstr ""
+msgstr "Overvåket fil ble slettet eller flyttet"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:808
 msgid "%d matching rows"
-msgstr ""
+msgstr "%d samsvarende rader"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:530
 msgid "%d rows in %.1f ms"
-msgstr ""
+msgstr "%d rader på %.1f ms"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:814
 msgid "%d%s matching rows"
-msgstr ""
+msgstr "%d%s samsvarende rader"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:526
 msgid "%d+ rows (truncated) in %.1f ms"
-msgstr ""
+msgstr "%d+ rader (avkortet) på %.1f ms"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1108
 msgid "(%d files)"
-msgstr ""
+msgstr "(%d filer)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:54
 msgid "... truncated (%d bytes total)"
-msgstr ""
+msgstr "… avkortet (%d byte totalt)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:543
 msgid "Archive Password"
-msgstr ""
+msgstr "Arkivpassord"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:644
 msgid "Blocked unsafe archive path: %s"
-msgstr ""
+msgstr "Utrygg arkivbane blokkert: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:403
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1204
 msgid "Browse in Panel"
-msgstr ""
+msgstr "Bla gjennom i panel"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:867
 msgid "Browse in Panel (vfs://)"
-msgstr ""
+msgstr "Bla gjennom i panel (vfs://)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:518
 msgid "Cancelled (%.1f ms)"
-msgstr ""
+msgstr "Avbrutt (%.1f ms)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:649
 msgid ""
 "Cannot preview '%s': exceeds %s preview limit. Extract the file "
 "instead."
-msgstr ""
+msgstr "Kan ikke forhåndsvise '%s': overskrider grensen på %s for forhåndsvisning. Pakk ut filen i stedet."
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
 msgid "Columns (%d)"
-msgstr ""
+msgstr "Kolonner (%d)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:655
 msgid "Could not preview file: %s"
-msgstr ""
+msgstr "Kunne ikke forhåndsvise fil: %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:606
 msgid "DDL"
-msgstr ""
+msgstr "DDL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:635
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1490
 msgid "Data"
-msgstr ""
+msgstr "Tabelldata"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:345
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1199
 msgid "Enter Password…"
-msgstr ""
+msgstr "Skriv inn passord…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:540
 msgid "Enter password for archive:"
-msgstr ""
+msgstr "Skriv inn passord for arkivet:"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:797
 msgid "Enter password to extract from '%s':"
-msgstr ""
+msgstr "Skriv inn passord for å pakke ut fra '%s':"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:558
 msgid "Enter password to open '%s':"
-msgstr ""
+msgstr "Skriv inn passord for å åpne '%s':"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:625
 msgid "Enter password to preview '%s':"
-msgstr ""
+msgstr "Skriv inn passord for å forhåndsvise '%s':"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:619
 msgid "Enter read-only SELECT / PRAGMA SQL query…"
-msgstr ""
+msgstr "Skriv inn skrivebeskyttet SELECT- / PRAGMA-SQL-spørring…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:508
 msgid "Error (%.1f ms): %s"
-msgstr ""
+msgstr "Feil (%.1f ms): %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:633
 msgid "Event / SQL"
-msgstr ""
+msgstr "Hendelse / SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:612
 msgid "Execute read-only SQL query (⌘↩ / Ctrl+Enter)"
-msgstr ""
+msgstr "Kjør skrivebeskyttet SQL-spørring (⌘↩ / Ctrl+Enter)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
 msgid "Export Query Results as CSV"
-msgstr ""
+msgstr "Eksporter spørringsresultater som CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 msgid "Export Query Results as JSON"
-msgstr ""
+msgstr "Eksporter spørringsresultater som JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 msgid "Export Query Results as SQL"
-msgstr ""
+msgstr "Eksporter spørringsresultater som SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:972
 msgid "Export Table as CSV"
-msgstr ""
+msgstr "Eksporter tabell som CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "Export Table as JSON"
-msgstr ""
+msgstr "Eksporter tabell som JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "Export Table as SQL"
-msgstr ""
+msgstr "Eksporter tabell som SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1487
 msgid "Export as CSV…"
-msgstr ""
+msgstr "Eksporter som CSV…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1488
 msgid "Export as JSON…"
-msgstr ""
+msgstr "Eksporter som JSON…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:618
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1489
 msgid "Export as SQL (INSERT)…"
-msgstr ""
+msgstr "Eksporter som SQL (INSERT)…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:601
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:984
 msgid "Export failed: %s"
-msgstr ""
+msgstr "Eksport mislyktes: %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:599
 msgid "Exported %d rows"
-msgstr ""
+msgstr "Eksporterte %d rader"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:728
 msgid "Extract All Files To…"
-msgstr ""
+msgstr "Pakk ut alle filer til…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:399
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:863
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1203
 msgid "Extract All…"
-msgstr ""
+msgstr "Pakk ut alle…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 msgid "Extract Folder…"
-msgstr ""
+msgstr "Pakk ut mappe…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:717
 msgid "Extract Selected Items To…"
-msgstr ""
+msgstr "Pakk ut merkede elementer til…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:395
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1202
 msgid "Extract Selected…"
-msgstr ""
+msgstr "Pakk ut merkede…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:782
 msgid "Extracted %d items"
-msgstr ""
+msgstr "Pakket ut %d elementer"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:774
 msgid "Extracting %d/%d…"
-msgstr ""
+msgstr "Pakker ut %d/%d…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:768
 msgid "Extracting…"
-msgstr ""
+msgstr "Pakker ut…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:804
 msgid "Extraction failed: %s"
-msgstr ""
+msgstr "Utpakking mislyktes: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:492
 msgid "Flat List"
-msgstr ""
+msgstr "Flat liste"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:604
 msgid "Foreign Keys (%d)"
-msgstr ""
+msgstr "Fremmednøkler (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
 msgid "From"
-msgstr ""
+msgstr "Fra"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:312
 msgid "Hex"
-msgstr ""
+msgstr "Heksadesimal"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:624
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:310
 msgid "Image"
-msgstr ""
+msgstr "Bilde"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:633
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:639
 msgid "Incorrect password for encrypted archive member."
-msgstr ""
+msgstr "Feil passord for kryptert arkivelement."
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:636
 msgid "Incorrect password. Enter password for '%s':"
-msgstr ""
+msgstr "Feil passord. Skriv inn passord for '%s':"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:603
 msgid "Indexes (%d)"
-msgstr ""
+msgstr "Indekser (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:555
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1027
 msgid "Inspect Cell / BLOB…"
-msgstr ""
+msgstr "Inspiser celle / BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:303
 msgid "Inspect Cell — %s"
-msgstr ""
+msgstr "Inspiser celle — %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
 msgid "Inspect Cell…"
-msgstr ""
+msgstr "Inspiser celle…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
 msgid "Interrupt running query"
-msgstr ""
+msgstr "Avbryt kjørende spørring"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:308
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "JSON Files (*.json);;All Files (*)"
-msgstr ""
+msgstr "JSON-filer (*.json);;Alle filer (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:613
 msgid "NOT NULL"
-msgstr ""
+msgstr "NOT NULL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:629
 msgid "ON DELETE"
-msgstr ""
+msgstr "ON DELETE"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:628
 msgid "ON UPDATE"
-msgstr ""
+msgstr "ON UPDATE"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:620
 msgid "Origin"
-msgstr ""
+msgstr "Opprinnelse"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:622
 msgid "Password is required to preview this encrypted file."
-msgstr ""
+msgstr "Passord kreves for å forhåndsvise denne krypterte filen."
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:838
 msgid "Preview File"
-msgstr ""
+msgstr "Forhåndsvis fil"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:615
 msgid "Primary Key"
-msgstr ""
+msgstr "Primærnøkkel"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:415
 msgid "Query History…"
-msgstr ""
+msgstr "Spørringslogg…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:475
 msgid "Query cancelled"
-msgstr ""
+msgstr "Spørring avbrutt"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1053
 msgid "Query in SQL Console"
-msgstr ""
+msgstr "Spør i SQL-konsoll"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:392
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:624
 msgid "Read-only SQL sandbox ready"
-msgstr ""
+msgstr "Skrivebeskyttet SQL-sandkasse klar"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:611
 msgid "Run Query"
-msgstr ""
+msgstr "Kjør spørring"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:464
 msgid "Running query…"
-msgstr ""
+msgstr "Kjører spørring…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:643
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1492
 msgid "SQL Console"
-msgstr ""
+msgstr "SQL-konsoll"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "SQL Files (*.sql);;All Files (*)"
-msgstr ""
+msgstr "SQL-filer (*.sql);;Alle filer (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:292
 msgid "Save BLOB to File"
-msgstr ""
+msgstr "Lagre BLOB til fil"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:314
 msgid "Save BLOB…"
-msgstr ""
+msgstr "Lagre BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:639
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1491
 msgid "Schema"
-msgstr ""
+msgstr "Skjema"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:825
 msgid "Search failed: %s"
-msgstr ""
+msgstr "Søk mislyktes: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:493
 msgid "Switch to flat file list view"
-msgstr ""
+msgstr "Bytt til flat fillistevisning"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:496
 msgid "Switch to hierarchical directory tree view"
-msgstr ""
+msgstr "Bytt til hierarkisk mappetrevisning"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:626
 msgid "Target Table"
-msgstr ""
+msgstr "Måltabell"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:627
 msgid "To"
-msgstr ""
+msgstr "Til"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:605
 msgid "Triggers (%d)"
-msgstr ""
+msgstr "Utløsere (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
 msgid "Unique"
-msgstr ""
+msgstr "Unik"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
 msgid "Word Wrap"
-msgstr ""
+msgstr "Linjebryting"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:62
 msgid "%s %d"
-msgstr ""
+msgstr "%s %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:594
 msgid "A-B Loop ([ / ] / \\)"
-msgstr ""
+msgstr "A-B-sløyfe ([ / ] / \\)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:763
 msgid "A-B Loop Cleared"
-msgstr ""
+msgstr "A-B-sløyfe fjernet"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:736
 #: src/atbcmder/ui/universal_viewer/media_panel.py:757
 msgid "A-B Loop: %s → %s"
-msgstr ""
+msgstr "A-B-sløyfe: %s → %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:770
 msgid "A-B Loop: Off"
-msgstr ""
+msgstr "A-B-sløyfe: Av"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:143
 msgid "Album"
-msgstr ""
+msgstr "Musikkalbum"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:142
 msgid "Artist"
-msgstr ""
+msgstr "Musikkartist"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:235
 msgid "Audio #%d"
-msgstr ""
+msgstr "Lydspor #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:211
 msgid "Audio Bitrate"
-msgstr ""
+msgstr "Lydbitrate"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:183
 msgid "Audio Codec"
-msgstr ""
+msgstr "Lydkodek"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:794
 #: src/atbcmder/ui/universal_viewer/media_panel.py:819
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:232
 msgid "Audio Track"
-msgstr ""
+msgstr "Lydspor"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:595
 msgid "Audio Tracks"
-msgstr ""
+msgstr "Lydspor"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:215
 msgid "Channels"
-msgstr ""
+msgstr "Kanaler"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:479
 msgid "Clear A-B Loop (\\)"
-msgstr ""
+msgstr "Fjern A-B-sløyfe (\\)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:292
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:472
 msgid "Click image in eyedropper mode to copy HEX"
-msgstr ""
+msgstr "Klikk på bildet i pipettemodus for å kopiere HEX"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:464
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:465
 msgid "Close Inspector"
-msgstr ""
+msgstr "Lukk inspektør"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:123
 msgid "Container / Format"
-msgstr ""
+msgstr "Beholder / Format"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1122
 msgid "Copied %s"
-msgstr ""
+msgstr "Kopierte %s"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:471
 msgid "Copy HEX color to clipboard"
-msgstr ""
+msgstr "Kopier HEX-farge til utklippstavlen"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:514
 msgid "Default Audio Track"
-msgstr ""
+msgstr "Standard lydspor"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:138
 msgid "Duration"
-msgstr ""
+msgstr "Varighet"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:297
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:473
 msgid "EXIF & Metadata"
-msgstr ""
+msgstr "EXIF og metadata"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:805
 #: src/atbcmder/ui/universal_viewer/media_panel.py:841
 msgid "Embedded Subtitle"
-msgstr ""
+msgstr "Innebygd undertekst"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:550
 msgid "Embedded Subtitles"
-msgstr ""
+msgstr "Innebygde undertekster"
 
 #: src/atbcmder/ui/audio_player_dialog.py:965
 msgid "Export current playlist to M3U8"
-msgstr ""
+msgstr "Eksporter gjeldende spilleliste til M3U8"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:253
 msgid "External Subtitle #%d"
-msgstr ""
+msgstr "Ekstern undertekst #%d"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:259
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:468
 msgid "Eyedropper"
-msgstr ""
+msgstr "Pipette"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1195
 msgid "Eyedropper Color Picker"
-msgstr ""
+msgstr "Pipette-fargevelger"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
 msgid "File Name"
-msgstr ""
+msgstr "Filnavn"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
 msgid "File Size"
-msgstr ""
+msgstr "Filstørrelse"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:862
 msgid "Frame %d / %d"
-msgstr ""
+msgstr "Bilde %d / %d"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:169
 msgid "Frame Rate"
-msgstr ""
+msgstr "Bildefrekvens"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 #: src/atbcmder/ui/audio_player_dialog.py:963
 msgid "Import tracks from M3U / M3U8 playlist"
-msgstr ""
+msgstr "Importer spor fra M3U- / M3U8-spilleliste"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:237
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:463
 msgid "Inspector"
-msgstr ""
+msgstr "Inspektør"
 
 #: src/atbcmder/ui/audio_player_dialog.py:732
 msgid "Load Playlist"
-msgstr ""
+msgstr "Last inn spilleliste"
 
 #: src/atbcmder/ui/audio_player_dialog.py:405
 #: src/atbcmder/ui/audio_player_dialog.py:962
 msgid "Load Playlist..."
-msgstr ""
+msgstr "Last inn spilleliste..."
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:967
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1212
 msgid "Loading image..."
-msgstr ""
+msgstr "Laster inn bilde..."
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:742
 msgid "Loop Point A: %s"
-msgstr ""
+msgstr "Sløyfepunkt A: %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:750
 msgid "Loop Point B must be after Point A"
-msgstr ""
+msgstr "Sløyfepunkt B må komme etter punkt A"
 
 #: src/atbcmder/ui/audio_lyrics.py:215
 #: src/atbcmder/ui/audio_lyrics.py:311
 #: src/atbcmder/ui/audio_player_dialog.py:362
 #: src/atbcmder/ui/audio_player_dialog.py:960
 msgid "Lyrics"
-msgstr ""
+msgstr "Sangtekst"
 
 #: src/atbcmder/ui/audio_player_dialog.py:746
 msgid "M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"
-msgstr ""
+msgstr "M3U8-spilleliste (*.m3u8);;M3U-spilleliste (*.m3u)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:271
 msgid "Media Information"
-msgstr ""
+msgstr "Medieinformasjon"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:600
 msgid "Media Information (I)"
-msgstr ""
+msgstr "Medieinformasjon (I)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
 msgid "Mono (1)"
-msgstr ""
+msgstr "Mono (1 kanal)"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1194
 msgid "Next Frame"
-msgstr ""
+msgstr "Neste bilde"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
 msgid "No histogram data"
-msgstr ""
+msgstr "Ingen histogramdata"
 
 #: src/atbcmder/ui/audio_lyrics.py:221
 #: src/atbcmder/ui/audio_lyrics.py:312
 msgid "No lyrics found for this track"
-msgstr ""
+msgstr "Ingen sangtekst funnet for dette sporet"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:469
 msgid "Pick pixel color from image"
-msgstr ""
+msgstr "Velg pikselfarge fra bilde"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:258
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:467
 msgid "Pixel Color"
-msgstr ""
+msgstr "Pikselfarge"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1193
 msgid "Play/Pause Animation"
-msgstr ""
+msgstr "Spill av / sett animasjon på pause"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:593
 msgid "Playback Speed (- / =)"
-msgstr ""
+msgstr "Avspillingshastighet (- / =)"
 
 #: src/atbcmder/ui/audio_player_dialog.py:734
 msgid "Playlists (*.m3u *.m3u8)"
-msgstr ""
+msgstr "Spillelister (*.m3u *.m3u8)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:276
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:382
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:476
 msgid "Pos: —"
-msgstr ""
+msgstr "Posisjon: —"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1192
 msgid "Previous Frame"
-msgstr ""
+msgstr "Forrige bilde"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:250
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:466
 msgid "RGB Histogram"
-msgstr ""
+msgstr "RGB-histogram"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:576
 msgid "Reset Subtitle Delay"
-msgstr ""
+msgstr "Tilbakestill undertekstforsinkelse"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:160
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:162
 msgid "Resolution"
-msgstr ""
+msgstr "Oppløsning"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
 msgid "Sample Rate"
-msgstr ""
+msgstr "Samplingsfrekvens"
 
 #: src/atbcmder/ui/audio_player_dialog.py:744
 msgid "Save Playlist"
-msgstr ""
+msgstr "Lagre spilleliste"
 
 #: src/atbcmder/ui/audio_player_dialog.py:406
 #: src/atbcmder/ui/audio_player_dialog.py:964
 msgid "Save Playlist..."
-msgstr ""
+msgstr "Lagre spilleliste..."
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
 msgid "Set Loop Point A ([)"
-msgstr ""
+msgstr "Angi sløyfepunkt A ([)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
 msgid "Set Loop Point B (])"
-msgstr ""
+msgstr "Angi sløyfepunkt B (])"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:204
 msgid "Stereo (2)"
-msgstr ""
+msgstr "Stereo (2 kanaler)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:250
 msgid "Subtitle #%d"
-msgstr ""
+msgstr "Undertekst #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:851
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:570
 msgid "Subtitle Delay: %s ms"
-msgstr ""
+msgstr "Undertekstforsinkelse: %s ms"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:858
 msgid "Subtitle Delay: 0 ms"
-msgstr ""
+msgstr "Undertekstforsinkelse: 0 ms"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:572
 msgid "Subtitle Earlier -100 ms (G)"
-msgstr ""
+msgstr "Undertekst tidligere -100 ms (G)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:574
 msgid "Subtitle Later +100 ms (H)"
-msgstr ""
+msgstr "Undertekst senere +100 ms (H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:247
 msgid "Subtitle Track"
-msgstr ""
+msgstr "Undertekstspor"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:965
 msgid "Subtitles (*.srt *.vtt *.ass *.ssa)"
-msgstr ""
+msgstr "Undertekster (*.srt *.vtt *.ass *.ssa)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:596
 msgid "Subtitles (C / V, Delay G / H)"
-msgstr ""
+msgstr "Undertekster (C / V, forsinkelse G / H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:141
 msgid "Title"
-msgstr ""
+msgstr "Tittel"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1196
 msgid "Toggle Inspector"
-msgstr ""
+msgstr "Slå inspektør av/på"
 
 #: src/atbcmder/ui/audio_player_dialog.py:961
 msgid "Toggle Lyrics Panel"
-msgstr ""
+msgstr "Slå sangtekstpanel av/på"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:256
 msgid "Tracks"
-msgstr ""
+msgstr "Spor"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:172
 msgid "Video Bitrate"
-msgstr ""
+msgstr "Videobitrate"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:157
 msgid "Video Codec"
-msgstr ""
+msgstr "Videokodek"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1196
 msgid "Apple Keynote preview"
-msgstr ""
+msgstr "Apple Keynote-forhåndsvisning"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:814
 msgid "Apple Numbers preview"
-msgstr ""
+msgstr "Apple Numbers-forhåndsvisning"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:764
 msgid "Apple Pages preview"
-msgstr ""
+msgstr "Apple Pages-forhåndsvisning"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:360
 msgid "Author(s):"
-msgstr ""
+msgstr "Forfatter(e):"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:549
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:806
 msgid "Book Cover & Metadata"
-msgstr ""
+msgstr "Bokomslag og metadata"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:320
 msgid "Book Info & Metadata"
-msgstr ""
+msgstr "Bokinfo og metadata"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "CSV Files (*.csv)"
-msgstr ""
+msgstr "CSV-filer (*.csv)"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:500
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1541
 msgid "Cell formula or value"
-msgstr ""
+msgstr "Celleformel eller -verdi"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:365
 msgid "Chapters:"
-msgstr ""
+msgstr "Kapitler:"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:565
 msgid "Chart"
-msgstr ""
+msgstr "Diagram"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:495
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1672
 msgid "Copy Selected Text"
-msgstr ""
+msgstr "Kopier merket tekst"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
 msgid "Count: %d"
-msgstr ""
+msgstr "Antall: %d"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
 msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
-msgstr ""
+msgstr "Antall: %d  |  Sum: %s  |  Snitt: %s  |  Min.: %s  |  Maks.: %s"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
 msgid "Cover Offset"
-msgstr ""
+msgstr "Omslagsforskyvning"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:378
 msgid "Description:"
-msgstr ""
+msgstr "Beskrivelse:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:337
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1656
 msgid "Display Page 1 Solo as Book Cover in Dual View"
-msgstr ""
+msgstr "Vis side 1 alene som bokomslag i tosidig visning"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1544
 msgid "Export Active Sheet as CSV, JSON, or Markdown"
-msgstr ""
+msgstr "Eksporter aktivt ark som CSV, JSON eller Markdown"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:493
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1670
 msgid "Export Current Page or Copy Selected Text"
-msgstr ""
+msgstr "Eksporter gjeldende side eller kopier merket tekst"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
 msgid "Export Page as PNG"
-msgstr ""
+msgstr "Eksporter side som PNG"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:497
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1674
 msgid "Export Page as PNG…"
-msgstr ""
+msgstr "Eksporter side som PNG…"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1446
 msgid "Export Page as Text"
-msgstr ""
+msgstr "Eksporter side som tekst"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:499
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1676
 msgid "Export Page as Text…"
-msgstr ""
+msgstr "Eksporter side som tekst…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "Export Sheet as CSV"
-msgstr ""
+msgstr "Eksporter ark som CSV"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "Export Sheet as JSON"
-msgstr ""
+msgstr "Eksporter ark som JSON"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Export Sheet as Markdown"
-msgstr ""
+msgstr "Eksporter ark som Markdown"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:473
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
 msgid "Export as Markdown…"
-msgstr ""
+msgstr "Eksporter som Markdown…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
 msgid "Failed to export sheet: %s"
-msgstr ""
+msgstr "Kunne ikke eksportere ark: %s"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:458
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1539
 msgid "Filter rows…"
-msgstr ""
+msgstr "Filtrer rader…"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:505
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:819
 msgid "Follow System"
-msgstr ""
+msgstr "Følg systemet"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:522
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:803
 msgid "Font Family"
-msgstr ""
+msgstr "Skriftfamilie"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:426
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1524
 msgid "Formulas"
-msgstr ""
+msgstr "Formler"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:440
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1530
 msgid "Freeze Col A"
-msgstr ""
+msgstr "Frys kolonne A"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1531
 msgid "Freeze First Column While Scrolling"
-msgstr ""
+msgstr "Frys første kolonne under rulling"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1528
 msgid "Freeze First Row While Scrolling"
-msgstr ""
+msgstr "Frys første rad under rulling"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:433
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1527
 msgid "Freeze Row 1"
-msgstr ""
+msgstr "Frys rad 1"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:539
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:829
 msgid "Full Width"
-msgstr ""
+msgstr "Full bredde"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:924
 #: src/atbcmder/ui/universal_viewer/document_panel.py:636
 msgid "Generating QuickLook preview…"
-msgstr ""
+msgstr "Genererer Hurtigvisning-forhåndsvisning…"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:364
 msgid "Identifier:"
-msgstr ""
+msgstr "Identifikator:"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "JSON Files (*.json)"
-msgstr ""
+msgstr "JSON-filer (*.json)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:530
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:804
 msgid "Line Height"
-msgstr ""
+msgstr "Linjehøyde"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1539
 msgid "Loading chapter…"
-msgstr ""
+msgstr "Laster inn kapittel…"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:862
 msgid "Loading document…"
-msgstr ""
+msgstr "Laster inn dokument…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
 msgid "Loading workbook…"
-msgstr ""
+msgstr "Laster inn arbeidsbok…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Markdown Files (*.md)"
-msgstr ""
+msgstr "Markdown-filer (*.md)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:537
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:827
 msgid "Medium"
-msgstr ""
+msgstr "Middels"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:516
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:824
 msgid "Monospace"
-msgstr ""
+msgstr "Fast bredde"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:536
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:826
 msgid "Narrow"
-msgstr ""
+msgstr "Smal"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:566
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:808
 msgid "Next Match"
-msgstr ""
+msgstr "Neste treff"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:343
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:345
 msgid "No Cover"
-msgstr ""
+msgstr "Intet omslag"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:382
 msgid "No description available."
-msgstr ""
+msgstr "Ingen beskrivelse tilgjengelig."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1187
 msgid "No embedded QuickLook preview found in this Keynote presentation."
-msgstr ""
+msgstr "Ingen innebygd Hurtigvisning-forhåndsvisning funnet i denne Keynote-presentasjonen."
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:805
 msgid "No embedded QuickLook preview found in this Numbers document."
-msgstr ""
+msgstr "Ingen innebygd Hurtigvisning-forhåndsvisning funnet i dette Numbers-dokumentet."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:754
 msgid "No embedded QuickLook preview found in this Pages document."
-msgstr ""
+msgstr "Ingen innebygd Hurtigvisning-forhåndsvisning funnet i dette Pages-dokumentet."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:352
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1045
 msgid "Outline"
-msgstr ""
+msgstr "Disposisjon"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:327
 msgid "PDF preview engine is not available."
-msgstr ""
+msgstr "PDF-forhåndsvisningsmotoren er ikke tilgjengelig."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1419
 msgid "PNG Images (*.png)"
-msgstr ""
+msgstr "PNG-bilder (*.png)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:561
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:807
 msgid "Previous Match"
-msgstr ""
+msgstr "Forrige treff"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1665
 msgid "Print"
-msgstr ""
+msgstr "Skriv ut"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (Ctrl+P)"
-msgstr ""
+msgstr "Skriv ut dokument (Ctrl+P)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (⌘P)"
-msgstr ""
+msgstr "Skriv ut dokument (⌘P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:363
 msgid "Published:"
-msgstr ""
+msgstr "Utgitt:"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:361
 msgid "Publisher:"
-msgstr ""
+msgstr "Utgiver:"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:711
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1442
 #: src/atbcmder/ui/universal_viewer/document_panel.py:359
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1048
 msgid "QuickLook"
-msgstr ""
+msgstr "Hurtigvisning"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:237
 msgid "QuickLook did not generate a preview for this file."
-msgstr ""
+msgstr "Hurtigvisning genererte ingen forhåndsvisning for denne filen."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:953
 #: src/atbcmder/ui/universal_viewer/document_panel.py:665
 msgid "QuickLook fallback to built-in view: %s"
-msgstr ""
+msgstr "Hurtigvisning falt tilbake til innebygd visning: %s"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
 #: src/atbcmder/ui/universal_viewer/document_panel.py:664
 msgid "QuickLook preview failed."
-msgstr ""
+msgstr "Forhåndsvisning med Hurtigvisning mislyktes."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:198
 msgid "QuickLook preview is only available on macOS."
-msgstr ""
+msgstr "Forhåndsvisning med Hurtigvisning er bare tilgjengelig på macOS."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:215
 msgid "QuickLook preview timed out."
-msgstr ""
+msgstr "Forhåndsvisning med Hurtigvisning fikk tidsavbrudd."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:507
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:802
 msgid "Reader Theme"
-msgstr ""
+msgstr "Lesetema"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:544
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:805
 msgid "Reading Width"
-msgstr ""
+msgstr "Lesebredde"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1661
 msgid "Rotate 90° Counter-Clockwise"
-msgstr ""
+msgstr "Roter 90° mot klokken"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:515
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:823
 msgid "Sans-Serif"
-msgstr ""
+msgstr "Sans-seriff"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:503
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:817
 msgid "Sepia"
-msgstr ""
+msgstr "Sepiatone"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:514
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:822
 msgid "Serif"
-msgstr ""
+msgstr "Seriff"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
 msgid "Slide %d"
-msgstr ""
+msgstr "Lysbilde %d"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
 msgid "Slide Mode (16:9)"
-msgstr ""
+msgstr "Lysbildemodus (16:9)"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
 msgid "Slides"
-msgstr ""
+msgstr "Lysbilder"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:589
 msgid "SmartArt"
-msgstr ""
+msgstr "SmartArt"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1534
 msgid "Sort Active Column Ascending"
-msgstr ""
+msgstr "Sorter aktiv kolonne stigende"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:453
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1537
 msgid "Sort Active Column Descending"
-msgstr ""
+msgstr "Sorter aktiv kolonne synkende"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:447
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1533
 msgid "Sort A→Z"
-msgstr ""
+msgstr "Sorter A→Z"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1536
 msgid "Sort Z→A"
-msgstr ""
+msgstr "Sorter Z→A"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:513
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:821
 msgid "System Font"
-msgstr ""
+msgstr "Systemskrift"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:707
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1440
 msgid "Toggle 16:9 Single-Slide Presentation Mode"
-msgstr ""
+msgstr "Slå 16:9-enkeltlysbildevisning av/på"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1525
 msgid "Toggle Between Evaluated Values and Formulas"
-msgstr ""
+msgstr "Bytt mellom beregnede verdier og formler"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:355
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1046
 msgid "Toggle Heading Outline Sidebar"
-msgstr ""
+msgstr "Slå sidepanel med overskriftsdisposisjon av/på"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:700
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1437
 msgid "Toggle Slide Outline Sidebar"
-msgstr ""
+msgstr "Slå sidepanel med lysbildedisposisjon av/på"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:714
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1443
 #: src/atbcmder/ui/universal_viewer/document_panel.py:362
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1049
 msgid "Toggle macOS QuickLook High-Fidelity Preview"
-msgstr ""
+msgstr "Slå macOS Hurtigvisning i høy kvalitet av/på"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1199
 msgid "Unable to display embedded Keynote preview."
-msgstr ""
+msgstr "Kan ikke vise innebygd Keynote-forhåndsvisning."
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
 msgid "Unable to display embedded Numbers preview."
-msgstr ""
+msgstr "Kan ikke vise innebygd Numbers-forhåndsvisning."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:768
 msgid "Unable to display embedded Pages preview."
-msgstr ""
+msgstr "Kan ikke vise innebygd Pages-forhåndsvisning."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1563
 msgid "Unable to load chapter."
-msgstr ""
+msgstr "Kan ikke laste inn kapittel."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:332
 msgid "Unable to render preview image."
-msgstr ""
+msgstr "Kan ikke gjengi forhåndsvisningsbilde."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:538
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:828
 msgid "Wide"
-msgstr ""
+msgstr "Bred"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:201
 msgid "macOS QuickLook (qlmanage) is not available."
-msgstr ""
+msgstr "macOS Hurtigvisning (qlmanage) er ikke tilgjengelig."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
 #: src/atbcmder/ui/universal_viewer/document_panel.py:629
 msgid "macOS QuickLook preview is not available in this environment."
-msgstr ""
+msgstr "Forhåndsvisning med macOS Hurtigvisning er ikke tilgjengelig i dette miljøet."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:802
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1172
 msgid "%d glyphs"
-msgstr ""
+msgstr "%d glyfer"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:602
 msgid "(No plain text content)"
-msgstr ""
+msgstr "(Ingen ren tekst)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:824
 msgid ""
 "Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent"
 ": %.1f"
-msgstr ""
+msgstr "Tegnbredde: %.1f px • Ramme: %.1f×%.1f px • Overhøyde: %.1f • Underhøyde: %.1f"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:899
 msgid "Ascent / Descent / Line Gap"
-msgstr ""
+msgstr "Overhøyde / Underhøyde / Linjeavstand"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:901
 msgid "Bounding Box"
-msgstr ""
+msgstr "Avgrensningsramme"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:635
 msgid "Cc:"
-msgstr ""
+msgstr "Kopi (Cc):"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:459
 #: src/atbcmder/ui/universal_viewer/font_panel.py:763
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1118
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1169
 msgid "Click a glyph to inspect metrics and copy"
-msgstr ""
+msgstr "Klikk på en glyf for å inspisere mål og kopiere"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
 msgid "Code"
-msgstr ""
+msgstr "Kode"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:880
 msgid "Collection Faces"
-msgstr ""
+msgstr "Skriftsnitt i samling"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:869
 msgid "Container Format"
-msgstr ""
+msgstr "Beholderformat"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:849
 msgid "Copied: %s"
-msgstr ""
+msgstr "Kopiert: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:467
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1162
 msgid "Copy Char"
-msgstr ""
+msgstr "Kopier tegn"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:471
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1163
 msgid "Copy Codepoint"
-msgstr ""
+msgstr "Kopier kodepunkt"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:913
 msgid "Copyright"
-msgstr ""
+msgstr "Opphavsrett"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:889
 msgid "Could not preview attachment: %s"
-msgstr ""
+msgstr "Kunne ikke forhåndsvise vedlegg: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:909
 msgid "Designer"
-msgstr ""
+msgstr "Skriftdesigner"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:335
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1140
 msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
-msgstr ""
+msgstr "Deaktiver systemets skriftreserve (NoFontMerging) for å vise manglende glyfer"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:76
 msgid "Discretionary Ligatures (dlig)"
-msgstr ""
+msgstr "Valgfrie ligaturer (dlig)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:762
 #: src/atbcmder/ui/universal_viewer/email_panel.py:1003
 msgid "Email file is too large to render (%s)."
-msgstr ""
+msgstr "E-postfilen er for stor til å gjengis (%s)."
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
 msgid "Export .html"
-msgstr ""
+msgstr "Eksporter .html"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
 msgid "Export .py"
-msgstr ""
+msgstr "Eksporter .py"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
 msgid "Export Notebook as HTML"
-msgstr ""
+msgstr "Eksporter notatbok som HTML"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
 msgid "Export Notebook as Python Script"
-msgstr ""
+msgstr "Eksporter notatbok som Python-skript"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
 msgid "Export notebook as a Python script (.py)"
-msgstr ""
+msgstr "Eksporter notatbok som et Python-skript (.py)"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
 msgid "Export notebook as a standalone HTML document (.html)"
-msgstr ""
+msgstr "Eksporter notatbok som et frittstående HTML-dokument (.html)"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
 msgid "Exported"
-msgstr ""
+msgstr "Eksportert"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
 msgid "Failed to export notebook: %s"
-msgstr ""
+msgstr "Kunne ikke eksportere notatbok: %s"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:870
 msgid "Failed to save attachments: %s"
-msgstr ""
+msgstr "Kunne ikke lagre vedlegg: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:872
 msgid "Families"
-msgstr ""
+msgstr "Skriftfamilier"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:882
 msgid "Family"
-msgstr ""
+msgstr "Skriftfamilie"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:317
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1136
 msgid "Family:"
-msgstr ""
+msgstr "Skriftfamilie:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:422
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1158
 msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
-msgstr ""
+msgstr "Filtrer glyfer etter tegn, U+XXXX eller Unicode-navn..."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:892
 msgid "Font Revision"
-msgstr ""
+msgstr "Skriftrevisjon"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1030
 msgid "Font file is too large to load (%s)."
-msgstr ""
+msgstr "Skriftfilen er for stor til å lastes inn (%s)."
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:272
 #: src/atbcmder/ui/universal_viewer/email_panel.py:982
 msgid "Force a light paper background for HTML emails in dark mode"
-msgstr ""
+msgstr "Tving lys papirbakgrunn for HTML-e-post i mørk modus"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:886
 msgid "Full Name"
-msgstr ""
+msgstr "Fullt navn"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:894
 msgid "Glyph Count"
-msgstr ""
+msgstr "Antall glyfer"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:476
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1154
 msgid "Glyphs"
-msgstr ""
+msgstr "Glyfer"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:253
 #: src/atbcmder/ui/universal_viewer/email_panel.py:978
 msgid "HTML"
-msgstr ""
+msgstr "HTML"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
 msgid "HTML Files (*.html *.htm)"
-msgstr ""
+msgstr "HTML-filer (*.html *.htm)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:80
 msgid "Kerning (kern)"
-msgstr ""
+msgstr "Kniping (kern)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:268
 #: src/atbcmder/ui/universal_viewer/email_panel.py:981
 msgid "Light Paper"
-msgstr ""
+msgstr "Lyst papir"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:769
 msgid "Loading email…"
-msgstr ""
+msgstr "Laster inn e-post…"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
 msgid "Loading notebook…"
-msgstr ""
+msgstr "Laster inn notatbok…"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:911
 msgid "Manufacturer"
-msgstr ""
+msgstr "Produsent"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:331
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1138
 msgid "No Fallback"
-msgstr ""
+msgstr "Ingen reserve"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
 msgid "Notebook exported successfully."
-msgstr ""
+msgstr "Notatboken ble eksportert."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:917
 msgid "OpenType Tables"
-msgstr ""
+msgstr "OpenType-tabeller"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:340
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1142
 msgid "OpenType:"
-msgstr ""
+msgstr "OpenType-funksjoner:"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
 msgid "Outputs"
-msgstr ""
+msgstr "Utdata"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:888
 msgid "PostScript Name"
-msgstr ""
+msgstr "PostScript-navn"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:691
 #: src/atbcmder/ui/universal_viewer/email_panel.py:992
 msgid "Preview attachment '%s'"
-msgstr ""
+msgstr "Forhåndsvis vedlegg '%s'"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
 msgid "Python Files (*.py)"
-msgstr ""
+msgstr "Python-filer (*.py)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:641
 msgid "Reply-To:"
-msgstr ""
+msgstr "Svar til:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:386
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1150
 msgid "Reset Axes"
-msgstr ""
+msgstr "Tilbakestill akser"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:878
 msgid "SFNT Format"
-msgstr ""
+msgstr "SFNT-format"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:858
 msgid "Save All Attachments"
-msgstr ""
+msgstr "Lagre alle vedlegg"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:300
 #: src/atbcmder/ui/universal_viewer/email_panel.py:986
 msgid "Save All..."
-msgstr ""
+msgstr "Lagre alle..."
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:697
 #: src/atbcmder/ui/universal_viewer/email_panel.py:993
 msgid "Save attachment '%s'"
-msgstr ""
+msgstr "Lagre vedlegg '%s'"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:866
 msgid "Saved %d attachment(s) successfully."
-msgstr ""
+msgstr "Lagret %d vedlegg."
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
 msgid "Show or hide code cell inputs"
-msgstr ""
+msgstr "Vis eller skjul inndata for kodeceller"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
 msgid "Show or hide code cell outputs"
-msgstr ""
+msgstr "Vis eller skjul utdata for kodeceller"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
 msgid "Show or hide the cell outline sidebar"
-msgstr ""
+msgstr "Vis eller skjul sidepanelet med celledisposisjon"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:79
 msgid "Slashed Zero (zero)"
-msgstr ""
+msgstr "Gjennomstreket null (zero)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:77
 msgid "Small Caps (smcp)"
-msgstr ""
+msgstr "Kapiteler (smcp)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:75
 msgid "Standard Ligatures (liga)"
-msgstr ""
+msgstr "Standardligaturer (liga)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:324
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1137
 msgid "Style:"
-msgstr ""
+msgstr "Stil:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:874
 msgid "Styles"
-msgstr ""
+msgstr "Stiler"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:884
 msgid "Subfamily"
-msgstr ""
+msgstr "Underfamilie"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:78
 msgid "Tabular Figures (tnum)"
-msgstr ""
+msgstr "Tabelltall (tnum)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:896
 msgid "Unicode Codepoints"
-msgstr ""
+msgstr "Unicode-kodepunkter"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:898
 msgid "Units per EM"
-msgstr ""
+msgstr "Enheter per EM"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:810
 msgid "Unnamed"
-msgstr ""
+msgstr "Uten navn"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:383
 #: src/atbcmder/ui/universal_viewer/font_panel.py:907
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1149
 msgid "Variable Axes"
-msgstr ""
+msgstr "Variable akser"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1032
 msgid ""
 "WOFF2 preview requires optional 'fonttools' and 'brotli' package"
 "s (pip install fonttools brotli)."
-msgstr ""
+msgstr "Forhåndsvisning av WOFF2 krever de valgfrie pakkene 'fonttools' og 'brotli' (pip install fonttools brotli)."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:410
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
-msgstr ""
+msgstr "Størrelsesoversikt"

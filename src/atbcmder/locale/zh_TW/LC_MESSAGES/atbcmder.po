@@ -15717,9 +15717,7 @@ msgstr "比對編輯器內容與磁碟上已修改的檔案"
 msgid ""
 "Could not prepare diff preview:\n"
 "%s"
-msgstr ""
-"無法準備差異預覽：\n"
-"%s"
+msgstr "無法準備差異預覽：\n%s"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:159
 msgid "Diff"
@@ -15864,66 +15862,66 @@ msgstr "上一個"
 #: src/atbcmder/ui/image_editor_export.py:210
 #: src/atbcmder/ui/image_editor_export.py:410
 msgid "Background Fill:"
-msgstr ""
+msgstr "背景填滿色："
 
 #: src/atbcmder/ui/image_editor_color.py:139
 #: src/atbcmder/ui/image_editor_color.py:246
 msgid "Before / After"
-msgstr ""
+msgstr "調整前後對照"
 
 #: src/atbcmder/ui/image_editor_export.py:218
 #: src/atbcmder/ui/image_editor_export.py:412
 msgid "Black"
-msgstr ""
+msgstr "黑色"
 
 #: src/atbcmder/ui/image_editor_color.py:103
 msgid "Brightness"
-msgstr ""
+msgstr "亮度"
 
 #: src/atbcmder/ui/image_editor_export.py:138
 msgid "Camera & Lens"
-msgstr ""
+msgstr "相機與鏡頭"
 
 #: src/atbcmder/ui/image_editor_export.py:307
 msgid "Choose Background Color"
-msgstr ""
+msgstr "選擇背景顏色"
 
 #: src/atbcmder/ui/image_editor_color.py:134
 #: src/atbcmder/ui/image_editor_color.py:268
 #: src/atbcmder/ui/image_editor.py:1301 src/atbcmder/ui/image_editor.py:3230
 msgid "Color & Tone"
-msgstr ""
+msgstr "色彩與色調"
 
 #: src/atbcmder/ui/image_editor_color.py:104
 msgid "Contrast"
-msgstr ""
+msgstr "對比度"
 
 #: src/atbcmder/ui/image_editor_export.py:220
 #: src/atbcmder/ui/image_editor_export.py:413
 msgid "Custom…"
-msgstr ""
+msgstr "自訂…"
 
 #: src/atbcmder/ui/image_editor_export.py:440
 #: src/atbcmder/ui/image_editor_export.py:512
 #: src/atbcmder/ui/image_editor.py:1310 src/atbcmder/ui/image_editor.py:3232
 msgid "EXIF & Image Metadata"
-msgstr ""
+msgstr "EXIF 與影像中繼資料"
 
 #: src/atbcmder/ui/image_editor_export.py:233
 #: src/atbcmder/ui/image_editor_export.py:414
 msgid "Estimated Size:"
-msgstr ""
+msgstr "預估大小："
 
 #: src/atbcmder/ui/image_editor_export.py:373
 #: src/atbcmder/ui/image_editor_export.py:382
 msgid "Export Error"
-msgstr ""
+msgstr "匯出錯誤"
 
 #: src/atbcmder/ui/image_editor_export.py:161
 #: src/atbcmder/ui/image_editor_export.py:395
 #: src/atbcmder/ui/image_editor_export.py:407
 msgid "Export Image"
-msgstr ""
+msgstr "匯出影像"
 
 #: src/atbcmder/ui/image_editor_color.py:176
 #: src/atbcmder/ui/image_editor_color.py:277
@@ -15931,1364 +15929,1364 @@ msgstr ""
 #: src/atbcmder/ui/image_editor_export.py:420
 #: src/atbcmder/ui/image_editor.py:1318 src/atbcmder/ui/image_editor.py:3234
 msgid "Export…"
-msgstr ""
+msgstr "匯出…"
 
 #: src/atbcmder/ui/image_editor_export.py:139
 msgid "Exposure"
-msgstr ""
+msgstr "曝光"
 
 #: src/atbcmder/ui/image_editor_export.py:137
 msgid "File & Dimensions"
-msgstr ""
+msgstr "檔案與尺寸"
 
 #: src/atbcmder/ui/image_editor_export.py:177
 #: src/atbcmder/ui/image_editor_export.py:408
 msgid "Format:"
-msgstr ""
+msgstr "格式："
 
 #: src/atbcmder/ui/image_editor_export.py:140
 msgid "GPS Location"
-msgstr ""
+msgstr "GPS 位置"
 
 #: src/atbcmder/ui/image_editor_export.py:480
 msgid "No EXIF metadata found; showing basic image properties."
-msgstr ""
+msgstr "找不到 EXIF 中繼資料；僅顯示基本影像屬性。"
 
 #: src/atbcmder/ui/image_editor_export.py:141
 msgid "Other Metadata"
-msgstr ""
+msgstr "其他中繼資料"
 
 #: src/atbcmder/ui/image_editor_export.py:192
 #: src/atbcmder/ui/image_editor_export.py:409
 msgid "Quality:"
-msgstr ""
+msgstr "畫質："
 
 #: src/atbcmder/ui/image_editor_export.py:247
 #: src/atbcmder/ui/image_editor_export.py:417
 msgid ""
 "Recommended when sharing images online. Uncheck to keep camera EXIF "
 "(embedded thumbnails are always scrubbed)."
-msgstr ""
+msgstr "在網路上分享影像時建議勾選。取消勾選可保留相機 EXIF（內嵌縮圖一律會被清除）。"
 
 #: src/atbcmder/ui/image_editor_color.py:105
 msgid "Saturation"
-msgstr ""
+msgstr "飽和度"
 
 #: src/atbcmder/ui/image_editor_color.py:107
 msgid "Sharpen"
-msgstr ""
+msgstr "銳化"
 
 #: src/atbcmder/ui/image_editor_export.py:476
 msgid "Showing %d metadata fields."
-msgstr ""
+msgstr "顯示 %d 個中繼資料欄位。"
 
 #: src/atbcmder/ui/image_editor_color.py:244
 msgid "Showing Original (Before)"
-msgstr ""
+msgstr "顯示原圖（調整前）"
 
 #: src/atbcmder/ui/image_editor_export.py:241
 #: src/atbcmder/ui/image_editor_export.py:415
 msgid "Strip EXIF, GPS & thumbnail metadata"
-msgstr ""
+msgstr "移除 EXIF、GPS 與縮圖中繼資料"
 
 #: src/atbcmder/ui/image_editor_color.py:106
 msgid "Temperature"
-msgstr ""
+msgstr "色溫"
 
 #: src/atbcmder/ui/image_editor_color.py:141
 #: src/atbcmder/ui/image_editor_color.py:270
 msgid "Toggle comparison with the unadjusted image"
-msgstr ""
+msgstr "切換與未調整影像的對照"
 
 #: src/atbcmder/ui/image_editor_export.py:216
 #: src/atbcmder/ui/image_editor_export.py:411
 msgid "White"
-msgstr ""
+msgstr "白色"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
 msgid "%s (Line %d)"
-msgstr ""
+msgstr "%s（第 %d 行）"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:608
 msgid "Copy JSONPath (%s)"
-msgstr ""
+msgstr "複製 JSONPath（%s）"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:612
 msgid "Copy Subtree"
-msgstr ""
+msgstr "複製子樹"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:603
 msgid "Copy XPath (%s)"
-msgstr ""
+msgstr "複製 XPath（%s）"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
 msgid "Could not export HTML to '%s'."
-msgstr ""
+msgstr "無法將 HTML 匯出至「%s」。"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
 msgid "Could not export PDF to '%s'."
-msgstr ""
+msgstr "無法將 PDF 匯出至「%s」。"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:521
 msgid "Could not load raw source: %s"
-msgstr ""
+msgstr "無法載入原始原始碼：%s"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
 msgid "Data Inspector:"
-msgstr ""
+msgstr "資料檢視器："
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1113
 msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
-msgstr ""
+msgstr "請輸入十六進位 (0x...) 或十進位位元組偏移量（0 - 0x%X）："
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
 msgid "Export Markdown as HTML"
-msgstr ""
+msgstr "將 Markdown 匯出為 HTML"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
 msgid "Export Markdown as PDF"
-msgstr ""
+msgstr "將 Markdown 匯出為 PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
 msgid "Export as HTML…"
-msgstr ""
+msgstr "匯出為 HTML…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
 msgid "Export as PDF…"
-msgstr ""
+msgstr "匯出為 PDF…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
 msgid "Export rendered Markdown as HTML or PDF"
-msgstr ""
+msgstr "將轉譯後的 Markdown 匯出為 HTML 或 PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
 msgid "Export ▾"
-msgstr ""
+msgstr "匯出 ▾"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1587
 msgid "File rotated — reloaded from start"
-msgstr ""
+msgstr "檔案已輪替 — 已從開頭重新載入"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1581
 msgid "File truncated — reloaded from start"
-msgstr ""
+msgstr "檔案已截斷 — 已從開頭重新載入"
 
 #: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
 msgid "Frontmatter"
-msgstr ""
+msgstr "文件前置資料"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1112
 msgid "Go to Offset"
-msgstr ""
+msgstr "移至偏移量"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
 msgid "Go to Offset…"
-msgstr ""
+msgstr "移至偏移量…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
 msgid "HTML Files (*.html *.htm);;All Files (*)"
-msgstr ""
+msgstr "HTML 檔案 (*.html *.htm);;所有檔案 (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1120
 msgid "Invalid offset value"
-msgstr ""
+msgstr "無效的偏移值"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
 msgid "Jump to a byte offset in hex (0x...) or decimal"
-msgstr ""
+msgstr "跳至十六進位 (0x...) 或十進位位元組偏移位置"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
 msgid "PDF Files (*.pdf);;All Files (*)"
-msgstr ""
+msgstr "PDF 檔案 (*.pdf);;所有檔案 (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:586
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1196
 msgid "Paused — Resume Tail"
-msgstr ""
+msgstr "已暫停 — 繼續即時追蹤"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:374
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Raw Source"
-msgstr ""
+msgstr "原始原始碼"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
 msgid "Show side-by-side synced Source and Preview"
-msgstr ""
+msgstr "並排顯示並同步捲動原始碼與預覽"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
 msgid "Split"
-msgstr ""
+msgstr "分割"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:339
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1012
 msgid ""
 "Structure truncated for performance — switch to Raw Source to inspect full "
 "file."
-msgstr ""
+msgstr "為維持效能已截斷結構顯示 — 請切換至「原始原始碼」檢視完整檔案。"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:376
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1009
 msgid "Toggle between structured Tree View and formatted Raw Source"
-msgstr ""
+msgstr "在結構化樹狀檢視與格式化原始原始碼之間切換"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Tree View"
-msgstr ""
+msgstr "樹狀檢視"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1592
 msgid "Watched file was deleted or moved"
-msgstr ""
+msgstr "監看中的檔案已被刪除或移動"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:808
 msgid "%d matching rows"
-msgstr ""
+msgstr "%d 筆符合的資料列"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:530
 msgid "%d rows in %.1f ms"
-msgstr ""
+msgstr "共 %d 列（耗時 %.1f 毫秒）"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:814
 msgid "%d%s matching rows"
-msgstr ""
+msgstr "%d%s 筆符合的資料列"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:526
 msgid "%d+ rows (truncated) in %.1f ms"
-msgstr ""
+msgstr "%d+ 列（已截斷，耗時 %.1f 毫秒）"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1108
 msgid "(%d files)"
-msgstr ""
+msgstr "（%d 個檔案）"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:54
 msgid "... truncated (%d bytes total)"
-msgstr ""
+msgstr "……已截斷（共 %d 位元組）"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:543
 msgid "Archive Password"
-msgstr ""
+msgstr "壓縮檔密碼"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:644
 msgid "Blocked unsafe archive path: %s"
-msgstr ""
+msgstr "已封鎖不安全的壓縮檔路徑：%s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:403
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1204
 msgid "Browse in Panel"
-msgstr ""
+msgstr "在面板中瀏覽"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:867
 msgid "Browse in Panel (vfs://)"
-msgstr ""
+msgstr "在檔案面板中瀏覽 (vfs://)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:518
 msgid "Cancelled (%.1f ms)"
-msgstr ""
+msgstr "已取消（%.1f 毫秒）"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:649
 msgid ""
 "Cannot preview '%s': exceeds %s preview limit. Extract the file instead."
-msgstr ""
+msgstr "無法預覽「%s」：檔案大小超出 %s 預覽上限，請先解壓縮後再檢視。"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
 msgid "Columns (%d)"
-msgstr ""
+msgstr "欄位 (%d)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:655
 msgid "Could not preview file: %s"
-msgstr ""
+msgstr "無法預覽檔案：%s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:606
 msgid "DDL"
-msgstr ""
+msgstr "資料定義語言 (DDL)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:635
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1490
 msgid "Data"
-msgstr ""
+msgstr "資料"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:345
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1199
 msgid "Enter Password…"
-msgstr ""
+msgstr "輸入密碼…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:540
 msgid "Enter password for archive:"
-msgstr ""
+msgstr "請輸入壓縮檔密碼："
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:797
 msgid "Enter password to extract from '%s':"
-msgstr ""
+msgstr "請輸入密碼以解壓縮「%s」："
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:558
 msgid "Enter password to open '%s':"
-msgstr ""
+msgstr "請輸入密碼以開啟「%s」："
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:625
 msgid "Enter password to preview '%s':"
-msgstr ""
+msgstr "請輸入密碼以預覽「%s」："
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:619
 msgid "Enter read-only SELECT / PRAGMA SQL query…"
-msgstr ""
+msgstr "輸入唯讀 SELECT / PRAGMA SQL 查詢…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:508
 msgid "Error (%.1f ms): %s"
-msgstr ""
+msgstr "錯誤（%.1f 毫秒）：%s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:633
 msgid "Event / SQL"
-msgstr ""
+msgstr "事件 / SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:612
 msgid "Execute read-only SQL query (⌘↩ / Ctrl+Enter)"
-msgstr ""
+msgstr "執行唯讀 SQL 查詢 (⌘↩ / Ctrl+Enter)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
 msgid "Export Query Results as CSV"
-msgstr ""
+msgstr "將查詢結果匯出為 CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 msgid "Export Query Results as JSON"
-msgstr ""
+msgstr "將查詢結果匯出為 JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 msgid "Export Query Results as SQL"
-msgstr ""
+msgstr "將查詢結果匯出為 SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:972
 msgid "Export Table as CSV"
-msgstr ""
+msgstr "將資料表匯出為 CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "Export Table as JSON"
-msgstr ""
+msgstr "將資料表匯出為 JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "Export Table as SQL"
-msgstr ""
+msgstr "將資料表匯出為 SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1487
 msgid "Export as CSV…"
-msgstr ""
+msgstr "匯出為 CSV…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1488
 msgid "Export as JSON…"
-msgstr ""
+msgstr "匯出為 JSON…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:618
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1489
 msgid "Export as SQL (INSERT)…"
-msgstr ""
+msgstr "匯出為 SQL (INSERT)…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:601
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:984
 msgid "Export failed: %s"
-msgstr ""
+msgstr "匯出失敗：%s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:599
 msgid "Exported %d rows"
-msgstr ""
+msgstr "已匯出 %d 列"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:728
 msgid "Extract All Files To…"
-msgstr ""
+msgstr "將全部檔案解壓縮至…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:399
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:863
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1203
 msgid "Extract All…"
-msgstr ""
+msgstr "全部解壓縮…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 msgid "Extract Folder…"
-msgstr ""
+msgstr "解壓縮資料夾…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:717
 msgid "Extract Selected Items To…"
-msgstr ""
+msgstr "將選取項目解壓縮至…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:395
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1202
 msgid "Extract Selected…"
-msgstr ""
+msgstr "解壓縮選取項目…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:782
 msgid "Extracted %d items"
-msgstr ""
+msgstr "已解壓縮 %d 個項目"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:774
 msgid "Extracting %d/%d…"
-msgstr ""
+msgstr "正在解壓縮 %d/%d…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:768
 msgid "Extracting…"
-msgstr ""
+msgstr "正在解壓縮…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:804
 msgid "Extraction failed: %s"
-msgstr ""
+msgstr "解壓縮失敗：%s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:492
 msgid "Flat List"
-msgstr ""
+msgstr "平面清單"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:604
 msgid "Foreign Keys (%d)"
-msgstr ""
+msgstr "外部索引鍵 (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
 msgid "From"
-msgstr ""
+msgstr "來源欄"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:312
 msgid "Hex"
-msgstr ""
+msgstr "十六進位"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:624
 msgid "ID"
-msgstr ""
+msgstr "編號"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:310
 msgid "Image"
-msgstr ""
+msgstr "影像"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:633
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:639
 msgid "Incorrect password for encrypted archive member."
-msgstr ""
+msgstr "加密壓縮檔成員的密碼不正確。"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:636
 msgid "Incorrect password. Enter password for '%s':"
-msgstr ""
+msgstr "密碼不正確。請重新輸入「%s」的密碼："
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:603
 msgid "Indexes (%d)"
-msgstr ""
+msgstr "索引 (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:555
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1027
 msgid "Inspect Cell / BLOB…"
-msgstr ""
+msgstr "檢視儲存格 / BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:303
 msgid "Inspect Cell — %s"
-msgstr ""
+msgstr "檢視儲存格 — %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
 msgid "Inspect Cell…"
-msgstr ""
+msgstr "檢視儲存格…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
 msgid "Interrupt running query"
-msgstr ""
+msgstr "中斷執行中的查詢"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:308
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "JSON Files (*.json);;All Files (*)"
-msgstr ""
+msgstr "JSON 檔案 (*.json);;所有檔案 (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:613
 msgid "NOT NULL"
-msgstr ""
+msgstr "非空值 (NOT NULL)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:629
 msgid "ON DELETE"
-msgstr ""
+msgstr "刪除時 (ON DELETE)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:628
 msgid "ON UPDATE"
-msgstr ""
+msgstr "更新時 (ON UPDATE)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:620
 msgid "Origin"
-msgstr ""
+msgstr "來源"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:622
 msgid "Password is required to preview this encrypted file."
-msgstr ""
+msgstr "需要密碼才能預覽此加密檔案。"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:838
 msgid "Preview File"
-msgstr ""
+msgstr "預覽檔案"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:615
 msgid "Primary Key"
-msgstr ""
+msgstr "主索引鍵"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:415
 msgid "Query History…"
-msgstr ""
+msgstr "查詢記錄…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:475
 msgid "Query cancelled"
-msgstr ""
+msgstr "查詢已取消"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1053
 msgid "Query in SQL Console"
-msgstr ""
+msgstr "在 SQL 主控台中查詢"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:392
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:624
 msgid "Read-only SQL sandbox ready"
-msgstr ""
+msgstr "唯讀 SQL 沙箱已就緒"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:611
 msgid "Run Query"
-msgstr ""
+msgstr "執行查詢"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:464
 msgid "Running query…"
-msgstr ""
+msgstr "正在執行查詢…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:643
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1492
 msgid "SQL Console"
-msgstr ""
+msgstr "SQL 主控台"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "SQL Files (*.sql);;All Files (*)"
-msgstr ""
+msgstr "SQL 檔案 (*.sql);;所有檔案 (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:292
 msgid "Save BLOB to File"
-msgstr ""
+msgstr "將 BLOB 儲存為檔案"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:314
 msgid "Save BLOB…"
-msgstr ""
+msgstr "儲存 BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:639
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1491
 msgid "Schema"
-msgstr ""
+msgstr "結構描述"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:825
 msgid "Search failed: %s"
-msgstr ""
+msgstr "搜尋失敗：%s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:493
 msgid "Switch to flat file list view"
-msgstr ""
+msgstr "切換為平面檔案清單檢視"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:496
 msgid "Switch to hierarchical directory tree view"
-msgstr ""
+msgstr "切換為階層式目錄樹檢視"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:626
 msgid "Target Table"
-msgstr ""
+msgstr "目標資料表"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:627
 msgid "To"
-msgstr ""
+msgstr "目標欄"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:605
 msgid "Triggers (%d)"
-msgstr ""
+msgstr "觸發程序 (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
 msgid "Unique"
-msgstr ""
+msgstr "唯一"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
 msgid "Word Wrap"
-msgstr ""
+msgstr "自動換行"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:62
 msgid "%s %d"
-msgstr ""
+msgstr "%s %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:594
 msgid "A-B Loop ([ / ] / \\)"
-msgstr ""
+msgstr "A-B 區間循環 ([ / ] / \\)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:763
 msgid "A-B Loop Cleared"
-msgstr ""
+msgstr "已清除 A-B 區間循環"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:736
 #: src/atbcmder/ui/universal_viewer/media_panel.py:757
 msgid "A-B Loop: %s → %s"
-msgstr ""
+msgstr "A-B 循環：%s → %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:770
 msgid "A-B Loop: Off"
-msgstr ""
+msgstr "A-B 循環：關閉"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:143
 msgid "Album"
-msgstr ""
+msgstr "專輯"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:142
 msgid "Artist"
-msgstr ""
+msgstr "演出者"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:235
 msgid "Audio #%d"
-msgstr ""
+msgstr "音軌 #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:211
 msgid "Audio Bitrate"
-msgstr ""
+msgstr "音訊位元率"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:183
 msgid "Audio Codec"
-msgstr ""
+msgstr "音訊編解碼器"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:794
 #: src/atbcmder/ui/universal_viewer/media_panel.py:819
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:232
 msgid "Audio Track"
-msgstr ""
+msgstr "音軌"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:595
 msgid "Audio Tracks"
-msgstr ""
+msgstr "音軌選擇"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:215
 msgid "Channels"
-msgstr ""
+msgstr "聲道"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:479
 msgid "Clear A-B Loop (\\)"
-msgstr ""
+msgstr "清除 A-B 循環 (\\)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:292
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:472
 msgid "Click image in eyedropper mode to copy HEX"
-msgstr ""
+msgstr "在滴管模式下按一下影像即可複製 HEX 色碼"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:464
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:465
 msgid "Close Inspector"
-msgstr ""
+msgstr "關閉檢閱器"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:123
 msgid "Container / Format"
-msgstr ""
+msgstr "封裝格式"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1122
 msgid "Copied %s"
-msgstr ""
+msgstr "已複製 %s"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:471
 msgid "Copy HEX color to clipboard"
-msgstr ""
+msgstr "複製 HEX 色碼至剪貼簿"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:514
 msgid "Default Audio Track"
-msgstr ""
+msgstr "預設音軌"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:138
 msgid "Duration"
-msgstr ""
+msgstr "時長"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:297
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:473
 msgid "EXIF & Metadata"
-msgstr ""
+msgstr "EXIF 與中繼資料"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:805
 #: src/atbcmder/ui/universal_viewer/media_panel.py:841
 msgid "Embedded Subtitle"
-msgstr ""
+msgstr "內嵌字幕"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:550
 msgid "Embedded Subtitles"
-msgstr ""
+msgstr "內嵌字幕軌"
 
 #: src/atbcmder/ui/audio_player_dialog.py:965
 msgid "Export current playlist to M3U8"
-msgstr ""
+msgstr "將目前播放清單匯出為 M3U8"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:253
 msgid "External Subtitle #%d"
-msgstr ""
+msgstr "外掛字幕 #%d"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:259
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:468
 msgid "Eyedropper"
-msgstr ""
+msgstr "滴管"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1195
 msgid "Eyedropper Color Picker"
-msgstr ""
+msgstr "滴管取色器"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
 msgid "File Name"
-msgstr ""
+msgstr "檔案名稱"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
 msgid "File Size"
-msgstr ""
+msgstr "檔案大小"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:862
 msgid "Frame %d / %d"
-msgstr ""
+msgstr "第 %d / %d 影格"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:169
 msgid "Frame Rate"
-msgstr ""
+msgstr "影格率"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
 msgid "HDR"
-msgstr ""
+msgstr "高動態範圍 (HDR)"
 
 #: src/atbcmder/ui/audio_player_dialog.py:963
 msgid "Import tracks from M3U / M3U8 playlist"
-msgstr ""
+msgstr "從 M3U / M3U8 播放清單匯入曲目"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:237
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:463
 msgid "Inspector"
-msgstr ""
+msgstr "檢閱器"
 
 #: src/atbcmder/ui/audio_player_dialog.py:732
 msgid "Load Playlist"
-msgstr ""
+msgstr "載入播放清單"
 
 #: src/atbcmder/ui/audio_player_dialog.py:405
 #: src/atbcmder/ui/audio_player_dialog.py:962
 msgid "Load Playlist..."
-msgstr ""
+msgstr "載入播放清單..."
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:967
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1212
 msgid "Loading image..."
-msgstr ""
+msgstr "正在載入影像..."
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:742
 msgid "Loop Point A: %s"
-msgstr ""
+msgstr "循環起點 A：%s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:750
 msgid "Loop Point B must be after Point A"
-msgstr ""
+msgstr "循環終點 B 必須晚於起點 A"
 
 #: src/atbcmder/ui/audio_lyrics.py:215 src/atbcmder/ui/audio_lyrics.py:311
 #: src/atbcmder/ui/audio_player_dialog.py:362
 #: src/atbcmder/ui/audio_player_dialog.py:960
 msgid "Lyrics"
-msgstr ""
+msgstr "歌詞"
 
 #: src/atbcmder/ui/audio_player_dialog.py:746
 msgid "M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"
-msgstr ""
+msgstr "M3U8 播放清單 (*.m3u8);;M3U 播放清單 (*.m3u)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:271
 msgid "Media Information"
-msgstr ""
+msgstr "媒體資訊"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:600
 msgid "Media Information (I)"
-msgstr ""
+msgstr "媒體資訊 (I)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
 msgid "Mono (1)"
-msgstr ""
+msgstr "單聲道 (1)"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1194
 msgid "Next Frame"
-msgstr ""
+msgstr "下一個影格"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
 msgid "No histogram data"
-msgstr ""
+msgstr "無色階分佈圖資料"
 
 #: src/atbcmder/ui/audio_lyrics.py:221 src/atbcmder/ui/audio_lyrics.py:312
 msgid "No lyrics found for this track"
-msgstr ""
+msgstr "找不到此曲目的歌詞"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:469
 msgid "Pick pixel color from image"
-msgstr ""
+msgstr "從影像中選取像素顏色"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:258
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:467
 msgid "Pixel Color"
-msgstr ""
+msgstr "像素顏色"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1193
 msgid "Play/Pause Animation"
-msgstr ""
+msgstr "播放/暫停動畫"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:593
 msgid "Playback Speed (- / =)"
-msgstr ""
+msgstr "播放速度 (- / =)"
 
 #: src/atbcmder/ui/audio_player_dialog.py:734
 msgid "Playlists (*.m3u *.m3u8)"
-msgstr ""
+msgstr "播放清單 (*.m3u *.m3u8)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:276
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:382
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:476
 msgid "Pos: —"
-msgstr ""
+msgstr "位置：—"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1192
 msgid "Previous Frame"
-msgstr ""
+msgstr "上一個影格"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:250
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:466
 msgid "RGB Histogram"
-msgstr ""
+msgstr "RGB 色階分佈圖"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:576
 msgid "Reset Subtitle Delay"
-msgstr ""
+msgstr "重設字幕延遲"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:160
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:162
 msgid "Resolution"
-msgstr ""
+msgstr "解析度"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
 msgid "Sample Rate"
-msgstr ""
+msgstr "取樣率"
 
 #: src/atbcmder/ui/audio_player_dialog.py:744
 msgid "Save Playlist"
-msgstr ""
+msgstr "儲存播放清單"
 
 #: src/atbcmder/ui/audio_player_dialog.py:406
 #: src/atbcmder/ui/audio_player_dialog.py:964
 msgid "Save Playlist..."
-msgstr ""
+msgstr "儲存播放清單..."
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
 msgid "Set Loop Point A ([)"
-msgstr ""
+msgstr "設定循環起點 A ([)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
 msgid "Set Loop Point B (])"
-msgstr ""
+msgstr "設定循環終點 B (])"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:204
 msgid "Stereo (2)"
-msgstr ""
+msgstr "立體聲 (2)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:250
 msgid "Subtitle #%d"
-msgstr ""
+msgstr "字幕 #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:851
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:570
 msgid "Subtitle Delay: %s ms"
-msgstr ""
+msgstr "字幕延遲：%s ms"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:858
 msgid "Subtitle Delay: 0 ms"
-msgstr ""
+msgstr "字幕延遲：0 ms"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:572
 msgid "Subtitle Earlier -100 ms (G)"
-msgstr ""
+msgstr "字幕提前 -100 ms (G)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:574
 msgid "Subtitle Later +100 ms (H)"
-msgstr ""
+msgstr "字幕延後 +100 ms (H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:247
 msgid "Subtitle Track"
-msgstr ""
+msgstr "字幕軌"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:965
 msgid "Subtitles (*.srt *.vtt *.ass *.ssa)"
-msgstr ""
+msgstr "字幕檔案 (*.srt *.vtt *.ass *.ssa)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:596
 msgid "Subtitles (C / V, Delay G / H)"
-msgstr ""
+msgstr "字幕 (C / V，延遲 G / H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:141
 msgid "Title"
-msgstr ""
+msgstr "標題"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1196
 msgid "Toggle Inspector"
-msgstr ""
+msgstr "切換檢閱器"
 
 #: src/atbcmder/ui/audio_player_dialog.py:961
 msgid "Toggle Lyrics Panel"
-msgstr ""
+msgstr "切換歌詞面板"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:256
 msgid "Tracks"
-msgstr ""
+msgstr "軌道"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:172
 msgid "Video Bitrate"
-msgstr ""
+msgstr "視訊位元率"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:157
 msgid "Video Codec"
-msgstr ""
+msgstr "視訊編解碼器"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1196
 msgid "Apple Keynote preview"
-msgstr ""
+msgstr "Apple Keynote 預覽"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:814
 msgid "Apple Numbers preview"
-msgstr ""
+msgstr "Apple Numbers 預覽"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:764
 msgid "Apple Pages preview"
-msgstr ""
+msgstr "Apple Pages 預覽"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:360
 msgid "Author(s):"
-msgstr ""
+msgstr "作者："
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:549
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:806
 msgid "Book Cover & Metadata"
-msgstr ""
+msgstr "書籍封面與中繼資料"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:320
 msgid "Book Info & Metadata"
-msgstr ""
+msgstr "書籍資訊與中繼資料"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "CSV Files (*.csv)"
-msgstr ""
+msgstr "CSV 檔案 (*.csv)"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:500
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1541
 msgid "Cell formula or value"
-msgstr ""
+msgstr "儲存格公式或數值"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:365
 msgid "Chapters:"
-msgstr ""
+msgstr "章節數："
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:565
 msgid "Chart"
-msgstr ""
+msgstr "圖表"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:495
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1672
 msgid "Copy Selected Text"
-msgstr ""
+msgstr "複製選取文字"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
 msgid "Count: %d"
-msgstr ""
+msgstr "計數：%d"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
 msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
-msgstr ""
+msgstr "計數：%d  |  總和：%s  |  平均：%s  |  最小：%s  |  最大：%s"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
 msgid "Cover Offset"
-msgstr ""
+msgstr "封面偏移"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:378
 msgid "Description:"
-msgstr ""
+msgstr "簡介："
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:337
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1656
 msgid "Display Page 1 Solo as Book Cover in Dual View"
-msgstr ""
+msgstr "雙頁檢視時將第 1 頁單獨顯示為書籍封面"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1544
 msgid "Export Active Sheet as CSV, JSON, or Markdown"
-msgstr ""
+msgstr "將目前工作表匯出為 CSV、JSON 或 Markdown"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:493
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1670
 msgid "Export Current Page or Copy Selected Text"
-msgstr ""
+msgstr "匯出目前頁面或複製選取文字"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
 msgid "Export Page as PNG"
-msgstr ""
+msgstr "將頁面匯出為 PNG"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:497
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1674
 msgid "Export Page as PNG…"
-msgstr ""
+msgstr "匯出頁面為 PNG…"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1446
 msgid "Export Page as Text"
-msgstr ""
+msgstr "將頁面匯出為純文字"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:499
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1676
 msgid "Export Page as Text…"
-msgstr ""
+msgstr "匯出頁面為文字…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "Export Sheet as CSV"
-msgstr ""
+msgstr "將工作表匯出為 CSV"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "Export Sheet as JSON"
-msgstr ""
+msgstr "將工作表匯出為 JSON"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Export Sheet as Markdown"
-msgstr ""
+msgstr "將工作表匯出為 Markdown"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:473
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
 msgid "Export as Markdown…"
-msgstr ""
+msgstr "匯出為 Markdown…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
 msgid "Failed to export sheet: %s"
-msgstr ""
+msgstr "匯出工作表失敗：%s"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:458
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1539
 msgid "Filter rows…"
-msgstr ""
+msgstr "篩選資料列…"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:505
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:819
 msgid "Follow System"
-msgstr ""
+msgstr "跟隨系統"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:522
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:803
 msgid "Font Family"
-msgstr ""
+msgstr "字型家族"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:426
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1524
 msgid "Formulas"
-msgstr ""
+msgstr "公式"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:440
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1530
 msgid "Freeze Col A"
-msgstr ""
+msgstr "凍結 A 欄"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1531
 msgid "Freeze First Column While Scrolling"
-msgstr ""
+msgstr "捲動時凍結第一欄"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1528
 msgid "Freeze First Row While Scrolling"
-msgstr ""
+msgstr "捲動時凍結第一列"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:433
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1527
 msgid "Freeze Row 1"
-msgstr ""
+msgstr "凍結第 1 列"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:539
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:829
 msgid "Full Width"
-msgstr ""
+msgstr "全寬"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:924
 #: src/atbcmder/ui/universal_viewer/document_panel.py:636
 msgid "Generating QuickLook preview…"
-msgstr ""
+msgstr "正在產生快速查看預覽…"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:364
 msgid "Identifier:"
-msgstr ""
+msgstr "識別碼："
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "JSON Files (*.json)"
-msgstr ""
+msgstr "JSON 檔案 (*.json)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:530
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:804
 msgid "Line Height"
-msgstr ""
+msgstr "行高"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1539
 msgid "Loading chapter…"
-msgstr ""
+msgstr "正在載入章節…"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:862
 msgid "Loading document…"
-msgstr ""
+msgstr "正在載入文件…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
 msgid "Loading workbook…"
-msgstr ""
+msgstr "正在載入活頁簿…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Markdown Files (*.md)"
-msgstr ""
+msgstr "Markdown 檔案 (*.md)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:537
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:827
 msgid "Medium"
-msgstr ""
+msgstr "中等"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:516
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:824
 msgid "Monospace"
-msgstr ""
+msgstr "等寬字體"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:536
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:826
 msgid "Narrow"
-msgstr ""
+msgstr "較窄"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:566
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:808
 msgid "Next Match"
-msgstr ""
+msgstr "下一個符合項目"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:343
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:345
 msgid "No Cover"
-msgstr ""
+msgstr "無封面"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:382
 msgid "No description available."
-msgstr ""
+msgstr "無可用簡介。"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1187
 msgid "No embedded QuickLook preview found in this Keynote presentation."
-msgstr ""
+msgstr "此 Keynote 簡報中找不到內嵌的快速查看預覽。"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:805
 msgid "No embedded QuickLook preview found in this Numbers document."
-msgstr ""
+msgstr "此 Numbers 文件中找不到內嵌的快速查看預覽。"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:754
 msgid "No embedded QuickLook preview found in this Pages document."
-msgstr ""
+msgstr "此 Pages 文件中找不到內嵌的快速查看預覽。"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:352
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1045
 msgid "Outline"
-msgstr ""
+msgstr "大綱"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:327
 msgid "PDF preview engine is not available."
-msgstr ""
+msgstr "PDF 預覽引擎無法使用。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1419
 msgid "PNG Images (*.png)"
-msgstr ""
+msgstr "PNG 影像 (*.png)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:561
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:807
 msgid "Previous Match"
-msgstr ""
+msgstr "上一個符合項目"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1665
 msgid "Print"
-msgstr ""
+msgstr "列印"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (Ctrl+P)"
-msgstr ""
+msgstr "列印文件 (Ctrl+P)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (⌘P)"
-msgstr ""
+msgstr "列印文件 (⌘P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:363
 msgid "Published:"
-msgstr ""
+msgstr "出版日期："
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:361
 msgid "Publisher:"
-msgstr ""
+msgstr "出版社："
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:711
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1442
 #: src/atbcmder/ui/universal_viewer/document_panel.py:359
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1048
 msgid "QuickLook"
-msgstr ""
+msgstr "快速查看"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:237
 msgid "QuickLook did not generate a preview for this file."
-msgstr ""
+msgstr "快速查看未能為此檔案產生預覽。"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:953
 #: src/atbcmder/ui/universal_viewer/document_panel.py:665
 msgid "QuickLook fallback to built-in view: %s"
-msgstr ""
+msgstr "快速查看已回退至內建檢視：%s"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
 #: src/atbcmder/ui/universal_viewer/document_panel.py:664
 msgid "QuickLook preview failed."
-msgstr ""
+msgstr "快速查看預覽失敗。"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:198
 msgid "QuickLook preview is only available on macOS."
-msgstr ""
+msgstr "快速查看預覽僅適用於 macOS。"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:215
 msgid "QuickLook preview timed out."
-msgstr ""
+msgstr "快速查看預覽逾時。"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:507
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:802
 msgid "Reader Theme"
-msgstr ""
+msgstr "閱讀主題"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:544
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:805
 msgid "Reading Width"
-msgstr ""
+msgstr "閱讀寬度"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1661
 msgid "Rotate 90° Counter-Clockwise"
-msgstr ""
+msgstr "逆時針旋轉 90°"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:515
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:823
 msgid "Sans-Serif"
-msgstr ""
+msgstr "無襯線體"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:503
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:817
 msgid "Sepia"
-msgstr ""
+msgstr "懷舊米黃"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:514
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:822
 msgid "Serif"
-msgstr ""
+msgstr "襯線體"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
 msgid "Slide %d"
-msgstr ""
+msgstr "第 %d 張投影片"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
 msgid "Slide Mode (16:9)"
-msgstr ""
+msgstr "投影片模式 (16:9)"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
 msgid "Slides"
-msgstr ""
+msgstr "投影片"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:589
 msgid "SmartArt"
-msgstr ""
+msgstr "智慧圖形 (SmartArt)"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1534
 msgid "Sort Active Column Ascending"
-msgstr ""
+msgstr "依目前欄遞增排序"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:453
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1537
 msgid "Sort Active Column Descending"
-msgstr ""
+msgstr "依目前欄遞減排序"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:447
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1533
 msgid "Sort A→Z"
-msgstr ""
+msgstr "排序 A→Z"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1536
 msgid "Sort Z→A"
-msgstr ""
+msgstr "排序 Z→A"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:513
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:821
 msgid "System Font"
-msgstr ""
+msgstr "系統字型"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:707
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1440
 msgid "Toggle 16:9 Single-Slide Presentation Mode"
-msgstr ""
+msgstr "切換 16:9 單張投影片簡報模式"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1525
 msgid "Toggle Between Evaluated Values and Formulas"
-msgstr ""
+msgstr "在計算結果與公式之間切換"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:355
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1046
 msgid "Toggle Heading Outline Sidebar"
-msgstr ""
+msgstr "切換標題大綱側邊欄"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:700
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1437
 msgid "Toggle Slide Outline Sidebar"
-msgstr ""
+msgstr "切換投影片大綱側邊欄"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:714
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1443
 #: src/atbcmder/ui/universal_viewer/document_panel.py:362
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1049
 msgid "Toggle macOS QuickLook High-Fidelity Preview"
-msgstr ""
+msgstr "切換 macOS 快速查看高保真預覽"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1199
 msgid "Unable to display embedded Keynote preview."
-msgstr ""
+msgstr "無法顯示內嵌的 Keynote 預覽。"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
 msgid "Unable to display embedded Numbers preview."
-msgstr ""
+msgstr "無法顯示內嵌的 Numbers 預覽。"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:768
 msgid "Unable to display embedded Pages preview."
-msgstr ""
+msgstr "無法顯示內嵌的 Pages 預覽。"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1563
 msgid "Unable to load chapter."
-msgstr ""
+msgstr "無法載入章節。"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:332
 msgid "Unable to render preview image."
-msgstr ""
+msgstr "無法轉譯預覽影像。"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:538
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:828
 msgid "Wide"
-msgstr ""
+msgstr "較寬"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:201
 msgid "macOS QuickLook (qlmanage) is not available."
-msgstr ""
+msgstr "macOS 快速查看 (qlmanage) 無法使用。"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
 #: src/atbcmder/ui/universal_viewer/document_panel.py:629
 msgid "macOS QuickLook preview is not available in this environment."
-msgstr ""
+msgstr "此環境無法使用 macOS 快速查看預覽。"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:802
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1172

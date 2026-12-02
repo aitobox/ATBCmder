@@ -14124,247 +14124,247 @@ msgstr "يُعرض أول %d عنصر فقط."
 
 #: src/atbcmder/ui/editor/window.py:1054
 msgid "%s (On Disk)"
-msgstr ""
+msgstr "%s (على القرص)"
 
 #: src/atbcmder/ui/editor/window.py:1055
 msgid "%s (Unsaved Buffer)"
-msgstr ""
+msgstr "%s (المحتوى غير المحفوظ)"
 
 #: src/atbcmder/ui/editor/window.py:307
 #: src/atbcmder/ui/editor/window.py:2002
 msgid "&Diff Unsaved Changes..."
-msgstr ""
+msgstr "مقارنة التغييرات غير المحفوظة (&D)..."
 
 #: src/atbcmder/ui/editor/window.py:378
 #: src/atbcmder/ui/editor/window.py:2015
 msgid "&Duplicate Line"
-msgstr ""
+msgstr "تكرار السطر (&D)"
 
 #: src/atbcmder/ui/editor/window.py:398
 #: src/atbcmder/ui/editor/window.py:2019
 msgid "&Sort Lines"
-msgstr ""
+msgstr "فرز الأسطر (&S)"
 
 #: src/atbcmder/ui/editor/status_bar.py:296
 #: src/atbcmder/ui/editor/status_bar.py:705
 msgid "Auto"
-msgstr ""
+msgstr "تلقائي"
 
 #: src/atbcmder/ui/editor/status_bar.py:696
 msgid "Buffer is read-only"
-msgstr ""
+msgstr "المخزن المؤقت للقراءة فقط"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:160
 msgid "Compare editor buffer with the modified file on disk"
-msgstr ""
+msgstr "مقارنة محتوى المحرر بالملف المعدل على القرص"
 
 #: src/atbcmder/ui/editor/window.py:1034
 msgid "Could not prepare diff preview:\n%s"
-msgstr ""
+msgstr "تعذر تجهيز معاينة الفروقات:\n%s"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:159
 msgid "Diff"
-msgstr ""
+msgstr "الفروقات"
 
 #: src/atbcmder/ui/editor/window.py:1006
 #: src/atbcmder/ui/editor/window.py:1014
 #: src/atbcmder/ui/editor/window.py:1033
 #: src/atbcmder/ui/editor/window.py:1046
 msgid "Diff Unsaved Changes"
-msgstr ""
+msgstr "مقارنة التغييرات غير المحفوظة"
 
 #: src/atbcmder/ui/editor/window.py:528
 msgid "Diff unsaved changes against disk (Alt+D)"
-msgstr ""
+msgstr "مقارنة التغييرات غير المحفوظة بالملف على القرص (Alt+D)"
 
 #: src/atbcmder/ui/editor/window.py:528
 msgid "Diff unsaved changes against disk (⌥D)"
-msgstr ""
+msgstr "مقارنة التغييرات غير المحفوظة بالملف على القرص (⌥D)"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:173
 msgid "Dismiss notice and keep current editor content"
-msgstr ""
+msgstr "تجاهل الإشعار والاحتفاظ بمحتوى المحرر الحالي"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:167
 msgid "Dismiss notice and keep the buffer open"
-msgstr ""
+msgstr "تجاهل الإشعار وإبقاء المخزن المؤقت مفتوحاً"
 
 #: src/atbcmder/ui/editor/replace_bar.py:115
 #: src/atbcmder/ui/editor/replace_bar.py:374
 msgid "In Selection"
-msgstr ""
+msgstr "ضمن التحديد"
 
 #: src/atbcmder/ui/editor/status_bar.py:334
 #: src/atbcmder/ui/editor/status_bar.py:707
 msgid "Indent Using Spaces"
-msgstr ""
+msgstr "إزاحة باستخدام المسافات"
 
 #: src/atbcmder/ui/editor/status_bar.py:343
 #: src/atbcmder/ui/editor/status_bar.py:708
 msgid "Indent Using Tabs"
-msgstr ""
+msgstr "إزاحة باستخدام علامات الجدولة"
 
 #: src/atbcmder/ui/editor/status_bar.py:698
 msgid "Indentation style and width (Click to change)"
-msgstr ""
+msgstr "نمط وعرض المسافة البادئة (انقر للتغيير)"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:166
 msgid "Keep Open"
-msgstr ""
+msgstr "إبقاء مفتوحاً"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:2016
 msgid "Move Line &Up"
-msgstr ""
+msgstr "تحريك السطر لأعلى (&U)"
 
 #: src/atbcmder/ui/editor/window.py:388
 #: src/atbcmder/ui/editor/window.py:2017
 msgid "Move Line Do&wn"
-msgstr ""
+msgstr "تحريك السطر لأسفل (&W)"
 
 #: src/atbcmder/ui/editor/window.py:1047
 msgid "No differences between the editor buffer and the file on disk."
-msgstr ""
+msgstr "لا توجد فروقات بين محتوى المحرر والملف على القرص."
 
 #: src/atbcmder/ui/editor/status_bar.py:306
 #: src/atbcmder/ui/editor/status_bar.py:596
 #: src/atbcmder/ui/editor/status_bar.py:706
 msgid "Plain Text"
-msgstr ""
+msgstr "نص عادي"
 
 #: src/atbcmder/ui/editor/window.py:314
 #: src/atbcmder/ui/editor/window.py:2003
 msgid "Read-&Only Mode"
-msgstr ""
+msgstr "وضع القراءة فقط (&O)"
 
 #: src/atbcmder/ui/editor/status_bar.py:587
 msgid "Read-Only"
-msgstr ""
+msgstr "للقراءة فقط"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:158
 msgid "Reload the file from disk"
-msgstr ""
+msgstr "إعادة تحميل الملف من القرص"
 
 #: src/atbcmder/ui/editor/replace_bar.py:116
 #: src/atbcmder/ui/editor/replace_bar.py:375
 msgid "Search and replace only within the selected text"
-msgstr ""
+msgstr "البحث والاستبدال ضمن النص المحدد فقط"
 
 #: src/atbcmder/ui/editor/window.py:457
 #: src/atbcmder/ui/editor/window.py:2032
 msgid "Show &Whitespace and EOL"
-msgstr ""
+msgstr "إظهار المسافات البيضاء ونهايات الأسطر (&W)"
 
 #: src/atbcmder/ui/editor/status_bar.py:625
 msgid "Spaces: %d"
-msgstr ""
+msgstr "المسافات: %d"
 
 #: src/atbcmder/ui/editor/status_bar.py:697
 msgid "Syntax highlighting language (Click to change)"
-msgstr ""
+msgstr "لغة تمييز الصياغة (انقر للتغيير)"
 
 #: src/atbcmder/ui/editor/status_bar.py:357
 #: src/atbcmder/ui/editor/status_bar.py:710
 msgid "Tab Width: %d"
-msgstr ""
+msgstr "عرض علامة الجدولة: %d"
 
 #: src/atbcmder/ui/editor/status_bar.py:627
 msgid "Tabs: %d"
-msgstr ""
+msgstr "علامات الجدولة: %d"
 
 #: src/atbcmder/ui/editor/window.py:1015
 msgid "The file '%s' no longer exists on disk."
-msgstr ""
+msgstr "لم يعد الملف '%s' موجوداً على القرص."
 
 #: src/atbcmder/ui/editor/window.py:1007
 msgid "This document has not been saved to disk yet."
-msgstr ""
+msgstr "لم يتم حفظ هذا المستند على القرص بعد."
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:170
 msgid "This file has been modified on disk by another program."
-msgstr ""
+msgstr "تم تعديل هذا الملف على القرص بواسطة برنامج آخر."
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:164
 msgid ""
 "This file was deleted or moved on disk. Save to recreate it, or "
 "keep it open."
-msgstr ""
+msgstr "تم حذف هذا الملف أو نقله على القرص. احفظه لإعادة إنشائه، أو أبقِه مفتوحاً."
 
 #: src/atbcmder/ui/editor/window.py:393
 #: src/atbcmder/ui/editor/window.py:2018
 msgid "Toggle &Comment"
-msgstr ""
+msgstr "تبديل التعليق (&C)"
 
 #: src/atbcmder/ui/editor/window.py:402
 #: src/atbcmder/ui/editor/window.py:2020
 msgid "Trim Trailing &Whitespace"
-msgstr ""
+msgstr "إزالة المسافات اللاحقة (&W)"
 
 #: src/atbcmder/ui/image_editor_export.py:210
 #: src/atbcmder/ui/image_editor_export.py:410
 msgid "Background Fill:"
-msgstr ""
+msgstr "تعبئة الخلفية:"
 
 #: src/atbcmder/ui/image_editor_color.py:139
 #: src/atbcmder/ui/image_editor_color.py:246
 msgid "Before / After"
-msgstr ""
+msgstr "قبل / بعد"
 
 #: src/atbcmder/ui/image_editor_export.py:218
 #: src/atbcmder/ui/image_editor_export.py:412
 msgid "Black"
-msgstr ""
+msgstr "أسود"
 
 #: src/atbcmder/ui/image_editor_color.py:103
 msgid "Brightness"
-msgstr ""
+msgstr "السطوع"
 
 #: src/atbcmder/ui/image_editor_export.py:138
 msgid "Camera & Lens"
-msgstr ""
+msgstr "الكاميرا والعدسة"
 
 #: src/atbcmder/ui/image_editor_export.py:307
 msgid "Choose Background Color"
-msgstr ""
+msgstr "اختيار لون الخلفية"
 
 #: src/atbcmder/ui/image_editor_color.py:134
 #: src/atbcmder/ui/image_editor_color.py:268
 #: src/atbcmder/ui/image_editor.py:1301
 #: src/atbcmder/ui/image_editor.py:3230
 msgid "Color & Tone"
-msgstr ""
+msgstr "اللون والدرجة"
 
 #: src/atbcmder/ui/image_editor_color.py:104
 msgid "Contrast"
-msgstr ""
+msgstr "التباين"
 
 #: src/atbcmder/ui/image_editor_export.py:220
 #: src/atbcmder/ui/image_editor_export.py:413
 msgid "Custom…"
-msgstr ""
+msgstr "مخصص…"
 
 #: src/atbcmder/ui/image_editor_export.py:440
 #: src/atbcmder/ui/image_editor_export.py:512
 #: src/atbcmder/ui/image_editor.py:1310
 #: src/atbcmder/ui/image_editor.py:3232
 msgid "EXIF & Image Metadata"
-msgstr ""
+msgstr "بيانات EXIF والبيانات الوصفية للصورة"
 
 #: src/atbcmder/ui/image_editor_export.py:233
 #: src/atbcmder/ui/image_editor_export.py:414
 msgid "Estimated Size:"
-msgstr ""
+msgstr "الحجم التقديري:"
 
 #: src/atbcmder/ui/image_editor_export.py:373
 #: src/atbcmder/ui/image_editor_export.py:382
 msgid "Export Error"
-msgstr ""
+msgstr "خطأ في التصدير"
 
 #: src/atbcmder/ui/image_editor_export.py:161
 #: src/atbcmder/ui/image_editor_export.py:395
 #: src/atbcmder/ui/image_editor_export.py:407
 msgid "Export Image"
-msgstr ""
+msgstr "تصدير الصورة"
 
 #: src/atbcmder/ui/image_editor_color.py:176
 #: src/atbcmder/ui/image_editor_color.py:277
@@ -14373,1708 +14373,1708 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:1318
 #: src/atbcmder/ui/image_editor.py:3234
 msgid "Export…"
-msgstr ""
+msgstr "تصدير…"
 
 #: src/atbcmder/ui/image_editor_export.py:139
 msgid "Exposure"
-msgstr ""
+msgstr "التعريض"
 
 #: src/atbcmder/ui/image_editor_export.py:137
 msgid "File & Dimensions"
-msgstr ""
+msgstr "الملف والأبعاد"
 
 #: src/atbcmder/ui/image_editor_export.py:177
 #: src/atbcmder/ui/image_editor_export.py:408
 msgid "Format:"
-msgstr ""
+msgstr "التنسيق:"
 
 #: src/atbcmder/ui/image_editor_export.py:140
 msgid "GPS Location"
-msgstr ""
+msgstr "موقع GPS"
 
 #: src/atbcmder/ui/image_editor_export.py:480
 msgid "No EXIF metadata found; showing basic image properties."
-msgstr ""
+msgstr "لم يتم العثور على بيانات EXIF الوصفية؛ يتم عرض خصائص الصورة الأساسية فقط."
 
 #: src/atbcmder/ui/image_editor_export.py:141
 msgid "Other Metadata"
-msgstr ""
+msgstr "بيانات وصفية أخرى"
 
 #: src/atbcmder/ui/image_editor_export.py:192
 #: src/atbcmder/ui/image_editor_export.py:409
 msgid "Quality:"
-msgstr ""
+msgstr "الجودة:"
 
 #: src/atbcmder/ui/image_editor_export.py:247
 #: src/atbcmder/ui/image_editor_export.py:417
 msgid ""
 "Recommended when sharing images online. Uncheck to keep camera E"
 "XIF (embedded thumbnails are always scrubbed)."
-msgstr ""
+msgstr "يُوصى به عند مشاركة الصور عبر الإنترنت. ألغِ التحديد للاحتفاظ ببيانات EXIF للكاميرا (يتم مسح الصور المصغرة المدمجة دائماً)."
 
 #: src/atbcmder/ui/image_editor_color.py:105
 msgid "Saturation"
-msgstr ""
+msgstr "التشبع"
 
 #: src/atbcmder/ui/image_editor_color.py:107
 msgid "Sharpen"
-msgstr ""
+msgstr "زيادة الحدة"
 
 #: src/atbcmder/ui/image_editor_export.py:476
 msgid "Showing %d metadata fields."
-msgstr ""
+msgstr "يتم عرض %d حقل بيانات وصفية."
 
 #: src/atbcmder/ui/image_editor_color.py:244
 msgid "Showing Original (Before)"
-msgstr ""
+msgstr "عرض الصورة الأصلية (قبل التعديل)"
 
 #: src/atbcmder/ui/image_editor_export.py:241
 #: src/atbcmder/ui/image_editor_export.py:415
 msgid "Strip EXIF, GPS & thumbnail metadata"
-msgstr ""
+msgstr "إزالة بيانات EXIF وGPS والصور المصغرة"
 
 #: src/atbcmder/ui/image_editor_color.py:106
 msgid "Temperature"
-msgstr ""
+msgstr "درجة حرارة اللون"
 
 #: src/atbcmder/ui/image_editor_color.py:141
 #: src/atbcmder/ui/image_editor_color.py:270
 msgid "Toggle comparison with the unadjusted image"
-msgstr ""
+msgstr "تبديل المقارنة مع الصورة قبل التعديل"
 
 #: src/atbcmder/ui/image_editor_export.py:216
 #: src/atbcmder/ui/image_editor_export.py:411
 msgid "White"
-msgstr ""
+msgstr "أبيض"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
 msgid "%s (Line %d)"
-msgstr ""
+msgstr "%s (السطر %d)"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:608
 msgid "Copy JSONPath (%s)"
-msgstr ""
+msgstr "نسخ JSONPath (%s)"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:612
 msgid "Copy Subtree"
-msgstr ""
+msgstr "نسخ الشجرة الفرعية"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:603
 msgid "Copy XPath (%s)"
-msgstr ""
+msgstr "نسخ XPath (%s)"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
 msgid "Could not export HTML to '%s'."
-msgstr ""
+msgstr "تعذر تصدير HTML إلى '%s'."
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
 msgid "Could not export PDF to '%s'."
-msgstr ""
+msgstr "تعذر تصدير PDF إلى '%s'."
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:521
 msgid "Could not load raw source: %s"
-msgstr ""
+msgstr "تعذر تحميل المصدر الخام: %s"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
 msgid "Data Inspector:"
-msgstr ""
+msgstr "فاحص البيانات:"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1113
 msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
-msgstr ""
+msgstr "أدخل إزاحة البايت بالنظام الست عشري (0x...) أو العشري (0 - 0x%X):"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
 msgid "Export Markdown as HTML"
-msgstr ""
+msgstr "تصدير Markdown كملف HTML"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
 msgid "Export Markdown as PDF"
-msgstr ""
+msgstr "تصدير Markdown كملف PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
 msgid "Export as HTML…"
-msgstr ""
+msgstr "تصدير بصيغة HTML…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
 msgid "Export as PDF…"
-msgstr ""
+msgstr "تصدير بصيغة PDF…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
 msgid "Export rendered Markdown as HTML or PDF"
-msgstr ""
+msgstr "تصدير Markdown المعروض بصيغة HTML أو PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
 msgid "Export ▾"
-msgstr ""
+msgstr "تصدير ▾"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1587
 msgid "File rotated — reloaded from start"
-msgstr ""
+msgstr "تم تدوير الملف — أعيد التحميل من البداية"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1581
 msgid "File truncated — reloaded from start"
-msgstr ""
+msgstr "تم اقتطاع الملف — أعيد التحميل من البداية"
 
 #: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
 msgid "Frontmatter"
-msgstr ""
+msgstr "المقدمة الوصفية"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1112
 msgid "Go to Offset"
-msgstr ""
+msgstr "الانتقال إلى الإزاحة"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
 msgid "Go to Offset…"
-msgstr ""
+msgstr "الانتقال إلى الإزاحة…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
 msgid "HTML Files (*.html *.htm);;All Files (*)"
-msgstr ""
+msgstr "ملفات HTML (*.html *.htm);;جميع الملفات (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1120
 msgid "Invalid offset value"
-msgstr ""
+msgstr "قيمة إزاحة غير صالحة"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
 msgid "Jump to a byte offset in hex (0x...) or decimal"
-msgstr ""
+msgstr "الانتقال إلى إزاحة بايت بالنظام الست عشري (0x...) أو العشري"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
 msgid "PDF Files (*.pdf);;All Files (*)"
-msgstr ""
+msgstr "ملفات PDF (*.pdf);;جميع الملفات (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:586
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1196
 msgid "Paused — Resume Tail"
-msgstr ""
+msgstr "متوقف مؤقتاً — استئناف المتابعة المباشرة"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:374
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Raw Source"
-msgstr ""
+msgstr "المصدر الخام"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
 msgid "Show side-by-side synced Source and Preview"
-msgstr ""
+msgstr "عرض المصدر والمعاينة جنباً إلى جنب بشكل متزامن"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
 msgid "Split"
-msgstr ""
+msgstr "تقسيم"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:339
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1012
 msgid ""
 "Structure truncated for performance — switch to Raw Source to in"
 "spect full file."
-msgstr ""
+msgstr "تم اقتطاع البنية للحفاظ على الأداء — انتقل إلى المصدر الخام لفحص الملف بالكامل."
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:376
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1009
 msgid "Toggle between structured Tree View and formatted Raw Source"
-msgstr ""
+msgstr "التبديل بين العرض الشجري المنظم والمصدر الخام المنسق"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Tree View"
-msgstr ""
+msgstr "العرض الشجري"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1592
 msgid "Watched file was deleted or moved"
-msgstr ""
+msgstr "تم حذف الملف المراقب أو نقله"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:808
 msgid "%d matching rows"
-msgstr ""
+msgstr "%d صف مطابق"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:530
 msgid "%d rows in %.1f ms"
-msgstr ""
+msgstr "%d صف خلال %.1f مللي ثانية"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:814
 msgid "%d%s matching rows"
-msgstr ""
+msgstr "%d%s صف مطابق"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:526
 msgid "%d+ rows (truncated) in %.1f ms"
-msgstr ""
+msgstr "%d+ صف (مقتطع) خلال %.1f مللي ثانية"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1108
 msgid "(%d files)"
-msgstr ""
+msgstr "(%d ملف)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:54
 msgid "... truncated (%d bytes total)"
-msgstr ""
+msgstr "... تم الاقتطاع (%d بايت إجمالاً)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:543
 msgid "Archive Password"
-msgstr ""
+msgstr "كلمة مرور الأرشيف"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:644
 msgid "Blocked unsafe archive path: %s"
-msgstr ""
+msgstr "تم حظر مسار أرشيف غير آمن: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:403
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1204
 msgid "Browse in Panel"
-msgstr ""
+msgstr "تصفح في اللوحة"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:867
 msgid "Browse in Panel (vfs://)"
-msgstr ""
+msgstr "تصفح في اللوحة (vfs://)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:518
 msgid "Cancelled (%.1f ms)"
-msgstr ""
+msgstr "تم الإلغاء (%.1f مللي ثانية)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:649
 msgid ""
 "Cannot preview '%s': exceeds %s preview limit. Extract the file "
 "instead."
-msgstr ""
+msgstr "تعذرت معاينة '%s': يتجاوز حد المعاينة البالغ %s. يرجى استخراج الملف بدلاً من ذلك."
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
 msgid "Columns (%d)"
-msgstr ""
+msgstr "الأعمدة (%d)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:655
 msgid "Could not preview file: %s"
-msgstr ""
+msgstr "تعذرت معاينة الملف: %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:606
 msgid "DDL"
-msgstr ""
+msgstr "تعريف البنية (DDL)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:635
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1490
 msgid "Data"
-msgstr ""
+msgstr "البيانات"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:345
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1199
 msgid "Enter Password…"
-msgstr ""
+msgstr "إدخال كلمة المرور…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:540
 msgid "Enter password for archive:"
-msgstr ""
+msgstr "أدخل كلمة مرور الأرشيف:"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:797
 msgid "Enter password to extract from '%s':"
-msgstr ""
+msgstr "أدخل كلمة المرور للاستخراج من '%s':"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:558
 msgid "Enter password to open '%s':"
-msgstr ""
+msgstr "أدخل كلمة المرور لفتح '%s':"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:625
 msgid "Enter password to preview '%s':"
-msgstr ""
+msgstr "أدخل كلمة المرور لمعاينة '%s':"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:619
 msgid "Enter read-only SELECT / PRAGMA SQL query…"
-msgstr ""
+msgstr "أدخل استعلام SELECT / PRAGMA SQL للقراءة فقط…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:508
 msgid "Error (%.1f ms): %s"
-msgstr ""
+msgstr "خطأ (%.1f مللي ثانية): %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:633
 msgid "Event / SQL"
-msgstr ""
+msgstr "الحدث / SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:612
 msgid "Execute read-only SQL query (⌘↩ / Ctrl+Enter)"
-msgstr ""
+msgstr "تنفيذ استعلام SQL للقراءة فقط (⌘↩ / Ctrl+Enter)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
 msgid "Export Query Results as CSV"
-msgstr ""
+msgstr "تصدير نتائج الاستعلام كملف CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 msgid "Export Query Results as JSON"
-msgstr ""
+msgstr "تصدير نتائج الاستعلام كملف JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 msgid "Export Query Results as SQL"
-msgstr ""
+msgstr "تصدير نتائج الاستعلام كملف SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:972
 msgid "Export Table as CSV"
-msgstr ""
+msgstr "تصدير الجدول كملف CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "Export Table as JSON"
-msgstr ""
+msgstr "تصدير الجدول كملف JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "Export Table as SQL"
-msgstr ""
+msgstr "تصدير الجدول كملف SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1487
 msgid "Export as CSV…"
-msgstr ""
+msgstr "تصدير بصيغة CSV…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1488
 msgid "Export as JSON…"
-msgstr ""
+msgstr "تصدير بصيغة JSON…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:618
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1489
 msgid "Export as SQL (INSERT)…"
-msgstr ""
+msgstr "تصدير بصيغة SQL (INSERT)…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:601
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:984
 msgid "Export failed: %s"
-msgstr ""
+msgstr "فشل التصدير: %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:599
 msgid "Exported %d rows"
-msgstr ""
+msgstr "تم تصدير %d صف"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:728
 msgid "Extract All Files To…"
-msgstr ""
+msgstr "استخراج جميع الملفات إلى…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:399
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:863
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1203
 msgid "Extract All…"
-msgstr ""
+msgstr "استخراج الكل…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 msgid "Extract Folder…"
-msgstr ""
+msgstr "استخراج المجلد…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:717
 msgid "Extract Selected Items To…"
-msgstr ""
+msgstr "استخراج العناصر المحددة إلى…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:395
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1202
 msgid "Extract Selected…"
-msgstr ""
+msgstr "استخراج المحدد…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:782
 msgid "Extracted %d items"
-msgstr ""
+msgstr "تم استخراج %d عنصر"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:774
 msgid "Extracting %d/%d…"
-msgstr ""
+msgstr "جارٍ الاستخراج %d/%d…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:768
 msgid "Extracting…"
-msgstr ""
+msgstr "جارٍ الاستخراج…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:804
 msgid "Extraction failed: %s"
-msgstr ""
+msgstr "فشل الاستخراج: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:492
 msgid "Flat List"
-msgstr ""
+msgstr "قائمة مسطحة"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:604
 msgid "Foreign Keys (%d)"
-msgstr ""
+msgstr "المفاتيح الخارجية (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
 msgid "From"
-msgstr ""
+msgstr "من"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:312
 msgid "Hex"
-msgstr ""
+msgstr "ست عشري"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:624
 msgid "ID"
-msgstr ""
+msgstr "المعرّف"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:310
 msgid "Image"
-msgstr ""
+msgstr "صورة"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:633
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:639
 msgid "Incorrect password for encrypted archive member."
-msgstr ""
+msgstr "كلمة المرور غير صحيحة لعنصر الأرشيف المشفر."
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:636
 msgid "Incorrect password. Enter password for '%s':"
-msgstr ""
+msgstr "كلمة المرور غير صحيحة. أدخل كلمة المرور لـ '%s':"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:603
 msgid "Indexes (%d)"
-msgstr ""
+msgstr "الفهارس (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:555
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1027
 msgid "Inspect Cell / BLOB…"
-msgstr ""
+msgstr "فحص الخلية / BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:303
 msgid "Inspect Cell — %s"
-msgstr ""
+msgstr "فحص الخلية — %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
 msgid "Inspect Cell…"
-msgstr ""
+msgstr "فحص الخلية…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
 msgid "Interrupt running query"
-msgstr ""
+msgstr "إيقاف الاستعلام الجاري"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:308
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "JSON Files (*.json);;All Files (*)"
-msgstr ""
+msgstr "ملفات JSON (*.json);;جميع الملفات (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:613
 msgid "NOT NULL"
-msgstr ""
+msgstr "غير فارغ (NOT NULL)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:629
 msgid "ON DELETE"
-msgstr ""
+msgstr "عند الحذف (ON DELETE)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:628
 msgid "ON UPDATE"
-msgstr ""
+msgstr "عند التحديث (ON UPDATE)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:620
 msgid "Origin"
-msgstr ""
+msgstr "المصدر"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:622
 msgid "Password is required to preview this encrypted file."
-msgstr ""
+msgstr "مطلوب كلمة مرور لمعاينة هذا الملف المشفر."
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:838
 msgid "Preview File"
-msgstr ""
+msgstr "معاينة الملف"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:615
 msgid "Primary Key"
-msgstr ""
+msgstr "المفتاح الأساسي"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:415
 msgid "Query History…"
-msgstr ""
+msgstr "سجل الاستعلامات…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:475
 msgid "Query cancelled"
-msgstr ""
+msgstr "تم إلغاء الاستعلام"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1053
 msgid "Query in SQL Console"
-msgstr ""
+msgstr "الاستعلام في وحدة تحكم SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:392
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:624
 msgid "Read-only SQL sandbox ready"
-msgstr ""
+msgstr "بيئة SQL المعزولة للقراءة فقط جاهزة"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:611
 msgid "Run Query"
-msgstr ""
+msgstr "تشغيل الاستعلام"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:464
 msgid "Running query…"
-msgstr ""
+msgstr "جارٍ تشغيل الاستعلام…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:643
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1492
 msgid "SQL Console"
-msgstr ""
+msgstr "وحدة تحكم SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "SQL Files (*.sql);;All Files (*)"
-msgstr ""
+msgstr "ملفات SQL (*.sql);;جميع الملفات (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:292
 msgid "Save BLOB to File"
-msgstr ""
+msgstr "حفظ BLOB في ملف"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:314
 msgid "Save BLOB…"
-msgstr ""
+msgstr "حفظ BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:639
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1491
 msgid "Schema"
-msgstr ""
+msgstr "المخطط"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:825
 msgid "Search failed: %s"
-msgstr ""
+msgstr "فشل البحث: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:493
 msgid "Switch to flat file list view"
-msgstr ""
+msgstr "التبديل إلى عرض قائمة الملفات المسطحة"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:496
 msgid "Switch to hierarchical directory tree view"
-msgstr ""
+msgstr "التبديل إلى عرض شجرة المجلدات الهرمية"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:626
 msgid "Target Table"
-msgstr ""
+msgstr "الجدول الهدف"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:627
 msgid "To"
-msgstr ""
+msgstr "إلى"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:605
 msgid "Triggers (%d)"
-msgstr ""
+msgstr "المشغلات (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
 msgid "Unique"
-msgstr ""
+msgstr "فريد"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
 msgid "Word Wrap"
-msgstr ""
+msgstr "التفاف النص"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:62
 msgid "%s %d"
-msgstr ""
+msgstr "%s %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:594
 msgid "A-B Loop ([ / ] / \\)"
-msgstr ""
+msgstr "تكرار المقطع A-B ([ / ] / \\)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:763
 msgid "A-B Loop Cleared"
-msgstr ""
+msgstr "تم مسح تكرار المقطع A-B"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:736
 #: src/atbcmder/ui/universal_viewer/media_panel.py:757
 msgid "A-B Loop: %s → %s"
-msgstr ""
+msgstr "تكرار A-B: %s → %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:770
 msgid "A-B Loop: Off"
-msgstr ""
+msgstr "تكرار A-B: متوقف"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:143
 msgid "Album"
-msgstr ""
+msgstr "الألبوم"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:142
 msgid "Artist"
-msgstr ""
+msgstr "الفنان"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:235
 msgid "Audio #%d"
-msgstr ""
+msgstr "مسار صوتي #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:211
 msgid "Audio Bitrate"
-msgstr ""
+msgstr "معدل بت الصوت"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:183
 msgid "Audio Codec"
-msgstr ""
+msgstr "ترميز الصوت"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:794
 #: src/atbcmder/ui/universal_viewer/media_panel.py:819
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:232
 msgid "Audio Track"
-msgstr ""
+msgstr "المسار الصوتي"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:595
 msgid "Audio Tracks"
-msgstr ""
+msgstr "المسارات الصوتية"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:215
 msgid "Channels"
-msgstr ""
+msgstr "القنوات"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:479
 msgid "Clear A-B Loop (\\)"
-msgstr ""
+msgstr "مسح تكرار A-B (\\)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:292
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:472
 msgid "Click image in eyedropper mode to copy HEX"
-msgstr ""
+msgstr "انقر على الصورة في وضع القطارة لنسخ قيمة HEX"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:464
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:465
 msgid "Close Inspector"
-msgstr ""
+msgstr "إغلاق الفاحص"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:123
 msgid "Container / Format"
-msgstr ""
+msgstr "الحاوية / التنسيق"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1122
 msgid "Copied %s"
-msgstr ""
+msgstr "تم نسخ %s"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:471
 msgid "Copy HEX color to clipboard"
-msgstr ""
+msgstr "نسخ لون HEX إلى الحافظة"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:514
 msgid "Default Audio Track"
-msgstr ""
+msgstr "المسار الصوتي الافتراضي"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:138
 msgid "Duration"
-msgstr ""
+msgstr "المدة"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:297
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:473
 msgid "EXIF & Metadata"
-msgstr ""
+msgstr "بيانات EXIF والبيانات الوصفية"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:805
 #: src/atbcmder/ui/universal_viewer/media_panel.py:841
 msgid "Embedded Subtitle"
-msgstr ""
+msgstr "ترجمة مدمجة"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:550
 msgid "Embedded Subtitles"
-msgstr ""
+msgstr "الترجمات المدمجة"
 
 #: src/atbcmder/ui/audio_player_dialog.py:965
 msgid "Export current playlist to M3U8"
-msgstr ""
+msgstr "تصدير قائمة التشغيل الحالية إلى M3U8"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:253
 msgid "External Subtitle #%d"
-msgstr ""
+msgstr "ترجمة خارجية #%d"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:259
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:468
 msgid "Eyedropper"
-msgstr ""
+msgstr "القطارة"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1195
 msgid "Eyedropper Color Picker"
-msgstr ""
+msgstr "أداة قطارة الألوان"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
 msgid "File Name"
-msgstr ""
+msgstr "اسم الملف"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
 msgid "File Size"
-msgstr ""
+msgstr "حجم الملف"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:862
 msgid "Frame %d / %d"
-msgstr ""
+msgstr "الإطار %d / %d"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:169
 msgid "Frame Rate"
-msgstr ""
+msgstr "معدل الإطارات"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 #: src/atbcmder/ui/audio_player_dialog.py:963
 msgid "Import tracks from M3U / M3U8 playlist"
-msgstr ""
+msgstr "استيراد المسارات من قائمة تشغيل M3U / M3U8"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:237
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:463
 msgid "Inspector"
-msgstr ""
+msgstr "الفاحص"
 
 #: src/atbcmder/ui/audio_player_dialog.py:732
 msgid "Load Playlist"
-msgstr ""
+msgstr "تحميل قائمة تشغيل"
 
 #: src/atbcmder/ui/audio_player_dialog.py:405
 #: src/atbcmder/ui/audio_player_dialog.py:962
 msgid "Load Playlist..."
-msgstr ""
+msgstr "تحميل قائمة تشغيل..."
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:967
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1212
 msgid "Loading image..."
-msgstr ""
+msgstr "جارٍ تحميل الصورة..."
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:742
 msgid "Loop Point A: %s"
-msgstr ""
+msgstr "نقطة بداية التكرار A: %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:750
 msgid "Loop Point B must be after Point A"
-msgstr ""
+msgstr "يجب أن تكون نقطة نهاية التكرار B بعد النقطة A"
 
 #: src/atbcmder/ui/audio_lyrics.py:215
 #: src/atbcmder/ui/audio_lyrics.py:311
 #: src/atbcmder/ui/audio_player_dialog.py:362
 #: src/atbcmder/ui/audio_player_dialog.py:960
 msgid "Lyrics"
-msgstr ""
+msgstr "كلمات الأغنية"
 
 #: src/atbcmder/ui/audio_player_dialog.py:746
 msgid "M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"
-msgstr ""
+msgstr "قائمة تشغيل M3U8 (*.m3u8);;قائمة تشغيل M3U (*.m3u)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:271
 msgid "Media Information"
-msgstr ""
+msgstr "معلومات الوسائط"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:600
 msgid "Media Information (I)"
-msgstr ""
+msgstr "معلومات الوسائط (I)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
 msgid "Mono (1)"
-msgstr ""
+msgstr "أحادي (1)"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1194
 msgid "Next Frame"
-msgstr ""
+msgstr "الإطار التالي"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
 msgid "No histogram data"
-msgstr ""
+msgstr "لا توجد بيانات للمدرج التكراري"
 
 #: src/atbcmder/ui/audio_lyrics.py:221
 #: src/atbcmder/ui/audio_lyrics.py:312
 msgid "No lyrics found for this track"
-msgstr ""
+msgstr "لم يتم العثور على كلمات لهذا المسار"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:469
 msgid "Pick pixel color from image"
-msgstr ""
+msgstr "التقاط لون بكسل من الصورة"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:258
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:467
 msgid "Pixel Color"
-msgstr ""
+msgstr "لون البكسل"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1193
 msgid "Play/Pause Animation"
-msgstr ""
+msgstr "تشغيل/إيقاف الرسوم المتحركة مؤقتاً"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:593
 msgid "Playback Speed (- / =)"
-msgstr ""
+msgstr "سرعة التشغيل (- / =)"
 
 #: src/atbcmder/ui/audio_player_dialog.py:734
 msgid "Playlists (*.m3u *.m3u8)"
-msgstr ""
+msgstr "قوائم التشغيل (*.m3u *.m3u8)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:276
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:382
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:476
 msgid "Pos: —"
-msgstr ""
+msgstr "الموضع: —"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1192
 msgid "Previous Frame"
-msgstr ""
+msgstr "الإطار السابق"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:250
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:466
 msgid "RGB Histogram"
-msgstr ""
+msgstr "المدرج التكراري RGB"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:576
 msgid "Reset Subtitle Delay"
-msgstr ""
+msgstr "إعادة تعيين تأخير الترجمة"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:160
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:162
 msgid "Resolution"
-msgstr ""
+msgstr "الدقة"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
 msgid "Sample Rate"
-msgstr ""
+msgstr "معدل العينة"
 
 #: src/atbcmder/ui/audio_player_dialog.py:744
 msgid "Save Playlist"
-msgstr ""
+msgstr "حفظ قائمة التشغيل"
 
 #: src/atbcmder/ui/audio_player_dialog.py:406
 #: src/atbcmder/ui/audio_player_dialog.py:964
 msgid "Save Playlist..."
-msgstr ""
+msgstr "حفظ قائمة التشغيل..."
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
 msgid "Set Loop Point A ([)"
-msgstr ""
+msgstr "تعيين نقطة بداية التكرار A ([)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
 msgid "Set Loop Point B (])"
-msgstr ""
+msgstr "تعيين نقطة نهاية التكرار B (])"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:204
 msgid "Stereo (2)"
-msgstr ""
+msgstr "ستيريو (2)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:250
 msgid "Subtitle #%d"
-msgstr ""
+msgstr "ترجمة #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:851
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:570
 msgid "Subtitle Delay: %s ms"
-msgstr ""
+msgstr "تأخير الترجمة: %s مللي ثانية"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:858
 msgid "Subtitle Delay: 0 ms"
-msgstr ""
+msgstr "تأخير الترجمة: 0 مللي ثانية"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:572
 msgid "Subtitle Earlier -100 ms (G)"
-msgstr ""
+msgstr "تقديم الترجمة -100 مللي ثانية (G)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:574
 msgid "Subtitle Later +100 ms (H)"
-msgstr ""
+msgstr "تأخير الترجمة +100 مللي ثانية (H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:247
 msgid "Subtitle Track"
-msgstr ""
+msgstr "مسار الترجمة"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:965
 msgid "Subtitles (*.srt *.vtt *.ass *.ssa)"
-msgstr ""
+msgstr "ملفات الترجمة (*.srt *.vtt *.ass *.ssa)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:596
 msgid "Subtitles (C / V, Delay G / H)"
-msgstr ""
+msgstr "الترجمة (C / V، التأخير G / H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:141
 msgid "Title"
-msgstr ""
+msgstr "العنوان"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1196
 msgid "Toggle Inspector"
-msgstr ""
+msgstr "تبديل الفاحص"
 
 #: src/atbcmder/ui/audio_player_dialog.py:961
 msgid "Toggle Lyrics Panel"
-msgstr ""
+msgstr "تبديل لوحة كلمات الأغنية"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:256
 msgid "Tracks"
-msgstr ""
+msgstr "المسارات"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:172
 msgid "Video Bitrate"
-msgstr ""
+msgstr "معدل بت الفيديو"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:157
 msgid "Video Codec"
-msgstr ""
+msgstr "ترميز الفيديو"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1196
 msgid "Apple Keynote preview"
-msgstr ""
+msgstr "معاينة Apple Keynote"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:814
 msgid "Apple Numbers preview"
-msgstr ""
+msgstr "معاينة Apple Numbers"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:764
 msgid "Apple Pages preview"
-msgstr ""
+msgstr "معاينة Apple Pages"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:360
 msgid "Author(s):"
-msgstr ""
+msgstr "المؤلفون:"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:549
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:806
 msgid "Book Cover & Metadata"
-msgstr ""
+msgstr "غلاف الكتاب والبيانات الوصفية"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:320
 msgid "Book Info & Metadata"
-msgstr ""
+msgstr "معلومات الكتاب والبيانات الوصفية"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "CSV Files (*.csv)"
-msgstr ""
+msgstr "ملفات CSV (*.csv)"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:500
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1541
 msgid "Cell formula or value"
-msgstr ""
+msgstr "صيغة الخلية أو قيمتها"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:365
 msgid "Chapters:"
-msgstr ""
+msgstr "الفصول:"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:565
 msgid "Chart"
-msgstr ""
+msgstr "مخطط بياني"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:495
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1672
 msgid "Copy Selected Text"
-msgstr ""
+msgstr "نسخ النص المحدد"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
 msgid "Count: %d"
-msgstr ""
+msgstr "العدد: %d"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
 msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
-msgstr ""
+msgstr "العدد: %d  |  المجموع: %s  |  المتوسط: %s  |  الأدنى: %s  |  الأعلى: %s"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
 msgid "Cover Offset"
-msgstr ""
+msgstr "إزاحة الغلاف"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:378
 msgid "Description:"
-msgstr ""
+msgstr "الوصف:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:337
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1656
 msgid "Display Page 1 Solo as Book Cover in Dual View"
-msgstr ""
+msgstr "عرض الصفحة 1 منفردة كغلاف للكتاب في العرض المزدوج"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1544
 msgid "Export Active Sheet as CSV, JSON, or Markdown"
-msgstr ""
+msgstr "تصدير الورقة النشطة بصيغة CSV أو JSON أو Markdown"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:493
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1670
 msgid "Export Current Page or Copy Selected Text"
-msgstr ""
+msgstr "تصدير الصفحة الحالية أو نسخ النص المحدد"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
 msgid "Export Page as PNG"
-msgstr ""
+msgstr "تصدير الصفحة كصورة PNG"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:497
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1674
 msgid "Export Page as PNG…"
-msgstr ""
+msgstr "تصدير الصفحة كصورة PNG…"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1446
 msgid "Export Page as Text"
-msgstr ""
+msgstr "تصدير الصفحة كنص"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:499
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1676
 msgid "Export Page as Text…"
-msgstr ""
+msgstr "تصدير الصفحة كنص…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "Export Sheet as CSV"
-msgstr ""
+msgstr "تصدير الورقة كملف CSV"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "Export Sheet as JSON"
-msgstr ""
+msgstr "تصدير الورقة كملف JSON"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Export Sheet as Markdown"
-msgstr ""
+msgstr "تصدير الورقة كملف Markdown"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:473
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
 msgid "Export as Markdown…"
-msgstr ""
+msgstr "تصدير بصيغة Markdown…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
 msgid "Failed to export sheet: %s"
-msgstr ""
+msgstr "فشل تصدير الورقة: %s"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:458
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1539
 msgid "Filter rows…"
-msgstr ""
+msgstr "تصفية الصفوف…"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:505
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:819
 msgid "Follow System"
-msgstr ""
+msgstr "اتّباع النظام"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:522
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:803
 msgid "Font Family"
-msgstr ""
+msgstr "عائلة الخط"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:426
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1524
 msgid "Formulas"
-msgstr ""
+msgstr "الصيغ"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:440
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1530
 msgid "Freeze Col A"
-msgstr ""
+msgstr "تجميد العمود A"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1531
 msgid "Freeze First Column While Scrolling"
-msgstr ""
+msgstr "تجميد العمود الأول أثناء التمرير"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1528
 msgid "Freeze First Row While Scrolling"
-msgstr ""
+msgstr "تجميد الصف الأول أثناء التمرير"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:433
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1527
 msgid "Freeze Row 1"
-msgstr ""
+msgstr "تجميد الصف 1"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:539
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:829
 msgid "Full Width"
-msgstr ""
+msgstr "العرض الكامل"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:924
 #: src/atbcmder/ui/universal_viewer/document_panel.py:636
 msgid "Generating QuickLook preview…"
-msgstr ""
+msgstr "جارٍ إنشاء معاينة QuickLook…"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:364
 msgid "Identifier:"
-msgstr ""
+msgstr "المعرّف:"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "JSON Files (*.json)"
-msgstr ""
+msgstr "ملفات JSON (*.json)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:530
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:804
 msgid "Line Height"
-msgstr ""
+msgstr "ارتفاع السطر"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1539
 msgid "Loading chapter…"
-msgstr ""
+msgstr "جارٍ تحميل الفصل…"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:862
 msgid "Loading document…"
-msgstr ""
+msgstr "جارٍ تحميل المستند…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
 msgid "Loading workbook…"
-msgstr ""
+msgstr "جارٍ تحميل المصنف…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Markdown Files (*.md)"
-msgstr ""
+msgstr "ملفات Markdown (*.md)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:537
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:827
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:516
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:824
 msgid "Monospace"
-msgstr ""
+msgstr "ثابت العرض"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:536
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:826
 msgid "Narrow"
-msgstr ""
+msgstr "ضيق"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:566
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:808
 msgid "Next Match"
-msgstr ""
+msgstr "المطابقة التالية"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:343
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:345
 msgid "No Cover"
-msgstr ""
+msgstr "بلا غلاف"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:382
 msgid "No description available."
-msgstr ""
+msgstr "لا يوجد وصف متاح."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1187
 msgid "No embedded QuickLook preview found in this Keynote presentation."
-msgstr ""
+msgstr "لم يتم العثور على معاينة QuickLook مدمجة في عرض Keynote التقديمي هذا."
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:805
 msgid "No embedded QuickLook preview found in this Numbers document."
-msgstr ""
+msgstr "لم يتم العثور على معاينة QuickLook مدمجة في مستند Numbers هذا."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:754
 msgid "No embedded QuickLook preview found in this Pages document."
-msgstr ""
+msgstr "لم يتم العثور على معاينة QuickLook مدمجة في مستند Pages هذا."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:352
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1045
 msgid "Outline"
-msgstr ""
+msgstr "المخطط التفصيلي"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:327
 msgid "PDF preview engine is not available."
-msgstr ""
+msgstr "محرك معاينة PDF غير متاح."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1419
 msgid "PNG Images (*.png)"
-msgstr ""
+msgstr "صور PNG (*.png)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:561
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:807
 msgid "Previous Match"
-msgstr ""
+msgstr "المطابقة السابقة"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1665
 msgid "Print"
-msgstr ""
+msgstr "طباعة"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (Ctrl+P)"
-msgstr ""
+msgstr "طباعة المستند (Ctrl+P)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (⌘P)"
-msgstr ""
+msgstr "طباعة المستند (⌘P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:363
 msgid "Published:"
-msgstr ""
+msgstr "تاريخ النشر:"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:361
 msgid "Publisher:"
-msgstr ""
+msgstr "الناشر:"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:711
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1442
 #: src/atbcmder/ui/universal_viewer/document_panel.py:359
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1048
 msgid "QuickLook"
-msgstr ""
+msgstr "المعاينة السريعة"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:237
 msgid "QuickLook did not generate a preview for this file."
-msgstr ""
+msgstr "لم تنشئ المعاينة السريعة معاينة لهذا الملف."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:953
 #: src/atbcmder/ui/universal_viewer/document_panel.py:665
 msgid "QuickLook fallback to built-in view: %s"
-msgstr ""
+msgstr "العودة من المعاينة السريعة إلى العرض المدمج: %s"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
 #: src/atbcmder/ui/universal_viewer/document_panel.py:664
 msgid "QuickLook preview failed."
-msgstr ""
+msgstr "فشلت معاينة QuickLook."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:198
 msgid "QuickLook preview is only available on macOS."
-msgstr ""
+msgstr "معاينة QuickLook متاحة فقط على macOS."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:215
 msgid "QuickLook preview timed out."
-msgstr ""
+msgstr "انتهت مهلة معاينة QuickLook."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:507
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:802
 msgid "Reader Theme"
-msgstr ""
+msgstr "سمة القارئ"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:544
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:805
 msgid "Reading Width"
-msgstr ""
+msgstr "عرض القراءة"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1661
 msgid "Rotate 90° Counter-Clockwise"
-msgstr ""
+msgstr "تدوير 90° عكس اتجاه عقارب الساعة"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:515
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:823
 msgid "Sans-Serif"
-msgstr ""
+msgstr "بلا زوائد"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:503
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:817
 msgid "Sepia"
-msgstr ""
+msgstr "بني داكن"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:514
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:822
 msgid "Serif"
-msgstr ""
+msgstr "بزوائد"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
 msgid "Slide %d"
-msgstr ""
+msgstr "الشريحة %d"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
 msgid "Slide Mode (16:9)"
-msgstr ""
+msgstr "وضع الشرائح (16:9)"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
 msgid "Slides"
-msgstr ""
+msgstr "الشرائح"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:589
 msgid "SmartArt"
-msgstr ""
+msgstr "رسومات SmartArt"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1534
 msgid "Sort Active Column Ascending"
-msgstr ""
+msgstr "فرز العمود النشط تصاعدياً"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:453
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1537
 msgid "Sort Active Column Descending"
-msgstr ""
+msgstr "فرز العمود النشط تنازلياً"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:447
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1533
 msgid "Sort A→Z"
-msgstr ""
+msgstr "فرز A→Z"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1536
 msgid "Sort Z→A"
-msgstr ""
+msgstr "فرز Z→A"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:513
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:821
 msgid "System Font"
-msgstr ""
+msgstr "خط النظام"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:707
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1440
 msgid "Toggle 16:9 Single-Slide Presentation Mode"
-msgstr ""
+msgstr "تبديل وضع عرض الشريحة الواحدة 16:9"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1525
 msgid "Toggle Between Evaluated Values and Formulas"
-msgstr ""
+msgstr "التبديل بين القيم المحسوبة والصيغ"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:355
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1046
 msgid "Toggle Heading Outline Sidebar"
-msgstr ""
+msgstr "تبديل الشريط الجانبي لمخطط العناوين"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:700
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1437
 msgid "Toggle Slide Outline Sidebar"
-msgstr ""
+msgstr "تبديل الشريط الجانبي لمخطط الشرائح"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:714
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1443
 #: src/atbcmder/ui/universal_viewer/document_panel.py:362
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1049
 msgid "Toggle macOS QuickLook High-Fidelity Preview"
-msgstr ""
+msgstr "تبديل معاينة macOS QuickLook عالية الدقة"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1199
 msgid "Unable to display embedded Keynote preview."
-msgstr ""
+msgstr "تعذر عرض معاينة Keynote المدمجة."
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
 msgid "Unable to display embedded Numbers preview."
-msgstr ""
+msgstr "تعذر عرض معاينة Numbers المدمجة."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:768
 msgid "Unable to display embedded Pages preview."
-msgstr ""
+msgstr "تعذر عرض معاينة Pages المدمجة."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1563
 msgid "Unable to load chapter."
-msgstr ""
+msgstr "تعذر تحميل الفصل."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:332
 msgid "Unable to render preview image."
-msgstr ""
+msgstr "تعذر تصيير صورة المعاينة."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:538
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:828
 msgid "Wide"
-msgstr ""
+msgstr "عريض"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:201
 msgid "macOS QuickLook (qlmanage) is not available."
-msgstr ""
+msgstr "ميزة macOS QuickLook (qlmanage) غير متاحة."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
 #: src/atbcmder/ui/universal_viewer/document_panel.py:629
 msgid "macOS QuickLook preview is not available in this environment."
-msgstr ""
+msgstr "معاينة macOS QuickLook غير متاحة في هذه البيئة."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:802
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1172
 msgid "%d glyphs"
-msgstr ""
+msgstr "%d رمز خطي"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:602
 msgid "(No plain text content)"
-msgstr ""
+msgstr "(لا يوجد محتوى نصي عادي)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:824
 msgid ""
 "Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent"
 ": %.1f"
-msgstr ""
+msgstr "التقدم: %.1f بكسل • الحدود: %.1f×%.1f بكسل • الصعود: %.1f • الهبوط: %.1f"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:899
 msgid "Ascent / Descent / Line Gap"
-msgstr ""
+msgstr "الصعود / الهبوط / تباعد الأسطر"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:901
 msgid "Bounding Box"
-msgstr ""
+msgstr "مربع الإحاطة"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:635
 msgid "Cc:"
-msgstr ""
+msgstr "نسخة:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:459
 #: src/atbcmder/ui/universal_viewer/font_panel.py:763
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1118
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1169
 msgid "Click a glyph to inspect metrics and copy"
-msgstr ""
+msgstr "انقر على رمز خطي لفحص القياسات والنسخ"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
 msgid "Code"
-msgstr ""
+msgstr "الشفرة البرمجية"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:880
 msgid "Collection Faces"
-msgstr ""
+msgstr "وجوه المجموعة"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:869
 msgid "Container Format"
-msgstr ""
+msgstr "تنسيق الحاوية"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:849
 msgid "Copied: %s"
-msgstr ""
+msgstr "تم النسخ: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:467
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1162
 msgid "Copy Char"
-msgstr ""
+msgstr "نسخ الحرف"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:471
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1163
 msgid "Copy Codepoint"
-msgstr ""
+msgstr "نسخ نقطة الترميز"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:913
 msgid "Copyright"
-msgstr ""
+msgstr "حقوق النشر"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:889
 msgid "Could not preview attachment: %s"
-msgstr ""
+msgstr "تعذرت معاينة المرفق: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:909
 msgid "Designer"
-msgstr ""
+msgstr "المصمم"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:335
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1140
 msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
-msgstr ""
+msgstr "تعطيل الخط الاحتياطي للنظام (NoFontMerging) لإظهار الرموز المفقودة"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:76
 msgid "Discretionary Ligatures (dlig)"
-msgstr ""
+msgstr "الوصلات الاختيارية (dlig)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:762
 #: src/atbcmder/ui/universal_viewer/email_panel.py:1003
 msgid "Email file is too large to render (%s)."
-msgstr ""
+msgstr "ملف البريد الإلكتروني كبير جداً ولا يمكن عرضه (%s)."
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
 msgid "Export .html"
-msgstr ""
+msgstr "تصدير .html"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
 msgid "Export .py"
-msgstr ""
+msgstr "تصدير .py"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
 msgid "Export Notebook as HTML"
-msgstr ""
+msgstr "تصدير Notebook كملف HTML"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
 msgid "Export Notebook as Python Script"
-msgstr ""
+msgstr "تصدير Notebook كنص برمجي Python"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
 msgid "Export notebook as a Python script (.py)"
-msgstr ""
+msgstr "تصدير Notebook كنص برمجي Python (.py)"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
 msgid "Export notebook as a standalone HTML document (.html)"
-msgstr ""
+msgstr "تصدير Notebook كمستند HTML مستقل (.html)"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
 msgid "Exported"
-msgstr ""
+msgstr "تم التصدير"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
 msgid "Failed to export notebook: %s"
-msgstr ""
+msgstr "فشل تصدير Notebook: %s"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:870
 msgid "Failed to save attachments: %s"
-msgstr ""
+msgstr "فشل حفظ المرفقات: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:872
 msgid "Families"
-msgstr ""
+msgstr "عائلات الخطوط"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:882
 msgid "Family"
-msgstr ""
+msgstr "العائلة"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:317
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1136
 msgid "Family:"
-msgstr ""
+msgstr "العائلة:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:422
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1158
 msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
-msgstr ""
+msgstr "تصفية الرموز الخطية حسب الحرف أو U+XXXX أو اسم Unicode..."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:892
 msgid "Font Revision"
-msgstr ""
+msgstr "مراجعة الخط"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1030
 msgid "Font file is too large to load (%s)."
-msgstr ""
+msgstr "ملف الخط كبير جداً ولا يمكن تحميله (%s)."
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:272
 #: src/atbcmder/ui/universal_viewer/email_panel.py:982
 msgid "Force a light paper background for HTML emails in dark mode"
-msgstr ""
+msgstr "فرض خلفية ورقية فاتحة لرسائل البريد الإلكتروني HTML في الوضع الداكن"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:886
 msgid "Full Name"
-msgstr ""
+msgstr "الاسم الكامل"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:894
 msgid "Glyph Count"
-msgstr ""
+msgstr "عدد الرموز الخطية"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:476
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1154
 msgid "Glyphs"
-msgstr ""
+msgstr "الرموز الخطية"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:253
 #: src/atbcmder/ui/universal_viewer/email_panel.py:978
 msgid "HTML"
-msgstr ""
+msgstr "HTML"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
 msgid "HTML Files (*.html *.htm)"
-msgstr ""
+msgstr "ملفات HTML (*.html *.htm)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:80
 msgid "Kerning (kern)"
-msgstr ""
+msgstr "تقنين الحروف (kern)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:268
 #: src/atbcmder/ui/universal_viewer/email_panel.py:981
 msgid "Light Paper"
-msgstr ""
+msgstr "ورق فاتح"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:769
 msgid "Loading email…"
-msgstr ""
+msgstr "جارٍ تحميل البريد الإلكتروني…"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
 msgid "Loading notebook…"
-msgstr ""
+msgstr "جارٍ تحميل Notebook…"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:911
 msgid "Manufacturer"
-msgstr ""
+msgstr "الشركة المصنعة"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:331
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1138
 msgid "No Fallback"
-msgstr ""
+msgstr "بلا خط احتياطي"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
 msgid "Notebook exported successfully."
-msgstr ""
+msgstr "تم تصدير Notebook بنجاح."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:917
 msgid "OpenType Tables"
-msgstr ""
+msgstr "جداول OpenType"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:340
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1142
 msgid "OpenType:"
-msgstr ""
+msgstr "ميزات OpenType:"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
 msgid "Outputs"
-msgstr ""
+msgstr "المخرجات"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:888
 msgid "PostScript Name"
-msgstr ""
+msgstr "اسم PostScript"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:691
 #: src/atbcmder/ui/universal_viewer/email_panel.py:992
 msgid "Preview attachment '%s'"
-msgstr ""
+msgstr "معاينة المرفق '%s'"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
 msgid "Python Files (*.py)"
-msgstr ""
+msgstr "ملفات Python (*.py)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:641
 msgid "Reply-To:"
-msgstr ""
+msgstr "الرد إلى:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:386
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1150
 msgid "Reset Axes"
-msgstr ""
+msgstr "إعادة تعيين المحاور"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:878
 msgid "SFNT Format"
-msgstr ""
+msgstr "تنسيق SFNT"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:858
 msgid "Save All Attachments"
-msgstr ""
+msgstr "حفظ جميع المرفقات"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:300
 #: src/atbcmder/ui/universal_viewer/email_panel.py:986
 msgid "Save All..."
-msgstr ""
+msgstr "حفظ الكل..."
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:697
 #: src/atbcmder/ui/universal_viewer/email_panel.py:993
 msgid "Save attachment '%s'"
-msgstr ""
+msgstr "حفظ المرفق '%s'"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:866
 msgid "Saved %d attachment(s) successfully."
-msgstr ""
+msgstr "تم حفظ %d مرفق بنجاح."
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
 msgid "Show or hide code cell inputs"
-msgstr ""
+msgstr "إظهار أو إخفاء مدخلات خلايا الشفرة"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
 msgid "Show or hide code cell outputs"
-msgstr ""
+msgstr "إظهار أو إخفاء مخرجات خلايا الشفرة"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
 msgid "Show or hide the cell outline sidebar"
-msgstr ""
+msgstr "إظهار أو إخفاء الشريط الجانبي لمخطط الخلايا"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:79
 msgid "Slashed Zero (zero)"
-msgstr ""
+msgstr "صفر مشطوب (zero)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:77
 msgid "Small Caps (smcp)"
-msgstr ""
+msgstr "أحرف كبيرة مصغرة (smcp)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:75
 msgid "Standard Ligatures (liga)"
-msgstr ""
+msgstr "الوصلات القياسية (liga)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:324
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1137
 msgid "Style:"
-msgstr ""
+msgstr "النمط:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:874
 msgid "Styles"
-msgstr ""
+msgstr "الأنماط"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:884
 msgid "Subfamily"
-msgstr ""
+msgstr "العائلة الفرعية"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:78
 msgid "Tabular Figures (tnum)"
-msgstr ""
+msgstr "أرقام جدولية (tnum)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:896
 msgid "Unicode Codepoints"
-msgstr ""
+msgstr "نقاط ترميز Unicode"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:898
 msgid "Units per EM"
-msgstr ""
+msgstr "الوحدات لكل EM"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:810
 msgid "Unnamed"
-msgstr ""
+msgstr "بلا اسم"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:383
 #: src/atbcmder/ui/universal_viewer/font_panel.py:907
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1149
 msgid "Variable Axes"
-msgstr ""
+msgstr "المحاور المتغيرة"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1032
 msgid ""
 "WOFF2 preview requires optional 'fonttools' and 'brotli' package"
 "s (pip install fonttools brotli)."
-msgstr ""
+msgstr "تتطلب معاينة WOFF2 الحزمتين الاختياريتين 'fonttools' و'brotli' (pip install fonttools brotli)."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:410
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
-msgstr ""
+msgstr "عرض متدرج"

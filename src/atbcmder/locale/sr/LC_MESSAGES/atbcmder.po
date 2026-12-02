@@ -16904,247 +16904,247 @@ msgstr "Приказано је само првих %d ставки."
 
 #: src/atbcmder/ui/editor/window.py:1054
 msgid "%s (On Disk)"
-msgstr ""
+msgstr "%s (на диску)"
 
 #: src/atbcmder/ui/editor/window.py:1055
 msgid "%s (Unsaved Buffer)"
-msgstr ""
+msgstr "%s (несачувани бафер)"
 
 #: src/atbcmder/ui/editor/window.py:307
 #: src/atbcmder/ui/editor/window.py:2002
 msgid "&Diff Unsaved Changes..."
-msgstr ""
+msgstr "&Упореди несачуване измене..."
 
 #: src/atbcmder/ui/editor/window.py:378
 #: src/atbcmder/ui/editor/window.py:2015
 msgid "&Duplicate Line"
-msgstr ""
+msgstr "&Дуплирај ред"
 
 #: src/atbcmder/ui/editor/window.py:398
 #: src/atbcmder/ui/editor/window.py:2019
 msgid "&Sort Lines"
-msgstr ""
+msgstr "&Поређај редове"
 
 #: src/atbcmder/ui/editor/status_bar.py:296
 #: src/atbcmder/ui/editor/status_bar.py:705
 msgid "Auto"
-msgstr ""
+msgstr "Аутоматски"
 
 #: src/atbcmder/ui/editor/status_bar.py:696
 msgid "Buffer is read-only"
-msgstr ""
+msgstr "Бафер је само за читање"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:160
 msgid "Compare editor buffer with the modified file on disk"
-msgstr ""
+msgstr "Упореди бафер уређивача са измењеном датотеком на диску"
 
 #: src/atbcmder/ui/editor/window.py:1034
 msgid "Could not prepare diff preview:\n%s"
-msgstr ""
+msgstr "Није могуће припремити преглед разлика:\n%s"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:159
 msgid "Diff"
-msgstr ""
+msgstr "Разлике"
 
 #: src/atbcmder/ui/editor/window.py:1006
 #: src/atbcmder/ui/editor/window.py:1014
 #: src/atbcmder/ui/editor/window.py:1033
 #: src/atbcmder/ui/editor/window.py:1046
 msgid "Diff Unsaved Changes"
-msgstr ""
+msgstr "Упореди несачуване измене"
 
 #: src/atbcmder/ui/editor/window.py:528
 msgid "Diff unsaved changes against disk (Alt+D)"
-msgstr ""
+msgstr "Упореди несачуване измене са датотеком на диску (Alt+D)"
 
 #: src/atbcmder/ui/editor/window.py:528
 msgid "Diff unsaved changes against disk (⌥D)"
-msgstr ""
+msgstr "Упореди несачуване измене са датотеком на диску (⌥D)"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:173
 msgid "Dismiss notice and keep current editor content"
-msgstr ""
+msgstr "Затвори обавештење и задржи тренутни садржај уређивача"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:167
 msgid "Dismiss notice and keep the buffer open"
-msgstr ""
+msgstr "Затвори обавештење и остави бафер отвореним"
 
 #: src/atbcmder/ui/editor/replace_bar.py:115
 #: src/atbcmder/ui/editor/replace_bar.py:374
 msgid "In Selection"
-msgstr ""
+msgstr "У избору"
 
 #: src/atbcmder/ui/editor/status_bar.py:334
 #: src/atbcmder/ui/editor/status_bar.py:707
 msgid "Indent Using Spaces"
-msgstr ""
+msgstr "Увлачење размацима"
 
 #: src/atbcmder/ui/editor/status_bar.py:343
 #: src/atbcmder/ui/editor/status_bar.py:708
 msgid "Indent Using Tabs"
-msgstr ""
+msgstr "Увлачење табулаторима"
 
 #: src/atbcmder/ui/editor/status_bar.py:698
 msgid "Indentation style and width (Click to change)"
-msgstr ""
+msgstr "Стил и ширина увлачења (кликните за измену)"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:166
 msgid "Keep Open"
-msgstr ""
+msgstr "Остави отворено"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:2016
 msgid "Move Line &Up"
-msgstr ""
+msgstr "Помери ред &горе"
 
 #: src/atbcmder/ui/editor/window.py:388
 #: src/atbcmder/ui/editor/window.py:2017
 msgid "Move Line Do&wn"
-msgstr ""
+msgstr "Помери ред &доле"
 
 #: src/atbcmder/ui/editor/window.py:1047
 msgid "No differences between the editor buffer and the file on disk."
-msgstr ""
+msgstr "Нема разлика између бафера уређивача и датотеке на диску."
 
 #: src/atbcmder/ui/editor/status_bar.py:306
 #: src/atbcmder/ui/editor/status_bar.py:596
 #: src/atbcmder/ui/editor/status_bar.py:706
 msgid "Plain Text"
-msgstr ""
+msgstr "Обичан текст"
 
 #: src/atbcmder/ui/editor/window.py:314
 #: src/atbcmder/ui/editor/window.py:2003
 msgid "Read-&Only Mode"
-msgstr ""
+msgstr "Режим &само за читање"
 
 #: src/atbcmder/ui/editor/status_bar.py:587
 msgid "Read-Only"
-msgstr ""
+msgstr "Само за читање"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:158
 msgid "Reload the file from disk"
-msgstr ""
+msgstr "Поново учитај датотеку са диска"
 
 #: src/atbcmder/ui/editor/replace_bar.py:116
 #: src/atbcmder/ui/editor/replace_bar.py:375
 msgid "Search and replace only within the selected text"
-msgstr ""
+msgstr "Тражи и замени само у изабраном тексту"
 
 #: src/atbcmder/ui/editor/window.py:457
 #: src/atbcmder/ui/editor/window.py:2032
 msgid "Show &Whitespace and EOL"
-msgstr ""
+msgstr "Прикажи &беле знакове и крајеве редова"
 
 #: src/atbcmder/ui/editor/status_bar.py:625
 msgid "Spaces: %d"
-msgstr ""
+msgstr "Размаци: %d"
 
 #: src/atbcmder/ui/editor/status_bar.py:697
 msgid "Syntax highlighting language (Click to change)"
-msgstr ""
+msgstr "Језик истицања синтаксе (кликните за измену)"
 
 #: src/atbcmder/ui/editor/status_bar.py:357
 #: src/atbcmder/ui/editor/status_bar.py:710
 msgid "Tab Width: %d"
-msgstr ""
+msgstr "Ширина табулатора: %d"
 
 #: src/atbcmder/ui/editor/status_bar.py:627
 msgid "Tabs: %d"
-msgstr ""
+msgstr "Табулатори: %d"
 
 #: src/atbcmder/ui/editor/window.py:1015
 msgid "The file '%s' no longer exists on disk."
-msgstr ""
+msgstr "Датотека „%s“ више не постоји на диску."
 
 #: src/atbcmder/ui/editor/window.py:1007
 msgid "This document has not been saved to disk yet."
-msgstr ""
+msgstr "Овај документ још није сачуван на диску."
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:170
 msgid "This file has been modified on disk by another program."
-msgstr ""
+msgstr "Ову датотеку је на диску изменио други програм."
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:164
 msgid ""
 "This file was deleted or moved on disk. Save to recreate it, or "
 "keep it open."
-msgstr ""
+msgstr "Ова датотека је обрисана или премештена на диску. Сачувајте је да бисте је поново направили или је оставите отвореном."
 
 #: src/atbcmder/ui/editor/window.py:393
 #: src/atbcmder/ui/editor/window.py:2018
 msgid "Toggle &Comment"
-msgstr ""
+msgstr "Укључи/искључи &коментар"
 
 #: src/atbcmder/ui/editor/window.py:402
 #: src/atbcmder/ui/editor/window.py:2020
 msgid "Trim Trailing &Whitespace"
-msgstr ""
+msgstr "Уклони завршне &размаке"
 
 #: src/atbcmder/ui/image_editor_export.py:210
 #: src/atbcmder/ui/image_editor_export.py:410
 msgid "Background Fill:"
-msgstr ""
+msgstr "Боја позадине:"
 
 #: src/atbcmder/ui/image_editor_color.py:139
 #: src/atbcmder/ui/image_editor_color.py:246
 msgid "Before / After"
-msgstr ""
+msgstr "Пре / После"
 
 #: src/atbcmder/ui/image_editor_export.py:218
 #: src/atbcmder/ui/image_editor_export.py:412
 msgid "Black"
-msgstr ""
+msgstr "Црна"
 
 #: src/atbcmder/ui/image_editor_color.py:103
 msgid "Brightness"
-msgstr ""
+msgstr "Осветљеност"
 
 #: src/atbcmder/ui/image_editor_export.py:138
 msgid "Camera & Lens"
-msgstr ""
+msgstr "Камера и објектив"
 
 #: src/atbcmder/ui/image_editor_export.py:307
 msgid "Choose Background Color"
-msgstr ""
+msgstr "Изабери боју позадине"
 
 #: src/atbcmder/ui/image_editor_color.py:134
 #: src/atbcmder/ui/image_editor_color.py:268
 #: src/atbcmder/ui/image_editor.py:1301
 #: src/atbcmder/ui/image_editor.py:3230
 msgid "Color & Tone"
-msgstr ""
+msgstr "Боја и тон"
 
 #: src/atbcmder/ui/image_editor_color.py:104
 msgid "Contrast"
-msgstr ""
+msgstr "Контраст"
 
 #: src/atbcmder/ui/image_editor_export.py:220
 #: src/atbcmder/ui/image_editor_export.py:413
 msgid "Custom…"
-msgstr ""
+msgstr "Прилагођено…"
 
 #: src/atbcmder/ui/image_editor_export.py:440
 #: src/atbcmder/ui/image_editor_export.py:512
 #: src/atbcmder/ui/image_editor.py:1310
 #: src/atbcmder/ui/image_editor.py:3232
 msgid "EXIF & Image Metadata"
-msgstr ""
+msgstr "EXIF и метаподаци слике"
 
 #: src/atbcmder/ui/image_editor_export.py:233
 #: src/atbcmder/ui/image_editor_export.py:414
 msgid "Estimated Size:"
-msgstr ""
+msgstr "Процењена величина:"
 
 #: src/atbcmder/ui/image_editor_export.py:373
 #: src/atbcmder/ui/image_editor_export.py:382
 msgid "Export Error"
-msgstr ""
+msgstr "Грешка при извозу"
 
 #: src/atbcmder/ui/image_editor_export.py:161
 #: src/atbcmder/ui/image_editor_export.py:395
 #: src/atbcmder/ui/image_editor_export.py:407
 msgid "Export Image"
-msgstr ""
+msgstr "Извези слику"
 
 #: src/atbcmder/ui/image_editor_color.py:176
 #: src/atbcmder/ui/image_editor_color.py:277
@@ -17153,1708 +17153,1708 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:1318
 #: src/atbcmder/ui/image_editor.py:3234
 msgid "Export…"
-msgstr ""
+msgstr "Извоз…"
 
 #: src/atbcmder/ui/image_editor_export.py:139
 msgid "Exposure"
-msgstr ""
+msgstr "Експозиција"
 
 #: src/atbcmder/ui/image_editor_export.py:137
 msgid "File & Dimensions"
-msgstr ""
+msgstr "Датотека и димензије"
 
 #: src/atbcmder/ui/image_editor_export.py:177
 #: src/atbcmder/ui/image_editor_export.py:408
 msgid "Format:"
-msgstr ""
+msgstr "Облик:"
 
 #: src/atbcmder/ui/image_editor_export.py:140
 msgid "GPS Location"
-msgstr ""
+msgstr "GPS локација"
 
 #: src/atbcmder/ui/image_editor_export.py:480
 msgid "No EXIF metadata found; showing basic image properties."
-msgstr ""
+msgstr "EXIF метаподаци нису пронађени; приказана су основна својства слике."
 
 #: src/atbcmder/ui/image_editor_export.py:141
 msgid "Other Metadata"
-msgstr ""
+msgstr "Остали метаподаци"
 
 #: src/atbcmder/ui/image_editor_export.py:192
 #: src/atbcmder/ui/image_editor_export.py:409
 msgid "Quality:"
-msgstr ""
+msgstr "Квалитет:"
 
 #: src/atbcmder/ui/image_editor_export.py:247
 #: src/atbcmder/ui/image_editor_export.py:417
 msgid ""
 "Recommended when sharing images online. Uncheck to keep camera E"
 "XIF (embedded thumbnails are always scrubbed)."
-msgstr ""
+msgstr "Препоручује се при дељењу слика на интернету. Искључите да сачувате EXIF податке камере (уграђене сличице се увек уклањају)."
 
 #: src/atbcmder/ui/image_editor_color.py:105
 msgid "Saturation"
-msgstr ""
+msgstr "Засићеност"
 
 #: src/atbcmder/ui/image_editor_color.py:107
 msgid "Sharpen"
-msgstr ""
+msgstr "Изоштравање"
 
 #: src/atbcmder/ui/image_editor_export.py:476
 msgid "Showing %d metadata fields."
-msgstr ""
+msgstr "Приказано поља метаподатака: %d."
 
 #: src/atbcmder/ui/image_editor_color.py:244
 msgid "Showing Original (Before)"
-msgstr ""
+msgstr "Приказан оригинал (пре)"
 
 #: src/atbcmder/ui/image_editor_export.py:241
 #: src/atbcmder/ui/image_editor_export.py:415
 msgid "Strip EXIF, GPS & thumbnail metadata"
-msgstr ""
+msgstr "Уклони EXIF, GPS и метаподатке сличица"
 
 #: src/atbcmder/ui/image_editor_color.py:106
 msgid "Temperature"
-msgstr ""
+msgstr "Температура"
 
 #: src/atbcmder/ui/image_editor_color.py:141
 #: src/atbcmder/ui/image_editor_color.py:270
 msgid "Toggle comparison with the unadjusted image"
-msgstr ""
+msgstr "Пребаци поређење са неизмењеном сликом"
 
 #: src/atbcmder/ui/image_editor_export.py:216
 #: src/atbcmder/ui/image_editor_export.py:411
 msgid "White"
-msgstr ""
+msgstr "Бела"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
 msgid "%s (Line %d)"
-msgstr ""
+msgstr "%s (ред %d)"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:608
 msgid "Copy JSONPath (%s)"
-msgstr ""
+msgstr "Копирај JSONPath (%s)"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:612
 msgid "Copy Subtree"
-msgstr ""
+msgstr "Копирај подстабло"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:603
 msgid "Copy XPath (%s)"
-msgstr ""
+msgstr "Копирај XPath (%s)"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
 msgid "Could not export HTML to '%s'."
-msgstr ""
+msgstr "Није могуће извести HTML у „%s“."
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
 msgid "Could not export PDF to '%s'."
-msgstr ""
+msgstr "Није могуће извести PDF у „%s“."
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:521
 msgid "Could not load raw source: %s"
-msgstr ""
+msgstr "Није могуће учитати изворни код: %s"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
 msgid "Data Inspector:"
-msgstr ""
+msgstr "Инспектор података:"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1113
 msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
-msgstr ""
+msgstr "Унесите бајтни померај у хексадецималном (0x...) или децималном облику (0 - 0x%X):"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
 msgid "Export Markdown as HTML"
-msgstr ""
+msgstr "Извези Markdown као HTML"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
 msgid "Export Markdown as PDF"
-msgstr ""
+msgstr "Извези Markdown као PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
 msgid "Export as HTML…"
-msgstr ""
+msgstr "Извези као HTML…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
 msgid "Export as PDF…"
-msgstr ""
+msgstr "Извези као PDF…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
 msgid "Export rendered Markdown as HTML or PDF"
-msgstr ""
+msgstr "Извези приказани Markdown као HTML или PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
 msgid "Export ▾"
-msgstr ""
+msgstr "Извоз ▾"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1587
 msgid "File rotated — reloaded from start"
-msgstr ""
+msgstr "Датотека је ротирана — поново учитана од почетка"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1581
 msgid "File truncated — reloaded from start"
-msgstr ""
+msgstr "Датотека је скраћена — поново учитана од почетка"
 
 #: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
 msgid "Frontmatter"
-msgstr ""
+msgstr "Метаподаци документа"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1112
 msgid "Go to Offset"
-msgstr ""
+msgstr "Иди на померај"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
 msgid "Go to Offset…"
-msgstr ""
+msgstr "Иди на померај…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
 msgid "HTML Files (*.html *.htm);;All Files (*)"
-msgstr ""
+msgstr "HTML датотеке (*.html *.htm);;Све датотеке (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1120
 msgid "Invalid offset value"
-msgstr ""
+msgstr "Неисправна вредност помераја"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
 msgid "Jump to a byte offset in hex (0x...) or decimal"
-msgstr ""
+msgstr "Скочи на бајтни померај у хексадецималном (0x...) или децималном облику"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
 msgid "PDF Files (*.pdf);;All Files (*)"
-msgstr ""
+msgstr "PDF датотеке (*.pdf);;Све датотеке (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:586
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1196
 msgid "Paused — Resume Tail"
-msgstr ""
+msgstr "Паузирано — настави праћење"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:374
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Raw Source"
-msgstr ""
+msgstr "Изворни код"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
 msgid "Show side-by-side synced Source and Preview"
-msgstr ""
+msgstr "Прикажи упоредо синхронизовани изворни код и преглед"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
 msgid "Split"
-msgstr ""
+msgstr "Подељено"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:339
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1012
 msgid ""
 "Structure truncated for performance — switch to Raw Source to in"
 "spect full file."
-msgstr ""
+msgstr "Структура је скраћена ради брзине — пребаците се на „Изворни код“ за преглед целе датотеке."
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:376
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1009
 msgid "Toggle between structured Tree View and formatted Raw Source"
-msgstr ""
+msgstr "Пребаци између структурираног стабла и обликованог изворног кода"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Tree View"
-msgstr ""
+msgstr "Приказ стабла"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1592
 msgid "Watched file was deleted or moved"
-msgstr ""
+msgstr "Праћена датотека је обрисана или премештена"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:808
 msgid "%d matching rows"
-msgstr ""
+msgstr "%d подударних редова"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:530
 msgid "%d rows in %.1f ms"
-msgstr ""
+msgstr "%d редова за %.1f ms"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:814
 msgid "%d%s matching rows"
-msgstr ""
+msgstr "%d%s подударних редова"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:526
 msgid "%d+ rows (truncated) in %.1f ms"
-msgstr ""
+msgstr "%d+ редова (скраћено) за %.1f ms"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1108
 msgid "(%d files)"
-msgstr ""
+msgstr "(%d датотека)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:54
 msgid "... truncated (%d bytes total)"
-msgstr ""
+msgstr "... скраћено (укупно %d бајтова)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:543
 msgid "Archive Password"
-msgstr ""
+msgstr "Лозинка архиве"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:644
 msgid "Blocked unsafe archive path: %s"
-msgstr ""
+msgstr "Блокирана је небезбедна путања у архиви: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:403
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1204
 msgid "Browse in Panel"
-msgstr ""
+msgstr "Отвори у панелу"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:867
 msgid "Browse in Panel (vfs://)"
-msgstr ""
+msgstr "Отвори у панелу (vfs://)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:518
 msgid "Cancelled (%.1f ms)"
-msgstr ""
+msgstr "Отказано (%.1f ms)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:649
 msgid ""
 "Cannot preview '%s': exceeds %s preview limit. Extract the file "
 "instead."
-msgstr ""
+msgstr "Није могуће прегледати „%s“: премашује ограничење прегледа од %s. Распакујте датотеку уместо тога."
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
 msgid "Columns (%d)"
-msgstr ""
+msgstr "Колоне (%d)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:655
 msgid "Could not preview file: %s"
-msgstr ""
+msgstr "Није могуће прегледати датотеку: %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:606
 msgid "DDL"
-msgstr ""
+msgstr "DDL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:635
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1490
 msgid "Data"
-msgstr ""
+msgstr "Подаци"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:345
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1199
 msgid "Enter Password…"
-msgstr ""
+msgstr "Унеси лозинку…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:540
 msgid "Enter password for archive:"
-msgstr ""
+msgstr "Унесите лозинку за архиву:"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:797
 msgid "Enter password to extract from '%s':"
-msgstr ""
+msgstr "Унесите лозинку за распакивање „%s“:"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:558
 msgid "Enter password to open '%s':"
-msgstr ""
+msgstr "Унесите лозинку за отварање „%s“:"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:625
 msgid "Enter password to preview '%s':"
-msgstr ""
+msgstr "Унесите лозинку за преглед „%s“:"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:619
 msgid "Enter read-only SELECT / PRAGMA SQL query…"
-msgstr ""
+msgstr "Унесите SQL упит само за читање (SELECT / PRAGMA)…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:508
 msgid "Error (%.1f ms): %s"
-msgstr ""
+msgstr "Грешка (%.1f ms): %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:633
 msgid "Event / SQL"
-msgstr ""
+msgstr "Догађај / SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:612
 msgid "Execute read-only SQL query (⌘↩ / Ctrl+Enter)"
-msgstr ""
+msgstr "Изврши SQL упит само за читање (⌘↩ / Ctrl+Enter)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
 msgid "Export Query Results as CSV"
-msgstr ""
+msgstr "Извези резултате упита као CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 msgid "Export Query Results as JSON"
-msgstr ""
+msgstr "Извези резултате упита као JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 msgid "Export Query Results as SQL"
-msgstr ""
+msgstr "Извези резултате упита као SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:972
 msgid "Export Table as CSV"
-msgstr ""
+msgstr "Извези табелу као CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "Export Table as JSON"
-msgstr ""
+msgstr "Извези табелу као JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "Export Table as SQL"
-msgstr ""
+msgstr "Извези табелу као SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1487
 msgid "Export as CSV…"
-msgstr ""
+msgstr "Извези као CSV…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1488
 msgid "Export as JSON…"
-msgstr ""
+msgstr "Извези као JSON…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:618
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1489
 msgid "Export as SQL (INSERT)…"
-msgstr ""
+msgstr "Извези као SQL (INSERT)…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:601
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:984
 msgid "Export failed: %s"
-msgstr ""
+msgstr "Извоз није успео: %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:599
 msgid "Exported %d rows"
-msgstr ""
+msgstr "Извезено редова: %d"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:728
 msgid "Extract All Files To…"
-msgstr ""
+msgstr "Распакуј све датотеке у…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:399
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:863
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1203
 msgid "Extract All…"
-msgstr ""
+msgstr "Распакуј све…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 msgid "Extract Folder…"
-msgstr ""
+msgstr "Распакуј фасциклу…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:717
 msgid "Extract Selected Items To…"
-msgstr ""
+msgstr "Распакуј изабране ставке у…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:395
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1202
 msgid "Extract Selected…"
-msgstr ""
+msgstr "Распакуј изабрано…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:782
 msgid "Extracted %d items"
-msgstr ""
+msgstr "Распаковано ставки: %d"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:774
 msgid "Extracting %d/%d…"
-msgstr ""
+msgstr "Распакивање %d/%d…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:768
 msgid "Extracting…"
-msgstr ""
+msgstr "Распакивање…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:804
 msgid "Extraction failed: %s"
-msgstr ""
+msgstr "Распакивање није успело: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:492
 msgid "Flat List"
-msgstr ""
+msgstr "Равна листа"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:604
 msgid "Foreign Keys (%d)"
-msgstr ""
+msgstr "Страни кључеви (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
 msgid "From"
-msgstr ""
+msgstr "Из колоне"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:312
 msgid "Hex"
-msgstr ""
+msgstr "Хексадецимално"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:624
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:310
 msgid "Image"
-msgstr ""
+msgstr "Слика"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:633
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:639
 msgid "Incorrect password for encrypted archive member."
-msgstr ""
+msgstr "Погрешна лозинка за шифровани елемент архиве."
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:636
 msgid "Incorrect password. Enter password for '%s':"
-msgstr ""
+msgstr "Погрешна лозинка. Унесите лозинку за „%s“:"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:603
 msgid "Indexes (%d)"
-msgstr ""
+msgstr "Индекси (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:555
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1027
 msgid "Inspect Cell / BLOB…"
-msgstr ""
+msgstr "Прегледај ћелију / BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:303
 msgid "Inspect Cell — %s"
-msgstr ""
+msgstr "Инспектор ћелије — %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
 msgid "Inspect Cell…"
-msgstr ""
+msgstr "Прегледај ћелију…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
 msgid "Interrupt running query"
-msgstr ""
+msgstr "Прекини текући упит"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:308
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "JSON Files (*.json);;All Files (*)"
-msgstr ""
+msgstr "JSON датотеке (*.json);;Све датотеке (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:613
 msgid "NOT NULL"
-msgstr ""
+msgstr "NOT NULL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:629
 msgid "ON DELETE"
-msgstr ""
+msgstr "ON DELETE"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:628
 msgid "ON UPDATE"
-msgstr ""
+msgstr "ON UPDATE"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:620
 msgid "Origin"
-msgstr ""
+msgstr "Порекло"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:622
 msgid "Password is required to preview this encrypted file."
-msgstr ""
+msgstr "За преглед ове шифроване датотеке потребна је лозинка."
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:838
 msgid "Preview File"
-msgstr ""
+msgstr "Прегледај датотеку"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:615
 msgid "Primary Key"
-msgstr ""
+msgstr "Примарни кључ"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:415
 msgid "Query History…"
-msgstr ""
+msgstr "Историја упита…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:475
 msgid "Query cancelled"
-msgstr ""
+msgstr "Упит је отказан"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1053
 msgid "Query in SQL Console"
-msgstr ""
+msgstr "Упит у SQL конзоли"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:392
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:624
 msgid "Read-only SQL sandbox ready"
-msgstr ""
+msgstr "SQL окружење само за читање је спремно"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:611
 msgid "Run Query"
-msgstr ""
+msgstr "Покрени упит"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:464
 msgid "Running query…"
-msgstr ""
+msgstr "Извршавање упита…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:643
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1492
 msgid "SQL Console"
-msgstr ""
+msgstr "SQL конзола"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "SQL Files (*.sql);;All Files (*)"
-msgstr ""
+msgstr "SQL датотеке (*.sql);;Све датотеке (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:292
 msgid "Save BLOB to File"
-msgstr ""
+msgstr "Сачувај BLOB у датотеку"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:314
 msgid "Save BLOB…"
-msgstr ""
+msgstr "Сачувај BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:639
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1491
 msgid "Schema"
-msgstr ""
+msgstr "Шема"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:825
 msgid "Search failed: %s"
-msgstr ""
+msgstr "Претрага није успела: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:493
 msgid "Switch to flat file list view"
-msgstr ""
+msgstr "Пребаци на равну листу датотека"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:496
 msgid "Switch to hierarchical directory tree view"
-msgstr ""
+msgstr "Пребаци на хијерархијско стабло фасцикли"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:626
 msgid "Target Table"
-msgstr ""
+msgstr "Циљна табела"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:627
 msgid "To"
-msgstr ""
+msgstr "У колону"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:605
 msgid "Triggers (%d)"
-msgstr ""
+msgstr "Окидачи (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
 msgid "Unique"
-msgstr ""
+msgstr "Јединствено"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
 msgid "Word Wrap"
-msgstr ""
+msgstr "Прелом редова"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:62
 msgid "%s %d"
-msgstr ""
+msgstr "%s %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:594
 msgid "A-B Loop ([ / ] / \\)"
-msgstr ""
+msgstr "Петља A–B ([ / ] / \\)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:763
 msgid "A-B Loop Cleared"
-msgstr ""
+msgstr "Петља A–B је обрисана"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:736
 #: src/atbcmder/ui/universal_viewer/media_panel.py:757
 msgid "A-B Loop: %s → %s"
-msgstr ""
+msgstr "Петља A–B: %s → %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:770
 msgid "A-B Loop: Off"
-msgstr ""
+msgstr "Петља A–B: искључено"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:143
 msgid "Album"
-msgstr ""
+msgstr "Музички албум"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:142
 msgid "Artist"
-msgstr ""
+msgstr "Извођач"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:235
 msgid "Audio #%d"
-msgstr ""
+msgstr "Аудио запис #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:211
 msgid "Audio Bitrate"
-msgstr ""
+msgstr "Брзина протока звука"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:183
 msgid "Audio Codec"
-msgstr ""
+msgstr "Аудио кодек"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:794
 #: src/atbcmder/ui/universal_viewer/media_panel.py:819
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:232
 msgid "Audio Track"
-msgstr ""
+msgstr "Аудио запис"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:595
 msgid "Audio Tracks"
-msgstr ""
+msgstr "Аудио записи"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:215
 msgid "Channels"
-msgstr ""
+msgstr "Канали"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:479
 msgid "Clear A-B Loop (\\)"
-msgstr ""
+msgstr "Обриши петљу A–B (\\)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:292
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:472
 msgid "Click image in eyedropper mode to copy HEX"
-msgstr ""
+msgstr "Кликните на слику у режиму пипете да копирате HEX"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:464
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:465
 msgid "Close Inspector"
-msgstr ""
+msgstr "Затвори инспектор"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:123
 msgid "Container / Format"
-msgstr ""
+msgstr "Контејнер / Формат"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1122
 msgid "Copied %s"
-msgstr ""
+msgstr "Копирано: %s"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:471
 msgid "Copy HEX color to clipboard"
-msgstr ""
+msgstr "Копирај HEX боју у привремену меморију"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:514
 msgid "Default Audio Track"
-msgstr ""
+msgstr "Подразумевани аудио запис"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:138
 msgid "Duration"
-msgstr ""
+msgstr "Трајање"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:297
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:473
 msgid "EXIF & Metadata"
-msgstr ""
+msgstr "EXIF и метаподаци"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:805
 #: src/atbcmder/ui/universal_viewer/media_panel.py:841
 msgid "Embedded Subtitle"
-msgstr ""
+msgstr "Уграђени титл"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:550
 msgid "Embedded Subtitles"
-msgstr ""
+msgstr "Уграђени титлови"
 
 #: src/atbcmder/ui/audio_player_dialog.py:965
 msgid "Export current playlist to M3U8"
-msgstr ""
+msgstr "Извези тренутну листу нумера у M3U8"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:253
 msgid "External Subtitle #%d"
-msgstr ""
+msgstr "Спољни титл #%d"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:259
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:468
 msgid "Eyedropper"
-msgstr ""
+msgstr "Пипета"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1195
 msgid "Eyedropper Color Picker"
-msgstr ""
+msgstr "Пипета за боју"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
 msgid "File Name"
-msgstr ""
+msgstr "Назив датотеке"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
 msgid "File Size"
-msgstr ""
+msgstr "Величина датотеке"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:862
 msgid "Frame %d / %d"
-msgstr ""
+msgstr "Кадар %d / %d"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:169
 msgid "Frame Rate"
-msgstr ""
+msgstr "Број кадрова у секунди"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 #: src/atbcmder/ui/audio_player_dialog.py:963
 msgid "Import tracks from M3U / M3U8 playlist"
-msgstr ""
+msgstr "Увези нумере из M3U / M3U8 листе"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:237
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:463
 msgid "Inspector"
-msgstr ""
+msgstr "Инспектор"
 
 #: src/atbcmder/ui/audio_player_dialog.py:732
 msgid "Load Playlist"
-msgstr ""
+msgstr "Учитај листу нумера"
 
 #: src/atbcmder/ui/audio_player_dialog.py:405
 #: src/atbcmder/ui/audio_player_dialog.py:962
 msgid "Load Playlist..."
-msgstr ""
+msgstr "Учитај листу нумера..."
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:967
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1212
 msgid "Loading image..."
-msgstr ""
+msgstr "Учитавање слике..."
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:742
 msgid "Loop Point A: %s"
-msgstr ""
+msgstr "Почетна тачка A: %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:750
 msgid "Loop Point B must be after Point A"
-msgstr ""
+msgstr "Завршна тачка B мора бити после тачке A"
 
 #: src/atbcmder/ui/audio_lyrics.py:215
 #: src/atbcmder/ui/audio_lyrics.py:311
 #: src/atbcmder/ui/audio_player_dialog.py:362
 #: src/atbcmder/ui/audio_player_dialog.py:960
 msgid "Lyrics"
-msgstr ""
+msgstr "Текст песме"
 
 #: src/atbcmder/ui/audio_player_dialog.py:746
 msgid "M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"
-msgstr ""
+msgstr "M3U8 листа нумера (*.m3u8);;M3U листа нумера (*.m3u)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:271
 msgid "Media Information"
-msgstr ""
+msgstr "Подаци о медију"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:600
 msgid "Media Information (I)"
-msgstr ""
+msgstr "Подаци о медију (I)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
 msgid "Mono (1)"
-msgstr ""
+msgstr "Једноканални (1)"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1194
 msgid "Next Frame"
-msgstr ""
+msgstr "Следећи кадар"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
 msgid "No histogram data"
-msgstr ""
+msgstr "Нема података за хистограм"
 
 #: src/atbcmder/ui/audio_lyrics.py:221
 #: src/atbcmder/ui/audio_lyrics.py:312
 msgid "No lyrics found for this track"
-msgstr ""
+msgstr "Није пронађен текст за ову нумеру"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:469
 msgid "Pick pixel color from image"
-msgstr ""
+msgstr "Изабери боју пиксела са слике"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:258
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:467
 msgid "Pixel Color"
-msgstr ""
+msgstr "Боја пиксела"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1193
 msgid "Play/Pause Animation"
-msgstr ""
+msgstr "Пусти/паузирај анимацију"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:593
 msgid "Playback Speed (- / =)"
-msgstr ""
+msgstr "Брзина репродукције (- / =)"
 
 #: src/atbcmder/ui/audio_player_dialog.py:734
 msgid "Playlists (*.m3u *.m3u8)"
-msgstr ""
+msgstr "Листе нумера (*.m3u *.m3u8)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:276
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:382
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:476
 msgid "Pos: —"
-msgstr ""
+msgstr "Поз.: —"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1192
 msgid "Previous Frame"
-msgstr ""
+msgstr "Претходни кадар"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:250
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:466
 msgid "RGB Histogram"
-msgstr ""
+msgstr "RGB хистограм"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:576
 msgid "Reset Subtitle Delay"
-msgstr ""
+msgstr "Ресетуј кашњење титла"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:160
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:162
 msgid "Resolution"
-msgstr ""
+msgstr "Резолуција"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
 msgid "Sample Rate"
-msgstr ""
+msgstr "Учестаност узорковања"
 
 #: src/atbcmder/ui/audio_player_dialog.py:744
 msgid "Save Playlist"
-msgstr ""
+msgstr "Сачувај листу нумера"
 
 #: src/atbcmder/ui/audio_player_dialog.py:406
 #: src/atbcmder/ui/audio_player_dialog.py:964
 msgid "Save Playlist..."
-msgstr ""
+msgstr "Сачувај листу нумера..."
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
 msgid "Set Loop Point A ([)"
-msgstr ""
+msgstr "Постави почетну тачку A ([)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
 msgid "Set Loop Point B (])"
-msgstr ""
+msgstr "Постави завршну тачку B (])"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:204
 msgid "Stereo (2)"
-msgstr ""
+msgstr "Двоканални (2)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:250
 msgid "Subtitle #%d"
-msgstr ""
+msgstr "Титл #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:851
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:570
 msgid "Subtitle Delay: %s ms"
-msgstr ""
+msgstr "Кашњење титла: %s ms"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:858
 msgid "Subtitle Delay: 0 ms"
-msgstr ""
+msgstr "Кашњење титла: 0 ms"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:572
 msgid "Subtitle Earlier -100 ms (G)"
-msgstr ""
+msgstr "Титл раније −100 ms (G)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:574
 msgid "Subtitle Later +100 ms (H)"
-msgstr ""
+msgstr "Титл касније +100 ms (H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:247
 msgid "Subtitle Track"
-msgstr ""
+msgstr "Запис титла"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:965
 msgid "Subtitles (*.srt *.vtt *.ass *.ssa)"
-msgstr ""
+msgstr "Титлови (*.srt *.vtt *.ass *.ssa)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:596
 msgid "Subtitles (C / V, Delay G / H)"
-msgstr ""
+msgstr "Титлови (C / V, кашњење G / H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:141
 msgid "Title"
-msgstr ""
+msgstr "Наслов"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1196
 msgid "Toggle Inspector"
-msgstr ""
+msgstr "Прикажи/сакриј инспектор"
 
 #: src/atbcmder/ui/audio_player_dialog.py:961
 msgid "Toggle Lyrics Panel"
-msgstr ""
+msgstr "Прикажи/сакриј панел текста песме"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:256
 msgid "Tracks"
-msgstr ""
+msgstr "Записи"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:172
 msgid "Video Bitrate"
-msgstr ""
+msgstr "Брзина протока видеа"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:157
 msgid "Video Codec"
-msgstr ""
+msgstr "Видео кодек"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1196
 msgid "Apple Keynote preview"
-msgstr ""
+msgstr "Преглед за Apple Keynote"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:814
 msgid "Apple Numbers preview"
-msgstr ""
+msgstr "Преглед за Apple Numbers"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:764
 msgid "Apple Pages preview"
-msgstr ""
+msgstr "Преглед за Apple Pages"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:360
 msgid "Author(s):"
-msgstr ""
+msgstr "Аутор(и):"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:549
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:806
 msgid "Book Cover & Metadata"
-msgstr ""
+msgstr "Корице књиге и метаподаци"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:320
 msgid "Book Info & Metadata"
-msgstr ""
+msgstr "Подаци о књизи и метаподаци"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "CSV Files (*.csv)"
-msgstr ""
+msgstr "CSV датотеке (*.csv)"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:500
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1541
 msgid "Cell formula or value"
-msgstr ""
+msgstr "Формула или вредност ћелије"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:365
 msgid "Chapters:"
-msgstr ""
+msgstr "Поглавља:"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:565
 msgid "Chart"
-msgstr ""
+msgstr "Графикон"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:495
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1672
 msgid "Copy Selected Text"
-msgstr ""
+msgstr "Копирај изабрани текст"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
 msgid "Count: %d"
-msgstr ""
+msgstr "Број: %d"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
 msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
-msgstr ""
+msgstr "Број: %d  |  Збир: %s  |  Просек: %s  |  Мин.: %s  |  Макс.: %s"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
 msgid "Cover Offset"
-msgstr ""
+msgstr "Померај корица"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:378
 msgid "Description:"
-msgstr ""
+msgstr "Опис:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:337
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1656
 msgid "Display Page 1 Solo as Book Cover in Dual View"
-msgstr ""
+msgstr "Прикажи страницу 1 засебно као корице у двостраном приказу"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1544
 msgid "Export Active Sheet as CSV, JSON, or Markdown"
-msgstr ""
+msgstr "Извези активни лист као CSV, JSON или Markdown"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:493
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1670
 msgid "Export Current Page or Copy Selected Text"
-msgstr ""
+msgstr "Извези тренутну страницу или копирај изабрани текст"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
 msgid "Export Page as PNG"
-msgstr ""
+msgstr "Извези страницу као PNG"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:497
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1674
 msgid "Export Page as PNG…"
-msgstr ""
+msgstr "Извези страницу као PNG…"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1446
 msgid "Export Page as Text"
-msgstr ""
+msgstr "Извези страницу као текст"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:499
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1676
 msgid "Export Page as Text…"
-msgstr ""
+msgstr "Извези страницу као текст…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "Export Sheet as CSV"
-msgstr ""
+msgstr "Извези лист као CSV"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "Export Sheet as JSON"
-msgstr ""
+msgstr "Извези лист као JSON"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Export Sheet as Markdown"
-msgstr ""
+msgstr "Извези лист као Markdown"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:473
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
 msgid "Export as Markdown…"
-msgstr ""
+msgstr "Извези као Markdown…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
 msgid "Failed to export sheet: %s"
-msgstr ""
+msgstr "Извоз листа није успео: %s"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:458
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1539
 msgid "Filter rows…"
-msgstr ""
+msgstr "Филтрирај редове…"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:505
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:819
 msgid "Follow System"
-msgstr ""
+msgstr "Прати систем"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:522
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:803
 msgid "Font Family"
-msgstr ""
+msgstr "Породица фонтова"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:426
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1524
 msgid "Formulas"
-msgstr ""
+msgstr "Формуле"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:440
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1530
 msgid "Freeze Col A"
-msgstr ""
+msgstr "Замрзни колону A"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1531
 msgid "Freeze First Column While Scrolling"
-msgstr ""
+msgstr "Замрзни прву колону приликом клизања"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1528
 msgid "Freeze First Row While Scrolling"
-msgstr ""
+msgstr "Замрзни први ред приликом клизања"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:433
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1527
 msgid "Freeze Row 1"
-msgstr ""
+msgstr "Замрзни ред 1"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:539
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:829
 msgid "Full Width"
-msgstr ""
+msgstr "Пуна ширина"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:924
 #: src/atbcmder/ui/universal_viewer/document_panel.py:636
 msgid "Generating QuickLook preview…"
-msgstr ""
+msgstr "Генерисање QuickLook прегледа…"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:364
 msgid "Identifier:"
-msgstr ""
+msgstr "Идентификатор:"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "JSON Files (*.json)"
-msgstr ""
+msgstr "JSON датотеке (*.json)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:530
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:804
 msgid "Line Height"
-msgstr ""
+msgstr "Висина реда"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1539
 msgid "Loading chapter…"
-msgstr ""
+msgstr "Учитавање поглавља…"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:862
 msgid "Loading document…"
-msgstr ""
+msgstr "Учитавање документа…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
 msgid "Loading workbook…"
-msgstr ""
+msgstr "Учитавање радне свеске…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Markdown Files (*.md)"
-msgstr ""
+msgstr "Markdown датотеке (*.md)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:537
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:827
 msgid "Medium"
-msgstr ""
+msgstr "Средња"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:516
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:824
 msgid "Monospace"
-msgstr ""
+msgstr "Фиксне ширине"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:536
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:826
 msgid "Narrow"
-msgstr ""
+msgstr "Уска"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:566
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:808
 msgid "Next Match"
-msgstr ""
+msgstr "Следеће подударање"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:343
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:345
 msgid "No Cover"
-msgstr ""
+msgstr "Без корица"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:382
 msgid "No description available."
-msgstr ""
+msgstr "Опис није доступан."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1187
 msgid "No embedded QuickLook preview found in this Keynote presentation."
-msgstr ""
+msgstr "У овој Keynote презентацији није пронађен уграђени QuickLook преглед."
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:805
 msgid "No embedded QuickLook preview found in this Numbers document."
-msgstr ""
+msgstr "У овом Numbers документу није пронађен уграђени QuickLook преглед."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:754
 msgid "No embedded QuickLook preview found in this Pages document."
-msgstr ""
+msgstr "У овом Pages документу није пронађен уграђени QuickLook преглед."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:352
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1045
 msgid "Outline"
-msgstr ""
+msgstr "Преглед садржаја"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:327
 msgid "PDF preview engine is not available."
-msgstr ""
+msgstr "Механизам за преглед PDF-а није доступан."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1419
 msgid "PNG Images (*.png)"
-msgstr ""
+msgstr "PNG слике (*.png)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:561
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:807
 msgid "Previous Match"
-msgstr ""
+msgstr "Претходно подударање"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1665
 msgid "Print"
-msgstr ""
+msgstr "Штампај"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (Ctrl+P)"
-msgstr ""
+msgstr "Штампај документ (Ctrl+P)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (⌘P)"
-msgstr ""
+msgstr "Штампај документ (⌘P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:363
 msgid "Published:"
-msgstr ""
+msgstr "Објављено:"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:361
 msgid "Publisher:"
-msgstr ""
+msgstr "Издавач:"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:711
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1442
 #: src/atbcmder/ui/universal_viewer/document_panel.py:359
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1048
 msgid "QuickLook"
-msgstr ""
+msgstr "Брзи преглед"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:237
 msgid "QuickLook did not generate a preview for this file."
-msgstr ""
+msgstr "QuickLook није генерисао преглед за ову датотеку."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:953
 #: src/atbcmder/ui/universal_viewer/document_panel.py:665
 msgid "QuickLook fallback to built-in view: %s"
-msgstr ""
+msgstr "Прелазак са QuickLook на уграђени приказ: %s"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
 #: src/atbcmder/ui/universal_viewer/document_panel.py:664
 msgid "QuickLook preview failed."
-msgstr ""
+msgstr "QuickLook преглед није успео."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:198
 msgid "QuickLook preview is only available on macOS."
-msgstr ""
+msgstr "QuickLook преглед је доступан само на macOS-у."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:215
 msgid "QuickLook preview timed out."
-msgstr ""
+msgstr "Истекло је време за QuickLook преглед."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:507
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:802
 msgid "Reader Theme"
-msgstr ""
+msgstr "Тема за читање"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:544
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:805
 msgid "Reading Width"
-msgstr ""
+msgstr "Ширина текста"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1661
 msgid "Rotate 90° Counter-Clockwise"
-msgstr ""
+msgstr "Ротирај за 90° улево"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:515
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:823
 msgid "Sans-Serif"
-msgstr ""
+msgstr "Безсерифни"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:503
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:817
 msgid "Sepia"
-msgstr ""
+msgstr "Сепија"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:514
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:822
 msgid "Serif"
-msgstr ""
+msgstr "Серифни"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
 msgid "Slide %d"
-msgstr ""
+msgstr "Слајд %d"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
 msgid "Slide Mode (16:9)"
-msgstr ""
+msgstr "Режим слајда (16:9)"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
 msgid "Slides"
-msgstr ""
+msgstr "Слајдови"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:589
 msgid "SmartArt"
-msgstr ""
+msgstr "SmartArt"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1534
 msgid "Sort Active Column Ascending"
-msgstr ""
+msgstr "Поређај активну колону растуће"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:453
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1537
 msgid "Sort Active Column Descending"
-msgstr ""
+msgstr "Поређај активну колону опадајуће"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:447
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1533
 msgid "Sort A→Z"
-msgstr ""
+msgstr "Поређај А→Ш"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1536
 msgid "Sort Z→A"
-msgstr ""
+msgstr "Поређај Ш→А"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:513
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:821
 msgid "System Font"
-msgstr ""
+msgstr "Системски фонт"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:707
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1440
 msgid "Toggle 16:9 Single-Slide Presentation Mode"
-msgstr ""
+msgstr "Укључи/искључи режим приказа једног слајда 16:9"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1525
 msgid "Toggle Between Evaluated Values and Formulas"
-msgstr ""
+msgstr "Пребаци између израчунатих вредности и формула"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:355
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1046
 msgid "Toggle Heading Outline Sidebar"
-msgstr ""
+msgstr "Прикажи/сакриј бочну траку наслова"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:700
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1437
 msgid "Toggle Slide Outline Sidebar"
-msgstr ""
+msgstr "Прикажи/сакриј бочну траку слајдова"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:714
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1443
 #: src/atbcmder/ui/universal_viewer/document_panel.py:362
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1049
 msgid "Toggle macOS QuickLook High-Fidelity Preview"
-msgstr ""
+msgstr "Пребаци висококвалитетни macOS QuickLook преглед"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1199
 msgid "Unable to display embedded Keynote preview."
-msgstr ""
+msgstr "Није могуће приказати уграђени преглед за Keynote."
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
 msgid "Unable to display embedded Numbers preview."
-msgstr ""
+msgstr "Није могуће приказати уграђени преглед за Numbers."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:768
 msgid "Unable to display embedded Pages preview."
-msgstr ""
+msgstr "Није могуће приказати уграђени преглед за Pages."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1563
 msgid "Unable to load chapter."
-msgstr ""
+msgstr "Није могуће учитати поглавље."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:332
 msgid "Unable to render preview image."
-msgstr ""
+msgstr "Није могуће исцртати слику прегледа."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:538
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:828
 msgid "Wide"
-msgstr ""
+msgstr "Широка"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:201
 msgid "macOS QuickLook (qlmanage) is not available."
-msgstr ""
+msgstr "macOS QuickLook (qlmanage) није доступан."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
 #: src/atbcmder/ui/universal_viewer/document_panel.py:629
 msgid "macOS QuickLook preview is not available in this environment."
-msgstr ""
+msgstr "macOS QuickLook преглед није доступан у овом окружењу."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:802
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1172
 msgid "%d glyphs"
-msgstr ""
+msgstr "%d глифова"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:602
 msgid "(No plain text content)"
-msgstr ""
+msgstr "(Нема обичног текста)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:824
 msgid ""
 "Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent"
 ": %.1f"
-msgstr ""
+msgstr "Корак: %.1f px • Границе: %.1f×%.1f px • Горњи продужетак: %.1f • Доњи продужетак: %.1f"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:899
 msgid "Ascent / Descent / Line Gap"
-msgstr ""
+msgstr "Горњи / Доњи продужетак / Размак редова"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:901
 msgid "Bounding Box"
-msgstr ""
+msgstr "Оквир граница"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:635
 msgid "Cc:"
-msgstr ""
+msgstr "Копија:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:459
 #: src/atbcmder/ui/universal_viewer/font_panel.py:763
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1118
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1169
 msgid "Click a glyph to inspect metrics and copy"
-msgstr ""
+msgstr "Кликните на глиф да прегледате метрику и копирате"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
 msgid "Code"
-msgstr ""
+msgstr "Код"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:880
 msgid "Collection Faces"
-msgstr ""
+msgstr "Ликови у колекцији"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:869
 msgid "Container Format"
-msgstr ""
+msgstr "Формат контејнера"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:849
 msgid "Copied: %s"
-msgstr ""
+msgstr "Копирано: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:467
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1162
 msgid "Copy Char"
-msgstr ""
+msgstr "Копирај знак"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:471
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1163
 msgid "Copy Codepoint"
-msgstr ""
+msgstr "Копирај кодну тачку"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:913
 msgid "Copyright"
-msgstr ""
+msgstr "Ауторска права"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:889
 msgid "Could not preview attachment: %s"
-msgstr ""
+msgstr "Није могуће прегледати прилог: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:909
 msgid "Designer"
-msgstr ""
+msgstr "Дизајнер"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:335
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1140
 msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
-msgstr ""
+msgstr "Онемогући замену фонтова ОС-а (NoFontMerging) да се прикажу недостајући глифови"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:76
 msgid "Discretionary Ligatures (dlig)"
-msgstr ""
+msgstr "Додатне лигатуре (dlig)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:762
 #: src/atbcmder/ui/universal_viewer/email_panel.py:1003
 msgid "Email file is too large to render (%s)."
-msgstr ""
+msgstr "Датотека е-поште је превелика за приказ (%s)."
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
 msgid "Export .html"
-msgstr ""
+msgstr "Извези .html"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
 msgid "Export .py"
-msgstr ""
+msgstr "Извези .py"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
 msgid "Export Notebook as HTML"
-msgstr ""
+msgstr "Извези бележницу као HTML"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
 msgid "Export Notebook as Python Script"
-msgstr ""
+msgstr "Извези бележницу као Python скрипту"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
 msgid "Export notebook as a Python script (.py)"
-msgstr ""
+msgstr "Извези бележницу као Python скрипту (.py)"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
 msgid "Export notebook as a standalone HTML document (.html)"
-msgstr ""
+msgstr "Извези бележницу као самостални HTML документ (.html)"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
 msgid "Exported"
-msgstr ""
+msgstr "Извезено"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
 msgid "Failed to export notebook: %s"
-msgstr ""
+msgstr "Извоз бележнице није успео: %s"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:870
 msgid "Failed to save attachments: %s"
-msgstr ""
+msgstr "Чување прилога није успело: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:872
 msgid "Families"
-msgstr ""
+msgstr "Породице"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:882
 msgid "Family"
-msgstr ""
+msgstr "Породица"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:317
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1136
 msgid "Family:"
-msgstr ""
+msgstr "Породица:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:422
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1158
 msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
-msgstr ""
+msgstr "Филтрирај глифове по знаку, U+XXXX или Unicode називу..."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:892
 msgid "Font Revision"
-msgstr ""
+msgstr "Ревизија фонта"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1030
 msgid "Font file is too large to load (%s)."
-msgstr ""
+msgstr "Датотека фонта је превелика за учитавање (%s)."
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:272
 #: src/atbcmder/ui/universal_viewer/email_panel.py:982
 msgid "Force a light paper background for HTML emails in dark mode"
-msgstr ""
+msgstr "Користи светлу позадину папира за HTML поруке у тамном режиму"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:886
 msgid "Full Name"
-msgstr ""
+msgstr "Пун назив"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:894
 msgid "Glyph Count"
-msgstr ""
+msgstr "Број глифова"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:476
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1154
 msgid "Glyphs"
-msgstr ""
+msgstr "Глифови"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:253
 #: src/atbcmder/ui/universal_viewer/email_panel.py:978
 msgid "HTML"
-msgstr ""
+msgstr "HTML"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
 msgid "HTML Files (*.html *.htm)"
-msgstr ""
+msgstr "HTML датотеке (*.html *.htm)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:80
 msgid "Kerning (kern)"
-msgstr ""
+msgstr "Размак међу словима (kern)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:268
 #: src/atbcmder/ui/universal_viewer/email_panel.py:981
 msgid "Light Paper"
-msgstr ""
+msgstr "Светли папир"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:769
 msgid "Loading email…"
-msgstr ""
+msgstr "Учитавање е-поште…"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
 msgid "Loading notebook…"
-msgstr ""
+msgstr "Учитавање бележнице…"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:911
 msgid "Manufacturer"
-msgstr ""
+msgstr "Произвођач"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:331
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1138
 msgid "No Fallback"
-msgstr ""
+msgstr "Без замене"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
 msgid "Notebook exported successfully."
-msgstr ""
+msgstr "Бележница је успешно извезена."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:917
 msgid "OpenType Tables"
-msgstr ""
+msgstr "OpenType табеле"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:340
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1142
 msgid "OpenType:"
-msgstr ""
+msgstr "OpenType:"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
 msgid "Outputs"
-msgstr ""
+msgstr "Излази"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:888
 msgid "PostScript Name"
-msgstr ""
+msgstr "PostScript назив"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:691
 #: src/atbcmder/ui/universal_viewer/email_panel.py:992
 msgid "Preview attachment '%s'"
-msgstr ""
+msgstr "Прегледај прилог „%s“"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
 msgid "Python Files (*.py)"
-msgstr ""
+msgstr "Python датотеке (*.py)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:641
 msgid "Reply-To:"
-msgstr ""
+msgstr "Одговори на:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:386
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1150
 msgid "Reset Axes"
-msgstr ""
+msgstr "Ресетуј осе"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:878
 msgid "SFNT Format"
-msgstr ""
+msgstr "SFNT формат"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:858
 msgid "Save All Attachments"
-msgstr ""
+msgstr "Сачувај све прилоге"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:300
 #: src/atbcmder/ui/universal_viewer/email_panel.py:986
 msgid "Save All..."
-msgstr ""
+msgstr "Сачувај све..."
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:697
 #: src/atbcmder/ui/universal_viewer/email_panel.py:993
 msgid "Save attachment '%s'"
-msgstr ""
+msgstr "Сачувај прилог „%s“"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:866
 msgid "Saved %d attachment(s) successfully."
-msgstr ""
+msgstr "Успешно сачувано прилога: %d."
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
 msgid "Show or hide code cell inputs"
-msgstr ""
+msgstr "Прикажи или сакриј улаз ћелија кода"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
 msgid "Show or hide code cell outputs"
-msgstr ""
+msgstr "Прикажи или сакриј излаз ћелија кода"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
 msgid "Show or hide the cell outline sidebar"
-msgstr ""
+msgstr "Прикажи или сакриј бочну траку структуре ћелија"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:79
 msgid "Slashed Zero (zero)"
-msgstr ""
+msgstr "Прецртана нула (zero)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:77
 msgid "Small Caps (smcp)"
-msgstr ""
+msgstr "Мала велика слова (smcp)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:75
 msgid "Standard Ligatures (liga)"
-msgstr ""
+msgstr "Стандардне лигатуре (liga)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:324
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1137
 msgid "Style:"
-msgstr ""
+msgstr "Стил:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:874
 msgid "Styles"
-msgstr ""
+msgstr "Стилови"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:884
 msgid "Subfamily"
-msgstr ""
+msgstr "Подпородица"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:78
 msgid "Tabular Figures (tnum)"
-msgstr ""
+msgstr "Табеларне цифре (tnum)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:896
 msgid "Unicode Codepoints"
-msgstr ""
+msgstr "Unicode кодне тачке"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:898
 msgid "Units per EM"
-msgstr ""
+msgstr "Јединица по EM"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:810
 msgid "Unnamed"
-msgstr ""
+msgstr "Неименовано"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:383
 #: src/atbcmder/ui/universal_viewer/font_panel.py:907
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1149
 msgid "Variable Axes"
-msgstr ""
+msgstr "Променљиве осе"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1032
 msgid ""
 "WOFF2 preview requires optional 'fonttools' and 'brotli' package"
 "s (pip install fonttools brotli)."
-msgstr ""
+msgstr "Преглед WOFF2 фонтова захтева опционе пакете 'fonttools' и 'brotli' (pip install fonttools brotli)."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:410
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
-msgstr ""
+msgstr "Каскада величина"

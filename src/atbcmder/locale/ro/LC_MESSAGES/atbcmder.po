@@ -16992,247 +16992,247 @@ msgstr "Se afișează doar primele %d intrări."
 
 #: src/atbcmder/ui/editor/window.py:1054
 msgid "%s (On Disk)"
-msgstr ""
+msgstr "%s (pe disc)"
 
 #: src/atbcmder/ui/editor/window.py:1055
 msgid "%s (Unsaved Buffer)"
-msgstr ""
+msgstr "%s (buffer nesalvat)"
 
 #: src/atbcmder/ui/editor/window.py:307
 #: src/atbcmder/ui/editor/window.py:2002
 msgid "&Diff Unsaved Changes..."
-msgstr ""
+msgstr "&Compară modificările nesalvate..."
 
 #: src/atbcmder/ui/editor/window.py:378
 #: src/atbcmder/ui/editor/window.py:2015
 msgid "&Duplicate Line"
-msgstr ""
+msgstr "&Duplică linia"
 
 #: src/atbcmder/ui/editor/window.py:398
 #: src/atbcmder/ui/editor/window.py:2019
 msgid "&Sort Lines"
-msgstr ""
+msgstr "&Sortează liniile"
 
 #: src/atbcmder/ui/editor/status_bar.py:296
 #: src/atbcmder/ui/editor/status_bar.py:705
 msgid "Auto"
-msgstr ""
+msgstr "Automat"
 
 #: src/atbcmder/ui/editor/status_bar.py:696
 msgid "Buffer is read-only"
-msgstr ""
+msgstr "Bufferul este doar citire"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:160
 msgid "Compare editor buffer with the modified file on disk"
-msgstr ""
+msgstr "Compară bufferul editorului cu fișierul modificat de pe disc"
 
 #: src/atbcmder/ui/editor/window.py:1034
 msgid "Could not prepare diff preview:\n%s"
-msgstr ""
+msgstr "Nu s-a putut pregăti previzualizarea diferențelor:\n%s"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:159
 msgid "Diff"
-msgstr ""
+msgstr "Diferențe"
 
 #: src/atbcmder/ui/editor/window.py:1006
 #: src/atbcmder/ui/editor/window.py:1014
 #: src/atbcmder/ui/editor/window.py:1033
 #: src/atbcmder/ui/editor/window.py:1046
 msgid "Diff Unsaved Changes"
-msgstr ""
+msgstr "Compară modificările nesalvate"
 
 #: src/atbcmder/ui/editor/window.py:528
 msgid "Diff unsaved changes against disk (Alt+D)"
-msgstr ""
+msgstr "Compară modificările nesalvate cu discul (Alt+D)"
 
 #: src/atbcmder/ui/editor/window.py:528
 msgid "Diff unsaved changes against disk (⌥D)"
-msgstr ""
+msgstr "Compară modificările nesalvate cu discul (⌥D)"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:173
 msgid "Dismiss notice and keep current editor content"
-msgstr ""
+msgstr "Închide notificarea și păstrează conținutul actual din editor"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:167
 msgid "Dismiss notice and keep the buffer open"
-msgstr ""
+msgstr "Închide notificarea și păstrează bufferul deschis"
 
 #: src/atbcmder/ui/editor/replace_bar.py:115
 #: src/atbcmder/ui/editor/replace_bar.py:374
 msgid "In Selection"
-msgstr ""
+msgstr "În selecție"
 
 #: src/atbcmder/ui/editor/status_bar.py:334
 #: src/atbcmder/ui/editor/status_bar.py:707
 msgid "Indent Using Spaces"
-msgstr ""
+msgstr "Indentează cu spații"
 
 #: src/atbcmder/ui/editor/status_bar.py:343
 #: src/atbcmder/ui/editor/status_bar.py:708
 msgid "Indent Using Tabs"
-msgstr ""
+msgstr "Indentează cu tabulatori"
 
 #: src/atbcmder/ui/editor/status_bar.py:698
 msgid "Indentation style and width (Click to change)"
-msgstr ""
+msgstr "Stil și lățime de indentare (clic pentru modificare)"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:166
 msgid "Keep Open"
-msgstr ""
+msgstr "Păstrează deschis"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:2016
 msgid "Move Line &Up"
-msgstr ""
+msgstr "Mută linia în &sus"
 
 #: src/atbcmder/ui/editor/window.py:388
 #: src/atbcmder/ui/editor/window.py:2017
 msgid "Move Line Do&wn"
-msgstr ""
+msgstr "Mută linia în &jos"
 
 #: src/atbcmder/ui/editor/window.py:1047
 msgid "No differences between the editor buffer and the file on disk."
-msgstr ""
+msgstr "Nu există diferențe între bufferul editorului și fișierul de pe disc."
 
 #: src/atbcmder/ui/editor/status_bar.py:306
 #: src/atbcmder/ui/editor/status_bar.py:596
 #: src/atbcmder/ui/editor/status_bar.py:706
 msgid "Plain Text"
-msgstr ""
+msgstr "Text simplu"
 
 #: src/atbcmder/ui/editor/window.py:314
 #: src/atbcmder/ui/editor/window.py:2003
 msgid "Read-&Only Mode"
-msgstr ""
+msgstr "Mod d&oar citire"
 
 #: src/atbcmder/ui/editor/status_bar.py:587
 msgid "Read-Only"
-msgstr ""
+msgstr "Doar citire"
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:158
 msgid "Reload the file from disk"
-msgstr ""
+msgstr "Reîncarcă fișierul de pe disc"
 
 #: src/atbcmder/ui/editor/replace_bar.py:116
 #: src/atbcmder/ui/editor/replace_bar.py:375
 msgid "Search and replace only within the selected text"
-msgstr ""
+msgstr "Caută și înlocuiește doar în textul selectat"
 
 #: src/atbcmder/ui/editor/window.py:457
 #: src/atbcmder/ui/editor/window.py:2032
 msgid "Show &Whitespace and EOL"
-msgstr ""
+msgstr "Afișează &spațiile albe și sfârșitul de linie"
 
 #: src/atbcmder/ui/editor/status_bar.py:625
 msgid "Spaces: %d"
-msgstr ""
+msgstr "Spații: %d"
 
 #: src/atbcmder/ui/editor/status_bar.py:697
 msgid "Syntax highlighting language (Click to change)"
-msgstr ""
+msgstr "Limbaj pentru evidențierea sintaxei (clic pentru modificare)"
 
 #: src/atbcmder/ui/editor/status_bar.py:357
 #: src/atbcmder/ui/editor/status_bar.py:710
 msgid "Tab Width: %d"
-msgstr ""
+msgstr "Lățime tabulator: %d"
 
 #: src/atbcmder/ui/editor/status_bar.py:627
 msgid "Tabs: %d"
-msgstr ""
+msgstr "Tabulatori: %d"
 
 #: src/atbcmder/ui/editor/window.py:1015
 msgid "The file '%s' no longer exists on disk."
-msgstr ""
+msgstr "Fișierul „%s” nu mai există pe disc."
 
 #: src/atbcmder/ui/editor/window.py:1007
 msgid "This document has not been saved to disk yet."
-msgstr ""
+msgstr "Acest document nu a fost salvat încă pe disc."
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:170
 msgid "This file has been modified on disk by another program."
-msgstr ""
+msgstr "Acest fișier a fost modificat pe disc de un alt program."
 
 #: src/atbcmder/ui/editor/file_watcher_banner.py:164
 msgid ""
 "This file was deleted or moved on disk. Save to recreate it, or "
 "keep it open."
-msgstr ""
+msgstr "Acest fișier a fost șters sau mutat pe disc. Salvați pentru a-l recrea sau păstrați-l deschis."
 
 #: src/atbcmder/ui/editor/window.py:393
 #: src/atbcmder/ui/editor/window.py:2018
 msgid "Toggle &Comment"
-msgstr ""
+msgstr "Comută &comentariul"
 
 #: src/atbcmder/ui/editor/window.py:402
 #: src/atbcmder/ui/editor/window.py:2020
 msgid "Trim Trailing &Whitespace"
-msgstr ""
+msgstr "Elimină &spațiile de la sfârșit"
 
 #: src/atbcmder/ui/image_editor_export.py:210
 #: src/atbcmder/ui/image_editor_export.py:410
 msgid "Background Fill:"
-msgstr ""
+msgstr "Umplere fundal:"
 
 #: src/atbcmder/ui/image_editor_color.py:139
 #: src/atbcmder/ui/image_editor_color.py:246
 msgid "Before / After"
-msgstr ""
+msgstr "Înainte / După"
 
 #: src/atbcmder/ui/image_editor_export.py:218
 #: src/atbcmder/ui/image_editor_export.py:412
 msgid "Black"
-msgstr ""
+msgstr "Negru"
 
 #: src/atbcmder/ui/image_editor_color.py:103
 msgid "Brightness"
-msgstr ""
+msgstr "Luminozitate"
 
 #: src/atbcmder/ui/image_editor_export.py:138
 msgid "Camera & Lens"
-msgstr ""
+msgstr "Cameră și obiectiv"
 
 #: src/atbcmder/ui/image_editor_export.py:307
 msgid "Choose Background Color"
-msgstr ""
+msgstr "Alege culoarea de fundal"
 
 #: src/atbcmder/ui/image_editor_color.py:134
 #: src/atbcmder/ui/image_editor_color.py:268
 #: src/atbcmder/ui/image_editor.py:1301
 #: src/atbcmder/ui/image_editor.py:3230
 msgid "Color & Tone"
-msgstr ""
+msgstr "Culoare și ton"
 
 #: src/atbcmder/ui/image_editor_color.py:104
 msgid "Contrast"
-msgstr ""
+msgstr "Contrast imagine"
 
 #: src/atbcmder/ui/image_editor_export.py:220
 #: src/atbcmder/ui/image_editor_export.py:413
 msgid "Custom…"
-msgstr ""
+msgstr "Personalizat…"
 
 #: src/atbcmder/ui/image_editor_export.py:440
 #: src/atbcmder/ui/image_editor_export.py:512
 #: src/atbcmder/ui/image_editor.py:1310
 #: src/atbcmder/ui/image_editor.py:3232
 msgid "EXIF & Image Metadata"
-msgstr ""
+msgstr "EXIF și metadate imagine"
 
 #: src/atbcmder/ui/image_editor_export.py:233
 #: src/atbcmder/ui/image_editor_export.py:414
 msgid "Estimated Size:"
-msgstr ""
+msgstr "Dimensiune estimată:"
 
 #: src/atbcmder/ui/image_editor_export.py:373
 #: src/atbcmder/ui/image_editor_export.py:382
 msgid "Export Error"
-msgstr ""
+msgstr "Eroare de export"
 
 #: src/atbcmder/ui/image_editor_export.py:161
 #: src/atbcmder/ui/image_editor_export.py:395
 #: src/atbcmder/ui/image_editor_export.py:407
 msgid "Export Image"
-msgstr ""
+msgstr "Exportă imaginea"
 
 #: src/atbcmder/ui/image_editor_color.py:176
 #: src/atbcmder/ui/image_editor_color.py:277
@@ -17241,1708 +17241,1708 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:1318
 #: src/atbcmder/ui/image_editor.py:3234
 msgid "Export…"
-msgstr ""
+msgstr "Exportă…"
 
 #: src/atbcmder/ui/image_editor_export.py:139
 msgid "Exposure"
-msgstr ""
+msgstr "Expunere"
 
 #: src/atbcmder/ui/image_editor_export.py:137
 msgid "File & Dimensions"
-msgstr ""
+msgstr "Fișier și dimensiuni"
 
 #: src/atbcmder/ui/image_editor_export.py:177
 #: src/atbcmder/ui/image_editor_export.py:408
 msgid "Format:"
-msgstr ""
+msgstr "Format fișier:"
 
 #: src/atbcmder/ui/image_editor_export.py:140
 msgid "GPS Location"
-msgstr ""
+msgstr "Locație GPS"
 
 #: src/atbcmder/ui/image_editor_export.py:480
 msgid "No EXIF metadata found; showing basic image properties."
-msgstr ""
+msgstr "Nu s-au găsit metadate EXIF; se afișează proprietățile de bază ale imaginii."
 
 #: src/atbcmder/ui/image_editor_export.py:141
 msgid "Other Metadata"
-msgstr ""
+msgstr "Alte metadate"
 
 #: src/atbcmder/ui/image_editor_export.py:192
 #: src/atbcmder/ui/image_editor_export.py:409
 msgid "Quality:"
-msgstr ""
+msgstr "Calitate:"
 
 #: src/atbcmder/ui/image_editor_export.py:247
 #: src/atbcmder/ui/image_editor_export.py:417
 msgid ""
 "Recommended when sharing images online. Uncheck to keep camera E"
 "XIF (embedded thumbnails are always scrubbed)."
-msgstr ""
+msgstr "Recomandat la partajarea imaginilor online. Debifați pentru a păstra datele EXIF ale camerei (miniaturile încorporate sunt eliminate întotdeauna)."
 
 #: src/atbcmder/ui/image_editor_color.py:105
 msgid "Saturation"
-msgstr ""
+msgstr "Saturație"
 
 #: src/atbcmder/ui/image_editor_color.py:107
 msgid "Sharpen"
-msgstr ""
+msgstr "Claritate"
 
 #: src/atbcmder/ui/image_editor_export.py:476
 msgid "Showing %d metadata fields."
-msgstr ""
+msgstr "Se afișează %d câmpuri de metadate."
 
 #: src/atbcmder/ui/image_editor_color.py:244
 msgid "Showing Original (Before)"
-msgstr ""
+msgstr "Se afișează originalul (înainte)"
 
 #: src/atbcmder/ui/image_editor_export.py:241
 #: src/atbcmder/ui/image_editor_export.py:415
 msgid "Strip EXIF, GPS & thumbnail metadata"
-msgstr ""
+msgstr "Elimină metadatele EXIF, GPS și miniaturile"
 
 #: src/atbcmder/ui/image_editor_color.py:106
 msgid "Temperature"
-msgstr ""
+msgstr "Temperatură de culoare"
 
 #: src/atbcmder/ui/image_editor_color.py:141
 #: src/atbcmder/ui/image_editor_color.py:270
 msgid "Toggle comparison with the unadjusted image"
-msgstr ""
+msgstr "Comută comparația cu imaginea neajustată"
 
 #: src/atbcmder/ui/image_editor_export.py:216
 #: src/atbcmder/ui/image_editor_export.py:411
 msgid "White"
-msgstr ""
+msgstr "Alb"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:766
 msgid "%s (Line %d)"
-msgstr ""
+msgstr "%s (linia %d)"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:608
 msgid "Copy JSONPath (%s)"
-msgstr ""
+msgstr "Copiază JSONPath (%s)"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:612
 msgid "Copy Subtree"
-msgstr ""
+msgstr "Copiază subarborele"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:603
 msgid "Copy XPath (%s)"
-msgstr ""
+msgstr "Copiază XPath (%s)"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:561
 msgid "Could not export HTML to '%s'."
-msgstr ""
+msgstr "Nu s-a putut exporta HTML în „%s”."
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:581
 msgid "Could not export PDF to '%s'."
-msgstr ""
+msgstr "Nu s-a putut exporta PDF în „%s”."
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:521
 msgid "Could not load raw source: %s"
-msgstr ""
+msgstr "Nu s-a putut încărca sursa brută: %s"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:308
 msgid "Data Inspector:"
-msgstr ""
+msgstr "Inspector de date:"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1113
 msgid "Enter byte offset in hex (0x...) or decimal (0 - 0x%X):"
-msgstr ""
+msgstr "Introduceți decalajul în octeți în hexazecimal (0x...) sau zecimal (0 - 0x%X):"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
 msgid "Export Markdown as HTML"
-msgstr ""
+msgstr "Exportă Markdown ca HTML"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
 msgid "Export Markdown as PDF"
-msgstr ""
+msgstr "Exportă Markdown ca PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:823
 msgid "Export as HTML…"
-msgstr ""
+msgstr "Exportă ca HTML…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:824
 msgid "Export as PDF…"
-msgstr ""
+msgstr "Exportă ca PDF…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
 msgid "Export rendered Markdown as HTML or PDF"
-msgstr ""
+msgstr "Exportă Markdown-ul randat ca HTML sau PDF"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
 msgid "Export ▾"
-msgstr ""
+msgstr "Exportă ▾"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1587
 msgid "File rotated — reloaded from start"
-msgstr ""
+msgstr "Fișier rotit — reîncărcat de la început"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1581
 msgid "File truncated — reloaded from start"
-msgstr ""
+msgstr "Fișier trunchiat — reîncărcat de la început"
 
 #: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
 msgid "Frontmatter"
-msgstr ""
+msgstr "Metadate document"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1112
 msgid "Go to Offset"
-msgstr ""
+msgstr "Mergi la decalaj"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:309
 msgid "Go to Offset…"
-msgstr ""
+msgstr "Mergi la decalaj…"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
 msgid "HTML Files (*.html *.htm);;All Files (*)"
-msgstr ""
+msgstr "Fișiere HTML (*.html *.htm);;Toate fișierele (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1120
 msgid "Invalid offset value"
-msgstr ""
+msgstr "Valoare de decalaj nevalidă"
 
 #: src/atbcmder/ui/universal_viewer/hex_inspector.py:311
 msgid "Jump to a byte offset in hex (0x...) or decimal"
-msgstr ""
+msgstr "Salt la un decalaj în octeți în hexazecimal (0x...) sau zecimal"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:573
 msgid "PDF Files (*.pdf);;All Files (*)"
-msgstr ""
+msgstr "Fișiere PDF (*.pdf);;Toate fișierele (*)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:586
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1196
 msgid "Paused — Resume Tail"
-msgstr ""
+msgstr "În pauză — Reia urmărirea"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:374
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Raw Source"
-msgstr ""
+msgstr "Sursă brută"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:818
 msgid "Show side-by-side synced Source and Preview"
-msgstr ""
+msgstr "Afișează sursa și previzualizarea sincronizate alăturat"
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:817
 msgid "Split"
-msgstr ""
+msgstr "Împărțit"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:339
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1012
 msgid ""
 "Structure truncated for performance — switch to Raw Source to in"
 "spect full file."
-msgstr ""
+msgstr "Structură trunchiată pentru performanță — comutați la Sursă brută pentru a inspecta întregul fișier."
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:376
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1009
 msgid "Toggle between structured Tree View and formatted Raw Source"
-msgstr ""
+msgstr "Comută între vizualizarea arborescentă structurată și sursa brută formatată"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
 msgid "Tree View"
-msgstr ""
+msgstr "Vizualizare arborescentă"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1592
 msgid "Watched file was deleted or moved"
-msgstr ""
+msgstr "Fișierul monitorizat a fost șters sau mutat"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:808
 msgid "%d matching rows"
-msgstr ""
+msgstr "%d rânduri potrivite"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:530
 msgid "%d rows in %.1f ms"
-msgstr ""
+msgstr "%d rânduri în %.1f ms"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:814
 msgid "%d%s matching rows"
-msgstr ""
+msgstr "%d%s rânduri potrivite"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:526
 msgid "%d+ rows (truncated) in %.1f ms"
-msgstr ""
+msgstr "%d+ rânduri (trunchiate) în %.1f ms"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1108
 msgid "(%d files)"
-msgstr ""
+msgstr "(%d fișiere)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:54
 msgid "... truncated (%d bytes total)"
-msgstr ""
+msgstr "… trunchiat (%d octeți în total)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:543
 msgid "Archive Password"
-msgstr ""
+msgstr "Parolă arhivă"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:644
 msgid "Blocked unsafe archive path: %s"
-msgstr ""
+msgstr "Cale nesigură din arhivă blocată: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:403
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1204
 msgid "Browse in Panel"
-msgstr ""
+msgstr "Răsfoiește în panou"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:867
 msgid "Browse in Panel (vfs://)"
-msgstr ""
+msgstr "Răsfoiește în panou (vfs://)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:518
 msgid "Cancelled (%.1f ms)"
-msgstr ""
+msgstr "Anulat (%.1f ms)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:649
 msgid ""
 "Cannot preview '%s': exceeds %s preview limit. Extract the file "
 "instead."
-msgstr ""
+msgstr "Nu se poate previzualiza „%s”: depășește limita de previzualizare de %s. Extrageți fișierul în schimb."
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
 msgid "Columns (%d)"
-msgstr ""
+msgstr "Coloane (%d)"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:655
 msgid "Could not preview file: %s"
-msgstr ""
+msgstr "Nu s-a putut previzualiza fișierul: %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:606
 msgid "DDL"
-msgstr ""
+msgstr "DDL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:635
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1490
 msgid "Data"
-msgstr ""
+msgstr "Date"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:345
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1199
 msgid "Enter Password…"
-msgstr ""
+msgstr "Introduceți parola…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:540
 msgid "Enter password for archive:"
-msgstr ""
+msgstr "Introduceți parola pentru arhivă:"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:797
 msgid "Enter password to extract from '%s':"
-msgstr ""
+msgstr "Introduceți parola pentru extragere din „%s”:"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:558
 msgid "Enter password to open '%s':"
-msgstr ""
+msgstr "Introduceți parola pentru a deschide „%s”:"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:625
 msgid "Enter password to preview '%s':"
-msgstr ""
+msgstr "Introduceți parola pentru a previzualiza „%s”:"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:619
 msgid "Enter read-only SELECT / PRAGMA SQL query…"
-msgstr ""
+msgstr "Introduceți interogare SQL SELECT / PRAGMA doar citire…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:508
 msgid "Error (%.1f ms): %s"
-msgstr ""
+msgstr "Eroare (%.1f ms): %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:633
 msgid "Event / SQL"
-msgstr ""
+msgstr "Eveniment / SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:612
 msgid "Execute read-only SQL query (⌘↩ / Ctrl+Enter)"
-msgstr ""
+msgstr "Execută interogarea SQL doar citire (⌘↩ / Ctrl+Enter)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
 msgid "Export Query Results as CSV"
-msgstr ""
+msgstr "Exportă rezultatele interogării ca CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 msgid "Export Query Results as JSON"
-msgstr ""
+msgstr "Exportă rezultatele interogării ca JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 msgid "Export Query Results as SQL"
-msgstr ""
+msgstr "Exportă rezultatele interogării ca SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:972
 msgid "Export Table as CSV"
-msgstr ""
+msgstr "Exportă tabelul ca CSV"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "Export Table as JSON"
-msgstr ""
+msgstr "Exportă tabelul ca JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "Export Table as SQL"
-msgstr ""
+msgstr "Exportă tabelul ca SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1487
 msgid "Export as CSV…"
-msgstr ""
+msgstr "Exportă ca CSV…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1488
 msgid "Export as JSON…"
-msgstr ""
+msgstr "Exportă ca JSON…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:618
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1489
 msgid "Export as SQL (INSERT)…"
-msgstr ""
+msgstr "Exportă ca SQL (INSERT)…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:601
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:984
 msgid "Export failed: %s"
-msgstr ""
+msgstr "Exportul a eșuat: %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:599
 msgid "Exported %d rows"
-msgstr ""
+msgstr "S-au exportat %d rânduri"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:728
 msgid "Extract All Files To…"
-msgstr ""
+msgstr "Extrage toate fișierele în…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:399
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:863
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1203
 msgid "Extract All…"
-msgstr ""
+msgstr "Extrage tot…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 msgid "Extract Folder…"
-msgstr ""
+msgstr "Extrage dosarul…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:717
 msgid "Extract Selected Items To…"
-msgstr ""
+msgstr "Extrage elementele selectate în…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:395
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:843
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1202
 msgid "Extract Selected…"
-msgstr ""
+msgstr "Extrage selecția…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:782
 msgid "Extracted %d items"
-msgstr ""
+msgstr "S-au extras %d elemente"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:774
 msgid "Extracting %d/%d…"
-msgstr ""
+msgstr "Se extrage %d/%d…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:768
 msgid "Extracting…"
-msgstr ""
+msgstr "Se extrage…"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:804
 msgid "Extraction failed: %s"
-msgstr ""
+msgstr "Extragerea a eșuat: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:492
 msgid "Flat List"
-msgstr ""
+msgstr "Listă plată"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:604
 msgid "Foreign Keys (%d)"
-msgstr ""
+msgstr "Chei străine (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
 msgid "From"
-msgstr ""
+msgstr "De la"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:312
 msgid "Hex"
-msgstr ""
+msgstr "Hexazecimal"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:624
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:310
 msgid "Image"
-msgstr ""
+msgstr "Imagine"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:633
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:639
 msgid "Incorrect password for encrypted archive member."
-msgstr ""
+msgstr "Parolă incorectă pentru elementul criptat din arhivă."
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:636
 msgid "Incorrect password. Enter password for '%s':"
-msgstr ""
+msgstr "Parolă incorectă. Introduceți parola pentru „%s”:"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:603
 msgid "Indexes (%d)"
-msgstr ""
+msgstr "Indecși (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:555
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1027
 msgid "Inspect Cell / BLOB…"
-msgstr ""
+msgstr "Inspectează celula / BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:303
 msgid "Inspect Cell — %s"
-msgstr ""
+msgstr "Inspectează celula — %s"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
 msgid "Inspect Cell…"
-msgstr ""
+msgstr "Inspectează celula…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
 msgid "Interrupt running query"
-msgstr ""
+msgstr "Întrerupe interogarea în curs"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:308
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:973
 msgid "JSON Files (*.json);;All Files (*)"
-msgstr ""
+msgstr "Fișiere JSON (*.json);;Toate fișierele (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:613
 msgid "NOT NULL"
-msgstr ""
+msgstr "NOT NULL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:629
 msgid "ON DELETE"
-msgstr ""
+msgstr "ON DELETE"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:628
 msgid "ON UPDATE"
-msgstr ""
+msgstr "ON UPDATE"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:620
 msgid "Origin"
-msgstr ""
+msgstr "Origine"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:622
 msgid "Password is required to preview this encrypted file."
-msgstr ""
+msgstr "Este necesară parola pentru a previzualiza acest fișier criptat."
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:838
 msgid "Preview File"
-msgstr ""
+msgstr "Previzualizează fișierul"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:615
 msgid "Primary Key"
-msgstr ""
+msgstr "Cheie primară"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:415
 msgid "Query History…"
-msgstr ""
+msgstr "Istoric interogări…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:475
 msgid "Query cancelled"
-msgstr ""
+msgstr "Interogare anulată"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1053
 msgid "Query in SQL Console"
-msgstr ""
+msgstr "Interoghează în consola SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:392
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:624
 msgid "Read-only SQL sandbox ready"
-msgstr ""
+msgstr "Mediu izolat SQL doar citire pregătit"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:611
 msgid "Run Query"
-msgstr ""
+msgstr "Rulează interogarea"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:464
 msgid "Running query…"
-msgstr ""
+msgstr "Se rulează interogarea…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:643
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1492
 msgid "SQL Console"
-msgstr ""
+msgstr "Consolă SQL"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:591
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:974
 msgid "SQL Files (*.sql);;All Files (*)"
-msgstr ""
+msgstr "Fișiere SQL (*.sql);;Toate fișierele (*)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:292
 msgid "Save BLOB to File"
-msgstr ""
+msgstr "Salvează BLOB în fișier"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:314
 msgid "Save BLOB…"
-msgstr ""
+msgstr "Salvează BLOB…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:639
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1491
 msgid "Schema"
-msgstr ""
+msgstr "Schemă"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:825
 msgid "Search failed: %s"
-msgstr ""
+msgstr "Căutarea a eșuat: %s"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:493
 msgid "Switch to flat file list view"
-msgstr ""
+msgstr "Comută la vizualizarea de listă plată a fișierelor"
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:496
 msgid "Switch to hierarchical directory tree view"
-msgstr ""
+msgstr "Comută la vizualizarea arborescentă ierarhică a directoarelor"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:626
 msgid "Target Table"
-msgstr ""
+msgstr "Tabel țintă"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:627
 msgid "To"
-msgstr ""
+msgstr "Către"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:605
 msgid "Triggers (%d)"
-msgstr ""
+msgstr "Declanșatoare (%d)"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
 msgid "Unique"
-msgstr ""
+msgstr "Unic"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:305
 msgid "Word Wrap"
-msgstr ""
+msgstr "Încadrare text"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:62
 msgid "%s %d"
-msgstr ""
+msgstr "%s %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:594
 msgid "A-B Loop ([ / ] / \\)"
-msgstr ""
+msgstr "Buclă A-B ([ / ] / \\)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:763
 msgid "A-B Loop Cleared"
-msgstr ""
+msgstr "Buclă A-B ștearsă"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:736
 #: src/atbcmder/ui/universal_viewer/media_panel.py:757
 msgid "A-B Loop: %s → %s"
-msgstr ""
+msgstr "Buclă A-B: %s → %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:770
 msgid "A-B Loop: Off"
-msgstr ""
+msgstr "Buclă A-B: Dezactivată"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:143
 msgid "Album"
-msgstr ""
+msgstr "Album muzical"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:142
 msgid "Artist"
-msgstr ""
+msgstr "Interpret"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:235
 msgid "Audio #%d"
-msgstr ""
+msgstr "Pistă audio #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:211
 msgid "Audio Bitrate"
-msgstr ""
+msgstr "Rată de biți audio"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:183
 msgid "Audio Codec"
-msgstr ""
+msgstr "Codec audio"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:794
 #: src/atbcmder/ui/universal_viewer/media_panel.py:819
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:232
 msgid "Audio Track"
-msgstr ""
+msgstr "Pistă audio"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:595
 msgid "Audio Tracks"
-msgstr ""
+msgstr "Piste audio"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:215
 msgid "Channels"
-msgstr ""
+msgstr "Canale"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:479
 msgid "Clear A-B Loop (\\)"
-msgstr ""
+msgstr "Șterge bucla A-B (\\)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:292
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:472
 msgid "Click image in eyedropper mode to copy HEX"
-msgstr ""
+msgstr "Faceți clic pe imagine în modul pipetă pentru a copia valoarea HEX"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:464
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:465
 msgid "Close Inspector"
-msgstr ""
+msgstr "Închide inspectorul"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:123
 msgid "Container / Format"
-msgstr ""
+msgstr "Container / Format media"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1122
 msgid "Copied %s"
-msgstr ""
+msgstr "S-a copiat %s"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:471
 msgid "Copy HEX color to clipboard"
-msgstr ""
+msgstr "Copiază culoarea HEX în clipboard"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:514
 msgid "Default Audio Track"
-msgstr ""
+msgstr "Pistă audio implicită"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:138
 msgid "Duration"
-msgstr ""
+msgstr "Durată"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:297
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:473
 msgid "EXIF & Metadata"
-msgstr ""
+msgstr "EXIF și metadate"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:805
 #: src/atbcmder/ui/universal_viewer/media_panel.py:841
 msgid "Embedded Subtitle"
-msgstr ""
+msgstr "Subtitrare încorporată"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:550
 msgid "Embedded Subtitles"
-msgstr ""
+msgstr "Subtitrări încorporate"
 
 #: src/atbcmder/ui/audio_player_dialog.py:965
 msgid "Export current playlist to M3U8"
-msgstr ""
+msgstr "Exportă lista de redare curentă în M3U8"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:253
 msgid "External Subtitle #%d"
-msgstr ""
+msgstr "Subtitrare externă #%d"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:259
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:468
 msgid "Eyedropper"
-msgstr ""
+msgstr "Pipetă"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1195
 msgid "Eyedropper Color Picker"
-msgstr ""
+msgstr "Selector de culoare pipetă"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
 msgid "File Name"
-msgstr ""
+msgstr "Nume fișier"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
 msgid "File Size"
-msgstr ""
+msgstr "Dimensiune fișier"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:862
 msgid "Frame %d / %d"
-msgstr ""
+msgstr "Cadru %d / %d"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:169
 msgid "Frame Rate"
-msgstr ""
+msgstr "Rată de cadre"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 #: src/atbcmder/ui/audio_player_dialog.py:963
 msgid "Import tracks from M3U / M3U8 playlist"
-msgstr ""
+msgstr "Importă piese din lista de redare M3U / M3U8"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:237
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:463
 msgid "Inspector"
-msgstr ""
+msgstr "Inspector imagine"
 
 #: src/atbcmder/ui/audio_player_dialog.py:732
 msgid "Load Playlist"
-msgstr ""
+msgstr "Încarcă lista de redare"
 
 #: src/atbcmder/ui/audio_player_dialog.py:405
 #: src/atbcmder/ui/audio_player_dialog.py:962
 msgid "Load Playlist..."
-msgstr ""
+msgstr "Încarcă lista de redare..."
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:967
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1212
 msgid "Loading image..."
-msgstr ""
+msgstr "Se încarcă imaginea..."
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:742
 msgid "Loop Point A: %s"
-msgstr ""
+msgstr "Punct A al buclei: %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:750
 msgid "Loop Point B must be after Point A"
-msgstr ""
+msgstr "Punctul B al buclei trebuie să fie după punctul A"
 
 #: src/atbcmder/ui/audio_lyrics.py:215
 #: src/atbcmder/ui/audio_lyrics.py:311
 #: src/atbcmder/ui/audio_player_dialog.py:362
 #: src/atbcmder/ui/audio_player_dialog.py:960
 msgid "Lyrics"
-msgstr ""
+msgstr "Versuri"
 
 #: src/atbcmder/ui/audio_player_dialog.py:746
 msgid "M3U8 Playlist (*.m3u8);;M3U Playlist (*.m3u)"
-msgstr ""
+msgstr "Listă de redare M3U8 (*.m3u8);;Listă de redare M3U (*.m3u)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:271
 msgid "Media Information"
-msgstr ""
+msgstr "Informații media"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:600
 msgid "Media Information (I)"
-msgstr ""
+msgstr "Informații media (I)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
 msgid "Mono (1)"
-msgstr ""
+msgstr "Mono (1 canal)"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1194
 msgid "Next Frame"
-msgstr ""
+msgstr "Cadrul următor"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
 msgid "No histogram data"
-msgstr ""
+msgstr "Fără date de histogramă"
 
 #: src/atbcmder/ui/audio_lyrics.py:221
 #: src/atbcmder/ui/audio_lyrics.py:312
 msgid "No lyrics found for this track"
-msgstr ""
+msgstr "Nu s-au găsit versuri pentru această piesă"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:469
 msgid "Pick pixel color from image"
-msgstr ""
+msgstr "Preia culoarea pixelului din imagine"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:258
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:467
 msgid "Pixel Color"
-msgstr ""
+msgstr "Culoare pixel"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1193
 msgid "Play/Pause Animation"
-msgstr ""
+msgstr "Redă/pauzează animația"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:593
 msgid "Playback Speed (- / =)"
-msgstr ""
+msgstr "Viteză de redare (- / =)"
 
 #: src/atbcmder/ui/audio_player_dialog.py:734
 msgid "Playlists (*.m3u *.m3u8)"
-msgstr ""
+msgstr "Liste de redare (*.m3u *.m3u8)"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:276
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:382
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:476
 msgid "Pos: —"
-msgstr ""
+msgstr "Poziție: —"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1192
 msgid "Previous Frame"
-msgstr ""
+msgstr "Cadrul anterior"
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:250
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:466
 msgid "RGB Histogram"
-msgstr ""
+msgstr "Histogramă RGB"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:576
 msgid "Reset Subtitle Delay"
-msgstr ""
+msgstr "Resetează decalajul subtitrării"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:160
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:162
 msgid "Resolution"
-msgstr ""
+msgstr "Rezoluție"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
 msgid "Sample Rate"
-msgstr ""
+msgstr "Rată de eșantionare"
 
 #: src/atbcmder/ui/audio_player_dialog.py:744
 msgid "Save Playlist"
-msgstr ""
+msgstr "Salvează lista de redare"
 
 #: src/atbcmder/ui/audio_player_dialog.py:406
 #: src/atbcmder/ui/audio_player_dialog.py:964
 msgid "Save Playlist..."
-msgstr ""
+msgstr "Salvează lista de redare..."
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:474
 msgid "Set Loop Point A ([)"
-msgstr ""
+msgstr "Setează punctul A al buclei ([)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:476
 msgid "Set Loop Point B (])"
-msgstr ""
+msgstr "Setează punctul B al buclei (])"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:204
 msgid "Stereo (2)"
-msgstr ""
+msgstr "Stereo (2 canale)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:250
 msgid "Subtitle #%d"
-msgstr ""
+msgstr "Subtitrare #%d"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:851
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:570
 msgid "Subtitle Delay: %s ms"
-msgstr ""
+msgstr "Decalaj subtitrare: %s ms"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:858
 msgid "Subtitle Delay: 0 ms"
-msgstr ""
+msgstr "Decalaj subtitrare: 0 ms"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:572
 msgid "Subtitle Earlier -100 ms (G)"
-msgstr ""
+msgstr "Subtitrare mai devreme -100 ms (G)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:574
 msgid "Subtitle Later +100 ms (H)"
-msgstr ""
+msgstr "Subtitrare mai târziu +100 ms (H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:247
 msgid "Subtitle Track"
-msgstr ""
+msgstr "Pistă de subtitrare"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:965
 msgid "Subtitles (*.srt *.vtt *.ass *.ssa)"
-msgstr ""
+msgstr "Subtitrări (*.srt *.vtt *.ass *.ssa)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:596
 msgid "Subtitles (C / V, Delay G / H)"
-msgstr ""
+msgstr "Subtitrări (C / V, decalaj G / H)"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:141
 msgid "Title"
-msgstr ""
+msgstr "Titlu"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1196
 msgid "Toggle Inspector"
-msgstr ""
+msgstr "Comută inspectorul"
 
 #: src/atbcmder/ui/audio_player_dialog.py:961
 msgid "Toggle Lyrics Panel"
-msgstr ""
+msgstr "Comută panoul de versuri"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:256
 msgid "Tracks"
-msgstr ""
+msgstr "Piste"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:172
 msgid "Video Bitrate"
-msgstr ""
+msgstr "Rată de biți video"
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:157
 msgid "Video Codec"
-msgstr ""
+msgstr "Codec video"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1196
 msgid "Apple Keynote preview"
-msgstr ""
+msgstr "Previzualizare Apple Keynote"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:814
 msgid "Apple Numbers preview"
-msgstr ""
+msgstr "Previzualizare Apple Numbers"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:764
 msgid "Apple Pages preview"
-msgstr ""
+msgstr "Previzualizare Apple Pages"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:360
 msgid "Author(s):"
-msgstr ""
+msgstr "Autor(i):"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:549
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:806
 msgid "Book Cover & Metadata"
-msgstr ""
+msgstr "Copertă carte și metadate"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:320
 msgid "Book Info & Metadata"
-msgstr ""
+msgstr "Informații carte și metadate"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "CSV Files (*.csv)"
-msgstr ""
+msgstr "Fișiere CSV (*.csv)"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:500
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1541
 msgid "Cell formula or value"
-msgstr ""
+msgstr "Formula sau valoarea celulei"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:365
 msgid "Chapters:"
-msgstr ""
+msgstr "Capitole:"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:565
 msgid "Chart"
-msgstr ""
+msgstr "Grafic"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:495
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1672
 msgid "Copy Selected Text"
-msgstr ""
+msgstr "Copiază textul selectat"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
 msgid "Count: %d"
-msgstr ""
+msgstr "Număr: %d"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
 msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
-msgstr ""
+msgstr "Număr: %d  |  Sumă: %s  |  Medie: %s  |  Min.: %s  |  Max.: %s"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
 msgid "Cover Offset"
-msgstr ""
+msgstr "Decalaj copertă"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:378
 msgid "Description:"
-msgstr ""
+msgstr "Descriere:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:337
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1656
 msgid "Display Page 1 Solo as Book Cover in Dual View"
-msgstr ""
+msgstr "Afișează pagina 1 singură ca copertă în vizualizarea dublă"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1544
 msgid "Export Active Sheet as CSV, JSON, or Markdown"
-msgstr ""
+msgstr "Exportă foaia activă ca CSV, JSON sau Markdown"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:493
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1670
 msgid "Export Current Page or Copy Selected Text"
-msgstr ""
+msgstr "Exportă pagina curentă sau copiază textul selectat"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
 msgid "Export Page as PNG"
-msgstr ""
+msgstr "Exportă pagina ca PNG"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:497
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1674
 msgid "Export Page as PNG…"
-msgstr ""
+msgstr "Exportă pagina ca PNG…"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1446
 msgid "Export Page as Text"
-msgstr ""
+msgstr "Exportă pagina ca text"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:499
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1676
 msgid "Export Page as Text…"
-msgstr ""
+msgstr "Exportă pagina ca text…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
 msgid "Export Sheet as CSV"
-msgstr ""
+msgstr "Exportă foaia ca CSV"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "Export Sheet as JSON"
-msgstr ""
+msgstr "Exportă foaia ca JSON"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Export Sheet as Markdown"
-msgstr ""
+msgstr "Exportă foaia ca Markdown"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:473
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
 msgid "Export as Markdown…"
-msgstr ""
+msgstr "Exportă ca Markdown…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
 msgid "Failed to export sheet: %s"
-msgstr ""
+msgstr "Exportul foii a eșuat: %s"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:458
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1539
 msgid "Filter rows…"
-msgstr ""
+msgstr "Filtrează rândurile…"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:505
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:819
 msgid "Follow System"
-msgstr ""
+msgstr "Urmează sistemul"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:522
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:803
 msgid "Font Family"
-msgstr ""
+msgstr "Familie de fonturi"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:426
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1524
 msgid "Formulas"
-msgstr ""
+msgstr "Formule"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:440
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1530
 msgid "Freeze Col A"
-msgstr ""
+msgstr "Îngheață col. A"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1531
 msgid "Freeze First Column While Scrolling"
-msgstr ""
+msgstr "Îngheață prima coloană la derulare"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1528
 msgid "Freeze First Row While Scrolling"
-msgstr ""
+msgstr "Îngheață primul rând la derulare"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:433
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1527
 msgid "Freeze Row 1"
-msgstr ""
+msgstr "Îngheață rândul 1"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:539
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:829
 msgid "Full Width"
-msgstr ""
+msgstr "Lățime completă"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:924
 #: src/atbcmder/ui/universal_viewer/document_panel.py:636
 msgid "Generating QuickLook preview…"
-msgstr ""
+msgstr "Se generează previzualizarea rapidă…"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:364
 msgid "Identifier:"
-msgstr ""
+msgstr "Identificator:"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
 msgid "JSON Files (*.json)"
-msgstr ""
+msgstr "Fișiere JSON (*.json)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:530
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:804
 msgid "Line Height"
-msgstr ""
+msgstr "Înălțime linie"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1539
 msgid "Loading chapter…"
-msgstr ""
+msgstr "Se încarcă capitolul…"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:862
 msgid "Loading document…"
-msgstr ""
+msgstr "Se încarcă documentul…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
 msgid "Loading workbook…"
-msgstr ""
+msgstr "Se încarcă registrul de lucru…"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Markdown Files (*.md)"
-msgstr ""
+msgstr "Fișiere Markdown (*.md)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:537
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:827
 msgid "Medium"
-msgstr ""
+msgstr "Mediu"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:516
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:824
 msgid "Monospace"
-msgstr ""
+msgstr "Monospațiat"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:536
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:826
 msgid "Narrow"
-msgstr ""
+msgstr "Îngust"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:566
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:808
 msgid "Next Match"
-msgstr ""
+msgstr "Potrivirea următoare"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:343
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:345
 msgid "No Cover"
-msgstr ""
+msgstr "Fără copertă"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:382
 msgid "No description available."
-msgstr ""
+msgstr "Nicio descriere disponibilă."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1187
 msgid "No embedded QuickLook preview found in this Keynote presentation."
-msgstr ""
+msgstr "Nu s-a găsit nicio previzualizare rapidă încorporată în această prezentare Keynote."
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:805
 msgid "No embedded QuickLook preview found in this Numbers document."
-msgstr ""
+msgstr "Nu s-a găsit nicio previzualizare rapidă încorporată în acest document Numbers."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:754
 msgid "No embedded QuickLook preview found in this Pages document."
-msgstr ""
+msgstr "Nu s-a găsit nicio previzualizare rapidă încorporată în acest document Pages."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:352
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1045
 msgid "Outline"
-msgstr ""
+msgstr "Cuprins"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:327
 msgid "PDF preview engine is not available."
-msgstr ""
+msgstr "Motorul de previzualizare PDF nu este disponibil."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1419
 msgid "PNG Images (*.png)"
-msgstr ""
+msgstr "Imagini PNG (*.png)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:561
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:807
 msgid "Previous Match"
-msgstr ""
+msgstr "Potrivirea anterioară"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1665
 msgid "Print"
-msgstr ""
+msgstr "Tipărește"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (Ctrl+P)"
-msgstr ""
+msgstr "Tipărește documentul (Ctrl+P)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
 msgid "Print Document (⌘P)"
-msgstr ""
+msgstr "Tipărește documentul (⌘P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:363
 msgid "Published:"
-msgstr ""
+msgstr "Publicat:"
 
 #: src/atbcmder/ui/universal_viewer/epub_helpers.py:361
 msgid "Publisher:"
-msgstr ""
+msgstr "Editură:"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:711
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1442
 #: src/atbcmder/ui/universal_viewer/document_panel.py:359
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1048
 msgid "QuickLook"
-msgstr ""
+msgstr "Previzualizare rapidă"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:237
 msgid "QuickLook did not generate a preview for this file."
-msgstr ""
+msgstr "Previzualizarea rapidă nu a generat o previzualizare pentru acest fișier."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:953
 #: src/atbcmder/ui/universal_viewer/document_panel.py:665
 msgid "QuickLook fallback to built-in view: %s"
-msgstr ""
+msgstr "Previzualizarea rapidă a revenit la vizualizarea integrată: %s"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
 #: src/atbcmder/ui/universal_viewer/document_panel.py:664
 msgid "QuickLook preview failed."
-msgstr ""
+msgstr "Previzualizarea rapidă a eșuat."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:198
 msgid "QuickLook preview is only available on macOS."
-msgstr ""
+msgstr "Previzualizarea rapidă este disponibilă doar pe macOS."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:215
 msgid "QuickLook preview timed out."
-msgstr ""
+msgstr "Previzualizarea rapidă a expirat."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:507
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:802
 msgid "Reader Theme"
-msgstr ""
+msgstr "Temă de citire"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:544
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:805
 msgid "Reading Width"
-msgstr ""
+msgstr "Lățime de citire"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1661
 msgid "Rotate 90° Counter-Clockwise"
-msgstr ""
+msgstr "Rotește cu 90° în sens antiorar"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:515
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:823
 msgid "Sans-Serif"
-msgstr ""
+msgstr "Fără serife"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:503
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:817
 msgid "Sepia"
-msgstr ""
+msgstr "Sepie"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:514
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:822
 msgid "Serif"
-msgstr ""
+msgstr "Cu serife"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
 msgid "Slide %d"
-msgstr ""
+msgstr "Diapozitivul %d"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
 msgid "Slide Mode (16:9)"
-msgstr ""
+msgstr "Mod diapozitiv (16:9)"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
 msgid "Slides"
-msgstr ""
+msgstr "Diapozitive"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:589
 msgid "SmartArt"
-msgstr ""
+msgstr "SmartArt"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1534
 msgid "Sort Active Column Ascending"
-msgstr ""
+msgstr "Sortează coloana activă ascendent"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:453
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1537
 msgid "Sort Active Column Descending"
-msgstr ""
+msgstr "Sortează coloana activă descendent"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:447
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1533
 msgid "Sort A→Z"
-msgstr ""
+msgstr "Sortează A→Z"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1536
 msgid "Sort Z→A"
-msgstr ""
+msgstr "Sortează Z→A"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:513
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:821
 msgid "System Font"
-msgstr ""
+msgstr "Font de sistem"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:707
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1440
 msgid "Toggle 16:9 Single-Slide Presentation Mode"
-msgstr ""
+msgstr "Comută modul de prezentare cu un singur diapozitiv 16:9"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1525
 msgid "Toggle Between Evaluated Values and Formulas"
-msgstr ""
+msgstr "Comută între valorile calculate și formule"
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:355
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1046
 msgid "Toggle Heading Outline Sidebar"
-msgstr ""
+msgstr "Comută bara laterală cu cuprinsul titlurilor"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:700
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1437
 msgid "Toggle Slide Outline Sidebar"
-msgstr ""
+msgstr "Comută bara laterală cu structura diapozitivelor"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:714
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1443
 #: src/atbcmder/ui/universal_viewer/document_panel.py:362
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1049
 msgid "Toggle macOS QuickLook High-Fidelity Preview"
-msgstr ""
+msgstr "Comută previzualizarea rapidă macOS de înaltă fidelitate"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1199
 msgid "Unable to display embedded Keynote preview."
-msgstr ""
+msgstr "Nu se poate afișa previzualizarea Keynote încorporată."
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
 msgid "Unable to display embedded Numbers preview."
-msgstr ""
+msgstr "Nu se poate afișa previzualizarea Numbers încorporată."
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:768
 msgid "Unable to display embedded Pages preview."
-msgstr ""
+msgstr "Nu se poate afișa previzualizarea Pages încorporată."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1563
 msgid "Unable to load chapter."
-msgstr ""
+msgstr "Nu se poate încărca capitolul."
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:332
 msgid "Unable to render preview image."
-msgstr ""
+msgstr "Nu se poate reda imaginea de previzualizare."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:538
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:828
 msgid "Wide"
-msgstr ""
+msgstr "Lat"
 
 #: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:201
 msgid "macOS QuickLook (qlmanage) is not available."
-msgstr ""
+msgstr "Previzualizarea rapidă macOS (qlmanage) nu este disponibilă."
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
 #: src/atbcmder/ui/universal_viewer/document_panel.py:629
 msgid "macOS QuickLook preview is not available in this environment."
-msgstr ""
+msgstr "Previzualizarea rapidă macOS nu este disponibilă în acest mediu."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:802
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1172
 msgid "%d glyphs"
-msgstr ""
+msgstr "%d glife"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:602
 msgid "(No plain text content)"
-msgstr ""
+msgstr "(Fără conținut text simplu)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:824
 msgid ""
 "Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent"
 ": %.1f"
-msgstr ""
+msgstr "Avans: %.1f px • Limite: %.1f×%.1f px • Ascendent: %.1f • Descendent: %.1f"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:899
 msgid "Ascent / Descent / Line Gap"
-msgstr ""
+msgstr "Ascendent / Descendent / Spațiu între linii"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:901
 msgid "Bounding Box"
-msgstr ""
+msgstr "Casetă de delimitare"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:635
 msgid "Cc:"
-msgstr ""
+msgstr "Copie (Cc):"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:459
 #: src/atbcmder/ui/universal_viewer/font_panel.py:763
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1118
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1169
 msgid "Click a glyph to inspect metrics and copy"
-msgstr ""
+msgstr "Faceți clic pe o glifă pentru a inspecta metrica și a copia"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
 msgid "Code"
-msgstr ""
+msgstr "Cod"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:880
 msgid "Collection Faces"
-msgstr ""
+msgstr "Fonturi în colecție"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:869
 msgid "Container Format"
-msgstr ""
+msgstr "Format container"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:849
 msgid "Copied: %s"
-msgstr ""
+msgstr "Copiat: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:467
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1162
 msgid "Copy Char"
-msgstr ""
+msgstr "Copiază caracterul"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:471
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1163
 msgid "Copy Codepoint"
-msgstr ""
+msgstr "Copiază punctul de cod"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:913
 msgid "Copyright"
-msgstr ""
+msgstr "Drepturi de autor"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:889
 msgid "Could not preview attachment: %s"
-msgstr ""
+msgstr "Nu s-a putut previzualiza atașamentul: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:909
 msgid "Designer"
-msgstr ""
+msgstr "Proiectant"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:335
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1140
 msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
-msgstr ""
+msgstr "Dezactivează înlocuirea automată a fonturilor sistemului (NoFontMerging) pentru a evidenția glifele lipsă"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:76
 msgid "Discretionary Ligatures (dlig)"
-msgstr ""
+msgstr "Ligaturi opționale (dlig)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:762
 #: src/atbcmder/ui/universal_viewer/email_panel.py:1003
 msgid "Email file is too large to render (%s)."
-msgstr ""
+msgstr "Fișierul de e-mail este prea mare pentru redare (%s)."
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
 msgid "Export .html"
-msgstr ""
+msgstr "Exportă .html"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
 msgid "Export .py"
-msgstr ""
+msgstr "Exportă .py"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
 msgid "Export Notebook as HTML"
-msgstr ""
+msgstr "Exportă notebook-ul ca HTML"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
 msgid "Export Notebook as Python Script"
-msgstr ""
+msgstr "Exportă notebook-ul ca script Python"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
 msgid "Export notebook as a Python script (.py)"
-msgstr ""
+msgstr "Exportă notebook-ul ca script Python (.py)"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
 msgid "Export notebook as a standalone HTML document (.html)"
-msgstr ""
+msgstr "Exportă notebook-ul ca document HTML independent (.html)"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
 msgid "Exported"
-msgstr ""
+msgstr "Exportat"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
 msgid "Failed to export notebook: %s"
-msgstr ""
+msgstr "Exportul notebook-ului a eșuat: %s"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:870
 msgid "Failed to save attachments: %s"
-msgstr ""
+msgstr "Salvarea atașamentelor a eșuat: %s"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:872
 msgid "Families"
-msgstr ""
+msgstr "Familii de fonturi"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:882
 msgid "Family"
-msgstr ""
+msgstr "Familie"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:317
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1136
 msgid "Family:"
-msgstr ""
+msgstr "Familie:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:422
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1158
 msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
-msgstr ""
+msgstr "Filtrează glifele după caracter, U+XXXX sau nume Unicode..."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:892
 msgid "Font Revision"
-msgstr ""
+msgstr "Revizie font"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1030
 msgid "Font file is too large to load (%s)."
-msgstr ""
+msgstr "Fișierul fontului este prea mare pentru încărcare (%s)."
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:272
 #: src/atbcmder/ui/universal_viewer/email_panel.py:982
 msgid "Force a light paper background for HTML emails in dark mode"
-msgstr ""
+msgstr "Forțează un fundal alb de hârtie pentru e-mailurile HTML în modul întunecat"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:886
 msgid "Full Name"
-msgstr ""
+msgstr "Nume complet"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:894
 msgid "Glyph Count"
-msgstr ""
+msgstr "Număr de glife"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:476
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1154
 msgid "Glyphs"
-msgstr ""
+msgstr "Glife"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:253
 #: src/atbcmder/ui/universal_viewer/email_panel.py:978
 msgid "HTML"
-msgstr ""
+msgstr "HTML"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
 msgid "HTML Files (*.html *.htm)"
-msgstr ""
+msgstr "Fișiere HTML (*.html *.htm)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:80
 msgid "Kerning (kern)"
-msgstr ""
+msgstr "Crenare (kern)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:268
 #: src/atbcmder/ui/universal_viewer/email_panel.py:981
 msgid "Light Paper"
-msgstr ""
+msgstr "Hârtie deschisă"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:769
 msgid "Loading email…"
-msgstr ""
+msgstr "Se încarcă e-mailul…"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
 msgid "Loading notebook…"
-msgstr ""
+msgstr "Se încarcă notebook-ul…"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:911
 msgid "Manufacturer"
-msgstr ""
+msgstr "Producător"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:331
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1138
 msgid "No Fallback"
-msgstr ""
+msgstr "Fără înlocuire"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
 msgid "Notebook exported successfully."
-msgstr ""
+msgstr "Notebook-ul a fost exportat cu succes."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:917
 msgid "OpenType Tables"
-msgstr ""
+msgstr "Tabele OpenType"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:340
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1142
 msgid "OpenType:"
-msgstr ""
+msgstr "Funcții OpenType:"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
 msgid "Outputs"
-msgstr ""
+msgstr "Ieșiri"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:888
 msgid "PostScript Name"
-msgstr ""
+msgstr "Nume PostScript"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:691
 #: src/atbcmder/ui/universal_viewer/email_panel.py:992
 msgid "Preview attachment '%s'"
-msgstr ""
+msgstr "Previzualizează atașamentul „%s”"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
 msgid "Python Files (*.py)"
-msgstr ""
+msgstr "Fișiere Python (*.py)"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:641
 msgid "Reply-To:"
-msgstr ""
+msgstr "Răspuns către:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:386
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1150
 msgid "Reset Axes"
-msgstr ""
+msgstr "Resetează axele"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:878
 msgid "SFNT Format"
-msgstr ""
+msgstr "Format SFNT"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:858
 msgid "Save All Attachments"
-msgstr ""
+msgstr "Salvează toate atașamentele"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:300
 #: src/atbcmder/ui/universal_viewer/email_panel.py:986
 msgid "Save All..."
-msgstr ""
+msgstr "Salvează tot..."
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:697
 #: src/atbcmder/ui/universal_viewer/email_panel.py:993
 msgid "Save attachment '%s'"
-msgstr ""
+msgstr "Salvează atașamentul „%s”"
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:866
 msgid "Saved %d attachment(s) successfully."
-msgstr ""
+msgstr "S-au salvat cu succes %d atașament(e)."
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
 msgid "Show or hide code cell inputs"
-msgstr ""
+msgstr "Afișează sau ascunde intrările celulelor de cod"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
 msgid "Show or hide code cell outputs"
-msgstr ""
+msgstr "Afișează sau ascunde ieșirile celulelor de cod"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
 msgid "Show or hide the cell outline sidebar"
-msgstr ""
+msgstr "Afișează sau ascunde bara laterală cu structura celulelor"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:79
 msgid "Slashed Zero (zero)"
-msgstr ""
+msgstr "Zero tăiat (zero)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:77
 msgid "Small Caps (smcp)"
-msgstr ""
+msgstr "Majuscule mici (smcp)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:75
 msgid "Standard Ligatures (liga)"
-msgstr ""
+msgstr "Ligaturi standard (liga)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:324
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1137
 msgid "Style:"
-msgstr ""
+msgstr "Stil:"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:874
 msgid "Styles"
-msgstr ""
+msgstr "Stiluri"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:884
 msgid "Subfamily"
-msgstr ""
+msgstr "Subfamilie"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:78
 msgid "Tabular Figures (tnum)"
-msgstr ""
+msgstr "Cifre tabulare (tnum)"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:896
 msgid "Unicode Codepoints"
-msgstr ""
+msgstr "Puncte de cod Unicode"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:898
 msgid "Units per EM"
-msgstr ""
+msgstr "Unități per EM"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:810
 msgid "Unnamed"
-msgstr ""
+msgstr "Fără nume"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:383
 #: src/atbcmder/ui/universal_viewer/font_panel.py:907
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1149
 msgid "Variable Axes"
-msgstr ""
+msgstr "Axe variabile"
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1032
 msgid ""
 "WOFF2 preview requires optional 'fonttools' and 'brotli' package"
 "s (pip install fonttools brotli)."
-msgstr ""
+msgstr "Previzualizarea WOFF2 necesită pachetele opționale „fonttools” și „brotli” (pip install fonttools brotli)."
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:410
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
-msgstr ""
+msgstr "Cascadă dimensiuni"

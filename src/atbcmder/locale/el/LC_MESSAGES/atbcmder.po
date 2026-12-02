@@ -226,8 +226,9 @@ msgstr "&Εξαγωγή διαμόρφωσης..."
 msgid "&Extract Files..."
 msgstr "Εξαγωγή Αρχείων..."
 
-#~ msgid "&File"
-#~ msgstr "Αρχείο"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "Αρχείο"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -415,8 +416,9 @@ msgstr "&Αναίρεση"
 msgid "&Verify Checksum..."
 msgstr "Επιβεβαίωση αθροίσματος ελέγχου..."
 
-#~ msgid "&View"
-#~ msgstr "Προβολή"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "Προβολή"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -514,10 +516,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (μονάδα ZIP)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10 ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10 ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7965,10 +7965,8 @@ msgstr "Επόμενο Βήμα"
 msgid "Next Track"
 msgstr "Επόμενο κομμάτι"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "Επόμενο βίντεο (Ν)"
+#~ msgid "Next Video (N)"
+#~ msgstr "Επόμενο βίντεο (Ν)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -9138,10 +9136,8 @@ msgstr "Αναπαραγωγή / Παύση (Διάστημα)"
 msgid "Play Wave File"
 msgstr "Αναπαραγωγή αρχείου Wave"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "Παίξτε στο παρασκήνιο"
+#~ msgid "Play in background"
+#~ msgstr "Παίξτε στο παρασκήνιο"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -9321,10 +9317,8 @@ msgstr "Προηγούμενη Διαφάνεια"
 msgid "Previous Track"
 msgstr "Προηγούμενο κομμάτι"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "Προηγούμενο βίντεο (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "Προηγούμενο βίντεο (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -12360,10 +12354,8 @@ msgstr "Γράψτε τη συμβολοσειρά σε αρχείο"
 msgid "Subject:"
 msgstr "Θέμα:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "Υπότιτλοι"
+#~ msgid "Subtitles"
+#~ msgstr "Υπότιτλοι"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "Υπότιτλοι (*.srt *.vtt)"
@@ -14491,10 +14483,8 @@ msgstr "⌘T (νέα καρτέλα), ⌘W (κλείσιμο καρτέλας), 
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (συσκευασία), ⌥F9 (εκχύλισμα)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10 δευτ"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10 δευτ"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16995,3 +16985,113 @@ msgstr "Υπολογισμός αθροισμάτων ελέγχου"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Άνοιγμα αυτού του αρχείου στον επεξεργαστή (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Μετάβαση"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Προεπισκόπηση (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Επιστροφή στην πλήρη προεπισκόπηση (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "Για την ασφάλειά σας αυτός ο σύνδεσμος δεν άνοιξε:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "Ο σύνδεσμος αποκλείστηκε"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "Άνοιγμα τοπικού αρχείου;"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "Αυτό το έγγραφο παραπέμπει σε αρχείο στο Mac σας:\n%s\n\nΝα ανοίξει με την προεπιλεγμένη εφαρμογή;"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[Μη έγκυρα δεδομένα εικόνας]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s (Διάστημα)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "Αδυναμία αναπαραγωγής «%s»: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "Το αρχείο δεν βρέθηκε"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "Επόμενο βίντεο (Page Down)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "Άνοιγμα στο πρόγραμμα αναπαραγωγής συστήματος"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "Αναπαραγωγή στο παρασκήνιο (Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "Ταχύτητα αναπαραγωγής"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "Προηγούμενο βίντεο (Page Up)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "Επανάληψη: όλα"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "Επανάληψη: όχι"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "Επανάληψη: ένα"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "Τυχαία σειρά"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "Δεν είναι δυνατή η αναπαραγωγή αυτού του αρχείου: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "Ένταση (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Το βιβλίο εργασίας είναι πολύ μεγάλο για προεπισκόπηση (%.0f MB· όριο %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Άνοιξε ως στιγμιότυπο μόνο για ανάγνωση: η βάση χρησιμοποιεί καταγραφή προεγγραφής σε φάκελο χωρίς δικαίωμα εγγραφής, οπότε δεν εμφανίζονται αλλαγές που δεν έχουν ενσωματωθεί."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Ανάγνωση αρχείου…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Εμφανίζονται μόνο οι πρώτες %d εγγραφές."

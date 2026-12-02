@@ -224,8 +224,9 @@ msgstr "&Exportovať konfiguráciu..."
 msgid "&Extract Files..."
 msgstr "Rozbaliť súbory..."
 
-#~ msgid "&File"
-#~ msgstr "&Súbor"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Súbor"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -398,8 +399,9 @@ msgstr "&Späť"
 msgid "&Verify Checksum..."
 msgstr "Overiť kontrolný súčet..."
 
-#~ msgid "&View"
-#~ msgstr "&Zobrazenie"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Zobrazenie"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -494,10 +496,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (disk ZIP)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10 s ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10 s ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7865,10 +7865,8 @@ msgstr "Ďalší krok"
 msgid "Next Track"
 msgstr "Ďalšia skladba"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "Ďalšie video (N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "Ďalšie video (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -9029,10 +9027,8 @@ msgstr "Prehrať / Pozastaviť (medzerník)"
 msgid "Play Wave File"
 msgstr "Prehrať súbor Wave"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "Hrať na pozadí"
+#~ msgid "Play in background"
+#~ msgstr "Hrať na pozadí"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -9210,10 +9206,8 @@ msgstr "Predchádzajúca snímka"
 msgid "Previous Track"
 msgstr "Predchádzajúca skladba"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "Predchádzajúce video (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "Predchádzajúce video (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -12219,10 +12213,8 @@ msgstr "Napíšte reťazec do súboru"
 msgid "Subject:"
 msgstr "Predmet:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "titulky"
+#~ msgid "Subtitles"
+#~ msgstr "titulky"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "Titulky (*.srt *.vtt)"
@@ -14320,10 +14312,8 @@ msgstr "⌘T (nová karta), ⌘W (zatvoriť kartu), ⌃Tab (ďalšia karta)"
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (balenie), ⌥F9 (extrakt)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10 s"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10 s"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16818,3 +16808,113 @@ msgstr "Vypočítať kontrolné súčty"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Otvoriť súbor v editore (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Prejsť"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Náhľad (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Späť na formátovaný náhľad (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "Z bezpečnostných dôvodov sa tento odkaz neotvoril:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "Odkaz zablokovaný"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "Otvoriť miestny súbor?"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "Tento dokument odkazuje na súbor vo vašom Macu:\n%s\n\nOtvoriť ho v predvolenej aplikácii?"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[Neplatné obrazové údaje]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s (medzerník)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "Nedá sa prehrať „%s“: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "Súbor sa nenašiel"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "Ďalšie video (Page Down)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "Otvoriť v systémovom prehrávači"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "Prehrávať na pozadí (Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "Rýchlosť prehrávania"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "Predchádzajúce video (Page Up)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "Opakovať: všetko"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "Opakovať: vypnuté"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "Opakovať: jednu"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "Náhodne"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "Tento súbor sa nedá prehrať: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "Hlasitosť (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Zošit je na náhľad príliš veľký (%.0f MB; limit %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Otvorené ako snímka len na čítanie: databáza používa zápis vopred v priečinku, do ktorého nemôžete zapisovať, preto sa nezapísané zmeny nezobrazia."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Čítanie archívu…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Zobrazuje sa len prvých %d položiek."

@@ -4,7 +4,6 @@ spreadsheet, sqlite, archive, font, tail watcher, and dialog P1 fixes.
 from __future__ import annotations
 
 import gzip
-import inspect
 import json
 import os
 import sqlite3
@@ -17,7 +16,6 @@ from PySide6.QtCore import QEvent, QThread, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QApplication
 
-import atbcmder.ui.universal_viewer.archive_panel as archive_panel_mod
 from atbcmder.core.i18n import change_language, safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from tests.viewer._palettes import create_dark_palette, create_light_palette
@@ -32,7 +30,7 @@ from atbcmder.ui.universal_viewer.spreadsheet_panel import (
     SpreadsheetPanel,
     VirtualSpreadsheetModel,
 )
-from atbcmder.ui.universal_viewer.sqlite_panel import SqlitePanel, _iter_search_cells
+from atbcmder.ui.universal_viewer.sqlite_panel import SqlitePanel
 from atbcmder.ui.universal_viewer.tail_watcher import FileTailWatcher
 from atbcmder.ui.universal_viewer.text_panel import FileLoaderWorker, TextPanel
 
@@ -131,7 +129,8 @@ def test_p1_119_archive_driver_delegation_and_fifo_guard(
         def close(self) -> None:
             closed.append(True)
 
-    monkeypatch.setattr(archive_panel_mod, "get_driver", lambda _p: _FakeDriver)
+    from atbcmder.ui.universal_viewer import archive_listing
+    monkeypatch.setattr(archive_listing, "get_driver", lambda _p: _FakeDriver)
 
     custom_arc = tmp_path / "sample.cab"
     custom_arc.write_bytes(b"custom")
@@ -445,6 +444,10 @@ def test_p1_126_markdown_panel_macos_label_dark_css_links_and_fifo(
 
         opened_urls: list[QUrl] = []
         monkeypatch.setattr(QDesktopServices, "openUrl", lambda u: opened_urls.append(u) or True)
+        # Local files are only handed to the OS after an explicit confirmation.
+        from PySide6.QtWidgets import QMessageBox
+        monkeypatch.setattr(QMessageBox, "question",
+                            lambda *a, **k: QMessageBox.StandardButton.Open)
 
         panel._on_browser_anchor_clicked(QUrl("docs/guide.txt"))
         assert len(opened_urls) == 1
@@ -542,8 +545,6 @@ def test_p1_135_spreadsheet_surfaces_iterator_errors_and_searches_unloaded_rows(
 def test_p1_136_sqlite_lazy_search_and_retranslate_ui(
     tmp_path: Path, qapp: QApplication
 ) -> None:
-    assert inspect.isgeneratorfunction(_iter_search_cells)
-
     db_path = tmp_path / "sample.db"
     conn = sqlite3.connect(str(db_path))
     conn.execute("CREATE TABLE items (id INT, label TEXT)")

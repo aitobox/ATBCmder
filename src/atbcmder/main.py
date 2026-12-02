@@ -262,17 +262,9 @@ def main() -> None:
             logger.debug("Failed to inspect config for webengine setting: %s", exc)
 
     if enable_webengine:
-        try:
-            from PySide6.QtWebEngineCore import QWebEngineUrlScheme
-            _epub_scheme = QWebEngineUrlScheme(b"epub")
-            _epub_scheme.setFlags(
-                QWebEngineUrlScheme.Flag.SecureScheme
-                | QWebEngineUrlScheme.Flag.LocalScheme
-                | QWebEngineUrlScheme.Flag.LocalAccessAllowed
-            )
-            QWebEngineUrlScheme.registerScheme(_epub_scheme)
-        except ImportError:
-            pass  # PySide6-WebEngine not installed — EPUB viewer will show install hint
+        # Must happen before QApplication exists; no-op without PySide6-WebEngine.
+        from .ui.universal_viewer.epub_scheme import register_epub_url_scheme
+        register_epub_url_scheme(force=True)
 
     app = QApplication(sys.argv)
     from .utils.qmessagebox_patch import apply_native_dialog_style

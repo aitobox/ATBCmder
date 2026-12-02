@@ -226,8 +226,9 @@ msgstr "&Izvozi konfiguracijo ..."
 msgid "&Extract Files..."
 msgstr "Odpa&kiraj datoteke ..."
 
-#~ msgid "&File"
-#~ msgstr "&Datoteka"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Datoteka"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -415,8 +416,9 @@ msgstr "&Razveljavi"
 msgid "&Verify Checksum..."
 msgstr "Preveri nadzo&rne vsote ..."
 
-#~ msgid "&View"
-#~ msgstr "&Pogled"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Pogled"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -514,10 +516,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (pogon ZIP)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10 s ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10 s ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7878,10 +7878,8 @@ msgstr "Naslednji korak"
 msgid "Next Track"
 msgstr "Naslednja skladba"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "Naslednji video (N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "Naslednji video (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -9038,10 +9036,8 @@ msgstr "Predvajaj/pavza (presledek)"
 msgid "Play Wave File"
 msgstr "Predvajaj datoteko Wave"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "Igrajte v ozadju"
+#~ msgid "Play in background"
+#~ msgstr "Igrajte v ozadju"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -9217,10 +9213,8 @@ msgstr "Prejšnji diapozitiv"
 msgid "Previous Track"
 msgstr "Prejšnja skladba"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "Prejšnji video (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "Prejšnji video (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -12217,10 +12211,8 @@ msgstr "Zapišite niz v datoteko"
 msgid "Subject:"
 msgstr "Zadeva:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "Podnapisi"
+#~ msgid "Subtitles"
+#~ msgstr "Podnapisi"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "Podnapisi (*.srt *.vtt)"
@@ -14310,10 +14302,8 @@ msgstr "⌘T (nov zavihek), ⌘W (zapri zavihek), ⌃Tab (naslednji zavihek)"
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (paket), ⌥F9 (izvleček)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10s"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10s"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16801,3 +16791,113 @@ msgstr "Izračunaj kontrolne vsote"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Odpri datoteko v urejevalniku (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Pojdi"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Predogled (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Nazaj na oblikovani predogled (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "Zaradi vaše varnosti ta povezava ni bila odprta:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "Povezava blokirana"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "Odprem lokalno datoteko?"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "Ta dokument se povezuje na datoteko v vašem Macu:\n%s\n\nJo odprem s privzeto aplikacijo?"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[Neveljavni podatki slike]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s (preslednica)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "»%s« ni mogoče predvajati: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "Datoteke ni mogoče najti"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "Naslednji video (Page Down)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "Odpri v sistemskem predvajalniku"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "Predvajaj v ozadju (Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "Hitrost predvajanja"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "Prejšnji video (Page Up)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "Ponavljanje: vse"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "Ponavljanje: izklopljeno"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "Ponavljanje: ena"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "Naključno"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "Te datoteke ni mogoče predvajati: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "Glasnost (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Delovni zvezek je prevelik za predogled (%.0f MB; omejitev %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Odprto kot posnetek samo za branje: zbirka uporablja dnevnik vnaprejšnjega pisanja v mapi, kamor ne morete pisati, zato neprenesenih sprememb ni videti."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Branje arhiva …"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Prikazanih je le prvih %d vnosov."

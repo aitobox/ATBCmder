@@ -32,7 +32,7 @@ from ...utils.encoding_utils import (
     trim_incomplete_multibyte_tail,
 )
 from ...utils.qt_utils import retire_cancelled_thread
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
 from .search_bar import ViewerSearchBar
@@ -333,6 +333,8 @@ class TextPanel(BaseViewerPanel):
     SUPPORTED_EXTENSIONS: frozenset[str] = PLAIN_TEXT_EXTENSIONS
     MAX_HIGHLIGHT_MATCHES: int = 1000
     MAX_SEARCH_MATCHES: int = 100_000
+
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -667,6 +669,7 @@ class TextPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Release background threads, stop tail watcher, and clear buffer."""
+        super().cleanup()
         self._load_generation += 1
         self._stream_timer.stop()
         self._disconnect_theme_signal()
@@ -830,6 +833,9 @@ class TextPanel(BaseViewerPanel):
         """Reset code viewer font size to default."""
         self.code_viewer.zoom_reset()
 
+    def reset_zoom(self) -> None:
+        self.zoom_reset()
+
     def retranslate_ui(self) -> None:
         """Re-apply localized strings to child widgets."""
         self.prev_btn.setText(tr("⏪ Prev 1MB"))
@@ -891,6 +897,7 @@ class TextPanel(BaseViewerPanel):
         is_regex = self.search_bar.is_regex
 
         matches: list[tuple[int, int]] = []
+        regex_error = ""
         try:
             if is_regex:
                 flags = 0 if case_sensitive else re.IGNORECASE
@@ -914,13 +921,18 @@ class TextPanel(BaseViewerPanel):
                 matches.append((u16_start, u16_len))
                 if len(matches) >= self.MAX_SEARCH_MATCHES:
                     break
-        except re.error:
+        except re.error as exc:
             matches = []
+            regex_error = str(exc)
 
         self._search_matches = matches
         total_count = len(matches)
 
-        if total_count == 0:
+        if regex_error:
+            self._current_match_index = -1
+            self.search_bar.set_match_info(0, 0)
+            self.search_bar.set_regex_error(regex_error)
+        elif total_count == 0:
             self._current_match_index = -1
             self.search_bar.set_match_info(0, 0)
             if not self._stream_eof and self._file_size > 0:

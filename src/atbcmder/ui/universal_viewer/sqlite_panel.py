@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import sqlite3
 import stat
 import threading
-import urllib.request
 import warnings
 from typing import Any, Iterator, Optional, Sequence
 
@@ -32,8 +32,10 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .search_bar import ViewerSearchBar
+from .document_search import compile_query
+from .sqlite_readonly import open_read_only
 from .spreadsheet_panel import VirtualSpreadsheetModel
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -54,10 +56,52 @@ ROW_COUNT_PENDING = -2  # still being counted in the background
 
 
 def _open_read_only(filepath: str) -> sqlite3.Connection:
-    """Open *filepath* read-only (no lock contention with writers)."""
-    abs_path = os.path.abspath(filepath)
-    uri_path = f"file:{urllib.request.pathname2url(abs_path)}?mode=ro"
-    return sqlite3.connect(uri_path, uri=True, check_same_thread=False)
+    """Open *filepath* read-only (see sqlite_readonly for the guarantees)."""
+    return open_read_only(filepath).connection
+
+
+class _TableLoadSignals(QObject):
+    loaded = Signal(int, object)  # (generation, _TableLoadResult)
+    failed = Signal(int, str)
+
+
+class _TableLoadResult:
+    __slots__ = ("conn", "cursor", "headers", "first_rows")
+
+    def __init__(self, conn: sqlite3.Connection, cursor: sqlite3.Cursor,
+                 headers: list[str], first_rows: list[tuple]) -> None:
+        self.conn = conn
+        self.cursor = cursor
+        self.headers = headers
+        self.first_rows = first_rows
+
+
+class _TableLoadRunnable(QRunnable):
+    """Runs ``SELECT *`` and the first batch on a pool thread with its own connection."""
+
+    def __init__(self, filepath: str, table: str, generation: int, batch: int) -> None:
+        super().__init__()
+        self.signals = _TableLoadSignals()
+        self._filepath = filepath
+        self._table = table
+        self._generation = generation
+        self._batch = batch
+
+    def run(self) -> None:
+        conn: Optional[sqlite3.Connection] = None
+        try:
+            conn = open_read_only(self._filepath).connection
+            cur = conn.cursor()
+            escaped = self._table.replace('"', '""')
+            cur.execute(f'SELECT * FROM "{escaped}"')
+            headers = [d[0] for d in cur.description] if cur.description else []
+            rows = cur.fetchmany(self._batch)
+        except sqlite3.Error as exc:
+            if conn is not None:
+                conn.close()
+            self.signals.failed.emit(self._generation, str(exc))
+            return
+        self.signals.loaded.emit(self._generation, _TableLoadResult(conn, cur, headers, rows))
 
 
 class _RowCountSignals(QObject):
@@ -130,45 +174,15 @@ def _object_item_text(obj_type: str, name: str, count: int) -> str:
     return f"{type_tag} {name}{count_str}"
 
 
-def _iter_search_cells(
-    rows: int,
-    cols: int,
-    start_row: int,
-    start_col: int,
-    forward: bool,
-) -> Iterator[tuple[int, int]]:
-    """Lazily yield ``(row, col)`` cell coordinates in wrap-around search order."""
-    if rows <= 0 or cols <= 0:
-        return
-
-    if forward:
-        for c in range(max(0, start_col + 1), cols):
-            yield (start_row, c)
-        for r in range(start_row + 1, rows):
-            for c in range(cols):
-                yield (r, c)
-        for r in range(start_row):
-            for c in range(cols):
-                yield (r, c)
-        for c in range(0, min(max(0, start_col + 1), cols)):
-            yield (start_row, c)
-    else:
-        for c in range(start_col - 1, -1, -1):
-            yield (start_row, c)
-        for r in range(start_row - 1, -1, -1):
-            for c in range(cols - 1, -1, -1):
-                yield (r, c)
-        for r in range(rows - 1, start_row, -1):
-            for c in range(cols - 1, -1, -1):
-                yield (r, c)
-        for c in range(cols - 1, max(-1, start_col - 1), -1):
-            yield (start_row, c)
-
-
 class SqlitePanel(BaseViewerPanel):
     """Panel providing structured schema and data view for SQLite database files."""
 
     SUPPORTED_EXTENSIONS = frozenset({".sqlite", ".sqlite3", ".db"})
+
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS
+
+    #: Databases larger than this query tables on a pool thread.
+    ASYNC_TABLE_LOAD_SIZE: int = 8 * 1024 * 1024
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -181,6 +195,10 @@ class SqlitePanel(BaseViewerPanel):
         self._all_objects: list[tuple[str, str, int, str]] = []  # (type, name, row_count, ddl)
         self._count_generation = 0
         self._count_job: Optional[_RowCountRunnable] = None
+        self._snapshot_mode: bool = False
+        self._table_generation: int = 0
+        self._table_conn: Optional[sqlite3.Connection] = None
+        self._table_jobs: dict[int, QObject] = {}
         self._updating_theme: bool = False
         self._theme_connected: bool = False
 
@@ -261,6 +279,15 @@ class SqlitePanel(BaseViewerPanel):
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
         main_layout.addWidget(self.error_banner)
+
+        # Read-only snapshot notice (kept apart from transient errors)
+        self.notice_label = QLabel(self)
+        self.notice_label.setObjectName("SqliteNotice")
+        self.notice_label.setWordWrap(True)
+        self.notice_label.setContentsMargins(*insets("lg", "xs"))
+        self.notice_label.setStyleSheet("QLabel#SqliteNotice { background: rgba(10, 132, 255, 0.12); }")
+        self.notice_label.hide()
+        main_layout.addWidget(self.notice_label)
 
         # 2. Main horizontal splitter
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
@@ -357,6 +384,9 @@ class SqlitePanel(BaseViewerPanel):
         self.search_bar.find_prev_requested.connect(
             lambda: self._find_text(self.search_bar.search_input.text(), forward=False)
         )
+        self.search_bar.options_changed.connect(
+            lambda *_: self._find_text(self.search_bar.search_input.text(), forward=True)
+        )
         self.search_bar.closed.connect(self._on_search_closed)
 
         # Keyboard shortcuts
@@ -371,45 +401,54 @@ class SqlitePanel(BaseViewerPanel):
         self.search_bar.hide()
         self.table_view.setFocus()
 
+    #: Upper bound of cells scanned per search so huge result sets stay responsive.
+    MAX_SEARCH_CELLS = 500_000
+
     def _find_text(self, text: str, forward: bool = True) -> None:
-        if not text:
+        """Find *text* in the loaded rows, honouring the search options; wraps around."""
+        model = self.table_view.model()
+        if not text or not model:
             self.search_bar.set_match_info(0, 0)
             return
-
-        model = self.table_view.model()
-        if not model:
+        try:
+            pattern = compile_query(text, case_sensitive=self.search_bar.case_sensitive,
+                                    whole_word=self.search_bar.whole_word,
+                                    is_regex=self.search_bar.is_regex)
+        except re.error as exc:
             self.search_bar.set_match_info(0, 0)
+            self.search_bar.set_regex_error(str(exc))
             return
 
         rows = model.rowCount()
         cols = model.columnCount()
-        if rows == 0 or cols == 0:
+        matches: list[tuple[int, int]] = []
+        scanned = 0
+        for r in range(rows):
+            for c in range(cols):
+                value = model.data(model.index(r, c), Qt.ItemDataRole.DisplayRole)
+                if value is not None and pattern.search(str(value)):
+                    matches.append((r, c))
+            scanned += cols
+            if scanned >= self.MAX_SEARCH_CELLS:
+                break
+        if not matches:
             self.search_bar.set_match_info(0, 0)
             return
 
         current_idx = self.table_view.currentIndex()
-        if current_idx.isValid():
-            start_row = max(0, min(current_idx.row(), rows - 1))
-            start_col = max(0, min(current_idx.column(), cols - 1))
+        current = (current_idx.row(), current_idx.column()) if current_idx.isValid() else None
+        if current is None:
+            pos = 0 if forward else len(matches) - 1
+        elif forward:
+            pos = next((k for k, m in enumerate(matches) if m > current), 0)
         else:
-            start_row = 0
-            start_col = -1 if forward else 0
-
-        query = text.lower()
-        found = False
-
-        for r, c in _iter_search_cells(rows, cols, start_row, start_col, forward):
-            val = str(model.data(model.index(r, c), Qt.ItemDataRole.DisplayRole) or "").lower()
-            if query in val:
-                idx = model.index(r, c)
-                self.table_view.setCurrentIndex(idx)
-                self.table_view.scrollTo(idx)
-                self.search_bar.set_match_info(1, 1)
-                found = True
-                break
-
-        if not found:
-            self.search_bar.set_match_info(0, 0)
+            pos = next((k for k in range(len(matches) - 1, -1, -1) if matches[k] < current),
+                       len(matches) - 1)
+        r, c = matches[pos]
+        idx = model.index(r, c)
+        self.table_view.setCurrentIndex(idx)
+        self.table_view.scrollTo(idx)
+        self.search_bar.set_match_info(pos + 1, len(matches))
 
     def copy_selection_to_clipboard(self) -> None:
         """Copy selected table cells to clipboard as Tab-Separated Values (TSV)."""
@@ -530,7 +569,10 @@ class SqlitePanel(BaseViewerPanel):
 
         try:
             # Open read-only to avoid lock contention
-            self._conn = _open_read_only(filepath)
+            opened = open_read_only(filepath)
+            self._conn = opened.connection
+            self._snapshot_mode = opened.snapshot
+            self._update_notice()
 
             cur = self._conn.cursor()
             cur.execute(
@@ -637,10 +679,21 @@ class SqlitePanel(BaseViewerPanel):
         table_name = item.data(Qt.ItemDataRole.UserRole)
         self._switch_to_table(table_name)
 
+    def _update_notice(self) -> None:
+        if self._snapshot_mode:
+            self.notice_label.setText(tr(
+                "Opened as a read-only snapshot: this database uses write-ahead logging in a "
+                "folder you cannot write to, so changes not yet checkpointed are not shown."))
+            self.notice_label.show()
+        else:
+            self.notice_label.hide()
+
     def _switch_to_table(self, table_name: str) -> None:
         if not self._conn or not table_name:
             return
 
+        # A failure on the previous table must not linger over this one.
+        self.error_banner.hide()
         self._no_data_state = False
         self._current_table = table_name
 
@@ -656,17 +709,74 @@ class SqlitePanel(BaseViewerPanel):
 
         self._set_model(None)
         self._close_active_cursor()
+        self._table_generation += 1
+
+        if self._load_tables_in_background():
+            self._start_table_job(table_name)
+            return
 
         try:
             cur = self._conn.cursor()
             escaped_name = table_name.replace('"', '""')
             cur.execute(f'SELECT * FROM "{escaped_name}"')
-            self._active_cursor = cur
-
             headers = [desc[0] for desc in cur.description] if cur.description else []
+            self._show_table_rows(cur, headers, [])
+        except Exception as e:
+            _log.warning("Failed to query table %s: %s", table_name, e)
+            self._show_error(safe_tr("Error loading table data: %s", str(e)))
+            self._load_empty_table()
 
+    def _load_tables_in_background(self) -> bool:
+        try:
+            return os.path.getsize(self.filepath) > self.ASYNC_TABLE_LOAD_SIZE
+        except OSError:  # Unknown size: query synchronously as before.
+            return False
+
+    def _start_table_job(self, table_name: str) -> None:
+        generation = self._table_generation
+        job = _TableLoadRunnable(self.filepath, table_name, generation, 500)
+        job.signals.loaded.connect(self._on_table_loaded, Qt.ConnectionType.QueuedConnection)
+        job.signals.failed.connect(self._on_table_failed, Qt.ConnectionType.QueuedConnection)
+        self._table_jobs[generation] = job.signals
+        self.row_count_label.setText(tr("Loading…"))
+        QThreadPool.globalInstance().start(job)
+
+    def _on_table_loaded(self, generation: int, result: object) -> None:
+        self._table_jobs.pop(generation, None)
+        if not isinstance(result, _TableLoadResult):
+            return
+        if generation != self._table_generation or self._conn is None:
+            result.conn.close()  # superseded: drop the stale reader
+            return
+        self._close_table_conn()
+        self._table_conn = result.conn
+        obj_meta = next((m for m in self._all_objects if m[1] == self._current_table), None)
+        self._set_row_count_label(obj_meta[2] if obj_meta else -1)
+        self._show_table_rows(result.cursor, result.headers, result.first_rows)
+
+    def _on_table_failed(self, generation: int, message: str) -> None:
+        self._table_jobs.pop(generation, None)
+        if generation != self._table_generation:
+            return
+        self._show_error(safe_tr("Error loading table data: %s", message))
+        self._load_empty_table()
+
+    def _close_table_conn(self) -> None:
+        conn = self._table_conn
+        self._table_conn = None
+        if conn is not None:
+            try:
+                conn.close()
+            except sqlite3.Error:
+                pass
+
+    def _show_table_rows(self, cur: sqlite3.Cursor, headers: list[str], first_rows: list[tuple]) -> None:
+        self._active_cursor = cur
+        try:
             def row_generator() -> Iterator[list[str]]:
                 try:
+                    for row in first_rows:
+                        yield [_format_cell_value(cell) for cell in row]
                     while True:
                         batch = cur.fetchmany(500)
                         if not batch:
@@ -696,7 +806,7 @@ class SqlitePanel(BaseViewerPanel):
                     self.table_view.setColumnWidth(c, 300)
 
         except Exception as e:
-            _log.warning("Failed to query table %s: %s", table_name, e)
+            _log.warning("Failed to show table %s: %s", self._current_table, e)
             self._show_error(safe_tr("Error loading table data: %s", str(e)))
             self._load_empty_table()
 
@@ -736,8 +846,10 @@ class SqlitePanel(BaseViewerPanel):
     def _release_data_source(self) -> None:
         """Release readers before their connection without resetting user filters."""
         self._cancel_row_counts()
+        self._table_generation += 1
         self._set_model(None)
         self._close_active_cursor()
+        self._close_table_conn()
         connection = self._conn
         self._conn = None
         if connection is not None:
@@ -748,11 +860,14 @@ class SqlitePanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Close readers and release all rows before resetting the panel UI."""
+        super().cleanup()
         self._disconnect_theme_signal()
         self._release_data_source()
         self._all_objects.clear()
         self._current_table = None
         self._no_data_state = False
+        self._snapshot_mode = False
+        self.notice_label.hide()
         self.table_list.clear()
         self.ddl_edit.clear()
         self.filter_edit.clear()

@@ -2,11 +2,15 @@ from __future__ import annotations
 
 import logging
 import os
+import random
 import stat
 import warnings
+from collections import OrderedDict
 
-from PySide6.QtCore import QEvent, QModelIndex, QThread, QUrl, Qt, Signal
-from PySide6.QtGui import QCloseEvent, QFont, QKeySequence, QPixmap, QShortcut
+from PySide6.QtCore import QEvent, QModelIndex, QRectF, QThread, QUrl, Qt, Signal
+from PySide6.QtGui import (
+    QCloseEvent, QFont, QKeyEvent, QKeySequence, QPainter, QPainterPath, QPixmap, QShortcut,
+)
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -15,16 +19,18 @@ from PySide6.QtWidgets import (
     QLabel,
     QListWidget,
     QListWidgetItem,
+    QMenu,
     QPushButton,
     QSlider,
     QVBoxLayout,
     QWidget,
 )
 
-from atbcmder.core.i18n import on_language_changed, tr
+from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import insets, space
 from atbcmder.utils.qt_utils import retire_cancelled_thread
+from atbcmder.ui.universal_viewer.video_osd_overlay import JumpSlider, format_speed, format_time_ms
 
 try:
     import shiboken6
@@ -157,25 +163,79 @@ class _AudioMetadataWorker(QThread):
             self.metadata_ready.emit(path, meta)
 
 
-class JumpSlider(QSlider):
-    def mousePressEvent(self, ev) -> None:
-        super().mousePressEvent(ev)
-        if ev.button() == Qt.MouseButton.LeftButton and self.width() > 0:
-            val = self.minimum() + ((self.maximum() - self.minimum()) * ev.position().x()) / self.width()
-            self.setValue(int(val))
-            self.sliderMoved.emit(self.value())
+class _MetadataCache(OrderedDict):
+    """LRU cache of track metadata bounded by entry count and cover-art bytes.
+
+    Evicted tracks are simply re-read by the background worker when they are
+    shown again, so the playlist never grows the process without limit.
+    """
+
+    MAX_ENTRIES = 500
+    MAX_ART_BYTES = 48 * 1024 * 1024
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.art_bytes = 0
+
+    def get(self, key, default=None):
+        if key in self:
+            self.move_to_end(key)
+            return super().__getitem__(key)
+        return default
+
+    def __setitem__(self, key, value) -> None:
+        if key in self:
+            self.art_bytes -= len(super().__getitem__(key)[3] or b"")
+        super().__setitem__(key, value)
+        self.move_to_end(key)
+        self.art_bytes += len(value[3] or b"")
+        while len(self) > 1 and (len(self) > self.MAX_ENTRIES or self.art_bytes > self.MAX_ART_BYTES):
+            _old_key, old = self.popitem(last=False)
+            self.art_bytes -= len(old[3] or b"")
+
+
+REPEAT_OFF = "off"
+REPEAT_ALL = "all"
+REPEAT_ONE = "one"
+PLAYBACK_RATES: tuple[float, ...] = (0.5, 0.75, 1.0, 1.25, 1.5, 2.0)
+SEEK_STEP_MS = 5000
+COVER_SIZE = 250
+
+
+def _rounded_cover(source: QPixmap, size: int, dpr: float) -> QPixmap:
+    """Cover art cropped to a square, rendered at device pixels, with rounded corners."""
+    dpr = max(1.0, dpr)
+    px = int(size * dpr)
+    scaled = source.scaled(px, px, Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                           Qt.TransformationMode.SmoothTransformation)
+    out = QPixmap(px, px)
+    out.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(out)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    path = QPainterPath()
+    path.addRoundedRect(QRectF(0, 0, px, px), 15 * dpr, 15 * dpr)
+    painter.setClipPath(path)
+    painter.drawPixmap(int((px - scaled.width()) / 2), int((px - scaled.height()) / 2), scaled)
+    painter.end()
+    out.setDevicePixelRatio(dpr)
+    return out
 
 
 class AudioPlayerDialog(QDialog):
     background_requested = Signal()
     track_changed = Signal(str)
+    #: Emitted with the path whose title/artist became known (cached).
+    metadata_updated = Signal(str)
 
     def __init__(self, filepaths: list[str], current_index: int = 0, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.filepaths: list[str] = list(filepaths)
         self.current_index: int = current_index
-        self._metadata_cache: dict[str, RawAudioMetadata] = {}
+        self._metadata_cache: _MetadataCache = _MetadataCache()
+        self.repeat_mode: str = REPEAT_ALL
+        self.shuffle: bool = False
+        self._rate_index: int = PLAYBACK_RATES.index(1.0)
         self._metadata_worker: _AudioMetadataWorker | None = None
         self._current_filepath: str | None = None
         self._has_cover_art: bool = False
@@ -223,26 +283,48 @@ class AudioPlayerDialog(QDialog):
         progress_layout = QHBoxLayout()
         self.time_current_label = QLabel("00:00")
         self.progress_slider = JumpSlider(Qt.Orientation.Horizontal)
+        self.progress_slider.setRange(0, 0)
         self.time_total_label = QLabel("00:00")
         progress_layout.addWidget(self.time_current_label)
         progress_layout.addWidget(self.progress_slider)
         progress_layout.addWidget(self.time_total_label)
 
+        # Error line (unplayable / missing file)
+        self.error_label = QLabel("")
+        self.error_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.error_label.setWordWrap(True)
+        self.error_label.setStyleSheet("color: #FF3B30;")
+        self.error_label.hide()
+
         # Buttons
         controls_layout = QHBoxLayout()
-        self.prev_btn = QPushButton("⏮")
-        self.prev_btn.setToolTip(tr("Previous Track"))
-        self.play_btn = QPushButton("⏸")
-        self.play_btn.setToolTip(tr("Play / Pause"))
-        self.next_btn = QPushButton("⏭")
-        self.next_btn.setToolTip(tr("Next Track"))
+        self.shuffle_btn = self._icon_button("shuffle", checkable=True)
+        self.prev_btn = self._icon_button("skip-back")
+        self.play_btn = self._icon_button("pause")
+        self.next_btn = self._icon_button("skip-forward")
+        self.repeat_btn = self._icon_button("repeat")
+        self.speed_btn = QPushButton(format_speed(1.0))
+        speed_menu = QMenu(self.speed_btn)
+        for rate in PLAYBACK_RATES:
+            speed_menu.addAction(format_speed(rate), lambda r=rate: self.set_playback_rate(r))
+        self.speed_btn.setMenu(speed_menu)
         self.background_btn = QPushButton(tr("Background"))
-        self.background_btn.setToolTip(tr("Play in background"))
 
-        controls_layout.addWidget(self.prev_btn)
-        controls_layout.addWidget(self.play_btn)
-        controls_layout.addWidget(self.next_btn)
-        controls_layout.addWidget(self.background_btn)
+        for widget in (self.shuffle_btn, self.prev_btn, self.play_btn, self.next_btn,
+                       self.repeat_btn, self.speed_btn, self.background_btn):
+            controls_layout.addWidget(widget)
+
+        # Volume row
+        volume_layout = QHBoxLayout()
+        self.mute_btn = self._icon_button("volume-2")
+        self.volume_slider = QSlider(Qt.Orientation.Horizontal)
+        self.volume_slider.setRange(0, 100)
+        self.volume_slider.setValue(100)
+        self.volume_slider.setFixedWidth(140)
+        volume_layout.addStretch()
+        volume_layout.addWidget(self.mute_btn)
+        volume_layout.addWidget(self.volume_slider)
+        volume_layout.addStretch()
 
         left_layout.addStretch()
         left_layout.addWidget(self.cover_label)
@@ -250,9 +332,11 @@ class AudioPlayerDialog(QDialog):
         left_layout.addWidget(self.track_name_label)
         left_layout.addWidget(self.artist_album_label)
         left_layout.addSpacing(20)
+        left_layout.addWidget(self.error_label)
         left_layout.addLayout(progress_layout)
         left_layout.addSpacing(20)
         left_layout.addLayout(controls_layout)
+        left_layout.addLayout(volume_layout)
         left_layout.addStretch()
 
         # Right Panel (Playlist)
@@ -277,16 +361,25 @@ class AudioPlayerDialog(QDialog):
         self.player.playbackStateChanged.connect(self._on_playback_state_changed)
         self.player.positionChanged.connect(self._on_position_changed)
         self.player.durationChanged.connect(self._on_duration_changed)
+        self.player.errorOccurred.connect(self._on_player_error)
 
-        # Connect signals
+        # Connect signals. itemActivated already fires for a double-click (and
+        # Return); also listening to itemDoubleClicked started each track twice.
         self.playlist_widget.itemActivated.connect(self._on_playlist_double_clicked)
-        self.playlist_widget.itemDoubleClicked.connect(self._on_playlist_double_clicked)
         self.playlist_widget.model().rowsMoved.connect(self._on_playlist_reordered)
         self.play_btn.clicked.connect(self._toggle_play)
         self.prev_btn.clicked.connect(self.play_previous)
         self.next_btn.clicked.connect(self.play_next)
         self.background_btn.clicked.connect(self._on_background_clicked)
-        self.progress_slider.sliderMoved.connect(self.player.setPosition)
+        # Dragging only previews the time; the seek happens on release so the
+        # player's position updates never fight the user's drag.
+        self.progress_slider.sliderMoved.connect(self._on_slider_moved)
+        self.progress_slider.sliderReleased.connect(self._on_slider_released)
+        self.shuffle_btn.toggled.connect(self._set_shuffle)
+        self.repeat_btn.clicked.connect(self.cycle_repeat_mode)
+        self.mute_btn.clicked.connect(self.toggle_mute)
+        self.volume_slider.valueChanged.connect(self.set_volume)
+        self.retranslate_ui()
 
         ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
         self._theme_connected = True
@@ -295,6 +388,119 @@ class AudioPlayerDialog(QDialog):
         self.play_track(self.current_index)
         if not (0 <= self.current_index < len(self.filepaths)) and self.filepaths:
             self._schedule_metadata_extraction()
+
+    def _icon_button(self, icon: str, *, checkable: bool = False) -> QPushButton:
+        button = QPushButton()
+        button.setCheckable(checkable)
+        button.setProperty("lucide_icon", icon)
+        self._apply_button_icon(button)
+        return button
+
+    def _apply_button_icon(self, button: QPushButton, icon: str | None = None) -> None:
+        from atbcmder.ui.utils import lucide_icon
+        if icon is not None:
+            button.setProperty("lucide_icon", icon)
+        name = button.property("lucide_icon")
+        rendered = lucide_icon(name, 18) if isinstance(name, str) else None
+        if rendered is not None:
+            button.setIcon(rendered)
+
+    def display_title(self, filepath: str) -> str | None:
+        """'Title - Artist' from cached metadata, or None when not read yet."""
+        meta = self._metadata_cache.get(filepath)
+        if meta is None:
+            return None
+        title, artist, _album, _art = meta
+        return f"{title} - {artist}" if artist else title
+
+    # -- playback options -------------------------------------------------
+
+    def set_volume(self, percent: int) -> None:
+        percent = max(0, min(100, int(percent)))
+        if self.volume_slider.value() != percent:
+            self.volume_slider.setValue(percent)
+            return
+        self.audio_output.setVolume(percent / 100.0)
+        if percent > 0 and self.audio_output.isMuted():
+            self.audio_output.setMuted(False)
+        self._sync_volume_icon()
+
+    def toggle_mute(self) -> None:
+        self.audio_output.setMuted(not self.audio_output.isMuted())
+        self._sync_volume_icon()
+
+    def _sync_volume_icon(self) -> None:
+        muted = self.audio_output.isMuted() or self.volume_slider.value() == 0
+        if muted:
+            icon = "volume-x"
+        elif self.volume_slider.value() < 40:
+            icon = "volume-1"
+        else:
+            icon = "volume-2"
+        self._apply_button_icon(self.mute_btn, icon)
+
+    def set_playback_rate(self, rate: float) -> None:
+        if rate in PLAYBACK_RATES:
+            self._rate_index = PLAYBACK_RATES.index(rate)
+        self.player.setPlaybackRate(rate)
+        self.speed_btn.setText(format_speed(rate))
+
+    def cycle_repeat_mode(self) -> None:
+        order = (REPEAT_OFF, REPEAT_ALL, REPEAT_ONE)
+        self.repeat_mode = order[(order.index(self.repeat_mode) + 1) % len(order)]
+        self._sync_repeat_button()
+
+    def _sync_repeat_button(self) -> None:
+        icon = {REPEAT_OFF: "arrow-right", REPEAT_ALL: "repeat", REPEAT_ONE: "repeat-1"}[self.repeat_mode]
+        self._apply_button_icon(self.repeat_btn, icon)
+        tip = {
+            REPEAT_OFF: tr("Repeat: Off"),
+            REPEAT_ALL: tr("Repeat: All"),
+            REPEAT_ONE: tr("Repeat: One"),
+        }[self.repeat_mode]
+        self.repeat_btn.setToolTip(tip)
+        self.repeat_btn.setAccessibleName(tip)
+
+    def _set_shuffle(self, enabled: bool) -> None:
+        self.shuffle = bool(enabled)
+
+    def _on_slider_moved(self, position: int) -> None:
+        self.time_current_label.setText(format_time_ms(position))
+
+    def _on_slider_released(self) -> None:
+        self.player.setPosition(self.progress_slider.sliderPosition())
+
+    def _on_player_error(self, error: QMediaPlayer.Error, message: str = "") -> None:
+        if error == QMediaPlayer.Error.NoError:
+            return
+        name = os.path.basename(self._current_filepath or "")
+        self.error_label.setText(safe_tr("Cannot play “%s”: %s", name, message or tr("Unknown error")))
+        self.error_label.show()
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        key = event.key()
+        mods = event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier
+        focus = self.focusWidget()
+        if mods == Qt.KeyboardModifier.NoModifier and not isinstance(focus, QSlider):
+            if key == Qt.Key.Key_Space:
+                self._toggle_play()
+                event.accept()
+                return
+            if key in (Qt.Key.Key_Left, Qt.Key.Key_Right):
+                step = SEEK_STEP_MS if key == Qt.Key.Key_Right else -SEEK_STEP_MS
+                self.player.setPosition(max(0, self.player.position() + step))
+                event.accept()
+                return
+            if key == Qt.Key.Key_M:
+                self.toggle_mute()
+                event.accept()
+                return
+        if mods == Qt.KeyboardModifier.NoModifier and key in (Qt.Key.Key_Up, Qt.Key.Key_Down) \
+                and focus is not self.playlist_widget:
+            self.set_volume(self.volume_slider.value() + (5 if key == Qt.Key.Key_Up else -5))
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     def _format_playlist_item_text(self, filepath: str) -> str:
         meta = self._metadata_cache.get(filepath)
@@ -357,6 +563,7 @@ class AudioPlayerDialog(QDialog):
 
         if self._current_filepath == filepath:
             self._apply_current_track_metadata(meta)
+        self.metadata_updated.emit(filepath)
 
     def _render_current_track_labels(self, meta: RawAudioMetadata) -> None:
         title, artist, album, _ = meta
@@ -371,15 +578,9 @@ class AudioPlayerDialog(QDialog):
         if art_data:
             pixmap = QPixmap()
             if pixmap.loadFromData(art_data):
-                pixmap = pixmap.scaled(
-                    250,
-                    250,
-                    Qt.AspectRatioMode.KeepAspectRatioByExpanding,
-                    Qt.TransformationMode.SmoothTransformation,
-                )
                 self._has_cover_art = True
                 self.cover_label.setText("")
-                self.cover_label.setPixmap(pixmap)
+                self.cover_label.setPixmap(_rounded_cover(pixmap, COVER_SIZE, self.devicePixelRatioF()))
                 return
         self._set_default_cover()
 
@@ -399,22 +600,32 @@ class AudioPlayerDialog(QDialog):
             self._apply_theme()
 
     def append_tracks(self, paths: list[str]) -> None:
-        if not paths:
-            return
+        """Queue *paths* after the current playlist without interrupting playback.
 
-        new_tracks: list[str] = []
+        Tracks already in the playlist are not duplicated. When nothing is
+        playing, the first newly queued (or re-requested) track starts.
+        """
+        requested: list[str] = []
         for path in paths:
-            if path and path not in new_tracks:
-                new_tracks.append(path)
-
-        if not new_tracks:
+            if path and path not in requested:
+                requested.append(path)
+        if not requested:
             return
 
-        old_tracks = [p for p in self.filepaths if p not in new_tracks]
-        self.filepaths = new_tracks + old_tracks
+        new_tracks = [p for p in requested if p not in self.filepaths]
+        if new_tracks:
+            self.filepaths.extend(new_tracks)
+            self._populate_playlist_items()
+            self.playlist_widget.setCurrentRow(self.current_index)
 
-        self._populate_playlist_items()
-        self.play_track(0)
+        idle = self.player.playbackState() == QMediaPlayer.PlaybackState.StoppedState
+        if idle:
+            self.play_track(self.filepaths.index(requested[0]))
+        else:
+            first = self.filepaths.index(requested[0])
+            item = self.playlist_widget.item(first)
+            if item is not None:
+                self.playlist_widget.scrollToItem(item)
 
     def play_track(self, index: int) -> None:
         if 0 <= index < len(self.filepaths):
@@ -432,10 +643,16 @@ class AudioPlayerDialog(QDialog):
                 self._set_default_cover()
                 self._schedule_metadata_extraction(priority_path=filepath)
 
+            self.error_label.hide()
             self.player.stop()
             if _is_regular_file(filepath):
                 self.player.setSource(QUrl.fromLocalFile(filepath))
+                self.player.setPlaybackRate(PLAYBACK_RATES[self._rate_index])
                 self.player.play()
+            else:
+                self.error_label.setText(safe_tr("Cannot play “%s”: %s",
+                                                 os.path.basename(filepath), tr("File not found")))
+                self.error_label.show()
             self.track_changed.emit(filepath)
 
     def _set_default_cover(self) -> None:
@@ -448,9 +665,13 @@ class AudioPlayerDialog(QDialog):
         self._apply_theme()
 
     def play_next(self) -> None:
-        if self.filepaths:
-            next_idx = (self.current_index + 1) % len(self.filepaths)
-            self.play_track(next_idx)
+        if not self.filepaths:
+            return
+        if self.shuffle and len(self.filepaths) > 1:
+            choices = [i for i in range(len(self.filepaths)) if i != self.current_index]
+            self.play_track(random.choice(choices))
+            return
+        self.play_track((self.current_index + 1) % len(self.filepaths))
 
     def play_previous(self) -> None:
         if self.filepaths:
@@ -502,16 +723,25 @@ class AudioPlayerDialog(QDialog):
             self.player.play()
 
     def _on_playback_state_changed(self, state: QMediaPlayer.PlaybackState) -> None:
-        if state == QMediaPlayer.PlaybackState.PlayingState:
-            self.play_btn.setText("⏸")
-        else:
-            self.play_btn.setText("▶")
+        playing = state == QMediaPlayer.PlaybackState.PlayingState
+        self._apply_button_icon(self.play_btn, "pause" if playing else "play")
+        label = tr("Pause") if playing else tr("Play")
+        self.play_btn.setAccessibleName(label)
 
     def _on_media_status_changed(self, status: QMediaPlayer.MediaStatus) -> None:
-        if status == QMediaPlayer.MediaStatus.EndOfMedia:
+        if status != QMediaPlayer.MediaStatus.EndOfMedia:
+            return
+        if self.repeat_mode == REPEAT_ONE:
+            self.player.setPosition(0)
+            self.player.play()
+        elif self.repeat_mode == REPEAT_ALL or self.shuffle:
             self.play_next()
+        elif self.current_index + 1 < len(self.filepaths):
+            self.play_track(self.current_index + 1)
 
     def _on_position_changed(self, position: int) -> None:
+        if self.progress_slider.isSliderDown():
+            return  # The user is dragging; don't yank the handle back.
         self.progress_slider.setValue(position)
         self.time_current_label.setText(self._format_time(position))
 
@@ -520,10 +750,7 @@ class AudioPlayerDialog(QDialog):
         self.time_total_label.setText(self._format_time(duration))
 
     def _format_time(self, ms: int) -> str:
-        s = ms // 1000
-        m = s // 60
-        s = s % 60
-        return f"{m:02d}:{s:02d}"
+        return format_time_ms(ms)
 
     def _on_background_clicked(self) -> None:
         self.hide()
@@ -533,10 +760,19 @@ class AudioPlayerDialog(QDialog):
         """Update translated text when application language changes."""
         self.setWindowTitle(tr("Audio Player"))
         self.background_btn.setText(tr("Background"))
-        self.background_btn.setToolTip(tr("Play in background"))
-        self.prev_btn.setToolTip(tr("Previous Track"))
-        self.play_btn.setToolTip(tr("Play / Pause"))
-        self.next_btn.setToolTip(tr("Next Track"))
+        self.background_btn.setToolTip(tr("Play in background (Esc)"))
+        for button, tip in (
+            (self.prev_btn, tr("Previous Track")),
+            (self.play_btn, tr("Play / Pause (Space)")),
+            (self.next_btn, tr("Next Track")),
+            (self.shuffle_btn, tr("Shuffle")),
+            (self.mute_btn, tr("Mute / Unmute (M)")),
+            (self.speed_btn, tr("Playback Speed")),
+        ):
+            button.setToolTip(tip)
+            button.setAccessibleName(tip)
+        self.volume_slider.setToolTip(tr("Volume (↑ / ↓)"))
+        self._sync_repeat_button()
 
         if self._current_filepath is None:
             self.track_name_label.setText(tr("No track selected"))
@@ -591,5 +827,10 @@ class AudioPlayerDialog(QDialog):
         super().closeEvent(event)
 
     def reject(self) -> None:
+        """Esc keeps the music going: playing → hide to the background mini-bar."""
+        if (not self._cleaning_up and self.isVisible()
+                and self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState):
+            self._on_background_clicked()
+            return
         self.cleanup()
         super().reject()

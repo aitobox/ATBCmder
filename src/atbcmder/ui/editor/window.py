@@ -60,6 +60,7 @@ from ...utils.path_utils import real_home
 from ...utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
 from ..overflow_toolbar import OverflowController
+from ..window_geometry import restore_window_geometry, save_window_geometry
 from .code_editor import CodeEditorWidget
 from .replace_bar import EditorReplaceBar
 from .status_bar import EditorStatusBar
@@ -120,6 +121,7 @@ class EditorWindow(QMainWindow):
         self._theme_manager: Optional[ThemeManager] = None
 
         self.resize(800, 600)
+        restore_window_geometry(self, "editor")
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         self._setup_ui()
@@ -1441,6 +1443,7 @@ class EditorWindow(QMainWindow):
             event.accept()
 
         if event.isAccepted():
+            save_window_geometry(self, "editor")
             self._disconnect_listeners()
             if self._modal_loop and self._modal_loop.isRunning():
                 self._modal_loop.quit()

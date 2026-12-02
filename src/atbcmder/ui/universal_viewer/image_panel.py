@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..overflow_toolbar import OverflowController
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.thumbnail_manager import SUPPORTED_EXTENSIONS
 from atbcmder.ui.utils import _is_dark_mode
@@ -312,6 +312,8 @@ class ImagePanel(BaseViewerPanel):
     MAX_RENDER_SIZE: int = 50 * 1024 * 1024
     SUPPORTED_EXTENSIONS = IMAGE_EXTENSIONS
 
+    CAPABILITIES = ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.filepath: str = ""
@@ -398,11 +400,7 @@ class ImagePanel(BaseViewerPanel):
         layout.addWidget(self.info_lbl)
 
         self._apply_theme()
-        try:
-            from atbcmder.core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
-            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
+        self.bind_theme(self._on_theme_changed)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()
@@ -590,6 +588,15 @@ class ImagePanel(BaseViewerPanel):
         has_exif = len(self.metadata) > 3
         self.btn_exif.setVisible(has_exif)
 
+    def zoom_in(self) -> None:
+        self.view.zoom_in()
+
+    def zoom_out(self) -> None:
+        self.view.zoom_out()
+
+    def reset_zoom(self) -> None:
+        self.view.fit_to_window()
+
     def show_exif(self) -> None:
         if not self.metadata:
             return
@@ -669,6 +676,7 @@ class ImagePanel(BaseViewerPanel):
         self.request_next_file.emit()
 
     def cleanup(self) -> None:
+        super().cleanup()
         self.slideshow_timer.stop()
         icon_color = getattr(self, "_icon_color", "#1C1C1E")
         self.btn_play.setIcon(_render_monochrome_toolbar_icon("play", icon_color, 16))

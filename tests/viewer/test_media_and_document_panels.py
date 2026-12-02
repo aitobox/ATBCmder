@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import pytest
+from PySide6.QtMultimedia import QMediaPlayer
 from PIL import Image
 from pptx import Presentation
 from PySide6.QtCore import QPoint, QSize, Qt
@@ -547,25 +548,30 @@ def test_p1_130_media_snapshot_save_failure_and_resume_timer_guard(
     panel.capture_snapshot()
     assert hud_calls[-1][1] == tr("Snapshot saved & copied")
 
-    # 2. Resume timer stops on file switch and ignores mismatched target filepath
+    # 2. Resume waits for LoadedMedia, follows the current file and is dropped on cleanup
     panel.history_mgr.get_position = lambda p: 15000 if os.path.abspath(p) == str(v1) else 0
     set_pos_calls: list[int] = []
     monkeypatch.setattr(panel.player, "setPosition", lambda pos: set_pos_calls.append(pos))
 
     panel.load(str(v1))
-    assert panel._resume_timer.isActive()
-    # Switch to v2 before timer fires -> timer must stop and stale callback must ignore v1
+    assert panel._pending_resume_filepath == str(v1)
+    assert set_pos_calls == []
+    # Switch to v2 before the media loads -> the v1 resume must never apply
     panel.load(str(v2))
-    assert not panel._resume_timer.isActive()
+    assert panel._pending_resume_filepath == ""
+    panel._on_media_status_changed(QMediaPlayer.MediaStatus.LoadedMedia)
     panel._apply_resume_position(15000, expected_filepath=str(v1))
     assert set_pos_calls == []
 
-    # Cleanup stops resume timer
+    panel.load(str(v1))
+    panel._on_media_status_changed(QMediaPlayer.MediaStatus.LoadedMedia)
+    assert set_pos_calls == [15000]
+
+    # Cleanup drops a pending resume
     panel.history_mgr.get_position = lambda p: 20000
     panel.load(str(v1))
-    assert panel._resume_timer.isActive()
     panel.cleanup()
-    assert not panel._resume_timer.isActive()
+    assert panel._pending_resume_filepath == ""
 
 
 # ---------------------------------------------------------------------------

@@ -79,17 +79,18 @@ def _render_svg_icon(svg_path: str, dark: bool, size: int, color: str | None = N
     return icon
 
 
-def lucide_icon(name: str, size: int = 24) -> QIcon | None:
+def lucide_icon(name: str, size: int = 24, color: str | None = None) -> QIcon | None:
     """
     Return a tinted QIcon for the Lucide SVG named *name* (without extension).
     Returns None if the SVG file does not exist in the lucide/ directory.
-    The icon automatically adapts to the current light/dark mode.
+    The icon adapts to the current light/dark mode unless *color* pins the
+    stroke (e.g. for always-dark overlays).
     """
     svg_path = _LUCIDE_DIR / f"{name}.svg"
     if not svg_path.exists():
         return None
     dark = _is_dark_mode()
-    return _render_svg_icon(str(svg_path), dark, size)
+    return _render_svg_icon(str(svg_path), dark, size, color)
 
 
 # ---------------------------------------------------------------------------

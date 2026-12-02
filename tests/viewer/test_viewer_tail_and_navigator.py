@@ -262,3 +262,113 @@ def test_tail_watcher_lifecycle_and_safeguards(tmp_path):
     watcher.stop_tail()
     assert watcher.is_tailing is False
     assert watcher._timer.isActive() is False
+
+
+# ---------------------------------------------------------------------------
+# VFS URIs, wrap-around, selection sync and prefetch
+# ---------------------------------------------------------------------------
+
+def test_file_navigator_keeps_vfs_uris_intact():
+    uris = [
+        "vfs://sftp://host/home/a.txt",
+        "vfs://sftp://host/home/b.txt",
+        "vfs:///Users/me/archive.zip/c.txt",
+    ]
+    nav = ViewerFileNavigator(uris[1], uris)
+    assert nav.current_file == uris[1]
+    assert nav.file_list == uris
+    assert nav.next_file() == uris[2]
+    assert nav.prev_file() == uris[1]
+
+
+def test_file_navigator_uri_without_list_is_standalone():
+    nav = ViewerFileNavigator("vfs://ftp://host/x.bin")
+    assert nav.file_list == ["vfs://ftp://host/x.bin"]
+    assert not nav.has_next() and not nav.has_prev()
+
+
+def test_file_navigator_wraps_when_enabled(tmp_path):
+    files = [str(tmp_path / f"{n}.txt") for n in "abc"]
+    nav = ViewerFileNavigator(files[2], files, wrap=True)
+    assert nav.has_next()
+    assert nav.peek_next() == files[0]
+    assert nav.next_file() == files[0]
+    assert nav.prev_file() == files[2]
+
+    single = ViewerFileNavigator(files[0], [files[0]], wrap=True)
+    assert not single.has_next()
+
+
+def test_file_navigator_select_follows_external_switch(tmp_path):
+    files = [str(tmp_path / f"{n}.mp4") for n in "ab"]
+    nav = ViewerFileNavigator(files[0], files)
+    nav.select(files[1])
+    assert nav.current_index == 1
+    extra = str(tmp_path / "z.mp4")
+    nav.select(extra)
+    assert nav.current_file == extra and nav.total_files == 3
+
+
+def test_prefetch_file_head_reads_local_regular_files_only(tmp_path):
+    from atbcmder.ui.universal_viewer.file_navigator import prefetch_file_head
+    f = tmp_path / "big.bin"
+    f.write_bytes(b"x" * 1000)
+    assert prefetch_file_head(str(f), limit=100) == 100
+    assert prefetch_file_head("vfs://sftp://h/a") == 0
+    assert prefetch_file_head(str(tmp_path / "missing")) == 0
+    assert prefetch_file_head(str(tmp_path)) == 0
+
+
+def test_viewer_dialog_keeps_vfs_path_and_syncs_navigator(tmp_path, qtbot):
+    from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+    local = tmp_path / "a.txt"
+    local.write_text("a")
+    dlg = UniversalViewerDialog(str(local))
+    qtbot.addWidget(dlg)
+    uri = "vfs://sftp://host/b.txt"
+    dlg.sync_current_file(uri)
+    assert dlg.filepath == uri
+    assert dlg.navigator.current_file == uri
+    dlg.close()
+
+
+def test_viewer_navigation_syncs_file_panel_cursor(tmp_path, qtbot, monkeypatch):
+    from PySide6.QtWidgets import QMainWindow
+    from atbcmder.core.config import Config
+    from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+
+    class _Panel:
+        def __init__(self):
+            self.focused: list[str] = []
+
+        def focus_file(self, path):
+            self.focused.append(path)
+            return True
+
+    class _Owner(QMainWindow):
+        def __init__(self):
+            super().__init__()
+            self.active_panel = _Panel()
+
+    Config().set("viewer", "sync_panel_cursor", True)
+    files = [tmp_path / "a.txt", tmp_path / "b.txt"]
+    for f in files:
+        f.write_text("x")
+    owner = _Owner()
+    qtbot.addWidget(owner)
+    dlg = UniversalViewerDialog(str(files[0]), owner, file_list=[str(f) for f in files])
+    dlg.navigate_next_file()
+    assert owner.active_panel.focused == [str(files[1])]
+    dlg.close()
+
+
+def test_media_panel_leaves_n_and_p_to_the_viewer(qtbot):
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QKeyEvent
+    from atbcmder.ui.universal_viewer.media_panel import MediaPanel
+    panel = MediaPanel()
+    qtbot.addWidget(panel)
+    for key in (Qt.Key.Key_N, Qt.Key.Key_P):
+        event = QKeyEvent(QKeyEvent.Type.KeyPress, key, Qt.KeyboardModifier.NoModifier)
+        assert panel.handle_key_event(event) is False
+    panel.cleanup()

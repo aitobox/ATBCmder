@@ -20,14 +20,15 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
+from PySide6.QtGui import QKeySequence, QShortcut
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
+from .document_search import DocumentSearch
 from atbcmder.core.theme_metrics import font_px, insets
 
 logger = logging.getLogger(__name__)
@@ -380,8 +381,6 @@ def _format_slide_content(slide: Any, main_title: str, sub_title: str, slide_w: 
                     card_parts.append(f'<span class="card-num">{esc}</span>')
                 elif sz >= 20 or (len(t) <= 15 and any(k in t for k in ["标题", "回顾", "计划", "分析", "总结", "教训"])):
                     card_parts.append(f'<div class="card-heading">{esc.replace(chr(10), " ")}</div>')
-                elif re.match(r"^[A-Za-z ]{3,30}$", t):
-                    card_parts.append(f'<div class="card-subheading">{esc}</div>')
                 elif lvl > 0 or t.startswith(("•", "-", "*")):
                     clean_t = t.lstrip("•-* ").strip()
                     card_parts.append(f'<ul><li>{html.escape(clean_t)}</li></ul>')
@@ -433,10 +432,7 @@ def _format_slide_content(slide: Any, main_title: str, sub_title: str, slide_w: 
             for it in items:
                 if it[0] == "text":
                     t = it[1]
-                    if t == main_title or t == sub_title or any(ign in t for ign in [
-                        "某某公司", "企业标志", "PPT模板", "http://", "https://",
-                        "1ppt.com", "ibaotu.com", "泰/然/自/若",
-                    ]):
+                    if t == main_title or t == sub_title:
                         continue
                     if re.match(r"^(汇报[：:]|时间[：:]|演讲者[：:]|作者[：:]|日期[：:])", t):
                         meta_items.append(t)
@@ -460,10 +456,7 @@ def _format_slide_content(slide: Any, main_title: str, sub_title: str, slide_w: 
             for it in items:
                 if it[0] == "text":
                     t = it[1]
-                    if t == main_title or t == sub_title or any(ign in t for ign in [
-                        "某某公司", "企业标志", "PPT模板", "http://", "https://",
-                        "1ppt.com", "ibaotu.com", "泰/然/自/若",
-                    ]):
+                    if t == main_title or t == sub_title:
                         continue
                     if re.match(r"^(汇报[：:]|时间[：:]|演讲者[：:]|作者[：:]|日期[：:])", t):
                         meta_items.append(t)
@@ -501,10 +494,7 @@ def _format_slide_content(slide: Any, main_title: str, sub_title: str, slide_w: 
             for it in items:
                 if it[0] == "text":
                     t = it[1]
-                    if t == main_title or t == sub_title or any(ign in t for ign in [
-                        "某某公司", "企业标志", "PPT模板", "http://", "https://",
-                        "1ppt.com", "ibaotu.com", "泰/然/自/若",
-                    ]):
+                    if t == main_title or t == sub_title:
                         continue
                     if re.match(r"^(汇报[：:]|时间[：:]|演讲者[：:]|作者[：:]|日期[：:])", t):
                         meta_items.append(t)
@@ -521,6 +511,51 @@ def _format_slide_content(slide: Any, main_title: str, sub_title: str, slide_w: 
         body_html.append(f'<div class="slide-meta-row">{meta_html}</div>')
 
     return "".join(body_html)
+
+
+_PPT_TEXT_CHARS_ATOM = 0x0FA0  # UTF-16LE text
+_PPT_TEXT_BYTES_ATOM = 0x0FA8  # 8-bit (Latin-1 low byte) text
+_PPT_MAX_ATOM = 1024 * 1024
+
+
+def extract_ppt_text_atoms(raw: bytes) -> list[str]:
+    """Text of the TextCharsAtom / TextBytesAtom records in a binary .ppt stream.
+
+    Each record header is 8 bytes: ver/instance (2), type (2), length (4), all
+    little-endian.  Scanning for the two record types recovers slide text in
+    reading order, including CJK text stored as UTF-16LE, which the printable
+    byte scan used to garble.
+    """
+    import struct
+    texts: list[str] = []
+    markers = (struct.pack("<H", _PPT_TEXT_CHARS_ATOM), struct.pack("<H", _PPT_TEXT_BYTES_ATOM))
+    end = len(raw) - 8
+    pos = 0
+    while pos <= end:
+        # Jump to the next candidate record type instead of stepping byte by byte.
+        hits = [h for h in (raw.find(m, pos + 2) for m in markers) if h != -1]
+        if not hits:
+            break
+        pos = min(hits) - 2
+        if pos > end:
+            break
+        rec_type = struct.unpack_from("<H", raw, pos + 2)[0]
+        if rec_type in (_PPT_TEXT_CHARS_ATOM, _PPT_TEXT_BYTES_ATOM):
+            ver = raw[pos] & 0x0F
+            length = struct.unpack_from("<I", raw, pos + 4)[0]
+            body_end = pos + 8 + length
+            if ver == 0 and 0 < length <= _PPT_MAX_ATOM and body_end <= len(raw) and (
+                rec_type == _PPT_TEXT_BYTES_ATOM or length % 2 == 0
+            ):
+                body = raw[pos + 8:body_end]
+                codec = "utf-16-le" if rec_type == _PPT_TEXT_CHARS_ATOM else "latin-1"
+                text = body.decode(codec, errors="replace").replace("\x0b", "\n").strip()
+                if text and "\ufffd" not in text[:4]:
+                    texts.append(text)
+                pos = body_end
+                continue
+        pos += 1
+    return texts
 
 
 def _extract_printable_text(raw_bytes: bytes) -> str:
@@ -545,8 +580,12 @@ class PresentationPanel(BaseViewerPanel):
     """Viewer panel rendering PPTX and PPT presentations as a stream of slide cards."""
 
     MAX_RENDER_SIZE: int = 50 * 1024 * 1024
+    #: Bytes scanned for text records in a legacy .ppt.
+    MAX_LEGACY_PPT_BYTES: int = 16 * 1024 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".pptx", ".ppt"})
     REQUIRED_PACKAGES = ["python-pptx"]
+
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -586,9 +625,7 @@ class PresentationPanel(BaseViewerPanel):
         # 3. Search Bar
         self.search_bar = ViewerSearchBar(self)
         self.search_bar.hide()
-        self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
-        self.search_bar.find_next_requested.connect(lambda: self._find_text(self.search_bar.search_input.text(), forward=True))
-        self.search_bar.find_prev_requested.connect(lambda: self._find_text(self.search_bar.search_input.text(), forward=False))
+        self._doc_search = DocumentSearch(self.search_bar, lambda: self.browser)
         self.search_bar.closed.connect(self._on_search_closed)
         layout.addWidget(self.search_bar)
 
@@ -621,11 +658,7 @@ class PresentationPanel(BaseViewerPanel):
         self._zoom_out.activated.connect(self.browser.zoomOut)
 
         self._apply_theme()
-        try:
-            from atbcmder.core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
-            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
+        self.bind_theme(self._on_theme_changed)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()
@@ -668,9 +701,37 @@ class PresentationPanel(BaseViewerPanel):
                 prev_scroll = sb.value()
                 css = _build_ppt_css(dark)
                 self.browser.setHtml(f"<html><head>{css}</head><body>{self._last_body_html}</body></html>")
+                # setHtml() rebuilt the document: slide anchors moved with it.
+                self._index_slide_anchors()
                 sb.setValue(prev_scroll)
         finally:
             self._updating_theme = False
+
+    def _index_slide_anchors(self) -> None:
+        """Record each slide's first block from its private ``__slide_N`` anchor.
+
+        Searching for the translated "Slide n / m" badge broke after a language
+        or theme change and could match body text; anchors are stable.
+        """
+        found: dict[int, int] = {}
+        block = self.browser.document().begin()
+        while block.isValid():
+            it = block.begin()
+            while not it.atEnd():
+                frag = it.fragment()
+                if frag.isValid():
+                    for name in frag.charFormat().anchorNames():
+                        if name.startswith("__slide_"):
+                            try:
+                                found.setdefault(int(name[8:]), block.blockNumber())
+                            except ValueError:
+                                pass
+                it += 1
+            block = block.next()
+        self._slide_start_blocks = []
+        for idx in range(1, max(self._total_slides, len(found)) + 1):
+            previous = self._slide_start_blocks[-1] if self._slide_start_blocks else 0
+            self._slide_start_blocks.append(found.get(idx, previous))
 
     def changeEvent(self, event: QEvent) -> None:
         super().changeEvent(event)
@@ -755,26 +816,8 @@ class PresentationPanel(BaseViewerPanel):
         self.browser.setFocus()
 
     def _find_text(self, text: str, forward: bool = True) -> None:
-        if not text:
-            self.search_bar.set_match_info(0, 0)
-            return
-        flags = QTextDocument.FindFlag(0)
-        if not forward:
-            flags |= QTextDocument.FindFlag.FindBackward
-        found = self.browser.find(text, flags)
-        if not found:
-            cursor = self.browser.textCursor()
-            if forward:
-                cursor.movePosition(cursor.MoveOperation.Start)
-            else:
-                cursor.movePosition(cursor.MoveOperation.End)
-            self.browser.setTextCursor(cursor)
-            found = self.browser.find(text, flags)
-
-        if found:
-            self.search_bar.set_match_info(1, 1)
-        else:
-            self.search_bar.set_match_info(0, 0)
+        """Search *text* in the rendered content (counted, highlighted, wrapping)."""
+        self._doc_search.search(text, forward)
 
     def load(self, filepath: str) -> None:
         """Load and display presentation content."""
@@ -887,7 +930,7 @@ class PresentationPanel(BaseViewerPanel):
                 # Build slide card HTML
                 badge_text = safe_tr("Slide %d / %d", idx, total)
                 card = ['<div class="slide-card">']
-                card.append(f'<a name="slide_{idx}"></a>')
+                card.append(f'<a name="slide_{idx}"></a><a name="__slide_{idx}"></a>')
                 card.append('<div class="slide-header">')
                 card.append('<div class="slide-badge-row">')
                 card.append(f'<span class="slide-badge">{badge_text}</span>')
@@ -919,18 +962,8 @@ class PresentationPanel(BaseViewerPanel):
             css = _build_ppt_css(dark)
             full_html = f"<html><head>{css}</head><body>{self._last_body_html}</body></html>"
             self.browser.setHtml(full_html)
-
-            # Index block numbers for scroll synchronization
-            self._slide_start_blocks.clear()
-            for idx in range(1, total + 1):
-                hdr = safe_tr("Slide %d / %d", idx, total)
-                cursor = self.browser.document().find(hdr)
-                if not cursor.isNull():
-                    self._slide_start_blocks.append(cursor.blockNumber())
-                else:
-                    self._slide_start_blocks.append(
-                        self._slide_start_blocks[-1] if self._slide_start_blocks else 0
-                    )
+            self._total_slides = total
+            self._index_slide_anchors()
 
             self._update_footer_state(total)
 
@@ -950,8 +983,12 @@ class PresentationPanel(BaseViewerPanel):
                 return
 
             with open(filepath, "rb") as f:
-                raw = f.read(1024 * 1024)
-            extracted = _extract_printable_text(raw)
+                raw = f.read(self.MAX_LEGACY_PPT_BYTES)
+            texts = extract_ppt_text_atoms(raw)
+            if texts:
+                extracted = "<br/>".join(html.escape(t).replace("\r", "<br/>").replace("\n", "<br/>") for t in texts)
+            else:
+                extracted = _extract_printable_text(raw)
             self._error_state = ("legacy_ppt", "")
             self._show_error(
                 tr("Showing extracted text preview for legacy format (.ppt).")
@@ -975,6 +1012,7 @@ class PresentationPanel(BaseViewerPanel):
             self._update_footer_state(0)
 
     def cleanup(self) -> None:
+        super().cleanup()
         self._jump_timer.stop()
         self._current_slide_idx = 1
         self._total_slides = 0

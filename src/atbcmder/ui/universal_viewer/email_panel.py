@@ -28,8 +28,11 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .html_sanitizer import sanitize_html
+from .link_policy import LinkPolicy
 from .search_bar import ViewerSearchBar
+from .document_search import DocumentSearch
 from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.theme_binding import accent_fill
 
@@ -135,6 +138,8 @@ class EmailPanel(BaseViewerPanel):
 
     SUPPORTED_EXTENSIONS = frozenset({".eml"})
 
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("EmailPanel")
@@ -152,11 +157,7 @@ class EmailPanel(BaseViewerPanel):
         self._setup_ui()
         self._connect_signals()
         self._apply_theme()
-        try:
-            from atbcmder.core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
-            _log.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
+        self.bind_theme(self._on_theme_changed)
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -228,7 +229,7 @@ class EmailPanel(BaseViewerPanel):
 
         # 4. Email Body Browser
         self.browser = QTextBrowser(self)
-        self.browser.setOpenExternalLinks(True)
+        self._link_policy = LinkPolicy(self.browser, lambda: self.filepath)
         layout.addWidget(self.browser, 1)
 
         # 5. Search Bar
@@ -327,13 +328,7 @@ class EmailPanel(BaseViewerPanel):
     def _connect_signals(self) -> None:
         self.btn_save_attach.clicked.connect(self._save_selected_attachment)
         self.attach_list.itemDoubleClicked.connect(lambda _: self._save_selected_attachment())
-        self.search_bar.search_text_changed.connect(lambda t: self._find_text(t, forward=True))
-        self.search_bar.find_next_requested.connect(
-            lambda: self._find_text(self.search_bar.search_input.text(), forward=True)
-        )
-        self.search_bar.find_prev_requested.connect(
-            lambda: self._find_text(self.search_bar.search_input.text(), forward=False)
-        )
+        self._doc_search = DocumentSearch(self.search_bar, lambda: self.browser)
         self.search_bar.closed.connect(self._on_search_closed)
 
         find_sc = QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
@@ -347,28 +342,8 @@ class EmailPanel(BaseViewerPanel):
         self.browser.setFocus()
 
     def _find_text(self, text: str, forward: bool = True) -> None:
-        if not text:
-            self.search_bar.set_match_info(0, 0)
-            return
-
-        flags = QTextDocument.FindFlag(0)
-        if not forward:
-            flags |= QTextDocument.FindFlag.FindBackward
-
-        found = self.browser.find(text, flags)
-        if not found:
-            cursor = self.browser.textCursor()
-            if forward:
-                cursor.movePosition(cursor.MoveOperation.Start)
-            else:
-                cursor.movePosition(cursor.MoveOperation.End)
-            self.browser.setTextCursor(cursor)
-            found = self.browser.find(text, flags)
-
-        if found:
-            self.search_bar.set_match_info(1, 1)
-        else:
-            self.search_bar.set_match_info(0, 0)
+        """Search *text* in the rendered content (counted, highlighted, wrapping)."""
+        self._doc_search.search(text, forward)
 
     def _show_error(self, message: str) -> None:
         self.error_label.setText(message)
@@ -500,7 +475,7 @@ class EmailPanel(BaseViewerPanel):
 
             # Set Body
             if html_body:
-                self._body_fragment = html_body
+                self._body_fragment = sanitize_html(html_body)
             elif text_body:
                 escaped_text = html.escape(text_body).replace("\n", "<br/>")
                 self._body_fragment = f"<p>{escaped_text}</p>"
@@ -549,6 +524,7 @@ class EmailPanel(BaseViewerPanel):
         doc.setDefaultFont(font)
 
     def cleanup(self) -> None:
+        super().cleanup()
         self.search_bar.clear_search()
         self.search_bar.hide()
         self.browser.clear()

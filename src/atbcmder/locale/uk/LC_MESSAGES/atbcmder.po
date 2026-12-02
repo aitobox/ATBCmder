@@ -224,8 +224,9 @@ msgstr "&Експорт конфігурації..."
 msgid "&Extract Files..."
 msgstr "Розпак&увати файли..."
 
-#~ msgid "&File"
-#~ msgstr "&Файл"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Файл"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -398,8 +399,9 @@ msgstr "&Скасувати"
 msgid "&Verify Checksum..."
 msgstr "Перевірити контрол&ьну суму..."
 
-#~ msgid "&View"
-#~ msgstr "&Перегляд"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Перегляд"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -492,10 +494,8 @@ msgstr "10 МБ"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 МБ (ZIP-диск)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10 с ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10 с ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7854,10 +7854,8 @@ msgstr "Наступний крок"
 msgid "Next Track"
 msgstr "Наступний трек"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "Наступне відео (N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "Наступне відео (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -9016,10 +9014,8 @@ msgstr "Відтворення / Пауза (пробіл)"
 msgid "Play Wave File"
 msgstr "Відтворити файл Wave"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "Грати у фоновому режимі"
+#~ msgid "Play in background"
+#~ msgstr "Грати у фоновому режимі"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -9199,10 +9195,8 @@ msgstr "Попередній слайд"
 msgid "Previous Track"
 msgstr "Попередній трек"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "Попереднє відео (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "Попереднє відео (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -12203,10 +12197,8 @@ msgstr "Записати рядок у файл"
 msgid "Subject:"
 msgstr "Тема:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "Субтитри"
+#~ msgid "Subtitles"
+#~ msgstr "Субтитри"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "Субтитри (*.srt *.vtt)"
@@ -14299,10 +14291,8 @@ msgstr "⌘T (нова вкладка), ⌘W (закрити вкладку), �
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (пакет), ⌥F9 (витяг)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10с"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10с"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16795,3 +16785,113 @@ msgstr "Обчислити контрольні суми"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Відкрити файл у редакторі (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "П&ерехід"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Перегляд (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Повернутися до повноцінного перегляду (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "З міркувань безпеки це посилання не відкрито:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "Посилання заблоковано"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "Відкрити локальний файл?"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "Цей документ посилається на файл на вашому Mac:\n%s\n\nВідкрити його в програмі за замовчуванням?"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[Неприпустимі дані зображення]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s (Пробіл)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "Не вдалося відтворити «%s»: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "Файл не знайдено"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "Наступне відео (Page Down)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "Відкрити в системному програвачі"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "Відтворювати у фоні (Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "Швидкість відтворення"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "Попереднє відео (Page Up)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "Повтор: усі"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "Повтор: вимк."
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "Повтор: один трек"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "Перемішати"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "Неможливо відтворити цей файл: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "Гучність (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Книга завелика для перегляду (%.0f МБ; ліміт %.0f МБ)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Відкрито як знімок лише для читання: база використовує журнал попереднього запису в теці без прав на запис, тому неперенесені зміни не показано."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Читання архіву…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Показано лише перші %d записів."

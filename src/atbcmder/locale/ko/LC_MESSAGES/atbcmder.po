@@ -227,8 +227,9 @@ msgstr "구성 내보내기(&E)..."
 msgid "&Extract Files..."
 msgstr "압축 추출(&E)..."
 
-#~ msgid "&File"
-#~ msgstr "파일(&F)"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "파일(&F)"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -401,8 +402,9 @@ msgstr "실행 취소(&U)"
 msgid "&Verify Checksum..."
 msgstr "체크섬 검증(&V)..."
 
-#~ msgid "&View"
-#~ msgstr "보기(&V)"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "보기(&V)"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -495,10 +497,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (ZIP 드라이브)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10대 ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10대 ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7689,10 +7689,8 @@ msgstr "다음 단계"
 msgid "Next Track"
 msgstr "다음 트랙"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "다음 영상(N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "다음 영상(N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -8805,10 +8803,8 @@ msgstr "재생/일시 정지(스페이스바)"
 msgid "Play Wave File"
 msgstr "웨이브 파일 재생"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "백그라운드에서 재생"
+#~ msgid "Play in background"
+#~ msgstr "백그라운드에서 재생"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -8979,10 +8975,8 @@ msgstr "이전 슬라이드"
 msgid "Previous Track"
 msgstr "이전 트랙"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "이전 영상(P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "이전 영상(P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -11920,10 +11914,8 @@ msgstr "파일에 문자열 쓰기"
 msgid "Subject:"
 msgstr "제목:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "자막"
+#~ msgid "Subtitles"
+#~ msgstr "자막"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "자막(*.srt *.vtt)"
@@ -13955,10 +13947,8 @@ msgstr "⌘T (새 탭), ⌘W (탭 닫기), ⌃Tab (다음 탭)"
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5(압축), ⌥F9(압축 해제)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10초"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10초"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16329,3 +16319,113 @@ msgstr "체크섬 계산"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "이 파일을 편집기에서 열기(F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "이동(&G)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "미리 보기 (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "서식 있는 미리 보기로 돌아가기 (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "보안을 위해 이 링크를 열지 않았습니다:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "링크 차단됨"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "로컬 파일을 여시겠습니까?"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "이 문서는 Mac에 있는 파일에 연결되어 있습니다:\n%s\n\n기본 응용 프로그램으로 여시겠습니까?"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[잘못된 이미지 데이터]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s(스페이스)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "“%s”을(를) 재생할 수 없습니다: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "파일을 찾을 수 없음"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "다음 비디오(Page Down)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "시스템 플레이어에서 열기"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "백그라운드에서 재생(Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "재생 속도"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "이전 비디오(Page Up)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "반복: 전체"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "반복: 끔"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "반복: 한 곡"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "임의 재생"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "이 파일을 재생할 수 없습니다: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "음량(↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "통합 문서가 너무 커서 미리 볼 수 없습니다(%.0f MB, 한도 %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "읽기 전용 스냅숏으로 열었습니다. 이 데이터베이스는 쓰기 권한이 없는 폴더에서 WAL(미리 쓰기 로그)을 사용하므로 아직 반영되지 않은 변경 사항은 표시되지 않습니다."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "아카이브 읽는 중…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "처음 %d개 항목만 표시합니다."

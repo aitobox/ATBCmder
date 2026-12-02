@@ -196,8 +196,9 @@ msgstr "&تصدير التكوين..."
 msgid "&Extract Files..."
 msgstr "&استخراج الملفات..."
 
-#~ msgid "&File"
-#~ msgstr "&ملف"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&ملف"
 
 msgid "&Find..."
 msgstr "&بحث..."
@@ -331,8 +332,9 @@ msgstr "&تراجع"
 msgid "&Verify Checksum..."
 msgstr "&التحقق من المجموع الاختباري..."
 
-#~ msgid "&View"
-#~ msgstr "&عرض"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&عرض"
 
 msgid "&Visit ATBCmder Website"
 msgstr "&زيارة موقع ATBCmder"
@@ -415,8 +417,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 ميجابايت (محرك مضغوط)"
 
-msgid "10s ⏩"
-msgstr "10ث ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10ث ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -6378,8 +6380,8 @@ msgstr "الخطوة التالية"
 msgid "Next Track"
 msgstr "المسار التالي"
 
-msgid "Next Video (N)"
-msgstr "الفيديو التالي (ن)"
+#~ msgid "Next Video (N)"
+#~ msgstr "الفيديو التالي (ن)"
 
 msgid "Next chapter"
 msgstr "الفصل التالي"
@@ -7317,8 +7319,8 @@ msgstr "تشغيل / إيقاف مؤقت (مسافة)"
 msgid "Play Wave File"
 msgstr "تشغيل ملف الموجة"
 
-msgid "Play in background"
-msgstr "العب في الخلفية"
+#~ msgid "Play in background"
+#~ msgstr "العب في الخلفية"
 
 msgid "Play/Pause Slideshow"
 msgstr "تشغيل/إيقاف مؤقت لعرض الشرائح"
@@ -7467,8 +7469,8 @@ msgstr "الشريحة السابقة"
 msgid "Previous Track"
 msgstr "المسار السابق"
 
-msgid "Previous Video (P)"
-msgstr "الفيديو السابق (ف)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "الفيديو السابق (ف)"
 
 msgid "Previous chapter"
 msgstr "الفصل السابق"
@@ -9838,8 +9840,8 @@ msgstr "اكتب سلسلة إلى ملف"
 msgid "Subject:"
 msgstr "الموضوع:"
 
-msgid "Subtitles"
-msgstr "ترجمات"
+#~ msgid "Subtitles"
+#~ msgstr "ترجمات"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "الترجمة (*.srt *.vtt)"
@@ -11545,8 +11547,8 @@ msgstr ""
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (حزمة)، ⌥F9 (مستخرج)"
 
-msgid "⏪ 10s"
-msgstr "⏪ 10 ثواني"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10 ثواني"
 
 msgid "⏪ Prev 1MB"
 msgstr "⏪ السابق 1 ميجا بايت"
@@ -14005,3 +14007,113 @@ msgstr "حساب المجاميع الاختبارية"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "فتح هذا الملف في المحرر (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "ا&نتقال"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "معاينة (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "العودة إلى المعاينة الغنية (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "لم يُفتح هذا الرابط حفاظًا على أمانك:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "تم حظر الرابط"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "فتح ملف محلي؟"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "يشير هذا المستند إلى ملف على جهاز Mac:\n%s\n\nهل تريد فتحه بالتطبيق الافتراضي؟"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[بيانات صورة غير صالحة]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s (مسافة)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "تعذّر تشغيل «%s»: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "الملف غير موجود"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "المقطع التالي (Page Down)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "فتح في مشغّل النظام"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "تشغيل في الخلفية (Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "سرعة التشغيل"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "المقطع السابق (Page Up)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "التكرار: الكل"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "التكرار: إيقاف"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "التكرار: مقطع واحد"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "ترتيب عشوائي"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "يتعذّر تشغيل هذا الملف: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "مستوى الصوت (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "المصنف كبير جدًا للمعاينة (%.0f ميغابايت؛ الحد %.0f ميغابايت)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "فُتحت لقطة للقراءة فقط: تستخدم قاعدة البيانات هذه سجلّ الكتابة المسبقة في مجلد لا يمكنك الكتابة فيه، لذا لا تظهر التغييرات التي لم تُدمج بعد."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "جارٍ قراءة الأرشيف…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "يُعرض أول %d عنصر فقط."

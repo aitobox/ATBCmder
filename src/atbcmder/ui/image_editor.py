@@ -38,6 +38,7 @@ from ..core.jpeg_metadata import transplant_metadata
 from ..core.theme_manager import ThemeManager
 from ..utils.atomic_write import atomic_write_bytes
 from ..utils.qt_utils import delete_thread_when_finished, safe_disconnect
+from .window_geometry import restore_window_geometry, save_window_geometry
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
@@ -915,6 +916,7 @@ class ImageEditorDialog(QMainWindow):
         self.filename = os.path.basename(filepath)
         self.setWindowTitle(tr("Image Editor") + " - " + self.filename)
         self.resize(1000, 700)
+        restore_window_geometry(self, "image_editor")
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self._closing = False
 
@@ -995,6 +997,7 @@ class ImageEditorDialog(QMainWindow):
         # Save & Viewport Shortcuts
         QShortcut(QKeySequence.StandardKey.Save, self).activated.connect(self._save_overwrite)
         QShortcut(QKeySequence.StandardKey.SaveAs, self).activated.connect(self._save_as)
+        QShortcut(QKeySequence.StandardKey.Close, self).activated.connect(self.close)
         QShortcut(QKeySequence.StandardKey.Copy, self).activated.connect(self._copy_to_clipboard)
         QShortcut(QKeySequence(Qt.Key.Key_0 | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_fit_window)
         QShortcut(QKeySequence(Qt.Key.Key_1 | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_actual_size)
@@ -2692,6 +2695,7 @@ class ImageEditorDialog(QMainWindow):
         # Close accepted: only now stop following language/theme changes, so a
         # cancelled close leaves the window fully live-translatable.
         self._closing = True
+        save_window_geometry(self, "image_editor")
         self._disconnect_listeners()
         self.closed.emit()
         event.accept()

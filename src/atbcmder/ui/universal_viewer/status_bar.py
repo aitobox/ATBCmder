@@ -44,6 +44,8 @@ class ViewerStatusBar(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("ViewerStatusBar")
+        # Without this a QWidget subclass ignores its stylesheet background.
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
 
         self._current_line: int = 1
         self._current_col: int = 1

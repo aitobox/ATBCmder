@@ -166,7 +166,12 @@ class SubtitleTrack:
 
 
 def find_subtitles_for_video(video_path: str) -> list[str]:
-    """Find subtitle files in the same directory matching the video name or available in dir."""
+    """Find subtitle files next to the video whose name starts with the video's stem.
+
+    ``movie.srt``, ``movie.en.srt`` and ``movie_zh.vtt`` match ``movie.mp4``;
+    subtitles of other videos in the same folder are never auto-loaded (they
+    remain available through "Load External Subtitle...").
+    """
     if not video_path or not os.path.exists(video_path):
         return []
 
@@ -174,7 +179,6 @@ def find_subtitles_for_video(video_path: str) -> list[str]:
     base_stem = os.path.splitext(os.path.basename(video_path))[0].lower()
     
     exact_matches: list[str] = []
-    other_matches: list[str] = []
 
     try:
         for entry in os.scandir(parent_dir):
@@ -186,14 +190,11 @@ def find_subtitles_for_video(video_path: str) -> list[str]:
                 full_path = os.path.abspath(entry.path)
                 if stem == base_stem or stem.startswith(base_stem + ".") or stem.startswith(base_stem + "_") or stem.startswith(base_stem + "-"):
                     exact_matches.append(full_path)
-                else:
-                    other_matches.append(full_path)
     except OSError:
         pass
 
     exact_matches.sort()
-    other_matches.sort()
-    return exact_matches + other_matches
+    return exact_matches
 
 
 def find_sibling_videos(video_path: str, supported_extensions: Set[str]) -> tuple[list[str], int]:

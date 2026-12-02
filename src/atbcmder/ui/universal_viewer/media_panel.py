@@ -9,19 +9,21 @@ from typing import Any, Optional
 
 from PySide6.QtCore import QEvent, QPoint, QSizeF, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import (
-    QFont, QGuiApplication, QKeyEvent, QMouseEvent, QPainter, QPixmap, QWheelEvent,
+    QDesktopServices, QFont, QGuiApplication, QImage, QKeyEvent, QMouseEvent, QPainter, QPixmap,
+    QWheelEvent,
 )
 from PySide6.QtWidgets import (
-    QFileDialog, QFrame, QGraphicsScene, QGraphicsView, QLabel, QMainWindow,
-    QStackedWidget, QVBoxLayout, QWidget,
+    QFileDialog, QFrame, QGraphicsScene, QGraphicsView, QHBoxLayout, QLabel, QMainWindow,
+    QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtMultimediaWidgets import QGraphicsVideoItem
 
-from .base_panel import BaseViewerPanel
+from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .subtitle_overlay import SubtitleOverlayWidget
 from .video_osd_overlay import VideoOsdControls, VideoHudFeedback, format_time_ms
 from .playlist_popup import PlaylistPopup
+from .theme_subscription import ThemeSubscription
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.media_helpers import (
     SubtitleTrack, find_subtitles_for_video, find_sibling_videos,
@@ -185,6 +187,8 @@ class AudioWidget(QWidget):
         self._using_unknown_artist: bool = True
         self._using_unknown_album: bool = True
         self._has_cover_art: bool = False
+        # HUD feedback (volume, speed, seek) also works in audio mode.
+        self.hud_feedback = VideoHudFeedback(self)
 
         self.layout = QVBoxLayout(self)
         self.layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -226,14 +230,14 @@ class AudioWidget(QWidget):
 
         self.setDefaultCover()
         self.apply_theme()
-        try:
-            from atbcmder.core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
-            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
+        self._theme_subscription = ThemeSubscription(self)
+        self._theme_subscription.bind(self._on_theme_changed)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self.apply_theme()
+
+    def release_theme(self) -> None:
+        self._theme_subscription.release()
 
     def apply_theme(self) -> None:
         """Apply cohesive light/dark palette colors to AudioWidget and labels."""
@@ -280,6 +284,11 @@ class AudioWidget(QWidget):
         super().changeEvent(event)
         if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
             self.apply_theme()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self.hud_feedback.setGeometry(self.rect())
+        self.hud_feedback.raise_()
 
     def setDefaultCover(self) -> None:
         self._has_cover_art = False
@@ -402,6 +411,17 @@ class AudioWidget(QWidget):
             logger.debug("Failed to extract media cover art: %s", exc)
 
 
+def _writable_snapshot_dir(preferred: str) -> str:
+    """*preferred* if writable, else ~/Pictures, ~/Desktop or the temp folder."""
+    import tempfile
+    from atbcmder.utils.path_utils import real_home
+    home = real_home()
+    for candidate in (preferred, os.path.join(home, "Pictures"), os.path.join(home, "Desktop")):
+        if candidate and os.path.isdir(candidate) and os.access(candidate, os.W_OK):
+            return candidate
+    return tempfile.gettempdir()
+
+
 class MediaPanel(BaseViewerPanel):
     """Universal Viewer media playback panel supporting video, audio, subtitles, playlists, and OSD."""
 
@@ -413,6 +433,8 @@ class MediaPanel(BaseViewerPanel):
     REQUIRED_PACKAGES = []
 
     file_changed = Signal(str)
+
+    CAPABILITIES = ViewerCapabilities.FULLSCREEN_AUTO_HIDE
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -444,6 +466,24 @@ class MediaPanel(BaseViewerPanel):
         self.player.setAudioOutput(self.audio_output)
         self.audio_output.setVolume(1.0)
 
+        # Inline error banner (corrupt / unsupported media)
+        self.error_banner = QFrame(self)
+        self.error_banner.setObjectName("MediaErrorBanner")
+        self.error_banner.setStyleSheet(
+            "QFrame#MediaErrorBanner { background: rgba(255, 59, 48, 0.14); "
+            "border-bottom: 1px solid rgba(255, 59, 48, 0.45); }"
+        )
+        banner_row = QHBoxLayout(self.error_banner)
+        banner_row.setContentsMargins(space("md"), space("xs"), space("md"), space("xs"))
+        self.error_label = QLabel(self.error_banner)
+        self.error_label.setWordWrap(True)
+        self.btn_open_system = QPushButton(self.error_banner)
+        self.btn_open_system.clicked.connect(self.open_in_system_player)
+        banner_row.addWidget(self.error_label, 1)
+        banner_row.addWidget(self.btn_open_system)
+        self.error_banner.hide()
+        self.main_layout.addWidget(self.error_banner)
+
         # Stacks (Video / Audio)
         self.display_stack = QStackedWidget(self)
         self.main_layout.addWidget(self.display_stack, stretch=1)
@@ -455,23 +495,22 @@ class MediaPanel(BaseViewerPanel):
         self.display_stack.addWidget(self.video_container)
         self.display_stack.addWidget(self.audio_widget)
 
-        # OSD Controls Bar
+        # OSD Controls: a floating overlay (not in the layout), so hiding it in
+        # fullscreen never makes the video jump.
         self.osd_controls = VideoOsdControls(self)
-        self.main_layout.addWidget(self.osd_controls)
+        self._last_error: str = ""
 
         # Inactivity timer for auto-hiding OSD and mouse cursor in fullscreen
         self._inactivity_timer = QTimer(self)
         self._inactivity_timer.setInterval(2500)
         self._inactivity_timer.timeout.connect(self._on_inactivity_timeout)
 
-        # Self-owned resume timer (stopped on load/cleanup and guarded by target filepath)
-        self._resume_timer = QTimer(self)
-        self._resume_timer.setSingleShot(True)
-        self._resume_timer.timeout.connect(self._on_resume_timer_timeout)
+        # Resume position waiting for LoadedMedia (guarded by target filepath)
         self._pending_resume_filepath: str = ""
         self._pending_resume_pos_ms: int = 0
 
         self._is_active: bool = True
+        self._installed_window: Optional[QWidget] = None
 
         # Signals
         self._connect_signals()
@@ -482,6 +521,7 @@ class MediaPanel(BaseViewerPanel):
         self.player.durationChanged.connect(self._on_duration_changed)
         self.player.playbackStateChanged.connect(self._on_playback_state_changed)
         self.player.mediaStatusChanged.connect(self._on_media_status_changed)
+        self.player.errorOccurred.connect(self._on_player_error)
 
         # OSD Controls signals
         self.osd_controls.play_pause_clicked.connect(self.toggle_play)
@@ -502,13 +542,22 @@ class MediaPanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         """Load media file and initialize subtitle detection, playlist and resume."""
-        self._resume_timer.stop()
         self._pending_resume_filepath = ""
         self._pending_resume_pos_ms = 0
 
         self._is_loaded = True
+        self._is_active = True
         self.filepath = os.path.abspath(filepath)
         self.rotation_degrees = 0
+        self.error_banner.hide()
+        self._last_error = ""
+        if self._installed_window is None and self.isVisible():
+            self._install_window_filter()
+        # cleanup() detaches the outputs; re-attach them when the panel is reused.
+        if self.player.audioOutput() is None:
+            self.player.setAudioOutput(self.audio_output)
+        if self.player.videoOutput() is None:
+            self.player.setVideoOutput(self.video_container.video_widget.video_item)
         self.video_container.video_widget.setRotation(0)
 
         try:
@@ -541,18 +590,20 @@ class MediaPanel(BaseViewerPanel):
             self.osd_controls.btn_snapshot.hide()
             self.osd_controls.btn_subtitles.hide()
             self.osd_controls.btn_fullscreen.hide()
+            self._load_playlist()
+        self._update_osd_margins()
 
-        self.player.setSource(QUrl.fromLocalFile(self.filepath))
-        self.player.play()
-
-        # Check playback history resume
+        # Playback history resume: applied once the media reports it is loaded
+        # (mediaStatusChanged), never on a timer that races the backend.
         saved_pos = self.history_mgr.get_position(self.filepath)
         if saved_pos and saved_pos > 3000:
             self._pending_resume_filepath = self.filepath
             self._pending_resume_pos_ms = saved_pos
-            self._resume_timer.start(150)
 
-    def _on_resume_timer_timeout(self) -> None:
+        self.player.setSource(QUrl.fromLocalFile(self.filepath))
+        self.player.play()
+
+    def _apply_pending_resume(self) -> None:
         target_path = self._pending_resume_filepath
         pos_ms = self._pending_resume_pos_ms
         self._pending_resume_filepath = ""
@@ -582,9 +633,8 @@ class MediaPanel(BaseViewerPanel):
             self.osd_controls.update_subtitles_menu([], -1)
 
     def _load_playlist(self) -> None:
-        self.sibling_videos, self.sibling_index = find_sibling_videos(
-            self.filepath, self.VIDEO_EXTENSIONS
-        )
+        extensions = self.VIDEO_EXTENSIONS if self.is_video_mode else self.AUDIO_EXTENSIONS
+        self.sibling_videos, self.sibling_index = find_sibling_videos(self.filepath, extensions)
         has_siblings = len(self.sibling_videos) > 1
         self.osd_controls.btn_prev.setEnabled(has_siblings)
         self.osd_controls.btn_next.setEnabled(has_siblings)
@@ -765,11 +815,9 @@ class MediaPanel(BaseViewerPanel):
             self.sibling_index = idx
             self.load(target_file)
             self.file_changed.emit(target_file)
-            win = self.window()
-            if hasattr(win, "open_file"):
-                win.filepath = target_file
-                if hasattr(win, "_update_title"):
-                    win._update_title()
+            sync = getattr(self.window(), "sync_current_file", None)
+            if callable(sync):
+                sync(target_file)
 
     def _on_playlist_video_selected(self, path: str) -> None:
         target_abs = os.path.abspath(path)
@@ -806,6 +854,20 @@ class MediaPanel(BaseViewerPanel):
     # Snapshot / Frame Capture
     # ------------------------------------------------------------------
 
+    def _current_frame_image(self) -> QImage:
+        """Decoded frame from the video sink (exact pixels, works with hardware
+        decoding); falls back to grabbing the widget."""
+        try:
+            sink = self.video_container.video_widget.video_item.videoSink()
+            frame = sink.videoFrame() if sink is not None else None
+            if frame is not None and frame.isValid():
+                image = frame.toImage()
+                if not image.isNull():
+                    return image
+        except (AttributeError, RuntimeError):
+            pass
+        return self.video_container.video_widget.grab().toImage()
+
     def capture_snapshot(self) -> None:
         """Capture the current video frame, save it to file, and copy to clipboard."""
         try:
@@ -813,14 +875,12 @@ class MediaPanel(BaseViewerPanel):
                 self.show_hud("⚠️", tr("Failed to capture snapshot"))
                 return
 
-            pixmap = self.video_container.video_widget.grab()
-            img = pixmap.toImage()
+            img = self._current_frame_image()
             if img.isNull() or img.width() == 0:
                 self.show_hud("⚠️", tr("Failed to capture snapshot"))
                 return
 
-            # Save to same directory
-            base_dir = os.path.dirname(self.filepath)
+            base_dir = _writable_snapshot_dir(os.path.dirname(self.filepath))
             stem = os.path.splitext(os.path.basename(self.filepath))[0]
             timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
             filename = f"{stem}_snapshot_{timestamp}.png"
@@ -855,11 +915,9 @@ class MediaPanel(BaseViewerPanel):
             self._enter_fullscreen_mode(win)
 
     def _enter_fullscreen_mode(self, win: QWidget) -> None:
-        if isinstance(win, QMainWindow):
-            if hasattr(win, "toolbar") and win.toolbar:
-                win.toolbar.hide()
-            if hasattr(win, "statusBar") and win.statusBar():
-                win.statusBar().hide()
+        # The host's top bar stays up with the OSD and hides with it on inactivity.
+        if isinstance(win, QMainWindow) and win.statusBar():
+            win.statusBar().hide()
         self.video_container.video_widget.setFocus()
         self._inactivity_timer.start()
 
@@ -872,19 +930,16 @@ class MediaPanel(BaseViewerPanel):
         self._inactivity_timer.stop()
         self._set_video_cursor(Qt.CursorShape.ArrowCursor)
         self.osd_controls.show()
-        if isinstance(win, QMainWindow):
-            if hasattr(win, "_update_toolbar_for_panel"):
-                win._update_toolbar_for_panel(self)
-            elif hasattr(win, "toolbar") and win.toolbar:
-                win.toolbar.show()
-            if hasattr(win, "statusBar") and win.statusBar():
-                win.statusBar().show()
+        self.chrome_visibility_requested.emit(True)
+        if isinstance(win, QMainWindow) and win.statusBar():
+            win.statusBar().show()
 
     def on_user_active(self) -> None:
         """Wake up controls and restore cursor on mouse movement."""
         self._set_video_cursor(Qt.CursorShape.ArrowCursor)
         self.osd_controls.show()
         if self.window() and self.window().isFullScreen():
+            self.chrome_visibility_requested.emit(True)
             self._inactivity_timer.start()
 
     def _on_inactivity_timeout(self) -> None:
@@ -893,6 +948,7 @@ class MediaPanel(BaseViewerPanel):
         if win and win.isFullScreen():
             self._set_video_cursor(Qt.CursorShape.BlankCursor)
             self.osd_controls.hide()
+            self.chrome_visibility_requested.emit(False)
 
     @property
     def controls_widget(self) -> QWidget:
@@ -901,10 +957,9 @@ class MediaPanel(BaseViewerPanel):
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
-        win = self.window()
-        if win and not getattr(self, "_installed_event_filter", False):
-            win.installEventFilter(self)
-            self._installed_event_filter = True
+        if self._installed_window is None:
+            self._install_window_filter()
+        self._position_osd()
 
     def eventFilter(self, watched, event) -> bool:
         if event.type() == QEvent.Type.WindowStateChange:
@@ -917,7 +972,8 @@ class MediaPanel(BaseViewerPanel):
         return super().eventFilter(watched, event)
 
     def show_hud(self, icon: str, text: str, progress: Optional[int] = None) -> None:
-        self.video_container.hud_feedback.show_feedback(icon, text, progress)
+        hud = self.video_container.hud_feedback if self.is_video_mode else self.audio_widget.hud_feedback
+        hud.show_feedback(icon, text, progress)
 
     # ------------------------------------------------------------------
     # Keyboard Event Handler
@@ -972,10 +1028,12 @@ class MediaPanel(BaseViewerPanel):
         elif key in (Qt.Key.Key_C, Qt.Key.Key_V):
             self.cycle_subtitles()
             return True
-        elif key in (Qt.Key.Key_N, Qt.Key.Key_PageDown):
+        elif key == Qt.Key.Key_PageDown:
+            # N / P belong to the viewer's file navigator; PageDown / PageUp
+            # step through the sibling-video playlist.
             self.next_video()
             return True
-        elif key in (Qt.Key.Key_P, Qt.Key.Key_PageUp):
+        elif key == Qt.Key.Key_PageUp:
             self.prev_video()
             return True
         elif key == Qt.Key.Key_L:
@@ -1015,6 +1073,10 @@ class MediaPanel(BaseViewerPanel):
         self.osd_controls.set_play_state(is_playing)
 
     def _on_media_status_changed(self, status: QMediaPlayer.MediaStatus) -> None:
+        if status in (QMediaPlayer.MediaStatus.LoadedMedia, QMediaPlayer.MediaStatus.BufferedMedia):
+            self._apply_pending_resume()
+        elif status == QMediaPlayer.MediaStatus.InvalidMedia:
+            self._pending_resume_filepath = ""
         if status == QMediaPlayer.MediaStatus.EndOfMedia:
             if self.loop_mode == "single":
                 self.player.setPosition(0)
@@ -1025,6 +1087,56 @@ class MediaPanel(BaseViewerPanel):
                     if self.loop_mode == "playlist" or self.sibling_index < len(self.sibling_videos) - 1:
                         self.next_video()
 
+    def _on_player_error(self, error: QMediaPlayer.Error, message: str = "") -> None:
+        if error == QMediaPlayer.Error.NoError:
+            return
+        self._last_error = message or tr("Unknown error")
+        self._pending_resume_filepath = ""
+        self._show_error_banner()
+
+    def _show_error_banner(self) -> None:
+        self.error_label.setText(safe_tr("This file cannot be played: %s", self._last_error))
+        self.btn_open_system.setText(tr("Open in System Player"))
+        self.error_banner.show()
+
+    def open_in_system_player(self) -> bool:
+        """Hand the current file to the default macOS application."""
+        if not self.filepath:
+            return False
+        return QDesktopServices.openUrl(QUrl.fromLocalFile(self.filepath))
+
+    def _update_osd_margins(self) -> None:
+        """Video plays under the floating OSD; audio reserves room for it."""
+        reserve = 0 if self.is_video_mode else self.osd_controls.sizeHint().height() + 2 * space("sm")
+        self.main_layout.setContentsMargins(0, 0, 0, reserve)
+        self._position_osd()
+
+    def _position_osd(self) -> None:
+        margin = space("sm")
+        height = self.osd_controls.sizeHint().height()
+        width = max(0, self.width() - 2 * margin)
+        self.osd_controls.setGeometry(margin, max(0, self.height() - height - margin), width, height)
+        self.osd_controls.raise_()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._position_osd()
+
+    def _install_window_filter(self) -> None:
+        win = self.window()
+        if win is not None and win is not self:
+            win.installEventFilter(self)
+            self._installed_window = win
+
+    def _remove_window_filter(self) -> None:
+        win = self._installed_window
+        self._installed_window = None
+        if win is not None:
+            try:
+                win.removeEventFilter(self)
+            except RuntimeError:  # Window already deleted.
+                pass
+
     def _save_current_position(self) -> None:
         if self.filepath and self.player.duration() > 0:
             pos = self.player.position()
@@ -1033,13 +1145,18 @@ class MediaPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Save history and release media resources cleanly."""
+        super().cleanup()
+        if hasattr(self, "audio_widget"):
+            self.audio_widget.release_theme()
         self._is_active = False
         self._inactivity_timer.stop()
-        self._resume_timer.stop()
         self._pending_resume_filepath = ""
         self._pending_resume_pos_ms = 0
         self._save_current_position()
+        self._remove_window_filter()
         self.player.stop()
+        # Release the decoder / file handle, then detach outputs; load() re-attaches.
+        self.player.setSource(QUrl())
         self.player.setVideoOutput(None)
         self.player.setAudioOutput(None)
 

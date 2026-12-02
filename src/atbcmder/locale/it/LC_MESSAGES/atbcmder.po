@@ -229,8 +229,9 @@ msgstr "&Esporta configurazione..."
 msgid "&Extract Files..."
 msgstr "&Estrai file..."
 
-#~ msgid "&File"
-#~ msgstr "&File"
+#: src/atbcmder/ui/universal_viewer/dialog.py:269
+msgid "&File"
+msgstr "&Archivio"
 
 #: src/atbcmder/ui/editor/window.py:246
 #: src/atbcmder/ui/editor/window.py:1067
@@ -403,8 +404,9 @@ msgstr "&Annulla"
 msgid "&Verify Checksum..."
 msgstr "&Verifica Checksum..."
 
-#~ msgid "&View"
-#~ msgstr "&Visualizzazione"
+#: src/atbcmder/ui/universal_viewer/dialog.py:270
+msgid "&View"
+msgstr "&Visualizzazione"
 
 #: src/atbcmder/ui/main_window.py:1812
 msgid "&Visit ATBCmder Website"
@@ -499,10 +501,8 @@ msgstr "10 MB"
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (unità ZIP)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:289
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:431
-msgid "10s ⏩"
-msgstr "10 secondi ⏩"
+#~ msgid "10s ⏩"
+#~ msgstr "10 secondi ⏩"
 
 #~ msgid "1:1"
 #~ msgstr "1:1"
@@ -7940,10 +7940,8 @@ msgstr "Passaggio successivo"
 msgid "Next Track"
 msgstr "Traccia successiva"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
-msgid "Next Video (N)"
-msgstr "Video successivo (N)"
+#~ msgid "Next Video (N)"
+#~ msgstr "Video successivo (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -9114,10 +9112,8 @@ msgstr "Riproduci/Pausa (Spazio)"
 msgid "Play Wave File"
 msgstr "Riproduci file Wave"
 
-#: src/atbcmder/ui/audio_player_dialog.py:194
-#: src/atbcmder/ui/audio_player_dialog.py:398
-msgid "Play in background"
-msgstr "Riproduci in sottofondo"
+#~ msgid "Play in background"
+#~ msgstr "Riproduci in sottofondo"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
@@ -9297,10 +9293,8 @@ msgstr "Diapositiva precedente"
 msgid "Previous Track"
 msgstr "Traccia precedente"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
-msgid "Previous Video (P)"
-msgstr "Video precedente (P)"
+#~ msgid "Previous Video (P)"
+#~ msgstr "Video precedente (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -12331,10 +12325,8 @@ msgstr "Scrivi stringa su file"
 msgid "Subject:"
 msgstr "Oggetto:"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
-msgid "Subtitles"
-msgstr "Sottotitoli"
+#~ msgid "Subtitles"
+#~ msgstr "Sottotitoli"
 
 msgid "Subtitles (*.srt *.vtt)"
 msgstr "Sottotitoli (*.srt *.vtt)"
@@ -14465,10 +14457,8 @@ msgstr "⌘T (nuova scheda), ⌘W (chiudi scheda), ⌃Tab (scheda successiva)"
 msgid "⌥F5 (pack), ⌥F9 (extract)"
 msgstr "⌥F5 (pacchetto), ⌥F9 (estratto)"
 
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
-#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
-msgid "⏪ 10s"
-msgstr "⏪ 10 secondi"
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10 secondi"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -16881,3 +16871,113 @@ msgstr "Calcola checksum"
 #: src/atbcmder/ui/universal_viewer/dialog.py:221
 msgid "Open this file in the editor (F4)"
 msgstr "Apri questo file nell'editor (F4)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:271
+msgid "&Go"
+msgstr "&Vai"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Preview (3)"
+msgstr "Anteprima (3)"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:248
+msgid "Switch back to the rich preview (3)"
+msgstr "Torna all’anteprima formattata (3)"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:154
+msgid "For your safety this link was not opened:\n%s"
+msgstr "Per la tua sicurezza questo link non è stato aperto:\n%s"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:153
+msgid "Link Blocked"
+msgstr "Link bloccato"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:161
+msgid "Open Local File?"
+msgstr "Aprire il file locale?"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:162
+msgid ""
+"This document links to a file on your Mac:\n%s\n\nOpen it with i"
+"ts default application?"
+msgstr "Questo documento rimanda a un file sul tuo Mac:\n%s\n\nAprirlo con l’app predefinita?"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+msgid "[Invalid image data]"
+msgstr "[Dati immagine non validi]"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:401
+msgid "%s (Space)"
+msgstr "%s (Spazio)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:477
+#: src/atbcmder/ui/audio_player_dialog.py:653
+msgid "Cannot play “%s”: %s"
+msgstr "Impossibile riprodurre “%s”: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:654
+msgid "File not found"
+msgstr "File non trovato"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:469
+msgid "Next Video (Page Down)"
+msgstr "Video successivo (Pag giù)"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1099
+msgid "Open in System Player"
+msgstr "Apri nel lettore di sistema"
+
+#: src/atbcmder/ui/audio_player_dialog.py:763
+msgid "Play in background (Esc)"
+msgstr "Riproduci in background (Esc)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:770
+msgid "Playback Speed"
+msgstr "Velocità di riproduzione"
+
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:466
+msgid "Previous Video (Page Up)"
+msgstr "Video precedente (Pag su)"
+
+#: src/atbcmder/ui/audio_player_dialog.py:458
+msgid "Repeat: All"
+msgstr "Ripeti: tutti"
+
+#: src/atbcmder/ui/audio_player_dialog.py:457
+msgid "Repeat: Off"
+msgstr "Ripeti: no"
+
+#: src/atbcmder/ui/audio_player_dialog.py:459
+msgid "Repeat: One"
+msgstr "Ripeti: uno"
+
+#: src/atbcmder/ui/audio_player_dialog.py:768
+msgid "Shuffle"
+msgstr "Casuale"
+
+#: src/atbcmder/ui/universal_viewer/media_panel.py:1098
+msgid "This file cannot be played: %s"
+msgstr "Impossibile riprodurre questo file: %s"
+
+#: src/atbcmder/ui/audio_player_dialog.py:774
+msgid "Volume (↑ / ↓)"
+msgstr "Volume (↑ / ↓)"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
+msgstr "Questa cartella di lavoro è troppo grande per l’anteprima (%.0f MB; limite %.0f MB)."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:684
+msgid ""
+"Opened as a read-only snapshot: this database uses write-ahead l"
+"ogging in a folder you cannot write to, so changes not yet check"
+"pointed are not shown."
+msgstr "Aperto come istantanea in sola lettura: questo database usa il write-ahead logging in una cartella in cui non puoi scrivere, quindi le modifiche non ancora consolidate non sono visibili."
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:370
+msgid "Reading archive…"
+msgstr "Lettura dell’archivio…"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:406
+msgid "Showing the first %d entries only."
+msgstr "Vengono mostrate solo le prime %d voci."

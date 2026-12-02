@@ -6,6 +6,7 @@ Split out of ``main_window.py`` (issue #130).
 from __future__ import annotations
 
 import logging
+import os
 from typing import TYPE_CHECKING
 import weakref
 
@@ -66,10 +67,7 @@ class AudioMixin:
         filepaths = getattr(player, "filepaths", None) if player else None
         idx = getattr(player, "current_index", -1) if player else -1
         if player and filepaths and 0 <= idx < len(filepaths):
-            current_file = filepaths[idx]
-            from atbcmder.ui.audio_player_dialog import extract_audio_metadata
-            title, artist, _, _ = extract_audio_metadata(current_file)
-            self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
+            self._audio_marquee_text = self._audio_display_title(filepaths[idx])
         else:
             self._audio_marquee_text = tr("Audio Playing")
         self._audio_marquee_pos = 0
@@ -176,13 +174,28 @@ class AudioMixin:
                 self._audio_marquee_label.setText(f"🎵 {display_text}")
                 self._audio_marquee_pos = (self._audio_marquee_pos + 1) % (len(text) + 5)
 
+    def _audio_display_title(self, filepath: str) -> str:
+        """Title for the mini-bar without parsing tags on the GUI thread.
+
+        Uses the player's background-extracted metadata when it is ready and
+        the file name until then (``metadata_updated`` refreshes it later).
+        """
+        player = getattr(self, "_active_audio_player", None)
+        display_title = getattr(player, "display_title", None)
+        title = display_title(filepath) if callable(display_title) else None
+        return title or os.path.basename(filepath)
+
     def _on_audio_track_changed(self, filepath: str) -> None:
         if hasattr(self, '_audio_marquee_label'):
-            from atbcmder.ui.audio_player_dialog import extract_audio_metadata
-            title, artist, _, _ = extract_audio_metadata(filepath)
-            self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
+            self._audio_marquee_text = self._audio_display_title(filepath)
             self._audio_marquee_pos = 0
             self._audio_marquee_label.setToolTip(self._audio_marquee_text)
+
+    def _on_audio_metadata_updated(self, filepath: str) -> None:
+        player = getattr(self, "_active_audio_player", None)
+        current = getattr(player, "_current_filepath", None)
+        if filepath == current:
+            self._on_audio_track_changed(filepath)
 
     def _restore_audio_dialog(self) -> None:
         if self._active_audio_player:

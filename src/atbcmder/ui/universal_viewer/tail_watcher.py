@@ -104,7 +104,7 @@ class FileTailWatcher(QObject):
                 if stat.S_ISREG(st.st_mode):
                     self._last_inode = (st.st_dev, st.st_ino)
                     self._last_mtime_ns = st.st_mtime_ns
-            except OSError:
+            except OSError:  # file vanished before stat; polling timer will detect recreation
                 pass
 
         self._timer.start()

@@ -234,7 +234,7 @@ def parse_odp_slides(filepath: str) -> list[OdpSlide]:
                                     mime = mimetypes.guess_type(norm_href)[0] or "image/png"
                                     b64 = base64.b64encode(blob).decode("ascii")
                                     images.append((mime, b64))
-                            except Exception as exc:
+                            except Exception as exc:  # unreadable or corrupt embedded ODP image; skip it
                                 _log.debug("Skipping ODP image %s: %s", norm_href, exc)
 
                     # Text boxes
@@ -287,7 +287,7 @@ def parse_chart_xml(xml_bytes: bytes) -> Optional[PptxChartData]:
     """Parse DrawingML ``ppt/charts/chart*.xml`` into labels and series values."""
     try:
         root = defused_ET.fromstring(xml_bytes)
-    except Exception:
+    except Exception:  # malformed chart XML; skip chart extraction
         return None
 
     title_parts: list[str] = []
@@ -345,7 +345,7 @@ def parse_smartart_xml(xml_bytes: bytes) -> list[str]:
     """Extract ordered readable text nodes from ``ppt/diagrams/data*.xml``."""
     try:
         root = defused_ET.fromstring(xml_bytes)
-    except Exception:
+    except Exception:  # malformed SmartArt XML; skip diagram text extraction
         return []
 
     nodes: list[str] = []

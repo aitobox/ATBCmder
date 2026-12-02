@@ -258,7 +258,7 @@ def _copy_stream_capped(
     except BaseException:
         try:
             os.remove(tmp_path)
-        except OSError:
+        except OSError:  # best-effort cleanup of partial temp file before re-raising
             pass
         raise
     return written

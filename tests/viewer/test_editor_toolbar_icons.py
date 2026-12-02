@@ -26,7 +26,7 @@ def auto_discard_editor_changes():
 
 
 def test_editor_toolbar_icon_size_and_actions(tmp_path: Path, qtbot) -> None:
-    """Verify that editor toolbar has 20x20 icon size, 12 non-empty icon actions, and no ampersands."""
+    """Verify that editor toolbar has 20x20 icon size, 13 non-empty icon actions, and no ampersands."""
     f = tmp_path / "test.txt"
     f.write_text("hello toolbar", encoding="utf-8")
 
@@ -36,10 +36,14 @@ def test_editor_toolbar_icon_size_and_actions(tmp_path: Path, qtbot) -> None:
 
     assert win.toolbar.iconSize() == QSize(20, 20)
 
-    # Expected actions on toolbar
+    # Expected actions on toolbar (including Diff Unsaved Changes added in #378)
     tb_actions = [a for a in win.toolbar.actions()
                   if not a.isSeparator() and a is not win._toolbar_overflow.chevron_action]
-    assert len(tb_actions) == 12
+    assert len(tb_actions) == 13
+    assert hasattr(win, "_tb_action_diff_unsaved")
+    assert win._tb_action_diff_unsaved in tb_actions
+    assert not win._tb_action_diff_unsaved.icon().isNull()
+    assert win._tb_action_diff_unsaved.toolTip()
 
     for action in tb_actions:
         assert not action.icon().isNull(), f"Action {action.text()} should have a non-null icon"

@@ -1221,7 +1221,7 @@ class TextPanel(BaseViewerPanel):
             with _open_regular_binary(self._filepath) as fh:
                 fh.seek(byte_offset)
                 return fh.read(length)
-        except OSError:
+        except OSError:  # unreadable or removed file; return empty hex inspector sample
             return b""
 
     def _update_hex_inspector_for_offset(self, byte_offset: int) -> None:

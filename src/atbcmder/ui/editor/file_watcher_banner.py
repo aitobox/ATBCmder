@@ -34,7 +34,7 @@ def _stat_signature(filepath: str) -> tuple[bool, tuple[int, int] | None]:
         return False, None
     try:
         st = os.stat(filepath)
-    except OSError:
+    except OSError:  # missing or inaccessible file; treat as non-existent
         return False, None
     return True, (st.st_mtime_ns, st.st_size)
 
@@ -113,7 +113,7 @@ class ExternalChangeBanner(QWidget):
         try:
             if ThemeManager.instance().is_dark():
                 return True
-        except Exception as exc:
+        except Exception as exc:  # ThemeManager unavailable in isolated tests; fall back to palette
             _log.debug("ThemeManager dark check failed: %s", exc)
         return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
 

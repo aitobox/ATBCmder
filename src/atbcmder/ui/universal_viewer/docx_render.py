@@ -139,7 +139,7 @@ class DocxRenderer:
         import defusedxml.ElementTree as ET
         try:
             root = ET.fromstring(fn_blob)
-        except Exception:
+        except Exception:  # malformed footnotes.xml; render document without footnotes
             return notes
 
         for fn in root.findall(f"{_W}footnote"):

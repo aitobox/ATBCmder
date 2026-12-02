@@ -67,7 +67,7 @@ EPUB_THEME_PALETTES: dict[str, EpubThemePalette] = {
 EPUB_FONT_FAMILIES: tuple[tuple[str, str], ...] = (
     ("system", ""),
     ("serif", "Georgia, 'Times New Roman', 'Songti SC', serif"),
-    ("sans", "-apple-system, 'Helvetica Neue', 'PingFang SC', sans-serif"),
+    ("sans", "'Helvetica Neue', 'PingFang SC', sans-serif"),
     ("mono", "'SF Mono', Menlo, Monaco, Consolas, monospace"),
     ("georgia", "Georgia, serif"),
     ("palatino", "Palatino, 'Palatino Linotype', serif"),

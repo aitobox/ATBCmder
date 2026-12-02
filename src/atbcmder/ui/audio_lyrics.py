@@ -125,7 +125,7 @@ def find_lrc_file(audio_path: str) -> Optional[str]:
             e_stem, e_ext = os.path.splitext(entry.name)
             if e_ext.lower() == ".lrc" and e_stem.lower() == stem:
                 return os.path.abspath(entry.path)
-    except OSError:
+    except OSError:  # unreadable directory; treat as no sibling .lrc
         return None
     return None
 
@@ -158,7 +158,7 @@ def extract_embedded_lyrics(audio_path: str) -> Optional[str]:
                 cleaned = str(raw).strip()
                 if cleaned:
                     return cleaned
-    except Exception as exc:
+    except Exception as exc:  # malformed or unsupported audio tags; skip embedded lyrics
         logger.debug("Failed extracting embedded lyrics for %s: %s", audio_path, exc)
     return None
 
@@ -178,7 +178,7 @@ def load_lyrics_for_track(audio_path: str) -> Optional[LyricsDocument]:
                 if doc.lines:
                     return doc
                 break
-            except (UnicodeDecodeError, OSError):
+            except (UnicodeDecodeError, OSError):  # try next fallback encoding for .lrc file
                 continue
 
     embedded = extract_embedded_lyrics(audio_path)

@@ -325,7 +325,7 @@ def find_link_at(link_model: Any, page: int, pdf_point: QPointF) -> Optional[Any
                     found = idx.data(link_role)
                     if found is not None and found.isValid():
                         return found
-    except Exception as exc:
+    except Exception as exc:  # QtPdf link model lookup failed; treat position as non-link
         _log.debug("Link lookup failed at page %d: %s", page, exc)
     return None
 

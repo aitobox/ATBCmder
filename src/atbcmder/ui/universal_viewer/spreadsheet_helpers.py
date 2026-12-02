@@ -233,12 +233,12 @@ def close_workbook_payload(payload: Optional[WorkbookLoadPayload]) -> None:
         if wb is not None:
             try:
                 wb.close()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown of stale openpyxl workbook handle
                 _log.debug("Failed to close stale workbook handle: %s", exc)
     if payload.xls_book is not None:
         try:
             payload.xls_book.release_resources()
-        except Exception as exc:
+        except Exception as exc:  # best-effort teardown of stale xlrd workbook handle
             _log.debug("Failed to release stale XLS workbook handle: %s", exc)
 
 

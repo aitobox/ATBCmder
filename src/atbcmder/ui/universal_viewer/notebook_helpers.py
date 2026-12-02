@@ -586,7 +586,7 @@ def _resolve_attachment_bundle(
                 compact = uri.split(",", 1)[1]
                 try:
                     raw_bytes = base64.b64decode(compact, validate=True)
-                except Exception:
+                except Exception:  # malformed base64 attachment payload; skip embedding image
                     return None
                 cid = f"cid:nb-att-{len(image_resources)}"
                 image_resources.append((cid, raw_bytes))

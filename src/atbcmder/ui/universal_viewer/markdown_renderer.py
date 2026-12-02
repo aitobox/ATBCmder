@@ -75,7 +75,7 @@ def extract_yaml_frontmatter(source: str) -> tuple[list[tuple[str, str]], str, i
     try:
         import yaml
         parsed = yaml.safe_load(yaml_text)
-    except Exception:
+    except Exception:  # invalid YAML frontmatter or PyYAML unavailable; treat as body text
         return [], text, 0
 
     if not isinstance(parsed, dict) or not parsed:

@@ -389,7 +389,7 @@ class PygmentsHighlighter(QSyntaxHighlighter):
         if alias:
             try:
                 return get_lexer_by_name(alias, stripnl=False)
-            except Exception as exc:
+            except Exception as exc:  # Try the next lookup strategy.
                 logger.debug("Pygments explicit alias lookup failed for %s -> %s: %s", name, alias, exc)
 
         # 1. Try filename / path if contains dot, slash, or matches well-known files

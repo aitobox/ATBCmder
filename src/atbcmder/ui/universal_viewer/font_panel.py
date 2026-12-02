@@ -580,13 +580,13 @@ class FontPanel(BaseViewerPanel):
         for tag, enabled in self._feature_states.items():
             try:
                 font.setFeature(QFont.Tag(tag), 1 if enabled else 0)
-            except Exception as exc:
+            except Exception as exc:  # unsupported OpenType feature tag on this Qt/font backend
                 _log.debug("Failed to apply OpenType feature %s: %s", tag, exc)
 
         for tag, val in self._axis_values.items():
             try:
                 font.setVariableAxis(QFont.Tag(tag), float(val))
-            except Exception as exc:
+            except Exception as exc:  # unsupported variable font axis on this Qt/font backend
                 _log.debug("Failed to apply variable axis %s=%s: %s", tag, val, exc)
 
         return font

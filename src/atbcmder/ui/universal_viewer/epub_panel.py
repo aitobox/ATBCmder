@@ -251,7 +251,7 @@ class _EpubModel:
                     data = item.get_content()
                     if data:
                         return bytes(data)
-        except Exception:
+        except Exception:  # malformed EPUB cover metadata or archive entry; omit cover
             return None
         return None
 

@@ -41,7 +41,7 @@ def parse_m3u(filepath: str) -> list[PlaylistEntry]:
             with open(filepath, "r", encoding=enc) as fh:
                 content = fh.read()
             break
-        except (UnicodeDecodeError, OSError):
+        except (UnicodeDecodeError, OSError):  # try next fallback encoding for M3U playlist
             continue
 
     if not content:

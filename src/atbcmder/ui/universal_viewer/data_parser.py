@@ -201,7 +201,7 @@ def format_raw_source(
         try:
             obj = json_loads(text)
             return json.dumps(obj, indent=2, ensure_ascii=False, default=str), "json"
-        except Exception:
+        except Exception:  # invalid JSON; display raw text unformatted
             return text, "json"
 
     if ext_low in (".jsonl", ".ndjson"):
@@ -215,7 +215,7 @@ def format_raw_source(
                 obj = json_loads(stripped)
                 formatted_lines.append(json.dumps(obj, indent=2, ensure_ascii=False, default=str))
             return "\n".join(formatted_lines), "json"
-        except Exception:
+        except Exception:  # invalid JSONL line; display raw text unformatted
             return text, "json"
 
     if ext_low in (".yaml", ".yml"):
@@ -231,7 +231,7 @@ def format_raw_source(
             obj = plistlib.loads(clean_raw)
             xml_bytes = plistlib.dumps(obj, fmt=plistlib.FMT_XML)
             return xml_bytes.decode("utf-8", errors="replace"), "xml"
-        except Exception:
+        except Exception:  # malformed plist; fall back to raw decoded text
             return decode_utf8_no_bom(raw), "xml"
 
     if ext_low == ".xml":
@@ -244,7 +244,7 @@ def format_raw_source(
             if hasattr(std_et, "indent"):
                 std_et.indent(root, space="  ")
             return std_et.tostring(root, encoding="unicode"), "xml"
-        except Exception:
+        except Exception:  # malformed XML or missing defusedxml; fall back to raw text
             return decode_utf8_no_bom(raw), "xml"
 
     return decode_utf8_no_bom(raw), "json"
@@ -324,9 +324,9 @@ def serialize_subtree(value: Any, fmt: str = "json") -> str:
             import yaml
 
             return yaml.safe_dump(value, allow_unicode=True, sort_keys=False).rstrip("\n")
-        except Exception as exc:
+        except Exception as exc:  # PyYAML missing or dump failed; fall back to JSON below
             _log.debug("YAML subtree serialization failed, falling back to JSON: %s", exc)
     try:
         return json.dumps(value, indent=2, ensure_ascii=False, default=str)
-    except Exception:
+    except Exception:  # non-serializable value; fall back to plain str()
         return str(value)

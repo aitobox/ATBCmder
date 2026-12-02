@@ -313,7 +313,7 @@ def _pillow_frame_info(filepath: str) -> tuple[bool, int]:
                 return False, max(1, n_frames)
             is_anim = bool(getattr(img, "is_animated", False)) and n_frames > 1
             return is_anim, max(1, n_frames)
-    except Exception:
+    except Exception:  # unreadable or unsupported by Pillow; fall back to single-frame default
         return False, 1
 
 

@@ -991,7 +991,7 @@ class EditorWindow(QMainWindow):
         self._diff_temp_files.discard(path)
         try:
             os.unlink(path)
-        except OSError:
+        except OSError:  # best-effort temp file cleanup; file may already be removed
             pass
 
     def _cleanup_diff_temp_files(self) -> None:
@@ -1039,7 +1039,7 @@ class EditorWindow(QMainWindow):
         if not diff_result.hunks:
             try:
                 os.unlink(tmp_path)
-            except OSError:
+            except OSError:  # best-effort temp file cleanup when no diff hunks exist
                 pass
             QMessageBox.information(
                 self,

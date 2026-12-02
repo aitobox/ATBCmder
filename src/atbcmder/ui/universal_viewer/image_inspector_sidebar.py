@@ -32,7 +32,7 @@ def _inspector_is_dark() -> bool:
     try:
         from atbcmder.core.theme_manager import ThemeManager
         return ThemeManager.instance().is_dark()
-    except Exception:
+    except Exception:  # ThemeManager unavailable in isolated tests; default to light mode
         return False
 
 

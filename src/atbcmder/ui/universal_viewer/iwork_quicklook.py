@@ -70,7 +70,7 @@ def cleanup_temp_dir(path: Optional[str]) -> None:
             shutil.rmtree(path, ignore_errors=True)
         elif os.path.exists(path):
             os.unlink(path)
-    except OSError as exc:
+    except OSError as exc:  # best-effort temp preview cleanup
         _log.debug("Failed to clean up preview temp path %s: %s", path, exc)
 
 
@@ -322,7 +322,7 @@ class QuickLookPreviewWidget(QWidget):
                     self._pdf_panel.load(preview_path)  # type: ignore[attr-defined]
                     self._stack.setCurrentWidget(self._pdf_panel)
                     return True
-            except Exception as exc:
+            except Exception as exc:  # PDF engine unavailable or failed; show fallback message below
                 _log.debug("Embedded PdfPanel load failed for %s: %s", preview_path, exc)
             self.show_message(tr("PDF preview engine is not available."))
             return False
@@ -345,7 +345,7 @@ class QuickLookPreviewWidget(QWidget):
         if self._pdf_panel is not None:
             try:
                 self._pdf_panel.cleanup()  # type: ignore[attr-defined]
-            except Exception as exc:
+            except Exception as exc:  # best-effort embedded PdfPanel cleanup during teardown
                 _log.debug("PdfPanel cleanup inside QuickLookPreviewWidget failed: %s", exc)
         self._current_image = None
         self._image_label.clear()

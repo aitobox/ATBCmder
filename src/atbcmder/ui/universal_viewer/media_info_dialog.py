@@ -79,7 +79,7 @@ def _meta_value(meta: Any, key: QMediaMetaData.Key) -> Any:
         return None
     try:
         return meta.value(key)
-    except Exception:
+    except Exception:  # unsupported QMediaMetaData key on this backend; treat as absent
         return None
 
 
@@ -114,7 +114,7 @@ def collect_media_info(
         file_rows.append((tr("Path"), filepath))
         try:
             file_rows.append((tr("File Size"), format_file_size(os.path.getsize(filepath))))
-        except OSError:
+        except OSError:  # file disappeared or inaccessible; omit file size row
             pass
     fmt = _meta_string(meta, QMediaMetaData.Key.FileFormat)
     if not fmt and filepath:
@@ -204,7 +204,7 @@ def collect_media_info(
                     channels_str = tr("Stereo (2)")
                 elif ch > 2:
                     channels_str = f"{ch}"
-        except Exception as exc:
+        except Exception as exc:  # optional mutagen enrichment failed; continue with Qt metadata
             logger.debug("mutagen info probe failed for %s: %s", filepath, exc)
 
     if a_br:

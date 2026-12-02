@@ -1182,7 +1182,7 @@ class SpreadsheetPanel(BaseViewerPanel):
                 for c_idx, cell in enumerate(row):
                     if isinstance(cell, str) and cell.startswith("="):
                         formulas[(r_idx, c_idx)] = cell
-        except Exception as exc:
+        except Exception as exc:  # formula extraction is optional; fall back to evaluated values
             _log.debug("Failed to extract XLSX formulas for %s: %s", sheet_name, exc)
         return formulas
 
@@ -1508,7 +1508,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         if self._current_formula_wb:
             try:
                 self._current_formula_wb.close()
-            except Exception as exc:
+            except Exception as exc:  # best-effort teardown; the stream may already be closed
                 _log.debug("Failed to close formula workbook: %s", exc)
             self._current_formula_wb = None
         if self._current_xls_book:

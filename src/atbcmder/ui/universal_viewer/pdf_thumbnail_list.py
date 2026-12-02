@@ -85,7 +85,7 @@ class _ThumbnailRenderRunnable(QRunnable):
             finally:
                 try:
                     worker_doc.close()
-                except Exception as exc:
+                except Exception as exc:  # best-effort worker QPdfDocument close on teardown
                     _log.debug("Failed to close worker QPdfDocument: %s", exc)
         self.signals.rendered.emit(self._generation, self._page, img)
 

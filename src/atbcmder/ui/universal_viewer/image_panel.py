@@ -24,15 +24,10 @@ from PySide6.QtWidgets import (
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.image_metadata import extract_image_metadata, has_exif_metadata
 from atbcmder.core.thumbnail_manager import SUPPORTED_EXTENSIONS
 from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.core.theme_metrics import font_px, insets
-
-try:
-    from PIL import Image, ExifTags
-    HAS_PILLOW = True
-except ImportError:
-    HAS_PILLOW = False
 
 logger = logging.getLogger(__name__)
 
@@ -560,22 +555,9 @@ class ImagePanel(BaseViewerPanel):
                 self.view._pixmap_item.setPixmap(pixmap)
 
     def _extract_metadata(self) -> None:
-        if not HAS_PILLOW or not self.filepath:
+        if not self.filepath:
             return
-        try:
-            with Image.open(self.filepath) as img:
-                self.metadata["Format"] = img.format
-                self.metadata["Mode"] = img.mode
-                self.metadata["Size"] = f"{img.width} x {img.height}"
-                info = img.getexif()
-                if info:
-                    for tag, value in info.items():
-                        decoded = ExifTags.TAGS.get(tag, tag)
-                        if isinstance(value, bytes):
-                            continue # Skip binary data
-                        self.metadata[decoded] = value
-        except Exception as exc:  # EXIF is optional; the image still shows.
-            logger.debug("Failed to extract EXIF metadata: %s", exc)
+        self.metadata = extract_image_metadata(self.filepath)
 
     def _update_info_label(self, w: int, h: int) -> None:
         if not self._is_loaded:
@@ -583,10 +565,9 @@ class ImagePanel(BaseViewerPanel):
         file_size = os.path.getsize(self.filepath) if self.filepath and os.path.exists(self.filepath) else 0
         size_mb = file_size / (1024 * 1024)
         self.info_lbl.setText(f"{w} × {h} px | {size_mb:.2f} {tr('MB')} ({file_size:,} {tr('bytes')})")
-        
-        # Hide EXIF button if no metadata (other than format/mode/size)
-        has_exif = len(self.metadata) > 3
-        self.btn_exif.setVisible(has_exif)
+
+        # Hide EXIF button if no metadata (other than format/mode/size/file size)
+        self.btn_exif.setVisible(has_exif_metadata(self.metadata))
 
     def zoom_in(self) -> None:
         self.view.zoom_in()

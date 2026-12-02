@@ -17,7 +17,7 @@ from typing import Callable
 
 from PySide6.QtCore import (
     QBuffer, QByteArray, QEvent, QEventLoop, QIODevice, Qt, QRectF, QSize, Signal, QObject,
-    QRunnable, QThread, QThreadPool, QPointF, QRect,
+    QRunnable, QThread, QThreadPool, QTimer, QPointF, QRect,
 )
 from PySide6.QtGui import (
     QPixmap, QImageReader, QPainter, QColor, QIcon, QImage,
@@ -38,6 +38,18 @@ from ..core.jpeg_metadata import transplant_metadata
 from ..core.theme_manager import ThemeManager
 from ..utils.atomic_write import atomic_write_bytes
 from ..utils.qt_utils import delete_thread_when_finished, safe_disconnect
+from .image_editor_annotations import (
+    AnnotationGeometryCommand,
+    ResizableArrowAnnotation,
+    ResizableFreehandAnnotation,
+    ResizableRectAnnotation,
+    ResizableTextAnnotation,
+    extract_item_style,
+    is_annotation_handle,
+)
+from .image_editor_color import ColorAdjustments, ColorTonePanel, apply_color_adjustments
+from .image_editor_crop import CropOverlayItem, cursor_for_crop_mode, default_crop_rect
+from .image_editor_export import ExifInspectorDialog, ImageExportDialog
 from .window_geometry import restore_window_geometry, save_window_geometry
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -73,6 +85,8 @@ def _style_restore(item: object, snapshot: tuple) -> None:
         item.setHtml(snapshot[1])
     elif snapshot[0] == "shape" and hasattr(item, "setPen"):
         item.setPen(snapshot[1])
+    if hasattr(item, "update_handle_positions"):
+        item.update_handle_positions()
 
 
 class _ImageChangeCommand(QUndoCommand):
@@ -549,6 +563,8 @@ class ImageCanvas(QGraphicsView):
 
     # Emitted when a new annotation item is added (item, tool_type, label)
     annotation_added = Signal(object, object, str)
+    # Emitted when an existing annotation finishes moving or resizing (item, before_state, after_state)
+    annotation_geometry_changed = Signal(object, object, object)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -557,6 +573,7 @@ class ImageCanvas(QGraphicsView):
         self.setRenderHint(QPainter.RenderHint.Antialiasing)
         self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
+        self.setMouseTracking(True)
 
         # Disable scrollbars, we will handle panning via drag
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -569,6 +586,7 @@ class ImageCanvas(QGraphicsView):
         self.current_tool = ToolType.NONE
         self.tool_start_pos = None
         self.current_item = None
+        self._temp_no_drag: bool = False
 
         # Annotation settings
         self.anno_color = QColor(255, 0, 0)
@@ -598,6 +616,49 @@ class ImageCanvas(QGraphicsView):
         self.watermark_item = WatermarkGraphicsItem(QRectF())
         self.watermark_item.setVisible(False)
         self.scene.addItem(self.watermark_item)
+
+    def _on_item_geometry_changed(self, item: object, before: tuple, after: tuple) -> None:
+        self.annotation_geometry_changed.emit(item, before, after)
+
+    def _image_bounds(self) -> QRectF:
+        if self.pixmap_item is not None:
+            return self.pixmap_item.boundingRect()
+        return self.scene.sceneRect()
+
+    def ensure_crop_overlay(self) -> CropOverlayItem | None:
+        """Create and show an interactive crop overlay if an image is loaded and none is active."""
+        bounds = self._image_bounds()
+        if bounds.isEmpty():
+            return None
+        if isinstance(self.current_item, CropOverlayItem):
+            self.current_item.set_image_bounds(bounds)
+            self.current_item.set_aspect_ratio(self.aspect_ratio)
+            return self.current_item
+        if self.current_item is not None:
+            return None
+        overlay = CropOverlayItem(bounds, default_crop_rect(bounds, self.aspect_ratio), aspect_ratio=self.aspect_ratio)
+        self.scene.addItem(overlay)
+        self.current_item = overlay
+        return overlay
+
+    def set_crop_aspect_ratio(self, ratio: float | None) -> None:
+        """Update the crop aspect ratio and immediately refit an active CropOverlayItem."""
+        self.aspect_ratio = ratio
+        if isinstance(self.current_item, CropOverlayItem):
+            self.current_item.set_aspect_ratio(ratio)
+
+    def set_preview_image(self, img: QImage) -> None:
+        """Update displayed pixels in place without resetting zoom/pan or undo history."""
+        if img.isNull():
+            return
+        if (
+            self.pixmap_item is not None
+            and self.pixmap_item.pixmap().size() == img.size()
+        ):
+            self.pixmap_item.setPixmap(QPixmap.fromImage(img))
+            self.viewport().update()
+        else:
+            self.set_image(img)
 
     def clear_temp_item(self) -> None:
         """Remove any transient tool overlay item (such as an unapplied crop box)."""
@@ -630,6 +691,8 @@ class ImageCanvas(QGraphicsView):
 
     def set_crop_mode(self, enabled: bool) -> None:
         self.set_tool(ToolType.CROP if enabled else ToolType.NONE)
+        if enabled and self.current_item is None and self.pixmap_item is not None:
+            self.ensure_crop_overlay()
 
     def load_image(self, filepath: str) -> None:
         """Asynchronously load the image to prevent UI freezing."""
@@ -718,41 +781,124 @@ class ImageCanvas(QGraphicsView):
         self._anno_counters[tool] = self._anno_counters.get(tool, 0) + 1
         return f"{_tool_label(tool)} {self._anno_counters[tool]}"
 
+    def _is_direct_manipulable(self, item: object) -> bool:
+        if item is None:
+            return False
+        if is_annotation_handle(item):
+            return True
+        if item in (self.pixmap_item, self._guide_h, self._guide_v, self.current_item):
+            return False
+        if item is self.watermark_item:
+            return bool(item.flags() & QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
+        if isinstance(item, QGraphicsItem):
+            return bool(
+                item.flags()
+                & (QGraphicsItem.GraphicsItemFlag.ItemIsSelectable | QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
+            )
+        return False
+
     def mousePressEvent(self, event):
-        if self.current_tool != ToolType.NONE and event.button() == Qt.MouseButton.LeftButton:
+        if event.button() == Qt.MouseButton.LeftButton:
+            clicked_item = self.itemAt(event.pos())
+            # Resize handles always take priority so selected annotations can be resized immediately.
+            if is_annotation_handle(clicked_item):
+                if self.dragMode() == QGraphicsView.DragMode.ScrollHandDrag:
+                    self.setDragMode(QGraphicsView.DragMode.NoDrag)
+                    self._temp_no_drag = True
+                super().mousePressEvent(event)
+                return
+
+            if self.current_tool == ToolType.NONE:
+                if self._is_direct_manipulable(clicked_item):
+                    self.setDragMode(QGraphicsView.DragMode.NoDrag)
+                    self._temp_no_drag = True
+                    super().mousePressEvent(event)
+                    return
+                super().mousePressEvent(event)
+                return
+
             self.tool_start_pos = self.mapToScene(event.pos())
 
-            if self.current_tool in (ToolType.CROP, ToolType.MOSAIC):
+            if self.current_tool == ToolType.CROP:
+                bounds = self._image_bounds()
+                if isinstance(self.current_item, CropOverlayItem):
+                    hit = self.current_item.hit_test(self.tool_start_pos, self._zoom)
+                    if hit is not None:
+                        self.current_item.begin_drag(hit, self.tool_start_pos)
+                        self.viewport().setCursor(cursor_for_crop_mode(hit))
+                        self.tool_start_pos = None
+                        return
+                    # Clicked outside active crop rect: start drawing a fresh rect inside bounds.
+                    if not bounds.isEmpty():
+                        clamped = QPointF(
+                            max(bounds.left(), min(self.tool_start_pos.x(), bounds.right())),
+                            max(bounds.top(), min(self.tool_start_pos.y(), bounds.bottom())),
+                        )
+                        self.tool_start_pos = clamped
+                        self.current_item.setRect(QRectF(clamped, clamped))
+                    return
+                if self.current_item is not None and self.current_item.scene() is self.scene:
+                    self.scene.removeItem(self.current_item)
+                if not bounds.isEmpty():
+                    clamped = QPointF(
+                        max(bounds.left(), min(self.tool_start_pos.x(), bounds.right())),
+                        max(bounds.top(), min(self.tool_start_pos.y(), bounds.bottom())),
+                    )
+                    self.tool_start_pos = clamped
+                    self.current_item = CropOverlayItem(
+                        bounds,
+                        QRectF(clamped, clamped),
+                        aspect_ratio=self.aspect_ratio,
+                    )
+                else:
+                    self.current_item = QGraphicsRectItem(QRectF(self.tool_start_pos, self.tool_start_pos))
+                    self.current_item.setPen(QPen(QColor(0, 120, 215), 2, Qt.PenStyle.DashLine))
+                self.scene.addItem(self.current_item)
+
+            elif self.current_tool == ToolType.MOSAIC:
                 if self.current_item:
                     self.scene.removeItem(self.current_item)
                 self.current_item = QGraphicsRectItem(QRectF(self.tool_start_pos, self.tool_start_pos))
-                if self.current_tool == ToolType.CROP:
-                    self.current_item.setPen(QPen(QColor(0, 120, 215), 2, Qt.PenStyle.DashLine))
-                else:
-                    self.current_item.setPen(QPen(QColor(100, 100, 100), 2, Qt.PenStyle.DotLine))
+                self.current_item.setPen(QPen(QColor(100, 100, 100), 2, Qt.PenStyle.DotLine))
                 self.scene.addItem(self.current_item)
 
             elif self.current_tool == ToolType.RECTANGLE:
-                self.current_item = QGraphicsRectItem(QRectF(self.tool_start_pos, self.tool_start_pos))
+                self.current_item = ResizableRectAnnotation(
+                    QRectF(self.tool_start_pos, self.tool_start_pos),
+                    on_geometry_changed=self._on_item_geometry_changed,
+                )
                 self.current_item.setPen(QPen(self.anno_color, self.anno_width))
                 self.scene.addItem(self.current_item)
 
             elif self.current_tool == ToolType.FREEHAND:
-                self.current_item = QGraphicsPathItem()
-                self.current_item.setPen(QPen(self.anno_color, self.anno_width,
-                                              Qt.PenStyle.SolidLine,
-                                              Qt.PenCapStyle.RoundCap,
-                                              Qt.PenJoinStyle.RoundJoin))
-                path = QPainterPath(self.tool_start_pos)
-                self.current_item.setPath(path)
+                pen = QPen(
+                    self.anno_color,
+                    self.anno_width,
+                    Qt.PenStyle.SolidLine,
+                    Qt.PenCapStyle.RoundCap,
+                    Qt.PenJoinStyle.RoundJoin,
+                )
+                self.current_item = ResizableFreehandAnnotation(
+                    QPainterPath(self.tool_start_pos),
+                    pen=pen,
+                    on_geometry_changed=self._on_item_geometry_changed,
+                )
                 self.scene.addItem(self.current_item)
 
             elif self.current_tool == ToolType.ARROW:
-                self.current_item = QGraphicsPathItem()
-                self.current_item.setPen(QPen(self.anno_color, self.anno_width,
-                                              Qt.PenStyle.SolidLine,
-                                              Qt.PenCapStyle.RoundCap,
-                                              Qt.PenJoinStyle.RoundJoin))
+                pen = QPen(
+                    self.anno_color,
+                    self.anno_width,
+                    Qt.PenStyle.SolidLine,
+                    Qt.PenCapStyle.RoundCap,
+                    Qt.PenJoinStyle.RoundJoin,
+                )
+                self.current_item = ResizableArrowAnnotation(
+                    self.tool_start_pos,
+                    self.tool_start_pos,
+                    pen=pen,
+                    on_geometry_changed=self._on_item_geometry_changed,
+                )
                 self.scene.addItem(self.current_item)
 
             elif self.current_tool == ToolType.WATERMARK_BRUSH:
@@ -778,19 +924,19 @@ class ImageCanvas(QGraphicsView):
                     super().mousePressEvent(event)
                     return
 
-                # Create an editable text item at click position
-                text_item = QGraphicsTextItem(tr("Double-click to edit"))
+                # Create an editable, movable, corner-scalable text item at click position
+                text_item = ResizableTextAnnotation(
+                    tr("Double-click to edit"),
+                    on_geometry_changed=self._on_item_geometry_changed,
+                )
                 font = QFont(self.anno_font_family)
                 font.setPointSize(self.anno_font_size)
                 text_item.setFont(font)
                 text_item.setDefaultTextColor(self.anno_color)
                 text_item.setPos(self.tool_start_pos)
-                text_item.setFlags(
-                    QGraphicsTextItem.GraphicsItemFlag.ItemIsMovable |
-                    QGraphicsTextItem.GraphicsItemFlag.ItemIsSelectable
-                )
-                text_item.setTextInteractionFlags(Qt.TextInteractionFlag.TextEditorInteraction)
                 self.scene.addItem(text_item)
+                self.scene.clearSelection()
+                text_item.setSelected(True)
                 label = self._next_label(ToolType.TEXT)
                 self.annotation_added.emit(text_item, ToolType.TEXT, label)
                 return
@@ -799,6 +945,42 @@ class ImageCanvas(QGraphicsView):
         super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event):
+        if self.current_tool == ToolType.CROP and isinstance(self.current_item, CropOverlayItem):
+            current_pos = self.mapToScene(event.pos())
+            if self.current_item.is_dragging:
+                self.current_item.update_drag(current_pos)
+                return
+            if self.tool_start_pos is None:
+                hit = self.current_item.hit_test(current_pos, self._zoom)
+                self.viewport().setCursor(cursor_for_crop_mode(hit))
+                super().mouseMoveEvent(event)
+                return
+            bounds = self._image_bounds()
+            clamped_pos = QPointF(
+                max(bounds.left(), min(current_pos.x(), bounds.right())),
+                max(bounds.top(), min(current_pos.y(), bounds.bottom())),
+            ) if not bounds.isEmpty() else current_pos
+            self._update_guides(clamped_pos)
+            if self.aspect_ratio is not None and self.aspect_ratio > 0:
+                dx = clamped_pos.x() - self.tool_start_pos.x()
+                dy = clamped_pos.y() - self.tool_start_pos.y()
+                sign_x = 1 if dx >= 0 else -1
+                sign_y = 1 if dy >= 0 else -1
+                target_w = abs(dx)
+                target_h = target_w / self.aspect_ratio
+                if abs(dy) < target_h and abs(dy) > 0:
+                    target_h = abs(dy)
+                    target_w = target_h * self.aspect_ratio
+                adjusted_pos = QPointF(
+                    self.tool_start_pos.x() + sign_x * target_w,
+                    self.tool_start_pos.y() + sign_y * target_h,
+                )
+                rect = QRectF(self.tool_start_pos, adjusted_pos).normalized()
+            else:
+                rect = QRectF(self.tool_start_pos, clamped_pos).normalized()
+            self.current_item.setRect(rect)
+            return
+
         if self.current_tool != ToolType.NONE and self.tool_start_pos is not None and self.current_item:
             current_pos = self.mapToScene(event.pos())
             self._update_guides(current_pos)
@@ -827,27 +1009,31 @@ class ImageCanvas(QGraphicsView):
                 self.current_item.setPath(path)
 
             elif self.current_tool == ToolType.ARROW:
-                path = QPainterPath(self.tool_start_pos)
-                path.lineTo(current_pos)
-                angle = math.atan2(current_pos.y() - self.tool_start_pos.y(),
-                                   current_pos.x() - self.tool_start_pos.x())
-                head_len = max(12, self.anno_width * 4)
-                arrow_p1 = current_pos - QPointF(math.cos(angle + math.pi / 6) * head_len,
-                                                 math.sin(angle + math.pi / 6) * head_len)
-                arrow_p2 = current_pos - QPointF(math.cos(angle - math.pi / 6) * head_len,
-                                                 math.sin(angle - math.pi / 6) * head_len)
-                path.moveTo(current_pos)
-                path.lineTo(arrow_p1)
-                path.moveTo(current_pos)
-                path.lineTo(arrow_p2)
-                self.current_item.setPath(path)
+                if isinstance(self.current_item, ResizableArrowAnnotation):
+                    self.current_item.set_endpoints(self.tool_start_pos, current_pos)
+                else:
+                    path = QPainterPath(self.tool_start_pos)
+                    path.lineTo(current_pos)
+                    self.current_item.setPath(path)
 
             return
         super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event):
+        if self._temp_no_drag:
+            super().mouseReleaseEvent(event)
+            self._temp_no_drag = False
+            if self.current_tool == ToolType.NONE:
+                self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
+            return
+
         if self.current_tool != ToolType.NONE and event.button() == Qt.MouseButton.LeftButton:
             self._hide_guides()
+            if self.current_tool == ToolType.CROP and isinstance(self.current_item, CropOverlayItem):
+                if self.current_item.is_dragging:
+                    self.current_item.end_drag()
+                self.tool_start_pos = None
+                return
             if self.current_tool == ToolType.MOSAIC and self.current_item:
                 rect = self.current_item.rect().toRect()
                 self.scene.removeItem(self.current_item)
@@ -870,10 +1056,16 @@ class ImageCanvas(QGraphicsView):
                 if hasattr(dialog, '_apply_box_inpaint'):
                     dialog._apply_box_inpaint(rect)
             elif self.current_tool not in (ToolType.CROP, ToolType.MOSAIC, ToolType.WATERMARK_BRUSH, ToolType.WATERMARK_BOX):
-                # Persist the item and emit signal
+                # Persist the item, select it so handles are ready, and emit signal
                 if self.current_item is not None:
+                    item = self.current_item
+                    if hasattr(item, "update_handle_positions"):
+                        item.update_handle_positions()
                     label = self._next_label(self.current_tool)
-                    self.annotation_added.emit(self.current_item, self.current_tool, label)
+                    self.annotation_added.emit(item, self.current_tool, label)
+                    self.scene.clearSelection()
+                    if isinstance(item, QGraphicsItem) and (item.flags() & QGraphicsItem.GraphicsItemFlag.ItemIsSelectable):
+                        item.setSelected(True)
                 self.current_item = None
             self.tool_start_pos = None
             return
@@ -884,6 +1076,21 @@ class ImageCanvas(QGraphicsView):
         editing_text = isinstance(focus, QGraphicsTextItem) and bool(
             focus.textInteractionFlags() & Qt.TextInteractionFlag.TextEditable
         )
+        if not editing_text and (
+            self.current_tool == ToolType.CROP or isinstance(self.current_item, CropOverlayItem)
+        ):
+            if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+                dialog = self.window()
+                if hasattr(dialog, '_apply_crop'):
+                    dialog._apply_crop()
+                    return
+            elif event.key() == Qt.Key.Key_Escape:
+                dialog = self.window()
+                if hasattr(dialog, '_clear_active_crop_tool'):
+                    dialog._clear_active_crop_tool()
+                else:
+                    self.set_crop_mode(False)
+                return
         if event.key() in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace) and not editing_text:
             dialog = self.window()
             if hasattr(dialog, '_delete_selected_annotation'):
@@ -954,6 +1161,7 @@ class ImageEditorDialog(QMainWindow):
         self.tools_stack = QStackedWidget(right_panel)
         
         self.current_image = QImage()
+        self._original_image = QImage()
         self._fine_rot_base_image: QImage | None = None
         # One chronological history for pixel edits, transforms, annotations and the
         # watermark; its step limit is set from the image size once it has loaded.
@@ -962,16 +1170,36 @@ class ImageEditorDialog(QMainWindow):
         self._straighten_index: int | None = None
         # Track live annotation graphics items: list of (QGraphicsItem, label_str)
         self._annotations: list[tuple[object, str]] = []
+        self._syncing_anno_selection: bool = False
+        self._color_comparing_before: bool = False
+        self._pending_color_adj: ColorAdjustments = ColorAdjustments()
+        self._color_preview_timer = QTimer(self)
+        self._color_preview_timer.setSingleShot(True)
+        self._color_preview_timer.setInterval(40)
+        self._color_preview_timer.timeout.connect(self._render_color_preview)
 
-        # Tool panels
+        # Tool panels (indices 0..3 preserved for existing tests; Color & Tone at index 4)
         self.panel_crop = self._create_crop_panel()
         self.panel_heal = self._create_heal_panel()
         self.panel_annotation = self._create_annotation_panel()
         self.panel_watermark = self._create_watermark_panel()
+        self.panel_color = ColorTonePanel(
+            icon_loader=self._get_icon,
+            on_overwrite=self._save_overwrite,
+            on_save_as=self._save_as,
+            on_export=self._open_export_dialog,
+            parent=self.tools_stack,
+        )
+        self.panel_color.adjustments_changed.connect(self._on_color_adjustments_changed)
+        self.panel_color.apply_requested.connect(self._on_color_apply_requested)
+        self.panel_color.reset_requested.connect(self._on_color_reset_requested)
+        self.panel_color.before_after_toggled.connect(self._on_before_after_toggled)
+
         self.tools_stack.addWidget(self.panel_crop)
         self.tools_stack.addWidget(self.panel_heal)
         self.tools_stack.addWidget(self.panel_annotation)
         self.tools_stack.addWidget(self.panel_watermark)
+        self.tools_stack.addWidget(self.panel_color)
 
         # Scroll the tool panels so small windows never clip their controls.
         tools_scroll = QScrollArea(right_panel)
@@ -985,8 +1213,10 @@ class ImageEditorDialog(QMainWindow):
 
         self.tools_stack.currentChanged.connect(self._on_tool_panel_changed)
 
-        # Wire annotation signal
+        # Wire annotation signals & bidirectional canvas<->list selection sync
         self.canvas.annotation_added.connect(self._on_annotation_added)
+        self.canvas.annotation_geometry_changed.connect(self._on_annotation_geometry_changed)
+        self.canvas.scene.selectionChanged.connect(self._on_canvas_selection_changed)
 
         # Undo / Redo keyboard shortcuts
         undo_sc = QShortcut(QKeySequence.StandardKey.Undo, self)
@@ -994,9 +1224,11 @@ class ImageEditorDialog(QMainWindow):
         redo_sc = QShortcut(QKeySequence.StandardKey.Redo, self)
         redo_sc.activated.connect(self._redo)
 
-        # Save & Viewport Shortcuts
+        # Save, Export, EXIF & Viewport Shortcuts
         QShortcut(QKeySequence.StandardKey.Save, self).activated.connect(self._save_overwrite)
         QShortcut(QKeySequence.StandardKey.SaveAs, self).activated.connect(self._save_as)
+        QShortcut(QKeySequence("Ctrl+Shift+E"), self).activated.connect(self._open_export_dialog)
+        QShortcut(QKeySequence("Ctrl+I"), self).activated.connect(self._open_exif_inspector)
         QShortcut(QKeySequence.StandardKey.Close, self).activated.connect(self.close)
         QShortcut(QKeySequence.StandardKey.Copy, self).activated.connect(self._copy_to_clipboard)
         QShortcut(QKeySequence(Qt.Key.Key_0 | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_fit_window)
@@ -1010,7 +1242,7 @@ class ImageEditorDialog(QMainWindow):
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
     def _on_tool_panel_changed(self, _index: int) -> None:
-        """Reset active canvas tool and clear transient items when switching tool panels."""
+        """Reset active canvas tool, unapplied color preview, and transient items when switching panels."""
         for attr in (
             "_btn_start_crop",
             "_btn_rect",
@@ -1026,6 +1258,7 @@ class ImageEditorDialog(QMainWindow):
                 btn.blockSignals(True)
                 btn.setChecked(False)
                 btn.blockSignals(False)
+        self._reset_color_preview_if_needed()
         self.canvas.set_tool(ToolType.NONE)
 
     def _on_theme_changed(self, _theme: str | None = None) -> None:
@@ -1057,14 +1290,34 @@ class ImageEditorDialog(QMainWindow):
         self.icon_strip.setObjectName("ImageEditorIconStrip")
         self.icon_strip.setFixedWidth(64)
         strip_layout = QVBoxLayout(self.icon_strip)
-        strip_layout.setContentsMargins(*insets("none", "xl"))
-        strip_layout.setSpacing(space("xl"))
+        strip_layout.setContentsMargins(*insets("none", "lg"))
+        strip_layout.setSpacing(space("md"))
         strip_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
 
-        self._btn_tool_crop = self._add_tool_button(strip_layout, tr("Crop"),      "image-crop.png",        0)
-        self._btn_tool_heal = self._add_tool_button(strip_layout, tr("Heal"),      "image-red-eye.png",     1)
-        self._btn_tool_annotate = self._add_tool_button(strip_layout, tr("Annotate"),  "draw-freehand.png",     2)
+        self._btn_tool_crop = self._add_tool_button(strip_layout, tr("Crop"), "image-crop.png", 0)
+        self._btn_tool_heal = self._add_tool_button(strip_layout, tr("Heal"), "image-red-eye.png", 1)
+        self._btn_tool_annotate = self._add_tool_button(strip_layout, tr("Annotate"), "draw-freehand.png", 2)
         self._btn_tool_watermark = self._add_tool_button(strip_layout, tr("Watermark"), "document-properties.png", 3)
+        self._btn_tool_color = self._add_tool_button(strip_layout, tr("Color & Tone"), "choose-filter.png", 4)
+
+        strip_layout.addStretch(1)
+
+        # Quick utility actions (EXIF Inspector & Safe Export)
+        self._btn_exif_info = QPushButton()
+        self._btn_exif_info.setIcon(self._get_icon("cm_fileproperties.png"))
+        self._btn_exif_info.setIconSize(QSize(24, 24))
+        self._btn_exif_info.setFixedSize(48, 44)
+        self._btn_exif_info.setToolTip(tr("EXIF & Image Metadata"))
+        self._btn_exif_info.clicked.connect(self._open_exif_inspector)
+        strip_layout.addWidget(self._btn_exif_info)
+
+        self._btn_export_dlg = QPushButton()
+        self._btn_export_dlg.setIcon(self._get_icon("document-save-as.png"))
+        self._btn_export_dlg.setIconSize(QSize(24, 24))
+        self._btn_export_dlg.setFixedSize(48, 44)
+        self._btn_export_dlg.setToolTip(tr("Export…"))
+        self._btn_export_dlg.clicked.connect(self._open_export_dialog)
+        strip_layout.addWidget(self._btn_export_dlg)
 
         right_layout.addWidget(self.icon_strip)
 
@@ -1659,7 +1912,7 @@ class ImageEditorDialog(QMainWindow):
         crop_layout.addLayout(ratio_layout)
         combo_ratio = self._combo_ratio
 
-        combo_ratio.currentIndexChanged.connect(lambda idx: setattr(self.canvas, 'aspect_ratio', combo_ratio.itemData(idx)))
+        combo_ratio.currentIndexChanged.connect(lambda idx: self.canvas.set_crop_aspect_ratio(combo_ratio.itemData(idx)))
 
         self._btn_start_crop = _btn("image-crop.png", tr("Select Area"), checkable=True)
         self._btn_apply_crop = _btn("edit-cut.png",   tr("Apply Crop"))
@@ -2022,6 +2275,8 @@ class ImageEditorDialog(QMainWindow):
         self._anno_list = QListWidget()
         self._anno_list.setMaximumHeight(120)
         self._anno_list.setAlternatingRowColors(True)
+        self._anno_list.currentRowChanged.connect(self._on_anno_list_row_changed)
+        self._anno_list.itemSelectionChanged.connect(self._on_anno_list_selection_changed)
         anno_group_layout.addWidget(self._anno_list)
 
         self._btn_delete_anno = QPushButton(self._get_icon("edit-delete.png"), tr("Delete Selected"))
@@ -2140,29 +2395,253 @@ class ImageEditorDialog(QMainWindow):
                 item.setTextCursor(cursor)
         self._update_selected_items(apply_size, "Change font size")
 
-    # ── Annotation list management ─────────────────────────────────────────────
+    # ── Annotation list management & bidirectional selection sync ──────────────
 
     def _refresh_annotation_list(self) -> None:
         """Rebuild the annotation list widget from ``self._annotations``."""
         if not hasattr(self, "_anno_list"):
             return
-        self._anno_list.clear()
-        for item, label in self._annotations:
-            list_item = QListWidgetItem(label)
-            list_item.setData(Qt.ItemDataRole.UserRole, id(item))
-            self._anno_list.addItem(list_item)
-        self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
+        self._syncing_anno_selection = True
+        try:
+            self._anno_list.clear()
+            selected_row = -1
+            for row, (item, label) in enumerate(self._annotations):
+                list_item = QListWidgetItem(label)
+                list_item.setData(Qt.ItemDataRole.UserRole, id(item))
+                self._anno_list.addItem(list_item)
+                if isinstance(item, QGraphicsItem) and item.isSelected():
+                    list_item.setSelected(True)
+                    if selected_row < 0:
+                        selected_row = row
+            if selected_row >= 0:
+                self._anno_list.setCurrentRow(selected_row)
+            self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
+        finally:
+            self._syncing_anno_selection = False
 
     def _on_annotation_added(self, item: object, tool: ToolType, label: str) -> None:
         """Called when canvas emits annotation_added (the item is already in the scene)."""
         self._undo_stack.push(_AnnotationCommand(self, item, label, add=True))
 
-    def _delete_selected_annotation(self) -> None:
-        row = self._anno_list.currentRow()
-        if row < 0 or row >= len(self._annotations):
+    def _on_annotation_geometry_changed(self, item: object, before: tuple, after: tuple) -> None:
+        """Push an undoable geometry command when an annotation finishes moving or resizing."""
+        self._undo_stack.push(AnnotationGeometryCommand(item, before, after, "Transform annotation"))
+        self._sync_annotation_controls_from_item(item)
+
+    def _sync_annotation_controls_from_item(self, item: object) -> None:
+        """Populate color/width/font controls from the selected annotation without pushing undo."""
+        style = extract_item_style(item)
+        col = style.get("color")
+        if isinstance(col, QColor) and col.isValid():
+            self.canvas.anno_color = QColor(col)
+            if hasattr(self, "_color_indicator"):
+                self._color_indicator.setStyleSheet(
+                    f"background-color: {col.name()}; border: 1px solid #aaa; border-radius: 2px;"
+                )
+        width = style.get("width")
+        if isinstance(width, int) and hasattr(self, "_width_slider"):
+            self.canvas.anno_width = width
+            self._width_slider.blockSignals(True)
+            self._width_slider.setValue(max(self._width_slider.minimum(), min(self._width_slider.maximum(), width)))
+            self._width_slider.blockSignals(False)
+            if hasattr(self, "_width_label"):
+                self._width_label.setText(str(self._width_slider.value()))
+        family = style.get("font_family")
+        if isinstance(family, str) and family and hasattr(self, "_font_combo"):
+            self.canvas.anno_font_family = family
+            self._font_combo.blockSignals(True)
+            self._font_combo.setCurrentFont(QFont(family))
+            self._font_combo.blockSignals(False)
+        size = style.get("font_size")
+        if isinstance(size, int) and hasattr(self, "_font_size_spin"):
+            self.canvas.anno_font_size = size
+            self._font_size_spin.blockSignals(True)
+            self._font_size_spin.setValue(
+                max(self._font_size_spin.minimum(), min(self._font_size_spin.maximum(), size))
+            )
+            self._font_size_spin.blockSignals(False)
+
+    def _on_canvas_selection_changed(self) -> None:
+        """Sync canvas selection -> annotation list widget and populate style controls."""
+        if self._syncing_anno_selection or not hasattr(self, "_anno_list"):
             return
-        item_obj, label = self._annotations[row]
-        self._undo_stack.push(_AnnotationCommand(self, item_obj, label, add=False))
+        self._syncing_anno_selection = True
+        try:
+            selected_ids = {
+                id(item) for item in self.canvas.scene.selectedItems()
+                if self._is_annotation_item(item)
+            }
+            first_row = -1
+            primary_item: object | None = None
+            for row, (item, _label) in enumerate(self._annotations):
+                list_item = self._anno_list.item(row)
+                is_sel = id(item) in selected_ids
+                if list_item is not None:
+                    list_item.setSelected(is_sel)
+                if is_sel and first_row < 0:
+                    first_row = row
+                    primary_item = item
+            if first_row >= 0:
+                self._anno_list.setCurrentRow(first_row)
+            else:
+                self._anno_list.setCurrentRow(-1)
+            if primary_item is not None:
+                self._sync_annotation_controls_from_item(primary_item)
+        finally:
+            self._syncing_anno_selection = False
+
+    def _on_anno_list_row_changed(self, row: int) -> None:
+        """Sync single current-row change in annotation list -> canvas selection."""
+        if self._syncing_anno_selection:
+            return
+        self._sync_canvas_selection_from_list(preferred_row=row)
+
+    def _on_anno_list_selection_changed(self) -> None:
+        """Sync annotation list selection -> canvas selection."""
+        if self._syncing_anno_selection:
+            return
+        self._sync_canvas_selection_from_list()
+
+    def _sync_canvas_selection_from_list(self, preferred_row: int | None = None) -> None:
+        if not hasattr(self, "_anno_list"):
+            return
+        self._syncing_anno_selection = True
+        try:
+            rows = [self._anno_list.row(li) for li in self._anno_list.selectedItems()]
+            if not rows and preferred_row is not None and 0 <= preferred_row < len(self._annotations):
+                rows = [preferred_row]
+            self.canvas.scene.clearSelection()
+            primary_item: object | None = None
+            for row in rows:
+                if 0 <= row < len(self._annotations):
+                    item_obj = self._annotations[row][0]
+                    if isinstance(item_obj, QGraphicsItem):
+                        if not (item_obj.flags() & QGraphicsItem.GraphicsItemFlag.ItemIsSelectable):
+                            item_obj.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsSelectable, True)
+                        item_obj.setSelected(True)
+                    if primary_item is None:
+                        primary_item = item_obj
+            if primary_item is not None:
+                self._sync_annotation_controls_from_item(primary_item)
+        finally:
+            self._syncing_anno_selection = False
+
+    def _delete_selected_annotation(self) -> None:
+        # Prefer selected annotation items on canvas; fall back to list current row.
+        selected_ids = {
+            id(i) for i in self.canvas.scene.selectedItems()
+            if self._is_annotation_item(i)
+        }
+        targets = [(item_obj, label) for item_obj, label in self._annotations if id(item_obj) in selected_ids]
+        if not targets:
+            row = self._anno_list.currentRow()
+            if 0 <= row < len(self._annotations):
+                targets = [self._annotations[row]]
+        if not targets:
+            return
+        if len(targets) == 1:
+            item_obj, label = targets[0]
+            self._undo_stack.push(_AnnotationCommand(self, item_obj, label, add=False))
+        else:
+            self._undo_stack.beginMacro("Delete annotations")
+            for item_obj, label in targets:
+                self._undo_stack.push(_AnnotationCommand(self, item_obj, label, add=False))
+            self._undo_stack.endMacro()
+
+    # ── Color & Tone non-destructive preview / apply / before-after ───────────
+
+    def _on_color_adjustments_changed(self, adj: ColorAdjustments) -> None:
+        self._pending_color_adj = adj
+        self._color_comparing_before = False
+        if self.current_image.isNull():
+            return
+        # Synchronous for <= 1 MP images (instant feedback & deterministic tests); debounced for huge images.
+        if self.current_image.width() * self.current_image.height() <= 1_000_000:
+            self._color_preview_timer.stop()
+            self._render_color_preview()
+        else:
+            self._color_preview_timer.start()
+
+    def _render_color_preview(self) -> None:
+        if self.current_image.isNull():
+            return
+        if self._color_comparing_before:
+            self._show_before_image()
+            return
+        if self._pending_color_adj.is_identity():
+            self.canvas.set_preview_image(self.current_image)
+            return
+        preview = apply_color_adjustments(self.current_image, self._pending_color_adj)
+        self.canvas.set_preview_image(preview)
+
+    def _show_before_image(self) -> None:
+        if self.current_image.isNull():
+            return
+        if not self._pending_color_adj.is_identity():
+            # Compare against unadjusted pre-slider image
+            self.canvas.set_preview_image(self.current_image)
+        elif not self._original_image.isNull():
+            # Compare against originally opened image
+            self.canvas.set_preview_image(self._original_image)
+        else:
+            self.canvas.set_preview_image(self.current_image)
+
+    def _on_before_after_toggled(self, show_before: bool) -> None:
+        self._color_comparing_before = show_before
+        if show_before:
+            self._show_before_image()
+        else:
+            self._render_color_preview()
+
+    def _on_color_apply_requested(self, adj: ColorAdjustments) -> None:
+        if self.current_image.isNull() or adj.is_identity():
+            return
+        self._color_preview_timer.stop()
+        adjusted = apply_color_adjustments(self.current_image, adj)
+        self._pending_color_adj = ColorAdjustments()
+        self._color_comparing_before = False
+        self.panel_color.reset_controls()
+        self._push_undo("Color & Tone")
+        self._show_image(adjusted)
+
+    def _on_color_reset_requested(self) -> None:
+        self._color_preview_timer.stop()
+        self._pending_color_adj = ColorAdjustments()
+        self._color_comparing_before = False
+        if not self.current_image.isNull():
+            self.canvas.set_preview_image(self.current_image)
+
+    def _reset_color_preview_if_needed(self) -> None:
+        self._color_preview_timer.stop()
+        had_preview = (not self._pending_color_adj.is_identity()) or self._color_comparing_before
+        self._pending_color_adj = ColorAdjustments()
+        self._color_comparing_before = False
+        if hasattr(self, "panel_color"):
+            self.panel_color.reset_controls()
+        if had_preview and not self.current_image.isNull():
+            self.canvas.set_preview_image(self.current_image)
+
+    # ── Export & EXIF Inspector dialogs ───────────────────────────────────────
+
+    def _open_export_dialog(self) -> bool:
+        if self.current_image.isNull():
+            return False
+        self._clear_active_crop_tool()
+        self._reset_color_preview_if_needed()
+        rendered = self._render_annotated_image()
+        dlg = ImageExportDialog(rendered, source_filepath=self.filepath, parent=self)
+        if dlg.exec() == ImageExportDialog.DialogCode.Accepted and dlg.exported_path:
+            self.file_saved.emit(dlg.exported_path)
+            return True
+        return False
+
+    def _open_exif_inspector(self) -> None:
+        dlg = ExifInspectorDialog(
+            self.filepath,
+            image=self.current_image if not self.current_image.isNull() else None,
+            parent=self,
+        )
+        dlg.exec()
 
     # ── Undo / Redo ────────────────────────────────────────────────────────────
 
@@ -2176,6 +2655,8 @@ class ImageEditorDialog(QMainWindow):
         """
         if self.current_image.isNull():
             return
+        if self._original_image.isNull():
+            self._original_image = self.current_image.copy()
         label = text or "Edit image"
         has_overlay = bool(self._annotations) or (
             hasattr(self.canvas, "watermark_item") and self.canvas.watermark_item.isVisible()
@@ -2191,6 +2672,11 @@ class ImageEditorDialog(QMainWindow):
     def _show_image(self, image: QImage) -> None:
         self.current_image = image
         self._reset_fine_rot_ui()
+        self._color_preview_timer.stop()
+        self._pending_color_adj = ColorAdjustments()
+        self._color_comparing_before = False
+        if hasattr(self, "panel_color"):
+            self.panel_color.reset_controls()
         self.canvas.set_image(image)
         self._update_image_info_label()
 
@@ -2220,6 +2706,8 @@ class ImageEditorDialog(QMainWindow):
                 self.canvas.set_image(self.current_image)
 
     def _is_annotation_item(self, item: object) -> bool:
+        if is_annotation_handle(item) or isinstance(item, CropOverlayItem):
+            return False
         return item not in (
             self.canvas.pixmap_item,
             self.canvas._guide_h,
@@ -2232,13 +2720,17 @@ class ImageEditorDialog(QMainWindow):
         """Return a copy of the image with annotations/watermark rendered in.
 
         Does not modify the editor: annotations stay editable until the caller
-        commits the result (see ``_commit_baked_image``).
+        commits the result (see ``_commit_baked_image``). Selection outlines,
+        resize handles, and transient crop overlays are hidden during baking.
         """
         self.canvas.scene._disable_bg = True
         temp_item = getattr(self.canvas, 'current_item', None)
         temp_was_visible = temp_item.isVisible() if temp_item is not None else False
         if temp_item is not None:
             temp_item.setVisible(False)
+        selected_items = list(self.canvas.scene.selectedItems())
+        self._syncing_anno_selection = True
+        self.canvas.scene.clearSelection()
         img = self.current_image.copy()
         painter = QPainter(img)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -2250,6 +2742,10 @@ class ImageEditorDialog(QMainWindow):
             self.canvas.scene.render(painter, target_rect, source_rect)
         finally:
             painter.end()
+            for sel in selected_items:
+                if sel.scene() is self.canvas.scene:
+                    sel.setSelected(True)
+            self._syncing_anno_selection = False
             if temp_item is not None:
                 temp_item.setVisible(temp_was_visible)
             self.canvas.scene._disable_bg = False
@@ -2507,7 +3003,9 @@ class ImageEditorDialog(QMainWindow):
         if self._closing:
             return
         self.current_image = img
+        self._original_image = img.copy()
         self._reset_fine_rot_ui()
+        self._reset_color_preview_if_needed()
         self._update_image_info_label()
         # canvas.set_image() ran before current_image was set, so sync again now.
         self._sync_resize_inputs()
@@ -2603,6 +3101,7 @@ class ImageEditorDialog(QMainWindow):
         if not self._confirm_flatten_animation(self.filepath):
             return False
         self._clear_active_crop_tool()
+        self._reset_color_preview_if_needed()
         baked = self._render_annotated_image()
         if not self._write_image(baked, self.filepath):
             return False
@@ -2638,6 +3137,7 @@ class ImageEditorDialog(QMainWindow):
         if not path or not self._confirm_flatten_animation(path):
             return False
         self._clear_active_crop_tool()
+        self._reset_color_preview_if_needed()
         baked = self._render_annotated_image()
         if not self._write_image(baked, path):
             return False
@@ -2703,8 +3203,10 @@ class ImageEditorDialog(QMainWindow):
 
     def _release_image_buffers(self) -> None:
         """Drop undo snapshots and pixel buffers once a close has been accepted."""
+        self._color_preview_timer.stop()
         self._undo_stack.clear()
         self.current_image = QImage()
+        self._original_image = QImage()
         self._fine_rot_base_image = None
         canvas = self.canvas
         if canvas.pixmap_item is not None:
@@ -2724,6 +3226,14 @@ class ImageEditorDialog(QMainWindow):
             self._btn_tool_annotate.setToolTip(tr("Annotate"))
         if hasattr(self, '_btn_tool_watermark'):
             self._btn_tool_watermark.setToolTip(tr("Watermark"))
+        if hasattr(self, '_btn_tool_color'):
+            self._btn_tool_color.setToolTip(tr("Color & Tone"))
+        if hasattr(self, '_btn_exif_info'):
+            self._btn_exif_info.setToolTip(tr("EXIF & Image Metadata"))
+        if hasattr(self, '_btn_export_dlg'):
+            self._btn_export_dlg.setToolTip(tr("Export…"))
+        if hasattr(self, 'panel_color'):
+            self.panel_color.retranslate_ui()
 
         # Crop panel
         if hasattr(self, '_lbl_crop_title'):

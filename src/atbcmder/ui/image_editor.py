@@ -2699,6 +2699,17 @@ class ImageEditorDialog(QMainWindow):
         self._disconnect_listeners()
         self.closed.emit()
         event.accept()
+        self._release_image_buffers()
+
+    def _release_image_buffers(self) -> None:
+        """Drop undo snapshots and pixel buffers once a close has been accepted."""
+        self._undo_stack.clear()
+        self.current_image = QImage()
+        self._fine_rot_base_image = None
+        canvas = self.canvas
+        if canvas.pixmap_item is not None:
+            canvas.scene.removeItem(canvas.pixmap_item)
+            canvas.pixmap_item = None
 
     def retranslate_ui(self, lang: str | None = None) -> None:
         """Dynamically retranslate all labels, buttons, tooltips and titles."""

@@ -15,6 +15,7 @@ from ..vfs.session_cache import VFSSessionCache
 from ..vfs.vfs_manager import _resolve_password, DEFAULT_PORTS
 from .network_password_dialog import NetworkPasswordDialog
 from ..core.i18n import tr
+from .main_window_support import _safe_delete_later
 
 logger = logging.getLogger(__name__)
 
@@ -101,13 +102,16 @@ def resolve_or_prompt_network_credentials(
         user=dlg_user,
         port=port,
     )
-    if not dlg.exec():
-        # User cancelled
-        return False, ""
+    try:
+        if not dlg.exec():
+            # User cancelled
+            return False, ""
 
-    entered_password = dlg.password()
-    entered_user = dlg.username()
-    save_to_keychain = dlg.save_password()
+        entered_password = dlg.password()
+        entered_user = dlg.username()
+        save_to_keychain = dlg.save_password()
+    finally:
+        _safe_delete_later(dlg)
 
     target_uri = uri
     if entered_user and entered_user != url_obj.user:

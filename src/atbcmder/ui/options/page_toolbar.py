@@ -15,6 +15,7 @@ from ...core.commands import get_registry
 from ..utils import get_action_icon, legacy_icon
 from ...core.i18n import tr
 from atbcmder.core.theme_metrics import insets, space
+from ..main_window_support import _safe_delete_later
 
 class IconPickerDialog(QDialog):
     """Dialog to select an icon from resources/icons.
@@ -374,11 +375,13 @@ class ToolbarEditorBase(QWidget):
 
     def _on_choose_icon_clicked(self) -> None:
         dialog = IconPickerDialog(self)
-        if dialog.exec():
-            icon_name = dialog.selected_icon_name
-            if icon_name:
-                self.icon_name_edit.setText(icon_name)
-                self._on_field_edited()
+        try:
+            icon_name = dialog.selected_icon_name if dialog.exec() else ""
+        finally:
+            _safe_delete_later(dialog)
+        if icon_name:
+            self.icon_name_edit.setText(icon_name)
+            self._on_field_edited()
 
     def _load_tree(self) -> None:
         tb = self.toolbar_mgr.get_toolbar(self.toolbar_name)

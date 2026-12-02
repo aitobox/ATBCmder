@@ -95,6 +95,8 @@ class AppCommandsMixin:
         btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
         btn_box.rejected.connect(dlg.reject)
         layout.addWidget(btn_box)
+        # Keep only the most recent help dialog alive (tests inspect it after exec()).
+        _safe_delete_later(getattr(self, "_last_help_dialog", None))
         self._last_help_dialog = dlg
         dlg.exec()
 
@@ -136,8 +138,11 @@ class AppCommandsMixin:
         except Exception as exc:
             logger.warning("Failed to persist tutorial welcome_shown config: %s", exc)
 
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            QTimer.singleShot(200, self.cmd_Tutorial)
+        try:
+            if dlg.exec() == QDialog.DialogCode.Accepted:
+                QTimer.singleShot(200, self.cmd_Tutorial)
+        finally:
+            _safe_delete_later(dlg)
 
     def cmd_VisitHomePage(self) -> None:
         """Open ATBCmder home page in browser."""

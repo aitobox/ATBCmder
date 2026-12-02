@@ -38,6 +38,7 @@ from atbcmder.core.upgrade_manager import (
 from atbcmder.core.version_manager import get_current_version
 from atbcmder.utils.qt_utils import delete_thread_when_finished
 from atbcmder.core.theme_metrics import insets, space
+from .main_window_support import _safe_delete_later
 
 
 class CheckUpdateDialog(QDialog):
@@ -183,7 +184,10 @@ class CheckUpdateDialog(QDialog):
         """Accept this dialog and open the download progress dialog."""
         self.accept()
         dlg = DownloadProgressDialog(self.latest_info, self.parent())
-        dlg.exec()
+        try:
+            dlg.exec()
+        finally:
+            _safe_delete_later(dlg)
 
 
 # ---------------------------------------------------------------------------

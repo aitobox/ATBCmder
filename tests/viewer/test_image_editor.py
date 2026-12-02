@@ -130,6 +130,10 @@ def test_image_editor_close_prompts(qtbot, tmp_path, monkeypatch):
     evt = QCloseEvent()
     dialog.closeEvent(evt)
     assert evt.isAccepted()
+    # Accepted close releases the pixel buffers; reload them to keep exercising the prompt.
+    assert dialog.current_image.isNull()
+    dialog.current_image = img
+    dialog.canvas.set_image(img)
 
     # 2. Modified -> prompt shown. Mock user clicking Discard
     dialog._rotate_image(90)
@@ -139,6 +143,9 @@ def test_image_editor_close_prompts(qtbot, tmp_path, monkeypatch):
     evt2 = QCloseEvent()
     dialog.closeEvent(evt2)
     assert evt2.isAccepted()
+    dialog.current_image = img
+    dialog.canvas.set_image(img)
+    dialog._rotate_image(90)
 
     # 3. Modified -> mock user clicking Cancel -> ignored
     evt3 = QCloseEvent()

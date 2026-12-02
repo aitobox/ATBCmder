@@ -9,6 +9,7 @@ from atbcmder.core.hotkeys import HotkeyManager
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_metrics import space
 from atbcmder.utils.shortcut_formatter import format_dual_shortcut
+from ..main_window_support import _safe_delete_later
 
 logger = logging.getLogger(__name__)
 
@@ -749,9 +750,13 @@ class HotkeysPage(QWidget):
 
         ctx = self.context_combo.currentData()
         dlg = HotkeyEditDialog(ctx, cmd, pri_key, sec_key, parent=self)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            _, new_pri, new_sec = dlg.get_data()
-
+        try:
+            accepted = dlg.exec() == QDialog.DialogCode.Accepted
+            if accepted:
+                _, new_pri, new_sec = dlg.get_data()
+        finally:
+            _safe_delete_later(dlg)
+        if accepted:
             # Check for conflict
             for check_key in [new_pri, new_sec]:
                 if check_key and check_key in self._bindings[ctx] and self._bindings[ctx][check_key] != cmd:

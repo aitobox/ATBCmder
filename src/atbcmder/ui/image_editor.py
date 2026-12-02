@@ -1376,6 +1376,7 @@ class ImageEditorDialog(QMainWindow):
 
         # Presets
         self._lbl_wm_presets = QLabel(tr("Presets:"))
+        self._lbl_wm_presets.setWordWrap(True)
         add_layout.addWidget(self._lbl_wm_presets)
         preset_layout = QVBoxLayout()
         preset_layout.setSpacing(space("xs"))
@@ -1423,8 +1424,10 @@ class ImageEditorDialog(QMainWindow):
         btn_choose_img = self._btn_choose_img
 
         # Placement Dropdown
-        place_layout = QHBoxLayout()
+        place_layout = QVBoxLayout()
+        place_layout.setSpacing(space("xxs"))
         self._lbl_wm_place = QLabel(tr("Placement:"))
+        self._lbl_wm_place.setWordWrap(True)
         self._combo_wm_place = QComboBox()
         self._combo_wm_place.setSizeAdjustPolicy(
             QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
@@ -1437,15 +1440,15 @@ class ImageEditorDialog(QMainWindow):
         self._combo_wm_place.addItem(tr("Top Left"), WatermarkPlacement.TOP_LEFT)
         self._combo_wm_place.addItem(tr("Free Drag"), WatermarkPlacement.FREE)
         place_layout.addWidget(self._lbl_wm_place)
-        place_layout.addWidget(self._combo_wm_place, stretch=1)
+        place_layout.addWidget(self._combo_wm_place)
         add_layout.addLayout(place_layout)
         combo_place = self._combo_wm_place
 
         # Color Palette Row
-        color_layout = QHBoxLayout()
         self._lbl_wm_color = QLabel(tr("Color:"))
-        color_layout.addWidget(self._lbl_wm_color)
-        color_layout.addStretch()
+        add_layout.addWidget(self._lbl_wm_color)
+        color_layout = QHBoxLayout()
+        color_layout.setSpacing(space("xxs"))
         
         btn_color_pick = QPushButton()
         btn_color_pick.setFixedSize(24, 24)
@@ -1463,11 +1466,14 @@ class ImageEditorDialog(QMainWindow):
         color_layout.addWidget(_preset_color("#0275d8"))
         color_layout.addWidget(_preset_color("#888888"))
         color_layout.addWidget(btn_color_pick)
+        color_layout.addStretch()
         add_layout.addLayout(color_layout)
 
         # Opacity Slider
-        opacity_layout = QHBoxLayout()
+        opacity_layout = QVBoxLayout()
+        opacity_layout.setSpacing(space("xxs"))
         self._lbl_wm_opacity = QLabel(f"{tr('Opacity:')} 30%")
+        self._lbl_wm_opacity.setWordWrap(True)
         self._slider_opacity = QSlider(Qt.Orientation.Horizontal)
         self._slider_opacity.setRange(5, 100)
         self._slider_opacity.setValue(30)
@@ -1511,6 +1517,7 @@ class ImageEditorDialog(QMainWindow):
         widget_remove.hide()
 
         self._lbl_wm_removal = QLabel(tr("Removal Tools:"))
+        self._lbl_wm_removal.setWordWrap(True)
         remove_layout.addWidget(self._lbl_wm_removal)
         self._btn_brush_remove = _btn("draw-freehand.png", tr("Manual Brush"), checkable=True)
         self._btn_box_remove = _btn("image-crop.png", tr("Smart Box"), checkable=True)
@@ -1772,8 +1779,10 @@ class ImageEditorDialog(QMainWindow):
         layout.addWidget(self._lbl_heal_title)
 
         # Intensity Slider
-        intensity_layout = QHBoxLayout()
+        intensity_layout = QVBoxLayout()
+        intensity_layout.setSpacing(space("xxs"))
         self._lbl_intensity = QLabel(f"{tr('Intensity:')} 60%")
+        self._lbl_intensity.setWordWrap(True)
         self._slider_intensity = QSlider(Qt.Orientation.Horizontal)
         self._slider_intensity.setRange(10, 100)
         self._slider_intensity.setValue(60)
@@ -1919,8 +1928,10 @@ class ImageEditorDialog(QMainWindow):
         crop_layout = QVBoxLayout()
         crop_layout.setSpacing(space("xs"))
 
-        ratio_layout = QHBoxLayout()
+        ratio_layout = QVBoxLayout()
+        ratio_layout.setSpacing(space("xxs"))
         self._lbl_aspect_ratio = QLabel(tr("Aspect Ratio:"))
+        self._lbl_aspect_ratio.setWordWrap(True)
         ratio_layout.addWidget(self._lbl_aspect_ratio)
         self._combo_ratio = QComboBox()
         self._combo_ratio.setSizeAdjustPolicy(
@@ -1934,7 +1945,7 @@ class ImageEditorDialog(QMainWindow):
         self._combo_ratio.addItem("16:9", 16.0 / 9.0)
         self._combo_ratio.addItem("3:2", 3.0 / 2.0)
         self._combo_ratio.addItem("9:16", 9.0 / 16.0)
-        ratio_layout.addWidget(self._combo_ratio, stretch=1)
+        ratio_layout.addWidget(self._combo_ratio)
         crop_layout.addLayout(ratio_layout)
         combo_ratio = self._combo_ratio
 
@@ -2064,11 +2075,11 @@ class ImageEditorDialog(QMainWindow):
         # Straighten slider
         fine_rot_header = QHBoxLayout()
         self._lbl_fine_rot = QLabel(f"{tr('Straighten:')} 0°")
+        self._lbl_fine_rot.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self._btn_reset_rot = QPushButton(tr("Reset"))
         self._btn_reset_rot.setFixedHeight(24)
         self._btn_reset_rot.setStyleSheet(f"padding: 2px 8px; font-size: {font_px('footnote')}px;")
-        fine_rot_header.addWidget(self._lbl_fine_rot)
-        fine_rot_header.addStretch()
+        fine_rot_header.addWidget(self._lbl_fine_rot, stretch=1)
         fine_rot_header.addWidget(self._btn_reset_rot)
         rot_layout.addLayout(fine_rot_header)
         btn_reset_rot = self._btn_reset_rot
@@ -2314,6 +2325,7 @@ class ImageEditorDialog(QMainWindow):
 
         # ── Annotation list (collapsible) ──────────────────────
         self._anno_group = QGroupBox(safe_tr("Annotations (%d)", 0))
+        self._anno_group.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self._anno_group.setCheckable(True)
         self._anno_group.setChecked(False)
         self._anno_group.setFlat(True)
@@ -2329,6 +2341,7 @@ class ImageEditorDialog(QMainWindow):
 
         self._btn_delete_anno = QPushButton(self._get_icon("edit-delete.png"), tr("Delete Selected"))
         self._btn_delete_anno.setIconSize(QSize(16, 16))
+        self._btn_delete_anno.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._btn_delete_anno.clicked.connect(self._delete_selected_annotation)
         anno_group_layout.addWidget(self._btn_delete_anno)
         layout.addWidget(self._anno_group)

@@ -7801,8 +7801,10 @@ msgstr "Ny versjon tilgjengelig:"
 msgid "New:"
 msgstr "Nytt:"
 
-#~ msgid "Next"
-#~ msgstr "Neste"
+#: src/atbcmder/ui/universal_viewer/font_panel.py:433
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1161
+msgid "Next"
+msgstr "Neste"
 
 msgid "Next (N)"
 msgstr "Neste (N)"
@@ -9109,8 +9111,10 @@ msgstr "Trykk '/' for å aktivere kommandomodus."
 msgid "Pressure:"
 msgstr "Trykk:"
 
-#~ msgid "Prev"
-#~ msgstr "Forrige"
+#: src/atbcmder/ui/universal_viewer/font_panel.py:429
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1160
+msgid "Prev"
+msgstr "Forrige"
 
 msgid "Prev (P)"
 msgstr "Forrige (P)"
@@ -18450,4 +18454,348 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
 #: src/atbcmder/ui/universal_viewer/document_panel.py:629
 msgid "macOS QuickLook preview is not available in this environment."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:802
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1172
+msgid "%d glyphs"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:602
+msgid "(No plain text content)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:824
+msgid ""
+"Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent"
+": %.1f"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:899
+msgid "Ascent / Descent / Line Gap"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:901
+msgid "Bounding Box"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:635
+msgid "Cc:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:459
+#: src/atbcmder/ui/universal_viewer/font_panel.py:763
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1118
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1169
+msgid "Click a glyph to inspect metrics and copy"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
+msgid "Code"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:880
+msgid "Collection Faces"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:869
+msgid "Container Format"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:849
+msgid "Copied: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:467
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1162
+msgid "Copy Char"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:471
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1163
+msgid "Copy Codepoint"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:913
+msgid "Copyright"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:889
+msgid "Could not preview attachment: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:909
+msgid "Designer"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:335
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1140
+msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:76
+msgid "Discretionary Ligatures (dlig)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:762
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1003
+msgid "Email file is too large to render (%s)."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
+msgid "Export .html"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
+msgid "Export .py"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
+msgid "Export Notebook as HTML"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
+msgid "Export Notebook as Python Script"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
+msgid "Export notebook as a Python script (.py)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
+msgid "Export notebook as a standalone HTML document (.html)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Exported"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
+msgid "Failed to export notebook: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:870
+msgid "Failed to save attachments: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:872
+msgid "Families"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:882
+msgid "Family"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:317
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1136
+msgid "Family:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:422
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1158
+msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:892
+msgid "Font Revision"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1030
+msgid "Font file is too large to load (%s)."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:272
+#: src/atbcmder/ui/universal_viewer/email_panel.py:982
+msgid "Force a light paper background for HTML emails in dark mode"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:886
+msgid "Full Name"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:894
+msgid "Glyph Count"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:476
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1154
+msgid "Glyphs"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:253
+#: src/atbcmder/ui/universal_viewer/email_panel.py:978
+msgid "HTML"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
+msgid "HTML Files (*.html *.htm)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:80
+msgid "Kerning (kern)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:268
+#: src/atbcmder/ui/universal_viewer/email_panel.py:981
+msgid "Light Paper"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:769
+msgid "Loading email…"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
+msgid "Loading notebook…"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:911
+msgid "Manufacturer"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:331
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1138
+msgid "No Fallback"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Notebook exported successfully."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:917
+msgid "OpenType Tables"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:340
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1142
+msgid "OpenType:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
+msgid "Outputs"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:888
+msgid "PostScript Name"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:691
+#: src/atbcmder/ui/universal_viewer/email_panel.py:992
+msgid "Preview attachment '%s'"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
+msgid "Python Files (*.py)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:641
+msgid "Reply-To:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:386
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1150
+msgid "Reset Axes"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:878
+msgid "SFNT Format"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:858
+msgid "Save All Attachments"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:300
+#: src/atbcmder/ui/universal_viewer/email_panel.py:986
+msgid "Save All..."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:697
+#: src/atbcmder/ui/universal_viewer/email_panel.py:993
+msgid "Save attachment '%s'"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:866
+msgid "Saved %d attachment(s) successfully."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
+msgid "Show or hide code cell inputs"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
+msgid "Show or hide code cell outputs"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
+msgid "Show or hide the cell outline sidebar"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:79
+msgid "Slashed Zero (zero)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:77
+msgid "Small Caps (smcp)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:75
+msgid "Standard Ligatures (liga)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:324
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1137
+msgid "Style:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:874
+msgid "Styles"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:884
+msgid "Subfamily"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:78
+msgid "Tabular Figures (tnum)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:896
+msgid "Unicode Codepoints"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:898
+msgid "Units per EM"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:810
+msgid "Unnamed"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:383
+#: src/atbcmder/ui/universal_viewer/font_panel.py:907
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1149
+msgid "Variable Axes"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1032
+msgid ""
+"WOFF2 preview requires optional 'fonttools' and 'brotli' package"
+"s (pip install fonttools brotli)."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:410
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1153
+msgid "Waterfall"
 msgstr ""

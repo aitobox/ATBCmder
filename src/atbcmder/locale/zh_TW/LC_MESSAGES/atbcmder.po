@@ -2775,9 +2775,6 @@ msgstr "複製名稱到剪貼簿"
 msgid "Copy Path"
 msgstr "複製路徑"
 
-#~ msgid "Copy Path (%s)"
-#~ msgstr "複製路徑（%s）"
-
 #: src/atbcmder/ui/main_window.py:3844 src/atbcmder/ui/main_window.py:3859
 msgid "Copy Progress"
 msgstr "複製進度"
@@ -8487,9 +8484,6 @@ msgstr "播放波形檔案"
 msgid "Play/Pause Slideshow"
 msgstr "播放/暫停投影片"
 
-#~ msgid "Playback Speed ([ / ])"
-#~ msgstr "播放倍速 ([ / ])"
-
 #: src/atbcmder/ui/universal_viewer/media_panel.py:370
 msgid "Playing"
 msgstr "播放中"
@@ -11476,12 +11470,6 @@ msgstr "寫入字串到檔案"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:98
 msgid "Subject:"
 msgstr "主題:"
-
-#~ msgid "Subtitles (*.srt *.vtt)"
-#~ msgstr "字幕檔案 (*.srt *.vtt)"
-
-#~ msgid "Subtitles (C / V)"
-#~ msgstr "字幕 (C / V)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:474
 msgid "Subtitles Off"
@@ -15863,896 +15851,15 @@ msgstr "切換註解(&C)"
 msgid "Trim Trailing &Whitespace"
 msgstr "清除行尾空白(&W)"
 
-#~ msgid " ms"
-#~ msgstr " 毫秒"
-
-#~ msgid "!= Conflict / Skip"
-#~ msgstr "!= 衝突/跳過"
-
-#~ msgid "%d differences"
-#~ msgstr "%d 处不同"
-
-#~ msgid "%d items in %s"
-#~ msgstr "%d 個項目 (%s)"
-
-#~ msgid "&Edit"
-#~ msgstr "編輯(&E)"
-
-#~ msgid "&Network"
-#~ msgstr "网络(&N)"
-
-#~ msgid "&Search"
-#~ msgstr "搜尋(&S)"
-
-#~ msgid "&Show"
-#~ msgstr "顯示(&S)"
-
-#~ msgid "&Tabs"
-#~ msgstr "分頁(&T)"
-
-#~ msgid "&Tools"
-#~ msgstr "工具(&T)"
-
-#~ msgid "10s ⏩"
-#~ msgstr "10秒 ⏩"
-
-#~ msgid "1:1"
-#~ msgstr "1:1"
-
-#~ msgid ""
-#~ "<i>Root directory access is required by the App Sandbox. Full Disk Access is"
-#~ " a separate macOS permission for protected user data.</i>"
-#~ msgstr "<i>App Sandbox 需要根目錄访问權限。完全磁盘访问權限是针对受保护用户数据的另一项 macOS 權限。</i>"
-
-#~ msgid ""
-#~ "<i>macOS does not provide an API for granting Full Disk Access. It must be "
-#~ "enabled manually in System Settings.</i>"
-#~ msgstr "<i>macOS 不提供授予完全磁盘访问權限的 API，必须在系统設定中手动啟用。</i>"
-
-#~ msgid ""
-#~ "ATBCmder requires your permission to access the following location:\n"
-#~ "\n"
-#~ "%s\n"
-#~ "\n"
-#~ "Please choose an authorization option below to grant access."
-#~ msgstr ""
-#~ "ATBCmder 需要您的许可才能访问以下位置：\n"
-#~ "\n"
-#~ "%s\n"
-#~ "\n"
-#~ "请選擇下面的授权方式以授予访问權限。"
-
-#~ msgid ""
-#~ "ATBCmder requires your permission to access the following location:\n"
-#~ "\n"
-#~ "%s\n"
-#~ "\n"
-#~ "macOS protects some user data separately from normal filesystem permissions. You can open System Settings below and manually allow ATBCmder to access protected data."
-#~ msgstr ""
-#~ "ATBCmder 需要您的許可才能存取以下位置：\n"
-#~ "\n"
-#~ "%s\n"
-#~ "\n"
-#~ "macOS 對部分使用者資料進行了獨立保護。您可以在下方開啟系統設定，手動允許 ATBCmder 存取受保護資料。"
-
-#~ msgid ""
-#~ "ATBCmder requires your permission to access the following location:\n"
-#~ "%s\n"
-#~ "\n"
-#~ "To unlock complete file manager capabilities, please authorize the two permissions below in order:\n"
-#~ "1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
-#~ "2. External Disks (/Volumes) — permanently unlocks all drives and folders past the App Store sandbox.\n"
-#~ "\n"
-#~ "Although this two-step dance feels a bit silly, it is required to strictly comply with Apple's App Store sandbox guidelines while giving you full access. Thank you so much for your patience, dear user!"
-#~ msgstr ""
-#~ "ATBCmder 需要您的許可才能存取以下位置：\n"
-#~ "%s\n"
-#~ "\n"
-#~ "💡 若要獲得完整的軟體功能並避免頻繁彈窗，請依序授權兩個開關：\n"
-#~ "1.「完全磁碟存取權限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n"
-#~ "2.「外部磁碟存取權限 (/Volumes)」：一勞永逸解除 App Store 沙盒對全盤各目錄的存取限制。\n"
-#~ "\n"
-#~ "雖然我知道這個‘雙重授權’流程看起來稍微有點蠢，但為了完全符合蘋果 App Store 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
-
-#~ msgid "Add Connection..."
-#~ msgstr "添加连接..."
-
-#~ msgid "Add Plugin"
-#~ msgstr "添加外掛程式"
-
-#~ msgid "Administrator Privileges Required"
-#~ msgstr "需要管理員權限"
-
-#~ msgid "Alias"
-#~ msgstr "替身"
-
-#~ msgid "Alt+F7 (pack), Alt+F8 (extract)"
-#~ msgstr "Alt+F7（打包）、Alt+F8（提取）"
-
-#~ msgid ""
-#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
-#~ msgstr "壓縮檔 (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
-
-#~ msgid "Are you sure you want to delete connection '%s'?"
-#~ msgstr "您確定要刪除连接 '%s' 吗？"
-
-#~ msgid "Are you sure you want to perform synchronization?"
-#~ msgstr "您確定要執行同步嗎？"
-
-#~ msgid "Are you sure you want to synchronize the directories?"
-#~ msgstr "您確定要同步这些目錄吗？"
-
-#~ msgid "Asymmetric (Delete target if missing in source)"
-#~ msgstr "非对称 (如果源中缺失则刪除目标)"
-
-#~ msgid ""
-#~ "Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure Sandbox.\n"
-#~ "\n"
-#~ "To function properly as a file manager, it needs your permission to access critical folders. Please click the buttons below to grant access."
-#~ msgstr ""
-#~ "因为此版本的 ATBCmder 是通过 Mac App Store 分发的，所以它在一个安全的沙盒中运行。\n"
-#~ "\n"
-#~ "为了能够作为檔案管理器正常工作，它需要您的權限来访问关键檔案夹。请点击下方的按钮授予访问權限。"
-
-#~ msgid ""
-#~ "Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure sandbox.\n"
-#~ "\n"
-#~ "To unlock complete file manager capabilities, please authorize the two permissions below in order:\n"
-#~ "1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
-#~ "2. External Disks (/Volumes) — permanently unlocks all drives and folders past the App Store sandbox.\n"
-#~ "\n"
-#~ "Although this two-step dance feels a bit silly, it is required to strictly comply with Apple's App Store sandbox guidelines while giving you full access. Thank you so much for your patience, dear user!"
-#~ msgstr ""
-#~ "此版本 ATBCmder 透過 Mac App Store 發行，執行在嚴格的安全沙盒中。\n"
-#~ "\n"
-#~ "💡 若要獲得完整的軟體功能並避免頻繁彈窗，請依序授權兩個開關：\n"
-#~ "1.「完全磁碟存取權限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n"
-#~ "2.「外部磁碟存取權限 (/Volumes)」：一勞永逸解除 App Store 沙盒對全盤各目錄的存取限制。\n"
-#~ "\n"
-#~ "雖然我知道這個‘雙重授權’流程看起來稍微有點蠢，但為了完全符合蘋果 App Store 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
-
-#~ msgid "Benchmark"
-#~ msgstr "磁碟效能基準測試"
-
-#~ msgid "Black & White Document"
-#~ msgstr "黑白文件"
-
-#~ msgid "C&onfiguration"
-#~ msgstr "配置(&O)"
-
-#~ msgid "CANCELLED"
-#~ msgstr "已取消"
-
-#~ msgid "COMPLETED"
-#~ msgstr "已完成"
-
-#~ msgid "CONFIDENTIAL / 机密文件"
-#~ msgstr "CONFIDENTIAL / 機密文件"
-
-#~ msgid ""
-#~ "Cannot load image:\n"
-#~ "%s"
-#~ msgstr ""
-#~ "無法載入圖片：\n"
-#~ "%s"
-
-#~ msgid "Checksum"
-#~ msgstr "校驗碼"
-
-#~ msgid "Clean System Junk"
-#~ msgstr "清理系統垃圾"
-
-#~ msgid "Coming soon"
-#~ msgstr "即將推出"
-
-#~ msgid "Comparing: %s"
-#~ msgstr "正在比較: %s"
-
-#~ msgid "Comparison finished. Found %d differences."
-#~ msgstr "比較完成。找到 %d 处不同。"
-
-#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
-#~ msgstr "將選取的項目壓縮為 ZIP、7z、TAR 或 GZ 封存檔。"
-
-#~ msgid "Configuration exported to {0}"
-#~ msgstr "配置已导出至 {0}"
-
-#~ msgid "Configuration imported from {0}"
-#~ msgstr "配置已从 {0} 导入"
-
-#~ msgid "Confirm Synchronization"
-#~ msgstr "確認同步"
-
-#~ msgid "Conflict"
-#~ msgstr "冲突"
-
-#~ msgid ""
-#~ "Copy selected files and folders to the opposite panel or a custom target "
-#~ "with background queue (macOS: Fn+F5)."
-#~ msgstr "將選取的檔案與資料夾複製到對向面板或自訂目標，支援背景佇列（macOS: Fn+F5）。"
-
-#~ msgid ""
-#~ "Copy selected files and folders to the opposite panel or a custom target "
-#~ "with background queue and collision resolution."
-#~ msgstr "將選取的檔案與資料夾複製到對向面板或自訂目標，支援背景佇列與衝突處理。"
-
-#~ msgid ""
-#~ "Could not load file:\n"
-#~ "%s"
-#~ msgstr ""
-#~ "無法載入檔案:\n"
-#~ "%s"
-
-#~ msgid ""
-#~ "Create one or multiple nested directories at the current path (e.g. "
-#~ "src/utils)."
-#~ msgstr "在目前路徑下建立單個或多層巢狀目錄（例如 src/utils）。"
-
-#~ msgid ""
-#~ "Create one or multiple nested directories at the current path (macOS: "
-#~ "Fn+F7)."
-#~ msgstr "在目前路徑下建立單個或多層巢狀目錄（macOS: Fn+F7）。"
-
-#~ msgid "Create separate archive for each folder"
-#~ msgstr "分別對每個資料夾封裝為獨立的壓縮檔"
-
-#~ msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
-#~ msgstr "Ctrl+N (新增分頁), Ctrl+W (關閉分頁), Ctrl+Tab (下一分頁)"
-
-#~ msgid "DO NOT COPY / 严禁复制"
-#~ msgstr "DO NOT COPY / 嚴禁複製"
-
-#~ msgid "Directory not empty"
-#~ msgstr "目錄不為空"
-
-#~ msgid "Disconnect"
-#~ msgstr "断开连接"
-
-#~ msgid "Downloaded bottle archives and git repositories in Homebrew cache"
-#~ msgstr "Homebrew 快取中的下載套件與 Git 儲存庫"
-
-#~ msgid ""
-#~ "Dropbox requires a registered App Key.\n"
-#~ "\n"
-#~ "Please enter your Dropbox App Key and Secret in the fields below (or set DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
-#~ msgstr ""
-#~ "Dropbox 需要註冊的應用程式金鑰。\n"
-#~ "\n"
-#~ "請在下面的欄位中輸入您的 Dropbox 應用程式金鑰和密碼（或在您的環境中設定 DROPBOX_APP_KEY 和 DROPBOX_APP_SECRET）。"
-
-#~ msgid ""
-#~ "Dropbox requires a registered App Key.\n"
-#~ "\n"
-#~ "To authorize access:\n"
-#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
-#~ "2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
-#~ "3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read\n"
-#~ "4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
-#~ "5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
-#~ msgstr ""
-#~ "Dropbox 需要已註冊的 App Key。\n"
-#~ "\n"
-#~ "如需授權存取：\n"
-#~ "1. 造訪 Dropbox App 主控台 (https://www.dropbox.com/developers/apps)\n"
-#~ "2. 建立具有「Scoped access」和「Full Dropbox」存取權限的應用程式\n"
-#~ "3. 在 Permissions（權限）分頁中啟用：files.metadata.read、files.content.read、files.content.write、account_info.read\n"
-#~ "4. 在 Settings（設定）分頁中新增重新導向 URI：http://127.0.0.1:53682/callback\n"
-#~ "5. 在下方輸入您的 App Key 和 App Secret（或在環境中匯出 DROPBOX_APP_KEY 和 DROPBOX_APP_SECRET）。"
-
-#~ msgid "Elevated Operation"
-#~ msgstr "提權操作"
-
-#~ msgid "Empty Trash"
-#~ msgstr "清空垃圾桶"
-
-#~ msgid "Enter name of new file:"
-#~ msgstr "輸入新檔案名稱:"
-
-#~ msgid "Error:"
-#~ msgstr "錯誤："
-
-#~ msgid ""
-#~ "Explore more features: File Archiving (File → Pack Files...), Full-Text "
-#~ "Search (Commands → Search... or Alt+F7), Folder Sync (Commands → Synchronize"
-#~ " dirs...), and Remote Network Connections (Network → Quick Connect...). "
-#~ "Visit <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for "
-#~ "guides."
-#~ msgstr ""
-#~ "探索更多功能：檔案歸檔（檔案→打包檔案...）、全文搜尋（指令→搜尋...或Alt+F7）、資料夾同步（指令→同步目錄...）和遠端網路連線（網路→快速連線...）。請造訪"
-#~ " <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> 取得指南。"
-
-#~ msgid ""
-#~ "Explore more features: File Archiving (File → Pack Files...), Full-Text "
-#~ "Search (Commands → Search... or ⌥F7), Folder Sync (Commands → Synchronize "
-#~ "dirs...), and Remote Network Connections (Network → Quick Connect...). Visit"
-#~ " <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guides."
-#~ msgstr ""
-#~ "探索更多強大功能：壓縮打包（檔案 → 壓縮檔案...）、全文字搜尋（指令 → 搜尋... 或 ⌥F7）、目錄同步（指令 → "
-#~ "同步目錄...）以及遠端網路連線（網路 → 快速連線...）。造訪 <a "
-#~ "href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> 參閱完整指南。"
-
-#~ msgid "F&avorites"
-#~ msgstr "收藏夹(&A)"
-
-#~ msgid "F7 Mkdir"
-#~ msgstr "F7 新建目錄"
-
-#~ msgid "FAILED"
-#~ msgstr "失敗"
-
-#~ msgid "FOR AUDIT ONLY / 仅供审核使用"
-#~ msgstr "FOR AUDIT ONLY / 僅供審核使用"
-
-#~ msgid "Failed to export configuration: {0}"
-#~ msgstr "导出配置失敗: {0}"
-
-#~ msgid "Failed to import configuration: {0}"
-#~ msgstr "导入配置失敗: {0}"
-
-#~ msgid "Feed to listbox"
-#~ msgstr "在面板中列出"
-
-#~ msgid "File '%s' not found in opposite panel."
-#~ msgstr "在对侧面板中未找到檔案 '%s'。"
-
-#~ msgid ""
-#~ "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, "
-#~ "Conflict/Skip: %d)"
-#~ msgstr "找到的檔案：%d（等於：%d，→ 右：%d，← 左：%d，刪除右：%d，衝突/跳過：%d）"
-
-#~ msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-#~ msgstr "檔案: %d, 目錄: %d, 大小: ??? (???)"
-
-#~ msgid "Find (Ctrl+F)"
-#~ msgstr "尋找 (Ctrl+F)"
-
-#~ msgid "Find (⌘F)"
-#~ msgstr "尋找 (⌘F)"
-
-#~ msgid "Find text..."
-#~ msgstr "尋找文字..."
-
-#~ msgid "Fit"
-#~ msgstr "符合視窗"
-
-#~ msgid "Flip H"
-#~ msgstr "水平翻轉"
-
-#~ msgid "Flip V"
-#~ msgstr "垂直翻轉"
-
-#~ msgid "Go To File"
-#~ msgstr "转到檔案"
-
-#~ msgid ""
-#~ "Go to Parent Directory.\n"
-#~ "\n"
-#~ "Shortcut: Backspace\n"
-#~ "Or double-click '..' at the top of the file list."
-#~ msgstr ""
-#~ "返回上層目錄。\n"
-#~ "\n"
-#~ "快捷鍵: Backspace\n"
-#~ "或按兩下檔案清單頂部的 '..'。"
-
-#~ msgid "Grant Access to Root Directory (/)"
-#~ msgstr "授予根目錄访问權限 (/)"
-
-#~ msgid "Grants access only to this specific folder."
-#~ msgstr "僅對目前資料夾授予臨時存取權限。"
-
-#~ msgid "Hash"
-#~ msgstr "雜湊值"
-
-#~ msgid "Height:"
-#~ msgstr "高度："
-
-#~ msgid "Hex View"
-#~ msgstr "十六進位檢視"
-
-#~ msgid "Home (~)"
-#~ msgstr "用户目錄 (~)"
-
-#~ msgid "Home Directory Access Granted ✓"
-#~ msgstr "已授予個人主目錄存取權限 ✓"
-
-#~ msgid "Image View — %s"
-#~ msgstr "檢視圖片 — %s"
-
-#~ msgid "Inspired by ATBCmder / Total Commander."
-#~ msgstr "灵感来源于 ATBCmder / Total Commander。"
-
-#~ msgid "Keep terminal open"
-#~ msgstr "保持終端開啟"
-
-#~ msgid "Key"
-#~ msgstr "按鍵"
-
-#~ msgid "Learn more ↗"
-#~ msgstr "了解更多 ↗"
-
-#~ msgid "Left Directory: <b>%s</b>"
-#~ msgstr "左侧目錄: <b>%s</b>"
-
-#~ msgid "Lock Ratio"
-#~ msgstr "鎖定比率"
-
-#~ msgid "Mark Unmark All"
-#~ msgstr "标记取消标记全部"
-
-#~ msgid "Mole Bridge Unavailable"
-#~ msgstr "特權服務橋接不可用"
-
-#~ msgid "More toolbar actions"
-#~ msgstr "更多工具列動作"
-
-#~ msgid "Move 3 items to Trash?"
-#~ msgstr "將 3 個項目移至垃圾桶？"
-
-#~ msgid ""
-#~ "Move selected files to the system Trash. Hold Shift to permanently delete "
-#~ "(macOS: Fn+F8)."
-#~ msgstr "將選取的檔案移至垃圾桶。按住 Shift 鍵可立即永久刪除（macOS: Fn+F8）。"
-
-#~ msgid ""
-#~ "Move selected files to the system Trash. Hold Shift to permanently delete "
-#~ "immediately."
-#~ msgstr "將選取的檔案移至垃圾桶。按住 Shift 鍵可立即永久刪除。"
-
-#~ msgid ""
-#~ "Move selected items to the opposite panel, or rename in-place without "
-#~ "copying data across disks (macOS: Fn+F6)."
-#~ msgstr "將選取的項目移至對向面板，或在原地重新命名（無需跨磁碟複製資料，macOS: Fn+F6）。"
-
-#~ msgid "My Server  (optional — auto-generated if blank)"
-#~ msgstr "我的服务器 (可选 — 为空则自動生成)"
-
-#~ msgid "Network disconnect is not yet implemented."
-#~ msgstr "断开网络连接功能尚未实现。"
-
-#~ msgid "New"
-#~ msgstr "新建"
-
-#~ msgid "Next"
-#~ msgstr "下一個"
-
-#~ msgid "Next Video (N)"
-#~ msgstr "下一個影片 (N)"
-
-#~ msgid "Next ▶ (N)"
-#~ msgstr "下一个 ▶ (N)"
-
-#~ msgid ""
-#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
-#~ "Create an app with Full Dropbox access;\n"
-#~ "Add redirect URI: http://127.0.0.1;\n"
-#~ "Copy the generated App Key and App Secret."
-#~ msgstr ""
-#~ "開啟 [Dropbox App 主控台](https://www.dropbox.com/developers/apps)；\n"
-#~ "建立具有 Full Dropbox 存取權限的應用程式；\n"
-#~ "新增重新導向 URI：http://127.0.0.1；\n"
-#~ "複製產生的 App Key 和 App Secret 即可。"
-
-#~ msgid ""
-#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
-#~ "Create an app with Scoped access and Full Dropbox access;\\\n"
-#~ "In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read;\n"
-#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
-#~ "Copy the generated App Key and App Secret."
-#~ msgstr ""
-#~ "開啟 [Dropbox App 主控台](https://www.dropbox.com/developers/apps)；\n"
-#~ "建立具有 Scoped access 和 Full Dropbox 存取權限的應用程式；\n"
-#~ "在 Permissions（權限）分頁中勾選：files.metadata.read、files.content.read、files.content.write、account_info.read；\n"
-#~ "在 Settings（設定）分頁中新增重新導向 URI：http://127.0.0.1:53682/callback；\n"
-#~ "複製產生的 App Key 和 App Secret 即可。"
-
-#~ msgid ""
-#~ "Open [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials);\n"
-#~ "Ensure Google Drive API is enabled in your project;\n"
-#~ "Click Create Credentials -> OAuth client ID;\n"
-#~ "Select Desktop app as Application type;\n"
-#~ "Copy the generated Client ID and Client Secret."
-#~ msgstr ""
-#~ "開啟 [Google Cloud Console 憑證管理](https://console.cloud.google.com/apis/credentials)；\n"
-#~ "確保已在專案中啟用了 Google Drive API；\n"
-#~ "點選 建立憑證 -> OAuth 用戶端 ID；\n"
-#~ "應用程式類型選擇 桌面應用程式 (Desktop app)；\n"
-#~ "建立後複製產生的 用戶端 ID 和 用戶端密鑰 即可。"
-
-#~ msgid ""
-#~ "Open selected file in built-in code and text editor with search/replace, "
-#~ "line numbers, and multi-tab editing (macOS: Fn+F4)."
-#~ msgstr "在內建程式碼與文字編輯器中開啟選取的檔案，支援尋找/取代、行號顯示與多分頁編輯（macOS: Fn+F4）。"
-
-#~ msgid ""
-#~ "Open selected file in read-only viewer. Supports syntax highlighting, hex, "
-#~ "images, markdown, and audio preview (macOS: Fn+F3)."
-#~ msgstr "在唯讀檢視器中開啟選取的檔案。支援語法標記、十六進位、影像、Markdown 與音訊預覽（macOS: Fn+F3）。"
-
-#~ msgid "Optional (ZIP only)"
-#~ msgstr "可選 (僅 ZIP)"
-
-#~ msgid "OptionsIgnoreList"
-#~ msgstr "設定忽略清單"
-
-#~ msgid "Play in background"
-#~ msgstr "背景播放"
-
-#~ msgid "Plugins configuration"
-#~ msgstr "外掛程式設定"
-
-#~ msgid "Prev"
-#~ msgstr "上一個"
-
-#~ msgid "Previous Video (P)"
-#~ msgstr "上一個影片 (P)"
-
-#~ msgid "Program path:"
-#~ msgstr "程序路徑:"
-
-#~ msgid "QUEUED"
-#~ msgstr "排隊中"
-
-#~ msgid "Queue #1"
-#~ msgstr "队列 #1"
-
-#~ msgid "Queue #2"
-#~ msgstr "队列 #2"
-
-#~ msgid "Queue #3"
-#~ msgstr "队列 #3"
-
-#~ msgid "RUNNING"
-#~ msgstr "執行中"
-
-#~ msgid "Reason"
-#~ msgstr "原因"
-
-#~ msgid ""
-#~ "Recommended: Permanently unlocks all drives and folders across the system (/Volumes).\n"
-#~ "Bypasses the App Store sandbox so you won't be prompted again."
-#~ msgstr ""
-#~ "推薦：永久解鎖系統所有磁碟與資料夾的存取權限 (/Volumes)。\n"
-#~ "跨越 App Store 沙盒限制，以後無需再次授權。"
-
-#~ msgid ""
-#~ "Recommended: Unlocks your entire Home folder (Desktop, Downloads, Documents,"
-#~ " Pictures, etc.) in one click!"
-#~ msgstr "強烈推薦：一鍵解鎖您的整個個人主目錄（桌面、下載、文件、圖片等所有常用資料夾），告別逐個資料夾重複彈窗！"
-
-#~ msgid "Redo (Ctrl+Y)"
-#~ msgstr "重做 (Ctrl+Y)"
-
-#~ msgid "Redo (⇧⌘Z)"
-#~ msgstr "重做 (⇧⌘Z)"
-
-#~ msgid "Reload (Ctrl+R)"
-#~ msgstr "重新載入 (Ctrl+R)"
-
-#~ msgid "Reload (⌘R)"
-#~ msgstr "重新載入 (⌘R)"
-
-#~ msgid ""
-#~ "Reload directory contents, file attributes, and disk storage stats (macOS: "
-#~ "Fn+F9)."
-#~ msgstr "重新載入目錄內容、檔案屬性與磁碟空間統計（macOS: Fn+F9）。"
-
-#~ msgid ""
-#~ "Reload directory contents, file attributes, and disk storage stats to "
-#~ "reflect filesystem updates."
-#~ msgstr "重新載入目錄內容、檔案屬性與磁碟空間統計，以反映檔案系統變更。"
-
-#~ msgid "Remember password"
-#~ msgstr "记住密码"
-
-#~ msgid "Rename only (inline)"
-#~ msgstr "就地重新命名選取的檔案"
-
-#~ msgid "RenameOnly"
-#~ msgstr "就地重新命名選取的檔案"
-
-#~ msgid "Replace (Ctrl+H)"
-#~ msgstr "取代 (Ctrl+H)"
-
-#~ msgid "Replace (⌥⌘F)"
-#~ msgstr "取代 (⌥⌘F)"
-
-#~ msgid "Reset Zoom (Ctrl+0)"
-#~ msgstr "重設縮放 (Ctrl+0)"
-
-#~ msgid "Reset Zoom (⌘0)"
-#~ msgstr "重設縮放 (⌘0)"
-
-#~ msgid "Right Directory: <b>%s</b>"
-#~ msgstr "右侧目錄: <b>%s</b>"
-
-#~ msgid "Root Directory Access Granted"
-#~ msgstr "已授予根目錄访问權限"
-
-#~ msgid "Run as Administrator"
-#~ msgstr "以管理員身分執行"
-
-#~ msgid "Run in terminal"
-#~ msgstr "在終端运行"
-
-#~ msgid "SAMPLE / 示例水印"
-#~ msgstr "SAMPLE / 範例浮水印"
-
-#~ msgid "Save (Ctrl+S)"
-#~ msgstr "儲存 (Ctrl+S)"
-
-#~ msgid "Save (⌘S)"
-#~ msgstr "儲存 (⌘S)"
-
-#~ msgid "Save As (Ctrl+Shift+S)"
-#~ msgstr "另存為 (Ctrl+Shift+S)"
-
-#~ msgid "Save As (⇧⌘S)"
-#~ msgstr "另存為 (⇧⌘S)"
-
-#~ msgid ""
-#~ "Save active tabs, open directories, and window layout, then cleanly quit the"
-#~ " application (macOS: Fn+F10)."
-#~ msgstr "儲存作用中分頁、開啟的目錄與視窗配置，然後正常結束應用程式（macOS: Fn+F10）。"
-
-#~ msgid "Search names or paths..."
-#~ msgstr "搜尋名稱或路徑..."
-
-#~ msgid ""
-#~ "Select Commands → History Back from the menu bar, click the back arrow on "
-#~ "the toolbar, or press %s to return to previously visited directories."
-#~ msgstr "從功能表列選擇“命令”→“歷史記錄返回”，點擊工具列上的後退箭頭，或按 %s 返回到先前訪問過的目錄。"
-
-#~ msgid "Select program"
-#~ msgstr "選擇程序"
-
-#~ msgid "Show Check Boxes"
-#~ msgstr "顯示核取方塊"
-
-#~ msgid "Source preserved due to %d copy errors."
-#~ msgstr "由於 %d 個複製錯誤，來源已保留。"
-
-#~ msgid "Stop Search"
-#~ msgstr "停止搜尋"
-
-#~ msgid "Subtitles"
-#~ msgstr "字幕"
-
-#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
-#~ msgstr "Tab（切換面板）、Ctrl+R（重新整理）、Ctrl+D（常用目錄）"
-
-#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
-#~ msgstr "Tab（切換面板）、⌘R（重新整理）、⌘D（常用目錄）"
-
-#~ msgid "Text '%s' not found."
-#~ msgstr "未找到文字 '%s'。"
-
-#~ msgid ""
-#~ "The authenticity of host '{host}' cannot be established.\n"
-#~ "{key_type} key fingerprint is {fingerprint}.\n"
-#~ "\n"
-#~ "Are you sure you want to continue connecting and trust this host?\n"
-#~ "The key will be saved to {known_hosts}."
-#~ msgstr ""
-#~ "無法確認主機 '{host}' 的真實性。\n"
-#~ "{key_type} 金鑰指紋為 {fingerprint}。\n"
-#~ "\n"
-#~ "您確定要繼續連線並信任該主機嗎？\n"
-#~ "金鑰將儲存到 {known_hosts}。"
-
-#~ msgid ""
-#~ "Type any matching letters directly in the panel, select Commands → Quick "
-#~ "Search from the menu bar, or press %s to instantly jump focus to the first "
-#~ "matching file. Press Esc to close the search bar."
-#~ msgstr ""
-#~ "直接在面板中鍵入任何符合的字母，從功能表列中選擇“命令”→“快速搜尋”，或按 %s 立即將焦點跳到第一個符合的檔案。按 Esc 鍵關閉搜尋欄。"
-
-#~ msgid "Undo (Ctrl+Z)"
-#~ msgstr "復原 (Ctrl+Z)"
-
-#~ msgid "Undo (⌘Z)"
-#~ msgstr "復原 (⌘Z)"
-
-#~ msgid "Use classic splitter (restart required)"
-#~ msgstr "使用经典分割条(需要重启)"
-
-#~ msgid "Use external editor"
-#~ msgstr "使用外部編輯器"
-
-#~ msgid "Use external viewer"
-#~ msgstr "使用外部查看器"
-
-#~ msgid "VFS plugin installation is not yet implemented."
-#~ msgstr "尚未实现 VFS 插件安装功能。"
-
-#~ msgid "View all images"
-#~ msgstr "查看全部圖片"
-
-#~ msgid "View file details"
-#~ msgstr "查看檔案詳細資訊"
-
-#~ msgid "Vol"
-#~ msgstr "卷"
-
-#~ msgid "Volume"
-#~ msgstr "宗卷"
-
-#~ msgid "Wait time before open:"
-#~ msgstr "開啟前的等待時間:"
-
-#~ msgid "Wildcard filter, e.g. *.py;*.txt"
-#~ msgstr "通配符過濾器，例如*.py;*.txt"
-
-#~ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
-#~ msgstr "萬用字元篩選器，例如 *.py;*.txt 或 *.txt | temp*;*.bak"
-
-#~ msgid ""
-#~ "Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to "
-#~ "exclude patterns"
-#~ msgstr "檔名萬用字元篩選，例如 *.py;*.txt；用管道符排除無用檔案，例如 *.* | *.tmp;*.bak"
-
-#~ msgid "Window position saved"
-#~ msgstr "視窗位置已儲存"
-
-#~ msgid "Zoom In (Ctrl++)"
-#~ msgstr "放大 (Ctrl++)"
-
-#~ msgid "Zoom In (⌘+)"
-#~ msgstr "放大 (⌘+)"
-
-#~ msgid "Zoom Out (Ctrl+-)"
-#~ msgstr "縮小 (Ctrl+-)"
-
-#~ msgid "Zoom Out (⌘-)"
-#~ msgstr "縮小 (⌘-)"
-
-#~ msgid ""
-#~ "dropbox package is required for Dropbox VFS. Install with: pip install "
-#~ "dropbox"
-#~ msgstr "Dropbox VFS 需要 dropbox 軟體包。安裝方式：pip install dropbox"
-
-#~ msgid "e.g. *.txt; *.py (semicolon separated)"
-#~ msgstr "例如 *.txt; *.py (用分号分隔)"
-
-#~ msgid ""
-#~ "google-api-python-client is required for Google Drive. Install with: pip "
-#~ "install google-api-python-client google-auth-oauthlib"
-#~ msgstr ""
-#~ "Google Drive 需要 google-api-python-client。安裝方式： pip install google-api-"
-#~ "python-client google-auth-oauthlib"
-
-#~ msgid "will be overwritten"
-#~ msgstr "將被覆蓋"
-
-#~ msgid "• Copy Left -> Right: %d items"
-#~ msgstr "• 向左複製 -> 向右複製：%d 項"
-
-#~ msgid "• Copy Right -> Left: %d items"
-#~ msgstr "• 向右複製 -> 向左：%d 項"
-
-#~ msgid "• Delete from Left: %d items"
-#~ msgstr "• 從左側刪除：%d 項"
-
-#~ msgid "• Delete from Right: %d items"
-#~ msgstr "• 從右側刪除：%d 項"
-
-#~ msgid "← Copy Left / Delete Right"
-#~ msgstr "← 向左複製/向右刪除"
-
-#~ msgid "⏪ 10s"
-#~ msgstr "⏪ 10秒"
-
-#~ msgid "◀ Prev (P)"
-#~ msgstr "◀ 上一个 (P)"
-
-#~ msgid ""
-#~ "⚠ Full Disk Access not granted. Some folders may be inaccessible. Go to "
-#~ "Tools → Grant Filesystem Access… to fix this."
-#~ msgstr "⚠ 尚未授與完整磁碟取用權限，部分系統與個人資料夾可能無法存取。請前往 工具 → 授與完整磁碟取用權限… 進行授權。"
-
-#~ msgid "💾 Save"
-#~ msgstr "💾 儲存"
-
-#~ msgid "🔍 Search (Ctrl+F)"
-#~ msgstr "🔍 搜尋 (Ctrl+F)"
-
-#~ msgid "🔍 Test Connection"
-#~ msgstr "🔍 测试连接"
-
-#~ msgid "🔗 Connect"
-#~ msgstr "🔗 连接"
-
-#~ msgid "Trackpad Navigation"
-#~ msgstr "觸控式軌跡板導覽"
-
-#~ msgid "Not available yet: the built-in engine cannot encrypt archive headers."
-#~ msgstr "暫不可用：內建引擎無法加密壓縮檔標頭。"
-
-#~ msgid "Command not found"
-#~ msgstr "找不到命令"
-
-#~ msgid "Executed: %s"
-#~ msgstr "已執行：%s"
-
-#~ msgid "Exit code: %d"
-#~ msgstr "退出碼：%d"
-
-#~ msgid "Navigation failed: %s"
-#~ msgstr "切換目錄失敗：%s"
-
-#~ msgid "No navigation handler configured"
-#~ msgstr "未設定路徑導覽處理程式"
-
-#~ msgid "Parse error: %s"
-#~ msgstr "剖析錯誤：%s"
-
-#~ msgid "Preview truncated (file exceeds size limit)."
-#~ msgstr "預覽已截斷（檔案超出大小上限）。"
-
-#~ msgid "Unknown command: %s"
-#~ msgstr "未知命令：%s"
-
-#~ msgid "Archive (zip/7z/tar)"
-#~ msgstr "封存壓縮檔 (zip/7z/tar)"
-
-#~ msgid "Show the folder tree beside the files first (View > Tree View)."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Files inside an archive are read-only. Extract the file to keep your "
-#~ "changes."
-#~ msgstr "壓縮檔內的檔案為唯讀，如需保留修改，請先解壓縮該檔案。"
-
-#~ msgid "Add annotation"
-#~ msgstr ""
-
-#~ msgid "Add watermark"
-#~ msgstr ""
-
-#~ msgid "Apply filter"
-#~ msgstr ""
-
-#~ msgid "Change color"
-#~ msgstr ""
-
-#~ msgid "Change font"
-#~ msgstr ""
-
-#~ msgid "Change font size"
-#~ msgstr ""
-
-#~ msgid "Change line width"
-#~ msgstr ""
-
-#~ msgid "Change style"
-#~ msgstr ""
-
-#~ msgid "Delete annotation"
-#~ msgstr ""
-
-#~ msgid "Edit image"
-#~ msgstr ""
-
-#~ msgid "Flatten annotations"
-#~ msgstr ""
-
-#~ msgid "Flip"
-#~ msgstr ""
-
-#~ msgid "Remove watermark"
-#~ msgstr ""
-
-#~ msgid "Resize"
-#~ msgstr ""
-
-#~ msgid "Rotate"
-#~ msgstr ""
-
-#~ msgid "Straighten"
-#~ msgstr ""
-
-#~ msgid "no result"
-#~ msgstr ""
+#: src/atbcmder/ui/universal_viewer/font_panel.py:433
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1161
+msgid "Next"
+msgstr "下一個"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:429
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1160
+msgid "Prev"
+msgstr "上一個"
 
 #: src/atbcmder/ui/image_editor_export.py:210
 #: src/atbcmder/ui/image_editor_export.py:410
@@ -16783,8 +15890,7 @@ msgstr ""
 
 #: src/atbcmder/ui/image_editor_color.py:134
 #: src/atbcmder/ui/image_editor_color.py:268
-#: src/atbcmder/ui/image_editor.py:1301
-#: src/atbcmder/ui/image_editor.py:3230
+#: src/atbcmder/ui/image_editor.py:1301 src/atbcmder/ui/image_editor.py:3230
 msgid "Color & Tone"
 msgstr ""
 
@@ -16799,8 +15905,7 @@ msgstr ""
 
 #: src/atbcmder/ui/image_editor_export.py:440
 #: src/atbcmder/ui/image_editor_export.py:512
-#: src/atbcmder/ui/image_editor.py:1310
-#: src/atbcmder/ui/image_editor.py:3232
+#: src/atbcmder/ui/image_editor.py:1310 src/atbcmder/ui/image_editor.py:3232
 msgid "EXIF & Image Metadata"
 msgstr ""
 
@@ -16824,8 +15929,7 @@ msgstr ""
 #: src/atbcmder/ui/image_editor_color.py:277
 #: src/atbcmder/ui/image_editor_export.py:258
 #: src/atbcmder/ui/image_editor_export.py:420
-#: src/atbcmder/ui/image_editor.py:1318
-#: src/atbcmder/ui/image_editor.py:3234
+#: src/atbcmder/ui/image_editor.py:1318 src/atbcmder/ui/image_editor.py:3234
 msgid "Export…"
 msgstr ""
 
@@ -16862,8 +15966,8 @@ msgstr ""
 #: src/atbcmder/ui/image_editor_export.py:247
 #: src/atbcmder/ui/image_editor_export.py:417
 msgid ""
-"Recommended when sharing images online. Uncheck to keep camera E"
-"XIF (embedded thumbnails are always scrubbed)."
+"Recommended when sharing images online. Uncheck to keep camera EXIF "
+"(embedded thumbnails are always scrubbed)."
 msgstr ""
 
 #: src/atbcmder/ui/image_editor_color.py:105
@@ -17025,8 +16129,8 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/data_panel.py:339
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1012
 msgid ""
-"Structure truncated for performance — switch to Raw Source to in"
-"spect full file."
+"Structure truncated for performance — switch to Raw Source to inspect full "
+"file."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:376
@@ -17090,8 +16194,7 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:649
 msgid ""
-"Cannot preview '%s': exceeds %s preview limit. Extract the file "
-"instead."
+"Cannot preview '%s': exceeds %s preview limit. Extract the file instead."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:602
@@ -17582,8 +16685,7 @@ msgstr ""
 msgid "Loop Point B must be after Point A"
 msgstr ""
 
-#: src/atbcmder/ui/audio_lyrics.py:215
-#: src/atbcmder/ui/audio_lyrics.py:311
+#: src/atbcmder/ui/audio_lyrics.py:215 src/atbcmder/ui/audio_lyrics.py:311
 #: src/atbcmder/ui/audio_player_dialog.py:362
 #: src/atbcmder/ui/audio_player_dialog.py:960
 msgid "Lyrics"
@@ -17613,8 +16715,7 @@ msgstr ""
 msgid "No histogram data"
 msgstr ""
 
-#: src/atbcmder/ui/audio_lyrics.py:221
-#: src/atbcmder/ui/audio_lyrics.py:312
+#: src/atbcmder/ui/audio_lyrics.py:221 src/atbcmder/ui/audio_lyrics.py:312
 msgid "No lyrics found for this track"
 msgstr ""
 
@@ -18188,3 +17289,1242 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/document_panel.py:629
 msgid "macOS QuickLook preview is not available in this environment."
 msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:802
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1172
+msgid "%d glyphs"
+msgstr "%d 個字形"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:602
+msgid "(No plain text content)"
+msgstr "（無純文字內容）"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:824
+msgid "Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent: %.1f"
+msgstr "步進寬度: %.1f px • 邊界: %.1f×%.1f px • 上升部: %.1f • 下降部: %.1f"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:899
+msgid "Ascent / Descent / Line Gap"
+msgstr "上升部 / 下降部 / 行距"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:901
+msgid "Bounding Box"
+msgstr "邊界框"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:635
+msgid "Cc:"
+msgstr "副本:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:459
+#: src/atbcmder/ui/universal_viewer/font_panel.py:763
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1118
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1169
+msgid "Click a glyph to inspect metrics and copy"
+msgstr "點擊字形以檢視度量並複製"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
+msgid "Code"
+msgstr "程式碼"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:880
+msgid "Collection Faces"
+msgstr "字型集合數"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:869
+msgid "Container Format"
+msgstr "容器格式"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:849
+msgid "Copied: %s"
+msgstr "已複製：%s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:467
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1162
+msgid "Copy Char"
+msgstr "複製字元"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:471
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1163
+msgid "Copy Codepoint"
+msgstr "複製碼位"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:913
+msgid "Copyright"
+msgstr "版權資訊"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:889
+msgid "Could not preview attachment: %s"
+msgstr "無法預覽附件：%s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:909
+msgid "Designer"
+msgstr "設計師"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:335
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1140
+msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
+msgstr "停用系統字型回退 (NoFontMerging) 以顯露缺字"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:76
+msgid "Discretionary Ligatures (dlig)"
+msgstr "選用連字 (dlig)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:762
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1003
+msgid "Email file is too large to render (%s)."
+msgstr "郵件檔案過大，無法算繪（%s）。"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
+msgid "Export .html"
+msgstr "匯出 .html"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
+msgid "Export .py"
+msgstr "匯出 .py"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
+msgid "Export Notebook as HTML"
+msgstr "將 Notebook 匯出為 HTML"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
+msgid "Export Notebook as Python Script"
+msgstr "將 Notebook 匯出為 Python 指令碼"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
+msgid "Export notebook as a Python script (.py)"
+msgstr "將 Notebook 匯出為 Python 指令碼 (.py)"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
+msgid "Export notebook as a standalone HTML document (.html)"
+msgstr "將 Notebook 匯出為獨立 HTML 文件 (.html)"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Exported"
+msgstr "匯出成功"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
+msgid "Failed to export notebook: %s"
+msgstr "匯出 Notebook 失敗：%s"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:870
+msgid "Failed to save attachments: %s"
+msgstr "儲存附件失敗：%s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:872
+msgid "Families"
+msgstr "字型家族清單"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:882
+msgid "Family"
+msgstr "字型家族"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:317
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1136
+msgid "Family:"
+msgstr "字型家族:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:422
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1158
+msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
+msgstr "依字元、U+XXXX 或 Unicode 名稱篩選字形..."
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:892
+msgid "Font Revision"
+msgstr "字型修訂號"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1030
+msgid "Font file is too large to load (%s)."
+msgstr "字型檔案過大，無法載入（%s）。"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:272
+#: src/atbcmder/ui/universal_viewer/email_panel.py:982
+msgid "Force a light paper background for HTML emails in dark mode"
+msgstr "在深色模式下為 HTML 郵件強制啟用白紙背景"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:886
+msgid "Full Name"
+msgstr "完整名稱"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:894
+msgid "Glyph Count"
+msgstr "字形總數"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:476
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1154
+msgid "Glyphs"
+msgstr "字形表"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:253
+#: src/atbcmder/ui/universal_viewer/email_panel.py:978
+msgid "HTML"
+msgstr "HTML"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
+msgid "HTML Files (*.html *.htm)"
+msgstr "HTML 檔案 (*.html *.htm)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:80
+msgid "Kerning (kern)"
+msgstr "字距調整 (kern)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:268
+#: src/atbcmder/ui/universal_viewer/email_panel.py:981
+msgid "Light Paper"
+msgstr "白紙背景"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:769
+msgid "Loading email…"
+msgstr "正在載入郵件…"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
+msgid "Loading notebook…"
+msgstr "正在載入 Notebook…"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:911
+msgid "Manufacturer"
+msgstr "製作廠商"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:331
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1138
+msgid "No Fallback"
+msgstr "停用回退"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Notebook exported successfully."
+msgstr "Notebook 匯出成功。"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:917
+msgid "OpenType Tables"
+msgstr "OpenType 表"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:340
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1142
+msgid "OpenType:"
+msgstr "OpenType 特性:"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
+msgid "Outputs"
+msgstr "輸出"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:888
+msgid "PostScript Name"
+msgstr "PostScript 名稱"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:691
+#: src/atbcmder/ui/universal_viewer/email_panel.py:992
+msgid "Preview attachment '%s'"
+msgstr "預覽附件「%s」"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
+msgid "Python Files (*.py)"
+msgstr "Python 檔案 (*.py)"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:641
+msgid "Reply-To:"
+msgstr "回覆地址:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:386
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1150
+msgid "Reset Axes"
+msgstr "重設軸參數"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:878
+msgid "SFNT Format"
+msgstr "SFNT 格式"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:858
+msgid "Save All Attachments"
+msgstr "儲存全部附件"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:300
+#: src/atbcmder/ui/universal_viewer/email_panel.py:986
+msgid "Save All..."
+msgstr "全部儲存..."
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:697
+#: src/atbcmder/ui/universal_viewer/email_panel.py:993
+msgid "Save attachment '%s'"
+msgstr "儲存附件「%s」"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:866
+msgid "Saved %d attachment(s) successfully."
+msgstr "已成功儲存 %d 個附件。"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
+msgid "Show or hide code cell inputs"
+msgstr "顯示或隱藏程式碼儲存格輸入"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
+msgid "Show or hide code cell outputs"
+msgstr "顯示或隱藏程式碼儲存格輸出"
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
+msgid "Show or hide the cell outline sidebar"
+msgstr "顯示或隱藏儲存格大綱側邊欄"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:79
+msgid "Slashed Zero (zero)"
+msgstr "斜線零 (zero)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:77
+msgid "Small Caps (smcp)"
+msgstr "小型大寫字母 (smcp)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:75
+msgid "Standard Ligatures (liga)"
+msgstr "標準連字 (liga)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:324
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1137
+msgid "Style:"
+msgstr "字重/樣式:"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:874
+msgid "Styles"
+msgstr "樣式清單"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:884
+msgid "Subfamily"
+msgstr "子家族"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:78
+msgid "Tabular Figures (tnum)"
+msgstr "等寬數字 (tnum)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:896
+msgid "Unicode Codepoints"
+msgstr "Unicode 碼位數"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:898
+msgid "Units per EM"
+msgstr "每 EM 單位 (UPEM)"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:810
+msgid "Unnamed"
+msgstr "未命名"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:383
+#: src/atbcmder/ui/universal_viewer/font_panel.py:907
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1149
+msgid "Variable Axes"
+msgstr "可變字型軸"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1032
+msgid ""
+"WOFF2 preview requires optional 'fonttools' and 'brotli' packages (pip "
+"install fonttools brotli)."
+msgstr "預覽 WOFF2 字型需要選用相依套件 fonttools 與 brotli（pip install fonttools brotli）。"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:410
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1153
+msgid "Waterfall"
+msgstr "字級瀑布流"
+
+#~ msgid "Copy Path (%s)"
+#~ msgstr "複製路徑（%s）"
+
+#~ msgid "Playback Speed ([ / ])"
+#~ msgstr "播放倍速 ([ / ])"
+
+#~ msgid "Subtitles (*.srt *.vtt)"
+#~ msgstr "字幕檔案 (*.srt *.vtt)"
+
+#~ msgid "Subtitles (C / V)"
+#~ msgstr "字幕 (C / V)"
+
+#~ msgid " ms"
+#~ msgstr " 毫秒"
+
+#~ msgid "!= Conflict / Skip"
+#~ msgstr "!= 衝突/跳過"
+
+#~ msgid "%d differences"
+#~ msgstr "%d 处不同"
+
+#~ msgid "%d items in %s"
+#~ msgstr "%d 個項目 (%s)"
+
+#~ msgid "&Edit"
+#~ msgstr "編輯(&E)"
+
+#~ msgid "&Network"
+#~ msgstr "网络(&N)"
+
+#~ msgid "&Search"
+#~ msgstr "搜尋(&S)"
+
+#~ msgid "&Show"
+#~ msgstr "顯示(&S)"
+
+#~ msgid "&Tabs"
+#~ msgstr "分頁(&T)"
+
+#~ msgid "&Tools"
+#~ msgstr "工具(&T)"
+
+#~ msgid "10s ⏩"
+#~ msgstr "10秒 ⏩"
+
+#~ msgid "1:1"
+#~ msgstr "1:1"
+
+#~ msgid ""
+#~ "<i>Root directory access is required by the App Sandbox. Full Disk Access is"
+#~ " a separate macOS permission for protected user data.</i>"
+#~ msgstr "<i>App Sandbox 需要根目錄访问權限。完全磁盘访问權限是针对受保护用户数据的另一项 macOS 權限。</i>"
+
+#~ msgid ""
+#~ "<i>macOS does not provide an API for granting Full Disk Access. It must be "
+#~ "enabled manually in System Settings.</i>"
+#~ msgstr "<i>macOS 不提供授予完全磁盘访问權限的 API，必须在系统設定中手动啟用。</i>"
+
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following location:\n"
+#~ "\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Please choose an authorization option below to grant access."
+#~ msgstr ""
+#~ "ATBCmder 需要您的许可才能访问以下位置：\n"
+#~ "\n"
+#~ "%s\n"
+#~ "\n"
+#~ "请選擇下面的授权方式以授予访问權限。"
+
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following location:\n"
+#~ "\n"
+#~ "%s\n"
+#~ "\n"
+#~ "macOS protects some user data separately from normal filesystem permissions. You can open System Settings below and manually allow ATBCmder to access protected data."
+#~ msgstr ""
+#~ "ATBCmder 需要您的許可才能存取以下位置：\n"
+#~ "\n"
+#~ "%s\n"
+#~ "\n"
+#~ "macOS 對部分使用者資料進行了獨立保護。您可以在下方開啟系統設定，手動允許 ATBCmder 存取受保護資料。"
+
+#~ msgid ""
+#~ "ATBCmder requires your permission to access the following location:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "To unlock complete file manager capabilities, please authorize the two permissions below in order:\n"
+#~ "1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+#~ "2. External Disks (/Volumes) — permanently unlocks all drives and folders past the App Store sandbox.\n"
+#~ "\n"
+#~ "Although this two-step dance feels a bit silly, it is required to strictly comply with Apple's App Store sandbox guidelines while giving you full access. Thank you so much for your patience, dear user!"
+#~ msgstr ""
+#~ "ATBCmder 需要您的許可才能存取以下位置：\n"
+#~ "%s\n"
+#~ "\n"
+#~ "💡 若要獲得完整的軟體功能並避免頻繁彈窗，請依序授權兩個開關：\n"
+#~ "1.「完全磁碟存取權限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n"
+#~ "2.「外部磁碟存取權限 (/Volumes)」：一勞永逸解除 App Store 沙盒對全盤各目錄的存取限制。\n"
+#~ "\n"
+#~ "雖然我知道這個‘雙重授權’流程看起來稍微有點蠢，但為了完全符合蘋果 App Store 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
+
+#~ msgid "Add Connection..."
+#~ msgstr "添加连接..."
+
+#~ msgid "Add Plugin"
+#~ msgstr "添加外掛程式"
+
+#~ msgid "Administrator Privileges Required"
+#~ msgstr "需要管理員權限"
+
+#~ msgid "Alias"
+#~ msgstr "替身"
+
+#~ msgid "Alt+F7 (pack), Alt+F8 (extract)"
+#~ msgstr "Alt+F7（打包）、Alt+F8（提取）"
+
+#~ msgid ""
+#~ "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
+#~ msgstr "壓縮檔 (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
+
+#~ msgid "Are you sure you want to delete connection '%s'?"
+#~ msgstr "您確定要刪除连接 '%s' 吗？"
+
+#~ msgid "Are you sure you want to perform synchronization?"
+#~ msgstr "您確定要執行同步嗎？"
+
+#~ msgid "Are you sure you want to synchronize the directories?"
+#~ msgstr "您確定要同步这些目錄吗？"
+
+#~ msgid "Asymmetric (Delete target if missing in source)"
+#~ msgstr "非对称 (如果源中缺失则刪除目标)"
+
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure Sandbox.\n"
+#~ "\n"
+#~ "To function properly as a file manager, it needs your permission to access critical folders. Please click the buttons below to grant access."
+#~ msgstr ""
+#~ "因为此版本的 ATBCmder 是通过 Mac App Store 分发的，所以它在一个安全的沙盒中运行。\n"
+#~ "\n"
+#~ "为了能够作为檔案管理器正常工作，它需要您的權限来访问关键檔案夹。请点击下方的按钮授予访问權限。"
+
+#~ msgid ""
+#~ "Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure sandbox.\n"
+#~ "\n"
+#~ "To unlock complete file manager capabilities, please authorize the two permissions below in order:\n"
+#~ "1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+#~ "2. External Disks (/Volumes) — permanently unlocks all drives and folders past the App Store sandbox.\n"
+#~ "\n"
+#~ "Although this two-step dance feels a bit silly, it is required to strictly comply with Apple's App Store sandbox guidelines while giving you full access. Thank you so much for your patience, dear user!"
+#~ msgstr ""
+#~ "此版本 ATBCmder 透過 Mac App Store 發行，執行在嚴格的安全沙盒中。\n"
+#~ "\n"
+#~ "💡 若要獲得完整的軟體功能並避免頻繁彈窗，請依序授權兩個開關：\n"
+#~ "1.「完全磁碟存取權限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n"
+#~ "2.「外部磁碟存取權限 (/Volumes)」：一勞永逸解除 App Store 沙盒對全盤各目錄的存取限制。\n"
+#~ "\n"
+#~ "雖然我知道這個‘雙重授權’流程看起來稍微有點蠢，但為了完全符合蘋果 App Store 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
+
+#~ msgid "Benchmark"
+#~ msgstr "磁碟效能基準測試"
+
+#~ msgid "Black & White Document"
+#~ msgstr "黑白文件"
+
+#~ msgid "C&onfiguration"
+#~ msgstr "配置(&O)"
+
+#~ msgid "CANCELLED"
+#~ msgstr "已取消"
+
+#~ msgid "COMPLETED"
+#~ msgstr "已完成"
+
+#~ msgid "CONFIDENTIAL / 机密文件"
+#~ msgstr "CONFIDENTIAL / 機密文件"
+
+#~ msgid ""
+#~ "Cannot load image:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "無法載入圖片：\n"
+#~ "%s"
+
+#~ msgid "Checksum"
+#~ msgstr "校驗碼"
+
+#~ msgid "Clean System Junk"
+#~ msgstr "清理系統垃圾"
+
+#~ msgid "Coming soon"
+#~ msgstr "即將推出"
+
+#~ msgid "Comparing: %s"
+#~ msgstr "正在比較: %s"
+
+#~ msgid "Comparison finished. Found %d differences."
+#~ msgstr "比較完成。找到 %d 处不同。"
+
+#~ msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+#~ msgstr "將選取的項目壓縮為 ZIP、7z、TAR 或 GZ 封存檔。"
+
+#~ msgid "Configuration exported to {0}"
+#~ msgstr "配置已导出至 {0}"
+
+#~ msgid "Configuration imported from {0}"
+#~ msgstr "配置已从 {0} 导入"
+
+#~ msgid "Confirm Synchronization"
+#~ msgstr "確認同步"
+
+#~ msgid "Conflict"
+#~ msgstr "冲突"
+
+#~ msgid ""
+#~ "Copy selected files and folders to the opposite panel or a custom target "
+#~ "with background queue (macOS: Fn+F5)."
+#~ msgstr "將選取的檔案與資料夾複製到對向面板或自訂目標，支援背景佇列（macOS: Fn+F5）。"
+
+#~ msgid ""
+#~ "Copy selected files and folders to the opposite panel or a custom target "
+#~ "with background queue and collision resolution."
+#~ msgstr "將選取的檔案與資料夾複製到對向面板或自訂目標，支援背景佇列與衝突處理。"
+
+#~ msgid ""
+#~ "Could not load file:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "無法載入檔案:\n"
+#~ "%s"
+
+#~ msgid ""
+#~ "Create one or multiple nested directories at the current path (e.g. "
+#~ "src/utils)."
+#~ msgstr "在目前路徑下建立單個或多層巢狀目錄（例如 src/utils）。"
+
+#~ msgid ""
+#~ "Create one or multiple nested directories at the current path (macOS: "
+#~ "Fn+F7)."
+#~ msgstr "在目前路徑下建立單個或多層巢狀目錄（macOS: Fn+F7）。"
+
+#~ msgid "Create separate archive for each folder"
+#~ msgstr "分別對每個資料夾封裝為獨立的壓縮檔"
+
+#~ msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+#~ msgstr "Ctrl+N (新增分頁), Ctrl+W (關閉分頁), Ctrl+Tab (下一分頁)"
+
+#~ msgid "DO NOT COPY / 严禁复制"
+#~ msgstr "DO NOT COPY / 嚴禁複製"
+
+#~ msgid "Directory not empty"
+#~ msgstr "目錄不為空"
+
+#~ msgid "Disconnect"
+#~ msgstr "断开连接"
+
+#~ msgid "Downloaded bottle archives and git repositories in Homebrew cache"
+#~ msgstr "Homebrew 快取中的下載套件與 Git 儲存庫"
+
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n"
+#~ "\n"
+#~ "Please enter your Dropbox App Key and Secret in the fields below (or set DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+#~ msgstr ""
+#~ "Dropbox 需要註冊的應用程式金鑰。\n"
+#~ "\n"
+#~ "請在下面的欄位中輸入您的 Dropbox 應用程式金鑰和密碼（或在您的環境中設定 DROPBOX_APP_KEY 和 DROPBOX_APP_SECRET）。"
+
+#~ msgid ""
+#~ "Dropbox requires a registered App Key.\n"
+#~ "\n"
+#~ "To authorize access:\n"
+#~ "1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
+#~ "2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
+#~ "3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read\n"
+#~ "4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
+#~ "5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+#~ msgstr ""
+#~ "Dropbox 需要已註冊的 App Key。\n"
+#~ "\n"
+#~ "如需授權存取：\n"
+#~ "1. 造訪 Dropbox App 主控台 (https://www.dropbox.com/developers/apps)\n"
+#~ "2. 建立具有「Scoped access」和「Full Dropbox」存取權限的應用程式\n"
+#~ "3. 在 Permissions（權限）分頁中啟用：files.metadata.read、files.content.read、files.content.write、account_info.read\n"
+#~ "4. 在 Settings（設定）分頁中新增重新導向 URI：http://127.0.0.1:53682/callback\n"
+#~ "5. 在下方輸入您的 App Key 和 App Secret（或在環境中匯出 DROPBOX_APP_KEY 和 DROPBOX_APP_SECRET）。"
+
+#~ msgid "Elevated Operation"
+#~ msgstr "提權操作"
+
+#~ msgid "Empty Trash"
+#~ msgstr "清空垃圾桶"
+
+#~ msgid "Enter name of new file:"
+#~ msgstr "輸入新檔案名稱:"
+
+#~ msgid "Error:"
+#~ msgstr "錯誤："
+
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Full-Text "
+#~ "Search (Commands → Search... or Alt+F7), Folder Sync (Commands → Synchronize"
+#~ " dirs...), and Remote Network Connections (Network → Quick Connect...). "
+#~ "Visit <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for "
+#~ "guides."
+#~ msgstr ""
+#~ "探索更多功能：檔案歸檔（檔案→打包檔案...）、全文搜尋（指令→搜尋...或Alt+F7）、資料夾同步（指令→同步目錄...）和遠端網路連線（網路→快速連線...）。請造訪"
+#~ " <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> 取得指南。"
+
+#~ msgid ""
+#~ "Explore more features: File Archiving (File → Pack Files...), Full-Text "
+#~ "Search (Commands → Search... or ⌥F7), Folder Sync (Commands → Synchronize "
+#~ "dirs...), and Remote Network Connections (Network → Quick Connect...). Visit"
+#~ " <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guides."
+#~ msgstr ""
+#~ "探索更多強大功能：壓縮打包（檔案 → 壓縮檔案...）、全文字搜尋（指令 → 搜尋... 或 ⌥F7）、目錄同步（指令 → "
+#~ "同步目錄...）以及遠端網路連線（網路 → 快速連線...）。造訪 <a "
+#~ "href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> 參閱完整指南。"
+
+#~ msgid "F&avorites"
+#~ msgstr "收藏夹(&A)"
+
+#~ msgid "F7 Mkdir"
+#~ msgstr "F7 新建目錄"
+
+#~ msgid "FAILED"
+#~ msgstr "失敗"
+
+#~ msgid "FOR AUDIT ONLY / 仅供审核使用"
+#~ msgstr "FOR AUDIT ONLY / 僅供審核使用"
+
+#~ msgid "Failed to export configuration: {0}"
+#~ msgstr "导出配置失敗: {0}"
+
+#~ msgid "Failed to import configuration: {0}"
+#~ msgstr "导入配置失敗: {0}"
+
+#~ msgid "Feed to listbox"
+#~ msgstr "在面板中列出"
+
+#~ msgid "File '%s' not found in opposite panel."
+#~ msgstr "在对侧面板中未找到檔案 '%s'。"
+
+#~ msgid ""
+#~ "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, "
+#~ "Conflict/Skip: %d)"
+#~ msgstr "找到的檔案：%d（等於：%d，→ 右：%d，← 左：%d，刪除右：%d，衝突/跳過：%d）"
+
+#~ msgid "Files: %d, Dirs: %d, Size: ??? (???)"
+#~ msgstr "檔案: %d, 目錄: %d, 大小: ??? (???)"
+
+#~ msgid "Find (Ctrl+F)"
+#~ msgstr "尋找 (Ctrl+F)"
+
+#~ msgid "Find (⌘F)"
+#~ msgstr "尋找 (⌘F)"
+
+#~ msgid "Find text..."
+#~ msgstr "尋找文字..."
+
+#~ msgid "Fit"
+#~ msgstr "符合視窗"
+
+#~ msgid "Flip H"
+#~ msgstr "水平翻轉"
+
+#~ msgid "Flip V"
+#~ msgstr "垂直翻轉"
+
+#~ msgid "Go To File"
+#~ msgstr "转到檔案"
+
+#~ msgid ""
+#~ "Go to Parent Directory.\n"
+#~ "\n"
+#~ "Shortcut: Backspace\n"
+#~ "Or double-click '..' at the top of the file list."
+#~ msgstr ""
+#~ "返回上層目錄。\n"
+#~ "\n"
+#~ "快捷鍵: Backspace\n"
+#~ "或按兩下檔案清單頂部的 '..'。"
+
+#~ msgid "Grant Access to Root Directory (/)"
+#~ msgstr "授予根目錄访问權限 (/)"
+
+#~ msgid "Grants access only to this specific folder."
+#~ msgstr "僅對目前資料夾授予臨時存取權限。"
+
+#~ msgid "Hash"
+#~ msgstr "雜湊值"
+
+#~ msgid "Height:"
+#~ msgstr "高度："
+
+#~ msgid "Hex View"
+#~ msgstr "十六進位檢視"
+
+#~ msgid "Home (~)"
+#~ msgstr "用户目錄 (~)"
+
+#~ msgid "Home Directory Access Granted ✓"
+#~ msgstr "已授予個人主目錄存取權限 ✓"
+
+#~ msgid "Image View — %s"
+#~ msgstr "檢視圖片 — %s"
+
+#~ msgid "Inspired by ATBCmder / Total Commander."
+#~ msgstr "灵感来源于 ATBCmder / Total Commander。"
+
+#~ msgid "Keep terminal open"
+#~ msgstr "保持終端開啟"
+
+#~ msgid "Key"
+#~ msgstr "按鍵"
+
+#~ msgid "Learn more ↗"
+#~ msgstr "了解更多 ↗"
+
+#~ msgid "Left Directory: <b>%s</b>"
+#~ msgstr "左侧目錄: <b>%s</b>"
+
+#~ msgid "Lock Ratio"
+#~ msgstr "鎖定比率"
+
+#~ msgid "Mark Unmark All"
+#~ msgstr "标记取消标记全部"
+
+#~ msgid "Mole Bridge Unavailable"
+#~ msgstr "特權服務橋接不可用"
+
+#~ msgid "More toolbar actions"
+#~ msgstr "更多工具列動作"
+
+#~ msgid "Move 3 items to Trash?"
+#~ msgstr "將 3 個項目移至垃圾桶？"
+
+#~ msgid ""
+#~ "Move selected files to the system Trash. Hold Shift to permanently delete "
+#~ "(macOS: Fn+F8)."
+#~ msgstr "將選取的檔案移至垃圾桶。按住 Shift 鍵可立即永久刪除（macOS: Fn+F8）。"
+
+#~ msgid ""
+#~ "Move selected files to the system Trash. Hold Shift to permanently delete "
+#~ "immediately."
+#~ msgstr "將選取的檔案移至垃圾桶。按住 Shift 鍵可立即永久刪除。"
+
+#~ msgid ""
+#~ "Move selected items to the opposite panel, or rename in-place without "
+#~ "copying data across disks (macOS: Fn+F6)."
+#~ msgstr "將選取的項目移至對向面板，或在原地重新命名（無需跨磁碟複製資料，macOS: Fn+F6）。"
+
+#~ msgid "My Server  (optional — auto-generated if blank)"
+#~ msgstr "我的服务器 (可选 — 为空则自動生成)"
+
+#~ msgid "Network disconnect is not yet implemented."
+#~ msgstr "断开网络连接功能尚未实现。"
+
+#~ msgid "New"
+#~ msgstr "新建"
+
+#~ msgid "Next Video (N)"
+#~ msgstr "下一個影片 (N)"
+
+#~ msgid "Next ▶ (N)"
+#~ msgstr "下一个 ▶ (N)"
+
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+#~ "Create an app with Full Dropbox access;\n"
+#~ "Add redirect URI: http://127.0.0.1;\n"
+#~ "Copy the generated App Key and App Secret."
+#~ msgstr ""
+#~ "開啟 [Dropbox App 主控台](https://www.dropbox.com/developers/apps)；\n"
+#~ "建立具有 Full Dropbox 存取權限的應用程式；\n"
+#~ "新增重新導向 URI：http://127.0.0.1；\n"
+#~ "複製產生的 App Key 和 App Secret 即可。"
+
+#~ msgid ""
+#~ "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+#~ "Create an app with Scoped access and Full Dropbox access;\\\n"
+#~ "In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read;\n"
+#~ "In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
+#~ "Copy the generated App Key and App Secret."
+#~ msgstr ""
+#~ "開啟 [Dropbox App 主控台](https://www.dropbox.com/developers/apps)；\n"
+#~ "建立具有 Scoped access 和 Full Dropbox 存取權限的應用程式；\n"
+#~ "在 Permissions（權限）分頁中勾選：files.metadata.read、files.content.read、files.content.write、account_info.read；\n"
+#~ "在 Settings（設定）分頁中新增重新導向 URI：http://127.0.0.1:53682/callback；\n"
+#~ "複製產生的 App Key 和 App Secret 即可。"
+
+#~ msgid ""
+#~ "Open [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials);\n"
+#~ "Ensure Google Drive API is enabled in your project;\n"
+#~ "Click Create Credentials -> OAuth client ID;\n"
+#~ "Select Desktop app as Application type;\n"
+#~ "Copy the generated Client ID and Client Secret."
+#~ msgstr ""
+#~ "開啟 [Google Cloud Console 憑證管理](https://console.cloud.google.com/apis/credentials)；\n"
+#~ "確保已在專案中啟用了 Google Drive API；\n"
+#~ "點選 建立憑證 -> OAuth 用戶端 ID；\n"
+#~ "應用程式類型選擇 桌面應用程式 (Desktop app)；\n"
+#~ "建立後複製產生的 用戶端 ID 和 用戶端密鑰 即可。"
+
+#~ msgid ""
+#~ "Open selected file in built-in code and text editor with search/replace, "
+#~ "line numbers, and multi-tab editing (macOS: Fn+F4)."
+#~ msgstr "在內建程式碼與文字編輯器中開啟選取的檔案，支援尋找/取代、行號顯示與多分頁編輯（macOS: Fn+F4）。"
+
+#~ msgid ""
+#~ "Open selected file in read-only viewer. Supports syntax highlighting, hex, "
+#~ "images, markdown, and audio preview (macOS: Fn+F3)."
+#~ msgstr "在唯讀檢視器中開啟選取的檔案。支援語法標記、十六進位、影像、Markdown 與音訊預覽（macOS: Fn+F3）。"
+
+#~ msgid "Optional (ZIP only)"
+#~ msgstr "可選 (僅 ZIP)"
+
+#~ msgid "OptionsIgnoreList"
+#~ msgstr "設定忽略清單"
+
+#~ msgid "Play in background"
+#~ msgstr "背景播放"
+
+#~ msgid "Plugins configuration"
+#~ msgstr "外掛程式設定"
+
+#~ msgid "Previous Video (P)"
+#~ msgstr "上一個影片 (P)"
+
+#~ msgid "Program path:"
+#~ msgstr "程序路徑:"
+
+#~ msgid "QUEUED"
+#~ msgstr "排隊中"
+
+#~ msgid "Queue #1"
+#~ msgstr "队列 #1"
+
+#~ msgid "Queue #2"
+#~ msgstr "队列 #2"
+
+#~ msgid "Queue #3"
+#~ msgstr "队列 #3"
+
+#~ msgid "RUNNING"
+#~ msgstr "執行中"
+
+#~ msgid "Reason"
+#~ msgstr "原因"
+
+#~ msgid ""
+#~ "Recommended: Permanently unlocks all drives and folders across the system (/Volumes).\n"
+#~ "Bypasses the App Store sandbox so you won't be prompted again."
+#~ msgstr ""
+#~ "推薦：永久解鎖系統所有磁碟與資料夾的存取權限 (/Volumes)。\n"
+#~ "跨越 App Store 沙盒限制，以後無需再次授權。"
+
+#~ msgid ""
+#~ "Recommended: Unlocks your entire Home folder (Desktop, Downloads, Documents,"
+#~ " Pictures, etc.) in one click!"
+#~ msgstr "強烈推薦：一鍵解鎖您的整個個人主目錄（桌面、下載、文件、圖片等所有常用資料夾），告別逐個資料夾重複彈窗！"
+
+#~ msgid "Redo (Ctrl+Y)"
+#~ msgstr "重做 (Ctrl+Y)"
+
+#~ msgid "Redo (⇧⌘Z)"
+#~ msgstr "重做 (⇧⌘Z)"
+
+#~ msgid "Reload (Ctrl+R)"
+#~ msgstr "重新載入 (Ctrl+R)"
+
+#~ msgid "Reload (⌘R)"
+#~ msgstr "重新載入 (⌘R)"
+
+#~ msgid ""
+#~ "Reload directory contents, file attributes, and disk storage stats (macOS: "
+#~ "Fn+F9)."
+#~ msgstr "重新載入目錄內容、檔案屬性與磁碟空間統計（macOS: Fn+F9）。"
+
+#~ msgid ""
+#~ "Reload directory contents, file attributes, and disk storage stats to "
+#~ "reflect filesystem updates."
+#~ msgstr "重新載入目錄內容、檔案屬性與磁碟空間統計，以反映檔案系統變更。"
+
+#~ msgid "Remember password"
+#~ msgstr "记住密码"
+
+#~ msgid "Rename only (inline)"
+#~ msgstr "就地重新命名選取的檔案"
+
+#~ msgid "RenameOnly"
+#~ msgstr "就地重新命名選取的檔案"
+
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "取代 (Ctrl+H)"
+
+#~ msgid "Replace (⌥⌘F)"
+#~ msgstr "取代 (⌥⌘F)"
+
+#~ msgid "Reset Zoom (Ctrl+0)"
+#~ msgstr "重設縮放 (Ctrl+0)"
+
+#~ msgid "Reset Zoom (⌘0)"
+#~ msgstr "重設縮放 (⌘0)"
+
+#~ msgid "Right Directory: <b>%s</b>"
+#~ msgstr "右侧目錄: <b>%s</b>"
+
+#~ msgid "Root Directory Access Granted"
+#~ msgstr "已授予根目錄访问權限"
+
+#~ msgid "Run as Administrator"
+#~ msgstr "以管理員身分執行"
+
+#~ msgid "Run in terminal"
+#~ msgstr "在終端运行"
+
+#~ msgid "SAMPLE / 示例水印"
+#~ msgstr "SAMPLE / 範例浮水印"
+
+#~ msgid "Save (Ctrl+S)"
+#~ msgstr "儲存 (Ctrl+S)"
+
+#~ msgid "Save (⌘S)"
+#~ msgstr "儲存 (⌘S)"
+
+#~ msgid "Save As (Ctrl+Shift+S)"
+#~ msgstr "另存為 (Ctrl+Shift+S)"
+
+#~ msgid "Save As (⇧⌘S)"
+#~ msgstr "另存為 (⇧⌘S)"
+
+#~ msgid ""
+#~ "Save active tabs, open directories, and window layout, then cleanly quit the"
+#~ " application (macOS: Fn+F10)."
+#~ msgstr "儲存作用中分頁、開啟的目錄與視窗配置，然後正常結束應用程式（macOS: Fn+F10）。"
+
+#~ msgid "Search names or paths..."
+#~ msgstr "搜尋名稱或路徑..."
+
+#~ msgid ""
+#~ "Select Commands → History Back from the menu bar, click the back arrow on "
+#~ "the toolbar, or press %s to return to previously visited directories."
+#~ msgstr "從功能表列選擇“命令”→“歷史記錄返回”，點擊工具列上的後退箭頭，或按 %s 返回到先前訪問過的目錄。"
+
+#~ msgid "Select program"
+#~ msgstr "選擇程序"
+
+#~ msgid "Show Check Boxes"
+#~ msgstr "顯示核取方塊"
+
+#~ msgid "Source preserved due to %d copy errors."
+#~ msgstr "由於 %d 個複製錯誤，來源已保留。"
+
+#~ msgid "Stop Search"
+#~ msgstr "停止搜尋"
+
+#~ msgid "Subtitles"
+#~ msgstr "字幕"
+
+#~ msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+#~ msgstr "Tab（切換面板）、Ctrl+R（重新整理）、Ctrl+D（常用目錄）"
+
+#~ msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+#~ msgstr "Tab（切換面板）、⌘R（重新整理）、⌘D（常用目錄）"
+
+#~ msgid "Text '%s' not found."
+#~ msgstr "未找到文字 '%s'。"
+
+#~ msgid ""
+#~ "The authenticity of host '{host}' cannot be established.\n"
+#~ "{key_type} key fingerprint is {fingerprint}.\n"
+#~ "\n"
+#~ "Are you sure you want to continue connecting and trust this host?\n"
+#~ "The key will be saved to {known_hosts}."
+#~ msgstr ""
+#~ "無法確認主機 '{host}' 的真實性。\n"
+#~ "{key_type} 金鑰指紋為 {fingerprint}。\n"
+#~ "\n"
+#~ "您確定要繼續連線並信任該主機嗎？\n"
+#~ "金鑰將儲存到 {known_hosts}。"
+
+#~ msgid ""
+#~ "Type any matching letters directly in the panel, select Commands → Quick "
+#~ "Search from the menu bar, or press %s to instantly jump focus to the first "
+#~ "matching file. Press Esc to close the search bar."
+#~ msgstr ""
+#~ "直接在面板中鍵入任何符合的字母，從功能表列中選擇“命令”→“快速搜尋”，或按 %s 立即將焦點跳到第一個符合的檔案。按 Esc 鍵關閉搜尋欄。"
+
+#~ msgid "Undo (Ctrl+Z)"
+#~ msgstr "復原 (Ctrl+Z)"
+
+#~ msgid "Undo (⌘Z)"
+#~ msgstr "復原 (⌘Z)"
+
+#~ msgid "Use classic splitter (restart required)"
+#~ msgstr "使用经典分割条(需要重启)"
+
+#~ msgid "Use external editor"
+#~ msgstr "使用外部編輯器"
+
+#~ msgid "Use external viewer"
+#~ msgstr "使用外部查看器"
+
+#~ msgid "VFS plugin installation is not yet implemented."
+#~ msgstr "尚未实现 VFS 插件安装功能。"
+
+#~ msgid "View all images"
+#~ msgstr "查看全部圖片"
+
+#~ msgid "View file details"
+#~ msgstr "查看檔案詳細資訊"
+
+#~ msgid "Vol"
+#~ msgstr "卷"
+
+#~ msgid "Volume"
+#~ msgstr "宗卷"
+
+#~ msgid "Wait time before open:"
+#~ msgstr "開啟前的等待時間:"
+
+#~ msgid "Wildcard filter, e.g. *.py;*.txt"
+#~ msgstr "通配符過濾器，例如*.py;*.txt"
+
+#~ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+#~ msgstr "萬用字元篩選器，例如 *.py;*.txt 或 *.txt | temp*;*.bak"
+
+#~ msgid ""
+#~ "Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to "
+#~ "exclude patterns"
+#~ msgstr "檔名萬用字元篩選，例如 *.py;*.txt；用管道符排除無用檔案，例如 *.* | *.tmp;*.bak"
+
+#~ msgid "Window position saved"
+#~ msgstr "視窗位置已儲存"
+
+#~ msgid "Zoom In (Ctrl++)"
+#~ msgstr "放大 (Ctrl++)"
+
+#~ msgid "Zoom In (⌘+)"
+#~ msgstr "放大 (⌘+)"
+
+#~ msgid "Zoom Out (Ctrl+-)"
+#~ msgstr "縮小 (Ctrl+-)"
+
+#~ msgid "Zoom Out (⌘-)"
+#~ msgstr "縮小 (⌘-)"
+
+#~ msgid ""
+#~ "dropbox package is required for Dropbox VFS. Install with: pip install "
+#~ "dropbox"
+#~ msgstr "Dropbox VFS 需要 dropbox 軟體包。安裝方式：pip install dropbox"
+
+#~ msgid "e.g. *.txt; *.py (semicolon separated)"
+#~ msgstr "例如 *.txt; *.py (用分号分隔)"
+
+#~ msgid ""
+#~ "google-api-python-client is required for Google Drive. Install with: pip "
+#~ "install google-api-python-client google-auth-oauthlib"
+#~ msgstr ""
+#~ "Google Drive 需要 google-api-python-client。安裝方式： pip install google-api-"
+#~ "python-client google-auth-oauthlib"
+
+#~ msgid "will be overwritten"
+#~ msgstr "將被覆蓋"
+
+#~ msgid "• Copy Left -> Right: %d items"
+#~ msgstr "• 向左複製 -> 向右複製：%d 項"
+
+#~ msgid "• Copy Right -> Left: %d items"
+#~ msgstr "• 向右複製 -> 向左：%d 項"
+
+#~ msgid "• Delete from Left: %d items"
+#~ msgstr "• 從左側刪除：%d 項"
+
+#~ msgid "• Delete from Right: %d items"
+#~ msgstr "• 從右側刪除：%d 項"
+
+#~ msgid "← Copy Left / Delete Right"
+#~ msgstr "← 向左複製/向右刪除"
+
+#~ msgid "⏪ 10s"
+#~ msgstr "⏪ 10秒"
+
+#~ msgid "◀ Prev (P)"
+#~ msgstr "◀ 上一个 (P)"
+
+#~ msgid ""
+#~ "⚠ Full Disk Access not granted. Some folders may be inaccessible. Go to "
+#~ "Tools → Grant Filesystem Access… to fix this."
+#~ msgstr "⚠ 尚未授與完整磁碟取用權限，部分系統與個人資料夾可能無法存取。請前往 工具 → 授與完整磁碟取用權限… 進行授權。"
+
+#~ msgid "💾 Save"
+#~ msgstr "💾 儲存"
+
+#~ msgid "🔍 Search (Ctrl+F)"
+#~ msgstr "🔍 搜尋 (Ctrl+F)"
+
+#~ msgid "🔍 Test Connection"
+#~ msgstr "🔍 测试连接"
+
+#~ msgid "🔗 Connect"
+#~ msgstr "🔗 连接"
+
+#~ msgid "Trackpad Navigation"
+#~ msgstr "觸控式軌跡板導覽"
+
+#~ msgid "Not available yet: the built-in engine cannot encrypt archive headers."
+#~ msgstr "暫不可用：內建引擎無法加密壓縮檔標頭。"
+
+#~ msgid "Command not found"
+#~ msgstr "找不到命令"
+
+#~ msgid "Executed: %s"
+#~ msgstr "已執行：%s"
+
+#~ msgid "Exit code: %d"
+#~ msgstr "退出碼：%d"
+
+#~ msgid "Navigation failed: %s"
+#~ msgstr "切換目錄失敗：%s"
+
+#~ msgid "No navigation handler configured"
+#~ msgstr "未設定路徑導覽處理程式"
+
+#~ msgid "Parse error: %s"
+#~ msgstr "剖析錯誤：%s"
+
+#~ msgid "Preview truncated (file exceeds size limit)."
+#~ msgstr "預覽已截斷（檔案超出大小上限）。"
+
+#~ msgid "Unknown command: %s"
+#~ msgstr "未知命令：%s"
+
+#~ msgid "Archive (zip/7z/tar)"
+#~ msgstr "封存壓縮檔 (zip/7z/tar)"
+
+#~ msgid "Show the folder tree beside the files first (View > Tree View)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Files inside an archive are read-only. Extract the file to keep your "
+#~ "changes."
+#~ msgstr "壓縮檔內的檔案為唯讀，如需保留修改，請先解壓縮該檔案。"
+
+#~ msgid "Add annotation"
+#~ msgstr ""
+
+#~ msgid "Add watermark"
+#~ msgstr ""
+
+#~ msgid "Apply filter"
+#~ msgstr ""
+
+#~ msgid "Change color"
+#~ msgstr ""
+
+#~ msgid "Change font"
+#~ msgstr ""
+
+#~ msgid "Change font size"
+#~ msgstr ""
+
+#~ msgid "Change line width"
+#~ msgstr ""
+
+#~ msgid "Change style"
+#~ msgstr ""
+
+#~ msgid "Delete annotation"
+#~ msgstr ""
+
+#~ msgid "Edit image"
+#~ msgstr ""
+
+#~ msgid "Flatten annotations"
+#~ msgstr ""
+
+#~ msgid "Flip"
+#~ msgstr ""
+
+#~ msgid "Remove watermark"
+#~ msgstr ""
+
+#~ msgid "Resize"
+#~ msgstr ""
+
+#~ msgid "Rotate"
+#~ msgstr ""
+
+#~ msgid "Straighten"
+#~ msgstr ""
+
+#~ msgid "no result"
+#~ msgstr ""

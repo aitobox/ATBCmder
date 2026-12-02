@@ -124,8 +124,8 @@ msgid_plural "%d Semantic Filter results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:477
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:607
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:517
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:630
 msgid "%d cells (%d code, %d markdown)"
 msgstr ""
 
@@ -152,6 +152,11 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:630
 msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:802
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1172
+msgid "%d glyphs"
 msgstr ""
 
 #: src/atbcmder/core/fs_model.py:2240
@@ -739,11 +744,11 @@ msgstr ""
 msgid "(Document contains no readable content)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:378
+#: src/atbcmder/ui/universal_viewer/email_panel.py:628
 msgid "(No Subject)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:366
+#: src/atbcmder/ui/universal_viewer/email_panel.py:610
 msgid "(No content)"
 msgstr ""
 
@@ -754,6 +759,10 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:309
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:816
 msgid "(No outline headings)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:602
+msgid "(No plain text content)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_network.py:355
@@ -1386,6 +1395,11 @@ msgstr ""
 msgid "Add…"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:824
+msgid ""
+"Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent: %.1f"
+msgstr ""
+
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:528
 msgid "Advanced Capabilities"
 msgstr ""
@@ -1828,6 +1842,10 @@ msgstr ""
 msgid "Ascending"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:899
+msgid "Ascent / Descent / Line Gap"
+msgstr ""
+
 #: src/atbcmder/ui/copy_dialog.py:163
 #: src/atbcmder/ui/copy_dialog.py:171
 #: src/atbcmder/ui/copy_dialog.py:177
@@ -1865,7 +1883,7 @@ msgstr ""
 msgid "Asymmetric (Left -> Right Mirror)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:510
+#: src/atbcmder/ui/universal_viewer/email_panel.py:851
 msgid "Attachment saved successfully."
 msgstr ""
 
@@ -2246,6 +2264,10 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:1419
 #: src/atbcmder/ui/image_editor.py:3391
 msgid "Bottom Right"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:901
+msgid "Bounding Box"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:778
@@ -2849,6 +2871,10 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/email_panel.py:635
+msgid "Cc:"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1364
 msgid "Cell %s%s"
 msgstr ""
@@ -3163,6 +3189,13 @@ msgstr ""
 msgid "Click 'Add Current Directory' to bookmark."
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:459
+#: src/atbcmder/ui/universal_viewer/font_panel.py:763
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1118
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1169
+msgid "Click a glyph to inspect metrics and copy"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:353
 msgid "Click for System Details"
 msgstr ""
@@ -3363,9 +3396,18 @@ msgstr ""
 msgid "CocoaPods Caches"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:149
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:618
+msgid "Code"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/data_panel.py:371
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1006
 msgid "Collapse All"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:880
+msgid "Collection Faces"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor_color.py:134
@@ -4087,6 +4129,10 @@ msgstr ""
 msgid "Container / Format"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:869
+msgid "Container Format"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/application_clean_view.py:33
 msgid "Contains database"
 msgstr ""
@@ -4143,6 +4189,10 @@ msgstr ""
 msgid "Copied %s"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:849
+msgid "Copied: %s"
+msgstr ""
+
 #: src/atbcmder/ui/main_window_file_ops.py:132
 #: src/atbcmder/ui/main_window.py:1814
 #: src/atbcmder/ui/main_window.py:2613
@@ -4186,6 +4236,16 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:560
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1075
 msgid "Copy Cell Value"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:467
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1162
+msgid "Copy Char"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:471
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1163
+msgid "Copy Codepoint"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1107
@@ -4538,6 +4598,10 @@ msgstr ""
 msgid "CopyToClipboard"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:913
+msgid "Copyright"
+msgstr ""
+
 #: src/atbcmder/ui/copy_dialog.py:202
 #: src/atbcmder/ui/copy_dialog.py:435
 #: src/atbcmder/ui/options/page_operations.py:177
@@ -4664,9 +4728,10 @@ msgstr ""
 msgid "Could not parse file (%s): %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:435
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:506
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:616
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:472
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:494
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:510
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:639
 msgid "Could not parse notebook file: %s"
 msgstr ""
 
@@ -4674,6 +4739,10 @@ msgstr ""
 msgid ""
 "Could not prepare diff preview:\n"
 "%s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:889
+msgid "Could not preview attachment: %s"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:655
@@ -4701,8 +4770,9 @@ msgstr ""
 msgid "Could not read archive: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:496
-#: src/atbcmder/ui/universal_viewer/email_panel.py:555
+#: src/atbcmder/ui/universal_viewer/email_panel.py:784
+#: src/atbcmder/ui/universal_viewer/email_panel.py:800
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1005
 msgid "Could not read email file: %s"
 msgstr ""
 
@@ -5385,6 +5455,10 @@ msgstr ""
 msgid "Deselected"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:909
+msgid "Designer"
+msgstr ""
+
 #: src/atbcmder/ui/tooltip_registry.py:114
 msgid "Detailed Columns"
 msgstr ""
@@ -5607,6 +5681,11 @@ msgstr ""
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:335
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1140
+msgid "Disable OS font fallback (NoFontMerging) to reveal missing glyphs"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 #: src/atbcmder/ui/options/page_auto_refresh.py:72
 msgid "Disable auto-refresh"
@@ -5681,6 +5760,10 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:327
 msgid "Discovered Remnant Files:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:76
+msgid "Discretionary Ligatures (dlig)"
 msgstr ""
 
 #: src/atbcmder/ui/disk_benchmark_dialog.py:136
@@ -6254,10 +6337,15 @@ msgstr ""
 msgid "Ejecting %s..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:407
-#: src/atbcmder/ui/universal_viewer/email_panel.py:417
-#: src/atbcmder/ui/universal_viewer/email_panel.py:551
+#: src/atbcmder/ui/universal_viewer/email_panel.py:746
+#: src/atbcmder/ui/universal_viewer/email_panel.py:756
+#: src/atbcmder/ui/universal_viewer/email_panel.py:999
 msgid "Email file is empty or missing."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:762
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1003
+msgid "Email file is too large to render (%s)."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:805
@@ -6541,7 +6629,10 @@ msgstr ""
 #: src/atbcmder/ui/options/page_favorite_tabs.py:209
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1165
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:749
-#: src/atbcmder/ui/universal_viewer/email_panel.py:512
+#: src/atbcmder/ui/universal_viewer/email_panel.py:853
+#: src/atbcmder/ui/universal_viewer/email_panel.py:870
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
 #: src/atbcmder/ui/editor/window.py:620
 #: src/atbcmder/ui/editor/window.py:627
 #: src/atbcmder/ui/editor/window.py:635
@@ -6836,6 +6927,16 @@ msgstr ""
 msgid "Export"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:165
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:624
+msgid "Export .html"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:161
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:622
+msgid "Export .py"
+msgstr ""
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:1381
 msgid "Export / Copy"
 msgstr ""
@@ -6889,6 +6990,14 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
 msgid "Export Markdown as PDF"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:574
+msgid "Export Notebook as HTML"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:557
+msgid "Export Notebook as Python Script"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
@@ -7009,6 +7118,16 @@ msgstr ""
 msgid "Export failed: %s"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:162
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:623
+msgid "Export notebook as a Python script (.py)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:166
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:625
+msgid "Export notebook as a standalone HTML document (.html)"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:822
 msgid "Export rendered Markdown as HTML or PDF"
@@ -7021,6 +7140,11 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:821
 msgid "Export ▾"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Exported"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:1146
@@ -7321,6 +7445,11 @@ msgstr ""
 msgid "Failed to export configuration: %s"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
+msgid "Failed to export notebook: %s"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
 msgid "Failed to export sheet: %s"
 msgstr ""
@@ -7353,7 +7482,8 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:318
+#: src/atbcmder/ui/universal_viewer/font_panel.py:960
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1035
 msgid "Failed to load font from file."
 msgstr ""
 
@@ -7391,8 +7521,12 @@ msgstr ""
 msgid "Failed to remove source file '%s': %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:512
+#: src/atbcmder/ui/universal_viewer/email_panel.py:853
 msgid "Failed to save attachment: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:870
+msgid "Failed to save attachments: %s"
 msgstr ""
 
 #: src/atbcmder/vfs/cloud_auth.py:334
@@ -7445,6 +7579,19 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:654
 #: src/atbcmder/ui/archive_dlg.py:282
 msgid "Failed: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:872
+msgid "Families"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:882
+msgid "Family"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:317
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1136
+msgid "Family:"
 msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:788
@@ -7524,6 +7671,7 @@ msgstr ""
 msgid "File Lists"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:868
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:113
 msgid "File Name"
 msgstr ""
@@ -7569,6 +7717,7 @@ msgstr ""
 msgid "File Save"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:870
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:116
 msgid "File Size"
 msgstr ""
@@ -7827,6 +7976,11 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:373
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1197
 msgid "Filter files (⌘F)..."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:422
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1158
+msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:298
@@ -8204,13 +8358,23 @@ msgstr ""
 msgid "Font Family"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:324
+#: src/atbcmder/ui/universal_viewer/font_panel.py:892
+msgid "Font Revision"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:970
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1034
 msgid "Font does not contain any valid family names."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:302
-#: src/atbcmder/ui/universal_viewer/font_panel.py:310
+#: src/atbcmder/ui/universal_viewer/font_panel.py:936
+#: src/atbcmder/ui/universal_viewer/font_panel.py:946
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1026
 msgid "Font file is empty or missing."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1030
+msgid "Font file is too large to load (%s)."
 msgstr ""
 
 #: src/atbcmder/ui/options/page_viewer.py:108
@@ -8266,6 +8430,11 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/system_status_panel.py:712
 #: src/atbcmder/ui/system_tools/system_status_panel.py:761
 msgid "Force Quit %1"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:272
+#: src/atbcmder/ui/universal_viewer/email_panel.py:982
+msgid "Force a light paper background for HTML emails in dark mode"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/system_status_panel.py:763
@@ -8371,7 +8540,7 @@ msgstr ""
 msgid "From"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:382
+#: src/atbcmder/ui/universal_viewer/email_panel.py:632
 msgid "From:"
 msgstr ""
 
@@ -8395,6 +8564,10 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:602
 msgid "Full Disk Access is Required for System Cleaner"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:886
+msgid "Full Name"
 msgstr ""
 
 #: src/atbcmder/ui/properties_dlg.py:55
@@ -8433,8 +8606,8 @@ msgstr ""
 msgid "GB"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:241
-#: src/atbcmder/ui/universal_viewer/font_panel.py:426
+#: src/atbcmder/ui/universal_viewer/font_panel.py:498
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1151
 msgid "GLYPH OVERVIEW"
 msgstr ""
 
@@ -8506,6 +8679,15 @@ msgid ""
 "Global hotkey to show or hide the main window.\n"
 "On macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\n"
 "Takes effect immediately without restart."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:894
+msgid "Glyph Count"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:476
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1154
+msgid "Glyphs"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:236
@@ -8824,6 +9006,15 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:175
 msgid "HDR"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:253
+#: src/atbcmder/ui/universal_viewer/email_panel.py:978
+msgid "HTML"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:576
+msgid "HTML Files (*.html *.htm)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:553
@@ -9558,6 +9749,10 @@ msgstr ""
 msgid "Kept: %1 (not included in cleanup)"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:80
+msgid "Kerning (kern)"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/data_panel.py:391
 #: src/atbcmder/ui/universal_viewer/data_panel.py:998
 msgid "Key / Node"
@@ -9621,7 +9816,7 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1147
 #: src/atbcmder/ui/universal_viewer/image_panel.py:899
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1216
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:431
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:468
 #: src/atbcmder/ui/editor/window.py:901
 msgid "Large File"
 msgstr ""
@@ -9763,6 +9958,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:884
 #: src/atbcmder/ui/main_window.py:1619
 #: src/atbcmder/ui/main_window_toolbar.py:454
+#: src/atbcmder/ui/universal_viewer/font_panel.py:915
 msgid "License"
 msgstr ""
 
@@ -9806,6 +10002,11 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:502
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:816
 msgid "Light"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:268
+#: src/atbcmder/ui/universal_viewer/email_panel.py:981
+msgid "Light Paper"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:176
@@ -9976,9 +10177,17 @@ msgstr ""
 msgid "Loading document…"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/email_panel.py:769
+msgid "Loading email…"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/image_panel.py:967
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1212
 msgid "Loading image..."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:479
+msgid "Loading notebook…"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
@@ -10199,8 +10408,8 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1147
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1148
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1154
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:431
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:432
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:468
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:469
 msgid "MB"
 msgstr ""
 
@@ -10240,6 +10449,10 @@ msgstr ""
 
 #: src/atbcmder/ui/upgrade_dialog.py:361
 msgid "Manual Installation Required"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:911
+msgid "Manufacturer"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_network.py:210
@@ -10507,6 +10720,8 @@ msgstr ""
 #: src/atbcmder/ui/properties_dlg.py:301
 #: src/atbcmder/ui/quick_view_panel.py:167
 #: src/atbcmder/ui/quick_view_panel.py:428
+#: src/atbcmder/ui/universal_viewer/font_panel.py:487
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1155
 msgid "Metadata"
 msgstr ""
 
@@ -11062,6 +11277,11 @@ msgstr ""
 msgid "New:"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:433
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1161
+msgid "Next"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:265
 msgid "Next (N)"
 msgstr ""
@@ -11201,9 +11421,14 @@ msgstr ""
 msgid "No EXIF metadata found; showing basic image properties."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:192
-#: src/atbcmder/ui/universal_viewer/font_panel.py:410
-#: src/atbcmder/ui/universal_viewer/font_panel.py:428
+#: src/atbcmder/ui/universal_viewer/font_panel.py:331
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1138
+msgid "No Fallback"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:306
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1123
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1177
 msgid "No Font Loaded"
 msgstr ""
 
@@ -11228,8 +11453,8 @@ msgstr ""
 msgid "No Sorting"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:185
-#: src/atbcmder/ui/universal_viewer/email_panel.py:372
+#: src/atbcmder/ui/universal_viewer/email_panel.py:210
+#: src/atbcmder/ui/universal_viewer/email_panel.py:618
 msgid "No Subject"
 msgstr ""
 
@@ -11512,9 +11737,14 @@ msgstr ""
 msgid "Not implemented"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:416
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:426
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:612
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
+msgid "Notebook exported successfully."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:453
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:463
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:635
 msgid "Notebook file is empty or missing."
 msgstr ""
 
@@ -12004,6 +12234,15 @@ msgstr ""
 msgid "Open with built-in text viewer"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:917
+msgid "OpenType Tables"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:340
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1142
+msgid "OpenType:"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1288
 msgid ""
 "Opened as a read-only snapshot: this database uses write-ahead l"
@@ -12208,6 +12447,10 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/document_panel.py:352
 #: src/atbcmder/ui/universal_viewer/document_panel.py:1045
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:143
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:183
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:616
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:626
 msgid "Outline"
 msgstr ""
 
@@ -12224,6 +12467,11 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:333
 #: src/atbcmder/ui/split_link_dlg.py:630
 msgid "Output Destination:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:155
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:620
+msgid "Outputs"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:556
@@ -12624,6 +12872,8 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/status_bar.py:232
 #: src/atbcmder/ui/universal_viewer/status_bar.py:356
 #: src/atbcmder/ui/universal_viewer/status_bar.py:493
+#: src/atbcmder/ui/universal_viewer/email_panel.py:256
+#: src/atbcmder/ui/universal_viewer/email_panel.py:979
 #: src/atbcmder/ui/editor/status_bar.py:306
 #: src/atbcmder/ui/editor/status_bar.py:596
 #: src/atbcmder/ui/editor/status_bar.py:706
@@ -12751,6 +13001,10 @@ msgstr ""
 msgid "Pos: —"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:888
+msgid "PostScript Name"
+msgstr ""
+
 #: src/atbcmder/ui/tooltip_registry.py:156
 #: src/atbcmder/ui/options/options_dialog.py:165
 msgid "Preferences"
@@ -12816,6 +13070,11 @@ msgstr ""
 msgid "Pressure:"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:429
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1160
+msgid "Prev"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:264
 msgid "Prev (P)"
 msgstr ""
@@ -12832,6 +13091,10 @@ msgstr ""
 #: src/atbcmder/ui/options/page_toolbar.py:119
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:391
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1201
+#: src/atbcmder/ui/universal_viewer/email_panel.py:292
+#: src/atbcmder/ui/universal_viewer/email_panel.py:689
+#: src/atbcmder/ui/universal_viewer/email_panel.py:984
+#: src/atbcmder/ui/universal_viewer/email_panel.py:988
 msgid "Preview"
 msgstr ""
 
@@ -12856,9 +13119,14 @@ msgstr ""
 msgid "Preview File"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:203
-#: src/atbcmder/ui/universal_viewer/font_panel.py:425
+#: src/atbcmder/ui/universal_viewer/font_panel.py:360
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1148
 msgid "Preview Text:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:691
+#: src/atbcmder/ui/universal_viewer/email_panel.py:992
+msgid "Preview attachment '%s'"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:658
@@ -13045,6 +13313,8 @@ msgstr ""
 
 #: src/atbcmder/ui/image_editor_export.py:473
 #: src/atbcmder/ui/universal_viewer/image_panel.py:568
+#: src/atbcmder/ui/universal_viewer/font_panel.py:486
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1164
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:280
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:302
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:474
@@ -13098,6 +13368,10 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:115
 msgid "PySide6.QtPdf is not available in this environment."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:559
+msgid "Python Files (*.py)"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor_export.py:192
@@ -13325,6 +13599,8 @@ msgstr ""
 msgid "Ratio"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/email_panel.py:258
+#: src/atbcmder/ui/universal_viewer/email_panel.py:980
 #: src/atbcmder/ui/universal_viewer/data_panel.py:374
 #: src/atbcmder/ui/universal_viewer/data_panel.py:495
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1007
@@ -13838,6 +14114,10 @@ msgstr ""
 msgid "Replace with:"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/email_panel.py:641
+msgid "Reply-To:"
+msgstr ""
+
 #: src/atbcmder/ui/main_window_menus.py:863
 #: cmd:cm_ResaveFavoriteTabs:0
 msgid "Resave on the last Favorite Tabs loaded"
@@ -13854,14 +14134,19 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:2032
 #: src/atbcmder/ui/image_editor.py:3266
 #: src/atbcmder/ui/options/page_general.py:202
-#: src/atbcmder/ui/universal_viewer/font_panel.py:212
-#: src/atbcmder/ui/universal_viewer/font_panel.py:423
+#: src/atbcmder/ui/universal_viewer/font_panel.py:369
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1146
 #: src/atbcmder/core/commands/dummy_i18n.py:434
 msgid "Reset"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:77
 msgid "Reset All"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:386
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1150
+msgid "Reset Axes"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:626
@@ -14209,6 +14494,10 @@ msgstr ""
 msgid "SEARCH"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:878
+msgid "SFNT Format"
+msgstr ""
+
 #: src/atbcmder/ui/diff_viewer.py:882
 #: src/atbcmder/ui/diff_viewer.py:891
 msgid "SHA-256: %s"
@@ -14300,6 +14589,8 @@ msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:336
 #: src/atbcmder/ui/connection_manager_dialog.py:414
+#: src/atbcmder/ui/universal_viewer/email_panel.py:695
+#: src/atbcmder/ui/universal_viewer/email_panel.py:989
 #: src/atbcmder/core/commands/dummy_i18n.py:422
 msgid "Save"
 msgstr ""
@@ -14317,8 +14608,17 @@ msgstr ""
 msgid "Save All"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/email_panel.py:858
+msgid "Save All Attachments"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:389
 msgid "Save All Tabs"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:300
+#: src/atbcmder/ui/universal_viewer/email_panel.py:986
+msgid "Save All..."
 msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:949
@@ -14339,12 +14639,12 @@ msgstr ""
 msgid "Save As"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:505
+#: src/atbcmder/ui/universal_viewer/email_panel.py:844
 msgid "Save Attachment"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:224
-#: src/atbcmder/ui/universal_viewer/email_panel.py:545
+#: src/atbcmder/ui/universal_viewer/email_panel.py:296
+#: src/atbcmder/ui/universal_viewer/email_panel.py:985
 msgid "Save Attachment..."
 msgstr ""
 
@@ -14489,6 +14789,11 @@ msgstr ""
 msgid "Save and connect to this server"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/email_panel.py:697
+#: src/atbcmder/ui/universal_viewer/email_panel.py:993
+msgid "Save attachment '%s'"
+msgstr ""
+
 #: src/atbcmder/ui/diff_viewer.py:1441
 msgid "Save changes to %s before closing?"
 msgstr ""
@@ -14583,12 +14888,17 @@ msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:575
 #: src/atbcmder/ui/network_connection_dialog.py:1130
-#: src/atbcmder/ui/universal_viewer/email_panel.py:510
+#: src/atbcmder/ui/universal_viewer/email_panel.py:851
+#: src/atbcmder/ui/universal_viewer/email_panel.py:865
 msgid "Saved"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:1163
 msgid "Saved %0.1f%%"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:866
+msgid "Saved %d attachment(s) successfully."
 msgstr ""
 
 #: src/atbcmder/ui/diff_viewer.py:1401
@@ -16161,6 +16471,21 @@ msgstr ""
 msgid "Show options menu"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:152
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:619
+msgid "Show or hide code cell inputs"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:158
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:621
+msgid "Show or hide code cell outputs"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:146
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:617
+msgid "Show or hide the cell outline sidebar"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_general.py:194
 msgid "Show or hide the command line input bar at the bottom"
 msgstr ""
@@ -16527,17 +16852,18 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1462
 #: src/atbcmder/ui/universal_viewer/image_panel.py:894
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1214
-#: src/atbcmder/ui/universal_viewer/font_panel.py:306
+#: src/atbcmder/ui/universal_viewer/font_panel.py:941
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1028
 #: src/atbcmder/ui/universal_viewer/document_panel.py:702
 #: src/atbcmder/ui/universal_viewer/document_panel.py:743
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:917
 #: src/atbcmder/ui/universal_viewer/text_panel.py:227
 #: src/atbcmder/ui/universal_viewer/text_panel.py:317
 #: src/atbcmder/ui/universal_viewer/text_panel.py:915
-#: src/atbcmder/ui/universal_viewer/email_panel.py:412
-#: src/atbcmder/ui/universal_viewer/email_panel.py:553
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:421
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:614
+#: src/atbcmder/ui/universal_viewer/email_panel.py:751
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1001
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:458
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:637
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1164
 #: src/atbcmder/ui/universal_viewer/data_panel.py:148
 #: src/atbcmder/ui/universal_viewer/data_panel.py:668
@@ -16569,6 +16895,10 @@ msgstr ""
 msgid "Skipped unsafe remote name: %s"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:79
+msgid "Slashed Zero (zero)"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
 msgid "Slide %d"
 msgstr ""
@@ -16592,6 +16922,10 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
 msgid "Slides"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:77
+msgid "Small Caps (smcp)"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:767
@@ -16914,6 +17248,10 @@ msgstr ""
 msgid "Spreadsheets"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:75
+msgid "Standard Ligatures (liga)"
+msgstr ""
+
 #: src/atbcmder/ui/disk_benchmark_dialog.py:144
 #: src/atbcmder/ui/disk_benchmark_dialog.py:156
 #: src/atbcmder/ui/archive_dlg.py:834
@@ -17108,8 +17446,21 @@ msgid ""
 "spect full file."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:419
+#: src/atbcmder/ui/universal_viewer/font_panel.py:324
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1137
+msgid "Style:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:874
+msgid "Styles"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1132
 msgid "Styles: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:884
+msgid "Subfamily"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:103
@@ -17614,6 +17965,10 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:370
 #: cmd:cm_TabsPopup:0
 msgid "TabsPopup"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:78
+msgid "Tabular Figures (tnum)"
 msgstr ""
 
 #: src/atbcmder/core/fs_entry.py:92
@@ -18218,7 +18573,7 @@ msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:88
 #: src/atbcmder/ui/copy_dialog.py:409
-#: src/atbcmder/ui/universal_viewer/email_panel.py:383
+#: src/atbcmder/ui/universal_viewer/email_panel.py:633
 msgid "To:"
 msgstr ""
 
@@ -18743,8 +19098,8 @@ msgstr ""
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/font_panel.py:207
-#: src/atbcmder/ui/universal_viewer/font_panel.py:424
+#: src/atbcmder/ui/universal_viewer/font_panel.py:364
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1147
 msgid "Type here to preview custom text..."
 msgstr ""
 
@@ -18841,6 +19196,10 @@ msgstr ""
 msgid "Unencrypted Credentials Warning"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:896
+msgid "Unicode Codepoints"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/application_clean_view.py:256
 msgid "Unidentified caches"
 msgstr ""
@@ -18888,6 +19247,10 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:619
 msgid "Unique"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:898
+msgid "Units per EM"
 msgstr ""
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:425
@@ -18945,7 +19308,7 @@ msgstr ""
 msgid "Unknown SSH Host Key"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:379
+#: src/atbcmder/ui/universal_viewer/email_panel.py:629
 msgid "Unknown Sender"
 msgstr ""
 
@@ -19014,6 +19377,10 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:390
 #: cmd:cm_UnmarkEverything:0
 msgid "UnmarkEverything"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:810
+msgid "Unnamed"
 msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:145
@@ -19212,12 +19579,20 @@ msgstr ""
 
 #: src/atbcmder/ui/image_editor_export.py:473
 #: src/atbcmder/ui/universal_viewer/image_panel.py:568
+#: src/atbcmder/ui/universal_viewer/font_panel.py:486
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1164
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:280
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:302
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:474
 #: src/atbcmder/ui/universal_viewer/data_panel.py:391
 #: src/atbcmder/ui/universal_viewer/data_panel.py:998
 msgid "Value"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:383
+#: src/atbcmder/ui/universal_viewer/font_panel.py:907
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1149
+msgid "Variable Axes"
 msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:341
@@ -19270,6 +19645,7 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:266
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:666
+#: src/atbcmder/ui/universal_viewer/font_panel.py:890
 msgid "Version"
 msgstr ""
 
@@ -19515,6 +19891,12 @@ msgstr ""
 msgid "WLX plugin config"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1032
+msgid ""
+"WOFF2 preview requires optional 'fonttools' and 'brotli' package"
+"s (pip install fonttools brotli)."
+msgstr ""
+
 #: src/atbcmder/ui/network_connection_dialog.py:758
 msgid "Waiting for browser authorization..."
 msgstr ""
@@ -19547,6 +19929,11 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1592
 msgid "Watched file was deleted or moved"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:410
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1153
+msgid "Waterfall"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:1300
@@ -19907,7 +20294,7 @@ msgstr ""
 msgid "[File '%s' exceeds maximum diff size limit]"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:561
+#: src/atbcmder/ui/universal_viewer/notebook_panel.py:399
 msgid "[Invalid image data]"
 msgstr ""
 
@@ -20289,8 +20676,8 @@ msgstr ""
 msgid "💾 Save Right"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/email_panel.py:216
-#: src/atbcmder/ui/universal_viewer/email_panel.py:544
+#: src/atbcmder/ui/universal_viewer/email_panel.py:288
+#: src/atbcmder/ui/universal_viewer/email_panel.py:983
 msgid "📎 Attachments:"
 msgstr ""
 

@@ -44,7 +44,7 @@ from atbcmder.core.i18n import safe_tr, tr
 
 
 CHUNK_SIZE = 8 * 1024 * 1024  # 8MB chunk for session uploads
-LARGE_FILE_THRESHOLD = 150 * 1024 * 1024  # 150MB Dropbox threshold
+LARGE_FILE_THRESHOLD = CHUNK_SIZE  # larger files stream through an upload session
 
 
 class DropboxVFS(BaseNetworkVFS):

@@ -112,10 +112,10 @@ class DirectoryLoader(QThread):
                 for entry in os.scandir(self._path):
                     if self._cancelled:
                         return
-                    fe = FileEntry(entry)
-                    if not self._show_hidden and fe.is_hidden:
+                    # Hidden check is name-only: decide before FileEntry stats it.
+                    if not self._show_hidden and entry.name.startswith("."):
                         continue
-                    entries.append(fe)
+                    entries.append(FileEntry(entry))
         except PermissionError as e:
             if not self._cancelled:
                 self.error.emit(str(e), self._path)
@@ -134,11 +134,8 @@ class DirectoryLoader(QThread):
         if self._cancelled:
             return
 
-        try:
-            entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
-        except Exception as exc:
-            logger.debug("Sorting directory entries failed for %s: %s", self._path, exc)  # sorting is cosmetic; keep the unsorted listing
-
+        # No sort here: FileSystemModel._on_loaded() applies the user's sort
+        # order on the GUI thread, so sorting twice only burns worker CPU.
         if not self._flat_view:
             parent = os.path.dirname(self._path)
             if parent != self._path:

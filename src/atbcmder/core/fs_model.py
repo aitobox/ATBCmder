@@ -21,7 +21,7 @@ from PySide6.QtGui import QColor
 from .config import Config
 from .quick_search import QuickSearchOptions, item_type_matches, matches_file_masks, parse_file_masks, prepare_filter_patterns, matches_prepared_patterns
 from .navigation_history import NavigationHistory
-from .i18n import ntr, safe_tr, tr
+from .i18n import current_language as i18n_current_language, ntr, safe_tr, tr
 from .theme_manager import ThemeManager
 from atbcmder.utils.path_utils import expand_path
 from atbcmder.utils.qt_utils import delete_thread_when_finished, is_thread_running, safe_qthread_cleanup
@@ -195,6 +195,10 @@ class FileSystemModel(QAbstractTableModel):
         self._thumb_mgr = None  # shared ThumbnailManager, connected on first use
         # Coalesce thumbnail_ready bursts into a single column-0 repaint.
         self._thumb_repaint_timer = QTimer(self)
+        # Paths whose thumbnails arrived since the last repaint tick.
+        self._thumb_dirty_paths: set[str] = set()
+        # (language, translated column headers) for headerData().
+        self._header_names_cache: tuple[str, list[str]] | None = None
         self._thumb_repaint_timer.setSingleShot(True)
         self._thumb_repaint_timer.setInterval(50)
         self._thumb_repaint_timer.timeout.connect(self._emit_thumbnail_repaint)
@@ -763,11 +767,20 @@ class FileSystemModel(QAbstractTableModel):
             return 0
         return NUM_COLS
 
+    def _header_names(self) -> list[str]:
+        """Translated column headers, rebuilt only when the UI language changes."""
+        lang = i18n_current_language()
+        cached = self._header_names_cache
+        if cached is None or cached[0] != lang:
+            cached = (lang, _col_names())
+            self._header_names_cache = cached
+        return cached[1]
+
     def headerData(self, section: int, orientation: Qt.Orientation,
                    role: int = Qt.ItemDataRole.DisplayRole) -> object:
         if orientation == Qt.Orientation.Horizontal:
             if role == Qt.ItemDataRole.DisplayRole:
-                names = _col_names()
+                names = self._header_names()
                 if 0 <= section < len(names):
                     return names[section]
             elif role == Qt.ItemDataRole.TextAlignmentRole:
@@ -1789,16 +1802,27 @@ class FileSystemModel(QAbstractTableModel):
         self._is_navigation = True
         self._load_directory()
 
-    def _on_thumbnail_ready(self, _path: str, _pixmap: object) -> None:
-        if self._thumbnail_mode and not self._thumb_repaint_timer.isActive():
+    def _on_thumbnail_ready(self, path: str, _pixmap: object) -> None:
+        if not self._thumbnail_mode:
+            return
+        self._thumb_dirty_paths.add(path)
+        if not self._thumb_repaint_timer.isActive():
             self._thumb_repaint_timer.start()
 
     def _emit_thumbnail_repaint(self) -> None:
-        if self._thumbnail_mode and self._entries:
-            self.dataChanged.emit(
-                self.index(0, 0), self.index(len(self._entries) - 1, 0),
-                [Qt.ItemDataRole.DecorationRole],
-            )
+        """Repaint only the rows whose thumbnails arrived since the last tick."""
+        dirty = self._thumb_dirty_paths
+        self._thumb_dirty_paths = set()
+        if not (self._thumbnail_mode and self._entries and dirty):
+            return
+        # The thumbnail manager is shared, so most paths may belong to other panels.
+        rows = [row for row, entry in enumerate(self._entries) if entry.path in dirty]
+        if not rows:
+            return
+        self.dataChanged.emit(
+            self.index(rows[0], 0), self.index(rows[-1], 0),
+            [Qt.ItemDataRole.DecorationRole],
+        )
 
     def set_thumbnail_mode(self, enabled: bool) -> None:
         """Toggle thumbnail mode — image files show actual content thumbnails."""

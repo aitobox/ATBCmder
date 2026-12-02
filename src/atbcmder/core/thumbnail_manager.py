@@ -148,11 +148,19 @@ def _touch(path: Path) -> None:
 # Thumbnail request
 # ---------------------------------------------------------------------------
 
+# (filepath, size, mtime): identifies one thumbnail version in the memory caches.
+MemoryKey = tuple[str, int, float]
+
+
 @dataclass
 class ThumbnailRequest:
     filepath: str
     size: int = DEFAULT_SIZE
     mtime: float = 0.0
+
+    def memory_key(self) -> MemoryKey:
+        """Cheap in-memory cache key; SHA-256 is only needed for the disk file name."""
+        return (self.filepath, self.size, self.mtime)
 
     def cache_key(self) -> str:
         """Return the disk cache file path for this request."""
@@ -217,7 +225,7 @@ class ThumbnailManager(QObject):
         super().__init__()
         self._cache_dir = Path(cache_dir) if cache_dir else CACHE_DIR
         self._cache_dir.mkdir(parents=True, exist_ok=True)
-        self._memory_cache: OrderedDict[str, QPixmap] = OrderedDict()
+        self._memory_cache: OrderedDict[MemoryKey, QPixmap] = OrderedDict()
         self._icon_cache: OrderedDict[int, QIcon] = OrderedDict()
         self._max_memory: int = DEFAULT_MEMORY_CACHE_SIZE
         # Dedicated bounded thread pool for thumbnail decoding
@@ -226,7 +234,7 @@ class ThumbnailManager(QObject):
         # Track in-flight runnable workers to avoid duplicate decode for same file
         self._in_flight: dict[str, _ThumbnailRunnable] = {}
         # Negative cache: cache keys (path+mtime+size) whose decode failed.
-        self._failed: OrderedDict[str, None] = OrderedDict()
+        self._failed: OrderedDict[MemoryKey, None] = OrderedDict()
         # Disk cache bounds; pruning always runs on the pool, never the caller.
         self._disk_max_bytes: int = DISK_CACHE_MAX_BYTES
         self._disk_max_age: float = DISK_CACHE_MAX_AGE_SECONDS
@@ -234,7 +242,7 @@ class ThumbnailManager(QObject):
         self.schedule_disk_prune()
 
     @property
-    def _cache_order(self) -> list[str]:
+    def _cache_order(self) -> list[MemoryKey]:
         """LRU order for backwards compatibility."""
         return list(self._memory_cache.keys())
 
@@ -274,22 +282,22 @@ class ThumbnailManager(QObject):
             return None
 
         req = ThumbnailRequest(filepath=filepath, size=size, mtime=mtime)
-        cache_key = req.cache_key()
-        if cache_key in self._failed:
+        mem_key = req.memory_key()
+        if mem_key in self._failed:
             return None
 
         # Check memory cache
-        if cache_key in self._memory_cache:
-            self._memory_cache.move_to_end(cache_key)
-            return self._memory_cache[cache_key]
+        if mem_key in self._memory_cache:
+            self._memory_cache.move_to_end(mem_key)
+            return self._memory_cache[mem_key]
 
         # Check disk cache
-        disk_path = self._cache_dir / f"{cache_key}.png"
+        disk_path = self._cache_dir / f"{req.cache_key()}.png"
         if disk_path.exists():
             pixmap = QPixmap(str(disk_path))
             if not pixmap.isNull():
                 _touch(disk_path)
-                self._store(cache_key, pixmap)
+                self._store(mem_key, pixmap)
                 return pixmap
 
         # Generate
@@ -299,28 +307,28 @@ class ThumbnailManager(QObject):
             # Save to disk
             if _save_png_atomic(pixmap, disk_path):
                 self._note_disk_write()
-            self._store(cache_key, pixmap)
+            self._store(mem_key, pixmap)
             return pixmap
 
-        self._mark_failed(cache_key)
+        self._mark_failed(mem_key)
         return None
 
     def cached_icon(self, filepath: str, size: int, mtime: float) -> Optional[QIcon]:
         """Memory-only lookup (no stat, no disk, no decode) — safe inside ``data()``."""
-        cache_key = ThumbnailRequest(filepath=filepath, size=size, mtime=mtime).cache_key()
-        pixmap = self._memory_cache.get(cache_key)
+        mem_key: MemoryKey = (filepath, size, mtime)
+        pixmap = self._memory_cache.get(mem_key)
         if pixmap is None:
             return None
-        self._memory_cache.move_to_end(cache_key)
+        self._memory_cache.move_to_end(mem_key)
         return self._icon_for_pixmap(pixmap)
 
     def is_failed(self, filepath: str, size: int, mtime: float) -> bool:
         """True when decoding this exact file version already failed."""
-        return ThumbnailRequest(filepath=filepath, size=size, mtime=mtime).cache_key() in self._failed
+        return (filepath, size, mtime) in self._failed
 
-    def _mark_failed(self, cache_key: str) -> None:
-        self._failed[cache_key] = None
-        self._failed.move_to_end(cache_key)
+    def _mark_failed(self, mem_key: MemoryKey) -> None:
+        self._failed[mem_key] = None
+        self._failed.move_to_end(mem_key)
         while len(self._failed) > NEGATIVE_CACHE_SIZE:
             self._failed.popitem(last=False)
 
@@ -357,12 +365,12 @@ class ThumbnailManager(QObject):
             except OSError:
                 return
         req = ThumbnailRequest(filepath=filepath, size=size, mtime=mtime)
-        cache_key = req.cache_key()
-        if cache_key in self._failed:
+        mem_key = req.memory_key()
+        if mem_key in self._failed:
             return
-        cached = self._memory_cache.get(cache_key)
+        cached = self._memory_cache.get(mem_key)
         if cached is not None:
-            self._memory_cache.move_to_end(cache_key)
+            self._memory_cache.move_to_end(mem_key)
             self.thumbnail_ready.emit(filepath, cached)
             return
 
@@ -371,7 +379,7 @@ class ThumbnailManager(QObject):
         if key in self._in_flight:
             return
 
-        runnable = _ThumbnailRunnable(filepath, size, self._cache_dir / f"{cache_key}.png")
+        runnable = _ThumbnailRunnable(filepath, size, self._cache_dir / f"{req.cache_key()}.png")
         self._in_flight[key] = runnable
 
         def _on_done(path: str, qimage: Any) -> None:
@@ -383,9 +391,9 @@ class ThumbnailManager(QObject):
             if isinstance(qimage, QImage) and not qimage.isNull():
                 pixmap = QPixmap.fromImage(qimage)
             if pixmap is not None and not pixmap.isNull():
-                self._store(cache_key, pixmap)
+                self._store(mem_key, pixmap)
             else:
-                self._mark_failed(cache_key)
+                self._mark_failed(mem_key)
             self.thumbnail_ready.emit(path, pixmap or QPixmap())
 
         runnable.signals.done.connect(_on_done, Qt.ConnectionType.QueuedConnection)
@@ -498,7 +506,7 @@ class ThumbnailManager(QObject):
 
     # --- memory cache management ---
 
-    def _store(self, cache_key: str, pixmap: QPixmap) -> None:
+    def _store(self, cache_key: MemoryKey, pixmap: QPixmap) -> None:
         """Store a pixmap in memory cache, evicting LRU if needed."""
         old_pix = self._memory_cache.get(cache_key)
         if old_pix is not None and old_pix.cacheKey() != pixmap.cacheKey():

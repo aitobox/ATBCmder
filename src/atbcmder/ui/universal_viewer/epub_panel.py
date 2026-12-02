@@ -15,17 +15,29 @@ from __future__ import annotations
 import hashlib
 import os
 from dataclasses import dataclass, field
-from typing import Any
-from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray
+from typing import Any, Optional
+from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray, QThreadPool, Signal
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QTreeView,
     QPushButton, QLineEdit, QLabel, QFrame, QSlider, QSpinBox,
-    QTextBrowser
+    QTextBrowser, QComboBox
 )
-from PySide6.QtGui import QIcon, QImage, QStandardItemModel, QStandardItem, QTextDocument
+from PySide6.QtGui import QIcon, QImage, QStandardItemModel, QStandardItem, QTextDocument, QTextCursor
 from ..overflow_toolbar import OverflowController
 from ..utils import lucide_icon
-from .base_panel import BaseViewerPanel
+from ..main_window_support import _safe_delete_later
+from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .epub_helpers import (
+    ChapterLoadRunnable,
+    EPUB_COLUMN_WIDTHS,
+    EPUB_FONT_FAMILIES,
+    EPUB_LINE_HEIGHTS,
+    EpubBookSearcher,
+    EpubMetadataDialog,
+    build_epub_reader_css,
+    resolve_epub_palette,
+    wrap_simple_chapter_html,
+)
 from .epub_scheme import resolve_epub_href, webengine_enabled
 from .footer_bar import CenteredFooterBar
 from atbcmder.core.i18n import safe_tr, tr
@@ -67,16 +79,49 @@ class EpubMeta:
     author: str = ""
     language: str = ""
     publish_date: str = ""
+    publisher: str = ""
+    identifier: str = ""
+    description: str = ""
+    authors: list[str] = field(default_factory=list)
 
 
-@dataclass
 class Chapter:
-    """A single spine item (XHTML document) within the EPUB."""
+    """A single spine item (XHTML document) within the EPUB with lazy HTML loading."""
 
-    title: str
-    href: str
-    content_html: bytes
-    media_type: str
+    def __init__(
+        self,
+        title: str,
+        href: str,
+        content_html: Optional[bytes] = None,
+        media_type: str = "",
+        *,
+        _item: Any = None,
+    ) -> None:
+        self.title: str = title
+        self.href: str = href
+        self._content_html: Optional[bytes] = content_html
+        self.media_type: str = media_type
+        self._item: Any = _item
+
+    @property
+    def is_loaded(self) -> bool:
+        """True once the chapter's XHTML bytes have been read into memory."""
+        return self._content_html is not None
+
+    @property
+    def content_html(self) -> bytes:
+        """Lazily read and cache the chapter's XHTML bytes from its ebooklib item."""
+        if self._content_html is None:
+            if self._item is not None:
+                raw = self._item.get_content()
+                self._content_html = bytes(raw) if raw else b""
+            else:
+                self._content_html = b""
+        return self._content_html
+
+    @content_html.setter
+    def content_html(self, value: Optional[bytes]) -> None:
+        self._content_html = value
 
 
 @dataclass
@@ -112,6 +157,7 @@ class _EpubModel:
         self.spine: list[Chapter] = []
         self.toc: list[TocEntry] = []
         self.book = None
+        self.cover_bytes: Optional[bytes] = None
         self._href_to_index: dict[str, int] = {}
         self.chapter_page_starts: list[int] = []
         self.total_pages: int = 0
@@ -121,15 +167,10 @@ class _EpubModel:
     # ------------------------------------------------------------------
 
     def load(self, filepath: str) -> None:
-        """Parse the EPUB at *filepath* and populate model attributes.
+        """Parse the EPUB at *filepath* and populate model attributes lazily.
 
-        Args:
-            filepath: Absolute (or relative) path to a ``.epub`` file.
-
-        Raises:
-            RuntimeError: When ``ebooklib`` is not available.
-            FileNotFoundError: When *filepath* does not exist.
-            Exception: Any exception raised by ``ebooklib`` during parsing.
+        Chapter XHTML payloads are NOT read eagerly into memory during load;
+        each :class:`Chapter` loads on demand when rendered or searched.
         """
         if not EBOOK_AVAILABLE:
             raise RuntimeError(
@@ -144,8 +185,15 @@ class _EpubModel:
         self.book = epub.read_epub(filepath)
 
         self._parse_metadata(filepath)
+        self.cover_bytes = self._extract_cover()
         self._parse_spine()
         self.toc = self._build_toc(self.book.toc)
+
+    def get_chapter_bytes(self, index: int) -> bytes:
+        """Lazily load and return raw XHTML bytes for spine chapter *index*."""
+        if not (0 <= index < len(self.spine)):
+            return b""
+        return self.spine[index].content_html
 
     # ------------------------------------------------------------------
     # Private helpers
@@ -156,8 +204,10 @@ class _EpubModel:
         titles = self.book.get_metadata("DC", "title")
         self.metadata.title = titles[0][0] if titles else os.path.basename(filepath)
 
-        creators = self.book.get_metadata("DC", "creator")
-        self.metadata.author = creators[0][0] if creators else tr("Unknown Author")
+        creators = self.book.get_metadata("DC", "creator") or []
+        authors = [str(c[0]).strip() for c in creators if c and c[0]]
+        self.metadata.authors = authors
+        self.metadata.author = authors[0] if authors else tr("Unknown Author")
 
         langs = self.book.get_metadata("DC", "language")
         self.metadata.language = langs[0][0] if langs else ""
@@ -165,14 +215,48 @@ class _EpubModel:
         dates = self.book.get_metadata("DC", "date")
         self.metadata.publish_date = dates[0][0] if dates else ""
 
-    def _parse_spine(self) -> None:
-        """Build self.spine from the EPUB reading-order spine.
+        publishers = self.book.get_metadata("DC", "publisher")
+        self.metadata.publisher = publishers[0][0] if publishers else ""
 
-        Non-linear spine items (e.g. footnote sections marked linear=no) are
-        still included so that the resource handler can serve their content;
-        only the *chapter_index* assignment skips them if desired.  Currently
-        we include all items so that off-spine hrefs resolve correctly.
-        """
+        identifiers = self.book.get_metadata("DC", "identifier")
+        self.metadata.identifier = identifiers[0][0] if identifiers else ""
+
+        descriptions = self.book.get_metadata("DC", "description")
+        self.metadata.description = descriptions[0][0] if descriptions else ""
+
+    def _extract_cover(self) -> Optional[bytes]:
+        """Extract cover image bytes from OPF metadata or manifest items."""
+        if self.book is None:
+            return None
+        try:
+            # 1. OPF <meta name="cover" content="cover-id"/>
+            opf_meta = self.book.get_metadata("OPF", "cover") or []
+            for entry in opf_meta:
+                attrs = entry[1] if len(entry) > 1 and isinstance(entry[1], dict) else {}
+                cover_id = attrs.get("content") or (entry[0] if entry else None)
+                if cover_id:
+                    item = self.book.get_item_with_id(cover_id)
+                    if item is not None:
+                        data = item.get_content()
+                        if data:
+                            return bytes(data)
+
+            # 2. Item explicitly marked as cover or image with 'cover' in id/filename
+            items = list(self.book.get_items() or [])
+            for item in items:
+                media_type = (getattr(item, "media_type", "") or "").lower()
+                item_id = (getattr(item, "id", "") or "").lower()
+                fname = (getattr(item, "file_name", "") or "").lower()
+                if media_type.startswith("image/") and ("cover" in item_id or "cover" in fname):
+                    data = item.get_content()
+                    if data:
+                        return bytes(data)
+        except Exception:
+            return None
+        return None
+
+    def _parse_spine(self) -> None:
+        """Build self.spine lazily without eagerly calling item.get_content()."""
         self.spine = []
         self._href_to_index = {}
         self.chapter_page_starts = []
@@ -182,19 +266,21 @@ class _EpubModel:
             item = self.book.get_item_with_id(item_id)
             if item is None:
                 continue
-            content_bytes = item.get_content()
+            # Estimate pages without calling get_content() so chapter bytes stay lazy.
+            raw_attr = getattr(item, "content", None)
+            est_len = len(raw_attr) if isinstance(raw_attr, (bytes, bytearray, str)) else 2000
             chapter = Chapter(
                 title=item.title or "",
                 href=item.file_name,
-                content_html=content_bytes,
+                content_html=None,
                 media_type=item.media_type,
+                _item=item,
             )
             idx = len(self.spine)
             self.spine.append(chapter)
             self._href_to_index[resolve_epub_href(item.file_name)[0]] = idx
-            
-            text_len = len(content_bytes)
-            pages = max(1, text_len // 2000)
+
+            pages = max(1, est_len // 2000)
             self.chapter_page_starts.append(self.total_pages + 1)
             self.total_pages += pages
 
@@ -353,12 +439,291 @@ if WEBENGINE_AVAILABLE:
 class _EpubReaderBase(BaseViewerPanel):
     """Behaviour shared by the WebEngine and QTextBrowser EPUB readers.
 
-    Provides the inline load-error banner (instead of a blocking dialog),
-    night mode that follows the app theme, the table-of-contents filler and
-    the translated toolbar strings.
+    Provides the inline load-error banner, Light/Sepia/Dark/Follow-System
+    themes, typography controls (font family, line height, column width),
+    full-book cross-chapter search, Cover & Metadata dialog, TOC filler,
+    and translated toolbar strings.
     """
 
     SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".epub"})
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM
+
+    #: Emitted once a chapter finishes rendering (sync or async).
+    chapter_loaded = Signal(int)
+
+    def _init_reader_state(self) -> None:
+        self._theme_mode: str = "system"  # "light" | "sepia" | "dark" | "system"
+        self._font_family_key: str = "system"
+        self._line_height: float = 1.6
+        self._column_width_px: int = 720
+        self._searcher: Optional[EpubBookSearcher] = None
+        self._pending_search_query: str = ""
+        self._pending_search_occurrence: int = -1
+
+    def _build_reader_toolbar(
+        self,
+        *,
+        on_prev: Any,
+        on_next: Any,
+    ) -> QWidget:
+        """Build the shared EPUB reader toolbar with theme, typography, info, and search."""
+        self._toolbar = QWidget(self)
+        tb = QHBoxLayout(self._toolbar)
+        tb.setContentsMargins(*insets("xs"))
+        tb.setSpacing(space("xs"))
+
+        self.prev_btn = QPushButton("")
+        self.prev_btn.setIcon(lucide_icon("chevron-left", 16) or QIcon())
+        self.prev_btn.setToolTip(tr("Previous chapter"))
+        self.prev_btn.clicked.connect(on_prev)
+
+        self.next_btn = QPushButton("")
+        self.next_btn.setIcon(lucide_icon("chevron-right", 16) or QIcon())
+        self.next_btn.setToolTip(tr("Next chapter"))
+        self.next_btn.clicked.connect(on_next)
+
+        self.zoom_out_btn = QPushButton("A-")
+        self.zoom_out_btn.setToolTip(tr("Decrease font size"))
+        self.zoom_out_btn.clicked.connect(lambda: self._adjust_font(-2))
+
+        self.zoom_in_btn = QPushButton("A+")
+        self.zoom_in_btn.setToolTip(tr("Increase font size"))
+        self.zoom_in_btn.clicked.connect(lambda: self._adjust_font(2))
+
+        self.theme_btn = QPushButton("🌙")
+        self.theme_btn.setToolTip(tr("Toggle night mode"))
+        self.theme_btn.setCheckable(True)
+        self.theme_btn.setChecked(self._dark_mode)
+        self.theme_btn.setText("☀️" if self._dark_mode else "🌙")
+        self.theme_btn.clicked.connect(self._toggle_theme)
+
+        # Theme switcher: Light / Sepia / Dark / Follow System
+        self.theme_combo = QComboBox(self._toolbar)
+        self.theme_combo.addItem(tr("Light"), "light")
+        self.theme_combo.addItem(tr("Sepia"), "sepia")
+        self.theme_combo.addItem(tr("Dark"), "dark")
+        self.theme_combo.addItem(tr("Follow System"), "system")
+        self.theme_combo.setCurrentIndex(3)  # Follow System default
+        self.theme_combo.setToolTip(tr("Reader Theme"))
+        self.theme_combo.currentIndexChanged.connect(self._on_theme_combo_changed)
+
+        # Font family selector
+        self.font_combo = QComboBox(self._toolbar)
+        font_labels = {
+            "system": tr("System Font"),
+            "serif": tr("Serif"),
+            "sans": tr("Sans-Serif"),
+            "mono": tr("Monospace"),
+            "georgia": "Georgia",
+            "palatino": "Palatino",
+        }
+        for key, _css in EPUB_FONT_FAMILIES:
+            self.font_combo.addItem(font_labels.get(key, key), key)
+        self.font_combo.setToolTip(tr("Font Family"))
+        self.font_combo.currentIndexChanged.connect(self._on_font_combo_changed)
+
+        # Line-height selector
+        self.line_height_combo = QComboBox(self._toolbar)
+        for lh in EPUB_LINE_HEIGHTS:
+            self.line_height_combo.addItem(f"{lh:.1f}×", lh)
+        self.line_height_combo.setCurrentIndex(2)  # 1.6×
+        self.line_height_combo.setToolTip(tr("Line Height"))
+        self.line_height_combo.currentIndexChanged.connect(self._on_line_height_changed)
+
+        # Column width selector
+        self.width_combo = QComboBox(self._toolbar)
+        width_labels = {
+            "narrow": tr("Narrow"),
+            "medium": tr("Medium"),
+            "wide": tr("Wide"),
+            "full": tr("Full Width"),
+        }
+        for key, px in EPUB_COLUMN_WIDTHS:
+            self.width_combo.addItem(width_labels.get(key, key), px)
+        self.width_combo.setCurrentIndex(1)  # Medium (720px)
+        self.width_combo.setToolTip(tr("Reading Width"))
+        self.width_combo.currentIndexChanged.connect(self._on_width_combo_changed)
+
+        # Cover & Metadata dialog trigger
+        self.info_btn = QPushButton(tr("Info"), self._toolbar)
+        self.info_btn.setToolTip(tr("Book Cover & Metadata"))
+        self.info_btn.clicked.connect(self.show_metadata_dialog)
+
+        # Cross-chapter search controls
+        self.search_input = QLineEdit(self._toolbar)
+        self.search_input.setPlaceholderText(tr("Search…"))
+        self.search_input.setMaximumWidth(180)
+        self.search_input.returnPressed.connect(self._find_next)
+        self.search_input.textChanged.connect(self._on_search_query_changed)
+
+        self.search_prev_btn = QPushButton("‹", self._toolbar)
+        self.search_prev_btn.setFixedWidth(26)
+        self.search_prev_btn.setToolTip(tr("Previous Match"))
+        self.search_prev_btn.clicked.connect(self._find_prev)
+
+        self.search_next_btn = QPushButton("›", self._toolbar)
+        self.search_next_btn.setFixedWidth(26)
+        self.search_next_btn.setToolTip(tr("Next Match"))
+        self.search_next_btn.clicked.connect(self._find_next)
+
+        self.search_count_lbl = QLabel("", self._toolbar)
+
+        tb.addWidget(self.prev_btn)
+        tb.addWidget(self.next_btn)
+        tb.addSpacing(6)
+        tb.addWidget(self.zoom_out_btn)
+        tb.addWidget(self.zoom_in_btn)
+        tb.addWidget(self.theme_btn)
+        tb.addWidget(self.theme_combo)
+        tb.addWidget(self.font_combo)
+        tb.addWidget(self.line_height_combo)
+        tb.addWidget(self.width_combo)
+        tb.addWidget(self.info_btn)
+        tb.addStretch()
+        tb.addWidget(self.search_input)
+        tb.addWidget(self.search_prev_btn)
+        tb.addWidget(self.search_next_btn)
+        tb.addWidget(self.search_count_lbl)
+        return self._toolbar
+
+    def _current_palette(self):
+        return resolve_epub_palette(getattr(self, "_theme_mode", "system"), _app_is_dark())
+
+    def _current_font_css(self) -> str:
+        key = getattr(self, "_font_family_key", "system")
+        for k, css in EPUB_FONT_FAMILIES:
+            if k == key:
+                return css
+        return ""
+
+    def set_reader_theme(self, mode: str) -> None:
+        """Set reader theme to ``'light'``, ``'sepia'``, ``'dark'``, or ``'system'``."""
+        if mode not in ("light", "sepia", "dark", "system"):
+            return
+        self._theme_mode = mode
+        combo = getattr(self, "theme_combo", None)
+        if combo is not None:
+            idx = combo.findData(mode)
+            if idx >= 0 and combo.currentIndex() != idx:
+                combo.blockSignals(True)
+                combo.setCurrentIndex(idx)
+                combo.blockSignals(False)
+        resolved = self._current_palette()
+        self._dark_mode = resolved.key == "dark"
+        button = getattr(self, "theme_btn", None)
+        if button is not None:
+            button.blockSignals(True)
+            button.setChecked(self._dark_mode)
+            button.blockSignals(False)
+            button.setText("☀️" if self._dark_mode else "🌙")
+        self._refresh_theme()
+
+    def _on_theme_combo_changed(self, index: int) -> None:
+        mode = self.theme_combo.itemData(index)
+        if isinstance(mode, str):
+            self.set_reader_theme(mode)
+
+    def set_font_family(self, family_key: str) -> None:
+        """Set reading font family preset."""
+        self._font_family_key = family_key
+        combo = getattr(self, "font_combo", None)
+        if combo is not None:
+            idx = combo.findData(family_key)
+            if idx >= 0 and combo.currentIndex() != idx:
+                combo.blockSignals(True)
+                combo.setCurrentIndex(idx)
+                combo.blockSignals(False)
+        self._refresh_theme()
+
+    def _on_font_combo_changed(self, index: int) -> None:
+        key = self.font_combo.itemData(index)
+        if isinstance(key, str):
+            self.set_font_family(key)
+
+    def set_line_height(self, value: float) -> None:
+        """Set reading line-height multiplier."""
+        self._line_height = max(1.0, min(2.5, float(value)))
+        combo = getattr(self, "line_height_combo", None)
+        if combo is not None:
+            for i in range(combo.count()):
+                if abs(float(combo.itemData(i)) - self._line_height) < 0.05:
+                    if combo.currentIndex() != i:
+                        combo.blockSignals(True)
+                        combo.setCurrentIndex(i)
+                        combo.blockSignals(False)
+                    break
+        self._refresh_theme()
+
+    def _on_line_height_changed(self, index: int) -> None:
+        val = self.line_height_combo.itemData(index)
+        if isinstance(val, (int, float)):
+            self.set_line_height(float(val))
+
+    def set_column_width(self, max_width_px: int) -> None:
+        """Set reading column max-width in pixels (0 = full width)."""
+        self._column_width_px = max(0, int(max_width_px))
+        combo = getattr(self, "width_combo", None)
+        if combo is not None:
+            idx = combo.findData(self._column_width_px)
+            if idx >= 0 and combo.currentIndex() != idx:
+                combo.blockSignals(True)
+                combo.setCurrentIndex(idx)
+                combo.blockSignals(False)
+        self._refresh_theme()
+
+    def _on_width_combo_changed(self, index: int) -> None:
+        val = self.width_combo.itemData(index)
+        if isinstance(val, int):
+            self.set_column_width(val)
+
+    def show_metadata_dialog(self) -> None:
+        """Open the Cover & Metadata dialog for the currently loaded EPUB."""
+        model = getattr(self, "model", None)
+        if model is None:
+            return
+        dlg = EpubMetadataDialog(model, parent=self)
+        try:
+            dlg.exec()
+        finally:
+            _safe_delete_later(dlg)
+
+    def _on_search_query_changed(self, text: str) -> None:
+        if self._searcher is not None:
+            self._searcher.reset()
+        lbl = getattr(self, "search_count_lbl", None)
+        if lbl is not None and not text.strip():
+            lbl.setText("")
+
+    def show_search_bar(self) -> None:
+        if hasattr(self, "search_input"):
+            self.search_input.setFocus()
+            self.search_input.selectAll()
+
+    def find_next(self) -> None:
+        self._find_next()
+
+    def find_prev(self) -> None:
+        self._find_prev()
+
+    def zoom_in(self) -> None:
+        self._adjust_font(2)
+
+    def zoom_out(self) -> None:
+        self._adjust_font(-2)
+
+    def reset_zoom(self) -> None:
+        self._font_size_pt = 16
+        self._refresh_theme()
+
+    def _adjust_font(self, delta: int) -> None:
+        self._font_size_pt = max(10, min(28, self._font_size_pt + delta))
+        self._refresh_theme()
+
+    def _find_next(self) -> None:
+        """Overridden by concrete readers."""
+
+    def _find_prev(self) -> None:
+        """Overridden by concrete readers."""
 
     def _init_error_banner(self, layout: QVBoxLayout) -> None:
         self.error_banner = QFrame(self)
@@ -392,10 +757,20 @@ class _EpubReaderBase(BaseViewerPanel):
         self.bind_theme(self._on_app_theme_changed)
 
     def _on_app_theme_changed(self, _theme: str = "") -> None:
-        self._set_dark_mode(_app_is_dark())
+        if getattr(self, "_theme_mode", "system") == "system":
+            self._set_dark_mode(_app_is_dark())
 
     def _set_dark_mode(self, dark: bool) -> None:
         self._dark_mode = dark
+        if getattr(self, "_theme_mode", "system") != "system":
+            self._theme_mode = "dark" if dark else "light"
+            combo = getattr(self, "theme_combo", None)
+            if combo is not None:
+                idx = combo.findData(self._theme_mode)
+                if idx >= 0:
+                    combo.blockSignals(True)
+                    combo.setCurrentIndex(idx)
+                    combo.blockSignals(False)
         button = getattr(self, "theme_btn", None)
         if button is not None:
             button.blockSignals(True)
@@ -405,7 +780,7 @@ class _EpubReaderBase(BaseViewerPanel):
         self._refresh_theme()
 
     def _refresh_theme(self) -> None:
-        """Re-render with the current ``_dark_mode`` (overridden per reader)."""
+        """Re-render with the current theme and typography (overridden per reader)."""
 
     def _populate_toc(self, entries: list[TocEntry], parent_item: QStandardItem) -> None:
         for entry in entries:
@@ -417,17 +792,41 @@ class _EpubReaderBase(BaseViewerPanel):
                 self._populate_toc(entry.children, item)
 
     def retranslate_ui(self) -> None:
-        """Re-apply localized tooltips and search placeholder."""
+        """Re-apply localized tooltips, combo labels, and search placeholder."""
         for name, text in (
             ("prev_btn", tr("Previous chapter")),
             ("next_btn", tr("Next chapter")),
             ("zoom_out_btn", tr("Decrease font size")),
             ("zoom_in_btn", tr("Increase font size")),
             ("theme_btn", tr("Toggle night mode")),
+            ("theme_combo", tr("Reader Theme")),
+            ("font_combo", tr("Font Family")),
+            ("line_height_combo", tr("Line Height")),
+            ("width_combo", tr("Reading Width")),
+            ("info_btn", tr("Book Cover & Metadata")),
+            ("search_prev_btn", tr("Previous Match")),
+            ("search_next_btn", tr("Next Match")),
         ):
             widget = getattr(self, name, None)
             if widget is not None:
                 widget.setToolTip(text)
+        if hasattr(self, "info_btn"):
+            self.info_btn.setText(tr("Info"))
+        if hasattr(self, "theme_combo") and self.theme_combo.count() >= 4:
+            self.theme_combo.setItemText(0, tr("Light"))
+            self.theme_combo.setItemText(1, tr("Sepia"))
+            self.theme_combo.setItemText(2, tr("Dark"))
+            self.theme_combo.setItemText(3, tr("Follow System"))
+        if hasattr(self, "font_combo") and self.font_combo.count() >= 4:
+            self.font_combo.setItemText(0, tr("System Font"))
+            self.font_combo.setItemText(1, tr("Serif"))
+            self.font_combo.setItemText(2, tr("Sans-Serif"))
+            self.font_combo.setItemText(3, tr("Monospace"))
+        if hasattr(self, "width_combo") and self.width_combo.count() >= 4:
+            self.width_combo.setItemText(0, tr("Narrow"))
+            self.width_combo.setItemText(1, tr("Medium"))
+            self.width_combo.setItemText(2, tr("Wide"))
+            self.width_combo.setItemText(3, tr("Full Width"))
         if hasattr(self, "search_input"):
             self.search_input.setPlaceholderText(tr("Search…"))
         if getattr(self, "_load_error", ""):
@@ -469,6 +868,7 @@ class EpubPanel(_EpubReaderBase):
         self._current_chapter_index: int = 0
         self._dark_mode: bool = False
         self._load_error: str = ""
+        self._init_reader_state()
         self._init_theme_sync()
         self._font_size_pt: int = 16
         self._pending_scroll_y: int = 0
@@ -491,51 +891,10 @@ class EpubPanel(_EpubReaderBase):
             return
 
         # ── Toolbar ──────────────────────────────────────────────────────────
-        self._toolbar = QWidget(self)
-        tb = QHBoxLayout(self._toolbar)
-        tb.setContentsMargins(*insets("xs"))
-        tb.setSpacing(space("xs"))
-
-        self.prev_btn = QPushButton("")
-        self.prev_btn.setIcon(lucide_icon("chevron-left", 16) or QIcon())
-        self.prev_btn.setToolTip(tr("Previous chapter"))
-        self.prev_btn.clicked.connect(self._nav_prev)
-
-        self.next_btn = QPushButton("")
-        self.next_btn.setIcon(lucide_icon("chevron-right", 16) or QIcon())
-        self.next_btn.setToolTip(tr("Next chapter"))
-        self.next_btn.clicked.connect(self._nav_next)
-
-        self.zoom_out_btn = QPushButton("A-")
-        self.zoom_out_btn.setToolTip(tr("Decrease font size"))
-        self.zoom_out_btn.clicked.connect(lambda: self._adjust_font(-2))
-
-        self.zoom_in_btn = QPushButton("A+")
-        self.zoom_in_btn.setToolTip(tr("Increase font size"))
-        self.zoom_in_btn.clicked.connect(lambda: self._adjust_font(2))
-
-        self.theme_btn = QPushButton("🌙")
-        self.theme_btn.setToolTip(tr("Toggle night mode"))
-        self.theme_btn.setCheckable(True)
-        self.theme_btn.setChecked(self._dark_mode)
-        self.theme_btn.setText("☀️" if self._dark_mode else "🌙")
-        self.theme_btn.clicked.connect(self._toggle_theme)
-
-        self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText(tr("Search…"))
-        self.search_input.setMaximumWidth(200)
-        self.search_input.returnPressed.connect(self._find_next)
-
-        tb.addWidget(self.prev_btn)
-        tb.addWidget(self.next_btn)
-        tb.addSpacing(8)
-        tb.addWidget(self.zoom_out_btn)
-        tb.addWidget(self.zoom_in_btn)
-        tb.addWidget(self.theme_btn)
-        tb.addStretch()
-        tb.addWidget(self.search_input)
-
-        self._main_layout.addWidget(self._toolbar)
+        self._searcher = EpubBookSearcher(self.model)
+        self._main_layout.addWidget(
+            self._build_reader_toolbar(on_prev=self._nav_prev, on_next=self._nav_next)
+        )
         self._init_error_banner(self._main_layout)
         self._toolbar_overflow = OverflowController(self._toolbar)
 
@@ -646,6 +1005,9 @@ class EpubPanel(_EpubReaderBase):
             self._show_load_error(exc)
             return
         self._hide_load_error()
+        if self._searcher is not None:
+            self._searcher.reset()
+        self.search_count_lbl.setText("")
 
         # Each profile is isolated per book so that resources don't bleed
         # across files opened in the same session.
@@ -766,37 +1128,33 @@ class EpubPanel(_EpubReaderBase):
     # -----------------------------------------------------------------------
 
     def _apply_styles(self, ok: bool) -> None:
-        """Inject font-size, dark-mode CSS, and scroll-restore after page load.
+        """Inject reader theme, typography CSS, and scroll-restore after page load.
 
         Connected to ``QWebEngineView.loadFinished``.
         """
         if not ok:
             return
 
+        palette = self._current_palette()
+        css = build_epub_reader_css(
+            palette,
+            font_size_pt=self._font_size_pt,
+            font_css=self._current_font_css(),
+            line_height=self._line_height,
+            max_width_px=self._column_width_px,
+        )
+        escaped_css = css.replace("\\", "\\\\").replace("'", "\\'")
         js_parts: list[str] = [
-            f"document.body.style.fontSize = '{self._font_size_pt}pt';"
+            "(function(){"
+            "  var s = document.getElementById('atb-epub-reader-style');"
+            "  if (!s) {"
+            "    s = document.createElement('style');"
+            "    s.id = 'atb-epub-reader-style';"
+            "    document.head.appendChild(s);"
+            "  }"
+            f"  s.textContent = '{escaped_css}';"
+            "})()"
         ]
-
-        if self._dark_mode:
-            js_parts.append(
-                "(function(){"
-                "  var s = document.getElementById('atb-epub-dark-style');"
-                "  if (!s) {"
-                "    s = document.createElement('style');"
-                "    s.id = 'atb-epub-dark-style';"
-                "    document.head.appendChild(s);"
-                "  }"
-                "  s.innerHTML = 'body { background-color: #1e1e1e !important;"
-                " color: #d4d4d4 !important; } a { color: #9cdcfe !important; }';"
-                "})()"
-            )
-        else:
-            js_parts.append(
-                "(function(){"
-                "  var s = document.getElementById('atb-epub-dark-style');"
-                "  if (s && s.parentNode) { s.parentNode.removeChild(s); }"
-                "})()"
-            )
 
         if self._pending_scroll_y > 0:
             js_parts.append(f"window.scrollTo(0, {self._pending_scroll_y});")
@@ -806,6 +1164,11 @@ class EpubPanel(_EpubReaderBase):
             self._pending_scroll_percent = 0.0
 
         self.web_view.page().runJavaScript(" ".join(js_parts))
+        if self._pending_search_query:
+            q = self._pending_search_query
+            self._pending_search_query = ""
+            self.web_view.findText(q)
+        self.chapter_loaded.emit(self._current_chapter_index)
 
     def _adjust_font(self, delta: int) -> None:
         """Change font size by *delta* pt, clamped to [10, 28]."""
@@ -814,21 +1177,42 @@ class EpubPanel(_EpubReaderBase):
 
     def _toggle_theme(self) -> None:
         """Toggle between light and dark reading mode."""
-        self._set_dark_mode(self.theme_btn.isChecked())
+        self.set_reader_theme("dark" if self.theme_btn.isChecked() else "light")
 
     def _refresh_theme(self) -> None:
-        # Reload the current chapter while preserving scroll position.
-        if self._is_loaded and self.model.spine:
-            self._load_chapter(self._current_chapter_index, scroll_y=self._current_scroll_y)
+        if self._is_loaded and self.model.spine and hasattr(self, "web_view") and self.web_view.page():
+            self._apply_styles(True)
 
     # -----------------------------------------------------------------------
-    # Search
+    # Cross-chapter search
     # -----------------------------------------------------------------------
+
+    def _step_search(self, *, forward: bool) -> None:
+        text = self.search_input.text().strip()
+        if not text:
+            self.search_count_lbl.setText("")
+            return
+        if not self.model.spine or self._searcher is None:
+            self.web_view.findText(text)
+            return
+        match = self._searcher.step(text, forward=forward)
+        total = len(self._searcher.matches)
+        if match is None:
+            self.search_count_lbl.setText(tr("No matches"))
+            return
+        idx = self._searcher.current_index + 1
+        self.search_count_lbl.setText(f"{idx}/{total}")
+        if match.chapter_index != self._current_chapter_index:
+            self._pending_search_query = text
+            self._load_chapter(match.chapter_index)
+        else:
+            self.web_view.findText(text)
 
     def _find_next(self) -> None:
-        text = self.search_input.text()
-        if text:
-            self.web_view.findText(text)
+        self._step_search(forward=True)
+
+    def _find_prev(self) -> None:
+        self._step_search(forward=False)
 
     def _on_page_jumped(self, value: int) -> None:
         """Called when slider or spinbox is used to jump to an estimated page."""
@@ -921,59 +1305,31 @@ class SimpleEpubPanel(_EpubReaderBase):
         self._current_chapter_index: int = -1
         self._pending_scroll_value: int = 0
         self._pending_scroll_percent: float = 0.0
+        self._pending_fragment: str = ""
         self._current_page: int = 1
         self._font_size_pt: int = 16
         self._dark_mode: bool = False
         self._load_error: str = ""
+        self._current_raw_html: str = ""
+        self._chapter_generation: int = 0
+        self._chapter_jobs: dict[int, Any] = {}
+        self.async_chapter_load: bool = True
+        self._init_reader_state()
         self._init_theme_sync()
-        
+
         if not EBOOK_AVAILABLE:
             lbl = QLabel(tr("Ebook support is not installed.\nInstall with: pip install ebooklib"))
             lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self._main_layout.addWidget(lbl)
             return
-            
+
         self.model = _EpubModel()
-        
+        self._searcher = EpubBookSearcher(self.model)
+
         # Build Toolbar
-        self._toolbar = QWidget()
-        tb = QHBoxLayout(self._toolbar)
-        tb.setContentsMargins(*insets("xs"))
-        tb.setSpacing(space("xs"))
-        self.prev_btn = QPushButton("")
-        self.prev_btn.setIcon(lucide_icon("chevron-left", 16) or QIcon())
-        self.prev_btn.setToolTip(tr("Previous chapter"))
-        self.prev_btn.clicked.connect(self._prev_chapter)
-        self.next_btn = QPushButton("")
-        self.next_btn.setIcon(lucide_icon("chevron-right", 16) or QIcon())
-        self.next_btn.setToolTip(tr("Next chapter"))
-        self.next_btn.clicked.connect(self._next_chapter)
-        self.zoom_out_btn = QPushButton("A-")
-        self.zoom_out_btn.setToolTip(tr("Decrease font size"))
-        self.zoom_out_btn.clicked.connect(lambda: self._adjust_font(-2))
-        self.zoom_in_btn = QPushButton("A+")
-        self.zoom_in_btn.setToolTip(tr("Increase font size"))
-        self.zoom_in_btn.clicked.connect(lambda: self._adjust_font(2))
-        self.theme_btn = QPushButton("🌙")
-        self.theme_btn.setToolTip(tr("Toggle night mode"))
-        self.theme_btn.setCheckable(True)
-        self.theme_btn.setChecked(self._dark_mode)
-        self.theme_btn.setText("☀️" if self._dark_mode else "🌙")
-        self.theme_btn.clicked.connect(self._toggle_theme)
-        self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText(tr("Search…"))
-        self.search_input.setMaximumWidth(200)
-        self.search_input.returnPressed.connect(self._find_next)
-        
-        tb.addWidget(self.prev_btn)
-        tb.addWidget(self.next_btn)
-        tb.addSpacing(8)
-        tb.addWidget(self.zoom_out_btn)
-        tb.addWidget(self.zoom_in_btn)
-        tb.addWidget(self.theme_btn)
-        tb.addStretch()
-        tb.addWidget(self.search_input)
-        self._main_layout.addWidget(self._toolbar)
+        self._main_layout.addWidget(
+            self._build_reader_toolbar(on_prev=self._prev_chapter, on_next=self._next_chapter)
+        )
         self._init_error_banner(self._main_layout)
         self._toolbar_overflow = OverflowController(self._toolbar)
         
@@ -1069,6 +1425,9 @@ class SimpleEpubPanel(_EpubReaderBase):
             self._show_load_error(exc)
             return
         self._hide_load_error()
+        if self._searcher is not None:
+            self._searcher.reset()
+        self.search_count_lbl.setText("")
 
         self._populate_toc(self.model.toc, self.toc_model.invisibleRootItem())
 
@@ -1146,83 +1505,196 @@ class SimpleEpubPanel(_EpubReaderBase):
         self.page_slider.blockSignals(False)
         self.page_spinbox.blockSignals(False)
 
-    def _load_chapter(self, index: int, scroll_value: int = 0, full_href: str | None = None, scroll_percent: float = 0.0) -> None:
+    def _load_chapter(
+        self,
+        index: int,
+        scroll_value: int = 0,
+        full_href: str | None = None,
+        scroll_percent: float = 0.0,
+        *,
+        async_load: Optional[bool] = None,
+    ) -> None:
         if not (0 <= index < len(self.model.spine)):
             return
-            
+
+        self._chapter_generation += 1
+        gen = self._chapter_generation
         self._current_chapter_index = index
         self._pending_scroll_value = scroll_value
+        self._pending_scroll_percent = scroll_percent
+        self._pending_fragment = QUrl(full_href).fragment() if full_href and QUrl(full_href).hasFragment() else ""
         self._current_page = self.model.chapter_to_page(index, scroll_percent)
-        
+
         chapter = self.model.spine[index]
-        html_content = chapter.content_html.decode('utf-8', errors='replace')
-        
-        import re
-        html_content = re.sub(r'\bcolor\s*=\s*["\'][^"\']*["\']', '', html_content, flags=re.IGNORECASE)
-        html_content = re.sub(r'\bbgcolor\s*=\s*["\'][^"\']*["\']', '', html_content, flags=re.IGNORECASE)
-        
-        def strip_style_colors(match: re.Match) -> str:
-            style_content = match.group(2)
-            style_content = re.sub(r'\bbackground-color\s*:[^;]+;?', '', style_content, flags=re.IGNORECASE)
-            style_content = re.sub(r'\bcolor\s*:[^;]+;?', '', style_content, flags=re.IGNORECASE)
-            return f'{match.group(1)}{style_content}{match.group(3)}'
-            
-        html_content = re.sub(r'(style\s*=\s*(["\']))(.*?)(\2)', strip_style_colors, html_content, flags=re.IGNORECASE | re.DOTALL)
-        
         # Base URL first: setHtml() resolves relative <img>/<link> against it.
         self.text_browser.base_href = resolve_epub_href(chapter.href)[0]
         self.text_browser.document().setBaseUrl(QUrl(f"epub:///{self.text_browser.base_href}"))
-        self.text_browser.setHtml(html_content)
-        self._apply_styles()
-        
+
+        use_async = (
+            async_load
+            if async_load is not None
+            else (self.async_chapter_load and not chapter.is_loaded)
+        )
+        if use_async:
+            self.text_browser.setPlainText(tr("Loading chapter…"))
+            runnable = ChapterLoadRunnable(gen, index, lambda ch=chapter: ch.content_html)
+            runnable.signals.loaded.connect(
+                self._on_chapter_loaded, Qt.ConnectionType.QueuedConnection
+            )
+            self._chapter_jobs[gen] = runnable.signals
+            QThreadPool.globalInstance().start(runnable)
+            self._update_status()
+            return
+
+        html_content = chapter.content_html.decode("utf-8", errors="replace")
+        self._render_chapter_html(index, html_content)
+
+    def _on_chapter_loaded(
+        self,
+        generation: int,
+        index: int,
+        html_text: object,
+        error: object,
+    ) -> None:
+        self._chapter_jobs.pop(generation, None)
+        if generation != self._chapter_generation or not self._is_loaded:
+            return
+        if error is not None or not isinstance(html_text, str):
+            self._show_load_error(RuntimeError(str(error or tr("Unable to load chapter."))))
+            return
+        self._render_chapter_html(index, html_text)
+
+    def _render_chapter_html(self, index: int, html_content: str) -> None:
+        self._current_raw_html = html_content
+        palette = self._current_palette()
+        wrapped = wrap_simple_chapter_html(
+            html_content,
+            palette,
+            font_size_pt=self._font_size_pt,
+            font_css=self._current_font_css(),
+            line_height=self._line_height,
+            max_width_px=self._column_width_px,
+        )
+        self.text_browser.setHtml(wrapped)
+        self._apply_styles(rerender=False)
+
         # Handle scrolling
         sb = self.text_browser.verticalScrollBar()
         if self._pending_scroll_value > 0:
             sb.setValue(self._pending_scroll_value)
             self._pending_scroll_value = 0
-        elif scroll_percent > 0:
-            sb.setValue(int(sb.maximum() * scroll_percent))
-            
-        if full_href:
-            url = QUrl(full_href)
-            if url.hasFragment():
-                self.text_browser.scrollToAnchor(url.fragment())
+        elif self._pending_scroll_percent > 0:
+            sb.setValue(int(sb.maximum() * self._pending_scroll_percent))
+            self._pending_scroll_percent = 0.0
+
+        if self._pending_fragment:
+            frag = self._pending_fragment
+            self._pending_fragment = ""
+            self.text_browser.scrollToAnchor(frag)
+
+        if self._pending_search_query:
+            q = self._pending_search_query
+            occ = self._pending_search_occurrence
+            self._pending_search_query = ""
+            self._pending_search_occurrence = -1
+            self._highlight_search_occurrence(q, occ)
 
         self._update_status()
+        self.chapter_loaded.emit(index)
 
     # Extras
-    def _apply_styles(self) -> None:
+    def _apply_styles(self, *, rerender: bool = True) -> None:
         doc = self.text_browser.document()
         font = doc.defaultFont()
         font.setPointSize(self._font_size_pt)
         doc.setDefaultFont(font)
-        
-        if self._dark_mode:
-            self.text_browser.setStyleSheet("background-color: #1e1e1e; color: #d4d4d4;")
+
+        palette = self._current_palette()
+        # Apply horizontal padding when a narrow/medium/wide column max-width is selected
+        vp_w = self.text_browser.viewport().width() if self.text_browser.viewport() else 0
+        if self._column_width_px > 0 and vp_w > self._column_width_px + 32:
+            h_pad = max(16, (vp_w - self._column_width_px) // 2)
         else:
-            self.text_browser.setStyleSheet("background-color: #ffffff; color: #000000;")
+            h_pad = 16
+        self.text_browser.setStyleSheet(
+            f"background-color: {palette.bg}; color: {palette.fg}; "
+            f"padding-left: {h_pad}px; padding-right: {h_pad}px;"
+        )
+        if rerender and self._current_raw_html:
+            sb = self.text_browser.verticalScrollBar()
+            prev_scroll = sb.value()
+            wrapped = wrap_simple_chapter_html(
+                self._current_raw_html,
+                palette,
+                font_size_pt=self._font_size_pt,
+                font_css=self._current_font_css(),
+                line_height=self._line_height,
+                max_width_px=self._column_width_px,
+            )
+            self.text_browser.setHtml(wrapped)
+            sb.setValue(prev_scroll)
 
     def _adjust_font(self, delta: int) -> None:
         self._font_size_pt = max(10, min(28, self._font_size_pt + delta))
         self._apply_styles()
 
     def _toggle_theme(self) -> None:
-        self._set_dark_mode(self.theme_btn.isChecked())
+        self.set_reader_theme("dark" if self.theme_btn.isChecked() else "light")
 
     def _refresh_theme(self) -> None:
         if hasattr(self, "text_browser"):
             self._apply_styles()
 
-    def _find_next(self) -> None:
-        text = self.search_input.text()
-        if text:
-            found = self.text_browser.find(text)
+    def _highlight_search_occurrence(self, query: str, occurrence_in_chapter: int) -> bool:
+        cursor = self.text_browser.textCursor()
+        cursor.movePosition(QTextCursor.MoveOperation.Start)
+        self.text_browser.setTextCursor(cursor)
+        found = False
+        steps = max(1, occurrence_in_chapter + 1)
+        for _ in range(steps):
+            found = self.text_browser.find(query)
             if not found:
-                from PySide6.QtGui import QTextCursor
+                break
+        return found
+
+    def _step_search(self, *, forward: bool) -> None:
+        text = self.search_input.text()
+        if not text:
+            self.search_count_lbl.setText("")
+            return
+        if not self.model.spine or self._searcher is None:
+            flags = QTextDocument.FindFlag(0) if forward else QTextDocument.FindFlag.FindBackward
+            found = self.text_browser.find(text) if forward else self.text_browser.find(text, flags)
+            if not found:
                 cursor = self.text_browser.textCursor()
-                cursor.movePosition(QTextCursor.MoveOperation.Start)
+                op = QTextCursor.MoveOperation.Start if forward else QTextCursor.MoveOperation.End
+                cursor.movePosition(op)
                 self.text_browser.setTextCursor(cursor)
-                self.text_browser.find(text)
+                if forward:
+                    self.text_browser.find(text)
+                else:
+                    self.text_browser.find(text, flags)
+            return
+
+        match = self._searcher.step(text, forward=forward)
+        total = len(self._searcher.matches)
+        if match is None:
+            self.search_count_lbl.setText(tr("No matches"))
+            return
+        idx = self._searcher.current_index + 1
+        self.search_count_lbl.setText(f"{idx}/{total}")
+        if match.chapter_index != self._current_chapter_index:
+            self._pending_search_query = text
+            self._pending_search_occurrence = match.occurrence_in_chapter
+            self._load_chapter(match.chapter_index, async_load=False)
+        else:
+            self._highlight_search_occurrence(text, match.occurrence_in_chapter)
+
+    def _find_next(self) -> None:
+        self._step_search(forward=True)
+
+    def _find_prev(self) -> None:
+        self._step_search(forward=False)
 
     def _get_progress_key(self) -> str:
         return f"epub_progress_{hashlib.sha256(self.filepath.encode('utf-8')).hexdigest()}"
@@ -1237,6 +1709,9 @@ class SimpleEpubPanel(_EpubReaderBase):
             self._pending_scroll_value = int(saved.get("scroll_y", saved.get("scroll_value", 0)))
 
     def cleanup(self) -> None:
+        self._chapter_generation += 1
+        self._chapter_jobs.clear()
+        self._current_raw_html = ""
         if not self._is_loaded or not EBOOK_AVAILABLE:
             super().cleanup()
             return

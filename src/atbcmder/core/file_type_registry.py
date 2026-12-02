@@ -121,9 +121,9 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.MEDIA: AUDIO_EXTENSIONS | VIDEO_EXTENSIONS,
     PanelId.PDF: frozenset({".pdf"}),
     PanelId.EPUB: frozenset({".epub"}),
-    PanelId.DOCUMENT: frozenset({".docx", ".doc", ".rtf", ".odt"}),
-    PanelId.SPREADSHEET: frozenset({".csv", ".tsv", ".xlsx", ".xls"}),
-    PanelId.PRESENTATION: frozenset({".pptx", ".ppt"}),
+    PanelId.DOCUMENT: frozenset({".docx", ".doc", ".rtf", ".odt", ".pages"}),
+    PanelId.SPREADSHEET: frozenset({".csv", ".tsv", ".xlsx", ".xls", ".xlsm", ".ods", ".numbers"}),
+    PanelId.PRESENTATION: frozenset({".pptx", ".ppt", ".odp", ".key"}),
     PanelId.MARKDOWN: frozenset({".md", ".markdown"}),
     PanelId.DATA: frozenset({".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist"}),
     PanelId.SQLITE: frozenset({".sqlite", ".sqlite3", ".db"}),
@@ -187,7 +187,7 @@ KNOWN_BINARY_EXTENSIONS: frozenset[str] = frozenset({
     ".iso", ".img", ".vdi", ".vmdk", ".qcow2",
     ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyc", ".pyd",
     ".zst", ".lz4", ".cab", ".cpio",
-    ".pages", ".numbers", ".key", ".vsd", ".sketch", ".ai", ".blend", ".max", ".3ds",
+    ".vsd", ".sketch", ".ai", ".blend", ".max", ".3ds",
     ".eot",
 })
 

@@ -210,3 +210,158 @@ def test_document_footer_controls_centered(qapp: QApplication) -> None:
         assert abs(cx - expected) <= 1
 
 
+def _sample_jpg_bytes() -> bytes:
+    from PySide6.QtCore import QBuffer, QByteArray, QIODevice
+    from PySide6.QtGui import QImage
+
+    img = QImage(32, 24, QImage.Format.Format_RGB32)
+    img.fill(0x3388CC)
+    ba = QByteArray()
+    buf = QBuffer(ba)
+    buf.open(QIODevice.OpenModeFlag.WriteOnly)
+    img.save(buf, "JPG")
+    return bytes(ba.data())
+
+
+def test_docx_merged_cells_footnotes_heading_outline_and_async_load(tmp_path, qtbot) -> None:
+    """Verify DOCX gridSpan/vMerge tables, footnotes.xml, heading outline, and async parsing."""
+    import zipfile
+    import docx
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    doc_path = tmp_path / "complex.docx"
+    doc = docx.Document()
+    doc.add_heading("Main Document Title", level=0)
+    doc.add_heading("Chapter One", level=1)
+    doc.add_heading("Subsection 1.1", level=2)
+
+    p = doc.add_paragraph("Claim with footnote")
+    r = p.add_run()
+    fn_ref = OxmlElement("w:footnoteReference")
+    fn_ref.set(qn("w:id"), "1")
+    r._r.append(fn_ref)
+
+    # Table with both horizontal merge (gridSpan) and vertical merge (vMerge)
+    tbl = doc.add_table(rows=3, cols=3)
+    tbl.cell(0, 0).merge(tbl.cell(0, 1))
+    tbl.cell(0, 0).text = "Merged Header"
+    tbl.cell(0, 2).text = "Col C"
+    tbl.cell(1, 0).merge(tbl.cell(2, 0))
+    tbl.cell(1, 0).text = "Vertical Span"
+    tbl.cell(1, 1).text = "R1C1"
+    tbl.cell(1, 2).text = "R1C2"
+    tbl.cell(2, 1).text = "R2C1"
+    tbl.cell(2, 2).text = "R2C2"
+    doc.save(str(doc_path))
+
+    # Inject word/footnotes.xml and relationship into the saved DOCX ZIP
+    footnotes_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        '<w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>'
+        '<w:footnote w:id="1"><w:p><w:r><w:t>Verified footnote citation text.</w:t></w:r></w:p></w:footnote>'
+        '</w:footnotes>'
+    )
+    patched_path = tmp_path / "complex_with_fn.docx"
+    with zipfile.ZipFile(doc_path, "r") as zin, zipfile.ZipFile(patched_path, "w") as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "word/_rels/document.xml.rels":
+                xml_str = data.decode("utf-8")
+                rel_tag = (
+                    '<Relationship Id="rIdFn99" '
+                    'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" '
+                    'Target="footnotes.xml"/>'
+                )
+                data = xml_str.replace("</Relationships>", rel_tag + "</Relationships>").encode("utf-8")
+            elif item.filename == "[Content_Types].xml":
+                xml_str = data.decode("utf-8")
+                ov = (
+                    '<Override PartName="/word/footnotes.xml" '
+                    'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/>'
+                )
+                data = xml_str.replace("</Types>", ov + "</Types>").encode("utf-8")
+            zout.writestr(item, data)
+        zout.writestr("word/footnotes.xml", footnotes_xml)
+
+    panel = DocumentPanel()
+    qtbot.addWidget(panel)
+    panel.show()
+
+    # Load asynchronously via QRunnable on QThreadPool
+    panel.load(str(patched_path), async_load=True)
+    qtbot.waitUntil(lambda: "Verified footnote citation text." in panel.browser.toPlainText(), timeout=4000)
+
+    joined_html = "".join(panel._last_pages)
+    assert 'colspan="2"' in joined_html
+    assert 'rowspan="2"' in joined_html
+    assert 'href="#fn_1"' in joined_html
+    assert "Verified footnote citation text." in joined_html
+
+    # Heading outline sidebar populated with H1-H3 headings
+    assert panel.outline_list.count() == 3
+    assert "Main Document Title" in panel.outline_list.item(0).text()
+    assert "Chapter One" in panel.outline_list.item(1).text()
+    assert "Subsection 1.1" in panel.outline_list.item(2).text()
+
+    panel.outline_btn.setChecked(True)
+    panel._toggle_outline_sidebar()
+    assert not panel.outline_list.isHidden()
+    panel._on_outline_item_clicked(panel.outline_list.item(2))
+
+    panel.retranslate_ui()
+    panel.cleanup()
+
+
+def test_pages_iwork_zip_bundle_and_qlmanage_fallback(tmp_path, qtbot, monkeypatch) -> None:
+    """Verify .pages ZIP archive & macOS bundle previews, temp cleanup, and qlmanage fallback."""
+    import zipfile
+    from atbcmder.ui.universal_viewer import document_panel as dp_mod
+
+    jpg_bytes = _sample_jpg_bytes()
+
+    # 1. Single-file ZIP .pages archive
+    zip_pages = tmp_path / "letter.pages"
+    with zipfile.ZipFile(zip_pages, "w") as zf:
+        zf.writestr("QuickLook/Preview.jpg", jpg_bytes)
+
+    panel = DocumentPanel()
+    qtbot.addWidget(panel)
+    panel.load(str(zip_pages))
+    assert panel.content_stack.currentWidget() is panel.ql_preview
+    temp_dirs = list(panel.ql_preview._temp_dirs)
+    assert len(temp_dirs) == 1 and os.path.isdir(temp_dirs[0])
+
+    # Cleanup removes temp directory cleanly
+    panel.cleanup()
+    assert not os.path.exists(temp_dirs[0])
+
+    # 2. macOS package directory .pages bundle
+    bundle_pages = tmp_path / "report_bundle.pages"
+    ql_dir = bundle_pages / "QuickLook"
+    ql_dir.mkdir(parents=True)
+    (ql_dir / "Thumbnail.jpg").write_bytes(jpg_bytes)
+
+    panel.load(str(bundle_pages))
+    assert panel.content_stack.currentWidget() is panel.ql_preview
+    bundle_temps = list(panel.ql_preview._temp_dirs)
+    assert len(bundle_temps) == 1 and os.path.isdir(bundle_temps[0])
+    panel.cleanup()
+    assert not os.path.exists(bundle_temps[0])
+
+    # 3. Optional qlmanage fallback when unavailable
+    import docx
+    docx_file = tmp_path / "fallback.docx"
+    d = docx.Document()
+    d.add_paragraph("Fallback content")
+    d.save(str(docx_file))
+    panel.load(str(docx_file))
+    monkeypatch.setattr(dp_mod, "is_qlmanage_available", lambda: False)
+    panel.toggle_quicklook_preview(True)
+    assert panel.content_stack.currentWidget() is panel.browser
+    assert not panel.quicklook_btn.isChecked()
+    assert not panel.error_banner.isHidden()
+    panel.cleanup()
+
+

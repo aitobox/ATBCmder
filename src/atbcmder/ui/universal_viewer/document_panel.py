@@ -13,27 +13,39 @@ import sys
 import zipfile
 from typing import BinaryIO, Optional
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRunnable, QThreadPool, QTimer, Qt, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QRunnable, QThreadPool, QTimer, Qt, QUrl, Signal
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QListWidget,
+    QListWidgetItem,
+    QPushButton,
+    QSplitter,
+    QStackedWidget,
     QTextBrowser,
     QVBoxLayout,
     QWidget,
 )
-from PySide6.QtGui import QKeySequence, QPalette, QShortcut
+from PySide6.QtGui import QDesktopServices, QKeySequence, QPalette, QShortcut
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.qt_utils import safe_disconnect
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .footer_bar import CenteredFooterBar
+from .iwork_quicklook import (
+    QlmanageRunnable,
+    QuickLookPreviewWidget,
+    cleanup_temp_dir,
+    extract_iwork_preview,
+    is_qlmanage_available,
+)
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
-from .docx_render import DocxRenderer
-from atbcmder.core.theme_metrics import font_px, insets
+from .docx_render import DocxRenderer, extract_and_anchor_headings
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
 
@@ -262,15 +274,45 @@ def _open_regular_binary(filepath: str) -> BinaryIO:
         raise
 
 
-class DocumentPanel(BaseViewerPanel):
-    """Rich document viewing panel for Word (.docx, .doc), RTF, and ODT."""
+class _DocxParseSignals(QObject):
+    #: (generation, filepath, pages_or_None, total_words, error_or_None)
+    finished = Signal(int, str, object, int, object)
 
-    # Full XML/document parsing runs on the GUI thread; larger files open in TextPanel.
+
+class _DocxParseRunnable(QRunnable):
+    """Parse a DOCX document on a background thread pool worker."""
+
+    def __init__(self, filepath: str, max_image_width: int, generation: int) -> None:
+        super().__init__()
+        self.setAutoDelete(True)
+        self.signals = _DocxParseSignals()
+        self._filepath = filepath
+        self._max_image_width = max_image_width
+        self._generation = generation
+
+    def run(self) -> None:
+        try:
+            import docx
+            with _open_regular_binary(self._filepath) as fh:
+                doc = docx.Document(fh)
+            pages, total_words = DocxRenderer(doc, max_image_width=self._max_image_width).render()
+            self.signals.finished.emit(self._generation, self._filepath, pages, total_words, None)
+        except Exception as exc:
+            self.signals.finished.emit(self._generation, self._filepath, None, 0, str(exc))
+
+
+class DocumentPanel(BaseViewerPanel):
+    """Rich document viewing panel for Word (.docx, .doc), RTF, ODT, and Apple Pages (.pages)."""
+
     MAX_RENDER_SIZE: int = 10 * 1024 * 1024
-    SUPPORTED_EXTENSIONS = frozenset({".docx", ".doc", ".rtf", ".odt"})
+    ASYNC_PARSE_THRESHOLD: int = 128 * 1024
+    SUPPORTED_EXTENSIONS = frozenset({".docx", ".doc", ".rtf", ".odt", ".pages"})
     REQUIRED_PACKAGES = ["python-docx"]
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.EDIT_HANDOFF
+
+    #: Emitted when document parsing/rendering finishes (sync or async).
+    document_loaded = Signal()
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -278,10 +320,16 @@ class DocumentPanel(BaseViewerPanel):
         self._current_page: int = 1
         self._total_pages: int = 1
         self._page_start_blocks: list[int] = []
+        self._headings: list[tuple[int, str, str]] = []
         self._is_jumping: bool = False
         self._textutil_generation: int = 0
-        # Keep the signal objects of running conversions alive until they report.
+        self._parse_generation: int = 0
+        self._ql_generation: int = 0
+        self.async_parse_threshold: int = self.ASYNC_PARSE_THRESHOLD
+        # Keep signal objects of running workers alive until they report.
         self._textutil_jobs: dict[int, QObject] = {}
+        self._parse_jobs: dict[int, QObject] = {}
+        self._ql_jobs: dict[int, QObject] = {}
         self._last_pages: list[str] = []
         self._last_total_words: int = 0
         self._updating_theme: bool = False
@@ -294,6 +342,30 @@ class DocumentPanel(BaseViewerPanel):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
+
+        # 0. Compact toolbar (Outline toggle + optional QuickLook high-fidelity toggle)
+        self.toolbar_widget = QWidget(self)
+        tb_layout = QHBoxLayout(self.toolbar_widget)
+        tb_layout.setContentsMargins(*insets("sm", "xs"))
+        tb_layout.setSpacing(space("xs"))
+
+        self.outline_btn = QPushButton(tr("Outline"), self.toolbar_widget)
+        self.outline_btn.setCheckable(True)
+        self.outline_btn.setChecked(False)
+        self.outline_btn.setToolTip(tr("Toggle Heading Outline Sidebar"))
+        self.outline_btn.clicked.connect(self._toggle_outline_sidebar)
+        tb_layout.addWidget(self.outline_btn)
+
+        self.quicklook_btn = QPushButton(tr("QuickLook"), self.toolbar_widget)
+        self.quicklook_btn.setCheckable(True)
+        self.quicklook_btn.setChecked(False)
+        self.quicklook_btn.setToolTip(tr("Toggle macOS QuickLook High-Fidelity Preview"))
+        self.quicklook_btn.clicked.connect(self._on_quicklook_toggled)
+        self.quicklook_btn.hide()
+        tb_layout.addWidget(self.quicklook_btn)
+
+        tb_layout.addStretch()
+        layout.addWidget(self.toolbar_widget)
 
         # 1. Error / Warning banner
         self.error_banner = QFrame(self)
@@ -310,12 +382,33 @@ class DocumentPanel(BaseViewerPanel):
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
-        # 2. Main rich text browser
-        self.browser = QTextBrowser(self)
-        self.browser.setOpenExternalLinks(True)
+        # 2. Main splitter: Heading Outline sidebar | Content stack (Browser / QuickLook)
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+
+        self.outline_list = QListWidget(self.splitter)
+        self.outline_list.setObjectName("DocumentOutlineList")
+        self.outline_list.setMinimumWidth(140)
+        self.outline_list.setMaximumWidth(280)
+        self.outline_list.itemClicked.connect(self._on_outline_item_clicked)
+        self.outline_list.hide()
+
+        self.content_stack = QStackedWidget(self.splitter)
+
+        self.browser = QTextBrowser(self.content_stack)
+        self.browser.setOpenLinks(False)
+        self.browser.anchorClicked.connect(self._on_anchor_clicked)
         self.browser.installEventFilter(self)
         self.browser.verticalScrollBar().valueChanged.connect(self._on_scroll)
-        layout.addWidget(self.browser)
+        self.content_stack.addWidget(self.browser)
+
+        self.ql_preview = QuickLookPreviewWidget(self.content_stack)
+        self.content_stack.addWidget(self.ql_preview)
+
+        self.splitter.addWidget(self.outline_list)
+        self.splitter.addWidget(self.content_stack)
+        self.splitter.setStretchFactor(0, 0)
+        self.splitter.setStretchFactor(1, 1)
+        layout.addWidget(self.splitter, stretch=1)
 
         # 3. Search Bar
         self.search_bar = ViewerSearchBar(self)
@@ -482,13 +575,121 @@ class DocumentPanel(BaseViewerPanel):
         """Search *text* in the rendered content (counted, highlighted, wrapping)."""
         self._doc_search.search(text, forward)
 
-    def load(self, filepath: str) -> None:
-        """Load and display document content."""
+    def _on_anchor_clicked(self, url: QUrl) -> None:
+        """Handle in-document heading/footnote anchors and safe external links."""
+        raw = url.toString()
+        if raw.startswith("#"):
+            self.browser.scrollToAnchor(raw[1:])
+            return
+        if url.hasFragment() and not url.scheme():
+            self.browser.scrollToAnchor(url.fragment())
+            return
+        if url.scheme().lower() in ("http", "https", "mailto"):
+            QDesktopServices.openUrl(url)
+
+    def _toggle_outline_sidebar(self) -> None:
+        self.outline_list.setVisible(self.outline_btn.isChecked())
+
+    def _populate_outline(self, headings: list[tuple[int, str, str]]) -> None:
+        self._headings = list(headings)
+        self.outline_list.clear()
+        for level, text, anchor in self._headings:
+            indent = "  " * max(0, level - 1)
+            item = QListWidgetItem(f"{indent}{text}", self.outline_list)
+            item.setData(Qt.ItemDataRole.UserRole, anchor)
+            item.setToolTip(text)
+            self.outline_list.addItem(item)
+        self.outline_btn.setEnabled(bool(self._headings))
+        if not self._headings:
+            self.outline_btn.setChecked(False)
+            self.outline_list.hide()
+
+    def _on_outline_item_clicked(self, item: QListWidgetItem) -> None:
+        anchor = item.data(Qt.ItemDataRole.UserRole)
+        if isinstance(anchor, str) and anchor:
+            self.content_stack.setCurrentWidget(self.browser)
+            self.browser.scrollToAnchor(anchor)
+
+    def _on_quicklook_toggled(self) -> None:
+        self.toggle_quicklook_preview(self.quicklook_btn.isChecked())
+
+    def toggle_quicklook_preview(self, enabled: bool) -> None:
+        """Toggle between built-in rich HTML view and macOS QuickLook (qlmanage) preview."""
+        self._ql_generation += 1
+        gen = self._ql_generation
+        self.quicklook_btn.blockSignals(True)
+        self.quicklook_btn.setChecked(enabled)
+        self.quicklook_btn.blockSignals(False)
+
+        if not enabled:
+            self.content_stack.setCurrentWidget(self.browser)
+            return
+
+        if not self.filepath or not is_qlmanage_available():
+            self._show_error(tr("macOS QuickLook preview is not available in this environment."))
+            self.quicklook_btn.blockSignals(True)
+            self.quicklook_btn.setChecked(False)
+            self.quicklook_btn.blockSignals(False)
+            self.content_stack.setCurrentWidget(self.browser)
+            return
+
+        self.ql_preview.show_message(tr("Generating QuickLook preview…"))
+        self.content_stack.setCurrentWidget(self.ql_preview)
+        job = QlmanageRunnable(self.filepath, gen)
+        job.signals.finished.connect(
+            self._on_qlmanage_finished, Qt.ConnectionType.QueuedConnection
+        )
+        self._ql_jobs[gen] = job.signals
+        QThreadPool.globalInstance().start(job)
+
+    def _on_qlmanage_finished(
+        self,
+        generation: int,
+        filepath: str,
+        preview_path: object,
+        temp_dir: object,
+        error: object,
+    ) -> None:
+        self._ql_jobs.pop(generation, None)
+        td = temp_dir if isinstance(temp_dir, str) else None
+        if generation != self._ql_generation or filepath != self.filepath:
+            cleanup_temp_dir(td)
+            return
+        if isinstance(preview_path, str) and os.path.isfile(preview_path):
+            kind = "pdf" if preview_path.lower().endswith(".pdf") else "image"
+            if self.ql_preview.show_preview(preview_path, kind=kind, temp_dir=td):
+                self.content_stack.setCurrentWidget(self.ql_preview)
+                return
+        cleanup_temp_dir(td)
+        err_msg = str(error) if error else tr("QuickLook preview failed.")
+        self._show_error(safe_tr("QuickLook fallback to built-in view: %s", err_msg))
+        self.quicklook_btn.blockSignals(True)
+        self.quicklook_btn.setChecked(False)
+        self.quicklook_btn.blockSignals(False)
+        self.content_stack.setCurrentWidget(self.browser)
+
+    def load(self, filepath: str, *, async_load: Optional[bool] = None) -> None:
+        """Load and display document content (DOCX, DOC, RTF, ODT, or Apple Pages)."""
         self.filepath = filepath
         self._is_loaded = True
         self._textutil_generation += 1  # drop any conversion still running
+        self._parse_generation += 1
+        self._ql_generation += 1
+        self.ql_preview.clear_preview()
+        self.content_stack.setCurrentWidget(self.browser)
+        self.quicklook_btn.blockSignals(True)
+        self.quicklook_btn.setChecked(False)
+        self.quicklook_btn.blockSignals(False)
         self.error_banner.hide()
         self.browser.clear()
+        self._populate_outline([])
+
+        ext = os.path.splitext(filepath)[1].lower()
+        self.quicklook_btn.setVisible(ext == ".docx" and is_qlmanage_available())
+
+        if ext == ".pages":
+            self._load_pages(filepath)
+            return
 
         try:
             st = os.stat(filepath)
@@ -517,13 +718,55 @@ class DocumentPanel(BaseViewerPanel):
             self._render_pages([], 0)
             return
 
-        ext = os.path.splitext(filepath)[1].lower()
         if ext == ".docx":
-            self._load_docx(filepath)
+            use_async = (
+                async_load
+                if async_load is not None
+                else (st.st_size >= self.async_parse_threshold)
+            )
+            self._load_docx(filepath, use_async=use_async)
         elif ext in {".doc", ".rtf", ".odt"}:
             self._load_legacy_doc(filepath, ext)
         else:
-            self._load_docx(filepath)
+            self._load_docx(filepath, use_async=bool(async_load))
+
+    def _load_pages(self, filepath: str) -> None:
+        """Load an Apple Pages (.pages) ZIP archive or macOS package bundle via QuickLook preview."""
+        if not os.path.exists(filepath):
+            self._show_error(tr("Document is empty."))
+            self._render_pages([], 0)
+            return
+        if not os.path.isdir(filepath):
+            try:
+                st = os.stat(filepath)
+                if not stat.S_ISREG(st.st_mode):
+                    self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+                    self._render_pages([], 0)
+                    return
+            except OSError:
+                self._show_error(tr("Document is empty."))
+                self._render_pages([], 0)
+                return
+
+        result = extract_iwork_preview(filepath)
+        if result is None:
+            self._show_error(
+                tr("No embedded QuickLook preview found in this Pages document.")
+            )
+            self._render_pages([], 0)
+            return
+
+        ok = self.ql_preview.show_preview(
+            result.preview_path, kind=result.kind, temp_dir=result.temp_dir
+        )
+        if ok:
+            self.content_stack.setCurrentWidget(self.ql_preview)
+            self.info_lbl.setText(tr("Apple Pages preview"))
+            self.document_loaded.emit()
+        else:
+            cleanup_temp_dir(result.temp_dir)
+            self._show_error(tr("Unable to display embedded Pages preview."))
+            self._render_pages([], 0)
 
     def _show_error(self, message: str) -> None:
         self.error_label.setText(message)
@@ -535,17 +778,20 @@ class DocumentPanel(BaseViewerPanel):
         total_words: int,
         preserve_page: Optional[int] = None,
     ) -> None:
-        """Render segmented pages into HTML cards and update navigation state."""
+        """Render segmented pages into HTML cards, extract heading outline, and update navigation."""
+        anchored_pages, headings = extract_and_anchor_headings(pages)
         self._last_pages = list(pages)
         self._last_total_words = total_words
-        total_pages = max(1, len(pages))
+        self._populate_outline(headings)
+
+        total_pages = max(1, len(anchored_pages))
         self._total_pages = total_pages
         target_page = max(1, min(preserve_page, total_pages)) if preserve_page else 1
         self._current_page = target_page
 
-        if pages:
+        if anchored_pages:
             cards = []
-            for idx, p_html in enumerate(pages, start=1):
+            for idx, p_html in enumerate(anchored_pages, start=1):
                 header_tag = safe_tr("Page %d / %d", idx, total_pages)
                 cards.append(
                     f'<div class="doc-page">'
@@ -605,31 +851,61 @@ class DocumentPanel(BaseViewerPanel):
             self.info_lbl.setText("")
 
         self._update_nav_buttons()
-        if preserve_page and target_page > 1 and pages:
+        if preserve_page and target_page > 1 and anchored_pages:
             self.browser.scrollToAnchor(f"page_{target_page}")
+        self.document_loaded.emit()
 
-    def _load_docx(self, filepath: str) -> None:
+    def _load_docx(self, filepath: str, *, use_async: bool = False) -> None:
+        max_width = max(240, self.browser.viewport().width() - 80) if self.browser.viewport().width() > 0 else 720
+        if use_async:
+            gen = self._parse_generation
+            self.browser.setPlainText(tr("Loading document…"))
+            job = _DocxParseRunnable(filepath, max_width, gen)
+            job.signals.finished.connect(
+                self._on_docx_parsed, Qt.ConnectionType.QueuedConnection
+            )
+            self._parse_jobs[gen] = job.signals
+            QThreadPool.globalInstance().start(job)
+            return
+
         try:
             import docx
 
             with _open_regular_binary(filepath) as fh:
                 doc = docx.Document(fh)
-            max_width = max(240, self.browser.viewport().width() - 80) if self.browser.viewport().width() > 0 else 720
             pages, total_words = DocxRenderer(doc, max_image_width=max_width).render()
-
-            if not pages:
-                self.browser.setHtml(
-                    f"<html><head>{_DOC_CSS}</head><body><p><i>{tr('(Document contains no readable content)')}</i></p></body></html>"
-                )
-                self._render_pages([], 0)
-                return
-
-            self._render_pages(pages, total_words)
-
+            self._apply_docx_result(pages, total_words)
         except (zipfile.BadZipFile, Exception) as e:
             self._show_error(safe_tr("Could not read DOCX document: %s", str(e)))
             self.browser.setPlainText(tr("Unable to display document."))
             self._render_pages([], 0)
+
+    def _on_docx_parsed(
+        self,
+        generation: int,
+        filepath: str,
+        pages: object,
+        total_words: int,
+        error: object,
+    ) -> None:
+        self._parse_jobs.pop(generation, None)
+        if generation != self._parse_generation or filepath != self.filepath or not self._is_loaded:
+            return
+        if error is not None or not isinstance(pages, list):
+            self._show_error(safe_tr("Could not read DOCX document: %s", str(error or "")))
+            self.browser.setPlainText(tr("Unable to display document."))
+            self._render_pages([], 0)
+            return
+        self._apply_docx_result(pages, total_words)
+
+    def _apply_docx_result(self, pages: list[str], total_words: int) -> None:
+        if not pages:
+            self.browser.setHtml(
+                f"<html><head>{_DOC_CSS}</head><body><p><i>{tr('(Document contains no readable content)')}</i></p></body></html>"
+            )
+            self._render_pages([], 0)
+            return
+        self._render_pages(pages, total_words)
 
     def _load_legacy_doc(self, filepath: str, ext: str) -> None:
         # On macOS, textutil natively converts doc, rtf and odt to HTML. It can
@@ -727,6 +1003,16 @@ class DocumentPanel(BaseViewerPanel):
     def cleanup(self) -> None:
         super().cleanup()
         self._textutil_generation += 1
+        self._parse_generation += 1
+        self._ql_generation += 1
+        self._parse_jobs.clear()
+        self._ql_jobs.clear()
+        if hasattr(self, "ql_preview"):
+            self.ql_preview.cleanup()
+        if hasattr(self, "content_stack"):
+            self.content_stack.setCurrentWidget(self.browser)
+        if hasattr(self, "outline_list"):
+            self._populate_outline([])
         if hasattr(self, "_jump_timer") and self._jump_timer.isActive():
             self._jump_timer.stop()
         if getattr(self, "_theme_connected", False):
@@ -755,6 +1041,14 @@ class DocumentPanel(BaseViewerPanel):
         super().closeEvent(event)
 
     def retranslate_ui(self) -> None:
+        if hasattr(self, "outline_btn"):
+            self.outline_btn.setText(tr("Outline"))
+            self.outline_btn.setToolTip(tr("Toggle Heading Outline Sidebar"))
+        if hasattr(self, "quicklook_btn"):
+            self.quicklook_btn.setText(tr("QuickLook"))
+            self.quicklook_btn.setToolTip(tr("Toggle macOS QuickLook High-Fidelity Preview"))
+        if hasattr(self, "search_bar"):
+            self.search_bar.retranslate_ui()
         if hasattr(self, "pagination"):
             self.pagination.update_tooltips()
         else:

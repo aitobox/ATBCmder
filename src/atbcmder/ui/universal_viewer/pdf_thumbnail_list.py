@@ -1,23 +1,93 @@
-"""Thumbnail sidebar widget for visual page navigation in PDF viewer."""
+"""Thumbnail sidebar widget for visual page navigation in PDF viewer.
+
+Renders visible thumbnails lazily with an LRU cache and dispatches real PDF
+files to background ``QThreadPool`` workers at Retina/DPR-scaled resolution
+with generation-based cancellation and graceful synchronous fallback.
+"""
 from __future__ import annotations
 
+import logging
+import os
 from collections import OrderedDict
 from typing import Optional
-from PySide6.QtWidgets import (
-    QListWidget, QListWidgetItem, QAbstractItemView, QWidget
+
+from PySide6.QtCore import QObject, QRunnable, QSize, Qt, QThreadPool, QTimer, Signal
+from PySide6.QtGui import (
+    QColor,
+    QHideEvent,
+    QIcon,
+    QImage,
+    QPainter,
+    QPixmap,
+    QResizeEvent,
+    QShowEvent,
 )
-from PySide6.QtCore import Qt, Signal, QSize, QTimer
-from PySide6.QtGui import QIcon, QPixmap, QImage, QPainter, QColor, QShowEvent, QHideEvent, QResizeEvent
+from PySide6.QtWidgets import QAbstractItemView, QListWidget, QListWidgetItem, QWidget
 
-from atbcmder.ui.theme_binding import bind_style
 from atbcmder.core.theme_metrics import space
+from atbcmder.ui.theme_binding import bind_style
 
+_log = logging.getLogger(__name__)
 
 try:
     from PySide6.QtPdf import QPdfDocument
     QTPDF_AVAILABLE = True
 except ImportError:
     QTPDF_AVAILABLE = False
+
+
+class _ThumbnailSignals(QObject):
+    """Signals emitted by :class:`_ThumbnailRenderRunnable`."""
+
+    #: (generation, page, QImage)
+    rendered = Signal(int, int, object)
+
+
+class _ThumbnailRenderRunnable(QRunnable):
+    """Render one PDF page thumbnail on a QThreadPool worker using a worker-local QPdfDocument."""
+
+    def __init__(
+        self,
+        generation: int,
+        page: int,
+        filepath: str,
+        password: str,
+        logical_size: QSize,
+        dpr: float,
+    ) -> None:
+        super().__init__()
+        self.setAutoDelete(True)
+        self.signals = _ThumbnailSignals()
+        self._generation = generation
+        self._page = page
+        self._filepath = filepath
+        self._password = password
+        self._logical_size = logical_size
+        self._dpr = max(1.0, float(dpr))
+
+    def run(self) -> None:
+        img = QImage()
+        if QTPDF_AVAILABLE and self._filepath and os.path.isfile(self._filepath):
+            worker_doc = QPdfDocument()
+            try:
+                if self._password:
+                    worker_doc.setPassword(self._password)
+                worker_doc.load(self._filepath)
+                if 0 <= self._page < worker_doc.pageCount():
+                    pixel_w = max(1, int(round(self._logical_size.width() * self._dpr)))
+                    pixel_h = max(1, int(round(self._logical_size.height() * self._dpr)))
+                    img = worker_doc.render(self._page, QSize(pixel_w, pixel_h))
+                    if not img.isNull():
+                        img.setDevicePixelRatio(self._dpr)
+            except Exception as exc:
+                _log.debug("Off-thread PDF thumbnail render failed for page %d: %s", self._page, exc)
+                img = QImage()
+            finally:
+                try:
+                    worker_doc.close()
+                except Exception as exc:
+                    _log.debug("Failed to close worker QPdfDocument: %s", exc)
+        self.signals.rendered.emit(self._generation, self._page, img)
 
 
 class PdfThumbnailList(QListWidget):
@@ -32,6 +102,11 @@ class PdfThumbnailList(QListWidget):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.doc: Optional[QPdfDocument] = None
+        self._filepath: str = ""
+        self._password: str = ""
+        self._generation: int = 0
+        self._in_flight: set[int] = set()
+        self._active_signals: dict[tuple[int, int], QObject] = {}
         self._cache: OrderedDict[int, QPixmap] = OrderedDict()
         self._render_queue: list[int] = []
         self._placeholder_icon: Optional[QIcon] = None
@@ -78,13 +153,23 @@ class PdfThumbnailList(QListWidget):
         self._render_timer.setInterval(20)
         self._render_timer.timeout.connect(self._process_render_batch)
 
-    def setDocument(self, doc: Optional[QPdfDocument]) -> None:
+    def setDocument(
+        self,
+        doc: Optional[QPdfDocument],
+        filepath: str = "",
+        password: str = "",
+    ) -> None:
         """Set the QPdfDocument and populate lightweight placeholders lazily."""
+        self._generation += 1
         self._render_timer.stop()
         self.clear()
         self._cache.clear()
         self._render_queue.clear()
+        self._in_flight.clear()
+        self._active_signals.clear()
         self.doc = doc
+        self._filepath = filepath if (filepath and os.path.isfile(filepath)) else ""
+        self._password = password
 
         if not doc or not QTPDF_AVAILABLE:
             return
@@ -113,6 +198,21 @@ class PdfThumbnailList(QListWidget):
         p.drawRect(0, 0, self.THUMBNAIL_WIDTH - 1, self.THUMBNAIL_HEIGHT - 1)
         p.end()
         return pixmap
+
+    def _target_logical_size(self, page: int) -> QSize:
+        """Calculate proportional logical thumbnail size clamped >= 1."""
+        if self.doc is not None:
+            pt_size = self.doc.pagePointSize(page)
+            if pt_size and pt_size.width() > 0 and pt_size.height() > 0:
+                aspect = pt_size.width() / pt_size.height()
+                if aspect > 1.0:
+                    target_w = max(1, self.THUMBNAIL_WIDTH)
+                    target_h = max(1, int(target_w / aspect))
+                else:
+                    target_h = max(1, self.THUMBNAIL_HEIGHT)
+                    target_w = max(1, int(target_h * aspect))
+                return QSize(target_w, target_h)
+        return QSize(max(1, self.THUMBNAIL_WIDTH), max(1, self.THUMBNAIL_HEIGHT))
 
     def _visible_page_indices(self) -> list[int]:
         """Return page indices currently visible inside the viewport."""
@@ -147,7 +247,6 @@ class PdfThumbnailList(QListWidget):
                     visible.append(page)
 
         if not visible and total > 0:
-            # Fallback before initial Qt layout pass completes
             fallback_end = min(total, start_idx + cols * max(1, (vp_rect.height() // grid_h) + 1))
             visible = list(range(start_idx, fallback_end))
         return visible
@@ -164,7 +263,7 @@ class PdfThumbnailList(QListWidget):
         for page in visible_pages:
             if page in self._cache:
                 self._cache.move_to_end(page)
-            elif page not in needed:
+            elif page not in needed and page not in self._in_flight:
                 needed.append(page)
 
         self._render_queue = needed
@@ -174,73 +273,129 @@ class PdfThumbnailList(QListWidget):
         else:
             self._render_timer.stop()
 
+    def _can_render_off_thread(self) -> bool:
+        """True when we have a real file on disk and a real QPdfDocument for worker-local rendering."""
+        return bool(
+            QTPDF_AVAILABLE
+            and self._filepath
+            and isinstance(self.doc, QPdfDocument)
+            and os.path.isfile(self._filepath)
+        )
+
     def _process_render_batch(self) -> None:
-        """Render a small batch of visible thumbnails per timer tick."""
+        """Render or dispatch a small batch of visible thumbnails per timer tick."""
         if not self.doc or not self._render_queue or not self.isVisible():
             self._render_timer.stop()
             return
 
-        # Render up to 2 pages per tick for responsiveness
         batch_size = 2
         for _ in range(batch_size):
             if not self._render_queue:
                 break
             page = self._render_queue.pop(0)
-            self._render_page_thumbnail(page)
+            if self._can_render_off_thread():
+                self._dispatch_async_thumbnail(page)
+            else:
+                self._render_page_thumbnail(page)
 
         if not self._render_queue:
             self._render_timer.stop()
 
+    def _dispatch_async_thumbnail(self, page: int) -> None:
+        """Dispatch an off-thread Retina thumbnail job to QThreadPool."""
+        if page in self._cache or page in self._in_flight:
+            return
+        if not self.doc or page < 0 or page >= self.doc.pageCount():
+            return
+        dpr = max(1.0, float(self.devicePixelRatioF()))
+        logical_size = self._target_logical_size(page)
+        gen = self._generation
+        self._in_flight.add(page)
+        runnable = _ThumbnailRenderRunnable(
+            generation=gen,
+            page=page,
+            filepath=self._filepath,
+            password=self._password,
+            logical_size=logical_size,
+            dpr=dpr,
+        )
+        runnable.signals.rendered.connect(
+            self._on_async_thumbnail_ready, Qt.ConnectionType.QueuedConnection
+        )
+        self._active_signals[(gen, page)] = runnable.signals
+        QThreadPool.globalInstance().start(runnable)
+
+    def _on_async_thumbnail_ready(self, generation: int, page: int, img_obj: object) -> None:
+        self._active_signals.pop((generation, page), None)
+        self._in_flight.discard(page)
+        if generation != self._generation or not self.doc:
+            return
+        if isinstance(img_obj, QImage) and not img_obj.isNull():
+            pixmap = self._frame_thumbnail_image(img_obj)
+            self._store_thumbnail(page, pixmap)
+        else:
+            # Graceful fallback to synchronous render on main doc if worker failed
+            self._render_page_thumbnail(page)
+
+    def _frame_thumbnail_image(self, img: QImage) -> QPixmap:
+        """Convert a rendered QImage into a DPR-preserving QPixmap with a subtle border."""
+        dpr = max(1.0, float(img.devicePixelRatio()))
+        pixmap = QPixmap.fromImage(img)
+        pixmap.setDevicePixelRatio(dpr)
+        logical_w = max(1, int(round(pixmap.width() / dpr)))
+        logical_h = max(1, int(round(pixmap.height() / dpr)))
+        p = QPainter(pixmap)
+        p.setPen(QColor(180, 180, 180, 120))
+        p.drawRect(0, 0, max(0, logical_w - 1), max(0, logical_h - 1))
+        p.end()
+        return pixmap
+
+    def _store_thumbnail(self, page: int, pixmap: QPixmap) -> None:
+        """Cache *pixmap* with LRU eviction and update the corresponding list item."""
+        self._cache[page] = pixmap
+        self._cache.move_to_end(page)
+        max_entries = max(1, self.MAX_CACHE_SIZE)
+        while len(self._cache) > max_entries:
+            evicted_page, _ = self._cache.popitem(last=False)
+            if 0 <= evicted_page < self.count() and self._placeholder_icon is not None:
+                evicted_item = self.item(evicted_page)
+                if evicted_item is not None:
+                    evicted_item.setIcon(self._placeholder_icon)
+
+        if 0 <= page < self.count():
+            item = self.item(page)
+            if item:
+                item.setIcon(QIcon(pixmap))
+
     def _render_page_thumbnail(self, page: int) -> None:
-        """Render a single page thumbnail and update its QListWidgetItem with LRU eviction."""
+        """Render a single page thumbnail synchronously and update its item with LRU eviction."""
         if not self.doc or page < 0 or page >= self.doc.pageCount():
             return
 
         if page in self._cache:
             self._cache.move_to_end(page)
             pixmap = self._cache[page]
-        else:
-            try:
-                # Calculate proportional thumbnail size clamped >= 1
-                pt_size = self.doc.pagePointSize(page)
-                if pt_size and pt_size.width() > 0 and pt_size.height() > 0:
-                    aspect = pt_size.width() / pt_size.height()
-                    if aspect > 1.0:
-                        target_w = max(1, self.THUMBNAIL_WIDTH)
-                        target_h = max(1, int(target_w / aspect))
-                    else:
-                        target_h = max(1, self.THUMBNAIL_HEIGHT)
-                        target_w = max(1, int(target_h * aspect))
-                else:
-                    target_w, target_h = max(1, self.THUMBNAIL_WIDTH), max(1, self.THUMBNAIL_HEIGHT)
+            if page < self.count():
+                item = self.item(page)
+                if item:
+                    item.setIcon(QIcon(pixmap))
+            return
 
-                img: QImage = self.doc.render(page, QSize(target_w, target_h))
-                if not img.isNull():
-                    pixmap = QPixmap.fromImage(img)
-                    # Add subtle border
-                    p = QPainter(pixmap)
-                    p.setPen(QColor(180, 180, 180, 120))
-                    p.drawRect(0, 0, max(0, pixmap.width() - 1), max(0, pixmap.height() - 1))
-                    p.end()
-                else:
-                    pixmap = self._create_placeholder_pixmap()
-            except Exception:
+        try:
+            logical_size = self._target_logical_size(page)
+            dpr = max(1.0, float(self.devicePixelRatioF()))
+            pixel_w = max(1, int(round(logical_size.width() * dpr)))
+            pixel_h = max(1, int(round(logical_size.height() * dpr)))
+            img: QImage = self.doc.render(page, QSize(pixel_w, pixel_h))
+            if not img.isNull():
+                img.setDevicePixelRatio(dpr)
+                pixmap = self._frame_thumbnail_image(img)
+            else:
                 pixmap = self._create_placeholder_pixmap()
+        except Exception:
+            pixmap = self._create_placeholder_pixmap()
 
-            self._cache[page] = pixmap
-            self._cache.move_to_end(page)
-            max_entries = max(1, self.MAX_CACHE_SIZE)
-            while len(self._cache) > max_entries:
-                evicted_page, _ = self._cache.popitem(last=False)
-                if 0 <= evicted_page < self.count() and self._placeholder_icon is not None:
-                    evicted_item = self.item(evicted_page)
-                    if evicted_item is not None:
-                        evicted_item.setIcon(self._placeholder_icon)
-
-        if page < self.count():
-            item = self.item(page)
-            if item:
-                item.setIcon(QIcon(pixmap))
+        self._store_thumbnail(page, pixmap)
 
     def _on_scroll(self) -> None:
         """Schedule lazy rendering for newly visible thumbnails on scroll."""
@@ -253,8 +408,10 @@ class PdfThumbnailList(QListWidget):
             self._schedule_visible_renders()
 
     def hideEvent(self, event: QHideEvent) -> None:
+        self._generation += 1
         self._render_timer.stop()
         self._render_queue.clear()
+        self._in_flight.clear()
         super().hideEvent(event)
 
     def resizeEvent(self, event: QResizeEvent) -> None:

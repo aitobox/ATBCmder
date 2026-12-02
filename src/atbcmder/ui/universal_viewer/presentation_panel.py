@@ -11,11 +11,16 @@ import stat
 import zipfile
 from typing import Any, Optional
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QTimer, Qt
+from PySide6.QtCore import QEvent, QObject, QPoint, QThreadPool, QTimer, Qt
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QListWidget,
+    QListWidgetItem,
+    QPushButton,
+    QSplitter,
+    QStackedWidget,
     QTextBrowser,
     QVBoxLayout,
     QWidget,
@@ -26,10 +31,22 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .footer_bar import CenteredFooterBar
+from .iwork_quicklook import (
+    QlmanageRunnable,
+    QuickLookPreviewWidget,
+    cleanup_temp_dir,
+    extract_iwork_preview,
+    is_qlmanage_available,
+)
+from .office_odf import (
+    PptxChartData,
+    extract_pptx_charts_and_smartart,
+    parse_odp_slides,
+)
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
-from atbcmder.core.theme_metrics import font_px, insets
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
 
@@ -107,6 +124,28 @@ body {{
     margin: 0 auto 24px auto;
     box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     max-width: 860px;
+}}
+.slide-stage-16x9 {{
+    background: {card_bg};
+    color: {body_text};
+    border: 1px solid {card_border};
+    border-radius: 10px;
+    padding: 36px 48px;
+    margin: 12px auto;
+    max-width: 960px;
+    min-height: 540px;
+}}
+.slide-chart, .slide-smartart {{
+    background: {col_bg};
+    border: 1px solid {col_border};
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+}}
+.slide-chart-title, .slide-smartart-title {{
+    font-weight: 600;
+    color: {accent};
+    margin-bottom: 8px;
 }}
 .slide-header {{
     border-bottom: 2px solid {accent};
@@ -510,7 +549,46 @@ def _format_slide_content(slide: Any, main_title: str, sub_title: str, slide_w: 
         meta_html = "".join(f'<span class="slide-meta">{html.escape(m)}</span>' for m in meta_items)
         body_html.append(f'<div class="slide-meta-row">{meta_html}</div>')
 
+    # Extract Charts & SmartArt referenced by this slide
+    charts, smartart_groups = extract_pptx_charts_and_smartart(slide)
+    for chart in charts:
+        body_html.append(_render_chart_html(chart))
+    for group in smartart_groups:
+        body_html.append(_render_smartart_html(group))
+
     return "".join(body_html)
+
+
+def _render_chart_html(chart: PptxChartData) -> str:
+    """Render extracted PPTX chart labels and series into a clean HTML table block."""
+    parts = ['<div class="slide-chart">']
+    title = chart.title or tr("Chart")
+    parts.append(f'<div class="slide-chart-title">{html.escape(title)}</div>')
+    if chart.series:
+        parts.append('<div class="slide-table-container"><table class="slide-table">')
+        if chart.categories:
+            parts.append("<tr><th></th>")
+            for cat in chart.categories:
+                parts.append(f"<th>{html.escape(cat)}</th>")
+            parts.append("</tr>")
+        for ser_name, vals in chart.series:
+            parts.append(f"<tr><th>{html.escape(ser_name)}</th>")
+            for v in vals:
+                parts.append(f"<td>{html.escape(v)}</td>")
+            parts.append("</tr>")
+        parts.append("</table></div>")
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def _render_smartart_html(nodes: list[str]) -> str:
+    """Render extracted PPTX SmartArt diagram nodes as a structured bulleted card."""
+    items = "".join(f"<li>{html.escape(n)}</li>" for n in nodes)
+    return (
+        f'<div class="slide-smartart">'
+        f'<div class="slide-smartart-title">{html.escape(tr("SmartArt"))}</div>'
+        f"<ul>{items}</ul></div>"
+    )
 
 
 _PPT_TEXT_CHARS_ATOM = 0x0FA0  # UTF-16LE text
@@ -577,12 +655,12 @@ def _extract_printable_text(raw_bytes: bytes) -> str:
 
 
 class PresentationPanel(BaseViewerPanel):
-    """Viewer panel rendering PPTX and PPT presentations as a stream of slide cards."""
+    """Viewer panel rendering PPTX, PPT, ODP, and Apple Keynote presentations."""
 
     MAX_RENDER_SIZE: int = 50 * 1024 * 1024
     #: Bytes scanned for text records in a legacy .ppt.
     MAX_LEGACY_PPT_BYTES: int = 16 * 1024 * 1024
-    SUPPORTED_EXTENSIONS = frozenset({".pptx", ".ppt"})
+    SUPPORTED_EXTENSIONS = frozenset({".pptx", ".ppt", ".odp", ".key"})
     REQUIRED_PACKAGES = ["python-pptx"]
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS
@@ -593,6 +671,11 @@ class PresentationPanel(BaseViewerPanel):
         self._current_slide_idx: int = 1
         self._total_slides: int = 0
         self._slide_start_blocks: list[int] = []
+        self._slide_cards: list[str] = []
+        self._slide_titles: list[str] = []
+        self._single_slide_mode: bool = False
+        self._ql_generation: int = 0
+        self._ql_jobs: dict[int, QObject] = {}
         self._is_jumping: bool = False
         self._last_body_html: Optional[str] = None
         self._error_state: Optional[tuple[str, str]] = None
@@ -605,6 +688,41 @@ class PresentationPanel(BaseViewerPanel):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
+        # 0. Compact toolbar: Outline sidebar | 16:9 Slide Mode | QuickLook | Counter
+        self.toolbar_widget = QWidget(self)
+        tb_layout = QHBoxLayout(self.toolbar_widget)
+        tb_layout.setContentsMargins(*insets("sm", "xs"))
+        tb_layout.setSpacing(space("xs"))
+
+        self.outline_btn = QPushButton(tr("Slides"), self.toolbar_widget)
+        self.outline_btn.setCheckable(True)
+        self.outline_btn.setChecked(False)
+        self.outline_btn.setToolTip(tr("Toggle Slide Outline Sidebar"))
+        self.outline_btn.clicked.connect(self._toggle_outline_sidebar)
+        tb_layout.addWidget(self.outline_btn)
+
+        self.single_slide_btn = QPushButton(tr("Slide Mode (16:9)"), self.toolbar_widget)
+        self.single_slide_btn.setCheckable(True)
+        self.single_slide_btn.setChecked(False)
+        self.single_slide_btn.setToolTip(tr("Toggle 16:9 Single-Slide Presentation Mode"))
+        self.single_slide_btn.clicked.connect(self._on_single_slide_toggled)
+        tb_layout.addWidget(self.single_slide_btn)
+
+        self.quicklook_btn = QPushButton(tr("QuickLook"), self.toolbar_widget)
+        self.quicklook_btn.setCheckable(True)
+        self.quicklook_btn.setChecked(False)
+        self.quicklook_btn.setToolTip(tr("Toggle macOS QuickLook High-Fidelity Preview"))
+        self.quicklook_btn.clicked.connect(self._on_quicklook_toggled)
+        self.quicklook_btn.hide()
+        tb_layout.addWidget(self.quicklook_btn)
+
+        tb_layout.addStretch()
+
+        self.slide_counter_lbl = QLabel("", self.toolbar_widget)
+        tb_layout.addWidget(self.slide_counter_lbl)
+
+        layout.addWidget(self.toolbar_widget)
+
         # 1. Error / Notification banner
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("ErrorBanner")
@@ -616,11 +734,31 @@ class PresentationPanel(BaseViewerPanel):
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
-        # 2. Central browser
-        self.browser = QTextBrowser(self)
+        # 2. Central Splitter: Slide Outline Sidebar | Content Stack (Browser / QuickLook)
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+
+        self.slide_outline_list = QListWidget(self.splitter)
+        self.slide_outline_list.setObjectName("PresentationOutlineList")
+        self.slide_outline_list.setMinimumWidth(140)
+        self.slide_outline_list.setMaximumWidth(280)
+        self.slide_outline_list.itemClicked.connect(self._on_outline_clicked)
+        self.slide_outline_list.hide()
+
+        self.content_stack = QStackedWidget(self.splitter)
+
+        self.browser = QTextBrowser(self.content_stack)
         self.browser.installEventFilter(self)
         self.browser.verticalScrollBar().valueChanged.connect(self._on_scroll)
-        layout.addWidget(self.browser)
+        self.content_stack.addWidget(self.browser)
+
+        self.ql_preview = QuickLookPreviewWidget(self.content_stack)
+        self.content_stack.addWidget(self.ql_preview)
+
+        self.splitter.addWidget(self.slide_outline_list)
+        self.splitter.addWidget(self.content_stack)
+        self.splitter.setStretchFactor(0, 0)
+        self.splitter.setStretchFactor(1, 1)
+        layout.addWidget(self.splitter, stretch=1)
 
         # 3. Search Bar
         self.search_bar = ViewerSearchBar(self)
@@ -699,13 +837,124 @@ class PresentationPanel(BaseViewerPanel):
                 self._rendered_dark = dark
                 sb = self.browser.verticalScrollBar()
                 prev_scroll = sb.value()
-                css = _build_ppt_css(dark)
-                self.browser.setHtml(f"<html><head>{css}</head><body>{self._last_body_html}</body></html>")
-                # setHtml() rebuilt the document: slide anchors moved with it.
-                self._index_slide_anchors()
+                self._render_current_view(dark=dark)
                 sb.setValue(prev_scroll)
         finally:
             self._updating_theme = False
+
+    def _render_current_view(self, *, dark: Optional[bool] = None) -> None:
+        """Render either all slides (continuous scroll) or the active 16:9 single slide."""
+        is_dark = _presentation_is_dark() if dark is None else dark
+        self._rendered_dark = is_dark
+        css = _build_ppt_css(is_dark)
+
+        if self._single_slide_mode and self._slide_cards:
+            idx = max(1, min(self._current_slide_idx, len(self._slide_cards)))
+            card_html = self._slide_cards[idx - 1].replace(
+                'class="slide-card"', 'class="slide-stage-16x9"', 1
+            )
+            self.browser.setHtml(f"<html><head>{css}</head><body>{card_html}</body></html>")
+            self._slide_start_blocks = [0] * self._total_slides
+        elif self._last_body_html is not None:
+            self.browser.setHtml(f"<html><head>{css}</head><body>{self._last_body_html}</body></html>")
+            self._index_slide_anchors()
+
+    def _toggle_outline_sidebar(self) -> None:
+        self.slide_outline_list.setVisible(self.outline_btn.isChecked())
+
+    def _populate_slide_outline(self, titles: list[str]) -> None:
+        self._slide_titles = list(titles)
+        self.slide_outline_list.clear()
+        for idx, title in enumerate(self._slide_titles, start=1):
+            item = QListWidgetItem(f"{idx}. {title}", self.slide_outline_list)
+            item.setData(Qt.ItemDataRole.UserRole, idx)
+            item.setToolTip(title)
+            self.slide_outline_list.addItem(item)
+        self.outline_btn.setEnabled(bool(self._slide_titles))
+        if self._slide_titles:
+            self.slide_outline_list.setCurrentRow(0)
+        else:
+            self.outline_btn.setChecked(False)
+            self.slide_outline_list.hide()
+
+    def _on_outline_clicked(self, item: QListWidgetItem) -> None:
+        slide_num = item.data(Qt.ItemDataRole.UserRole)
+        if isinstance(slide_num, int):
+            self.content_stack.setCurrentWidget(self.browser)
+            self.jump_to_slide(slide_num)
+
+    def _on_single_slide_toggled(self) -> None:
+        self.set_single_slide_mode(self.single_slide_btn.isChecked())
+
+    def set_single_slide_mode(self, enabled: bool) -> None:
+        """Switch between continuous scroll and 16:9 single-slide presentation mode."""
+        self._single_slide_mode = bool(enabled)
+        self.single_slide_btn.blockSignals(True)
+        self.single_slide_btn.setChecked(self._single_slide_mode)
+        self.single_slide_btn.blockSignals(False)
+        if self._slide_cards:
+            self._render_current_view()
+            if not self._single_slide_mode:
+                self.browser.scrollToAnchor(f"slide_{self._current_slide_idx}")
+        self._update_nav_buttons()
+
+    def _on_quicklook_toggled(self) -> None:
+        self.toggle_quicklook_preview(self.quicklook_btn.isChecked())
+
+    def toggle_quicklook_preview(self, enabled: bool) -> None:
+        """Toggle between built-in slide cards and macOS QuickLook (qlmanage) high-fidelity view."""
+        self._ql_generation += 1
+        gen = self._ql_generation
+        self.quicklook_btn.blockSignals(True)
+        self.quicklook_btn.setChecked(enabled)
+        self.quicklook_btn.blockSignals(False)
+
+        if not enabled:
+            self.content_stack.setCurrentWidget(self.browser)
+            return
+
+        if not self.filepath or not is_qlmanage_available():
+            self._show_error(tr("macOS QuickLook preview is not available in this environment."))
+            self.quicklook_btn.blockSignals(True)
+            self.quicklook_btn.setChecked(False)
+            self.quicklook_btn.blockSignals(False)
+            self.content_stack.setCurrentWidget(self.browser)
+            return
+
+        self.ql_preview.show_message(tr("Generating QuickLook preview…"))
+        self.content_stack.setCurrentWidget(self.ql_preview)
+        job = QlmanageRunnable(self.filepath, gen)
+        job.signals.finished.connect(
+            self._on_qlmanage_finished, Qt.ConnectionType.QueuedConnection
+        )
+        self._ql_jobs[gen] = job.signals
+        QThreadPool.globalInstance().start(job)
+
+    def _on_qlmanage_finished(
+        self,
+        generation: int,
+        filepath: str,
+        preview_path: object,
+        temp_dir: object,
+        error: object,
+    ) -> None:
+        self._ql_jobs.pop(generation, None)
+        td = temp_dir if isinstance(temp_dir, str) else None
+        if generation != self._ql_generation or filepath != self.filepath:
+            cleanup_temp_dir(td)
+            return
+        if isinstance(preview_path, str) and os.path.isfile(preview_path):
+            kind = "pdf" if preview_path.lower().endswith(".pdf") else "image"
+            if self.ql_preview.show_preview(preview_path, kind=kind, temp_dir=td):
+                self.content_stack.setCurrentWidget(self.ql_preview)
+                return
+        cleanup_temp_dir(td)
+        err_msg = str(error) if error else tr("QuickLook preview failed.")
+        self._show_error(safe_tr("QuickLook fallback to built-in view: %s", err_msg))
+        self.quicklook_btn.blockSignals(True)
+        self.quicklook_btn.setChecked(False)
+        self.quicklook_btn.blockSignals(False)
+        self.content_stack.setCurrentWidget(self.browser)
 
     def _index_slide_anchors(self) -> None:
         """Record each slide's first block from its private ``__slide_N`` anchor.
@@ -740,11 +989,16 @@ class PresentationPanel(BaseViewerPanel):
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         if watched == self.browser and event.type() == QEvent.Type.KeyPress:
-            if event.key() == Qt.Key.Key_PageDown:
+            key = event.key()
+            if key == Qt.Key.Key_PageDown or (
+                self._single_slide_mode and key in (Qt.Key.Key_Right, Qt.Key.Key_Space)
+            ):
                 if self._total_slides > 1 and self._current_slide_idx < self._total_slides:
                     self.go_next_slide()
                     return True
-            elif event.key() == Qt.Key.Key_PageUp:
+            elif key == Qt.Key.Key_PageUp or (
+                self._single_slide_mode and key == Qt.Key.Key_Left
+            ):
                 if self._total_slides > 1 and self._current_slide_idx > 1:
                     self.go_prev_slide()
                     return True
@@ -771,9 +1025,16 @@ class PresentationPanel(BaseViewerPanel):
         self.slide_spin.blockSignals(True)
         self.slide_spin.setValue(slide_num)
         self.slide_spin.blockSignals(False)
+        if 0 <= slide_num - 1 < self.slide_outline_list.count():
+            self.slide_outline_list.blockSignals(True)
+            self.slide_outline_list.setCurrentRow(slide_num - 1)
+            self.slide_outline_list.blockSignals(False)
         self._update_nav_buttons()
 
-        self.browser.scrollToAnchor(f"slide_{slide_num}")
+        if self._single_slide_mode and self._slide_cards:
+            self._render_current_view()
+        else:
+            self.browser.scrollToAnchor(f"slide_{slide_num}")
         self._jump_timer.start(150)
 
     def _finish_jump(self) -> None:
@@ -783,10 +1044,17 @@ class PresentationPanel(BaseViewerPanel):
         has_slides = self._total_slides > 1
         self.prev_btn.setEnabled(has_slides and self._current_slide_idx > 1)
         self.next_btn.setEnabled(has_slides and self._current_slide_idx < self._total_slides)
+        if hasattr(self, "slide_counter_lbl"):
+            if self._total_slides > 0:
+                self.slide_counter_lbl.setText(
+                    safe_tr("Slide %d / %d", self._current_slide_idx, self._total_slides)
+                )
+            else:
+                self.slide_counter_lbl.setText("")
         self.footer_widget.do_layout()
 
     def _on_scroll(self, value: int) -> None:
-        if self._is_jumping or not self._slide_start_blocks or self._total_slides <= 1:
+        if self._single_slide_mode or self._is_jumping or not self._slide_start_blocks or self._total_slides <= 1:
             return
 
         scrollbar = self.browser.verticalScrollBar()
@@ -805,6 +1073,10 @@ class PresentationPanel(BaseViewerPanel):
             self.slide_spin.blockSignals(True)
             self.slide_spin.setValue(idx)
             self.slide_spin.blockSignals(False)
+            if 0 <= idx - 1 < self.slide_outline_list.count():
+                self.slide_outline_list.blockSignals(True)
+                self.slide_outline_list.setCurrentRow(idx - 1)
+                self.slide_outline_list.blockSignals(False)
             self._update_nav_buttons()
 
     def show_search_bar(self) -> None:
@@ -820,18 +1092,35 @@ class PresentationPanel(BaseViewerPanel):
         self._doc_search.search(text, forward)
 
     def load(self, filepath: str) -> None:
-        """Load and display presentation content."""
+        """Load and display presentation content (PPTX, PPT, ODP, or Apple Keynote)."""
         self._jump_timer.stop()
+        self._ql_generation += 1
+        self._ql_jobs.clear()
+        self.ql_preview.clear_preview()
+        self.content_stack.setCurrentWidget(self.browser)
+        self.quicklook_btn.blockSignals(True)
+        self.quicklook_btn.setChecked(False)
+        self.quicklook_btn.blockSignals(False)
+
         self.filepath = filepath
         self._is_loaded = True
         self._current_slide_idx = 1
         self._total_slides = 0
         self._slide_start_blocks.clear()
+        self._slide_cards = []
+        self._populate_slide_outline([])
         self._is_jumping = False
         self._last_body_html = None
         self._error_state = None
         self.error_banner.hide()
         self.browser.clear()
+
+        ext = os.path.splitext(filepath)[1].lower()
+        self.quicklook_btn.setVisible(ext == ".pptx" and is_qlmanage_available())
+
+        if ext == ".key":
+            self._load_keynote(filepath)
+            return
 
         try:
             st = os.stat(filepath)
@@ -863,13 +1152,116 @@ class PresentationPanel(BaseViewerPanel):
             self._update_footer_state(0)
             return
 
-        ext = os.path.splitext(filepath)[1].lower()
         if ext == ".pptx":
             self._load_pptx(filepath)
         elif ext == ".ppt":
             self._load_ppt(filepath)
+        elif ext == ".odp":
+            self._load_odp(filepath)
         else:
             self._load_pptx(filepath)
+
+    def _load_keynote(self, filepath: str) -> None:
+        """Load an Apple Keynote (.key) ZIP archive or macOS package bundle via QuickLook preview."""
+        if not os.path.exists(filepath):
+            self._error_state = ("empty", "")
+            self._show_error(tr("Presentation is empty."))
+            self._update_footer_state(0)
+            return
+        if not os.path.isdir(filepath):
+            try:
+                st = os.stat(filepath)
+                if not stat.S_ISREG(st.st_mode):
+                    self._error_state = ("special", filepath)
+                    self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+                    self._update_footer_state(0)
+                    return
+            except OSError:
+                self._error_state = ("empty", "")
+                self._show_error(tr("Presentation is empty."))
+                self._update_footer_state(0)
+                return
+
+        result = extract_iwork_preview(filepath)
+        if result is None:
+            self._show_error(tr("No embedded QuickLook preview found in this Keynote presentation."))
+            self._update_footer_state(0)
+            return
+
+        ok = self.ql_preview.show_preview(
+            result.preview_path, kind=result.kind, temp_dir=result.temp_dir
+        )
+        if ok:
+            self.content_stack.setCurrentWidget(self.ql_preview)
+            self.info_lbl.setText(tr("Apple Keynote preview"))
+        else:
+            cleanup_temp_dir(result.temp_dir)
+            self._show_error(tr("Unable to display embedded Keynote preview."))
+            self._update_footer_state(0)
+
+    def _load_odp(self, filepath: str) -> None:
+        """Parse an OpenDocument Presentation (.odp) using zero-dependency XML extraction."""
+        try:
+            odp_slides = parse_odp_slides(filepath)
+            total = len(odp_slides)
+            if total == 0:
+                self._error_state = ("no_slides", "")
+                self._show_error(tr("Presentation contains no slides."))
+                self._update_footer_state(0)
+                return
+
+            cards_html: list[str] = []
+            titles: list[str] = []
+            for idx, slide in enumerate(odp_slides, start=1):
+                titles.append(slide.title or safe_tr("Slide %d", idx))
+                body_parts: list[str] = []
+                for p in slide.body_paragraphs:
+                    body_parts.append(f'<p class="card-text">{html.escape(p)}</p>')
+                for tbl in slide.tables:
+                    t_html = ['<div class="slide-table-container"><table class="slide-table">']
+                    for r_idx, row in enumerate(tbl):
+                        tag = "th" if r_idx == 0 else "td"
+                        t_html.append(
+                            "<tr>" + "".join(f"<{tag}>{html.escape(c)}</{tag}>" for c in row) + "</tr>"
+                        )
+                    t_html.append("</table></div>")
+                    body_parts.append("".join(t_html))
+                for mime, b64 in slide.images:
+                    body_parts.append(
+                        f'<div class="slide-image-wrap"><img src="data:{html.escape(mime)};base64,{b64}"/></div>'
+                    )
+
+                badge_text = safe_tr("Slide %d / %d", idx, total)
+                card = [
+                    '<div class="slide-card">',
+                    f'<a name="slide_{idx}"></a><a name="__slide_{idx}"></a>',
+                    '<div class="slide-header">',
+                    f'<div class="slide-badge-row"><span class="slide-badge">{badge_text}</span></div>',
+                    f'<div class="slide-title">{html.escape(slide.title)}</div>',
+                    '</div>',
+                    '<div class="slide-body">',
+                    "".join(body_parts) if body_parts else f'<p><i>{tr("(No text content)")}</i></p>',
+                    '</div>',
+                ]
+                if slide.notes:
+                    card.append(
+                        f'<div class="slide-notes"><div class="notes-title">{tr("Presenter Notes:")}</div>'
+                        f'<p>{html.escape(slide.notes)}</p></div>'
+                    )
+                card.append("</div>")
+                cards_html.append("".join(card))
+
+            self._slide_cards = cards_html
+            self._last_body_html = "".join(cards_html)
+            self._total_slides = total
+            self._populate_slide_outline(titles)
+            self._render_current_view()
+            self._update_footer_state(total)
+        except (zipfile.BadZipFile, Exception) as exc:
+            self._error_state = ("load_error", str(exc))
+            self._show_error(safe_tr("Error loading presentation: %s", str(exc)))
+            self.browser.setPlainText(tr("Unable to display presentation."))
+            self._update_footer_state(0)
 
     def _show_error(self, message: str) -> None:
         self.error_label.setText(message)
@@ -915,8 +1307,10 @@ class PresentationPanel(BaseViewerPanel):
             slide_h = prs.slide_height
 
             cards_html = []
+            titles: list[str] = []
             for idx, slide in enumerate(slides, start=1):
                 title_text, sub_title = _find_best_title(slide, slide_h)
+                titles.append(title_text)
                 body_content = _format_slide_content(slide, title_text, sub_title, slide_w, slide_h)
                 notes_text = ""
 
@@ -956,14 +1350,11 @@ class PresentationPanel(BaseViewerPanel):
                 card.append('</div>')
                 cards_html.append(''.join(card))
 
+            self._slide_cards = cards_html
             self._last_body_html = ''.join(cards_html)
-            dark = _presentation_is_dark()
-            self._rendered_dark = dark
-            css = _build_ppt_css(dark)
-            full_html = f"<html><head>{css}</head><body>{self._last_body_html}</body></html>"
-            self.browser.setHtml(full_html)
             self._total_slides = total
-            self._index_slide_anchors()
+            self._populate_slide_outline(titles)
+            self._render_current_view()
 
             self._update_footer_state(total)
 
@@ -1014,9 +1405,18 @@ class PresentationPanel(BaseViewerPanel):
     def cleanup(self) -> None:
         super().cleanup()
         self._jump_timer.stop()
+        self._ql_generation += 1
+        self._ql_jobs.clear()
+        if hasattr(self, "ql_preview"):
+            self.ql_preview.cleanup()
+        if hasattr(self, "content_stack"):
+            self.content_stack.setCurrentWidget(self.browser)
         self._current_slide_idx = 1
         self._total_slides = 0
         self._slide_start_blocks.clear()
+        self._slide_cards = []
+        if hasattr(self, "slide_outline_list"):
+            self._populate_slide_outline([])
         self._is_jumping = False
         self._last_body_html = None
         self._error_state = None
@@ -1032,6 +1432,15 @@ class PresentationPanel(BaseViewerPanel):
         self._update_nav_buttons()
 
     def retranslate_ui(self) -> None:
+        if hasattr(self, "outline_btn"):
+            self.outline_btn.setText(tr("Slides"))
+            self.outline_btn.setToolTip(tr("Toggle Slide Outline Sidebar"))
+        if hasattr(self, "single_slide_btn"):
+            self.single_slide_btn.setText(tr("Slide Mode (16:9)"))
+            self.single_slide_btn.setToolTip(tr("Toggle 16:9 Single-Slide Presentation Mode"))
+        if hasattr(self, "quicklook_btn"):
+            self.quicklook_btn.setText(tr("QuickLook"))
+            self.quicklook_btn.setToolTip(tr("Toggle macOS QuickLook High-Fidelity Preview"))
         if hasattr(self, "pagination"):
             self.pagination.update_tooltips()
         else:
@@ -1044,7 +1453,7 @@ class PresentationPanel(BaseViewerPanel):
             self.info_lbl.setText(safe_tr("%d slides", self._total_slides))
         else:
             self.info_lbl.setText("")
-        self.footer_widget.do_layout()
+        self._update_nav_buttons()
         if self._error_state is not None:
             kind, detail = self._error_state
             if kind == "empty":

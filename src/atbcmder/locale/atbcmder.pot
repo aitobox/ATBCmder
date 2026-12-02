@@ -170,7 +170,7 @@ msgstr ""
 msgid "%d lines, %d words, %d headings"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:764
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:903
 #: src/atbcmder/ui/universal_viewer/data_panel.py:970
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1015
 msgid "%d matches"
@@ -193,11 +193,11 @@ msgstr ""
 msgid "%d of %d files completed."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:603
+#: src/atbcmder/ui/universal_viewer/document_panel.py:849
 msgid "%d pages"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:601
+#: src/atbcmder/ui/universal_viewer/document_panel.py:847
 msgid "%d pages, %d words"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgstr ""
 msgid "%d rows in %.1f ms"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:668
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1316
 msgid "%d rows, %d columns"
 msgstr ""
 
@@ -235,8 +235,8 @@ msgstr ""
 msgid "%d selected"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:888
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1044
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1280
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1453
 msgid "%d slides"
 msgstr ""
 
@@ -735,7 +735,7 @@ msgstr ""
 msgid "(%d files)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:622
+#: src/atbcmder/ui/universal_viewer/document_panel.py:904
 msgid "(Document contains no readable content)"
 msgstr ""
 
@@ -764,7 +764,8 @@ msgstr ""
 msgid "(No subfolders)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:947
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1243
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1341
 msgid "(No text content)"
 msgstr ""
 
@@ -1581,6 +1582,18 @@ msgstr ""
 msgid "Appearance:"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1196
+msgid "Apple Keynote preview"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:814
+msgid "Apple Numbers preview"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:764
+msgid "Apple Pages preview"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_file_associations.py:342
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:265
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:666
@@ -1905,6 +1918,10 @@ msgstr ""
 msgid "Authentication Failed"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:360
+msgid "Author(s):"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:102
 msgid "Author:"
 msgstr ""
@@ -2199,8 +2216,17 @@ msgstr ""
 msgid "Blue"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:407
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1217
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:549
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:806
+msgid "Book Cover & Metadata"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:320
+msgid "Book Info & Metadata"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:534
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1683
 msgid "Bookmarks"
 msgstr ""
 
@@ -2384,6 +2410,10 @@ msgstr ""
 
 #: src/atbcmder/ui/editor/status_bar.py:721
 msgid "CRLF (Windows)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
+msgid "CSV Files (*.csv)"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:1127
@@ -2819,8 +2849,13 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:690
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1364
 msgid "Cell %s%s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:500
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1541
+msgid "Cell formula or value"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:1418
@@ -2894,6 +2929,10 @@ msgstr ""
 msgid "Channels"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:365
+msgid "Chapters:"
+msgstr ""
+
 #: src/atbcmder/ui/editor/status_bar.py:700
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr ""
@@ -2905,6 +2944,10 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/status_popup.py:328
 msgid "Charging"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:565
+msgid "Chart"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:1014
@@ -3239,8 +3282,8 @@ msgstr ""
 msgid "Close Other Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:498
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1261
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:625
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1727
 msgid "Close Search Bar (Esc)"
 msgstr ""
 
@@ -3336,8 +3379,8 @@ msgstr ""
 msgid "Color Tags (macOS)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:278
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1215
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:376
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1681
 msgid "Color Theme"
 msgstr ""
 
@@ -4087,7 +4130,7 @@ msgstr ""
 msgid "Convert Case:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:645
+#: src/atbcmder/ui/universal_viewer/document_panel.py:921
 msgid "Converting document…"
 msgstr ""
 
@@ -4257,6 +4300,11 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:267
 msgid "Copy Selected File Names"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:495
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1672
+msgid "Copy Selected Text"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:1382
@@ -4638,12 +4686,13 @@ msgid ""
 "omplete comparison succeeds."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:630
+#: src/atbcmder/ui/universal_viewer/document_panel.py:879
+#: src/atbcmder/ui/universal_viewer/document_panel.py:895
 msgid "Could not read DOCX document: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:972
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1059
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1363
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1468
 msgid "Could not read PPTX presentation: %s"
 msgstr ""
 
@@ -4720,9 +4769,22 @@ msgstr ""
 msgid "Count Directory Content"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
+msgid "Count: %d"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
+msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
+msgstr ""
+
 #: src/atbcmder/ui/multi_rename.py:85
 #: src/atbcmder/ui/multi_rename.py:606
 msgid "Counter Settings"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
+msgid "Cover Offset"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:191
@@ -5011,6 +5073,8 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_general.py:109
 #: src/atbcmder/ui/options/page_general.py:214
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:504
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:818
 msgid "Dark"
 msgstr ""
 
@@ -5060,9 +5124,8 @@ msgstr ""
 msgid "Debug Mode"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:424
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:510
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:952
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:486
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:799
 msgid "Decrease font size"
 msgstr ""
 
@@ -5100,8 +5163,8 @@ msgstr ""
 msgid "Default Font Size:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1212
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:375
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1678
 msgid "Default Theme"
 msgstr ""
 
@@ -5266,6 +5329,10 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/clean_panel.py:879
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:176
 msgid "Description"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:378
+msgid "Description:"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:386
@@ -5679,6 +5746,11 @@ msgstr ""
 msgid "Dismiss notice and keep the buffer open"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:337
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1656
+msgid "Display Page 1 Solo as Book Cover in Dual View"
+msgstr ""
+
 #: src/atbcmder/ui/tooltip_registry.py:176
 msgid ""
 "Display all files from the current folder and its subfolders in "
@@ -5740,18 +5812,20 @@ msgstr ""
 msgid "Document Properties"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:385
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1250
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:512
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1716
 msgid "Document Properties (Ctrl+I)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:385
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1250
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:512
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1716
 msgid "Document Properties (⌘I)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:496
-#: src/atbcmder/ui/universal_viewer/document_panel.py:506
+#: src/atbcmder/ui/universal_viewer/document_panel.py:697
+#: src/atbcmder/ui/universal_viewer/document_panel.py:707
+#: src/atbcmder/ui/universal_viewer/document_panel.py:736
+#: src/atbcmder/ui/universal_viewer/document_panel.py:747
 msgid "Document is empty."
 msgstr ""
 
@@ -5924,8 +5998,8 @@ msgid ""
 "orize in Network Connection Manager."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:239
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1200
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:323
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1652
 msgid "Dual View"
 msgstr ""
 
@@ -5968,7 +6042,7 @@ msgstr ""
 msgid "Duration"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:141
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:182
 msgid "EPUB file not found: {path}"
 msgstr ""
 
@@ -6002,7 +6076,7 @@ msgstr ""
 msgid "EXIF Metadata"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:931
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1321
 msgid ""
 "Ebook support is not installed.\n"
 "Install with: pip install ebooklib"
@@ -6516,8 +6590,8 @@ msgstr ""
 msgid "Error loading directory: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:512
-#: src/atbcmder/ui/universal_viewer/document_panel.py:723
+#: src/atbcmder/ui/universal_viewer/document_panel.py:713
+#: src/atbcmder/ui/universal_viewer/document_panel.py:999
 msgid "Error loading file: %s"
 msgstr ""
 
@@ -6525,14 +6599,16 @@ msgstr ""
 msgid "Error loading image"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:862
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1010
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1061
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1151
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1262
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1401
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1470
 msgid "Error loading presentation: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:477
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:495
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:727
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:756
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:836
 msgid "Error loading spreadsheet: %s"
 msgstr ""
 
@@ -6753,11 +6829,20 @@ msgid ""
 msgstr ""
 
 #: src/atbcmder/ui/export_config_dialog.py:125
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:466
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1543
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:490
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1669
 msgid "Export"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:1381
 msgid "Export / Copy"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1544
+msgid "Export Active Sheet as CSV, JSON, or Markdown"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:1125
@@ -6769,6 +6854,11 @@ msgstr ""
 #: src/atbcmder/ui/export_config_dialog.py:130
 #: src/atbcmder/ui/options/page_hotkeys.py:199
 msgid "Export Configuration"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:493
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1670
+msgid "Export Current Page or Copy Selected Text"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:668
@@ -6801,6 +6891,24 @@ msgstr ""
 msgid "Export Markdown as PDF"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1417
+msgid "Export Page as PNG"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:497
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1674
+msgid "Export Page as PNG…"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1446
+msgid "Export Page as Text"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:499
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1676
+msgid "Export Page as Text…"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:589
 msgid "Export Query Results as CSV"
 msgstr ""
@@ -6815,6 +6923,19 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:470
 msgid "Export Report..."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1017
+msgid "Export Sheet as CSV"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
+msgid "Export Sheet as JSON"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
+msgid "Export Sheet as Markdown"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:1145
@@ -6837,6 +6958,8 @@ msgstr ""
 msgid "Export Table as SQL"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:469
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1546
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:616
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:589
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1530
@@ -6848,10 +6971,17 @@ msgstr ""
 msgid "Export as HTML…"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:471
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1548
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:617
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1531
 msgid "Export as JSON…"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:473
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
+msgid "Export as Markdown…"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
@@ -7040,7 +7170,7 @@ msgstr ""
 msgid "Extracted %d items"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:998
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1389
 msgid "Extracted Presentation Text"
 msgstr ""
 
@@ -7191,6 +7321,10 @@ msgstr ""
 msgid "Failed to export configuration: %s"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1044
+msgid "Failed to export sheet: %s"
+msgstr ""
+
 #: src/atbcmder/ui/main_window_config_commands.py:169
 msgid "Failed to import configuration: %s"
 msgstr ""
@@ -7212,8 +7346,8 @@ msgstr ""
 msgid "Failed to launch terminal"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:381
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:434
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:746
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:833
 msgid ""
 "Failed to load EPUB:\n"
 "%s"
@@ -7483,7 +7617,9 @@ msgstr ""
 msgid "File inspection (F3 Viewer & F4 Editor)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:474
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:724
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:754
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:789
 msgid "File is corrupted or not a valid archive."
 msgstr ""
 
@@ -7721,6 +7857,11 @@ msgstr ""
 msgid "Filter results by name or path; display only, scan scope unchanged"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:458
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1539
+msgid "Filter rows…"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:555
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1526
 msgid "Filter tables..."
@@ -7791,13 +7932,13 @@ msgid "Find Files"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:486
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1259
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:613
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1725
 msgid "Find Next"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1257
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:607
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1723
 msgid "Find Prev"
 msgstr ""
 
@@ -7848,8 +7989,8 @@ msgstr ""
 
 #: src/atbcmder/ui/multi_rename.py:139
 #: src/atbcmder/ui/multi_rename.py:611
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:466
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1253
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:593
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1719
 msgid "Find:"
 msgstr ""
 
@@ -7886,11 +8027,11 @@ msgstr ""
 msgid "First split file must end with .001 extension."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:289
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:997
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1001
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1241
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:387
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1234
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1238
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1256
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1707
 msgid "Fit height"
 msgstr ""
 
@@ -7900,13 +8041,13 @@ msgstr ""
 msgid "Fit to Window"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:289
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:291
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:294
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:991
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:995
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1017
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1239
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:387
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:389
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:392
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1228
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1232
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1254
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1705
 msgid "Fit width"
 msgstr ""
 
@@ -8038,6 +8179,11 @@ msgid ""
 "izes include all contents."
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:505
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:819
+msgid "Follow System"
+msgstr ""
+
 #: src/atbcmder/ui/copy_dialog.py:198
 #: src/atbcmder/ui/copy_dialog.py:434
 msgid "Follow links"
@@ -8051,6 +8197,11 @@ msgstr ""
 msgid ""
 "Follow the macOS appearance, or always use Light or Dark. Applie"
 "s to the macOS Native theme."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:522
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:803
+msgid "Font Family"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:324
@@ -8136,6 +8287,11 @@ msgstr ""
 msgid "Format:"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:426
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1524
+msgid "Formulas"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:590
 msgid "Forward 10s (Right Arrow)"
 msgstr ""
@@ -8191,6 +8347,26 @@ msgstr ""
 msgid "Freehand"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:440
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1530
+msgid "Freeze Col A"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1531
+msgid "Freeze First Column While Scrolling"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1528
+msgid "Freeze First Row While Scrolling"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:433
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1527
+msgid "Freeze Row 1"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:625
 msgid "From"
 msgstr ""
@@ -8226,6 +8402,11 @@ msgstr ""
 #: src/atbcmder/ui/quick_view_panel.py:170
 #: src/atbcmder/ui/quick_view_panel.py:429
 msgid "Full Path:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:539
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:829
+msgid "Full Width"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:58
@@ -8313,6 +8494,11 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "General Plugin Settings"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:924
+#: src/atbcmder/ui/universal_viewer/document_panel.py:636
+msgid "Generating QuickLook preview…"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_general.py:205
@@ -8868,6 +9054,10 @@ msgstr ""
 msgid "Icons configuration"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:364
+msgid "Identifier:"
+msgstr ""
+
 #: src/atbcmder/ui/editor/file_watcher_banner.py:175
 #: src/atbcmder/core/commands/dummy_i18n.py:447
 msgid "Ignore"
@@ -9023,14 +9213,13 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:96
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:112
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:566
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:582
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:697
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:713
 msgid "Incorrect password. Please try again."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:425
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:514
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:955
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:490
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:800
 msgid "Increase font size"
 msgstr ""
 
@@ -9069,8 +9258,10 @@ msgstr ""
 msgid "Indexes (%d)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:382
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1249
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:509
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1715
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:548
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:814
 msgid "Info"
 msgstr ""
 
@@ -9296,18 +9487,22 @@ msgstr ""
 msgid "JSON"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1018
+msgid "JSON Files (*.json)"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:590
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1016
 msgid "JSON Files (*.json);;All Files (*)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:317
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1227
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:415
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1693
 msgid "Jump Back"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:362
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1229
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:460
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1695
 msgid "Jump Forward"
 msgstr ""
 
@@ -9419,10 +9614,11 @@ msgid "Language selection"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_language.py:84
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:362
 msgid "Language:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:858
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1147
 #: src/atbcmder/ui/universal_viewer/image_panel.py:899
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1216
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:431
@@ -9551,7 +9747,7 @@ msgstr ""
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:638
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1282
 msgid ""
 "Legacy Excel (XLS) preview requires 'xlrd' library. Please convert to XLSX."
 msgstr ""
@@ -9607,6 +9803,8 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_general.py:108
 #: src/atbcmder/ui/options/page_general.py:213
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:502
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:816
 msgid "Light"
 msgstr ""
 
@@ -9621,6 +9819,11 @@ msgstr ""
 msgid ""
 "Limit comparison only to the files and folders selected in the m"
 "ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:530
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:804
+msgid "Line Height"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:258
@@ -9760,14 +9963,26 @@ msgstr ""
 msgid "Loaded %1 applications."
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1539
+msgid "Loading chapter…"
+msgstr ""
+
 #: src/atbcmder/ui/file_panel.py:383
 #: src/atbcmder/ui/file_panel.py:570
 msgid "Loading directory contents..."
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/document_panel.py:862
+msgid "Loading document…"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/image_panel.py:967
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1212
 msgid "Loading image..."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:731
+msgid "Loading workbook…"
 msgstr ""
 
 #: src/atbcmder/ui/breadcrumb_bar.py:723
@@ -9981,8 +10196,8 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:359
 #: src/atbcmder/ui/split_link_dlg.py:626
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:770
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:858
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:859
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1147
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1148
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1154
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:431
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:432
@@ -10109,6 +10324,11 @@ msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:179
 msgid "MarkUnMarkAll"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
+msgid "Markdown Files (*.md)"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:2285
@@ -10244,6 +10464,11 @@ msgstr ""
 msgid "Media Information (I)"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:537
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:827
+msgid "Medium"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/status_popup.py:180
 #: src/atbcmder/ui/system_tools/status_popup.py:314
 msgid "Memory"
@@ -10361,6 +10586,11 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:202
 msgid "Mono (1)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:516
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:824
+msgid "Monospace"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1675
@@ -10643,6 +10873,11 @@ msgstr ""
 msgid "Name:"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:536
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:826
+msgid "Narrow"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_fileview.py:204
 msgid "Natural (numeric) sorting"
 msgstr ""
@@ -10848,15 +11083,20 @@ msgstr ""
 msgid "Next Frame"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:566
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:808
+msgid "Next Match"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1191
-#: src/atbcmder/ui/universal_viewer/document_panel.py:762
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:353
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1225
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1056
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:451
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1691
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:113
 msgid "Next Page"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1039
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1448
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:109
 msgid "Next Slide"
 msgstr ""
@@ -10874,9 +11114,8 @@ msgstr ""
 msgid "Next Video (Page Down)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:423
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:506
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:949
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:482
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:798
 msgid "Next chapter"
 msgstr ""
 
@@ -10925,8 +11164,8 @@ msgstr ""
 msgid "NextView"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1214
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:375
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1680
 msgid "Night Theme"
 msgstr ""
 
@@ -10946,6 +11185,11 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:678
 msgid "No Bundle Identifier"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:343
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:345
+msgid "No Cover"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1462
@@ -11066,6 +11310,10 @@ msgid ""
 "cess is required to scan system caches."
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:382
+msgid "No description available."
+msgstr ""
+
 #: src/atbcmder/ui/diff_viewer.py:626
 #: src/atbcmder/ui/diff_viewer.py:752
 msgid "No differences"
@@ -11093,6 +11341,18 @@ msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:200
 msgid "No driver found for scheme: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1187
+msgid "No embedded QuickLook preview found in this Keynote presentation."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:805
+msgid "No embedded QuickLook preview found in this Numbers document."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:754
+msgid "No embedded QuickLook preview found in this Pages document."
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:1417
@@ -11132,7 +11392,9 @@ msgstr ""
 msgid "No match in loaded segment (%.1f/%.1f MB). Searching deeper..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:761
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:900
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1201
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1682
 #: src/atbcmder/ui/universal_viewer/search_bar.py:228
 msgid "No matches"
 msgstr ""
@@ -11944,6 +12206,11 @@ msgstr ""
 msgid "Others"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/document_panel.py:352
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1045
+msgid "Outline"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:246
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:811
 msgid "Outline (Alt+O)"
@@ -12038,6 +12305,10 @@ msgstr ""
 msgid "PDF Files (*.pdf);;All Files (*)"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:327
+msgid "PDF preview engine is not available."
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/system_status_panel.py:517
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1049
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1578
@@ -12045,6 +12316,10 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/status_popup.py:237
 #: src/atbcmder/ui/system_tools/status_popup.py:437
 msgid "PID"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1419
+msgid "PNG Images (*.png)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:3299
@@ -12104,7 +12379,7 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:850
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1157
-#: src/atbcmder/ui/universal_viewer/document_panel.py:549
+#: src/atbcmder/ui/universal_viewer/document_panel.py:795
 msgid "Page %d / %d"
 msgstr ""
 
@@ -12112,8 +12387,8 @@ msgstr ""
 msgid "Page Count:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:763
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1231
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1057
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1697
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:114
 msgid "Page Number"
 msgstr ""
@@ -12493,14 +12768,17 @@ msgstr ""
 msgid "Preparing..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:910
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1055
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1209
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1302
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1464
 msgid "Presentation contains no slides."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:840
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:852
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1051
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1129
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1141
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1168
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1181
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1460
 msgid "Presentation is empty."
 msgstr ""
 
@@ -12508,7 +12786,8 @@ msgstr ""
 msgid "Presentations"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1248
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1346
 msgid "Presenter Notes:"
 msgstr ""
 
@@ -12598,15 +12877,20 @@ msgstr ""
 msgid "Previous Frame"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:561
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:807
+msgid "Previous Match"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1190
-#: src/atbcmder/ui/universal_viewer/document_panel.py:761
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:327
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1223
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1055
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:425
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1689
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:112
 msgid "Previous Page"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1038
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1447
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:108
 msgid "Previous Slide"
 msgstr ""
@@ -12620,9 +12904,8 @@ msgstr ""
 msgid "Previous Video (Page Up)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:422
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:501
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:945
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:477
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:797
 msgid "Previous chapter"
 msgstr ""
 
@@ -12669,6 +12952,21 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:916
 msgid "Primary Shortcut:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:480
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1665
+msgid "Print"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
+msgid "Print Document (Ctrl+P)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:483
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1666
+msgid "Print Document (⌘P)"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:355
@@ -12772,6 +13070,14 @@ msgstr ""
 msgid "Provider:"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:363
+msgid "Published:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:361
+msgid "Publisher:"
+msgstr ""
+
 #: src/atbcmder/core/license_service.py:164
 msgid "Purchase cancelled by user"
 msgstr ""
@@ -12790,7 +13096,7 @@ msgstr ""
 msgid "Purple"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:88
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:115
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr ""
 
@@ -12928,6 +13234,35 @@ msgstr ""
 msgid "QuickFilter uncheckAll"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:711
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1442
+#: src/atbcmder/ui/universal_viewer/document_panel.py:359
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1048
+msgid "QuickLook"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:237
+msgid "QuickLook did not generate a preview for this file."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:953
+#: src/atbcmder/ui/universal_viewer/document_panel.py:665
+msgid "QuickLook fallback to built-in view: %s"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:952
+#: src/atbcmder/ui/universal_viewer/document_panel.py:664
+msgid "QuickLook preview failed."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:198
+msgid "QuickLook preview is only available on macOS."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:215
+msgid "QuickLook preview timed out."
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:260
 msgid "QuickSearch checkAll"
 msgstr ""
@@ -13049,6 +13384,16 @@ msgstr ""
 #: src/atbcmder/ui/main_window_network.py:58
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Read-only archive VFS"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:507
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:802
+msgid "Reader Theme"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:544
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:805
+msgid "Reading Width"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:964
@@ -13768,9 +14113,14 @@ msgstr ""
 msgid "Rotate 90° (R)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:264
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1207
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:367
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1663
 msgid "Rotate 90° Clockwise"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:358
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1661
+msgid "Rotate 90° Counter-Clockwise"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:2082
@@ -13937,6 +14287,11 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/media_info_dialog.py:213
 msgid "Sample Rate"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:515
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:823
+msgid "Sans-Serif"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor_color.py:105
@@ -14395,10 +14750,10 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:79
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:783
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:372
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:409
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1221
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1245
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:470
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:536
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1687
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1711
 #: src/atbcmder/ui/editor/window.py:407
 #: src/atbcmder/ui/editor/window.py:2022
 msgid "Search"
@@ -14416,13 +14771,13 @@ msgstr ""
 msgid "Search Configuration"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:376
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1246
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:474
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1712
 msgid "Search Document (Ctrl+F)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:376
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1246
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:474
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1712
 msgid "Search Document (⌘F)"
 msgstr ""
 
@@ -14543,8 +14898,8 @@ msgstr ""
 msgid "Search stopped. %d %s found."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:470
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1255
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:597
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1721
 msgid "Search text in PDF..."
 msgstr ""
 
@@ -14581,9 +14936,8 @@ msgstr ""
 msgid "Searching with Spotlight..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:432
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:525
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:964
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:554
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:831
 msgid "Search…"
 msgstr ""
 
@@ -15018,7 +15372,7 @@ msgstr ""
 msgid "Selected %d visible items"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:702
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1376
 msgid "Selected %s:%s (%d × %d, %d cells)"
 msgstr ""
 
@@ -15113,8 +15467,13 @@ msgstr ""
 msgid "Separator"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1213
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:503
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:817
+msgid "Sepia"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:375
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1679
 msgid "Sepia Theme"
 msgstr ""
 
@@ -15124,6 +15483,11 @@ msgstr ""
 
 #: src/atbcmder/ui/disk_benchmark_dialog.py:63
 msgid "Sequential write"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:514
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:822
+msgid "Serif"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1009
@@ -16015,12 +16379,12 @@ msgstr ""
 msgid "Showing Original (Before)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:701
+#: src/atbcmder/ui/universal_viewer/document_panel.py:977
 msgid "Showing extracted text preview for legacy format (%s)."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:994
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1057
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1385
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1466
 msgid "Showing extracted text preview for legacy format (.ppt)."
 msgstr ""
 
@@ -16032,8 +16396,8 @@ msgstr ""
 msgid "Shuffle"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:229
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1197
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:313
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1649
 msgid "Sidebar"
 msgstr ""
 
@@ -16042,8 +16406,8 @@ msgstr ""
 msgid "Single Mark"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:248
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1203
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:343
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1658
 msgid "Single Page"
 msgstr ""
 
@@ -16154,15 +16518,18 @@ msgstr ""
 #: src/atbcmder/core/file_ops.py:512
 #: src/atbcmder/worker/io_engine.py:488
 #: src/atbcmder/ui/universal_viewer/media_panel.py:593
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:445
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:846
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:898
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:981
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1053
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:684
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:796
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1135
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1176
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1290
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1372
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1462
 #: src/atbcmder/ui/universal_viewer/image_panel.py:894
 #: src/atbcmder/ui/universal_viewer/image_panel.py:1214
 #: src/atbcmder/ui/universal_viewer/font_panel.py:306
-#: src/atbcmder/ui/universal_viewer/document_panel.py:501
+#: src/atbcmder/ui/universal_viewer/document_panel.py:702
+#: src/atbcmder/ui/universal_viewer/document_panel.py:743
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:917
 #: src/atbcmder/ui/universal_viewer/text_panel.py:227
 #: src/atbcmder/ui/universal_viewer/text_panel.py:317
@@ -16202,13 +16569,29 @@ msgstr ""
 msgid "Skipped unsafe remote name: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:931
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
+msgid "Slide %d"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1050
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1234
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1325
 msgid "Slide %d / %d"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1040
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
+msgid "Slide Mode (16:9)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1449
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:110
 msgid "Slide Number"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:697
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1436
+msgid "Slides"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:767
@@ -16225,6 +16608,10 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:1499
 #: src/atbcmder/ui/image_editor.py:3407
 msgid "Smart Box"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:589
+msgid "SmartArt"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:1093
@@ -16250,6 +16637,21 @@ msgstr ""
 msgid "Some items kept"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1534
+msgid "Sort Active Column Ascending"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:453
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1537
+msgid "Sort Active Column Descending"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:447
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1533
+msgid "Sort A→Z"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:455
 msgid "Sort By..."
 msgstr ""
@@ -16264,6 +16666,11 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:465
 msgid "Sort Folders First"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1536
+msgid "Sort Z→A"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1900
@@ -17048,6 +17455,11 @@ msgstr ""
 msgid "System Cleaner"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:513
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:821
+msgid "System Font"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_language.py:93
 #: src/atbcmder/ui/options/page_language.py:107
 msgid "System Language"
@@ -17361,6 +17773,7 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_file_commands.py:460
 #: src/atbcmder/ui/main_window_file_commands.py:468
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1448
 msgid "Text Files (*.txt)"
 msgstr ""
 
@@ -17638,8 +18051,6 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:153
 #: src/atbcmder/ui/options/page_plugins.py:93
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:266
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1209
 msgid "These options are not supported yet and have no effect."
 msgstr ""
 
@@ -17737,7 +18148,7 @@ msgstr ""
 msgid "This task has already finished and cannot be cancelled."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:459
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:697
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr ""
 
@@ -17745,8 +18156,8 @@ msgstr ""
 msgid "Thumbnail View"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:408
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1219
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:535
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1685
 msgid "Thumbnails"
 msgstr ""
 
@@ -17791,6 +18202,7 @@ msgid "Title"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:101
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:359
 msgid "Title:"
 msgstr ""
 
@@ -17813,6 +18225,16 @@ msgstr ""
 #: src/atbcmder/ui/editor/window.py:393
 #: src/atbcmder/ui/editor/window.py:2018
 msgid "Toggle &Comment"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:707
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1440
+msgid "Toggle 16:9 Single-Slide Presentation Mode"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1525
+msgid "Toggle Between Evaluated Values and Formulas"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:484
@@ -17862,6 +18284,11 @@ msgstr ""
 msgid "Toggle Fullscreen Console"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/document_panel.py:355
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1046
+msgid "Toggle Heading Outline Sidebar"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:432
 #: src/atbcmder/ui/options/page_hotkeys.py:485
 msgid "Toggle Hidden Files"
@@ -17902,14 +18329,19 @@ msgstr ""
 msgid "Toggle Show/Hide Files"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:234
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1198
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:318
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1650
 msgid "Toggle Sidebar (Bookmarks, Thumbnails, Search)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:252
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1204
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:347
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1659
 msgid "Toggle Single Page / Continuous Scroll"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:700
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1437
+msgid "Toggle Slide Outline Sidebar"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:448
@@ -17994,6 +18426,13 @@ msgstr ""
 msgid "Toggle hidden files"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:714
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1443
+#: src/atbcmder/ui/universal_viewer/document_panel.py:362
+#: src/atbcmder/ui/universal_viewer/document_panel.py:1049
+msgid "Toggle macOS QuickLook High-Fidelity Preview"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:173
 msgid "Toggle mark all"
 msgstr ""
@@ -18002,9 +18441,8 @@ msgstr ""
 msgid "Toggle menu bar"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:426
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:518
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:958
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:494
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:801
 msgid "Toggle night mode"
 msgstr ""
 
@@ -18285,8 +18723,8 @@ msgstr ""
 msgid "Two drives view"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:243
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1201
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:327
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1653
 msgid "Two-Page Spread View"
 msgstr ""
 
@@ -18343,12 +18781,34 @@ msgstr ""
 msgid "Unable to Open System Settings"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:631
+#: src/atbcmder/ui/universal_viewer/document_panel.py:880
+#: src/atbcmder/ui/universal_viewer/document_panel.py:896
 msgid "Unable to display document."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:973
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1199
+msgid "Unable to display embedded Keynote preview."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
+msgid "Unable to display embedded Numbers preview."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:768
+msgid "Unable to display embedded Pages preview."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1263
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1364
 msgid "Unable to display presentation."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:1563
+msgid "Unable to load chapter."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:332
+msgid "Unable to render preview image."
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:2142
@@ -18474,7 +18934,8 @@ msgstr ""
 msgid "Unknown Artist"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:160
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:210
+#: src/atbcmder/ui/universal_viewer/epub_helpers.py:355
 msgid "Unknown Author"
 msgstr ""
 
@@ -18602,7 +19063,7 @@ msgstr ""
 msgid "Untitled"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:317
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:356
 msgid "Untitled Slide"
 msgstr ""
 
@@ -19199,6 +19660,11 @@ msgstr ""
 msgid "Whole Word"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:538
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:828
+msgid "Wide"
+msgstr ""
+
 #: src/atbcmder/ui/image_editor.py:2227
 #: src/atbcmder/ui/image_editor.py:3324
 msgid "Width:"
@@ -19393,18 +19859,18 @@ msgstr ""
 msgid "Zoom Out"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:295
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1233
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:393
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1699
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:295
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1233
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:393
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1699
 msgid "Zoom Preset (⌘ + Wheel)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:307
-#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1243
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:405
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1709
 msgid "Zoom Slider"
 msgstr ""
 
@@ -19508,11 +19974,11 @@ msgstr ""
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:136
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:177
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:483
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:883
 msgid ""
 "ebooklib or PySide6-WebEngine is not available.\n"
 "Install them to enable EPUB support:\n"
@@ -19573,6 +20039,15 @@ msgstr ""
 #: src/atbcmder/ui/options/page_general.py:102
 #: src/atbcmder/ui/options/page_general.py:211
 msgid "macOS Native (Stylish)"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:201
+msgid "macOS QuickLook (qlmanage) is not available."
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/presentation_panel.py:917
+#: src/atbcmder/ui/universal_viewer/document_panel.py:629
+msgid "macOS QuickLook preview is not available in this environment."
 msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:180

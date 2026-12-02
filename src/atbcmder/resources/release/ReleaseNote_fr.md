@@ -1,7 +1,15 @@
-CurrentVersion: 3.0.0
+CurrentVersion: 3.1.0
 
 Release Note:
 ===========
+
+## 3.1.0 (2026-12-02)
+
+- Modernisation en trois phases de la visionneuse F3 et de l'éditeur F4 : Achèvement des phases 0–2 de refonte des visionneuses universelles et de l'éditeur de texte, renforçant nettement la stabilité, la cohérence d'interface et la richesse fonctionnelle (Epics #363, #370, #377, Fixes #385, #399, #402) ; correction de la copie involontaire des sélections vers le presse-papiers dans l'éditeur F4 (Fixes #360, #362)
+- Prise en charge complète des archives RAR/RAR5 et parité des commandes : Ajout de l'extraction, la compression, la navigation VFS et l'inspection RAR avec compatibilité `bsdtar` sous macOS 12/13 (Epic #339, Fixes #344) ; suppression de toutes les commandes factices restantes dans Mark/Sort, File/Panel, Window/Tools et Eject avec l'arrivée du **Gestionnaire de scripts** et du **Benchmark disque** (Epic #318, Fixes #347–#354), ainsi que les raccourcis d'actualisation `F9` / `Cmd+R` (Fixes #338, #356)
+- Optimisation mémoire/CPU et redimensionnement fluide de la fenêtre : Déploiement d'optimisations mémoire et CPU à l'exécution réduisant sensiblement l'empreinte au repos (Epic #387, Fixes #388–#398, #401) ; suppression des saccades de redimensionnement sur la fenêtre principale (#386) et correction de la boucle de croissance verticale des propriétés et du rognage des chemins longs
+- Renouveau visuel macOS natif : Icône minimaliste et graphismes Retina : Refonte de l'icône d'application et de l'icône de barre d'état dans un style épuré au trait minimaliste (Fixes #359, #361), accompagnée d'une mise à niveau Retina des icônes de thème 24x24 (#345) ; alignement des marges sur les jetons d'espacement (#334, #335) et ajustement des rôles de menu et conflits de raccourcis macOS (Epics #285, #297, Fixes #329, #332)
+- Socle technique renforcé : Catalogues i18n soignés et porte Pyright : Révision et correction des traductions littérales dans les 31 langues (Epic #305, Fixes #336, #337) ; intégration d'une porte de typage `pyright` et de délais d'expiration des tests en CI (Epic #311, #343) ; extraction des workers de `MainWindow` vers `core/` et suppression des captures d'exceptions silencieuses et fuites de signaux (Epics #289, #314, #326, #331)
 
 ## 3.0.0 (2026-11-26)
 

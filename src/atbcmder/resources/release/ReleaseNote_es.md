@@ -1,7 +1,15 @@
-CurrentVersion: 3.0.0
+CurrentVersion: 3.1.0
 
 Release Note:
 ===========
+
+## 3.1.0 (2026-12-02)
+
+- Renovación en tres fases del visor F3 y editor F4: Completadas las fases 0–2 de modernización de visores universales y editor de texto, elevando notablemente la estabilidad, coherencia visual y completitud funcional (Epics #363, #370, #377, Fixes #385, #399, #402); corregido el copiado accidental de selecciones al portapapeles en el editor F4 (Fixes #360, #362)
+- Soporte completo para archivos RAR/RAR5 y paridad total de comandos: Incorporada extracción, empaquetado, navegación VFS e inspección de RAR con compatibilidad `bsdtar` en macOS 12/13 (Epic #339, Fixes #344); eliminados todos los comandos provisionales en Mark/Sort, File/Panel, Window/Tools y Eject, lanzando el **Gestor de Scripts** y **Benchmark de Disco** (Epic #318, Fixes #347–#354), además de asignar `F9` / `Cmd+R` para actualizar (Fixes #338, #356)
+- Optimización de memoria/CPU en ejecución y redimensionado fluido: Aplicadas optimizaciones integrales de memoria y CPU que reducen el consumo en reposo (Epic #387, Fixes #388–#398, #401); eliminada la lentitud al redimensionar la ventana principal (#386) y corregidos el bucle vertical en Propiedades y el recorte de rutas largas en diálogos de progreso
+- Renovación visual nativa de macOS: icono minimalista e iconos Retina: Rediseño del icono de la aplicación y de la bandeja del sistema en un estilo minimalista de líneas limpias (Fixes #359, #361) y actualización a calidad Retina de los iconos clásicos 24x24 (#345); estandarización de márgenes con tokens de espaciado (#334, #335) y ajuste de roles de menú y conflictos de atajos en macOS (Epics #285, #297, Fixes #329, #332)
+- Cimientos de ingeniería: catálogos de 31 idiomas revisados y puerta Pyright: Revisión y corrección de traducciones automáticas literales en los 31 idiomas (Epic #305, Fixes #336, #337); integrada puerta de verificación de tipos `pyright` y límites de tiempo en CI (Epic #311, #343); extraídos los workers de sincronización de `MainWindow` a `core/` y eliminadas capturas silenciosas de excepciones y fugas de señales (Epics #289, #314, #326, #331)
 
 ## 3.0.0 (2026-11-26)
 

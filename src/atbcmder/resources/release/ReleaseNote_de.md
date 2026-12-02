@@ -1,7 +1,15 @@
-CurrentVersion: 3.0.0
+CurrentVersion: 3.1.0
 
 Release Note:
 ===========
+
+## 3.1.0 (2026-12-02)
+
+- Dreistufige Modernisierung von F3-Viewer & F4-Editor: Phasen 0–2 der Überarbeitung von Universal-Viewern und Texteditor abgeschlossen, wodurch Stabilität, UI-Konsistenz und Funktionsumfang deutlich gesteigert wurden (Epics #363, #370, #377, Fixes #385, #399, #402); unerwünschtes automatisches Kopieren von Textauswahlen in die Zwischenablage im F4-Editor behoben (Fixes #360, #362)
+- Volle RAR/RAR5-Archivunterstützung & vollständige Befehlsparität: Extraktion, Packen, VFS-Durchsuchen und Prüfen von RAR-Archiven inklusive `bsdtar`-Kompatibilität unter macOS 12/13 hinzugefügt (Epic #339, Fixes #344); alle verbliebenen Stub-Befehle in Mark/Sort, File/Panel, Window/Tools und Eject beseitigt, **Script Manager** und **Disk Benchmark** veröffentlicht (Epic #318, Fixes #347–#354) sowie `F9` / `Cmd+R` zum Aktualisieren verknüpft (Fixes #338, #356)
+- Laufzeit-Speicher-/CPU-Optimierung & ruckelfreie Fenstergrößenänderung: Umfassende Speicher- und CPU-Optimierungen im laufenden Betrieb senken Grundlast und Ressourcenverbrauch spürbar (Epic #387, Fixes #388–#398, #401); Verzögerungen beim Vergrößern/Verkleinern des Hauptfensters über Zeichen-, Layout- und Ereignispfade beseitigt (#386) sowie Höhen-Endlosschleifen im Eigenschaftendialog und Pfadabschneidungen im Fortschrittsdialog behoben
+- macOS-natives Design-Update: Minimalistisches Line-Art-Icon & Retina-Grafiken: Anwendungs- und Tray-Symbol im klaren, minimalistischen Line-Art-Stil neu gestaltet (Fixes #359, #361) und klassische 24x24-Theme-Icons auf Retina-Qualität angehoben (#345); Abstände auf Design-Tokens vereinheitlicht (#334, #335) sowie macOS-Menürollen und Tastenkürzelkonflikte bereinigt (Epics #285, #297, Fixes #329, #332)
+- Solides Engineering-Fundament: Authentische 31-Sprachen-Kataloge & Pyright-Gate: Wörtliche Maschinenübersetzungen in allen 31 Sprachkatalogen überprüft und korrigiert (Epic #305, Fixes #336, #337); `pyright`-Typprüfung und Test-Timeouts in die CI integriert (Epic #311, #343); Sync-Worker aus `MainWindow` nach `core/` ausgelagert sowie stille Ausnahmebehandlungen und Signal-Lecks beseitigt (Epics #289, #314, #326, #331)
 
 ## 3.0.0 (2026-11-26)
 

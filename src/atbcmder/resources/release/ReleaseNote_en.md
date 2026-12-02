@@ -1,7 +1,15 @@
-CurrentVersion: 3.0.0
+CurrentVersion: 3.1.0
 
 Release Note:
 ===========
+
+## 3.1.0 (2026-12-02)
+
+- Three-Phase F3 Viewer & F4 Editor Overhaul: Completed Phases 0–2 of the F3/F4 viewer and editor modernization, elevating stability, UI consistency, and feature completeness across universal viewers and the text editor (Epics #363, #370, #377, Fixes #385, #399, #402); stopped the F4 editor from inadvertently copying text selections to the system clipboard (Fixes #360, #362)
+- Full RAR/RAR5 Archive Support & Complete Command Parity: Added RAR extraction, packing, VFS browsing, and inspection with macOS 12/13 `bsdtar` compatibility (Epic #339, Fixes #344); eliminated all remaining stub commands across Mark/Sort, File/Panel, Window/Tools, and Eject while shipping **Script Manager** and **Disk Benchmark** (Epic #318, Fixes #347–#354), plus `F9` / `Cmd+R` refresh shortcuts (Fixes #338, #356)
+- Runtime Memory/CPU Optimization & Lag-Free Window Resizing: Executed comprehensive runtime memory and CPU optimizations to lower idle footprint and resource usage (Epic #387, Fixes #388–#398, #401); eliminated MainWindow resize lag across paint, layout, and event paths (#386), and fixed PropertiesDialog vertical growth loops and progress dialog path clipping
+- macOS-Native Visual Refresh & Minimalist Line-Art Icons: Redesigned the app icon and tray glyph in a crisp minimalist line-art style (Fixes #359, #361) and upgraded legacy 24x24 theme icons to Retina-quality artwork (#345); standardized margins/spacing on design tokens (#334, #335) and refined macOS menu bar roles and shortcut conflicts (Epics #285, #297, Fixes #329, #332)
+- Engineering Foundations: Honest 31-Locale Catalogs & Pyright Gate: Audited and replaced literal machine translations across all 31 locale catalogs (Epic #305, Fixes #336, #337); added a `pyright` type-checking gate and test timeouts to CI (Epic #311, #343); decomposed `MainWindow` sync workers into `core/` and eliminated silent broad exception handlers and signal leaks (Epics #289, #314, #326, #331)
 
 ## 3.0.0 (2026-11-26)
 

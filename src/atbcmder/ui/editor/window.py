@@ -1035,12 +1035,18 @@ class EditorWindow(QMainWindow):
             )
             return None
 
-        diff_result = TextDiffer().diff_files(self.filepath, tmp_path)
+        try:
+            diff_result = TextDiffer().diff_files(self.filepath, tmp_path)
+        except Exception as exc:
+            self._remove_diff_temp_file(tmp_path)
+            QMessageBox.critical(
+                self,
+                tr("Diff Unsaved Changes"),
+                safe_tr("Could not prepare diff preview:\n%s", str(exc)),
+            )
+            return None
         if not diff_result.hunks:
-            try:
-                os.unlink(tmp_path)
-            except OSError:  # best-effort temp file cleanup when no diff hunks exist
-                pass
+            self._remove_diff_temp_file(tmp_path)
             QMessageBox.information(
                 self,
                 tr("Diff Unsaved Changes"),

@@ -166,3 +166,49 @@ def test_dialog_reuses_panel_with_new_database(qtbot: QtBot, tmp_path: Path) -> 
     assert_closed(previous)
     assert panel.table_view.model().index(0, 0).data() == "second-0"
     viewer.close()
+
+
+def test_table_load_runnable_closes_connection_when_cancelled(tmp_path: Path, monkeypatch) -> None:
+    from atbcmder.ui.universal_viewer import sqlite_panel as sp
+
+    filepath = make_database(tmp_path / "cancel_load.sqlite", "row")
+    closed = []
+    real_open = sp.open_read_only
+
+    def _tracking_open(path: str):
+        opened = real_open(path)
+        orig_close = opened.connection.close
+
+        class _ConnProxy:
+            def __getattr__(self, name: str):
+                return getattr(opened.connection, name)
+
+            def cursor(self):
+                return opened.connection.cursor()
+
+            def interrupt(self):
+                opened.connection.interrupt()
+
+            def close(self):
+                closed.append(True)
+                orig_close()
+
+        return type(opened)(connection=_ConnProxy(), snapshot=opened.snapshot)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(sp, "open_read_only", _tracking_open)
+    job = sp._TableLoadRunnable(filepath, "items", generation=1, batch=10)
+    emitted: list[tuple] = []
+    job.signals.loaded.connect(lambda *args: emitted.append(args))
+
+    # Cancel right after open_read_only returns by cancelling inside fetchmany via subclass hook
+    orig_build = sp.build_table_select_sql
+
+    def _build_and_cancel(*args, **kwargs):
+        job.cancel()
+        return orig_build(*args, **kwargs)
+
+    monkeypatch.setattr(sp, "build_table_select_sql", _build_and_cancel)
+    job.run()
+
+    assert closed == [True]
+    assert emitted == []

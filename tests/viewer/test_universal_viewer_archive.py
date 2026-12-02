@@ -592,3 +592,62 @@ def test_archive_encrypted_zip_and_7z_indicators_and_password_prompt(tmp_path, q
         panel.retranslate_ui()
 
     panel.cleanup()
+
+
+def test_archive_async_listing_safe_when_panel_cleaned_up_mid_load(tmp_path, qtbot, monkeypatch):
+    import threading
+    from atbcmder.ui.universal_viewer import archive_panel as ap
+    from atbcmder.ui.universal_viewer.archive_listing import ArchiveListing
+
+    zip_path = str(tmp_path / "slow.zip")
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("a.txt", "hello")
+
+    entered = threading.Event()
+    release = threading.Event()
+
+    def _slow_list(path, *, cancelled=lambda: False, max_entries=1000, password=None):
+        entered.set()
+        release.wait(timeout=3.0)
+        return ArchiveListing(entries=[("a.txt", 5, 5, "-", "-", False)], truncated=False)
+
+    monkeypatch.setattr(ap, "list_archive", _slow_list)
+
+    panel = ArchiveInspectorPanel()
+    qtbot.addWidget(panel)
+    panel.SYNC_LIST_LIMIT = 0
+    panel.load(zip_path)
+    assert entered.wait(timeout=3.0)
+    panel.cleanup()
+    panel.deleteLater()
+    release.set()
+    qtbot.wait(50)
+
+
+def test_archive_extract_rar_rejects_symlink_member(tmp_path, monkeypatch):
+    from atbcmder.ui.universal_viewer import archive_tree_helper as ath
+    from atbcmder.core.archive_drivers import ArchiveMember
+
+    class _FakeRarInfo:
+        def is_symlink(self) -> bool:
+            return True
+
+    class _FakeRarDriver:
+        def __init__(self, *args, **kwargs) -> None:
+            pass
+
+        def get_members(self) -> list[ArchiveMember]:
+            return [ArchiveMember(name="evil_link", size=0, is_dir=False, original_obj="evil_link", mtime=0.0)]
+
+        def _info_for(self, _member: ArchiveMember) -> _FakeRarInfo:
+            return _FakeRarInfo()
+
+        def extract_member(self, _member: ArchiveMember, _dest: str) -> None:
+            raise AssertionError("extract_member must not be called for symlink members")
+
+        def close(self) -> None:
+            pass
+
+    monkeypatch.setattr(ath, "RarDriver", _FakeRarDriver)
+    with pytest.raises(ath.UnsafeArchivePathError):
+        ath.extract_archive_members(str(tmp_path / "dummy.rar"), str(tmp_path / "out"))

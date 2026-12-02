@@ -6,6 +6,7 @@ import json
 import logging
 import math
 import re
+import threading
 from dataclasses import dataclass
 from typing import Any, Iterable, Optional, Sequence
 
@@ -250,15 +251,29 @@ class WorkbookLoadSignals(QObject):
 class WorkbookLoadRunnable(QRunnable):
     """Open an XLSX/XLSM/XLS/ODS workbook on a background thread pool worker."""
 
-    def __init__(self, filepath: str, ext: str, generation: int) -> None:
+    def __init__(
+        self,
+        filepath: str,
+        ext: str,
+        generation: int,
+        *,
+        cancel: Optional[threading.Event] = None,
+    ) -> None:
         super().__init__()
         self.setAutoDelete(True)
         self.signals = WorkbookLoadSignals()
         self._filepath = filepath
         self._ext = ext
         self._generation = generation
+        self._cancel = cancel
+
+    def _is_cancelled(self) -> bool:
+        return self._cancel is not None and self._cancel.is_set()
 
     def run(self) -> None:
+        if self._is_cancelled():
+            return
+        payload: Optional[WorkbookLoadPayload] = None
         try:
             if self._ext in (".xlsx", ".xlsm"):
                 import openpyxl
@@ -277,8 +292,17 @@ class WorkbookLoadRunnable(QRunnable):
                 sheets = parse_ods_workbook(self._filepath)
                 payload = WorkbookLoadPayload(kind="ods", ods_sheets=sheets)
             else:
-                self.signals.finished.emit(self._generation, self._filepath, None, f"Unsupported workbook: {self._ext}")
+                if not self._is_cancelled():
+                    self.signals.finished.emit(self._generation, self._filepath, None, f"Unsupported workbook: {self._ext}")
                 return
-            self.signals.finished.emit(self._generation, self._filepath, payload, None)
+            if self._is_cancelled():
+                close_workbook_payload(payload)
+                return
+            try:
+                self.signals.finished.emit(self._generation, self._filepath, payload, None)
+            except RuntimeError:
+                close_workbook_payload(payload)
         except Exception as exc:
-            self.signals.finished.emit(self._generation, self._filepath, None, exc)
+            close_workbook_payload(payload)
+            if not self._is_cancelled():
+                self.signals.finished.emit(self._generation, self._filepath, None, exc)

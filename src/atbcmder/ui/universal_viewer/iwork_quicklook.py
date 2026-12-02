@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import zipfile
 from dataclasses import dataclass
 from typing import Literal, Optional
@@ -118,6 +119,7 @@ def extract_iwork_preview(filepath: str) -> Optional[IWorkPreviewResult]:
             src_path = dir_entries.get(norm_key)
             if not src_path:
                 continue
+            temp_dir: Optional[str] = None
             try:
                 if os.path.getsize(src_path) > MAX_IWORK_PREVIEW_BYTES:
                     continue
@@ -132,6 +134,7 @@ def extract_iwork_preview(filepath: str) -> Optional[IWorkPreviewResult]:
                     source_entry=norm_key,
                 )
             except OSError as exc:
+                cleanup_temp_dir(temp_dir)
                 _log.debug("Failed to copy iWork preview %s: %s", src_path, exc)
                 return None
         return None
@@ -158,10 +161,14 @@ def extract_iwork_preview(filepath: str) -> Optional[IWorkPreviewResult]:
                 if len(raw) > MAX_IWORK_PREVIEW_BYTES:
                     continue
                 temp_dir = tempfile.mkdtemp(prefix="atb_iwork_")
-                ext = os.path.splitext(info.filename)[1] or (".pdf" if kind == "pdf" else ".jpg")
-                dest_path = os.path.join(temp_dir, f"preview{ext}")
-                with open(dest_path, "wb") as out:
-                    out.write(raw)
+                try:
+                    ext = os.path.splitext(info.filename)[1] or (".pdf" if kind == "pdf" else ".jpg")
+                    dest_path = os.path.join(temp_dir, f"preview{ext}")
+                    with open(dest_path, "wb") as out:
+                        out.write(raw)
+                except OSError:
+                    cleanup_temp_dir(temp_dir)
+                    raise
                 return IWorkPreviewResult(
                     kind=kind,
                     preview_path=dest_path,
@@ -249,17 +256,33 @@ class QlmanageSignals(QObject):
 class QlmanageRunnable(QRunnable):
     """Background worker that renders a high-fidelity QuickLook preview via ``qlmanage``."""
 
-    def __init__(self, filepath: str, generation: int, *, size: int = 1600) -> None:
+    def __init__(
+        self,
+        filepath: str,
+        generation: int,
+        *,
+        size: int = 1600,
+        cancel: Optional[threading.Event] = None,
+    ) -> None:
         super().__init__()
         self.setAutoDelete(True)
         self.signals = QlmanageSignals()
         self._filepath = filepath
         self._generation = generation
         self._size = size
+        self._cancel = cancel
 
     def run(self) -> None:
+        if self._cancel is not None and self._cancel.is_set():
+            return
         preview_path, temp_dir, err = run_qlmanage_preview(self._filepath, size=self._size)
-        self.signals.finished.emit(self._generation, self._filepath, preview_path, temp_dir, err)
+        if self._cancel is not None and self._cancel.is_set():
+            cleanup_temp_dir(temp_dir)
+            return
+        try:
+            self.signals.finished.emit(self._generation, self._filepath, preview_path, temp_dir, err)
+        except RuntimeError:
+            cleanup_temp_dir(temp_dir)
 
 
 class QuickLookPreviewWidget(QWidget):

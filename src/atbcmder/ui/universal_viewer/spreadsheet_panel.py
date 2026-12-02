@@ -7,6 +7,7 @@ import logging
 import os
 import re
 import stat
+import threading
 import warnings
 import zipfile
 from typing import Any, Iterator, Optional, Sequence
@@ -407,6 +408,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         self._frozen_row_view: Optional[QTableView] = None
         self._frozen_col_view: Optional[QTableView] = None
         self._load_generation: int = 0
+        self._load_cancel: Optional[threading.Event] = None
         self._load_jobs: dict[int, QObject] = {}
         self.async_load_threshold: int = self.ASYNC_LOAD_THRESHOLD
         self._updating_theme: bool = False
@@ -727,9 +729,18 @@ class SpreadsheetPanel(BaseViewerPanel):
             self._show_error(safe_tr("Error loading spreadsheet: %s", str(e)))
             self._load_empty_model()
 
+    def _cancel_workbook_load(self) -> None:
+        self._load_generation += 1
+        if self._load_cancel is not None:
+            self._load_cancel.set()
+            self._load_cancel = None
+        self._load_jobs.clear()
+
     def _start_async_workbook_load(self, filepath: str, ext: str, generation: int) -> None:
         self.status_label.setText(tr("Loading workbook…"))
-        job = WorkbookLoadRunnable(filepath, ext, generation)
+        cancel_ev = threading.Event()
+        self._load_cancel = cancel_ev
+        job = WorkbookLoadRunnable(filepath, ext, generation, cancel=cancel_ev)
         job.signals.finished.connect(
             self._on_async_workbook_loaded, Qt.ConnectionType.QueuedConnection
         )
@@ -1491,7 +1502,7 @@ class SpreadsheetPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         super().cleanup()
-        self._load_generation += 1
+        self._cancel_workbook_load()
         self._load_jobs.clear()
         self._disconnect_theme_signal()
         self._detach_frozen_views()

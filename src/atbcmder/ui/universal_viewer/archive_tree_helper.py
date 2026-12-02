@@ -624,6 +624,9 @@ def extract_archive_members(
                 if cancelled():
                     raise ExtractionCancelled()
                 dest_path = validate_archive_member_path(m.name, dest_dir)
+                info = driver._info_for(m)
+                if info.is_symlink():
+                    raise UnsafeArchivePathError(f"Refusing to extract symlink member: {m.name!r}")
                 driver.extract_member(m, dest_dir)
                 extracted.append(dest_path)
                 if progress_cb:

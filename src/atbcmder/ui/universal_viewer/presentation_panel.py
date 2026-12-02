@@ -8,6 +8,7 @@ import logging
 import os
 import re
 import stat
+import threading
 import zipfile
 from typing import Any, Optional
 
@@ -675,6 +676,7 @@ class PresentationPanel(BaseViewerPanel):
         self._slide_titles: list[str] = []
         self._single_slide_mode: bool = False
         self._ql_generation: int = 0
+        self._ql_cancel: Optional[threading.Event] = None
         self._ql_jobs: dict[int, QObject] = {}
         self._is_jumping: bool = False
         self._last_body_html: Optional[str] = None
@@ -901,9 +903,16 @@ class PresentationPanel(BaseViewerPanel):
     def _on_quicklook_toggled(self) -> None:
         self.toggle_quicklook_preview(self.quicklook_btn.isChecked())
 
+    def _cancel_quicklook_job(self) -> None:
+        self._ql_generation += 1
+        if self._ql_cancel is not None:
+            self._ql_cancel.set()
+            self._ql_cancel = None
+        self._ql_jobs.clear()
+
     def toggle_quicklook_preview(self, enabled: bool) -> None:
         """Toggle between built-in slide cards and macOS QuickLook (qlmanage) high-fidelity view."""
-        self._ql_generation += 1
+        self._cancel_quicklook_job()
         gen = self._ql_generation
         self.quicklook_btn.blockSignals(True)
         self.quicklook_btn.setChecked(enabled)
@@ -923,7 +932,9 @@ class PresentationPanel(BaseViewerPanel):
 
         self.ql_preview.show_message(tr("Generating QuickLook preview…"))
         self.content_stack.setCurrentWidget(self.ql_preview)
-        job = QlmanageRunnable(self.filepath, gen)
+        cancel_ev = threading.Event()
+        self._ql_cancel = cancel_ev
+        job = QlmanageRunnable(self.filepath, gen, cancel=cancel_ev)
         job.signals.finished.connect(
             self._on_qlmanage_finished, Qt.ConnectionType.QueuedConnection
         )
@@ -1094,7 +1105,7 @@ class PresentationPanel(BaseViewerPanel):
     def load(self, filepath: str) -> None:
         """Load and display presentation content (PPTX, PPT, ODP, or Apple Keynote)."""
         self._jump_timer.stop()
-        self._ql_generation += 1
+        self._cancel_quicklook_job()
         self._ql_jobs.clear()
         self.ql_preview.clear_preview()
         self.content_stack.setCurrentWidget(self.browser)
@@ -1405,7 +1416,7 @@ class PresentationPanel(BaseViewerPanel):
     def cleanup(self) -> None:
         super().cleanup()
         self._jump_timer.stop()
-        self._ql_generation += 1
+        self._cancel_quicklook_job()
         self._ql_jobs.clear()
         if hasattr(self, "ql_preview"):
             self.ql_preview.cleanup()

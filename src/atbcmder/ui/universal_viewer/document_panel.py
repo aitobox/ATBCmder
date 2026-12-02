@@ -10,6 +10,7 @@ import re
 import stat
 import subprocess
 import sys
+import threading
 import zipfile
 from typing import BinaryIO, Optional
 
@@ -325,6 +326,7 @@ class DocumentPanel(BaseViewerPanel):
         self._textutil_generation: int = 0
         self._parse_generation: int = 0
         self._ql_generation: int = 0
+        self._ql_cancel: Optional[threading.Event] = None
         self.async_parse_threshold: int = self.ASYNC_PARSE_THRESHOLD
         # Keep signal objects of running workers alive until they report.
         self._textutil_jobs: dict[int, QObject] = {}
@@ -444,12 +446,17 @@ class DocumentPanel(BaseViewerPanel):
         self._zoom_out = QShortcut(QKeySequence.StandardKey.ZoomOut, self)
         self._zoom_out.activated.connect(self.browser.zoomOut)
 
+        self._connect_theme_signal()
+        self._apply_theme()
+
+    def _connect_theme_signal(self) -> None:
+        if self._theme_connected:
+            return
         try:
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
             self._theme_connected = True
         except Exception as exc:  # Theme signal optional; the panel keeps its current colours.
             _log.debug("ThemeManager subscription skipped: %s", exc)
-        self._apply_theme()
 
     def _is_dark_theme(self) -> bool:
         try:
@@ -613,9 +620,16 @@ class DocumentPanel(BaseViewerPanel):
     def _on_quicklook_toggled(self) -> None:
         self.toggle_quicklook_preview(self.quicklook_btn.isChecked())
 
+    def _cancel_quicklook_job(self) -> None:
+        self._ql_generation += 1
+        if self._ql_cancel is not None:
+            self._ql_cancel.set()
+            self._ql_cancel = None
+        self._ql_jobs.clear()
+
     def toggle_quicklook_preview(self, enabled: bool) -> None:
         """Toggle between built-in rich HTML view and macOS QuickLook (qlmanage) preview."""
-        self._ql_generation += 1
+        self._cancel_quicklook_job()
         gen = self._ql_generation
         self.quicklook_btn.blockSignals(True)
         self.quicklook_btn.setChecked(enabled)
@@ -635,7 +649,9 @@ class DocumentPanel(BaseViewerPanel):
 
         self.ql_preview.show_message(tr("Generating QuickLook preview…"))
         self.content_stack.setCurrentWidget(self.ql_preview)
-        job = QlmanageRunnable(self.filepath, gen)
+        cancel_ev = threading.Event()
+        self._ql_cancel = cancel_ev
+        job = QlmanageRunnable(self.filepath, gen, cancel=cancel_ev)
         job.signals.finished.connect(
             self._on_qlmanage_finished, Qt.ConnectionType.QueuedConnection
         )
@@ -670,11 +686,12 @@ class DocumentPanel(BaseViewerPanel):
 
     def load(self, filepath: str, *, async_load: Optional[bool] = None) -> None:
         """Load and display document content (DOCX, DOC, RTF, ODT, or Apple Pages)."""
+        self._connect_theme_signal()
         self.filepath = filepath
         self._is_loaded = True
         self._textutil_generation += 1  # drop any conversion still running
         self._parse_generation += 1
-        self._ql_generation += 1
+        self._cancel_quicklook_job()
         self.ql_preview.clear_preview()
         self.content_stack.setCurrentWidget(self.browser)
         self.quicklook_btn.blockSignals(True)
@@ -900,8 +917,9 @@ class DocumentPanel(BaseViewerPanel):
 
     def _apply_docx_result(self, pages: list[str], total_words: int) -> None:
         if not pages:
+            css = _build_doc_css(self._is_dark_theme())
             self.browser.setHtml(
-                f"<html><head>{_DOC_CSS}</head><body><p><i>{tr('(Document contains no readable content)')}</i></p></body></html>"
+                f"<html><head>{css}</head><body><p><i>{tr('(Document contains no readable content)')}</i></p></body></html>"
             )
             self._render_pages([], 0)
             return
@@ -1004,7 +1022,7 @@ class DocumentPanel(BaseViewerPanel):
         super().cleanup()
         self._textutil_generation += 1
         self._parse_generation += 1
-        self._ql_generation += 1
+        self._cancel_quicklook_job()
         self._parse_jobs.clear()
         self._ql_jobs.clear()
         if hasattr(self, "ql_preview"):

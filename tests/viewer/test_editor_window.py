@@ -749,3 +749,35 @@ def test_macos_proxy_icon_window_modified_and_whitespace_action(tmp_path: Path, 
     win._action_show_whitespace.trigger()
     assert win.code_editor.show_whitespace is False
     win.close()
+
+
+def test_diff_unsaved_changes_cleans_up_temp_file_on_diff_error(tmp_path: Path, qtbot) -> None:
+    import tempfile
+
+    f = tmp_path / "fail_diff.py"
+    f.write_text("x = 1\n", encoding="utf-8")
+    win = EditorWindowDirect(str(f))
+    qtbot.addWidget(win)
+    win.code_editor.setPlainText("x = 2\n")
+
+    created_paths: list[str] = []
+    real_ntf = tempfile.NamedTemporaryFile
+
+    def _tracking_ntf(*args, **kwargs):
+        fh = real_ntf(*args, **kwargs)
+        created_paths.append(fh.name)
+        return fh
+
+    errors: list[str] = []
+    with (
+        patch("atbcmder.ui.editor.window.tempfile.NamedTemporaryFile", side_effect=_tracking_ntf),
+        patch("atbcmder.ui.editor.window.TextDiffer.diff_files", side_effect=OSError("disk read failed")),
+        patch("atbcmder.ui.editor.window.QMessageBox.critical", side_effect=lambda _p, _t, msg: errors.append(msg)),
+    ):
+        assert win.diff_unsaved_changes() is None
+
+    assert len(errors) == 1
+    assert len(created_paths) == 1
+    assert not os.path.exists(created_paths[0])
+    assert win._diff_temp_files == set()
+    win.close()

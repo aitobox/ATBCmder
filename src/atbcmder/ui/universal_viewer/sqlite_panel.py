@@ -139,6 +139,7 @@ class _TableLoadRunnable(QRunnable):
         sort_ascending: bool = True,
     ) -> None:
         super().__init__()
+        self.setAutoDelete(True)
         self.signals = _TableLoadSignals()
         self._filepath = filepath
         self._table = table
@@ -146,11 +147,28 @@ class _TableLoadRunnable(QRunnable):
         self._batch = batch
         self._sort_column = sort_column
         self._sort_ascending = sort_ascending
+        self._cancelled = False
+        self._lock = threading.Lock()
+        self._conn: Optional[sqlite3.Connection] = None
+
+    def cancel(self) -> None:
+        with self._lock:
+            self._cancelled = True
+            if self._conn is not None:
+                try:
+                    self._conn.interrupt()
+                except sqlite3.Error:
+                    pass
 
     def run(self) -> None:
         conn: Optional[sqlite3.Connection] = None
+        cur: Optional[sqlite3.Cursor] = None
         try:
-            conn = open_read_only(self._filepath).connection
+            with self._lock:
+                if self._cancelled:
+                    return
+                conn = open_read_only(self._filepath).connection
+                self._conn = conn
             cur = conn.cursor()
             sql, params = build_table_select_sql(
                 self._table,
@@ -161,11 +179,45 @@ class _TableLoadRunnable(QRunnable):
             headers = [d[0] for d in cur.description] if cur.description else []
             rows = cur.fetchmany(self._batch)
         except sqlite3.Error as exc:
+            if cur is not None:
+                try:
+                    cur.close()
+                except sqlite3.Error:
+                    pass
+            with self._lock:
+                self._conn = None
             if conn is not None:
-                conn.close()
-            self.signals.failed.emit(self._generation, str(exc))
+                try:
+                    conn.close()
+                except sqlite3.Error:
+                    pass
+            if not self._cancelled:
+                self.signals.failed.emit(self._generation, str(exc))
             return
-        self.signals.loaded.emit(self._generation, _TableLoadResult(conn, cur, headers, rows))
+        with self._lock:
+            cancelled = self._cancelled
+            self._conn = None
+        if cancelled:
+            try:
+                cur.close()
+            except sqlite3.Error:
+                pass
+            try:
+                conn.close()
+            except sqlite3.Error:
+                pass
+            return
+        try:
+            self.signals.loaded.emit(self._generation, _TableLoadResult(conn, cur, headers, rows))
+        except RuntimeError:
+            try:
+                cur.close()
+            except sqlite3.Error:
+                pass
+            try:
+                conn.close()
+            except sqlite3.Error:
+                pass
 
 
 class _TableSearchSignals(QObject):
@@ -428,6 +480,7 @@ class SqlitePanel(BaseViewerPanel):
         self._snapshot_mode: bool = False
         self._table_generation: int = 0
         self._table_conn: Optional[sqlite3.Connection] = None
+        self._table_job: Optional[_TableLoadRunnable] = None
         self._table_jobs: dict[int, QObject] = {}
 
         # Sort & full-table background LIKE search state
@@ -1331,7 +1384,7 @@ class SqlitePanel(BaseViewerPanel):
 
         self._set_model(None)
         self._close_active_cursor()
-        self._table_generation += 1
+        self._cancel_table_job()
 
         if self._load_tables_in_background():
             self._start_table_job(table_name)
@@ -1359,6 +1412,14 @@ class SqlitePanel(BaseViewerPanel):
         except OSError:  # Unknown size: query synchronously as before.
             return False
 
+    def _cancel_table_job(self) -> None:
+        self._table_generation += 1
+        job = self._table_job
+        self._table_job = None
+        if job is not None:
+            job.cancel()
+        self._table_jobs.clear()
+
     def _start_table_job(self, table_name: str) -> None:
         generation = self._table_generation
         job = _TableLoadRunnable(
@@ -1369,6 +1430,7 @@ class SqlitePanel(BaseViewerPanel):
             sort_column=self._sort_column,
             sort_ascending=self._sort_order == Qt.SortOrder.AscendingOrder,
         )
+        self._table_job = job
         job.signals.loaded.connect(self._on_table_loaded, Qt.ConnectionType.QueuedConnection)
         job.signals.failed.connect(self._on_table_failed, Qt.ConnectionType.QueuedConnection)
         self._table_jobs[generation] = job.signals
@@ -1488,8 +1550,8 @@ class SqlitePanel(BaseViewerPanel):
         """Release readers before their connection without resetting user filters."""
         self._cancel_row_counts()
         self._cancel_table_search()
+        self._cancel_table_job()
         self.sql_console.cleanup()
-        self._table_generation += 1
         self._set_model(None)
         self._close_active_cursor()
         self._close_table_conn()

@@ -83,6 +83,7 @@ class _ListingRunnable(QRunnable):
         password: Optional[str] = None,
     ) -> None:
         super().__init__()
+        self.setAutoDelete(True)
         self.signals = _ListingSignals()
         self._filepath = filepath
         self._generation = generation
@@ -91,6 +92,8 @@ class _ListingRunnable(QRunnable):
         self._password = password
 
     def run(self) -> None:
+        if self._cancel.is_set():
+            return
         try:
             listing = list_archive(
                 self._filepath,
@@ -101,10 +104,12 @@ class _ListingRunnable(QRunnable):
         except ListingCancelled:
             return
         except ArchivePasswordError as exc:
-            self.signals.failed.emit(self._generation, str(exc), True)
+            if not self._cancel.is_set():
+                self.signals.failed.emit(self._generation, str(exc), True)
             return
         except Exception as exc:  # Reported to the panel as an inline error.
-            self.signals.failed.emit(self._generation, str(exc), False)
+            if not self._cancel.is_set():
+                self.signals.failed.emit(self._generation, str(exc), False)
             return
         if not self._cancel.is_set():
             self.signals.finished.emit(self._generation, listing)
@@ -139,6 +144,8 @@ class _ExtractRunnable(QRunnable):
         self._password = password
 
     def run(self) -> None:
+        if self._cancel.is_set():
+            return
         try:
             extracted = extract_archive_members(
                 self._archive_path,
@@ -146,17 +153,20 @@ class _ExtractRunnable(QRunnable):
                 self._member_names,
                 password=self._password,
                 cancelled=self._cancel.is_set,
-                progress_cb=lambda done, total, name: self.signals.progress.emit(
-                    self._generation, done, total, name
+                progress_cb=lambda done, total, name: (
+                    None if self._cancel.is_set()
+                    else self.signals.progress.emit(self._generation, done, total, name)
                 ),
             )
         except ExtractionCancelled:
             return
         except ArchivePasswordError as exc:
-            self.signals.failed.emit(self._generation, str(exc), True)
+            if not self._cancel.is_set():
+                self.signals.failed.emit(self._generation, str(exc), True)
             return
         except Exception as exc:
-            self.signals.failed.emit(self._generation, str(exc), False)
+            if not self._cancel.is_set():
+                self.signals.failed.emit(self._generation, str(exc), False)
             return
         if not self._cancel.is_set():
             self.signals.finished.emit(self._generation, len(extracted), self._dest_dir)
@@ -235,6 +245,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._listing_generation: int = 0
         self._listing_cancel: Optional[threading.Event] = None
         self._listing_signals: dict[int, QObject] = {}
+        self._listing_meta: dict[int, tuple[str, int, str]] = {}
 
         # Background extraction state
         self._extract_generation: int = 0
@@ -707,6 +718,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self._extract_cancel.set()
             self._extract_cancel = None
         self._extract_generation += 1
+        self._extract_signals.clear()
 
     def extract_selected_dialog(self) -> None:
         selected = self._selected_member_names()
@@ -950,14 +962,13 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self.MAX_ENTRIES,
             password=self._password,
         )
+        self._listing_meta[generation] = (filepath, st.st_size, ext)
         job.signals.finished.connect(
-            lambda gen, listing, size=st.st_size, ext=ext: self._on_listing_finished(gen, listing, size, ext),
+            self._on_listing_finished_signal,
             Qt.ConnectionType.QueuedConnection,
         )
         job.signals.failed.connect(
-            lambda gen, message, needs_pwd, path=filepath: self._on_listing_failed(
-                gen, path, message, needs_password=needs_pwd
-            ),
+            self._on_listing_failed_signal,
             Qt.ConnectionType.QueuedConnection,
         )
         self._listing_signals[generation] = job.signals
@@ -974,6 +985,19 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self._listing_cancel.set()
             self._listing_cancel = None
         self._listing_generation += 1
+        self._listing_meta.clear()
+        self._listing_signals.clear()
+
+    def _on_listing_finished_signal(self, generation: int, listing: object) -> None:
+        meta = self._listing_meta.pop(generation, None)
+        size = meta[1] if meta is not None else self._archive_file_size
+        ext = meta[2] if meta is not None else self._archive_ext
+        self._on_listing_finished(generation, listing, size, ext)
+
+    def _on_listing_failed_signal(self, generation: int, message: str, needs_password: bool) -> None:
+        meta = self._listing_meta.pop(generation, None)
+        path = meta[0] if meta is not None else self.filepath
+        self._on_listing_failed(generation, path, message, needs_password=needs_password)
 
     def _on_listing_finished(self, generation: int, listing: object, size: int, ext: str) -> None:
         self._listing_signals.pop(generation, None)

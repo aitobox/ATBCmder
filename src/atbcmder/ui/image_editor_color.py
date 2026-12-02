@@ -133,6 +133,7 @@ class ColorTonePanel(QWidget):
         layout.setSpacing(space("md"))
 
         self.lbl_title = QLabel(tr("Color & Tone"))
+        self.lbl_title.setWordWrap(True)
         self.lbl_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px; margin-bottom: 4px;")
         layout.addWidget(self.lbl_title)
 
@@ -157,6 +158,8 @@ class ColorTonePanel(QWidget):
         btn_row.setSpacing(space("xs"))
         self.btn_apply = QPushButton(tr("Apply"))
         self.btn_reset = QPushButton(tr("Reset"))
+        self.btn_apply.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        self.btn_reset.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self.btn_apply.clicked.connect(self._on_apply_clicked)
         self.btn_reset.clicked.connect(self._on_reset_clicked)
         btn_row.addWidget(self.btn_apply)

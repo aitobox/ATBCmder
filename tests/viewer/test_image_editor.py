@@ -452,7 +452,7 @@ def test_cv_tools_unaligned_stride(qtbot, tmp_path):
     dialog.close()
 
 
-@pytest.mark.parametrize("lang", ["en", "zh_CN", "de", "fr"])
+@pytest.mark.parametrize("lang", ["en", "zh_CN", "de", "fr", "ru", "bg"])
 def test_image_editor_right_panel_fits_viewport_all_tabs(qtbot, tmp_path, lang):
     """All 5 stacked tool panels and their visible children stay within tools_scroll with zero clipping."""
     from PySide6.QtGui import QColor, QImage

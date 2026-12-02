@@ -1336,9 +1336,9 @@ class ImageEditorDialog(QMainWindow):
         # Header with Title and Clear button
         header_layout = QHBoxLayout()
         self._lbl_wm_title = QLabel(tr("Watermark"))
+        self._lbl_wm_title.setWordWrap(True)
         self._lbl_wm_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px;")
-        header_layout.addWidget(self._lbl_wm_title)
-        header_layout.addStretch()
+        header_layout.addWidget(self._lbl_wm_title, stretch=1)
 
         self._btn_wm_clear = QPushButton(tr("Clear"))
         self._btn_wm_clear.setFixedHeight(26)
@@ -1767,6 +1767,7 @@ class ImageEditorDialog(QMainWindow):
         layout.setSpacing(space("md"))
 
         self._lbl_heal_title = QLabel(tr("Touch-up / Healing"))
+        self._lbl_heal_title.setWordWrap(True)
         self._lbl_heal_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px; margin-bottom: 4px;")
         layout.addWidget(self._lbl_heal_title)
 
@@ -1901,6 +1902,7 @@ class ImageEditorDialog(QMainWindow):
         layout.setSpacing(space("md"))
 
         self._lbl_crop_title = QLabel(tr("Crop & Transform"))
+        self._lbl_crop_title.setWordWrap(True)
         self._lbl_crop_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px; margin-bottom: 4px;")
         layout.addWidget(self._lbl_crop_title)
 
@@ -1949,6 +1951,7 @@ class ImageEditorDialog(QMainWindow):
         # ── Resize Image section ────────────────────────────────────
         from PySide6.QtWidgets import QSpinBox, QGroupBox, QRadioButton, QButtonGroup
         self._resize_group = QGroupBox(tr("Resize Image"))
+        self._resize_group.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         resize_group = self._resize_group
         resize_group_layout = QVBoxLayout(resize_group)
         resize_group_layout.setContentsMargins(*insets("md"))
@@ -1958,7 +1961,9 @@ class ImageEditorDialog(QMainWindow):
         mode_row = QVBoxLayout()
         mode_row.setSpacing(space("xs"))
         self._radio_proportional = QRadioButton(tr("Proportional"))
+        self._radio_proportional.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._radio_custom_size  = QRadioButton(tr("Custom Size"))
+        self._radio_custom_size.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._radio_proportional.setChecked(True)
         self._resize_mode_group = QButtonGroup(resize_group)
         self._resize_mode_group.addButton(self._radio_proportional, 0)
@@ -2163,6 +2168,7 @@ class ImageEditorDialog(QMainWindow):
 
         # ── Title ──────────────────────────────────────────────
         self._lbl_anno_title = QLabel(tr("Annotations & Mosaic"))
+        self._lbl_anno_title.setWordWrap(True)
         self._lbl_anno_title.setStyleSheet(f"font-weight: bold; font-size: {font_px('callout')}px; margin-bottom: 4px;")
         layout.addWidget(self._lbl_anno_title)
 
@@ -2173,6 +2179,8 @@ class ImageEditorDialog(QMainWindow):
         self._btn_redo = QPushButton(self._get_icon("edit-redo.png"), tr("Redo"))
         self._btn_undo.setIconSize(QSize(16, 16))
         self._btn_redo.setIconSize(QSize(16, 16))
+        self._btn_undo.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        self._btn_redo.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self._btn_undo.clicked.connect(self._undo)
         self._btn_redo.clicked.connect(self._redo)
         ur_layout.addWidget(self._btn_undo)
@@ -2188,6 +2196,7 @@ class ImageEditorDialog(QMainWindow):
             b = QPushButton(self._get_icon(icon), label)
             b.setCheckable(True)
             b.setIconSize(QSize(18, 18))
+            b.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             return b
 
         self._btn_rect   = _tb("draw-rectangle.png",   tr("Rectangle"))
@@ -2217,10 +2226,11 @@ class ImageEditorDialog(QMainWindow):
         btn_text.toggled.connect(  lambda c: self._toggle_tool(ToolType.TEXT,      c, [b for b in all_btns if b is not btn_text]))
 
         # ── Color row ──────────────────────────────────────────
+        self._lbl_color = QLabel(tr("Color:"))
+        layout.addWidget(self._lbl_color)
+
         color_layout = QHBoxLayout()
         color_layout.setSpacing(space("xxs"))
-        self._lbl_color = QLabel(tr("Color:"))
-        color_layout.addWidget(self._lbl_color)
 
         # Current-color indicator square
         self._color_indicator = QPushButton()
@@ -2237,7 +2247,7 @@ class ImageEditorDialog(QMainWindow):
             return btn
 
         self._btn_custom_color = QPushButton(tr("..."))
-        self._btn_custom_color.setFixedSize(34, 22)
+        self._btn_custom_color.setFixedSize(28, 22)
         self._btn_custom_color.setToolTip(tr("Custom color"))
         self._btn_custom_color.clicked.connect(self._pick_color)
         btn_custom = self._btn_custom_color

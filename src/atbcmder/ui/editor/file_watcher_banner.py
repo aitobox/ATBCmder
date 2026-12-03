@@ -187,9 +187,7 @@ class ExternalFileWatcher(QObject):
 
     def __init__(self, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
-        self._watcher = QFileSystemWatcher(self)
-        self._watcher.fileChanged.connect(self._on_fs_event)
-        self._watcher.directoryChanged.connect(self._on_fs_event)
+        self._watcher = self._create_watcher()
 
         self._check_timer = QTimer(self)
         self._check_timer.setSingleShot(True)
@@ -232,6 +230,23 @@ class ExternalFileWatcher(QObject):
         self._state = "clean"
         self._ensure_paths_watched()
 
+    def _create_watcher(self) -> QFileSystemWatcher:
+        watcher = QFileSystemWatcher(self)
+        watcher.fileChanged.connect(self._on_fs_event)
+        watcher.directoryChanged.connect(self._on_fs_event)
+        return watcher
+
+    def _reset_watcher(self) -> None:
+        """Replace a QFileSystemWatcher left with stale paths after a macOS kqueue eviction."""
+        old = self._watcher
+        for sig in (old.fileChanged, old.directoryChanged):
+            try:
+                sig.disconnect(self._on_fs_event)
+            except (RuntimeError, TypeError):
+                pass
+        old.deleteLater()
+        self._watcher = self._create_watcher()
+
     def stop(self) -> None:
         """Stop all active watches and timers."""
         self._check_timer.stop()
@@ -243,6 +258,8 @@ class ExternalFileWatcher(QObject):
         dirs = self._watcher.directories()
         if dirs:
             self._watcher.removePaths(dirs)
+        if self._watcher.files() or self._watcher.directories():
+            self._reset_watcher()
         self._filepath = ""
         self._watched_dir = ""
         self._baseline_exists = False

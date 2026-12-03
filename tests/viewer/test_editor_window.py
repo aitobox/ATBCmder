@@ -554,6 +554,39 @@ def test_external_change_watcher_modify_atomic_delete_and_self_save(tmp_path: Pa
     assert win._file_watcher.watcher.directories() == []
 
 
+def test_external_file_watcher_stop_recovers_from_stale_kqueue_entries(
+    tmp_path: Path, qtbot, monkeypatch
+) -> None:
+    """stop() resets QFileSystemWatcher if macOS kqueue leaves unremoved stale paths."""
+    from atbcmder.ui.editor.file_watcher_banner import ExternalFileWatcher
+
+    f = tmp_path / "stale.txt"
+    f.write_text("hello\n", encoding="utf-8")
+
+    fw = ExternalFileWatcher()
+    fw.watch(str(f))
+    assert str(f.resolve()) in fw.watcher.files() or str(f) in fw.watcher.files()
+
+    # Simulate macOS kqueue race: background thread evicted the unlinked inode
+    # before the queued _q_fileChanged ran, so removePaths() fails to remove it.
+    stale_watcher = fw.watcher
+    monkeypatch.setattr(stale_watcher, "removePaths", lambda paths: list(paths))
+
+    fw.stop()
+
+    assert fw.watched_path == ""
+    assert fw.watcher is not stale_watcher
+    assert fw.watcher.files() == []
+    assert fw.watcher.directories() == []
+
+    # Fresh watcher still functions for subsequent watches.
+    fw.watch(str(f))
+    assert fw.watcher.files() != []
+    fw.stop()
+    assert fw.watcher.files() == []
+    assert fw.watcher.directories() == []
+
+
 def test_diff_unsaved_changes_and_banner_diff(tmp_path: Path, qtbot) -> None:
     from atbcmder.ui.diff_viewer import DiffViewerDialog
 

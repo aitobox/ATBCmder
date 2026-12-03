@@ -959,3 +959,109 @@ def test_p1_118_tutorial_engine_restart_and_cancelled_advance_timer(qtbot, tmp_p
     finally:
         engine.stop()
         i18n.change_language(orig_lang)
+
+
+def test_open_audio_paths_prepends_without_restoring_background_player(
+    isolated_main_win, tmp_path, monkeypatch
+) -> None:
+    from PySide6.QtMultimedia import QMediaPlayer
+
+    monkeypatch.setattr(QMediaPlayer, "play", lambda self: None)
+    song_a = tmp_path / "song_a.mp3"
+    song_b = tmp_path / "song_b.mp3"
+    song_a.write_bytes(b"ID3")
+    song_b.write_bytes(b"ID3")
+
+    isolated_main_win._open_audio_paths([str(song_a)])
+    dlg = isolated_main_win._active_audio_player
+    assert dlg is not None
+    try:
+        # Move player to background mini-bar
+        dlg._on_background_clicked()
+        assert not dlg.isVisible()
+        assert not isolated_main_win._audio_bg_widget.isHidden()
+
+        # Pressing F3 (cmd_View) on song B prepends and plays B without popping dialog back up
+        model = isolated_main_win.active_panel.current_model()
+        model._entries = [FileEntry.virtual("song_b.mp3", is_dir=False, size=3, path=str(song_b))]
+        model._selected = {0}
+        isolated_main_win.cmd_View()
+
+        assert isolated_main_win._active_audio_player is dlg
+        assert dlg.filepaths == [str(song_b), str(song_a)]
+        assert dlg.current_index == 0
+        assert not dlg.isVisible()
+        assert not isolated_main_win._audio_bg_widget.isHidden()
+        assert "song_b.mp3" in isolated_main_win._audio_marquee_label.text()
+    finally:
+        dlg.cleanup()
+        dlg.close()
+        isolated_main_win._on_audio_player_finished()
+
+
+def test_search_view_audio_delegates_to_open_audio_paths(
+    isolated_main_win, tmp_path
+) -> None:
+    song = tmp_path / "found.mp3"
+    song.write_bytes(b"ID3")
+    mock_player = MagicMock()
+    isolated_main_win._active_audio_player = mock_player
+
+    isolated_main_win._on_search_view_file(str(song))
+
+    mock_player.prepend_and_play.assert_called_once_with([str(song)])
+
+
+def test_open_audio_paths_recreates_when_active_player_is_invalid(
+    isolated_main_win, tmp_path, monkeypatch
+) -> None:
+    song = tmp_path / "fresh.mp3"
+    song.write_bytes(b"ID3")
+    dead_player = MagicMock()
+    isolated_main_win._active_audio_player = dead_player
+    new_player = MagicMock()
+
+    monkeypatch.setattr("atbcmder.ui.main_window.shiboken_is_valid", lambda obj: obj is not dead_player)
+    with patch("atbcmder.ui.main_window.AudioPlayerDialog", return_value=new_player) as mock_cls:
+        isolated_main_win._open_audio_paths([str(song)])
+
+    mock_cls.assert_called_once_with([str(song)], 0, isolated_main_win)
+    dead_player.prepend_and_play.assert_not_called()
+    new_player.show.assert_called_once()
+
+
+def test_audio_track_change_after_closing_backgrounded_player_does_not_crash(
+    isolated_main_win, tmp_path, monkeypatch
+) -> None:
+    from PySide6.QtMultimedia import QMediaPlayer
+
+    monkeypatch.setattr(QMediaPlayer, "play", lambda self: None)
+    song_a = tmp_path / "session_a.mp3"
+    song_b = tmp_path / "session_b.mp3"
+    song_a.write_bytes(b"ID3")
+    song_b.write_bytes(b"ID3")
+
+    # Session 1: open -> background -> restore -> close, then let Qt delete _audio_bg_widget.
+    isolated_main_win._open_audio_paths([str(song_a)])
+    dlg1 = isolated_main_win._active_audio_player
+    assert dlg1 is not None
+    dlg1._on_background_clicked()
+    isolated_main_win._restore_audio_dialog()
+    dlg1.cleanup()
+    dlg1.close()
+    isolated_main_win._on_audio_player_finished()
+    QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    QApplication.processEvents()
+
+    # Session 2: open new player and trigger prepend_and_play (emits track_changed).
+    isolated_main_win._open_audio_paths([str(song_a)])
+    dlg2 = isolated_main_win._active_audio_player
+    assert dlg2 is not None
+    try:
+        isolated_main_win._open_audio_paths([str(song_b)])
+        assert dlg2.filepaths == [str(song_b), str(song_a)]
+        assert dlg2.current_index == 0
+    finally:
+        dlg2.cleanup()
+        dlg2.close()
+        isolated_main_win._on_audio_player_finished()

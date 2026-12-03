@@ -76,6 +76,87 @@ def test_audio_player_append_empty(make_player: Any) -> None:
     assert dlg.current_index == 0
 
 
+def test_audio_player_prepend_and_play_inserts_at_front_and_switches(
+    qtbot: Any, make_player: Any, monkeypatch
+) -> None:
+    dlg = make_player(["/dummy/1.mp3", "/dummy/2.mp3"], 0)
+    monkeypatch.setattr(dlg.player, "playbackState", lambda: QMediaPlayer.PlaybackState.PlayingState)
+    scrolled: list[bool] = []
+    monkeypatch.setattr(dlg.playlist_widget, "scrollToTop", lambda: scrolled.append(True))
+
+    with qtbot.waitSignal(dlg.track_changed, timeout=1000) as blocker:
+        dlg.prepend_and_play(["/dummy/3.mp3"])
+
+    assert blocker.args == ["/dummy/3.mp3"]
+    assert dlg.filepaths == ["/dummy/3.mp3", "/dummy/1.mp3", "/dummy/2.mp3"]
+    assert dlg.current_index == 0
+    assert dlg.playlist_widget.currentRow() == 0
+    assert [dlg.playlist_widget.item(i).text() for i in range(3)] == ["3.mp3", "1.mp3", "2.mp3"]
+    assert scrolled == [True]
+
+
+def test_audio_player_prepend_and_play_moves_existing_track_without_duplicate(
+    qtbot: Any, make_player: Any, monkeypatch
+) -> None:
+    dlg = make_player(["/dummy/1.mp3", "/dummy/2.mp3", "/dummy/3.mp3"], 0)
+    monkeypatch.setattr(dlg.player, "playbackState", lambda: QMediaPlayer.PlaybackState.PlayingState)
+
+    with qtbot.waitSignal(dlg.track_changed, timeout=1000) as blocker:
+        dlg.prepend_and_play(["/dummy/3.mp3"])
+    assert blocker.args == ["/dummy/3.mp3"]
+    assert dlg.filepaths == ["/dummy/3.mp3", "/dummy/1.mp3", "/dummy/2.mp3"]
+    assert dlg.current_index == 0
+
+    # Re-triggering track already at index 0 keeps order and restarts playback.
+    with qtbot.waitSignal(dlg.track_changed, timeout=1000) as blocker2:
+        dlg.prepend_and_play(["/dummy/3.mp3"])
+    assert blocker2.args == ["/dummy/3.mp3"]
+    assert dlg.filepaths == ["/dummy/3.mp3", "/dummy/1.mp3", "/dummy/2.mp3"]
+    assert dlg.current_index == 0
+
+
+def test_audio_player_prepend_and_play_multi_select_and_uncached_metadata(
+    qtbot: Any, make_player: Any, monkeypatch, tmp_path
+) -> None:
+    b1 = str(tmp_path / "b1.mp3")
+    b2 = str(tmp_path / "b2.mp3")
+    (tmp_path / "b1.mp3").write_bytes(b"ID3")
+    (tmp_path / "b2.mp3").write_bytes(b"ID3")
+
+    dlg = make_player(["/dummy/a.mp3", "/dummy/c.mp3"], 0)
+    # Cache b1 so play_track(0) hits cache, leaving b2 uncached.
+    dlg._metadata_cache[b1] = ("B1 Title", None, None, None)
+    scheduled: list[str | None] = []
+    monkeypatch.setattr(
+        dlg,
+        "_schedule_metadata_extraction",
+        lambda priority_path=None: scheduled.append(priority_path),
+    )
+
+    with qtbot.waitSignal(dlg.track_changed, timeout=1000) as blocker:
+        dlg.prepend_and_play([b1, b2, "/dummy/c.mp3", b1])
+
+    assert blocker.args == [b1]
+    assert dlg.filepaths == [b1, b2, "/dummy/c.mp3", "/dummy/a.mp3"]
+    assert dlg.current_index == 0
+    assert len(scheduled) == 1
+
+
+def test_audio_player_prepend_and_play_empty_does_not_interrupt(
+    make_player: Any
+) -> None:
+    dlg = make_player(["/dummy/1.mp3"], 0)
+    changed: list[str] = []
+    dlg.track_changed.connect(changed.append)
+
+    dlg.prepend_and_play([])
+    dlg.prepend_and_play([""])
+
+    assert changed == []
+    assert dlg.filepaths == ["/dummy/1.mp3"]
+    assert dlg.current_index == 0
+
+
 
 # ---------------------------------------------------------------------------
 # Epic #370 / #374 regressions

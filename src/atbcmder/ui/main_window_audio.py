@@ -160,18 +160,20 @@ class AudioMixin:
         self._sync_background_indicators_visibility()
 
     def _update_audio_play_btn_state(self, state: QMediaPlayer.PlaybackState) -> None:
-        if hasattr(self, '_audio_play_btn'):
+        btn = getattr(self, '_audio_play_btn', None)
+        if btn is not None and shiboken6.isValid(btn):
             from PySide6.QtMultimedia import QMediaPlayer
-            self._audio_play_btn.setText("⏸" if state == QMediaPlayer.PlaybackState.PlayingState else "▶")
+            btn.setText("⏸" if state == QMediaPlayer.PlaybackState.PlayingState else "▶")
 
     def _update_audio_marquee(self) -> None:
-        if hasattr(self, '_audio_marquee_label') and hasattr(self, '_audio_marquee_text'):
+        label = getattr(self, '_audio_marquee_label', None)
+        if label is not None and shiboken6.isValid(label) and hasattr(self, '_audio_marquee_text'):
             text = self._audio_marquee_text
             if len(text) <= 15:
-                self._audio_marquee_label.setText(f"🎵 {text}")
+                label.setText(f"🎵 {text}")
             else:
                 display_text = (text + " *** " + text)[self._audio_marquee_pos : self._audio_marquee_pos + 15]
-                self._audio_marquee_label.setText(f"🎵 {display_text}")
+                label.setText(f"🎵 {display_text}")
                 self._audio_marquee_pos = (self._audio_marquee_pos + 1) % (len(text) + 5)
 
     def _audio_display_title(self, filepath: str) -> str:
@@ -186,10 +188,12 @@ class AudioMixin:
         return title or os.path.basename(filepath)
 
     def _on_audio_track_changed(self, filepath: str) -> None:
-        if hasattr(self, '_audio_marquee_label'):
+        label = getattr(self, '_audio_marquee_label', None)
+        if label is not None and shiboken6.isValid(label):
             self._audio_marquee_text = self._audio_display_title(filepath)
             self._audio_marquee_pos = 0
-            self._audio_marquee_label.setToolTip(self._audio_marquee_text)
+            label.setToolTip(self._audio_marquee_text)
+            self._update_audio_marquee()
 
     def _on_audio_metadata_updated(self, filepath: str) -> None:
         player = getattr(self, "_active_audio_player", None)
@@ -210,6 +214,7 @@ class AudioMixin:
                 self._disconnect_audio_playback_state()
 
     def _on_audio_player_finished(self) -> None:
+        self._disconnect_audio_playback_state()
         self._active_audio_player = None
         unsub = getattr(self, "_audio_i18n_unsub", None)
         if callable(unsub):
@@ -226,4 +231,13 @@ class AudioMixin:
             self._audio_bg_widget.hide()
             _safe_delete_later(self._audio_bg_widget)
             delattr(self, '_audio_bg_widget')
+        for attr in (
+            '_audio_prev_btn',
+            '_audio_play_btn',
+            '_audio_next_btn',
+            '_audio_marquee_label',
+            '_audio_restore_btn',
+        ):
+            if hasattr(self, attr):
+                delattr(self, attr)
         self._sync_background_indicators_visibility()

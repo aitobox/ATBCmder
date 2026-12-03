@@ -817,6 +817,33 @@ class AudioPlayerDialog(QDialog):
             if item is not None:
                 self.playlist_widget.scrollToItem(item)
 
+    def prepend_and_play(self, paths: list[str]) -> None:
+        """Insert or move *paths* to the top of the playlist and play the first immediately.
+
+        Duplicate entries in *paths* or already in the playlist are deduplicated
+        while preserving the order of *paths*. Existing tracks shift down.
+        """
+        requested: list[str] = []
+        requested_set: set[str] = set()
+        for path in paths:
+            if path and path not in requested_set:
+                requested.append(path)
+                requested_set.add(path)
+        if not requested:
+            return
+
+        remaining = [p for p in self.filepaths if p not in requested_set]
+        self.filepaths = requested + remaining
+        self._populate_playlist_items()
+
+        first_cached = requested[0] in self._metadata_cache
+        self.play_track(0)
+        self.playlist_widget.scrollToTop()
+        if first_cached and any(
+            p not in self._metadata_cache and _is_regular_file(p) for p in requested[1:]
+        ):
+            self._schedule_metadata_extraction()
+
     def play_track(self, index: int) -> None:
         if 0 <= index < len(self.filepaths):
             self.current_index = index

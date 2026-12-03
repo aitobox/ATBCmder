@@ -2400,11 +2400,11 @@ class MainWindow(
             paths.discard(tmp_path)
 
     def _open_audio_paths(self, audio_paths: list[str]) -> None:
-        """Open or append local audio file paths in the shared AudioPlayerDialog."""
+        """Open or prepend-and-play local audio file paths in the shared AudioPlayerDialog."""
         if not audio_paths:
             return
-        if self._active_audio_player:
-            self._active_audio_player.append_tracks(audio_paths)
+        if self._active_audio_player is not None and shiboken_is_valid(self._active_audio_player):
+            self._active_audio_player.prepend_and_play(audio_paths)
         else:
             self._active_audio_player = AudioPlayerDialog(audio_paths, 0, self)
             self._active_audio_player.background_requested.connect(self._on_audio_background_requested)
@@ -3202,15 +3202,7 @@ class MainWindow(
         if not filepath or not os.path.exists(filepath):
             return
         if filepath.lower().endswith(AUDIO_EXTS):
-            if self._active_audio_player:
-                self._active_audio_player.append_tracks([filepath])
-            else:
-                self._active_audio_player = AudioPlayerDialog([filepath], 0, self)
-                self._active_audio_player.background_requested.connect(self._on_audio_background_requested)
-                self._active_audio_player.track_changed.connect(self._on_audio_track_changed)
-                self._active_audio_player.metadata_updated.connect(self._on_audio_metadata_updated)
-                self._active_audio_player.finished.connect(self._on_audio_player_finished)
-                self._active_audio_player.show()
+            self._open_audio_paths([filepath])
             return
         self._show_viewer(UniversalViewerDialog(filepath, self))
 

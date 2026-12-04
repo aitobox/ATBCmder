@@ -7,7 +7,9 @@ Each sample is a fresh process that runs the real ``atbcmder.main.main()``
 * open_large  active panel navigates into a directory of N files -> listed
 * paint       first full paint of the panel view after open_large
 * sort_*      re-sorting the large listing by size / extension / name
-* refresh     re-listing the large directory (F9 / watcher path)
+* refresh     re-listing the large directory (F9)
+* watch_*     one file in the large directory created / modified / deleted by
+              another program -> shown in the panel (watcher path)
 * memory      RSS at ready, after the large listing, and after leaving it
 
 Every sample also counts errors (wrong row count, unsorted result), so a fast
@@ -127,6 +129,92 @@ def _phase(name: str) -> None:
         SAMPLER.phase = name
 
 
+# ───────────────────────── child: watcher latency ─────────────────────────
+
+PROBE = "zz_bench_probe.txt"
+
+
+def watch_changes(app, model, large: Path, expected_rows: int, result: dict, errors: list[str]) -> None:
+    """Change one file in the large folder from outside the app; time until the panel shows it.
+
+    ``watch_<change>_s`` runs from the change on disk until the listing shows it
+    and the event loop is idle again: FSEvents latency, the 400 ms debounce and
+    the refresh work. ``watch_<change>_work_s`` is the part after the debounce
+    timer fired. The probe file is removed again, so the dataset is unchanged.
+    """
+    from PySide6.QtCore import QEventLoop, QTimer
+
+    probe = large / PROBE
+    fired: list[float] = []
+    timer = model._refresh_timer
+    # Stamp the debounce timeout before the model's own slot runs.
+    slot = getattr(model, "_on_refresh_timer", None) or model._do_refresh
+    timer.timeout.disconnect()
+    timer.timeout.connect(lambda: fired.append(time.perf_counter()))
+    timer.timeout.connect(slot)
+    signals = (model.modelReset, model.dataChanged, model.layoutChanged, model.rowsInserted, model.rowsRemoved)
+
+    def wait_shown(pred, timeout: float = 10.0) -> float | None:
+        """perf_counter once *pred* holds after a model update and the loop settled; None on timeout."""
+        loop = QEventLoop()
+        done: list[float] = []
+
+        def check(*_args: object) -> None:
+            if not done and pred():
+                done.append(0.0)
+                QTimer.singleShot(0, lambda: (done.__setitem__(0, time.perf_counter()), loop.quit()))
+
+        for sig in signals:
+            sig.connect(check)
+        QTimer.singleShot(int(timeout * 1000), loop.quit)
+        loop.exec()
+        for sig in signals:
+            sig.disconnect(check)
+        return done[0] if done and done[0] else None
+
+    def entry(name: str):
+        row = model.index_of_name(name)
+        return model.entry_at(row) if row >= 0 else None
+
+    changes = [
+        ("create", lambda: probe.write_bytes(b"x"),
+         lambda: model.rowCount() == expected_rows + 1 and entry(PROBE) is not None),
+        ("modify", lambda: probe.open("ab").write(b"more"),
+         lambda: (e := entry(PROBE)) is not None and e.size == 5),
+        ("delete", probe.unlink,
+         lambda: model.rowCount() == expected_rows and entry(PROBE) is None),
+    ]
+    try:
+        for _ in range(20):
+            app.processEvents()
+        for name, change, shown in changes:
+            fired.clear()
+            t = time.perf_counter()
+            change()
+            end = wait_shown(shown)
+            if end is None:
+                errors.append(f"watch_{name}: change never shown")
+                continue
+            result[f"watch_{name}_s"] = end - t
+            result[f"watch_{name}_work_s"] = end - fired[-1] if fired else 0.0
+            if not wait_idle(model):
+                errors.append(f"watch_{name}: refresh never finished")
+    finally:
+        probe.unlink(missing_ok=True)
+
+
+def wait_idle(model, timeout: float = 10.0) -> bool:
+    """Let the refresh timer and any load finish."""
+    from PySide6.QtCore import QCoreApplication
+    deadline = time.perf_counter() + timeout
+    while model._refresh_timer.isActive() or model.is_loading:
+        if time.perf_counter() > deadline:
+            return False
+        QCoreApplication.processEvents()
+        time.sleep(0.005)
+    return True
+
+
 # ───────────────────────── child: one measured sample ─────────────────────────
 
 def child(large: Path, expected_rows: int) -> None:
@@ -218,6 +306,9 @@ def child(large: Path, expected_rows: int) -> None:
         if not wait(lambda: listed(left, str(large), expected_rows)):
             errors.append("refresh never finished")
         result["refresh_s"] = time.perf_counter() - t
+
+        _phase("watch")
+        watch_changes(app, model, large, expected_rows, result, errors)
 
         _phase("leave")
         model.navigate_to(str(small))

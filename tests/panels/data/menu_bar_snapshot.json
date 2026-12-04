@@ -1355,6 +1355,14 @@
     },
     {
      "text": "Preferences...",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Preferences...",
      "shortcuts": [
       "Ctrl+,"
      ],

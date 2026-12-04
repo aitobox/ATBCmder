@@ -85,6 +85,8 @@ def test_roles_survive_retranslation(main_win) -> None:
     try:
         i18n.change_language("zh_CN")
         assert _only(main_win, "cm_Options").menuRole() == Role.PreferencesRole
+        assert main_win._act_config_options.menuRole() == Role.NoRole
+        assert main_win._act_config_options.text() == i18n.tr("Preferences...") != "Preferences..."
         assert _only(main_win, "cm_Exit").menuRole() == Role.QuitRole
         # Read through the action: right after a live switch, menuBar().actions()[i].menu()
         # can return a stale PySide wrapper for the rebuilt menu.
@@ -98,6 +100,32 @@ def test_quit_and_preferences_default_shortcuts(main_win) -> None:
     assert QKeySequence("Ctrl+Q") in exit_keys  # Cmd+Q on macOS
     assert {QKeySequence(k) for k in ("F10", "Alt+F4", "Alt+X")} <= set(exit_keys)
     assert QKeySequence("Ctrl+,") in _only(main_win, "cm_Options").shortcuts()
+
+
+def test_configuration_menu_keeps_visible_preferences_entry(main_win, monkeypatch) -> None:
+    """Configuration menu keeps a NoRole Preferences entry alongside the macOS app-menu item."""
+    config_menu = next(
+        a.menu() for a in main_win.menuBar().actions()
+        if a.menu() is not None and a.text() == "Configuration"
+    )
+    app_prefs = _only(main_win, "cm_Options")
+    in_menu_prefs = [
+        a for a in config_menu.actions()
+        if a.text() == "Preferences..." and a.menuRole() == Role.NoRole
+    ]
+    assert in_menu_prefs == [main_win._act_config_options]
+    entry = in_menu_prefs[0]
+    assert entry.isVisible()
+    assert entry.shortcuts() == []
+    assert entry.toolTip() == app_prefs.toolTip()
+    assert entry.statusTip() == app_prefs.statusTip()
+
+    called = MagicMock()
+    monkeypatch.setattr(main_win, "cmd_Options", called)
+    main_win.menuBar().clear()
+    main_win._init_menu()
+    main_win._act_config_options.trigger()
+    called.assert_called_once_with()
 
 
 def test_edit_menu_is_real_and_follows_file(main_win) -> None:

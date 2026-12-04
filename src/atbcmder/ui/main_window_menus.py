@@ -921,21 +921,25 @@ class MenusMixin:
         # 9. Configuration Menu
         config_menu = menubar.addMenu(tr("Configuration"))
         act_conf_hotlist = QAction(tr("Configuration of Directory Hotlist"), self)
+        act_conf_hotlist.setMenuRole(QAction.MenuRole.NoRole)
         act_conf_hotlist.triggered.connect(self.cmd_ConfigDirHotList)
         config_menu.addAction(act_conf_hotlist)
         self._add_cmd_action("cm_ConfigDirHotList", act_conf_hotlist)
 
         act_conf_assoc = QAction(tr("Configuration of File &Associations"), self)
+        act_conf_assoc.setMenuRole(QAction.MenuRole.NoRole)
         act_conf_assoc.triggered.connect(self.cmd_FileAssoc)
         config_menu.addAction(act_conf_assoc)
         self._add_cmd_action("cm_FileAssoc", act_conf_assoc)
 
         act_conf_tabs = QAction(tr("Configuration of folder tabs"), self)
+        act_conf_tabs.setMenuRole(QAction.MenuRole.NoRole)
         act_conf_tabs.triggered.connect(self.cmd_ConfigFolderTabs)
         config_menu.addAction(act_conf_tabs)
         self._add_cmd_action("cm_ConfigFolderTabs", act_conf_tabs)
 
         act_conf_archivers = QAction(tr("Configuration of Archivers"), self)
+        act_conf_archivers.setMenuRole(QAction.MenuRole.NoRole)
         act_conf_archivers.triggered.connect(self.cmd_ConfigArchivers)
         config_menu.addAction(act_conf_archivers)
         self._add_cmd_action("cm_ConfigArchivers", act_conf_archivers)
@@ -977,11 +981,26 @@ class MenusMixin:
         self._add_cmd_action("cm_GrantFilesystemAccess", act_permission)
         config_menu.addSeparator()
 
-        act_options = QAction(tr("Preferences..."), self)
-        act_options.setMenuRole(QAction.MenuRole.PreferencesRole)
-        act_options.triggered.connect(self.cmd_Options)
-        config_menu.addAction(act_options)
-        self._add_cmd_action("cm_Options", act_options)
+        # Keep a visible Preferences entry inside the Configuration menu (NoRole);
+        # on macOS, Qt moves any PreferencesRole action out of its QMenu into the
+        # application menu, so we add a dedicated PreferencesRole action that owns
+        # the cm_Options shortcut (Cmd+,) without creating an ambiguous shortcut.
+        act_options_menu = QAction(tr("Preferences..."), self)
+        act_options_menu.setMenuRole(QAction.MenuRole.NoRole)
+        act_options_menu.triggered.connect(self.cmd_Options)
+        config_menu.addAction(act_options_menu)
+        self._act_config_options = act_options_menu
+
+        if sys.platform == "darwin":
+            act_options = QAction(tr("Preferences..."), self)
+            act_options.setMenuRole(QAction.MenuRole.PreferencesRole)
+            act_options.triggered.connect(self.cmd_Options)
+            config_menu.addAction(act_options)
+            self._add_cmd_action("cm_Options", act_options)
+            act_options_menu.setToolTip(act_options.toolTip())
+            act_options_menu.setStatusTip(act_options.statusTip())
+        else:
+            self._add_cmd_action("cm_Options", act_options_menu)
 
         # Operations Panel — background transfer queue viewer
         act_ops = QAction(tr("Background &Operations..."), self)

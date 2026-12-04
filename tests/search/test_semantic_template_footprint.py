@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import gettext
 import random
 import re
+from pathlib import Path
 
 import pytest
 
@@ -53,4 +55,61 @@ def test_complete_canonicalizes_only_returned_rows(catalog, monkeypatch, query, 
     assert len(results) <= 8
     for candidate in results:
         assert candidate.canonical_text == real(candidate.completion)
+
+
+_LOCALE_DIR = str(Path(st.__file__).parent.parent / "locale")
+
+
+def _stdlib_translation(locale: str) -> gettext.NullTranslations:
+    return gettext.translation("atbcmder", localedir=_LOCALE_DIR, languages=[locale], fallback=True)
+
+
+def test_mo_lookup_matches_stdlib_gettext(catalog):
+    msgids = {
+        msgid
+        for definition in catalog.definitions.values()
+        for msgid in (definition.label_source, *definition.alias_sources)
+    }
+    assert len(catalog.locales) == 31 and len(msgids) > 50
+    for locale in catalog.locales:
+        stdlib = _stdlib_translation(locale)
+        # Singular ids of plural entries also resolve through stdlib gettext().
+        plural_ids = {
+            key[0]
+            for t in (stdlib, getattr(stdlib, "_fallback", None))
+            if t is not None
+            for key in getattr(t, "_catalog", {})
+            if isinstance(key, tuple)
+        }
+        for msgid in sorted(msgids | plural_ids | {"", "no such msgid", "a\ud800"}):
+            assert catalog._translation(locale).gettext(msgid) == stdlib.gettext(msgid), (locale, msgid)
+
+
+class _StdlibTranslation:
+    def __init__(self, locale: str) -> None:
+        self._translation = _stdlib_translation(locale)
+
+    def preload(self, messages: object) -> None:
+        pass
+
+    def gettext(self, message: str) -> str:
+        return self._translation.gettext(message)
+
+
+def test_alias_index_and_examples_match_stdlib_gettext(qapp, monkeypatch):
+    lean = st.SemanticTemplateCatalog(watch=False, defer_load=True)
+    lean.ensure_loaded()
+    reference = st.SemanticTemplateCatalog(watch=False, defer_load=True)
+    monkeypatch.setattr(reference, "_translation", _StdlibTranslation)
+    reference.ensure_loaded()
+    assert lean._aliases == reference._aliases
+    assert lean.examples == reference.examples
+
+
+def test_ensure_loaded_leaves_gettext_cache_alone(qapp):
+    cat = st.SemanticTemplateCatalog(watch=False, defer_load=True)
+    before = set(gettext._translations)
+    cat.ensure_loaded()
+    assert cat._aliases
+    assert set(gettext._translations) == before
 

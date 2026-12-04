@@ -13,12 +13,13 @@ from pathlib import Path
 from typing import Callable
 
 from PySide6.QtCore import (
-    Qt, QAbstractTableModel, QModelIndex, QFileSystemWatcher,
+    Qt, QAbstractTableModel, QModelIndex,
     Signal, QObject, QTimer
 )
 from PySide6.QtGui import QColor
 
 from .config import Config
+from .dir_watcher import DirWatcher
 from .quick_search import QuickSearchOptions, item_type_matches, matches_file_masks, parse_file_masks, prepare_filter_patterns, matches_prepared_patterns
 from .navigation_history import NavigationHistory
 from .i18n import current_language as i18n_current_language, ntr, safe_tr, tr
@@ -188,7 +189,7 @@ class FileSystemModel(QAbstractTableModel):
         # Last committed navigation state while a navigation is in flight (issue #114).
         self._nav_rollback: dict | None = None
         self.last_failed_path: str = ""
-        self._watcher = QFileSystemWatcher(self)
+        self._watcher = DirWatcher(self)
         self._watcher.directoryChanged.connect(self._on_dir_changed)
         self._thumbnail_mode = False
         self._filter_reset_in_progress = False
@@ -2542,100 +2543,8 @@ class FileSystemModel(QAbstractTableModel):
         sort_case: bool = cfg.get("view", "sort_case_sensitive", default=False)
         sort_special: bool = cfg.get("view", "sort_special", default=False)
 
-        def _dir_prefix(e: FileEntry) -> int:
-            """Return type-grouping prefix based on folder_mode setting.
-
-            folders_first: dirs=0, files=1 (classic behaviour)
-            files_first  : files=0, dirs=1
-            mixed        : all=0 (no type separation – pure column sort)
-            """
-            if folder_mode == "mixed":
-                return 0
-            if folder_mode == "files_first":
-                p = 0 if not e.is_dir else 1
-            else:
-                # default: folders_first
-                p = 0 if e.is_dir else 1
-            return (1 - p) if reverse else p
-
-        def _primary_text(e: FileEntry) -> str:
-            """Collation text for the primary name key.
-
-            Case-insensitive: pinyin (CJK-friendly), accent-folded so ``école``
-            sorts beside ``ecole`` instead of after ``z``.
-            Case-sensitive: case-preserving text compared ordinally (DC's
-            ``cstCharValue``); the lowercased pinyin key would hide case.
-            """
-            if not sort_case:
-                return _fold_accents(e.pinyin_full)
-            if e.name.isascii():
-                return e.name
-            try:
-                from pypinyin import lazy_pinyin
-                return "".join(lazy_pinyin(e.name))
-            except ImportError:
-                return e.name
-
-        def _name_key(name: str):
-            """Return a sort key for a filename obeying sort_natural, sort_case, sort_special.
-
-            sort_special mirrors DC's SORT_STRINGSORT: punctuation / special characters
-            are sorted *before* alphanumeric characters when enabled.  We implement this
-            by prepending a tuple of (is_special_char, char) pairs so that any character
-            outside [a-z0-9] sorts first in the collation order.
-            """
-            s = name if sort_case else name.lower()
-            if sort_special:
-                # Build a key where special chars sort before letters/digits.
-                # Encode each char as (0, ch) if it's a special char, (1, ch) otherwise,
-                # so special-character names bubble to the top (ascending).
-                special_key = tuple(
-                    (0, c) if not (c.isalnum() or c == " ") else (1, c)
-                    for c in s
-                )
-                if sort_natural:
-                    return (special_key, FileSystemModel._natural_sort_key(s))
-                return (special_key, s)
-            if sort_natural:
-                return FileSystemModel._natural_sort_key(s)
-            return s
-
-        def key(e: FileEntry):
-            prefix = _dir_prefix(e)
-            # pinyin_full is used as the primary Chinese-friendly sort key; for
-            # ASCII names it equals name.lower(). Pass it through _name_key so
-            # natural-sort and case-sensitivity both apply uniformly.
-            if col == COL_IDX.get("name", 0):
-                return (prefix, _name_key(_primary_text(e)), _name_key(e.name))
-            elif col == COL_IDX.get("ext", 1):
-                if folder_mode == "mixed" and e.is_dir:
-                    raw_ext = os.path.splitext(e.name)[1].lstrip(".")
-                else:
-                    raw_ext = e.ext
-                ext_val = raw_ext if sort_case else raw_ext.lower()
-                return (prefix, ext_val,
-                        _name_key(_primary_text(e)), _name_key(e.name))
-            elif col == COL_IDX.get("size", 2):
-                if e.size >= 0:
-                    sz = e.size
-                else:
-                    sz = 0 if folder_mode == "mixed" else -1
-                return (prefix, sz, _name_key(_primary_text(e)), _name_key(e.name))
-            elif col == COL_IDX.get("modified", 3):
-                return (prefix, e.mtime, _name_key(_primary_text(e)), _name_key(e.name))
-            elif col == COL_IDX.get("permissions", 4):
-                perm_val = e.perm_str[1:] if folder_mode == "mixed" and len(e.perm_str) > 1 else e.perm_str
-                return (prefix, perm_val, _name_key(_primary_text(e)), _name_key(e.name))
-            elif col == COL_IDX.get("owner", 5):
-                return (prefix, e.owner, _name_key(_primary_text(e)), _name_key(e.name))
-            elif col == COL_IDX.get("path", 6):
-                return (prefix, e.rel_dir, _name_key(e.name))
-            elif col == COL_IDX.get("color_tag", 7):
-                from atbcmder.core.sorting import ColorTagSortKey
-                path = getattr(e, "path", None) or getattr(e, "full_path", None)
-                tags = self._color_tag_cache.get(path, []) if path else []
-                return (prefix, ColorTagSortKey(tags), _name_key(e.name))
-            return (prefix, _name_key(_primary_text(e)), _name_key(e.name))
+        key = _make_sort_key(col, reverse, folder_mode, sort_natural, sort_case, sort_special,
+                             self._color_tag_cache)
 
         if self._entries and self._entries[0].name == "..":
             parent_entry = self._entries[0]
@@ -2809,3 +2718,103 @@ class FileSystemModel(QAbstractTableModel):
             self.status_changed.emit(msg)
         else:
             self._emit_item_count_status()
+
+
+def _make_sort_key(
+    col: int,
+    reverse: bool,
+    folder_mode: str,
+    sort_natural: bool,
+    sort_case: bool,
+    sort_special: bool,
+    color_tag_cache: dict,
+) -> Callable[[FileEntry], tuple]:
+    """Build the per-entry sort key for one sort call.
+
+    Every choice that depends only on the column and the sort settings is made
+    here, once, instead of inside the key for each of tens of thousands of rows.
+
+    * Type grouping: ``folders_first`` puts dirs first, ``files_first`` files
+      first, ``mixed`` neither; descending order flips the group.
+    * Name collation: case-insensitive sorts use the accent-folded pinyin text
+      (CJK-friendly, ``école`` beside ``ecole``); case-sensitive sorts compare
+      case-preserving text ordinally (DC's ``cstCharValue``). The raw name is
+      the final tie-breaker.
+    * ``sort_special`` (DC's SORT_STRINGSORT) sorts punctuation before letters
+      and digits; ``sort_natural`` compares digit runs as numbers.
+    """
+    if folder_mode == "mixed":
+        dir_group = file_group = 0
+    elif folder_mode == "files_first":
+        dir_group, file_group = 1, 0
+    else:
+        dir_group, file_group = 0, 1
+    if reverse and folder_mode != "mixed":
+        dir_group, file_group = 1 - dir_group, 1 - file_group
+
+    def primary_text(e: FileEntry) -> str:
+        if not sort_case:
+            return _fold_accents(e.pinyin_full)
+        if e.name.isascii():
+            return e.name
+        try:
+            from pypinyin import lazy_pinyin
+            return "".join(lazy_pinyin(e.name))
+        except ImportError:
+            return e.name
+
+    natural_key = FileSystemModel._natural_sort_key
+
+    def name_key(name: str) -> object:
+        s = name if sort_case else name.lower()
+        if sort_special:
+            special_key = tuple((0, c) if not (c.isalnum() or c == " ") else (1, c) for c in s)
+            return (special_key, natural_key(s)) if sort_natural else (special_key, s)
+        return natural_key(s) if sort_natural else s
+
+    if not sort_special and not sort_natural and not sort_case:
+        def names(e: FileEntry) -> tuple:
+            return (_fold_accents(e.pinyin_full).lower(), e.name.lower())
+    elif not sort_special and not sort_natural:
+        def names(e: FileEntry) -> tuple:
+            return (primary_text(e), e.name)
+    else:
+        def names(e: FileEntry) -> tuple:
+            return (name_key(primary_text(e)), name_key(e.name))
+
+    if col == COL_IDX["name"]:
+        return lambda e: (dir_group if e.is_dir else file_group, *names(e))
+    if col == COL_IDX["ext"]:
+        def ext_key(e: FileEntry) -> tuple:
+            if folder_mode == "mixed" and e.is_dir:
+                raw_ext = os.path.splitext(e.name)[1].lstrip(".")
+            else:
+                raw_ext = e.ext
+            return (dir_group if e.is_dir else file_group,
+                    raw_ext if sort_case else raw_ext.lower(), *names(e))
+        return ext_key
+    if col == COL_IDX["size"]:
+        dir_size = 0 if folder_mode == "mixed" else -1
+        return lambda e: (dir_group if e.is_dir else file_group,
+                          e.size if e.size >= 0 else dir_size, *names(e))
+    if col == COL_IDX["modified"]:
+        return lambda e: (dir_group if e.is_dir else file_group, e.mtime, *names(e))
+    if col == COL_IDX["permissions"]:
+        def perm_key(e: FileEntry) -> tuple:
+            perm = e.perm_str
+            perm_val = perm[1:] if folder_mode == "mixed" and len(perm) > 1 else perm
+            return (dir_group if e.is_dir else file_group, perm_val, *names(e))
+        return perm_key
+    if col == COL_IDX["owner"]:
+        return lambda e: (dir_group if e.is_dir else file_group, e.owner, *names(e))
+    if col == COL_IDX["path"]:
+        return lambda e: (dir_group if e.is_dir else file_group, e.rel_dir, name_key(e.name))
+    if col == COL_IDX["color_tag"]:
+        from atbcmder.core.sorting import ColorTagSortKey
+
+        def tag_key(e: FileEntry) -> tuple:
+            path = getattr(e, "path", None) or getattr(e, "full_path", None)
+            tags = color_tag_cache.get(path, []) if path else []
+            return (dir_group if e.is_dir else file_group, ColorTagSortKey(tags), name_key(e.name))
+        return tag_key
+    return lambda e: (dir_group if e.is_dir else file_group, *names(e))

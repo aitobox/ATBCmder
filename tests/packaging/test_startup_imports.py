@@ -72,8 +72,6 @@ def test_deferred_catalog_loads_on_first_use() -> None:
 
     assert catalog.action_for_text("请选择所有大于1MB的文件") == "selection.replace"
     assert len(catalog.definitions) >= 90
-    # Parsed gettext catalogs are released once the indexes are built.
-    assert catalog._translations == {}
 
 
 def test_volume_display_name_is_memoized_and_clearable(monkeypatch) -> None:

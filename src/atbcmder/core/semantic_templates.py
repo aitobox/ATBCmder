@@ -1,12 +1,16 @@
 """Versioned XML command templates and local multilingual completion matching."""
 from __future__ import annotations
 
+import functools
 import gettext
+import mmap
 import re
+import struct
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 from collections import OrderedDict
+from collections.abc import Iterable
 
 # C1-5 fix: use defusedxml to prevent XXE / billion-laughs attacks when
 # parsing user-provided template files.
@@ -126,6 +130,118 @@ def _ordered_tokens_match(alias: str, text: str) -> bool:
     return True
 
 
+_MO_LE_MAGIC = 0x950412DE
+_MO_BE_MAGIC = 0xDE120495
+
+
+def _mo_lookup(path: str, messages: Iterable[str]) -> dict[str, str]:
+    """Look up msgids in a GNU .mo file the way ``GNUTranslations.gettext`` does.
+
+    Binary-searches the sorted original-strings table instead of parsing the whole
+    catalog. Messages the file has no entry for are left out of the result.
+    """
+    with open(path, "rb") as fp, mmap.mmap(fp.fileno(), 0, access=mmap.ACCESS_READ) as buf:
+        magic = struct.unpack_from("<I", buf)[0]
+        if magic == _MO_LE_MAGIC:
+            order = "<"
+        elif magic == _MO_BE_MAGIC:
+            order = ">"
+        else:
+            raise OSError(0, "Bad magic number", path)
+        version, count, originals, translations = struct.unpack_from(order + "4I", buf, 4)
+        if version >> 16 not in (0, 1):
+            raise OSError(0, f"Bad version number {version >> 16}", path)
+        pair = order + "II"
+
+        def original(index: int) -> bytes:
+            length, offset = struct.unpack_from(pair, buf, originals + 8 * index)
+            return buf[offset:offset + length]
+
+        def translation(index: int) -> bytes:
+            length, offset = struct.unpack_from(pair, buf, translations + 8 * index)
+            return buf[offset:offset + length]
+
+        def lower_bound(target: bytes) -> int:
+            lo, hi = 0, count
+            while lo < hi:
+                mid = (lo + hi) // 2
+                if original(mid) < target:
+                    lo = mid + 1
+                else:
+                    hi = mid
+            return lo
+
+        charset = "ascii"
+        plural_expr = ""
+        if count and original(0) == b"":
+            for raw_line in translation(0).split(b"\n"):
+                line = raw_line.decode().strip()
+                if line.startswith("#-#-#-#-#") and line.endswith("#-#-#-#-#"):
+                    continue
+                if ":" not in line:
+                    continue
+                key, value = line.split(":", 1)
+                key = key.strip().lower()
+                if key == "content-type":
+                    charset = value.strip().split("charset=")[1]
+                elif key == "plural-forms":
+                    plural_expr = value.strip().split(";")[1].split("plural=")[1]
+
+        found: dict[str, str] = {}
+        for message in messages:
+            try:
+                target = message.encode(charset)
+            except UnicodeEncodeError:
+                continue
+            index = lower_bound(target)
+            if index < count and original(index) == target:
+                found[message] = translation(index).decode(charset)
+                continue
+
+            # Like stdlib, a plain msgid also matches the singular of a plural
+            # entry (key b"msgid\0msgid_plural"); the last such entry wins.
+            prefix = target + b"\x00"
+            index = lower_bound(prefix)
+            forms: list[bytes] | None = None
+            while index < count and original(index).startswith(prefix):
+                forms = translation(index).split(b"\x00")
+                index += 1
+            if forms is None:
+                continue
+            form = gettext.c2py(plural_expr)(1) if plural_expr else 0
+            if form < len(forms):
+                found[message] = forms[form].decode(charset)
+        return found
+
+
+class _MoTranslation:
+    """``gettext()`` over a fallback chain of .mo files, caching resolved strings only.
+
+    Matches ``gettext.translation(..., fallback=True).gettext`` without parsing
+    whole catalogs or filling the process-wide ``gettext._translations`` cache.
+    """
+
+    def __init__(self, mo_paths: list[str]) -> None:
+        self._mo_paths = mo_paths
+        self._resolved: dict[str, str] = {}
+
+    def preload(self, messages: Iterable[str]) -> None:
+        """Resolve many msgids with one read of each .mo file."""
+        pending = {message for message in messages if message not in self._resolved}
+        for path in self._mo_paths:
+            if not pending:
+                break
+            found = _mo_lookup(path, pending)
+            self._resolved.update(found)
+            pending.difference_update(found)
+        self._resolved.update((message, message) for message in pending)
+
+    def gettext(self, message: str) -> str:
+        if message not in self._resolved:
+            self.preload((message,))
+        return self._resolved[message]
+
+
 class SemanticTemplateCatalog(QObject):
     reloaded = Signal()
     load_error = Signal(str)
@@ -161,16 +277,15 @@ class SemanticTemplateCatalog(QObject):
         self.examples: tuple[_ExampleEntry, ...] = ()
         self._aliases: tuple[_AliasEntry, ...] = ()
         self._action_aliases: tuple[_AliasEntry, ...] = ()
-        self._alias_patterns: tuple[tuple[_AliasEntry, re.Pattern[str]], ...] = ()
         self._canonical_examples_by_normalized: dict[str, _ExampleEntry] = {}
         self._summary_aliases_by_kind: dict[str, list[tuple[str, str]]] = {}
         # LRU cache for text → canonical mapping. Capped at 500 so long sessions
         # typing thousands of unique phrases don't accumulate unbounded strings.
         self._canonical_cache: OrderedDict[str, str] = OrderedDict()
         self._canonical_cache_max = 500
-        self._translations: dict[str, gettext.NullTranslations] = {}
+        self._translations: dict[str, _MoTranslation] = {}
         self.last_error = ""
-        # With defer_load, the catalog (≈0.4 s: 29 gettext catalogs and ~3k
+        # With defer_load, the catalog (.mo lookups for every locale and ~3k
         # regexes) is built on first use instead of during window startup.
         self._loaded = False
 
@@ -226,9 +341,6 @@ class SemanticTemplateCatalog(QObject):
         self._action_aliases = tuple(
             entry for entry in aliases if entry.kind in ("action", "custom")
         )
-        self._alias_patterns = tuple(
-            (entry, self._compile_alias_pattern(entry.value)) for entry in aliases
-        )
         self._canonical_cache = OrderedDict()
 
         canonical_examples: dict[str, _ExampleEntry] = {}
@@ -257,13 +369,7 @@ class SemanticTemplateCatalog(QObject):
 
     def reload(self) -> bool:
         self._loaded = True
-        try:
-            return self._reload()
-        finally:
-            # Alias/example indexes keep the translated strings they need; the
-            # parsed gettext catalogs for every locale are no longer required
-            # and are re-read on demand by label_for().
-            self._translations.clear()
+        return self._reload()
 
     def _reload(self) -> bool:
         try:
@@ -435,17 +541,15 @@ class SemanticTemplateCatalog(QObject):
                 definitions[definition.id] = definition
                 kinds[definition.id] = "custom"
 
-    def _translation(self, locale: str) -> gettext.NullTranslations:
+    def _translation(self, locale: str) -> _MoTranslation:
         cached = self._translations.get(locale)
         if cached is not None:
             return cached
         locale_dir = Path(__file__).parent.parent / "locale"
-        translation = gettext.translation(
-            "atbcmder",
-            localedir=str(locale_dir),
-            languages=[locale],
-            fallback=True,
-        )
+        # all=True gives the same fallback chain as gettext.translation(), e.g.
+        # pt_BR -> pt_BR then pt.
+        mo_paths = gettext.find("atbcmder", str(locale_dir), [locale], all=True)
+        translation = _MoTranslation(mo_paths)
         self._translations[locale] = translation
         return translation
 
@@ -456,6 +560,14 @@ class SemanticTemplateCatalog(QObject):
         locales: list[str],
     ) -> list[_AliasEntry]:
         entries: dict[tuple[str, str, str], _AliasEntry] = {}
+        msgids = {
+            msgid
+            for definition in definitions.values()
+            if definition.enabled
+            for msgid in (definition.label_source, *definition.alias_sources)
+        }
+        for locale in locales:
+            self._translation(locale).preload(msgids)
         for definition_id, definition in definitions.items():
             if not definition.enabled:
                 continue
@@ -588,10 +700,10 @@ class SemanticTemplateCatalog(QObject):
         result = re.sub(r"<[^<>]+>", protect_placeholder, value)
         result_cf = result.casefold()
 
-        for entry, pattern in self._alias_patterns:
+        for entry in self._aliases:
             if entry.casefold_val not in result_cf:
                 continue
-            result, count = pattern.subn(
+            result, count = self._compile_alias_pattern(entry.value).subn(
                 lambda _match, canonical=entry.canonical: f" {canonical} ",
                 result,
                 count=1,
@@ -601,12 +713,12 @@ class SemanticTemplateCatalog(QObject):
                 if entry.kind in ("action", "custom"):
                     break
 
-        for entry, pattern in self._alias_patterns:
+        for entry in self._aliases:
             if entry.kind in ("action", "custom"):
                 continue
             if entry.casefold_val not in result_cf:
                 continue
-            result, count = pattern.subn(
+            result, count = self._compile_alias_pattern(entry.value).subn(
                 lambda _match, canonical=entry.canonical: f" {canonical} ",
                 result,
             )
@@ -630,7 +742,10 @@ class SemanticTemplateCatalog(QObject):
         return self._canonical_examples_by_normalized.get(normalized)
 
     @staticmethod
+    @functools.cache
     def _compile_alias_pattern(value: str) -> re.Pattern[str]:
+        # Compiled on first use: the casefold prefilter skips most aliases, so
+        # compiling all ~3k up front only stalled the GUI thread at load time.
         pattern = re.escape(value)
         if re.search(r"[A-Za-z0-9]", value):
             pattern = rf"(?<!\w){pattern}(?!\w)"

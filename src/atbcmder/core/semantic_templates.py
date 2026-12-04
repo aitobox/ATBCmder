@@ -1,6 +1,7 @@
 """Versioned XML command templates and local multilingual completion matching."""
 from __future__ import annotations
 
+import functools
 import gettext
 import mmap
 import re
@@ -276,7 +277,6 @@ class SemanticTemplateCatalog(QObject):
         self.examples: tuple[_ExampleEntry, ...] = ()
         self._aliases: tuple[_AliasEntry, ...] = ()
         self._action_aliases: tuple[_AliasEntry, ...] = ()
-        self._alias_patterns: tuple[tuple[_AliasEntry, re.Pattern[str]], ...] = ()
         self._canonical_examples_by_normalized: dict[str, _ExampleEntry] = {}
         self._summary_aliases_by_kind: dict[str, list[tuple[str, str]]] = {}
         # LRU cache for text → canonical mapping. Capped at 500 so long sessions
@@ -340,9 +340,6 @@ class SemanticTemplateCatalog(QObject):
         self._aliases = tuple(aliases)
         self._action_aliases = tuple(
             entry for entry in aliases if entry.kind in ("action", "custom")
-        )
-        self._alias_patterns = tuple(
-            (entry, self._compile_alias_pattern(entry.value)) for entry in aliases
         )
         self._canonical_cache = OrderedDict()
 
@@ -703,10 +700,10 @@ class SemanticTemplateCatalog(QObject):
         result = re.sub(r"<[^<>]+>", protect_placeholder, value)
         result_cf = result.casefold()
 
-        for entry, pattern in self._alias_patterns:
+        for entry in self._aliases:
             if entry.casefold_val not in result_cf:
                 continue
-            result, count = pattern.subn(
+            result, count = self._compile_alias_pattern(entry.value).subn(
                 lambda _match, canonical=entry.canonical: f" {canonical} ",
                 result,
                 count=1,
@@ -716,12 +713,12 @@ class SemanticTemplateCatalog(QObject):
                 if entry.kind in ("action", "custom"):
                     break
 
-        for entry, pattern in self._alias_patterns:
+        for entry in self._aliases:
             if entry.kind in ("action", "custom"):
                 continue
             if entry.casefold_val not in result_cf:
                 continue
-            result, count = pattern.subn(
+            result, count = self._compile_alias_pattern(entry.value).subn(
                 lambda _match, canonical=entry.canonical: f" {canonical} ",
                 result,
             )
@@ -745,7 +742,10 @@ class SemanticTemplateCatalog(QObject):
         return self._canonical_examples_by_normalized.get(normalized)
 
     @staticmethod
+    @functools.cache
     def _compile_alias_pattern(value: str) -> re.Pattern[str]:
+        # Compiled on first use: the casefold prefilter skips most aliases, so
+        # compiling all ~3k up front only stalled the GUI thread at load time.
         pattern = re.escape(value)
         if re.search(r"[A-Za-z0-9]", value):
             pattern = rf"(?<!\w){pattern}(?!\w)"

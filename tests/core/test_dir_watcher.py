@@ -191,6 +191,63 @@ def test_model_lists_a_file_created_in_the_open_folder(qtbot, tmp_path):
 )
 def test_rescan_requests_count_as_a_change(event_path: bytes, flags: int, expected: bool) -> None:
     """When FSEvents drops events it asks for a rescan; the listing must reload like Qt's would."""
-    from atbcmder.core.dir_watcher import _changes_dir
+    from atbcmder.core.dir_watcher import _changed_children
 
-    assert _changes_dir("/vol/a/b", [event_path], [flags]) is expected
+    assert _changed_children("/vol/a/b", [event_path], [flags]) == (expected, None)
+
+
+@pytest.mark.parametrize(
+    ("paths", "flags", "expected"),
+    [
+        ([b"/vol/a/b/x.txt"], [0x100], (True, frozenset({"x.txt"}))),
+        ([b"/vol/a/b/x", b"/vol/a/b/y/"], [0x800, 0x800], (True, frozenset({"x", "y"}))),
+        ([b"/vol/a/b/x", b"/vol/a/b/c/deep"], [0x100, 0x100], (True, frozenset({"x"}))),
+        ([b"/vol/a/b/c/deep"], [0x100], (False, None)),  # below a child: not this listing
+        ([b"/vol/a/b/x", b"/vol/a/b"], [0x100, 0x20], (True, None)),  # the folder itself moved
+        ([b"/vol/a/b/x", b"/vol/a"], [0x100, 0x1], (True, None)),  # events lost above it
+        ([b"/vol/a/b/x", b"/vol/a/b/c"], [0x100, 0x1], (True, frozenset({"x", "c"}))),  # rescan of a child
+    ],
+)
+def test_names_the_changed_children(paths, flags, expected) -> None:
+    """A batch names the direct children it changed, or none when only a re-read is safe."""
+    from atbcmder.core.dir_watcher import _changed_children
+
+    assert _changed_children("/vol/a/b", paths, flags) == expected
+
+
+def test_names_keep_the_spelling_fsevents_reports() -> None:
+    """The root is matched in NFC, but a child keeps the bytes FSEvents sent."""
+    from atbcmder.core.dir_watcher import _changed_children
+
+    decomposed = unicodedata.normalize("NFD", "café.txt")
+    root = unicodedata.normalize("NFC", "/vol/café")
+    raw = os.fsencode(unicodedata.normalize("NFD", "/vol/café") + "/" + decomposed)
+
+    assert _changed_children(root, [raw], [0x100]) == (True, frozenset({decomposed}))
+
+
+def test_reports_the_changed_names(qtbot, tmp_path):
+    watcher = DirWatcher()
+    seen: list[tuple[str, frozenset[str] | None]] = []
+    watcher.childrenChanged.connect(lambda path, names: seen.append((path, names)))
+    assert watcher.addPath(str(tmp_path))
+    qtbot.wait(SETTLE_MS)
+
+    (tmp_path / "b.txt").write_text("b")
+
+    qtbot.waitUntil(lambda: any(names and "b.txt" in names for _, names in seen), timeout=VERDICT_MS)
+    assert {path for path, _ in seen} == {str(tmp_path)}
+
+
+def test_fallback_reports_no_names(qtbot, tmp_path, monkeypatch):
+    """QFileSystemWatcher does not say what changed, so the listing is re-read."""
+    monkeypatch.setattr(dir_watcher, "FSEvents", None)
+    watcher = DirWatcher()
+    seen: list[tuple[str, frozenset[str] | None]] = []
+    watcher.childrenChanged.connect(lambda path, names: seen.append((path, names)))
+    assert watcher.addPath(str(tmp_path))
+
+    (tmp_path / "b.txt").write_text("b")
+
+    qtbot.waitUntil(lambda: bool(seen), timeout=VERDICT_MS)
+    assert seen[0] == (str(tmp_path), None)

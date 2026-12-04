@@ -11,7 +11,9 @@ streams live on one shared daemon thread that runs a CFRunLoop. Only that
 thread touches a stream: the GUI thread hands it work as a run-loop block and
 waits for the result. A stream reports a change to the directory itself or to
 a direct child, as ``QFileSystemWatcher`` does, and the report reaches the GUI
-thread through a queued signal.
+thread through a queued signal. ``childrenChanged`` also names the children that
+changed, so a listing can update just those entries; it names none (``None``)
+when the whole listing has to be read again.
 
 A directory falls back to ``QFileSystemWatcher`` when pyobjc's FSEvents
 bindings are missing or its stream does not start.
@@ -61,28 +63,40 @@ def _on_disk_path(path: str) -> str:
 _RESCAN_FLAGS = 0x1 | 0x2 | 0x4  # MustScanSubDirs | UserDropped | KernelDropped
 
 
-def _changes_dir(root: str, paths: Sequence[bytes], flags: Sequence[int] = ()) -> bool:
-    """True if an event batch changed *root* itself or one of its direct children.
+def _changed_children(
+    root: str, paths: Sequence[bytes | str], flags: Sequence[int] = ()
+) -> tuple[bool, frozenset[str] | None]:
+    """Whether an event batch changed *root*'s listing, and which direct children it changed.
 
-    FSEvents reports the watched directory moving away (RootChanged) at *root* too.
-    A rescan request for *root* or any directory above it counts as a change,
-    since events for the listing may have been dropped.
+    Returns ``(False, None)`` when the batch did not touch the listing, and
+    ``(True, names)`` with the names of the changed children as FSEvents spells
+    them. The names are ``None`` when only a full re-read is safe: *root* itself
+    changed (its attributes, or it moved away: RootChanged is reported at
+    *root*), or FSEvents dropped events and asks for a rescan of *root* or of a
+    directory above it.
     """
+    touched = False
+    names: set[str] | None = set()
     for i, raw in enumerate(paths):
-        path = unicodedata.normalize("NFC", os.fsdecode(raw)).rstrip("/") or "/"
-        if path == root or os.path.dirname(path) == root:
-            return True
-        if i < len(flags) and flags[i] & _RESCAN_FLAGS and (
-            path == "/" or root.startswith(path + "/")
-        ):
-            return True
-    return False
+        spelled = os.fsdecode(raw).rstrip("/") or "/"
+        path = unicodedata.normalize("NFC", spelled)
+        if path == root:
+            touched, names = True, None
+        elif os.path.dirname(path) == root:
+            touched = True
+            if names is not None:
+                names.add(os.path.basename(spelled))
+        elif i < len(flags) and flags[i] & _RESCAN_FLAGS and (path == "/" or root.startswith(path + "/")):
+            touched, names = True, None
+    if not touched:
+        return False, None
+    return True, None if names is None else frozenset(names)
 
 
 class _Relay(QObject):
     """Carries stream events from the run-loop thread to the GUI thread."""
 
-    changed = Signal(object)  # the _Stream whose directory changed
+    changed = Signal(object, object)  # the _Stream whose directory changed, its changed names or None
 
 
 class _Stream:
@@ -95,8 +109,9 @@ class _Stream:
         self.ref: Any = None  # the FSEventStreamRef while it runs; loop thread only
 
         def on_events(_ref: Any, _info: Any, _count: int, paths: Sequence[bytes], flags: Any, _ids: Any) -> None:
-            if _changes_dir(self.root, paths, flags):
-                relay.changed.emit(self)
+            touched, names = _changed_children(self.root, paths, flags)
+            if touched:
+                relay.changed.emit(self, names)
 
         self.callback = on_events
 
@@ -244,6 +259,9 @@ class DirWatcher(QObject):
     """Drop-in for the directory half of ``QFileSystemWatcher``, backed by FSEvents."""
 
     directoryChanged = Signal(str)
+    # The directory, and the names of its changed children, or None when the
+    # whole listing must be read again (always None from the fallback).
+    childrenChanged = Signal(str, object)
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -270,7 +288,7 @@ class DirWatcher(QObject):
             logger.debug("FSEvents stream did not start for %s; using QFileSystemWatcher", path)
         if self._fallback is None:
             self._fallback = QFileSystemWatcher(self)
-            self._fallback.directoryChanged.connect(self.directoryChanged)
+            self._fallback.directoryChanged.connect(self._on_fallback_changed)
         return self._fallback.addPath(path)
 
     def removePaths(self, paths: list[str]) -> list[str]:
@@ -286,7 +304,14 @@ class DirWatcher(QObject):
             return not_streamed
         return self._fallback.removePaths(not_streamed)
 
-    @Slot(object)
-    def _on_stream_changed(self, stream: _Stream) -> None:
+    @Slot(object, object)
+    def _on_stream_changed(self, stream: _Stream, names: frozenset[str] | None) -> None:
         if self._streams.get(stream.path) is stream:
             self.directoryChanged.emit(stream.path)
+            self.childrenChanged.emit(stream.path, names)
+
+    @Slot(str)
+    def _on_fallback_changed(self, path: str) -> None:
+        # QFileSystemWatcher does not say what changed.
+        self.directoryChanged.emit(path)
+        self.childrenChanged.emit(path, None)

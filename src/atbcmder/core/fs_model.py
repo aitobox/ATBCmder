@@ -8,6 +8,7 @@ import sys
 import functools
 import logging
 import os
+import unicodedata
 import weakref
 from pathlib import Path
 from typing import Callable
@@ -90,6 +91,10 @@ _BG_ACT_DARK = QColor("#2C3E50")
 
 _REAL_CONFIG_CLS = Config
 _REAL_CONFIG_GET = Config.get
+
+# A watcher refresh stats at most this many changed entries on the GUI thread;
+# a bigger burst re-reads the whole folder on the loader thread instead.
+_CHANGED_CHILDREN_LIMIT = 256
 
 
 def _show_icons_enabled(cfg: Config) -> bool:
@@ -190,7 +195,16 @@ class FileSystemModel(QAbstractTableModel):
         self._nav_rollback: dict | None = None
         self.last_failed_path: str = ""
         self._watcher = DirWatcher(self)
-        self._watcher.directoryChanged.connect(self._on_dir_changed)
+        self._watcher.childrenChanged.connect(self._on_dir_changed)
+        # Bumped whenever a watch on the current folder starts. A listing whose
+        # scan began under the live watch (same epoch) has had every later
+        # change reported, so a refresh may update just the changed entries.
+        self._watch_epoch = 0
+        self._loading_epoch: tuple[int, int | None] = (0, None)  # (loader token, epoch at scan start)
+        self._listing_epoch: int | None = None  # epoch the displayed listing was scanned under
+        # Children reported changed since the listing was read; None when only
+        # a full re-read is safe.
+        self._changed_children: set[str] | None = set()
         self._thumbnail_mode = False
         self._filter_reset_in_progress = False
         self._thumb_mgr = None  # shared ThumbnailManager, connected on first use
@@ -228,7 +242,7 @@ class FileSystemModel(QAbstractTableModel):
         self._refresh_timer = QTimer(self)
         self._refresh_timer.setSingleShot(True)
         self._refresh_timer.setInterval(400)   # ms
-        self._refresh_timer.timeout.connect(self._do_refresh)
+        self._refresh_timer.timeout.connect(self._on_refresh_timer)
         
         self._app_is_active = True
         self._is_active_panel = True
@@ -567,6 +581,7 @@ class FileSystemModel(QAbstractTableModel):
                 if watched:
                     self._watcher.removePaths(list(watched))
                 self._watcher.addPath(self._path)
+                self._watch_epoch += 1
         else:
             if watched:
                 self._watcher.removePaths(list(watched))
@@ -1449,6 +1464,7 @@ class FileSystemModel(QAbstractTableModel):
         watched = self._watcher.directories()
         if watched:
             self._watcher.removePaths(watched)
+        self._listing_epoch = None
 
         if group_by == "ext":
             entries.sort(key=lambda entry: (entry.ext or "[no extension]", entry.name.lower()))
@@ -1541,6 +1557,7 @@ class FileSystemModel(QAbstractTableModel):
         watched = self._watcher.directories()
         if watched:
             self._watcher.removePaths(watched)
+        self._listing_epoch = None
 
         self._nav_rollback = None
         self.beginResetModel()
@@ -2017,6 +2034,11 @@ class FileSystemModel(QAbstractTableModel):
 
         self._loader_token += 1
         token = self._loader_token
+        # Watch before scanning, so every change the scan may miss is reported.
+        # Changes reported so far happened before the scan starts: it lists them.
+        self._update_watcher_path()
+        self._loading_epoch = (token, self._watch_epoch if self._path in self._watcher.directories() else None)
+        self._changed_children = set()
 
         excludes_cfg = self._cfg.get("flat_view", "exclude_dirs", default=[])
         excludes = set(DirectoryLoader._DEFAULT_EXCLUDES) | set(excludes_cfg or [])
@@ -2163,6 +2185,8 @@ class FileSystemModel(QAbstractTableModel):
             self._is_loading_flag = False
         # pending batches were progressive preview; loaded is authoritative
         self._pending_entries = []
+        scan_token, scan_epoch = self._loading_epoch
+        self._listing_epoch = scan_epoch if scan_token == token else None
         if self._flat_capped:
             cap = self._flat_soft_cap
             if cap and len(entries) > cap:
@@ -2486,12 +2510,18 @@ class FileSystemModel(QAbstractTableModel):
         """Return True if watcher events are muted for path."""
         return path in self._muted_paths
 
-    def _on_dir_changed(self, path: str) -> None:
-        if self.is_path_muted(path):
+    def _on_dir_changed(self, path: str, names: frozenset[str] | None = None) -> None:
+        """Watcher report: *names* are the changed children of *path*, None if unknown."""
+        if path != self._path:
             return
         # Flat view is a point-in-time snapshot — don't auto-refresh on
         # filesystem changes.  The user can manually refresh (Ctrl+R).
         if self._flat_view:
+            return
+        # Kept even when this report starts no refresh, so the next refresh
+        # still covers it.
+        self._note_changed_children(names)
+        if self.is_path_muted(path):
             return
         # Ignore watcher events if we are manually loading, sorting, or if the user is editing inline.
         if self.is_loading or self._is_editing:
@@ -2510,10 +2540,105 @@ class FileSystemModel(QAbstractTableModel):
             
         if self._is_path_excluded(self._path):
             return
-            
-        if path == self._path:
-            # Restart the debounce timer — only fire after 400 ms of quiet
-            self._refresh_timer.start()
+
+        # Restart the debounce timer — only fire after 400 ms of quiet
+        self._refresh_timer.start()
+
+    def _note_changed_children(self, names: frozenset[str] | None) -> None:
+        pending = self._changed_children
+        if names is None or pending is None:
+            self._changed_children = None
+            return
+        pending.update(names)
+        if len(pending) > _CHANGED_CHILDREN_LIMIT:
+            self._changed_children = None
+
+    def _on_refresh_timer(self) -> None:
+        """Debounced watcher refresh: update the changed entries, or re-read the folder."""
+        if not self._refresh_changed_children():
+            self._do_refresh()
+
+    def _refresh_changed_children(self) -> bool:
+        """Re-stat only the children the watcher reported and merge them in.
+
+        Returns False, changing nothing, when the folder must be re-read
+        instead: the change set is unknown or too big, a load is in flight,
+        the listing was not scanned under the current watch (so changes may
+        have gone unreported), or a reported name cannot be matched to the
+        listing exactly (Unicode normalization or case-only differences).
+        """
+        names = self._changed_children
+        if (
+            names is None
+            or self._flat_view
+            or self.is_loading
+            or self._pending_nav_token is not None
+            or is_thread_running(self._loader)
+            or self._pending_selected_paths is not None
+            or self.is_semantic_results
+            or self.is_search_results
+            or self._listing_epoch is None
+            or self._listing_epoch != self._watch_epoch
+            or self._path not in self._watcher.directories()
+        ):
+            return False
+        if not names:
+            return True  # a re-read since the report already listed the change
+        fresh: dict[str, FileEntry | None] = {}  # None: no longer listed
+        for name in names:
+            if not _is_exact_child_name(name):
+                return False
+            full = os.path.join(self._path, name)
+            try:
+                os.lstat(full)
+            except (FileNotFoundError, NotADirectoryError):
+                fresh[name] = None
+                continue
+            except OSError:
+                return False
+            # DirectoryLoader's hidden-file rule.
+            listed = self.show_hidden or not name.startswith(".")
+            fresh[name] = FileEntry(filepath=full) if listed else None
+        if not self._names_match_listing_exactly(fresh):
+            return False
+
+        entries: list[FileEntry] = []
+        for entry in self._all_entries:
+            if entry.name == "..":
+                # A re-read stats the parent again too.
+                entries.append(FileEntry(filepath=entry.path, display_name=".."))
+            elif entry.name in fresh:
+                replacement = fresh.pop(entry.name)
+                if replacement is not None:
+                    entries.append(replacement)
+            else:
+                entries.append(entry)
+        entries.extend(e for e in fresh.values() if e is not None)
+        self._changed_children = set()
+        self._apply_watcher_refresh(entries)
+        return True
+
+    def _names_match_listing_exactly(self, fresh: dict[str, FileEntry | None]) -> bool:
+        """False if a present name may be another spelling of a listed entry.
+
+        On a case-insensitive volume ``os.lstat`` finds ``A.txt`` by the name
+        ``a.txt``, so a case-only rename or a stale reported name would list
+        the same file twice. Only a re-read gets the on-disk spelling.
+        """
+        present = [name for name, entry in fresh.items() if entry is not None]
+        folded = [name.casefold() for name in present]
+        if len(set(folded)) != len(folded):
+            return False
+        listed = {entry.name for entry in self._all_entries}
+        new_folds = {f for name, f in zip(present, folded, strict=True) if name not in listed}
+        if not new_folds:
+            return True
+        return not any(
+            entry.name.casefold() in new_folds
+            for entry in self._all_entries
+            if entry.name not in fresh
+        )
+
     # ---------------------------------------------------------------------------
     # Helpers
     # ---------------------------------------------------------------------------
@@ -2718,6 +2843,19 @@ class FileSystemModel(QAbstractTableModel):
             self.status_changed.emit(msg)
         else:
             self._emit_item_count_status()
+
+
+def _is_exact_child_name(name: str) -> bool:
+    """True if *name* is a plain child name that a directory scan spells the same way.
+
+    APFS finds a file by any Unicode normalization of its name, while a scan
+    returns the stored one; a name that normalization changes may not match.
+    """
+    if not name or name in (".", "..") or "/" in name:
+        return False
+    return name.isascii() or (
+        unicodedata.is_normalized("NFC", name) and unicodedata.is_normalized("NFD", name)
+    )
 
 
 def _make_sort_key(

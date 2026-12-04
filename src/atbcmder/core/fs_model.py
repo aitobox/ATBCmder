@@ -13,12 +13,13 @@ from pathlib import Path
 from typing import Callable
 
 from PySide6.QtCore import (
-    Qt, QAbstractTableModel, QModelIndex, QFileSystemWatcher,
+    Qt, QAbstractTableModel, QModelIndex,
     Signal, QObject, QTimer
 )
 from PySide6.QtGui import QColor
 
 from .config import Config
+from .dir_watcher import DirWatcher
 from .quick_search import QuickSearchOptions, item_type_matches, matches_file_masks, parse_file_masks, prepare_filter_patterns, matches_prepared_patterns
 from .navigation_history import NavigationHistory
 from .i18n import current_language as i18n_current_language, ntr, safe_tr, tr
@@ -188,7 +189,7 @@ class FileSystemModel(QAbstractTableModel):
         # Last committed navigation state while a navigation is in flight (issue #114).
         self._nav_rollback: dict | None = None
         self.last_failed_path: str = ""
-        self._watcher = QFileSystemWatcher(self)
+        self._watcher = DirWatcher(self)
         self._watcher.directoryChanged.connect(self._on_dir_changed)
         self._thumbnail_mode = False
         self._filter_reset_in_progress = False

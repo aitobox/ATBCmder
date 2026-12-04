@@ -1,0 +1,178 @@
+"""DirWatcher reports the folder changes QFileSystemWatcher reports, through FSEvents streams."""
+from __future__ import annotations
+
+import os
+import shutil
+import time
+import unicodedata
+from pathlib import Path
+from typing import Callable
+
+import pytest
+from PySide6.QtCore import QFileSystemWatcher
+
+from atbcmder.core import dir_watcher
+from atbcmder.core.dir_watcher import DirWatcher
+from atbcmder.core.fs_model import FileSystemModel
+
+# Lets a new watch go live before the test changes the folder.
+SETTLE_MS = 200
+# How long a watcher gets to report a change before the test calls it unreported.
+VERDICT_MS = 1000
+
+
+def _set_mtime(path: Path, mtime: float) -> None:
+    os.utime(path, (mtime, mtime))
+
+
+CHANGES: dict[str, Callable[[Path], object]] = {
+    "create file": lambda d: (d / "b.txt").write_text("b"),
+    "append to file": lambda d: (d / "a.txt").open("a").write("more"),
+    "rewrite file, same size": lambda d: (d / "a.txt").write_text("y"),
+    "chmod file": lambda d: os.chmod(d / "a.txt", 0o600),
+    "set file mtime": lambda d: _set_mtime(d / "a.txt", time.time() + 100),
+    "rename file": lambda d: (d / "a.txt").rename(d / "b.txt"),
+    "delete file": lambda d: (d / "a.txt").unlink(),
+    "make subdirectory": lambda d: (d / "new_sub").mkdir(),
+    "create file inside subdirectory": lambda d: (d / "sub" / "n.txt").write_text("n"),
+    "no change": lambda d: None,
+    "delete watched folder": shutil.rmtree,
+}
+MOVES: dict[str, Callable[[Path], object]] = {
+    "rename folder": lambda d: d.rename(d.with_name("moved")),
+    "rename parent": lambda d: d.parent.rename(d.parent.with_name("moved")),
+}
+SPELLINGS = ("symlink", "other case", "decomposed name")
+
+
+@pytest.fixture(scope="module")
+def settled(tmp_path_factory) -> dict[str, tuple[Path, Path]]:
+    """Folders made before any watch starts, by case: (folder to change, path to watch)."""
+    made: dict[str, tuple[Path, Path]] = {}
+    for case in [*CHANGES, *MOVES]:
+        folder = tmp_path_factory.mktemp("change") / "watched"
+        (folder / "sub").mkdir(parents=True)
+        (folder / "a.txt").write_text("x")
+        made[case] = (folder, folder)
+    root = tmp_path_factory.mktemp("spelling")
+    made["symlink"] = (root / "target", root / "alias")
+    made["other case"] = (root / "Watched", root / "WATCHED")
+    made["decomposed name"] = (root / unicodedata.normalize("NFD", "café"), root / unicodedata.normalize("NFC", "café"))
+    for spelling in SPELLINGS:
+        made[spelling][0].mkdir()
+    (root / "alias").symlink_to(root / "target")
+    # FSEvents delivers writes made just before a stream starts, and QFileSystemWatcher
+    # answers such a late event by comparing the whole folder with its snapshot. Waiting
+    # once here keeps the setup out of every watch, so each test sees only its own change.
+    time.sleep(1)
+    return made
+
+
+def _watch(watcher: QFileSystemWatcher | DirWatcher, path: Path) -> list[str]:
+    seen: list[str] = []
+    watcher.directoryChanged.connect(seen.append)
+    assert watcher.addPath(str(path))
+    return seen
+
+
+@pytest.mark.parametrize("case", CHANGES)
+def test_reports_what_qfilesystemwatcher_reports(qtbot, settled, case):
+    folder, _ = settled[case]
+    qt_watcher, watcher = QFileSystemWatcher(), DirWatcher()
+    qt_seen, seen = _watch(qt_watcher, folder), _watch(watcher, folder)
+    qtbot.wait(SETTLE_MS)
+
+    CHANGES[case](folder)
+
+    try:
+        qtbot.waitUntil(lambda: bool(qt_seen) and bool(seen), timeout=VERDICT_MS)
+    except qtbot.TimeoutError:
+        pass
+    assert bool(seen) == bool(qt_seen), f"QFileSystemWatcher saw {qt_seen}, DirWatcher saw {seen}"
+    assert set(seen) <= {str(folder)}
+
+
+# QFileSystemWatcher reports only the deletion of a watched folder, so a panel whose
+# folder was moved away keeps listing a path that no longer exists. DirWatcher reports
+# the move too, and the panel handles it as it handles a deleted folder.
+@pytest.mark.parametrize("case", MOVES)
+def test_reports_the_folder_moving_away(qtbot, settled, case):
+    folder, _ = settled[case]
+    watcher = DirWatcher()
+    seen = _watch(watcher, folder)
+    qtbot.wait(SETTLE_MS)
+
+    MOVES[case](folder)
+
+    qtbot.waitUntil(lambda: str(folder) in seen, timeout=VERDICT_MS)
+
+
+@pytest.mark.parametrize("spelling", SPELLINGS)
+def test_reports_the_folder_as_the_caller_spelled_it(qtbot, settled, spelling):
+    folder, alias = settled[spelling]
+    if not alias.is_dir():
+        pytest.skip(f"this volume does not resolve the {spelling} spelling")
+    watcher = DirWatcher()
+    seen = _watch(watcher, alias)
+    qtbot.wait(SETTLE_MS)
+    assert seen == []
+
+    (folder / "b.txt").write_text("b")
+
+    qtbot.waitUntil(lambda: str(alias) in seen, timeout=VERDICT_MS)
+
+
+@pytest.mark.parametrize("removed", [False, True], ids=["still watched", "removed"])
+def test_a_change_reported_after_removal_is_dropped(qtbot, tmp_path, removed):
+    watcher = DirWatcher()
+    seen = _watch(watcher, tmp_path)
+    qtbot.wait(SETTLE_MS)
+    seen.clear()
+
+    (tmp_path / "b.txt").write_text("b")
+    # The GUI thread is busy while the change is reported, so the report waits in its queue.
+    time.sleep(0.3)
+    if removed:
+        watcher.removePaths([str(tmp_path)])
+    qtbot.wait(SETTLE_MS)
+
+    assert (str(tmp_path) in seen) is not removed
+
+
+def test_tracks_its_paths_like_qfilesystemwatcher(qtbot, tmp_path):
+    watcher = DirWatcher()
+    path = str(tmp_path)
+
+    assert watcher.addPath(path)
+    assert not watcher.addPath(path)
+    assert watcher.directories() == [path]
+    assert watcher.removePaths([path, str(tmp_path / "never")]) == [str(tmp_path / "never")]
+    assert watcher.directories() == []
+
+
+def test_falls_back_to_qfilesystemwatcher_without_fsevents(qtbot, tmp_path, monkeypatch):
+    monkeypatch.setattr(dir_watcher, "FSEvents", None)
+    watcher = DirWatcher()
+    seen = _watch(watcher, tmp_path)
+    assert watcher.directories() == [str(tmp_path)]
+
+    (tmp_path / "b.txt").write_text("b")
+
+    qtbot.waitUntil(lambda: str(tmp_path) in seen, timeout=VERDICT_MS)
+    assert watcher.removePaths([str(tmp_path)]) == []
+    assert watcher.directories() == []
+
+
+def test_model_lists_a_file_created_in_the_open_folder(qtbot, tmp_path):
+    folder = tmp_path / "open"
+    folder.mkdir()
+    (folder / "a.txt").write_text("a")
+    model = FileSystemModel()
+    model.navigate_to(str(folder))
+    names = lambda: {e.name for e in model.entries if e.name != ".."}  # noqa: E731
+    qtbot.waitUntil(lambda: not model.is_loading and names() == {"a.txt"}, timeout=5000)
+
+    (folder / "b.txt").write_text("b")
+
+    qtbot.waitUntil(lambda: "b.txt" in names(), timeout=5000)
+    model.shutdown()

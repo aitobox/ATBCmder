@@ -56,14 +56,25 @@ def _on_disk_path(path: str) -> str:
     return unicodedata.normalize("NFC", real)
 
 
-def _changes_dir(root: str, paths: Sequence[bytes]) -> bool:
+# FSEvents could not deliver every event (kernel or client queue overflow) and
+# asks the client to rescan the reported directory and everything below it.
+_RESCAN_FLAGS = 0x1 | 0x2 | 0x4  # MustScanSubDirs | UserDropped | KernelDropped
+
+
+def _changes_dir(root: str, paths: Sequence[bytes], flags: Sequence[int] = ()) -> bool:
     """True if an event batch changed *root* itself or one of its direct children.
 
     FSEvents reports the watched directory moving away (RootChanged) at *root* too.
+    A rescan request for *root* or any directory above it counts as a change,
+    since events for the listing may have been dropped.
     """
-    for raw in paths:
-        path = unicodedata.normalize("NFC", os.fsdecode(raw))
+    for i, raw in enumerate(paths):
+        path = unicodedata.normalize("NFC", os.fsdecode(raw)).rstrip("/") or "/"
         if path == root or os.path.dirname(path) == root:
+            return True
+        if i < len(flags) and flags[i] & _RESCAN_FLAGS and (
+            path == "/" or root.startswith(path + "/")
+        ):
             return True
     return False
 
@@ -83,8 +94,8 @@ class _Stream:
         self.loop = loop
         self.ref: Any = None  # the FSEventStreamRef while it runs; loop thread only
 
-        def on_events(_ref: Any, _info: Any, _count: int, paths: Sequence[bytes], _flags: Any, _ids: Any) -> None:
-            if _changes_dir(self.root, paths):
+        def on_events(_ref: Any, _info: Any, _count: int, paths: Sequence[bytes], flags: Any, _ids: Any) -> None:
+            if _changes_dir(self.root, paths, flags):
                 relay.changed.emit(self)
 
         self.callback = on_events

@@ -169,10 +169,28 @@ def test_model_lists_a_file_created_in_the_open_folder(qtbot, tmp_path):
     (folder / "a.txt").write_text("a")
     model = FileSystemModel()
     model.navigate_to(str(folder))
-    names = lambda: {e.name for e in model.entries if e.name != ".."}  # noqa: E731
+    names = lambda: {e.name for e in model.entries if e.name != ".."}
     qtbot.waitUntil(lambda: not model.is_loading and names() == {"a.txt"}, timeout=5000)
 
     (folder / "b.txt").write_text("b")
 
     qtbot.waitUntil(lambda: "b.txt" in names(), timeout=5000)
     model.shutdown()
+
+
+@pytest.mark.parametrize(
+    ("event_path", "flags", "expected"),
+    [
+        (b"/vol/a", 0x1, True),         # rescan requested above the folder: events may be lost
+        (b"/", 0x4, True),              # kernel dropped events for the whole volume
+        (b"/vol/a/b", 0x2, True),       # client queue overflowed at the folder itself
+        (b"/vol/a", 0x0, False),        # ordinary change to the parent: not this listing
+        (b"/vol/a/b/c/d", 0x1, False),  # rescan below a child: not a direct child change
+        (b"/vol/a/bc", 0x1, False),     # sibling sharing a name prefix is not an ancestor
+    ],
+)
+def test_rescan_requests_count_as_a_change(event_path: bytes, flags: int, expected: bool) -> None:
+    """When FSEvents drops events it asks for a rescan; the listing must reload like Qt's would."""
+    from atbcmder.core.dir_watcher import _changes_dir
+
+    assert _changes_dir("/vol/a/b", [event_path], [flags]) is expected

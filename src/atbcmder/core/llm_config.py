@@ -7,13 +7,14 @@ from __future__ import annotations
 import importlib.resources
 import json
 import logging
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
 import defusedxml.ElementTree as defused_ET
 
-from .config import Config, _deep_copy, _deep_merge, coerce_types, config_directory, get_current_version, xml_to_dict
+from .config import (
+    Config, _deep_copy, _deep_merge, coerce_types, config_directory, get_current_version, to_xml_bytes, xml_to_dict,
+)
 
 DEFAULT_LLM_CONFIG: dict[str, Any] = {
     "ai_enabled": True,
@@ -124,7 +125,7 @@ class LlmConfig:
         if path.exists():
             try:
                 tree = defused_ET.parse(path)
-                saved = xml_to_dict(tree.getroot())
+                saved = xml_to_dict(tree.getroot(), self._data)
                 if isinstance(saved, dict):
                     if "llm" in saved and isinstance(saved["llm"], dict):
                         saved = saved["llm"]
@@ -139,7 +140,7 @@ class LlmConfig:
                     with importlib.resources.as_file(ref) as res_path:
                         if res_path.exists():
                             tree = defused_ET.parse(res_path)
-                            saved = xml_to_dict(tree.getroot())
+                            saved = xml_to_dict(tree.getroot(), self._data)
                             if isinstance(saved, dict):
                                 if "llm" in saved and isinstance(saved["llm"], dict):
                                     saved = saved["llm"]
@@ -269,6 +270,8 @@ def redacted_llm_xml(path: Path | None = None) -> bytes | None:
         if not path.exists():
             return None
     root = defused_ET.parse(path).getroot()
+    if root is None:
+        return None
     found = False
     for elem in root.iter():
         if elem.tag in SECRET_KEYS or elem.attrib.get("Key") in SECRET_KEYS:
@@ -281,4 +284,4 @@ def redacted_llm_xml(path: Path | None = None) -> bytes | None:
                     found = True
     if not found:
         return None
-    return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
+    return to_xml_bytes(root) + b"\n"

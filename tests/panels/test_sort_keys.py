@@ -134,7 +134,9 @@ def _legacy_key(col, reverse, folder_mode, sort_natural, sort_case, sort_special
             return (prefix, ColorTagSortKey(tags), _name_key(e.name))
         return (prefix, _name_key(_primary_text(e)), _name_key(e.name))
 
-    return key
+    # The raw name now breaks every tie, so equal keys no longer keep arrival
+    # order (see test_sort_properties.py). The reference gets the same final key.
+    return lambda e: (*key(e), e.name)
 
 
 TAGS = {"/x/alpha.txt": ["Red"], "/x/beta.md": ["Blue", "Red"], "/x/zeta": ["Green"]}

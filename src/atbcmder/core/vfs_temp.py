@@ -94,7 +94,7 @@ def purge_stale_vfs_temp_dirs() -> int:
     removed = 0
     own_pid = os.getpid()
     for child in children:
-        if not child.name.isdigit() or child.is_symlink() or not child.is_dir():
+        if not child.name.isdecimal() or child.is_symlink() or not child.is_dir():
             continue
         pid = int(child.name)
         if pid == own_pid or psutil.pid_exists(pid):

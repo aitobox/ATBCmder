@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 from PySide6.QtGui import QKeySequence, QKeyEvent
 from PySide6.QtCore import Qt, QObject, Signal
 
-from .config import resolve_config_directory
+from .config import resolve_config_directory, to_xml_bytes
 
 
 def hotkey_config_path() -> Path:
@@ -231,7 +231,7 @@ class HotkeyManager:
                 ET.SubElement(ctx_elem, "shortcut", key=key, command=ctx_bindings[key])
 
         ET.indent(root, space="  ")
-        xml_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+        xml_bytes = to_xml_bytes(root)
         tmp_path = path.with_suffix(f"{path.suffix}.tmp")
         tmp_path.write_bytes(xml_bytes + b"\n")
         os.replace(tmp_path, path)

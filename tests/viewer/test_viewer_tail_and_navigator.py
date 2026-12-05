@@ -372,3 +372,25 @@ def test_media_panel_leaves_n_and_p_to_the_viewer(qtbot):
         event = QKeyEvent(QKeyEvent.Type.KeyPress, key, Qt.KeyboardModifier.NoModifier)
         assert panel.handle_key_event(event) is False
     panel.cleanup()
+
+
+# --- Properties -------------------------------------------------------------
+
+from hypothesis import example, given  # noqa: E402
+from hypothesis import strategies as st  # noqa: E402
+
+from tests._strategies import digitish_text  # noqa: E402
+
+
+@given(digitish_text())
+@example("x1²")
+def test_natural_sort_key_accepts_any_name(name):
+    """Superscript and circled digits (``x1²``) once raised ValueError here."""
+    _natural_sort_key(name)
+
+
+@given(st.text(alphabet="abc_-. ", max_size=4), st.text(alphabet="abc_-. ", max_size=4),
+       st.lists(st.integers(min_value=0, max_value=10**9), min_size=2, max_size=8, unique=True))
+def test_natural_sort_key_orders_digit_runs_numerically(prefix, suffix, numbers):
+    names = [f"{prefix}{n}{suffix}" for n in numbers]
+    assert sorted(names, key=_natural_sort_key) == [f"{prefix}{n}{suffix}" for n in sorted(numbers)]

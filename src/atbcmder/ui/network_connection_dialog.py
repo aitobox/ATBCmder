@@ -852,7 +852,7 @@ class NetworkConnectionForm(QWidget):
 
     def build(self) -> ConnectionConfig:
         port = 0
-        if self.port_edit.text().strip().isdigit():
+        if self.port_edit.text().strip().isdecimal():
             port = int(self.port_edit.text().strip())
 
         label = self.label_edit.text().strip()
@@ -1037,7 +1037,7 @@ class NetworkConnectionDialog(QDialog):
             QMessageBox.warning(self, tr("Error"), tr("Host is required."))
             return False
         port_text = self.form.port_edit.text().strip()
-        if port_text and (not port_text.isdigit() or not (1 <= int(port_text) <= 65535)):
+        if port_text and (not port_text.isdecimal() or not (1 <= int(port_text) <= 65535)):
             QMessageBox.warning(self, tr("Error"), f"{tr('Port:')} 1-65535")
             return False
         if cfg.scheme == "smb":

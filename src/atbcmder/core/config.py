@@ -399,15 +399,27 @@ def parse_value(val_str: str) -> Any:
         return val_str
 
 
-def xml_to_dict(element: ET.Element) -> Any:
+def _leaf_value(text: str, default: Any) -> Any:
+    """Keep *text* as written when the default is a string; otherwise guess its type."""
+    return text if isinstance(default, str) else parse_value(text)
+
+
+def xml_to_dict(element: ET.Element, defaults: Any = None) -> Any:
+    """Parse a settings element into dicts, lists and scalars.
+
+    *defaults* is the matching defaults structure. A leaf whose default is a string
+    keeps its text, so ``"00"`` or ``"TRUE"`` is not reformatted on reload. Leaves
+    without a default, including every list item, are parsed with ``parse_value``.
+    """
     tag = element.tag
+    child_defaults = defaults if isinstance(defaults, dict) else {}
     if len(element) == 0:
         if "Value" in element.attrib:
-            return parse_value(element.attrib["Value"])
+            return _leaf_value(element.attrib["Value"], defaults)
         if element.attrib:
             if "Key" in element.attrib and len(element.attrib) == 2 and "Value" in element.attrib:
-                return parse_value(element.attrib["Value"])
-            return {k: parse_value(v) for k, v in element.attrib.items()}
+                return _leaf_value(element.attrib["Value"], defaults)
+            return {k: _leaf_value(v, child_defaults.get(k)) for k, v in element.attrib.items()}
         if tag in _LIST_TAGS:
             return []
         return ""
@@ -416,7 +428,7 @@ def xml_to_dict(element: ET.Element) -> Any:
         d = {}
         for child in element:
             k = child.attrib["Key"]
-            d[k] = xml_to_dict(child)
+            d[k] = xml_to_dict(child, child_defaults.get(k))
         return d
 
     is_list = False
@@ -433,8 +445,31 @@ def xml_to_dict(element: ET.Element) -> Any:
     else:
         d = {}
         for child in element:
-            d[child.tag] = xml_to_dict(child)
+            d[child.tag] = xml_to_dict(child, child_defaults.get(child.tag))
         return d
+
+
+# Characters XML 1.0 cannot hold, not even as a character reference: C0 controls
+# other than tab, LF and CR, lone surrogates, U+FFFE and U+FFFF.
+_XML_ILLEGAL_RE = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
+
+def to_xml_bytes(root: ET.Element) -> bytes:
+    """Serialize *root* as UTF-8 XML with a declaration, dropping characters XML cannot hold.
+
+    A settings file holding one of them (a pasted ESC, a folder name with \\x08) does not
+    parse, and the loaders then fall back to defaults for every setting in it. Every
+    settings writer goes through here, so one odd value loses only those characters.
+    """
+    for elem in root.iter():
+        for key, value in elem.attrib.items():
+            if isinstance(value, str):
+                elem.attrib[key] = _XML_ILLEGAL_RE.sub("", value)
+        if isinstance(elem.text, str):
+            elem.text = _XML_ILLEGAL_RE.sub("", elem.text)
+        if isinstance(elem.tail, str):
+            elem.tail = _XML_ILLEGAL_RE.sub("", elem.tail)
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
 def dict_to_xml(d: Any, parent_tag: str) -> ET.Element:
@@ -558,7 +593,7 @@ class Config:
                     loaded_version = root.attrib.get("app_version", "0.0.0")
                     current_version = get_current_version()
                     
-                    saved = xml_to_dict(root)
+                    saved = xml_to_dict(root, _DEFAULTS)
                     if isinstance(saved, dict):
                         saved, visual_changed = normalize_visual_config(saved)
                         needs_save |= visual_changed
@@ -660,7 +695,7 @@ class Config:
         loaded_version = root.attrib.get("app_version", "0.0.0")
         current_version = get_current_version()
         
-        saved = xml_to_dict(root)
+        saved = xml_to_dict(root, _DEFAULTS)
         if not isinstance(saved, dict):
             raise ValueError("Config file does not contain a valid config structure")
             
@@ -813,7 +848,7 @@ class Config:
         if version_str:
             root_elem.set("app_version", version_str)
         ET.indent(root_elem, space="  ")
-        pretty_xml = ET.tostring(root_elem, encoding="utf-8", xml_declaration=True) + b"\n"
+        pretty_xml = to_xml_bytes(root_elem) + b"\n"
         if with_meta:
             from atbcmder import __version__, __app_name__
             meta = (
@@ -967,7 +1002,7 @@ def _migrate_legacy_hotkeys(legacy: Any) -> bool:
     tmp = target.with_suffix(".xml.tmp")
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n")
+        tmp.write_bytes(to_xml_bytes(root) + b"\n")
         os.replace(tmp, target)
     except OSError as exc:
         logger.error("Could not migrate legacy hotkeys to %s: %s", target, exc)

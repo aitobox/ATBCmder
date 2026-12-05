@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import email.message
+import email.policy
 import os
 import pytest
 from PySide6.QtCore import Qt, QUrl
@@ -347,3 +348,28 @@ def test_email_panel_async_load_and_i18n(tmp_path, qtbot):
     finally:
         change_language("en")
         panel.cleanup()
+
+
+# --- Properties -------------------------------------------------------------
+
+from hypothesis import example, given  # noqa: E402
+
+from tests._strategies import digitish_text  # noqa: E402
+
+from atbcmder.ui.universal_viewer.email_helpers import estimate_part_size  # noqa: E402
+
+
+@given(digitish_text(exclude=";\"\\", max_size=12).filter(lambda s: s.isprintable() and s.strip() == s))
+@example("²")
+def test_estimate_part_size_survives_any_size_parameter(size_text):
+    """The size comes from the message file, so ``size=²`` must not raise.
+
+    Parsed the way the viewer parses an .eml (``policy.default``), where a raw
+    8-bit parameter comes back as ``str``.
+    """
+    raw = f"Content-Disposition: attachment; size={size_text}\nContent-Transfer-Encoding: base64\n\naGVsbG8=\n"
+    part = email.message_from_bytes(raw.encode("utf-8"), policy=email.policy.default)
+    size = estimate_part_size(part)
+    assert size >= 0
+    if size_text.isascii() and size_text.isdecimal():
+        assert size == int(size_text)

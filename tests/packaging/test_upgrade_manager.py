@@ -126,3 +126,45 @@ def test_download_worker_instantiation():
     assert worker._is_cancelled is False
     worker.cancel()
     assert worker._is_cancelled is True
+
+
+# --- Properties -------------------------------------------------------------
+
+from hypothesis import example, given  # noqa: E402
+from hypothesis import strategies as st  # noqa: E402
+
+from tests._strategies import digitish_text  # noqa: E402
+
+_numeric_versions = st.lists(st.integers(min_value=0, max_value=10**6), min_size=1, max_size=5)
+
+
+def _padded(parts: list[int], width: int) -> tuple[int, ...]:
+    return tuple(parts + [0] * (width - len(parts)))
+
+
+@given(_numeric_versions, _numeric_versions)
+def test_compare_versions_orders_dotted_numbers_like_padded_tuples(a, b):
+    """``1.10`` > ``1.9`` and ``1.2`` == ``1.2.0``: numeric, component-wise, zero-padded."""
+    width = max(len(a), len(b))
+    expected = (_padded(a, width) > _padded(b, width)) - (_padded(a, width) < _padded(b, width))
+    assert compare_versions(".".join(map(str, a)), ".".join(map(str, b))) == expected
+
+
+_any_versions = st.lists(digitish_text(max_size=4), max_size=4).map(".".join)
+
+
+@given(_any_versions, _any_versions, _any_versions)
+@example("1.²", "1.2", "1")
+def test_compare_versions_is_a_total_preorder_on_any_text(a, b, c):
+    """Never raises, and is reflexive, antisymmetric and transitive on any string."""
+    assert compare_versions(a, a) == 0
+    assert compare_versions(a, b) == -compare_versions(b, a)
+    if compare_versions(a, b) <= 0 and compare_versions(b, c) <= 0:
+        assert compare_versions(a, c) <= 0
+
+
+@given(st.lists(st.integers(min_value=0, max_value=10**4), min_size=3, max_size=3),
+       st.sampled_from(["-", "_", ""]), st.sampled_from(["", "_macOS", "-arm64"]))
+def test_parse_version_from_filename_round_trips(parts, sep, tail):
+    version = ".".join(map(str, parts))
+    assert parse_version_from_filename(f"ATBCmder{sep}{version}{tail}.dmg") == version

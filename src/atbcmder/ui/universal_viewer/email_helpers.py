@@ -96,7 +96,7 @@ def format_size(size_bytes: int) -> str:
 def estimate_part_size(part: email.message.Message) -> int:
     """Estimate decoded attachment size WITHOUT calling ``get_payload(decode=True)``."""
     size_param = part.get_param("size", header="Content-Disposition")
-    if isinstance(size_param, str) and size_param.strip().isdigit():
+    if isinstance(size_param, str) and size_param.strip().isdecimal():
         return max(0, int(size_param.strip()))
 
     raw_payload = part.get_payload(decode=False)

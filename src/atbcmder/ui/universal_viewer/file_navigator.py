@@ -16,7 +16,8 @@ PREFETCH_BYTES = 256 * 1024
 
 def _natural_sort_key(s: str) -> list[int | str]:
     """Natural sort key for filenames (e.g., file2 before file10)."""
-    return [int(part) if part.isdigit() else part.lower() for part in re.split(r"(\d+)", s)]
+    # Digit runs sit at the odd indices; str.isdigit also accepts '²', which int() rejects.
+    return [int(part) if i % 2 else part.lower() for i, part in enumerate(re.split(r"(\d+)", s))]
 
 
 def is_uri(path: str) -> bool:

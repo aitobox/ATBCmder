@@ -19,7 +19,7 @@ DOMAINS = frozenset({
 
 # Files allowed directly under tests/. Hidden entries (.gitignore, .DS_Store, .pytest_cache,
 # .test_config), caches and the fixture scratch dir are ignored.
-ROOT_FILES = frozenset({"__init__.py", "_paths.py", "conftest.py", "README.md"})
+ROOT_FILES = frozenset({"__init__.py", "_paths.py", "_strategies.py", "conftest.py", "README.md"})
 IGNORED_ROOT_DIRS = frozenset({"__pycache__", "tmp"})
 
 

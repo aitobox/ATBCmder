@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 import defusedxml.ElementTree as defused_ET
 
-from atbcmder.core.config import config_directory
+from atbcmder.core.config import config_directory, to_xml_bytes
 from atbcmder.core.tab_lock import LOCK_MODES
 from atbcmder.core.version_manager import get_current_version
 from atbcmder.utils.path_utils import real_home
@@ -103,7 +103,7 @@ class SessionManager:
                     os.fchmod(f.fileno(), 0o600)
                 else:
                     os.chmod(temp_path, 0o600)
-                ET.ElementTree(root).write(f, encoding="utf-8", xml_declaration=True)
+                f.write(to_xml_bytes(root))
                 f.flush()
                 os.fsync(f.fileno())
             os.replace(temp_path, session_path)

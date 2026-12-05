@@ -270,6 +270,8 @@ def redacted_llm_xml(path: Path | None = None) -> bytes | None:
         if not path.exists():
             return None
     root = defused_ET.parse(path).getroot()
+    if root is None:
+        return None
     found = False
     for elem in root.iter():
         if elem.tag in SECRET_KEYS or elem.attrib.get("Key") in SECRET_KEYS:

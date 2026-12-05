@@ -2911,13 +2911,13 @@ def _make_sort_key(
 
     if not sort_special and not sort_natural and not sort_case:
         def names(e: FileEntry) -> tuple:
-            return (_fold_accents(e.pinyin_full).lower(), e.name.lower())
+            return (_fold_accents(e.pinyin_full).lower(), e.name.lower(), e.name)
     elif not sort_special and not sort_natural:
         def names(e: FileEntry) -> tuple:
             return (primary_text(e), e.name)
     else:
         def names(e: FileEntry) -> tuple:
-            return (name_key(primary_text(e)), name_key(e.name))
+            return (name_key(primary_text(e)), name_key(e.name), e.name)
 
     if col == COL_IDX["name"]:
         return lambda e: (dir_group if e.is_dir else file_group, *names(e))
@@ -2945,13 +2945,13 @@ def _make_sort_key(
     if col == COL_IDX["owner"]:
         return lambda e: (dir_group if e.is_dir else file_group, e.owner, *names(e))
     if col == COL_IDX["path"]:
-        return lambda e: (dir_group if e.is_dir else file_group, e.rel_dir, name_key(e.name))
+        return lambda e: (dir_group if e.is_dir else file_group, e.rel_dir, name_key(e.name), e.name)
     if col == COL_IDX["color_tag"]:
         from atbcmder.core.sorting import ColorTagSortKey
 
         def tag_key(e: FileEntry) -> tuple:
             path = getattr(e, "path", None) or getattr(e, "full_path", None)
             tags = color_tag_cache.get(path, []) if path else []
-            return (dir_group if e.is_dir else file_group, ColorTagSortKey(tags), name_key(e.name))
+            return (dir_group if e.is_dir else file_group, ColorTagSortKey(tags), name_key(e.name), e.name)
         return tag_key
     return lambda e: (dir_group if e.is_dir else file_group, *names(e))

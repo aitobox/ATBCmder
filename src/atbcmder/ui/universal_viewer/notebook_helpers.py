@@ -174,7 +174,7 @@ def ansi_to_html(text: str, *, dark: bool = False) -> str:
         if match.group(2) != "m":
             continue  # Non-SGR control sequence: strip safely.
         raw_params = match.group(1)
-        codes = [int(p) for p in raw_params.split(";") if p.isdigit()] if raw_params else [0]
+        codes = [int(p) for p in raw_params.split(";") if p.isdecimal()] if raw_params else [0]
         i = 0
         while i < len(codes):
             code = codes[i]

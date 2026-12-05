@@ -47,8 +47,8 @@ def compare_versions(v1: str, v2: str) -> int:
          0 if v1 == v2
          1 if v1 > v2
     """
-    parts1 = [int(x) for x in v1.split(".") if x.isdigit()]
-    parts2 = [int(x) for x in v2.split(".") if x.isdigit()]
+    parts1 = [int(x) for x in v1.split(".") if x.isdecimal()]
+    parts2 = [int(x) for x in v2.split(".") if x.isdecimal()]
 
     length = max(len(parts1), len(parts2))
     parts1.extend([0] * (length - len(parts1)))

@@ -99,7 +99,7 @@ def _parse_version_key(v: str) -> tuple:
     for part in re.split(r"([0-9]+)", v):
         if not part or part in (".", "-", "_"):
             continue
-        if part.isdigit():
+        if part.isdecimal():
             parts.append(int(part))
         else:
             parts.append(part.lower())

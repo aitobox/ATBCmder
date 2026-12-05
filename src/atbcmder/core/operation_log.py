@@ -92,7 +92,7 @@ def _delete_rotation_backups(path: Path, minimum_index: int = 1) -> None:
         candidates = path.parent.glob(f"{path.name}.*")
         for candidate in candidates:
             index = candidate.name.removeprefix(f"{path.name}.")
-            if index.isdigit() and int(index) >= minimum_index:
+            if index.isdecimal() and int(index) >= minimum_index:
                 try:
                     candidate.unlink()
                 except OSError:

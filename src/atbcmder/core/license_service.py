@@ -177,13 +177,13 @@ class LicenseService(QObject):
                 state = LicenseState[mock_env.strip().upper()]
                 self._current_state = state
                 days_mock = os.environ.get("ATB_TRIAL_DAYS_MOCK")
-                if days_mock and days_mock.strip().isdigit():
+                if days_mock and days_mock.strip().isdecimal():
                     self._days_remaining = int(days_mock.strip())
                 elif state == LicenseState.TRIAL_EXPIRED:
                     self._days_remaining = 0
                 elif (
                     state == LicenseState.TRIAL_ACTIVE
-                    and not (days_mock and days_mock.strip().isdigit())
+                    and not (days_mock and days_mock.strip().isdecimal())
                 ):
                     self._days_remaining = 90
                 return state

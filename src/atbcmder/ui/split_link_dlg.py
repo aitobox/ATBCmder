@@ -474,7 +474,7 @@ class SplitLinkDialog(QDialog):
             if not name.lower().startswith(prefix_lower):
                 continue
             suffix = name[len(prefix):]
-            if len(suffix) < 3 or not (suffix.isascii() and suffix.isdigit()):
+            if len(suffix) < 3 or not (suffix.isascii() and suffix.isdecimal()):
                 continue
             part_num = int(suffix)
             if not (1 <= part_num <= expected_parts):

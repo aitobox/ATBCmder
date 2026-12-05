@@ -2650,10 +2650,9 @@ class FileSystemModel(QAbstractTableModel):
         Example: "file10.txt" → ["file", 10, ".txt"]
         """
         import re
-        parts: list = []
-        for chunk in re.split(r"(\d+)", s):
-            parts.append(int(chunk) if chunk.isdigit() else chunk)
-        return parts
+        # The capture group puts digit runs at the odd indices. Classify by
+        # position: str.isdigit also accepts '²', which int() rejects.
+        return [int(chunk) if i % 2 else chunk for i, chunk in enumerate(re.split(r"(\d+)", s))]
 
     def _sort_entries(self) -> None:
         reverse = self._sort_order == Qt.SortOrder.DescendingOrder

@@ -37,6 +37,7 @@ lib/
 .DS_Store
 *.pyc
 .agents
+.claude
 __pycache__
 .worktrees/
 # Python project runtime data

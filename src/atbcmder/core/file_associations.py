@@ -20,7 +20,7 @@ from typing import Optional
 from defusedxml import DefusedXmlException
 import defusedxml.ElementTree as defused_ET
 
-from atbcmder.core.config import Config, config_directory
+from atbcmder.core.config import Config, config_directory, to_xml_bytes
 from atbcmder.utils.atomic_write import atomic_write_bytes
 
 _log = logging.getLogger(__name__)
@@ -340,7 +340,7 @@ class AssociationManager:
 
         ET.indent(root, space="  ")
         atomic_write_bytes(
-            path, ET.tostring(root, encoding="utf-8", xml_declaration=True)
+            path, to_xml_bytes(root)
         )
 
     # --- migration from legacy config ---

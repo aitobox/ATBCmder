@@ -10,7 +10,7 @@ from pathlib import Path
 from defusedxml import DefusedXmlException
 import defusedxml.ElementTree as defused_ET
 
-from .config import config_directory, ensure_config_directory
+from .config import config_directory, ensure_config_directory, to_xml_bytes
 
 
 HISTORY_FILENAME = "semantic-command-history.xml"
@@ -84,9 +84,7 @@ class SemanticCommandHistory:
                 else:
                     self.path.parent.mkdir(parents=True, exist_ok=True)
                 temporary = self.path.with_suffix(self.path.suffix + ".tmp")
-                ET.ElementTree(root).write(
-                    temporary, encoding="utf-8", xml_declaration=True
-                )
+                temporary.write_bytes(to_xml_bytes(root))
                 os.replace(temporary, self.path)
             except OSError:
                 return False

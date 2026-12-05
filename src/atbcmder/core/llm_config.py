@@ -7,13 +7,14 @@ from __future__ import annotations
 import importlib.resources
 import json
 import logging
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
 import defusedxml.ElementTree as defused_ET
 
-from .config import Config, _deep_copy, _deep_merge, coerce_types, config_directory, get_current_version, xml_to_dict
+from .config import (
+    Config, _deep_copy, _deep_merge, coerce_types, config_directory, get_current_version, to_xml_bytes, xml_to_dict,
+)
 
 DEFAULT_LLM_CONFIG: dict[str, Any] = {
     "ai_enabled": True,
@@ -281,4 +282,4 @@ def redacted_llm_xml(path: Path | None = None) -> bytes | None:
                     found = True
     if not found:
         return None
-    return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
+    return to_xml_bytes(root) + b"\n"

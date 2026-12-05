@@ -437,6 +437,29 @@ def xml_to_dict(element: ET.Element) -> Any:
         return d
 
 
+# Characters XML 1.0 cannot hold, not even as a character reference: C0 controls
+# other than tab, LF and CR, lone surrogates, U+FFFE and U+FFFF.
+_XML_ILLEGAL_RE = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
+
+def to_xml_bytes(root: ET.Element) -> bytes:
+    """Serialize *root* as UTF-8 XML with a declaration, dropping characters XML cannot hold.
+
+    A settings file holding one of them (a pasted ESC, a folder name with \\x08) does not
+    parse, and the loaders then fall back to defaults for every setting in it. Every
+    settings writer goes through here, so one odd value loses only those characters.
+    """
+    for elem in root.iter():
+        for key, value in elem.attrib.items():
+            if isinstance(value, str):
+                elem.attrib[key] = _XML_ILLEGAL_RE.sub("", value)
+        if isinstance(elem.text, str):
+            elem.text = _XML_ILLEGAL_RE.sub("", elem.text)
+        if isinstance(elem.tail, str):
+            elem.tail = _XML_ILLEGAL_RE.sub("", elem.tail)
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
 def dict_to_xml(d: Any, parent_tag: str) -> ET.Element:
     elem = ET.Element(parent_tag)
     if isinstance(d, dict):
@@ -813,7 +836,7 @@ class Config:
         if version_str:
             root_elem.set("app_version", version_str)
         ET.indent(root_elem, space="  ")
-        pretty_xml = ET.tostring(root_elem, encoding="utf-8", xml_declaration=True) + b"\n"
+        pretty_xml = to_xml_bytes(root_elem) + b"\n"
         if with_meta:
             from atbcmder import __version__, __app_name__
             meta = (
@@ -967,7 +990,7 @@ def _migrate_legacy_hotkeys(legacy: Any) -> bool:
     tmp = target.with_suffix(".xml.tmp")
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n")
+        tmp.write_bytes(to_xml_bytes(root) + b"\n")
         os.replace(tmp, target)
     except OSError as exc:
         logger.error("Could not migrate legacy hotkeys to %s: %s", target, exc)

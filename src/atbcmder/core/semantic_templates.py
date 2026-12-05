@@ -20,7 +20,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QFileSystemWatcher, QObject, QTimer, Signal
 
-from .config import config_directory, ensure_config_directory
+from .config import config_directory, ensure_config_directory, to_xml_bytes
 
 
 MAX_TEMPLATE_BYTES = 5 * 1024 * 1024
@@ -316,7 +316,7 @@ class SemanticTemplateCatalog(QObject):
         ET.SubElement(root, "CommandOverrides")
         ET.SubElement(root, "LocaleOverrides")
         ET.SubElement(root, "CustomCommands")
-        ET.ElementTree(root).write(self.user_path, encoding="utf-8", xml_declaration=True)
+        Path(self.user_path).write_bytes(to_xml_bytes(root))
 
     def _ensure_watch_path(self) -> None:
         try:

@@ -1319,10 +1319,11 @@ class FileSystemModel(QAbstractTableModel):
                 if not remote_path or remote_path == "/":
                     # Already at root — cannot go higher within this VFS
                     return None
-                parent_dir = remote_path.rsplit("/", 1)[0]
+                parent_dir, child_name = remote_path.rsplit("/", 1)
                 target_path = "/" if not parent_dir or parent_dir == "/" else f"{parent_dir}/"
                 new_url = dataclasses.replace(url_obj, path=target_path)
-                return new_url.uri, self._path.rstrip("/").rsplit("/", 1)[-1]
+                # The decoded name: the URI escapes '%', '#' and '?' in a folder name.
+                return new_url.uri, child_name
 
             # Archive VFS: vfs:///local/path/to/archive.zip/inner/path
             current_path = self._path.rstrip("/")

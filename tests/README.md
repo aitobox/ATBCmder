@@ -71,6 +71,8 @@ Every `skip`/`skipif`/`xfail` needs a `reason`.
   (`test_<feature>.py`). Do not create files named after a batch, issue or review
   (`test_batch*`, `test_issue*`, `test_p0_*`). Record provenance in the docstring instead,
   e.g. `"""Regression for #231: …"""`.
+- Property tests use Hypothesis. Strategies shared across domains live in `tests/_strategies.py`
+  (e.g. `digitish_text`, which mixes in `²` and `①` that plain `st.text()` almost never draws).
 - Use the constants in `tests/_paths.py` (`REPO_ROOT`, `SRC_ROOT`, `LOCALE_DIR`, …) instead of
   `Path(__file__).parents[...]`, so modules can move without breaking.
 - Never import another `test_*.py` module. Put shared fakes in a domain `_helpers.py`

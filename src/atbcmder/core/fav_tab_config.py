@@ -33,7 +33,7 @@ class FavTabConfig:
         if path.exists():
             try:
                 tree = ET.parse(path)
-                saved = xml_to_dict(tree.getroot())
+                saved = xml_to_dict(tree.getroot(), self._data)
                 if isinstance(saved, dict):
                     coerced = coerce_types(saved, self._data)
                     self._data.update(coerced)

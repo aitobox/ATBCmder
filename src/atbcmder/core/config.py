@@ -399,15 +399,27 @@ def parse_value(val_str: str) -> Any:
         return val_str
 
 
-def xml_to_dict(element: ET.Element) -> Any:
+def _leaf_value(text: str, default: Any) -> Any:
+    """Keep *text* as written when the default is a string; otherwise guess its type."""
+    return text if isinstance(default, str) else parse_value(text)
+
+
+def xml_to_dict(element: ET.Element, defaults: Any = None) -> Any:
+    """Parse a settings element into dicts, lists and scalars.
+
+    *defaults* is the matching defaults structure. A leaf whose default is a string
+    keeps its text, so ``"00"`` or ``"TRUE"`` is not reformatted on reload. Leaves
+    without a default, including every list item, are parsed with ``parse_value``.
+    """
     tag = element.tag
+    child_defaults = defaults if isinstance(defaults, dict) else {}
     if len(element) == 0:
         if "Value" in element.attrib:
-            return parse_value(element.attrib["Value"])
+            return _leaf_value(element.attrib["Value"], defaults)
         if element.attrib:
             if "Key" in element.attrib and len(element.attrib) == 2 and "Value" in element.attrib:
-                return parse_value(element.attrib["Value"])
-            return {k: parse_value(v) for k, v in element.attrib.items()}
+                return _leaf_value(element.attrib["Value"], defaults)
+            return {k: _leaf_value(v, child_defaults.get(k)) for k, v in element.attrib.items()}
         if tag in _LIST_TAGS:
             return []
         return ""
@@ -416,7 +428,7 @@ def xml_to_dict(element: ET.Element) -> Any:
         d = {}
         for child in element:
             k = child.attrib["Key"]
-            d[k] = xml_to_dict(child)
+            d[k] = xml_to_dict(child, child_defaults.get(k))
         return d
 
     is_list = False
@@ -433,7 +445,7 @@ def xml_to_dict(element: ET.Element) -> Any:
     else:
         d = {}
         for child in element:
-            d[child.tag] = xml_to_dict(child)
+            d[child.tag] = xml_to_dict(child, child_defaults.get(child.tag))
         return d
 
 
@@ -581,7 +593,7 @@ class Config:
                     loaded_version = root.attrib.get("app_version", "0.0.0")
                     current_version = get_current_version()
                     
-                    saved = xml_to_dict(root)
+                    saved = xml_to_dict(root, _DEFAULTS)
                     if isinstance(saved, dict):
                         saved, visual_changed = normalize_visual_config(saved)
                         needs_save |= visual_changed
@@ -683,7 +695,7 @@ class Config:
         loaded_version = root.attrib.get("app_version", "0.0.0")
         current_version = get_current_version()
         
-        saved = xml_to_dict(root)
+        saved = xml_to_dict(root, _DEFAULTS)
         if not isinstance(saved, dict):
             raise ValueError("Config file does not contain a valid config structure")
             

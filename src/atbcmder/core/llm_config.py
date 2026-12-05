@@ -125,7 +125,7 @@ class LlmConfig:
         if path.exists():
             try:
                 tree = defused_ET.parse(path)
-                saved = xml_to_dict(tree.getroot())
+                saved = xml_to_dict(tree.getroot(), self._data)
                 if isinstance(saved, dict):
                     if "llm" in saved and isinstance(saved["llm"], dict):
                         saved = saved["llm"]
@@ -140,7 +140,7 @@ class LlmConfig:
                     with importlib.resources.as_file(ref) as res_path:
                         if res_path.exists():
                             tree = defused_ET.parse(res_path)
-                            saved = xml_to_dict(tree.getroot())
+                            saved = xml_to_dict(tree.getroot(), self._data)
                             if isinstance(saved, dict):
                                 if "llm" in saved and isinstance(saved["llm"], dict):
                                     saved = saved["llm"]

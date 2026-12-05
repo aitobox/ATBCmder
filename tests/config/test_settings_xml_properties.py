@@ -6,9 +6,10 @@ written verbatim, so the next launch could not parse ``atbcmder.xml``, backed it
 reset every setting to its default. Semantic command history lost every entry the same
 way. Writers now drop only the characters XML cannot hold (``config.to_xml_bytes``).
 
-Known counterexample, kept as a strict xfail below: a string setting whose text looks
-like a number or a boolean (``"00"``, ``"1.50"``, ``"TRUE"``) comes back reformatted,
-because ``xml_to_dict`` guesses types before ``coerce_types`` sees the defaults.
+A string setting whose text looks like a number or a boolean (``"00"``, ``"1.50"``,
+``"TRUE"``) used to come back reformatted, because ``xml_to_dict`` guessed types before
+``coerce_types`` saw the defaults. ``xml_to_dict`` now takes the defaults, and a leaf
+whose default is a string keeps its text.
 """
 from __future__ import annotations
 
@@ -17,8 +18,7 @@ import xml.etree.ElementTree as ET
 
 import defusedxml.ElementTree as defused_ET
 
-import pytest
-from hypothesis import HealthCheck, assume, example, given, settings
+from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
 import atbcmder.core.config as cfg_mod
@@ -56,16 +56,86 @@ _STRING_SETTINGS = sorted(
 @given(setting=st.sampled_from(_STRING_SETTINGS), value=awkward_text)
 @example(setting=("panels", "right_path"), value="a\x1b[31mb")
 def test_a_string_setting_survives_save_and_reload_without_collateral_loss(tmp_path, setting, value) -> None:
-    assume(isinstance(cfg_mod.parse_value(_xml_legal(value)), str))  # typed-looking text: see the xfail below
     _assert_round_trip(setting, value)
 
 
-@pytest.mark.xfail(strict=True, reason="xml_to_dict guesses types from text, so '00' reloads as '0'")
 @SETTINGS
 @given(setting=st.sampled_from(_STRING_SETTINGS),
        value=st.sampled_from(["00", "007", "1.50", "TRUE", "1_000"]))
 def test_number_like_string_setting_keeps_its_text(tmp_path, setting, value) -> None:
     _assert_round_trip(setting, value)
+
+
+_scalars = st.one_of(
+    st.integers(-10**6, 10**6), st.booleans(), st.floats(allow_nan=False, allow_infinity=False),
+    st.text(st.characters(blacklist_categories=("Cs", "Cc")), max_size=8),
+    st.sampled_from(["00", "007", "1.50", "TRUE", "false", "-0", "1e3"]),
+)
+_leaves = st.one_of(_scalars, st.lists(_scalars, min_size=1, max_size=4))
+_names = st.from_regex(r"[a-z][a-z0-9_]{0,6}", fullmatch=True)
+# A default of each shape, or no default at all.
+_default_for_leaf = st.sampled_from([None, "", 0, 0.0, False, []])
+
+
+@SETTINGS
+@given(data=st.dictionaries(_names, st.dictionaries(_names, _leaves, min_size=1, max_size=4), min_size=1, max_size=3),
+       picks=st.data())
+def test_defaults_only_keep_the_text_of_leaves_whose_default_is_a_string(data, picks) -> None:
+    """Passing defaults to ``xml_to_dict`` changes nothing but leaves with a string default.
+
+    Keys missing from the defaults, leaves with a number, bool or list default, and every
+    list item still go through ``parse_value``, so lists of ints and unknown keys keep the
+    types they had before the defaults were consulted.
+    """
+    defaults: dict = {}
+    for section, values in data.items():
+        if picks.draw(st.booleans(), label=f"{section} has defaults"):
+            defaults[section] = {
+                key: d for key in values
+                if (d := picks.draw(_default_for_leaf, label=f"{section}/{key} default")) is not None
+            }
+    root = defused_ET.fromstring(cfg_mod.to_xml_bytes(cfg_mod.dict_to_xml(data, "CONFIG")))
+    parsed = cfg_mod.xml_to_dict(root, defaults)
+
+    for section, values in data.items():
+        for key, value in values.items():
+            default = defaults.get(section, {}).get(key)
+            if isinstance(default, str) and not isinstance(value, list):
+                expected = _written(value)
+            elif isinstance(value, list):
+                expected = [cfg_mod.parse_value(_written(item)) for item in value]
+            else:
+                expected = cfg_mod.parse_value(_written(value))
+            assert parsed[section][key] == expected
+            assert [type(x) for x in _flat(parsed[section][key])] == [type(x) for x in _flat(expected)]
+
+
+def _written(value: object) -> str:
+    """The text ``dict_to_xml`` writes for a scalar."""
+    return str(value).lower() if isinstance(value, bool) else str(value)
+
+
+def _flat(value: object) -> list:
+    return value if isinstance(value, list) else [value]
+
+
+@SETTINGS
+@given(widths=st.lists(st.integers(0, 4000), min_size=1, max_size=5), flag=st.booleans(),
+       count=st.integers(-1000, 1000))
+def test_lists_and_unknown_keys_keep_their_types_through_save_and_reload(tmp_path, widths, flag, count) -> None:
+    Config._instance = None
+    cfg = Config()
+    cfg.set("plugins", "wcx_list", widths)
+    cfg.set("panels", "unknown_count", count)
+    cfg.set("unknown_section", "flag", flag)
+    cfg.save()
+
+    Config._instance = None
+    reloaded = Config()
+    assert reloaded.get("plugins", "wcx_list") == widths
+    assert all(type(w) is int for w in reloaded.get("plugins", "wcx_list"))
+    assert type(reloaded.get("panels", "unknown_count")) is int and reloaded.get("panels", "unknown_count") == count
+    assert reloaded.get("unknown_section", "flag") is flag
 
 
 def _assert_round_trip(setting: tuple[str, str], value: str) -> None:

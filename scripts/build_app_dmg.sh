@@ -187,7 +187,6 @@ build_single_arch() {
         --include-package-data=docx \
         --include-package-data=pptx \
         --include-package=fsspec \
-        --include-package=smbprotocol \
         --include-package=paramiko \
         --include-package=webdav3 \
         --include-package=dropbox \
@@ -233,6 +232,9 @@ build_single_arch() {
         --nofollow-import-to=cv2 \
         --nofollow-import-to=invoke \
         --nofollow-import-to=jinja2 \
+        --nofollow-import-to=smbclient \
+        --nofollow-import-to=smbprotocol \
+        --nofollow-import-to=spnego \
         --output-dir="$ARCH_OUTPUT_DIR" \
         --assume-yes-for-downloads \
         "$ENTRY_POINT"
@@ -243,13 +245,7 @@ build_single_arch() {
     fi
 
     # Clean redundant non-runtime assets from bundle
-    echo "🧹 Pruning unnecessary files and unused assets from app bundle..."
-    find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
-    find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
-    find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
-    find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
-    find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
-    rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
+    bash "$PROJECT_ROOT/scripts/prune_bundle.sh" "$APP_BUNDLE"
 
     # Inject native ATBLicenseKit dylib into Contents/Frameworks
     echo "🔨 Injecting ATBLicenseKit.dylib into $APP_BUNDLE/Contents/Frameworks..."
@@ -412,10 +408,6 @@ EOF
         done
     fi
 
-    # Clean up non-essential files
-    find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
-    find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
-
     # Clean up duplicate Resources/bin to eliminate 15MB redundancy in DMG bundle
     if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
         echo "   -> Removing redundant Contents/Resources/bin for DMG bundle optimization..."
@@ -507,7 +499,7 @@ EOF
     ln -s /Applications "$TMP_DIR/Applications"
 
     rm -f "$DMG_PATH"
-    hdiutil create -volname "$APP_NAME" -srcfolder "$TMP_DIR" -ov -format UDZO "$DMG_PATH"
+    hdiutil create -volname "$APP_NAME" -srcfolder "$TMP_DIR" -ov -format ULMO "$DMG_PATH"
     rm -rf "$TMP_DIR"
     trap - EXIT INT TERM
 

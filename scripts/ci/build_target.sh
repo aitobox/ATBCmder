@@ -123,7 +123,6 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --include-package-data=docx \
     --include-package-data=pptx \
     --include-package=fsspec \
-    --include-package=smbprotocol \
     --include-package=paramiko \
     --include-package=webdav3 \
     --include-package=dropbox \
@@ -167,6 +166,9 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --nofollow-import-to=cv2 \
     --nofollow-import-to=invoke \
     --nofollow-import-to=jinja2 \
+    --nofollow-import-to=smbclient \
+    --nofollow-import-to=smbprotocol \
+    --nofollow-import-to=spnego \
     --output-dir="$OUTPUT_DIR" \
     --assume-yes-for-downloads \
     "${NUITKA_EXTRA_ARGS[@]}" \
@@ -178,13 +180,7 @@ if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
 fi
 
 # Clean redundant non-runtime assets from bundle
-echo "🧹 Pruning unnecessary files and unused assets from app bundle..."
-find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
-find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
-find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
-find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
-find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
-rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
+bash "$PROJECT_ROOT/scripts/prune_bundle.sh" "$APP_BUNDLE"
 mkdir -p "$APP_BUNDLE/Contents/Resources"
 cp -f "$PROJECT_ROOT/$ICON_PATH" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
 if ! cmp -s "$PROJECT_ROOT/$ICON_PATH" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"; then
@@ -363,8 +359,6 @@ if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
         fi
     done
 fi
-find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
-find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
 
 # Clean up duplicate Resources/bin to eliminate 15MB redundancy in DMG bundle
 if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
@@ -445,7 +439,7 @@ cp -a "$APP_BUNDLE" "$TMP_DIR/"
 ln -s /Applications "$TMP_DIR/Applications"
 
 rm -f "$DMG_PATH"
-hdiutil create -volname "$APP_NAME" -srcfolder "$TMP_DIR" -ov -format UDZO "$DMG_PATH"
+hdiutil create -volname "$APP_NAME" -srcfolder "$TMP_DIR" -ov -format ULMO "$DMG_PATH"
 rm -rf "$TMP_DIR"
 trap - EXIT INT TERM
 

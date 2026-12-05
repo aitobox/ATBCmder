@@ -122,7 +122,7 @@ def test_advanced_options_propagated_to_vfs_manager_and_session_cache(monkeypatc
 
     vm = VFSManager.get_instance()
     parsed_dav = vm.parse_url("vfs://webdavs://admin@nas.local:8443/files")
-    assert parsed_dav["fs_kwargs"].get("verify") is False
+    assert parsed_dav["fs_kwargs"].get("verify_ssl") is False
 
     parsed_ftp = vm.parse_url("vfs://ftp://ftpuser@ftp.local:21/pub")
     assert parsed_ftp["fs_kwargs"].get("timeout") == 20

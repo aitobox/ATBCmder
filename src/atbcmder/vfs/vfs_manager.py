@@ -350,7 +350,7 @@ class _CloudVFSReadFile(io.RawIOBase):
 
 
 class CloudVFSAdapter(fsspec.AbstractFileSystem):
-    """fsspec adapter bridging BaseNetworkVFS drivers (GDriveVFS, DropboxVFS) to AbstractFileSystem."""
+    """fsspec adapter bridging BaseNetworkVFS drivers (GDriveVFS, DropboxVFS, WebDAVVFS) to AbstractFileSystem."""
 
     def __init__(self, driver: Any, **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -483,6 +483,41 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
         if "b" not in mode:
             return io.TextIOWrapper(reader, encoding=kwargs.get("encoding", "utf-8"))
         return reader
+
+
+class WebDAVFileSystem(CloudVFSAdapter):
+    """fsspec ``webdav`` backend over the panel's webdavclient3 driver.
+
+    fsspec maps ``webdav`` to webdav4, which the app bundle does not ship.
+    get_fs() and archives stored on a WebDAV server both instantiate whatever
+    class is registered for ``webdav``, so registering this one keeps every
+    WebDAV operation on the client the panel already uses.
+    """
+
+    protocol = "webdav"
+
+    def __init__(
+        self,
+        host: str,
+        port: int = 0,
+        username: str = "",
+        password: str = "",
+        secure: bool = False,
+        verify_ssl: bool = True,
+        timeout: int = 0,
+        **kwargs: Any,
+    ) -> None:
+        from atbcmder.vfs.base_network import VFSURL
+        from atbcmder.vfs.webdav_vfs import WebDAVVFS
+
+        url = VFSURL("webdavs" if secure else "webdav", username, password, host, port, "/")
+        driver = WebDAVVFS(url, password, verify_ssl=verify_ssl, timeout=timeout)
+        if not driver.connect():
+            raise ConnectionError(f"Failed to connect to WebDAV server {host}: {driver.last_error}")
+        super().__init__(driver, **kwargs)
+
+
+fsspec.register_implementation("webdav", WebDAVFileSystem, clobber=True)
 
 
 # Archive filesystems kept open in VFSManager._fs_cache (least recently used
@@ -671,18 +706,18 @@ class VFSManager:
             if scheme in ("webdav", "webdavs", "dav", "davs"):
                 http_scheme = "https" if scheme in ("webdavs", "davs") or port == 443 else "http"
                 port_part = f":{port}" if port and ((http_scheme == "http" and port != 80) or (http_scheme == "https" and port != 443)) else ""
-                base_url = f"{http_scheme}://{host}{port_part}/"
-                auth = (user, password) if (user or password) else None
                 cache_key = f"webdav://{user}@{host}{port_part}" if user else f"webdav://{host}{port_part}"
 
+                # Constructor arguments of WebDAVFileSystem.
                 fs_kwargs: Dict[str, Any] = {
-                    "base_url": base_url,
-                    "trust_env": False,
+                    "host": host,
+                    "port": port or 0,
+                    "username": user,
+                    "password": password,
+                    "secure": http_scheme == "https",
                 }
-                if auth:
-                    fs_kwargs["auth"] = auth
                 if "verify_ssl" in conn_opts:
-                    fs_kwargs["verify"] = conn_opts["verify_ssl"]
+                    fs_kwargs["verify_ssl"] = conn_opts["verify_ssl"]
                 if conn_opts.get("timeout"):
                     fs_kwargs["timeout"] = conn_opts["timeout"]
 

@@ -117,7 +117,6 @@ PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --include-package-data=docx \
     --include-package-data=pptx \
     --include-package=fsspec \
-    --include-package=smbprotocol \
     --include-package=paramiko \
     --include-package=webdav3 \
     --include-package=dropbox \
@@ -163,6 +162,9 @@ PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --nofollow-import-to=cv2 \
     --nofollow-import-to=invoke \
     --nofollow-import-to=jinja2 \
+    --nofollow-import-to=smbclient \
+    --nofollow-import-to=smbprotocol \
+    --nofollow-import-to=spnego \
     --nofollow-import-to=atbcmder.core.upgrade_manager \
     --nofollow-import-to=atbcmder.ui.upgrade_dialog \
     --output-dir="$OUTPUT_DIR" \
@@ -177,13 +179,7 @@ if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
 fi
 
 # Clean redundant non-runtime assets from bundle
-echo "🧹 Pruning unnecessary files and unused assets from app bundle..."
-find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
-find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
-rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
-find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
-find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
-find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
+bash "$PROJECT_ROOT/scripts/prune_bundle.sh" "$APP_BUNDLE"
 
 # 注入原生 ATBLicenseKit dylib 到 Contents/Frameworks
 echo "🔨 注入 ATBLicenseKit.dylib 到 $APP_BUNDLE/Contents/Frameworks..."
@@ -404,14 +400,6 @@ if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
     done
 fi
 
-# 3. 清理会导致苹果拒审的无用文件与非规范目录
-find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
-find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
-find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
-find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
-find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
-rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
-
 # 移除 Resources 目录下的二进制执行文件，避免苹果 ITMS-90237 / ITMS-90296 拒审 (可执行代码严禁置于 Resources)
 if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
     echo "   -> Removing Contents/Resources/bin for App Store compliance..."
@@ -466,7 +454,7 @@ codesign --force --verify --verbose --sign "$APP_CERT_NAME" --options runtime --
 echo "📦 [4/5] Building PKG for App Store Connect..."
 
 PKG_PATH="$OUTPUT_DIR/${APP_NAME}.pkg"
-productbuild --component "$APP_BUNDLE" /Applications --sign "$INSTALL_CERT_NAME" "$PKG_PATH"
+productbuild --component-compression auto --component "$APP_BUNDLE" /Applications --sign "$INSTALL_CERT_NAME" "$PKG_PATH"
 
 echo "✅ [5/5] All done! PKG is ready at: $PKG_PATH"
 echo "You can now upload $PKG_PATH using the Transporter app."

@@ -43,6 +43,22 @@ class MemoryCompactionReport:
     allocator_failed: bool = False
 
 
+def release_allocator_memory() -> int | None:
+    """Ask libsystem_malloc to unmap free heap pages without running Python gc.
+
+    Takes <1 ms on macOS and returns the kernel-reported freed byte count, or
+    ``None`` when the allocator relief API is unavailable or fails.
+    """
+    relief = _pressure_relief_fn
+    if relief is None:
+        return None
+    try:
+        return max(0, int(relief(None, 0)))
+    except Exception:
+        logger.debug("Allocator memory relief failed")
+        return None
+
+
 def compact_memory_detailed() -> MemoryCompactionReport:
     """Collect unreachable objects, then request relief of already-free pages.
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 import enum
 import os
 import stat
+import weakref
 from dataclasses import dataclass
 from typing import Callable, Optional
 
@@ -114,15 +115,25 @@ class LinkPolicy:
 
     def __init__(self, browser: QTextBrowser, document_path: Callable[[], str], *,
                  open_in_viewer: Optional[Callable[[str], bool]] = None) -> None:
-        self._browser = browser
-        self._document_path = document_path
-        self._open_in_viewer = open_in_viewer
+        self._browser: Optional[QTextBrowser] = browser
+        self._document_path: Optional[Callable[[], str]] = document_path
+        self._open_in_viewer: Optional[Callable[[str], bool]] = open_in_viewer
         browser.setOpenExternalLinks(False)
         browser.setOpenLinks(False)
         browser.anchorClicked.connect(self.handle)
         browser.highlighted.connect(self._show_hover)
+        self_ref = weakref.ref(self)
+        browser.destroyed.connect(lambda *_: (lp := self_ref()) is not None and lp.cleanup())
+
+    def cleanup(self) -> None:
+        """Drop widget and panel callback references when the browser is destroyed."""
+        self._browser = None
+        self._document_path = None
+        self._open_in_viewer = None
 
     def _show_hover(self, url: QUrl) -> None:
+        if self._browser is None:
+            return
         text = url.toString() if not url.isEmpty() else ""
         if text and url.scheme().lower() in WEB_SCHEMES:
             QToolTip.showText(QCursor.pos(), text, self._browser)
@@ -130,6 +141,8 @@ class LinkPolicy:
             QToolTip.hideText()
 
     def handle(self, url: QUrl) -> LinkDecision:
+        if self._browser is None or self._document_path is None:
+            return LinkDecision(LinkAction.BLOCKED, url.toString())
         decision = classify_link(url, self._document_path(),
                                  allow_viewer_navigation=self._open_in_viewer is not None)
         parent: QWidget = self._browser

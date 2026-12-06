@@ -23,6 +23,7 @@ a deferred recalculation.
 """
 from __future__ import annotations
 
+import weakref
 from typing import Callable, Iterable, TypeVar
 
 from PySide6.QtCore import QEvent, QObject, Qt, QTimer, Signal
@@ -118,7 +119,23 @@ class OverflowController(QObject):
         container.installEventFilter(self)
         try:
             from ..core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._schedule_refresh)
+            from ..utils.qt_utils import safe_disconnect
+            signal = ThemeManager.instance().theme_changed
+            self_ref = weakref.ref(self)
+
+            def on_theme(*_args: object) -> None:
+                ctrl = self_ref()
+                if ctrl is None:
+                    safe_disconnect(signal, on_theme)
+                    return
+                ctrl._schedule_refresh()
+
+            def on_destroyed(*_args: object) -> None:
+                safe_disconnect(signal, on_theme)
+
+            self._theme_slot = on_theme
+            signal.connect(on_theme)
+            self.destroyed.connect(on_destroyed)
         except (ImportError, RuntimeError):  # theming is optional for bare widgets in tests
             pass
         self.update()

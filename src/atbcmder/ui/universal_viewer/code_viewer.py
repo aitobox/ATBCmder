@@ -4,7 +4,8 @@ current line highlighting, word wrap toggle, font zoom, and goto-line navigation
 """
 from __future__ import annotations
 
-from typing import Any
+import weakref
+from typing import Any, Optional
 
 from PySide6.QtCore import Qt, QRect, QSize
 from PySide6.QtGui import (
@@ -22,13 +23,20 @@ class LineNumberArea(QWidget):
 
     def __init__(self, editor: CodeViewerWidget) -> None:
         super().__init__(editor)
-        self._editor: CodeViewerWidget = editor
+        self._editor_ref: weakref.ReferenceType[CodeViewerWidget] = weakref.ref(editor)
+
+    @property
+    def _editor(self) -> Optional[CodeViewerWidget]:
+        return self._editor_ref()
 
     def sizeHint(self) -> QSize:
-        return QSize(self._editor.line_number_area_width(), 0)
+        editor = self._editor
+        return QSize(editor.line_number_area_width() if editor is not None else 0, 0)
 
     def paintEvent(self, event: QPaintEvent) -> None:
-        self._editor.line_number_area_paint_event(event)
+        editor = self._editor
+        if editor is not None:
+            editor.line_number_area_paint_event(event)
 
 
 class CodeViewerWidget(QPlainTextEdit):

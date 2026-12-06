@@ -173,6 +173,9 @@ def test_double_click_plays_the_track_once(qtbot: Any, make_player: Any) -> None
     dlg.show()
     QTest.mouseDClick(dlg.playlist_widget.viewport(), Qt.MouseButton.LeftButton,
                       Qt.KeyboardModifier.NoModifier, rect.center())
+    # Qt6 offscreen leaves LeftButton held after QTest.mouseDClick on a list viewport.
+    QTest.mouseRelease(dlg.playlist_widget.viewport(), Qt.MouseButton.LeftButton,
+                       Qt.KeyboardModifier.NoModifier, rect.center())
     assert started.count("/dummy/2.mp3") <= 1
 
 

@@ -751,30 +751,35 @@ class MarkdownPanel(BaseViewerPanel):
             self.set_view_mode(MODE_SOURCE)
             self.info_label.setText(safe_tr("Error rendering: %s", str(e)))
 
+    @staticmethod
+    def _add_outline_nodes(
+        tok_list: list[dict[str, Any]],
+        parent_node: Any,
+        outline_items: list[QTreeWidgetItem],
+    ) -> None:
+        for tok in tok_list:
+            name = str(tok.get("name", "")).strip()
+            anchor_id = str(tok.get("id", ""))
+            line_no = tok.get("line")
+            item = QTreeWidgetItem(parent_node, [name])
+            if isinstance(line_no, int) and line_no >= 1:
+                item.setToolTip(0, safe_tr("%s (Line %d)", name, line_no))
+            else:
+                item.setToolTip(0, name)
+            item.setData(0, Qt.ItemDataRole.UserRole, anchor_id)
+            item.setData(0, Qt.ItemDataRole.UserRole + 1, name)
+            item.setData(0, Qt.ItemDataRole.UserRole + 2, line_no)
+            outline_items.append(item)
+            children = tok.get("children", [])
+            if children:
+                MarkdownPanel._add_outline_nodes(children, item, outline_items)
+
     def _build_outline(self, tokens: list[dict[str, Any]]) -> None:
         self.outline_tree.setUpdatesEnabled(False)
         self.outline_tree.clear()
         self._outline_items.clear()
 
-        def _add_nodes(tok_list: list[dict[str, Any]], parent_node: Any) -> None:
-            for tok in tok_list:
-                name = str(tok.get("name", "")).strip()
-                anchor_id = str(tok.get("id", ""))
-                line_no = tok.get("line")
-                item = QTreeWidgetItem(parent_node, [name])
-                if isinstance(line_no, int) and line_no >= 1:
-                    item.setToolTip(0, safe_tr("%s (Line %d)", name, line_no))
-                else:
-                    item.setToolTip(0, name)
-                item.setData(0, Qt.ItemDataRole.UserRole, anchor_id)
-                item.setData(0, Qt.ItemDataRole.UserRole + 1, name)
-                item.setData(0, Qt.ItemDataRole.UserRole + 2, line_no)
-                self._outline_items.append(item)
-                children = tok.get("children", [])
-                if children:
-                    _add_nodes(children, item)
-
-        _add_nodes(tokens, self.outline_tree.invisibleRootItem())
+        self._add_outline_nodes(tokens, self.outline_tree.invisibleRootItem(), self._outline_items)
         self.outline_tree.setUpdatesEnabled(True)
 
         if self._outline_items:

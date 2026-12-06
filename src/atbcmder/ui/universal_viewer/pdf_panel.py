@@ -657,6 +657,16 @@ class PdfPanel(BaseViewerPanel):
             self.total_lbl.setText("/ 0")
             return
 
+        for holder in (
+            self.view,
+            self.view_right,
+            self.search_model,
+            self.link_model,
+            self.bookmark_model,
+        ):
+            if holder is not None and holder.document() is not self.doc:
+                holder.setDocument(self.doc)
+
         cached_pw = _SESSION_PASSWORDS.get(self.filepath, "")
         self.doc.setPassword(cached_pw)
         self.doc.load(self.filepath)
@@ -726,6 +736,21 @@ class PdfPanel(BaseViewerPanel):
         self._clear_selection()
         if hasattr(self, 'thumbnail_list') and self.thumbnail_list:
             self.thumbnail_list.setDocument(None)
+        for holder in (
+            getattr(self, "view", None),
+            getattr(self, "view_right", None),
+            getattr(self, "search_model", None),
+            getattr(self, "link_model", None),
+            getattr(self, "bookmark_model", None),
+        ):
+            if holder is not None:
+                holder.setDocument(None)
+        if hasattr(self, "rotated_left_lbl") and self.rotated_left_lbl is not None:
+            self.rotated_left_lbl.clear()
+        if hasattr(self, "rotated_right_lbl") and self.rotated_right_lbl is not None:
+            self.rotated_right_lbl.clear()
+        if hasattr(self, "search_results_list") and self.search_results_list is not None:
+            self.search_results_list.clear()
         if self.doc:
             self.doc.close()
 

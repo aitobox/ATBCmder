@@ -324,7 +324,9 @@ class UniversalViewerDialog(QMainWindow):
             editor: QWidget = image_editor
         else:
             from ..editor import EditorWindow
-            editor = EditorWindow(self.filepath, owner)
+            text_editor = EditorWindow(self.filepath, owner)
+            text_editor.closed.connect(_request_editor_reclaim, Qt.ConnectionType.SingleShotConnection)
+            editor = text_editor
         editor.show()
 
     # ------------------------------------------------------------------
@@ -708,6 +710,12 @@ class UniversalViewerDialog(QMainWindow):
             except Exception as exc:  # Panel already deleted by Qt.
                 _log.debug("Failed to schedule panel deletion: %s", exc)
         self.closed.emit()
+        if not getattr(self, "_reclaim_managed_by_host", False):
+            from PySide6.QtWidgets import QApplication
+            from atbcmder.core.memory_reclaim import ReclaimReason, get_memory_reclaim_coordinator
+            app = QApplication.instance()
+            if isinstance(app, QApplication):
+                get_memory_reclaim_coordinator(app).request_reclaim(ReclaimReason.VIEWER_CLOSED)
         self.deleteLater()
 
     def open_with_system(self) -> bool:

@@ -13,6 +13,7 @@ from collections.abc import Callable
 
 from PySide6.QtCore import QObject, QThread, Signal
 
+from .dir_listing import list_directory
 from .fs_entry import FileEntry
 from .i18n import safe_tr
 from .io_worker_pool import do_isdir
@@ -109,13 +110,10 @@ class DirectoryLoader(QThread):
             if self._flat_view:
                 self._scan_flat(self._path, entries)
             else:
-                for entry in os.scandir(self._path):
-                    if self._cancelled:
-                        return
-                    # Hidden check is name-only: decide before FileEntry stats it.
-                    if not self._show_hidden and entry.name.startswith("."):
-                        continue
-                    entries.append(FileEntry(entry))
+                listed = list_directory(self._path, self._show_hidden, lambda: self._cancelled)
+                if listed is None:
+                    return
+                entries = listed
         except PermissionError as e:
             if not self._cancelled:
                 self.error.emit(str(e), self._path)

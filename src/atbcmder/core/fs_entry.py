@@ -161,16 +161,22 @@ class FileEntry:
     @classmethod
     def virtual(cls, name: str, is_dir: bool = False, size: int = 0,
                 mtime: float = 0.0, path: str = "") -> FileEntry:
+        return cls.from_attributes(name, path or name, is_dir, False, size, mtime, 0, "")
+
+    @classmethod
+    def from_attributes(cls, name: str, path: str, is_dir: bool, is_link: bool,
+                        size: int, mtime: float, mode: int, owner: str) -> FileEntry:
+        """Build an entry from attributes already read, without touching the disk."""
         entry = cls.__new__(cls)
         entry.name = name
-        entry.path = path or name
+        entry.path = path
         entry.is_dir = is_dir
-        entry.is_link = False
+        entry.is_link = is_link
         entry.is_hidden = name.startswith(".")
         entry.size = size
         entry.mtime = mtime
-        entry.mode = 0
-        entry.owner = ""
+        entry.mode = mode
+        entry.owner = owner
         entry.rel_dir = ""
         entry._pinyin = None
         entry._pinyin_full = None

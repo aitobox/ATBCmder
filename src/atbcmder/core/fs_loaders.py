@@ -14,7 +14,7 @@ from collections.abc import Callable
 from PySide6.QtCore import QObject, QThread, Signal
 
 from .dir_listing import list_directory
-from .fs_entry import FileEntry
+from .fs_entry import FileEntry, _stat_mtime
 from .i18n import safe_tr
 from .io_worker_pool import do_isdir
 from atbcmder.utils.qt_utils import safe_qthread_cleanup
@@ -679,7 +679,7 @@ def scan_attr_snapshot(path: str, show_hidden: bool,
                 try:
                     is_dir = entry.is_dir(follow_symlinks=True)
                     st = entry.stat(follow_symlinks=False)
-                    result[entry.name] = _attr_key(is_dir, st.st_size, st.st_mtime)
+                    result[entry.name] = _attr_key(is_dir, st.st_size, _stat_mtime(st))
                 except OSError:
                     try:
                         is_dir = entry.is_dir(follow_symlinks=False)

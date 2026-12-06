@@ -147,6 +147,9 @@ def _list_bulk(
                     # Like DirEntry.is_dir(follow_symlinks=True): a link to a folder opens as one.
                     is_dir = os.path.isdir(entry_path)
                 size = -1 if is_dir else data_length(raw, at + head_size)[0]
+                if nsec < 0:
+                    sec -= 1
+                    nsec += 1_000_000_000
                 entries.append(make(
                     name, entry_path, is_dir, is_link, size, sec + nsec * 1e-9,
                     file_type.get(objtype, 0) | (access & 0o7777), _get_owner(uid),

@@ -12,6 +12,7 @@ import errno
 import os
 import sys
 import tempfile
+import types
 
 import pytest
 from hypothesis import HealthCheck, given, settings
@@ -19,7 +20,7 @@ from hypothesis import strategies as st
 
 from atbcmder.core import dir_listing
 from atbcmder.core.dir_listing import list_directory
-from atbcmder.core.fs_entry import FileEntry
+from atbcmder.core.fs_entry import FileEntry, _stat_mtime
 
 pytestmark = pytest.mark.skipif(sys.platform != "darwin", reason="getattrlistbulk is macOS-only")
 
@@ -131,3 +132,100 @@ def test_unreadable_directory_raises_permission_error(tmp_path) -> None:
             list_directory(str(locked), True, _never)
     finally:
         locked.chmod(0o755)
+
+
+def test_stat_mtime_recovers_wrapped_pre_epoch_timestamp() -> None:
+    uint64_mod = 1 << 64
+    # (-1, 1) -> -999_999_999 ns, wrapped as tv_sec=0, tv_nsec=2**64 - 999_999_999
+    wrapped_m1_1 = types.SimpleNamespace(
+        st_mtime=18446744072.709553,
+        st_mtime_ns=uint64_mod - 999_999_999,
+    )
+    assert _stat_mtime(wrapped_m1_1) == -0.999999999  # type: ignore[arg-type]
+
+    # (-1, 999_999_999) -> -1 ns, wrapped as tv_sec=0, tv_nsec=2**64 - 1
+    wrapped_m1_max = types.SimpleNamespace(
+        st_mtime=(uint64_mod - 1) * 1e-9,
+        st_mtime_ns=uint64_mod - 1,
+    )
+    assert _stat_mtime(wrapped_m1_max) == -1 + 999_999_999 * 1e-9  # type: ignore[arg-type]
+
+    # (-2_000_000_000, 1) -> -1_999_999_999_999_999_999 ns
+    wrapped_2b = types.SimpleNamespace(
+        st_mtime=-1_999_999_999 + (uint64_mod - 999_999_999) * 1e-9,
+        st_mtime_ns=uint64_mod - 1_999_999_999_999_999_999,
+    )
+    assert _stat_mtime(wrapped_2b) == -2_000_000_000 + 1 * 1e-9  # type: ignore[arg-type]
+
+    # Max valid signed 64-bit APFS timestamp (2**63 - 1 ns) must stay untouched.
+    max_valid = types.SimpleNamespace(
+        st_mtime=9223372036.854776,
+        st_mtime_ns=(1 << 63) - 1,
+    )
+    assert _stat_mtime(max_valid) == 9223372036.854776  # type: ignore[arg-type]
+
+    # Normal positive and already-normalized negative timestamps pass through unchanged.
+    normal_pos = types.SimpleNamespace(st_mtime=1700000000.5, st_mtime_ns=1700000000_500_000_000)
+    assert _stat_mtime(normal_pos) == 1700000000.5  # type: ignore[arg-type]
+    normal_neg = types.SimpleNamespace(st_mtime=-0.999999999, st_mtime_ns=-999_999_999)
+    assert _stat_mtime(normal_neg) == -0.999999999  # type: ignore[arg-type]
+
+    # Mock stat objects without st_mtime_ns pass through unchanged.
+    no_ns = types.SimpleNamespace(st_mtime=1e20)
+    assert _stat_mtime(no_ns) == 1e20  # type: ignore[arg-type]
+
+
+def test_bulk_listing_normalizes_negative_tv_nsec(monkeypatch, tmp_path) -> None:
+    uint64_mod = 1 << 64
+    head_size = dir_listing._HEAD.size
+    data_size = dir_listing._DATA_LENGTH.size
+    name_offset = (head_size + data_size) - dir_listing._NAME_REF_AT
+    uid = os.getuid()
+
+    def pack_entry(name: bytes, sec: int, nsec: int) -> bytes:
+        raw_name = name + b"\0"
+        total_len = head_size + data_size + len(raw_name)
+        head = dir_listing._HEAD.pack(
+            total_len,
+            dir_listing._COMMON,
+            0,
+            0,
+            dir_listing._ATTR_FILE_DATALENGTH,
+            0,
+            name_offset,
+            len(raw_name),
+            dir_listing._VREG,
+            sec,
+            nsec,
+            uid,
+            0o644,
+        )
+        return head + dir_listing._DATA_LENGTH.pack(0) + raw_name
+
+    payload = pack_entry(b"a", 0, -999_999_999) + pack_entry(b"b", 0, -1)
+    calls = 0
+
+    def fake_bulk(_fd, _attrs, buf, _buf_size, _opts) -> int:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            ctypes.memmove(buf, payload, len(payload))
+            return 2
+        return 0
+
+    monkeypatch.setattr(dir_listing, "_getattrlistbulk", lambda: fake_bulk)
+    entries = list_directory(str(tmp_path), True, _never)
+    assert entries is not None
+    by_name = {e.name: e.mtime for e in entries}
+
+    expected_a = _stat_mtime(types.SimpleNamespace(  # type: ignore[arg-type]
+        st_mtime=18446744072.709553,
+        st_mtime_ns=uint64_mod - 999_999_999,
+    ))
+    expected_b = _stat_mtime(types.SimpleNamespace(  # type: ignore[arg-type]
+        st_mtime=(uint64_mod - 1) * 1e-9,
+        st_mtime_ns=uint64_mod - 1,
+    ))
+    assert by_name == {"a": expected_a, "b": expected_b}
+    assert by_name["a"] == -0.999999999
+    assert by_name["b"] == -1 + 999_999_999 * 1e-9

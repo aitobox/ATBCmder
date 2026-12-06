@@ -120,7 +120,7 @@ class FileEntry:
                 self.is_dir = entry.is_dir(follow_symlinks=True)
                 st = entry.stat(follow_symlinks=False)
                 self.size = -1 if self.is_dir else st.st_size
-                self.mtime = st.st_mtime
+                self.mtime = _stat_mtime(st)
                 self.mode = st.st_mode
                 self.owner = _get_owner(st.st_uid)
             except OSError:
@@ -143,7 +143,7 @@ class FileEntry:
                 self.is_dir = os.path.isdir(filepath)
                 st = os.lstat(filepath)
                 self.size = -1 if self.is_dir else st.st_size
-                self.mtime = st.st_mtime
+                self.mtime = _stat_mtime(st)
                 self.mode = st.st_mode
                 self.owner = _get_owner(st.st_uid)
             except OSError:
@@ -285,7 +285,33 @@ class FileEntry:
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+_INT64_SIGN = 1 << 63
+_UINT64_MOD = 1 << 64
+# 2**63 / 1e9 ≈ 9_223_372_036.854776; APFS clamps positive timestamps to 2**63 - 1 ns,
+# so any wrapped negative 64-bit ns timestamp exceeds this threshold.
+_WRAPPED_MTIME_THRESHOLD = 9_223_372_036.0
 _owner_cache: dict[int, str] = {}
+
+
+def _stat_mtime(st: os.stat_result) -> float:
+    """Return ``st.st_mtime``, normalizing macOS APFS wrapped pre-1970 timestamps.
+
+    Older macOS APFS kernels return negative ``st_mtimespec.tv_nsec`` for pre-1970
+    sub-second timestamps, which CPython's ``fill_time`` casts to ``unsigned long``
+    (adding ``2**64`` ns). Recovering signed nanoseconds from ``st.st_mtime_ns``
+    keeps ``scandir``/``lstat`` aligned with ``getattrlistbulk``.
+    """
+    mtime = st.st_mtime
+    if mtime >= _WRAPPED_MTIME_THRESHOLD:
+        mtime_ns = getattr(st, "st_mtime_ns", None)
+        if isinstance(mtime_ns, int):
+            if _INT64_SIGN <= mtime_ns < _UINT64_MOD:
+                sec, nsec = divmod(mtime_ns - _UINT64_MOD, 1_000_000_000)
+                return sec + nsec * 1e-9
+            if mtime_ns < 0:
+                sec, nsec = divmod(mtime_ns, 1_000_000_000)
+                return sec + nsec * 1e-9
+    return mtime
 
 
 def _get_owner(uid: int) -> str:

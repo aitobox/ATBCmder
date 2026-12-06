@@ -653,6 +653,7 @@ class VFSManager:
                 "host": "",
                 "port": None,
                 "clean_path": inner_path,
+                "target_url": target_url,
                 "cache_key": f"{scheme}://::{parsed_target['cache_key']}_{parsed_target['clean_path']}",
                 "fs_kwargs": fs_kwargs
             }
@@ -830,6 +831,33 @@ class VFSManager:
             "fs_kwargs": {},
         }
 
+    def _resolve_smb_local_path(
+        self,
+        path_or_url: str,
+        clean_path: str,
+        *,
+        preserve_trailing_slash: bool = True,
+    ) -> str:
+        """Resolve an SMB URI and remote path to its mounted local POSIX path."""
+        from atbcmder.vfs.session_cache import VFSSessionCache
+        from atbcmder.vfs.samba_mounter import SambaMounter
+
+        vfs_uri = path_or_url if path_or_url.startswith("vfs://") else f"vfs://{path_or_url}"
+        driver = VFSSessionCache.get_or_connect(vfs_uri)
+        if driver and isinstance(driver, SambaMounter) and driver.is_connected and driver.local_mount_path:
+            try:
+                local_target = driver._get_local_path(clean_path)
+                if preserve_trailing_slash and clean_path.endswith("/") and not local_target.endswith("/"):
+                    local_target += "/"
+                return local_target
+            except ValueError:
+                raise
+            except Exception as ex:
+                logger.warning("Failed to resolve Samba local path: %s", ex)
+                raise ConnectionError(f"Failed to connect to smb ({vfs_uri}): {ex}") from ex
+        err = getattr(VFSSessionCache, "last_error", "") or (getattr(driver, "last_error", "") if driver else "")
+        raise ConnectionError(f"Failed to connect to smb ({vfs_uri}): {err}")
+
     def get_fs(self, path_or_url: str, **kwargs: Any) -> Tuple[AbstractFileSystem, str]:
         """
         Get the appropriate fsspec AbstractFileSystem instance and clean path for the given path or URL.
@@ -843,24 +871,10 @@ class VFSManager:
             return self._local_fs, clean_path
 
         if scheme == "smb":
-            from atbcmder.vfs.session_cache import VFSSessionCache
-            from atbcmder.vfs.samba_mounter import SambaMounter
-
-            vfs_uri = path_or_url if path_or_url.startswith("vfs://") else f"vfs://{path_or_url}"
-            driver = VFSSessionCache.get_or_connect(vfs_uri)
-            if driver and isinstance(driver, SambaMounter) and driver.is_connected and driver.local_mount_path:
-                try:
-                    local_target = driver._get_local_path(clean_path)
-                    if clean_path.endswith("/") and not local_target.endswith("/"):
-                        local_target += "/"
-                    return self._local_fs, local_target
-                except ValueError:
-                    raise
-                except Exception as ex:
-                    logger.warning("Failed to resolve Samba local path: %s", ex)
-                    raise ConnectionError(f"Failed to connect to smb ({vfs_uri}): {ex}") from ex
-            err = getattr(VFSSessionCache, "last_error", "") or (getattr(driver, "last_error", "") if driver else "")
-            raise ConnectionError(f"Failed to connect to smb ({vfs_uri}): {err}")
+            local_target = self._resolve_smb_local_path(
+                path_or_url, clean_path, preserve_trailing_slash=True
+            )
+            return self._local_fs, local_target
 
         if scheme in ("gdrive", "dropbox"):
             from atbcmder.vfs.session_cache import VFSSessionCache
@@ -882,13 +896,24 @@ class VFSManager:
 
         fs_kwargs = dict(parsed["fs_kwargs"])
         fs_kwargs.update(kwargs)
+        if fs_kwargs.get("target_protocol") == "smb":
+            target_url = str(parsed.get("target_url") or "")
+            fo_path = str(fs_kwargs.get("fo") or "")
+            local_archive = self._resolve_smb_local_path(
+                target_url,
+                fo_path.rstrip("/") or "/",
+                preserve_trailing_slash=False,
+            )
+            fs_kwargs["fo"] = local_archive
+            fs_kwargs.pop("target_protocol", None)
+            fs_kwargs.pop("target_options", None)
         if scheme == "zip":
             # VFSManager owns the cache; do not reuse a closed global instance.
             fs_kwargs["skip_instance_cache"] = True
 
         custom_encoding = fs_kwargs.pop("encoding", None) if scheme == "ftp" else None
         custom_passive = fs_kwargs.pop("passive_mode", None) if scheme == "ftp" else None
-        verify_ssl = fs_kwargs.pop("verify_ssl", True)
+        verify_ssl = fs_kwargs.pop("verify_ssl", True) if scheme == "ftp" else True
 
         if scheme == "sftp":
             ensure_paramiko_patched()

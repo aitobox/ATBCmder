@@ -3,6 +3,7 @@ Unit tests for VFSManager.
 """
 
 import sys
+import zipfile
 from unittest.mock import patch, MagicMock
 
 import fsspec
@@ -130,6 +131,66 @@ def test_webdav_archive_target_opens_without_webdav4():
         assert target.ls("/files", detail=False) == []
 
     assert fake.Client.call_args.args[0]["webdav_hostname"] == "https://nas.example:8443"
+
+
+def test_webdav_get_fs_propagates_verify_ssl_false():
+    mgr = VFSManager.get_instance()
+    fake = _fake_webdav3([])
+    with (
+        patch(
+            "atbcmder.vfs.vfs_manager._resolve_connection_options",
+            return_value={"verify_ssl": False, "timeout": 15},
+        ),
+        patch.dict(sys.modules, _without_webdav4(fake)),
+    ):
+        fs, _clean_path = mgr.get_fs("vfs://webdavs://admin@nas.local:8443/files")
+
+    assert fs.driver._verify_ssl is False
+    assert fake.Client.return_value.verify is False
+
+
+def test_smb_chained_archive_opens_via_samba_mounter_without_smbprotocol(tmp_path):
+    from atbcmder.vfs.base_network import parse_vfs_url
+    from atbcmder.vfs.samba_mounter import SambaMounter
+    from atbcmder.vfs.session_cache import VFSSessionCache
+
+    mount_dir = tmp_path / "smb_mount"
+    archive_file = mount_dir / "sub" / "pack.zip"
+    archive_file.parent.mkdir(parents=True)
+    with zipfile.ZipFile(archive_file, "w") as zf:
+        zf.writestr("hello.txt", b"hi smb")
+
+    smb_uri = "vfs://smb://user@nas.local:445/share/sub/pack.zip"
+    driver = SambaMounter(parse_vfs_url(smb_uri))
+    driver.local_mount_path = str(mount_dir)
+    driver._connected = True
+
+    mgr = VFSManager.get_instance()
+    no_smbprotocol = {"smbprotocol": None, "smbclient": None, "spnego": None}
+    with (
+        patch.dict(sys.modules, no_smbprotocol),
+        patch.object(VFSSessionCache, "get_or_connect", return_value=driver),
+    ):
+        fs, clean_path = mgr.get_fs("vfs://zip://::smb://user@nas.local:445/share/sub/pack.zip/")
+        assert clean_path == ""
+        assert "hello.txt" in fs.ls("", detail=False)
+        assert fs.cat_file("hello.txt") == b"hi smb"
+
+    mgr.close_archives_backed_by(smb_uri)
+    assert len(mgr._fs_cache) == 0
+
+
+def test_smb_chained_archive_raises_connection_error_when_unmounted(monkeypatch):
+    from atbcmder.vfs.session_cache import VFSSessionCache
+
+    monkeypatch.setattr(VFSSessionCache, "get_or_connect", lambda uri: None)
+    monkeypatch.setattr(VFSSessionCache, "last_error", "mount failed")
+
+    mgr = VFSManager.get_instance()
+    no_smbprotocol = {"smbprotocol": None, "smbclient": None, "spnego": None}
+    with patch.dict(sys.modules, no_smbprotocol):
+        with pytest.raises(ConnectionError, match="mount failed"):
+            mgr.get_fs("vfs://7zip://::smb://user@nas.local:445/share/pack.7z/")
 
 
 

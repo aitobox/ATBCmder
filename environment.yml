@@ -35,9 +35,7 @@ dependencies:
       - cryptography==49.0.0
       - docopt==0.6.2
       - et-xmlfile==2.0.0
-      - google==3.0.0
       - google-auth==2.38.0
-      - google-genai==1.9.0
       - idna==3.10
       - inflate64==1.0.4
       - iniconfig==2.3.0

@@ -203,6 +203,10 @@ class _MetadataCache(OrderedDict):
             _old_key, old = self.popitem(last=False)
             self.art_bytes -= len(old[3] or b"")
 
+    def clear(self) -> None:
+        super().clear()
+        self.art_bytes = 0
+
 
 REPEAT_OFF = "off"
 REPEAT_ALL = "all"
@@ -287,6 +291,7 @@ class AudioPlayerDialog(QDialog):
         self._current_filepath: str | None = None
         self._has_cover_art: bool = False
         self._cleaning_up: bool = False
+        self._player_released: bool = False
         self._theme_connected: bool = False
 
         self.setWindowTitle(tr("Audio Player"))
@@ -1042,12 +1047,25 @@ class AudioPlayerDialog(QDialog):
                 _log.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
         player = getattr(self, "player", None)
-        if player is not None and (shiboken6 is None or shiboken6.isValid(player)):
+        if not self._player_released and player is not None and (shiboken6 is None or shiboken6.isValid(player)):
+            self._player_released = True
             try:
                 player.stop()
+                # Clear source before detaching output so FFmpeg audio thread shuts down cleanly.
+                player.setSource(QUrl())
                 player.setAudioOutput(None)
             except RuntimeError:
                 pass
+        self._metadata_cache.clear()
+        cover_label = getattr(self, "cover_label", None)
+        if cover_label is not None and (shiboken6 is None or shiboken6.isValid(cover_label)):
+            cover_label.setPixmap(QPixmap())
+        playlist_widget = getattr(self, "playlist_widget", None)
+        if playlist_widget is not None and (shiboken6 is None or shiboken6.isValid(playlist_widget)):
+            playlist_widget.clear()
+        lyrics_panel = getattr(self, "lyrics_panel", None)
+        if lyrics_panel is not None and (shiboken6 is None or shiboken6.isValid(lyrics_panel)):
+            lyrics_panel.set_lyrics(None)
 
     def event(self, event: QEvent) -> bool:
         if event.type() == QEvent.Type.DeferredDelete:

@@ -471,19 +471,18 @@ def test_p1_128_media_panel_real_video_rotation(tmp_path: Path, qtbot) -> None:
 
     vw = panel.video_container.video_widget
     assert vw.rotation() == 0
-    assert vw.video_item.rotation() == 0.0
+    assert vw.rotation() == 0.0
 
     panel.rotate_video()
     assert panel.rotation_degrees == 90
     assert vw.rotation() == 90
-    assert vw.video_item.rotation() == 90.0
-    # At 90°, video item swaps width/height to fill rotated viewport
-    assert vw.video_item.size().width() == pytest.approx(float(vw.viewport().height()), abs=2.0)
-    assert vw.video_item.size().height() == pytest.approx(float(vw.viewport().width()), abs=2.0)
+    # At 90°, rotated content size swaps width/height to fill rotated surface
+    assert vw.rotated_content_size().width() == pytest.approx(float(vw.height()), abs=2.0)
+    assert vw.rotated_content_size().height() == pytest.approx(float(vw.width()), abs=2.0)
 
     panel.rotate_video()
     assert panel.rotation_degrees == 180
-    assert vw.video_item.rotation() == 180.0
+    assert vw.rotation() == 180
     panel.cleanup()
 
 

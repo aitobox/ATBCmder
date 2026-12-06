@@ -162,6 +162,17 @@ class _EpubModel:
         self.chapter_page_starts: list[int] = []
         self.total_pages: int = 0
 
+    def clear(self) -> None:
+        """Release parsed EPUB book, spine chapters, TOC, and cover bytes."""
+        self.metadata = EpubMeta()
+        self.spine.clear()
+        self.toc.clear()
+        self.book = None
+        self.cover_bytes = None
+        self._href_to_index.clear()
+        self.chapter_page_starts.clear()
+        self.total_pages = 0
+
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
@@ -1061,6 +1072,46 @@ class EpubPanel(_EpubReaderBase):
         """Save reading progress and release Qt resources."""
         if EBOOK_AVAILABLE and WEBENGINE_AVAILABLE:
             self._save_current_progress_sync()
+            if hasattr(self, "toc_model"):
+                self.toc_model.clear()
+            if getattr(self, "_searcher", None) is not None:
+                self._searcher.reset()
+            if hasattr(self, "web_view"):
+                stop_fn = getattr(self.web_view, "stop", None)
+                if callable(stop_fn):
+                    stop_fn()
+                set_html_fn = getattr(self.web_view, "setHtml", None)
+                if callable(set_html_fn):
+                    set_html_fn("")
+                old_page = self.web_view.page()
+                profile = getattr(self, "profile", None)
+                scheme_handler = getattr(self, "scheme_handler", None)
+                if profile is not None:
+                    try:
+                        self.web_view.setPage(QWebEnginePage(self.web_view))  # type: ignore[name-defined]
+                    except TypeError:
+                        pass
+                    if old_page is not None and old_page is not self.web_view.page():
+                        old_page.deleteLater()
+                    if scheme_handler is not None:
+                        remove_handler = getattr(profile, "removeUrlSchemeHandler", None)
+                        if callable(remove_handler):
+                            try:
+                                remove_handler(scheme_handler)
+                            except RuntimeError:
+                                pass
+                        scheme_handler.deleteLater()
+                        self.scheme_handler = None
+                    clear_cache = getattr(profile, "clearHttpCache", None)
+                    if callable(clear_cache):
+                        try:
+                            clear_cache()
+                        except RuntimeError:
+                            pass
+                    profile.deleteLater()
+                    self.profile = None
+        if hasattr(self, "model"):
+            self.model.clear()
         super().cleanup()
 
     # -----------------------------------------------------------------------
@@ -1712,10 +1763,17 @@ class SimpleEpubPanel(_EpubReaderBase):
         self._chapter_generation += 1
         self._chapter_jobs.clear()
         self._current_raw_html = ""
-        if not self._is_loaded or not EBOOK_AVAILABLE:
-            super().cleanup()
-            return
-        self._save_current_progress()
+        if self._is_loaded and EBOOK_AVAILABLE:
+            self._save_current_progress()
+        if EBOOK_AVAILABLE:
+            if hasattr(self, "text_browser"):
+                self.text_browser.clear()
+            if hasattr(self, "toc_model"):
+                self.toc_model.clear()
+            if getattr(self, "_searcher", None) is not None:
+                self._searcher.reset()
+            if hasattr(self, "model"):
+                self.model.clear()
         super().cleanup()
 
 

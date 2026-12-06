@@ -11,6 +11,8 @@ import logging
 import os
 import stat
 import warnings
+import weakref
+from typing import Optional
 
 from PySide6.QtCore import QRect, QSize, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import (
@@ -190,13 +192,20 @@ class LineNumberArea(QWidget):
 
     def __init__(self, editor: DiffEditor) -> None:
         super().__init__(editor)
-        self._editor: DiffEditor = editor
+        self._editor_ref: weakref.ReferenceType[DiffEditor] = weakref.ref(editor)
+
+    @property
+    def _editor(self) -> Optional[DiffEditor]:
+        return self._editor_ref()
 
     def sizeHint(self) -> QSize:
-        return QSize(self._editor.line_number_area_width(), 0)
+        editor = self._editor
+        return QSize(editor.line_number_area_width() if editor is not None else 0, 0)
 
     def paintEvent(self, event: QPaintEvent) -> None:
-        self._editor.line_number_area_paint_event(event)
+        editor = self._editor
+        if editor is not None:
+            editor.line_number_area_paint_event(event)
 
 
 class DiffEditor(QPlainTextEdit):
@@ -1479,6 +1488,11 @@ class DiffViewerDialog(QDialog):
             # stop it again so no dangling callbacks fire after the dialog is gone.
             if hasattr(self, "_debounce_timer"):
                 self._debounce_timer.stop()
+            from PySide6.QtWidgets import QApplication
+            from atbcmder.core.memory_reclaim import ReclaimReason, get_memory_reclaim_coordinator
+            app = QApplication.instance()
+            if isinstance(app, QApplication):
+                get_memory_reclaim_coordinator(app).request_reclaim(ReclaimReason.VIEWER_CLOSED)
 
     def reject(self) -> None:
         self._load_generation += 1

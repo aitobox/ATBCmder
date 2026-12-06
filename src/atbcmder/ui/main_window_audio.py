@@ -11,11 +11,12 @@ from typing import TYPE_CHECKING
 import weakref
 
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QHBoxLayout, QWidget, QLabel, QToolButton
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QWidget, QLabel, QToolButton
 import shiboken6
 
 from ..core.i18n import on_language_changed, tr
 from ..core.fs_model import FileSystemModel
+from ..core.memory_reclaim import ReclaimReason, get_memory_reclaim_coordinator
 from .main_window_support import AUDIO_EXTS, _safe_delete_later
 from atbcmder.core.theme_metrics import insets, space
 
@@ -241,3 +242,6 @@ class AudioMixin:
             if hasattr(self, attr):
                 delattr(self, attr)
         self._sync_background_indicators_visibility()
+        app = QApplication.instance()
+        if isinstance(app, QApplication):
+            get_memory_reclaim_coordinator(app).request_reclaim(ReclaimReason.VIEWER_CLOSED)

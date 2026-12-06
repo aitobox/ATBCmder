@@ -148,6 +148,7 @@ class OpenFilesMixin:
         # Removing Python tracking alone leaves a parent-owned Qt window alive,
         # including its native backing store. Reusable viewers bypass this helper.
         viewer.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        viewer._reclaim_managed_by_host = True
         # Prune already-closed or deleted windows
         valid_viewers = []
         for v in self._open_viewers:

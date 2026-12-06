@@ -10,7 +10,8 @@ search bar closes.
 from __future__ import annotations
 
 import re
-from typing import Callable
+import weakref
+from typing import Callable, Optional
 
 from PySide6.QtCore import QObject, QTimer
 from PySide6.QtGui import QColor, QTextCharFormat, QTextCursor, QTextDocument
@@ -54,8 +55,8 @@ class DocumentSearch(QObject):
     def __init__(self, search_bar: ViewerSearchBar,
                  widget_provider: Callable[[], TextWidget]) -> None:
         super().__init__(search_bar)
-        self._bar = search_bar
-        self._widget_provider = widget_provider
+        self._bar_ref: weakref.ReferenceType[ViewerSearchBar] = weakref.ref(search_bar)
+        self._widget_provider: Optional[Callable[[], TextWidget]] = widget_provider
         self._matches: list[tuple[int, int]] = []
         self._index = -1
         self._highlighted: TextWidget | None = None
@@ -65,11 +66,32 @@ class DocumentSearch(QObject):
         self._debounce.setInterval(self.DEBOUNCE_MS)
         self._debounce.timeout.connect(self.refresh)
 
-        search_bar.search_text_changed.connect(lambda _t: self._debounce.start())
-        search_bar.options_changed.connect(lambda *_: self.refresh())
+        search_bar.search_text_changed.connect(self._on_search_text_changed)
+        search_bar.options_changed.connect(self._on_options_changed)
         search_bar.find_next_requested.connect(self.find_next)
         search_bar.find_prev_requested.connect(self.find_prev)
         search_bar.closed.connect(self.clear)
+
+        self_ref = weakref.ref(self)
+        search_bar.destroyed.connect(lambda *_: (ds := self_ref()) is not None and ds.cleanup())
+
+    @property
+    def _bar(self) -> Optional[ViewerSearchBar]:
+        return self._bar_ref()
+
+    def _on_search_text_changed(self, _text: str) -> None:
+        self._debounce.start()
+
+    def _on_options_changed(self, *_args: object) -> None:
+        self.refresh()
+
+    def cleanup(self) -> None:
+        """Stop timers and drop widget provider references to break cycles on teardown."""
+        self._debounce.stop()
+        self._clear_highlights()
+        self._matches = []
+        self._index = -1
+        self._widget_provider = None
 
     @property
     def match_count(self) -> int:
@@ -82,20 +104,24 @@ class DocumentSearch(QObject):
     def refresh(self) -> None:
         """Recollect matches for the current query and jump to the first one."""
         self._debounce.stop()
-        widget = self._widget_provider()
+        bar = self._bar
+        provider = self._widget_provider
+        if bar is None or provider is None:
+            return
+        widget = provider()
         self._clear_highlights()
         self._matches = []
         self._index = -1
-        query = self._bar.search_text
+        query = bar.search_text
         if not query:
-            self._bar.set_match_info(0, 0)
+            bar.set_match_info(0, 0)
             return
         try:
-            pattern = compile_query(query, case_sensitive=self._bar.case_sensitive,
-                                    whole_word=self._bar.whole_word, is_regex=self._bar.is_regex)
+            pattern = compile_query(query, case_sensitive=bar.case_sensitive,
+                                    whole_word=bar.whole_word, is_regex=bar.is_regex)
         except re.error as exc:
-            self._bar.set_match_info(0, 0)
-            self._bar.set_regex_error(str(exc))
+            bar.set_match_info(0, 0)
+            bar.set_regex_error(str(exc))
             return
 
         text = widget.document().toPlainText()
@@ -109,7 +135,7 @@ class DocumentSearch(QObject):
                 break
 
         if not self._matches:
-            self._bar.set_match_info(0, 0)
+            bar.set_match_info(0, 0)
             return
         cursor_pos = widget.textCursor().selectionStart()
         self._index = next((i for i, (s, _l) in enumerate(self._matches) if s >= cursor_pos), 0)
@@ -117,16 +143,22 @@ class DocumentSearch(QObject):
 
     def search(self, text: str, forward: bool = True) -> None:
         """Run *text* as the query immediately (programmatic entry point)."""
-        if text != self._bar.search_text:
-            self._bar.search_input.blockSignals(True)
-            self._bar.search_input.setText(text)
-            self._bar.search_input.blockSignals(False)
+        bar = self._bar
+        if bar is None:
+            return
+        if text != bar.search_text:
+            bar.search_input.blockSignals(True)
+            bar.search_input.setText(text)
+            bar.search_input.blockSignals(False)
         self.refresh()
         if not forward and self._matches:
             self.find_prev()
 
     def _ensure_current(self) -> bool:
-        if self._debounce.isActive() or (not self._matches and self._bar.search_text):
+        bar = self._bar
+        if bar is None:
+            return False
+        if self._debounce.isActive() or (not self._matches and bar.search_text):
             self.refresh()
             return False
         return bool(self._matches)
@@ -171,7 +203,11 @@ class DocumentSearch(QObject):
         return sel
 
     def _show_current(self) -> None:
-        widget = self._widget_provider()
+        bar = self._bar
+        provider = self._widget_provider
+        if bar is None or provider is None:
+            return
+        widget = provider()
         doc = widget.document()
         start, length = self._matches[self._index]
         selections = [
@@ -188,4 +224,4 @@ class DocumentSearch(QObject):
         cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
         widget.setTextCursor(cursor)
         widget.ensureCursorVisible()
-        self._bar.set_match_info(self._index + 1, len(self._matches))
+        bar.set_match_info(self._index + 1, len(self._matches))

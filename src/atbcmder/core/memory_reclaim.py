@@ -18,6 +18,7 @@ from atbcmder.platform.macos_memory import (
     MemoryCompactionReport,
     compact_memory_detailed,
     get_current_rss_bytes,
+    release_allocator_memory,
 )
 
 logger = logging.getLogger(__name__)
@@ -70,12 +71,17 @@ class MemoryReclaimCoordinator(QObject):
         clock: Callable[[], float] = monotonic,
         collector: Callable[[], MemoryCompactionReport] = compact_memory_detailed,
         sampler: Callable[[], int | None] = get_current_rss_bytes,
+        allocator_reliever: Callable[[], int | None] = release_allocator_memory,
+        allocator_delay_ms: int = 250,
     ) -> None:
         super().__init__(app)
         self._app = app
         self._clock = clock
         self._collector = collector
         self._sampler = sampler
+        self._allocator_reliever = allocator_reliever
+        self._allocator_delay_ms = max(1, int(allocator_delay_ms))
+        self._allocator_pending = False
         self._last_input = clock()
         self._pending_since = 0.0
         self._pending: set[ReclaimReason] = set()
@@ -87,6 +93,9 @@ class MemoryReclaimCoordinator(QObject):
         self._cooldown_seconds = 30.0
         self._history: deque[ReclaimRecord] = deque(maxlen=64)
 
+        self._allocator_timer = QTimer(self)
+        self._allocator_timer.setSingleShot(True)
+        self._allocator_timer.timeout.connect(self._flush_allocator_relief)
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
         self._timer.timeout.connect(self._check_pending)
@@ -137,6 +146,9 @@ class MemoryReclaimCoordinator(QObject):
             self._pending_since = self._clock()
         self._pending.add(reason)
         self._pending_count = min(65535, self._pending_count + 1)
+        self._allocator_pending = True
+        if not self._suspend_depth and not self._allocator_timer.isActive():
+            self._allocator_timer.start(self._allocator_delay_ms)
         if not self._running and not self._suspend_depth and not self._timer.isActive():
             self._arm()
 
@@ -153,8 +165,11 @@ class MemoryReclaimCoordinator(QObject):
             yield
         finally:
             self._suspend_depth -= 1
-            if not self._suspend_depth and self._pending and not self._running and not self._stopped:
-                self._arm()
+            if not self._suspend_depth and not self._stopped:
+                if self._allocator_pending and not self._allocator_timer.isActive():
+                    self._allocator_timer.start(self._allocator_delay_ms)
+                if self._pending and not self._running:
+                    self._arm()
 
     def _arm(self, retry_seconds: float = 0.0) -> None:
         now = self._clock()
@@ -255,11 +270,23 @@ class MemoryReclaimCoordinator(QObject):
                 self._arm(retry_seconds=1.0 if self._gc_active[0] else 0.0)
 
     @Slot()
+    def _flush_allocator_relief(self) -> None:
+        if self._stopped or self._suspend_depth or not self._allocator_pending:
+            return
+        self._allocator_pending = False
+        try:
+            self._allocator_reliever()
+        except Exception:
+            logger.debug("Fast allocator memory relief failed")
+
+    @Slot()
     def stop(self) -> None:
         """Cancel scheduling and global observation before event-loop shutdown."""
         if self._stopped:
             return
         self._stopped = True
+        self._allocator_timer.stop()
+        self._allocator_pending = False
         self._timer.stop()
         self._maintenance_timer.stop()
         self._app.removeEventFilter(self)

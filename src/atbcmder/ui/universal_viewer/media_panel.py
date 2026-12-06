@@ -5,19 +5,21 @@ import datetime
 import logging
 import os
 import stat
+import threading
+import weakref
 from typing import Any, Optional
 
-from PySide6.QtCore import QEvent, QPoint, QSizeF, Qt, QTimer, QUrl, Signal
+from PySide6.QtCore import QEvent, QPoint, QRectF, QSizeF, QThread, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import (
     QDesktopServices, QFont, QGuiApplication, QImage, QKeyEvent, QMouseEvent, QPainter, QPixmap,
     QWheelEvent,
 )
 from PySide6.QtWidgets import (
-    QFileDialog, QFrame, QGraphicsScene, QGraphicsView, QHBoxLayout, QLabel, QMainWindow,
+    QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow,
     QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
-from PySide6.QtMultimedia import QAudioOutput, QMediaMetaData, QMediaPlayer
-from PySide6.QtMultimediaWidgets import QGraphicsVideoItem
+from PySide6.QtMultimedia import QAudioOutput, QMediaMetaData, QMediaPlayer, QVideoFrame, QVideoSink
+from shiboken6 import isValid as shiboken_is_valid
 
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .media_info_dialog import MediaInfoDialog, collect_media_info, format_track_label
@@ -53,106 +55,231 @@ def _media_is_dark() -> bool:
         return False
 
 
-class VideoSurfaceWidget(QGraphicsView):
-    """Graphics-backed video surface supporting real rotation, aspect ratio, and rich input."""
+class _VideoFrameConverter(QThread):
+    """Converts QVideoFrame to QImage off the GUI thread so ThreadLocalRhiHolder stays isolated."""
+
+    frame_ready = Signal(QImage)
+
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+        self._lock = threading.Lock()
+        self._cond = threading.Condition(self._lock)
+        self._pending: Optional[QVideoFrame] = None
+        self._stop: bool = False
+
+    def submit(self, frame: QVideoFrame) -> None:
+        if not frame.isValid():
+            return
+        with self._cond:
+            if self._stop:
+                return
+            self._pending = frame
+            self._cond.notify()
+
+    def stop_worker(self, timeout_ms: int = 3000) -> None:
+        with self._cond:
+            self._stop = True
+            self._pending = None
+            self._cond.notify_all()
+        if self.isRunning():
+            self.wait(timeout_ms)
+
+    def run(self) -> None:
+        while True:
+            with self._cond:
+                while not self._stop and self._pending is None:
+                    self._cond.wait()
+                if self._stop:
+                    self._pending = None
+                    return
+                frame = self._pending
+                self._pending = None
+            if frame is not None and frame.isValid():
+                img = frame.toImage()
+                frame = None
+                if not img.isNull():
+                    with self._cond:
+                        stopped = self._stop
+                    if not stopped:
+                        self.frame_ready.emit(img)
+
+
+def _retire_converter(converter_ref: weakref.ReferenceType[_VideoFrameConverter]) -> None:
+    """Stop and schedule deletion of a detached frame converter thread."""
+    converter = converter_ref()
+    if converter is None or not shiboken_is_valid(converter):
+        return
+    converter.stop_worker()
+    converter.deleteLater()
+
+
+class VideoSurfaceWidget(QWidget):
+    """QVideoSink-backed video surface supporting rotation, aspect ratio, and off-thread frame conversion."""
 
     def __init__(self, panel: MediaPanel, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
-        self.panel: MediaPanel = panel
-        self._scene = QGraphicsScene(self)
-        self.setScene(self._scene)
-        self.video_item = QGraphicsVideoItem()
-        self._scene.addItem(self.video_item)
+        self._panel_ref: weakref.ReferenceType[MediaPanel] = weakref.ref(panel)
+        self._video_sink = QVideoSink(self)
+        self._sink_connected: bool = False
+        self._converter: Optional[_VideoFrameConverter] = None
+        self._current_image = QImage()
 
         self._rotation_degrees: int = 0
         self._aspect_ratio_mode: Qt.AspectRatioMode = Qt.AspectRatioMode.KeepAspectRatio
 
-        self.setFrameShape(QFrame.Shape.NoFrame)
-        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.setBackgroundBrush(Qt.GlobalColor.black)
-        self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        self.setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent, True)
         self.setMouseTracking(True)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.viewport().setMouseTracking(True)
 
-        self.video_item.nativeSizeChanged.connect(lambda _: self._sync_video_geometry())
-        self._sync_video_geometry()
+    @property
+    def panel(self) -> Optional[MediaPanel]:
+        return self._panel_ref()
+
+    def videoSink(self) -> QVideoSink:
+        return self._video_sink
+
+    def current_image(self) -> QImage:
+        return self._current_image
+
+    def clear_frame(self) -> None:
+        self._current_image = QImage()
+        self.update()
+
+    def start_converter(self) -> None:
+        if self._converter is None or not self._converter.isRunning():
+            converter = _VideoFrameConverter()
+            converter.frame_ready.connect(self._on_frame_image)
+            conv_ref = weakref.ref(converter)
+            self.destroyed.connect(lambda *_, ref=conv_ref: _retire_converter(ref))
+            self._converter = converter
+            converter.start()
+        if not self._sink_connected:
+            self._video_sink.videoFrameChanged.connect(self._on_video_frame)
+            self._sink_connected = True
+
+    def stop_converter(self) -> None:
+        if self._sink_connected:
+            try:
+                self._video_sink.videoFrameChanged.disconnect(self._on_video_frame)
+            except (RuntimeError, TypeError):
+                pass
+            self._sink_connected = False
+        try:
+            self._video_sink.setVideoFrame(QVideoFrame())
+        except RuntimeError:
+            pass
+        converter = self._converter
+        self._converter = None
+        if converter is not None:
+            try:
+                converter.frame_ready.disconnect(self._on_frame_image)
+            except (RuntimeError, TypeError):
+                pass
+            converter.stop_worker()
+            converter.deleteLater()
+        self._current_image = QImage()
+        self.update()
+
+    def _on_video_frame(self, frame: QVideoFrame) -> None:
+        if self._converter is not None:
+            self._converter.submit(frame)
+
+    def _on_frame_image(self, image: QImage) -> None:
+        if not image.isNull():
+            self._current_image = image
+            self.update()
 
     def aspectRatioMode(self) -> Qt.AspectRatioMode:
         return self._aspect_ratio_mode
 
     def setAspectRatioMode(self, mode: Qt.AspectRatioMode) -> None:
         self._aspect_ratio_mode = mode
-        self.video_item.setAspectRatioMode(mode)
-        self._sync_video_geometry()
+        self.update()
 
     def rotation(self) -> int:
         return self._rotation_degrees
 
     def setRotation(self, degrees: int) -> None:
         self._rotation_degrees = degrees % 360
-        self.video_item.setRotation(float(self._rotation_degrees))
-        self._sync_video_geometry()
+        self.update()
 
-    def _sync_video_geometry(self) -> None:
-        vp = self.viewport()
-        vw = float(max(1, vp.width() if vp else self.width()))
-        vh = float(max(1, vp.height() if vp else self.height()))
+    def rotated_content_size(self) -> QSizeF:
+        w = float(max(1, self.width()))
+        h = float(max(1, self.height()))
         if self._rotation_degrees in (90, 270):
-            w, h = vh, vw
-        else:
-            w, h = vw, vh
-        self.video_item.setSize(QSizeF(w, h))
-        self.video_item.setTransformOriginPoint(w / 2.0, h / 2.0)
-        self.video_item.setPos(-w / 2.0, -h / 2.0)
-        self._scene.setSceneRect(-vw / 2.0, -vh / 2.0, vw, vh)
-        self.centerOn(0.0, 0.0)
+            return QSizeF(h, w)
+        return QSizeF(w, h)
 
-    def resizeEvent(self, event) -> None:
-        super().resizeEvent(event)
-        self._sync_video_geometry()
+    def paintEvent(self, event) -> None:
+        painter = QPainter(self)
+        painter.fillRect(self.rect(), Qt.GlobalColor.black)
+        img = self._current_image
+        if img.isNull() or img.width() <= 0 or img.height() <= 0:
+            return
+        w = float(self.width())
+        h = float(self.height())
+        if w <= 0.0 or h <= 0.0:
+            return
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
+        painter.translate(w / 2.0, h / 2.0)
+        if self._rotation_degrees:
+            painter.rotate(float(self._rotation_degrees))
+        aw, ah = (h, w) if self._rotation_degrees in (90, 270) else (w, h)
+        if self._aspect_ratio_mode == Qt.AspectRatioMode.IgnoreAspectRatio:
+            tw, th = aw, ah
+        else:
+            scale = min(aw / float(img.width()), ah / float(img.height()))
+            tw = float(img.width()) * scale
+            th = float(img.height()) * scale
+        painter.drawImage(QRectF(-tw / 2.0, -th / 2.0, tw, th), img)
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton:
-            self.panel.toggle_fullscreen()
+        panel = self.panel
+        if event.button() == Qt.MouseButton.LeftButton and panel is not None:
+            panel.toggle_fullscreen()
             event.accept()
         else:
             super().mouseDoubleClickEvent(event)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton:
+        panel = self.panel
+        if event.button() == Qt.MouseButton.LeftButton and panel is not None:
             # Single click toggles play/pause
-            self.panel.toggle_play()
+            panel.toggle_play()
             event.accept()
         else:
             super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
-        self.panel.on_user_active()
+        panel = self.panel
+        if panel is not None:
+            panel.on_user_active()
         super().mouseMoveEvent(event)
 
     def wheelEvent(self, event: QWheelEvent) -> None:
-        delta = event.angleDelta().y()
-        if delta > 0:
-            self.panel.adjust_volume(5)
-        elif delta < 0:
-            self.panel.adjust_volume(-5)
+        panel = self.panel
+        if panel is not None:
+            delta = event.angleDelta().y()
+            if delta > 0:
+                panel.adjust_volume(5)
+            elif delta < 0:
+                panel.adjust_volume(-5)
         event.accept()
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
-        if self.panel.handle_key_event(event):
+        panel = self.panel
+        if panel is not None and panel.handle_key_event(event):
             event.accept()
         else:
             super().keyPressEvent(event)
 
 
 class VideoContainer(QWidget):
-    """Container holding the QVideoWidget, SubtitleOverlay, HUD, and floating OSD controls."""
+    """Container holding the VideoSurfaceWidget, SubtitleOverlay, HUD, and floating OSD controls."""
 
     def __init__(self, panel: MediaPanel, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
-        self.panel: MediaPanel = panel
+        self._panel_ref: weakref.ReferenceType[MediaPanel] = weakref.ref(panel)
         self.setMouseTracking(True)
 
         self.video_widget = VideoSurfaceWidget(panel, self)
@@ -164,6 +291,10 @@ class VideoContainer(QWidget):
         self.layout.setSpacing(0)
         self.layout.addWidget(self.video_widget)
 
+    @property
+    def panel(self) -> Optional[MediaPanel]:
+        return self._panel_ref()
+
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
         # Match overlay geometry with container geometry
@@ -172,7 +303,9 @@ class VideoContainer(QWidget):
         self.hud_feedback.setGeometry(r)
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
-        self.panel.on_user_active()
+        panel = self.panel
+        if panel is not None:
+            panel.on_user_active()
         super().mouseMoveEvent(event)
 
 
@@ -499,7 +632,7 @@ class MediaPanel(BaseViewerPanel):
         self.main_layout.addWidget(self.display_stack, stretch=1)
 
         self.video_container = VideoContainer(self, self)
-        self.player.setVideoOutput(self.video_container.video_widget.video_item)
+        self.player.setVideoOutput(self.video_container.video_widget.videoSink())
 
         self.audio_widget = AudioWidget(self)
         self.display_stack.addWidget(self.video_container)
@@ -581,8 +714,6 @@ class MediaPanel(BaseViewerPanel):
         # cleanup() detaches the outputs; re-attach them when the panel is reused.
         if self.player.audioOutput() is None:
             self.player.setAudioOutput(self.audio_output)
-        if self.player.videoOutput() is None:
-            self.player.setVideoOutput(self.video_container.video_widget.video_item)
         self.video_container.video_widget.setRotation(0)
 
         try:
@@ -599,6 +730,10 @@ class MediaPanel(BaseViewerPanel):
 
         self.is_video_mode = ext not in self.AUDIO_EXTENSIONS
         if self.is_video_mode:
+            self.video_container.video_widget.clear_frame()
+            self.video_container.video_widget.start_converter()
+            if self.player.videoSink() is not self.video_container.video_widget.videoSink():
+                self.player.setVideoOutput(self.video_container.video_widget.videoSink())
             self.display_stack.setCurrentWidget(self.video_container)
             self.osd_controls.btn_rotate.show()
             self.osd_controls.btn_aspect.show()
@@ -608,6 +743,9 @@ class MediaPanel(BaseViewerPanel):
             self._load_subtitles()
             self._load_playlist()
         else:
+            self.video_container.video_widget.stop_converter()
+            if self.player.videoSink() is not None:
+                self.player.setVideoOutput(None)
             self.display_stack.setCurrentWidget(self.audio_widget)
             self.audio_widget.loadMetadata(self.filepath)
             self.osd_controls.btn_rotate.hide()
@@ -1058,17 +1196,10 @@ class MediaPanel(BaseViewerPanel):
     # ------------------------------------------------------------------
 
     def _current_frame_image(self) -> QImage:
-        """Decoded frame from the video sink (exact pixels, works with hardware
-        decoding); falls back to grabbing the widget."""
-        try:
-            sink = self.video_container.video_widget.video_item.videoSink()
-            frame = sink.videoFrame() if sink is not None else None
-            if frame is not None and frame.isValid():
-                image = frame.toImage()
-                if not image.isNull():
-                    return image
-        except (AttributeError, RuntimeError):
-            pass
+        """Return the latest worker-converted video frame; fall back to grabbing the widget."""
+        img = self.video_container.video_widget.current_image()
+        if not img.isNull():
+            return img.copy()
         return self.video_container.video_widget.grab().toImage()
 
     def capture_snapshot(self) -> None:
@@ -1127,7 +1258,6 @@ class MediaPanel(BaseViewerPanel):
     def _set_video_cursor(self, shape: Qt.CursorShape) -> None:
         self.setCursor(shape)
         self.video_container.video_widget.setCursor(shape)
-        self.video_container.video_widget.viewport().setCursor(shape)
 
     def _exit_fullscreen_mode(self, win: QWidget) -> None:
         self._inactivity_timer.stop()
@@ -1391,6 +1521,7 @@ class MediaPanel(BaseViewerPanel):
         super().cleanup()
         if hasattr(self, "audio_widget"):
             self.audio_widget.release_theme()
+            self.audio_widget.setDefaultCover()
         self._is_active = False
         self._inactivity_timer.stop()
         self._pending_resume_filepath = ""
@@ -1400,10 +1531,24 @@ class MediaPanel(BaseViewerPanel):
         self._save_current_position()
         self._remove_window_filter()
         self.player.stop()
-        # Release the decoder / file handle, then detach outputs; load() re-attaches.
+        # Release the decoder / file handle, detach outputs, then stop the frame converter thread.
         self.player.setSource(QUrl())
         self.player.setVideoOutput(None)
         self.player.setAudioOutput(None)
+        self.video_container.video_widget.stop_converter()
+        self.video_container.subtitle_overlay.clear_text()
+        self.sibling_videos.clear()
+        self.sibling_index = -1
+        self.subtitle_paths.clear()
+        self.current_subtitle_track = None
+        self.active_subtitle_index = -1
+        self.active_embedded_subtitle_index = -1
+        self.embedded_audio_labels.clear()
+        self.embedded_subtitle_labels.clear()
+
+    def closeEvent(self, event) -> None:
+        self.cleanup()
+        super().closeEvent(event)
 
     def retranslate_ui(self) -> None:
         """Re-apply translations."""

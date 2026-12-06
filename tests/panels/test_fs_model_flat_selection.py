@@ -37,7 +37,7 @@ def _open(qtbot, tmp_path):
     return model
 
 
-def test_soft_cap_warning_is_final_status(qtbot, tmp_path):
+def test_soft_cap_warning_is_final_status(qtbot, tmp_path, monkeypatch):
     for i in range(80):
         (tmp_path / f"f{i:03}.txt").write_text("x")
     model = _open(qtbot, tmp_path)
@@ -51,7 +51,7 @@ def test_soft_cap_warning_is_final_status(qtbot, tmp_path):
                 return 10
             return real_get(section, key, default=default)
 
-        model._cfg.get = fake_get
+        monkeypatch.setattr(model._cfg, "get", fake_get)
         statuses: list[str] = []
         model.status_changed.connect(statuses.append)
         model.set_flat_view(True)
@@ -66,6 +66,48 @@ def test_soft_cap_warning_is_final_status(qtbot, tmp_path):
         model._on_progress(0, 80, str(tmp_path), model._loader_token - 1)
         model._on_progress(0, 80, str(tmp_path), model._loader_token)
         assert "truncated" in statuses[-1]
+    finally:
+        model.shutdown()
+
+
+def test_pending_watcher_timer_does_not_reload_flat_view(qtbot, tmp_path, monkeypatch):
+    for i in range(40):
+        (tmp_path / f"f{i:03}.txt").write_text("x")
+    model = _open(qtbot, tmp_path)
+    try:
+        real_get = model._cfg.get
+
+        def fake_get(section, key, default=None):
+            if (section, key) == ("flat_view", "soft_cap"):
+                return 20
+            if (section, key) == ("flat_view", "batch_size"):
+                return 10
+            return real_get(section, key, default=default)
+
+        monkeypatch.setattr(model._cfg, "get", fake_get)
+
+        # Simulate a watcher report arriving just before switching to flat view.
+        model._on_dir_changed(str(tmp_path), frozenset({"f000.txt"}))
+        assert model._refresh_timer.isActive()
+
+        model.set_flat_view(True)
+        assert not model._refresh_timer.isActive()
+        _load(qtbot, model)
+        assert model._flat_capped
+
+        reloads = 0
+        orig_load = model._load_directory
+
+        def spy_load() -> None:
+            nonlocal reloads
+            reloads += 1
+            orig_load()
+
+        monkeypatch.setattr(model, "_load_directory", spy_load)
+        qtbot.wait(500)
+        model._on_refresh_timer()
+        assert reloads == 0
+        assert model._flat_capped
     finally:
         model.shutdown()
 

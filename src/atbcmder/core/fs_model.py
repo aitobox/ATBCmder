@@ -580,9 +580,11 @@ class FileSystemModel(QAbstractTableModel):
             if watched != {self._path}:
                 if watched:
                     self._watcher.removePaths(list(watched))
+                    self._refresh_timer.stop()
                 self._watcher.addPath(self._path)
                 self._watch_epoch += 1
         else:
+            self._refresh_timer.stop()
             if watched:
                 self._watcher.removePaths(list(watched))
 
@@ -1465,6 +1467,7 @@ class FileSystemModel(QAbstractTableModel):
         watched = self._watcher.directories()
         if watched:
             self._watcher.removePaths(watched)
+        self._refresh_timer.stop()
         self._listing_epoch = None
 
         if group_by == "ext":
@@ -1558,6 +1561,7 @@ class FileSystemModel(QAbstractTableModel):
         watched = self._watcher.directories()
         if watched:
             self._watcher.removePaths(watched)
+        self._refresh_timer.stop()
         self._listing_epoch = None
 
         self._nav_rollback = None
@@ -2038,6 +2042,7 @@ class FileSystemModel(QAbstractTableModel):
         # Watch before scanning, so every change the scan may miss is reported.
         # Changes reported so far happened before the scan starts: it lists them.
         self._update_watcher_path()
+        self._refresh_timer.stop()
         self._loading_epoch = (token, self._watch_epoch if self._path in self._watcher.directories() else None)
         self._changed_children = set()
 
@@ -2556,6 +2561,16 @@ class FileSystemModel(QAbstractTableModel):
 
     def _on_refresh_timer(self) -> None:
         """Debounced watcher refresh: update the changed entries, or re-read the folder."""
+        if (
+            self._flat_view
+            or self.is_semantic_results
+            or self.is_search_results
+            or self._file_op_in_progress
+            or self._calc_in_progress
+            or self._is_editing
+            or self.is_path_muted(self._path)
+        ):
+            return
         if not self._refresh_changed_children():
             self._do_refresh()
 

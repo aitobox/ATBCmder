@@ -1,7 +1,14 @@
-CurrentVersion: 3.1.0
+CurrentVersion: 3.2.0
 
 Release Note:
 ===========
+
+## 3.2.0 (2026-12-06)
+
+- Listado nativo `getattrlistbulk` en macOS y observación incremental con FSEvents: Listado de carpetas migrado a `getattrlistbulk` con ordenación por cadena única para acelerar drásticamente directorios grandes, normalizando además marcas de tiempo APFS `tv_nsec` negativas anteriores a 1970 (Fixes #409); observación migrada a `FSEvents` nativo con refresco incremental por entrada y detención de temporizadores obsoletos en vista plana/recarga (Fixes #403, #404)
+- Instaladores DMG/PKG más ligeros, arranque veloz y liberación en reposo: Reducido el tamaño de DMG y App Store PKG al migrar WebDAV a `webdavclient3` y eliminar `google-genai` (Fixes #406), fijando `LSMinimumSystemVersion 13.0` para PKG arm64; arranque acelerado mediante carga diferida del worker de copia en flujo y caché de contraste (Fixes #407); liberación de memoria GPU de vídeo, páginas del asignador y ciclos de panel al cerrar el visor (Fixes #408), deteniendo `atbsys` cuando no hay UI de estado visible
+- Reproducción de audio con F3 y minibarra, más mejoras en visor/editor: Pulsar `F3` en archivos de audio antepone y reproduce de inmediato manteniendo la minibarra en segundo plano; diferida la restauración de geometría del visor hasta construir la interfaz con protección `changeEvent`; reinicio de `QFileSystemWatcher` cuando `kqueue` retiene rutas obsoletas en macOS y restaurada la entrada Preferencias en el menú Configuración
+- Robustecimiento VFS y pruebas basadas en propiedades: Mantenida la verificación `verify_ssl` en WebDAV y habilitado el montaje de archivos encadenados sobre SMB; añadidas pruebas basadas en propiedades para correcciones previas, descubriendo y resolviendo cinco fallos sutiles (Fixes #405)
 
 ## 3.1.0 (2026-12-02)
 

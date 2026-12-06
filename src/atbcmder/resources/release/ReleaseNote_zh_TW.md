@@ -1,7 +1,14 @@
-CurrentVersion: 3.1.0
+CurrentVersion: 3.2.0
 
 Release Note:
 ===========
+
+## 3.2.0 (2026-12-06)
+
+- macOS 原生高速目錄列舉與 FSEvents 增量監聽：採用 macOS 原生 `getattrlistbulk` 系統呼叫列舉目錄並最佳化單字串排序鍵，大幅加速大型目錄載入，同時正規化 APFS 1970 年前負時間戳記（Fixes #409）；目錄監控全面升級為 `FSEvents` 機制並僅依事件變更項目精準增量重新整理，徹底消除扁平檢視與重新載入時的過期計時器干擾（Fixes #403, #404）
+- 安裝套件大幅瘦身、極速啟動與閒置功耗最佳化：精簡冗餘相依套件並將 WebDAV 切換至輕量級 `webdavclient3`，顯著縮減 DMG 與 PKG 安裝套件體積（Fixes #406），同時為 arm64 App Store PKG 規範設定 `LSMinimumSystemVersion 13.0`；延遲載入串流複製工作器與快取對比度修復進一步縮短啟動耗時（Fixes #407）；關閉檢視器時主動釋放視訊 GPU 顯存與配置器記憶體分頁（Fixes #408），並於無狀態 UI 可見時自動停止 `atbsys` 監控處理程序
+- F3 音訊迷你播放體驗與檢視器/編輯器穩定性修復：按下 `F3` 播放音訊時自動置頂並立即播放，同時保留背景迷你播放列方便邊瀏覽邊聆聽；修復檢視器視窗於介面框架建構前還原幾何尺寸導致的錯位與 `changeEvent` 保護；修復 F4 編輯器於 macOS `kqueue` 保留失效路徑時重設 `QFileSystemWatcher`，並於「組態」功能表中恢復「偏好設定」項目
+- VFS 通訊協定加固與屬性測試深化：完整保留 WebDAV `verify_ssl` 憑證驗證設定並支援掛載 SMB 鏈式巢狀壓縮檔；引進針對歷史修復的屬性測試（Property-based tests），藉此發掘並修復 5 個隱藏邊界缺陷（Fixes #405）
 
 ## 3.1.0 (2026-12-02)
 

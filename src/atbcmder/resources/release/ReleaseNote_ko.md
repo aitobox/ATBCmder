@@ -1,7 +1,14 @@
-CurrentVersion: 3.1.0
+CurrentVersion: 3.2.0
 
 Release Note:
 ===========
+
+## 3.2.0 (2026-12-06)
+
+- macOS 네이티브 `getattrlistbulk` 목록화 및 FSEvents 증분 감시: macOS `getattrlistbulk` 시스템 호출과 단일 문자열 정렬 키를 도입해 대용량 폴더 로딩 속도를 크게 높이고 APFS 1970년 이전 음수 `tv_nsec` 타임스탬프를 정규화했습니다(Fixes #409). `FSEvents` 기반 폴더 감시와 변경 항목 단위 증분 새로고침을 적용해 플랫 뷰 및 새로고침 시 만료된 타이머 간섭을 제거했습니다(Fixes #403, #404).
+- DMG/PKG 패키지 경량화, 빠른 시작 및 유휴 리소스 해제: WebDAV를 `webdavclient3`로 전환하고 불필요한 `google-genai`를 제거해 DMG와 PKG 설치 패키지 크기를 대폭 줄였으며(Fixes #406), arm64 App Store PKG에 `LSMinimumSystemVersion 13.0`을 지정했습니다. 스트림 복사 워커 지연 로딩과 대비 보정 캐시로 시작 속도를 높이고(Fixes #407), 뷰어 종료 시 비디오 GPU 메모리와 할당자 페이지를 해제하며(Fixes #408) 상태 UI가 보이지 않을 때 `atbsys` 감시 프로세스를 중지합니다.
+- F3 오디오 미니바 재생 및 뷰어/편집기 안정성 개선: 오디오 파일에서 `F3`을 누르면 재생 목록 앞에 추가해 즉시 재생하면서 백그라운드 미니바를 유지합니다. 뷰어 크롬 구성 이후로 창 크기 복원을 지연하고 `changeEvent` 가드를 추가했으며, macOS `kqueue`에 오래된 경로가 남을 때 `QFileSystemWatcher`를 초기화하고 구성 메뉴에 환경설정 항목을 복원했습니다.
+- VFS 프로토콜 강화 및 속성 기반 테스트: WebDAV `verify_ssl` 설정을 유지하고 SMB 체인 아카이브 마운트를 지원합니다. 기존 수정 사항에 대한 속성 기반 테스트(Property-based tests)를 도입해 숨겨진 5개의 경계 버그를 추가로 발견하고 수정했습니다(Fixes #405).
 
 ## 3.1.0 (2026-12-02)
 

@@ -1,7 +1,14 @@
-CurrentVersion: 3.1.0
+CurrentVersion: 3.2.0
 
 Release Note:
 ===========
+
+## 3.2.0 (2026-12-06)
+
+- Native macOS `getattrlistbulk` Listing & FSEvents Incremental Watching: Switched folder listing to macOS `getattrlistbulk` with single-string name sorting for dramatically faster large-directory loads, while normalizing pre-1970 APFS negative `tv_nsec` timestamps (Fixes #409); replaced polling with native `FSEvents` folder watching, incremental entry-level refreshes, and stale timer cleanup on flat view/reload (Fixes #403, #404)
+- Smaller DMG/PKG Bundles, Faster Startup & Idle Resource Release: Shrunk DMG and App Store PKG installers by migrating WebDAV to `webdavclient3` and dropping unused `google-genai` (Fixes #406), and set `LSMinimumSystemVersion 13.0` for arm64 App Store PKGs; accelerated startup by lazy-loading the stream copy worker and caching contrast fixes (Fixes #407); released video GPU memory, allocator pages, and panel cycles on viewer close (Fixes #408) and stopped the `atbsys` status watch process when no status UI is visible
+- F3 Audio Mini-Bar Playback & Viewer/Editor Fixes: Pressing `F3` on audio files now prepends and plays immediately while keeping the background mini-bar active; deferred viewer geometry restoration until window chrome is built with `changeEvent` guards; reset `QFileSystemWatcher` on stop when macOS `kqueue` retains stale paths, and restored the Preferences entry in the Configuration menu alongside the macOS app menu
+- VFS Protocol Hardening & Property-Based Testing: Preserved WebDAV `verify_ssl` enforcement and enabled mounting chained archives over SMB; added property-based tests for historical fixes, uncovering and resolving five subtle edge-case bugs (Fixes #405)
 
 ## 3.1.0 (2026-12-02)
 

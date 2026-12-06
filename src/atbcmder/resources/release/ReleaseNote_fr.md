@@ -1,7 +1,14 @@
-CurrentVersion: 3.1.0
+CurrentVersion: 3.2.0
 
 Release Note:
 ===========
+
+## 3.2.0 (2026-12-06)
+
+- Listage natif macOS `getattrlistbulk` et surveillance incrémentielle FSEvents : Passage au listage via `getattrlistbulk` avec tri sur chaîne unique pour accélérer nettement les grands dossiers, tout en normalisant les horodatages APFS négatifs `tv_nsec` antérieurs à 1970 (Fixes #409) ; surveillance par `FSEvents` natif avec rafraîchissement ciblé par entrée et arrêt des minuteurs obsolètes en vue plate ou rechargement (Fixes #403, #404)
+- Paquets DMG/PKG allégés, démarrage accéléré et libération des ressources au repos : Réduction de la taille des installateurs DMG et App Store PKG via la migration WebDAV vers `webdavclient3` et la suppression de `google-genai` (Fixes #406), avec `LSMinimumSystemVersion 13.0` sur les PKG arm64 ; démarrage accéléré par chargement différé du worker de copie en flux et mise en cache des contrastes (Fixes #407) ; libération de la mémoire GPU vidéo, des pages d'allocateur et des cycles à la fermeture de la visionneuse (Fixes #408) et arrêt du processus `atbsys` lorsque aucune UI d'état n'est visible
+- Lecture audio F3 avec mini-barre et correctifs visionneuse/éditeur : L'appui sur `F3` sur un fichier audio l'ajoute en tête et lance la lecture tout en conservant la mini-barre en arrière-plan ; restauration de géométrie différée jusqu'à la construction de la fenêtre avec garde `changeEvent` ; réinitialisation de `QFileSystemWatcher` lorsque `kqueue` conserve d'anciens chemins et rétablissement de l'entrée Préférences dans le menu Configuration
+- Durcissement VFS et tests basés sur les propriétés : Conservation de la vérification `verify_ssl` WebDAV et montage des archives chaînées sur SMB ; ajout de tests par propriétés sur les correctifs passés, permettant de détecter et corriger cinq anomalies subtiles (Fixes #405)
 
 ## 3.1.0 (2026-12-02)
 

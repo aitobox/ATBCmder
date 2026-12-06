@@ -175,6 +175,7 @@ class ToolbarMixin:
             self.main_toolbar.layout().setContentsMargins(0, 0, 0, 0)
 
         self._position_toolbar_right_widgets()
+        self._sync_status_watch()
 
     def populate_middle_toolbar(self) -> None:
         if hasattr(self, 'middle_toolbar_bar'):
@@ -334,9 +335,14 @@ class ToolbarMixin:
         if not isinstance(checked, bool):
             checked = self.main_toolbar.isHidden()
         self.main_toolbar.setVisible(checked)
+        if not checked:
+            widget = getattr(self, "status_bar_widget", None)
+            if widget is not None:
+                widget.hide_popup()
         self._sync_cmd_actions_checked("cm_VisButtonbar", checked)
         self._cfg.set("ui", "toolbar_visible", checked)
         self._cfg.save()
+        self._sync_status_watch()
 
     def set_cmdline_visible(self, visible: bool) -> None:
         self.cmd_VisSemanticCommand(visible)

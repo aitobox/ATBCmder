@@ -450,9 +450,13 @@ class StatusBarWidget(QWidget):
         finally:
             menu.deleteLater()
 
-    def _on_hide_clicked(self) -> None:
-        if self._popup and self._popup.isVisible():
+    def hide_popup(self) -> None:
+        """Close companion floating status popup if currently open."""
+        if self._popup is not None and self._popup.isVisible():
             self._popup.close()
+
+    def _on_hide_clicked(self) -> None:
+        self.hide_popup()
         self.hide()
         self.hide_requested.emit()
 

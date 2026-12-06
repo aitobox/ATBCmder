@@ -593,3 +593,123 @@ def test_stop_all_cleans_up_build_process(qapp):
     assert bridge._build_process is None
     assert mock_proc in stopped_procs
 
+
+def test_status_watch_consumer_refcounting_and_stop_all(qapp, tmp_path):
+    """Verify acquire/release_status_watch ref-counts consumers and stop_all clears them."""
+    fake_bin = tmp_path / "atbsys"
+    fake_bin.touch(mode=0o755)
+    bridge = AtbSysBridge(binary_path=fake_bin)
+
+    spawned_procs = []
+
+    def fake_spawn() -> bool:
+        proc = MagicMock(spec=QProcess)
+        proc.state.return_value = QProcess.ProcessState.Running
+        bridge._status_process = proc
+        spawned_procs.append(proc)
+        return True
+
+    bridge._spawn_status_process = fake_spawn
+    bridge._stop_process = lambda p, **kw: None
+
+    # First consumer starts the process
+    assert bridge.acquire_status_watch("toolbar") is True
+    assert len(spawned_procs) == 1
+    assert bridge.is_status_watching() is True
+    assert bridge._status_watch_consumers == {"toolbar"}
+
+    # Second consumer reuses the already-running process without respawning
+    assert bridge.acquire_status_watch("panel") is True
+    assert len(spawned_procs) == 1
+    assert bridge._status_watch_consumers == {"toolbar", "panel"}
+
+    # Releasing first consumer keeps watching active for the second
+    bridge.release_status_watch("toolbar")
+    assert bridge.is_status_watching() is True
+    assert bridge._status_watch_consumers == {"panel"}
+
+    # Releasing last consumer stops the status process
+    bridge.release_status_watch("panel")
+    assert bridge.is_status_watching() is False
+    assert bridge._status_process is None
+    assert bridge._status_watch_consumers == set()
+
+    # stop_all clears active consumers and stops running watch
+    assert bridge.acquire_status_watch("toolbar") is True
+    bridge.stop_all()
+    assert bridge._status_watch_consumers == set()
+    assert bridge.is_status_watching() is False
+
+
+def test_status_watch_preserves_interval_and_manual_pause(qapp, tmp_path):
+    """Verify stop/acquire preserves interval and respects explicit user pause."""
+    fake_bin = tmp_path / "atbsys"
+    fake_bin.touch(mode=0o755)
+    bridge = AtbSysBridge(binary_path=fake_bin)
+
+    spawn_count = 0
+
+    def fake_spawn() -> bool:
+        nonlocal spawn_count
+        spawn_count += 1
+        proc = MagicMock(spec=QProcess)
+        proc.state.return_value = QProcess.ProcessState.Running
+        bridge._status_process = proc
+        return True
+
+    bridge._spawn_status_process = fake_spawn
+    bridge._stop_process = lambda p, **kw: None
+
+    # Custom interval is preserved across stop_status_watch -> acquire_status_watch
+    assert bridge.start_status_watch(5.0) is True
+    assert bridge.get_status_interval() == 5
+    bridge.stop_status_watch()
+    assert bridge.acquire_status_watch("toolbar") is True
+    assert bridge.get_status_interval() == 5
+    assert spawn_count == 2
+
+    # Explicit user pause (stop_status_watch while consumer already registered):
+    # re-acquiring the same consumer (e.g. toolbar relayout) must NOT override the pause
+    bridge.stop_status_watch()
+    assert bridge.acquire_status_watch("toolbar") is False
+    assert bridge.is_status_watching() is False
+    assert spawn_count == 2
+
+    # A new consumer (e.g. SystemStatusPanel) DOES start watching
+    assert bridge.acquire_status_watch("panel") is True
+    assert bridge.is_status_watching() is True
+    assert spawn_count == 3
+
+    # Releasing and re-acquiring the paused consumer starts watching again
+    bridge.release_status_watch("panel")
+    bridge.stop_status_watch()
+    bridge.release_status_watch("toolbar")
+    assert bridge.acquire_status_watch("toolbar") is True
+    assert bridge.is_status_watching() is True
+    assert spawn_count == 4
+
+
+def test_status_watch_failed_acquire_does_not_leak_consumer(qapp):
+    """Verify failed start_status_watch removes consumer so later retry succeeds."""
+    bridge = AtbSysBridge()
+    available = False
+
+    def fake_get_bin(auto_build: bool = False):
+        return Path("/tmp/fake-atbsys") if available else None
+
+    bridge.get_binary_path = fake_get_bin
+    bridge._spawn_status_process = lambda: (
+        setattr(bridge, "_status_process", MagicMock(spec=QProcess)) or True
+    )
+    bridge._stop_process = lambda p, **kw: None
+
+    assert bridge.acquire_status_watch("toolbar") is False
+    assert bridge._status_watch_consumers == set()
+
+    available = True
+    assert bridge.acquire_status_watch("toolbar") is True
+    assert bridge._status_watch_consumers == {"toolbar"}
+    assert bridge.is_status_watching() is True
+    bridge.stop_all()
+
+

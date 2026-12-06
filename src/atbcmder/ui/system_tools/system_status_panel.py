@@ -360,6 +360,8 @@ class SystemStatusPanel(QDialog):
         self._last_apps: list[RunningAppInfo] = []
         self._theme_connected: bool = False
         self._bridge_connected: bool = False
+        self._status_watch_consumer: str = f"status_panel:{id(self)}"
+        self._status_watch_acquired: bool = False
 
         self._build_ui()
         self._apply_theme_colors()
@@ -388,6 +390,9 @@ class SystemStatusPanel(QDialog):
         self._bridge.status_error.connect(self._on_status_error)
         self._bridge.status_unavailable.connect(self._on_status_unavailable)
         self._bridge_connected = True
+        from atbcmder.core.atbsys import bridge as atbsys_bridge_mod
+        if atbsys_bridge_mod.is_auto_status_watch_allowed():
+            self._status_watch_acquired = self._bridge.acquire_status_watch(self._status_watch_consumer)
         if self._history:
             self._render_snapshot(self._history[-1])
 
@@ -1527,7 +1532,9 @@ class SystemStatusPanel(QDialog):
         interval = getattr(self._bridge, "_status_interval_sec", 1.0)
         if not isinstance(interval, (int, float)) or interval <= 0:
             interval = 1.0
-        self._bridge.start_status_watch(interval)
+        started = self._bridge.start_status_watch(interval)
+        if started and self._bridge.is_status_watching():
+            self._status_watch_acquired = self._bridge.acquire_status_watch(self._status_watch_consumer)
 
     def retranslate_ui(self) -> None:
         """Update all user-facing strings on language switch."""
@@ -1625,6 +1632,9 @@ class SystemStatusPanel(QDialog):
                 (self._bridge.status_unavailable, self._on_status_unavailable),
             ):
                 safe_disconnect(sig, slot)
+        if self._status_watch_acquired:
+            self._status_watch_acquired = False
+            self._bridge.release_status_watch(self._status_watch_consumer)
         self._history.clear()
         self._last_apps.clear()
 

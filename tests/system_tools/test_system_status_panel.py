@@ -976,3 +976,120 @@ def test_storage_mount_column_never_collapses_in_a_narrow_card(qapp):
             panel.close()
     finally:
         ThemeManager.instance().apply("stylish", "system")
+
+
+def test_status_watch_lifecycle_with_toolbar_and_panel_visibility(qapp, monkeypatch, tmp_path):
+    """Verify atbsys status only runs when toolbar capsule or SystemStatusPanel is visible."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    from atbcmder.core.config import Config
+
+    bridge = AtbSysBridge.instance()
+    bridge.stop_all()
+
+    fake_bin = tmp_path / "atbsys"
+    fake_bin.touch(mode=0o755)
+    monkeypatch.setattr(bridge, "get_binary_path", lambda auto_build=False: fake_bin)
+    monkeypatch.setattr("atbcmder.core.atbsys.bridge.is_auto_status_watch_allowed", lambda: True)
+
+    spawn_calls = 0
+
+    def fake_spawn() -> bool:
+        nonlocal spawn_calls
+        spawn_calls += 1
+        proc = MagicMock()
+        bridge._status_process = proc
+        return True
+
+    monkeypatch.setattr(bridge, "_spawn_status_process", fake_spawn)
+    monkeypatch.setattr(bridge, "_stop_process", lambda proc, **kw: None)
+
+    cfg = Config()
+    prev_widget_vis = cfg.get("ui", "status_widget_visible", default=True)
+    prev_toolbar_vis = cfg.get("ui", "toolbar_visible", default=True)
+
+    try:
+        # 1. Starting with status_widget_visible=False must NOT spawn atbsys status
+        cfg.set("ui", "status_widget_visible", False)
+        cfg.set("ui", "toolbar_visible", True)
+        win_hidden_capsule = MainWindow()
+        win_hidden_capsule._skip_app_quit = True
+        try:
+            assert spawn_calls == 0
+            assert bridge.is_status_watching() is False
+
+            # Opening SystemStatusPanel starts it; closing stops it
+            panel = SystemStatusPanel(parent=win_hidden_capsule)
+            assert spawn_calls == 1
+            assert bridge.is_status_watching() is True
+            panel.close()
+            qapp.processEvents()
+            assert bridge.is_status_watching() is False
+        finally:
+            win_hidden_capsule.close()
+            qapp.processEvents()
+
+        # 2. Starting with toolbar_visible=False must NOT spawn atbsys status
+        cfg.set("ui", "status_widget_visible", True)
+        cfg.set("ui", "toolbar_visible", False)
+        win_hidden_tb = MainWindow()
+        win_hidden_tb._skip_app_quit = True
+        try:
+            assert spawn_calls == 1
+            assert bridge.is_status_watching() is False
+        finally:
+            win_hidden_tb.close()
+            qapp.processEvents()
+
+        # 3. Starting visible spawns status; toggling capsule & toolbar stops/restarts it
+        cfg.set("ui", "status_widget_visible", True)
+        cfg.set("ui", "toolbar_visible", True)
+        win = MainWindow()
+        win._skip_app_quit = True
+        try:
+            assert spawn_calls == 2
+            assert bridge.is_status_watching() is True
+
+            # Hide capsule -> stops atbsys status
+            win.set_status_widget_visible(False)
+            assert bridge.is_status_watching() is False
+
+            # Show capsule -> restarts atbsys status
+            win.set_status_widget_visible(True)
+            assert spawn_calls == 3
+            assert bridge.is_status_watching() is True
+
+            # Hide entire toolbar -> stops atbsys status
+            win.cmd_VisButtonbar(False)
+            assert bridge.is_status_watching() is False
+
+            # Show entire toolbar -> restarts atbsys status
+            win.cmd_VisButtonbar(True)
+            assert spawn_calls == 4
+            assert bridge.is_status_watching() is True
+
+            # Both toolbar capsule visible and SystemStatusPanel open:
+            # hiding capsule keeps status running until panel closes
+            panel = SystemStatusPanel(parent=win)
+            assert spawn_calls == 4  # reused existing watch
+            win.set_status_widget_visible(False)
+            assert bridge.is_status_watching() is True
+            panel.close()
+            qapp.processEvents()
+            assert bridge.is_status_watching() is False
+
+            # Re-show capsule, open panel, then close panel -> stays running for capsule
+            win.set_status_widget_visible(True)
+            assert spawn_calls == 5
+            panel2 = SystemStatusPanel(parent=win)
+            assert spawn_calls == 5
+            panel2.close()
+            qapp.processEvents()
+            assert bridge.is_status_watching() is True
+        finally:
+            win.close()
+            qapp.processEvents()
+    finally:
+        bridge.stop_all()
+        cfg.set("ui", "status_widget_visible", prev_widget_vis)
+        cfg.set("ui", "toolbar_visible", prev_toolbar_vis)
+

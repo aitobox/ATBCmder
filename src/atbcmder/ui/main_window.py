@@ -915,11 +915,11 @@ class MainWindow(
         from atbcmder.core.atbsys.bridge import AtbSysBridge
         self._atbsys_bridge = AtbSysBridge.instance()
         self._mole_bridge = self._atbsys_bridge  # compatibility alias
+        self._status_watch_consumer = f"toolbar:{id(self)}"
         self._atbsys_bridge.status_updated.connect(self.status_bar_widget.update_status)
         self.status_bar_widget.open_full_requested.connect(self._open_system_status_panel)
         self.status_bar_widget.hide_requested.connect(self._on_status_widget_hide_requested)
-        if "pytest" not in sys.modules and not os.environ.get("PYTEST_CURRENT_TEST"):
-            self._atbsys_bridge.start_status_watch()
+        self._sync_status_watch()
 
     def _init_operation_state(self) -> None:
         """Bookkeeping for running and backgrounded file operations."""

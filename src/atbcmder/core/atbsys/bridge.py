@@ -13,6 +13,7 @@ import json
 import logging
 import os
 from pathlib import Path
+import sys
 from typing import Optional
 import weakref
 
@@ -35,6 +36,11 @@ from atbcmder.core.atbsys.schemas import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+def is_auto_status_watch_allowed() -> bool:
+    """Skip automatic background status watch spawning during pytest runs."""
+    return "pytest" not in sys.modules and not os.environ.get("PYTEST_CURRENT_TEST")
 
 
 class AtbSysBridge(QObject):
@@ -102,6 +108,7 @@ class AtbSysBridge(QObject):
         self._status_process: QProcess | None = None
         self._status_buffer: str = ""
         self._status_watch_requested: bool = False
+        self._status_watch_consumers: set[str] = set()
         self._status_crash_retries: int = 0
         self._status_interval_sec: float = 1.0
         self._max_crash_retries: int = 3
@@ -224,7 +231,7 @@ class AtbSysBridge(QObject):
     # Status Watcher (Streaming ndjson)
     # -------------------------------------------------------------------------
 
-    def start_status_watch(self, interval_sec: float = 1.0) -> bool:
+    def start_status_watch(self, interval_sec: float | None = None) -> bool:
         """Start long-running status stream via QProcess."""
         bin_path = self.get_binary_path()
         if not bin_path:
@@ -234,9 +241,37 @@ class AtbSysBridge(QObject):
             return False
 
         self._status_watch_requested = True
-        self._status_interval_sec = max(0.1, float(interval_sec))
+        if interval_sec is not None:
+            self._status_interval_sec = max(0.1, float(interval_sec))
         self._status_crash_retries = 0
         return self._spawn_status_process()
+
+    def acquire_status_watch(self, consumer: str, interval_sec: float | None = None) -> bool:
+        """Register *consumer* as needing live status updates and ensure watching is active.
+
+        If *consumer* is already registered (e.g. during a toolbar re-layout after
+        a manual pause), this is a no-op so we neither respawn a healthy process
+        nor override an explicit user pause.
+        """
+        already_registered = consumer in self._status_watch_consumers
+        self._status_watch_consumers.add(consumer)
+        if self.is_status_watching():
+            if interval_sec is not None and max(0.1, float(interval_sec)) != self._status_interval_sec:
+                return self.start_status_watch(interval_sec)
+            return True
+        if already_registered:
+            return False
+        started = self.start_status_watch(interval_sec)
+        if not started:
+            self._status_watch_consumers.discard(consumer)
+        return started
+
+    def release_status_watch(self, consumer: str, wait_ms: int = 0) -> None:
+        """Unregister *consumer* and stop the status process when no consumers remain."""
+        removed = consumer in self._status_watch_consumers
+        self._status_watch_consumers.discard(consumer)
+        if not self._status_watch_consumers and (removed or self.is_status_watching()):
+            self.stop_status_watch(wait_ms=wait_ms)
 
     def stop_status_watch(self, wait_ms: int = 0) -> None:
         """Stop status watch process and disable crash recovery."""
@@ -1230,6 +1265,7 @@ class AtbSysBridge(QObject):
 
     def stop_all(self, wait_ms: int = 0) -> None:
         """Stop all running processes (status, analyze, clean, uninstall, build)."""
+        self._status_watch_consumers.clear()
         if wait_ms > 0:
             self.stop_status_watch(wait_ms=wait_ms)
             self.cancel_analyze(wait_ms=wait_ms)

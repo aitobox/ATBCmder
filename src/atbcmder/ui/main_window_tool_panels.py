@@ -26,6 +26,28 @@ class ToolPanelsMixin:
         """Open system status panel dialog."""
         self._open_system_status_panel()
 
+    def _toolbar_status_widget_active(self) -> bool:
+        """Return True when the toolbar status capsule is shown on a visible toolbar."""
+        if not getattr(self, "_status_widget_visible", True):
+            return False
+        toolbar = getattr(self, "main_toolbar", None)
+        if toolbar is not None and toolbar.isHidden():
+            return False
+        return True
+
+    def _sync_status_watch(self) -> None:
+        """Start or stop AtbSysBridge status streaming to match toolbar visibility."""
+        bridge = getattr(self, "_atbsys_bridge", None)
+        if bridge is None:
+            return
+        consumer = getattr(self, "_status_watch_consumer", f"toolbar:{id(self)}")
+        if self._toolbar_status_widget_active():
+            from atbcmder.core.atbsys import bridge as atbsys_bridge_mod
+            if atbsys_bridge_mod.is_auto_status_watch_allowed():
+                bridge.acquire_status_watch(consumer)
+        else:
+            bridge.release_status_watch(consumer)
+
     def set_status_widget_visible(self, visible: bool) -> None:
         """Set visibility of System Status capsule widget in toolbar."""
         self._status_widget_visible = bool(visible)
@@ -35,7 +57,13 @@ class ToolPanelsMixin:
             action.setChecked(self._status_widget_visible)
             action.blockSignals(signals_blocked)
         self._cfg.set("ui", "status_widget_visible", self._status_widget_visible)
+        self._cfg.save()
+        if not self._status_widget_visible:
+            widget = getattr(self, "status_bar_widget", None)
+            if widget is not None:
+                widget.hide_popup()
         self._position_toolbar_right_widgets()
+        self._sync_status_watch()
 
     def cmd_VisSystemStatus(self) -> None:
         """Toggle visibility of System Status capsule widget in toolbar."""

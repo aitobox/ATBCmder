@@ -392,6 +392,7 @@ def generate_workflow_yaml(
             "        run: ./scripts/ci/package_store_pkg.sh build/unpacked/arm64/ATBCmder.app arm64",
             "        env:",
             "          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}",
+            '          MACOSX_DEPLOYMENT_TARGET: "13.0"',
             "          RELEASE_TAG: ${{ inputs.release_tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || '' }}",
             "          MAC_PROVISION_PROFILE_BASE64: ${{ secrets.MAC_PROVISION_PROFILE_BASE64 }}",
             "",
@@ -399,6 +400,7 @@ def generate_workflow_yaml(
             "        run: ./scripts/ci/package_store_pkg.sh build/universal/ATBCmder.app universal",
             "        env:",
             "          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}",
+            '          MACOSX_DEPLOYMENT_TARGET: "12.0"',
             "          RELEASE_TAG: ${{ inputs.release_tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || '' }}",
             "          MAC_PROVISION_PROFILE_BASE64: ${{ secrets.MAC_PROVISION_PROFILE_BASE64 }}",
         ])

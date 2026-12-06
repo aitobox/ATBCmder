@@ -126,3 +126,69 @@ def test_store_signing_failure_stops_before_productbuild(universal_bridge: Path,
     assert result.returncode != 0, result.stdout
     assert "intentional-signature-failure" in result.stderr
     assert not marker.exists(), "signature errors must not produce a distributable package"
+
+
+@pytest.mark.parametrize(("pkg_suffix", "expected_minos"), [("arm64", "13.0"), ("universal", "12.0")])
+def test_store_pkg_honors_per_target_minimum_system_version(
+    universal_bridge: Path,
+    tmp_path: Path,
+    pkg_suffix: str,
+    expected_minos: str,
+) -> None:
+    import os
+
+    project = tmp_path / f"checkout-{pkg_suffix}"
+    ci = project / "scripts/ci"
+    ci.mkdir(parents=True)
+    for relative in ("ci/package_store_pkg.sh", "build_atbsys_bridge.py", "package_metadata.py", "patch_itms_services.py"):
+        shutil.copy2(ROOT / "scripts" / relative, project / "scripts" / relative)
+    (project / "pyproject.toml").write_text('[project]\nversion = "9.8.7"\n', encoding="utf-8")
+
+    app = project / "build/ATBCmder.app"
+    macos = app / "Contents/MacOS"
+    macos.mkdir(parents=True)
+    bridge_dest = macos / "atbsys"
+    if pkg_suffix == "universal":
+        shutil.copy2(universal_bridge, bridge_dest)
+    else:
+        subprocess.run(
+            ["/usr/bin/lipo", str(universal_bridge), "-thin", pkg_suffix, "-output", str(bridge_dest)],
+            check=True,
+            capture_output=True,
+        )
+    (app / "Contents/Info.plist").write_bytes(plistlib.dumps({"CFBundleShortVersionString": "9.8.7"}))
+
+    fake_tools = project / "tools"
+    fake_tools.mkdir()
+    commands = {
+        "security": "#!/bin/sh\nexit 0\n",
+        "codesign": "#!/bin/sh\nexit 0\n",
+        "productbuild": '#!/bin/sh\nfor last do :; done\nmkdir -p "$(dirname "$last")"\ntouch "$last"\n',
+        "pkgutil": "#!/bin/sh\nexit 0\n",
+    }
+    for name, content in commands.items():
+        command = fake_tools / name
+        command.write_text(content, encoding="utf-8")
+        command.chmod(0o755)
+
+    result = subprocess.run(
+        ["/bin/bash", str(ci / "package_store_pkg.sh"), str(app), pkg_suffix],
+        cwd=project,
+        env={
+            **os.environ,
+            "PATH": str(fake_tools) + os.pathsep + os.environ["PATH"],
+            "PYTHON_BIN": sys.executable,
+            "RELEASE_TAG": "",
+            "BUILD_NUMBER": "1",
+            "MACOSX_DEPLOYMENT_TARGET": expected_minos,
+            "MAC_PROVISION_PROFILE_BASE64": "",
+        },
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert f"MinOS:          {expected_minos}" in result.stdout
+    info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
+    assert info["LSMinimumSystemVersion"] == expected_minos
+    assert (project / f"build/dist/ATBCmder-9.8.7-{pkg_suffix}.pkg").is_file()

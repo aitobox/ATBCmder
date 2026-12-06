@@ -101,8 +101,8 @@ The GitHub Actions workflow (`.github/workflows/release.yml`) will automatically
    - Attach all 4 artifacts:
      - `ATBCmder-<version>-arm64.dmg` (Direct distribution for Apple Silicon)
      - `ATBCmder-<version>-x86_64.dmg` (Direct distribution for Intel)
-     - `ATBCmder-<version>-arm64.pkg` (Mac App Store Apple Silicon PKG)
-     - `ATBCmder-<version>-universal.pkg` (Mac App Store Dual-Architecture PKG)
+     - `ATBCmder-<version>-arm64.pkg` (Mac App Store Apple Silicon PKG, `LSMinimumSystemVersion` 13.0)
+     - `ATBCmder-<version>-universal.pkg` (Mac App Store Dual-Architecture PKG, `LSMinimumSystemVersion` 12.0)
 
 ### Required GitHub Secrets:
 - `MAC_CERTS_P12_BASE64`: Base64-encoded `.p12` file containing Developer ID Application, 3rd Party Mac Developer Application, and 3rd Party Mac Developer Installer.

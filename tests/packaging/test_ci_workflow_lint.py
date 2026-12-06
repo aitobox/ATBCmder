@@ -51,6 +51,27 @@ def test_release_workflow_syntax():
     assert "nuitka==4.2.2" in workflow_text
     assert "rm -rf build/" in workflow_text
 
+
+def test_release_workflow_pkg_minimum_system_versions():
+    with open(WORKFLOW_PATH, "r", encoding="utf-8") as f:
+        data = yaml.safe_load(f)
+
+    jobs = data["jobs"]
+    compile_step = next(
+        s for s in jobs["build-matrix"]["steps"]
+        if str(s.get("name", "")).startswith("Compile and Package Target")
+    )
+    assert compile_step["env"]["MACOSX_DEPLOYMENT_TARGET"] == "12.0"
+
+    pkg_steps = jobs["build-universal-pkg"]["steps"]
+    step_names = [s.get("name", "") for s in pkg_steps]
+    merge_idx = step_names.index("Lipo Merge into Universal 2 App Bundle")
+    arm_pkg_idx = step_names.index("Package and Sign ARM64 Mac App Store PKG")
+    uni_pkg_idx = step_names.index("Package and Sign Universal Mac App Store PKG")
+    assert merge_idx < arm_pkg_idx
+    assert pkg_steps[arm_pkg_idx]["env"]["MACOSX_DEPLOYMENT_TARGET"] == "13.0"
+    assert pkg_steps[uni_pkg_idx]["env"]["MACOSX_DEPLOYMENT_TARGET"] == "12.0"
+
 def test_testx86_workflow_syntax():
     testx86_path = os.path.abspath(".github/workflows/testx86.yml")
     assert os.path.exists(testx86_path), f"Workflow not found at {testx86_path}"

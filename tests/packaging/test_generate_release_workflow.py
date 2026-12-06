@@ -64,6 +64,18 @@ def test_generate_workflow_arm_runner_customization():
     assert matrix[0]["os"] == ["self-hosted", "macOS", "ARM64"]
     assert data["on"]["workflow_dispatch"]["inputs"]["arm_runner"]["default"] == "self-hosted"
 
+def test_generated_workflow_sets_per_target_pkg_deployment_targets():
+    yaml_str = generate_workflow_yaml(arch="both", package_type="both", create_release=True)
+    data = yaml.safe_load(yaml_str)
+    pkg_steps = data["jobs"]["build-universal-pkg"]["steps"]
+    arm_step = next(s for s in pkg_steps if s.get("name") == "Package and Sign ARM64 Mac App Store PKG")
+    uni_step = next(s for s in pkg_steps if s.get("name") == "Package and Sign Universal Mac App Store PKG")
+    assert arm_step["env"]["MACOSX_DEPLOYMENT_TARGET"] == "13.0"
+    assert uni_step["env"]["MACOSX_DEPLOYMENT_TARGET"] == "12.0"
+    with open(".github/workflows/release.yml", "r", encoding="utf-8") as f:
+        assert yaml_str == f.read()
+
+
 def test_cli_invocation():
     with tempfile.NamedTemporaryFile(suffix=".yml", delete=False) as tf:
         out_path = tf.name

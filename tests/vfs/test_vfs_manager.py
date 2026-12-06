@@ -2,7 +2,10 @@
 Unit tests for VFSManager.
 """
 
+import sys
 from unittest.mock import patch, MagicMock
+
+import fsspec
 import pytest
 from fsspec.implementations.local import LocalFileSystem
 from atbcmder.vfs.vfs_manager import VFSManager
@@ -83,19 +86,50 @@ def test_vfs_smb_and_webdav_url_parsing():
     assert parsed_dav["port"] == 5244
     assert parsed_dav["clean_path"] == "/dav/kuake/Videos/"
     assert parsed_dav["cache_key"] == "webdav://admin@192.168.100.112:5244"
-    assert parsed_dav["fs_kwargs"]["base_url"] == "http://192.168.100.112:5244/"
-    assert parsed_dav["fs_kwargs"]["trust_env"] is False
+    assert parsed_dav["fs_kwargs"]["host"] == "192.168.100.112"
+    assert parsed_dav["fs_kwargs"]["port"] == 5244
+    assert parsed_dav["fs_kwargs"]["secure"] is False
 
 
-def test_webdav_fsspec_instantiation():
+def _fake_webdav3(listing: list[dict]) -> MagicMock:
+    """A stand-in for the webdav3.client module whose Client lists *listing*."""
+    client = MagicMock()
+    client.list.return_value = listing
+    return MagicMock(Client=MagicMock(return_value=client))
+
+
+def _without_webdav4(fake_webdav3: MagicMock) -> dict:
+    """sys.modules overrides matching the packaged app: webdavclient3 only."""
+    return {"webdav4": None, "webdav4.fsspec": None, "webdav3": fake_webdav3, "webdav3.client": fake_webdav3}
+
+
+def test_webdav_get_fs_lists_without_webdav4():
     mgr = VFSManager.get_instance()
-    webdav_url = "vfs://webdav://admin@192.168.100.112:5244/dav/kuake/Videos/"
-    mock_fs = MagicMock()
-    with patch("fsspec.filesystem", return_value=mock_fs) as mock_fsspec:
-        fs, clean_path = mgr.get_fs(webdav_url)
-        assert fs is mock_fs
-        assert clean_path == "/dav/kuake/Videos/"
-        mock_fsspec.assert_called_once_with("webdav", base_url="http://192.168.100.112:5244/", auth=("admin", ""), trust_env=False)
+    fake = _fake_webdav3([
+        {"path": "/dav/Videos/", "isdir": True, "name": "Videos"},
+        {"path": "/dav/Videos/a.mp4", "isdir": False, "name": "a.mp4", "size": "5"},
+    ])
+    with patch.dict(sys.modules, _without_webdav4(fake)):
+        fs, clean_path = mgr.get_fs("vfs://webdav://admin@192.168.100.112:5244/dav/Videos/")
+        names = fs.ls(clean_path, detail=False)
+
+    assert clean_path == "/dav/Videos/"
+    assert names == ["/dav/Videos/a.mp4"]
+    options = fake.Client.call_args.args[0]
+    assert options["webdav_hostname"] == "http://192.168.100.112:5244"
+    assert options["webdav_login"] == "admin"
+
+
+def test_webdav_archive_target_opens_without_webdav4():
+    # 7z/RAR archives on a WebDAV server build their target this way.
+    mgr = VFSManager.get_instance()
+    parsed = mgr.parse_url("vfs://webdavs://admin@nas.example:8443/files")
+    fake = _fake_webdav3([])
+    with patch.dict(sys.modules, _without_webdav4(fake)):
+        target = fsspec.filesystem(parsed["scheme"], skip_instance_cache=True, **parsed["fs_kwargs"])
+        assert target.ls("/files", detail=False) == []
+
+    assert fake.Client.call_args.args[0]["webdav_hostname"] == "https://nas.example:8443"
 
 
 

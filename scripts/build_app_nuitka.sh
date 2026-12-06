@@ -65,7 +65,6 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --include-package-data=docx \
     --include-package-data=pptx \
     --include-package=fsspec \
-    --include-package=smbprotocol \
     --include-package=paramiko \
     --include-package=webdav3 \
     --include-package=dropbox \
@@ -110,6 +109,9 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --nofollow-import-to=cv2 \
     --nofollow-import-to=invoke \
     --nofollow-import-to=jinja2 \
+    --nofollow-import-to=smbclient \
+    --nofollow-import-to=smbprotocol \
+    --nofollow-import-to=spnego \
     --output-dir="$OUTPUT_DIR" \
     --assume-yes-for-downloads \
     "$ENTRY_POINT"
@@ -131,13 +133,7 @@ fi
 /usr/bin/plutil -replace LSMinimumSystemVersion -string "$MACOSX_DEPLOYMENT_TARGET" "$APP_BUNDLE/Contents/Info.plist"
 
 # Clean redundant non-runtime assets from bundle
-echo "🧹 Pruning unnecessary files and unused assets from app bundle..."
-find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
-find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
-find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
-find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
-find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
-rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
+bash "$PROJECT_ROOT/scripts/prune_bundle.sh" "$APP_BUNDLE"
 
 # Build and inject atbsys bridge
 echo "🔨 Building and injecting atbsys bridge..."

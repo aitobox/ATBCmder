@@ -82,7 +82,7 @@ TMP_DIR=$(mktemp -d)
 cp -a "$APP_PATH" "$TMP_DIR/"
 ln -s /Applications "$TMP_DIR/Applications"
 
-hdiutil create -volname "$APP_NAME" -srcfolder "$TMP_DIR" -ov -format UDZO "$DMG_PATH"
+hdiutil create -volname "$APP_NAME" -srcfolder "$TMP_DIR" -ov -format ULMO "$DMG_PATH"
 rm -rf "$TMP_DIR"
 
 echo "Successfully packaged for Direct Distribution: $DMG_PATH"

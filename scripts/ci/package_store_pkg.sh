@@ -211,7 +211,7 @@ mkdir -p "$DIST_DIR"
 PKG_PATH="${DIST_DIR}/ATBCmder-${APP_VERSION}-${PKG_SUFFIX}.pkg"
 
 echo "📦 Generating signed PKG: $PKG_PATH"
-productbuild --component "$APP_BUNDLE" /Applications --sign "$INSTALL_CERT_NAME" "$PKG_PATH"
+productbuild --component-compression auto --component "$APP_BUNDLE" /Applications --sign "$INSTALL_CERT_NAME" "$PKG_PATH"
 
 if [ -f "$PKG_PATH" ]; then
     pkgutil --check-signature "$PKG_PATH"

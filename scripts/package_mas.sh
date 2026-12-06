@@ -62,6 +62,6 @@ fi
 codesign --force --sign "$APP_CERT" --options runtime --entitlements "$ENTITLEMENTS" "$APP_PATH"
 
 echo "Building installer package..."
-productbuild --component "$APP_PATH" /Applications --sign "$INSTALLER_CERT" "$PKG_PATH"
+productbuild --component-compression auto --component "$APP_PATH" /Applications --sign "$INSTALLER_CERT" "$PKG_PATH"
 
 echo "Successfully packaged for Mac App Store: $PKG_PATH"

@@ -4,6 +4,8 @@ from __future__ import annotations
 import importlib
 
 import pytest
+from hypothesis import example, given, settings
+from hypothesis import strategies as st
 
 
 def api():
@@ -55,3 +57,38 @@ def test_native_secondary_text_is_readable_on_chrome_and_content():
     tokens = resolve_tokens(AppearanceState(system_colors={"window": "#ECECEC", "surface": "#FFFFFF", "secondary": "#767676"}))
     assert contrast_ratio(tokens.secondary, tokens.window) >= 4.5
     assert contrast_ratio(tokens.secondary, tokens.surface) >= 4.5
+
+
+def _reference_ensure_contrast(color: str, against: str, minimum: float) -> str:
+    """The original brute-force search, kept as the oracle for the faster one."""
+    import colorsys
+
+    module = api()
+    rgb = module._rgb(color)
+    if module.contrast_ratio(color, against) >= minimum:
+        return color.upper()
+    hue, lightness, saturation = colorsys.rgb_to_hls(*rgb)
+    candidates = []
+    for step in range(256):
+        value = step / 255
+        adjusted = "#" + "".join(f"{round(v * 255):02X}" for v in colorsys.hls_to_rgb(hue, value, saturation))
+        if module.contrast_ratio(adjusted, against) >= minimum:
+            candidates.append((abs(value - lightness), adjusted))
+    if candidates:
+        return min(candidates)[1]
+    return max(("#000000", "#FFFFFF"), key=lambda c: module.contrast_ratio(c, against))
+
+
+hex_color = st.integers(0, 0xFFFFFF).map(lambda n: f"#{n:06x}")
+
+
+@settings(max_examples=400, deadline=None)
+@given(color=hex_color, against=hex_color, minimum=st.sampled_from([1.0, 3.0, 4.5, 7.0, 21.0]))
+@example(color="#0a84ff", against="#ffffff", minimum=4.5)
+@example(color="#808080", against="#808080", minimum=21.0)
+def test_ensure_contrast_matches_the_exhaustive_search(color: str, against: str, minimum: float) -> None:
+    """Same answer as the brute-force search it replaced, and legible whenever any lightness is."""
+    module = api()
+    result = module.ensure_contrast(color, against, minimum)
+    assert result == _reference_ensure_contrast(color, against, minimum)
+    assert result == result.upper()

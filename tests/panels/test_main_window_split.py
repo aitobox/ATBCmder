@@ -22,7 +22,7 @@ from atbcmder.ui import main_window, main_window_hotkeys, main_window_support
 PATCHED_NAMES = (
     "VFSSessionCache", "ArchiveDialog", "configured_ai_providers", "DiffViewerDialog",
     "UniversalViewerDialog", "EditorDialog", "ExportConfigDialog", "vfs_temp_dir",
-    "StreamCopyWorker", "SemanticSearchWorker", "QMenu", "FileOpProgressDialog", "CopyDialog",
+    "SemanticSearchWorker", "QMenu", "FileOpProgressDialog", "CopyDialog",
 )
 
 MIXIN_MODULES = sorted(

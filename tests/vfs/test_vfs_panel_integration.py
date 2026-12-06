@@ -82,7 +82,7 @@ def test_main_window_execute_copy_move_uses_stream_copy_worker(tmp_path):
         src = "vfs://sftp://user@host/remote/file.txt"
         dest = str(tmp_path)
 
-        with patch("atbcmder.ui.main_window.StreamCopyWorker") as mock_worker_cls:
+        with patch("atbcmder.core.stream_copy_worker.StreamCopyWorker") as mock_worker_cls:
             mock_worker = MagicMock()
             mock_worker_cls.return_value = mock_worker
 

@@ -12,6 +12,8 @@ import itertools
 import os
 
 import pytest
+from hypothesis import example, given, settings
+from hypothesis import strategies as st
 
 from atbcmder.core.fs_entry import COL_IDX, FileEntry, _fold_accents
 from atbcmder.core.fs_model import FileSystemModel, _make_sort_key
@@ -152,3 +154,24 @@ def test_sort_order_matches_original_key(col: int) -> None:
         expected = [e.name for e in sorted(corpus, key=_legacy_key(*args), reverse=reverse)]
         actual = [e.name for e in sorted(corpus, key=_make_sort_key(*args), reverse=reverse)]
         assert actual == expected, args
+
+
+# Any name a file can have: no NUL (the string key's separator) and no "/".
+_file_names = st.text(st.characters(blacklist_categories=("Cs",), blacklist_characters="\0/"), min_size=1, max_size=12)
+
+
+@settings(max_examples=300, deadline=None)
+@given(
+    entries=st.lists(st.tuples(_file_names, st.booleans()), max_size=40),
+    reverse=st.booleans(),
+    folder_mode=st.sampled_from(["folders_first", "files_first", "mixed"]),
+)
+@example(entries=[("a", False), ("a\x01", False), ("A", True), ("á", False), ("", False)][:4],
+         reverse=False, folder_mode="folders_first")
+def test_default_name_sort_matches_original_key_for_any_names(entries, reverse, folder_mode) -> None:
+    """The default name sort uses one string per entry; it must order exactly as the tuple key."""
+    corpus = [FileEntry.virtual(name, is_dir=is_dir, path=f"/x/{i}") for i, (name, is_dir) in enumerate(entries)]
+    args = (COL_IDX["name"], reverse, folder_mode, False, False, False, {})
+    expected = [id(e) for e in sorted(corpus, key=_legacy_key(*args), reverse=reverse)]
+    actual = [id(e) for e in sorted(corpus, key=_make_sort_key(*args), reverse=reverse)]
+    assert actual == expected

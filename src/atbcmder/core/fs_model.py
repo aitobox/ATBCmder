@@ -2866,7 +2866,7 @@ def _make_sort_key(
     sort_case: bool,
     sort_special: bool,
     color_tag_cache: dict,
-) -> Callable[[FileEntry], tuple]:
+) -> Callable[[FileEntry], tuple | str]:
     """Build the per-entry sort key for one sort call.
 
     Every choice that depends only on the column and the sort settings is made
@@ -2921,6 +2921,18 @@ def _make_sort_key(
             return (name_key(primary_text(e)), name_key(e.name), e.name)
 
     if col == COL_IDX["name"]:
+        if not sort_special and not sort_natural and not sort_case:
+            # The default sort, run on every listing: one string per entry, since
+            # list.sort compares strings about twice as fast as tuples. NUL cannot
+            # occur in a file name, so as a separator it orders the parts as the
+            # tuple did; the one-character prefix is the type group.
+            dir_prefix, file_prefix = chr(dir_group + 1), chr(file_group + 1)
+
+            def name_string_key(e: FileEntry) -> str:
+                name = e.name
+                return ((dir_prefix if e.is_dir else file_prefix) + _fold_accents(e.pinyin_full).lower()
+                        + "\0" + name.lower() + "\0" + name)
+            return name_string_key
         return lambda e: (dir_group if e.is_dir else file_group, *names(e))
     if col == COL_IDX["ext"]:
         def ext_key(e: FileEntry) -> tuple:

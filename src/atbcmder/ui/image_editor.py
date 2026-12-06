@@ -1123,7 +1123,6 @@ class ImageEditorDialog(QMainWindow):
         self.filename = os.path.basename(filepath)
         self.setWindowTitle(tr("Image Editor") + " - " + self.filename)
         self.resize(1000, 700)
-        restored_geom = restore_window_geometry(self, "image_editor")
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self._closing = False
         self._clamped_on_show = False
@@ -1214,7 +1213,7 @@ class ImageEditorDialog(QMainWindow):
         self._init_tool_strip(right_panel, right_layout)
         main_layout.addWidget(right_panel)
 
-        if not restored_geom:
+        if not restore_window_geometry(self, "image_editor"):
             clamp_window_to_screen(self)
 
         self.tools_stack.currentChanged.connect(self._on_tool_panel_changed)
@@ -1268,8 +1267,10 @@ class ImageEditorDialog(QMainWindow):
         self.canvas.set_tool(ToolType.NONE)
 
     def _on_theme_changed(self, _theme: str | None = None) -> None:
-        self.canvas.scene.apply_theme()
-        self.canvas.viewport().update()
+        canvas = getattr(self, "canvas", None)
+        if canvas is not None:
+            canvas.scene.apply_theme()
+            canvas.viewport().update()
 
     def _get_icon(self, icon_name: str) -> QIcon:
         stem = icon_name[:-4] if icon_name.endswith(".png") else icon_name

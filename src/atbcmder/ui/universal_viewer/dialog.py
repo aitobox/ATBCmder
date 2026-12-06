@@ -101,8 +101,6 @@ class UniversalViewerDialog(QMainWindow):
         self._panel_actions: list[QAction] = []
 
         self.resize(800, 600)
-        if not restore_window_geometry(self, GEOMETRY_SECTION):
-            clamp_window_to_screen(self)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         # Central widget + layout
@@ -122,6 +120,12 @@ class UniversalViewerDialog(QMainWindow):
         self._update_title()
         self._update_nav_actions()
         self._setup_shortcuts()
+
+        # Restore saved geometry after chrome construction so synchronous
+        # WindowStateChange events (e.g. maximized state) see a complete window.
+        if not restore_window_geometry(self, GEOMETRY_SECTION):
+            clamp_window_to_screen(self)
+
         self._load_file()
 
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
@@ -667,7 +671,9 @@ class UniversalViewerDialog(QMainWindow):
     def changeEvent(self, event: QEvent) -> None:
         super().changeEvent(event)
         if event.type() == QEvent.Type.WindowStateChange and not self.isFullScreen():
-            self.toolbar.show()
+            toolbar = getattr(self, "toolbar", None)
+            if toolbar is not None:
+                toolbar.show()
 
     def showEvent(self, event) -> None:
         """Trigger file loading when the window is shown if not yet loaded."""

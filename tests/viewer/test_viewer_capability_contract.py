@@ -221,6 +221,37 @@ def test_window_geometry_persists_between_viewers(tmp_path, qtbot):
     second.close()
 
 
+def test_window_geometry_restores_maximized_state_without_crash(tmp_path, qtbot):
+    from PySide6.QtCore import QEvent, Qt
+    from PySide6.QtWidgets import QMainWindow
+    from atbcmder.core.config import Config
+    from atbcmder.ui.universal_viewer.dialog import GEOMETRY_SECTION
+    from atbcmder.ui.window_geometry import GEOMETRY_KEY, save_window_geometry
+
+    f = tmp_path / "a.txt"
+    f.write_text("x")
+
+    cfg = Config()
+    previous = cfg.get(GEOMETRY_SECTION, GEOMETRY_KEY, default="")
+    seed = QMainWindow()
+    qtbot.addWidget(seed)
+    seed.setWindowState(Qt.WindowState.WindowMaximized)
+    save_window_geometry(seed, GEOMETRY_SECTION)
+    try:
+        dlg = UniversalViewerDialog(str(f))
+        qtbot.addWidget(dlg)
+        assert dlg.isMaximized()
+        assert not dlg.isVisible()
+        assert dlg.toolbar is not None
+
+        # Defensive guard: WindowStateChange before toolbar exists must not crash.
+        del dlg.toolbar
+        dlg.changeEvent(QEvent(QEvent.Type.WindowStateChange))
+        dlg.close()
+    finally:
+        cfg.set(GEOMETRY_SECTION, GEOMETRY_KEY, previous)
+
+
 def test_close_window_action_uses_standard_close_key(tmp_path, qtbot):
     from PySide6.QtGui import QKeySequence
     f = tmp_path / "a.txt"

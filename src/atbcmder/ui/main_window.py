@@ -41,7 +41,6 @@ from ..core.session_manager import SessionManager
 from ..core.file_ops import (
     DeleteWorker, VFSDeleteWorker, WipeWorker
 )
-from ..core.stream_copy_worker import StreamCopyWorker
 from ..core.cmd_registry import get_registry
 from ..core.hotkeys import HotkeyManager
 from ..core.toolbar_manager import ToolbarManager, ToolbarItem
@@ -2716,6 +2715,8 @@ class MainWindow(
                 worker_kwargs["rename_to"] = rename_to
             if dest_may_be_file:
                 worker_kwargs["dest_may_be_file"] = True
+            # Imported here: it loads fsspec and every archive driver, which startup never needs.
+            from ..core.stream_copy_worker import StreamCopyWorker
             worker = StreamCopyWorker(sources, dest_dir, is_move=move, options=opts, **worker_kwargs)
         else:
             from ..core.transfer_dispatcher import TransferDispatcher

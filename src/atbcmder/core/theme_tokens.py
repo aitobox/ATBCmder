@@ -4,6 +4,7 @@ from __future__ import annotations
 import colorsys
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from types import MappingProxyType
 from typing import Mapping
 
@@ -14,30 +15,39 @@ def _rgb(color: str) -> tuple[float, float, float]:
     return tuple(int(color[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 
-def contrast_ratio(foreground: str, background: str) -> float:
-    """Return the WCAG sRGB luminance contrast of two opaque colors."""
-    def luminance(color: str) -> float:
-        values = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in _rgb(color)]
-        return sum(v * w for v, w in zip(values, (.2126, .7152, .0722), strict=True))
-    low, high = sorted((luminance(foreground), luminance(background)))
+def _luminance(rgb: tuple[float, ...]) -> float:
+    values = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
+    return sum(v * w for v, w in zip(values, (.2126, .7152, .0722), strict=True))
+
+
+def _ratio(a: float, b: float) -> float:
+    low, high = sorted((a, b))
     return (high + .05) / (low + .05)
 
 
+def contrast_ratio(foreground: str, background: str) -> float:
+    """Return the WCAG sRGB luminance contrast of two opaque colors."""
+    return _ratio(_luminance(_rgb(foreground)), _luminance(_rgb(background)))
+
+
+@lru_cache(maxsize=1024)
 def ensure_contrast(color: str, against: str, minimum: float = 4.5) -> str:
     """Keep hue and saturation, choosing the closest legible lightness."""
     rgb = _rgb(color)
-    _rgb(against)
-    if contrast_ratio(color, against) >= minimum:
+    against_luminance = _luminance(_rgb(against))
+    if _ratio(_luminance(rgb), against_luminance) >= minimum:
         return color.upper()
     hue, lightness, saturation = colorsys.rgb_to_hls(*rgb)
-    candidates: list[tuple[float, str]] = []
+    best: tuple[float, str] | None = None
     for step in range(256):
         value = step / 255
-        adjusted = "#" + "".join(f"{round(v * 255):02X}" for v in colorsys.hls_to_rgb(hue, value, saturation))
-        if contrast_ratio(adjusted, against) >= minimum:
-            candidates.append((abs(value - lightness), adjusted))
-    if candidates:
-        return min(candidates)[1]
+        channels = [round(v * 255) for v in colorsys.hls_to_rgb(hue, value, saturation)]
+        if _ratio(_luminance(tuple(c / 255 for c in channels)), against_luminance) >= minimum:
+            candidate = (abs(value - lightness), "#" + "".join(f"{c:02X}" for c in channels))
+            if best is None or candidate < best:
+                best = candidate
+    if best is not None:
+        return best[1]
     return max(("#000000", "#FFFFFF"), key=lambda c: contrast_ratio(c, against))
 
 

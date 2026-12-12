@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import threading
 from unittest.mock import patch
 
 import pytest
@@ -68,7 +70,18 @@ def test_showing_tab_restarts_timer_and_polls_async_once(polling_model):
 
 def test_catch_up_poll_runs_on_worker_thread(polling_model):
     """The catch-up path starts AttrPollWorker; it never scans the dir on the GUI thread."""
+    real_scandir = os.scandir
+    gui_scans: list[str] = []
+
+    def scandir_off_gui_thread(path=".", *args, **kwargs):
+        # The patch is process-global, so the worker may hit it too: let it scan.
+        if threading.current_thread() is threading.main_thread():
+            gui_scans.append(str(path))
+            raise AssertionError("sync scan")
+        return real_scandir(path, *args, **kwargs)
+
     polling_model.set_results_visible(False)
-    with patch("atbcmder.core.fs_model.os.scandir", side_effect=AssertionError("sync scan")):
+    with patch("atbcmder.core.fs_model.os.scandir", side_effect=scandir_off_gui_thread):
         polling_model.set_results_visible(True)
+    assert gui_scans == []
     assert polling_model._attr_poll_worker is not None

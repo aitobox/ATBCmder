@@ -212,6 +212,10 @@ class InteractiveImageView(QGraphicsView):
         self._flip_h: bool = False
         self._flip_v: bool = False
         self._eyedropper_active: bool = False
+        # Zoom the user picked (Fit, 1:1, wheel, pinch, +/-). It is reapplied to every
+        # image loaded afterwards, until the viewer closes or the user resets the zoom.
+        self._sticky_fit: bool = False
+        self._sticky_zoom: Optional[float] = None
 
         self.apply_viewer_settings()
 
@@ -299,7 +303,17 @@ class InteractiveImageView(QGraphicsView):
         vw = self.viewport().width()
         vh = self.viewport().height()
 
+        if pw > 0 and ph > 0 and self._sticky_zoom is not None:
+            self._fit_mode = False
+            self._apply_transform(self._sticky_zoom)
+            self.centerOn(rect.center() if self._image_center else rect.topLeft())
+            return
+
         if pw <= 0 or ph <= 0 or vw <= 0 or vh <= 0:
+            return
+
+        if self._sticky_fit:
+            self.fit_to_window()
             return
 
         if self._image_stretch:
@@ -437,13 +451,50 @@ class InteractiveImageView(QGraphicsView):
             new_scene_pos = self.mapToScene(anchor_pos.toPoint())
             delta = new_scene_pos - old_scene_pos
             self.translate(delta.x(), delta.y())
+        self._remember_zoom()
         return new_zoom
 
     def set_zoom(self, zoom: float) -> float:
         if not self.has_image():
             return self._zoom_factor
         self._fit_mode = False
-        return self._apply_transform(zoom)
+        new_zoom = self._apply_transform(zoom)
+        self._remember_zoom()
+        return new_zoom
+
+    def _remember_zoom(self) -> None:
+        self._sticky_fit = False
+        self._sticky_zoom = self._zoom_factor
+
+    def user_fit_to_window(self) -> None:
+        """Fit the current image and keep fitting the images loaded after it."""
+        if not self.has_image():
+            return
+        self.fit_to_window()
+        self._sticky_fit = True
+        self._sticky_zoom = None
+
+    def user_zoom_1_to_1(self) -> None:
+        """Show the current image at 1:1 and keep that scale for the images loaded after it."""
+        if not self.has_image():
+            return
+        self.zoom_1_to_1()
+        self._remember_zoom()
+
+    def zoom_choice(self) -> tuple[bool, Optional[float]]:
+        """Return the user's zoom choice as ``(fit, zoom)``; ``(False, None)`` means none."""
+        return self._sticky_fit, self._sticky_zoom
+
+    def restore_zoom_choice(self, choice: tuple[bool, Optional[float]]) -> None:
+        """Adopt a choice from :meth:`zoom_choice`; it applies from the next loaded image."""
+        fit, zoom = choice
+        self._sticky_fit = bool(fit)
+        self._sticky_zoom = None if fit or zoom is None else max(self.MIN_ZOOM, min(self.MAX_ZOOM, float(zoom)))
+
+    def forget_zoom_choice(self) -> None:
+        """Drop the user's zoom choice so new images use the configured default again."""
+        self._sticky_fit = False
+        self._sticky_zoom = None
 
     def wheelEvent(self, event: QWheelEvent) -> None:
         if not self.has_image():
@@ -688,10 +739,10 @@ class ImagePanel(BaseViewerPanel):
         self.btn_zoom_in.clicked.connect(self.view.zoom_in)
 
         self.btn_1to1 = QPushButton("1:1", self.toolbar)
-        self.btn_1to1.clicked.connect(self.view.zoom_1_to_1)
+        self.btn_1to1.clicked.connect(self.view.user_zoom_1_to_1)
 
         self.btn_fit = QPushButton("", self.toolbar)
-        self.btn_fit.clicked.connect(self.view.fit_to_window)
+        self.btn_fit.clicked.connect(self.view.user_fit_to_window)
 
         self.btn_rot_l = QPushButton("", self.toolbar)
         self.btn_rot_l.clicked.connect(lambda: self.view.rotate_image(-90))
@@ -1206,7 +1257,15 @@ class ImagePanel(BaseViewerPanel):
         self.view.zoom_out()
 
     def reset_zoom(self) -> None:
+        self.view.forget_zoom_choice()
         self.view.fit_to_window()
+
+    def view_state(self) -> object:
+        return self.view.zoom_choice()
+
+    def restore_view_state(self, state: object) -> None:
+        if isinstance(state, tuple) and len(state) == 2:
+            self.view.restore_zoom_choice(state)
 
     def show_exif(self) -> None:
         if not self.metadata:
@@ -1427,6 +1486,7 @@ class ImagePanel(BaseViewerPanel):
         self.btn_play.setIcon(_render_monochrome_toolbar_icon("play", icon_color, 16))
         self._stop_movie()
         self.set_eyedropper_mode(False)
+        self.view.forget_zoom_choice()
         self.view.clear_image()
         self.inspector.clear()
         self._set_multipage_controls_visible(False)

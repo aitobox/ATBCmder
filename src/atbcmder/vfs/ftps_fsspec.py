@@ -16,7 +16,7 @@ import ftplib
 import ssl
 from typing import Any
 
-from fsspec.implementations.ftp import FTPFileSystem
+from atbcmder.vfs.ftp_fsspec import ATBFTPFileSystem
 
 
 def ftps_ssl_context(verify_ssl: bool = True) -> ssl.SSLContext:
@@ -30,7 +30,7 @@ def ftps_ssl_context(verify_ssl: bool = True) -> ssl.SSLContext:
     return ssl._create_unverified_context()
 
 
-class ATBFTPSFileSystem(FTPFileSystem):
+class ATBFTPSFileSystem(ATBFTPFileSystem):
     """Explicit-TLS fsspec FTP filesystem that verifies the server certificate."""
 
     def __init__(

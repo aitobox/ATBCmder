@@ -154,6 +154,11 @@ try:
         return out
 
     FTPFileSystem.info = _patched_ftp_info
+
+    # Servers without REST (#411): resolve ftp:// (chained URLs too) to the class that copes.
+    from fsspec.registry import register_implementation
+    from atbcmder.vfs.ftp_fsspec import ATBFTPFileSystem
+    register_implementation("ftp", ATBFTPFileSystem, clobber=True)
 except ImportError:
     pass
 

@@ -99,6 +99,8 @@ class UniversalViewerDialog(QMainWindow):
         self._sync_panel_cursor = bool(cfg.get("viewer", "sync_panel_cursor", default=False))
         self._prefetch_adjacent = bool(cfg.get("viewer", "prefetch_adjacent", default=True))
         self._panel_actions: list[QAction] = []
+        # User view choices (e.g. image zoom) of retired panels, by panel class.
+        self._panel_view_states: dict[type[BaseViewerPanel], object] = {}
 
         self.resize(800, 600)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
@@ -520,6 +522,10 @@ class UniversalViewerDialog(QMainWindow):
     def _retire_panel(self, panel: QWidget) -> None:
         if isinstance(panel, BaseViewerPanel):
             try:
+                self._panel_view_states[type(panel)] = panel.view_state()
+            except Exception:
+                _log.exception("Error saving view state of panel %s", type(panel).__name__)
+            try:
                 panel.cleanup()
             except Exception:
                 _log.exception("Error cleaning up panel %s", type(panel).__name__)
@@ -535,6 +541,9 @@ class UniversalViewerDialog(QMainWindow):
         if previous is not None and previous is not panel:
             self._retire_panel(previous)
 
+        state = self._panel_view_states.get(type(panel))
+        if state is not None:
+            panel.restore_view_state(state)
         self._connect_panel(panel)
         self.stack.addWidget(panel)
         self.stack.setCurrentWidget(panel)

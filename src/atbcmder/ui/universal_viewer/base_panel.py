@@ -194,6 +194,18 @@ class BaseViewerPanel(QWidget):
     def reset_zoom(self) -> None:
         """Restore the default zoom (no-op unless ``ZOOM`` is declared)."""
 
+    def view_state(self) -> object:
+        """View settings the user chose (e.g. zoom) to hand to the next panel of this type.
+
+        The viewer dialog asks for it before retiring the panel and passes it to
+        :meth:`restore_view_state` of the next panel of the same class, so the
+        choice survives switching through other file types until the viewer closes.
+        """
+        return None
+
+    def restore_view_state(self, state: object) -> None:
+        """Adopt *state* returned by :meth:`view_state` of a retired panel of this type."""
+
     # ------------------------------------------------------------------
     # Chrome hooks
     # ------------------------------------------------------------------

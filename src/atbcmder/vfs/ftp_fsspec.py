@@ -11,12 +11,20 @@ mid-file, and only once the server has proved it honours it (``REST 1`` answered
 Without it, mid-file reads come from one whole-file download spooled to a temporary file,
 and later upload blocks use ``APPE``.  Copies between the server and the local disk use one
 plain ``RETR``/``STOR`` per file (:meth:`download_file`, :meth:`upload_file`).
+
+Servers also drop idle control connections, often silently: Android FTP apps when the phone's
+screen turns off, others with a ``421`` timeout (issue #415).  Like Double Commander's
+``FtpConnect``, every operation first checks the control connection and logs in again if the
+server closed it; an operation that still finds it dead is retried once on a new connection,
+but never once file data has moved, so a partial transfer is not repeated.
 """
 
 from __future__ import annotations
 
 import ftplib
 import logging
+import select
+import ssl
 import tempfile
 from typing import IO, Any, Callable, Optional, cast
 
@@ -26,12 +34,25 @@ logger = logging.getLogger(__name__)
 
 ProgressCallback = Optional[Callable[[int], None]]
 
+# The server closed the control connection, with or without a 421 goodbye.
+_DROPPED = (EOFError, ConnectionError, ssl.SSLEOFError)
+
+
+def _closed_by_server(ftp: ftplib.FTP, exc: Optional[BaseException] = None) -> bool:
+    """Whether ``exc`` (or the last reply ftplib read) means the control connection is gone."""
+    if isinstance(exc, _DROPPED):
+        return True
+    # A 421 reply means "service closing control connection"; fsspec may have wrapped it.
+    return getattr(ftp, "lastresp", None) == "421"
+
 
 class ATBFTPFileSystem(FTPFileSystem):
     """``FTPFileSystem`` that never sends ``REST`` to a server that does not support it."""
 
     # None until probed; per instance, since fsspec caches one instance per server.
     _rest_supported: Optional[bool] = None
+    # Nesting depth of _with_reconnect: only the outermost operation reconnects and retries.
+    _op_depth = 0
 
     def supports_rest(self) -> bool:
         """Whether the server restarts transfers at an offset (probed once, as DC does)."""
@@ -50,30 +71,109 @@ class ATBFTPFileSystem(FTPFileSystem):
             logger.info("FTP server %s does not support REST: %s", self.host, exc)
             return False
 
-    def run_transfer(self, transfer: Callable[[], Any]) -> Any:
+    def run_transfer(self, transfer: Callable[[], Any], moved: Optional[Callable[[], bool]] = None) -> Any:
         """Run one data transfer and keep the control connection usable afterwards.
 
         An FTP error reply was read by ftplib, so the connection is still in step. Anything
         else (cancellation from a callback, a socket error) can leave the final reply
         unread, so the connection is replaced before the exception propagates.
-        """
-        try:
-            return transfer()
-        except ftplib.Error:
-            raise
-        except BaseException:
-            self._reset_connection()
-            raise
 
-    def _reset_connection(self) -> None:
+        A transfer that finds the control connection dropped is retried once (see
+        :meth:`_with_reconnect`) unless ``moved()`` says file data was already transferred.
+        """
+        def _attempt() -> Any:
+            try:
+                return transfer()
+            except ftplib.Error:
+                raise
+            except BaseException:
+                self._reset_connection()
+                raise
+
+        return self._with_reconnect(_attempt, moved)
+
+    def _with_reconnect(self, op: Callable[[], Any], moved: Optional[Callable[[], bool]] = None) -> Any:
+        """Run ``op`` on a live control connection, reconnecting and retrying once after a drop.
+
+        The connection is checked first, as Double Commander does before every operation.
+        If ``op`` still fails because the server closed it, ``op`` runs once more on a new
+        connection, unless ``moved()`` reports that file data was already transferred.
+        FTP error replies propagate unchanged, and so does a failed reconnect.
+        """
+        if self._op_depth:
+            return op()  # nested in another operation, which handles the drop
+        self._op_depth += 1
+        try:
+            if not self._control_alive():
+                logger.info("FTP control connection to %s was closed by the server; reconnecting", self.host)
+                self._reconnect()
+            ftp = self.ftp
+            try:
+                result = op()
+                if not _closed_by_server(ftp):
+                    return result
+                # fsspec's ls() turns every ftplib error, 421 included, into a fallback listing.
+            except BaseException as exc:
+                if not _closed_by_server(ftp, exc) or (moved is not None and moved()):
+                    raise
+            logger.info("FTP control connection to %s dropped; reconnecting to retry once", self.host)
+            if self.ftp is ftp or not self._control_alive():  # run_transfer may have reconnected
+                self._reconnect()
+            return op()
+        finally:
+            self._op_depth -= 1
+
+    def _control_alive(self) -> bool:
+        """Whether the idle control connection is still usable (Double Commander's ``NetworkError``).
+
+        An idle connection has nothing to read; if it does, the server closed it or sent an
+        unsolicited reply (a ``421`` goodbye), and the session is out of step either way.
+        """
+        ftp = self.ftp
+        sock = getattr(ftp, "sock", None)
+        if sock is None or _closed_by_server(ftp):
+            return False
+        try:
+            readable, _, _ = select.select([sock], [], [], 0)
+        except (OSError, ValueError):  # closed socket
+            return False
+        return not readable
+
+    def _reconnect(self) -> None:
+        """Replace the control connection with a new, logged-in one; errors propagate."""
         try:
             self.ftp.close()
         except Exception as exc:
             logger.debug("FTP close before reconnect failed: %s", exc)  # socket may already be gone
+        self._connect()
+
+    def _reset_connection(self) -> None:
         try:
-            self._connect()
+            self._reconnect()
         except Exception as exc:
             logger.warning("FTP reconnect to %s after an interrupted transfer failed: %s", self.host, exc)
+
+    # fsspec operations that use the control connection, made to survive a dropped one.
+
+    def ls(self, path: str, detail: bool = True, **kwargs: Any) -> list:
+        parent_ls = super().ls
+        return cast(list, self._with_reconnect(lambda: parent_ls(path, detail=detail, **kwargs)))
+
+    def _rm(self, path: str) -> None:
+        parent_rm = super()._rm
+        self._with_reconnect(lambda: parent_rm(path))
+
+    def mkdir(self, path: str, create_parents: bool = True, **kwargs: Any) -> None:
+        parent_mkdir = super().mkdir
+        self._with_reconnect(lambda: parent_mkdir(path, create_parents=create_parents, **kwargs))
+
+    def rmdir(self, path: str) -> None:
+        parent_rmdir = super().rmdir
+        self._with_reconnect(lambda: parent_rmdir(path))
+
+    def mv(self, path1: str, path2: str, **kwargs: Any) -> None:
+        parent_mv = super().mv
+        self._with_reconnect(lambda: parent_mv(path1, path2, **kwargs))
 
     def download_file(self, rpath: str, lpath: str, progress: ProgressCallback = None) -> None:
         """Download ``rpath`` into the local file ``lpath`` with one plain ``RETR``.
@@ -81,14 +181,18 @@ class ATBFTPFileSystem(FTPFileSystem):
         ``progress`` gets the byte count of each received block; raising from it cancels.
         """
         rpath = self._strip_protocol(rpath)
+        received = 0
         with open(lpath, "wb") as out:
             def _write(data: bytes) -> None:
+                nonlocal received
+                received += len(data)
                 out.write(data)
                 if progress:
                     progress(len(data))
 
             self.run_transfer(
-                lambda: self.ftp.retrbinary(f"RETR {rpath}", _write, blocksize=int(self.blocksize))
+                lambda: self.ftp.retrbinary(f"RETR {rpath}", _write, blocksize=int(self.blocksize)),
+                moved=lambda: received > 0,
             )
 
     def upload_file(self, lpath: str, rpath: str, progress: ProgressCallback = None) -> None:
@@ -104,11 +208,16 @@ class ATBFTPFileSystem(FTPFileSystem):
 
         with open(lpath, "rb") as src:
             self.run_transfer(
-                lambda: self.ftp.storbinary(f"STOR {rpath}", src, blocksize=int(self.blocksize), callback=_sent)
+                lambda: self.ftp.storbinary(f"STOR {rpath}", src, blocksize=int(self.blocksize), callback=_sent),
+                moved=lambda: src.tell() > 0,  # storbinary reads a block only once STOR was accepted
             )
         self.invalidate_cache(self._parent(rpath))
 
     def cat_file(self, path: str, start: Optional[int] = None, end: Optional[int] = None, **kwargs: Any) -> bytes:
+        # Retried even after data moved: it was read into memory and is discarded.
+        return cast(bytes, self._with_reconnect(lambda: self._cat_file(path, start, end, **kwargs)))
+
+    def _cat_file(self, path: str, start: Optional[int], end: Optional[int], **kwargs: Any) -> bytes:
         if end is not None:
             return cast(bytes, super().cat_file(path, start, end, **kwargs))  # ranged: via ATBFTPFile
         if start and start > 0 and self.supports_rest():
@@ -144,6 +253,10 @@ class ATBFTPFile(FTPFile):
     _spool: Optional[IO[bytes]] = None
 
     def _fetch_range(self, start: int, end: int) -> bytes:
+        # Retried even after data moved: the block is read into memory (or a fresh spool).
+        return cast(bytes, self.fs._with_reconnect(lambda: self._fetch(start, end)))
+
+    def _fetch(self, start: int, end: int) -> bytes:
         if self._spool is None and start > 0 and not self.fs.supports_rest():
             self._spool = self._download_spool()
         if self._spool is not None:
@@ -207,7 +320,8 @@ class ATBFTPFile(FTPFile):
         else:
             cmd, rest = f"APPE {self.path}", None
         self.fs.run_transfer(
-            lambda: self.fs.ftp.storbinary(cmd, self.buffer, blocksize=int(self.blocksize), rest=rest)
+            lambda: self.fs.ftp.storbinary(cmd, self.buffer, blocksize=int(self.blocksize), rest=rest),
+            moved=lambda: self.buffer.tell() > 0,
         )
         return True
 

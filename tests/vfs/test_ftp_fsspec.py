@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime
 import ftplib
 import os
+import select
 import socket
 import socketserver
 import ssl
@@ -23,11 +24,13 @@ from pathlib import Path
 import fsspec
 import pytest
 from fsspec.implementations.local import LocalFileSystem
+from PySide6.QtCore import Qt
 
-from atbcmder.core.stream_copy_worker import CancelledError, stream_copy_file
+from atbcmder.core.stream_copy_worker import CancelledError, StreamCopyWorker, stream_copy_file
 from atbcmder.vfs import vfs_manager  # noqa: F401  (registers ATBFTPFileSystem for ftp://)
 from atbcmder.vfs.ftp_fsspec import ATBFTPFileSystem
 from atbcmder.vfs.ftps_fsspec import ATBFTPSFileSystem
+from atbcmder.vfs.vfs_manager import VFSManager
 
 PAYLOAD = bytes(range(256)) * 1200  # 300 KiB: several 64 KiB fsspec blocks
 
@@ -80,6 +83,9 @@ class _Handler(socketserver.StreamRequestHandler):
                 self.request.close()
 
     def _serve(self, srv: MiniFTPServer) -> None:
+        if srv.max_sessions and len(srv.sessions) > srv.max_sessions:
+            self._reply("421 Too many connections from this address")
+            return
         self._reply("220 mini ftpd")
         rest = 0
         pasv: socket.socket | None = None
@@ -147,10 +153,19 @@ class _Handler(socketserver.StreamRequestHandler):
                     conn.close()
                     return
                 try:
-                    conn.sendall(data[rest:])
+                    body = data[rest:]
+                    if srv.retr_gate is not None:
+                        # Half the file, then wait: a slow download still in progress.
+                        conn.sendall(body[: len(body) // 2])
+                        body = body[len(body) // 2 :]
+                        srv.retr_started.set()
+                        srv.retr_gate.wait(10)
+                    conn.sendall(body)
                     ok = True
                 except OSError:
                     ok = False
+                if select.select([self.request], [], [], 0)[0]:
+                    srv.interleaved.append(line)  # a command arrived before this transfer's reply
                 self._close_data(conn)
                 rest = 0
                 self._reply("226 Transfer complete" if ok else "426 Transfer aborted")
@@ -210,6 +225,10 @@ class MiniFTPServer:
         self.drop_next_reply: str | None = None
         self.drop_mid_transfer = False
         self.reject_logins = False
+        self.max_sessions = 0  # refuse logins beyond this many connections; 0 = no limit
+        self.retr_gate: threading.Event | None = None  # set by hold_retr()
+        self.retr_started = threading.Event()
+        self.interleaved: list[str] = []  # transfers during which another command arrived
         self._server = socketserver.ThreadingTCPServer(("127.0.0.1", 0), _Handler)
         self._server.daemon_threads = True
         self._server.ftpd = self  # type: ignore[attr-defined]
@@ -240,6 +259,14 @@ class MiniFTPServer:
         This is a connection that died without the client noticing (no FIN seen while idle).
         """
         self.drop_next_reply = reply
+
+    def hold_retr(self) -> None:
+        """Make each RETR send half the file and wait for :meth:`release_retr` (``retr_started`` is set)."""
+        self.retr_gate = threading.Event()
+
+    def release_retr(self) -> None:
+        assert self.retr_gate is not None
+        self.retr_gate.set()
 
 
 def _server(rest_reply: str, tls: ssl.SSLContext | None = None) -> Iterator[MiniFTPServer]:
@@ -530,6 +557,128 @@ def test_failed_reconnect_raises_its_own_error(no_rest: MiniFTPServer, how: str)
     _drop(no_rest, how)
     with pytest.raises(ftplib.error_perm, match="530"):
         fs.ls("/")
+
+
+# ── several threads on one server ───────────────────────────────────────────
+
+def _in_thread(fn, errors: list[BaseException]) -> threading.Thread:
+    def run() -> None:
+        try:
+            fn()
+        except BaseException as exc:  # reported by the test
+            errors.append(exc)
+
+    thread = threading.Thread(target=run, daemon=True)
+    thread.start()
+    return thread
+
+
+def test_listing_during_download_does_not_interleave(no_rest: MiniFTPServer, tmp_path: Path) -> None:
+    """A panel listing while a worker downloads on the same filesystem waits for its turn.
+
+    ftplib is not thread-safe: a listing sent while the download waits for its final reply
+    puts two commands on one control connection, and each thread may read the other's reply.
+    """
+    no_rest.files["/a.bin"] = PAYLOAD
+    fs = _fs(no_rest)
+    fs.invalidate_cache()
+    no_rest.hold_retr()
+    errors: list[BaseException] = []
+    dst = tmp_path / "a.bin"
+    download = _in_thread(lambda: fs.download_file("/a.bin", str(dst)), errors)
+    assert no_rest.retr_started.wait(5)
+    listing: list[list[str]] = []
+    lister = _in_thread(lambda: listing.append([e["name"] for e in fs.ls("/")]), errors)
+    lister.join(0.3)  # time for a racing listing to put its command on the busy connection
+    no_rest.release_retr()
+    download.join(10)
+    lister.join(10)
+    assert not download.is_alive() and not lister.is_alive()
+    assert errors == []
+    assert no_rest.interleaved == []
+    assert listing == [["/a.bin"]]
+    assert dst.read_bytes() == PAYLOAD
+
+
+def _copy_worker(monkeypatch: pytest.MonkeyPatch, fs: ATBFTPFileSystem, dest: Path) -> StreamCopyWorker:
+    """A worker copying ``/a.bin`` from ``fs`` (as ``ftp://srv/a.bin``) into ``dest``."""
+    vm = VFSManager.get_instance()
+
+    def get_fs(url: str, **_kwargs: object) -> tuple[object, str]:
+        if url.startswith("ftp://srv"):
+            return fs, url[len("ftp://srv"):]
+        return LocalFileSystem(), url
+
+    monkeypatch.setattr(vm, "get_fs", get_fs)
+    monkeypatch.setattr(vm, "close_archives_backed_by", lambda _url: None)
+    return StreamCopyWorker(["ftp://srv/a.bin"], str(dest))
+
+
+def test_listing_does_not_wait_behind_a_copy(
+    no_rest: MiniFTPServer, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The copy runs on its own connection, so the panel lists the folder mid-download."""
+    no_rest.files["/a.bin"] = PAYLOAD
+    fs = _fs(no_rest)
+    worker = _copy_worker(monkeypatch, fs, tmp_path)
+    results: list[bool] = []
+    # Direct: the worker runs on a plain thread, with no event loop to deliver queued signals.
+    worker.operation_completed.connect(lambda ok, _msg: results.append(ok), Qt.ConnectionType.DirectConnection)
+    no_rest.hold_retr()
+    errors: list[BaseException] = []
+    copy = _in_thread(worker.run, errors)
+    assert no_rest.retr_started.wait(5)
+    fs.invalidate_cache()
+    listing: list[list[str]] = []
+    lister = _in_thread(lambda: listing.append([e["name"] for e in fs.ls("/")]), errors)
+    lister.join(5)
+    listed_mid_copy = not lister.is_alive() and copy.is_alive()
+    no_rest.release_retr()
+    copy.join(10)
+    assert listed_mid_copy
+    assert errors == []
+    assert results == [True]
+    assert listing == [["/a.bin"]]
+    assert (tmp_path / "a.bin").read_bytes() == PAYLOAD
+    assert len(no_rest.sent("USER")) == 2
+    assert no_rest.sent("QUIT") == ["QUIT"]  # the copy's connection was closed at the end
+    assert [e["name"] for e in fs.ls("/")] == ["/a.bin"]  # the panel's connection is untouched
+
+
+def test_copy_uses_the_shared_connection_when_a_second_login_is_refused(
+    no_rest: MiniFTPServer, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    no_rest.files["/a.bin"] = PAYLOAD
+    no_rest.max_sessions = 1  # many phone FTP apps allow one connection per client
+    fs = _fs(no_rest)
+    worker = _copy_worker(monkeypatch, fs, tmp_path)
+    results: list[bool] = []
+    worker.operation_completed.connect(lambda ok, _msg: results.append(ok))
+    worker.run()
+    assert results == [True]
+    assert (tmp_path / "a.bin").read_bytes() == PAYLOAD
+    assert len(no_rest.sent("USER")) == 1
+    assert not no_rest.sent("QUIT")  # the panel's connection stays open
+    assert [e["name"] for e in fs.ls("/")] == ["/a.bin"]
+
+
+def test_background_connection_keeps_settings_and_listing_cache(no_rest: MiniFTPServer, tmp_path: Path) -> None:
+    no_rest.files["/a.bin"] = b"a"
+    src = tmp_path / "up.bin"
+    src.write_bytes(b"up")
+    fs = _fs(no_rest)
+    assert [e["name"] for e in fs.ls("/")] == ["/a.bin"]
+    fs._custom_encoding = "cp1251"  # type: ignore[attr-defined]  # set by VFSManager.get_fs
+    own = fs.open_background_connection()
+    try:
+        assert own != fs and own.ftp is not fs.ftp
+        assert hash(own) != hash(fs)
+        assert own.ftp.encoding == "cp1251"
+        assert own.dircache is fs.dircache  # what the copy changes shows up in the panel
+        own.upload_file(str(src), "/up.bin")
+        assert [e["name"] for e in fs.ls("/")] == ["/a.bin", "/up.bin"]
+    finally:
+        own.logout()
 
 
 # ── FTPS ───────────────────────────────────────────────────────────────────

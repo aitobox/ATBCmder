@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import logging
 import errno
+import ftplib
 import os
 import posixpath
 import tempfile
@@ -400,6 +401,8 @@ class StreamCopyWorker(BaseTransferWorker):
         # Caches to drastically reduce network overhead for VFS during batch copies
         self._dir_ls_cache: dict[str, set[str]] = {}
         self._created_dirs: set[str] = set()
+        # This copy's own connection to each FTP server, by id() of the panels' shared instance.
+        self._ftp_connections: dict[int, tuple[ATBFTPFileSystem, ATBFTPFileSystem]] = {}
 
     def resolve_conflict(self, resolution: str) -> None:
         """Called by UI thread to resolve a file conflict."""
@@ -710,15 +713,41 @@ class StreamCopyWorker(BaseTransferWorker):
         # Unknown answer: never overwrite by default.
         return False, target_path
 
+    def _get_fs(self, url: str) -> tuple[AbstractFileSystem, str]:
+        """``VFSManager.get_fs``, but FTP servers are reached over this copy's own connection.
+
+        The panels share one connection per FTP server, and only one thread can use it at a
+        time. Like Double Commander's background transfers, the copy logs in once more, so
+        browsing the server never waits behind a long download. A server that refuses a second
+        login (a per-client connection limit) gets the copy on the shared connection, as in DC.
+        """
+        fs, clean_path = VFSManager.get_instance().get_fs(url)
+        if not isinstance(fs, ATBFTPFileSystem):
+            return fs, clean_path
+        entry = self._ftp_connections.get(id(fs))
+        if entry is None:
+            own: ATBFTPFileSystem = fs
+            try:
+                own = fs.open_background_connection()
+            except (ftplib.Error, OSError, EOFError) as exc:
+                logger.info("No second FTP connection to %s (%s); copying over the panel's one", fs.host, exc)
+            entry = self._ftp_connections[id(fs)] = (fs, own)
+        return entry[1], clean_path
+
+    def _close_ftp_connections(self) -> None:
+        for shared, own in self._ftp_connections.values():
+            if own is not shared:
+                own.logout()
+        self._ftp_connections.clear()
+
     def _calculate_totals(self) -> tuple[int, int]:
         """Calculate total byte count and file count across all source files and directories."""
-        vm = VFSManager.get_instance()
         t_bytes = 0
         t_files = 0
 
         for src_url in self.sources:
             try:
-                src_fs, clean_src = vm.get_fs(src_url)
+                src_fs, clean_src = self._get_fs(src_url)
                 if src_fs.isfile(clean_src):
                     t_bytes += src_fs.size(clean_src)
                     t_files += 1
@@ -752,6 +781,12 @@ class StreamCopyWorker(BaseTransferWorker):
     def run(self) -> None:
         """Execute the streaming copy/move operation."""
         try:
+            self._run()
+        finally:
+            self._close_ftp_connections()
+
+    def _run(self) -> None:
+        try:
             # Emit early progress to prevent UI hanging on "Initializing..."
             self.progress_updated.emit(0, 0, tr("Calculating files..."))
 
@@ -776,7 +811,7 @@ class StreamCopyWorker(BaseTransferWorker):
                 self.finished.emit(False, msg)
                 return
 
-            dst_fs, clean_dest_dir = vm.get_fs(self.dest_dir)
+            dst_fs, clean_dest_dir = self._get_fs(self.dest_dir)
 
             if not effective_rename_to and self.dest_may_be_file and len(self.sources) == 1:
                 try:
@@ -797,7 +832,7 @@ class StreamCopyWorker(BaseTransferWorker):
             # anything: a copy would recurse into its own output, and for a move every file would be
             # a same-target skip and the final source removal would destroy the only copy.
             for src_url in self.sources:
-                src_fs, clean_src = vm.get_fs(src_url)
+                src_fs, clean_src = self._get_fs(src_url)
                 raw_name = posixpath.basename(clean_src.rstrip("/"))
                 if not single_rename and not is_safe_remote_name(raw_name):
                     msg = safe_tr("Skipped unsafe remote name: %s", raw_name or clean_src)
@@ -830,7 +865,7 @@ class StreamCopyWorker(BaseTransferWorker):
                 if self._cancelled:
                     break
 
-                src_fs, clean_src = vm.get_fs(src_url)
+                src_fs, clean_src = self._get_fs(src_url)
                 item_name = posixpath.basename(clean_src.rstrip("/")) or "item"
                 # VFS endpoints always use POSIX paths internally
                 target_item_path = posixpath.join(clean_dest_dir, (single_rename or item_name).lstrip("/"))

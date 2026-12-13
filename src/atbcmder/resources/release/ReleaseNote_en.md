@@ -1,7 +1,13 @@
-CurrentVersion: 3.2.0
+CurrentVersion: 3.3.0
 
 Release Note:
 ===========
+
+## 3.3.0 (2026-12-13)
+
+- Image Viewer Cross-File Zoom Persistence: Preserved the active zoom level and view state across next/previous image navigation in the F3 image viewer until the window is closed, streamlining batch inspection and detail comparison (Fixes #410, #412)
+- FTP VFS Stability, Connection Isolation & Non-REST Compatibility: Serialized access to shared FTP connections and gave file copy operations their own dedicated connections to prevent concurrent command interleaving (Fixes #417); automatically reconnected FTP panels after servers drop idle connections (Fixes #415, #416); added support for copying files on FTP servers without `REST` resume support (Fixes #411, #414)
+- Catch-Up Poll Worker Scandir Guard Fix: Allowed the background catch-up poll worker to scan directories cleanly under the GUI-thread `scandir` guard (Fixes #413)
 
 ## 3.2.0 (2026-12-06)
 

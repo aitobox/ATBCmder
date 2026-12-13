@@ -1,7 +1,13 @@
-CurrentVersion: 3.2.0
+CurrentVersion: 3.3.0
 
 Release Note:
 ===========
+
+## 3.3.0 (2026-12-13)
+
+- Dateübergreifende Zoom-Beibehaltung im Bildbetrachter: Im F3-Bildbetrachter bleiben die aktuelle Zoomstufe und Ansicht beim Wechseln zwischen Bildern erhalten, bis das Fenster geschlossen wird—ideal für Serienansichten und Detailvergleiche (Fixes #410, #412)
+- FTP-VFS-Stabilität, Verbindungstrennung & Non-REST-Kompatibilität: Zugriffe auf geteilte FTP-Verbindungen werden serialisiert und Dateikopien erhalten eigene Verbindungen, um Befehlsüberschneidungen auszuschließen (Fixes #417); FTP-Panels verbinden sich automatisch neu, nachdem ein Server eine inaktive Verbindung getrennt hat (Fixes #415, #416); Kopieren auf FTP-Servern ohne `REST`-Unterstützung ermöglicht (Fixes #411, #414)
+- Catch-up-Poll-Worker unter Scandir-Guard: Der Hintergrund-Catch-up-Poll-Worker darf Verzeichnisse nun sauber unter dem GUI-Thread-`scandir`-Guard scannen (Fixes #413)
 
 ## 3.2.0 (2026-12-06)
 

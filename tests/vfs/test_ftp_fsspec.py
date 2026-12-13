@@ -2,15 +2,20 @@
 
 Regression for #411: an Android FTP server listed fine, but every copy failed with
 ``502 Command not recognized`` because fsspec sends ``REST 0`` before the first block of
-every download and upload. The tests run a small in-process FTP server whose ``REST``
-reply is configurable, so the real ftplib/fsspec command stream is exercised.
+every download and upload. Regression for #415: after the server dropped an idle control
+connection (an Android phone whose screen turned off), nothing reconnected. The tests run a
+small in-process FTP server whose ``REST`` reply is configurable and which can drop its
+connections, so the real ftplib/fsspec command stream is exercised.
 """
 
 from __future__ import annotations
 
+import datetime
+import ftplib
 import os
 import socket
 import socketserver
+import ssl
 import threading
 from collections.abc import Iterator
 from pathlib import Path
@@ -28,15 +33,16 @@ PAYLOAD = bytes(range(256)) * 1200  # 300 KiB: several 64 KiB fsspec blocks
 
 
 class _Handler(socketserver.StreamRequestHandler):
-    """One control connection: just enough RFC 959 for ftplib and fsspec."""
+    """One control connection: just enough RFC 959 (and RFC 4217 AUTH TLS) for ftplib and fsspec."""
 
     def setup(self) -> None:
         # ftplib.abort() sends ABOR as urgent data; keep that byte in the normal stream.
         self.request.setsockopt(socket.SOL_SOCKET, socket.SO_OOBINLINE, 1)
         super().setup()
+        self.prot_p = False
 
     def _reply(self, text: str) -> None:
-        self.wfile.write(f"{text}\r\n".encode("latin-1"))
+        self.request.sendall(f"{text}\r\n".encode("latin-1"))
 
     def _accept(self, pasv: socket.socket | None) -> socket.socket:
         assert pasv is not None, "transfer without PASV"
@@ -45,23 +51,68 @@ class _Handler(socketserver.StreamRequestHandler):
         pasv.close()
         return conn
 
+    def _protect(self, conn: socket.socket, verb: str) -> socket.socket:
+        """After the 150 reply: TLS on the data channel when the client asked for PROT P."""
+        srv: MiniFTPServer = self.server.ftpd  # type: ignore[attr-defined]
+        if not self.prot_p:
+            return conn
+        assert srv.tls is not None
+        srv.protected.append(verb)
+        return srv.tls.wrap_socket(conn, server_side=True)
+
+    @staticmethod
+    def _close_data(conn: socket.socket) -> None:
+        if isinstance(conn, ssl.SSLSocket):
+            try:
+                conn = conn.unwrap()  # exchange close_notify, as ftplib does
+            except (OSError, ValueError):
+                pass
+        conn.close()
+
     def handle(self) -> None:
         srv: MiniFTPServer = self.server.ftpd  # type: ignore[attr-defined]
+        srv.sessions.append(self)
+        try:
+            self._serve(srv)
+        finally:
+            srv.sessions.remove(self)
+            if isinstance(self.request, ssl.SSLSocket):
+                self.request.close()
+
+    def _serve(self, srv: MiniFTPServer) -> None:
         self._reply("220 mini ftpd")
         rest = 0
         pasv: socket.socket | None = None
         while True:
-            raw = self.rfile.readline()
+            try:
+                raw = self.rfile.readline()
+            except (OSError, ValueError):
+                return  # dropped by drop_idle()
             if not raw:
                 return
             line = raw.decode("latin-1").strip("\r\n").lstrip("\xff\xf4\xf2")
             cmd, _, arg = line.partition(" ")
             cmd = cmd.upper()
             srv.commands.append(line)
-            if cmd == "USER":
+            if srv.drop_next_reply is not None:
+                # The connection died while idle; the client finds out on its next command.
+                reply, srv.drop_next_reply = srv.drop_next_reply, None
+                if reply:
+                    self._reply(reply)
+                return
+            if cmd == "AUTH" and srv.tls is not None:
+                self._reply("234 AUTH TLS successful")
+                self.request = srv.tls.wrap_socket(self.request, server_side=True)
+                self.rfile = self.request.makefile("rb")
+            elif cmd == "PBSZ" and srv.tls is not None:
+                self._reply("200 PBSZ=0")
+            elif cmd == "PROT" and srv.tls is not None:
+                self.prot_p = arg.upper() == "P"
+                self._reply("200 Protection level set")
+            elif cmd == "USER":
                 self._reply("331 Password required")
             elif cmd == "PASS":
-                self._reply("230 Logged in")
+                self._reply("530 Login incorrect" if srv.reject_logins else "230 Logged in")
             elif cmd in ("TYPE", "MODE", "STRU", "NOOP"):
                 self._reply("200 OK")
             elif cmd == "PWD":
@@ -89,34 +140,47 @@ class _Handler(socketserver.StreamRequestHandler):
                 conn = self._accept(pasv)
                 pasv = None
                 self._reply("150 Opening data connection")
+                conn = self._protect(conn, cmd)
+                if srv.drop_mid_transfer:
+                    # Half the file, then the server goes away: data and control connection.
+                    conn.sendall(data[rest:][: len(data) // 2])
+                    conn.close()
+                    return
                 try:
                     conn.sendall(data[rest:])
                     ok = True
                 except OSError:
                     ok = False
-                conn.close()
+                self._close_data(conn)
                 rest = 0
                 self._reply("226 Transfer complete" if ok else "426 Transfer aborted")
             elif cmd in ("STOR", "APPE"):
                 conn = self._accept(pasv)
                 pasv = None
                 self._reply("150 Ready to receive")
+                conn = self._protect(conn, cmd)
                 chunks = []
                 while chunk := conn.recv(65536):
                     chunks.append(chunk)
-                conn.close()
+                    if srv.drop_mid_transfer:
+                        break
                 body = b"".join(chunks)
                 old = srv.files.get(arg, b"")
                 if cmd == "APPE":
                     srv.files[arg] = old + body
                 else:
                     srv.files[arg] = old[:rest] + body if rest else body
+                if srv.drop_mid_transfer:
+                    conn.close()
+                    return
+                self._close_data(conn)
                 rest = 0
                 self._reply("226 Transfer complete")
             elif cmd == "LIST":
                 conn = self._accept(pasv)
                 pasv = None
                 self._reply("150 Listing")
+                conn = self._protect(conn, cmd)
                 folder = (arg or "/").rstrip("/") or "/"
                 lines = [
                     f"-rw-r--r-- 1 owner group {len(body)} Jan 01 00:00 {path.rsplit('/', 1)[1]}\r\n"
@@ -124,7 +188,7 @@ class _Handler(socketserver.StreamRequestHandler):
                     if (path.rsplit("/", 1)[0] or "/") == folder
                 ]
                 conn.sendall("".join(lines).encode("latin-1"))
-                conn.close()
+                self._close_data(conn)
                 self._reply("226 Listing complete")
             elif cmd == "DELE":
                 self._reply("250 Deleted" if srv.files.pop(arg, None) is not None else "550 No such file")
@@ -136,10 +200,16 @@ class _Handler(socketserver.StreamRequestHandler):
 class MiniFTPServer:
     """Threaded loopback FTP server with an in-memory file store."""
 
-    def __init__(self, rest_reply: str) -> None:
+    def __init__(self, rest_reply: str, tls: ssl.SSLContext | None = None) -> None:
         self.rest_reply = rest_reply
+        self.tls = tls  # server context: enables AUTH TLS, PBSZ and PROT
         self.files: dict[str, bytes] = {}
         self.commands: list[str] = []
+        self.sessions: list[_Handler] = []
+        self.protected: list[str] = []  # transfer verbs whose data channel was TLS
+        self.drop_next_reply: str | None = None
+        self.drop_mid_transfer = False
+        self.reject_logins = False
         self._server = socketserver.ThreadingTCPServer(("127.0.0.1", 0), _Handler)
         self._server.daemon_threads = True
         self._server.ftpd = self  # type: ignore[attr-defined]
@@ -153,9 +223,27 @@ class MiniFTPServer:
     def sent(self, verb: str) -> list[str]:
         return [c for c in self.commands if c.upper().startswith(verb)]
 
+    def drop_idle(self, reply: str | None = None) -> None:
+        """Close every control connection now, as an idle timeout or a sleeping phone does.
 
-def _server(rest_reply: str) -> Iterator[MiniFTPServer]:
-    srv = MiniFTPServer(rest_reply)
+        ``reply`` (plain FTP only) is sent first, like the ``421`` of servers that say goodbye.
+        """
+        for session in list(self.sessions):
+            if reply:
+                session._reply(reply)
+            # The plain-socket shutdown, so a TLS session is cut without a close_notify.
+            socket.socket.shutdown(session.request, socket.SHUT_RDWR)
+
+    def drop_on_next_command(self, reply: str = "") -> None:
+        """Close the control connection when the next command arrives, answering ``reply`` if given.
+
+        This is a connection that died without the client noticing (no FIN seen while idle).
+        """
+        self.drop_next_reply = reply
+
+
+def _server(rest_reply: str, tls: ssl.SSLContext | None = None) -> Iterator[MiniFTPServer]:
+    srv = MiniFTPServer(rest_reply, tls)
     try:
         yield srv
     finally:
@@ -314,3 +402,187 @@ def test_missing_remote_file_raises_reply_error(no_rest: MiniFTPServer, tmp_path
         fs.download_file("/missing.bin", str(tmp_path / "x.bin"))
     no_rest.files["/a.bin"] = b"ok"
     assert fs.cat_file("/a.bin") == b"ok"  # control connection still in sync
+
+
+# ── server dropped the control connection (#415) ───────────────────────────
+
+# How the drop shows: the socket closes while idle (with or without a 421 goodbye), or the
+# client only finds out from the reply to its next command (EOF or 421).
+DROPS = ["idle", "idle-421", "next", "next-421"]
+GOODBYE = "421 Idle timeout, closing control connection"
+
+
+def _drop(srv: MiniFTPServer, how: str) -> None:
+    reply = GOODBYE if how.endswith("-421") else ""
+    if how.startswith("idle"):
+        srv.drop_idle(reply)
+    else:
+        srv.drop_on_next_command(reply)
+
+
+@pytest.mark.parametrize("how", DROPS)
+@pytest.mark.parametrize("folder", ["/", "/d"])
+def test_listing_reconnects_after_drop(no_rest: MiniFTPServer, how: str, folder: str) -> None:
+    no_rest.files["/a.bin"] = b"a"
+    no_rest.files["/d/b.bin"] = b"b"
+    fs = _fs(no_rest)
+    expected = fs.ls(folder, detail=False)
+    assert expected
+    _drop(no_rest, how)
+    fs.invalidate_cache()
+    # fsspec turns a 421 into an empty listing unless it is recognised as a drop.
+    assert fs.ls(folder, detail=False) == expected
+    assert len(no_rest.sent("USER")) == 2
+
+
+@pytest.mark.parametrize("how", DROPS)
+def test_download_after_drop(no_rest: MiniFTPServer, tmp_path: Path, how: str) -> None:
+    no_rest.files["/a.bin"] = PAYLOAD
+    fs = _fs(no_rest)
+    _drop(no_rest, how)
+    dst = tmp_path / "a.bin"
+    fs.download_file("/a.bin", str(dst))
+    assert dst.read_bytes() == PAYLOAD
+    assert len(no_rest.sent("RETR")) == 1
+    assert len(no_rest.sent("USER")) == 2
+
+
+@pytest.mark.parametrize("how", DROPS)
+def test_upload_after_drop(no_rest: MiniFTPServer, tmp_path: Path, how: str) -> None:
+    src = tmp_path / "up.bin"
+    src.write_bytes(PAYLOAD)
+    fs = _fs(no_rest)
+    _drop(no_rest, how)
+    fs.upload_file(str(src), "/up.bin")
+    assert no_rest.files["/up.bin"] == PAYLOAD
+    assert len(no_rest.sent("STOR")) == 1
+    assert len(no_rest.sent("USER")) == 2
+
+
+def _read_via_open(fs: ATBFTPFileSystem) -> None:
+    with fs.open("/a.bin", "rb") as f:
+        f.seek(100_000)
+        assert f.read(10) == PAYLOAD[100_000:100_010]
+
+
+def _write_via_open(fs: ATBFTPFileSystem) -> None:
+    with fs.open("/up.bin", "wb") as f:
+        f.write(PAYLOAD)
+
+
+def _cat(fs: ATBFTPFileSystem) -> None:
+    assert fs.cat_file("/a.bin") == PAYLOAD
+
+
+def _delete(fs: ATBFTPFileSystem) -> None:
+    fs.rm_file("/a.bin")
+
+
+@pytest.mark.parametrize("how", DROPS)
+@pytest.mark.parametrize("op", [_read_via_open, _write_via_open, _cat, _delete])
+def test_file_operations_after_drop(no_rest: MiniFTPServer, how: str, op) -> None:
+    no_rest.files["/a.bin"] = PAYLOAD
+    fs = _fs(no_rest)
+    _drop(no_rest, how)
+    op(fs)
+    assert len(no_rest.sent("USER")) == 2
+    if op is _write_via_open:
+        assert no_rest.files["/up.bin"] == PAYLOAD
+    if op is _delete:
+        assert "/a.bin" not in no_rest.files
+
+
+def test_partial_download_is_not_retried(no_rest: MiniFTPServer, tmp_path: Path) -> None:
+    no_rest.files["/a.bin"] = PAYLOAD
+    fs = _fs(no_rest)
+    no_rest.drop_mid_transfer = True
+    with pytest.raises((EOFError, OSError)):
+        fs.download_file("/a.bin", str(tmp_path / "a.bin"))
+    assert len(no_rest.sent("RETR")) == 1
+    # The broken connection was replaced, so the panel keeps working.
+    no_rest.drop_mid_transfer = False
+    assert [e["name"] for e in fs.ls("/")] == ["/a.bin"]
+
+
+def test_partial_upload_is_not_retried(no_rest: MiniFTPServer, tmp_path: Path) -> None:
+    src = tmp_path / "up.bin"
+    src.write_bytes(PAYLOAD)
+    fs = _fs(no_rest)
+    no_rest.drop_mid_transfer = True
+    with pytest.raises((EOFError, OSError)):
+        fs.upload_file(str(src), "/up.bin")
+    assert len(no_rest.sent("STOR")) == 1
+    assert no_rest.files["/up.bin"] != PAYLOAD  # partial: a retry would have rewritten it
+
+
+def test_error_reply_is_not_retried(no_rest: MiniFTPServer, tmp_path: Path) -> None:
+    fs = _fs(no_rest)
+    with pytest.raises(ftplib.error_perm, match="550"):
+        fs.download_file("/missing.bin", str(tmp_path / "x.bin"))
+    assert len(no_rest.sent("RETR")) == 1
+    assert len(no_rest.sent("USER")) == 1
+
+
+@pytest.mark.parametrize("how", ["idle", "next"])
+def test_failed_reconnect_raises_its_own_error(no_rest: MiniFTPServer, how: str) -> None:
+    fs = _fs(no_rest)
+    no_rest.reject_logins = True
+    _drop(no_rest, how)
+    with pytest.raises(ftplib.error_perm, match="530"):
+        fs.ls("/")
+
+
+# ── FTPS ───────────────────────────────────────────────────────────────────
+
+@pytest.fixture(scope="module")
+def server_tls(tmp_path_factory: pytest.TempPathFactory) -> ssl.SSLContext:
+    """Server context with a throwaway self-signed certificate."""
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.x509.oid import NameOID
+
+    key = ec.generate_private_key(ec.SECP256R1())
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "127.0.0.1")])
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cert = (
+        x509.CertificateBuilder()
+        .subject_name(name).issuer_name(name).public_key(key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(now - datetime.timedelta(minutes=5))
+        .not_valid_after(now + datetime.timedelta(days=1))
+        .sign(key, hashes.SHA256())
+    )
+    folder = tmp_path_factory.mktemp("ftps")
+    cert_path, key_path = folder / "cert.pem", folder / "key.pem"
+    cert_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    key_path.write_bytes(key.private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
+    ))
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.load_cert_chain(cert_path, key_path)
+    return ctx
+
+
+@pytest.fixture
+def ftps_server(server_tls: ssl.SSLContext) -> Iterator[MiniFTPServer]:
+    yield from _server("502", server_tls)
+
+
+@pytest.mark.parametrize("how", ["idle", "next", "next-421"])
+def test_ftps_reconnect_keeps_data_channel_protected(
+    ftps_server: MiniFTPServer, tmp_path: Path, how: str,
+) -> None:
+    ftps_server.files["/a.bin"] = PAYLOAD
+    fs = ATBFTPSFileSystem(
+        host="127.0.0.1", port=ftps_server.port, username="u", password="p",
+        verify_ssl=False, skip_instance_cache=True,
+    )
+    prot_before = len(ftps_server.sent("PROT P"))
+    _drop(ftps_server, how)
+    dst = tmp_path / "a.bin"
+    fs.download_file("/a.bin", str(dst))
+    assert dst.read_bytes() == PAYLOAD
+    assert ftps_server.sent("AUTH") == ["AUTH TLS", "AUTH TLS"]
+    assert len(ftps_server.sent("PROT P")) == prot_before + 1
+    assert ftps_server.protected == ["RETR"]  # the transfer after the reconnect ran over TLS

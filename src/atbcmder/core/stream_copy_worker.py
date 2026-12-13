@@ -17,6 +17,7 @@ from typing import Any, Callable, Iterator, Optional, TYPE_CHECKING
 from PySide6.QtCore import QObject, Signal
 from fsspec.implementations.zip import ZipFileSystem
 
+from atbcmder.vfs.ftp_fsspec import ATBFTPFileSystem
 from atbcmder.vfs.remote_names import is_safe_remote_name
 from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
@@ -329,14 +330,20 @@ def stream_copy_file(
     else:
         write_path = dst_path
     try:
-        with src_fs.open(src_path, "rb") as sf, dst_fs.open(write_path, "wb") as df:
-            while True:
-                chunk = sf.read(chunk_size)
-                if not chunk:
-                    break
-                df.write(chunk)
-                if progress_callback:
-                    progress_callback(len(chunk))
+        # FTP <-> local: one plain RETR/STOR per file, so servers without REST work (#411).
+        if is_dst_local and isinstance(src_fs, ATBFTPFileSystem):
+            src_fs.download_file(src_path, write_path, progress_callback)
+        elif is_src_local and isinstance(dst_fs, ATBFTPFileSystem):
+            dst_fs.upload_file(src_path, write_path, progress_callback)
+        else:
+            with src_fs.open(src_path, "rb") as sf, dst_fs.open(write_path, "wb") as df:
+                while True:
+                    chunk = sf.read(chunk_size)
+                    if not chunk:
+                        break
+                    df.write(chunk)
+                    if progress_callback:
+                        progress_callback(len(chunk))
         if is_dst_local:
             _replace_staged(write_path, dst_path)
         elif write_path != dst_path:

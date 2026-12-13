@@ -17,6 +17,13 @@ screen turns off, others with a ``421`` timeout (issue #415).  Like Double Comma
 ``FtpConnect``, every operation first checks the control connection and logs in again if the
 server closed it; an operation that still finds it dead is retried once on a new connection,
 but never once file data has moved, so a partial transfer is not repeated.
+
+One instance, and its single ftplib control connection, is shared by every thread that
+browses the server (VFSManager caches one per server), and ftplib is not thread-safe. Each
+operation holds the instance's lock for as long as it uses the connection, so commands from
+two threads never interleave. A long copy instead runs on a connection of its own
+(:meth:`ATBFTPFileSystem.open_background_connection`), like Double Commander's background
+``ThreadCon``, so listings never wait behind it.
 """
 
 from __future__ import annotations
@@ -26,6 +33,8 @@ import logging
 import select
 import ssl
 import tempfile
+import threading
+import uuid
 from typing import IO, Any, Callable, Optional, cast
 
 from fsspec.implementations.ftp import FTPFile, FTPFileSystem, TransferDone
@@ -52,13 +61,50 @@ class ATBFTPFileSystem(FTPFileSystem):
     # None until probed; per instance, since fsspec caches one instance per server.
     _rest_supported: Optional[bool] = None
     # Nesting depth of _with_reconnect: only the outermost operation reconnects and retries.
+    # Changed only while holding _lock, so it counts the lock holder's operations alone.
     _op_depth = 0
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        # Held for every use of the control connection; reentrant, as operations nest.
+        self._lock = threading.RLock()
+        super().__init__(*args, **kwargs)
 
     def supports_rest(self) -> bool:
         """Whether the server restarts transfers at an offset (probed once, as DC does)."""
-        if self._rest_supported is None:
-            self._rest_supported = self._probe_rest()
-        return self._rest_supported
+        with self._lock:
+            if self._rest_supported is None:
+                self._rest_supported = self._probe_rest()
+            return self._rest_supported
+
+    def open_background_connection(self) -> ATBFTPFileSystem:
+        """Log in once more, with this instance's settings, for one long operation such as a copy.
+
+        Double Commander does the same for background transfers (``ThreadCon``): panel
+        listings on this connection then never wait behind a multi-minute download. The new
+        instance shares this one's listing cache, so what the copy changes shows up in the
+        panel. Login errors propagate; the caller falls back to this connection, as DC does.
+        """
+        fs = object.__new__(type(self))  # bypass fsspec's instance cache, which would return self
+        # Settings VFSManager sets after construction; _connect() reads them while logging in.
+        for name in ("_custom_encoding", "_custom_passive"):
+            if name in self.__dict__:
+                setattr(fs, name, self.__dict__[name])
+        fs.__init__(*self.storage_args, **self.storage_options)
+        # What fsspec's metaclass sets on a new instance; a token of its own, as it is another connection.
+        fs.storage_args, fs.storage_options = self.storage_args, self.storage_options
+        fs._fs_token_ = uuid.uuid4().hex
+        fs.dircache = self.dircache
+        fs._rest_supported = self._rest_supported
+        return fs
+
+    def logout(self) -> None:
+        """Say goodbye and close the control connection (Double Commander's ``Logout``)."""
+        with self._lock:
+            try:
+                self.ftp.quit()
+            except (ftplib.Error, OSError, EOFError) as exc:
+                logger.debug("FTP QUIT to %s failed: %s", self.host, exc)  # already gone
+                self.ftp.close()
 
     def _probe_rest(self) -> bool:
         try:
@@ -99,29 +145,32 @@ class ATBFTPFileSystem(FTPFileSystem):
         If ``op`` still fails because the server closed it, ``op`` runs once more on a new
         connection, unless ``moved()`` reports that file data was already transferred.
         FTP error replies propagate unchanged, and so does a failed reconnect.
+
+        Other threads wait until ``op`` is done: ftplib cannot run two commands at once.
         """
-        if self._op_depth:
-            return op()  # nested in another operation, which handles the drop
-        self._op_depth += 1
-        try:
-            if not self._control_alive():
-                logger.info("FTP control connection to %s was closed by the server; reconnecting", self.host)
-                self._reconnect()
-            ftp = self.ftp
+        with self._lock:
+            if self._op_depth:
+                return op()  # nested in another operation, which handles the drop
+            self._op_depth += 1
             try:
-                result = op()
-                if not _closed_by_server(ftp):
-                    return result
-                # fsspec's ls() turns every ftplib error, 421 included, into a fallback listing.
-            except BaseException as exc:
-                if not _closed_by_server(ftp, exc) or (moved is not None and moved()):
-                    raise
-            logger.info("FTP control connection to %s dropped; reconnecting to retry once", self.host)
-            if self.ftp is ftp or not self._control_alive():  # run_transfer may have reconnected
-                self._reconnect()
-            return op()
-        finally:
-            self._op_depth -= 1
+                if not self._control_alive():
+                    logger.info("FTP control connection to %s was closed by the server; reconnecting", self.host)
+                    self._reconnect()
+                ftp = self.ftp
+                try:
+                    result = op()
+                    if not _closed_by_server(ftp):
+                        return result
+                    # fsspec's ls() turns every ftplib error, 421 included, into a fallback listing.
+                except BaseException as exc:
+                    if not _closed_by_server(ftp, exc) or (moved is not None and moved()):
+                        raise
+                logger.info("FTP control connection to %s dropped; reconnecting to retry once", self.host)
+                if self.ftp is ftp or not self._control_alive():  # run_transfer may have reconnected
+                    self._reconnect()
+                return op()
+            finally:
+                self._op_depth -= 1
 
     def _control_alive(self) -> bool:
         """Whether the idle control connection is still usable (Double Commander's ``NetworkError``).

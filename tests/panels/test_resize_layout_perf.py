@@ -159,7 +159,14 @@ def test_main_window_resize_does_not_reset_footer_fonts_or_heights(qtbot, tmp_pa
         mp.setattr(win, "_update_cmd_prompt", _counting_prompt)
 
         # Resize across wide widths where F-key compact state does not change and cmdline is hidden.
-        for width in (1180, 1140, 1100, 1220):
+        # The widths start above the window's own compact threshold, which depends on the
+        # platform's UI font (DejaVu Sans on Linux CI is wider than the macOS system font).
+        count = len(win._fkey_buttons)
+        full_labels_width = (
+            win._fkey_max_label_width * count + 32 + win.fkeys_layout.spacing() * (count - 1)
+        )
+        base = max(1100, full_labels_width + 8)
+        for width in (base + 80, base + 40, base, base + 120):
             win.resize(width, 780)
             QApplication.processEvents()
 

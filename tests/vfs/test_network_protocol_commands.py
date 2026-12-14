@@ -9,6 +9,7 @@ from atbcmder.core.cmd_registry import reset_registry
 from atbcmder.ui.main_window import MainWindow
 from atbcmder.ui.network_connection_dialog import NetworkConnectionDialog
 from atbcmder.vfs.session_cache import VFSSessionCache
+from tests._platform import pretend_platform
 
 MW = "atbcmder.ui.main_window_network"
 
@@ -33,7 +34,10 @@ def window(qtbot):
         ("cm_GDriveConnect", "gdrive"),
     ],
 )
-def test_connect_command_preselects_its_protocol(window: MainWindow, command: str, scheme: str) -> None:
+def test_connect_command_preselects_its_protocol(
+    window: MainWindow, command: str, scheme: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pretend_platform(monkeypatch, "darwin")  # Samba mounting is macOS-only
     seen: list[str] = []
 
     def fake_exec(dlg: NetworkConnectionDialog) -> int:

@@ -18796,3 +18796,142 @@ msgstr "Storleiksoversikt"
 #: src/atbcmder/ui/editor/window.py:536
 msgid "Find and replace text (⇧⌘H)"
 msgstr "Finn og erstatt tekst (⇧⌘H)"
+
+#: src/atbcmder/platform/capabilities.py:132
+msgid "%s is not available on Linux."
+msgstr "%s er ikkje tilgjengeleg på Linux."
+
+#: src/atbcmder/ui/dialogs.py:98
+msgid "A modern, keyboard-native dual-pane file manager."
+msgstr "Ein moderne, tastaturorientert filhandsamar med to panel."
+
+#: src/atbcmder/ui/main_window_navigation.py:263
+msgid "AirDrop"
+msgstr "AirDrop"
+
+#: src/atbcmder/ui/main_window_tool_panels.py:176
+msgid "Clean System"
+msgstr "Rydd opp i systemet"
+
+#: src/atbcmder/ui/main_window_menus.py:756
+msgid ""
+"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
+"P/SFTP/WebDAV connections."
+msgstr "Tilkoblingsbehandling.\n\nLegg til, rediger, slett og koble til lagrede FTP/SFTP/WebDAV-tilkoblinger."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:539
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), Remote & Cloud Drives (Network → "
+"Manage Connections... for FTP/SFTP/WebDAV/Google Drive/Dropbox),"
+" and Custom Columns (Configuration → Preferences...). Visit <a h"
+"ref=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guid"
+"es."
+msgstr "Utforsk fleire funksjonar: Filarkivering (Fil → Pakk filer...), Fulltekstsøk (Kommandoer → Søk... eller Alt+F7), Mappesynkronisering (Kommandoer → Synkronisér mapper...), Fjern- og skystasjonar (Nettverk → Administrer tilkoplingar... for FTP/SFTP/WebDAV/Google Drive/Dropbox) og Eigendefinerte kolonnar (Oppsett → Innstillinger...). Besøk <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for rettleiingar."
+
+#: src/atbcmder/platform/capabilities.py:131
+msgid "Feature Unavailable"
+msgstr "Funksjonen er ikkje tilgjengeleg"
+
+#: src/atbcmder/ui/main_window_menus.py:1069
+msgid "Get ATBCmder for &macOS..."
+msgstr "Hent ATBCmder for &macOS..."
+
+#: cmd:cm_GetMacOSVersion:0
+msgid "Get ATBCmder for macOS"
+msgstr "Hent ATBCmder for macOS"
+
+#: src/atbcmder/ui/dialogs.py:62
+#: src/atbcmder/ui/dialogs.py:110
+msgid "Get ATBCmder for macOS..."
+msgstr "Hent ATBCmder for macOS..."
+
+#: src/atbcmder/ui/dialogs.py:113
+msgid "License: Free Edition for Linux"
+msgstr "Lisens: Gratisutgåve for Linux"
+
+#: src/atbcmder/ui/main_window_file_commands.py:677
+msgid "No terminal emulator was found on this system."
+msgstr "Fann ingen terminalemulator på dette systemet."
+
+#: src/atbcmder/ui/main_window_network.py:69
+msgid "Not available on Linux"
+msgstr "Ikkje tilgjengeleg på Linux"
+
+#: src/atbcmder/vfs/samba_mounter.py:95
+msgid "Samba connections are not available on Linux yet."
+msgstr "Samba-tilkoplingar er ikkje tilgjengelege på Linux enno."
+
+#: src/atbcmder/platform/file_manager.py:31
+msgid "Show in File Manager"
+msgstr "Vis i filhandsamar"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:194
+msgid "This file has no embedded preview that can be shown on Linux."
+msgstr "Denne fila har ingen innebygd førehandsvising som kan visast på Linux."
+
+#: src/atbcmder/ui/main_window_tool_panels.py:199
+msgid "Uninstall App"
+msgstr "Avinstaller app"
+
+#: src/atbcmder/core/upgrade_manager.py:612
+#: src/atbcmder/core/upgrade_manager.py:619
+#: src/atbcmder/core/upgrade_manager.py:624
+#: src/atbcmder/core/upgrade_manager.py:630
+#: src/atbcmder/core/upgrade_manager.py:632
+#: src/atbcmder/core/upgrade_manager.py:666
+#: src/atbcmder/core/upgrade_manager.py:670
+msgid "The update archive is not valid."
+msgstr "Oppdateringsarkivet er ugyldig."
+
+#: src/atbcmder/core/upgrade_manager.py:590
+#: src/atbcmder/core/upgrade_manager.py:602
+#: src/atbcmder/core/upgrade_manager.py:653
+#: src/atbcmder/core/upgrade_manager.py:657
+#: src/atbcmder/core/upgrade_manager.py:678
+#: src/atbcmder/core/upgrade_manager.py:683
+msgid "The update location is not writable."
+msgstr "Kan ikkje skrive til plasseringa for oppdateringa."
+
+#: src/atbcmder/core/upgrade_manager.py:371
+#: src/atbcmder/core/upgrade_manager.py:545
+#: src/atbcmder/core/upgrade_manager.py:571
+msgid "The update's signature could not be verified."
+msgstr "Signaturen til oppdateringa kunne ikkje stadfestast."
+
+#: src/atbcmder/core/upgrade_manager.py:538
+msgid "This update cannot be installed automatically on this system."
+msgstr "Denne oppdateringa kan ikkje installerast automatisk på dette systemet."
+
+#: src/atbcmder/ui/upgrade_dialog.py:154
+msgid "Automatic updates are not available for this installation."
+msgstr "Automatiske oppdateringar er ikkje tilgjengelege for denne installasjonen."
+
+#: src/atbcmder/ui/upgrade_dialog.py:127
+msgid "Download and Update"
+msgstr "Last ned og oppdater"
+
+#: src/atbcmder/ui/upgrade_dialog.py:128
+#: src/atbcmder/ui/upgrade_dialog.py:474
+msgid "Open Download Page"
+msgstr "Opne nedlastingssida"
+
+#: src/atbcmder/ui/upgrade_dialog.py:470
+msgid ""
+"The update could not be verified and was not installed. It may h"
+"ave been tampered with. You can download it from the download pa"
+"ge instead."
+msgstr "Oppdateringa kunne ikkje stadfestast og vart ikkje installert. Ho kan ha vorte tukla med. Du kan laste ho ned frå nedlastingssida i staden."
+
+#: src/atbcmder/ui/upgrade_dialog.py:151
+msgid "Update ATBCmder with your AUR helper, for example %s or %s."
+msgstr "Oppdater ATBCmder med AUR-hjelparen din, til dømes %s eller %s."
+
+#: src/atbcmder/ui/upgrade_dialog.py:153
+msgid "Update ATBCmder with your system's package manager."
+msgstr "Oppdater ATBCmder med pakkehandsamaren i systemet ditt."
+
+#: src/atbcmder/ui/upgrade_dialog.py:469
+msgid "Update Not Verified"
+msgstr "Oppdateringa er ikkje stadfesta"

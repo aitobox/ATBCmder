@@ -18,6 +18,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+from tests._platform import macos_only
 
 
 
@@ -31,6 +32,7 @@ class TestIsSandboxed:
         from atbcmder.platform.macos_sandbox import is_sandboxed
         assert is_sandboxed() is False
 
+    @macos_only("app sandbox security-scoped bookmarks")
     def test_sandboxed_when_env_set(self, monkeypatch):
         monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.example.app")
         from atbcmder.platform.macos_sandbox import is_sandboxed
@@ -115,6 +117,7 @@ class TestSandboxBookmarkManagerSave:
             loaded = plistlib.load(fh)
         assert loaded == {"/path/b": b"\xbb"}
 
+    @macos_only("app sandbox security-scoped bookmarks")
     def test_save_handles_exception_gracefully(self, tmp_path, monkeypatch, capsys):
         import atbcmder.core.config as cfg_mod
         monkeypatch.setattr(cfg_mod, "_CONFIG_DIR", tmp_path)
@@ -186,6 +189,7 @@ class TestRestoreAllMocked:
         assert mgr._bookmarks == {}
         assert mgr._accessed_urls == []
 
+    @macos_only("app sandbox security-scoped bookmarks")
     def test_restore_all_loads_valid_bookmarks(self, tmp_path, monkeypatch):
         """Valid bookmarks are loaded and access is started."""
         monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.example.app")
@@ -218,6 +222,7 @@ class TestRestoreAllMocked:
         assert "/mnt/nas" in mgr._bookmarks
         assert len(mgr._accessed_urls) == 1
 
+    @macos_only("app sandbox security-scoped bookmarks")
     def test_restore_all_falls_back_when_url_path_is_none_or_non_string(self, tmp_path, monkeypatch):
         """When resolved url.path() is None or non-string, path falls back to the original key."""
         monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.example.app")
@@ -250,6 +255,7 @@ class TestRestoreAllMocked:
         assert "/mnt/nas" in mgr._bookmarks
         assert len(mgr._accessed_urls) == 1
 
+    @macos_only("app sandbox security-scoped bookmarks")
     def test_restore_all_updates_canonicalized_path(self, tmp_path, monkeypatch):
         """When resolved url.path() returns a new path, the bookmarks key and plist are updated."""
         monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.example.app")
@@ -285,6 +291,7 @@ class TestRestoreAllMocked:
             saved = plistlib.load(fh)
         assert "/System/Volumes/Data/mnt/nas" in saved
 
+    @macos_only("app sandbox security-scoped bookmarks")
     def test_restore_all_prunes_stale_bookmarks(self, tmp_path, monkeypatch):
         """Bookmarks that fail to resolve are pruned and plist is re-saved."""
         monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.example.app")

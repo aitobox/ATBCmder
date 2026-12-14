@@ -21,6 +21,15 @@ def font_for(role: FontRole, base_size: int) -> QFont:
     return font
 
 
+def monospace_font(size: int) -> QFont:
+    """Return a fixed-width font: Menlo on macOS, an installed Linux monospace family elsewhere."""
+    from atbcmder.platform.linux_defaults import monospace_family
+
+    font = QFont(monospace_family(), size)
+    font.setStyleHint(QFont.StyleHint.Monospace)
+    return font
+
+
 def row_height(font: QFont, minimum: int = 26) -> int:
     return max(minimum, QFontMetrics(font).height() + 6)
 

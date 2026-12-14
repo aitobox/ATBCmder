@@ -21,8 +21,10 @@ from atbcmder.ui.system_tools.disk_analyze_panel import DiskAnalyzePanel
 from atbcmder.ui.system_tools.status_bar_widget import StatusBarWidget
 from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
 from atbcmder.ui.system_tools.uninstall_panel import UninstallPanel
+from tests._platform import macos_only
 
 
+@macos_only("Clean System and Uninstall App menu items")
 def test_atbsys_e2e_main_window_subsystem_initialization(qapp):
     """Verify MainWindow integrates StatusBarWidget, Tools menu items, and commands."""
     i18n.setup(language="en")

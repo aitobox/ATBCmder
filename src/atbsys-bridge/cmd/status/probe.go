@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"os/exec"
+	"runtime"
 	"strings"
 	"sync"
 	"time"
@@ -70,14 +71,18 @@ type processTracker struct {
 type collector struct {
 	run             probeRunner
 	nativeProcesses func(context.Context) ([]ProcessInfo, float64, bool)
-	cpuModel        cachedString
-	memoryTotal     cachedString
-	gpuModel        cachedString
-	batteryHealth   cachedString
-	networkMu       sync.Mutex
-	previous        map[string]networkSample
-	lastInterface   string
-	procs           processTracker
+	// preferNative skips the ps probe where the native reader needs no subprocess (Linux /proc).
+	preferNative bool
+	// fsRoot prefixes /proc and /sys reads on Linux; empty means the real root.
+	fsRoot        string
+	cpuModel      cachedString
+	memoryTotal   cachedString
+	gpuModel      cachedString
+	batteryHealth cachedString
+	networkMu     sync.Mutex
+	previous      map[string]networkSample
+	lastInterface string
+	procs         processTracker
 }
 
 func newCollector(run probeRunner) *collector {
@@ -92,6 +97,7 @@ func newCollector(run probeRunner) *collector {
 	if c.run == nil {
 		c.run = runSystemProbe
 		c.nativeProcesses = c.collectNativeProcesses
+		c.preferNative = runtime.GOOS == "linux"
 	}
 	return c
 }

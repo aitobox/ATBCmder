@@ -21,6 +21,18 @@ logger = logging.getLogger(__name__)
 BINARY_NAME = "atbsys"
 
 
+
+def _is_packaged_build(exe_dir: Path) -> bool:
+    """True for a frozen app or a Nuitka standalone bundle.
+
+    Nuitka leaves sys.frozen unset but defines ``__compiled__`` in compiled
+    modules, and the Linux packages ship an ``install_source`` marker next to
+    the executable, so either one also counts as a packaged build.
+    """
+    if getattr(sys, "frozen", False) or "__compiled__" in globals():
+        return True
+    return (exe_dir / "install_source").is_file()
+
 class AtbSysInstaller:
     """Manages discovery, validation, and compilation of atbsys binary."""
 
@@ -50,7 +62,8 @@ class AtbSysInstaller:
             if p.is_file() and os.access(p, os.X_OK):
                 return p
 
-        # 2. Packaged macOS app bundle candidates (prioritized if sys.frozen is True)
+        # 2. Packaged app candidates, first when running from a packaged build
+        #    (py2app/PyInstaller set sys.frozen; Nuitka standalone does not).
         exe_dir = Path(sys.executable).resolve().parent
         bundle_candidates = [
             exe_dir / BINARY_NAME,
@@ -61,7 +74,7 @@ class AtbSysInstaller:
             exe_dir.parent / "Helpers" / BINARY_NAME,
             exe_dir.parent / "SharedSupport" / BINARY_NAME,
         ]
-        is_frozen = getattr(sys, "frozen", False)
+        is_frozen = _is_packaged_build(exe_dir)
         if is_frozen:
             for cand in bundle_candidates:
                 if cand.is_file() and os.access(cand, os.X_OK):

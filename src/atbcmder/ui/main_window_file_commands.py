@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 from pathlib import Path
 
 from PySide6.QtCore import QEventLoop, QObject, QPoint, QThread, Signal
@@ -669,6 +670,13 @@ class FileCommandsMixin:
         if hint_msg:
             self._show_panel_message(hint_msg, 4000)
         terminal_tool = self._cfg.get("tools", "terminal", default="")
+        if sys.platform.startswith("linux"):
+            from ..platform.terminal import open_linux_terminal
+            if not open_linux_terminal(cwd, terminal_tool):
+                self._show_panel_message(
+                    tr("No terminal emulator was found on this system."), 6000
+                )
+            return
         command: list[str] = []
         if os.name == "posix":
             command = ["open", "-a", terminal_tool or "Terminal", cwd]

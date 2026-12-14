@@ -311,6 +311,28 @@ class _CarbonGlobalHotkeyListener:
         pass
 
 
+_WARNED: set[str] = set()
+
+
+def _warn_once(key: str, message: str) -> None:
+    """Log *message* the first time *key* is seen in this process."""
+    if key not in _WARNED:
+        _WARNED.add(key)
+        logger.warning(message)
+
+
+def _linux_global_hotkeys_unsupported(environ: dict[str, str] | None = None) -> bool:
+    """Return whether this Linux session cannot grab global hotkeys through X11.
+
+    Wayland compositors do not let clients grab keys globally, and pynput's X11
+    backend there only sees keys typed into other XWayland windows.
+    """
+    env = os.environ if environ is None else environ
+    if env.get("XDG_SESSION_TYPE", "").lower() == "wayland" or env.get("WAYLAND_DISPLAY"):
+        return True
+    return not env.get("DISPLAY")
+
+
 @functools.cache
 def _load_pynput_hotkeys() -> type | None:
     """Import pynput and build the hotkey listener class on first need.
@@ -319,10 +341,16 @@ def _load_pynput_hotkeys() -> type | None:
     listener normally handles global hotkeys, so pynput is only a fallback.
     Returns ``None`` when pynput is not installed.
     """
+    if sys.platform.startswith("linux") and _linux_global_hotkeys_unsupported():
+        _warn_once("wayland", "Global hotkeys are not available in a Wayland session; listener disabled.")
+        return None
     try:
         from pynput import keyboard as pynput_keyboard
         from pynput.keyboard import KeyCode
     except ImportError:
+        return None
+    except Exception as exc:  # Xlib.error.DisplayError, OSError, RuntimeError on headless X11
+        _warn_once("pynput", f"Global hotkeys are unavailable ({exc.__class__.__name__}: {exc}); listener disabled.")
         return None
 
     if sys.platform == "darwin":
@@ -384,7 +412,7 @@ class GlobalHotkeyWorker(QObject):
                     return
             hotkeys_cls = _load_pynput_hotkeys()
             if hotkeys_cls is None:
-                logger.warning("pynput is not available, global hotkey listener disabled")
+                _warn_once("missing", "pynput is not available, global hotkey listener disabled")
                 return
             self._listener = hotkeys_cls({
                 self.hotkey_str: self._on_activate
@@ -392,7 +420,8 @@ class GlobalHotkeyWorker(QObject):
             self._listener.daemon = True
             self._listener.start()
         except Exception as e:
-            logger.warning(f"Failed to start global hotkey listener: {e}")
+            self._listener = None
+            _warn_once("start", f"Failed to start global hotkey listener: {e}")
 
     def isRunning(self) -> bool:
         if self._is_testing:

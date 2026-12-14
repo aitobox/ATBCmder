@@ -14,6 +14,7 @@ from PySide6.QtCore import QFileSystemWatcher
 from atbcmder.core import dir_watcher
 from atbcmder.core.dir_watcher import DirWatcher
 from atbcmder.core.fs_model import FileSystemModel
+from tests._platform import macos_only
 
 # Lets a new watch go live before the test changes the folder.
 SETTLE_MS = 200
@@ -95,6 +96,7 @@ def test_reports_what_qfilesystemwatcher_reports(qtbot, settled, case):
 # QFileSystemWatcher reports only the deletion of a watched folder, so a panel whose
 # folder was moved away keeps listing a path that no longer exists. DirWatcher reports
 # the move too, and the panel handles it as it handles a deleted folder.
+@macos_only("Qt's inotify watcher does not report a watched folder being moved")
 @pytest.mark.parametrize("case", MOVES)
 def test_reports_the_folder_moving_away(qtbot, settled, case):
     folder, _ = settled[case]
@@ -226,6 +228,7 @@ def test_names_keep_the_spelling_fsevents_reports() -> None:
     assert _changed_children(root, [raw], [0x100]) == (True, frozenset({decomposed}))
 
 
+@macos_only("FSEvents names the changed children")
 def test_reports_the_changed_names(qtbot, tmp_path):
     watcher = DirWatcher()
     seen: list[tuple[str, frozenset[str] | None]] = []
@@ -251,3 +254,18 @@ def test_fallback_reports_no_names(qtbot, tmp_path, monkeypatch):
 
     qtbot.waitUntil(lambda: bool(seen), timeout=VERDICT_MS)
     assert seen[0] == (str(tmp_path), None)
+
+
+def test_refused_watch_logs_once_without_keeping_the_path(tmp_path: Path, monkeypatch, caplog) -> None:
+    """Linux inotify exhaustion: addPath fails, the watcher logs once and stays usable."""
+    monkeypatch.setattr(dir_watcher, "FSEvents", None)
+    monkeypatch.setattr(dir_watcher, "_watch_limit_warned", False)
+    monkeypatch.setattr(QFileSystemWatcher, "addPath", lambda self, path: False)
+    watcher = DirWatcher()
+    first, second = tmp_path / "a", tmp_path / "b"
+    first.mkdir()
+    second.mkdir()
+    assert watcher.addPath(str(first)) is False
+    assert watcher.addPath(str(second)) is False
+    assert watcher.directories() == []
+    assert len([r for r in caplog.records if "Could not watch" in r.getMessage()]) == 1

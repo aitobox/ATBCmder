@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QMessageBox
 
 from atbcmder.core.atbsys.schemas import AppInfo, AppRemnant, UninstallPreview
 from atbcmder.ui.system_tools.uninstall_panel import UninstallPanel
+from tests._platform import macos_only
 
 
 def test_uninstall_panel_initial_state(qapp):
@@ -215,6 +216,7 @@ def test_uninstall_panel_preview_mismatch_ignored(qapp):
     assert panel.detail_name_label.text() != "App2"
 
 
+@macos_only("Uninstall App menu item")
 def test_main_window_uninstall_app_menu(qapp):
     """Verify MainWindow has Uninstall App... action in Tools menu and cmd_UninstallApp."""
     from atbcmder.ui.main_window import MainWindow

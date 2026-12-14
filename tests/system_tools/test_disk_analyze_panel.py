@@ -98,8 +98,9 @@ def test_disk_analyze_panel_selection_sync(qapp):
     assert model.data(current, Qt.ItemDataRole.DisplayRole) == "file_a.txt"
 
 
-def test_disk_analyze_panel_actions_and_signals(qapp):
+def test_disk_analyze_panel_actions_and_signals(qapp, monkeypatch):
     """Verify Action buttons (Finder, Trash, Open in Panel) and signal emission."""
+    monkeypatch.setattr("sys.platform", "darwin")  # the button's "open -R" path
     panel = DiskAnalyzePanel(target_path="/tmp")
     tree = AnalyzeTree(
         root="/tmp",
@@ -251,8 +252,9 @@ def test_disk_analyze_panel_relative_path_normalization(qapp, tmp_path):
     panel.close()
 
 
-def test_disk_analyze_panel_action_buttons_with_real_paths(qapp, tmp_path):
+def test_disk_analyze_panel_action_buttons_with_real_paths(qapp, tmp_path, monkeypatch):
     """Verify get_selected_path, _on_reveal_finder, _on_move_to_trash, and _on_open_in_panel."""
+    monkeypatch.setattr("sys.platform", "darwin")  # the button's "open -R" path
     test_file = tmp_path / "sample.txt"
     test_file.write_text("hello world")
 

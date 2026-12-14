@@ -335,14 +335,14 @@ body {{
 }}
 .prompt-in {{
     color: {prompt_in};
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
+    font-family: "Menlo", "Monaco", "Consolas", "DejaVu Sans Mono", "Courier", monospace;
     font-size: {font_px('footnote')}px;
     font-weight: 600;
     margin-bottom: 4px;
 }}
 .prompt-out {{
     color: {prompt_out};
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
+    font-family: "Menlo", "Monaco", "Consolas", "DejaVu Sans Mono", "Courier", monospace;
     font-size: {font_px('footnote')}px;
     font-weight: 600;
     margin-top: 8px;
@@ -354,7 +354,7 @@ body {{
     border: 1px solid {inner_border};
     border-radius: 6px;
     padding: 12px 14px;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
+    font-family: "Menlo", "Monaco", "Consolas", "DejaVu Sans Mono", "Courier", monospace;
     font-size: {font_px('body')}px;
     line-height: 1.45;
     overflow: auto;
@@ -364,7 +364,7 @@ body {{
     background-color: {stream_bg};
     border-left: 3px solid {prompt_in};
     padding: 6px 12px;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
+    font-family: "Menlo", "Monaco", "Consolas", "DejaVu Sans Mono", "Courier", monospace;
     font-size: {font_px('footnote')}px;
     color: {body_text};
     margin: 4px 0;
@@ -373,7 +373,7 @@ body {{
     background-color: {stderr_bg};
     border-left: 3px solid {stderr_border};
     padding: 6px 12px;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
+    font-family: "Menlo", "Monaco", "Consolas", "DejaVu Sans Mono", "Courier", monospace;
     font-size: {font_px('footnote')}px;
     color: {stderr_text};
     margin: 4px 0;
@@ -382,7 +382,7 @@ body {{
     background-color: {err_bg};
     border-left: 3px solid {err_text};
     padding: 8px 12px;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
+    font-family: "Menlo", "Monaco", "Consolas", "DejaVu Sans Mono", "Courier", monospace;
     font-size: {font_px('footnote')}px;
     color: {err_text};
     margin: 4px 0;
@@ -432,7 +432,7 @@ table.dataframe tbody tr:nth-child(even) {{
     border: 1px solid {inner_border};
     border-radius: 6px;
     padding: 12px 14px;
-    font-family: "Menlo", "Monaco", "Consolas", "Courier";
+    font-family: "Menlo", "Monaco", "Consolas", "DejaVu Sans Mono", "Courier", monospace;
     font-size: {font_px('body')}px;
     line-height: 1.45;
 }}

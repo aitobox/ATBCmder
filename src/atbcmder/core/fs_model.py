@@ -125,6 +125,12 @@ def _format_plural_status(template: str, fallback: str, *args: object) -> str:
         return fallback % args
 
 
+
+def _color_tags_enabled(cfg: Config) -> bool:
+    """Finder color tags are on: the setting is set and the OS has them (macOS)."""
+    from atbcmder.platform.capabilities import feature_available
+    return bool(cfg.get("view", "show_color_tags", default=False)) and feature_available("finder_color_tags")
+
 class FileSystemModel(QAbstractTableModel):
     path_changed = Signal(str)
     directory_entered = Signal(str)       # committed navigation to a different directory
@@ -261,7 +267,7 @@ class FileSystemModel(QAbstractTableModel):
         self.apply_auto_refresh_config()
         # Color tag feature flag — read from config (default OFF)
         self._color_tag_enabled: bool = bool(
-            self._cfg.get("view", "show_color_tags", default=False)
+            _color_tags_enabled(self._cfg)
         )
         # Color tag cache + background loader (Issues #21/#22)
         self._color_tag_cache: dict[str, list[str]] = {}
@@ -314,7 +320,7 @@ class FileSystemModel(QAbstractTableModel):
         """
         # Always re-sync enabled flag with config
         self._color_tag_enabled = bool(
-            self._cfg.get("view", "show_color_tags", default=False)
+            _color_tags_enabled(self._cfg)
         )
         if not self._color_tag_enabled or sys.platform != "darwin":
             self._retire_tag_loader()
@@ -540,7 +546,7 @@ class FileSystemModel(QAbstractTableModel):
         starts or stops the polling timer accordingly.
         """
         cfg = Config()
-        enabled = bool(cfg.get("view", "show_color_tags", default=False))
+        enabled = bool(_color_tags_enabled(cfg))
         self._color_tag_enabled = enabled
 
         if not enabled:

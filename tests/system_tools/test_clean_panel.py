@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QMessageBox
 from atbcmder.core.atbsys.schemas import CleanCategory
 from atbcmder.ui.system_tools.clean_panel import CleanPanel, WhitelistDialog
 from tests._paths import REPO_ROOT
+from tests._platform import macos_only
 
 
 def test_clean_panel_initial_state(qapp):
@@ -173,6 +174,7 @@ def test_whitelist_dialog(qapp):
     assert "/tmp/another" in dlg.get_whitelist()
 
 
+@macos_only("Clean System menu item")
 def test_main_window_clean_system_menu(qapp):
     """Verify MainWindow has Clean System action in Tools menu and cmd_CleanSystem."""
     from atbcmder.ui.main_window import MainWindow

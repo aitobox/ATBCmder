@@ -238,6 +238,7 @@ def test_license_mock_honored_in_dev_build(monkeypatch: pytest.MonkeyPatch) -> N
 def test_license_mock_ignored_in_frozen_build(monkeypatch: pytest.MonkeyPatch) -> None:
     from atbcmder.core.license_service import LicenseService, LicenseState
     monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "platform", "darwin")  # Linux is always the free edition
     monkeypatch.setenv("ATB_LICENSE_MOCK", "LICENSED")
     svc = LicenseService(dylib_path="/nonexistent/libatblicense.dylib")
     svc._lib = None

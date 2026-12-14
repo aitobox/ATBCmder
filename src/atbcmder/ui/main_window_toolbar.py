@@ -420,6 +420,13 @@ class ToolbarMixin:
         if not hasattr(self, "_license_badge") or self._license_badge is None:
             return
 
+        from atbcmder.platform.capabilities import feature_available
+        if not feature_available("storekit_licensing"):
+            # Free Linux edition: no Pro badge, trial counter or paywall entry.
+            self._license_badge.setProperty("license_available", False)
+            self._license_badge.setVisible(False)
+            return
+
         self._license_badge.setProperty("license_available", state in (LicenseState.LICENSED, LicenseState.TRIAL_ACTIVE, LicenseState.TRIAL_EXPIRED))
         if state == LicenseState.LICENSED:
             self._license_badge.setText(f" 🟢 {tr('Pro')} ")

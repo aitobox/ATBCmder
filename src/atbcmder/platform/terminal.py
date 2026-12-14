@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from collections.abc import Callable
 from typing import Optional
 
 from ..core.i18n import safe_tr, tr
@@ -311,8 +312,12 @@ def _open_terminal_prefilled(command: str, work_dir: str, terminal_app: str) -> 
                 shutil.rmtree(os.path.dirname(launcher), ignore_errors=True)
                 return False
         else:
-            term = app or os.environ.get("TERMINAL") or "x-terminal-emulator"
-            subprocess.Popen([term, "-e", "bash", launcher], cwd=work_dir or None)
+            resolved = resolve_linux_terminal(app)
+            if resolved is None or not _popen_linux_terminal(
+                [resolved[0], *resolved[1], "bash", launcher], work_dir
+            ):
+                shutil.rmtree(os.path.dirname(launcher), ignore_errors=True)
+                return False
     except OSError:
         shutil.rmtree(os.path.dirname(launcher), ignore_errors=True)
         raise
@@ -498,13 +503,77 @@ def _open_terminal_windows(command: str, work_dir: str, terminal_app: str) -> bo
     return True
 
 
-def _open_terminal_linux(command: str, work_dir: str, terminal_app: str) -> bool:
-    """Open Linux terminal emulator and run command."""
-    term = terminal_app.strip() or os.environ.get("TERMINAL") or "x-terminal-emulator"
-    shell_cmd = f"cd {shlex.quote(work_dir)} && {command}; exec bash" if work_dir else f"{command}; exec bash"
+# Linux terminal emulators, probed in this order after the configured terminal and
+# $TERMINAL. Each maps to the arguments that make it run a command (the command's
+# argv follows): "--" for the GNOME family, "-x" where "-e" takes a single string.
+LINUX_TERMINALS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("x-terminal-emulator", ("-e",)),
+    ("ptyxis", ("--",)),
+    ("kgx", ("--",)),
+    ("gnome-terminal", ("--",)),
+    ("konsole", ("-e",)),
+    ("xfce4-terminal", ("-x",)),
+    ("kitty", ()),
+    ("alacritty", ("-e",)),
+    ("wezterm", ("start", "--")),
+    ("foot", ()),
+    ("tilix", ("-x",)),
+    ("mate-terminal", ("-x",)),
+    ("xterm", ("-e",)),
+)
+_LINUX_EXEC_ARGS = dict(LINUX_TERMINALS)
 
-    subprocess.Popen(
-        [term, "-e", "bash", "-c", shell_cmd],
-        cwd=work_dir or None,
-    )
+
+def resolve_linux_terminal(
+    terminal_app: str = "",
+    *,
+    which: Callable[[str], str | None] | None = None,
+) -> tuple[str, tuple[str, ...]] | None:
+    """Return ``(terminal, exec_args)`` for the first usable Linux terminal emulator.
+
+    A terminal set in the options is used as configured even when it is not on
+    ``PATH`` (it may be an absolute path or a wrapper); otherwise ``$TERMINAL`` and
+    the known emulators are probed in order. Returns ``None`` when none is installed.
+    """
+    which = which or shutil.which
+    configured = terminal_app.strip()
+    if configured:
+        # A configured terminal keeps the classic xterm "-e" convention it always got;
+        # only the GNOME family, whose "-e" takes a single string, needs "--".
+        name = os.path.basename(configured)
+        return configured, (("--",) if _LINUX_EXEC_ARGS.get(name) == ("--",) else ("-e",))
+    env_term = os.environ.get("TERMINAL", "").strip()
+    candidates = ([env_term] if env_term else []) + [name for name, _ in LINUX_TERMINALS]
+    for name in candidates:
+        if which(name):
+            return name, _LINUX_EXEC_ARGS.get(os.path.basename(name), ("-e",))
+    return None
+
+
+def _popen_linux_terminal(argv: list[str], work_dir: str) -> bool:
+    try:
+        subprocess.Popen(argv, cwd=work_dir or None, start_new_session=True)
+    except OSError as exc:
+        logger.warning("Could not start terminal %s: %s", argv[0], exc)
+        return False
     return True
+
+
+def open_linux_terminal(work_dir: str = "", terminal_app: str = "") -> bool:
+    """Open a Linux terminal window in *work_dir*. Return ``False`` when none could start."""
+    resolved = resolve_linux_terminal(terminal_app)
+    if resolved is None:
+        logger.warning("No terminal emulator found on this system.")
+        return False
+    return _popen_linux_terminal([resolved[0]], work_dir)
+
+
+def _open_terminal_linux(command: str, work_dir: str, terminal_app: str) -> bool:
+    """Open a Linux terminal emulator and run *command*, keeping the shell open after it."""
+    resolved = resolve_linux_terminal(terminal_app)
+    if resolved is None:
+        logger.warning("No terminal emulator found to run: %s", command)
+        return False
+    term, exec_args = resolved
+    shell_cmd = f"cd {shlex.quote(work_dir)} && {command}; exec bash" if work_dir else f"{command}; exec bash"
+    return _popen_linux_terminal([term, *exec_args, "bash", "-c", shell_cmd], work_dir)

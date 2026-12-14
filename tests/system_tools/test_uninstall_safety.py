@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import plistlib
 import subprocess
+from tests._platform import macos_only
 
 
 def make_app(home: Path, name: str = "Audit", bundle: str = "org.atbaudit.app") -> Path:
@@ -36,6 +37,7 @@ def call(binary: Path, home: Path, *args: str, plan: dict | None = None) -> tupl
     return process, json.loads(lines[-1]) if lines else {}
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_prefix_neighbor_is_not_a_remnant(bridge_binary: Path, tmp_path: Path) -> None:
     app = make_app(tmp_path)
     neighbor = put(tmp_path / "Library/Containers/org.atbaudit.application/Data/keep")
@@ -43,6 +45,7 @@ def test_prefix_neighbor_is_not_a_remnant(bridge_binary: Path, tmp_path: Path) -
     assert str(neighbor.parents[1]) not in [r["path"] for r in preview["remnants"]]
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_sibling_installation_keeps_shared_cache(bridge_binary: Path, tmp_path: Path) -> None:
     app = make_app(tmp_path)
     sibling = make_app(tmp_path, "Audit Copy")
@@ -54,6 +57,7 @@ def test_sibling_installation_keeps_shared_cache(bridge_binary: Path, tmp_path: 
     assert cache.exists()
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_steam_library_is_never_automatically_removed(bridge_binary: Path, tmp_path: Path) -> None:
     app = make_app(tmp_path, "Steam", "com.valvesoftware.steam")
     game = put(tmp_path / "Library/Application Support/Steam/steamapps/common/game/save")
@@ -62,6 +66,7 @@ def test_steam_library_is_never_automatically_removed(bridge_binary: Path, tmp_p
     assert game.exists()
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_application_support_is_kept_by_default(bridge_binary: Path, tmp_path: Path) -> None:
     app = make_app(tmp_path)
     data = put(tmp_path / "Library/Application Support/Audit/authored-data")
@@ -72,6 +77,7 @@ def test_application_support_is_kept_by_default(bridge_binary: Path, tmp_path: P
     assert data.exists()
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_failed_app_removal_preserves_data(bridge_binary: Path, tmp_path: Path) -> None:
     app = make_app(tmp_path)
     cache = put(tmp_path / "Library/Caches/org.atbaudit.app/cache")
@@ -92,6 +98,7 @@ def test_unknown_identity_does_not_authorize_wide_cleanup(bridge_binary: Path, t
     assert data.exists()
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_plist_date_and_nested_identifier_keep_root_identity(bridge_binary: Path, tmp_path: Path) -> None:
     from datetime import datetime
     app = make_app(tmp_path)
@@ -105,6 +112,7 @@ def test_plist_date_and_nested_identifier_keep_root_identity(bridge_binary: Path
     assert preview["app"]["name"] == "Fish & Chips"
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_reviewed_plan_survives_bundle_trash_without_finding_new_paths(bridge_binary: Path, tmp_path: Path) -> None:
     app = make_app(tmp_path)
     cache = put(tmp_path / "Library/Caches/org.atbaudit.app/cache")
@@ -125,6 +133,7 @@ def test_reviewed_plan_survives_bundle_trash_without_finding_new_paths(bridge_bi
     assert unreviewed.exists()
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_uninstall_preview_deduplicates_hardlinks_across_remnants(bridge_binary: Path, tmp_path: Path) -> None:
     app = make_app(tmp_path)
     cache = put(tmp_path / "Library/Caches/org.atbaudit.app/payload")

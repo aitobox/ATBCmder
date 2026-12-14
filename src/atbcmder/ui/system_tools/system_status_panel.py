@@ -717,7 +717,8 @@ class SystemStatusPanel(QDialog):
         act_force = menu.addAction(tr("Force Quit %1").replace("%1", app_info.name))
         menu.addSeparator()
         act_front = menu.addAction(tr("Bring to Front"))
-        act_finder = menu.addAction(tr("Reveal in Finder"))
+        from atbcmder.platform.file_manager import reveal_in_file_manager_label
+        act_finder = menu.addAction(reveal_in_file_manager_label())
 
         act_quit.triggered.connect(lambda: self._quit_app(app_info, force=False))
         act_force.triggered.connect(lambda: self._quit_app(app_info, force=True))
@@ -808,7 +809,11 @@ class SystemStatusPanel(QDialog):
         if not app_info.bundle_path:
             return
         try:
-            subprocess.Popen(["open", "-R", app_info.bundle_path])
+            if sys.platform == "darwin":
+                subprocess.Popen(["open", "-R", app_info.bundle_path])
+            else:
+                from atbcmder.platform.file_manager import reveal_path_in_file_manager
+                reveal_path_in_file_manager(app_info.bundle_path)
         except Exception as exc:
             logger.warning("Failed to reveal '%s' in Finder: %s", app_info.bundle_path, exc)
 

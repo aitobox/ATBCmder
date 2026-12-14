@@ -5,6 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
+from tests._platform import macos_only
 
 
 class TestIsDragGrantAvailable(unittest.TestCase):
@@ -91,6 +92,7 @@ class TestGetAppBundlePath(unittest.TestCase):
 
 
 # Standalone pytest function to use tmp_path fixture
+@macos_only("app sandbox drag grants")
 def test_returns_true_when_bundle_exists(tmp_path: Path) -> None:
     """Returns True when platform is darwin and bundle path exists."""
     import sys

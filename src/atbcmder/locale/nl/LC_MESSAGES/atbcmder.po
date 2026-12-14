@@ -18886,3 +18886,142 @@ msgstr "Tekengrootte-overzicht"
 #: src/atbcmder/ui/editor/window.py:536
 msgid "Find and replace text (⇧⌘H)"
 msgstr "Tekst zoeken en vervangen (⇧⌘H)"
+
+#: src/atbcmder/platform/capabilities.py:132
+msgid "%s is not available on Linux."
+msgstr "%s is niet beschikbaar op Linux."
+
+#: src/atbcmder/ui/dialogs.py:98
+msgid "A modern, keyboard-native dual-pane file manager."
+msgstr "Een moderne bestandsbeheerder met twee panelen, gemaakt voor het toetsenbord."
+
+#: src/atbcmder/ui/main_window_navigation.py:263
+msgid "AirDrop"
+msgstr "AirDrop"
+
+#: src/atbcmder/ui/main_window_tool_panels.py:176
+msgid "Clean System"
+msgstr "Systeem opschonen"
+
+#: src/atbcmder/ui/main_window_menus.py:756
+msgid ""
+"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
+"P/SFTP/WebDAV connections."
+msgstr "Verbindingsbeheer.\n\nToevoegen, bewerken, verwijderen en verbinding maken met opgeslagen FTP/SFTP/WebDAV-verbindingen."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:539
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), Remote & Cloud Drives (Network → "
+"Manage Connections... for FTP/SFTP/WebDAV/Google Drive/Dropbox),"
+" and Custom Columns (Configuration → Preferences...). Visit <a h"
+"ref=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guid"
+"es."
+msgstr "Ontdek meer functies: Bestanden archiveren (Bestand → Bestanden inpakken...), Zoeken in volledige tekst (Opdrachten → Zoeken... of Alt+F7), Mapsynchronisatie (Opdrachten → Mappen synchroniseren...), Externe en cloudstations (Netwerk → Verbindingen beheren... voor FTP/SFTP/WebDAV/Google Drive/Dropbox) en Aangepaste kolommen (Instellingen → Voorkeuren...). Bezoek <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> voor handleidingen."
+
+#: src/atbcmder/platform/capabilities.py:131
+msgid "Feature Unavailable"
+msgstr "Functie niet beschikbaar"
+
+#: src/atbcmder/ui/main_window_menus.py:1069
+msgid "Get ATBCmder for &macOS..."
+msgstr "ATBCmder voor &macOS downloaden..."
+
+#: cmd:cm_GetMacOSVersion:0
+msgid "Get ATBCmder for macOS"
+msgstr "ATBCmder voor macOS downloaden"
+
+#: src/atbcmder/ui/dialogs.py:62
+#: src/atbcmder/ui/dialogs.py:110
+msgid "Get ATBCmder for macOS..."
+msgstr "ATBCmder voor macOS downloaden..."
+
+#: src/atbcmder/ui/dialogs.py:113
+msgid "License: Free Edition for Linux"
+msgstr "Licentie: gratis editie voor Linux"
+
+#: src/atbcmder/ui/main_window_file_commands.py:677
+msgid "No terminal emulator was found on this system."
+msgstr "Er is geen terminalemulator gevonden op dit systeem."
+
+#: src/atbcmder/ui/main_window_network.py:69
+msgid "Not available on Linux"
+msgstr "Niet beschikbaar op Linux"
+
+#: src/atbcmder/vfs/samba_mounter.py:95
+msgid "Samba connections are not available on Linux yet."
+msgstr "Samba-verbindingen zijn nog niet beschikbaar op Linux."
+
+#: src/atbcmder/platform/file_manager.py:31
+msgid "Show in File Manager"
+msgstr "Weergeven in bestandsbeheer"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:194
+msgid "This file has no embedded preview that can be shown on Linux."
+msgstr "Dit bestand heeft geen ingesloten voorvertoning die op Linux kan worden weergegeven."
+
+#: src/atbcmder/ui/main_window_tool_panels.py:199
+msgid "Uninstall App"
+msgstr "App verwijderen"
+
+#: src/atbcmder/core/upgrade_manager.py:612
+#: src/atbcmder/core/upgrade_manager.py:619
+#: src/atbcmder/core/upgrade_manager.py:624
+#: src/atbcmder/core/upgrade_manager.py:630
+#: src/atbcmder/core/upgrade_manager.py:632
+#: src/atbcmder/core/upgrade_manager.py:666
+#: src/atbcmder/core/upgrade_manager.py:670
+msgid "The update archive is not valid."
+msgstr "Het update-archief is ongeldig."
+
+#: src/atbcmder/core/upgrade_manager.py:590
+#: src/atbcmder/core/upgrade_manager.py:602
+#: src/atbcmder/core/upgrade_manager.py:653
+#: src/atbcmder/core/upgrade_manager.py:657
+#: src/atbcmder/core/upgrade_manager.py:678
+#: src/atbcmder/core/upgrade_manager.py:683
+msgid "The update location is not writable."
+msgstr "Er kan niet worden geschreven naar de locatie van de update."
+
+#: src/atbcmder/core/upgrade_manager.py:371
+#: src/atbcmder/core/upgrade_manager.py:545
+#: src/atbcmder/core/upgrade_manager.py:571
+msgid "The update's signature could not be verified."
+msgstr "De handtekening van de update kon niet worden geverifieerd."
+
+#: src/atbcmder/core/upgrade_manager.py:538
+msgid "This update cannot be installed automatically on this system."
+msgstr "Deze update kan op dit systeem niet automatisch worden geïnstalleerd."
+
+#: src/atbcmder/ui/upgrade_dialog.py:154
+msgid "Automatic updates are not available for this installation."
+msgstr "Automatische updates zijn niet beschikbaar voor deze installatie."
+
+#: src/atbcmder/ui/upgrade_dialog.py:127
+msgid "Download and Update"
+msgstr "Downloaden en bijwerken"
+
+#: src/atbcmder/ui/upgrade_dialog.py:128
+#: src/atbcmder/ui/upgrade_dialog.py:474
+msgid "Open Download Page"
+msgstr "Downloadpagina openen"
+
+#: src/atbcmder/ui/upgrade_dialog.py:470
+msgid ""
+"The update could not be verified and was not installed. It may h"
+"ave been tampered with. You can download it from the download pa"
+"ge instead."
+msgstr "De update kon niet worden geverifieerd en is niet geïnstalleerd. Er is mogelijk mee geknoeid. U kunt hem in plaats daarvan downloaden van de downloadpagina."
+
+#: src/atbcmder/ui/upgrade_dialog.py:151
+msgid "Update ATBCmder with your AUR helper, for example %s or %s."
+msgstr "Werk ATBCmder bij met uw AUR-helper, bijvoorbeeld %s of %s."
+
+#: src/atbcmder/ui/upgrade_dialog.py:153
+msgid "Update ATBCmder with your system's package manager."
+msgstr "Werk ATBCmder bij met het pakketbeheer van uw systeem."
+
+#: src/atbcmder/ui/upgrade_dialog.py:469
+msgid "Update Not Verified"
+msgstr "Update niet geverifieerd"

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+
 import os
 import threading
 import time
@@ -61,7 +63,9 @@ def test_p1_86_parse_external_command_edge_cases() -> None:
     path_bad_quote, params_bad_quote = _parse_external_command('"/usr/bin/vim" "')
     assert path_bad_quote == "/usr/bin/vim"
     assert '"' in params_bad_quote
-    assert _parse_external_command('open -a "Preview" %p') == ("Preview", "%p")
+    # "open -a App" names the app only on macOS; elsewhere "open" is the program.
+    expected_open = ("Preview", "%p") if sys.platform == "darwin" else ("open", "-a Preview %p")
+    assert _parse_external_command('open -a "Preview" %p') == expected_open
 
 
 def test_p1_86_association_edit_dialog_validation_and_quote_escaping(qapp: QApplication, monkeypatch) -> None:

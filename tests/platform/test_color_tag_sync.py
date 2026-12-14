@@ -10,6 +10,7 @@ import sys
 from unittest.mock import MagicMock, patch
 
 import pytest
+from tests._platform import macos_only
 
 
 class TestColorTagPollTimer:
@@ -19,6 +20,7 @@ class TestColorTagPollTimer:
         model = FileSystemModel()
         assert hasattr(model, "_color_tag_poll_timer")
 
+    @macos_only("Finder color tags")
     def test_poll_timer_interval_from_config(self, qtbot) -> None:
         """Timer interval matches color_tag_sync_interval_ms config (default 30000)."""
         from atbcmder.core.fs_model import FileSystemModel
@@ -51,6 +53,7 @@ class TestColorTagPollTimer:
 
 class TestColorTagPollTick:
 
+    @macos_only("Finder color tags")
     def test_poll_tick_emits_data_changed_for_changed_rows_only(self, qtbot) -> None:
         """_poll_color_tags() emits dataChanged only for rows whose tags changed."""
         from atbcmder.core.fs_model import FileSystemModel, FileEntry, COL_IDX
@@ -113,6 +116,7 @@ class TestColorTagPollTick:
         model._poll_color_tags()
         assert changed_signals == [], "Should not emit dataChanged when app is inactive"
 
+    @macos_only("Finder color tags")
     def test_poll_tick_updates_cache(self, qtbot) -> None:
         """After a tick, _color_tag_cache reflects new tag values."""
         from atbcmder.core.fs_model import FileSystemModel, FileEntry

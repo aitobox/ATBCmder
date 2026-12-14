@@ -233,7 +233,7 @@ def test_install_non_darwin_reports_manual(monkeypatch, tmp_path):
 
 def test_install_worker_emits_error(monkeypatch):
     monkeypatch.setattr(um, "install_dmg", MagicMock(side_effect=um.UpgradeError("nope")))
-    w = um.InstallWorker("/tmp/x.dmg")
+    w = um.InstallWorker("/tmp/x.dmg", platform_name="darwin")
     errors, ok = [], []
     w.error.connect(errors.append)
     w.installed.connect(ok.append)

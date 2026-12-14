@@ -25,6 +25,7 @@ import fcntl
 import importlib
 import logging
 import os
+import sys
 import threading
 import unicodedata
 from typing import Any, Callable, Sequence
@@ -255,6 +256,25 @@ def _stop_streams(streams: dict[str, _Stream]) -> None:
     streams.clear()
 
 
+_watch_limit_warned = False
+
+
+def _warn_watch_limit(path: str) -> None:
+    """Log once that the OS refused a directory watch (inotify limit on Linux)."""
+    global _watch_limit_warned
+    if _watch_limit_warned:
+        return
+    _watch_limit_warned = True
+    if sys.platform.startswith("linux"):
+        logger.warning(
+            "Could not watch %s for changes; the inotify watch limit may be exhausted "
+            "(raise fs.inotify.max_user_watches). Panels refresh on demand instead.",
+            path,
+        )
+    else:
+        logger.warning("Could not watch %s for changes; panels refresh on demand instead.", path)
+
+
 class DirWatcher(QObject):
     """Drop-in for the directory half of ``QFileSystemWatcher``, backed by FSEvents."""
 
@@ -289,7 +309,10 @@ class DirWatcher(QObject):
         if self._fallback is None:
             self._fallback = QFileSystemWatcher(self)
             self._fallback.directoryChanged.connect(self._on_fallback_changed)
-        return self._fallback.addPath(path)
+        added = self._fallback.addPath(path)
+        if not added and os.path.isdir(path):
+            _warn_watch_limit(path)
+        return added
 
     def removePaths(self, paths: list[str]) -> list[str]:
         """Stop watching *paths*; returns the ones that were not being watched."""

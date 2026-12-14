@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -37,6 +38,40 @@ class HotkeySignals(QObject):
         if not hasattr(self, "_initialized"):
             super().__init__()
             self._initialized = True
+
+
+# On macOS "Meta" is the physical Control key, so Meta+* defaults mirror the
+# Double Commander Ctrl bindings next to the Cmd ("Ctrl") ones. On Linux "Meta"
+# is the Super key, which desktops reserve for the window manager.
+_LINUX_REBIND: dict[str, tuple[str, str]] = {
+    # command: (key to free, key to use instead)
+    "cm_Exit": ("Ctrl+Q", "Ctrl+Shift+Q"),
+}
+_LINUX_PROMOTE_META = ("cm_QuickView", "cm_CompareFiles")
+
+
+def apply_linux_default_overrides(defaults: dict[str, dict[str, str]]) -> None:
+    """Adjust built-in *defaults* in place for Linux desktops.
+
+    Drops every ``Meta+*`` binding, moves Quit from ``Ctrl+Q`` to ``Ctrl+Shift+Q``
+    and gives ``Ctrl+Q`` to Quick View, matching Double Commander on Linux.
+    """
+    for bindings in defaults.values():
+        meta_keys = [key for key in bindings if key.startswith("Meta+")]
+        for key in meta_keys:
+            cmd_id = bindings.pop(key)
+            replacement = "Ctrl+" + key[len("Meta+"):]
+            if cmd_id in _LINUX_PROMOTE_META:
+                owner = bindings.get(replacement)
+                if owner in _LINUX_REBIND and _LINUX_REBIND[owner][0] == replacement:
+                    bindings.setdefault(_LINUX_REBIND[owner][1], owner)
+                    owner = None
+                if owner is None:
+                    bindings[replacement] = cmd_id
+        for cmd_id, (old_key, new_key) in _LINUX_REBIND.items():
+            if bindings.get(old_key) == cmd_id:
+                del bindings[old_key]
+                bindings.setdefault(new_key, cmd_id)
 
 
 class HotkeyManager:
@@ -108,6 +143,8 @@ class HotkeyManager:
                     norm_key = cls._normalize_key(key)
                     if norm_key:
                         defaults[ctx][norm_key] = cmd_id
+        if sys.platform.startswith("linux"):
+            apply_linux_default_overrides(defaults)
         return defaults
 
     def _load(self) -> None:

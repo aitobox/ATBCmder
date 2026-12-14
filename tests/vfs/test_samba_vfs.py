@@ -14,6 +14,14 @@ from atbcmder.vfs.base_network import VFSURL
 from atbcmder.vfs.samba_mounter import SambaMounter
 from atbcmder.vfs.samba_vfs import SambaVFS
 
+from tests._platform import pretend_platform
+
+
+@pytest.fixture(autouse=True)
+def _macos_smb_mount(monkeypatch: pytest.MonkeyPatch) -> None:
+    """These tests cover the macOS mount_smbfs path; pin it on Linux hosts too."""
+    pretend_platform(monkeypatch, "darwin")
+
 
 def _url(path: str = "/Share/dir", user: str = "alice") -> VFSURL:
     return VFSURL("smb", user, "", "nas.local", 0, path)

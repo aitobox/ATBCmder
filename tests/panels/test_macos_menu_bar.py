@@ -7,6 +7,7 @@ Edit menu replaces the hidden dummy one.
 """
 from __future__ import annotations
 
+import sys
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -15,6 +16,7 @@ from PySide6.QtWidgets import QLineEdit, QMenu, QPlainTextEdit
 
 from atbcmder.core.favorite_tabs import FavoriteTabSet
 from atbcmder.ui import main_window_menus
+from tests._platform import macos_only
 
 Role = QAction.MenuRole
 
@@ -56,12 +58,14 @@ def _edit_menu(win) -> QMenu:
     return win.menuBar().actions()[1].menu()
 
 
+@macos_only("native macOS menu bar roles")
 def test_app_menu_actions_have_explicit_roles(main_win) -> None:
     assert _only(main_win, "cm_Options").menuRole() == Role.PreferencesRole
     assert _only(main_win, "cm_About").menuRole() == Role.AboutRole
     assert _only(main_win, "cm_Exit").menuRole() == Role.QuitRole
 
 
+@macos_only("native macOS menu bar roles")
 def test_no_menu_action_relies_on_the_text_heuristic(main_win) -> None:
     heuristic = [a.text() for a in _menubar_actions(main_win) if a.menuRole() == Role.TextHeuristicRole]
     assert heuristic == []
@@ -79,6 +83,7 @@ def test_favorite_set_names_cannot_hijack_the_app_menu(main_win) -> None:
     assert all(a.menuRole() == Role.NoRole for a in dynamic)
 
 
+@macos_only("native macOS menu bar roles")
 def test_roles_survive_retranslation(main_win) -> None:
     from atbcmder.core import i18n
 
@@ -97,11 +102,14 @@ def test_roles_survive_retranslation(main_win) -> None:
 
 def test_quit_and_preferences_default_shortcuts(main_win) -> None:
     exit_keys = _only(main_win, "cm_Exit").shortcuts()
-    assert QKeySequence("Ctrl+Q") in exit_keys  # Cmd+Q on macOS
+    # Cmd+Q on macOS; Linux moves Quit to Ctrl+Shift+Q (core.hotkeys Linux defaults).
+    quit_key = "Ctrl+Shift+Q" if sys.platform.startswith("linux") else "Ctrl+Q"
+    assert QKeySequence(quit_key) in exit_keys
     assert {QKeySequence(k) for k in ("F10", "Alt+F4", "Alt+X")} <= set(exit_keys)
     assert QKeySequence("Ctrl+,") in _only(main_win, "cm_Options").shortcuts()
 
 
+@macos_only("native macOS menu bar roles")
 def test_configuration_menu_keeps_visible_preferences_entry(main_win, monkeypatch) -> None:
     """Configuration menu keeps a NoRole Preferences entry alongside the macOS app-menu item."""
     config_menu = next(

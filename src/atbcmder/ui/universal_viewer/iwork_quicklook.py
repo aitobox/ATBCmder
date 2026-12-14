@@ -182,6 +182,18 @@ def extract_iwork_preview(filepath: str) -> Optional[IWorkPreviewResult]:
     return None
 
 
+def missing_iwork_preview_message(macos_message: str) -> str:
+    """Return the message for an iWork file without an embedded preview.
+
+    macOS keeps its QuickLook wording; elsewhere there is no QuickLook to mention,
+    so the reader only learns that the file cannot be shown here.
+    """
+    from atbcmder.platform.capabilities import feature_available
+    if feature_available("iwork_quicklook"):
+        return macos_message
+    return tr("This file has no embedded preview that can be shown on Linux.")
+
+
 def is_qlmanage_available() -> bool:
     """Return True when macOS ``qlmanage`` is available on this system."""
     if sys.platform != "darwin":

@@ -144,6 +144,8 @@ def test_semantic_filter_page_warns_once_about_plaintext(qtbot, monkeypatch):
 def test_frozen_build_without_dylib_is_not_an_active_trial(monkeypatch):
     from atbcmder.core.license_service import LicenseService, LicenseState
 
+    monkeypatch.setattr(sys, "platform", "darwin")  # Linux is always the free edition
+
     monkeypatch.delenv("ATB_LICENSE_MOCK", raising=False)
     monkeypatch.setattr(sys, "frozen", True, raising=False)
     service = LicenseService(dylib_path="/non/existent/path.dylib")
@@ -153,6 +155,8 @@ def test_frozen_build_without_dylib_is_not_an_active_trial(monkeypatch):
 
 def test_dev_run_without_dylib_keeps_trial(monkeypatch):
     from atbcmder.core.license_service import LicenseService, LicenseState
+
+    monkeypatch.setattr(sys, "platform", "darwin")  # Linux is always the free edition
 
     monkeypatch.delenv("ATB_LICENSE_MOCK", raising=False)
     monkeypatch.delattr(sys, "frozen", raising=False)

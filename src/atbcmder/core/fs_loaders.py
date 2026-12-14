@@ -626,7 +626,7 @@ class ColorTagLoader(QThread):
             return
 
         try:
-            import objc
+            import objc  # pyright: ignore[reportMissingImports]  # PyObjC, macOS only
         except ImportError:
             objc = None
 

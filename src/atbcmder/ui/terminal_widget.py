@@ -20,8 +20,8 @@ import re
 import sys
 from typing import Optional
 
-from PySide6.QtCore import QByteArray, QProcess, Qt, Signal
-from PySide6.QtGui import QFont, QKeySequence
+from PySide6.QtCore import QByteArray, QEvent, QProcess, Qt, Signal
+from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import (QPlainTextEdit, QWidget, QVBoxLayout,
                                 QHBoxLayout, QPushButton, QLabel)
 
@@ -32,6 +32,26 @@ from ..utils.qt_utils import safe_disconnect
 # ANSI escape code regex (basic)
 _ANSI_COLOR_RE = re.compile(r"\x1b\[([0-9;]*)m")
 _ANSI_RESET = "\033[0m"
+
+
+def _is_linux() -> bool:
+    return sys.platform.startswith("linux")
+
+
+def _ctrl_letter(event) -> bool:
+    """Return whether *event* is Ctrl plus a letter, with no other modifier."""
+    mods = event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier
+    return mods == Qt.KeyboardModifier.ControlModifier and Qt.Key.Key_A <= event.key() <= Qt.Key.Key_Z
+
+
+def terminal_owns_shortcut(event) -> bool:
+    """Return whether the focused terminal keeps this key from window shortcuts.
+
+    Only Linux needs this: on macOS Qt maps window shortcuts to Cmd, so the
+    physical Ctrl key already reaches the shell. ``Ctrl+T`` stays the terminal
+    toggle.
+    """
+    return _is_linux() and _ctrl_letter(event) and event.key() != Qt.Key.Key_T
 
 
 def build_cd_command(path: str) -> str:
@@ -57,8 +77,17 @@ class TerminalDisplay(QPlainTextEdit):
         super().__init__()
         self.setReadOnly(True)
         self.setMaximumBlockCount(5000)
-        self.setFont(QFont("Menlo", 12))
+        from .typography import monospace_font
+        self.setFont(monospace_font(12))
         self.setObjectName("TerminalDisplay")
+
+    def event(self, ev: QEvent) -> bool:
+        # On Linux, Ctrl+C/D/L/U/W/R are physical Ctrl keys that window-level
+        # QAction shortcuts would otherwise steal; keep them for the shell.
+        if ev.type() == QEvent.Type.ShortcutOverride and terminal_owns_shortcut(ev):
+            ev.accept()
+            return True
+        return super().event(ev)
 
     def keyPressEvent(self, event) -> None:
         if event.matches(QKeySequence.StandardKey.Copy) and self.textCursor().hasSelection():
@@ -69,6 +98,10 @@ class TerminalDisplay(QPlainTextEdit):
             event.accept()
             return
         key = event.key()
+        if _is_linux() and _ctrl_letter(event) and key != Qt.Key.Key_T:
+            self.input_submitted.emit(chr(key - Qt.Key.Key_A + 1))
+            event.accept()
+            return
         if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
             self.input_submitted.emit("\r\n" if sys.platform == "win32" else "\n")
             event.accept()

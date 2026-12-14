@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import sys
 import weakref
 
 from PySide6.QtCore import QAbstractProxyModel, QEvent, QModelIndex, QRect, QSize, Qt
@@ -406,9 +407,15 @@ def _get_monospace_families() -> list[str]:
         try:
             available = set(QFontDatabase.families())
             candidates = ["Menlo", "Monaco", "Consolas", "Courier New"]
+            if sys.platform.startswith("linux"):
+                from atbcmder.platform.linux_defaults import LINUX_MONOSPACE_FAMILIES
+
+                candidates = [*LINUX_MONOSPACE_FAMILIES, *candidates]
             valid = [f for f in candidates if f in available]
             if not valid:
-                valid = list(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont).families())
+                # fontconfig answers with the "monospace" alias, not a real family.
+                fixed = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont).families()
+                valid = [f for f in fixed if f in available] or list(fixed)
             _MONO_FAMILIES = valid
         except Exception:
             _MONO_FAMILIES = ["Menlo", "Monaco", "Courier New"]

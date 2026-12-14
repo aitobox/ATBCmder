@@ -34,7 +34,12 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .iwork_quicklook import QuickLookPreviewWidget, cleanup_temp_dir, extract_iwork_preview
+from .iwork_quicklook import (
+    QuickLookPreviewWidget,
+    cleanup_temp_dir,
+    extract_iwork_preview,
+    missing_iwork_preview_message,
+)
 from .office_odf import OdsSheetData, parse_ods_workbook
 from .search_bar import ViewerSearchBar
 from .document_search import compile_query
@@ -813,7 +818,7 @@ class SpreadsheetPanel(BaseViewerPanel):
 
         result = extract_iwork_preview(filepath)
         if result is None:
-            self._show_error(tr("No embedded QuickLook preview found in this Numbers document."))
+            self._show_error(missing_iwork_preview_message(tr("No embedded QuickLook preview found in this Numbers document.")))
             self._load_empty_model()
             return
 

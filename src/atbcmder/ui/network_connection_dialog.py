@@ -63,6 +63,12 @@ _SCHEME_DEFAULTS: dict[str, int] = {
     "dropbox": 0,
 }
 
+def available_schemes() -> list[str]:
+    """Schemes the connect form offers here: SMB mounting is macOS-only in v1."""
+    from atbcmder.platform.capabilities import feature_available
+    return [s for s in _SCHEME_DEFAULTS if s != "smb" or feature_available("smb_mount")]
+
+
 _SCHEME_ICONS: dict[str, str] = {
     "sftp":    "🔐",
     "ftp":     "📂",
@@ -384,7 +390,7 @@ class NetworkConnectionForm(QWidget):
         self.label_edit.setPlaceholderText(tr("My Server (optional)"))
 
         self.scheme_combo = QComboBox()
-        self.scheme_combo.addItems(list(_SCHEME_DEFAULTS.keys()))
+        self.scheme_combo.addItems(available_schemes())
         self.scheme_combo.currentTextChanged.connect(self._on_scheme_changed)
 
         self.host_edit = QLineEdit()

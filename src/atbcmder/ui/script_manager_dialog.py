@@ -216,7 +216,8 @@ class ScriptManagerDialog(QDialog):
         self.edit_btn.setText(tr("Edit"))
         self.run_btn.setText(tr("Run Script"))
         self.delete_btn.setText(tr("Delete"))
-        self.reveal_btn.setText(tr("Reveal in Finder"))
+        from atbcmder.platform.file_manager import reveal_in_file_manager_label
+        self.reveal_btn.setText(reveal_in_file_manager_label())
         self.refresh_btn.setText(tr("Refresh"))
         close_btn = self.button_box.button(QDialogButtonBox.StandardButton.Close)
         if close_btn is not None:

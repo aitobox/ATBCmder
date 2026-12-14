@@ -12,6 +12,7 @@ from atbcmder.core.command_params import bool_value, param_value
 from atbcmder.core.fs_model import FileSystemModel
 from atbcmder.core.session_manager import SessionManager
 from atbcmder.ui.main_window import MainWindow
+from tests._platform import pretend_platform
 
 
 @pytest.fixture
@@ -537,8 +538,10 @@ def test_hash_benchmark_dialog_stops_when_closed(qtbot) -> None:
 # --- #350 Eject ---------------------------------------------------------------------------
 
 
-def test_ejectable_volume_refuses_boot_and_system_volumes() -> None:
+def test_ejectable_volume_refuses_boot_and_system_volumes(monkeypatch: pytest.MonkeyPatch) -> None:
     from atbcmder.core import volume_eject
+
+    monkeypatch.setattr("sys.platform", "darwin")  # the /Volumes rules; Linux has its own tests
 
     mounts = {
         "/Users/me": ("apfs", "/System/Volumes/Data", "/dev/disk3s5"),
@@ -690,7 +693,10 @@ def test_stash_commands(main_win: MainWindow, qtbot, tmp_path: Path) -> None:
     assert target.exists()
 
 
-def test_share_and_airdrop_report_unavailable_services(main_win: MainWindow, tmp_path: Path) -> None:
+def test_share_and_airdrop_report_unavailable_services(
+    main_win: MainWindow, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pretend_platform(monkeypatch, "darwin")  # Share and AirDrop are macOS-only
     target = tmp_path / "left" / "a.txt"
     target.write_text("a")
     with (

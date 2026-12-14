@@ -7,6 +7,10 @@ Provides two dialogs:
 - :class:`DownloadProgressDialog` — downloads the update in the background,
   shows live progress, and optionally installs the DMG on completion
   (installation runs on a background thread and reports its real outcome).
+
+On Linux the dialogs only download and install an update for AppImage and tarball installs whose
+location is writable and whose release publishes an Ed25519 signature. Every other install (deb,
+rpm, AUR, read-only or unsigned) is told about the new version and offered the download page.
 """
 from __future__ import annotations
 
@@ -14,7 +18,8 @@ import os
 import tempfile
 import time
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import Qt, QTimer, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QDialog,
     QHBoxLayout,
@@ -32,13 +37,26 @@ from atbcmder.core.upgrade_manager import (
     FetchWorker,
     InstallWorker,
     VersionInfo,
+    can_auto_install_linux,
     compare_versions,
+    detect_linux_install_source,
     sanitize_dmg_filename,
+    sanitize_linux_artifact_filename,
 )
 from atbcmder.core.version_manager import get_current_version
 from atbcmder.utils.qt_utils import delete_thread_when_finished
 from atbcmder.core.theme_metrics import insets, space
+from atbcmder.platform.capabilities import IS_LINUX
 from .main_window_support import _safe_delete_later
+
+AUR_HELPER_COMMANDS = ("yay -Syu atbcmder-bin", "paru -Syu atbcmder-bin")
+
+
+def open_download_page() -> None:
+    """Open the configured release download page in the default browser."""
+    url: str = Config().get("upgrade", "check_url", default="")
+    if url:
+        QDesktopServices.openUrl(QUrl(url))
 
 
 class CheckUpdateDialog(QDialog):
@@ -75,6 +93,12 @@ class CheckUpdateDialog(QDialog):
         self.action_btn.clicked.connect(self.start_download)
         btn_layout.addWidget(self.action_btn)
 
+        # Linux notify-only mode: send the user to the download page instead.
+        self.download_page_btn = QPushButton(self)
+        self.download_page_btn.hide()
+        self.download_page_btn.clicked.connect(self.open_download_page)
+        btn_layout.addWidget(self.download_page_btn)
+
         self.cancel_btn = QPushButton(self)
         self.cancel_btn.clicked.connect(self.reject)
         btn_layout.addWidget(self.cancel_btn)
@@ -85,6 +109,9 @@ class CheckUpdateDialog(QDialog):
         self.worker: FetchWorker | None = None
         self.latest_info: VersionInfo | None = None
         self._closed = False
+        self.install_source: str | None = detect_linux_install_source() if IS_LINUX else None
+        # Linux notify-only hint under the version text: None | "aur" | "package" | "manual".
+        self._linux_hint: str | None = None
 
         self.retranslate_ui()
 
@@ -94,7 +121,11 @@ class CheckUpdateDialog(QDialog):
     def retranslate_ui(self) -> None:
         """Re-apply every translatable string (called on live language change)."""
         self.setWindowTitle(tr("Check for Updates"))
-        self.action_btn.setText(tr("Download and Install"))
+        if self.install_source is None:
+            self.action_btn.setText(tr("Download and Install"))
+        else:
+            self.action_btn.setText(tr("Download and Update"))
+        self.download_page_btn.setText(tr("Open Download Page"))
         self.cancel_btn.setText(tr("Cancel"))
         self._render_status()
 
@@ -107,11 +138,20 @@ class CheckUpdateDialog(QDialog):
                 f"{tr('New version available:')} {self._status[1]}\n"
                 f"{tr('Current version:')} {self._status[2]}"
             )
+            if self._linux_hint is not None:
+                text += "\n\n" + self._linux_hint_text()
         elif kind == "error":
             text = f"{tr('Error checking for updates:')}\n{self._status[1]}"
         else:
             text = tr("Checking for updates...")
         self.status_label.setText(text)
+
+    def _linux_hint_text(self) -> str:
+        if self._linux_hint == "aur":
+            return safe_tr("Update ATBCmder with your AUR helper, for example %s or %s.", *AUR_HELPER_COMMANDS)
+        if self._linux_hint == "package":
+            return tr("Update ATBCmder with your system's package manager.")
+        return tr("Automatic updates are not available for this installation.")
 
     # ------------------------------------------------------------------
     # Slots
@@ -126,7 +166,10 @@ class CheckUpdateDialog(QDialog):
             self.show_error(tr("Update URL not configured."))
             return
 
-        self.worker = FetchWorker(url)
+        if self.install_source is None:
+            self.worker = FetchWorker(url)
+        else:
+            self.worker = FetchWorker(url, install_source=self.install_source)
         self.worker.result_ready.connect(self.on_result)
         self.worker.error.connect(self.show_error)
         self.worker.start()
@@ -145,10 +188,30 @@ class CheckUpdateDialog(QDialog):
         if info and compare_versions(info.version, current) > 0:
             self.latest_info = info
             self._status = ("available", info.version, current)
-            self.action_btn.show()
+            if self.install_source is None or can_auto_install_linux(info, self.install_source):
+                self.action_btn.show()
+            else:
+                self._show_notify_only()
         else:
             self._status = ("up_to_date", current)
         self._render_status()
+
+    def _show_notify_only(self) -> None:
+        """Linux: tell the user about the release and offer only the download page."""
+        if self.install_source == "aur":
+            self._linux_hint = "aur"
+        elif self.install_source in ("deb", "rpm"):
+            self._linux_hint = "package"
+        else:
+            self._linux_hint = "manual"
+        self.setFixedSize(440, 240)
+        self.action_btn.hide()
+        self.download_page_btn.show()
+
+    def open_download_page(self) -> None:
+        """Open the release download page and close the dialog."""
+        open_download_page()
+        self.accept()
 
     def show_error(self, msg: str) -> None:
         """Display *msg* in the status label (does not close the dialog)."""
@@ -183,7 +246,7 @@ class CheckUpdateDialog(QDialog):
     def start_download(self) -> None:
         """Accept this dialog and open the download progress dialog."""
         self.accept()
-        dlg = DownloadProgressDialog(self.latest_info, self.parent())
+        dlg = DownloadProgressDialog(self.latest_info, self.parent(), install_source=self.install_source)
         try:
             dlg.exec()
         finally:
@@ -202,9 +265,13 @@ class DownloadProgressDialog(QDialog):
     Fires :class:`DownloadWorker` after 100 ms so the dialog is visible first.
     """
 
-    def __init__(self, info: VersionInfo, parent=None) -> None:
+    def __init__(self, info: VersionInfo, parent=None, install_source: str | None = None) -> None:
         super().__init__(parent)
         self.info = info
+        # Set on Linux (the install source of this copy); None keeps the macOS flow.
+        if install_source is None and IS_LINUX:
+            install_source = detect_linux_install_source()
+        self.install_source = install_source
         self.setFixedSize(420, 160)
 
         layout = QVBoxLayout(self)
@@ -264,14 +331,22 @@ class DownloadProgressDialog(QDialog):
         if not dest_dir:
             dest_dir = tempfile.gettempdir()
 
-        filename = sanitize_dmg_filename(self.info.filename)
+        if self.install_source is None:
+            filename = sanitize_dmg_filename(self.info.filename)
+        else:
+            filename = sanitize_linux_artifact_filename(self.info.filename)
         if not filename:
             self.on_error(tr("The update file name is invalid."))
             return
         self.dest_path = os.path.join(dest_dir, filename)
-        self.worker = DownloadWorker(
-            self.info.download_url, self.dest_path, self.info.sha256_url
-        )
+        if self.install_source is None:
+            self.worker = DownloadWorker(
+                self.info.download_url, self.dest_path, self.info.sha256_url
+            )
+        else:
+            self.worker = DownloadWorker(
+                self.info.download_url, self.dest_path, self.info.sha256_url, self.info.sig_url
+            )
         self.worker.progress.connect(self.on_progress)
         self.worker.finished.connect(self.on_finished)
         self.worker.error.connect(self.on_error)
@@ -336,7 +411,13 @@ class DownloadProgressDialog(QDialog):
         self.retranslate_ui()
         self.progress.setRange(0, 0)
         self.cancel_btn.setEnabled(False)
-        self.install_worker = InstallWorker(path)
+        if self.install_source is None:
+            self.install_worker = InstallWorker(path)
+        else:
+            self.install_worker = InstallWorker(
+                path, install_source=self.install_source, expected_filename=os.path.basename(path)
+            )
+            self.install_worker.verification_failed.connect(self.on_verification_failed)
         self.install_worker.installed.connect(self.on_installed)
         self.install_worker.error.connect(self.on_install_error)
         self.install_worker.start()
@@ -374,6 +455,27 @@ class DownloadProgressDialog(QDialog):
         if self.dest_path and os.path.exists(self.dest_path):
             detail += "\n\n" + safe_tr("The downloaded file was kept at: %s", self.dest_path)
         QMessageBox.critical(self.parent(), tr("Install Error"), detail)
+        self.reject()
+
+    def on_verification_failed(self, msg: str) -> None:
+        """Linux: the update did not verify, so nothing was installed; offer the download page."""
+        self._finish_install()
+        for leftover in (self.dest_path, self.dest_path + ".sig"):
+            if leftover and os.path.exists(leftover):
+                try:
+                    os.remove(leftover)
+                except OSError:
+                    pass  # Best effort: an unverified leftover in the download folder is never run.
+        box = QMessageBox(QMessageBox.Icon.Warning, tr("Update Not Verified"),
+                          tr("The update could not be verified and was not installed. It may have "
+                             "been tampered with. You can download it from the download page instead."),
+                          QMessageBox.StandardButton.Close, self.parent())
+        box.setInformativeText(msg)
+        page_btn = box.addButton(tr("Open Download Page"), QMessageBox.ButtonRole.AcceptRole)
+        box.exec()
+        if box.clickedButton() is page_btn:
+            open_download_page()
+        _safe_delete_later(box)
         self.reject()
 
     def _finish_install(self) -> None:

@@ -7,6 +7,7 @@ from atbcmder.ui.tutorial import (
     get_chapters,
     get_tutorial_steps,
 )
+from tests._platform import pretend_platform
 
 
 def test_tutorial_steps_and_chapters():
@@ -174,8 +175,9 @@ def test_nav_quick_search_step_properties():
     assert step.target_name == "active_panel"
 
 
-def test_system_tools_chapter_and_steps():
+def test_system_tools_chapter_and_steps(monkeypatch: pytest.MonkeyPatch):
     """Verify that Chapter 7 (System Tools & Maintenance) and its 4 steps are correctly configured."""
+    pretend_platform(monkeypatch, "darwin")  # Clean System and Uninstall App are macOS-only
     chapters = get_chapters()
     ch_ids = [c.id for c in chapters]
     assert "ch_system_tools" in ch_ids

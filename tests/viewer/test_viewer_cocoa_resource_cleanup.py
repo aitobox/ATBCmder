@@ -8,6 +8,7 @@ import tempfile
 import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
+from tests._platform import macos_only
 
 @pytest.fixture(scope="session")
 def qapp():
@@ -26,6 +27,7 @@ def test_macos_color_tags_autorelease_pool(qapp):
         assert isinstance(tags, list)
 
 
+@macos_only("Cocoa autorelease pools and Finder color tags")
 def test_color_tag_loader_with_autorelease_pool(qapp):
     from atbcmder.core.fs_model import ColorTagLoader, FileEntry
 

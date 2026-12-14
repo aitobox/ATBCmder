@@ -60,6 +60,7 @@ def test_mock_trial_expired(monkeypatch):
 
 
 def test_fallback_when_no_dylib(monkeypatch):
+    monkeypatch.setattr(sys, "platform", "darwin")
     monkeypatch.delenv("ATB_LICENSE_MOCK", raising=False)
     monkeypatch.delenv("ATB_TRIAL_DAYS_MOCK", raising=False)
     service = LicenseService(dylib_path="/non/existent/path.dylib")
@@ -129,6 +130,7 @@ def test_refresh_mock_env(monkeypatch):
 
 
 def test_invalid_mock_env(monkeypatch):
+    monkeypatch.setattr(sys, "platform", "darwin")
     monkeypatch.setenv("ATB_LICENSE_MOCK", "INVALID_STATE_NAME")
     service = LicenseService(dylib_path="/non/existent/path.dylib")
     state = service.check()
@@ -142,7 +144,27 @@ def test_non_darwin_platform(monkeypatch):
     service = LicenseService(dylib_path="/some/path.dylib")
     assert service._lib is None
     state = service.check()
-    assert state == LicenseState.TRIAL_ACTIVE
+    assert state == LicenseState.LICENSED
+    assert service.days_remaining() == 0
+
+
+def test_linux_refresh_emits_licensed(monkeypatch):
+    monkeypatch.setattr(sys, "platform", "linux")
+    service = LicenseService(dylib_path=None)
+    events: list[LicenseState] = []
+    service.state_changed.connect(events.append)
+    service.refresh()
+    assert service.current_state == LicenseState.LICENSED
+    assert events == [LicenseState.LICENSED]
+    service.refresh()  # no change, no second signal
+    assert events == [LicenseState.LICENSED]
+
+
+def test_linux_still_honors_mock_env(monkeypatch):
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_EXPIRED")
+    service = LicenseService(dylib_path=None)
+    assert service.check() == LicenseState.TRIAL_EXPIRED
 
 
 def test_repo_dylib_autodiscovery():
@@ -212,7 +234,8 @@ def test_mock_cdll_purchase_success():
     assert events[0] == LicenseState.LICENSED
 
 
-def test_mock_cdll_purchase_failure():
+def test_mock_cdll_purchase_failure(monkeypatch):
+    monkeypatch.setattr(sys, "platform", "darwin")
     service = LicenseService(dylib_path="/non/existent/path.dylib")
     mock_lib = MagicMock()
 
@@ -279,7 +302,8 @@ def test_mock_cdll_restore_success():
     assert len(events) == 1
 
 
-def test_mock_cdll_refresh():
+def test_mock_cdll_refresh(monkeypatch):
+    monkeypatch.setattr(sys, "platform", "darwin")
     service = LicenseService(dylib_path="/non/existent/path.dylib")
     mock_lib = MagicMock()
 

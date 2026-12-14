@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=ATBCmder
+GenericName=File Manager
+Comment=A modern, keyboard-native dual-pane file manager
+Exec=atbcmder %U
+Icon=atbcmder
+Terminal=false
+Categories=System;FileTools;FileManager;
+MimeType=inode/directory;
+Keywords=files;file manager;commander;dual pane;ftp;sftp;
+StartupNotify=true
+StartupWMClass=ATBCmder

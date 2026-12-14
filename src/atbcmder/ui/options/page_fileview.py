@@ -164,8 +164,9 @@ class FileViewPage(BaseOptionsPage):
         self._color_tag_interval_spin.valueChanged.connect(self.mark_dirty)
         color_tag_form.addRow(self._color_tag_interval_label, self._color_tag_interval_spin)
 
-        # Only show on macOS
-        if sys.platform != "darwin":
+        # Finder color tags exist only on macOS
+        from atbcmder.platform.capabilities import feature_available
+        if not feature_available("finder_color_tags"):
             self._color_tag_group.setVisible(False)
 
         layout.addWidget(self._color_tag_group)

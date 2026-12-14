@@ -58,11 +58,16 @@ class AboutDialog(QDialog):
         self.buy_btn.setAutoDefault(False)
         bind_theme(self.buy_btn, self._style_buy_button)
         self.buy_btn.clicked.connect(self._open_buy_dialog)
+        # The free Linux edition has no StoreKit: it points to the macOS edition instead.
+        self.macos_promo_btn = QPushButton(tr("Get ATBCmder for macOS..."), self)
+        self.macos_promo_btn.setAutoDefault(False)
+        self.macos_promo_btn.clicked.connect(self._open_macos_page)
         self.license_layout.addWidget(self.license_label)
         self.license_layout.addWidget(self.buy_btn)
+        self.license_layout.addWidget(self.macos_promo_btn)
         self._update_license_info()
 
-        self.desc_label = QLabel(tr("A dual-pane file manager for macOS."), self)
+        self.desc_label = QLabel(self._description_text(), self)
         self.author_label = QLabel(tr("Inspired by Double Commander / Total Commander."), self)
 
         self.ok_btn = QPushButton(tr("OK"), self)
@@ -83,7 +88,32 @@ class AboutDialog(QDialog):
             accent_button_qss(ThemeManager.instance().tokens(), radius=4, padding="3px 10px")
         )
 
+    @staticmethod
+    def _is_free_edition() -> bool:
+        from ..platform.capabilities import feature_available
+        return not feature_available("storekit_licensing")
+
+    def _description_text(self) -> str:
+        if self._is_free_edition():
+            return tr("A modern, keyboard-native dual-pane file manager.")
+        return tr("A dual-pane file manager for macOS.")
+
+    def _open_macos_page(self) -> None:
+        from PySide6.QtCore import QUrl
+        from PySide6.QtGui import QDesktopServices
+
+        from ..platform.capabilities import MACOS_PROMO_URL
+        QDesktopServices.openUrl(QUrl(MACOS_PROMO_URL))
+
     def _update_license_info(self) -> None:
+        free_edition = self._is_free_edition()
+        self.macos_promo_btn.setText(tr("Get ATBCmder for macOS..."))
+        self.macos_promo_btn.setVisible(free_edition)
+        if free_edition:
+            self.license_label.setText(f"🟢 {tr('License: Free Edition for Linux')}")
+            self.license_label.setToolTip(tr("Current license status"))
+            self.buy_btn.setVisible(False)
+            return
         try:
             from ..core.license_service import LicenseState, get_license_service
             service = get_license_service()
@@ -129,7 +159,7 @@ class AboutDialog(QDialog):
         self.setWindowTitle(tr("About ATBCmder"))
         self.title_label.setText(tr("ATBCmder"))
         self.ver_label.setText(f"{tr('Version:')} {__version__}")
-        self.desc_label.setText(tr("A dual-pane file manager for macOS."))
+        self.desc_label.setText(self._description_text())
         self.author_label.setText(tr("Inspired by Double Commander / Total Commander."))
         self._update_license_info()
         self.ok_btn.setText(tr("OK"))

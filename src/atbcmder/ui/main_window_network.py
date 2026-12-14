@@ -52,6 +52,7 @@ class NetworkMixin:
         layout = QVBoxLayout(dlg)
         table = QTableWidget(0, 3, dlg)
         table.setHorizontalHeaderLabels([tr("Type"), tr("Description"), tr("Status")])
+        from ..platform.capabilities import feature_available
         from ..vfs.registry import get_driver, list_schemes
         available_schemes = set(list_schemes())
         items = [
@@ -64,7 +65,8 @@ class NetworkMixin:
             (
                 tr("Samba"),
                 tr("SMB VFS"),
-                tr("Available") if ("smb" in available_schemes or get_driver("smb") is not None) else tr("Not implemented"),
+                (tr("Available") if ("smb" in available_schemes or get_driver("smb") is not None) else tr("Not implemented"))
+                if feature_available("smb_mount") else tr("Not available on Linux"),
             ),
             (
                 tr("WebDAV"),
@@ -220,6 +222,10 @@ class NetworkMixin:
         self._open_network_connect_dialog("sftp")
 
     def cmd_SambaConnect(self) -> None:
+        from ..platform.capabilities import feature_available, notify_feature_unavailable
+        if not feature_available("smb_mount"):
+            notify_feature_unavailable(self, tr("Samba"))
+            return
         self._open_network_connect_dialog("smb")
 
     def cmd_WebDAVConnect(self) -> None:

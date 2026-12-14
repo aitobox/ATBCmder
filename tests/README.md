@@ -75,6 +75,9 @@ Every `skip`/`skipif`/`xfail` needs a `reason`.
   (e.g. `digitish_text`, which mixes in `²` and `①` that plain `st.text()` almost never draws).
 - Use the constants in `tests/_paths.py` (`REPO_ROOT`, `SRC_ROOT`, `LOCALE_DIR`, …) instead of
   `Path(__file__).parents[...]`, so modules can move without breaking.
+- Tests of macOS-only behaviour must keep passing on the Linux CI host. Pin gated code to
+  macOS with `pretend_platform(monkeypatch, "darwin")` from `tests/_platform.py`, and mark a test
+  that needs a real macOS framework, tool or path with `@macos_only("<what it needs>")`.
 - Never import another `test_*.py` module. Put shared fakes in a domain `_helpers.py`
   (see `tests/vfs/_helpers.py`).
 - Global isolation lives in `tests/conftest.py`: the config directory, keyring, i18n,

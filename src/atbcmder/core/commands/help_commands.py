@@ -18,6 +18,7 @@ _COMMANDS = [
     ("cm_ReleaseNotes", "Release Notes", [], "Main", ""),
     ("cm_VisitHomePage", "Visit Homepage", [], "Main", ""),
     ("cm_CheckForUpdates", "Check for Updates", [], "Main", ""),
+    ("cm_GetMacOSVersion", "Get ATBCmder for macOS", [], "Main", ""),
 ]
 
 

@@ -9,6 +9,7 @@ import subprocess
 
 import pytest
 from tests._paths import REPO_ROOT
+from tests._platform import macos_only
 
 ROOT = REPO_ROOT
 
@@ -48,6 +49,7 @@ def test_cleanup_preview_can_write_plans_when_real_home_is_read_only(bridge: Pat
         home.chmod(0o700)
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_uninstall_preview_keeps_its_plan_in_the_container(bridge: Path, tmp_path: Path) -> None:
     home, control = tmp_path / "real-home", tmp_path / "container-home"
     app = home / "Applications/Audit.app"
@@ -138,6 +140,7 @@ def test_qprocess_keeps_real_home_and_container_storage_separate(qapp, monkeypat
     proc.waitForFinished(3000)
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_uninstall_consumes_the_original_plan_from_container_storage(bridge: Path, tmp_path: Path) -> None:
     home, control = tmp_path / "home", tmp_path / "container"
     app = home / "Applications/Temporary.app"

@@ -427,6 +427,35 @@ def test_installer_find_binary_frozen_app_bundle(tmp_path, monkeypatch):
     assert resolved == bundled_bin.resolve()
 
 
+def test_installer_find_binary_nuitka_standalone_layout(tmp_path, monkeypatch):
+    """A Nuitka bundle (install_source marker, no sys.frozen) prefers its own atbsys."""
+    monkeypatch.delenv("ATBSYS_BIN", raising=False)
+    monkeypatch.delattr(sys, "frozen", raising=False)
+
+    bundle = tmp_path / "opt" / "atbcmder"
+    bundle.mkdir(parents=True)
+    fake_exe = bundle / "ATBCmder"
+    fake_exe.touch(mode=0o755)
+    (bundle / "install_source").write_text("deb\n", encoding="utf-8")
+    bundled_bin = bundle / "atbsys"
+    bundled_bin.touch(mode=0o755)
+
+    fake_home = tmp_path / "home"
+    local_bin = fake_home / ".local" / "share" / "atbcmder" / "bin" / "atbsys"
+    local_bin.parent.mkdir(parents=True)
+    local_bin.touch(mode=0o755)
+
+    monkeypatch.setattr(Path, "home", lambda: fake_home)
+    monkeypatch.setattr(sys, "executable", str(fake_exe))
+    monkeypatch.setattr(AtbSysInstaller, "find_repo_root", classmethod(lambda cls: None))
+
+    assert AtbSysInstaller.find_binary() == bundled_bin.resolve()
+
+    # Without the marker the user's local copy wins again, as in a dev run.
+    (bundle / "install_source").unlink()
+    assert AtbSysInstaller.find_binary() == local_bin.resolve()
+
+
 def test_installer_universal_build_selection(tmp_path, monkeypatch):
     """Verify build_binary and build_binary_async select universal build script when requested."""
     repo_dir = tmp_path / "repo"

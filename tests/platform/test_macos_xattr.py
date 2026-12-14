@@ -16,6 +16,7 @@ from atbcmder.platform.macos_xattr import (
 )
 from atbcmder.core.copy_options import CopyOptions
 from atbcmder.worker.io_engine import ProcessIOEngine
+from tests._platform import macos_only
 
 
 def test_is_network_filesystem_uri_and_vfs():
@@ -42,6 +43,7 @@ def test_is_network_filesystem_local_paths(tmp_path):
     assert is_network_filesystem(None) is False  # type: ignore[arg-type]
 
 
+@macos_only("statfs f_fstypename")
 def test_is_network_filesystem_real_or_mock_darwin(tmp_path):
     """Test statfs-based network detection on Darwin."""
     # Test real mount if present

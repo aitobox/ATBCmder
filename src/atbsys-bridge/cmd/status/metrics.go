@@ -23,16 +23,6 @@ var (
 
 func roundGB(bytes float64) float64 { return math.Round(bytes/(1024*1024*1024)*10) / 10 }
 
-func (c *collector) model(ctx context.Context) string {
-	return c.cpuModel.get(ctx, staticTTL, func(ctx context.Context) string {
-		out, err := c.probe(ctx, "/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string")
-		if err != nil {
-			return ""
-		}
-		return strings.TrimSpace(string(out))
-	})
-}
-
 func (c *collector) cpuInfo(ctx context.Context) (CPUInfo, []ProcessInfo) {
 	info := CPUInfo{Cores: runtime.NumCPU(), Model: "unknown"}
 	if model := c.model(ctx); model != "" {
@@ -140,7 +130,7 @@ func selectTopProcesses(all []ProcessInfo, cpuLimit, memLimit int) []ProcessInfo
 }
 
 func (c *collector) processes(ctx context.Context) ([]ProcessInfo, float64, bool) {
-	if isSandboxedProcessEnv() && c.nativeProcesses != nil {
+	if (c.preferNative || isSandboxedProcessEnv()) && c.nativeProcesses != nil {
 		procs, total, ok := c.nativeProcesses(ctx)
 		if procs == nil {
 			procs = make([]ProcessInfo, 0)
@@ -188,80 +178,6 @@ func (c *collector) processes(ctx context.Context) ([]ProcessInfo, float64, bool
 	return make([]ProcessInfo, 0), 0, false
 }
 
-func (c *collector) memoryInfo(ctx context.Context) MemoryInfo {
-	result := MemoryInfo{Pressure: "unknown"}
-	total := c.memoryTotal.get(ctx, staticTTL, func(ctx context.Context) string {
-		out, err := c.probe(ctx, "/usr/sbin/sysctl", "-n", "hw.memsize")
-		if err != nil {
-			return ""
-		}
-		value := strings.TrimSpace(string(out))
-		if bytes, err := strconv.ParseInt(value, 10, 64); err != nil || bytes <= 0 {
-			return ""
-		}
-		return value
-	})
-	totalBytes, totalErr := strconv.ParseInt(total, 10, 64)
-	if totalErr == nil {
-		result.TotalGB = roundGB(float64(totalBytes))
-	}
-	out, err := c.probe(ctx, "/usr/bin/vm_stat")
-	vmOK := false
-	if err == nil {
-		pageSize := int64(16384)
-		if runtime.GOARCH == "amd64" {
-			pageSize = 4096
-		}
-		var active, wired, compressor int64
-		seen := 0
-		for _, line := range strings.Split(string(out), "\n") {
-			line = strings.TrimSpace(line)
-			if strings.HasPrefix(line, "Mach Virtual Memory Statistics:") {
-				_, rest, found := strings.Cut(line, "page size of ")
-				if found {
-					text, _, _ := strings.Cut(rest, " bytes")
-					if value, err := strconv.ParseInt(text, 10, 64); err == nil && value > 0 {
-						pageSize = value
-					}
-				}
-			} else {
-				key, _, _ := strings.Cut(line, ":")
-				value, ok := vmStatValue(line)
-				if !ok {
-					continue
-				}
-				switch key {
-				case "Pages active":
-					active = value
-					seen |= 1
-				case "Pages wired down":
-					wired = value
-					seen |= 2
-				case "Pages occupied by compressor":
-					compressor = value
-					seen |= 4
-				}
-			}
-		}
-		vmOK = seen == 7
-		if vmOK {
-			result.UsedGB = roundGB(float64(active+wired+compressor) * float64(pageSize))
-		}
-	}
-	if out, err := c.probe(ctx, "/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"); err == nil {
-		switch strings.TrimSpace(string(out)) {
-		case "1":
-			result.Pressure = "nominal"
-		case "2":
-			result.Pressure = "warn"
-		case "4":
-			result.Pressure = "critical"
-		}
-	}
-	result.Available = totalErr == nil && totalBytes > 0 && vmOK
-	return result
-}
-
 func vmStatValue(line string) (int64, bool) {
 	_, raw, ok := strings.Cut(line, ":")
 	if !ok {
@@ -272,14 +188,6 @@ func vmStatValue(line string) (int64, bool) {
 }
 
 func parseVmStatValue(line string) int64 { value, _ := vmStatValue(line); return value }
-
-func (c *collector) diskInfo(ctx context.Context) []DiskInfo {
-	out, err := c.probe(ctx, "/bin/df", "-k")
-	if err != nil {
-		return make([]DiskInfo, 0)
-	}
-	return parseDiskInfo(out)
-}
 
 // parseDiskInfo preserves the actual Available column. APFS Data Used alone
 // excludes sibling volumes and must never be subtracted from container capacity.
@@ -327,25 +235,6 @@ func parseDiskInfo(out []byte) []DiskInfo {
 			TotalGB: roundGB(float64(current.blocks) * 1024), FreeGB: roundGB(float64(current.available) * 1024), FreeKind: "available"})
 	}
 	return disks
-}
-
-func (c *collector) networkInfo(ctx context.Context) NetworkInfo {
-	route, err := c.probe(ctx, "/sbin/route", "-n", "get", "default")
-	iface := "unknown"
-	if err == nil {
-		for _, line := range strings.Split(string(route), "\n") {
-			key, value, ok := strings.Cut(strings.TrimSpace(line), ":")
-			if ok && key == "interface" {
-				iface = strings.TrimSpace(value)
-				break
-			}
-		}
-	}
-	out, err := c.probe(ctx, "/usr/sbin/netstat", "-ib", "-n")
-	if err != nil {
-		return c.sampleNetwork(iface, nil, time.Now())
-	}
-	return c.sampleNetwork(iface, parseNetworkCounters(out), time.Now())
 }
 
 // Link rows may omit Address entirely (utun, lo0). Locate counter columns from
@@ -422,35 +311,6 @@ func (c *collector) sampleNetwork(iface string, counters map[string]networkCount
 	return info
 }
 
-func (c *collector) gpuInfo(ctx context.Context) *GPUInfo {
-	out, err := c.probe(ctx, "/usr/sbin/ioreg", "-r", "-d", "1", "-c", "IOAccelerator")
-	var info *GPUInfo
-	if err == nil {
-		info = parseGPUInfo(out)
-	}
-	model := c.gpuModel.get(ctx, staticTTL, func(ctx context.Context) string {
-		if info != nil && info.Model != "" {
-			return info.Model
-		}
-		// Apple integrated GPUs share the chip name; this is a model fallback,
-		// never evidence that utilization is available.
-		if model := c.model(ctx); strings.HasPrefix(model, "Apple") {
-			return model
-		}
-		return ""
-	})
-	if info == nil {
-		if model == "" {
-			return nil
-		}
-		return &GPUInfo{Model: model}
-	}
-	if info.Model == "" {
-		info.Model = model
-	}
-	return info
-}
-
 func parseGPUInfo(out []byte) *GPUInfo {
 	info := &GPUInfo{}
 	if match := reGPUModel.FindSubmatch(out); len(match) == 2 {
@@ -466,21 +326,6 @@ func parseGPUInfo(out []byte) *GPUInfo {
 		return nil
 	}
 	return info
-}
-
-func (c *collector) batteryInfo(ctx context.Context) *BatteryInfo {
-	out, err := c.probe(ctx, "/usr/bin/pmset", "-g", "batt")
-	if err != nil || parseBatteryInfo(out, "") == nil {
-		return nil
-	}
-	health := c.batteryHealth.get(ctx, retryTTL, func(ctx context.Context) string {
-		output, err := c.probe(ctx, "/usr/sbin/system_profiler", "-json", "SPPowerDataType")
-		if err != nil {
-			return "unknown"
-		}
-		return parseBatteryHealth(output)
-	})
-	return parseBatteryInfo(out, health)
 }
 
 func parseBatteryInfo(out []byte, health string) *BatteryInfo {

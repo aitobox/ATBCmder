@@ -8,6 +8,7 @@ from atbcmder.ui.tutorial import (
     get_chapters,
     get_tutorial_steps,
 )
+from tests._platform import pretend_platform
 
 
 @pytest.fixture(autouse=True)
@@ -38,8 +39,10 @@ def test_tutorial_translations_basic():
     assert tr("Completion & Next Steps") == "教程完成与下一步"
 
 
-def test_tutorial_steps_chinese_generation():
+def test_tutorial_steps_chinese_generation(monkeypatch: pytest.MonkeyPatch):
     """Verify that get_chapters() and get_tutorial_steps() return translated texts under zh_CN."""
+    monkeypatch.setattr("sys.platform", "darwin")  # the full 32-step macOS curriculum
+    pretend_platform(monkeypatch, "darwin")
     set_language("zh_CN")
 
     chapters = get_chapters()

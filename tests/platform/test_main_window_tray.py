@@ -222,7 +222,10 @@ def test_qt_key_to_pynput_mapping():
 def test_platform_global_hotkeys_darwin_canonical():
     import sys
     from atbcmder.ui.main_window import _PlatformGlobalHotKeys
-    from pynput.keyboard import Key, KeyCode
+
+    # pynput needs an X display on Linux; headless CI has none.
+    keyboard = pytest.importorskip("pynput.keyboard", exc_type=ImportError)
+    Key, KeyCode = keyboard.Key, keyboard.KeyCode
 
     listener = _PlatformGlobalHotKeys.__new__(_PlatformGlobalHotKeys)
     # Non-KeyCode keys pass through unchanged

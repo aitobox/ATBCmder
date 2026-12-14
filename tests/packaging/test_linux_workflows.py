@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import subprocess
+
 import yaml
 
 from tests._paths import REPO_ROOT
@@ -59,3 +61,65 @@ def test_macos_workflows_stay_on_macos():
         _load(WORKFLOWS / name)
         assert "ubuntu" not in text, f"{name} gained a Linux runner"
         assert "macos" in text.lower(), f"{name} lost its macOS runner"
+
+
+RELEASE_WORKFLOW = WORKFLOWS / "release-linux.yml"
+SMOKE_SCRIPT = REPO_ROOT / "scripts" / "linux" / "smoke_test_packages.sh"
+
+
+def test_linux_release_workflow_triggers_on_tags_and_manually():
+    data = _load(RELEASE_WORKFLOW)
+    triggers = data.get("on") or data.get(True)
+    assert triggers["push"]["tags"] == ["v*"]
+    assert "workflow_dispatch" in triggers
+    assert "branches" not in triggers["push"]
+    assert data["permissions"] == {"contents": "read"}
+    assert data["env"]["NUITKA_VERSION"] == "4.2.2"
+
+
+def test_linux_release_builds_in_manylinux_and_signs_every_package():
+    job = _load(RELEASE_WORKFLOW)["jobs"]["build-packages"]
+    assert job["runs-on"] == "ubuntu-24.04"
+    assert job["container"] == "quay.io/pypa/manylinux_2_28_x86_64"
+    assert job["env"]["PYTHON_BIN"] == "/opt/python/cp312-cp312/bin/python"
+    text = _steps_text(job)
+    assert '"nuitka==${NUITKA_VERSION}"' in text
+    order = ["build_atbsys_linux.sh", "build_nuitka_linux.sh", "prune_linux_bundle.sh", "package_all_linux.sh",
+             "sign_artifacts.py"]
+    positions = [text.index(name) for name in order]
+    assert positions == sorted(positions)
+    assert "--require-key" in text and 'GITHUB_REF_TYPE}" = "tag"' in text
+    sign = next(step for step in job["steps"] if "sign_artifacts.py" in str(step.get("run", "")))
+    assert sign["env"]["LINUX_UPDATE_SIGNING_KEY"] == "${{ secrets.LINUX_UPDATE_SIGNING_KEY }}"
+    upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
+    paths = upload["with"]["path"]
+    for pattern in ("*.tar.gz", "*.AppImage", "*.deb", "*.rpm", "*.sha256", "*.sig", "PKGBUILD"):
+        assert pattern in paths, pattern
+    assert upload["with"]["if-no-files-found"] == "error"
+
+
+def test_linux_release_smoke_tests_every_distribution():
+    job = _load(RELEASE_WORKFLOW)["jobs"]["smoke-test"]
+    assert job["needs"] == "build-packages"
+    assert job["container"] == "${{ matrix.image }}"
+    matrix = {entry["image"]: entry["formats"].split() for entry in job["strategy"]["matrix"]["include"]}
+    assert matrix == {
+        "debian:12": ["deb", "appimage", "tarball"],
+        "ubuntu:22.04": ["deb", "appimage"],
+        "fedora:latest": ["rpm-dnf"],
+        "opensuse/leap:15.6": ["rpm-zypper"],
+    }
+    run = next(step for step in job["steps"] if "smoke_test_packages.sh" in str(step.get("run", "")))
+    assert run["env"]["QT_QPA_PLATFORM"] == "offscreen"
+
+
+def test_smoke_script_checks_version_eula_install_source_and_headless_start():
+    text = SMOKE_SCRIPT.read_text(encoding="utf-8")
+    for needle in ("--version", "--smoke-test", "/usr/share/licenses/atbcmder/EULA.txt", "install_source",
+                   "apt-get install -y", "dnf install -y", "zypper --non-interactive install --allow-unsigned-rpm",
+                   "--appimage-extract-and-run", "export QT_QPA_PLATFORM=offscreen"):
+        assert needle in text, needle
+    for call in ("check_system_install deb", "check_system_install rpm",
+                 'install_source" appimage', 'install_source" tarball'):
+        assert call in text, call
+    subprocess.run(["bash", "-n", str(SMOKE_SCRIPT)], check=True)

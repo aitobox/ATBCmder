@@ -14567,10 +14567,8 @@ msgstr "文字コード:"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "テキストを検索して置換 (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "テキストを検索して置換 (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "テキストを検索して置換 (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18399,3 +18397,7 @@ msgstr "WOFF2 プレビューにはオプションパッケージ「fonttools」
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "ウォーターフォール"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "テキストを検索して置換 (⇧⌘H)"

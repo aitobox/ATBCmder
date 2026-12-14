@@ -15002,10 +15002,8 @@ msgstr "Adja meg a hitelesítési jelszót ehhez: %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Szöveg keresése és cseréje (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Szöveg keresése és cseréje (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Szöveg keresése és cseréje (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18932,3 +18930,7 @@ msgstr "A WOFF2 előnézethez az opcionális „fonttools” és „brotli” cs
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Méretminta"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Szöveg keresése és cseréje (⇧⌘H)"

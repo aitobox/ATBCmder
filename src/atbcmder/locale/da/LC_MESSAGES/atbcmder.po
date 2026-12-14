@@ -14882,10 +14882,8 @@ msgstr "Indtast godkendelsesadgangskode for %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Find og erstat tekst (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Find og erstat tekst (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Find og erstat tekst (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18802,3 +18800,7 @@ msgstr "WOFF2-forhåndsvisning kræver de valgfrie pakker 'fonttools' og 'brotli
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Størrelsesoversigt"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Find og erstat tekst (⇧⌘H)"

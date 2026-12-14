@@ -15039,10 +15039,8 @@ msgstr "Introduïu la contrasenya d'autenticació per a %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Cerca i substitueix text (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Cerca i substitueix text (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Cerca i substitueix text (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18965,3 +18963,7 @@ msgstr "La previsualització de WOFF2 requereix els paquets opcionals «fonttool
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Cascada de mides"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Cerca i substitueix text (⇧⌘H)"

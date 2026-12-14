@@ -14882,10 +14882,8 @@ msgstr "Skriv inn autentiseringspassord for %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Finn og erstatt tekst (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Finn og erstatt tekst (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Finn og erstatt tekst (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18799,3 +18797,7 @@ msgstr "Forhåndsvisning av WOFF2 krever de valgfrie pakkene 'fonttools' og 'bro
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Størrelsesoversikt"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Finn og erstatt tekst (⇧⌘H)"

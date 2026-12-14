@@ -412,7 +412,11 @@ class EditorWindow(QMainWindow):
         self._menu_search.addAction(self._action_find)
 
         self._action_replace = QAction(tr("&Replace..."), self)
-        self._action_replace.setShortcut(QKeySequence.StandardKey.Replace)
+        if sys.platform == "darwin":
+            # StandardKey.Replace is unbound on macOS; ⇧⌘H avoids ⌘H (Hide App).
+            self._action_replace.setShortcut(QKeySequence("Ctrl+Shift+H"))
+        else:
+            self._action_replace.setShortcut(QKeySequence.StandardKey.Replace)
         self._action_replace.triggered.connect(self.show_replace)
         self._menu_search.addAction(self._action_replace)
 
@@ -529,7 +533,7 @@ class EditorWindow(QMainWindow):
             "_action_undo": tr("Undo last edit (⌘Z)") if mac else tr("Undo last edit (Ctrl+Z)"),
             "_action_redo": tr("Redo last edit (⇧⌘Z)") if mac else tr("Redo last edit (Ctrl+Y)"),
             "_action_find": tr("Find text (⌘F)") if mac else tr("Find text (Ctrl+F)"),
-            "_action_replace": tr("Find and replace text (⌥⌘F)") if mac else tr("Find and replace text (Ctrl+H)"),
+            "_action_replace": tr("Find and replace text (⇧⌘H)") if mac else tr("Find and replace text (Ctrl+H)"),
             "_action_wrap": tr("Toggle Word Wrap (⌥W)") if mac else tr("Toggle Word Wrap (Alt+W)"),
             "_action_line_nums": tr("Toggle Line Numbers (⌥L)") if mac else tr("Toggle Line Numbers (Alt+L)"),
             "_action_zoom_in": tr("Increase font size (⌘+)") if mac else tr("Increase font size (Ctrl++)"),

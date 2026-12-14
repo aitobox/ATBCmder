@@ -14995,10 +14995,8 @@ msgstr "Kodowanie:"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Znajdź i zamień tekst (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Znajdź i zamień tekst (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Znajdź i zamień tekst (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18859,3 +18857,7 @@ msgstr "Podgląd WOFF2 wymaga opcjonalnych pakietów 'fonttools' i 'brotli' (pip
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Kaskada rozmiarów"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Znajdź i zamień tekst (⇧⌘H)"

@@ -140,3 +140,38 @@ def test_editor_toolbar_retranslate_ui(tmp_path: Path, qtbot) -> None:
     finally:
         change_language("en")
         win.close()
+
+
+def test_replace_button_sits_next_to_find_with_shortcut_tooltip(tmp_path: Path, qtbot, monkeypatch) -> None:
+    monkeypatch.setattr("atbcmder.ui.editor.window.sys.platform", "darwin")
+    f = tmp_path / "test.txt"
+    f.write_text("hello toolbar", encoding="utf-8")
+    win = EditorWindow(str(f))
+    qtbot.addWidget(win)
+    win.show()
+
+    actions = win.toolbar.actions()
+    replace = win._tb_action_replace
+    assert actions.index(replace) == actions.index(win._tb_action_find) + 1
+    assert not replace.icon().isNull()
+    button = win.toolbar.widgetForAction(replace)
+    assert button is not None and button.isVisible()
+    tip = replace.toolTip()
+    assert "⇧⌘H" in tip and "⌥⌘F" not in tip
+    win.close()
+
+
+def test_replace_icon_is_distinct_from_diff_exchange() -> None:
+    from atbcmder.ui.utils import _LUCIDE_DIR
+    replace_svg = (_LUCIDE_DIR / "editor-replace.svg").read_text(encoding="utf-8")
+    exchange_svg = (_LUCIDE_DIR / "view-exchange.svg").read_text(encoding="utf-8")
+    find_svg = (_LUCIDE_DIR / "edit-find.svg").read_text(encoding="utf-8")
+    for colour in ("#6366F1", "#4F46E5"):  # Diff/Exchange indigo
+        assert colour in exchange_svg and colour not in replace_svg
+    assert "#00C7BE" in find_svg and "#00C7BE" not in replace_svg
+
+
+def test_replace_icon_falls_back_to_legacy_artwork(qtbot, monkeypatch) -> None:
+    from atbcmder.ui import utils
+    monkeypatch.setattr(utils, "lucide_icon", lambda *a, **k: None)
+    assert not utils.get_app_icon_by_name("editor-replace", 20).isNull()

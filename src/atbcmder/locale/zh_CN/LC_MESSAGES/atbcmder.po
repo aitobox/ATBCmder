@@ -5240,8 +5240,8 @@ msgstr "查找上一个"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "查找并替换文本 (Ctrl+H)"
 
-msgid "Find and replace text (⌥⌘F)"
-msgstr "查找并替换文本 (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "查找并替换文本 (⌥⌘F)"
 
 msgid ""
 "Find files by filename pattern, regex, text content, file size, or modified "
@@ -18648,3 +18648,7 @@ msgstr "字号瀑布流"
 
 #~ msgid "no result"
 #~ msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "查找并替换文本 (⇧⌘H)"

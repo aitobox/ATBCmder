@@ -14950,10 +14950,8 @@ msgstr "Zadajte heslo na overenie pre %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Nájsť a nahradiť text (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Nájsť a nahradiť text (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Nájsť a nahradiť text (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18875,3 +18873,7 @@ msgstr "Náhľad WOFF2 vyžaduje voliteľné balíky „fonttools“ a „brotli
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Ukážka veľkostí"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Nájsť a nahradiť text (⇧⌘H)"

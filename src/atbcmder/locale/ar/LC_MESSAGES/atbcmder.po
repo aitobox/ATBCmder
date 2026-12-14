@@ -12173,10 +12173,8 @@ msgstr "أدخل كلمة مرور المصادقة لـ %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "بحث عن النص واستبداله (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "بحث عن النص واستبداله (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "بحث عن النص واستبداله (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -16078,3 +16076,7 @@ msgstr "تتطلب معاينة WOFF2 الحزمتين الاختياريتين 
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "عرض متدرج"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "بحث عن النص واستبداله (⇧⌘H)"

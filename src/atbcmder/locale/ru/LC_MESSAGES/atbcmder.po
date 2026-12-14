@@ -15011,10 +15011,8 @@ msgstr "Кодировка:"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Найти и заменить текст (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Найти и заменить текст (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Найти и заменить текст (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18871,3 +18869,7 @@ msgstr "Для предпросмотра WOFF2 требуются дополн�
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Каскад размеров"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Найти и заменить текст (⇧⌘H)"

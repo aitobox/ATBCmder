@@ -15029,10 +15029,8 @@ msgstr "Въведете парола за удостоверяване за %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Намиране и замяна на текст (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Намиране и замяна на текст (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Намиране и замяна на текст (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18955,3 +18953,7 @@ msgstr "Прегледът на WOFF2 изисква допълнителнит�
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Каскада от размери"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Намиране и замяна на текст (⇧⌘H)"

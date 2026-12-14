@@ -15019,10 +15019,8 @@ msgstr "Introduceți parola de autentificare pentru %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Găsire și înlocuire text (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Găsire și înlocuire text (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Găsire și înlocuire text (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18946,3 +18944,7 @@ msgstr "Previzualizarea WOFF2 necesită pachetele opționale „fonttools” și
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Cascadă dimensiuni"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Găsire și înlocuire text (⇧⌘H)"

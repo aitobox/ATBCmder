@@ -15,6 +15,12 @@ from PySide6.QtCore import QTimer
 # Helpers
 # ---------------------------------------------------------------------------
 
+@pytest.fixture(autouse=True)
+def _macos_dialog_flow(monkeypatch):
+    """These tests cover the macOS (.dmg) flow; Linux has test_linux_upgrade_dialog.py."""
+    monkeypatch.setattr("atbcmder.ui.upgrade_dialog.IS_LINUX", False)
+
+
 def _make_version_info(version: str = "99.0.0") -> object:
     """Return a real VersionInfo so the dialog can read .version / .filename."""
     from atbcmder.core.upgrade_manager import VersionInfo

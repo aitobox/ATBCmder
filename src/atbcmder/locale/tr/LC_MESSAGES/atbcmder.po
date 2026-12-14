@@ -18969,3 +18969,35 @@ msgstr "Güncellemenin imzası doğrulanamadı."
 #: src/atbcmder/core/upgrade_manager.py:538
 msgid "This update cannot be installed automatically on this system."
 msgstr "Bu güncelleme bu sistemde otomatik olarak yüklenemez."
+
+#: src/atbcmder/ui/upgrade_dialog.py:154
+msgid "Automatic updates are not available for this installation."
+msgstr "Bu kurulum için otomatik güncellemeler kullanılamıyor."
+
+#: src/atbcmder/ui/upgrade_dialog.py:127
+msgid "Download and Update"
+msgstr "İndir ve güncelle"
+
+#: src/atbcmder/ui/upgrade_dialog.py:128
+#: src/atbcmder/ui/upgrade_dialog.py:474
+msgid "Open Download Page"
+msgstr "İndirme sayfasını aç"
+
+#: src/atbcmder/ui/upgrade_dialog.py:470
+msgid ""
+"The update could not be verified and was not installed. It may h"
+"ave been tampered with. You can download it from the download pa"
+"ge instead."
+msgstr "Güncelleme doğrulanamadı ve yüklenmedi. Üzerinde oynanmış olabilir. Bunun yerine indirme sayfasından indirebilirsiniz."
+
+#: src/atbcmder/ui/upgrade_dialog.py:151
+msgid "Update ATBCmder with your AUR helper, for example %s or %s."
+msgstr "ATBCmder'ı AUR yardımcınızla güncelleyin, örneğin %s veya %s."
+
+#: src/atbcmder/ui/upgrade_dialog.py:153
+msgid "Update ATBCmder with your system's package manager."
+msgstr "ATBCmder'ı sisteminizin paket yöneticisiyle güncelleyin."
+
+#: src/atbcmder/ui/upgrade_dialog.py:469
+msgid "Update Not Verified"
+msgstr "Güncelleme doğrulanmadı"

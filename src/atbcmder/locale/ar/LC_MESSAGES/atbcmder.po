@@ -16187,3 +16187,35 @@ msgstr "تعذّر التحقق من توقيع التحديث."
 #: src/atbcmder/core/upgrade_manager.py:538
 msgid "This update cannot be installed automatically on this system."
 msgstr "لا يمكن تثبيت هذا التحديث تلقائيًا على هذا النظام."
+
+#: src/atbcmder/ui/upgrade_dialog.py:154
+msgid "Automatic updates are not available for this installation."
+msgstr "التحديثات التلقائية غير متاحة لهذا التثبيت."
+
+#: src/atbcmder/ui/upgrade_dialog.py:127
+msgid "Download and Update"
+msgstr "تنزيل وتحديث"
+
+#: src/atbcmder/ui/upgrade_dialog.py:128
+#: src/atbcmder/ui/upgrade_dialog.py:474
+msgid "Open Download Page"
+msgstr "فتح صفحة التنزيل"
+
+#: src/atbcmder/ui/upgrade_dialog.py:470
+msgid ""
+"The update could not be verified and was not installed. It may h"
+"ave been tampered with. You can download it from the download pa"
+"ge instead."
+msgstr "تعذّر التحقق من التحديث ولم يتم تثبيته. ربما تم العبث به. يمكنك تنزيله من صفحة التنزيل بدلاً من ذلك."
+
+#: src/atbcmder/ui/upgrade_dialog.py:151
+msgid "Update ATBCmder with your AUR helper, for example %s or %s."
+msgstr "حدّث ATBCmder باستخدام مساعد AUR، على سبيل المثال %s أو %s."
+
+#: src/atbcmder/ui/upgrade_dialog.py:153
+msgid "Update ATBCmder with your system's package manager."
+msgstr "حدّث ATBCmder باستخدام مدير الحزم في نظامك."
+
+#: src/atbcmder/ui/upgrade_dialog.py:469
+msgid "Update Not Verified"
+msgstr "لم يتم التحقق من التحديث"

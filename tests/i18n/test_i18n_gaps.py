@@ -124,6 +124,7 @@ def test_upgrade_dialogs_retranslate(qtbot, lang_switch, monkeypatch):
 
     monkeypatch.setattr(mod.CheckUpdateDialog, "start_check", lambda self: None)
     monkeypatch.setattr(mod.DownloadProgressDialog, "_start_download_worker", lambda self: None)
+    monkeypatch.setattr(mod, "IS_LINUX", False)  # the .dmg flow; Linux wording is checked below
 
     check = mod.CheckUpdateDialog()
     qtbot.addWidget(check)
@@ -139,6 +140,25 @@ def test_upgrade_dialogs_retranslate(qtbot, lang_switch, monkeypatch):
     assert dl.windowTitle() == _zh("Downloading Update")
     assert dl.label.text() == f"{_zh('Downloading:')} ATBCmder-9.9.9.dmg"
     assert dl.cancel_btn.text() == _zh("Cancel")
+
+
+def test_linux_upgrade_dialog_retranslates(qtbot, lang_switch, monkeypatch):
+    from atbcmder.core.upgrade_manager import VersionInfo
+    from atbcmder.ui import upgrade_dialog as mod
+
+    monkeypatch.setattr(mod.CheckUpdateDialog, "start_check", lambda self: None)
+    monkeypatch.setattr(mod, "IS_LINUX", True)
+    monkeypatch.setattr(mod, "detect_linux_install_source", lambda: "deb")
+    monkeypatch.setattr(mod, "get_current_version", lambda: "1.0.0")
+
+    check = mod.CheckUpdateDialog()
+    qtbot.addWidget(check)
+    check.on_result(VersionInfo("9.9.9", "https://x/atbcmder_9.9.9_amd64.deb", "atbcmder_9.9.9_amd64.deb"))
+
+    lang_switch("zh_CN")
+    assert check.action_btn.text() == _zh("Download and Update")
+    assert check.download_page_btn.text() == _zh("Open Download Page")
+    assert check.status_label.text().endswith(_zh("Update ATBCmder with your system's package manager."))
 
 
 def test_diff_viewer_retranslates(qtbot, lang_switch, tmp_path):

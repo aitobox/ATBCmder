@@ -1149,7 +1149,7 @@ msgid ""
 "illion for your patience, awesome user! (つд⊂)"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:823
+#: src/atbcmder/core/upgrade_manager.py:858
 msgid "ATBCmder.app was not found in the update disk image."
 msgstr ""
 
@@ -2038,6 +2038,10 @@ msgstr ""
 msgid "Auto-tweak plugins on startup"
 msgstr ""
 
+#: src/atbcmder/ui/upgrade_dialog.py:154
+msgid "Automatic updates are not available for this installation."
+msgstr ""
+
 #: src/atbcmder/ui/paste_rename_dialog.py:66
 msgid "Automatically rename all duplicate items"
 msgstr ""
@@ -2546,8 +2550,8 @@ msgstr ""
 #: src/atbcmder/ui/paste_rename_dialog.py:68
 #: src/atbcmder/ui/network_password_dialog.py:148
 #: src/atbcmder/ui/network_password_dialog.py:201
-#: src/atbcmder/ui/upgrade_dialog.py:98
-#: src/atbcmder/ui/upgrade_dialog.py:253
+#: src/atbcmder/ui/upgrade_dialog.py:129
+#: src/atbcmder/ui/upgrade_dialog.py:320
 #: src/atbcmder/ui/multi_rename.py:170
 #: src/atbcmder/ui/multi_rename.py:626
 #: src/atbcmder/ui/main_window_support.py:133
@@ -2995,7 +2999,7 @@ msgstr ""
 msgid "Check for New Version"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:96
+#: src/atbcmder/ui/upgrade_dialog.py:123
 #: src/atbcmder/ui/options/page_hotkeys.py:127
 #: src/atbcmder/core/commands/dummy_i18n.py:472
 #: cmd:cm_CheckForUpdates:0
@@ -3026,7 +3030,7 @@ msgstr ""
 msgid "CheckForNewVersion"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:113
+#: src/atbcmder/ui/upgrade_dialog.py:146
 msgid "Checking for updates..."
 msgstr ""
 
@@ -4651,7 +4655,7 @@ msgstr ""
 msgid "Could not connect to network share."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:775
+#: src/atbcmder/core/upgrade_manager.py:810
 msgid "Could not copy the update into %s."
 msgstr ""
 
@@ -4736,10 +4740,10 @@ msgstr ""
 msgid "Could not open the file manager for: %s"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:749
-#: src/atbcmder/core/upgrade_manager.py:753
-#: src/atbcmder/core/upgrade_manager.py:757
-#: src/atbcmder/core/upgrade_manager.py:819
+#: src/atbcmder/core/upgrade_manager.py:784
+#: src/atbcmder/core/upgrade_manager.py:788
+#: src/atbcmder/core/upgrade_manager.py:792
+#: src/atbcmder/core/upgrade_manager.py:854
 msgid "Could not open the update disk image."
 msgstr ""
 
@@ -4822,7 +4826,7 @@ msgstr ""
 msgid "Could not read the script: %s"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:787
+#: src/atbcmder/core/upgrade_manager.py:822
 msgid "Could not replace the installed application: %s"
 msgstr ""
 
@@ -5062,8 +5066,8 @@ msgstr ""
 msgid "Current user processes (App Sandbox)"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:104
-#: src/atbcmder/ui/upgrade_dialog.py:108
+#: src/atbcmder/ui/upgrade_dialog.py:135
+#: src/atbcmder/ui/upgrade_dialog.py:139
 msgid "Current version:"
 msgstr ""
 
@@ -5974,7 +5978,7 @@ msgstr ""
 msgid "Double-click to equalize panel widths (5:5)"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:327
+#: src/atbcmder/ui/upgrade_dialog.py:402
 msgid "Download Complete"
 msgstr ""
 
@@ -5982,7 +5986,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2237
 #: src/atbcmder/ui/main_window.py:2339
 #: src/atbcmder/ui/main_window.py:2428
-#: src/atbcmder/ui/upgrade_dialog.py:420
+#: src/atbcmder/ui/upgrade_dialog.py:522
 msgid "Download Error"
 msgstr ""
 
@@ -5995,8 +5999,12 @@ msgstr ""
 msgid "Download Rate:"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:97
+#: src/atbcmder/ui/upgrade_dialog.py:125
 msgid "Download and Install"
+msgstr ""
+
+#: src/atbcmder/ui/upgrade_dialog.py:127
+msgid "Download and Update"
 msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:73
@@ -6011,11 +6019,11 @@ msgstr ""
 msgid "Downloading Remote File"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:248
+#: src/atbcmder/ui/upgrade_dialog.py:315
 msgid "Downloading Update"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:252
+#: src/atbcmder/ui/upgrade_dialog.py:319
 msgid "Downloading:"
 msgstr ""
 
@@ -6690,7 +6698,7 @@ msgstr ""
 msgid "Error Saving File"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:111
+#: src/atbcmder/ui/upgrade_dialog.py:144
 msgid "Error checking for updates:"
 msgstr ""
 
@@ -9572,7 +9580,7 @@ msgstr ""
 msgid "Install Application/Plugin"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:355
+#: src/atbcmder/ui/upgrade_dialog.py:436
 msgid "Install Complete"
 msgstr ""
 
@@ -9585,7 +9593,7 @@ msgstr ""
 msgid "Install DSX plugin"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:376
+#: src/atbcmder/ui/upgrade_dialog.py:457
 msgid "Install Error"
 msgstr ""
 
@@ -9602,7 +9610,7 @@ msgstr ""
 msgid "Installed Date"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:827
+#: src/atbcmder/core/upgrade_manager.py:862
 msgid "Installing the update failed: %s"
 msgstr ""
 
@@ -10505,7 +10513,7 @@ msgstr ""
 msgid "Manual Brush"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:361
+#: src/atbcmder/ui/upgrade_dialog.py:442
 msgid "Manual Installation Required"
 msgstr ""
 
@@ -11327,7 +11335,7 @@ msgstr ""
 msgid "New tab in right panel"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:107
+#: src/atbcmder/ui/upgrade_dialog.py:138
 msgid "New version available:"
 msgstr ""
 
@@ -11987,6 +11995,11 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:435
 msgid "Open Detailed Monitor..."
+msgstr ""
+
+#: src/atbcmder/ui/upgrade_dialog.py:128
+#: src/atbcmder/ui/upgrade_dialog.py:474
+msgid "Open Download Page"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:308
@@ -13908,7 +13921,7 @@ msgstr ""
 msgid "RefreshNoClear"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:146
+#: src/atbcmder/core/upgrade_manager.py:150
 msgid "Refusing to download update over an insecure connection: %s"
 msgstr ""
 
@@ -18283,21 +18296,21 @@ msgid ""
 "Please choose a different encoding (such as UTF-8) before saving."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:466
-#: src/atbcmder/core/upgrade_manager.py:468
+#: src/atbcmder/core/upgrade_manager.py:496
+#: src/atbcmder/core/upgrade_manager.py:498
 msgid "The download was incomplete. Please try again."
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:375
+#: src/atbcmder/ui/upgrade_dialog.py:456
 msgid "The downloaded file was kept at: %s"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:815
+#: src/atbcmder/core/upgrade_manager.py:850
 msgid "The downloaded update file is missing: %s"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:483
-#: src/atbcmder/core/upgrade_manager.py:596
+#: src/atbcmder/core/upgrade_manager.py:513
+#: src/atbcmder/core/upgrade_manager.py:631
 msgid ""
 "The downloaded update is corrupted or has been tampered with (ch"
 "ecksum mismatch)."
@@ -18417,60 +18430,67 @@ msgid ""
 "include credentials."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:612
-#: src/atbcmder/core/upgrade_manager.py:619
-#: src/atbcmder/core/upgrade_manager.py:624
-#: src/atbcmder/core/upgrade_manager.py:630
-#: src/atbcmder/core/upgrade_manager.py:632
-#: src/atbcmder/core/upgrade_manager.py:666
-#: src/atbcmder/core/upgrade_manager.py:670
+#: src/atbcmder/core/upgrade_manager.py:647
+#: src/atbcmder/core/upgrade_manager.py:654
+#: src/atbcmder/core/upgrade_manager.py:659
+#: src/atbcmder/core/upgrade_manager.py:665
+#: src/atbcmder/core/upgrade_manager.py:667
+#: src/atbcmder/core/upgrade_manager.py:701
+#: src/atbcmder/core/upgrade_manager.py:705
 msgid "The update archive is not valid."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:357
-#: src/atbcmder/core/upgrade_manager.py:360
+#: src/atbcmder/core/upgrade_manager.py:387
+#: src/atbcmder/core/upgrade_manager.py:390
 msgid "The update checksum file is invalid."
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:269
+#: src/atbcmder/ui/upgrade_dialog.py:470
+msgid ""
+"The update could not be verified and was not installed. It may h"
+"ave been tampered with. You can download it from the download pa"
+"ge instead."
+msgstr ""
+
+#: src/atbcmder/ui/upgrade_dialog.py:339
 msgid "The update file name is invalid."
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:362
+#: src/atbcmder/ui/upgrade_dialog.py:443
 msgid ""
 "The update has been opened. Please complete the installation manually."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:450
-#: src/atbcmder/core/upgrade_manager.py:461
+#: src/atbcmder/core/upgrade_manager.py:480
+#: src/atbcmder/core/upgrade_manager.py:491
 msgid "The update is larger than the allowed maximum size."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:727
+#: src/atbcmder/core/upgrade_manager.py:762
 msgid "The update is not correctly signed and was not installed."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:742
+#: src/atbcmder/core/upgrade_manager.py:777
 msgid ""
 "The update is signed by an unexpected developer (%s) and was not installed."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:590
-#: src/atbcmder/core/upgrade_manager.py:602
-#: src/atbcmder/core/upgrade_manager.py:653
-#: src/atbcmder/core/upgrade_manager.py:657
-#: src/atbcmder/core/upgrade_manager.py:678
-#: src/atbcmder/core/upgrade_manager.py:683
+#: src/atbcmder/core/upgrade_manager.py:625
+#: src/atbcmder/core/upgrade_manager.py:637
+#: src/atbcmder/core/upgrade_manager.py:688
+#: src/atbcmder/core/upgrade_manager.py:692
+#: src/atbcmder/core/upgrade_manager.py:713
+#: src/atbcmder/core/upgrade_manager.py:718
 msgid "The update location is not writable."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:732
+#: src/atbcmder/core/upgrade_manager.py:767
 msgid "The update was rejected by macOS Gatekeeper and was not installed."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:371
-#: src/atbcmder/core/upgrade_manager.py:545
-#: src/atbcmder/core/upgrade_manager.py:571
+#: src/atbcmder/core/upgrade_manager.py:401
+#: src/atbcmder/core/upgrade_manager.py:578
+#: src/atbcmder/core/upgrade_manager.py:606
 msgid "The update's signature could not be verified."
 msgstr ""
 
@@ -18606,7 +18626,7 @@ msgstr ""
 msgid "This task has already finished and cannot be cancelled."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:538
+#: src/atbcmder/core/upgrade_manager.py:571
 msgid "This update cannot be installed automatically on this system."
 msgstr ""
 
@@ -19545,17 +19565,29 @@ msgstr ""
 msgid "Untitled Slide"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:126
+#: src/atbcmder/ui/upgrade_dialog.py:151
+msgid "Update ATBCmder with your AUR helper, for example %s or %s."
+msgstr ""
+
+#: src/atbcmder/ui/upgrade_dialog.py:153
+msgid "Update ATBCmder with your system's package manager."
+msgstr ""
+
+#: src/atbcmder/ui/upgrade_dialog.py:469
+msgid "Update Not Verified"
+msgstr ""
+
+#: src/atbcmder/ui/upgrade_dialog.py:166
 msgid "Update URL not configured."
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:328
+#: src/atbcmder/ui/upgrade_dialog.py:403
 msgid ""
 "Update downloaded successfully. Do you want to install it now?\n"
 "(Please restart ATBCmder manually after installation)"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:356
+#: src/atbcmder/ui/upgrade_dialog.py:437
 msgid ""
 "Update installed successfully. Please restart ATBCmder manually "
 "to apply the changes."
@@ -19750,7 +19782,7 @@ msgstr ""
 msgid "Verify failed: "
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:250
+#: src/atbcmder/ui/upgrade_dialog.py:317
 msgid "Verifying and installing update..."
 msgstr ""
 
@@ -20271,7 +20303,7 @@ msgid ""
 "Unlock lifetime access now to support ongoing updates!"
 msgstr ""
 
-#: src/atbcmder/ui/upgrade_dialog.py:104
+#: src/atbcmder/ui/upgrade_dialog.py:135
 msgid "You are up to date."
 msgstr ""
 

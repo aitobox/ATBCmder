@@ -131,6 +131,10 @@ class UpgradeError(Exception):
     """Raised when an update cannot be downloaded, verified, or installed."""
 
 
+class UpdateVerificationError(UpgradeError):
+    """A Linux update's signature or checksum did not verify; it may have been tampered with."""
+
+
 def make_ssl_context() -> ssl.SSLContext:
     """Return a certificate-verifying TLS context (certifi bundle when available)."""
     try:
@@ -207,6 +211,32 @@ def can_self_update_linux(
     if not target:
         return False
     return os.access(os.path.dirname(os.path.abspath(target)), os.W_OK)
+
+
+def can_auto_install_linux(
+    info: VersionInfo,
+    install_source: str,
+    *,
+    env: Mapping[str, str] | None = None,
+    exe_path: Path | None = None,
+    public_key_hex: str | None = None,
+) -> bool:
+    """Return whether the release *info* can be downloaded and installed by this Linux copy.
+
+    The release must publish a ``.sig`` sidecar and :func:`can_self_update_linux` must hold;
+    otherwise the update dialog only tells the user about the new version.
+    """
+    return bool(info.sig_url) and can_self_update_linux(
+        install_source, env=env, exe_path=exe_path, public_key_hex=public_key_hex
+    )
+
+
+def sanitize_linux_artifact_filename(name: str) -> str | None:
+    """Return the bare file name if it is a Linux release artifact, else ``None``."""
+    base = (name or "").replace("\\", "/").rsplit("/", 1)[-1]
+    if any(pattern.fullmatch(base) for pattern in _LINUX_ARTIFACT_RES.values()):
+        return base
+    return None
 
 
 def _artifact_matcher(platform_name: str | None, install_source: str | None) -> Callable[[str], str | None]:
@@ -506,10 +536,13 @@ class InstallWorker(QThread):
         installed: Emitted with ``True`` when installed, ``False`` when the image
                    was only handed to the system for manual installation.
         error:     Emitted with a human-readable message on failure.
+        verification_failed: Emitted instead of *error* when a Linux update's signature or
+                   checksum does not verify, so the dialog can warn about tampering.
     """
 
     installed = Signal(bool)
     error = Signal(str)
+    verification_failed = Signal(str)
 
     def __init__(
         self,
@@ -542,7 +575,7 @@ class InstallWorker(QThread):
                 with open(self.dmg_path + ".sig", "rb") as fh:
                     sig_data = fh.read(MAX_CHECKSUM_BYTES + 1)
             except OSError as exc:
-                raise UpgradeError(tr("The update's signature could not be verified.")) from exc
+                raise UpdateVerificationError(tr("The update's signature could not be verified.")) from exc
         filename = self.expected_filename or os.path.basename(self.dmg_path)
         if source == "appimage":
             return install_linux_appimage(self.dmg_path, target, sig_data, filename)
@@ -551,6 +584,8 @@ class InstallWorker(QThread):
     def run(self) -> None:
         try:
             self.installed.emit(self._install())
+        except UpdateVerificationError as exc:
+            self.verification_failed.emit(str(exc))
         except Exception as exc:
             self.error.emit(str(exc))
 
@@ -568,7 +603,7 @@ def _verify_linux_download(
             downloaded, sig_data, expected_filename=expected_filename, public_key_hex=key
         )
     except (update_signing.SignatureVerificationError, ValueError, OSError) as exc:
-        raise UpgradeError(tr("The update's signature could not be verified.")) from exc
+        raise UpdateVerificationError(tr("The update's signature could not be verified.")) from exc
 
 
 def install_linux_appimage(
@@ -592,7 +627,7 @@ def install_linux_appimage(
     try:
         shutil.copyfile(downloaded, part)
         if update_signing.compute_file_sha256(part) != expected_sha:
-            raise UpgradeError(
+            raise UpdateVerificationError(
                 tr("The downloaded update is corrupted or has been tampered with (checksum mismatch).")
             )
         os.chmod(part, 0o755)

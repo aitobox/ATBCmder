@@ -18401,3 +18401,81 @@ msgstr "ウォーターフォール"
 #: src/atbcmder/ui/editor/window.py:536
 msgid "Find and replace text (⇧⌘H)"
 msgstr "テキストを検索して置換 (⇧⌘H)"
+
+#: src/atbcmder/platform/capabilities.py:132
+msgid "%s is not available on Linux."
+msgstr "%s は Linux では利用できません。"
+
+#: src/atbcmder/ui/dialogs.py:98
+msgid "A modern, keyboard-native dual-pane file manager."
+msgstr "キーボード操作に特化したモダンな 2 ペイン型ファイルマネージャー。"
+
+#: src/atbcmder/ui/main_window_navigation.py:263
+msgid "AirDrop"
+msgstr "AirDrop"
+
+#: src/atbcmder/ui/main_window_tool_panels.py:176
+msgid "Clean System"
+msgstr "システムをクリーンアップ"
+
+#: src/atbcmder/ui/main_window_menus.py:756
+msgid ""
+"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
+"P/SFTP/WebDAV connections."
+msgstr "接続マネージャー。\n\n保存された FTP/SFTP/WebDAV 接続の追加・編集・削除・接続を行います。"
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:539
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), Remote & Cloud Drives (Network → "
+"Manage Connections... for FTP/SFTP/WebDAV/Google Drive/Dropbox),"
+" and Custom Columns (Configuration → Preferences...). Visit <a h"
+"ref=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guid"
+"es."
+msgstr "その他の高度な機能: アーカイブ圧縮（ファイル → ファイルを圧縮...）、全文検索（コマンド → 検索... または Alt+F7）、フォルダ同期（コマンド → ディレクトリを同期...）、リモート＆クラウドドライブ（ネットワーク → 接続を管理... で FTP/SFTP/WebDAV/Google Drive/Dropbox に対応）、カスタム列（設定 → 環境設定...）。ガイドは <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> をご覧ください。"
+
+#: src/atbcmder/platform/capabilities.py:131
+msgid "Feature Unavailable"
+msgstr "利用できない機能"
+
+#: src/atbcmder/ui/main_window_menus.py:1069
+msgid "Get ATBCmder for &macOS..."
+msgstr "&macOS 版 ATBCmder を入手..."
+
+#: cmd:cm_GetMacOSVersion:0
+msgid "Get ATBCmder for macOS"
+msgstr "macOS 版 ATBCmder を入手"
+
+#: src/atbcmder/ui/dialogs.py:62
+#: src/atbcmder/ui/dialogs.py:110
+msgid "Get ATBCmder for macOS..."
+msgstr "macOS 版 ATBCmder を入手..."
+
+#: src/atbcmder/ui/dialogs.py:113
+msgid "License: Free Edition for Linux"
+msgstr "ライセンス: Linux 向け無料版"
+
+#: src/atbcmder/ui/main_window_file_commands.py:677
+msgid "No terminal emulator was found on this system."
+msgstr "このシステムには端末エミュレーターが見つかりませんでした。"
+
+#: src/atbcmder/ui/main_window_network.py:69
+msgid "Not available on Linux"
+msgstr "Linux では利用できません"
+
+#: src/atbcmder/vfs/samba_mounter.py:95
+msgid "Samba connections are not available on Linux yet."
+msgstr "Samba 接続は Linux ではまだ利用できません。"
+
+#: src/atbcmder/platform/file_manager.py:31
+msgid "Show in File Manager"
+msgstr "ファイルマネージャーで表示"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:194
+msgid "This file has no embedded preview that can be shown on Linux."
+msgstr "このファイルには Linux で表示できる埋め込みプレビューがありません。"
+
+#: src/atbcmder/ui/main_window_tool_panels.py:199
+msgid "Uninstall App"
+msgstr "アプリをアンインストール"

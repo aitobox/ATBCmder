@@ -18862,3 +18862,81 @@ msgstr "Şelale Görünümü"
 #: src/atbcmder/ui/editor/window.py:536
 msgid "Find and replace text (⇧⌘H)"
 msgstr "Metni bul ve değiştir (⇧⌘H)"
+
+#: src/atbcmder/platform/capabilities.py:132
+msgid "%s is not available on Linux."
+msgstr "%s Linux'ta kullanılamaz."
+
+#: src/atbcmder/ui/dialogs.py:98
+msgid "A modern, keyboard-native dual-pane file manager."
+msgstr "Klavye odaklı, modern, çift panelli bir dosya yöneticisi."
+
+#: src/atbcmder/ui/main_window_navigation.py:263
+msgid "AirDrop"
+msgstr "AirDrop"
+
+#: src/atbcmder/ui/main_window_tool_panels.py:176
+msgid "Clean System"
+msgstr "Sistemi Temizle"
+
+#: src/atbcmder/ui/main_window_menus.py:756
+msgid ""
+"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
+"P/SFTP/WebDAV connections."
+msgstr "Bağlantı Yöneticisi.\n\nKaydedilmiş FTP/SFTP/WebDAV bağlantılarını ekleyin, düzenleyin, silin ve bunlara bağlanın."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:539
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), Remote & Cloud Drives (Network → "
+"Manage Connections... for FTP/SFTP/WebDAV/Google Drive/Dropbox),"
+" and Custom Columns (Configuration → Preferences...). Visit <a h"
+"ref=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guid"
+"es."
+msgstr "Daha fazla özelliği keşfedin: Dosya Arşivleme (Dosya → Dosyaları Paketle...), Tam Metin Arama (Komutlar → Ara... veya Alt+F7), Klasör Senkronizasyonu (Komutlar → Dizinleri Senkronize Et...), Uzak ve Bulut Sürücüler (FTP/SFTP/WebDAV/Google Drive/Dropbox için Ağ → Bağlantıları Yönet...) ve Özel Sütunlar (Yapılandırma → Tercihler...). Kılavuzlar için <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> adresini ziyaret edin."
+
+#: src/atbcmder/platform/capabilities.py:131
+msgid "Feature Unavailable"
+msgstr "Özellik Kullanılamıyor"
+
+#: src/atbcmder/ui/main_window_menus.py:1069
+msgid "Get ATBCmder for &macOS..."
+msgstr "&macOS için ATBCmder'ı edinin..."
+
+#: cmd:cm_GetMacOSVersion:0
+msgid "Get ATBCmder for macOS"
+msgstr "macOS için ATBCmder'ı edinin"
+
+#: src/atbcmder/ui/dialogs.py:62
+#: src/atbcmder/ui/dialogs.py:110
+msgid "Get ATBCmder for macOS..."
+msgstr "macOS için ATBCmder'ı edinin..."
+
+#: src/atbcmder/ui/dialogs.py:113
+msgid "License: Free Edition for Linux"
+msgstr "Lisans: Linux için Ücretsiz Sürüm"
+
+#: src/atbcmder/ui/main_window_file_commands.py:677
+msgid "No terminal emulator was found on this system."
+msgstr "Bu sistemde terminal öykünücüsü bulunamadı."
+
+#: src/atbcmder/ui/main_window_network.py:69
+msgid "Not available on Linux"
+msgstr "Linux'ta kullanılamaz"
+
+#: src/atbcmder/vfs/samba_mounter.py:95
+msgid "Samba connections are not available on Linux yet."
+msgstr "Samba bağlantıları henüz Linux'ta kullanılamıyor."
+
+#: src/atbcmder/platform/file_manager.py:31
+msgid "Show in File Manager"
+msgstr "Dosya Yöneticisinde Göster"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:194
+msgid "This file has no embedded preview that can be shown on Linux."
+msgstr "Bu dosyada Linux'ta gösterilebilecek gömülü bir önizleme yok."
+
+#: src/atbcmder/ui/main_window_tool_panels.py:199
+msgid "Uninstall App"
+msgstr "Uygulamayı Kaldır"

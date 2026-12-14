@@ -18948,3 +18948,81 @@ msgstr "Cascadă dimensiuni"
 #: src/atbcmder/ui/editor/window.py:536
 msgid "Find and replace text (⇧⌘H)"
 msgstr "Găsire și înlocuire text (⇧⌘H)"
+
+#: src/atbcmder/platform/capabilities.py:132
+msgid "%s is not available on Linux."
+msgstr "%s nu este disponibil pe Linux."
+
+#: src/atbcmder/ui/dialogs.py:98
+msgid "A modern, keyboard-native dual-pane file manager."
+msgstr "Un manager de fișiere modern cu două panouri, gândit pentru tastatură."
+
+#: src/atbcmder/ui/main_window_navigation.py:263
+msgid "AirDrop"
+msgstr "AirDrop"
+
+#: src/atbcmder/ui/main_window_tool_panels.py:176
+msgid "Clean System"
+msgstr "Curățare sistem"
+
+#: src/atbcmder/ui/main_window_menus.py:756
+msgid ""
+"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
+"P/SFTP/WebDAV connections."
+msgstr "Manager de conexiune.\n\nAdăugați, editați, ștergeți și conectați-vă la conexiunile FTP/SFTP/WebDAV salvate."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:539
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), Remote & Cloud Drives (Network → "
+"Manage Connections... for FTP/SFTP/WebDAV/Google Drive/Dropbox),"
+" and Custom Columns (Configuration → Preferences...). Visit <a h"
+"ref=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guid"
+"es."
+msgstr "Explorați mai multe funcții: Arhivare fișiere (Fișier → Împachetează fișierele...), Căutare text integral (Comenzi → Căutare... sau Alt+F7), Sincronizare foldere (Comenzi → Sincronizare directoare...), Unități la distanță și în cloud (Rețea → Administrare conexiuni... pentru FTP/SFTP/WebDAV/Google Drive/Dropbox) și Coloane personalizate (Configurație → Preferințe...). Accesați <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> pentru ghiduri."
+
+#: src/atbcmder/platform/capabilities.py:131
+msgid "Feature Unavailable"
+msgstr "Funcție indisponibilă"
+
+#: src/atbcmder/ui/main_window_menus.py:1069
+msgid "Get ATBCmder for &macOS..."
+msgstr "Obțineți ATBCmder pentru &macOS..."
+
+#: cmd:cm_GetMacOSVersion:0
+msgid "Get ATBCmder for macOS"
+msgstr "Obțineți ATBCmder pentru macOS"
+
+#: src/atbcmder/ui/dialogs.py:62
+#: src/atbcmder/ui/dialogs.py:110
+msgid "Get ATBCmder for macOS..."
+msgstr "Obțineți ATBCmder pentru macOS..."
+
+#: src/atbcmder/ui/dialogs.py:113
+msgid "License: Free Edition for Linux"
+msgstr "Licență: ediție gratuită pentru Linux"
+
+#: src/atbcmder/ui/main_window_file_commands.py:677
+msgid "No terminal emulator was found on this system."
+msgstr "Nu s-a găsit niciun emulator de terminal pe acest sistem."
+
+#: src/atbcmder/ui/main_window_network.py:69
+msgid "Not available on Linux"
+msgstr "Indisponibil pe Linux"
+
+#: src/atbcmder/vfs/samba_mounter.py:95
+msgid "Samba connections are not available on Linux yet."
+msgstr "Conexiunile Samba nu sunt încă disponibile pe Linux."
+
+#: src/atbcmder/platform/file_manager.py:31
+msgid "Show in File Manager"
+msgstr "Afișare în managerul de fișiere"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:194
+msgid "This file has no embedded preview that can be shown on Linux."
+msgstr "Acest fișier nu are o previzualizare încorporată care să poată fi afișată pe Linux."
+
+#: src/atbcmder/ui/main_window_tool_panels.py:199
+msgid "Uninstall App"
+msgstr "Dezinstalare aplicație"

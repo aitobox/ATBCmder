@@ -18861,3 +18861,81 @@ msgstr "Prikaz veličina"
 #: src/atbcmder/ui/editor/window.py:536
 msgid "Find and replace text (⇧⌘H)"
 msgstr "Pronađi i zamijeni tekst (⇧⌘H)"
+
+#: src/atbcmder/platform/capabilities.py:132
+msgid "%s is not available on Linux."
+msgstr "%s nije dostupno na Linuxu."
+
+#: src/atbcmder/ui/dialogs.py:98
+msgid "A modern, keyboard-native dual-pane file manager."
+msgstr "Moderan upravitelj datoteka s dva panela, prilagođen tipkovnici."
+
+#: src/atbcmder/ui/main_window_navigation.py:263
+msgid "AirDrop"
+msgstr "AirDrop"
+
+#: src/atbcmder/ui/main_window_tool_panels.py:176
+msgid "Clean System"
+msgstr "Očisti sustav"
+
+#: src/atbcmder/ui/main_window_menus.py:756
+msgid ""
+"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
+"P/SFTP/WebDAV connections."
+msgstr "Upravitelj povezivanja.\n\nDodavanje, uređivanje, brisanje i povezivanje na spremljene FTP/SFTP/WebDAV veze."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:539
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), Remote & Cloud Drives (Network → "
+"Manage Connections... for FTP/SFTP/WebDAV/Google Drive/Dropbox),"
+" and Custom Columns (Configuration → Preferences...). Visit <a h"
+"ref=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guid"
+"es."
+msgstr "Istražite više mogućnosti: arhiviranje datoteka (Datoteka → Arhivirati sažimanjem datoteke...), pretraživanje punog teksta (Naredbe → Traži... ili Alt+F7), sinkronizacija mapa (Naredbe → Usklađivanje mapa...), udaljeni i oblačni diskovi (Mreža → Upravljanje vezama... za FTP/SFTP/WebDAV/Google Drive/Dropbox) te prilagođeni stupci (Postavke → Postavke...). Posjetite <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> za vodiče."
+
+#: src/atbcmder/platform/capabilities.py:131
+msgid "Feature Unavailable"
+msgstr "Značajka nije dostupna"
+
+#: src/atbcmder/ui/main_window_menus.py:1069
+msgid "Get ATBCmder for &macOS..."
+msgstr "Preuzmi ATBCmder za &macOS..."
+
+#: cmd:cm_GetMacOSVersion:0
+msgid "Get ATBCmder for macOS"
+msgstr "Preuzmi ATBCmder za macOS"
+
+#: src/atbcmder/ui/dialogs.py:62
+#: src/atbcmder/ui/dialogs.py:110
+msgid "Get ATBCmder for macOS..."
+msgstr "Preuzmi ATBCmder za macOS..."
+
+#: src/atbcmder/ui/dialogs.py:113
+msgid "License: Free Edition for Linux"
+msgstr "Licenca: besplatno izdanje za Linux"
+
+#: src/atbcmder/ui/main_window_file_commands.py:677
+msgid "No terminal emulator was found on this system."
+msgstr "Na ovom sustavu nije pronađen emulator terminala."
+
+#: src/atbcmder/ui/main_window_network.py:69
+msgid "Not available on Linux"
+msgstr "Nije dostupno na Linuxu"
+
+#: src/atbcmder/vfs/samba_mounter.py:95
+msgid "Samba connections are not available on Linux yet."
+msgstr "Samba veze još nisu dostupne na Linuxu."
+
+#: src/atbcmder/platform/file_manager.py:31
+msgid "Show in File Manager"
+msgstr "Prikaži u upravitelju datoteka"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:194
+msgid "This file has no embedded preview that can be shown on Linux."
+msgstr "Ova datoteka nema ugrađeni pregled koji se može prikazati na Linuxu."
+
+#: src/atbcmder/ui/main_window_tool_panels.py:199
+msgid "Uninstall App"
+msgstr "Deinstaliraj aplikaciju"

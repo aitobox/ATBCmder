@@ -18886,3 +18886,81 @@ msgstr "Каскад памераў"
 #: src/atbcmder/ui/editor/window.py:536
 msgid "Find and replace text (⇧⌘H)"
 msgstr "Знайсці і замяніць тэкст (⇧⌘H)"
+
+#: src/atbcmder/platform/capabilities.py:132
+msgid "%s is not available on Linux."
+msgstr "Функцыя «%s» недаступная ў Linux."
+
+#: src/atbcmder/ui/dialogs.py:98
+msgid "A modern, keyboard-native dual-pane file manager."
+msgstr "Сучасны двухпанэльны файлавы менеджар для працы з клавіятуры."
+
+#: src/atbcmder/ui/main_window_navigation.py:263
+msgid "AirDrop"
+msgstr "AirDrop"
+
+#: src/atbcmder/ui/main_window_tool_panels.py:176
+msgid "Clean System"
+msgstr "Ачыстка сістэмы"
+
+#: src/atbcmder/ui/main_window_menus.py:756
+msgid ""
+"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
+"P/SFTP/WebDAV connections."
+msgstr "Менеджэр злучэнняў.\n\nДадавайце, рэдагуйце, выдаляйце і падключайцеся да захаваных злучэнняў FTP/SFTP/WebDAV."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:539
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), Remote & Cloud Drives (Network → "
+"Manage Connections... for FTP/SFTP/WebDAV/Google Drive/Dropbox),"
+" and Custom Columns (Configuration → Preferences...). Visit <a h"
+"ref=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guid"
+"es."
+msgstr "Іншыя магчымасці: архіваванне (Файл → Запакаваць файлы...), поўнатэкставы пошук (Загады → Пошук... або Alt+F7), сінхранізацыя папак (Загады → Сінхранізаваць каталогі...), аддаленыя і воблачныя дыскі (Сетка → Кіраванне злучэннямі... для FTP/SFTP/WebDAV/Google Drive/Dropbox), наладжвальныя слупкі (Канфігурацыя → Параметры...). Падрабязней на <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>."
+
+#: src/atbcmder/platform/capabilities.py:131
+msgid "Feature Unavailable"
+msgstr "Функцыя недаступная"
+
+#: src/atbcmder/ui/main_window_menus.py:1069
+msgid "Get ATBCmder for &macOS..."
+msgstr "Атрымаць ATBCmder для &macOS..."
+
+#: cmd:cm_GetMacOSVersion:0
+msgid "Get ATBCmder for macOS"
+msgstr "Атрымаць ATBCmder для macOS"
+
+#: src/atbcmder/ui/dialogs.py:62
+#: src/atbcmder/ui/dialogs.py:110
+msgid "Get ATBCmder for macOS..."
+msgstr "Атрымаць ATBCmder для macOS..."
+
+#: src/atbcmder/ui/dialogs.py:113
+msgid "License: Free Edition for Linux"
+msgstr "Ліцэнзія: бясплатная версія для Linux"
+
+#: src/atbcmder/ui/main_window_file_commands.py:677
+msgid "No terminal emulator was found on this system."
+msgstr "У сістэме не знойдзены эмулятар тэрмінала."
+
+#: src/atbcmder/ui/main_window_network.py:69
+msgid "Not available on Linux"
+msgstr "Недаступна ў Linux"
+
+#: src/atbcmder/vfs/samba_mounter.py:95
+msgid "Samba connections are not available on Linux yet."
+msgstr "Злучэнні Samba пакуль недаступныя ў Linux."
+
+#: src/atbcmder/platform/file_manager.py:31
+msgid "Show in File Manager"
+msgstr "Паказаць у файлавым менеджары"
+
+#: src/atbcmder/ui/universal_viewer/iwork_quicklook.py:194
+msgid "This file has no embedded preview that can be shown on Linux."
+msgstr "Гэты файл не мае ўбудаванага папярэдняга прагляду, які можна паказаць у Linux."
+
+#: src/atbcmder/ui/main_window_tool_panels.py:199
+msgid "Uninstall App"
+msgstr "Выдаліць праграму"

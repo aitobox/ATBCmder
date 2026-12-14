@@ -7,6 +7,7 @@ Edit menu replaces the hidden dummy one.
 """
 from __future__ import annotations
 
+import sys
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -101,7 +102,9 @@ def test_roles_survive_retranslation(main_win) -> None:
 
 def test_quit_and_preferences_default_shortcuts(main_win) -> None:
     exit_keys = _only(main_win, "cm_Exit").shortcuts()
-    assert QKeySequence("Ctrl+Q") in exit_keys  # Cmd+Q on macOS
+    # Cmd+Q on macOS; Linux moves Quit to Ctrl+Shift+Q (core.hotkeys Linux defaults).
+    quit_key = "Ctrl+Shift+Q" if sys.platform.startswith("linux") else "Ctrl+Q"
+    assert QKeySequence(quit_key) in exit_keys
     assert {QKeySequence(k) for k in ("F10", "Alt+F4", "Alt+X")} <= set(exit_keys)
     assert QKeySequence("Ctrl+,") in _only(main_win, "cm_Options").shortcuts()
 

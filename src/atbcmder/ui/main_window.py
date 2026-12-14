@@ -450,6 +450,9 @@ from .main_window_hotkeys import (
     _CarbonGlobalHotkeyListener,  # noqa: F401
     _load_pynput_hotkeys,
     GlobalHotkeyWorker,  # noqa: F401
+    _WARNED,  # noqa: F401
+    _warn_once,  # noqa: F401
+    _linux_global_hotkeys_unsupported,  # noqa: F401
 )
 
 

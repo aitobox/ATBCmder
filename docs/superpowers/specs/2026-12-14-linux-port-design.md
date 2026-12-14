@@ -1,6 +1,6 @@
 # ATBCmder Linux Port — Design
 
-Date: 2026-12-14 · Status: awaiting approval
+Date: 2026-12-14 · Status: approved
 
 ## 1. Intent
 Ship a Linux build of ATBCmder as a **promotion channel** to grow awareness of ATBCmder. The Linux build is not meant to make money; it exists to drive users toward the macOS version.

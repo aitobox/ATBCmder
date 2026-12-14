@@ -41,7 +41,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libdbus-1-3 libfontconfig1 \
             libglib2.0-0 libxcb-cursor0 libnss3 libxcomposite1 libxdamage1 libxrandr2 \
-            libxtst6 libxkbfile1 libasound2t64 fonts-dejavu-core xdg-utils p7zip-full
+            libxtst6 libxkbfile1 libasound2t64 libpulse0 fonts-dejavu-core xdg-utils p7zip-full
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5

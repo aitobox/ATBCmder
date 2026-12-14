@@ -21,6 +21,11 @@ from atbcmder.core.i18n import tr
 logger = logging.getLogger(__name__)
 
 
+def _is_linux() -> bool:
+    """Return whether this is the free Linux edition (read at call time for tests)."""
+    return sys.platform.startswith("linux")
+
+
 class LicenseState(IntEnum):
     """Licensing and trial state."""
     UNKNOWN = 0
@@ -190,7 +195,13 @@ class LicenseService(QObject):
             except KeyError:
                 logger.warning("Invalid ATB_LICENSE_MOCK value: %s", mock_env)
 
-        # 2. Check native dylib
+        # 2. Linux is a free edition: always fully licensed, no trial or paywall.
+        if _is_linux():
+            self._current_state = LicenseState.LICENSED
+            self._days_remaining = 0
+            return self._current_state
+
+        # 3. Check native dylib
         if self._lib:
             try:
                 raw_state = self._lib.atb_check_license()
@@ -202,7 +213,7 @@ class LicenseService(QObject):
             except Exception as e:
                 logger.error("Error invoking atb_check_license: %s", e)
 
-        # 3. Fallback. A packaged build without a working licence library must
+        # 4. Fallback. A packaged build without a working licence library must
         # not hand out a fresh 90-day trial on every launch; report UNKNOWN.
         if getattr(sys, "frozen", False):
             self._current_state = LicenseState.UNKNOWN
@@ -283,6 +294,14 @@ class LicenseService(QObject):
             old_days = self._days_remaining
             new_state = self.check()
             if new_state != old_state or self._days_remaining != old_days:
+                self.state_changed.emit(self._current_state)
+            return
+
+        if _is_linux():
+            old_state = self._current_state
+            old_days = self._days_remaining
+            self.check()
+            if self._current_state != old_state or self._days_remaining != old_days:
                 self.state_changed.emit(self._current_state)
             return
 

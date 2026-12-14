@@ -207,6 +207,11 @@ class ToolPanelsMixin:
         return self._uninstall_panel
 
     def cmd_License(self) -> None:
+        from atbcmder.platform.capabilities import feature_available
+        if not feature_available("storekit_licensing"):
+            # Free Linux edition: no StoreKit, point to the macOS edition instead.
+            self.cmd_GetMacOSVersion()
+            return
         self._open_paywall_dialog()
 
     def _open_paywall_dialog(self) -> None:

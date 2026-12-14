@@ -22,6 +22,28 @@ def qapp():
     return app
 
 
+from atbcmder.platform.capabilities import feature_available as _REAL_FEATURE_AVAILABLE  # noqa: E402
+
+
+def _pretend_platform(monkeypatch, platform_name: str) -> None:
+    """Answer every capability check as *platform_name* would, whatever the host OS."""
+    from atbcmder.core import license_service
+    from atbcmder.platform import capabilities
+
+    real = _REAL_FEATURE_AVAILABLE
+    monkeypatch.setattr(
+        capabilities, "feature_available",
+        lambda feature, **kw: real(feature, **{**kw, "platform_name": platform_name}),
+    )
+    monkeypatch.setattr(license_service, "_is_linux", lambda: platform_name.startswith("linux"))
+
+
+@pytest.fixture(autouse=True)
+def _macos_storekit(monkeypatch):
+    """The paywall, badge and About tests describe the macOS (StoreKit) edition."""
+    _pretend_platform(monkeypatch, "darwin")
+
+
 @pytest.fixture(autouse=True)
 def _reset_license_singleton():
     """Ensure each test gets a fresh LicenseService singleton."""
@@ -366,5 +388,59 @@ def test_license_service_error_i18n(monkeypatch):
         i18n.change_language(orig_lang)
 
 
+def test_linux_hides_license_badge_and_shows_macos_entry(qapp, qtbot, monkeypatch, tmp_path):
+    from atbcmder.core.session_manager import SessionManager
+    from atbcmder.ui.main_window import MainWindow
+
+    _pretend_platform(monkeypatch, "linux")
+    monkeypatch.setattr(SessionManager, "SESSION_FILE", tmp_path / "session.xml")
+    win = MainWindow()
+    qtbot.addWidget(win)
+    win.resize(1440, 800)
+    win.show()
+    qtbot.waitUntil(win.isVisible)
+    win._update_license_badge(LicenseState.LICENSED)
+    assert win._license_badge.property("license_available") is False
+    assert win._license_badge.isHidden()
+
+    texts = [a.text() for menu in win.menuBar().findChildren(type(win.menuBar().addMenu("x")))
+             for a in menu.actions()]
+    assert "Get ATBCmder for &macOS..." in texts
+    assert "&License & Registration..." not in texts
+
+    opened = []
+    win.cmd_GetMacOSVersion = lambda: opened.append(True)
+    win._open_paywall_dialog = lambda: opened.append("paywall")
+    win.cmd_License()
+    assert opened == [True]
+    win.close()
 
 
+def test_linux_about_dialog_free_edition(qapp, monkeypatch):
+    from PySide6.QtGui import QDesktopServices
+
+    from atbcmder.ui.dialogs import AboutDialog
+
+    _pretend_platform(monkeypatch, "linux")
+    urls: list[str] = []
+    monkeypatch.setattr(QDesktopServices, "openUrl", staticmethod(lambda url: urls.append(url.toString())))
+    dlg = AboutDialog()
+    assert "License: Free Edition for Linux" in dlg.license_label.text()
+    assert dlg.buy_btn.isHidden()
+    assert not dlg.macos_promo_btn.isHidden()
+    assert dlg.macos_promo_btn.text() == "Get ATBCmder for macOS..."
+    assert dlg.desc_label.text() == "A modern, keyboard-native dual-pane file manager."
+    dlg.macos_promo_btn.click()
+    assert urls == ["https://cmder.aitobox.com"]
+    dlg.retranslate_ui()
+    assert not dlg.macos_promo_btn.isHidden()
+
+
+def test_macos_about_dialog_keeps_buy_flow(qapp, monkeypatch):
+    from atbcmder.ui.dialogs import AboutDialog
+
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_ACTIVE")
+    dlg = AboutDialog()
+    assert dlg.macos_promo_btn.isHidden()
+    assert not dlg.buy_btn.isHidden()
+    assert dlg.desc_label.text() == "A dual-pane file manager for macOS."

@@ -1049,10 +1049,17 @@ class MenusMixin:
         self._add_cmd_action("cm_VisitHomePage", act_visit)
         help_menu.addSeparator()
 
-        act_license = QAction(tr("&License & Registration..."), self)
-        act_license.triggered.connect(self.cmd_License)
-        help_menu.addAction(act_license)
-        self._add_cmd_action("cm_License", act_license)
+        from atbcmder.platform.capabilities import feature_available
+        if feature_available("storekit_licensing"):
+            act_license = QAction(tr("&License & Registration..."), self)
+            act_license.triggered.connect(self.cmd_License)
+            help_menu.addAction(act_license)
+            self._add_cmd_action("cm_License", act_license)
+        else:
+            act_get_macos = QAction(tr("Get ATBCmder for &macOS..."), self)
+            act_get_macos.triggered.connect(self.cmd_GetMacOSVersion)
+            help_menu.addAction(act_get_macos)
+            self._add_cmd_action("cm_GetMacOSVersion", act_get_macos)
 
         act_about = QAction(tr("&About"), self)
         act_about.setMenuRole(QAction.MenuRole.AboutRole)

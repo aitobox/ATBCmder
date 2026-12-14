@@ -149,6 +149,13 @@ class AppCommandsMixin:
         from PySide6.QtGui import QDesktopServices
         QDesktopServices.openUrl(QUrl("https://cmder.aitobox.com"))
 
+    def cmd_GetMacOSVersion(self) -> None:
+        """Open the ATBCmder for macOS page (the Linux edition's promotion entry)."""
+        from PySide6.QtGui import QDesktopServices
+
+        from atbcmder.platform.capabilities import MACOS_PROMO_URL
+        QDesktopServices.openUrl(QUrl(MACOS_PROMO_URL))
+
     def cmd_DebugShowCommandParameters(self) -> None:
         """Debug: show current command parameters and methods."""
         from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser

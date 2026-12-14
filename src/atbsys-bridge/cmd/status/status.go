@@ -1,4 +1,4 @@
-// Package status collects bounded, read-only macOS telemetry for NDJSON consumers.
+// Package status collects bounded, read-only macOS and Linux telemetry for NDJSON consumers.
 package status
 
 import (

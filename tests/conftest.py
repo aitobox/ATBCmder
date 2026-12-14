@@ -432,6 +432,11 @@ def _cleanup_i18n():
 @pytest.fixture(autouse=True)
 def _cleanup_main_windows(_mock_qmessagebox):
     """Ensure all MainWindow instances, widgets, and singletons are shut down cleanly after each test."""
+    from PySide6.QtWidgets import QApplication
+
+    _app = QApplication.instance()
+    # Zoom commands call QApplication.setFont(); restore the font so later tests see the default.
+    app_font_before = _app.font() if _app is not None else None
     yield
 
     for obj in list(_TRACKED_MAIN_WINDOWS):
@@ -630,6 +635,8 @@ def _cleanup_main_windows(_mock_qmessagebox):
                 app.setPalette(app.style().standardPalette())
             except Exception:
                 pass
+            if app_font_before is not None and app.font() != app_font_before:
+                app.setFont(app_font_before)
             while app.overrideCursor() is not None:
                 app.restoreOverrideCursor()
             try:

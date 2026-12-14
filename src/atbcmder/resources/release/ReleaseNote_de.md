@@ -1,7 +1,12 @@
-CurrentVersion: 3.3.0
+CurrentVersion: 3.4.0
 
 Release Note:
 ===========
+
+## 3.4.0 (2026-12-14)
+
+- WebDAV-Remote-Root-Beibehaltung, Streaming-Transfers & Stat-Fixes: Konfiguriertes WebDAV-Remote-Root-Präfix über Pfadoperationen hinweg erhalten sowie Streaming-Dateiübertragungen, `stat`-Abfragen und die Sitzungscache-Pfadauflösung im VFS korrigiert
+- FTP-ABOR-Verbindungsabbruch-Resilienz: `EOFError` beim Schließen der Verbindung durch einen FTP-Server während `ABOR` am Stream-Ende abgefangen und die Verbindung für nachfolgende Vorgänge sicher zurückgesetzt
 
 ## 3.3.0 (2026-12-13)
 

@@ -1,7 +1,12 @@
-CurrentVersion: 3.3.0
+CurrentVersion: 3.4.0
 
 Release Note:
 ===========
+
+## 3.4.0 (2026-12-14)
+
+- WebDAV Remote Root Preservation, Streaming Transfers & Stat Fixes: Preserved the configured WebDAV remote root prefix across path operations and fixed streaming file transfers, `stat` queries, and session-cached path resolution in VFS
+- FTP Abort Disconnect Resilience: Caught `EOFError` when an FTP server closes the connection during `ABOR` at stream teardown and safely reset the connection for subsequent operations
 
 ## 3.3.0 (2026-12-13)
 

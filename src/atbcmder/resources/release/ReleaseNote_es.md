@@ -1,7 +1,12 @@
-CurrentVersion: 3.3.0
+CurrentVersion: 3.4.0
 
 Release Note:
 ===========
+
+## 3.4.0 (2026-12-14)
+
+- Preservación de raíz remota WebDAV, transferencias en flujo y `stat`: Preservado el prefijo de raíz remota WebDAV configurado en operaciones de ruta y corregidas las transferencias en streaming, consultas `stat` y resolución en caché de sesión VFS
+- Tolerancia a desconexiones FTP en `ABOR`: Captura de `EOFError` cuando el servidor FTP cierra la conexión durante `ABOR` al finalizar el flujo, reiniciando de forma segura la conexión para operaciones posteriores
 
 ## 3.3.0 (2026-12-13)
 

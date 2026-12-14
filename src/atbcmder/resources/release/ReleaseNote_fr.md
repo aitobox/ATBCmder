@@ -1,7 +1,12 @@
-CurrentVersion: 3.3.0
+CurrentVersion: 3.4.0
 
 Release Note:
 ===========
+
+## 3.4.0 (2026-12-14)
+
+- Préservation de la racine distante WebDAV, transferts en flux et `stat` : Conservation du préfixe de racine distante WebDAV configuré lors des opérations de chemin, et correction des transferts en streaming, des requêtes `stat` et de la résolution en cache de session VFS
+- Résilience aux déconnexions FTP lors de `ABOR` : Capture de `EOFError` lorsqu'un serveur FTP ferme la connexion pendant `ABOR` en fin de flux et réinitialisation sûre de la connexion pour les opérations suivantes
 
 ## 3.3.0 (2026-12-13)
 

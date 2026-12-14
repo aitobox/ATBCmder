@@ -149,6 +149,66 @@ def test_webdav_get_fs_propagates_verify_ssl_false():
     assert fake.Client.return_value.verify is False
 
 
+def test_webdav_get_fs_uses_remote_path_from_saved_connection():
+    """AList/OpenList mount WebDAV under a subpath (e.g. /dav); root / returns 405."""
+    mgr = VFSManager.get_instance()
+    fake = _fake_webdav3([])
+    with (
+        patch(
+            "atbcmder.vfs.vfs_manager._resolve_connection_options",
+            return_value={"verify_ssl": True, "timeout": 15, "remote_path": "/dav"},
+        ),
+        patch.dict(sys.modules, _without_webdav4(fake)),
+    ):
+        fs, clean_path = mgr.get_fs("vfs://webdav://admin@192.168.100.112:5244/dav/tianyi10T/tabby.zip")
+
+    assert clean_path == "/dav/tianyi10T/tabby.zip"
+    assert fs.driver._remote_root == "/dav"
+    options = fake.Client.call_args.args[0]
+    assert options["webdav_hostname"] == "http://192.168.100.112:5244"
+    assert options["webdav_root"] == "/dav"
+
+
+def test_webdav_get_fs_uses_remote_root_from_active_session():
+    """Ad-hoc WebDAV sessions without a saved connection still pass their _remote_root."""
+    from atbcmder.vfs.session_cache import VFSSessionCache
+
+    mgr = VFSManager.get_instance()
+    fake = _fake_webdav3([])
+    active_driver = MagicMock()
+    active_driver._remote_root = "/dav"
+    with (
+        patch.object(
+            VFSSessionCache,
+            "iter_session_items",
+            return_value=[("webdav://admin@192.168.100.112:5244", active_driver)],
+        ),
+        patch("atbcmder.vfs.vfs_manager._resolve_connection_options", return_value={}),
+        patch.dict(sys.modules, _without_webdav4(fake)),
+    ):
+        fs, clean_path = mgr.get_fs("vfs://webdav://admin@192.168.100.112:5244/dav/backup/tabby.zip")
+
+    assert clean_path == "/dav/backup/tabby.zip"
+    assert fs.driver._remote_root == "/dav"
+    assert fake.Client.call_args.args[0]["webdav_root"] == "/dav"
+
+
+def test_webdav_get_fs_does_not_force_saved_root_for_unrelated_path():
+    mgr = VFSManager.get_instance()
+    fake = _fake_webdav3([])
+    with (
+        patch(
+            "atbcmder.vfs.vfs_manager._resolve_connection_options",
+            return_value={"verify_ssl": True, "timeout": 15, "remote_path": "/dav"},
+        ),
+        patch.dict(sys.modules, _without_webdav4(fake)),
+    ):
+        fs, _clean_path = mgr.get_fs("vfs://webdav://admin@192.168.100.112:5244/other/file.txt")
+
+    assert fs.driver._remote_root == ""
+    assert "webdav_root" not in fake.Client.call_args.args[0]
+
+
 def test_smb_chained_archive_opens_via_samba_mounter_without_smbprotocol(tmp_path):
     from atbcmder.vfs.base_network import parse_vfs_url
     from atbcmder.vfs.samba_mounter import SambaMounter

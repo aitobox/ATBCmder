@@ -510,12 +510,14 @@ class WebDAVFileSystem(CloudVFSAdapter):
         secure: bool = False,
         verify_ssl: bool = True,
         timeout: int = 0,
+        root: str = "/",
         **kwargs: Any,
     ) -> None:
         from atbcmder.vfs.base_network import VFSURL
         from atbcmder.vfs.webdav_vfs import WebDAVVFS
 
-        url = VFSURL("webdavs" if secure else "webdav", username, password, host, port, "/")
+        remote_root = root or "/"
+        url = VFSURL("webdavs" if secure else "webdav", username, password, host, port, remote_root)
         driver = WebDAVVFS(url, password, verify_ssl=verify_ssl, timeout=timeout)
         if not driver.connect():
             raise ConnectionError(f"Failed to connect to WebDAV server {host}: {driver.last_error}")
@@ -722,6 +724,9 @@ class VFSManager:
                     "password": password,
                     "secure": http_scheme == "https",
                 }
+                remote_root = _resolve_webdav_root(scheme, host, user, port, clean_path, conn_opts)
+                if remote_root != "/":
+                    fs_kwargs["root"] = remote_root
                 if "verify_ssl" in conn_opts:
                     fs_kwargs["verify_ssl"] = conn_opts["verify_ssl"]
                 if conn_opts.get("timeout"):
@@ -1285,7 +1290,7 @@ def _resolve_private_key(scheme: str, host: str, user: str, port: int | None) ->
 
 
 def _resolve_connection_options(scheme: str, host: str, user: str, port: int | None) -> dict[str, Any]:
-    """Look up saved connection advanced options (verify_ssl, passive_mode, timeout, encoding)."""
+    """Look up saved connection advanced options (verify_ssl, passive_mode, timeout, encoding, remote_path)."""
     opts: dict[str, Any] = {}
     try:
         from atbcmder.vfs.connection_manager import ConnectionManager
@@ -1296,10 +1301,51 @@ def _resolve_connection_options(scheme: str, host: str, user: str, port: int | N
                 opts["passive_mode"] = getattr(conn, "passive_mode", True)
                 opts["timeout"] = getattr(conn, "timeout", 30)
                 opts["encoding"] = getattr(conn, "encoding", "utf-8")
+                opts["remote_path"] = getattr(conn, "remote_path", "/") or "/"
                 break
     except Exception:
         logger.warning("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
     return opts
+
+
+def _normalize_webdav_root(path: str) -> str:
+    stripped = (path or "").strip().strip("/")
+    return f"/{stripped}" if stripped else "/"
+
+
+def _path_within_root(clean_path: str, root: str) -> bool:
+    if root == "/":
+        return True
+    norm_path = (clean_path or "/").rstrip("/") or "/"
+    return norm_path == "/" or norm_path == root or norm_path.startswith(root + "/")
+
+
+def _resolve_webdav_root(
+    scheme: str,
+    host: str,
+    user: str,
+    port: int | None,
+    clean_path: str,
+    conn_opts: dict[str, Any],
+) -> str:
+    """Resolve the WebDAV mount root (e.g. ``/dav``) from an active session or saved connection."""
+    lookup_scheme = "webdavs" if scheme == "davs" else ("webdav" if scheme == "dav" else scheme)
+    try:
+        from atbcmder.vfs.session_cache import VFSSessionCache
+
+        for key, driver in VFSSessionCache.iter_session_items():
+            if _session_key_matches(key, lookup_scheme, host, user, port):
+                raw_root = getattr(driver, "_remote_root", "") or ""
+                root = _normalize_webdav_root(raw_root)
+                if root != "/" and _path_within_root(clean_path, root):
+                    return root
+    except Exception:
+        logger.debug("Could not inspect VFSSessionCache for WebDAV root", exc_info=True)
+
+    saved_root = _normalize_webdav_root(str(conn_opts.get("remote_path") or "/"))
+    if saved_root != "/" and _path_within_root(clean_path, saved_root):
+        return saved_root
+    return "/"
 
 
 

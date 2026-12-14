@@ -222,6 +222,10 @@ class _VFSSessionCache:
                 kwargs["verify_ssl"] = getattr(matched_conn, "verify_ssl", True)
                 if getattr(matched_conn, "timeout", 0):
                     kwargs["timeout"] = matched_conn.timeout
+                saved_root = (getattr(matched_conn, "remote_path", "/") or "/").strip().rstrip("/") or "/"
+                url_norm = (url_obj.path or "/").rstrip("/") or "/"
+                if saved_root == "/" or url_norm == saved_root or url_norm.startswith(saved_root + "/"):
+                    url_obj.path = saved_root
 
         if scheme in ("gdrive", "dropbox"):
             custom_cid = ""

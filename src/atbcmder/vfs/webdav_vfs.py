@@ -119,13 +119,48 @@ class WebDAVVFS(BaseNetworkVFS):
 
         # Attempt check(); fallback to list() for WebDAV servers like Alist / OpenList that return 405 on OPTIONS /
         try:
-            self._client.check()
+            if not self._client.check():
+                self._client.list("")
         except Exception:
             self._client.list("")
+
+        # Disable per-operation HEAD pre-checks once connected: servers such as
+        # AList / OpenList and upstream cloud drives return 403 on HEAD for files
+        # even though PROPFIND/GET/PUT/DELETE/MOVE succeed.
+        if hasattr(self._client, "webdav") and hasattr(self._client.webdav, "disable_check"):
+            self._client.webdav.disable_check = True
 
         self._connected = True
         self.last_error = ""
         return True
+
+    def _request_auth(self) -> Optional[tuple[str, str]]:
+        """Return HTTP basic auth credentials for direct session requests."""
+        if self._url.user or self._password:
+            return (str(self._url.user or ""), str(self._password or ""))
+        return None
+
+    def _build_request_url(self, target: str) -> str:
+        """Build a percent-encoded request URL for *target*.
+
+        ``webdavclient3.Client.get_url`` formats ``{hostname}{root}{path}``
+        verbatim, so *path* must start with ``/`` and be percent-encoded.
+        """
+        quoted: Optional[str] = None
+        try:
+            from webdav3.urn import Urn  # type: ignore[import-untyped]
+
+            candidate = Urn(target).quote()
+            if isinstance(candidate, str) and candidate.startswith("/"):
+                quoted = candidate
+        except Exception:
+            quoted = None
+        if quoted is None:
+            from urllib.parse import quote
+
+            norm = target if target.startswith("/") else "/" + target
+            quoted = quote(norm, safe="/")
+        return self._client.get_url(quoted)
 
     def close(self) -> None:
         if self._client and hasattr(self._client, 'session') and self._client.session:
@@ -213,7 +248,37 @@ class WebDAVVFS(BaseNetworkVFS):
         if not self._client:
             return None
         target = self._normalize_target_path(path)
-        info = self._client.info(target)
+        webdav_cfg = getattr(self._client, "webdav", None)
+        hostname = getattr(webdav_cfg, "hostname", None)
+        if (
+            isinstance(hostname, str)
+            and hostname
+            and hasattr(self._client, "execute_request")
+            and hasattr(self._client, "get_full_path")
+        ):
+            # Single PROPFIND Depth: 0 avoids webdavclient3's HEAD pre-check
+            # (which fails with 403 on AList/cloud backends) and also extracts
+            # <D:collection/> so directories are accurately flagged as is_dir=True.
+            from webdav3.client import WebDavXmlUtils  # type: ignore[import-untyped]
+            from webdav3.urn import Urn  # type: ignore[import-untyped]
+
+            urn = Urn(target)
+            response = self._client.execute_request(
+                action="info",
+                path=urn.quote(),
+                headers_ext=["Depth: 0"],
+            )
+            full_path = self._client.get_full_path(urn)
+            resp_el = WebDavXmlUtils.extract_response_for_path(
+                content=response.content,
+                path=full_path,
+                hostname=hostname,
+            )
+            info = WebDavXmlUtils.get_info_from_response(resp_el)
+            info["isdir"] = len(resp_el.findall(".//{DAV:}collection")) > 0
+            info["path"] = full_path
+        else:
+            info = self._client.info(target)
         if not info:
             return None
         return self._dict_to_entry(path, info)
@@ -235,10 +300,11 @@ class WebDAVVFS(BaseNetworkVFS):
                 and getattr(self._client, "session", None) is not None
                 and hasattr(self._client, "get_url")
             ):
-                url = self._client.get_url(target.lstrip("/"))
+                url = self._build_request_url(target)
                 resp = self._client.session.request(
                     "GET",
                     url,
+                    auth=self._request_auth(),
                     stream=True,
                     timeout=self.CONNECT_TIMEOUT,
                     verify=self._verify_ssl,
@@ -302,7 +368,7 @@ class WebDAVVFS(BaseNetworkVFS):
                 and os.path.exists(local_path)
             ):
                 total_size = os.path.getsize(local_path)
-                url = self._client.get_url(target.lstrip("/"))
+                url = self._build_request_url(target)
 
                 class _ProgressBody:
                     """Sized file-like body: requests then sends Content-Length
@@ -334,6 +400,7 @@ class WebDAVVFS(BaseNetworkVFS):
                     resp = self._client.session.request(
                         "PUT",
                         url,
+                        auth=self._request_auth(),
                         data=body,
                         timeout=self.CONNECT_TIMEOUT,
                         verify=self._verify_ssl,
@@ -391,6 +458,25 @@ class WebDAVVFS(BaseNetworkVFS):
             return False
         target = self._normalize_target_path(path)
         self._client.mkdir(target)
+        return True
+
+    def makedirs(self, path: str) -> bool:
+        """Recursively create directories below ``self._remote_root``."""
+        target = self._normalize_target_path(path)
+        parts = [p for p in target.split("/") if p]
+        curr = self._remote_root
+        for part in parts:
+            curr = f"{curr}/{part}" if curr else f"/{part}"
+            try:
+                st = self.stat(curr)
+            except Exception:
+                st = None
+            if st:
+                if not st.is_dir:
+                    return False
+            else:
+                if not self.mkdir(curr):
+                    return False
         return True
 
     @_handle_webdav_errors

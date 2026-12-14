@@ -7,18 +7,22 @@ pytest.importorskip("webdav3")
 import os
 import stat
 import sys
-from unittest.mock import MagicMock
-
-# Create a mock for webdav3.client.Client to avoid real import
-# This bypasses a shibokensupport/six importer conflict during pytest.
-mock_webdav3 = MagicMock()
-mock_client_class_mock = MagicMock()
-mock_webdav3.Client = mock_client_class_mock
-sys.modules["webdav3"] = mock_webdav3
-sys.modules["webdav3.client"] = mock_webdav3
+from unittest.mock import MagicMock, patch
 
 from atbcmder.vfs.webdav_vfs import WebDAVVFS
 from atbcmder.vfs.base_network import VFSURL
+
+mock_client_class_mock = MagicMock()
+mock_webdav3 = MagicMock()
+mock_webdav3.Client = mock_client_class_mock
+
+
+@pytest.fixture(autouse=True)
+def _mock_webdav3_module():
+    """Patch webdav3 only while tests in this module run so other test modules can use real webdav3."""
+    with patch.dict(sys.modules, {"webdav3": mock_webdav3, "webdav3.client": mock_webdav3}):
+        yield
+
 
 @pytest.fixture
 def mock_client_class():
@@ -224,4 +228,75 @@ def test_webdavs_default_port_uses_https(mock_client_class, mock_client):
     assert vfs.connect() is True
     options = mock_client_class.call_args[0][0]
     assert options['webdav_hostname'].startswith("https://")
+
+
+def test_connect_disables_per_operation_head_checks_after_verify(mock_client_class, mock_client):
+    """After connect() verifies reachability, disable_check is enabled to avoid HEAD 403 on files."""
+    mock_client.webdav.disable_check = False
+    url = VFSURL("webdav", "admin", "secret", "192.168.100.112", 5244, "/dav")
+    vfs = WebDAVVFS(url, password="secret")
+
+    assert vfs.connect() is True
+    mock_client.check.assert_called_once()
+    assert mock_client.webdav.disable_check is True
+
+
+def test_streaming_download_and_upload_pass_auth_and_leading_slash_quoted_url(tmp_path):
+    """Streaming download/upload must preserve the leading '/' for get_url, percent-encode, and send auth."""
+    url = VFSURL("webdav", "admin", "secret", "192.168.100.112", 5244, "/dav")
+    vfs = WebDAVVFS(url, password="secret")
+    vfs._connected = True
+
+    mock_client = MagicMock()
+    # Mirror real webdavclient3.Client.get_url: "{hostname}{root}{path}" with no extra slash
+    mock_client.get_url.side_effect = lambda rel: f"http://192.168.100.112:5244/dav{rel}"
+
+    resp_get = MagicMock()
+    resp_get.status_code = 200
+    resp_get.headers = {"Content-Length": "4"}
+    resp_get.iter_content.return_value = [b"data"]
+
+    resp_put = MagicMock()
+    resp_put.status_code = 201
+    mock_client.session.request.side_effect = [resp_get, resp_put]
+    vfs._client = mock_client
+
+    dl_file = tmp_path / "out.bin"
+    assert vfs.download("/dav/my dir/file #1.zip", str(dl_file), progress_callback=lambda a, b: None) is True
+    get_call = mock_client.session.request.call_args_list[0]
+    assert get_call.args[0] == "GET"
+    assert get_call.args[1] == "http://192.168.100.112:5244/dav/my%20dir/file%20%231.zip"
+    assert get_call.kwargs["auth"] == ("admin", "secret")
+
+    ul_file = tmp_path / "in.bin"
+    ul_file.write_bytes(b"hello")
+    assert vfs.upload(str(ul_file), "/dav/my dir/up #2.zip", progress_callback=lambda a, b: None) is True
+    put_call = mock_client.session.request.call_args_list[1]
+    assert put_call.args[0] == "PUT"
+    assert put_call.args[1] == "http://192.168.100.112:5244/dav/my%20dir/up%20%232.zip"
+    assert put_call.kwargs["auth"] == ("admin", "secret")
+
+
+def test_makedirs_walks_relative_to_remote_root():
+    """makedirs must not stat or mkdir segments above _remote_root."""
+    url = VFSURL("webdav", "admin", "secret", "dav.example.com", 443, "/remote.php/dav/files/admin")
+    vfs = WebDAVVFS(url, password="secret")
+    vfs._connected = True
+    vfs._client = MagicMock()
+
+    stat_calls: list[str] = []
+    mkdir_calls: list[str] = []
+
+    vfs.stat = lambda p: (stat_calls.append(p), None)[1]  # type: ignore[method-assign]
+    vfs.mkdir = lambda p: (mkdir_calls.append(p), True)[1]  # type: ignore[method-assign]
+
+    assert vfs.makedirs("/remote.php/dav/files/admin/a/b") is True
+    assert stat_calls == [
+        "/remote.php/dav/files/admin/a",
+        "/remote.php/dav/files/admin/a/b",
+    ]
+    assert mkdir_calls == [
+        "/remote.php/dav/files/admin/a",
+        "/remote.php/dav/files/admin/a/b",
+    ]
 

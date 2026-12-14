@@ -132,7 +132,7 @@ def test_advanced_options_propagated_to_vfs_manager_and_session_cache(monkeypatc
     created_drivers = []
 
     def spy_create_driver(url, **kwargs):
-        created_drivers.append((url.scheme, kwargs))
+        created_drivers.append((url.scheme, url.path, kwargs))
         m = MagicMock()
         m.connect.return_value = True
         m.is_connected = True
@@ -143,15 +143,48 @@ def test_advanced_options_propagated_to_vfs_manager_and_session_cache(monkeypatc
     VFSSessionCache.get_or_connect("vfs://webdavs://admin@nas.local:8443/files")
     VFSSessionCache.get_or_connect("vfs://ftp://ftpuser@ftp.local:21/pub")
 
-    dav_kw = dict(created_drivers)[("webdavs")]
-    assert dav_kw.get("verify_ssl") is False
-    assert dav_kw.get("timeout") == 45
+    dav_entry = next((p, kw) for s, p, kw in created_drivers if s == "webdavs")
+    assert dav_entry[0] == "/"
+    assert dav_entry[1].get("verify_ssl") is False
+    assert dav_entry[1].get("timeout") == 45
 
-    ftp_kw = dict(created_drivers)[("ftp")]
+    ftp_kw = next(kw for s, _p, kw in created_drivers if s == "ftp")
     assert ftp_kw.get("passive") is False
     assert ftp_kw.get("encoding") == "gbk"
     assert ftp_kw.get("timeout") == 20
     VFSSessionCache.close_all()
+
+
+def test_session_cache_preserves_saved_webdav_remote_path(monkeypatch):
+    """Restoring a deep WebDAV tab uses the saved connection's remote_path as _remote_root."""
+    alist_conn = ConnectionConfig(
+        label="AList",
+        scheme="webdav",
+        host="192.168.100.112",
+        port=5244,
+        user="admin",
+        remote_path="/dav",
+        timeout=15,
+    )
+    monkeypatch.setattr(ConnectionManager, "list_connections", lambda self: [alist_conn])
+    monkeypatch.setattr(ConnectionManager, "get_password", lambda self, lbl: "secret")
+
+    seen_urls = []
+
+    def spy_create_driver(url, **kwargs):
+        seen_urls.append(url.path)
+        m = MagicMock()
+        m.connect.return_value = True
+        m.is_connected = True
+        return m
+
+    monkeypatch.setattr("atbcmder.vfs.session_cache.create_driver", spy_create_driver)
+    VFSSessionCache.close_all()
+    try:
+        VFSSessionCache.get_or_connect("vfs://webdav://admin@192.168.100.112:5244/dav/tianyi10T/backup/")
+        assert seen_urls == ["/dav"]
+    finally:
+        VFSSessionCache.close_all()
 
 
 # ---------------------------------------------------------------------------

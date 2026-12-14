@@ -14929,10 +14929,8 @@ msgstr "Введіть пароль автентифікації для %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Знайти і замінити текст (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Знайти і замінити текст (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Знайти і замінити текст (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18852,3 +18850,7 @@ msgstr "Для попереднього перегляду WOFF2 потрібн�
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Каскад розмірів"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Знайти і замінити текст (⇧⌘H)"

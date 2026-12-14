@@ -14554,10 +14554,8 @@ msgstr "인코딩:"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "텍스트 찾기 및 바꾸기 (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "텍스트 찾기 및 바꾸기 (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "텍스트 찾기 및 바꾸기 (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18386,3 +18384,7 @@ msgstr "WOFF2 미리보기에는 선택 패키지 'fonttools' 및 'brotli'가 �
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "워터폴"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "텍스트 찾기 및 바꾸기 (⇧⌘H)"

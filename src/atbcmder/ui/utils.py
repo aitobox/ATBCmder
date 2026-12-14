@@ -218,6 +218,7 @@ _FALLBACKS: dict[str, str] = {
     "go-jump":             "go-jump.png",
     "view-sort-ascending": "view-sort-ascending.png",
     "view-sort-descending": "view-sort-descending.png",
+    "editor-replace":      "edit-find-replace.png",
 }
 
 

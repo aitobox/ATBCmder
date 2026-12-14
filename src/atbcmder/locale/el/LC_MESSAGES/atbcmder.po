@@ -15123,10 +15123,8 @@ msgstr "Εισαγάγετε τον κωδικό πρόσβασης ελέγχο
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Εύρεση και αντικατάσταση κειμένου (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Εύρεση και αντικατάσταση κειμένου (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Εύρεση και αντικατάσταση κειμένου (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -19052,3 +19050,7 @@ msgstr "Η προεπισκόπηση WOFF2 απαιτεί τα προαιρετ
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Καταρράκτης"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Εύρεση και αντικατάσταση κειμένου (⇧⌘H)"

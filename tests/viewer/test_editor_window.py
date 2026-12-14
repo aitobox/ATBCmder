@@ -814,3 +814,74 @@ def test_diff_unsaved_changes_cleans_up_temp_file_on_diff_error(tmp_path: Path, 
     assert not os.path.exists(created_paths[0])
     assert win._diff_temp_files == set()
     win.close()
+
+
+def _show_active(win, qtbot) -> None:
+    """Window shortcuts only fire while their window is the active one."""
+    from PySide6.QtWidgets import QApplication
+    win.show()
+    qtbot.waitExposed(win)
+    win.activateWindow()
+    qtbot.waitUntil(lambda: QApplication.activeWindow() is win)
+
+
+def _press_replace_shortcut(widget) -> None:
+    from PySide6.QtTest import QTest
+    QTest.keyClick(
+        widget, Qt.Key.Key_H,
+        Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier,
+    )
+
+
+def test_replace_shortcut_is_shift_cmd_h_on_macos(qtbot, monkeypatch) -> None:
+    from PySide6.QtGui import QKeySequence
+    monkeypatch.setattr("atbcmder.ui.editor.window.sys.platform", "darwin")
+    win = EditorWindowDirect("")
+    qtbot.addWidget(win)
+    # Qt's "Ctrl" is ⌘ on macOS, so this is ⇧⌘H (not ⌘H, which hides the app).
+    assert win._action_replace.shortcut() == QKeySequence("Ctrl+Shift+H")
+    assert not win._action_replace.shortcut().isEmpty()
+
+
+def test_replace_shortcut_keeps_standard_key_off_macos(qtbot, monkeypatch) -> None:
+    from PySide6.QtGui import QKeySequence
+    monkeypatch.setattr("atbcmder.ui.editor.window.sys.platform", "linux")
+    win = EditorWindowDirect("")
+    qtbot.addWidget(win)
+    assert win._action_replace.shortcuts() == QKeySequence.keyBindings(QKeySequence.StandardKey.Replace)
+
+
+def test_replace_shortcut_opens_replace_from_editor_and_find_bar(qtbot, monkeypatch) -> None:
+    monkeypatch.setattr("atbcmder.ui.editor.window.sys.platform", "darwin")
+    win = EditorWindowDirect("")
+    qtbot.addWidget(win)
+    _show_active(win, qtbot)
+    win.code_editor.setPlainText("alpha beta alpha")
+
+    win.code_editor.setFocus()
+    _press_replace_shortcut(win.code_editor)
+    assert win.replace_bar.isVisible() and win.replace_bar.is_replace_visible
+
+    # From the Find bar, the shortcut expands Find into Replace.
+    win.replace_bar.close_bar()
+    win.show_find()
+    assert not win.replace_bar.is_replace_visible
+    _press_replace_shortcut(win.replace_bar.search_input)
+    assert win.replace_bar.is_replace_visible
+
+
+def test_replace_shortcut_ignored_when_read_only(qtbot, monkeypatch) -> None:
+    monkeypatch.setattr("atbcmder.ui.editor.window.sys.platform", "darwin")
+    win = EditorWindowDirect("")
+    qtbot.addWidget(win)
+    _show_active(win, qtbot)
+    win.code_editor.setPlainText("alpha")
+    win.toggle_read_only(True)
+    assert not win._action_replace.isEnabled()
+
+    win.code_editor.setFocus()
+    _press_replace_shortcut(win.code_editor)
+    assert not win.replace_bar.is_replace_visible
+    # Called directly while read-only, Replace falls back to Find.
+    win.show_replace()
+    assert win.replace_bar.isVisible() and not win.replace_bar.is_replace_visible

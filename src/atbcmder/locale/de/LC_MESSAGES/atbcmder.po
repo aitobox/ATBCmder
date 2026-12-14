@@ -15148,10 +15148,8 @@ msgstr "Kodierung:"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Text suchen und ersetzen (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Text suchen und ersetzen (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Text suchen und ersetzen (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -19011,3 +19009,7 @@ msgstr "Für die WOFF2-Vorschau sind die optionalen Pakete „fonttools“ und �
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Wasserfall"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Text suchen und ersetzen (⇧⌘H)"

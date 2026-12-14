@@ -15070,10 +15070,8 @@ msgstr "Codifica:"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Trova e sostituisci testo (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Trova e sostituisci testo (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Trova e sostituisci testo (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18938,3 +18936,7 @@ msgstr "L'anteprima WOFF2 richiede i pacchetti opzionali «fonttools» e «brotl
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Cascata"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Trova e sostituisci testo (⇧⌘H)"

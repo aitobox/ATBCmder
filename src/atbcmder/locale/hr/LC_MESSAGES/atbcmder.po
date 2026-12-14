@@ -14937,10 +14937,8 @@ msgstr "Unesite lozinku za provjeru autentičnosti za %s"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Pronađi i zamijeni tekst (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Pronađi i zamijeni tekst (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Pronađi i zamijeni tekst (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18859,3 +18857,7 @@ msgstr "Pregled WOFF2 zahtijeva dodatne pakete „fonttools“ i „brotli“ (p
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Prikaz veličina"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Pronađi i zamijeni tekst (⇧⌘H)"

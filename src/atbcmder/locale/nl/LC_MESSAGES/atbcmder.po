@@ -15019,10 +15019,8 @@ msgstr "Codering:"
 msgid "Find and replace text (Ctrl+H)"
 msgstr "Tekst zoeken en vervangen (Ctrl+H)"
 
-#: src/atbcmder/ui/editor/window.py:384
-#: src/atbcmder/ui/editor/window.py:1366
-msgid "Find and replace text (⌥⌘F)"
-msgstr "Tekst zoeken en vervangen (⌥⌘F)"
+#~ msgid "Find and replace text (⌥⌘F)"
+#~ msgstr "Tekst zoeken en vervangen (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
@@ -18884,3 +18882,7 @@ msgstr "Voorvertoning van WOFF2 vereist de optionele pakketten 'fonttools' en 'b
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1153
 msgid "Waterfall"
 msgstr "Tekengrootte-overzicht"
+
+#: src/atbcmder/ui/editor/window.py:536
+msgid "Find and replace text (⇧⌘H)"
+msgstr "Tekst zoeken en vervangen (⇧⌘H)"

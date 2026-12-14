@@ -1,6 +1,6 @@
 # Chapter 11: Download & Installation
 
-Thank you for your interest in ATBCmder! We provide two different download and installation methods to suit your needs.
+Thank you for your interest in ATBCmder! On macOS you can install it from the Mac App Store or a DMG installer. On Linux, ATBCmder is free and comes in several package formats (see [Linux Downloads](#3-linux-downloads)).
 
 > [!IMPORTANT]
 > **System & Architecture Requirements**  
@@ -8,6 +8,7 @@ Thank you for your interest in ATBCmder! We provide two different download and i
 > - **Operating System**: macOS 12.0 (Monterey) or later (including macOS 13 Ventura, macOS 14 Sonoma, and macOS 15 Sequoia).  
 > - **Supported Hardware Architecture**: **Universal (Apple Silicon ARM64 & Intel x86_64)**.  
 > - **Intel (x86_64) Compatibility**: Fully supported via universal binaries and dual-architecture packaging.
+> - **Linux**: x86_64 distributions with glibc 2.28 or later (tested on Debian 12, Ubuntu 22.04, Fedora and openSUSE Leap 15.6; Arch through the AUR), on Wayland or X11.
 
 ## 1. Mac App Store (Recommended)
 
@@ -32,6 +33,26 @@ ATBCmder is a file management tool and requires explicit disk management permiss
 3. Scroll down and select **Full Disk Access**.
 4. Find the application (**ATBCmder**) in the list and toggle the switch to turn it on. If the application is not in the list, click the **+** button at the bottom to add it manually.
 5. The system will ask you to enter your Mac login password or use Touch ID to confirm the changes.
+
+## 3. Linux Downloads
+
+ATBCmder for Linux is free. All Linux files are on the same download page as the DMG:
+[storage.aitobox.com/@s/atbcenter/ATBCmder](https://storage.aitobox.com/@s/atbcenter/ATBCmder).
+Each file has a matching `.sha256` checksum and `.sig` signature next to it.
+
+| Format | Best for | How to install | How it updates |
+|---|---|---|---|
+| `ATBCmder-<version>-x86_64.AppImage` | Any distribution | `chmod +x` the file, then run it | Inside the app (**Check for Updates**) |
+| `ATBCmder-<version>-linux-x86_64.tar.gz` | Any distribution | Extract it and run `ATBCmder` in the extracted folder | Inside the app (**Check for Updates**) |
+| `atbcmder_<version>_amd64.deb` | Debian, Ubuntu | `sudo apt install ./atbcmder_<version>_amd64.deb` | With your package manager |
+| `atbcmder-<version>-1.x86_64.rpm` | Fedora, openSUSE | `sudo dnf install ./atbcmder-…rpm` or `sudo zypper install ./atbcmder-…rpm` | With your package manager |
+| AUR `atbcmder-bin` | Arch Linux | `yay -S atbcmder-bin` or `paru -S atbcmder-bin` | With your AUR helper |
+
+The AppImage and the `.tar.gz` update themselves: ATBCmder downloads the new version, checks its signature, and replaces itself only if the signature is valid. If the folder is not writable, or the update cannot be verified, ATBCmder shows the new version and an **Open Download Page** button instead. The `.deb`, `.rpm` and AUR packages are updated by your system, so **Check for Updates** only tells you that a new version is out.
+
+On Linux some macOS-only features are not available (for example AirDrop, Finder color tags, Samba connections and app uninstalling); ATBCmder hides them or explains why. Global hotkeys work in X11 sessions only, because Wayland does not allow apps to capture keys globally.
+
+ATBCmder Pro features are available for macOS on [cmder.aitobox.com](https://cmder.aitobox.com) and the Mac App Store.
 
 ## Release Notes
 

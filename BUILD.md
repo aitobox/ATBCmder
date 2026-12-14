@@ -235,3 +235,84 @@ Python 层的 `LicenseService`（`src/atbcmder/core/license_service.py`）通过
    ```
 3. 在代码签名脚本（`package_store_pkg.sh` / `build_target.sh`）中，对 `Contents/Frameworks/` 下的动态库进行代码签名，随后完成外层 App 沙盒签名与 PKG 封装。
 
+
+---
+
+## Linux 构建、打包与签名
+
+Linux 版与 macOS 版共用同一套 Python 源码和 Go helper（`atbsys`），但使用独立的构建脚本和发布工作流：`scripts/linux/*` 与 [`.github/workflows/release-linux.yml`](.github/workflows/release-linux.yml)。macOS 的 `release.yml`、`build_app_*.sh`、`package_*.sh` 均不受影响。Linux 版为免费版，不包含 Pro 授权模块。
+
+### 1. 从源码运行
+
+需要 Python 3.12、Go（版本见 [`.go-version`](src/atbsys-bridge/.go-version)）以及 Qt 运行所需的系统库：
+
+```bash
+# Ubuntu / Debian
+sudo apt install libegl1 libgl1 libfontconfig1 libxkbcommon0 libxkbcommon-x11-0 libdbus-1-3 libxcb-cursor0
+# Fedora
+sudo dnf install mesa-libEGL mesa-libGL fontconfig libxkbcommon libxkbcommon-x11 dbus-libs xcb-util-cursor
+# Arch
+sudo pacman -S libglvnd fontconfig libxkbcommon libxkbcommon-x11 dbus xcb-util-cursor
+```
+
+```bash
+conda create -n ATBCmder python=3.12 -y && conda activate ATBCmder
+pip install -e ".[test]"
+./scripts/build_atbsys.sh      # 在 Linux 上构建到 ~/.local/share/atbcmder/bin/atbsys
+QT_QPA_PLATFORM="wayland;xcb" PYTHONPATH=src python -m atbcmder.main
+```
+
+`QT_QPA_PLATFORM="wayland;xcb"` 表示优先使用 Wayland，不可用时回落到 X11（打包后的 AppImage 中 `AppRun` 也是这样设置的）。
+
+### 2. 在本地构建全部发布产物
+
+发布构建在 `quay.io/pypa/manylinux_2_28_x86_64` 容器中进行，产物可在 glibc 2.28 及以上的发行版运行。本地可以用 Docker 或 Podman 复现 CI：
+
+```bash
+docker run --rm -it -v "$PWD":/src -w /src quay.io/pypa/manylinux_2_28_x86_64 bash
+# 容器内：安装 Go（见 .go-version）、nfpm 与 appimagetool 后执行
+export PYTHON_BIN=/opt/python/cp312-cp312/bin/python
+"$PYTHON_BIN" -m pip install -e . nuitka==4.2.2 ebooklib
+bash scripts/linux/build_atbsys_linux.sh      # 静态链接、无 CGO 的 atbsys
+bash scripts/linux/build_nuitka_linux.sh      # Nuitka 打包 Python 界面
+bash scripts/linux/prune_linux_bundle.sh      # 裁剪不需要的 Qt 模块与资源
+bash scripts/linux/package_all_linux.sh       # 生成下列 5 种产物
+```
+
+产物位于 `dist/`，每种格式都会在可执行文件旁写入 `install_source` 标记，供应用内更新判断安装方式：
+
+| 产物 | 说明 | `install_source` |
+|---|---|---|
+| `ATBCmder-<ver>-x86_64.AppImage` | 单文件，下载即运行 | `appimage` |
+| `ATBCmder-<ver>-linux-x86_64.tar.gz` | 解压即用 | `tarball` |
+| `atbcmder_<ver>_amd64.deb` | Debian / Ubuntu | `deb` |
+| `atbcmder-<ver>-1.x86_64.rpm` | Fedora / openSUSE | `rpm` |
+| `PKGBUILD` | AUR 包 `atbcmder-bin`（基于 tar.gz） | `aur` |
+
+`scripts/linux/smoke_test_packages.sh dist <格式…>` 会安装并启动各格式做冒烟测试；CI 在 Debian 12、Ubuntu 22.04、Fedora 和 openSUSE Leap 上运行它。
+
+### 3. 更新签名密钥（Ed25519）
+
+AppImage 和 tar.gz 安装可以应用内自动更新，但只会安装签名校验通过的文件。签名覆盖文件名和 SHA-256，旧版本改名冒充新版本也无法通过校验。
+
+1. 生成密钥对（只需一次，在可信的电脑上执行）：
+   ```bash
+   python3 scripts/linux/sign_artifacts.py --keygen
+   ```
+   命令会输出两行：`LINUX_UPDATE_SIGNING_KEY=`（私钥 seed，64 位十六进制）和 `LINUX_UPDATE_PUBLIC_KEY_HEX=`（公钥，64 位十六进制）。
+2. 在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中新建 Secret `LINUX_UPDATE_SIGNING_KEY`，值为私钥。私钥不要提交到仓库，也不要发到聊天或邮件里。
+3. 把公钥填入 [`src/atbcmder/core/update_signing.py`](src/atbcmder/core/update_signing.py) 的 `LINUX_UPDATE_PUBLIC_KEY_HEX`，随下一个版本发布。
+
+在公钥为空之前，Linux 版只提示有新版本并引导到下载页，不会自动安装。推送 `v*` 标签时，如果没有配置 Secret，发布工作流会直接失败（`sign_artifacts.py --require-key`）。
+
+**更换密钥**：重新执行 `--keygen`，更新 Secret 和 `LINUX_UPDATE_PUBLIC_KEY_HEX`，并发布一个新版本。旧版本仍信任旧公钥，所以过渡版本需用旧密钥签名，或请用户从下载页手动更新一次。
+
+### 4. 上传到下载站
+
+发布工作流会把产物作为 `linux-packages` 构件上传。下载后，将每个文件连同它的 `.sha256` 与 `.sig` 文件**平铺**上传到 `https://storage.aitobox.com/@s/atbcenter/ATBCmder`，与 macOS 的 DMG 放在同一目录（不要建子目录）。应用按文件名识别适合自己安装方式的产物，并从同名的 `.sha256` / `.sig` 读取校验信息。
+
+### 5. v1 已知限制
+
+- **输入法**：PySide6 自带的输入法插件只有 IBus 和 Compose。Wayland 会话通过 Qt 原生的 `text-input` 协议使用输入法。X11 下使用 fcitx5 时，可设置 `QT_IM_MODULE=ibus`，借助 fcitx5 的 IBus 兼容前端输入；内置原生 `fcitx5-qt` 插件计划在后续版本加入。
+- **全局快捷键**：Wayland 不允许应用抓取全局按键，因此 Wayland 会话中全局快捷键不可用（日志会有提示）；X11 会话中可用。
+- **许可协议**：`packaging/linux/EULA.txt` 为草稿，首次发布 Linux 版本前需由仓库所有者审阅。

@@ -4,7 +4,7 @@
 
 > **Two panels. Zero clicks.**
 >
-> **平台支持**：macOS 12.0+（支持 Apple Silicon / ARM64 芯片/ Intel x86_64 架构）
+> **平台支持**：macOS 12.0+（支持 Apple Silicon / ARM64 芯片/ Intel x86_64 架构）；Linux x86_64（glibc 2.28+，Wayland / X11，免费版）
 
 A modern, keyboard-native dual-panel file manager engineered for macOS power users on Apple Silicon. Fusing classic hotkey workflows with lightning-fast semantic filtering. 
 
@@ -81,6 +81,20 @@ PYTHONPATH=src conda run -n ATBCmder python -m atbcmder.main
   ```bash
   python scripts/manage_version.py --bump patch --dry-run
   ```
+
+## Linux
+
+Linux 版免费提供，下载地址与 macOS 版相同：<https://storage.aitobox.com/@s/atbcenter/ATBCmder>。
+
+| 格式 | 适用 | 更新方式 |
+|---|---|---|
+| `ATBCmder-<ver>-x86_64.AppImage` | 任意发行版，下载后 `chmod +x` 即可运行 | 应用内更新（签名校验） |
+| `ATBCmder-<ver>-linux-x86_64.tar.gz` | 任意发行版，解压后运行 `ATBCmder` | 应用内更新（签名校验） |
+| `atbcmder_<ver>_amd64.deb` | Debian / Ubuntu | 系统包管理器 |
+| `atbcmder-<ver>-1.x86_64.rpm` | Fedora / openSUSE | 系统包管理器 |
+| AUR `atbcmder-bin` | Arch Linux | AUR 助手（如 `yay`、`paru`） |
+
+macOS 版的 Pro 功能可在 [cmder.aitobox.com](https://cmder.aitobox.com) 或 Mac App Store 获取。Linux 的构建、打包与签名流程见 [BUILD.md](BUILD.md#linux-构建打包与签名)。
 
 ## Build
 

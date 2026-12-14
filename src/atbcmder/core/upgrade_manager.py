@@ -680,7 +680,6 @@ def install_linux_tarball(
     The archive is checked member by member, unpacked into a staging folder next to
     *install_dir* and swapped in with renames; the old install is restored if the swap fails.
     """
-    _verify_linux_download(downloaded, sig_data, expected_filename, public_key_hex)
     root = _tarball_root_name(expected_filename)
     install_dir = os.path.abspath(install_dir)
     parent = os.path.dirname(install_dir)
@@ -692,8 +691,16 @@ def install_linux_tarball(
         raise UpgradeError(tr("The update location is not writable.")) from exc
     backup = f"{install_dir}.update-backup"
     try:
+        # Verify a private copy and unpack that same copy, so the archive cannot change between
+        # the signature check and extraction.
+        verified = os.path.join(staging, ".download.tar.gz")
         try:
-            with tarfile.open(downloaded, "r:gz") as archive:
+            shutil.copyfile(downloaded, verified)
+        except OSError as exc:
+            raise UpgradeError(tr("The update location is not writable.")) from exc
+        _verify_linux_download(verified, sig_data, expected_filename, public_key_hex)
+        try:
+            with tarfile.open(verified, "r:gz") as archive:
                 members = archive.getmembers()
                 _check_tar_members(members, root)
                 archive.extractall(staging, members=members, filter="data")

@@ -100,6 +100,40 @@ def _cocoa_display_name(mountpoint: str) -> str:
     return name_str
 
 
+def _unescape_udev_label(name: str) -> str:
+    """Undo udev's ``\\xNN`` escapes in a ``/dev/disk/by-label`` entry (``\\x20`` is a space)."""
+    return re.sub(r"\\x([0-9a-fA-F]{2})", lambda m: chr(int(m.group(1), 16)), name)
+
+
+def linux_volume_label(
+    mountpoint: str,
+    by_label_dir: str = "/dev/disk/by-label",
+    mountinfo_path: str = "/proc/self/mountinfo",
+) -> str:
+    """Return the filesystem label of the device mounted at *mountpoint*, or ``""``."""
+    from atbcmder.core.volume_eject import linux_mount_info
+
+    info = linux_mount_info(mountpoint, mountinfo_path)
+    if info is None or os.path.normpath(info[1]) != os.path.normpath(mountpoint):
+        return ""
+    device = info[2]
+    if not device.startswith("/"):  # network shares and FUSE sources have no device node
+        return ""
+    try:
+        real_device = os.path.realpath(device)
+        entries = os.listdir(by_label_dir)
+    except OSError:
+        return ""
+    for entry in entries:
+        try:
+            target = os.path.realpath(os.path.join(by_label_dir, entry))
+        except OSError:
+            continue
+        if target == real_device:
+            return _unescape_udev_label(entry)
+    return ""
+
+
 def get_native_volume_name(mountpoint: str) -> str:
     """
     Obtain the native, human-friendly volume name for a mountpoint path.
@@ -143,6 +177,11 @@ def get_native_volume_name(mountpoint: str) -> str:
     # 3. Linux / generic Unix resolution
     if mountpoint == "/":
         return tr("Root (/)")
+
+    if sys.platform.startswith("linux"):
+        label = linux_volume_label(mountpoint)
+        if label:
+            return label
 
     base = os.path.basename(mountpoint.rstrip("/\\"))
     return base if base else mountpoint

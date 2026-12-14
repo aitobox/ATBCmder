@@ -538,8 +538,10 @@ def test_hash_benchmark_dialog_stops_when_closed(qtbot) -> None:
 # --- #350 Eject ---------------------------------------------------------------------------
 
 
-def test_ejectable_volume_refuses_boot_and_system_volumes() -> None:
+def test_ejectable_volume_refuses_boot_and_system_volumes(monkeypatch: pytest.MonkeyPatch) -> None:
     from atbcmder.core import volume_eject
+
+    monkeypatch.setattr("sys.platform", "darwin")  # the /Volumes rules; Linux has its own tests
 
     mounts = {
         "/Users/me": ("apfs", "/System/Volumes/Data", "/dev/disk3s5"),

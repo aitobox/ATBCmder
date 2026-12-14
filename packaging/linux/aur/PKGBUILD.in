@@ -1,0 +1,31 @@
+# Maintainer: AItoBox <cmder@aitobox.com>
+# Rendered by scripts/linux/render_aur_pkgbuild.py for each release.
+pkgname=atbcmder-bin
+pkgver=@PKGVER@
+pkgrel=1
+pkgdesc="A modern, keyboard-native dual-pane file manager"
+arch=('x86_64')
+url="https://cmder.aitobox.com"
+license=('LicenseRef-ATBCmder-EULA')
+depends=('fontconfig' 'libglvnd' 'libxkbcommon-x11' 'dbus' 'xcb-util-cursor' 'hicolor-icon-theme')
+optdepends=('udisks2: eject removable drives'
+            'xdg-utils: open files with their default applications'
+            'p7zip: more archive formats')
+provides=('atbcmder')
+conflicts=('atbcmder')
+options=('!strip' '!debug')
+source=("https://storage.aitobox.com/sd/atbcenter/ATBCmder/ATBCmder-${pkgver}-linux-x86_64.tar.gz")
+sha256sums=('@SHA256@')
+
+package() {
+  cd "ATBCmder-${pkgver}-linux-x86_64"
+  install -d "${pkgdir}/opt/atbcmder"
+  cp -a --no-preserve=ownership . "${pkgdir}/opt/atbcmder/"
+  printf 'aur\n' > "${pkgdir}/opt/atbcmder/install_source"
+  install -d "${pkgdir}/usr/bin"
+  ln -s /opt/atbcmder/ATBCmder "${pkgdir}/usr/bin/atbcmder"
+  install -Dm644 atbcmder.desktop "${pkgdir}/usr/share/applications/atbcmder.desktop"
+  install -Dm644 atbcmder.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/atbcmder.svg"
+  install -Dm644 atbcmder.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/atbcmder.png"
+  install -Dm644 EULA.txt "${pkgdir}/usr/share/licenses/${pkgname}/EULA.txt"
+}

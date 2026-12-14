@@ -1,0 +1,6 @@
+#!/bin/sh
+# AppImage entry point: run the bundled ATBCmder from the mounted AppDir.
+HERE="$(dirname "$(readlink -f "$0")")"
+# Prefer native Wayland and fall back to X11 unless the user chose a platform.
+export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}"
+exec "$HERE/ATBCmder" "$@"

@@ -19018,3 +19018,32 @@ msgstr "Questo file non contiene un'anteprima incorporata visualizzabile su Linu
 #: src/atbcmder/ui/main_window_tool_panels.py:199
 msgid "Uninstall App"
 msgstr "Disinstalla app"
+
+#: src/atbcmder/core/upgrade_manager.py:612
+#: src/atbcmder/core/upgrade_manager.py:619
+#: src/atbcmder/core/upgrade_manager.py:624
+#: src/atbcmder/core/upgrade_manager.py:630
+#: src/atbcmder/core/upgrade_manager.py:632
+#: src/atbcmder/core/upgrade_manager.py:666
+#: src/atbcmder/core/upgrade_manager.py:670
+msgid "The update archive is not valid."
+msgstr "L'archivio dell'aggiornamento non è valido."
+
+#: src/atbcmder/core/upgrade_manager.py:590
+#: src/atbcmder/core/upgrade_manager.py:602
+#: src/atbcmder/core/upgrade_manager.py:653
+#: src/atbcmder/core/upgrade_manager.py:657
+#: src/atbcmder/core/upgrade_manager.py:678
+#: src/atbcmder/core/upgrade_manager.py:683
+msgid "The update location is not writable."
+msgstr "Impossibile scrivere nella posizione dell'aggiornamento."
+
+#: src/atbcmder/core/upgrade_manager.py:371
+#: src/atbcmder/core/upgrade_manager.py:545
+#: src/atbcmder/core/upgrade_manager.py:571
+msgid "The update's signature could not be verified."
+msgstr "Impossibile verificare la firma dell'aggiornamento."
+
+#: src/atbcmder/core/upgrade_manager.py:538
+msgid "This update cannot be installed automatically on this system."
+msgstr "Questo aggiornamento non può essere installato automaticamente su questo sistema."

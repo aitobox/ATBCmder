@@ -18940,3 +18940,32 @@ msgstr "Bu dosyada Linux'ta gösterilebilecek gömülü bir önizleme yok."
 #: src/atbcmder/ui/main_window_tool_panels.py:199
 msgid "Uninstall App"
 msgstr "Uygulamayı Kaldır"
+
+#: src/atbcmder/core/upgrade_manager.py:612
+#: src/atbcmder/core/upgrade_manager.py:619
+#: src/atbcmder/core/upgrade_manager.py:624
+#: src/atbcmder/core/upgrade_manager.py:630
+#: src/atbcmder/core/upgrade_manager.py:632
+#: src/atbcmder/core/upgrade_manager.py:666
+#: src/atbcmder/core/upgrade_manager.py:670
+msgid "The update archive is not valid."
+msgstr "Güncelleme arşivi geçerli değil."
+
+#: src/atbcmder/core/upgrade_manager.py:590
+#: src/atbcmder/core/upgrade_manager.py:602
+#: src/atbcmder/core/upgrade_manager.py:653
+#: src/atbcmder/core/upgrade_manager.py:657
+#: src/atbcmder/core/upgrade_manager.py:678
+#: src/atbcmder/core/upgrade_manager.py:683
+msgid "The update location is not writable."
+msgstr "Güncelleme konumuna yazılamıyor."
+
+#: src/atbcmder/core/upgrade_manager.py:371
+#: src/atbcmder/core/upgrade_manager.py:545
+#: src/atbcmder/core/upgrade_manager.py:571
+msgid "The update's signature could not be verified."
+msgstr "Güncellemenin imzası doğrulanamadı."
+
+#: src/atbcmder/core/upgrade_manager.py:538
+msgid "This update cannot be installed automatically on this system."
+msgstr "Bu güncelleme bu sistemde otomatik olarak yüklenemez."

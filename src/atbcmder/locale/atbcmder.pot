@@ -1149,7 +1149,7 @@ msgid ""
 "illion for your patience, awesome user! (つд⊂)"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:495
+#: src/atbcmder/core/upgrade_manager.py:823
 msgid "ATBCmder.app was not found in the update disk image."
 msgstr ""
 
@@ -4651,7 +4651,7 @@ msgstr ""
 msgid "Could not connect to network share."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:447
+#: src/atbcmder/core/upgrade_manager.py:775
 msgid "Could not copy the update into %s."
 msgstr ""
 
@@ -4736,10 +4736,10 @@ msgstr ""
 msgid "Could not open the file manager for: %s"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:421
-#: src/atbcmder/core/upgrade_manager.py:425
-#: src/atbcmder/core/upgrade_manager.py:429
-#: src/atbcmder/core/upgrade_manager.py:491
+#: src/atbcmder/core/upgrade_manager.py:749
+#: src/atbcmder/core/upgrade_manager.py:753
+#: src/atbcmder/core/upgrade_manager.py:757
+#: src/atbcmder/core/upgrade_manager.py:819
 msgid "Could not open the update disk image."
 msgstr ""
 
@@ -4822,7 +4822,7 @@ msgstr ""
 msgid "Could not read the script: %s"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:459
+#: src/atbcmder/core/upgrade_manager.py:787
 msgid "Could not replace the installed application: %s"
 msgstr ""
 
@@ -9602,7 +9602,7 @@ msgstr ""
 msgid "Installed Date"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:499
+#: src/atbcmder/core/upgrade_manager.py:827
 msgid "Installing the update failed: %s"
 msgstr ""
 
@@ -13908,7 +13908,7 @@ msgstr ""
 msgid "RefreshNoClear"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:113
+#: src/atbcmder/core/upgrade_manager.py:146
 msgid "Refusing to download update over an insecure connection: %s"
 msgstr ""
 
@@ -18283,8 +18283,8 @@ msgid ""
 "Please choose a different encoding (such as UTF-8) before saving."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:313
-#: src/atbcmder/core/upgrade_manager.py:315
+#: src/atbcmder/core/upgrade_manager.py:466
+#: src/atbcmder/core/upgrade_manager.py:468
 msgid "The download was incomplete. Please try again."
 msgstr ""
 
@@ -18292,11 +18292,12 @@ msgstr ""
 msgid "The downloaded file was kept at: %s"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:487
+#: src/atbcmder/core/upgrade_manager.py:815
 msgid "The downloaded update file is missing: %s"
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:330
+#: src/atbcmder/core/upgrade_manager.py:483
+#: src/atbcmder/core/upgrade_manager.py:596
 msgid ""
 "The downloaded update is corrupted or has been tampered with (ch"
 "ecksum mismatch)."
@@ -18416,8 +18417,18 @@ msgid ""
 "include credentials."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:225
-#: src/atbcmder/core/upgrade_manager.py:228
+#: src/atbcmder/core/upgrade_manager.py:612
+#: src/atbcmder/core/upgrade_manager.py:619
+#: src/atbcmder/core/upgrade_manager.py:624
+#: src/atbcmder/core/upgrade_manager.py:630
+#: src/atbcmder/core/upgrade_manager.py:632
+#: src/atbcmder/core/upgrade_manager.py:666
+#: src/atbcmder/core/upgrade_manager.py:670
+msgid "The update archive is not valid."
+msgstr ""
+
+#: src/atbcmder/core/upgrade_manager.py:357
+#: src/atbcmder/core/upgrade_manager.py:360
 msgid "The update checksum file is invalid."
 msgstr ""
 
@@ -18430,22 +18441,37 @@ msgid ""
 "The update has been opened. Please complete the installation manually."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:297
-#: src/atbcmder/core/upgrade_manager.py:308
+#: src/atbcmder/core/upgrade_manager.py:450
+#: src/atbcmder/core/upgrade_manager.py:461
 msgid "The update is larger than the allowed maximum size."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:399
+#: src/atbcmder/core/upgrade_manager.py:727
 msgid "The update is not correctly signed and was not installed."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:414
+#: src/atbcmder/core/upgrade_manager.py:742
 msgid ""
 "The update is signed by an unexpected developer (%s) and was not installed."
 msgstr ""
 
-#: src/atbcmder/core/upgrade_manager.py:404
+#: src/atbcmder/core/upgrade_manager.py:590
+#: src/atbcmder/core/upgrade_manager.py:602
+#: src/atbcmder/core/upgrade_manager.py:653
+#: src/atbcmder/core/upgrade_manager.py:657
+#: src/atbcmder/core/upgrade_manager.py:678
+#: src/atbcmder/core/upgrade_manager.py:683
+msgid "The update location is not writable."
+msgstr ""
+
+#: src/atbcmder/core/upgrade_manager.py:732
 msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr ""
+
+#: src/atbcmder/core/upgrade_manager.py:371
+#: src/atbcmder/core/upgrade_manager.py:545
+#: src/atbcmder/core/upgrade_manager.py:571
+msgid "The update's signature could not be verified."
 msgstr ""
 
 #: src/atbcmder/ui/main_window_support.py:127
@@ -18578,6 +18604,10 @@ msgstr ""
 
 #: src/atbcmder/ui/queue_viewer.py:356
 msgid "This task has already finished and cannot be cancelled."
+msgstr ""
+
+#: src/atbcmder/core/upgrade_manager.py:538
+msgid "This update cannot be installed automatically on this system."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:704

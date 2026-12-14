@@ -19084,3 +19084,32 @@ msgstr "Ce fichier ne contient aucun aperçu intégré pouvant être affiché so
 #: src/atbcmder/ui/main_window_tool_panels.py:199
 msgid "Uninstall App"
 msgstr "Désinstaller l'app"
+
+#: src/atbcmder/core/upgrade_manager.py:612
+#: src/atbcmder/core/upgrade_manager.py:619
+#: src/atbcmder/core/upgrade_manager.py:624
+#: src/atbcmder/core/upgrade_manager.py:630
+#: src/atbcmder/core/upgrade_manager.py:632
+#: src/atbcmder/core/upgrade_manager.py:666
+#: src/atbcmder/core/upgrade_manager.py:670
+msgid "The update archive is not valid."
+msgstr "L'archive de la mise à jour n'est pas valide."
+
+#: src/atbcmder/core/upgrade_manager.py:590
+#: src/atbcmder/core/upgrade_manager.py:602
+#: src/atbcmder/core/upgrade_manager.py:653
+#: src/atbcmder/core/upgrade_manager.py:657
+#: src/atbcmder/core/upgrade_manager.py:678
+#: src/atbcmder/core/upgrade_manager.py:683
+msgid "The update location is not writable."
+msgstr "L'emplacement de la mise à jour n'est pas accessible en écriture."
+
+#: src/atbcmder/core/upgrade_manager.py:371
+#: src/atbcmder/core/upgrade_manager.py:545
+#: src/atbcmder/core/upgrade_manager.py:571
+msgid "The update's signature could not be verified."
+msgstr "La signature de la mise à jour n'a pas pu être vérifiée."
+
+#: src/atbcmder/core/upgrade_manager.py:538
+msgid "This update cannot be installed automatically on this system."
+msgstr "Cette mise à jour ne peut pas être installée automatiquement sur ce système."

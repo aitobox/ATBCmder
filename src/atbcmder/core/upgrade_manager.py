@@ -19,6 +19,7 @@ class VersionInfo:
     download_url: str
     filename: str
     sha256_url: str | None = None
+    sig_url: str | None = None
 
 
 def parse_version_from_filename(filename: str) -> str | None:
@@ -67,17 +68,23 @@ def compare_versions(v1: str, v2: str) -> int:
 import hashlib
 import json
 import os
+from pathlib import Path
 import plistlib
+import posixpath
 import shutil
 import ssl
 import subprocess
 import sys
+import tarfile
+import tempfile
+from typing import Callable, Mapping
 import urllib.error
 import urllib.parse
 import urllib.request
 
 from PySide6.QtCore import QThread, Signal
 
+from atbcmder.core import update_signing
 from atbcmder.core.i18n import safe_tr, tr
 
 #: Developer ID Team that signs official releases (``TEAM_ID`` in scripts/build_app_dmg.sh).
@@ -91,6 +98,32 @@ APPLICATIONS_DIR = "/Applications"
 APP_BUNDLE_NAME = "ATBCmder.app"
 
 _USER_AGENT = "ATBCmderUpdater/1.0"
+
+# ── Linux release artifacts ───────────────────────────────────────────────────
+
+#: How a Linux copy was installed, read from the ``install_source`` file the packages ship.
+LINUX_INSTALL_SOURCES = ("appimage", "tarball", "deb", "rpm", "aur", "unknown")
+#: Install sources whose files ATBCmder may replace itself; the rest are updated by the system.
+LINUX_SELF_UPDATE_SOURCES = ("appimage", "tarball")
+INSTALL_SOURCE_FILE = "install_source"
+#: The bundle's executable (see scripts/linux/build_nuitka_linux.sh).
+LINUX_EXECUTABLE_NAME = "ATBCmder"
+_LINUX_ARTIFACT_RES = {
+    "appimage": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-x86_64\.AppImage"),
+    "tarball": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-linux-x86_64\.tar\.gz"),
+    "deb": re.compile(r"atbcmder_(\d+\.\d+\.\d+)_amd64\.deb"),
+    "rpm": re.compile(r"atbcmder-(\d+\.\d+\.\d+)-\d+\.x86_64\.rpm"),
+}
+# Which artifacts announce a new version to each install source. AUR packages are built from the
+# tarball; an unknown install hears about any Linux release.
+_LINUX_SOURCE_ARTIFACTS = {
+    "appimage": ("appimage",),
+    "tarball": ("tarball",),
+    "deb": ("deb",),
+    "rpm": ("rpm",),
+    "aur": ("tarball",),
+    "unknown": ("appimage", "tarball", "deb", "rpm"),
+}
 _SHA256_RE = re.compile(r"^\s*([0-9a-fA-F]{64})\b")
 
 
@@ -121,6 +154,83 @@ def sanitize_dmg_filename(name: str) -> str | None:
     return base
 
 
+def detect_linux_install_source(*, env: Mapping[str, str] | None = None, exe_path: Path | None = None) -> str:
+    """Return how this Linux copy was installed: one of :data:`LINUX_INSTALL_SOURCES`.
+
+    Reads the ``install_source`` file next to the executable; falls back to ``"appimage"`` when
+    running from an AppImage (``$APPIMAGE`` is set) and to ``"unknown"`` otherwise.
+    """
+    env = os.environ if env is None else env
+    exe = exe_path or Path(sys.executable)
+    try:
+        value = (exe.resolve().parent / INSTALL_SOURCE_FILE).read_text(encoding="utf-8").strip().lower()
+    except (OSError, UnicodeDecodeError):
+        value = ""
+    if value in LINUX_INSTALL_SOURCES and value != "unknown":
+        return value
+    if env.get("APPIMAGE"):
+        return "appimage"
+    return "unknown"
+
+
+def linux_update_target(
+    install_source: str, *, env: Mapping[str, str] | None = None, exe_path: Path | None = None
+) -> str | None:
+    """Return the AppImage file or install directory a self-update would replace, if any."""
+    env = os.environ if env is None else env
+    if install_source == "appimage":
+        appimage = env.get("APPIMAGE", "")
+        return appimage if appimage and os.path.isfile(appimage) else None
+    if install_source == "tarball":
+        return str((exe_path or Path(sys.executable)).resolve().parent)
+    return None
+
+
+def can_self_update_linux(
+    install_source: str,
+    *,
+    env: Mapping[str, str] | None = None,
+    exe_path: Path | None = None,
+    public_key_hex: str | None = None,
+) -> bool:
+    """Return whether this copy can download and install an update by itself.
+
+    Needs an AppImage or tarball install whose location is writable and a configured release
+    signing key; package-manager installs (deb, rpm, aur) are only told about new versions.
+    """
+    if install_source not in LINUX_SELF_UPDATE_SOURCES:
+        return False
+    key = update_signing.LINUX_UPDATE_PUBLIC_KEY_HEX if public_key_hex is None else public_key_hex
+    if not update_signing.signing_configured(key):
+        return False
+    target = linux_update_target(install_source, env=env, exe_path=exe_path)
+    if not target:
+        return False
+    return os.access(os.path.dirname(os.path.abspath(target)), os.W_OK)
+
+
+def _artifact_matcher(platform_name: str | None, install_source: str | None) -> Callable[[str], str | None]:
+    """Return a function mapping a file name to its release version for this platform, or None."""
+    if not (platform_name or "").startswith("linux"):
+        def match_dmg(name: str) -> str | None:
+            base = sanitize_dmg_filename(name)
+            return parse_version_from_filename(base) if base else None
+
+        return match_dmg
+    kinds = _LINUX_SOURCE_ARTIFACTS.get(install_source or "unknown", _LINUX_SOURCE_ARTIFACTS["unknown"])
+    patterns = [_LINUX_ARTIFACT_RES[kind] for kind in kinds]
+
+    def match_linux(name: str) -> str | None:
+        base = name.replace("\\", "/").rsplit("/", 1)[-1]
+        for pattern in patterns:
+            found = pattern.fullmatch(base)
+            if found:
+                return found.group(1)
+        return None
+
+    return match_linux
+
+
 def _alist_raw_url(origin: str, share_path: str, item: dict, name: str) -> str:
     raw_url = item.get("raw_url")
     if raw_url:
@@ -137,7 +247,9 @@ def _pick_latest(candidates: list[VersionInfo]) -> VersionInfo | None:
     return latest
 
 
-def _fetch_alist(origin: str, path: str, timeout: int, ctx: ssl.SSLContext) -> VersionInfo | None:
+def _fetch_alist(
+    origin: str, path: str, timeout: int, ctx: ssl.SSLContext, match: Callable[[str], str | None]
+) -> VersionInfo | None:
     payload = {"path": path, "password": "", "page": 1, "per_page": 0, "refresh": True}
     req = urllib.request.Request(
         f"{origin}/api/fs/list",
@@ -149,36 +261,54 @@ def _fetch_alist(origin: str, path: str, timeout: int, ctx: ssl.SSLContext) -> V
     if data.get("code") != 200 or not isinstance(data.get("data"), dict):
         return None
     items = [i for i in data["data"].get("content") or [] if isinstance(i, dict) and not i.get("is_dir")]
-    sums = {
-        i.get("name", "")[: -len(".sha256")]: _alist_raw_url(origin, path, i, i.get("name", ""))
-        for i in items
-        if str(i.get("name", "")).lower().endswith(".sha256")
-    }
+    sidecars: dict[str, dict[str, str]] = {".sha256": {}, ".sig": {}}
+    for item in items:
+        name = str(item.get("name", ""))
+        for suffix, found in sidecars.items():
+            if name.lower().endswith(suffix):
+                found[name[: -len(suffix)]] = _alist_raw_url(origin, path, item, name)
     candidates = []
     for item in items:
-        name = sanitize_dmg_filename(str(item.get("name", "")))
-        ver = parse_version_from_filename(name) if name else None
-        if name and ver:
-            candidates.append(VersionInfo(ver, _alist_raw_url(origin, path, item, name), name, sums.get(name)))
+        name = str(item.get("name", "")).replace("\\", "/").rsplit("/", 1)[-1]
+        ver = match(name)
+        if ver:
+            candidates.append(VersionInfo(
+                ver, _alist_raw_url(origin, path, item, name), name,
+                sidecars[".sha256"].get(name), sidecars[".sig"].get(name),
+            ))
     return _pick_latest(candidates)
 
 
-def fetch_latest_version(url: str, timeout: int = 10) -> "VersionInfo | None":
-    """Fetch the latest ATBCmder release by querying AList API or scraping HTML for `.dmg` links.
+def fetch_latest_version(
+    url: str,
+    timeout: int = 10,
+    *,
+    platform_name: str | None = None,
+    install_source: str | None = None,
+) -> "VersionInfo | None":
+    """Fetch the latest ATBCmder release by querying AList API or scraping HTML for installer links.
 
-    TLS certificates are always verified.
+    macOS and Linux releases share one download directory. Without ``platform_name`` (and on
+    macOS) only ``.dmg`` installers count. With a Linux ``platform_name`` only the Linux artifacts
+    that suit ``install_source`` count (see :func:`detect_linux_install_source`), together with
+    their ``.sha256`` and ``.sig`` sidecars. TLS certificates are always verified.
 
     Args:
-        url:     Page or API URL to check (e.g. AList share URL, GitHub releases page).
-        timeout: HTTP request timeout in seconds.
+        url:            Page or API URL to check (e.g. AList share URL, GitHub releases page).
+        timeout:        HTTP request timeout in seconds.
+        platform_name:  ``sys.platform`` of the running copy; ``None`` means macOS.
+        install_source: Linux install source; detected when omitted on Linux.
 
     Returns:
-        A :class:`VersionInfo` for the highest-versioned `.dmg` found, or
-        ``None`` if no parseable DMG link is present on the page.
+        A :class:`VersionInfo` for the highest-versioned matching file, or ``None`` if the page
+        lists none.
 
     Raises:
         Exception: Propagated on any network or I/O error so callers can handle.
     """
+    if (platform_name or "").startswith("linux") and install_source is None:
+        install_source = detect_linux_install_source()
+    match = _artifact_matcher(platform_name, install_source)
     ctx = make_ssl_context()
     parsed = urllib.parse.urlparse(url)
     origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.netloc else ""
@@ -187,7 +317,7 @@ def fetch_latest_version(url: str, timeout: int = 10) -> "VersionInfo | None":
     # 1. AList/OpenList share URL (e.g. /@s/...): try the fs/list API first.
     if origin and ("/@s/" in path or path.startswith("/@s")):
         try:
-            info = _fetch_alist(origin, path, timeout, ctx)
+            info = _fetch_alist(origin, path, timeout, ctx, match)
             if info:
                 return info
         except (urllib.error.URLError, OSError, ValueError):
@@ -199,19 +329,21 @@ def fetch_latest_version(url: str, timeout: int = 10) -> "VersionInfo | None":
         html = response.read().decode("utf-8", errors="replace")
 
     hrefs = re.findall(r'href="([^"]+)"', html)
-    sums: dict[str, str] = {}
+    sidecars: dict[str, dict[str, str]] = {".sha256": {}, ".sig": {}}
     for link in hrefs:
-        if link.lower().endswith(".dmg.sha256"):
-            base = urllib.parse.unquote(link.split("?", 1)[0]).rsplit("/", 1)[-1]
-            sums[base[: -len(".sha256")]] = urllib.parse.urljoin(url, link)
+        base = urllib.parse.unquote(link.split("?", 1)[0]).rsplit("/", 1)[-1]
+        for suffix, found in sidecars.items():
+            if base.lower().endswith(suffix):
+                found[base[: -len(suffix)]] = urllib.parse.urljoin(url, link)
     candidates = []
     for link in hrefs:
-        if not link.lower().endswith(".dmg"):
-            continue
-        name = sanitize_dmg_filename(urllib.parse.unquote(link))
-        ver = parse_version_from_filename(name) if name else None
-        if name and ver:
-            candidates.append(VersionInfo(ver, urllib.parse.urljoin(url, link), name, sums.get(name)))
+        name = urllib.parse.unquote(link).replace("\\", "/").rsplit("/", 1)[-1]
+        ver = match(name)
+        if ver:
+            candidates.append(VersionInfo(
+                ver, urllib.parse.urljoin(url, link), name,
+                sidecars[".sha256"].get(name), sidecars[".sig"].get(name),
+            ))
     return _pick_latest(candidates)
 
 
@@ -229,6 +361,17 @@ def fetch_expected_sha256(url: str, timeout: int = 30) -> str:
     return match.group(1).lower()
 
 
+def fetch_signature(sig_url: str, timeout: int = 30) -> bytes:
+    """Download a detached ``.sig`` sidecar over verified TLS and return its bytes."""
+    _require_https(sig_url)
+    req = urllib.request.Request(sig_url, headers={"User-Agent": _USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout, context=make_ssl_context()) as resp:
+        data = resp.read(MAX_CHECKSUM_BYTES + 1)
+    if not data or len(data) > MAX_CHECKSUM_BYTES:
+        raise UpgradeError(tr("The update's signature could not be verified."))
+    return data
+
+
 # ── Qt workers ───────────────────────────────────────────────────────────────
 
 
@@ -243,13 +386,17 @@ class FetchWorker(QThread):
     result_ready = Signal(object)  # VersionInfo | None
     error = Signal(str)
 
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, *, platform_name: str | None = None, install_source: str | None = None) -> None:
         super().__init__()
         self.url = url
+        self.platform_name = sys.platform if platform_name is None else platform_name
+        self.install_source = install_source
 
     def run(self) -> None:
         try:
-            info = fetch_latest_version(self.url)
+            info = fetch_latest_version(
+                self.url, platform_name=self.platform_name, install_source=self.install_source
+            )
             self.result_ready.emit(info)
         except Exception as exc:
             self.error.emit(str(exc))
@@ -266,17 +413,23 @@ class DownloadWorker(QThread):
                   *total_bytes* is 0 when the server omits Content-Length.
         finished: Emitted with *dest_path* when the download completes.
         error:    Emitted with a human-readable message on failure.
+
+    When *sig_url* is given (Linux releases), the detached Ed25519 signature is fetched as well
+    and saved next to the download as ``<dest>.sig`` for :class:`InstallWorker` to verify.
     """
 
     progress = Signal(object, object)  # downloaded, total (object avoids int32 overflow)
     finished = Signal(str)  # dest_path
     error = Signal(str)
 
-    def __init__(self, url: str, dest_path: str, sha256_url: str | None = None) -> None:
+    def __init__(
+        self, url: str, dest_path: str, sha256_url: str | None = None, sig_url: str | None = None
+    ) -> None:
         super().__init__()
         self.url = url
         self.dest_path = dest_path
         self.sha256_url = sha256_url
+        self.sig_url = sig_url
         self._is_cancelled = False
 
     def cancel(self) -> None:
@@ -329,15 +482,25 @@ class DownloadWorker(QThread):
                     raise UpgradeError(
                         tr("The downloaded update is corrupted or has been tampered with (checksum mismatch).")
                     )
+            if self.sig_url:
+                signature = fetch_signature(self.sig_url)
+                with open(self.dest_path + ".sig", "wb") as fh:
+                    fh.write(signature)
             os.replace(part_path, self.dest_path)
             self.finished.emit(self.dest_path)
         except Exception as exc:
             _remove_quietly(part_path)
+            if self.sig_url:
+                _remove_quietly(self.dest_path + ".sig")
             self.error.emit(str(exc))
 
 
 class InstallWorker(QThread):
-    """Run :func:`install_dmg` off the UI thread.
+    """Install a downloaded update off the UI thread.
+
+    On macOS this runs :func:`install_dmg`. On Linux it runs :func:`install_linux_appimage` or
+    :func:`install_linux_tarball` for the copy's install source, verifying the Ed25519 signature
+    saved next to the download (``<path>.sig``) unless *sig_data* is given.
 
     Signals:
         installed: Emitted with ``True`` when installed, ``False`` when the image
@@ -348,15 +511,180 @@ class InstallWorker(QThread):
     installed = Signal(bool)
     error = Signal(str)
 
-    def __init__(self, dmg_path: str) -> None:
+    def __init__(
+        self,
+        dmg_path: str,
+        *,
+        platform_name: str | None = None,
+        install_source: str | None = None,
+        sig_data: bytes | None = None,
+        expected_filename: str | None = None,
+        target: str | None = None,
+    ) -> None:
         super().__init__()
         self.dmg_path = dmg_path
+        self.platform_name = sys.platform if platform_name is None else platform_name
+        self.install_source = install_source
+        self.sig_data = sig_data
+        self.expected_filename = expected_filename
+        self.target = target
+
+    def _install(self) -> bool:
+        if not self.platform_name.startswith("linux"):
+            return install_dmg(self.dmg_path)
+        source = self.install_source or detect_linux_install_source()
+        target = self.target or linux_update_target(source)
+        if source not in LINUX_SELF_UPDATE_SOURCES or not target:
+            raise UpgradeError(tr("This update cannot be installed automatically on this system."))
+        sig_data = self.sig_data
+        if sig_data is None:
+            try:
+                with open(self.dmg_path + ".sig", "rb") as fh:
+                    sig_data = fh.read(MAX_CHECKSUM_BYTES + 1)
+            except OSError as exc:
+                raise UpgradeError(tr("The update's signature could not be verified.")) from exc
+        filename = self.expected_filename or os.path.basename(self.dmg_path)
+        if source == "appimage":
+            return install_linux_appimage(self.dmg_path, target, sig_data, filename)
+        return install_linux_tarball(self.dmg_path, target, sig_data, filename)
 
     def run(self) -> None:
         try:
-            self.installed.emit(install_dmg(self.dmg_path))
+            self.installed.emit(self._install())
         except Exception as exc:
             self.error.emit(str(exc))
+
+
+# ── Linux installation helpers ────────────────────────────────────────────────
+
+
+def _verify_linux_download(
+    downloaded: str, sig_data: bytes, expected_filename: str, public_key_hex: str | None
+) -> str:
+    """Check the download's Ed25519 signature and return its SHA-256, or raise UpgradeError."""
+    key = update_signing.LINUX_UPDATE_PUBLIC_KEY_HEX if public_key_hex is None else public_key_hex
+    try:
+        return update_signing.verify_artifact_signature(
+            downloaded, sig_data, expected_filename=expected_filename, public_key_hex=key
+        )
+    except (update_signing.SignatureVerificationError, ValueError, OSError) as exc:
+        raise UpgradeError(tr("The update's signature could not be verified.")) from exc
+
+
+def install_linux_appimage(
+    downloaded: str,
+    target: str,
+    sig_data: bytes,
+    expected_filename: str,
+    *,
+    public_key_hex: str | None = None,
+) -> bool:
+    """Replace the running AppImage *target* with the verified *downloaded* AppImage.
+
+    The new file is copied next to *target*, checked again, made executable and moved over
+    *target* in one rename, so a failure leaves the old AppImage untouched.
+    """
+    expected_sha = _verify_linux_download(downloaded, sig_data, expected_filename, public_key_hex)
+    target_dir = os.path.dirname(os.path.abspath(target))
+    if not os.access(target_dir, os.W_OK):
+        raise UpgradeError(tr("The update location is not writable."))
+    part = os.path.join(target_dir, f".{os.path.basename(target)}.update.part")
+    try:
+        shutil.copyfile(downloaded, part)
+        if update_signing.compute_file_sha256(part) != expected_sha:
+            raise UpgradeError(
+                tr("The downloaded update is corrupted or has been tampered with (checksum mismatch).")
+            )
+        os.chmod(part, 0o755)
+        os.replace(part, target)
+    except OSError as exc:
+        _remove_quietly(part)
+        raise UpgradeError(tr("The update location is not writable.")) from exc
+    except BaseException:
+        _remove_quietly(part)
+        raise
+    return True
+
+
+def _tarball_root_name(expected_filename: str) -> str:
+    suffix = ".tar.gz"
+    if not expected_filename.endswith(suffix):
+        raise UpgradeError(tr("The update archive is not valid."))
+    return expected_filename[: -len(suffix)]
+
+
+def _check_tar_members(members: list[tarfile.TarInfo], root: str) -> None:
+    """Reject archives that would write outside *root* or hold anything but files and folders."""
+    if not members:
+        raise UpgradeError(tr("The update archive is not valid."))
+    for member in members:
+        name = member.name
+        parts = [part for part in name.split("/") if part not in ("", ".")]
+        if name.startswith("/") or ".." in parts or not parts or parts[0] != root:
+            raise UpgradeError(tr("The update archive is not valid."))
+        if member.issym() or member.islnk():
+            link = member.linkname
+            joined = posixpath.join(posixpath.dirname(name), link) if member.issym() else link
+            resolved = posixpath.normpath(joined).split("/")
+            if link.startswith("/") or resolved[0] != root:
+                raise UpgradeError(tr("The update archive is not valid."))
+        elif not (member.isfile() or member.isdir()):
+            raise UpgradeError(tr("The update archive is not valid."))
+
+
+def install_linux_tarball(
+    downloaded: str,
+    install_dir: str,
+    sig_data: bytes,
+    expected_filename: str,
+    *,
+    public_key_hex: str | None = None,
+) -> bool:
+    """Replace the tarball install at *install_dir* with the verified *downloaded* tarball.
+
+    The archive is checked member by member, unpacked into a staging folder next to
+    *install_dir* and swapped in with renames; the old install is restored if the swap fails.
+    """
+    _verify_linux_download(downloaded, sig_data, expected_filename, public_key_hex)
+    root = _tarball_root_name(expected_filename)
+    install_dir = os.path.abspath(install_dir)
+    parent = os.path.dirname(install_dir)
+    if not os.access(parent, os.W_OK) or not os.access(install_dir, os.W_OK):
+        raise UpgradeError(tr("The update location is not writable."))
+    try:
+        staging = tempfile.mkdtemp(prefix=".atbcmder-update-", dir=parent)
+    except OSError as exc:
+        raise UpgradeError(tr("The update location is not writable.")) from exc
+    backup = f"{install_dir}.update-backup"
+    try:
+        try:
+            with tarfile.open(downloaded, "r:gz") as archive:
+                members = archive.getmembers()
+                _check_tar_members(members, root)
+                archive.extractall(staging, members=members, filter="data")
+        except (tarfile.TarError, OSError, EOFError) as exc:
+            raise UpgradeError(tr("The update archive is not valid.")) from exc
+        new_root = os.path.join(staging, root)
+        executable = os.path.join(new_root, LINUX_EXECUTABLE_NAME)
+        if not os.path.isfile(executable) or not os.access(executable, os.X_OK):
+            raise UpgradeError(tr("The update archive is not valid."))
+        marker = os.path.join(install_dir, INSTALL_SOURCE_FILE)
+        if os.path.isfile(marker) and not os.path.exists(os.path.join(new_root, INSTALL_SOURCE_FILE)):
+            shutil.copy2(marker, os.path.join(new_root, INSTALL_SOURCE_FILE))
+        _remove_quietly(backup)
+        try:
+            os.rename(install_dir, backup)
+        except OSError as exc:
+            raise UpgradeError(tr("The update location is not writable.")) from exc
+        try:
+            os.rename(new_root, install_dir)
+        except OSError as exc:
+            os.rename(backup, install_dir)
+            raise UpgradeError(tr("The update location is not writable.")) from exc
+        _remove_quietly(backup)
+    finally:
+        _remove_quietly(staging)
+    return True
 
 
 # ── DMG installation helper ───────────────────────────────────────────────────

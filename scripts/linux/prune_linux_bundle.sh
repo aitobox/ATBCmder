@@ -1,0 +1,86 @@
+#!/bin/bash
+# Remove files the app never reads at runtime from a Linux Nuitka bundle.
+#
+# Usage: scripts/linux/prune_linux_bundle.sh [build/linux/atbcmder.dist]
+# Env:   BUILD_WEBENGINE=1 keeps the QML/Quick libraries that QtWebEngine needs.
+#
+# A Qt library is removed only when no other library left in the bundle needs it,
+# so pruning can never break a plugin that links it.
+
+set -euo pipefail
+
+PROJECT_ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+DIST_DIR="${1:-${LINUX_BUILD_DIR:-$PROJECT_ROOT/build/linux}/atbcmder.dist}"
+if [ ! -x "$DIST_DIR/ATBCmder" ]; then
+    echo "❌ Error: $DIST_DIR is not an ATBCmder Linux bundle." >&2
+    exit 1
+fi
+
+echo "🧹 Pruning files unused at runtime from $DIST_DIR..."
+BEFORE_KB=$(du -sk "$DIST_DIR" | cut -f1)
+
+# Translation sources: drop a .po only when its compiled .mo sits beside it.
+while IFS= read -r -d '' po; do
+    if [ -f "${po%.po}.mo" ]; then
+        rm -f "$po"
+    else
+        echo "   -> Keeping $po: no compiled .mo next to it."
+    fi
+done < <(find "$DIST_DIR" -name "*.po" -type f -print0)
+find "$DIST_DIR" -name "*.pot" -type f -delete
+find "$DIST_DIR" -name ".keep_dir.txt" -delete
+
+# Video encoders and OCR libraries some wheels ship; nothing in the app loads them.
+rm -f "$DIST_DIR"/libtesseract* "$DIST_DIR"/libx265* "$DIST_DIR"/libaom* \
+      "$DIST_DIR"/libSvtAv1Enc* "$DIST_DIR"/librav1e* "$DIST_DIR"/libleptonica*
+
+# Qt modules the app does not use.
+PATTERNS=( "libQt63D*" "libQt6Designer*" "libQt6ShaderTools*" )
+if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then
+    PATTERNS+=( "libQt6Qml*" "libQt6Quick*" )
+fi
+
+needed_by_others() {
+    local lib="$1" name other
+    name=$(basename "$lib")
+    while IFS= read -r -d '' other; do
+        [ "$other" = "$lib" ] && continue
+        case "$(basename "$other")" in libQt63D*|libQt6Designer*|libQt6ShaderTools*) continue ;; esac
+        if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then
+            case "$(basename "$other")" in libQt6Qml*|libQt6Quick*) continue ;; esac
+        fi
+        if readelf -d "$other" 2>/dev/null | grep -q "NEEDED.*\[${name%%.so*}\.so"; then
+            echo "$other"
+            return 0
+        fi
+    done < <(find "$DIST_DIR" -type f \( -name "*.so" -o -name "*.so.*" -o -perm -u+x \) -print0)
+    return 1
+}
+
+if ! command -v readelf >/dev/null 2>&1; then
+    echo "   -> readelf not found: keeping all Qt libraries."
+    PATTERNS=()
+fi
+
+for pattern in "${PATTERNS[@]}"; do
+    while IFS= read -r -d '' lib; do
+        if user=$(needed_by_others "$lib"); then
+            echo "   -> Keeping $(basename "$lib"): needed by ${user#"$DIST_DIR"/}"
+        else
+            rm -f "$lib"
+        fi
+    done < <(find "$DIST_DIR" -maxdepth 3 -name "$pattern" -print0)
+done
+
+# googleapiclient ships ~600 discovery documents; the Drive VFS builds only drive v3.
+DISCOVERY_DIR="$DIST_DIR/googleapiclient/discovery_cache/documents"
+if [ -d "$DISCOVERY_DIR" ]; then
+    if [ ! -f "$DISCOVERY_DIR/drive.v3.json" ]; then
+        echo "❌ Error: drive.v3.json missing from $DISCOVERY_DIR; Google Drive would break." >&2
+        exit 1
+    fi
+    find "$DISCOVERY_DIR" -type f ! -name "drive.v3.json" -delete
+fi
+
+AFTER_KB=$(du -sk "$DIST_DIR" | cut -f1)
+echo "   -> Pruned $(( (BEFORE_KB - AFTER_KB) / 1024 )) MB ($(( BEFORE_KB / 1024 )) MB -> $(( AFTER_KB / 1024 )) MB)."

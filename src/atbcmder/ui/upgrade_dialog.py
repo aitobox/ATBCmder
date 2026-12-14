@@ -465,7 +465,7 @@ class DownloadProgressDialog(QDialog):
                 try:
                     os.remove(leftover)
                 except OSError:
-                    pass
+                    pass  # Best effort: an unverified leftover in the download folder is never run.
         box = QMessageBox(QMessageBox.Icon.Warning, tr("Update Not Verified"),
                           tr("The update could not be verified and was not installed. It may have "
                              "been tampered with. You can download it from the download page instead."),

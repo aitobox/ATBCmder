@@ -618,7 +618,8 @@ class MenusMixin:
         show_menu.addAction(self._act_flat_view)  # shared with the Commands menu
 
         act_quick = QAction(tr("&Quick View Panel"), self, checkable=True)
-        act_quick.setShortcut(QKeySequence("Meta+Q"))
+        # Meta is the Super key on Linux; Quick View takes Ctrl+Q there (see core.hotkeys).
+        act_quick.setShortcut(QKeySequence("Ctrl+Q" if sys.platform.startswith("linux") else "Meta+Q"))
         act_quick.triggered.connect(self.cmd_QuickView)
         show_menu.addAction(act_quick)
         self._add_cmd_action("cm_QuickView", act_quick)

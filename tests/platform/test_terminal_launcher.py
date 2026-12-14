@@ -621,3 +621,62 @@ def test_copy_text_to_clipboard_worker_thread_uses_pbcopy():
     fake_app.clipboard.assert_not_called()
     assert mock_run.call_args[0][0] == ["/usr/bin/pbcopy"]
     assert mock_run.call_args.kwargs["input"] == b"pwd"
+
+
+# --- Linux emulator probing (#424) ----------------------------------------------
+
+from atbcmder.platform import terminal as _terminal_mod  # noqa: E402
+
+
+def _only(*installed: str):
+    return lambda name: f"/usr/bin/{name}" if name in installed else None
+
+
+@pytest.mark.parametrize(
+    ("installed", "expected"),
+    [
+        (("xterm", "konsole"), ("konsole", ("-e",))),
+        (("gnome-terminal", "xterm"), ("gnome-terminal", ("--",))),
+        (("ptyxis", "gnome-terminal"), ("ptyxis", ("--",))),
+        (("wezterm",), ("wezterm", ("start", "--"))),
+        (("kitty",), ("kitty", ())),
+        (("xfce4-terminal",), ("xfce4-terminal", ("-x",))),
+    ],
+)
+def test_linux_terminal_probe_order(monkeypatch, installed, expected):
+    monkeypatch.delenv("TERMINAL", raising=False)
+    assert _terminal_mod.resolve_linux_terminal("", which=_only(*installed)) == expected
+
+
+def test_linux_terminal_env_var_wins(monkeypatch):
+    monkeypatch.setenv("TERMINAL", "alacritty")
+    assert _terminal_mod.resolve_linux_terminal("", which=_only("alacritty", "xterm")) == ("alacritty", ("-e",))
+
+
+def test_linux_terminal_configured_app_used_as_is():
+    assert _terminal_mod.resolve_linux_terminal("/opt/foot/bin/foot", which=_only()) == ("/opt/foot/bin/foot", ("-e",))
+    assert _terminal_mod.resolve_linux_terminal("gnome-terminal", which=_only()) == ("gnome-terminal", ("--",))
+
+
+def test_linux_no_terminal_returns_false(monkeypatch):
+    monkeypatch.delenv("TERMINAL", raising=False)
+    monkeypatch.setattr(_terminal_mod.shutil, "which", lambda name: None)
+    with patch("sys.platform", "linux"), patch("subprocess.Popen") as mock_popen:
+        assert open_terminal_and_run("ls", "/home/u", "") is False
+        assert _terminal_mod.open_linux_terminal("/home/u") is False
+    mock_popen.assert_not_called()
+
+
+def test_linux_terminal_start_failure_returns_false(monkeypatch):
+    with patch("sys.platform", "linux"), patch("subprocess.Popen", side_effect=OSError("exec format error")):
+        assert open_terminal_and_run("ls", "/home/u", "broken-term") is False
+
+
+def test_linux_gnome_terminal_runs_command_after_double_dash(monkeypatch):
+    monkeypatch.delenv("TERMINAL", raising=False)
+    monkeypatch.setattr(_terminal_mod.shutil, "which", _only("gnome-terminal"))
+    with patch("sys.platform", "linux"), patch("subprocess.Popen") as mock_popen:
+        assert open_terminal_and_run("make", "/home/u/src", "") is True
+    argv = mock_popen.call_args[0][0]
+    assert argv[:4] == ["gnome-terminal", "--", "bash", "-c"]
+    assert argv[4].startswith("cd /home/u/src && make")

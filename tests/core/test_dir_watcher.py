@@ -251,3 +251,18 @@ def test_fallback_reports_no_names(qtbot, tmp_path, monkeypatch):
 
     qtbot.waitUntil(lambda: bool(seen), timeout=VERDICT_MS)
     assert seen[0] == (str(tmp_path), None)
+
+
+def test_refused_watch_logs_once_without_keeping_the_path(tmp_path: Path, monkeypatch, caplog) -> None:
+    """Linux inotify exhaustion: addPath fails, the watcher logs once and stays usable."""
+    monkeypatch.setattr(dir_watcher, "FSEvents", None)
+    monkeypatch.setattr(dir_watcher, "_watch_limit_warned", False)
+    monkeypatch.setattr(QFileSystemWatcher, "addPath", lambda self, path: False)
+    watcher = DirWatcher()
+    first, second = tmp_path / "a", tmp_path / "b"
+    first.mkdir()
+    second.mkdir()
+    assert watcher.addPath(str(first)) is False
+    assert watcher.addPath(str(second)) is False
+    assert watcher.directories() == []
+    assert len([r for r in caplog.records if "Could not watch" in r.getMessage()]) == 1

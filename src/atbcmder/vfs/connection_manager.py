@@ -28,6 +28,7 @@ def _keyring() -> Any:
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.vfs.base_network import format_vfs_uri
+from atbcmder.vfs.keyring_support import is_no_backend_error
 from atbcmder.vfs.vfs_config import VFSConfig, coerce_connection_dict
 
 
@@ -140,6 +141,8 @@ class ConnectionManager:
         self._connections = []
         self._passwords_cache = None
         self._passwords_read_failed = False
+        # No keyring backend on this system: passwords live in memory for this session.
+        self._session_only_passwords = False
         self.load()
 
     # --- persistence ---------------------------------------------------------
@@ -277,14 +280,17 @@ class ConnectionManager:
         if not HAS_KEYRING:
             return {}
         with _keyring_lock:
-            if not force_reload and self._passwords_cache is not None:
-                return self._copy_passwords_dict(self._passwords_cache)
+            if self._session_only_passwords or (not force_reload and self._passwords_cache is not None):
+                return self._copy_passwords_dict(self._passwords_cache or {})
             try:
                 pwd_json = _keyring().get_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
                 loaded = json.loads(pwd_json) if pwd_json else {}
                 if not isinstance(loaded, dict):
                     raise ValueError("password blob is not a JSON object")
             except Exception as e:
+                if is_no_backend_error(e):
+                    self._use_session_passwords(e)
+                    return {}
                 logger.error("Failed to load VFS passwords from keyring: %s", e)
                 self._passwords_cache = None
                 self._passwords_read_failed = True
@@ -302,7 +308,7 @@ class ConnectionManager:
         """
         snapshot = self._copy_passwords_dict(pwds)
         to_persist = {k: v for k, v in snapshot.items() if v}
-        if not HAS_KEYRING:
+        if not HAS_KEYRING or self._session_only_passwords:
             self._passwords_cache = snapshot
             return
         with _keyring_lock:
@@ -317,11 +323,31 @@ class ConnectionManager:
                 if not to_persist and _is_password_missing(e):
                     self._passwords_cache = snapshot
                     return
+                if is_no_backend_error(e):
+                    self._use_session_passwords(e)
+                    self._passwords_cache = snapshot
+                    return
                 logger.error("Failed to save VFS passwords to keyring: %s", e)
                 raise CredentialStoreError(
                     safe_tr("Failed to save the password to the system keychain: %s", e)
                 ) from e
             self._passwords_cache = snapshot
+
+    @property
+    def passwords_are_session_only(self) -> bool:
+        """True when no keyring exists and saved passwords last only until the app quits."""
+        return self._session_only_passwords
+
+    def _use_session_passwords(self, exc: BaseException) -> None:
+        if not self._session_only_passwords:
+            logger.warning(
+                "No system keyring is available (%s); connection passwords are kept "
+                "in memory for this session only.", exc,
+            )
+        self._session_only_passwords = True
+        self._passwords_read_failed = False
+        if self._passwords_cache is None:
+            self._passwords_cache = {}
 
     def get_password(self, label: str) -> str:
         """Fetch password for a given connection label lazily."""
@@ -332,7 +358,7 @@ class ConnectionManager:
         with _keyring_lock:
             pwds = self._load_all_passwords()
             # Fallback to old individual keyring item if missing in JSON
-            if label not in pwds and HAS_KEYRING:
+            if label not in pwds and HAS_KEYRING and not self._session_only_passwords:
                 try:
                     old_pwd = _keyring().get_password(KEYRING_SERVICE, label)
                     if old_pwd:
@@ -373,6 +399,8 @@ class ConnectionManager:
 
     def _cleanup_legacy_keyring_items(self, *labels: str) -> None:
         """Best-effort cleanup of legacy per-connection keychain items."""
+        if self._session_only_passwords:
+            return
         for lbl in labels:
             if not lbl:
                 continue

@@ -218,9 +218,8 @@ class DiffEditor(QPlainTextEdit):
         self._side = side  # "left" or "right"
         self.setReadOnly(False)
         self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
-        font = QFont("Menlo", 11)
-        font.setStyleHint(QFont.StyleHint.Monospace)
-        self.setFont(font)
+        from .typography import monospace_font
+        self.setFont(monospace_font(11))
         self._line_formats: dict[int, QTextCharFormat] = {}
         self._inline_selections: list[QTextEdit.ExtraSelection] = []
         self._modified = False

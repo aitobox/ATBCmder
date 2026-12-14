@@ -24,6 +24,7 @@ except ImportError:
     HAS_KEYRING = False
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.vfs.keyring_support import is_no_backend_error
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +32,20 @@ KEYRING_SERVICE = "ATBCmder_VFS"
 CLOUD_TOKENS_KEY = "VFS_Cloud_Tokens_JSON"
 _cloud_tokens_lock = threading.RLock()
 _cloud_tokens_cache: Optional[dict[str, str]] = None
+# No keyring backend on this system: sign-ins live in memory for this session.
+_session_only_tokens = False
+
+
+def _use_session_tokens(exc: BaseException) -> None:
+    global _session_only_tokens, _cloud_tokens_cache
+    if not _session_only_tokens:
+        logger.warning(
+            "No system keyring is available (%s); cloud sign-ins are kept in memory "
+            "for this session only.", exc,
+        )
+    _session_only_tokens = True
+    if _cloud_tokens_cache is None:
+        _cloud_tokens_cache = {}
 
 
 def _is_password_missing(exc: BaseException) -> bool:
@@ -251,9 +266,10 @@ class CloudAuthManager:
     @classmethod
     def reset_cache(cls) -> None:
         """Reset in-memory token cache (useful for testing)."""
-        global _cloud_tokens_cache
+        global _cloud_tokens_cache, _session_only_tokens
         with _cloud_tokens_lock:
             _cloud_tokens_cache = None
+            _session_only_tokens = False
 
     @classmethod
     def _load_all_tokens(cls, force_reload: bool = False) -> dict[str, str]:
@@ -261,14 +277,17 @@ class CloudAuthManager:
         if not HAS_KEYRING:
             return {}
         with _cloud_tokens_lock:
-            if not force_reload and _cloud_tokens_cache is not None:
-                return dict(_cloud_tokens_cache)
+            if _session_only_tokens or (not force_reload and _cloud_tokens_cache is not None):
+                return dict(_cloud_tokens_cache or {})
             try:
                 raw_json = keyring.get_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
                 loaded = json.loads(raw_json) if raw_json else {}
                 if not isinstance(loaded, dict):
                     raise ValueError("token blob is not a JSON object")
             except Exception as ex:
+                if is_no_backend_error(ex):
+                    _use_session_tokens(ex)
+                    return {}
                 # Leave the cache unloaded so _save_all_tokens refuses to
                 # overwrite the real blob with this empty placeholder.
                 logger.error("Failed to load VFS cloud tokens from keyring: %s", ex)
@@ -287,7 +306,7 @@ class CloudAuthManager:
         global _cloud_tokens_cache
         snapshot = dict(tokens)
         to_persist = {k: v for k, v in snapshot.items() if v}
-        if not HAS_KEYRING:
+        if not HAS_KEYRING or _session_only_tokens:
             with _cloud_tokens_lock:
                 _cloud_tokens_cache = snapshot
             return
@@ -298,14 +317,19 @@ class CloudAuthManager:
                     "so they were not changed to avoid erasing them. "
                     "Unlock the keychain or allow access, then try again."
                 ))
-            if not to_persist:
-                try:
-                    keyring.delete_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
-                except Exception as ex:
-                    if not _is_password_missing(ex):
-                        raise
-            else:
-                keyring.set_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY, json.dumps(to_persist))
+            try:
+                if not to_persist:
+                    try:
+                        keyring.delete_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
+                    except Exception as ex:
+                        if not _is_password_missing(ex):
+                            raise
+                else:
+                    keyring.set_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY, json.dumps(to_persist))
+            except Exception as ex:
+                if not is_no_backend_error(ex):
+                    raise
+                _use_session_tokens(ex)
             _cloud_tokens_cache = snapshot
 
     def save_tokens(self, provider: str, account_id: str, refresh_token: str) -> None:
@@ -350,6 +374,8 @@ class CloudAuthManager:
 
             if legacy_key in tokens:
                 return tokens[legacy_key]
+            if _session_only_tokens:
+                return None
 
             # Probe legacy individual keyring item
             try:
@@ -400,6 +426,8 @@ class CloudAuthManager:
                 except Exception as ex:
                     logger.error("Failed to update cloud tokens in keyring: %s", ex)
                     return
+            if _session_only_tokens:
+                return
             # Also clear legacy individual key if it was present
             try:
                 keyring.delete_password(KEYRING_SERVICE, legacy_key)

@@ -46,8 +46,9 @@ def _resolve_language(cfg: Config) -> str | None:
 def _initialize_configuration() -> Config:
     ensure_config_directory()
     cfg_file = config_file_path()
+    fresh_install = not cfg_file.exists()
 
-    if not cfg_file.exists():
+    if fresh_install:
         try:
             import importlib.resources
             import shutil
@@ -60,7 +61,11 @@ def _initialize_configuration() -> Config:
             print(f"Failed to copy default config: {e}")
 
     cfg = Config()
-    if not cfg_file.exists():
+    from .platform.linux_defaults import apply_linux_config_defaults, is_linux_platform
+    if fresh_install and is_linux_platform():
+        apply_linux_config_defaults(cfg)
+        cfg.save()
+    elif not cfg_file.exists():
         cfg.save()
     return cfg
 
@@ -89,6 +94,10 @@ def _initialize_favtab_config() -> None:
             cfg.save()
         else:
             # New install
+            from .platform.linux_defaults import is_linux_platform, write_linux_favtab
+            if is_linux_platform():
+                write_linux_favtab(favtab_file)
+                return
             try:
                 ref = importlib.resources.files("atbcmder.resources").joinpath("default_favtab.xml")
                 with importlib.resources.as_file(ref) as path:
@@ -120,6 +129,11 @@ def _initialize_hotlist_config() -> None:
             cfg.save()
         else:
             # New install
+            from .platform.linux_defaults import is_linux_platform, write_linux_hotlist
+            if is_linux_platform():
+                write_linux_hotlist(hotlist_file)
+                HotlistConfig()
+                return
             try:
                 ref = importlib.resources.files("atbcmder.resources").joinpath("default_hotlist.xml")
                 with importlib.resources.as_file(ref) as path:
@@ -266,6 +280,9 @@ def main() -> None:
         from .ui.universal_viewer.epub_scheme import register_epub_url_scheme
         register_epub_url_scheme(force=True)
 
+    if sys.platform.startswith("linux") and "QT_QPA_PLATFORM" not in os.environ:
+        # Prefer native Wayland and fall back to X11 (XWayland or a plain X session).
+        os.environ["QT_QPA_PLATFORM"] = "wayland;xcb"
     app = QApplication(sys.argv)
     from .utils.qmessagebox_patch import apply_native_dialog_style
     apply_native_dialog_style(app)

@@ -282,9 +282,11 @@ def _tarball(path: Path, build) -> Path:
 def _good_tarball(archive: tarfile.TarFile) -> None:
     _add(archive, ROOT, type=tarfile.DIRTYPE, mode=0o755)
     _add(archive, f"{ROOT}/ATBCmder", b"#!/bin/sh\necho new\n", mode=0o755)
-    _add(archive, f"{ROOT}/atbcmder", type=tarfile.DIRTYPE, mode=0o755)
-    _add(archive, f"{ROOT}/atbcmder/data.txt", b"new data")
-    _add(archive, f"{ROOT}/link", type=tarfile.SYMTYPE, linkname="atbcmder/data.txt")
+    # "data" rather than "atbcmder": macOS test runners use a case-insensitive file system,
+    # where an "atbcmder" folder would collide with the "ATBCmder" executable.
+    _add(archive, f"{ROOT}/data", type=tarfile.DIRTYPE, mode=0o755)
+    _add(archive, f"{ROOT}/data/data.txt", b"new data")
+    _add(archive, f"{ROOT}/link", type=tarfile.SYMTYPE, linkname="data/data.txt")
 
 
 @pytest.fixture
@@ -304,7 +306,7 @@ def test_install_tarball_swaps_in_new_tree(tarball_install):
     archive = _tarball(downloads / TARBALL, _good_tarball)
     sig = _sign(private_key, archive, TARBALL)
     assert um.install_linux_tarball(str(archive), str(install_dir), sig, TARBALL, public_key_hex=public)
-    assert (install_dir / "atbcmder" / "data.txt").read_text() == "new data"
+    assert (install_dir / "data" / "data.txt").read_text() == "new data"
     assert os.access(install_dir / "ATBCmder", os.X_OK)
     assert (install_dir / "install_source").read_text() == "tarball\n"
     assert sorted(p.name for p in install_dir.parent.iterdir()) == ["atbcmder"]
@@ -320,7 +322,7 @@ def test_install_tarball_swaps_in_new_tree(tarball_install):
         lambda a: (_good_tarball(a), _add(a, f"{ROOT}/abs", type=tarfile.SYMTYPE, linkname="/etc/passwd")),
         lambda a: (_good_tarball(a), _add(a, f"{ROOT}/hard", type=tarfile.LNKTYPE, linkname="etc/passwd")),
         lambda a: (_good_tarball(a), _add(a, f"{ROOT}/dev", type=tarfile.CHRTYPE)),
-        lambda a: _add(a, f"{ROOT}/atbcmder/data.txt", b"no executable"),
+        lambda a: _add(a, f"{ROOT}/data/data.txt", b"no executable"),
     ],
     ids=["absolute", "dotdot", "second-root", "symlink-escape", "symlink-absolute", "hardlink-escape",
          "device", "no-executable"],

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from unittest.mock import patch
 
 import pytest
@@ -141,7 +142,8 @@ def test_verification_failure_warns_and_offers_download_page(qapp, linux, tmp_pa
             patch.object(QMessageBox, "clickedButton", lambda box: shown["clicked"]), \
             patch("atbcmder.ui.upgrade_dialog.QDesktopServices.openUrl") as open_url:
         dlg.on_verification_failed("The update's signature could not be verified.")
-    assert shown["title"] == "Update Not Verified"
+    # Qt ignores a message box's window title on macOS, where these tests also run.
+    assert shown["title"] == ("" if sys.platform == "darwin" else "Update Not Verified")
     assert "tampered" in shown["text"]
     assert open_url.called is open_page
     assert not download.exists() and not (tmp_path / (APPIMAGE + ".sig")).exists()

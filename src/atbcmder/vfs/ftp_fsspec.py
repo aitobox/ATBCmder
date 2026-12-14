@@ -58,7 +58,7 @@ def _closed_by_server(ftp: ftplib.FTP, exc: Optional[BaseException] = None) -> b
 class ATBFTPFileSystem(FTPFileSystem):
     """``FTPFileSystem`` that never sends ``REST`` to a server that does not support it."""
 
-    # None until probed; per instance, since fsspec caches one instance per server.
+    # None until probed; per instance, since VFSManager keeps one instance per server.
     _rest_supported: Optional[bool] = None
     # Nesting depth of _with_reconnect: only the outermost operation reconnects and retries.
     # Changed only while holding _lock, so it counts the lock holder's operations alone.
@@ -351,7 +351,7 @@ class ATBFTPFile(FTPFile):
                 # Stop the transfer; we have this block.
                 self.fs.ftp.abort()
                 self.fs.ftp.getmultiline()
-            except (ftplib.Error, OSError):
+            except (ftplib.Error, OSError, EOFError):  # EOFError: the server hung up on ABOR
                 self.fs._reset_connection()
         except ftplib.Error:
             raise

@@ -205,6 +205,8 @@ class _Handler(socketserver.StreamRequestHandler):
                 conn.sendall("".join(lines).encode("latin-1"))
                 self._close_data(conn)
                 self._reply("226 Listing complete")
+            elif cmd == "ABOR" and srv.hang_up_on_abort:
+                return  # some servers close the control connection instead of answering ABOR
             elif cmd == "DELE":
                 self._reply("250 Deleted" if srv.files.pop(arg, None) is not None else "550 No such file")
             else:
@@ -224,6 +226,7 @@ class MiniFTPServer:
         self.protected: list[str] = []  # transfer verbs whose data channel was TLS
         self.drop_next_reply: str | None = None
         self.drop_mid_transfer = False
+        self.hang_up_on_abort = False
         self.reject_logins = False
         self.max_sessions = 0  # refuse logins beyond this many connections; 0 = no limit
         self.retr_gate: threading.Event | None = None  # set by hold_retr()
@@ -343,6 +346,18 @@ def test_cat_file_without_rest(no_rest: MiniFTPServer) -> None:
     assert fs.cat_file("/a.bin") == PAYLOAD
     assert fs.cat_file("/a.bin", start=1000) == PAYLOAD[1000:]
     assert "REST 0" not in no_rest.commands
+
+
+def test_partial_read_survives_server_hanging_up_on_abort(no_rest: MiniFTPServer) -> None:
+    """The first block of a larger file ends with ABOR; a server that hangs up then must not fail the read."""
+    no_rest.files["/a.bin"] = PAYLOAD
+    no_rest.hang_up_on_abort = True
+    fs = _fs(no_rest)
+    with fs.open("/a.bin", "rb") as f:
+        assert f.read(1000) == PAYLOAD[:1000]
+    assert len(no_rest.sent("RETR")) == 1  # the block was kept, not fetched again
+    no_rest.hang_up_on_abort = False
+    assert [e["name"] for e in fs.ls("/")] == ["/a.bin"]  # and the connection was replaced
 
 
 def test_superfluous_rest_reply_counts_as_unsupported() -> None:

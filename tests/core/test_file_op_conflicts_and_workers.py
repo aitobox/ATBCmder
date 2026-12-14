@@ -1,6 +1,8 @@
 """Regression tests for Batch 3 core file operations, verification, IO engine, trash, and utils (P1)."""
 from __future__ import annotations
 
+import errno
+
 import hashlib
 import os
 import stat
@@ -203,7 +205,7 @@ def test_p1_11_delete_worker_cancel_on_last_no_trash_prompt_reports_cancelled(
     target = tmp_path / "victim.txt"
     target.write_text("keep", encoding="utf-8")
 
-    monkeypatch.setattr("atbcmder.platform.macos.send_to_trash", lambda _p: (_ for _ in ()).throw(OSError(45, "ENOTSUP")))
+    monkeypatch.setattr("atbcmder.platform.macos.send_to_trash", lambda _p: (_ for _ in ()).throw(OSError(errno.ENOTSUP, "ENOTSUP")))
 
     worker = DeleteWorker([str(target)], use_trash=True)
     prompted = threading.Event()

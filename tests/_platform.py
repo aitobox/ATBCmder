@@ -27,3 +27,14 @@ def pretend_platform(monkeypatch: pytest.MonkeyPatch, name: str) -> None:
         return _REAL_FEATURE_AVAILABLE(feature, platform_name=name, **kwargs)
 
     monkeypatch.setattr(capabilities, "feature_available", _feature_available)
+
+
+def macos_only(reason: str) -> pytest.MarkDecorator:
+    """Skip a test off macOS because it needs *reason* (a macOS framework, tool or path)."""
+    return pytest.mark.skipif(not _is_macos(), reason=f"macOS-only: {reason}")
+
+
+def _is_macos() -> bool:
+    import sys
+
+    return sys.platform == "darwin"

@@ -1707,7 +1707,7 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
     if platform.system() == "Darwin":
         # --- Primary: NSFileManager NSURL volume resource keys (purgeable-aware) ---
         try:
-            import Foundation  # PyObjC – available in the ATBCmder conda env
+            import Foundation  # pyright: ignore[reportMissingImports]  # PyObjC, macOS only
 
             url = Foundation.NSURL.fileURLWithPath_(path)
             keys = [

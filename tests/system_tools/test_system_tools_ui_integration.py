@@ -12,6 +12,7 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AppInfo, AppRemnant, CleanCategory, CleanResult, UninstallPreview
 from atbcmder.ui.system_tools.clean_panel import CleanPanel
 from atbcmder.ui.system_tools.uninstall_panel import UninstallPanel
+from tests._platform import macos_only
 
 
 def test_retranslate_keeps_explicitly_deselected_cleanup_category(qapp, tmp_path: Path) -> None:
@@ -40,6 +41,7 @@ def test_clean_result_keeps_per_path_outcomes_and_estimate_kind() -> None:
     assert retained.get("bytes_kind") == "allocated_removed_estimate"
 
 
+@macos_only("uninstalls a .app from /Applications")
 def test_sandbox_trash_rejects_application_replaced_since_preview(qapp, bridge_binary: Path, tmp_path: Path, monkeypatch) -> None:
     app = tmp_path / "Applications/Audit.app"
     (app / "Contents").mkdir(parents=True)

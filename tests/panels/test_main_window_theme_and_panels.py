@@ -785,7 +785,7 @@ def test_p1_142_distinct_icons_and_valid_svgs(qtbot, tmp_path: Path) -> None:
     assert fg_menu is not None
     by_text = {a.text(): a for a in _collect_menu_actions(fg_menu) if a.text()}
     open_act = next(a for t, a in by_text.items() if t.startswith("Open") and "With" not in t and "Terminal" not in t)
-    reveal_act = by_text[next(t for t in by_text if "Reveal" in t)]
+    reveal_act = by_text[next(t for t in by_text if "Reveal" in t or "File Manager" in t)]
     props_act = by_text[next(t for t in by_text if "Properties" in t)]
     menu_payloads = {_icon_bytes(open_act.icon()), _icon_bytes(reveal_act.icon()), _icon_bytes(props_act.icon())}
     assert len(menu_payloads) == 3

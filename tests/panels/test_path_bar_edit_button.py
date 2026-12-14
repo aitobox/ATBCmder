@@ -441,7 +441,7 @@ def test_cm_edit_path_command_registration_tooltip_and_mainwindow_dispatch(qtbot
     tip = get_tooltip_data("cm_EditPath")
     assert tip is not None
     assert tip.title == "Enter Full Path and Go"
-    assert tip.shortcut == "⌘⇧G"
+    assert tip.shortcut == ("⌘⇧G" if sys.platform == "darwin" else "Ctrl+Shift+G")
     assert "cm_EditPath" in win._cmd_actions
 
     # Left panel active

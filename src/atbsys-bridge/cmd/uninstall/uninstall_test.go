@@ -70,6 +70,7 @@ func TestReadAppBundleAndList(t *testing.T) {
 }
 
 func TestSearchRemnantsAndPreview(t *testing.T) {
+	skipUnlessMacOS(t)
 	tempHome := t.TempDir()
 	appDirs := []string{t.TempDir()}
 
@@ -119,6 +120,7 @@ func TestSearchRemnantsAndPreview(t *testing.T) {
 }
 
 func TestExecuteUninstallRemnantsOnly(t *testing.T) {
+	skipUnlessMacOS(t)
 	tempHome := t.TempDir()
 	appDirs := []string{t.TempDir()}
 
@@ -157,6 +159,7 @@ func TestExecuteUninstallRemnantsOnly(t *testing.T) {
 }
 
 func TestExecuteUninstallFull(t *testing.T) {
+	skipUnlessMacOS(t)
 	tempHome := t.TempDir()
 	appDirs := []string{t.TempDir()}
 

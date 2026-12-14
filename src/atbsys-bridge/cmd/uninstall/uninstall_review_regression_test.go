@@ -11,6 +11,7 @@ import (
 )
 
 func TestReviewUninstallInventoryDepthLimitPreservesSharedData(t *testing.T) {
+	skipUnlessMacOS(t)
 	home, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
@@ -55,6 +56,7 @@ func TestReviewUninstallInventoryDepthLimitPreservesSharedData(t *testing.T) {
 }
 
 func TestReviewUninstallPlanBindsRemnantPathToSnapshot(t *testing.T) {
+	skipUnlessMacOS(t)
 	home, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil { t.Fatal(err) }
 	app := filepath.Join(home, "Applications/Audit.app")
@@ -86,6 +88,7 @@ func TestReviewUninstallPlanBindsRemnantPathToSnapshot(t *testing.T) {
 }
 
 func TestReviewUninstallPlanRemovesReviewedCacheAfterTrash(t *testing.T) {
+	skipUnlessMacOS(t)
 	home, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil { t.Fatal(err) }
 	apps := filepath.Join(home, "Applications")

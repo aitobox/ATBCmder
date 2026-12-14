@@ -1,5 +1,6 @@
 import pytest
 from atbcmder.ui.tooltip_registry import get_tooltip_data, TooltipData, TOOLTIP_DEFINITIONS
+from tests._platform import macos_only
 
 
 def test_registry_contains_fkeys():
@@ -70,6 +71,7 @@ def test_tooltip_definitions_dict() -> None:
     assert len(TOOLTIP_DEFINITIONS) > 0
 
 
+@macos_only("shortcut glyphs such as ⌘ and ⇧")
 def test_registry_contains_new_core_commands():
     new_cmds = [
         ("cm_Exchange", "Exchange Panels", "⌘U"),
@@ -106,6 +108,7 @@ def test_tooltip_aliases():
     assert get_tooltip_data("cm_RenameOnly") == get_tooltip_data("cm_Rename")
 
 
+@macos_only("shortcut glyphs such as ⌘ and ⇧")
 def test_tooltip_dynamic_fallback():
     from atbcmder.core.cmd_registry import get_registry
     from atbcmder.core.hotkeys import HotkeyManager
@@ -132,6 +135,7 @@ def test_tooltip_dynamic_fallback():
         HotkeyManager._reset_instance()
 
 
+@macos_only("shortcut glyphs such as ⌘ and ⇧")
 def test_format_badge_shortcut():
     from atbcmder.ui.tooltip_registry import format_badge_shortcut
 

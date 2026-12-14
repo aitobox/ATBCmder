@@ -19,6 +19,7 @@ import pytest
 from atbcmder.core import dir_watcher, fs_model
 from atbcmder.core.config import Config
 from atbcmder.core.fs_model import FileEntry, FileSystemModel
+from tests._platform import macos_only
 
 # Long enough for late events from the setup to arrive and their refresh to run.
 SETTLE_MS = 800
@@ -119,6 +120,7 @@ OTHER_PROGRAM = {
 }
 
 
+@macos_only("FSEvents names the changed children, so no full re-read is needed")
 @pytest.mark.parametrize("change", OTHER_PROGRAM)
 def test_change_by_another_program_updates_only_that_entry(qtbot, watched, change):
     before = _listing(watched.model)
@@ -130,6 +132,7 @@ def test_change_by_another_program_updates_only_that_entry(qtbot, watched, chang
     assert _names(watched.model) == _reread_order(qtbot, watched.folder)
 
 
+@macos_only("FSEvents names the changed children, so no full re-read is needed")
 def test_burst_of_changes_by_another_program(qtbot, watched):
     script = "touch n1 n2 n3 && rm a.txt && mv b.txt b2.txt && printf zz >> c.txt"
 

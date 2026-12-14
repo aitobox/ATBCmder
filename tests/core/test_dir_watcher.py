@@ -14,6 +14,7 @@ from PySide6.QtCore import QFileSystemWatcher
 from atbcmder.core import dir_watcher
 from atbcmder.core.dir_watcher import DirWatcher
 from atbcmder.core.fs_model import FileSystemModel
+from tests._platform import macos_only
 
 # Lets a new watch go live before the test changes the folder.
 SETTLE_MS = 200
@@ -95,6 +96,7 @@ def test_reports_what_qfilesystemwatcher_reports(qtbot, settled, case):
 # QFileSystemWatcher reports only the deletion of a watched folder, so a panel whose
 # folder was moved away keeps listing a path that no longer exists. DirWatcher reports
 # the move too, and the panel handles it as it handles a deleted folder.
+@macos_only("Qt's inotify watcher does not report a watched folder being moved")
 @pytest.mark.parametrize("case", MOVES)
 def test_reports_the_folder_moving_away(qtbot, settled, case):
     folder, _ = settled[case]
@@ -226,6 +228,7 @@ def test_names_keep_the_spelling_fsevents_reports() -> None:
     assert _changed_children(root, [raw], [0x100]) == (True, frozenset({decomposed}))
 
 
+@macos_only("FSEvents names the changed children")
 def test_reports_the_changed_names(qtbot, tmp_path):
     watcher = DirWatcher()
     seen: list[tuple[str, frozenset[str] | None]] = []

@@ -3,6 +3,7 @@ from atbcmder.core.i18n import change_language
 from atbcmder.ui.middle_toolbar import MiddleToolBar
 from atbcmder.ui.breadcrumb_bar import MacBreadcrumbBar, SegmentButton, DriveButton
 from atbcmder.ui.main_window import MainWindow
+from tests._platform import macos_only
 
 
 @pytest.fixture(autouse=True)
@@ -47,6 +48,7 @@ def test_breadcrumb_bar_rich_tooltips(qapp):
     assert d_btn._rich_tooltip_data.title == "Mounted Volume"
 
 
+@macos_only("shortcut glyphs such as ⌘ and ⇧")
 def test_main_toolbar_rich_tooltips(qapp, monkeypatch):
     monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
     win = MainWindow()
@@ -82,6 +84,7 @@ def test_main_toolbar_rich_tooltips(qapp, monkeypatch):
     win.close()
 
 
+@macos_only("shortcut glyphs such as ⌘ and ⇧")
 def test_main_toolbar_dynamic_fallback(qapp, monkeypatch):
     monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
     from atbcmder.core.toolbar_manager import ToolbarItem

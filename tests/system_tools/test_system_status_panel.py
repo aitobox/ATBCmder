@@ -15,6 +15,7 @@ from atbcmder.core.atbsys.schemas import (
 )
 from atbcmder.ui.main_window import MainWindow
 from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+from tests._platform import macos_only
 
 
 
@@ -616,6 +617,7 @@ def test_sandbox_apps_section_has_context_menu_handler(qapp, monkeypatch):
     panel.close()
 
 
+@macos_only("Reveal in Finder and Activity Monitor actions")
 def test_sandbox_proc_context_menu_gui_vs_cli_and_empty_bundle(qapp, monkeypatch):
     """Verify sandbox Top Processes context menu distinguishes GUI apps from CLI/helper PIDs without SIGTERM/SIGKILL."""
     from atbcmder.core.atbsys.bridge import AtbSysBridge

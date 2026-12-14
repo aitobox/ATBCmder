@@ -471,6 +471,7 @@ def test_parse_path_segments_cross_platform():
 
 def test_breadcrumb_segment_context_menu(qtbot, monkeypatch):
     """Verify right-click context menu on segment button: Copy Path, Open in New Tab, Terminal, Finder."""
+    monkeypatch.setattr("sys.platform", "darwin")  # the Finder label is macOS-only
     from atbcmder.ui.breadcrumb_bar import SegmentButton, MacBreadcrumbBar
     from PySide6.QtGui import QAction
 

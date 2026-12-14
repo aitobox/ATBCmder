@@ -748,7 +748,11 @@ class MenusMixin:
         self._add_cmd_action("cm_NetworkConnect", act_net_connect)
 
         act_manage_conn = QAction(tr("&Manage Connections..."), self)
-        act_manage_conn.setToolTip(tr("Connection Manager.\n\nAdd, edit, delete and connect to saved FTP/SFTP/Samba connections."))
+        from atbcmder.platform.capabilities import feature_available
+        if feature_available("smb_mount"):
+            act_manage_conn.setToolTip(tr("Connection Manager.\n\nAdd, edit, delete and connect to saved FTP/SFTP/Samba connections."))
+        else:
+            act_manage_conn.setToolTip(tr("Connection Manager.\n\nAdd, edit, delete and connect to saved FTP/SFTP/WebDAV connections."))
         act_manage_conn.triggered.connect(self.cmd_ManageConnections)
         network_menu.addAction(act_manage_conn)
         self._add_cmd_action("cm_ManageConnections", act_manage_conn)
@@ -903,17 +907,20 @@ class MenusMixin:
         self.tools_menu.addAction(act_recent_changes)
         self._add_cmd_action("cm_RecentChanges", act_recent_changes)
 
-        act_clean_system = QAction(tr("Clean System..."), self)
-        act_clean_system.setShortcut(QKeySequence("Ctrl+Shift+C"))
-        act_clean_system.triggered.connect(self.cmd_CleanSystem)
-        self.tools_menu.addAction(act_clean_system)
-        self._add_cmd_action("cm_CleanSystem", act_clean_system)
+        from atbcmder.platform.capabilities import feature_available
+        if feature_available("system_clean"):
+            act_clean_system = QAction(tr("Clean System..."), self)
+            act_clean_system.setShortcut(QKeySequence("Ctrl+Shift+C"))
+            act_clean_system.triggered.connect(self.cmd_CleanSystem)
+            self.tools_menu.addAction(act_clean_system)
+            self._add_cmd_action("cm_CleanSystem", act_clean_system)
 
-        act_uninstall_app = QAction(tr("Uninstall App..."), self)
-        act_uninstall_app.setShortcut(QKeySequence("Ctrl+Shift+U"))
-        act_uninstall_app.triggered.connect(self.cmd_UninstallApp)
-        self.tools_menu.addAction(act_uninstall_app)
-        self._add_cmd_action("cm_UninstallApp", act_uninstall_app)
+        if feature_available("app_uninstall"):
+            act_uninstall_app = QAction(tr("Uninstall App..."), self)
+            act_uninstall_app.setShortcut(QKeySequence("Ctrl+Shift+U"))
+            act_uninstall_app.triggered.connect(self.cmd_UninstallApp)
+            self.tools_menu.addAction(act_uninstall_app)
+            self._add_cmd_action("cm_UninstallApp", act_uninstall_app)
         return self.tools_menu
 
     def _build_config_menu(self, menubar: QMenuBar) -> QMenu:
@@ -975,11 +982,13 @@ class MenusMixin:
         self._add_cmd_action("cm_OpenConfigDirectory", act_open_config_dir)
         config_menu.addSeparator()
 
-        act_permission = QAction(tr("Grant Filesystem Access"), self)
-        act_permission.triggered.connect(self.cmd_GrantFilesystemAccess)
-        config_menu.addAction(act_permission)
-        self._add_cmd_action("cm_GrantFilesystemAccess", act_permission)
-        config_menu.addSeparator()
+        from atbcmder.platform.capabilities import feature_available
+        if feature_available("app_sandbox"):
+            act_permission = QAction(tr("Grant Filesystem Access"), self)
+            act_permission.triggered.connect(self.cmd_GrantFilesystemAccess)
+            config_menu.addAction(act_permission)
+            self._add_cmd_action("cm_GrantFilesystemAccess", act_permission)
+            config_menu.addSeparator()
 
         # Keep a visible Preferences entry inside the Configuration menu (NoRole);
         # on macOS, Qt moves any PreferencesRole action out of its QMenu into the
@@ -1207,7 +1216,11 @@ class MenusMixin:
 
     def _reveal_in_finder(self, selected_paths: list[str]) -> None:
         """Reveal the selected paths in macOS Finder."""
-        if sys.platform != "darwin" or not selected_paths:
+        if not selected_paths:
+            return
+        if sys.platform != "darwin":
+            from atbcmder.platform.file_manager import reveal_paths_in_file_manager
+            reveal_paths_in_file_manager(selected_paths)
             return
 
         import logging

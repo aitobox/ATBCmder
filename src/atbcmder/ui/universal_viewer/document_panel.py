@@ -41,7 +41,9 @@ from .iwork_quicklook import (
     cleanup_temp_dir,
     extract_iwork_preview,
     is_qlmanage_available,
+    missing_iwork_preview_message,
 )
+from atbcmder.platform.capabilities import feature_available
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
@@ -702,7 +704,7 @@ class DocumentPanel(BaseViewerPanel):
         self._populate_outline([])
 
         ext = os.path.splitext(filepath)[1].lower()
-        self.quicklook_btn.setVisible(ext == ".docx" and is_qlmanage_available())
+        self.quicklook_btn.setVisible(ext == ".docx" and feature_available("quicklook") and is_qlmanage_available())
 
         if ext == ".pages":
             self._load_pages(filepath)
@@ -768,7 +770,7 @@ class DocumentPanel(BaseViewerPanel):
         result = extract_iwork_preview(filepath)
         if result is None:
             self._show_error(
-                tr("No embedded QuickLook preview found in this Pages document.")
+                missing_iwork_preview_message(tr("No embedded QuickLook preview found in this Pages document."))
             )
             self._render_pages([], 0)
             return

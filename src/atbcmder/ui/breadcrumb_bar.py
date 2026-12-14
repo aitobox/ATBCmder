@@ -134,7 +134,8 @@ def _reveal_in_finder(path: str) -> None:
         elif sys.platform == "win32":
             _start_detached("explorer", [f"/select,{os.path.normpath(path)}"])
         else:
-            _start_detached("xdg-open", [path if os.path.isdir(path) else os.path.dirname(path)])
+            from atbcmder.platform.file_manager import reveal_path_in_file_manager
+            reveal_path_in_file_manager(path)
     except Exception as e:
         logging.getLogger(__name__).error(f"Failed to reveal {path} in file manager: {e}")
 
@@ -284,8 +285,9 @@ class SegmentButton(QToolButton):
         act_terminal.triggered.connect(lambda checked=False: _open_terminal(self.full_path))
         menu.addAction(act_terminal)
 
-        # 4. Reveal in Finder
-        act_reveal = QAction(tr("Reveal in Finder"), menu)
+        # 4. Reveal in Finder ("Show in File Manager" on Linux)
+        from atbcmder.platform.file_manager import reveal_in_file_manager_label
+        act_reveal = QAction(reveal_in_file_manager_label(), menu)
         act_reveal.triggered.connect(lambda checked=False: _reveal_in_finder(self.full_path))
         menu.addAction(act_reveal)
 

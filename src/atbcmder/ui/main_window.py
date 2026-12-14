@@ -1861,9 +1861,10 @@ class MainWindow(
             act_props.triggered.connect(self.cmd_FileProperties)
             menu.addAction(act_props)
 
-            if sys.platform == "darwin":
+            if sys.platform == "darwin" or sys.platform.startswith("linux"):
+                from ..platform.file_manager import reveal_in_file_manager_label
                 menu.addSeparator()
-                act_reveal = QAction(get_action_icon(None, "reveal-finder"), tr("Reveal in Finder"), menu)
+                act_reveal = QAction(get_action_icon(None, "reveal-finder"), reveal_in_file_manager_label(), menu)
                 act_reveal.triggered.connect(
                     lambda checked=False, paths=selected_paths: self._reveal_in_finder(paths)
                 )

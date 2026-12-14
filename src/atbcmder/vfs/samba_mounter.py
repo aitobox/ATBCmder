@@ -88,6 +88,13 @@ class SambaMounter(BaseNetworkVFS):
         if self.is_connected:
             return True
 
+        from atbcmder.platform.capabilities import feature_available
+        if not feature_available("smb_mount"):
+            # mount_smbfs exists only on macOS; Linux v1 has no SMB mounting.
+            from atbcmder.core.i18n import tr
+            self.last_error = tr("Samba connections are not available on Linux yet.")
+            return False
+
         share = urllib.parse.quote(self._share) if self._share else ""
         if not share:
             from atbcmder.core.i18n import tr

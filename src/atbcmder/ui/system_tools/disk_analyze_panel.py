@@ -455,7 +455,10 @@ class DiskAnalyzePanel(QDialog):
 
         actions_layout.addStretch(1)
 
-        self.btn_reveal_finder = remember_translation(QPushButton(tr("Reveal in Finder"), bottom_frame), 'Reveal in Finder')
+        from atbcmder.platform.file_manager import reveal_in_file_manager_label, reveal_in_file_manager_msgid
+        self.btn_reveal_finder = remember_translation(
+            QPushButton(reveal_in_file_manager_label(), bottom_frame), reveal_in_file_manager_msgid()
+        )
         self.btn_reveal_finder.clicked.connect(self._on_reveal_finder)
         actions_layout.addWidget(self.btn_reveal_finder)
 
@@ -852,7 +855,8 @@ class DiskAnalyzePanel(QDialog):
             elif sys.platform == "win32":
                 subprocess.Popen(["explorer", f"/select,{os.path.normpath(target)}"])
             else:
-                subprocess.Popen(["xdg-open", os.path.dirname(target) if os.path.isfile(target) else target])
+                from atbcmder.platform.file_manager import reveal_path_in_file_manager
+                reveal_path_in_file_manager(target)
         except Exception as exc:
             logger.error("Failed to reveal %s: %s", target, exc)
 

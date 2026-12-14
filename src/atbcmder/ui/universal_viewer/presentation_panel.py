@@ -38,7 +38,9 @@ from .iwork_quicklook import (
     cleanup_temp_dir,
     extract_iwork_preview,
     is_qlmanage_available,
+    missing_iwork_preview_message,
 )
+from atbcmder.platform.capabilities import feature_available
 from .office_odf import (
     PptxChartData,
     extract_pptx_charts_and_smartart,
@@ -1127,7 +1129,7 @@ class PresentationPanel(BaseViewerPanel):
         self.browser.clear()
 
         ext = os.path.splitext(filepath)[1].lower()
-        self.quicklook_btn.setVisible(ext == ".pptx" and is_qlmanage_available())
+        self.quicklook_btn.setVisible(ext == ".pptx" and feature_available("quicklook") and is_qlmanage_available())
 
         if ext == ".key":
             self._load_keynote(filepath)
@@ -1195,7 +1197,7 @@ class PresentationPanel(BaseViewerPanel):
 
         result = extract_iwork_preview(filepath)
         if result is None:
-            self._show_error(tr("No embedded QuickLook preview found in this Keynote presentation."))
+            self._show_error(missing_iwork_preview_message(tr("No embedded QuickLook preview found in this Keynote presentation.")))
             self._update_footer_state(0)
             return
 

@@ -66,8 +66,9 @@ def get_chapters() -> list[Chapter]:
 def get_tutorial_steps() -> list[TutorialStep]:
     """Return the ordered list of all onboarding tutorial steps."""
     is_mac = sys.platform == "darwin"
+    is_linux = sys.platform.startswith("linux")
 
-    return [
+    steps = [
         # Chapter 1: Dual-Panel Basics
         TutorialStep(
             id="dual_panel_intro",
@@ -538,6 +539,14 @@ def get_tutorial_steps() -> list[TutorialStep]:
                 else tr(
                     "Explore more features: File Archiving (File → Pack Files...), "
                     "Full-Text Search (Commands → Search... or Alt+F7), Folder Sync (Commands → Synchronize dirs...), "
+                    "Remote & Cloud Drives (Network → Manage Connections... for FTP/SFTP/WebDAV/Google Drive/Dropbox), "
+                    "and Custom Columns (Configuration → Preferences...). "
+                    'Visit <a href="https://cmder.aitobox.com">cmder.aitobox.com</a> for guides.'
+                )
+                if is_linux
+                else tr(
+                    "Explore more features: File Archiving (File → Pack Files...), "
+                    "Full-Text Search (Commands → Search... or Alt+F7), Folder Sync (Commands → Synchronize dirs...), "
                     "Remote & Cloud Drives (Network → Manage Connections... for FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox), "
                     "and Custom Columns & Finder Color Tags (Configuration → Preferences...). "
                     'Visit <a href="https://cmder.aitobox.com">cmder.aitobox.com</a> for guides.'
@@ -565,3 +574,20 @@ def get_tutorial_steps() -> list[TutorialStep]:
             placement="center",
         ),
     ]
+    return [step for step in steps if _step_available(step.id)]
+
+
+# Steps that tour macOS-only tools; they are skipped where the tool is absent.
+_STEP_FEATURES: dict[str, str] = {
+    "system_cleaner": "system_clean",
+    "app_uninstaller": "app_uninstall",
+}
+
+
+def _step_available(step_id: str) -> bool:
+    feature = _STEP_FEATURES.get(step_id)
+    if feature is None:
+        return True
+    from atbcmder.platform.capabilities import feature_available
+
+    return feature_available(feature, platform_name=sys.platform)

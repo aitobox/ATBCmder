@@ -239,6 +239,10 @@ class NavigationMixin:
 
     def cmd_Share(self) -> None:
         """Share the selected files with the macOS Share menu (Mail, Messages, AirDrop...)."""
+        from ..platform.capabilities import feature_available, notify_feature_unavailable
+        if not feature_available("share_sheet"):
+            notify_feature_unavailable(self, tr("Share"))
+            return
         from ..platform.macos_share import show_share_picker
 
         paths = self._local_selection()
@@ -254,6 +258,10 @@ class NavigationMixin:
 
     def cmd_AirDrop(self) -> None:
         """Send the selected files with AirDrop."""
+        from ..platform.capabilities import feature_available, notify_feature_unavailable
+        if not feature_available("airdrop"):
+            notify_feature_unavailable(self, tr("AirDrop"))
+            return
         from ..platform.macos_share import send_via_airdrop
 
         paths = self._local_selection()

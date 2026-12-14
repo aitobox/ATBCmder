@@ -533,8 +533,10 @@ class FileTableView(QTableView):
         if "color_tag" not in COL_IDX:
             return
         col = COL_IDX["color_tag"]
-        # If the feature is disabled in config, column must ALWAYS stay hidden
-        if not self._cfg.get("view", "show_color_tags", default=False):
+        # If the feature is disabled in config (or the OS has no Finder tags),
+        # the column must ALWAYS stay hidden
+        from atbcmder.platform.capabilities import feature_available
+        if not feature_available("finder_color_tags") or not self._cfg.get("view", "show_color_tags", default=False):
             visible = False
         was_hidden = self.isColumnHidden(col)
         self.setColumnHidden(col, not visible)

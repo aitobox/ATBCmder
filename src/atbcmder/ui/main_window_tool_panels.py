@@ -171,6 +171,10 @@ class ToolPanelsMixin:
 
     def cmd_CleanSystem(self) -> None:
         """Open system cleaner dialog."""
+        from atbcmder.platform.capabilities import feature_available, notify_feature_unavailable
+        if not feature_available("system_clean"):
+            notify_feature_unavailable(self, tr("Clean System"))
+            return
         self._open_clean_panel()
 
     def _open_clean_panel(self) -> Any:
@@ -190,6 +194,10 @@ class ToolPanelsMixin:
 
     def cmd_UninstallApp(self) -> None:
         """Open application uninstaller dialog."""
+        from atbcmder.platform.capabilities import feature_available, notify_feature_unavailable
+        if not feature_available("app_uninstall"):
+            notify_feature_unavailable(self, tr("Uninstall App"))
+            return
         self._open_uninstall_panel()
 
     def _open_uninstall_panel(self) -> Any:

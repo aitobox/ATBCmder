@@ -233,6 +233,10 @@ class ConfigCommandsMixin:
 
     def cmd_GrantFilesystemAccess(self) -> None:
         """Open the permission onboarding dialog manually."""
+        from atbcmder.platform.capabilities import feature_available, notify_feature_unavailable
+        if not feature_available("app_sandbox"):
+            notify_feature_unavailable(self, tr("Grant Filesystem Access"))
+            return
         from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
         dlg = PermissionOnboardingDialog(self)
         dlg.exec()

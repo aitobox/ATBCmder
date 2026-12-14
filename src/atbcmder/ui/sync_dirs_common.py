@@ -61,8 +61,8 @@ def _reveal_in_finder(path: str) -> None:
         elif sys.platform == "win32":
             started, _pid = QProcess.startDetached("explorer", [f"/select,{os.path.normpath(path)}"])
         else:
-            target = path if os.path.isdir(path) else os.path.dirname(path)
-            started, _pid = QProcess.startDetached("xdg-open", [target])
+            from atbcmder.platform.file_manager import reveal_path_in_file_manager
+            started = reveal_path_in_file_manager(path)
         if not started:
             raise OSError("file manager could not be started")
     except Exception as e:

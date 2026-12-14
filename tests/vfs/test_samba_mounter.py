@@ -7,6 +7,15 @@ import pytest
 from atbcmder.vfs.base_network import VFSURL
 from atbcmder.vfs.samba_mounter import SambaMounter
 
+from tests._platform import pretend_platform
+
+
+@pytest.fixture(autouse=True)
+def _macos_smb_mount(monkeypatch: pytest.MonkeyPatch) -> None:
+    """These tests cover the macOS mount_smbfs path; pin it on Linux hosts too."""
+    pretend_platform(monkeypatch, "darwin")
+
+
 @pytest.fixture
 def mock_subprocess_run(mock_ismount):
     with patch('subprocess.run') as mock_run:

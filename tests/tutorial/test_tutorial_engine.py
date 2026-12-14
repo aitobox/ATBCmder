@@ -11,6 +11,7 @@ import pytest
 from atbcmder.core.config import Config
 from atbcmder.ui.tutorial.tutorial_engine import TutorialEngine
 from atbcmder.ui.tutorial.tutorial_steps import TutorialStep
+from tests._platform import pretend_platform
 
 
 def test_tutorial_engine_transitions(qtbot):
@@ -557,7 +558,8 @@ def test_tutorial_engine_nav_drive_completion(qtbot):
     assert engine.current_index == 1
 
 
-def test_tutorial_engine_menu_tools_steps_resolution(qtbot):
+def test_tutorial_engine_menu_tools_steps_resolution(qtbot, monkeypatch: pytest.MonkeyPatch):
+    pretend_platform(monkeypatch, "darwin")  # Clean System and Uninstall App are macOS-only
     """Verify that steps 25, 26, 27 (disk_analyzer, system_cleaner, app_uninstaller) resolve to Tools menu bar item."""
     win = QMainWindow()
     qtbot.addWidget(win)

@@ -514,13 +514,18 @@ def test_p1_31_open_terminal_linux_passes_separate_bash_argv() -> None:
     args = mock_popen.call_args[0][0]
     assert args == [
         "kitty",
-        "-e",
         "bash",
         "-c",
-        "cd '/tmp/dir with spaces' && ls -la; exec bash",
+        'cd \'/tmp/dir with spaces\' && ls -la; exec "${SHELL:-/bin/bash}"',
     ]
     assert mock_popen.call_args.kwargs["cwd"] == "/tmp/dir with spaces"
 
     with patch("subprocess.Popen") as mock_popen2:
         assert _open_terminal_linux("echo hi", "", "xterm") is True
-    assert mock_popen2.call_args[0][0] == ["xterm", "-e", "bash", "-c", "echo hi; exec bash"]
+    assert mock_popen2.call_args[0][0] == [
+        "xterm",
+        "-e",
+        "bash",
+        "-c",
+        'echo hi; exec "${SHELL:-/bin/bash}"',
+    ]

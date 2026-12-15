@@ -82,12 +82,17 @@ class AtbSysInstaller:
             repo_candidates = [
                 repo_root / "src" / "atbsys-bridge" / "bin" / BINARY_NAME,  # go build -o bin/atbsys
                 repo_root / "src" / "atbsys-bridge" / BINARY_NAME,
-                repo_root / "build" / "linux" / BINARY_NAME,  # scripts/linux/build_atbsys_linux.sh
+            ]
+            if sys.platform.startswith("linux"):
+                repo_candidates.append(
+                    repo_root / "build" / "linux" / BINARY_NAME  # scripts/linux/build_atbsys_linux.sh
+                )
+            repo_candidates.extend([
                 repo_root / "atbsys-bridge" / "bin" / BINARY_NAME,
                 repo_root / "atbsys-bridge" / BINARY_NAME,
                 repo_root / "bin" / BINARY_NAME,
                 repo_root / BINARY_NAME,
-            ]
+            ])
             for cand in repo_candidates:
                 if cand.is_file() and os.access(cand, os.X_OK):
                     return cand.resolve()

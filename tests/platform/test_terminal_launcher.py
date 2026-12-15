@@ -653,9 +653,22 @@ def test_linux_terminal_env_var_wins(monkeypatch):
     assert _terminal_mod.resolve_linux_terminal("", which=_only("alacritty", "xterm")) == ("alacritty", ("-e",))
 
 
-def test_linux_terminal_configured_app_used_as_is():
-    assert _terminal_mod.resolve_linux_terminal("/opt/foot/bin/foot", which=_only()) == ("/opt/foot/bin/foot", ("-e",))
+def test_linux_terminal_configured_app_uses_known_exec_args_or_dash_e():
+    assert _terminal_mod.resolve_linux_terminal("/opt/foot/bin/foot", which=_only()) == ("/opt/foot/bin/foot", ())
+    assert _terminal_mod.resolve_linux_terminal("wezterm", which=_only()) == ("wezterm", ("start", "--"))
+    assert _terminal_mod.resolve_linux_terminal("xfce4-terminal", which=_only()) == ("xfce4-terminal", ("-x",))
     assert _terminal_mod.resolve_linux_terminal("gnome-terminal", which=_only()) == ("gnome-terminal", ("--",))
+    assert _terminal_mod.resolve_linux_terminal("/opt/custom/bin/my-term", which=_only()) == ("/opt/custom/bin/my-term", ("-e",))
+
+
+def test_linux_open_terminal_uses_user_shell(monkeypatch):
+    monkeypatch.delenv("TERMINAL", raising=False)
+    monkeypatch.setattr(_terminal_mod.shutil, "which", _only("kitty"))
+    with patch("sys.platform", "linux"), patch("subprocess.Popen") as mock_popen:
+        assert open_terminal_and_run("ls", "/tmp", "") is True
+    argv = mock_popen.call_args.args[0]
+    assert argv[:3] == ["kitty", "bash", "-c"]
+    assert 'exec "${SHELL:-/bin/bash}"' in argv[3]
 
 
 def test_linux_no_terminal_returns_false(monkeypatch):

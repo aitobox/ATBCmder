@@ -1,6 +1,6 @@
 # ATBCmder Linux Hardening & `atbsys` Verification — Design
 
-Date: 2026-12-15 · Status: draft
+Date: 2026-12-15 · Status: approved
 
 ## 1. Intent
 Harden ATBCmder 3.4.0+'s Linux/macOS cross-platform port based on a live audit and full test pass on Ubuntu 24.04.5 LTS (GNOME Wayland, conda env `ATBCmder`, stock `go1.22.2`). Every fix addresses a real failure, broken Linux runtime path, or macOS-ism verified on this host while keeping macOS behavior, packaging, and CI workflows strictly unchanged.

@@ -66,6 +66,14 @@ func TestParseProcPIDStatAndStatm(t *testing.T) {
 	if got := processNameFromCmdline("bash", []byte("/usr/bin/zsh\x00")); got != "bash" {
 		t.Fatalf("short comm replaced: %q", got)
 	}
+	if got := processNameFromCmdline("MainThread", []byte("/usr/bin/python3.12\x00-m\x00atbcmder")); got != "python3.12" {
+		t.Fatalf("MainThread comm not resolved from cmdline: %q", got)
+	}
+	for _, bad := range [][]byte{nil, []byte("   \x00"), []byte("/\x00")} {
+		if got := processNameFromCmdline("MainThread", bad); got != "MainThread" {
+			t.Fatalf("degenerate cmdline %q replaced MainThread with %q", bad, got)
+		}
+	}
 }
 
 func TestParseProcMeminfo(t *testing.T) {

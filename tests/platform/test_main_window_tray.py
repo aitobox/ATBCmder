@@ -219,27 +219,51 @@ def test_qt_key_to_pynput_mapping():
     assert _qt_key_to_pynput("Ctrl+A,Ctrl+B") == ""
 
 
-def test_platform_global_hotkeys_darwin_canonical():
+def test_platform_global_hotkeys_darwin_canonical(monkeypatch):
     import sys
-    from atbcmder.ui.main_window import _PlatformGlobalHotKeys
+    from atbcmder.ui.main_window_hotkeys import _load_pynput_hotkeys
 
     # pynput needs an X display on Linux; headless CI has none.
     keyboard = pytest.importorskip("pynput.keyboard", exc_type=ImportError)
     Key, KeyCode = keyboard.Key, keyboard.KeyCode
 
-    listener = _PlatformGlobalHotKeys.__new__(_PlatformGlobalHotKeys)
-    # Non-KeyCode keys pass through unchanged
-    assert listener.canonical(Key.cmd) == Key.cmd
-    assert listener.canonical(Key.alt) == Key.alt
+    # On a real Wayland desktop with XWayland (DISPLAY set), clear Wayland env
+    # temporarily so we can instantiate the pynput listener class and test canonical().
+    monkeypatch.delenv("WAYLAND_DISPLAY", raising=False)
+    monkeypatch.delenv("XDG_SESSION_TYPE", raising=False)
+    _load_pynput_hotkeys.cache_clear()
+    try:
+        listener_cls = _load_pynput_hotkeys()
+        if listener_cls is None:
+            pytest.skip("pynput hotkey listener unavailable in this session")
 
-    if sys.platform == "darwin":
-        # On macOS, Option+H produces KeyCode with char='˙' (dot above) and vk=4
-        dead_key = KeyCode(char="˙", vk=4)
-        canonical_key = listener.canonical(dead_key)
-        assert canonical_key == KeyCode.from_char("h")
-    else:
-        normal_key = KeyCode(char="H")
-        assert listener.canonical(normal_key) == KeyCode.from_char("h")
+        listener = listener_cls.__new__(listener_cls)
+        # Non-KeyCode keys pass through unchanged
+        assert listener.canonical(Key.cmd) == Key.cmd
+        assert listener.canonical(Key.alt) == Key.alt
+
+        if sys.platform == "darwin":
+            # On macOS, Option+H produces KeyCode with char='˙' (dot above) and vk=4
+            dead_key = KeyCode(char="˙", vk=4)
+            canonical_key = listener.canonical(dead_key)
+            assert canonical_key == KeyCode.from_char("h")
+        else:
+            normal_key = KeyCode(char="H")
+            assert listener.canonical(normal_key) == KeyCode.from_char("h")
+    finally:
+        _load_pynput_hotkeys.cache_clear()
+
+
+def test_linux_global_hotkeys_disabled_on_wayland(monkeypatch):
+    from atbcmder.ui.main_window_hotkeys import _load_pynput_hotkeys
+
+    monkeypatch.setattr("sys.platform", "linux")
+    monkeypatch.setenv("WAYLAND_DISPLAY", "wayland-0")
+    _load_pynput_hotkeys.cache_clear()
+    try:
+        assert _load_pynput_hotkeys() is None
+    finally:
+        _load_pynput_hotkeys.cache_clear()
 
 
 def test_main_window_global_hotkey_toggle_and_debounce(qtbot):

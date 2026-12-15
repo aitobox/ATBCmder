@@ -13,6 +13,7 @@ import sys
 
 import pytest
 from tests._paths import REPO_ROOT
+from tests.system_tools.conftest import go_bridge_env
 
 
 def analyze(bridge_binary: Path, path: Path) -> tuple[subprocess.CompletedProcess[str], dict]:
@@ -213,6 +214,7 @@ func main() {
     result = subprocess.run(
         ["go", "run", str(probe), str(tmp_path)],
         cwd=repository / "src/atbsys-bridge",
+        env=go_bridge_env(),
         text=True,
         capture_output=True,
         timeout=30,
@@ -270,6 +272,7 @@ func main() {
     result = subprocess.run(
         ["go", "run", str(probe), str(fixture)],
         cwd=repository / "src/atbsys-bridge",
+        env=go_bridge_env(),
         text=True,
         capture_output=True,
         timeout=30,

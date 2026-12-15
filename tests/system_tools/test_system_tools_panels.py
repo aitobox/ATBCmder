@@ -440,6 +440,7 @@ def test_p1_111_broken_symlinks_allowed_in_disk_analyze_and_recent_changes(qapp,
     dap.tree_view.setCurrentIndex(dap.tree_model.index(0, 0))
     with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes), \
          patch.object(QMessageBox, "warning") as mock_warn, \
+         patch.object(AtbSysBridge, "run_analyze", return_value=True), \
          patch("atbcmder.platform.macos.send_to_trash") as mock_trash:
         dap._on_move_to_trash()
         assert dap._trash_worker is not None

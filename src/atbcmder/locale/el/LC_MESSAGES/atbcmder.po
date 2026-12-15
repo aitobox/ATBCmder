@@ -19193,3 +19193,7 @@ msgstr "Ενημερώστε το ATBCmder με τη διαχείριση πακ
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "Η ενημέρωση δεν επαληθεύτηκε"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Αναζήτηση αρχείων (δευτερόλεπτα):"

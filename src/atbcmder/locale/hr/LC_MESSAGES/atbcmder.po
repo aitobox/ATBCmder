@@ -19000,3 +19000,7 @@ msgstr "Ažurirajte ATBCmder pomoću upravitelja paketa svog sustava."
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "Ažuriranje nije provjereno"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Pretraživanje datoteka (sekunde):"

@@ -538,10 +538,10 @@ def resolve_linux_terminal(
     which = which or shutil.which
     configured = terminal_app.strip()
     if configured:
-        # A configured terminal keeps the classic xterm "-e" convention it always got;
-        # only the GNOME family, whose "-e" takes a single string, needs "--".
+        # Known terminals use their required exec flags (e.g. "--" for GNOME,
+        # "-x" for xfce4/tilix, () for kitty/foot); unknown wrappers default to "-e".
         name = os.path.basename(configured)
-        return configured, (("--",) if _LINUX_EXEC_ARGS.get(name) == ("--",) else ("-e",))
+        return configured, _LINUX_EXEC_ARGS.get(name, ("-e",))
     env_term = os.environ.get("TERMINAL", "").strip()
     candidates = ([env_term] if env_term else []) + [name for name, _ in LINUX_TERMINALS]
     for name in candidates:
@@ -575,5 +575,9 @@ def _open_terminal_linux(command: str, work_dir: str, terminal_app: str) -> bool
         logger.warning("No terminal emulator found to run: %s", command)
         return False
     term, exec_args = resolved
-    shell_cmd = f"cd {shlex.quote(work_dir)} && {command}; exec bash" if work_dir else f"{command}; exec bash"
+    shell_cmd = (
+        f'cd {shlex.quote(work_dir)} && {command}; exec "${{SHELL:-/bin/bash}}"'
+        if work_dir
+        else f'{command}; exec "${{SHELL:-/bin/bash}}"'
+    )
     return _popen_linux_terminal([term, *exec_args, "bash", "-c", shell_cmd], work_dir)

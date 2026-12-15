@@ -742,3 +742,45 @@ def test_status_watch_failed_acquire_does_not_leak_consumer(qapp):
     bridge.stop_all()
 
 
+def test_find_binary_discovers_build_linux_atbsys(tmp_path, monkeypatch):
+    """Dev discovery should pick up binaries built by scripts/linux/build_atbsys_linux.sh on Linux."""
+    linux_bin = tmp_path / "build" / "linux" / "atbsys"
+    linux_bin.parent.mkdir(parents=True)
+    linux_bin.write_text("#!/bin/sh\n", encoding="utf-8")
+    linux_bin.chmod(0o755)
+    monkeypatch.delenv("ATBSYS_BIN", raising=False)
+    monkeypatch.setattr("sys.platform", "linux")
+    monkeypatch.setattr(AtbSysInstaller, "find_repo_root", classmethod(lambda cls: tmp_path))
+    monkeypatch.setattr("atbcmder.core.atbsys.bridge_installer._is_packaged_build", lambda _dir: False)
+    assert AtbSysInstaller.find_binary() == linux_bin.resolve()
+
+
+def test_find_binary_ignores_build_linux_atbsys_on_macos(tmp_path, monkeypatch):
+    """macOS must never pick up a cross-compiled Linux ELF from build/linux/atbsys."""
+    linux_bin = tmp_path / "build" / "linux" / "atbsys"
+    linux_bin.parent.mkdir(parents=True)
+    linux_bin.write_text("#!/bin/sh\n", encoding="utf-8")
+    linux_bin.chmod(0o755)
+    monkeypatch.delenv("ATBSYS_BIN", raising=False)
+    monkeypatch.setattr("sys.platform", "darwin")
+    monkeypatch.setattr(AtbSysInstaller, "find_repo_root", classmethod(lambda cls: tmp_path))
+    monkeypatch.setattr("atbcmder.core.atbsys.bridge_installer._is_packaged_build", lambda _dir: False)
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path / "empty-home"))
+    monkeypatch.setattr("shutil.which", lambda _name: None)
+    assert AtbSysInstaller.find_binary() is None
+
+
+def test_go_build_env_sets_gotoolchain_and_static_cgo_on_linux(tmp_path, monkeypatch):
+    """Direct go build fallbacks must honor .go-version and build statically on Linux."""
+    go_ver = tmp_path / "src" / "atbsys-bridge" / ".go-version"
+    go_ver.parent.mkdir(parents=True)
+    go_ver.write_text("1.26.10\n", encoding="utf-8")
+    monkeypatch.delenv("GOTOOLCHAIN", raising=False)
+    monkeypatch.delenv("CGO_ENABLED", raising=False)
+    monkeypatch.setattr("sys.platform", "linux")
+    env = AtbSysInstaller._go_build_env(tmp_path)
+    assert env["GOTOOLCHAIN"] == "go1.26.10"
+    assert env["GOWORK"] == "off"
+    assert env["CGO_ENABLED"] == "0"
+
+

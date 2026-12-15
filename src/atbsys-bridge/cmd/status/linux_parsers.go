@@ -140,14 +140,25 @@ func parseProcPIDStatAndStatm(pid int, stat, statm []byte, pageSize int64) (linu
 }
 
 // processNameFromCmdline prefers argv[0]'s base name when the kernel's 15-byte
-// comm was truncated, so "chrome_crashpad" shows its full name.
+// comm was truncated (so "chrome_crashpad" shows its full name) or when a
+// runtime renamed the main thread to "MainThread".
 func processNameFromCmdline(comm string, cmdline []byte) string {
-	if len(comm) < 15 || len(cmdline) == 0 {
+	if len(cmdline) == 0 {
 		return comm
 	}
 	argv0, _, _ := bytes.Cut(cmdline, []byte{0})
-	base := filepath.Base(strings.TrimSpace(string(argv0)))
-	if strings.HasPrefix(base, comm) {
+	raw := strings.TrimSpace(string(argv0))
+	if raw == "" {
+		return comm
+	}
+	base := filepath.Base(raw)
+	if base == "" || base == "." || base == "/" {
+		return comm
+	}
+	if comm == "MainThread" {
+		return base
+	}
+	if len(comm) >= 15 && strings.HasPrefix(base, comm) {
 		return base
 	}
 	return comm

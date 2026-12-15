@@ -404,14 +404,16 @@ class OpenFilesMixin:
             if dlg.choice == ExternalAppChoice.OPEN_EXTERNAL:
                 final_name = dlg.selected_app_name
                 final_path = dlg.selected_app_path
+                final_args = app.args if final_path == app.path else ()
                 if dlg.remember and ext:
                     assoc_mgr.remember_external_app(
                         extension=ext,
                         app_name=final_name,
                         app_path=final_path,
                         mode=mode,
+                        app_args=final_args,
                     )
-                final_app = ExternalAppInfo(name=final_name, path=final_path)
+                final_app = ExternalAppInfo(name=final_name, path=final_path, args=final_args)
                 if not launch_external_app(final_app, local_filepath):
                     QMessageBox.warning(
                         self,

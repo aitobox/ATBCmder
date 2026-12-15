@@ -78,3 +78,19 @@ class TestElevatorBaseABC:
     def test_cannot_instantiate_directly(self):
         with pytest.raises(TypeError):
             ElevatorBase()
+
+    def test_elevator_helper_command_uses_frozen_flag_for_nuitka_linux_bundle(
+        self, tmp_path, monkeypatch
+    ):
+        fake_exe = tmp_path / "ATBCmder"
+        fake_exe.write_text("#!/bin/sh\n", encoding="utf-8")
+        (tmp_path / "install_source").write_text("appimage\n", encoding="utf-8")
+        monkeypatch.setattr("sys.executable", str(fake_exe))
+        monkeypatch.delattr("sys.frozen", raising=False)
+        assert ElevatorBase.helper_command("copy", "/a", "/b") == [
+            str(fake_exe),
+            "--atb-elevated-helper",
+            "copy",
+            "/a",
+            "/b",
+        ]

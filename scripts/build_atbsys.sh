@@ -12,7 +12,9 @@ if [ "$(uname -s)" = "Darwin" ]; then
 else
     STAGE=$(mktemp -d "$BUILD_DIR/.atbsys-build.XXXXXX")
     trap 'rm -rf "$STAGE"' EXIT
-    (cd "$SRC_DIR" && go build -trimpath -ldflags="-s -w" -o "$STAGE/atbsys" .)
+    export GOTOOLCHAIN="${GOTOOLCHAIN:-go$(tr -d '[:space:]' < "$SRC_DIR/.go-version")}"
+    export GOWORK=off
+    (cd "$SRC_DIR" && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$STAGE/atbsys" .)
     chmod 755 "$STAGE/atbsys"
     mv -f "$STAGE/atbsys" "$BUILD_DIR/atbsys"
     rmdir "$STAGE"

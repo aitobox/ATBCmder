@@ -19000,3 +19000,7 @@ msgstr "Zaktualizuj ATBCmder za pomocą menedżera pakietów systemu."
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "Aktualizacja nie została zweryfikowana"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Wyszukiwanie plików (sekundy):"

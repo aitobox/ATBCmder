@@ -18999,3 +18999,7 @@ msgstr "Posodobite ATBCmder z upraviteljem paketov svojega sistema."
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "Posodobitev ni preverjena"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Iskanje datotek (sekunde):"

@@ -607,6 +607,7 @@ class AssociationManager:
         app_name: str,
         app_path: str,
         mode: str = "view",
+        app_args: tuple[str, ...] = (),
     ) -> None:
         """Persist the user's choice to always open *extension* with *app_name*.
 
@@ -615,13 +616,19 @@ class AssociationManager:
             app_name: Human-readable app name, e.g. ``"Keynote"``.
             app_path: Full path to the app executable/bundle.
             mode: ``"view"`` or ``"edit"`` — determines the command label.
+            app_args: Optional static arguments before the file path (e.g. Flatpak ``("run", app_id)``).
         """
         ext = extension if extension.startswith(".") else f".{extension}"
         pattern = f"*{ext}"
         mode_norm = mode.lower()
 
         # Build the shell command for launching the app
-        command = _format_app_command(app_path, "%f")
+        if app_args:
+            quoted_args = " ".join(f'"{_escape_in_double_quotes(a)}"' for a in app_args)
+            params = f"{quoted_args} %f"
+        else:
+            params = "%f"
+        command = _format_app_command(app_path, params)
 
         label = f"{self._EXTERNAL_TAG} {mode_norm.capitalize()} with {app_name}"
         action = FileAction(label=label, command=command, is_internal=False, mode=mode_norm)

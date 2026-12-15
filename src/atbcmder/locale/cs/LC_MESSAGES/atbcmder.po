@@ -18964,3 +18964,7 @@ msgstr "Aktualizujte ATBCmder pomocí správce balíčků vašeho systému."
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "Aktualizace nebyla ověřena"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Vyhledávání souborů (v sekundách):"

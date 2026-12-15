@@ -56,7 +56,7 @@ def collect_errors(report: dict, root: Path = REPO_ROOT) -> Counter[Key]:
 
 def run_pyright() -> dict:
     proc = subprocess.run(
-        [*_pyright_cmd(), "--outputjson"],
+        [*_pyright_cmd(), "--pythonpath", sys.executable, "--outputjson"],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,

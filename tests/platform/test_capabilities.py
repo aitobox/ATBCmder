@@ -85,3 +85,13 @@ def test_notify_shows_translated_message(qapp, monkeypatch: pytest.MonkeyPatch) 
 
 def test_platform_flags_are_exclusive() -> None:
     assert not (capabilities.IS_MACOS and capabilities.IS_LINUX)
+
+
+def test_is_packaged_build_detects_nuitka_marker_and_not_source_checkout(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delattr("sys.frozen", raising=False)
+    assert capabilities.is_packaged_build(tmp_path, is_compiled=False) is False
+    assert capabilities.is_packaged_build(tmp_path, is_compiled=True) is True
+    (tmp_path / "install_source").write_text("deb\n", encoding="utf-8")
+    assert capabilities.is_packaged_build(tmp_path, is_compiled=False) is True

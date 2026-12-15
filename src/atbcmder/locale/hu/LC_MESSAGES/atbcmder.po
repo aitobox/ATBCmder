@@ -19073,3 +19073,7 @@ msgstr "Frissítse az ATBCmdert a rendszer csomagkezelőjével."
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "A frissítés nincs ellenőrizve"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Fájlkeresés (másodperc):"

@@ -19001,3 +19001,7 @@ msgstr "ATBCmder'ı sisteminizin paket yöneticisiyle güncelleyin."
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "Güncelleme doğrulanmadı"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Dosya araması (saniye):"

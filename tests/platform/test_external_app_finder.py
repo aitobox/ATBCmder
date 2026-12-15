@@ -346,3 +346,89 @@ class TestAssociationManagerRemember:
             # Note: view and edit for same ext share the same FileAssociation
             # Both actions should be present
             assert view_action is not None
+
+
+class TestLinuxExternalAppDiscovery:
+    """Linux XDG/Snap/Flatpak desktop-entry discovery and launch tests."""
+
+    def test_parse_desktop_entry_ignores_desktop_action_and_strips_env_and_field_codes(self, tmp_path) -> None:
+        from atbcmder.core.external_app_finder import _parse_desktop_entry
+
+        desktop = tmp_path / "org.gimp.GIMP.desktop"
+        desktop.write_text(
+            "[Desktop Entry]\n"
+            "Name=GIMP\n"
+            "Exec=env GDK_BACKEND=x11 /usr/bin/flatpak run org.gimp.GIMP %U\n"
+            "\n"
+            "[Desktop Action new-window]\n"
+            "Name=New Window\n"
+            "Exec=/bin/wrong %F\n",
+            encoding="utf-8",
+        )
+        assert _parse_desktop_entry(desktop) == ("GIMP", "/usr/bin/flatpak", ("run", "org.gimp.GIMP"))
+
+    def test_parse_desktop_entry_handles_malformed_quoting(self, tmp_path) -> None:
+        from atbcmder.core.external_app_finder import _parse_desktop_entry
+
+        desktop = tmp_path / "broken.desktop"
+        desktop.write_text('[Desktop Entry]\nName=Broken\nExec="/usr/bin/unclosed %f\n', encoding="utf-8")
+        assert _parse_desktop_entry(desktop) is None
+
+    def test_desktop_search_dirs_includes_xdg_data_dirs_snap_and_flatpak(self, monkeypatch) -> None:
+        from atbcmder.core.external_app_finder import _desktop_search_dirs
+
+        dirs = _desktop_search_dirs({"XDG_DATA_DIRS": "/custom/share:/usr/share"})
+        assert any(d.endswith("/.local/share/applications") for d in dirs)
+        assert "/custom/share/applications" in dirs
+        assert "/usr/share/applications" in dirs
+        assert "/var/lib/snapd/desktop/applications" in dirs
+        assert "/var/lib/flatpak/exports/share/applications" in dirs
+
+    def test_find_app_linux_uses_xdg_mime_filetype_and_returns_none_when_unresolved(
+        self, tmp_path, monkeypatch
+    ) -> None:
+        from atbcmder.core import external_app_finder as finder
+
+        monkeypatch.setattr("sys.platform", "linux")
+
+        def fake_run(argv, **kwargs):
+            res = MagicMock()
+            res.returncode = 0
+            if argv[:3] == ["xdg-mime", "query", "filetype"]:
+                res.stdout = "text/plain\n"
+            elif argv[:3] == ["xdg-mime", "query", "default"]:
+                res.stdout = "missing.desktop\n"
+            else:
+                res.returncode = 1
+                res.stdout = ""
+            return res
+
+        monkeypatch.setattr("subprocess.run", fake_run)
+        monkeypatch.setattr(finder, "_desktop_search_dirs", lambda env=None: [str(tmp_path)])
+        assert finder.find_external_app("/tmp/extensionless") is None
+
+        # When the desktop entry exists, xdg-mime filetype resolves Name/path/args.
+        (tmp_path / "missing.desktop").write_text(
+            "[Desktop Entry]\nName=Visual Studio Code\nExec=/usr/bin/code --reuse-window %F\n",
+            encoding="utf-8",
+        )
+        found = finder.find_external_app("/tmp/extensionless")
+        assert found == ExternalAppInfo(
+            name="Visual Studio Code",
+            path="/usr/bin/code",
+            args=("--reuse-window",),
+        )
+
+    def test_launch_external_app_linux_passes_args_and_validates_which(self, monkeypatch) -> None:
+        monkeypatch.setattr("sys.platform", "linux")
+        app = ExternalAppInfo(name="GIMP", path="flatpak", args=("run", "org.gimp.GIMP"))
+
+        with patch("shutil.which", return_value="/usr/bin/flatpak"), patch("subprocess.Popen") as mock_popen:
+            assert launch_external_app(app, "/tmp/a.png") is True
+        mock_popen.assert_called_once()
+        assert mock_popen.call_args.args[0] == ["/usr/bin/flatpak", "run", "org.gimp.GIMP", "/tmp/a.png"]
+        assert mock_popen.call_args.kwargs.get("start_new_session") is True
+
+        with patch("shutil.which", return_value=None), patch("subprocess.Popen") as mock_popen:
+            assert launch_external_app(app, "/tmp/a.png") is False
+        mock_popen.assert_not_called()

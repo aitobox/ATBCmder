@@ -71,6 +71,173 @@ def format_fs_type(fstype: str) -> str:
     return mapping.get(fs_lower, fstype.upper())
 
 
+_NETWORK_FS_TYPES: frozenset[str] = frozenset({
+    "smbfs",
+    "cifs",
+    "smb3",
+    "nfs",
+    "nfs4",
+    "afp",
+    "afpfs",
+    "davfs",
+    "sshfs",
+    "fuse.sshfs",
+    "fuse.davfs",
+    "fuse.smbnetfs",
+    "fuse.curlftpfs",
+    "9p",
+    "ceph",
+    "glusterfs",
+    "lustre",
+    "afs",
+    "ncpfs",
+})
+
+_LINUX_USER_FS_TYPES: frozenset[str] = _NETWORK_FS_TYPES | frozenset({
+    "zfs",
+    "virtiofs",
+    "fuse.rclone",
+    "fuse.s3fs",
+    "fuse.gocryptfs",
+    "fuse.encfs",
+    "fuse.cryfs",
+    "fuse.mergerfs",
+})
+
+_LINUX_IGNORE_FS_TYPES: frozenset[str] = frozenset({
+    "sysfs",
+    "proc",
+    "devtmpfs",
+    "devpts",
+    "tmpfs",
+    "ramfs",
+    "securityfs",
+    "cgroup",
+    "cgroup2",
+    "pstore",
+    "bpf",
+    "tracefs",
+    "debugfs",
+    "mqueue",
+    "hugetlbfs",
+    "fusectl",
+    "configfs",
+    "binfmt_misc",
+    "nsfs",
+    "efivarfs",
+    "autofs",
+    "rpc_pipefs",
+    "nfsd",
+    "selinuxfs",
+    "xenfs",
+    "resctrl",
+    "overlay",
+    "overlayfs",
+    "squashfs",
+    "erofs",
+    "devfs",
+    "nullfs",
+    "synthfs",
+    "devicefs",
+    "fuse.portal",
+    "fuse.gvfsd-fuse",
+    "fuse.snapfuse",
+    "fuse.rofiles-fuse",
+    "fuse.revokefs-fuse",
+})
+
+_LINUX_IGNORE_MOUNT_ROOTS: tuple[str, ...] = (
+    "/sys",
+    "/proc",
+    "/dev",
+    "/snap",
+    "/boot",
+    "/efi",
+    "/recovery",
+    "/tmp",
+    "/.snapshots",
+    "/var/lib/docker",
+    "/var/lib/containerd",
+    "/var/lib/containers",
+    "/var/lib/kubelet",
+    "/var/lib/snapd",
+    "/var/lib/flatpak",
+    "/var/lib/lxc",
+    "/var/lib/lxd",
+    "/var/snap",
+    "/var/run",
+    "/var/lock",
+    "/var/tmp",
+    "/var/cache",
+    "/var/log",
+)
+
+_LINUX_USER_MOUNT_ROOTS: tuple[str, ...] = (
+    "/media",
+    "/run/media",
+    "/mnt",
+)
+
+
+def _is_under_root(mountpoint: str, root: str) -> bool:
+    return mountpoint == root or mountpoint.startswith(root + "/")
+
+
+def is_network_fstype(fstype: str) -> bool:
+    """Return True when *fstype* represents a network-backed filesystem."""
+    return bool(fstype) and fstype.strip().lower() in _NETWORK_FS_TYPES
+
+
+def should_include_linux_mount(
+    mountpoint: str,
+    fstype: str,
+    device: str = "",
+    opts: str = "",
+) -> bool:
+    """Return True if a Linux mount belongs in the user-facing Drive List.
+
+    Keeps the root filesystem, real local data partitions, removable media
+    (``/media/*``, ``/run/media/*``), and mounted network/user shares while
+    filtering kernel pseudo-filesystems, Snap loop mounts, container overlays,
+    boot partitions, and internal ``/run/*`` mounts.
+    """
+    if not mountpoint:
+        return False
+
+    mp = os.path.normpath(mountpoint)
+    if mp == "/":
+        return True
+
+    if opts and "x-gvfs-hide" in opts.split(","):
+        return False
+
+    in_user_mount_root = any(_is_under_root(mp, root) for root in _LINUX_USER_MOUNT_ROOTS)
+
+    if _is_under_root(mp, "/run") and not _is_under_root(mp, "/run/media"):
+        return False
+
+    if any(_is_under_root(mp, root) for root in _LINUX_IGNORE_MOUNT_ROOTS):
+        return False
+
+    fs = fstype.strip().lower()
+    if fs in _LINUX_IGNORE_FS_TYPES or fs.startswith("fuse.appimage"):
+        return False
+
+    if fs in _LINUX_USER_FS_TYPES:
+        return True
+
+    if in_user_mount_root and mp not in _LINUX_USER_MOUNT_ROOTS:
+        return True
+
+    dev = device.strip()
+    if dev.startswith("/dev/"):
+        if dev.startswith("/dev/loop") or dev == "/dev/fuse":
+            return False
+        return True
+
+    return False
+
+
 # displayNameAtPath_ costs ~20 ms per call and both panels resolve every
 # mount at startup, so results are memoized briefly.
 _DISPLAY_NAME_TTL = 5.0

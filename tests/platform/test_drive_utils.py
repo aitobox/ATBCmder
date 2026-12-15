@@ -457,3 +457,155 @@ def test_file_panel_marks_inaccessible_cloud_items(qtbot, tmp_path, monkeypatch)
     assert combo.itemData(idx, fp._CLOUD_ITEM_ROLE) is True
     assert combo.itemData(idx, Qt.ItemDataRole.ToolTipRole)
     assert "Access required" in combo.itemData(idx, Qt.ItemDataRole.UserRole + 2)
+
+
+# ---------------------------------------------------------------------------
+# Linux Drive List filtering (must not affect macOS)
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("mountpoint", "fstype", "device", "opts"),
+    [
+        ("/", "ext4", "/dev/sda2", "rw,relatime"),
+        ("/", "overlay", "overlay", "rw"),  # container / live-boot root
+        ("/home", "btrfs", "/dev/nvme0n1p3", "rw,relatime,subvol=/home"),
+        ("/opt", "btrfs", "/dev/sdb1", "rw,relatime"),
+        ("/media/alice/USB_DRIVE", "vfat", "/dev/sdc1", "rw,nosuid,nodev"),
+        ("/run/media/alice/Backup", "exfat", "/dev/sdd1", "rw,nosuid,nodev"),
+        ("/mnt/naspool", "cifs", "//192.168.100.112/NASPool", "rw,relatime"),
+        ("/mnt/nfs_share", "nfs4", "192.168.1.10:/export", "rw,relatime"),
+        ("/home/alice/remote", "fuse.sshfs", "alice@server:/data", "rw,nosuid,nodev"),
+        ("/tank/media", "zfs", "tank/media", "rw,xattr"),
+        ("/mnt/iso", "iso9660", "/dev/loop5", "ro,relatime"),
+        ("/media/alice/DataNTFS", "fuseblk", "/dev/sde1", "rw,allow_other"),
+    ],
+)
+def test_should_include_linux_mount_keeps_valuable_mounts(mountpoint, fstype, device, opts):
+    from atbcmder.utils.drive_utils import should_include_linux_mount
+
+    assert should_include_linux_mount(mountpoint, fstype, device, opts) is True
+
+
+@pytest.mark.parametrize(
+    ("mountpoint", "fstype", "device", "opts"),
+    [
+        ("", "ext4", "/dev/sda2", "rw"),
+        ("/sys", "sysfs", "sysfs", "rw,nosuid,nodev,noexec"),
+        ("/sys/fs/cgroup", "cgroup2", "cgroup2", "rw,nosuid,nodev,noexec"),
+        ("/proc", "proc", "proc", "rw,nosuid,nodev,noexec"),
+        ("/dev", "devtmpfs", "udev", "rw,nosuid"),
+        ("/dev/pts", "devpts", "devpts", "rw,nosuid,noexec"),
+        ("/dev/shm", "tmpfs", "tmpfs", "rw,nosuid,nodev"),
+        ("/run", "tmpfs", "tmpfs", "rw,nosuid,nodev,noexec"),
+        ("/run/user/1000", "tmpfs", "tmpfs", "rw,nosuid,nodev"),
+        ("/run/user/1000/doc", "fuse.portal", "portal", "rw,nosuid,nodev"),
+        ("/run/user/1000/gvfs", "fuse.gvfsd-fuse", "gvfsd-fuse", "rw,nosuid,nodev"),
+        ("/run/user/1000/gnome-remote-desktop/cliprdr-IX6THt", "fuse", "/dev/fuse", "rw"),
+        ("/run/snapd/ns/firefox.mnt", "nsfs", "nsfs", "rw"),
+        ("/run/docker/netns/190a98181a70", "nsfs", "nsfs", "rw"),
+        ("/snap/firefox/9057", "squashfs", "/dev/loop10", "ro,nodev"),
+        ("/opt/docker/overlay2/5153e2ed/merged", "overlay", "overlay", "rw"),
+        ("/var/lib/docker/btrfs", "btrfs", "/dev/sdb1", "rw"),
+        ("/var/lib/containers/storage", "ext4", "/dev/sda3", "rw"),
+        ("/var/log", "btrfs", "/dev/sda2", "rw,subvol=/var/log"),
+        ("/.snapshots", "btrfs", "/dev/sda2", "rw,subvol=/.snapshots"),
+        ("/boot", "ext4", "/dev/sda1", "rw,relatime"),
+        ("/boot/efi", "vfat", "/dev/sda1", "rw,relatime"),
+        ("/efi", "vfat", "/dev/sda1", "rw,relatime"),
+        ("/tmp", "tmpfs", "tmpfs", "rw,nosuid,nodev"),
+        ("/tmp/.mount_App123", "fuse.appimage", "App.AppImage", "ro"),
+        ("/data/hidden", "ext4", "/dev/sdf1", "rw,relatime,x-gvfs-hide"),
+        ("/weird/kernel", "some_new_kernelfs", "none", "rw"),
+    ],
+)
+def test_should_include_linux_mount_excludes_noise(mountpoint, fstype, device, opts):
+    from atbcmder.utils.drive_utils import should_include_linux_mount
+
+    assert should_include_linux_mount(mountpoint, fstype, device, opts) is False
+
+
+def test_is_network_fstype():
+    from atbcmder.utils.drive_utils import is_network_fstype
+
+    for fs in ("smbfs", "cifs", "smb3", "nfs", "nfs4", "afp", "davfs", "sshfs", "fuse.sshfs", "9p"):
+        assert is_network_fstype(fs) is True
+    for fs in ("ext4", "apfs", "btrfs", "exfat", "tmpfs", ""):
+        assert is_network_fstype(fs) is False
+
+
+def test_collect_drive_snapshot_linux_filters_noise(monkeypatch):
+    from types import SimpleNamespace
+    import psutil
+    import atbcmder.ui.file_panel as fp
+    from atbcmder.vfs.connection_manager import ConnectionManager
+
+    monkeypatch.setattr(sys, "platform", "linux")
+    fake_parts = [
+        SimpleNamespace(device="sysfs", mountpoint="/sys", fstype="sysfs", opts="rw"),
+        SimpleNamespace(device="proc", mountpoint="/proc", fstype="proc", opts="rw"),
+        SimpleNamespace(device="/dev/sda2", mountpoint="/", fstype="ext4", opts="rw"),
+        SimpleNamespace(device="/dev/sda1", mountpoint="/boot/efi", fstype="vfat", opts="rw"),
+        SimpleNamespace(device="/dev/loop10", mountpoint="/snap/firefox/9057", fstype="squashfs", opts="ro"),
+        SimpleNamespace(device="/dev/sdb1", mountpoint="/opt", fstype="btrfs", opts="rw"),
+        SimpleNamespace(device="overlay", mountpoint="/opt/docker/overlay2/abc/merged", fstype="overlay", opts="rw"),
+        SimpleNamespace(device="gvfsd-fuse", mountpoint="/run/user/1000/gvfs", fstype="fuse.gvfsd-fuse", opts="rw"),
+        SimpleNamespace(device="/dev/sdc1", mountpoint="/run/media/alice/USB", fstype="exfat", opts="rw"),
+        SimpleNamespace(device="//192.168.100.112/NASPool", mountpoint="/mnt/naspool", fstype="cifs", opts="rw"),
+        SimpleNamespace(device="192.168.100.10:/share", mountpoint="/mnt/nfs", fstype="nfs4", opts="rw"),
+    ]
+    monkeypatch.setattr(psutil, "disk_partitions", lambda all=False: fake_parts)
+    monkeypatch.setattr(fp, "get_cloud_drives", lambda: [])
+    monkeypatch.setattr(ConnectionManager, "list_connections", lambda self: [])
+
+    icon_calls: list[tuple[str, bool]] = []
+
+    def _fake_icon(path: str = "", is_network: bool = False) -> QIcon:
+        icon_calls.append((path, is_network))
+        return QIcon()
+
+    monkeypatch.setattr(fp, "get_drive_icon", _fake_icon)
+
+    snapshot = fp.collect_drive_snapshot()
+    mounts = [item.data for item in snapshot]
+    assert mounts == ["/", "/opt", "/run/media/alice/USB", "/mnt/naspool", "/mnt/nfs"]
+    assert dict(icon_calls) == {
+        "/": False,
+        "/opt": False,
+        "/run/media/alice/USB": False,
+        "/mnt/naspool": True,
+        "/mnt/nfs": True,
+    }
+
+
+def test_collect_drive_snapshot_macos_unchanged(monkeypatch):
+    from types import SimpleNamespace
+    import psutil
+    import atbcmder.ui.file_panel as fp
+    from atbcmder.vfs.connection_manager import ConnectionManager
+
+    monkeypatch.setattr(sys, "platform", "darwin")
+    fake_parts = [
+        SimpleNamespace(device="/dev/disk3s1s1", mountpoint="/", fstype="apfs", opts="ro"),
+        SimpleNamespace(device="devfs", mountpoint="/dev", fstype="devfs", opts="rw"),
+        SimpleNamespace(device="/dev/disk3s6", mountpoint="/System/Volumes/VM", fstype="apfs", opts="rw"),
+        SimpleNamespace(device="/dev/disk3s5", mountpoint="/System/Volumes/Data", fstype="apfs", opts="rw"),
+        SimpleNamespace(
+            device="/dev/disk5s1",
+            mountpoint="/Library/Developer/CoreSimulator/Volumes/iOS_21",
+            fstype="apfs",
+            opts="ro",
+        ),
+        SimpleNamespace(device="/dev/disk6s1", mountpoint="/private/var/folders/xx", fstype="apfs", opts="rw"),
+        SimpleNamespace(device="/dev/disk4s1", mountpoint="/Volumes/ExternalSSD", fstype="exfat", opts="rw"),
+        SimpleNamespace(device="//nas/share", mountpoint="/Volumes/NAS", fstype="smbfs", opts="rw"),
+        SimpleNamespace(device="custom", mountpoint="/tmp/custom_mac_mount", fstype="apfs", opts="rw"),
+    ]
+    monkeypatch.setattr(psutil, "disk_partitions", lambda all=False: fake_parts)
+    monkeypatch.setattr(fp, "get_cloud_drives", lambda: [])
+    monkeypatch.setattr(ConnectionManager, "list_connections", lambda self: [])
+    monkeypatch.setattr(fp, "get_drive_icon", lambda *args, **kwargs: QIcon())
+
+    snapshot = fp.collect_drive_snapshot()
+    mounts = [item.data for item in snapshot]
+    assert mounts == ["/", "/Volumes/ExternalSSD", "/Volumes/NAS", "/tmp/custom_mac_mount"]

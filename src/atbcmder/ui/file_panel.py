@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 from dataclasses import dataclass
 from typing import Any
 from PySide6.QtCore import Qt, Signal, QEvent, QObject, QItemSelectionModel, QTimer, QPoint, QSize
@@ -41,7 +42,13 @@ from .overflow_toolbar import OverflowController
 from ..core.theme_manager import ThemeManager
 from ..utils.path_utils import normalize_entered_path, real_home
 from ..utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
-from ..utils.drive_utils import get_volume_info, get_drive_icon, get_cloud_drives
+from ..utils.drive_utils import (
+    get_volume_info,
+    get_drive_icon,
+    get_cloud_drives,
+    is_network_fstype,
+    should_include_linux_mount,
+)
 
 # Moved to submodules in issue #130; re-exported so existing imports keep working.
 from .file_table_view import (  # noqa: F401
@@ -99,6 +106,8 @@ def collect_drive_snapshot() -> tuple[DriveItem, ...]:
     try:
         import psutil
 
+        is_linux = sys.platform.startswith("linux")
+
         # Filesystem types that are purely virtual / kernel bookkeeping
         ignore_fs = {"devfs", "autofs", "nullfs", "synthfs", "devicefs"}
 
@@ -115,17 +124,25 @@ def collect_drive_snapshot() -> tuple[DriveItem, ...]:
 
         seen_mounts: set[str] = set()
         for p in psutil.disk_partitions(all=True):
-            if p.fstype in ignore_fs:
-                continue
             mp = p.mountpoint
-            if any(mp.startswith(pfx) for pfx in ignore_prefixes):
-                continue
+            if is_linux:
+                if not should_include_linux_mount(mp, p.fstype, p.device, getattr(p, "opts", "")):
+                    continue
+            else:
+                if p.fstype in ignore_fs:
+                    continue
+                if any(mp.startswith(pfx) for pfx in ignore_prefixes):
+                    continue
             if mp in seen_mounts:
                 continue
             seen_mounts.add(mp)
 
             vol_info = get_volume_info(mp, device=p.device, fstype=p.fstype)
-            is_net = p.fstype.lower() in ("smbfs", "nfs", "cifs", "afp")
+            is_net = (
+                is_network_fstype(p.fstype)
+                if is_linux
+                else p.fstype.lower() in ("smbfs", "nfs", "cifs", "afp")
+            )
             icon = get_drive_icon(mp, is_network=is_net)
             items.append(DriveItem(icon, vol_info.short_name, mp, vol_info.detail_name))
 

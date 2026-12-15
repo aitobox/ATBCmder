@@ -19152,3 +19152,7 @@ msgstr "Aktualisieren Sie ATBCmder mit der Paketverwaltung Ihres Systems."
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "Update nicht überprüft"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Dateisuche (Sekunden):"

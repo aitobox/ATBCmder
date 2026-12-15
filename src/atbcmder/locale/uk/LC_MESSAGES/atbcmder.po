@@ -18993,3 +18993,7 @@ msgstr "Оновлюйте ATBCmder за допомогою менеджера �
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "Оновлення не перевірено"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Пошук файлів (секунди):"

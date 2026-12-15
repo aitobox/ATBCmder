@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.llm_config import LlmConfig
 from atbcmder.core.semantic_filter import AIProviderSettings, SemanticAIClient
+from atbcmder.platform import capabilities
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.utils.qt_utils import (
     delete_thread_when_finished,
@@ -235,7 +236,11 @@ class SemanticFilterPage(BaseOptionsPage):
         self._test_button.setText(tr("Test Model API"))
         self._timeouts_group.setTitle(tr("Timeouts"))
         self._ai_timeout_label.setText(tr("AI request (seconds):"))
-        self._mdfind_timeout_label.setText(tr("Spotlight search (seconds):"))
+        self._mdfind_timeout_label.setText(
+            tr("Spotlight search (seconds):")
+            if capabilities.feature_available(capabilities.SPOTLIGHT_SEARCH)
+            else tr("File search (seconds):")
+        )
         self._provider_combo.blockSignals(True)
         try:
             for i in range(self._provider_combo.count()):

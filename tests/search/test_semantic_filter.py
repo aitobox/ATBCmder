@@ -721,3 +721,17 @@ def test_recursive_search_results_apply_to_flat_view_entries(qtbot, tmp_path) ->
     assert model.flat_view is True
     assert any(entry.path == str(direct) for entry in model.entries)
     assert any(entry.path == str(nested) for entry in model.entries)
+
+
+def test_semantic_filter_page_timeout_label_matches_platform(qapp, monkeypatch) -> None:
+    from atbcmder.ui.options.page_semantic_filter import SemanticFilterPage
+    from tests._platform import pretend_platform
+
+    pretend_platform(monkeypatch, "linux")
+    page_linux = SemanticFilterPage()
+    assert page_linux._mdfind_timeout_label.text() == "File search (seconds):"
+    assert page_linux._mdfind_timeout_spin.isEnabled()
+
+    pretend_platform(monkeypatch, "darwin")
+    page_macos = SemanticFilterPage()
+    assert page_macos._mdfind_timeout_label.text() == "Spotlight search (seconds):"

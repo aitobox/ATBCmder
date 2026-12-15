@@ -591,3 +591,22 @@ def test_page_auto_refresh(qtbot: Any) -> None:
     
     assert cfg.get("auto_refresh", "watch_file_name_change") is True
 
+
+def test_external_tool_group_browse_uses_usr_bin_on_linux(qapp, monkeypatch) -> None:
+    from PySide6.QtWidgets import QFileDialog
+    from atbcmder.ui.options.external_tool_group import ExternalToolGroup
+
+    captured: list[str] = []
+
+    def fake_open(_parent, _caption, start_dir, *_args, **_kwargs):
+        captured.append(start_dir)
+        return "/usr/bin/vim", ""
+
+    monkeypatch.setattr("sys.platform", "linux")
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", staticmethod(fake_open))
+
+    group = ExternalToolGroup("editor", lambda: None)
+    group._browse()
+    assert captured == ["/usr/bin"]
+    assert group.path_edit.text() == "/usr/bin/vim"
+

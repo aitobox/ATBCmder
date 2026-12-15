@@ -18669,3 +18669,7 @@ msgstr "請使用系統的套件管理員更新 ATBCmder。"
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "更新未通過驗證"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "檔案搜尋 (秒):"

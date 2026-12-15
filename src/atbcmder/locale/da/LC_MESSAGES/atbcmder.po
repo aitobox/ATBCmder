@@ -18943,3 +18943,7 @@ msgstr "Opdater ATBCmder med dit systems pakkehåndtering."
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "Opdateringen er ikke bekræftet"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "Filsøgning (sekunder):"

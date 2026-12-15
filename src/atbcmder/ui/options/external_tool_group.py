@@ -1,6 +1,8 @@
 """Options group for the global external viewer or editor (``tools.viewer`` / ``tools.editor``)."""
 from __future__ import annotations
 
+import os
+import sys
 from typing import Callable
 
 from PySide6.QtWidgets import (
@@ -75,12 +77,21 @@ class ExternalToolGroup(QGroupBox):
             widget.setEnabled(on)
 
     def _browse(self) -> None:
-        start = self.path_edit.text().strip() or "/Applications"
+        if sys.platform == "darwin":
+            default_dir = "/Applications"
+        elif sys.platform == "win32":
+            default_dir = os.environ.get("ProgramFiles", "C:\\Program Files")
+        else:
+            default_dir = "/usr/bin"
+        start = self.path_edit.text().strip() or default_dir
         path, _ = QFileDialog.getOpenFileName(self, tr("Choose Application"), start)
         if path:
-            # macOS returns the executable inside a bundle; keep the bundle itself.
-            bundle_end = path.find(".app/")
-            self.path_edit.setText(path[: bundle_end + 4] if bundle_end != -1 else path)
+            if sys.platform == "darwin":
+                # macOS returns the executable inside a bundle; keep the bundle itself.
+                bundle_end = path.find(".app/")
+                self.path_edit.setText(path[: bundle_end + 4] if bundle_end != -1 else path)
+            else:
+                self.path_edit.setText(path)
 
     def load(self, cfg: Config) -> None:
         self.enabled_check.setChecked(bool(cfg.get("tools", f"{self._key}_enabled", default=False)))

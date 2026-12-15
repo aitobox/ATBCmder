@@ -18540,3 +18540,7 @@ msgstr "システムのパッケージマネージャーで ATBCmder をアッ�
 #: src/atbcmder/ui/upgrade_dialog.py:469
 msgid "Update Not Verified"
 msgstr "アップデートを検証できません"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:242
+msgid "File search (seconds):"
+msgstr "ファイル検索 (秒):"

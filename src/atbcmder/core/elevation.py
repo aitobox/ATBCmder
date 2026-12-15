@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from atbcmder.core import elevated_helper
+from atbcmder.platform.capabilities import is_packaged_build
 from atbcmder.platform.macos_sandbox import is_sandboxed
 
 
@@ -79,7 +80,7 @@ class ElevatorBase(ABC):
         helper by path in isolated mode, which works under sudo/pkexec even
         though they strip PYTHONPATH.
         """
-        if getattr(sys, "frozen", False):
+        if is_packaged_build():
             return [sys.executable, elevated_helper.FROZEN_FLAG, op, *args]
         return [sys.executable, "-I", os.path.abspath(elevated_helper.__file__), op, *args]
 

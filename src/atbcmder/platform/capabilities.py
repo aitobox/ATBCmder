@@ -12,6 +12,7 @@ macOS keeps every feature: each check returns ``True`` on ``darwin``.
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 import shutil
 import sys
 from collections.abc import Callable
@@ -120,6 +121,26 @@ def feature_available(
         return False
     # recent_changes runs on the atbsys bridge, which has a Linux build.
     return True
+
+
+def is_packaged_build(
+    exe_dir: Path | None = None,
+    *,
+    is_compiled: bool | None = None,
+) -> bool:
+    """Return True when running from a frozen app or Nuitka standalone bundle.
+
+    Nuitka leaves ``sys.frozen`` unset but defines ``__compiled__`` in compiled
+    modules, and Linux packages place an ``install_source`` marker next to the
+    executable, so any of those indicates a packaged build.
+    """
+    if getattr(sys, "frozen", False):
+        return True
+    compiled = ("__compiled__" in globals()) if is_compiled is None else is_compiled
+    if compiled:
+        return True
+    target_dir = Path(sys.executable).resolve().parent if exe_dir is None else exe_dir
+    return (target_dir / "install_source").is_file()
 
 
 def notify_feature_unavailable(parent: QWidget | None, feature_title: str) -> None:

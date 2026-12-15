@@ -14,7 +14,9 @@ import subprocess
 import sys
 from typing import Optional
 
-from PySide6.QtCore import QObject, QProcess
+from PySide6.QtCore import QObject, QProcess, QProcessEnvironment
+
+from atbcmder.platform.capabilities import is_packaged_build
 
 logger = logging.getLogger(__name__)
 
@@ -23,15 +25,8 @@ BINARY_NAME = "atbsys"
 
 
 def _is_packaged_build(exe_dir: Path) -> bool:
-    """True for a frozen app or a Nuitka standalone bundle.
-
-    Nuitka leaves sys.frozen unset but defines ``__compiled__`` in compiled
-    modules, and the Linux packages ship an ``install_source`` marker next to
-    the executable, so either one also counts as a packaged build.
-    """
-    if getattr(sys, "frozen", False) or "__compiled__" in globals():
-        return True
-    return (exe_dir / "install_source").is_file()
+    """True for a frozen app or a Nuitka standalone bundle."""
+    return is_packaged_build(exe_dir, is_compiled="__compiled__" in globals())
 
 class AtbSysInstaller:
     """Manages discovery, validation, and compilation of atbsys binary."""
@@ -87,6 +82,7 @@ class AtbSysInstaller:
             repo_candidates = [
                 repo_root / "src" / "atbsys-bridge" / "bin" / BINARY_NAME,  # go build -o bin/atbsys
                 repo_root / "src" / "atbsys-bridge" / BINARY_NAME,
+                repo_root / "build" / "linux" / BINARY_NAME,  # scripts/linux/build_atbsys_linux.sh
                 repo_root / "atbsys-bridge" / "bin" / BINARY_NAME,
                 repo_root / "atbsys-bridge" / BINARY_NAME,
                 repo_root / "bin" / BINARY_NAME,
@@ -139,6 +135,27 @@ class AtbSysInstaller:
         )
 
     @classmethod
+    def _go_build_env(cls, repo_root: Path) -> dict[str, str]:
+        """Build environment for direct ``go build`` invocations.
+
+        Honors ``src/atbsys-bridge/.go-version`` via ``GOTOOLCHAIN`` when not
+        already overridden and builds statically on Linux (``CGO_ENABLED=0``).
+        """
+        env = dict(os.environ)
+        env["GOWORK"] = "off"
+        if not env.get("GOTOOLCHAIN"):
+            go_version_file = repo_root / "src" / "atbsys-bridge" / ".go-version"
+            try:
+                version = go_version_file.read_text(encoding="utf-8").strip()
+                if version:
+                    env["GOTOOLCHAIN"] = f"go{version}"
+            except OSError:
+                pass
+        if sys.platform.startswith("linux"):
+            env.setdefault("CGO_ENABLED", "0")
+        return env
+
+    @classmethod
     def build_binary(cls, timeout_sec: int = 120, universal: bool = False) -> Path | None:
         """Synchronously execute build script or go build to produce atbsys binary."""
         if not cls.can_build():
@@ -180,6 +197,7 @@ class AtbSysInstaller:
                 res = subprocess.run(
                     ["go", "build", "-ldflags=-s -w", "-o", str(target_bin), "."],
                     cwd=str(atbsys_dir),
+                    env=cls._go_build_env(repo_root),
                     capture_output=True,
                     text=True,
                     timeout=timeout_sec,
@@ -238,6 +256,10 @@ class AtbSysInstaller:
             if not atbsys_dir.exists():
                 atbsys_dir = repo_root / "atbsys-bridge"
             target_bin.parent.mkdir(parents=True, exist_ok=True)
+            qenv = QProcessEnvironment.systemEnvironment()
+            for key, value in cls._go_build_env(repo_root).items():
+                qenv.insert(key, value)
+            proc.setProcessEnvironment(qenv)
             proc.setWorkingDirectory(str(atbsys_dir))
             proc.start("go", ["build", "-ldflags=-s -w", "-o", str(target_bin), "."])
 

@@ -13,16 +13,35 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 from pathlib import Path
 import sys
+from types import ModuleType
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from atbcmder.core.update_signing import build_signed_message, compute_file_sha256
+def _load_update_signing() -> ModuleType:
+    """Load update_signing.py by path so the atbcmder package (and PySide6) is never imported.
+
+    The release containers that run this script have no Qt runtime libraries (libEGL etc.),
+    and atbcmder/__init__.py pulls in PySide6.QtWidgets.
+    """
+    module_path = Path(__file__).resolve().parents[2] / "src" / "atbcmder" / "core" / "update_signing.py"
+    spec = importlib.util.spec_from_file_location("_atb_update_signing", module_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load {module_path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+_update_signing = _load_update_signing()
+build_signed_message = _update_signing.build_signed_message
+compute_file_sha256 = _update_signing.compute_file_sha256
 
 ARTIFACT_SUFFIXES = (".AppImage", ".deb", ".rpm", ".tar.gz")
 KEY_ENV = "LINUX_UPDATE_SIGNING_KEY"

@@ -221,6 +221,20 @@ jobs:
             formats: 'rpm-zypper'
 
     steps:
+      # Minimal images (opensuse/leap) ship without tar/gzip, which actions/checkout needs.
+      - name: Install checkout prerequisites
+        shell: sh
+        run: |
+          if ! command -v tar >/dev/null 2>&1 || ! command -v gzip >/dev/null 2>&1; then
+            if command -v zypper >/dev/null 2>&1; then
+              zypper --non-interactive install --no-recommends tar gzip
+            elif command -v dnf >/dev/null 2>&1; then
+              dnf install -y tar gzip
+            elif command -v apt-get >/dev/null 2>&1; then
+              apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tar gzip
+            fi
+          fi
+
       - name: Check out repository
         uses: actions/checkout@v4
 

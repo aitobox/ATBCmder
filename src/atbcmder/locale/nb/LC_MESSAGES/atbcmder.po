@@ -18944,3 +18944,19 @@ msgstr "Oppdateringen er ikke bekreftet"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "Filsøk (sekunder):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "ATBCmder kjører fra et skrivebeskyttet diskbilde. Flytt den til /Applications først."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "ATBCmder kjører under macOS App Translocation. Flytt den til /Applications først."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "Ingen skrivetilgang til å oppdatere %s."

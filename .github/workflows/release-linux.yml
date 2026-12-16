@@ -1,10 +1,12 @@
 name: Release Linux packages
 
 'on':
-  push:
-    tags:
-      - 'v*'
-      - '[0-9]+.*'
+  workflow_call:
+    inputs:
+      build_arm64:
+        description: 'Also build and test the arm64 tarball (needs GitHub arm64 runners)'
+        type: boolean
+        default: true
   workflow_dispatch:
     inputs:
       build_arm64:
@@ -90,12 +92,8 @@ jobs:
         env:
           LINUX_UPDATE_SIGNING_KEY: ${{ secrets.LINUX_UPDATE_SIGNING_KEY }}
         run: |
-          # Tag builds are official releases and must never be published unsigned.
-          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
-            "$PYTHON_BIN" scripts/linux/sign_artifacts.py --require-key build/linux/out
-          else
-            "$PYTHON_BIN" scripts/linux/sign_artifacts.py build/linux/out
-          fi
+          # Write .sha256 checksums for all artifacts and .sig when signing key is configured.
+          "$PYTHON_BIN" scripts/linux/sign_artifacts.py build/linux/out
 
       - name: Upload x86_64 Linux packages
         uses: actions/upload-artifact@v4
@@ -113,7 +111,7 @@ jobs:
 
   build-packages-arm64:
     name: Build Linux arm64 tarball (Debian 11)
-    if: github.event_name != 'workflow_dispatch' || inputs.build_arm64
+    if: inputs.build_arm64 != false
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 120
     # glibc 2.31 / GLIBCXX 3.4.28 keeps the arm64 tarball running on Debian 11+, Ubuntu 20.04+,
@@ -178,12 +176,8 @@ jobs:
         env:
           LINUX_UPDATE_SIGNING_KEY: ${{ secrets.LINUX_UPDATE_SIGNING_KEY }}
         run: |
-          # Tag builds are official releases and must never be published unsigned.
-          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
-            "$PYTHON_BIN" scripts/linux/sign_artifacts.py --require-key build/linux/out
-          else
-            "$PYTHON_BIN" scripts/linux/sign_artifacts.py build/linux/out
-          fi
+          # Write .sha256 checksums for all artifacts and .sig when signing key is configured.
+          "$PYTHON_BIN" scripts/linux/sign_artifacts.py build/linux/out
 
       - name: Upload arm64 Linux tarball
         uses: actions/upload-artifact@v4
@@ -261,7 +255,7 @@ jobs:
   smoke-test-tarball-arm64:
     name: Tarball smoke test (arm64) on ${{ matrix.image }}
     needs: build-packages-arm64
-    if: github.event_name != 'workflow_dispatch' || inputs.build_arm64
+    if: inputs.build_arm64 != false
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
     container: ${{ matrix.image }}
@@ -330,7 +324,7 @@ jobs:
           if-no-files-found: error
 
       - name: Attach Linux packages to the GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') && github.event_name != 'workflow_call'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}

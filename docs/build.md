@@ -223,8 +223,11 @@ git push origin v3.4.0
    - Merges `arm64` and `x86_64` Mach-O binaries with `lipo` via [`scripts/ci/merge_universal_app.py`](../scripts/ci/merge_universal_app.py).
    - Embeds the sandbox provisioning profile provided via `MAC_PROVISION_PROFILE_BASE64` (or a local `certs/ATBCmder_MAC_Profile.provisionprofile`).
    - Deep-signs with `3rd Party Mac Developer Application` and packages both `arm64` and `universal` PKGs with `3rd Party Mac Developer Installer` via [`scripts/ci/package_store_pkg.sh`](../scripts/ci/package_store_pkg.sh).
-3. **GitHub Release Publishing**:
-   - Attaches `ATBCmder-<version>-arm64.dmg`, `ATBCmder-<version>-x86_64.dmg`, `ATBCmder-<version>-arm64.pkg` (`LSMinimumSystemVersion` 13.0), and `ATBCmder-<version>-universal.pkg` (`LSMinimumSystemVersion` 12.0).
+3. **Unified GitHub Release Publishing**:
+   - Invokes [`.github/workflows/release-linux.yml`](../.github/workflows/release-linux.yml) (`linux-release` job) in parallel with macOS builds so both platforms converge into a single `publish-release` job.
+   - Runs [`scripts/ci/generate_latest_json.py`](../scripts/ci/generate_latest_json.py) to extract version release notes, write missing `.sha256` sidecars, generate `checksums.txt`, and emit one unified `latest.json` manifest.
+   - Attaches `ATBCmder-<version>-arm64.dmg`, `ATBCmder-<version>-x86_64.dmg`, `ATBCmder-<version>-arm64.pkg` (`LSMinimumSystemVersion` 13.0), `ATBCmder-<version>-universal.pkg` (`LSMinimumSystemVersion` 12.0), all Linux packages (`AppImage`, `tar.gz`, `deb`, `rpm`, `PKGBUILD`), `.sha256`/`.sig` sidecars, `checksums.txt`, and `latest.json`.
+   - Clients check GitHub Releases `latest.json` as the primary update channel and automatically fall back to the self-hosted CDN mirror (`https://storage.aitobox.com/@s/bNAshV6G/ATBCmder`) when GitHub is unreachable or missing a matching asset.
 
 ### Required Apple Certificates & GitHub Secrets
 Export these 3 certificates from Keychain Access into a password-protected `.p12` (`base64 -i ~/Downloads/certs.p12 | pbcopy`):
@@ -346,17 +349,17 @@ Each portable tarball unpacks into a single `ATBCmder-<ver>-linux-<arch>/` folde
 - [`scripts/linux/verify_linux_abi.py`](../scripts/linux/verify_linux_abi.py) reads every ELF file in the bundle with `readelf` and fails if a file is built for the wrong machine, needs a `GLIBC_*` or `GLIBCXX_*` symbol version above the floor, or links a library that is neither bundled nor on the host allowlist. Override the floors with `--max-glibc` / `--max-glibcxx`, and the `readelf` binary with `READELF`.
 
 #### Release workflow
-[`.github/workflows/release-linux.yml`](../.github/workflows/release-linux.yml) runs on version tags and on manual dispatch:
+[`.github/workflows/release-linux.yml`](../.github/workflows/release-linux.yml) is invoked by [`.github/workflows/release.yml`](../.github/workflows/release.yml) on version tags (`workflow_call`) and can also be triggered manually via `workflow_dispatch`:
 
 1. `build-packages` builds, checks and packages `x86_64` and uploads the `linux-packages-x86_64` artifact.
 2. `build-packages-arm64` does the same for `arm64` on an `ubuntu-24.04-arm` runner and uploads `linux-packages-arm64`. On manual runs it can be turned off with the `build_arm64` input (default `true`).
 3. `smoke-test` installs the native packages on Debian 12, Ubuntu 22.04, Fedora and openSUSE Leap. `smoke-test-tarball-x86_64` (AlmaLinux 8, Ubuntu 20.04, Ubuntu 24.04, Fedora) and `smoke-test-tarball-arm64` (Debian 11, Ubuntu 20.04, Ubuntu 24.04, Fedora) run each tarball on a bare system with only the desktop runtime installed (`smoke_test_packages.sh dist tarball-clean`), which proves the bundled XCB libraries are enough.
-4. `publish-linux-release` merges both architectures into one `linux-packages` artifact, and on a tag push attaches every file (with its `.sha256` and `.sig`) to the GitHub Release for that tag. It runs only when the build and smoke jobs passed; when the arm64 jobs are skipped it publishes the `x86_64` files alone.
+4. `publish-linux-release` merges both architectures into one `linux-packages` artifact. When called from `release.yml`, the parent workflow's `publish-release` job aggregates these packages with the macOS artifacts into a single `latest.json` and publishes everything atomically to GitHub Releases.
 
 [`scripts/linux/smoke_test_packages.sh`](../scripts/linux/smoke_test_packages.sh) installs and smoke-tests each format and can be run locally against a `dist/` folder.
 
-### 3. Ed25519 Update Signing Keys
-AppImage and tarball installations support in-app updates verified against an Ed25519 signature covering the exact artifact filename and its SHA-256 digest:
+### 3. Update Integrity & Optional Ed25519 Signing Keys
+AppImage and tarball installations support in-app updates from GitHub Releases (primary) or the self-hosted CDN (fallback). By default, downloads are verified over HTTPS against the published SHA-256 checksum (`latest.json` / `.sha256`). Optionally, an Ed25519 signature covering the exact artifact filename and its SHA-256 digest can be enforced:
 
 1. **Generate a keypair once** on a trusted machine:
    ```bash
@@ -366,12 +369,12 @@ AppImage and tarball installations support in-app updates verified against an Ed
 2. Store `LINUX_UPDATE_SIGNING_KEY` in GitHub **Settings → Secrets and variables → Actions**. Never commit the private key.
 3. Place the public key in `LINUX_UPDATE_PUBLIC_KEY_HEX` inside [`src/atbcmder/core/update_signing.py`](../src/atbcmder/core/update_signing.py).
 
-While `LINUX_UPDATE_PUBLIC_KEY_HEX` is empty, the Linux updater notifies users of new versions and links to the download page without auto-installing. Tag builds (`v*`) require `LINUX_UPDATE_SIGNING_KEY` (`sign_artifacts.py --require-key`).
+When `LINUX_UPDATE_PUBLIC_KEY_HEX` is empty, writable AppImage and tarball installs verify HTTPS downloads using SHA-256; once a public key is configured, the updater automatically requires and verifies `.sig` sidecars as well.
 
 To rotate keys: run `--keygen` again, ship a transitional release signed by the old key containing the new public key (or ask users to update manually once), then switch the secret.
 
-### 4. Publishing to the Download Mirror
-Tag builds attach every Linux file to the GitHub Release automatically. For the download mirror, upload all files from the merged `linux-packages` workflow artifact (both architectures) together with their `.sha256` and `.sig` sidecars **flat** (no subdirectories) into `https://storage.aitobox.com/@s/atbcenter/ATBCmder`, alongside the macOS DMGs. The in-app updater picks the tarball that matches the machine's architecture (`linux-x86_64` or `linux-arm64`) and never offers an AppImage, deb or rpm to arm64 installs.
+### 4. Publishing to the Fallback CDN Mirror
+Tag builds publish every macOS and Linux asset plus `latest.json` and `checksums.txt` to GitHub Releases automatically. To keep the self-hosted fallback CDN mirror synchronized, upload the macOS DMGs and all files from the merged `linux-packages` workflow artifact (both architectures) together with their `.sha256` (and optional `.sig`) sidecars **flat** (no subdirectories) into `https://storage.aitobox.com/@s/bNAshV6G/ATBCmder`. The in-app updater selects the artifact matching the host OS, CPU architecture, and Linux `install_source`.
 
 ### 5. Linux v1 Known Limitations
 - **Input methods**: Bundled PySide6 builds ship IBus and Compose input-method plugins. Wayland sessions use Qt's native `text-input` protocol. On X11 with `fcitx5`, set `QT_IM_MODULE=ibus` to use fcitx5's IBus compatibility frontend; bundled `fcitx5-qt` support is planned for a future release.

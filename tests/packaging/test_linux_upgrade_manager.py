@@ -259,7 +259,7 @@ def test_detect_install_source_falls_back_to_appimage_env_then_unknown(tmp_path)
     assert um.detect_linux_install_source(env={}, exe_path=exe) == "unknown"
 
 
-def test_can_self_update_only_for_signed_writable_appimage_or_tarball(tmp_path):
+def test_can_self_update_writable_appimage_or_tarball_and_auto_install_checks(tmp_path):
     _private, public = _keypair()
     appimage = tmp_path / APPIMAGE
     appimage.write_text("")
@@ -267,12 +267,54 @@ def test_can_self_update_only_for_signed_writable_appimage_or_tarball(tmp_path):
     exe = tmp_path / "opt" / "ATBCmder"
     exe.parent.mkdir()
     exe.write_text("")
+    # Under Scheme A, writable AppImage/tarball can self-update even without a signing key.
     assert um.can_self_update_linux("appimage", env=env, public_key_hex=public)
     assert um.can_self_update_linux("tarball", env={}, exe_path=exe, public_key_hex=public)
+    assert um.can_self_update_linux("appimage", env=env, public_key_hex="")
     assert not um.can_self_update_linux("appimage", env={}, public_key_hex=public)
-    assert not um.can_self_update_linux("appimage", env=env, public_key_hex="")
     for source in ("deb", "rpm", "aur", "unknown"):
         assert not um.can_self_update_linux(source, env=env, exe_path=exe, public_key_hex=public)
+
+    sha_only = um.VersionInfo("2.1.0", "https://h/" + APPIMAGE, APPIMAGE, expected_sha256="a" * 64)
+    sig_and_sha = um.VersionInfo(
+        "2.1.0", "https://h/" + APPIMAGE, APPIMAGE, sig_url="https://h/" + APPIMAGE + ".sig", expected_sha256="a" * 64
+    )
+    no_integrity = um.VersionInfo("2.1.0", "https://h/" + APPIMAGE, APPIMAGE)
+
+    # Key configured -> requires .sig; key empty -> requires SHA-256 (inline or sidecar).
+    assert not um.can_auto_install_linux(sha_only, "appimage", env=env, public_key_hex=public)
+    assert um.can_auto_install_linux(sig_and_sha, "appimage", env=env, public_key_hex=public)
+    assert um.can_auto_install_linux(sha_only, "appimage", env=env, public_key_hex="")
+    assert not um.can_auto_install_linux(no_integrity, "appimage", env=env, public_key_hex="")
+
+
+def test_install_appimage_scheme_a_sha256(appimage_update):
+    downloaded, target, _sig, _public = appimage_update
+    expected_sha = compute_file_sha256(downloaded)
+    assert um.install_linux_appimage(
+        str(downloaded), str(target), None, APPIMAGE, public_key_hex="", expected_sha256=expected_sha
+    )
+    assert target.read_bytes() == b"new appimage"
+
+    with pytest.raises(um.UpdateVerificationError):
+        um.install_linux_appimage(
+            str(downloaded), str(target), None, APPIMAGE, public_key_hex="", expected_sha256="0" * 64
+        )
+
+
+def test_install_tarball_scheme_a_sha256(tarball_install):
+    _private_key, _public2, install_dir, downloads = tarball_install
+    archive = _tarball(downloads / TARBALL, _good_tarball)
+    tar_sha = compute_file_sha256(archive)
+    assert um.install_linux_tarball(
+        str(archive), str(install_dir), None, TARBALL, public_key_hex="", expected_sha256=tar_sha
+    )
+    assert (install_dir / "data" / "data.txt").read_text() == "new data"
+
+    with pytest.raises(um.UpdateVerificationError):
+        um.install_linux_tarball(
+            str(archive), str(install_dir), None, TARBALL, public_key_hex="", expected_sha256="f" * 64
+        )
 
 
 # ── Signature download ────────────────────────────────────────────────────────
@@ -509,16 +551,34 @@ def test_install_tarball_restores_old_install_when_swap_fails(tarball_install, m
 def test_install_worker_dispatches_by_platform_and_source(tmp_path, monkeypatch):
     calls = []
     monkeypatch.setattr(um, "install_dmg", lambda path: calls.append(("dmg", path)) or True)
-    monkeypatch.setattr(um, "install_linux_appimage", lambda *a, **k: calls.append(("appimage",) + a) or True)
-    monkeypatch.setattr(um, "install_linux_tarball", lambda *a, **k: calls.append(("tarball",) + a) or True)
+    monkeypatch.setattr(
+        um,
+        "install_linux_appimage",
+        lambda *a, **k: calls.append(("appimage", *a, k.get("expected_sha256"))) or True,
+    )
+    monkeypatch.setattr(
+        um,
+        "install_linux_tarball",
+        lambda *a, **k: calls.append(("tarball", *a, k.get("expected_sha256"))) or True,
+    )
     downloaded = tmp_path / APPIMAGE
     downloaded.write_bytes(b"x")
+    sha = "a" * 64
     (tmp_path / (APPIMAGE + ".sig")).write_bytes(b"sig")
+    (tmp_path / (APPIMAGE + ".sha256")).write_text(sha + "\n", encoding="utf-8")
 
+    # Scheme A (no public key): reads .sha256 sidecar or explicit expected_sha256.
+    monkeypatch.setattr(um.update_signing, "LINUX_UPDATE_PUBLIC_KEY_HEX", "")
     for kwargs in (
         {"platform_name": "darwin"},
         {"platform_name": "linux", "install_source": "appimage", "target": "/apps/a.AppImage"},
-        {"platform_name": "linux", "install_source": "tarball", "target": "/opt/atbcmder", "sig_data": b"s2"},
+        {
+            "platform_name": "linux",
+            "install_source": "tarball",
+            "target": "/opt/atbcmder",
+            "sig_data": b"s2",
+            "expected_sha256": "b" * 64,
+        },
     ):
         worker = um.InstallWorker(str(downloaded), **kwargs)
         ok, errors = [], []
@@ -529,9 +589,21 @@ def test_install_worker_dispatches_by_platform_and_source(tmp_path, monkeypatch)
 
     assert calls == [
         ("dmg", str(downloaded)),
-        ("appimage", str(downloaded), "/apps/a.AppImage", b"sig", APPIMAGE),
-        ("tarball", str(downloaded), "/opt/atbcmder", b"s2", APPIMAGE),
+        ("appimage", str(downloaded), "/apps/a.AppImage", b"sig", APPIMAGE, sha),
+        ("tarball", str(downloaded), "/opt/atbcmder", b"s2", APPIMAGE, "b" * 64),
     ]
+
+    # When a signing key is configured, InstallWorker requires .sig instead of .sha256.
+    calls.clear()
+    _priv, pub = _keypair()
+    monkeypatch.setattr(um.update_signing, "LINUX_UPDATE_PUBLIC_KEY_HEX", pub)
+    worker = um.InstallWorker(str(downloaded), platform_name="linux", install_source="appimage", target="/apps/a.AppImage")
+    ok, errors = [], []
+    worker.installed.connect(ok.append)
+    worker.error.connect(errors.append)
+    worker.run()
+    assert ok == [True] and not errors
+    assert calls == [("appimage", str(downloaded), "/apps/a.AppImage", b"sig", APPIMAGE, None)]
 
 
 @pytest.mark.parametrize("source", ["deb", "rpm", "aur", "unknown"])

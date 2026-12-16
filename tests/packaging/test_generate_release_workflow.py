@@ -18,7 +18,11 @@ def test_generate_workflow_both_both_yes():
     jobs = data.get("jobs", {})
     assert "build-matrix" in jobs
     assert "build-universal-pkg" in jobs
+    assert "linux-release" in jobs
+    assert jobs["linux-release"]["uses"] == "./.github/workflows/release-linux.yml"
     assert "publish-release" in jobs
+    assert "linux-release" in jobs["publish-release"]["needs"]
+    assert "ubuntu" not in yaml_str
     matrix = jobs["build-matrix"]["strategy"]["matrix"]["include"]
     assert len(matrix) == 4
     targets = [m["target"] for m in matrix]
@@ -28,11 +32,12 @@ def test_generate_workflow_both_both_yes():
     assert "store-x86_64" in targets
 
 def test_generate_workflow_arm64_dmg_only_no_release():
-    yaml_str = generate_workflow_yaml(arch="arm64", package_type="dmg", create_release=False)
+    yaml_str = generate_workflow_yaml(arch="arm64", package_type="dmg", create_release=False, include_linux=False)
     data = yaml.safe_load(yaml_str)
     jobs = data.get("jobs", {})
     assert "build-matrix" in jobs
     assert "build-universal-pkg" not in jobs
+    assert "linux-release" not in jobs
     assert "publish-release" not in jobs
     matrix = jobs["build-matrix"]["strategy"]["matrix"]["include"]
     assert len(matrix) == 1
@@ -41,11 +46,12 @@ def test_generate_workflow_arm64_dmg_only_no_release():
     assert matrix[0]["os"] == "macos-latest"
 
 def test_generate_workflow_x86_pkg_only():
-    yaml_str = generate_workflow_yaml(arch="x86_64", package_type="pkg", create_release=True)
+    yaml_str = generate_workflow_yaml(arch="x86_64", package_type="pkg", create_release=True, include_linux=False)
     data = yaml.safe_load(yaml_str)
     jobs = data.get("jobs", {})
     assert "build-matrix" in jobs
     assert "build-universal-pkg" not in jobs
+    assert "linux-release" not in jobs
     assert "publish-release" in jobs
     matrix = jobs["build-matrix"]["strategy"]["matrix"]["include"]
     assert len(matrix) == 1
@@ -72,6 +78,8 @@ def test_generated_workflow_sets_per_target_pkg_deployment_targets():
     uni_step = next(s for s in pkg_steps if s.get("name") == "Package and Sign Universal Mac App Store PKG")
     assert arm_step["env"]["MACOSX_DEPLOYMENT_TARGET"] == "13.0"
     assert uni_step["env"]["MACOSX_DEPLOYMENT_TARGET"] == "12.0"
+    pub_steps = data["jobs"]["publish-release"]["steps"]
+    assert any("generate_latest_json.py" in str(s.get("run", "")) for s in pub_steps)
     with open(".github/workflows/release.yml", "r", encoding="utf-8") as f:
         assert yaml_str == f.read()
 

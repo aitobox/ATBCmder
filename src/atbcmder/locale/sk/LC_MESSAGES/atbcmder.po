@@ -19020,3 +19020,19 @@ msgstr "Aktualizácia nie je overená"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "Vyhľadávanie súborov (sekundy):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "ATBCmder beží z obrazu disku len na čítanie. Najprv ho presuňte do /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "ATBCmder beží v režime macOS App Translocation. Najprv ho presuňte do /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "Chýba povolenie na zápis na aktualizáciu %s."

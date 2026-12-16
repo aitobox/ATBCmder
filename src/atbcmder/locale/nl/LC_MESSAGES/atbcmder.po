@@ -19029,3 +19029,19 @@ msgstr "Update niet geverifieerd"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "Bestanden zoeken (seconden):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "ATBCmder wordt uitgevoerd vanaf een alleen-lezen schijfkopie. Verplaats de app eerst naar /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "ATBCmder wordt uitgevoerd onder macOS App Translocation. Verplaats de app eerst naar /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "Geen schrijfrechten om %s bij te werken."

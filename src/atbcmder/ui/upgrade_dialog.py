@@ -2,19 +2,22 @@
 
 Provides two dialogs:
 
-- :class:`CheckUpdateDialog` — checks for a new version in the background,
-  then either offers to download it or informs the user they are up to date.
-- :class:`DownloadProgressDialog` — downloads the update in the background,
-  shows live progress, and optionally installs the DMG on completion
-  (installation runs on a background thread and reports its real outcome).
+- :class:`CheckUpdateDialog` — checks for a new version in the background
+  (GitHub Releases primary, self-hosted CDN fallback), then either offers to
+  download it or informs the user they are up to date.
+- :class:`DownloadProgressDialog` — runs preflight checks, downloads the update
+  in the background (with CDN fallback on transfer error), verifies integrity,
+  and installs the update off the UI thread.
 
-On Linux the dialogs only download and install an update for AppImage and tarball installs whose
-location is writable and whose release publishes an Ed25519 signature. Every other install (deb,
-rpm, AUR, read-only or unsigned) is told about the new version and offered the download page.
+On Linux the dialogs download and install updates for writable AppImage and
+tarball installs (verifying Ed25519 signatures when configured, or SHA-256
+otherwise). Package-manager and read-only installs (deb, rpm, AUR, read-only)
+are told about the new version and offered the download page.
 """
 from __future__ import annotations
 
 import os
+import sys
 import tempfile
 import time
 
@@ -36,10 +39,12 @@ from atbcmder.core.upgrade_manager import (
     DownloadWorker,
     FetchWorker,
     InstallWorker,
+    UpgradeError,
     VersionInfo,
     can_auto_install_linux,
     compare_versions,
     detect_linux_install_source,
+    preflight_macos_dmg,
     sanitize_dmg_filename,
     sanitize_linux_artifact_filename,
 )
@@ -52,11 +57,23 @@ from .main_window_support import _safe_delete_later
 AUR_HELPER_COMMANDS = ("yay -Syu atbcmder-bin", "paru -Syu atbcmder-bin")
 
 
-def open_download_page() -> None:
+def _normalize_download_page_url(url: str) -> str:
+    cleaned = (url or "").strip()
+    if cleaned.endswith("/releases/latest/download/latest.json"):
+        return cleaned[: -len("/download/latest.json")]
+    return cleaned
+
+
+def open_download_page(url: str | None = None) -> None:
     """Open the configured release download page in the default browser."""
-    url: str = Config().get("upgrade", "check_url", default="")
-    if url:
-        QDesktopServices.openUrl(QUrl(url))
+    target = (
+        (url or "").strip()
+        or str(Config().get("upgrade", "download_page_url", default="") or "").strip()
+        or str(Config().get("upgrade", "check_url", default="") or "").strip()
+    )
+    target = _normalize_download_page_url(target)
+    if target:
+        QDesktopServices.openUrl(QUrl(target))
 
 
 class CheckUpdateDialog(QDialog):
@@ -161,15 +178,20 @@ class CheckUpdateDialog(QDialog):
         """Kick off the background version check."""
         if self._closed:
             return  # Dismissed before the delayed check fired.
-        url: str = Config().get("upgrade", "check_url", default="")
-        if not url:
+        check_url: str = str(Config().get("upgrade", "check_url", default="") or "").strip()
+        fallback_url: str = str(Config().get("upgrade", "fallback_url", default="") or "").strip()
+        primary = check_url or fallback_url
+        if not primary:
             self.show_error(tr("Update URL not configured."))
             return
+        secondary = fallback_url if (check_url and fallback_url and fallback_url != check_url) else None
 
-        if self.install_source is None:
-            self.worker = FetchWorker(url)
-        else:
-            self.worker = FetchWorker(url, install_source=self.install_source)
+        kwargs: dict[str, object] = {}
+        if secondary is not None:
+            kwargs["fallback_url"] = secondary
+        if self.install_source is not None:
+            kwargs["install_source"] = self.install_source
+        self.worker = FetchWorker(primary, **kwargs)  # type: ignore[arg-type]
         self.worker.result_ready.connect(self.on_result)
         self.worker.error.connect(self.show_error)
         self.worker.start()
@@ -210,7 +232,8 @@ class CheckUpdateDialog(QDialog):
 
     def open_download_page(self) -> None:
         """Open the release download page and close the dialog."""
-        open_download_page()
+        release_url = self.latest_info.release_url if self.latest_info is not None else None
+        open_download_page(release_url)
         self.accept()
 
     def show_error(self, msg: str) -> None:
@@ -324,9 +347,16 @@ class DownloadProgressDialog(QDialog):
     # ------------------------------------------------------------------
 
     def _start_download_worker(self) -> None:
-        """Resolve destination path, create and start :class:`DownloadWorker`."""
+        """Run preflight checks, resolve destination path, and start :class:`DownloadWorker`."""
         if self._closed:
             return  # Cancelled before the delayed start fired.
+        if self.install_source is None and sys.platform == "darwin":
+            try:
+                preflight_macos_dmg()
+            except UpgradeError as exc:
+                self.on_error(str(exc))
+                return
+
         dest_dir: str = Config().get("upgrade", "download_dir", default="")
         if not dest_dir:
             dest_dir = tempfile.gettempdir()
@@ -339,13 +369,37 @@ class DownloadProgressDialog(QDialog):
             self.on_error(tr("The update file name is invalid."))
             return
         self.dest_path = os.path.join(dest_dir, filename)
+
+        fallback_url = str(Config().get("upgrade", "fallback_url", default="") or "").strip()
+        use_fallback = (
+            fallback_url
+            if (
+                self.info.source != "cdn"
+                and fallback_url.startswith(("https://", "http://"))
+                and fallback_url != self.info.download_url
+            )
+            else None
+        )
+        worker_kwargs: dict[str, object] = {}
+        if self.info.expected_sha256:
+            worker_kwargs["expected_sha256"] = self.info.expected_sha256
+        if use_fallback:
+            worker_kwargs["fallback_check_url"] = use_fallback
+            worker_kwargs["version"] = self.info.version
+        if self.install_source is not None:
+            worker_kwargs["install_source"] = self.install_source
+
         if self.install_source is None:
             self.worker = DownloadWorker(
-                self.info.download_url, self.dest_path, self.info.sha256_url
+                self.info.download_url, self.dest_path, self.info.sha256_url, **worker_kwargs  # type: ignore[arg-type]
             )
         else:
             self.worker = DownloadWorker(
-                self.info.download_url, self.dest_path, self.info.sha256_url, self.info.sig_url
+                self.info.download_url,
+                self.dest_path,
+                self.info.sha256_url,
+                self.info.sig_url,
+                **worker_kwargs,  # type: ignore[arg-type]
             )
         self.worker.progress.connect(self.on_progress)
         self.worker.finished.connect(self.on_finished)
@@ -414,9 +468,13 @@ class DownloadProgressDialog(QDialog):
         if self.install_source is None:
             self.install_worker = InstallWorker(path)
         else:
-            self.install_worker = InstallWorker(
-                path, install_source=self.install_source, expected_filename=os.path.basename(path)
-            )
+            install_kwargs: dict[str, object] = {
+                "install_source": self.install_source,
+                "expected_filename": os.path.basename(path),
+            }
+            if self.info.expected_sha256:
+                install_kwargs["expected_sha256"] = self.info.expected_sha256
+            self.install_worker = InstallWorker(path, **install_kwargs)  # type: ignore[arg-type]
             self.install_worker.verification_failed.connect(self.on_verification_failed)
         self.install_worker.installed.connect(self.on_installed)
         self.install_worker.error.connect(self.on_install_error)
@@ -460,7 +518,7 @@ class DownloadProgressDialog(QDialog):
     def on_verification_failed(self, msg: str) -> None:
         """Linux: the update did not verify, so nothing was installed; offer the download page."""
         self._finish_install()
-        for leftover in (self.dest_path, self.dest_path + ".sig"):
+        for leftover in (self.dest_path, self.dest_path + ".sig", self.dest_path + ".sha256"):
             if leftover and os.path.exists(leftover):
                 try:
                     os.remove(leftover)
@@ -474,7 +532,7 @@ class DownloadProgressDialog(QDialog):
         page_btn = box.addButton(tr("Open Download Page"), QMessageBox.ButtonRole.AcceptRole)
         box.exec()
         if box.clickedButton() is page_btn:
-            open_download_page()
+            open_download_page(self.info.release_url)
         _safe_delete_later(box)
         self.reject()
 

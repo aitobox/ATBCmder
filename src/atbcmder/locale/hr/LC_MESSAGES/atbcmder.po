@@ -19004,3 +19004,19 @@ msgstr "Ažuriranje nije provjereno"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "Pretraživanje datoteka (sekunde):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "ATBCmder se izvodi sa slike diska samo za čitanje. Prvo ga premjestite u /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "ATBCmder se izvodi pod macOS App Translocationom. Prvo ga premjestite u /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "Nema dopuštenja za pisanje za ažuriranje %s."

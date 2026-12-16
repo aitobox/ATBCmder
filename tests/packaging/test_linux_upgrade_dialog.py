@@ -96,7 +96,9 @@ def test_download_passes_signature_and_install_verifies(qapp, linux, tmp_path, m
         dlg = upgrade_dialog.DownloadProgressDialog(_info(), install_source="appimage")
         dlg._start_download_worker()
         dest = str(tmp_path / APPIMAGE)
-        download.assert_called_once_with(_info().download_url, dest, _info().sha256_url, _info().sig_url)
+        download.assert_called_once_with(
+            _info().download_url, dest, _info().sha256_url, _info().sig_url, install_source="appimage"
+        )
         monkeypatch.setattr(QMessageBox, "question", lambda *a, **kw: QMessageBox.StandardButton.Yes)
         dlg.on_finished(dest)
         install.assert_called_once_with(dest, install_source="appimage", expected_filename=APPIMAGE)
@@ -106,6 +108,59 @@ def test_download_passes_signature_and_install_verifies(qapp, linux, tmp_path, m
             dlg.on_installed(True)
         assert "restart" in info_box.call_args.args[2].lower()
         dlg.close()
+
+
+def test_github_manifest_passes_inline_sha256_and_fallback_and_release_url(qapp, linux, tmp_path, monkeypatch):
+    expected_sha = "a" * 64
+    rel_url = "https://github.com/aitobox/ATBCmder/releases/tag/99.0.0"
+    gh_info = VersionInfo(
+        version="99.0.0",
+        download_url="https://github.com/aitobox/ATBCmder/releases/download/99.0.0/" + APPIMAGE,
+        filename=APPIMAGE,
+        sha256_url=None,
+        sig_url=None,
+        expected_sha256=expected_sha,
+        release_url=rel_url,
+        source="github",
+    )
+    cfg_values = {
+        ("upgrade", "download_dir"): str(tmp_path),
+        ("upgrade", "fallback_url"): "https://storage.aitobox.com/@s/bNAshV6G/ATBCmder",
+    }
+    monkeypatch.setattr(
+        upgrade_dialog.Config,
+        "get",
+        lambda self, *a, **kw: cfg_values.get(a[:2], kw.get("default", "")),
+    )
+    with patch("atbcmder.ui.upgrade_dialog.DownloadWorker") as download, \
+            patch("atbcmder.ui.upgrade_dialog.InstallWorker") as install:
+        dlg = upgrade_dialog.DownloadProgressDialog(gh_info, install_source="appimage")
+        dlg._start_download_worker()
+        dest = str(tmp_path / APPIMAGE)
+        download.assert_called_once_with(
+            gh_info.download_url,
+            dest,
+            None,
+            None,
+            expected_sha256=expected_sha,
+            fallback_check_url="https://storage.aitobox.com/@s/bNAshV6G/ATBCmder",
+            version="99.0.0",
+            install_source="appimage",
+        )
+        monkeypatch.setattr(QMessageBox, "question", lambda *a, **kw: QMessageBox.StandardButton.Yes)
+        dlg.on_finished(dest)
+        install.assert_called_once_with(
+            dest, install_source="appimage", expected_filename=APPIMAGE, expected_sha256=expected_sha
+        )
+        dlg.close()
+
+    linux.update(source="deb", auto=False)
+    check_dlg = _check_dialog(qapp, gh_info)
+    with patch("atbcmder.ui.upgrade_dialog.QDesktopServices.openUrl") as open_url:
+        check_dlg.download_page_btn.click()
+    open_url.assert_called_once()
+    assert open_url.call_args.args[0].toString() == rel_url
+    check_dlg.close()
 
 
 def test_download_rejects_non_linux_artifact_name(qapp, linux, monkeypatch):

@@ -15,7 +15,7 @@ from tests._paths import REPO_ROOT
 LINUX_PACKAGING = REPO_ROOT / "packaging" / "linux"
 NFPM_LICENSE_ID = "AGPL-3.0-only OR LicenseRef-ATBCmder-Commercial"
 AUR_LICENSE_EXPR = "license=('AGPL-3.0-only' 'LicenseRef-ATBCmder-Commercial')"
-TARBALL_URL = "https://storage.aitobox.com/sd/atbcenter/ATBCmder/ATBCmder-${pkgver}-linux-x86_64.tar.gz"
+TARBALL_URL = "https://github.com/aitobox/ATBCmder/releases/download/${pkgver}/ATBCmder-${pkgver}-linux-x86_64.tar.gz"
 
 
 def test_dual_license_files_exist_and_identify_agplv3_and_commercial():

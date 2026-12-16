@@ -18531,3 +18531,19 @@ msgstr "업데이트가 확인되지 않음"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "파일 검색(초):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "ATBCmder가 읽기 전용 디스크 이미지에서 실행 중입니다. 먼저 /Applications로 이동하세요."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "ATBCmder가 macOS App Translocation 환경에서 실행 중입니다. 먼저 /Applications로 이동하세요."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "%s을(를) 업데이트할 쓰기 권한이 없습니다."

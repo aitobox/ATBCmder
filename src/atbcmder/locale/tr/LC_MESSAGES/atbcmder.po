@@ -19005,3 +19005,19 @@ msgstr "Güncelleme doğrulanmadı"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "Dosya araması (saniye):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "ATBCmder salt okunur bir disk görüntüsünden çalışıyor. Önce /Applications klasörüne taşıyın."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "ATBCmder, macOS App Translocation altında çalışıyor. Önce /Applications klasörüne taşıyın."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "%s konumunu güncellemek için yazma izni yok."

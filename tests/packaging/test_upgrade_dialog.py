@@ -16,9 +16,10 @@ from PySide6.QtCore import QTimer
 # ---------------------------------------------------------------------------
 
 @pytest.fixture(autouse=True)
-def _macos_dialog_flow(monkeypatch):
+def _macos_dialog_flow(monkeypatch, tmp_path):
     """These tests cover the macOS (.dmg) flow; Linux has test_linux_upgrade_dialog.py."""
     monkeypatch.setattr("atbcmder.ui.upgrade_dialog.IS_LINUX", False)
+    monkeypatch.setattr("atbcmder.ui.upgrade_dialog.preflight_macos_dmg", lambda: tmp_path)
 
 
 def _make_version_info(version: str = "99.0.0") -> object:
@@ -282,3 +283,42 @@ class TestDownloadProgressDialog:
             assert critical_calls and "mount failed" in critical_calls[0][2]
             assert not info_calls
             dlg.close()
+
+
+def test_check_dialog_passes_fallback_url_when_distinct(qapp, monkeypatch) -> None:
+    from atbcmder.core.config import Config
+    from atbcmder.ui.upgrade_dialog import CheckUpdateDialog
+
+    cfg = {
+        ("upgrade", "check_url"): "https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json",
+        ("upgrade", "fallback_url"): "https://storage.aitobox.com/@s/bNAshV6G/ATBCmder",
+    }
+    monkeypatch.setattr(Config, "get", lambda self, *a, **kw: cfg.get(a[:2], kw.get("default", "")))
+    with patch("atbcmder.ui.upgrade_dialog.FetchWorker") as fetch:
+        dlg = CheckUpdateDialog()
+        dlg.start_check()
+        fetch.assert_called_once_with(
+            "https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json",
+            fallback_url="https://storage.aitobox.com/@s/bNAshV6G/ATBCmder",
+        )
+        dlg.close()
+
+
+def test_download_dialog_aborts_on_macos_preflight_failure(qapp, monkeypatch) -> None:
+    from atbcmder.core.upgrade_manager import UpgradeError
+    from atbcmder.ui import upgrade_dialog
+
+    monkeypatch.setattr(upgrade_dialog.sys, "platform", "darwin")
+    monkeypatch.setattr(
+        upgrade_dialog,
+        "preflight_macos_dmg",
+        lambda: (_ for _ in ()).throw(UpgradeError("App Translocation blocked")),
+    )
+    with patch("atbcmder.ui.upgrade_dialog.DownloadWorker") as download:
+        dlg = upgrade_dialog.DownloadProgressDialog(_make_version_info())
+        errors = []
+        monkeypatch.setattr(dlg, "on_error", errors.append)
+        dlg._start_download_worker()
+        download.assert_not_called()
+        assert errors == ["App Translocation blocked"]
+        dlg.close()

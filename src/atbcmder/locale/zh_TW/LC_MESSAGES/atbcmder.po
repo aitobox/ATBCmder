@@ -18673,3 +18673,19 @@ msgstr "更新未通過驗證"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "檔案搜尋 (秒):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "ATBCmder 正在唯讀磁碟映像檔中執行。請先將其移動至 /Applications。"
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "ATBCmder 正在 macOS App Translocation 下執行。請先將其移動至 /Applications。"
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "沒有寫入權限，無法更新 %s。"

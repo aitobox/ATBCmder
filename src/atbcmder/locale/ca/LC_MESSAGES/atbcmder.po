@@ -19110,3 +19110,19 @@ msgstr "Actualització no verificada"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "Cerca de fitxers (segons):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "ATBCmder s'està executant des d'una imatge de disc de només lectura. Moveu-lo primer a /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "ATBCmder s'està executant sota App Translocation de macOS. Moveu-lo primer a /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "No teniu permís d'escriptura per actualitzar %s."

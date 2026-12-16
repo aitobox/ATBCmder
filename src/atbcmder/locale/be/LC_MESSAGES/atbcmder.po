@@ -19029,3 +19029,19 @@ msgstr "Абнаўленне не праверана"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "Пошук файлаў (секунды):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "ATBCmder запушчаны з вобраза дыска толькі для чытання. Спачатку перамясціце яго ў /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "ATBCmder запушчаны ў рэжыме macOS App Translocation. Спачатку перамясціце яго ў /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "Няма правоў на запіс для абнаўлення %s."

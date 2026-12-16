@@ -14,7 +14,7 @@ optdepends=('udisks2: eject removable drives'
 provides=('atbcmder')
 conflicts=('atbcmder')
 options=('!strip' '!debug')
-source=("https://storage.aitobox.com/sd/atbcenter/ATBCmder/ATBCmder-${pkgver}-linux-x86_64.tar.gz")
+source=("https://github.com/aitobox/ATBCmder/releases/download/${pkgver}/ATBCmder-${pkgver}-linux-x86_64.tar.gz")
 sha256sums=('@SHA256@')
 
 package() {

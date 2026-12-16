@@ -1,14 +1,22 @@
 """Upgrade manager core functionality for ATBCmder.
 
-Provides version parsing and comparison utilities, as well as data structures
-for application updates.
+Provides version parsing and comparison utilities, dual-source release discovery
+(GitHub Releases ``latest.json`` primary with self-hosted CDN fallback),
+download/integrity verification, and platform installers for macOS DMG and Linux.
 """
 
+import logging
 import re
 from dataclasses import dataclass
 
+logger = logging.getLogger(__name__)
+
 #: Anchored installer filename pattern (basename only, no path separators).
 _DMG_NAME_RE = re.compile(r"ATBCmder[-_]?(\d+\.\d+\.\d+)[A-Za-z0-9._-]*\.dmg", re.IGNORECASE)
+_DMG_ARCH_TOKEN_RE = re.compile(
+    r"(?<![a-z0-9])(arm64|aarch64|x86_64|x86-64|amd64|intel|universal)(?![a-z0-9])",
+    re.IGNORECASE,
+)
 
 
 @dataclass
@@ -20,6 +28,10 @@ class VersionInfo:
     filename: str
     sha256_url: str | None = None
     sig_url: str | None = None
+    expected_sha256: str | None = None
+    release_notes: str = ""
+    release_url: str | None = None
+    source: str = ""
 
 
 def parse_version_from_filename(filename: str) -> str | None:
@@ -134,6 +146,16 @@ _LINUX_SOURCE_ARTIFACTS = {
     "unknown": ("appimage", "tarball", "deb", "rpm"),
 }
 _SHA256_RE = re.compile(r"^\s*([0-9a-fA-F]{64})\b")
+_SHA256_HEX_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+_MACOS_ARCH_ALIASES = {
+    "arm64": "arm64",
+    "aarch64": "arm64",
+    "x86_64": "x86_64",
+    "x86-64": "x86_64",
+    "amd64": "x86_64",
+    "x64": "x86_64",
+    "intel": "x86_64",
+}
 
 
 class UpgradeError(Exception):
@@ -208,13 +230,13 @@ def can_self_update_linux(
 ) -> bool:
     """Return whether this copy can download and install an update by itself.
 
-    Needs an AppImage or tarball install whose location is writable and a configured release
-    signing key; package-manager installs (deb, rpm, aur) are only told about new versions.
+    Needs an AppImage or tarball install whose location is writable; package-manager installs
+    (deb, rpm, aur) are only told about new versions. ``public_key_hex`` is retained for
+    caller compatibility; when configured, :func:`can_auto_install_linux` additionally
+    requires a detached ``.sig`` sidecar.
     """
+    _ = public_key_hex
     if install_source not in LINUX_SELF_UPDATE_SOURCES:
-        return False
-    key = update_signing.LINUX_UPDATE_PUBLIC_KEY_HEX if public_key_hex is None else public_key_hex
-    if not update_signing.signing_configured(key):
         return False
     target = linux_update_target(install_source, env=env, exe_path=exe_path)
     if not target:
@@ -232,12 +254,36 @@ def can_auto_install_linux(
 ) -> bool:
     """Return whether the release *info* can be downloaded and installed by this Linux copy.
 
-    The release must publish a ``.sig`` sidecar and :func:`can_self_update_linux` must hold;
-    otherwise the update dialog only tells the user about the new version.
+    When an Ed25519 release public key is configured, the release must publish a ``.sig``
+    sidecar. Otherwise (Scheme A) the release must provide a SHA-256 digest (inline in
+    ``latest.json`` or via a ``.sha256`` sidecar).
     """
-    return bool(info.sig_url) and can_self_update_linux(
+    if not can_self_update_linux(
         install_source, env=env, exe_path=exe_path, public_key_hex=public_key_hex
-    )
+    ):
+        return False
+    key = update_signing.LINUX_UPDATE_PUBLIC_KEY_HEX if public_key_hex is None else public_key_hex
+    if update_signing.signing_configured(key):
+        return bool(info.sig_url)
+    return bool(info.expected_sha256 or info.sha256_url)
+
+
+def normalize_macos_arch(machine: str | None = None) -> str:
+    """Return ``"arm64"`` or ``"x86_64"`` for a macOS CPU name."""
+    raw = (platform.machine() if machine is None else machine).strip().lower()
+    return _MACOS_ARCH_ALIASES.get(raw, raw)
+
+
+def _dmg_filename_arch(filename: str) -> str | None:
+    """Return ``"arm64"``, ``"x86_64"``, ``"universal"``, or ``None`` if untagged."""
+    stem = filename[:-4] if filename.lower().endswith(".dmg") else filename
+    match = _DMG_ARCH_TOKEN_RE.search(stem)
+    if not match:
+        return None
+    token = match.group(1).lower()
+    if token == "universal":
+        return "universal"
+    return _MACOS_ARCH_ALIASES.get(token)
 
 
 def normalize_linux_arch(machine: str | None = None) -> str:
@@ -264,12 +310,27 @@ def _artifact_matcher(
 ) -> Callable[[str], str | None]:
     """Return a function mapping a file name to its release version for this platform, or None.
 
+    On macOS, enforces architecture filtering when ``arch`` is explicitly given or running on
+    ``darwin`` (accepting matching arch, ``universal``, or untagged DMG filenames).
     On Linux only the artifacts of ``arch`` (this machine's architecture when omitted) count.
     """
     if not (platform_name or "").startswith("linux"):
+        enforce_macos_arch = (
+            arch is not None
+            or platform_name == "darwin"
+            or (platform_name is None and sys.platform == "darwin")
+        )
+        target_arch = normalize_macos_arch(arch) if enforce_macos_arch else None
+
         def match_dmg(name: str) -> str | None:
             base = sanitize_dmg_filename(name)
-            return parse_version_from_filename(base) if base else None
+            if not base:
+                return None
+            if target_arch in ("arm64", "x86_64"):
+                dmg_arch = _dmg_filename_arch(base)
+                if dmg_arch in ("arm64", "x86_64") and dmg_arch != target_arch:
+                    return None
+            return parse_version_from_filename(base)
 
         return match_dmg
     arch_patterns = _LINUX_ARTIFACT_RES_BY_ARCH.get(normalize_linux_arch(arch), {})
@@ -295,16 +356,36 @@ def _alist_raw_url(origin: str, share_path: str, item: dict, name: str) -> str:
     return f"{origin}/sd{share_sub.rstrip('/')}/{urllib.parse.quote(name)}"
 
 
-def _pick_latest(candidates: list[VersionInfo]) -> VersionInfo | None:
+def _pick_latest(
+    candidates: list[VersionInfo],
+    *,
+    preferred_arch: str | None = None,
+) -> VersionInfo | None:
     latest: VersionInfo | None = None
     for info in candidates:
-        if latest is None or compare_versions(info.version, latest.version) > 0:
+        if latest is None:
             latest = info
+            continue
+        cmp = compare_versions(info.version, latest.version)
+        if cmp > 0:
+            latest = info
+        elif cmp == 0 and preferred_arch:
+            info_arch = _dmg_filename_arch(info.filename)
+            latest_arch = _dmg_filename_arch(latest.filename)
+            if info_arch == preferred_arch and latest_arch != preferred_arch:
+                latest = info
     return latest
 
 
 def _fetch_alist(
-    origin: str, path: str, timeout: int, ctx: ssl.SSLContext, match: Callable[[str], str | None]
+    origin: str,
+    path: str,
+    timeout: int,
+    ctx: ssl.SSLContext,
+    match: Callable[[str], str | None],
+    *,
+    page_url: str,
+    preferred_arch: str | None = None,
 ) -> VersionInfo | None:
     payload = {"path": path, "password": "", "page": 1, "per_page": 0, "refresh": True}
     req = urllib.request.Request(
@@ -329,10 +410,120 @@ def _fetch_alist(
         ver = match(name)
         if ver:
             candidates.append(VersionInfo(
-                ver, _alist_raw_url(origin, path, item, name), name,
-                sidecars[".sha256"].get(name), sidecars[".sig"].get(name),
+                ver,
+                _alist_raw_url(origin, path, item, name),
+                name,
+                sidecars[".sha256"].get(name),
+                sidecars[".sig"].get(name),
+                release_url=page_url,
+                source="cdn",
             ))
-    return _pick_latest(candidates)
+    return _pick_latest(candidates, preferred_arch=preferred_arch)
+
+
+def _manifest_platform_candidates(
+    platform_name: str | None,
+    install_source: str | None,
+    arch: str | None = None,
+) -> tuple[str, ...]:
+    """Return ordered ``latest.json`` platform keys for the current OS, arch, and install source."""
+    if not (platform_name or "").startswith("linux"):
+        enforce_arch = (
+            arch is not None
+            or platform_name == "darwin"
+            or (platform_name is None and sys.platform == "darwin")
+        )
+        if not enforce_arch:
+            return ("darwin-aarch64", "darwin-x86_64", "darwin-universal")
+        mac_arch = normalize_macos_arch(arch)
+        if mac_arch == "arm64":
+            return ("darwin-aarch64", "darwin-universal")
+        if mac_arch == "x86_64":
+            return ("darwin-x86_64", "darwin-universal")
+        return ("darwin-universal",)
+
+    linux_arch = normalize_linux_arch(arch)
+    source = install_source or "unknown"
+    if linux_arch == "x86_64":
+        mapping = {
+            "appimage": ("linux-x86_64",),
+            "tarball": ("linux-x86_64-tarball",),
+            "aur": ("linux-x86_64-tarball",),
+            "deb": ("linux-x86_64-deb",),
+            "rpm": ("linux-x86_64-rpm",),
+            "unknown": ("linux-x86_64", "linux-x86_64-tarball", "linux-x86_64-deb", "linux-x86_64-rpm"),
+        }
+        return mapping.get(source, mapping["unknown"])
+    if linux_arch == "arm64":
+        if source in ("tarball", "aur", "unknown"):
+            return ("linux-aarch64-tarball", "linux-aarch64")
+        return ()
+    return ()
+
+
+def _fetch_manifest_json(
+    url: str,
+    timeout: int,
+    ctx: ssl.SSLContext,
+    *,
+    platform_name: str | None,
+    install_source: str | None,
+    arch: str | None,
+) -> VersionInfo | None:
+    """Fetch and parse a GitHub Releases ``latest.json`` manifest."""
+    req = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise UpgradeError(f"HTTP {exc.code} {exc.reason} — {url}") from exc
+
+    if not isinstance(data, dict):
+        raise ValueError("Update manifest must be a JSON object")
+    remote_ver = str(data.get("version", "")).strip().lstrip("vV")
+    if not remote_ver:
+        raise ValueError("Update manifest is missing 'version'")
+
+    platforms = data.get("platforms")
+    if not isinstance(platforms, dict):
+        return None
+
+    is_linux = (platform_name or "").startswith("linux")
+    candidates = _manifest_platform_candidates(platform_name, install_source, arch)
+    parsed_host = urllib.parse.urlparse(url).netloc.lower()
+    source_tag = "github" if "github" in parsed_host else "manifest"
+    release_notes = str(data.get("notes") or "")
+    release_url = str(data.get("release_url") or "").strip() or None
+
+    for key in candidates:
+        entry = platforms.get(key)
+        if not isinstance(entry, dict):
+            continue
+        dl_url = str(entry.get("url") or "").strip()
+        checksum = str(entry.get("checksum") or "").strip().lower()
+        if not dl_url or not _SHA256_HEX_RE.fullmatch(checksum):
+            continue
+        raw_name = urllib.parse.unquote(urllib.parse.urlparse(dl_url).path).rsplit("/", 1)[-1]
+        filename = (
+            sanitize_linux_artifact_filename(raw_name)
+            if is_linux
+            else sanitize_dmg_filename(raw_name)
+        )
+        if not filename:
+            continue
+        sig_url = str(entry.get("sig_url") or "").strip() or None
+        return VersionInfo(
+            version=remote_ver,
+            download_url=dl_url,
+            filename=filename,
+            sha256_url=None,
+            sig_url=sig_url,
+            expected_sha256=checksum,
+            release_notes=release_notes,
+            release_url=release_url,
+            source=source_tag,
+        )
+    return None
 
 
 def fetch_latest_version(
@@ -343,29 +534,12 @@ def fetch_latest_version(
     install_source: str | None = None,
     arch: str | None = None,
 ) -> "VersionInfo | None":
-    """Fetch the latest ATBCmder release by querying AList API or scraping HTML for installer links.
+    """Fetch the latest ATBCmder release from a ``latest.json`` manifest, AList API, or HTML listing.
 
-    macOS and Linux releases share one download directory. Without ``platform_name`` (and on
-    macOS) only ``.dmg`` installers count. With a Linux ``platform_name`` only the Linux artifacts
-    that suit ``install_source`` count (see :func:`detect_linux_install_source`) and were built
-    for ``arch`` (see :func:`normalize_linux_arch`), together with their ``.sha256`` and ``.sig``
-    sidecars, so an arm64 copy never picks an x86_64 file and vice versa. TLS certificates are
-    always verified.
-
-    Args:
-        url:            Page or API URL to check (e.g. AList share URL, GitHub releases page).
-        timeout:        HTTP request timeout in seconds.
-        platform_name:  ``sys.platform`` of the running copy; ``None`` means macOS.
-        install_source: Linux install source; detected when omitted on Linux.
-        arch:           Linux CPU architecture (``x86_64``, ``amd64``, ``aarch64`` or ``arm64``);
-                        detected from :func:`platform.machine` when omitted on Linux.
-
-    Returns:
-        A :class:`VersionInfo` for the highest-versioned matching file, or ``None`` if the page
-        lists none.
-
-    Raises:
-        Exception: Propagated on any network or I/O error so callers can handle.
+    macOS and Linux releases share one download directory / manifest. Without ``platform_name``
+    (and on macOS) only ``.dmg`` installers matching the running CPU architecture count. With a
+    Linux ``platform_name`` only the Linux artifacts that suit ``install_source`` and ``arch``
+    count. TLS certificates are always verified.
     """
     if (platform_name or "").startswith("linux") and install_source is None:
         install_source = detect_linux_install_source()
@@ -375,10 +549,34 @@ def fetch_latest_version(
     origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.netloc else ""
     path = parsed.path or "/"
 
+    preferred_mac_arch = None
+    if not (platform_name or "").startswith("linux"):
+        if arch is not None or platform_name == "darwin" or (platform_name is None and sys.platform == "darwin"):
+            preferred_mac_arch = normalize_macos_arch(arch)
+
+    # 0. Unified latest.json manifest (GitHub Releases primary channel).
+    if path.lower().endswith(".json"):
+        return _fetch_manifest_json(
+            url,
+            timeout,
+            ctx,
+            platform_name=platform_name,
+            install_source=install_source,
+            arch=arch,
+        )
+
     # 1. AList/OpenList share URL (e.g. /@s/...): try the fs/list API first.
     if origin and ("/@s/" in path or path.startswith("/@s")):
         try:
-            info = _fetch_alist(origin, path, timeout, ctx, match)
+            info = _fetch_alist(
+                origin,
+                path,
+                timeout,
+                ctx,
+                match,
+                page_url=url,
+                preferred_arch=preferred_mac_arch,
+            )
             if info:
                 return info
         except (urllib.error.URLError, OSError, ValueError):
@@ -402,10 +600,59 @@ def fetch_latest_version(
         ver = match(name)
         if ver:
             candidates.append(VersionInfo(
-                ver, urllib.parse.urljoin(url, link), name,
-                sidecars[".sha256"].get(name), sidecars[".sig"].get(name),
+                ver,
+                urllib.parse.urljoin(url, link),
+                name,
+                sidecars[".sha256"].get(name),
+                sidecars[".sig"].get(name),
+                release_url=url,
+                source="cdn",
             ))
-    return _pick_latest(candidates)
+    return _pick_latest(candidates, preferred_arch=preferred_mac_arch)
+
+
+def fetch_latest_version_with_fallback(
+    primary_url: str,
+    fallback_url: str | None = None,
+    timeout: int = 10,
+    *,
+    platform_name: str | None = None,
+    install_source: str | None = None,
+    arch: str | None = None,
+) -> "VersionInfo | None":
+    """Query *primary_url* first, falling back to *fallback_url* on error or missing release."""
+    urls: list[str] = []
+    for candidate in (primary_url, fallback_url):
+        cleaned = (candidate or "").strip()
+        if cleaned and cleaned not in urls:
+            urls.append(cleaned)
+    if not urls:
+        return None
+
+    last_exc: Exception | None = None
+    for idx, check_url in enumerate(urls):
+        try:
+            info = fetch_latest_version(
+                check_url,
+                timeout=timeout,
+                platform_name=platform_name,
+                install_source=install_source,
+                arch=arch,
+            )
+            if info is not None:
+                return info
+            if idx + 1 < len(urls):
+                logger.warning("Primary update source %s returned no matching release; trying fallback.", check_url)
+        except Exception as exc:
+            last_exc = exc
+            if idx + 1 < len(urls):
+                logger.warning("Update check failed at %s (%s); falling back to %s.", check_url, exc, urls[idx + 1])
+                continue
+            if idx == 0:
+                raise
+    if last_exc is not None and len(urls) > 1:
+        raise last_exc
+    return None
 
 
 def fetch_expected_sha256(url: str, timeout: int = 30) -> str:
@@ -447,17 +694,39 @@ class FetchWorker(QThread):
     result_ready = Signal(object)  # VersionInfo | None
     error = Signal(str)
 
-    def __init__(self, url: str, *, platform_name: str | None = None, install_source: str | None = None) -> None:
+    def __init__(
+        self,
+        url: str,
+        *,
+        fallback_url: str | None = None,
+        platform_name: str | None = None,
+        install_source: str | None = None,
+        arch: str | None = None,
+    ) -> None:
         super().__init__()
         self.url = url
+        self.fallback_url = fallback_url
         self.platform_name = sys.platform if platform_name is None else platform_name
         self.install_source = install_source
+        self.arch = arch
 
     def run(self) -> None:
         try:
-            info = fetch_latest_version(
-                self.url, platform_name=self.platform_name, install_source=self.install_source
-            )
+            if self.fallback_url:
+                info = fetch_latest_version_with_fallback(
+                    self.url,
+                    self.fallback_url,
+                    platform_name=self.platform_name,
+                    install_source=self.install_source,
+                    arch=self.arch,
+                )
+            else:
+                info = fetch_latest_version(
+                    self.url,
+                    platform_name=self.platform_name,
+                    install_source=self.install_source,
+                    arch=self.arch,
+                )
             self.result_ready.emit(info)
         except Exception as exc:
             self.error.emit(str(exc))
@@ -467,16 +736,15 @@ class DownloadWorker(QThread):
     """Background thread that downloads and integrity-checks an installer image.
 
     Data is streamed to ``<dest>.part`` and moved into place only after the size
-    and (when published) SHA-256 checks pass.
+    and SHA-256 checks pass. When *fallback_check_url* is configured and the primary
+    download fails due to a transport/HTTP error, the worker queries the fallback
+    source for a matching version and retries from there.
 
     Signals:
         progress: ``(downloaded_bytes, total_bytes)`` emitted after each chunk.
                   *total_bytes* is 0 when the server omits Content-Length.
         finished: Emitted with *dest_path* when the download completes.
         error:    Emitted with a human-readable message on failure.
-
-    When *sig_url* is given (Linux releases), the detached Ed25519 signature is fetched as well
-    and saved next to the download as ``<dest>.sig`` for :class:`InstallWorker` to verify.
     """
 
     progress = Signal(object, object)  # downloaded, total (object avoids int32 overflow)
@@ -484,13 +752,30 @@ class DownloadWorker(QThread):
     error = Signal(str)
 
     def __init__(
-        self, url: str, dest_path: str, sha256_url: str | None = None, sig_url: str | None = None
+        self,
+        url: str,
+        dest_path: str,
+        sha256_url: str | None = None,
+        sig_url: str | None = None,
+        *,
+        expected_sha256: str | None = None,
+        fallback_check_url: str | None = None,
+        version: str | None = None,
+        platform_name: str | None = None,
+        install_source: str | None = None,
+        arch: str | None = None,
     ) -> None:
         super().__init__()
         self.url = url
         self.dest_path = dest_path
         self.sha256_url = sha256_url
         self.sig_url = sig_url
+        self.expected_sha256 = expected_sha256.lower() if expected_sha256 else None
+        self.fallback_check_url = fallback_check_url
+        self.version = version
+        self.platform_name = sys.platform if platform_name is None else platform_name
+        self.install_source = install_source
+        self.arch = arch
         self._is_cancelled = False
 
     def cancel(self) -> None:
@@ -529,31 +814,114 @@ class DownloadWorker(QThread):
             raise UpgradeError(tr("The download was incomplete. Please try again."))
         return digest.hexdigest()
 
+    def _download_and_verify(
+        self,
+        url: str,
+        part_path: str,
+        *,
+        expected_sha256: str | None,
+        sha256_url: str | None,
+        sig_url: str | None,
+    ) -> str | None:
+        orig_url = self.url
+        self.url = url
+        try:
+            actual = self._download(part_path)
+        finally:
+            self.url = orig_url
+        if actual is None:
+            return None
+        expected = expected_sha256.lower() if expected_sha256 else None
+        if expected is None and sha256_url:
+            expected = fetch_expected_sha256(sha256_url)
+        if expected is not None and actual != expected:
+            raise UpdateVerificationError(
+                tr("The downloaded update is corrupted or has been tampered with (checksum mismatch).")
+            )
+        if sig_url:
+            signature = fetch_signature(sig_url)
+            with open(self.dest_path + ".sig", "wb") as fh:
+                fh.write(signature)
+        if expected is not None and (self.install_source is not None or self.platform_name.startswith("linux")):
+            with open(self.dest_path + ".sha256", "w", encoding="utf-8") as fh:
+                fh.write(f"{expected}\n")
+        return actual
+
+    def _cleanup_partial(self, part_path: str) -> None:
+        _remove_quietly(part_path)
+        _remove_quietly(self.dest_path + ".sig")
+        _remove_quietly(self.dest_path + ".sha256")
+
     def run(self) -> None:
         part_path = self.dest_path + ".part"
         try:
-            actual = self._download(part_path)
+            actual = self._download_and_verify(
+                self.url,
+                part_path,
+                expected_sha256=self.expected_sha256,
+                sha256_url=self.sha256_url,
+                sig_url=self.sig_url,
+            )
             if actual is None:
-                # Cancelled: do NOT emit finished — caller interprets absence as cancellation.
                 _remove_quietly(part_path)
                 return
-            if self.sha256_url:
-                expected = fetch_expected_sha256(self.sha256_url)
-                if actual != expected:
-                    raise UpgradeError(
-                        tr("The downloaded update is corrupted or has been tampered with (checksum mismatch).")
-                    )
-            if self.sig_url:
-                signature = fetch_signature(self.sig_url)
-                with open(self.dest_path + ".sig", "wb") as fh:
-                    fh.write(signature)
             os.replace(part_path, self.dest_path)
             self.finished.emit(self.dest_path)
-        except Exception as exc:
-            _remove_quietly(part_path)
-            if self.sig_url:
-                _remove_quietly(self.dest_path + ".sig")
+        except UpdateVerificationError as exc:
+            self._cleanup_partial(part_path)
             self.error.emit(str(exc))
+        except Exception as primary_exc:
+            self._cleanup_partial(part_path)
+            if not self.fallback_check_url or self._is_cancelled:
+                self.error.emit(str(primary_exc))
+                return
+            try:
+                logger.warning(
+                    "Primary update download %s failed (%s); checking fallback %s.",
+                    self.url,
+                    primary_exc,
+                    self.fallback_check_url,
+                )
+                fb = fetch_latest_version(
+                    self.fallback_check_url,
+                    platform_name=self.platform_name,
+                    install_source=self.install_source,
+                    arch=self.arch,
+                )
+                if (
+                    fb is None
+                    or fb.download_url == self.url
+                    or (self.version and compare_versions(fb.version, self.version) < 0)
+                ):
+                    self.error.emit(str(primary_exc))
+                    return
+                self.progress.emit(0, 0)
+                fb_expected = fb.expected_sha256
+                if (
+                    fb_expected is None
+                    and not fb.sha256_url
+                    and self.expected_sha256
+                    and self.version
+                    and compare_versions(fb.version, self.version) == 0
+                    and fb.filename == os.path.basename(self.dest_path)
+                ):
+                    fb_expected = self.expected_sha256
+                actual = self._download_and_verify(
+                    fb.download_url,
+                    part_path,
+                    expected_sha256=fb_expected,
+                    sha256_url=fb.sha256_url,
+                    sig_url=fb.sig_url,
+                )
+                if actual is None:
+                    _remove_quietly(part_path)
+                    return
+                os.replace(part_path, self.dest_path)
+                self.finished.emit(self.dest_path)
+            except Exception as fb_exc:
+                self._cleanup_partial(part_path)
+                logger.warning("Fallback download also failed: %s", fb_exc)
+                self.error.emit(str(primary_exc))
 
 
 class InstallWorker(QThread):
@@ -561,14 +929,8 @@ class InstallWorker(QThread):
 
     On macOS this runs :func:`install_dmg`. On Linux it runs :func:`install_linux_appimage` or
     :func:`install_linux_tarball` for the copy's install source, verifying the Ed25519 signature
-    saved next to the download (``<path>.sig``) unless *sig_data* is given.
-
-    Signals:
-        installed: Emitted with ``True`` when installed, ``False`` when the image
-                   was only handed to the system for manual installation.
-        error:     Emitted with a human-readable message on failure.
-        verification_failed: Emitted instead of *error* when a Linux update's signature or
-                   checksum does not verify, so the dialog can warn about tampering.
+    saved next to the download (``<path>.sig``) when configured, or the SHA-256 digest
+    (``expected_sha256`` / ``<path>.sha256``) otherwise.
     """
 
     installed = Signal(bool)
@@ -584,6 +946,7 @@ class InstallWorker(QThread):
         sig_data: bytes | None = None,
         expected_filename: str | None = None,
         target: str | None = None,
+        expected_sha256: str | None = None,
     ) -> None:
         super().__init__()
         self.dmg_path = dmg_path
@@ -592,25 +955,54 @@ class InstallWorker(QThread):
         self.sig_data = sig_data
         self.expected_filename = expected_filename
         self.target = target
+        self.expected_sha256 = expected_sha256.lower() if expected_sha256 else None
 
     def _install(self) -> bool:
         if not self.platform_name.startswith("linux"):
+            if self.target:
+                return install_dmg(self.dmg_path, self.target)
             return install_dmg(self.dmg_path)
         source = self.install_source or detect_linux_install_source()
         target = self.target or linux_update_target(source)
         if source not in LINUX_SELF_UPDATE_SOURCES or not target:
             raise UpgradeError(tr("This update cannot be installed automatically on this system."))
-        sig_data = self.sig_data
-        if sig_data is None:
-            try:
-                with open(self.dmg_path + ".sig", "rb") as fh:
-                    sig_data = fh.read(MAX_CHECKSUM_BYTES + 1)
-            except OSError as exc:
-                raise UpdateVerificationError(tr("The update's signature could not be verified.")) from exc
         filename = self.expected_filename or os.path.basename(self.dmg_path)
+        sig_data = self.sig_data
+        expected_sha = self.expected_sha256
+        if update_signing.signing_configured(update_signing.LINUX_UPDATE_PUBLIC_KEY_HEX):
+            if sig_data is None:
+                try:
+                    with open(self.dmg_path + ".sig", "rb") as fh:
+                        sig_data = fh.read(MAX_CHECKSUM_BYTES + 1)
+                except OSError as exc:
+                    raise UpdateVerificationError(tr("The update's signature could not be verified.")) from exc
+        else:
+            if sig_data is None and os.path.isfile(self.dmg_path + ".sig"):
+                try:
+                    with open(self.dmg_path + ".sig", "rb") as fh:
+                        sig_data = fh.read(MAX_CHECKSUM_BYTES + 1)
+                except OSError:
+                    sig_data = None
+            if expected_sha is None:
+                try:
+                    sidecar = Path(self.dmg_path + ".sha256").read_text(encoding="ascii", errors="replace")
+                except OSError as exc:
+                    raise UpdateVerificationError(
+                        tr("The downloaded update is corrupted or has been tampered with (checksum mismatch).")
+                    ) from exc
+                match = _SHA256_RE.match(sidecar)
+                if not match:
+                    raise UpdateVerificationError(
+                        tr("The downloaded update is corrupted or has been tampered with (checksum mismatch).")
+                    )
+                expected_sha = match.group(1).lower()
         if source == "appimage":
-            return install_linux_appimage(self.dmg_path, target, sig_data, filename)
-        return install_linux_tarball(self.dmg_path, target, sig_data, filename)
+            return install_linux_appimage(
+                self.dmg_path, target, sig_data, filename, expected_sha256=expected_sha
+            )
+        return install_linux_tarball(
+            self.dmg_path, target, sig_data, filename, expected_sha256=expected_sha
+        )
 
     def run(self) -> None:
         try:
@@ -625,32 +1017,53 @@ class InstallWorker(QThread):
 
 
 def _verify_linux_download(
-    downloaded: str, sig_data: bytes, expected_filename: str, public_key_hex: str | None
+    downloaded: str,
+    sig_data: bytes | None,
+    expected_filename: str,
+    public_key_hex: str | None,
+    expected_sha256: str | None = None,
 ) -> str:
-    """Check the download's Ed25519 signature and return its SHA-256, or raise UpgradeError."""
+    """Verify Ed25519 signature (when key configured) or SHA-256 (Scheme A), returning SHA-256."""
     key = update_signing.LINUX_UPDATE_PUBLIC_KEY_HEX if public_key_hex is None else public_key_hex
+    if update_signing.signing_configured(key):
+        if sig_data is None:
+            raise UpdateVerificationError(tr("The update's signature could not be verified."))
+        try:
+            return update_signing.verify_artifact_signature(
+                downloaded, sig_data, expected_filename=expected_filename, public_key_hex=key
+            )
+        except (update_signing.SignatureVerificationError, ValueError, OSError) as exc:
+            raise UpdateVerificationError(tr("The update's signature could not be verified.")) from exc
+    if not expected_sha256 or not _SHA256_HEX_RE.fullmatch(expected_sha256.strip()):
+        raise UpdateVerificationError(tr("The update's signature could not be verified."))
     try:
-        return update_signing.verify_artifact_signature(
-            downloaded, sig_data, expected_filename=expected_filename, public_key_hex=key
-        )
-    except (update_signing.SignatureVerificationError, ValueError, OSError) as exc:
+        actual = update_signing.compute_file_sha256(downloaded)
+    except OSError as exc:
         raise UpdateVerificationError(tr("The update's signature could not be verified.")) from exc
+    if actual != expected_sha256.strip().lower():
+        raise UpdateVerificationError(
+            tr("The downloaded update is corrupted or has been tampered with (checksum mismatch).")
+        )
+    return actual
 
 
 def install_linux_appimage(
     downloaded: str,
     target: str,
-    sig_data: bytes,
+    sig_data: bytes | None,
     expected_filename: str,
     *,
     public_key_hex: str | None = None,
+    expected_sha256: str | None = None,
 ) -> bool:
     """Replace the running AppImage *target* with the verified *downloaded* AppImage.
 
     The new file is copied next to *target*, checked again, made executable and moved over
     *target* in one rename, so a failure leaves the old AppImage untouched.
     """
-    expected_sha = _verify_linux_download(downloaded, sig_data, expected_filename, public_key_hex)
+    expected_sha = _verify_linux_download(
+        downloaded, sig_data, expected_filename, public_key_hex, expected_sha256=expected_sha256
+    )
     target_dir = os.path.dirname(os.path.abspath(target))
     if not os.access(target_dir, os.W_OK):
         raise UpgradeError(tr("The update location is not writable."))
@@ -701,10 +1114,11 @@ def _check_tar_members(members: list[tarfile.TarInfo], root: str) -> None:
 def install_linux_tarball(
     downloaded: str,
     install_dir: str,
-    sig_data: bytes,
+    sig_data: bytes | None,
     expected_filename: str,
     *,
     public_key_hex: str | None = None,
+    expected_sha256: str | None = None,
 ) -> bool:
     """Replace the tarball install at *install_dir* with the verified *downloaded* tarball.
 
@@ -729,7 +1143,9 @@ def install_linux_tarball(
             shutil.copyfile(downloaded, verified)
         except OSError as exc:
             raise UpgradeError(tr("The update location is not writable.")) from exc
-        _verify_linux_download(verified, sig_data, expected_filename, public_key_hex)
+        _verify_linux_download(
+            verified, sig_data, expected_filename, public_key_hex, expected_sha256=expected_sha256
+        )
         try:
             with tarfile.open(verified, "r:gz") as archive:
                 members = archive.getmembers()
@@ -861,12 +1277,56 @@ def _swap_into_place(src_app: str, apps_dir: str) -> None:
     _remove_quietly(backup)
 
 
-def install_dmg(dmg_path: str, apps_dir: str = APPLICATIONS_DIR) -> bool:
+def _is_dir_writable(directory: Path) -> bool:
+    """Probe write access in *directory* by creating and deleting a temporary file."""
+    if not directory.is_dir():
+        return False
+    probe = directory / f".atbcmder_write_probe_{os.getpid()}"
+    try:
+        probe.write_bytes(b"1")
+        probe.unlink(missing_ok=True)
+        return True
+    except OSError:
+        return False
+
+
+def resolve_macos_target_app(exe_path: Path | None = None) -> Path:
+    """Return the running ``.app`` bundle path on macOS, or ``/Applications/ATBCmder.app``."""
+    exe = (exe_path or Path(sys.executable)).resolve()
+    for parent in exe.parents:
+        if parent.suffix == ".app":
+            return parent
+    return Path(APPLICATIONS_DIR) / APP_BUNDLE_NAME
+
+
+def preflight_macos_dmg(*, exe_path: Path | None = None, target_app: Path | None = None) -> Path:
+    """Verify before downloading that a macOS DMG update can replace the installed app.
+
+    Raises :class:`UpgradeError` when running from App Translocation, a read-only ``/Volumes/``
+    disk image, or a non-writable target directory. Returns the target parent directory.
+    """
+    target = target_app if target_app is not None else resolve_macos_target_app(exe_path)
+    target_str = str(target)
+    if "/AppTranslocation/" in target_str:
+        raise UpgradeError(
+            tr("ATBCmder is running under macOS App Translocation. Move it to /Applications first.")
+        )
+    if target_str.startswith("/Volumes/") and not _is_dir_writable(target.parent):
+        raise UpgradeError(
+            tr("ATBCmder is running from a read-only disk image. Move it to /Applications first.")
+        )
+    if not _is_dir_writable(target.parent) or (target.exists() and not os.access(target, os.W_OK)):
+        raise UpgradeError(safe_tr("No write permission to update %s.", str(target.parent)))
+    return target.parent
+
+
+def install_dmg(dmg_path: str, apps_dir: str | None = None) -> bool:
     """Install ATBCmder from a downloaded DMG.
 
     On macOS the image is attached read-only, the bundle's signature and Team ID
     are verified, the bundle is copied beside the installed app and swapped in
-    atomically, the image is always detached, and the DMG is deleted on success.
+    atomically, quarantine attributes are cleared, the image is always detached,
+    and the DMG is deleted on success.
 
     On other platforms the DMG is handed to the system default handler.
 
@@ -886,6 +1346,7 @@ def install_dmg(dmg_path: str, apps_dir: str = APPLICATIONS_DIR) -> bool:
 
     if not os.path.isfile(dmg_path):
         raise UpgradeError(safe_tr("The downloaded update file is missing: %s", dmg_path))
+    resolved_apps_dir = apps_dir if apps_dir is not None else str(resolve_macos_target_app().parent)
     try:
         mount_point = _attach(dmg_path)
     except (OSError, subprocess.SubprocessError) as exc:
@@ -895,7 +1356,8 @@ def install_dmg(dmg_path: str, apps_dir: str = APPLICATIONS_DIR) -> bool:
         if not os.path.isdir(app_path):
             raise UpgradeError(tr("ATBCmder.app was not found in the update disk image."))
         verify_app_bundle(app_path)
-        _swap_into_place(app_path, apps_dir)
+        _swap_into_place(app_path, resolved_apps_dir)
+        _run(["xattr", "-cr", os.path.join(resolved_apps_dir, APP_BUNDLE_NAME)])
     except (OSError, subprocess.SubprocessError) as exc:
         raise UpgradeError(safe_tr("Installing the update failed: %s", exc)) from exc
     finally:

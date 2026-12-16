@@ -18,6 +18,10 @@ name: Release Multi-Architecture Build
           - 'cloud'
           - 'self-hosted'
         default: 'cloud'
+      build_linux_arm64:
+        description: 'Also build and test the Linux arm64 tarball'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -373,15 +377,27 @@ jobs:
         if: always()
         run: rm -rf build/ download/ || true
 
+  linux-release:
+    name: Build & Smoke Test Linux Packages
+    uses: ./.github/workflows/release-linux.yml
+    with:
+      build_arm64: ${{ github.event_name != 'workflow_dispatch' || inputs.build_linux_arm64 }}
+    secrets: inherit
+
   publish-release:
     name: Publish GitHub Release
-    needs: [build-matrix, build-universal-pkg]
+    needs: [build-matrix, build-universal-pkg, linux-release]
     runs-on: macos-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Download ARM64 DMG
         id: download-dmg-arm64-1
@@ -462,6 +478,27 @@ jobs:
         with:
           name: pkg-universal
           path: release_assets
+
+      - name: Download Linux Packages
+        id: download-linux-packages-1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: linux-packages
+          path: release_assets
+
+      - name: Wait before retrying Download Linux Packages (Attempt 2)
+        if: steps.download-linux-packages-1.outcome == 'failure'
+        run: echo "⚠️ Download Linux Packages failed. Waiting 5s before retry..." && sleep 5
+
+      - name: Retry Download Linux Packages (Attempt 2)
+        id: download-linux-packages-2
+        if: steps.download-linux-packages-1.outcome == 'failure'
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages
+          path: release_assets
+
       - name: List Release Assets
         run: ls -lh release_assets/
 
@@ -473,17 +510,87 @@ jobs:
           elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
             TAG="${{ github.ref_name }}"
           else
-            TAG="v$(date +'%Y%m%d%H%M%S')"
+            TAG="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          fi
+          VERSION="${TAG#v}"
+          if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+ ]]; then
+            VERSION="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "🏷️ Target Release Tag: ${TAG}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "🏷️ Target Release Tag: ${TAG} (version ${VERSION})"
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+      - name: Generate unified latest.json, checksums & release notes
+        run: |
+          python3 scripts/ci/generate_latest_json.py \
+            --version "${{ steps.tag.outputs.version }}" \
+            --tag "${{ steps.tag.outputs.tag }}" \
+            --repo "${{ github.repository }}" \
+            --artifacts-dir release_assets \
+            --release-notes-source src/atbcmder/resources/release/ReleaseNote_en.md \
+            --notes-output dist/release_notes.md \
+            --write-sidecars \
+            --platform "darwin-aarch64=*arm64*.dmg" \
+            --platform "darwin-x86_64=*x86_64*.dmg" \
+            --platform "linux-x86_64=*-x86_64.AppImage" \
+            --platform "linux-x86_64-tarball=*-linux-x86_64.tar.gz" \
+            --platform "linux-x86_64-deb=*_amd64.deb" \
+            --platform "linux-x86_64-rpm=*.x86_64.rpm" \
+            --optional-platform "linux-aarch64-tarball=*-linux-arm64.tar.gz" \
+            --optional-platform "linux-aarch64=*-linux-arm64.tar.gz" \
+            --output release_assets/latest.json \
+            --checksums-output release_assets/checksums.txt
+          cat release_assets/latest.json
+
+      - name: Create or Update GitHub Release & Upload Assets
         if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
-        with:
-          tag_name: ${{ steps.tag.outputs.tag }}
-          files: release_assets/*
-          generate_release_notes: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ steps.tag.outputs.tag }}
+        run: |
+          NOTES_FILE="dist/release_notes.md"
+          if [ ! -f "${NOTES_FILE}" ] && [ -n "${RUNNER_TEMP:-}" ] && [ -f "${RUNNER_TEMP}/release_notes.md" ]; then
+            mkdir -p dist
+            cp -f "${RUNNER_TEMP}/release_notes.md" "${NOTES_FILE}"
+          fi
+          if [ ! -f "${NOTES_FILE}" ]; then
+            mkdir -p dist
+            echo "## Release ${TAG_NAME}" > "${NOTES_FILE}"
+          fi
+          if ! gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            CREATED=0
+            for attempt in 1 2 3 4 5; do
+              echo "Release creation attempt ${attempt}/5..."
+              if gh release create "${TAG_NAME}" --title "${TAG_NAME}" --notes-file "${NOTES_FILE}"; then
+                CREATED=1
+                break
+              fi
+              sleep 6
+            done
+            if [ "${CREATED}" -eq 0 ]; then
+              echo "Failed to create GitHub Release after 5 attempts." >&2
+              exit 1
+            fi
+          else
+            gh release edit "${TAG_NAME}" --notes-file "${NOTES_FILE}" || true
+          fi
+          shopt -s nullglob
+          ASSETS=(release_assets/*)
+          if [ ${#ASSETS[@]} -eq 0 ]; then
+            echo "No release assets found in release_assets/." >&2
+            exit 1
+          fi
+          UPLOADED=0
+          for attempt in 1 2 3 4 5; do
+            echo "Asset upload attempt ${attempt}/5..."
+            if gh release upload "${TAG_NAME}" "${ASSETS[@]}" --clobber; then
+              UPLOADED=1
+              echo "Uploaded ${#ASSETS[@]} release assets."
+              break
+            fi
+            sleep 6
+          done
+          if [ "${UPLOADED}" -eq 0 ]; then
+            echo "Failed to upload release assets after 5 attempts." >&2
+            exit 1
+          fi

@@ -16223,3 +16223,19 @@ msgstr "لم يتم التحقق من التحديث"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "بحث الملفات (بالثواني):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "يعمل ATBCmder من صورة قرص للقراءة فقط. انقله إلى /Applications أولاً."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "يعمل ATBCmder ضمن ميزة App Translocation في macOS. انقله إلى /Applications أولاً."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "لا يوجد إذن للكتابة لتحديث %s."

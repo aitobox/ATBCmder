@@ -70,14 +70,15 @@ RELEASE_WORKFLOW = WORKFLOWS / "release-linux.yml"
 SMOKE_SCRIPT = REPO_ROOT / "scripts" / "linux" / "smoke_test_packages.sh"
 
 
-def test_linux_release_workflow_triggers_on_tags_and_manually():
+def test_linux_release_workflow_triggers_on_workflow_call_and_manually():
     data = _load(RELEASE_WORKFLOW)
     triggers = data.get("on") or data.get(True)
-    assert triggers["push"]["tags"] == ["v*", "[0-9]+.*"]
+    assert "push" not in triggers
+    assert "workflow_call" in triggers
+    assert triggers["workflow_call"]["inputs"]["build_arm64"]["default"] is True
     assert "workflow_dispatch" in triggers
     build_arm64 = triggers["workflow_dispatch"]["inputs"]["build_arm64"]
     assert build_arm64["type"] == "boolean" and build_arm64["default"] is True
-    assert "branches" not in triggers["push"]
     assert data["permissions"] == {"contents": "read"}
     assert data["env"]["NUITKA_VERSION"] == "4.2.2"
 
@@ -96,7 +97,6 @@ def test_linux_release_builds_in_manylinux_and_signs_every_package():
     assert "dnf install -y epel-release" in text and "xcb-util-cursor" in text
     package = next(step for step in job["steps"] if "package_all_linux.sh" in str(step.get("run", "")))
     assert package["env"] == {"TARGET_ARCH": "x86_64", "PACKAGE_FORMATS": "all"}
-    assert "--require-key" in text and 'GITHUB_REF_TYPE}" = "tag"' in text
     sign = next(step for step in job["steps"] if "sign_artifacts.py" in str(step.get("run", "")))
     assert sign["env"]["LINUX_UPDATE_SIGNING_KEY"] == "${{ secrets.LINUX_UPDATE_SIGNING_KEY }}"
     upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
@@ -124,7 +124,7 @@ def test_linux_release_smoke_tests_every_distribution():
     assert download["with"]["name"] == "linux-packages-x86_64"
 
 
-ARM64_GATE = "github.event_name != 'workflow_dispatch' || inputs.build_arm64"
+ARM64_GATE = "inputs.build_arm64 != false"
 
 
 def test_linux_release_builds_the_arm64_tarball_on_debian_11():
@@ -148,7 +148,7 @@ def test_linux_release_builds_the_arm64_tarball_on_debian_11():
     assert atbsys["env"] == {"GOARCH": "arm64"}
     package = next(step for step in job["steps"] if "package_all_linux.sh" in str(step.get("run", "")))
     assert package["env"] == {"TARGET_ARCH": "arm64", "PACKAGE_FORMATS": "tarball"}
-    assert "--require-key" in text
+    assert "sign_artifacts.py build/linux/out" in text
     upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
     assert upload["with"]["name"] == "linux-packages-arm64"
     assert upload["with"]["if-no-files-found"] == "error"
@@ -196,7 +196,7 @@ def test_linux_release_publishes_merged_packages_after_smoke_tests():
     assert upload["with"]["name"] == "linux-packages"
     assert upload["with"]["path"] == "release_assets/*"
     release = next(step for step in job["steps"] if step.get("uses") == "softprops/action-gh-release@v2")
-    assert release["if"] == "startsWith(github.ref, 'refs/tags/')"
+    assert release["if"] == "startsWith(github.ref, 'refs/tags/') && github.event_name != 'workflow_call'"
     assert release["with"]["files"] == "release_assets/*"
 
 

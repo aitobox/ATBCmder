@@ -19197,3 +19197,19 @@ msgstr "Η ενημέρωση δεν επαληθεύτηκε"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "Αναζήτηση αρχείων (δευτερόλεπτα):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "Το ATBCmder εκτελείται από εικόνα δίσκου μόνο για ανάγνωση. Μετακινήστε το πρώτα στο /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "Το ATBCmder εκτελείται υπό το macOS App Translocation. Μετακινήστε το πρώτα στο /Applications."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "Δεν υπάρχει άδεια εγγραφής για την ενημέρωση του %s."

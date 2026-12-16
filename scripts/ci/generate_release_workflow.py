@@ -137,7 +137,8 @@ def generate_workflow_yaml(
     package_type: str = "both",
     create_release: bool = True,
     x86_runner: str = "self-hosted",
-    arm_runner: str = "cloud"
+    arm_runner: str = "cloud",
+    include_linux: bool = True,
 ) -> str:
     """Construct GitHub Actions workflow YAML string based on parameters."""
     arch = arch.lower()
@@ -215,6 +216,15 @@ def generate_workflow_yaml(
         "          - 'cloud'",
         "          - 'self-hosted'",
         f"        default: '{arm_runner}'",
+    ]
+    if include_linux:
+        lines.extend([
+            "      build_linux_arm64:",
+            "        description: 'Also build and test the Linux arm64 tarball'",
+            "        type: boolean",
+            "        default: true",
+        ])
+    lines.extend([
         "",
         "permissions:",
         "  contents: write",
@@ -232,7 +242,7 @@ def generate_workflow_yaml(
         "      fail-fast: false",
         "      matrix:",
         "        include:"
-    ]
+    ])
 
     for entry in matrix_entries:
         lines.append(f"          - target: {entry['target']}")
@@ -432,12 +442,25 @@ def generate_workflow_yaml(
             "        run: rm -rf build/ download/ || true"
         ])
 
+    if include_linux:
+        lines.extend([
+            "",
+            "  linux-release:",
+            "    name: Build & Smoke Test Linux Packages",
+            "    uses: ./.github/workflows/release-linux.yml",
+            "    with:",
+            "      build_arm64: ${{ github.event_name != 'workflow_dispatch' || inputs.build_linux_arm64 }}",
+            "    secrets: inherit",
+        ])
+
     # Publish Release job (if user requested automated release)
     if create_release:
         release_needs = ["build-matrix"]
         if has_universal_pkg:
             release_needs.append("build-universal-pkg")
-        
+        if include_linux:
+            release_needs.append("linux-release")
+
         needs_str = "[" + ", ".join(release_needs) + "]"
         lines.extend([
             "",
@@ -445,11 +468,16 @@ def generate_workflow_yaml(
             "    name: Publish GitHub Release",
             f"    needs: {needs_str}",
             "    runs-on: macos-latest",
-            "    timeout-minutes: 15",
+            "    timeout-minutes: 20",
             "",
             "    steps:",
             "      - name: Check out repository",
             "        uses: actions/checkout@v4",
+            "",
+            "      - name: Set up Python 3.12",
+            "        uses: actions/setup-python@v5",
+            "        with:",
+            "          python-version: '3.12'",
         ])
 
         if has_dmg and arch in ("arm64", "both"):
@@ -486,7 +514,17 @@ def generate_workflow_yaml(
                 max_attempts=2
             ))
 
+        if include_linux:
+            lines.extend(_generate_download_steps_with_retry(
+                step_name="Download Linux Packages",
+                step_id_prefix="download-linux-packages",
+                artifact_name="linux-packages",
+                download_path="release_assets",
+                max_attempts=2
+            ))
+
         lines.extend([
+            "",
             "      - name: List Release Assets",
             "        run: ls -lh release_assets/",
             "",
@@ -498,20 +536,105 @@ def generate_workflow_yaml(
             '          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then',
             '            TAG="${{ github.ref_name }}"',
             "          else",
-            '            TAG="v$(date +\'%Y%m%d%H%M%S\')"',
+            '            TAG="$(python3 -c \'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])\')"',
+            "          fi",
+            '          VERSION="${TAG#v}"',
+            '          if [[ ! "${VERSION}" =~ ^[0-9]+\\.[0-9]+ ]]; then',
+            '            VERSION="$(python3 -c \'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])\')"',
             "          fi",
             '          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"',
-            '          echo "🏷️ Target Release Tag: ${TAG}"',
+            '          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"',
+            '          echo "🏷️ Target Release Tag: ${TAG} (version ${VERSION})"',
+        ])
+
+        manifest_platforms: List[str] = []
+        if has_dmg and arch in ("arm64", "both"):
+            manifest_platforms.append('            --platform "darwin-aarch64=*arm64*.dmg" \\')
+        if has_dmg and arch in ("x86_64", "both"):
+            manifest_platforms.append('            --platform "darwin-x86_64=*x86_64*.dmg" \\')
+        if include_linux:
+            manifest_platforms.extend([
+                '            --platform "linux-x86_64=*-x86_64.AppImage" \\',
+                '            --platform "linux-x86_64-tarball=*-linux-x86_64.tar.gz" \\',
+                '            --platform "linux-x86_64-deb=*_amd64.deb" \\',
+                '            --platform "linux-x86_64-rpm=*.x86_64.rpm" \\',
+                '            --optional-platform "linux-aarch64-tarball=*-linux-arm64.tar.gz" \\',
+                '            --optional-platform "linux-aarch64=*-linux-arm64.tar.gz" \\',
+            ])
+
+        if manifest_platforms:
+            lines.extend([
+                "",
+                "      - name: Generate unified latest.json, checksums & release notes",
+                "        run: |",
+                "          python3 scripts/ci/generate_latest_json.py \\",
+                '            --version "${{ steps.tag.outputs.version }}" \\',
+                '            --tag "${{ steps.tag.outputs.tag }}" \\',
+                '            --repo "${{ github.repository }}" \\',
+                "            --artifacts-dir release_assets \\",
+                "            --release-notes-source src/atbcmder/resources/release/ReleaseNote_en.md \\",
+                "            --notes-output dist/release_notes.md \\",
+                "            --write-sidecars \\",
+                *manifest_platforms,
+                "            --output release_assets/latest.json \\",
+                "            --checksums-output release_assets/checksums.txt",
+                "          cat release_assets/latest.json",
+            ])
+
+        lines.extend([
             "",
-            "      - name: Create GitHub Release",
-            "        uses: softprops/action-gh-release@v2",
+            "      - name: Create or Update GitHub Release & Upload Assets",
             "        if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''",
-            "        with:",
-            "          tag_name: ${{ steps.tag.outputs.tag }}",
-            "          files: release_assets/*",
-            "          generate_release_notes: true",
             "        env:",
-            "          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}"
+            "          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+            '          TAG_NAME: ${{ steps.tag.outputs.tag }}',
+            "        run: |",
+            '          NOTES_FILE="dist/release_notes.md"',
+            '          if [ ! -f "${NOTES_FILE}" ] && [ -n "${RUNNER_TEMP:-}" ] && [ -f "${RUNNER_TEMP}/release_notes.md" ]; then',
+            '            mkdir -p dist',
+            '            cp -f "${RUNNER_TEMP}/release_notes.md" "${NOTES_FILE}"',
+            "          fi",
+            '          if [ ! -f "${NOTES_FILE}" ]; then',
+            '            mkdir -p dist',
+            '            echo "## Release ${TAG_NAME}" > "${NOTES_FILE}"',
+            "          fi",
+            "          if ! gh release view \"${TAG_NAME}\" >/dev/null 2>&1; then",
+            "            CREATED=0",
+            "            for attempt in 1 2 3 4 5; do",
+            '              echo "Release creation attempt ${attempt}/5..."',
+            '              if gh release create "${TAG_NAME}" --title "${TAG_NAME}" --notes-file "${NOTES_FILE}"; then',
+            "                CREATED=1",
+            "                break",
+            "              fi",
+            "              sleep 6",
+            "            done",
+            '            if [ "${CREATED}" -eq 0 ]; then',
+            '              echo "Failed to create GitHub Release after 5 attempts." >&2',
+            "              exit 1",
+            "            fi",
+            "          else",
+            '            gh release edit "${TAG_NAME}" --notes-file "${NOTES_FILE}" || true',
+            "          fi",
+            "          shopt -s nullglob",
+            "          ASSETS=(release_assets/*)",
+            '          if [ ${#ASSETS[@]} -eq 0 ]; then',
+            '            echo "No release assets found in release_assets/." >&2',
+            "            exit 1",
+            "          fi",
+            "          UPLOADED=0",
+            "          for attempt in 1 2 3 4 5; do",
+            '            echo "Asset upload attempt ${attempt}/5..."',
+            '            if gh release upload "${TAG_NAME}" "${ASSETS[@]}" --clobber; then',
+            "              UPLOADED=1",
+            '              echo "Uploaded ${#ASSETS[@]} release assets."',
+            "              break",
+            "            fi",
+            "            sleep 6",
+            "          done",
+            '          if [ "${UPLOADED}" -eq 0 ]; then',
+            '            echo "Failed to upload release assets after 5 attempts." >&2',
+            "            exit 1",
+            "          fi",
         ])
 
     return "\n".join(lines) + "\n"
@@ -552,6 +675,12 @@ def parse_args(args: List[str] = None) -> argparse.Namespace:
         help="Default runner for arm64 builds: cloud (macos-latest) or self-hosted"
     )
     parser.add_argument(
+        "--include-linux",
+        choices=["yes", "no"],
+        default="yes",
+        help="Whether to invoke release-linux.yml and aggregate Linux artifacts (default: yes)",
+    )
+    parser.add_argument(
         "--output",
         default=".github/workflows/release.yml",
         help="Output workflow file path (default: .github/workflows/release.yml)"
@@ -562,12 +691,14 @@ def parse_args(args: List[str] = None) -> argparse.Namespace:
 def main():
     opts = parse_args()
     create_release_bool = (opts.create_release == "yes")
+    include_linux_bool = (opts.include_linux == "yes")
     yaml_content = generate_workflow_yaml(
         arch=opts.arch,
         package_type=opts.package_type,
         create_release=create_release_bool,
         x86_runner=opts.x86_runner,
-        arm_runner=opts.arm_runner
+        arm_runner=opts.arm_runner,
+        include_linux=include_linux_bool,
     )
 
     out_path = Path(opts.output)

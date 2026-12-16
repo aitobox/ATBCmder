@@ -19077,3 +19077,19 @@ msgstr "A frissítés nincs ellenőrizve"
 #: src/atbcmder/ui/options/page_semantic_filter.py:242
 msgid "File search (seconds):"
 msgstr "Fájlkeresés (másodperc):"
+
+#: src/atbcmder/core/upgrade_manager.py:1316
+msgid ""
+"ATBCmder is running from a read-only disk image. Move it to /App"
+"lications first."
+msgstr "Az ATBCmder csak olvasható lemezképről fut. Előbb helyezze át a /Applications mappába."
+
+#: src/atbcmder/core/upgrade_manager.py:1312
+msgid ""
+"ATBCmder is running under macOS App Translocation. Move it to /A"
+"pplications first."
+msgstr "Az ATBCmder macOS App Translocation alatt fut. Előbb helyezze át a /Applications mappába."
+
+#: src/atbcmder/core/upgrade_manager.py:1319
+msgid "No write permission to update %s."
+msgstr "Nincs írási jogosultság a következő frissítéséhez: %s."

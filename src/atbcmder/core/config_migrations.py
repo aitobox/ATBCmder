@@ -10,6 +10,30 @@ _MIGRATION_REGISTRY: dict[tuple[int, ...], Callable[[dict[str, Any]], dict[str, 
     # e.g. (1, 1, 0): migrate_to_1_1_0
 }
 
+LEGACY_CDN_CHECK_URL = "https://storage.aitobox.com/@s/bNAshV6G/ATBCmder"
+DEFAULT_GITHUB_MANIFEST_URL = "https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json"
+DEFAULT_DOWNLOAD_PAGE_URL = "https://github.com/aitobox/ATBCmder/releases/latest"
+
+
+def migrate_legacy_upgrade_urls(config_data: dict[str, Any]) -> bool:
+    """Migrate the legacy default CDN ``upgrade.check_url`` to GitHub Releases + CDN fallback.
+
+    Preserves custom user-configured update URLs untouched. Runs on every load and import
+    regardless of app version; returns True when it modified ``config_data``.
+    """
+    upgrade = config_data.get("upgrade")
+    if not isinstance(upgrade, dict):
+        return False
+    current_check = str(upgrade.get("check_url") or "").strip()
+    if current_check != LEGACY_CDN_CHECK_URL:
+        return False
+    upgrade["check_url"] = DEFAULT_GITHUB_MANIFEST_URL
+    if not str(upgrade.get("fallback_url") or "").strip():
+        upgrade["fallback_url"] = LEGACY_CDN_CHECK_URL
+    if not str(upgrade.get("download_page_url") or "").strip():
+        upgrade["download_page_url"] = DEFAULT_DOWNLOAD_PAGE_URL
+    return True
+
 
 def migrate_legacy_theme(config_data: dict[str, Any]) -> bool:
     """Map the retired qdarktheme themes onto ``stylish`` with a forced appearance.

@@ -23,7 +23,15 @@ from defusedxml import DefusedXmlException
 import defusedxml.ElementTree as defused_ET
 from .version_manager import get_current_version
 from .toolbar_appearance import normalize_visual_config
-from .config_migrations import migrate_legacy_theme, run_migrations, _parse_version
+from .config_migrations import (
+    DEFAULT_DOWNLOAD_PAGE_URL,
+    DEFAULT_GITHUB_MANIFEST_URL,
+    LEGACY_CDN_CHECK_URL,
+    _parse_version,
+    migrate_legacy_theme,
+    migrate_legacy_upgrade_urls,
+    run_migrations,
+)
 
 
 _CONFIG_PATH_ENV = "ATBCMDER_CONFIG_PATH"
@@ -354,7 +362,9 @@ _DEFAULTS: dict[str, Any] = {
         "information": True,
     },
     "upgrade": {
-        "check_url": "https://storage.aitobox.com/@s/bNAshV6G/ATBCmder",
+        "check_url": DEFAULT_GITHUB_MANIFEST_URL,
+        "fallback_url": LEGACY_CDN_CHECK_URL,
+        "download_page_url": DEFAULT_DOWNLOAD_PAGE_URL,
         "download_dir": "",
         "auto_check_on_startup": False,
     },
@@ -598,6 +608,7 @@ class Config:
                         saved, visual_changed = normalize_visual_config(saved)
                         needs_save |= visual_changed
                         needs_save |= migrate_legacy_theme(saved)
+                        needs_save |= migrate_legacy_upgrade_urls(saved)
                         # Run migrations if older version
                         if _parse_version(loaded_version) < _parse_version(current_version):
                             saved = run_migrations(saved, loaded_version, current_version)
@@ -701,6 +712,7 @@ class Config:
             
         saved, _ = normalize_visual_config(saved)
         migrate_legacy_theme(saved)
+        migrate_legacy_upgrade_urls(saved)
         if _parse_version(loaded_version) < _parse_version(current_version):
             saved = run_migrations(saved, loaded_version, current_version)
             

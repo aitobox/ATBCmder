@@ -21,7 +21,7 @@ echo "🔨 Building atbsys for linux/$TARGET_ARCH with $GOTOOLCHAIN..."
 (
     cd "$BRIDGE_DIR"
     CGO_ENABLED=0 GOOS=linux GOARCH="$TARGET_ARCH" \
-        go build -trimpath -ldflags="-s -w" -o "$OUTPUT" .
+        go build -trimpath -ldflags="-s -w" -buildvcs=false -o "$OUTPUT" .
 )
 chmod 0755 "$OUTPUT"
 

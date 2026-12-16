@@ -37,6 +37,7 @@ def test_atbsys_build_is_static_trimmed_linux_amd64():
     assert "CGO_ENABLED=0 GOOS=linux" in text
     assert 'GOARCH="$TARGET_ARCH"' in text and "${GOARCH:-amd64}" in text
     assert 'go build -trimpath -ldflags="-s -w"' in text
+    assert "-buildvcs=false" in text
     assert "statically" in text
     assert '"$OUTPUT" --version' in text
 

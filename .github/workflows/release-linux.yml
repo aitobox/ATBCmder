@@ -6,6 +6,11 @@ name: Release Linux packages
       - 'v*'
       - '[0-9]+.*'
   workflow_dispatch:
+    inputs:
+      build_arm64:
+        description: 'Also build and test the arm64 tarball (needs GitHub arm64 runners)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -13,6 +18,8 @@ permissions:
 env:
   NUITKA_VERSION: '4.2.2'
   NFPM_VERSION: '2.41.1'
+  # Newest PySide6 with manylinux_2_31_aarch64 wheels; later releases need glibc 2.39 on arm64.
+  ARM64_PYSIDE6_VERSION: '6.8.0.2'
   APPIMAGETOOL_URL: 'https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage'
 
 jobs:
@@ -40,6 +47,10 @@ jobs:
       - name: Install packaging tools
         run: |
           dnf install -y patchelf ccache file binutils
+          # XCB glue libraries bundled into the portable tarball; xcb-util-cursor comes from EPEL.
+          dnf install -y epel-release
+          dnf install -y xcb-util-cursor xcb-util xcb-util-image xcb-util-keysyms xcb-util-renderutil \
+            xcb-util-wm libxcb
           curl -fsSL -o /tmp/nfpm.tar.gz \
             "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
           tar -xzf /tmp/nfpm.tar.gz -C /usr/local/bin nfpm
@@ -66,7 +77,13 @@ jobs:
       - name: Prune bundle
         run: bash scripts/linux/prune_linux_bundle.sh build/linux/atbcmder.dist
 
+      - name: Check the bundle's ELF ABI floor
+        run: '"$PYTHON_BIN" scripts/linux/verify_linux_abi.py --arch x86_64 build/linux/atbcmder.dist'
+
       - name: Package tarball, AppImage, deb, rpm and PKGBUILD
+        env:
+          TARGET_ARCH: x86_64
+          PACKAGE_FORMATS: all
         run: bash scripts/linux/package_all_linux.sh
 
       - name: Write checksums and signatures
@@ -80,10 +97,10 @@ jobs:
             "$PYTHON_BIN" scripts/linux/sign_artifacts.py build/linux/out
           fi
 
-      - name: Upload Linux packages
+      - name: Upload x86_64 Linux packages
         uses: actions/upload-artifact@v4
         with:
-          name: linux-packages
+          name: linux-packages-x86_64
           path: |
             build/linux/out/*.tar.gz
             build/linux/out/*.AppImage
@@ -92,6 +109,90 @@ jobs:
             build/linux/out/*.sha256
             build/linux/out/*.sig
             build/linux/out/PKGBUILD
+          if-no-files-found: error
+
+  build-packages-arm64:
+    name: Build Linux arm64 tarball (Debian 11)
+    if: github.event_name != 'workflow_dispatch' || inputs.build_arm64
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    # glibc 2.31 / GLIBCXX 3.4.28 keeps the arm64 tarball running on Debian 11+, Ubuntu 20.04+,
+    # Raspberry Pi OS Bullseye+ and RHEL 9+.
+    container: python:3.12-bullseye
+
+    env:
+      PYTHON_BIN: python3
+      CCACHE_DIR: /tmp/ccache
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up release Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: 'src/atbsys-bridge/.go-version'
+          cache: false
+
+      - name: Install packaging tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            patchelf ccache file binutils \
+            libxcb-cursor0 libxcb-util1 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-icccm4 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xinput0
+
+      - name: Install Python dependencies
+        run: |
+          "$PYTHON_BIN" -m pip install --upgrade pip
+          # Pin PySide6 here, not in pyproject.toml, so the arm64 tarball keeps glibc 2.31.
+          printf '%s\n' \
+            "PySide6==${ARM64_PYSIDE6_VERSION}" \
+            "PySide6_Essentials==${ARM64_PYSIDE6_VERSION}" \
+            "PySide6_Addons==${ARM64_PYSIDE6_VERSION}" \
+            "shiboken6==${ARM64_PYSIDE6_VERSION}" > /tmp/arm64-constraints.txt
+          "$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt -e .
+          "$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt "nuitka==${NUITKA_VERSION}" ebooklib
+
+      - name: Build atbsys bridge
+        env:
+          GOARCH: arm64
+        run: bash scripts/linux/build_atbsys_linux.sh
+
+      - name: Build Nuitka bundle
+        run: bash scripts/linux/build_nuitka_linux.sh
+
+      - name: Prune bundle
+        run: bash scripts/linux/prune_linux_bundle.sh build/linux/atbcmder.dist
+
+      - name: Check the bundle's ELF ABI floor
+        run: '"$PYTHON_BIN" scripts/linux/verify_linux_abi.py --arch arm64 build/linux/atbcmder.dist'
+
+      - name: Package the arm64 tarball
+        env:
+          TARGET_ARCH: arm64
+          PACKAGE_FORMATS: tarball
+        run: bash scripts/linux/package_all_linux.sh
+
+      - name: Write checksums and signatures
+        env:
+          LINUX_UPDATE_SIGNING_KEY: ${{ secrets.LINUX_UPDATE_SIGNING_KEY }}
+        run: |
+          # Tag builds are official releases and must never be published unsigned.
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            "$PYTHON_BIN" scripts/linux/sign_artifacts.py --require-key build/linux/out
+          else
+            "$PYTHON_BIN" scripts/linux/sign_artifacts.py build/linux/out
+          fi
+
+      - name: Upload arm64 Linux tarball
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages-arm64
+          path: |
+            build/linux/out/*.tar.gz
+            build/linux/out/*.sha256
+            build/linux/out/*.sig
           if-no-files-found: error
 
   smoke-test:
@@ -105,7 +206,7 @@ jobs:
       matrix:
         include:
           - image: 'debian:12'
-            formats: 'deb appimage tarball'
+            formats: 'deb appimage'
           - image: 'ubuntu:22.04'
             formats: 'deb appimage'
           - image: 'fedora:latest'
@@ -120,10 +221,120 @@ jobs:
       - name: Download Linux packages
         uses: actions/download-artifact@v4
         with:
-          name: linux-packages
+          name: linux-packages-x86_64
           path: dist
 
       - name: Install, check and start each package
         env:
           QT_QPA_PLATFORM: offscreen
         run: bash scripts/linux/smoke_test_packages.sh dist ${{ matrix.formats }}
+
+  # The portable tarballs are tested alone in fresh containers: no .deb/.rpm installed first and
+  # no libxcb-cursor on the host, so a missing bundled library fails here, not for users.
+  smoke-test-tarball-x86_64:
+    name: Tarball smoke test (x86_64) on ${{ matrix.image }}
+    needs: build-packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['almalinux:8', 'ubuntu:20.04', 'ubuntu:24.04', 'fedora:latest']
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download x86_64 Linux packages
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-x86_64
+          path: dist
+
+      - name: Unpack, check and start the tarball
+        env:
+          QT_QPA_PLATFORM: offscreen
+          TARGET_ARCH: x86_64
+        run: bash scripts/linux/smoke_test_packages.sh dist tarball-clean
+
+  smoke-test-tarball-arm64:
+    name: Tarball smoke test (arm64) on ${{ matrix.image }}
+    needs: build-packages-arm64
+    if: github.event_name != 'workflow_dispatch' || inputs.build_arm64
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['debian:11', 'ubuntu:20.04', 'ubuntu:24.04', 'fedora:latest']
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download arm64 Linux tarball
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-arm64
+          path: dist
+
+      - name: Unpack, check and start the tarball
+        env:
+          QT_QPA_PLATFORM: offscreen
+          TARGET_ARCH: arm64
+        run: bash scripts/linux/smoke_test_packages.sh dist tarball-clean
+
+  # Fan-in: once every smoke test passed, publish one flat linux-packages artifact for the CDN
+  # and attach the files to the GitHub Release on tags. Runs when arm64 was skipped on purpose
+  # (build_arm64=false) but never after a failure or cancellation.
+  publish-linux-release:
+    name: Publish Linux packages
+    # build-packages-arm64 is listed so a failed arm64 build blocks publishing instead of
+    # skipping its smoke test and letting an x86_64-only release through.
+    needs: [smoke-test, smoke-test-tarball-x86_64, build-packages-arm64, smoke-test-tarball-arm64]
+    if: >-
+      always() &&
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled') &&
+      needs.smoke-test.result == 'success' &&
+      needs.smoke-test-tarball-x86_64.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download x86_64 Linux packages
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-x86_64
+          path: release_assets
+
+      - name: Download arm64 Linux tarball
+        if: needs.smoke-test-tarball-arm64.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-arm64
+          path: release_assets
+
+      - name: List Linux release assets
+        run: ls -lh release_assets/
+
+      - name: Upload merged Linux packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: release_assets/*
+          if-no-files-found: error
+
+      - name: Attach Linux packages to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: release_assets/*
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

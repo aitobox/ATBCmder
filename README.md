@@ -11,6 +11,8 @@ A modern, keyboard-native dual-panel file manager engineered for macOS and Linux
 
 ATBCmder is built for developers and system administrators who prefer 100% keyboard-driven control. Featuring seamless terminal synchronization, archive and cloud/network virtual file systems, and natural-language file filtering (powered by macOS native `mdfind` on macOS), ATBCmder turns your file system into a high-speed command center.
 
+![ATBCmder dual-panel file manager](docs/assets/screenshot-main.webp)
+
 ---
 
 ## Architecture Overview: Python UI + Go System Helper

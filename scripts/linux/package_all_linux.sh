@@ -1,14 +1,19 @@
 #!/bin/bash
-# Package build/linux/atbcmder.dist into every Linux release format, in build/linux/out:
+# Package build/linux/atbcmder.dist into the Linux release formats, in build/linux/out:
 #
-#   ATBCmder-<ver>-linux-x86_64.tar.gz   install_source = tarball
-#   ATBCmder-<ver>-x86_64.AppImage       install_source = appimage  (appimagetool)
-#   atbcmder_<ver>_amd64.deb             install_source = deb       (nfpm)
-#   atbcmder-<ver>-1.x86_64.rpm          install_source = rpm       (nfpm)
-#   PKGBUILD                             AUR recipe for the tarball (install_source = aur)
+#   ATBCmder-<ver>-linux-<arch>.tar.gz   install_source = tarball   (x86_64 and arm64)
+#   ATBCmder-<ver>-x86_64.AppImage       install_source = appimage  (appimagetool, x86_64 only)
+#   atbcmder_<ver>_amd64.deb             install_source = deb       (nfpm, x86_64 only)
+#   atbcmder-<ver>-1.x86_64.rpm          install_source = rpm       (nfpm, x86_64 only)
+#   PKGBUILD                             AUR recipe for the tarball (install_source = aur, x86_64 only)
+#
+# The tarball unpacks to ATBCmder-<ver>-linux-<arch>/ with the bin/atbcmder launcher and a
+# README.txt that states the glibc / GLIBCXX floor of that architecture.
 #
 # Env: APP_VERSION (default: pyproject.toml), PYTHON_BIN (default python3),
-#      LINUX_BUILD_DIR (default build/linux), NFPM and APPIMAGETOOL (tool paths).
+#      LINUX_BUILD_DIR (default build/linux), NFPM and APPIMAGETOOL (tool paths),
+#      TARGET_ARCH (x86_64 | arm64, default: this machine),
+#      PACKAGE_FORMATS (all | tarball, default: all on x86_64, tarball on arm64).
 
 set -euo pipefail
 
@@ -25,6 +30,44 @@ OUT_DIR="$BUILD_DIR/out"
 PACKAGING="$PROJECT_ROOT/packaging/linux"
 ICON_SVG="$PROJECT_ROOT/resource/images/AppIcon.svg"
 ICON_PNG="$PROJECT_ROOT/resource/images/IconComposer-iOS-Default-256.png"
+
+# Normalize the architecture name the way the updater does (amd64 -> x86_64, aarch64 -> arm64).
+RAW_ARCH="${TARGET_ARCH:-$(uname -m)}"
+case "$RAW_ARCH" in
+    x86_64|amd64) TARGET_ARCH=x86_64 ;;
+    aarch64|arm64) TARGET_ARCH=arm64 ;;
+    *)
+        echo "❌ Error: TARGET_ARCH must be x86_64 or arm64, got '$RAW_ARCH'." >&2
+        exit 1
+        ;;
+esac
+case "$TARGET_ARCH" in
+    x86_64)
+        GLIBC_MIN="2.28"
+        GLIBCXX_MIN="3.4.25"
+        DISTROS="Ubuntu 20.04+, Debian 10+, Fedora 36+, RHEL/AlmaLinux/Rocky 8+, openSUSE Leap 15+"
+        DEFAULT_FORMATS=all
+        ;;
+    arm64)
+        GLIBC_MIN="2.31"
+        GLIBCXX_MIN="3.4.28"
+        DISTROS="Ubuntu 20.04+, Debian 11+, Raspberry Pi OS Bullseye+, Fedora 36+, RHEL/AlmaLinux/Rocky 9+"
+        DEFAULT_FORMATS=tarball
+        ;;
+esac
+PACKAGE_FORMATS="${PACKAGE_FORMATS:-$DEFAULT_FORMATS}"
+case "$PACKAGE_FORMATS" in
+    all|tarball) ;;
+    *)
+        echo "❌ Error: PACKAGE_FORMATS must be all or tarball, got '$PACKAGE_FORMATS'." >&2
+        exit 1
+        ;;
+esac
+# AppImage, deb, rpm and the AUR recipe are built for x86_64 only.
+if [ "$PACKAGE_FORMATS" = "all" ] && [ "$TARGET_ARCH" != "x86_64" ]; then
+    echo "❌ Error: PACKAGE_FORMATS=all is only supported on x86_64; use PACKAGE_FORMATS=tarball." >&2
+    exit 1
+fi
 
 if [ -z "${APP_VERSION:-}" ]; then
     APP_VERSION=$("$PY" -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
@@ -55,15 +98,35 @@ stage_bundle() {
     printf '%s\n' "$source" > "$dest/install_source"
 }
 
-# 1. Tarball: also carries the desktop entry and icons for the AUR recipe.
-TAR_TOP="ATBCmder-${APP_VERSION}-linux-x86_64"
+# 1. Tarball: the launcher, a README with the ABI floor, and the desktop entry and icons
+#    for the AUR recipe and optional desktop integration.
+TAR_TOP="ATBCmder-${APP_VERSION}-linux-${TARGET_ARCH}"
 TARBALL="$OUT_DIR/${TAR_TOP}.tar.gz"
 echo "📦 $TARBALL"
 stage_bundle "$STAGE_DIR/$TAR_TOP" tarball
+install -d -m 0755 "$STAGE_DIR/$TAR_TOP/bin"
+install -m 0755 "$PACKAGING/bin-atbcmder" "$STAGE_DIR/$TAR_TOP/bin/atbcmder"
+sed -e "s/@VERSION@/${APP_VERSION}/g" \
+    -e "s/@ARCH@/${TARGET_ARCH}/g" \
+    -e "s/@GLIBC_MIN@/${GLIBC_MIN}/g" \
+    -e "s/@GLIBCXX_MIN@/${GLIBCXX_MIN}/g" \
+    -e "s#@DISTROS@#${DISTROS}#g" \
+    "$PACKAGING/TARBALL_README.txt.in" > "$STAGE_DIR/$TAR_TOP/README.txt"
+chmod 0644 "$STAGE_DIR/$TAR_TOP/README.txt"
 install -m 0644 "$PACKAGING/atbcmder.desktop" "$STAGE_DIR/$TAR_TOP/atbcmder.desktop"
 install -m 0644 "$ICON_SVG" "$STAGE_DIR/$TAR_TOP/atbcmder.svg"
 install -m 0644 "$ICON_PNG" "$STAGE_DIR/$TAR_TOP/atbcmder.png"
 tar -C "$STAGE_DIR" --owner=0 --group=0 --numeric-owner -czf "$TARBALL" "$TAR_TOP"
+
+if [ "$PACKAGE_FORMATS" = "tarball" ]; then
+    if [ ! -s "$TARBALL" ]; then
+        echo "❌ Error: $TARBALL was not produced." >&2
+        exit 1
+    fi
+    echo "✅ Linux tarball for $TARGET_ARCH is in $OUT_DIR:"
+    ls -l "$OUT_DIR"
+    exit 0
+fi
 
 # 2. AppImage.
 APPIMAGE="$OUT_DIR/ATBCmder-${APP_VERSION}-x86_64.AppImage"

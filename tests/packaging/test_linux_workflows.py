@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
+import sys
 
+import pytest
 import yaml
 
 from tests._paths import REPO_ROOT
@@ -72,6 +75,8 @@ def test_linux_release_workflow_triggers_on_tags_and_manually():
     triggers = data.get("on") or data.get(True)
     assert triggers["push"]["tags"] == ["v*", "[0-9]+.*"]
     assert "workflow_dispatch" in triggers
+    build_arm64 = triggers["workflow_dispatch"]["inputs"]["build_arm64"]
+    assert build_arm64["type"] == "boolean" and build_arm64["default"] is True
     assert "branches" not in triggers["push"]
     assert data["permissions"] == {"contents": "read"}
     assert data["env"]["NUITKA_VERSION"] == "4.2.2"
@@ -84,14 +89,18 @@ def test_linux_release_builds_in_manylinux_and_signs_every_package():
     assert job["env"]["PYTHON_BIN"] == "/opt/python/cp312-cp312/bin/python"
     text = _steps_text(job)
     assert '"nuitka==${NUITKA_VERSION}"' in text
-    order = ["build_atbsys_linux.sh", "build_nuitka_linux.sh", "prune_linux_bundle.sh", "package_all_linux.sh",
-             "sign_artifacts.py"]
+    order = ["build_atbsys_linux.sh", "build_nuitka_linux.sh", "prune_linux_bundle.sh",
+             "verify_linux_abi.py --arch x86_64", "package_all_linux.sh", "sign_artifacts.py"]
     positions = [text.index(name) for name in order]
     assert positions == sorted(positions)
+    assert "dnf install -y epel-release" in text and "xcb-util-cursor" in text
+    package = next(step for step in job["steps"] if "package_all_linux.sh" in str(step.get("run", "")))
+    assert package["env"] == {"TARGET_ARCH": "x86_64", "PACKAGE_FORMATS": "all"}
     assert "--require-key" in text and 'GITHUB_REF_TYPE}" = "tag"' in text
     sign = next(step for step in job["steps"] if "sign_artifacts.py" in str(step.get("run", "")))
     assert sign["env"]["LINUX_UPDATE_SIGNING_KEY"] == "${{ secrets.LINUX_UPDATE_SIGNING_KEY }}"
     upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
+    assert upload["with"]["name"] == "linux-packages-x86_64"
     paths = upload["with"]["path"]
     for pattern in ("*.tar.gz", "*.AppImage", "*.deb", "*.rpm", "*.sha256", "*.sig", "PKGBUILD"):
         assert pattern in paths, pattern
@@ -104,13 +113,91 @@ def test_linux_release_smoke_tests_every_distribution():
     assert job["container"] == "${{ matrix.image }}"
     matrix = {entry["image"]: entry["formats"].split() for entry in job["strategy"]["matrix"]["include"]}
     assert matrix == {
-        "debian:12": ["deb", "appimage", "tarball"],
+        "debian:12": ["deb", "appimage"],
         "ubuntu:22.04": ["deb", "appimage"],
         "fedora:latest": ["rpm-dnf"],
         "opensuse/leap:15.6": ["rpm-zypper"],
     }
     run = next(step for step in job["steps"] if "smoke_test_packages.sh" in str(step.get("run", "")))
     assert run["env"]["QT_QPA_PLATFORM"] == "offscreen"
+    download = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/download-artifact"))
+    assert download["with"]["name"] == "linux-packages-x86_64"
+
+
+ARM64_GATE = "github.event_name != 'workflow_dispatch' || inputs.build_arm64"
+
+
+def test_linux_release_builds_the_arm64_tarball_on_debian_11():
+    data = _load(RELEASE_WORKFLOW)
+    assert data["env"]["ARM64_PYSIDE6_VERSION"] == "6.8.0.2"
+    job = data["jobs"]["build-packages-arm64"]
+    assert job["if"] == ARM64_GATE
+    assert job["runs-on"] == "ubuntu-24.04-arm"
+    assert job["container"] == "python:3.12-bullseye"
+    assert "permissions" not in job
+    text = _steps_text(job)
+    for pin in ("PySide6==${ARM64_PYSIDE6_VERSION}", "shiboken6==${ARM64_PYSIDE6_VERSION}"):
+        assert pin in text, pin
+    assert "-c /tmp/arm64-constraints.txt -e ." in text
+    assert "libxcb-cursor0" in text
+    order = ["build_atbsys_linux.sh", "build_nuitka_linux.sh", "prune_linux_bundle.sh",
+             "verify_linux_abi.py --arch arm64", "package_all_linux.sh", "sign_artifacts.py"]
+    positions = [text.index(name) for name in order]
+    assert positions == sorted(positions)
+    atbsys = next(step for step in job["steps"] if "build_atbsys_linux.sh" in str(step.get("run", "")))
+    assert atbsys["env"] == {"GOARCH": "arm64"}
+    package = next(step for step in job["steps"] if "package_all_linux.sh" in str(step.get("run", "")))
+    assert package["env"] == {"TARGET_ARCH": "arm64", "PACKAGE_FORMATS": "tarball"}
+    assert "--require-key" in text
+    upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
+    assert upload["with"]["name"] == "linux-packages-arm64"
+    assert upload["with"]["if-no-files-found"] == "error"
+
+
+@pytest.mark.parametrize(("job_name", "needs", "runner", "arch", "images"), [
+    ("smoke-test-tarball-x86_64", "build-packages", "ubuntu-24.04", "x86_64",
+     ["almalinux:8", "ubuntu:20.04", "ubuntu:24.04", "fedora:latest"]),
+    ("smoke-test-tarball-arm64", "build-packages-arm64", "ubuntu-24.04-arm", "arm64",
+     ["debian:11", "ubuntu:20.04", "ubuntu:24.04", "fedora:latest"]),
+])
+def test_linux_release_smoke_tests_tarballs_in_clean_containers(job_name, needs, runner, arch, images):
+    job = _load(RELEASE_WORKFLOW)["jobs"][job_name]
+    assert job["needs"] == needs
+    assert job["runs-on"] == runner
+    assert job["container"] == "${{ matrix.image }}"
+    assert job["strategy"]["matrix"]["image"] == images
+    if arch == "arm64":
+        assert job["if"] == ARM64_GATE
+    download = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/download-artifact"))
+    assert download["with"]["name"] == f"linux-packages-{arch}"
+    run = next(step for step in job["steps"] if "smoke_test_packages.sh" in str(step.get("run", "")))
+    assert run["run"].strip().endswith("dist tarball-clean")
+    assert run["env"] == {"QT_QPA_PLATFORM": "offscreen", "TARGET_ARCH": arch}
+
+
+def test_linux_release_publishes_merged_packages_after_smoke_tests():
+    data = _load(RELEASE_WORKFLOW)
+    jobs = data["jobs"]
+    publishers = [name for name, job in jobs.items() if job.get("permissions")]
+    assert publishers == ["publish-linux-release"]
+    job = jobs["publish-linux-release"]
+    assert job["permissions"] == {"contents": "write"}
+    assert job["needs"] == ["smoke-test", "smoke-test-tarball-x86_64", "build-packages-arm64",
+                            "smoke-test-tarball-arm64"]
+    condition = " ".join(job["if"].split())
+    for clause in ("always()", "!contains(needs.*.result, 'failure')", "!contains(needs.*.result, 'cancelled')",
+                   "needs.smoke-test.result == 'success'", "needs.smoke-test-tarball-x86_64.result == 'success'"):
+        assert clause in condition, clause
+    downloads = [step for step in job["steps"] if step.get("uses", "").startswith("actions/download-artifact")]
+    assert [step["with"]["name"] for step in downloads] == ["linux-packages-x86_64", "linux-packages-arm64"]
+    assert all(step["with"]["path"] == "release_assets" for step in downloads)
+    assert downloads[1]["if"] == "needs.smoke-test-tarball-arm64.result == 'success'"
+    upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
+    assert upload["with"]["name"] == "linux-packages"
+    assert upload["with"]["path"] == "release_assets/*"
+    release = next(step for step in job["steps"] if step.get("uses") == "softprops/action-gh-release@v2")
+    assert release["if"] == "startsWith(github.ref, 'refs/tags/')"
+    assert release["with"]["files"] == "release_assets/*"
 
 
 def test_smoke_script_checks_version_licenses_install_source_and_headless_start():
@@ -124,3 +211,42 @@ def test_smoke_script_checks_version_licenses_install_source_and_headless_start(
                  'install_source" appimage', 'install_source" tarball'):
         assert call in text, call
     subprocess.run(["bash", "-n", str(SMOKE_SCRIPT)], check=True)
+
+
+def test_smoke_script_tests_the_tarball_in_a_clean_container():
+    text = SMOKE_SCRIPT.read_text(encoding="utf-8")
+    assert "tarball-clean)" in text
+    assert 'ATBCmder-*-linux-${TARGET_ARCH}.tar.gz' in text
+    for package in ("libegl1", "libgl1", "libfontconfig1", "libdbus-1-3", "libxkbcommon0", "libxkbcommon-x11-0",
+                    "mesa-libEGL", "mesa-libGL", "fontconfig", "dbus-libs", "libxkbcommon", "libxkbcommon-x11"):
+        assert package in text, package
+    clean = text[text.index("install_bare_desktop_runtime() {"):text.index("# Fail when ldd")]
+    for forbidden in ("libxcb-cursor0", "xcb-util-cursor", ".deb", ".rpm"):
+        assert forbidden not in clean, forbidden
+    for check in ('"$app/bin/atbcmder"', '"$link_dir/atbcmder" --version', '"$app/ATBCmder" --version',
+                  '"$app/atbsys" --version', '"$app/README.txt"', "check_ldd", "libqxcb.so", "not found"):
+        assert check in text, check
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="Linux-only: GNU tools")
+def test_smoke_script_runs_an_arm64_tarball(tmp_path):
+    build_dir = tmp_path / "build"
+    dist = build_dir / "atbcmder.dist"
+    (dist / "PySide6" / "qt-plugins" / "platforms").mkdir(parents=True)
+    (dist / "PySide6" / "qt-plugins" / "platforms" / "libqxcb.so").write_text("plugin", encoding="utf-8")
+    (dist / "ATBCmder").write_text(
+        '#!/bin/sh\ncase "$1" in --version) echo "ATBCmder 9.8.7";; --smoke-test) echo ok;; esac\n',
+        encoding="utf-8")
+    (dist / "atbsys").write_text("#!/bin/sh\necho atbsys 1.0\n", encoding="utf-8")
+    for name in ("ATBCmder", "atbsys"):
+        (dist / name).chmod(0o755)
+    env = dict(os.environ, LINUX_BUILD_DIR=str(build_dir), APP_VERSION="9.8.7", PYTHON_BIN=sys.executable,
+               TARGET_ARCH="arm64", PACKAGE_FORMATS="tarball", SMOKE_LINK_DIR=str(tmp_path / "links"))
+    subprocess.run(["bash", str(REPO_ROOT / "scripts" / "linux" / "package_all_linux.sh")], check=True, env=env,
+                   cwd=REPO_ROOT, capture_output=True)
+    (tmp_path / "links").mkdir()
+    result = subprocess.run(["bash", str(SMOKE_SCRIPT), str(build_dir / "out"), "tarball"], env=env,
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert "tarball passed" in result.stdout
+    assert (tmp_path / "links" / "atbcmder").is_symlink()

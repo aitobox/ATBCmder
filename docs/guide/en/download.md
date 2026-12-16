@@ -8,7 +8,7 @@ Thank you for your interest in ATBCmder! On macOS you can install it from the Ma
 > - **Operating System**: macOS 12.0 (Monterey) or later (including macOS 13 Ventura, macOS 14 Sonoma, and macOS 15 Sequoia).  
 > - **Supported Hardware Architecture**: **Universal (Apple Silicon ARM64 & Intel x86_64)**.  
 > - **Intel (x86_64) Compatibility**: Fully supported via universal binaries and dual-architecture packaging.
-> - **Linux**: x86_64 distributions with glibc 2.28 or later (tested on Debian 12, Ubuntu 22.04, Fedora and openSUSE Leap 15.6; Arch through the AUR), on Wayland or X11.
+> - **Linux**: x86_64 distributions with glibc 2.28 or later (tested on Debian 12, Ubuntu 22.04, Fedora and openSUSE Leap 15.6; Arch through the AUR), and arm64 distributions with glibc 2.31 or later (portable tarball only), on Wayland or X11.
 
 ## 1. Mac App Store (Recommended)
 
@@ -43,10 +43,34 @@ Each file has a matching `.sha256` checksum and `.sig` signature next to it.
 | Format | Best for | How to install | How it updates |
 |---|---|---|---|
 | `ATBCmder-<version>-x86_64.AppImage` | Any distribution | `chmod +x` the file, then run it | Inside the app (**Check for Updates**) |
-| `ATBCmder-<version>-linux-x86_64.tar.gz` | Any distribution | Extract it and run `ATBCmder` in the extracted folder | Inside the app (**Check for Updates**) |
+| `ATBCmder-<version>-linux-x86_64.tar.gz` | Any x86_64 distribution | See [Portable Binary Tarballs](#portable-binary-tarballs) | Inside the app (**Check for Updates**) |
+| `ATBCmder-<version>-linux-arm64.tar.gz` | Any arm64 distribution | See [Portable Binary Tarballs](#portable-binary-tarballs) | Inside the app (**Check for Updates**) |
 | `atbcmder_<version>_amd64.deb` | Debian, Ubuntu | `sudo apt install ./atbcmder_<version>_amd64.deb` | With your package manager |
 | `atbcmder-<version>-1.x86_64.rpm` | Fedora, openSUSE | `sudo dnf install ./atbcmder-…rpm` or `sudo zypper install ./atbcmder-…rpm` | With your package manager |
 | AUR `atbcmder-bin` | Arch Linux | `yay -S atbcmder-bin` or `paru -S atbcmder-bin` | With your AUR helper |
+
+### Portable Binary Tarballs
+
+The `.tar.gz` files run without installing anything. Pick the one for your computer's architecture (run `uname -m`: `x86_64` or `aarch64`):
+
+| Archive | Architecture | Minimum glibc | Minimum GLIBCXX | Supported distributions |
+|---|---|---|---|---|
+| `ATBCmder-<version>-linux-x86_64.tar.gz` | `x86_64` | 2.28 | 3.4.25 | Ubuntu 20.04+, Debian 10+, Fedora 36+, RHEL/AlmaLinux/Rocky 8+, openSUSE Leap 15+ |
+| `ATBCmder-<version>-linux-arm64.tar.gz` | `arm64` (`aarch64`) | 2.31 | 3.4.28 | Ubuntu 20.04+, Debian 11+, Raspberry Pi OS Bullseye+, Fedora 36+, RHEL/AlmaLinux/Rocky 9+ |
+
+Extract the archive and start ATBCmder:
+
+```bash
+tar -xzf ATBCmder-<version>-linux-<arch>.tar.gz && ./ATBCmder-<version>-linux-<arch>/bin/atbcmder
+```
+
+To start it from anywhere, link the launcher onto your `PATH`:
+
+```bash
+ln -s "$PWD/ATBCmder-<version>-linux-<arch>/bin/atbcmder" ~/.local/bin/atbcmder
+```
+
+You can check which glibc you have with `ldd --version`. The tarballs include Qt and its X11 helper libraries, so a normal desktop installation has everything else they need. The `README.txt` inside the folder lists the same requirements.
 
 The AppImage and the `.tar.gz` update themselves: ATBCmder downloads the new version, checks its signature, and replaces itself only if the signature is valid. If the folder is not writable, or the update cannot be verified, ATBCmder shows the new version and an **Open Download Page** button instead. The `.deb`, `.rpm` and AUR packages are updated by your system, so **Check for Updates** only tells you that a new version is out.
 

@@ -1,0 +1,43 @@
+ATBCmder @VERSION@ for Linux (@ARCH@)
+=====================================
+
+A keyboard-native dual-panel file manager. This archive runs in place: there is
+nothing to install.
+
+Quick start
+-----------
+    tar -xzf ATBCmder-@VERSION@-linux-@ARCH@.tar.gz
+    ./ATBCmder-@VERSION@-linux-@ARCH@/bin/atbcmder
+
+You can also run ./ATBCmder directly, add the bin/ directory to your PATH, or
+link the launcher into your PATH:
+
+    sudo ln -s "$PWD/ATBCmder-@VERSION@-linux-@ARCH@/bin/atbcmder" /usr/local/bin/atbcmder
+
+System requirements
+-------------------
+- CPU architecture: @ARCH@
+- glibc >= @GLIBC_MIN@
+- libstdc++ with GLIBCXX >= @GLIBCXX_MIN@
+- Tested distributions: @DISTROS@
+- A Wayland or X11 desktop with OpenGL/EGL, fontconfig, D-Bus and xkbcommon
+  (present on every standard desktop install).
+
+The Python runtime, Qt 6 and the XCB glue libraries (including libxcb-cursor)
+are bundled. The launcher prefers Wayland and falls back to X11; set
+QT_QPA_PLATFORM=xcb to force X11.
+
+Desktop integration (optional)
+------------------------------
+atbcmder.desktop, atbcmder.svg and atbcmder.png are included. Copy the desktop
+entry to ~/.local/share/applications/ and point its Exec= line at bin/atbcmder.
+
+Updates
+-------
+ATBCmder checks for new versions itself. When this folder is writable, it can
+replace the folder with the signed archive for your architecture (@ARCH@).
+
+License
+-------
+ATBCmder is dual-licensed under AGPL-3.0-only or a commercial license. See
+LICENSE and LICENSE-COMMERCIAL.md.

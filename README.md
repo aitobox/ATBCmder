@@ -71,6 +71,19 @@ Pre-built binaries for macOS and Linux are available at <https://storage.aitobox
 | `atbcmder-<ver>-1.x86_64.rpm` | `x86_64` (`glibc >= 2.28`) | Fedora / openSUSE | System package manager |
 | AUR `atbcmder-bin` | `x86_64` | Arch Linux | AUR helper (`yay`, `paru`, etc.) |
 
+### Linux Portable Binary Tarballs
+
+| Archive | Architecture | Minimum glibc | Minimum GLIBCXX | Supported distributions |
+|---|---|---|---|---|
+| `ATBCmder-<ver>-linux-x86_64.tar.gz` | `x86_64` | 2.28 | 3.4.25 | Ubuntu 20.04+, Debian 10+, Fedora 36+, RHEL/AlmaLinux/Rocky 8+, openSUSE Leap 15+ |
+| `ATBCmder-<ver>-linux-arm64.tar.gz` | `arm64` (`aarch64`) | 2.31 | 3.4.28 | Ubuntu 20.04+, Debian 11+, Raspberry Pi OS Bullseye+, Fedora 36+, RHEL/AlmaLinux/Rocky 9+ |
+
+```bash
+tar -xzf ATBCmder-<ver>-linux-<arch>.tar.gz && ./ATBCmder-<ver>-linux-<arch>/bin/atbcmder
+```
+
+The tarballs bundle Qt and its XCB helper libraries; the system needs only a graphics stack (EGL/GL), fontconfig, D-Bus and xkbcommon, which desktop installs already have. To start it from anywhere, link the launcher onto your `PATH`, for example `ln -s "$PWD/ATBCmder-<ver>-linux-<arch>/bin/atbcmder" ~/.local/bin/atbcmder`. When the folder is writable, the app updates itself from the signed tarball for its architecture.
+
 See the **[Linux Installation & Usage Guide](docs/linux.md)** for full system requirements and per-package instructions, or [Linux Build, Packaging & Signing](docs/build.md#8-linux-build-packaging--signing) for building from source.
 
 ---

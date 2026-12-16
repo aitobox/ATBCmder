@@ -42,16 +42,24 @@ GLUE_LIBS=(
 # Return 0 when a library belongs to the host and must never be copied into the bundle.
 is_host_lib() {
     case "$1" in
-        libc.so*|libm.so*|libdl.so*|libpthread.so*|librt.so*|libutil.so*|libresolv.so*|ld-linux*) return 0 ;;
+        libc.so*|libm.so*|libdl.so*|libpthread.so*|librt.so*|libutil.so*|libresolv.so*|libanl.so*|libnsl.so*|libcrypt.so*|ld-linux*) return 0 ;;
         libstdc++.so*|libgcc_s.so*) return 0 ;;
         libGL.so*|libGLX*|libGLdispatch*|libOpenGL*|libGLES*|libEGL*|libgbm*|libdrm*) return 0 ;;
         libfontconfig*|libfreetype*|libdbus-1*) return 0 ;;
-        libX11.so*|libX11-xcb*|libXext*|libXrandr*|libXau*|libXdmcp*) return 0 ;;
+        libX11.so*|libX11-xcb*|libXext*|libXrender*|libXrandr*|libXau*|libXdmcp*) return 0 ;;
         libxcb.so*|libxkbcommon*) return 0 ;;
         libxcb-xkb.so*|libxcb-render.so*|libxcb-shm*|libxcb-sync*|libxcb-xfixes*|libxcb-randr*) return 0 ;;
         libxcb-glx*|libxcb-dri*|libxcb-present*) return 0 ;;
-        libwayland-*|libglib-2.0*|libgobject-2.0*|libgio-2.0*|libgthread-2.0*|libz.so*) return 0 ;;
+        libwayland-*|libglib-2.0*|libgobject-2.0*|libgio-2.0*|libgthread-2.0*|libz.so*|libuuid.so*|liblzma.so*) return 0 ;;
         libpulse*|libgssapi_krb5*) return 0 ;;
+    esac
+    return 1
+}
+
+# Return 0 for Qt/PySide6 runtime libraries that belong to the wheel, never the host OS.
+is_qt_runtime_lib() {
+    case "$1" in
+        libQt6*|libshiboken6*|libpyside6*) return 0 ;;
     esac
     return 1
 }
@@ -99,11 +107,11 @@ needed_libs() {
 COPIED=()
 MISSING=()
 
-# Copy one library (dereferenced) into the bundle root, then its non-host xcb dependencies.
+# Copy one library (dereferenced) into the bundle root, then its non-host dependencies.
 bundle_lib() {
-    local soname="$1" required="$2" source
-    if is_host_lib "$soname"; then
-        if [ "$required" != "dependency" ]; then
+    local soname="$1" required="$2" source dep dep_mode
+    if is_host_lib "$soname" || is_qt_runtime_lib "$soname"; then
+        if [ "$required" != "dependency" ] && [ "$required" != "qt-dep" ]; then
             echo "   -> Skipping host library $soname."
         fi
         return 0
@@ -113,7 +121,7 @@ bundle_lib() {
     fi
     source=$(find_lib "$soname")
     if [ -z "$source" ]; then
-        if [ "$required" = "required" ]; then
+        if [ "$required" = "required" ] || [ "$required" = "qt-dep" ]; then
             MISSING+=( "$soname" )
         else
             echo "   -> $soname is not on the build host; not bundled."
@@ -123,11 +131,13 @@ bundle_lib() {
     install -m 0644 "$(readlink -f "$source")" "$DIST_DIR/$soname"
     COPIED+=( "$soname" )
     echo "   -> Bundled $soname"
-    local dep
+    dep_mode="dependency"
+    if [ "$required" = "required" ] || [ "$required" = "qt-dep" ]; then
+        dep_mode="qt-dep"
+    fi
     while IFS= read -r dep; do
-        case "$dep" in
-            libxcb-*) bundle_lib "$dep" dependency ;;
-        esac
+        [ -n "$dep" ] || continue
+        bundle_lib "$dep" "$dep_mode"
     done < <(needed_libs "$DIST_DIR/$soname")
 }
 
@@ -139,18 +149,21 @@ for soname in "${GLUE_LIBS[@]}"; do
     bundle_lib "$soname" optional
 done
 
-# Anything else the bundled Qt xcb libraries link that the host may lack.
+# Anything else the bundled Qt XCB, Network, or imageformat libraries link that the host may lack
+# (e.g. libxcb-*, libSM/libICE, libbrotlidec, libtiff.so.5 and libwebp.so.6 in arm64 PySide6 6.8).
 while IFS= read -r -d '' qt_lib; do
     while IFS= read -r dep; do
-        case "$dep" in
-            libxcb-*) bundle_lib "$dep" dependency ;;
-        esac
+        [ -n "$dep" ] || continue
+        bundle_lib "$dep" qt-dep
     done < <(needed_libs "$qt_lib")
-done < <(find "$DIST_DIR" \( -name 'libqxcb.so' -o -name 'libQt6XcbQpa.so*' \) -type f -print0)
+done < <(find "$DIST_DIR" \( \
+    -name 'libqxcb.so' -o -name 'libQt6XcbQpa.so*' -o -name 'libQt6Network.so*' \
+    -o -name 'libqtiff.so' -o -name 'libqwebp.so' \
+\) -type f -print0)
 
 if [ "${#MISSING[@]}" -gt 0 ]; then
     echo "❌ Error: required libraries are missing on the build host: ${MISSING[*]}" >&2
-    echo "   Install xcb-util-cursor (EPEL) or libxcb-cursor0 and run again." >&2
+    echo "   Install the missing runtime packages (e.g. xcb-util-cursor / libxcb-cursor0, libbrotli1, libsm6, libice6, libtiff5, libwebp6) and run again." >&2
     exit 1
 fi
 
@@ -161,15 +174,25 @@ if [ "${#COPIED[@]}" -gt 0 ] && command -v "$PATCHELF" >/dev/null 2>&1; then
             "$PATCHELF" --set-rpath '$ORIGIN' "$DIST_DIR/$soname"
         fi
     done
-    # Qt's xcb plugin lives in a subdirectory; make sure it searches the bundle root too.
+    # Qt plugins live in subdirectories; make sure they search the bundle root too.
     while IFS= read -r -d '' plugin; do
+        is_elf "$plugin" || continue
         rel=$(realpath --relative-to="$(dirname "$plugin")" "$DIST_DIR")
         current=$("$PATCHELF" --print-rpath "$plugin" 2>/dev/null || true)
         case ":$current:" in
             *":\$ORIGIN/$rel:"*) ;;
             *) "$PATCHELF" --set-rpath "${current:+$current:}\$ORIGIN/$rel" "$plugin" ;;
         esac
-    done < <(find "$DIST_DIR" -mindepth 2 -name 'libqxcb.so' -type f -print0)
+    done < <(find "$DIST_DIR" -mindepth 2 \( -name 'libqxcb.so' -o -name 'libqtiff.so' -o -name 'libqwebp.so' \) -type f -print0)
+    # Ensure root Qt libraries whose dependencies we bundled also search $ORIGIN.
+    while IFS= read -r -d '' qt_root_lib; do
+        is_elf "$qt_root_lib" || continue
+        current=$("$PATCHELF" --print-rpath "$qt_root_lib" 2>/dev/null || true)
+        case ":$current:" in
+            *":\$ORIGIN:"*) ;;
+            *) "$PATCHELF" --set-rpath "${current:+$current:}\$ORIGIN" "$qt_root_lib" ;;
+        esac
+    done < <(find "$DIST_DIR" -maxdepth 1 \( -name 'libQt6XcbQpa.so*' -o -name 'libQt6Network.so*' \) -type f -print0)
 elif [ "${#COPIED[@]}" -gt 0 ]; then
     echo "   -> patchelf not found; leaving RPATHs unchanged."
 fi

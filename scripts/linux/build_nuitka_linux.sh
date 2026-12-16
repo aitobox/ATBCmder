@@ -136,6 +136,7 @@ PYTHONPATH=src "$PY" -m nuitka \
     --nofollow-import-to=smbprotocol \
     --nofollow-import-to=spnego \
     --nofollow-import-to=dropbox \
+    --no-deployment-flag=excluded-module-usage \
     --output-dir="$BUILD_DIR" \
     --assume-yes-for-downloads \
     "$ENTRY_POINT"

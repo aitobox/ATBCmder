@@ -20,6 +20,9 @@ set -euo pipefail
 ARTIFACT_DIR=$(cd "${1:?Usage: $0 <artifact_dir> <format>...}" && pwd)
 shift
 export QT_QPA_PLATFORM=offscreen
+export LANG="${LANG:-C.UTF-8}"
+export LC_ALL="${LC_ALL:-C.UTF-8}"
+export PYTHONUTF8=1
 
 RAW_ARCH="${TARGET_ARCH:-$(uname -m)}"
 case "$RAW_ARCH" in
@@ -66,13 +69,23 @@ check_system_install() {
     expect_marker /opt/atbcmder/install_source "$expected"
 }
 
+# Redirect archived Debian 11 bullseye-security to archive.debian.org (LTS ended).
+apt_update_clean() {
+    if [ -f /etc/apt/sources.list ] && grep -q 'bullseye-security' /etc/apt/sources.list; then
+        sed -i 's|http://deb.debian.org/debian-security|http://archive.debian.org/debian-security|g' /etc/apt/sources.list
+        apt-get -o Acquire::Check-Valid-Until=false update
+    else
+        apt-get update
+    fi
+}
+
 # Install only what every desktop distribution already has; the tarball must bring the rest.
 install_bare_desktop_runtime() {
     if command -v apt-get >/dev/null 2>&1; then
-        apt-get update
+        apt_update_clean
         DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             libegl1 libgl1 libfontconfig1 libdbus-1-3 libxkbcommon0 libxkbcommon-x11-0 libglib2.0-0 \
-            libgssapi-krb5-2 libpulse0 libxcb-render0 libxcb-shm0 \
+            libgssapi-krb5-2 libpulse0 libxcb-randr0 libxcb-render0 libxcb-shm0 \
             tar gzip
     elif command -v dnf >/dev/null 2>&1; then
         dnf install -y --setopt=install_weak_deps=False \

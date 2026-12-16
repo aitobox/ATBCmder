@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 
@@ -134,16 +135,18 @@ def test_ceilings_can_be_overridden():
 def test_host_allowlist_keeps_core_libs_and_omits_glue_libs():
     for core in ("libc.so.6", "libstdc++.so.6", "libGL.so.1", "libEGL.so.1", "libxcb.so.1", "libX11.so.6",
                  "libXrandr.so.2", "libxkbcommon.so.0", "libfontconfig.so.1", "libdbus-1.so.3",
-                 "libpulse.so.0", "libgssapi_krb5.so.2"):
+                 "libpulse.so.0", "libgssapi_krb5.so.2", "libuuid.so.1", "liblzma.so.5"):
         assert core in HOST_ALLOWED_LIBS, core
     for bundled_or_optional in (
         "libxcb-cursor.so.0", "libxcb-icccm.so.4", "libxcb-image.so.0", "libxcb-keysyms.so.1",
         "libxcb-render-util.so.0", "libxcb-util.so.1", "libxcb-shape.so.0", "libxcb-xinerama.so.0",
-        "libzstd.so.1", "libatomic.so.1", "libgtk-3.so.0", "libcups.so.2",
+        "libzstd.so.1", "libatomic.so.1", "libbrotlidec.so.1", "libSM.so.6", "libICE.so.6",
+        "libtiff.so.5", "libwebp.so.6", "libgtk-3.so.0", "libcups.so.2", "libgstreamer-1.0.so.0",
     ):
         assert bundled_or_optional not in HOST_ALLOWED_LIBS, bundled_or_optional
     assert "libgtk-3.so.0" in OPTIONAL_PLUGIN_HOST_LIBS["libqgtk3.so"]
     assert "libcups.so.2" in OPTIONAL_PLUGIN_HOST_LIBS["libcupsprintersupport.so"]
+    assert "libgstreamer-1.0.so.0" in OPTIONAL_PLUGIN_HOST_LIBS["libgstreamermediaplugin.so"]
 
 
 def test_optional_desktop_plugins_allow_gtk3_and_cups_only_for_those_plugins():
@@ -173,16 +176,26 @@ def test_optional_desktop_plugins_allow_gtk3_and_cups_only_for_those_plugins():
             needed=["libatomic.so.1", "libc.so.6"],
             versions={"GLIBC_2.28"},
         ),
+        ElfFacts(
+            path="PySide6/qt-plugins/multimedia/libgstreamermediaplugin.so",
+            machine="EM_X86_64",
+            needed=[
+                "libgstreamer-1.0.so.0", "libgstbase-1.0.so.0", "libgstvideo-1.0.so.0",
+                "libgstgl-1.0.so.0", "libgstphotography-1.0.so.0", "libgstapp-1.0.so.0",
+                "libgstallocators-1.0.so.0", "libgstpbutils-1.0.so.0", "libQt6Core.so.6",
+            ],
+            versions={"GLIBC_2.28"},
+        ),
     ]
     bundled = {"libQt6Core.so.6", "libzstd.so.1", "libatomic.so.1"}
     assert check_bundle_elf_facts(facts, "x86_64", bundled) == []
 
-    # Core binaries must still fail if they link GTK3, CUPS, or unbundled zstd/atomic.
+    # Core binaries must still fail if they link GTK3, CUPS, GStreamer, or unbundled zstd/atomic.
     bad_facts = [
-        _facts(needed=("libgtk-3.so.0", "libcups.so.2", "libzstd.so.1", "libatomic.so.1")),
+        _facts(needed=("libgtk-3.so.0", "libcups.so.2", "libgstreamer-1.0.so.0", "libzstd.so.1", "libatomic.so.1")),
     ]
     violations = check_bundle_elf_facts(bad_facts, "x86_64", set())
-    assert len(violations) == 4
+    assert len(violations) == 5
 
 
 def test_main_rejects_a_bundle_without_elf_files(tmp_path, capsys):
@@ -204,8 +217,10 @@ def test_bundler_names_glue_libs_and_excludes_host_core_libs():
         assert f'"{glue}"' in text, glue
     for pattern in ("libc.so*", "libstdc++.so*", "libgcc_s.so*", "libGL.so*", "libEGL*", "libdrm*",
                     "libfontconfig*", "libdbus-1*", "libX11.so*", "libXrandr*", "libxcb.so*",
-                    "libxkbcommon*", "libpulse*", "libgssapi_krb5*"):
+                    "libxkbcommon*", "libpulse*", "libgssapi_krb5*", "libuuid.so*", "liblzma.so*"):
         assert pattern in text, pattern
+    for scanned in ("libQt6Network.so*", "libqtiff.so", "libqwebp.so"):
+        assert scanned in text, scanned
 
 
 @linux_only
@@ -240,3 +255,44 @@ def test_bundler_fails_without_libxcb_cursor(tmp_path):
     result = subprocess.run(["bash", str(BUNDLER), str(dist)], env=env, capture_output=True, text=True)
     assert result.returncode != 0
     assert "libxcb-cursor.so.0" in result.stderr
+
+
+@linux_only
+@pytest.mark.skipif(shutil.which("gcc") is None or shutil.which("readelf") is None, reason="needs gcc and readelf")
+def test_bundler_copies_qt_network_and_imageformat_transitive_deps(tmp_path):
+    host = tmp_path / "host"
+    host.mkdir()
+    src = tmp_path / "stub.c"
+    src.write_text("void stub_sym(void) {}\n", encoding="utf-8")
+
+    def build_so(path, soname, needed=()):
+        cmd = ["gcc", "-shared", "-fPIC", "-Wl,--no-as-needed", f"-Wl,-soname,{soname}", str(src)]
+        if needed:
+            cmd.append(f"-L{host}")
+            for dep in needed:
+                cmd.append(f"-l:{dep}")
+        cmd.extend(["-o", str(path)])
+        subprocess.run(cmd, check=True)
+
+    build_so(host / "libxcb-cursor.so.0", "libxcb-cursor.so.0")
+    build_so(host / "libbrotlicommon.so.1", "libbrotlicommon.so.1")
+    build_so(host / "libbrotlidec.so.1", "libbrotlidec.so.1", needed=("libbrotlicommon.so.1",))
+    build_so(host / "libuuid.so.1", "libuuid.so.1")
+    build_so(host / "liblzma.so.5", "liblzma.so.5")
+    build_so(host / "libwebp.so.6", "libwebp.so.6")
+    build_so(host / "libtiff.so.5", "libtiff.so.5", needed=("libwebp.so.6", "liblzma.so.5"))
+
+    dist = tmp_path / "atbcmder.dist"
+    img_dir = dist / "PySide6" / "qt-plugins" / "imageformats"
+    img_dir.mkdir(parents=True)
+    build_so(dist / "libQt6Network.so.6", "libQt6Network.so.6", needed=("libbrotlidec.so.1",))
+    build_so(img_dir / "libqtiff.so", "libqtiff.so", needed=("libtiff.so.5",))
+
+    env = dict(os.environ, PORTABLE_LIB_SEARCH_DIRS=str(host), PATCHELF="no-such-patchelf")
+    subprocess.run(["bash", str(BUNDLER), str(dist)], check=True, env=env, capture_output=True)
+
+    for bundled in ("libxcb-cursor.so.0", "libbrotlidec.so.1", "libbrotlicommon.so.1",
+                    "libtiff.so.5", "libwebp.so.6"):
+        assert (dist / bundled).is_file(), bundled
+    assert not (dist / "libuuid.so.1").exists()
+    assert not (dist / "liblzma.so.5").exists()

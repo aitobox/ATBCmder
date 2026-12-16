@@ -143,6 +143,8 @@ def test_linux_release_builds_the_arm64_tarball_on_debian_11():
     assert "-c /tmp/arm64-constraints.txt -e ." in text
     assert "libxcb-cursor0" in text
     assert "libzstd1" in text and "libatomic1" in text
+    for pkg in ("libbrotli1", "libsm6", "libice6", "libtiff5", "libwebp6", "libwebpdemux2", "libwebpmux3"):
+        assert pkg in text, pkg
     order = ["build_atbsys_linux.sh", "build_nuitka_linux.sh", "prune_linux_bundle.sh",
              "verify_linux_abi.py --arch arm64", "package_all_linux.sh", "sign_artifacts.py"]
     positions = [text.index(name) for name in order]

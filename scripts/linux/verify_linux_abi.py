@@ -77,8 +77,9 @@ HOST_ALLOWED_LIBS: frozenset[str] = frozenset({
     "libxcb-present.so.0",
     # Wayland client libraries
     "libwayland-client.so.0", "libwayland-cursor.so.0", "libwayland-egl.so.1",
-    # GLib and zlib, present on every desktop install
-    "libglib-2.0.so.0", "libgthread-2.0.so.0", "libgobject-2.0.so.0", "libgio-2.0.so.0", "libz.so.1",
+    # GLib, zlib, libuuid and liblzma, present on every base Linux install
+    "libglib-2.0.so.0", "libgthread-2.0.so.0", "libgobject-2.0.so.0", "libgio-2.0.so.0",
+    "libz.so.1", "libuuid.so.1", "liblzma.so.5",
     # desktop audio and Kerberos client libraries
     "libpulse.so.0", "libgssapi_krb5.so.2",
 })
@@ -94,6 +95,11 @@ OPTIONAL_PLUGIN_HOST_LIBS: dict[str, frozenset[str]] = {
     }),
     "libcupsprintersupport.so": frozenset({
         "libcups.so.2",
+    }),
+    "libgstreamermediaplugin.so": frozenset({
+        "libgstreamer-1.0.so.0", "libgstbase-1.0.so.0", "libgstvideo-1.0.so.0",
+        "libgstgl-1.0.so.0", "libgstphotography-1.0.so.0", "libgstapp-1.0.so.0",
+        "libgstallocators-1.0.so.0", "libgstpbutils-1.0.so.0",
     }),
 }
 

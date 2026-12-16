@@ -58,6 +58,7 @@ def test_nuitka_build_pins_version_and_bundles_linux_qt_plugins_and_data():
                    "pytest", "hypothesis", "dropbox"):
         assert f"--nofollow-import-to={module}" in text, module
     assert "--include-package=dropbox" not in text
+    assert "--no-deployment-flag=excluded-module-usage" in text
     for pkg in ("requests", "urllib3", "stone"):
         assert f"--include-package={pkg}" in text, pkg
     assert "$DIST_DIR/dropbox" in text
@@ -246,3 +247,67 @@ def test_prune_drops_unused_qt_modules_and_compiled_po_sources(tmp_path):
     assert not (dist / "libQt63DCore.so.6").exists()
     assert (dist / "libQt6Widgets.so.6").exists()
     assert (documents / "drive.v3.json").exists() and not (documents / "gmail.v1.json").exists()
+
+
+@linux_only
+@pytest.mark.skipif(shutil.which("gcc") is None or shutil.which("readelf") is None, reason="needs gcc and readelf")
+def test_prune_drops_unbundled_ffmpeg_plugin_and_preserves_transitive_qt_deps(tmp_path):
+    src = tmp_path / "stub.c"
+    src.write_text("void stub_sym(void) {}\n", encoding="utf-8")
+
+    def build_so(path, soname, link_dirs=(), needed=()):
+        cmd = ["gcc", "-shared", "-fPIC", "-Wl,--no-as-needed", f"-Wl,-soname,{soname}", str(src)]
+        for d in link_dirs:
+            cmd.append(f"-L{d}")
+        for dep in needed:
+            cmd.append(f"-l:{dep}")
+        cmd.extend(["-o", str(path)])
+        subprocess.run(cmd, check=True)
+
+    # Case 1: unbundled FFmpeg plugin -> plugin is pruned, so libQt6Quick and libQt6QmlMeta are pruned too.
+    dist_unbundled = _fake_dist(tmp_path / "unbundled")
+    ext_lib = tmp_path / "ext"
+    ext_lib.mkdir()
+    build_so(ext_lib / "libavformat.so.58", "libavformat.so.58")
+    build_so(dist_unbundled / "libQt6QmlMeta.so.6", "libQt6QmlMeta.so.6")
+    build_so(dist_unbundled / "libQt6Quick.so.6", "libQt6Quick.so.6",
+             link_dirs=(dist_unbundled,), needed=("libQt6QmlMeta.so.6",))
+    mm_dir = dist_unbundled / "PySide6" / "qt-plugins" / "multimedia"
+    mm_dir.mkdir(parents=True)
+    build_so(mm_dir / "libffmpegmediaplugin.so", "libffmpegmediaplugin.so",
+             link_dirs=(dist_unbundled, ext_lib), needed=("libQt6Quick.so.6", "libavformat.so.58"))
+    build_so(mm_dir / "libgstreamermediaplugin.so", "libgstreamermediaplugin.so")
+
+    subprocess.run(["bash", str(LINUX_SCRIPTS / "prune_linux_bundle.sh"), str(dist_unbundled)],
+                   check=True, capture_output=True, env=dict(os.environ, BUILD_WEBENGINE="0"))
+
+    assert not (mm_dir / "libffmpegmediaplugin.so").exists()
+    assert (mm_dir / "libgstreamermediaplugin.so").exists()
+    assert not (dist_unbundled / "libQt6Quick.so.6").exists()
+    assert not (dist_unbundled / "libQt6QmlMeta.so.6").exists()
+
+    # Case 2: bundled FFmpeg plugin -> plugin is kept AND transitively keeps Quick + QmlMeta + QmlModels,
+    # while unreachable 3D libs are still pruned.
+    dist_bundled = _fake_dist(tmp_path / "bundled")
+    build_so(dist_bundled / "libavformat.so.61", "libavformat.so.61")
+    build_so(dist_bundled / "libQt6QmlMeta.so.6", "libQt6QmlMeta.so.6")
+    build_so(dist_bundled / "libQt6QmlModels.so.6", "libQt6QmlModels.so.6")
+    build_so(dist_bundled / "libQt6Quick.so.6", "libQt6Quick.so.6",
+             link_dirs=(dist_bundled,), needed=("libQt6QmlMeta.so.6", "libQt6QmlModels.so.6"))
+    build_so(dist_bundled / "libQt63DCore.so.6", "libQt63DCore.so.6")
+    build_so(dist_bundled / "libQt63DRender.so.6", "libQt63DRender.so.6",
+             link_dirs=(dist_bundled,), needed=("libQt63DCore.so.6",))
+    mm_bundled = dist_bundled / "PySide6" / "qt-plugins" / "multimedia"
+    mm_bundled.mkdir(parents=True)
+    build_so(mm_bundled / "libffmpegmediaplugin.so", "libffmpegmediaplugin.so",
+             link_dirs=(dist_bundled,), needed=("libQt6Quick.so.6", "libavformat.so.61"))
+
+    subprocess.run(["bash", str(LINUX_SCRIPTS / "prune_linux_bundle.sh"), str(dist_bundled)],
+                   check=True, capture_output=True, env=dict(os.environ, BUILD_WEBENGINE="0"))
+
+    assert (mm_bundled / "libffmpegmediaplugin.so").exists()
+    assert (dist_bundled / "libQt6Quick.so.6").exists()
+    assert (dist_bundled / "libQt6QmlMeta.so.6").exists()
+    assert (dist_bundled / "libQt6QmlModels.so.6").exists()
+    assert not (dist_bundled / "libQt63DCore.so.6").exists()
+    assert not (dist_bundled / "libQt63DRender.so.6").exists()

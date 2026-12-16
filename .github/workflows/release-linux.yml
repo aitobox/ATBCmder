@@ -136,11 +136,14 @@ jobs:
 
       - name: Install packaging tools
         run: |
-          apt-get update
+          # Debian 11 bullseye-security moved to archive.debian.org after Bullseye LTS ended.
+          sed -i 's|http://deb.debian.org/debian-security|http://archive.debian.org/debian-security|g' /etc/apt/sources.list
+          apt-get -o Acquire::Check-Valid-Until=false update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             patchelf ccache file binutils \
             libxcb-cursor0 libxcb-util1 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-icccm4 \
-            libxcb-shape0 libxcb-xinerama0 libxcb-xinput0 libzstd1 libatomic1
+            libxcb-shape0 libxcb-xinerama0 libxcb-xinput0 libzstd1 libatomic1 \
+            libbrotli1 libsm6 libice6 libtiff5 libwebp6 libwebpdemux2 libwebpmux3
 
       - name: Install Python dependencies
         run: |

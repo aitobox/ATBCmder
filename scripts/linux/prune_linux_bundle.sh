@@ -15,6 +15,7 @@ if [ ! -x "$DIST_DIR/ATBCmder" ]; then
     echo "❌ Error: $DIST_DIR is not an ATBCmder Linux bundle." >&2
     exit 1
 fi
+DIST_DIR=$(cd "$DIST_DIR" && pwd)
 
 echo "🧹 Pruning files unused at runtime from $DIST_DIR..."
 BEFORE_KB=$(du -sk "$DIST_DIR" | cut -f1)
@@ -38,42 +39,105 @@ rm -f "$DIST_DIR"/libtesseract* "$DIST_DIR"/libx265* "$DIST_DIR"/libaom* \
 # ATBCmder runs on Wayland/X11 desktops, never embedded KMS/framebuffer eglfs.
 rm -rf "$DIST_DIR/PySide6/qt-plugins/egldeviceintegrations"
 
+# Drop Qt's FFmpeg multimedia plugin when its FFmpeg libraries are not bundled
+# (arm64 PySide6 6.8.0.2 links Ubuntu 20.04 FFmpeg 4 without shipping it, while
+# libgstreamermediaplugin.so beside it provides the stable host GStreamer 1.0 backend).
+FFMPEG_PLUGIN="$DIST_DIR/PySide6/qt-plugins/multimedia/libffmpegmediaplugin.so"
+if [ -f "$FFMPEG_PLUGIN" ] && command -v readelf >/dev/null 2>&1; then
+    MISSING_FFMPEG=()
+    while IFS= read -r dep; do
+        case "$dep" in
+            libav*.so*|libsw*.so*)
+                if [ -z "$(find "$DIST_DIR" -name "$dep" -print -quit)" ]; then
+                    MISSING_FFMPEG+=( "$dep" )
+                fi
+                ;;
+        esac
+    done < <(readelf -W -d "$FFMPEG_PLUGIN" 2>/dev/null | sed -n 's/.*(NEEDED).*\[\(.*\)\].*/\1/p')
+    if [ "${#MISSING_FFMPEG[@]}" -gt 0 ]; then
+        echo "   -> Pruning PySide6/qt-plugins/multimedia/libffmpegmediaplugin.so: unbundled FFmpeg (${MISSING_FFMPEG[*]})"
+        rm -f "$FFMPEG_PLUGIN"
+    fi
+fi
+
 PATTERNS=( "libQt63D*" "libQt6Designer*" "libQt6ShaderTools*" )
 if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then
     PATTERNS+=( "libQt6Qml*" "libQt6Quick*" )
 fi
 
-needed_by_others() {
-    local lib="$1" name other
-    name=$(basename "$lib")
-    while IFS= read -r -d '' other; do
-        [ "$other" = "$lib" ] && continue
-        case "$(basename "$other")" in libQt63D*|libQt6Designer*|libQt6ShaderTools*) continue ;; esac
-        if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then
-            case "$(basename "$other")" in libQt6Qml*|libQt6Quick*) continue ;; esac
-        fi
-        if readelf -d "$other" 2>/dev/null | grep -q "NEEDED.*\[${name%%.so*}\.so"; then
-            echo "$other"
-            return 0
-        fi
-    done < <(find "$DIST_DIR" -type f \( -name "*.so" -o -name "*.so.*" -o -perm -u+x \) -print0)
-    return 1
+read_needed() {
+    readelf -W -d "$1" 2>/dev/null | sed -n 's/.*(NEEDED).*\[\(.*\)\].*/\1/p'
 }
 
 if ! command -v readelf >/dev/null 2>&1; then
     echo "   -> readelf not found: keeping all Qt libraries."
-    PATTERNS=()
-fi
+else
+    declare -a CANDIDATES=()
+    declare -A IS_CANDIDATE=()
+    declare -A CANDIDATE_BY_NAME=()
+    for pattern in "${PATTERNS[@]}"; do
+        while IFS= read -r -d '' lib; do
+            if [ -z "${IS_CANDIDATE[$lib]:-}" ]; then
+                CANDIDATES+=( "$lib" )
+                IS_CANDIDATE["$lib"]=1
+                CANDIDATE_BY_NAME["$(basename "$lib")"]="$lib"
+            fi
+        done < <(find "$DIST_DIR" -maxdepth 3 -name "$pattern" \( -type f -o -type l \) -print0)
+    done
 
-for pattern in "${PATTERNS[@]}"; do
-    while IFS= read -r -d '' lib; do
-        if user=$(needed_by_others "$lib"); then
-            echo "   -> Keeping $(basename "$lib"): needed by ${user#"$DIST_DIR"/}"
-        else
-            rm -f "$lib"
-        fi
-    done < <(find "$DIST_DIR" -maxdepth 3 -name "$pattern" -print0)
-done
+    if [ "${#CANDIDATES[@]}" -gt 0 ]; then
+        declare -A KEPT_REASON=()
+        declare -a QUEUE=()
+
+        mark_kept() {
+            local cand="$1" reason="$2" target
+            if [ -z "${KEPT_REASON[$cand]:-}" ]; then
+                KEPT_REASON["$cand"]="$reason"
+                QUEUE+=( "$cand" )
+                if [ -L "$cand" ]; then
+                    target=$(readlink -f "$cand" 2>/dev/null || true)
+                    if [ -n "$target" ] && [ -n "${IS_CANDIDATE[$target]:-}" ] && [ -z "${KEPT_REASON[$target]:-}" ]; then
+                        KEPT_REASON["$target"]="$(basename "$cand")"
+                        QUEUE+=( "$target" )
+                    fi
+                fi
+            fi
+        }
+
+        # Seed reachability from all non-candidate binaries and libraries in the bundle.
+        while IFS= read -r -d '' other; do
+            [ -n "${IS_CANDIDATE[$other]:-}" ] && continue
+            while IFS= read -r dep; do
+                [ -n "$dep" ] || continue
+                if [ -n "${CANDIDATE_BY_NAME[$dep]:-}" ]; then
+                    mark_kept "${CANDIDATE_BY_NAME[$dep]}" "${other#"$DIST_DIR"/}"
+                fi
+            done < <(read_needed "$other")
+        done < <(find "$DIST_DIR" -type f \( -name "*.so" -o -name "*.so.*" -o -perm -u+x \) -print0)
+
+        # Follow transitive DT_NEEDED edges from kept candidates so e.g. a kept
+        # libQt6Quick.so.6 also keeps libQt6QmlMeta.so.6 and libQt6QmlModels.so.6.
+        q_idx=0
+        while [ "$q_idx" -lt "${#QUEUE[@]}" ]; do
+            cur="${QUEUE[$q_idx]}"
+            q_idx=$((q_idx + 1))
+            while IFS= read -r dep; do
+                [ -n "$dep" ] || continue
+                if [ -n "${CANDIDATE_BY_NAME[$dep]:-}" ]; then
+                    mark_kept "${CANDIDATE_BY_NAME[$dep]}" "${cur#"$DIST_DIR"/}"
+                fi
+            done < <(read_needed "$cur")
+        done
+
+        for lib in "${CANDIDATES[@]}"; do
+            if [ -n "${KEPT_REASON[$lib]:-}" ]; then
+                echo "   -> Keeping $(basename "$lib"): needed by ${KEPT_REASON[$lib]}"
+            else
+                rm -f "$lib"
+            fi
+        done
+    fi
+fi
 
 # googleapiclient ships ~600 discovery documents; the Drive VFS builds only drive v3.
 DISCOVERY_DIR="$DIST_DIR/googleapiclient/discovery_cache/documents"

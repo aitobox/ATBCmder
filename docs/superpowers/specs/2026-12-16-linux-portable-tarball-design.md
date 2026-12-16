@@ -1,6 +1,6 @@
 # ATBCmder Linux Portable Tarball Releases (x86_64 & arm64) — Design
 
-Date: 2026-12-16 · Status: awaiting approval
+Date: 2026-12-16 · Status: approved
 
 ## 1. Intent
 Deliver self-contained, extract-and-run Linux binary `.tar.gz` releases for **both `x86_64` and `arm64`** (similar to Antigravity's Linux binary tarballs), with explicit, CI-enforced `glibc` / `GLIBCXX` compatibility floors so users on mainstream Linux distributions can download, unpack, and launch ATBCmder directly without installing system packages.

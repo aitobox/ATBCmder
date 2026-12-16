@@ -6,6 +6,7 @@ Designed to run headless and exit 0 on success, exit 1 on failure.
 """
 from __future__ import annotations
 
+import contextlib
 import importlib
 import sys
 from typing import NamedTuple
@@ -147,11 +148,34 @@ def check_app_icon_integrity() -> None:
         assert max_w >= 512, f"Expected >=512px representation in {icon_path}, got max {max_w}px"
 
 
+def _configure_stdio_utf8() -> None:
+    """Reconfigure stdout/stderr for UTF-8 with replacement so minimal C/ASCII locales never crash."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if not callable(reconfigure):
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (OSError, ValueError, LookupError):
+            with contextlib.suppress(OSError, ValueError):
+                reconfigure(errors="replace")
+
+
+def _safe_print(message: str) -> None:
+    """Print ``message``, replacing unencodable characters if stdout stays non-UTF-8."""
+    try:
+        print(message)
+    except UnicodeEncodeError:
+        encoding = getattr(sys.stdout, "encoding", None) or "ascii"
+        print(message.encode(encoding, errors="replace").decode(encoding, errors="replace"))
+
+
 def run_smoke_test() -> int:
     """Run all smoke test checks and report results."""
-    print("==================================================")
-    print("🚀 ATBCmder Post-Packaging Smoke Test (Headless)")
-    print("==================================================")
+    _configure_stdio_utf8()
+    _safe_print("==================================================")
+    _safe_print("🚀 ATBCmder Post-Packaging Smoke Test (Headless)")
+    _safe_print("==================================================")
 
     failed = []
     passed = 0
@@ -164,37 +188,37 @@ def run_smoke_test() -> int:
                 if not hasattr(mod, check.symbol):
                     raise AttributeError(f"Module '{check.module}' has no attribute '{check.symbol}'")
             passed += 1
-            print(f"  ✅ [PASS] {desc}")
+            _safe_print(f"  ✅ [PASS] {desc}")
         except Exception as e:
             failed.append((check, str(e)))
-            print(f"  ❌ [FAIL] {desc}: {e}")
+            _safe_print(f"  ❌ [FAIL] {desc}: {e}")
 
     # Runtime Qt signal connection and compiler freelist integrity check
     try:
         check_qt_signals_and_freelist_integrity()
         passed += 1
-        print("  ✅ [PASS] Qt Signal/Slot & Compiler Freelist Integrity")
+        _safe_print("  ✅ [PASS] Qt Signal/Slot & Compiler Freelist Integrity")
     except Exception as e:
         failed.append((ModuleCheck("PySide6.QtCore", "Signal", "Qt Signal/Slot & Compiler Freelist"), str(e)))
-        print(f"  ❌ [FAIL] Qt Signal/Slot & Compiler Freelist Integrity: {e}")
+        _safe_print(f"  ❌ [FAIL] Qt Signal/Slot & Compiler Freelist Integrity: {e}")
 
     # High-resolution AppIcon.icns asset and AppKit NSImage integrity check
     try:
         check_app_icon_integrity()
         passed += 1
-        print("  ✅ [PASS] High-Resolution AppIcon Asset & AppKit NSImage Integrity")
+        _safe_print("  ✅ [PASS] High-Resolution AppIcon Asset & AppKit NSImage Integrity")
     except Exception as e:
         failed.append((ModuleCheck("atbcmder.ui.utils", "get_app_icon_path", "High-Resolution AppIcon Integrity"), str(e)))
-        print(f"  ❌ [FAIL] High-Resolution AppIcon Asset & AppKit NSImage Integrity: {e}")
+        _safe_print(f"  ❌ [FAIL] High-Resolution AppIcon Asset & AppKit NSImage Integrity: {e}")
 
-    print("--------------------------------------------------")
+    _safe_print("--------------------------------------------------")
     if failed:
-        print(f"❌ Smoke test FAILED: {len(failed)} of {len(CRITICAL_CHECKS)} checks failed!")
+        _safe_print(f"❌ Smoke test FAILED: {len(failed)} of {len(CRITICAL_CHECKS)} checks failed!")
         for check, err in failed:
-            print(f"   - {check.module} ({check.description}): {err}")
+            _safe_print(f"   - {check.module} ({check.description}): {err}")
         return 1
 
-    print(f"✅ Smoke test PASSED: All {passed} critical modules loaded successfully!")
+    _safe_print(f"✅ Smoke test PASSED: All {passed} critical modules loaded successfully!")
     return 0
 
 

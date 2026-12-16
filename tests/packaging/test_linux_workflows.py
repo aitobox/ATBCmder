@@ -257,3 +257,29 @@ def test_smoke_script_runs_an_arm64_tarball(tmp_path):
     assert result.returncode == 0, result.stderr
     assert "tarball passed" in result.stdout
     assert (tmp_path / "links" / "atbcmder").is_symlink()
+
+
+PACKAGE_WORKFLOW = WORKFLOWS / "package-linux.yml"
+
+
+def test_manual_linux_package_workflow_is_dispatch_only_and_matches_release_pins():
+    data = _load(PACKAGE_WORKFLOW)
+    release_data = _load(RELEASE_WORKFLOW)
+    assert data["name"] == "Package Linux (Manual)"
+    triggers = data.get("on") or data.get(True)
+    assert set(triggers) == {"workflow_dispatch"}
+    inputs = triggers["workflow_dispatch"]["inputs"]
+    for name in ("build_x86_64", "build_arm64", "run_smoke_tests"):
+        assert inputs[name]["type"] == "boolean" and inputs[name]["default"] is True
+
+    assert data["permissions"] == {"contents": "read"}
+    for env_key in ("NUITKA_VERSION", "NFPM_VERSION", "ARM64_PYSIDE6_VERSION"):
+        assert data["env"][env_key] == release_data["env"][env_key]
+
+    jobs = data["jobs"]
+    assert all("permissions" not in job for job in jobs.values())
+    assert "gh-release" not in PACKAGE_WORKFLOW.read_text(encoding="utf-8")
+    assert jobs["collect-linux-packages"]["needs"] == [
+        "build-x86_64", "build-arm64", "smoke-test-x86_64",
+        "smoke-test-tarball-x86_64", "smoke-test-tarball-arm64",
+    ]

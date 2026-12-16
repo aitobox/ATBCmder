@@ -1,0 +1,325 @@
+name: Package Linux (Manual)
+
+'on':
+  workflow_dispatch:
+    inputs:
+      build_x86_64:
+        description: 'Build x86_64 packages (tar.gz, AppImage, deb, rpm, PKGBUILD)'
+        type: boolean
+        default: true
+      build_arm64:
+        description: 'Build arm64 portable tarball'
+        type: boolean
+        default: true
+      run_smoke_tests:
+        description: 'Run clean-container smoke tests after building'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  NUITKA_VERSION: '4.2.2'
+  NFPM_VERSION: '2.41.1'
+  # Newest PySide6 with manylinux_2_31_aarch64 wheels; later releases need glibc 2.39 on arm64.
+  ARM64_PYSIDE6_VERSION: '6.8.0.2'
+  APPIMAGETOOL_URL: 'https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage'
+
+jobs:
+  build-x86_64:
+    name: Build Linux x86_64 packages (manylinux_2_28)
+    if: inputs.build_x86_64 != false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    # glibc 2.28 keeps the bundle running on Debian 10+, Ubuntu 20.04+, RHEL 8+ and openSUSE 15.
+    container: quay.io/pypa/manylinux_2_28_x86_64
+
+    env:
+      PYTHON_BIN: /opt/python/cp312-cp312/bin/python
+      CCACHE_DIR: /tmp/ccache
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up release Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: 'src/atbsys-bridge/.go-version'
+          cache: false
+
+      - name: Install packaging tools
+        run: |
+          dnf install -y patchelf ccache file binutils xz
+          # Unpack manylinux static libpython required by Nuitka standalone embedding.
+          (cd /opt/_internal && tar xf static-libs-for-embedding-only.tar.xz)
+          # XCB glue libraries bundled into the portable tarball; xcb-util-cursor comes from EPEL.
+          dnf install -y epel-release
+          dnf install -y xcb-util-cursor xcb-util xcb-util-image xcb-util-keysyms xcb-util-renderutil \
+            xcb-util-wm libxcb libzstd libatomic
+          curl -fsSL -o /tmp/nfpm.tar.gz \
+            "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
+          tar -xzf /tmp/nfpm.tar.gz -C /usr/local/bin nfpm
+          # appimagetool is itself an AppImage; unpack it because containers have no FUSE.
+          curl -fsSL -o /tmp/appimagetool.AppImage "$APPIMAGETOOL_URL"
+          chmod +x /tmp/appimagetool.AppImage
+          (cd /opt && /tmp/appimagetool.AppImage --appimage-extract >/dev/null && mv squashfs-root appimagetool)
+          ln -sf /opt/appimagetool/AppRun /usr/local/bin/appimagetool
+          nfpm --version
+          appimagetool --version
+
+      - name: Install Python dependencies
+        run: |
+          "$PYTHON_BIN" -m pip install --upgrade pip
+          "$PYTHON_BIN" -m pip install -e .
+          "$PYTHON_BIN" -m pip install "nuitka==${NUITKA_VERSION}" ebooklib
+
+      - name: Build atbsys bridge
+        run: bash scripts/linux/build_atbsys_linux.sh
+
+      - name: Build Nuitka bundle
+        run: bash scripts/linux/build_nuitka_linux.sh
+
+      - name: Prune bundle
+        run: bash scripts/linux/prune_linux_bundle.sh build/linux/atbcmder.dist
+
+      - name: Check the bundle's ELF ABI floor
+        run: '"$PYTHON_BIN" scripts/linux/verify_linux_abi.py --arch x86_64 build/linux/atbcmder.dist'
+
+      - name: Package tarball, AppImage, deb, rpm and PKGBUILD
+        env:
+          TARGET_ARCH: x86_64
+          PACKAGE_FORMATS: all
+        run: bash scripts/linux/package_all_linux.sh
+
+      - name: Write checksums and signatures
+        env:
+          LINUX_UPDATE_SIGNING_KEY: ${{ secrets.LINUX_UPDATE_SIGNING_KEY }}
+        run: |
+          # Write .sha256 checksums for all artifacts and .sig when signing key is configured.
+          "$PYTHON_BIN" scripts/linux/sign_artifacts.py build/linux/out
+
+      - name: Upload x86_64 Linux packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages-x86_64
+          path: |
+            build/linux/out/*.tar.gz
+            build/linux/out/*.AppImage
+            build/linux/out/*.deb
+            build/linux/out/*.rpm
+            build/linux/out/*.sha256
+            build/linux/out/*.sig
+            build/linux/out/PKGBUILD
+          if-no-files-found: error
+
+  build-arm64:
+    name: Build Linux arm64 tarball (Debian 11)
+    if: inputs.build_arm64 != false
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    # glibc 2.31 / GLIBCXX 3.4.28 keeps the arm64 tarball running on Debian 11+, Ubuntu 20.04+,
+    # Raspberry Pi OS Bullseye+ and RHEL 9+.
+    container: python:3.12-bullseye
+
+    env:
+      PYTHON_BIN: python3
+      CCACHE_DIR: /tmp/ccache
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up release Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: 'src/atbsys-bridge/.go-version'
+          cache: false
+
+      - name: Install packaging tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            patchelf ccache file binutils \
+            libxcb-cursor0 libxcb-util1 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-icccm4 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xinput0 libzstd1 libatomic1
+
+      - name: Install Python dependencies
+        run: |
+          "$PYTHON_BIN" -m pip install --upgrade pip
+          # Pin PySide6 here, not in pyproject.toml, so the arm64 tarball keeps glibc 2.31.
+          printf '%s\n' \
+            "PySide6==${ARM64_PYSIDE6_VERSION}" \
+            "PySide6_Essentials==${ARM64_PYSIDE6_VERSION}" \
+            "PySide6_Addons==${ARM64_PYSIDE6_VERSION}" \
+            "shiboken6==${ARM64_PYSIDE6_VERSION}" > /tmp/arm64-constraints.txt
+          "$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt -e .
+          "$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt "nuitka==${NUITKA_VERSION}" ebooklib
+
+      - name: Build atbsys bridge
+        env:
+          GOARCH: arm64
+        run: bash scripts/linux/build_atbsys_linux.sh
+
+      - name: Build Nuitka bundle
+        env:
+          NUITKA_JOBS: '2'
+          NUITKA_LOW_MEMORY: '1'
+        run: bash scripts/linux/build_nuitka_linux.sh
+
+      - name: Prune bundle
+        run: bash scripts/linux/prune_linux_bundle.sh build/linux/atbcmder.dist
+
+      - name: Check the bundle's ELF ABI floor
+        run: '"$PYTHON_BIN" scripts/linux/verify_linux_abi.py --arch arm64 build/linux/atbcmder.dist'
+
+      - name: Package the arm64 tarball
+        env:
+          TARGET_ARCH: arm64
+          PACKAGE_FORMATS: tarball
+        run: bash scripts/linux/package_all_linux.sh
+
+      - name: Write checksums and signatures
+        env:
+          LINUX_UPDATE_SIGNING_KEY: ${{ secrets.LINUX_UPDATE_SIGNING_KEY }}
+        run: |
+          # Write .sha256 checksums for all artifacts and .sig when signing key is configured.
+          "$PYTHON_BIN" scripts/linux/sign_artifacts.py build/linux/out
+
+      - name: Upload arm64 Linux tarball
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages-arm64
+          path: |
+            build/linux/out/*.tar.gz
+            build/linux/out/*.sha256
+            build/linux/out/*.sig
+          if-no-files-found: error
+
+  smoke-test-x86_64:
+    name: Smoke test (x86_64) on ${{ matrix.image }}
+    needs: build-x86_64
+    if: inputs.build_x86_64 != false && inputs.run_smoke_tests != false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: 'debian:12'
+            formats: 'deb appimage'
+          - image: 'ubuntu:22.04'
+            formats: 'deb appimage'
+          - image: 'fedora:latest'
+            formats: 'rpm-dnf'
+          - image: 'opensuse/leap:15.6'
+            formats: 'rpm-zypper'
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download Linux packages
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-x86_64
+          path: dist
+
+      - name: Install, check and start each package
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: bash scripts/linux/smoke_test_packages.sh dist ${{ matrix.formats }}
+
+  smoke-test-tarball-x86_64:
+    name: Tarball smoke test (x86_64) on ${{ matrix.image }}
+    needs: build-x86_64
+    if: inputs.build_x86_64 != false && inputs.run_smoke_tests != false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['almalinux:8', 'ubuntu:20.04', 'ubuntu:24.04', 'fedora:latest']
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download x86_64 Linux packages
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-x86_64
+          path: dist
+
+      - name: Unpack, check and start the tarball
+        env:
+          QT_QPA_PLATFORM: offscreen
+          TARGET_ARCH: x86_64
+        run: bash scripts/linux/smoke_test_packages.sh dist tarball-clean
+
+  smoke-test-tarball-arm64:
+    name: Tarball smoke test (arm64) on ${{ matrix.image }}
+    needs: build-arm64
+    if: inputs.build_arm64 != false && inputs.run_smoke_tests != false
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['debian:11', 'ubuntu:20.04', 'ubuntu:24.04', 'fedora:latest']
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download arm64 Linux tarball
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-arm64
+          path: dist
+
+      - name: Unpack, check and start the tarball
+        env:
+          QT_QPA_PLATFORM: offscreen
+          TARGET_ARCH: arm64
+        run: bash scripts/linux/smoke_test_packages.sh dist tarball-clean
+
+  collect-linux-packages:
+    name: Collect Linux packages artifact
+    needs: [build-x86_64, build-arm64, smoke-test-x86_64, smoke-test-tarball-x86_64, smoke-test-tarball-arm64]
+    if: >-
+      always() &&
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled') &&
+      (needs.build-x86_64.result == 'success' || needs.build-arm64.result == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Download x86_64 Linux packages
+        if: needs.build-x86_64.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-x86_64
+          path: release_assets
+
+      - name: Download arm64 Linux tarball
+        if: needs.build-arm64.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-arm64
+          path: release_assets
+
+      - name: List Linux packages
+        run: ls -lh release_assets/
+
+      - name: Upload merged Linux packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: release_assets/*
+          if-no-files-found: error

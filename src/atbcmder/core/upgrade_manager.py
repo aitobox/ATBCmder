@@ -69,6 +69,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import plistlib
 import posixpath
 import shutil
@@ -108,12 +109,20 @@ LINUX_SELF_UPDATE_SOURCES = ("appimage", "tarball")
 INSTALL_SOURCE_FILE = "install_source"
 #: The bundle's executable (see scripts/linux/build_nuitka_linux.sh).
 LINUX_EXECUTABLE_NAME = "ATBCmder"
-_LINUX_ARTIFACT_RES = {
-    "appimage": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-x86_64\.AppImage"),
-    "tarball": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-linux-x86_64\.tar\.gz"),
-    "deb": re.compile(r"atbcmder_(\d+\.\d+\.\d+)_amd64\.deb"),
-    "rpm": re.compile(r"atbcmder-(\d+\.\d+\.\d+)-\d+\.x86_64\.rpm"),
+#: Release artifacts per Linux CPU architecture. x86_64 and arm64 tarballs share one download
+#: directory, so each architecture must only ever match its own files; arm64 ships a tarball only.
+_LINUX_ARTIFACT_RES_BY_ARCH: dict[str, dict[str, re.Pattern[str]]] = {
+    "x86_64": {
+        "appimage": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-x86_64\.AppImage"),
+        "tarball": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-linux-x86_64\.tar\.gz"),
+        "deb": re.compile(r"atbcmder_(\d+\.\d+\.\d+)_amd64\.deb"),
+        "rpm": re.compile(r"atbcmder-(\d+\.\d+\.\d+)-\d+\.x86_64\.rpm"),
+    },
+    "arm64": {
+        "tarball": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-linux-arm64\.tar\.gz"),
+    },
 }
+_LINUX_ARCH_ALIASES = {"x86_64": "x86_64", "amd64": "x86_64", "aarch64": "arm64", "arm64": "arm64"}
 # Which artifacts announce a new version to each install source. AUR packages are built from the
 # tarball; an unknown install hears about any Linux release.
 _LINUX_SOURCE_ARTIFACTS = {
@@ -231,24 +240,41 @@ def can_auto_install_linux(
     )
 
 
+def normalize_linux_arch(machine: str | None = None) -> str:
+    """Return ``"x86_64"`` or ``"arm64"`` for a CPU name, detecting this machine's when omitted.
+
+    ``amd64`` maps to ``x86_64`` and ``aarch64`` to ``arm64``; any other name comes back
+    lowercased, which matches no release artifact.
+    """
+    raw = (platform.machine() if machine is None else machine).strip().lower()
+    return _LINUX_ARCH_ALIASES.get(raw, raw)
+
+
 def sanitize_linux_artifact_filename(name: str) -> str | None:
-    """Return the bare file name if it is a Linux release artifact, else ``None``."""
+    """Return the bare file name if it is a Linux release artifact of any architecture, else ``None``."""
     base = (name or "").replace("\\", "/").rsplit("/", 1)[-1]
-    if any(pattern.fullmatch(base) for pattern in _LINUX_ARTIFACT_RES.values()):
-        return base
+    for patterns in _LINUX_ARTIFACT_RES_BY_ARCH.values():
+        if any(pattern.fullmatch(base) for pattern in patterns.values()):
+            return base
     return None
 
 
-def _artifact_matcher(platform_name: str | None, install_source: str | None) -> Callable[[str], str | None]:
-    """Return a function mapping a file name to its release version for this platform, or None."""
+def _artifact_matcher(
+    platform_name: str | None, install_source: str | None, arch: str | None = None
+) -> Callable[[str], str | None]:
+    """Return a function mapping a file name to its release version for this platform, or None.
+
+    On Linux only the artifacts of ``arch`` (this machine's architecture when omitted) count.
+    """
     if not (platform_name or "").startswith("linux"):
         def match_dmg(name: str) -> str | None:
             base = sanitize_dmg_filename(name)
             return parse_version_from_filename(base) if base else None
 
         return match_dmg
+    arch_patterns = _LINUX_ARTIFACT_RES_BY_ARCH.get(normalize_linux_arch(arch), {})
     kinds = _LINUX_SOURCE_ARTIFACTS.get(install_source or "unknown", _LINUX_SOURCE_ARTIFACTS["unknown"])
-    patterns = [_LINUX_ARTIFACT_RES[kind] for kind in kinds]
+    patterns = [arch_patterns[kind] for kind in kinds if kind in arch_patterns]
 
     def match_linux(name: str) -> str | None:
         base = name.replace("\\", "/").rsplit("/", 1)[-1]
@@ -315,19 +341,24 @@ def fetch_latest_version(
     *,
     platform_name: str | None = None,
     install_source: str | None = None,
+    arch: str | None = None,
 ) -> "VersionInfo | None":
     """Fetch the latest ATBCmder release by querying AList API or scraping HTML for installer links.
 
     macOS and Linux releases share one download directory. Without ``platform_name`` (and on
     macOS) only ``.dmg`` installers count. With a Linux ``platform_name`` only the Linux artifacts
-    that suit ``install_source`` count (see :func:`detect_linux_install_source`), together with
-    their ``.sha256`` and ``.sig`` sidecars. TLS certificates are always verified.
+    that suit ``install_source`` count (see :func:`detect_linux_install_source`) and were built
+    for ``arch`` (see :func:`normalize_linux_arch`), together with their ``.sha256`` and ``.sig``
+    sidecars, so an arm64 copy never picks an x86_64 file and vice versa. TLS certificates are
+    always verified.
 
     Args:
         url:            Page or API URL to check (e.g. AList share URL, GitHub releases page).
         timeout:        HTTP request timeout in seconds.
         platform_name:  ``sys.platform`` of the running copy; ``None`` means macOS.
         install_source: Linux install source; detected when omitted on Linux.
+        arch:           Linux CPU architecture (``x86_64``, ``amd64``, ``aarch64`` or ``arm64``);
+                        detected from :func:`platform.machine` when omitted on Linux.
 
     Returns:
         A :class:`VersionInfo` for the highest-versioned matching file, or ``None`` if the page
@@ -338,7 +369,7 @@ def fetch_latest_version(
     """
     if (platform_name or "").startswith("linux") and install_source is None:
         install_source = detect_linux_install_source()
-    match = _artifact_matcher(platform_name, install_source)
+    match = _artifact_matcher(platform_name, install_source, arch)
     ctx = make_ssl_context()
     parsed = urllib.parse.urlparse(url)
     origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.netloc else ""

@@ -19,7 +19,9 @@ SHELL_SCRIPTS = (
     "build_nuitka_linux.sh",
     "prune_linux_bundle.sh",
     "package_all_linux.sh",
+    "bundle_portable_libs.sh",
 )
+LAUNCHER = REPO_ROOT / "packaging" / "linux" / "bin-atbcmder"
 linux_only = pytest.mark.skipif(not sys.platform.startswith("linux"), reason="Linux-only: GNU tools")
 
 
@@ -55,6 +57,32 @@ def test_nuitka_build_pins_version_and_bundles_linux_qt_plugins_and_data():
         assert f"--nofollow-import-to={module}" in text, module
     assert "--include-package=AppKit" not in text
     assert 'install -m 0755 "$ATBSYS_BIN" "$DIST_DIR/atbsys"' in text
+    assert 'scripts/linux/bundle_portable_libs.sh" "$DIST_DIR"' in text
+    assert "SKIP_BUNDLE_PORTABLE_LIBS" in text
+
+
+def test_tarball_launcher_resolves_symlinks_and_defaults_the_qt_platform():
+    assert os.access(LAUNCHER, os.X_OK)
+    subprocess.run(["sh", "-n", str(LAUNCHER)], check=True)
+    text = LAUNCHER.read_text(encoding="utf-8")
+    assert text.startswith("#!/bin/sh\n")
+    assert 'readlink -f "$0"' in text
+    assert 'export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}"' in text
+    assert 'exec "$APP_DIR/ATBCmder" "$@"' in text
+
+
+@linux_only
+def test_tarball_launcher_runs_the_app_through_a_symlink(tmp_path):
+    app = tmp_path / "ATBCmder-1.0.0-linux-x86_64"
+    (app / "bin").mkdir(parents=True)
+    shutil.copy2(LAUNCHER, app / "bin" / "atbcmder")
+    (app / "ATBCmder").write_text('#!/bin/sh\necho "$QT_QPA_PLATFORM|$*"\n', encoding="utf-8")
+    (app / "ATBCmder").chmod(0o755)
+    link = tmp_path / "atbcmder"
+    link.symlink_to(app / "bin" / "atbcmder")
+    env = {k: v for k, v in os.environ.items() if k != "QT_QPA_PLATFORM"}
+    result = subprocess.run([str(link), "--version"], check=True, env=env, capture_output=True, text=True)
+    assert result.stdout == "wayland;xcb|--version\n"
 
 
 def _fake_dist(build_dir):
@@ -89,7 +117,8 @@ test "$1" = --no-appstream; test "$ARCH" = x86_64; test -x "$appdir/AppRun"; tes
 cat "$appdir/install_source" > "$out"
 """)
     env = dict(os.environ, LINUX_BUILD_DIR=str(build_dir), APP_VERSION="9.8.7", PYTHON_BIN=sys.executable,
-               NFPM=str(tools / "nfpm"), APPIMAGETOOL=str(tools / "appimagetool"))
+               NFPM=str(tools / "nfpm"), APPIMAGETOOL=str(tools / "appimagetool"), TARGET_ARCH="x86_64")
+    env.pop("PACKAGE_FORMATS", None)
     subprocess.run(["bash", str(LINUX_SCRIPTS / "package_all_linux.sh")], check=True, env=env,
                    cwd=REPO_ROOT, capture_output=True)
 
@@ -99,16 +128,68 @@ cat "$appdir/install_source" > "$out"
         top = "ATBCmder-9.8.7-linux-x86_64"
         names = set(archive.getnames())
         for member in ("ATBCmder", "atbsys", "LICENSE", "LICENSE-COMMERCIAL.md", "atbcmder.desktop",
-                       "atbcmder.svg", "atbcmder.png"):
+                       "atbcmder.svg", "atbcmder.png", "bin/atbcmder", "README.txt"):
             assert f"{top}/{member}" in names, member
         marker = archive.extractfile(f"{top}/install_source")
         assert marker is not None and marker.read() == b"tarball\n"
+        assert archive.getmember(f"{top}/bin/atbcmder").mode & 0o777 == 0o755
+        readme_file = archive.extractfile(f"{top}/README.txt")
+        assert readme_file is not None
+        readme = readme_file.read().decode("utf-8")
+    assert "ATBCmder 9.8.7 for Linux (x86_64)" in readme
+    assert "glibc >= 2.28" in readme and "GLIBCXX >= 3.4.25" in readme
+    assert "@" not in readme
     assert (out / "ATBCmder-9.8.7-x86_64.AppImage").read_text() == "appimage\n"
     assert (out / "atbcmder_9.8.7_amd64.deb").read_text() == "deb deb 9.8.7\n"
     assert (out / "atbcmder-9.8.7-1.x86_64.rpm").read_text() == "rpm rpm 9.8.7\n"
     pkgbuild = (out / "PKGBUILD").read_text(encoding="utf-8")
     assert "pkgver=9.8.7" in pkgbuild
     assert hashlib.sha256(tarball.read_bytes()).hexdigest() in pkgbuild
+
+
+@linux_only
+def test_package_all_tarball_only_arm64(tmp_path):
+    build_dir = tmp_path / "build"
+    _fake_dist(build_dir)
+    # No nfpm or appimagetool: the tarball-only path must not need them.
+    env = dict(os.environ, LINUX_BUILD_DIR=str(build_dir), APP_VERSION="9.8.7", PYTHON_BIN=sys.executable,
+               TARGET_ARCH="arm64", PACKAGE_FORMATS="tarball", NFPM="/nonexistent/nfpm",
+               APPIMAGETOOL="/nonexistent/appimagetool")
+    subprocess.run(["bash", str(LINUX_SCRIPTS / "package_all_linux.sh")], check=True, env=env,
+                   cwd=REPO_ROOT, capture_output=True)
+
+    out = build_dir / "out"
+    assert sorted(path.name for path in out.iterdir()) == ["ATBCmder-9.8.7-linux-arm64.tar.gz"]
+    top = "ATBCmder-9.8.7-linux-arm64"
+    with tarfile.open(out / f"{top}.tar.gz") as archive:
+        names = set(archive.getnames())
+        for member in ("ATBCmder", "atbsys", "LICENSE", "LICENSE-COMMERCIAL.md", "bin/atbcmder", "README.txt"):
+            assert f"{top}/{member}" in names, member
+        marker = archive.extractfile(f"{top}/install_source")
+        assert marker is not None and marker.read() == b"tarball\n"
+        readme_file = archive.extractfile(f"{top}/README.txt")
+        assert readme_file is not None
+        readme = readme_file.read().decode("utf-8")
+    assert "ATBCmder 9.8.7 for Linux (arm64)" in readme
+    assert "glibc >= 2.31" in readme and "GLIBCXX >= 3.4.28" in readme
+    assert "Raspberry Pi OS" in readme
+
+
+@linux_only
+@pytest.mark.parametrize(("arch", "formats", "message"), [
+    ("arm64", "all", "PACKAGE_FORMATS=all is only supported on x86_64"),
+    ("riscv64", "tarball", "TARGET_ARCH must be x86_64 or arm64"),
+    ("x86_64", "zip", "PACKAGE_FORMATS must be all or tarball"),
+])
+def test_package_all_rejects_unsupported_arch_and_format_combinations(tmp_path, arch, formats, message):
+    build_dir = tmp_path / "build"
+    _fake_dist(build_dir)
+    env = dict(os.environ, LINUX_BUILD_DIR=str(build_dir), APP_VERSION="1.2.3", PYTHON_BIN=sys.executable,
+               TARGET_ARCH=arch, PACKAGE_FORMATS=formats)
+    result = subprocess.run(["bash", str(LINUX_SCRIPTS / "package_all_linux.sh")], env=env, cwd=REPO_ROOT,
+                            capture_output=True, text=True)
+    assert result.returncode != 0
+    assert message in result.stderr
 
 
 @linux_only

@@ -5,8 +5,11 @@
 # scripts/linux/build_atbsys_linux.sh. The bundle's executable is named "ATBCmder", because
 # the "atbcmder" directory beside it holds the package's data files.
 #
+# The arm64 portable tarball builds the same way inside python:3.12-bullseye (glibc 2.31).
+#
 # Env: PYTHON_BIN (default python3), LINUX_BUILD_DIR (default build/linux),
-#      BUILD_WEBENGINE=1 to keep QtWebEngine, NUITKA_JOBS for parallel compiler jobs.
+#      BUILD_WEBENGINE=1 to keep QtWebEngine, NUITKA_JOBS for parallel compiler jobs,
+#      SKIP_BUNDLE_PORTABLE_LIBS=1 to skip copying the XCB glue libraries into the bundle.
 
 set -euo pipefail
 
@@ -127,4 +130,11 @@ fi
 
 # The bridge lives next to the executable, where bridge_installer looks first.
 install -m 0755 "$ATBSYS_BIN" "$DIST_DIR/atbsys"
+
+# Portable tarballs must start on distributions without libxcb-cursor0 and friends.
+if [ "${SKIP_BUNDLE_PORTABLE_LIBS:-0}" = "1" ]; then
+    echo "   -> SKIP_BUNDLE_PORTABLE_LIBS=1: not bundling the XCB glue libraries."
+else
+    bash "$PROJECT_ROOT/scripts/linux/bundle_portable_libs.sh" "$DIST_DIR"
+fi
 echo "✅ Build completed: $DIST_DIR"

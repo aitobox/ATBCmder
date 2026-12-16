@@ -82,7 +82,8 @@ install_bare_desktop_runtime() {
         exit 1
     fi
     # The tarball bundles libxcb-cursor; the test means nothing if the host has it too.
-    if ldconfig -p 2>/dev/null | grep -q 'libxcb-cursor\.so\.0'; then
+    # grep reads all input (no -q) so pipefail never sees ldconfig die of SIGPIPE.
+    if ldconfig -p 2>/dev/null | grep 'libxcb-cursor\.so\.0' >/dev/null; then
         echo "❌ libxcb-cursor.so.0 is installed on this host; the clean tarball test needs it absent." >&2
         exit 1
     fi
@@ -117,8 +118,8 @@ check_portable_tarball() {
         mkdir -p "$link_dir"
     fi
     ln -sf "$app/bin/atbcmder" "$link_dir/atbcmder"
-    "$link_dir/atbcmder" --version | grep -q "ATBCmder"
-    "$app/ATBCmder" --version | grep -q "ATBCmder"
+    "$link_dir/atbcmder" --version | grep "ATBCmder" >/dev/null
+    "$app/ATBCmder" --version | grep "ATBCmder" >/dev/null
     "$app/atbsys" --version
 
     expect_marker "$app/install_source" tarball

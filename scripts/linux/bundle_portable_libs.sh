@@ -24,7 +24,8 @@ fi
 
 # Must be bundled: Qt's xcb platform plugin cannot load without it.
 REQUIRED_LIBS=( "libxcb-cursor.so.0" )
-# Bundled when the build host has them: small xcb-util glue libraries Qt's xcb plugin links.
+# Bundled when the build host has them: small xcb-util glue libraries Qt's xcb plugin links,
+# plus core Qt6 runtime dependencies (libzstd.so.1, libatomic.so.1) absent on minimal distros.
 GLUE_LIBS=(
     "libxcb-util.so.1"
     "libxcb-image.so.0"
@@ -34,6 +35,8 @@ GLUE_LIBS=(
     "libxcb-shape.so.0"
     "libxcb-xinerama.so.0"
     "libxcb-xinput.so.0"
+    "libzstd.so.1"
+    "libatomic.so.1"
 )
 
 # Return 0 when a library belongs to the host and must never be copied into the bundle.
@@ -43,11 +46,12 @@ is_host_lib() {
         libstdc++.so*|libgcc_s.so*) return 0 ;;
         libGL.so*|libGLX*|libGLdispatch*|libOpenGL*|libGLES*|libEGL*|libgbm*|libdrm*) return 0 ;;
         libfontconfig*|libfreetype*|libdbus-1*) return 0 ;;
-        libX11.so*|libX11-xcb*|libXext*|libXau*|libXdmcp*) return 0 ;;
+        libX11.so*|libX11-xcb*|libXext*|libXrandr*|libXau*|libXdmcp*) return 0 ;;
         libxcb.so*|libxkbcommon*) return 0 ;;
         libxcb-xkb.so*|libxcb-render.so*|libxcb-shm*|libxcb-sync*|libxcb-xfixes*|libxcb-randr*) return 0 ;;
         libxcb-glx*|libxcb-dri*|libxcb-present*) return 0 ;;
         libwayland-*|libglib-2.0*|libgobject-2.0*|libgio-2.0*|libgthread-2.0*|libz.so*) return 0 ;;
+        libpulse*|libgssapi_krb5*) return 0 ;;
     esac
     return 1
 }

@@ -54,7 +54,7 @@ jobs:
           # XCB glue libraries bundled into the portable tarball; xcb-util-cursor comes from EPEL.
           dnf install -y epel-release
           dnf install -y xcb-util-cursor xcb-util xcb-util-image xcb-util-keysyms xcb-util-renderutil \
-            xcb-util-wm libxcb
+            xcb-util-wm libxcb libzstd libatomic
           curl -fsSL -o /tmp/nfpm.tar.gz \
             "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
           tar -xzf /tmp/nfpm.tar.gz -C /usr/local/bin nfpm
@@ -140,7 +140,7 @@ jobs:
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             patchelf ccache file binutils \
             libxcb-cursor0 libxcb-util1 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-icccm4 \
-            libxcb-shape0 libxcb-xinerama0 libxcb-xinput0
+            libxcb-shape0 libxcb-xinerama0 libxcb-xinput0 libzstd1 libatomic1
 
       - name: Install Python dependencies
         run: |

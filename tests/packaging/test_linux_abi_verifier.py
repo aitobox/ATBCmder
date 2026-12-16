@@ -10,6 +10,7 @@ import pytest
 
 from scripts.linux.verify_linux_abi import (
     HOST_ALLOWED_LIBS,
+    OPTIONAL_PLUGIN_HOST_LIBS,
     ElfFacts,
     check_bundle_elf_facts,
     main,
@@ -132,11 +133,56 @@ def test_ceilings_can_be_overridden():
 
 def test_host_allowlist_keeps_core_libs_and_omits_glue_libs():
     for core in ("libc.so.6", "libstdc++.so.6", "libGL.so.1", "libEGL.so.1", "libxcb.so.1", "libX11.so.6",
-                 "libxkbcommon.so.0", "libfontconfig.so.1", "libdbus-1.so.3"):
+                 "libXrandr.so.2", "libxkbcommon.so.0", "libfontconfig.so.1", "libdbus-1.so.3",
+                 "libpulse.so.0", "libgssapi_krb5.so.2"):
         assert core in HOST_ALLOWED_LIBS, core
-    for glue in ("libxcb-cursor.so.0", "libxcb-icccm.so.4", "libxcb-image.so.0", "libxcb-keysyms.so.1",
-                 "libxcb-render-util.so.0", "libxcb-util.so.1", "libxcb-shape.so.0", "libxcb-xinerama.so.0"):
-        assert glue not in HOST_ALLOWED_LIBS, glue
+    for bundled_or_optional in (
+        "libxcb-cursor.so.0", "libxcb-icccm.so.4", "libxcb-image.so.0", "libxcb-keysyms.so.1",
+        "libxcb-render-util.so.0", "libxcb-util.so.1", "libxcb-shape.so.0", "libxcb-xinerama.so.0",
+        "libzstd.so.1", "libatomic.so.1", "libgtk-3.so.0", "libcups.so.2",
+    ):
+        assert bundled_or_optional not in HOST_ALLOWED_LIBS, bundled_or_optional
+    assert "libgtk-3.so.0" in OPTIONAL_PLUGIN_HOST_LIBS["libqgtk3.so"]
+    assert "libcups.so.2" in OPTIONAL_PLUGIN_HOST_LIBS["libcupsprintersupport.so"]
+
+
+def test_optional_desktop_plugins_allow_gtk3_and_cups_only_for_those_plugins():
+    facts = [
+        ElfFacts(
+            path="PySide6/qt-plugins/platformthemes/libqgtk3.so",
+            machine="EM_X86_64",
+            needed=["libgtk-3.so.0", "libgdk-3.so.0", "libpangocairo-1.0.so.0", "libpango-1.0.so.0",
+                    "libatk-1.0.so.0", "libcairo-gobject.so.2", "libcairo.so.2", "libgdk_pixbuf-2.0.so.0"],
+            versions={"GLIBC_2.28"},
+        ),
+        ElfFacts(
+            path="PySide6/qt-plugins/printsupport/libcupsprintersupport.so",
+            machine="EM_X86_64",
+            needed=["libcups.so.2", "libQt6Core.so.6"],
+            versions={"GLIBC_2.28"},
+        ),
+        ElfFacts(
+            path="libQt6Core.so.6",
+            machine="EM_X86_64",
+            needed=["libzstd.so.1", "libc.so.6"],
+            versions={"GLIBC_2.28"},
+        ),
+        ElfFacts(
+            path="libQt6Pdf.so.6",
+            machine="EM_X86_64",
+            needed=["libatomic.so.1", "libc.so.6"],
+            versions={"GLIBC_2.28"},
+        ),
+    ]
+    bundled = {"libQt6Core.so.6", "libzstd.so.1", "libatomic.so.1"}
+    assert check_bundle_elf_facts(facts, "x86_64", bundled) == []
+
+    # Core binaries must still fail if they link GTK3, CUPS, or unbundled zstd/atomic.
+    bad_facts = [
+        _facts(needed=("libgtk-3.so.0", "libcups.so.2", "libzstd.so.1", "libatomic.so.1")),
+    ]
+    violations = check_bundle_elf_facts(bad_facts, "x86_64", set())
+    assert len(violations) == 4
 
 
 def test_main_rejects_a_bundle_without_elf_files(tmp_path, capsys):
@@ -153,10 +199,12 @@ def test_bundler_is_executable_and_parses():
 def test_bundler_names_glue_libs_and_excludes_host_core_libs():
     text = BUNDLER.read_text(encoding="utf-8")
     for glue in ("libxcb-cursor.so.0", "libxcb-util.so.1", "libxcb-image.so.0", "libxcb-render-util.so.0",
-                 "libxcb-keysyms.so.1", "libxcb-icccm.so.4", "libxcb-shape.so.0", "libxcb-xinerama.so.0"):
+                 "libxcb-keysyms.so.1", "libxcb-icccm.so.4", "libxcb-shape.so.0", "libxcb-xinerama.so.0",
+                 "libzstd.so.1", "libatomic.so.1"):
         assert f'"{glue}"' in text, glue
     for pattern in ("libc.so*", "libstdc++.so*", "libgcc_s.so*", "libGL.so*", "libEGL*", "libdrm*",
-                    "libfontconfig*", "libdbus-1*", "libX11.so*", "libxcb.so*", "libxkbcommon*"):
+                    "libfontconfig*", "libdbus-1*", "libX11.so*", "libXrandr*", "libxcb.so*",
+                    "libxkbcommon*", "libpulse*", "libgssapi_krb5*"):
         assert pattern in text, pattern
 
 
@@ -164,7 +212,8 @@ def test_bundler_names_glue_libs_and_excludes_host_core_libs():
 def test_bundler_copies_glue_libs_but_never_host_libs(tmp_path):
     host = tmp_path / "host"
     host.mkdir()
-    for name in ("libxcb-cursor.so.0.0.0", "libxcb-icccm.so.4", "libc.so.6", "libGL.so.1"):
+    for name in ("libxcb-cursor.so.0.0.0", "libxcb-icccm.so.4", "libzstd.so.1", "libatomic.so.1",
+                 "libc.so.6", "libGL.so.1"):
         (host / name).write_text(name, encoding="utf-8")
     (host / "libxcb-cursor.so.0").symlink_to("libxcb-cursor.so.0.0.0")
     dist = tmp_path / "atbcmder.dist"
@@ -176,6 +225,8 @@ def test_bundler_copies_glue_libs_but_never_host_libs(tmp_path):
     assert cursor.is_file() and not cursor.is_symlink()
     assert cursor.read_text(encoding="utf-8") == "libxcb-cursor.so.0.0.0"
     assert (dist / "libxcb-icccm.so.4").is_file()
+    assert (dist / "libzstd.so.1").is_file()
+    assert (dist / "libatomic.so.1").is_file()
     assert not (dist / "libc.so.6").exists() and not (dist / "libGL.so.1").exists()
 
 

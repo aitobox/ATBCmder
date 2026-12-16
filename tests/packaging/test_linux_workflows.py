@@ -95,6 +95,7 @@ def test_linux_release_builds_in_manylinux_and_signs_every_package():
     positions = [text.index(name) for name in order]
     assert positions == sorted(positions)
     assert "dnf install -y epel-release" in text and "xcb-util-cursor" in text
+    assert "libzstd" in text and "libatomic" in text
     assert "static-libs-for-embedding-only.tar.xz" in text
     package = next(step for step in job["steps"] if "package_all_linux.sh" in str(step.get("run", "")))
     assert package["env"] == {"TARGET_ARCH": "x86_64", "PACKAGE_FORMATS": "all"}
@@ -141,6 +142,7 @@ def test_linux_release_builds_the_arm64_tarball_on_debian_11():
         assert pin in text, pin
     assert "-c /tmp/arm64-constraints.txt -e ." in text
     assert "libxcb-cursor0" in text
+    assert "libzstd1" in text and "libatomic1" in text
     order = ["build_atbsys_linux.sh", "build_nuitka_linux.sh", "prune_linux_bundle.sh",
              "verify_linux_abi.py --arch arm64", "package_all_linux.sh", "sign_artifacts.py"]
     positions = [text.index(name) for name in order]
@@ -221,7 +223,9 @@ def test_smoke_script_tests_the_tarball_in_a_clean_container():
     assert "tarball-clean)" in text
     assert 'ATBCmder-*-linux-${TARGET_ARCH}.tar.gz' in text
     for package in ("libegl1", "libgl1", "libfontconfig1", "libdbus-1-3", "libxkbcommon0", "libxkbcommon-x11-0",
-                    "mesa-libEGL", "mesa-libGL", "fontconfig", "dbus-libs", "libxkbcommon", "libxkbcommon-x11"):
+                    "libgssapi-krb5-2", "libpulse0",
+                    "mesa-libEGL", "mesa-libGL", "fontconfig", "dbus-libs", "libxkbcommon", "libxkbcommon-x11",
+                    "krb5-libs", "pulseaudio-libs"):
         assert package in text, package
     clean = text[text.index("install_bare_desktop_runtime() {"):text.index("# Fail when ldd")]
     for forbidden in ("libxcb-cursor0", "xcb-util-cursor", ".deb", ".rpm"):

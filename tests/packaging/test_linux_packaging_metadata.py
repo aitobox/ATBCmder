@@ -73,6 +73,10 @@ def test_nfpm_recipe_declares_license_and_install_layout():
         if item.get("type") != "symlink" and item["src"].startswith("./") and "build/" not in item["src"]:
             assert (REPO_ROOT / item["src"]).is_file(), item["src"]
     assert set(recipe["overrides"]) == {"deb", "rpm"}
+    for pkg in ("libgssapi-krb5-2", "libpulse0"):
+        assert pkg in recipe["overrides"]["deb"]["depends"]
+    for pkg in ("libgssapi_krb5.so.2()(64bit)", "libpulse.so.0()(64bit)"):
+        assert pkg in recipe["overrides"]["rpm"]["depends"]
 
 
 def test_aur_pkgbuild_renders_version_checksum_license_and_install_source(tmp_path):

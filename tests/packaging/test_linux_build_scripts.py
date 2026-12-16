@@ -210,10 +210,18 @@ def test_package_all_refuses_a_bundle_without_the_bridge(tmp_path):
     assert "atbsys is missing" in result.stderr
 
 
+def test_prune_script_drops_embedded_eglfs_plugins():
+    text = (LINUX_SCRIPTS / "prune_linux_bundle.sh").read_text(encoding="utf-8")
+    assert "PySide6/qt-plugins/egldeviceintegrations" in text
+
+
 @linux_only
 @pytest.mark.skipif(shutil.which("readelf") is None, reason="needs readelf")
 def test_prune_drops_unused_qt_modules_and_compiled_po_sources(tmp_path):
     dist = _fake_dist(tmp_path)
+    egl_plugins = dist / "PySide6" / "qt-plugins" / "egldeviceintegrations"
+    egl_plugins.mkdir(parents=True)
+    (egl_plugins / "libqeglfs-kms-integration.so").write_bytes(b"not elf")
     locale = dist / "atbcmder" / "locale" / "de" / "LC_MESSAGES"
     locale.mkdir(parents=True)
     (locale / "atbcmder.po").write_text("po", encoding="utf-8")
@@ -230,6 +238,7 @@ def test_prune_drops_unused_qt_modules_and_compiled_po_sources(tmp_path):
     subprocess.run(["bash", str(LINUX_SCRIPTS / "prune_linux_bundle.sh"), str(dist)], check=True,
                    capture_output=True, env=dict(os.environ, BUILD_WEBENGINE="0"))
 
+    assert not egl_plugins.exists()
     assert not (locale / "atbcmder.po").exists() and (locale / "atbcmder.mo").exists()
     assert orphan.exists()
     assert not (dist / "libQt6Quick.so.6").exists()

@@ -72,10 +72,12 @@ install_bare_desktop_runtime() {
         apt-get update
         DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             libegl1 libgl1 libfontconfig1 libdbus-1-3 libxkbcommon0 libxkbcommon-x11-0 libglib2.0-0 \
+            libgssapi-krb5-2 libpulse0 libxcb-render0 libxcb-shm0 \
             tar gzip
     elif command -v dnf >/dev/null 2>&1; then
         dnf install -y --setopt=install_weak_deps=False \
             mesa-libEGL mesa-libGL fontconfig dbus-libs libxkbcommon libxkbcommon-x11 glib2 \
+            krb5-libs pulseaudio-libs \
             tar gzip findutils
     else
         echo "❌ No apt-get or dnf to install the desktop runtime with." >&2

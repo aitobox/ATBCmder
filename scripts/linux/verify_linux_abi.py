@@ -70,7 +70,8 @@ HOST_ALLOWED_LIBS: frozenset[str] = frozenset({
     "libfontconfig.so.1", "libfreetype.so.6", "libdbus-1.so.3",
     "libxkbcommon.so.0", "libxkbcommon-x11.so.0",
     # core X11 client libraries and the libxcb extensions Mesa and libxkbcommon-x11 pull in
-    "libX11.so.6", "libX11-xcb.so.1", "libXext.so.6", "libXrender.so.1", "libXau.so.6", "libXdmcp.so.6",
+    "libX11.so.6", "libX11-xcb.so.1", "libXext.so.6", "libXrender.so.1", "libXrandr.so.2",
+    "libXau.so.6", "libXdmcp.so.6",
     "libxcb.so.1", "libxcb-xkb.so.1", "libxcb-render.so.0", "libxcb-shm.so.0", "libxcb-sync.so.1",
     "libxcb-xfixes.so.0", "libxcb-randr.so.0", "libxcb-glx.so.0", "libxcb-dri2.so.0", "libxcb-dri3.so.0",
     "libxcb-present.so.0",
@@ -78,7 +79,23 @@ HOST_ALLOWED_LIBS: frozenset[str] = frozenset({
     "libwayland-client.so.0", "libwayland-cursor.so.0", "libwayland-egl.so.1",
     # GLib and zlib, present on every desktop install
     "libglib-2.0.so.0", "libgthread-2.0.so.0", "libgobject-2.0.so.0", "libgio-2.0.so.0", "libz.so.1",
+    # desktop audio and Kerberos client libraries
+    "libpulse.so.0", "libgssapi_krb5.so.2",
 })
+
+# Optional Qt desktop-integration plugins loaded dynamically only when the user's desktop
+# provides the matching framework (Qt falls back cleanly when absent). Scoped by plugin
+# basename so core binaries still fail if they ever link GTK3 or CUPS.
+OPTIONAL_PLUGIN_HOST_LIBS: dict[str, frozenset[str]] = {
+    "libqgtk3.so": frozenset({
+        "libgtk-3.so.0", "libgdk-3.so.0", "libpangocairo-1.0.so.0", "libpango-1.0.so.0",
+        "libatk-1.0.so.0", "libcairo-gobject.so.2", "libcairo.so.2", "libgdk_pixbuf-2.0.so.0",
+        "libharfbuzz.so.0",
+    }),
+    "libcupsprintersupport.so": frozenset({
+        "libcups.so.2",
+    }),
+}
 
 _NEEDED_RE = re.compile(r"\(NEEDED\)\s+Shared library:\s+\[([^\]]+)\]")
 _VERSION_NAME_RE = re.compile(r"\bName:\s+(\S+)")
@@ -160,6 +177,7 @@ def check_bundle_elf_facts(
     max_glibc: tuple[int, ...] | None = None,
     max_glibcxx: tuple[int, ...] | None = None,
     host_allowed: frozenset[str] = HOST_ALLOWED_LIBS,
+    optional_plugin_host_allowed: dict[str, frozenset[str]] = OPTIONAL_PLUGIN_HOST_LIBS,
 ) -> list[str]:
     """Return one message per ABI violation across the bundle's ELF files (empty when clean)."""
     spec = ARCH_SPECS[arch]
@@ -175,8 +193,9 @@ def check_bundle_elf_facts(
                 violations.append(
                     f"{item.path}: needs {highest[0]}, above the {arch} floor {prefix}_{format_version(ceiling)}"
                 )
+        plugin_allowed = optional_plugin_host_allowed.get(Path(item.path).name, frozenset())
         for library in item.needed:
-            if library not in bundled_names and library not in host_allowed:
+            if library not in bundled_names and library not in host_allowed and library not in plugin_allowed:
                 violations.append(f"{item.path}: needs {library}, which is neither bundled nor a host library")
     return violations
 

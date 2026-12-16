@@ -35,6 +35,9 @@ rm -f "$DIST_DIR"/libtesseract* "$DIST_DIR"/libx265* "$DIST_DIR"/libaom* \
       "$DIST_DIR"/libSvtAv1Enc* "$DIST_DIR"/librav1e* "$DIST_DIR"/libleptonica*
 
 # Qt modules the app does not use.
+# ATBCmder runs on Wayland/X11 desktops, never embedded KMS/framebuffer eglfs.
+rm -rf "$DIST_DIR/PySide6/qt-plugins/egldeviceintegrations"
+
 PATTERNS=( "libQt63D*" "libQt6Designer*" "libQt6ShaderTools*" )
 if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then
     PATTERNS+=( "libQt6Qml*" "libQt6Quick*" )

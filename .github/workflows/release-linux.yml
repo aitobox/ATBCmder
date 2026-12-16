@@ -48,7 +48,9 @@ jobs:
 
       - name: Install packaging tools
         run: |
-          dnf install -y patchelf ccache file binutils
+          dnf install -y patchelf ccache file binutils xz
+          # Unpack manylinux static libpython required by Nuitka standalone embedding.
+          (cd /opt/_internal && tar xf static-libs-for-embedding-only.tar.xz)
           # XCB glue libraries bundled into the portable tarball; xcb-util-cursor comes from EPEL.
           dnf install -y epel-release
           dnf install -y xcb-util-cursor xcb-util xcb-util-image xcb-util-keysyms xcb-util-renderutil \

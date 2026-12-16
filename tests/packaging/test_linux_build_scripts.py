@@ -59,6 +59,7 @@ def test_nuitka_build_pins_version_and_bundles_linux_qt_plugins_and_data():
     assert "--include-package=AppKit" not in text
     assert 'install -m 0755 "$ATBSYS_BIN" "$DIST_DIR/atbsys"' in text
     assert 'scripts/linux/bundle_portable_libs.sh" "$DIST_DIR"' in text
+    assert "static-libs-for-embedding-only.tar.xz" in text
     assert "SKIP_BUNDLE_PORTABLE_LIBS" in text
 
 

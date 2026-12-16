@@ -50,6 +50,16 @@ fi
 mkdir -p "$BUILD_DIR"
 rm -rf "$BUILD_DIR/run_atbcmder.dist" "$DIST_DIR"
 
+# PyPA manylinux images ship no shared libpython and archive libpython*.a to discourage
+# wheel linking; Nuitka standalone needs the static archive unpacked to embed Python.
+if [ -f /opt/_internal/static-libs-for-embedding-only.tar.xz ]; then
+    PY_STATIC_LIB=$("$PY" -c "import os, sysconfig; print(os.path.join(sysconfig.get_config_var('LIBPL') or '', sysconfig.get_config_var('LIBRARY') or ''))")
+    if [ -n "$PY_STATIC_LIB" ] && [ ! -f "$PY_STATIC_LIB" ]; then
+        echo "📦 Extracting manylinux static libpython archive for Nuitka embedding..."
+        (cd /opt/_internal && tar xf static-libs-for-embedding-only.tar.xz)
+    fi
+fi
+
 echo "🔨 Building ATBCmder with Nuitka $NUITKA_VERSION..."
 PYTHONPATH=src "$PY" -m nuitka \
     --standalone \

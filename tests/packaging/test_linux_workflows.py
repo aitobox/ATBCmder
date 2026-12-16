@@ -95,6 +95,7 @@ def test_linux_release_builds_in_manylinux_and_signs_every_package():
     positions = [text.index(name) for name in order]
     assert positions == sorted(positions)
     assert "dnf install -y epel-release" in text and "xcb-util-cursor" in text
+    assert "static-libs-for-embedding-only.tar.xz" in text
     package = next(step for step in job["steps"] if "package_all_linux.sh" in str(step.get("run", "")))
     assert package["env"] == {"TARGET_ARCH": "x86_64", "PACKAGE_FORMATS": "all"}
     sign = next(step for step in job["steps"] if "sign_artifacts.py" in str(step.get("run", "")))

@@ -15,7 +15,7 @@ NOTARY_PROFILE="${NOTARY_PROFILE:-}"
 # ==========================================
 APP_NAME="ATBCmder"
 BUNDLE_ID="com.aitobox.atbcmder"
-APP_VERSION="3.4.0"
+APP_VERSION="3.5.0"
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
 TEAM_ID="WC7C59Q92T"

@@ -1,7 +1,14 @@
-CurrentVersion: 3.4.0
+CurrentVersion: 3.5.0
 
 Release Note:
 ===========
+
+## 3.5.0 (2026-12-16)
+
+- Linux 桌面平台完整移植与运行时加固：正式将 ATBCmder 完整移植至 Linux 桌面（支持 Wayland 与 X11），加固 Ubuntu 运行时、`atbsys` 工具链与组件发现机制（Epic #420, Fixes #436, #437）；智能过滤 Linux 驱动器挂载列表，仅展示与用户直接相关的有效挂载点
+- 双架构 Linux 便携压缩包与安装指南：全新推出 x86_64 与 ARM64 双架构 Linux 便携压缩包（Portable Tarballs）构建与发布流程，提供开箱即用的 `bin/atbcmder` 启动器（Epic #438, Fixes #445）；补充 Linux 安装与使用指南并在 README 中新增应用实景截图
+- GitHub Releases 主更新通道与 CDN 回退：将应用内升级系统升级为以 **GitHub Releases** 作为首选主更新通道，并自动支持 CDN 容灾回退，显著提升跨平台获取新版本的稳定性与可达性
+- 开源文档体系与 AGPLv3/商业双许可就绪：全面完善开源贡献与文档体系，正式明确 GNU AGPLv3 与商业授权双许可边界，并清理冗余配置文件与历史受管签名描述文件
 
 ## 3.4.0 (2026-12-14)
 

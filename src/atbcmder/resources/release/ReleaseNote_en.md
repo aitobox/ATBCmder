@@ -1,7 +1,14 @@
-CurrentVersion: 3.4.0
+CurrentVersion: 3.5.0
 
 Release Note:
 ===========
+
+## 3.5.0 (2026-12-16)
+
+- Full Linux Desktop Port & Runtime Hardening: Brought ATBCmder to Linux desktops (Wayland and X11) with hardened Ubuntu runtime support, `atbsys` toolchain discovery, and desktop test coverage (Epic #420, Fixes #436, #437); filtered the Linux drive list to show only user-relevant mounts
+- Dual-Arch Linux Portable Tarballs & Documentation: Introduced automated x86_64 and ARM64 Linux portable tarball builds with a unified `bin/atbcmder` launcher (Epic #438, Fixes #445); added a comprehensive Linux installation and usage guide alongside an application screenshot in the README
+- GitHub Releases Primary Update Channel with CDN Fallback: Switched the in-app updater to use **GitHub Releases** as the primary update channel with automatic CDN fallback for reliable cross-platform delivery
+- Open-Source Documentation & AGPLv3/Commercial Dual-Licensing: Finalized open-source contribution guides and AGPLv3/Commercial dual-licensing documentation while cleaning up unused config files and tracked provisioning profiles
 
 ## 3.4.0 (2026-12-14)
 

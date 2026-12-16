@@ -1,7 +1,14 @@
-CurrentVersion: 3.4.0
+CurrentVersion: 3.5.0
 
 Release Note:
 ===========
+
+## 3.5.0 (2026-12-16)
+
+- Portage complet sur Linux et durcissement d'exécution : Déploiement d'ATBCmder sur les bureaux Linux (Wayland et X11) avec prise en charge Ubuntu renforcée, découverte de la chaîne `atbsys` et couverture de tests bureau (Epic #420, Fixes #436, #437) ; filtrage de la liste des lecteurs Linux aux points de montage pertinents
+- Archives portables Linux double architecture et guide : Introduction de paquets portables Linux x86_64 et ARM64 avec lanceur unifié `bin/atbcmder` (Epic #438, Fixes #445) ; ajout d'un guide d'installation et d'utilisation Linux ainsi que d'une capture d'écran dans le README
+- Canal de mise à jour principal GitHub Releases avec repli CDN : Migration du système de mise à jour intégré vers **GitHub Releases** comme canal principal avec bascule automatique sur CDN pour une distribution multiplateforme fiable
+- Documentation open-source et double licence AGPLv3/Commerciale : Finalisation des guides de contribution et de double licence AGPLv3/Commerciale, et nettoyage des fichiers de configuration inutilisés et profils de provisionnement suivis
 
 ## 3.4.0 (2026-12-14)
 

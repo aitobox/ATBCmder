@@ -48,6 +48,7 @@ src/locale/**/*.mo
 
 # macOS Packaging outputs
 build/
+certs/
 *.pkg
 *.dmg
 *.iconset

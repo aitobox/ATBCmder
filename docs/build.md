@@ -128,7 +128,7 @@ Build `build/ATBCmder.app` for the host architecture using Nuitka and the `ATBCm
 
 ### Mac App Store (MAS) Packaging
 - **Full end-to-end Store build and package** (compiles with Nuitka, injects `libATBLicenseKit.dylib` and `atbsys`, signs, and builds `build/ATBCmder.pkg`):
-  1. Ensure `APP_CERT_NAME`, `INSTALL_CERT_NAME`, and `certs/ATBCmder_MAC_Profile.provisionprofile` in [`scripts/build_app_nuitka_for_store.sh`](../scripts/build_app_nuitka_for_store.sh) match your Keychain and provisioning profile.
+  1. Place your Mac App Store provisioning profile locally at `certs/ATBCmder_MAC_Profile.provisionprofile` (gitignored) and ensure `APP_CERT_NAME` and `INSTALL_CERT_NAME` in [`scripts/build_app_nuitka_for_store.sh`](../scripts/build_app_nuitka_for_store.sh) match your Keychain and provisioning profile.
   2. Run:
      ```bash
      ./scripts/build_app_nuitka_for_store.sh
@@ -221,7 +221,7 @@ git push origin v3.4.0
    - Produces signed, notarized DMGs and intermediate App Store bundles per architecture.
 2. **Universal 2 PKG Assembly**:
    - Merges `arm64` and `x86_64` Mach-O binaries with `lipo` via [`scripts/ci/merge_universal_app.py`](../scripts/ci/merge_universal_app.py).
-   - Embeds the sandbox provisioning profile (`certs/ATBCmder_MAC_Profile.provisionprofile` or `MAC_PROVISION_PROFILE_BASE64`).
+   - Embeds the sandbox provisioning profile provided via `MAC_PROVISION_PROFILE_BASE64` (or a local `certs/ATBCmder_MAC_Profile.provisionprofile`).
    - Deep-signs with `3rd Party Mac Developer Application` and packages both `arm64` and `universal` PKGs with `3rd Party Mac Developer Installer` via [`scripts/ci/package_store_pkg.sh`](../scripts/ci/package_store_pkg.sh).
 3. **GitHub Release Publishing**:
    - Attaches `ATBCmder-<version>-arm64.dmg`, `ATBCmder-<version>-x86_64.dmg`, `ATBCmder-<version>-arm64.pkg` (`LSMinimumSystemVersion` 13.0), and `ATBCmder-<version>-universal.pkg` (`LSMinimumSystemVersion` 12.0).
@@ -238,7 +238,7 @@ Configure the following Repository Secrets under **Settings → Secrets and vari
 - `APPLE_ID`: Apple Developer account email (for `notarytool`).
 - `APPLE_PASSWORD`: App-Specific Password from [appleid.apple.com](https://appleid.apple.com).
 - `APPLE_TEAM_ID`: 10-character Apple Developer Team ID.
-- `MAC_PROVISION_PROFILE_BASE64` *(optional if committed at `certs/ATBCmder_MAC_Profile.provisionprofile`)*: Base64-encoded Mac App Store provisioning profile for Bundle ID `com.aitobox.atbcmder` with **App Sandbox** enabled.
+- `MAC_PROVISION_PROFILE_BASE64`: Base64-encoded Mac App Store provisioning profile for Bundle ID `com.aitobox.atbcmder` with **App Sandbox** enabled (required for CI App Store PKG signing; `certs/` is gitignored).
 
 ### Customizing the macOS Release Workflow
 Regenerate `.github/workflows/release.yml` for custom architecture/package combinations using [`scripts/ci/generate_release_workflow.py`](../scripts/ci/generate_release_workflow.py):

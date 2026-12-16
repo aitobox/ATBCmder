@@ -27,6 +27,10 @@ REMOVED_PATHS = (
     "docs/wiki",
     "docs/adr",
     "docs/feature_gap_analysis.md",
+    ".codex",
+    "opencode.json",
+    "environment.yml",
+    "certs/ATBCmder_MAC_Profile.provisionprofile",
 )
 
 ENGLISH_ONLY_DOCS = (

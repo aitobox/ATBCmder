@@ -199,8 +199,8 @@ def test_workflows_use_macos_latest_for_cloud():
     assert "[self-hosted, macOS, X64]" in release_content
 
 
-def test_pyproject_test_extras_and_environment_include_test_tools() -> None:
-    """Verify CI test extras and environment.yml declare packages needed by the test suite."""
+def test_pyproject_test_extras_include_test_tools() -> None:
+    """Verify CI test extras declare packages needed by the test suite."""
     import tomllib
     from packaging.requirements import Requirement
 
@@ -215,16 +215,5 @@ def test_pyproject_test_extras_and_environment_include_test_tools() -> None:
         with open(os.path.abspath(workflow_rel), "r", encoding="utf-8") as f:
             workflow_text = f.read()
         assert 'pip install -e ".[test]"' in workflow_text
-
-    with open(os.path.abspath("environment.yml"), "r", encoding="utf-8") as f:
-        env_data = yaml.safe_load(f)
-
-    pip_entries: list[str] = []
-    for dep in env_data.get("dependencies", []):
-        if isinstance(dep, dict) and "pip" in dep:
-            pip_entries.extend(str(item) for item in dep["pip"])
-
-    env_pip_names = {Requirement(item).name.lower() for item in pip_entries}
-    assert {"polib", "packaging", "ruff"}.issubset(env_pip_names)
 
 

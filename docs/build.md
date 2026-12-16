@@ -284,30 +284,76 @@ QT_QPA_PLATFORM="wayland;xcb" PYTHONPATH=src python -m atbcmder.main
 `QT_QPA_PLATFORM="wayland;xcb"` prefers Wayland and falls back to X11 if unavailable (matching the packaged AppImage `AppRun` entrypoint).
 
 ### 2. Building All Linux Release Artifacts Locally
-Release builds run inside `quay.io/pypa/manylinux_2_28_x86_64` so binaries run across distributions with glibc 2.28+. Reproduce CI locally using Docker or Podman:
+Linux release builds target two CPU architectures. Each one is built inside an old-glibc container so the result runs on every distribution at or above that floor:
+
+| Architecture | Build image | PySide6 | Minimum glibc | Minimum GLIBCXX | Formats |
+|---|---|---|---|---|---|
+| `x86_64` | `quay.io/pypa/manylinux_2_28_x86_64` | From `pyproject.toml` | 2.28 | 3.4.25 | AppImage, tarball, deb, rpm, AUR |
+| `arm64` | `python:3.12-bullseye` (on an arm64 host) | `6.8.0.2` (pinned) | 2.31 | 3.4.28 | Tarball only |
+
+The arm64 build pins `PySide6==6.8.0.2` (with matching `PySide6_Essentials`, `PySide6_Addons` and `shiboken6`) through a pip constraints file, because later aarch64 wheels require a newer glibc than Debian Bullseye ships. `pyproject.toml` itself is not changed.
+
+Reproduce the `x86_64` CI build locally with Docker or Podman:
 
 ```bash
 docker run --rm -it -v "$PWD":/src -w /src quay.io/pypa/manylinux_2_28_x86_64 bash
-# Inside container (with Go from .go-version, nfpm, and appimagetool installed):
+# Inside container (with Go from .go-version, nfpm, appimagetool, patchelf and
+# the xcb-util* packages from EPEL installed):
 export PYTHON_BIN=/opt/python/cp312-cp312/bin/python
 "$PYTHON_BIN" -m pip install -e . nuitka==4.2.2 ebooklib
 bash scripts/linux/build_atbsys_linux.sh      # Static CGO_ENABLED=0 atbsys binary
-bash scripts/linux/build_nuitka_linux.sh      # Nuitka standalone Python UI bundle
+bash scripts/linux/build_nuitka_linux.sh      # Nuitka standalone bundle + portable XCB glue libraries
 bash scripts/linux/prune_linux_bundle.sh      # Prune unused Qt modules and data
-bash scripts/linux/package_all_linux.sh       # Build all 5 package formats below
+"$PYTHON_BIN" scripts/linux/verify_linux_abi.py --arch x86_64 build/linux/atbcmder.dist
+TARGET_ARCH=x86_64 PACKAGE_FORMATS=all bash scripts/linux/package_all_linux.sh
 ```
+
+Reproduce the `arm64` build on an arm64 machine (or under QEMU emulation):
+
+```bash
+docker run --rm -it -v "$PWD":/src -w /src python:3.12-bullseye bash
+# Inside container (with Go from .go-version installed):
+apt-get update && apt-get install -y patchelf ccache file binutils \
+    libxcb-cursor0 libxcb-util1 libxcb-image0 libxcb-render-util0 \
+    libxcb-keysyms1 libxcb-icccm4 libxcb-shape0 libxcb-xinerama0 libxcb-xinput0
+export PYTHON_BIN=python3
+printf 'PySide6==6.8.0.2\nPySide6_Essentials==6.8.0.2\nPySide6_Addons==6.8.0.2\nshiboken6==6.8.0.2\n' > /tmp/arm64-constraints.txt
+"$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt -e . nuitka==4.2.2 ebooklib
+GOARCH=arm64 bash scripts/linux/build_atbsys_linux.sh
+bash scripts/linux/build_nuitka_linux.sh
+bash scripts/linux/prune_linux_bundle.sh
+"$PYTHON_BIN" scripts/linux/verify_linux_abi.py --arch arm64 build/linux/atbcmder.dist
+TARGET_ARCH=arm64 PACKAGE_FORMATS=tarball bash scripts/linux/package_all_linux.sh
+```
+
+`TARGET_ARCH` accepts `x86_64` (or `amd64`) and `arm64` (or `aarch64`). `PACKAGE_FORMATS` defaults to `all` on `x86_64` and to `tarball` on `arm64`; `all` is rejected on `arm64`.
 
 Artifacts are written to `build/linux/out/` (or `dist/` in CI), each stamped with an `install_source` marker used by the in-app updater:
 
 | Artifact | Description | `install_source` |
 |---|---|---|
 | `ATBCmder-<ver>-x86_64.AppImage` | Single-file portable AppImage | `appimage` |
-| `ATBCmder-<ver>-linux-x86_64.tar.gz` | Extract-and-run tarball | `tarball` |
+| `ATBCmder-<ver>-linux-x86_64.tar.gz` | Extract-and-run portable tarball (`x86_64`) | `tarball` |
+| `ATBCmder-<ver>-linux-arm64.tar.gz` | Extract-and-run portable tarball (`arm64`) | `tarball` |
 | `atbcmder_<ver>_amd64.deb` | Debian / Ubuntu package | `deb` |
 | `atbcmder-<ver>-1.x86_64.rpm` | Fedora / openSUSE package | `rpm` |
 | `PKGBUILD` | AUR recipe for `atbcmder-bin` (tarball-backed) | `aur` |
 
-[`scripts/linux/smoke_test_packages.sh`](../scripts/linux/smoke_test_packages.sh) installs and smoke-tests each format; CI executes it across Debian 12, Ubuntu 22.04, Fedora, and openSUSE Leap.
+Each portable tarball unpacks into a single `ATBCmder-<ver>-linux-<arch>/` folder that holds the Nuitka bundle, a `bin/atbcmder` launcher (it resolves symlinks, so it can be linked into `~/.local/bin` or `/usr/local/bin`, and defaults `QT_QPA_PLATFORM` to `wayland;xcb`), and a `README.txt` that states the architecture and the glibc / GLIBCXX floor.
+
+#### Portable library bundling and the ABI gate
+- [`scripts/linux/bundle_portable_libs.sh`](../scripts/linux/bundle_portable_libs.sh) runs at the end of `build_nuitka_linux.sh` (skip it with `SKIP_BUNDLE_PORTABLE_LIBS=1`). It copies `libxcb-cursor.so.0` (required) and the other XCB glue libraries Qt's `xcb` platform plugin needs (`libxcb-util`, `-image`, `-render-util`, `-keysyms`, `-icccm`, `-shape`, `-xinerama`, `-xinput`) into the bundle, and sets `$ORIGIN` rpaths with `patchelf` so the plugin finds them. Host-provided libraries (glibc, libstdc++, the GL/EGL stack, fontconfig, X11/libxcb core, Wayland, GLib) are never bundled. `PORTABLE_LIB_SEARCH_DIRS` overrides where it looks.
+- [`scripts/linux/verify_linux_abi.py`](../scripts/linux/verify_linux_abi.py) reads every ELF file in the bundle with `readelf` and fails if a file is built for the wrong machine, needs a `GLIBC_*` or `GLIBCXX_*` symbol version above the floor, or links a library that is neither bundled nor on the host allowlist. Override the floors with `--max-glibc` / `--max-glibcxx`, and the `readelf` binary with `READELF`.
+
+#### Release workflow
+[`.github/workflows/release-linux.yml`](../.github/workflows/release-linux.yml) runs on version tags and on manual dispatch:
+
+1. `build-packages` builds, checks and packages `x86_64` and uploads the `linux-packages-x86_64` artifact.
+2. `build-packages-arm64` does the same for `arm64` on an `ubuntu-24.04-arm` runner and uploads `linux-packages-arm64`. On manual runs it can be turned off with the `build_arm64` input (default `true`).
+3. `smoke-test` installs the native packages on Debian 12, Ubuntu 22.04, Fedora and openSUSE Leap. `smoke-test-tarball-x86_64` (AlmaLinux 8, Ubuntu 20.04, Ubuntu 24.04, Fedora) and `smoke-test-tarball-arm64` (Debian 11, Ubuntu 20.04, Ubuntu 24.04, Fedora) run each tarball on a bare system with only the desktop runtime installed (`smoke_test_packages.sh dist tarball-clean`), which proves the bundled XCB libraries are enough.
+4. `publish-linux-release` merges both architectures into one `linux-packages` artifact, and on a tag push attaches every file (with its `.sha256` and `.sig`) to the GitHub Release for that tag. It runs only when the build and smoke jobs passed; when the arm64 jobs are skipped it publishes the `x86_64` files alone.
+
+[`scripts/linux/smoke_test_packages.sh`](../scripts/linux/smoke_test_packages.sh) installs and smoke-tests each format and can be run locally against a `dist/` folder.
 
 ### 3. Ed25519 Update Signing Keys
 AppImage and tarball installations support in-app updates verified against an Ed25519 signature covering the exact artifact filename and its SHA-256 digest:
@@ -325,7 +371,7 @@ While `LINUX_UPDATE_PUBLIC_KEY_HEX` is empty, the Linux updater notifies users o
 To rotate keys: run `--keygen` again, ship a transitional release signed by the old key containing the new public key (or ask users to update manually once), then switch the secret.
 
 ### 4. Publishing to the Download Mirror
-Upload all artifacts from the `linux-packages` workflow artifact together with their `.sha256` and `.sig` sidecars **flat** (no subdirectories) into `https://storage.aitobox.com/@s/atbcenter/ATBCmder`, alongside the macOS DMGs.
+Tag builds attach every Linux file to the GitHub Release automatically. For the download mirror, upload all files from the merged `linux-packages` workflow artifact (both architectures) together with their `.sha256` and `.sig` sidecars **flat** (no subdirectories) into `https://storage.aitobox.com/@s/atbcenter/ATBCmder`, alongside the macOS DMGs. The in-app updater picks the tarball that matches the machine's architecture (`linux-x86_64` or `linux-arm64`) and never offers an AppImage, deb or rpm to arm64 installs.
 
 ### 5. Linux v1 Known Limitations
 - **Input methods**: Bundled PySide6 builds ship IBus and Compose input-method plugins. Wayland sessions use Qt's native `text-input` protocol. On X11 with `fcitx5`, set `QT_IM_MODULE=ibus` to use fcitx5's IBus compatibility frontend; bundled `fcitx5-qt` support is planned for a future release.

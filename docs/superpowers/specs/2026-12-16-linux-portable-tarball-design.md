@@ -11,7 +11,7 @@ Deliver self-contained, extract-and-run Linux binary `.tar.gz` releases for **bo
   - `ATBCmder-<ver>-linux-x86_64.tar.gz` — baseline **glibc >= 2.28, GLIBCXX >= 3.4.25** (Ubuntu 20.04+, Debian 10+, Fedora 36+, RHEL/Alma/Rocky 8+, openSUSE 15+).
   - `ATBCmder-<ver>-linux-arm64.tar.gz` — baseline **glibc >= 2.31, GLIBCXX >= 3.4.28** (Ubuntu 20.04+, Debian 11+, Raspberry Pi OS Bullseye/Bookworm/Trixie, Fedora 36+, RHEL/Alma/Rocky 9+).
 - Each tarball ships with `.sha256` and Ed25519 `.sig` sidecars.
-- True extract-and-run UX: root `atbcmder` launcher script (symlink-safe, defaults `QT_QPA_PLATFORM=wayland;xcb`), bundled non-core Qt/XCB glue libraries (notably `libxcb-cursor.so.0`), static `atbsys` bridge for the matching architecture, license files, and a short `README.txt`.
+- True extract-and-run UX: `bin/atbcmder` launcher script (symlink-safe, defaults `QT_QPA_PLATFORM=wayland;xcb`), bundled non-core Qt/XCB glue libraries (notably `libxcb-cursor.so.0`), static `atbsys` bridge for the matching architecture, license files, and a short `README.txt`.
 - Automated CI ELF ABI gate verifying `GLIBC` / `GLIBCXX` symbol upper bounds and ELF machine architecture on every build.
 - Dedicated clean-container tarball smoke tests (run without pre-installing `.deb`/`.rpm` or `libxcb-cursor0`) on both `x86_64` and `arm64`.
 - Architecture-aware Linux auto-updater (`upgrade_manager.py`) matching `x86_64` vs. `arm64` (from `platform.machine()`) so each architecture only sees and self-updates to its own tarball.
@@ -56,6 +56,13 @@ Deliver self-contained, extract-and-run Linux binary `.tar.gz` releases for **bo
 | 2. Full format set (`tar.gz`/`deb`/`rpm`/`AppImage`) on ARM64 too | Doubles packaging scripts, smoke-test matrix, and CDN artifacts |
 | 3. Drop `deb`/`rpm`/`AppImage` on `x86_64` | Discards working Epic `#420` deliverables |
 
+### 4.4 CI artifact merging & GitHub Release publishing
+| Option | Trade-off |
+|---|---|
+| **A. Merge into one `linux-packages` artifact after smoke tests pass + attach to GitHub Release on tags (chosen)** | Maintainer downloads a single flat bundle for CDN upload; public GitHub Releases automatically expose both `x86_64` and `arm64` assets via idempotent `softprops/action-gh-release@v2` |
+| B. Merge into `linux-packages` only, no GitHub Release upload | CDN-only distribution; keeps workflow read-only |
+| C. Keep separate `linux-packages-x86_64` and `linux-packages-arm64` artifacts | No fan-in job, extra manual download step for CDN sync |
+
 ## 5. Decided design
 
 ### 5.1 Artifact naming & tarball layout
@@ -64,7 +71,7 @@ Deliver self-contained, extract-and-run Linux binary `.tar.gz` releases for **bo
   - `ATBCmder-<ver>-linux-arm64.tar.gz` (+ `.sha256`, `.sig`)
   - Existing `x86_64` artifacts unchanged: `ATBCmder-<ver>-x86_64.AppImage`, `atbcmder_<ver>_amd64.deb`, `atbcmder-<ver>-1.x86_64.rpm`, `PKGBUILD`.
 - Top-level directory inside each tarball matches the archive stem (`ATBCmder-<ver>-linux-<arch>/`):
-  - `atbcmder` — POSIX `sh` launcher script resolving symlinks (`readlink -f`), defaulting `QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}"`, and `exec "$HERE/ATBCmder" "$@"` (users may run `./atbcmder` or symlink it into `/usr/local/bin/atbcmder`; `./ATBCmder` directly also works).
+  - `bin/atbcmder` *(planner's call)* — POSIX `sh` launcher script resolving symlinks (`readlink -f`), defaulting `QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}"`, and `exec "$APP_DIR/ATBCmder" "$@"` (placed under `bin/` to avoid colliding with Nuitka's sibling `atbcmder/` package-data directory, matching VS Code / Antigravity's `bin/` convention; users may run `./bin/atbcmder`, add `bin/` to `PATH`, symlink `bin/atbcmder` into `/usr/local/bin/atbcmder`, or invoke `./ATBCmder` directly).
   - `ATBCmder` — Nuitka standalone executable (`EM_X86_64` or `EM_AARCH64`).
   - `atbsys` — static Go helper (`CGO_ENABLED=0`, matching `GOARCH=amd64` or `arm64`).
   - `install_source` — contains `tarball`.
@@ -90,14 +97,18 @@ Deliver self-contained, extract-and-run Linux binary `.tar.gz` releases for **bo
     3. Any required `GLIBCXX_*` version exceeds `3.4.25` (`x86_64`) or `3.4.28` (`arm64`).
     4. Any `DT_NEEDED` library is neither inside `atbcmder.dist` nor in the explicit Host ABI allowlist (catching unbundled libraries like `libxcb-cursor.so.0` before packaging).
 
-### 5.4 CI workflow & isolated clean-container smoke tests (`.github/workflows/release-linux.yml`)
-- Keep `x86_64` job (`build-packages-x86_64`) producing all 5 formats (`tar.gz`, `AppImage`, `deb`, `rpm`, `PKGBUILD`) + `.sha256`/`.sig`.
-- Add `build-packages-arm64` job on `ubuntu-24.04-arm` (container `python:3.12-bullseye`), gated by `github.event_name != 'workflow_dispatch' || inputs.build_arm64` (with `workflow_dispatch` boolean input `build_arm64`, default `true`), producing `ATBCmder-<ver>-linux-arm64.tar.gz` + `.sha256` + `.sig`.
-- Split tarball smoke tests into **isolated clean-container jobs** that do NOT install `.deb` or `.rpm` first (only installing bare host desktop runtime packages, explicitly excluding `libxcb-cursor0`):
-  - `x86_64` tarball smoke tests: `almalinux:8` (glibc 2.28 / GLIBCXX 3.4.25), `ubuntu:20.04`, `ubuntu:24.04`, `fedora:latest`.
-  - `arm64` tarball smoke tests (on `ubuntu-24.04-arm`): `debian:11` (glibc 2.31), `ubuntu:20.04`, `ubuntu:24.04`, `fedora:latest`.
-  - Existing `deb`/`rpm`/`appimage` smoke tests on `x86_64` stay intact.
-- Each tarball smoke test unpacks the archive into a fresh directory, runs `./atbcmder --version`, `./atbcmder --smoke-test`, `./atbsys --version`, checks `install_source == tarball`, `LICENSE`, `LICENSE-COMMERCIAL.md`, and `README.txt`.
+### 5.4 CI workflow, isolated clean-container smoke tests & release publishing (`.github/workflows/release-linux.yml`)
+- Workflow-level `permissions: contents: read`; only the final `publish-linux-release` job requests `permissions: contents: write`.
+- `build-packages-x86_64` (on `ubuntu-24.04`, container `quay.io/pypa/manylinux_2_28_x86_64`): produces all 5 formats (`tar.gz`, `AppImage`, `deb`, `rpm`, `PKGBUILD`) + `.sha256`/`.sig`, uploads intermediate artifact `linux-packages-x86_64`.
+- `build-packages-arm64` (on `ubuntu-24.04-arm`, container `python:3.12-bullseye`): gated by `github.event_name != 'workflow_dispatch' || inputs.build_arm64` (with `workflow_dispatch` boolean input `build_arm64`, default `true`), produces `ATBCmder-<ver>-linux-arm64.tar.gz` + `.sha256`/`.sig`, uploads intermediate artifact `linux-packages-arm64`.
+- Isolated clean-container tarball smoke-test jobs that do **not** install `.deb` or `.rpm` first (installing only bare host desktop runtime packages, explicitly excluding `libxcb-cursor0`):
+  - `smoke-test-tarball-x86_64`: `almalinux:8` (glibc 2.28 / GLIBCXX 3.4.25), `ubuntu:20.04`, `ubuntu:24.04`, `fedora:latest`.
+  - `smoke-test-tarball-arm64` (on `ubuntu-24.04-arm`, same `build_arm64` gate): `debian:11` (glibc 2.31), `ubuntu:20.04`, `ubuntu:24.04`, `fedora:latest`.
+  - Existing `x86_64` `deb`/`rpm`/`appimage` smoke tests stay intact.
+- Each tarball smoke test unpacks the archive into a fresh directory, runs `./bin/atbcmder --version`, `./bin/atbcmder --smoke-test`, `./ATBCmder --version`, `./atbsys --version`, and checks `install_source == tarball`, `LICENSE`, `LICENSE-COMMERCIAL.md`, and `README.txt`.
+- `publish-linux-release` fan-in job (`needs: [smoke-test, smoke-test-tarball-x86_64, smoke-test-tarball-arm64]`, `if: always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && needs.smoke-test.result == 'success' && needs.smoke-test-tarball-x86_64.result == 'success'` so it succeeds both when ARM64 runs and passes, and when ARM64 is intentionally skipped via `build_arm64=false`):
+  1. Downloads `linux-packages-x86_64` (and `linux-packages-arm64` when built) into one flat directory and uploads a single combined `linux-packages` workflow artifact (keeping CDN flat upload identical for maintainers).
+  2. On tag pushes (`startsWith(github.ref, 'refs/tags/')`), attaches all merged Linux files to the GitHub Release via `softprops/action-gh-release@v2` (idempotent alongside macOS `release.yml`, appending assets to the same release tag without overwriting macOS DMGs/PKGs).
 
 ### 5.5 Architecture-aware auto-updater (`src/atbcmder/core/upgrade_manager.py`)
 - Add `normalize_linux_arch(machine: str | None = None) -> str` mapping `x86_64`/`amd64` -> `"x86_64"` and `aarch64`/`arm64` -> `"arm64"` (falling back to lowercased raw string).
@@ -109,10 +120,10 @@ Deliver self-contained, extract-and-run Linux binary `.tar.gz` releases for **bo
 - `sign_artifacts.py` works unchanged (already signs every `.tar.gz` in the output directory).
 
 ### 5.6 Documentation
-- Update `docs/build.md`, `README.md`, and `docs/guide/en/download.md` (and localized counterparts if applicable) with a clear Linux portable tarball table listing both architectures (`x86_64` and `arm64`), their exact `glibc` / `GLIBCXX` floors, supported distributions, and 2-step `tar -xzf` + `./atbcmder` instructions.
+- Update `docs/build.md`, `README.md`, and `docs/guide/en/download.md` (and localized counterparts if applicable) with a clear Linux portable tarball table listing both architectures (`x86_64` and `arm64`), their exact `glibc` / `GLIBCXX` floors, supported distributions, and 2-step `tar -xzf` + `./bin/atbcmder` instructions.
 
 ## 6. Acceptance criteria
-- `release-linux.yml` produces `ATBCmder-<ver>-linux-x86_64.tar.gz` and `ATBCmder-<ver>-linux-arm64.tar.gz` (plus `.sha256` and `.sig`), alongside all existing `x86_64` formats.
+- `release-linux.yml` produces `ATBCmder-<ver>-linux-x86_64.tar.gz` and `ATBCmder-<ver>-linux-arm64.tar.gz` (plus `.sha256` and `.sig`) alongside all existing `x86_64` formats, merges them into a single `linux-packages` workflow artifact only after smoke tests pass, and attaches them to the GitHub Release on tag pushes.
 - `verify_linux_abi.py` passes on both architectures (`x86_64`: `GLIBC <= 2.28`, `GLIBCXX <= 3.4.25`, `EM_X86_64`; `arm64`: `GLIBC <= 2.31`, `GLIBCXX <= 3.4.28`, `EM_AARCH64`; zero unbundled non-host `DT_NEEDED` libs).
 - Isolated clean-container tarball smoke tests pass on `almalinux:8`, `ubuntu:20.04`, `ubuntu:24.04`, `fedora:latest` (`x86_64`) and `debian:11`, `ubuntu:20.04`, `ubuntu:24.04`, `fedora:latest` (`arm64`) without pre-installing `.deb`/`.rpm` or `libxcb-cursor0`.
 - `upgrade_manager.py` unit tests confirm `x86_64` and `arm64` tarballs coexist cleanly on the shared CDN directory and each architecture downloads/installs only its matching archive.
@@ -124,7 +135,7 @@ Deliver self-contained, extract-and-run Linux binary `.tar.gz` releases for **bo
 - **Public repo timing:** `ubuntu-24.04-arm` requires either a public repository or paid GitHub larger runners; the `build_arm64` dispatch input prevents blocking `x86_64` releases if triggered before flipping the repo public.
 
 ## 8. Left to the builder
-- Exact `atbcmder` launcher script details and `README.txt` copy.
+- Exact `bin/atbcmder` launcher script details and `README.txt` copy.
 - Exact `verify_linux_abi.py` Host ABI allowlist (refined from real `readelf` output in CI).
 - Exact `apt-get` / `dnf` minimal desktop runtime packages installed in the isolated smoke-test containers.
 - Whether `build_nuitka_linux.sh` installs `PySide6==6.8.0.2` via an env var (`PYSIDE6_SPEC`) passed from `release-linux.yml` or directly detects `arm64`.

@@ -2,16 +2,34 @@
 # Install and start each Linux package format inside a clean distribution container.
 #
 # Usage: scripts/linux/smoke_test_packages.sh <artifact_dir> <format>...
-#   formats: deb, rpm-dnf, rpm-zypper, appimage, tarball
+#   formats: deb, rpm-dnf, rpm-zypper, appimage, tarball, tarball-clean
 #
 # For each format: install or unpack it, check "--version", the install_source marker and
 # the license files, then run the headless bundle self-check (--smoke-test) with the offscreen platform.
+#
+# tarball-clean tests the portable tarball the way a user meets it: in a fresh container with
+# only the bare desktop runtime installed (never a .deb/.rpm and never libxcb-cursor), it checks
+# bin/atbcmder directly and through a symlink, ./ATBCmder, ./atbsys, README.txt, and that ldd
+# finds every library of ATBCmder and Qt's xcb plugin.
+#
+# Env: TARGET_ARCH (x86_64 | arm64, default: this machine) picks the tarball to test;
+#      SMOKE_LINK_DIR (default /usr/local/bin) is where the launcher symlink goes.
 
 set -euo pipefail
 
 ARTIFACT_DIR=$(cd "${1:?Usage: $0 <artifact_dir> <format>...}" && pwd)
 shift
 export QT_QPA_PLATFORM=offscreen
+
+RAW_ARCH="${TARGET_ARCH:-$(uname -m)}"
+case "$RAW_ARCH" in
+    x86_64|amd64) TARGET_ARCH=x86_64 ;;
+    aarch64|arm64) TARGET_ARCH=arm64 ;;
+    *)
+        echo "❌ TARGET_ARCH must be x86_64 or arm64, got '$RAW_ARCH'." >&2
+        exit 1
+        ;;
+esac
 
 one() {
     local pattern="$1" matches
@@ -48,6 +66,77 @@ check_system_install() {
     expect_marker /opt/atbcmder/install_source "$expected"
 }
 
+# Install only what every desktop distribution already has; the tarball must bring the rest.
+install_bare_desktop_runtime() {
+    if command -v apt-get >/dev/null 2>&1; then
+        apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            libegl1 libgl1 libfontconfig1 libdbus-1-3 libxkbcommon0 libxkbcommon-x11-0 libglib2.0-0 \
+            tar gzip
+    elif command -v dnf >/dev/null 2>&1; then
+        dnf install -y --setopt=install_weak_deps=False \
+            mesa-libEGL mesa-libGL fontconfig dbus-libs libxkbcommon libxkbcommon-x11 glib2 \
+            tar gzip findutils
+    else
+        echo "❌ No apt-get or dnf to install the desktop runtime with." >&2
+        exit 1
+    fi
+    # The tarball bundles libxcb-cursor; the test means nothing if the host has it too.
+    if ldconfig -p 2>/dev/null | grep -q 'libxcb-cursor\.so\.0'; then
+        echo "❌ libxcb-cursor.so.0 is installed on this host; the clean tarball test needs it absent." >&2
+        exit 1
+    fi
+}
+
+# Fail when ldd cannot resolve a library of the given ELF file.
+check_ldd() {
+    local file="$1" missing
+    missing=$(ldd "$file" 2>&1 | grep 'not found' || true)
+    if [ -n "$missing" ]; then
+        echo "❌ $file has unresolved libraries:" >&2
+        echo "$missing" >&2
+        exit 1
+    fi
+    echo "   -> ldd resolves every library of $file"
+}
+
+check_portable_tarball() {
+    local tarball work top app link_dir plugin found_plugin=0
+    tarball=$(one "ATBCmder-*-linux-${TARGET_ARCH}.tar.gz")
+    work=$(mktemp -d)
+    tar -xzf "$tarball" -C "$work"
+    top=$(basename "$tarball" .tar.gz)
+    app="$work/$top"
+
+    test -x "$app/bin/atbcmder"
+    check_run "$app/bin/atbcmder"
+    # The launcher must work through a symlink placed anywhere on PATH.
+    link_dir="${SMOKE_LINK_DIR:-/usr/local/bin}"
+    if [ ! -w "$link_dir" ]; then
+        link_dir="$work/link-bin"
+        mkdir -p "$link_dir"
+    fi
+    ln -sf "$app/bin/atbcmder" "$link_dir/atbcmder"
+    "$link_dir/atbcmder" --version | grep -q "ATBCmder"
+    "$app/ATBCmder" --version | grep -q "ATBCmder"
+    "$app/atbsys" --version
+
+    expect_marker "$app/install_source" tarball
+    test -f "$app/LICENSE"
+    test -f "$app/LICENSE-COMMERCIAL.md"
+    grep -q "glibc >=" "$app/README.txt"
+
+    check_ldd "$app/ATBCmder"
+    while IFS= read -r -d '' plugin; do
+        found_plugin=1
+        check_ldd "$plugin"
+    done < <(find "$app" -name 'libqxcb.so' -type f -print0)
+    if [ "$found_plugin" -ne 1 ]; then
+        echo "❌ Qt's xcb platform plugin (libqxcb.so) is missing from $top." >&2
+        exit 1
+    fi
+}
+
 for format in "$@"; do
     echo "=== $format ==="
     case "$format" in
@@ -76,14 +165,11 @@ for format in "$@"; do
             test -f "$work/squashfs-root/LICENSE-COMMERCIAL.md"
             ;;
         tarball)
-            tarball=$(one 'ATBCmder-*-linux-x86_64.tar.gz')
-            work=$(mktemp -d)
-            tar -xzf "$tarball" -C "$work"
-            top=$(basename "$tarball" .tar.gz)
-            check_run "$work/$top/ATBCmder"
-            expect_marker "$work/$top/install_source" tarball
-            test -f "$work/$top/LICENSE"
-            test -f "$work/$top/LICENSE-COMMERCIAL.md"
+            check_portable_tarball
+            ;;
+        tarball-clean)
+            install_bare_desktop_runtime
+            check_portable_tarball
             ;;
         *)
             echo "❌ Unknown format: $format" >&2

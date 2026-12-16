@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
+import sys
 
+import pytest
 import yaml
 
 from tests._paths import REPO_ROOT
@@ -124,3 +127,42 @@ def test_smoke_script_checks_version_licenses_install_source_and_headless_start(
                  'install_source" appimage', 'install_source" tarball'):
         assert call in text, call
     subprocess.run(["bash", "-n", str(SMOKE_SCRIPT)], check=True)
+
+
+def test_smoke_script_tests_the_tarball_in_a_clean_container():
+    text = SMOKE_SCRIPT.read_text(encoding="utf-8")
+    assert "tarball-clean)" in text
+    assert 'ATBCmder-*-linux-${TARGET_ARCH}.tar.gz' in text
+    for package in ("libegl1", "libgl1", "libfontconfig1", "libdbus-1-3", "libxkbcommon0", "libxkbcommon-x11-0",
+                    "mesa-libEGL", "mesa-libGL", "fontconfig", "dbus-libs", "libxkbcommon", "libxkbcommon-x11"):
+        assert package in text, package
+    clean = text[text.index("install_bare_desktop_runtime() {"):text.index("# Fail when ldd")]
+    for forbidden in ("libxcb-cursor0", "xcb-util-cursor", ".deb", ".rpm"):
+        assert forbidden not in clean, forbidden
+    for check in ('"$app/bin/atbcmder"', '"$link_dir/atbcmder" --version', '"$app/ATBCmder" --version',
+                  '"$app/atbsys" --version', '"$app/README.txt"', "check_ldd", "libqxcb.so", "not found"):
+        assert check in text, check
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="Linux-only: GNU tools")
+def test_smoke_script_runs_an_arm64_tarball(tmp_path):
+    build_dir = tmp_path / "build"
+    dist = build_dir / "atbcmder.dist"
+    (dist / "PySide6" / "qt-plugins" / "platforms").mkdir(parents=True)
+    (dist / "PySide6" / "qt-plugins" / "platforms" / "libqxcb.so").write_text("plugin", encoding="utf-8")
+    (dist / "ATBCmder").write_text(
+        '#!/bin/sh\ncase "$1" in --version) echo "ATBCmder 9.8.7";; --smoke-test) echo ok;; esac\n',
+        encoding="utf-8")
+    (dist / "atbsys").write_text("#!/bin/sh\necho atbsys 1.0\n", encoding="utf-8")
+    for name in ("ATBCmder", "atbsys"):
+        (dist / name).chmod(0o755)
+    env = dict(os.environ, LINUX_BUILD_DIR=str(build_dir), APP_VERSION="9.8.7", PYTHON_BIN=sys.executable,
+               TARGET_ARCH="arm64", PACKAGE_FORMATS="tarball", SMOKE_LINK_DIR=str(tmp_path / "links"))
+    subprocess.run(["bash", str(REPO_ROOT / "scripts" / "linux" / "package_all_linux.sh")], check=True, env=env,
+                   cwd=REPO_ROOT, capture_output=True)
+    (tmp_path / "links").mkdir()
+    result = subprocess.run(["bash", str(SMOKE_SCRIPT), str(build_dir / "out"), "tarball"], env=env,
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert "tarball passed" in result.stdout
+    assert (tmp_path / "links" / "atbcmder").is_symlink()

@@ -238,6 +238,10 @@ def main(argv: list[str] | None = None) -> int:
     if not dist_dir.is_dir():
         print(f"❌ Error: {dist_dir} is not a directory.", file=sys.stderr)
         return 2
+    # Look for ELF files before readelf, so an empty bundle is reported as such on any host.
+    if not any(is_elf_file(path) for path in dist_dir.rglob("*")):
+        print(f"❌ Error: no ELF files found in {dist_dir}.", file=sys.stderr)
+        return 1
     readelf = os.environ.get("READELF") or shutil.which("readelf")
     if not readelf:
         print("❌ Error: readelf is required (install binutils).", file=sys.stderr)

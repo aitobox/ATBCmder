@@ -70,7 +70,7 @@ SMOKE_SCRIPT = REPO_ROOT / "scripts" / "linux" / "smoke_test_packages.sh"
 def test_linux_release_workflow_triggers_on_tags_and_manually():
     data = _load(RELEASE_WORKFLOW)
     triggers = data.get("on") or data.get(True)
-    assert triggers["push"]["tags"] == ["v*"]
+    assert triggers["push"]["tags"] == ["v*", "[0-9]+.*"]
     assert "workflow_dispatch" in triggers
     assert "branches" not in triggers["push"]
     assert data["permissions"] == {"contents": "read"}

@@ -204,7 +204,7 @@ Release Note:
 
 ## 2.0.0 (2026-09-28)
 
-- 🎉 Étape majeure de l'architecture ATBCmder 2.0 : Marque la pleine maturité de notre architecture moderne de gestionnaire de fichiers à double panneau, associant l'efficacité au clavier de Double Commander à la fluidité et au design natif de macOS
+- 🎉 Étape majeure de l'architecture ATBCmder 2.0 : Marque la pleine maturité de notre architecture moderne de gestionnaire de fichiers à double panneau, associant l'efficacité d'un flux de travail classique au clavier à la fluidité et au design natif de macOS
 - Localisation complète et globale dans les 31 langues : Traduction native intégrale du parcours d'autorisation et du panneau flottant Drag-to-Grant dans les 31 langues prises en charge ; recompilation de tous les catalogues .mo et intégration de tests de régression multilingues
 - Accès complet au disque révolutionnaire « Drag-to-Grant » : Conçu sur un Cocoa NonactivatingPanel natif permettant de glisser l'icône directement dans les Réglages Système sans dérober le focus ; le guide s'arrime à côté des réglages avec l'option sereine « Quitter et rouvrir », sans aucun compte à rebours forcé
 - Ergonomie et flux de travail à double panneau soignés : Un double-clic sur la barre ou le séparateur central rééquilibre instantanément les panneaux à 50:50 ; la barre d'outils principale intègre la capsule d'état système avec fermeture rapide et menu contextuel clic droit personnalisable
@@ -229,7 +229,7 @@ Release Note:
 ## 1.9.7 (2026-09-23)
 
 - Prise en compte immédiate des préférences à l'exécution (Hot Reload) : Les modifications apportées sur 7 pages de paramètres (Opérations de fichiers, Éditeur, Visionneuse, Recherche rapide & Filtre, Onglets, Icônes de liste et Tri) s'appliquent désormais instantanément sans redémarrer ; ajout d'un mode de tri des dossiers (Dossiers en premier, Fichiers en premier, Mixte)
-- Sécurisation et parité de la synchronisation de répertoires : Audit approfondi de la synchronisation (Sync Dirs) pour s'aligner fidèlement sur le comportement de Double Commander ; renforcement des vérifications bidirectionnelles afin de bannir tout risque de désynchronisation asymétrique
+- Sécurisation et parité de la synchronisation de répertoires : Audit approfondi de la synchronisation (Sync Dirs) aligné sur les principes classiques à double panneau ; renforcement des vérifications bidirectionnelles afin de bannir tout risque de désynchronisation asymétrique
 - Info-bulles intelligentes pour les noms tronqués avec précision CJK : Affichage sélectif d'une info-bulle uniquement lorsque le nom de fichier est tronqué faute d'espace ; calcul précis de la largeur des caractères asiatiques (CJK) pour éliminer les erreurs d'affichage
 - Optimisation du flux de travail à double panneau : L'archivage et l'extraction par clic droit ciblent par défaut le répertoire du panneau opposé avec focus sur le bouton Démarrer ; réorganisation ergonomique du dialogue de confirmation de suppression ; restauration du curseur pointeur sur la barre d'outils centrale
 - Dossier personnel réel et accès complet au disque (FDA) en bac à sable MAS : Intégration du moteur `real_home` pour cibler le véritable dossier utilisateur et la liste des favoris sous App Sandbox ; fiabilisation de la détection de l'accès complet au disque avec fermeture automatique du dialogue ; statistiques CPU migrées vers Mach host statistics

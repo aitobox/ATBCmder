@@ -1,4 +1,4 @@
-"""Linux packaging templates: EULA, desktop entry, AppRun, nfpm recipe and the AUR PKGBUILD."""
+"""Linux packaging templates: dual-license files, desktop entry, AppRun, nfpm recipe and the AUR PKGBUILD."""
 
 from __future__ import annotations
 
@@ -13,18 +13,21 @@ from scripts.linux import render_aur_pkgbuild
 from tests._paths import REPO_ROOT
 
 LINUX_PACKAGING = REPO_ROOT / "packaging" / "linux"
-LICENSE_ID = "LicenseRef-ATBCmder-EULA"
+NFPM_LICENSE_ID = "AGPL-3.0-only OR LicenseRef-ATBCmder-Commercial"
+AUR_LICENSE_EXPR = "license=('AGPL-3.0-only' 'LicenseRef-ATBCmder-Commercial')"
 TARBALL_URL = "https://storage.aitobox.com/sd/atbcenter/ATBCmder/ATBCmder-${pkgver}-linux-x86_64.tar.gz"
 
 
-def test_eula_is_utf8_freeware_terms_from_aitobox():
-    text = (LINUX_PACKAGING / "EULA.txt").read_bytes().decode("utf-8")
-    assert text.strip()
-    assert "ATBCmder" in text
-    assert "AItoBox" in text
-    assert "freeware" in text.lower()
-    assert "redistribut" in text.lower()
-    assert "WITHOUT WARRANTY" in text
+def test_dual_license_files_exist_and_identify_agplv3_and_commercial():
+    assert not (LINUX_PACKAGING / "EULA.txt").exists()
+    agpl_text = (REPO_ROOT / "LICENSE").read_bytes().decode("utf-8")
+    assert "GNU AFFERO GENERAL PUBLIC LICENSE" in agpl_text
+    assert "Version 3, 19 November 2007" in agpl_text
+
+    commercial_text = (REPO_ROOT / "docs" / "LICENSE-COMMERCIAL.md").read_bytes().decode("utf-8")
+    assert "ATBCmder" in commercial_text
+    assert "AiToBox" in commercial_text
+    assert "LicenseRef-ATBCmder-Commercial" in commercial_text
 
 
 def test_desktop_entry_has_required_freedesktop_keys():
@@ -54,7 +57,7 @@ def test_apprun_is_executable_and_prefers_wayland_then_x11():
 def test_nfpm_recipe_declares_license_and_install_layout():
     recipe = yaml.safe_load((LINUX_PACKAGING / "nfpm.yaml").read_text(encoding="utf-8"))
     assert recipe["name"] == "atbcmder"
-    assert recipe["license"] == LICENSE_ID
+    assert recipe["license"] == NFPM_LICENSE_ID
     assert recipe["version"] == "${APP_VERSION}"
     destinations = {item["dst"]: item for item in recipe["contents"]}
     assert "/opt/atbcmder" in destinations
@@ -64,7 +67,8 @@ def test_nfpm_recipe_declares_license_and_install_layout():
     assert "/usr/share/applications/atbcmder.desktop" in destinations
     assert "/usr/share/icons/hicolor/scalable/apps/atbcmder.svg" in destinations
     assert "/usr/share/icons/hicolor/256x256/apps/atbcmder.png" in destinations
-    assert "/usr/share/licenses/atbcmder/EULA.txt" in destinations
+    assert "/usr/share/licenses/atbcmder/LICENSE" in destinations
+    assert "/usr/share/licenses/atbcmder/LICENSE-COMMERCIAL.md" in destinations
     for item in recipe["contents"]:
         if item.get("type") != "symlink" and item["src"].startswith("./") and "build/" not in item["src"]:
             assert (REPO_ROOT / item["src"]).is_file(), item["src"]
@@ -77,10 +81,11 @@ def test_aur_pkgbuild_renders_version_checksum_license_and_install_source(tmp_pa
     assert "@PKGVER@" not in text and "@SHA256@" not in text
     assert "pkgver=3.4.0" in text
     assert f"sha256sums=('{checksum}')" in text
-    assert f"license=('{LICENSE_ID}')" in text
+    assert AUR_LICENSE_EXPR in text
     assert f'source=("{TARBALL_URL}")' in text
     assert "printf 'aur\\n' > \"${pkgdir}/opt/atbcmder/install_source\"" in text
-    assert '"${pkgdir}/usr/share/licenses/${pkgname}/EULA.txt"' in text
+    assert '"${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"' in text
+    assert '"${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-COMMERCIAL.md"' in text
 
 
 def test_aur_renderer_cli_checksums_tarball_and_writes_output(tmp_path):

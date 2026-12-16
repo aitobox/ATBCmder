@@ -1,5 +1,5 @@
 """
-Disk Benchmark dialog (cm_DiskBenchmark, docs/tasks/12_disk_benchmark.md).
+Disk Benchmark dialog (cm_DiskBenchmark).
 
 Measures sequential write/read speed and random 4 KiB read/write IOPS in a chosen local
 folder. The test file lives in that folder for the length of the run and is always removed,

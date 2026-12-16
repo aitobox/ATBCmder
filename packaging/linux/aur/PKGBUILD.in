@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc="A modern, keyboard-native dual-pane file manager"
 arch=('x86_64')
 url="https://cmder.aitobox.com"
-license=('LicenseRef-ATBCmder-EULA')
+license=('AGPL-3.0-only' 'LicenseRef-ATBCmder-Commercial')
 depends=('fontconfig' 'libglvnd' 'libxkbcommon-x11' 'dbus' 'xcb-util-cursor' 'hicolor-icon-theme')
 optdepends=('udisks2: eject removable drives'
             'xdg-utils: open files with their default applications'
@@ -27,5 +27,6 @@ package() {
   install -Dm644 atbcmder.desktop "${pkgdir}/usr/share/applications/atbcmder.desktop"
   install -Dm644 atbcmder.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/atbcmder.svg"
   install -Dm644 atbcmder.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/atbcmder.png"
-  install -Dm644 EULA.txt "${pkgdir}/usr/share/licenses/${pkgname}/EULA.txt"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 LICENSE-COMMERCIAL.md "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-COMMERCIAL.md"
 }

@@ -204,7 +204,7 @@ Release Note:
 
 ## 2.0.0 (2026-09-28)
 
-- 🎉 ATBCmder 2.0 Großer Architektur-Meilenstein: Dieser Meilenstein markiert die vollständige Reife der modernen Dual-Panel-Dateimanager-Architektur, die die legendäre Tastatursteuerung von Double Commander mit nativer macOS-Leistung und modernem Design vereint
+- 🎉 ATBCmder 2.0 Großer Architektur-Meilenstein: Dieser Meilenstein markiert die vollständige Reife der modernen Dual-Panel-Dateimanager-Architektur, die bewährte Tastatur-Workflows mit nativer macOS-Leistung und modernem Design vereint
 - Vollständige Lokalisierung in allen 31 Sprachen: Vollständige muttersprachliche Übersetzung der Berechtigungsführung und des nativen Drag-to-Grant-Panels für alle 31 unterstützten Sprachen abgeschlossen; alle .mo-Kataloge neu kompiliert und automatisierte Sprachtests integriert
 - Revolutionärer Festplattenvollzugriff mit „Drag-to-Grant“: Das schwebende Cocoa-NonactivatingPanel ermöglicht das direkte Hineinziehen des App-Symbols in die Systemeinstellungen ohne Fokusverlust; der Anleitungsdialog dockt sauber an und bietet eine benutzerfreundliche „Beenden und neu öffnen“-Option ohne lästige Timer
 - Perfektionierter Dual-Panel-Workflow & Benutzerführung: Doppelklick auf die mittlere Leiste oder den Trenner setzt die Panels blitzschnell auf ein perfektes 50:50-Verhältnis zurück; die Hauptsymbolleiste enthält standardmäßig die Systemstatus-Kapsel mit Schnelltaste zum Schließen und Rechtsklick-Kontextmenü
@@ -229,7 +229,7 @@ Release Note:
 ## 1.9.7 (2026-09-23)
 
 - Sofortige Laufzeitübernahme der Einstellungen (Hot Reload): Alle Änderungen auf 7 zentralen Einstellungsseiten (Dateioperationen, Editor, Viewer, Schnellsuche & Filter, Tabs, Dateilisten-Icons und Sortierung) werden nun sofort ohne Neustart angewendet; konfigurierbarer Ordnersortiermodus hinzugefügt (Ordner zuerst, Dateien zuerst, Gemischt)
-- Sicherheit und Parität bei der Verzeichnissynchronisierung: Umfassende Sicherheitsüberprüfung von Sync Dirs zur perfekten Angleichung an Double Commander; verbesserte bidirektionale Statusprüfungen verhindern versehentliche asymmetrische Synchronisationsrisiken
+- Sicherheit und Parität bei der Verzeichnissynchronisierung: Umfassende Sicherheitsüberprüfung von Sync Dirs nach klassischen Dual-Panel-Standards; verbesserte bidirektionale Statusprüfungen verhindern versehentliche asymmetrische Synchronisationsrisiken
 - Intelligente Tooltips für gekürzte Dateinamen mit CJK-Präzision: Tooltips erscheinen jetzt nur noch bei Dateinamen, die aufgrund der Spaltenbreite mit Auslassungspunkten gekürzt werden; hochpräzise Breitenberechnung für ostasiatische Schriftzeichen (CJK) verhindert Messfehler
 - Verfeinerungen für den Dual-Panel-Workflow: Rechtsklick-Packen und -Entpacken verwendet automatisch das gegenüberliegende Panel als Zielverzeichnis mit Fokus auf der Start-Schaltfläche; Löschbestätigungsdialog für macOS optimiert; Zeigecursor auf der mittleren Symbolleiste wiederhergestellt
 - Mac App Store Sandbox Real-Home & FDA-Härtung: Implementierung von `real_home` zur korrekten Auflösung des echten Benutzerverzeichnisses und der Favoritenliste unter App Sandbox; Festplattendirektzugriff-Erkennung (FDA) korrigiert mit automatischer Dialogschließung; CPU-Statistiken auf Mach host statistics umgestellt

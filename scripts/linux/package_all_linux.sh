@@ -45,12 +45,13 @@ done
 rm -rf "$STAGE_DIR" "$OUT_DIR"
 mkdir -p "$STAGE_DIR" "$OUT_DIR"
 
-# Copy the bundle with the EULA and stamp the install source the updater reads.
+# Copy the bundle with the license files and stamp the install source the updater reads.
 stage_bundle() {
     local dest="$1" source="$2"
     mkdir -p "$dest"
     cp -a "$DIST_DIR/." "$dest/"
-    install -m 0644 "$PACKAGING/EULA.txt" "$dest/EULA.txt"
+    install -m 0644 "$PROJECT_ROOT/LICENSE" "$dest/LICENSE"
+    install -m 0644 "$PROJECT_ROOT/docs/LICENSE-COMMERCIAL.md" "$dest/LICENSE-COMMERCIAL.md"
     printf '%s\n' "$source" > "$dest/install_source"
 }
 

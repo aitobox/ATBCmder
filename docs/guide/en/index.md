@@ -9,7 +9,7 @@
   <img src="images/treeview+thumbview.png" alt="ATBCmder Dual-Panel File Manager Interface Showcase" style="width: 100%; height: auto;">
 </div>
 
-Welcome to the official documentation portal for **ATBCmder** — the fast, keyboard-first, dual-panel file manager designed specifically for macOS. ATBCmder unites the speed and command heritage of orthodox file managers (Total Commander, Double Commander, Norton Commander) with modern macOS design, native system integration, and advanced power tools.
+Welcome to the official documentation portal for **ATBCmder** — the fast, keyboard-first, dual-panel file manager designed specifically for macOS. ATBCmder unites the speed and command heritage of orthodox dual-panel file managers with modern macOS design, native system integration, and advanced power tools.
 
 ---
 
@@ -131,7 +131,7 @@ If you are coming from Finder or standard desktop operating systems, orthodox fi
 
 ---
 
-### ⚡ Track B: Migrating from Total Commander / Double Commander?
+### ⚡ Track B: Migrating from Classic Dual-Panel File Managers?
 *All the power and keyboard reflexes you know, natively engineered for macOS.*
 
 ATBCmder was created to bring the authentic Commander experience to modern macOS without running clunky X11, wine wrappers, or unmaintained legacy ports:

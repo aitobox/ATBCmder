@@ -204,7 +204,7 @@ Release Note:
 
 ## 2.0.0 (2026-09-28)
 
-- 🎉 Hito arquitectónico mayor de ATBCmder 2.0: Marca la madurez definitiva de la moderna arquitectura del administrador de archivos de doble panel, fusionando el legendario flujo de trabajo por teclado de Double Commander con el rendimiento y diseño nativo de macOS
+- 🎉 Hito arquitectónico mayor de ATBCmder 2.0: Marca la madurez definitiva de la moderna arquitectura del administrador de archivos de doble panel, fusionando un flujo de trabajo clásico centrado en el teclado con el rendimiento y diseño nativo de macOS
 - Localización global completa en los 31 idiomas: Traducción nativa exhaustiva del proceso de permisos y del panel flotante Drag-to-Grant en todos los 31 idiomas admitidos; recompilación de catálogos binarios .mo e incorporación de pruebas de regresión multilingües
 - Concesión revolucionaria de acceso total al disco «Drag-to-Grant»: Panel Cocoa NonactivatingPanel que permite arrastrar el icono directamente a Ajustes del Sistema sin alterar el foco; el asistente se acopla junto a los ajustes ofreciendo «Salir y volver a abrir», sin temporizadores forzados
 - Perfeccionamiento del flujo de doble panel e interacción: El doble clic en el divisor o barra central iguala al instante los paneles a un ratio equilibrado de 50:50; la barra de herramientas principal integra la cápsula de monitorización del sistema con cierre rápido y menú contextual
@@ -229,7 +229,7 @@ Release Note:
 ## 1.9.7 (2026-09-23)
 
 - Aplicación inmediata de preferencias en tiempo de ejecución (Hot Reload): Todas las configuraciones en 7 páginas principales (Operaciones de archivos, Editor, Visor, Búsqueda rápida y filtro, Pestañas, Iconos y Ordenación) ahora surten efecto al instante sin reiniciar la aplicación; se agregó el modo de ordenación de carpetas (Carpetas primero, Archivos primero, Mezclado)
-- Seguridad y paridad en la sincronización de directorios: Auditoría integral de la sincronización de directorios (Sync Dirs) alineando la experiencia con el clásico Double Commander; comprobaciones de estado bidireccionales reforzadas para evitar riesgos de sincronización asimétrica
+- Seguridad y paridad en la sincronización de directorios: Auditoría integral de la sincronización de directorios (Sync Dirs) alineada con la semántica clásica de doble panel; comprobaciones de estado bidireccionales reforzadas para evitar riesgos de sincronización asimétrica
 - Información sobre herramientas inteligente para nombres truncados con precisión CJK: Las notas flotantes ahora se muestran exclusivamente cuando el nombre se recorta con puntos suspensivos por falta de espacio; cálculo exacto del ancho de caracteres CJK para evitar errores de detección
 - Perfeccionamiento del flujo de trabajo de doble panel: La compresión y extracción mediante clic derecho establece por defecto el panel opuesto como destino con foco en el botón Iniciar; optimización del diálogo de confirmación de eliminación; restitución del cursor de mano en la barra de herramientas central
 - Directorio de inicio real y acceso total al disco (FDA) en el sandbox de MAS: Implementación del mecanismo `real_home` para resolver con precisión la carpeta de usuario y los favoritos bajo App Sandbox; corrección de la detección de Acceso total al disco (FDA) con cierre automático tras autorización; métricas de CPU adaptadas con Mach host statistics

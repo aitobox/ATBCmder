@@ -357,7 +357,7 @@ Setting this up takes **less than 3 minutes**, and you only ever have to do it o
 5. **Create your Desktop Credentials**:
    - Return to **APIs & Services ➔ Credentials**.
    - Click **+ Create Credentials** at the top of the screen and choose **OAuth client ID**.
-   - In the **Application type** dropdown, select **Desktop app** (桌面应用).
+   - In the **Application type** dropdown, select **Desktop app**.
    - In the **Name** field, enter `ATBCmder Desktop` (or any friendly name).
    - Click **Create**.
 6. **Copy Your Keys**:
@@ -366,16 +366,16 @@ Setting this up takes **less than 3 minutes**, and you only ever have to do it o
 
 ---
 
-#### Custom Branding: Understanding "Access Granted To" (访问权限授予对象)
+#### Custom Branding: Understanding "Access Granted To"
 
 When you view connected third-party applications in your Google Account security center ([myaccount.google.com/connections](https://myaccount.google.com/connections)), Google displays an App Details card for ATBCmder:
 
 - **App Name**: `ATBCmder`
-- **Access granted to (访问权限授予对象)**: e.g., `aitobox.com` or `oplist.org`
-- **Homepage (首页)**: `https://cmder.aitobox.com`
+- **Access granted to**: e.g., `aitobox.com` or `oplist.org`
+- **Homepage**: `https://cmder.aitobox.com`
 
 ##### Why Does Google Show a Specific Organization Name?
-The **"Access granted to" (访问权限授予对象)** line is automatically determined by Google based on the **Google Cloud Organization** (or Google Workspace account) that owns the GCP project where your OAuth Client ID was created:
+The **"Access granted to"** line is automatically determined by Google based on the **Google Cloud Organization** (or Google Workspace account) that owns the GCP project where your OAuth Client ID was created:
 
 - If your Client ID was created in a Google Cloud project under a third-party organization (such as `oplist.org`), Google will show that organization's domain to notify the user who owns the API client.
 - If the project was created under a personal Google account, Google displays your developer contact identity.
@@ -414,8 +414,8 @@ Now that you have your keys, connecting ATBCmder takes just a few clicks:
 4. Click the **Authorize** (or **Re-authorize...**) button.
    - ATBCmder will automatically open your default web browser to Google's official sign-in page.
    - **Important Security Warning Prompt (Normal & Expected)**:  
-     Because you created a private developer client ID in your own Google Cloud project rather than downloading a commercial marketplace application, Google will display a security warning screen stating *"Google hasn't verified this app"* (Google 尚未验证此应用 / 存在安全风险).  
-     **This is completely normal and safe.** In your browser, simply expand the options (click **Advanced** / **高级**), and click **"Go to app (unsafe)" / "Continue anyway"** (仍然继续 / 转到应用) to proceed with authorization.
+     Because you created a private developer client ID in your own Google Cloud project rather than downloading a commercial marketplace application, Google will display a security warning screen stating *"Google hasn't verified this app"*.  
+     **This is completely normal and safe.** In your browser, simply expand the options (click **Advanced**), and click **"Go to app (unsafe)" / "Continue anyway"** to proceed with authorization.
    - Select your Google account and review the requested permissions (Read/Write access to Google Drive).
    - Click **Continue / Allow**.
    - Once approved, the browser will confirm success. Return to ATBCmder, and you will see:  
@@ -423,7 +423,7 @@ Now that you have your keys, connecting ATBCmder takes just a few clicks:
 
 > [!NOTE]
 > **Why Does Google Show a Security Risk / Unverified App Warning?**  
-> When the browser pops up Google's official authorization page, Google displays a prompt warning that the application has not been verified. This is completely standard for self-created OAuth credentials. Since you created the credentials yourself in your own Google Cloud Console and only you hold the keys, your account and files remain 100% secure and private. In the browser, expand the options (click **Advanced** / 高级) and click **"Go to app (unsafe)" / "Continue anyway"** (仍然继续) to proceed to the next authorization step.
+> When the browser pops up Google's official authorization page, Google displays a prompt warning that the application has not been verified. This is completely standard for self-created OAuth credentials. Since you created the credentials yourself in your own Google Cloud Console and only you hold the keys, your account and files remain 100% secure and private. In the browser, expand the options (click **Advanced**) and click **"Go to app (unsafe)" / "Continue anyway"** to proceed to the next authorization step.
 
 5. Click **💾 Save** to bookmark this connection, then click **🔗 Connect** (or double-click the connection in the left list).
 6. A new panel tab immediately opens pointing to:
@@ -528,7 +528,7 @@ Next, click the **Permissions** tab at the top of your app settings page.
    - `files.content.read`: View content of your Dropbox files and folders (downloading and viewing files).
 
 > [!NOTE]
-> **Why is `files.metadata.read` Greyed Out (不可勾选)?**  
+> **Why is `files.metadata.read` Greyed Out?**  
 > In the screenshot above, you will notice that `files.metadata.read` (View information about your Dropbox files and folders) has a light grey checkmark inside its box and cannot be manually clicked or toggled.  
 > **This is completely normal and expected!**  
 > In Dropbox's permission hierarchy, write permissions (`files.metadata.write` and `files.content.write`) strictly require read access. Whenever you check `files.metadata.write` or `files.content.read/write`, Dropbox **automatically enables `files.metadata.read` for you** and locks it in the checked state so it cannot be accidentally unchecked. The permission is already active!
@@ -555,7 +555,7 @@ Now that your Dropbox App is properly configured, adding it to ATBCmder takes ju
    - *(Optional tip: You can also click the helper link `Create app in Dropbox App Console` directly below the secret field to jump to the developer console at any time).*
 4. Click the **Log in with Browser...** (or **Authorize**) button.
    - ATBCmder will automatically open your default web browser to the official Dropbox consent page.
-   - Review the requested permissions and click **Allow** (允许).
+   - Review the requested permissions and click **Allow**.
    - Once approved, your browser will confirm the success. Return to ATBCmder, and the status indicator will update to:  
      `✓ Authorized (your_account@email.com)`!
 5. Click **💾 Save** to bookmark the connection, then click **🔗 Connect** (or double-click the connection in the left-hand list).

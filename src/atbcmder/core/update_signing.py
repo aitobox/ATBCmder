@@ -4,7 +4,7 @@ Release builds sign each Linux package with ``scripts/linux/sign_artifacts.py``.
 covers a message that binds the artifact's exact file name and its SHA-256 digest, so a valid
 older package cannot be renamed on the CDN to pose as a newer version.
 
-``LINUX_UPDATE_PUBLIC_KEY_HEX`` is empty until the release key is generated (see BUILD.md). While
+``LINUX_UPDATE_PUBLIC_KEY_HEX`` is empty until the release key is generated (see docs/build.md). While
 it is empty no signature verifies, and the Linux updater only tells the user about new versions.
 """
 from __future__ import annotations

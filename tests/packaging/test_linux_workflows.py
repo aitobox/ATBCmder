@@ -113,9 +113,10 @@ def test_linux_release_smoke_tests_every_distribution():
     assert run["env"]["QT_QPA_PLATFORM"] == "offscreen"
 
 
-def test_smoke_script_checks_version_eula_install_source_and_headless_start():
+def test_smoke_script_checks_version_licenses_install_source_and_headless_start():
     text = SMOKE_SCRIPT.read_text(encoding="utf-8")
-    for needle in ("--version", "--smoke-test", "/usr/share/licenses/atbcmder/EULA.txt", "install_source",
+    for needle in ("--version", "--smoke-test", "/usr/share/licenses/atbcmder/LICENSE",
+                   "/usr/share/licenses/atbcmder/LICENSE-COMMERCIAL.md", "install_source",
                    "apt-get install -y", "dnf install -y", "zypper --non-interactive install --allow-unsigned-rpm",
                    "--appimage-extract-and-run", "export QT_QPA_PLATFORM=offscreen"):
         assert needle in text, needle

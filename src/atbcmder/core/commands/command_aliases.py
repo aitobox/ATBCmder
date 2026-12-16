@@ -1,16 +1,13 @@
 """
-Command aliases and won't-port decisions for the former stub commands (Epic #318).
+Command aliases and retirement decisions for legacy placeholder command IDs.
 
-Only 21 of the 238 stub IDs were real Double Commander commands. The rest were
-placeholder names with no DC behaviour to port. Each one now has one of three outcomes:
+Each legacy placeholder ID now has one of three outcomes:
 
 * an alias in :data:`COMMAND_ALIASES` (or :data:`OPTIONS_PAGE_ALIASES`) that runs an
   existing implemented command,
 * an implementation (a ``cmd_*`` method on ``MainWindow``), or
-* "won't port": the ID is listed in :data:`WONT_PORT` with the reason and is no longer
+* retired: the ID is listed in :data:`WONT_PORT` with the reason and is no longer
   registered.
-
-``docs/tasks/31_stub_command_triage.md`` lists every decision.
 """
 
 from __future__ import annotations
@@ -116,16 +113,16 @@ OPTIONS_PAGE_ALIASES: dict[str, str | None] = {
     "cm_OptionsIgnoreList": "Ignore List",
 }
 
-_NOT_DC = "Not a Double Commander command and no defined behaviour to port."
-_EDITOR = "Internal-editor command in DC (feditor.pas); the editor and the Edit menu handle it."
+_NOT_DC = "Placeholder command ID with no active behaviour."
+_EDITOR = "Internal-editor action handled by the built-in editor and the Edit menu."
 _PROGRESS = "Running operations are paused or cancelled from their progress dialog or the Operations viewer."
-_FILTER = "Not a Double Commander command; the quick filter (cm_QuickFilter) covers filtering."
-_HOTLIST_EDITOR = "Directory Hotlist editor action in DC, not a main-window command."
+_FILTER = "Placeholder filter command; the quick filter (cm_QuickFilter) covers filtering."
+_HOTLIST_EDITOR = "Directory Hotlist editor action, not a main-window command."
 _DEV = "Developer-only placeholder with no user-facing behaviour."
-_NO_PLUGIN_HOST = "Not a Double Commander command; the port has no plugin host (see cm_ConfigPlugins)."
+_NO_PLUGIN_HOST = "Legacy placeholder; ATBCmder has no plugin host (see cm_ConfigPlugins)."
 _PLUGINS = (
-    "ATBCmder has no plugin host (#352): DC's WCX/WDX/WFX/WLX plugins are native libraries for DC's "
-    "plugin API, and archives, network file systems and viewers are built in. See docs/tasks/06."
+    "ATBCmder has no plugin host: legacy native WCX/WDX/WFX/WLX plugin APIs are not supported, "
+    "and archives, network file systems and viewers are built in."
 )
 
 # Former stub IDs that are no longer registered, with the reason.

@@ -5,7 +5,7 @@
 #   formats: deb, rpm-dnf, rpm-zypper, appimage, tarball
 #
 # For each format: install or unpack it, check "--version", the install_source marker and
-# the EULA, then run the headless bundle self-check (--smoke-test) with the offscreen platform.
+# the license files, then run the headless bundle self-check (--smoke-test) with the offscreen platform.
 
 set -euo pipefail
 
@@ -42,7 +42,8 @@ check_run() {
 check_system_install() {
     local expected="$1"
     check_run atbcmder
-    test -f /usr/share/licenses/atbcmder/EULA.txt
+    test -f /usr/share/licenses/atbcmder/LICENSE
+    test -f /usr/share/licenses/atbcmder/LICENSE-COMMERCIAL.md
     test -f /usr/share/applications/atbcmder.desktop
     expect_marker /opt/atbcmder/install_source "$expected"
 }
@@ -71,7 +72,8 @@ for format in "$@"; do
             work=$(mktemp -d)
             (cd "$work" && "$appimage" --appimage-extract >/dev/null)
             expect_marker "$work/squashfs-root/install_source" appimage
-            test -f "$work/squashfs-root/EULA.txt"
+            test -f "$work/squashfs-root/LICENSE"
+            test -f "$work/squashfs-root/LICENSE-COMMERCIAL.md"
             ;;
         tarball)
             tarball=$(one 'ATBCmder-*-linux-x86_64.tar.gz')
@@ -80,7 +82,8 @@ for format in "$@"; do
             top=$(basename "$tarball" .tar.gz)
             check_run "$work/$top/ATBCmder"
             expect_marker "$work/$top/install_source" tarball
-            test -f "$work/$top/EULA.txt"
+            test -f "$work/$top/LICENSE"
+            test -f "$work/$top/LICENSE-COMMERCIAL.md"
             ;;
         *)
             echo "❌ Unknown format: $format" >&2

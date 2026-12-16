@@ -48,7 +48,7 @@ def test_nuitka_build_pins_version_and_bundles_linux_qt_plugins_and_data():
                    "imageformats", "iconengines", "tls"):
         assert family in text, family
     for data in ("src/atbcmder/resources=atbcmder/resources", "src/atbcmder/locale=atbcmder/locale",
-                 "resource=resource", "packaging/linux/EULA.txt=EULA.txt"):
+                 "resource=resource", "LICENSE=LICENSE", "docs/LICENSE-COMMERCIAL.md=LICENSE-COMMERCIAL.md"):
         assert data in text, data
     for module in ("objc", "AppKit", "Foundation", "Cocoa", "CoreServices", "FSEvents", "Quartz", "xattr",
                    "pytest", "hypothesis"):
@@ -98,7 +98,8 @@ cat "$appdir/install_source" > "$out"
     with tarfile.open(tarball) as archive:
         top = "ATBCmder-9.8.7-linux-x86_64"
         names = set(archive.getnames())
-        for member in ("ATBCmder", "atbsys", "EULA.txt", "atbcmder.desktop", "atbcmder.svg", "atbcmder.png"):
+        for member in ("ATBCmder", "atbsys", "LICENSE", "LICENSE-COMMERCIAL.md", "atbcmder.desktop",
+                       "atbcmder.svg", "atbcmder.png"):
             assert f"{top}/{member}" in names, member
         marker = archive.extractfile(f"{top}/install_source")
         assert marker is not None and marker.read() == b"tarball\n"

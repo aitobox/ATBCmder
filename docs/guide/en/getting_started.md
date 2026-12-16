@@ -346,7 +346,7 @@ For frequent daily switching, open **Preferences ➔ General** (`Cmd+,`), enable
 
 ## 6. Safety & System Alerts: macOS Function (Fn) Key Setup
 
-If you have used Total Commander, Double Commander, or Norton Commander on a PC keyboard, your fingers are trained to use the top-row Function keys (`F3` View, `F4` Edit, `F5` Copy, `F6` Move, `F7` MkDir, `F8` Delete).
+If you are used to classic orthodox dual-panel file managers on a PC keyboard, your fingers are trained to use the top-row Function keys (`F3` View, `F4` Edit, `F5` Copy, `F6` Move, `F7` MkDir, `F8` Delete).
 
 However, Apple keyboards handle the function row differently out of the box.
 

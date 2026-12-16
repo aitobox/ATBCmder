@@ -89,7 +89,8 @@ PYTHONPATH=src "$PY" -m nuitka \
     --include-data-dir=src/atbcmder/resources=atbcmder/resources \
     --include-data-dir=src/atbcmder/locale=atbcmder/locale \
     --include-data-dir=resource=resource \
-    --include-data-files=packaging/linux/EULA.txt=EULA.txt \
+    --include-data-files=LICENSE=LICENSE \
+    --include-data-files=docs/LICENSE-COMMERCIAL.md=LICENSE-COMMERCIAL.md \
     "${EXTRA_ARGS[@]}" \
     --nofollow-import-to=objc \
     --nofollow-import-to=AppKit \

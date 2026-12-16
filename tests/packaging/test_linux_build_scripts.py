@@ -45,7 +45,8 @@ def test_atbsys_build_is_static_trimmed_linux_amd64():
 def test_nuitka_build_pins_version_and_bundles_linux_qt_plugins_and_data():
     text = (LINUX_SCRIPTS / "build_nuitka_linux.sh").read_text(encoding="utf-8")
     assert 'NUITKA_VERSION="4.2.2"' in text
-    assert "--standalone" in text and "--enable-plugin=pyside6" in text
+    assert "--standalone" in text and "--lto=no" in text and "--enable-plugin=pyside6" in text
+    assert "--low-memory" in text
     assert "--output-filename=ATBCmder" in text
     for family in ("platforms", "platforminputcontexts", "wayland-shell-integration", "xcbglintegrations",
                    "imageformats", "iconengines", "tls"):
@@ -54,8 +55,12 @@ def test_nuitka_build_pins_version_and_bundles_linux_qt_plugins_and_data():
                  "resource=resource", "LICENSE=LICENSE", "docs/LICENSE-COMMERCIAL.md=LICENSE-COMMERCIAL.md"):
         assert data in text, data
     for module in ("objc", "AppKit", "Foundation", "Cocoa", "CoreServices", "FSEvents", "Quartz", "xattr",
-                   "pytest", "hypothesis"):
+                   "pytest", "hypothesis", "dropbox"):
         assert f"--nofollow-import-to={module}" in text, module
+    assert "--include-package=dropbox" not in text
+    for pkg in ("requests", "urllib3", "stone"):
+        assert f"--include-package={pkg}" in text, pkg
+    assert "$DIST_DIR/dropbox" in text
     assert "--include-package=AppKit" not in text
     assert 'install -m 0755 "$ATBSYS_BIN" "$DIST_DIR/atbsys"' in text
     assert 'scripts/linux/bundle_portable_libs.sh" "$DIST_DIR"' in text

@@ -147,6 +147,8 @@ def test_linux_release_builds_the_arm64_tarball_on_debian_11():
     assert positions == sorted(positions)
     atbsys = next(step for step in job["steps"] if "build_atbsys_linux.sh" in str(step.get("run", "")))
     assert atbsys["env"] == {"GOARCH": "arm64"}
+    nuitka_step = next(step for step in job["steps"] if "build_nuitka_linux.sh" in str(step.get("run", "")))
+    assert nuitka_step["env"] == {"NUITKA_JOBS": "2", "NUITKA_LOW_MEMORY": "1"}
     package = next(step for step in job["steps"] if "package_all_linux.sh" in str(step.get("run", "")))
     assert package["env"] == {"TARGET_ARCH": "arm64", "PACKAGE_FORMATS": "tarball"}
     assert "sign_artifacts.py build/linux/out" in text

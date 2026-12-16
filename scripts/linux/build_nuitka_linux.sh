@@ -9,6 +9,7 @@
 #
 # Env: PYTHON_BIN (default python3), LINUX_BUILD_DIR (default build/linux),
 #      BUILD_WEBENGINE=1 to keep QtWebEngine, NUITKA_JOBS for parallel compiler jobs,
+#      NUITKA_LOW_MEMORY=1 to reduce C compiler memory usage,
 #      SKIP_BUNDLE_PORTABLE_LIBS=1 to skip copying the XCB glue libraries into the bundle.
 
 set -euo pipefail
@@ -46,6 +47,9 @@ fi
 if [ -n "${NUITKA_JOBS:-}" ]; then
     EXTRA_ARGS+=( "--jobs=$NUITKA_JOBS" )
 fi
+if [ "${NUITKA_LOW_MEMORY:-0}" = "1" ]; then
+    EXTRA_ARGS+=( "--low-memory" )
+fi
 
 mkdir -p "$BUILD_DIR"
 rm -rf "$BUILD_DIR/run_atbcmder.dist" "$DIST_DIR"
@@ -63,6 +67,7 @@ fi
 echo "🔨 Building ATBCmder with Nuitka $NUITKA_VERSION..."
 PYTHONPATH=src "$PY" -m nuitka \
     --standalone \
+    --lto=no \
     --output-filename=ATBCmder \
     --linux-icon="$ICON_PATH" \
     --enable-plugin=pyside6 \
@@ -75,7 +80,9 @@ PYTHONPATH=src "$PY" -m nuitka \
     --include-package=fsspec \
     --include-package=paramiko \
     --include-package=webdav3 \
-    --include-package=dropbox \
+    --include-package=requests \
+    --include-package=urllib3 \
+    --include-package=six \
     --include-package=stone \
     --include-package=googleapiclient \
     --include-package=google.auth \
@@ -128,6 +135,7 @@ PYTHONPATH=src "$PY" -m nuitka \
     --nofollow-import-to=smbclient \
     --nofollow-import-to=smbprotocol \
     --nofollow-import-to=spnego \
+    --nofollow-import-to=dropbox \
     --output-dir="$BUILD_DIR" \
     --assume-yes-for-downloads \
     "$ENTRY_POINT"
@@ -140,6 +148,19 @@ fi
 
 # The bridge lives next to the executable, where bridge_installer looks first.
 install -m 0755 "$ATBSYS_BIN" "$DIST_DIR/atbsys"
+
+# Ship the pure-Python dropbox SDK directly in the bundle directory (on sys.path) instead of
+# compiling its multi-megabyte generated Stone schemas to C, which OOMs GCC on Linux CI runners.
+"$PY" - "$DIST_DIR/dropbox" <<'PY'
+import dropbox, pathlib, shutil, sys
+src = pathlib.Path(dropbox.__file__).resolve().parent
+dst = pathlib.Path(sys.argv[1])
+if dst.exists():
+    shutil.rmtree(dst)
+shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+assert (dst / "__init__.py").is_file() and (dst / "files.py").is_file(), f"incomplete dropbox copy in {dst}"
+print(f"   -> Copied pure-Python dropbox SDK into {dst}")
+PY
 
 # Portable tarballs must start on distributions without libxcb-cursor0 and friends.
 if [ "${SKIP_BUNDLE_PORTABLE_LIBS:-0}" = "1" ]; then

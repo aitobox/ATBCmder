@@ -160,6 +160,9 @@ jobs:
         run: bash scripts/linux/build_atbsys_linux.sh
 
       - name: Build Nuitka bundle
+        env:
+          NUITKA_JOBS: '2'
+          NUITKA_LOW_MEMORY: '1'
         run: bash scripts/linux/build_nuitka_linux.sh
 
       - name: Prune bundle

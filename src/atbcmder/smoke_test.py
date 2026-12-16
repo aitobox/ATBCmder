@@ -63,6 +63,8 @@ CRITICAL_CHECKS: list[ModuleCheck] = [
     ModuleCheck("paramiko", "SSHClient", "paramiko SFTP library"),
     ModuleCheck("fsspec", None, "fsspec file system spec library"),
     ModuleCheck("webdav3.client", "Client", "webdavclient3 WebDAV library"),
+    ModuleCheck("dropbox", "Dropbox", "Dropbox SDK"),
+    ModuleCheck("dropbox.files", "FileMetadata", "Dropbox Files SDK"),
     ModuleCheck("atbcmder.vfs.vfs_manager", "WebDAVFileSystem", "WebDAV file operations backend"),
     ModuleCheck("pypinyin", "lazy_pinyin", "pypinyin Chinese Pinyin library"),
     ModuleCheck("psutil", "Process", "psutil system monitoring library"),

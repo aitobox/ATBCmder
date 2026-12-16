@@ -5,7 +5,7 @@
 
 > **Two panels. Zero clicks.**
 >
-> **Platform Support**: macOS 12.0+ (Apple Silicon `arm64` & Intel `x86_64`); Linux `x86_64` (glibc 2.28+, Wayland / X11)
+> **Platform Support**: macOS 12.0+ (Apple Silicon `arm64` & Intel `x86_64`); Linux `x86_64` (glibc 2.28+) & `arm64` (glibc 2.31+), Wayland / X11
 
 A modern, keyboard-native dual-panel file manager engineered for macOS and Linux power users. Fusing classic orthodox hotkey workflows with lightning-fast semantic filtering, integrated viewers/editors, virtual file systems, and native system tools.
 
@@ -60,23 +60,25 @@ For full build instructions — including local development setup, version manag
 
 Pre-built binaries for macOS and Linux are available at <https://storage.aitobox.com/@s/atbcenter/ATBCmder>, with macOS Pro licensing and App Store distribution available via [cmder.aitobox.com](https://cmder.aitobox.com).
 
-### Linux Packages (`x86_64`)
+### Linux Packages (`x86_64` & `arm64`)
 
-| Format | Target Distributions | Update Mechanism |
-|---|---|---|
-| `ATBCmder-<ver>-x86_64.AppImage` | Any distribution (`chmod +x` and run) | In-app updater (Ed25519 signature verified) |
-| `ATBCmder-<ver>-linux-x86_64.tar.gz` | Any distribution (extract and run `ATBCmder`) | In-app updater (Ed25519 signature verified) |
-| `atbcmder_<ver>_amd64.deb` | Debian / Ubuntu | System package manager |
-| `atbcmder-<ver>-1.x86_64.rpm` | Fedora / openSUSE | System package manager |
-| AUR `atbcmder-bin` | Arch Linux | AUR helper (`yay`, `paru`, etc.) |
+| Format | Architecture & Requirements | Target Distributions | Update Mechanism |
+|---|---|---|---|
+| `ATBCmder-<ver>-linux-x86_64.tar.gz` | `x86_64` (`glibc >= 2.28`, `GLIBCXX >= 3.4.25`) | Any distribution (extract and run `bin/atbcmder`) | In-app updater (Ed25519 signature verified) |
+| `ATBCmder-<ver>-linux-arm64.tar.gz` | `arm64` (`glibc >= 2.31`, `GLIBCXX >= 3.4.28`) | Any ARM64 distribution (extract and run `bin/atbcmder`) | In-app updater (Ed25519 signature verified) |
+| `ATBCmder-<ver>-x86_64.AppImage` | `x86_64` (`glibc >= 2.28`) | Any distribution (`chmod +x` and run) | In-app updater (Ed25519 signature verified) |
+| `atbcmder_<ver>_amd64.deb` | `x86_64` (`glibc >= 2.28`) | Debian / Ubuntu | System package manager |
+| `atbcmder-<ver>-1.x86_64.rpm` | `x86_64` (`glibc >= 2.28`) | Fedora / openSUSE | System package manager |
+| AUR `atbcmder-bin` | `x86_64` | Arch Linux | AUR helper (`yay`, `paru`, etc.) |
 
-See [Linux Build, Packaging & Signing](docs/build.md#8-linux-build-packaging--signing) for container build, Ed25519 update signing, and packaging details.
+See the **[Linux Installation & Usage Guide](docs/linux.md)** for full system requirements and per-package instructions, or [Linux Build, Packaging & Signing](docs/build.md#8-linux-build-packaging--signing) for building from source.
 
 ---
 
 ## Documentation
 
 - **User Guide**: [docs/guide/en/index.md](docs/guide/en/index.md)
+- **Linux Installation & Usage Guide**: [docs/linux.md](docs/linux.md)
 - **Build & Release Guide**: [docs/build.md](docs/build.md)
 - **Contributing & CLA**: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
 - **Commercial Licensing**: [docs/LICENSE-COMMERCIAL.md](docs/LICENSE-COMMERCIAL.md)

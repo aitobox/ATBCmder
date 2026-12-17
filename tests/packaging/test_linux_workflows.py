@@ -285,3 +285,21 @@ def test_manual_linux_package_workflow_is_dispatch_only_and_matches_release_pins
         "build-x86_64", "build-arm64", "smoke-test-x86_64",
         "smoke-test-tarball-x86_64", "smoke-test-tarball-arm64",
     ]
+
+
+@pytest.mark.parametrize(("workflow_path", "job_name"), [
+    (RELEASE_WORKFLOW, "smoke-test"),
+    (PACKAGE_WORKFLOW, "smoke-test-x86_64"),
+])
+def test_opensuse_smoke_test_installs_tar_and_gzip_before_checkout(workflow_path, job_name):
+    steps = _load(workflow_path)["jobs"][job_name]["steps"]
+    prereq_idx = next(
+        idx for idx, step in enumerate(steps)
+        if "zypper --non-interactive install --no-recommends tar gzip" in str(step.get("run", ""))
+    )
+    checkout_idx = next(
+        idx for idx, step in enumerate(steps)
+        if str(step.get("uses", "")).startswith("actions/checkout")
+    )
+    assert prereq_idx < checkout_idx
+    assert steps[prereq_idx]["shell"] == "sh"

@@ -197,6 +197,11 @@ def _get_user_config_dirs() -> list[Path]:
     return result
 
 
+def _is_xdist_worker() -> bool:
+    """Return True when running inside a pytest-xdist worker process."""
+    return bool(os.environ.get("PYTEST_XDIST_WORKER"))
+
+
 def _backup_user_configs() -> None:
     """Back up all existing configuration files before any tests run."""
     global _DISK_BACKUP_DIR
@@ -267,19 +272,22 @@ def _restore_user_configs() -> None:
                 pass
 
 
-# Snapshot immediately on module load
-_backup_user_configs()
-atexit.register(_restore_user_configs)
+# Snapshot immediately on module load (controller / serial runs only; xdist workers stay isolated via tmp_path)
+if not _is_xdist_worker():
+    _backup_user_configs()
+    atexit.register(_restore_user_configs)
 
 
 def pytest_sessionstart(session):
     """Ensure user configs are backed up at session start."""
-    _backup_user_configs()
+    if not _is_xdist_worker():
+        _backup_user_configs()
 
 
 def pytest_sessionfinish(session, exitstatus):
     """Restore all user configs to their pre-test state when session finishes."""
-    _restore_user_configs()
+    if not _is_xdist_worker():
+        _restore_user_configs()
     # Restore original module-level config paths and reset singletons
     cfg_mod._CONFIG_DIR = _ORIG_CFG_DIR
     cfg_mod._CONFIG_FILE = _ORIG_CFG_FILE
@@ -347,7 +355,8 @@ def _isolate_config_global(tmp_path, monkeypatch):
         pass
 
     # Safety check: restore user config files immediately if any test managed to alter them
-    _restore_user_configs()
+    if not _is_xdist_worker():
+        _restore_user_configs()
 
 
 class _InMemoryKeyring:
@@ -368,14 +377,21 @@ class _InMemoryKeyring:
 
 @pytest.fixture(autouse=True)
 def _isolate_llm_keyring(monkeypatch):
-    """Keep LLM API keys (stored in the keyring) inside a per-test in-memory store."""
+    """Keep all OS keyring calls (LLM keys, VFS passwords, cloud tokens) in a per-test in-memory store."""
+    import keyring
     from atbcmder.core import llm_config
+    from atbcmder.vfs.cloud_auth import CloudAuthManager
 
     fake = _InMemoryKeyring()
+    monkeypatch.setattr(keyring, "get_password", fake.get_password)
+    monkeypatch.setattr(keyring, "set_password", fake.set_password)
+    monkeypatch.setattr(keyring, "delete_password", fake.delete_password)
     monkeypatch.setattr(llm_config, "_keyring", lambda: fake)
     llm_config.LlmConfig._reset_instance()
+    CloudAuthManager.reset_cache()
     yield fake
     llm_config.LlmConfig._reset_instance()
+    CloudAuthManager.reset_cache()
 
 
 @pytest.fixture(autouse=True)

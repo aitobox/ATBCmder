@@ -21,6 +21,20 @@ def test_test_extras_include_timeout_and_cov() -> None:
     extras = _pyproject()["project"]["optional-dependencies"]["test"]
     assert any(dep.startswith("pytest-timeout") for dep in extras)
     assert any(dep.startswith("pytest-cov") for dep in extras)
+    assert any(dep.startswith("pytest-xdist") for dep in extras)
+
+
+def test_ci_test_workflows_use_pytest_xdist_loadscope() -> None:
+    for rel in (
+        ".github/workflows/test.yml",
+        ".github/workflows/test-linux.yml",
+        ".github/workflows/testx86.yml",
+    ):
+        data = yaml.safe_load((REPO_ROOT / rel).read_text(encoding="utf-8"))
+        run_step = next(s for s in data["jobs"]["test"]["steps"] if s.get("name") == "Run pytest")
+        cmd = run_step["run"]
+        assert "-n auto" in cmd, f"{rel} missing -n auto"
+        assert "--dist loadscope" in cmd, f"{rel} missing --dist loadscope"
 
 
 def test_pytest_has_per_test_timeout() -> None:

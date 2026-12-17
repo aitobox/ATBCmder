@@ -60,3 +60,39 @@ def test_all_build_scripts_include_atbcmder_package():
         )
 
 
+def test_macos_build_scripts_lto_and_safe_exclusions() -> None:
+    """Verify macOS Nuitka scripts default LTO off, exclude unused heavy modules, and never exclude unittest."""
+    scripts = (
+        "scripts/ci/build_target.sh",
+        "scripts/build_app_nuitka.sh",
+        "scripts/build_app_dmg.sh",
+        "scripts/build_app_nuitka_for_store.sh",
+    )
+    expected_flags = (
+        '--lto="${NUITKA_LTO:-no}"',
+        "--nofollow-import-to=PySide6.QtQml",
+        "--nofollow-import-to=PySide6.QtQuick",
+        "--nofollow-import-to=PySide6.QtQuickWidgets",
+        "--nofollow-import-to=PySide6.Qt3DCore",
+        "--nofollow-import-to=PySide6.Qt3DRender",
+        "--nofollow-import-to=PySide6.QtCharts",
+        "--nofollow-import-to=PySide6.QtDesigner",
+        "--nofollow-import-to=PySide6.QtSql",
+        "--nofollow-import-to=PySide6.QtTest",
+        "--nofollow-import-to=tkinter",
+        "--nofollow-import-to=_tkinter",
+        "--nofollow-import-to=PIL.ImageTk",
+        "--nofollow-import-to=PIL._tkinter_finder",
+        "--nofollow-import-to=hypothesis",
+        "--nofollow-import-to=ruff",
+        "--nofollow-import-to=pyright",
+    )
+    for script_rel in scripts:
+        content = open(os.path.abspath(script_rel), "r", encoding="utf-8").read()
+        for flag in expected_flags:
+            assert flag in content, f"{script_rel} missing {flag}"
+        assert "--nofollow-import-to=unittest" not in content, (
+            f"{script_rel} must NEVER exclude unittest"
+        )
+
+

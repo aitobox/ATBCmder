@@ -45,7 +45,14 @@ def test_history_back_does_not_restore_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(dir_a), push_history=True)
-    qtbot.waitUntil(lambda: model.current_path == str(dir_a) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    qtbot.waitUntil(
+        lambda: (
+            model.current_path == str(dir_a)
+            and (model._loader is None or not model._loader.isRunning())
+            and any(e.name == "file1.txt" for e in model.entries)
+        ),
+        timeout=5000,
+    )
 
     # Select file1.txt in dir_a
     file1_idx = [i for i, e in enumerate(model.entries) if e.name == "file1.txt"][0]
@@ -83,7 +90,14 @@ def test_history_back_preserves_cursor_focus(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(root_dir), push_history=True)
-    qtbot.waitUntil(lambda: model.current_path == str(root_dir) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    qtbot.waitUntil(
+        lambda: (
+            model.current_path == str(root_dir)
+            and (model._loader is None or not model._loader.isRunning())
+            and any(e.name == "sub2" for e in model.entries)
+        ),
+        timeout=5000,
+    )
 
     # Focus on sub2
     sub2_idx = [i for i, e in enumerate(model.entries) if e.name == "sub2"][0]
@@ -147,7 +161,14 @@ def test_manual_save_and_restore_selection_independent(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(dir_a), push_history=True)
-    qtbot.waitUntil(lambda: model.current_path == str(dir_a) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    qtbot.waitUntil(
+        lambda: (
+            model.current_path == str(dir_a)
+            and (model._loader is None or not model._loader.isRunning())
+            and any(e.name == "doc1.txt" for e in model.entries)
+        ),
+        timeout=5000,
+    )
 
     # Select doc1.txt and manually save selection
     doc1_idx = [i for i, e in enumerate(model.entries) if e.name == "doc1.txt"][0]

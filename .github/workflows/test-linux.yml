@@ -24,7 +24,7 @@ jobs:
   test:
     name: Pytest on x86_64 Linux
     runs-on: ubuntu-24.04
-    # The full suite runs serially and takes close to an hour on a 4-core runner.
+    # Run in parallel across worker cores with pytest-xdist while keeping headroom for retries.
     timeout-minutes: 90
 
     env:
@@ -75,4 +75,4 @@ jobs:
 
       - name: Run pytest
         run: |
-          python -m pytest tests/ -q --durations=10 --tb=short
+          python -m pytest tests/ -n auto --dist loadscope -q --durations=10 --tb=short

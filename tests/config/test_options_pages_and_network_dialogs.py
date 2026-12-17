@@ -492,7 +492,7 @@ def test_p1_38_workers_queued_connection_and_cancel(qapp: QApplication, monkeypa
     time.sleep(0.05)
     oauth.cancel()
     assert oauth._cancelled is True
-    assert serving_done.wait(timeout=1.5), "CloudOAuthWorker.cancel() must unblock wait_for_callback"
+    assert serving_done.wait(timeout=5.0), "CloudOAuthWorker.cancel() must unblock wait_for_callback"
     assert res_holder and isinstance(res_holder[0], dict) and "error" in res_holder[0]
     srv_thread.join(timeout=1.0)
 

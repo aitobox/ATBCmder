@@ -581,7 +581,10 @@ def test_thumbnail_view_shift_home_end_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
+    qtbot.waitUntil(
+        lambda: len(model.entries) >= 9 and (model._loader is None or not model._loader.isRunning()),
+        timeout=DEFAULT_WAIT_TIMEOUT,
+    )
 
     thumb = ThumbnailView(model)
     thumb.space_pressed.connect(model.toggle_selection)

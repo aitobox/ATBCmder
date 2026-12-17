@@ -62,6 +62,6 @@ jobs:
 
       - name: Run pytest
         run: |
-          pytest -v --durations=10 --tb=short
+          pytest -n auto --dist loadscope -v --durations=10 --tb=short
 
 

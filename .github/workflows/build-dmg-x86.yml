@@ -23,7 +23,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-x86-dmg:
@@ -58,10 +58,20 @@ jobs:
         with:
           path: |
             ~/Library/Caches/Nuitka
-            ~/.ccache
-          key: ${{ runner.os }}-x86_64-nuitka-4.2.2-${{ hashFiles('src/**/*.py', 'pyproject.toml') }}
+            ~/Library/Caches/ccache
+          key: ccache-${{ runner.os }}-x86_64-dmg-nuitka-4.2.2-${{ hashFiles('pyproject.toml') }}-${{ github.sha }}
           restore-keys: |
-            ${{ runner.os }}-x86_64-nuitka-4.2.2-
+            ccache-${{ runner.os }}-x86_64-dmg-nuitka-4.2.2-${{ hashFiles('pyproject.toml') }}-
+            ccache-${{ runner.os }}-x86_64-dmg-nuitka-4.2.2-
+
+      - name: Configure ccache
+        run: |
+          mkdir -p "$HOME/Library/Caches/ccache"
+          echo "CCACHE_DIR=$HOME/Library/Caches/ccache" >> "$GITHUB_ENV"
+          if command -v ccache >/dev/null 2>&1; then
+            CCACHE_DIR="$HOME/Library/Caches/ccache" ccache --set-config=max_size=2G
+            CCACHE_DIR="$HOME/Library/Caches/ccache" ccache --zero-stats
+          fi
 
       - name: Install build dependencies
         run: |
@@ -94,6 +104,13 @@ jobs:
           APPLE_PASSWORD: ${{ (fromJSON(inputs.skip_notarization) || fromJSON(inputs.skip_signing)) && '' || secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           BUILD_WEBENGINE: "0"
+
+      - name: Show ccache stats
+        if: always()
+        run: |
+          if command -v ccache >/dev/null 2>&1; then
+            ccache --show-stats
+          fi
 
       - name: Upload DMG Artifact
         id: upload-dmg-1

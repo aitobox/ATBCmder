@@ -34,7 +34,7 @@ jobs:
   build-matrix:
     name: Build ${{ matrix.target }}
     runs-on: ${{ (matrix.arch == 'arm64' && inputs.arm_runner == 'self-hosted') && fromJSON('["self-hosted", "macOS", "ARM64"]') || ((matrix.arch == 'arm64' && inputs.arm_runner == 'cloud') && 'macos-latest' || matrix.os) }}
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -83,10 +83,20 @@ jobs:
         with:
           path: |
             ~/Library/Caches/Nuitka
-            ~/.ccache
-          key: ${{ runner.os }}-${{ matrix.arch }}-nuitka-4.2.2-${{ hashFiles('src/**/*.py', 'pyproject.toml') }}
+            ~/Library/Caches/ccache
+          key: ccache-${{ runner.os }}-${{ matrix.arch }}-${{ matrix.type }}-nuitka-4.2.2-${{ hashFiles('pyproject.toml') }}-${{ github.sha }}
           restore-keys: |
-            ${{ runner.os }}-${{ matrix.arch }}-nuitka-4.2.2-
+            ccache-${{ runner.os }}-${{ matrix.arch }}-${{ matrix.type }}-nuitka-4.2.2-${{ hashFiles('pyproject.toml') }}-
+            ccache-${{ runner.os }}-${{ matrix.arch }}-${{ matrix.type }}-nuitka-4.2.2-
+
+      - name: Configure ccache
+        run: |
+          mkdir -p "$HOME/Library/Caches/ccache"
+          echo "CCACHE_DIR=$HOME/Library/Caches/ccache" >> "$GITHUB_ENV"
+          if command -v ccache >/dev/null 2>&1; then
+            CCACHE_DIR="$HOME/Library/Caches/ccache" ccache --set-config=max_size=2G
+            CCACHE_DIR="$HOME/Library/Caches/ccache" ccache --zero-stats
+          fi
 
       - name: Install build dependencies
         run: |
@@ -110,6 +120,13 @@ jobs:
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           BUILD_WEBENGINE: "0"
+
+      - name: Show ccache stats
+        if: always()
+        run: |
+          if command -v ccache >/dev/null 2>&1; then
+            ccache --show-stats
+          fi
 
       - name: Upload DMG Artifact
         id: upload-dmg-1

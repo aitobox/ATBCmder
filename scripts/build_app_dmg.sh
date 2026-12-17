@@ -155,6 +155,9 @@ build_single_arch() {
         echo "   -> Excluding PySide6.QtWebEngine* to build a lightweight DMG (saves ~120MB package & ~100MB RAM)..."
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
+        EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtQml" )
+        EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtQuick" )
+        EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtQuickWidgets" )
     fi
 
     # Parallel compiler jobs control
@@ -172,6 +175,7 @@ build_single_arch() {
 
     PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
         --standalone \
+        --lto="${NUITKA_LTO:-no}" \
         --macos-create-app-bundle \
         --macos-app-icon="$ICON_PATH" \
         --macos-app-name="$APP_NAME" \
@@ -235,6 +239,19 @@ build_single_arch() {
         --nofollow-import-to=smbclient \
         --nofollow-import-to=smbprotocol \
         --nofollow-import-to=spnego \
+        --nofollow-import-to=PySide6.Qt3DCore \
+        --nofollow-import-to=PySide6.Qt3DRender \
+        --nofollow-import-to=PySide6.QtCharts \
+        --nofollow-import-to=PySide6.QtDesigner \
+        --nofollow-import-to=PySide6.QtSql \
+        --nofollow-import-to=PySide6.QtTest \
+        --nofollow-import-to=tkinter \
+        --nofollow-import-to=_tkinter \
+        --nofollow-import-to=PIL.ImageTk \
+        --nofollow-import-to=PIL._tkinter_finder \
+        --nofollow-import-to=hypothesis \
+        --nofollow-import-to=ruff \
+        --nofollow-import-to=pyright \
         --output-dir="$ARCH_OUTPUT_DIR" \
         --assume-yes-for-downloads \
         "$ENTRY_POINT"

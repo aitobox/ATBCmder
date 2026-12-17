@@ -217,3 +217,27 @@ def test_pyproject_test_extras_include_test_tools() -> None:
         assert 'pip install -e ".[test]"' in workflow_text
 
 
+def test_release_and_dmg_workflows_cache_ccache_and_keep_concurrency() -> None:
+    """Verify release.yml and build-dmg-x86.yml set 180m timeout, safe concurrency, and ccache."""
+    with open(WORKFLOW_PATH, "r", encoding="utf-8") as f:
+        release_text = f.read()
+    release_data = yaml.safe_load(release_text)
+    assert release_data["concurrency"]["cancel-in-progress"] is False
+    assert release_data["jobs"]["build-matrix"]["timeout-minutes"] == 180
+    assert "~/Library/Caches/ccache" in release_text
+    assert "CCACHE_DIR=$HOME/Library/Caches/ccache" in release_text
+    assert "ccache --set-config=max_size=2G" in release_text
+    assert "ccache --show-stats" in release_text
+
+    dmg_path = os.path.abspath(".github/workflows/build-dmg-x86.yml")
+    with open(dmg_path, "r", encoding="utf-8") as f:
+        dmg_text = f.read()
+    dmg_data = yaml.safe_load(dmg_text)
+    assert dmg_data["concurrency"]["cancel-in-progress"] is False
+    assert dmg_data["jobs"]["build-x86-dmg"]["timeout-minutes"] == 180
+    assert "~/Library/Caches/ccache" in dmg_text
+    assert "CCACHE_DIR=$HOME/Library/Caches/ccache" in dmg_text
+    assert "ccache --set-config=max_size=2G" in dmg_text
+    assert "ccache --show-stats" in dmg_text
+
+

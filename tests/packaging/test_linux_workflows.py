@@ -56,6 +56,7 @@ def test_linux_workflow_runs_every_gate():
     assert "ruff check src" in text
     assert "python -m scripts.ci.pyright_gate" in text
     assert "python -m pytest tests/" in text
+    assert "-n auto" in text and "--dist loadscope" in text
 
 
 def test_macos_workflows_stay_on_macos():
@@ -319,3 +320,25 @@ def test_linux_packaging_tool_downloads_retry_transient_http_errors(workflow_pat
         assert "--retry " in line
         assert "--retry-delay " in line
         assert "--retry-all-errors" not in line
+
+
+@pytest.mark.parametrize(("workflow_path", "job_names"), [
+    (RELEASE_WORKFLOW, ("build-packages", "build-packages-arm64")),
+    (PACKAGE_WORKFLOW, ("build-x86_64", "build-arm64")),
+])
+def test_linux_packaging_workflows_configure_timeout_concurrency_and_caches(workflow_path, job_names):
+    data = _load(workflow_path)
+    assert data["concurrency"]["cancel-in-progress"] is False
+    for job_name in job_names:
+        job = data["jobs"][job_name]
+        assert job["timeout-minutes"] == 180
+        assert job["env"]["PIP_CACHE_DIR"] == "/tmp/pip-cache"
+        cache_steps = [s for s in job["steps"] if str(s.get("uses", "")).startswith("actions/cache@")]
+        assert len(cache_steps) == 2
+        cache_paths = "\n".join(str(s["with"]["path"]) for s in cache_steps)
+        assert "/tmp/pip-cache" in cache_paths
+        assert "/tmp/ccache" in cache_paths
+        assert "/root/.cache/Nuitka" in cache_paths
+        text = _steps_text(job)
+        assert "ccache --set-config=max_size=2G" in text
+        assert "ccache --show-stats" in text

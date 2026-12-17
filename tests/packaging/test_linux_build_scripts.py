@@ -55,8 +55,14 @@ def test_nuitka_build_pins_version_and_bundles_linux_qt_plugins_and_data():
                  "resource=resource", "LICENSE=LICENSE", "docs/LICENSE-COMMERCIAL.md=LICENSE-COMMERCIAL.md"):
         assert data in text, data
     for module in ("objc", "AppKit", "Foundation", "Cocoa", "CoreServices", "FSEvents", "Quartz", "xattr",
-                   "pytest", "hypothesis", "dropbox"):
+                   "pytest", "hypothesis", "dropbox",
+                   "PySide6.QtQml", "PySide6.QtQuick", "PySide6.QtQuickWidgets",
+                   "PySide6.Qt3DCore", "PySide6.Qt3DRender", "PySide6.QtCharts",
+                   "PySide6.QtDesigner", "PySide6.QtSql", "PySide6.QtTest",
+                   "tkinter", "_tkinter", "PIL.ImageTk", "PIL._tkinter_finder",
+                   "ruff", "pyright"):
         assert f"--nofollow-import-to={module}" in text, module
+    assert "--nofollow-import-to=unittest" not in text
     assert "--include-package=dropbox" not in text
     assert "--no-deployment-flag=excluded-module-usage" in text
     for pkg in ("requests", "urllib3", "stone"):

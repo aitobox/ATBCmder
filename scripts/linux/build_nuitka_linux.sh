@@ -43,6 +43,9 @@ EXTRA_ARGS=( "--include-package=ebooklib" )
 if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then
     EXTRA_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
     EXTRA_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
+    EXTRA_ARGS+=( "--nofollow-import-to=PySide6.QtQml" )
+    EXTRA_ARGS+=( "--nofollow-import-to=PySide6.QtQuick" )
+    EXTRA_ARGS+=( "--nofollow-import-to=PySide6.QtQuickWidgets" )
 fi
 if [ -n "${NUITKA_JOBS:-}" ]; then
     EXTRA_ARGS+=( "--jobs=$NUITKA_JOBS" )
@@ -135,6 +138,18 @@ PYTHONPATH=src "$PY" -m nuitka \
     --nofollow-import-to=smbclient \
     --nofollow-import-to=smbprotocol \
     --nofollow-import-to=spnego \
+    --nofollow-import-to=PySide6.Qt3DCore \
+    --nofollow-import-to=PySide6.Qt3DRender \
+    --nofollow-import-to=PySide6.QtCharts \
+    --nofollow-import-to=PySide6.QtDesigner \
+    --nofollow-import-to=PySide6.QtSql \
+    --nofollow-import-to=PySide6.QtTest \
+    --nofollow-import-to=tkinter \
+    --nofollow-import-to=_tkinter \
+    --nofollow-import-to=PIL.ImageTk \
+    --nofollow-import-to=PIL._tkinter_finder \
+    --nofollow-import-to=ruff \
+    --nofollow-import-to=pyright \
     --nofollow-import-to=dropbox \
     --no-deployment-flag=excluded-module-usage \
     --output-dir="$BUILD_DIR" \

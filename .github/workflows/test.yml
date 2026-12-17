@@ -80,7 +80,7 @@ jobs:
 
       - name: Run pytest
         run: |
-          pytest -v --durations=10 --tb=short --cov --cov-report=
+          pytest -n auto --dist loadscope -v --durations=10 --tb=short --cov --cov-report=
 
       - name: Coverage summary (non-gating)
         if: ${{ !cancelled() }}

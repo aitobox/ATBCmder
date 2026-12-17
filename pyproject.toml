@@ -77,7 +77,10 @@ atbcmder = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
-addopts = "--import-mode=importlib --strict-markers"
+# Disable pytest-qt's per-test qInstallMessageHandler toggling: PySide6's
+# msgHandlerCallback dereferences a cleared handler without a NULL check when
+# background Qt threads (e.g. FFmpeg QThreadPool probes) log during teardown.
+addopts = "--import-mode=importlib --strict-markers --no-qt-log"
 # Per-test limit (issue #313). The thread method also stops a test stuck
 # inside the Qt event loop, where a SIGALRM handler would never run; it dumps
 # every thread's stack and ends the session instead of eating the job limit.

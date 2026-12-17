@@ -8,8 +8,9 @@ from atbcmder.core.i18n import tr
 
 @pytest.fixture(autouse=True)
 def _mock_audio_playback(monkeypatch):
-    """Prevent QMediaPlayer from attempting actual hardware audio playback in test environment."""
+    """Prevent QMediaPlayer from probing files or playing audio hardware in unit tests."""
     monkeypatch.setattr(QMediaPlayer, "play", lambda self: None)
+    monkeypatch.setattr(QMediaPlayer, "setSource", lambda self, *args, **kwargs: None)
 
 
 @pytest.fixture

@@ -43,3 +43,9 @@ def test_ci_collects_coverage_without_gating() -> None:
     assert "GITHUB_STEP_SUMMARY" in summary["run"]
     names = list(steps)
     assert names.index("Run pytest") < names.index("Coverage summary (non-gating)")
+
+
+def test_pytest_disables_qt_log_capture() -> None:
+    """Keep pytest-qt's qInstallMessageHandler disabled to avoid PySide6 msgHandlerCallback SIGSEGV."""
+    options = _pyproject()["tool"]["pytest"]["ini_options"]
+    assert "--no-qt-log" in options["addopts"].split()

@@ -2,10 +2,10 @@
 # Package build/linux/atbcmder.dist into the Linux release formats, in build/linux/out:
 #
 #   ATBCmder-<ver>-linux-<arch>.tar.gz   install_source = tarball   (x86_64 and arm64)
-#   ATBCmder-<ver>-x86_64.AppImage       install_source = appimage  (appimagetool, x86_64 only)
-#   atbcmder_<ver>_amd64.deb             install_source = deb       (nfpm, x86_64 only)
-#   atbcmder-<ver>-1.x86_64.rpm          install_source = rpm       (nfpm, x86_64 only)
-#   PKGBUILD                             AUR recipe for the tarball (install_source = aur, x86_64 only)
+#   ATBCmder-<ver>-linux-x86_64.AppImage install_source = appimage  (appimagetool, x86_64 only)
+#   atbcmder_<ver>_<deb_arch>.deb        install_source = deb       (nfpm, amd64 and arm64)
+#   atbcmder-<ver>-1.<rpm_arch>.rpm      install_source = rpm       (nfpm, x86_64 and aarch64)
+#   PKGBUILD & .SRCINFO                  AUR recipe for the tarball (install_source = aur, x86_64 only)
 #
 # The tarball unpacks to ATBCmder-<ver>-linux-<arch>/ with the bin/atbcmder launcher and a
 # README.txt that states the glibc / GLIBCXX floor of that architecture.
@@ -13,7 +13,7 @@
 # Env: APP_VERSION (default: pyproject.toml), PYTHON_BIN (default python3),
 #      LINUX_BUILD_DIR (default build/linux), NFPM and APPIMAGETOOL (tool paths),
 #      TARGET_ARCH (x86_64 | arm64, default: this machine),
-#      PACKAGE_FORMATS (all | tarball, default: all on x86_64, tarball on arm64).
+#      PACKAGE_FORMATS (all | tarball, default: all).
 
 set -euo pipefail
 
@@ -46,16 +46,21 @@ case "$TARGET_ARCH" in
         GLIBC_MIN="2.28"
         GLIBCXX_MIN="3.4.25"
         DISTROS="Ubuntu 20.04+, Debian 10+, Fedora 36+, RHEL/AlmaLinux/Rocky 8+, openSUSE Leap 15+"
-        DEFAULT_FORMATS=all
+        NFPM_ARCH="amd64"
+        DEB_ARCH="amd64"
+        RPM_ARCH="x86_64"
         ;;
     arm64)
         GLIBC_MIN="2.31"
         GLIBCXX_MIN="3.4.28"
         DISTROS="Ubuntu 20.04+, Debian 11+, Raspberry Pi OS Bullseye+, Fedora 36+, RHEL/AlmaLinux/Rocky 9+"
-        DEFAULT_FORMATS=tarball
+        NFPM_ARCH="arm64"
+        DEB_ARCH="arm64"
+        RPM_ARCH="aarch64"
         ;;
 esac
-PACKAGE_FORMATS="${PACKAGE_FORMATS:-$DEFAULT_FORMATS}"
+export NFPM_ARCH
+PACKAGE_FORMATS="${PACKAGE_FORMATS:-all}"
 case "$PACKAGE_FORMATS" in
     all|tarball) ;;
     *)
@@ -63,11 +68,6 @@ case "$PACKAGE_FORMATS" in
         exit 1
         ;;
 esac
-# AppImage, deb, rpm and the AUR recipe are built for x86_64 only.
-if [ "$PACKAGE_FORMATS" = "all" ] && [ "$TARGET_ARCH" != "x86_64" ]; then
-    echo "❌ Error: PACKAGE_FORMATS=all is only supported on x86_64; use PACKAGE_FORMATS=tarball." >&2
-    exit 1
-fi
 
 if [ -z "${APP_VERSION:-}" ]; then
     APP_VERSION=$("$PY" -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
@@ -128,36 +128,46 @@ if [ "$PACKAGE_FORMATS" = "tarball" ]; then
     exit 0
 fi
 
-# 2. AppImage.
-APPIMAGE="$OUT_DIR/ATBCmder-${APP_VERSION}-x86_64.AppImage"
-APPDIR="$STAGE_DIR/ATBCmder.AppDir"
-echo "📦 $APPIMAGE"
-stage_bundle "$APPDIR" appimage
-install -m 0755 "$PACKAGING/AppRun" "$APPDIR/AppRun"
-install -m 0644 "$PACKAGING/atbcmder.desktop" "$APPDIR/atbcmder.desktop"
-install -m 0644 "$ICON_PNG" "$APPDIR/atbcmder.png"
-ln -sf atbcmder.png "$APPDIR/.DirIcon"
-ARCH=x86_64 "$APPIMAGETOOL" --no-appstream "$APPDIR" "$APPIMAGE"
-chmod 0755 "$APPIMAGE"
+EXPECTED_ARTIFACTS=("$TARBALL")
+
+# 2. AppImage (x86_64 only).
+if [ "$TARGET_ARCH" = "x86_64" ]; then
+    APPIMAGE="$OUT_DIR/ATBCmder-${APP_VERSION}-linux-x86_64.AppImage"
+    APPDIR="$STAGE_DIR/ATBCmder.AppDir"
+    echo "📦 $APPIMAGE"
+    stage_bundle "$APPDIR" appimage
+    install -m 0755 "$PACKAGING/AppRun" "$APPDIR/AppRun"
+    install -m 0644 "$PACKAGING/atbcmder.desktop" "$APPDIR/atbcmder.desktop"
+    install -m 0644 "$ICON_PNG" "$APPDIR/atbcmder.png"
+    ln -sf atbcmder.png "$APPDIR/.DirIcon"
+    ARCH=x86_64 "$APPIMAGETOOL" --no-appstream "$APPDIR" "$APPIMAGE"
+    chmod 0755 "$APPIMAGE"
+    EXPECTED_ARTIFACTS+=("$APPIMAGE")
+fi
 
 # 3 and 4. Debian and RPM packages share one staged tree; only the marker differs.
 NFPM_CONFIG="$BUILD_DIR/nfpm.yaml"
 sed "s#\./build/linux/stage/atbcmder#${STAGE_DIR}/atbcmder#" "$PACKAGING/nfpm.yaml" > "$NFPM_CONFIG"
 stage_bundle "$STAGE_DIR/atbcmder" deb
-DEB="$OUT_DIR/atbcmder_${APP_VERSION}_amd64.deb"
+DEB="$OUT_DIR/atbcmder_${APP_VERSION}_${DEB_ARCH}.deb"
 echo "📦 $DEB"
 "$NFPM" pkg --config "$NFPM_CONFIG" --packager deb --target "$DEB"
 printf '%s\n' rpm > "$STAGE_DIR/atbcmder/install_source"
-RPM="$OUT_DIR/atbcmder-${APP_VERSION}-1.x86_64.rpm"
+RPM="$OUT_DIR/atbcmder-${APP_VERSION}-1.${RPM_ARCH}.rpm"
 echo "📦 $RPM"
 "$NFPM" pkg --config "$NFPM_CONFIG" --packager rpm --target "$RPM"
+EXPECTED_ARTIFACTS+=("$DEB" "$RPM")
 
-# 5. AUR recipe pinned to the tarball's checksum.
-echo "📦 $OUT_DIR/PKGBUILD"
-"$PY" "$PROJECT_ROOT/scripts/linux/render_aur_pkgbuild.py" \
-    --version "$APP_VERSION" --tarball "$TARBALL" --output "$OUT_DIR/PKGBUILD"
+# 5. AUR recipe pinned to the x86_64 tarball's checksum.
+if [ "$TARGET_ARCH" = "x86_64" ]; then
+    echo "📦 $OUT_DIR/PKGBUILD (+ .SRCINFO)"
+    "$PY" "$PROJECT_ROOT/scripts/linux/render_aur_pkgbuild.py" \
+        --version "$APP_VERSION" --tarball "$TARBALL" \
+        --output "$OUT_DIR/PKGBUILD" --srcinfo-output "$OUT_DIR/.SRCINFO"
+    EXPECTED_ARTIFACTS+=("$OUT_DIR/PKGBUILD" "$OUT_DIR/.SRCINFO")
+fi
 
-for artifact in "$TARBALL" "$APPIMAGE" "$DEB" "$RPM" "$OUT_DIR/PKGBUILD"; do
+for artifact in "${EXPECTED_ARTIFACTS[@]}"; do
     if [ ! -s "$artifact" ]; then
         echo "❌ Error: $artifact was not produced." >&2
         exit 1

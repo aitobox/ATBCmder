@@ -38,9 +38,9 @@ Every release artifact ships alongside a `.sha256` checksum and an Ed25519 `.sig
 |---|---|---|---|---|
 | `ATBCmder-<ver>-linux-x86_64.tar.gz` | `x86_64` | Any Linux distro (no root required) | Extract and run `./bin/atbcmder` | In-app self-update (Ed25519 verified) |
 | `ATBCmder-<ver>-linux-arm64.tar.gz` | `arm64` / `aarch64` | Any ARM64 Linux / SBC (no root required) | Extract and run `./bin/atbcmder` | In-app self-update (Ed25519 verified) |
-| `ATBCmder-<ver>-x86_64.AppImage` | `x86_64` | Single-file portable app | `chmod +x` and run directly | In-app self-update (Ed25519 verified) |
-| `atbcmder_<ver>_amd64.deb` | `x86_64` | Debian, Ubuntu, Mint, Deepin, UOS | `sudo apt install ./atbcmder_<ver>_amd64.deb` | Notify-only; upgrade via `apt` |
-| `atbcmder-<ver>-1.x86_64.rpm` | `x86_64` | Fedora, RHEL, Rocky, Alma, openSUSE | `sudo dnf install` / `sudo zypper install` | Notify-only; upgrade via `dnf` / `zypper` |
+| `ATBCmder-<ver>-linux-x86_64.AppImage` | `x86_64` | Single-file portable app | `chmod +x` and run directly | In-app self-update (Ed25519 verified) |
+| `atbcmder_<ver>_amd64.deb` / `arm64.deb` | `x86_64`, `arm64` | Debian, Ubuntu, Mint, Deepin, UOS | Official APT repository or `sudo apt install ./atbcmder_<ver>_<arch>.deb` | Upgrade via `apt` |
+| `atbcmder-<ver>-1.x86_64.rpm` / `aarch64.rpm` | `x86_64`, `arm64` | Fedora, RHEL, Rocky, Alma, openSUSE | Official RPM repository or `sudo dnf/zypper install` | Upgrade via `dnf` / `zypper` |
 | AUR `atbcmder-bin` | `x86_64` | Arch Linux, Manjaro, EndeavourOS | `yay -S atbcmder-bin` / `paru -S atbcmder-bin` | Update via AUR helper (`yay` / `paru`) |
 
 ---
@@ -83,35 +83,43 @@ Ideal when you want an extract-and-run package without root privileges or system
 
 ---
 
-### AppImage (`ATBCmder-<ver>-x86_64.AppImage`)
+### AppImage (`ATBCmder-<ver>-linux-x86_64.AppImage`)
 
 1. **Make executable and launch**:
    ```bash
-   chmod +x ATBCmder-<ver>-x86_64.AppImage
-   ./ATBCmder-<ver>-x86_64.AppImage
+   chmod +x ATBCmder-<ver>-linux-x86_64.AppImage
+   ./ATBCmder-<ver>-linux-x86_64.AppImage
    ```
 
 2. **Systems without FUSE 2** (e.g., newer Ubuntu/Debian minimal installs or containers):
    Either install `libfuse2` / `libfuse2t64` or run without FUSE:
    ```bash
-   ./ATBCmder-<ver>-x86_64.AppImage --appimage-extract-and-run
+   ./ATBCmder-<ver>-linux-x86_64.AppImage --appimage-extract-and-run
    ```
 
 3. **Uninstall**: Delete the `.AppImage` file.
 
 ---
 
-### Debian / Ubuntu (`.deb` — `x86_64`)
+### Debian / Ubuntu (APT Repository & `.deb` — `amd64` & `arm64`)
 
 Installs ATBCmder into `/opt/atbcmder`, creates `/usr/bin/atbcmder`, and registers the desktop entry, icons, and license files in `/usr/share/licenses/atbcmder/`.
 
-- **Install**:
+- **Install & auto-upgrade via Official APT Repository (Recommended)**:
+  ```bash
+  curl -fsSL https://aitobox.github.io/ATBCmder/atbcmder.gpg | sudo tee /usr/share/keyrings/atbcmder.gpg >/dev/null
+  curl -fsSL https://aitobox.github.io/ATBCmder/atbcmder.sources | sudo tee /etc/apt/sources.list.d/atbcmder.sources >/dev/null
+  sudo apt update
+  sudo apt install atbcmder
+  ```
+  Future releases upgrade automatically with `sudo apt update && sudo apt upgrade`.
+
+- **Offline / Manual `.deb` Install**:
   ```bash
   sudo apt update
-  sudo apt install ./atbcmder_<ver>_amd64.deb
+  sudo apt install ./atbcmder_<ver>_amd64.deb   # or _arm64.deb on ARM64
   ```
 - **Launch**: Start **ATBCmder** from your desktop application launcher or run `atbcmder` in a terminal.
-- **Upgrade**: Download the latest `.deb` and run `sudo apt install ./atbcmder_<new_ver>_amd64.deb`.
 - **Uninstall**:
   ```bash
   sudo apt remove atbcmder
@@ -119,18 +127,30 @@ Installs ATBCmder into `/opt/atbcmder`, creates `/usr/bin/atbcmder`, and registe
 
 ---
 
-### Fedora / RHEL / openSUSE (`.rpm` — `x86_64`)
+### Fedora / RHEL / openSUSE (RPM Repository & `.rpm` — `x86_64` & `aarch64`)
 
-- **Fedora / RHEL / Rocky Linux / AlmaLinux**:
-  ```bash
-  sudo dnf install ./atbcmder-<ver>-1.x86_64.rpm
-  ```
-- **openSUSE**:
-  ```bash
-  sudo zypper install ./atbcmder-<ver>-1.x86_64.rpm
-  # If prompted about an unsigned local RPM:
-  sudo zypper --non-interactive install --allow-unsigned-rpm ./atbcmder-<ver>-1.x86_64.rpm
-  ```
+- **Install & auto-upgrade via Official RPM Repository (Recommended)**:
+  - **Fedora / RHEL / Rocky Linux / AlmaLinux**:
+    ```bash
+    sudo curl -fsSL https://aitobox.github.io/ATBCmder/atbcmder.repo -o /etc/yum.repos.d/atbcmder.repo
+    sudo dnf install atbcmder
+    ```
+  - **openSUSE**:
+    ```bash
+    sudo rpm --import https://aitobox.github.io/ATBCmder/atbcmder.asc
+    sudo zypper addrepo -f https://aitobox.github.io/ATBCmder/atbcmder.repo
+    sudo zypper refresh
+    sudo zypper install atbcmder
+    ```
+- **Offline / Manual `.rpm` Install**:
+  - **Fedora / RHEL / Rocky Linux / AlmaLinux**:
+    ```bash
+    sudo dnf install ./atbcmder-<ver>-1.x86_64.rpm   # or .aarch64.rpm on ARM64
+    ```
+  - **openSUSE**:
+    ```bash
+    sudo zypper install ./atbcmder-<ver>-1.x86_64.rpm
+    ```
 - **Launch**: Start **ATBCmder** from your application menu or run `atbcmder`.
 - **Uninstall**:
   ```bash

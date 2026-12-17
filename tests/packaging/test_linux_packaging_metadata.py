@@ -57,6 +57,7 @@ def test_apprun_is_executable_and_prefers_wayland_then_x11():
 def test_nfpm_recipe_declares_license_and_install_layout():
     recipe = yaml.safe_load((LINUX_PACKAGING / "nfpm.yaml").read_text(encoding="utf-8"))
     assert recipe["name"] == "atbcmder"
+    assert recipe["arch"] == "${NFPM_ARCH}"
     assert recipe["license"] == NFPM_LICENSE_ID
     assert recipe["version"] == "${APP_VERSION}"
     destinations = {item["dst"]: item for item in recipe["contents"]}
@@ -97,9 +98,21 @@ def test_aur_renderer_cli_checksums_tarball_and_writes_output(tmp_path):
     tarball = tmp_path / "ATBCmder-3.4.0-linux-x86_64.tar.gz"
     tarball.write_bytes(b"not really a tarball")
     output = tmp_path / "out" / "PKGBUILD"
-    assert render_aur_pkgbuild.main(["--version", "3.4.0", "--tarball", str(tarball), "--output", str(output)]) == 0
+    srcinfo = tmp_path / "out" / ".SRCINFO"
+    assert render_aur_pkgbuild.main([
+        "--version", "3.4.0",
+        "--tarball", str(tarball),
+        "--output", str(output),
+        "--srcinfo-output", str(srcinfo),
+    ]) == 0
     expected = hashlib.sha256(tarball.read_bytes()).hexdigest()
     assert f"sha256sums=('{expected}')" in output.read_text(encoding="utf-8")
+    srcinfo_text = srcinfo.read_text(encoding="utf-8")
+    assert "pkgbase = atbcmder-bin" in srcinfo_text
+    assert "\tpkgver = 3.4.0" in srcinfo_text
+    assert f"\tsource = https://github.com/aitobox/ATBCmder/releases/download/3.4.0/ATBCmder-3.4.0-linux-x86_64.tar.gz" in srcinfo_text
+    assert f"\tsha256sums = {expected}" in srcinfo_text
+    assert "\npkgname = atbcmder-bin\n" in srcinfo_text
 
 
 @pytest.mark.parametrize(("version", "checksum"), [("3.4", "a" * 64), ("3.4.0", "xyz"), ("v3.4.0", "a" * 64)])

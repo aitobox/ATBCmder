@@ -20,6 +20,8 @@ SHELL_SCRIPTS = (
     "prune_linux_bundle.sh",
     "package_all_linux.sh",
     "bundle_portable_libs.sh",
+    "build_linux_repos.sh",
+    "publish_aur.sh",
 )
 LAUNCHER = REPO_ROOT / "packaging" / "linux" / "bin-atbcmder"
 linux_only = pytest.mark.skipif(not sys.platform.startswith("linux"), reason="Linux-only: GNU tools")
@@ -153,12 +155,42 @@ cat "$appdir/install_source" > "$out"
     assert "ATBCmder 9.8.7 for Linux (x86_64)" in readme
     assert "glibc >= 2.28" in readme and "GLIBCXX >= 3.4.25" in readme
     assert "@" not in readme
-    assert (out / "ATBCmder-9.8.7-x86_64.AppImage").read_text() == "appimage\n"
+    assert (out / "ATBCmder-9.8.7-linux-x86_64.AppImage").read_text() == "appimage\n"
     assert (out / "atbcmder_9.8.7_amd64.deb").read_text() == "deb deb 9.8.7\n"
     assert (out / "atbcmder-9.8.7-1.x86_64.rpm").read_text() == "rpm rpm 9.8.7\n"
     pkgbuild = (out / "PKGBUILD").read_text(encoding="utf-8")
     assert "pkgver=9.8.7" in pkgbuild
     assert hashlib.sha256(tarball.read_bytes()).hexdigest() in pkgbuild
+    srcinfo = (out / ".SRCINFO").read_text(encoding="utf-8")
+    assert "pkgbase = atbcmder-bin" in srcinfo
+    assert "\tpkgver = 9.8.7" in srcinfo
+
+
+@linux_only
+def test_package_all_arm64_produces_tarball_deb_and_rpm(tmp_path):
+    build_dir = tmp_path / "build"
+    _fake_dist(build_dir)
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    _write_tool(tools / "nfpm", """
+while [ $# -gt 0 ]; do case "$1" in --config) cfg=$2; shift;; --packager) kind=$2; shift;; --target) out=$2; shift;; esac; shift; done
+stage=$(awk '$2 == "src:" && $3 ~ /stage[/]atbcmder$/ {print $3; exit}' "$cfg")
+printf '%s %s %s %s\\n' "$kind" "$(cat "$stage/install_source")" "$NFPM_ARCH" "$APP_VERSION" > "$out"
+""")
+    env = dict(os.environ, LINUX_BUILD_DIR=str(build_dir), APP_VERSION="9.8.7", PYTHON_BIN=sys.executable,
+               NFPM=str(tools / "nfpm"), APPIMAGETOOL="/nonexistent/appimagetool", TARGET_ARCH="arm64")
+    env.pop("PACKAGE_FORMATS", None)
+    subprocess.run(["bash", str(LINUX_SCRIPTS / "package_all_linux.sh")], check=True, env=env,
+                   cwd=REPO_ROOT, capture_output=True)
+
+    out = build_dir / "out"
+    assert sorted(path.name for path in out.iterdir()) == [
+        "ATBCmder-9.8.7-linux-arm64.tar.gz",
+        "atbcmder-9.8.7-1.aarch64.rpm",
+        "atbcmder_9.8.7_arm64.deb",
+    ]
+    assert (out / "atbcmder_9.8.7_arm64.deb").read_text() == "deb deb arm64 9.8.7\n"
+    assert (out / "atbcmder-9.8.7-1.aarch64.rpm").read_text() == "rpm rpm arm64 9.8.7\n"
 
 
 @linux_only
@@ -191,7 +223,6 @@ def test_package_all_tarball_only_arm64(tmp_path):
 
 @linux_only
 @pytest.mark.parametrize(("arch", "formats", "message"), [
-    ("arm64", "all", "PACKAGE_FORMATS=all is only supported on x86_64"),
     ("riscv64", "tarball", "TARGET_ARCH must be x86_64 or arm64"),
     ("x86_64", "zip", "PACKAGE_FORMATS must be all or tarball"),
 ])
@@ -317,3 +348,129 @@ def test_prune_drops_unbundled_ffmpeg_plugin_and_preserves_transitive_qt_deps(tm
     assert (dist_bundled / "libQt6QmlModels.so.6").exists()
     assert not (dist_bundled / "libQt63DCore.so.6").exists()
     assert not (dist_bundled / "libQt63DRender.so.6").exists()
+
+
+def test_publish_aur_pushes_to_bare_repo_and_is_idempotent(tmp_path):
+    remote = tmp_path / "aur-remote.git"
+    subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+
+    pkgbuild = tmp_path / "PKGBUILD"
+    srcinfo = tmp_path / ".SRCINFO"
+    pkgbuild.write_text("pkgname=atbcmder-bin\npkgver=3.6.0\npkgrel=1\n", encoding="utf-8")
+    srcinfo.write_text("pkgbase = atbcmder-bin\n\tpkgver = 3.6.0\n\npkgname = atbcmder-bin\n", encoding="utf-8")
+
+    env = dict(
+        os.environ,
+        AUR_SSH_PRIVATE_KEY="test-key-not-used-for-file-url",
+        AUR_REPO_URL=remote.as_uri(),
+        AUR_GIT_USER_NAME="AItoBox",
+        AUR_GIT_USER_EMAIL="cmder@aitobox.com",
+    )
+    res1 = subprocess.run(
+        ["bash", str(LINUX_SCRIPTS / "publish_aur.sh"), str(pkgbuild), str(srcinfo), "3.6.0"],
+        check=True,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert "Pushed atbcmder-bin 3.6.0 to AUR" in res1.stdout
+
+    log = subprocess.run(
+        ["git", "--git-dir", str(remote), "log", "-1", "--format=%an|%ae|%s%n%b", "master"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    assert "AItoBox|cmder@aitobox.com|Update atbcmder-bin to 3.6.0" in log
+    assert "Co-Authored-By" not in log
+
+    res2 = subprocess.run(
+        ["bash", str(LINUX_SCRIPTS / "publish_aur.sh"), str(pkgbuild), str(srcinfo), "3.6.0"],
+        check=True,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert "already up to date" in res2.stdout
+
+
+def test_build_linux_repos_generates_apt_rpm_and_pages_configs(tmp_path):
+    assets = tmp_path / "assets"
+    pages = tmp_path / "pages"
+    assets.mkdir()
+    (assets / "atbcmder_3.6.0_amd64.deb").write_bytes(b"deb-amd64")
+    (assets / "atbcmder_3.6.0_arm64.deb").write_bytes(b"deb-arm64")
+    (assets / "atbcmder-3.6.0-1.x86_64.rpm").write_bytes(b"rpm-x86")
+    (assets / "atbcmder-3.6.0-1.aarch64.rpm").write_bytes(b"rpm-arm")
+
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    _write_tool(tools / "gpg", """
+cmd=""
+out=""
+args=("$@")
+for ((i=0; i<${#args[@]}; i++)); do
+    case "${args[$i]}" in
+        --import) cmd="import" ;;
+        --list-secret-keys) cmd="list" ;;
+        --export) cmd="export" ;;
+        --detach-sign) cmd="detach" ;;
+        --clearsign) cmd="clear" ;;
+        --verify) cmd="verify" ;;
+        -o) out="${args[$((i+1))]}" ;;
+    esac
+done
+case "$cmd" in
+    list) echo "fpr:::::::::ABCDEF1234567890ABCDEF1234567890ABCDEF12:" ;;
+    export) printf "PUBKEY" ;;
+    detach|clear) printf "SIG" > "$out" ;;
+    import|verify) ;;
+esac
+""")
+    _write_tool(tools / "dpkg-scanpackages", 'echo "Package: atbcmder"\necho "Filename: ./atbcmder_3.6.0_amd64.deb"\n')
+    _write_tool(tools / "apt-ftparchive", 'echo "Origin: ATBCmder"\necho "Architectures: amd64 arm64"\n')
+    _write_tool(tools / "rpm", 'exit 0')
+    _write_tool(tools / "rpmsign", 'exit 0')
+    _write_tool(tools / "createrepo_c", 'mkdir -p "$1/repodata"\necho "<repomd/>" > "$1/repodata/repomd.xml"\n')
+
+    env = dict(
+        os.environ,
+        PATH=f"{tools}:{os.environ['PATH']}",
+        LINUX_REPO_GPG_PRIVATE_KEY="-----BEGIN PGP PRIVATE KEY BLOCK-----\nfake\n-----END PGP PRIVATE KEY BLOCK-----",
+        GITHUB_REPOSITORY="aitobox/ATBCmder",
+        PAGES_BASE_URL="https://aitobox.github.io/ATBCmder",
+        APP_VERSION="3.6.0",
+    )
+    subprocess.run(
+        ["bash", str(LINUX_SCRIPTS / "build_linux_repos.sh"), str(assets), str(pages)],
+        check=True,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+
+    for fname in ("Packages", "Packages.gz", "Release", "Release.gpg", "InRelease", "atbcmder.gpg", "atbcmder.asc"):
+        assert (assets / fname).is_file(), fname
+    assert "Filename: atbcmder_3.6.0_amd64.deb" in (assets / "Packages").read_text(encoding="utf-8")
+
+    for rel in (
+        ".nojekyll",
+        "atbcmder.gpg",
+        "atbcmder.asc",
+        "atbcmder.sources",
+        "atbcmder.repo",
+        "index.html",
+        "rpm/atbcmder-3.6.0-1.x86_64.rpm",
+        "rpm/atbcmder-3.6.0-1.aarch64.rpm",
+        "rpm/repodata/repomd.xml",
+        "rpm/repodata/repomd.xml.asc",
+    ):
+        assert (pages / rel).is_file(), rel
+
+    sources = (pages / "atbcmder.sources").read_text(encoding="utf-8")
+    assert "URIs: https://github.com/aitobox/ATBCmder/releases/latest/download/" in sources
+    assert "Suites: ./" in sources
+    repo = (pages / "atbcmder.repo").read_text(encoding="utf-8")
+    assert "baseurl=https://aitobox.github.io/ATBCmder/rpm" in repo
+    assert "gpgkey=https://aitobox.github.io/ATBCmder/atbcmder.asc" in repo
+

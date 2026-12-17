@@ -57,6 +57,16 @@ SAMPLE_MANIFEST = {
             "url": "https://github.com/aitobox/ATBCmder/releases/download/3.5.0/ATBCmder-3.5.0-linux-arm64.tar.gz",
             "format": "tar.gz",
         },
+        "linux-aarch64-deb": {
+            "checksum": "8" * 64,
+            "url": "https://github.com/aitobox/ATBCmder/releases/download/3.5.0/atbcmder_3.5.0_arm64.deb",
+            "format": "deb",
+        },
+        "linux-aarch64-rpm": {
+            "checksum": "9" * 64,
+            "url": "https://github.com/aitobox/ATBCmder/releases/download/3.5.0/atbcmder-3.5.0-1.aarch64.rpm",
+            "format": "rpm",
+        },
     },
 }
 
@@ -108,7 +118,7 @@ def test_fetch_manifest_macos_falls_back_to_universal():
             }
         },
     }
-    with patch("urllib.request.urlopen", return_value=_JsonResp(manifest)):
+    with patch("urllib.request.urlopen", side_effect=lambda *a, **kw: _JsonResp(manifest)):
         info = um.fetch_latest_version(
             "https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json",
             platform_name="darwin",
@@ -128,6 +138,8 @@ def test_fetch_manifest_macos_falls_back_to_universal():
         ("rpm", "x86_64", "atbcmder-3.5.0-1.x86_64.rpm", False),
         ("unknown", "x86_64", "ATBCmder-3.5.0-x86_64.AppImage", True),
         ("tarball", "aarch64", "ATBCmder-3.5.0-linux-arm64.tar.gz", False),
+        ("deb", "aarch64", "atbcmder_3.5.0_arm64.deb", False),
+        ("rpm", "aarch64", "atbcmder-3.5.0-1.aarch64.rpm", False),
     ],
 )
 def test_fetch_manifest_linux_selects_install_source_and_arch(source, arch, expected_file, has_sig):
@@ -144,16 +156,45 @@ def test_fetch_manifest_linux_selects_install_source_and_arch(source, arch, expe
     assert info.expected_sha256 is not None
 
 
-@pytest.mark.parametrize("source", ["appimage", "deb", "rpm"])
-def test_fetch_manifest_linux_arm64_ignores_x86_only_formats(source):
+def test_fetch_manifest_linux_arm64_ignores_x86_only_appimage():
     with patch("urllib.request.urlopen", return_value=_JsonResp(SAMPLE_MANIFEST)):
         info = um.fetch_latest_version(
             "https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json",
             platform_name="linux",
-            install_source=source,
+            install_source="appimage",
             arch="arm64",
         )
     assert info is None
+
+
+def test_fetch_manifest_and_cdn_support_standardized_macos_and_linux_filenames():
+    manifest = {
+        "version": "3.6.0",
+        "platforms": {
+            "darwin-aarch64": {
+                "checksum": "a" * 64,
+                "url": "https://github.com/aitobox/ATBCmder/releases/download/3.6.0/ATBCmder-3.6.0-macos-arm64.dmg",
+                "format": "dmg",
+            },
+            "darwin-x86_64": {
+                "checksum": "b" * 64,
+                "url": "https://github.com/aitobox/ATBCmder/releases/download/3.6.0/ATBCmder-3.6.0-macos-x86_64.dmg",
+                "format": "dmg",
+            },
+            "linux-x86_64": {
+                "checksum": "c" * 64,
+                "url": "https://github.com/aitobox/ATBCmder/releases/download/3.6.0/ATBCmder-3.6.0-linux-x86_64.AppImage",
+                "format": "appimage",
+            },
+        },
+    }
+    with patch("urllib.request.urlopen", side_effect=lambda *a, **kw: _JsonResp(manifest)):
+        mac_arm = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="darwin", arch="arm64")
+        mac_x86 = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="darwin", arch="x86_64")
+        lin_app = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="linux", install_source="appimage", arch="x86_64")
+    assert mac_arm is not None and mac_arm.filename == "ATBCmder-3.6.0-macos-arm64.dmg"
+    assert mac_x86 is not None and mac_x86.filename == "ATBCmder-3.6.0-macos-x86_64.dmg"
+    assert lin_app is not None and lin_app.filename == "ATBCmder-3.6.0-linux-x86_64.AppImage"
 
 
 # ── macOS CDN architecture filtering ──────────────────────────────────────────

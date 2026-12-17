@@ -451,7 +451,7 @@ echo "   -> Signing main application bundle..."
 sign_file_with_retry "$APP_BUNDLE" "yes" --options runtime --entitlements "$ENTITLEMENTS_FILE"
 
 # Create DMG
-DMG_PATH="${DIST_DIR}/ATBCmder-${APP_VERSION}-${TARGET_ARCH}.dmg"
+DMG_PATH="${DIST_DIR}/ATBCmder-${APP_VERSION}-macos-${TARGET_ARCH}.dmg"
 echo "📦 Packaging signed App into DMG: $DMG_PATH"
 
 TMP_DIR=$(mktemp -d /tmp/dmg_build.XXXXXX)

@@ -121,17 +121,19 @@ LINUX_SELF_UPDATE_SOURCES = ("appimage", "tarball")
 INSTALL_SOURCE_FILE = "install_source"
 #: The bundle's executable (see scripts/linux/build_nuitka_linux.sh).
 LINUX_EXECUTABLE_NAME = "ATBCmder"
-#: Release artifacts per Linux CPU architecture. x86_64 and arm64 tarballs share one download
-#: directory, so each architecture must only ever match its own files; arm64 ships a tarball only.
+#: Release artifacts per Linux CPU architecture. x86_64 and arm64 packages share one download
+#: directory, so each architecture must only ever match its own files; arm64 ships tarball, deb, and rpm.
 _LINUX_ARTIFACT_RES_BY_ARCH: dict[str, dict[str, re.Pattern[str]]] = {
     "x86_64": {
-        "appimage": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-x86_64\.AppImage"),
+        "appimage": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-(?:linux-)?x86_64\.AppImage"),
         "tarball": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-linux-x86_64\.tar\.gz"),
         "deb": re.compile(r"atbcmder_(\d+\.\d+\.\d+)_amd64\.deb"),
         "rpm": re.compile(r"atbcmder-(\d+\.\d+\.\d+)-\d+\.x86_64\.rpm"),
     },
     "arm64": {
         "tarball": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-linux-arm64\.tar\.gz"),
+        "deb": re.compile(r"atbcmder_(\d+\.\d+\.\d+)_arm64\.deb"),
+        "rpm": re.compile(r"atbcmder-(\d+\.\d+\.\d+)-\d+\.aarch64\.rpm"),
     },
 }
 _LINUX_ARCH_ALIASES = {"x86_64": "x86_64", "amd64": "x86_64", "aarch64": "arm64", "arm64": "arm64"}
@@ -455,9 +457,20 @@ def _manifest_platform_candidates(
         }
         return mapping.get(source, mapping["unknown"])
     if linux_arch == "arm64":
-        if source in ("tarball", "aur", "unknown"):
-            return ("linux-aarch64-tarball", "linux-aarch64")
-        return ()
+        mapping = {
+            "appimage": (),
+            "tarball": ("linux-aarch64-tarball", "linux-aarch64"),
+            "aur": ("linux-aarch64-tarball", "linux-aarch64"),
+            "deb": ("linux-aarch64-deb",),
+            "rpm": ("linux-aarch64-rpm",),
+            "unknown": (
+                "linux-aarch64-tarball",
+                "linux-aarch64",
+                "linux-aarch64-deb",
+                "linux-aarch64-rpm",
+            ),
+        }
+        return mapping.get(source, mapping["unknown"])
     return ()
 
 

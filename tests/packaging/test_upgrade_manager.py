@@ -164,7 +164,7 @@ def test_compare_versions_is_a_total_preorder_on_any_text(a, b, c):
 
 
 @given(st.lists(st.integers(min_value=0, max_value=10**4), min_size=3, max_size=3),
-       st.sampled_from(["-", "_", ""]), st.sampled_from(["", "_macOS", "-arm64"]))
+       st.sampled_from(["-", "_", ""]), st.sampled_from(["", "_macOS", "-arm64", "-macos-arm64", "-macos-x86_64"]))
 def test_parse_version_from_filename_round_trips(parts, sep, tail):
     version = ".".join(map(str, parts))
     assert parse_version_from_filename(f"ATBCmder{sep}{version}{tail}.dmg") == version

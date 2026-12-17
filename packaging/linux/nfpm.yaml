@@ -1,9 +1,10 @@
 # nfpm recipe for the ATBCmder .deb and .rpm packages.
 # scripts/linux/package_all_linux.sh stages the Nuitka bundle in
 # build/linux/stage/atbcmder (with the install_source marker for the format
-# being built) and runs nfpm from the repository root with APP_VERSION set.
+# being built) and runs nfpm from the repository root with APP_VERSION and
+# NFPM_ARCH (amd64 or arm64) set.
 name: atbcmder
-arch: amd64
+arch: ${NFPM_ARCH}
 platform: linux
 version: ${APP_VERSION}
 release: 1

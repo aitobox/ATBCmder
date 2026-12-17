@@ -209,7 +209,7 @@ codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
 # 7. Package into PKG
 DIST_DIR="build/dist"
 mkdir -p "$DIST_DIR"
-PKG_PATH="${DIST_DIR}/ATBCmder-${APP_VERSION}-${PKG_SUFFIX}.pkg"
+PKG_PATH="${DIST_DIR}/ATBCmder-${APP_VERSION}-macos-${PKG_SUFFIX}.pkg"
 
 echo "📦 Generating signed PKG: $PKG_PATH"
 productbuild --component-compression auto --component "$APP_BUNDLE" /Applications --sign "$INSTALL_CERT_NAME" "$PKG_PATH"

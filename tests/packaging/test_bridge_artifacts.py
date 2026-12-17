@@ -191,4 +191,4 @@ def test_store_pkg_honors_per_target_minimum_system_version(
     assert f"MinOS:          {expected_minos}" in result.stdout
     info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
     assert info["LSMinimumSystemVersion"] == expected_minos
-    assert (project / f"build/dist/ATBCmder-9.8.7-{pkg_suffix}.pkg").is_file()
+    assert (project / f"build/dist/ATBCmder-9.8.7-macos-{pkg_suffix}.pkg").is_file()

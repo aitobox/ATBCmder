@@ -146,7 +146,7 @@ def test_p1_01_build_app_dmg_dmg_path_after_runtime_metadata_and_appkit(tmp_path
     assert "-Wl,-needed_framework,AppKit" in script_text
 
     metadata_pos = script_text.index('read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"')
-    dmg_path_pos = script_text.index('local DMG_PATH="$PROJECT_ROOT/build/${APP_NAME}-${APP_VERSION}-${TARGET_ARCH}.dmg"')
+    dmg_path_pos = script_text.index('local DMG_PATH="$PROJECT_ROOT/build/${APP_NAME}-${APP_VERSION}-macos-${TARGET_ARCH}.dmg"')
     assert dmg_path_pos > metadata_pos
 
     # Exercise the actual slice in bash with a mocked package_metadata.py
@@ -178,7 +178,7 @@ def test_p1_01_build_app_dmg_dmg_path_after_runtime_metadata_and_appkit(tmp_path
     )
     res = subprocess.run(["/bin/bash", str(harness)], capture_output=True, text=True, timeout=10)
     assert res.returncode == 0, res.stderr
-    assert f"DMG_PATH={tmp_path}/build/ATBCmder-9.4.2-arm64.dmg" in res.stdout
+    assert f"DMG_PATH={tmp_path}/build/ATBCmder-9.4.2-macos-arm64.dmg" in res.stdout
     assert "-Wl,-needed_framework,AppKit" in res.stdout
 
 

@@ -220,7 +220,7 @@ def generate_workflow_yaml(
     if include_linux:
         lines.extend([
             "      build_linux_arm64:",
-            "        description: 'Also build and test the Linux arm64 tarball'",
+            "        description: 'Also build and test Linux arm64 packages (tar.gz, deb, rpm)'",
             "        type: boolean",
             "        default: true",
         ])
@@ -228,6 +228,13 @@ def generate_workflow_yaml(
         "",
         "permissions:",
         "  contents: write",
+    ])
+    if create_release and include_linux:
+        lines.extend([
+            "  pages: write",
+            "  id-token: write",
+        ])
+    lines.extend([
         "",
         "concurrency:",
         "  group: ${{ github.workflow }}-${{ github.ref }}",
@@ -566,17 +573,19 @@ def generate_workflow_yaml(
 
         manifest_platforms: List[str] = []
         if has_dmg and arch in ("arm64", "both"):
-            manifest_platforms.append('            --platform "darwin-aarch64=*arm64*.dmg" \\')
+            manifest_platforms.append('            --platform "darwin-aarch64=*-macos-arm64.dmg" \\')
         if has_dmg and arch in ("x86_64", "both"):
-            manifest_platforms.append('            --platform "darwin-x86_64=*x86_64*.dmg" \\')
+            manifest_platforms.append('            --platform "darwin-x86_64=*-macos-x86_64.dmg" \\')
         if include_linux:
             manifest_platforms.extend([
-                '            --platform "linux-x86_64=*-x86_64.AppImage" \\',
+                '            --platform "linux-x86_64=*-linux-x86_64.AppImage" \\',
                 '            --platform "linux-x86_64-tarball=*-linux-x86_64.tar.gz" \\',
                 '            --platform "linux-x86_64-deb=*_amd64.deb" \\',
                 '            --platform "linux-x86_64-rpm=*.x86_64.rpm" \\',
                 '            --optional-platform "linux-aarch64-tarball=*-linux-arm64.tar.gz" \\',
                 '            --optional-platform "linux-aarch64=*-linux-arm64.tar.gz" \\',
+                '            --optional-platform "linux-aarch64-deb=*_arm64.deb" \\',
+                '            --optional-platform "linux-aarch64-rpm=*.aarch64.rpm" \\',
             ])
 
         if manifest_platforms:
@@ -652,6 +661,17 @@ def generate_workflow_yaml(
             '            echo "Failed to upload release assets after 5 attempts." >&2',
             "            exit 1",
             "          fi",
+        ])
+
+    if create_release and include_linux:
+        lines.extend([
+            "",
+            "  publish-linux-channels:",
+            "    name: Publish Linux APT/RPM Repos & AUR",
+            "    needs: [publish-release]",
+            "    if: startsWith(github.ref, 'refs/tags/')",
+            "    uses: ./.github/workflows/publish-linux-channels.yml",
+            "    secrets: inherit",
         ])
 
     return "\n".join(lines) + "\n"

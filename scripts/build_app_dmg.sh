@@ -168,7 +168,7 @@ build_single_arch() {
     export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
     PACKAGE_METADATA=$("$VENV_PYTHON" "$PROJECT_ROOT/scripts/package_metadata.py" --check-runtime --shell)
     read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
-    local DMG_PATH="$PROJECT_ROOT/build/${APP_NAME}-${APP_VERSION}-${TARGET_ARCH}.dmg"
+    local DMG_PATH="$PROJECT_ROOT/build/${APP_NAME}-${APP_VERSION}-macos-${TARGET_ARCH}.dmg"
     "${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --check --arch "${TARGET_ARCH:-$(uname -m)}"
 
     "$VENV_PYTHON" "$PROJECT_ROOT/scripts/check_cloud_dependencies.py" --install

@@ -1,0 +1,178 @@
+name: Publish Linux APT/RPM Repos & AUR
+
+'on':
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing GitHub Release tag (leave blank to use the latest published release)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-linux-channels-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy-linux-repos:
+    name: Deploy GPG-Signed APT & RPM Repos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check GPG repository signing secret
+        id: check
+        env:
+          LINUX_REPO_GPG_PRIVATE_KEY: ${{ secrets.LINUX_REPO_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "${LINUX_REPO_GPG_PRIVATE_KEY:-}" ]; then
+            echo "⚠️ LINUX_REPO_GPG_PRIVATE_KEY is not set; skipping APT/RPM repository publishing."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out repository
+        if: steps.check.outputs.enabled == 'true' && github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+
+      - name: Download pre-built Pages repository artifact (workflow_call)
+        if: steps.check.outputs.enabled == 'true' && github.event_name != 'workflow_dispatch'
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-repo-pages
+          path: repo_pages
+
+      - name: Resolve release and rebuild APT/RPM repositories (workflow_dispatch)
+        if: steps.check.outputs.enabled == 'true' && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LINUX_REPO_GPG_PRIVATE_KEY: ${{ secrets.LINUX_REPO_GPG_PRIVATE_KEY }}
+          LINUX_REPO_GPG_PASSPHRASE: ${{ secrets.LINUX_REPO_GPG_PASSPHRASE }}
+          LINUX_UPDATE_SIGNING_KEY: ${{ secrets.LINUX_UPDATE_SIGNING_KEY }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          TAG="${INPUT_TAG}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release list --limit 1 --json tagName --jq '.[0].tagName')
+          fi
+          if [ -z "$TAG" ]; then
+            echo "❌ Error: could not resolve a GitHub Release tag." >&2
+            exit 1
+          fi
+          echo "📦 Building repositories from GitHub Release ${TAG}..."
+          mkdir -p release_assets repo_pages
+          gh release download "$TAG" --dir release_assets --pattern '*.deb' --pattern '*.rpm'
+
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            gnupg dpkg-dev apt-utils rpm createrepo-c python3-cryptography
+
+          APP_VERSION="${TAG#v}" bash scripts/linux/build_linux_repos.sh release_assets repo_pages
+          python3 scripts/linux/sign_artifacts.py release_assets
+
+          shopt -s nullglob
+          UPLOAD_FILES=(
+            release_assets/Packages
+            release_assets/Packages.gz
+            release_assets/Release
+            release_assets/Release.gpg
+            release_assets/InRelease
+            release_assets/atbcmder.gpg
+            release_assets/atbcmder.asc
+            release_assets/*.rpm
+            release_assets/*.rpm.sha256
+            release_assets/*.rpm.sig
+          )
+          if [ "${#UPLOAD_FILES[@]}" -gt 0 ]; then
+            gh release upload "$TAG" "${UPLOAD_FILES[@]}" --clobber
+          fi
+
+      - name: Configure GitHub Pages
+        if: steps.check.outputs.enabled == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        if: steps.check.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: repo_pages
+
+      - name: Deploy RPM repository to GitHub Pages
+        if: steps.check.outputs.enabled == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  publish-aur:
+    name: Publish AUR Package (atbcmder-bin)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check AUR SSH secret
+        id: check
+        env:
+          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+        run: |
+          if [ -z "${AUR_SSH_PRIVATE_KEY:-}" ]; then
+            echo "⚠️ AUR_SSH_PRIVATE_KEY is not set; skipping AUR publishing."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out repository
+        if: steps.check.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+
+      - name: Download Linux packages artifact (workflow_call)
+        if: steps.check.outputs.enabled == 'true' && github.event_name != 'workflow_dispatch'
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages
+          path: aur_stage
+
+      - name: Download release assets for AUR (workflow_dispatch)
+        if: steps.check.outputs.enabled == 'true' && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          TAG="${INPUT_TAG}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release list --limit 1 --json tagName --jq '.[0].tagName')
+          fi
+          if [ -z "$TAG" ]; then
+            echo "❌ Error: could not resolve a GitHub Release tag." >&2
+            exit 1
+          fi
+          mkdir -p aur_stage
+          gh release download "$TAG" --dir aur_stage \
+            --pattern 'PKGBUILD' \
+            --pattern '.SRCINFO' \
+            --pattern 'ATBCmder-*-linux-x86_64.tar.gz.sha256' || true
+          if [ ! -s aur_stage/.SRCINFO ]; then
+            SHA=$(awk '{print $1; exit}' aur_stage/ATBCmder-*-linux-x86_64.tar.gz.sha256)
+            VER="${TAG#v}"
+            python3 scripts/linux/render_aur_pkgbuild.py \
+              --version "$VER" --sha256 "$SHA" \
+              --output aur_stage/PKGBUILD --srcinfo-output aur_stage/.SRCINFO
+          fi
+
+      - name: Push PKGBUILD and .SRCINFO to AUR
+        if: steps.check.outputs.enabled == 'true'
+        env:
+          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+        run: bash scripts/linux/publish_aur.sh aur_stage/PKGBUILD aur_stage/.SRCINFO

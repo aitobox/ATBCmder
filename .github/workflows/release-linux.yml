@@ -4,13 +4,13 @@ name: Release Linux packages
   workflow_call:
     inputs:
       build_arm64:
-        description: 'Also build and test the arm64 tarball (needs GitHub arm64 runners)'
+        description: 'Also build and test Linux arm64 packages (tar.gz, deb, rpm)'
         type: boolean
         default: true
   workflow_dispatch:
     inputs:
       build_arm64:
-        description: 'Also build and test the arm64 tarball (needs GitHub arm64 runners)'
+        description: 'Also build and test Linux arm64 packages (tar.gz, deb, rpm)'
         type: boolean
         default: true
 
@@ -143,14 +143,15 @@ jobs:
             build/linux/out/*.sha256
             build/linux/out/*.sig
             build/linux/out/PKGBUILD
+            build/linux/out/.SRCINFO
           if-no-files-found: error
 
   build-packages-arm64:
-    name: Build Linux arm64 tarball (Debian 11)
+    name: Build Linux arm64 packages (Debian 11)
     if: inputs.build_arm64 != false
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
-    # glibc 2.31 / GLIBCXX 3.4.28 keeps the arm64 tarball running on Debian 11+, Ubuntu 20.04+,
+    # glibc 2.31 / GLIBCXX 3.4.28 keeps the arm64 packages running on Debian 11+, Ubuntu 20.04+,
     # Raspberry Pi OS Bullseye+ and RHEL 9+.
     container: python:3.12-bullseye
 
@@ -175,10 +176,14 @@ jobs:
           sed -i 's|http://deb.debian.org/debian-security|http://archive.debian.org/debian-security|g' /etc/apt/sources.list
           apt-get -o Acquire::Check-Valid-Until=false update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            patchelf ccache file binutils \
+            curl patchelf ccache file binutils \
             libxcb-cursor0 libxcb-util1 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-icccm4 \
             libxcb-shape0 libxcb-xinerama0 libxcb-xinput0 libzstd1 libatomic1 \
             libbrotli1 libsm6 libice6 libtiff5 libwebp6 libwebpdemux2 libwebpmux3
+          curl -fsSL --retry 5 --retry-delay 5 --retry-connrefused --connect-timeout 30 -o /tmp/nfpm.tar.gz \
+            "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_arm64.tar.gz"
+          tar -xzf /tmp/nfpm.tar.gz -C /usr/local/bin nfpm
+          nfpm --version
 
       - name: Cache pip packages
         uses: actions/cache@v4
@@ -238,10 +243,10 @@ jobs:
       - name: Check the bundle's ELF ABI floor
         run: '"$PYTHON_BIN" scripts/linux/verify_linux_abi.py --arch arm64 build/linux/atbcmder.dist'
 
-      - name: Package the arm64 tarball
+      - name: Package arm64 tarball, deb and rpm
         env:
           TARGET_ARCH: arm64
-          PACKAGE_FORMATS: tarball
+          PACKAGE_FORMATS: all
         run: bash scripts/linux/package_all_linux.sh
 
       - name: Write checksums and signatures
@@ -251,12 +256,14 @@ jobs:
           # Write .sha256 checksums for all artifacts and .sig when signing key is configured.
           "$PYTHON_BIN" scripts/linux/sign_artifacts.py build/linux/out
 
-      - name: Upload arm64 Linux tarball
+      - name: Upload arm64 Linux packages
         uses: actions/upload-artifact@v4
         with:
           name: linux-packages-arm64
           path: |
             build/linux/out/*.tar.gz
+            build/linux/out/*.deb
+            build/linux/out/*.rpm
             build/linux/out/*.sha256
             build/linux/out/*.sig
           if-no-files-found: error
@@ -382,6 +389,69 @@ jobs:
           TARGET_ARCH: arm64
         run: bash scripts/linux/smoke_test_packages.sh dist tarball-clean
 
+  smoke-test-arm64:
+    name: Smoke test (arm64) on ${{ matrix.image }}
+    needs: build-packages-arm64
+    if: inputs.build_arm64 != false
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: 'debian:12'
+            formats: 'deb'
+          - image: 'ubuntu:22.04'
+            formats: 'deb'
+          - image: 'fedora:latest'
+            formats: 'rpm-dnf'
+          - image: 'opensuse/leap:15.6'
+            formats: 'rpm-zypper'
+
+    steps:
+      - name: Install checkout prerequisites
+        shell: sh
+        run: |
+          if ! command -v tar >/dev/null 2>&1 || ! command -v gzip >/dev/null 2>&1; then
+            if command -v zypper >/dev/null 2>&1; then
+              sed -i 's|download\.opensuse\.org|cdn.opensuse.org|g' /etc/zypp/repos.d/*.repo 2>/dev/null || true
+              zypper --non-interactive modifyrepo --disable repo-openh264 >/dev/null 2>&1 || true
+              ok=0
+              for attempt in 1 2 3 4 5; do
+                if [ "$attempt" -gt 1 ]; then
+                  zypper --non-interactive clean --metadata >/dev/null 2>&1 || true
+                fi
+                if zypper --non-interactive install --no-recommends tar gzip; then
+                  ok=1
+                  break
+                fi
+                echo "zypper install failed (attempt ${attempt}/5); retrying in 10s..." >&2
+                sleep 10
+              done
+              [ "$ok" -eq 1 ]
+            elif command -v dnf >/dev/null 2>&1; then
+              dnf install -y tar gzip
+            elif command -v apt-get >/dev/null 2>&1; then
+              apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tar gzip
+            fi
+          fi
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download arm64 Linux packages
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-arm64
+          path: dist
+
+      - name: Install, check and start each package
+        env:
+          QT_QPA_PLATFORM: offscreen
+          TARGET_ARCH: arm64
+        run: bash scripts/linux/smoke_test_packages.sh dist ${{ matrix.formats }}
+
   # Fan-in: once every smoke test passed, publish one flat linux-packages artifact for the CDN
   # and attach the files to the GitHub Release on tags. Runs when arm64 was skipped on purpose
   # (build_arm64=false) but never after a failure or cancellation.
@@ -389,7 +459,7 @@ jobs:
     name: Publish Linux packages
     # build-packages-arm64 is listed so a failed arm64 build blocks publishing instead of
     # skipping its smoke test and letting an x86_64-only release through.
-    needs: [smoke-test, smoke-test-tarball-x86_64, build-packages-arm64, smoke-test-tarball-arm64]
+    needs: [smoke-test, smoke-test-tarball-x86_64, build-packages-arm64, smoke-test-arm64, smoke-test-tarball-arm64]
     if: >-
       always() &&
       !contains(needs.*.result, 'failure') &&
@@ -402,18 +472,41 @@ jobs:
       contents: write
 
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Download x86_64 Linux packages
         uses: actions/download-artifact@v4
         with:
           name: linux-packages-x86_64
           path: release_assets
 
-      - name: Download arm64 Linux tarball
-        if: needs.smoke-test-tarball-arm64.result == 'success'
+      - name: Download arm64 Linux packages
+        if: needs.smoke-test-arm64.result == 'success' && needs.smoke-test-tarball-arm64.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: linux-packages-arm64
           path: release_assets
+
+      - name: Build GPG-signed APT & RPM repositories
+        id: build-repos
+        env:
+          LINUX_REPO_GPG_PRIVATE_KEY: ${{ secrets.LINUX_REPO_GPG_PRIVATE_KEY }}
+          LINUX_REPO_GPG_PASSPHRASE: ${{ secrets.LINUX_REPO_GPG_PASSPHRASE }}
+          LINUX_UPDATE_SIGNING_KEY: ${{ secrets.LINUX_UPDATE_SIGNING_KEY }}
+        run: |
+          if [ -z "${LINUX_REPO_GPG_PRIVATE_KEY:-}" ]; then
+            echo "⚠️ LINUX_REPO_GPG_PRIVATE_KEY is not set; skipping GPG-signed APT/RPM repository generation."
+            echo "has_pages=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            gnupg dpkg-dev apt-utils rpm createrepo-c python3-cryptography
+          bash scripts/linux/build_linux_repos.sh release_assets repo_pages
+          # Recompute .sha256 / .sig sidecars after rpmsign modifies the .rpm headers.
+          python3 scripts/linux/sign_artifacts.py release_assets
+          echo "has_pages=true" >> "$GITHUB_OUTPUT"
 
       - name: List Linux release assets
         run: ls -lh release_assets/
@@ -423,6 +516,14 @@ jobs:
         with:
           name: linux-packages
           path: release_assets/*
+          if-no-files-found: error
+
+      - name: Upload Linux RPM repository for GitHub Pages
+        if: steps.build-repos.outputs.has_pages == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-repo-pages
+          path: repo_pages
           if-no-files-found: error
 
       - name: Attach Linux packages to the GitHub Release

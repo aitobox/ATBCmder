@@ -149,7 +149,7 @@ Build `build/ATBCmder.app` for the host architecture using Nuitka and the `ATBCm
   ./scripts/build_app_dmg.sh x86_64   # Intel x86_64 DMG
   ./scripts/build_app_dmg.sh all      # Both architectures
   ```
-  Outputs `build/ATBCmder-<version>-<arch>.dmg` and its `.sha256` sidecar.
+  Outputs `build/ATBCmder-<version>-macos-<arch>.dmg` and its `.sha256` sidecar.
 - **Repackaging an existing `build/ATBCmder.app`**:
   1. Verify `DEV_ID_CERT` in [`scripts/package_dmg.sh`](../scripts/package_dmg.sh).
   2. Run `./scripts/package_dmg.sh`.
@@ -226,7 +226,8 @@ git push origin v3.4.0
 3. **Unified GitHub Release Publishing**:
    - Invokes [`.github/workflows/release-linux.yml`](../.github/workflows/release-linux.yml) (`linux-release` job) in parallel with macOS builds so both platforms converge into a single `publish-release` job.
    - Runs [`scripts/ci/generate_latest_json.py`](../scripts/ci/generate_latest_json.py) to extract version release notes, write missing `.sha256` sidecars, generate `checksums.txt`, and emit one unified `latest.json` manifest.
-   - Attaches `ATBCmder-<version>-arm64.dmg`, `ATBCmder-<version>-x86_64.dmg`, `ATBCmder-<version>-arm64.pkg` (`LSMinimumSystemVersion` 13.0), `ATBCmder-<version>-universal.pkg` (`LSMinimumSystemVersion` 12.0), all Linux packages (`AppImage`, `tar.gz`, `deb`, `rpm`, `PKGBUILD`), `.sha256`/`.sig` sidecars, `checksums.txt`, and `latest.json`.
+   - Attaches `ATBCmder-<version>-macos-arm64.dmg`, `ATBCmder-<version>-macos-x86_64.dmg`, `ATBCmder-<version>-macos-arm64.pkg` (`LSMinimumSystemVersion` 13.0), `ATBCmder-<version>-macos-universal.pkg` (`LSMinimumSystemVersion` 12.0), all Linux packages (`AppImage`, `tar.gz`, `deb`, `rpm`, `PKGBUILD`, `.SRCINFO`), `.sha256`/`.sig` sidecars, `checksums.txt`, `latest.json`, and (when GPG signing is configured) the flat APT repository metadata (`Packages`, `Packages.gz`, `Release`, `Release.gpg`, `InRelease`, `atbcmder.gpg`, `atbcmder.asc`).
+   - Triggers [`.github/workflows/publish-linux-channels.yml`](../.github/workflows/publish-linux-channels.yml) on tag releases to deploy the GPG-signed RPM repository to GitHub Pages and push updated `PKGBUILD`/`.SRCINFO` to AUR when secrets are configured.
    - Clients check GitHub Releases `latest.json` as the primary update channel and automatically fall back to the self-hosted CDN mirror (`https://storage.aitobox.com/@s/bNAshV6G/ATBCmder`) when GitHub is unreachable or missing a matching asset.
 
 ### Required Apple Certificates & GitHub Secrets
@@ -292,7 +293,7 @@ Linux release builds target two CPU architectures. Each one is built inside an o
 | Architecture | Build image | PySide6 | Minimum glibc | Minimum GLIBCXX | Formats |
 |---|---|---|---|---|---|
 | `x86_64` | `quay.io/pypa/manylinux_2_28_x86_64` | From `pyproject.toml` | 2.28 | 3.4.25 | AppImage, tarball, deb, rpm, AUR |
-| `arm64` | `python:3.12-bullseye` (on an arm64 host) | `6.8.0.2` (pinned) | 2.31 | 3.4.28 | Tarball only |
+| `arm64` | `python:3.12-bullseye` (on an arm64 host) | `6.8.0.2` (pinned) | 2.31 | 3.4.28 | tarball, deb, rpm |
 
 The arm64 build pins `PySide6==6.8.0.2` (with matching `PySide6_Essentials`, `PySide6_Addons` and `shiboken6`) through a pip constraints file, because later aarch64 wheels require a newer glibc than Debian Bullseye ships. `pyproject.toml` itself is not changed.
 
@@ -326,21 +327,23 @@ GOARCH=arm64 bash scripts/linux/build_atbsys_linux.sh
 bash scripts/linux/build_nuitka_linux.sh
 bash scripts/linux/prune_linux_bundle.sh
 "$PYTHON_BIN" scripts/linux/verify_linux_abi.py --arch arm64 build/linux/atbcmder.dist
-TARGET_ARCH=arm64 PACKAGE_FORMATS=tarball bash scripts/linux/package_all_linux.sh
+TARGET_ARCH=arm64 PACKAGE_FORMATS=all bash scripts/linux/package_all_linux.sh
 ```
 
-`TARGET_ARCH` accepts `x86_64` (or `amd64`) and `arm64` (or `aarch64`). `PACKAGE_FORMATS` defaults to `all` on `x86_64` and to `tarball` on `arm64`; `all` is rejected on `arm64`.
+`TARGET_ARCH` accepts `x86_64` (or `amd64`) and `arm64` (or `aarch64`). `PACKAGE_FORMATS` defaults to `all` (which builds `tarball`, `deb`, `rpm` on both architectures, plus `AppImage` and `PKGBUILD`/`.SRCINFO` on `x86_64`); set `PACKAGE_FORMATS=tarball` when `nfpm` is not installed.
 
 Artifacts are written to `build/linux/out/` (or `dist/` in CI), each stamped with an `install_source` marker used by the in-app updater:
 
 | Artifact | Description | `install_source` |
 |---|---|---|
-| `ATBCmder-<ver>-x86_64.AppImage` | Single-file portable AppImage | `appimage` |
+| `ATBCmder-<ver>-linux-x86_64.AppImage` | Single-file portable AppImage (`x86_64`) | `appimage` |
 | `ATBCmder-<ver>-linux-x86_64.tar.gz` | Extract-and-run portable tarball (`x86_64`) | `tarball` |
 | `ATBCmder-<ver>-linux-arm64.tar.gz` | Extract-and-run portable tarball (`arm64`) | `tarball` |
-| `atbcmder_<ver>_amd64.deb` | Debian / Ubuntu package | `deb` |
-| `atbcmder-<ver>-1.x86_64.rpm` | Fedora / openSUSE package | `rpm` |
-| `PKGBUILD` | AUR recipe for `atbcmder-bin` (tarball-backed) | `aur` |
+| `atbcmder_<ver>_amd64.deb` | Debian / Ubuntu package (`x86_64`) | `deb` |
+| `atbcmder_<ver>_arm64.deb` | Debian / Ubuntu package (`arm64`) | `deb` |
+| `atbcmder-<ver>-1.x86_64.rpm` | Fedora / openSUSE package (`x86_64`) | `rpm` |
+| `atbcmder-<ver>-1.aarch64.rpm` | Fedora / openSUSE package (`arm64`) | `rpm` |
+| `PKGBUILD`, `.SRCINFO` | AUR recipe for `atbcmder-bin` (tarball-backed) | `aur` |
 
 Each portable tarball unpacks into a single `ATBCmder-<ver>-linux-<arch>/` folder that holds the Nuitka bundle, a `bin/atbcmder` launcher (it resolves symlinks, so it can be linked into `~/.local/bin` or `/usr/local/bin`, and defaults `QT_QPA_PLATFORM` to `wayland;xcb`), and a `README.txt` that states the architecture and the glibc / GLIBCXX floor.
 
@@ -352,13 +355,29 @@ Each portable tarball unpacks into a single `ATBCmder-<ver>-linux-<arch>/` folde
 [`.github/workflows/release-linux.yml`](../.github/workflows/release-linux.yml) is invoked by [`.github/workflows/release.yml`](../.github/workflows/release.yml) on version tags (`workflow_call`) and can also be triggered manually via `workflow_dispatch`:
 
 1. `build-packages` builds, checks and packages `x86_64` and uploads the `linux-packages-x86_64` artifact.
-2. `build-packages-arm64` does the same for `arm64` on an `ubuntu-24.04-arm` runner and uploads `linux-packages-arm64`. On manual runs it can be turned off with the `build_arm64` input (default `true`).
-3. `smoke-test` installs the native packages on Debian 12, Ubuntu 22.04, Fedora and openSUSE Leap. `smoke-test-tarball-x86_64` (AlmaLinux 8, Ubuntu 20.04, Ubuntu 24.04, Fedora) and `smoke-test-tarball-arm64` (Debian 11, Ubuntu 20.04, Ubuntu 24.04, Fedora) run each tarball on a bare system with only the desktop runtime installed (`smoke_test_packages.sh dist tarball-clean`), which proves the bundled XCB libraries are enough.
-4. `publish-linux-release` merges both architectures into one `linux-packages` artifact. When called from `release.yml`, the parent workflow's `publish-release` job aggregates these packages with the macOS artifacts into a single `latest.json` and publishes everything atomically to GitHub Releases.
+2. `build-packages-arm64` does the same for `arm64` (`tar.gz`, `deb`, `rpm`) on an `ubuntu-24.04-arm` runner and uploads `linux-packages-arm64`. On manual runs it can be turned off with the `build_arm64` input (default `true`).
+3. `smoke-test` and `smoke-test-arm64` install the native `.deb`/`.rpm` (and `x86_64` AppImage) packages on Debian 12, Ubuntu 22.04, Fedora and openSUSE Leap. `smoke-test-tarball-x86_64` and `smoke-test-tarball-arm64` run each tarball on bare containers with only the desktop runtime installed (`smoke_test_packages.sh dist tarball-clean`), which proves the bundled XCB libraries are enough.
+4. `publish-linux-release` merges both architectures into `linux-packages`. When `LINUX_REPO_GPG_PRIVATE_KEY` is configured, it runs [`scripts/linux/build_linux_repos.sh`](../scripts/linux/build_linux_repos.sh) to sign the `.rpm` files, build the flat APT repository metadata (`Packages`, `Packages.gz`, `Release`, `Release.gpg`, `InRelease`, `atbcmder.gpg`, `atbcmder.asc`), generate the GitHub Pages RPM repository (`linux-repo-pages` artifact), and re-run `sign_artifacts.py` so `.rpm.sha256` and `.rpm.sig` match the GPG-signed RPMs.
+5. [`.github/workflows/publish-linux-channels.yml`](../.github/workflows/publish-linux-channels.yml) deploys `linux-repo-pages` to GitHub Pages (`https://aitobox.github.io/ATBCmder/`) and pushes `PKGBUILD` + `.SRCINFO` to AUR (`atbcmder-bin`) via [`scripts/linux/publish_aur.sh`](../scripts/linux/publish_aur.sh). When the optional GPG or AUR secrets are unset, those steps skip cleanly without failing the release. You can also trigger `publish-linux-channels.yml` manually (`workflow_dispatch`) against an existing release tag.
 
 [`scripts/linux/smoke_test_packages.sh`](../scripts/linux/smoke_test_packages.sh) installs and smoke-tests each format and can be run locally against a `dist/` folder.
 
-### 3. Update Integrity & Optional Ed25519 Signing Keys
+### 3. Self-Hosted APT/RPM GPG Keys, GitHub Pages, & AUR Publishing
+All channel secrets are optional; missing secrets cause CI to skip the corresponding channel cleanly.
+
+1. **APT & RPM Repository GPG Key (`LINUX_REPO_GPG_PRIVATE_KEY`, optional `LINUX_REPO_GPG_PASSPHRASE`)**:
+   - Generate a dedicated RSA 4096 or Ed25519 signing key:
+     ```bash
+     gpg --quick-generate-key "ATBCmder Release Signing <cmder@aitobox.com>" rsa4096 sign,cert 0
+     gpg --armor --export-secret-keys cmder@aitobox.com
+     ```
+   - Save the ASCII-armored private key in GitHub **Settings → Secrets and variables → Actions → `LINUX_REPO_GPG_PRIVATE_KEY`** (and `LINUX_REPO_GPG_PASSPHRASE` if you set a passphrase).
+   - Enable GitHub Pages under **Settings → Pages → Source: GitHub Actions**.
+2. **AUR SSH Key (`AUR_SSH_PRIVATE_KEY`)**:
+   - Generate an Ed25519 SSH keypair (`ssh-keygen -t ed25519 -C "aur-atbcmder"`), add the public key to your [AUR account](https://aur.archlinux.org), and initialize the `atbcmder-bin` AUR repository once if it does not yet exist.
+   - Store the private key in GitHub Actions secret `AUR_SSH_PRIVATE_KEY`.
+
+### 4. Update Integrity & Optional Ed25519 Signing Keys
 AppImage and tarball installations support in-app updates from GitHub Releases (primary) or the self-hosted CDN (fallback). By default, downloads are verified over HTTPS against the published SHA-256 checksum (`latest.json` / `.sha256`). Optionally, an Ed25519 signature covering the exact artifact filename and its SHA-256 digest can be enforced:
 
 1. **Generate a keypair once** on a trusted machine:
@@ -373,9 +392,9 @@ When `LINUX_UPDATE_PUBLIC_KEY_HEX` is empty, writable AppImage and tarball insta
 
 To rotate keys: run `--keygen` again, ship a transitional release signed by the old key containing the new public key (or ask users to update manually once), then switch the secret.
 
-### 4. Publishing to the Fallback CDN Mirror
+### 5. Publishing to the Fallback CDN Mirror
 Tag builds publish every macOS and Linux asset plus `latest.json` and `checksums.txt` to GitHub Releases automatically. To keep the self-hosted fallback CDN mirror synchronized, upload the macOS DMGs and all files from the merged `linux-packages` workflow artifact (both architectures) together with their `.sha256` (and optional `.sig`) sidecars **flat** (no subdirectories) into `https://storage.aitobox.com/@s/bNAshV6G/ATBCmder`. The in-app updater selects the artifact matching the host OS, CPU architecture, and Linux `install_source`.
 
-### 5. Linux v1 Known Limitations
+### 6. Linux v1 Known Limitations
 - **Input methods**: Bundled PySide6 builds ship IBus and Compose input-method plugins. Wayland sessions use Qt's native `text-input` protocol. On X11 with `fcitx5`, set `QT_IM_MODULE=ibus` to use fcitx5's IBus compatibility frontend; bundled `fcitx5-qt` support is planned for a future release.
 - **Global hotkeys**: Wayland restricts applications from capturing global shortcuts, so global hotkeys are disabled under Wayland (logged at startup) and active under X11.

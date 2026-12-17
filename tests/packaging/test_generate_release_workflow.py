@@ -22,6 +22,11 @@ def test_generate_workflow_both_both_yes():
     assert jobs["linux-release"]["uses"] == "./.github/workflows/release-linux.yml"
     assert "publish-release" in jobs
     assert "linux-release" in jobs["publish-release"]["needs"]
+    assert "publish-linux-channels" in jobs
+    assert jobs["publish-linux-channels"]["uses"] == "./.github/workflows/publish-linux-channels.yml"
+    assert jobs["publish-linux-channels"]["needs"] == ["publish-release"]
+    assert data["permissions"]["pages"] == "write"
+    assert data["permissions"]["id-token"] == "write"
     assert "ubuntu" not in yaml_str
     matrix = jobs["build-matrix"]["strategy"]["matrix"]["include"]
     assert len(matrix) == 4
@@ -79,7 +84,16 @@ def test_generated_workflow_sets_per_target_pkg_deployment_targets():
     assert arm_step["env"]["MACOSX_DEPLOYMENT_TARGET"] == "13.0"
     assert uni_step["env"]["MACOSX_DEPLOYMENT_TARGET"] == "12.0"
     pub_steps = data["jobs"]["publish-release"]["steps"]
-    assert any("generate_latest_json.py" in str(s.get("run", "")) for s in pub_steps)
+    gen_step = next(s for s in pub_steps if "generate_latest_json.py" in str(s.get("run", "")))
+    gen_run = str(gen_step["run"])
+    for needle in (
+        "darwin-aarch64=*-macos-arm64.dmg",
+        "darwin-x86_64=*-macos-x86_64.dmg",
+        "linux-x86_64=*-linux-x86_64.AppImage",
+        "linux-aarch64-deb=*_arm64.deb",
+        "linux-aarch64-rpm=*.aarch64.rpm",
+    ):
+        assert needle in gen_run
     with open(".github/workflows/release.yml", "r", encoding="utf-8") as f:
         assert yaml_str == f.read()
 

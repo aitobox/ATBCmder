@@ -133,6 +133,8 @@ MIXED_ARCH_LISTING = """
 <a href="ATBCmder-2.1.0-linux-arm64.tar.gz">arm64 tarball</a>
 <a href="ATBCmder-2.1.0-linux-arm64.tar.gz.sha256">arm64 sum</a>
 <a href="ATBCmder-2.1.0-linux-arm64.tar.gz.sig">arm64 sig</a>
+<a href="atbcmder_2.1.0_arm64.deb">arm64 deb</a>
+<a href="atbcmder-2.1.0-1.aarch64.rpm">arm64 rpm</a>
 <a href="ATBCmder-2.3.0-linux-x86_64.tar.gz">x86_64 tarball</a>
 <a href="ATBCmder-2.3.0-linux-x86_64.tar.gz.sha256">x86_64 sum</a>
 <a href="ATBCmder-2.3.0-linux-x86_64.tar.gz.sig">x86_64 sig</a>
@@ -157,22 +159,36 @@ def test_normalize_linux_arch_detects_this_machine(monkeypatch):
     assert um.normalize_linux_arch() == "arm64"
 
 
-@pytest.mark.parametrize("source", ["tarball", "unknown"])
+@pytest.mark.parametrize(
+    ("source", "expected_file", "expected_version"),
+    [
+        ("tarball", ARM64_TARBALL, "2.1.0"),
+        ("unknown", ARM64_TARBALL, "2.1.0"),
+        ("deb", "atbcmder_2.1.0_arm64.deb", "2.1.0"),
+        ("rpm", "atbcmder-2.1.0-1.aarch64.rpm", "2.1.0"),
+    ],
+)
 @patch("urllib.request.urlopen")
-def test_arm64_fetch_picks_only_the_arm64_tarball(mock_urlopen, source):
+def test_arm64_fetch_picks_only_arm64_packages(mock_urlopen, source, expected_file, expected_version):
     _mock_listing(mock_urlopen, MIXED_ARCH_LISTING)
     info = um.fetch_latest_version(URL, platform_name="linux", install_source=source, arch="arm64")
     assert info is not None
-    assert (info.filename, info.version) == (ARM64_TARBALL, "2.1.0")
-    assert info.sha256_url == URL + ARM64_TARBALL + ".sha256"
-    assert info.sig_url == URL + ARM64_TARBALL + ".sig"
+    assert (info.filename, info.version) == (expected_file, expected_version)
 
 
-@pytest.mark.parametrize("source", ["appimage", "deb", "rpm"])
 @patch("urllib.request.urlopen")
-def test_arm64_fetch_never_offers_x86_64_only_formats(mock_urlopen, source):
+def test_arm64_fetch_never_offers_x86_only_appimage(mock_urlopen):
     _mock_listing(mock_urlopen, MIXED_ARCH_LISTING)
-    assert um.fetch_latest_version(URL, platform_name="linux", install_source=source, arch="aarch64") is None
+    assert um.fetch_latest_version(URL, platform_name="linux", install_source="appimage", arch="aarch64") is None
+
+
+@patch("urllib.request.urlopen")
+def test_x86_64_fetch_picks_standardized_linux_appimage_name(mock_urlopen):
+    listing = '<a href="ATBCmder-3.6.0-linux-x86_64.AppImage">new</a><a href="ATBCmder-3.5.0-x86_64.AppImage">old</a>'
+    _mock_listing(mock_urlopen, listing)
+    info = um.fetch_latest_version(URL, platform_name="linux", install_source="appimage", arch="x86_64")
+    assert info is not None
+    assert (info.filename, info.version) == ("ATBCmder-3.6.0-linux-x86_64.AppImage", "3.6.0")
 
 
 @patch("urllib.request.urlopen")
@@ -229,6 +245,9 @@ def test_macos_fetch_ignores_arm64_tarballs(mock_urlopen):
     [
         (ARM64_TARBALL, ARM64_TARBALL),
         ("ATBCmder-2.1.0-linux-x86_64.tar.gz", "ATBCmder-2.1.0-linux-x86_64.tar.gz"),
+        ("ATBCmder-3.6.0-linux-x86_64.AppImage", "ATBCmder-3.6.0-linux-x86_64.AppImage"),
+        ("atbcmder_3.6.0_arm64.deb", "atbcmder_3.6.0_arm64.deb"),
+        ("atbcmder-3.6.0-1.aarch64.rpm", "atbcmder-3.6.0-1.aarch64.rpm"),
         ("../ATBCmder-2.1.0-linux-arm64.tar.gz", ARM64_TARBALL),
         ("ATBCmder-2.1.0-linux-aarch64.tar.gz", None),
         ("ATBCmder-2.1.0-arm64.AppImage", None),

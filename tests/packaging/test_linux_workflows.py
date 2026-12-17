@@ -105,7 +105,7 @@ def test_linux_release_builds_in_manylinux_and_signs_every_package():
     upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
     assert upload["with"]["name"] == "linux-packages-x86_64"
     paths = upload["with"]["path"]
-    for pattern in ("*.tar.gz", "*.AppImage", "*.deb", "*.rpm", "*.sha256", "*.sig", "PKGBUILD"):
+    for pattern in ("*.tar.gz", "*.AppImage", "*.deb", "*.rpm", "*.sha256", "*.sig", "PKGBUILD", ".SRCINFO"):
         assert pattern in paths, pattern
     assert upload["with"]["if-no-files-found"] == "error"
 
@@ -155,11 +155,30 @@ def test_linux_release_builds_the_arm64_tarball_on_debian_11():
     nuitka_step = next(step for step in job["steps"] if "build_nuitka_linux.sh" in str(step.get("run", "")))
     assert nuitka_step["env"] == {"NUITKA_JOBS": "2", "NUITKA_LOW_MEMORY": "1"}
     package = next(step for step in job["steps"] if "package_all_linux.sh" in str(step.get("run", "")))
-    assert package["env"] == {"TARGET_ARCH": "arm64", "PACKAGE_FORMATS": "tarball"}
+    assert package["env"] == {"TARGET_ARCH": "arm64", "PACKAGE_FORMATS": "all"}
+    assert "nfpm" in text
     assert "sign_artifacts.py build/linux/out" in text
     upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
     assert upload["with"]["name"] == "linux-packages-arm64"
+    for pattern in ("*.tar.gz", "*.deb", "*.rpm", "*.sha256", "*.sig"):
+        assert pattern in upload["with"]["path"], pattern
     assert upload["with"]["if-no-files-found"] == "error"
+
+
+def test_linux_release_smoke_tests_arm64_deb_and_rpm():
+    job = _load(RELEASE_WORKFLOW)["jobs"]["smoke-test-arm64"]
+    assert job["needs"] == "build-packages-arm64"
+    assert job["if"] == ARM64_GATE
+    assert job["runs-on"] == "ubuntu-24.04-arm"
+    matrix = {entry["image"]: entry["formats"].split() for entry in job["strategy"]["matrix"]["include"]}
+    assert matrix == {
+        "debian:12": ["deb"],
+        "ubuntu:22.04": ["deb"],
+        "fedora:latest": ["rpm-dnf"],
+        "opensuse/leap:15.6": ["rpm-zypper"],
+    }
+    run = next(step for step in job["steps"] if "smoke_test_packages.sh" in str(step.get("run", "")))
+    assert run["env"] == {"QT_QPA_PLATFORM": "offscreen", "TARGET_ARCH": "arm64"}
 
 
 @pytest.mark.parametrize(("job_name", "needs", "runner", "arch", "images"), [
@@ -191,7 +210,7 @@ def test_linux_release_publishes_merged_packages_after_smoke_tests():
     job = jobs["publish-linux-release"]
     assert job["permissions"] == {"contents": "write"}
     assert job["needs"] == ["smoke-test", "smoke-test-tarball-x86_64", "build-packages-arm64",
-                            "smoke-test-tarball-arm64"]
+                            "smoke-test-arm64", "smoke-test-tarball-arm64"]
     condition = " ".join(job["if"].split())
     for clause in ("always()", "!contains(needs.*.result, 'failure')", "!contains(needs.*.result, 'cancelled')",
                    "needs.smoke-test.result == 'success'", "needs.smoke-test-tarball-x86_64.result == 'success'"):
@@ -199,13 +218,44 @@ def test_linux_release_publishes_merged_packages_after_smoke_tests():
     downloads = [step for step in job["steps"] if step.get("uses", "").startswith("actions/download-artifact")]
     assert [step["with"]["name"] for step in downloads] == ["linux-packages-x86_64", "linux-packages-arm64"]
     assert all(step["with"]["path"] == "release_assets" for step in downloads)
-    assert downloads[1]["if"] == "needs.smoke-test-tarball-arm64.result == 'success'"
-    upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
-    assert upload["with"]["name"] == "linux-packages"
-    assert upload["with"]["path"] == "release_assets/*"
+    assert downloads[1]["if"] == "needs.smoke-test-arm64.result == 'success' && needs.smoke-test-tarball-arm64.result == 'success'"
+    repo_step = next(step for step in job["steps"] if "build_linux_repos.sh" in str(step.get("run", "")))
+    repo_run = str(repo_step["run"])
+    assert repo_run.index("build_linux_repos.sh") < repo_run.index("sign_artifacts.py")
+    uploads = [step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact")]
+    assert [u["with"]["name"] for u in uploads] == ["linux-packages", "linux-repo-pages"]
+    assert uploads[0]["with"]["path"] == "release_assets/*"
+    assert uploads[1]["if"] == "steps.build-repos.outputs.has_pages == 'true'"
     release = next(step for step in job["steps"] if step.get("uses") == "softprops/action-gh-release@v2")
     assert release["if"] == "startsWith(github.ref, 'refs/tags/') && github.event_name != 'workflow_call'"
     assert release["with"]["files"] == "release_assets/*"
+
+
+CHANNELS_WORKFLOW = WORKFLOWS / "publish-linux-channels.yml"
+
+
+def test_publish_linux_channels_workflow_supports_call_and_dispatch_with_graceful_secret_skip():
+    data = _load(CHANNELS_WORKFLOW)
+    triggers = data.get("on") or data.get(True)
+    assert "workflow_call" in triggers
+    assert "workflow_dispatch" in triggers
+    assert "release_tag" in triggers["workflow_dispatch"]["inputs"]
+    assert data["permissions"] == {"contents": "read"}
+
+    repos_job = data["jobs"]["deploy-linux-repos"]
+    assert repos_job["permissions"] == {"contents": "write", "pages": "write", "id-token": "write"}
+    assert repos_job["environment"]["name"] == "github-pages"
+    repos_text = _steps_text(repos_job)
+    assert "LINUX_REPO_GPG_PRIVATE_KEY" in repos_text
+    assert "enabled=false" in repos_text
+    assert any(s.get("uses", "").startswith("actions/deploy-pages") for s in repos_job["steps"])
+
+    aur_job = data["jobs"]["publish-aur"]
+    assert aur_job["permissions"] == {"contents": "read"}
+    aur_text = _steps_text(aur_job)
+    assert "AUR_SSH_PRIVATE_KEY" in aur_text
+    assert "enabled=false" in aur_text
+    assert "publish_aur.sh" in aur_text
 
 
 def test_smoke_script_checks_version_licenses_install_source_and_headless_start():
@@ -283,7 +333,7 @@ def test_manual_linux_package_workflow_is_dispatch_only_and_matches_release_pins
     assert all("permissions" not in job for job in jobs.values())
     assert "gh-release" not in PACKAGE_WORKFLOW.read_text(encoding="utf-8")
     assert jobs["collect-linux-packages"]["needs"] == [
-        "build-x86_64", "build-arm64", "smoke-test-x86_64",
+        "build-x86_64", "build-arm64", "smoke-test-x86_64", "smoke-test-arm64",
         "smoke-test-tarball-x86_64", "smoke-test-tarball-arm64",
     ]
 

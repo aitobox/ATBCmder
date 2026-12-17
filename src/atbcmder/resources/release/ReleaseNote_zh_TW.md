@@ -1,7 +1,12 @@
-CurrentVersion: 3.5.0
+CurrentVersion: 3.5.1
 
 Release Note:
 ===========
+
+## 3.5.1 (2026-12-18)
+
+- test(watcher): drain setup debounce timer and pending children before quiet reports
+- build(release): standardize package names, add arm64 deb/rpm, and automate GPG APT/RPM repos and AUR
 
 ## 3.5.0 (2026-12-16)
 

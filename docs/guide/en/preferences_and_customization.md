@@ -657,10 +657,10 @@ ATBCmder supports full configuration redirection via the `ATBCMDER_CONFIG_PATH` 
 ```
 
 #### How Isolated Test Mode Operates:
-1. Provisions a clean, temporary test directory with `mktemp -d` (outside the repository).
-2. Copies factory baseline settings from `src/atbcmder/resources/test_config.xml` into it as `atbcmder.xml`.
-3. Points `ATBCMDER_CONFIG_PATH` at that directory.
-4. Spawns ATBCmder in Python. Any setting modified or deleted during the session affects only the temporary test directory, leaving your personal `~/Library/Preferences/atbcmder/` files 100% untouched. The directory is removed when the session ends.
+1. Provisions a clean, temporary test directory at `tests/.test_config/`.
+2. Copies factory baseline settings from `src/atbcmder/resources/test_config.xml` to `tests/.test_config/atbcmder.xml`.
+3. Sets `export ATBCMDER_CONFIG_PATH="$(pwd)/tests/.test_config"`.
+4. Spawns ATBCmder in Python. Any setting modified or deleted during the session affects only the temporary test directory, leaving your personal `~/Library/Preferences/atbcmder/` files 100% untouched.
 
 ---
 

@@ -21,14 +21,14 @@ The following decision matrix maps common file management objectives and technic
 │  TASK / GOAL                               TOOL / METHOD            KEYSTROKE          │
 │  ──────────────────────────────────────    ───────────────────────  ─────────────────  │
 │  [1] Mirror local projects to backup       Directory Synchronizer   Shift+F12 (⇧F12)   │
-│  [2] Reorganize photo libraries by date    Batch Multi-Rename Tool  Cmd+M (⌘M)         │
+│  [2] Reorganize photo libraries by date    Batch Multi-Rename Tool  Ctrl+M (⌃M)        │
 │  [3] Mount home/office NAS or server       Network VFS Manager     cm_ManageConnections│
 │  [4] Update config file in .zip archive    Archive VFS + Lister    Enter ➔ F4 ➔ Save   │
-│  [5] Reclaim disk space from nested clutter Flat Branch View        Cmd+B (⌘B) / Cmd+F│
+│  [5] Reclaim disk space from nested clutter Flat Branch View        Cmd+B (⌘B) / Alt+F7│
 │                                                                                        │
 │  ISSUE / SYMPTOM                           ROOT CAUSE              RESOLUTION          │
 │  ──────────────────────────────────────    ──────────────────────  ──────────────────  │
-│  "Operation not permitted" error           macOS Sandbox / TCC     cm_GrantFilesystemAccess│
+│  "Operation not permitted" error           macOS Sandbox / TCC     cm_GrantAccess      │
 │  Panels don't update external drives       FSEvents missing on FAT  attr_poll_interval │
 │  Want to experiment without risk           Production XML safety    ATBCmder_test.sh   │
 │  F-keys change brightness or volume        macOS hardware F-keys    Fn key or Settings │
@@ -42,17 +42,17 @@ The following decision matrix maps common file management objectives and technic
 | Action / Diagnostic | macOS Shortcut | Classic Commander Key | Command ID | Primary Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | **Directory Synchronize** | `Shift+F12` / `⇧F12` | `Shift+F12` | `cm_SyncDirs` | Compares and syncs dual-panel directory trees. |
-| **Batch Multi-Rename** | `Cmd+M` / `⌘M` | `Ctrl+M` | `cm_MultiRename` | Renames multiple files using tokens, counters, and RegEx. |
+| **Batch Multi-Rename** | `Ctrl+M` / `⌃M` | `Ctrl+M` | `cm_MultiRename` | Renames multiple files using tokens, counters, and RegEx. |
 | **Network Connections** | Menu: Network | `cm_ManageConnections`| `cm_ManageConnections`| Manages saved SMB, SFTP, WebDAV, and FTP server profiles. |
 | **Quick Network Connect** | Menu: Network | `cm_NetworkConnect` | `cm_NetworkConnect` | Ad-hoc connection dialog for remote servers. |
 | **Archive In-Place Edit** | `F4` / `Fn+F4` | `F4` | `cm_Edit` | Edits archive member; triggers `RepackWorker` on save. |
 | **Flat Branch View** | `Cmd+B` / `⌘B` | `Ctrl+B` | `cm_FlatView` | Recursively displays all nested files in a single flat list. |
 | **Advanced Search** | `Cmd+F` / `⌘F` | `Ctrl+F` | `cm_Search` | Multi-filter file search with "Feed to Listbox" output. |
-| **Grant Filesystem Access**| Menu: Configuration | — | `cm_GrantFilesystemAccess`| Launches macOS App Sandbox permission assistant. |
-| **Manual Panel Refresh** | `Cmd+R` / `⌘R` (`F9`) | `Ctrl+R` / `F9` | `cm_Refresh` | Forces an immediate directory re-read from disk. |
-| **Launch System Terminal** | `Cmd+J` / `⌘J` | `Ctrl+J` | `cm_RunTerm` | Spawns macOS Terminal at current panel path. |
-| **Calculate Folder Space** | `Alt+Shift+Return` / `⌥⇧⏎` (`Space`) | `Alt+Shift+Enter` (`Space`) | `cm_CountDirContent` / `cm_CalculateSpace` | Computes aggregate recursive byte size (`Space` for single, `Cmd+L` / `⌘L` for selected total). |
-| **Secure Wipe (Shred)** | `Option+Delete` / `⌥⌦` | `Alt+Delete` | `cm_Wipe` | Multi-pass overwrite and permanent file deletion. |
+| **Grant Filesystem Access**| Menu: File / Help | — | `cm_GrantFilesystemAccess`| Launches macOS App Sandbox permission assistant. |
+| **Manual Panel Refresh** | `Ctrl+R` / `⌃R` or `Cmd+R` / `⌘R` | `Ctrl+R` | `cm_Refresh` | Forces an immediate directory re-read from disk. |
+| **Launch System Terminal** | `Ctrl+J` / `⌃J` | `Ctrl+J` | `cm_RunTerm` | Spawns macOS Terminal at current panel path. |
+| **Calculate Folder Space** | `Alt+Shift+Return` / `⌥⇧⏎` (`Space`) | `Alt+Shift+Enter` (`Space`) | `cm_CountDirContent` / `cm_CalculateSpace` | Computes aggregate recursive byte size (`Space` for single, `Ctrl+L` for selected total). |
+| **Secure Wipe (Shred)** | `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` | Multi-pass overwrite and permanent file deletion. |
 
 ---
 
@@ -114,7 +114,7 @@ The following decision matrix maps common file management objectives and technic
    - Navigate into your camera import directory in the active panel.
    - Select all photos using **`Cmd+A`** (`⌘A`), or press **`+`** on your keyboard to enter a wildcard mask like `*.jpg;*.jpeg;*.cr3;*.arw`.
 2. **Launch the Batch Multi-Rename Tool**:
-   - Press **`Cmd+M`** (`⌘M` / `Ctrl+M`), or choose **File ➔ Multi-Rename Tool** from the menu bar.
+   - Press **`Ctrl+M`** (`⌃M`) or **`Cmd+M`** (`⌘M`), or choose **Files ➔ Multi-Rename Tool...** from the menu bar.
 3. **Define the Filename Mask**:
    - In the **File Name Mask** field, enter your desired structure using metadata tokens:
      ```
@@ -269,13 +269,13 @@ The following decision matrix maps common file management objectives and technic
 
 ---
 
-#### Method B: Targeted Filtering via Advanced Search (`Cmd+F` / `Ctrl+F`) & "Feed to Listbox"
+#### Method B: Targeted Filtering via Advanced Search (`Alt+F7`) & "Feed to Listbox"
 
 ![Advanced Search](images/advanced_search_dialog.png)  
 *Figure 9.6: Advanced Search dialog with size filter criteria and the "Feed to Listbox" button.*
 
 1. **Launch Advanced Search**:
-   - Press **`Cmd+F`** (`⌘F` / `Ctrl+F`) or select **Commands ➔ Search...**.
+   - Press **`Alt+F7`** (`⌥F7`) or select **Commands ➔ Search...**.
 2. **Define Size & Type Filters**:
    - In the **Search in** field, confirm your root directory.
    - Check the **Size** filter: select **`>`** and enter `100` with unit **`MB`** (or `1` **`GB`**).
@@ -289,11 +289,11 @@ The following decision matrix maps common file management objectives and technic
    - Unlike a static modal dialog, files in this tab behave like normal file panel items: you can preview them with Quick View (`Ctrl+Q` / `⌘Q`), inspect them in Universal Lister (`F3`), or mark multiple files with `Insert` / `Space`.
 5. **Review and Delete**:
    - Select unwanted files and press **`F8`** (`Fn+F8` / `cm_Delete`) to move them safely to the macOS Trash.
-   - If you need permanent, unrecoverable data erasure (e.g., clearing confidential client data), press **`Option+Delete`** (`⌥⌦` / `Alt+Delete` / `cm_Wipe`) to trigger secure multi-pass file shredding.
+   - If you need permanent, unrecoverable data erasure (e.g., clearing confidential client data), press **`Alt+Delete`** (`⌥⌫` / `cm_Wipe`) to trigger secure multi-pass file shredding.
 
 > [!TIP]
 > **⚡ Pro Tip: Identifying Identical Duplicate Files via Checksums**:
-> If you suspect multiple large files are exact duplicates, select them and choose **File ➔ Calculate Checksum...** (`cm_CalculateChecksum` / `cm_CheckSumCalc`). Choose **SHA-256** and click Calculate. Matching hash digests confirm 100% binary duplicates, allowing you to delete superfluous copies with complete confidence.
+> If you suspect multiple large files are exact duplicates, select them and press **`Ctrl+X`** (`⌃X` / `cm_CheckSumCalc`). Choose **SHA-256** and click Calculate. Matching hash digests confirm 100% binary duplicates, allowing you to delete superfluous copies with complete confidence.
 
 ---
 
@@ -412,50 +412,50 @@ If ATBCmder has not been granted filesystem access, you may experience:
 
 #### Solution 1: Use the App Sandbox Onboarding Assistant (`cm_GrantFilesystemAccess`)
 
-ATBCmder includes a built-in onboarding assistant designed to guide you through Full Disk Access (FDA), external drive access (`/Volumes`), and on-demand Security-Scoped Bookmarks:
+ATBCmder includes a built-in onboarding assistant designed to register persistent security bookmarks with macOS:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  Grant Filesystem Access                                [x] │
 ├─────────────────────────────────────────────────────────────┤
-│  Because this version of ATBCmder is distributed via the    │
-│  Mac App Store, it runs inside a secure sandbox.            │
+│  Because this version of ATBCmder runs inside a secure      │
+│  macOS Sandbox, it needs your permission to access          │
+│  critical folders.                                          │
 │                                                             │
-│  Two switches to unlock full file superpowers:              │
-│  1. Full Disk Access (FDA) — unlocks system-protected data. │
-│  2. External Disks (/Volumes) — frees sandboxed folders.    │
-│                                                             │
-│  [  Drag Icon to Grant Full Disk Access…  ]                 │
-│  (or [  Open Full Disk Access Settings…  ])                 │
+│  [  Grant Access to Root Directory (/)  ]                   │
 │                                                             │
 │  [  Grant Access to External Disks (/Volumes)  ]            │
-│  (plus [ Grant Access to Folder (...) ] when on-demand)     │
 │                                                             │
-│  [ Restart ATBCmder Now ]  *(shown once FDA is active)*     │
+│  [  Open Full Disk Access Settings…  ]                      │
+│                                                             │
+│  Root directory access is required by the App Sandbox.      │
+│  Full Disk Access is a separate macOS permission for        │
+│  protected user data.                                       │
 │                                                   [ Done ]  │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-1. From the menu bar, choose **Configuration** ➔ **Grant Filesystem Access**, or trigger command **`cm_GrantFilesystemAccess`**.
-2. **Grant Full Disk Access (FDA)** (see Solution 2 below):
-   * Click **"Drag Icon to Grant Full Disk Access…"** (or **"Open Full Disk Access Settings…"** if the fallback button is shown).
-   * Drag the ATBCmder icon from the floating Drag-to-Grant panel straight into **System Settings ➔ Privacy & Security ➔ Full Disk Access** (or add ATBCmder manually and toggle it **ON**).
-   * Once granted, click **"Restart ATBCmder Now"** (`Quit & Reopen`) so TCC permissions take full effect.
-3. **Grant External Disks (`/Volumes`) & Home (`~`) Access**:
-   * Click **"Grant Access to External Disks (`/Volumes`)"** and approve `/Volumes` in the native `NSOpenPanel` sheet.
-   * Selecting `Macintosh HD` inside `/Volumes` unlocks both `/Volumes` and your personal Home directory (`~`) in one step. If you grant `/Volumes` directly without `Macintosh HD`, ATBCmder automatically chains **"Grant Access to Home Directory (`~`)"** so external drives (USB, Thunderbolt, SD cards, DMGs, SMB mounts) and `~/Documents`, `~/Downloads`, and `~/Desktop` are all unlocked together.
-4. **On-Demand Folder Access (`Grant Access to Folder (...)`)**:
-   * Whenever you browse an unauthorized folder outside `~` and `/Volumes`, ATBCmder opens the dialog for that target path and displays **"Grant Access to Folder (`<path>`)"**. Approving the native `NSOpenPanel` picker saves a persistent Security-Scoped Bookmark in `sandbox_bookmarks.plist`.
-5. Click **Done**. Your Security-Scoped Bookmarks are persisted across application restarts.
+1. From the menu bar, choose **File** (or **Help**) ➔ **Grant Filesystem Access…**, or trigger command **`cm_GrantFilesystemAccess`**.
+2. Click **"Grant Access to Root Directory (/)"**.
+   * When the native Apple `NSOpenPanel` sheet appears pointing to `Macintosh HD` (`/`), click **Grant Access** (or **Open**).
+   * **Why this works**: Authorizing `/` generates a root Security-Scoped Bookmark stored in `sandbox_bookmarks.plist`. Because child paths inherit security tokens downward, granting access to `/` permanently unlocks all standard user folders (`~/Documents`, `~/Downloads`, `/Applications`, `~/Projects`).
+3. Click **"Grant Access to External Disks (/Volumes)"**.
+   * In the open sheet, click **Grant Access** for `/Volumes`.
+   * This authorizes all connected USB flash drives, external SSDs, SD cards, disk images (DMG), and network SMB mounts.
+4. Click **Done**. Your permissions are saved permanently across application restarts.
 
 #### Solution 2: Grant Full Disk Access (FDA) in macOS System Settings
 
-If you need to manage protected system locations—such as `~/Library/Mail`, `~/Library/Messages`, Safari browsing caches, Time Machine backup trees, or application caches scanned by System Cleaner—macOS TCC requires Full Disk Access:
+If you need to manage protected system locations—such as `~/Library/Mail`, `~/Library/Messages`, Safari browsing caches, or Time Machine backup trees—macOS TCC requires an additional system-level entitlement:
 
-1. Open **System Settings** (Apple menu  ➔ System Settings), or launch it straight from **Configuration ➔ Grant Filesystem Access** (`cm_GrantFilesystemAccess`).
+1. Open **System Settings** (Apple menu  ➔ System Settings).
 2. Navigate to **Privacy & Security ➔ Full Disk Access**.
-3. Drag ATBCmder from the floating Drag-to-Grant panel into the list, or toggle **ATBCmder** to **On** (if not listed, click **`+`**, authenticate with Touch ID / password, and select `/Applications/ATBCmder.app`).
-4. Quit and relaunch ATBCmder (or click **Restart ATBCmder Now** / **Quit & Reopen**) for Full Disk Access to take effect.
+3. Locate **ATBCmder** in the application list and toggle the switch to **On**.
+4. If ATBCmder is not listed:
+   * Click the **`+`** button at the bottom.
+   * Authenticate with your Mac password or Touch ID.
+   * Select `/Applications/ATBCmder.app` and click **Open**.
+5. When prompted to restart the application, click **Quit & Reopen**.
 
 #### Solution 3: Resetting Corrupted TCC Privacy Permissions via Terminal
 
@@ -501,7 +501,7 @@ ATBCmder uses a multi-tiered file monitoring engine:
      `[ ] Disable auto-refresh when ATBCmder is in the background`
    - Uncheck this option if you want ATBCmder to continuously reflect background build outputs and external downloads.
 4. **Force an Immediate Manual Refresh**:
-   - At any time, press **`Cmd+R`** (`⌘R` / `Ctrl+R`) (`cm_Refresh`).
+   - At any time, press **`Ctrl+R`** (`⌃R`) or **`Cmd+R`** (`⌘R`) (`cm_Refresh`).
    - This bypasses all caching layers, flushes internal directory models, and immediately re-reads the directory contents from the storage controller.
 
 ---
@@ -520,14 +520,14 @@ ATBCmder provides a sandboxed test launcher script:
 
 **How It Works**:
 
-1. The script creates a fresh temporary directory with `mktemp -d` (under `$TMPDIR`, outside the repository).
-2. It copies the clean baseline test configuration (`src/atbcmder/resources/test_config.xml`) into it as `atbcmder.xml`.
+1. The script creates a dedicated temporary directory: `tests/.test_config/`.
+2. It copies the clean baseline test configuration (`src/atbcmder/resources/test_config.xml`) to `tests/.test_config/atbcmder.xml`.
 3. It exports the environment variable:
    ```bash
-   export ATBCMDER_CONFIG_PATH="$TEST_DIR"   # the temporary directory
+   export ATBCMDER_CONFIG_PATH="$(pwd)/tests/.test_config"
    ```
 
-4. When launched, ATBCmder reads all settings exclusively from this temporary folder. Any changes, tab modifications, or hotkey experiments stay inside it, leaving your personal preferences completely untouched. The folder is deleted when ATBCmder exits, so every run starts from the clean baseline.
+4. When launched, ATBCmder reads all settings exclusively from this test folder. Any changes, tab modifications, or hotkey experiments are contained entirely within `tests/.test_config/`, leaving your personal preferences completely untouched.
 
 #### Restoring Factory Default Configuration
 
@@ -576,8 +576,8 @@ Hold down the **`Fn`** (Function) or **Globe (`🌐`)** key in the bottom-left c
 - **`Fn+F3`**: Universal Lister (`cm_View`)
 - **`Fn+F4`**: Text Editor (`cm_Edit`)
 - **`Fn+F5`**: Copy Files (`cm_Copy`)
-- **`Fn+F6`**: Move Files (`cm_Move`)
-- **`Fn+F7`**: Create New Folder (`cm_MkDir`)
+- **`Fn+F6`**: Move / Rename Files (`cm_Rename`)
+- **`Fn+F7`**: Create New Folder (`cm_MakeDir`)
 - **`Fn+F8`**: Delete to Trash (`cm_Delete`)
 - **`Fn+Shift+F12`**: Synchronize Directories (`cm_SyncDirs`)
 
@@ -619,7 +619,7 @@ If you prefer not to change system keyboard settings, ATBCmder provides native m
 - **Delete**: `Cmd+Delete` (`⌘⌫`)
 - **New Folder**: `Shift+Cmd+N` (`⇧⌘N`)
 - **Rename**: `F2` or `Return`
-- **Batch Multi-Rename**: `Cmd+M` (`⌘M` / `Ctrl+M`)
+- **Batch Multi-Rename**: `Ctrl+M` (`⌃M`) or `Cmd+M` (`⌘M`)
 - **Preferences**: `Cmd+,` (`⌘,`)
 - **Close Tab**: `Cmd+W` (`⌘W`)
 
@@ -683,7 +683,7 @@ When transferring across different filesystem boundaries (e.g., from your intern
 Press the **`Tab`** (`⇥`) key. Focus toggles instantly between the active and inactive file tables. The active panel displays an accented border highlight and focused status bar text.
 
 #### Q2: How do I swap the contents of the Left and Right panels?
-Press **`Cmd+U`** (`⌘U` / `Ctrl+U`) or execute command **`cm_Exchange`**. The directories, folder tabs, and cursor positions of the left and right panels swap instantly. To equalize panel widths to an exact 50/50 split, double-click anywhere on the vertical middle splitter bar.
+Press **`Ctrl+U`** (`⌃U`) or execute command **`cm_Exchange`**. The directories, folder tabs, and cursor positions of the left and right panels swap instantly. To equalize panel widths to an exact 50/50 split, double-click anywhere on the vertical middle splitter bar.
 
 #### Q3: How do I select files using wildcard patterns?
 Press the **`+`** key on your keyboard (or choose **Mark ➔ Select Group...** / `cm_MarkPlus`). Enter a wildcard pattern such as `*.pdf` or `photo_2026_*.jpg`. To deselect files matching a pattern, press the **`-`** key (`cm_MarkMinus`). To invert your current selection, press **`*`** (`cm_MarkInvert`).
@@ -692,10 +692,10 @@ Press the **`+`** key on your keyboard (or choose **Mark ➔ Select Group...** /
 Press **`Cmd+H`** (`⌘H`) or **`Cmd+Shift+Period`** (`⇧⌘.`), or execute command **`cm_ShowSysFiles`**. Hidden Unix files (files starting with a dot, such as `.zshrc`, `.gitignore`, `.env`) toggle between visible and hidden states immediately.
 
 #### Q5: How do I open a macOS Terminal window at the current directory?
-Press **`Cmd+J`** (`⌘J` / `Ctrl+J`) or execute command **`cm_RunTerm`**. ATBCmder spawns a new macOS Terminal (or iTerm2) session with its current working directory set to the exact path of your active file panel.
+Press **`Ctrl+J`** (`⌃J`) or execute command **`cm_RunTerm`**. ATBCmder spawns a new macOS Terminal (or iTerm2) session with its current working directory set to the exact path of your active file panel.
 
 #### Q6: Does ATBCmder support Intel (x86_64) Macs?
-Yes! Starting with version 1.8.0, ATBCmder provides dual-architecture universal packages natively supporting both **Apple Silicon (M1/M2/M3/M4, ARM64)** and **Intel (x86_64)** Mac computers running macOS 12.0 or later.
+Yes! ATBCmder natively supports both **Intel (`x86_64`)** and **Apple Silicon (M1/M2/M3/M4, `arm64`)** Macs. Starting with **v3.2.0**, the Mac App Store edition ships for Apple Silicon (`arm64`) on **macOS 13.0+** only—so if you use an **Intel (`x86_64`) Mac** or run **macOS 12 (Monterey)**, simply download the matching standalone **`x86_64` DMG** (or **`arm64` DMG**, both supporting macOS 12.0+) from [Chapter 11: Download & Installation](download.md).
 
 #### Q7: How does Chinese Pinyin Quick Search work?
 When browsing folders containing Chinese names, typing in the panel matches both initial consonants and full pinyin syllables starting at any Chinese character boundary. For example, typing `gz` matches `2024工作总结.docx` and `【公司】工资表.xlsx`. If you prefer to hide non-matching files while typing, open **Preferences ➔ Quick Search** and enable **Only show matching files/directories (Filter mode)** (`quick_search.filter_only`).

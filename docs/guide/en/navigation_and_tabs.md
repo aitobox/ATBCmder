@@ -33,20 +33,20 @@ In ATBCmder, each panel operates as an autonomous browsing engine equipped with 
 | Action | macOS Shortcut | Classic Commander Key | Command ID | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | **Parent Directory** | `Backspace` / `⌘↑` | `Ctrl+PgUp` | `cm_ChangeDirToParent` | Move up one directory level (`..`). |
-| **Root Directory** | `Cmd+\` / `⌘\` | `Ctrl+\` | `cm_ChangeDirToRoot` | Jump directly to system root (`/`). |
-| **Home Directory** | `Cmd+Shift+Home` / `⇧⌘Home` | `Ctrl+Shift+Home` (`Alt+Home`) | `cm_ChangeDirToHome` | Jump to user home directory (`~`). |
+| **Root Directory** | `Ctrl+\` / `⌃\` | `\` | `cm_ChangeDirToRoot` | Jump directly to system root (`/`). |
+| **Home Directory** | `Ctrl+Shift+Home` / `⌃⇧Home` | `Alt+Home` | `cm_ChangeDirToHome` | Jump to user home directory (`~`). |
 | **Enter Full Path & Go** | `Cmd+Shift+G` / `⌘⇧G` | `Ctrl+Shift+G` | `cm_EditPath` | Switch path bar to inline text input and jump directly. |
-| **Open Item / Enter Dir** | `Enter` / `⏎` | `Enter` | `cm_Open` | Enter selected directory or open file. |
+| **Open Item / Enter Dir** | `Enter` / `⌘↓` | `Enter` | — | Enter selected directory or open file. |
 | **New Tab** | `Cmd+T` / `⌘T` | `Ctrl+T` | `cm_NewTab` | Open active folder in a new tab. |
 | **Close Tab** | `Cmd+W` / `⌘W` | `Ctrl+W` | `cm_CloseTab` | Close currently focused tab. |
 | **Lock / Unlock Tab** | `Cmd+K` / `⌘K` | `Ctrl+K` | `cm_ToggleLockTab` | Toggle lock state (`*`) on the active folder tab. |
-| **Directory Hotlist** | `Cmd+D` / `⌘D` | `Ctrl+D` | `cm_DirHotList` | Open instant fuzzy bookmark popup. |
+| **Directory Hotlist** | `Ctrl+D` / `⌃D` | `Ctrl+D` | `cm_DirHotList` | Open instant fuzzy bookmark popup. |
 | **History Back** | `Cmd+[` / `⌘[` | `Alt+Left` | `cm_ViewHistoryPrev` | Go back to previously visited folder. |
 | **History Forward** | `Cmd+]` / `⌘]` | `Alt+Right` | `cm_ViewHistoryNext` | Move forward in directory history. |
-| **History Dropdown List** | `Alt+Down` / `⌥↓` | `Ctrl+Down` | `cm_DirHistory` | Display history dropdown list. |
+| **History Dropdown List** | `Alt+F8` / `⌥F8` | `Ctrl+Down` | `cm_DirHistory` | Display history dropdown list. |
 | **Trackpad Swipe Navigation** | Two-finger swipe left/right | — | `cm_ViewHistoryPrev` / `Next` | Back/Forward history swipe on trackpad (toggle in File Views). |
 | **Drive / Volume List (Left / Right)** | `⌥F1` / `⌥F2` (`⌥D`) | `Alt+F1` / `Alt+F2` (`Alt+D`) | `cm_LeftOpenDrives` / `cm_RightOpenDrives` (`cm_Drives`) | Open drive menu for left or right panel (`Alt+D` for active panel). |
-| **Quick Search** | `Cmd+S` / `⌘S` | `Ctrl+S` | `cm_QuickSearch` | Open real-time search overlay in panel (pinyin & filter modes). |
+| **Quick Search** | `Ctrl+S` / `⌃S` | `Ctrl+S` | `cm_QuickSearch` | Open real-time search overlay in panel (pinyin & filter modes). |
 | **Show All Files** | `Cmd+F10` / `⌘F10` | `Ctrl+F10` | `cm_SrcAllFiles` | Clear active file mask and show all files. |
 | **Show Custom Files** | `Cmd+F11` / `⌘F11` | `Ctrl+F11` | `cm_SrcUserDef` | Filter visible files by glob mask (*.py;*.md). |
 
@@ -134,7 +134,7 @@ Built with `MacNativeTabBar`, the tab bar matches modern macOS aesthetics:
 | **Lock (Allow Subdirs)** | *Tabs Menu / Tab Context Menu* | — | `cm_SetTabOptionLockWithSubdirs` | In-place subfolder browsing; resets to base on switch (`*`). |
 | **Unlock Tab** | *Tabs Menu / Tab Context Menu* | — | `cm_SetTabOptionNormal` | Restores regular unlocked tab behavior. |
 | **Rename Tab** | *Right-click tab* | — | `cm_RenameTab` | Assigns a custom friendly label to the tab. |
-| **Close Other Tabs** | *Right-click tab* | — | `cm_CloseOtherTabs` *(Tab Context Menu; registry stub)* | Closes all tabs except the selected one. |
+| **Close Other Tabs** | *Right-click tab* | — | `cm_CloseOtherTabs` | Closes all tabs except the selected one. |
 | **Close Duplicates** | *Right-click tab* | — | `cm_CloseDuplicateTabs` | Detects and closes duplicate tabs with identical paths. |
 | **Close All Tabs** | *Menu Tabs* | — | `cm_CloseAllTabs` | Resets the panel down to a single tab. |
 | **Copy to Opposite** | *Menu Tabs* | — | `cm_CopyAllTabsToOpposite` | Copies all tabs in the active panel to the target panel. |
@@ -209,9 +209,9 @@ The **Directory Hotlist** provides global, instantaneous access to your most fre
 ![Directory Hotlist](images/quick_access_paths.png)  
 *Directory Hotlist popup with real-time fuzzy search*
 
-### Instant Hotlist Popup (`Cmd+D` / `⌘D` / `Ctrl+D` / `cm_DirHotList`)
+### Instant Hotlist Popup (`Ctrl+D` / `⌃D` / `cm_DirHotList`)
 
-Pressing `Cmd+D` (`⌘D` / `Ctrl+D`) summons a lightweight, floating search dialog centered right under your eyes:
+Pressing `Ctrl+D` summons a lightweight, floating search dialog centered right under your eyes:
 
 1. **Real-Time Fuzzy Search**:
    - Begin typing immediately. The search bar filters through all your bookmark names and target paths in real time.
@@ -244,12 +244,12 @@ Each panel records its own chronological path history stack:
 
 - **Back (`Cmd+[` / `⌘[` or `Alt+Left` / `cm_ViewHistoryPrev`)**: Moves one step backward in the active panel's path history.
 - **Forward (`Cmd+]` / `⌘]` or `Alt+Right` / `cm_ViewHistoryNext`)**: Moves one step forward after navigating back.
-- **Directory History Popup (`Alt+Down` / `⌥↓` or `Ctrl+Down` / `cm_DirHistory`)**:
+- **Directory History Popup (`Alt+F8` / `⌥F8` or `Ctrl+Down` / `⌃↓` / `cm_DirHistory`)**:
   - Displays a scrollable popup menu showing the last 20+ visited directories in the active panel.
   - Click or arrow down to any previous directory to jump directly to it, skipping repetitive Back presses.
 
 ![Directory History Dropdown](images/directory_history_dropdown.png)  
-*Figure 2.2: Directory History dropdown menu (`Alt+Down` / `⌥↓`) displaying recently visited folder paths.*
+*Figure 2.2: Directory History dropdown menu (`Alt+F8` / `Ctrl+Down`) displaying recently visited folder paths.*
 
 ### MacBook Trackpad Horizontal Swipe Navigation
 
@@ -276,7 +276,7 @@ On macOS, all internal partitions, external USB-C / Thunderbolt drives, mounted 
 - **Active Panel Drive Menu (`Alt+D` / `⌥D` / `cm_Drives`)**: Opens a popup menu listing all mounted volumes, root filesystem `/`, user home `~`, and connected network endpoints for the currently focused panel.
 
 > [!NOTE]
-> **macOS App Sandbox & External Drive Permissions**: When navigating to external drives under `/Volumes` (or protected locations) for the first time, macOS App Sandbox may prompt you via `PermissionOnboardingDialog` (`Configuration ➔ Grant Filesystem Access` / `cm_GrantFilesystemAccess`) to grant **External Disks (`/Volumes`)** (automatically chaining your Home directory `~` if needed), **Full Disk Access (FDA)** for system-protected data, or **On-Demand Folder Access** (`Grant Access to Folder (...)`) via `NSOpenPanel` to create a persistent Security-Scoped Bookmark.
+> **macOS External Drive Permissions**: When navigating to external drives under `/Volumes` for the first time, macOS App Sandbox may prompt you for permission. ATBCmder will display an authorization dialog to create a persistent Security-Scoped Bookmark for that drive.
 
 ---
 
@@ -284,7 +284,7 @@ On macOS, all internal partitions, external USB-C / Thunderbolt drives, mounted 
 
 ATBCmder features 5 specialized view modes designed to optimize screen space and information density for different file management workflows.
 
-### 1. Full Columns View (`Cmd+F2` / `⌘F2` / `Ctrl+F2` / `cm_ColumnsView`)
+### 1. Full Columns View (`Ctrl+F2` / `⌃F2` / `cm_ColumnsView`)
 
 The standard, most comprehensive view mode. It displays files in a rich tabular format with configurable headers:
 
@@ -301,7 +301,7 @@ The standard, most comprehensive view mode. It displays files in a rich tabular 
 - **Customizable Column Visibility & Order**: Open **Preferences** (`Cmd+,`) → **File Views** → **Columns** (`view.panel_column_order`, `view.panel_column_visible`) to show or hide `Ext`, `Size`, `Modified`, `Permissions`, and `Owner` globally for both panels and drag the `⠿` handles to change their display order (`Name` always remains first).
 - **macOS Finder Color Tags Column**: Enable **Show macOS Finder color tags in file panel** (`view.show_color_tags`) in **Preferences ➔ File Views** to display anti-aliased Finder color tag dots alongside filenames, complete with localized tooltips for all 7 canonical Finder colors (`Red`, `Orange`, `Yellow`, `Green`, `Blue`, `Purple`, `Gray`) across all 31 UI languages plus custom user tags.
 
-### 2. Brief View (`Cmd+F1` / `⌘F1` / `Ctrl+F1` / `cm_BriefView`)
+### 2. Brief View (`Ctrl+F1` / `⌃F1` / `cm_BriefView`)
 
 Brief View strips away metadata columns, organizing files into multiple compact vertical columns that fill the entire panel width.
 
@@ -337,7 +337,7 @@ ATBCmder supports three distinct Tree View layouts via the **Show** menu:
 
 - **Show Files Toggle**: Right-click inside the tree view and toggle **Show Files** to choose whether files should be rendered in the tree alongside directories or hidden to display directories only.
 
-### 5. Branch / Flat View (`Cmd+B` / `⌘B` / `Ctrl+B` / `cm_FlatView`)
+### 5. Branch / Flat View (`Cmd+B` / `⌘B` or `Ctrl+B` / `⌃B` / `cm_FlatView`)
 
 Flat View (also known as Branch View) is one of the most powerful features in ATBCmder. It recursively traverses all subdirectories and sub-folders within the current folder, flattening all nested files into a **single unified list**.
 
@@ -356,7 +356,7 @@ Flat View (also known as Branch View) is one of the most powerful features in AT
 
 For advanced users and power keyboardists, ATBCmder offers fine-grained tuning and rapid search mechanisms.
 
-### In-Panel Quick Search Overlay (`Cmd+S` / `⌘S` / `Ctrl+S` / `cm_QuickSearch`)
+### In-Panel Quick Search Overlay (`Ctrl+S` / `⌃S` / `cm_QuickSearch`)
 
 Quick Search allows you to leap directly to any file by typing its name without opening a full search dialog.
 
@@ -484,10 +484,10 @@ Here are three real-world recipes showcasing how navigation, tabs, and hotlists 
 **Goal**: Bookmark a remote NAS backup folder and jump to it in under two seconds.
 
 1. Navigate to your mounted network drive (e.g., `/Volumes/BackupShare/Archives`).
-2. Press `Cmd+D` (`⌘D` / `Ctrl+D`) to summon the **Directory Hotlist** popup.
-3. Click the **Add Current Directory** button (`btn_add`) inside the Hotlist popup.
+2. Press `Ctrl+D` (`⌃D`) to summon the **Directory Hotlist** popup.
+3. Click the **Add Current Directory** button (`btn_add` / `cm_AddDirToHotlist`).
 4. Enter a friendly name such as `NAS Archives`.
-5. Tomorrow, when you are anywhere in your local filesystem, simply press `Cmd+D` (`Ctrl+D`), type `nas`, and press `Enter`. ATBCmder instantly transports you across the network to that exact folder.
+5. Tomorrow, when you are anywhere in your local filesystem, simply press `Ctrl+D`, type `nas`, and press `Enter`. ATBCmder instantly transports you across the network to that exact folder.
 
 ---
 
@@ -512,8 +512,8 @@ Here are three real-world recipes showcasing how navigation, tabs, and hotlists 
 | Category | Action | macOS Shortcut | Classic Key | Internal Command ID |
 | :--- | :--- | :--- | :--- | :--- |
 | **Directory Navigation** | Parent Directory | `Backspace` / `⌘↑` | `Ctrl+PgUp` | `cm_ChangeDirToParent` |
-| | Root Directory | `Cmd+\` / `⌘\` | `Ctrl+\` | `cm_ChangeDirToRoot` |
-| | Home Directory | `Cmd+Shift+Home` / `⇧⌘Home` | `Ctrl+Shift+Home` (`Alt+Home`) | `cm_ChangeDirToHome` |
+| | Root Directory | `Ctrl+\` / `⌃\` | `\` | `cm_ChangeDirToRoot` |
+| | Home Directory | `Ctrl+Shift+Home` / `⌃⇧Home` | `Alt+Home` | `cm_ChangeDirToHome` |
 | | Enter Full Path and Go | `Cmd+Shift+G` / `⌘⇧G` | `Ctrl+Shift+G` | `cm_EditPath` |
 | | First Entry | `Home` | `Home` | `cm_GoToFirst` |
 | | Last Entry | `End` | `End` | `cm_GoToLast` |
@@ -529,33 +529,33 @@ Here are three real-world recipes showcasing how navigation, tabs, and hotlists 
 | | Copy Tabs to Opposite | *Tabs Menu* | — | `cm_CopyAllTabsToOpposite` |
 | | Next Tab | `Ctrl+Tab` / `⌃⇥` | `Ctrl+Tab` | `cm_NextTab` |
 | | Previous Tab | `Ctrl+Shift+Tab` / `⌃⇧⇥` | `Ctrl+Shift+Tab` | `cm_PrevTab` |
-| | Show Tabs List | `Cmd+Shift+L` / `⇧⌘L` | `Ctrl+Shift+L` | `cm_ShowTabsList` |
+| | Show Tabs List | `Ctrl+Shift+L` / `⌃⇧L` | `Ctrl+Shift+L` | `cm_ShowTabsList` |
 | **Favorite Tabs** | Save Favorite Tabs | `Cmd+Shift+D` / `⌘⇧D` | `Ctrl+Shift+D` | `cm_SaveFavoriteTabs` |
 | | Load Favorite Tabs | *Favorites Menu* | — | `cm_LoadFavoriteTabs` |
 | | Resave Active Favorite | *Favorites Menu* | — | `cm_ResaveFavoriteTabs` |
 | | Reload Active Favorite | *Favorites Menu* | — | `cm_ReloadFavoriteTabs` |
 | | Configure Favorite Tabs| *Preferences* | — | `cm_ConfigFavoriteTabs` |
-| **Hotlists & History** | Directory Hotlist | `Cmd+D` / `⌘D` | `Ctrl+D` | `cm_DirHotList` |
+| **Hotlists & History** | Directory Hotlist | `Ctrl+D` / `⌃D` | `Ctrl+D` | `cm_DirHotList` |
 | | Configure Hotlist | `Option+Cmd+D` / `⌥⌘D` | `Ctrl+Alt+D` | `cm_ConfigDirHotList` |
-| | Add Dir to Hotlist | *Hotlist Popup (`Add Current Directory`)* | — | `cm_AddDirToHotlist` *(stub)* |
+| | Add Dir to Hotlist | *Hotlist Popup* | — | `cm_AddDirToHotlist` |
 | | History Backward | `Cmd+[` / `⌘[` | `Alt+Left` | `cm_ViewHistoryPrev` |
 | | History Forward | `Cmd+]` / `⌘]` | `Alt+Right` | `cm_ViewHistoryNext` |
 | | Trackpad Swipe History | Two-finger swipe left/right | — | `cm_ViewHistoryPrev` / `Next` |
-| | History Dropdown List | `Alt+Down` / `⌥↓` | `Ctrl+Down` | `cm_DirHistory` |
+| | History Dropdown List | `Alt+F8` / `⌥F8` | `Ctrl+Down` | `cm_DirHistory` |
 | **Drives & Volumes** | Left Panel Drives | `Alt+F1` / `⌥F1` | `Alt+F1` | `cm_LeftOpenDrives` |
 | | Right Panel Drives | `Alt+F2` / `⌥F2` | `Alt+F2` | `cm_RightOpenDrives` |
 | | Active Panel Drive Menu | `Alt+D` / `⌥D` | `Alt+D` | `cm_Drives` |
-| **View Modes** | Full Columns View | `Cmd+F2` / `⌘F2` | `Ctrl+F2` | `cm_ColumnsView` |
-| | Brief View | `Cmd+F1` / `⌘F1` | `Ctrl+F1` | `cm_BriefView` |
-| | Thumbnails View | `Cmd+Shift+F1` / `⇧⌘F1` | `Ctrl+Shift+F1` | `cm_ThumbnailsView` |
-| | Tree View (Replace) | `Cmd+Shift+F8` / `⌘⇧F8` | `Ctrl+Shift+F8` | `cm_TreeView` |
+| **View Modes** | Full Columns View | `Ctrl+F2` / `⌃F2` | `Ctrl+F2` | `cm_ColumnsView` |
+| | Brief View | `Ctrl+F1` / `⌃F1` | `Ctrl+F1` | `cm_BriefView` |
+| | Thumbnails View | `Ctrl+Shift+F1` / `⌃⇧F1` | `Ctrl+Shift+F1` | `cm_ThumbnailsView` |
+| | Tree View (Replace) | *Show Menu* | `Ctrl+Shift+F8` | `cm_TreeView` |
 | | Tree View (Split) | *Show Menu* | — | `cm_TreeViewSplit` |
 | | Tree View (Both Panels)| *Show Menu* | — | `cm_TreeViewBoth` |
 | | Flat Branch View | `Cmd+B` / `⌘B` | `Ctrl+B` | `cm_FlatView` |
-| | Horizontal Panels Mode | `Cmd+Shift+H` / `⇧⌘H` | `Ctrl+Shift+H` | `cm_HorizontalFilePanels` |
+| | Horizontal Panels Mode | `Ctrl+Shift+H` / `⌃⇧H` | `Ctrl+Shift+H` | `cm_HorizontalFilePanels` |
 | | Show All Files | `Cmd+F10` / `⌘F10` | `Ctrl+F10` | `cm_SrcAllFiles` |
 | | Show Custom Files | `Cmd+F11` / `⌘F11` | `Ctrl+F11` | `cm_SrcUserDef` |
-| **Search & Filters** | Quick Search Overlay | `Cmd+S` / `⌘S` | `Ctrl+S` | `cm_QuickSearch` |
+| **Search & Filters** | Quick Search Overlay | `Ctrl+S` / `⌃S` | `Ctrl+S` | `cm_QuickSearch` |
 | | Semantic Filter | `Option+F7` / `⌥F7` | `Alt+F7` | `cm_SemanticFilter` |
 
 ---

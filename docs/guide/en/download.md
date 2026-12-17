@@ -1,30 +1,45 @@
 # Chapter 11: Download & Installation
 
-Thank you for your interest in ATBCmder! On macOS you can install it from the Mac App Store or a DMG installer. On Linux, ATBCmder is free and comes in several package formats (see [Linux Downloads](#3-linux-downloads)).
+Thank you for your interest in ATBCmder! ATBCmder is available natively for **macOS** (`arm64` Apple Silicon and `x86_64` Intel) and **Linux** (`x86_64` and `arm64` / `aarch64`). Choose the section below for your operating system.
+
+---
+
+## 1. macOS
 
 > [!IMPORTANT]
-> **System & Architecture Requirements**  
+> **System & Architecture Requirements (v3.2.0+)**  
 >
-> - **Operating System**: macOS 12.0 (Monterey) or later (including macOS 13 Ventura, macOS 14 Sonoma, and macOS 15 Sequoia).  
-> - **Supported Hardware Architecture**: **Universal (Apple Silicon ARM64 & Intel x86_64)**.  
-> - **Intel (x86_64) Compatibility**: Fully supported via universal binaries and dual-architecture packaging.
-> - **Linux**: x86_64 distributions with glibc 2.28 or later (tested on Debian 12, Ubuntu 22.04, Fedora and openSUSE Leap 15.6; Arch through the AUR), and arm64 distributions with glibc 2.31 or later (portable tarball only), on Wayland or X11.
+> - **Mac App Store Edition**: Starting with **v3.2.0**, the Mac App Store release ships exclusively for **Apple Silicon (`arm64`)** and requires **macOS 13.0 (Ventura) or later** (including macOS 14 Sonoma and macOS 15 Sequoia).  
+> - **Standalone DMG Installers**: Provided as separate native **`arm64` DMG** (Apple Silicon) and **`x86_64` DMG** (Intel) packages, both supporting **macOS 12.0 (Monterey) or later**.
 
-## 1. Mac App Store (Recommended)
+| Your Mac Configuration | Recommended Option | Minimum OS |
+| :--- | :--- | :--- |
+| **Apple Silicon (M1 / M2 / M3 / M4)** + macOS 13.0 or later | **Mac App Store** (Recommended) or `macos-arm64` DMG | macOS 13.0 (App Store) / macOS 12.0 (DMG) |
+| **Apple Silicon (M1 / M2 / M3 / M4)** + macOS 12 (Monterey) | Standalone **`macos-arm64` DMG** | macOS 12.0 |
+| **Intel (`x86_64`)** + macOS 12.0 or later | Standalone **`macos-x86_64` DMG** | macOS 12.0 |
 
-This is the recommended way to install ATBCmder. **ATBCmder is now officially available on the Mac App Store!** Downloading through the official Mac App Store ensures you get seamless automatic updates, native macOS sandbox protection, and the best system integration.
+*Tip: Not sure which chip or macOS version you have? Click ** > About This Mac** in the top-left corner to check your Chip/Processor and macOS version.*
 
-- **Mac App Store**: [Download ATBCmder on the Mac App Store](https://apps.apple.com/app/atbcmder/id6792398333)
+### 1.1 Mac App Store (Recommended)
 
-## 2. DMG Installer Download
+This is the recommended installation method for **Apple Silicon (M1 / M2 / M3 / M4) Macs running macOS 13.0 or later**. Downloading through the official Mac App Store gives you seamless automatic updates, native macOS App Sandbox protection, and the tightest system integration.
 
-If you cannot access the Mac App Store or prefer direct downloads, we provide standalone DMG installer packages built natively for macOS with dual-architecture support (Universal / ARM64 & Intel x86_64).
+- **Mac App Store**: [Download ATBCmder on the Mac App Store](https://apps.apple.com/app/atbcmder/id6792398333) *(v3.2.0+: Apple Silicon `arm64` & macOS 13.0+ only)*
 
-- **DMG Download Link**: [Click here to download ATBCmder DMG](https://storage.aitobox.com/@s/atbcenter/ATBCmder) *(Universal: Apple Silicon & Intel x86_64)*
+*Note: If you use an **Intel (`x86_64`) Mac** or run **macOS 12 (Monterey)**—including existing Mac App Store users on v3.1.0 or earlier who want to upgrade to v3.2.0+—please install the matching standalone DMG below.*
 
-*Note: When installing via DMG, macOS security features might require you to explicitly allow the application in "System Settings > Privacy & Security" the first time you open it.*
+### 1.2 Standalone DMG Installer
 
-### ⚠️ Grant Full Disk Access
+If you use an **Intel (`x86_64`) Mac**, run **macOS 12 (Monterey)**, or prefer direct standalone downloads outside the Mac App Store, download the DMG matching your Mac architecture from either channel below (both support **macOS 12.0 or later**):
+
+- **GitHub Releases**: [github.com/aitobox/ATBCmder/releases](https://github.com/aitobox/ATBCmder/releases)
+- **Download Mirror**: [storage.aitobox.com/@s/atbcenter/ATBCmder](https://storage.aitobox.com/@s/atbcenter/ATBCmder)
+  - **`ATBCmder-<version>-macos-arm64.dmg`**: For Apple Silicon (M1 / M2 / M3 / M4) Macs (macOS 12.0+)
+  - **`ATBCmder-<version>-macos-x86_64.dmg`**: For Intel (`x86_64`) Macs (macOS 12.0+)
+
+*Note: When installing via DMG, macOS Gatekeeper might prompt you to confirm opening the app under **System Settings > Privacy & Security** the first time you launch it.*
+
+### 1.3 Grant Full Disk Access
 
 ATBCmder is a file management tool and requires explicit disk management permissions from the user. Please follow these steps:
 
@@ -34,51 +49,175 @@ ATBCmder is a file management tool and requires explicit disk management permiss
 4. Find the application (**ATBCmder**) in the list and toggle the switch to turn it on. If the application is not in the list, click the **+** button at the bottom to add it manually.
 5. The system will ask you to enter your Mac login password or use Touch ID to confirm the changes.
 
-## 3. Linux Downloads
+---
 
-ATBCmder for Linux is free. All Linux files are on the same download page as the DMG:
-[storage.aitobox.com/@s/atbcenter/ATBCmder](https://storage.aitobox.com/@s/atbcenter/ATBCmder).
-Each file has a matching `.sha256` checksum and `.sig` signature next to it.
+## 2. Linux
 
-| Format | Best for | How to install | How it updates |
+ATBCmder runs natively on **Wayland** and **X11** (`QT_QPA_PLATFORM` defaults to `wayland;xcb`) across both **`x86_64`** (`amd64`) and **`arm64`** (`aarch64`) Linux distributions:
+
+- **`x86_64` (`amd64`)**: `glibc >= 2.28`, `libstdc++` (`GLIBCXX >= 3.4.25`) — Ubuntu 20.04+, Debian 10+, Fedora 36+, RHEL / AlmaLinux / Rocky Linux 8+, openSUSE Leap 15+, Arch Linux.
+- **`arm64` (`aarch64`)**: `glibc >= 2.31`, `libstdc++` (`GLIBCXX >= 3.4.28`) — Ubuntu 20.04+, Debian 11+, Raspberry Pi OS Bullseye+, Fedora 36+, RHEL / AlmaLinux / Rocky Linux 9+, Arch Linux ARM.
+
+### 2.1 Install via Official Package Repositories (Recommended)
+
+Installing from our GPG-signed repositories integrates ATBCmder with your distribution's package manager so future releases upgrade automatically alongside system updates.
+
+#### Ubuntu / Debian / Linux Mint / Deepin (`apt` — `amd64` & `arm64`)
+
+1. Add the signing key and repository source once:
+   ```bash
+   curl -fsSL https://aitobox.github.io/ATBCmder/atbcmder.gpg | sudo tee /usr/share/keyrings/atbcmder.gpg >/dev/null
+   curl -fsSL https://aitobox.github.io/ATBCmder/atbcmder.sources | sudo tee /etc/apt/sources.list.d/atbcmder.sources >/dev/null
+   ```
+2. Install ATBCmder:
+   ```bash
+   sudo apt update
+   sudo apt install atbcmder
+   ```
+- **Upgrade**: `sudo apt update && sudo apt upgrade`
+- **Uninstall**: `sudo apt remove atbcmder`
+
+#### Fedora / RHEL / Rocky Linux / AlmaLinux (`dnf` — `x86_64` & `aarch64`)
+
+1. Add the repository definition and install ATBCmder (`dnf` automatically imports and verifies the GPG key on first install):
+   ```bash
+   sudo curl -fsSL https://aitobox.github.io/ATBCmder/atbcmder.repo -o /etc/yum.repos.d/atbcmder.repo
+   sudo dnf install atbcmder
+   ```
+- **Upgrade**: `sudo dnf upgrade`
+- **Uninstall**: `sudo dnf remove atbcmder`
+
+#### openSUSE (`zypper` — `x86_64` & `aarch64`)
+
+1. Import the signing key, add the repository, and install ATBCmder:
+   ```bash
+   sudo rpm --import https://aitobox.github.io/ATBCmder/atbcmder.asc
+   sudo zypper addrepo -f https://aitobox.github.io/ATBCmder/atbcmder.repo
+   sudo zypper refresh
+   sudo zypper install atbcmder
+   ```
+- **Upgrade**: `sudo zypper update atbcmder`
+- **Uninstall**: `sudo zypper remove atbcmder`
+
+#### Arch Linux / Manjaro / EndeavourOS
+
+- **Build directly from a release `PKGBUILD`** (download `PKGBUILD` from [GitHub Releases](https://github.com/aitobox/ATBCmder/releases)):
+  ```bash
+  makepkg -si
+  ```
+- **Via AUR helper** *(once `atbcmder-bin` is published on AUR)*:
+  ```bash
+  yay -S atbcmder-bin    # or: paru -S atbcmder-bin
+  ```
+- **Uninstall**: `sudo pacman -R atbcmder-bin`
+
+### 2.2 Manual Package Download & Installation
+
+If you prefer offline installation, cannot add external repositories, or do not have root privileges (portable AppImage / `.tar.gz`), download the package matching your distribution and CPU architecture from:
+
+- **GitHub Releases**: [github.com/aitobox/ATBCmder/releases](https://github.com/aitobox/ATBCmder/releases)
+- **Download Mirror**: [storage.aitobox.com/@s/atbcenter/ATBCmder](https://storage.aitobox.com/@s/atbcenter/ATBCmder)
+
+*(Check your architecture with `uname -m`: `x86_64` corresponds to `amd64` / `x86_64`; `aarch64` corresponds to `arm64` / `aarch64`.)*
+
+1. **Debian / Ubuntu local `.deb` package** (`amd64` or `arm64`):
+   ```bash
+   sudo apt update
+   sudo apt install ./atbcmder_<version>_amd64.deb    # or _arm64.deb on ARM64
+   ```
+   Installs into `/opt/atbcmder`, exposes `atbcmder` on `/usr/bin/atbcmder`, and registers the desktop launcher icon.
+
+2. **Fedora / RHEL / openSUSE local `.rpm` package** (`x86_64` or `aarch64`):
+   ```bash
+   # Fedora / RHEL / Rocky / AlmaLinux
+   sudo dnf install ./atbcmder-<version>-1.x86_64.rpm    # or .aarch64.rpm on ARM64
+
+   # openSUSE (import the GPG key first for signed RPM verification)
+   sudo rpm --import https://aitobox.github.io/ATBCmder/atbcmder.asc
+   sudo zypper install ./atbcmder-<version>-1.x86_64.rpm
+   ```
+   *Tip: Prefer `dnf` or `zypper` over raw `rpm -i` so shared desktop dependencies (`libxcb-cursor`, `mesa-libGL`, etc.) are resolved automatically.*
+
+3. **Portable AppImage** (`x86_64`, no root required):
+   ```bash
+   chmod +x ATBCmder-<version>-linux-x86_64.AppImage
+   ./ATBCmder-<version>-linux-x86_64.AppImage
+   ```
+   If your system lacks FUSE 2 (`libfuse2` / `libfuse2t64`), run without FUSE:
+   ```bash
+   ./ATBCmder-<version>-linux-x86_64.AppImage --appimage-extract-and-run
+   ```
+
+4. **Portable Binary Tarball (`.tar.gz` — `x86_64` & `arm64`, no root required)**:
+   ```bash
+   tar -xzf ATBCmder-<version>-linux-x86_64.tar.gz    # or -linux-arm64.tar.gz
+   ./ATBCmder-<version>-linux-x86_64/bin/atbcmder
+   ```
+   Optional: symlink `./bin/atbcmder` into `~/.local/bin/atbcmder` and copy `atbcmder.desktop` / `atbcmder.svg` to `~/.local/share/`.
+
+5. **Verify Checksums & Updating**:
+   - Verify any downloaded package before installing using its matching `.sha256` sidecar:
+     ```bash
+     sha256sum -c ATBCmder-<version>-linux-x86_64.tar.gz.sha256
+     ```
+   - **Updates**: Portable `.AppImage` and `.tar.gz` builds support **in-app updates** (**Help → Check for Updates**, verified via SHA-256 and Ed25519 `.sig`). `.deb`, `.rpm`, and AUR installs are **notify-only** inside the app and update cleanly through `apt`, `dnf`, `zypper`, or `makepkg`/AUR.
+
+---
+
+## 3. Release Package Naming Guide
+
+Cross-platform installers and portable archives follow the convention **`ATBCmder-<version>-<platform>-<arch>.<ext>`**, while native `.deb` and `.rpm` packages follow standard Debian (`<name>_<version>_<arch>.deb`) and RPM (`<name>-<version>-<rel>.<arch>.rpm`) naming so package managers recognize them natively.
+
+| Filename on GitHub Releases | Platform | Architecture | Format / Purpose |
 |---|---|---|---|
-| `ATBCmder-<version>-x86_64.AppImage` | Any distribution | `chmod +x` the file, then run it | Inside the app (**Check for Updates**) |
-| `ATBCmder-<version>-linux-x86_64.tar.gz` | Any x86_64 distribution | See [Portable Binary Tarballs](#portable-binary-tarballs) | Inside the app (**Check for Updates**) |
-| `ATBCmder-<version>-linux-arm64.tar.gz` | Any arm64 distribution | See [Portable Binary Tarballs](#portable-binary-tarballs) | Inside the app (**Check for Updates**) |
-| `atbcmder_<version>_amd64.deb` | Debian, Ubuntu | `sudo apt install ./atbcmder_<version>_amd64.deb` | With your package manager |
-| `atbcmder-<version>-1.x86_64.rpm` | Fedora, openSUSE | `sudo dnf install ./atbcmder-…rpm` or `sudo zypper install ./atbcmder-…rpm` | With your package manager |
-| AUR `atbcmder-bin` | Arch Linux | `yay -S atbcmder-bin` or `paru -S atbcmder-bin` | With your AUR helper |
+| `ATBCmder-<ver>-macos-arm64.dmg` | macOS 12+ | Apple Silicon (`arm64`) | Standalone macOS disk image installer |
+| `ATBCmder-<ver>-macos-x86_64.dmg` | macOS 12+ | Intel (`x86_64`) | Standalone macOS disk image installer |
+| `ATBCmder-<ver>-macos-arm64.pkg` | macOS 13+ | Apple Silicon (`arm64`) | Signed Mac App Store PKG (Apple Silicon) |
+| `ATBCmder-<ver>-macos-universal.pkg` | macOS 12+ | Universal (`arm64` + `x86_64`) | Signed Mac App Store Universal PKG |
+| `ATBCmder-<ver>-linux-x86_64.AppImage` | Linux | `x86_64` | Single-file portable AppImage |
+| `ATBCmder-<ver>-linux-x86_64.tar.gz` | Linux | `x86_64` | Extract-and-run portable archive |
+| `ATBCmder-<ver>-linux-arm64.tar.gz` | Linux | `arm64` / `aarch64` | Extract-and-run portable archive |
+| `atbcmder_<ver>_amd64.deb` | Debian / Ubuntu | `x86_64` (`amd64`) | Native `.deb` package |
+| `atbcmder_<ver>_arm64.deb` | Debian / Ubuntu | `arm64` (`aarch64`) | Native `.deb` package |
+| `atbcmder-<ver>-1.x86_64.rpm` | Fedora / RHEL / openSUSE | `x86_64` | Native `.rpm` package |
+| `atbcmder-<ver>-1.aarch64.rpm` | Fedora / RHEL / openSUSE | `arm64` (`aarch64`) | Native `.rpm` package |
+| `PKGBUILD`, `.SRCINFO` | Arch Linux | `x86_64` | AUR / `makepkg` build recipe (uses `linux-x86_64.tar.gz`) |
+| `*.sha256`, `*.sig`, `checksums.txt`, `latest.json` | All | All | Integrity checksums, Ed25519 signatures, and updater manifest |
+| `Packages`, `Packages.gz`, `Release`, `Release.gpg`, `InRelease`, `atbcmder.gpg`, `atbcmder.asc` | Linux (APT) | `amd64`, `arm64` | GPG-signed flat APT repository metadata (used automatically by `apt`; manual downloaders can ignore these) |
 
-### Portable Binary Tarballs
-
-The `.tar.gz` files run without installing anything. Pick the one for your computer's architecture (run `uname -m`: `x86_64` or `aarch64`):
-
-| Archive | Architecture | Minimum glibc | Minimum GLIBCXX | Supported distributions |
-|---|---|---|---|---|
-| `ATBCmder-<version>-linux-x86_64.tar.gz` | `x86_64` | 2.28 | 3.4.25 | Ubuntu 20.04+, Debian 10+, Fedora 36+, RHEL/AlmaLinux/Rocky 8+, openSUSE Leap 15+ |
-| `ATBCmder-<version>-linux-arm64.tar.gz` | `arm64` (`aarch64`) | 2.31 | 3.4.28 | Ubuntu 20.04+, Debian 11+, Raspberry Pi OS Bullseye+, Fedora 36+, RHEL/AlmaLinux/Rocky 9+ |
-
-Extract the archive and start ATBCmder:
-
-```bash
-tar -xzf ATBCmder-<version>-linux-<arch>.tar.gz && ./ATBCmder-<version>-linux-<arch>/bin/atbcmder
-```
-
-To start it from anywhere, link the launcher onto your `PATH`:
-
-```bash
-ln -s "$PWD/ATBCmder-<version>-linux-<arch>/bin/atbcmder" ~/.local/bin/atbcmder
-```
-
-You can check which glibc you have with `ldd --version`. The tarballs include Qt and its X11 helper libraries, so a normal desktop installation has everything else they need. The `README.txt` inside the folder lists the same requirements.
-
-The AppImage and the `.tar.gz` update themselves: ATBCmder downloads the new version, checks its signature, and replaces itself only if the signature is valid. If the folder is not writable, or the update cannot be verified, ATBCmder shows the new version and an **Open Download Page** button instead. The `.deb`, `.rpm` and AUR packages are updated by your system, so **Check for Updates** only tells you that a new version is out.
-
-On Linux some macOS-only features are not available (for example AirDrop, Finder color tags, Samba connections and app uninstalling); ATBCmder hides them or explains why. Global hotkeys work in X11 sessions only, because Wayland does not allow apps to capture keys globally.
-
-ATBCmder Pro features are available for macOS on [cmder.aitobox.com](https://cmder.aitobox.com) and the Mac App Store.
+> [!NOTE]
+> **Older releases (`3.5.0` and earlier)** omitted the `-macos-` / `-linux-` token on macOS DMG/PKG and Linux AppImage filenames (for example `ATBCmder-3.5.0-arm64.dmg` and `ATBCmder-3.5.0-x86_64.AppImage`) and shipped `tar.gz` only on Linux `arm64`. ATBCmder's built-in updater accepts both legacy and standardized filenames.
 
 ## Release Notes
+
+### 3.3.0 (2026-12-13)
+
+- Image Viewer Cross-File Zoom Persistence: Preserved the active zoom level and view state across next/previous image navigation in the F3 image viewer until the window is closed, streamlining batch inspection and detail comparison (Fixes #410, #412)
+- FTP VFS Stability, Connection Isolation & Non-REST Compatibility: Serialized access to shared FTP connections and gave file copy operations their own dedicated connections to prevent concurrent command interleaving (Fixes #417); automatically reconnected FTP panels after servers drop idle connections (Fixes #415, #416); added support for copying files on FTP servers without `REST` resume support (Fixes #411, #414)
+- Catch-Up Poll Worker Scandir Guard Fix: Allowed the background catch-up poll worker to scan directories cleanly under the GUI-thread `scandir` guard (Fixes #413)
+
+### 3.2.0 (2026-12-06)
+
+- Native macOS `getattrlistbulk` Listing & FSEvents Incremental Watching: Switched folder listing to macOS `getattrlistbulk` with single-string name sorting for dramatically faster large-directory loads, while normalizing pre-1970 APFS negative `tv_nsec` timestamps (Fixes #409); replaced polling with native `FSEvents` folder watching, incremental entry-level refreshes, and stale timer cleanup on flat view/reload (Fixes #403, #404)
+- Smaller DMG/PKG Bundles, Faster Startup & Idle Resource Release: Shrunk DMG and App Store PKG installers by migrating WebDAV to `webdavclient3` and dropping unused `google-genai` (Fixes #406), and set `LSMinimumSystemVersion 13.0` for arm64 App Store PKGs; accelerated startup by lazy-loading the stream copy worker and caching contrast fixes (Fixes #407); released video GPU memory, allocator pages, and panel cycles on viewer close (Fixes #408) and stopped the `atbsys` status watch process when no status UI is visible
+- F3 Audio Mini-Bar Playback & Viewer/Editor Fixes: Pressing `F3` on audio files now prepends and plays immediately while keeping the background mini-bar active; deferred viewer geometry restoration until window chrome is built with `changeEvent` guards; reset `QFileSystemWatcher` on stop when macOS `kqueue` retains stale paths, and restored the Preferences entry in the Configuration menu alongside the macOS app menu
+- VFS Protocol Hardening & Property-Based Testing: Preserved WebDAV `verify_ssl` enforcement and enabled mounting chained archives over SMB; added property-based tests for historical fixes, uncovering and resolving five subtle edge-case bugs (Fixes #405)
+
+### 3.1.0 (2026-12-02)
+
+- Three-Phase F3 Viewer & F4 Editor Overhaul: Completed Phases 0–2 of the F3/F4 viewer and editor modernization, elevating stability, UI consistency, and feature completeness across universal viewers and the text editor (Epics #363, #370, #377, Fixes #385, #399, #402); stopped the F4 editor from inadvertently copying text selections to the system clipboard (Fixes #360, #362)
+- Full RAR/RAR5 Archive Support & Complete Command Parity: Added RAR extraction, packing, VFS browsing, and inspection with macOS 12/13 `bsdtar` compatibility (Epic #339, Fixes #344); eliminated all remaining stub commands across Mark/Sort, File/Panel, Window/Tools, and Eject while shipping **Script Manager** and **Disk Benchmark** (Epic #318, Fixes #347–#354), plus `F9` / `Cmd+R` refresh shortcuts (Fixes #338, #356)
+- Runtime Memory/CPU Optimization & Lag-Free Window Resizing: Executed comprehensive runtime memory and CPU optimizations to lower idle footprint and resource usage (Epic #387, Fixes #388–#398, #401); eliminated MainWindow resize lag across paint, layout, and event paths (#386), and fixed PropertiesDialog vertical growth loops and progress dialog path clipping
+- macOS-Native Visual Refresh & Minimalist Line-Art Icons: Redesigned the app icon and tray glyph in a crisp minimalist line-art style (Fixes #359, #361) and upgraded legacy 24x24 theme icons to Retina-quality artwork (#345); standardized margins/spacing on design tokens (#334, #335) and refined macOS menu bar roles and shortcut conflicts (Epics #285, #297, Fixes #329, #332)
+- Engineering Foundations: Honest 31-Locale Catalogs & Pyright Gate: Audited and replaced literal machine translations across all 31 locale catalogs (Epic #305, Fixes #336, #337); added a `pyright` type-checking gate and test timeouts to CI (Epic #311, #343); decomposed `MainWindow` sync workers into `core/` and eliminated silent broad exception handlers and signal leaks (Epics #289, #314, #326, #331)
+
+### 3.0.0 (2026-11-26)
+
+- Responsive Toolbar Overflow & UI Polish: Built a reusable responsive toolbar overflow controller and dropdown menu across MainWindow, FilePanel headers, and viewer toolbars so actions collapse gracefully on narrow windows (Fixes #274-#276, #278-#280); added a column header context menu to configure columns directly (Fixes #269, #283), floating arrow overlays for trackpad swipe history navigation (Fixes #267, #282), and `Cmd+Left/Right` to open focused directories or archives in the opposite panel (Fixes #261, #270); refined `QToolButton` popup styling, cloud connection form alignment, and quick-filter clearing on directory changes/refreshes (Fixes #254, #256, #268, #271)
+- Transfer Queue Engine & "Add To Queue" (`F2`) Redesign: Hardened the `TransferQueue` engine for reliable execution, instant cancellation, accurate progress tracking, and task history (Fixes #258, #263); redesigned the Background Operations dialog with stable selection, per-task actions, and live progress bars (Fixes #259, #264); completed the `F2` Add-to-Queue workflow with a main-window queue indicator, error alerts, and clean shutdown safety (Fixes #260, #266)
+- Comprehensive P0/P1/P2 Codebase Audit (Batches 1–10): Completed a 10-batch security, stability, and correctness audit across file operations, VFS protocols, universal viewers, editors, system tools, themes, and dialogs—including shell-safe association quoting, LLM XML redaction, top-level junction and FIFO special-file guards, `py7zr >= 1.0` support in `SevenZipFileSystem`, breaking `QProcess` signal cycles in `AtbSysBridge`, and eliminating Qt disconnect warnings
+- Command System Cleanup & 31-Locale i18n Parity: Filtered unimplemented stub commands from UI editors, unified stub feedback, wired command aliases (Fixes #265, #281), and hid unimplemented options in Directory Hotlist preferences (Fixes #255, #284); synced `atbcmder.pot` and completed translations, placeholder fixes, and `.mo` compilation across all 31 supported locales
+- 13-Domain Test Suite Architecture, Extended Ruff Gate & Docs Sync: Reorganized tests into 13 domain packages (`tests/core`, `tests/vfs`, `tests/viewer`, etc.) for better isolation and maintainability (Refs #253, #262); enabled an extended `ruff` CI lint gate and synced 2.4–2.9 user guides, shortcut tables, and release documentation
 
 ### 2.9.0 (2026-11-22)
 
@@ -247,7 +386,7 @@ ATBCmder Pro features are available for macOS on [cmder.aitobox.com](https://cmd
 
 ### 2.0.0 (2026-09-28)
 
-- 🎉 ATBCmder 2.0 Major Architecture Milestone: Celebrates the complete maturity of ATBCmder's modern dual-panel file manager architecture, bringing together a classic keyboard-centric workflow with modern, native macOS performance and design
+- 🎉 ATBCmder 2.0 Major Architecture Milestone: Celebrates the complete maturity of ATBCmder's modern dual-panel file manager architecture, bringing together the legendary keyboard-centric workflow of Double Commander with modern, native macOS performance and design
 - Complete 31-Language Global Localization: Finished full, natural localization for the entire permission onboarding flow and native Drag-to-Grant panel across all 31 supported languages; recompiled all .mo catalogs and added automated multilingual regression tests for a seamless worldwide experience
 - Revolutionary Drag-to-Grant Full Disk Access: Built on native Cocoa NonactivatingPanel to let users drag the application icon directly into System Settings without stealing window focus; the guidance dialog docks intelligently alongside System Settings with a smooth Quit & Reopen option, banishing disruptive auto-restart timers
 - Dual-Panel Workflow & Human Interface Polish: Double-click the middle splitter or toolbar to instantly snap panels to a balanced 50:50 ratio with localized tooltips; the main toolbar features a sleek system status capsule by default with quick-close and context menu toggles; refined mixed folder sorting across all columns
@@ -272,7 +411,7 @@ ATBCmder Pro features are available for macOS on [cmder.aitobox.com](https://cmd
 ### 1.9.7 (2026-09-23)
 
 - Runtime Settings Immediate Application (Hot Reload): All configuration settings across 7 major options pages (File Operations, Editor, Viewer, Quick Search & Filter, Tabs, File Panel Icons, and Sorting) now take effect immediately upon saving without restarting the application; added a configurable `sort_folder_mode` supporting Folders First, Files First, and Mixed sorting
-- Directory Synchronization Safety & Parity: Comprehensive audit of Directory Synchronization (`cm_SyncDirs`) aligned with classic dual-panel file manager semantics; strengthened bidirectional state validation and safety checks to eliminate asymmetric synchronization risks
+- Directory Synchronization Safety & Parity: Comprehensive audit of Directory Synchronization (`cm_SyncDirs`) aligning behavior directly with classic Double Commander; strengthened bidirectional state validation and safety checks to eliminate asymmetric synchronization risks
 - Smart Tooltips for Truncated Filenames with CJK Precision: Added intelligent hover/selection tooltips that appear exclusively when long filenames are truncated with ellipses, keeping UI clean for fully visible items; integrated high-precision CJK character width calculations to eliminate font metric discrepancies
 - Dual-Panel Workflow & Interaction Polish: Right-click archive packing and unpacking defaults destination to the peer panel directory with default focus on the Start button; refined delete confirmation dialog button ordering and keyboard default; restored pointer cursors for middle toolbar action buttons
 - Mac App Store Sandbox Real Home & FDA Hardening: Implemented the `real_home` resolution engine to resolve user home directories and Favorite Hotlists accurately under App Sandbox containers; fixed Full Disk Access (FDA) false alarms and auto-closed prompt dialogs upon authorization; migrated system CPU metrics to Mach host statistics for sandbox compliance

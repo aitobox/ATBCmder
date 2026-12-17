@@ -21,9 +21,8 @@ Whether you have twenty years of muscle memory from Total Commander and Norton C
 │  Examples:                           │  Examples:                           │
 │    F5        ➔ Copy Files            │    ⌘C ➔ ⌘V   ➔ Copy Files            │
 │    F6        ➔ Move Files            │    ⌘C ➔ ⌥⌘V  ➔ Move Files            │
-│    Shift+F4  ➔ Create Text File      │    ⇧F4       ➔ Create Text File      │
-│    Ctrl+F    ➔ Find Files            │    ⌘F        ➔ Find Files            │
-│    Alt+F7    ➔ Semantic Smart Filter │    ⌥F7       ➔ Semantic Smart Filter │
+│    Shift+F4  ➔ Create Text File      │    ⇧⌘4       ➔ Create Text File      │
+│    Alt+F7    ➔ Find Files            │    ⌥⌘F       ➔ Find Files            │
 └──────────────────────────────────────┴──────────────────────────────────────┘
 ```
 
@@ -66,8 +65,7 @@ Throughout this guide and within ATBCmder's preferences dialogs, key combination
 > * **`Fn + F7`**: Create new directory
 > * **`Fn + F8`**: Delete files
 > * **`Fn + Shift + F4`**: Create and edit new text file
-> * **`Fn + Alt + F7`**: Focus Semantic Smart Filter (`cm_SemanticFilter`)
-> * **`⌘F` / `⌃F`**: Open File Search (`cm_Search`)
+> * **`Fn + Alt + F7`**: Open File Search
 >
 > #### Method B: Enable "Standard Function Keys" in macOS Settings (Recommended)
 > If you use ATBCmder regularly, switch your function row so that pressing `F1`–`F12` triggers function commands directly, while holding `Fn` triggers brightness and volume adjustments:
@@ -124,9 +122,7 @@ When you press a key chord, the **`HotkeyManager`** engine:
 
 ## 4. Master Categorized Dual-Matrix Tables
 
-The following reference tables document ATBCmder's commands and default keybindings from `CommandRegistry`, categorized by functional workflow. Commands marked `*(Planned / Stub)*` are registered in `CommandRegistry` (`status="stub"`) and do not yet execute an action; commands without a default shortcut can be bound to any key chord in **Preferences ➔ Hotkeys**.
-
-*(Note: In ATBCmder's cross-platform Qt key notation, `Ctrl+...` maps to `⌘` Command on macOS and `Ctrl+...` on Windows/Linux, while `Meta+...` maps to `⌃` Control on macOS.)*
+The following reference tables document all commands supported by ATBCmder, categorized by functional workflow.
 
 ### 4.1 File Operations
 
@@ -134,27 +130,27 @@ File operations form the backbone of daily work. Every operation defaults to the
 
 | Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_View` | View file using Universal Lister (read-only preview) | `F3` / `⇧F3` (`Fn+F3`) | `F3` / `Shift+F3` | Main |
-| `cm_Edit` | Open file in built-in text editor | `F4` (`Fn+F4`) | `F4` | Main |
-| `cm_EditNew` | Create and immediately edit a new text file | `⇧F4` (`Fn+Shift+F4`) | `Shift+F4` | Main |
-| `cm_Copy` | Copy selected files from active to target panel | `F5` *(or `⌘C` ➔ `⌘V` clipboard)* | `F5` | Main |
-| `cm_CopySamePanel` | Duplicate/clone selected file within same directory | `⇧F5` (`Fn+Shift+F5`) | `Shift+F5` | Main |
-| `cm_Move` | Move selected files from active to target panel | `F6` *(or `⌘C` ➔ `⌥⌘V` clipboard move)* | `F6` | Main |
-| `cm_RenameOnly` | Quick inline rename of file under cursor | `F2` / `⇧F6` | `F2` / `Shift+F6` | Main |
-| `cm_Rename` | Rename selected file in-place (alias) | *(Toolbar / Command ID)* | *(No default shortcut)* | Main |
-| `cm_MkDir` | Create a new directory / folder | `F7` (`Fn+F7`) | `F7` | Main |
-| `cm_Delete` | Delete selected items to macOS Trash (`⇧⌦` bypasses Trash) | `F8` / `⌦` *(Forward Delete)* / `⇧⌦` | `F8` / `Delete` / `Shift+Delete` | Main |
-| `cm_Wipe` | Securely delete files (bypass Trash permanently) | `⌥⌦` (`⌥Fn+⌫`) | `Alt+Delete` | FilePanel |
-| `cm_Open` | Open file with default app, enter directory, or browse archive (`vfs://`) | `⏎` *(Return / Enter)* | `Enter` | Main |
-| `cm_SetFileProperties` | Inspect & edit file metadata, dates, and UNIX permissions | `⌥⏎` *(Option+Return)* | `Alt+Enter` | Main |
-| `cm_CountDirContent` | Calculate byte size of directory under cursor | `⌥⇧⏎` *(Option+Shift+Return)* | `Alt+Shift+Return` / `Alt+Shift+Enter` | FilePanel |
-| `cm_CalculateSpace` | Calculate total size of all selected directories | `⌘L` | `Ctrl+L` | Main |
-| `cm_SymLink` | Create symbolic link in target panel | *(Menu: File ➔ Create Symbolic Link...)* | *(No default shortcut)* | Main |
-| `cm_HardLink` | Create filesystem hard link in target panel | *(Menu: File ➔ Create Hard Link...)* | *(No default shortcut)* | Main |
-| `cm_PackFiles` | Pack / compress selected files into archive (`.zip`, `.tar`, `.7z`) | `⌥F5` | `Alt+F5` | Main |
-| `cm_ExtractFiles` | Extract archive contents directly into target panel | `⌥F9` | `Alt+F9` | Main |
-| `cm_ArchiveView` | *(Planned / Stub — press `Enter` / `cm_Open` on an archive to browse `vfs://`)* | *(No default shortcut)* | *(No default shortcut)* | Main |
-| `cm_CompareContents` | Compare contents of two selected files | *(Menu: File ➔ Compare by Contents)* | *(No default shortcut; see `cm_CompareFiles`)* | Main |
+| `cm_View` | View file using Universal Lister (read-only preview) | `⌘3` / `Space` *(Quick View)* | `F3` / `Shift+F3` | Main |
+| `cm_Edit` | Open file in built-in text editor | `⌘4` | `F4` | Main |
+| `cm_EditNew` | Create and immediately edit a new text file | `⇧⌘4` / `⇧F4` | `Shift+F4` | Main |
+| `cm_Copy` | Copy selected files from active to target panel | `⌘C` *(to clipboard)* / `F5` | `F5` | Main |
+| `cm_CopySamePanel` | Duplicate/clone selected file within same directory | `⇧F5` | `Shift+F5` | Main |
+| `cm_Move` | Move selected files from active to target panel | `⌥⌘V` *(paste move)* / `F6` | `F6` | Main |
+| `cm_RenameOnly` | Quick inline rename of file under cursor | `⏎` *(Return)* / `F2` | `F2` / `Shift+F6` | Main |
+| `cm_Rename` | Rename selected file via dialog | `⇧F6` | `Shift+F6` | Main |
+| `cm_MkDir` | Create a new directory / folder | `⇧⌘N` / `F7` | `F7` | Main |
+| `cm_Delete` | Delete selected items to macOS Trash | `⌘⌫` *(Cmd+Delete)* / `⌦` | `F8` / `Delete` | Main |
+| `cm_Wipe` | Securely delete files (bypass Trash permanently) | `⌥⇧⌫` / `⌥⌦` | `Alt+Delete` / `Shift+Delete` | FilePanel |
+| `cm_Open` | Open file with default app or enter directory | `⌘↓` / `⏎` *(Return)* | `Enter` | Main |
+| `cm_SetFileProperties` | Inspect & edit file metadata, dates, and UNIX permissions | `⌥⏎` *(Option+Return)* / `⌘I` | `Alt+Enter` | Main |
+| `cm_CountDirContent` | Calculate byte size of directory under cursor | `⌥⇧⏎` *(Option+Shift+Return)* | `Alt+Shift+Enter` | FilePanel |
+| `cm_CalculateSpace` | Calculate total size of all selected directories | `⌃L` / `⌘L` | `Ctrl+L` | Main |
+| `cm_SymLink` | Create symbolic link in target panel | `⌥⌘S` | *(Menu: Files ➔ Symlink)* | Main |
+| `cm_HardLink` | Create filesystem hard link in target panel | `⌥⌘H` | *(Menu: Files ➔ Hardlink)* | Main |
+| `cm_PackFiles` | Pack / compress selected files into archive (`.zip`, `.tar`, `.7z`) | `⌥F5` / `⌥⌘P` | `Alt+F5` | Main |
+| `cm_ExtractFiles` | Extract archive contents directly into target panel | `⌥F9` / `⌥⌘E` | `Alt+F9` | Main |
+| `cm_ArchiveView` | Enter archive as a virtual filesystem directory (`vfs://`) | `⌃⇟` *(Ctrl+PgDn)* / `⌘↓` | `Ctrl+PgDn` | Main |
+| `cm_CompareContents` | Compare contents of two selected files | `⇧F3` | `Shift+F3` | Main |
 
 ---
 
@@ -164,25 +160,25 @@ Orthodox file managers excel at rapid multi-file selection. ATBCmder allows sele
 
 | Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_MarkMarkAll` | Select all files and folders in active panel | `⌘A` / `⌃A` / `⌘+` | `Ctrl+A` / `Ctrl+Num+` | Main |
-| `cm_MarkUnmarkAll` | Deselect all files and folders in active panel | `⇧⌘A` / `⌃⇧A` / `⌘-` | `Ctrl+Shift+A` / `Ctrl+Num-` | Main |
-| `cm_MarkInvert` | Invert current selection state in active panel | `*` *(Asterisk / `Num*`)* | `Num*` *(Keypad `*`)* | FilePanel |
-| `cm_MarkPlus` | Select group matching wildcard pattern (e.g. `*.ts`) | `+` *(Plus / `Num+`)* | `Num+` *(Keypad `+`)* | FilePanel |
-| `cm_MarkMinus` | Deselect group matching wildcard pattern (e.g. `*.log`) | `-` *(Minus / `Num-`)* | `Num-` *(Keypad `-`)* | FilePanel |
-| `cm_MarkCurrentExtension` | Select all files sharing cursor's file extension | `⇧+` *(Shift+Plus)* | `Shift+Num+` | Main |
-| `cm_UnmarkCurrentExtension` | Deselect all files sharing cursor's file extension *(note `cm_UnmarkCurrentExt` is an unused stub)* | *(Menu: Mark ➔ Deselect Matching Extension)* | *(No default shortcut)* | Main |
-| `cm_MarkCurrentName` | Select all files sharing cursor's base filename | *(Menu: Mark ➔ Select All with Same Name)* | *(No default shortcut)* | Main |
-| `cm_SelectOrDeselectFile` | Toggle item selection and advance cursor down | `Space` | `Space` / `Insert` | FilePanel |
+| `cm_MarkMarkAll` | Select all files and folders in active panel | `⌘A` | `Ctrl+A` / `Ctrl+Num+` | Main |
+| `cm_MarkUnmarkAll` | Deselect all files and folders in active panel | `⇧⌘A` | `Ctrl+Shift+A` / `Ctrl+Num-` | Main |
+| `cm_MarkInvert` | Invert current selection state in active panel | `⌘I` / `⌃I` | `Num*` *(Keypad `*`)* | FilePanel |
+| `cm_MarkPlus` | Select group matching wildcard pattern (e.g. `*.ts`) | `⌘+` / `⌃+` | `Num+` *(Keypad `+`)* | FilePanel |
+| `cm_MarkMinus` | Deselect group matching wildcard pattern (e.g. `*.log`) | `⌘-` / `⌃-` | `Num-` *(Keypad `-`)* | FilePanel |
+| `cm_MarkCurrentExtension` | Select all files sharing cursor's file extension | `⇧⌘E` / `⌥F8` | `Shift+Num+` / `Alt+Num+` | Main |
+| `cm_UnmarkCurrentExt` | Deselect all files sharing cursor's file extension | `⌥⇧Num-` | `Shift+Num-` / `Alt+Num-` | Main |
+| `cm_MarkCurrentName` | Select all files sharing cursor's base filename | `⌥⌘N` | *(Menu: Mark ➔ Same Name)* | Main |
+| `cm_SelectOrDeselectFile` | Toggle item selection and advance cursor down | `Space` | `Insert` / `Space` | FilePanel |
 | `Shift+Up / Shift+Down` | Expand or contract continuous selection range | `⇧↑` / `⇧↓` | `Shift+↑` / `Shift+↓` | FilePanel |
 | `Shift+PageUp / Shift+PageDown` | Expand continuous selection by full viewport page | `⇧⇞` / `⇧⇟` | `Shift+PgUp` / `Shift+PgDn` | FilePanel |
-| `cm_ClearAll` | Clear all selection marks | *(Command ID)* | *(No default shortcut)* | Main |
-| `cm_CopyToClipboard` | Copy selected files to macOS system clipboard | `⌘C` / `⌃C` | `Ctrl+C` | Main |
-| `cm_CutToClipboard` | Cut selected files to macOS system clipboard | `⌘X` / `⌃X` | `Ctrl+X` | Main |
-| `cm_PasteFromClipboard` | Paste files from clipboard into active directory | `⌘V` / `⌃V` | `Ctrl+V` | Main |
-| `cm_PasteAsMove` | Paste files from clipboard as a Move operation | `⌥⌘V` / `⌃⌥V` | `Ctrl+Alt+V` | Main |
+| `cm_ClearAll` | Clear all selection marks and search highlights | `⌃L` | `Ctrl+L` | Main |
+| `cm_CopyToClipboard` | Copy selected files to macOS system clipboard | `⌘C` | `Ctrl+C` | Main |
+| `cm_CutToClipboard` | Cut selected files to macOS system clipboard | `⌘X` | `Ctrl+X` | Main |
+| `cm_PasteFromClipboard` | Paste files from clipboard into active directory | `⌘V` | `Ctrl+V` | Main |
+| `cm_PasteAsMove` | Paste files from clipboard as a Move operation | `⌥⌘V` | `Ctrl+Alt+V` | Main |
 | `cm_CopyNamesToClip` | Copy filename(s) only to clipboard | `⇧⌘X` | `Ctrl+Shift+X` | Main |
 | `cm_CopyFullNamesToClip` | Copy full absolute path(s) to clipboard | `⇧⌘C` | `Ctrl+Shift+C` | Main |
-| `cm_CompareDirectories` | Mark files that exist in one panel but not the other | *(Menu: Mark ➔ Compare Directories)* | *(No default shortcut)* | Main |
+| `cm_CompareDirectories` | Mark files that exist in one panel but not the other | `⌥⇧C` | *(Menu: Mark ➔ Compare Dirs)* | Main |
 
 ---
 
@@ -193,27 +189,25 @@ Effortlessly move across folders, local volumes, network mounts, and browsing hi
 | Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
 | `cm_FocusSwap` / `cm_SwitchPanel` | Alternate keyboard focus between left & right panels | `⇥` *(Tab)* | `Tab` | Main |
-| `cm_Refresh` | Refresh / reread active directory contents | `⌘R` / `F9` *(Footer button)* | `Ctrl+R` | Main |
-| `cm_ChangeDirToParent` | Navigate up to parent directory (`..`) | `⌘↑` / `⌘⇞` / `⌫` *(Backspace)* | `Backspace` / `Ctrl+PgUp` / `Ctrl+Up` | Main |
+| `cm_Refresh` | Refresh / reread active directory contents | `⌘R` / `⌃R` | `Ctrl+R` | Main |
+| `cm_ChangeDirToParent` | Navigate up to parent directory (`..`) | `⌘↑` / `⌫` *(Backspace)* | `Backspace` / `Ctrl+PgUp` | Main |
 | `cm_ChangeDirToRoot` | Jump directly to filesystem root (`/`) | `⌘\` | `Ctrl+\` | Main |
-| `cm_GoToRoot` | Jump directly to filesystem root (`/`) | `\` | `\` | Main |
-| `cm_ChangeDirToHome` | Jump directly to user's home folder (`~`) | `⇧⌘Home` (`⇧⌘Fn+←`) | `Ctrl+Shift+Home` | FilePanel |
-| `cm_GoToHome` | Jump directly to user's home folder (`~`) | `⌥Home` (`⌥Fn+←`) | `Alt+Home` | Main |
+| `cm_ChangeDirToHome` | Jump directly to user's home folder (`~`) | `⇧⌘H` | `Ctrl+Shift+Home` / `Alt+Home` | FilePanel |
 | `cm_EditPath` | Enter full path and go (switch path bar to inline text input) | `⇧⌘G` | `Ctrl+Shift+G` | Main |
 | `cm_ViewHistoryPrev` | Navigate back in directory browsing history | `⌘[` / `⌥←` | `Alt+Left` / `Ctrl+[` | Main |
 | `cm_ViewHistoryNext` | Navigate forward in directory browsing history | `⌘]` / `⌥→` | `Alt+Right` / `Ctrl+]` | Main |
-| `cm_ViewHistoryPrev` / `Next` | Trackpad swipe back/forward in directory history (toggle in File Views) | Two-finger swipe ← / → | — | FilePanel |
-| `cm_DirHistory` | Open interactive directory history dropdown menu | `⌥↓` / `⌘↓` *(in table `⌥↓` opens history)* | `Alt+Down` / `Ctrl+Down` | Main |
+| `cm_ViewHistoryPrev` / `Next` | Trackpad swipe back/forward in directory history (toggle in Views) | Two-finger swipe ← / → | — | FilePanel |
+| `cm_DirHistory` | Open interactive directory history dropdown menu | `⌥↓` / `⌃↓` | `Alt+Down` / `Alt+F8` | Main |
 | `cm_Drives` | Open drive and mounted volume selector popup | `⌥D` | `Alt+D` | Main |
 | `cm_LeftOpenDrives` | Open drive selection menu for Left panel | `⌥F1` | `Alt+F1` | Main |
 | `cm_RightOpenDrives` | Open drive selection menu for Right panel | `⌥F2` | `Alt+F2` | Main |
 | `cm_Exchange` | Swap left and right panels (directories, tabs, states) | `⌘U` | `Ctrl+U` | Main |
-| `cm_TargetEqualSource` | Set inactive panel directory to match active directory | `⌥Z` / `⌘←` / `⌘→` | `Alt+Z` / `Ctrl+Left` / `Ctrl+Right` | Main |
-| `cm_SyncSlaveDir` | *(Planned / Stub — not yet active)* | *(No default shortcut)* | *(No default shortcut)* | Main |
+| `cm_TargetEqualSource` | Set inactive panel directory to match active directory | `⌥Z` / `⌃←` / `⌃→` | `Alt+Z` / `Ctrl+Left` / `Ctrl+Right` | Main |
+| `cm_SyncSlaveDir` | Lock target panel navigation to mirror source panel | `⌥S` | *(Menu: Commands ➔ Sync Navigation)* | Main |
 | `cm_DirHotList` | Open Directory Hotlist / Bookmarks menu | `⌘D` | `Ctrl+D` | Main |
 | `cm_ConfigDirHotList` | Open Directory Hotlist configuration dialog | `⌥⌘D` | `Ctrl+Alt+D` | Main |
-| `cm_GoToFirst` | Jump cursor to first item in active panel | `Fn+←` *(Home)* | `Home` | Main |
-| `cm_GoToLast` | Jump cursor to last item in active panel | `Fn+→` *(End)* / `⌘↓` *(in table)* | `End` | Main |
+| `cm_GoToFirst` | Jump cursor to first item in active panel | `⌘↑` / `Fn+←` *(Home)* | `Home` | Main |
+| `cm_GoToLast` | Jump cursor to last item in active panel | `⌘↓` / `Fn+→` *(End)* | `End` | Main |
 | `PageUp / PageDown` | Scroll active panel up or down by one full viewport | `⇞` *(Fn+↑)* / `⇟` *(Fn+↓)* | `PageUp` / `PageDown` | FilePanel |
 
 ---
@@ -224,23 +218,23 @@ Switch seamlessly between compact lists, detailed metadata columns, visual thumb
 
 | Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_BriefView` | Switch to Brief View (multi-column compact names) | `⌘F1` | `Ctrl+F1` | Main |
-| `cm_ColumnsView` | Switch to Columns / Details View (name, size, date, perms) | `⌘F2` | `Ctrl+F2` | Main |
-| `cm_ThumbnailsView` | Switch to Thumbnails Grid View (images, media, PDFs) | `⇧⌘F1` | `Ctrl+Shift+F1` | Main |
+| `cm_BriefView` | Switch to Brief View (multi-column compact names) | `⌃F1` | `Ctrl+F1` | Main |
+| `cm_ColumnsView` | Switch to Columns / Details View (name, size, date, perms) | `⌃F2` | `Ctrl+F2` | Main |
+| `cm_ThumbnailsView` | Switch to Thumbnails Grid View (images, media, PDFs) | `⌃⇧F1` | `Ctrl+Shift+F1` | Main |
 | `cm_FlatView` | Toggle Flat / Branch View (recursive directory listing) | `⌘B` | `Ctrl+B` | Main |
 | `cm_FlatViewSel` | Flat / Branch View of selected directories only | `⇧⌘B` | `Ctrl+Shift+B` | Main |
-| `cm_TreeView` | Tree View (Replace active panel with directory tree) | `⇧⌘F8` | `Ctrl+Shift+F8` | Main |
-| `cm_TreeViewSplit` | Tree View (Split panel: tree left, files right) | *(Menu: Show ➔ Tree View (Split))* | *(No default shortcut)* | Main |
-| `cm_TreeViewBoth` | Tree View (Both panels show split directory trees) | *(Menu: Show ➔ Tree View (Both Panels))* | *(No default shortcut)* | Main |
-| `cm_QuickView` | Toggle Quick View panel (live preview in opposite panel) | `⌃Q` *(Control+Q)* | `Meta+Q` | Main |
-| `cm_SortByName` | Sort items by Name (toggle ascending / descending) | `⌘F3` | `Ctrl+F3` | Main |
-| `cm_SortByExt` | Sort items by Extension | `⌘F4` | `Ctrl+F4` | Main |
-| `cm_SortByDate` | Sort items by Modification Date/Time | `⌘F5` | `Ctrl+F5` | Main |
-| `cm_SortBySize` | Sort items by File Size | `⌘F6` | `Ctrl+F6` | Main |
-| `cm_SortByAttr` | Sort items by UNIX Attributes / Permissions | *(Menu: Show ➔ Sort by Attributes)* | *(No default shortcut)* | Main |
-| `cm_ShowHiddenFiles` | Toggle visibility of hidden files (`.` dotfiles) | `⌘H` | `Ctrl+H` | Main |
-| `cm_ShowSysFiles` | Toggle visibility of macOS system & protected files | `⌘.` / `⇧⌘.` | `Ctrl+.` / `Ctrl+Shift+.` | Main |
-| `cm_QuickSearch` | Open in-panel Quick Search bar (type letters to filter) | `⌘S` *(or letter typing)* | `Ctrl+S` / *(Letter typing)* | Main |
+| `cm_TreeView` | Tree View (Replace active panel with directory tree) | `⌃⇧F8` | `Ctrl+Shift+F8` | Main |
+| `cm_TreeViewSplit` | Tree View (Split panel: tree top/left, files bottom/right) | `cm_TreeViewSplit` | *(Menu: Show ➔ Tree View Split)* | Main |
+| `cm_TreeViewBoth` | Tree View (Both panels show directory trees) | `cm_TreeViewBoth` | *(Menu: Show ➔ Tree View Both)* | Main |
+| `cm_QuickView` | Toggle Quick View panel (live preview in opposite panel) | `⌘Q` / `⌃Q` | `Ctrl+Q` | Main |
+| `cm_SortByName` | Sort items by Name (toggle ascending / descending) | `⌃F3` | `Ctrl+F3` | Main |
+| `cm_SortByExt` | Sort items by Extension | `⌃F4` | `Ctrl+F4` | Main |
+| `cm_SortByDate` | Sort items by Modification Date/Time | `⌃F5` | `Ctrl+F5` | Main |
+| `cm_SortBySize` | Sort items by File Size | `⌃F6` | `Ctrl+F6` | Main |
+| `cm_SortByAttr` | Sort items by UNIX Attributes / Permissions | `cm_SortByAttr` | *(Menu: Sort ➔ Attributes)* | Main |
+| `cm_ShowHiddenFiles` | Toggle visibility of hidden files (`.` dotfiles) | `⌘H` / `⇧⌘.` | `Ctrl+H` | Main |
+| `cm_ShowSysFiles` | Toggle visibility of macOS system & protected files | `⇧⌘.` | `Ctrl+.` | Main |
+| `cm_QuickSearch` | Open in-panel Quick Search bar (type letters to filter) | `⌥S` / `⌃S` *(or typing)* | `Ctrl+S` / *(Letter typing)* | Main |
 | `cm_SemanticFilter` | Open Natural Language Semantic Smart Filter bar | `⌥F7` | `Alt+F7` | Main |
 | `cm_HorizontalFilePanels` | Toggle horizontal dual-panel layout (stacked vertically) | `⇧⌘H` | `Ctrl+Shift+H` | Main |
 | `cm_SrcAllFiles` | Show All Files (clear active extension mask & quick filter) | `⌘F10` | `Ctrl+F10` | Main |
@@ -256,25 +250,24 @@ ATBCmder allows opening unlimited tabs in either panel, locking favorite working
 | :--- | :--- | :---: | :---: | :---: |
 | `cm_NewTab` | Open new folder tab in active panel | `⌘T` | `Ctrl+T` | Main |
 | `cm_CloseTab` | Close currently active folder tab | `⌘W` | `Ctrl+W` | Main |
-| `cm_NextTab` / `cm_NextTabCtrl` | Switch to next tab on the right | `⌃⇥` *(Ctrl+Tab)* / `⌘⇥` | `Ctrl+Tab` / `Meta+Tab` | Main |
-| `cm_PrevTab` / `cm_PrevTabCtrl` | Switch to previous tab on the left | `⌃⇧⇥` *(Ctrl+Shift+Tab)* / `⌘⇧⇥` | `Ctrl+Shift+Tab` / `Meta+Shift+Tab` | Main |
+| `cm_NextTab` / `cm_NextTabCtrl` | Switch to next tab on the right | `⌃⇥` *(Ctrl+Tab)* / `⌘⇧]` | `Ctrl+Tab` | Main |
+| `cm_PrevTab` / `cm_PrevTabCtrl` | Switch to previous tab on the left | `⌃⇧⇥` *(Ctrl+Shift+Tab)* / `⌘⇧[` | `Ctrl+Shift+Tab` | Main |
 | `cm_ShowTabsList` | Show popup menu of all open tabs in active panel | `⇧⌘L` | `Ctrl+Shift+L` | Main |
 | `cm_ToggleLockTab` | Lock / unlock active folder tab (`*` indicator) | `⌘K` | `Ctrl+K` | Main |
 | `cm_SetTabOptionLock` | Lock this tab (freeze path, opens child folders in adjacent tabs; shows dynamic `⌘K` hint in macOS context menu) | *(Tabs / Context Menu)* | — | Main |
 | `cm_SetTabOptionLockWithSubdirs` | Lock tab with subdirs allowed (resets back to base path on switch; visible shortcuts in macOS context menu) | *(Tabs / Context Menu)* | — | Main |
 | `cm_SetTabOptionNormal` | Unlock tab (restore default unlocked navigation behavior; shows dynamic `⌘K` hint in macOS context menu) | *(Tabs / Context Menu)* | — | Main |
-| `cm_CloseAllTabs` | Close all tabs in active panel except the last one | *(Menu: Tabs ➔ Close All Tabs)* | *(No default shortcut)* | Main |
-| `cm_CloseOtherTabs` | Close all tabs other than the clicked tab *(Tab Context Menu works; `cm_CloseOtherTabs` is a registry stub)* | *(Tab Context Menu: Close Other Tabs)* | *(No default shortcut)* | Main |
-| `cm_Duplicatetab` | *(Planned / Stub — double-click empty tab bar space to duplicate)* | *(No default shortcut)* | *(No default shortcut)* | Main |
-| `cm_MoveTabLeft` | Move active tab one position to the left | *(Command ID)* | *(No default shortcut)* | Main |
-| `cm_MoveTabRight` | Move active tab one position to the right | *(Command ID)* | *(No default shortcut)* | Main |
-| `cm_CopyAllTabsToOpposite` | Clone all active panel tabs into opposite panel | *(Menu: Tabs ➔ Copy All Tabs to Opposite Panel)* | *(No default shortcut)* | Main |
-| `cm_CopyTabToOtherPanel` | *(Planned / Stub — use `cm_CopyAllTabsToOpposite`)* | *(No default shortcut)* | *(No default shortcut)* | Main |
-| `cm_SaveTabs` | Save current tab layout to file *(note `cm_SaveTab` is a stub)* | *(Menu: Tabs ➔ Save Tabs to File)* | *(No default shortcut)* | Main |
-| `cm_LoadTabs` | Restore saved tab layout from file *(note `cm_LoadTab` is a stub)* | *(Menu: Tabs ➔ Load Tabs from File)* | *(No default shortcut)* | Main |
-| `cm_SaveFavoriteTabs` | Save current tabs to a New Favorite Tabs | `⇧⌘D` / `⌃⇧D` | `Ctrl+Shift+D` | Main |
-| `cm_ConfigFavoriteTabs` | Configure Favorite Tab sets and persistent workspaces *(note `cm_OptionsFavorites` is a stub)* | *(Menu: Favorites ➔ Configuration of Favorite Tabs)* | *(No default shortcut)* | Main |
-| `cm_FullScreen` | Toggle full screen application window | `F11` | `F11` | Main |
+| `cm_CloseAllTabs` | Close all tabs in active panel except the last one | `⌥⌘W` | *(Tab Context Menu: Close All)* | Main |
+| `cm_CloseOtherTabs` | Close all tabs other than the currently active tab | `⇧⌘W` | *(Tab Context Menu: Close Others)* | Main |
+| `cm_Duplicatetab` | Duplicate active folder tab | `⌘D` / `cm_Duplicatetab` | *(Tab Context Menu: Duplicate)* | Main |
+| `cm_MoveTabLeft` | Move active tab one position to the left | `⌃⇧←` | *(Tab Context Menu: Move Left)* | Main |
+| `cm_MoveTabRight` | Move active tab one position to the right | `⌃⇧→` | *(Tab Context Menu: Move Right)* | Main |
+| `cm_CopyTabToOtherPanel` | Clone active tab directly into opposite panel | `⌥⌘T` | *(Tab Context Menu: Copy to Other)* | Main |
+| `cm_SaveTab` / `cm_SaveTabs` | Save current tab layout to configuration | `cm_SaveTab` | *(Menu: Tabs ➔ Save Tabs)* | Main |
+| `cm_LoadTab` / `cm_LoadTabs` | Restore saved tab layout from configuration | `cm_LoadTab` | *(Menu: Tabs ➔ Load Tabs)* | Main |
+| `cm_SaveFavoriteTabs` | Save current tabs to a New Favorite Tabs | `⇧⌘D` | `Ctrl+Shift+D` | Main |
+| `cm_OptionsFavorites` | Configure Favorite Tab sets and persistent workspaces | `cm_OptionsFavorites` | *(Menu: Tabs ➔ Favorite Tabs)* | Main |
+| `cm_FullScreen` | Toggle full screen application window | `⌃⌘F` / `F11` | `F11` | Main |
 
 ---
 
@@ -284,21 +277,21 @@ Launch advanced automation tools, batch utilities, and embedded system tools dir
 
 | Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_Search` / `cm_FileSearch` | Open Advanced Multi-Filter Search Dialog | `⌘F` / `⌃F` | `Ctrl+F` | Main |
-| `cm_CompareFiles` / `cm_FileDiff` | Open Side-by-Side Visual File Difference Viewer | `⌃⇧F12` *(Control+Shift+F12)* | `Meta+Shift+F12` | Main |
+| `cm_FileSearch` / `cm_Search` | Open Advanced Multi-Filter Search Dialog | `⌘F` / `⌃F` | `Ctrl+F` | Main |
+| `cm_FileDiff` / `cm_CompareFiles` | Open Side-by-Side Visual File Difference Viewer | `⌘⇧F12` | `Meta+Shift+F12` | Main |
 | `cm_SyncDirs` | Open Two-Way Directory Synchronization Tool | `⇧F12` | `Shift+F12` | Main |
 | `cm_MultiRename` | Open Batch Multi-Rename Tool (RegEx & tokens) | `⌘M` | `Ctrl+M` | Main |
 | `cm_Split` | Split large file into uniform chunk segments | `⌥F6` | `Alt+F6` | Main |
-| `cm_Combine` / `cm_FileLinker` | Combine split numbered segments back into original file | *(Menu: File ➔ Combine Files...)* | *(No default shortcut)* | Main |
-| `cm_CalculateChecksum` | Calculate cryptographic hash (MD5, SHA-1, SHA-256, SHA-512) | *(Menu: File ➔ Calculate Checksum...)* | *(No default shortcut)* | Main |
-| `cm_VerifyChecksum` | Verify files against checksum file (`.md5`, `.sha256`) | *(Menu: File ➔ Verify Checksum...)* | *(No default shortcut)* | Main |
-| `cm_RunTerm` | Launch system Terminal at active panel directory | `⌘J` | `Ctrl+J` | Main |
+| `cm_Combine` | Combine split numbered segments back into original file | `⌥F7` | `Alt+F7` | Main |
+| `cm_CalculateChecksum` | Calculate cryptographic hash (MD5, SHA-1, SHA-256) | `⌃X` | `Ctrl+X` | Main |
+| `cm_VerifyChecksum` | Verify files against checksum file (`.md5`, `.sha256`) | `cm_VerifyChecksum` | *(Menu: Files ➔ Verify Checksum)* | Main |
+| `cm_RunTerm` | Launch system Terminal at active panel directory | `⌃J` / `F9` | `Ctrl+J` / `F9` | Main |
 | `cm_FocusCmdLine` | Shift keyboard focus directly to bottom command line | `⇧F2` | `Shift+F2` | Main |
-| `cm_ShowCmdLineHistory` | Open history dropdown of past shell commands | `⌥F8` | `Alt+F8` | Main |
+| `cm_ShowCmdLineHistory` | Open history dropdown of past shell commands | `⌥↓` / `⌃↓` | `Alt+F8` / `Ctrl+Down` | Main |
 | `cm_AddPathToCmdLine` | Append active directory path to command line | `⌘P` | `Ctrl+P` | Main |
-| `cm_ShowCommandLine` | *(Planned / Stub — use `cm_VisSemanticCommand` via Show ➔ Show/Hide Semantic Command)* | *(No default shortcut)* | *(No default shortcut)* | Main |
-| `cm_DiskBenchmark` | *(Planned / Stub — not yet active; storage drive read/write benchmark)* | *(No default shortcut)* | *(No default shortcut)* | Main |
-| `cm_VisSemanticCommand` | Open Semantic Search & Natural Language Command Bar | `/` *(in FilePanel)* / *(Menu: Show ➔ Show/Hide Semantic Command)* | `/` *(in FilePanel)* | Main |
+| `cm_ShowCommandLine` | Toggle bottom command line / console input bar | `⌘O` | `Ctrl+O` | Main |
+| `cm_DiskBenchmark` | Run storage drive read/write performance benchmark | `cm_DiskBenchmark` | *(Menu: Commands ➔ Benchmark)* | Main |
+| `cm_VisSemanticCommand` | Open Semantic Search & Natural Language Command Bar | `/` / `⇧⌘P` | `/` | Main |
 
 ---
 
@@ -308,11 +301,11 @@ Monitor operating system performance, analyze directory storage with treemaps, s
 
 | Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| `cm_SystemStatus` | Open System Status & Diagnostics Monitor | `⇧⌘M` / `⌃⇧M` | `Ctrl+Shift+M` | Main |
-| `cm_DiskUsageAnalyzer` | Open Disk Usage Analyzer (Tree + Treemap) | *(Menu: Tools ➔ Disk Usage Analyzer...)* | *(No default shortcut)* | Main |
-| `cm_RecentChanges` | Open Recent File & Folder Changes Tool | *(Menu: Tools ➔ View Recently Modified Files/Folders...)* | *(No default shortcut)* | Main |
-| `cm_CleanSystem` | Open Safe Two-Stage System Cleaner | *(Menu: Tools ➔ Clean System...)* | *(No default shortcut)* | Main |
-| `cm_UninstallApp` | Open Deep Application Uninstaller | `⇧⌘U` / `⌃⇧U` | `Ctrl+Shift+U` | Main |
+| `cm_SystemStatus` | Open System Status & Diagnostics Monitor | `⌘⇧M` *(Cmd+Shift+M)* | `Ctrl+Shift+M` | Main |
+| `cm_DiskUsageAnalyzer` | Open Disk Usage Analyzer (Tree + Treemap) | *(Menu: Tools ➔ Disk Usage Analyzer...)* | *(Menu: Tools ➔ Disk Usage Analyzer...)* | Main |
+| `cm_RecentChanges` | Open Recent File & Folder Changes Tool | *(Menu: Tools ➔ View Recently Modified Files/Folders...)* | *(Menu: Tools ➔ View Recently Modified Files/Folders...)* | Main |
+| `cm_CleanSystem` | Open Safe Two-Stage System Cleaner | `⌘⇧C` *(Cmd+Shift+C)* | `Ctrl+Shift+C` | Main |
+| `cm_UninstallApp` | Open Deep Application Uninstaller | `⌘⇧U` *(Cmd+Shift+U)* | `Ctrl+Shift+U` | Main |
 
 ---
 
@@ -323,17 +316,16 @@ Access application preferences, configuration management, software updates, and 
 | Command ID | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
 | `cm_Options` | Open Application Preferences / Settings Dialog | `⌘,` | `Ctrl+,` | Main |
-| `cm_HelpContents` / `cm_HelpIndex` | Open Interactive User Documentation & Guide | `F1` / *(Menu: Help ➔ Contents)* | `F1` | Main |
-| `cm_Tutorial` | Launch 32-step Interactive Onboarding Tutorial | *(Menu: Help ➔ Interactive Tutorial...)* | *(No default shortcut)* | Main |
-| `cm_Keyboard` | Open Hotkeys Configuration Page *(note `cm_HelpKeyboard` is a stub)* | *(Menu: Help ➔ Keyboard)* | *(No default shortcut)* | Main |
-| `cm_GrantFilesystemAccess` | Open macOS App Sandbox & Full Disk Access Onboarding Assistant | *(Menu: Configuration ➔ Grant Filesystem Access)* | *(No default shortcut)* | Main |
+| `cm_HelpContents` / `cm_HelpIndex` | Open Interactive User Documentation & Guide | `⌘?` / `F1` | `F1` | Main |
+| `cm_Tutorial` | Launch 32-step Interactive Onboarding Tutorial | *(Menu: Help ➔ Interactive Tutorial...)* | *(Menu: Help ➔ Interactive Tutorial...)* | Main |
+| `cm_HelpKeyboard` | Open Quick Keyboard Shortcuts Reference Card | `cm_HelpKeyboard` | *(Menu: Help ➔ Keyboard)* | Main |
 | `*(Global System Hotkey)*` | Show / hide ATBCmder window from system tray (`ui.global_hotkey`) | `⌘⌥H` | `Ctrl+Alt+H` | System (Carbon) |
-| `cm_Exit` | Quit / Exit ATBCmder | `F10` / `⌥F4` / `⌥X` *(plus macOS `⌘Q`)* | `F10` / `Alt+F4` / `Alt+X` | Main |
-| `cm_About` | Display ATBCmder version, license, and credits | *(Menu: Help ➔ About)* | *(No default shortcut)* | Main |
-| `cm_OpenConfigDirectory` | Reveal configuration folder (`atbcmder.xml`) in panel | *(Menu: Configuration ➔ Open Configuration Directory)* | *(No default shortcut)* | Main |
-| `cm_ExportConfiguration` | Export all preferences to portable ZIP bundle | *(Menu: Configuration ➔ Export Configuration...)* | *(No default shortcut)* | Main |
-| `cm_ImportConfiguration` | Import preferences from portable ZIP bundle | *(Menu: Configuration ➔ Import Configuration...)* | *(No default shortcut)* | Main |
-| `cm_CheckForUpdates` / `cm_CheckForUpdate` | Check for application software updates *(excluded in App Store builds)* | *(Menu: Help ➔ Check for Updates)* | *(No default shortcut)* | Main |
+| `cm_Exit` | Quit / Exit ATBCmder | `⌘Q` | `F10` / `Alt+F4` / `Alt+X` | Main |
+| `cm_About` | Display ATBCmder version, license, and credits | `cm_About` | *(Menu: ATBCmder ➔ About)* | Main |
+| `cm_OpenConfigDirectory` | Reveal configuration folder (`atbcmder.xml`) in panel | `cm_OpenConfigDirectory` | *(Menu: Configuration ➔ Open Config)* | Main |
+| `cm_ExportConfiguration` | Export all preferences to portable ZIP bundle | `cm_ExportConfiguration` | *(Menu: Configuration ➔ Export)* | Main |
+| `cm_ImportConfiguration` | Import preferences from portable ZIP bundle | `cm_ImportConfiguration` | *(Menu: Configuration ➔ Import)* | Main |
+| `cm_CheckForUpdate` | Check for application software updates | `cm_CheckForUpdate` | *(Menu: Help ➔ Check for Updates)* | Main |
 
 ---
 
@@ -345,46 +337,46 @@ When opening specialized tools such as Universal Lister, the built-in text edito
 
 Active when previewing documents, text, code, images, audio, video, or raw hex bytes.
 
-| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut | Context |
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| Plain Text Mode | Switch to Plain Text mode | `1` / `⌘1` | `1` / `Ctrl+1` | Viewer |
-| Raw Hex Mode | Switch to Raw Hex byte inspection mode | `2` / `⌘2` | `2` / `Ctrl+2` | Viewer |
-| Toggle Wrap | Toggle line wrapping on / off | `⌥W` | `Alt+W` | Viewer |
-| Line Numbers | Toggle editor/viewer line numbers | `⌥L` | `Alt+L` | Viewer |
-| Toggle Tail Mode | Follow appended output (log tailing) | `F5` | `F5` | Viewer |
+| Select All | Select all text / content in viewer | `⌘A` | `Ctrl+A` | Viewer |
+| Plain Text Mode | Switch to Plain Text mode | `1` | `1` | Viewer |
+| Binary Mode | Switch to Binary mode | `2` | `2` | Viewer |
+| Raw Hex Mode | Switch to Raw Hex byte inspection mode | `3` | `3` | Viewer |
+| Decimal Mode | Switch to Decimal mode | `4` | `4` | Viewer |
+| Book View | Switch to Paginated Book mode | `5` | `5` | Viewer |
+| Image View | Switch to Image viewer mode | `6` | `6` | Viewer |
+| Custom Plugins | Switch to Custom plugin viewer | `7` | `7` | Viewer |
+| PDF / Office View | Switch to PDF / Office document reader mode | `8` | `8` | Viewer |
+| Code Mode | Switch to Syntax-highlighted code mode | `9` | `9` | Viewer |
+| Center Image | Center image within viewer window | `C` | `C` | Viewer |
+| Fit to Window | Fit image to window dimensions | `F` | `F` | Viewer |
+| Fit Large Only | Downscale only if image exceeds window dimensions | `L` | `L` | Viewer |
+| Toggle Wrap | Toggle line wrapping on / off | `W` | `W` | Viewer |
 | Toggle Caret | Toggle visible text cursor caret | `F6` | `F6` | Viewer |
-| Find Text | Find text within document | `⌘F` | `Ctrl+F` | Viewer |
-| Find Next | Jump to next search match | `F3` | `F3` | Viewer |
-| Find Previous | Jump to previous search match | `⇧F3` | `Shift+F3` | Viewer |
-| Go to Line | Jump to a specific line number | `⌘G` | `Ctrl+G` | Viewer |
-| Open with System App | Open current file in default system app | `⌘O` | `Ctrl+O` | Viewer |
-| Zoom In | Zoom in text, image, or PDF | `⌘+` | `Ctrl++` | Viewer |
-| Zoom Out | Zoom out text, image, or PDF | `⌘-` | `Ctrl+-` | Viewer |
-| Reset Zoom | Reset zoom level to 100% | `⌘0` | `Ctrl+0` | Viewer |
-| Full Screen | Toggle full screen viewing mode | `F11` / `⌥⏎` | `F11` / `Alt+Enter` | Viewer |
-| Next / Previous File | Switch to next or previous file in folder | `N` / `P` | `N` / `P` | Viewer |
-| Close Viewer | Close Lister viewer window | `⎋` *(Esc)* | `Escape` | Viewer |
-
-> [!NOTE]
-> When previewing audio or video inside Universal Lister's embedded media panel, `Space` / `K` also toggles playback, `Left`/`Right` seeks, and `F` / `⌥⏎` toggles fullscreen.
+| Find Text | Find text within document | `⌘F` / `F7` | `F7` | Viewer |
+| Find Next | Jump to next search match | `⌘G` / `F3` | `F3` | Viewer |
+| Find Previous | Jump to previous search match | `⇧⌘G` / `⇧F3` | `Shift+F3` | Viewer |
+| Zoom In | Zoom in image or PDF | `⌘+` / `Num+` | `Num+` | Viewer |
+| Zoom Out | Zoom out image or PDF | `⌘-` / `Num-` | `Num-` | Viewer |
+| Full Screen | Toggle full screen viewing mode | `⌃⌘F` / `⌥⏎` | `Alt+Enter` | Viewer |
+| Close Viewer | Close Lister viewer window | `⎋` *(Esc)* / `Q` | `Escape` / `Q` | Viewer |
 
 ---
 
 ### 5.2 Built-in Text Editor (`Editor` Context)
 
-Active when creating or modifying text and source code files. Uses platform `StandardKey` bindings plus editor toggles.
+Active when creating or modifying text and source code files.
 
-| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut | Context |
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| Save File | Save modified file to disk | `⌘S` | `Ctrl+S` | Editor |
+| Save File | Save modified file to disk | `⌘S` / `F2` | `F2` | Editor |
 | Save File As | Prompt for target directory and new file name | `⇧⌘S` | `Ctrl+Shift+S` | Editor |
-| Reload File | Discard unsaved changes and reload from disk | `⌘R` / `F5` | `Ctrl+R` / `F5` | Editor |
-| Find Text | Find text in editor document | `⌘F` | `Ctrl+F` | Editor |
+| Reload File | Discard unsaved changes and reload from disk | `⌘R` | `Ctrl+R` | Editor |
+| Find Text | Find text in editor document | `⌘F` / `F7` | `F7` | Editor |
 | Replace Text | Find and replace text in document | `⌥⌘F` | `Ctrl+H` | Editor |
-| Find Next | Jump to next search match | `F3` *(macOS `⌘G` via StandardKey)* | `F3` | Editor |
-| Find Previous | Jump to previous search match | `⇧F3` *(macOS `⇧⌘G` via StandardKey)* | `Shift+F3` | Editor |
-| Go to Line | Jump to line number | `⌘G` | `Ctrl+G` | Editor |
-| Indent / Unindent | Indent or unindent selected block | `⇥` / `⇧⇥` | `Tab` / `Shift+Tab` | Editor |
+| Find Next | Jump to next search match | `⌘G` / `F3` | `F3` | Editor |
+| Find Previous | Jump to previous search match | `⇧⌘G` / `⇧F3` | `Shift+F3` | Editor |
 | Cut | Cut selected text to clipboard | `⌘X` | `Ctrl+X` | Editor |
 | Copy | Copy selected text to clipboard | `⌘C` | `Ctrl+C` | Editor |
 | Paste | Paste text from clipboard | `⌘V` | `Ctrl+V` | Editor |
@@ -396,7 +388,7 @@ Active when creating or modifying text and source code files. Uses platform `Sta
 | Zoom Out | Decrease font size | `⌘-` | `Ctrl+-` | Editor |
 | Reset Zoom | Reset font size to default 100% | `⌘0` | `Ctrl+0` | Editor |
 | Select All | Select entire document text | `⌘A` | `Ctrl+A` | Editor |
-| Close Editor / Search | Close search bar or text editor window | `⎋` *(Esc)* / `⌘W` | `Esc` / `Ctrl+W` | Editor |
+| Close Editor | Close text editor window | `⎋` *(Esc)* / `⌘W` | `Esc` / `Alt+X` | Editor |
 
 ---
 
@@ -404,38 +396,47 @@ Active when creating or modifying text and source code files. Uses platform `Sta
 
 Active inside the visual difference comparison tool.
 
-| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut | Context |
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| Next Difference | Jump cursor to next difference block | `⌘↓` / `⌥↓` | `Ctrl+Down` / `Alt+Down` | Differ |
-| Previous Difference | Jump cursor to previous difference block | `⌘↑` / `⌥↑` | `Ctrl+Up` / `Alt+Up` | Differ |
-| First Difference | Jump directly to first difference in files | `⌘Fn+←` / `⌥Fn+←` | `Ctrl+Home` / `Alt+Home` | Differ |
-| Last Difference | Jump directly to last difference in files | `⌘Fn+→` / `⌥Fn+→` | `Ctrl+End` / `Alt+End` | Differ |
-| Copy Left to Right | Copy difference block from Left pane to Right pane | `⌥→` / `⌥⌘→` | `Alt+Right` / `Ctrl+Alt+Right` | Differ |
-| Copy Right to Left | Copy difference block from Right pane to Left pane | `⌥←` / `⌥⌘←` | `Alt+Left` / `Ctrl+Alt+Left` | Differ |
-| Diff Put (Selected) | Put selected difference to target side | `⌥P` | `Alt+P` | Differ |
-| Diff Get (Selected) | Get selected difference from other side | `⌥O` | `Alt+O` | Differ |
-| Save Changes | Save modified file in differ | `⌘S` | `Ctrl+S` | Differ |
-| Refresh / Rescan | Reread files from disk and re-run comparison | `F5` / `⌘R` | `F5` / `Ctrl+R` | Differ |
-| Close Differ | Close difference comparison window | `⎋` *(Esc)* | `Esc` | Differ |
+| Find Text | Search text within difference panes | `⌘F` / `F7` | `F7` | Differ |
+| Find Next | Jump to next search occurrence | `⌘G` / `F3` | `F3` | Differ |
+| Find Previous | Jump to previous search occurrence | `⇧⌘G` / `⇧F3` | `Shift+F3` | Differ |
+| Next Difference | Jump cursor to next difference block | `⌥↓` *(Option+Down)* | `Alt+Down` | Differ |
+| Previous Difference | Jump cursor to previous difference block | `⌥↑` *(Option+Up)* | `Alt+Up` | Differ |
+| First Difference | Jump directly to first difference in files | `⌥Fn+←` *(Opt+Home)* | `Alt+Home` | Differ |
+| Last Difference | Jump directly to last difference in files | `⌥Fn+→` *(Opt+End)* | `Alt+End` | Differ |
+| Copy Right to Left | Copy difference block from Right pane to Left pane | `⌥←` *(Option+Left)* | `Alt+Left` | Differ |
+| Copy Left to Right | Copy difference block from Left pane to Right pane | `⌥→` *(Option+Right)* | `Alt+Right` | Differ |
+| Refresh / Rescan | Reread files from disk and re-run difference comparison | `⌘R` | `Ctrl+R` | Differ |
+| Close Differ | Close difference comparison window | `⎋` *(Esc)* / `⌘W` | `Alt+X` / `Esc` | Differ |
 
 ---
 
 ### 5.4 Advanced File Search Dialog (`FindFiles` Context)
 
-Active inside the background multi-threaded search dialog (`⌘F` / `Ctrl+F` to open from main window).
+Active inside the background multi-threaded search dialog.
 
-| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut | Context |
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
 | :--- | :--- | :---: | :---: | :---: |
-| Start Search | Execute search from search input field | `⏎` *(Return)* | `Enter` | FindFiles |
+| Start Search | Start search execution | `⏎` *(Return)* / `F9` | `F9` | FindFiles |
 | Cancel / Close | Cancel running search or close dialog | `⎋` *(Esc)* | `Esc` | FindFiles |
-| View Selected | View selected search result in Lister | `F3` | `F3` | FindFiles |
-| Edit Selected | Open selected search result in Editor | `F4` | `F4` | FindFiles |
+| View Selected | View selected search result in Lister | `⌘3` / `F3` | `F3` | FindFiles |
+| Edit Selected | Open selected search result in Editor | `⌘4` / `F4` | `F4` | FindFiles |
+| New Search | Reset search query and prepare new search | `⌘N` | `Ctrl+N` | FindFiles |
+| Clear Filters | New search with all date/size/attribute filters cleared | `⇧⌘N` | `Ctrl+Shift+N` | FindFiles |
+| Recall Previous | Recall parameters from previous search | `⌘L` | `Ctrl+L` | FindFiles |
 
 ---
 
 ### 5.5 Batch Multi-Rename Tool (`MultiRename` Context)
 
-Active inside the batch renaming workspace (`⌘M` / `Ctrl+M` to open from main window). The Multi-Rename dialog currently uses standard dialog confirmation/cancel keys (`⏎` *(Return)* and `⎋` *(Esc)*) along with on-screen action buttons; you can also bind custom `MultiRename`-context shortcuts in **Preferences ➔ Keys**.
+Active inside the batch renaming workspace.
+
+| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
+| :--- | :--- | :---: | :---: | :---: |
+| Reset Rules | Reset renaming mask and pattern rules to default | `⌘R` | `Ctrl+R` | MultiRename |
+| Edit Names in Editor | Open target filename list in external editor for manual editing | `⌘I` | `Ctrl+I` | MultiRename |
+| Load Names File | Load replacement names from an external text file | `F3` | `F3` | MultiRename |
 
 ---
 
@@ -445,14 +446,14 @@ Active inside the batch renaming workspace (`⌘M` / `Ctrl+M` to open from main 
 
 Certain default macOS system hotkeys intercept keypresses before they reach desktop applications. To unlock full Commander agility, you can customize or disable conflicting macOS shortcuts:
 
-1. **Spotlight Search (`⌘Space`)**:
-   - By default, `⌘Space` activates macOS Spotlight. If you prefer to assign `⌘Space` inside ATBCmder's Keybindings editor, remap Spotlight to `⌥Space` in **System Settings ➔ Keyboard ➔ Keyboard Shortcuts... ➔ Spotlight**.
+1. **Spotlight Search (`⌘Space` vs Quick Search)**:
+   - By default, `⌘Space` activates Spotlight. If you prefer to use `⌘Space` for file marking or in-panel search, remap Spotlight to `⌥Space` in **System Settings ➔ Keyboard ➔ Keyboard Shortcuts... ➔ Spotlight**.
 2. **Mission Control (`⌃↑`) & App Exposé (`⌃↓`)**:
-   - macOS uses `⌃↑` and `⌃↓` for Mission Control. ATBCmder defaults **Directory History** (`cm_DirHistory`) to `⌥↓` (`Alt+Down`) specifically to avoid Mission Control interception. If you remap history or status commands to Control combinations, adjust Mission Control in **System Settings ➔ Keyboard ➔ Keyboard Shortcuts... ➔ Mission Control**.
+   - macOS uses `⌃↑` and `⌃↓` for Mission Control. In ATBCmder, `⌃↓` opens the Directory History dropdown. You can reassign Mission Control in **System Settings ➔ Keyboard ➔ Keyboard Shortcuts... ➔ Mission Control**.
 3. **Application Hiding (`⌘H`)**:
-   - macOS reserves `⌘H` to hide the frontmost application, whereas ATBCmder assigns `Ctrl+H` (`⌘H` on macOS) to **Show/Hide Hidden Files** (`cm_ShowHiddenFiles`). To toggle system and hidden files without colliding with macOS `⌘H`, use **`cm_ShowSysFiles`** (`⌘.` / `⇧⌘.`, i.e., `Ctrl+.` / `Shift+Ctrl+.`), disable "Hide Application" in macOS, or rebind `cm_ShowHiddenFiles` in **Preferences ➔ Keys**.
+   - In macOS, `⌘H` hides the frontmost application. ATBCmder uses `⌘H` or `⇧⌘.` to toggle hidden dotfiles. If you want `⌘H` to strictly toggle hidden files, disable "Hide Application" in macOS or use the Finder-standard `⇧⌘.` (`Cmd+Shift+Period`).
 4. **Window Minimizing (`⌘M`)**:
-   - macOS assigns `⌘M` to minimize the window to the Dock, while ATBCmder assigns `Ctrl+M` (`⌘M` on macOS) to the Batch Multi-Rename Tool (`cm_MultiRename`). If macOS intercepts `⌘M`, invoke Multi-Rename from **File ➔ Multi-Rename Tool** or rebind `cm_MultiRename` in **Preferences ➔ Keys**.
+   - macOS assigns `⌘M` to minimize the window to the Dock. ATBCmder assigns `⌘M` to the Batch Multi-Rename Tool (`cm_MultiRename`). ATBCmder captures `⌘M` within its main window, but you can also trigger Multi-Rename via `Ctrl+M` or the toolbar.
 
 ---
 
@@ -478,7 +479,7 @@ Every shortcut documented above can be customized or rebound:
 5. Click the shortcut box and press your desired key combination. The built-in collision detector will warn you immediately if that chord is already assigned elsewhere.
 6. Click **Apply** to activate changes instantly without restarting the application.
 
-User keybindings are saved to `~/Library/Preferences/atbcmder/atbcmder_hotkeys.xml` on macOS (or `~/.config/atbcmder/atbcmder_hotkeys.xml` on Linux/other platforms). You can export and transfer your configuration across machines using **`cm_ExportConfiguration`**.
+User keybindings are saved to `~/.config/atbcmder/atbcmder_hotkeys.xml` (or `~/Library/Preferences/atbcmder/` on macOS). You can export and transfer this file across machines using **`cm_ExportConfiguration`**.
 
 ---
 

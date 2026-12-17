@@ -1,7 +1,7 @@
 # ATBCmder User Guide & Documentation Portal
 
 [![macOS](https://img.shields.io/badge/platform-macOS%2012%2B-blue.svg)](download.md)
-[![Architecture](https://img.shields.io/badge/arch-Universal%20(ARM64%20%7C%20x86__64)-blue.svg)](download.md)
+[![Architecture](https://img.shields.io/badge/arch-ARM64%20%7C%20x86__64-blue.svg)](download.md)
 [![Release](https://img.shields.io/badge/release-latest-green.svg)](download.md)
 [![Privacy](https://img.shields.io/badge/telemetry-zero%20tracking-brightgreen.svg)](privacy_policy.md)
 
@@ -9,7 +9,7 @@
   <img src="images/treeview+thumbview.png" alt="ATBCmder Dual-Panel File Manager Interface Showcase" style="width: 100%; height: auto;">
 </div>
 
-Welcome to the official documentation portal for **ATBCmder** — the fast, keyboard-first, dual-panel file manager designed specifically for macOS. ATBCmder unites the speed and command heritage of orthodox dual-panel file managers with modern macOS design, native system integration, and advanced power tools.
+Welcome to the official documentation portal for **ATBCmder** — the fast, keyboard-first, dual-panel file manager designed specifically for macOS. ATBCmder unites the speed and command heritage of orthodox file managers (Total Commander, Double Commander, Norton Commander) with modern macOS design, native system integration, and advanced power tools.
 
 ---
 
@@ -70,7 +70,7 @@ ATBCmder organizes power into a clean, intuitive layout designed to give you ins
 ### UI Landmark Reference
 
 1. **Menu Bar & Native macOS Integration (`[1]`)**: Complete macOS application menu support, standard shortcuts (`⌘,`, `⌘Q`, `⌘W`), and full menu access to every internal Commander command (`cm_*`).
-2. **Main Toolbar & Fast Launchers (`[2]`)**: Immediate one-click access to Search (`Cmd+F` / `Ctrl+F`), Background Transfer Queue (`cm_OperationsPanel`), Preferences (`Cmd+,`), and Drive selectors.
+2. **Main Toolbar & Fast Launchers (`[2]`)**: Immediate one-click access to Search (`Alt+F7`), Background Transfer Queue (`cm_OperationsPanel`), Preferences (`Cmd+,`), and Drive selectors.
 3. **Interactive Breadcrumb Path Bar (`[3]`)**: Click any directory segment in the path to jump directly up the hierarchy, click the chevron to browse sibling folders, or click the pencil **Enter Full Path and Go** button (`btn_edit_path` / `Cmd+Shift+G` / `cm_EditPath`) to paste and jump straight to any folder or file.
 4. **Folder Tabs & Workspaces (`[4]`)**: Open adjacent tabs (`Cmd+T`), close tabs (`Cmd+W`), toggle tab locking with `Cmd+K` (`cm_ToggleLockTab` with `*` badge) alongside visible macOS context menu shortcuts, and save entire dual-panel tab workspaces (`cm_SaveFavoriteTabs` / `Cmd+Shift+D`).
 5. **Dual File Panels (`[5]`)**: Independent file tables powered by Semantic Lucide vector icons, a shared singleton cache, customizable column visibility and ordering, and optional macOS Finder color tags. Features two-finger trackpad history navigation, arbitrary-boundary Chinese Pinyin quick search, custom file masks (`Cmd+F11` / `Cmd+F10`), and instant focus switching with `Tab`.
@@ -131,15 +131,15 @@ If you are coming from Finder or standard desktop operating systems, orthodox fi
 
 ---
 
-### ⚡ Track B: Migrating from Classic Dual-Panel File Managers?
+### ⚡ Track B: Migrating from Total Commander / Double Commander?
 *All the power and keyboard reflexes you know, natively engineered for macOS.*
 
 ATBCmder was created to bring the authentic Commander experience to modern macOS without running clunky X11, wine wrappers, or unmaintained legacy ports:
 
 1. **Master the Dual-Matrix Keybindings**: Review our complete side-by-side shortcut matrix (`macOS Cmd` vs `Commander Fn`) in [Chapter 9: Master Keyboard Shortcuts](keyboard_shortcuts.md).
-2. **Harness Advanced Power Tools**: Use the Batch Multi-Rename Tool (`Cmd+M` / `Ctrl+M`), Side-by-Side File Diff (`Control+Shift+F12` / `Meta+Shift+F12`), Folder Sync (`Shift+F12`), and Advanced Search (`Cmd+F` / `Ctrl+F`) in [Chapter 5: Power Tools & Automation](power_tools.md).
+2. **Harness Advanced Power Tools**: Use the Batch Multi-Rename Tool (`Ctrl+M`), Side-by-Side File Diff (`Meta+Shift+F12`), Folder Sync (`Shift+F12`), and Advanced Search in [Chapter 5: Power Tools & Automation](power_tools.md).
 3. **Connect to Remote & Virtual Systems**: Browse and edit directly inside `.zip` and `.tar` archives with live repacking, or manage remote servers via SFTP, SMB, and WebDAV in [Chapter 6: Virtual File Systems & Network](network_and_vfs.md).
-4. **Monitor System & Maintain Storage**: Use the real-time resource monitor HUD (`⌘⇧M`), visual Treemap disk analyzer (`cm_DiskUsageAnalyzer`), recent file/folder changes search (`cm_RecentChanges`), safe system cleaner (`cm_CleanSystem`), and deep application uninstaller (`⌘⇧U`) in [Chapter 7: System Tools & Maintenance](system_tools.md).
+4. **Monitor System & Maintain Storage**: Use the real-time resource monitor HUD (`⌘⇧M`), visual Treemap disk analyzer (`cm_DiskUsageAnalyzer`), recent file/folder changes search (`cm_RecentChanges`), safe system cleaner (`⌘⇧C`), and deep application uninstaller (`⌘⇧U`) in [Chapter 7: System Tools & Maintenance](system_tools.md).
 5. **Customize & Port Your Setup**: Rebind commands, configure auto-refresh behavior, and export your configuration XML in [Chapter 8: Preferences & Customization](preferences_and_customization.md).
 
 ---
@@ -152,7 +152,7 @@ Explore the complete ATBCmder documentation suite:
 Understand the dual-panel philosophy, explore interface anatomy, configure macOS App Sandbox permissions via the onboarding assistant (`cm_GrantFilesystemAccess`), set system language overrides across 30+ locales, and tailor Light/Dark themes.
 
 ### 🧭 [Chapter 2: Navigation & Folder Tabs](navigation_and_tabs.md)
-Move effortlessly through directory trees using interactive breadcrumbs, **Enter Full Path and Go (`Cmd+Shift+G`)** with direct file highlighting, keyboard jumps (`Cmd+\`, `Backspace`), two-finger trackpad history navigation, multi-tab organization with adjacent tab opening and `Cmd+K` TC tab locking (`*`), dual-panel favorite workspace sets (`Cmd+Shift+D` / `cm_SaveFavoriteTabs`), Directory Hotlist bookmarks (`Cmd+D`), Chinese Pinyin quick search, custom file masks (`Cmd+F10`/`Cmd+F11`), and flexible view modes (Brief, Full Columns with customizable column order and Finder color tags, Thumbnails, Tree View, and Flat Branch View `Cmd+B`).
+Move effortlessly through directory trees using interactive breadcrumbs, **Enter Full Path and Go (`Cmd+Shift+G`)** with direct file highlighting, keyboard jumps (`Ctrl+\`, `Backspace`), two-finger trackpad history navigation, multi-tab organization with adjacent tab opening and `Cmd+K` TC tab locking (`*`), dual-panel favorite workspace sets (`Cmd+Shift+D` / `cm_SaveFavoriteTabs`), Directory Hotlist bookmarks (`Ctrl+D`), Chinese Pinyin quick search, custom file masks (`Cmd+F10`/`Cmd+F11`), and flexible view modes (Brief, Full Columns with customizable column order and Finder color tags, Thumbnails, Tree View, and Flat Branch View `Cmd+B`).
 
 ### 📁 [Chapter 3: Daily File Operations & Queue](file_operations.md)
 Perform fast, rock-solid file operations: Copy (`F5`), Move (`F6`), New Folder (`F7`), Delete to Trash (`F8`), inline quick rename (`F2`), and ergonomic directory space calculation (`Alt+Shift+Return` / `⌥⇧⏎`). Master wildcard and attribute selections, drag-and-drop interoperability, collision conflict resolution, atomic staging safeguards against data loss, UNIX octal permissions (`Alt+Enter`), and asynchronous transfer monitoring via the Background Operations Queue (`cm_OperationsPanel`).
@@ -161,7 +161,7 @@ Perform fast, rock-solid file operations: Copy (`F5`), Move (`F6`), New Folder (
 Inspect files without launching heavy third-party software. Use Quick View (`Ctrl+Q` / `Cmd+Q`) for live side-panel previews, and Universal Lister (`F3`) for Word documents, spreadsheets, SQLite databases, Jupyter notebooks, EPUBs, syntax-highlighted code, raw Hex byte inspection (`2`), image annotations and watermarking (`F4`), PDF document reader, and integrated Audio/Video media players with background audio playback. Edit files directly with the built-in text editor (`F4`) featuring a modern vector action toolbar and atomic save protection.
 
 ### ⚡ [Chapter 5: Power Tools & Automation](power_tools.md)
-Automate complex file management challenges: Batch Multi-Rename (`Cmd+M` / `Ctrl+M`) with tokens and RegEx substitution, Side-by-Side Visual File Diff (`Control+Shift+F12` / `Meta+Shift+F12`), Two-Way Directory Synchronization (`Shift+F12`), Advanced Multi-Filter Search (`Cmd+F` / `Ctrl+F`) with "Feed to Listbox", Semantic Smart Filter (`Option+F7` / `Alt+F7`), Spotlight & Natural Language Semantic Commands (`/`), File Splitter & Linker, Checksum Verification (MD5, SHA-256, CRC32), Secure Multi-Pass Wipe (`cm_Wipe`), and Embedded Terminal (`Cmd+J` / `Ctrl+J`).
+Automate complex file management challenges: Batch Multi-Rename (`Ctrl+M`) with tokens and RegEx substitution, Side-by-Side Visual File Diff (`Meta+Shift+F12`), Two-Way Directory Synchronization (`Shift+F12`), Advanced Multi-Filter Search (`Alt+F7`) with "Feed to Listbox", Spotlight & Natural Language Semantic Commands (`/`), File Splitter & Linker, Checksum Verification (MD5, SHA-256, CRC32), Secure Multi-Pass Wipe (`cm_Wipe`), and Embedded Terminal (`Ctrl+J`).
 
 ### 🌐 [Chapter 6: Virtual File Systems & Network](network_and_vfs.md)
 Treat remote servers and compressed archives like ordinary local folders using unified `vfs://` URIs. Navigate inside `.zip`, `.tar`, and `.7z` archives without uncompressing, edit files in-place with automated live repacking, create encrypted archives (`Alt+F5`), and manage persistent connections across FTP, SFTP (SSH keys), WebDAV, SMB/Samba network shares, Google Drive, and Dropbox cloud storage.
@@ -179,7 +179,7 @@ Comprehensive dual-matrix shortcut reference guide comparing native macOS shortc
 Practical, step-by-step walkthroughs for common real-world tasks: synchronizing directory backups, batch renaming camera photo libraries with timestamps, mounting network NAS drives, updating configuration files inside remote archives, and diagnosing macOS sandbox permission errors or auto-refresh issues.
 
 ### 📥 [Chapter 11: Download & Installation](download.md)
-Installation options for macOS 12.0+ Monterey through Sequoia. Download directly from the Mac App Store or grab standalone DMG installer packages natively built with universal dual-architecture support for Apple Silicon (M1/M2/M3/M4, ARM64) and Intel (x86_64) Macs.
+Complete installation options for macOS 12.0+ Monterey through Sequoia. Starting with v3.2.0, the Mac App Store edition targets Apple Silicon (`arm64`) on macOS 13.0+, while separate native `arm64` and `x86_64` (Intel) standalone DMG installers support macOS 12.0+.
 
 ---
 

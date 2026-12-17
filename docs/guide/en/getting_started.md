@@ -1,6 +1,6 @@
 # Chapter 1: Fundamentals & macOS Setup
 
-Welcome to **ATBCmder**! Designed natively for macOS 12+ with dual-architecture support for both Apple Silicon (M1/M2/M3/M4, ARM64) and Intel (x86_64) Macs, ATBCmder brings the unmatched speed, keyboard agility, and precision of orthodox dual-panel file management to the Mac.
+Welcome to **ATBCmder**! Designed natively for macOS with dedicated support for both Apple Silicon (M1/M2/M3/M4, `arm64`) and Intel (`x86_64`) Macs (macOS 12.0+ via standalone DMG installers; Apple Silicon on macOS 13.0+ via the Mac App Store starting with v3.2.0), ATBCmder brings the unmatched speed, keyboard agility, and precision of orthodox dual-panel file management to the Mac.
 
 This chapter walks you through the core dual-panel philosophy, details every major interface landmark, guides you through macOS App Sandbox permissions onboarding, and provides the essential system configurations required for a seamless experience.
 
@@ -58,7 +58,7 @@ When you initiate an operation in ATBCmder, the application automatically unders
 | :--- | :--- | :--- | :--- | :--- |
 | **Switch Focus** | `Tab` | `Tab` | `cm_FocusSwap` | Alternates keyboard focus between left and right panels (`cm_SwitchPanel`). |
 | **Reverse Focus** | `Shift+Tab` | `Shift+Tab` | `cm_FocusSwap` | Reverses focus order across panels and controls. |
-| **Swap Left & Right** | `Cmd+U` / `⌘U` | `Ctrl+U` | `cm_Exchange` | Swaps directory paths between left and right panels without losing tabs or selection. |
+| **Swap Left & Right** | `Ctrl+U` | `Ctrl+U` | `cm_Exchange` | Swaps directory paths between left and right panels without losing tabs or selection. |
 | **Equalize Ratio** | `Double-click splitter` | `Double-click splitter` | — | Automatically resets middle splitter to a clean 50/50 balance. |
 
 ---
@@ -94,16 +94,16 @@ ATBCmder provides a clean, native macOS interface built with Qt6 and PySide6, de
 ### [1] Native macOS Menu Bar
 Fully integrated into the macOS top menu bar. All operations, view toggles, power tools, and preferences are categorized logically:
 
-- **File**: View, Edit, Copy, Move, Create Directory, Delete, Rename, Symbolic/Hard Links, Properties, Multi-Rename, Pack/Extract, Split/Combine, Checksums, Secure Wipe, Exit.
+- **File**: New Tab, Close Tab, File Properties, Sandbox Permissions, Exit.
 - **Mark**: Select Group (`Num+`), Unselect Group (`Num-`), Invert Selection (`Num*`), Select All (`Cmd+A`).
-- **Commands**: Search (`Cmd+F` / `Ctrl+F`), Directory Hotlist (`Cmd+D` / `Ctrl+D`), Quick Search (`Cmd+S`), Enter Full Path and Go (`Cmd+Shift+G`), Sync Directories (`Shift+F12`), Run Terminal (`Cmd+J` / `Ctrl+J`), Swap Panels (`Cmd+U` / `Ctrl+U`), Flat View (`Cmd+B`), Spotlight Search.
+- **Commands**: Directory Hotlist (`Ctrl+D`), Left/Right Drives (`Alt+F1/F2`), Search (`Alt+F7`), Sync Directories (`Shift+F12`), Swap Panels (`Ctrl+U`), Terminal (`Ctrl+J`).
 - **Show**: View mode toggles (Brief, Full Columns, Thumbnails, Tree, Flat Branch View), Toolbar visibility, Horizontal Panels layout.
-- **Configuration**: Options / Preferences (`Cmd+,`), Grant Filesystem Access (`cm_GrantFilesystemAccess`), Save Position (`cm_ConfigSavePos`), Export/Import Configuration.
+- **Configuration**: Options / Preferences (`Cmd+,`), Save Position (`cm_ConfigSavePos`), Save Tabs.
 
 ### [2] Top Main Toolbar
 Located directly beneath the window title bar. Provides instant one-click access to global commands:
 
-- **Default Actions**: Refresh (`Cmd+R` / `Ctrl+R`), Run Terminal (`Cmd+J` / `Ctrl+J`), Preferences (`Cmd+,`), Brief / Full Columns / Thumbnails View, Flat View (`Cmd+B`), Swap Panels (`Cmd+U`), Root / Parent, Pack (`Alt+F5`), Extract (`Alt+F9`), Search (`Cmd+F` / `Ctrl+F`), Multi-Rename (`Cmd+M`), Synchronize (`Shift+F12`), Copy (`F5`), Move (`F6`), Delete (`F8`), Rename (`F2`), Create Directory (`F7`), View (`F3`), Edit (`F4`), and File Properties (`Alt+Enter`).
+- **Default Actions**: Refresh (`Ctrl+R`), Quick View (`Ctrl+Q`), Copy (`F5`), Move (`F6`), New Folder (`F7`), Delete (`F8`), Search (`Alt+F7`), and Options (`Cmd+,`).
 - **Customizable**: Customize icon sizes (16px to 48px), toggle button text labels, or hide the toolbar entirely via menu **Show** → **Show Toolbar** to maximize screen real estate.
 
 ### [3] Finder-Style Interactive Breadcrumb Bar
@@ -178,7 +178,8 @@ ATBCmder streamlines this onboarding process with **Security-Scoped Bookmarks**,
 When you authorize a folder path using macOS `NSOpenPanel`:
 
 1. macOS issues a cryptographic **Security-Scoped Bookmark** (`NSURLBookmarkCreationWithSecurityScope`).
-2. ATBCmder serializes and saves this bookmark into `sandbox_bookmarks.plist` inside its configuration directory (accessible via **Configuration ➔ Open Configuration Directory**).
+2. ATBCmder serializes and saves this bookmark into its configuration directory:
+   `~/Library/Application Support/ATBCmder/sandbox_bookmarks.plist`
 3. On every application launch, ATBCmder automatically resolves and activates these bookmarks via `startAccessingSecurityScopedResource()`.
 4. Once granted, you never have to re-authorize these directories again.
 
@@ -187,54 +188,63 @@ When you authorize a folder path using macOS `NSOpenPanel`:
 To configure your permissions on first launch, or at any time later, follow these steps:
 
 #### Step 1: Open the Permission Onboarding Assistant
-From the native menu bar, select **Configuration** → **Grant Filesystem Access**, or trigger internal command `cm_GrantFilesystemAccess`. The onboarding dialog appears:
+From the native menu bar, select **File** (or **Help**) → **Grant Filesystem Access…**, or trigger internal command `cm_GrantFilesystemAccess`. The onboarding dialog appears:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  Grant Filesystem Access                                [x] │
 ├─────────────────────────────────────────────────────────────┤
-│  Because this version of ATBCmder is distributed via the    │
-│  Mac App Store, it runs inside a secure sandbox.            │
+│  Because this version of ATBCmder runs inside a secure      │
+│  macOS Sandbox, it needs your permission to access          │
+│  critical folders.                                          │
 │                                                             │
-│  Two switches to unlock full file superpowers:              │
-│  1. Full Disk Access (FDA) — unlocks system-protected data. │
-│  2. External Disks (/Volumes) — frees sandboxed folders.    │
-│                                                             │
-│  [  Drag Icon to Grant Full Disk Access…  ]                 │
-│  (or [  Open Full Disk Access Settings…  ])                 │
+│  [  Grant Access to Root Directory (/)  ]                   │
 │                                                             │
 │  [  Grant Access to External Disks (/Volumes)  ]            │
-│  (plus [ Grant Access to Folder (...) ] when on-demand)     │
 │                                                             │
-│  [ Restart ATBCmder Now ]  *(shown once FDA is active)*     │
+│  [  Open Full Disk Access Settings…  ]                      │
+│                                                             │
+│  Root directory access is required by the App Sandbox.      │
+│  Full Disk Access is a separate macOS permission for        │
+│  protected user data.                                       │
 │                                                   [ Done ]  │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-#### Step 2: Grant Full Disk Access (FDA)
+#### Step 2: Grant Root Directory (`/`) Access
+1. Click **"Grant Access to Root Directory (/)"**.
+2. ATBCmder summons macOS's native `NSOpenPanel` sheet, pointing to the root disk `Macintosh HD` (`/`).
+3. Click **"Grant Access"** (or **Open**).
+4. The button updates immediately to **"Root Directory Access Granted ✓"** and becomes disabled.
+5. **What this enables**: Authorizing the root path `/` automatically covers all user directories (`~/Documents`, `~/Downloads`, `~/Desktop`, `~/Projects`, `/Applications`, etc.) because Security-Scoped Bookmarks automatically inherit downward permissions to all child subpaths.
+
+#### Step 3: Grant External Disks (`/Volumes`) Access
+1. Click **"Grant Access to External Disks (/Volumes)"**.
+2. When the native panel displays `/Volumes`, click **"Grant Access"**.
+3. The button updates to **"External Disks Access Granted ✓"**.
+4. **What this enables**: Unrestricted read/write access to external USB drives, Thunderbolt drives, SD cards, DMG disk image mounts, and network-mounted SMB/NFS/AFP volumes.
+
+#### Step 4: Selective Folder-by-Folder Access (Alternative)
+If you prefer not to grant broad root access to ATBCmder, you do not have to click root access:
+
+- When you navigate into any unauthorized folder (such as an external folder or project repository), ATBCmder detects the permission boundary and displays an on-demand prompt:
+  `ATBCmder requires your permission to access: /Users/username/SecretProject`
+- Click **"Grant Access to Folder"**, approve the native dialog, and that specific directory will be permanently bookmarked.
+
+#### Step 5: Full Disk Access (FDA) for Protected System Data
+
 > [!IMPORTANT]
-> **Full Disk Access (FDA) vs. Security-Scoped Bookmarks**:
-> - **Full Disk Access (FDA)** is a macOS Transparency, Consent, and Control (TCC) permission required to read system-protected user locations (such as Safari history, Mail attachments, Messages, Time Machine backups, and caches scanned by System Cleaner).
-> - **Security-Scoped Bookmarks** grant sandbox access to external volumes, your Home directory (`~`), and specific on-demand folders via `NSOpenPanel`.
-
-1. Click **"Drag Icon to Grant Full Disk Access…"** (recommended when Drag-to-Grant is supported on your Mac), or click **"Open Full Disk Access Settings…"** if the manual settings button is shown.
-2. macOS opens **System Settings** → **Privacy & Security** → **Full Disk Access** (with the onboarding dialog positioned cleanly beside it).
-3. Drag the ATBCmder icon from the floating Drag-to-Grant panel straight into the **Full Disk Access** list (or click **`+`**, authenticate with Touch ID / password, and toggle **ATBCmder** **ON**).
-4. Once ATBCmder detects Full Disk Access is enabled, the button updates to **"Full Disk Access Granted ✓"** and reveals **"Restart ATBCmder Now"**. Click it (or choose **Quit & Reopen**) so TCC permissions take full effect.
-
-#### Step 3: Grant External Disks (`/Volumes`) & Home (`~`) Access
-1. Click **"Grant Access to External Disks (`/Volumes`)"**.
-2. In the native `NSOpenPanel` sheet showing `/Volumes`, click **Grant Access**.
-   - **Selecting `Macintosh HD` inside `/Volumes`**: Unlocking `/Volumes` through `Macintosh HD` grants both `/Volumes` and your Home directory (`~`) in one step.
-   - **Selecting `/Volumes` directly**: If your personal Home directory (`~`) is not yet bookmarked, ATBCmder automatically chains a second `NSOpenPanel` prompt (**"Grant Access to Home Directory (`~`)"**) so your user folders (`~/Documents`, `~/Downloads`, `~/Desktop`) and external drives are both unlocked seamlessly.
-3. Once both `/Volumes` and `~` are covered, the button updates to **"External Disks Access Granted ✓"**.
-4. **What this enables**: Unrestricted read/write access across external USB drives, Thunderbolt drives, SD cards, mounted DMGs, network SMB/NFS/AFP mounts, and your personal Home subdirectories.
-
-#### Step 4: On-Demand Folder Access (`Grant Access to Folder (...)`)
-When you navigate into an unauthorized directory outside your Home directory (`~`) and `/Volumes` (or if you closed onboarding before granting access), ATBCmder detects the permission boundary and opens the dialog for that target path with an extra button:
-- Click **"Grant Access to Folder (`<path>`)"** and approve the native `NSOpenPanel` picker.
-- ATBCmder persists a Security-Scoped Bookmark for that folder in `sandbox_bookmarks.plist` and refreshes the panel automatically. (Paths inside `~` or `/Volumes` are automatically promoted to their top-level root so you aren't prompted repeatedly for sibling subfolders.)
-
+> **Sandbox Bookmarks vs. Full Disk Access (FDA)**:
+>
+> - **Sandbox Bookmarks** grant general filesystem access to standard user folders, files, and external drives.
+> - **Full Disk Access (FDA)** is an additional macOS Transparency, Consent, and Control (TCC) privacy permission required to inspect sensitive macOS personal data (such as Safari history, Mail attachments, Messages, Time Machine backups, and system caches).
+> 
+> If you need to manage these protected folders:
+>
+> 1. Click **"Open Full Disk Access Settings…"** in the onboarding dialog.
+> 2. macOS opens **System Settings** → **Privacy & Security** → **Full Disk Access**.
+> 3. Click the lock or authenticate with Touch ID / password.
+> 4. Ensure the toggle switch next to **ATBCmder** is turned **ON**.
 
 ### Revoking and Resetting Permissions
 
@@ -346,7 +356,7 @@ For frequent daily switching, open **Preferences ➔ General** (`Cmd+,`), enable
 
 ## 6. Safety & System Alerts: macOS Function (Fn) Key Setup
 
-If you are used to classic orthodox dual-panel file managers on a PC keyboard, your fingers are trained to use the top-row Function keys (`F3` View, `F4` Edit, `F5` Copy, `F6` Move, `F7` MkDir, `F8` Delete).
+If you have used Total Commander, Double Commander, or Norton Commander on a PC keyboard, your fingers are trained to use the top-row Function keys (`F3` View, `F4` Edit, `F5` Copy, `F6` Move, `F7` MkDir, `F8` Delete).
 
 However, Apple keyboards handle the function row differently out of the box.
 
@@ -404,28 +414,26 @@ ATBCmder provides full dual-matrix keyboard support: use native macOS shortcuts 
 
 | Core Action | Command ID | macOS Native (`Cmd ⌘`) | Classic Commander (`Fn`) | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| **Directory Hotlist** | `cm_DirHotList` | `Cmd+D` / `⌘D` | `Ctrl+D` | Opens directory bookmarks popup with instant fuzzy search. |
+| **Directory Hotlist** | `cm_DirHotList` | `Cmd+D` / `⌘D` | `Ctrl+D` / `⌃D` | Opens directory bookmarks popup with instant fuzzy search. |
 | **Drive List (Left / Right)** | `cm_LeftOpenDrives` / `cm_RightOpenDrives` | `⌥F1` / `⌥F2` (`⌥D`) | `Alt+F1` / `Alt+F2` (`Alt+D`) | Opens drive & volume menu for left or right panel (`Alt+D` for active panel). |
-| **Search Files** | `cm_Search` / `cm_FileSearch` | `Cmd+F` / `⌘F` (`⌃F`) | `Ctrl+F` | Opens the Advanced File Search dialog. |
-| **Semantic Smart Filter** | `cm_SemanticFilter` | `Option+F7` / `⌥F7` | `Alt+F7` | Focuses the natural language Semantic Smart Filter bar. |
-| **Copy Files** | `cm_Copy` | `F5` (or `Fn+F5`) | `F5` | Copies selected items from active panel to inactive panel (`Cmd+C` ➔ `Cmd+V` for clipboard). |
-| **Move Files** | `cm_Move` | `F6` (or `Fn+F6`) | `F6` | Moves selected items from active panel to inactive panel (`Cmd+C` ➔ `Opt+Cmd+V` for clipboard move). |
-| **View in Lister** | `cm_View` | `F3` / `Shift+F3` (or `Fn+F3`) | `F3` / `Shift+F3` | Opens file in Universal Lister (code, hex, image, pdf, audio). |
-| **Quick View** | `cm_QuickView` | `Control+Q` / `⌃Q` | `Meta+Q` | Displays instant live preview in the opposite panel. |
-| **Edit File** | `cm_Edit` | `F4` (or `Fn+F4`) | `F4` | Opens file in the integrated code/text editor. |
-| **New Directory** | `cm_MkDir` | `F7` (or `Fn+F7`) | `F7` | Creates a new folder in the active panel. |
-| **Delete to Trash** | `cm_Delete` | `Forward Delete (⌦)` / `F8` | `F8` / `Delete` | Safely moves selected files to macOS Trash (`Shift+Delete` to bypass Trash). |
-| **Inline Rename** | `cm_RenameOnly` | `F2` / `Shift+F6` | `F2` / `Shift+F6` | Renames highlighted file in-place. |
-| **Switch Panel** | `cm_FocusSwap` / `cm_SwitchPanel` | `Tab` | `Tab` | Shifts keyboard focus to opposite panel. |
-| **Swap Left/Right** | `cm_Exchange` | `Cmd+U` / `⌘U` | `Ctrl+U` | Exchanges directory paths between left and right panels. |
-| **New Tab** | `cm_NewTab` | `Cmd+T` / `⌘T` | `Ctrl+T` | Opens a new folder tab in the current panel. |
-| **Close Tab** | `cm_CloseTab` | `Cmd+W` / `⌘W` | `Ctrl+W` | Closes the active tab. |
-| **Lock / Unlock Tab** | `cm_ToggleLockTab` | `Cmd+K` / `⌘K` | `Ctrl+K` | Toggles tab locking (`*`) on the active folder tab. |
-| **Enter Full Path & Go** | `cm_EditPath` | `Cmd+Shift+G` / `⌘⇧G` | `Ctrl+Shift+G` | Switches path bar to inline text input and jumps directly. |
-| **Horizontal Mode** | `cm_HorizontalFilePanels` | `Cmd+Shift+H` / `⌘⇧H` | `Ctrl+Shift+H` | Toggles side-by-side vs top-and-bottom stacked layout. |
-| **Save Layout** | `cm_ConfigSavePos` | Menu: Configuration ➔ Save Position | Menu: Configuration ➔ Save Position | Saves current window dimensions and panel proportions. |
-| **Sandbox Access** | `cm_GrantFilesystemAccess` | Menu: Configuration ➔ Grant Filesystem Access | Menu: Configuration ➔ Grant Filesystem Access | Launches the macOS App Sandbox onboarding assistant. |
-| **Preferences** | `cm_Options` | `Cmd+,` / `⌘,` | `Ctrl+,` | Opens ATBCmder configuration dialog. |
+| **Copy Files** | `cm_Copy` | `Cmd+C` ➔ `Cmd+V` | `F5` (or `Fn+F5`) | Copies selected items from active panel to inactive panel. |
+| **Move Files** | `cm_Move` | `Cmd+C` ➔ `Opt+Cmd+V` | `F6` (or `Fn+F6`) | Moves selected items from active panel to inactive panel. |
+| **View in Lister** | `cm_View` | `Space` / `Cmd+Y` | `F3` (or `Fn+F3`) | Opens file in Universal Lister (code, hex, image, pdf, audio). |
+| **Quick View** | `cm_QuickView` | `Cmd+Q` / `Ctrl+Q` | `Ctrl+Q` | Displays instant live preview in the opposite panel. |
+| **Edit File** | `cm_Edit` | `Cmd+E` | `F4` (or `Fn+F4`) | Opens file in the integrated code/text editor. |
+| **New Directory** | `cm_MkDir` | `Shift+Cmd+N` | `F7` (or `Fn+F7`) | Creates a new folder in the active panel. |
+| **Delete to Trash** | `cm_Delete` | `Cmd+Backspace` | `F8` (or `Fn+F8`) | Safely moves selected files to macOS Trash. |
+| **Inline Rename** | `cm_Rename` | `Return` | `F2` / `Shift+F6` | Renames highlighted file in-place. |
+| **Switch Panel** | `cm_FocusSwap` | `Tab` | `Tab` | Shifts keyboard focus to opposite panel (`cm_SwitchPanel`). |
+| **Swap Left/Right** | `cm_Exchange` | `Ctrl+U` | `Ctrl+U` | Exchanges directory paths between left and right panels. |
+| **New Tab** | `cm_NewTab` | `Cmd+T` | `Ctrl+T` | Opens a new folder tab in the current panel. |
+| **Close Tab** | `cm_CloseTab` | `Cmd+W` | `Ctrl+W` | Closes the active tab. |
+| **Lock / Unlock Tab** | `cm_ToggleLockTab` | `Cmd+K` | `Ctrl+K` | Toggles tab locking (`*`) on the active folder tab. |
+| **Enter Full Path & Go** | `cm_EditPath` | `Cmd+Shift+G` | `Ctrl+Shift+G` | Switches path bar to inline text input and jumps directly. |
+| **Horizontal Mode** | `cm_HorizontalFilePanels` | Menu: Show ➔ Horizontal | Menu: Show ➔ Horizontal | Toggles side-by-side vs top-and-bottom stacked layout. |
+| **Save Layout** | `cm_ConfigSavePos` | Menu: Config ➔ Save Pos | Menu: Config ➔ Save Pos | Saves current window dimensions and panel proportions. |
+| **Sandbox Access** | `cm_GrantFilesystemAccess` | Menu: File ➔ Permissions | Menu: File ➔ Permissions | Launches the macOS App Sandbox onboarding assistant. |
+| **Preferences** | `cm_Options` | `Cmd+,` | `Alt+O` | Opens ATBCmder configuration dialog. |
 
 ---
 

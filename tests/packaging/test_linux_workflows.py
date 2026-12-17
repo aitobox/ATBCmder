@@ -303,3 +303,19 @@ def test_opensuse_smoke_test_installs_tar_and_gzip_before_checkout(workflow_path
     )
     assert prereq_idx < checkout_idx
     assert steps[prereq_idx]["shell"] == "sh"
+
+
+@pytest.mark.parametrize(("workflow_path", "job_name"), [
+    (RELEASE_WORKFLOW, "build-packages"),
+    (PACKAGE_WORKFLOW, "build-x86_64"),
+])
+def test_linux_packaging_tool_downloads_retry_transient_http_errors(workflow_path, job_name):
+    steps = _load(workflow_path)["jobs"][job_name]["steps"]
+    install_step = next(step for step in steps if step.get("name") == "Install packaging tools")
+    run_script = str(install_step["run"])
+    curl_lines = [line for line in run_script.splitlines() if "curl " in line]
+    assert len(curl_lines) == 2
+    for line in curl_lines:
+        assert "--retry " in line
+        assert "--retry-delay " in line
+        assert "--retry-all-errors" not in line

@@ -304,6 +304,9 @@ def test_opensuse_smoke_test_installs_tar_and_gzip_before_checkout(workflow_path
     )
     assert prereq_idx < checkout_idx
     assert steps[prereq_idx]["shell"] == "sh"
+    run_text = str(steps[prereq_idx]["run"])
+    assert "cdn.opensuse.org" in run_text
+    assert "for attempt in" in run_text
 
 
 @pytest.mark.parametrize(("workflow_path", "job_name"), [

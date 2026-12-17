@@ -166,7 +166,20 @@ for format in "$@"; do
             check_system_install rpm
             ;;
         rpm-zypper)
-            zypper --non-interactive install --allow-unsigned-rpm "$(one 'atbcmder-*.x86_64.rpm')"
+            rpm_pkg=$(one 'atbcmder-*.x86_64.rpm')
+            zypper_ok=0
+            for attempt in 1 2 3 4 5; do
+                if [ "$attempt" -gt 1 ]; then
+                    zypper --non-interactive clean --metadata >/dev/null 2>&1 || true
+                fi
+                if zypper --non-interactive install --allow-unsigned-rpm "$rpm_pkg"; then
+                    zypper_ok=1
+                    break
+                fi
+                echo "zypper install failed (attempt ${attempt}/5); retrying in 10s..." >&2
+                sleep 10
+            done
+            [ "$zypper_ok" -eq 1 ]
             check_system_install rpm
             ;;
         appimage)

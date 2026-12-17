@@ -291,7 +291,23 @@ jobs:
         run: |
           if ! command -v tar >/dev/null 2>&1 || ! command -v gzip >/dev/null 2>&1; then
             if command -v zypper >/dev/null 2>&1; then
-              zypper --non-interactive install --no-recommends tar gzip
+              # download.opensuse.org MirrorCache frequently returns transient errors on CI runners;
+              # route through Fastly CDN (cdn.opensuse.org) and retry metadata refresh/install.
+              sed -i 's|download\.opensuse\.org|cdn.opensuse.org|g' /etc/zypp/repos.d/*.repo 2>/dev/null || true
+              zypper --non-interactive modifyrepo --disable repo-openh264 >/dev/null 2>&1 || true
+              ok=0
+              for attempt in 1 2 3 4 5; do
+                if [ "$attempt" -gt 1 ]; then
+                  zypper --non-interactive clean --metadata >/dev/null 2>&1 || true
+                fi
+                if zypper --non-interactive install --no-recommends tar gzip; then
+                  ok=1
+                  break
+                fi
+                echo "zypper install failed (attempt ${attempt}/5); retrying in 10s..." >&2
+                sleep 10
+              done
+              [ "$ok" -eq 1 ]
             elif command -v dnf >/dev/null 2>&1; then
               dnf install -y tar gzip
             elif command -v apt-get >/dev/null 2>&1; then

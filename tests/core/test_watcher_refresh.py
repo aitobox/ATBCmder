@@ -60,7 +60,12 @@ class Watched:
         qtbot.waitUntil(lambda: not self.model.is_loading and self.model.current_path == str(folder),
                         timeout=TIMEOUT_MS)
         qtbot.wait(SETTLE_MS)
-        qtbot.waitUntil(lambda: not self.model.is_loading, timeout=TIMEOUT_MS)
+        qtbot.waitUntil(
+            lambda: not self.model.is_loading and not self.model._refresh_timer.isActive(),
+            timeout=TIMEOUT_MS,
+        )
+        # Clear any stray setup-time watcher reports (e.g. a coalesced FSEvents None during initial load).
+        self.model._changed_children = set()
         self.reads = 0
         load = self.model._load_directory
 
@@ -101,9 +106,13 @@ def watched(qtbot, folder, monkeypatch):
 
 
 @pytest.fixture
-def quiet(watched):
+def quiet(qtbot, watched):
     """A watched model whose real watcher reports are muted, so a test delivers its own."""
     watched.model._watcher.blockSignals(True)
+    watched.model._refresh_timer.stop()
+    qtbot.waitUntil(lambda: not watched.model.is_loading, timeout=TIMEOUT_MS)
+    watched.model._changed_children = set()
+    watched.reads = 0
     return watched
 
 

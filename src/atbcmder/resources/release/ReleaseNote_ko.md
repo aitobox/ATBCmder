@@ -5,8 +5,9 @@ Release Note:
 
 ## 3.5.1 (2026-12-18)
 
-- test(watcher): drain setup debounce timer and pending children before quiet reports
-- build(release): standardize package names, add arm64 deb/rpm, and automate GPG APT/RPM repos and AUR
+- Linux 패키지 명명 표준화, ARM64 DEB/RPM 지원 및 저장소 자동 배포: 플랫폼 전반의 릴리스 패키지 이름을 표준화하고 Linux ARM64용 `.deb` 및 `.rpm` 패키지를 추가했습니다. GPG 서명된 APT/RPM 저장소 및 Arch Linux AUR 자동 배포 파이프라인을 구축하고 인앱 업데이터 매칭 로직을 동기화했습니다.
+- Linux 지원 사용자 가이드 전면 동기화: 다운로드, 시작하기, 단축키, 파워 툴 및 FAQ 문서를 Linux와 macOS 양 플랫폼에 맞춰 최신화했습니다.
+- 디렉터리 감시 테스트 안정성 개선: 감시 테스트의 유휴 검증 전 초기화 디바운스 타이머와 대기 중인 하위 이벤트를 비워 간헐적 타이밍 경합을 제거했습니다.
 
 ## 3.5.0 (2026-12-16)
 

@@ -5,8 +5,9 @@ Release Note:
 
 ## 3.5.1 (2026-12-18)
 
-- test(watcher): drain setup debounce timer and pending children before quiet reports
-- build(release): standardize package names, add arm64 deb/rpm, and automate GPG APT/RPM repos and AUR
+- Linux 安装包体系规范化与软件源自动化发布：统一全平台发行版包名规范，正式新增 Linux ARM64 架构 `.deb` 与 `.rpm` 安装包，并构建 GPG 签名 APT/RPM 软件仓库及 Arch Linux AUR 自动化发布通道，同步完善应用内更新器对标准包名的识别
+- 用户指南全面同步 Linux 跨平台支持：系统性更新下载安装、快速入门、快捷键对照表、高级工具与常见问题等全套文档，完整覆盖 Linux 与 macOS 双平台使用指引
+- 文件监听测试稳定性提升：在目录监听静默检查前排空初始化防抖定时器与待处理子事件，彻底消除测试中的偶发异步竞态
 
 ## 3.5.0 (2026-12-16)
 

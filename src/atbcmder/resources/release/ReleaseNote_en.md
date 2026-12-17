@@ -5,8 +5,9 @@ Release Note:
 
 ## 3.5.1 (2026-12-18)
 
-- test(watcher): drain setup debounce timer and pending children before quiet reports
-- build(release): standardize package names, add arm64 deb/rpm, and automate GPG APT/RPM repos and AUR
+- Standardized Linux Packaging, ARM64 DEB/RPM & Automated Repos: Unified release package naming across platforms, added Linux ARM64 `.deb` and `.rpm` packages, automated GPG-signed APT/RPM repository publishing and AUR updates, and aligned in-app updater asset matching
+- Documentation Sync for Linux Support: Updated the user guide across downloads, getting started, keyboard shortcuts, power tools, and FAQs for full Linux and macOS parity
+- Watcher Test Stability: Drained setup debounce timers and pending child events before quiet-report assertions in directory watcher tests to eliminate timing flakiness
 
 ## 3.5.0 (2026-12-16)
 

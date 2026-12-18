@@ -1,7 +1,13 @@
-CurrentVersion: 3.5.1
+CurrentVersion: 3.6.0
 
 Release Note:
 ===========
+
+## 3.6.0 (2026-12-18)
+
+- Nombres de paquetes de lanzamiento unificados entre plataformas: Estandarizados todos los nombres de paquetes de macOS y Linux bajo el formato `ATBCmder-<ver>-<os>-<arch>` para descargas más claras y una detección coherente en el actualizador
+- Refuerzo del limpiador del sistema y despliegue de documentación: Ampliados los tiempos de espera de `lsof` en el limpiador bajo alta carga y actualizadas las guías; eliminadas las condiciones de carrera en el índice de artefactos y colisiones de nombre en `deploy-pages`
+- Aislamiento y estabilidad de las pruebas: Restablecidos los modificadores de teclado Qt bloqueados entre pruebas en `conftest`, asegurada la espera de carga completa de `FileSystemModel` en pruebas VFS de archivos comprimidos y excluido `docs/guide` de los controles de higiene
 
 ## 3.5.1 (2026-12-18)
 

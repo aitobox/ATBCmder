@@ -1,7 +1,13 @@
-CurrentVersion: 3.5.1
+CurrentVersion: 3.6.0
 
 Release Note:
 ===========
+
+## 3.6.0 (2026-12-18)
+
+- Noms de fichiers de publication unifiés multiplateformes : Normalisation de tous les paquets macOS et Linux selon le modèle `ATBCmder-<ver>-<os>-<arch>` pour plus de clarté au téléchargement et une détection fiable par le système de mise à jour
+- Fiabilisation du nettoyeur système et du déploiement documentaire : Augmentation des délais d'attente `lsof` du nettoyeur système sous forte charge et mise à jour des guides ; suppression des conflits d'indexation d'artefacts et des collisions de noms dans le workflow `deploy-pages`
+- Isolation et stabilité de la suite de tests : Réinitialisation des touches modificatrices Qt bloquées entre les tests dans `conftest`, attente effective du chargement complet de `FileSystemModel` dans les tests VFS d'archives et exclusion de `docs/guide` des contrôles d'hygiène
 
 ## 3.5.1 (2026-12-18)
 

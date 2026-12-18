@@ -617,15 +617,17 @@ def test_listing_during_download_does_not_interleave(no_rest: MiniFTPServer, tmp
 
 def _copy_worker(monkeypatch: pytest.MonkeyPatch, fs: ATBFTPFileSystem, dest: Path) -> StreamCopyWorker:
     """A worker copying ``/a.bin`` from ``fs`` (as ``ftp://srv/a.bin``) into ``dest``."""
-    vm = VFSManager.get_instance()
 
-    def get_fs(url: str, **_kwargs: object) -> tuple[object, str]:
+    def get_fs(_self: VFSManager, url: str, **_kwargs: object) -> tuple[object, str]:
         if url.startswith("ftp://srv"):
             return fs, url[len("ftp://srv"):]
         return LocalFileSystem(), url
 
-    monkeypatch.setattr(vm, "get_fs", get_fs)
-    monkeypatch.setattr(vm, "close_archives_backed_by", lambda _url: None)
+    # Patch the class, not the shared VFSManager instance: undoing an instance patch
+    # leaves the original bound method behind as an instance attribute, which then
+    # hides every later class-level patch of get_fs in the same test process.
+    monkeypatch.setattr(VFSManager, "get_fs", get_fs)
+    monkeypatch.setattr(VFSManager, "close_archives_backed_by", lambda _self, _url: None)
     return StreamCopyWorker(["ftp://srv/a.bin"], str(dest))
 
 

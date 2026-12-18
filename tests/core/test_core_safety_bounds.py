@@ -174,7 +174,7 @@ def test_20261106_22_stream_copy_rejects_unsafe_remote_names(qapp, tmp_path: Pat
     worker.operation_failed.connect(failures.append)
     worker.run()
     assert failures
-    assert any("Skipped unsafe remote name" in m for m in failures)
+    assert any("Skipped unsafe remote name" in m for m in failures), failures
 
 
 # ---------------------------------------------------------------------------

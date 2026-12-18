@@ -101,7 +101,9 @@ def test_fetch_latest_version_alist_api(mock_urlopen):
         b']}}'
     )
 
-    info = fetch_latest_version("https://storage.aitobox.com/@s/bNAshV6G/ATBCmder", 5)
+    # The listing holds an arm64 DMG, so ask for arm64 explicitly: on an Intel Mac the
+    # default (this machine's architecture) would rightly skip it.
+    info = fetch_latest_version("https://storage.aitobox.com/@s/bNAshV6G/ATBCmder", 5, arch="arm64")
     assert info is not None
     assert info.version == "1.4.2"
     assert info.filename == "ATBCmder-1.4.2-arm64.dmg"

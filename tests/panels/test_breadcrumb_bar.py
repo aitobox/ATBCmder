@@ -6,6 +6,19 @@ from atbcmder.ui.file_panel import FilePanel
 from atbcmder.core.theme_manager import ThemeManager
 
 
+@pytest.fixture(autouse=True)
+def _scan_folders_synchronously(monkeypatch):
+    """Give the folder menu's off-thread scan time to finish before it shows "Loading…".
+
+    The 150 ms grace keeps a stalled network mount from freezing the popup; on a busy
+    runner a plain local scan can miss it, which leaves these tests reading the placeholder.
+    The async path itself is covered in tests/core/test_ui_thread_blocking.py.
+    """
+    import atbcmder.ui.breadcrumb_bar as bb
+
+    monkeypatch.setattr(bb, "_SCAN_GRACE_MS", 5000)
+
+
 @pytest.mark.parametrize("theme", ["stylish", "classic"])
 def test_collapsed_path_retranslation_keeps_current_button(qtbot, theme):
     """The owning path bar refreshes its existing collapsed-button descriptions."""

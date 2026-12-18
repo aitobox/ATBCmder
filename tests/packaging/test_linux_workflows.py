@@ -248,7 +248,12 @@ def test_publish_linux_channels_workflow_supports_call_and_dispatch_with_gracefu
     repos_text = _steps_text(repos_job)
     assert "LINUX_REPO_GPG_PRIVATE_KEY" in repos_text
     assert "enabled=false" in repos_text
-    assert any(s.get("uses", "").startswith("actions/deploy-pages") for s in repos_job["steps"])
+    assert "actions/runs/${GITHUB_RUN_ID}/artifacts" in repos_text
+    upload_pages = next(s for s in repos_job["steps"] if s.get("uses", "").startswith("actions/upload-pages-artifact"))
+    assert upload_pages["with"]["name"] == "github-pages-${{ github.run_attempt }}"
+    deploy_steps = [s for s in repos_job["steps"] if s.get("uses", "").startswith("actions/deploy-pages")]
+    assert len(deploy_steps) == 2
+    assert all(s["with"]["artifact_name"] == "github-pages-${{ github.run_attempt }}" for s in deploy_steps)
 
     aur_job = data["jobs"]["publish-aur"]
     assert aur_job["permissions"] == {"contents": "read"}

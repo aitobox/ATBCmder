@@ -27,7 +27,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
 
     steps:
       - name: Check GPG repository signing secret
@@ -106,12 +106,45 @@ jobs:
         if: steps.check.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: repo_pages
+
+      - name: Wait for Pages artifact metadata propagation
+        if: steps.check.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 20); do
+            COUNT=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=${ARTIFACT_NAME}" --jq '.total_count' 2>/dev/null || echo "0")
+            if [ "${COUNT:-0}" -ge 1 ]; then
+              echo "✅ Artifact ${ARTIFACT_NAME} is visible via API (attempt ${attempt}). Waiting 10s for Twirp index propagation..."
+              sleep 10
+              exit 0
+            fi
+            echo "⏳ Waiting for ${ARTIFACT_NAME} artifact metadata (${attempt}/20)..."
+            sleep 3
+          done
+          echo "⚠️ Artifact ${ARTIFACT_NAME} not yet listed via REST API; proceeding to deploy-pages anyway."
 
       - name: Deploy RPM repository to GitHub Pages
         if: steps.check.outputs.enabled == 'true'
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Wait before retrying GitHub Pages deployment
+        if: steps.check.outputs.enabled == 'true' && steps.deployment.outcome == 'failure'
+        run: echo "⚠️ Initial Pages deployment failed; waiting 15s for artifact metadata propagation..." && sleep 15
+
+      - name: Retry deploy RPM repository to GitHub Pages
+        if: steps.check.outputs.enabled == 'true' && steps.deployment.outcome == 'failure'
+        id: deployment-retry
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
   publish-aur:
     name: Publish AUR Package (atbcmder-bin)

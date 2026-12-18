@@ -159,9 +159,9 @@ def test_toolbar_large_font_hides_more(qtbot):
     font = QFont(tb.font())
     font.setPointSize(font.pointSize() * 3)
     tb.setFont(font)
-    qtbot.wait(50)
-    assert len(_visible_actions(tb, ctrl)) < before
-    assert not _native_ext(tb)
+    # The relayout runs from a timer, and Qt shows and hides its own extension button in a
+    # later layout pass, so wait for the settled state instead of a fixed 50 ms.
+    qtbot.waitUntil(lambda: len(_visible_actions(tb, ctrl)) < before and not _native_ext(tb), timeout=2000)
 
 
 def test_toolbar_rtl(qtbot):

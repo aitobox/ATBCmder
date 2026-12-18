@@ -2,7 +2,7 @@
 
 [![macOS](https://img.shields.io/badge/platform-macOS%2012%2B-blue.svg)](download.md)
 [![Architecture](https://img.shields.io/badge/arch-ARM64%20%7C%20x86__64-blue.svg)](download.md)
-[![Release](https://img.shields.io/badge/release-latest-green.svg)](download.md)
+[![Release](https://img.shields.io/badge/release-latest-green.svg)](release_notes.md)
 [![Privacy](https://img.shields.io/badge/telemetry-zero%20tracking-brightgreen.svg)](privacy_policy.md)
 
 <div align="center">
@@ -180,6 +180,10 @@ Practical, step-by-step walkthroughs for common real-world tasks: synchronizing 
 
 ### 📥 [Chapter 11: Download & Installation](download.md)
 Complete installation options for macOS 12.0+ Monterey through Sequoia. Starting with v3.2.0, the Mac App Store edition targets Apple Silicon (`arm64`) on macOS 13.0+, while separate native `arm64` and `x86_64` (Intel) standalone DMG installers support macOS 12.0+.
+
+
+### 📋 [Release Notes](release_notes.md)
+Complete chronological changelog across all ATBCmder releases—tracking new features, performance optimizations, platform support, and bug fixes.
 
 ---
 

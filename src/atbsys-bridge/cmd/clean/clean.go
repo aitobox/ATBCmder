@@ -382,7 +382,7 @@ func openHandleState(path string, complete bool) string {
 	} else {
 		args = append(args, "--", path)
 	}
-	output, err := commandOutput(6*time.Second, tool, args...)
+	output, err := commandOutput(15*time.Second, tool, args...)
 	for _, line := range strings.Split(string(output), "\n") {
 		if strings.HasPrefix(line, "n") && len(line) > 1 {
 			return "active"

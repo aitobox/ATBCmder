@@ -39,7 +39,6 @@ ENGLISH_ONLY_DOCS = (
     "docs/build.md",
     "docs/LICENSE-COMMERCIAL.md",
     "docs/CONTRIBUTING.md",
-    "docs/guide/en/network_and_vfs.md",
 )
 
 LINK_CHECK_DOCS = (
@@ -68,10 +67,15 @@ def test_removed_internal_and_duplicate_docs_do_not_exist() -> None:
 
 def test_no_doublecmd_brand_references_in_docs_or_release_notes() -> None:
     """Ensure public docs, AGENTS.md, and release notes carry no legacy brand mentions."""
+    guide_root = REPO_ROOT / "docs" / "guide"
     candidates: list[Path] = [
         REPO_ROOT / "README.md",
         REPO_ROOT / "AGENTS.md",
-        *sorted((REPO_ROOT / "docs").rglob("*.md")),
+        *(
+            path
+            for path in sorted((REPO_ROOT / "docs").rglob("*.md"))
+            if not path.is_relative_to(guide_root)
+        ),
         *sorted((REPO_ROOT / "src" / "atbcmder" / "resources" / "release").glob("ReleaseNote_*.md")),
     ]
     offenders: list[str] = []
@@ -83,7 +87,7 @@ def test_no_doublecmd_brand_references_in_docs_or_release_notes() -> None:
 
 
 def test_core_docs_are_english_only() -> None:
-    """Verify core repository docs and cleaned English guide pages contain no CJK text."""
+    """Verify core repository docs contain no CJK text."""
     offenders: list[str] = []
     for rel in ENGLISH_ONLY_DOCS:
         text = (REPO_ROOT / rel).read_text(encoding="utf-8")

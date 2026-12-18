@@ -177,8 +177,11 @@ func TestCleanCommandExecuteJSON(t *testing.T) {
 	if res["type"] != "clean_done" {
 		t.Errorf("expected type clean_done, got %v", res["type"])
 	}
+	if errs, ok := res["errors"].([]interface{}); ok && len(errs) > 0 {
+		t.Errorf("expected no clean errors, got %v (clean_done: %s)", errs, string(lastLine))
+	}
 	if _, err := os.Stat(f); !os.IsNotExist(err) {
-		t.Errorf("expected junk.tmp to be removed")
+		t.Errorf("expected junk.tmp to be removed (clean_done: %s)", string(lastLine))
 	}
 }
 

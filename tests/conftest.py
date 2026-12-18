@@ -653,6 +653,10 @@ def _cleanup_main_windows(_mock_qmessagebox):
                     del _mod_sink
             except Exception:
                 pass
+            try:
+                _release_stuck_mouse_buttons(app)
+            except Exception:
+                pass
             app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
             app.processEvents()
             gc.collect()
@@ -674,6 +678,36 @@ def _cleanup_main_windows(_mock_qmessagebox):
     except Exception:
         pass
 
+
+
+def _release_stuck_mouse_buttons(app) -> None:
+    """Release any mouse button a test pressed but never let go.
+
+    A press whose release never reached a window (seen after
+    tests/tutorial/test_tutorial_overlay.py::test_tutorial_overlay_mouse_double_click_and_move
+    on macOS) leaves ``QApplication.mouseButtons()`` reporting a
+    held button for the rest of the worker process, and code that waits for a drag
+    to end (memory reclamation) then never runs in later tests.
+    """
+    from PySide6.QtCore import QPoint, Qt
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QWidget
+
+    if app.mouseButtons() == Qt.MouseButton.NoButton:
+        return
+    sink = QWidget()
+    sink.resize(10, 10)
+    sink.show()  # a real window, so the release updates the application's button state
+    try:
+        for button in (
+            Qt.MouseButton.LeftButton, Qt.MouseButton.RightButton, Qt.MouseButton.MiddleButton,
+            Qt.MouseButton.BackButton, Qt.MouseButton.ForwardButton,
+        ):
+            if app.mouseButtons() & button:
+                QTest.mouseRelease(sink, button, Qt.KeyboardModifier.NoModifier, QPoint(5, 5))
+    finally:
+        sink.close()
+        sink.deleteLater()
 
 
 @pytest.fixture(autouse=True)

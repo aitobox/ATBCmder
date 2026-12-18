@@ -166,8 +166,8 @@ def test_download_vfs_temp_runs_in_background_worker_with_cancel_support(monkeyp
     mock_fs.open.return_value.__enter__.return_value = io.BytesIO(b"hello world!")
 
     from atbcmder.vfs.vfs_manager import VFSManager
-    vm = VFSManager.get_instance()
-    monkeypatch.setattr(vm, "get_fs", lambda p: (mock_fs, "/remote/test.txt"))
+    # Patch the class so undoing it leaves no instance attribute on the shared manager.
+    monkeypatch.setattr(VFSManager, "get_fs", lambda _self, p: (mock_fs, "/remote/test.txt"))
 
     res_path = dummy_win._download_vfs_temp("vfs://sftp://u@h:22/remote/test.txt")
     assert dialog_shown["called"] is True

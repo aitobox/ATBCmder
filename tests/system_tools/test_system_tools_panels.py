@@ -732,8 +732,9 @@ def test_p1_115_theme_change_event_triggers_repaint_without_apply(qapp, monkeypa
     graph = MetricHistoryGraphWidget()
     try:
         dark_tokens = resolve_tokens(AppearanceState(dark=True))
-        monkeypatch.setattr(mgr, "tokens", lambda: dark_tokens)
-        monkeypatch.setattr(mgr, "is_dark", lambda: True)
+        # Patch the class so undoing it leaves no instance attribute on the shared manager.
+        monkeypatch.setattr(ThemeManager, "tokens", lambda _self: dark_tokens)
+        monkeypatch.setattr(ThemeManager, "is_dark", lambda _self: True)
         QCoreApplication.sendEvent(treemap, QEvent(QEvent.Type.ThemeChange))
         QCoreApplication.sendEvent(graph, QEvent(QEvent.Type.PaletteChange))
         assert _center_pixel_lightness(treemap) < 80

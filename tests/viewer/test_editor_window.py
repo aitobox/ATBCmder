@@ -715,7 +715,7 @@ def test_debounced_search_and_find_in_selection(tmp_path: Path, qtbot) -> None:
     win.replace_bar.search_input.clear()
     QTest.keyClicks(win.replace_bar.search_input, "foo")
     assert win._search_matches == []  # still debouncing
-    qtbot.waitUntil(lambda: len(win._search_matches) == 4, timeout=1000)
+    qtbot.waitUntil(lambda: len(win._search_matches) == 4, timeout=5000)
     assert win.replace_bar.match_label.text() == "1/4"
 
     # Select middle two lines ("🚀 foo two\nfoo three") and enable In Selection

@@ -92,8 +92,8 @@ def test_flat_loader_excludes_node_modules(qtbot, tmp_path):
     loader = DirectoryLoader(str(tmp_path), show_hidden=True, flat_view=True)
     received = []
     loader.loaded.connect(lambda entries, p: received.extend(entries))
-    loader.start()
-    qtbot.waitUntil(lambda: not loader.isRunning(), timeout=10000)
+    with qtbot.waitSignal(loader.loaded, timeout=10000):
+        loader.start()
     paths = {e.path for e in received}
     assert not any("node_modules" in p for p in paths)
     loader.wait()
@@ -107,8 +107,8 @@ def test_flat_loader_emits_batch(qtbot, tmp_path):
                              batch_size=_DEFAULTS["flat_view"]["batch_size"])
     batches = []
     loader.batch.connect(lambda entries, p: batches.append(len(entries)))
-    loader.start()
-    qtbot.waitUntil(lambda: not loader.isRunning(), timeout=15000)
+    with qtbot.waitSignal(loader.loaded, timeout=15000):
+        loader.start()
     assert len(batches) >= 1
     loader.wait()
 
@@ -119,8 +119,8 @@ def test_flat_loader_progress_emits(qtbot, tmp_path):
     loader = DirectoryLoader(str(tmp_path), show_hidden=True, flat_view=True)
     progs = []
     loader.progress.connect(lambda d, f, cur: progs.append((d, f)))
-    loader.start()
-    qtbot.waitUntil(lambda: not loader.isRunning(), timeout=10000)
+    with qtbot.waitSignal(loader.loaded, timeout=10000):
+        loader.start()
     assert len(progs) >= 1
     loader.wait()
 

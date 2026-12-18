@@ -641,6 +641,18 @@ def _cleanup_main_windows(_mock_qmessagebox):
                 except Exception:
                     pass
             reap_orphaned_qthreads()
+            try:
+                from PySide6.QtCore import Qt
+                from PySide6.QtTest import QTest
+                from PySide6.QtWidgets import QWidget
+
+                if app.keyboardModifiers() != Qt.KeyboardModifier.NoModifier:
+                    _mod_sink = QWidget()
+                    QTest.keyRelease(_mod_sink, Qt.Key.Key_Shift, Qt.KeyboardModifier.NoModifier)
+                    _mod_sink.deleteLater()
+                    del _mod_sink
+            except Exception:
+                pass
             app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
             app.processEvents()
             gc.collect()

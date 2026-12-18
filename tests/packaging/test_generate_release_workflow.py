@@ -90,8 +90,10 @@ def test_generated_workflow_sets_per_target_pkg_deployment_targets():
         "darwin-aarch64=*-macos-arm64.dmg",
         "darwin-x86_64=*-macos-x86_64.dmg",
         "linux-x86_64=*-linux-x86_64.AppImage",
-        "linux-aarch64-deb=*_arm64.deb",
-        "linux-aarch64-rpm=*.aarch64.rpm",
+        "linux-x86_64-deb=*-linux-x86_64.deb",
+        "linux-x86_64-rpm=*-linux-x86_64.rpm",
+        "linux-aarch64-deb=*-linux-arm64.deb",
+        "linux-aarch64-rpm=*-linux-arm64.rpm",
     ):
         assert needle in gen_run
     with open(".github/workflows/release.yml", "r", encoding="utf-8") as f:

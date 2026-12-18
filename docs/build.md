@@ -339,10 +339,10 @@ Artifacts are written to `build/linux/out/` (or `dist/` in CI), each stamped wit
 | `ATBCmder-<ver>-linux-x86_64.AppImage` | Single-file portable AppImage (`x86_64`) | `appimage` |
 | `ATBCmder-<ver>-linux-x86_64.tar.gz` | Extract-and-run portable tarball (`x86_64`) | `tarball` |
 | `ATBCmder-<ver>-linux-arm64.tar.gz` | Extract-and-run portable tarball (`arm64`) | `tarball` |
-| `atbcmder_<ver>_amd64.deb` | Debian / Ubuntu package (`x86_64`) | `deb` |
-| `atbcmder_<ver>_arm64.deb` | Debian / Ubuntu package (`arm64`) | `deb` |
-| `atbcmder-<ver>-1.x86_64.rpm` | Fedora / openSUSE package (`x86_64`) | `rpm` |
-| `atbcmder-<ver>-1.aarch64.rpm` | Fedora / openSUSE package (`arm64`) | `rpm` |
+| `ATBCmder-<ver>-linux-x86_64.deb` | Debian / Ubuntu package (`x86_64`) | `deb` |
+| `ATBCmder-<ver>-linux-arm64.deb` | Debian / Ubuntu package (`arm64`) | `deb` |
+| `ATBCmder-<ver>-linux-x86_64.rpm` | Fedora / openSUSE package (`x86_64`) | `rpm` |
+| `ATBCmder-<ver>-linux-arm64.rpm` | Fedora / openSUSE package (`arm64`) | `rpm` |
 | `PKGBUILD`, `.SRCINFO` | AUR recipe for `atbcmder-bin` (tarball-backed) | `aur` |
 
 Each portable tarball unpacks into a single `ATBCmder-<ver>-linux-<arch>/` folder that holds the Nuitka bundle, a `bin/atbcmder` launcher (it resolves symlinks, so it can be linked into `~/.local/bin` or `/usr/local/bin`, and defaults `QT_QPA_PLATFORM` to `wayland;xcb`), and a `README.txt` that states the architecture and the glibc / GLIBCXX floor.

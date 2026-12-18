@@ -3,8 +3,8 @@
 #
 #   ATBCmder-<ver>-linux-<arch>.tar.gz   install_source = tarball   (x86_64 and arm64)
 #   ATBCmder-<ver>-linux-x86_64.AppImage install_source = appimage  (appimagetool, x86_64 only)
-#   atbcmder_<ver>_<deb_arch>.deb        install_source = deb       (nfpm, amd64 and arm64)
-#   atbcmder-<ver>-1.<rpm_arch>.rpm      install_source = rpm       (nfpm, x86_64 and aarch64)
+#   ATBCmder-<ver>-linux-<arch>.deb      install_source = deb       (nfpm, x86_64 and arm64)
+#   ATBCmder-<ver>-linux-<arch>.rpm      install_source = rpm       (nfpm, x86_64 and arm64)
 #   PKGBUILD & .SRCINFO                  AUR recipe for the tarball (install_source = aur, x86_64 only)
 #
 # The tarball unpacks to ATBCmder-<ver>-linux-<arch>/ with the bin/atbcmder launcher and a
@@ -47,16 +47,12 @@ case "$TARGET_ARCH" in
         GLIBCXX_MIN="3.4.25"
         DISTROS="Ubuntu 20.04+, Debian 10+, Fedora 36+, RHEL/AlmaLinux/Rocky 8+, openSUSE Leap 15+"
         NFPM_ARCH="amd64"
-        DEB_ARCH="amd64"
-        RPM_ARCH="x86_64"
         ;;
     arm64)
         GLIBC_MIN="2.31"
         GLIBCXX_MIN="3.4.28"
         DISTROS="Ubuntu 20.04+, Debian 11+, Raspberry Pi OS Bullseye+, Fedora 36+, RHEL/AlmaLinux/Rocky 9+"
         NFPM_ARCH="arm64"
-        DEB_ARCH="arm64"
-        RPM_ARCH="aarch64"
         ;;
 esac
 export NFPM_ARCH
@@ -149,11 +145,11 @@ fi
 NFPM_CONFIG="$BUILD_DIR/nfpm.yaml"
 sed "s#\./build/linux/stage/atbcmder#${STAGE_DIR}/atbcmder#" "$PACKAGING/nfpm.yaml" > "$NFPM_CONFIG"
 stage_bundle "$STAGE_DIR/atbcmder" deb
-DEB="$OUT_DIR/atbcmder_${APP_VERSION}_${DEB_ARCH}.deb"
+DEB="$OUT_DIR/ATBCmder-${APP_VERSION}-linux-${TARGET_ARCH}.deb"
 echo "📦 $DEB"
 "$NFPM" pkg --config "$NFPM_CONFIG" --packager deb --target "$DEB"
 printf '%s\n' rpm > "$STAGE_DIR/atbcmder/install_source"
-RPM="$OUT_DIR/atbcmder-${APP_VERSION}-1.${RPM_ARCH}.rpm"
+RPM="$OUT_DIR/ATBCmder-${APP_VERSION}-linux-${TARGET_ARCH}.rpm"
 echo "📦 $RPM"
 "$NFPM" pkg --config "$NFPM_CONFIG" --packager rpm --target "$RPM"
 EXPECTED_ARTIFACTS+=("$DEB" "$RPM")

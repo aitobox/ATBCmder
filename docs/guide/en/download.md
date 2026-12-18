@@ -126,21 +126,21 @@ If you prefer offline installation, cannot add external repositories, or do not 
 
 *(Check your architecture with `uname -m`: `x86_64` corresponds to `amd64` / `x86_64`; `aarch64` corresponds to `arm64` / `aarch64`.)*
 
-1. **Debian / Ubuntu local `.deb` package** (`amd64` or `arm64`):
+1. **Debian / Ubuntu local `.deb` package** (`x86_64` or `arm64`):
    ```bash
    sudo apt update
-   sudo apt install ./atbcmder_<version>_amd64.deb    # or _arm64.deb on ARM64
+   sudo apt install ./ATBCmder-<version>-linux-x86_64.deb    # or -linux-arm64.deb on ARM64
    ```
-   Installs into `/opt/atbcmder`, exposes `atbcmder` on `/usr/bin/atbcmder`, and registers the desktop launcher icon.
+   Installs package `atbcmder` into `/opt/atbcmder`, exposes `atbcmder` on `/usr/bin/atbcmder`, and registers the desktop launcher icon.
 
-2. **Fedora / RHEL / openSUSE local `.rpm` package** (`x86_64` or `aarch64`):
+2. **Fedora / RHEL / openSUSE local `.rpm` package** (`x86_64` or `arm64`):
    ```bash
    # Fedora / RHEL / Rocky / AlmaLinux
-   sudo dnf install ./atbcmder-<version>-1.x86_64.rpm    # or .aarch64.rpm on ARM64
+   sudo dnf install ./ATBCmder-<version>-linux-x86_64.rpm    # or -linux-arm64.rpm on ARM64
 
    # openSUSE (import the GPG key first for signed RPM verification)
    sudo rpm --import https://aitobox.github.io/ATBCmder/atbcmder.asc
-   sudo zypper install ./atbcmder-<version>-1.x86_64.rpm
+   sudo zypper install ./ATBCmder-<version>-linux-x86_64.rpm    # or -linux-arm64.rpm on ARM64
    ```
    *Tip: Prefer `dnf` or `zypper` over raw `rpm -i` so shared desktop dependencies (`libxcb-cursor`, `mesa-libGL`, etc.) are resolved automatically.*
 
@@ -173,7 +173,7 @@ If you prefer offline installation, cannot add external repositories, or do not 
 
 ## 3. Release Package Naming Guide
 
-Cross-platform installers and portable archives follow the convention **`ATBCmder-<version>-<platform>-<arch>.<ext>`**, while native `.deb` and `.rpm` packages follow standard Debian (`<name>_<version>_<arch>.deb`) and RPM (`<name>-<version>-<rel>.<arch>.rpm`) naming so package managers recognize them natively.
+All downloadable release packages across macOS and Linux follow the unified convention **`ATBCmder-<version>-<platform>-<arch>.<ext>`** (while internal Debian/RPM metadata continues to use package name `atbcmder`, so commands like `sudo apt install atbcmder` and `sudo dnf install atbcmder` remain unchanged).
 
 | Filename on GitHub Releases | Platform | Architecture | Format / Purpose |
 |---|---|---|---|
@@ -184,13 +184,13 @@ Cross-platform installers and portable archives follow the convention **`ATBCmde
 | `ATBCmder-<ver>-linux-x86_64.AppImage` | Linux | `x86_64` | Single-file portable AppImage |
 | `ATBCmder-<ver>-linux-x86_64.tar.gz` | Linux | `x86_64` | Extract-and-run portable archive |
 | `ATBCmder-<ver>-linux-arm64.tar.gz` | Linux | `arm64` / `aarch64` | Extract-and-run portable archive |
-| `atbcmder_<ver>_amd64.deb` | Debian / Ubuntu | `x86_64` (`amd64`) | Native `.deb` package |
-| `atbcmder_<ver>_arm64.deb` | Debian / Ubuntu | `arm64` (`aarch64`) | Native `.deb` package |
-| `atbcmder-<ver>-1.x86_64.rpm` | Fedora / RHEL / openSUSE | `x86_64` | Native `.rpm` package |
-| `atbcmder-<ver>-1.aarch64.rpm` | Fedora / RHEL / openSUSE | `arm64` (`aarch64`) | Native `.rpm` package |
+| `ATBCmder-<ver>-linux-x86_64.deb` | Debian / Ubuntu | `x86_64` (`amd64`) | Native `.deb` package (package name: `atbcmder`) |
+| `ATBCmder-<ver>-linux-arm64.deb` | Debian / Ubuntu | `arm64` (`aarch64`) | Native `.deb` package (package name: `atbcmder`) |
+| `ATBCmder-<ver>-linux-x86_64.rpm` | Fedora / RHEL / openSUSE | `x86_64` | Native `.rpm` package (package name: `atbcmder`) |
+| `ATBCmder-<ver>-linux-arm64.rpm` | Fedora / RHEL / openSUSE | `arm64` (`aarch64`) | Native `.rpm` package (package name: `atbcmder`) |
 | `PKGBUILD`, `.SRCINFO` | Arch Linux | `x86_64` | AUR / `makepkg` build recipe (uses `linux-x86_64.tar.gz`) |
 | `*.sha256`, `*.sig`, `checksums.txt`, `latest.json` | All | All | Integrity checksums, Ed25519 signatures, and updater manifest |
 | `Packages`, `Packages.gz`, `Release`, `Release.gpg`, `InRelease`, `atbcmder.gpg`, `atbcmder.asc` | Linux (APT) | `amd64`, `arm64` | GPG-signed flat APT repository metadata (used automatically by `apt`; manual downloaders can ignore these) |
 
 > [!NOTE]
-> **Older releases (`3.5.0` and earlier)** omitted the `-macos-` / `-linux-` token on macOS DMG/PKG and Linux AppImage filenames (for example `ATBCmder-3.5.0-arm64.dmg` and `ATBCmder-3.5.0-x86_64.AppImage`) and shipped `tar.gz` only on Linux `arm64`. ATBCmder's built-in updater accepts both legacy and standardized filenames.
+> **Older releases (`3.5.0` / `3.5.1` and earlier)** used legacy filenames such as `ATBCmder-3.5.0-arm64.dmg`, `ATBCmder-3.5.0-x86_64.AppImage`, `atbcmder_<ver>_amd64.deb` / `_arm64.deb`, and `atbcmder-<ver>-1.x86_64.rpm` / `.aarch64.rpm`. ATBCmder's built-in updater accepts both legacy and unified filenames.

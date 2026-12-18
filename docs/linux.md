@@ -39,8 +39,8 @@ Every release artifact ships alongside a `.sha256` checksum and an Ed25519 `.sig
 | `ATBCmder-<ver>-linux-x86_64.tar.gz` | `x86_64` | Any Linux distro (no root required) | Extract and run `./bin/atbcmder` | In-app self-update (Ed25519 verified) |
 | `ATBCmder-<ver>-linux-arm64.tar.gz` | `arm64` / `aarch64` | Any ARM64 Linux / SBC (no root required) | Extract and run `./bin/atbcmder` | In-app self-update (Ed25519 verified) |
 | `ATBCmder-<ver>-linux-x86_64.AppImage` | `x86_64` | Single-file portable app | `chmod +x` and run directly | In-app self-update (Ed25519 verified) |
-| `atbcmder_<ver>_amd64.deb` / `arm64.deb` | `x86_64`, `arm64` | Debian, Ubuntu, Mint, Deepin, UOS | Official APT repository or `sudo apt install ./atbcmder_<ver>_<arch>.deb` | Upgrade via `apt` |
-| `atbcmder-<ver>-1.x86_64.rpm` / `aarch64.rpm` | `x86_64`, `arm64` | Fedora, RHEL, Rocky, Alma, openSUSE | Official RPM repository or `sudo dnf/zypper install` | Upgrade via `dnf` / `zypper` |
+| `ATBCmder-<ver>-linux-x86_64.deb` / `-linux-arm64.deb` | `x86_64`, `arm64` | Debian, Ubuntu, Mint, Deepin, UOS | Official APT repository or `sudo apt install ./ATBCmder-<ver>-linux-<arch>.deb` | Upgrade via `apt` |
+| `ATBCmder-<ver>-linux-x86_64.rpm` / `-linux-arm64.rpm` | `x86_64`, `arm64` | Fedora, RHEL, Rocky, Alma, openSUSE | Official RPM repository or `sudo dnf/zypper install` | Upgrade via `dnf` / `zypper` |
 | AUR `atbcmder-bin` | `x86_64` | Arch Linux, Manjaro, EndeavourOS | `yay -S atbcmder-bin` / `paru -S atbcmder-bin` | Update via AUR helper (`yay` / `paru`) |
 
 ---
@@ -117,7 +117,7 @@ Installs ATBCmder into `/opt/atbcmder`, creates `/usr/bin/atbcmder`, and registe
 - **Offline / Manual `.deb` Install**:
   ```bash
   sudo apt update
-  sudo apt install ./atbcmder_<ver>_amd64.deb   # or _arm64.deb on ARM64
+  sudo apt install ./ATBCmder-<ver>-linux-x86_64.deb   # or -linux-arm64.deb on ARM64
   ```
 - **Launch**: Start **ATBCmder** from your desktop application launcher or run `atbcmder` in a terminal.
 - **Uninstall**:
@@ -145,11 +145,11 @@ Installs ATBCmder into `/opt/atbcmder`, creates `/usr/bin/atbcmder`, and registe
 - **Offline / Manual `.rpm` Install**:
   - **Fedora / RHEL / Rocky Linux / AlmaLinux**:
     ```bash
-    sudo dnf install ./atbcmder-<ver>-1.x86_64.rpm   # or .aarch64.rpm on ARM64
+    sudo dnf install ./ATBCmder-<ver>-linux-x86_64.rpm   # or -linux-arm64.rpm on ARM64
     ```
   - **openSUSE**:
     ```bash
-    sudo zypper install ./atbcmder-<ver>-1.x86_64.rpm
+    sudo zypper install ./ATBCmder-<ver>-linux-x86_64.rpm   # or -linux-arm64.rpm on ARM64
     ```
 - **Launch**: Start **ATBCmder** from your application menu or run `atbcmder`.
 - **Uninstall**:

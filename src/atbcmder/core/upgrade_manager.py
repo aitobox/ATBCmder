@@ -127,13 +127,13 @@ _LINUX_ARTIFACT_RES_BY_ARCH: dict[str, dict[str, re.Pattern[str]]] = {
     "x86_64": {
         "appimage": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-(?:linux-)?x86_64\.AppImage"),
         "tarball": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-linux-x86_64\.tar\.gz"),
-        "deb": re.compile(r"atbcmder_(\d+\.\d+\.\d+)_amd64\.deb"),
-        "rpm": re.compile(r"atbcmder-(\d+\.\d+\.\d+)-\d+\.x86_64\.rpm"),
+        "deb": re.compile(r"(?:ATBCmder-(\d+\.\d+\.\d+)-linux-(?:x86_64|amd64)|atbcmder_(\d+\.\d+\.\d+)_amd64)\.deb"),
+        "rpm": re.compile(r"(?:ATBCmder-(\d+\.\d+\.\d+)-linux-x86_64|atbcmder-(\d+\.\d+\.\d+)-\d+\.x86_64)\.rpm"),
     },
     "arm64": {
         "tarball": re.compile(r"ATBCmder-(\d+\.\d+\.\d+)-linux-arm64\.tar\.gz"),
-        "deb": re.compile(r"atbcmder_(\d+\.\d+\.\d+)_arm64\.deb"),
-        "rpm": re.compile(r"atbcmder-(\d+\.\d+\.\d+)-\d+\.aarch64\.rpm"),
+        "deb": re.compile(r"(?:ATBCmder-(\d+\.\d+\.\d+)-linux-arm64|atbcmder_(\d+\.\d+\.\d+)_arm64)\.deb"),
+        "rpm": re.compile(r"(?:ATBCmder-(\d+\.\d+\.\d+)-linux-(?:arm64|aarch64)|atbcmder-(\d+\.\d+\.\d+)-\d+\.aarch64)\.rpm"),
     },
 }
 _LINUX_ARCH_ALIASES = {"x86_64": "x86_64", "amd64": "x86_64", "aarch64": "arm64", "arm64": "arm64"}
@@ -344,7 +344,7 @@ def _artifact_matcher(
         for pattern in patterns:
             found = pattern.fullmatch(base)
             if found:
-                return found.group(1)
+                return next((g for g in found.groups() if g is not None), None)
         return None
 
     return match_linux

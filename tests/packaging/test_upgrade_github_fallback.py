@@ -186,15 +186,43 @@ def test_fetch_manifest_and_cdn_support_standardized_macos_and_linux_filenames()
                 "url": "https://github.com/aitobox/ATBCmder/releases/download/3.6.0/ATBCmder-3.6.0-linux-x86_64.AppImage",
                 "format": "appimage",
             },
+            "linux-x86_64-deb": {
+                "checksum": "d" * 64,
+                "url": "https://github.com/aitobox/ATBCmder/releases/download/3.6.0/ATBCmder-3.6.0-linux-x86_64.deb",
+                "format": "deb",
+            },
+            "linux-x86_64-rpm": {
+                "checksum": "e" * 64,
+                "url": "https://github.com/aitobox/ATBCmder/releases/download/3.6.0/ATBCmder-3.6.0-linux-x86_64.rpm",
+                "format": "rpm",
+            },
+            "linux-aarch64-deb": {
+                "checksum": "f" * 64,
+                "url": "https://github.com/aitobox/ATBCmder/releases/download/3.6.0/ATBCmder-3.6.0-linux-arm64.deb",
+                "format": "deb",
+            },
+            "linux-aarch64-rpm": {
+                "checksum": "0" * 64,
+                "url": "https://github.com/aitobox/ATBCmder/releases/download/3.6.0/ATBCmder-3.6.0-linux-arm64.rpm",
+                "format": "rpm",
+            },
         },
     }
     with patch("urllib.request.urlopen", side_effect=lambda *a, **kw: _JsonResp(manifest)):
         mac_arm = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="darwin", arch="arm64")
         mac_x86 = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="darwin", arch="x86_64")
         lin_app = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="linux", install_source="appimage", arch="x86_64")
+        lin_x86_deb = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="linux", install_source="deb", arch="x86_64")
+        lin_x86_rpm = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="linux", install_source="rpm", arch="x86_64")
+        lin_arm_deb = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="linux", install_source="deb", arch="arm64")
+        lin_arm_rpm = um.fetch_latest_version("https://github.com/aitobox/ATBCmder/releases/latest/download/latest.json", platform_name="linux", install_source="rpm", arch="arm64")
     assert mac_arm is not None and mac_arm.filename == "ATBCmder-3.6.0-macos-arm64.dmg"
     assert mac_x86 is not None and mac_x86.filename == "ATBCmder-3.6.0-macos-x86_64.dmg"
     assert lin_app is not None and lin_app.filename == "ATBCmder-3.6.0-linux-x86_64.AppImage"
+    assert lin_x86_deb is not None and lin_x86_deb.filename == "ATBCmder-3.6.0-linux-x86_64.deb"
+    assert lin_x86_rpm is not None and lin_x86_rpm.filename == "ATBCmder-3.6.0-linux-x86_64.rpm"
+    assert lin_arm_deb is not None and lin_arm_deb.filename == "ATBCmder-3.6.0-linux-arm64.deb"
+    assert lin_arm_rpm is not None and lin_arm_rpm.filename == "ATBCmder-3.6.0-linux-arm64.rpm"
 
 
 # ── macOS CDN architecture filtering ──────────────────────────────────────────

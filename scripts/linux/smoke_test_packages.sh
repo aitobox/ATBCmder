@@ -26,16 +26,8 @@ export PYTHONUTF8=1
 
 RAW_ARCH="${TARGET_ARCH:-$(uname -m)}"
 case "$RAW_ARCH" in
-    x86_64|amd64)
-        TARGET_ARCH=x86_64
-        DEB_ARCH=amd64
-        RPM_ARCH=x86_64
-        ;;
-    aarch64|arm64)
-        TARGET_ARCH=arm64
-        DEB_ARCH=arm64
-        RPM_ARCH=aarch64
-        ;;
+    x86_64|amd64) TARGET_ARCH=x86_64 ;;
+    aarch64|arm64) TARGET_ARCH=arm64 ;;
     *)
         echo "❌ TARGET_ARCH must be x86_64 or arm64, got '$RAW_ARCH'." >&2
         exit 1
@@ -166,15 +158,15 @@ for format in "$@"; do
     case "$format" in
         deb)
             apt_update_clean
-            DEBIAN_FRONTEND=noninteractive apt-get install -y "$(one "atbcmder_*_${DEB_ARCH}.deb")"
+            DEBIAN_FRONTEND=noninteractive apt-get install -y "$(one "ATBCmder-*-linux-${TARGET_ARCH}.deb")"
             check_system_install deb
             ;;
         rpm-dnf)
-            dnf install -y "$(one "atbcmder-*.${RPM_ARCH}.rpm")"
+            dnf install -y "$(one "ATBCmder-*-linux-${TARGET_ARCH}.rpm")"
             check_system_install rpm
             ;;
         rpm-zypper)
-            rpm_pkg=$(one "atbcmder-*.${RPM_ARCH}.rpm")
+            rpm_pkg=$(one "ATBCmder-*-linux-${TARGET_ARCH}.rpm")
             zypper_ok=0
             for attempt in 1 2 3 4 5; do
                 if [ "$attempt" -gt 1 ]; then

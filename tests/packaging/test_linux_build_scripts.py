@@ -156,8 +156,8 @@ cat "$appdir/install_source" > "$out"
     assert "glibc >= 2.28" in readme and "GLIBCXX >= 3.4.25" in readme
     assert "@" not in readme
     assert (out / "ATBCmder-9.8.7-linux-x86_64.AppImage").read_text() == "appimage\n"
-    assert (out / "atbcmder_9.8.7_amd64.deb").read_text() == "deb deb 9.8.7\n"
-    assert (out / "atbcmder-9.8.7-1.x86_64.rpm").read_text() == "rpm rpm 9.8.7\n"
+    assert (out / "ATBCmder-9.8.7-linux-x86_64.deb").read_text() == "deb deb 9.8.7\n"
+    assert (out / "ATBCmder-9.8.7-linux-x86_64.rpm").read_text() == "rpm rpm 9.8.7\n"
     pkgbuild = (out / "PKGBUILD").read_text(encoding="utf-8")
     assert "pkgver=9.8.7" in pkgbuild
     assert hashlib.sha256(tarball.read_bytes()).hexdigest() in pkgbuild
@@ -185,12 +185,12 @@ printf '%s %s %s %s\\n' "$kind" "$(cat "$stage/install_source")" "$NFPM_ARCH" "$
 
     out = build_dir / "out"
     assert sorted(path.name for path in out.iterdir()) == [
+        "ATBCmder-9.8.7-linux-arm64.deb",
+        "ATBCmder-9.8.7-linux-arm64.rpm",
         "ATBCmder-9.8.7-linux-arm64.tar.gz",
-        "atbcmder-9.8.7-1.aarch64.rpm",
-        "atbcmder_9.8.7_arm64.deb",
     ]
-    assert (out / "atbcmder_9.8.7_arm64.deb").read_text() == "deb deb arm64 9.8.7\n"
-    assert (out / "atbcmder-9.8.7-1.aarch64.rpm").read_text() == "rpm rpm arm64 9.8.7\n"
+    assert (out / "ATBCmder-9.8.7-linux-arm64.deb").read_text() == "deb deb arm64 9.8.7\n"
+    assert (out / "ATBCmder-9.8.7-linux-arm64.rpm").read_text() == "rpm rpm arm64 9.8.7\n"
 
 
 @linux_only
@@ -398,10 +398,10 @@ def test_build_linux_repos_generates_apt_rpm_and_pages_configs(tmp_path):
     assets = tmp_path / "assets"
     pages = tmp_path / "pages"
     assets.mkdir()
-    (assets / "atbcmder_3.6.0_amd64.deb").write_bytes(b"deb-amd64")
-    (assets / "atbcmder_3.6.0_arm64.deb").write_bytes(b"deb-arm64")
-    (assets / "atbcmder-3.6.0-1.x86_64.rpm").write_bytes(b"rpm-x86")
-    (assets / "atbcmder-3.6.0-1.aarch64.rpm").write_bytes(b"rpm-arm")
+    (assets / "ATBCmder-3.6.0-linux-x86_64.deb").write_bytes(b"deb-amd64")
+    (assets / "ATBCmder-3.6.0-linux-arm64.deb").write_bytes(b"deb-arm64")
+    (assets / "ATBCmder-3.6.0-linux-x86_64.rpm").write_bytes(b"rpm-x86")
+    (assets / "ATBCmder-3.6.0-linux-arm64.rpm").write_bytes(b"rpm-arm")
 
     tools = tmp_path / "tools"
     tools.mkdir()
@@ -427,8 +427,8 @@ case "$cmd" in
     import|verify) ;;
 esac
 """)
-    _write_tool(tools / "dpkg-scanpackages", 'echo "Package: atbcmder"\necho "Filename: ./atbcmder_3.6.0_amd64.deb"\n')
-    _write_tool(tools / "apt-ftparchive", 'echo "Origin: ATBCmder"\necho "Architectures: amd64 arm64"\n')
+    _write_tool(tools / "dpkg-scanpackages", 'echo "Package: atbcmder"\necho "Filename: ./ATBCmder-3.6.0-linux-x86_64.deb"\n')
+    _write_tool(tools / "apt-ftparchive", 'for arg in "$@"; do echo "$arg"; done > "' + str(tmp_path / "apt-args.txt") + '"\necho "Origin: ATBCmder"\n')
     _write_tool(tools / "rpm", 'exit 0')
     _write_tool(tools / "rpmsign", 'exit 0')
     _write_tool(tools / "createrepo_c", 'mkdir -p "$1/repodata"\necho "<repomd/>" > "$1/repodata/repomd.xml"\n')
@@ -451,7 +451,8 @@ esac
 
     for fname in ("Packages", "Packages.gz", "Release", "Release.gpg", "InRelease", "atbcmder.gpg", "atbcmder.asc"):
         assert (assets / fname).is_file(), fname
-    assert "Filename: atbcmder_3.6.0_amd64.deb" in (assets / "Packages").read_text(encoding="utf-8")
+    assert "Filename: ATBCmder-3.6.0-linux-x86_64.deb" in (assets / "Packages").read_text(encoding="utf-8")
+    assert "APT::FTPArchive::Release::Architectures=amd64 arm64" in (tmp_path / "apt-args.txt").read_text(encoding="utf-8")
 
     for rel in (
         ".nojekyll",
@@ -460,8 +461,8 @@ esac
         "atbcmder.sources",
         "atbcmder.repo",
         "index.html",
-        "rpm/atbcmder-3.6.0-1.x86_64.rpm",
-        "rpm/atbcmder-3.6.0-1.aarch64.rpm",
+        "rpm/ATBCmder-3.6.0-linux-x86_64.rpm",
+        "rpm/ATBCmder-3.6.0-linux-arm64.rpm",
         "rpm/repodata/repomd.xml",
         "rpm/repodata/repomd.xml.asc",
     ):

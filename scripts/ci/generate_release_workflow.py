@@ -580,12 +580,12 @@ def generate_workflow_yaml(
             manifest_platforms.extend([
                 '            --platform "linux-x86_64=*-linux-x86_64.AppImage" \\',
                 '            --platform "linux-x86_64-tarball=*-linux-x86_64.tar.gz" \\',
-                '            --platform "linux-x86_64-deb=*_amd64.deb" \\',
-                '            --platform "linux-x86_64-rpm=*.x86_64.rpm" \\',
+                '            --platform "linux-x86_64-deb=*-linux-x86_64.deb" \\',
+                '            --platform "linux-x86_64-rpm=*-linux-x86_64.rpm" \\',
                 '            --optional-platform "linux-aarch64-tarball=*-linux-arm64.tar.gz" \\',
                 '            --optional-platform "linux-aarch64=*-linux-arm64.tar.gz" \\',
-                '            --optional-platform "linux-aarch64-deb=*_arm64.deb" \\',
-                '            --optional-platform "linux-aarch64-rpm=*.aarch64.rpm" \\',
+                '            --optional-platform "linux-aarch64-deb=*-linux-arm64.deb" \\',
+                '            --optional-platform "linux-aarch64-rpm=*-linux-arm64.rpm" \\',
             ])
 
         if manifest_platforms:

@@ -191,6 +191,29 @@ def test_x86_64_fetch_picks_standardized_linux_appimage_name(mock_urlopen):
     assert (info.filename, info.version) == ("ATBCmder-3.6.0-linux-x86_64.AppImage", "3.6.0")
 
 
+@pytest.mark.parametrize(
+    ("arch", "source", "new_name", "legacy_name"),
+    [
+        ("x86_64", "deb", "ATBCmder-3.6.0-linux-x86_64.deb", "atbcmder_3.5.0_amd64.deb"),
+        ("x86_64", "rpm", "ATBCmder-3.6.0-linux-x86_64.rpm", "atbcmder-3.5.0-1.x86_64.rpm"),
+        ("arm64", "deb", "ATBCmder-3.6.0-linux-arm64.deb", "atbcmder_3.5.0_arm64.deb"),
+        ("arm64", "rpm", "ATBCmder-3.6.0-linux-arm64.rpm", "atbcmder-3.5.0-1.aarch64.rpm"),
+    ],
+)
+@patch("urllib.request.urlopen")
+def test_linux_fetch_picks_unified_and_legacy_deb_rpm_names(mock_urlopen, arch, source, new_name, legacy_name):
+    listing = f'<a href="{new_name}">new</a><a href="{legacy_name}">legacy</a>'
+    _mock_listing(mock_urlopen, listing)
+    info = um.fetch_latest_version(URL, platform_name="linux", install_source=source, arch=arch)
+    assert info is not None
+    assert (info.filename, info.version) == (new_name, "3.6.0")
+
+    _mock_listing(mock_urlopen, f'<a href="{legacy_name}">legacy</a>')
+    legacy_info = um.fetch_latest_version(URL, platform_name="linux", install_source=source, arch=arch)
+    assert legacy_info is not None
+    assert (legacy_info.filename, legacy_info.version) == (legacy_name, "3.5.0")
+
+
 @patch("urllib.request.urlopen")
 def test_x86_64_tarball_fetch_ignores_a_newer_arm64_tarball(mock_urlopen):
     listing = MIXED_ARCH_LISTING.replace("2.1.0-linux-arm64", "9.0.0-linux-arm64")
@@ -246,6 +269,10 @@ def test_macos_fetch_ignores_arm64_tarballs(mock_urlopen):
         (ARM64_TARBALL, ARM64_TARBALL),
         ("ATBCmder-2.1.0-linux-x86_64.tar.gz", "ATBCmder-2.1.0-linux-x86_64.tar.gz"),
         ("ATBCmder-3.6.0-linux-x86_64.AppImage", "ATBCmder-3.6.0-linux-x86_64.AppImage"),
+        ("ATBCmder-3.6.0-linux-x86_64.deb", "ATBCmder-3.6.0-linux-x86_64.deb"),
+        ("ATBCmder-3.6.0-linux-x86_64.rpm", "ATBCmder-3.6.0-linux-x86_64.rpm"),
+        ("ATBCmder-3.6.0-linux-arm64.deb", "ATBCmder-3.6.0-linux-arm64.deb"),
+        ("ATBCmder-3.6.0-linux-arm64.rpm", "ATBCmder-3.6.0-linux-arm64.rpm"),
         ("atbcmder_3.6.0_arm64.deb", "atbcmder_3.6.0_arm64.deb"),
         ("atbcmder-3.6.0-1.aarch64.rpm", "atbcmder-3.6.0-1.aarch64.rpm"),
         ("../ATBCmder-2.1.0-linux-arm64.tar.gz", ARM64_TARBALL),

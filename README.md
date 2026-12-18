@@ -68,9 +68,9 @@ Pre-built binaries for macOS and Linux are available at <https://storage.aitobox
 |---|---|---|---|
 | `ATBCmder-<ver>-linux-x86_64.tar.gz` | `x86_64` (`glibc >= 2.28`, `GLIBCXX >= 3.4.25`) | Any distribution (extract and run `bin/atbcmder`) | In-app updater (Ed25519 signature verified) |
 | `ATBCmder-<ver>-linux-arm64.tar.gz` | `arm64` (`glibc >= 2.31`, `GLIBCXX >= 3.4.28`) | Any ARM64 distribution (extract and run `bin/atbcmder`) | In-app updater (Ed25519 signature verified) |
-| `ATBCmder-<ver>-x86_64.AppImage` | `x86_64` (`glibc >= 2.28`) | Any distribution (`chmod +x` and run) | In-app updater (Ed25519 signature verified) |
-| `atbcmder_<ver>_amd64.deb` | `x86_64` (`glibc >= 2.28`) | Debian / Ubuntu | System package manager |
-| `atbcmder-<ver>-1.x86_64.rpm` | `x86_64` (`glibc >= 2.28`) | Fedora / openSUSE | System package manager |
+| `ATBCmder-<ver>-linux-x86_64.AppImage` | `x86_64` (`glibc >= 2.28`) | Any distribution (`chmod +x` and run) | In-app updater (Ed25519 signature verified) |
+| `ATBCmder-<ver>-linux-x86_64.deb` / `ATBCmder-<ver>-linux-arm64.deb` | `x86_64` (`glibc >= 2.28`), `arm64` (`glibc >= 2.31`) | Debian / Ubuntu | System package manager (`apt`) |
+| `ATBCmder-<ver>-linux-x86_64.rpm` / `ATBCmder-<ver>-linux-arm64.rpm` | `x86_64` (`glibc >= 2.28`), `arm64` (`glibc >= 2.31`) | Fedora / openSUSE | System package manager (`dnf` / `zypper`) |
 | AUR `atbcmder-bin` | `x86_64` | Arch Linux | AUR helper (`yay`, `paru`, etc.) |
 
 ### Linux Portable Binary Tarballs

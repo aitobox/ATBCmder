@@ -20,10 +20,10 @@ def test_build_manifest_preserves_bare_tag_and_records_sig_urls(tmp_path):
     appimage = assets / "ATBCmder-3.6.0-linux-x86_64.AppImage"
     tarball_x86 = assets / "ATBCmder-3.6.0-linux-x86_64.tar.gz"
     tarball_arm = assets / "ATBCmder-3.6.0-linux-arm64.tar.gz"
-    deb_x86 = assets / "atbcmder_3.6.0_amd64.deb"
-    deb_arm = assets / "atbcmder_3.6.0_arm64.deb"
-    rpm_x86 = assets / "atbcmder-3.6.0-1.x86_64.rpm"
-    rpm_arm = assets / "atbcmder-3.6.0-1.aarch64.rpm"
+    deb_x86 = assets / "ATBCmder-3.6.0-linux-x86_64.deb"
+    deb_arm = assets / "ATBCmder-3.6.0-linux-arm64.deb"
+    rpm_x86 = assets / "ATBCmder-3.6.0-linux-x86_64.rpm"
+    rpm_arm = assets / "ATBCmder-3.6.0-linux-arm64.rpm"
 
     for p, content in (
         (arm_dmg, b"arm-dmg"),
@@ -62,12 +62,12 @@ def test_build_manifest_preserves_bare_tag_and_records_sig_urls(tmp_path):
         "--platform", "darwin-x86_64=*-macos-x86_64.dmg",
         "--platform", "linux-x86_64=*-linux-x86_64.AppImage",
         "--platform", "linux-x86_64-tarball=*-linux-x86_64.tar.gz",
-        "--platform", "linux-x86_64-deb=*_amd64.deb",
-        "--platform", "linux-x86_64-rpm=*.x86_64.rpm",
+        "--platform", "linux-x86_64-deb=*-linux-x86_64.deb",
+        "--platform", "linux-x86_64-rpm=*-linux-x86_64.rpm",
         "--optional-platform", "linux-aarch64-tarball=*-linux-arm64.tar.gz",
         "--optional-platform", "linux-aarch64=*-linux-arm64.tar.gz",
-        "--optional-platform", "linux-aarch64-deb=*_arm64.deb",
-        "--optional-platform", "linux-aarch64-rpm=*.aarch64.rpm",
+        "--optional-platform", "linux-aarch64-deb=*-linux-arm64.deb",
+        "--optional-platform", "linux-aarch64-rpm=*-linux-arm64.rpm",
         "--pub-date", "2026-12-18T08:00:00.000Z",
         "--output", str(out_json),
         "--checksums-output", str(out_sums),
@@ -93,8 +93,8 @@ def test_build_manifest_preserves_bare_tag_and_records_sig_urls(tmp_path):
         "sig_url": "https://github.com/aitobox/ATBCmder/releases/download/3.6.0/ATBCmder-3.6.0-linux-x86_64.AppImage.sig",
     }
     assert plats["linux-aarch64-tarball"]["format"] == "tar.gz"
-    assert plats["linux-aarch64-deb"]["url"].endswith("/atbcmder_3.6.0_arm64.deb")
-    assert plats["linux-aarch64-rpm"]["url"].endswith("/atbcmder-3.6.0-1.aarch64.rpm")
+    assert plats["linux-aarch64-deb"]["url"].endswith("/ATBCmder-3.6.0-linux-arm64.deb")
+    assert plats["linux-aarch64-rpm"]["url"].endswith("/ATBCmder-3.6.0-linux-arm64.rpm")
     assert "sig_url" not in plats["linux-x86_64-deb"]
 
     # Missing .sha256 sidecars were written

@@ -141,8 +141,8 @@ if [ "${#DEB_FILES[@]}" -gt 0 ]; then
 
     ARCH_LIST=()
     shopt -s nullglob
-    amd64_debs=("$APT_STAGE"/*_amd64.deb)
-    arm64_debs=("$APT_STAGE"/*_arm64.deb)
+    amd64_debs=("$APT_STAGE"/*-linux-x86_64.deb "$APT_STAGE"/*-linux-amd64.deb "$APT_STAGE"/*_amd64.deb)
+    arm64_debs=("$APT_STAGE"/*-linux-arm64.deb "$APT_STAGE"/*_arm64.deb)
     shopt -u nullglob
     if [ "${#amd64_debs[@]}" -gt 0 ]; then
         ARCH_LIST+=("amd64")

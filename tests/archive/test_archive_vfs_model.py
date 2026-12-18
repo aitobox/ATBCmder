@@ -155,7 +155,7 @@ def test_vfs_entry_paths_are_full_vfs_urls(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(f"vfs://{archive_path}/")
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading and model._loader is None, timeout=5000)
 
     folder_entry = next(e for e in model.entries if e.name == "folder1")
     assert folder_entry.path == f"vfs://{archive_path}/folder1"
@@ -179,7 +179,7 @@ def test_vfs_navigate_to_via_activated_entry(qtbot, tmp_path):
     from atbcmder.core.archive_drivers import get_driver
     get_driver(str(archive_path))  # should not raise
     model.navigate_to(f"vfs://{archive_path}/")
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    qtbot.waitUntil(lambda: not model.is_loading and model._loader is None, timeout=5000)
 
     names = [e.name for e in model.entries]
     assert "data.txt" in names

@@ -16239,3 +16239,35 @@ msgstr "يعمل ATBCmder ضمن ميزة App Translocation في macOS. انقل
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "لا يوجد إذن للكتابة لتحديث %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "نسخ إلى اللوحة السفلية"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "نسخ إلى اللوحة اليسرى"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "نسخ إلى اللوحة اليمنى"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "نسخ إلى اللوحة العلوية"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "نقل إلى اللوحة السفلية"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "نقل إلى اللوحة اليسرى"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "نقل إلى اللوحة اليمنى"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "نقل إلى اللوحة العلوية"

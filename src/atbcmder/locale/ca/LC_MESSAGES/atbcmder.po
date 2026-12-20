@@ -19126,3 +19126,35 @@ msgstr "ATBCmder s'està executant sota App Translocation de macOS. Moveu-lo pri
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "No teniu permís d'escriptura per actualitzar %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Copia al tauler inferior"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Copia al tauler esquerre"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Copia al tauler dret"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Copia al tauler superior"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Mou al tauler inferior"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Mou al tauler esquerre"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Mou al tauler dret"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Mou al tauler superior"

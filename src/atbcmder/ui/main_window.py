@@ -1439,6 +1439,9 @@ class MainWindow(
                 self._update_view_actions_state()
         if not panel.is_active:
             panel.set_active_appearance(True)
+        middle = getattr(self, "middle_toolbar_bar", None)
+        if middle is not None:
+            middle.update_direction()
 
     def _update_view_actions_state(self) -> None:
         if not self.active_panel:

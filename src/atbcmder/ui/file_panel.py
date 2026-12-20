@@ -617,12 +617,27 @@ class FilePanel(QWidget):
             self.tab_bar.setProperty("activePanel", active)
             self.tab_bar.style().unpolish(self.tab_bar)
             self.tab_bar.style().polish(self.tab_bar)
-            self.tab_bar.update()
+            self._refresh_tab_bar_layout()
         if hasattr(self, "status_container") and self.status_container:
             self.status_container.setProperty("activePanel", active)
             self.status_container.style().unpolish(self.status_container)
             self.status_container.style().polish(self.status_container)
             self.status_container.update()
+
+    def _refresh_tab_bar_layout(self) -> None:
+        """Re-measure tabs after an active-panel re-polish (#449).
+
+        ``style().polish()`` applies the new stylesheet rules but does not tell
+        QTabBar or QTabWidget that tab metrics may have changed. They then keep
+        the old tab rectangles and bar width, so a single tab is clipped and the
+        scroll arrows appear with nothing to scroll. A StyleChange event makes
+        both re-run their layout.
+        """
+        style_change = QEvent(QEvent.Type.StyleChange)
+        QApplication.sendEvent(self.tab_bar, style_change)
+        if hasattr(self, "tab_widget") and self.tab_widget:
+            QApplication.sendEvent(self.tab_widget, QEvent(QEvent.Type.StyleChange))
+        self.tab_bar.update()
 
     def activate(self) -> None:
         """Activate this panel in the main window and focus its current view."""

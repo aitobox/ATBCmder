@@ -937,9 +937,8 @@ msgstr "Додайте шлях до командного рядка"
 #~ msgid "Add Plugin"
 #~ msgstr "Додати плагін"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Додати до черги №1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Додати до черги №1"
 
 msgid "Add Watermark"
 msgstr "Додати водяний знак"
@@ -3089,9 +3088,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Копіювати дату/час"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Копіювання файлу(ів)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Копіювання файлу(ів)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3125,13 +3123,11 @@ msgstr "Копіювати імена в буфер обміну"
 msgid "Copy ownership"
 msgstr "Право власності на копію"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Копіювати вибрані %d файли?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Копіювати вибрані %d файли?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Копіювати вибрані %s?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Копіювати вибрані %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7531,17 +7527,14 @@ msgstr "Рух вгору"
 msgid "Move Without Confirmation"
 msgstr "Перемістити без підтвердження"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Переміщення файлу(ів)"
+#~ msgid "Move file(s)"
+#~ msgstr "Переміщення файлу(ів)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Перемістити %d вибраних файлів?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Перемістити %d вибраних файлів?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Перемістити вибрані %s?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Перемістити вибрані %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19105,3 +19098,32 @@ msgstr "Вікно"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Масштаб"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Додати до черги №%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Копіювати об'єкти: %d"
+msgstr[1] "Копіювати об'єкти: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Копіювати «%s»"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Призначення"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Перемістити об'єкти: %d"
+msgstr[1] "Перемістити об'єкти: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Перемістити «%s»"

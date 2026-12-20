@@ -917,9 +917,8 @@ msgstr "명령줄에 경로 추가"
 #~ msgid "Add Plugin"
 #~ msgstr "플러그인 추가"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "대기열 #1에 추가"
+#~ msgid "Add To Queue #1"
+#~ msgstr "대기열 #1에 추가"
 
 msgid "Add Watermark"
 msgstr "워터마크 추가"
@@ -3014,9 +3013,8 @@ msgstr "현재 차이를 오른쪽에서 왼쪽으로 복사 (Alt+Left / Ctrl+Al
 msgid "Copy date/time"
 msgstr "날짜/시간 복사"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "파일 복사"
+#~ msgid "Copy file(s)"
+#~ msgstr "파일 복사"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3050,13 +3048,11 @@ msgstr "이름을 클립보드에 복사"
 msgid "Copy ownership"
 msgstr "소유권 복사"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "선택한 파일 %d 개를 복사하시겠습니까?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "선택한 파일 %d 개를 복사하시겠습니까?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "선택한 '%s'을(를) 복사하시겠습니까?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "선택한 '%s'을(를) 복사하시겠습니까?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7365,17 +7361,14 @@ msgstr "위로 이동"
 msgid "Move Without Confirmation"
 msgstr "확인 없이 이동"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "파일 이동"
+#~ msgid "Move file(s)"
+#~ msgstr "파일 이동"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "선택한 파일 %d 개를 이동하시겠습니까?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "선택한 파일 %d 개를 이동하시겠습니까?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "선택한 '%s'을(를) 이동하시겠습니까?"
+#~ msgid "Move selected %s?"
+#~ msgstr "선택한 '%s'을(를) 이동하시겠습니까?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -18639,3 +18632,32 @@ msgstr "윈도우"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "확대/축소"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "대기열 #%d에 추가"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d개 항목 복사"
+msgstr[1] "%d개 항목 복사"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "‘%s’ 복사"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "대상"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "%d개 항목 이동"
+msgstr[1] "%d개 항목 이동"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "‘%s’ 이동"

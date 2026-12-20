@@ -17,7 +17,7 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget,
     QLabel, QMenu, QMessageBox,
-    QInputDialog, QAbstractItemView, QToolButton,
+    QAbstractItemView, QToolButton,
     QStackedWidget, QApplication, QSizePolicy, QProgressBar
 )
 
@@ -42,6 +42,7 @@ from .overflow_toolbar import OverflowController
 from ..core.theme_manager import ThemeManager
 from ..utils.path_utils import normalize_entered_path, real_home
 from ..utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+from ..utils.qmessagebox_patch import get_text_sheet
 from ..utils.drive_utils import (
     get_volume_info,
     get_drive_icon,
@@ -1295,7 +1296,7 @@ class FilePanel(QWidget):
         if not model:
             return
         from atbcmder.core.file_ops import make_directory
-        name, ok = QInputDialog.getText(self, tr("Create Directory"), tr("Enter folder name:"))
+        name, ok = get_text_sheet(self, tr("Create Directory"), tr("Enter folder name:"))
         if ok and name:
             if model.current_path.startswith("vfs://"):
                 from atbcmder.vfs.vfs_manager import join_vfs_uri

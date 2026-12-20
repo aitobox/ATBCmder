@@ -935,9 +935,8 @@ msgstr "Komut Satırına Yol Ekle"
 #~ msgid "Add Plugin"
 #~ msgstr "Eklenti Ekle"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Sıra #1'e Ekle"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Sıra #1'e Ekle"
 
 msgid "Add Watermark"
 msgstr "Filigran Ekle"
@@ -3093,9 +3092,8 @@ msgstr "Geçerli farkı sağdan sola kopyala (Alt+Sol / Ctrl+Alt+Sol / Alt+O)"
 msgid "Copy date/time"
 msgstr "Tarihi/saati kopyala"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Dosya(ları) Kopyala"
+#~ msgid "Copy file(s)"
+#~ msgstr "Dosya(ları) Kopyala"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3129,13 +3127,11 @@ msgstr "Adları panoya kopyala"
 msgid "Copy ownership"
 msgstr "Sahipliği kopyala"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Seçilen %d dosya kopyalansın mı?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Seçilen %d dosya kopyalansın mı?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Seçilen %s kopyalansın mı?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Seçilen %s kopyalansın mı?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7537,17 +7533,14 @@ msgstr "Yukarı Taşı"
 msgid "Move Without Confirmation"
 msgstr "Onaylamadan Taşı"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Dosya(ları) Taşı"
+#~ msgid "Move file(s)"
+#~ msgstr "Dosya(ları) Taşı"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Seçilen %d dosya taşınsın mı?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Seçilen %d dosya taşınsın mı?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Seçilen %s taşınsın mı?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Seçilen %s taşınsın mı?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19113,3 +19106,32 @@ msgstr "Pencere"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Yakınlaştır/Uzaklaştır"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Sıra #%d'e Ekle"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d Öğeyi Kopyala"
+msgstr[1] "%d Öğeyi Kopyala"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "“%s” Kopyala"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Hedef"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "%d Öğeyi Taşı"
+msgstr[1] "%d Öğeyi Taşı"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "“%s” Taşı"

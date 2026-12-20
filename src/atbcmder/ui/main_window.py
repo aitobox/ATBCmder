@@ -62,6 +62,7 @@ from .file_panel import FilePanel, collect_drive_snapshot
 from .semantic_completion import SemanticCompletionPopup
 from ..utils.path_utils import real_home
 from ..utils.qt_utils import delete_thread_when_finished, safe_disconnect
+from ..utils.qmessagebox_patch import present_as_sheet
 from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
 
@@ -2773,6 +2774,7 @@ class MainWindow(
             if self._cfg.get("operations", "confirm_delete", default=True):
                 msg = QMessageBox(self)
                 msg.setWindowTitle(tr("Confirm Delete"))
+                present_as_sheet(msg)
                 msg.setText(safe_tr("Are you sure you want to delete %d item(s)?", len(local_paths)))
                 msg.setIcon(QMessageBox.Icon.Question)
                 msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
@@ -2814,6 +2816,7 @@ class MainWindow(
         if vfs_paths:
             msg = QMessageBox(self)
             msg.setWindowTitle(tr("Confirm Network Delete"))
+            present_as_sheet(msg)
             msg.setText(tr("Are you sure you want to PERMANENTLY delete the selected files from the network share?\n(Network files cannot be sent to the Trash)"))
             msg.setIcon(QMessageBox.Icon.Warning)
             msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)

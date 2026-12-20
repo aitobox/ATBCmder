@@ -966,9 +966,8 @@ msgstr "Προσθήκη διαδρομής στη γραμμή εντολών"
 #~ msgid "Add Plugin"
 #~ msgstr "Προσθήκη Προσθέτου"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Προσθήκη στην ουρά #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Προσθήκη στην ουρά #1"
 
 msgid "Add Watermark"
 msgstr "Προσθήκη υδατογραφήματος"
@@ -3157,9 +3156,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Αντιγραφή ημερομηνίας/ώρας"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Αντιγραφή αρχείου(ων)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Αντιγραφή αρχείου(ων)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3193,13 +3191,11 @@ msgstr "Αντιγραφή ονομάτων στο πρόχειρο"
 msgid "Copy ownership"
 msgstr "Αντιγραφή ιδιοκτησίας"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Αντιγραφή επιλεγμένων %d αρχείων;"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Αντιγραφή επιλεγμένων %d αρχείων;"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Αντιγραφή επιλεγμένων %s;"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Αντιγραφή επιλεγμένων %s;"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7633,17 +7629,14 @@ msgstr "Μετακίνηση προς τα επάνω"
 msgid "Move Without Confirmation"
 msgstr "Μετακίνηση χωρίς επιβεβαίωση"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Μετακίνηση αρχείου(ων)"
+#~ msgid "Move file(s)"
+#~ msgstr "Μετακίνηση αρχείου(ων)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Μετακίνηση επιλεγμένων %d αρχείων;"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Μετακίνηση επιλεγμένων %d αρχείων;"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Μετακίνηση επιλεγμένων %s;"
+#~ msgid "Move selected %s?"
+#~ msgstr "Μετακίνηση επιλεγμένων %s;"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19305,3 +19298,32 @@ msgstr "Παράθυρο"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Ζουμ"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Προσθήκη στην ουρά #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Αντιγραφή %d στοιχείου"
+msgstr[1] "Αντιγραφή %d στοιχείων"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Αντιγραφή «%s»"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Προορισμός"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Μετακίνηση %d στοιχείου"
+msgstr[1] "Μετακίνηση %d στοιχείων"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Μετακίνηση «%s»"

@@ -385,3 +385,18 @@ def _unsafe_tr_percent_sites() -> dict[str, int]:
 
 def test_no_new_unsafe_tr_percent_formatting():
     assert _unsafe_tr_percent_sites() == _ALLOWED_UNSAFE
+
+
+def test_safe_ntr_formats_and_falls_back(monkeypatch):
+    """safe_ntr picks the plural form and never raises on a broken translation (#454)."""
+    from atbcmder.core import i18n
+
+    assert i18n.safe_ntr("Copy %d Item", "Copy %d Items", 1) == "Copy 1 Item"
+    assert i18n.safe_ntr("Copy %d Item", "Copy %d Items", 12) == "Copy 12 Items"
+
+    class Broken:
+        def ngettext(self, singular, plural, n):
+            return "%s %s"
+
+    monkeypatch.setattr(i18n, "_translation", Broken())
+    assert i18n.safe_ntr("Copy %d Item", "Copy %d Items", 3) == "Copy 3 Items"

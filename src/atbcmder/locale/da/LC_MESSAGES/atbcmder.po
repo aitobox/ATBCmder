@@ -936,9 +936,8 @@ msgstr "Tilføj sti til kommandolinje"
 #~ msgid "Add Plugin"
 #~ msgstr "Tilføj plugin"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Tilføj til kø #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Tilføj til kø #1"
 
 msgid "Add Watermark"
 msgstr "Tilføj vandmærke"
@@ -3084,9 +3083,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Kopiér dato/tid"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Kopier fil(er)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Kopier fil(er)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3120,13 +3118,11 @@ msgstr "Kopier navne til udklipsholder"
 msgid "Copy ownership"
 msgstr "Kopi ejerskab"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Vil du kopiere valgte %d filer?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Vil du kopiere valgte %d filer?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Vil du kopiere valgte %s?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Vil du kopiere valgte %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7510,17 +7506,14 @@ msgstr "Flyt op"
 msgid "Move Without Confirmation"
 msgstr "Flyt uden bekræftelse"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Flyt fil(er)"
+#~ msgid "Move file(s)"
+#~ msgstr "Flyt fil(er)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Flytte valgte %d filer?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Flytte valgte %d filer?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Flytte valgte %s?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Flytte valgte %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19055,3 +19048,32 @@ msgstr "Vindue"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Zoom"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Tilføj til kø #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopiér %d emne"
+msgstr[1] "Kopiér %d emner"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Kopier »%s«"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Mål"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Flyt %d emne"
+msgstr[1] "Flyt %d emner"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Flyt »%s«"

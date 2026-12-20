@@ -935,9 +935,8 @@ msgstr "Přidat cestu do příkazového řádku"
 #~ msgid "Add Plugin"
 #~ msgstr "Přidat doplněk"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Přidat do fronty #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Přidat do fronty #1"
 
 msgid "Add Watermark"
 msgstr "Přidat vodoznak"
@@ -3078,9 +3077,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Kopírovat datum/čas"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Kopírovat soubor(y)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Kopírovat soubor(y)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3114,13 +3112,11 @@ msgstr "Zkopírujte jména do schránky"
 msgid "Copy ownership"
 msgstr "Kopírovat vlastnictví"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Zkopírovat vybrané soubory (%d)?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Zkopírovat vybrané soubory (%d)?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Kopírovat vybrané %s?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Kopírovat vybrané %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7509,17 +7505,14 @@ msgstr "Posunout nahoru"
 msgid "Move Without Confirmation"
 msgstr "Přesunout bez potvrzení"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Přesunout soubor(y)"
+#~ msgid "Move file(s)"
+#~ msgstr "Přesunout soubor(y)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Přesunout vybrané soubory (%d)?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Přesunout vybrané soubory (%d)?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Přesunout vybrané %s?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Přesunout vybrané %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19076,3 +19069,32 @@ msgstr "Okno"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Zvětšit"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Přidat do fronty #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopírovat položky: %d"
+msgstr[1] "Kopírovat položky: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Kopírovat „%s“"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Cíl"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Přesunout položky: %d"
+msgstr[1] "Přesunout položky: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Přesunout „%s“"

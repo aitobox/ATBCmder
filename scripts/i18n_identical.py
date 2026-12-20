@@ -216,6 +216,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Type",
         "Validation",
         "Version",
+        "Destination",
     }),
     "hr": frozenset({
         "Audio",

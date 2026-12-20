@@ -963,9 +963,8 @@ msgstr "Adaugă calea în linia de comandă"
 #~ msgid "Add Plugin"
 #~ msgstr "Adaugă modul"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Adaugă în coada nr. 1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Adaugă în coada nr. 1"
 
 msgid "Add Watermark"
 msgstr "Adăugați filigran"
@@ -3123,9 +3122,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Copiați data/ora"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Copiază fișier(e)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Copiază fișier(e)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3159,13 +3157,11 @@ msgstr "Copiați numele în clipboard"
 msgid "Copy ownership"
 msgstr "Proprietatea copiei"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Copiați %d fișiere selectate?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Copiați %d fișiere selectate?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Copiați %s selectat?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Copiați %s selectat?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7587,17 +7583,14 @@ msgstr "Deplasați-vă în sus"
 msgid "Move Without Confirmation"
 msgstr "Mutați fără confirmare"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Mută fișier(e)"
+#~ msgid "Move file(s)"
+#~ msgstr "Mută fișier(e)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Mutați %d fișiere selectate?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Mutați %d fișiere selectate?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Mutați %s selectat?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Mutați %s selectat?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19199,3 +19192,32 @@ msgstr "Fereastră"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Zoom"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Adaugă în coada nr. %d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Copiază elemente: %d"
+msgstr[1] "Copiază elemente: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Copiază „%s”"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Destinație"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Mută elemente: %d"
+msgstr[1] "Mută elemente: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Mută „%s”"

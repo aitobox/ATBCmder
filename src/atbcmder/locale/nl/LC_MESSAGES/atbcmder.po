@@ -951,9 +951,8 @@ msgstr "Pad toevoegen aan opdrachtregel"
 #~ msgid "Add Plugin"
 #~ msgstr "Invoegsel toevoegen"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Toevoegen aan wachtrij #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Toevoegen aan wachtrij #1"
 
 msgid "Add Watermark"
 msgstr "Watermerk toevoegen"
@@ -3127,9 +3126,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Kopieer datum/tijd"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Kopieer bestand(en)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Kopieer bestand(en)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3163,13 +3161,11 @@ msgstr "Kopieer namen naar klembord"
 msgid "Copy ownership"
 msgstr "Eigendom kopiëren"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Geselecteerde %d bestanden kopiëren?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Geselecteerde %d bestanden kopiëren?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Geselecteerde %s kopiëren?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Geselecteerde %s kopiëren?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7585,17 +7581,14 @@ msgstr "Ga omhoog"
 msgid "Move Without Confirmation"
 msgstr "Verplaatsen zonder bevestiging"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Verplaats bestand(en)"
+#~ msgid "Move file(s)"
+#~ msgstr "Verplaats bestand(en)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Geselecteerde %d bestanden verplaatsen?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Geselecteerde %d bestanden verplaatsen?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Geselecteerde %s verplaatsen?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Geselecteerde %s verplaatsen?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19137,3 +19130,32 @@ msgstr "Venster"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Zoom"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Toevoegen aan wachtrij #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d onderdeel kopiëren"
+msgstr[1] "%d onderdelen kopiëren"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "‘%s’ kopiëren"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Bestemming"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "%d onderdeel verplaatsen"
+msgstr[1] "%d onderdelen verplaatsen"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "‘%s’ verplaatsen"

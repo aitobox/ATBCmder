@@ -946,9 +946,8 @@ msgstr "Adja hozzá az elérési utat a parancssorhoz"
 #~ msgid "Add Plugin"
 #~ msgstr "Bővítmény hozzáadása"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Hozzáadás az 1. várólistához"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Hozzáadás az 1. várólistához"
 
 msgid "Add Watermark"
 msgstr "Vízjel hozzáadása"
@@ -3108,9 +3107,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Dátum/idő másolása"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Fájl(ok) másolása"
+#~ msgid "Copy file(s)"
+#~ msgstr "Fájl(ok) másolása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3144,13 +3142,11 @@ msgstr "Nevek másolása a vágólapra"
 msgid "Copy ownership"
 msgstr "Tulajdonos másolása"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Másolja a kijelölt %d fájlt?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Másolja a kijelölt %d fájlt?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Másolja a kijelölt %s-t?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Másolja a kijelölt %s-t?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7562,17 +7558,14 @@ msgstr "Mozgatás fel"
 msgid "Move Without Confirmation"
 msgstr "Mozgás megerősítés nélkül"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Fájl(ok) áthelyezése"
+#~ msgid "Move file(s)"
+#~ msgstr "Fájl(ok) áthelyezése"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Áthelyezi a kijelölt %d fájlt?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Áthelyezi a kijelölt %d fájlt?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Áthelyezi a kijelölt %s-t?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Áthelyezi a kijelölt %s-t?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19185,3 +19178,32 @@ msgstr "Ablak"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Nagyítás"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Hozzáadás az %d. várólistához"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d elem másolása"
+msgstr[1] "%d elem másolása"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "„%s” másolása"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Cél"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "%d elem áthelyezése"
+msgstr[1] "%d elem áthelyezése"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "„%s” áthelyezése"

@@ -31,6 +31,7 @@ from ..core.fs_model import NUM_COLS, COL_IDX, FileEntry, FileSystemModel
 from ..core.file_ops import CopyMoveWorker, make_directory, rename_file
 from ..core.operation_log import LogCategory, LogStatus, log_operation
 from ..utils.qt_utils import delete_thread_when_finished
+from ..utils.qmessagebox_patch import get_text_sheet
 from .file_panel import FilePanel
 from .main_window_support import _safe_delete_later
 
@@ -130,7 +131,7 @@ class FileCommandsMixin:
         model = self.active_panel.current_model()
         if not model:
             return
-        name, ok = QInputDialog.getText(self, tr("Create Directory"), tr("Enter folder name:"))
+        name, ok = get_text_sheet(self, tr("Create Directory"), tr("Enter folder name:"))
         if ok and name:
             if model.current_path.startswith("vfs://"):
                 from atbcmder.vfs.vfs_manager import join_vfs_uri

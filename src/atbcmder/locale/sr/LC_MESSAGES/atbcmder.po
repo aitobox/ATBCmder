@@ -954,9 +954,8 @@ msgstr "Додајте путању у командну линију"
 #~ msgid "Add Plugin"
 #~ msgstr "Додај прикључак"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Додај у ред #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Додај у ред #1"
 
 msgid "Add Watermark"
 msgstr "Додај водени жиг"
@@ -3114,9 +3113,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Копирајте датум/време"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Умножи датотеку(е)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Умножи датотеку(е)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3150,13 +3148,11 @@ msgstr "Копирајте имена у међуспремник"
 msgid "Copy ownership"
 msgstr "Власништво над копирањем"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Копирати изабране датотеке (%d)?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Копирати изабране датотеке (%d)?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Копирати изабрани %s?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Копирати изабрани %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7550,17 +7546,14 @@ msgstr "Помери нагоре"
 msgid "Move Without Confirmation"
 msgstr "Померите се без потврде"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Премести датотеку(е)"
+#~ msgid "Move file(s)"
+#~ msgstr "Премести датотеку(е)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Желите ли да преместите изабране датотеке (%d)?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Желите ли да преместите изабране датотеке (%d)?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Желите ли да преместите изабрани %s?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Желите ли да преместите изабрани %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19111,3 +19104,32 @@ msgstr "Прозор"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Зумирај"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Додај у ред #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Копирај ставке: %d"
+msgstr[1] "Копирај ставке: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Умножи „%s“"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Одредиште"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Премести ставке: %d"
+msgstr[1] "Премести ставке: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Премести „%s“"

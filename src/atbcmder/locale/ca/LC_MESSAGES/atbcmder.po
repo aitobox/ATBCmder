@@ -948,9 +948,8 @@ msgstr "Afegeix un camí a la línia d'ordres"
 #~ msgid "Add Plugin"
 #~ msgstr "Afegeix un connector"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Afegeix a la cua #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Afegeix a la cua #1"
 
 msgid "Add Watermark"
 msgstr "Afegeix una marca d'aigua"
@@ -3115,9 +3114,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Copia la data/hora"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Copia fitxer(s)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Copia fitxer(s)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3151,13 +3149,11 @@ msgstr "Copia els noms al porta-retalls"
 msgid "Copy ownership"
 msgstr "Propietat de la còpia"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Voleu copiar %d fitxers seleccionats?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Voleu copiar %d fitxers seleccionats?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Voleu copiar %s seleccionat?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Voleu copiar %s seleccionat?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7580,17 +7576,14 @@ msgstr "Mou cap amunt"
 msgid "Move Without Confirmation"
 msgstr "Mou-te sense confirmació"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Mou Fitxer(s)"
+#~ msgid "Move file(s)"
+#~ msgstr "Mou Fitxer(s)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Voleu moure %d fitxers seleccionats?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Voleu moure %d fitxers seleccionats?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Voleu moure %s seleccionat?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Voleu moure %s seleccionat?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19218,3 +19211,32 @@ msgstr "Finestra"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Zoom"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Afegeix a la cua #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Copia %d element"
+msgstr[1] "Copia %d elements"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Copia «%s»"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Destinació"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Mou %d element"
+msgstr[1] "Mou %d elements"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Mou «%s»"

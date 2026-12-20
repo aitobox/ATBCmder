@@ -3,7 +3,7 @@ Copy/Move Dialog (fcopydlg.pas port).
 
 Full TC/Double Commander-style copy dialog with:
   1. Header & Destination: title, prompt, destination input (supports copy-and-rename)
-  2. Action Buttons: Options toggle, Add To Queue #1 (F2) with dropdown for #2/#3, Cancel, Start
+  2. Action Buttons: Options toggle, Add to Queue #1 (F2) with dropdown for #2/#3, Cancel, Copy/Move
   3. Advanced Options: conflict resolution dropdowns, filter/template, file attributes & behaviors
   4. Save these options as default button
 
@@ -27,9 +27,10 @@ from PySide6.QtWidgets import (
 from atbcmder.core.copy_options import (
     CopyOptions, ConflictMode, from_config, to_config,
 )
-from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.i18n import safe_ntr, safe_tr, tr
 from atbcmder.core.transfer_queue import get_queue_manager
 from atbcmder.utils.path_utils import real_home
+from atbcmder.utils.qmessagebox_patch import present_as_sheet
 from atbcmder.core.theme_metrics import space
 
 
@@ -59,8 +60,9 @@ class CopyDialog(QDialog):
         self._result = CopyDialogResult(accepted=False)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
-        self.setWindowTitle(tr("Copy file(s)") if not move else tr("Move file(s)"))
+        self.setWindowTitle(self._title_text())
         self.setMinimumWidth(620)
+        present_as_sheet(self)
         self._build_ui()
         self._load_options()
         self.advanced_group.setVisible(False)
@@ -72,22 +74,23 @@ class CopyDialog(QDialog):
         layout.setSpacing(space("md"))
 
         # --- Section 1: Header & Destination ---
-        count = len(self._sources)
-        if count == 1:
-            name = os.path.basename(self._sources[0])
-            prompt_text = safe_tr("Copy selected %s?", name) if not self._move else safe_tr("Move selected %s?", name)
-        else:
-            prompt_text = safe_tr("Copy selected %d files?", count) if not self._move else safe_tr("Move selected %d files?", count)
+        # The heading repeats the title: a macOS sheet has no title bar (#454).
+        prompt_text = self._title_text()
 
         self.prompt_label = QLabel(prompt_text, self)
         self.prompt_label.setWordWrap(True)
+        heading = self.prompt_label.font()
+        heading.setBold(True)
+        self.prompt_label.setFont(heading)
         layout.addWidget(self.prompt_label)
 
         # Destination input row
         dest_layout = QHBoxLayout()
         self.dest_label = QLabel(tr("To:"), self)
         self.dest_edit = QLineEdit(self._dest_dir, self)
-        self.dest_edit.selectAll()
+        self.dest_label.setBuddy(self.dest_edit)
+        self.dest_edit.textChanged.connect(self._update_dest_description)
+        self._select_destination()
         self.dest_edit.setFocus()
         self.browse_btn = QPushButton("...", self)
         self.browse_btn.setMinimumWidth(34)
@@ -114,7 +117,7 @@ class CopyDialog(QDialog):
         # Add To Queue (F2) with dropdown for Queue #2/#3
         self.queue_tool = QToolButton(self)
         self.queue_tool.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
-        self.queue_tool.setText(tr("Add To Queue #1"))
+        self.queue_tool.setText(safe_tr("Add to Queue #%d", 1))
         self.queue_tool.clicked.connect(lambda: self._on_queue(0))
         queue_menu = QMenu(self.queue_tool)
         self._queue_act1 = queue_menu.addAction("")
@@ -137,7 +140,8 @@ class CopyDialog(QDialog):
         self.cancel_btn.setAutoDefault(False)
         self.cancel_btn.clicked.connect(self.reject)
 
-        self.start_btn = QPushButton(tr("Start"), self)
+        # The main button names the action (HIG "Be action oriented").
+        self.start_btn = QPushButton(self._action_text(), self)
         self.start_btn.setDefault(True)
         self.start_btn.clicked.connect(self._on_start)
 
@@ -351,7 +355,7 @@ class CopyDialog(QDialog):
         )
         if path:
             self.dest_edit.setText(path)
-            self.dest_edit.selectAll()
+            self._select_destination()
 
     def _on_start(self) -> None:
         """Start copy in foreground."""
@@ -394,24 +398,40 @@ class CopyDialog(QDialog):
             self.retranslate_ui()
         super().changeEvent(event)
 
-    def retranslate_ui(self) -> None:
+    def _title_text(self) -> str:
+        """Name the items: 'Copy “beta.md”' or 'Copy 12 Items' (#454)."""
         count = len(self._sources)
         if count == 1:
-            name = os.path.basename(self._sources[0])
-            self.prompt_label.setText(
-                safe_tr("Move selected %s?", name) if self._move else safe_tr("Copy selected %s?", name)
-            )
-        else:
-            self.prompt_label.setText(
-                safe_tr("Move selected %d files?", count) if self._move else safe_tr("Copy selected %d files?", count)
-            )
-        self.setWindowTitle(tr("Move file(s)") if self._move else tr("Copy file(s)"))
+            name = os.path.basename(self._sources[0].rstrip("/")) or self._sources[0]
+            return safe_tr("Move “%s”", name) if self._move else safe_tr("Copy “%s”", name)
+        if self._move:
+            return safe_ntr("Move %d Item", "Move %d Items", count)
+        return safe_ntr("Copy %d Item", "Copy %d Items", count)
+
+    def _action_text(self) -> str:
+        return tr("Move") if self._move else tr("Copy")
+
+    def _select_destination(self) -> None:
+        """Select the whole destination with the cursor at its start, so the start stays in view."""
+        text = self.dest_edit.text()
+        self.dest_edit.setSelection(len(text), -len(text))
+
+    def _update_dest_description(self, text: str) -> None:
+        """Expose the full destination path in a tooltip and to VoiceOver."""
+        self.dest_edit.setToolTip(text)
+        self.dest_edit.setAccessibleDescription(text)
+        self.dest_edit.setAccessibleName(tr("Destination"))
+
+    def retranslate_ui(self) -> None:
+        self.prompt_label.setText(self._title_text())
+        self.setWindowTitle(self._title_text())
         self.dest_label.setText(tr("To:"))
         self.options_btn.setText(tr("Options"))
-        self.queue_tool.setText(tr("Add To Queue #1"))
+        self.queue_tool.setText(safe_tr("Add to Queue #%d", 1))
         self._refresh_queue_labels()
         self.cancel_btn.setText(tr("Cancel"))
-        self.start_btn.setText(tr("Start"))
+        self.start_btn.setText(self._action_text())
+        self._update_dest_description(self.dest_edit.text())
         self.advanced_group.setTitle(tr("Options"))
         self.file_exists_label.setText(tr("When f&ile exists:"))
         for i, label in enumerate((

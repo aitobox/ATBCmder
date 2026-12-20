@@ -834,9 +834,8 @@ msgstr "添加完整路径与文件名到命令行"
 msgid "Add Path to Command Line"
 msgstr "将路径添加到命令行"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "添加到队列 #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "添加到队列 #1"
 
 msgid "Add Watermark"
 msgstr "添加水印"
@@ -2849,9 +2848,8 @@ msgstr "将当前差异从右复制到左 (Alt+Left / Ctrl+Alt+Left / Alt+O)"
 msgid "Copy date/time"
 msgstr "复制日期/时间"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "复制文件"
+#~ msgid "Copy file(s)"
+#~ msgstr "复制文件"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -2885,13 +2883,11 @@ msgstr "复制名称到剪贴板"
 msgid "Copy ownership"
 msgstr "复制所有权"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "复制所选的 %d 个文件？"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "复制所选的 %d 个文件？"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "复制所选的“%s”？"
+#~ msgid "Copy selected %s?"
+#~ msgstr "复制所选的“%s”？"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7115,17 +7111,14 @@ msgstr "上移"
 msgid "Move Without Confirmation"
 msgstr "无确认移动"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "移动文件"
+#~ msgid "Move file(s)"
+#~ msgstr "移动文件"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "移动所选的 %d 个文件？"
+#~ msgid "Move selected %d files?"
+#~ msgstr "移动所选的 %d 个文件？"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "移动所选的“%s”？"
+#~ msgid "Move selected %s?"
+#~ msgstr "移动所选的“%s”？"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -18903,3 +18896,32 @@ msgstr "窗口"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "缩放"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "添加到队列 #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "复制 %d 个项目"
+msgstr[1] "复制 %d 个项目"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "复制“%s”"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "目标位置"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "移动 %d 个项目"
+msgstr[1] "移动 %d 个项目"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "移动“%s”"

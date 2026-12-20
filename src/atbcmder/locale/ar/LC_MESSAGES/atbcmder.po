@@ -784,8 +784,8 @@ msgstr "إضافة مسار إلى سطر الأوامر"
 #~ msgid "Add Plugin"
 #~ msgstr "إضافة البرنامج المساعد"
 
-msgid "Add To Queue #1"
-msgstr "أضف إلى قائمة الانتظار رقم 1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "أضف إلى قائمة الانتظار رقم 1"
 
 msgid "Add Watermark"
 msgstr "أضف علامة مائية"
@@ -2530,8 +2530,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "نسخ التاريخ/الوقت"
 
-msgid "Copy file(s)"
-msgstr "نسخ الملف (الملفات)"
+#~ msgid "Copy file(s)"
+#~ msgstr "نسخ الملف (الملفات)"
 
 msgid "Copy filename to clipboard"
 msgstr "انسخ اسم الملف إلى الحافظة"
@@ -2557,11 +2557,11 @@ msgstr "نسخ الأسماء إلى الحافظة"
 msgid "Copy ownership"
 msgstr "نسخ الملكية"
 
-msgid "Copy selected %d files?"
-msgstr "هل تريد نسخ %d من الملفات المحددة؟"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "هل تريد نسخ %d من الملفات المحددة؟"
 
-msgid "Copy selected %s?"
-msgstr "هل تريد نسخ %s المحدد؟"
+#~ msgid "Copy selected %s?"
+#~ msgstr "هل تريد نسخ %s المحدد؟"
 
 msgid "Copy selected files"
 msgstr "نسخ الملفات المحددة"
@@ -6121,14 +6121,14 @@ msgstr "تحرك لأعلى"
 msgid "Move Without Confirmation"
 msgstr "التحرك دون تأكيد"
 
-msgid "Move file(s)"
-msgstr "نقل الملف (الملفات)"
+#~ msgid "Move file(s)"
+#~ msgstr "نقل الملف (الملفات)"
 
-msgid "Move selected %d files?"
-msgstr "هل تريد نقل %d ملفًا محددًا؟"
+#~ msgid "Move selected %d files?"
+#~ msgstr "هل تريد نقل %d ملفًا محددًا؟"
 
-msgid "Move selected %s?"
-msgstr "هل تريد نقل %s المحدد؟"
+#~ msgid "Move selected %s?"
+#~ msgstr "هل تريد نقل %s المحدد؟"
 
 msgid "Move selected files"
 msgstr "نقل الملفات المحددة"
@@ -16330,3 +16330,32 @@ msgstr "نافذة"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "تكبير/تصغير"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "أضف إلى قائمة الانتظار رقم %d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "نسخ %d عنصر"
+msgstr[1] "نسخ %d عناصر"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "نسخ «%s»"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "الوجهة"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "نقل %d عنصر"
+msgstr[1] "نقل %d عناصر"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "نقل «%s»"

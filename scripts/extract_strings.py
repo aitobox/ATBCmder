@@ -66,7 +66,7 @@ class StringEntry:
 # Function names that produce translations. We match by *simple name*,
 # regardless of import alias, since the codebase imports them as ``tr`` /
 # ``ntr`` from atbcmder.core.i18n.
-_TR_FUNCS = {"tr", "ntr", "safe_tr"}
+_TR_FUNCS = {"tr", "ntr", "safe_tr", "safe_ntr"}
 
 # Class-level attribute names that hold user-visible English source strings
 # translated at display time via ``tr(cls.attr)`` (see the project convention
@@ -142,7 +142,7 @@ def _find_tr_calls(tree: ast.AST, filepath: str, sink: dict[str, StringEntry]) -
                 )
                 entry.add_location(filepath, node.lineno)
 
-            elif name == "ntr":
+            elif name in ("ntr", "safe_ntr"):
                 if len(args) < 2:
                     return
                 singular = _string_literal(args[0])

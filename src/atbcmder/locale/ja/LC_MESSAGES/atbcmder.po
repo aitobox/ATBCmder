@@ -912,9 +912,8 @@ msgstr "コマンドラインにパスを追加"
 #~ msgid "Add Plugin"
 #~ msgstr "プラグインの追加"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "キュー #1 に追加"
+#~ msgid "Add To Queue #1"
+#~ msgstr "キュー #1 に追加"
 
 msgid "Add Watermark"
 msgstr "透かしを追加"
@@ -3012,9 +3011,8 @@ msgstr "現在の差分を右から左へコピー (Alt+Left / Ctrl+Alt+Left / A
 msgid "Copy date/time"
 msgstr "日付/時刻をコピーする"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "ファイルのコピー"
+#~ msgid "Copy file(s)"
+#~ msgstr "ファイルのコピー"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3048,13 +3046,11 @@ msgstr "名前をクリップボードにコピー"
 msgid "Copy ownership"
 msgstr "所有権をコピーする"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "選択した %d 個のファイルをコピーしますか？"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "選択した %d 個のファイルをコピーしますか？"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "選択した '%s' をコピーしますか？"
+#~ msgid "Copy selected %s?"
+#~ msgstr "選択した '%s' をコピーしますか？"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7367,17 +7363,14 @@ msgstr "上に移動"
 msgid "Move Without Confirmation"
 msgstr "確認せずに移動する"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "ファイルの移動"
+#~ msgid "Move file(s)"
+#~ msgstr "ファイルの移動"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "選択した %d 個のファイルを移動しますか？"
+#~ msgid "Move selected %d files?"
+#~ msgstr "選択した %d 個のファイルを移動しますか？"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "選択した '%s' を移動しますか？"
+#~ msgid "Move selected %s?"
+#~ msgstr "選択した '%s' を移動しますか？"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -18652,3 +18645,32 @@ msgstr "ウインドウ"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "拡大/縮小"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "キュー #%d に追加"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d 項目をコピー"
+msgstr[1] "%d 項目をコピー"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "「%s」をコピー"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "保存先"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "%d 項目を移動"
+msgstr[1] "%d 項目を移動"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "「%s」を移動"

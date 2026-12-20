@@ -952,9 +952,8 @@ msgstr "Ajouter un chemin à la ligne de commande"
 #~ msgid "Add Plugin"
 #~ msgstr "Ajouter un \"Plugin"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Ajouter à la file d'attente n° 1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Ajouter à la file d'attente n° 1"
 
 msgid "Add Watermark"
 msgstr "Ajouter un filigrane"
@@ -3151,9 +3150,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Copier la date/l'heure"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Copie du(des) fichier(s)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Copie du(des) fichier(s)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3187,13 +3185,11 @@ msgstr "Copier les noms dans le presse-papiers"
 msgid "Copy ownership"
 msgstr "Propriété de la copie"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Copier les %d fichiers sélectionnés ?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Copier les %d fichiers sélectionnés ?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Copier la sélection « %s » ?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Copier la sélection « %s » ?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -7647,17 +7643,14 @@ msgstr "Monter"
 msgid "Move Without Confirmation"
 msgstr "Déménager sans confirmation"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Déplacement du(des) fichier(s)"
+#~ msgid "Move file(s)"
+#~ msgstr "Déplacement du(des) fichier(s)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Déplacer les %d fichiers sélectionnés ?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Déplacer les %d fichiers sélectionnés ?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Déplacer la sélection « %s » ?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Déplacer la sélection « %s » ?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -19257,3 +19250,32 @@ msgstr "Fenêtre"
 #: src/atbcmder/ui/main_window_menus.py:1064
 msgid "Zoom"
 msgstr "Réduire/agrandir"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Ajouter à la file d'attente n° %d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Copier %d élément"
+msgstr[1] "Copier %d éléments"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Copier « %s »"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Destination"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Déplacer %d élément"
+msgstr[1] "Déplacer %d éléments"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Déplacer « %s »"

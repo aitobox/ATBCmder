@@ -23,9 +23,8 @@ msgstr ""
 msgid " (%d cores)"
 msgstr "（%d 个核心）"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr " 字节"
+#~ msgid " bytes"
+#~ msgstr " 字节"
 
 msgid " s"
 msgstr " 秒"
@@ -18911,3 +18910,19 @@ msgstr[1] "移动 %d 个项目"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "移动“%s”"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "高级"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "搜索设置"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "标签页与工具栏"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "查看与编辑"

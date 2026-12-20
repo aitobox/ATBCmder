@@ -13,9 +13,8 @@ msgstr "\n[Процес је завршен са кодом %d]"
 msgid " (%d cores)"
 msgstr " (%d језгара)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "бајтова"
+#~ msgid " bytes"
+#~ msgstr "бајтова"
 
 #~ msgid " ms"
 #~ msgstr " мс"
@@ -19119,3 +19118,19 @@ msgstr[1] "Премести ставке: %d"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Премести „%s“"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Напредно"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Претражи подешавања"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Картице и траке са алаткама"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Преглед и уређивање"

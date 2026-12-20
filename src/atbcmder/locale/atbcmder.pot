@@ -30,10 +30,6 @@ msgstr ""
 msgid " / %d items"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:178
-msgid " bytes"
-msgstr ""
-
 #: src/atbcmder/ui/network_connection_dialog.py:492
 #: src/atbcmder/ui/network_connection_dialog.py:574
 msgid " s"
@@ -1422,6 +1418,10 @@ msgid ""
 "Advance: %.1f px • Bounds: %.1f×%.1f px • Ascent: %.1f • Descent: %.1f"
 msgstr ""
 
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr ""
+
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:529
 msgid "Advanced Capabilities"
 msgstr ""
@@ -1618,7 +1618,7 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:182
+#: src/atbcmder/ui/options/page_general.py:183
 msgid "Appearance:"
 msgstr ""
 
@@ -1644,7 +1644,7 @@ msgstr ""
 msgid "Application Details & Leftovers"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:181
+#: src/atbcmder/ui/options/page_general.py:182
 msgid "Application Theme:"
 msgstr ""
 
@@ -3111,8 +3111,8 @@ msgstr ""
 msgid "Chunk Size Preset:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:101
-#: src/atbcmder/ui/options/page_general.py:210
+#: src/atbcmder/ui/options/page_general.py:103
+#: src/atbcmder/ui/options/page_general.py:211
 msgid "Classic"
 msgstr ""
 
@@ -4015,11 +4015,11 @@ msgstr ""
 msgid "Confirm close locked tabs"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:174
+#: src/atbcmder/ui/options/page_general.py:176
 msgid "Confirm delete operations"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:175
+#: src/atbcmder/ui/options/page_general.py:177
 msgid "Confirm file overwrite conflicts"
 msgstr ""
 
@@ -4599,7 +4599,7 @@ msgstr ""
 msgid "Copy “%s”"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:177
+#: src/atbcmder/ui/options/page_general.py:179
 msgid "Copy/Move Buffer Size:"
 msgstr ""
 
@@ -5187,8 +5187,8 @@ msgstr ""
 msgid "Danger"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:109
-#: src/atbcmder/ui/options/page_general.py:214
+#: src/atbcmder/ui/options/page_general.py:111
+#: src/atbcmder/ui/options/page_general.py:215
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:515
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:829
 msgid "Dark"
@@ -5275,7 +5275,7 @@ msgstr ""
 msgid "Default Directions"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:187
+#: src/atbcmder/ui/options/page_general.py:188
 msgid "Default Font Size:"
 msgstr ""
 
@@ -5887,7 +5887,7 @@ msgid ""
 "a single flat list."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:190
+#: src/atbcmder/ui/options/page_general.py:191
 #: src/atbcmder/ui/options/page_toolbar.py:703
 #: src/atbcmder/ui/options/page_toolbar.py:719
 msgid ""
@@ -7719,7 +7719,7 @@ msgstr ""
 msgid "File Inspection"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:169
+#: src/atbcmder/ui/options/page_general.py:171
 msgid "File Lists"
 msgstr ""
 
@@ -7928,6 +7928,7 @@ msgstr ""
 #: src/atbcmder/ui/quick_search_overlay.py:45
 #: src/atbcmder/ui/quick_search_overlay.py:217
 #: src/atbcmder/ui/options/page_quicksearch.py:96
+#: src/atbcmder/ui/options/options_dialog.py:76
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:764
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Files"
@@ -8403,7 +8404,7 @@ msgstr ""
 msgid "Follow links (tri-state)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:184
+#: src/atbcmder/ui/options/page_general.py:185
 msgid ""
 "Follow the macOS appearance, or always use Light or Dark. Applie"
 "s to the macOS Native theme."
@@ -8705,11 +8706,12 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:98
 #: src/atbcmder/ui/search_dlg.py:635
 #: src/atbcmder/ui/options/page_ignore_list.py:20
-#: src/atbcmder/ui/options/page_general.py:56
+#: src/atbcmder/ui/options/page_general.py:57
 #: src/atbcmder/ui/options/page_tabs.py:15
 #: src/atbcmder/ui/options/page_hotlist.py:15
 #: src/atbcmder/ui/options/page_quicksearch.py:20
 #: src/atbcmder/ui/options/page_language.py:44
+#: src/atbcmder/ui/options/options_dialog.py:76
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/options/page_fileview.py:35
 #: src/atbcmder/ui/options/page_auto_refresh.py:10
@@ -8717,7 +8719,7 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:180
+#: src/atbcmder/ui/options/page_general.py:181
 msgid "General Layout"
 msgstr ""
 
@@ -8743,7 +8745,7 @@ msgstr ""
 msgid "Get ATBCmder for macOS..."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:205
+#: src/atbcmder/ui/options/page_general.py:206
 msgid ""
 "Global hotkey to show or hide the main window.\n"
 "On macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\n"
@@ -10095,8 +10097,8 @@ msgstr ""
 msgid "Lifetime License — One-time Purchase"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:108
-#: src/atbcmder/ui/options/page_general.py:213
+#: src/atbcmder/ui/options/page_general.py:110
+#: src/atbcmder/ui/options/page_general.py:214
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:513
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:827
 msgid "Light"
@@ -10834,7 +10836,7 @@ msgstr ""
 msgid "Minimize Window"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:200
+#: src/atbcmder/ui/options/page_general.py:201
 msgid "Minimize to system tray (Requires Restart)"
 msgstr ""
 
@@ -12416,7 +12418,7 @@ msgstr ""
 msgid "Operations"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:173
+#: src/atbcmder/ui/options/page_general.py:175
 msgid "Operations & Confirmations"
 msgstr ""
 
@@ -13098,7 +13100,7 @@ msgid "PostScript Name"
 msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:156
-#: src/atbcmder/ui/options/options_dialog.py:165
+#: src/atbcmder/ui/options/options_dialog.py:322
 msgid "Preferences"
 msgstr ""
 
@@ -14230,7 +14232,7 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py:2080
 #: src/atbcmder/ui/image_editor.py:3336
 #: src/atbcmder/core/commands/dummy_i18n.py:434
-#: src/atbcmder/ui/options/page_general.py:202
+#: src/atbcmder/ui/options/page_general.py:203
 #: src/atbcmder/ui/universal_viewer/font_panel.py:369
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1146
 msgid "Reset"
@@ -14324,7 +14326,7 @@ msgstr ""
 msgid "Restore Window"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:203
+#: src/atbcmder/ui/options/page_general.py:204
 msgid "Restore default hotkey (%s)"
 msgstr ""
 
@@ -15151,6 +15153,7 @@ msgstr ""
 #: src/atbcmder/ui/editor/window.py:408
 #: src/atbcmder/ui/editor/window.py:2021
 #: src/atbcmder/ui/options/page_hotkeys.py:79
+#: src/atbcmder/ui/options/options_dialog.py:239
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:470
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:536
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1712
@@ -15289,6 +15292,10 @@ msgstr ""
 
 #: src/atbcmder/core/semantic_filter.py:457
 msgid "Search scope is not a directory: %s"
+msgstr ""
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:423
@@ -16194,7 +16201,7 @@ msgstr ""
 msgid "Show Code"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:192
+#: src/atbcmder/ui/options/page_general.py:193
 #: src/atbcmder/ui/options/page_hotkeys.py:421
 msgid "Show Command Line"
 msgstr ""
@@ -16483,7 +16490,7 @@ msgstr ""
 msgid "Show drive list"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:171
+#: src/atbcmder/ui/options/page_general.py:173
 msgid "Show file and directory icons"
 msgstr ""
 
@@ -16513,12 +16520,12 @@ msgid "Show files that need to be copied or updated from Right to Left"
 msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:460
-#: src/atbcmder/ui/options/page_general.py:196
+#: src/atbcmder/ui/options/page_general.py:197
 #: cmd:cm_VisKeyButtons:0
 msgid "Show function key buttons"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:170
+#: src/atbcmder/ui/options/page_general.py:172
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Show hidden files and folders"
 msgstr ""
@@ -16589,11 +16596,11 @@ msgstr ""
 msgid "Show or hide the cell outline sidebar"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:194
+#: src/atbcmder/ui/options/page_general.py:195
 msgid "Show or hide the command line input bar at the bottom"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:198
+#: src/atbcmder/ui/options/page_general.py:199
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr ""
 
@@ -16627,7 +16634,7 @@ msgstr ""
 msgid "Show system status capsule"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:188
+#: src/atbcmder/ui/options/page_general.py:189
 msgid "Show system status capsule on toolbar"
 msgstr ""
 
@@ -16677,7 +16684,7 @@ msgstr ""
 msgid "Show/Hide Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:201
+#: src/atbcmder/ui/options/page_general.py:202
 msgid "Show/Hide Window Hotkey:"
 msgstr ""
 
@@ -17869,8 +17876,8 @@ msgstr ""
 msgid "Syntax highlighting language (Click to change)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:107
-#: src/atbcmder/ui/options/page_general.py:212
+#: src/atbcmder/ui/options/page_general.py:109
+#: src/atbcmder/ui/options/page_general.py:213
 msgid "System"
 msgstr ""
 
@@ -18034,6 +18041,10 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:799
 msgid "Tabs"
+msgstr ""
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
 msgstr ""
 
 #: src/atbcmder/ui/editor/status_bar.py:627
@@ -19639,7 +19650,7 @@ msgstr ""
 msgid "Use Regular Expressions (Regex)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:176
+#: src/atbcmder/ui/options/page_general.py:178
 msgid "Use System Trash when deleting"
 msgstr ""
 
@@ -19953,6 +19964,10 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "Viewer plugins"
+msgstr ""
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_network.py:52
@@ -20569,8 +20584,8 @@ msgstr ""
 msgid "lowercase"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_general.py:102
-#: src/atbcmder/ui/options/page_general.py:211
+#: src/atbcmder/ui/options/page_general.py:104
+#: src/atbcmder/ui/options/page_general.py:212
 msgid "macOS Native (Stylish)"
 msgstr ""
 

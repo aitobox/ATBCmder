@@ -13,9 +13,8 @@ msgstr "\n[Proces ieșit cu codul %d]"
 msgid " (%d cores)"
 msgstr "(%d nuclee)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "octeți"
+#~ msgid " bytes"
+#~ msgstr "octeți"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19207,3 +19206,19 @@ msgstr[1] "Mută elemente: %d"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Mută „%s”"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Avansat"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Caută în configurări"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "File și bare de instrumente"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Vizualizare și editare"

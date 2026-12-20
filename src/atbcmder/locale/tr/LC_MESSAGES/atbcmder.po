@@ -13,9 +13,8 @@ msgstr "\n[%d koduyla işlemden çıkıldı]"
 msgid " (%d cores)"
 msgstr "(%d çekirdek)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "bayt"
+#~ msgid " bytes"
+#~ msgstr "bayt"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19121,3 +19120,19 @@ msgstr[1] "%d Öğeyi Taşı"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "“%s” Taşı"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Ayarlarda ara"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Sekmeler ve Araç Çubukları"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Görüntüleme ve Düzenleme"

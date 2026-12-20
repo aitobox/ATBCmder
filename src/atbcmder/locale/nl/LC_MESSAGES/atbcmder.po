@@ -13,9 +13,8 @@ msgstr "\n[Proces afgesloten met code %d]"
 msgid " (%d cores)"
 msgstr "(%d kernen)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "bytes"
+#~ msgid " bytes"
+#~ msgstr "bytes"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19145,3 +19144,19 @@ msgstr[1] "%d onderdelen verplaatsen"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "‘%s’ verplaatsen"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Zoeken in instellingen"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Tabbladen en werkbalken"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Weergave en bewerking"

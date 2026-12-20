@@ -13,9 +13,8 @@ msgstr "\n[A folyamat kilépett a következő kóddal: %d]"
 msgid " (%d cores)"
 msgstr "(%d mag)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr " bájt"
+#~ msgid " bytes"
+#~ msgstr " bájt"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19193,3 +19192,19 @@ msgstr[1] "%d elem áthelyezése"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "„%s” áthelyezése"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Haladó"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Keresés a beállításokban"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Lapok és eszköztárak"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Megtekintés és szerkesztés"

@@ -13,9 +13,8 @@ msgstr "\n[Proces zakończony z kodem %d]"
 msgid " (%d cores)"
 msgstr "(%d rdzeni)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr " bajtów"
+#~ msgid " bytes"
+#~ msgstr " bajtów"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19120,3 +19119,19 @@ msgstr[1] "Przenieś elementy: %d"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Przenieś „%s”"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Zaawansowane"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Szukaj w ustawieniach"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Karty i paski narzędzi"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Wyświetlanie i edycja"

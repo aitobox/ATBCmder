@@ -13,9 +13,8 @@ msgstr "\n[Процесът излезе с код %d]"
 msgid " (%d cores)"
 msgstr "(%d ядра)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "байтове"
+#~ msgid " bytes"
+#~ msgstr "байтове"
 
 #~ msgid " ms"
 #~ msgstr " мс"
@@ -19216,3 +19215,19 @@ msgstr[1] "Преместване на %d елемента"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Преместване „%s“"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Разширени"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Търсене в настройките"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Раздели и ленти с инструменти"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Преглед и редактиране"

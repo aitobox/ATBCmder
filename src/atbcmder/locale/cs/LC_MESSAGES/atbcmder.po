@@ -13,9 +13,8 @@ msgstr "\n[Proces ukončen s kódem %d]"
 msgid " (%d cores)"
 msgstr "(%d jader)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "bajtů"
+#~ msgid " bytes"
+#~ msgstr "bajtů"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19084,3 +19083,19 @@ msgstr[1] "Přesunout položky: %d"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Přesunout „%s“"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Pokročilé"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Hledat v nastavení"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Karty a panely nástrojů"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Zobrazení a úpravy"

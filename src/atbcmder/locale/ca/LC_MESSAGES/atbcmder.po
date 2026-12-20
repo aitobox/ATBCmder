@@ -13,9 +13,8 @@ msgstr "\n[S'ha sortit del procés amb el codi %d]"
 msgid " (%d cores)"
 msgstr "(%d nuclis)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "bytes"
+#~ msgid " bytes"
+#~ msgstr "bytes"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19226,3 +19225,19 @@ msgstr[1] "Mou %d elements"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Mou «%s»"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Avançat"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Cerca a la configuració"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Pestanyes i barres d'eines"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Visualització i edició"

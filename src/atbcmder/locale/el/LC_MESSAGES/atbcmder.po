@@ -13,9 +13,8 @@ msgstr "\n[Έξοδος από τη διαδικασία με κωδικό %d]"
 msgid " (%d cores)"
 msgstr "(%d πυρήνες)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "byte"
+#~ msgid " bytes"
+#~ msgstr "byte"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19313,3 +19312,19 @@ msgstr[1] "Μετακίνηση %d στοιχείων"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Μετακίνηση «%s»"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Για προχωρημένους"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Αναζήτηση ρυθμίσεων"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Καρτέλες και γραμμές εργαλείων"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Προβολή και επεξεργασία"

@@ -13,9 +13,8 @@ msgstr "\n[Proces izašao s kodom %d]"
 msgid " (%d cores)"
 msgstr "(%d jezgre)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "bajtova"
+#~ msgid " bytes"
+#~ msgstr "bajtova"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19120,3 +19119,19 @@ msgstr[1] "Premjesti stavke: %d"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Premjesti „%s“"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Napredno"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Pretraži postavke"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Kartice i alatne trake"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Pregled i uređivanje"

@@ -13,9 +13,8 @@ msgstr "\n[Processo terminato con il codice %d]"
 msgid " (%d cores)"
 msgstr "(%d core)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "byte"
+#~ msgid " bytes"
+#~ msgstr "byte"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -19199,3 +19198,19 @@ msgstr[1] "Sposta %d elementi"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Sposta «%s»"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Avanzate"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Cerca nelle impostazioni"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Schede e barre degli strumenti"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Visualizzazione e modifica"

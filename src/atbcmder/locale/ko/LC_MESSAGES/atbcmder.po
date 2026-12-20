@@ -13,9 +13,8 @@ msgstr "\n[프로세스가 %d 코드로 종료되었습니다.]"
 msgid " (%d cores)"
 msgstr "(%d개의 코어)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "바이트"
+#~ msgid " bytes"
+#~ msgstr "바이트"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -18647,3 +18646,19 @@ msgstr[1] "%d개 항목 이동"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "‘%s’ 이동"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "고급"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "설정 검색"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "탭 및 도구 모음"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "보기 및 편집"

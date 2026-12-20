@@ -13,9 +13,8 @@ msgstr "\n[Процес завершено з кодом %d]"
 msgid " (%d cores)"
 msgstr "(%d ядер)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "байтів"
+#~ msgid " bytes"
+#~ msgstr "байтів"
 
 #~ msgid " ms"
 #~ msgstr " мс"
@@ -19113,3 +19112,19 @@ msgstr[1] "Перемістити об'єкти: %d"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "Перемістити «%s»"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Додатково"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Пошук у налаштуваннях"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Вкладки й панелі інструментів"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Перегляд і редагування"

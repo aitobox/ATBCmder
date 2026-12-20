@@ -13,9 +13,8 @@ msgstr "\n[プロセスはコード %d で終了しました]"
 msgid " (%d cores)"
 msgstr "(%d コア)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "バイト"
+#~ msgid " bytes"
+#~ msgstr "バイト"
 
 #~ msgid " ms"
 #~ msgstr " ミリ秒"
@@ -18660,3 +18659,19 @@ msgstr[1] "%d 項目を移動"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "「%s」を移動"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "詳細"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "設定を検索"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "タブとツールバー"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "表示と編集"

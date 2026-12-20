@@ -12,8 +12,8 @@ msgstr "\n[تم الخروج من العملية بالكود %d]"
 msgid " (%d cores)"
 msgstr "(%d مركز)"
 
-msgid " bytes"
-msgstr "بايت"
+#~ msgid " bytes"
+#~ msgstr "بايت"
 
 #~ msgid " ms"
 #~ msgstr " م ث"
@@ -16357,3 +16357,19 @@ msgstr[1] "نقل %d عناصر"
 #: src/atbcmder/ui/copy_dialog.py:406
 msgid "Move “%s”"
 msgstr "نقل «%s»"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "متقدم"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "البحث في الإعدادات"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "علامات التبويب وأشرطة الأدوات"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "العرض والتحرير"

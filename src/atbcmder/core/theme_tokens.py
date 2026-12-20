@@ -88,6 +88,8 @@ class ThemeTokens:
     header: str
     file_current: str
     file_current_text: str
+    file_inactive: str
+    file_inactive_text: str
 
 
 def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeTokens:
@@ -131,6 +133,8 @@ def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeToke
     marked = "#20354C" if dark else "#E5EEF8"
     inactive = "#38383E" if dark else "#E8E8ED"
     file_current, file_current_text = selection, selection_text
+    # Inactive-panel cursor rows stay neutral grey so they never read as the active (blue) row.
+    file_inactive = "#3A3A3E" if dark else "#E3E3E6"
     if stylish:
         border = "#7489A4" if dark else "#7C8EA6"
         separator = "#3D4B60" if dark else "#D0DCEB"
@@ -153,4 +157,5 @@ def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeToke
         warning=ensure_contrast("#FF9F0A" if dark else "#B25000", surface),
         disabled_text="#85858B" if dark else "#797980",
         header=header, file_current=file_current, file_current_text=file_current_text,
+        file_inactive=file_inactive, file_inactive_text=ensure_contrast(text, file_inactive, minimum),
     )

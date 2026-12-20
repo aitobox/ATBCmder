@@ -136,7 +136,7 @@ QTableView, QTableWidget, QTreeView, QListView {{ background: {t.surface}; color
 QListWidget, QGroupBox QListWidget, QGroupBox QTableView, QGroupBox QTableWidget {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; }}
 QListWidget:disabled, QGroupBox QListWidget:disabled, QGroupBox QTableView:disabled, QGroupBox QTableWidget:disabled {{ color: {t.disabled_text}; background: {t.window}; border: 1px solid {t.border}; }}
 QTableView::item, QTableWidget::item {{ border: none; padding: 2px 4px; }}
-QHeaderView::section {{ background: {t.header}; color: {t.secondary}; border: none; border-bottom: 1px solid {t.separator}; padding: 5px 8px; min-height: 20px; font-size: {control}pt; }}
+QHeaderView::section {{ background: {t.header}; color: {t.secondary}; border: none; border-bottom: 1px solid {t.separator}; padding: 5px 4px; min-height: 20px; font-size: {control}pt; }}
 QHeaderView::section:hover {{ background: {t.hover}; color: {t.text}; }}
 QListWidget#optionsCategoryList {{ background: transparent; border: none; padding: 4px; font-size: {control}pt; }}
 QListWidget#optionsCategoryList::item {{ padding: 6px 10px; min-height: 24px; border-radius: 6px; }}

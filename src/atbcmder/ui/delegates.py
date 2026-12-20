@@ -460,7 +460,7 @@ class MacFileItemDelegate(RenameDelegate):
         painter.save()
         painter.fillRect(cell_rect, bg_color)
         if row.outline:
-            painter.setPen(QPen(_qcolor(row.outline), 2 if state.drop_target else 1))
+            painter.setPen(QPen(_qcolor(row.outline), row.outline_width))
             outline_rect = cell_rect.adjusted(0, 1, 0, -1)
             painter.drawLine(outline_rect.topLeft(), outline_rect.topRight())
             painter.drawLine(outline_rect.bottomLeft(), outline_rect.bottomRight())

@@ -66,6 +66,7 @@ class FeedbackBanner(QLabel):
         )
 
     def show_message(self, message: str, timeout_ms: int) -> None:
+        self._apply_style()  # The banner is reused; pick up any appearance change since.
         self.setText(message)
         self.setAccessibleName(message)
         self._reposition()

@@ -40,6 +40,26 @@ def test_banner_is_reused(qtbot):
     assert dlg.findChild(FeedbackBanner).text() == "two"
 
 
+def test_reused_banner_follows_appearance_change(qtbot):
+    from atbcmder.core.theme_manager import ThemeManager
+
+    tm = ThemeManager.instance()
+    dlg = QDialog()
+    qtbot.addWidget(dlg)
+    dlg.show()
+    try:
+        tm.apply("light")
+        notify_in_window(dlg, "one")
+        light_surface = tm.tokens().surface
+        assert light_surface in dlg.findChild(FeedbackBanner).styleSheet()
+        tm.apply("dark")
+        notify_in_window(dlg, "two")
+        assert tm.tokens().surface in dlg.findChild(FeedbackBanner).styleSheet()
+        assert light_surface not in dlg.findChild(FeedbackBanner).styleSheet()
+    finally:
+        tm.apply("stylish")
+
+
 def test_main_window_style_status_bar(qtbot):
     win = QMainWindow()
     qtbot.addWidget(win)

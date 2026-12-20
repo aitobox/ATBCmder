@@ -28,6 +28,7 @@ from .delegates import (
     MacFileItemDelegate,
     ColorTagDelegate,
     safe_hide_tooltip,
+    strip_seconds_format,
 )
 from .main_window_support import _safe_delete_later
 from .resize_interaction import DividerHeaderView, HeaderResizeCursorController
@@ -217,6 +218,9 @@ class FileTableView(QTableView):
         self._header_mouse_pressed = False
         self._simulating_user_drag = False
         self._moving_sections = False
+        # Columns hidden only because the panel is too narrow (#450). They are
+        # never written to config and return as soon as there is room again.
+        self._auto_hidden: set[int] = set()
 
         # Configure visual behavior
         self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -445,6 +449,7 @@ class FileTableView(QTableView):
     def set_brief_view(self, enabled: bool) -> None:
         self._brief_view = enabled
         self._user_resized_cols = False
+        self._auto_hidden.clear()
         self._invalidate_natural_widths_cache()
         # Brief view hides the secondary columns (ext, size, modified,
         # permissions, owner); leaving it restores the user's column layout.
@@ -467,6 +472,7 @@ class FileTableView(QTableView):
         if self._brief_view:
             return
         self._user_resized_cols = False
+        self._auto_hidden.clear()
         self._invalidate_natural_widths_cache()
         order, visible = load_column_config(self._cfg)
         header = self.horizontalHeader()
@@ -619,9 +625,12 @@ class FileTableView(QTableView):
             or self._cfg.get("view", "date_format", default="%Y-%m-%d %H:%M")
         )
 
-    def _date_column_width(self, fm: QFontMetrics | None = None) -> int:
+    def _date_column_width(self, fm: QFontMetrics | None = None, *, drop_seconds: bool = False) -> int:
         """Width that fits a timestamp in the configured date format at the current font."""
         fmt = self._configured_date_format()
+        if drop_seconds:
+            fmt = strip_seconds_format(fmt)
+            fm = fm or QFontMetrics(self.font())
         if fm is None:
             cache_key = (self.font().key(), fmt)
             if self._date_width_cache is not None and self._date_width_cache[0] == cache_key:
@@ -648,7 +657,9 @@ class FileTableView(QTableView):
 
         color_tag_col = COL_IDX.get("color_tag", 7)
         date_col = COL_IDX.get("modified", 3)
+        size_col = COL_IDX.get("size", 2)
         date_floor = self._date_column_width()
+        fm = QFontMetrics(self.font())
         floors: dict[int, int] = {}
         for col, w in widths.items():
             if col == 0:
@@ -658,9 +669,14 @@ class FileTableView(QTableView):
             elif col == date_col:
                 # A clipped timestamp is useless; let the Name column give way first.
                 floor = min(w, date_floor)
+            elif col == size_col:
+                floor = min(w, max(48, self._size_floor(fm)))
             else:
                 floor = min(w, 48)
             floors[col] = max(1, min(w, floor))
+        if sum(floors.values()) > vp_w and date_col in floors:
+            # Seconds go before the rest of the timestamp is cut (#450).
+            floors[date_col] = max(1, min(widths[date_col], self._date_column_width(fm, drop_seconds=True)))
 
         floor_sum = sum(floors.values())
         if floor_sum > vp_w and date_col in widths:
@@ -713,7 +729,8 @@ class FileTableView(QTableView):
     def _natural_widths_key(self, model, mode: str) -> tuple:
         padding = float(self._cfg.get("view", "auto_fit_padding", default=1.0))
         visible_cols = tuple(
-            col for col in range(model.columnCount()) if not self.isColumnHidden(col)
+            col for col in range(model.columnCount())
+            if not self.isColumnHidden(col) or col in self._auto_hidden
         )
         return (
             id(model),
@@ -739,7 +756,7 @@ class FileTableView(QTableView):
         ]
         desired_widths: dict[int, int] = {}
         for col in range(model.columnCount()):
-            if self.isColumnHidden(col):
+            if self.isColumnHidden(col) and col not in self._auto_hidden:
                 continue
             widths = []
             for row in rows:
@@ -807,17 +824,75 @@ class FileTableView(QTableView):
             self._natural_widths_cache_key = cache_key
 
         vp_w = self.viewport().width()
+        hide: set[int] = set()
         if mode == "average" and self.isVisible() and vp_w > 0:
-            desired_widths = self._clamp_columns_to_viewport(desired_widths, vp_w)
+            hide = self._columns_to_auto_hide(desired_widths, vp_w)
+            shown = {col: w for col, w in desired_widths.items() if col not in hide}
+            desired_widths = self._clamp_columns_to_viewport(shown, vp_w)
             self._last_fitted_vp_width = vp_w
+        else:
+            desired_widths = {col: w for col, w in desired_widths.items() if col not in self._auto_hidden}
+            hide = set(self._auto_hidden)
 
         self._auto_fitting = True
         try:
+            self._apply_auto_hidden(hide)
             for col, w in desired_widths.items():
                 if self.columnWidth(col) != w:
                     self.setColumnWidth(col, w)
         finally:
             self._auto_fitting = False
+
+    # Secondary columns give way in this order when a panel runs out of width (#450).
+    _AUTO_HIDE_ORDER = ("owner", "permissions", "ext")
+    #: Name keeps room for about this many characters before columns are hidden.
+    _NAME_MIN_CHARS = 24
+
+    def _name_floor(self, fm: QFontMetrics) -> int:
+        # Mark slot, icon and cell padding come on top of the text itself.
+        return fm.averageCharWidth() * self._NAME_MIN_CHARS + 50
+
+    def _size_floor(self, fm: QFontMetrics) -> int:
+        return fm.horizontalAdvance("999.9 MB") + 24
+
+    def _readable_floor(self, col: int, width: int, fm: QFontMetrics) -> int:
+        """Width a column needs to stay readable, never more than it asks for."""
+        if col == COL_IDX.get("name", 0):
+            return min(width, self._name_floor(fm))
+        if col == COL_IDX.get("size", 2):
+            return min(width, self._size_floor(fm))
+        if col == COL_IDX.get("modified", 3):
+            # Seconds are dropped before a timestamp is cut (see the delegate).
+            return min(width, self._date_column_width(fm, drop_seconds=True))
+        if col == COL_IDX.get("color_tag", 7):
+            return min(width, 32)
+        return min(width, 48)
+
+    def _columns_to_auto_hide(self, widths: dict[int, int], vp_w: int) -> set[int]:
+        """Pick the secondary columns to hide so Name, Size and Date stay readable."""
+        fm = QFontMetrics(self.font())
+        floors = {col: self._readable_floor(col, w, fm) for col, w in widths.items()}
+        hide: set[int] = set()
+        for key in self._AUTO_HIDE_ORDER:
+            if sum(f for c, f in floors.items() if c not in hide) <= vp_w:
+                break
+            col = COL_IDX.get(key)
+            if col is not None and col in widths:
+                hide.add(col)
+        return hide
+
+    def _apply_auto_hidden(self, hide: set[int]) -> None:
+        """Hide or restore auto-hidden columns without touching saved visibility."""
+        for col in self._auto_hidden - hide:
+            self.setColumnHidden(col, False)
+        for col in hide - self._auto_hidden:
+            if not self.isColumnHidden(col):
+                self.setColumnHidden(col, True)
+        self._auto_hidden = set(hide)
+
+    def auto_hidden_columns(self) -> set[int]:
+        """Columns currently hidden only because the panel is narrow."""
+        return set(self._auto_hidden)
 
     def _restore_fixed_widths(self):
         """Restore manually-set column widths from config, falling back to defaults."""

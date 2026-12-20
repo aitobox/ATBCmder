@@ -4943,11 +4943,11 @@ msgstr "Ha fallat l'exportació"
 msgid "Export Report..."
 msgstr "Exporta l'informe..."
 
-msgid "Export Succeeded"
-msgstr "Exportació correcta"
+#~ msgid "Export Succeeded"
+#~ msgstr "Exportació correcta"
 
-msgid "Export Successful"
-msgstr "Exportació correcta"
+#~ msgid "Export Successful"
+#~ msgstr "Exportació correcta"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7227,9 +7227,8 @@ msgstr "Gestionar les connexions de xarxa"
 msgid "Manual Brush"
 msgstr "Raspall manual"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Connecta una unitat de xarxa"
+#~ msgid "Map Network Drive"
+#~ msgstr "Connecta una unitat de xarxa"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7665,9 +7664,8 @@ msgstr "S’està movent a la paperera..."
 msgid "Multi-&Rename Tool"
 msgstr "&Reanomenat múltiple"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Renom múltiple"
+#~ msgid "Multi-Rename"
+#~ msgstr "Renom múltiple"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7985,8 +7983,8 @@ msgstr "No s'ha carregat cap tipus de lletra"
 msgid "No Matches"
 msgstr "Cap coincidència"
 
-msgid "No Remnants"
-msgstr "Sense fitxers residuals"
+#~ msgid "No Remnants"
+#~ msgstr "Sense fitxers residuals"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8178,9 +8176,8 @@ msgstr "Normal (desinflat)"
 msgid "Not Authorized"
 msgstr "No autoritzat"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "No disponible"
+#~ msgid "Not Available"
+#~ msgstr "No disponible"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8198,14 +8195,14 @@ msgstr "No implementat"
 msgid "Notebook file is empty or missing."
 msgstr "L'arxiu del bloc de notes està buit o falta."
 
-msgid "Nothing to Export"
-msgstr "Res a exportar"
+#~ msgid "Nothing to Export"
+#~ msgstr "Res a exportar"
 
-msgid "Nothing to Synchronize"
-msgstr "Res a sincronitzar"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Res a sincronitzar"
 
-msgid "Notice"
-msgstr "Avís"
+#~ msgid "Notice"
+#~ msgstr "Avís"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8237,9 +8234,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "D'acord"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Espai Ocupat"
+#~ msgid "Occupied Space"
+#~ msgstr "Espai Ocupat"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10364,10 +10360,8 @@ msgstr "Desa la selecció al fitxer"
 msgid "SaveTabs"
 msgstr "Desa totes les pestanyes"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Desat"
+#~ msgid "Saved"
+#~ msgstr "Desat"
 
 msgid "Saved %0.1f%%"
 msgstr "Estalviat %0.1f%%"
@@ -10476,9 +10470,8 @@ msgstr "Cerca (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Cerca (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Configuració de cerca"
+#~ msgid "Search Configuration"
+#~ msgstr "Configuració de cerca"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -12284,11 +12277,8 @@ msgstr "Assumpte:"
 msgid "Subtitles Off"
 msgstr "Subtítols desactivats"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Èxit"
+#~ msgid "Success"
+#~ msgstr "Èxit"
 
 msgid "Successfully authorized account: %s"
 msgstr "Compte autoritzat correctament: %s"
@@ -12429,8 +12419,8 @@ msgstr "Sincronitza la llista de directoris"
 msgid "SyncWithExternal"
 msgstr "Sincronitza amb l'eina externa"
 
-msgid "Synchronization Completed"
-msgstr "Sincronització completada"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Sincronització completada"
 
 msgid "Synchronization Results"
 msgstr "Resultats de sincronització"
@@ -13226,13 +13216,11 @@ msgstr "Vista d'arbre (substituïu)"
 msgid "Tree View (Split)"
 msgstr "Vista d'arbre (dividit)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Colors del menú de vista d'arbre"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Colors del menú de vista d'arbre"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Menús de vista d'arbre"
+#~ msgid "Tree View Menus"
+#~ msgstr "Menús de vista d'arbre"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18724,10 +18712,8 @@ msgstr "Exporta el quadern com a script de Python (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Exporta el quadern com a document HTML autònom (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Exportat"
+#~ msgid "Exported"
+#~ msgstr "Exportat"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

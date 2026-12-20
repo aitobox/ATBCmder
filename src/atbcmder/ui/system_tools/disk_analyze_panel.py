@@ -52,6 +52,7 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
 from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
 from atbcmder.core.theme_metrics import insets, space
+from ..in_window_feedback import notify_in_window
 
 logger = logging.getLogger(__name__)
 _INVALID_INDEX = QModelIndex()
@@ -681,11 +682,7 @@ class DiskAnalyzePanel(QDialog):
                 self.export_to_csv(file_path)
             else:
                 self.export_to_txt(file_path)
-            QMessageBox.information(
-                self,
-                tr("Export Successful"),
-                tr("Disk analysis report saved to:\n%1").replace("%1", file_path),
-            )
+            notify_in_window(self, tr("Disk analysis report saved to:\n%1").replace("%1", file_path))
         except Exception as exc:
             logger.error("Failed to export report: %s", exc)
             QMessageBox.warning(
@@ -864,7 +861,7 @@ class DiskAnalyzePanel(QDialog):
         """Move selected item to Trash after confirmation."""
         target = self.get_selected_path()
         if not target:
-            QMessageBox.information(self, tr("Notice"), tr("Please select an item to move to Trash."))
+            notify_in_window(self, tr("Please select an item to move to Trash."))
             return
 
         if not os.path.lexists(target):

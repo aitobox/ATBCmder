@@ -21,6 +21,7 @@ from ..core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.core.archive_drivers import get_driver, is_7z_supported, is_rar_pack_supported
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.utils.qt_utils import retire_cancelled_thread
+from .in_window_feedback import notify_in_window
 
 # How long Stop/Close may block the GUI thread before a cancelled worker is
 # left to finish on its own (issue #231).
@@ -1151,7 +1152,7 @@ class ArchiveDialog(QDialog):
 
         if success:
             self.progress_bar.setValue(100)
-            QMessageBox.information(self, tr("Success"), message)
+            notify_in_window(self.parentWidget() or self, message)
             self.progress_bar.setVisible(False)
             self.accept()
         else:

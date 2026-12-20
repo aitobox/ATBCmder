@@ -144,7 +144,7 @@ def test_remove_irrelevant_reports_a_clean_hotlist(main_win: MainWindow, tmp_pat
 
     HotlistConfig().set("hotlist", "items", [{"name": "here", "path": str(tmp_path)}])
     with (
-        patch("atbcmder.ui.main_window_navigation.QMessageBox.information") as info,
+        patch("atbcmder.ui.main_window_navigation.notify_in_window") as info,
         patch("atbcmder.ui.main_window_navigation.QMessageBox.question") as question,
     ):
         main_win.command_registry.execute("cm_OptionsDirectoryHotlist_RemoveIrrelevant")

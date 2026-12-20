@@ -4600,11 +4600,11 @@ msgstr "匯出失敗"
 msgid "Export Report..."
 msgstr "匯出報告..."
 
-msgid "Export Succeeded"
-msgstr "匯出成功"
+#~ msgid "Export Succeeded"
+#~ msgstr "匯出成功"
 
-msgid "Export Successful"
-msgstr "匯出成功"
+#~ msgid "Export Successful"
+#~ msgstr "匯出成功"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -6787,9 +6787,8 @@ msgstr "管理網路連線"
 msgid "Manual Brush"
 msgstr "畫筆消除"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "映射網路磁碟機"
+#~ msgid "Map Network Drive"
+#~ msgstr "映射網路磁碟機"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7190,9 +7189,8 @@ msgstr "正在移至垃圾桶..."
 msgid "Multi-&Rename Tool"
 msgstr "批次重新命名工具(&R)"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "批次重新命名"
+#~ msgid "Multi-Rename"
+#~ msgstr "批次重新命名"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7492,8 +7490,8 @@ msgstr "未載入字型"
 msgid "No Matches"
 msgstr "沒有符合項"
 
-msgid "No Remnants"
-msgstr "無殘留檔案"
+#~ msgid "No Remnants"
+#~ msgstr "無殘留檔案"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -7679,9 +7677,8 @@ msgstr "標準 (Deflate)"
 msgid "Not Authorized"
 msgstr "未授權"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "不可用"
+#~ msgid "Not Available"
+#~ msgstr "不可用"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -7699,14 +7696,14 @@ msgstr "未實施"
 msgid "Notebook file is empty or missing."
 msgstr "筆記本檔案為空或遺失。"
 
-msgid "Nothing to Export"
-msgstr "沒有可匯出的內容"
+#~ msgid "Nothing to Export"
+#~ msgstr "沒有可匯出的內容"
 
-msgid "Nothing to Synchronize"
-msgstr "兩邊無差異，無需同步"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "兩邊無差異，無需同步"
 
-msgid "Notice"
-msgstr "提示"
+#~ msgid "Notice"
+#~ msgstr "提示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -7733,9 +7730,8 @@ msgstr "OAuth："
 msgid "OK"
 msgstr "確定"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "已用空間"
+#~ msgid "Occupied Space"
+#~ msgstr "已用空間"
 
 #: src/atbcmder/ui/properties_dlg.py:75 src/atbcmder/ui/properties_dlg.py:224
 #: src/atbcmder/ui/quick_view_panel.py:114
@@ -9676,10 +9672,8 @@ msgstr "儲存選擇到檔案"
 msgid "SaveTabs"
 msgstr "儲存所有分頁"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "已儲存"
+#~ msgid "Saved"
+#~ msgstr "已儲存"
 
 msgid "Saved %0.1f%%"
 msgstr "已儲存%0.1f%%"
@@ -9780,9 +9774,8 @@ msgstr "搜尋 (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "搜尋 (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "搜尋設定"
+#~ msgid "Search Configuration"
+#~ msgstr "搜尋設定"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11466,11 +11459,8 @@ msgstr "主題:"
 msgid "Subtitles Off"
 msgstr "關閉字幕"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "成功"
+#~ msgid "Success"
+#~ msgstr "成功"
 
 msgid "Successfully authorized account: %s"
 msgstr "成功授權帳號：%s"
@@ -11606,8 +11596,8 @@ msgstr "同步目錄清單"
 msgid "SyncWithExternal"
 msgstr "與外部工具同步"
 
-msgid "Synchronization Completed"
-msgstr "同步完成"
+#~ msgid "Synchronization Completed"
+#~ msgstr "同步完成"
 
 msgid "Synchronization Results"
 msgstr "同步結果"
@@ -12382,13 +12372,11 @@ msgstr "樹狀檢視 (替換)"
 msgid "Tree View (Split)"
 msgstr "樹狀檢視 (分割)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "樹狀檢視選單顏色"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "樹狀檢視選單顏色"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "樹狀檢視選單"
+#~ msgid "Tree View Menus"
+#~ msgstr "樹狀檢視選單"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -17390,10 +17378,8 @@ msgstr "將 Notebook 匯出為 Python 指令碼 (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "將 Notebook 匯出為獨立 HTML 文件 (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "匯出成功"
+#~ msgid "Exported"
+#~ msgstr "匯出成功"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

@@ -9,7 +9,6 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
-    QMessageBox,
     QMenu,
     QSpinBox,
     QToolButton,
@@ -23,6 +22,7 @@ from atbcmder.core.operation_log import actual_log_path
 from atbcmder.ui.icons import get_symbol_icon
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.ui.universal_viewer import UniversalViewerDialog
+from ..in_window_feedback import notify_in_window
 
 
 class LogPage(BaseOptionsPage):
@@ -212,11 +212,7 @@ class LogPage(BaseOptionsPage):
             dlg = UniversalViewerDialog(str(path), self)
             dlg.show()
         else:
-            QMessageBox.information(
-                self,
-                tr("Log File"),
-                tr("Log file does not exist yet."),
-            )
+            notify_in_window(self, tr("Log file does not exist yet."))
 
     def load_settings(self) -> None:
         cfg = Config()

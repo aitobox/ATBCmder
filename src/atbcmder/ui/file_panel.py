@@ -1104,6 +1104,9 @@ class FilePanel(QWidget):
         """
         self.status_notify_label.setText(msg)
         self.status_notify_label.show()
+        # Read results to VoiceOver too, since they no longer arrive in an alert (#455).
+        from .in_window_feedback import announce
+        announce(self.status_notify_label, msg)
 
         # Create the restore timer lazily so we don't add overhead at init time.
         if not hasattr(self, "_status_restore_timer"):

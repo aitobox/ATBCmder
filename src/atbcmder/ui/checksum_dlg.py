@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.utils.qt_utils import retire_cancelled_thread
+from .in_window_feedback import notify_in_window
 
 _STOP_WAIT_MS = 250
 
@@ -404,7 +405,7 @@ class ChecksumDialog(QDialog):
             try:
                 with open(filepath, "w", encoding="utf-8") as f:
                     f.write(self.output_log.toPlainText())
-                QMessageBox.information(self, tr("Success"), tr("Checksum file saved successfully."))
+                notify_in_window(self, tr("Checksum file saved successfully."))
             except OSError as e:
                 QMessageBox.critical(self, tr("Error Saving File"), str(e))
 

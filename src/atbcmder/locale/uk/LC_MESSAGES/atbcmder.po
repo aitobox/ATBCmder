@@ -4899,11 +4899,11 @@ msgstr "Помилка експорту"
 msgid "Export Report..."
 msgstr "Експорт звіту..."
 
-msgid "Export Succeeded"
-msgstr "Експорт виконано"
+#~ msgid "Export Succeeded"
+#~ msgstr "Експорт виконано"
 
-msgid "Export Successful"
-msgstr "Експорт успішно"
+#~ msgid "Export Successful"
+#~ msgstr "Експорт успішно"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7178,9 +7178,8 @@ msgstr "Керування мережевими підключеннями"
 msgid "Manual Brush"
 msgstr "Ручна щітка"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Підключити мережевий диск"
+#~ msgid "Map Network Drive"
+#~ msgstr "Підключити мережевий диск"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7613,9 +7612,8 @@ msgstr "Переміщення до кошика..."
 msgid "Multi-&Rename Tool"
 msgstr "&Мультиперейменування"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Багаторазове перейменування"
+#~ msgid "Multi-Rename"
+#~ msgstr "Багаторазове перейменування"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7931,8 +7929,8 @@ msgstr "Шрифт не завантажено"
 msgid "No Matches"
 msgstr "Немає збігів"
 
-msgid "No Remnants"
-msgstr "Немає залишкових файлів"
+#~ msgid "No Remnants"
+#~ msgstr "Немає залишкових файлів"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8123,9 +8121,8 @@ msgstr "Нормальний (знижений)"
 msgid "Not Authorized"
 msgstr "Не авторизовано"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Не доступний"
+#~ msgid "Not Available"
+#~ msgstr "Не доступний"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8143,14 +8140,14 @@ msgstr "Не реалізовано"
 msgid "Notebook file is empty or missing."
 msgstr "Файл блокнота порожній або відсутній."
 
-msgid "Nothing to Export"
-msgstr "Нічого для експорту"
+#~ msgid "Nothing to Export"
+#~ msgstr "Нічого для експорту"
 
-msgid "Nothing to Synchronize"
-msgstr "Немає нічого для синхронізації"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Немає нічого для синхронізації"
 
-msgid "Notice"
-msgstr "Повідомлення"
+#~ msgid "Notice"
+#~ msgstr "Повідомлення"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8182,9 +8179,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Окупований простір"
+#~ msgid "Occupied Space"
+#~ msgstr "Окупований простір"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10293,10 +10289,8 @@ msgstr "Зберегти виділення у файл"
 msgid "SaveTabs"
 msgstr "Зберегти всі вкладки"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Збережено"
+#~ msgid "Saved"
+#~ msgstr "Збережено"
 
 msgid "Saved %0.1f%%"
 msgstr "Збережено %0.1f%%"
@@ -10402,9 +10396,8 @@ msgstr "Пошук (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Пошук (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Налаштування пошуку"
+#~ msgid "Search Configuration"
+#~ msgstr "Налаштування пошуку"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -12203,11 +12196,8 @@ msgstr "Тема:"
 msgid "Subtitles Off"
 msgstr "Субтитри вимкнено"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Успіх"
+#~ msgid "Success"
+#~ msgstr "Успіх"
 
 msgid "Successfully authorized account: %s"
 msgstr "Успішно авторизовано обліковий запис: %s"
@@ -12348,8 +12338,8 @@ msgstr "Синхронізувати список каталогів"
 msgid "SyncWithExternal"
 msgstr "Синхронізувати із зовнішнім інструментом"
 
-msgid "Synchronization Completed"
-msgstr "Синхронізацію завершено"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Синхронізацію завершено"
 
 msgid "Synchronization Results"
 msgstr "Результати синхронізації"
@@ -13131,13 +13121,11 @@ msgstr "Перегляд дерева (замінити)"
 msgid "Tree View (Split)"
 msgstr "Перегляд дерева (розділений)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Кольори деревовидного меню"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Кольори деревовидного меню"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Меню дерева папок"
+#~ msgid "Tree View Menus"
+#~ msgstr "Меню дерева папок"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18611,10 +18599,8 @@ msgstr "Експортувати записник як скрипт Python (.py)
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Експортувати записник як автономний документ HTML (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Експортовано"
+#~ msgid "Exported"
+#~ msgstr "Експортовано"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

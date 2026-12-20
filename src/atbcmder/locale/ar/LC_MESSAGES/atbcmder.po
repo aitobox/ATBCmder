@@ -4042,11 +4042,11 @@ msgstr "فشل التصدير"
 msgid "Export Report..."
 msgstr "تصدير التقرير..."
 
-msgid "Export Succeeded"
-msgstr "نجح التصدير"
+#~ msgid "Export Succeeded"
+#~ msgstr "نجح التصدير"
 
-msgid "Export Successful"
-msgstr "تم التصدير بنجاح"
+#~ msgid "Export Successful"
+#~ msgstr "تم التصدير بنجاح"
 
 msgid "Export configuration to file"
 msgstr "تصدير التكوين إلى ملف"
@@ -5857,8 +5857,8 @@ msgstr "إدارة اتصالات الشبكة"
 msgid "Manual Brush"
 msgstr "فرشاة يدوية"
 
-msgid "Map Network Drive"
-msgstr "خريطة محرك الشبكة"
+#~ msgid "Map Network Drive"
+#~ msgstr "خريطة محرك الشبكة"
 
 msgid "Mark"
 msgstr "تحديد"
@@ -6200,8 +6200,8 @@ msgstr "جارٍ النقل إلى سلة المهملات..."
 msgid "Multi-&Rename Tool"
 msgstr "&أداة متعددة وإعادة التسمية"
 
-msgid "Multi-Rename"
-msgstr "إعادة تسمية متعددة"
+#~ msgid "Multi-Rename"
+#~ msgstr "إعادة تسمية متعددة"
 
 msgid "Multi-Rename Group"
 msgstr "مجموعة إعادة تسمية متعددة"
@@ -6442,8 +6442,8 @@ msgstr "لم يتم تحميل الخط"
 msgid "No Matches"
 msgstr "لا توجد تطابقات"
 
-msgid "No Remnants"
-msgstr "لا توجد ملفات متبقية"
+#~ msgid "No Remnants"
+#~ msgstr "لا توجد ملفات متبقية"
 
 msgid "No Semantic Command history"
 msgstr "لا يوجد تاريخ الأوامر الدلالية"
@@ -6606,8 +6606,8 @@ msgstr "عادي (مفرغ)"
 msgid "Not Authorized"
 msgstr "غير مصرح به"
 
-msgid "Not Available"
-msgstr "غير متوفر"
+#~ msgid "Not Available"
+#~ msgstr "غير متوفر"
 
 msgid "Not a directory: %s"
 msgstr "ليس دليلاً: %s"
@@ -6627,14 +6627,14 @@ msgstr "لم يتم تنفيذه"
 msgid "Notebook file is empty or missing."
 msgstr "ملف دفتر الملاحظات فارغ أو مفقود."
 
-msgid "Nothing to Export"
-msgstr "لا شيء للتصدير"
+#~ msgid "Nothing to Export"
+#~ msgstr "لا شيء للتصدير"
 
-msgid "Nothing to Synchronize"
-msgstr "لا شيء للمزامنة"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "لا شيء للمزامنة"
 
-msgid "Notice"
-msgstr "ملاحظة"
+#~ msgid "Notice"
+#~ msgstr "ملاحظة"
 
 msgid "Numlock"
 msgstr "نوملوك"
@@ -6660,8 +6660,8 @@ msgstr "مصادقة:"
 msgid "OK"
 msgstr "حسنًا"
 
-msgid "Occupied Space"
-msgstr "المساحة المحتلة"
+#~ msgid "Occupied Space"
+#~ msgstr "المساحة المحتلة"
 
 msgid "Octal Mode:"
 msgstr "الوضع الثماني:"
@@ -8343,8 +8343,8 @@ msgstr "حفظ التحديد إلى ملف"
 msgid "SaveTabs"
 msgstr "حفظ كافة علامات التبويب"
 
-msgid "Saved"
-msgstr "تم الحفظ"
+#~ msgid "Saved"
+#~ msgstr "تم الحفظ"
 
 msgid "Saved %0.1f%%"
 msgstr "تم حفظ %0.1f%%"
@@ -8441,8 +8441,8 @@ msgstr "بحث (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "بحث (⌘F)"
 
-msgid "Search Configuration"
-msgstr "تكوين البحث"
+#~ msgid "Search Configuration"
+#~ msgstr "تكوين البحث"
 
 msgid "Search Document (Ctrl+F)"
 msgstr "البحث في المستند (Ctrl+F)"
@@ -9857,8 +9857,8 @@ msgstr "الموضوع:"
 msgid "Subtitles Off"
 msgstr "ترجمات معطلة"
 
-msgid "Success"
-msgstr "النجاح"
+#~ msgid "Success"
+#~ msgstr "النجاح"
 
 msgid "Successfully authorized account: %s"
 msgstr "تم اعتماد الحساب بنجاح: %s"
@@ -9978,8 +9978,8 @@ msgstr "مزامنة قائمة الدليل"
 msgid "SyncWithExternal"
 msgstr "تزامن مع أداة خارجية"
 
-msgid "Synchronization Completed"
-msgstr "اكتملت المزامنة"
+#~ msgid "Synchronization Completed"
+#~ msgstr "اكتملت المزامنة"
 
 msgid "Synchronization Results"
 msgstr "نتائج المزامنة"
@@ -10618,11 +10618,11 @@ msgstr "عرض الشجرة (استبدال)"
 msgid "Tree View (Split)"
 msgstr "عرض الشجرة (سبليت)"
 
-msgid "Tree View Menu Colors"
-msgstr "ألوان قائمة عرض الشجرة"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "ألوان قائمة عرض الشجرة"
 
-msgid "Tree View Menus"
-msgstr "قوائم عرض الشجرة"
+#~ msgid "Tree View Menus"
+#~ msgstr "قوائم عرض الشجرة"
 
 msgid "Tree View Mode"
 msgstr "وضع عرض الشجرة"
@@ -15847,10 +15847,8 @@ msgstr "تصدير Notebook كنص برمجي Python (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "تصدير Notebook كمستند HTML مستقل (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "تم التصدير"
+#~ msgid "Exported"
+#~ msgstr "تم التصدير"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

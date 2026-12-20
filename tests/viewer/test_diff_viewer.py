@@ -203,7 +203,7 @@ class TestCompareContentsCommand:
         from unittest.mock import patch
         with patch.object(main_win, "_get_panel_selected_files", return_value=[]), \
              patch.object(main_win, "_get_panel_cursor_file", return_value=None), \
-             patch("PySide6.QtWidgets.QMessageBox.information") as mock_info, \
+             patch("atbcmder.ui.main_window.notify_in_window") as mock_info, \
              patch("atbcmder.ui.main_window.DiffViewerDialog") as mock_dlg:
             main_win.cmd_CompareContents()
             mock_info.assert_called_once()

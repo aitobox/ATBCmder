@@ -4997,11 +4997,11 @@ msgstr "Export fehlgeschlagen"
 msgid "Export Report..."
 msgstr "Bericht exportieren..."
 
-msgid "Export Succeeded"
-msgstr "Der Export war erfolgreich"
+#~ msgid "Export Succeeded"
+#~ msgstr "Der Export war erfolgreich"
 
-msgid "Export Successful"
-msgstr "Export erfolgreich"
+#~ msgid "Export Successful"
+#~ msgstr "Export erfolgreich"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7293,9 +7293,8 @@ msgstr "Netzwerkverbindungen verwalten"
 msgid "Manual Brush"
 msgstr "Manueller Pinsel"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Netzlaufwerk verbinden"
+#~ msgid "Map Network Drive"
+#~ msgstr "Netzlaufwerk verbinden"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7737,9 +7736,8 @@ msgstr "Wird in den Papierkorb verschoben..."
 msgid "Multi-&Rename Tool"
 msgstr "Meh&rfaches umbenennen"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Mehrfachumbenennung"
+#~ msgid "Multi-Rename"
+#~ msgstr "Mehrfachumbenennung"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -8063,8 +8061,8 @@ msgstr "Keine Schriftart geladen"
 msgid "No Matches"
 msgstr "Keine Übereinstimmungen"
 
-msgid "No Remnants"
-msgstr "Keine Restdateien"
+#~ msgid "No Remnants"
+#~ msgstr "Keine Restdateien"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8260,9 +8258,8 @@ msgstr "Normal (deflationiert)"
 msgid "Not Authorized"
 msgstr "Nicht autorisiert"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Nicht verfügbar"
+#~ msgid "Not Available"
+#~ msgstr "Nicht verfügbar"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8280,14 +8277,14 @@ msgstr "Nicht implementiert"
 msgid "Notebook file is empty or missing."
 msgstr "Die Notebook-Datei ist leer oder fehlt."
 
-msgid "Nothing to Export"
-msgstr "Nichts zum Exportieren"
+#~ msgid "Nothing to Export"
+#~ msgstr "Nichts zum Exportieren"
 
-msgid "Nothing to Synchronize"
-msgstr "Keine Unterschiede (keine Synchronisation nötig)"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Keine Unterschiede (keine Synchronisation nötig)"
 
-msgid "Notice"
-msgstr "Hinweis"
+#~ msgid "Notice"
+#~ msgstr "Hinweis"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8320,9 +8317,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Besetzter Raum"
+#~ msgid "Occupied Space"
+#~ msgstr "Besetzter Raum"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10469,10 +10465,8 @@ msgstr "Auswahl in Datei speichern"
 msgid "SaveTabs"
 msgstr "Alle Registerkarten speichern"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Gespeichert"
+#~ msgid "Saved"
+#~ msgstr "Gespeichert"
 
 msgid "Saved %0.1f%%"
 msgstr "Gespeichert %0.1f%%"
@@ -10579,9 +10573,8 @@ msgstr "Suchen (Strg+F)"
 msgid "Search (⌘F)"
 msgstr "Suchen (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Suchkonfiguration"
+#~ msgid "Search Configuration"
+#~ msgstr "Suchkonfiguration"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -12401,11 +12394,8 @@ msgstr "Betreff:"
 msgid "Subtitles Off"
 msgstr "Untertitel aus"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Erfolg"
+#~ msgid "Success"
+#~ msgstr "Erfolg"
 
 msgid "Successfully authorized account: %s"
 msgstr "Konto erfolgreich autorisiert: %s"
@@ -12546,8 +12536,8 @@ msgstr "Verzeichnisliste synchronisieren"
 msgid "SyncWithExternal"
 msgstr "Mit externem Tool synchronisieren"
 
-msgid "Synchronization Completed"
-msgstr "Synchronisierung abgeschlossen"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Synchronisierung abgeschlossen"
 
 msgid "Synchronization Results"
 msgstr "Synchronisierungsergebnisse"
@@ -13347,13 +13337,11 @@ msgstr "Baumansicht (Ersetzen)"
 msgid "Tree View (Split)"
 msgstr "Baumansicht (geteilt)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Farben der Baumansicht"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Farben der Baumansicht"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Baumansicht-Menüs"
+#~ msgid "Tree View Menus"
+#~ msgstr "Baumansicht-Menüs"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18770,10 +18758,8 @@ msgstr "Notebook als Python-Skript (.py) exportieren"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Notebook als eigenständiges HTML-Dokument (.html) exportieren"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Exportiert"
+#~ msgid "Exported"
+#~ msgstr "Exportiert"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

@@ -19,6 +19,7 @@ from ..core.theme_manager import ThemeManager
 from ..core.i18n import tr, safe_tr
 from ..core.operation_log import LogCategory, LogStatus, write_log
 from ..utils.path_utils import expand_path, expand_user, real_home
+from .in_window_feedback import notify_in_window
 
 if TYPE_CHECKING:
     from ..core.favorite_tabs import FavoriteTabSet
@@ -152,8 +153,7 @@ class NavigationMixin:
         items = list(cfg.get("hotlist", "items", default=[]))
         missing = find_missing_hotlist_items(items)
         if not missing:
-            QMessageBox.information(self, tr("Directory Hotlist"),
-                                    tr("Every Directory Hotlist entry points to an existing folder."))
+            notify_in_window(self, tr("Every Directory Hotlist entry points to an existing folder."))
             return
         shown = [f"{item.get('name') or item.get('path')}  ({item.get('path')})" for item in missing[:15]]
         if len(missing) > len(shown):
@@ -317,7 +317,7 @@ class NavigationMixin:
                 pass
         self._search_dialogs = alive_dialogs
         if not self._search_dialogs:
-            QMessageBox.information(self, tr("Active Searches"), tr("No active search dialogs."))
+            notify_in_window(self, tr("No active search dialogs."))
             return
         names = "\n".join(f"{i+1}. {d.windowTitle()}" for i, d in enumerate(self._search_dialogs))
         QMessageBox.information(self, tr("Active Searches"), tr("Active search dialogs:\n\n") + names)
@@ -388,7 +388,7 @@ class NavigationMixin:
         manager = FavoriteTabsManager()
         sets = manager.list_sets()
         if not sets:
-            QMessageBox.information(self, tr("Favorite Tabs"), tr("No saved tab sets found."))
+            notify_in_window(self, tr("No saved tab sets found."))
             return
 
         names = [s.name for s in sets]

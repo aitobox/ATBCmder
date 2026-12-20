@@ -4886,11 +4886,11 @@ msgstr "Export se nezdařil"
 msgid "Export Report..."
 msgstr "Exportovat zprávu..."
 
-msgid "Export Succeeded"
-msgstr "Export byl úspěšný"
+#~ msgid "Export Succeeded"
+#~ msgstr "Export byl úspěšný"
 
-msgid "Export Successful"
-msgstr "Export byl úspěšný"
+#~ msgid "Export Successful"
+#~ msgstr "Export byl úspěšný"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7159,9 +7159,8 @@ msgstr "Správa síťových připojení"
 msgid "Manual Brush"
 msgstr "Ruční kartáč"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Připojit síťovou jednotku"
+#~ msgid "Map Network Drive"
+#~ msgstr "Připojit síťovou jednotku"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7593,9 +7592,8 @@ msgstr "Přesouvání do koše..."
 msgid "Multi-&Rename Tool"
 msgstr "Nástroj pro h&romadné přejmenování"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Vícenásobné přejmenování"
+#~ msgid "Multi-Rename"
+#~ msgstr "Vícenásobné přejmenování"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7911,8 +7909,8 @@ msgstr "Nebylo načteno žádné písmo"
 msgid "No Matches"
 msgstr "Žádné shody"
 
-msgid "No Remnants"
-msgstr "Žádné zbytkové soubory"
+#~ msgid "No Remnants"
+#~ msgstr "Žádné zbytkové soubory"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8101,9 +8099,8 @@ msgstr "Normální (vypuštěný)"
 msgid "Not Authorized"
 msgstr "Neoprávněný"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Není k dispozici"
+#~ msgid "Not Available"
+#~ msgstr "Není k dispozici"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8121,14 +8118,14 @@ msgstr "Neimplementováno"
 msgid "Notebook file is empty or missing."
 msgstr "Soubor poznámkového bloku je prázdný nebo chybí."
 
-msgid "Nothing to Export"
-msgstr "Nic k exportu"
+#~ msgid "Nothing to Export"
+#~ msgstr "Nic k exportu"
 
-msgid "Nothing to Synchronize"
-msgstr "Nic k synchronizaci"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Nic k synchronizaci"
 
-msgid "Notice"
-msgstr "Všimněte si"
+#~ msgid "Notice"
+#~ msgstr "Všimněte si"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8160,9 +8157,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Okupovaný prostor"
+#~ msgid "Occupied Space"
+#~ msgstr "Okupovaný prostor"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10266,10 +10262,8 @@ msgstr "Uložit výběr do souboru"
 msgid "SaveTabs"
 msgstr "Uložit všechny karty"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Uloženo"
+#~ msgid "Saved"
+#~ msgstr "Uloženo"
 
 msgid "Saved %0.1f%%"
 msgstr "Uloženo %0.1f%%"
@@ -10375,9 +10369,8 @@ msgstr "Hledat (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Hledat (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Nastavení vyhledávání"
+#~ msgid "Search Configuration"
+#~ msgstr "Nastavení vyhledávání"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -12174,11 +12167,8 @@ msgstr "Předmět:"
 msgid "Subtitles Off"
 msgstr "Titulky vypnuty"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Úspěch"
+#~ msgid "Success"
+#~ msgstr "Úspěch"
 
 msgid "Successfully authorized account: %s"
 msgstr "Úspěšně autorizovaný účet: %s"
@@ -12317,8 +12307,8 @@ msgstr "Synchronizovat seznam adresářů"
 msgid "SyncWithExternal"
 msgstr "Synchronizace s externím nástrojem"
 
-msgid "Synchronization Completed"
-msgstr "Synchronizace dokončena"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Synchronizace dokončena"
 
 msgid "Synchronization Results"
 msgstr "Výsledky synchronizace"
@@ -13101,13 +13091,11 @@ msgstr "Stromový pohled (nahradit)"
 msgid "Tree View (Split)"
 msgstr "Stromový pohled (rozdělený)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Barvy stromové nabídky"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Barvy stromové nabídky"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Nabídky stromového zobrazení"
+#~ msgid "Tree View Menus"
+#~ msgstr "Nabídky stromového zobrazení"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18582,10 +18570,8 @@ msgstr "Exportovat poznámkový blok jako skript Pythonu (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Exportovat poznámkový blok jako samostatný dokument HTML (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Exportováno"
+#~ msgid "Exported"
+#~ msgstr "Exportováno"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

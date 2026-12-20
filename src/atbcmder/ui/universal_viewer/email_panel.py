@@ -50,6 +50,7 @@ from .email_helpers import (
 )
 from .link_policy import LinkPolicy
 from .search_bar import ViewerSearchBar
+from ..in_window_feedback import notify_in_window
 
 _log = logging.getLogger(__name__)
 
@@ -848,7 +849,7 @@ class EmailPanel(BaseViewerPanel):
             data = extract_attachment_bytes(self.filepath, att.part_index)
             with open(dest, "wb") as out:
                 out.write(data)
-            QMessageBox.information(self, tr("Saved"), tr("Attachment saved successfully."))
+            notify_in_window(self, tr("Attachment saved successfully."))
         except Exception as e:
             QMessageBox.warning(self, tr("Error"), safe_tr("Failed to save attachment: %s", str(e)))
 
@@ -860,11 +861,7 @@ class EmailPanel(BaseViewerPanel):
             return []
         try:
             written = extract_all_attachments(self.filepath, self._attachments, dest_dir)
-            QMessageBox.information(
-                self,
-                tr("Saved"),
-                safe_tr("Saved %d attachment(s) successfully.", len(written)),
-            )
+            notify_in_window(self, safe_tr("Saved %d attachment(s) successfully.", len(written)))
             return written
         except Exception as e:
             QMessageBox.warning(self, tr("Error"), safe_tr("Failed to save attachments: %s", str(e)))

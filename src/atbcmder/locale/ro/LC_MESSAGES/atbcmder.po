@@ -4948,11 +4948,11 @@ msgstr "Export eșuat"
 msgid "Export Report..."
 msgstr "Export raport..."
 
-msgid "Export Succeeded"
-msgstr "Export reușit"
+#~ msgid "Export Succeeded"
+#~ msgstr "Export reușit"
 
-msgid "Export Successful"
-msgstr "Export cu succes"
+#~ msgid "Export Successful"
+#~ msgstr "Export cu succes"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7236,9 +7236,8 @@ msgstr "Gestionați conexiunile de rețea"
 msgid "Manual Brush"
 msgstr "Perie manuală"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Conectare unitate de rețea"
+#~ msgid "Map Network Drive"
+#~ msgstr "Conectare unitate de rețea"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7671,9 +7670,8 @@ msgstr "Se mută în coșul de gunoi..."
 msgid "Multi-&Rename Tool"
 msgstr "Unealtă &Redenumire Multiplă"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Redenumire multiplă"
+#~ msgid "Multi-Rename"
+#~ msgstr "Redenumire multiplă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7991,8 +7989,8 @@ msgstr "Niciun font încărcat"
 msgid "No Matches"
 msgstr "Nicio potrivire"
 
-msgid "No Remnants"
-msgstr "Niciun fișier rezidual"
+#~ msgid "No Remnants"
+#~ msgstr "Niciun fișier rezidual"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8184,9 +8182,8 @@ msgstr "Normal (Deflate)"
 msgid "Not Authorized"
 msgstr "Neautorizat"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Indisponibil"
+#~ msgid "Not Available"
+#~ msgstr "Indisponibil"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8204,14 +8201,14 @@ msgstr "Nu este implementat"
 msgid "Notebook file is empty or missing."
 msgstr "Fișierul blocnotesului este gol sau lipsește."
 
-msgid "Nothing to Export"
-msgstr "Nimic de exportat"
+#~ msgid "Nothing to Export"
+#~ msgstr "Nimic de exportat"
 
-msgid "Nothing to Synchronize"
-msgstr "Nimic de sincronizat"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Nimic de sincronizat"
 
-msgid "Notice"
-msgstr "Observați"
+#~ msgid "Notice"
+#~ msgstr "Observați"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8243,9 +8240,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Spațiu ocupat"
+#~ msgid "Occupied Space"
+#~ msgstr "Spațiu ocupat"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10349,10 +10345,8 @@ msgstr "Salvați selecția în fișier"
 msgid "SaveTabs"
 msgstr "Salvați toate filele"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Salvat"
+#~ msgid "Saved"
+#~ msgstr "Salvat"
 
 msgid "Saved %0.1f%%"
 msgstr "Salvat %0.1f%%"
@@ -10458,9 +10452,8 @@ msgstr "Căutați (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Căutați (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Configurare căutare"
+#~ msgid "Search Configuration"
+#~ msgstr "Configurare căutare"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -12274,11 +12267,8 @@ msgstr "Subiect:"
 msgid "Subtitles Off"
 msgstr "Subtitrări dezactivate"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Succes"
+#~ msgid "Success"
+#~ msgstr "Succes"
 
 msgid "Successfully authorized account: %s"
 msgstr "Cont autorizat cu succes: %s"
@@ -12421,8 +12411,8 @@ msgstr "Sincronizați lista de directoare"
 msgid "SyncWithExternal"
 msgstr "Sincronizați cu instrumentul extern"
 
-msgid "Synchronization Completed"
-msgstr "Sincronizare finalizată"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Sincronizare finalizată"
 
 msgid "Synchronization Results"
 msgstr "Rezultate sincronizare"
@@ -13211,13 +13201,11 @@ msgstr "Vedere arbore (înlocuiți)"
 msgid "Tree View (Split)"
 msgstr "Vizualizare arbore (separat)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Culorile meniului arborescent"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Culorile meniului arborescent"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Meniuri vizualizare arbore"
+#~ msgid "Tree View Menus"
+#~ msgstr "Meniuri vizualizare arbore"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18705,10 +18693,8 @@ msgstr "Exportă notebook-ul ca script Python (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Exportă notebook-ul ca document HTML independent (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Exportat"
+#~ msgid "Exported"
+#~ msgstr "Exportat"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

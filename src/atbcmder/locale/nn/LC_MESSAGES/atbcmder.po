@@ -4883,11 +4883,11 @@ msgstr "Eksporten mislyktes"
 msgid "Export Report..."
 msgstr "Eksporter rapport..."
 
-msgid "Export Succeeded"
-msgstr "Eksporten var vellykket"
+#~ msgid "Export Succeeded"
+#~ msgstr "Eksporten var vellykket"
 
-msgid "Export Successful"
-msgstr "Eksporten var vellykket"
+#~ msgid "Export Successful"
+#~ msgstr "Eksporten var vellykket"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7153,9 +7153,8 @@ msgstr "Administrer nettverkstilkoblinger"
 msgid "Manual Brush"
 msgstr "Manuell børste"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Kople til nettverksstasjon"
+#~ msgid "Map Network Drive"
+#~ msgstr "Kople til nettverksstasjon"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7588,9 +7587,8 @@ msgstr "Flyttar til papirkorga..."
 msgid "Multi-&Rename Tool"
 msgstr "&Multi-omdøyping"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Gje nytt namn til fleire"
+#~ msgid "Multi-Rename"
+#~ msgstr "Gje nytt namn til fleire"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7908,8 +7906,8 @@ msgstr "Ingen skrift er lastet"
 msgid "No Matches"
 msgstr "Ingen treff"
 
-msgid "No Remnants"
-msgstr "Ingen restfiler"
+#~ msgid "No Remnants"
+#~ msgstr "Ingen restfiler"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8097,9 +8095,8 @@ msgstr "Normal (deflatert)"
 msgid "Not Authorized"
 msgstr "Ikke autorisert"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Ikke tilgjengelig"
+#~ msgid "Not Available"
+#~ msgstr "Ikke tilgjengelig"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8117,14 +8114,14 @@ msgstr "Ikke implementert"
 msgid "Notebook file is empty or missing."
 msgstr "Notatbokfilen er tom eller mangler."
 
-msgid "Nothing to Export"
-msgstr "Ingenting å eksportere"
+#~ msgid "Nothing to Export"
+#~ msgstr "Ingenting å eksportere"
 
-msgid "Nothing to Synchronize"
-msgstr "Ingenting å synkronisere"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Ingenting å synkronisere"
 
-msgid "Notice"
-msgstr "Legg merke til"
+#~ msgid "Notice"
+#~ msgstr "Legg merke til"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8156,9 +8153,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Okkupert plass"
+#~ msgid "Occupied Space"
+#~ msgstr "Okkupert plass"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10258,10 +10254,8 @@ msgstr "Lagre utvalg til fil"
 msgid "SaveTabs"
 msgstr "Lagre alle faner"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Lagret"
+#~ msgid "Saved"
+#~ msgstr "Lagret"
 
 msgid "Saved %0.1f%%"
 msgstr "Spart %0.1f%%"
@@ -10367,9 +10361,8 @@ msgstr "Søk (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Søk (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Søkekonfigurajon"
+#~ msgid "Search Configuration"
+#~ msgstr "Søkekonfigurajon"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -12158,11 +12151,8 @@ msgstr "Emne:"
 msgid "Subtitles Off"
 msgstr "Undertekster av"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Suksess"
+#~ msgid "Success"
+#~ msgstr "Suksess"
 
 msgid "Successfully authorized account: %s"
 msgstr "Vellykket autorisert konto: %s"
@@ -12303,8 +12293,8 @@ msgstr "Synkroniser katalogliste"
 msgid "SyncWithExternal"
 msgstr "Synkroniser med eksternt verktøy"
 
-msgid "Synchronization Completed"
-msgstr "Synkronisering fullført"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Synkronisering fullført"
 
 msgid "Synchronization Results"
 msgstr "Synkroniseringsresultater"
@@ -13087,13 +13077,11 @@ msgstr "Trevisning (erstatt)"
 msgid "Tree View (Split)"
 msgstr "Trevisning (delt)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Fargar for trevisning"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Fargar for trevisning"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Trevisingsmeny"
+#~ msgid "Tree View Menus"
+#~ msgstr "Trevisingsmeny"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18553,10 +18541,8 @@ msgstr "Eksporter notatbok som eit Python-skript (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Eksporter notatbok som eit frittståande HTML-dokument (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Eksportert"
+#~ msgid "Exported"
+#~ msgstr "Eksportert"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

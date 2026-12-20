@@ -48,6 +48,7 @@ from .notebook_helpers import (
     render_notebook,
 )
 from .search_bar import ViewerSearchBar
+from ..in_window_feedback import notify_in_window
 
 _log = logging.getLogger(__name__)
 
@@ -562,7 +563,7 @@ class NotebookPanel(BaseViewerPanel):
             return
         try:
             self.export_to_python(dest)
-            QMessageBox.information(self, tr("Exported"), tr("Notebook exported successfully."))
+            notify_in_window(self, tr("Notebook exported successfully."))
         except Exception as exc:
             QMessageBox.warning(self, tr("Error"), safe_tr("Failed to export notebook: %s", str(exc)))
 
@@ -579,7 +580,7 @@ class NotebookPanel(BaseViewerPanel):
             return
         try:
             self.export_to_html(dest)
-            QMessageBox.information(self, tr("Exported"), tr("Notebook exported successfully."))
+            notify_in_window(self, tr("Notebook exported successfully."))
         except Exception as exc:
             QMessageBox.warning(self, tr("Error"), safe_tr("Failed to export notebook: %s", str(exc)))
 

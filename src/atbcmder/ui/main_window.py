@@ -468,6 +468,7 @@ from .main_window_support import (
     _connect_worker_completion,
     _sort_model_once,  # noqa: F401
 )
+from .in_window_feedback import notify_in_window
 
 if _MACOS_AVAILABLE:  # defined only when the macOS integration imported
     from .main_window_support import show_quicklook, _spotlight_search  # noqa: F401
@@ -2967,9 +2968,7 @@ class MainWindow(
             # Settle the active panel file
             active_file: str | None = active_selected[0] if active_selected else self._get_panel_cursor_file(active)
             if not active_file:
-                QMessageBox.information(
-                    self, tr("Compare Contents"),
-                    tr("Please select two files to compare (one in each panel, or two in the active panel)."))
+                notify_in_window(self, tr("Please select two files to compare (one in each panel, or two in the active panel)."))
                 return
 
             # Settle the opposite panel file
@@ -2990,9 +2989,7 @@ class MainWindow(
                     opp_file = self._get_panel_cursor_file(opp)
 
             if not opp_file:
-                QMessageBox.information(
-                    self, tr("Compare Contents"),
-                    tr("Please select two files to compare (one in each panel, or two in the active panel)."))
+                notify_in_window(self, tr("Please select two files to compare (one in each panel, or two in the active panel)."))
                 return
 
             # Assign Left to Left panel, Right to Right panel
@@ -3004,9 +3001,7 @@ class MainWindow(
                 right_path = active_file
 
         if left_path.startswith("vfs://") or right_path.startswith("vfs://"):
-            QMessageBox.information(
-                self, tr("Compare Contents"),
-                tr("Compare by contents currently only supports local files."))
+            notify_in_window(self, tr("Compare by contents currently only supports local files."))
             return
 
         if not os.path.isfile(left_path):
@@ -3108,7 +3103,7 @@ class MainWindow(
             dlg = UniversalViewerDialog(str(log_path), self)
             self._show_viewer(dlg)
         else:
-            QMessageBox.information(self, tr("Log File"), tr("Log file does not exist yet."))
+            notify_in_window(self, tr("Log file does not exist yet."))
     def cmd_OpenBar(self) -> None:
         """Open a .bar toolbar file as a popup menu."""
         filename, _ = QFileDialog.getOpenFileName(self, tr("Open Toolbar File"), "", tr("Bar Files (*.bar);;All Files (*)"))
@@ -3167,11 +3162,7 @@ class MainWindow(
 
         active_sessions = list(VFSSessionCache.iter_session_items())
         if not active_sessions:
-            QMessageBox.information(
-                self,
-                tr("Network Disconnect"),
-                tr("No active network connections found.")
-            )
+            notify_in_window(self, tr("No active network connections found."))
             return
 
         from PySide6.QtWidgets import QInputDialog
@@ -3249,7 +3240,7 @@ class MainWindow(
     def cmd_MultiRename(self) -> None:
         sources = self._get_selected_or_current_paths()
         if not sources:
-            QMessageBox.information(self, tr("Multi-Rename"), tr("Please select files to rename first."))
+            notify_in_window(self, tr("Please select files to rename first."))
             return
         dlg = MultiRenameDialog(sources, self)
         if dlg.exec() == QDialog.DialogCode.Accepted:

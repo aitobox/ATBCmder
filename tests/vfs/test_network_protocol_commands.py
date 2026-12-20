@@ -95,11 +95,11 @@ def test_disconnect_reports_when_nothing_matches(window: MainWindow) -> None:
     with (
         patch.object(VFSSessionCache, "iter_session_items", return_value=[("sftp://x:22", MagicMock())]),
         patch.object(VFSSessionCache, "disconnect_key") as disconnect_key,
-        patch(f"{MW}.QMessageBox.information") as info,
+        patch("atbcmder.ui.main_window_network.notify_in_window") as info,
     ):
         window.command_registry.execute("cm_WebDAVDisconnect")
     disconnect_key.assert_not_called()
-    assert "WebDAV" in info.call_args.args[2]
+    assert "WebDAV" in info.call_args.args[1]
 
 
 def test_cancelled_choice_disconnects_nothing(window: MainWindow) -> None:

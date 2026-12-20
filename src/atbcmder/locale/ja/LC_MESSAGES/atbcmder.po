@@ -4788,11 +4788,11 @@ msgstr "エクスポートに失敗しました"
 msgid "Export Report..."
 msgstr "レポートをエクスポート..."
 
-msgid "Export Succeeded"
-msgstr "エクスポートに成功しました"
+#~ msgid "Export Succeeded"
+#~ msgstr "エクスポートに成功しました"
 
-msgid "Export Successful"
-msgstr "エクスポートに成功しました"
+#~ msgid "Export Successful"
+#~ msgstr "エクスポートに成功しました"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7018,9 +7018,8 @@ msgstr "ネットワーク接続の管理"
 msgid "Manual Brush"
 msgstr "ブラシ除去"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "ネットワークドライブの割り当て"
+#~ msgid "Map Network Drive"
+#~ msgstr "ネットワークドライブの割り当て"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7446,9 +7445,8 @@ msgstr "ゴミ箱に移動中..."
 msgid "Multi-&Rename Tool"
 msgstr "複数リネーム・ツール(&R)"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "複数の名前変更"
+#~ msgid "Multi-Rename"
+#~ msgstr "複数の名前変更"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7768,8 +7766,8 @@ msgstr "フォントが読み込まれていません"
 msgid "No Matches"
 msgstr "一致しません"
 
-msgid "No Remnants"
-msgstr "残余ファイルなし"
+#~ msgid "No Remnants"
+#~ msgstr "残余ファイルなし"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -7950,9 +7948,8 @@ msgstr "通常 (デフレート)"
 msgid "Not Authorized"
 msgstr "認可されていません"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "利用できません"
+#~ msgid "Not Available"
+#~ msgstr "利用できません"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -7970,14 +7967,14 @@ msgstr "未実装"
 msgid "Notebook file is empty or missing."
 msgstr "ノートブック ファイルが空であるか、見つかりません。"
 
-msgid "Nothing to Export"
-msgstr "エクスポートするものがありません"
+#~ msgid "Nothing to Export"
+#~ msgstr "エクスポートするものがありません"
 
-msgid "Nothing to Synchronize"
-msgstr "差異なし (同期の必要はありません)"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "差異なし (同期の必要はありません)"
 
-msgid "Notice"
-msgstr "お知らせ"
+#~ msgid "Notice"
+#~ msgstr "お知らせ"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8005,9 +8002,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "占有スペース"
+#~ msgid "Occupied Space"
+#~ msgstr "占有スペース"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10067,10 +10063,8 @@ msgstr "選択範囲をファイルに保存"
 msgid "SaveTabs"
 msgstr "すべてのタブを保存"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "保存されました"
+#~ msgid "Saved"
+#~ msgstr "保存されました"
 
 msgid "Saved %0.1f%%"
 msgstr "%0.1f%% を保存しました"
@@ -10172,9 +10166,8 @@ msgstr "検索 (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "検索 (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "検索設定"
+#~ msgid "Search Configuration"
+#~ msgstr "検索設定"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11931,11 +11924,8 @@ msgstr "件名:"
 msgid "Subtitles Off"
 msgstr "字幕オフ"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "成功"
+#~ msgid "Success"
+#~ msgstr "成功"
 
 msgid "Successfully authorized account: %s"
 msgstr "アカウントが正常に承認されました: %s"
@@ -12072,8 +12062,8 @@ msgstr "ディレクトリリストを同期する"
 msgid "SyncWithExternal"
 msgstr "外部ツールと同期する"
 
-msgid "Synchronization Completed"
-msgstr "同期が完了しました"
+#~ msgid "Synchronization Completed"
+#~ msgstr "同期が完了しました"
 
 msgid "Synchronization Results"
 msgstr "同期結果"
@@ -12822,13 +12812,11 @@ msgstr "ツリービュー (置換)"
 msgid "Tree View (Split)"
 msgstr "ツリービュー(分割)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "ツリー表示メニューの色"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "ツリー表示メニューの色"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "ツリービューメニュー"
+#~ msgid "Tree View Menus"
+#~ msgstr "ツリービューメニュー"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18158,10 +18146,8 @@ msgstr "Notebook を Python スクリプト (.py) としてエクスポート"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Notebook を単体 HTML ドキュメント (.html) としてエクスポート"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "エクスポート完了"
+#~ msgid "Exported"
+#~ msgstr "エクスポート完了"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

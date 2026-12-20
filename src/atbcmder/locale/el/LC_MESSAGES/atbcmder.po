@@ -4991,11 +4991,11 @@ msgstr "Η εξαγωγή απέτυχε"
 msgid "Export Report..."
 msgstr "Αναφορά εξαγωγής..."
 
-msgid "Export Succeeded"
-msgstr "Η εξαγωγή ολοκληρώθηκε"
+#~ msgid "Export Succeeded"
+#~ msgstr "Η εξαγωγή ολοκληρώθηκε"
 
-msgid "Export Successful"
-msgstr "Η εξαγωγή ολοκληρώθηκε με επιτυχία"
+#~ msgid "Export Successful"
+#~ msgstr "Η εξαγωγή ολοκληρώθηκε με επιτυχία"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7280,9 +7280,8 @@ msgstr "Διαχείριση συνδέσεων δικτύου"
 msgid "Manual Brush"
 msgstr "Χειροκίνητη βούρτσα"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Αντιστοίχιση δίσκου δικτύου"
+#~ msgid "Map Network Drive"
+#~ msgstr "Αντιστοίχιση δίσκου δικτύου"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7720,9 +7719,8 @@ msgstr "Μετακίνηση στον κάδο..."
 msgid "Multi-&Rename Tool"
 msgstr "Εργαλείο Μετονομασίας Πολλών"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Πολλαπλή μετονομασία"
+#~ msgid "Multi-Rename"
+#~ msgstr "Πολλαπλή μετονομασία"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -8042,8 +8040,8 @@ msgstr "Δεν έχει φορτωθεί γραμματοσειρά"
 msgid "No Matches"
 msgstr "Κανένα αποτέλεσμα"
 
-msgid "No Remnants"
-msgstr "Δεν υπάρχουν υπολειπόμενα αρχεία"
+#~ msgid "No Remnants"
+#~ msgstr "Δεν υπάρχουν υπολειπόμενα αρχεία"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8235,9 +8233,8 @@ msgstr "Κανονικό (ξεφουσκωμένο)"
 msgid "Not Authorized"
 msgstr "Μη εξουσιοδοτημένο"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Μη Διαθέσιμο"
+#~ msgid "Not Available"
+#~ msgstr "Μη Διαθέσιμο"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8255,14 +8252,14 @@ msgstr "Δεν εφαρμόζεται"
 msgid "Notebook file is empty or missing."
 msgstr "Το αρχείο σημειωματάριου είναι κενό ή λείπει."
 
-msgid "Nothing to Export"
-msgstr "Δεν υπάρχει τίποτα για εξαγωγή"
+#~ msgid "Nothing to Export"
+#~ msgstr "Δεν υπάρχει τίποτα για εξαγωγή"
 
-msgid "Nothing to Synchronize"
-msgstr "Δεν υπάρχει τίποτα για συγχρονισμό"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Δεν υπάρχει τίποτα για συγχρονισμό"
 
-msgid "Notice"
-msgstr "Σημείωση"
+#~ msgid "Notice"
+#~ msgstr "Σημείωση"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8295,9 +8292,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Κατεχόμενο Χώρο"
+#~ msgid "Occupied Space"
+#~ msgstr "Κατεχόμενο Χώρο"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10425,10 +10421,8 @@ msgstr "Αποθήκευση επιλογής στο αρχείο"
 msgid "SaveTabs"
 msgstr "Αποθήκευση όλων των καρτελών"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Αποθηκεύτηκε"
+#~ msgid "Saved"
+#~ msgstr "Αποθηκεύτηκε"
 
 msgid "Saved %0.1f%%"
 msgstr "Εξοικονόμηση %0.1f%%"
@@ -10537,9 +10531,8 @@ msgstr "Αναζήτηση (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Αναζήτηση (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Διαμόρφωση αναζήτησης"
+#~ msgid "Search Configuration"
+#~ msgstr "Διαμόρφωση αναζήτησης"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -12360,11 +12353,8 @@ msgstr "Θέμα:"
 msgid "Subtitles Off"
 msgstr "Υπότιτλοι απενεργοποιημένοι"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Επιτυχία"
+#~ msgid "Success"
+#~ msgstr "Επιτυχία"
 
 msgid "Successfully authorized account: %s"
 msgstr "Ο λογαριασμός εξουσιοδοτήθηκε με επιτυχία: %s"
@@ -12507,8 +12497,8 @@ msgstr "Συγχρονισμός λίστας καταλόγου"
 msgid "SyncWithExternal"
 msgstr "Συγχρονισμός με Εξωτερικό Εργαλείο"
 
-msgid "Synchronization Completed"
-msgstr "Ο συγχρονισμός ολοκληρώθηκε"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Ο συγχρονισμός ολοκληρώθηκε"
 
 msgid "Synchronization Results"
 msgstr "Αποτελέσματα συγχρονισμού"
@@ -13306,13 +13296,11 @@ msgstr "Προβολή δέντρου (Αντικατάσταση)"
 msgid "Tree View (Split)"
 msgstr "Προβολή δέντρου (Split)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Χρώματα Μενού Προβολής Δέντρου"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Χρώματα Μενού Προβολής Δέντρου"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Μενού προβολής δέντρου"
+#~ msgid "Tree View Menus"
+#~ msgstr "Μενού προβολής δέντρου"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18811,10 +18799,8 @@ msgstr "Εξαγωγή του notebook ως δέσμη ενεργειών Python
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Εξαγωγή του notebook ως αυτόνομο έγγραφο HTML (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Εξήχθη"
+#~ msgid "Exported"
+#~ msgstr "Εξήχθη"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

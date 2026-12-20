@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import safe_tr, tr
 from ..utils.qt_utils import is_thread_running, retire_cancelled_thread
+from .in_window_feedback import notify_in_window
 
 _IO_BLOCK_SIZE: int = 65536
 
@@ -592,7 +593,7 @@ class SplitLinkDialog(QDialog):
         self.progress_bar.setVisible(False)
         
         if success:
-            QMessageBox.information(self, tr("Success"), message)
+            notify_in_window(self.parentWidget() or self, message)
             self.accept()
         else:
             if message not in (tr("Cancelled."), tr("Operation stopped by user.")):

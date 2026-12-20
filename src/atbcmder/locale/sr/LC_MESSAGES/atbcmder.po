@@ -4926,11 +4926,11 @@ msgstr "Извоз није успео"
 msgid "Export Report..."
 msgstr "Извези извештај..."
 
-msgid "Export Succeeded"
-msgstr "Извоз је успео"
+#~ msgid "Export Succeeded"
+#~ msgstr "Извоз је успео"
 
-msgid "Export Successful"
-msgstr "Извоз је успео"
+#~ msgid "Export Successful"
+#~ msgstr "Извоз је успео"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7198,9 +7198,8 @@ msgstr "Управљајте мрежним везама"
 msgid "Manual Brush"
 msgstr "Ручна четкица"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Мапирај мрежни диск"
+#~ msgid "Map Network Drive"
+#~ msgstr "Мапирај мрежни диск"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7634,9 +7633,8 @@ msgstr "Премештање у смеће..."
 msgid "Multi-&Rename Tool"
 msgstr "Прибор за масовно &преименовање"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Групно преименовање"
+#~ msgid "Multi-Rename"
+#~ msgstr "Групно преименовање"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7950,8 +7948,8 @@ msgstr "Фонт није учитан"
 msgid "No Matches"
 msgstr "Нема подударања"
 
-msgid "No Remnants"
-msgstr "Нема преосталих датотека"
+#~ msgid "No Remnants"
+#~ msgstr "Нема преосталих датотека"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8142,9 +8140,8 @@ msgstr "Нормално (издувано)"
 msgid "Not Authorized"
 msgstr "Није овлашћено"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Није доступно"
+#~ msgid "Not Available"
+#~ msgstr "Није доступно"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8162,14 +8159,14 @@ msgstr "Није имплементирано"
 msgid "Notebook file is empty or missing."
 msgstr "Датотека бележнице је празна или недостаје."
 
-msgid "Nothing to Export"
-msgstr "Ништа за извоз"
+#~ msgid "Nothing to Export"
+#~ msgstr "Ништа за извоз"
 
-msgid "Nothing to Synchronize"
-msgstr "Ништа за синхронизацију"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Ништа за синхронизацију"
 
-msgid "Notice"
-msgstr "Напомена"
+#~ msgid "Notice"
+#~ msgstr "Напомена"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8199,9 +8196,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "У реду"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Заузети простор"
+#~ msgid "Occupied Space"
+#~ msgstr "Заузети простор"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10310,10 +10306,8 @@ msgstr "Сачувај избор у датотеку"
 msgid "SaveTabs"
 msgstr "Сачувај све картице"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Сачувано"
+#~ msgid "Saved"
+#~ msgstr "Сачувано"
 
 msgid "Saved %0.1f%%"
 msgstr "Уштеђено %0.1f%%"
@@ -10420,9 +10414,8 @@ msgstr "Претрага (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Претрага (⌘Ф)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Настройка претраге"
+#~ msgid "Search Configuration"
+#~ msgstr "Настройка претраге"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -12216,11 +12209,8 @@ msgstr "Предмет:"
 msgid "Subtitles Off"
 msgstr "Без титлова"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Успех"
+#~ msgid "Success"
+#~ msgstr "Успех"
 
 msgid "Successfully authorized account: %s"
 msgstr "Налог је успешно овлашћен: %s"
@@ -12361,8 +12351,8 @@ msgstr "Синхронизујте листу именика"
 msgid "SyncWithExternal"
 msgstr "Синхронизујте са спољним алатом"
 
-msgid "Synchronization Completed"
-msgstr "Синхронизација је завршена"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Синхронизација је завршена"
 
 msgid "Synchronization Results"
 msgstr "Резултати синхронизације"
@@ -13147,13 +13137,11 @@ msgstr "Приказ стабла (замена)"
 msgid "Tree View (Split)"
 msgstr "Приказ стабла (подела)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Боје изборника гранања"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Боје изборника гранања"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Менији стабла папки"
+#~ msgid "Tree View Menus"
+#~ msgstr "Менији стабла папки"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18617,10 +18605,8 @@ msgstr "Извези бележницу као Python скрипту (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Извези бележницу као самостални HTML документ (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Извезено"
+#~ msgid "Exported"
+#~ msgstr "Извезено"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

@@ -30,6 +30,7 @@ from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, Creden
 from ..core.i18n import safe_tr, tr
 from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
 from .main_window_support import _safe_delete_later
+from .in_window_feedback import notify_in_window
 
 logger = logging.getLogger(__name__)
 
@@ -791,7 +792,7 @@ class NetworkConnectionForm(QWidget):
             except Exception as exc:  # No cached session to drop; the next connect uses the new token.
                 logger.debug("Failed to clear VFS session cache after OAuth grant: %s", exc)
             self.changed.emit()
-            QMessageBox.information(self, tr("Authorization Successful"), safe_tr("Successfully authorized account: %s", account))
+            notify_in_window(self, safe_tr("Successfully authorized account: %s", account))
         else:
             self._update_oauth_status(scheme)
             QMessageBox.critical(self, tr("Authorization Failed"), error or tr("Authorization was cancelled or timed out."))
@@ -1106,7 +1107,7 @@ class NetworkConnectionDialog(QDialog):
         self.test_btn.setEnabled(True)
         self.test_btn.setText(tr("Test Connection"))
         if success:
-            QMessageBox.information(self, tr("Test"), message)
+            notify_in_window(self, message)
         else:
             QMessageBox.critical(self, tr("Test"), safe_tr("Connection failed: %s", message))
 
@@ -1133,7 +1134,7 @@ class NetworkConnectionDialog(QDialog):
         except CredentialStoreError as e:
             QMessageBox.warning(self, tr("Keychain Error"), str(e))
             return
-        QMessageBox.information(self, tr("Saved"), safe_tr("Connection '%s' saved.", cfg.label))
+        notify_in_window(self, safe_tr("Connection '%s' saved.", cfg.label))
 
     def do_connect(self):
         cfg = self.build_config()

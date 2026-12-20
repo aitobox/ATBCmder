@@ -4954,11 +4954,11 @@ msgstr "Exporteren mislukt"
 msgid "Export Report..."
 msgstr "Rapport exporteren..."
 
-msgid "Export Succeeded"
-msgstr "Exporteren is gelukt"
+#~ msgid "Export Succeeded"
+#~ msgstr "Exporteren is gelukt"
 
-msgid "Export Successful"
-msgstr "Exporteren succesvol"
+#~ msgid "Export Successful"
+#~ msgstr "Exporteren succesvol"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7235,9 +7235,8 @@ msgstr "Beheer netwerkverbindingen"
 msgid "Manual Brush"
 msgstr "Handmatige borstel"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Netwerkverbinding maken"
+#~ msgid "Map Network Drive"
+#~ msgstr "Netwerkverbinding maken"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7673,9 +7672,8 @@ msgstr "Verplaatsen naar de prullenmand..."
 msgid "Multi-&Rename Tool"
 msgstr "Gereedschap voor meervoudig hernoemen"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Meerdere hernoemen"
+#~ msgid "Multi-Rename"
+#~ msgstr "Meerdere hernoemen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7999,8 +7997,8 @@ msgstr "Geen lettertype geladen"
 msgid "No Matches"
 msgstr "Geen overeenkomsten"
 
-msgid "No Remnants"
-msgstr "Geen restbestanden"
+#~ msgid "No Remnants"
+#~ msgstr "Geen restbestanden"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8195,9 +8193,8 @@ msgstr "Normaal (leeggelopen)"
 msgid "Not Authorized"
 msgstr "Niet geautoriseerd"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Niet beschikbaar"
+#~ msgid "Not Available"
+#~ msgstr "Niet beschikbaar"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8215,14 +8212,14 @@ msgstr "Niet geïmplementeerd"
 msgid "Notebook file is empty or missing."
 msgstr "Notebook-bestand is leeg of ontbreekt."
 
-msgid "Nothing to Export"
-msgstr "Niets om te exporteren"
+#~ msgid "Nothing to Export"
+#~ msgstr "Niets om te exporteren"
 
-msgid "Nothing to Synchronize"
-msgstr "Niets om te synchroniseren"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Niets om te synchroniseren"
 
-msgid "Notice"
-msgstr "Let op"
+#~ msgid "Notice"
+#~ msgstr "Let op"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8254,9 +8251,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Bezette ruimte"
+#~ msgid "Occupied Space"
+#~ msgstr "Bezette ruimte"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10371,10 +10367,8 @@ msgstr "Selectie opslaan in bestand"
 msgid "SaveTabs"
 msgstr "Bewaar alle tabbladen"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Opgeslagen"
+#~ msgid "Saved"
+#~ msgstr "Opgeslagen"
 
 msgid "Saved %0.1f%%"
 msgstr "Bespaard: %0.1f%%"
@@ -10480,9 +10474,8 @@ msgstr "Zoeken (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Zoeken (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Zoekconfiguratie"
+#~ msgid "Search Configuration"
+#~ msgstr "Zoekconfiguratie"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -12291,11 +12284,8 @@ msgstr "Onderwerp:"
 msgid "Subtitles Off"
 msgstr "Ondertiteling uitgeschakeld"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Succes"
+#~ msgid "Success"
+#~ msgstr "Succes"
 
 msgid "Successfully authorized account: %s"
 msgstr "Account succesvol geautoriseerd: %s"
@@ -12436,8 +12426,8 @@ msgstr "Synchroniseer de directorylijst"
 msgid "SyncWithExternal"
 msgstr "Synchroniseren met externe tool"
 
-msgid "Synchronization Completed"
-msgstr "Synchronisatie voltooid"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Synchronisatie voltooid"
 
 msgid "Synchronization Results"
 msgstr "Synchronisatieresultaten"
@@ -13233,13 +13223,11 @@ msgstr "Boomweergave (vervangen)"
 msgid "Tree View (Split)"
 msgstr "Boomstructuur (gesplitst)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Kleuren van boomstructuurmenu"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Kleuren van boomstructuurmenu"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Boomstructuurmenu's"
+#~ msgid "Tree View Menus"
+#~ msgstr "Boomstructuurmenu's"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -18643,10 +18631,8 @@ msgstr "Notebook exporteren als Python-script (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Notebook exporteren als zelfstandig HTML-document (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Geëxporteerd"
+#~ msgid "Exported"
+#~ msgstr "Geëxporteerd"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584

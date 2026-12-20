@@ -594,7 +594,7 @@ def test_diff_unsaved_changes_and_banner_diff(tmp_path: Path, qtbot) -> None:
     untitled = EditorWindowDirect("")
     qtbot.addWidget(untitled)
     infos: list[str] = []
-    with patch("atbcmder.ui.editor.window.QMessageBox.information", side_effect=lambda _p, _t, msg: infos.append(msg)):
+    with patch("atbcmder.ui.editor.window.notify_in_window", side_effect=lambda _p, msg: infos.append(msg)):
         assert untitled.diff_unsaved_changes() is None
     assert len(infos) == 1
     untitled.close()
@@ -606,7 +606,7 @@ def test_diff_unsaved_changes_and_banner_diff(tmp_path: Path, qtbot) -> None:
     qtbot.addWidget(win)
     win.show()
     infos.clear()
-    with patch("atbcmder.ui.editor.window.QMessageBox.information", side_effect=lambda _p, _t, msg: infos.append(msg)):
+    with patch("atbcmder.ui.editor.window.notify_in_window", side_effect=lambda _p, msg: infos.append(msg)):
         assert win.diff_unsaved_changes() is None
     assert len(infos) == 1
     assert win._diff_temp_files == set()
@@ -642,7 +642,7 @@ def test_diff_unsaved_changes_and_banner_diff(tmp_path: Path, qtbot) -> None:
     # Deleted file on disk -> informs user
     f.unlink()
     infos.clear()
-    with patch("atbcmder.ui.editor.window.QMessageBox.information", side_effect=lambda _p, _t, msg: infos.append(msg)):
+    with patch("atbcmder.ui.editor.window.notify_in_window", side_effect=lambda _p, msg: infos.append(msg)):
         assert win.diff_unsaved_changes() is None
     assert len(infos) == 1
     win.close()

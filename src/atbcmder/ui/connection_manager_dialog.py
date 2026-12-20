@@ -35,6 +35,7 @@ from .network_connection_dialog import (
 )
 from atbcmder.core.theme_metrics import insets, space
 from .main_window_support import _safe_delete_later
+from .in_window_feedback import notify_in_window
 
 
 # ---------------------------------------------------------------------------
@@ -572,7 +573,7 @@ class ConnectionManagerDialog(QDialog):
         if cred_error is not None:
             self._warn_credential_error(cred_error)
         elif show_message:
-            QMessageBox.information(self, tr("Saved"), safe_tr("Connection '%s' saved.", cfg.label))
+            notify_in_window(self, safe_tr("Connection '%s' saved.", cfg.label))
         return True
 
     def _on_save(self) -> None:
@@ -649,7 +650,7 @@ class ConnectionManagerDialog(QDialog):
         self._btn_test.setEnabled(True)
         self._btn_test.setText(tr("Test Connection"))
         if success:
-            QMessageBox.information(self, tr("Test Result"), message)
+            notify_in_window(self, message)
         else:
             QMessageBox.critical(self, tr("Test Result"), safe_tr("Failed: %s", message))
 

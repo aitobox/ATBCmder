@@ -322,9 +322,10 @@ class OptionsDialog(QDialog):
             self.setWindowTitle(tr("Preferences"))
 
     def _open_last_page(self) -> None:
+        """Open the pane used last, else the first. Callers may switch again afterwards."""
         last = Config().get(*_LAST_PAGE_KEY, default="")
         titles = self._get_page_titles()
-        self._switch_to_page(last if last in titles else titles[0])
+        self._select_page(last if last in titles else titles[0])
 
     def _filter_pages(self, text: str) -> None:
         """Show only panes whose settings mention *text* (in the current language)."""
@@ -368,6 +369,9 @@ class OptionsDialog(QDialog):
 
     def _switch_to_page(self, title: str) -> None:
         """Switch to the page with the given (English source) title."""
+        self._select_page(title)
+
+    def _select_page(self, title: str) -> None:
         for i, page in enumerate(self._pages):
             if page.page_title == title:
                 self._stacked.setCurrentIndex(i)

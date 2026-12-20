@@ -91,7 +91,8 @@ def test_roles_survive_retranslation(main_win) -> None:
         i18n.change_language("zh_CN")
         assert _only(main_win, "cm_Options").menuRole() == Role.PreferencesRole
         assert main_win._act_config_options.menuRole() == Role.NoRole
-        assert main_win._act_config_options.text() == i18n.tr("Preferences...") != "Preferences..."
+        # macOS names the visible Tools entry "Settings..." like the app menu (#452).
+        assert main_win._act_config_options.text() == i18n.tr("Settings...") != "Settings..."
         assert _only(main_win, "cm_Exit").menuRole() == Role.QuitRole
         # Read through the action: right after a live switch, menuBar().actions()[i].menu()
         # can return a stale PySide wrapper for the rebuilt menu.

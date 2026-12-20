@@ -10,7 +10,7 @@ import stat
 from typing import Optional
 
 from PySide6.QtCore import QByteArray, QEvent, QSize, Qt, Signal
-from PySide6.QtGui import QFont, QFontDatabase, QFontMetricsF, QPalette, QRawFont
+from PySide6.QtGui import QFont, QFontDatabase, QFontMetricsF, QRawFont
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -33,10 +33,9 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
-from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import font_px, insets, space
-from atbcmder.ui.theme_binding import accent_fill
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .viewer_palette import viewer_palette
 from .font_helpers import (
     OPENTYPE_FEATURES,
     FontMetadata,
@@ -133,46 +132,28 @@ class FontPanel(BaseViewerPanel):
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
 
-    def _is_dark_theme(self) -> bool:
-        if ThemeManager.instance().is_dark():
-            return True
-        app = QApplication.instance()
-        if app is not None and app.palette().window().color().lightness() < 128:
-            return True
-        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
-
     def _apply_theme(self) -> None:
         """Apply theme-aware colors across font header, controls, waterfall, glyphs, and metadata."""
         if self._updating_theme:
             return
         self._updating_theme = True
         try:
-            dark = self._is_dark_theme()
-            accent = accent_fill()
-            if dark:
-                err_bg, err_border, err_fg = "#3b1d20", "#7f2f35", "#ffb4ab"
-                header_bg, header_border = "#25272b", "#3a3d42"
-                title_fg, secondary_fg, body_fg = "#f2f2f7", "#a7a7ad", "#e5e5ea"
-                canvas_bg = "#1c222b"
-                card_bg, card_border = "#232a35", "#3d4b60"
-                row_border, tag_fg = "#30363d", "#98989d"
-                btn_bg, btn_border, btn_hover = "#2c2c2e", "#48484e", "#36363a"
-                table_alt = "#222933"
-            else:
-                err_bg, err_border, err_fg = "#ffebe9", "#ff8182", "#cf222e"
-                header_bg, header_border = "#f6f8fa", "#d0d7de"
-                title_fg, secondary_fg, body_fg = "#1f2328", "#57606a", "#24292e"
-                canvas_bg = "#ffffff"
-                card_bg, card_border = "#f6f8fa", "#d0d7de"
-                row_border, tag_fg = "#f0f2f4", "#8c959f"
-                btn_bg, btn_border, btn_hover = "#ffffff", "#d0d7de", "#eef2ff"
-                table_alt = "#f6f8fa"
+            pal = viewer_palette()
+            accent, on_accent = pal.accent, pal.on_accent
+            err_bg, err_border, err_fg = pal.err_bg, pal.err_border, pal.err_fg
+            header_bg, header_border = pal.header_bg, pal.header_border
+            title_fg, secondary_fg, body_fg = pal.title_fg, pal.secondary_fg, pal.body_fg
+            canvas_bg = pal.canvas_bg
+            card_bg, card_border = pal.card_bg, pal.card_border
+            row_border, tag_fg = pal.row_border, pal.tag_fg
+            btn_bg, btn_border, btn_hover = pal.btn_bg, pal.btn_border, pal.btn_hover
+            table_alt = pal.table_alt
 
             btn_qss = (
                 f"QPushButton {{ background: {btn_bg}; color: {body_fg}; border: 1px solid {btn_border}; "
                 f"border-radius: 5px; padding: 3px 8px; font-size: {font_px('caption')}px; }} "
                 f"QPushButton:hover {{ background: {btn_hover}; border-color: {accent}; }} "
-                f"QPushButton:checked {{ background: {accent}; color: #ffffff; border-color: {accent}; }}"
+                f"QPushButton:checked {{ background: {accent}; color: {on_accent}; border-color: {accent}; }}"
             )
             combo_qss = (
                 f"QComboBox {{ background: {btn_bg}; color: {body_fg}; border: 1px solid {btn_border}; "
@@ -241,7 +222,7 @@ class FontPanel(BaseViewerPanel):
                 f"QListWidget::item {{ background-color: {card_bg}; color: {title_fg}; "
                 f"border: 1px solid {card_border}; border-radius: 6px; margin: 3px; }} "
                 f"QListWidget::item:hover {{ border-color: {accent}; }} "
-                f"QListWidget::item:selected {{ background-color: {accent}; color: #ffffff; border-color: {accent}; }}"
+                f"QListWidget::item:selected {{ background-color: {accent}; color: {on_accent}; border-color: {accent}; }}"
             )
             self.glyph_inspector_frame.setStyleSheet(
                 f"QFrame#FontGlyphInspector {{ background-color: {header_bg}; border-top: 1px solid {header_border}; }}"
@@ -254,7 +235,7 @@ class FontPanel(BaseViewerPanel):
                 f"color: {body_fg}; font-size: {font_px('footnote')}px; background: transparent;"
             )
             self.glyph_copy_status.setStyleSheet(
-                f"color: {accent}; font-size: {font_px('caption')}px; font-weight: 600; background: transparent;"
+                f"color: {pal.link_fg}; font-size: {font_px('caption')}px; font-weight: 600; background: transparent;"
             )
             self.glyph_count_label.setStyleSheet(
                 f"color: {secondary_fg}; font-size: {font_px('caption')}px; background: transparent;"

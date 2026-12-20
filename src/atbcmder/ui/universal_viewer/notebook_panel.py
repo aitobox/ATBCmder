@@ -27,7 +27,6 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_metrics import font_px, insets, space
-from atbcmder.ui.theme_binding import accent_fill
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .document_search import DocumentSearch
@@ -48,6 +47,7 @@ from .notebook_helpers import (
     render_notebook,
 )
 from .search_bar import ViewerSearchBar
+from .viewer_palette import viewer_palette
 from ..in_window_feedback import notify_in_window
 
 _log = logging.getLogger(__name__)
@@ -216,91 +216,56 @@ class NotebookPanel(BaseViewerPanel):
         self._updating_theme = True
         try:
             dark = _notebook_is_dark()
-            accent = accent_fill()
-            if dark:
-                btn_qss = (
-                    f"QPushButton {{ background: #2c2c2e; color: #e5e5ea; border: 1px solid #48484e; "
-                    f"border-radius: 5px; padding: 3px 9px; font-size: {font_px('caption')}px; }} "
-                    "QPushButton:hover { background: #36363a; border-color: #62a8ff; } "
-                    f"QPushButton:checked {{ background: {accent}; color: #ffffff; border-color: {accent}; }}"
-                )
-                styles = [
-                    (self.error_banner, "background-color: #3d1b1e; border-bottom: 1px solid #a33b41;"),
-                    (self.error_label, "color: #ff8a80; font-weight: 500; background: transparent;"),
-                    (
-                        self.header_card,
-                        "QFrame#NotebookHeaderCard { background-color: #252528; color: #f5f5f7; "
-                        "border-bottom: 1px solid #3a3a3c; padding: 4px; }",
-                    ),
-                    (
-                        self.kernel_badge,
-                        "background-color: #da3633; color: #ffffff; font-weight: 600; "
-                        f"border-radius: 4px; padding: 3px 8px; font-size: {font_px('caption')}px;",
-                    ),
-                    (
-                        self.stats_label,
-                        f"color: #a7a7ad; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;",
-                    ),
-                    (
-                        self.outline_panel,
-                        "QFrame#NotebookOutlinePanel { background-color: #1f1f23; border-right: 1px solid #3a3a3c; }",
-                    ),
-                    (
-                        self.outline_title,
-                        f"color: #a7a7ad; font-size: {font_px('caption')}px; font-weight: 700; background: transparent;",
-                    ),
-                    (
-                        self.outline_tree,
-                        f"QTreeWidget {{ background-color: #1f1f23; color: #e5e5ea; border: none; "
-                        f"font-size: {font_px('footnote')}px; }} "
-                        "QTreeWidget::item { padding: 4px 6px; border-radius: 4px; } "
-                        "QTreeWidget::item:hover { background-color: #2c2c30; } "
-                        f"QTreeWidget::item:selected {{ background-color: {accent}; color: #ffffff; }}",
-                    ),
-                    (self.browser, "QTextBrowser { border: none; background-color: #18181b; color: #e6edf3; }"),
-                ]
-            else:
-                btn_qss = (
-                    f"QPushButton {{ background: #ffffff; color: #24292e; border: 1px solid #d0d7de; "
-                    f"border-radius: 5px; padding: 3px 9px; font-size: {font_px('caption')}px; }} "
-                    "QPushButton:hover { background: #eef2ff; border-color: #0969da; } "
-                    "QPushButton:checked { background: #0969da; color: #ffffff; border-color: #0969da; }"
-                )
-                styles = [
-                    (self.error_banner, "background-color: #ffebe9; border-bottom: 1px solid #ff8182;"),
-                    (self.error_label, "color: #cf222e; font-weight: 500; background: transparent;"),
-                    (
-                        self.header_card,
-                        "QFrame#NotebookHeaderCard { background-color: #f6f8fa; color: #24292e; "
-                        "border-bottom: 1px solid #d0d7de; padding: 4px; }",
-                    ),
-                    (
-                        self.kernel_badge,
-                        "background-color: #da3633; color: #ffffff; font-weight: 600; "
-                        f"border-radius: 4px; padding: 3px 8px; font-size: {font_px('caption')}px;",
-                    ),
-                    (
-                        self.stats_label,
-                        f"color: #57606a; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;",
-                    ),
-                    (
-                        self.outline_panel,
-                        "QFrame#NotebookOutlinePanel { background-color: #f6f8fa; border-right: 1px solid #d0d7de; }",
-                    ),
-                    (
-                        self.outline_title,
-                        f"color: #57606a; font-size: {font_px('caption')}px; font-weight: 700; background: transparent;",
-                    ),
-                    (
-                        self.outline_tree,
-                        f"QTreeWidget {{ background-color: #f6f8fa; color: #24292e; border: none; "
-                        f"font-size: {font_px('footnote')}px; }} "
-                        "QTreeWidget::item { padding: 4px 6px; border-radius: 4px; } "
-                        "QTreeWidget::item:hover { background-color: #eaeef2; } "
-                        "QTreeWidget::item:selected { background-color: #0969da; color: #ffffff; }",
-                    ),
-                    (self.browser, "QTextBrowser { border: none; background-color: #f6f8fa; color: #24292e; }"),
-                ]
+            pal = viewer_palette()
+            accent, on_accent = pal.accent, pal.on_accent
+            btn_qss = (
+                f"QPushButton {{ background: {pal.btn_bg}; color: {pal.body_fg}; border: 1px solid {pal.btn_border}; "
+                f"border-radius: 5px; padding: 3px 9px; font-size: {font_px('caption')}px; }} "
+                f"QPushButton:hover {{ background: {pal.btn_hover}; border-color: {accent}; }} "
+                f"QPushButton:checked {{ background: {accent}; color: {on_accent}; border-color: {accent}; }}"
+            )
+            # The rendered notebook is document content and keeps its own page colours.
+            browser_qss = (
+                "QTextBrowser { border: none; background-color: #18181b; color: #e6edf3; }"
+                if dark
+                else "QTextBrowser { border: none; background-color: #f6f8fa; color: #24292e; }"
+            )
+            styles = [
+                (self.error_banner, f"background-color: {pal.err_bg}; border-bottom: 1px solid {pal.err_border};"),
+                (self.error_label, f"color: {pal.err_fg}; font-weight: 500; background: transparent;"),
+                (
+                    self.header_card,
+                    f"QFrame#NotebookHeaderCard {{ background-color: {pal.header_bg}; color: {pal.title_fg}; "
+                    f"border-bottom: 1px solid {pal.header_border}; padding: 4px; }}",
+                ),
+                (
+                    self.kernel_badge,
+                    f"background-color: {accent}; color: {on_accent}; font-weight: 600; "
+                    f"border-radius: 4px; padding: 3px 8px; font-size: {font_px('caption')}px;",
+                ),
+                (
+                    self.stats_label,
+                    f"color: {pal.secondary_fg}; font-size: {font_px('footnote')}px; font-weight: 500; background: transparent;",
+                ),
+                (
+                    self.outline_panel,
+                    f"QFrame#NotebookOutlinePanel {{ background-color: {pal.card_bg}; "
+                    f"border-right: 1px solid {pal.header_border}; }}",
+                ),
+                (
+                    self.outline_title,
+                    f"color: {pal.secondary_fg}; font-size: {font_px('caption')}px; font-weight: 700; background: transparent;",
+                ),
+                (
+                    self.outline_tree,
+                    f"QTreeWidget {{ background-color: {pal.card_bg}; color: {pal.body_fg}; border: none; "
+                    f"font-size: {font_px('footnote')}px; }} "
+                    "QTreeWidget::item { padding: 4px 6px; border-radius: 4px; } "
+                    f"QTreeWidget::item:hover {{ background-color: {pal.btn_hover}; }} "
+                    f"QTreeWidget::item:selected {{ background-color: {accent}; color: {on_accent}; }}",
+                ),
+                (self.browser, browser_qss),
+            ]
 
             for btn in (
                 self.btn_toggle_outline,

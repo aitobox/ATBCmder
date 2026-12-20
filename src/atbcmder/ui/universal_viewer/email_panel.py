@@ -28,7 +28,6 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_metrics import font_px, insets, space
-from atbcmder.ui.theme_binding import accent_fill
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .code_viewer import CodeViewerWidget
@@ -50,6 +49,7 @@ from .email_helpers import (
 )
 from .link_policy import LinkPolicy
 from .search_bar import ViewerSearchBar
+from .viewer_palette import viewer_palette
 from ..in_window_feedback import notify_in_window
 
 _log = logging.getLogger(__name__)
@@ -346,114 +346,69 @@ class EmailPanel(BaseViewerPanel):
         self._updating_theme = True
         try:
             dark = _panel_is_dark()
-            accent = accent_fill()
+            pal = viewer_palette()
+            accent, on_accent = pal.accent, pal.on_accent
             browser_dark = dark and not (self._light_paper and self._view_mode == "html")
-            if dark:
-                browser_qss = (
-                    "QTextBrowser { border: none; background-color: #1e1e20; color: #e6edf3; }"
-                    if browser_dark
-                    else "QTextBrowser { border: none; background-color: #ffffff; color: #1e1e1e; }"
-                )
-                mode_btn_qss = (
-                    f"QPushButton {{ background: #2c2c2e; color: #e5e5ea; border: 1px solid #48484e; "
-                    f"border-radius: 5px; padding: 3px 10px; font-size: {font_px('caption')}px; }} "
-                    f"QPushButton:hover {{ background: #36363a; border-color: #62a8ff; }} "
-                    f"QPushButton:checked {{ background: {accent}; color: #ffffff; border-color: {accent}; }}"
-                )
-                chip_base = (
-                    "QFrame#EmailAttachChip { background: #2c2c2e; color: #f5f5f7; "
-                    "border: 1px solid #48484e; border-radius: 6px; }"
-                )
-                chip_selected = (
-                    f"QFrame#EmailAttachChip {{ background: #2c3545; color: #ffffff; "
-                    f"border: 1px solid {accent}; border-radius: 6px; }}"
-                )
-                chip_btn_qss = (
-                    f"QPushButton {{ background: transparent; color: #f5f5f7; border: none; "
-                    f"padding: 2px 5px; font-size: {font_px('caption')}px; }} "
-                    "QPushButton:hover { color: #62a8ff; }"
-                )
-                styles = [
-                    (self.error_banner, "background-color: #3d1b1e; border-bottom: 1px solid #a33b41;"),
-                    (self.error_label, "color: #ff8a80; font-weight: 500; background: transparent;"),
-                    (
-                        self.header_card,
-                        "QFrame#EmailHeaderCard { background-color: #252528; color: #f5f5f7; "
-                        "border-bottom: 1px solid #3a3a3c; padding: 4px; }",
-                    ),
-                    (self.subject_label, "color: #f5f5f7; background: transparent;"),
-                    (self.from_label, f"font-size: {font_px('footnote')}px; color: #e5e5ea; background: transparent;"),
-                    (self.to_label, f"font-size: {font_px('footnote')}px; color: #a7a7ad; background: transparent;"),
-                    (self.cc_label, f"font-size: {font_px('footnote')}px; color: #a7a7ad; background: transparent;"),
-                    (self.reply_to_label, f"font-size: {font_px('footnote')}px; color: #a7a7ad; background: transparent;"),
-                    (self.date_label, f"font-size: {font_px('caption')}px; color: #8e8e93; background: transparent;"),
-                    (
-                        self.attach_frame,
-                        "QFrame#EmailAttachFrame { background-color: #222226; color: #f5f5f7; "
-                        "border-bottom: 1px solid #3a3a3c; padding: 4px; }",
-                    ),
-                    (self.af_title, f"font-size: {font_px('footnote')}px; font-weight: 600; color: #62a8ff; background: transparent;"),
-                    (
-                        self.attach_list,
-                        "QListWidget { background: transparent; border: none; color: #f5f5f7; } "
-                        "QListWidget::item { background: #2c2c2e; color: #f5f5f7; border: 1px solid #48484e; "
-                        "border-radius: 4px; padding: 2px 8px; margin-right: 6px; } "
-                        "QListWidget::item:hover { background: #36363a; color: #ffffff; border-color: #62a8ff; } "
-                        f"QListWidget::item:selected {{ background: {accent}; color: #ffffff; border-color: {accent}; }}",
-                    ),
-                    (self.browser, browser_qss),
-                ]
+            # The message body is document content: it keeps the colours of the e-mail CSS.
+            if browser_dark:
+                browser_qss = "QTextBrowser { border: none; background-color: #1e1e20; color: #e6edf3; }"
+            elif dark:
+                browser_qss = "QTextBrowser { border: none; background-color: #ffffff; color: #1e1e1e; }"
             else:
                 browser_qss = "QTextBrowser { border: none; background-color: #ffffff; color: #24292e; }"
-                mode_btn_qss = (
-                    f"QPushButton {{ background: #ffffff; color: #24292e; border: 1px solid #d0d7de; "
-                    f"border-radius: 5px; padding: 3px 10px; font-size: {font_px('caption')}px; }} "
-                    f"QPushButton:hover {{ background: #eef2ff; border-color: #0969da; }} "
-                    f"QPushButton:checked {{ background: #0969da; color: #ffffff; border-color: #0969da; }}"
-                )
-                chip_base = (
-                    "QFrame#EmailAttachChip { background: #ffffff; color: #1f2328; "
-                    "border: 1px solid #d0d7de; border-radius: 6px; }"
-                )
-                chip_selected = (
-                    "QFrame#EmailAttachChip { background: #e8f1ff; color: #0969da; "
-                    "border: 1px solid #0969da; border-radius: 6px; }"
-                )
-                chip_btn_qss = (
-                    f"QPushButton {{ background: transparent; color: #1f2328; border: none; "
-                    f"padding: 2px 5px; font-size: {font_px('caption')}px; }} "
-                    "QPushButton:hover { color: #0969da; }"
-                )
-                styles = [
-                    (self.error_banner, "background-color: #ffebe9; border-bottom: 1px solid #ff8182;"),
-                    (self.error_label, "color: #cf222e; font-weight: 500; background: transparent;"),
-                    (
-                        self.header_card,
-                        "QFrame#EmailHeaderCard { background-color: #f6f8fa; color: #1f2328; "
-                        "border-bottom: 1px solid #d0d7de; padding: 4px; }",
-                    ),
-                    (self.subject_label, "color: #1f2328; background: transparent;"),
-                    (self.from_label, f"font-size: {font_px('footnote')}px; color: #24292e; background: transparent;"),
-                    (self.to_label, f"font-size: {font_px('footnote')}px; color: #57606a; background: transparent;"),
-                    (self.cc_label, f"font-size: {font_px('footnote')}px; color: #57606a; background: transparent;"),
-                    (self.reply_to_label, f"font-size: {font_px('footnote')}px; color: #57606a; background: transparent;"),
-                    (self.date_label, f"font-size: {font_px('caption')}px; color: #8c959f; background: transparent;"),
-                    (
-                        self.attach_frame,
-                        "QFrame#EmailAttachFrame { background-color: #f0f4f9; color: #1f2328; "
-                        "border-bottom: 1px solid #d0d7de; padding: 4px; }",
-                    ),
-                    (self.af_title, f"font-size: {font_px('footnote')}px; font-weight: 600; color: #0969da; background: transparent;"),
-                    (
-                        self.attach_list,
-                        "QListWidget { background: transparent; border: none; color: #1f2328; } "
-                        "QListWidget::item { background: #ffffff; color: #1f2328; border: 1px solid #d0d7de; "
-                        "border-radius: 4px; padding: 2px 8px; margin-right: 6px; } "
-                        "QListWidget::item:hover { background: #eef2ff; color: #1f2328; border-color: #0969da; } "
-                        "QListWidget::item:selected { background: #0969da; color: #ffffff; border-color: #0969da; }",
-                    ),
-                    (self.browser, browser_qss),
-                ]
+            mode_btn_qss = (
+                f"QPushButton {{ background: {pal.btn_bg}; color: {pal.body_fg}; border: 1px solid {pal.btn_border}; "
+                f"border-radius: 5px; padding: 3px 10px; font-size: {font_px('caption')}px; }} "
+                f"QPushButton:hover {{ background: {pal.btn_hover}; border-color: {accent}; }} "
+                f"QPushButton:checked {{ background: {accent}; color: {on_accent}; border-color: {accent}; }}"
+            )
+            chip_base = (
+                f"QFrame#EmailAttachChip {{ background: {pal.btn_bg}; color: {pal.body_fg}; "
+                f"border: 1px solid {pal.btn_border}; border-radius: 6px; }}"
+            )
+            chip_selected = (
+                f"QFrame#EmailAttachChip {{ background: {pal.selected_bg}; color: {pal.selected_fg}; "
+                f"border: 1px solid {accent}; border-radius: 6px; }}"
+            )
+            chip_btn_qss = (
+                f"QPushButton {{ background: transparent; color: {pal.body_fg}; border: none; "
+                f"padding: 2px 5px; font-size: {font_px('caption')}px; }} "
+                f"QPushButton:hover {{ color: {pal.link_fg}; }}"
+            )
+            label_qss = "font-size: {size}px; color: {color}; background: transparent;"
+            styles = [
+                (self.error_banner, f"background-color: {pal.err_bg}; border-bottom: 1px solid {pal.err_border};"),
+                (self.error_label, f"color: {pal.err_fg}; font-weight: 500; background: transparent;"),
+                (
+                    self.header_card,
+                    f"QFrame#EmailHeaderCard {{ background-color: {pal.header_bg}; color: {pal.title_fg}; "
+                    f"border-bottom: 1px solid {pal.header_border}; padding: 4px; }}",
+                ),
+                (self.subject_label, f"color: {pal.title_fg}; background: transparent;"),
+                (self.from_label, label_qss.format(size=font_px("footnote"), color=pal.body_fg)),
+                (self.to_label, label_qss.format(size=font_px("footnote"), color=pal.secondary_fg)),
+                (self.cc_label, label_qss.format(size=font_px("footnote"), color=pal.secondary_fg)),
+                (self.reply_to_label, label_qss.format(size=font_px("footnote"), color=pal.secondary_fg)),
+                (self.date_label, label_qss.format(size=font_px("caption"), color=pal.secondary_fg)),
+                (
+                    self.attach_frame,
+                    f"QFrame#EmailAttachFrame {{ background-color: {pal.card_bg}; color: {pal.body_fg}; "
+                    f"border-bottom: 1px solid {pal.header_border}; padding: 4px; }}",
+                ),
+                (
+                    self.af_title,
+                    f"font-size: {font_px('footnote')}px; font-weight: 600; color: {pal.link_fg}; background: transparent;",
+                ),
+                (
+                    self.attach_list,
+                    f"QListWidget {{ background: transparent; border: none; color: {pal.body_fg}; }} "
+                    f"QListWidget::item {{ background: {pal.btn_bg}; color: {pal.body_fg}; border: 1px solid {pal.btn_border}; "
+                    "border-radius: 4px; padding: 2px 8px; margin-right: 6px; } "
+                    f"QListWidget::item:hover {{ background: {pal.btn_hover}; color: {pal.body_fg}; border-color: {accent}; }} "
+                    f"QListWidget::item:selected {{ background: {accent}; color: {on_accent}; border-color: {accent}; }}",
+                ),
+                (self.browser, browser_qss),
+            ]
 
             self._chip_styles = (chip_base, chip_selected, chip_btn_qss)
             for btn in (

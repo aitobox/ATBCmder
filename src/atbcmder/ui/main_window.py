@@ -738,6 +738,8 @@ class MainWindow(
         # Update Semantic prompt when path changes
         self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
         self.right_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
+        self.left_panel.path_changed.connect(lambda _: self._update_window_title())
+        self.right_panel.path_changed.connect(lambda _: self._update_window_title())
         # Synchronous navigation (cm_SyncChangeDir).
         self.left_panel.path_changed.connect(lambda p: self._on_panel_path_for_sync(self.left_panel, p))
         self.right_panel.path_changed.connect(lambda p: self._on_panel_path_for_sync(self.right_panel, p))
@@ -1177,6 +1179,7 @@ class MainWindow(
         self._init_complete = True
         self._apply_footer_metrics()
         ThemeManager.instance().theme_changed.connect(self._on_appearance_changed)
+        self._update_window_title()
 
     def _show_release_notes(self, from_version: str | None = None) -> None:
         try:
@@ -1442,6 +1445,7 @@ class MainWindow(
         middle = getattr(self, "middle_toolbar_bar", None)
         if middle is not None:
             middle.update_direction()
+        self._update_window_title()
 
     def _update_view_actions_state(self) -> None:
         if not self.active_panel:
@@ -1611,11 +1615,36 @@ class MainWindow(
     def _on_files_dropped(self, sources: list[str], dest_dir: str, move: bool) -> None:
         self._execute_copy_move(sources, dest_dir, move)
 
+    def _panel_path(self, panel: FilePanel | None) -> str:
+        try:
+            model = panel.current_model() if panel is not None else None
+        except RuntimeError:
+            return ""
+        return getattr(model, "current_path", "") or ""
+
+    def _update_window_title(self) -> None:
+        """Title the window with both panels' folders instead of the app name (#453).
+
+        On macOS the title bar also shows the active folder's icon through the
+        window file path; it is cleared for archive, network and search paths.
+        """
+        from .window_title import is_local_folder, window_title
+        left = self._panel_path(getattr(self, "left_panel", None))
+        right = self._panel_path(getattr(self, "right_panel", None))
+        title = window_title(left, right)
+        if self.windowTitle() != title:
+            self.setWindowTitle(title)
+        active = getattr(self, "_last_active_panel", None) or getattr(self, "left_panel", None)
+        active_path = self._panel_path(active)
+        file_path = active_path if is_local_folder(active_path) else ""
+        if self.windowFilePath() != file_path:
+            self.setWindowFilePath(file_path)
+
     def retranslate_ui(self) -> None:
         """Re-apply translations to window title and menu bar."""
         if getattr(self, "_toolbar_overflow", None) is not None:
             self._toolbar_overflow.retranslate_ui()
-        self.setWindowTitle(tr("ATBCmder"))
+        self._update_window_title()
         self.menuBar().clear()
         self._init_menu()
         self.populate_toolbar()

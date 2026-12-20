@@ -666,9 +666,10 @@ class TutorialEngine(QObject):
                                     return menu
                     try:
                         from atbcmder.core.i18n import tr
-                        translated_show = tr("Show").replace("&", "").strip().lower()
+                        # The menu is titled View since #452; "Show" covers older layouts.
+                        titles = {tr(t).replace("&", "").strip().lower() for t in ("View", "Show")}
                         for act in mb.actions():
-                            if act.text().replace("&", "").strip().lower() == translated_show:
+                            if act.text().replace("&", "").strip().lower() in titles:
                                 if act.menu() is not None:
                                     return act.menu()
                     except Exception as exc:  # falls back to the untranslated menu title

@@ -2395,9 +2395,8 @@ msgstr "Intrări din istoricul comenzilor:"
 msgid "Command:"
 msgstr "Comandă:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Comenzi"
+#~ msgid "Commands"
+#~ msgstr "Comenzi"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11280,9 +11279,8 @@ msgstr "Afișați bara de comenzi rapide"
 msgid "Show &File Properties"
 msgstr "Arată Proprietățile &Fișierului"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Arată Fișierele (&h) Ascunse/Sistem"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Arată Fișierele (&h) Ascunse/Sistem"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11689,8 +11687,8 @@ msgstr ""
 "Afișați bara de instrumente verticală între panourile de fișiere"
 ". Pentru a avea efect, necesită repornirea ATBCmder."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Afișați/Ascundeți butoanele tastelor &funcționale"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Afișați/Ascundeți butoanele tastelor &funcționale"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -16003,10 +16001,8 @@ msgstr "Ca sistemul"
 msgid "Favorites"
 msgstr "Favorite"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Arată"
+#~ msgid "Show"
+#~ msgstr "Arată"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19139,3 +19135,67 @@ msgstr "Mută în panoul din dreapta"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "Mută în panoul de sus"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Niciun vizualizator sau editor deschis)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Salt"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Ascunde butoanele tastelor &funcționale"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Ascunde fișierele &ascunse"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Ascunde &bara de instrumente"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Ascunde comanda semantică"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Ascunde starea sistemului în bara de instrumente"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Minimizează"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Ieși"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Configurări..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Afișează butoanele tastelor &funcționale"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Arată fișierele &ascunse"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Afișează &bara de instrumente"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Afișează comanda semantică"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Fereastră"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Zoom"

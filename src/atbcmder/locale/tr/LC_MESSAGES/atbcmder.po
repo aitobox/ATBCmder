@@ -2361,9 +2361,8 @@ msgstr "Komut geçmişi girişleri:"
 msgid "Command:"
 msgstr "Komut:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Komutlar"
+#~ msgid "Commands"
+#~ msgstr "Komutlar"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11228,9 +11227,8 @@ msgstr "Kısayol Çubuğunu Göster"
 msgid "Show &File Properties"
 msgstr "Dosya Özelliklerini &Göster"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Gizli/sistem &dosyalarını göster"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Gizli/sistem &dosyalarını göster"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11633,8 +11631,8 @@ msgstr ""
 "Dosya panelleri arasında dikey araç çubuğunu göster. Etkili olma"
 "sı için ATBCmder'ın yeniden başlatılması gerekir."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "&İşlev Tuşu Düğmelerini Göster/Gizle"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "&İşlev Tuşu Düğmelerini Göster/Gizle"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15917,10 +15915,8 @@ msgstr "Sistem"
 msgid "Favorites"
 msgstr "Favoriler"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Görünüm"
+#~ msgid "Show"
+#~ msgstr "Görünüm"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19053,3 +19049,67 @@ msgstr "Sağ panele taşı"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "Üst panele taşı"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Açık görüntüleyici veya düzenleyici yok)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Git"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "&İşlev Tuşu Düğmelerini Gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Gizli &dosyaları gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "&Araç Çubuğunu Gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Anlamsal Komutu Gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Araç Çubuğunda Sistem Durumunu Gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Küçült"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Çık"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Ayarlar..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "&İşlev Tuşu Düğmelerini Göster"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Gizli &dosyaları göster"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "&Araç Çubuğunu Göster"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Anlamsal Komutu Göster"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Pencere"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Yakınlaştır/Uzaklaştır"

@@ -1,5 +1,26 @@
 # Release Notes
 
+## Unreleased
+
+### Menu bar follows the standard macOS order
+
+The menus now read File, Edit, View, Go, Mark, Tools, Network, Tabs, Window, Help. Every command and keyboard shortcut works as before; only where the items live has changed.
+
+| Before | Now |
+| --- | --- |
+| Show menu | View menu |
+| Commands ➔ Go to Parent/Root Directory, Enter Full Path and Go, History Back/Forward, Show Directory History, Directory Hotlist, Swap Panels, Target = Source | Go menu |
+| Commands ➔ Search, Quick Search, Spotlight Search, Synchronize Dirs, Show Occupied Space, Run Terminal | Tools menu |
+| Commands ➔ File Properties / Attributes | File menu |
+| Commands ➔ Flat View (duplicate) | View ➔ Flat View |
+| Favorites menu | Tabs ➔ Favorites submenu |
+| Configuration ➔ Configuration of Directory Hotlist, File Associations, Folder Tabs, Archivers | Settings pages of the same name (their shortcuts still work) |
+| Configuration ➔ Save Position, Save Settings, Export/Import Configuration, Open Configuration Directory, Grant Filesystem Access, Background Operations | Tools menu |
+| Configuration ➔ Preferences... | ATBCmder ➔ Settings... on macOS (`Cmd+,`); Tools ➔ Preferences... on Linux |
+| File ➔ Exit | ATBCmder ➔ Quit ATBCmder on macOS; File ➔ Exit on Linux |
+| Show/Hide Toolbar, Semantic Command, Function Key Buttons, Hidden/System Files | View ➔ Show … or Hide …, named for what the item will do |
+| (new) | Window menu: Minimize, Zoom and the open viewers and editors |
+
 ## 3.5.1 (2026-12-18)
 
 - Standardized Linux Packaging, ARM64 DEB/RPM & Automated Repos: Unified release package naming across platforms, added Linux ARM64 `.deb` and `.rpm` packages, automated GPG-signed APT/RPM repository publishing and AUR updates, and aligned in-app updater asset matching

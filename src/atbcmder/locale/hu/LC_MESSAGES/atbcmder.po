@@ -2374,9 +2374,8 @@ msgstr "Parancselőzmények bejegyzései:"
 msgid "Command:"
 msgstr "Parancs:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Parancsok"
+#~ msgid "Commands"
+#~ msgstr "Parancsok"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11276,9 +11275,8 @@ msgstr "Parancsikonsor megjelenítése"
 msgid "Show &File Properties"
 msgstr "Fájl&tulajdonságok megjelenítése"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "&Rejtett/Rendszerfájlok mutatása"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "&Rejtett/Rendszerfájlok mutatása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11679,8 +11677,8 @@ msgstr ""
 "Függőleges eszköztár megjelenítése a fájlpanelek között. Az ATBC"
 "mder újraindítása szükséges."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "&Funkcióbillentyűk gombjainak megjelenítése/elrejtése"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "&Funkcióbillentyűk gombjainak megjelenítése/elrejtése"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15989,10 +15987,8 @@ msgstr "Rendszer szerint"
 msgid "Favorites"
 msgstr "Kedvencek"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Megjelenítés"
+#~ msgid "Show"
+#~ msgstr "Megjelenítés"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19125,3 +19121,67 @@ msgstr "Áthelyezés a jobb panelre"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "Áthelyezés a felső panelre"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Nincs megnyitott megjelenítő vagy szerkesztő)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Ugrás"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "&Funkcióbillentyűk gombjainak elrejtése"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "&Rejtett fájlok elrejtése"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Eszköztár elrejtése(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Szemantikus parancs elrejtése"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Rendszerállapot elrejtése az Eszköztárban"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Kis méret"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Kilépés"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Beállítások..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "&Funkcióbillentyűk gombjainak megjelenítése"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "&Rejtett fájlok megjelenítése"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Eszköztár megjelenítése(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Szemantikus parancs megjelenítése"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Ablak"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Nagyítás"

@@ -2369,9 +2369,8 @@ msgstr "Unosi povijesti naredbi:"
 msgid "Command:"
 msgstr "Naredba:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Naredbe"
+#~ msgid "Commands"
+#~ msgstr "Naredbe"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11228,9 +11227,8 @@ msgstr "Prikaži traku prečaca"
 msgid "Show &File Properties"
 msgstr "Prikaži svojstva &datoteka"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "prikaži &skrivene i sistemske datoteke"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "prikaži &skrivene i sistemske datoteke"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11631,8 +11629,8 @@ msgstr ""
 "Prikaži okomitu alatnu traku između ploča datoteka. Zahtijeva po"
 "novno pokretanje ATBCmdera da stupi na snagu."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Prikaži/sakrij &gumbe funkcijskih tipki"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Prikaži/sakrij &gumbe funkcijskih tipki"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15916,10 +15914,8 @@ msgstr "Kao sustav"
 msgid "Favorites"
 msgstr "Omiljeno"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Prikaži"
+#~ msgid "Show"
+#~ msgstr "Prikaži"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19052,3 +19048,67 @@ msgstr "Premjesti u desnu ploču"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "Premjesti u gornju ploču"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Nema otvorenih preglednika ili uređivača)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Idi"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Sakrij &gumbe funkcijskih tipki"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Sakrij &skrivene datoteke"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Sakrij &alatnu traku"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Sakrij semantičku naredbu"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Sakrij status sustava na alatnoj traci"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Minimiziraj"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Završi"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Postavke..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Prikaži &gumbe funkcijskih tipki"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Prikaži &skrivene datoteke"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Prikaži &alatnu traku"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Prikaži semantičku naredbu"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Prozor"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Zumiraj"

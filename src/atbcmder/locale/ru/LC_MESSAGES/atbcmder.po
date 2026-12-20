@@ -2375,9 +2375,8 @@ msgstr "Записи истории команд:"
 msgid "Command:"
 msgstr "Команда:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Команды"
+#~ msgid "Commands"
+#~ msgstr "Команды"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11299,9 +11298,8 @@ msgstr "Показать панель ярлыков"
 msgid "Show &File Properties"
 msgstr "С&войства файла..."
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "По&казать скрытые/системные файлы"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "По&казать скрытые/системные файлы"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11705,8 +11703,8 @@ msgstr ""
 "Показывать вертикальную панель инструментов между панелями. Треб"
 "уется перезапуск ATBCmder."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Показать/скрыть &функциональные клавиши"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Показать/скрыть &функциональные клавиши"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15928,10 +15926,8 @@ msgstr "Как в системе"
 msgid "Favorites"
 msgstr "Избранное"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Показать"
+#~ msgid "Show"
+#~ msgstr "Показать"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19064,3 +19060,67 @@ msgstr "Переместить в правую панель"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "Переместить в верхнюю панель"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Нет открытых просмотрщиков или редакторов)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Переход"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Скрыть &функциональные клавиши"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Скрыть с&крытые файлы"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Скрыть &панель инструментов"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Скрыть семантическую команду"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Скрыть состояние системы на панели инструментов"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Свернуть"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Завершить"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Настройки..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Показать &функциональные клавиши"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "По&казать скрытые файлы"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Показать &панель инструментов"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Показать семантическую команду"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Окно"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Изменить масштаб"

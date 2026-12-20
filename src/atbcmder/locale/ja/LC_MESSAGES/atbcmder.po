@@ -2302,9 +2302,8 @@ msgstr "コマンド履歴エントリ:"
 msgid "Command:"
 msgstr "コマンド："
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "コマンド"
+#~ msgid "Commands"
+#~ msgstr "コマンド"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -10961,9 +10960,8 @@ msgstr "ショートカットバーを表示"
 msgid "Show &File Properties"
 msgstr "ファイル属性の表示(&F)"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "隠しファイル・システムファイルを表示(&H)"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "隠しファイル・システムファイルを表示(&H)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11357,8 +11355,8 @@ msgid ""
 "TBCmder to take effect."
 msgstr "左右のファイルパネル間に垂直ツールバーを表示します。変更は ATBCmder 再起動後に反映されます。"
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "ファンクションキーバーの表示/非表示(&F)"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "ファンクションキーバーの表示/非表示(&F)"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15456,10 +15454,8 @@ msgstr "システムに合わせる"
 msgid "Favorites"
 msgstr "お気に入り"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "表示"
+#~ msgid "Show"
+#~ msgstr "表示"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18592,3 +18588,67 @@ msgstr "右パネルに移動"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "上パネルに移動"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "（開いているビューアやエディタはありません）"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "移動"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "ファンクションキーバーを非表示(&F)"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "隠しファイルを非表示(&H)"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "ツールバーを非表示(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "セマンティック コマンドを非表示"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "ツールバーのシステム状態を非表示"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "しまう"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "終了"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "設定..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "ファンクションキーバーを表示(&F)"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "隠しファイルを表示(&H)"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "ツールバーを表示(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "セマンティック コマンドを表示"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "ウインドウ"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "拡大/縮小"

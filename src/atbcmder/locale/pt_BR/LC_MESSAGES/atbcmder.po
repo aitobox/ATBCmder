@@ -2399,9 +2399,8 @@ msgstr "Entradas do histórico de comandos:"
 msgid "Command:"
 msgstr "Comando:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Comandos"
+#~ msgid "Commands"
+#~ msgstr "Comandos"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11313,9 +11312,8 @@ msgstr "Mostrar barra de atalhos"
 msgid "Show &File Properties"
 msgstr "Mostrar Propriedades de &Arquivo"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Mostrar arquivos &ocultos/de sistema."
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Mostrar arquivos &ocultos/de sistema."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11723,8 +11721,8 @@ msgstr ""
 "Mostrar barra de ferramentas vertical entre painéis de arquivos."
 " Requer reiniciar o ATBCmder."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Mostrar/ocultar e botões de teclas de &função"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Mostrar/ocultar e botões de teclas de &função"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15961,10 +15959,8 @@ msgstr "Sistema"
 msgid "Favorites"
 msgstr "Favoritos"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Mostrar"
+#~ msgid "Show"
+#~ msgstr "Mostrar"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19097,3 +19093,67 @@ msgstr "Mover para o painel direito"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "Mover para o painel superior"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Nenhum visualizador ou editor aberto)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Ir"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Ocultar botões de teclas de &função"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Ocultar arquivos &ocultos"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Ocultar &barra de ferramentas"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Ocultar comando semântico"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Ocultar status do sistema na barra de ferramentas"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Encerrar"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Ajustes..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Mostrar botões de teclas de &função"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Mostrar arquivos &ocultos"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Mostrar &barra de ferramentas"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Mostrar comando semântico"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Janela"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Zoom"

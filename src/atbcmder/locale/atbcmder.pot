@@ -421,7 +421,7 @@ msgstr ""
 msgid "&Abort"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1074
+#: src/atbcmder/ui/main_window_menus.py:1163
 msgid "&About"
 msgstr ""
 
@@ -444,21 +444,21 @@ msgstr ""
 msgid "&Close"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:793
+#: src/atbcmder/ui/main_window_menus.py:815
 msgid "&Close Tab"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1026
+#: src/atbcmder/ui/main_window_menus.py:1115
 msgid "&Contents"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:296
+#: src/atbcmder/ui/main_window_menus.py:373
 #: src/atbcmder/ui/editor/window.py:348
 #: src/atbcmder/ui/editor/window.py:2020
 msgid "&Copy"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:855
+#: src/atbcmder/ui/main_window_menus.py:877
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr ""
 
@@ -485,11 +485,11 @@ msgstr ""
 msgid "&Duplicate Line"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:969
+#: src/atbcmder/ui/main_window_menus.py:1007
 msgid "&Export Configuration..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:229
+#: src/atbcmder/ui/main_window_menus.py:305
 msgid "&Extract Files..."
 msgstr ""
 
@@ -502,7 +502,7 @@ msgstr ""
 msgid "&Find..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:576
+#: src/atbcmder/ui/main_window_menus.py:643
 msgid "&Flat view"
 msgstr ""
 
@@ -525,7 +525,7 @@ msgstr ""
 msgid "&Help"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:732
+#: src/atbcmder/ui/main_window_menus.py:754
 msgid "&Horizontal Panels Mode"
 msgstr ""
 
@@ -533,15 +533,15 @@ msgstr ""
 msgid "&Ignore"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:974
+#: src/atbcmder/ui/main_window_menus.py:1012
 msgid "&Import Configuration..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1051
+#: src/atbcmder/ui/main_window_menus.py:1140
 msgid "&Keyboard"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1064
+#: src/atbcmder/ui/main_window_menus.py:1153
 msgid "&License & Registration..."
 msgstr ""
 
@@ -550,15 +550,15 @@ msgstr ""
 msgid "&Line Numbers"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:839
+#: src/atbcmder/ui/main_window_menus.py:861
 msgid "&Load Tabs from File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:751
+#: src/atbcmder/ui/main_window_menus.py:773
 msgid "&Manage Connections..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:778
+#: src/atbcmder/ui/main_window_menus.py:800
 msgid "&New Tab"
 msgstr ""
 
@@ -574,25 +574,25 @@ msgstr ""
 msgid "&Open"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:224
+#: src/atbcmder/ui/main_window_menus.py:300
 msgid "&Pack Files..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:301
+#: src/atbcmder/ui/main_window_menus.py:378
 #: src/atbcmder/ui/editor/window.py:353
 #: src/atbcmder/ui/editor/window.py:2021
 msgid "&Paste"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:745
+#: src/atbcmder/ui/main_window_menus.py:767
 msgid "&Quick Connect..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:510
+#: src/atbcmder/ui/main_window_menus.py:925
 msgid "&Quick Search"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:620
+#: src/atbcmder/ui/main_window_menus.py:648
 msgid "&Quick View Panel"
 msgstr ""
 
@@ -601,7 +601,7 @@ msgstr ""
 msgid "&Redo"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:694
+#: src/atbcmder/ui/main_window_menus.py:716
 msgid "&Refresh"
 msgstr ""
 
@@ -610,7 +610,7 @@ msgstr ""
 msgid "&Reload / Revert"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:783
+#: src/atbcmder/ui/main_window_menus.py:805
 msgid "&Rename Tab"
 msgstr ""
 
@@ -638,15 +638,15 @@ msgstr ""
 msgid "&Save"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:834
+#: src/atbcmder/ui/main_window_menus.py:856
 msgid "&Save Tabs to File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:769
+#: src/atbcmder/ui/main_window_menus.py:791
 msgid "&Saved Connections"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:499
+#: src/atbcmder/ui/main_window_menus.py:919
 msgid "&Search..."
 msgstr ""
 
@@ -668,17 +668,17 @@ msgstr ""
 msgid "&Stop Search"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:613
+#: src/atbcmder/ui/main_window_menus.py:638
 msgid "&Thumbnails view"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:285
+#: src/atbcmder/ui/main_window_menus.py:362
 #: src/atbcmder/ui/editor/window.py:331
 #: src/atbcmder/ui/editor/window.py:2017
 msgid "&Undo"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:250
+#: src/atbcmder/ui/main_window_menus.py:326
 msgid "&Verify Checksum..."
 msgstr ""
 
@@ -686,7 +686,7 @@ msgstr ""
 msgid "&View"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1056
+#: src/atbcmder/ui/main_window_menus.py:1145
 msgid "&Visit ATBCmder Website"
 msgstr ""
 
@@ -758,6 +758,10 @@ msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:977
 msgid "(No history yet)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/markdown_panel.py:309
@@ -1106,7 +1110,7 @@ msgstr ""
 msgid "ATBCmder"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:433
+#: src/atbcmder/ui/main_window_toolbar.py:435
 msgid "ATBCmder Pro (Lifetime License) — Click to view"
 msgstr ""
 
@@ -1472,7 +1476,7 @@ msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:949
 #: src/atbcmder/ui/split_link_dlg.py:396
-#: src/atbcmder/ui/main_window_menus.py:1210
+#: src/atbcmder/ui/main_window_menus.py:1299
 #: src/atbcmder/ui/external_app_dialog.py:76
 #: src/atbcmder/ui/editor/window.py:865
 #: src/atbcmder/ui/options/page_file_associations.py:185
@@ -1674,7 +1678,7 @@ msgstr ""
 msgid "Applications"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1207
+#: src/atbcmder/ui/main_window_menus.py:1296
 msgid "Applications (*.app)"
 msgstr ""
 
@@ -2106,7 +2110,7 @@ msgstr ""
 msgid "Background"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1016
+#: src/atbcmder/ui/main_window_menus.py:989
 msgid "Background &Operations..."
 msgstr ""
 
@@ -2310,7 +2314,7 @@ msgstr ""
 msgid "Brief View Mode"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:603
+#: src/atbcmder/ui/main_window_menus.py:628
 #: src/atbcmder/core/commands/dummy_i18n.py:13
 #: cmd:cm_BriefView:0
 msgid "Brief view"
@@ -2480,11 +2484,11 @@ msgstr ""
 msgid "Calculate"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:207
+#: src/atbcmder/ui/main_window_menus.py:283
 msgid "Calculate &Occupied Space"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:244
+#: src/atbcmder/ui/main_window_menus.py:320
 msgid "Calculate Check&sum..."
 msgstr ""
 
@@ -2920,7 +2924,7 @@ msgstr ""
 msgid "Center images"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:197
+#: src/atbcmder/ui/main_window_menus.py:268
 msgid "Change &Attributes..."
 msgstr ""
 
@@ -3003,7 +3007,7 @@ msgstr ""
 msgid "Chart"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1043
+#: src/atbcmder/ui/main_window_menus.py:1132
 msgid "Check for &Updates"
 msgstr ""
 
@@ -3118,11 +3122,11 @@ msgstr ""
 msgid "Clean Selected"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_tool_panels.py:176
+#: src/atbcmder/ui/main_window_tool_panels.py:173
 msgid "Clean System"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:913
+#: src/atbcmder/ui/main_window_menus.py:976
 msgid "Clean System..."
 msgstr ""
 
@@ -3211,7 +3215,7 @@ msgid "Clear grouping"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel_tab.py:296
-#: src/atbcmder/ui/main_window_menus.py:682
+#: src/atbcmder/ui/main_window_menus.py:704
 msgid "Clear the file mask and quick filter so every file is listed again"
 msgstr ""
 
@@ -3302,7 +3306,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:798
+#: src/atbcmder/ui/main_window_menus.py:820
 msgid "Close &All Tabs"
 msgstr ""
 
@@ -3326,7 +3330,7 @@ msgid "Close Current Tab"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1209
-#: src/atbcmder/ui/main_window_menus.py:803
+#: src/atbcmder/ui/main_window_menus.py:825
 #: src/atbcmder/core/commands/dummy_i18n.py:453
 #: cmd:cm_CloseDuplicateTabs:0
 msgid "Close Duplicate Tabs"
@@ -3495,7 +3499,7 @@ msgstr ""
 msgid "Columns view"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:239
+#: src/atbcmder/ui/main_window_menus.py:315
 msgid "Com&bine Files..."
 msgstr ""
 
@@ -3559,10 +3563,6 @@ msgstr ""
 msgid "Command:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:497
-msgid "Commands"
-msgstr ""
-
 #: src/atbcmder/ui/main_window_file_commands.py:948
 msgid "Comment for %s:"
 msgstr ""
@@ -3587,7 +3587,7 @@ msgstr ""
 msgid "Compare Contents"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:488
+#: src/atbcmder/ui/main_window_menus.py:565
 #: src/atbcmder/ui/tooltip_registry.py:150
 #: src/atbcmder/ui/tooltip_registry.py:303
 #: src/atbcmder/ui/options/page_hotkeys.py:138
@@ -3616,7 +3616,7 @@ msgid ""
 "d right panels."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:212
+#: src/atbcmder/ui/main_window_menus.py:288
 msgid "Compare by &Contents"
 msgstr ""
 
@@ -3754,7 +3754,6 @@ msgid "Config Directory Hot List"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_app_commands.py:89
-#: src/atbcmder/ui/main_window_menus.py:930
 #: src/atbcmder/ui/options/page_log.py:30
 msgid "Configuration"
 msgstr ""
@@ -3780,28 +3779,28 @@ msgstr ""
 msgid "Configuration imported from %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:949
+#: src/atbcmder/ui/main_window_menus.py:201
 #: src/atbcmder/core/commands/dummy_i18n.py:467
 #: cmd:cm_ConfigArchivers:0
 msgid "Configuration of Archivers"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:931
+#: src/atbcmder/ui/main_window_menus.py:198
 msgid "Configuration of Directory Hotlist"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1282
-#: src/atbcmder/ui/main_window_menus.py:878
+#: src/atbcmder/ui/main_window_menus.py:902
 #: cmd:cm_ConfigFavoriteTabs:0
 msgid "Configuration of Favorite Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:937
+#: src/atbcmder/ui/main_window_menus.py:199
 msgid "Configuration of File &Associations"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1277
-#: src/atbcmder/ui/main_window_menus.py:943
+#: src/atbcmder/ui/main_window_menus.py:200
 #: src/atbcmder/core/commands/dummy_i18n.py:468
 #: cmd:cm_ConfigFolderTabs:0
 msgid "Configuration of folder tabs"
@@ -4114,7 +4113,7 @@ msgstr ""
 msgid "Connect via SFTP"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:746
+#: src/atbcmder/ui/main_window_menus.py:768
 msgid ""
 "Connect without saving.\n"
 "\n"
@@ -4135,14 +4134,14 @@ msgstr ""
 msgid "Connection Details"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:754
+#: src/atbcmder/ui/main_window_menus.py:776
 msgid ""
 "Connection Manager.\n"
 "\n"
 "Add, edit, delete and connect to saved FTP/SFTP/Samba connections."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:756
+#: src/atbcmder/ui/main_window_menus.py:778
 msgid ""
 "Connection Manager.\n"
 "\n"
@@ -4240,7 +4239,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_commands.py:535
 #: src/atbcmder/ui/paste_rename_dialog.py:67
 #: src/atbcmder/ui/main_window_file_ops.py:132
-#: src/atbcmder/ui/main_window_menus.py:156
+#: src/atbcmder/ui/main_window_menus.py:227
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:283
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:470
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector.py:313
@@ -4300,7 +4299,7 @@ msgstr ""
 msgid "Copy File Name to Clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:451
+#: src/atbcmder/ui/main_window_menus.py:528
 msgid "Copy Filenames to Clipboard"
 msgstr ""
 
@@ -4322,7 +4321,7 @@ msgstr ""
 msgid "Copy Full Path"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:456
+#: src/atbcmder/ui/main_window_menus.py:533
 msgid "Copy Full Paths to Clipboard"
 msgstr ""
 
@@ -4454,7 +4453,7 @@ msgstr ""
 msgid "Copy XPath (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:461
+#: src/atbcmder/ui/main_window_menus.py:538
 msgid "Copy all shown &columns"
 msgstr ""
 
@@ -4912,13 +4911,13 @@ msgstr ""
 msgid "Cover Offset"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:191
+#: src/atbcmder/ui/main_window_menus.py:262
 msgid "Create &Hard Link..."
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1298
 #: src/atbcmder/ui/main_window_file_commands.py:133
-#: src/atbcmder/ui/main_window_menus.py:166
+#: src/atbcmder/ui/main_window_menus.py:237
 #: src/atbcmder/ui/tooltip_registry.py:59
 #: src/atbcmder/ui/tooltip_registry.py:223
 #: src/atbcmder/ui/options/page_hotkeys.py:285
@@ -4937,7 +4936,7 @@ msgstr ""
 msgid "Create New Folder"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:186
+#: src/atbcmder/ui/main_window_menus.py:257
 msgid "Create Symbolic &Link..."
 msgstr ""
 
@@ -5061,7 +5060,7 @@ msgstr ""
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:291
+#: src/atbcmder/ui/main_window_menus.py:368
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:2019
 msgid "Cu&t"
@@ -5304,7 +5303,7 @@ msgstr ""
 
 #: src/atbcmder/ui/script_manager_dialog.py:218
 #: src/atbcmder/ui/main_window.py:1829
-#: src/atbcmder/ui/main_window_menus.py:172
+#: src/atbcmder/ui/main_window_menus.py:243
 #: src/atbcmder/ui/main_window_support.py:132
 #: src/atbcmder/ui/options/page_file_associations.py:346
 #: src/atbcmder/ui/options/page_log.py:147
@@ -5461,7 +5460,7 @@ msgstr ""
 msgid "Description:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:386
+#: src/atbcmder/ui/main_window_menus.py:463
 msgid "Deselect All"
 msgstr ""
 
@@ -5485,7 +5484,7 @@ msgstr ""
 msgid "Deselect Group"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:403
+#: src/atbcmder/ui/main_window_menus.py:480
 msgid "Deselect Group (Wildcard)..."
 msgstr ""
 
@@ -5494,7 +5493,7 @@ msgstr ""
 msgid "Deselect Group by Pattern"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:415
+#: src/atbcmder/ui/main_window_menus.py:492
 msgid "Deselect Matching Extension"
 msgstr ""
 
@@ -5617,7 +5616,7 @@ msgstr ""
 msgid "Directory"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:505
+#: src/atbcmder/ui/main_window_menus.py:606
 msgid "Directory &Hotlist"
 msgstr ""
 
@@ -5828,7 +5827,7 @@ msgstr ""
 msgid "Disk Benchmark"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:901
+#: src/atbcmder/ui/main_window_menus.py:964
 msgid "Disk Benchmark..."
 msgstr ""
 
@@ -5842,7 +5841,7 @@ msgstr ""
 msgid "Disk Usage Analyzer"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:896
+#: src/atbcmder/ui/main_window_menus.py:959
 msgid "Disk Usage Analyzer..."
 msgstr ""
 
@@ -6227,8 +6226,8 @@ msgid ""
 msgstr ""
 
 #: src/atbcmder/ui/script_manager_dialog.py:216
-#: src/atbcmder/ui/main_window_menus.py:151
-#: src/atbcmder/ui/main_window_menus.py:283
+#: src/atbcmder/ui/main_window_menus.py:222
+#: src/atbcmder/ui/main_window_menus.py:360
 #: src/atbcmder/ui/editor/window.py:329
 #: src/atbcmder/ui/editor/window.py:2016
 #: src/atbcmder/ui/options/page_file_associations.py:148
@@ -6508,7 +6507,7 @@ msgid "Ending (last character before a typed dot . must match)"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:572
-#: src/atbcmder/ui/main_window_menus.py:515
+#: src/atbcmder/ui/main_window_menus.py:585
 #: src/atbcmder/ui/tooltip_registry.py:84
 #: src/atbcmder/ui/options/page_hotkeys.py:183
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:289
@@ -6684,7 +6683,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_commands.py:873
 #: src/atbcmder/ui/main_window_file_commands.py:883
 #: src/atbcmder/ui/main_window_toolbar.py:219
-#: src/atbcmder/ui/main_window_menus.py:1201
+#: src/atbcmder/ui/main_window_menus.py:1290
 #: src/atbcmder/ui/diff_viewer.py:753
 #: src/atbcmder/core/fs_model.py:1001
 #: src/atbcmder/ui/editor/window.py:624
@@ -6902,7 +6901,7 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1218
 #: src/atbcmder/ui/main_window.py:1632
-#: src/atbcmder/ui/main_window_menus.py:266
+#: src/atbcmder/ui/main_window_menus.py:343
 #: src/atbcmder/ui/tutorial/tutorial_card.py:465
 msgid "Exit"
 msgstr ""
@@ -7537,7 +7536,7 @@ msgstr ""
 msgid "Failed to launch %s. The application may have been moved or deleted."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1201
+#: src/atbcmder/ui/main_window_menus.py:1290
 msgid ""
 "Failed to launch application:\n"
 "%s"
@@ -7677,7 +7676,7 @@ msgstr ""
 msgid "Favorite Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:864
+#: src/atbcmder/ui/main_window_menus.py:888
 msgid "Favorites"
 msgstr ""
 
@@ -7699,7 +7698,7 @@ msgstr ""
 msgid "Feed to Listbox"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:144
+#: src/atbcmder/ui/main_window_menus.py:215
 #: src/atbcmder/core/tree_model.py:228
 #: src/atbcmder/ui/editor/window.py:290
 #: src/atbcmder/ui/editor/window.py:2008
@@ -7785,7 +7784,7 @@ msgstr ""
 msgid "File Properties"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:582
+#: src/atbcmder/ui/main_window_menus.py:278
 msgid "File Properties / Attributes"
 msgstr ""
 
@@ -8628,7 +8627,7 @@ msgstr ""
 msgid "Frontmatter"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:608
+#: src/atbcmder/ui/main_window_menus.py:633
 msgid "Full"
 msgstr ""
 
@@ -8754,7 +8753,7 @@ msgstr ""
 msgid "Generating QuickLook preview…"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1069
+#: src/atbcmder/ui/main_window_menus.py:1158
 msgid "Get ATBCmder for &macOS..."
 msgstr ""
 
@@ -8781,6 +8780,10 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/font_panel.py:476
 #: src/atbcmder/ui/universal_viewer/font_panel.py:1154
 msgid "Glyphs"
+msgstr ""
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:236
@@ -8856,7 +8859,7 @@ msgid "Go to Offset…"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:573
-#: src/atbcmder/ui/main_window_menus.py:520
+#: src/atbcmder/ui/main_window_menus.py:575
 #: src/atbcmder/ui/options/page_hotkeys.py:121
 #: src/atbcmder/ui/options/page_hotkeys.py:232
 msgid "Go to Parent Directory"
@@ -8896,7 +8899,7 @@ msgid "Go to Previous Tab (Ctrl)"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:573
-#: src/atbcmder/ui/main_window_menus.py:525
+#: src/atbcmder/ui/main_window_menus.py:580
 #: src/atbcmder/ui/options/page_hotkeys.py:122
 #: src/atbcmder/ui/options/page_hotkeys.py:235
 msgid "Go to Root Directory"
@@ -9043,7 +9046,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window_config_commands.py:238
 #: src/atbcmder/ui/permission_onboarding.py:190
 #: src/atbcmder/ui/permission_onboarding.py:191
-#: src/atbcmder/ui/main_window_menus.py:988
+#: src/atbcmder/ui/main_window_menus.py:1023
 #: src/atbcmder/core/commands/dummy_i18n.py:469
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:789
 #: cmd:cm_GrantFilesystemAccess:0
@@ -9147,7 +9150,7 @@ msgstr ""
 msgid "Heal"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1025
+#: src/atbcmder/ui/main_window_menus.py:1114
 #: src/atbcmder/core/commands/dummy_i18n.py:437
 #: src/atbcmder/ui/editor/window.py:488
 #: src/atbcmder/ui/editor/window.py:2047
@@ -9188,6 +9191,18 @@ msgstr ""
 msgid "Hex (2)"
 msgstr ""
 
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr ""
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr ""
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:450
 msgid "Hide Details..."
 msgstr ""
@@ -9201,11 +9216,19 @@ msgstr ""
 msgid "Hide Schema DDL"
 msgstr ""
 
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:232
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:308
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:313
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:439
 msgid "Hide System Monitor"
+msgstr ""
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_packer.py:151
@@ -9236,7 +9259,7 @@ msgid ""
 "d right panels."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:535
+#: src/atbcmder/ui/main_window_menus.py:591
 msgid "History Back"
 msgstr ""
 
@@ -9244,7 +9267,7 @@ msgstr ""
 msgid "History Back Navigation"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:540
+#: src/atbcmder/ui/main_window_menus.py:596
 msgid "History Forward"
 msgstr ""
 
@@ -9657,7 +9680,7 @@ msgstr ""
 msgid "Intensity:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1031
+#: src/atbcmder/ui/main_window_menus.py:1120
 msgid "Interactive &Tutorial..."
 msgstr ""
 
@@ -9742,7 +9765,7 @@ msgstr ""
 msgid "Invalid regular expression: %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:391
+#: src/atbcmder/ui/main_window_menus.py:468
 #: src/atbcmder/ui/sync_dirs_dlg.py:1378
 #: src/atbcmder/ui/options/page_hotkeys.py:274
 msgid "Invert Selection"
@@ -10051,7 +10074,7 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window.py:886
 #: src/atbcmder/ui/main_window.py:1624
-#: src/atbcmder/ui/main_window_toolbar.py:467
+#: src/atbcmder/ui/main_window_toolbar.py:469
 #: src/atbcmder/ui/universal_viewer/font_panel.py:915
 msgid "License"
 msgstr ""
@@ -10207,7 +10230,7 @@ msgstr ""
 msgid "Load Playlist..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:443
+#: src/atbcmder/ui/main_window_menus.py:520
 #: src/atbcmder/core/commands/dummy_i18n.py:458
 #: cmd:cm_LoadSelectionFromClip:0
 msgid "Load Selection from Clipboard"
@@ -10218,7 +10241,7 @@ msgstr ""
 msgid "Load Selection from File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:438
+#: src/atbcmder/ui/main_window_menus.py:515
 msgid "Load Selection from File..."
 msgstr ""
 
@@ -10243,7 +10266,7 @@ msgid "Load saved tab"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1266
-#: src/atbcmder/ui/main_window_menus.py:850
+#: src/atbcmder/ui/main_window_menus.py:872
 #: cmd:cm_LoadFavoriteTabs:0
 msgid "Load tabs from Favorite Tabs"
 msgstr ""
@@ -10349,14 +10372,14 @@ msgid "Lock tab (no navigation)"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1222
-#: src/atbcmder/ui/main_window_menus.py:809
-#: src/atbcmder/ui/main_window_menus.py:1101
+#: src/atbcmder/ui/main_window_menus.py:831
+#: src/atbcmder/ui/main_window_menus.py:1190
 #: cmd:cm_SetTabOptionLock:0
 msgid "Lock this tab"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1223
-#: src/atbcmder/ui/main_window_menus.py:814
+#: src/atbcmder/ui/main_window_menus.py:836
 #: cmd:cm_SetTabOptionLockWithSubdirs:0
 msgid "Locked, but directory changes allowed"
 msgstr ""
@@ -10557,7 +10580,7 @@ msgstr ""
 msgid "Map Network Drive"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:382
+#: src/atbcmder/ui/main_window_menus.py:459
 msgid "Mark"
 msgstr ""
 
@@ -10833,6 +10856,10 @@ msgstr ""
 msgid "Min size:"
 msgstr ""
 
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:284
 msgid "Minimize Window"
 msgstr ""
@@ -10944,7 +10971,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2886
 #: src/atbcmder/ui/main_window_file_ops.py:132
 #: src/atbcmder/ui/main_window_file_ops.py:350
-#: src/atbcmder/ui/main_window_menus.py:161
+#: src/atbcmder/ui/main_window_menus.py:232
 msgid "Move"
 msgstr ""
 
@@ -11106,7 +11133,7 @@ msgstr ""
 msgid "Moving to Trash..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:217
+#: src/atbcmder/ui/main_window_menus.py:293
 msgid "Multi-&Rename Tool"
 msgstr ""
 
@@ -11241,7 +11268,7 @@ msgstr ""
 msgid "Navigation History"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:744
+#: src/atbcmder/ui/main_window_menus.py:766
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:348
 msgid "Network"
 msgstr ""
@@ -11251,7 +11278,7 @@ msgstr ""
 msgid "Network & Hardware"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:761
+#: src/atbcmder/ui/main_window_menus.py:783
 msgid "Network &Disconnect"
 msgstr ""
 
@@ -12019,7 +12046,7 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:788
+#: src/atbcmder/ui/main_window_menus.py:810
 msgid "Open &Folder in a New Tab"
 msgstr ""
 
@@ -12033,7 +12060,7 @@ msgstr ""
 msgid "Open Checksum File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:980
+#: src/atbcmder/ui/main_window_menus.py:1017
 #: src/atbcmder/core/commands/dummy_i18n.py:230
 #: cmd:cm_OpenConfigDirectory:0
 msgid "Open Configuration Directory"
@@ -13145,8 +13172,7 @@ msgstr ""
 msgid "Preferences dialog, Save Settings, Save Position"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:998
-#: src/atbcmder/ui/main_window_menus.py:1005
+#: src/atbcmder/ui/main_window_menus.py:1034
 msgid "Preferences..."
 msgstr ""
 
@@ -13386,7 +13412,7 @@ msgstr ""
 msgid "Private Key:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:432
+#: src/atbcmder/ui/main_window_toolbar.py:434
 msgid "Pro"
 msgstr ""
 
@@ -13684,6 +13710,10 @@ msgid ""
 "ze via Tools → View Recently Modified Files/Folders..."
 msgstr ""
 
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/system_status_panel.py:716
 #: src/atbcmder/ui/system_tools/system_status_panel.py:767
 msgid "Quit %1"
@@ -13739,7 +13769,7 @@ msgstr ""
 msgid "Raw Source"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:726
+#: src/atbcmder/ui/main_window_menus.py:748
 msgid "Re&verse Order"
 msgstr ""
 
@@ -13999,7 +14029,7 @@ msgstr ""
 msgid "Relative Path"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1036
+#: src/atbcmder/ui/main_window_menus.py:1125
 msgid "Release &Notes"
 msgstr ""
 
@@ -14038,7 +14068,7 @@ msgstr ""
 msgid "Reload the file from disk"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:873
+#: src/atbcmder/ui/main_window_menus.py:897
 #: cmd:cm_ReloadFavoriteTabs:0
 msgid "Reload the last Favorite Tabs loaded"
 msgstr ""
@@ -14120,7 +14150,7 @@ msgid "Removing watermark…"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1824
-#: src/atbcmder/ui/main_window_menus.py:178
+#: src/atbcmder/ui/main_window_menus.py:249
 #: src/atbcmder/ui/dialogs.py:538
 #: src/atbcmder/ui/dialogs.py:603
 #: src/atbcmder/ui/options/page_favorite_tabs.py:70
@@ -14250,7 +14280,7 @@ msgstr ""
 msgid "Reply-To:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:868
+#: src/atbcmder/ui/main_window_menus.py:892
 #: cmd:cm_ResaveFavoriteTabs:0
 msgid "Resave on the last Favorite Tabs loaded"
 msgstr ""
@@ -14348,7 +14378,7 @@ msgstr ""
 msgid "Restore Purchases"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:428
+#: src/atbcmder/ui/main_window_menus.py:505
 msgid "Restore Selection"
 msgstr ""
 
@@ -14552,7 +14582,7 @@ msgstr ""
 msgid "Rotate: %d°"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:551
+#: src/atbcmder/ui/main_window_menus.py:947
 msgid "Run &Terminal"
 msgstr ""
 
@@ -14869,13 +14899,13 @@ msgstr ""
 msgid "Save Playlist..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:956
+#: src/atbcmder/ui/main_window_menus.py:995
 #: src/atbcmder/core/commands/dummy_i18n.py:466
 #: cmd:cm_ConfigSavePos:0
 msgid "Save Position"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:423
+#: src/atbcmder/ui/main_window_menus.py:500
 msgid "Save Selection"
 msgstr ""
 
@@ -14888,11 +14918,11 @@ msgstr ""
 msgid "Save Selection to File"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:433
+#: src/atbcmder/ui/main_window_menus.py:510
 msgid "Save Selection to File..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:963
+#: src/atbcmder/ui/main_window_menus.py:1002
 #: src/atbcmder/core/commands/dummy_i18n.py:465
 #: cmd:cm_ConfigSaveSettings:0
 msgid "Save Settings"
@@ -14945,13 +14975,13 @@ msgid "Save changes to this connection"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1261
-#: src/atbcmder/ui/main_window_menus.py:845
+#: src/atbcmder/ui/main_window_menus.py:867
 #: cmd:cm_SaveFavoriteTabs:0
 msgid "Save current tabs to a New Favorite Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:957
-#: src/atbcmder/ui/main_window_menus.py:958
+#: src/atbcmder/ui/main_window_menus.py:996
+#: src/atbcmder/ui/main_window_menus.py:997
 msgid "Save current window position, size and splitter proportions"
 msgstr ""
 
@@ -15396,7 +15426,7 @@ msgstr ""
 msgid "Secure Delete (Wipe) Files"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:259
+#: src/atbcmder/ui/main_window_menus.py:335
 msgid "Secure Delete (Wipe)..."
 msgstr ""
 
@@ -15428,7 +15458,7 @@ msgstr ""
 msgid "Select &All"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:307
+#: src/atbcmder/ui/main_window_menus.py:384
 #: src/atbcmder/ui/sync_dirs_dlg.py:1377
 msgid "Select All"
 msgstr ""
@@ -15449,11 +15479,11 @@ msgstr ""
 msgid "Select All with Current Name"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:467
+#: src/atbcmder/ui/main_window_menus.py:544
 msgid "Select All with Same &Name"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:472
+#: src/atbcmder/ui/main_window_menus.py:549
 msgid "Select All with Same Name and E&xtension"
 msgstr ""
 
@@ -15462,7 +15492,7 @@ msgstr ""
 msgid "Select All with Same Name and Extension"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:1213
+#: src/atbcmder/ui/main_window_menus.py:1302
 #: src/atbcmder/ui/external_app_dialog.py:50
 #: src/atbcmder/ui/external_app_dialog.py:63
 #: src/atbcmder/ui/external_app_dialog.py:74
@@ -15590,7 +15620,7 @@ msgstr ""
 msgid "Select Group"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:398
+#: src/atbcmder/ui/main_window_menus.py:475
 msgid "Select Group (Wildcard)..."
 msgstr ""
 
@@ -15612,7 +15642,7 @@ msgstr ""
 msgid "Select Left Directory"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:410
+#: src/atbcmder/ui/main_window_menus.py:487
 msgid "Select Matching Extension"
 msgstr ""
 
@@ -16115,6 +16145,10 @@ msgstr ""
 msgid "Settings saved"
 msgstr ""
 
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:350
 msgid "Setup Plugins"
 msgstr ""
@@ -16150,7 +16184,7 @@ msgstr ""
 msgid "Shift+F3 always opens the built-in viewer."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:568
+#: src/atbcmder/ui/main_window_menus.py:942
 msgid "Sho&w Occupied Space"
 msgstr ""
 
@@ -16163,25 +16197,28 @@ msgstr ""
 msgid "ShortcutBar"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr ""
-
-#: src/atbcmder/ui/main_window_menus.py:681
+#: src/atbcmder/ui/main_window_menus.py:703
 msgid "Show &All Files"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:687
+#: src/atbcmder/ui/main_window_menus.py:709
 msgid "Show &Custom Files..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:202
+#: src/atbcmder/ui/main_window_menus.py:273
 msgid "Show &File Properties"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:645
-msgid "Show &Hidden/System Files"
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr ""
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr ""
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
 msgstr ""
 
 #: src/atbcmder/ui/editor/window.py:461
@@ -16270,7 +16307,7 @@ msgstr ""
 msgid "Show Differences"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:530
+#: src/atbcmder/ui/main_window_menus.py:601
 #: src/atbcmder/ui/options/page_hotkeys.py:162
 msgid "Show Directory History"
 msgstr ""
@@ -16411,6 +16448,10 @@ msgstr ""
 msgid "Show Schema DDL"
 msgstr ""
 
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotkeys.py:418
 msgid "Show Shortcut Bar"
 msgstr ""
@@ -16428,7 +16469,7 @@ msgid "Show System Information"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:3429
-#: src/atbcmder/ui/main_window_menus.py:658
+#: src/atbcmder/ui/main_window_menus.py:688
 msgid "Show System Status in Toolbar"
 msgstr ""
 
@@ -16586,7 +16627,7 @@ msgstr ""
 msgid "Show macOS Finder color tags in file panel"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:688
+#: src/atbcmder/ui/main_window_menus.py:710
 msgid "Show only files matching masks such as *.exe, *.xls, *.doc"
 msgstr ""
 
@@ -16696,16 +16737,10 @@ msgid ""
 "TBCmder to take effect."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:672
-msgid "Show/Hide &Function Key Buttons"
-msgstr ""
-
 #: src/atbcmder/ui/main_window.py:3439
-#: src/atbcmder/ui/main_window_menus.py:652
 msgid "Show/Hide &Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:664
 #: src/atbcmder/core/commands/dummy_i18n.py:461
 #: cmd:cm_VisSemanticCommand:0
 msgid "Show/Hide Semantic Command"
@@ -17149,23 +17184,23 @@ msgstr ""
 msgid "Sort by"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:720
+#: src/atbcmder/ui/main_window_menus.py:742
 msgid "Sort by &Attributes"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:715
+#: src/atbcmder/ui/main_window_menus.py:737
 msgid "Sort by &Date"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:705
+#: src/atbcmder/ui/main_window_menus.py:727
 msgid "Sort by &Extension"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:700
+#: src/atbcmder/ui/main_window_menus.py:722
 msgid "Sort by &Name"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:710
+#: src/atbcmder/ui/main_window_menus.py:732
 msgid "Sort by &Size"
 msgstr ""
 
@@ -17315,7 +17350,7 @@ msgstr ""
 msgid "Speed: N/A"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:234
+#: src/atbcmder/ui/main_window_menus.py:310
 msgid "Spl&it File..."
 msgstr ""
 
@@ -17370,7 +17405,7 @@ msgstr ""
 msgid "Spotlight Search – %d result(s)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:591
+#: src/atbcmder/ui/main_window_menus.py:931
 msgid "Spotlight Search..."
 msgstr ""
 
@@ -17686,7 +17721,7 @@ msgstr ""
 msgid "Successfully uninstalled %1 (freed %2)."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:557
+#: src/atbcmder/ui/main_window_menus.py:612
 msgid "Swap &Panels"
 msgstr ""
 
@@ -17752,7 +17787,7 @@ msgid ""
 "a full path and press Enter to jump."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:828
+#: src/atbcmder/ui/main_window_menus.py:850
 msgid "Switch to &Previous Tab"
 msgstr ""
 
@@ -17760,7 +17795,7 @@ msgstr ""
 msgid "Switch to Hex Mode (2)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:823
+#: src/atbcmder/ui/main_window_menus.py:845
 msgid "Switch to Nex&t Tab"
 msgstr ""
 
@@ -17803,7 +17838,7 @@ msgstr ""
 msgid "Symbolic links"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:545
+#: src/atbcmder/ui/main_window_menus.py:937
 msgid "Syn&chronize dirs..."
 msgstr ""
 
@@ -17995,7 +18030,7 @@ msgstr ""
 msgid "System Status (Click for details)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:890
+#: src/atbcmder/ui/main_window_menus.py:953
 msgid "System Status..."
 msgstr ""
 
@@ -18012,7 +18047,7 @@ msgstr ""
 msgid "System status monitor"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_tool_panels.py:77
+#: src/atbcmder/ui/main_window_tool_panels.py:74
 msgid ""
 "System status monitor hidden. Re-enable via View menu or toolbar"
 " right-click."
@@ -18087,7 +18122,7 @@ msgstr ""
 msgid "Tables & Views"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:777
+#: src/atbcmder/ui/main_window_menus.py:799
 msgid "Tabs"
 msgstr ""
 
@@ -18132,7 +18167,7 @@ msgid ""
 "rations and shortcuts."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:562
+#: src/atbcmder/ui/main_window_menus.py:617
 msgid "Target &= Source"
 msgstr ""
 
@@ -19041,12 +19076,12 @@ msgid "ToolbarRestoreDefault"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_app_commands.py:88
-#: src/atbcmder/ui/main_window_menus.py:889
+#: src/atbcmder/ui/main_window_menus.py:916
 #: src/atbcmder/ui/options/page_viewer.py:16
 #: src/atbcmder/ui/options/page_editor.py:18
 #: src/atbcmder/ui/options/page_semantic_filter.py:124
 #: src/atbcmder/ui/options/page_file_associations.py:273
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:696
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:697
 msgid "Tools"
 msgstr ""
 
@@ -19186,17 +19221,17 @@ msgstr ""
 msgid "Tree View"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:638
+#: src/atbcmder/ui/main_window_menus.py:666
 #: src/atbcmder/core/commands/dummy_i18n.py:463
 #: cmd:cm_TreeViewBoth:0
 msgid "Tree View (Both Panels)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:628
+#: src/atbcmder/ui/main_window_menus.py:656
 msgid "Tree View (Replace)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:633
+#: src/atbcmder/ui/main_window_menus.py:661
 #: src/atbcmder/core/commands/dummy_i18n.py:464
 #: cmd:cm_TreeViewSplit:0
 msgid "Tree View (Split)"
@@ -19231,19 +19266,19 @@ msgstr ""
 msgid "TreeList refresh"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:449
+#: src/atbcmder/ui/main_window_toolbar.py:451
 msgid "Trial Expired - Buy Pro"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:450
+#: src/atbcmder/ui/main_window_toolbar.py:452
 msgid "Trial Expired — Click to buy license"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:442
+#: src/atbcmder/ui/main_window_toolbar.py:444
 msgid "Trial Period — Click to buy or manage license"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_toolbar.py:441
+#: src/atbcmder/ui/main_window_toolbar.py:443
 msgid "Trial: %d days"
 msgstr ""
 
@@ -19395,11 +19430,11 @@ msgstr ""
 msgid "Unindent Selection"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_tool_panels.py:199
+#: src/atbcmder/ui/main_window_tool_panels.py:196
 msgid "Uninstall App"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:920
+#: src/atbcmder/ui/main_window_menus.py:983
 msgid "Uninstall App..."
 msgstr ""
 
@@ -19525,7 +19560,7 @@ msgid "Unlock Tab"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1221
-#: src/atbcmder/ui/main_window_menus.py:1101
+#: src/atbcmder/ui/main_window_menus.py:1190
 #: cmd:cm_SetTabOptionNormal:0
 msgid "Unlock tab"
 msgstr ""
@@ -19583,11 +19618,11 @@ msgstr ""
 msgid "Unsaved Changes"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:477
+#: src/atbcmder/ui/main_window_menus.py:554
 msgid "Unselect All with Same &Name"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:482
+#: src/atbcmder/ui/main_window_menus.py:559
 msgid "Unselect All with Same Name and E&xtension"
 msgstr ""
 
@@ -19615,6 +19650,7 @@ msgid "Unsupported path scheme: %s"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:3247
+#: src/atbcmder/ui/main_window_menus.py:1107
 #: src/atbcmder/ui/editor/window.py:1795
 #: src/atbcmder/ui/editor/window.py:1907
 msgid "Untitled"
@@ -19869,7 +19905,8 @@ msgstr ""
 msgid "Video Codec"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:146
+#: src/atbcmder/ui/main_window_menus.py:217
+#: src/atbcmder/ui/main_window_menus.py:625
 #: src/atbcmder/ui/editor/window.py:445
 #: src/atbcmder/ui/editor/window.py:2039
 #: src/atbcmder/ui/options/page_file_associations.py:147
@@ -19940,7 +19977,7 @@ msgstr ""
 msgid "View Operations Panel"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_menus.py:906
+#: src/atbcmder/ui/main_window_menus.py:969
 #: cmd:cm_RecentChanges:0
 msgid "View Recently Modified Files/Folders..."
 msgstr ""
@@ -20268,6 +20305,10 @@ msgid ""
 "d *.bak files."
 msgstr ""
 
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr ""
+
 #: src/atbcmder/ui/main_window_config_commands.py:90
 msgid "Window position and session saved"
 msgstr ""
@@ -20420,6 +20461,10 @@ msgstr ""
 #: src/atbcmder/ui/export_config_dialog.py:132
 #: src/atbcmder/ui/main_window_config_commands.py:103
 msgid "ZIP Archives (*.zip);;All Files (*)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
 msgstr ""
 
 #: src/atbcmder/ui/editor/window.py:472

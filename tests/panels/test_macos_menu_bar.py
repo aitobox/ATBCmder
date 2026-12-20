@@ -110,16 +110,16 @@ def test_quit_and_preferences_default_shortcuts(main_win) -> None:
 
 
 @macos_only("native macOS menu bar roles")
-def test_configuration_menu_keeps_visible_preferences_entry(main_win, monkeypatch) -> None:
-    """Configuration menu keeps a NoRole Preferences entry alongside the macOS app-menu item."""
-    config_menu = next(
+def test_tools_menu_keeps_visible_settings_entry(main_win, monkeypatch) -> None:
+    """Tools keeps a NoRole Settings entry alongside the macOS app-menu item (#452)."""
+    tools_menu = next(
         a.menu() for a in main_win.menuBar().actions()
-        if a.menu() is not None and a.text() == "Configuration"
+        if a.menu() is not None and a.text() == "Tools"
     )
     app_prefs = _only(main_win, "cm_Options")
     in_menu_prefs = [
-        a for a in config_menu.actions()
-        if a.text() == "Preferences..." and a.menuRole() == Role.NoRole
+        a for a in tools_menu.actions()
+        if a.text() == "Settings..." and a.menuRole() == Role.NoRole
     ]
     assert in_menu_prefs == [main_win._act_config_options]
     entry = in_menu_prefs[0]
@@ -138,7 +138,7 @@ def test_configuration_menu_keeps_visible_preferences_entry(main_win, monkeypatc
 
 def test_edit_menu_is_real_and_follows_file(main_win) -> None:
     tops = [a for a in main_win.menuBar().actions() if a.menu() is not None]
-    assert [a.text() for a in tops[:3]] == ["File", "Edit", "Mark"]
+    assert [a.text() for a in tops[:3]] == ["File", "Edit", "View"]
     assert all(a.isVisible() for a in tops)
 
     items = [a.text() for a in _edit_menu(main_win).actions() if not a.isSeparator()]
@@ -151,7 +151,9 @@ def test_edit_menu_is_real_and_follows_file(main_win) -> None:
 
 def test_select_all_is_one_action_in_edit_and_mark(main_win) -> None:
     select_all = _only(main_win, "cm_MarkMarkAll")
-    mark_menu = main_win.menuBar().actions()[2].menu()
+    mark_menu = next(
+        a.menu() for a in main_win.menuBar().actions() if a.menu() is not None and a.text() == "Mark"
+    )
     assert select_all in _edit_menu(main_win).actions()
     assert select_all in mark_menu.actions()
 

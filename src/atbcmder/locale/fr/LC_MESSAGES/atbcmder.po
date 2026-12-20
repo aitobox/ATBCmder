@@ -2414,9 +2414,8 @@ msgstr "Entrées de l'historique des commandes :"
 msgid "Command:"
 msgstr "Commande :"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Commandes"
+#~ msgid "Commands"
+#~ msgstr "Commandes"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11396,9 +11395,8 @@ msgstr "Afficher la barre de raccourcis"
 msgid "Show &File Properties"
 msgstr "Afficher les &propriétés des fichiers"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Afficher les fichiers &cachés et système"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Afficher les fichiers &cachés et système"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11806,8 +11804,8 @@ msgstr ""
 "Afficher la barre d'outils verticale entre les panneaux. Nécessi"
 "te le redémarrage d'ATBCmder."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "A&fficher/Masquer la barre des touches de fonction"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "A&fficher/Masquer la barre des touches de fonction"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -16061,10 +16059,8 @@ msgstr "Système"
 msgid "Favorites"
 msgstr "Onglets favoris"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Affichage"
+#~ msgid "Show"
+#~ msgstr "Affichage"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19197,3 +19193,67 @@ msgstr "Déplacer vers le panneau droit"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "Déplacer vers le panneau supérieur"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Aucun visualiseur ni éditeur ouvert)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Aller"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Masquer la barre des touches de &fonction"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Masquer les fichiers &cachés"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Masquer la &barre d'outils"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Masquer la commande sémantique"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Masquer l'état du système dans la barre d'outils"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Placer dans le Dock"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Quitter"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Réglages..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Afficher la barre des touches de &fonction"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Afficher les fichiers &cachés"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Afficher la &barre d'outils"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Afficher la commande sémantique"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Fenêtre"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Réduire/agrandir"

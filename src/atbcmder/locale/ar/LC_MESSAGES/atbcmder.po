@@ -1953,8 +1953,8 @@ msgstr "إدخالات سجل الأوامر:"
 msgid "Command:"
 msgstr "الأمر:"
 
-msgid "Commands"
-msgstr "الأوامر"
+#~ msgid "Commands"
+#~ msgstr "الأوامر"
 
 msgid "Comment for %s:"
 msgstr "التعليق على %s:"
@@ -7653,8 +7653,9 @@ msgstr "بحث سريع: التحقق من الكل"
 msgid "QuickSearch uncheckAll"
 msgstr "بحث سريع: قم بإلغاء تحديد الكل"
 
-#~ msgid "Quit"
-#~ msgstr "إنهاء"
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "إنهاء"
 
 msgid "RAM"
 msgstr "الذاكرة"
@@ -9089,8 +9090,8 @@ msgstr "إظهار شريط الاختصار"
 msgid "Show &File Properties"
 msgstr "&عرض خصائص الملف"
 
-msgid "Show &Hidden/System Files"
-msgstr "إظهار ملفات &المخفية/النظام"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "إظهار ملفات &المخفية/النظام"
 
 msgid "Show All File Operations"
 msgstr "إظهار كافة عمليات الملف"
@@ -9403,8 +9404,8 @@ msgstr ""
 "إظهار شريط الأدوات العمودي بين لوحات الملفات. يتطلب إعادة تشغيل "
 "ATBCmder ليصبح ساري المفعول."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "&إظهار/إخفاء أزرار المفاتيح الوظيفية"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "&إظهار/إخفاء أزرار المفاتيح الوظيفية"
 
 msgid "Show/Hide &Toolbar"
 msgstr "إظهار/إخفاء &شريط الأدوات"
@@ -13131,10 +13132,8 @@ msgstr "حسب النظام"
 msgid "Favorites"
 msgstr "المفضلة"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "عرض"
+#~ msgid "Show"
+#~ msgstr "عرض"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -16271,3 +16270,63 @@ msgstr "نقل إلى اللوحة اليمنى"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "نقل إلى اللوحة العلوية"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(لا توجد عارضات أو محررات مفتوحة)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "انتقال"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "إخفاء أزرار المفاتيح &الوظيفية"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "إخفاء الملفات &المخفية"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "إخفاء &شريط الأدوات"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "إخفاء الأمر الدلالي"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "إخفاء حالة النظام في شريط الأدوات"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "تصغير"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "الإعدادات..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "إظهار أزرار المفاتيح &الوظيفية"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "إظهار الملفات &المخفية"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "إظهار &شريط الأدوات"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "إظهار الأمر الدلالي"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "نافذة"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "تكبير/تصغير"

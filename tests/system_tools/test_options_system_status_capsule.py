@@ -86,13 +86,13 @@ def test_main_window_set_status_widget_visible(qapp, monkeypatch):
 
         # Verify default is visible
         assert win.status_bar_widget.isVisible() is True
-        assert win._act_show_status_widget.isChecked() is True
+        assert win._act_show_status_widget.property("toggleShown") is True
 
         # Hide via set_status_widget_visible
         win.set_status_widget_visible(False)
         qapp.processEvents()
         assert win.status_bar_widget.isVisible() is False
-        assert win._act_show_status_widget.isChecked() is False
+        assert win._act_show_status_widget.property("toggleShown") is False
         assert cfg.get("ui", "status_widget_visible") is False
 
         # Show via set_status_widget_visible
@@ -103,7 +103,7 @@ def test_main_window_set_status_widget_visible(qapp, monkeypatch):
         win.close()
         cfg.set("ui", "status_widget_visible", prev_vis)
         cfg.set("window", "maximized", prev_max)
-    assert win._act_show_status_widget.isChecked() is True
+    assert win._act_show_status_widget.property("toggleShown") is True
     assert Config().get("ui", "status_widget_visible") is True
 
     win.close()

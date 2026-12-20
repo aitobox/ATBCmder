@@ -2384,9 +2384,8 @@ msgstr "Entrades de l'historial d'ordres:"
 msgid "Command:"
 msgstr "Ordre:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Ordres"
+#~ msgid "Commands"
+#~ msgstr "Ordres"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11296,9 +11295,8 @@ msgstr "Mostra la barra de dreceres"
 msgid "Show &File Properties"
 msgstr "Mostra propietats"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Mostra Ocults/sistema"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Mostra Ocults/sistema"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11699,8 +11697,8 @@ msgstr ""
 "Mostra la barra d'eines vertical entre els panells de fitxers. R"
 "equereix reiniciar ATBCmder perquè tingui efecte."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Mostra/amaga els botons de les tecles de &funció"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Mostra/amaga els botons de les tecles de &funció"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -16022,10 +16020,8 @@ msgstr "Sistema"
 msgid "Favorites"
 msgstr "Preferits"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Visualització"
+#~ msgid "Show"
+#~ msgstr "Visualització"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19158,3 +19154,67 @@ msgstr "Mou al tauler dret"
 #: src/atbcmder/ui/middle_toolbar.py:40
 msgid "Move to top panel"
 msgstr "Mou al tauler superior"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(No hi ha cap visualitzador ni editor obert)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Vés"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Amaga els botons de les tecles de &funció"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Amaga els fitxers &ocults"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Amaga la &barra d'eines"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Amaga l'ordre semàntica"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Amaga l'estat del sistema a la barra d'eines"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Minimitza"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Surt"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Configuració..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Mostra els botons de les tecles de &funció"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Mostra els fitxers &ocults"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Mostra la &barra d'eines"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Mostra l'ordre semàntica"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Finestra"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Zoom"

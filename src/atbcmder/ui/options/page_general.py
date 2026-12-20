@@ -10,6 +10,7 @@ from atbcmder.core.config import Config
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import normalize_appearance, normalize_theme
 from atbcmder.ui.options.base_page import BaseOptionsPage
+from atbcmder.ui.options.size_spin import ByteSizeSpinBox
 from atbcmder.core.theme_metrics import space
 
 # Default global hotkey in Qt portable-text format.
@@ -82,7 +83,8 @@ class GeneralPage(BaseOptionsPage):
         self.confirm_overwrite_cb = QCheckBox(self._ops_box)
         self.use_trash_cb = QCheckBox(self._ops_box)
 
-        self.buffer_spin = QSpinBox(self._ops_box)
+        # Shown in readable units ("512 KB"); the stored value stays in bytes (#456).
+        self.buffer_spin = ByteSizeSpinBox(self._ops_box)
         self.buffer_spin.setRange(4096, 10 * 1024 * 1024)  # 4KB to 10MB
         self.buffer_spin.setSingleStep(65536)
         self._buffer_label = QLabel()
@@ -175,7 +177,6 @@ class GeneralPage(BaseOptionsPage):
         self.confirm_overwrite_cb.setText(tr("Confirm file overwrite conflicts"))
         self.use_trash_cb.setText(tr("Use System Trash when deleting"))
         self._buffer_label.setText(tr("Copy/Move Buffer Size:"))
-        self.buffer_spin.setSuffix(tr(" bytes"))
 
         self._ui_box.setTitle(tr("General Layout"))
         self._theme_label.setText(tr("Application Theme:"))

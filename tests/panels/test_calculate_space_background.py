@@ -2,7 +2,6 @@
 
 import threading
 
-from PySide6.QtWidgets import QMessageBox
 
 from atbcmder.core import file_ops
 from atbcmder.ui.main_window import MainWindow
@@ -38,7 +37,8 @@ def test_calculate_space_walks_each_folder_once_off_the_gui_thread(qtbot, tmp_pa
     monkeypatch.setattr(file_ops, "calc_dir_stats", _tracking)
     monkeypatch.setattr("atbcmder.deep.dir_size_calc.calc_dir_stats", _tracking)
     shown: list[str] = []
-    monkeypatch.setattr(QMessageBox, "information", lambda _p, _t, msg, *a, **k: shown.append(msg))
+    # The totals go to the status line, not an alert (#455).
+    monkeypatch.setattr(win.active_panel, "show_status_message", lambda msg, *a, **k: shown.append(msg))
 
     for i, e in enumerate(model.entries):
         if e.name in ("a", "b", "loose.bin"):

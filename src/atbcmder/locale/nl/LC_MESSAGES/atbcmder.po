@@ -13,9 +13,8 @@ msgstr "\n[Proces afgesloten met code %d]"
 msgid " (%d cores)"
 msgstr "(%d kernen)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "bytes"
+#~ msgid " bytes"
+#~ msgstr "bytes"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -951,9 +950,8 @@ msgstr "Pad toevoegen aan opdrachtregel"
 #~ msgid "Add Plugin"
 #~ msgstr "Invoegsel toevoegen"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Toevoegen aan wachtrij #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Toevoegen aan wachtrij #1"
 
 msgid "Add Watermark"
 msgstr "Watermerk toevoegen"
@@ -2393,9 +2391,8 @@ msgstr "Invoer in de opdrachtgeschiedenis:"
 msgid "Command:"
 msgstr "Opdracht:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Opdrachten"
+#~ msgid "Commands"
+#~ msgstr "Opdrachten"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3128,9 +3125,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Kopieer datum/tijd"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Kopieer bestand(en)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Kopieer bestand(en)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3164,13 +3160,11 @@ msgstr "Kopieer namen naar klembord"
 msgid "Copy ownership"
 msgstr "Eigendom kopiëren"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Geselecteerde %d bestanden kopiëren?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Geselecteerde %d bestanden kopiëren?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Geselecteerde %s kopiëren?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Geselecteerde %s kopiëren?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4959,11 +4953,11 @@ msgstr "Exporteren mislukt"
 msgid "Export Report..."
 msgstr "Rapport exporteren..."
 
-msgid "Export Succeeded"
-msgstr "Exporteren is gelukt"
+#~ msgid "Export Succeeded"
+#~ msgstr "Exporteren is gelukt"
 
-msgid "Export Successful"
-msgstr "Exporteren succesvol"
+#~ msgid "Export Successful"
+#~ msgstr "Exporteren succesvol"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7240,9 +7234,8 @@ msgstr "Beheer netwerkverbindingen"
 msgid "Manual Brush"
 msgstr "Handmatige borstel"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Netwerkverbinding maken"
+#~ msgid "Map Network Drive"
+#~ msgstr "Netwerkverbinding maken"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7586,17 +7579,14 @@ msgstr "Ga omhoog"
 msgid "Move Without Confirmation"
 msgstr "Verplaatsen zonder bevestiging"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Verplaats bestand(en)"
+#~ msgid "Move file(s)"
+#~ msgstr "Verplaats bestand(en)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Geselecteerde %d bestanden verplaatsen?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Geselecteerde %d bestanden verplaatsen?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Geselecteerde %s verplaatsen?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Geselecteerde %s verplaatsen?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7681,9 +7671,8 @@ msgstr "Verplaatsen naar de prullenmand..."
 msgid "Multi-&Rename Tool"
 msgstr "Gereedschap voor meervoudig hernoemen"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Meerdere hernoemen"
+#~ msgid "Multi-Rename"
+#~ msgstr "Meerdere hernoemen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -8007,8 +7996,8 @@ msgstr "Geen lettertype geladen"
 msgid "No Matches"
 msgstr "Geen overeenkomsten"
 
-msgid "No Remnants"
-msgstr "Geen restbestanden"
+#~ msgid "No Remnants"
+#~ msgstr "Geen restbestanden"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8203,9 +8192,8 @@ msgstr "Normaal (leeggelopen)"
 msgid "Not Authorized"
 msgstr "Niet geautoriseerd"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Niet beschikbaar"
+#~ msgid "Not Available"
+#~ msgstr "Niet beschikbaar"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8223,14 +8211,14 @@ msgstr "Niet geïmplementeerd"
 msgid "Notebook file is empty or missing."
 msgstr "Notebook-bestand is leeg of ontbreekt."
 
-msgid "Nothing to Export"
-msgstr "Niets om te exporteren"
+#~ msgid "Nothing to Export"
+#~ msgstr "Niets om te exporteren"
 
-msgid "Nothing to Synchronize"
-msgstr "Niets om te synchroniseren"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Niets om te synchroniseren"
 
-msgid "Notice"
-msgstr "Let op"
+#~ msgid "Notice"
+#~ msgstr "Let op"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8262,9 +8250,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Bezette ruimte"
+#~ msgid "Occupied Space"
+#~ msgstr "Bezette ruimte"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10379,10 +10366,8 @@ msgstr "Selectie opslaan in bestand"
 msgid "SaveTabs"
 msgstr "Bewaar alle tabbladen"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Opgeslagen"
+#~ msgid "Saved"
+#~ msgstr "Opgeslagen"
 
 msgid "Saved %0.1f%%"
 msgstr "Bespaard: %0.1f%%"
@@ -10488,9 +10473,8 @@ msgstr "Zoeken (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Zoeken (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Zoekconfiguratie"
+#~ msgid "Search Configuration"
+#~ msgstr "Zoekconfiguratie"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11296,9 +11280,8 @@ msgstr "Snelkoppelingsbalk tonen"
 msgid "Show &File Properties"
 msgstr "Toon bestandeigenschappen"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Toon verborgen-/systeembestanden"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Toon verborgen-/systeembestanden"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11704,8 +11687,8 @@ msgstr ""
 "Toon verticale werkbalk tussen bestandspanelen. Vereist een hers"
 "tart van ATBCmder om van kracht te worden."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Toon/Verberg & Functietoetsknoppen"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Toon/Verberg & Functietoetsknoppen"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -12300,11 +12283,8 @@ msgstr "Onderwerp:"
 msgid "Subtitles Off"
 msgstr "Ondertiteling uitgeschakeld"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Succes"
+#~ msgid "Success"
+#~ msgstr "Succes"
 
 msgid "Successfully authorized account: %s"
 msgstr "Account succesvol geautoriseerd: %s"
@@ -12445,8 +12425,8 @@ msgstr "Synchroniseer de directorylijst"
 msgid "SyncWithExternal"
 msgstr "Synchroniseren met externe tool"
 
-msgid "Synchronization Completed"
-msgstr "Synchronisatie voltooid"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Synchronisatie voltooid"
 
 msgid "Synchronization Results"
 msgstr "Synchronisatieresultaten"
@@ -13242,13 +13222,11 @@ msgstr "Boomweergave (vervangen)"
 msgid "Tree View (Split)"
 msgstr "Boomstructuur (gesplitst)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Kleuren van boomstructuurmenu"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Kleuren van boomstructuurmenu"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Boomstructuurmenu's"
+#~ msgid "Tree View Menus"
+#~ msgstr "Boomstructuurmenu's"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -15941,10 +15919,8 @@ msgstr "Systeem"
 msgid "Favorites"
 msgstr "Favorieten"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Tonen"
+#~ msgid "Show"
+#~ msgstr "Tonen"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18654,10 +18630,8 @@ msgstr "Notebook exporteren als Python-script (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Notebook exporteren als zelfstandig HTML-document (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Geëxporteerd"
+#~ msgid "Exported"
+#~ msgstr "Geëxporteerd"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -19045,3 +19019,144 @@ msgstr "ATBCmder wordt uitgevoerd onder macOS App Translocation. Verplaats de ap
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "Geen schrijfrechten om %s bij te werken."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Kopiëren naar onderste paneel"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Kopiëren naar linkerpaneel"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Kopiëren naar rechterpaneel"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Kopiëren naar bovenste paneel"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Verplaatsen naar onderste paneel"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Verplaatsen naar linkerpaneel"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Verplaatsen naar rechterpaneel"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Verplaatsen naar bovenste paneel"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Geen viewers of editors geopend)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Ga"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "&Functietoetsknoppen verbergen"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "&Verborgen bestanden verbergen"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "&Werkbalk verbergen"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Semantische opdracht verbergen"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Systeemstatus in de werkbalk verbergen"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Minimaliseer"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Stop"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Instellingen..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "&Functietoetsknoppen tonen"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "&Verborgen bestanden tonen"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "&Werkbalk tonen"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Semantische opdracht tonen"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Venster"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Zoom"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Toevoegen aan wachtrij #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d onderdeel kopiëren"
+msgstr[1] "%d onderdelen kopiëren"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "‘%s’ kopiëren"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Bestemming"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "%d onderdeel verplaatsen"
+msgstr[1] "%d onderdelen verplaatsen"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "‘%s’ verplaatsen"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Zoeken in instellingen"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Tabbladen en werkbalken"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Weergave en bewerking"

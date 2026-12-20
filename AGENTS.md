@@ -65,6 +65,20 @@ conda run -n ATBCmder python -m scripts.ci.pyright_gate --update
 
 To widen scope, add one directory to `include` under `[tool.pyright]` in `pyproject.toml`, run `--update` to record existing errors in that directory, and commit both files together. Never run `--update` to accept an error you just introduced.
 
+### Hard-Coded Colour Gate
+
+Interface colours come from theme tokens (`ThemeManager.instance().tokens()`) so they follow dark mode, Increase Contrast and the accent colour. CI counts hex colours (`#RRGGBB` and friends) in string literals per file under `src/atbcmder` and fails when a file holds more than `color-baseline.json` allows.
+
+```bash
+# Check (fails only when a file gains colours):
+conda run -n ATBCmder python -m scripts.ci.color_gate
+
+# Shrink the baseline after replacing colours with tokens:
+conda run -n ATBCmder python -m scripts.ci.color_gate --update
+```
+
+Document content and syntax highlighting colours are not interface colours. To leave such a file out, add it under `excluded` in `color-baseline.json` with the reason, then run `--update`. Never run `--update` to accept a colour you just added.
+
 ## Project Structure
 
 ```text

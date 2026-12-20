@@ -118,6 +118,14 @@
      "visible": true
     },
     {
+     "text": "File Properties / Attributes",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
      "text": "Calculate &Occupied Space",
      "shortcuts": [
       "Ctrl+L"
@@ -217,7 +225,7 @@
      "separator": true
     },
     {
-     "text": "Exit",
+     "text": "Quit",
      "shortcuts": [
       "F10",
       "Alt+F4",
@@ -290,6 +298,354 @@
       "Ctrl+A",
       "Ctrl++",
       "Meta+A"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "title": "View",
+   "visible": true,
+   "items": [
+    {
+     "text": "Brief view",
+     "shortcuts": [
+      "Ctrl+F1"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "Full",
+     "shortcuts": [
+      "Ctrl+F2"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "&Thumbnails view",
+     "shortcuts": [
+      "Ctrl+Shift+F1"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "&Flat view",
+     "shortcuts": [
+      "Ctrl+B"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "&Quick View Panel",
+     "shortcuts": [
+      "Meta+Q"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "Tree View (Replace)",
+     "shortcuts": [
+      "Ctrl+Shift+F8"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "Tree View (Split)",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "Tree View (Both Panels)",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "Show &Hidden Files",
+     "shortcuts": [
+      "Ctrl+H"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Hide &Toolbar",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Hide System Status in Toolbar",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Show Semantic Command",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Hide &Function Key Buttons",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "Show &All Files",
+     "shortcuts": [
+      "Ctrl+F10"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Show &Custom Files...",
+     "shortcuts": [
+      "Ctrl+F11"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "&Refresh",
+     "shortcuts": [
+      "F9",
+      "Ctrl+R"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "Sort by &Name",
+     "shortcuts": [
+      "Ctrl+F3"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "Sort by &Extension",
+     "shortcuts": [
+      "Ctrl+F4"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "Sort by &Size",
+     "shortcuts": [
+      "Ctrl+F6"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "Sort by &Date",
+     "shortcuts": [
+      "Ctrl+F5"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "text": "Sort by &Attributes",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "Re&verse Order",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "&Horizontal Panels Mode",
+     "shortcuts": [
+      "Ctrl+Shift+H"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "title": "Go",
+   "visible": true,
+   "items": [
+    {
+     "text": "Go to Parent Directory",
+     "shortcuts": [
+      "Ctrl+Up",
+      "Ctrl+PgUp",
+      "Backspace"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Go to Root Directory",
+     "shortcuts": [
+      "Ctrl+\\"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Enter Full Path and Go",
+     "shortcuts": [
+      "Ctrl+Shift+G"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "History Back",
+     "shortcuts": [
+      "Alt+Left",
+      "Ctrl+["
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "History Forward",
+     "shortcuts": [
+      "Alt+Right",
+      "Ctrl+]"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Show Directory History",
+     "shortcuts": [
+      "Alt+Down",
+      "Ctrl+Down"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Directory &Hotlist",
+     "shortcuts": [
+      "Ctrl+D"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "Swap &Panels",
+     "shortcuts": [
+      "Ctrl+U"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Target &= Source",
+     "shortcuts": [
+      "Ctrl+Left",
+      "Ctrl+Right",
+      "Alt+Z"
      ],
      "role": "NoRole",
      "object_name": "",
@@ -503,22 +859,12 @@
    ]
   },
   {
-   "title": "Commands",
+   "title": "Tools",
    "visible": true,
    "items": [
     {
      "text": "&Search...",
      "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Directory &Hotlist",
-     "shortcuts": [
-      "Ctrl+D"
-     ],
      "role": "NoRole",
      "object_name": "",
      "checkable": false,
@@ -535,9 +881,9 @@
      "visible": true
     },
     {
-     "text": "Enter Full Path and Go",
+     "text": "Spotlight Search...",
      "shortcuts": [
-      "Ctrl+Shift+G"
+      "Ctrl+Shift+F"
      ],
      "role": "NoRole",
      "object_name": "",
@@ -545,59 +891,7 @@
      "visible": true
     },
     {
-     "text": "Go to Parent Directory",
-     "shortcuts": [
-      "Ctrl+Up",
-      "Ctrl+PgUp",
-      "Backspace"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Go to Root Directory",
-     "shortcuts": [
-      "Ctrl+\\"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Show Directory History",
-     "shortcuts": [
-      "Alt+Down",
-      "Ctrl+Down"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "History Back",
-     "shortcuts": [
-      "Alt+Left",
-      "Ctrl+["
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "History Forward",
-     "shortcuts": [
-      "Alt+Right",
-      "Ctrl+]"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
+     "separator": true
     },
     {
      "text": "Syn&chronize dirs...",
@@ -610,7 +904,15 @@
      "visible": true
     },
     {
-     "separator": true
+     "text": "Sho&w Occupied Space",
+     "shortcuts": [
+      "Alt+Shift+Return",
+      "Alt+Shift+Enter"
+     ],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
     },
     {
      "text": "Run &Terminal",
@@ -626,9 +928,10 @@
      "separator": true
     },
     {
-     "text": "Swap &Panels",
+     "text": "System Status...",
      "shortcuts": [
-      "Ctrl+U"
+      "Ctrl+Shift+M",
+      "Meta+Shift+M"
      ],
      "role": "NoRole",
      "object_name": "",
@@ -636,49 +939,7 @@
      "visible": true
     },
     {
-     "text": "Target &= Source",
-     "shortcuts": [
-      "Ctrl+Left",
-      "Ctrl+Right",
-      "Alt+Z"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "separator": true
-    },
-    {
-     "text": "Sho&w Occupied Space",
-     "shortcuts": [
-      "Alt+Shift+Return",
-      "Alt+Shift+Enter"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "separator": true
-    },
-    {
-     "text": "&Flat view",
-     "shortcuts": [
-      "Ctrl+B"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "separator": true
-    },
-    {
-     "text": "File Properties / Attributes",
+     "text": "Disk Usage Analyzer...",
      "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
@@ -686,152 +947,34 @@
      "visible": true
     },
     {
-     "separator": true
-    },
-    {
-     "text": "Spotlight Search...",
-     "shortcuts": [
-      "Ctrl+Shift+F"
-     ],
+     "text": "Disk Benchmark...",
+     "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
      "checkable": false,
      "visible": true
-    }
-   ]
-  },
-  {
-   "title": "Show",
-   "visible": true,
-   "items": [
-    {
-     "text": "Brief view",
-     "shortcuts": [
-      "Ctrl+F1"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
     },
     {
-     "text": "Full",
-     "shortcuts": [
-      "Ctrl+F2"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "&Thumbnails view",
-     "shortcuts": [
-      "Ctrl+Shift+F1"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "&Flat view",
-     "shortcuts": [
-      "Ctrl+B"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "&Quick View Panel",
-     "shortcuts": [
-      "Meta+Q"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Tree View (Replace)",
-     "shortcuts": [
-      "Ctrl+Shift+F8"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Tree View (Split)",
+     "text": "View Recently Modified Files/Folders...",
      "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
-     "checkable": true,
+     "checkable": false,
      "visible": true
     },
     {
-     "text": "Tree View (Both Panels)",
+     "text": "Clean System...",
      "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
-     "checkable": true,
+     "checkable": false,
      "visible": true
     },
     {
-     "separator": true
-    },
-    {
-     "text": "Show &Hidden/System Files",
+     "text": "Uninstall App...",
      "shortcuts": [
-      "Ctrl+H"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Show/Hide &Toolbar",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Show System Status in Toolbar",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Show/Hide Semantic Command",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Show/Hide &Function Key Buttons",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "separator": true
-    },
-    {
-     "text": "Show &All Files",
-     "shortcuts": [
-      "Ctrl+F10"
+      "Ctrl+Shift+U",
+      "Meta+Shift+U"
      ],
      "role": "NoRole",
      "object_name": "",
@@ -839,10 +982,8 @@
      "visible": true
     },
     {
-     "text": "Show &Custom Files...",
-     "shortcuts": [
-      "Ctrl+F11"
-     ],
+     "text": "Background &Operations...",
+     "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
      "checkable": false,
@@ -852,11 +993,48 @@
      "separator": true
     },
     {
-     "text": "&Refresh",
-     "shortcuts": [
-      "F9",
-      "Ctrl+R"
-     ],
+     "text": "Save Position",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Save Settings",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "&Export Configuration...",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "&Import Configuration...",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Open Configuration Directory",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true
+    },
+    {
+     "text": "Grant Filesystem Access",
+     "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
      "checkable": false,
@@ -866,75 +1044,21 @@
      "separator": true
     },
     {
-     "text": "Sort by &Name",
-     "shortcuts": [
-      "Ctrl+F3"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Sort by &Extension",
-     "shortcuts": [
-      "Ctrl+F4"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Sort by &Size",
-     "shortcuts": [
-      "Ctrl+F6"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Sort by &Date",
-     "shortcuts": [
-      "Ctrl+F5"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "text": "Sort by &Attributes",
+     "text": "Settings...",
      "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
-     "checkable": true,
+     "checkable": false,
      "visible": true
     },
     {
-     "separator": true
-    },
-    {
-     "text": "Re&verse Order",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": true,
-     "visible": true
-    },
-    {
-     "separator": true
-    },
-    {
-     "text": "&Horizontal Panels Mode",
+     "text": "Settings...",
      "shortcuts": [
-      "Ctrl+Shift+H"
+      "Ctrl+,"
      ],
-     "role": "NoRole",
+     "role": "PreferencesRole",
      "object_name": "",
-     "checkable": true,
+     "checkable": false,
      "visible": true
     }
    ]
@@ -1148,26 +1272,63 @@
      "object_name": "",
      "checkable": false,
      "visible": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "text": "Favorites",
+     "shortcuts": [],
+     "role": "NoRole",
+     "object_name": "",
+     "checkable": false,
+     "visible": true,
+     "submenu": [
+      {
+       "text": "Save current tabs to a New Favorite Tabs",
+       "shortcuts": [
+        "Ctrl+Shift+D",
+        "Meta+Shift+D"
+       ],
+       "role": "NoRole",
+       "object_name": "",
+       "checkable": false,
+       "visible": true
+      },
+      {
+       "text": "Resave on the last Favorite Tabs loaded",
+       "shortcuts": [],
+       "role": "NoRole",
+       "object_name": "",
+       "checkable": false,
+       "visible": true
+      },
+      {
+       "text": "Reload the last Favorite Tabs loaded",
+       "shortcuts": [],
+       "role": "NoRole",
+       "object_name": "",
+       "checkable": false,
+       "visible": true
+      },
+      {
+       "text": "Configuration of Favorite Tabs",
+       "shortcuts": [],
+       "role": "NoRole",
+       "object_name": "",
+       "checkable": false,
+       "visible": true
+      }
+     ]
     }
    ]
   },
   {
-   "title": "Favorites",
+   "title": "Window",
    "visible": true,
    "items": [
     {
-     "text": "Save current tabs to a New Favorite Tabs",
-     "shortcuts": [
-      "Ctrl+Shift+D",
-      "Meta+Shift+D"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Resave on the last Favorite Tabs loaded",
+     "text": "Minimize",
      "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
@@ -1175,115 +1336,7 @@
      "visible": true
     },
     {
-     "text": "Reload the last Favorite Tabs loaded",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Configuration of Favorite Tabs",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    }
-   ]
-  },
-  {
-   "title": "Tools",
-   "visible": true,
-   "items": [
-    {
-     "text": "System Status...",
-     "shortcuts": [
-      "Ctrl+Shift+M",
-      "Meta+Shift+M"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Disk Usage Analyzer...",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Disk Benchmark...",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "View Recently Modified Files/Folders...",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Clean System...",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Uninstall App...",
-     "shortcuts": [
-      "Ctrl+Shift+U",
-      "Meta+Shift+U"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    }
-   ]
-  },
-  {
-   "title": "Configuration",
-   "visible": true,
-   "items": [
-    {
-     "text": "Configuration of Directory Hotlist",
-     "shortcuts": [
-      "Ctrl+Alt+D"
-     ],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Configuration of File &Associations",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Configuration of folder tabs",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Configuration of Archivers",
+     "text": "Zoom",
      "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
@@ -1294,85 +1347,7 @@
      "separator": true
     },
     {
-     "text": "Save Position",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Save Settings",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "separator": true
-    },
-    {
-     "text": "&Export Configuration...",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "&Import Configuration...",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "separator": true
-    },
-    {
-     "text": "Open Configuration Directory",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "separator": true
-    },
-    {
-     "text": "Grant Filesystem Access",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "separator": true
-    },
-    {
-     "text": "Preferences...",
-     "shortcuts": [],
-     "role": "NoRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Preferences...",
-     "shortcuts": [
-      "Ctrl+,"
-     ],
-     "role": "PreferencesRole",
-     "object_name": "",
-     "checkable": false,
-     "visible": true
-    },
-    {
-     "text": "Background &Operations...",
+     "text": "(No open viewers or editors)",
      "shortcuts": [],
      "role": "NoRole",
      "object_name": "",
@@ -1574,7 +1549,7 @@
    "Swap &Panels"
   ],
   "cm_Exit": [
-   "Exit"
+   "Quit"
   ],
   "cm_ExportConfiguration": [
    "&Export Configuration..."
@@ -1697,7 +1672,7 @@
    "Background &Operations..."
   ],
   "cm_Options": [
-   "Preferences..."
+   "Settings..."
   ],
   "cm_PackFiles": [
    "&Pack Files..."
@@ -1769,10 +1744,10 @@
    "Locked, but directory changes allowed"
   ],
   "cm_ShowHiddenFiles": [
-   "Show &Hidden/System Files"
+   "Show &Hidden Files"
   ],
   "cm_ShowSysFiles": [
-   "Show &Hidden/System Files"
+   "Show &Hidden Files"
   ],
   "cm_SortByAttr": [
    "Sort by &Attributes"
@@ -1850,16 +1825,16 @@
    "History Back"
   ],
   "cm_VisButtonbar": [
-   "Show/Hide &Toolbar"
+   "Hide &Toolbar"
   ],
   "cm_VisKeyButtons": [
-   "Show/Hide &Function Key Buttons"
+   "Hide &Function Key Buttons"
   ],
   "cm_VisSemanticCommand": [
-   "Show/Hide Semantic Command"
+   "Show Semantic Command"
   ],
   "cm_VisSystemStatus": [
-   "Show System Status in Toolbar"
+   "Hide System Status in Toolbar"
   ],
   "cm_VisitHomePage": [
    "&Visit ATBCmder Website"

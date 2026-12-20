@@ -1,11 +1,12 @@
-"""Scrollable preferences with a consistent form reading width."""
+"""Scrollable settings with grouped, searchable panes and a consistent form reading width."""
 import logging
+import sys
 
 from PySide6.QtCore import QSize, Qt, QTimer
 from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
-    QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QStackedWidget,
-    QDialogButtonBox, QScrollArea, QFrame, QListWidgetItem
+    QAbstractButton, QComboBox, QDialog, QHBoxLayout, QVBoxLayout, QLabel, QLineEdit, QListWidget,
+    QStackedWidget, QDialogButtonBox, QScrollArea, QFrame, QListWidgetItem, QGroupBox, QWidget,
 )
 from .page_general import GeneralPage
 from .page_hotkeys import HotkeysPage
@@ -57,6 +58,52 @@ PAGE_ICON_MAP: dict[str, str] = {
     "Ignore List": "opt-quicksearch",
 }
 
+# Panes are grouped like macOS Settings (#456). Group titles are English
+# source strings, translated when shown; pages keep their registration order
+# inside a group.
+PAGE_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("General", ("General", "Language")),
+    ("Files", ("File Views", "Operations", "Auto Refresh", "Ignore List",
+               "File Associations", "Directory Hotlist", "Packer")),
+    ("Viewing & Editing", ("Viewer", "Editor", "Quick Search/Filter")),
+    ("Tabs & Toolbars", ("Folder Tabs", "Favorite Tabs", "Toolbar", "Middle Toolbar")),
+    ("Advanced", ("Hotkeys", "Semantic Filter", "Log")),
+)
+
+
+def _group_titles_for_extraction() -> tuple[str, ...]:
+    """Never called: lets the string extractor see the group titles."""
+    return (tr("General"), tr("Files"), tr("Viewing & Editing"), tr("Tabs & Toolbars"), tr("Advanced"))
+
+
+_PAGE_INDEX_ROLE = Qt.ItemDataRole.UserRole
+_HEADER_ROLE = Qt.ItemDataRole.UserRole + 1
+_LAST_PAGE_KEY = ("ui", "settings_last_page")
+
+
+def _group_of(title: str) -> str:
+    for group, titles in PAGE_GROUPS:
+        if title in titles:
+            return group
+    return PAGE_GROUPS[-1][0]
+
+
+def page_search_text(page: QWidget) -> str:
+    """Every label a user can read on *page*, lower-cased, in the current language."""
+    parts: list[str] = [getattr(page, "page_title", "")]
+    for widget in page.findChildren(QWidget):
+        if isinstance(widget, (QLabel, QAbstractButton)):
+            parts.append(widget.text())
+        elif isinstance(widget, QGroupBox):
+            parts.append(widget.title())
+        elif isinstance(widget, QComboBox):
+            parts.extend(widget.itemText(i) for i in range(widget.count()))
+        tip = widget.toolTip()
+        if tip:
+            parts.append(tip)
+    return " ".join(p.replace("&", "") for p in parts if p).lower()
+
+
 class OptionsDialog(QDialog):
     """
     Main preferences options dialog containing all settings pages.
@@ -76,9 +123,20 @@ class OptionsDialog(QDialog):
         )
 
         main_layout = QVBoxLayout(self)
+        if sys.platform == "darwin":
+            # macOS settings windows cannot be minimized or zoomed (#456).
+            self.setWindowFlag(Qt.WindowType.WindowMinimizeButtonHint, False)
+            self.setWindowFlag(Qt.WindowType.WindowMaximizeButtonHint, False)
 
-        # Split layout: categories on left, stacked pages on right
+        # Split layout: searchable, grouped categories on left, stacked pages on right
         split_layout = QHBoxLayout()
+        sidebar = QVBoxLayout()
+        self._search = QLineEdit(self)
+        self._search.setObjectName("optionsSearchField")
+        self._search.setClearButtonEnabled(True)
+        self._search.setFixedWidth(220)
+        self._search.textChanged.connect(self._filter_pages)
+        sidebar.addWidget(self._search)
 
         self._list = QListWidget(self)
         self._list.setObjectName("optionsCategoryList")
@@ -131,11 +189,14 @@ class OptionsDialog(QDialog):
             self.general_page.show_status_capsule_cb.toggled.connect(self.toolbar_page.show_status_capsule_check.setChecked)
             self.toolbar_page.show_status_capsule_check.toggled.connect(self.general_page.show_status_capsule_cb.setChecked)
 
-        self._list.currentRowChanged.connect(self._stacked.setCurrentIndex)
+        self._build_grouped_list()
+        self._list.currentRowChanged.connect(self._on_row_changed)
         self._stacked.currentChanged.connect(self._schedule_tab_order)
-        self._list.setCurrentRow(0)
+        self._stacked.currentChanged.connect(self._on_page_changed)
+        self._open_last_page()
 
-        split_layout.addWidget(self._list)
+        sidebar.addWidget(self._list)
+        split_layout.addLayout(sidebar)
         split_layout.addWidget(self._stacked)
 
         main_layout.addLayout(split_layout)
@@ -162,15 +223,25 @@ class OptionsDialog(QDialog):
         (used as stable page identity for tests and ``_switch_to_page``).
         The displayed list entries are translated at render time.
         """
-        self.setWindowTitle(tr("Preferences"))
-        for i, page in enumerate(self._pages):
-            item = self._list.item(i)
-            if item is not None:
-                item.setText(tr(page.page_title))  # i18n: dynamic
-                icon_name = PAGE_ICON_MAP.get(getattr(page, "page_title", ""), "preferences-system")
-                item.setIcon(get_app_icon_by_name(icon_name, 22))
+        for page in self._pages:
             if hasattr(page, "retranslate_ui") and callable(page.retranslate_ui):
                 page.retranslate_ui()
+        for row in range(self._list.count()):
+            item = self._list.item(row)
+            header = item.data(_HEADER_ROLE)
+            if header:
+                item.setText(tr(header))  # i18n: dynamic
+                continue
+            page = self._pages[item.data(_PAGE_INDEX_ROLE)]
+            item.setText(tr(page.page_title))  # i18n: dynamic
+            icon_name = PAGE_ICON_MAP.get(getattr(page, "page_title", ""), "preferences-system")
+            item.setIcon(get_app_icon_by_name(icon_name, 22))
+        self._search.setPlaceholderText(tr("Search"))
+        self._search.setAccessibleName(tr("Search settings"))
+        self._update_window_title()
+        self._search_cache: dict[int, str] = {}
+        if self._search.text():
+            self._filter_pages(self._search.text())
 
     def _add_page(self, page) -> None:
         """Register a page in the dialog's stacked widget and category list."""
@@ -187,16 +258,110 @@ class OptionsDialog(QDialog):
         scroll.page_title = getattr(page, "page_title", "Unknown")
         scroll.page_category = getattr(page, "page_category", "General")
         self._stacked.addWidget(scroll)
-        # Display uses the translated page title; raw English is kept on the
-        # page object as ``page_title`` for identity.
-        icon_name = PAGE_ICON_MAP.get(scroll.page_title, "preferences-system")
-        item = QListWidgetItem(get_app_icon_by_name(icon_name, 22), tr(page.page_title))  # i18n: dynamic
-        self._list.addItem(item)
         if hasattr(page, "load_settings") and callable(page.load_settings) and not getattr(page, "_dirty", False):
             try:
                 page.load_settings()
             except Exception as exc:
                 logger.warning("Failed to load settings for page %s: %s", type(page).__name__, exc)
+
+    def _build_grouped_list(self) -> None:
+        """Fill the sidebar: a header row per group, then that group's panes."""
+        self._list.clear()
+        by_title = {page.page_title: i for i, page in enumerate(self._pages)}
+        for group, titles in PAGE_GROUPS:
+            members = [by_title[t] for t in titles if t in by_title]
+            # Pages no group names yet land at the end of the last group.
+            if group == PAGE_GROUPS[-1][0]:
+                members += [i for i, page in enumerate(self._pages) if _group_of(page.page_title) == group
+                            and page.page_title not in titles]
+            if not members:
+                continue
+            header = QListWidgetItem(tr(group))  # i18n: dynamic
+            header.setData(_HEADER_ROLE, group)
+            header.setFlags(Qt.ItemFlag.NoItemFlags)
+            font = header.font()
+            font.setBold(True)
+            font.setPointSize(max(9, self._list.font().pointSize() - 3))
+            header.setFont(font)
+            self._list.addItem(header)
+            for index in members:
+                page = self._pages[index]
+                icon_name = PAGE_ICON_MAP.get(page.page_title, "preferences-system")
+                # Display uses the translated page title; raw English is kept on the
+                # page object as ``page_title`` for identity.
+                item = QListWidgetItem(get_app_icon_by_name(icon_name, 22), tr(page.page_title))  # i18n: dynamic
+                item.setData(_PAGE_INDEX_ROLE, index)
+                self._list.addItem(item)
+
+    def _row_for_page(self, index: int) -> int:
+        for row in range(self._list.count()):
+            if self._list.item(row).data(_PAGE_INDEX_ROLE) == index:
+                return row
+        return -1
+
+    def _on_row_changed(self, row: int) -> None:
+        item = self._list.item(row) if row >= 0 else None
+        index = item.data(_PAGE_INDEX_ROLE) if item is not None else None
+        if index is not None:
+            self._stacked.setCurrentIndex(index)
+
+    def _on_page_changed(self, index: int) -> None:
+        row = self._row_for_page(index)
+        if row >= 0 and self._list.currentRow() != row:
+            self._list.setCurrentRow(row)
+        self._update_window_title()
+        if 0 <= index < len(self._pages):
+            Config().set(*_LAST_PAGE_KEY, self._pages[index].page_title)
+
+    def _update_window_title(self) -> None:
+        """Title the window with the visible pane's name, as macOS Settings does."""
+        index = self._stacked.currentIndex()
+        if 0 <= index < len(self._pages):
+            self.setWindowTitle(tr(self._pages[index].page_title))  # i18n: dynamic
+        else:
+            self.setWindowTitle(tr("Preferences"))
+
+    def _open_last_page(self) -> None:
+        """Open the pane used last, else the first. Callers may switch again afterwards."""
+        last = Config().get(*_LAST_PAGE_KEY, default="")
+        titles = self._get_page_titles()
+        self._select_page(last if last in titles else titles[0])
+
+    def _filter_pages(self, text: str) -> None:
+        """Show only panes whose settings mention *text* (in the current language)."""
+        query = " ".join(text.lower().split())
+        cache = getattr(self, "_search_cache", None)
+        if cache is None:
+            cache = self._search_cache = {}
+        visible_groups: set[str] = set()
+        first_match = -1
+        for row in range(self._list.count()):
+            item = self._list.item(row)
+            index = item.data(_PAGE_INDEX_ROLE)
+            if index is None:
+                continue
+            if index not in cache:
+                cache[index] = page_search_text(self._pages[index]) + " " + tr(self._pages[index].page_title).lower()
+            match = not query or all(word in cache[index] for word in query.split())
+            item.setHidden(not match)
+            if match:
+                visible_groups.add(_group_of(self._pages[index].page_title))
+                if first_match < 0:
+                    first_match = row
+        for row in range(self._list.count()):
+            item = self._list.item(row)
+            header = item.data(_HEADER_ROLE)
+            if header:
+                item.setHidden(header not in visible_groups)
+        current = self._list.currentItem()
+        if first_match >= 0 and (current is None or current.isHidden()):
+            self._list.setCurrentRow(first_match)
+
+    def visible_page_titles(self) -> list[str]:
+        """English titles of the panes the search currently shows."""
+        return [self._pages[self._list.item(r).data(_PAGE_INDEX_ROLE)].page_title
+                for r in range(self._list.count())
+                if self._list.item(r).data(_PAGE_INDEX_ROLE) is not None and not self._list.item(r).isHidden()]
 
     def _get_page_titles(self) -> list[str]:
         """Return all page titles in their raw (English source) form."""
@@ -204,10 +369,16 @@ class OptionsDialog(QDialog):
 
     def _switch_to_page(self, title: str) -> None:
         """Switch to the page with the given (English source) title."""
+        self._select_page(title)
+
+    def _select_page(self, title: str) -> None:
         for i, page in enumerate(self._pages):
             if page.page_title == title:
-                self._list.setCurrentRow(i)
                 self._stacked.setCurrentIndex(i)
+                row = self._row_for_page(i)
+                if row >= 0:
+                    self._list.setCurrentRow(row)
+                self._update_window_title()
                 return
 
     def _on_save(self) -> None:

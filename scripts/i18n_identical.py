@@ -72,6 +72,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Total:",
         "bytes",
         "error",
+        "Zoom",
     }),
     "cs": frozenset({
         "Cloud",
@@ -125,6 +126,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Type:",
         "Version:",
         "Video",
+        "Zoom",
     }),
     "de": frozenset({
         "Audio",
@@ -172,6 +174,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Total",
         "bytes",
         "error",
+        "Zoom",
     }),
     "fr": frozenset({
         "Volume (↑ / ↓)",
@@ -213,6 +216,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Type",
         "Validation",
         "Version",
+        "Destination",
     }),
     "hr": frozenset({
         "Audio",
@@ -238,6 +242,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Timeout:",
         "Video",
         "password",
+        "Zoom",
     }),
     "nb": frozenset({
         "FILTER",
@@ -258,6 +263,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Type",
         "Type:",
         "Video",
+        "Zoom",
     }),
     "nl": frozenset({
         "Shuffle",
@@ -298,6 +304,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Type:",
         "Video",
         "bytes",
+        "Zoom",
     }),
     "nn": frozenset({
         "FILTER",
@@ -318,6 +325,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Type",
         "Type:",
         "Video",
+        "Zoom",
     }),
     "pl": frozenset({
         "--- Separator ---",
@@ -344,6 +352,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Total",
         "Total:",
         "bytes",
+        "Zoom",
     }),
     "pt_BR": frozenset({
         "Volume (↑ / ↓)",
@@ -364,6 +373,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Total",
         "Total:",
         "bytes",
+        "Zoom",
     }),
     "ro": frozenset({
         "--- Separator ---",
@@ -386,6 +396,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Total:",
         "Video",
         "[Semantic] %s $",
+        "Zoom",
     }),
     "sk": frozenset({
         "Cloud",

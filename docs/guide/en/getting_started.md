@@ -94,17 +94,24 @@ ATBCmder provides a clean, native macOS interface built with Qt6 and PySide6, de
 ### [1] Native macOS Menu Bar
 Fully integrated into the macOS top menu bar. All operations, view toggles, power tools, and preferences are categorized logically:
 
-- **File**: New Tab, Close Tab, File Properties, Sandbox Permissions, Exit.
+Menus follow the standard macOS order: File, Edit, View, Go, Mark, Tools, Network, Tabs, Window, Help.
+
+- **ATBCmder** (macOS app menu): About, Settings (`Cmd+,`), Quit.
+- **File**: View (`F3`), Edit (`F4`), Copy (`F5`), Move (`F6`), New Folder (`F7`), Delete (`F8`), File Properties, Pack and Extract, Checksums.
+- **Edit**: Undo, Cut, Copy, Paste, Select All.
+- **View**: View modes (Brief, Full, Thumbnails, Flat, Tree, Quick View), Show or Hide Hidden Files, Toolbar and Function Key Buttons, Sorting, Horizontal Panels layout.
+- **Go**: Parent and Root Directory, Enter Full Path and Go, History Back and Forward, Directory Hotlist (`Ctrl+D`), Swap Panels (`Ctrl+U`), Target = Source.
 - **Mark**: Select Group (`Num+`), Unselect Group (`Num-`), Invert Selection (`Num*`), Select All (`Cmd+A`).
-- **Commands**: Directory Hotlist (`Ctrl+D`), Left/Right Drives (`Alt+F1/F2`), Search (`Alt+F7`), Sync Directories (`Shift+F12`), Swap Panels (`Ctrl+U`), Terminal (`Ctrl+J`).
-- **Show**: View mode toggles (Brief, Full Columns, Thumbnails, Tree, Flat Branch View), Toolbar visibility, Horizontal Panels layout.
-- **Configuration**: Options / Preferences (`Cmd+,`), Save Position (`cm_ConfigSavePos`), Save Tabs.
+- **Tools**: Search (`Alt+F7`), Quick Search, Synchronize Dirs (`Shift+F12`), Terminal (`Ctrl+J`), System Status, Disk tools, Background Operations, Save Position, Export and Import Configuration.
+- **Network**: Quick Connect, Manage Connections, Saved Connections.
+- **Tabs**: New, Close, Lock and switch tabs; the **Favorites** submenu holds favorite tab sets.
+- **Window**: Minimize, Zoom, and every open viewer and editor window.
 
 ### [2] Top Main Toolbar
 Located directly beneath the window title bar. Provides instant one-click access to global commands:
 
 - **Default Actions**: Refresh (`Ctrl+R`), Quick View (`Ctrl+Q`), Copy (`F5`), Move (`F6`), New Folder (`F7`), Delete (`F8`), Search (`Alt+F7`), and Options (`Cmd+,`).
-- **Customizable**: Customize icon sizes (16px to 48px), toggle button text labels, or hide the toolbar entirely via menu **Show** → **Show Toolbar** to maximize screen real estate.
+- **Customizable**: Customize icon sizes (16px to 48px), toggle button text labels, or hide the toolbar entirely via menu **View** → **Hide Toolbar** to maximize screen real estate.
 
 ### [3] Finder-Style Interactive Breadcrumb Bar
 Positioned above each file panel, the breadcrumb path bar allows lightning-fast hierarchy jumps:
@@ -250,7 +257,7 @@ If you prefer not to grant broad root access to ATBCmder, you do not have to cli
 
 If you ever need to reset or revoke your sandbox bookmarks:
 
-1. Open ATBCmder's configuration directory via menu **Configuration** → **Open Config Directory** (`cm_OpenConfigDirectory`).
+1. Open ATBCmder's configuration directory via menu **Tools** → **Open Configuration Directory** (`cm_OpenConfigDirectory`).
 2. Delete the file `sandbox_bookmarks.plist`.
 3. Restart ATBCmder.
 4. To reset macOS system-level TCC permissions, run the following command in macOS Terminal:
@@ -299,7 +306,7 @@ Take full advantage of ATBCmder's flexible layout engine to tailor your workspac
 When you arrange your workspace—customizing window dimensions, maximizing across an external display, or setting a specific middle splitter proportion—you can lock this configuration so it restores identically every time:
 
 1. Arrange the ATBCmder main window and adjust the middle splitter to your preferred ratio.
-2. Select menu **Configuration** → **Save Position & Layout**, or run internal command:
+2. Select menu **Tools** → **Save Position**, or run internal command:
    ```
    cm_ConfigSavePos
    ```
@@ -317,7 +324,7 @@ While side-by-side vertical panels are standard for file operations, stacked hor
 
 To switch layouts:
 
-1. Select menu **Show** → **Horizontal Panels**, or trigger internal command:
+1. Select menu **View** → **Horizontal Panels Mode**, or trigger internal command:
    ```
    cm_HorizontalFilePanels
    ```
@@ -342,7 +349,7 @@ ATBCmder features an intelligent session management subsystem (`SessionManager`)
   - Restores all open tabs in both the Left and Right panels upon launch.
   - Remembers the active tab index in each panel.
   - Automatically loads the exact working directory for every tab, eliminating the friction of manually re-navigating to deep project folders.
-- **Default Position Locking**: You can also permanently lock your current window geometry and splitter ratio as the default startup configuration using **Configuration ➔ Save Position** (`cm_ConfigSavePos`).
+- **Default Position Locking**: You can also permanently lock your current window geometry and splitter ratio as the default startup configuration using **Tools ➔ Save Position** (`cm_ConfigSavePos`).
 
 ### Tip 5: Interactive Onboarding Tutorial (`cm_Tutorial`)
 

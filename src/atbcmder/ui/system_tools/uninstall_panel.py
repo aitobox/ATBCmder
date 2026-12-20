@@ -46,6 +46,7 @@ from atbcmder.core.atbsys.schemas import AppInfo, UninstallPreview, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 from atbcmder.utils.qt_utils import delete_thread_when_finished, safe_disconnect
 from atbcmder.core.theme_metrics import font_px, insets, space
+from ..in_window_feedback import notify_in_window
 
 logger = logging.getLogger(__name__)
 
@@ -748,11 +749,7 @@ class UninstallPanel(QDialog):
             return
         remnants_count = sum(r.selected for r in self._current_preview.remnants)
         if remnants_count == 0:
-            QMessageBox.information(
-                self,
-                tr("No Remnants"),
-                tr("No leftover remnant files were found for this application."),
-            )
+            notify_in_window(self, tr("No leftover remnant files were found for this application."))
             return
 
         msg = tr(

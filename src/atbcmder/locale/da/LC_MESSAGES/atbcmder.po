@@ -13,9 +13,8 @@ msgstr "\n[Process afsluttet med kode %d]"
 msgid " (%d cores)"
 msgstr "(%d kerner)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "bytes"
+#~ msgid " bytes"
+#~ msgstr "bytes"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -936,9 +935,8 @@ msgstr "Tilføj sti til kommandolinje"
 #~ msgid "Add Plugin"
 #~ msgstr "Tilføj plugin"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Tilføj til kø #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Tilføj til kø #1"
 
 msgid "Add Watermark"
 msgstr "Tilføj vandmærke"
@@ -2355,9 +2353,8 @@ msgstr "Kommandohistorikindgange:"
 msgid "Command:"
 msgstr "Kommando:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Kommandoer"
+#~ msgid "Commands"
+#~ msgstr "Kommandoer"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3085,9 +3082,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Kopiér dato/tid"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Kopier fil(er)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Kopier fil(er)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3121,13 +3117,11 @@ msgstr "Kopier navne til udklipsholder"
 msgid "Copy ownership"
 msgstr "Kopi ejerskab"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Vil du kopiere valgte %d filer?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Vil du kopiere valgte %d filer?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Vil du kopiere valgte %s?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Vil du kopiere valgte %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4892,11 +4886,11 @@ msgstr "Eksport mislykkedes"
 msgid "Export Report..."
 msgstr "Eksporter rapport..."
 
-msgid "Export Succeeded"
-msgstr "Eksporten lykkedes"
+#~ msgid "Export Succeeded"
+#~ msgstr "Eksporten lykkedes"
 
-msgid "Export Successful"
-msgstr "Eksporten lykkedes"
+#~ msgid "Export Successful"
+#~ msgstr "Eksporten lykkedes"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7165,9 +7159,8 @@ msgstr "Administrer netværksforbindelser"
 msgid "Manual Brush"
 msgstr "Manuel børste"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Forbind netværksdrev"
+#~ msgid "Map Network Drive"
+#~ msgstr "Forbind netværksdrev"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7511,17 +7504,14 @@ msgstr "Flyt op"
 msgid "Move Without Confirmation"
 msgstr "Flyt uden bekræftelse"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Flyt fil(er)"
+#~ msgid "Move file(s)"
+#~ msgstr "Flyt fil(er)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Flytte valgte %d filer?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Flytte valgte %d filer?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Flytte valgte %s?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Flytte valgte %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7602,9 +7592,8 @@ msgstr "Flytter til papirkurven..."
 msgid "Multi-&Rename Tool"
 msgstr "Multi-omd&øbning..."
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Multi-Omdøb"
+#~ msgid "Multi-Rename"
+#~ msgstr "Multi-Omdøb"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7920,8 +7909,8 @@ msgstr "Ingen skrifttype indlæst"
 msgid "No Matches"
 msgstr "Ingen forekomster"
 
-msgid "No Remnants"
-msgstr "Ingen restfiler"
+#~ msgid "No Remnants"
+#~ msgstr "Ingen restfiler"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8109,9 +8098,8 @@ msgstr "Normal (deflateret)"
 msgid "Not Authorized"
 msgstr "Ikke autoriseret"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Ikke tilgængelig"
+#~ msgid "Not Available"
+#~ msgstr "Ikke tilgængelig"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8129,14 +8117,14 @@ msgstr "Ikke implementeret"
 msgid "Notebook file is empty or missing."
 msgstr "Notesbogsfilen er tom eller mangler."
 
-msgid "Nothing to Export"
-msgstr "Intet at eksportere"
+#~ msgid "Nothing to Export"
+#~ msgstr "Intet at eksportere"
 
-msgid "Nothing to Synchronize"
-msgstr "Intet at synkronisere"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Intet at synkronisere"
 
-msgid "Notice"
-msgstr "Bemærk"
+#~ msgid "Notice"
+#~ msgstr "Bemærk"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8168,9 +8156,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Optaget plads"
+#~ msgid "Occupied Space"
+#~ msgstr "Optaget plads"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10268,10 +10255,8 @@ msgstr "Gem markering til fil"
 msgid "SaveTabs"
 msgstr "Gem alle faner"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Gemt"
+#~ msgid "Saved"
+#~ msgstr "Gemt"
 
 msgid "Saved %0.1f%%"
 msgstr "Sparet %0.1f%%"
@@ -10377,9 +10362,8 @@ msgstr "Søg (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Søg (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Søgekonfiguration"
+#~ msgid "Search Configuration"
+#~ msgstr "Søgekonfiguration"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11179,9 +11163,8 @@ msgstr "Vis genvejslinje"
 msgid "Show &File Properties"
 msgstr "E&genskaber..."
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Vis skj&ulte/system-filer"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Vis skj&ulte/system-filer"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11578,8 +11561,8 @@ msgstr ""
 "Vis lodret værktøjslinje mellem filpaneler. Kræver genstart af A"
 "TBCmder for at træde i kraft."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Vis/Skjul &Funktionstastknapper"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Vis/Skjul &Funktionstastknapper"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -12169,11 +12152,8 @@ msgstr "Emne:"
 msgid "Subtitles Off"
 msgstr "Undertekster fra"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Succes"
+#~ msgid "Success"
+#~ msgstr "Succes"
 
 msgid "Successfully authorized account: %s"
 msgstr "Godkendt konto: %s"
@@ -12312,8 +12292,8 @@ msgstr "Synkroniser biblioteksliste"
 msgid "SyncWithExternal"
 msgstr "Synkroniser med eksternt værktøj"
 
-msgid "Synchronization Completed"
-msgstr "Synkronisering fuldført"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Synkronisering fuldført"
 
 msgid "Synchronization Results"
 msgstr "Synkroniseringsresultater"
@@ -13100,13 +13080,11 @@ msgstr "Trævisning (Erstat)"
 msgid "Tree View (Split)"
 msgstr "Trævisning (opdelt)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Mappeoversigt - layout og farver"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Mappeoversigt - layout og farver"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Trævisningsmenuer"
+#~ msgid "Tree View Menus"
+#~ msgstr "Trævisningsmenuer"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -15859,10 +15837,8 @@ msgstr "System"
 msgid "Favorites"
 msgstr "Favoritter"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Vis"
+#~ msgid "Show"
+#~ msgstr "Vis"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18572,10 +18548,8 @@ msgstr "Eksporter notebook som et Python-script (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Eksporter notebook som et selvstændigt HTML-dokument (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Eksporteret"
+#~ msgid "Exported"
+#~ msgstr "Eksporteret"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -18963,3 +18937,144 @@ msgstr "ATBCmder kører under macOS App Translocation. Flyt den til /Application
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "Ingen skrivetilladelse til at opdatere %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Kopiér til nederste panel"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Kopiér til venstre panel"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Kopiér til højre panel"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Kopiér til øverste panel"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Flyt til nederste panel"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Flyt til venstre panel"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Flyt til højre panel"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Flyt til øverste panel"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Ingen åbne fremvisere eller editorer)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Gå"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Skjul &funktionstastknapper"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Skjul skj&ulte filer"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Skjul &værktøjslinje"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Skjul semantisk kommando"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Skjul systemstatus i værktøjslinjen"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Minimer"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Afslut"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Indstillinger..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Vis &funktionstastknapper"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Vis skj&ulte filer"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Vis &værktøjslinje"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Vis semantisk kommando"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Vindue"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Zoom"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Tilføj til kø #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopiér %d emne"
+msgstr[1] "Kopiér %d emner"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Kopier »%s«"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Mål"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Flyt %d emne"
+msgstr[1] "Flyt %d emner"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Flyt »%s«"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Avanceret"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Søg i indstillinger"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Faner og værktøjslinjer"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Visning og redigering"

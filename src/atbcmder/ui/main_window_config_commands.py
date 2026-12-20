@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QLineEdit, QMessageBox, QInputDialog, QApplication
 from ..core.i18n import tr, safe_tr
 from ..core.fs_model import NUM_COLS
 from ..core.session_manager import SessionManager, SessionState
+from .in_window_feedback import notify_in_window
 
 # Keep the logger name these methods had inside ``main_window``.
 logger = logging.getLogger("atbcmder.ui.main_window")
@@ -42,7 +43,7 @@ class ConfigCommandsMixin:
 
     def cmd_ConfigSearches(self) -> None:
         """Configure saved searches."""
-        QMessageBox.information(self, tr("Search Configuration"), tr("Search configuration is available via the search dialog options."))
+        notify_in_window(self, tr("Search configuration is available via the search dialog options."))
 
     def cmd_ConfigArchivers(self) -> None:
         """Configure archiver settings."""
@@ -282,10 +283,10 @@ class ConfigCommandsMixin:
         self.cmd_ConfigTooltip()
 
     def cmd_ConfigTreeViewMenus(self) -> None:
-        QMessageBox.information(self, tr("Tree View Menus"), tr("Tree view menu configuration is not yet available."))
+        notify_in_window(self, tr("Tree view menu configuration is not yet available."))
 
     def cmd_ConfigTreeViewMenusColors(self) -> None:
-        QMessageBox.information(self, tr("Tree View Menu Colors"), tr("Tree view menu color configuration is not yet available."))
+        notify_in_window(self, tr("Tree view menu color configuration is not yet available."))
 
     def cmd_FileAssoc(self) -> None:
         """Configure file associations."""

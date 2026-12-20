@@ -68,6 +68,7 @@ from .code_editor import CodeEditorWidget
 from .file_watcher_banner import ExternalChangeBanner, ExternalFileWatcher
 from .replace_bar import EditorReplaceBar
 from .status_bar import EditorStatusBar
+from ..in_window_feedback import notify_in_window
 
 _log = logging.getLogger(__name__)
 
@@ -1005,19 +1006,11 @@ class EditorWindow(QMainWindow):
     def diff_unsaved_changes(self) -> DiffViewerDialog | None:
         """Compare the current editor buffer against the file on disk in DiffViewerDialog."""
         if not self.filepath:
-            QMessageBox.information(
-                self,
-                tr("Diff Unsaved Changes"),
-                tr("This document has not been saved to disk yet."),
-            )
+            notify_in_window(self, tr("This document has not been saved to disk yet."))
             return None
 
         if not os.path.isfile(self.filepath):
-            QMessageBox.information(
-                self,
-                tr("Diff Unsaved Changes"),
-                safe_tr("The file '%s' no longer exists on disk.", os.path.basename(self.filepath)),
-            )
+            notify_in_window(self, safe_tr("The file '%s' no longer exists on disk.", os.path.basename(self.filepath)))
             return None
 
         raw_buffer = self._encode_buffer_bytes()
@@ -1051,11 +1044,7 @@ class EditorWindow(QMainWindow):
             return None
         if not diff_result.hunks:
             self._remove_diff_temp_file(tmp_path)
-            QMessageBox.information(
-                self,
-                tr("Diff Unsaved Changes"),
-                tr("No differences between the editor buffer and the file on disk."),
-            )
+            notify_in_window(self, tr("No differences between the editor buffer and the file on disk."))
             return None
 
         self._diff_temp_files.add(tmp_path)

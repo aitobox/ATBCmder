@@ -486,6 +486,23 @@ def ntr(singular: str, plural: str, n: int) -> str:
     return _translation.ngettext(singular, plural, n)
 
 
+def safe_ntr(singular: str, plural: str, n: int, *args: object) -> str:
+    """Translate plural forms and format them with *args* (default: *n*), never raising.
+
+    A broken translation falls back to the English form, like :func:`safe_tr`.
+    """
+    translated = _translation.ngettext(singular, plural, n)
+    values: Any = args if args else (n,)
+    try:
+        return translated % values
+    except (TypeError, ValueError, KeyError):
+        english = singular if n == 1 else plural
+        try:
+            return english % values
+        except (TypeError, ValueError, KeyError):
+            return f"{english} {values}"
+
+
 def current_language() -> str:
     """Return the currently set language code (e.g. ``"en"``, ``"zh_CN"``)."""
     return _current_language

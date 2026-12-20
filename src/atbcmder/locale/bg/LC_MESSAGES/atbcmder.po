@@ -13,9 +13,8 @@ msgstr "\n[Процесът излезе с код %d]"
 msgid " (%d cores)"
 msgstr "(%d ядра)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "байтове"
+#~ msgid " bytes"
+#~ msgstr "байтове"
 
 #~ msgid " ms"
 #~ msgstr " мс"
@@ -940,9 +939,8 @@ msgstr "Добавяне на път към командния ред"
 #~ msgid "Add Plugin"
 #~ msgstr "Добавяне на приставка"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Добавяне към опашка #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Добавяне към опашка #1"
 
 msgid "Add Watermark"
 msgstr "Добавете воден знак"
@@ -2378,9 +2376,8 @@ msgstr "Записи в историята на командите:"
 msgid "Command:"
 msgstr "Команда:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Команди"
+#~ msgid "Commands"
+#~ msgstr "Команди"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3115,9 +3112,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Копиране на дата/час"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Презапис на на файл(ове)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Презапис на на файл(ове)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3151,13 +3147,11 @@ msgstr "Копирайте имената в клипборда"
 msgid "Copy ownership"
 msgstr "Собственост на копие"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Да се копират ли избраните %d файла?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Да се копират ли избраните %d файла?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Копиране на избраните %s?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Копиране на избраните %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4944,11 +4938,11 @@ msgstr "Неуспешно експортиране"
 msgid "Export Report..."
 msgstr "Експортиране на отчет..."
 
-msgid "Export Succeeded"
-msgstr "Експортирането е успешно"
+#~ msgid "Export Succeeded"
+#~ msgstr "Експортирането е успешно"
 
-msgid "Export Successful"
-msgstr "Експортирането е успешно"
+#~ msgid "Export Successful"
+#~ msgstr "Експортирането е успешно"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7224,9 +7218,8 @@ msgstr "Управление на мрежовите връзки"
 msgid "Manual Brush"
 msgstr "Ръчна четка"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Свързване на мрежово устройство"
+#~ msgid "Map Network Drive"
+#~ msgstr "Свързване на мрежово устройство"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7571,17 +7564,14 @@ msgstr "Преместване нагоре"
 msgid "Move Without Confirmation"
 msgstr "Преместване без потвърждение"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Преместване на на файл(ове)"
+#~ msgid "Move file(s)"
+#~ msgstr "Преместване на на файл(ове)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Да се преместят ли избраните %d файла?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Да се преместят ли избраните %d файла?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Преместване на избраните %s?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Преместване на избраните %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7663,9 +7653,8 @@ msgstr "Преместване в кошчето..."
 msgid "Multi-&Rename Tool"
 msgstr "&Множествено преименуване"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Многократно преименуване"
+#~ msgid "Multi-Rename"
+#~ msgstr "Многократно преименуване"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7983,8 +7972,8 @@ msgstr "Няма зареден шрифт"
 msgid "No Matches"
 msgstr "Няма съвпадения"
 
-msgid "No Remnants"
-msgstr "Няма остатъчни файлове"
+#~ msgid "No Remnants"
+#~ msgstr "Няма остатъчни файлове"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8175,9 +8164,8 @@ msgstr "Нормално (изпуснато)"
 msgid "Not Authorized"
 msgstr "Не е упълномощен"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Не е наличен"
+#~ msgid "Not Available"
+#~ msgstr "Не е наличен"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8195,14 +8183,14 @@ msgstr "Не е изпълнено"
 msgid "Notebook file is empty or missing."
 msgstr "Файлът на бележника е празен или липсва."
 
-msgid "Nothing to Export"
-msgstr "Нищо за експортиране"
+#~ msgid "Nothing to Export"
+#~ msgstr "Нищо за експортиране"
 
-msgid "Nothing to Synchronize"
-msgstr "Нищо за синхронизиране"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Нищо за синхронизиране"
 
-msgid "Notice"
-msgstr "Забележете"
+#~ msgid "Notice"
+#~ msgstr "Забележете"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8235,9 +8223,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "Добре"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Заето пространство"
+#~ msgid "Occupied Space"
+#~ msgstr "Заето пространство"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10361,10 +10348,8 @@ msgstr "Запазете селекцията във файл"
 msgid "SaveTabs"
 msgstr "Запазване на всички раздели"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Запазено"
+#~ msgid "Saved"
+#~ msgstr "Запазено"
 
 msgid "Saved %0.1f%%"
 msgstr "Запазено %0.1f%%"
@@ -10471,9 +10456,8 @@ msgstr "Търсене (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Търсене (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Настройка на търсенето"
+#~ msgid "Search Configuration"
+#~ msgstr "Настройка на търсенето"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11283,9 +11267,8 @@ msgstr "Показване на лентата за бърз достъп"
 msgid "Show &File Properties"
 msgstr "Показване на файловите &свойства"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Показване на &скрити/ системни файлове"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Показване на &скрити/ системни файлове"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11698,8 +11681,8 @@ msgstr ""
 "Показване на вертикална лента с инструменти между файловите пане"
 "ли. Изисква рестартиране на ATBCmder, за да влезе в сила."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Показване/скриване на &бутони на функционалните клавиши"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Показване/скриване на &бутони на функционалните клавиши"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -12289,11 +12272,8 @@ msgstr "Тема:"
 msgid "Subtitles Off"
 msgstr "Субтитрите са изключени"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Успех"
+#~ msgid "Success"
+#~ msgstr "Успех"
 
 msgid "Successfully authorized account: %s"
 msgstr "Успешно оторизиран акаунт: %s"
@@ -12434,8 +12414,8 @@ msgstr "Синхронизиране на списък с директории"
 msgid "SyncWithExternal"
 msgstr "Синхронизиране с външен инструмент"
 
-msgid "Synchronization Completed"
-msgstr "Синхронизирането е завършено"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Синхронизирането е завършено"
 
 msgid "Synchronization Results"
 msgstr "Резултати от синхронизирането"
@@ -13229,13 +13209,11 @@ msgstr "Дървовиден изглед (замяна)"
 msgid "Tree View (Split)"
 msgstr "Дървовиден изглед (разделен)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Цветове на менюто за дървовиден изглед"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Цветове на менюто за дървовиден изглед"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Менюта на дървовидния изглед"
+#~ msgid "Tree View Menus"
+#~ msgstr "Менюта на дървовидния изглед"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -16012,10 +15990,8 @@ msgstr "Като системата"
 msgid "Favorites"
 msgstr "Предпочитани"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Изглед"
+#~ msgid "Show"
+#~ msgstr "Изглед"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18725,10 +18701,8 @@ msgstr "Експортиране на бележника като Python скр�
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Експортиране на бележника като самостоятелен HTML документ (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Експортирано"
+#~ msgid "Exported"
+#~ msgstr "Експортирано"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -19116,3 +19090,144 @@ msgstr "ATBCmder работи в режим macOS App Translocation. Първо 
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "Няма права за запис за актуализиране на %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Копиране в долния панел"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Копиране в левия панел"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Копиране в десния панел"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Копиране в горния панел"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Преместване в долния панел"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Преместване в левия панел"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Преместване в десния панел"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Преместване в горния панел"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Няма отворени визуализатори или редактори)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Отиди"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Скриване на &бутоните на функционалните клавиши"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Скриване на &скритите файлове"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Скриване на &лентата с инструменти"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Скриване на семантичната команда"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Скриване на състоянието на системата в лентата с инструменти"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Минимизиране"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Изход"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Настройки..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Показване на &бутоните на функционалните клавиши"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Показване на &скритите файлове"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Показване на &лентата с инструменти"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Показване на семантичната команда"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Прозорец"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Мащабиране"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Добавяне към опашка #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Копиране на %d елемент"
+msgstr[1] "Копиране на %d елемента"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Копиране „%s“"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Местоназначение"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Преместване на %d елемент"
+msgstr[1] "Преместване на %d елемента"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Преместване „%s“"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Разширени"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Търсене в настройките"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Раздели и ленти с инструменти"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Преглед и редактиране"

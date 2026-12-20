@@ -13,9 +13,8 @@ msgstr "\n[Proces zaključen s kodo %d]"
 msgid " (%d cores)"
 msgstr "(%d jeder)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "bajtov"
+#~ msgid " bytes"
+#~ msgstr "bajtov"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -957,9 +956,8 @@ msgstr "Dodajte pot v ukazno vrstico"
 #~ msgid "Add Plugin"
 #~ msgstr "Dodaj vstavek"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Dodaj v čakalno vrsto #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Dodaj v čakalno vrsto #1"
 
 msgid "Add Watermark"
 msgstr "Dodaj vodni žig"
@@ -2383,9 +2381,8 @@ msgstr "Vnosi v zgodovino ukazov:"
 msgid "Command:"
 msgstr "Ukaz:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Ukazi"
+#~ msgid "Commands"
+#~ msgstr "Ukazi"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3112,9 +3109,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Kopiraj datum/uro"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Kopiraj datoteke"
+#~ msgid "Copy file(s)"
+#~ msgstr "Kopiraj datoteke"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3148,13 +3144,11 @@ msgstr "Kopiraj imena v odložišče"
 msgid "Copy ownership"
 msgstr "Lastništvo kopije"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Želite kopirati izbrane %d datoteke?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Želite kopirati izbrane %d datoteke?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Kopirati izbrano %s?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Kopirati izbrano %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4934,11 +4928,11 @@ msgstr "Izvoz ni uspel"
 msgid "Export Report..."
 msgstr "Izvozno poročilo ..."
 
-msgid "Export Succeeded"
-msgstr "Izvoz uspel"
+#~ msgid "Export Succeeded"
+#~ msgstr "Izvoz uspel"
 
-msgid "Export Successful"
-msgstr "Izvoz uspešen"
+#~ msgid "Export Successful"
+#~ msgstr "Izvoz uspešen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7210,9 +7204,8 @@ msgstr "Upravljanje omrežnih povezav"
 msgid "Manual Brush"
 msgstr "Ročna krtača"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Preslikaj omrežni pogon"
+#~ msgid "Map Network Drive"
+#~ msgstr "Preslikaj omrežni pogon"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7558,17 +7551,14 @@ msgstr "Premakni gor"
 msgid "Move Without Confirmation"
 msgstr "Premakni brez potrditve"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Premakni datoteke"
+#~ msgid "Move file(s)"
+#~ msgstr "Premakni datoteke"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Želite premakniti izbrane %d datoteke?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Želite premakniti izbrane %d datoteke?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Želite premakniti izbrano: %s?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Želite premakniti izbrano: %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7647,9 +7637,8 @@ msgstr "Premikanje v smeti..."
 msgid "Multi-&Rename Tool"
 msgstr "Napredno &preimenovanje"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Večkratno preimenovanje"
+#~ msgid "Multi-Rename"
+#~ msgstr "Večkratno preimenovanje"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7963,8 +7952,8 @@ msgstr "Pisava ni naložena"
 msgid "No Matches"
 msgstr "Ni zadetkov"
 
-msgid "No Remnants"
-msgstr "Ni preostalih datotek"
+#~ msgid "No Remnants"
+#~ msgstr "Ni preostalih datotek"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8156,9 +8145,8 @@ msgstr "Normalno (izpraznjeno)"
 msgid "Not Authorized"
 msgstr "Ni dovoljeno"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Ni na voljo"
+#~ msgid "Not Available"
+#~ msgstr "Ni na voljo"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8176,14 +8164,14 @@ msgstr "Ni izvedeno"
 msgid "Notebook file is empty or missing."
 msgstr "Datoteka beležnice je prazna ali manjka."
 
-msgid "Nothing to Export"
-msgstr "Nič za izvoz"
+#~ msgid "Nothing to Export"
+#~ msgstr "Nič za izvoz"
 
-msgid "Nothing to Synchronize"
-msgstr "Nič za sinhronizacijo"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Nič za sinhronizacijo"
 
-msgid "Notice"
-msgstr "Obvestilo"
+#~ msgid "Notice"
+#~ msgstr "Obvestilo"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8215,9 +8203,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "V redu"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Zaseden prostor"
+#~ msgid "Occupied Space"
+#~ msgstr "Zaseden prostor"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10318,10 +10305,8 @@ msgstr "Shrani izbor v datoteko"
 msgid "SaveTabs"
 msgstr "Shrani vse zavihke"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Shranjeno"
+#~ msgid "Saved"
+#~ msgstr "Shranjeno"
 
 msgid "Saved %0.1f%%"
 msgstr "Shranjeno %0.1f%%"
@@ -10428,9 +10413,8 @@ msgstr "Iskanje (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Iskanje (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Konfiguracija iskanja"
+#~ msgid "Search Configuration"
+#~ msgstr "Konfiguracija iskanja"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11234,9 +11218,8 @@ msgstr "Prikaži vrstico z bližnjicami"
 msgid "Show &File Properties"
 msgstr "Pokaži &lastnosti datoteke"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Pokaži &skrite in sistemske datoteke"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Pokaži &skrite in sistemske datoteke"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11637,8 +11620,8 @@ msgstr ""
 "Pokaži navpično orodno vrstico med ploščami datotek. Za uveljavi"
 "tev je potreben ponovni zagon ATBCmder."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Pokaži/skrij &gumbe funkcijskih tipk"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Pokaži/skrij &gumbe funkcijskih tipk"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -12226,11 +12209,8 @@ msgstr "Zadeva:"
 msgid "Subtitles Off"
 msgstr "Podnapisi izklopljeni"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Uspeh"
+#~ msgid "Success"
+#~ msgstr "Uspeh"
 
 msgid "Successfully authorized account: %s"
 msgstr "Uspešno avtoriziran račun: %s"
@@ -12371,8 +12351,8 @@ msgstr "Sinhronizirajte seznam imenikov"
 msgid "SyncWithExternal"
 msgstr "Sinhroniziraj z zunanjim orodjem"
 
-msgid "Synchronization Completed"
-msgstr "Sinhronizacija končana"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Sinhronizacija končana"
 
 msgid "Synchronization Results"
 msgstr "Rezultati sinhronizacije"
@@ -13156,13 +13136,11 @@ msgstr "Drevesni pogled (zamenjaj)"
 msgid "Tree View (Split)"
 msgstr "Drevesni pogled (razdeljeno)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Barve menija drevesnega pogleda"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Barve menija drevesnega pogleda"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Meniji drevesnega pogleda"
+#~ msgid "Tree View Menus"
+#~ msgstr "Meniji drevesnega pogleda"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -15915,10 +15893,8 @@ msgstr "Kot sistem"
 msgid "Favorites"
 msgstr "Priljubljeno"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Pokaži"
+#~ msgid "Show"
+#~ msgstr "Pokaži"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18628,10 +18604,8 @@ msgstr "Izvozi beležnico kot skript Python (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Izvozi beležnico kot samostojen dokument HTML (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Izvoženo"
+#~ msgid "Exported"
+#~ msgstr "Izvoženo"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -19019,3 +18993,144 @@ msgstr "ATBCmder se izvaja v načinu macOS App Translocation. Najprej ga premakn
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "Ni dovoljenja za pisanje za posodobitev %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Kopiraj v spodnjo ploščo"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Kopiraj v levo ploščo"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Kopiraj v desno ploščo"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Kopiraj v zgornjo ploščo"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Premakni v spodnjo ploščo"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Premakni v levo ploščo"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Premakni v desno ploščo"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Premakni v zgornjo ploščo"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Ni odprtih pregledovalnikov ali urejevalnikov)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Pojdi"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Skrij &gumbe funkcijskih tipk"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Skrij &skrite datoteke"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Skrij &orodno vrstico"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Skrij pomenski ukaz"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Skrij stanje sistema v orodni vrstici"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Minimiraj"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Končaj"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Nastavitve..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Pokaži &gumbe funkcijskih tipk"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Pokaži &skrite datoteke"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Pokaži &orodno vrstico"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Pokaži pomenski ukaz"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Okno"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Povečava"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Dodaj v čakalno vrsto #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopiraj elemente: %d"
+msgstr[1] "Kopiraj elemente: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Kopiraj »%s«"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Cilj"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Premakni elemente: %d"
+msgstr[1] "Premakni elemente: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Premakni »%s«"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Napredno"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Iskanje po nastavitvah"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Zavihki in orodne vrstice"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Ogled in urejanje"

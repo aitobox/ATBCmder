@@ -129,8 +129,8 @@ QComboBox#DriveComboBox:focus {
     padding-top: 2px;
 }
 FilePanel[activePanel="true"] QTabBar::tab:selected {
-    border: 1px solid #007AFF;
-    color: #007AFF;
+    border: 1px solid #0062CC;
+    color: #0062CC;
 }
 QComboBox::drop-down {
     border: none;

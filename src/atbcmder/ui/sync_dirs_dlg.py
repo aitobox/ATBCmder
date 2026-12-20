@@ -63,6 +63,7 @@ from .sync_dirs_subdialogs import (
 )
 from atbcmder.core.theme_metrics import space
 from .main_window_support import _safe_delete_later
+from .in_window_feedback import notify_in_window
 
 
 class SyncDirsDialog(QDialog):
@@ -1117,7 +1118,7 @@ class SyncDirsDialog(QDialog):
     def _export_to_csv(self) -> None:
         """Export comparison results to a CSV file."""
         if self.table.rowCount() == 0:
-            QMessageBox.information(self, tr("Nothing to Export"), tr("The comparison list is currently empty."))
+            notify_in_window(self, tr("The comparison list is currently empty."))
             return
 
         file_path, _ = QFileDialog.getSaveFileName(
@@ -1140,11 +1141,7 @@ class SyncDirsDialog(QDialog):
                         item = self.table.item(row, col)
                         row_vals.append(item.text() if item else "")
                     writer.writerow(row_vals)
-            QMessageBox.information(
-                self,
-                tr("Export Succeeded"),
-                safe_tr("Exported %d items successfully to:\n%s", self.table.rowCount(), file_path),
-            )
+            notify_in_window(self, safe_tr("Exported %d items successfully to:\n%s", self.table.rowCount(), file_path))
         except Exception as e:
             QMessageBox.critical(self, tr("Export Failed"), str(e))
 
@@ -1414,7 +1411,7 @@ class SyncDirsDialog(QDialog):
         ]
 
         if not actionable:
-            QMessageBox.information(self, tr("Nothing to Synchronize"), tr("No files are marked for copying or deletion."))
+            notify_in_window(self, tr("No files are marked for copying or deletion."))
             return
 
         skipped_count = sum(1 for d in self.diffs if d.operation in (OP_CONFLICT, OP_DO_NOTHING))
@@ -1429,7 +1426,7 @@ class SyncDirsDialog(QDialog):
             _safe_delete_later(perform_dlg)
         to_execute = [d for d in actionable if d.operation in enabled_ops]
         if not to_execute:
-            QMessageBox.information(self, tr("Nothing to Synchronize"), tr("No operational directions were selected."))
+            notify_in_window(self, tr("No operational directions were selected."))
             return
 
         # Check for heterogeneous collisions
@@ -1518,7 +1515,7 @@ class SyncDirsDialog(QDialog):
         if success:
             self.has_synced = True
             if error_count == 0:
-                QMessageBox.information(self, tr("Synchronization Completed"), message)
+                notify_in_window(self, message)
             self._needs_recompare_after_sync = True
         else:
             if error_count > 0 and self.exec_worker and self.exec_worker.errors:

@@ -62,6 +62,7 @@ from .file_panel import FilePanel, collect_drive_snapshot
 from .semantic_completion import SemanticCompletionPopup
 from ..utils.path_utils import real_home
 from ..utils.qt_utils import delete_thread_when_finished, safe_disconnect
+from ..utils.qmessagebox_patch import present_as_sheet
 from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
 
@@ -467,6 +468,7 @@ from .main_window_support import (
     _connect_worker_completion,
     _sort_model_once,  # noqa: F401
 )
+from .in_window_feedback import notify_in_window
 
 if _MACOS_AVAILABLE:  # defined only when the macOS integration imported
     from .main_window_support import show_quicklook, _spotlight_search  # noqa: F401
@@ -738,6 +740,8 @@ class MainWindow(
         # Update Semantic prompt when path changes
         self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
         self.right_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
+        self.left_panel.path_changed.connect(lambda _: self._update_window_title())
+        self.right_panel.path_changed.connect(lambda _: self._update_window_title())
         # Synchronous navigation (cm_SyncChangeDir).
         self.left_panel.path_changed.connect(lambda p: self._on_panel_path_for_sync(self.left_panel, p))
         self.right_panel.path_changed.connect(lambda p: self._on_panel_path_for_sync(self.right_panel, p))
@@ -1177,6 +1181,7 @@ class MainWindow(
         self._init_complete = True
         self._apply_footer_metrics()
         ThemeManager.instance().theme_changed.connect(self._on_appearance_changed)
+        self._update_window_title()
 
     def _show_release_notes(self, from_version: str | None = None) -> None:
         try:
@@ -1439,6 +1444,10 @@ class MainWindow(
                 self._update_view_actions_state()
         if not panel.is_active:
             panel.set_active_appearance(True)
+        middle = getattr(self, "middle_toolbar_bar", None)
+        if middle is not None:
+            middle.update_direction()
+        self._update_window_title()
 
     def _update_view_actions_state(self) -> None:
         if not self.active_panel:
@@ -1608,11 +1617,36 @@ class MainWindow(
     def _on_files_dropped(self, sources: list[str], dest_dir: str, move: bool) -> None:
         self._execute_copy_move(sources, dest_dir, move)
 
+    def _panel_path(self, panel: FilePanel | None) -> str:
+        try:
+            model = panel.current_model() if panel is not None else None
+        except RuntimeError:
+            return ""
+        return getattr(model, "current_path", "") or ""
+
+    def _update_window_title(self) -> None:
+        """Title the window with both panels' folders instead of the app name (#453).
+
+        On macOS the title bar also shows the active folder's icon through the
+        window file path; it is cleared for archive, network and search paths.
+        """
+        from .window_title import is_local_folder, window_title
+        left = self._panel_path(getattr(self, "left_panel", None))
+        right = self._panel_path(getattr(self, "right_panel", None))
+        title = window_title(left, right)
+        if self.windowTitle() != title:
+            self.setWindowTitle(title)
+        active = getattr(self, "_last_active_panel", None) or getattr(self, "left_panel", None)
+        active_path = self._panel_path(active)
+        file_path = active_path if is_local_folder(active_path) else ""
+        if self.windowFilePath() != file_path:
+            self.setWindowFilePath(file_path)
+
     def retranslate_ui(self) -> None:
         """Re-apply translations to window title and menu bar."""
         if getattr(self, "_toolbar_overflow", None) is not None:
             self._toolbar_overflow.retranslate_ui()
-        self.setWindowTitle(tr("ATBCmder"))
+        self._update_window_title()
         self.menuBar().clear()
         self._init_menu()
         self.populate_toolbar()
@@ -2741,6 +2775,7 @@ class MainWindow(
             if self._cfg.get("operations", "confirm_delete", default=True):
                 msg = QMessageBox(self)
                 msg.setWindowTitle(tr("Confirm Delete"))
+                present_as_sheet(msg)
                 msg.setText(safe_tr("Are you sure you want to delete %d item(s)?", len(local_paths)))
                 msg.setIcon(QMessageBox.Icon.Question)
                 msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
@@ -2782,6 +2817,7 @@ class MainWindow(
         if vfs_paths:
             msg = QMessageBox(self)
             msg.setWindowTitle(tr("Confirm Network Delete"))
+            present_as_sheet(msg)
             msg.setText(tr("Are you sure you want to PERMANENTLY delete the selected files from the network share?\n(Network files cannot be sent to the Trash)"))
             msg.setIcon(QMessageBox.Icon.Warning)
             msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
@@ -2932,9 +2968,7 @@ class MainWindow(
             # Settle the active panel file
             active_file: str | None = active_selected[0] if active_selected else self._get_panel_cursor_file(active)
             if not active_file:
-                QMessageBox.information(
-                    self, tr("Compare Contents"),
-                    tr("Please select two files to compare (one in each panel, or two in the active panel)."))
+                notify_in_window(self, tr("Please select two files to compare (one in each panel, or two in the active panel)."))
                 return
 
             # Settle the opposite panel file
@@ -2955,9 +2989,7 @@ class MainWindow(
                     opp_file = self._get_panel_cursor_file(opp)
 
             if not opp_file:
-                QMessageBox.information(
-                    self, tr("Compare Contents"),
-                    tr("Please select two files to compare (one in each panel, or two in the active panel)."))
+                notify_in_window(self, tr("Please select two files to compare (one in each panel, or two in the active panel)."))
                 return
 
             # Assign Left to Left panel, Right to Right panel
@@ -2969,9 +3001,7 @@ class MainWindow(
                 right_path = active_file
 
         if left_path.startswith("vfs://") or right_path.startswith("vfs://"):
-            QMessageBox.information(
-                self, tr("Compare Contents"),
-                tr("Compare by contents currently only supports local files."))
+            notify_in_window(self, tr("Compare by contents currently only supports local files."))
             return
 
         if not os.path.isfile(left_path):
@@ -3073,7 +3103,7 @@ class MainWindow(
             dlg = UniversalViewerDialog(str(log_path), self)
             self._show_viewer(dlg)
         else:
-            QMessageBox.information(self, tr("Log File"), tr("Log file does not exist yet."))
+            notify_in_window(self, tr("Log file does not exist yet."))
     def cmd_OpenBar(self) -> None:
         """Open a .bar toolbar file as a popup menu."""
         filename, _ = QFileDialog.getOpenFileName(self, tr("Open Toolbar File"), "", tr("Bar Files (*.bar);;All Files (*)"))
@@ -3132,11 +3162,7 @@ class MainWindow(
 
         active_sessions = list(VFSSessionCache.iter_session_items())
         if not active_sessions:
-            QMessageBox.information(
-                self,
-                tr("Network Disconnect"),
-                tr("No active network connections found.")
-            )
+            notify_in_window(self, tr("No active network connections found."))
             return
 
         from PySide6.QtWidgets import QInputDialog
@@ -3214,7 +3240,7 @@ class MainWindow(
     def cmd_MultiRename(self) -> None:
         sources = self._get_selected_or_current_paths()
         if not sources:
-            QMessageBox.information(self, tr("Multi-Rename"), tr("Please select files to rename first."))
+            notify_in_window(self, tr("Please select files to rename first."))
             return
         dlg = MultiRenameDialog(sources, self)
         if dlg.exec() == QDialog.DialogCode.Accepted:

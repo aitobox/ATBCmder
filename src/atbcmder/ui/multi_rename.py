@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
 from ..core.file_ops import rename_file
 from ..core.i18n import on_language_changed, safe_tr, tr, ntr
 from atbcmder.core.theme_metrics import insets, space
+from .in_window_feedback import notify_in_window
 
 logger = logging.getLogger(__name__)
 
@@ -586,11 +587,7 @@ class MultiRenameDialog(QDialog):
                 success_msg = str(ntr("Successfully renamed %d file.", "Successfully renamed %d files.", renamed_count) % renamed_count)
             except (TypeError, ValueError):
                 success_msg = f"Successfully renamed {renamed_count} files."
-            QMessageBox.information(
-                self,
-                tr("Success"),
-                success_msg,
-            )
+            notify_in_window(self.parentWidget() or self, success_msg)
             self.accept()
 
     def retranslate_ui(self) -> None:

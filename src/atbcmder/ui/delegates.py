@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import sys
 import weakref
 
@@ -68,6 +69,18 @@ _TEXT_SINGLE_LINE = int(Qt.TextFlag.TextSingleLine)
 
 # Horizontal metrics matching Fusion + STYLISH_QSS (padding: 2px 4px)
 _ITEM_PAD_X = 4
+_SECONDS_FORMAT_RE = re.compile(r"[:.]?%S")
+_SECONDS_TEXT_RE = re.compile(r"(?<!\d)(\d{1,2}:\d{2})[:.]\d{2}(?!\d)")
+
+
+def strip_seconds_format(fmt: str) -> str:
+    """Return *fmt* without its seconds field, e.g. ``%H:%M:%S`` -> ``%H:%M``."""
+    return _SECONDS_FORMAT_RE.sub("", fmt)
+
+
+def strip_seconds_text(text: str) -> str:
+    """Drop the seconds from a formatted time, e.g. ``12:25:48`` -> ``12:25``."""
+    return _SECONDS_TEXT_RE.sub(r"\1", text, count=1)
 _ICON_PAD_LEFT = 3
 _ICON_TEXT_GAP = 6
 
@@ -460,7 +473,7 @@ class MacFileItemDelegate(RenameDelegate):
         painter.save()
         painter.fillRect(cell_rect, bg_color)
         if row.outline:
-            painter.setPen(QPen(_qcolor(row.outline), 2 if state.drop_target else 1))
+            painter.setPen(QPen(_qcolor(row.outline), row.outline_width))
             outline_rect = cell_rect.adjusted(0, 1, 0, -1)
             painter.drawLine(outline_rect.topLeft(), outline_rect.topRight())
             painter.drawLine(outline_rect.bottomLeft(), outline_rect.bottomRight())
@@ -552,6 +565,12 @@ class MacFileItemDelegate(RenameDelegate):
             if text_w > 0:
                 painter.setFont(font)
                 painter.setPen(fg_color)
+                if col == _COL_NAME and elide_mode == Qt.TextElideMode.ElideRight:
+                    # Keep the extension and the end of long names visible (#450).
+                    elide_mode = Qt.TextElideMode.ElideMiddle
+                elif col == _COL_MODIFIED and painter.fontMetrics().horizontalAdvance(text) > text_w:
+                    # Drop the seconds before the timestamp itself is cut (#450).
+                    text = strip_seconds_text(text)
                 if elide_mode != Qt.TextElideMode.ElideNone:
                     elide_key = (font.key(), col in (_COL_SIZE, _COL_MODIFIED), elide_mode, text_w, text)
                     display_text = _ELIDE_CACHE.get(elide_key)

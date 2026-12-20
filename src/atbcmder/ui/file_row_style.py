@@ -23,6 +23,7 @@ class RowStyle:
     foreground: str
     outline: str | None
     show_mark: bool
+    outline_width: int = 1
 
 
 @lru_cache(maxsize=256)
@@ -31,16 +32,18 @@ def resolve_row_style(tokens: ThemeTokens, state: RowState) -> RowStyle:
         if state.focused and state.active_window:
             background, foreground = tokens.file_current, tokens.file_current_text
         else:
-            background, foreground = tokens.inactive, tokens.inactive_text
+            background, foreground = tokens.file_inactive, tokens.file_inactive_text
     elif state.marked:
         background, foreground = tokens.marked, tokens.marked_text
     else:
         background, foreground = (tokens.hover if state.hovered else tokens.surface), tokens.text
     outline = None
+    outline_width = 1
     if state.drop_target:
-        outline = ensure_contrast(tokens.focus, background, 3)
+        outline, outline_width = ensure_contrast(tokens.focus, background, 3), 2
     elif state.current and state.focused and state.active_window:
-        outline = ensure_contrast(tokens.focus, background, 3)
+        # A 2 px outline marks the active panel's cursor row without relying on colour alone.
+        outline, outline_width = ensure_contrast(tokens.focus, background, 3), 2
     elif state.hovered and (state.current or state.marked):
         outline = ensure_contrast(tokens.border, background, 3)
-    return RowStyle(background, ensure_contrast(foreground, background), outline, state.marked)
+    return RowStyle(background, ensure_contrast(foreground, background), outline, state.marked, outline_width)

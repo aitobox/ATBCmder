@@ -117,6 +117,7 @@ class ATBTabBar(QTabBar):
 
         tm = ThemeManager.instance()
         if tm.get_theme() == "stylish":
+            self._paint_stylish_active_line(tm)
             return
 
         painter = QPainter(self)
@@ -148,6 +149,34 @@ class ATBTabBar(QTabBar):
                         bar_rect = QRect(rect.left() + 6, rect.bottom() - bar_height + 1, rect.width() - 12, bar_height)
                         painter.setBrush(neutral_color)
                         painter.drawRoundedRect(bar_rect, 1.0, 1.0)
+        finally:
+            painter.end()
+
+    def _is_panel_active(self) -> bool:
+        panel = self._get_panel()
+        if panel is None:
+            return False
+        return bool(getattr(panel, "_is_active_panel", False) or (panel.property("activePanel") is True))
+
+    def _paint_stylish_active_line(self, tm: ThemeManager) -> None:
+        """Draw a 2 px accent line under the active panel's current tab.
+
+        The line follows the system accent colour and gives the active panel a
+        mark that survives greyscale, alongside the 2 px cursor-row outline.
+        """
+        if not self._is_panel_active():
+            return
+        cur_idx = self.currentIndex()
+        if cur_idx < 0:
+            return
+        rect = self.tabRect(cur_idx)
+        if not rect.isValid() or rect.isEmpty():
+            return
+        painter = QPainter(self)
+        try:
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(QColor(tm.tokens().accent))
+            painter.drawRect(QRect(rect.left() + 4, rect.bottom() - 1, max(0, rect.width() - 8), 2))
         finally:
             painter.end()
 

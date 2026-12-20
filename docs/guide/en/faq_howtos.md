@@ -71,7 +71,7 @@ The following decision matrix maps common file management objectives and technic
    - In the **Left Panel**, navigate to your primary local working directory (e.g., `~/Documents/Projects/AppAlpha`).
    - Press **`Tab`** to switch to the **Right Panel**, and navigate to your target backup destination (e.g., `/Volumes/BackupDrive/Backups/AppAlpha`).
 2. **Launch Directory Synchronization**:
-   - Press **`Shift+F12`** (`⇧F12`) or select **Commands ➔ Synchronize Dirs...** from the menu bar.
+   - Press **`Shift+F12`** (`⇧F12`) or select **Tools ➔ Synchronize Dirs...** from the menu bar.
    - The Synchronize Directories dialog opens with the Left Path and Right Path automatically populated.
 3. **Configure Comparison Parameters**:
    - Check **Compare Subdirectories** to traverse all nested folders recursively.
@@ -241,7 +241,7 @@ The following decision matrix maps common file management objectives and technic
 
 > [!IMPORTANT]
 > **Large Archive Repack Guard (`ArchiveRepackWarningMB`)**:
-> Updating a single 2 KB text file inside a 15 GB archive requires rewriting the entire archive file on disk. To prevent unexpected CPU spikes and SSD wear, ATBCmder checks the archive size. If the archive exceeds `ArchiveRepackWarningMB` (default: 500 MB), a warning dialog prompts: *"This archive is 1.4 GB. Repacking will rewrite the entire file. Do you wish to continue?"* You can customize this threshold under **Configuration ➔ Options ➔ Archives**.
+> Updating a single 2 KB text file inside a 15 GB archive requires rewriting the entire archive file on disk. To prevent unexpected CPU spikes and SSD wear, ATBCmder checks the archive size. If the archive exceeds `ArchiveRepackWarningMB` (default: 500 MB), a warning dialog prompts: *"This archive is 1.4 GB. Repacking will rewrite the entire file. Do you wish to continue?"* You can customize this threshold under **Settings ➔ Archives**.
 
 ---
 
@@ -257,7 +257,7 @@ The following decision matrix maps common file management objectives and technic
 1. **Navigate to the Parent Root Folder**:
    - Highlight the top-level parent folder you want to audit (e.g., `~/Projects` or `~/Downloads`).
 2. **Activate Flat Branch View**:
-   - Press **`Cmd+B`** (`⌘B`) or **`Ctrl+B`** (`cm_FlatView`), or select **Show ➔ Branch View (Flat View)**.
+   - Press **`Cmd+B`** (`⌘B`) or **`Ctrl+B`** (`cm_FlatView`), or select **View ➔ Flat View**.
    - ATBCmder recursively scans all subdirectories and displays every nested file in a **single, flat list**, stripping away directory folder boundaries.
 3. **Sort by Size Descending**:
    - Click the **Size** column header, or press **`Ctrl+F6`** (`cm_SortBySize`) to sort largest files to the top.
@@ -275,7 +275,7 @@ The following decision matrix maps common file management objectives and technic
 *Figure 9.6: Advanced Search dialog with size filter criteria and the "Feed to Listbox" button.*
 
 1. **Launch Advanced Search**:
-   - Press **`Alt+F7`** (`⌥F7`) or select **Commands ➔ Search...**.
+   - Press **`Alt+F7`** (`⌥F7`) or select **Tools ➔ Search...**.
 2. **Define Size & Type Filters**:
    - In the **Search in** field, confirm your root directory.
    - Check the **Size** filter: select **`>`** and enter `100` with unit **`MB`** (or `1` **`GB`**).
@@ -486,7 +486,7 @@ ATBCmder uses a multi-tiered file monitoring engine:
 #### Resolution Steps
 
 1. **Adjust the Polling Fallback Interval (`attr_poll_interval`)**:
-   - Open Preferences via **`Cmd+,`** (`⌘,`) or **Configuration ➔ Options...**.
+   - Open Preferences via **`Cmd+,`** (`⌘,`) or **ATBCmder ➔ Settings...** (macOS) or **Tools ➔ Preferences...** (Linux).
    - Navigate to the **Auto-refresh** page.
    - Verify that **Watch file name change** and **Watch attributes change** are enabled.
    - Adjust the **Polling Interval (`attr_poll_interval`)**:
@@ -551,8 +551,8 @@ If your production configuration becomes corrupted or you want to start complete
 
 To migrate your configuration across multiple Macs or create an external backup:
 
-- **Export**: Choose **Configuration ➔ Export Configuration...** (command **`cm_ExportConfiguration`**) to save a consolidated `.zip` or `.xml` snapshot containing your hotkeys, columns, favorite tabs, and color palettes.
-- **Import**: Choose **Configuration ➔ Import Configuration...** (command **`cm_ImportConfiguration`**) on your target machine to restore settings instantly.
+- **Export**: Choose **Tools ➔ Export Configuration...** (command **`cm_ExportConfiguration`**) to save a consolidated `.zip` or `.xml` snapshot containing your hotkeys, columns, favorite tabs, and color palettes.
+- **Import**: Choose **Tools ➔ Import Configuration...** (command **`cm_ImportConfiguration`**) on your target machine to restore settings instantly.
 
 ---
 
@@ -706,9 +706,9 @@ When browsing folders containing Chinese names, typing in the panel matches both
 
 To keep ATBCmder performing at peak velocity across enterprise workflows:
 
-- **Weekly Cache Maintenance**: If you frequently browse high-resolution camera cards, clear temporary thumbnail caches periodically via **Configuration ➔ Options ➔ Thumbnails ➔ Clear Thumbnail Cache** to reclaim disk space.
+- **Weekly Cache Maintenance**: If you frequently browse high-resolution camera cards, clear temporary thumbnail caches periodically via **Settings ➔ Thumbnails ➔ Clear Thumbnail Cache** to reclaim disk space.
 - **Keychain Audit**: If you rotate passwords on remote SFTP or SMB servers, update your credentials in ATBCmder via **Network ➔ Manage Network Connections...**. Editing and saving updates the corresponding credential item in your macOS Keychain seamlessly.
-- **Background Queue Optimization**: For multi-gigabyte transfers over 1 Gbps or 10 Gbps networks, adjust chunk buffer sizes in **Configuration ➔ Options ➔ File Operations** to maximize bus saturation.
+- **Background Queue Optimization**: For multi-gigabyte transfers over 1 Gbps or 10 Gbps networks, adjust chunk buffer sizes in **Settings ➔ File Operations** to maximize bus saturation.
 - **Preserve UNIX Permissions**: When copying scripts or compiled binaries between macOS APFS drives, ensure **Preserve file attributes and permissions** is checked in the Copy dialog (`F5`), maintaining execute (`chmod +x`) flags automatically.
 
 ---

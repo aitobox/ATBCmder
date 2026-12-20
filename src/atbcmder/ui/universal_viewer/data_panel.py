@@ -48,6 +48,7 @@ from .data_parser import (
     serialize_subtree,
 )
 from .highlighter_pygments import PygmentsHighlighter
+from .viewer_palette import viewer_palette
 
 _log = logging.getLogger(__name__)
 
@@ -192,6 +193,7 @@ class DataPanel(BaseViewerPanel):
         self.async_parse_threshold: int = self.ASYNC_PARSE_THRESHOLD
         self.lazy_expand_depth: int = self.LAZY_EXPAND_DEPTH
         self._updating_theme: bool = False
+        self._muted_fg: Optional[QColor] = None
         self._theme_connected: bool = False
 
         self._setup_ui()
@@ -227,12 +229,16 @@ class DataPanel(BaseViewerPanel):
             }
         return colors.get(type_kind)
 
+    def _muted_color(self) -> QColor:
+        if self._muted_fg is None:
+            self._muted_fg = QColor(viewer_palette().secondary_fg)
+        return self._muted_fg
+
     def _apply_item_type_color(self, item: QTreeWidgetItem, type_kind: str, dark: bool) -> None:
         val_color = self._type_color(type_kind, dark)
         if val_color is not None:
             item.setForeground(1, val_color)
-        muted = QColor("#8b949e") if dark else QColor("#6e7781")
-        item.setForeground(2, muted)
+        item.setForeground(2, self._muted_color())
 
     def _apply_theme(self) -> None:
         """Apply theme-aware colors to banners, toolbar, tree items, and raw source viewer."""
@@ -241,18 +247,13 @@ class DataPanel(BaseViewerPanel):
         self._updating_theme = True
         try:
             dark = self._is_dark_theme()
-            if dark:
-                err_bg, err_border, err_fg = "#3b1d20", "#7f2f35", "#ffb4ab"
-                warn_bg, warn_border, warn_fg = "#332914", "#6b531c", "#f2cc60"
-                bar_bg, bar_border = "#25272b", "#3a3d42"
-                summary_fg = "#a7a7ad"
-                muted_fg = QColor("#98989d")
-            else:
-                err_bg, err_border, err_fg = "#ffebe9", "#ff8182", "#cf222e"
-                warn_bg, warn_border, warn_fg = "#fff8c5", "#d4a72c", "#7d4e00"
-                bar_bg, bar_border = "#f6f8fa", "#d0d7de"
-                summary_fg = "#57606a"
-                muted_fg = QColor("#6e7781")
+            pal = viewer_palette()
+            err_bg, err_border, err_fg = pal.err_bg, pal.err_border, pal.err_fg
+            warn_bg, warn_border, warn_fg = pal.warn_bg, pal.warn_border, pal.warn_fg
+            bar_bg, bar_border = pal.header_bg, pal.header_border
+            summary_fg = pal.secondary_fg
+            muted_fg = QColor(pal.secondary_fg)
+            self._muted_fg = muted_fg
 
             self.error_banner.setStyleSheet(
                 f"QFrame#DataErrorBanner {{ background-color: {err_bg}; border-bottom: 1px solid {err_border}; }}"
@@ -777,8 +778,7 @@ class DataPanel(BaseViewerPanel):
     def _add_truncation_item(self, parent_item: QTreeWidgetItem, remaining: int) -> None:
         trunc_item = QTreeWidgetItem(parent_item, [safe_tr("... (%d more items)", remaining), "", ""])
         trunc_item.setData(0, _TRUNCATION_ITEM_ROLE, True)
-        muted = QColor("#98989d") if self._is_dark_theme() else QColor("#6e7781")
-        trunc_item.setForeground(0, muted)
+        trunc_item.setForeground(0, self._muted_color())
         self._all_items.append(trunc_item)
 
     def _attach_lazy_placeholder(

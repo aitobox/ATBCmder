@@ -240,6 +240,38 @@ QMessageBox.information = custom_information
 # Apply the native dialog style immediately if the app is already running
 apply_native_dialog_style()
 
+def present_as_sheet(dialog: QDialog) -> bool:
+    """Attach *dialog* to its parent window as a sheet on macOS (#454).
+
+    Sheets slide down from the window's title bar and keep the dialog tied to
+    the window it acts on. Other platforms keep their usual modal dialogs.
+    Returns True when the dialog will be shown as a sheet.
+    """
+    if sys.platform != "darwin" or dialog.parentWidget() is None:
+        return False
+    # Replace the window type: OR-ing Sheet into Dialog would yield Drawer.
+    flags = dialog.windowFlags() & ~Qt.WindowType.WindowType_Mask
+    dialog.setWindowFlags(flags | Qt.WindowType.Sheet)
+    dialog.setWindowModality(Qt.WindowModality.WindowModal)
+    return True
+
+
+def get_text_sheet(parent, title: str, label: str, text: str = "") -> tuple[str, bool]:
+    """Like ``QInputDialog.getText`` but shown as a sheet on macOS."""
+    dialog = QInputDialog(parent)
+    try:
+        dialog.setWindowTitle(title)
+        dialog.setLabelText(label)
+        dialog.setTextValue(text)
+        present_as_sheet(dialog)
+        _apply_strong_focus(dialog)
+        _deferred_apply(dialog)
+        ok = dialog.exec() == QDialog.DialogCode.Accepted
+        return (dialog.textValue(), ok)
+    finally:
+        dialog.deleteLater()
+
+
 def custom_get_text(parent, title, label, echo=QLineEdit.EchoMode.Normal, text="", flags=Qt.WindowType.Widget, inputMethodHints=Qt.InputMethodHint.ImhNone):
     dialog = QInputDialog(parent, flags)
     try:

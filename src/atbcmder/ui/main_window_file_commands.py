@@ -31,8 +31,10 @@ from ..core.fs_model import NUM_COLS, COL_IDX, FileEntry, FileSystemModel
 from ..core.file_ops import CopyMoveWorker, make_directory, rename_file
 from ..core.operation_log import LogCategory, LogStatus, log_operation
 from ..utils.qt_utils import delete_thread_when_finished
+from ..utils.qmessagebox_patch import get_text_sheet
 from .file_panel import FilePanel
 from .main_window_support import _safe_delete_later
+from .in_window_feedback import notify_in_window
 
 logger = logging.getLogger(__name__)
 
@@ -130,7 +132,7 @@ class FileCommandsMixin:
         model = self.active_panel.current_model()
         if not model:
             return
-        name, ok = QInputDialog.getText(self, tr("Create Directory"), tr("Enter folder name:"))
+        name, ok = get_text_sheet(self, tr("Create Directory"), tr("Enter folder name:"))
         if ok and name:
             if model.current_path.startswith("vfs://"):
                 from atbcmder.vfs.vfs_manager import join_vfs_uri
@@ -388,7 +390,6 @@ class FileCommandsMixin:
                 totals["files"], totals["dirs"], _format_size(totals["size"]), totals["size"],
             )
             self.active_panel.show_status_message(msg, 5000)
-            QMessageBox.information(self, tr("Occupied Space"), msg)
 
         if not jobs:
             _show_summary()
@@ -1252,7 +1253,7 @@ class FileCommandsMixin:
                 [LogCategory.PACK_UNPACK],
                 LogStatus.SUCCESS,
             )
-            QMessageBox.information(self, tr("Test Archive"), safe_tr("Archive test passed for:\n%s", entry.name))
+            notify_in_window(self, safe_tr("Archive test passed for:\n%s", entry.name))
         else:
             log_operation(
                 f"Test file integrity {entry.path}",

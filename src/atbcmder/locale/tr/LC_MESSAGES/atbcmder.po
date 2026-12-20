@@ -13,9 +13,8 @@ msgstr "\n[%d koduyla işlemden çıkıldı]"
 msgid " (%d cores)"
 msgstr "(%d çekirdek)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "bayt"
+#~ msgid " bytes"
+#~ msgstr "bayt"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -935,9 +934,8 @@ msgstr "Komut Satırına Yol Ekle"
 #~ msgid "Add Plugin"
 #~ msgstr "Eklenti Ekle"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Sıra #1'e Ekle"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Sıra #1'e Ekle"
 
 msgid "Add Watermark"
 msgstr "Filigran Ekle"
@@ -2361,9 +2359,8 @@ msgstr "Komut geçmişi girişleri:"
 msgid "Command:"
 msgstr "Komut:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Komutlar"
+#~ msgid "Commands"
+#~ msgstr "Komutlar"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3094,9 +3091,8 @@ msgstr "Geçerli farkı sağdan sola kopyala (Alt+Sol / Ctrl+Alt+Sol / Alt+O)"
 msgid "Copy date/time"
 msgstr "Tarihi/saati kopyala"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Dosya(ları) Kopyala"
+#~ msgid "Copy file(s)"
+#~ msgstr "Dosya(ları) Kopyala"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3130,13 +3126,11 @@ msgstr "Adları panoya kopyala"
 msgid "Copy ownership"
 msgstr "Sahipliği kopyala"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Seçilen %d dosya kopyalansın mı?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Seçilen %d dosya kopyalansın mı?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Seçilen %s kopyalansın mı?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Seçilen %s kopyalansın mı?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4918,11 +4912,11 @@ msgstr "Dışa Aktarma Başarısız"
 msgid "Export Report..."
 msgstr "Raporu Dışa Aktar..."
 
-msgid "Export Succeeded"
-msgstr "Dışa Aktarma Başarılı"
+#~ msgid "Export Succeeded"
+#~ msgstr "Dışa Aktarma Başarılı"
 
-msgid "Export Successful"
-msgstr "Dışa Aktarma Başarılı"
+#~ msgid "Export Successful"
+#~ msgstr "Dışa Aktarma Başarılı"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7192,9 +7186,8 @@ msgstr "Ağ Bağlantılarını Yönetin"
 msgid "Manual Brush"
 msgstr "Manuel Fırça"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Ağ Sürücüsüne Bağlan"
+#~ msgid "Map Network Drive"
+#~ msgstr "Ağ Sürücüsüne Bağlan"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7538,17 +7531,14 @@ msgstr "Yukarı Taşı"
 msgid "Move Without Confirmation"
 msgstr "Onaylamadan Taşı"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Dosya(ları) Taşı"
+#~ msgid "Move file(s)"
+#~ msgstr "Dosya(ları) Taşı"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Seçilen %d dosya taşınsın mı?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Seçilen %d dosya taşınsın mı?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Seçilen %s taşınsın mı?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Seçilen %s taşınsın mı?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7629,9 +7619,8 @@ msgstr "Çöp Sepeti’ne taşınıyor..."
 msgid "Multi-&Rename Tool"
 msgstr "Çoklu &yeniden adlandırma aracı"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Çoklu Yeniden Adlandırma"
+#~ msgid "Multi-Rename"
+#~ msgstr "Çoklu Yeniden Adlandırma"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7947,8 +7936,8 @@ msgstr "Yazı Tipi Yüklenmedi"
 msgid "No Matches"
 msgstr "Eşleşme Yok"
 
-msgid "No Remnants"
-msgstr "Artık dosya yok"
+#~ msgid "No Remnants"
+#~ msgstr "Artık dosya yok"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8138,9 +8127,8 @@ msgstr "Normal (Sönük)"
 msgid "Not Authorized"
 msgstr "Yetkili Değil"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Mevcut Değil"
+#~ msgid "Not Available"
+#~ msgstr "Mevcut Değil"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8158,14 +8146,14 @@ msgstr "Uygulanmadı"
 msgid "Notebook file is empty or missing."
 msgstr "Not defteri dosyası boş veya eksik."
 
-msgid "Nothing to Export"
-msgstr "Dışa Aktarılacak Bir Şey Yok"
+#~ msgid "Nothing to Export"
+#~ msgstr "Dışa Aktarılacak Bir Şey Yok"
 
-msgid "Nothing to Synchronize"
-msgstr "Senkronize edilecek hiçbir şey yok"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Senkronize edilecek hiçbir şey yok"
 
-msgid "Notice"
-msgstr "Uyarı"
+#~ msgid "Notice"
+#~ msgstr "Uyarı"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8197,9 +8185,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "Tamam"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "İşgal Edilen Alan"
+#~ msgid "Occupied Space"
+#~ msgstr "İşgal Edilen Alan"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10311,10 +10298,8 @@ msgstr "Seçimi Dosyaya Kaydet"
 msgid "SaveTabs"
 msgstr "Tüm Sekmeleri Kaydet"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Kaydedildi"
+#~ msgid "Saved"
+#~ msgstr "Kaydedildi"
 
 msgid "Saved %0.1f%%"
 msgstr "%%%0.1f tasarruf"
@@ -10420,9 +10405,8 @@ msgstr "Ara (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Ara (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Arama Yapılandırması"
+#~ msgid "Search Configuration"
+#~ msgstr "Arama Yapılandırması"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11228,9 +11212,8 @@ msgstr "Kısayol Çubuğunu Göster"
 msgid "Show &File Properties"
 msgstr "Dosya Özelliklerini &Göster"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Gizli/sistem &dosyalarını göster"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Gizli/sistem &dosyalarını göster"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11633,8 +11616,8 @@ msgstr ""
 "Dosya panelleri arasında dikey araç çubuğunu göster. Etkili olma"
 "sı için ATBCmder'ın yeniden başlatılması gerekir."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "&İşlev Tuşu Düğmelerini Göster/Gizle"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "&İşlev Tuşu Düğmelerini Göster/Gizle"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -12220,11 +12203,8 @@ msgstr "Konu:"
 msgid "Subtitles Off"
 msgstr "Altyazı Kapalı"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Başarı"
+#~ msgid "Success"
+#~ msgstr "Başarı"
 
 msgid "Successfully authorized account: %s"
 msgstr "Hesap başarıyla yetkilendirildi: %s"
@@ -12365,8 +12345,8 @@ msgstr "Dizin Listesini Senkronize Et"
 msgid "SyncWithExternal"
 msgstr "Harici Araçla Senkronize Et"
 
-msgid "Synchronization Completed"
-msgstr "Senkronizasyon Tamamlandı"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Senkronizasyon Tamamlandı"
 
 msgid "Synchronization Results"
 msgstr "Senkronizasyon Sonuçları"
@@ -13147,13 +13127,11 @@ msgstr "Ağaç Görünümü (Değiştir)"
 msgid "Tree View (Split)"
 msgstr "Ağaç Görünümü (Bölünmüş)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Ağaç Görünümü Menü Renkleri"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Ağaç Görünümü Menü Renkleri"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Ağaç Görünümü Menüleri"
+#~ msgid "Tree View Menus"
+#~ msgstr "Ağaç Görünümü Menüleri"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -15917,10 +15895,8 @@ msgstr "Sistem"
 msgid "Favorites"
 msgstr "Favoriler"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Görünüm"
+#~ msgid "Show"
+#~ msgstr "Görünüm"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18630,10 +18606,8 @@ msgstr "Notebook'u Python betiği (.py) olarak dışa aktar"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Notebook'u bağımsız HTML belgesi (.html) olarak dışa aktar"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Dışa Aktarıldı"
+#~ msgid "Exported"
+#~ msgstr "Dışa Aktarıldı"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -19021,3 +18995,144 @@ msgstr "ATBCmder, macOS App Translocation altında çalışıyor. Önce /Applica
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "%s konumunu güncellemek için yazma izni yok."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Alt panele kopyala"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Sol panele kopyala"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Sağ panele kopyala"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Üst panele kopyala"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Alt panele taşı"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Sol panele taşı"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Sağ panele taşı"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Üst panele taşı"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Açık görüntüleyici veya düzenleyici yok)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Git"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "&İşlev Tuşu Düğmelerini Gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Gizli &dosyaları gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "&Araç Çubuğunu Gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Anlamsal Komutu Gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Araç Çubuğunda Sistem Durumunu Gizle"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Küçült"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Çık"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Ayarlar..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "&İşlev Tuşu Düğmelerini Göster"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Gizli &dosyaları göster"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "&Araç Çubuğunu Göster"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Anlamsal Komutu Göster"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Pencere"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Yakınlaştır/Uzaklaştır"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Sıra #%d'e Ekle"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d Öğeyi Kopyala"
+msgstr[1] "%d Öğeyi Kopyala"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "“%s” Kopyala"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Hedef"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "%d Öğeyi Taşı"
+msgstr[1] "%d Öğeyi Taşı"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "“%s” Taşı"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Ayarlarda ara"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Sekmeler ve Araç Çubukları"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Görüntüleme ve Düzenleme"

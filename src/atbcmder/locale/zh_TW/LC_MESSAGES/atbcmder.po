@@ -23,9 +23,8 @@ msgstr ""
 msgid " (%d cores)"
 msgstr "（%d 個核心）"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr " 位元組"
+#~ msgid " bytes"
+#~ msgstr " 位元組"
 
 msgid " s"
 msgstr " 秒"
@@ -835,9 +834,8 @@ msgstr "新增完整路徑與檔案名稱至指令列"
 msgid "Add Path to Command Line"
 msgstr "將路徑添加到命令列"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "添加到佇列 #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "添加到佇列 #1"
 
 msgid "Add Watermark"
 msgstr "新增浮水印"
@@ -2173,9 +2171,8 @@ msgstr "命令歷史記錄條目:"
 msgid "Command:"
 msgstr "指令:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "命令"
+#~ msgid "Commands"
+#~ msgstr "命令"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -2864,9 +2861,8 @@ msgstr "將目前差異由右複製到左 (Alt+Left / Ctrl+Alt+Left / Alt+O)"
 msgid "Copy date/time"
 msgstr "複製日期/時間"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "複製檔案"
+#~ msgid "Copy file(s)"
+#~ msgstr "複製檔案"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -2900,13 +2896,11 @@ msgstr "複製名稱至剪貼簿"
 msgid "Copy ownership"
 msgstr "複製所有權"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "複製所選的 %d 個檔案？"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "複製所選的 %d 個檔案？"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "複製所選的「%s」？"
+#~ msgid "Copy selected %s?"
+#~ msgstr "複製所選的「%s」？"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4605,11 +4599,11 @@ msgstr "匯出失敗"
 msgid "Export Report..."
 msgstr "匯出報告..."
 
-msgid "Export Succeeded"
-msgstr "匯出成功"
+#~ msgid "Export Succeeded"
+#~ msgstr "匯出成功"
 
-msgid "Export Successful"
-msgstr "匯出成功"
+#~ msgid "Export Successful"
+#~ msgstr "匯出成功"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -6792,9 +6786,8 @@ msgstr "管理網路連線"
 msgid "Manual Brush"
 msgstr "畫筆消除"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "映射網路磁碟機"
+#~ msgid "Map Network Drive"
+#~ msgstr "映射網路磁碟機"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7128,17 +7121,14 @@ msgstr "上移"
 msgid "Move Without Confirmation"
 msgstr "無確認移動"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "移動檔案"
+#~ msgid "Move file(s)"
+#~ msgstr "移動檔案"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "移動所選的 %d 個檔案？"
+#~ msgid "Move selected %d files?"
+#~ msgstr "移動所選的 %d 個檔案？"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "移動所選的「%s」？"
+#~ msgid "Move selected %s?"
+#~ msgstr "移動所選的「%s」？"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7198,9 +7188,8 @@ msgstr "正在移至垃圾桶..."
 msgid "Multi-&Rename Tool"
 msgstr "批次重新命名工具(&R)"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "批次重新命名"
+#~ msgid "Multi-Rename"
+#~ msgstr "批次重新命名"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7500,8 +7489,8 @@ msgstr "未載入字型"
 msgid "No Matches"
 msgstr "沒有符合項"
 
-msgid "No Remnants"
-msgstr "無殘留檔案"
+#~ msgid "No Remnants"
+#~ msgstr "無殘留檔案"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -7687,9 +7676,8 @@ msgstr "標準 (Deflate)"
 msgid "Not Authorized"
 msgstr "未授權"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "不可用"
+#~ msgid "Not Available"
+#~ msgstr "不可用"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -7707,14 +7695,14 @@ msgstr "未實施"
 msgid "Notebook file is empty or missing."
 msgstr "筆記本檔案為空或遺失。"
 
-msgid "Nothing to Export"
-msgstr "沒有可匯出的內容"
+#~ msgid "Nothing to Export"
+#~ msgstr "沒有可匯出的內容"
 
-msgid "Nothing to Synchronize"
-msgstr "兩邊無差異，無需同步"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "兩邊無差異，無需同步"
 
-msgid "Notice"
-msgstr "提示"
+#~ msgid "Notice"
+#~ msgstr "提示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -7741,9 +7729,8 @@ msgstr "OAuth："
 msgid "OK"
 msgstr "確定"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "已用空間"
+#~ msgid "Occupied Space"
+#~ msgstr "已用空間"
 
 #: src/atbcmder/ui/properties_dlg.py:75 src/atbcmder/ui/properties_dlg.py:224
 #: src/atbcmder/ui/quick_view_panel.py:114
@@ -9684,10 +9671,8 @@ msgstr "儲存選擇到檔案"
 msgid "SaveTabs"
 msgstr "儲存所有分頁"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "已儲存"
+#~ msgid "Saved"
+#~ msgstr "已儲存"
 
 msgid "Saved %0.1f%%"
 msgstr "已儲存%0.1f%%"
@@ -9788,9 +9773,8 @@ msgstr "搜尋 (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "搜尋 (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "搜尋設定"
+#~ msgid "Search Configuration"
+#~ msgstr "搜尋設定"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -10516,9 +10500,8 @@ msgstr "顯示快捷欄"
 msgid "Show &File Properties"
 msgstr "顯示檔案屬性(&F)"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "顯示隱藏/系統檔案(&H)"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "顯示隱藏/系統檔案(&H)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -10913,8 +10896,8 @@ msgid ""
 "take effect."
 msgstr "在雙面板之間顯示垂直工具列。重啟 ATBCmder 後生效。"
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "顯示/隱藏底部功能鍵列(&F)"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "顯示/隱藏底部功能鍵列(&F)"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -11475,11 +11458,8 @@ msgstr "主題:"
 msgid "Subtitles Off"
 msgstr "關閉字幕"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "成功"
+#~ msgid "Success"
+#~ msgstr "成功"
 
 msgid "Successfully authorized account: %s"
 msgstr "成功授權帳號：%s"
@@ -11615,8 +11595,8 @@ msgstr "同步目錄清單"
 msgid "SyncWithExternal"
 msgstr "與外部工具同步"
 
-msgid "Synchronization Completed"
-msgstr "同步完成"
+#~ msgid "Synchronization Completed"
+#~ msgstr "同步完成"
 
 msgid "Synchronization Results"
 msgstr "同步結果"
@@ -12391,13 +12371,11 @@ msgstr "樹狀檢視 (替換)"
 msgid "Tree View (Split)"
 msgstr "樹狀檢視 (分割)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "樹狀檢視選單顏色"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "樹狀檢視選單顏色"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "樹狀檢視選單"
+#~ msgid "Tree View Menus"
+#~ msgstr "樹狀檢視選單"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -14738,10 +14716,8 @@ msgstr "跟隨系統"
 msgid "Favorites"
 msgstr "我的最愛"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "顯示"
+#~ msgid "Show"
+#~ msgstr "顯示"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -17401,10 +17377,8 @@ msgstr "將 Notebook 匯出為 Python 指令碼 (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "將 Notebook 匯出為獨立 HTML 文件 (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "匯出成功"
+#~ msgid "Exported"
+#~ msgstr "匯出成功"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -18689,3 +18663,144 @@ msgstr "ATBCmder 正在 macOS App Translocation 下執行。請先將其移動�
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "沒有寫入權限，無法更新 %s。"
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "複製到下方面板"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "複製到左側面板"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "複製到右側面板"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "複製到上方面板"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "移動到下方面板"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "移動到左側面板"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "移動到右側面板"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "移動到上方面板"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "（沒有開啟的檢視器或編輯器）"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "前往"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "隱藏功能鍵列(&F)"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "隱藏隱藏檔案(&H)"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "隱藏工具列(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "隱藏語義命令"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "在工具列隱藏系統狀態"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "縮到最小"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "結束"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "設定..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "顯示功能鍵列(&F)"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "顯示隱藏檔案(&H)"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "顯示工具列(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "顯示語義命令"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "視窗"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "縮放"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "添加到佇列 #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "複製 %d 個項目"
+msgstr[1] "複製 %d 個項目"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "複製「%s」"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "目標位置"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "移動 %d 個項目"
+msgstr[1] "移動 %d 個項目"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "移動「%s」"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "進階"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "搜尋設定"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "分頁與工具列"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "檢視與編輯"

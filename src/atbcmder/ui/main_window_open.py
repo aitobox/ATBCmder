@@ -20,6 +20,7 @@ from ..core.operation_log import LogCategory, LogStatus, write_log
 from ..core.vfs_temp import discard_vfs_temp
 from ..utils.qt_utils import delete_thread_when_finished
 from .main_window_support import _MACOS_AVAILABLE, _safe_delete_later
+from .in_window_feedback import notify_in_window
 
 if _MACOS_AVAILABLE:  # defined only when the macOS integration imported
     from .main_window_support import _spotlight_search
@@ -467,8 +468,7 @@ class OpenFilesMixin:
         active panel navigates to its parent directory.
         """
         if not _MACOS_AVAILABLE:
-            QMessageBox.information(self, tr("Not Available"),
-                                    tr("Spotlight search is only available on macOS."))
+            notify_in_window(self, tr("Spotlight search is only available on macOS."))
             return
 
         query, ok = QInputDialog.getText(
@@ -532,8 +532,7 @@ class OpenFilesMixin:
         results = worker.results
 
         if not results:
-            QMessageBox.information(self, tr("Spotlight Search"),
-                                    tr("No results found."))
+            notify_in_window(self, tr("No results found."))
             return
 
         # Show results count and navigate active panel to the first result's parent

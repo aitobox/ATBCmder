@@ -98,7 +98,7 @@ def test_p1_39_copy_dialog_browse_and_queue_tool_geometry(qapp, qtbot) -> None:
 
     set_language("zh_CN")
     dlg.retranslate_ui()
-    assert dlg.queue_tool.text() == tr("Add To Queue #1")
+    assert dlg.queue_tool.text() == safe_tr("Add to Queue #%d", 1)
     actions = dlg.queue_tool.menu().actions()
     assert [a.text() for a in actions[:3]] == [safe_tr("Queue #%d", n) for n in (1, 2, 3)]
     dlg.close()

@@ -493,7 +493,7 @@ When you have the Audio Player running in **Background Playback Mode** while bro
 
 By default, pressing `F3` opens the Universal Lister and `F4` opens the internal Code Editor. However, you can map specific file extensions to external desktop applications or custom shell commands using the **File Associations Manager** (`cm_FileAssoc`):
 
-Navigate to **Configuration ➔ Configuration of File Associations**:
+Navigate to **Settings ➔ File Associations**:
 
 - You can map extensions (e.g. `*.rs`, `*.py`, `*.psd`) to custom actions.
 - **Internal Commands**: Bind to internal commander actions (e.g. `cm_View`, `cm_Edit`).

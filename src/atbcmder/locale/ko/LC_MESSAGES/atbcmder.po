@@ -13,9 +13,8 @@ msgstr "\n[프로세스가 %d 코드로 종료되었습니다.]"
 msgid " (%d cores)"
 msgstr "(%d개의 코어)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "바이트"
+#~ msgid " bytes"
+#~ msgstr "바이트"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -917,9 +916,8 @@ msgstr "명령줄에 경로 추가"
 #~ msgid "Add Plugin"
 #~ msgstr "플러그인 추가"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "대기열 #1에 추가"
+#~ msgid "Add To Queue #1"
+#~ msgstr "대기열 #1에 추가"
 
 msgid "Add Watermark"
 msgstr "워터마크 추가"
@@ -2306,9 +2304,8 @@ msgstr "명령 기록 항목:"
 msgid "Command:"
 msgstr "명령:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "명령"
+#~ msgid "Commands"
+#~ msgstr "명령"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3015,9 +3012,8 @@ msgstr "현재 차이를 오른쪽에서 왼쪽으로 복사 (Alt+Left / Ctrl+Al
 msgid "Copy date/time"
 msgstr "날짜/시간 복사"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "파일 복사"
+#~ msgid "Copy file(s)"
+#~ msgstr "파일 복사"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3051,13 +3047,11 @@ msgstr "이름을 클립보드에 복사"
 msgid "Copy ownership"
 msgstr "소유권 복사"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "선택한 파일 %d 개를 복사하시겠습니까?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "선택한 파일 %d 개를 복사하시겠습니까?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "선택한 '%s'을(를) 복사하시겠습니까?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "선택한 '%s'을(를) 복사하시겠습니까?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4795,11 +4789,11 @@ msgstr "내보내기 실패"
 msgid "Export Report..."
 msgstr "보고서 내보내기..."
 
-msgid "Export Succeeded"
-msgstr "내보내기가 성공했습니다"
+#~ msgid "Export Succeeded"
+#~ msgstr "내보내기가 성공했습니다"
 
-msgid "Export Successful"
-msgstr "내보내기 성공"
+#~ msgid "Export Successful"
+#~ msgstr "내보내기 성공"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7021,9 +7015,8 @@ msgstr "네트워크 연결 관리"
 msgid "Manual Brush"
 msgstr "브러시 제거"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "네트워크 드라이브 연결"
+#~ msgid "Map Network Drive"
+#~ msgstr "네트워크 드라이브 연결"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7366,17 +7359,14 @@ msgstr "위로 이동"
 msgid "Move Without Confirmation"
 msgstr "확인 없이 이동"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "파일 이동"
+#~ msgid "Move file(s)"
+#~ msgstr "파일 이동"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "선택한 파일 %d 개를 이동하시겠습니까?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "선택한 파일 %d 개를 이동하시겠습니까?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "선택한 '%s'을(를) 이동하시겠습니까?"
+#~ msgid "Move selected %s?"
+#~ msgstr "선택한 '%s'을(를) 이동하시겠습니까?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7452,9 +7442,8 @@ msgstr "휴지통으로 이동 중..."
 msgid "Multi-&Rename Tool"
 msgstr "다중 이름 바꾸기 도구(&R)"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "다중 이름 바꾸기"
+#~ msgid "Multi-Rename"
+#~ msgstr "다중 이름 바꾸기"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7774,8 +7763,8 @@ msgstr "글꼴이 로드되지 않았습니다."
 msgid "No Matches"
 msgstr "일치하는 항목 없음"
 
-msgid "No Remnants"
-msgstr "잔여 파일 없음"
+#~ msgid "No Remnants"
+#~ msgstr "잔여 파일 없음"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -7954,9 +7943,8 @@ msgstr "일반 (압축됨)"
 msgid "Not Authorized"
 msgstr "승인되지 않음"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "사용할 수 없음"
+#~ msgid "Not Available"
+#~ msgstr "사용할 수 없음"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -7974,14 +7962,14 @@ msgstr "구현되지 않음"
 msgid "Notebook file is empty or missing."
 msgstr "노트북 파일이 비어 있거나 없습니다."
 
-msgid "Nothing to Export"
-msgstr "내보낼 항목이 없습니다."
+#~ msgid "Nothing to Export"
+#~ msgstr "내보낼 항목이 없습니다."
 
-msgid "Nothing to Synchronize"
-msgstr "차이 없음 (동기화 불필요)"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "차이 없음 (동기화 불필요)"
 
-msgid "Notice"
-msgstr "공지사항"
+#~ msgid "Notice"
+#~ msgstr "공지사항"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8009,9 +7997,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "확인"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "점유 공간"
+#~ msgid "Occupied Space"
+#~ msgstr "점유 공간"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10066,10 +10053,8 @@ msgstr "선택 항목을 파일에 저장"
 msgid "SaveTabs"
 msgstr "모든 탭 저장"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "저장됨"
+#~ msgid "Saved"
+#~ msgstr "저장됨"
 
 msgid "Saved %0.1f%%"
 msgstr "%0.1f%% 저장됨"
@@ -10171,9 +10156,8 @@ msgstr "검색(Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "검색 (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "검색 설정"
+#~ msgid "Search Configuration"
+#~ msgstr "검색 설정"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -10950,9 +10934,8 @@ msgstr "바로가기 바 표시"
 msgid "Show &File Properties"
 msgstr "파일 속성 표시(&F)"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "숨김/시스템 파일 표시(&H)"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "숨김/시스템 파일 표시(&H)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11346,8 +11329,8 @@ msgid ""
 "TBCmder to take effect."
 msgstr "파일 패널 사이에 세로 도구 모음을 표시합니다. 적용하려면 ATBCmder를 다시 시작해야 합니다."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "기능키 바 표시/숨기기(&F)"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "기능키 바 표시/숨기기(&F)"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -11929,11 +11912,8 @@ msgstr "제목:"
 msgid "Subtitles Off"
 msgstr "자막 끄기"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "성공"
+#~ msgid "Success"
+#~ msgstr "성공"
 
 msgid "Successfully authorized account: %s"
 msgstr "성공적으로 인증된 계정: %s"
@@ -12070,8 +12050,8 @@ msgstr "디렉토리 목록 동기화"
 msgid "SyncWithExternal"
 msgstr "외부 도구와 동기화"
 
-msgid "Synchronization Completed"
-msgstr "동기화 완료"
+#~ msgid "Synchronization Completed"
+#~ msgstr "동기화 완료"
 
 msgid "Synchronization Results"
 msgstr "동기화 결과"
@@ -12820,13 +12800,11 @@ msgstr "트리 보기(교체)"
 msgid "Tree View (Split)"
 msgstr "트리 뷰(분할)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "트리 보기 메뉴 색상"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "트리 보기 메뉴 색상"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "트리 보기 메뉴"
+#~ msgid "Tree View Menus"
+#~ msgstr "트리 보기 메뉴"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -15443,10 +15421,8 @@ msgstr "시스템 설정"
 msgid "Favorites"
 msgstr "즐겨찾기"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "표시"
+#~ msgid "Show"
+#~ msgstr "표시"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18156,10 +18132,8 @@ msgstr "Notebook을 Python 스크립트(.py)로 내보내기"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Notebook을 독립 실행형 HTML 문서(.html)로 내보내기"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "내보내기 완료"
+#~ msgid "Exported"
+#~ msgstr "내보내기 완료"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -18547,3 +18521,144 @@ msgstr "ATBCmder가 macOS App Translocation 환경에서 실행 중입니다. �
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "%s을(를) 업데이트할 쓰기 권한이 없습니다."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "아래쪽 패널로 복사"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "왼쪽 패널로 복사"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "오른쪽 패널로 복사"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "위쪽 패널로 복사"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "아래쪽 패널로 이동"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "왼쪽 패널로 이동"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "오른쪽 패널로 이동"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "위쪽 패널로 이동"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(열린 뷰어나 편집기가 없음)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "이동"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "기능키 바 숨기기(&F)"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "숨김 파일 숨기기(&H)"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "도구 모음 숨기기(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "의미론적 명령 숨기기"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "도구 모음의 시스템 상태 숨기기"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "최소화"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "종료"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "설정..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "기능키 바 표시(&F)"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "숨김 파일 표시(&H)"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "도구 모음 표시(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "의미론적 명령 표시"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "윈도우"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "확대/축소"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "대기열 #%d에 추가"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d개 항목 복사"
+msgstr[1] "%d개 항목 복사"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "‘%s’ 복사"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "대상"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "%d개 항목 이동"
+msgstr[1] "%d개 항목 이동"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "‘%s’ 이동"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "고급"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "설정 검색"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "탭 및 도구 모음"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "보기 및 편집"

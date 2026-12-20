@@ -73,6 +73,10 @@ jobs:
         run: |
           python -m scripts.ci.pyright_gate
 
+      - name: Hard-coded colour gate
+        run: |
+          python -m scripts.ci.color_gate
+
       - name: Run pytest
         run: |
           python -m pytest tests/ -n auto --dist loadscope -q --durations=10 --tb=short

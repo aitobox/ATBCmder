@@ -33,6 +33,7 @@ from atbcmder.ui.universal_viewer.spreadsheet_panel import (
 from atbcmder.ui.universal_viewer.sqlite_panel import SqlitePanel
 from atbcmder.ui.universal_viewer.tail_watcher import FileTailWatcher
 from atbcmder.ui.universal_viewer.text_panel import FileLoaderWorker, TextPanel
+from atbcmder.ui.universal_viewer.viewer_palette import viewer_palette
 
 
 # ---------------------------------------------------------------------------
@@ -364,13 +365,14 @@ def test_p1_124_archive_data_font_panels_adapt_to_dark_and_light_themes(
         font = FontPanel()
 
         assert "#f6f8fa" in arc.summary_card.styleSheet().lower()
-        assert "#f6f8fa" in data.top_bar.styleSheet().lower()
+        light_bar = viewer_palette().header_bg
+        assert light_bar in data.top_bar.styleSheet()
         assert "#ffffff" in font.scroll_content.styleSheet().lower()
 
         tm.apply("dark")
         assert "#f6f8fa" not in arc.summary_card.styleSheet().lower()
         assert "#24292e" not in arc.summary_stats_label.styleSheet().lower()
-        assert "#f6f8fa" not in data.top_bar.styleSheet().lower()
+        assert light_bar not in data.top_bar.styleSheet()
         assert "#ffffff" not in font.scroll_content.styleSheet().lower()
         assert "#1f2328" not in font.font_title_label.styleSheet().lower()
 
@@ -380,14 +382,14 @@ def test_p1_124_archive_data_font_panels_adapt_to_dark_and_light_themes(
         for panel in (arc, data, font):
             QApplication.sendEvent(panel, QEvent(QEvent.Type.PaletteChange))
         assert "#f6f8fa" not in arc.summary_card.styleSheet().lower()
-        assert "#f6f8fa" not in data.top_bar.styleSheet().lower()
+        assert light_bar not in data.top_bar.styleSheet()
         assert "#ffffff" not in font.scroll_content.styleSheet().lower()
 
         qapp.setPalette(create_light_palette())
         for panel in (arc, data, font):
             QApplication.sendEvent(panel, QEvent(QEvent.Type.PaletteChange))
         assert "#f6f8fa" in arc.summary_card.styleSheet().lower()
-        assert "#f6f8fa" in data.top_bar.styleSheet().lower()
+        assert light_bar in data.top_bar.styleSheet()
         assert "#ffffff" in font.scroll_content.styleSheet().lower()
     finally:
         qapp.setPalette(orig_palette)

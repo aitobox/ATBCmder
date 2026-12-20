@@ -13,9 +13,8 @@ msgstr "\n[Proces ieșit cu codul %d]"
 msgid " (%d cores)"
 msgstr "(%d nuclee)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "octeți"
+#~ msgid " bytes"
+#~ msgstr "octeți"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -963,9 +962,8 @@ msgstr "Adaugă calea în linia de comandă"
 #~ msgid "Add Plugin"
 #~ msgstr "Adaugă modul"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Adaugă în coada nr. 1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Adaugă în coada nr. 1"
 
 msgid "Add Watermark"
 msgstr "Adăugați filigran"
@@ -2395,9 +2393,8 @@ msgstr "Intrări din istoricul comenzilor:"
 msgid "Command:"
 msgstr "Comandă:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Comenzi"
+#~ msgid "Commands"
+#~ msgstr "Comenzi"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3124,9 +3121,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Copiați data/ora"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Copiază fișier(e)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Copiază fișier(e)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3160,13 +3156,11 @@ msgstr "Copiați numele în clipboard"
 msgid "Copy ownership"
 msgstr "Proprietatea copiei"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Copiați %d fișiere selectate?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Copiați %d fișiere selectate?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Copiați %s selectat?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Copiați %s selectat?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4953,11 +4947,11 @@ msgstr "Export eșuat"
 msgid "Export Report..."
 msgstr "Export raport..."
 
-msgid "Export Succeeded"
-msgstr "Export reușit"
+#~ msgid "Export Succeeded"
+#~ msgstr "Export reușit"
 
-msgid "Export Successful"
-msgstr "Export cu succes"
+#~ msgid "Export Successful"
+#~ msgstr "Export cu succes"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7241,9 +7235,8 @@ msgstr "Gestionați conexiunile de rețea"
 msgid "Manual Brush"
 msgstr "Perie manuală"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Conectare unitate de rețea"
+#~ msgid "Map Network Drive"
+#~ msgstr "Conectare unitate de rețea"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7588,17 +7581,14 @@ msgstr "Deplasați-vă în sus"
 msgid "Move Without Confirmation"
 msgstr "Mutați fără confirmare"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Mută fișier(e)"
+#~ msgid "Move file(s)"
+#~ msgstr "Mută fișier(e)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Mutați %d fișiere selectate?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Mutați %d fișiere selectate?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Mutați %s selectat?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Mutați %s selectat?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7679,9 +7669,8 @@ msgstr "Se mută în coșul de gunoi..."
 msgid "Multi-&Rename Tool"
 msgstr "Unealtă &Redenumire Multiplă"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Redenumire multiplă"
+#~ msgid "Multi-Rename"
+#~ msgstr "Redenumire multiplă"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7999,8 +7988,8 @@ msgstr "Niciun font încărcat"
 msgid "No Matches"
 msgstr "Nicio potrivire"
 
-msgid "No Remnants"
-msgstr "Niciun fișier rezidual"
+#~ msgid "No Remnants"
+#~ msgstr "Niciun fișier rezidual"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8192,9 +8181,8 @@ msgstr "Normal (Deflate)"
 msgid "Not Authorized"
 msgstr "Neautorizat"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Indisponibil"
+#~ msgid "Not Available"
+#~ msgstr "Indisponibil"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8212,14 +8200,14 @@ msgstr "Nu este implementat"
 msgid "Notebook file is empty or missing."
 msgstr "Fișierul blocnotesului este gol sau lipsește."
 
-msgid "Nothing to Export"
-msgstr "Nimic de exportat"
+#~ msgid "Nothing to Export"
+#~ msgstr "Nimic de exportat"
 
-msgid "Nothing to Synchronize"
-msgstr "Nimic de sincronizat"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Nimic de sincronizat"
 
-msgid "Notice"
-msgstr "Observați"
+#~ msgid "Notice"
+#~ msgstr "Observați"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8251,9 +8239,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Spațiu ocupat"
+#~ msgid "Occupied Space"
+#~ msgstr "Spațiu ocupat"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10357,10 +10344,8 @@ msgstr "Salvați selecția în fișier"
 msgid "SaveTabs"
 msgstr "Salvați toate filele"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Salvat"
+#~ msgid "Saved"
+#~ msgstr "Salvat"
 
 msgid "Saved %0.1f%%"
 msgstr "Salvat %0.1f%%"
@@ -10466,9 +10451,8 @@ msgstr "Căutați (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Căutați (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Configurare căutare"
+#~ msgid "Search Configuration"
+#~ msgstr "Configurare căutare"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11280,9 +11264,8 @@ msgstr "Afișați bara de comenzi rapide"
 msgid "Show &File Properties"
 msgstr "Arată Proprietățile &Fișierului"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Arată Fișierele (&h) Ascunse/Sistem"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Arată Fișierele (&h) Ascunse/Sistem"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11689,8 +11672,8 @@ msgstr ""
 "Afișați bara de instrumente verticală între panourile de fișiere"
 ". Pentru a avea efect, necesită repornirea ATBCmder."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Afișați/Ascundeți butoanele tastelor &funcționale"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Afișați/Ascundeți butoanele tastelor &funcționale"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -12283,11 +12266,8 @@ msgstr "Subiect:"
 msgid "Subtitles Off"
 msgstr "Subtitrări dezactivate"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Succes"
+#~ msgid "Success"
+#~ msgstr "Succes"
 
 msgid "Successfully authorized account: %s"
 msgstr "Cont autorizat cu succes: %s"
@@ -12430,8 +12410,8 @@ msgstr "Sincronizați lista de directoare"
 msgid "SyncWithExternal"
 msgstr "Sincronizați cu instrumentul extern"
 
-msgid "Synchronization Completed"
-msgstr "Sincronizare finalizată"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Sincronizare finalizată"
 
 msgid "Synchronization Results"
 msgstr "Rezultate sincronizare"
@@ -13220,13 +13200,11 @@ msgstr "Vedere arbore (înlocuiți)"
 msgid "Tree View (Split)"
 msgstr "Vizualizare arbore (separat)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Culorile meniului arborescent"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Culorile meniului arborescent"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Meniuri vizualizare arbore"
+#~ msgid "Tree View Menus"
+#~ msgstr "Meniuri vizualizare arbore"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -16003,10 +15981,8 @@ msgstr "Ca sistemul"
 msgid "Favorites"
 msgstr "Favorite"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Arată"
+#~ msgid "Show"
+#~ msgstr "Arată"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18716,10 +18692,8 @@ msgstr "Exportă notebook-ul ca script Python (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Exportă notebook-ul ca document HTML independent (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Exportat"
+#~ msgid "Exported"
+#~ msgstr "Exportat"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -19107,3 +19081,144 @@ msgstr "ATBCmder rulează sub macOS App Translocation. Mutați-l mai întâi în
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "Nu aveți permisiune de scriere pentru a actualiza %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Copiază în panoul de jos"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Copiază în panoul din stânga"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Copiază în panoul din dreapta"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Copiază în panoul de sus"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Mută în panoul de jos"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Mută în panoul din stânga"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Mută în panoul din dreapta"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Mută în panoul de sus"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Niciun vizualizator sau editor deschis)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Salt"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Ascunde butoanele tastelor &funcționale"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Ascunde fișierele &ascunse"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Ascunde &bara de instrumente"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Ascunde comanda semantică"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Ascunde starea sistemului în bara de instrumente"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Minimizează"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Ieși"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Configurări..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Afișează butoanele tastelor &funcționale"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Arată fișierele &ascunse"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Afișează &bara de instrumente"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Afișează comanda semantică"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Fereastră"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Zoom"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Adaugă în coada nr. %d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Copiază elemente: %d"
+msgstr[1] "Copiază elemente: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Copiază „%s”"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Destinație"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Mută elemente: %d"
+msgstr[1] "Mută elemente: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Mută „%s”"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Avansat"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Caută în configurări"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "File și bare de instrumente"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Vizualizare și editare"

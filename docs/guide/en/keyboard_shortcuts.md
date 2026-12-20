@@ -472,7 +472,7 @@ For laptop users without an external keyboard, ATBCmder pairs keyboard shortcuts
 
 Every shortcut documented above can be customized or rebound:
 
-1. Press **`⌘,`** (or select **Configuration ➔ Options...**) to open the Preferences dialog.
+1. Press **`⌘,`** (or select **ATBCmder ➔ Settings...** (macOS) or **Tools ➔ Preferences...** (Linux)) to open the Preferences dialog.
 2. Select **Hotkeys** from the sidebar.
 3. Use the **Context** dropdown to choose which area you want to configure (`Main`, `FilePanel`, `Viewer`, etc.).
 4. Use the search filter box to locate any command by name or `cm_*` ID.

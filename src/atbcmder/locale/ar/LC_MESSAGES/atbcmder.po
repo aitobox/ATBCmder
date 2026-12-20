@@ -12,8 +12,8 @@ msgstr "\n[تم الخروج من العملية بالكود %d]"
 msgid " (%d cores)"
 msgstr "(%d مركز)"
 
-msgid " bytes"
-msgstr "بايت"
+#~ msgid " bytes"
+#~ msgstr "بايت"
 
 #~ msgid " ms"
 #~ msgstr " م ث"
@@ -784,8 +784,8 @@ msgstr "إضافة مسار إلى سطر الأوامر"
 #~ msgid "Add Plugin"
 #~ msgstr "إضافة البرنامج المساعد"
 
-msgid "Add To Queue #1"
-msgstr "أضف إلى قائمة الانتظار رقم 1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "أضف إلى قائمة الانتظار رقم 1"
 
 msgid "Add Watermark"
 msgstr "أضف علامة مائية"
@@ -1953,8 +1953,8 @@ msgstr "إدخالات سجل الأوامر:"
 msgid "Command:"
 msgstr "الأمر:"
 
-msgid "Commands"
-msgstr "الأوامر"
+#~ msgid "Commands"
+#~ msgstr "الأوامر"
 
 msgid "Comment for %s:"
 msgstr "التعليق على %s:"
@@ -2530,8 +2530,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "نسخ التاريخ/الوقت"
 
-msgid "Copy file(s)"
-msgstr "نسخ الملف (الملفات)"
+#~ msgid "Copy file(s)"
+#~ msgstr "نسخ الملف (الملفات)"
 
 msgid "Copy filename to clipboard"
 msgstr "انسخ اسم الملف إلى الحافظة"
@@ -2557,11 +2557,11 @@ msgstr "نسخ الأسماء إلى الحافظة"
 msgid "Copy ownership"
 msgstr "نسخ الملكية"
 
-msgid "Copy selected %d files?"
-msgstr "هل تريد نسخ %d من الملفات المحددة؟"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "هل تريد نسخ %d من الملفات المحددة؟"
 
-msgid "Copy selected %s?"
-msgstr "هل تريد نسخ %s المحدد؟"
+#~ msgid "Copy selected %s?"
+#~ msgstr "هل تريد نسخ %s المحدد؟"
 
 msgid "Copy selected files"
 msgstr "نسخ الملفات المحددة"
@@ -4042,11 +4042,11 @@ msgstr "فشل التصدير"
 msgid "Export Report..."
 msgstr "تصدير التقرير..."
 
-msgid "Export Succeeded"
-msgstr "نجح التصدير"
+#~ msgid "Export Succeeded"
+#~ msgstr "نجح التصدير"
 
-msgid "Export Successful"
-msgstr "تم التصدير بنجاح"
+#~ msgid "Export Successful"
+#~ msgstr "تم التصدير بنجاح"
 
 msgid "Export configuration to file"
 msgstr "تصدير التكوين إلى ملف"
@@ -5857,8 +5857,8 @@ msgstr "إدارة اتصالات الشبكة"
 msgid "Manual Brush"
 msgstr "فرشاة يدوية"
 
-msgid "Map Network Drive"
-msgstr "خريطة محرك الشبكة"
+#~ msgid "Map Network Drive"
+#~ msgstr "خريطة محرك الشبكة"
 
 msgid "Mark"
 msgstr "تحديد"
@@ -6121,14 +6121,14 @@ msgstr "تحرك لأعلى"
 msgid "Move Without Confirmation"
 msgstr "التحرك دون تأكيد"
 
-msgid "Move file(s)"
-msgstr "نقل الملف (الملفات)"
+#~ msgid "Move file(s)"
+#~ msgstr "نقل الملف (الملفات)"
 
-msgid "Move selected %d files?"
-msgstr "هل تريد نقل %d ملفًا محددًا؟"
+#~ msgid "Move selected %d files?"
+#~ msgstr "هل تريد نقل %d ملفًا محددًا؟"
 
-msgid "Move selected %s?"
-msgstr "هل تريد نقل %s المحدد؟"
+#~ msgid "Move selected %s?"
+#~ msgstr "هل تريد نقل %s المحدد؟"
 
 msgid "Move selected files"
 msgstr "نقل الملفات المحددة"
@@ -6200,8 +6200,8 @@ msgstr "جارٍ النقل إلى سلة المهملات..."
 msgid "Multi-&Rename Tool"
 msgstr "&أداة متعددة وإعادة التسمية"
 
-msgid "Multi-Rename"
-msgstr "إعادة تسمية متعددة"
+#~ msgid "Multi-Rename"
+#~ msgstr "إعادة تسمية متعددة"
 
 msgid "Multi-Rename Group"
 msgstr "مجموعة إعادة تسمية متعددة"
@@ -6442,8 +6442,8 @@ msgstr "لم يتم تحميل الخط"
 msgid "No Matches"
 msgstr "لا توجد تطابقات"
 
-msgid "No Remnants"
-msgstr "لا توجد ملفات متبقية"
+#~ msgid "No Remnants"
+#~ msgstr "لا توجد ملفات متبقية"
 
 msgid "No Semantic Command history"
 msgstr "لا يوجد تاريخ الأوامر الدلالية"
@@ -6606,8 +6606,8 @@ msgstr "عادي (مفرغ)"
 msgid "Not Authorized"
 msgstr "غير مصرح به"
 
-msgid "Not Available"
-msgstr "غير متوفر"
+#~ msgid "Not Available"
+#~ msgstr "غير متوفر"
 
 msgid "Not a directory: %s"
 msgstr "ليس دليلاً: %s"
@@ -6627,14 +6627,14 @@ msgstr "لم يتم تنفيذه"
 msgid "Notebook file is empty or missing."
 msgstr "ملف دفتر الملاحظات فارغ أو مفقود."
 
-msgid "Nothing to Export"
-msgstr "لا شيء للتصدير"
+#~ msgid "Nothing to Export"
+#~ msgstr "لا شيء للتصدير"
 
-msgid "Nothing to Synchronize"
-msgstr "لا شيء للمزامنة"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "لا شيء للمزامنة"
 
-msgid "Notice"
-msgstr "ملاحظة"
+#~ msgid "Notice"
+#~ msgstr "ملاحظة"
 
 msgid "Numlock"
 msgstr "نوملوك"
@@ -6660,8 +6660,8 @@ msgstr "مصادقة:"
 msgid "OK"
 msgstr "حسنًا"
 
-msgid "Occupied Space"
-msgstr "المساحة المحتلة"
+#~ msgid "Occupied Space"
+#~ msgstr "المساحة المحتلة"
 
 msgid "Octal Mode:"
 msgstr "الوضع الثماني:"
@@ -7653,8 +7653,9 @@ msgstr "بحث سريع: التحقق من الكل"
 msgid "QuickSearch uncheckAll"
 msgstr "بحث سريع: قم بإلغاء تحديد الكل"
 
-#~ msgid "Quit"
-#~ msgstr "إنهاء"
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "إنهاء"
 
 msgid "RAM"
 msgstr "الذاكرة"
@@ -8342,8 +8343,8 @@ msgstr "حفظ التحديد إلى ملف"
 msgid "SaveTabs"
 msgstr "حفظ كافة علامات التبويب"
 
-msgid "Saved"
-msgstr "تم الحفظ"
+#~ msgid "Saved"
+#~ msgstr "تم الحفظ"
 
 msgid "Saved %0.1f%%"
 msgstr "تم حفظ %0.1f%%"
@@ -8440,8 +8441,8 @@ msgstr "بحث (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "بحث (⌘F)"
 
-msgid "Search Configuration"
-msgstr "تكوين البحث"
+#~ msgid "Search Configuration"
+#~ msgstr "تكوين البحث"
 
 msgid "Search Document (Ctrl+F)"
 msgstr "البحث في المستند (Ctrl+F)"
@@ -9089,8 +9090,8 @@ msgstr "إظهار شريط الاختصار"
 msgid "Show &File Properties"
 msgstr "&عرض خصائص الملف"
 
-msgid "Show &Hidden/System Files"
-msgstr "إظهار ملفات &المخفية/النظام"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "إظهار ملفات &المخفية/النظام"
 
 msgid "Show All File Operations"
 msgstr "إظهار كافة عمليات الملف"
@@ -9403,8 +9404,8 @@ msgstr ""
 "إظهار شريط الأدوات العمودي بين لوحات الملفات. يتطلب إعادة تشغيل "
 "ATBCmder ليصبح ساري المفعول."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "&إظهار/إخفاء أزرار المفاتيح الوظيفية"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "&إظهار/إخفاء أزرار المفاتيح الوظيفية"
 
 msgid "Show/Hide &Toolbar"
 msgstr "إظهار/إخفاء &شريط الأدوات"
@@ -9856,8 +9857,8 @@ msgstr "الموضوع:"
 msgid "Subtitles Off"
 msgstr "ترجمات معطلة"
 
-msgid "Success"
-msgstr "النجاح"
+#~ msgid "Success"
+#~ msgstr "النجاح"
 
 msgid "Successfully authorized account: %s"
 msgstr "تم اعتماد الحساب بنجاح: %s"
@@ -9977,8 +9978,8 @@ msgstr "مزامنة قائمة الدليل"
 msgid "SyncWithExternal"
 msgstr "تزامن مع أداة خارجية"
 
-msgid "Synchronization Completed"
-msgstr "اكتملت المزامنة"
+#~ msgid "Synchronization Completed"
+#~ msgstr "اكتملت المزامنة"
 
 msgid "Synchronization Results"
 msgstr "نتائج المزامنة"
@@ -10617,11 +10618,11 @@ msgstr "عرض الشجرة (استبدال)"
 msgid "Tree View (Split)"
 msgstr "عرض الشجرة (سبليت)"
 
-msgid "Tree View Menu Colors"
-msgstr "ألوان قائمة عرض الشجرة"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "ألوان قائمة عرض الشجرة"
 
-msgid "Tree View Menus"
-msgstr "قوائم عرض الشجرة"
+#~ msgid "Tree View Menus"
+#~ msgstr "قوائم عرض الشجرة"
 
 msgid "Tree View Mode"
 msgstr "وضع عرض الشجرة"
@@ -13131,10 +13132,8 @@ msgstr "حسب النظام"
 msgid "Favorites"
 msgstr "المفضلة"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "عرض"
+#~ msgid "Show"
+#~ msgstr "عرض"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -15848,10 +15847,8 @@ msgstr "تصدير Notebook كنص برمجي Python (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "تصدير Notebook كمستند HTML مستقل (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "تم التصدير"
+#~ msgid "Exported"
+#~ msgstr "تم التصدير"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -16239,3 +16236,140 @@ msgstr "يعمل ATBCmder ضمن ميزة App Translocation في macOS. انقل
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "لا يوجد إذن للكتابة لتحديث %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "نسخ إلى اللوحة السفلية"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "نسخ إلى اللوحة اليسرى"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "نسخ إلى اللوحة اليمنى"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "نسخ إلى اللوحة العلوية"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "نقل إلى اللوحة السفلية"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "نقل إلى اللوحة اليسرى"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "نقل إلى اللوحة اليمنى"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "نقل إلى اللوحة العلوية"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(لا توجد عارضات أو محررات مفتوحة)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "انتقال"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "إخفاء أزرار المفاتيح &الوظيفية"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "إخفاء الملفات &المخفية"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "إخفاء &شريط الأدوات"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "إخفاء الأمر الدلالي"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "إخفاء حالة النظام في شريط الأدوات"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "تصغير"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "الإعدادات..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "إظهار أزرار المفاتيح &الوظيفية"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "إظهار الملفات &المخفية"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "إظهار &شريط الأدوات"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "إظهار الأمر الدلالي"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "نافذة"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "تكبير/تصغير"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "أضف إلى قائمة الانتظار رقم %d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "نسخ %d عنصر"
+msgstr[1] "نسخ %d عناصر"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "نسخ «%s»"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "الوجهة"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "نقل %d عنصر"
+msgstr[1] "نقل %d عناصر"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "نقل «%s»"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "متقدم"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "البحث في الإعدادات"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "علامات التبويب وأشرطة الأدوات"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "العرض والتحرير"

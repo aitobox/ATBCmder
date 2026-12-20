@@ -49,6 +49,7 @@ from atbcmder.core.atbsys.schemas import CleanCategory, CleanResult, CleanScanRe
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
 from atbcmder.core.theme_metrics import font_px, insets, space
+from ..in_window_feedback import notify_in_window
 
 logger = logging.getLogger(__name__)
 
@@ -808,7 +809,7 @@ class CleanPanel(QDialog):
     def _on_execute_clicked(self) -> None:
         selected_paths = self.get_selected_clean_paths()
         if not selected_paths:
-            QMessageBox.information(self, tr("Notice"), tr("No files or categories selected to clean."))
+            notify_in_window(self, tr("No files or categories selected to clean."))
             return
 
         selected = set(selected_paths)

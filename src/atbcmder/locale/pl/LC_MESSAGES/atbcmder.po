@@ -13,9 +13,8 @@ msgstr "\n[Proces zakończony z kodem %d]"
 msgid " (%d cores)"
 msgstr "(%d rdzeni)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr " bajtów"
+#~ msgid " bytes"
+#~ msgstr " bajtów"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -946,9 +945,8 @@ msgstr "Dodaj ścieżkę do wiersza poleceń"
 #~ msgid "Add Plugin"
 #~ msgstr "Dodaj wtyczkę"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Dodaj do kolejki #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Dodaj do kolejki #1"
 
 msgid "Add Watermark"
 msgstr "Dodaj znak wodny"
@@ -2384,9 +2382,8 @@ msgstr "Wpisy historii poleceń:"
 msgid "Command:"
 msgstr "Polecenie:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Polecenia"
+#~ msgid "Commands"
+#~ msgstr "Polecenia"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3113,9 +3110,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Kopiuj datę/czas"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Kopiuj plik(i)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Kopiuj plik(i)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3149,13 +3145,11 @@ msgstr "Kopiuj nazwy do schowka"
 msgid "Copy ownership"
 msgstr "Kopiuj właściciela"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Skopiować wybrane %d pliki?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Skopiować wybrane %d pliki?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Skopiować wybrane %s?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Skopiować wybrane %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4937,11 +4931,11 @@ msgstr "Eksport nie powiódł się"
 msgid "Export Report..."
 msgstr "Eksportuj raport..."
 
-msgid "Export Succeeded"
-msgstr "Eksport powiódł się"
+#~ msgid "Export Succeeded"
+#~ msgstr "Eksport powiódł się"
 
-msgid "Export Successful"
-msgstr "Eksport udany"
+#~ msgid "Export Successful"
+#~ msgstr "Eksport udany"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7221,9 +7215,8 @@ msgstr "Zarządzaj połączeniami sieciowymi"
 msgid "Manual Brush"
 msgstr "Pędzel ręczny"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Mapuj dysk sieciowy"
+#~ msgid "Map Network Drive"
+#~ msgstr "Mapuj dysk sieciowy"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7570,17 +7563,14 @@ msgstr "Przenieś w górę"
 msgid "Move Without Confirmation"
 msgstr "Przenieś bez potwierdzenia"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Przenieś plik(i)"
+#~ msgid "Move file(s)"
+#~ msgstr "Przenieś plik(i)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Przenieść wybrane %d plików?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Przenieść wybrane %d plików?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Przenieść wybrane %s?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Przenieść wybrane %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7661,9 +7651,8 @@ msgstr "Przenoszenie do kosza..."
 msgid "Multi-&Rename Tool"
 msgstr "Narzędzie do wielokrotnej &zmiany nazwy"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Wielokrotna zmiana nazwy"
+#~ msgid "Multi-Rename"
+#~ msgstr "Wielokrotna zmiana nazwy"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7985,8 +7974,8 @@ msgstr "Brak załadowanej czcionki"
 msgid "No Matches"
 msgstr "Brak dopasowań"
 
-msgid "No Remnants"
-msgstr "Brak plików pozostałości"
+#~ msgid "No Remnants"
+#~ msgstr "Brak plików pozostałości"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8178,9 +8167,8 @@ msgstr "Normalny (opróżniony)"
 msgid "Not Authorized"
 msgstr "Brak autoryzacji"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Niedostępne"
+#~ msgid "Not Available"
+#~ msgstr "Niedostępne"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8198,14 +8186,14 @@ msgstr "Nie zaimplementowano"
 msgid "Notebook file is empty or missing."
 msgstr "Plik notatnika jest pusty lub go brakuje."
 
-msgid "Nothing to Export"
-msgstr "Nic do eksportu"
+#~ msgid "Nothing to Export"
+#~ msgstr "Nic do eksportu"
 
-msgid "Nothing to Synchronize"
-msgstr "Nie ma nic do synchronizacji"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Nie ma nic do synchronizacji"
 
-msgid "Notice"
-msgstr "Uwaga"
+#~ msgid "Notice"
+#~ msgstr "Uwaga"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8238,9 +8226,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Zajęte miejsce"
+#~ msgid "Occupied Space"
+#~ msgstr "Zajęte miejsce"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10362,10 +10349,8 @@ msgstr "Zapisz wybór do pliku"
 msgid "SaveTabs"
 msgstr "Zapisz wszystkie karty"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Zapisane"
+#~ msgid "Saved"
+#~ msgstr "Zapisane"
 
 msgid "Saved %0.1f%%"
 msgstr "Zapisano %0.1f%%"
@@ -10472,9 +10457,8 @@ msgstr "Szukaj (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Szukaj (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Konfiguracja wyszukiwania"
+#~ msgid "Search Configuration"
+#~ msgstr "Konfiguracja wyszukiwania"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11277,9 +11261,8 @@ msgstr "Pokaż pasek skrótów"
 msgid "Show &File Properties"
 msgstr "Pokaż właściwości &pliku"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Pokaż pliki &ukryte/systemowe"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Pokaż pliki &ukryte/systemowe"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11683,8 +11666,8 @@ msgstr ""
 "Pokaż pionowy pasek narzędzi między panelami plików. Wymaga pono"
 "wnego uruchomienia ATBCmder."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Pokaż/ukryj przyciski klawiszy &funkcyjnych"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Pokaż/ukryj przyciski klawiszy &funkcyjnych"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -12277,11 +12260,8 @@ msgstr "Temat:"
 msgid "Subtitles Off"
 msgstr "Napisy wyłączone"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Sukces"
+#~ msgid "Success"
+#~ msgstr "Sukces"
 
 msgid "Successfully authorized account: %s"
 msgstr "Pomyślnie autoryzowane konto: %s"
@@ -12422,8 +12402,8 @@ msgstr "Synchronizuj listę katalogów"
 msgid "SyncWithExternal"
 msgstr "Synchronizuj z narzędziem zewnętrznym"
 
-msgid "Synchronization Completed"
-msgstr "Synchronizacja zakończona"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Synchronizacja zakończona"
 
 msgid "Synchronization Results"
 msgstr "Wyniki synchronizacji"
@@ -13211,13 +13191,11 @@ msgstr "Widok drzewa (zastąp)"
 msgid "Tree View (Split)"
 msgstr "Widok drzewa (podział)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Kolory menu widoku drzewa"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Kolory menu widoku drzewa"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Menu widoku drzewa"
+#~ msgid "Tree View Menus"
+#~ msgstr "Menu widoku drzewa"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -15916,10 +15894,8 @@ msgstr "Jak w systemie"
 msgid "Favorites"
 msgstr "Ulubione"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Widok"
+#~ msgid "Show"
+#~ msgstr "Widok"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18629,10 +18605,8 @@ msgstr "Eksportuj notatnik jako skrypt Pythona (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Eksportuj notatnik jako samodzielny dokument HTML (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Wyeksportowano"
+#~ msgid "Exported"
+#~ msgstr "Wyeksportowano"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -19020,3 +18994,144 @@ msgstr "ATBCmder działa w trybie macOS App Translocation. Najpierw przenieś go
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "Brak uprawnień do zapisu, aby zaktualizować %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Kopiuj do dolnego panelu"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Kopiuj do lewego panelu"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Kopiuj do prawego panelu"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Kopiuj do górnego panelu"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Przenieś do dolnego panelu"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Przenieś do lewego panelu"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Przenieś do prawego panelu"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Przenieś do górnego panelu"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Brak otwartych przeglądarek ani edytorów)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Idź"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Ukryj przyciski klawiszy &funkcyjnych"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Ukryj pliki &ukryte"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Ukryj pasek narzędzi(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Ukryj polecenie semantyczne"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Ukryj stan systemu na pasku narzędzi"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Minimalizuj"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Zakończ"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Ustawienia..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Pokaż przyciski klawiszy &funkcyjnych"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Pokaż pliki &ukryte"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Pokaż pasek narzędzi(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Pokaż polecenie semantyczne"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Okno"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Powiększ"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Dodaj do kolejki #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopiuj elementy: %d"
+msgstr[1] "Kopiuj elementy: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Kopiuj „%s”"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Miejsce docelowe"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Przenieś elementy: %d"
+msgstr[1] "Przenieś elementy: %d"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Przenieś „%s”"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Zaawansowane"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Szukaj w ustawieniach"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Karty i paski narzędzi"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Wyświetlanie i edycja"

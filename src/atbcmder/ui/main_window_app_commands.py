@@ -16,6 +16,7 @@ from PySide6.QtWidgets import QMessageBox, QFileDialog
 from ..core.i18n import tr, safe_tr
 from ..core.operation_log import actual_log_path
 from .main_window_support import _safe_delete_later
+from .in_window_feedback import notify_in_window
 
 logger = logging.getLogger(__name__)
 
@@ -202,7 +203,7 @@ class AppCommandsMixin:
                 except OSError as error:
                     QMessageBox.critical(self, tr("Log File"), str(error))
         else:
-            QMessageBox.information(self, tr("Log File"), tr("Log file does not exist."))
+            notify_in_window(self, tr("Log file does not exist."))
 
     def cmd_ClearLogWindow(self) -> None:
         """Clear the log window (if visible)."""

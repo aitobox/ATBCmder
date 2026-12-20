@@ -13,9 +13,8 @@ msgstr "\n[Έξοδος από τη διαδικασία με κωδικό %d]"
 msgid " (%d cores)"
 msgstr "(%d πυρήνες)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr "byte"
+#~ msgid " bytes"
+#~ msgstr "byte"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -966,9 +965,8 @@ msgstr "Προσθήκη διαδρομής στη γραμμή εντολών"
 #~ msgid "Add Plugin"
 #~ msgstr "Προσθήκη Προσθέτου"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Προσθήκη στην ουρά #1"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Προσθήκη στην ουρά #1"
 
 msgid "Add Watermark"
 msgstr "Προσθήκη υδατογραφήματος"
@@ -2420,9 +2418,8 @@ msgstr "Εγγραφές ιστορικού εντολών:"
 msgid "Command:"
 msgstr "Εντολή:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Εντολές"
+#~ msgid "Commands"
+#~ msgstr "Εντολές"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3158,9 +3155,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Αντιγραφή ημερομηνίας/ώρας"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Αντιγραφή αρχείου(ων)"
+#~ msgid "Copy file(s)"
+#~ msgstr "Αντιγραφή αρχείου(ων)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3194,13 +3190,11 @@ msgstr "Αντιγραφή ονομάτων στο πρόχειρο"
 msgid "Copy ownership"
 msgstr "Αντιγραφή ιδιοκτησίας"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Αντιγραφή επιλεγμένων %d αρχείων;"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Αντιγραφή επιλεγμένων %d αρχείων;"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Αντιγραφή επιλεγμένων %s;"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Αντιγραφή επιλεγμένων %s;"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4996,11 +4990,11 @@ msgstr "Η εξαγωγή απέτυχε"
 msgid "Export Report..."
 msgstr "Αναφορά εξαγωγής..."
 
-msgid "Export Succeeded"
-msgstr "Η εξαγωγή ολοκληρώθηκε"
+#~ msgid "Export Succeeded"
+#~ msgstr "Η εξαγωγή ολοκληρώθηκε"
 
-msgid "Export Successful"
-msgstr "Η εξαγωγή ολοκληρώθηκε με επιτυχία"
+#~ msgid "Export Successful"
+#~ msgstr "Η εξαγωγή ολοκληρώθηκε με επιτυχία"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7285,9 +7279,8 @@ msgstr "Διαχείριση συνδέσεων δικτύου"
 msgid "Manual Brush"
 msgstr "Χειροκίνητη βούρτσα"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Αντιστοίχιση δίσκου δικτύου"
+#~ msgid "Map Network Drive"
+#~ msgstr "Αντιστοίχιση δίσκου δικτύου"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7634,17 +7627,14 @@ msgstr "Μετακίνηση προς τα επάνω"
 msgid "Move Without Confirmation"
 msgstr "Μετακίνηση χωρίς επιβεβαίωση"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Μετακίνηση αρχείου(ων)"
+#~ msgid "Move file(s)"
+#~ msgstr "Μετακίνηση αρχείου(ων)"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Μετακίνηση επιλεγμένων %d αρχείων;"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Μετακίνηση επιλεγμένων %d αρχείων;"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Μετακίνηση επιλεγμένων %s;"
+#~ msgid "Move selected %s?"
+#~ msgstr "Μετακίνηση επιλεγμένων %s;"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7728,9 +7718,8 @@ msgstr "Μετακίνηση στον κάδο..."
 msgid "Multi-&Rename Tool"
 msgstr "Εργαλείο Μετονομασίας Πολλών"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Πολλαπλή μετονομασία"
+#~ msgid "Multi-Rename"
+#~ msgstr "Πολλαπλή μετονομασία"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -8050,8 +8039,8 @@ msgstr "Δεν έχει φορτωθεί γραμματοσειρά"
 msgid "No Matches"
 msgstr "Κανένα αποτέλεσμα"
 
-msgid "No Remnants"
-msgstr "Δεν υπάρχουν υπολειπόμενα αρχεία"
+#~ msgid "No Remnants"
+#~ msgstr "Δεν υπάρχουν υπολειπόμενα αρχεία"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8243,9 +8232,8 @@ msgstr "Κανονικό (ξεφουσκωμένο)"
 msgid "Not Authorized"
 msgstr "Μη εξουσιοδοτημένο"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Μη Διαθέσιμο"
+#~ msgid "Not Available"
+#~ msgstr "Μη Διαθέσιμο"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8263,14 +8251,14 @@ msgstr "Δεν εφαρμόζεται"
 msgid "Notebook file is empty or missing."
 msgstr "Το αρχείο σημειωματάριου είναι κενό ή λείπει."
 
-msgid "Nothing to Export"
-msgstr "Δεν υπάρχει τίποτα για εξαγωγή"
+#~ msgid "Nothing to Export"
+#~ msgstr "Δεν υπάρχει τίποτα για εξαγωγή"
 
-msgid "Nothing to Synchronize"
-msgstr "Δεν υπάρχει τίποτα για συγχρονισμό"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Δεν υπάρχει τίποτα για συγχρονισμό"
 
-msgid "Notice"
-msgstr "Σημείωση"
+#~ msgid "Notice"
+#~ msgstr "Σημείωση"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8303,9 +8291,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Κατεχόμενο Χώρο"
+#~ msgid "Occupied Space"
+#~ msgstr "Κατεχόμενο Χώρο"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10433,10 +10420,8 @@ msgstr "Αποθήκευση επιλογής στο αρχείο"
 msgid "SaveTabs"
 msgstr "Αποθήκευση όλων των καρτελών"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Αποθηκεύτηκε"
+#~ msgid "Saved"
+#~ msgstr "Αποθηκεύτηκε"
 
 msgid "Saved %0.1f%%"
 msgstr "Εξοικονόμηση %0.1f%%"
@@ -10545,9 +10530,8 @@ msgstr "Αναζήτηση (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Αναζήτηση (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Διαμόρφωση αναζήτησης"
+#~ msgid "Search Configuration"
+#~ msgstr "Διαμόρφωση αναζήτησης"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11363,9 +11347,8 @@ msgstr "Εμφάνιση γραμμής συντομεύσεων"
 msgid "Show &File Properties"
 msgstr "Εμφάνιση Ιδιοτήτων Αρχείων"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "Εμφάνιση Κρυφών Αρχείων/Αρχείων Συστήματος"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "Εμφάνιση Κρυφών Αρχείων/Αρχείων Συστήματος"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11774,8 +11757,8 @@ msgstr ""
 "Εμφάνιση κάθετης γραμμής εργαλείων μεταξύ των πλαισίων αρχείων. "
 "Απαιτείται επανεκκίνηση του ATBCmder για να τεθεί σε ισχύ."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "Εμφάνιση/Απόκρυψη πλήκτρων &λειτουργίας"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "Εμφάνιση/Απόκρυψη πλήκτρων &λειτουργίας"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -12369,11 +12352,8 @@ msgstr "Θέμα:"
 msgid "Subtitles Off"
 msgstr "Υπότιτλοι απενεργοποιημένοι"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Επιτυχία"
+#~ msgid "Success"
+#~ msgstr "Επιτυχία"
 
 msgid "Successfully authorized account: %s"
 msgstr "Ο λογαριασμός εξουσιοδοτήθηκε με επιτυχία: %s"
@@ -12516,8 +12496,8 @@ msgstr "Συγχρονισμός λίστας καταλόγου"
 msgid "SyncWithExternal"
 msgstr "Συγχρονισμός με Εξωτερικό Εργαλείο"
 
-msgid "Synchronization Completed"
-msgstr "Ο συγχρονισμός ολοκληρώθηκε"
+#~ msgid "Synchronization Completed"
+#~ msgstr "Ο συγχρονισμός ολοκληρώθηκε"
 
 msgid "Synchronization Results"
 msgstr "Αποτελέσματα συγχρονισμού"
@@ -13315,13 +13295,11 @@ msgstr "Προβολή δέντρου (Αντικατάσταση)"
 msgid "Tree View (Split)"
 msgstr "Προβολή δέντρου (Split)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Χρώματα Μενού Προβολής Δέντρου"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Χρώματα Μενού Προβολής Δέντρου"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Μενού προβολής δέντρου"
+#~ msgid "Tree View Menus"
+#~ msgstr "Μενού προβολής δέντρου"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -16109,10 +16087,8 @@ msgstr "Όπως το σύστημα"
 msgid "Favorites"
 msgstr "Αγαπημένα"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Εμφάνιση"
+#~ msgid "Show"
+#~ msgstr "Εμφάνιση"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18822,10 +18798,8 @@ msgstr "Εξαγωγή του notebook ως δέσμη ενεργειών Python
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Εξαγωγή του notebook ως αυτόνομο έγγραφο HTML (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Εξήχθη"
+#~ msgid "Exported"
+#~ msgstr "Εξήχθη"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -19213,3 +19187,144 @@ msgstr "Το ATBCmder εκτελείται υπό το macOS App Translocation. 
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "Δεν υπάρχει άδεια εγγραφής για την ενημέρωση του %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Αντιγραφή στο κάτω πλαίσιο"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Αντιγραφή στο αριστερό πλαίσιο"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Αντιγραφή στο δεξί πλαίσιο"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Αντιγραφή στο επάνω πλαίσιο"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Μετακίνηση στο κάτω πλαίσιο"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Μετακίνηση στο αριστερό πλαίσιο"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Μετακίνηση στο δεξί πλαίσιο"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Μετακίνηση στο επάνω πλαίσιο"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Δεν υπάρχουν ανοιχτές προβολές ή επεξεργαστές)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Μετάβαση"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "Απόκρυψη πλήκτρων &λειτουργίας"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "Απόκρυψη &κρυφών αρχείων"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Απόκρυψη &γραμμής εργαλείων"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Απόκρυψη σημασιολογικής εντολής"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Απόκρυψη κατάστασης συστήματος στη γραμμή εργαλείων"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Ελαχιστοποίηση"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Έξοδος"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Ρυθμίσεις..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "Εμφάνιση πλήκτρων &λειτουργίας"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "Εμφάνιση &κρυφών αρχείων"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Εμφάνιση &γραμμής εργαλείων"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Εμφάνιση σημασιολογικής εντολής"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Παράθυρο"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Ζουμ"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Προσθήκη στην ουρά #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Αντιγραφή %d στοιχείου"
+msgstr[1] "Αντιγραφή %d στοιχείων"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "Αντιγραφή «%s»"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Προορισμός"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "Μετακίνηση %d στοιχείου"
+msgstr[1] "Μετακίνηση %d στοιχείων"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "Μετακίνηση «%s»"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Για προχωρημένους"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Αναζήτηση ρυθμίσεων"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Καρτέλες και γραμμές εργαλείων"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Προβολή και επεξεργασία"

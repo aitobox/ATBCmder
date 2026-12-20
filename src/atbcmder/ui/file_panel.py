@@ -17,7 +17,7 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget,
     QLabel, QMenu, QMessageBox,
-    QInputDialog, QAbstractItemView, QToolButton,
+    QAbstractItemView, QToolButton,
     QStackedWidget, QApplication, QSizePolicy, QProgressBar
 )
 
@@ -42,6 +42,7 @@ from .overflow_toolbar import OverflowController
 from ..core.theme_manager import ThemeManager
 from ..utils.path_utils import normalize_entered_path, real_home
 from ..utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+from ..utils.qmessagebox_patch import get_text_sheet
 from ..utils.drive_utils import (
     get_volume_info,
     get_drive_icon,
@@ -617,12 +618,27 @@ class FilePanel(QWidget):
             self.tab_bar.setProperty("activePanel", active)
             self.tab_bar.style().unpolish(self.tab_bar)
             self.tab_bar.style().polish(self.tab_bar)
-            self.tab_bar.update()
+            self._refresh_tab_bar_layout()
         if hasattr(self, "status_container") and self.status_container:
             self.status_container.setProperty("activePanel", active)
             self.status_container.style().unpolish(self.status_container)
             self.status_container.style().polish(self.status_container)
             self.status_container.update()
+
+    def _refresh_tab_bar_layout(self) -> None:
+        """Re-measure tabs after an active-panel re-polish (#449).
+
+        ``style().polish()`` applies the new stylesheet rules but does not tell
+        QTabBar or QTabWidget that tab metrics may have changed. They then keep
+        the old tab rectangles and bar width, so a single tab is clipped and the
+        scroll arrows appear with nothing to scroll. A StyleChange event makes
+        both re-run their layout.
+        """
+        style_change = QEvent(QEvent.Type.StyleChange)
+        QApplication.sendEvent(self.tab_bar, style_change)
+        if hasattr(self, "tab_widget") and self.tab_widget:
+            QApplication.sendEvent(self.tab_widget, QEvent(QEvent.Type.StyleChange))
+        self.tab_bar.update()
 
     def activate(self) -> None:
         """Activate this panel in the main window and focus its current view."""
@@ -1088,6 +1104,9 @@ class FilePanel(QWidget):
         """
         self.status_notify_label.setText(msg)
         self.status_notify_label.show()
+        # Read results to VoiceOver too, since they no longer arrive in an alert (#455).
+        from .in_window_feedback import announce
+        announce(self.status_notify_label, msg)
 
         # Create the restore timer lazily so we don't add overhead at init time.
         if not hasattr(self, "_status_restore_timer"):
@@ -1280,7 +1299,7 @@ class FilePanel(QWidget):
         if not model:
             return
         from atbcmder.core.file_ops import make_directory
-        name, ok = QInputDialog.getText(self, tr("Create Directory"), tr("Enter folder name:"))
+        name, ok = get_text_sheet(self, tr("Create Directory"), tr("Enter folder name:"))
         if ok and name:
             if model.current_path.startswith("vfs://"):
                 from atbcmder.vfs.vfs_manager import join_vfs_uri

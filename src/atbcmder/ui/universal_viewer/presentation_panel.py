@@ -48,6 +48,7 @@ from .office_odf import (
 )
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
+from .viewer_palette import viewer_palette
 from .document_search import DocumentSearch
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -812,26 +813,26 @@ class PresentationPanel(BaseViewerPanel):
         self._updating_theme = True
         try:
             dark = _presentation_is_dark()
-            if dark:
-                styles = [
-                    (
-                        self.error_banner,
-                        "QFrame#ErrorBanner { background-color: #3b2f10; border-bottom: 1px solid #6b531c; padding: 4px; }",
-                    ),
-                    (self.error_label, "color: #ffd666; font-weight: 500; background: transparent;"),
-                    (self.info_lbl, f"color: #98989d; font-size: {font_px('caption')}px; background: transparent;"),
-                    (self.browser, "QTextBrowser { border: none; background-color: #18181b; color: #e6edf3; }"),
-                ]
-            else:
-                styles = [
-                    (
-                        self.error_banner,
-                        "QFrame#ErrorBanner { background-color: #fff3cd; border-bottom: 1px solid #ffeeba; padding: 4px; }",
-                    ),
-                    (self.error_label, "color: #856404; font-weight: 500; background: transparent;"),
-                    (self.info_lbl, f"color: #57606a; font-size: {font_px('caption')}px; background: transparent;"),
-                    (self.browser, "QTextBrowser { border: none; background-color: #f1f3f5; color: #24292e; }"),
-                ]
+            pal = viewer_palette()
+            # The slide view is document content and keeps the slide page colours.
+            browser_qss = (
+                "QTextBrowser { border: none; background-color: #18181b; color: #e6edf3; }"
+                if dark
+                else "QTextBrowser { border: none; background-color: #f1f3f5; color: #24292e; }"
+            )
+            styles = [
+                (
+                    self.error_banner,
+                    f"QFrame#ErrorBanner {{ background-color: {pal.warn_bg}; "
+                    f"border-bottom: 1px solid {pal.warn_border}; padding: 4px; }}",
+                ),
+                (self.error_label, f"color: {pal.warn_fg}; font-weight: 500; background: transparent;"),
+                (
+                    self.info_lbl,
+                    f"color: {pal.secondary_fg}; font-size: {font_px('caption')}px; background: transparent;",
+                ),
+                (self.browser, browser_qss),
+            ]
 
             for widget, style in styles:
                 if widget.styleSheet() != style:

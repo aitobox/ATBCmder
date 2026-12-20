@@ -13,9 +13,8 @@ msgstr "\n[A folyamat kilépett a következő kóddal: %d]"
 msgid " (%d cores)"
 msgstr "(%d mag)"
 
-#: src/atbcmder/ui/options/page_general.py:88
-msgid " bytes"
-msgstr " bájt"
+#~ msgid " bytes"
+#~ msgstr " bájt"
 
 #~ msgid " ms"
 #~ msgstr " ms"
@@ -946,9 +945,8 @@ msgstr "Adja hozzá az elérési utat a parancssorhoz"
 #~ msgid "Add Plugin"
 #~ msgstr "Bővítmény hozzáadása"
 
-#: src/atbcmder/ui/copy_dialog.py:110 src/atbcmder/ui/copy_dialog.py:372
-msgid "Add To Queue #1"
-msgstr "Hozzáadás az 1. várólistához"
+#~ msgid "Add To Queue #1"
+#~ msgstr "Hozzáadás az 1. várólistához"
 
 msgid "Add Watermark"
 msgstr "Vízjel hozzáadása"
@@ -2374,9 +2372,8 @@ msgstr "Parancselőzmények bejegyzései:"
 msgid "Command:"
 msgstr "Parancs:"
 
-#: src/atbcmder/ui/main_window.py:1426
-msgid "Commands"
-msgstr "Parancsok"
+#~ msgid "Commands"
+#~ msgstr "Parancsok"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -3109,9 +3106,8 @@ msgstr ""
 msgid "Copy date/time"
 msgstr "Dátum/idő másolása"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Copy file(s)"
-msgstr "Fájl(ok) másolása"
+#~ msgid "Copy file(s)"
+#~ msgstr "Fájl(ok) másolása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:46
 msgid "Copy filename to clipboard"
@@ -3145,13 +3141,11 @@ msgstr "Nevek másolása a vágólapra"
 msgid "Copy ownership"
 msgstr "Tulajdonos másolása"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Copy selected %d files?"
-msgstr "Másolja a kijelölt %d fájlt?"
+#~ msgid "Copy selected %d files?"
+#~ msgstr "Másolja a kijelölt %d fájlt?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Copy selected %s?"
-msgstr "Másolja a kijelölt %s-t?"
+#~ msgid "Copy selected %s?"
+#~ msgstr "Másolja a kijelölt %s-t?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -4930,11 +4924,11 @@ msgstr "Az exportálás sikertelen"
 msgid "Export Report..."
 msgstr "Jelentés exportálása..."
 
-msgid "Export Succeeded"
-msgstr "Az exportálás sikerült"
+#~ msgid "Export Succeeded"
+#~ msgstr "Az exportálás sikerült"
 
-msgid "Export Successful"
-msgstr "Az exportálás sikeres"
+#~ msgid "Export Successful"
+#~ msgstr "Az exportálás sikeres"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
@@ -7216,9 +7210,8 @@ msgstr "Hálózati kapcsolatok kezelése"
 msgid "Manual Brush"
 msgstr "Kézi ecset"
 
-#: src/atbcmder/ui/main_window.py:4709
-msgid "Map Network Drive"
-msgstr "Hálózati meghajtó csatlakoztatása"
+#~ msgid "Map Network Drive"
+#~ msgstr "Hálózati meghajtó csatlakoztatása"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
@@ -7563,17 +7556,14 @@ msgstr "Mozgatás fel"
 msgid "Move Without Confirmation"
 msgstr "Mozgás megerősítés nélkül"
 
-#: src/atbcmder/ui/copy_dialog.py:57 src/atbcmder/ui/copy_dialog.py:369
-msgid "Move file(s)"
-msgstr "Fájl(ok) áthelyezése"
+#~ msgid "Move file(s)"
+#~ msgstr "Fájl(ok) áthelyezése"
 
-#: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
-msgid "Move selected %d files?"
-msgstr "Áthelyezi a kijelölt %d fájlt?"
+#~ msgid "Move selected %d files?"
+#~ msgstr "Áthelyezi a kijelölt %d fájlt?"
 
-#: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
-msgid "Move selected %s?"
-msgstr "Áthelyezi a kijelölt %s-t?"
+#~ msgid "Move selected %s?"
+#~ msgstr "Áthelyezi a kijelölt %s-t?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -7653,9 +7643,8 @@ msgstr "Áthelyezés a kukába..."
 msgid "Multi-&Rename Tool"
 msgstr "(Több)fájl átnevezése"
 
-#: src/atbcmder/ui/main_window.py:5024
-msgid "Multi-Rename"
-msgstr "Többszörös átnevezés"
+#~ msgid "Multi-Rename"
+#~ msgstr "Többszörös átnevezés"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:233
 msgid "Multi-Rename Group"
@@ -7973,8 +7962,8 @@ msgstr "Nincs betöltött betűtípus"
 msgid "No Matches"
 msgstr "Nincs egyezés"
 
-msgid "No Remnants"
-msgstr "Nincsenek maradványfájlok"
+#~ msgid "No Remnants"
+#~ msgstr "Nincsenek maradványfájlok"
 
 #: src/atbcmder/ui/main_window.py:5460
 msgid "No Semantic Command history"
@@ -8164,9 +8153,8 @@ msgstr "Normál (Tömörített)"
 msgid "Not Authorized"
 msgstr "Nem engedélyezett"
 
-#: src/atbcmder/ui/main_window.py:2991
-msgid "Not Available"
-msgstr "Nem elérhető"
+#~ msgid "Not Available"
+#~ msgstr "Nem elérhető"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
@@ -8184,14 +8172,14 @@ msgstr "Nincs végrehajtva"
 msgid "Notebook file is empty or missing."
 msgstr "A jegyzetfüzet fájl üres vagy hiányzik."
 
-msgid "Nothing to Export"
-msgstr "Semmi exportálandó"
+#~ msgid "Nothing to Export"
+#~ msgstr "Semmi exportálandó"
 
-msgid "Nothing to Synchronize"
-msgstr "Nincs mit szinkronizálni"
+#~ msgid "Nothing to Synchronize"
+#~ msgstr "Nincs mit szinkronizálni"
 
-msgid "Notice"
-msgstr "Megjegyzés"
+#~ msgid "Notice"
+#~ msgstr "Megjegyzés"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
@@ -8224,9 +8212,8 @@ msgstr "OAuth:"
 msgid "OK"
 msgstr "OK"
 
-#: src/atbcmder/ui/main_window.py:3652
-msgid "Occupied Space"
-msgstr "Foglalt hely"
+#~ msgid "Occupied Space"
+#~ msgstr "Foglalt hely"
 
 #: src/atbcmder/ui/properties_dlg.py:75
 #: src/atbcmder/ui/properties_dlg.py:224
@@ -10347,10 +10334,8 @@ msgstr "Kijelölés mentése fájlba"
 msgid "SaveTabs"
 msgstr "Mentse az összes lapot"
 
-#: src/atbcmder/ui/connection_manager_dialog.py:478
-#: src/atbcmder/ui/network_connection_dialog.py:194
-msgid "Saved"
-msgstr "Mentve"
+#~ msgid "Saved"
+#~ msgstr "Mentve"
 
 msgid "Saved %0.1f%%"
 msgstr "Mentve: %0.1f%%"
@@ -10461,9 +10446,8 @@ msgstr "Keresés (Ctrl+F)"
 msgid "Search (⌘F)"
 msgstr "Keresés (⌘F)"
 
-#: src/atbcmder/ui/main_window.py:4829
-msgid "Search Configuration"
-msgstr "Keresési beállítások"
+#~ msgid "Search Configuration"
+#~ msgstr "Keresési beállítások"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
@@ -11276,9 +11260,8 @@ msgstr "Parancsikonsor megjelenítése"
 msgid "Show &File Properties"
 msgstr "Fájl&tulajdonságok megjelenítése"
 
-#: src/atbcmder/ui/main_window.py:1534
-msgid "Show &Hidden/System Files"
-msgstr "&Rejtett/Rendszerfájlok mutatása"
+#~ msgid "Show &Hidden/System Files"
+#~ msgstr "&Rejtett/Rendszerfájlok mutatása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11679,8 +11662,8 @@ msgstr ""
 "Függőleges eszköztár megjelenítése a fájlpanelek között. Az ATBC"
 "mder újraindítása szükséges."
 
-msgid "Show/Hide &Function Key Buttons"
-msgstr "&Funkcióbillentyűk gombjainak megjelenítése/elrejtése"
+#~ msgid "Show/Hide &Function Key Buttons"
+#~ msgstr "&Funkcióbillentyűk gombjainak megjelenítése/elrejtése"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -12270,11 +12253,8 @@ msgstr "Tárgy:"
 msgid "Subtitles Off"
 msgstr "Feliratok kikapcsolva"
 
-#: src/atbcmder/ui/checksum_dlg.py:180 src/atbcmder/ui/archive_dlg.py:429
-#: src/atbcmder/ui/multi_rename.py:313 src/atbcmder/ui/sync_dirs_dlg.py:418
-#: src/atbcmder/ui/split_link_dlg.py:323
-msgid "Success"
-msgstr "Sikerült"
+#~ msgid "Success"
+#~ msgstr "Sikerült"
 
 msgid "Successfully authorized account: %s"
 msgstr "Sikeresen engedélyezett fiók: %s"
@@ -12419,8 +12399,8 @@ msgstr "Címtárlista szinkronizálása"
 msgid "SyncWithExternal"
 msgstr "Szinkronizálás külső eszközzel"
 
-msgid "Synchronization Completed"
-msgstr "A szinkronizálás befejeződött"
+#~ msgid "Synchronization Completed"
+#~ msgstr "A szinkronizálás befejeződött"
 
 msgid "Synchronization Results"
 msgstr "Szinkronizálási eredmények"
@@ -13206,13 +13186,11 @@ msgstr "Fanézet (csere)"
 msgid "Tree View (Split)"
 msgstr "Fanézet (felosztás)"
 
-#: src/atbcmder/ui/main_window.py:4927
-msgid "Tree View Menu Colors"
-msgstr "Fanézet menü színei"
+#~ msgid "Tree View Menu Colors"
+#~ msgstr "Fanézet menü színei"
 
-#: src/atbcmder/ui/main_window.py:4924
-msgid "Tree View Menus"
-msgstr "Fa nézet menük"
+#~ msgid "Tree View Menus"
+#~ msgstr "Fa nézet menük"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Tree View Mode"
@@ -15989,10 +15967,8 @@ msgstr "Rendszer szerint"
 msgid "Favorites"
 msgstr "Kedvencek"
 
-#: src/atbcmder/ui/main_window_menus.py:600
-#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
-msgid "Show"
-msgstr "Megjelenítés"
+#~ msgid "Show"
+#~ msgstr "Megjelenítés"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18702,10 +18678,8 @@ msgstr "Jegyzetfüzet exportálása Python-szkriptként (.py)"
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr "Jegyzetfüzet exportálása önálló HTML-dokumentumként (.html)"
 
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:565
-#: src/atbcmder/ui/universal_viewer/notebook_panel.py:582
-msgid "Exported"
-msgstr "Exportálva"
+#~ msgid "Exported"
+#~ msgstr "Exportálva"
 
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:567
 #: src/atbcmder/ui/universal_viewer/notebook_panel.py:584
@@ -19093,3 +19067,144 @@ msgstr "Az ATBCmder macOS App Translocation alatt fut. Előbb helyezze át a /Ap
 #: src/atbcmder/core/upgrade_manager.py:1319
 msgid "No write permission to update %s."
 msgstr "Nincs írási jogosultság a következő frissítéséhez: %s."
+
+#: src/atbcmder/ui/middle_toolbar.py:35
+msgid "Copy to bottom panel"
+msgstr "Másolás az alsó panelre"
+
+#: src/atbcmder/ui/middle_toolbar.py:34
+msgid "Copy to left panel"
+msgstr "Másolás a bal panelre"
+
+#: src/atbcmder/ui/middle_toolbar.py:33
+msgid "Copy to right panel"
+msgstr "Másolás a jobb panelre"
+
+#: src/atbcmder/ui/middle_toolbar.py:36
+msgid "Copy to top panel"
+msgstr "Másolás a felső panelre"
+
+#: src/atbcmder/ui/middle_toolbar.py:39
+msgid "Move to bottom panel"
+msgstr "Áthelyezés az alsó panelre"
+
+#: src/atbcmder/ui/middle_toolbar.py:38
+msgid "Move to left panel"
+msgstr "Áthelyezés a bal panelre"
+
+#: src/atbcmder/ui/middle_toolbar.py:37
+msgid "Move to right panel"
+msgstr "Áthelyezés a jobb panelre"
+
+#: src/atbcmder/ui/middle_toolbar.py:40
+msgid "Move to top panel"
+msgstr "Áthelyezés a felső panelre"
+
+#: src/atbcmder/ui/main_window_menus.py:1102
+msgid "(No open viewers or editors)"
+msgstr "(Nincs megnyitott megjelenítő vagy szerkesztő)"
+
+#: src/atbcmder/ui/main_window_menus.py:573
+msgid "Go"
+msgstr "Ugrás"
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Hide &Function Key Buttons"
+msgstr "&Funkcióbillentyűk gombjainak elrejtése"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Hide &Hidden Files"
+msgstr "&Rejtett fájlok elrejtése"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Hide &Toolbar"
+msgstr "Eszköztár elrejtése(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Hide Semantic Command"
+msgstr "Szemantikus parancs elrejtése"
+
+#: src/atbcmder/ui/main_window_menus.py:688
+msgid "Hide System Status in Toolbar"
+msgstr "Rendszerállapot elrejtése az Eszköztárban"
+
+#: src/atbcmder/ui/main_window_menus.py:1059
+msgid "Minimize"
+msgstr "Kis méret"
+
+#: src/atbcmder/ui/main_window_menus.py:343
+msgid "Quit"
+msgstr "Kilépés"
+
+#: src/atbcmder/ui/main_window_menus.py:1034
+msgid "Settings..."
+msgstr "Beállítások..."
+
+#: src/atbcmder/ui/main_window_menus.py:698
+msgid "Show &Function Key Buttons"
+msgstr "&Funkcióbillentyűk gombjainak megjelenítése"
+
+#: src/atbcmder/ui/main_window_menus.py:677
+msgid "Show &Hidden Files"
+msgstr "&Rejtett fájlok megjelenítése"
+
+#: src/atbcmder/ui/main_window_menus.py:683
+msgid "Show &Toolbar"
+msgstr "Eszköztár megjelenítése(&T)"
+
+#: src/atbcmder/ui/main_window_menus.py:693
+msgid "Show Semantic Command"
+msgstr "Szemantikus parancs megjelenítése"
+
+#: src/atbcmder/ui/main_window_menus.py:1055
+msgid "Window"
+msgstr "Ablak"
+
+#: src/atbcmder/ui/main_window_menus.py:1064
+msgid "Zoom"
+msgstr "Nagyítás"
+
+#: src/atbcmder/ui/copy_dialog.py:120
+#: src/atbcmder/ui/copy_dialog.py:430
+msgid "Add to Queue #%d"
+msgstr "Hozzáadás az %d. várólistához"
+
+#: src/atbcmder/ui/copy_dialog.py:409
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d elem másolása"
+msgstr[1] "%d elem másolása"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Copy “%s”"
+msgstr "„%s” másolása"
+
+#: src/atbcmder/ui/copy_dialog.py:423
+msgid "Destination"
+msgstr "Cél"
+
+#: src/atbcmder/ui/copy_dialog.py:408
+msgid "Move %d Item"
+msgid_plural "Move %d Items"
+msgstr[0] "%d elem áthelyezése"
+msgstr[1] "%d elem áthelyezése"
+
+#: src/atbcmder/ui/copy_dialog.py:406
+msgid "Move “%s”"
+msgstr "„%s” áthelyezése"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Advanced"
+msgstr "Haladó"
+
+#: src/atbcmder/ui/options/options_dialog.py:240
+msgid "Search settings"
+msgstr "Keresés a beállításokban"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Tabs & Toolbars"
+msgstr "Lapok és eszköztárak"
+
+#: src/atbcmder/ui/options/options_dialog.py:76
+msgid "Viewing & Editing"
+msgstr "Megtekintés és szerkesztés"

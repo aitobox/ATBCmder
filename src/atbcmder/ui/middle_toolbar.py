@@ -3,8 +3,8 @@ from __future__ import annotations
 from PySide6.QtWidgets import (
     QWidget, QBoxLayout, QHBoxLayout, QToolButton, QFrame, QSizePolicy, QApplication
 )
-from PySide6.QtCore import Qt, Signal, QSize
-from PySide6.QtGui import QMouseEvent, QPainter, QColor
+from PySide6.QtCore import QEvent, QPointF, Qt, Signal, QSize
+from PySide6.QtGui import QColor, QIcon, QMouseEvent, QPainter, QPixmap, QPolygonF
 from shiboken6 import isValid as shiboken_is_valid
 
 from atbcmder.core.i18n import tr, on_language_changed
@@ -20,6 +20,72 @@ from atbcmder.core.theme_metrics import insets, space
 MIN_HIT_TARGET = 24
 _BUTTON_BORDER = 1
 _BUTTON_PADDING = 1
+
+# Copy and Move point from the active panel to the target panel (#451). Only the
+# default icons get the arrow; a user-chosen icon is left exactly as configured.
+_DIRECTIONAL_DEFAULT_ICONS = {"cm_Copy": "edit-copy", "cm_Move": "edit-cut"}
+DIRECTIONS = ("left", "right", "up", "down")
+
+
+def directional_accessible_name(command_id: str, direction: str) -> str:
+    """Accessible name that names the target panel, e.g. 'Copy to right panel'."""
+    names = {
+        ("cm_Copy", "right"): tr("Copy to right panel"),
+        ("cm_Copy", "left"): tr("Copy to left panel"),
+        ("cm_Copy", "down"): tr("Copy to bottom panel"),
+        ("cm_Copy", "up"): tr("Copy to top panel"),
+        ("cm_Move", "right"): tr("Move to right panel"),
+        ("cm_Move", "left"): tr("Move to left panel"),
+        ("cm_Move", "down"): tr("Move to bottom panel"),
+        ("cm_Move", "up"): tr("Move to top panel"),
+    }
+    return names.get((command_id, direction), "")
+
+
+def _paint_direction_badge(painter: QPainter, size: int, direction: str, color: QColor, outline: QColor) -> None:
+    """Draw a small arrow badge on the edge of a *size* x *size* icon facing *direction*."""
+    badge = max(8, round(size * 0.46))
+    margin = 0
+    if direction == "right":
+        x, y = size - badge - margin, size - badge - margin
+    elif direction == "left":
+        x, y = margin, size - badge - margin
+    elif direction == "down":
+        x, y = (size - badge) / 2, size - badge - margin
+    else:
+        x, y = (size - badge) / 2, margin
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(outline)
+    painter.drawEllipse(QPointF(x + badge / 2, y + badge / 2), badge / 2, badge / 2)
+    painter.setBrush(color)
+    inner = badge * 0.82
+    painter.drawEllipse(QPointF(x + badge / 2, y + badge / 2), inner / 2, inner / 2)
+    cx, cy, r = x + badge / 2, y + badge / 2, badge * 0.24
+    points = {
+        "right": [(cx + r, cy), (cx - r * 0.7, cy - r), (cx - r * 0.7, cy + r)],
+        "left": [(cx - r, cy), (cx + r * 0.7, cy - r), (cx + r * 0.7, cy + r)],
+        "down": [(cx, cy + r), (cx - r, cy - r * 0.7), (cx + r, cy - r * 0.7)],
+        "up": [(cx, cy - r), (cx - r, cy + r * 0.7), (cx + r, cy + r * 0.7)],
+    }[direction]
+    painter.setBrush(outline)
+    painter.drawPolygon(QPolygonF([QPointF(px, py) for px, py in points]))
+
+
+def directional_icon(base: QIcon, size: int, direction: str, color: QColor, outline: QColor) -> QIcon:
+    """Return *base* with an arrow badge facing *direction*, at 1x and 2x."""
+    icon = QIcon()
+    for scale in (1, 2):
+        px = size * scale
+        pixmap = QPixmap(px, px)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        base.paint(painter, 0, 0, px, px)
+        _paint_direction_badge(painter, px, direction, color, outline)
+        painter.end()
+        pixmap.setDevicePixelRatio(scale)
+        icon.addPixmap(pixmap)
+    return icon
 
 
 class MiddleToolBar(QWidget):
@@ -90,6 +156,7 @@ class MiddleToolBarWidget(QWidget):
         self._last_toolbar_def = None
         self._last_command_executor = None
         self._last_main_window = None
+        self._direction = ""
         self.setMouseTracking(True)
         self.setCursor(self._SPLIT_CURSOR_H)
         self.setFixedWidth(32)
@@ -153,6 +220,7 @@ class MiddleToolBarWidget(QWidget):
         self.set_horizontal_panels_mode(self._is_horizontal_panels)
         if self._last_cfg is not None and getattr(self, "_last_toolbar_def", None) is None:
             self.apply_appearance(self._last_cfg)
+        self.update_direction(force=True)
         self.update()
 
     # ------------------------------------------------------------------
@@ -161,6 +229,7 @@ class MiddleToolBarWidget(QWidget):
 
     def set_horizontal_panels_mode(self, is_horizontal: bool) -> None:
         self._is_horizontal_panels = is_horizontal
+        self._direction = ""
         self._update_tooltip()
         self.setCursor(
             self._SPLIT_CURSOR_V if is_horizontal else self._SPLIT_CURSOR_H
@@ -447,6 +516,10 @@ class MiddleToolBarWidget(QWidget):
                     icon_sz = int(cfg.get("middle_toolbar", "icon_size", default=24))
                 icon = get_action_icon(tb_item.command_id, tb_item.icon_name, size=icon_sz)
                 btn.setIcon(icon)
+                default_icon = _DIRECTIONAL_DEFAULT_ICONS.get(tb_item.command_id or "")
+                if default_icon and tb_item.icon_name == default_icon and not tb_item.icon_path:
+                    btn.setProperty("directionalCommand", tb_item.command_id)
+                    btn._directional_base_icon = icon  # type: ignore[attr-defined]
 
                 cmd_id = tb_item.command_id
                 cmd_info = (main_window.command_registry.get_info(cmd_id)
@@ -486,6 +559,69 @@ class MiddleToolBarWidget(QWidget):
             self.layout.addStretch(4)
         else:
             self.layout.addStretch()
+        self._direction = ""
+        self.update_direction()
+
+    # ------------------------------------------------------------------
+    # Copy / Move direction (#451)
+    # ------------------------------------------------------------------
+
+    def _active_and_target(self) -> tuple[QWidget | None, QWidget | None]:
+        left, right = self._left_panel, self._right_panel
+        if right is not None and getattr(right, "is_active", False) and not getattr(left, "is_active", False):
+            return right, left
+        return left, right
+
+    def transfer_direction(self) -> str:
+        """Screen direction from the active panel to the target panel."""
+        active, target = self._active_and_target()
+        if (active is not None and target is not None and active.isVisible() and target.isVisible()
+                and active.width() > 0 and target.width() > 0):
+            a = active.mapToGlobal(active.rect().center())
+            t = target.mapToGlobal(target.rect().center())
+            dx, dy = t.x() - a.x(), t.y() - a.y()
+            if dx or dy:
+                if abs(dx) >= abs(dy):
+                    return "right" if dx > 0 else "left"
+                return "down" if dy > 0 else "up"
+        left_is_active = active is self._left_panel
+        if self._is_horizontal_panels:
+            return "down" if left_is_active else "up"
+        forward = "left" if self.isRightToLeft() else "right"
+        backward = "right" if forward == "left" else "left"
+        return forward if left_is_active else backward
+
+    def directional_buttons(self) -> list[QToolButton]:
+        return [b for b in self.findChildren(QToolButton) if b.property("directionalCommand")]
+
+    def update_direction(self, *, force: bool = False) -> None:
+        """Point the Copy and Move icons at the target panel. Instant, no animation."""
+        if not shiboken_is_valid(self):
+            return
+        direction = self.transfer_direction()
+        if direction == self._direction and not force:
+            return
+        self._direction = direction
+        tokens = ThemeManager.instance().tokens()
+        color = QColor(tokens.accent)
+        outline = QColor(tokens.surface)
+        for btn in self.directional_buttons():
+            base = getattr(btn, "_directional_base_icon", None)
+            if base is None:
+                continue
+            size = max(16, btn.iconSize().width())
+            btn.setIcon(directional_icon(base, size, direction, color, outline))
+            btn.setProperty("transferDirection", direction)
+            btn.setAccessibleName(directional_accessible_name(btn.property("directionalCommand"), direction))
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.LayoutDirectionChange:
+            self.update_direction()
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self.update_direction()
 
     # ------------------------------------------------------------------
     # Apply appearance
@@ -561,3 +697,4 @@ class MiddleToolBarWidget(QWidget):
 
         for btn in self.findChildren(QToolButton):
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.update_direction(force=True)

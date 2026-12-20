@@ -15,6 +15,7 @@ from ..core.i18n import safe_tr, tr
 from ..utils.path_utils import real_home
 from ..utils.qt_utils import delete_thread_when_finished
 from .main_window_support import _safe_delete_later
+from .in_window_feedback import notify_in_window
 
 # Protocol family -> (display name, URL schemes). Display names are product names, not translated.
 _PROTOCOL_FAMILIES: dict[str, tuple[str, tuple[str, ...]]] = {
@@ -209,7 +210,7 @@ class NetworkMixin:
 
     def cmd_MapNetworkDrive(self) -> None:
         """Map a network drive — platform-specific."""
-        QMessageBox.information(self, tr("Map Network Drive"), tr("Network drive mapping is not yet implemented on this platform."))
+        notify_in_window(self, tr("Network drive mapping is not yet implemented on this platform."))
 
     def cmd_NetworkConnect(self) -> None:
         """Quick-connect: open a lightweight dialog to connect without saving."""
@@ -275,8 +276,7 @@ class NetworkMixin:
         if current_key and current_key.split("://", 1)[0] in schemes:
             key = current_key
         elif not keys:
-            QMessageBox.information(self, tr("Network Disconnect"),
-                                    safe_tr("No active %s connections.", label))
+            notify_in_window(self, safe_tr("No active %s connections.", label))
             return
         elif len(keys) == 1:
             key = keys[0]

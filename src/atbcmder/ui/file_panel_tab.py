@@ -8,11 +8,12 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING
 
-from PySide6.QtCore import QEvent, QObject, QRect, Qt, Signal, QItemSelectionModel
+from PySide6.QtCore import QEvent, QObject, QRect, Qt, QTimer, Signal, QItemSelectionModel
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QLineEdit, QAbstractItemView, QStackedWidget, QSplitter, QApplication
 )
 
+from ..core.config import Config
 from ..core.fs_loaders import archive_vfs_uri
 from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
 from ..core.i18n import tr
@@ -96,6 +97,11 @@ class FilePanelTab(QWidget):
         # Replace QVBoxLayout's stacked widget with a QSplitter
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
         self.splitter.addWidget(self.stacked)
+        self._sidebar_width_save_timer = QTimer(self)
+        self._sidebar_width_save_timer.setSingleShot(True)
+        self._sidebar_width_save_timer.setInterval(250)
+        self._sidebar_width_save_timer.timeout.connect(lambda: Config().save())
+        self.splitter.splitterMoved.connect(self._on_sidebar_splitter_moved)
         bind_theme(self.splitter, self._apply_splitter_theme)
 
         layout = QVBoxLayout(self)
@@ -240,6 +246,19 @@ class FilePanelTab(QWidget):
             self._thumb_idx = self.stacked.addWidget(self._thumb_view)
         return self._thumb_view
 
+    def _on_sidebar_splitter_moved(self, _pos: int, _index: int) -> None:
+        if (
+            self.tree_mode != "split"
+            or self._sidebar_panel is None
+            or not self._sidebar_panel.isVisible()
+        ):
+            return
+        sizes = self.splitter.sizes()
+        if sizes and sizes[0] >= 80:
+            width = max(120, min(600, int(sizes[0])))
+            Config().set("ui", "sidebar_width", width)
+            self._sidebar_width_save_timer.start()
+
     def _apply_splitter_theme(self, _theme: str = "") -> None:
         is_stylish = ThemeManager.instance().get_theme() == "stylish"
         self.splitter.setHandleWidth(4 if is_stylish else 8)
@@ -308,7 +327,11 @@ class FilePanelTab(QWidget):
             self.stacked.show()
             if not self._sidebar_sized:
                 self._sidebar_sized = True
-                sidebar_w = 220
+                try:
+                    sidebar_w = int(Config().get("ui", "sidebar_width", default=220) or 220)
+                except (TypeError, ValueError):
+                    sidebar_w = 220
+                sidebar_w = max(120, min(600, sidebar_w))
                 self.splitter.setSizes([sidebar_w, max(280, self.width() - sidebar_w)])
         self._update_empty_state()
 

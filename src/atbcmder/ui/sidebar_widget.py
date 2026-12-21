@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import logging
+import math
 import os
 
-from PySide6.QtCore import QEvent, QRect, QRectF, Qt, Signal
+from PySide6.QtCore import QEvent, QRect, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import (
     QDragEnterEvent,
     QDragLeaveEvent,
@@ -28,6 +29,7 @@ from PySide6.QtWidgets import (
 from shiboken6 import isValid as shiboken_is_valid
 
 from ..core.background_call import BackgroundCall
+from ..core.config import Config
 from ..core.i18n import tr
 from ..core.theme_manager import ThemeManager
 from .icons import get_symbol_icon
@@ -390,6 +392,10 @@ class SidebarItemRow(QWidget):
 class FinderSidebarWidget(QWidget):
     """Scheme A sidebar: collapsible Finder places pane above the folder tree."""
 
+    _MIN_SPLIT_RATIO = 0.1
+    _MAX_SPLIT_RATIO = 0.9
+    _KNOWN_SECTIONS = frozenset({"favorites", "bookmarks", "cloud", "locations", "network", "folders"})
+
     path_selected = Signal(object)  # SidebarItem or str
     open_in_new_tab_requested = Signal(str)
     eject_requested = Signal(str)
@@ -400,14 +406,17 @@ class FinderSidebarWidget(QWidget):
         self.setObjectName("FinderSidebarContainer")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._current_path = ""
-        self._collapsed_sections: set[str] = set()
+        self._split_ratio = self._load_split_ratio()
+        self._collapsed_sections = self._load_collapsed_sections()
         self._item_rows: list[SidebarItemRow] = []
         self._section_headers: dict[str, SidebarSectionHeader] = {}
         self._section_bodies: dict[str, QWidget] = {}
         self._places_populated = False
         self._refresh_calls: list[BackgroundCall] = []
-        self._user_resized_splitter = False
-        self._saved_splitter_sizes: list[int] | None = None
+        self._ratio_save_timer = QTimer(self)
+        self._ratio_save_timer.setSingleShot(True)
+        self._ratio_save_timer.setInterval(250)
+        self._ratio_save_timer.timeout.connect(self._flush_split_ratio_save)
 
         root_layout = QVBoxLayout(self)
         root_layout.setContentsMargins(0, 0, 0, 0)
@@ -442,7 +451,12 @@ class FinderSidebarWidget(QWidget):
         folders_layout.setContentsMargins(0, 2, 0, 0)
         folders_layout.setSpacing(0)
 
-        self._folders_header = SidebarSectionHeader("folders", tr("Folders"), expanded=True, parent=self.folders_container)
+        self._folders_header = SidebarSectionHeader(
+            "folders",
+            tr("Folders"),
+            expanded=("folders" not in self._collapsed_sections),
+            parent=self.folders_container,
+        )
         self._folders_header.toggled.connect(self._on_folders_toggled)
         self.tree_view = DirTreeView(root_path, self.folders_container)
         self.tree_view.path_selected.connect(self.path_selected.emit)
@@ -458,30 +472,59 @@ class FinderSidebarWidget(QWidget):
 
         bind_theme(self, self._apply_theme_style)
 
-    def _on_splitter_moved(self, _pos: int, _index: int) -> None:
-        self._user_resized_splitter = True
-        self._saved_splitter_sizes = self.splitter.sizes()
+    @classmethod
+    def _load_split_ratio(cls) -> float:
+        raw = Config().get("ui", "sidebar_split_ratio", default=0.5)
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            return 0.5
+        if not math.isfinite(value):
+            return 0.5
+        return max(cls._MIN_SPLIT_RATIO, min(cls._MAX_SPLIT_RATIO, value))
 
-    def _apply_default_split(self) -> None:
-        if (
-            self._user_resized_splitter
-            or not self.places_scroll.isVisible()
-            or not self._folders_header.is_expanded()
-        ):
+    @classmethod
+    def _load_collapsed_sections(cls) -> set[str]:
+        raw = Config().get("ui", "sidebar_collapsed_sections", default=[])
+        if not isinstance(raw, list):
+            return set()
+        return {str(k) for k in raw if isinstance(k, str) and k in cls._KNOWN_SECTIONS}
+
+    def _flush_split_ratio_save(self) -> None:
+        Config().save()
+
+    def _save_collapsed_sections(self) -> None:
+        cfg = Config()
+        cfg.set("ui", "sidebar_collapsed_sections", sorted(self._collapsed_sections))
+        cfg.save()
+
+    def _on_splitter_moved(self, _pos: int, _index: int) -> None:
+        if not self.places_scroll.isVisible() or not self._folders_header.is_expanded():
+            return
+        sizes = self.splitter.sizes()
+        total = sum(sizes)
+        if total <= 0:
+            return
+        self._split_ratio = max(self._MIN_SPLIT_RATIO, min(self._MAX_SPLIT_RATIO, sizes[0] / total))
+        Config().set("ui", "sidebar_split_ratio", round(self._split_ratio, 4))
+        self._ratio_save_timer.start()
+
+    def _apply_split_ratio(self) -> None:
+        if not self.places_scroll.isVisible() or not self._folders_header.is_expanded():
             return
         total = self.splitter.height() or self.height()
         if total < 40:
             return
-        half = total // 2
-        self.splitter.setSizes([half, total - half])
+        top = round(total * self._split_ratio)
+        self.splitter.setSizes([top, total - top])
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
-        self._apply_default_split()
+        self._apply_split_ratio()
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
-        self._apply_default_split()
+        self._apply_split_ratio()
 
     def _apply_theme_style(self, _theme: str = "") -> None:
         is_stylish = ThemeManager.instance().get_theme() == "stylish"
@@ -491,24 +534,29 @@ class FinderSidebarWidget(QWidget):
         if is_stylish:
             if not self._places_populated:
                 self.refresh_places()
-            self._apply_default_split()
+            if "folders" in self._collapsed_sections:
+                self.tree_view.hide()
+                self.folders_container.setMaximumHeight(self._folders_header.height() + 4)
+            else:
+                self.folders_container.setMaximumHeight(16777215)
+                self._apply_split_ratio()
         else:
             self.folders_container.setMaximumHeight(16777215)
-            self.tree_view.show()
+            if not self.isHidden():
+                self.tree_view.show()
 
     def _on_folders_toggled(self, expanded: bool) -> None:
         if not expanded:
-            if self.tree_view.isVisible():
-                self._saved_splitter_sizes = self.splitter.sizes()
+            self._collapsed_sections.add("folders")
             self.tree_view.hide()
             self.folders_container.setMaximumHeight(self._folders_header.height() + 4)
         else:
+            self._collapsed_sections.discard("folders")
+            self._folders_header.set_expanded(True)
             self.folders_container.setMaximumHeight(16777215)
             self.tree_view.show()
-            if self._user_resized_splitter and self._saved_splitter_sizes:
-                self.splitter.setSizes(self._saved_splitter_sizes)
-            else:
-                self._apply_default_split()
+            self._apply_split_ratio()
+        self._save_collapsed_sections()
 
     def _on_section_toggled(self, key: str, expanded: bool) -> None:
         if expanded:
@@ -518,6 +566,7 @@ class FinderSidebarWidget(QWidget):
         body = self._section_bodies.get(key)
         if body is not None:
             body.setVisible(expanded)
+        self._save_collapsed_sections()
 
     def _on_remove_bookmark(self, raw_path: str) -> None:
         if remove_bookmark_path(raw_path):

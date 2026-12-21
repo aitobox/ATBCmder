@@ -8,6 +8,7 @@ from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QUrl
 from PySide6.QtGui import QDragEnterEvent, QDropEvent, QMouseEvent
 from PySide6.QtWidgets import QAbstractItemView
 
+from atbcmder.core import config as config_mod
 from atbcmder.core import hotlist_config
 from atbcmder.core.i18n import current_language, set_language
 from atbcmder.core.theme_manager import ThemeManager
@@ -25,6 +26,17 @@ from atbcmder.ui.sidebar_data import (
 )
 from atbcmder.ui.sidebar_widget import FinderSidebarWidget, SidebarItemRow
 from atbcmder.ui.tree_view import DirTreeView
+
+
+@pytest.fixture
+def isolated_config(tmp_path, monkeypatch):
+    cfg_dir = tmp_path / "cfg"
+    cfg_dir.mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(config_mod, "_CONFIG_DIR", cfg_dir)
+    monkeypatch.setattr(config_mod, "_CONFIG_FILE", cfg_dir / "atbcmder.xml")
+    config_mod.Config._instance = None
+    yield config_mod.Config()
+    config_mod.Config._instance = None
 
 
 @pytest.fixture
@@ -278,7 +290,7 @@ def test_file_panel_tab_tree_modes_preserve_dir_tree_view(qtbot, tmp_path):
     assert isinstance(tab._sidebar_panel._item_rows[0], SidebarItemRow) if tab._sidebar_panel._item_rows else True
 
 
-def test_finder_sidebar_defaults_to_equal_top_and_bottom_halves(qtbot, tmp_path):
+def test_finder_sidebar_defaults_to_equal_top_and_bottom_halves(qtbot, tmp_path, isolated_config):
     tm = ThemeManager.instance()
     prev_theme = tm.get_theme()
     try:
@@ -310,6 +322,79 @@ def test_finder_sidebar_defaults_to_equal_top_and_bottom_halves(qtbot, tmp_path)
         sidebar.splitter.setSizes([200, 600])
         sidebar.splitter.splitterMoved.emit(200, 1)
         sidebar.resize(240, 800)
-        assert sidebar.splitter.sizes()[0] < sidebar.splitter.sizes()[1]
+        assert abs(sidebar.splitter.sizes()[0] - 200) <= 2
+    finally:
+        tm.apply(prev_theme)
+
+
+def test_finder_sidebar_persists_ratio_collapsed_sections_and_width(qtbot, tmp_path, isolated_config):
+    from atbcmder.ui.file_panel_tab import FilePanelTab
+
+    tm = ThemeManager.instance()
+    prev_theme = tm.get_theme()
+    try:
+        tm.apply("stylish", "light")
+        sections = (
+            SidebarSection(
+                key="favorites",
+                title="Favorites",
+                items=(SidebarItem(section="favorites", label="Home", path=str(tmp_path), icon_name="home"),),
+            ),
+            SidebarSection(
+                key="network",
+                title="Network",
+                items=(SidebarItem(section="network", label="NAS", path="vfs://smb://nas/share", icon_name="network", is_network=True),),
+            ),
+        )
+        sidebar = FinderSidebarWidget(str(tmp_path))
+        qtbot.addWidget(sidebar)
+        sidebar.set_sections(sections)
+        sidebar.resize(240, 600)
+        sidebar.show()
+
+        sidebar._on_section_toggled("favorites", False)
+        sidebar._on_section_toggled("network", False)
+        sidebar.splitter.setSizes([180, 420])
+        sidebar.splitter.splitterMoved.emit(180, 1)
+        sidebar._flush_split_ratio_save()
+        sidebar._on_folders_toggled(False)
+
+        # Persist horizontal sidebar width in split mode.
+        tab = FilePanelTab(str(tmp_path))
+        qtbot.addWidget(tab)
+        tab.resize(900, 600)
+        tab.show()
+        tab.set_tree_mode("split")
+        tab.splitter.setSizes([310, 590])
+        tab.splitter.splitterMoved.emit(310, 1)
+        config_mod.Config().save()
+
+        # Simulate app restart: drop singleton so Config reloads from XML.
+        config_mod.Config._instance = None
+
+        reloaded_sidebar = FinderSidebarWidget(str(tmp_path))
+        qtbot.addWidget(reloaded_sidebar)
+        reloaded_sidebar.set_sections(sections)
+        reloaded_sidebar.resize(240, 600)
+        reloaded_sidebar.show()
+
+        assert not reloaded_sidebar._section_headers["favorites"].is_expanded()
+        assert not reloaded_sidebar._section_bodies["favorites"].isVisible()
+        assert not reloaded_sidebar._section_headers["network"].is_expanded()
+        assert not reloaded_sidebar._section_bodies["network"].isVisible()
+        assert not reloaded_sidebar._folders_header.is_expanded()
+        assert not reloaded_sidebar.tree_view.isVisible()
+
+        # Expanding Folders restores the persisted ~30/70 split ratio.
+        reloaded_sidebar._on_folders_toggled(True)
+        assert reloaded_sidebar.tree_view.isVisible()
+        assert abs(reloaded_sidebar.splitter.sizes()[0] - 180) <= 3
+
+        reloaded_tab = FilePanelTab(str(tmp_path))
+        qtbot.addWidget(reloaded_tab)
+        reloaded_tab.resize(900, 600)
+        reloaded_tab.show()
+        reloaded_tab.set_tree_mode("split")
+        assert abs(reloaded_tab.splitter.sizes()[0] - 310) <= 2
     finally:
         tm.apply(prev_theme)

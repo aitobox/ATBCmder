@@ -191,6 +191,9 @@ _DEFAULTS: dict[str, Any] = {
         "tabs_position": "top",
         "minimize_to_tray": False,
         "global_hotkey": "Ctrl+Alt+H",
+        "sidebar_split_ratio": 0.5,
+        "sidebar_width": 220,
+        "sidebar_collapsed_sections": [],
     },
     "tools": {
         "viewer": "",

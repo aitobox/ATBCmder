@@ -38,6 +38,21 @@ class WindowStateMixin:
             unified=(current_theme == "stylish"),
             background_hex=tm.tokens().window,
         )
+        self._sync_macos_centered_title()
+
+    def _sync_macos_centered_title(self) -> None:
+        if sys.platform != "darwin":
+            return
+        if not self.testAttribute(Qt.WidgetAttribute.WA_WState_Created):
+            return
+        from ..platform.macos import sync_macos_centered_title
+
+        sync_macos_centered_title(
+            self,
+            title=self.windowTitle(),
+            file_path=self.windowFilePath(),
+            active=self.isActiveWindow(),
+        )
 
     def _on_appearance_changed(self, theme: str) -> None:
         if not getattr(self, "_init_complete", False):

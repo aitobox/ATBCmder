@@ -1276,6 +1276,8 @@ class MainWindow(
                     QTimer.singleShot(0, self.populate_toolbar)
         elif event.type() == QEvent.Type.FontChange and getattr(self, "_init_complete", False):
             self._apply_footer_metrics()
+        elif event.type() == QEvent.Type.ActivationChange and getattr(self, "_init_complete", False):
+            self._sync_macos_centered_title()
         super().changeEvent(event)
 
 
@@ -1650,6 +1652,7 @@ class MainWindow(
         file_path = active_path if is_local_folder(active_path) else ""
         if self.windowFilePath() != file_path:
             self.setWindowFilePath(file_path)
+        self._sync_macos_centered_title()
 
     def retranslate_ui(self) -> None:
         """Re-apply translations to window title and menu bar."""

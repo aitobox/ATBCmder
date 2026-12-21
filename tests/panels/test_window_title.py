@@ -127,3 +127,313 @@ def test_window_title_side_badge_is_localized(main_win, qtbot):
         assert win.windowTitle() == "[右] RightFolder"
     finally:
         i18n.set_language(prev_lang)
+
+
+def test_sync_macos_centered_title_returns_false_off_darwin_or_headless(monkeypatch):
+    from atbcmder.platform import macos
+
+    class DummyWindow:
+        def winId(self):
+            return 123
+
+    monkeypatch.setattr(macos.sys, "platform", "linux")
+    assert macos.sync_macos_centered_title(DummyWindow(), title="[Left] Docs") is False
+
+    monkeypatch.setattr(macos.sys, "platform", "darwin")
+    monkeypatch.setattr(macos, "_is_headless_or_testing", lambda: True)
+    assert macos.sync_macos_centered_title(DummyWindow(), title="[Left] Docs") is False
+
+
+def test_sync_macos_centered_title_layout_and_updates(monkeypatch, tmp_path):
+    import contextlib
+    import sys
+    import types
+    from atbcmder.platform import macos
+
+    class FakeConstraint:
+        def __init__(self, kind, anchor=None, constant=0.0):
+            self.kind = kind
+            self.anchor = anchor
+            self.constant = constant
+            self.priority = None
+            self.active = False
+
+        def setPriority_(self, priority):
+            self.priority = priority
+
+        def setActive_(self, active):
+            self.active = active
+
+    class FakeAnchor:
+        def __init__(self, name):
+            self.name = name
+
+        def constraintEqualToAnchor_(self, other):
+            return FakeConstraint("eq", other)
+
+        def constraintEqualToConstant_(self, constant):
+            return FakeConstraint("const", constant=constant)
+
+        def constraintGreaterThanOrEqualToAnchor_constant_(self, other, constant):
+            return FakeConstraint("gte", other, constant)
+
+        def constraintLessThanOrEqualToAnchor_constant_(self, other, constant):
+            return FakeConstraint("lte", other, constant)
+
+    class FakeView:
+        def __init__(self, name="view"):
+            self.name = name
+            self._superview = None
+            self.subviews = []
+            self.hidden = False
+            self.image = None
+            self.alpha = 1.0
+            self.text = ""
+            self.color = None
+            self.font = None
+            self.line_break = None
+            self.orientation = None
+            self.alignment = None
+            self.spacing = None
+            self.detaches_hidden = None
+            self.translates = None
+            self.arranged = []
+
+        def superview(self):
+            return self._superview
+
+        def addSubview_(self, child):
+            child._superview = self
+            self.subviews.append(child)
+
+        def removeFromSuperview(self):
+            if self._superview and self in self._superview.subviews:
+                self._superview.subviews.remove(self)
+            self._superview = None
+
+        def respondsToSelector_(self, _sel):
+            return True
+
+        def setHidden_(self, hidden):
+            self.hidden = hidden
+
+        def setImage_(self, img):
+            self.image = img
+
+        def setAlphaValue_(self, alpha):
+            self.alpha = alpha
+
+        def setStringValue_(self, text):
+            self.text = text
+
+        def setTextColor_(self, color):
+            self.color = color
+
+        def setFont_(self, font):
+            self.font = font
+
+        def setLineBreakMode_(self, mode):
+            self.line_break = mode
+
+        def setOrientation_(self, orientation):
+            self.orientation = orientation
+
+        def setAlignment_(self, alignment):
+            self.alignment = alignment
+
+        def setSpacing_(self, spacing):
+            self.spacing = spacing
+
+        def setDetachesHiddenViews_(self, detaches):
+            self.detaches_hidden = detaches
+
+        def setTranslatesAutoresizingMaskIntoConstraints_(self, translates):
+            self.translates = translates
+
+        def setAccessibilityElement_(self, _val):
+            pass
+
+        def setContentCompressionResistancePriority_forOrientation_(self, _prio, _orient):
+            pass
+
+        def addArrangedSubview_(self, child):
+            self.arranged.append(child)
+
+        def centerXAnchor(self):
+            return FakeAnchor(f"{self.name}.centerX")
+
+        def centerYAnchor(self):
+            return FakeAnchor(f"{self.name}.centerY")
+
+        def leadingAnchor(self):
+            return FakeAnchor(f"{self.name}.leading")
+
+        def trailingAnchor(self):
+            return FakeAnchor(f"{self.name}.trailing")
+
+        def widthAnchor(self):
+            return FakeAnchor(f"{self.name}.width")
+
+        def heightAnchor(self):
+            return FakeAnchor(f"{self.name}.height")
+
+    class FakeStackView(FakeView):
+        @classmethod
+        def alloc(cls):
+            return cls("stack")
+
+        def initWithFrame_(self, _frame):
+            return self
+
+    class FakeImageView(FakeView):
+        @classmethod
+        def alloc(cls):
+            return cls("icon")
+
+        def initWithFrame_(self, _frame):
+            return self
+
+    class FakeLabel(FakeView):
+        @classmethod
+        def labelWithString_(cls, text):
+            inst = cls("label")
+            inst.text = text
+            return inst
+
+    class FakeIcon:
+        def __init__(self, path):
+            self.path = path
+            self.size = None
+
+        def setSize_(self, size):
+            self.size = size
+
+    titlebar = FakeView("titlebar")
+    close_btn = FakeView("close")
+    zoom_btn = FakeView("zoom")
+    doc_btn = FakeView("doc")
+    titlebar.addSubview_(close_btn)
+    titlebar.addSubview_(zoom_btn)
+    titlebar.addSubview_(doc_btn)
+    activated_constraints = []
+
+    class FakeNSWindow:
+        def __init__(self):
+            self.title_visibility = None
+
+        def respondsToSelector_(self, _sel):
+            return True
+
+        def setTitleVisibility_(self, val):
+            self.title_visibility = val
+
+        def standardWindowButton_(self, btn_id):
+            return {
+                0: close_btn,
+                2: zoom_btn,
+                4: doc_btn,
+            }.get(btn_id)
+
+    ns_window = FakeNSWindow()
+
+    class FakeNSView:
+        def window(self):
+            return ns_window
+
+    class FakeConstraintCls:
+        @staticmethod
+        def activateConstraints_(constraints):
+            activated_constraints.extend(constraints)
+
+    fake_appkit = types.SimpleNamespace(
+        NSWindowTitleHidden=1,
+        NSWindowCloseButton=0,
+        NSWindowZoomButton=2,
+        NSWindowDocumentIconButton=4,
+        NSZeroRect=(0, 0, 0, 0),
+        NSUserInterfaceLayoutOrientationHorizontal=0,
+        NSLayoutAttributeCenterY=11,
+        NSLayoutConstraintOrientationHorizontal=0,
+        NSLineBreakByTruncatingMiddle=5,
+        NSStackView=FakeStackView,
+        NSImageView=FakeImageView,
+        NSTextField=FakeLabel,
+        NSFont=types.SimpleNamespace(titleBarFontOfSize_=lambda _sz: "titleBarFont"),
+        NSColor=types.SimpleNamespace(
+            windowFrameTextColor=lambda: "active_color",
+            secondaryLabelColor=lambda: "inactive_color",
+        ),
+        NSWorkspace=types.SimpleNamespace(
+            sharedWorkspace=lambda: types.SimpleNamespace(iconForFile_=lambda p: FakeIcon(p))
+        ),
+        NSMakeSize=lambda w, h: (w, h),
+        NSLayoutConstraint=FakeConstraintCls,
+    )
+
+    class FakeNoClassError(Exception):
+        pass
+
+    fake_objc = types.SimpleNamespace(
+        nosuchclass_error=FakeNoClassError,
+        lookUpClass=lambda _name: (_ for _ in ()).throw(FakeNoClassError()),
+        autorelease_pool=contextlib.nullcontext,
+        objc_object=lambda c_void_p: FakeNSView(),
+    )
+
+    class DummyWindow:
+        def winId(self):
+            return 42
+
+    win = DummyWindow()
+    folder = tmp_path / "Docs"
+    folder.mkdir()
+
+    monkeypatch.setattr(macos.sys, "platform", "darwin")
+    monkeypatch.setattr(macos, "_is_headless_or_testing", lambda: False)
+    monkeypatch.setitem(sys.modules, "AppKit", fake_appkit)
+    monkeypatch.setitem(sys.modules, "objc", fake_objc)
+    monkeypatch.delattr(macos._centered_title_view_class, "_cls", raising=False)
+
+    assert macos.sync_macos_centered_title(win, title="[Left] Docs", file_path=str(folder), active=True) is True
+    assert ns_window.title_visibility == 1
+    assert doc_btn.hidden is True
+    assert len(titlebar.subviews) == 4  # close, zoom, doc, centered stack
+    state = win._macos_centered_title_state
+    assert state["label"].text == "[Left] Docs"
+    assert state["icon_view"].hidden is False
+    assert state["icon_view"].image.path == str(folder)
+    assert state["icon_view"].image.size == (16.0, 16.0)
+    assert state["label"].color == "active_color"
+    assert state["icon_view"].alpha == 1.0
+
+    cx = next(c for c in activated_constraints if c.anchor and c.anchor.name == "titlebar.centerX")
+    cy = next(c for c in activated_constraints if c.anchor and c.anchor.name == "titlebar.centerY")
+    leading = next(c for c in activated_constraints if c.anchor and c.anchor.name == "zoom.trailing")
+    trailing = next(c for c in activated_constraints if c.anchor and c.anchor.name == "titlebar.trailing")
+    assert cx.priority == 500.0
+    assert cy.kind == "eq"
+    assert leading.kind == "gte" and leading.constant == 12.0
+    assert trailing.kind == "lte" and trailing.constant == -12.0
+
+    # Idempotent update: no duplicate stack view, updates text/icon/active state.
+    assert macos.sync_macos_centered_title(win, title="[Right] Remote", file_path="", active=False) is True
+    assert len(titlebar.subviews) == 4
+    assert state["label"].text == "[Right] Remote"
+    assert state["icon_view"].hidden is True
+    assert state["icon_view"].image is None
+    assert state["label"].color == "inactive_color"
+    assert state["icon_view"].alpha == 0.5
+
+
+def test_panel_switch_syncs_macos_centered_title(main_win, qtbot):
+    win, left, right = main_win
+    win.left_panel.current_model().navigate_to(str(left))
+    win.right_panel.current_model().navigate_to(str(right))
+    with patch.object(win, "_sync_macos_centered_title") as mock_sync:
+        win._set_active_panel(win.right_panel)
+        assert mock_sync.called
+        assert win.windowTitle() == "[Right] RightFolder"
+        mock_sync.reset_mock()
+        win.toggle_panel_focus()
+        assert mock_sync.called
+        assert win.windowTitle() == "[Left] LeftFolder"

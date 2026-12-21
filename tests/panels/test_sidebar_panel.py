@@ -276,3 +276,40 @@ def test_file_panel_tab_tree_modes_preserve_dir_tree_view(qtbot, tmp_path):
 
     # Check SidebarItemRow is accessible as a widget
     assert isinstance(tab._sidebar_panel._item_rows[0], SidebarItemRow) if tab._sidebar_panel._item_rows else True
+
+
+def test_finder_sidebar_defaults_to_equal_top_and_bottom_halves(qtbot, tmp_path):
+    tm = ThemeManager.instance()
+    prev_theme = tm.get_theme()
+    try:
+        tm.apply("stylish", "light")
+        sidebar = FinderSidebarWidget(str(tmp_path))
+        qtbot.addWidget(sidebar)
+        sidebar.resize(240, 600)
+        sidebar.show()
+
+        sizes = sidebar.splitter.sizes()
+        assert abs(sizes[0] - sizes[1]) <= 2
+        assert sidebar.tree_view.height() <= sidebar.height() // 2
+
+        sidebar.resize(240, 800)
+        sizes_resized = sidebar.splitter.sizes()
+        assert abs(sizes_resized[0] - sizes_resized[1]) <= 2
+
+        # Collapsing Folders frees space for Places; expanding restores 50/50 split.
+        sidebar._on_folders_toggled(False)
+        assert not sidebar.tree_view.isVisible()
+        assert sidebar.folders_container.maximumHeight() <= sidebar._folders_header.height() + 4
+        sidebar._on_folders_toggled(True)
+        assert sidebar.tree_view.isVisible()
+        assert sidebar.folders_container.maximumHeight() == 16777215
+        sizes_restored = sidebar.splitter.sizes()
+        assert abs(sizes_restored[0] - sizes_restored[1]) <= 2
+
+        # After a user drags the splitter, resizing preserves their custom choice.
+        sidebar.splitter.setSizes([200, 600])
+        sidebar.splitter.splitterMoved.emit(200, 1)
+        sidebar.resize(240, 800)
+        assert sidebar.splitter.sizes()[0] < sidebar.splitter.sizes()[1]
+    finally:
+        tm.apply(prev_theme)

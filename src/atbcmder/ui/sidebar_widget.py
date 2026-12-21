@@ -406,6 +406,8 @@ class FinderSidebarWidget(QWidget):
         self._section_bodies: dict[str, QWidget] = {}
         self._places_populated = False
         self._refresh_calls: list[BackgroundCall] = []
+        self._user_resized_splitter = False
+        self._saved_splitter_sizes: list[int] | None = None
 
         root_layout = QVBoxLayout(self)
         root_layout.setContentsMargins(0, 0, 0, 0)
@@ -422,6 +424,7 @@ class FinderSidebarWidget(QWidget):
         self.places_scroll.setFrameShape(QScrollArea.Shape.NoFrame)
         self.places_scroll.setWidgetResizable(True)
         self.places_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.places_scroll.setMinimumHeight(0)
 
         self._places_content = QWidget(self.places_scroll)
         self._places_content.setObjectName("SidebarPlacesContent")
@@ -434,6 +437,7 @@ class FinderSidebarWidget(QWidget):
         # Bottom pane: Folders header + DirTreeView
         self.folders_container = QWidget(self)
         self.folders_container.setObjectName("SidebarFoldersContainer")
+        self.folders_container.setMinimumHeight(0)
         folders_layout = QVBoxLayout(self.folders_container)
         folders_layout.setContentsMargins(0, 2, 0, 0)
         folders_layout.setSpacing(0)
@@ -447,25 +451,64 @@ class FinderSidebarWidget(QWidget):
 
         self.splitter.addWidget(self.places_scroll)
         self.splitter.addWidget(self.folders_container)
-        self.splitter.setStretchFactor(0, 0)
+        self.splitter.setStretchFactor(0, 1)
         self.splitter.setStretchFactor(1, 1)
-        self.splitter.setSizes([260, 320])
+        self.splitter.splitterMoved.connect(self._on_splitter_moved)
         root_layout.addWidget(self.splitter)
 
         bind_theme(self, self._apply_theme_style)
+
+    def _on_splitter_moved(self, _pos: int, _index: int) -> None:
+        self._user_resized_splitter = True
+        self._saved_splitter_sizes = self.splitter.sizes()
+
+    def _apply_default_split(self) -> None:
+        if (
+            self._user_resized_splitter
+            or not self.places_scroll.isVisible()
+            or not self._folders_header.is_expanded()
+        ):
+            return
+        total = self.splitter.height() or self.height()
+        if total < 40:
+            return
+        half = total // 2
+        self.splitter.setSizes([half, total - half])
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self._apply_default_split()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._apply_default_split()
 
     def _apply_theme_style(self, _theme: str = "") -> None:
         is_stylish = ThemeManager.instance().get_theme() == "stylish"
         self.places_scroll.setVisible(is_stylish)
         self._folders_header.setVisible(is_stylish)
         self.splitter.setHandleWidth(1 if is_stylish else 0)
-        if is_stylish and not self._places_populated:
-            self.refresh_places()
-        if not is_stylish:
+        if is_stylish:
+            if not self._places_populated:
+                self.refresh_places()
+            self._apply_default_split()
+        else:
+            self.folders_container.setMaximumHeight(16777215)
             self.tree_view.show()
 
     def _on_folders_toggled(self, expanded: bool) -> None:
-        self.tree_view.setVisible(expanded)
+        if not expanded:
+            if self.tree_view.isVisible():
+                self._saved_splitter_sizes = self.splitter.sizes()
+            self.tree_view.hide()
+            self.folders_container.setMaximumHeight(self._folders_header.height() + 4)
+        else:
+            self.folders_container.setMaximumHeight(16777215)
+            self.tree_view.show()
+            if self._user_resized_splitter and self._saved_splitter_sizes:
+                self.splitter.setSizes(self._saved_splitter_sizes)
+            else:
+                self._apply_default_split()
 
     def _on_section_toggled(self, key: str, expanded: bool) -> None:
         if expanded:

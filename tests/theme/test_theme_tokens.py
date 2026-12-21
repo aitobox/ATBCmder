@@ -20,9 +20,14 @@ def test_fallback_tokens_meet_spec_contrast(dark: bool, high_contrast: bool) -> 
     tokens = module.resolve_tokens(module.AppearanceState(dark=dark, high_contrast=high_contrast))
     assert module.contrast_ratio(tokens.text, tokens.surface) >= 4.5
     assert module.contrast_ratio(tokens.secondary, tokens.surface) >= 4.5
+    assert module.contrast_ratio(tokens.text, tokens.sidebar) >= (7 if high_contrast else 4.5)
+    assert module.contrast_ratio(tokens.secondary, tokens.sidebar) >= (7 if high_contrast else 4.5)
     assert module.contrast_ratio(tokens.selection_text, tokens.selection) >= 4.5
     assert module.contrast_ratio(tokens.focus, tokens.surface) >= 3
-    if not high_contrast:
+    if high_contrast:
+        assert tokens.hairline == tokens.border
+    else:
+        assert tokens.hairline != tokens.border
         assert tokens.selection.upper() == ("#006BD6" if dark else "#0062CC")
 
 

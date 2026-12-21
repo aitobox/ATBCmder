@@ -64,7 +64,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
     c = s / 2.0
 
     if name in ("up", "arrow_up", "chevron_up"):
-        pen.setWidthF(max(2.0, s * 0.10))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         path = QPainterPath()
         path.moveTo(s * 0.16, s * 0.62)
@@ -73,7 +73,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawPath(path)
 
     elif name == "home":
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         # Roof
@@ -90,12 +90,12 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawRoundedRect(door, 1.0, 1.0)
 
     elif name in ("root", "slash"):
-        pen.setWidthF(max(2.2, s * 0.11))
+        pen.setWidthF(max(1.6, s * 0.075))
         painter.setPen(pen)
         painter.drawLine(QPointF(s * 0.72, s * 0.16), QPointF(s * 0.28, s * 0.84))
 
     elif name in ("star", "hotlist", "bookmark"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         path = QPainterPath()
@@ -118,7 +118,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawPath(path)
 
     elif name in ("history", "clock"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         r = s * 0.38
@@ -128,13 +128,13 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawLine(QPointF(c, c), QPointF(s * 0.72, c))
 
     elif name in ("equal", "sync"):
-        pen.setWidthF(max(2.2, s * 0.11))
+        pen.setWidthF(max(1.6, s * 0.075))
         painter.setPen(pen)
         painter.drawLine(QPointF(s * 0.18, s * 0.38), QPointF(s * 0.82, s * 0.38))
         painter.drawLine(QPointF(s * 0.18, s * 0.62), QPointF(s * 0.82, s * 0.62))
 
     elif name in ("search", "magnifier"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         mr = s * 0.26
@@ -250,7 +250,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawRect(QRectF(s * 0.30, s * 0.56, s * 0.40, s * 0.28))
 
     elif name in ("folder", "dir"):
-        pen.setWidthF(max(1.6, s * 0.08))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         path = QPainterPath()
@@ -264,7 +264,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawPath(path)
 
     elif name in ("lock", "padlock"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         # Shackle (top loop)
@@ -283,7 +283,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawLine(QPointF(c, s * 0.62), QPointF(c, s * 0.74))
 
     elif name in ("edit_path", "pencil"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         # Angled pencil body + nib pointing down-left, plus short path baseline
@@ -299,7 +299,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawLine(QPointF(s * 0.48, s * 0.84), QPointF(s * 0.86, s * 0.84))
 
     elif name == "empty_box":
-        pen.setWidthF(max(1.6, s * 0.075))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         path = QPainterPath()
@@ -310,6 +310,129 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         path.closeSubpath()
         painter.drawPath(path)
         painter.drawLine(QPointF(s * 0.10, s * 0.34), QPointF(s * 0.90, s * 0.34))
+
+    elif name == "desktop":
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(QRectF(s * 0.12, s * 0.18, s * 0.76, s * 0.50), 2.0, 2.0)
+        painter.drawLine(QPointF(c, s * 0.68), QPointF(c, s * 0.84))
+        painter.drawLine(QPointF(s * 0.32, s * 0.84), QPointF(s * 0.68, s * 0.84))
+
+    elif name == "downloads":
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawLine(QPointF(c, s * 0.16), QPointF(c, s * 0.66))
+        arrow = QPainterPath()
+        arrow.moveTo(s * 0.30, s * 0.48)
+        arrow.lineTo(c, s * 0.68)
+        arrow.lineTo(s * 0.70, s * 0.48)
+        painter.drawPath(arrow)
+        tray = QPainterPath()
+        tray.moveTo(s * 0.16, s * 0.68)
+        tray.lineTo(s * 0.16, s * 0.84)
+        tray.lineTo(s * 0.84, s * 0.84)
+        tray.lineTo(s * 0.84, s * 0.68)
+        painter.drawPath(tray)
+
+    elif name == "applications":
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        tile = s * 0.30
+        painter.drawRoundedRect(QRectF(s * 0.14, s * 0.14, tile, tile), 2.0, 2.0)
+        painter.drawRoundedRect(QRectF(s * 0.56, s * 0.14, tile, tile), 2.0, 2.0)
+        painter.drawRoundedRect(QRectF(s * 0.14, s * 0.56, tile, tile), 2.0, 2.0)
+        painter.drawRoundedRect(QRectF(s * 0.56, s * 0.56, tile, tile), 2.0, 2.0)
+
+    elif name == "pictures":
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(QRectF(s * 0.14, s * 0.20, s * 0.72, s * 0.60), 2.0, 2.0)
+        painter.drawEllipse(QPointF(s * 0.34, s * 0.38), s * 0.065, s * 0.065)
+        mountain = QPainterPath()
+        mountain.moveTo(s * 0.16, s * 0.72)
+        mountain.lineTo(s * 0.42, s * 0.48)
+        mountain.lineTo(s * 0.58, s * 0.62)
+        mountain.lineTo(s * 0.72, s * 0.48)
+        mountain.lineTo(s * 0.84, s * 0.64)
+        painter.drawPath(mountain)
+
+    elif name == "music":
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        beam = QPainterPath()
+        beam.moveTo(s * 0.38, s * 0.72)
+        beam.lineTo(s * 0.38, s * 0.24)
+        beam.lineTo(s * 0.78, s * 0.16)
+        beam.lineTo(s * 0.78, s * 0.64)
+        painter.drawPath(beam)
+        painter.drawEllipse(QPointF(s * 0.28, s * 0.74), s * 0.10, s * 0.08)
+        painter.drawEllipse(QPointF(s * 0.68, s * 0.66), s * 0.10, s * 0.08)
+
+    elif name in ("movies", "videos"):
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(QRectF(s * 0.12, s * 0.22, s * 0.76, s * 0.56), 2.2, 2.2)
+        play = QPainterPath()
+        play.moveTo(s * 0.42, s * 0.36)
+        play.lineTo(s * 0.64, c)
+        play.lineTo(s * 0.42, s * 0.64)
+        play.closeSubpath()
+        painter.drawPath(play)
+
+    elif name == "cloud":
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        cloud = QPainterPath()
+        cloud.moveTo(s * 0.26, s * 0.74)
+        cloud.cubicTo(s * 0.10, s * 0.74, s * 0.08, s * 0.48, s * 0.26, s * 0.44)
+        cloud.cubicTo(s * 0.28, s * 0.24, s * 0.56, s * 0.18, s * 0.68, s * 0.36)
+        cloud.cubicTo(s * 0.88, s * 0.36, s * 0.92, s * 0.74, s * 0.74, s * 0.74)
+        cloud.closeSubpath()
+        painter.drawPath(cloud)
+
+    elif name in ("computer", "mac"):
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(QRectF(s * 0.18, s * 0.20, s * 0.64, s * 0.46), 2.0, 2.0)
+        painter.drawLine(QPointF(s * 0.10, s * 0.76), QPointF(s * 0.90, s * 0.76))
+
+    elif name in ("drive", "external_drive"):
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(QRectF(s * 0.14, s * 0.28, s * 0.72, s * 0.46), 2.4, 2.4)
+        painter.drawLine(QPointF(s * 0.16, s * 0.56), QPointF(s * 0.84, s * 0.56))
+        painter.setBrush(QBrush(icon_color))
+        painter.drawEllipse(QPointF(s * 0.70, s * 0.65), s * 0.035, s * 0.035)
+
+    elif name in ("network", "globe"):
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        r = s * 0.36
+        painter.drawEllipse(QPointF(c, c), r, r)
+        painter.drawEllipse(QPointF(c, c), s * 0.17, r)
+        painter.drawLine(QPointF(s * 0.14, c), QPointF(s * 0.86, c))
+
+    elif name == "eject":
+        pen.setWidthF(max(1.5, s * 0.068))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        tri = QPainterPath()
+        tri.moveTo(c, s * 0.18)
+        tri.lineTo(s * 0.80, s * 0.58)
+        tri.lineTo(s * 0.20, s * 0.58)
+        tri.closeSubpath()
+        painter.drawPath(tri)
+        painter.drawLine(QPointF(s * 0.20, s * 0.76), QPointF(s * 0.80, s * 0.76))
 
     else:
         # Fallback default square

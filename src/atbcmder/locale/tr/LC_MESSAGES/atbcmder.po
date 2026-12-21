@@ -19148,3 +19148,41 @@ msgstr "Kime:"
 msgctxt "media_track"
 msgid "Active"
 msgstr "Etkin"
+
+#: src/atbcmder/ui/sidebar_data.py:127
+#: src/atbcmder/ui/sidebar_data.py:140
+#: src/atbcmder/ui/sidebar_data.py:154
+msgid "Desktop"
+msgstr "Masaüstü"
+
+#: src/atbcmder/ui/sidebar_data.py:129
+#: src/atbcmder/ui/sidebar_data.py:142
+#: src/atbcmder/ui/sidebar_data.py:156
+msgid "Downloads"
+msgstr "İndirilenler"
+
+#: src/atbcmder/ui/sidebar_data.py:123
+msgid "Home"
+msgstr "Başlangıç"
+
+#: src/atbcmder/ui/sidebar_data.py:408
+msgid "Locations"
+msgstr "Konumlar"
+
+#: src/atbcmder/ui/sidebar_data.py:133
+msgid "Movies"
+msgstr "Filmler"
+
+#: src/atbcmder/ui/sidebar_data.py:132
+#: src/atbcmder/ui/sidebar_data.py:144
+msgid "Music"
+msgstr "Müzik"
+
+#: src/atbcmder/ui/sidebar_data.py:131
+#: src/atbcmder/ui/sidebar_data.py:143
+msgid "Pictures"
+msgstr "Resimler"
+
+#: src/atbcmder/ui/sidebar_data.py:145
+msgid "Videos"
+msgstr "Videolar"

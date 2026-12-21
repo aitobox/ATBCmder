@@ -304,6 +304,56 @@ def activate_app() -> None:
         logging.getLogger(__name__).warning("Failed to activate macOS app: %s", e)
 
 
+def apply_macos_titlebar_style(
+    window: object,
+    *,
+    unified: bool,
+    background_hex: str | None = None,
+) -> bool:
+    """Blend the macOS title bar with the main toolbar for a Finder-style header.
+
+    Removes the system hairline separator between the title bar and toolbar and
+    tints the NSWindow background to match ``background_hex`` while keeping the
+    native title text and folder proxy icon intact. Safely returns ``False`` on
+    non-macOS platforms, headless/test runs, or when PyObjC is unavailable.
+    """
+    if sys.platform != "darwin" or _is_headless_or_testing():
+        return False
+    try:
+        import AppKit
+        import objc
+
+        win_id = int(window.winId())  # type: ignore[attr-defined]
+        if not win_id:
+            return False
+        ns_view = objc.objc_object(c_void_p=win_id)
+        ns_window = ns_view.window() if ns_view is not None else None
+        if ns_window is None:
+            return False
+
+        if ns_window.respondsToSelector_("setTitlebarSeparatorStyle:"):
+            # NSTitlebarSeparatorStyleNone = 1, NSTitlebarSeparatorStyleAutomatic = 0
+            ns_window.setTitlebarSeparatorStyle_(1 if unified else 0)
+
+        if ns_window.respondsToSelector_("setBackgroundColor:"):
+            if unified and background_hex and len(background_hex) == 7 and background_hex.startswith("#"):
+                r = int(background_hex[1:3], 16) / 255.0
+                g = int(background_hex[3:5], 16) / 255.0
+                b = int(background_hex[5:7], 16) / 255.0
+                color = AppKit.NSColor.colorWithSRGBRed_green_blue_alpha_(r, g, b, 1.0)
+                ns_window.setBackgroundColor_(color)
+                if ns_window.respondsToSelector_("setTitlebarAppearsTransparent:"):
+                    ns_window.setTitlebarAppearsTransparent_(True)
+            elif not unified:
+                if ns_window.respondsToSelector_("setTitlebarAppearsTransparent:"):
+                    ns_window.setTitlebarAppearsTransparent_(False)
+                ns_window.setBackgroundColor_(AppKit.NSColor.windowBackgroundColor())
+        return True
+    except Exception as exc:
+        logger.debug("macOS titlebar style unavailable: %s", exc)
+        return False
+
+
 def relaunch_app() -> None:
     """Relaunch the ATBCmder application and terminate the current process."""
     import subprocess

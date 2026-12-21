@@ -174,9 +174,14 @@ class ATBTabBar(QTabBar):
             return
         painter = QPainter(self)
         try:
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(QColor(tm.tokens().accent))
-            painter.drawRect(QRect(rect.left() + 4, rect.bottom() - 1, max(0, rect.width() - 8), 2))
+            painter.drawRoundedRect(
+                QRect(rect.left() + 6, rect.bottom() - 1, max(0, rect.width() - 12), 2),
+                1.0,
+                1.0,
+            )
         finally:
             painter.end()
 

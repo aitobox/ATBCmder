@@ -226,7 +226,7 @@ def test_mac_file_item_delegate_paints_directly_without_qstyle_draw_control(qtbo
         assert img_name.pixelColor(230, 14).name().upper() == tokens.file_current
         # Mark checkmark badge drawn inside reserved left slot [5..17]
         assert any(
-            img_name.pixelColor(x, y).name().upper() == tokens.file_current_text
+            img_name.pixelColor(x, y).name().upper() == tokens.accent
             for x in range(5, 18) for y in range(6, 22)
         )
 

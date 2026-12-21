@@ -19140,3 +19140,41 @@ msgstr "Кому:"
 msgctxt "media_track"
 msgid "Active"
 msgstr "Активно"
+
+#: src/atbcmder/ui/sidebar_data.py:127
+#: src/atbcmder/ui/sidebar_data.py:140
+#: src/atbcmder/ui/sidebar_data.py:154
+msgid "Desktop"
+msgstr "Робочий стіл"
+
+#: src/atbcmder/ui/sidebar_data.py:129
+#: src/atbcmder/ui/sidebar_data.py:142
+#: src/atbcmder/ui/sidebar_data.py:156
+msgid "Downloads"
+msgstr "Завантаження"
+
+#: src/atbcmder/ui/sidebar_data.py:123
+msgid "Home"
+msgstr "Домівка"
+
+#: src/atbcmder/ui/sidebar_data.py:408
+msgid "Locations"
+msgstr "Місця"
+
+#: src/atbcmder/ui/sidebar_data.py:133
+msgid "Movies"
+msgstr "Фільми"
+
+#: src/atbcmder/ui/sidebar_data.py:132
+#: src/atbcmder/ui/sidebar_data.py:144
+msgid "Music"
+msgstr "Музика"
+
+#: src/atbcmder/ui/sidebar_data.py:131
+#: src/atbcmder/ui/sidebar_data.py:143
+msgid "Pictures"
+msgstr "Зображення"
+
+#: src/atbcmder/ui/sidebar_data.py:145
+msgid "Videos"
+msgstr "Відео"

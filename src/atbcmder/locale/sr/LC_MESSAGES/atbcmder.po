@@ -19146,3 +19146,41 @@ msgstr "За:"
 msgctxt "media_track"
 msgid "Active"
 msgstr "Активно"
+
+#: src/atbcmder/ui/sidebar_data.py:127
+#: src/atbcmder/ui/sidebar_data.py:140
+#: src/atbcmder/ui/sidebar_data.py:154
+msgid "Desktop"
+msgstr "Радна површина"
+
+#: src/atbcmder/ui/sidebar_data.py:129
+#: src/atbcmder/ui/sidebar_data.py:142
+#: src/atbcmder/ui/sidebar_data.py:156
+msgid "Downloads"
+msgstr "Преузимања"
+
+#: src/atbcmder/ui/sidebar_data.py:123
+msgid "Home"
+msgstr "Почетна"
+
+#: src/atbcmder/ui/sidebar_data.py:408
+msgid "Locations"
+msgstr "Локације"
+
+#: src/atbcmder/ui/sidebar_data.py:133
+msgid "Movies"
+msgstr "Филмови"
+
+#: src/atbcmder/ui/sidebar_data.py:132
+#: src/atbcmder/ui/sidebar_data.py:144
+msgid "Music"
+msgstr "Музика"
+
+#: src/atbcmder/ui/sidebar_data.py:131
+#: src/atbcmder/ui/sidebar_data.py:143
+msgid "Pictures"
+msgstr "Слике"
+
+#: src/atbcmder/ui/sidebar_data.py:145
+msgid "Videos"
+msgstr "Видео снимци"

@@ -42,8 +42,10 @@ def resolve_row_style(tokens: ThemeTokens, state: RowState) -> RowStyle:
     if state.drop_target:
         outline, outline_width = ensure_contrast(tokens.focus, background, 3), 2
     elif state.current and state.focused and state.active_window:
-        # A 2 px outline marks the active panel's cursor row without relying on colour alone.
-        outline, outline_width = ensure_contrast(tokens.focus, background, 3), 2
+        # Refined 1 px capsule rim in normal mode; 2 px in Increase Contrast.
+        high_contrast = tokens.hairline == tokens.border
+        outline = ensure_contrast(tokens.focus, background, 3)
+        outline_width = 2 if high_contrast else 1
     elif state.hovered and (state.current or state.marked):
         outline = ensure_contrast(tokens.border, background, 3)
     return RowStyle(background, ensure_contrast(foreground, background), outline, state.marked, outline_width)

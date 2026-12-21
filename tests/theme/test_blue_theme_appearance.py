@@ -49,10 +49,11 @@ def _pixel(image: QImage, x: int, y: int) -> QColor:
 
 @pytest.mark.parametrize("dark", [False, True])
 @pytest.mark.parametrize("font_size", [14, 28])
+@pytest.mark.parametrize("high_contrast", [False, True])
 def test_fkey_surface_and_outline_are_visible(qapp, qtbot, monkeypatch, fake_appearance_provider,
-                                             dark: bool, font_size: int) -> None:
+                                             dark: bool, font_size: int, high_contrast: bool) -> None:
     Config().set("ui", "font_size", font_size)
-    fake_appearance_provider.current = AppearanceState(dark=dark)
+    fake_appearance_provider.current = AppearanceState(dark=dark, high_contrast=high_contrast)
     manager = ThemeManager(appearance_provider=fake_appearance_provider)
     monkeypatch.setattr(ThemeManager, "_instance", manager)
     manager.apply("stylish")
@@ -72,8 +73,13 @@ def test_fkey_surface_and_outline_are_visible(qapp, qtbot, monkeypatch, fake_app
     surface = _pixel(image, 140, 5)
     outline = _pixel(image, 140, 0)
     assert surface != frame
-    assert contrast_ratio(outline.name(), surface.name()) >= 3
-    assert contrast_ratio(outline.name(), frame.name()) >= 3
+    if high_contrast:
+        assert contrast_ratio(outline.name(), surface.name()) >= 4.5
+        assert contrast_ratio(outline.name(), frame.name()) >= 4.5
+    else:
+        assert outline.name().upper() == manager.tokens().hairline
+        assert outline != surface
+        assert outline != frame
 
 
 def test_classic_tokens_keep_their_neutral_palette(qapp, fake_appearance_provider) -> None:

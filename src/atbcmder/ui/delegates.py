@@ -6,7 +6,7 @@ import re
 import sys
 import weakref
 
-from PySide6.QtCore import QAbstractProxyModel, QEvent, QModelIndex, QRect, QSize, Qt
+from PySide6.QtCore import QAbstractProxyModel, QEvent, QModelIndex, QRect, QRectF, QSize, Qt
 from PySide6.QtGui import (
     QBrush,
     QColor,
@@ -14,6 +14,7 @@ from PySide6.QtGui import (
     QFontDatabase,
     QIcon,
     QPainter,
+    QPainterPath,
     QPalette,
     QPen,
     QPixmap,
@@ -435,6 +436,49 @@ def _get_monospace_families() -> list[str]:
     return _MONO_FAMILIES
 
 
+def _capsule_path(
+    rect: QRectF,
+    radius: float,
+    round_left: bool,
+    round_right: bool,
+    *,
+    close: bool,
+) -> QPainterPath:
+    """Build a horizontal capsule segment path rounding only the outer row edges."""
+    path = QPainterPath()
+    x0, y0, x1, y1 = rect.left(), rect.top(), rect.right(), rect.bottom()
+    r = max(0.0, min(radius, (y1 - y0) / 2.0, (x1 - x0) / 2.0))
+    d = r * 2.0
+    if round_left and round_right:
+        path.addRoundedRect(rect, r, r)
+    elif round_left:
+        path.moveTo(x1, y0)
+        path.lineTo(x0 + r, y0)
+        path.arcTo(QRectF(x0, y0, d, d), 90.0, 90.0)
+        path.lineTo(x0, y1 - r)
+        path.arcTo(QRectF(x0, y1 - d, d, d), 180.0, 90.0)
+        path.lineTo(x1, y1)
+        if close:
+            path.closeSubpath()
+    elif round_right:
+        path.moveTo(x0, y0)
+        path.lineTo(x1 - r, y0)
+        path.arcTo(QRectF(x1 - d, y0, d, d), 90.0, -90.0)
+        path.lineTo(x1, y1 - r)
+        path.arcTo(QRectF(x1 - d, y1 - d, d, d), 0.0, -90.0)
+        path.lineTo(x0, y1)
+        if close:
+            path.closeSubpath()
+    elif close:
+        path.addRect(rect)
+    else:
+        path.moveTo(x0, y0)
+        path.lineTo(x1, y0)
+        path.moveTo(x0, y1)
+        path.lineTo(x1, y1)
+    return path
+
+
 class MacFileItemDelegate(RenameDelegate):
     """Draw each semantic state and cell content directly with QPainter."""
 
@@ -463,25 +507,57 @@ class MacFileItemDelegate(RenameDelegate):
         tm = ThemeManager._instance
         if tm is None:
             tm = ThemeManager.instance()
-        row = resolve_row_style(tm.tokens(), state)
+        tokens = tm.tokens()
+        row = resolve_row_style(tokens, state)
 
         cell_rect = option.rect
         col = index.column()
         bg_color = _qcolor(row.background)
         fg_color = _qcolor(row.foreground)
+        surface_color = _qcolor(tokens.surface)
+        has_tint = row.background != tokens.surface
 
         painter.save()
-        painter.fillRect(cell_rect, bg_color)
-        if row.outline:
-            painter.setPen(QPen(_qcolor(row.outline), row.outline_width))
-            outline_rect = cell_rect.adjusted(0, 1, 0, -1)
-            painter.drawLine(outline_rect.topLeft(), outline_rect.topRight())
-            painter.drawLine(outline_rect.bottomLeft(), outline_rect.bottomRight())
+        if has_tint or row.outline:
+            painter.fillRect(cell_rect, surface_color)
             first_col, last_col = _visible_edge_columns(option.widget, index.model())
-            if col == first_col:
-                painter.drawLine(outline_rect.topLeft(), outline_rect.bottomLeft())
-            if col == last_col:
-                painter.drawLine(outline_rect.topRight(), outline_rect.bottomRight())
+            round_left = col == first_col
+            round_right = col == last_col
+            left = float(cell_rect.left() + (MacFileItemDelegate.INSET_MARGIN_X if round_left else 0))
+            right = float(cell_rect.right() + 1 - (MacFileItemDelegate.INSET_MARGIN_X if round_right else 0))
+            top = float(cell_rect.top() + 1)
+            bottom = float(cell_rect.bottom())
+            capsule_rect = QRectF(left, top, max(0.0, right - left), max(0.0, bottom - top))
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, round_left or round_right)
+            if has_tint:
+                fill_path = _capsule_path(
+                    capsule_rect, float(MacFileItemDelegate.CORNER_RADIUS), round_left, round_right, close=True
+                )
+                painter.fillPath(fill_path, bg_color)
+            if row.outline:
+                pen_w = float(row.outline_width)
+                half = pen_w / 2.0
+                stroke_rect = capsule_rect.adjusted(
+                    half if round_left else 0.0,
+                    half,
+                    -half if round_right else 0.0,
+                    -half,
+                )
+                stroke_path = _capsule_path(
+                    stroke_rect,
+                    max(0.0, float(MacFileItemDelegate.CORNER_RADIUS) - half),
+                    round_left,
+                    round_right,
+                    close=(round_left and round_right),
+                )
+                pen = QPen(_qcolor(row.outline), pen_w)
+                pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+                painter.setPen(pen)
+                painter.setBrush(Qt.BrushStyle.NoBrush)
+                painter.drawPath(stroke_path)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+        else:
+            painter.fillRect(cell_rect, bg_color)
 
         # ColorTagDelegate calls MacFileItemDelegate.paint with empty text to share row chrome.
         if isinstance(self, ColorTagDelegate):
@@ -495,12 +571,22 @@ class MacFileItemDelegate(RenameDelegate):
             badge_y = content_rect.center().y() - 6
             content_rect.adjust(MacFileItemDelegate.MARK_SLOT_WIDTH, 0, 0, 0)
             if row.show_mark:
-                painter.setBrush(fg_color)
+                badge_fill = _qcolor(tokens.accent)
+                badge_check = _qcolor(tokens.selection_text)
+                painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+                painter.setBrush(badge_fill)
                 painter.setPen(Qt.PenStyle.NoPen)
-                painter.drawRoundedRect(QRect(badge_x, badge_y, 12, 12), 2, 2)
-                painter.setPen(QPen(bg_color, 1.6))
-                painter.drawLine(badge_x + 2, badge_y + 6, badge_x + 5, badge_y + 9)
-                painter.drawLine(badge_x + 5, badge_y + 9, badge_x + 10, badge_y + 3)
+                painter.drawRoundedRect(QRectF(badge_x, badge_y, 12, 12), 3.5, 3.5)
+                check_pen = QPen(badge_check, 1.5)
+                check_pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+                check_pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+                painter.setPen(check_pen)
+                check_path = QPainterPath()
+                check_path.moveTo(badge_x + 3.0, badge_y + 6.2)
+                check_path.lineTo(badge_x + 5.2, badge_y + 8.5)
+                check_path.lineTo(badge_x + 9.2, badge_y + 3.8)
+                painter.drawPath(check_path)
+                painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
 
         src_model = source.model()
         icon: QIcon | None = None
@@ -563,8 +649,11 @@ class MacFileItemDelegate(RenameDelegate):
             text_right = content_rect.right() - _ITEM_PAD_X
             text_w = text_right - text_left + 1
             if text_w > 0:
+                text_color = fg_color
+                if col != _COL_NAME and not state.current and not state.marked:
+                    text_color = _qcolor(tokens.secondary)
                 painter.setFont(font)
-                painter.setPen(fg_color)
+                painter.setPen(text_color)
                 if col == _COL_NAME and elide_mode == Qt.TextElideMode.ElideRight:
                     # Keep the extension and the end of long names visible (#450).
                     elide_mode = Qt.TextElideMode.ElideMiddle

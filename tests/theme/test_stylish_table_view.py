@@ -126,3 +126,48 @@ def test_get_monospace_families_no_missing_fonts():
         assert family in system_families
 
 
+def test_mac_file_item_delegate_capsule_and_metadata_hierarchy(qtbot):
+    from PySide6.QtGui import QImage, QPainter, QStandardItem, QStandardItemModel
+    from PySide6.QtWidgets import QStyle, QStyleOptionViewItem
+
+    tm = ThemeManager.instance()
+    tm.apply("stylish", "light")
+    tokens = tm.tokens()
+
+    model = QStandardItemModel(1, 4)
+    model.setItem(0, 0, QStandardItem("Document.pdf"))
+    model.setItem(0, 2, QStandardItem("1.2 MB"))
+    delegate = MacFileItemDelegate()
+
+    def paint_cell(col: int, state) -> QImage:
+        img = QImage(200, 32, QImage.Format.Format_ARGB32)
+        img.fill(Qt.GlobalColor.white)
+        painter = QPainter(img)
+        opt = QStyleOptionViewItem()
+        opt.rect = QRect(0, 0, 200, 32)
+        opt.state = state
+        delegate.paint(painter, opt, model.index(0, col))
+        painter.end()
+        return img
+
+    # Normal metadata column uses secondary text, name uses primary text.
+    name_img = paint_cell(0, QStyle.StateFlag.State_None)
+    size_img = paint_cell(2, QStyle.StateFlag.State_None)
+    assert any(
+        name_img.pixelColor(x, y).name().upper() == tokens.text
+        for x in range(20, 120) for y in range(6, 26)
+    )
+    assert any(
+        size_img.pixelColor(x, y).name().upper() == tokens.secondary
+        for x in range(100, 196) for y in range(6, 26)
+    )
+
+    # Single-column selected capsule keeps outer corner pixels on tokens.surface.
+    sel_img = paint_cell(0, QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_HasFocus)
+    assert sel_img.pixelColor(0, 0).name().upper() == tokens.surface
+    assert sel_img.pixelColor(0, 16).name().upper() == tokens.surface
+    assert sel_img.pixelColor(180, 16).name().upper() == tokens.file_current
+
+    tm.apply("classic")
+
+

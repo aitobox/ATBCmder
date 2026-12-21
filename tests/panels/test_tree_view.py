@@ -71,16 +71,51 @@ def test_tree_view_on_clicked_invalid_index(qtbot, tmp_path):
 
 def test_tree_view_ui_configuration(qtbot, tmp_path):
     from PySide6.QtWidgets import QAbstractItemView, QHeaderView
-    view = DirTreeView(root_path=str(tmp_path))
-    qtbot.addWidget(view)
+    from atbcmder.core.theme_manager import ThemeManager
 
-    assert view.isSortingEnabled()
-    assert view.selectionBehavior() == QAbstractItemView.SelectionBehavior.SelectRows
-    assert view.uniformRowHeights()
-    assert not view.isHeaderHidden()
-    assert view.header().sectionsClickable()
-    assert not view.header().stretchLastSection()
-    assert view.header().sectionResizeMode(0) == QHeaderView.ResizeMode.Stretch
+    tm = ThemeManager.instance()
+    prev_theme = tm.get_theme()
+    try:
+        tm.apply("stylish")
+        view = DirTreeView(root_path=str(tmp_path))
+        qtbot.addWidget(view)
+
+        assert view.objectName() == "DirTreeSidebar"
+        assert view.isSortingEnabled()
+        assert view.selectionBehavior() == QAbstractItemView.SelectionBehavior.SelectRows
+        assert view.uniformRowHeights()
+        assert view.isHeaderHidden()
+        assert view.header().sectionsClickable()
+        assert not view.header().stretchLastSection()
+        assert view.header().sectionResizeMode(0) == QHeaderView.ResizeMode.Stretch
+
+        tm.apply("classic")
+        assert not view.isHeaderHidden()
+    finally:
+        tm.apply(prev_theme)
+
+
+def test_tree_view_sidebar_paints_in_light_and_dark_stylish(qtbot, tmp_path):
+    from atbcmder.core.theme_manager import ThemeManager
+
+    (tmp_path / "folder_a").mkdir()
+    tm = ThemeManager.instance()
+    prev_theme = tm.get_theme()
+    try:
+        view = DirTreeView(root_path=str(tmp_path))
+        qtbot.addWidget(view)
+        view.resize(240, 200)
+        view.show()
+        qtbot.waitUntil(lambda: view.model().rowCount(QModelIndex()) > 0, timeout=2000)
+
+        for appearance in ("light", "dark"):
+            tm.apply("stylish", appearance)
+            img = view.grab().toImage()
+            assert not img.isNull()
+            assert img.width() > 0 and img.height() > 0
+            assert view.isHeaderHidden()
+    finally:
+        tm.apply(prev_theme)
 
 def test_tree_view_column_widths(qtbot, tmp_path):
     view = DirTreeView(root_path=str(tmp_path))

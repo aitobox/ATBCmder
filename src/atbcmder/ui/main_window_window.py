@@ -25,9 +25,24 @@ logger = logging.getLogger("atbcmder.ui.main_window")
 class WindowStateMixin:
     """Window state: appearance, global-hotkey status, update checks, tray and geometry. Mixed into ``MainWindow``."""
 
+    def _apply_native_titlebar_style(self, theme: str | None = None) -> None:
+        if sys.platform != "darwin":
+            return
+        from ..core.theme_manager import ThemeManager
+        from ..platform.macos import apply_macos_titlebar_style
+
+        tm = ThemeManager.instance()
+        current_theme = theme or tm.get_theme()
+        apply_macos_titlebar_style(
+            self,
+            unified=(current_theme == "stylish"),
+            background_hex=tm.tokens().window,
+        )
+
     def _on_appearance_changed(self, theme: str) -> None:
         if not getattr(self, "_init_complete", False):
             return
+        self._apply_native_titlebar_style(theme)
         self.apply_toolbar_appearance()
         self.apply_middle_toolbar_appearance()
         self._update_license_badge(self._license_svc.check())

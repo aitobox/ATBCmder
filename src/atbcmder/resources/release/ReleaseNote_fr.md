@@ -1,7 +1,14 @@
-CurrentVersion: 3.6.0
+CurrentVersion: 3.7.0
 
 Release Note:
 ===========
+
+## 3.7.0 (2026-12-21)
+
+- Refonte visuelle et ergonomique Apple HIG : Hiérarchie visuelle, proportions des contrôles, rythme d'espacement et surfaces repensés selon les Apple Human Interface Guidelines tout en préservant l'agencement familier de la barre de menus (Epic #447, #459)
+- Finitions Transmit & Finder et barre latérale Finder multiplateforme : Soin visuel inspiré de Transmit et du Finder accompagné d'une nouvelle barre latérale Finder multiplateforme (Fixes #460) ; taille par défaut des icônes de la barre supérieure réduite à 28px et synchronisation du titre de fenêtre avec le panneau actif et le dossier courant
+- Désambiguïsation des menus et correctifs i18n : Levée d'ambiguïtés contextuelles telles que `Fichier -> Afficher` (`File -> View`), affinage des traductions de menus et dialogues, et réparation de la corruption d'offsets UTF-8 dans `glossary_data.py`
+- Fiabilité des tests sur Mac Intel : Résolution des cinq échecs de tests sur Mac Intel (`x86_64`) relevés lors de l'exécution 3.6.0 (Fixes #446)
 
 ## 3.6.0 (2026-12-18)
 

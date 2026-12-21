@@ -1,7 +1,14 @@
-CurrentVersion: 3.6.0
+CurrentVersion: 3.7.0
 
 Release Note:
 ===========
+
+## 3.7.0 (2026-12-21)
+
+- Apple HIG Visuelles & Interaktions-Redesign: Visuelle Hierarchie, Steuerelement-Proportionen, Abstands-Rhythmus und Oberflächen-Styling gemäß den Apple Human Interface Guidelines grundlegend neu gestaltet, bei Beibehaltung des vertrauten Menüleisten-Layouts (Epic #447, #459)
+- Transmit- & Finder-Feinschliff mit plattformübergreifender Finder-Seitenleiste: Verfeinerte Optik nach dem Vorbild von Transmit und Finder sowie neue plattformübergreifende Finder-Seitenleiste eingeführt (Fixes #460); Standard-Icongröße der oberen Symbolleiste auf kompakte 28px reduziert und Fenstertitel mit aktiver Panelseite sowie aktuellem Ordner synchronisiert
+- Menü-Disambiguierung & Glossar-i18n-Fixes: Kontextmehrdeutigkeiten wie `Datei -> Ansicht` (`File -> View`) aufgelöst, Menü- und Dialogübersetzungen verfeinert und UTF-8-Byte-Offset-Beschädigungen in `glossary_data.py` behoben
+- Intel-Mac-Testzuverlässigkeit: Alle fünf beim 3.6.0-Lauf auf Intel-Macs (`x86_64`) aufgetretenen Testfehler behoben (Fixes #446)
 
 ## 3.6.0 (2026-12-18)
 

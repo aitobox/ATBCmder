@@ -1,7 +1,14 @@
-CurrentVersion: 3.6.0
+CurrentVersion: 3.7.0
 
 Release Note:
 ===========
+
+## 3.7.0 (2026-12-21)
+
+- Apple HIG Visual & Interaction Redesign: Reimagined visual hierarchy, control proportions, spacing rhythm, and surface styling following Apple Human Interface Guidelines (Epic #447, #459) while preserving the familiar menu bar layout
+- Transmit & Finder Polish with Cross-Platform Finder Sidebar: Introduced refined Transmit- and Finder-inspired visual polish alongside a new cross-platform Finder sidebar (Fixes #460); reduced default top toolbar icon size to a crisp 28px and synced the window title with the active panel side and current folder
+- Menu Disambiguation & Glossary i18n Fixes: Disambiguated `File -> View` and polished menu and dialog translations across catalogs; repaired UTF-8 byte-offset corruption in `glossary_data.py`
+- Intel Mac Test Reliability: Resolved all five Intel Mac (`x86_64`) test failures surfaced during the 3.6.0 run (Fixes #446)
 
 ## 3.6.0 (2026-12-18)
 

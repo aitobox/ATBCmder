@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atbcmder"
-version = "3.6.0"
+version = "3.7.0"
 description = "A modern, keyboard-native dual-panel file manager"
 readme = "README.md"
 license = { file = "LICENSE" }

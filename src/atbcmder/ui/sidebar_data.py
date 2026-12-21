@@ -86,7 +86,7 @@ def parse_xdg_user_dirs(home: str, config_path: str | None = None) -> dict[str, 
                 if norm == norm_home:
                     continue
                 result[key] = norm
-    except OSError as exc:
+    except OSError as exc:  # XDG user-dirs.dirs is optional; fall back to standard defaults.
         logger.debug("Failed to read XDG user dirs from %s: %s", config_path, exc)
     return result
 
@@ -305,7 +305,7 @@ def collect_locations_and_network(
                                 tooltip=vol_info.detail_name,
                             )
                         )
-            except OSError:
+            except OSError:  # /Volumes may be unreadable in sandboxed or restricted environments.
                 pass
     else:
         for p in partitions:

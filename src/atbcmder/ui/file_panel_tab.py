@@ -207,6 +207,7 @@ class FilePanelTab(QWidget):
             self.splitter.insertWidget(0, self._sidebar_panel)
             if self.tree_mode == "none":
                 self._sidebar_panel.hide()
+                self._sidebar_panel.tree_view.hide()
             else:
                 self._sidebar_panel.sync_to_path(self.model.current_path)
         return self._sidebar_panel
@@ -286,17 +287,24 @@ class FilePanelTab(QWidget):
                 self.view.setFocus()
             if self._sidebar_panel is not None:
                 self._sidebar_panel.hide()
+                self._sidebar_panel.tree_view.hide()
             elif self._tree_view is not None:
                 self._tree_view.hide()
         elif mode == "tree_only":
             sidebar = self._ensure_sidebar()
             sidebar.show()
+            sidebar.tree_view.setVisible(
+                sidebar._folders_header.is_expanded() or ThemeManager.instance().get_theme() != "stylish"
+            )
             if is_active:
                 sidebar.tree_view.setFocus()
             self.stacked.hide()
         elif mode == "split":
             sidebar = self._ensure_sidebar()
             sidebar.show()
+            sidebar.tree_view.setVisible(
+                sidebar._folders_header.is_expanded() or ThemeManager.instance().get_theme() != "stylish"
+            )
             self.stacked.show()
             if not self._sidebar_sized:
                 self._sidebar_sized = True

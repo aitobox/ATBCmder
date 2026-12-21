@@ -4,7 +4,7 @@ from __future__ import annotations
 import types
 
 import pytest
-from PySide6.QtCore import QMimeData, QPoint, Qt, QUrl
+from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QUrl
 from PySide6.QtGui import QDragEnterEvent, QDropEvent, QMouseEvent
 from PySide6.QtWidgets import QAbstractItemView
 
@@ -186,9 +186,11 @@ def test_finder_sidebar_widget_interactions_and_themes(qtbot, tmp_path):
 
         # Middle-click opens in new tab.
         with qtbot.waitSignal(sidebar.open_in_new_tab_requested, timeout=1000) as tab_sig:
+            pos = QPointF(target_row.rect().center())
             ev = QMouseEvent(
                 QMouseEvent.Type.MouseButtonRelease,
-                target_row.rect().center(),
+                pos,
+                pos,
                 Qt.MouseButton.MiddleButton,
                 Qt.MouseButton.NoButton,
                 Qt.KeyboardModifier.NoModifier,
@@ -198,9 +200,11 @@ def test_finder_sidebar_widget_interactions_and_themes(qtbot, tmp_path):
 
         # Clicking eject button emits eject_requested.
         with qtbot.waitSignal(sidebar.eject_requested, timeout=1000) as eject_sig:
+            pos = QPointF(usb_row._eject_rect().center())
             ev = QMouseEvent(
                 QMouseEvent.Type.MouseButtonRelease,
-                usb_row._eject_rect().center(),
+                pos,
+                pos,
                 Qt.MouseButton.LeftButton,
                 Qt.MouseButton.NoButton,
                 Qt.KeyboardModifier.NoModifier,

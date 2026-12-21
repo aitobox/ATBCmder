@@ -166,7 +166,7 @@ def test_mac_file_item_delegate_capsule_and_metadata_hierarchy(qtbot):
     sel_img = paint_cell(0, QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_HasFocus)
     assert sel_img.pixelColor(0, 0).name().upper() == tokens.surface
     assert sel_img.pixelColor(0, 16).name().upper() == tokens.surface
-    assert sel_img.pixelColor(100, 16).name().upper() == tokens.file_current
+    assert sel_img.pixelColor(180, 16).name().upper() == tokens.file_current
 
     tm.apply("classic")
 

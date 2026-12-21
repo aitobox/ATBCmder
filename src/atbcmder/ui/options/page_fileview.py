@@ -285,7 +285,7 @@ class FileViewPage(BaseOptionsPage):
             for row in range(self._columns_list.count()):
                 item = self._columns_list.item(row)
                 key = item.data(Qt.ItemDataRole.UserRole)
-                item.setText(f"{_DRAG_HANDLE}  {tr(_COLUMN_CAPTIONS[key])}")
+                item.setText(f"{_DRAG_HANDLE}  {tr(_COLUMN_CAPTIONS[key])}")  # i18n: dynamic
                 item.setToolTip(tr("Drag to reorder"))
         finally:
             self._columns_list.blockSignals(False)

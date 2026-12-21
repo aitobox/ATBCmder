@@ -33,14 +33,14 @@ from pathlib import Path
 
 from scripts.compile_mo import compile_po_to_mo
 from scripts.extract_strings import extract_into_pot
-from scripts.mine_translations import PoEntry, _decode_po_string, _wrap_row, parse_po
+from scripts.mine_translations import PoEntry, _decode_po_string, _wrap_row, entry_key, parse_po
 
 LOCALE_DIR = Path("src/atbcmder/locale")
 POT_PATH = LOCALE_DIR / "atbcmder.pot"
 
 # A quoted line whose closing quote is escaped by an odd run of backslashes.
 _SPLIT_ESCAPE_RE = re.compile(r'^".*(?<!\\)(?:\\\\)*\\"$')
-_STRING_LINE_RE = re.compile(r'^(msgid|msgstr) (".*")$')
+_STRING_LINE_RE = re.compile(r'^(msgctxt|msgid|msgstr) (".*")$')
 
 
 def repair_split_escapes(text: str) -> str:
@@ -90,9 +90,26 @@ _OBSOLETE = "#~ "
 
 
 def _block_msgid(lines: list[str], prefix: str = "") -> str | None:
-    """Return the decoded msgid of an entry block, or None if it has none."""
-    for i, line in enumerate(lines):
+    """Return the decoded key (``msgctxt\\x04msgid`` if contextual) of an entry block, or None."""
+    ctx: str | None = None
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith(prefix + "msgctxt "):
+            parts = [line[len(prefix) + len("msgctxt "):].strip()[1:-1]]
+            j = i + 1
+            while j < len(lines):
+                cont = lines[j]
+                body = cont[len(prefix):] if cont.startswith(prefix) else cont
+                if not body.startswith('"'):
+                    break
+                parts.append(body.strip()[1:-1])
+                j += 1
+            ctx = _decode_po_string(parts)
+            i = j
+            continue
         if not line.startswith(prefix + "msgid "):
+            i += 1
             continue
         parts = [line[len(prefix) + len("msgid "):].strip()[1:-1]]
         for cont in lines[i + 1:]:
@@ -100,7 +117,7 @@ def _block_msgid(lines: list[str], prefix: str = "") -> str | None:
             if not body.startswith('"'):
                 break
             parts.append(body.strip()[1:-1])
-        return _decode_po_string(parts)
+        return entry_key(ctx, _decode_po_string(parts))
     return None
 
 
@@ -174,14 +191,19 @@ def _singular_entries(lines: list[str]) -> dict[str, tuple[int, int, str]]:
         return parts, j
 
     while i < n:
-        if not lines[i].startswith("msgid "):
-            i += 1
+        ctx: str | None = None
+        if lines[i].startswith("msgctxt "):
+            ctx_parts, i = _collect(i, "msgctxt")
+            ctx = _decode_po_string(ctx_parts)
+        if i >= n or not lines[i].startswith("msgid "):
+            if ctx is None:
+                i += 1
             continue
         id_parts, i = _collect(i, "msgid")
         if i < n and lines[i].startswith("msgstr "):
             start = i
             str_parts, i = _collect(i, "msgstr")
-            found[_decode_po_string(id_parts)] = (start, i, _decode_po_string(str_parts))
+            found[entry_key(ctx, _decode_po_string(id_parts))] = (start, i, _decode_po_string(str_parts))
     return found
 
 
@@ -210,16 +232,18 @@ def add_missing_entries(
         changed += 1
 
     text = "\n".join(lines).rstrip("\n")
-    for msgid, entry in template.items():
-        if not msgid or msgid in present:
+    for key, entry in template.items():
+        if not key or key in present:
             continue
         block = [f"#: {loc}" for loc in entry.locations]
-        block.append(_wrap_row("msgid", msgid))
+        if entry.msgctxt is not None:
+            block.append(_wrap_row("msgctxt", entry.msgctxt))
+        block.append(_wrap_row("msgid", entry.msgid))
         if entry.msgid_plural is not None:
             block.append(_wrap_row("msgid_plural", entry.msgid_plural))
             block += ['msgstr[0] ""', 'msgstr[1] ""']
         else:
-            block.append(_wrap_row("msgstr", translations.get(msgid, "")))
+            block.append(_wrap_row("msgstr", translations.get(key, "")))
         text += "\n\n" + "\n".join(block)
         changed += 1
     return text + "\n", changed

@@ -19230,3 +19230,26 @@ msgstr "Pestanyes i barres d'eines"
 #: src/atbcmder/ui/options/options_dialog.py:76
 msgid "Viewing & Editing"
 msgstr "Visualització i edició"
+
+#: src/atbcmder/ui/main_window_navigation.py:244
+msgctxt "action"
+msgid "Share"
+msgstr "Comparteix"
+
+#: src/atbcmder/ui/main_window_menus.py:146
+#: src/atbcmder/ui/options/page_file_associations.py:147
+#: src/atbcmder/ui/options/page_file_associations.py:333
+msgctxt "action"
+msgid "View"
+msgstr "Mostra"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:589
+msgctxt "email_header"
+msgid "To:"
+msgstr "Per a:"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:234
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:249
+msgctxt "media_track"
+msgid "Active"
+msgstr "Actiu"

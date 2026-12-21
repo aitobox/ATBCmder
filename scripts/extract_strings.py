@@ -52,11 +52,16 @@ class StringEntry:
     msgid: str
     locations: list[tuple[str, int]] = field(default_factory=list)
     plural: str | None = None  # set only for ntr() entries
+    msgctxt: str | None = None  # set only for ptr() entries
 
     def add_location(self, path: str, line: int) -> None:
         loc = (path, line)
         if loc not in self.locations:
             self.locations.append(loc)
+
+
+def _entry_key(msgctxt: str | None, msgid: str) -> str:
+    return f"{msgctxt}\x04{msgid}" if msgctxt else msgid
 
 
 # ---------------------------------------------------------------------------
@@ -66,7 +71,7 @@ class StringEntry:
 # Function names that produce translations. We match by *simple name*,
 # regardless of import alias, since the codebase imports them as ``tr`` /
 # ``ntr`` from atbcmder.core.i18n.
-_TR_FUNCS = {"tr", "ntr", "safe_tr", "safe_ntr"}
+_TR_FUNCS = {"tr", "ptr", "ntr", "safe_tr", "safe_ntr"}
 
 # Class-level attribute names that hold user-visible English source strings
 # translated at display time via ``tr(cls.attr)`` (see the project convention
@@ -139,6 +144,26 @@ def _find_tr_calls(tree: ast.AST, filepath: str, sink: dict[str, StringEntry]) -
                     return
                 entry = sink.setdefault(
                     msgid, StringEntry(msgid=msgid)
+                )
+                entry.add_location(filepath, node.lineno)
+
+            elif name == "ptr":
+                if len(args) < 2:
+                    return
+                ctx = _string_literal(args[0])
+                msgid = _string_literal(args[1])
+                if ctx is None or msgid is None:
+                    if _has_dynamic_directive(node.lineno):
+                        return
+                    sys.stderr.write(
+                        f"{filepath}:{node.lineno}: warning: ptr() args not both "
+                        f"constant string literals; skipping (add "
+                        f"'# i18n: dynamic' to intentionally suppress)\n"
+                    )
+                    return
+                key = _entry_key(ctx, msgid)
+                entry = sink.setdefault(
+                    key, StringEntry(msgid=msgid, msgctxt=ctx)
                 )
                 entry.add_location(filepath, node.lineno)
 
@@ -403,8 +428,8 @@ def render_pot(entries: dict[str, StringEntry], project: str = "atbcmder",
     buf.write("\n".join(header_lines))
     buf.write("\n")
 
-    for msgid in sorted(entries.keys()):
-        entry = entries[msgid]
+    for key in sorted(entries.keys()):
+        entry = entries[key]
         # Location lines
         loc_lines = []
         # Make paths relative & readable: strip a leading ./ if present.
@@ -413,13 +438,16 @@ def render_pot(entries: dict[str, StringEntry], project: str = "atbcmder",
         buf.write("\n".join(loc_lines))
         buf.write("\n")
 
+        if entry.msgctxt is not None:
+            buf.write(_wrap_po_string("msgctxt", entry.msgctxt))
+            buf.write("\n")
         if entry.plural is None:
-            buf.write(_wrap_po_string("msgid", msgid))
+            buf.write(_wrap_po_string("msgid", entry.msgid))
             buf.write("\n")
             buf.write('msgstr ""')
             buf.write("\n")
         else:
-            buf.write(_wrap_po_string("msgid", msgid))
+            buf.write(_wrap_po_string("msgid", entry.msgid))
             buf.write("\n")
             buf.write(_wrap_po_string("msgid_plural", entry.plural))
             buf.write("\n")

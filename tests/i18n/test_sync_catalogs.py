@@ -120,3 +120,41 @@ def test_sync_catalog_drops_stale_entries_from_mo(tmp_path: Path) -> None:
         catalog = gettext.GNUTranslations(fh)
     assert catalog.gettext("Kept") == "Behalten"
     assert catalog.gettext("Gone %s long") == "Gone %s long"
+
+
+def test_sync_catalog_roundtrips_msgctxt_entries(tmp_path: Path) -> None:
+    import gettext
+
+    initial = (
+        'msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n\n'
+        '#: src/a.py:1\nmsgid "View"\nmsgstr "视图"\n\n'
+        '#: src/b.py:2\nmsgctxt "old"\nmsgid "Share"\nmsgstr "共享"\n'
+    )
+    template = {
+        "View": PoEntry(msgid="View", locations=["src/a.py:1"]),
+        "action\x04View": PoEntry(msgid="View", msgctxt="action", locations=["src/c.py:3"]),
+    }
+    obsoleted, marked = obsolete_stale_entries(initial, template)
+    assert marked == 1
+    assert '#~ msgctxt "old"\n#~ msgid "Share"\n#~ msgstr "共享"' in obsoleted
+
+    # Revive works for contextual entries too.
+    revive_tpl = dict(template, **{"old\x04Share": PoEntry(msgid="Share", msgctxt="old", locations=["src/d.py:4"])})
+    revived, count = revive_obsolete_entries(obsoleted, revive_tpl)
+    assert count == 1
+    parsed_revived = _parse(tmp_path, revived)
+    assert parsed_revived["old\x04Share"].msgstr == "共享"
+
+    # add_missing_entries appends contextual entry and keeps plain entry untouched.
+    added_text, added = add_missing_entries(obsoleted, template, {"action\x04View": "查看"})
+    assert added == 1
+    assert 'msgctxt "action"\nmsgid "View"\nmsgstr "查看"' in added_text
+
+    po = tmp_path / "atbcmder.po"
+    po.write_text(added_text, encoding="utf-8")
+    sync_catalog(po, template)
+    with po.with_suffix(".mo").open("rb") as fh:
+        catalog = gettext.GNUTranslations(fh)
+    assert catalog.gettext("View") == "视图"
+    assert catalog.pgettext("action", "View") == "查看"
+

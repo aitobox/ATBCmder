@@ -77,7 +77,7 @@ msgid "%d files, %d folders"
 msgstr "%d 個檔案，%d 個資料夾"
 
 msgid "%d files, %d folders | Total: %s | Packed: %s | %s"
-msgstr "%d 個檔案，%d 個資料夾 |總計：%s |包裝：%s | %s"
+msgstr "%d 個檔案，%d 個資料夾 | 總計：%s | 壓縮後：%s | %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "檔案：%d，資料夾：%d；已掃描：%d，已略過：%d"
@@ -185,7 +185,7 @@ msgstr "取消"
 
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
-msgstr "關閉"
+msgstr "關閉(&C)"
 
 #: src/atbcmder/ui/main_window.py:1642
 msgid "&Close Tab"
@@ -350,7 +350,7 @@ msgstr "已儲存的連線(&S)"
 
 #: src/atbcmder/ui/main_window.py:1428
 msgid "&Search..."
-msgstr "搜尋(&S)"
+msgstr "搜尋(&S)..."
 
 msgid "&Start Search"
 msgstr "開始搜尋 (&S)"
@@ -507,7 +507,7 @@ msgid "<b>Destination:</b> %s<br>"
 msgstr "<b>目的端：</b>%s<br>"
 
 msgid "<b>Destination:</b> %s<br><br>"
-msgstr "<b>目的地：</b> %s<br><br>"
+msgstr "<b>目標：</b>%s<br><br>"
 
 #: src/atbcmder/ui/dialogs.py:288
 msgid "<b>File already exists at the destination.</b><br><br>"
@@ -573,7 +573,7 @@ msgid ""
 msgstr "路徑在比對後已變更，同步已停止。請重新比對後再試一次。"
 
 msgid "A tab set named \"%s\" already exists. Overwrite?"
-msgstr "名為“%s”的分頁集已存在。覆蓋？"
+msgstr "名為「%s」的分頁群組已存在，是否覆寫？"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:46
 msgid "A4"
@@ -911,7 +911,7 @@ msgid "Already exists: %s"
 msgstr "已存在：%s"
 
 msgid "Alt+F5 (pack), Alt+F9 (extract)"
-msgstr "Alt+F5 (封裝)、Alt+F9 (解壓縮)"
+msgstr "Alt+F5（壓縮）、Alt+F9（解壓縮）"
 
 #: src/atbcmder/ui/options/page_tabs.py:89
 msgid "Always show tab bar"
@@ -1415,7 +1415,7 @@ msgstr "二進位檔案存在差異 (首個差異位於位元組偏移 %d 處)"
 
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
-msgstr "塊縮進"
+msgstr "區塊縮排:"
 
 msgid "Blue"
 msgstr "藍色"
@@ -1490,7 +1490,7 @@ msgstr "正在建立平面檢視..."
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Bundle ID"
-msgstr "套件 ID"
+msgstr "Bundle 識別碼"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
@@ -1542,7 +1542,7 @@ msgstr "計算"
 
 #: src/atbcmder/ui/main_window.py:1248
 msgid "Calculate &Occupied Space"
-msgstr "計算佔用空間(&O)..."
+msgstr "計算佔用空間(&O)"
 
 #: src/atbcmder/ui/main_window.py:1285
 msgid "Calculate Check&sum..."
@@ -2622,7 +2622,7 @@ msgstr "連接 到 Samba 共享"
 #: src/atbcmder/ui/options/page_hotkeys.py:498
 #: src/atbcmder/core/commands/dummy_i18n.py:409
 msgid "Connect to WebDAV"
-msgstr "連接 到 WebDAV"
+msgstr "連接到 WebDAV"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:282
 msgid "Connect via SFTP"
@@ -2736,7 +2736,7 @@ msgstr "複製完整檔案路徑到剪貼簿"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:143
 msgid "Copy Full Names to Clipboard"
-msgstr "複製全名到剪貼簿"
+msgstr "複製完整路徑至剪貼簿"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:144
 msgid "Copy Full Path"
@@ -2760,7 +2760,7 @@ msgid "Copy Left To Right"
 msgstr "從左側複製到右側"
 
 msgid "Copy Name"
-msgstr "複製姓名"
+msgstr "複製名稱"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:145
 msgid "Copy Names"
@@ -2811,7 +2811,7 @@ msgid "Copy Selection (TSV)"
 msgstr "複製選擇 (TSV)"
 
 msgid "Copy Size (%s)"
-msgstr "復印尺寸 (%s)"
+msgstr "複製大小 (%s)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:150
 msgid "Copy Tab to Other Panel"
@@ -3042,7 +3042,7 @@ msgid "Could not parse file (%s): %s"
 msgstr "無法解析檔案（%s）：%s"
 
 msgid "Could not parse notebook file: %s"
-msgstr "無法解析筆記本檔案：%s"
+msgstr "無法解析 Notebook 檔案：%s"
 
 msgid ""
 "Could not read %d path(s). Synchronization is disabled until a complete "
@@ -3115,7 +3115,7 @@ msgstr "計數器設定"
 
 #: src/atbcmder/ui/main_window.py:1232
 msgid "Create &Hard Link..."
-msgstr "建立硬連結(&H)"
+msgstr "建立硬連結(&H)..."
 
 #: src/atbcmder/ui/main_window.py:1208 src/atbcmder/ui/main_window.py:3476
 #: src/atbcmder/ui/options/page_hotkeys.py:279
@@ -3213,10 +3213,10 @@ msgid "Crop & Transform"
 msgstr "裁剪與變換"
 
 msgid "Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)"
-msgstr "Ctrl+A（全部）、Ctrl+Shift+A（反轉）、插入（切換）"
+msgstr "Ctrl+A（全選）、Ctrl+Shift+A（反向選取）、Insert（切換）"
 
 msgid "Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)"
-msgstr "Ctrl+M（多重重新命名）、Ctrl+X（總和檢查碼）、Alt+Enter（屬性）"
+msgstr "Ctrl+M（批次重新命名）、Ctrl+X（總和檢查碼）、Alt+Enter（屬性）"
 
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr "Ctrl+T (新增分頁), Ctrl+W (關閉分頁), Ctrl+Tab (下一分頁)"
@@ -3438,7 +3438,7 @@ msgid "Delete connection '%s'?"
 msgstr "確定要刪除連線「%s」嗎？"
 
 msgid "Delete favorite tab set '%s'?"
-msgstr "要刪除我的最愛分頁集「%s」嗎？"
+msgstr "確定要刪除常用分頁群組「%s」嗎？"
 
 msgid "Delete files (F8 / Fn+F8 on macOS)"
 msgstr "刪除檔案（macOS 上的 F8 / Fn+F8）"
@@ -3859,7 +3859,7 @@ msgstr "在自適應格線中顯示相片與媒體縮圖。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
-msgstr "執行任何Cm命令"
+msgstr "執行任意內部命令"
 
 msgid "Do nothing"
 msgstr "什麼也不做"
@@ -4959,7 +4959,7 @@ msgstr "檔案屬性"
 
 #: src/atbcmder/ui/main_window.py:1473
 msgid "File Properties / Attributes"
-msgstr "檔案屬性 / 屬性值"
+msgstr "檔案屬性 / 權限"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:45
 msgid "File Save"
@@ -5418,7 +5418,7 @@ msgstr "資料夾"
 #: src/atbcmder/ui/options/page_fileview.py:118
 #: src/atbcmder/core/commands/dummy_i18n.py:363
 msgid "Folders first"
-msgstr "資料夾首個"
+msgstr "資料夾優先"
 
 msgid ""
 "Folders match their own timestamp or directly contained files. Sizes include"
@@ -5520,7 +5520,7 @@ msgid "Freehand"
 msgstr "塗鴉"
 
 msgid "From:"
-msgstr "來自："
+msgstr "寄件人："
 
 #: src/atbcmder/ui/main_window.py:1495
 msgid "Full"
@@ -5966,7 +5966,7 @@ msgid ""
 msgstr "標示左右兩側面板之間遺失、多餘與已修改的檔案。"
 
 msgid "History Back"
-msgstr "歷史回顧"
+msgstr "返回歷史"
 
 msgid "History Back Navigation"
 msgstr "歷史回導航"
@@ -6236,7 +6236,7 @@ msgid "Intensity:"
 msgstr "強度:"
 
 msgid "Interactive &Tutorial..."
-msgstr "互動及教程...(&T)"
+msgstr "互動式教學(&T)..."
 
 msgid "Interactive tutorial"
 msgstr "互動教程"
@@ -6408,7 +6408,7 @@ msgstr "最後修改:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:58
 msgid "Last Search"
-msgstr "最後一個搜尋"
+msgstr "上次搜尋"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Last access"
@@ -6596,7 +6596,7 @@ msgstr "載入清單檔案"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:60
 msgid "Load Names From File"
-msgstr "載入名稱從檔案"
+msgstr "從檔案載入檔名"
 
 #: src/atbcmder/ui/main_window.py:1375
 msgid "Load Selection from Clipboard"
@@ -6944,7 +6944,7 @@ msgstr "最大化視窗"
 
 #: src/atbcmder/ui/archive_dlg.py:278 src/atbcmder/ui/archive_dlg.py:467
 msgid "Maximum"
-msgstr "最大值"
+msgstr "最高"
 
 #: src/atbcmder/ui/options/page_log.py:149
 msgid "Maximum log file count"
@@ -7050,7 +7050,7 @@ msgstr "已修改"
 
 #: src/atbcmder/ui/search_dlg.py:117 src/atbcmder/ui/search_dlg.py:271
 msgid "Modified within last:"
-msgstr "在最近...內修改:"
+msgstr "最近修改時間:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:103
 msgid "Modified:"
@@ -7421,7 +7421,7 @@ msgid "Next chapter"
 msgstr "下一章"
 
 msgid "Next difference (Ctrl+Down / Alt+Down)"
-msgstr "下一個差異 (Ctrl+向下 / Alt+向下)"
+msgstr "下一個差異 (Ctrl+Down / Alt+Down)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:239
 msgid "Next in History"
@@ -7566,7 +7566,7 @@ msgstr "保持不變"
 msgid ""
 "No cleanable files found. In the App Store edition, Full Disk Access is "
 "required to scan system caches."
-msgstr "未找到可清理的檔案。在 App Store 版本中，需要全磁碟存取才能掃描系統快取。"
+msgstr "未找到可清理的檔案。在 App Store 版本中，需要完整磁碟取用權限才能掃描系統快取。"
 
 #: src/atbcmder/ui/diff_viewer.py:203
 msgid "No differences"
@@ -7588,7 +7588,7 @@ msgstr "沒有適用於通訊協定 %s 的驅動程式"
 
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
-msgstr "未找到方案的驅動程式：%s"
+msgstr "未找到適用於通訊協定 %s 的驅動程式"
 
 msgid "No files are marked for copying or deletion."
 msgstr "沒有檔案被標記為複製或刪除。"
@@ -7611,7 +7611,7 @@ msgid "No leftover remnant files were found for this application."
 msgstr "未發現該應用程式的殘留檔案。"
 
 msgid "No match in loaded segment (%.1f/%.1f MB). Searching deeper..."
-msgstr "載入的段 (%.1f/%.1f MB) 中沒有符合項。更深入地搜尋..."
+msgstr "已載入分段 (%.1f/%.1f MB) 中未找到符合項，正在繼續搜尋..."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:580
 msgid "No matches"
@@ -7619,7 +7619,7 @@ msgstr "未找到符合項"
 
 #: src/atbcmder/ui/split_link_dlg.py:110
 msgid "No matching split parts found."
-msgstr "未找到符合的拆分部分。"
+msgstr "未找到符合的分卷檔案。"
 
 msgid "No operational directions were selected."
 msgstr "未選擇任何同步方向。"
@@ -7634,7 +7634,7 @@ msgstr "未找到結果。"
 
 #: src/atbcmder/ui/main_window.py:4315
 msgid "No saved tab sets found."
-msgstr "未找到已儲存的分頁集。"
+msgstr "未找到已儲存的分頁群組。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:364
 msgid "No sorting"
@@ -7691,10 +7691,10 @@ msgid "Not connected"
 msgstr "未連接"
 
 msgid "Not implemented"
-msgstr "未實施"
+msgstr "尚未實作"
 
 msgid "Notebook file is empty or missing."
-msgstr "筆記本檔案為空或遺失。"
+msgstr "Notebook 檔案為空或遺失。"
 
 #~ msgid "Nothing to Export"
 #~ msgstr "沒有可匯出的內容"
@@ -8198,7 +8198,7 @@ msgstr "大綱 (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
-msgstr "輸出目的地:"
+msgstr "輸出目標:"
 
 msgid "Overlapping Directories"
 msgstr "目錄重疊"
@@ -8271,7 +8271,7 @@ msgid ""
 msgstr "套件管理員下載快取與建置產物（清理後可能需要重新下載）"
 
 msgid "Packed"
-msgstr "包裝好的"
+msgstr "壓縮後大小"
 
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
@@ -8338,7 +8338,7 @@ msgstr "貼上"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:69
 msgid "Paste From Clipboard"
-msgstr "貼上從剪貼簿"
+msgstr "從剪貼簿貼上"
 
 msgid "Paste as move"
 msgstr "貼上為移動"
@@ -8367,7 +8367,7 @@ msgstr "路徑已存在且不是目錄：%s"
 #: src/atbcmder/ui/options/page_hotlist.py:108
 #: src/atbcmder/ui/options/page_plugins.py:104
 msgid "Path relative to:"
-msgstr "相對路徑於:"
+msgstr "路徑相對於:"
 
 msgid "Path to private key (~/.ssh/id_rsa, optional)"
 msgstr "私鑰路徑（~/.ssh/id_rsa，可選）"
@@ -8571,7 +8571,7 @@ msgid "Pressure:"
 msgstr "記憶體壓力:"
 
 msgid "Prev (P)"
-msgstr "上一頁 (P)"
+msgstr "上一個 (P)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:255
 msgid "PrevField"
@@ -8632,7 +8632,7 @@ msgid "Previous chapter"
 msgstr "上一章"
 
 msgid "Previous difference (Ctrl+Up / Alt+Up)"
-msgstr "上一個差異 (Ctrl+向上 / Alt+向上)"
+msgstr "上一個差異 (Ctrl+Up / Alt+Up)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:240
 msgid "Previous in History"
@@ -8881,7 +8881,7 @@ msgstr "再次輸入密碼確認"
 #: src/atbcmder/ui/quick_view_panel.py:274
 #: src/atbcmder/ui/quick_view_panel.py:277
 msgid "Read"
-msgstr "可讀取"
+msgstr "讀取"
 
 #: src/atbcmder/ui/main_window.py:4662
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -9020,7 +9020,7 @@ msgstr "相對路徑"
 
 #: src/atbcmder/ui/main_window.py:1797
 msgid "Release &Notes"
-msgstr "發布&註釋"
+msgstr "版本說明(&N)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:71
 msgid "Reload"
@@ -9676,7 +9676,7 @@ msgstr "儲存所有分頁"
 #~ msgstr "已儲存"
 
 msgid "Saved %0.1f%%"
-msgstr "已儲存%0.1f%%"
+msgstr "節省空間 %0.1f%%"
 
 msgid "Saved %s"
 msgstr "已儲存 %s"
@@ -9906,7 +9906,7 @@ msgstr "正在使用 Spotlight 搜尋..."
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:792
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:926
 msgid "Search…"
-msgstr "搜尋..."
+msgstr "搜尋…"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:593
 msgid "Secondary Shortcut"
@@ -10283,7 +10283,7 @@ msgstr "語義過濾已關閉"
 
 #: src/atbcmder/ui/main_window.py:5240
 msgid "Semantic Filter is disabled in Preferences"
-msgstr "語義過濾在偏好設定中已禁用"
+msgstr "語意過濾已在偏好設定中停用"
 
 #: src/atbcmder/ui/main_window.py:5368
 msgid "Semantic Filter only supports local macOS folders"
@@ -11252,7 +11252,7 @@ msgid "Sorting applied"
 msgstr "已套用排序"
 
 msgid "Source (Ctrl+Shift+V)"
-msgstr "來源 (Ctrl+Shift+V)"
+msgstr "原始碼 (Ctrl+Shift+V)"
 
 msgid "Source (⌘⇧V)"
 msgstr "原始碼 (⌘⇧V)"
@@ -11372,7 +11372,7 @@ msgstr "開始時間："
 
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
-msgstr "啟動/關機"
+msgstr "啟動/結束"
 
 msgid "Starting cleanup..."
 msgstr "正在開始清理..."
@@ -11469,7 +11469,7 @@ msgstr "成功授權帳號：%s"
 
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
-msgstr "成功合併了部分。"
+msgstr "已成功合併所有分卷。"
 
 msgid "Successfully created %d archives."
 msgstr "成功建立 %d 個壓縮檔。"
@@ -11489,7 +11489,7 @@ msgstr[1] "已成功重新命名 %d 個檔案。"
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
-msgstr "成功拆分為 %d 個部分。"
+msgstr "已成功拆分為 %d 個分卷。"
 
 msgid "Successfully uninstalled %1 (freed %2)."
 msgstr "已成功解除安裝 %1（釋放 %2）。"
@@ -11722,7 +11722,7 @@ msgstr "系統狀態監視器"
 msgid ""
 "System status monitor hidden. Re-enable via View menu or toolbar right-"
 "click."
-msgstr "系統狀態監視器已隱藏。可透過「檢視」選單或工具列右鍵重新啟用。"
+msgstr "系統狀態監視器已隱藏。可透過「顯示」選單或右鍵點擊工具列重新啟用。"
 
 msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
 msgstr "系統工具（狀態診斷、磁碟分析、系統清理、應用程式解除安裝）"
@@ -12083,7 +12083,7 @@ msgstr "標題:"
 
 #: src/atbcmder/ui/copy_dialog.py:84 src/atbcmder/ui/copy_dialog.py:370
 msgid "To:"
-msgstr "到："
+msgstr "目標："
 
 #: src/atbcmder/ui/options/page_hotkeys.py:472
 msgid "Toggle Between Panels"
@@ -12672,7 +12672,7 @@ msgstr "使用正則表達式 (Regex)"
 
 #: src/atbcmder/ui/options/page_general.py:86
 msgid "Use System Trash when deleting"
-msgstr "刪除時使用系統垃圾箱"
+msgstr "刪除時移至系統垃圾桶"
 
 #: src/atbcmder/ui/options/page_log.py:151
 msgid "Use configuration path"
@@ -12820,11 +12820,11 @@ msgstr "檢視完整的變更日誌"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:96
 msgid "View History Next"
-msgstr "檢視歷史下一個"
+msgstr "前進至下一瀏覽歷史"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:97
 msgid "View History Previous"
-msgstr "檢視歷史上一個"
+msgstr "返回至上一瀏覽歷史"
 
 msgid "View Left File"
 msgstr "檢視左側檔案"
@@ -13094,7 +13094,7 @@ msgstr "自動換行"
 
 #: src/atbcmder/ui/options/page_viewer.py:149
 msgid "Wrap text"
-msgstr "換行"
+msgstr "自動換行"
 
 #: src/atbcmder/ui/properties_dlg.py:87 src/atbcmder/ui/properties_dlg.py:98
 #: src/atbcmder/ui/properties_dlg.py:109 src/atbcmder/ui/properties_dlg.py:229
@@ -13106,7 +13106,7 @@ msgstr "換行"
 #: src/atbcmder/ui/quick_view_panel.py:275
 #: src/atbcmder/ui/quick_view_panel.py:278
 msgid "Write"
-msgstr "可寫入"
+msgstr "寫入"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:459
 msgid "Write String to File"
@@ -13274,7 +13274,7 @@ msgstr "例如 txt, test, *.py (萬用字元或子字串)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:127
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
-msgstr "ebooklib 未安裝。安裝它： pip install ebooklib"
+msgstr "未安裝 ebooklib。請執行安裝：pip install ebooklib"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:337
 msgid ""
@@ -13282,12 +13282,13 @@ msgid ""
 "Install them to enable EPUB support:\n"
 "  pip install ebooklib PySide6-WebEngine"
 msgstr ""
-"ebooklib 或 PySide6-WebEngine 不可用。\n"
-"安裝它們以啟用 EPUB 支援：\n"
-"  pip 安裝 ebooklib PySide6-WebEngine"
+"ebooklib 或 PySide6-WebEngine 不可用。\n請安裝以啟用 EPUB 支援：\n  pip instal"
+"l ebooklib PySide6-WebEngine"
 
 msgid "error"
-msgstr "錯誤"
+msgid_plural "errors"
+msgstr[0] "錯誤"
+msgstr[1] "錯誤"
 
 #: src/atbcmder/ui/search_dlg.py:227
 msgid "file"
@@ -13405,19 +13406,19 @@ msgid "≠ Conflict / Skip"
 msgstr "≠ 衝突/略過"
 
 msgid "⌘, (Preferences), Save Settings, Save Position"
-msgstr "⌘, (偏好設定)、儲存設定、儲存位置"
+msgstr "⌘,（偏好設定）、儲存設定、儲存位置"
 
 msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
-msgstr "⌘A (全部)、⌘⇧A (反向選取)、Space (切換)"
+msgstr "⌘A（全選）、⌘⇧A（反向選取）、空白鍵（切換）"
 
 msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
-msgstr "⌘M (批次重新命名)、⌘X (同位檢查碼)、⌥↩ (內容)"
+msgstr "⌘M（批次重新命名）、⌘X（總和檢查碼）、⌥↩（屬性）"
 
 msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
 msgstr "⌘T (新增分頁), ⌘W (關閉分頁), ⌃Tab (下一分頁)"
 
 msgid "⌥F5 (pack), ⌥F9 (extract)"
-msgstr "⌥F5 (封裝)、⌥F9 (解壓縮)"
+msgstr "⌥F5（壓縮）、⌥F9（解壓縮）"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:166
 #: src/atbcmder/ui/universal_viewer/text_panel.py:414
@@ -13425,10 +13426,10 @@ msgid "⏪ Prev 1MB"
 msgstr "⏪ 上一個 1MB"
 
 msgid "⏭ Last"
-msgstr "⏭ 最後"
+msgstr "⏭ 末個"
 
 msgid "⏮ First"
-msgstr "⏮ 第一"
+msgstr "⏮ 首個"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
@@ -13465,7 +13466,7 @@ msgid "✓ Authorized (%s)"
 msgstr "✓ 已授權（%s）"
 
 msgid "✕ Delete"
-msgstr "✕ 兩側均刪"
+msgstr "✕ 刪除"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ 已啟用 ATBCmder Pro"
@@ -15552,7 +15553,7 @@ msgstr "預覽 (3)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:248
 msgid "Switch back to the rich preview (3)"
-msgstr "切回豐富預覽 (3)"
+msgstr "切回富媒體預覽 (3)"
 
 #: src/atbcmder/ui/universal_viewer/link_policy.py:154
 msgid ""
@@ -18793,3 +18794,26 @@ msgstr "分頁與工具列"
 #: src/atbcmder/ui/options/options_dialog.py:76
 msgid "Viewing & Editing"
 msgstr "檢視與編輯"
+
+#: src/atbcmder/ui/main_window_navigation.py:244
+msgctxt "action"
+msgid "Share"
+msgstr "分享"
+
+#: src/atbcmder/ui/main_window_menus.py:146
+#: src/atbcmder/ui/options/page_file_associations.py:147
+#: src/atbcmder/ui/options/page_file_associations.py:333
+msgctxt "action"
+msgid "View"
+msgstr "檢視"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:589
+msgctxt "email_header"
+msgid "To:"
+msgstr "收件人："
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:234
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:249
+msgctxt "media_track"
+msgid "Active"
+msgstr "目前啟用"

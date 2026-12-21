@@ -204,3 +204,19 @@ class TestExtractIntoPot:
         out = tmp_path / "deep" / "nested" / "atbcmder.pot"
         extract_into_pot(str(sample_source), str(out), skip_dirs=("scripts",))
         assert out.exists()
+
+
+def test_ptr_context_extraction_and_render(tmp_path: Path):
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "sample.py").write_text(
+        'x = ptr("action", "View")\ny = tr("View")\n',
+        encoding="utf-8",
+    )
+    entries = extract(src, skip_dirs=())
+    assert "action\x04View" in entries
+    assert "View" in entries
+    assert entries["action\x04View"].msgctxt == "action"
+    assert entries["action\x04View"].msgid == "View"
+    pot = render_pot(entries)
+    assert 'msgctxt "action"\nmsgid "View"\nmsgstr ""' in pot

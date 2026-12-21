@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Callable
 from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWidgets import QApplication, QFileDialog, QLineEdit, QMessageBox, QPlainTextEdit, QTextEdit
 
-from ..core.i18n import tr, safe_tr
+from ..core.i18n import ptr, tr, safe_tr
 from .tooltip_registry import get_tooltip_data
 from .main_window_support import CMD_ALIASES, _MACOS_AVAILABLE
 
@@ -143,7 +143,7 @@ class MenusMixin:
         # 1. File Menu
         file_menu = menubar.addMenu(tr("File"))
 
-        act_view = QAction(tr("View"), self)
+        act_view = QAction(ptr("action", "View"), self)
         act_view.triggered.connect(self.cmd_View)
         file_menu.addAction(act_view)
         self._add_cmd_action("cm_View", act_view)

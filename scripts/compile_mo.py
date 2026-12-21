@@ -136,6 +136,7 @@ def compile_po_to_mo(po_path: str | os.PathLike, mo_path: str | os.PathLike) -> 
 
     for key in sorted_keys:
         entry = entries[key]
+        raw_msgid = f"{entry.msgctxt}\x04{entry.msgid}" if entry.msgctxt else entry.msgid
         # Skip entries without translation.
         if entry.msgid_plural is not None:
             # Plural: GNU MO format stores msgid as "singular\x00plural"
@@ -146,24 +147,17 @@ def compile_po_to_mo(po_path: str | os.PathLike, mo_path: str | os.PathLike) -> 
             # Pad missing plural slots with empty strings.
             while len(plural_strs) < 2:
                 plural_strs.append("")
-            combined_msgid = (entry.msgid + "\x00" + entry.msgid_plural).encode("utf-8")
+            combined_msgid = (raw_msgid + "\x00" + entry.msgid_plural).encode("utf-8")
             combined_msgstr = b"\x00".join(s.encode("utf-8") for s in plural_strs)
             pairs.append((combined_msgid, combined_msgstr))
         else:
             if not entry.msgstr:
                 continue
-            pairs.append((entry.msgid.encode("utf-8"), entry.msgstr.encode("utf-8")))
+            pairs.append((raw_msgid.encode("utf-8"), entry.msgstr.encode("utf-8")))
 
-    # The MO format requires msgids to be sorted (it binary-searches). The
-    # header (empty msgid) is also part of the sorted set when sorted
-    # alone — and we already put it first; ensure it's there-only-once.
-    # Per spec, the table of original strings must be sorted such that the
-    # empty header string ends up first. We built the list with header
-    # first; the remaining entries are still sorted by key (which may put
-    # a duplicate "" first if upstream header had ambiguous data, but we
-    # removed its key above). Confirm header is still first.
-    # (We don't re-sort the whole list because the header intentionally
-    # stays as pair[0].)
+    # The MO format requires msgids to be sorted in UTF-8 byte order (gettext
+    # binary-searches them). Keep the empty header entry at index 0.
+    pairs[1:] = sorted(pairs[1:], key=lambda p: p[0])
     blob = _encode_strings(pairs)
     mo_path = Path(mo_path)
     mo_path.parent.mkdir(parents=True, exist_ok=True)

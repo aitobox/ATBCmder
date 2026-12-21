@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.i18n import ptr, safe_tr, tr
 from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
@@ -586,7 +586,7 @@ class EmailPanel(BaseViewerPanel):
         to_hdr = self._raw_to or ""
         self.subject_label.setText(subject)
         self.from_label.setText(f"<b>{tr('From:')}</b> {html.escape(from_hdr)}")
-        self.to_label.setText(f"<b>{tr('To:')}</b> {html.escape(to_hdr)}" if to_hdr else "")
+        self.to_label.setText(f"<b>{ptr('email_header', 'To:')}</b> {html.escape(to_hdr)}" if to_hdr else "")
         if self._raw_cc:
             self.cc_label.setText(f"<b>{tr('Cc:')}</b> {html.escape(self._raw_cc)}")
             self.cc_label.show()

@@ -161,3 +161,20 @@ class TestRealMinedLocale:
                                     languages=[lang])
             # Should not raise.
             assert t.gettext("__definitely_unknown__") == "__definitely_unknown__"
+
+
+def test_compile_mo_supports_msgctxt_pgettext(tmp_path: Path):
+    po = tmp_path / "ctx.po"
+    mo = tmp_path / "ctx.mo"
+    po.write_text(
+        'msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n\n'
+        'msgid "View"\nmsgstr "视图"\n\n'
+        'msgctxt "action"\nmsgid "View"\nmsgstr "查看"\n',
+        encoding="utf-8",
+    )
+    compile_po_to_mo(po, mo)
+    with mo.open("rb") as fh:
+        t = gettext.GNUTranslations(fh)
+    assert t.gettext("View") == "视图"
+    assert t.pgettext("action", "View") == "查看"
+    assert t.pgettext("missing_ctx", "View") == "View"

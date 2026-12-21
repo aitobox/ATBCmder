@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.i18n import ptr, safe_tr, tr
 from atbcmder.core.image_metadata import format_file_size
 from atbcmder.core.theme_metrics import insets, space
 from atbcmder.ui.utils import _is_dark_mode
@@ -231,7 +231,7 @@ def collect_media_info(
         for idx, tmeta in enumerate(audio_tracks):
             lbl = format_track_label(tmeta, idx, tr("Audio Track"))
             if idx == active_audio:
-                lbl = f"{lbl} ({tr('Active')})"
+                lbl = f"{lbl} ({ptr('media_track', 'Active')})"
             track_rows.append((safe_tr("Audio #%d", idx + 1), lbl))
 
         try:
@@ -246,7 +246,7 @@ def collect_media_info(
         for idx, tmeta in enumerate(sub_tracks):
             lbl = format_track_label(tmeta, idx, tr("Subtitle Track"))
             if idx == active_sub:
-                lbl = f"{lbl} ({tr('Active')})"
+                lbl = f"{lbl} ({ptr('media_track', 'Active')})"
             track_rows.append((safe_tr("Subtitle #%d", idx + 1), lbl))
 
     for idx, sub_path in enumerate(external_subtitles or ()):

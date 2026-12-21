@@ -341,7 +341,7 @@ class OptionsDialog(QDialog):
             if index is None:
                 continue
             if index not in cache:
-                cache[index] = page_search_text(self._pages[index]) + " " + tr(self._pages[index].page_title).lower()
+                cache[index] = page_search_text(self._pages[index]) + " " + tr(self._pages[index].page_title).lower()  # i18n: dynamic
             match = not query or all(word in cache[index] for word in query.split())
             item.setHidden(not match)
             if match:

@@ -36,7 +36,7 @@ def host_key_error_message(exc: BaseException) -> Optional[str]:
         return None
     from atbcmder.vfs.sftp_vfs import fingerprint_sha256
 
-    return tr(HOST_KEY_MISMATCH_MSG).format(
+    return tr(HOST_KEY_MISMATCH_MSG).format(  # i18n: dynamic
         host=exc.hostname, key_type=exc.key.get_name(), fp=fingerprint_sha256(exc.key)
     )
 

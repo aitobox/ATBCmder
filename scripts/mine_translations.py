@@ -53,12 +53,18 @@ class PoEntry:
     """A single PO catalog entry."""
 
     msgid: str = ""
+    msgctxt: str | None = None
     msgid_plural: str | None = None
     msgstr: str = ""
     msgstr_plural: list[str] = field(default_factory=list)
     locations: list[str] = field(default_factory=list)
     flags: list[str] = field(default_factory=list)
     comments: list[str] = field(default_factory=list)
+
+
+def entry_key(msgctxt: str | None, msgid: str) -> str:
+    """Return the dictionary key used for a PO entry (matches gettext ``pgettext``)."""
+    return f"{msgctxt}\x04{msgid}" if msgctxt else msgid
 
 
 _LINE_CONT_RE = re.compile(r'^"(.*)"$')
@@ -144,6 +150,24 @@ def parse_po(path: str | os.PathLike) -> dict[str, PoEntry]:
         if i >= n:
             break
 
+        # Optional msgctxt
+        if lines[i].startswith("msgctxt "):
+            mh = lines[i][len("msgctxt "):].strip()
+            i += 1
+            if mh == '""':
+                cont_lines: list[str] = []
+                while i < n and lines[i].startswith('"'):
+                    m = _LINE_CONT_RE.match(lines[i].strip())
+                    if m:
+                        cont_lines.append(m.group(1))
+                    i += 1
+                entry.msgctxt = _decode_po_string(cont_lines)
+            else:
+                entry.msgctxt = _decode_po_string([mh.strip().strip('"')])
+
+        if i >= n:
+            break
+
         # msgid
         if not lines[i].startswith("msgid "):
             i += 1
@@ -151,7 +175,7 @@ def parse_po(path: str | os.PathLike) -> dict[str, PoEntry]:
         mh = lines[i][len("msgid "):].strip()
         i += 1
         if mh == '""':
-            cont_lines: list[str] = []
+            cont_lines = []
             while i < n and lines[i].startswith('"'):
                 m = _LINE_CONT_RE.match(lines[i].strip())
                 if m:
@@ -162,7 +186,7 @@ def parse_po(path: str | os.PathLike) -> dict[str, PoEntry]:
             entry.msgid = _decode_po_string([mh.strip().strip('"')])
 
         if i >= n:
-            entries[entry.msgid] = entry
+            entries[entry_key(entry.msgctxt, entry.msgid)] = entry
             break
 
         # Optional msgid_plural
@@ -214,11 +238,11 @@ def parse_po(path: str | os.PathLike) -> dict[str, PoEntry]:
                     entry.msgstr_plural.append("")
                 entry.msgstr_plural[idx] = _decode_po_string(cont_lines)
 
-        # Store (header is the empty-msgid entry).
-        if entry.msgid == "" and header is None:
+        # Store (header is the empty-msgid entry without context).
+        if entry.msgid == "" and entry.msgctxt is None and header is None:
             header = entry
         else:
-            entries[entry.msgid] = entry
+            entries[entry_key(entry.msgctxt, entry.msgid)] = entry
 
     if header is not None:
         entries[""] = header
@@ -300,6 +324,9 @@ def render_po(entries: list[PoEntry], language: str = "") -> str:
             buf.write(f"#, {flag}\n")
         for c in e.comments:
             buf.write(f"# {c}\n")
+        if e.msgctxt is not None:
+            buf.write(_wrap_row("msgctxt", e.msgctxt))
+            buf.write("\n")
         buf.write(_wrap_row("msgid", e.msgid))
         buf.write("\n")
         if e.msgid_plural is not None:
@@ -356,7 +383,7 @@ def mine_one_language(template_path: str | os.PathLike,
         if msgid == "":
             continue
         total += 1
-        out = PoEntry(msgid=msgid, msgid_plural=entry.msgid_plural, locations=entry.locations)
+        out = PoEntry(msgid=entry.msgid, msgctxt=entry.msgctxt, msgid_plural=entry.msgid_plural, locations=entry.locations)
         
         upstream_entry = upstream.get(msgid)
         if upstream_entry is None:

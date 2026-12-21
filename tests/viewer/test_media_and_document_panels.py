@@ -16,7 +16,7 @@ from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
 from atbcmder.core.config import Config
-from atbcmder.core.i18n import setup as i18n_setup, tr
+from atbcmder.core.i18n import ptr, setup as i18n_setup, tr
 from tests.viewer._palettes import create_dark_palette, create_light_palette
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
 from atbcmder.ui.universal_viewer.email_panel import EmailPanel, _build_email_css, _sanitize_attachment_filename
@@ -195,7 +195,7 @@ def test_p1_122_email_panel_dark_mode_retranslate_and_sanitize(
     panel.retranslate_ui()
     assert panel.search_bar.search_input.placeholderText() == tr("Search...")
     assert tr("From:") in panel.from_label.text()
-    assert tr("To:") in panel.to_label.text()
+    assert ptr("email_header", "To:") in panel.to_label.text()
     assert tr("Unknown Sender") in panel.from_label.text()
     assert panel.subject_label.text() == tr("(No Subject)")
     assert panel.btn_save_attach.text() == tr("Save Attachment...")

@@ -18651,3 +18651,26 @@ msgstr "탭 및 도구 모음"
 #: src/atbcmder/ui/options/options_dialog.py:76
 msgid "Viewing & Editing"
 msgstr "보기 및 편집"
+
+#: src/atbcmder/ui/main_window_navigation.py:244
+msgctxt "action"
+msgid "Share"
+msgstr "공유"
+
+#: src/atbcmder/ui/main_window_menus.py:146
+#: src/atbcmder/ui/options/page_file_associations.py:147
+#: src/atbcmder/ui/options/page_file_associations.py:333
+msgctxt "action"
+msgid "View"
+msgstr "보기"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:589
+msgctxt "email_header"
+msgid "To:"
+msgstr "받는 사람:"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:234
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:249
+msgctxt "media_track"
+msgid "Active"
+msgstr "활성"

@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
     QHeaderView
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import ptr, tr
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.file_associations import (
     AssociationManager, FileAction, FileAssociation, _escape_in_double_quotes,
@@ -144,7 +144,7 @@ class AssociationEditDialog(QDialog):
         self.lbl_mode.setText(tr("Mode:"))
         cur_data = self.mode_combo.currentData() or "View"
         self.mode_combo.clear()
-        self.mode_combo.addItem(tr("View"), "View")
+        self.mode_combo.addItem(ptr("action", "View"), "View")
         self.mode_combo.addItem(tr("Edit"), "Edit")
         self.mode_combo.addItem(tr("Both"), "Both")
         idx = self.mode_combo.findData(cur_data)
@@ -330,7 +330,7 @@ class FileAssociationsPage(BaseOptionsPage):
     def _translate_mode(mode: str) -> str:
         m = (mode or "").strip().lower()
         if m == "view":
-            return tr("View")
+            return ptr("action", "View")
         elif m == "edit":
             return tr("Edit")
         elif m == "both":

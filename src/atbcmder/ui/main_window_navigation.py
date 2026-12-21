@@ -16,7 +16,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QBoxLayout, QMessageBox, QInputDialog, QApplication
 
 from ..core.theme_manager import ThemeManager
-from ..core.i18n import tr, safe_tr
+from ..core.i18n import ptr, tr, safe_tr
 from ..core.operation_log import LogCategory, LogStatus, write_log
 from ..utils.path_utils import expand_path, expand_user, real_home
 from .in_window_feedback import notify_in_window
@@ -241,7 +241,7 @@ class NavigationMixin:
         """Share the selected files with the macOS Share menu (Mail, Messages, AirDrop...)."""
         from ..platform.capabilities import feature_available, notify_feature_unavailable
         if not feature_available("share_sheet"):
-            notify_feature_unavailable(self, tr("Share"))
+            notify_feature_unavailable(self, ptr("action", "Share"))
             return
         from ..platform.macos_share import show_share_picker
 

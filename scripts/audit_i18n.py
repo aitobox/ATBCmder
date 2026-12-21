@@ -41,8 +41,8 @@ def is_valid_string(s: Any) -> bool:
     return True
 
 def check_arg(arg: ast.expr) -> bool:
-    if isinstance(arg, ast.Call) and isinstance(arg.func, ast.Name) and arg.func.id == 'tr':
-        return False # Safe, wrapped in tr()
+    if isinstance(arg, ast.Call) and isinstance(arg.func, ast.Name) and arg.func.id in ('tr', 'ptr'):
+        return False # Safe, wrapped in tr()/ptr()
     if isinstance(arg, ast.Constant) and is_valid_string(arg.value):
         return True # Violation!
     if isinstance(arg, (ast.List, ast.Tuple)):

@@ -451,6 +451,19 @@ def tr(message: str) -> str:
     return translated
 
 
+def ptr(context: str, message: str) -> str:
+    """Translate *message* within gettext *context*, falling back to :func:`tr`."""
+    translated = _translation.pgettext(context, message)
+    if translated != message:
+        return translated
+    if "&" in message:
+        cleaned = message.replace("&", "")
+        translated_clean = _translation.pgettext(context, cleaned)
+        if translated_clean != cleaned:
+            return translated_clean
+    return tr(message)  # i18n: dynamic
+
+
 def safe_tr(message: str, *args: object) -> str:
     """Translate *message* and safely interpolate *args* via ``%`` formatting.
 

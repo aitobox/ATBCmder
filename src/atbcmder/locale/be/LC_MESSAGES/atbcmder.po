@@ -19149,3 +19149,26 @@ msgstr "Укладкі і панэлі інструментаў"
 #: src/atbcmder/ui/options/options_dialog.py:76
 msgid "Viewing & Editing"
 msgstr "Прагляд і рэдагаванне"
+
+#: src/atbcmder/ui/main_window_navigation.py:244
+msgctxt "action"
+msgid "Share"
+msgstr "Падзяліцца"
+
+#: src/atbcmder/ui/main_window_menus.py:146
+#: src/atbcmder/ui/options/page_file_associations.py:147
+#: src/atbcmder/ui/options/page_file_associations.py:333
+msgctxt "action"
+msgid "View"
+msgstr "Праглядзець"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:589
+msgctxt "email_header"
+msgid "To:"
+msgstr "Каму:"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:234
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:249
+msgctxt "media_track"
+msgid "Active"
+msgstr "Актыўна"

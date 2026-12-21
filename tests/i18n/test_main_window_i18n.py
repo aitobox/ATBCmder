@@ -355,4 +355,53 @@ def test_show_sandbox_fda_notice_i18n():
         i18n.setup(language="en")
 
 
+def test_file_menu_view_and_homograph_translations(qapp):
+    """Verify File -> View is '查看' in zh_CN while Editor's View menu stays '视图', plus key audit fixes."""
+    from atbcmder.ui.main_window import MainWindow
+
+    i18n.change_language("zh_CN")
+    window = MainWindow()
+    try:
+        view_actions = window._cmd_actions.get("cm_View", [])
+        assert view_actions
+        assert view_actions[0].text() == "查看"
+        assert i18n.tr("View") == "视图"
+        assert i18n.ptr("action", "View") == "查看"
+        assert i18n.ptr("action", "Share") == "共享"
+        assert i18n.tr("Share") == "占比"
+        assert i18n.ptr("media_track", "Active") == "当前启用"
+        assert i18n.tr("Active") == "前台活跃"
+        assert i18n.ptr("email_header", "To:") == "收件人："
+        assert i18n.tr("To:") == "目标："
+        assert i18n.tr("Copy Name") == "复制名称"
+        assert i18n.tr("Copy Size (%s)") == "复制大小 (%s)"
+        assert i18n.tr("Packed") == "压缩后大小"
+        assert i18n.tr("Saved %0.1f%%") == "节省空间 %0.1f%%"
+        assert i18n.tr("Folders first") == "文件夹优先"
+        assert i18n.tr("Start/shutdown") == "启动/退出"
+        assert i18n.tr("Path relative to:") == "路径相对于:"
+        assert i18n.tr("✕ Delete") == "✕ 删除"
+        assert i18n.ntr("error", "errors", 2) == "错误"
+        assert i18n.ptr("unknown_ctx", "View") == "视图"
+
+        i18n.change_language("zh_TW")
+        assert i18n.ptr("action", "View") == "檢視"
+        assert i18n.ptr("action", "Share") == "分享"
+        assert i18n.ptr("media_track", "Active") == "目前啟用"
+        assert i18n.ptr("email_header", "To:") == "收件人："
+        assert i18n.tr("Interactive &Tutorial...") == "互動式教學(&T)..."
+        assert i18n.tr("Release &Notes") == "版本說明(&N)"
+        assert i18n.ntr("error", "errors", 2) == "錯誤"
+    finally:
+        i18n.change_language("en")
+        window._i18n_unsub()
+        window.setParent(None)
+        import shiboken6
+
+        if shiboken6.isValid(window):
+            shiboken6.delete(window)
+        qapp.processEvents()
+
+
+
 

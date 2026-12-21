@@ -1594,6 +1594,8 @@ class MainWindow(
     @active_panel.setter
     def active_panel(self, panel: "FilePanel | None") -> None:
         self._last_active_panel = panel
+        if hasattr(self, "left_panel") and hasattr(self, "right_panel"):
+            self._update_window_title()
 
     def _opposite_panel(self) -> FilePanel | None:
         right = getattr(self, "right_panel", None)
@@ -1625,19 +1627,25 @@ class MainWindow(
         return getattr(model, "current_path", "") or ""
 
     def _update_window_title(self) -> None:
-        """Title the window with both panels' folders instead of the app name (#453).
+        """Title the window with the active panel's side badge and folder (#453).
 
         On macOS the title bar also shows the active folder's icon through the
         window file path; it is cleared for archive, network and search paths.
         """
         from .window_title import is_local_folder, window_title
-        left = self._panel_path(getattr(self, "left_panel", None))
-        right = self._panel_path(getattr(self, "right_panel", None))
-        title = window_title(left, right)
+        left_panel = getattr(self, "left_panel", None)
+        right_panel = getattr(self, "right_panel", None)
+        active = getattr(self, "_last_active_panel", None) or left_panel
+        active_path = self._panel_path(active)
+        if active is right_panel and right_panel is not None:
+            side = "right"
+        elif active is left_panel and left_panel is not None:
+            side = "left"
+        else:
+            side = ""
+        title = window_title(active_path, side)
         if self.windowTitle() != title:
             self.setWindowTitle(title)
-        active = getattr(self, "_last_active_panel", None) or getattr(self, "left_panel", None)
-        active_path = self._panel_path(active)
         file_path = active_path if is_local_folder(active_path) else ""
         if self.windowFilePath() != file_path:
             self.setWindowFilePath(file_path)

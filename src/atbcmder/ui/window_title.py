@@ -1,8 +1,9 @@
-"""Main window title built from the folders open in both panels (issue #453).
+"""Main window title built from the active panel's side badge and folder (issue #453).
 
 Apple's HIG asks windows not to be titled with the app name, so the title
-reads "<left folder> — <right folder>". Network locations never show user
-names or passwords, and long names are shortened in the middle.
+reads "[<side>] <folder>" (matching the macOS title bar proxy icon). Network
+locations never show user names or passwords, and long names are shortened
+in the middle.
 """
 from __future__ import annotations
 
@@ -14,7 +15,6 @@ from ..core.i18n import tr
 
 #: Longest folder name shown in the title before it is shortened.
 MAX_NAME_CHARS = 40
-_SEPARATOR = " — "
 _URL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*://")
 
 
@@ -68,9 +68,15 @@ def folder_title(path: str) -> str:
     return _shorten(name)
 
 
-def window_title(left_path: str, right_path: str) -> str:
-    """Title for the main window: both panels' folders, or the app name if neither is known."""
-    left, right = folder_title(left_path), folder_title(right_path)
-    if left and right:
-        return f"{left}{_SEPARATOR}{right}"
-    return left or right or tr("ATBCmder")
+def window_title(active_path: str, active_side: str = "") -> str:
+    """Title for the main window: active panel side badge and folder, or the app name."""
+    name = folder_title(active_path)
+    if not name:
+        return tr("ATBCmder")
+    side_label = {
+        "left": tr("Left"),
+        "right": tr("Right"),
+    }.get(active_side)
+    if side_label:
+        return f"[{side_label}] {name}"
+    return name

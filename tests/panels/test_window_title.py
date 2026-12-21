@@ -29,13 +29,17 @@ def test_folder_title(path, expected):
     "smb://dave:pw@nas.local/",
 ])
 def test_network_titles_never_include_credentials(path):
-    title = window_title(path, "/tmp")
+    title = window_title(path, "left")
     for secret in ("secret", "hunter2", "pw@", "ana:", "bob", "dave"):
         assert secret not in title
 
 
-def test_title_reads_left_dash_right():
-    assert window_title("/a/Projects", "/b/Downloads") == "Projects — Downloads"
+def test_title_includes_active_side_badge():
+    assert window_title("/a/Projects", "left") == "[Left] Projects"
+    assert window_title("/b/Downloads", "right") == "[Right] Downloads"
+    assert window_title("/a/Projects") == "Projects"
+    assert window_title("", "left") == "ATBCmder"
+    assert window_title("") == "ATBCmder"
 
 
 def test_long_names_are_shortened_in_the_middle():
@@ -77,11 +81,19 @@ def test_main_window_title_follows_navigation(main_win, qtbot):
     win, left, right = main_win
     win.left_panel.current_model().navigate_to(str(left))
     win.right_panel.current_model().navigate_to(str(right))
-    qtbot.waitUntil(lambda: win.windowTitle() == "LeftFolder — RightFolder", timeout=3000)
+    qtbot.waitUntil(lambda: win.windowTitle() == "[Left] LeftFolder", timeout=3000)
     sub = left / "Inner"
     sub.mkdir()
     win.left_panel.current_model().navigate_to(str(sub))
-    qtbot.waitUntil(lambda: win.windowTitle() == "Inner — RightFolder", timeout=3000)
+    qtbot.waitUntil(lambda: win.windowTitle() == "[Left] Inner", timeout=3000)
+    right_sub = right / "Other"
+    right_sub.mkdir()
+    win.right_panel.current_model().navigate_to(str(right_sub))
+    qtbot.waitUntil(
+        lambda: os.path.basename(win.right_panel.current_model().current_path) == "Other",
+        timeout=3000,
+    )
+    assert win.windowTitle() == "[Left] Inner"
     assert win.windowTitle() != "ATBCmder"
 
 
@@ -90,4 +102,28 @@ def test_window_file_path_tracks_active_local_folder(main_win, qtbot):
     win.left_panel.current_model().navigate_to(str(left))
     win.right_panel.current_model().navigate_to(str(right))
     win._set_active_panel(win.right_panel)
+    qtbot.waitUntil(lambda: win.windowTitle() == "[Right] RightFolder", timeout=3000)
     qtbot.waitUntil(lambda: os.path.normpath(win.windowFilePath()) == os.path.normpath(str(right)), timeout=3000)
+    win.toggle_panel_focus()
+    qtbot.waitUntil(lambda: win.windowTitle() == "[Left] LeftFolder", timeout=3000)
+    qtbot.waitUntil(lambda: os.path.normpath(win.windowFilePath()) == os.path.normpath(str(left)), timeout=3000)
+    win.active_panel = win.right_panel
+    assert win.windowTitle() == "[Right] RightFolder"
+
+
+def test_window_title_side_badge_is_localized(main_win, qtbot):
+    from atbcmder.core import i18n
+
+    win, left, right = main_win
+    prev_lang = i18n.current_language()
+    try:
+        i18n.set_language("zh_CN")
+        win.left_panel.current_model().navigate_to(str(left))
+        win.right_panel.current_model().navigate_to(str(right))
+        win._set_active_panel(win.left_panel)
+        win.retranslate_ui()
+        assert win.windowTitle() == "[左] LeftFolder"
+        win._set_active_panel(win.right_panel)
+        assert win.windowTitle() == "[右] RightFolder"
+    finally:
+        i18n.set_language(prev_lang)

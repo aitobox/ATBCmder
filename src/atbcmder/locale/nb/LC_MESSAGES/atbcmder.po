@@ -2367,8 +2367,9 @@ msgstr "Kommandohistorikkoppføringer:"
 msgid "Command:"
 msgstr "Kommando:"
 
-#~ msgid "Commands"
-#~ msgstr "Kommandoer"
+#: src/atbcmder/ui/main_window_menus.py:497
+msgid "Commands"
+msgstr "Kommandoer"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11167,8 +11168,9 @@ msgstr "Vis snarveilinje"
 msgid "Show &File Properties"
 msgstr "&Vis egenskaper"
 
-#~ msgid "Show &Hidden/System Files"
-#~ msgstr "&Vis skjulte/system-filer"
+#: src/atbcmder/ui/main_window_menus.py:645
+msgid "Show &Hidden/System Files"
+msgstr "&Vis skjulte/system-filer"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11565,8 +11567,9 @@ msgstr ""
 "Vis vertikal verktøylinje mellom filpaneler. Krever omstart av A"
 "TBCmder for å tre i kraft."
 
-#~ msgid "Show/Hide &Function Key Buttons"
-#~ msgstr "Vis/skjul &funksjonstastknapper"
+#: src/atbcmder/ui/main_window_menus.py:672
+msgid "Show/Hide &Function Key Buttons"
+msgstr "Vis/skjul &funksjonstastknapper"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15834,8 +15837,10 @@ msgstr "System"
 msgid "Favorites"
 msgstr "Favoritter"
 
-#~ msgid "Show"
-#~ msgstr "Vis"
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "Vis"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18967,69 +18972,53 @@ msgstr "Flytt til høyre panel"
 msgid "Move to top panel"
 msgstr "Flytt til øverste panel"
 
-#: src/atbcmder/ui/main_window_menus.py:1102
-msgid "(No open viewers or editors)"
-msgstr "(Ingen åpne visere eller redigeringsprogrammer)"
+#~ msgid "(No open viewers or editors)"
+#~ msgstr "(Ingen åpne visere eller redigeringsprogrammer)"
 
-#: src/atbcmder/ui/main_window_menus.py:573
-msgid "Go"
-msgstr "Gå"
+#~ msgid "Go"
+#~ msgstr "Gå"
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Hide &Function Key Buttons"
-msgstr "Skjul &funksjonstastknapper"
+#~ msgid "Hide &Function Key Buttons"
+#~ msgstr "Skjul &funksjonstastknapper"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Hide &Hidden Files"
-msgstr "Skjul skjulte &filer"
+#~ msgid "Hide &Hidden Files"
+#~ msgstr "Skjul skjulte &filer"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Hide &Toolbar"
-msgstr "Skjul &verktøylinje"
+#~ msgid "Hide &Toolbar"
+#~ msgstr "Skjul &verktøylinje"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Hide Semantic Command"
-msgstr "Skjul semantisk kommando"
+#~ msgid "Hide Semantic Command"
+#~ msgstr "Skjul semantisk kommando"
 
-#: src/atbcmder/ui/main_window_menus.py:688
-msgid "Hide System Status in Toolbar"
-msgstr "Skjul systemstatus i verktøylinjen"
+#~ msgid "Hide System Status in Toolbar"
+#~ msgstr "Skjul systemstatus i verktøylinjen"
 
-#: src/atbcmder/ui/main_window_menus.py:1059
-msgid "Minimize"
-msgstr "Minimer"
+#~ msgid "Minimize"
+#~ msgstr "Minimer"
 
-#: src/atbcmder/ui/main_window_menus.py:343
-msgid "Quit"
-msgstr "Avslutt"
+#~ msgid "Quit"
+#~ msgstr "Avslutt"
 
-#: src/atbcmder/ui/main_window_menus.py:1034
-msgid "Settings..."
-msgstr "Innstillinger..."
+#~ msgid "Settings..."
+#~ msgstr "Innstillinger..."
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Show &Function Key Buttons"
-msgstr "Vis &funksjonstastknapper"
+#~ msgid "Show &Function Key Buttons"
+#~ msgstr "Vis &funksjonstastknapper"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Show &Hidden Files"
-msgstr "&Vis skjulte filer"
+#~ msgid "Show &Hidden Files"
+#~ msgstr "&Vis skjulte filer"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Show &Toolbar"
-msgstr "Vis &verktøylinje"
+#~ msgid "Show &Toolbar"
+#~ msgstr "Vis &verktøylinje"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Show Semantic Command"
-msgstr "Vis semantisk kommando"
+#~ msgid "Show Semantic Command"
+#~ msgstr "Vis semantisk kommando"
 
-#: src/atbcmder/ui/main_window_menus.py:1055
-msgid "Window"
-msgstr "Vindu"
+#~ msgid "Window"
+#~ msgstr "Vindu"
 
-#: src/atbcmder/ui/main_window_menus.py:1064
-msgid "Zoom"
-msgstr "Zoom"
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
 
 #: src/atbcmder/ui/copy_dialog.py:120
 #: src/atbcmder/ui/copy_dialog.py:430

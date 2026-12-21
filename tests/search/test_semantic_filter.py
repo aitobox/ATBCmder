@@ -366,9 +366,8 @@ def test_show_menu_toggles_the_complete_semantic_command_row(qtbot, tmp_path) ->
     window._cfg.save = MagicMock()
 
     action = window._cmd_actions["cm_VisSemanticCommand"][0]
-    # Since #452 the item names its action instead of carrying a check mark.
-    assert action.property("toggleShown") is True
-    assert action.text() == "Hide Semantic Command"
+    assert action.isCheckable()
+    assert action.isChecked()
     assert window.cmd_line_widget.sizePolicy().verticalPolicy() == QSizePolicy.Policy.Fixed
 
     window.cmd_VisSemanticCommand(False)
@@ -410,7 +409,7 @@ def test_slash_shortcut_restores_hidden_semantic_command_row(qtbot, tmp_path, mo
         QTest.keyClick(window.active_panel.current_view(), Qt.Key.Key_Slash)
 
     qtbot.waitUntil(lambda: not window.cmd_line_widget.isHidden(), timeout=1000)
-    assert action.property("toggleShown") is True
+    assert action.isChecked()
     assert window.cmd_edit.text() == "/"
     assert sb is None or sb.isHidden()
     window._cfg.set.assert_called_with("ui", "cmdline_visible", True)

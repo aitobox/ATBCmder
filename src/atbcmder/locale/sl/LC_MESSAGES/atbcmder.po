@@ -2381,8 +2381,9 @@ msgstr "Vnosi v zgodovino ukazov:"
 msgid "Command:"
 msgstr "Ukaz:"
 
-#~ msgid "Commands"
-#~ msgstr "Ukazi"
+#: src/atbcmder/ui/main_window_menus.py:497
+msgid "Commands"
+msgstr "Ukazi"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11218,8 +11219,9 @@ msgstr "Prikaži vrstico z bližnjicami"
 msgid "Show &File Properties"
 msgstr "Pokaži &lastnosti datoteke"
 
-#~ msgid "Show &Hidden/System Files"
-#~ msgstr "Pokaži &skrite in sistemske datoteke"
+#: src/atbcmder/ui/main_window_menus.py:645
+msgid "Show &Hidden/System Files"
+msgstr "Pokaži &skrite in sistemske datoteke"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11620,8 +11622,9 @@ msgstr ""
 "Pokaži navpično orodno vrstico med ploščami datotek. Za uveljavi"
 "tev je potreben ponovni zagon ATBCmder."
 
-#~ msgid "Show/Hide &Function Key Buttons"
-#~ msgstr "Pokaži/skrij &gumbe funkcijskih tipk"
+#: src/atbcmder/ui/main_window_menus.py:672
+msgid "Show/Hide &Function Key Buttons"
+msgstr "Pokaži/skrij &gumbe funkcijskih tipk"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15893,8 +15896,10 @@ msgstr "Kot sistem"
 msgid "Favorites"
 msgstr "Priljubljeno"
 
-#~ msgid "Show"
-#~ msgstr "Pokaži"
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "Pokaži"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19026,69 +19031,53 @@ msgstr "Premakni v desno ploščo"
 msgid "Move to top panel"
 msgstr "Premakni v zgornjo ploščo"
 
-#: src/atbcmder/ui/main_window_menus.py:1102
-msgid "(No open viewers or editors)"
-msgstr "(Ni odprtih pregledovalnikov ali urejevalnikov)"
+#~ msgid "(No open viewers or editors)"
+#~ msgstr "(Ni odprtih pregledovalnikov ali urejevalnikov)"
 
-#: src/atbcmder/ui/main_window_menus.py:573
-msgid "Go"
-msgstr "Pojdi"
+#~ msgid "Go"
+#~ msgstr "Pojdi"
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Hide &Function Key Buttons"
-msgstr "Skrij &gumbe funkcijskih tipk"
+#~ msgid "Hide &Function Key Buttons"
+#~ msgstr "Skrij &gumbe funkcijskih tipk"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Hide &Hidden Files"
-msgstr "Skrij &skrite datoteke"
+#~ msgid "Hide &Hidden Files"
+#~ msgstr "Skrij &skrite datoteke"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Hide &Toolbar"
-msgstr "Skrij &orodno vrstico"
+#~ msgid "Hide &Toolbar"
+#~ msgstr "Skrij &orodno vrstico"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Hide Semantic Command"
-msgstr "Skrij pomenski ukaz"
+#~ msgid "Hide Semantic Command"
+#~ msgstr "Skrij pomenski ukaz"
 
-#: src/atbcmder/ui/main_window_menus.py:688
-msgid "Hide System Status in Toolbar"
-msgstr "Skrij stanje sistema v orodni vrstici"
+#~ msgid "Hide System Status in Toolbar"
+#~ msgstr "Skrij stanje sistema v orodni vrstici"
 
-#: src/atbcmder/ui/main_window_menus.py:1059
-msgid "Minimize"
-msgstr "Minimiraj"
+#~ msgid "Minimize"
+#~ msgstr "Minimiraj"
 
-#: src/atbcmder/ui/main_window_menus.py:343
-msgid "Quit"
-msgstr "Končaj"
+#~ msgid "Quit"
+#~ msgstr "Končaj"
 
-#: src/atbcmder/ui/main_window_menus.py:1034
-msgid "Settings..."
-msgstr "Nastavitve..."
+#~ msgid "Settings..."
+#~ msgstr "Nastavitve..."
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Show &Function Key Buttons"
-msgstr "Pokaži &gumbe funkcijskih tipk"
+#~ msgid "Show &Function Key Buttons"
+#~ msgstr "Pokaži &gumbe funkcijskih tipk"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Show &Hidden Files"
-msgstr "Pokaži &skrite datoteke"
+#~ msgid "Show &Hidden Files"
+#~ msgstr "Pokaži &skrite datoteke"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Show &Toolbar"
-msgstr "Pokaži &orodno vrstico"
+#~ msgid "Show &Toolbar"
+#~ msgstr "Pokaži &orodno vrstico"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Show Semantic Command"
-msgstr "Pokaži pomenski ukaz"
+#~ msgid "Show Semantic Command"
+#~ msgstr "Pokaži pomenski ukaz"
 
-#: src/atbcmder/ui/main_window_menus.py:1055
-msgid "Window"
-msgstr "Okno"
+#~ msgid "Window"
+#~ msgstr "Okno"
 
-#: src/atbcmder/ui/main_window_menus.py:1064
-msgid "Zoom"
-msgstr "Povečava"
+#~ msgid "Zoom"
+#~ msgstr "Povečava"
 
 #: src/atbcmder/ui/copy_dialog.py:120
 #: src/atbcmder/ui/copy_dialog.py:430

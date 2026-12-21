@@ -2373,8 +2373,9 @@ msgstr "Записи истории команд:"
 msgid "Command:"
 msgstr "Команда:"
 
-#~ msgid "Commands"
-#~ msgstr "Команды"
+#: src/atbcmder/ui/main_window_menus.py:497
+msgid "Commands"
+msgstr "Команды"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11283,8 +11284,9 @@ msgstr "Показать панель ярлыков"
 msgid "Show &File Properties"
 msgstr "С&войства файла..."
 
-#~ msgid "Show &Hidden/System Files"
-#~ msgstr "По&казать скрытые/системные файлы"
+#: src/atbcmder/ui/main_window_menus.py:645
+msgid "Show &Hidden/System Files"
+msgstr "По&казать скрытые/системные файлы"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11688,8 +11690,9 @@ msgstr ""
 "Показывать вертикальную панель инструментов между панелями. Треб"
 "уется перезапуск ATBCmder."
 
-#~ msgid "Show/Hide &Function Key Buttons"
-#~ msgstr "Показать/скрыть &функциональные клавиши"
+#: src/atbcmder/ui/main_window_menus.py:672
+msgid "Show/Hide &Function Key Buttons"
+msgstr "Показать/скрыть &функциональные клавиши"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15906,8 +15909,10 @@ msgstr "Как в системе"
 msgid "Favorites"
 msgstr "Избранное"
 
-#~ msgid "Show"
-#~ msgstr "Показать"
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "Показать"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19039,69 +19044,53 @@ msgstr "Переместить в правую панель"
 msgid "Move to top panel"
 msgstr "Переместить в верхнюю панель"
 
-#: src/atbcmder/ui/main_window_menus.py:1102
-msgid "(No open viewers or editors)"
-msgstr "(Нет открытых просмотрщиков или редакторов)"
+#~ msgid "(No open viewers or editors)"
+#~ msgstr "(Нет открытых просмотрщиков или редакторов)"
 
-#: src/atbcmder/ui/main_window_menus.py:573
-msgid "Go"
-msgstr "Переход"
+#~ msgid "Go"
+#~ msgstr "Переход"
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Hide &Function Key Buttons"
-msgstr "Скрыть &функциональные клавиши"
+#~ msgid "Hide &Function Key Buttons"
+#~ msgstr "Скрыть &функциональные клавиши"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Hide &Hidden Files"
-msgstr "Скрыть с&крытые файлы"
+#~ msgid "Hide &Hidden Files"
+#~ msgstr "Скрыть с&крытые файлы"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Hide &Toolbar"
-msgstr "Скрыть &панель инструментов"
+#~ msgid "Hide &Toolbar"
+#~ msgstr "Скрыть &панель инструментов"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Hide Semantic Command"
-msgstr "Скрыть семантическую команду"
+#~ msgid "Hide Semantic Command"
+#~ msgstr "Скрыть семантическую команду"
 
-#: src/atbcmder/ui/main_window_menus.py:688
-msgid "Hide System Status in Toolbar"
-msgstr "Скрыть состояние системы на панели инструментов"
+#~ msgid "Hide System Status in Toolbar"
+#~ msgstr "Скрыть состояние системы на панели инструментов"
 
-#: src/atbcmder/ui/main_window_menus.py:1059
-msgid "Minimize"
-msgstr "Свернуть"
+#~ msgid "Minimize"
+#~ msgstr "Свернуть"
 
-#: src/atbcmder/ui/main_window_menus.py:343
-msgid "Quit"
-msgstr "Завершить"
+#~ msgid "Quit"
+#~ msgstr "Завершить"
 
-#: src/atbcmder/ui/main_window_menus.py:1034
-msgid "Settings..."
-msgstr "Настройки..."
+#~ msgid "Settings..."
+#~ msgstr "Настройки..."
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Show &Function Key Buttons"
-msgstr "Показать &функциональные клавиши"
+#~ msgid "Show &Function Key Buttons"
+#~ msgstr "Показать &функциональные клавиши"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Show &Hidden Files"
-msgstr "По&казать скрытые файлы"
+#~ msgid "Show &Hidden Files"
+#~ msgstr "По&казать скрытые файлы"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Show &Toolbar"
-msgstr "Показать &панель инструментов"
+#~ msgid "Show &Toolbar"
+#~ msgstr "Показать &панель инструментов"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Show Semantic Command"
-msgstr "Показать семантическую команду"
+#~ msgid "Show Semantic Command"
+#~ msgstr "Показать семантическую команду"
 
-#: src/atbcmder/ui/main_window_menus.py:1055
-msgid "Window"
-msgstr "Окно"
+#~ msgid "Window"
+#~ msgstr "Окно"
 
-#: src/atbcmder/ui/main_window_menus.py:1064
-msgid "Zoom"
-msgstr "Изменить масштаб"
+#~ msgid "Zoom"
+#~ msgstr "Изменить масштаб"
 
 #: src/atbcmder/ui/copy_dialog.py:120
 #: src/atbcmder/ui/copy_dialog.py:430

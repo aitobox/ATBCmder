@@ -208,7 +208,7 @@ Detecting differences between configuration revisions, source code files, or dat
 
 ### 3.1 Launching File Diff
 
-- **Compare Two Selected Files**: In a single panel, select exactly two files and press **`Meta+Shift+F12`** (`⌘⇧F12`) or choose **File ➔ Compare by Contents**.
+- **Compare Two Selected Files**: In a single panel, select exactly two files and press **`Meta+Shift+F12`** (`⌘⇧F12`) or choose **Commands ➔ Compare by Content...**.
 - **Compare Opposing Files**: Highlight a file in the Left Panel, highlight the corresponding file in the Right Panel, and trigger `cm_CompareContents`.
 - **Supported Commands**: `cm_CompareContents`, `cm_FileDiff`, and `cm_CompareByContent` all route to the side-by-side comparison engine.
 
@@ -294,7 +294,7 @@ Keeping directory trees synchronized across local disks, backup drives, and netw
 ### 4.1 Launching Directory Sync
 
 1. Open the **Source directory** in the Left Panel and the **Destination directory** in the Right Panel.
-2. Press **`Shift+F12`** (`⇧F12`) or choose **Tools ➔ Synchronize Dirs...**.
+2. Press **`Shift+F12`** (`⇧F12`) or choose **Commands ➔ Synchronize Dirs...**.
 3. The Synchronize Directories dialog appears with both paths pre-populated in the header cards.
 
 ---
@@ -368,7 +368,7 @@ Locating specific files across nested folder structures is a common administrati
 
 ### 5.1 Launching Search
 
-- Press **`Cmd+F`** (`⌘F`) in any panel, or choose **Tools ➔ Search...**.
+- Press **`Cmd+F`** (`⌘F`) in any panel, or choose **Commands ➔ Search Files...**.
 - The search dialog opens with the **Search in directory** field pre-filled with the active panel’s current path and automatically focuses the **File Names Pattern** input for immediate typing, while guarding against accidental search cancellation from `Enter` key double-triggering.
 
 ---
@@ -631,7 +631,7 @@ Standard file deletion merely unlinks directory entries, leaving raw data blocks
 
 While ATBCmder excels at graphical dual-panel workflows, shell access is often required for compilation, git branches, or server management:
 
-- Press **`Ctrl+J`** (`⌃J`) or choose **Tools ➔ Run Terminal**.
+- Press **`Ctrl+J`** (`⌃J`) or choose **Commands ➔ Run Terminal**.
 - ATBCmder opens macOS **Terminal.app** (or your configured default terminal emulator) with its working directory initialized to the exact path open in the active panel—no typing `cd /Users/...` or dragging folders required.
 - **Executing Commands from the Bottom Command Bar**:
   - In standard builds, typing an external shell command in the bottom command bar opens your terminal in the active directory with the command pre-filled cleanly at the prompt.

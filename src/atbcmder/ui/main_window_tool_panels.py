@@ -52,7 +52,10 @@ class ToolPanelsMixin:
         """Set visibility of System Status capsule widget in toolbar."""
         self._status_widget_visible = bool(visible)
         # Sync all registered cm_VisSystemStatus actions
-        self._sync_cmd_actions_checked("cm_VisSystemStatus", self._status_widget_visible)
+        for action in self._cmd_actions.get("cm_VisSystemStatus", []):
+            signals_blocked = action.blockSignals(True)
+            action.setChecked(self._status_widget_visible)
+            action.blockSignals(signals_blocked)
         self._cfg.set("ui", "status_widget_visible", self._status_widget_visible)
         self._cfg.save()
         if not self._status_widget_visible:

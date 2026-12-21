@@ -602,7 +602,7 @@ ATBCmder stores all user settings in cleanly structured, human-readable XML file
 - **Linux / UNIX Path**:  
   `~/.config/atbcmder/`
 - **Direct Access Command**:  
-  Execute **`cm_OpenConfigDirectory`** (or choose **Tools ➔ Open Configuration Directory** from the menu) to instantly navigate the active panel directly to this folder.
+  Execute **`cm_OpenConfigDirectory`** (or choose **Configuration ➔ Open Configuration Directory** from the menu) to instantly navigate the active panel directly to this folder.
 
 ```
 ~/Library/Preferences/atbcmder/
@@ -619,7 +619,7 @@ ATBCmder stores all user settings in cleanly structured, human-readable XML file
 
 To create an all-in-one portable backup of your ATBCmder environment:
 
-1. Choose **Tools ➔ Export Configuration...** from the menu bar (or execute `cm_ExportConfiguration`).
+1. Choose **Configuration ➔ Export Configuration...** from the menu bar (or execute `cm_ExportConfiguration`).
 2. Select your destination directory and choose a filename (default: `atbcmder-config.zip`).
 3. Click **Save**.
 
@@ -631,7 +631,7 @@ ATBCmder flushes all pending memory changes to disk, gathers all configuration X
 
 To restore a configuration backup onto a new machine or revert to a known good state:
 
-1. Choose **Tools ➔ Import Configuration...** from the menu bar (or execute `cm_ImportConfiguration`).
+1. Choose **Configuration ➔ Import Configuration...** from the menu bar (or execute `cm_ImportConfiguration`).
 2. Select your previously exported `atbcmder-config.zip` archive.
 3. Confirm the warning prompt:
    > Importing will replace all current settings with the contents of the selected file. Continue?

@@ -2418,8 +2418,9 @@ msgstr "Εγγραφές ιστορικού εντολών:"
 msgid "Command:"
 msgstr "Εντολή:"
 
-#~ msgid "Commands"
-#~ msgstr "Εντολές"
+#: src/atbcmder/ui/main_window_menus.py:497
+msgid "Commands"
+msgstr "Εντολές"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11347,8 +11348,9 @@ msgstr "Εμφάνιση γραμμής συντομεύσεων"
 msgid "Show &File Properties"
 msgstr "Εμφάνιση Ιδιοτήτων Αρχείων"
 
-#~ msgid "Show &Hidden/System Files"
-#~ msgstr "Εμφάνιση Κρυφών Αρχείων/Αρχείων Συστήματος"
+#: src/atbcmder/ui/main_window_menus.py:645
+msgid "Show &Hidden/System Files"
+msgstr "Εμφάνιση Κρυφών Αρχείων/Αρχείων Συστήματος"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11757,8 +11759,9 @@ msgstr ""
 "Εμφάνιση κάθετης γραμμής εργαλείων μεταξύ των πλαισίων αρχείων. "
 "Απαιτείται επανεκκίνηση του ATBCmder για να τεθεί σε ισχύ."
 
-#~ msgid "Show/Hide &Function Key Buttons"
-#~ msgstr "Εμφάνιση/Απόκρυψη πλήκτρων &λειτουργίας"
+#: src/atbcmder/ui/main_window_menus.py:672
+msgid "Show/Hide &Function Key Buttons"
+msgstr "Εμφάνιση/Απόκρυψη πλήκτρων &λειτουργίας"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -16087,8 +16090,10 @@ msgstr "Όπως το σύστημα"
 msgid "Favorites"
 msgstr "Αγαπημένα"
 
-#~ msgid "Show"
-#~ msgstr "Εμφάνιση"
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "Εμφάνιση"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19220,69 +19225,53 @@ msgstr "Μετακίνηση στο δεξί πλαίσιο"
 msgid "Move to top panel"
 msgstr "Μετακίνηση στο επάνω πλαίσιο"
 
-#: src/atbcmder/ui/main_window_menus.py:1102
-msgid "(No open viewers or editors)"
-msgstr "(Δεν υπάρχουν ανοιχτές προβολές ή επεξεργαστές)"
+#~ msgid "(No open viewers or editors)"
+#~ msgstr "(Δεν υπάρχουν ανοιχτές προβολές ή επεξεργαστές)"
 
-#: src/atbcmder/ui/main_window_menus.py:573
-msgid "Go"
-msgstr "Μετάβαση"
+#~ msgid "Go"
+#~ msgstr "Μετάβαση"
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Hide &Function Key Buttons"
-msgstr "Απόκρυψη πλήκτρων &λειτουργίας"
+#~ msgid "Hide &Function Key Buttons"
+#~ msgstr "Απόκρυψη πλήκτρων &λειτουργίας"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Hide &Hidden Files"
-msgstr "Απόκρυψη &κρυφών αρχείων"
+#~ msgid "Hide &Hidden Files"
+#~ msgstr "Απόκρυψη &κρυφών αρχείων"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Hide &Toolbar"
-msgstr "Απόκρυψη &γραμμής εργαλείων"
+#~ msgid "Hide &Toolbar"
+#~ msgstr "Απόκρυψη &γραμμής εργαλείων"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Hide Semantic Command"
-msgstr "Απόκρυψη σημασιολογικής εντολής"
+#~ msgid "Hide Semantic Command"
+#~ msgstr "Απόκρυψη σημασιολογικής εντολής"
 
-#: src/atbcmder/ui/main_window_menus.py:688
-msgid "Hide System Status in Toolbar"
-msgstr "Απόκρυψη κατάστασης συστήματος στη γραμμή εργαλείων"
+#~ msgid "Hide System Status in Toolbar"
+#~ msgstr "Απόκρυψη κατάστασης συστήματος στη γραμμή εργαλείων"
 
-#: src/atbcmder/ui/main_window_menus.py:1059
-msgid "Minimize"
-msgstr "Ελαχιστοποίηση"
+#~ msgid "Minimize"
+#~ msgstr "Ελαχιστοποίηση"
 
-#: src/atbcmder/ui/main_window_menus.py:343
-msgid "Quit"
-msgstr "Έξοδος"
+#~ msgid "Quit"
+#~ msgstr "Έξοδος"
 
-#: src/atbcmder/ui/main_window_menus.py:1034
-msgid "Settings..."
-msgstr "Ρυθμίσεις..."
+#~ msgid "Settings..."
+#~ msgstr "Ρυθμίσεις..."
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Show &Function Key Buttons"
-msgstr "Εμφάνιση πλήκτρων &λειτουργίας"
+#~ msgid "Show &Function Key Buttons"
+#~ msgstr "Εμφάνιση πλήκτρων &λειτουργίας"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Show &Hidden Files"
-msgstr "Εμφάνιση &κρυφών αρχείων"
+#~ msgid "Show &Hidden Files"
+#~ msgstr "Εμφάνιση &κρυφών αρχείων"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Show &Toolbar"
-msgstr "Εμφάνιση &γραμμής εργαλείων"
+#~ msgid "Show &Toolbar"
+#~ msgstr "Εμφάνιση &γραμμής εργαλείων"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Show Semantic Command"
-msgstr "Εμφάνιση σημασιολογικής εντολής"
+#~ msgid "Show Semantic Command"
+#~ msgstr "Εμφάνιση σημασιολογικής εντολής"
 
-#: src/atbcmder/ui/main_window_menus.py:1055
-msgid "Window"
-msgstr "Παράθυρο"
+#~ msgid "Window"
+#~ msgstr "Παράθυρο"
 
-#: src/atbcmder/ui/main_window_menus.py:1064
-msgid "Zoom"
-msgstr "Ζουμ"
+#~ msgid "Zoom"
+#~ msgstr "Ζουμ"
 
 #: src/atbcmder/ui/copy_dialog.py:120
 #: src/atbcmder/ui/copy_dialog.py:430

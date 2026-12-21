@@ -2304,8 +2304,9 @@ msgstr "명령 기록 항목:"
 msgid "Command:"
 msgstr "명령:"
 
-#~ msgid "Commands"
-#~ msgstr "명령"
+#: src/atbcmder/ui/main_window_menus.py:497
+msgid "Commands"
+msgstr "명령"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -10934,8 +10935,9 @@ msgstr "바로가기 바 표시"
 msgid "Show &File Properties"
 msgstr "파일 속성 표시(&F)"
 
-#~ msgid "Show &Hidden/System Files"
-#~ msgstr "숨김/시스템 파일 표시(&H)"
+#: src/atbcmder/ui/main_window_menus.py:645
+msgid "Show &Hidden/System Files"
+msgstr "숨김/시스템 파일 표시(&H)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11329,8 +11331,9 @@ msgid ""
 "TBCmder to take effect."
 msgstr "파일 패널 사이에 세로 도구 모음을 표시합니다. 적용하려면 ATBCmder를 다시 시작해야 합니다."
 
-#~ msgid "Show/Hide &Function Key Buttons"
-#~ msgstr "기능키 바 표시/숨기기(&F)"
+#: src/atbcmder/ui/main_window_menus.py:672
+msgid "Show/Hide &Function Key Buttons"
+msgstr "기능키 바 표시/숨기기(&F)"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15421,8 +15424,10 @@ msgstr "시스템 설정"
 msgid "Favorites"
 msgstr "즐겨찾기"
 
-#~ msgid "Show"
-#~ msgstr "표시"
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "표시"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -18554,69 +18559,53 @@ msgstr "오른쪽 패널로 이동"
 msgid "Move to top panel"
 msgstr "위쪽 패널로 이동"
 
-#: src/atbcmder/ui/main_window_menus.py:1102
-msgid "(No open viewers or editors)"
-msgstr "(열린 뷰어나 편집기가 없음)"
+#~ msgid "(No open viewers or editors)"
+#~ msgstr "(열린 뷰어나 편집기가 없음)"
 
-#: src/atbcmder/ui/main_window_menus.py:573
-msgid "Go"
-msgstr "이동"
+#~ msgid "Go"
+#~ msgstr "이동"
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Hide &Function Key Buttons"
-msgstr "기능키 바 숨기기(&F)"
+#~ msgid "Hide &Function Key Buttons"
+#~ msgstr "기능키 바 숨기기(&F)"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Hide &Hidden Files"
-msgstr "숨김 파일 숨기기(&H)"
+#~ msgid "Hide &Hidden Files"
+#~ msgstr "숨김 파일 숨기기(&H)"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Hide &Toolbar"
-msgstr "도구 모음 숨기기(&T)"
+#~ msgid "Hide &Toolbar"
+#~ msgstr "도구 모음 숨기기(&T)"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Hide Semantic Command"
-msgstr "의미론적 명령 숨기기"
+#~ msgid "Hide Semantic Command"
+#~ msgstr "의미론적 명령 숨기기"
 
-#: src/atbcmder/ui/main_window_menus.py:688
-msgid "Hide System Status in Toolbar"
-msgstr "도구 모음의 시스템 상태 숨기기"
+#~ msgid "Hide System Status in Toolbar"
+#~ msgstr "도구 모음의 시스템 상태 숨기기"
 
-#: src/atbcmder/ui/main_window_menus.py:1059
-msgid "Minimize"
-msgstr "최소화"
+#~ msgid "Minimize"
+#~ msgstr "최소화"
 
-#: src/atbcmder/ui/main_window_menus.py:343
-msgid "Quit"
-msgstr "종료"
+#~ msgid "Quit"
+#~ msgstr "종료"
 
-#: src/atbcmder/ui/main_window_menus.py:1034
-msgid "Settings..."
-msgstr "설정..."
+#~ msgid "Settings..."
+#~ msgstr "설정..."
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Show &Function Key Buttons"
-msgstr "기능키 바 표시(&F)"
+#~ msgid "Show &Function Key Buttons"
+#~ msgstr "기능키 바 표시(&F)"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Show &Hidden Files"
-msgstr "숨김 파일 표시(&H)"
+#~ msgid "Show &Hidden Files"
+#~ msgstr "숨김 파일 표시(&H)"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Show &Toolbar"
-msgstr "도구 모음 표시(&T)"
+#~ msgid "Show &Toolbar"
+#~ msgstr "도구 모음 표시(&T)"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Show Semantic Command"
-msgstr "의미론적 명령 표시"
+#~ msgid "Show Semantic Command"
+#~ msgstr "의미론적 명령 표시"
 
-#: src/atbcmder/ui/main_window_menus.py:1055
-msgid "Window"
-msgstr "윈도우"
+#~ msgid "Window"
+#~ msgstr "윈도우"
 
-#: src/atbcmder/ui/main_window_menus.py:1064
-msgid "Zoom"
-msgstr "확대/축소"
+#~ msgid "Zoom"
+#~ msgstr "확대/축소"
 
 #: src/atbcmder/ui/copy_dialog.py:120
 #: src/atbcmder/ui/copy_dialog.py:430

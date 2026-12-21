@@ -554,7 +554,7 @@ Copying large 50 GB video shoots or transferring hundreds of thousands of small 
 3. The dialog immediately dismisses, freeing the main window for continued browsing and navigation.
 
 #### Managing the Queue Window (`cm_OperationsPanel`)
-- Click the **⚡ Queue** button on the main toolbar, or select **Tools** → **Background Operations...** (`cm_OperationsPanel`).
+- Click the **⚡ Queue** button on the main toolbar, or select **Menu Commands** → **Background Operations** (`cm_OperationsPanel`).
 - **Real-Time Telemetry**: Inspect active tasks, current transferring files, streaming transfer speeds (e.g., `428.5 MB/s`), and calculated ETA countdowns.
 - **Color-Coded Statuses**:
   - `[QUEUED]`: Waiting in line.

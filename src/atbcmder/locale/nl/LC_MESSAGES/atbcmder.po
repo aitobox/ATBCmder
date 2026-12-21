@@ -2391,8 +2391,9 @@ msgstr "Invoer in de opdrachtgeschiedenis:"
 msgid "Command:"
 msgstr "Opdracht:"
 
-#~ msgid "Commands"
-#~ msgstr "Opdrachten"
+#: src/atbcmder/ui/main_window_menus.py:497
+msgid "Commands"
+msgstr "Opdrachten"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11280,8 +11281,9 @@ msgstr "Snelkoppelingsbalk tonen"
 msgid "Show &File Properties"
 msgstr "Toon bestandeigenschappen"
 
-#~ msgid "Show &Hidden/System Files"
-#~ msgstr "Toon verborgen-/systeembestanden"
+#: src/atbcmder/ui/main_window_menus.py:645
+msgid "Show &Hidden/System Files"
+msgstr "Toon verborgen-/systeembestanden"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11687,8 +11689,9 @@ msgstr ""
 "Toon verticale werkbalk tussen bestandspanelen. Vereist een hers"
 "tart van ATBCmder om van kracht te worden."
 
-#~ msgid "Show/Hide &Function Key Buttons"
-#~ msgstr "Toon/Verberg & Functietoetsknoppen"
+#: src/atbcmder/ui/main_window_menus.py:672
+msgid "Show/Hide &Function Key Buttons"
+msgstr "Toon/Verberg & Functietoetsknoppen"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15919,8 +15922,10 @@ msgstr "Systeem"
 msgid "Favorites"
 msgstr "Favorieten"
 
-#~ msgid "Show"
-#~ msgstr "Tonen"
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "Tonen"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19052,69 +19057,53 @@ msgstr "Verplaatsen naar rechterpaneel"
 msgid "Move to top panel"
 msgstr "Verplaatsen naar bovenste paneel"
 
-#: src/atbcmder/ui/main_window_menus.py:1102
-msgid "(No open viewers or editors)"
-msgstr "(Geen viewers of editors geopend)"
+#~ msgid "(No open viewers or editors)"
+#~ msgstr "(Geen viewers of editors geopend)"
 
-#: src/atbcmder/ui/main_window_menus.py:573
-msgid "Go"
-msgstr "Ga"
+#~ msgid "Go"
+#~ msgstr "Ga"
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Hide &Function Key Buttons"
-msgstr "&Functietoetsknoppen verbergen"
+#~ msgid "Hide &Function Key Buttons"
+#~ msgstr "&Functietoetsknoppen verbergen"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Hide &Hidden Files"
-msgstr "&Verborgen bestanden verbergen"
+#~ msgid "Hide &Hidden Files"
+#~ msgstr "&Verborgen bestanden verbergen"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Hide &Toolbar"
-msgstr "&Werkbalk verbergen"
+#~ msgid "Hide &Toolbar"
+#~ msgstr "&Werkbalk verbergen"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Hide Semantic Command"
-msgstr "Semantische opdracht verbergen"
+#~ msgid "Hide Semantic Command"
+#~ msgstr "Semantische opdracht verbergen"
 
-#: src/atbcmder/ui/main_window_menus.py:688
-msgid "Hide System Status in Toolbar"
-msgstr "Systeemstatus in de werkbalk verbergen"
+#~ msgid "Hide System Status in Toolbar"
+#~ msgstr "Systeemstatus in de werkbalk verbergen"
 
-#: src/atbcmder/ui/main_window_menus.py:1059
-msgid "Minimize"
-msgstr "Minimaliseer"
+#~ msgid "Minimize"
+#~ msgstr "Minimaliseer"
 
-#: src/atbcmder/ui/main_window_menus.py:343
-msgid "Quit"
-msgstr "Stop"
+#~ msgid "Quit"
+#~ msgstr "Stop"
 
-#: src/atbcmder/ui/main_window_menus.py:1034
-msgid "Settings..."
-msgstr "Instellingen..."
+#~ msgid "Settings..."
+#~ msgstr "Instellingen..."
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Show &Function Key Buttons"
-msgstr "&Functietoetsknoppen tonen"
+#~ msgid "Show &Function Key Buttons"
+#~ msgstr "&Functietoetsknoppen tonen"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Show &Hidden Files"
-msgstr "&Verborgen bestanden tonen"
+#~ msgid "Show &Hidden Files"
+#~ msgstr "&Verborgen bestanden tonen"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Show &Toolbar"
-msgstr "&Werkbalk tonen"
+#~ msgid "Show &Toolbar"
+#~ msgstr "&Werkbalk tonen"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Show Semantic Command"
-msgstr "Semantische opdracht tonen"
+#~ msgid "Show Semantic Command"
+#~ msgstr "Semantische opdracht tonen"
 
-#: src/atbcmder/ui/main_window_menus.py:1055
-msgid "Window"
-msgstr "Venster"
+#~ msgid "Window"
+#~ msgstr "Venster"
 
-#: src/atbcmder/ui/main_window_menus.py:1064
-msgid "Zoom"
-msgstr "Zoom"
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
 
 #: src/atbcmder/ui/copy_dialog.py:120
 #: src/atbcmder/ui/copy_dialog.py:430

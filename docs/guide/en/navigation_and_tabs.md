@@ -81,7 +81,7 @@ Positioned directly above each file panel, the interactive breadcrumb bar repres
    - Trigger inline path editing using any of three entry points:
      - Click the pencil **Enter Full Path and Go** button (`btn_edit_path`) positioned immediately to the left of the Parent Directory (`btn_up`) button.
      - Double-click the blank space to the right of the breadcrumb chain.
-     - Press **`Cmd+Shift+G`** (`⌘⇧G` / `Ctrl+Shift+G`), or choose **Go ➔ Enter Full Path and Go** from the menu bar.
+     - Press **`Cmd+Shift+G`** (`⌘⇧G` / `Ctrl+Shift+G`), or choose **Commands ➔ Enter Full Path and Go** from the menu bar.
    - The breadcrumb chain transforms into an inline text field pre-filled and pre-selected with the current path, ready to overwrite with `⌘V` immediately.
    - **Smart Path Normalization & Direct File Jumping**: When you press `Enter`, ATBCmder trims surrounding whitespace, strips matching outer quotes (`"..."` or `'...'`), expands `~`, `$VAR`, and `%VAR%` environment variables, resolves relative local paths against the active directory, and preserves `vfs://` URIs verbatim. If the submitted path points to an existing local **file** rather than a folder, ATBCmder automatically jumps to its parent directory and highlights that file in the panel.
    - **Inline Error Retention**: If the path does not exist or fails to load, the editor remains open with a red error border and a non-blocking status bar message so you can edit your input without re-pasting. Typing clears the red error border; pressing `Esc`, clicking outside, or clicking the pencil button again cancels and restores the breadcrumb buttons.
@@ -185,11 +185,11 @@ A Favorite Tab set encapsulates:
 ### Favorite Tabs Commands
 
 - **Save Current Tabs (`Cmd+Shift+D` / `⌘⇧D` / `Ctrl+Shift+D` / `cm_SaveFavoriteTabs`)**:
-  - Accessible via Menu **Tabs** → **Favorites** → **Save current tabs to a New Favorite Tabs**, pressing `Cmd+Shift+D`, or right-clicking the tab strip.
+  - Accessible via Menu **Favorites** → **Save current tabs to a New Favorite Tabs**, pressing `Cmd+Shift+D`, or right-clicking the tab strip.
   - Prompts you to name the workspace (e.g., `Rust Web Backend`, `Photo Editing 2026`, or `Server Deployment`).
   - Stores the workspace definition persistently in `fav_tab_config.xml`.
 - **Load Favorite Tabs (`cm_LoadFavoriteTabs`)**:
-  - Accessible via Menu **Tabs** → **Load tabs from Favorite Tabs**.
+  - Accessible via Menu **Favorites** → **Load tabs from Favorite Tabs**.
   - Opens a modal dialog listing your saved tab sets. Select a set, and both panels immediately reconstruct the full multi-tab layout.
 - **Resave Favorite Tabs (`cm_ResaveFavoriteTabs`)**:
   - Updates the currently active workspace set with any newly opened, closed, or navigated tabs without prompting for a new name.
@@ -426,7 +426,7 @@ By default, ATBCmder places the two file panels side-by-side (vertical split). O
 ![Horizontal Dual Panels Mode](images/horizontal_panels_view.png)  
 *Horizontal stacked panel orientation with top and bottom panels*
 
-- Toggle via Menu **View** → **Horizontal Panels Mode** or press `Ctrl+Shift+H` (`cm_HorizontalFilePanels`).
+- Toggle via Menu **Show** → **Horizontal Panels Mode** or press `Ctrl+Shift+H` (`cm_HorizontalFilePanels`).
 - The Active/Inactive paradigm remains identical: operations flow smoothly between Top (Source) and Bottom (Target) panels.
 
 ### Per-Tab View Settings Persistence
@@ -458,10 +458,10 @@ Here are three real-world recipes showcasing how navigation, tabs, and hotlists 
    - Navigate to `~/Projects/MyApp/dist`.
    - Open a second tab (`Cmd+T`) and navigate to `/var/log`.
 3. **Save Favorite Workspace**:
-   - Choose Menu **Tabs** → **Favorites** → **Save current tabs to a New Favorite Tabs** (`cm_SaveFavoriteTabs`).
+   - Choose Menu **Favorites** → **Save current tabs to a New Favorite Tabs** (`cm_SaveFavoriteTabs`).
    - Enter `MyApp FullStack` and press `Enter`.
 4. **Instant Restoration**:
-   - Whenever you work on this project, simply select **Tabs** → **Load tabs from Favorite Tabs** (`cm_LoadFavoriteTabs`) and pick `MyApp FullStack`. Both panels will instantly configure all four tabs with your exact paths and lock settings.
+   - Whenever you work on this project, simply select **Favorites** → **Load tabs from Favorite Tabs** (`cm_LoadFavoriteTabs`) and pick `MyApp FullStack`. Both panels will instantly configure all four tabs with your exact paths and lock settings.
 
 ---
 

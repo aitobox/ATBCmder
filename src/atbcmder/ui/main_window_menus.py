@@ -34,23 +34,6 @@ def _disable_menu_role_heuristic(action: QAction) -> None:
         action.setMenuRole(QAction.MenuRole.NoRole)
 
 
-# Top-level windows listed in the Window menu (#452). Viewers and editors can
-# also opt in with the "atbToolWindow" property.
-_TOOL_WINDOW_CLASSES = frozenset({
-    "UniversalViewerDialog", "EditorWindow",
-})
-
-
-def _raise_window(widget) -> None:
-    try:
-        if widget.isMinimized():
-            widget.showNormal()
-        widget.raise_()
-        widget.activateWindow()
-    except RuntimeError:
-        pass
-
-
 class MenusMixin:
     """Menu bar construction, menu shortcut sync, the favorites menu and open-with helpers. Mixed into ``MainWindow``."""
 
@@ -66,15 +49,8 @@ class MenusMixin:
                 old_menu.deleteLater()
             except RuntimeError:
                 pass
-        for old_act in getattr(self, "_offmenu_actions", ()):
-            try:
-                self.removeAction(old_act)
-                old_act.deleteLater()
-            except RuntimeError:
-                pass
         self._owned_menu_actions = []
         self._owned_menu_menus = []
-        self._offmenu_actions = []
 
         menubar = self.menuBar()
 
@@ -85,18 +61,15 @@ class MenusMixin:
         # ("Start Dictation", "Emoji & Symbols"). It must be built before Mark,
         # which shares its Select All action.
         edit_menu = self._build_edit_menu(menubar)
-        # Standard macOS order (#452): File, Edit, View, Go, Mark, Tools,
-        # Network, Tabs, Window, Help. View must come before Go and Tools, which
-        # share no actions with it but rely on its Flat view action existing.
-        show_menu = self._build_show_menu(menubar)
-        go_menu = self._build_go_menu(menubar)
         mark_menu = self._build_mark_menu(menubar)
-        self.tools_menu = self._build_tools_menu(menubar)
+        commands_menu = self._build_commands_menu(menubar)
+        show_menu = self._build_show_menu(menubar)
         network_menu = self._build_network_menu(menubar)
         tabs_menu = self._build_tabs_menu(menubar)
-        window_menu = self._build_window_menu(menubar)
+        self._fav_menu = self._build_fav_menu(menubar)
+        self.tools_menu = self._build_tools_menu(menubar)
+        config_menu = self._build_config_menu(menubar)
         help_menu = self._build_help_menu(menubar)
-        self._register_offmenu_settings_actions()
 
         # Sync all menu shortcuts
         self._sync_menu_shortcuts()
@@ -111,15 +84,15 @@ class MenusMixin:
         all_menus = [
             file_menu,
             edit_menu,
-            show_menu,
-            go_menu,
             mark_menu,
-            self.tools_menu,
+            commands_menu,
+            show_menu,
             network_menu,
             self._saved_connections_menu,
             tabs_menu,
             self._fav_menu,
-            window_menu,
+            self.tools_menu,
+            config_menu,
             help_menu,
         ]
         for m in all_menus:
@@ -164,50 +137,6 @@ class MenusMixin:
             if info and info.description:
                 action.setToolTip(tr(info.description))  # i18n: dynamic
                 action.setStatusTip(tr(info.description))  # i18n: dynamic
-
-    def _make_show_hide_action(self, cmd_id: str, show_text: str, hide_text: str,
-                               shown: bool, handler: Callable[..., object]) -> QAction:
-        """A menu item that reads "Show X" or "Hide X" for the current state (#452)."""
-        action = QAction(hide_text if shown else show_text, self)
-        action.setProperty("showHideTexts", (show_text, hide_text))
-        action.setProperty("toggleShown", shown)
-        # Not checkable: a check mark next to "Hide X" would contradict the label.
-        action.triggered.connect(lambda _checked=False: handler())
-        self._add_cmd_action(cmd_id, action)
-        return action
-
-    @staticmethod
-    def _apply_show_hide_state(action: QAction, shown: bool) -> bool:
-        """Update a show/hide menu item; return False for other actions."""
-        texts = action.property("showHideTexts")
-        if not texts:
-            return False
-        show_text, hide_text = texts
-        action.setProperty("toggleShown", shown)
-        action.setText(hide_text if shown else show_text)
-        return True
-
-    def _register_offmenu_settings_actions(self) -> None:
-        """Keep commands whose pages moved to Settings reachable by shortcut (#452).
-
-        The Configuration menu is gone: its four "Configuration of ..." items are
-        pages in Settings. Their commands and user hotkeys keep working through
-        window-level actions that are not shown in any menu.
-        """
-        entries = (
-            ("cm_ConfigDirHotList", tr("Configuration of Directory Hotlist"), self.cmd_ConfigDirHotList),
-            ("cm_FileAssoc", tr("Configuration of File &Associations"), self.cmd_FileAssoc),
-            ("cm_ConfigFolderTabs", tr("Configuration of folder tabs"), self.cmd_ConfigFolderTabs),
-            ("cm_ConfigArchivers", tr("Configuration of Archivers"), self.cmd_ConfigArchivers),
-        )
-        for cmd_id, text, handler in entries:
-            action = QAction(text, self)
-            action.setMenuRole(QAction.MenuRole.NoRole)
-            action.setProperty("offMenu", True)
-            action.triggered.connect(lambda _checked=False, h=handler: h())
-            self.addAction(action)
-            self._add_cmd_action(cmd_id, action)
-            self._offmenu_actions.append(action)
 
     def _build_file_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level File menu."""
@@ -275,11 +204,6 @@ class MenusMixin:
         file_menu.addAction(act_fileprops)
         self._add_cmd_action("cm_FileProperties", act_fileprops)
 
-        act_props = QAction(tr("File Properties / Attributes"), self)
-        act_props.triggered.connect(self.cmd_Properties)
-        file_menu.addAction(act_props)
-        self._add_cmd_action("cm_Properties", act_props)
-
         act_calc_space = QAction(tr("Calculate &Occupied Space"), self)
         act_calc_space.triggered.connect(self.cmd_CalculateSpace)
         file_menu.addAction(act_calc_space)
@@ -339,8 +263,7 @@ class MenusMixin:
 
         file_menu.addSeparator()
 
-        # macOS names the app-menu item Quit; Linux keeps its own wording.
-        act_exit = QAction(tr("Quit") if sys.platform == "darwin" else tr("Exit"), self)
+        act_exit = QAction(tr("Exit"), self)
         act_exit.setMenuRole(QAction.MenuRole.QuitRole)
         act_exit.triggered.connect(self.close)
         file_menu.addAction(act_exit)
@@ -568,61 +491,113 @@ class MenusMixin:
         self._add_cmd_action("cm_CompareDirectories", act_compare_dirs)
         return mark_menu
 
-    def _build_go_menu(self, menubar: QMenuBar) -> QMenu:
-        """Build the top-level Go menu: navigation that used to live in Commands (#452)."""
-        go_menu = menubar.addMenu(tr("Go"))
+    def _build_commands_menu(self, menubar: QMenuBar) -> QMenu:
+        """Build the top-level Commands menu."""
+        # 3. Commands Menu (Advanced tools)
+        commands_menu = menubar.addMenu(tr("Commands"))
+
+        act_search = QAction(tr("&Search..."), self)
+        act_search.triggered.connect(self.cmd_Search)
+        commands_menu.addAction(act_search)
+        self._add_cmd_action("cm_Search", act_search)
+        self._cmd_actions.setdefault("cm_FileSearch", []).append(act_search)
+
+        act_hotlist = QAction(tr("Directory &Hotlist"), self)
+        act_hotlist.triggered.connect(self.cmd_DirHotList)
+        commands_menu.addAction(act_hotlist)
+        self._add_cmd_action("cm_DirHotList", act_hotlist)
+
+        act_quick_search = QAction(tr("&Quick Search"), self)
+        act_quick_search.triggered.connect(self.cmd_QuickSearch)
+        commands_menu.addAction(act_quick_search)
+        self._add_cmd_action("cm_QuickSearch", act_quick_search)
+
+        act_edit_path = QAction(tr("Enter Full Path and Go"), self)
+        act_edit_path.triggered.connect(lambda: self.execute_command("cm_EditPath"))
+        commands_menu.addAction(act_edit_path)
+        self._add_cmd_action("cm_EditPath", act_edit_path)
 
         act_parent = QAction(tr("Go to Parent Directory"), self)
         act_parent.triggered.connect(lambda: self.execute_command("cm_ChangeDirToParent"))
-        go_menu.addAction(act_parent)
+        commands_menu.addAction(act_parent)
         self._add_cmd_action("cm_ChangeDirToParent", act_parent)
 
         act_root = QAction(tr("Go to Root Directory"), self)
         act_root.triggered.connect(lambda: self.execute_command("cm_ChangeDirToRoot"))
-        go_menu.addAction(act_root)
+        commands_menu.addAction(act_root)
         self._add_cmd_action("cm_ChangeDirToRoot", act_root)
 
-        act_edit_path = QAction(tr("Enter Full Path and Go"), self)
-        act_edit_path.triggered.connect(lambda: self.execute_command("cm_EditPath"))
-        go_menu.addAction(act_edit_path)
-        self._add_cmd_action("cm_EditPath", act_edit_path)
-        go_menu.addSeparator()
+        act_history = QAction(tr("Show Directory History"), self)
+        act_history.triggered.connect(lambda: self.execute_command("cm_DirHistory"))
+        commands_menu.addAction(act_history)
+        self._add_cmd_action("cm_DirHistory", act_history)
 
         act_history_prev = QAction(tr("History Back"), self)
         act_history_prev.triggered.connect(lambda: self.execute_command("cm_ViewHistoryPrev"))
-        go_menu.addAction(act_history_prev)
+        commands_menu.addAction(act_history_prev)
         self._add_cmd_action("cm_ViewHistoryPrev", act_history_prev)
 
         act_history_next = QAction(tr("History Forward"), self)
         act_history_next.triggered.connect(lambda: self.execute_command("cm_ViewHistoryNext"))
-        go_menu.addAction(act_history_next)
+        commands_menu.addAction(act_history_next)
         self._add_cmd_action("cm_ViewHistoryNext", act_history_next)
 
-        act_history = QAction(tr("Show Directory History"), self)
-        act_history.triggered.connect(lambda: self.execute_command("cm_DirHistory"))
-        go_menu.addAction(act_history)
-        self._add_cmd_action("cm_DirHistory", act_history)
+        act_sync = QAction(tr("Syn&chronize dirs..."), self)
+        act_sync.triggered.connect(self.cmd_SyncDirs)
+        commands_menu.addAction(act_sync)
+        self._add_cmd_action("cm_SyncDirs", act_sync)
+        commands_menu.addSeparator()
 
-        act_hotlist = QAction(tr("Directory &Hotlist"), self)
-        act_hotlist.triggered.connect(self.cmd_DirHotList)
-        go_menu.addAction(act_hotlist)
-        self._add_cmd_action("cm_DirHotList", act_hotlist)
-        go_menu.addSeparator()
+        act_runterm = QAction(tr("Run &Terminal"), self)
+        act_runterm.triggered.connect(self.cmd_RunTerm)
+        commands_menu.addAction(act_runterm)
+        self._add_cmd_action("cm_RunTerm", act_runterm)
+        commands_menu.addSeparator()
 
         act_exchange = QAction(tr("Swap &Panels"), self)
         act_exchange.triggered.connect(self.cmd_Exchange)
-        go_menu.addAction(act_exchange)
+        commands_menu.addAction(act_exchange)
         self._add_cmd_action("cm_Exchange", act_exchange)
 
         act_target_eq = QAction(tr("Target &= Source"), self)
         act_target_eq.triggered.connect(self.cmd_TargetEqualSource)
-        go_menu.addAction(act_target_eq)
+        commands_menu.addAction(act_target_eq)
         self._add_cmd_action("cm_TargetEqualSource", act_target_eq)
-        return go_menu
+        commands_menu.addSeparator()
+
+        act_count_dir = QAction(tr("Sho&w Occupied Space"), self)
+        act_count_dir.triggered.connect(self.cmd_CountDirContent)
+        commands_menu.addAction(act_count_dir)
+        self._add_cmd_action("cm_CountDirContent", act_count_dir)
+        commands_menu.addSeparator()
+
+        # One QAction serves both the Commands and Show menus: two actions with
+        # the same shortcut would make Qt treat Ctrl+B as ambiguous and fire neither.
+        self._act_flat_view = QAction(tr("&Flat view"), self, checkable=True)
+        self._act_flat_view.triggered.connect(self.cmd_FlatView)
+        commands_menu.addAction(self._act_flat_view)
+        self._add_cmd_action("cm_FlatView", self._act_flat_view)
+        commands_menu.addSeparator()
+
+        act_props = QAction(tr("File Properties / Attributes"), self)
+        act_props.triggered.connect(self.cmd_Properties)
+        commands_menu.addAction(act_props)
+        self._add_cmd_action("cm_Properties", act_props)
+
+        # macOS Spotlight search (only shown / functional on macOS)
+        import sys as _sys
+        if _sys.platform == "darwin" and _MACOS_AVAILABLE:
+            commands_menu.addSeparator()
+            act_spotlight = QAction(tr("Spotlight Search..."), self)
+            act_spotlight.setShortcut(QKeySequence("Ctrl+Shift+F"))
+            act_spotlight.triggered.connect(self.cmd_SpotlightSearch)
+            commands_menu.addAction(act_spotlight)
+        return commands_menu
 
     def _build_show_menu(self, menubar: QMenuBar) -> QMenu:
-        """Build the top-level View menu (titled "Show" before #452)."""
-        show_menu = menubar.addMenu(tr("View"))
+        """Build the top-level Show menu."""
+        # 4. Show Menu
+        show_menu = menubar.addMenu(tr("Show"))
         self.show_menu = show_menu  # expose for TutorialEngine target resolution
 
         act_brief = QAction(tr("Brief view"), self, checkable=True)
@@ -640,10 +615,7 @@ class MenusMixin:
         show_menu.addAction(act_thumbs)
         self._add_cmd_action("cm_ThumbnailsView", act_thumbs)
 
-        self._act_flat_view = QAction(tr("&Flat view"), self, checkable=True)
-        self._act_flat_view.triggered.connect(self.cmd_FlatView)
-        show_menu.addAction(self._act_flat_view)
-        self._add_cmd_action("cm_FlatView", self._act_flat_view)
+        show_menu.addAction(self._act_flat_view)  # shared with the Commands menu
 
         act_quick = QAction(tr("&Quick View Panel"), self, checkable=True)
         # Meta is the Super key on Linux; Quick View takes Ctrl+Q there (see core.hotkeys).
@@ -670,34 +642,40 @@ class MenusMixin:
 
         show_menu.addSeparator()
 
-        # Show/hide items name the action they will take, "Show X" or "Hide X",
-        # instead of carrying a check mark (#452). The current state lives in the
-        # "toggleShown" property that _sync_cmd_actions_checked keeps up to date.
-        act_show_hidden = self._make_show_hide_action(
-            "cm_ShowHiddenFiles", tr("Show &Hidden Files"), tr("Hide &Hidden Files"),
-            bool(self._cfg.get("view", "show_hidden", default=False)), self._toggle_show_hidden)
+        act_show_hidden = QAction(tr("Show &Hidden/System Files"), self, checkable=True)
+        act_show_hidden.setChecked(self._cfg.get("view", "show_hidden", default=False))
+        act_show_hidden.triggered.connect(self._toggle_show_hidden)
         show_menu.addAction(act_show_hidden)
+        self._add_cmd_action("cm_ShowHiddenFiles", act_show_hidden)
         self._cmd_actions.setdefault("cm_ShowSysFiles", []).append(act_show_hidden)
 
-        act_show_toolbar = self._make_show_hide_action(
-            "cm_VisButtonbar", tr("Show &Toolbar"), tr("Hide &Toolbar"),
-            bool(self._cfg.get("ui", "toolbar_visible", default=True)), self.cmd_VisButtonbar)
+        act_show_toolbar = QAction(tr("Show/Hide &Toolbar"), self, checkable=True)
+        act_show_toolbar.setChecked(self._cfg.get("ui", "toolbar_visible", default=True))
+        act_show_toolbar.triggered.connect(self.cmd_VisButtonbar)
         show_menu.addAction(act_show_toolbar)
+        self._add_cmd_action("cm_VisButtonbar", act_show_toolbar)
 
-        self._act_show_status_widget = self._make_show_hide_action(
-            "cm_VisSystemStatus", tr("Show System Status in Toolbar"), tr("Hide System Status in Toolbar"),
-            bool(getattr(self, "_status_widget_visible", True)), self.cmd_VisSystemStatus)
+        self._act_show_status_widget = QAction(tr("Show System Status in Toolbar"), self, checkable=True)
+        self._act_show_status_widget.setChecked(getattr(self, "_status_widget_visible", True))
+        self._act_show_status_widget.triggered.connect(self.cmd_VisSystemStatus)
         show_menu.addAction(self._act_show_status_widget)
+        self._add_cmd_action("cm_VisSystemStatus", self._act_show_status_widget)
 
-        act_show_semantic = self._make_show_hide_action(
-            "cm_VisSemanticCommand", tr("Show Semantic Command"), tr("Hide Semantic Command"),
-            bool(self._cfg.get("ui", "cmdline_visible", default=False)), self.cmd_VisSemanticCommand)
+        act_show_semantic = QAction(tr("Show/Hide Semantic Command"), self, checkable=True)
+        act_show_semantic.setChecked(
+            self._cfg.get("ui", "cmdline_visible", default=False)
+        )
+        act_show_semantic.triggered.connect(self.cmd_VisSemanticCommand)
         show_menu.addAction(act_show_semantic)
+        self._add_cmd_action("cm_VisSemanticCommand", act_show_semantic)
 
-        act_show_fkeys = self._make_show_hide_action(
-            "cm_VisKeyButtons", tr("Show &Function Key Buttons"), tr("Hide &Function Key Buttons"),
-            bool(self._cfg.get("ui", "function_keys_visible", default=True)), self.cmd_VisKeyButtons)
+        act_show_fkeys = QAction(tr("Show/Hide &Function Key Buttons"), self, checkable=True)
+        act_show_fkeys.setChecked(
+            self._cfg.get("ui", "function_keys_visible", default=True)
+        )
+        act_show_fkeys.triggered.connect(self.cmd_VisKeyButtons)
         show_menu.addAction(act_show_fkeys)
+        self._add_cmd_action("cm_VisKeyButtons", act_show_fkeys)
 
         show_menu.addSeparator()
         act_all_files = QAction(tr("Show &All Files"), self)
@@ -878,14 +856,12 @@ class MenusMixin:
         act_copy_tabs.triggered.connect(self.cmd_CopyAllTabsToOpposite)
         tabs_menu.addAction(act_copy_tabs)
         self._add_cmd_action("cm_CopyAllTabsToOpposite", act_copy_tabs)
-        tabs_menu.addSeparator()
-        # Favorites used to be a top-level menu; it is now a Tabs submenu (#452).
-        self._fav_menu = self._build_fav_menu(tabs_menu)
         return tabs_menu
 
-    def _build_fav_menu(self, parent_menu: QMenu) -> QMenu:
-        """Build the Favorites submenu of the Tabs menu."""
-        self._fav_menu = parent_menu.addMenu(tr("Favorites"))
+    def _build_fav_menu(self, menubar: QMenuBar) -> QMenu:
+        """Build the top-level Favorites menu."""
+        # 7. Favorites Menu
+        self._fav_menu = menubar.addMenu(tr("Favorites"))
 
         self._fav_menu.addAction(self._act_fav_save)  # shared with the Tabs menu
 
@@ -908,67 +884,28 @@ class MenusMixin:
         return self._fav_menu
 
     def _build_tools_menu(self, menubar: QMenuBar) -> QMenu:
-        """Build the top-level Tools menu.
-
-        Since #452 it also holds the search and utility commands from the old
-        Commands menu and the non-settings items from the old Configuration menu.
-        """
+        """Build the top-level Tools menu."""
+        # 8. Tools Menu
         self.tools_menu = menubar.addMenu(tr("Tools"))
-        tools = self.tools_menu
-
-        act_search = QAction(tr("&Search..."), self)
-        act_search.triggered.connect(self.cmd_Search)
-        tools.addAction(act_search)
-        self._add_cmd_action("cm_Search", act_search)
-        self._cmd_actions.setdefault("cm_FileSearch", []).append(act_search)
-
-        act_quick_search = QAction(tr("&Quick Search"), self)
-        act_quick_search.triggered.connect(self.cmd_QuickSearch)
-        tools.addAction(act_quick_search)
-        self._add_cmd_action("cm_QuickSearch", act_quick_search)
-
-        if sys.platform == "darwin" and _MACOS_AVAILABLE:
-            act_spotlight = QAction(tr("Spotlight Search..."), self)
-            act_spotlight.setShortcut(QKeySequence("Ctrl+Shift+F"))
-            act_spotlight.triggered.connect(self.cmd_SpotlightSearch)
-            tools.addAction(act_spotlight)
-        tools.addSeparator()
-
-        act_sync = QAction(tr("Syn&chronize dirs..."), self)
-        act_sync.triggered.connect(self.cmd_SyncDirs)
-        tools.addAction(act_sync)
-        self._add_cmd_action("cm_SyncDirs", act_sync)
-
-        act_count_dir = QAction(tr("Sho&w Occupied Space"), self)
-        act_count_dir.triggered.connect(self.cmd_CountDirContent)
-        tools.addAction(act_count_dir)
-        self._add_cmd_action("cm_CountDirContent", act_count_dir)
-
-        act_runterm = QAction(tr("Run &Terminal"), self)
-        act_runterm.triggered.connect(self.cmd_RunTerm)
-        tools.addAction(act_runterm)
-        self._add_cmd_action("cm_RunTerm", act_runterm)
-        tools.addSeparator()
-
         act_system_status = QAction(tr("System Status..."), self)
         act_system_status.setShortcut(QKeySequence("Ctrl+Shift+M"))
         act_system_status.triggered.connect(self.cmd_SystemStatus)
-        tools.addAction(act_system_status)
+        self.tools_menu.addAction(act_system_status)
         self._add_cmd_action("cm_SystemStatus", act_system_status)
 
         act_disk_analyze = QAction(tr("Disk Usage Analyzer..."), self)
         act_disk_analyze.triggered.connect(self.cmd_DiskUsageAnalyzer)
-        tools.addAction(act_disk_analyze)
+        self.tools_menu.addAction(act_disk_analyze)
         self._add_cmd_action("cm_DiskUsageAnalyzer", act_disk_analyze)
 
         act_disk_benchmark = QAction(tr("Disk Benchmark..."), self)
         act_disk_benchmark.triggered.connect(self.cmd_DiskBenchmark)
-        tools.addAction(act_disk_benchmark)
+        self.tools_menu.addAction(act_disk_benchmark)
         self._add_cmd_action("cm_DiskBenchmark", act_disk_benchmark)
 
         act_recent_changes = QAction(tr("View Recently Modified Files/Folders..."), self)
         act_recent_changes.triggered.connect(self.cmd_RecentChanges)
-        tools.addAction(act_recent_changes)
+        self.tools_menu.addAction(act_recent_changes)
         self._add_cmd_action("cm_RecentChanges", act_recent_changes)
 
         from atbcmder.platform.capabilities import feature_available
@@ -976,137 +913,111 @@ class MenusMixin:
             act_clean_system = QAction(tr("Clean System..."), self)
             act_clean_system.setShortcut(QKeySequence("Ctrl+Shift+C"))
             act_clean_system.triggered.connect(self.cmd_CleanSystem)
-            tools.addAction(act_clean_system)
+            self.tools_menu.addAction(act_clean_system)
             self._add_cmd_action("cm_CleanSystem", act_clean_system)
 
         if feature_available("app_uninstall"):
             act_uninstall_app = QAction(tr("Uninstall App..."), self)
             act_uninstall_app.setShortcut(QKeySequence("Ctrl+Shift+U"))
             act_uninstall_app.triggered.connect(self.cmd_UninstallApp)
-            tools.addAction(act_uninstall_app)
+            self.tools_menu.addAction(act_uninstall_app)
             self._add_cmd_action("cm_UninstallApp", act_uninstall_app)
+        return self.tools_menu
 
-        act_ops = QAction(tr("Background &Operations..."), self)
-        act_ops.triggered.connect(self.cmd_OperationsViewer)
-        tools.addAction(act_ops)
-        self._add_cmd_action("cm_OperationsPanel", act_ops)
-        tools.addSeparator()
+    def _build_config_menu(self, menubar: QMenuBar) -> QMenu:
+        """Build the top-level Configuration menu."""
+        # 9. Configuration Menu
+        config_menu = menubar.addMenu(tr("Configuration"))
+        act_conf_hotlist = QAction(tr("Configuration of Directory Hotlist"), self)
+        act_conf_hotlist.setMenuRole(QAction.MenuRole.NoRole)
+        act_conf_hotlist.triggered.connect(self.cmd_ConfigDirHotList)
+        config_menu.addAction(act_conf_hotlist)
+        self._add_cmd_action("cm_ConfigDirHotList", act_conf_hotlist)
+
+        act_conf_assoc = QAction(tr("Configuration of File &Associations"), self)
+        act_conf_assoc.setMenuRole(QAction.MenuRole.NoRole)
+        act_conf_assoc.triggered.connect(self.cmd_FileAssoc)
+        config_menu.addAction(act_conf_assoc)
+        self._add_cmd_action("cm_FileAssoc", act_conf_assoc)
+
+        act_conf_tabs = QAction(tr("Configuration of folder tabs"), self)
+        act_conf_tabs.setMenuRole(QAction.MenuRole.NoRole)
+        act_conf_tabs.triggered.connect(self.cmd_ConfigFolderTabs)
+        config_menu.addAction(act_conf_tabs)
+        self._add_cmd_action("cm_ConfigFolderTabs", act_conf_tabs)
+
+        act_conf_archivers = QAction(tr("Configuration of Archivers"), self)
+        act_conf_archivers.setMenuRole(QAction.MenuRole.NoRole)
+        act_conf_archivers.triggered.connect(self.cmd_ConfigArchivers)
+        config_menu.addAction(act_conf_archivers)
+        self._add_cmd_action("cm_ConfigArchivers", act_conf_archivers)
+        config_menu.addSeparator()
 
         act_save_pos = QAction(tr("Save Position"), self)
         act_save_pos.setToolTip(tr("Save current window position, size and splitter proportions"))
         act_save_pos.setStatusTip(tr("Save current window position, size and splitter proportions"))
         act_save_pos.triggered.connect(self.cmd_ConfigSavePos)
-        tools.addAction(act_save_pos)
+        config_menu.addAction(act_save_pos)
         self._add_cmd_action("cm_ConfigSavePos", act_save_pos)
 
         act_save_settings = QAction(tr("Save Settings"), self)
         act_save_settings.triggered.connect(self.cmd_ConfigSaveSettings)
-        tools.addAction(act_save_settings)
+        config_menu.addAction(act_save_settings)
         self._add_cmd_action("cm_ConfigSaveSettings", act_save_settings)
+        config_menu.addSeparator()
 
         act_export = QAction(tr("&Export Configuration..."), self)
         act_export.triggered.connect(self.cmd_ExportConfiguration)
-        tools.addAction(act_export)
+        config_menu.addAction(act_export)
         self._add_cmd_action("cm_ExportConfiguration", act_export)
 
         act_import = QAction(tr("&Import Configuration..."), self)
         act_import.triggered.connect(self.cmd_ImportConfiguration)
-        tools.addAction(act_import)
+        config_menu.addAction(act_import)
         self._add_cmd_action("cm_ImportConfiguration", act_import)
+        config_menu.addSeparator()
 
         act_open_config_dir = QAction(tr("Open Configuration Directory"), self)
         act_open_config_dir.triggered.connect(self.cmd_OpenConfigDirectory)
-        tools.addAction(act_open_config_dir)
+        config_menu.addAction(act_open_config_dir)
         self._add_cmd_action("cm_OpenConfigDirectory", act_open_config_dir)
+        config_menu.addSeparator()
 
+        from atbcmder.platform.capabilities import feature_available
         if feature_available("app_sandbox"):
             act_permission = QAction(tr("Grant Filesystem Access"), self)
             act_permission.triggered.connect(self.cmd_GrantFilesystemAccess)
-            tools.addAction(act_permission)
+            config_menu.addAction(act_permission)
             self._add_cmd_action("cm_GrantFilesystemAccess", act_permission)
-        tools.addSeparator()
+            config_menu.addSeparator()
 
-        # Keep a visible Settings entry in Tools (NoRole). On macOS, Qt moves any
-        # PreferencesRole action out of its QMenu into the application menu, so a
-        # dedicated PreferencesRole action owns the cm_Options shortcut (Cmd+,)
-        # without creating an ambiguous shortcut. macOS calls it Settings; Linux
-        # keeps its own wording.
-        settings_text = tr("Settings...") if sys.platform == "darwin" else tr("Preferences...")
-        act_options_menu = QAction(settings_text, self)
+        # Keep a visible Preferences entry inside the Configuration menu (NoRole);
+        # on macOS, Qt moves any PreferencesRole action out of its QMenu into the
+        # application menu, so we add a dedicated PreferencesRole action that owns
+        # the cm_Options shortcut (Cmd+,) without creating an ambiguous shortcut.
+        act_options_menu = QAction(tr("Preferences..."), self)
         act_options_menu.setMenuRole(QAction.MenuRole.NoRole)
         act_options_menu.triggered.connect(self.cmd_Options)
-        tools.addAction(act_options_menu)
+        config_menu.addAction(act_options_menu)
         self._act_config_options = act_options_menu
 
         if sys.platform == "darwin":
-            act_options = QAction(settings_text, self)
+            act_options = QAction(tr("Preferences..."), self)
             act_options.setMenuRole(QAction.MenuRole.PreferencesRole)
             act_options.triggered.connect(self.cmd_Options)
-            tools.addAction(act_options)
+            config_menu.addAction(act_options)
             self._add_cmd_action("cm_Options", act_options)
             act_options_menu.setToolTip(act_options.toolTip())
             act_options_menu.setStatusTip(act_options.statusTip())
         else:
             self._add_cmd_action("cm_Options", act_options_menu)
-        return tools
 
-    def _build_window_menu(self, menubar: QMenuBar) -> QMenu:
-        """Build the standard Window menu: Minimize, Zoom and open viewers/editors (#452)."""
-        window_menu = menubar.addMenu(tr("Window"))
-        self.window_menu = window_menu
-
-        # No Cmd+M: Multi-Rename already owns it, and shortcuts must stay unambiguous.
-        act_minimize = QAction(tr("Minimize"), self)
-        act_minimize.triggered.connect(self.showMinimized)
-        window_menu.addAction(act_minimize)
-        self._act_window_minimize = act_minimize
-
-        act_zoom = QAction(tr("Zoom"), self)
-        act_zoom.triggered.connect(self._toggle_zoom)
-        window_menu.addAction(act_zoom)
-        self._act_window_zoom = act_zoom
-        window_menu.addSeparator()
-
-        # The list of open viewers and editors is rebuilt each time the menu opens.
-        self._window_menu_static = len(window_menu.actions())
-        window_menu.aboutToShow.connect(self._rebuild_window_menu)
-        self._rebuild_window_menu()
-        return window_menu
-
-    def _toggle_zoom(self) -> None:
-        if self.isMaximized():
-            self.showNormal()
-        else:
-            self.showMaximized()
-
-    def _open_tool_windows(self) -> list:
-        """Top-level viewer and editor windows that are open, in a stable order."""
-        from PySide6.QtWidgets import QWidget
-        windows = []
-        for widget in QApplication.topLevelWidgets():
-            if widget is self or not isinstance(widget, QWidget) or not widget.isVisible():
-                continue
-            if widget.property("atbToolWindow") or type(widget).__name__ in _TOOL_WINDOW_CLASSES:
-                windows.append(widget)
-        return sorted(windows, key=lambda w: (w.windowTitle().lower(), id(w)))
-
-    def _rebuild_window_menu(self) -> None:
-        menu = getattr(self, "window_menu", None)
-        if menu is None:
-            return
-        for act in menu.actions()[self._window_menu_static:]:
-            menu.removeAction(act)
-            act.deleteLater()
-        windows = self._open_tool_windows()
-        if not windows:
-            empty = QAction(tr("(No open viewers or editors)"), menu)
-            empty.setEnabled(False)
-            menu.addAction(empty)
-            return
-        for widget in windows:
-            act = QAction(widget.windowTitle() or tr("Untitled"), menu)
-            act.triggered.connect(lambda _checked=False, w=widget: _raise_window(w))
-            menu.addAction(act)
+        # Operations Panel — background transfer queue viewer
+        act_ops = QAction(tr("Background &Operations..."), self)
+        act_ops.triggered.connect(self.cmd_OperationsViewer)
+        config_menu.addAction(act_ops)
+        self._add_cmd_action("cm_OperationsPanel", act_ops)
+        return config_menu
 
     def _build_help_menu(self, menubar: QMenuBar) -> QMenu:
         """Build the top-level Help menu."""

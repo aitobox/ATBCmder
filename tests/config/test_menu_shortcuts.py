@@ -236,20 +236,10 @@ def _menu_actions(win, cmd_id):
 
 
 def _menus_containing(win, action):
-    """Titles of every menu and submenu that holds *action*."""
-    found = []
-
-    def walk(menu):
-        if action in menu.actions():
-            found.append(menu.title())
-        for act in menu.actions():
-            if act.menu() is not None:
-                walk(act.menu())
-
-    for top in win.menuBar().actions():
-        if top.menu() is not None:
-            walk(top.menu())
-    return found
+    return [
+        top.text() for top in win.menuBar().actions()
+        if top.menu() is not None and action in top.menu().actions()
+    ]
 
 
 def test_menu_shortcuts_dual_locations(qapp, monkeypatch):
@@ -258,13 +248,13 @@ def test_menu_shortcuts_dual_locations(qapp, monkeypatch):
     monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
     win = MainWindow()
     try:
-        # 1. Flat View (cm_FlatView) lives in the View menu only since #452
+        # 1. Flat View (cm_FlatView) appears in both Commands and Show menus
         flat = _menu_actions(win, "cm_FlatView")
-        assert len(flat) == 1, "cm_FlatView must be a single QAction"
-        assert sorted(_menus_containing(win, flat[0])) == ["View"]
+        assert len(flat) == 1, "cm_FlatView must be a single QAction shared by two menus"
+        assert sorted(_menus_containing(win, flat[0])) == ["Commands", "Show"]
         assert flat[0].shortcut().toString() in ("Ctrl+B", "⌘B", "Cmd+B")
 
-        # 2. Save Favorite Tabs (cm_SaveFavoriteTabs) appears in Tabs and its Favorites submenu
+        # 2. Save Favorite Tabs (cm_SaveFavoriteTabs) appears in Tabs and Favorites menus
         fav = _menu_actions(win, "cm_SaveFavoriteTabs")
         assert len(fav) == 1, "cm_SaveFavoriteTabs must be a single QAction shared by two menus"
         assert sorted(_menus_containing(win, fav[0])) == ["Favorites", "Tabs"]

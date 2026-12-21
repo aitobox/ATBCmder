@@ -2382,8 +2382,9 @@ msgstr "Wpisy historii poleceń:"
 msgid "Command:"
 msgstr "Polecenie:"
 
-#~ msgid "Commands"
-#~ msgstr "Polecenia"
+#: src/atbcmder/ui/main_window_menus.py:497
+msgid "Commands"
+msgstr "Polecenia"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11261,8 +11262,9 @@ msgstr "Pokaż pasek skrótów"
 msgid "Show &File Properties"
 msgstr "Pokaż właściwości &pliku"
 
-#~ msgid "Show &Hidden/System Files"
-#~ msgstr "Pokaż pliki &ukryte/systemowe"
+#: src/atbcmder/ui/main_window_menus.py:645
+msgid "Show &Hidden/System Files"
+msgstr "Pokaż pliki &ukryte/systemowe"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11666,8 +11668,9 @@ msgstr ""
 "Pokaż pionowy pasek narzędzi między panelami plików. Wymaga pono"
 "wnego uruchomienia ATBCmder."
 
-#~ msgid "Show/Hide &Function Key Buttons"
-#~ msgstr "Pokaż/ukryj przyciski klawiszy &funkcyjnych"
+#: src/atbcmder/ui/main_window_menus.py:672
+msgid "Show/Hide &Function Key Buttons"
+msgstr "Pokaż/ukryj przyciski klawiszy &funkcyjnych"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15894,8 +15897,10 @@ msgstr "Jak w systemie"
 msgid "Favorites"
 msgstr "Ulubione"
 
-#~ msgid "Show"
-#~ msgstr "Widok"
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "Widok"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19027,69 +19032,53 @@ msgstr "Przenieś do prawego panelu"
 msgid "Move to top panel"
 msgstr "Przenieś do górnego panelu"
 
-#: src/atbcmder/ui/main_window_menus.py:1102
-msgid "(No open viewers or editors)"
-msgstr "(Brak otwartych przeglądarek ani edytorów)"
+#~ msgid "(No open viewers or editors)"
+#~ msgstr "(Brak otwartych przeglądarek ani edytorów)"
 
-#: src/atbcmder/ui/main_window_menus.py:573
-msgid "Go"
-msgstr "Idź"
+#~ msgid "Go"
+#~ msgstr "Idź"
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Hide &Function Key Buttons"
-msgstr "Ukryj przyciski klawiszy &funkcyjnych"
+#~ msgid "Hide &Function Key Buttons"
+#~ msgstr "Ukryj przyciski klawiszy &funkcyjnych"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Hide &Hidden Files"
-msgstr "Ukryj pliki &ukryte"
+#~ msgid "Hide &Hidden Files"
+#~ msgstr "Ukryj pliki &ukryte"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Hide &Toolbar"
-msgstr "Ukryj pasek narzędzi(&T)"
+#~ msgid "Hide &Toolbar"
+#~ msgstr "Ukryj pasek narzędzi(&T)"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Hide Semantic Command"
-msgstr "Ukryj polecenie semantyczne"
+#~ msgid "Hide Semantic Command"
+#~ msgstr "Ukryj polecenie semantyczne"
 
-#: src/atbcmder/ui/main_window_menus.py:688
-msgid "Hide System Status in Toolbar"
-msgstr "Ukryj stan systemu na pasku narzędzi"
+#~ msgid "Hide System Status in Toolbar"
+#~ msgstr "Ukryj stan systemu na pasku narzędzi"
 
-#: src/atbcmder/ui/main_window_menus.py:1059
-msgid "Minimize"
-msgstr "Minimalizuj"
+#~ msgid "Minimize"
+#~ msgstr "Minimalizuj"
 
-#: src/atbcmder/ui/main_window_menus.py:343
-msgid "Quit"
-msgstr "Zakończ"
+#~ msgid "Quit"
+#~ msgstr "Zakończ"
 
-#: src/atbcmder/ui/main_window_menus.py:1034
-msgid "Settings..."
-msgstr "Ustawienia..."
+#~ msgid "Settings..."
+#~ msgstr "Ustawienia..."
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Show &Function Key Buttons"
-msgstr "Pokaż przyciski klawiszy &funkcyjnych"
+#~ msgid "Show &Function Key Buttons"
+#~ msgstr "Pokaż przyciski klawiszy &funkcyjnych"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Show &Hidden Files"
-msgstr "Pokaż pliki &ukryte"
+#~ msgid "Show &Hidden Files"
+#~ msgstr "Pokaż pliki &ukryte"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Show &Toolbar"
-msgstr "Pokaż pasek narzędzi(&T)"
+#~ msgid "Show &Toolbar"
+#~ msgstr "Pokaż pasek narzędzi(&T)"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Show Semantic Command"
-msgstr "Pokaż polecenie semantyczne"
+#~ msgid "Show Semantic Command"
+#~ msgstr "Pokaż polecenie semantyczne"
 
-#: src/atbcmder/ui/main_window_menus.py:1055
-msgid "Window"
-msgstr "Okno"
+#~ msgid "Window"
+#~ msgstr "Okno"
 
-#: src/atbcmder/ui/main_window_menus.py:1064
-msgid "Zoom"
-msgstr "Powiększ"
+#~ msgid "Zoom"
+#~ msgstr "Powiększ"
 
 #: src/atbcmder/ui/copy_dialog.py:120
 #: src/atbcmder/ui/copy_dialog.py:430

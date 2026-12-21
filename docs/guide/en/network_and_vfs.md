@@ -709,7 +709,7 @@ File manager configuration files are a prime target for credential harvesting ma
 When copying large directories across remote servers or downloading multi-gigabyte ISOs over SFTP, never freeze your workspace. All network file operations in ATBCmder automatically integrate with the **Background Operations Queue**:
 
 - Press **`F5`** to initiate a transfer, then click **Background** (or let it queue automatically).
-- Open the operations panel via **Tools ➔ Background Operations...** (`cm_OperationsPanel`) to monitor live bandwidth charts, per-file byte counts, and remaining transfer estimates.
+- Open the operations panel via **Show ➔ Operations Panel** (`cm_OperationsPanel`) to monitor live bandwidth charts, per-file byte counts, and remaining transfer estimates.
 - You can pause, resume, or reorder queued network transfers while continuing to browse local files in both panels.
 
 ### Tip 2: Stream Copying Across Heterogeneous Protocols

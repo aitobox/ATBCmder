@@ -49,19 +49,19 @@ def test_main_window_status_widget_visibility_and_toggle(qapp, monkeypatch):
     window.show()
     qapp.processEvents()
     assert window.status_bar_widget.isVisible()
-    assert window._act_show_status_widget.property("toggleShown") is True
+    assert window._act_show_status_widget.isChecked()
 
     # Request hide via close button
     window.status_bar_widget.close_btn.click()
     qapp.processEvents()
     assert not window.status_bar_widget.isVisible()
-    assert window._act_show_status_widget.property("toggleShown") is False
+    assert not window._act_show_status_widget.isChecked()
 
     # Re-enable via View / Show menu command
     window.cmd_VisSystemStatus()
     qapp.processEvents()
     assert window.status_bar_widget.isVisible()
-    assert window._act_show_status_widget.property("toggleShown") is True
+    assert window._act_show_status_widget.isChecked()
     window.close()
 
 

@@ -2359,8 +2359,9 @@ msgstr "Záznamy histórie príkazov:"
 msgid "Command:"
 msgstr "Príkaz:"
 
-#~ msgid "Commands"
-#~ msgstr "Príkazy"
+#: src/atbcmder/ui/main_window_menus.py:497
+msgid "Commands"
+msgstr "Príkazy"
 
 #: src/atbcmder/ui/main_window.py:3907
 msgid "Comment for %s:"
@@ -11216,8 +11217,9 @@ msgstr "Zobraziť panel skratiek"
 msgid "Show &File Properties"
 msgstr "Zobraziť vlastnosti súboru"
 
-#~ msgid "Show &Hidden/System Files"
-#~ msgstr "Zobraziť skryté/systémové súbory"
+#: src/atbcmder/ui/main_window_menus.py:645
+msgid "Show &Hidden/System Files"
+msgstr "Zobraziť skryté/systémové súbory"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:102
 msgid "Show All File Operations"
@@ -11622,8 +11624,9 @@ msgstr ""
 "Zobraziť vertikálny panel nástrojov medzi panelmi súborov. Vyžad"
 "uje reštartovanie ATBCmder, aby sa prejavilo."
 
-#~ msgid "Show/Hide &Function Key Buttons"
-#~ msgstr "Zobraziť/skryť &tlačidlá funkčných klávesov"
+#: src/atbcmder/ui/main_window_menus.py:672
+msgid "Show/Hide &Function Key Buttons"
+msgstr "Zobraziť/skryť &tlačidlá funkčných klávesov"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -15910,8 +15913,10 @@ msgstr "Podľa systému"
 msgid "Favorites"
 msgstr "Obľúbené"
 
-#~ msgid "Show"
-#~ msgstr "Zobraziť"
+#: src/atbcmder/ui/main_window_menus.py:600
+#: src/atbcmder/ui/tutorial/tutorial_engine.py:669
+msgid "Show"
+msgstr "Zobraziť"
 
 #: src/atbcmder/ui/main_window_menus.py:772
 msgid "Tabs"
@@ -19043,69 +19048,53 @@ msgstr "Presunúť do pravého panela"
 msgid "Move to top panel"
 msgstr "Presunúť do horného panela"
 
-#: src/atbcmder/ui/main_window_menus.py:1102
-msgid "(No open viewers or editors)"
-msgstr "(Žiadne otvorené prehliadače ani editory)"
+#~ msgid "(No open viewers or editors)"
+#~ msgstr "(Žiadne otvorené prehliadače ani editory)"
 
-#: src/atbcmder/ui/main_window_menus.py:573
-msgid "Go"
-msgstr "Prejsť"
+#~ msgid "Go"
+#~ msgstr "Prejsť"
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Hide &Function Key Buttons"
-msgstr "Skryť &tlačidlá funkčných klávesov"
+#~ msgid "Hide &Function Key Buttons"
+#~ msgstr "Skryť &tlačidlá funkčných klávesov"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Hide &Hidden Files"
-msgstr "Skryť &skryté súbory"
+#~ msgid "Hide &Hidden Files"
+#~ msgstr "Skryť &skryté súbory"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Hide &Toolbar"
-msgstr "Skryť &panel s nástrojmi"
+#~ msgid "Hide &Toolbar"
+#~ msgstr "Skryť &panel s nástrojmi"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Hide Semantic Command"
-msgstr "Skryť sémantický príkaz"
+#~ msgid "Hide Semantic Command"
+#~ msgstr "Skryť sémantický príkaz"
 
-#: src/atbcmder/ui/main_window_menus.py:688
-msgid "Hide System Status in Toolbar"
-msgstr "Skryť stav systému na paneli s nástrojmi"
+#~ msgid "Hide System Status in Toolbar"
+#~ msgstr "Skryť stav systému na paneli s nástrojmi"
 
-#: src/atbcmder/ui/main_window_menus.py:1059
-msgid "Minimize"
-msgstr "Minimalizovať"
+#~ msgid "Minimize"
+#~ msgstr "Minimalizovať"
 
-#: src/atbcmder/ui/main_window_menus.py:343
-msgid "Quit"
-msgstr "Ukončiť"
+#~ msgid "Quit"
+#~ msgstr "Ukončiť"
 
-#: src/atbcmder/ui/main_window_menus.py:1034
-msgid "Settings..."
-msgstr "Nastavenia..."
+#~ msgid "Settings..."
+#~ msgstr "Nastavenia..."
 
-#: src/atbcmder/ui/main_window_menus.py:698
-msgid "Show &Function Key Buttons"
-msgstr "Zobraziť &tlačidlá funkčných klávesov"
+#~ msgid "Show &Function Key Buttons"
+#~ msgstr "Zobraziť &tlačidlá funkčných klávesov"
 
-#: src/atbcmder/ui/main_window_menus.py:677
-msgid "Show &Hidden Files"
-msgstr "Zobraziť &skryté súbory"
+#~ msgid "Show &Hidden Files"
+#~ msgstr "Zobraziť &skryté súbory"
 
-#: src/atbcmder/ui/main_window_menus.py:683
-msgid "Show &Toolbar"
-msgstr "Zobraziť &panel s nástrojmi"
+#~ msgid "Show &Toolbar"
+#~ msgstr "Zobraziť &panel s nástrojmi"
 
-#: src/atbcmder/ui/main_window_menus.py:693
-msgid "Show Semantic Command"
-msgstr "Zobraziť sémantický príkaz"
+#~ msgid "Show Semantic Command"
+#~ msgstr "Zobraziť sémantický príkaz"
 
-#: src/atbcmder/ui/main_window_menus.py:1055
-msgid "Window"
-msgstr "Okno"
+#~ msgid "Window"
+#~ msgstr "Okno"
 
-#: src/atbcmder/ui/main_window_menus.py:1064
-msgid "Zoom"
-msgstr "Zväčšiť"
+#~ msgid "Zoom"
+#~ msgstr "Zväčšiť"
 
 #: src/atbcmder/ui/copy_dialog.py:120
 #: src/atbcmder/ui/copy_dialog.py:430

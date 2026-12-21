@@ -39,7 +39,7 @@ ATBCmder divides system maintenance into five core operational instruments accom
 | **Recent Changes** | *Menu: Tools* | — | `cm_RecentChanges` | **Tools ➔ View Recently Modified Files/Folders...** |
 | **System Cleaner** | `Cmd+Shift+C` / `⌘⇧C` | `Ctrl+Shift+C` | `cm_CleanSystem` | **Tools ➔ System Cleaner...** |
 | **Application Uninstaller** | `Cmd+Shift+U` / `⌘⇧U` | `Ctrl+Shift+U` | `cm_UninstallApp` | **Tools ➔ Uninstall Application...** |
-| **Toggle Status Capsule** | Preferences ➔ General | — | *(Settings)* | **Settings ➔ General** |
+| **Toggle Status Capsule** | Preferences ➔ General | — | *(Settings)* | **Configuration ➔ Options ➔ General** |
 
 ---
 
@@ -98,7 +98,7 @@ Clicking anywhere on the status capsule opens a non-modal floating **Status Popo
 
 If you prefer a distraction-free toolbar with only file navigation controls:
 
-1. Open **Preferences** (`⌘,` / **ATBCmder ➔ Settings...** (macOS) or **Tools ➔ Preferences...** (Linux)).
+1. Open **Preferences** (`⌘,` / **Configuration ➔ Options...**).
 2. Select **General** in the left sidebar.
 3. Under **Display & Layout**, toggle the checkbox:
    `[X] Show system status capsule on toolbar`

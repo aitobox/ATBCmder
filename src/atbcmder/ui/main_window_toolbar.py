@@ -138,7 +138,7 @@ class ToolbarMixin:
         """
         self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
         if hasattr(self, "_act_show_status_widget") and self._act_show_status_widget:
-            self._sync_cmd_actions_checked("cm_VisSystemStatus", self._status_widget_visible)
+            self._act_show_status_widget.setChecked(self._status_widget_visible)
         if reload_definition:
             self.toolbar_mgr.load()
         self.populate_toolbar()
@@ -314,8 +314,6 @@ class ToolbarMixin:
             return
         for action in self._cmd_actions.get(cmd_name, []):
             try:
-                if self._apply_show_hide_state(action, checked):
-                    continue
                 if action.isCheckable() and action.isChecked() != checked:
                     was_blocked = action.blockSignals(True)
                     action.setChecked(checked)

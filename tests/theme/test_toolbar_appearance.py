@@ -13,8 +13,8 @@ def test_visual_migration_defaults(toolbar):
     assert changed
     assert raw == original
     assert updated["ui"]["font_size"] == 18
-    assert resolve_toolbar_metrics(updated, "stylish").icon_size == 34
-    assert resolve_toolbar_metrics(updated, "classic").icon_size == 34
+    assert resolve_toolbar_metrics(updated, "stylish").icon_size == 28
+    assert resolve_toolbar_metrics(updated, "classic").icon_size == 28
     assert normalize_visual_config(updated)[1] is False
 
 
@@ -50,14 +50,14 @@ def test_migration_save_failure_keeps_original_xml(tmp_path, monkeypatch):
     before = module._CONFIG_FILE.read_bytes()
     monkeypatch.setattr(Config, "write_xml", staticmethod(lambda *a, **kw: (_ for _ in ()).throw(OSError("read-only"))))
     cfg.load()
-    assert cfg.get("toolbar", "icon_size") == 34
+    assert cfg.get("toolbar", "icon_size") == 28
     assert module._CONFIG_FILE.read_bytes() == before
 
 
 def test_first_launch_template_allows_stylish_defaults():
     from atbcmder.main import _initialize_configuration
     cfg = _initialize_configuration()
-    assert cfg.get("ui", "default_visual_version") == 4
+    assert cfg.get("ui", "default_visual_version") == 5
     assert not any(tb["name"] == "main" for tb in cfg.get("ui", "toolbars", default=[]))
 
 
@@ -66,7 +66,7 @@ def test_unedited_settings_page_does_not_mark_default_custom(qtbot):
     cfg = Config()
     page = ToolbarOptionsPage()
     qtbot.addWidget(page)
-    assert page.icon_slider.value() == 34
+    assert page.icon_slider.value() == 28
     page.save_settings()
     assert cfg.get("toolbar", "custom_size_set") is False
     page.icon_slider.setValue(16)
@@ -81,3 +81,41 @@ def test_partial_legacy_custom_sizes_keep_old_missing_dimension():
     updated, _ = normalize_visual_config({"toolbar": {"bar_size": 31}})
     metrics = resolve_toolbar_metrics(updated, "stylish")
     assert (metrics.icon_size, metrics.bar_size) == (38, 31)
+
+
+@pytest.mark.parametrize(
+    "toolbar",
+    [
+        {"icon_size": 34, "bar_size": 42},
+        {"icon_size": "34", "bar_size": "42", "custom_size_set": "false"},
+    ],
+)
+def test_v4_default_migrates_to_v5(toolbar):
+    raw = {"ui": {"default_visual_version": 4}, "toolbar": toolbar}
+    updated, changed = normalize_visual_config(raw)
+    assert changed is True
+    assert updated["ui"]["default_visual_version"] == 5
+    assert updated["toolbar"]["custom_size_set"] is False
+    metrics = resolve_toolbar_metrics(updated, "stylish")
+    assert (metrics.icon_size, metrics.bar_size, metrics.button_size, metrics.height, metrics.custom) == (28, 42, 38, 50, False)
+    assert normalize_visual_config(updated)[1] is False
+
+
+def test_v4_explicit_custom_size_preserved():
+    raw = {"ui": {"default_visual_version": 4}, "toolbar": {"icon_size": 34, "bar_size": 42, "custom_size_set": True}}
+    updated, changed = normalize_visual_config(raw)
+    assert changed is True
+    assert updated["ui"]["default_visual_version"] == 5
+    assert updated["toolbar"]["custom_size_set"] is True
+    metrics = resolve_toolbar_metrics(updated, "stylish")
+    assert (metrics.icon_size, metrics.bar_size, metrics.custom) == (34, 42, True)
+
+
+def test_v4_partial_custom_size_keeps_v4_missing_icon():
+    raw = {"ui": {"default_visual_version": 4}, "toolbar": {"bar_size": 31}}
+    updated, changed = normalize_visual_config(raw)
+    assert changed is True
+    assert updated["ui"]["default_visual_version"] == 5
+    assert updated["toolbar"]["custom_size_set"] is True
+    metrics = resolve_toolbar_metrics(updated, "stylish")
+    assert (metrics.icon_size, metrics.bar_size, metrics.custom) == (34, 31, True)

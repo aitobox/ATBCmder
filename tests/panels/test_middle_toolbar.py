@@ -426,7 +426,7 @@ def test_middle_toolbar_compact_sizing_and_proportions(qtbot):
     cfg = Config()
     assert cfg.get("middle_toolbar", "icon_size") == 24
     assert cfg.get("middle_toolbar", "bar_size") == 24
-    assert cfg.get("toolbar", "icon_size") == 34
+    assert cfg.get("toolbar", "icon_size") == 28
     assert cfg.get("toolbar", "bar_size") == 42
 
     left = QWidget()

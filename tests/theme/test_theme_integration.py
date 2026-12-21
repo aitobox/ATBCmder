@@ -91,7 +91,7 @@ def test_default_toolbar_height_uses_single_padding_layer(qtbot):
     qtbot.addWidget(window)
     window.show()
     qtbot.wait(20)
-    assert window.main_toolbar.height() == 52
+    assert window.main_toolbar.height() == 50
 
 
 def test_initial_active_panel_has_one_tab_accent(qtbot):

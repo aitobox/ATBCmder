@@ -188,7 +188,7 @@ class ToolbarEditorBase(QWidget):
         app_layout = QVBoxLayout(self.app_group)
         
         default_bar = 24 if self.config_section == "middle_toolbar" else 42
-        default_icon = 24 if self.config_section == "middle_toolbar" else 34
+        default_icon = 24 if self.config_section == "middle_toolbar" else 28
         if self.config_section == "toolbar":
             from ...core.toolbar_appearance import resolve_toolbar_metrics
             metrics = resolve_toolbar_metrics({"toolbar": self.cfg.get("toolbar"), "ui": self.cfg.get("ui")}, self.cfg.get("ui", "theme"))

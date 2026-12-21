@@ -99,7 +99,7 @@
   <Item Key="ui">
     <theme Value="stylish"/>
     <font_size Value="14"/>
-    <default_visual_version Value="4"/>
+    <default_visual_version Value="5"/>
     <toolbar_visible Value="true"/>
     <statusbar_visible Value="true"/>
     <status_widget_visible Value="true"/>
@@ -243,7 +243,7 @@
   </Item>
   <Item Key="toolbar">
     <bar_size Value="42"/>
-    <icon_size Value="34"/>
+    <icon_size Value="28"/>
     <flat_buttons Value="true"/>
     <show_captions Value="false"/>
   </Item>

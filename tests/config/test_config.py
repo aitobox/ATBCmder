@@ -54,7 +54,7 @@ def test_config_update() -> None:
     cfg = Config()
     
     # Check default before update
-    assert cfg.get("toolbar", "icon_size") == 34
+    assert cfg.get("toolbar", "icon_size") == 28
     
     # Update with dictionary merge
     cfg.update({

@@ -336,17 +336,17 @@ class TestApplyToolbarAppearanceBarSize(_MainWindowTestCase):
         self.assertEqual(self.win.main_toolbar.toolButtonStyle(), Qt.ToolButtonStyle.ToolButtonIconOnly)
 
     def test_bar_size_default(self):
-        """Default v4 toolbar geometry (icon=34, bar=42, custom_size_set=False) produces height 52."""
-        self.cfg.set("ui", "default_visual_version", 4)
-        self.cfg.set("toolbar", "icon_size", 34)
+        """Default v5 toolbar geometry (icon=28, bar=42, custom_size_set=False) produces height 50."""
+        self.cfg.set("ui", "default_visual_version", 5)
+        self.cfg.set("toolbar", "icon_size", 28)
         self.cfg.set("toolbar", "bar_size", 42)
         self.cfg.set("toolbar", "custom_size_set", False)
         self.cfg.set("toolbar", "show_captions", False)
 
         self.win.apply_toolbar_appearance()
 
-        self.assertEqual(self.win.main_toolbar.iconSize(), QSize(34, 34))
-        self.assertEqual(self.win.main_toolbar.minimumHeight(), 52)
+        self.assertEqual(self.win.main_toolbar.iconSize(), QSize(28, 28))
+        self.assertEqual(self.win.main_toolbar.minimumHeight(), 50)
         self.assertEqual(self.win.main_toolbar.maximumHeight(), 16777215)
 
     def test_bar_size_with_captions(self):

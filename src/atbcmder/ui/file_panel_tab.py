@@ -26,6 +26,7 @@ from ..core.theme_manager import ThemeManager
 
 if TYPE_CHECKING:
     from ..core.vfs_table_model import VfsTableModel
+    from .sidebar_widget import FinderSidebarWidget
     from .thumbnail_view import ThumbnailView
     from .tree_view import DirTreeView
 
@@ -46,6 +47,8 @@ class FilePanelTab(QWidget):
     locked_navigation_requested = Signal(str)
     # A "no navigation" locked tab refused a directory change.
     locked_navigation_refused = Signal(str)
+    open_in_new_tab_requested = Signal(str)
+    eject_volume_requested = Signal(str)
 
     def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left", tab_state: TabState | None = None) -> None:
         super().__init__(parent)
@@ -57,6 +60,8 @@ class FilePanelTab(QWidget):
         self.model.navigation_guard = self._navigation_guard
         self._vfs_model = None
         self._tree_view = None
+        self._sidebar_panel: FinderSidebarWidget | None = None
+        self._sidebar_sized = False
         self._thumb_view = None
         self._restoring_state = False
 
@@ -188,20 +193,32 @@ class FilePanelTab(QWidget):
     def vfs_model(self, model: VfsTableModel | None) -> None:
         self._vfs_model = model
 
+    def _ensure_sidebar(self) -> FinderSidebarWidget:
+        if self._sidebar_panel is None:
+            from .sidebar_widget import FinderSidebarWidget
+            fs_root = os.path.abspath(os.sep)
+            self._sidebar_panel = FinderSidebarWidget(fs_root, self)
+            self._tree_view = self._sidebar_panel.tree_view
+            self._sidebar_panel.path_selected.connect(self._on_sidebar_item_selected)
+            self._sidebar_panel.open_in_new_tab_requested.connect(self.open_in_new_tab_requested.emit)
+            self._sidebar_panel.eject_requested.connect(self.eject_volume_requested.emit)
+            self._sidebar_panel.drop_requested.connect(self.drop_requested.emit)
+            self.model.path_changed.connect(self._sidebar_panel.sync_to_path)
+            self.splitter.insertWidget(0, self._sidebar_panel)
+            if self.tree_mode == "none":
+                self._sidebar_panel.hide()
+            else:
+                self._sidebar_panel.sync_to_path(self.model.current_path)
+        return self._sidebar_panel
+
     @property
     def tree_view(self) -> DirTreeView:
-        if self._tree_view is None:
-            from .tree_view import DirTreeView
-            fs_root = os.path.abspath(os.sep)
-            self._tree_view = DirTreeView(fs_root, self)
-            self._tree_view.path_selected.connect(self._on_tree_path_selected)
-            self.model.path_changed.connect(self._tree_view.sync_to_path)
-            self.splitter.insertWidget(0, self._tree_view)
-            if self.tree_mode == "none":
-                self._tree_view.hide()
-            else:
-                self._tree_view.sync_to_path(self.model.current_path)
-        return self._tree_view
+        return self._ensure_sidebar().tree_view
+
+    def refresh_sidebar(self) -> None:
+        """Refresh the Finder sidebar places pane if it has been created."""
+        if self._sidebar_panel is not None:
+            self._sidebar_panel.refresh_places()
 
     @property
     def thumb_idx(self) -> int:
@@ -230,6 +247,34 @@ class FilePanelTab(QWidget):
         if path != self.model.current_path:
             self.model.navigate_to(path)
 
+    def _find_owning_panel(self):
+        cur = self.parentWidget()
+        while cur is not None:
+            if hasattr(cur, "_ensure_drive_access"):
+                return cur
+            cur = cur.parentWidget()
+        return None
+
+    def _on_sidebar_item_selected(self, item_or_path: object) -> None:
+        from .sidebar_data import SidebarItem
+        if isinstance(item_or_path, SidebarItem):
+            target = item_or_path.path
+            if item_or_path.is_network or str(target).startswith("vfs://"):
+                from .network_credentials_helper import resolve_or_prompt_network_credentials
+                proceed, target_uri = resolve_or_prompt_network_credentials(self, str(target))
+                if not proceed:
+                    return
+                target = target_uri or target
+            elif item_or_path.is_cloud:
+                panel = self._find_owning_panel()
+                if panel is not None and not panel._ensure_drive_access(str(target)):
+                    return
+            if target and target != self.model.current_path:
+                self.model.navigate_to(target)
+            return
+        if isinstance(item_or_path, str):
+            self._on_tree_path_selected(item_or_path)
+
     def set_tree_mode(self, mode: str) -> None:
         self.tree_mode = mode
         active_panel = getattr(self.window(), "active_panel", None)
@@ -239,16 +284,24 @@ class FilePanelTab(QWidget):
             self.stacked.show()
             if is_active and getattr(self, "view", None):
                 self.view.setFocus()
-            if self._tree_view is not None:
+            if self._sidebar_panel is not None:
+                self._sidebar_panel.hide()
+            elif self._tree_view is not None:
                 self._tree_view.hide()
         elif mode == "tree_only":
-            self.tree_view.show()
+            sidebar = self._ensure_sidebar()
+            sidebar.show()
             if is_active:
-                self.tree_view.setFocus()
+                sidebar.tree_view.setFocus()
             self.stacked.hide()
         elif mode == "split":
-            self.tree_view.show()
+            sidebar = self._ensure_sidebar()
+            sidebar.show()
             self.stacked.show()
+            if not self._sidebar_sized:
+                self._sidebar_sized = True
+                sidebar_w = 220
+                self.splitter.setSizes([sidebar_w, max(280, self.width() - sidebar_w)])
         self._update_empty_state()
 
     def _is_active_panel_tab(self) -> bool:

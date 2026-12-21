@@ -18674,3 +18674,41 @@ msgstr "받는 사람:"
 msgctxt "media_track"
 msgid "Active"
 msgstr "활성"
+
+#: src/atbcmder/ui/sidebar_data.py:127
+#: src/atbcmder/ui/sidebar_data.py:140
+#: src/atbcmder/ui/sidebar_data.py:154
+msgid "Desktop"
+msgstr "데스크탑"
+
+#: src/atbcmder/ui/sidebar_data.py:129
+#: src/atbcmder/ui/sidebar_data.py:142
+#: src/atbcmder/ui/sidebar_data.py:156
+msgid "Downloads"
+msgstr "다운로드"
+
+#: src/atbcmder/ui/sidebar_data.py:123
+msgid "Home"
+msgstr "홈"
+
+#: src/atbcmder/ui/sidebar_data.py:408
+msgid "Locations"
+msgstr "위치"
+
+#: src/atbcmder/ui/sidebar_data.py:133
+msgid "Movies"
+msgstr "동영상"
+
+#: src/atbcmder/ui/sidebar_data.py:132
+#: src/atbcmder/ui/sidebar_data.py:144
+msgid "Music"
+msgstr "음악"
+
+#: src/atbcmder/ui/sidebar_data.py:131
+#: src/atbcmder/ui/sidebar_data.py:143
+msgid "Pictures"
+msgstr "사진"
+
+#: src/atbcmder/ui/sidebar_data.py:145
+msgid "Videos"
+msgstr "비디오"

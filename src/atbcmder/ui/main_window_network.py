@@ -110,15 +110,19 @@ class NetworkMixin:
             panel.drive_combo.setCurrentIndex(index)
             panel._on_drive_combo_changed(index)
 
-    def cmd_Eject(self) -> None:
-        """Eject (or, for a network share, unmount) the volume the active panel shows."""
-        model = self.active_panel.current_model() if self.active_panel else None
-        path = model.current_path if model else ""
+    def eject_path(self, path: str) -> None:
+        """Eject (or, for a network share, unmount) the volume holding *path*."""
         volume = volume_eject.ejectable_volume(path)
         if volume is None:
             self._show_panel_message(tr("This folder is not on a volume that can be ejected."), 4000)
             return
         self._start_eject(volume, force=False)
+
+    def cmd_Eject(self) -> None:
+        """Eject (or, for a network share, unmount) the volume the active panel shows."""
+        model = self.active_panel.current_model() if self.active_panel else None
+        path = model.current_path if model else ""
+        self.eject_path(path)
 
     def _start_eject(self, volume: volume_eject.Volume, force: bool) -> None:
         threads: set[_EjectThread] | None = getattr(self, "_eject_threads", None)
@@ -144,6 +148,12 @@ class NetworkMixin:
         volume = thread.volume
         if ok:
             self._show_panel_message(safe_tr("%s was ejected. You can remove it now.", volume.name), 5000)
+            for panel in (getattr(self, "left_panel", None), getattr(self, "right_panel", None)):
+                if panel is not None:
+                    if hasattr(panel, "_refresh_drive_list"):
+                        panel._refresh_drive_list()
+                    if hasattr(panel, "refresh_sidebars"):
+                        panel.refresh_sidebars()
             return
         if thread.force:
             QMessageBox.warning(

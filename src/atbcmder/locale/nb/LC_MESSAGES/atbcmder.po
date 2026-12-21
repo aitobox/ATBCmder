@@ -19087,3 +19087,41 @@ msgstr "Til:"
 msgctxt "media_track"
 msgid "Active"
 msgstr "Aktiv"
+
+#: src/atbcmder/ui/sidebar_data.py:127
+#: src/atbcmder/ui/sidebar_data.py:140
+#: src/atbcmder/ui/sidebar_data.py:154
+msgid "Desktop"
+msgstr "Skrivebord"
+
+#: src/atbcmder/ui/sidebar_data.py:129
+#: src/atbcmder/ui/sidebar_data.py:142
+#: src/atbcmder/ui/sidebar_data.py:156
+msgid "Downloads"
+msgstr "Nedlastinger"
+
+#: src/atbcmder/ui/sidebar_data.py:123
+msgid "Home"
+msgstr "Hjem"
+
+#: src/atbcmder/ui/sidebar_data.py:408
+msgid "Locations"
+msgstr "Steder"
+
+#: src/atbcmder/ui/sidebar_data.py:133
+msgid "Movies"
+msgstr "Filmer"
+
+#: src/atbcmder/ui/sidebar_data.py:132
+#: src/atbcmder/ui/sidebar_data.py:144
+msgid "Music"
+msgstr "Musikk"
+
+#: src/atbcmder/ui/sidebar_data.py:131
+#: src/atbcmder/ui/sidebar_data.py:143
+msgid "Pictures"
+msgstr "Bilder"
+
+#: src/atbcmder/ui/sidebar_data.py:145
+msgid "Videos"
+msgstr "Videoer"

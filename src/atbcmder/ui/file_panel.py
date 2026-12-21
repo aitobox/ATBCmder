@@ -1649,6 +1649,23 @@ class FilePanel(QWidget):
         tab.model_error.connect(lambda msg, t=tab: self._on_tab_model_error(t, msg))
         tab.locked_navigation_requested.connect(lambda target, t=tab: self._on_locked_navigation(t, target))
         tab.locked_navigation_refused.connect(lambda target, t=tab: self._on_locked_navigation_refused(t, target))
+        if hasattr(tab, "open_in_new_tab_requested"):
+            tab.open_in_new_tab_requested.connect(self.add_tab)
+        if hasattr(tab, "eject_volume_requested"):
+            tab.eject_volume_requested.connect(self._on_eject_volume_requested)
+
+    def _on_eject_volume_requested(self, path: str) -> None:
+        win = self.window()
+        if hasattr(win, "eject_path"):
+            win.eject_path(path)
+        elif hasattr(win, "cmd_Eject"):
+            win.cmd_Eject()
+
+    def refresh_sidebars(self) -> None:
+        """Refresh any instantiated Finder sidebars in this panel's tabs."""
+        for tab in self.tabs:
+            if hasattr(tab, "refresh_sidebar"):
+                tab.refresh_sidebar()
 
     def add_search_results_tab(self, filepaths: list[str], title: str = "Search Results") -> None:
         """Create a new tab and populate it with search results."""

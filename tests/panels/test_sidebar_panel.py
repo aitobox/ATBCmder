@@ -1,0 +1,274 @@
+"""Tests for the cross-platform Finder-style sidebar (Scheme A)."""
+from __future__ import annotations
+
+import types
+
+import pytest
+from PySide6.QtCore import QMimeData, QPoint, Qt, QUrl
+from PySide6.QtGui import QDragEnterEvent, QDropEvent, QMouseEvent
+from PySide6.QtWidgets import QAbstractItemView
+
+from atbcmder.core import hotlist_config
+from atbcmder.core.i18n import current_language, set_language
+from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.ui.file_panel import FilePanel
+from atbcmder.ui.sidebar_data import (
+    SidebarItem,
+    SidebarSection,
+    collect_bookmarks,
+    collect_cloud_items,
+    collect_favorites,
+    collect_locations_and_network,
+    collect_sidebar_sections,
+    parse_xdg_user_dirs,
+    remove_bookmark_path,
+)
+from atbcmder.ui.sidebar_widget import FinderSidebarWidget, SidebarItemRow
+from atbcmder.ui.tree_view import DirTreeView
+
+
+@pytest.fixture
+def isolated_hotlist(tmp_path, monkeypatch):
+    monkeypatch.setattr(hotlist_config, "config_directory", lambda: tmp_path)
+    hotlist_config.HotlistConfig._reset_instance()
+    cfg = hotlist_config.HotlistConfig()
+    cfg.set("items", [{"name": "Projects", "path": str(tmp_path)}])
+    cfg.save()
+    yield cfg
+    hotlist_config.HotlistConfig._reset_instance()
+
+
+def test_parse_xdg_user_dirs_handles_localized_and_home_entries(tmp_path):
+    cfg = tmp_path / "user-dirs.dirs"
+    cfg.write_text(
+        '# comment\n'
+        'XDG_DESKTOP_DIR="$HOME/桌面"\n'
+        'XDG_DOWNLOAD_DIR="$HOME/下载"\n'
+        'XDG_DOCUMENTS_DIR="$HOME"\n'
+        'XDG_PICTURES_DIR="${HOME}/Pictures"\n'
+        'INVALID_LINE\n',
+        encoding="utf-8",
+    )
+    parsed = parse_xdg_user_dirs(str(tmp_path), config_path=str(cfg))
+    assert parsed["DESKTOP"] == str(tmp_path / "桌面")
+    assert parsed["DOWNLOAD"] == str(tmp_path / "下载")
+    assert parsed["PICTURES"] == str(tmp_path / "Pictures")
+    assert "DOCUMENTS" not in parsed
+
+
+def test_collect_favorites_macos_and_linux(tmp_path):
+    for name in ("Desktop", "Documents", "Downloads", "Pictures", "Music", "Movies", "下载"):
+        (tmp_path / name).mkdir()
+    xdg = tmp_path / "user-dirs.dirs"
+    xdg.write_text('XDG_DOWNLOAD_DIR="$HOME/下载"\n', encoding="utf-8")
+
+    mac_items = collect_favorites(platform_name="darwin", home=str(tmp_path))
+    mac_icons = [it.icon_name for it in mac_items]
+    assert "home" in mac_icons
+    assert "desktop" in mac_icons
+    assert "downloads" in mac_icons
+    assert "movies" in mac_icons
+
+    linux_items = collect_favorites(
+        platform_name="linux", home=str(tmp_path), xdg_config_path=str(xdg)
+    )
+    dl_item = next(it for it in linux_items if it.icon_name == "downloads")
+    assert dl_item.path == str(tmp_path / "下载")
+    assert dl_item.label == "下载"
+
+
+def test_collect_locations_and_network_macos_and_linux():
+    mac_parts = [
+        types.SimpleNamespace(mountpoint="/", fstype="apfs", device="/dev/disk3s1", opts="rw"),
+        types.SimpleNamespace(mountpoint="/System/Volumes/Data", fstype="apfs", device="/dev/disk3s5", opts="rw"),
+        types.SimpleNamespace(mountpoint="/Volumes/BackupSSD", fstype="apfs", device="/dev/disk4s1", opts="rw"),
+        types.SimpleNamespace(mountpoint="/Volumes/NAS", fstype="smbfs", device="//nas/share", opts="rw"),
+    ]
+    conns = [types.SimpleNamespace(label="Prod", host="prod.example.com", scheme="sftp", uri="vfs://sftp://prod.example.com/")]
+    locs, nets = collect_locations_and_network(platform_name="darwin", partitions=mac_parts, connections=conns)
+    assert [x.path for x in locs] == ["/", "/Volumes/BackupSSD"]
+    assert not locs[0].ejectable and locs[0].icon_name == "computer"
+    assert locs[1].ejectable and locs[1].icon_name == "drive"
+    assert [x.path for x in nets] == ["/Volumes/NAS", "vfs://sftp://prod.example.com/"]
+    assert nets[0].ejectable and not nets[1].ejectable
+
+    linux_parts = [
+        types.SimpleNamespace(mountpoint="/", fstype="ext4", device="/dev/nvme0n1p2", opts="rw"),
+        types.SimpleNamespace(mountpoint="/proc", fstype="proc", device="proc", opts="rw"),
+        types.SimpleNamespace(mountpoint="/media/user/USB", fstype="vfat", device="/dev/sdb1", opts="rw"),
+        types.SimpleNamespace(mountpoint="/mnt/nas", fstype="cifs", device="//nas/share", opts="rw"),
+    ]
+    l_locs, l_nets = collect_locations_and_network(platform_name="linux", partitions=linux_parts, connections=[])
+    assert [x.path for x in l_locs] == ["/", "/media/user/USB"]
+    assert not l_locs[0].ejectable and l_locs[1].ejectable
+    assert [x.path for x in l_nets] == ["/mnt/nas"]
+    assert l_nets[0].ejectable
+
+
+def test_bookmarks_cloud_and_empty_sections_omitted(tmp_path, isolated_hotlist):
+    bms = collect_bookmarks()
+    assert len(bms) == 1 and bms[0].label == "Projects"
+    assert remove_bookmark_path(str(tmp_path)) is True
+    assert collect_bookmarks() == []
+
+    fake_cloud = types.SimpleNamespace(
+        short_name="iCloud Drive",
+        mountpoint=str(tmp_path),
+        detail_name="iCloud Drive",
+        accessible=True,
+    )
+    clouds = collect_cloud_items(cloud_drives=[fake_cloud])
+    assert len(clouds) == 1 and clouds[0].is_cloud
+
+    sections = collect_sidebar_sections(
+        platform_name="linux",
+        home=str(tmp_path),
+        hotlist_items=[],
+        cloud_drives=[],
+        partitions=[],
+        connections=[],
+    )
+    keys = [s.key for s in sections]
+    assert "favorites" in keys
+    assert "bookmarks" not in keys
+    assert "cloud" not in keys
+    assert "network" not in keys
+
+
+def test_finder_sidebar_widget_interactions_and_themes(qtbot, tmp_path):
+    target_dir = tmp_path / "target"
+    target_dir.mkdir()
+    usb_dir = tmp_path / "usb"
+    usb_dir.mkdir()
+
+    tm = ThemeManager.instance()
+    prev_theme = tm.get_theme()
+    prev_lang = current_language() or "en"
+    try:
+        tm.apply("stylish", "light")
+        sidebar = FinderSidebarWidget(str(tmp_path))
+        qtbot.addWidget(sidebar)
+        sections = (
+            SidebarSection(
+                key="favorites",
+                title="Favorites",
+                items=(SidebarItem(section="favorites", label="Target", path=str(target_dir), icon_name="folder"),),
+            ),
+            SidebarSection(
+                key="locations",
+                title="Locations",
+                items=(SidebarItem(section="locations", label="USB", path=str(usb_dir), icon_name="drive", ejectable=True),),
+            ),
+        )
+        sidebar.set_sections(sections)
+        sidebar.resize(240, 500)
+        sidebar.show()
+
+        assert sidebar.places_scroll.isVisible()
+        assert sidebar._folders_header.isVisible()
+        assert sidebar.tree_view.isHeaderHidden()
+
+        # Collapsing a section hides its body; collapsing Folders hides tree_view.
+        sidebar._on_section_toggled("favorites", False)
+        assert not sidebar._section_bodies["favorites"].isVisible()
+        sidebar._on_section_toggled("favorites", True)
+        assert sidebar._section_bodies["favorites"].isVisible()
+        sidebar._folders_header.toggled.emit(False)
+        assert not sidebar.tree_view.isVisible()
+        sidebar._folders_header.toggled.emit(True)
+        assert sidebar.tree_view.isVisible()
+
+        # Active path sync highlights matching row.
+        sidebar.sync_to_path(str(target_dir))
+        target_row = next(r for r in sidebar._item_rows if r.item.path == str(target_dir))
+        usb_row = next(r for r in sidebar._item_rows if r.item.path == str(usb_dir))
+        assert target_row._active and not usb_row._active
+
+        # Middle-click opens in new tab.
+        with qtbot.waitSignal(sidebar.open_in_new_tab_requested, timeout=1000) as tab_sig:
+            ev = QMouseEvent(
+                QMouseEvent.Type.MouseButtonRelease,
+                target_row.rect().center(),
+                Qt.MouseButton.MiddleButton,
+                Qt.MouseButton.NoButton,
+                Qt.KeyboardModifier.NoModifier,
+            )
+            target_row.mouseReleaseEvent(ev)
+        assert tab_sig.args == [str(target_dir)]
+
+        # Clicking eject button emits eject_requested.
+        with qtbot.waitSignal(sidebar.eject_requested, timeout=1000) as eject_sig:
+            ev = QMouseEvent(
+                QMouseEvent.Type.MouseButtonRelease,
+                usb_row._eject_rect().center(),
+                Qt.MouseButton.LeftButton,
+                Qt.MouseButton.NoButton,
+                Qt.KeyboardModifier.NoModifier,
+            )
+            usb_row.mouseReleaseEvent(ev)
+        assert eject_sig.args == [str(usb_dir)]
+
+        # Drag & drop local file onto local sidebar row emits drop_requested.
+        src_file = tmp_path / "note.txt"
+        src_file.write_text("hi", encoding="utf-8")
+        mime = QMimeData()
+        mime.setUrls([QUrl.fromLocalFile(str(src_file))])
+        drag_enter = QDragEnterEvent(
+            QPoint(20, 12), Qt.DropAction.CopyAction, mime, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier
+        )
+        target_row.dragEnterEvent(drag_enter)
+        assert target_row._drop_target
+        with qtbot.waitSignal(sidebar.drop_requested, timeout=1000) as drop_sig:
+            drop_ev = QDropEvent(
+                QPoint(20, 12), Qt.DropAction.CopyAction, mime, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier
+            )
+            target_row.dropEvent(drop_ev)
+        assert drop_sig.args[0] == [str(src_file)]
+        assert drop_sig.args[1] == str(target_dir)
+
+        # Light and dark paints succeed cleanly.
+        for appearance in ("light", "dark"):
+            tm.apply("stylish", appearance)
+            assert not sidebar.grab().toImage().isNull()
+
+        # Classic theme hides top Places and Folders header.
+        tm.apply("classic")
+        assert not sidebar.places_scroll.isVisible()
+        assert not sidebar._folders_header.isVisible()
+        assert not sidebar.tree_view.isHeaderHidden()
+
+        # Retranslate updates Folders heading in zh_CN.
+        tm.apply("stylish", "light")
+        set_language("zh_CN")
+        sidebar.retranslate_ui()
+        assert sidebar._folders_header._title != "Folders"
+    finally:
+        set_language(prev_lang)
+        tm.apply(prev_theme)
+
+
+def test_file_panel_tab_tree_modes_preserve_dir_tree_view(qtbot, tmp_path):
+    ThemeManager.instance().apply("stylish")
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.resize(900, 600)
+    panel.show()
+    tab = panel.current_tab()
+    assert tab is not None
+
+    tab.set_tree_mode("split")
+    assert isinstance(tab.tree_view, DirTreeView)
+    assert tab._sidebar_panel is not None and tab._sidebar_panel.isVisible()
+    assert tab.stacked.isVisible()
+    assert tab.tree_view.selectionBehavior() == QAbstractItemView.SelectionBehavior.SelectRows
+
+    tab.set_tree_mode("tree_only")
+    assert tab._sidebar_panel.isVisible()
+    assert not tab.stacked.isVisible()
+
+    tab.set_tree_mode("none")
+    assert not tab._sidebar_panel.isVisible()
+    assert tab.stacked.isVisible()
+
+    # Check SidebarItemRow is accessible as a widget
+    assert isinstance(tab._sidebar_panel._item_rows[0], SidebarItemRow) if tab._sidebar_panel._item_rows else True

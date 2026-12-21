@@ -140,6 +140,10 @@ QHeaderView::section {{ background: {t.header}; color: {t.secondary}; font-weigh
 QHeaderView::section:hover {{ background: {t.hover}; color: {t.text}; }}
 QTreeView#DirTreeSidebar {{ background: {t.sidebar}; color: {t.text}; border: none; border-right: 1px solid {t.hairline}; outline: 0; padding: 4px 0; font-size: {control}pt; }}
 QTreeView#DirTreeSidebar::branch {{ background: transparent; border-image: none; image: none; }}
+#FinderSidebarContainer {{ background: {t.sidebar}; border: none; border-right: 1px solid {t.hairline}; }}
+#SidebarPlacesScroll, #SidebarPlacesScroll > QWidget > QWidget, #SidebarPlacesContent, #SidebarFoldersContainer {{ background: {t.sidebar}; border: none; }}
+#SidebarVerticalSplitter::handle {{ background: {t.hairline}; height: 1px; }}
+#FinderSidebarContainer QTreeView#DirTreeSidebar {{ border-right: none; padding: 2px 0; }}
 QListWidget#optionsCategoryList {{ background: transparent; border: none; padding: 4px; font-size: {control}pt; }}
 QListWidget#optionsCategoryList::item {{ padding: 6px 10px; min-height: 24px; border-radius: 6px; }}
 QListWidget#optionsCategoryList::item:selected {{ background: {t.selection}; color: {t.selection_text}; }}

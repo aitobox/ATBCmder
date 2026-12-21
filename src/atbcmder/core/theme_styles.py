@@ -55,10 +55,10 @@ QDialog QLabel, QCheckBox, QRadioButton {{ color: {t.text}; font-size: {control}
 QStackedWidget, QScrollArea, QScrollArea > QWidget > QWidget, QWidget#centralWidget {{ background: transparent; }}
 QSplitter::handle {{ background: transparent; width: 8px; height: 8px; }}
 QSplitter::handle:hover {{ background: {t.separator}; }}
-QToolBar {{ background: {t.window}; border: none; border-bottom: 1px solid {t.separator}; padding: 4px 8px; spacing: 4px; }}
-QToolBar::separator {{ width: 1px; background: {t.separator}; margin: 6px 4px; }}
-QToolButton {{ color: {t.text}; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px; }}
-QToolButton:hover {{ background: {t.hover}; }}
+QToolBar {{ background: {t.window}; border: none; border-bottom: 1px solid {t.hairline}; padding: 4px 8px; spacing: 4px; }}
+QToolBar::separator {{ width: 1px; background: {t.hairline}; margin: 7px 4px; }}
+QToolButton {{ color: {t.text}; background: transparent; border: 1px solid transparent; border-radius: 7px; padding: 3px; }}
+QToolButton:hover {{ background: {t.chrome_hover}; }}
 QToolButton:pressed, QToolButton:checked {{ background: {t.inactive}; }}
 QToolButton:focus, QPushButton:focus {{ border: 2px solid {t.focus}; }}
 QToolBar QToolButton {{ min-width: 24px; min-height: 24px; padding: 3px 4px; }}
@@ -116,18 +116,18 @@ QRadioButton::indicator:checked {{ image: url("{dot}"); }}
 QCheckBox::indicator:disabled, QRadioButton::indicator:disabled {{ border-color: {t.disabled_text}; }}
 QCheckBox::indicator:checked:disabled, QRadioButton::indicator:checked:disabled {{ background: {t.disabled_text}; }}
 QCheckBox:focus, QRadioButton:focus {{ outline: 2px solid {t.focus}; }}
-QTabWidget::pane {{ border: none; background: {t.surface}; }}
+QTabWidget::pane {{ border: 1px solid {t.hairline}; border-radius: 6px; background: {t.surface}; }}
 QTabWidget::tab-bar {{ alignment: left; }}
 QTabBar {{ background: {t.window}; qproperty-drawBase: 0; border: none; }}
-QTabBar::tab {{ background: {"rgba(255, 255, 255, 0.04)" if dark else "rgba(0, 0, 0, 0.03)"}; color: {t.secondary}; border: 1px solid {t.separator}; border-radius: 6px; height: 26px; min-height: 26px; max-height: 26px; padding: 0 22px 0 8px; margin: 0px 3px 0px 0px; min-width: 60px; max-width: 220px; font-size: {control}pt; }}
-QTabBar::tab:selected {{ background: {t.surface}; color: {t.text}; font-weight: 600; border: 1px solid {t.border}; }}
-QTabBar::tab:hover:!selected {{ background: {t.hover}; color: {t.text}; border-color: {t.border}; }}
-FilePanel[activePanel="true"] QTabBar::tab:selected {{ background: {t.surface}; color: {t.accent}; border: 1px solid {t.accent}; font-weight: 600; }}
+QTabBar::tab {{ background: transparent; color: {t.secondary}; border: 1px solid transparent; border-radius: 6px; height: 26px; min-height: 26px; max-height: 26px; padding: 0 22px 0 8px; margin: 0px 3px 0px 0px; min-width: 60px; max-width: 220px; font-size: {control}pt; }}
+QTabBar::tab:selected {{ background: {t.surface}; color: {t.text}; font-weight: 600; border: 1px solid {t.hairline}; }}
+QTabBar::tab:hover:!selected {{ background: {t.chrome_hover}; color: {t.text}; border-color: transparent; }}
+FilePanel[activePanel="true"] QTabBar::tab:selected {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; font-weight: 600; }}
 QTabBar::close-button {{ image: url("{close}"); width: 16px; height: 16px; border-radius: 8px; margin-right: 4px; }}
 QTabBar::close-button:hover {{ background: {t.inactive}; border-radius: 8px; }}
 /* DriveComboBox and TabBar unified height: 28px; */
-QComboBox#DriveComboBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; height: 20px; min-height: 20px; max-height: 20px; padding: 3px 24px 3px 10px; margin-right: 8px; font-size: {control}pt; }}
-QComboBox#DriveComboBox:hover {{ background: {t.hover}; border-color: {t.focus}; }}
+QComboBox#DriveComboBox {{ background: transparent; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 6px; height: 20px; min-height: 20px; max-height: 20px; padding: 3px 24px 3px 10px; margin-right: 8px; font-size: {control}pt; }}
+QComboBox#DriveComboBox:hover {{ background: {t.chrome_hover}; border-color: {t.separator}; }}
 QComboBox#DriveComboBox:focus {{ border: 2px solid {t.focus}; padding: 2px 23px 2px 9px; }}
 QComboBox#DriveComboBox::drop-down {{ subcontrol-origin: padding; subcontrol-position: top right; width: 20px; border: none; }}
 QComboBox#DriveComboBox::down-arrow {{ image: url("{down}"); width: 10px; height: 10px; }}
@@ -136,35 +136,38 @@ QTableView, QTableWidget, QTreeView, QListView {{ background: {t.surface}; color
 QListWidget, QGroupBox QListWidget, QGroupBox QTableView, QGroupBox QTableWidget {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; }}
 QListWidget:disabled, QGroupBox QListWidget:disabled, QGroupBox QTableView:disabled, QGroupBox QTableWidget:disabled {{ color: {t.disabled_text}; background: {t.window}; border: 1px solid {t.border}; }}
 QTableView::item, QTableWidget::item {{ border: none; padding: 2px 4px; }}
-QHeaderView::section {{ background: {t.header}; color: {t.secondary}; border: none; border-bottom: 1px solid {t.separator}; padding: 5px 4px; min-height: 20px; font-size: {control}pt; }}
+QHeaderView::section {{ background: {t.header}; color: {t.secondary}; font-weight: 500; border: none; border-bottom: 1px solid {t.hairline}; padding: 5px 4px; min-height: 20px; font-size: {control}pt; }}
 QHeaderView::section:hover {{ background: {t.hover}; color: {t.text}; }}
+QTreeView#DirTreeSidebar {{ background: {t.sidebar}; color: {t.text}; border: none; border-right: 1px solid {t.hairline}; outline: 0; padding: 4px 0; font-size: {control}pt; }}
+QTreeView#DirTreeSidebar::branch {{ background: transparent; border-image: none; image: none; }}
 QListWidget#optionsCategoryList {{ background: transparent; border: none; padding: 4px; font-size: {control}pt; }}
 QListWidget#optionsCategoryList::item {{ padding: 6px 10px; min-height: 24px; border-radius: 6px; }}
 QListWidget#optionsCategoryList::item:selected {{ background: {t.selection}; color: {t.selection_text}; }}
-QMenu {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.separator}; border-radius: 8px; padding: 5px 0; font-size: {control}pt; }}
+QMenu {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 8px; padding: 5px 0; font-size: {control}pt; }}
 QMenu::item {{ padding: 5px 20px 5px 10px; margin: 1px 5px; border-radius: 5px; }}
 QMenu::item:selected {{ background: {t.selection}; color: {t.selection_text}; }}
 QMenu::item:disabled {{ color: {t.disabled_text}; }}
-QMenu::separator {{ height: 1px; background: {t.separator}; margin: 4px 10px; }}
-QGroupBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.separator}; border-radius: 8px; margin-top: 22px; padding: 12px; font-size: {control}pt; }}
+QMenu::separator {{ height: 1px; background: {t.hairline}; margin: 4px 10px; }}
+QGroupBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 8px; margin-top: 22px; padding: 12px; font-size: {control}pt; }}
 QGroupBox::title {{ subcontrol-origin: margin; subcontrol-position: top left; padding: 0 4px; font-weight: 600; color: {t.text}; }}
-QToolTip {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 8px; padding: 5px 10px; qproperty-margin: 0; font-size: {caption}pt; }}
+QToolTip {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 8px; padding: 5px 10px; qproperty-margin: 0; font-size: {caption}pt; }}
 QSlider::groove:horizontal {{ height: 4px; background: {t.separator}; border-radius: 2px; }}
 QSlider::sub-page:horizontal {{ background: {t.accent}; border-radius: 2px; }}
 QSlider::handle:horizontal {{ width: 14px; margin: -5px 0; background: {t.surface}; border: 1px solid {t.border}; border-radius: 7px; }}
 QProgressBar {{ background: {t.inactive}; color: {t.text}; border: none; border-radius: 3px; text-align: center; }}
 QProgressBar::chunk {{ background: {t.accent}; border-radius: 3px; }}
-QScrollBar:vertical {{ background: transparent; width: 10px; margin: 2px; }}
-QScrollBar:horizontal {{ background: transparent; height: 10px; margin: 2px; }}
-QScrollBar::handle {{ background: {t.disabled_text}; border-radius: 3px; min-height: 24px; min-width: 24px; }}
+QScrollBar:vertical {{ background: transparent; width: 8px; margin: 2px 1px; }}
+QScrollBar:horizontal {{ background: transparent; height: 8px; margin: 1px 2px; }}
+QScrollBar::handle {{ background: {t.separator}; border-radius: 3px; min-height: 24px; min-width: 24px; }}
+QScrollBar::handle:hover {{ background: {t.secondary}; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ width: 0; height: 0; }}
 QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
 #PanelNavigationRow, #FKeysWidget {{ background: {t.window}; }}
 #StatusContainer {{ background: {t.window}; border: none; }}
 #StatusLabel, #MaskStatusLabel, #QuickStatusLabel, #CmdPrompt {{ color: {t.secondary}; font-size: {caption}pt; }}
 #CmdLineWidget {{ background: {t.window}; border: none; }}
-#FKeyButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; padding: 3px 6px; min-height: 22px; font-size: {caption}pt; }}
-#FKeyButton:hover {{ background: {t.hover}; border-color: {t.focus}; }}
+#FKeyButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 6px; padding: 3px 6px; min-height: 22px; font-size: {caption}pt; }}
+#FKeyButton:hover {{ background: {t.chrome_hover}; border-color: {t.separator}; }}
 #FKeyButton:pressed {{ background: {t.file_current}; color: {t.file_current_text}; border-color: {t.focus}; }}
 #FKeyButton:focus {{ border: 2px solid {t.focus}; padding: 2px 5px; }}
 #FKeyButton:disabled {{ color: {t.disabled_text}; background: {t.window}; border-color: {t.separator}; }}

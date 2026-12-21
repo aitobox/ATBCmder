@@ -21,6 +21,8 @@ from ..core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NO_NAVIGATION, LOCK_NORMA
 from ..utils.path_utils import real_home
 from .empty_state import EmptyStateWidget
 from .file_table_view import FileTableView
+from .theme_binding import bind_theme
+from ..core.theme_manager import ThemeManager
 
 if TYPE_CHECKING:
     from ..core.vfs_table_model import VfsTableModel
@@ -89,6 +91,7 @@ class FilePanelTab(QWidget):
         # Replace QVBoxLayout's stacked widget with a QSplitter
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
         self.splitter.addWidget(self.stacked)
+        bind_theme(self.splitter, self._apply_splitter_theme)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -218,6 +221,10 @@ class FilePanelTab(QWidget):
             self._wire_view_signals(self._thumb_view)
             self._thumb_idx = self.stacked.addWidget(self._thumb_view)
         return self._thumb_view
+
+    def _apply_splitter_theme(self, _theme: str = "") -> None:
+        is_stylish = ThemeManager.instance().get_theme() == "stylish"
+        self.splitter.setHandleWidth(4 if is_stylish else 8)
 
     def _on_tree_path_selected(self, path: str) -> None:
         if path != self.model.current_path:

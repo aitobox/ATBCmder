@@ -1241,6 +1241,7 @@ class MainWindow(
         super().showEvent(event)
         from .accessibility import apply_accessibility
         apply_accessibility(self)
+        self._apply_native_titlebar_style()
         self._update_tray_visibility(is_visible=True)
         self._position_toolbar_right_widgets()
         self._update_tracked_geometry()

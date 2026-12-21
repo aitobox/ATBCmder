@@ -458,11 +458,20 @@ class ToolbarMixin:
 
         if ThemeManager.instance().get_theme() == "stylish":
             t = ThemeManager.instance().tokens()
-            self._license_badge.setText(self._license_badge.text().strip())
+            raw_text = self._license_badge.text().strip()
+            for marker in ("🟢", "🟡", "🔴"):
+                raw_text = raw_text.replace(marker, "")
+            self._license_badge.setText(raw_text.strip())
+            if state == LicenseState.LICENSED:
+                border_color, text_color = t.hairline, t.secondary
+            elif state == LicenseState.TRIAL_EXPIRED:
+                border_color, text_color = t.danger, t.danger
+            else:
+                border_color, text_color = t.hairline, t.text
             self._license_badge.setStyleSheet(
-                f"QToolButton {{ color: {t.text}; background: {t.surface}; border: 1px solid {t.accent}; "
-                f"border-radius: 6px; padding: 3px 10px; font-weight: 600; font-size: {font_px('footnote')}px; margin: 0; }} "
-                f"QToolButton:focus {{ border-color: {t.focus}; }} QToolButton:hover {{ background: {t.hover}; }}"
+                f"QToolButton {{ color: {text_color}; background: {t.surface}; border: 1px solid {border_color}; "
+                f"border-radius: 10px; padding: 3px 10px; font-weight: 500; font-size: {font_px('footnote')}px; margin: 0; }} "
+                f"QToolButton:focus {{ border-color: {t.focus}; }} QToolButton:hover {{ background: {t.chrome_hover}; }}"
             )
         self._license_badge.setAccessibleName(self._license_badge.toolTip() or tr("License"))
         self._position_license_badge()

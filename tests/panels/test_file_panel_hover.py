@@ -142,26 +142,15 @@ def test_mac_file_item_delegate_paint_hover_unselected(qtbot, tmp_path):
     model._active_row = 0
     model._selected = set()
 
-    filled_colors = []
-    orig_fill_rect = painter.fillRect
-
-    def record_fill_rect(rect, brush):
-        c = brush.color() if hasattr(brush, "color") else QColor(brush)
-        filled_colors.append(c)
-        orig_fill_rect(rect, brush)
-
-    painter.fillRect = record_fill_rect
-
     try:
         delegate.paint(painter, opt, idx)
     finally:
         painter.end()
 
     # Hover consumes the same semantic token as the other file views.
-    assert len(filled_colors) > 0
-    hover_color = filled_colors[0]
+    hover_color = pixmap.toImage().pixelColor(80, 15)
     assert hover_color == QColor(ThemeManager.instance().tokens().hover)
-    # It should not be blue (which would have blue >> red)
+    # It should not be heavily saturated blue (which would have blue >> red)
     assert abs(hover_color.blue() - hover_color.red()) <= 15
 
 
@@ -188,24 +177,13 @@ def test_mac_file_item_delegate_paint_hover_selected(qtbot, tmp_path):
     model._selected = {1}
     view._hovered_row = 1
 
-    filled_colors = []
-    orig_fill_rect = painter.fillRect
-
-    def record_fill_rect(rect, brush):
-        c = brush.color() if hasattr(brush, "color") else QColor(brush)
-        filled_colors.append(c)
-        orig_fill_rect(rect, brush)
-
-    painter.fillRect = record_fill_rect
-
     try:
         delegate.paint(painter, opt, idx)
     finally:
         painter.end()
 
-    assert len(filled_colors) > 0
-    # Selected color must have blue dominant
-    selected_color = filled_colors[0]
+    # Selected color inside the rounded capsule must have blue dominant
+    selected_color = pixmap.toImage().pixelColor(80, 15)
     assert selected_color.blue() > selected_color.red()
 
 

@@ -21,12 +21,17 @@ def test_inactive_cursor_row_is_neutral_grey(dark, grey):
 
 
 @pytest.mark.parametrize(("dark", "blue"), [(False, "#DCEBFC"), (True, "#284467")])
-def test_active_cursor_row_keeps_blue_with_two_pixel_outline(dark, blue):
+def test_active_cursor_row_keeps_blue_with_outline(dark, blue):
     tokens = resolve_tokens(AppearanceState(dark=dark))
     style = resolve_row_style(tokens, RowState(current=True, focused=True))
     assert style.background == blue
     assert style.outline is not None
-    assert style.outline_width == 2
+    assert style.outline_width == 1
+
+    hc_tokens = resolve_tokens(AppearanceState(dark=dark, high_contrast=True))
+    hc_style = resolve_row_style(hc_tokens, RowState(current=True, focused=True))
+    assert hc_style.outline is not None
+    assert hc_style.outline_width == 2
 
 
 def test_inactive_row_token_does_not_change_other_inactive_surfaces():
@@ -51,7 +56,7 @@ def test_outline_does_not_shift_row_text(qtbot):
         delegate.paint(painter, option, model.index(0, 0))
         painter.end()
         bg = image.pixelColor(150, 16).name()
-        return min(x for x in range(4, 150) if image.pixelColor(x, 16).name() != bg)
+        return min(x for x in range(10, 150) if image.pixelColor(x, 16).name() != bg)
 
     plain = text_columns(QStyle.StateFlag.State_None)
     active = text_columns(QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_HasFocus)

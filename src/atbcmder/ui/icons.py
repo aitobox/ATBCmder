@@ -64,7 +64,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
     c = s / 2.0
 
     if name in ("up", "arrow_up", "chevron_up"):
-        pen.setWidthF(max(2.0, s * 0.10))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         path = QPainterPath()
         path.moveTo(s * 0.16, s * 0.62)
@@ -73,7 +73,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawPath(path)
 
     elif name == "home":
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         # Roof
@@ -90,12 +90,12 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawRoundedRect(door, 1.0, 1.0)
 
     elif name in ("root", "slash"):
-        pen.setWidthF(max(2.2, s * 0.11))
+        pen.setWidthF(max(1.6, s * 0.075))
         painter.setPen(pen)
         painter.drawLine(QPointF(s * 0.72, s * 0.16), QPointF(s * 0.28, s * 0.84))
 
     elif name in ("star", "hotlist", "bookmark"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         path = QPainterPath()
@@ -118,7 +118,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawPath(path)
 
     elif name in ("history", "clock"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         r = s * 0.38
@@ -128,13 +128,13 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawLine(QPointF(c, c), QPointF(s * 0.72, c))
 
     elif name in ("equal", "sync"):
-        pen.setWidthF(max(2.2, s * 0.11))
+        pen.setWidthF(max(1.6, s * 0.075))
         painter.setPen(pen)
         painter.drawLine(QPointF(s * 0.18, s * 0.38), QPointF(s * 0.82, s * 0.38))
         painter.drawLine(QPointF(s * 0.18, s * 0.62), QPointF(s * 0.82, s * 0.62))
 
     elif name in ("search", "magnifier"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         mr = s * 0.26
@@ -250,7 +250,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawRect(QRectF(s * 0.30, s * 0.56, s * 0.40, s * 0.28))
 
     elif name in ("folder", "dir"):
-        pen.setWidthF(max(1.6, s * 0.08))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         path = QPainterPath()
@@ -264,7 +264,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawPath(path)
 
     elif name in ("lock", "padlock"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         # Shackle (top loop)
@@ -283,7 +283,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawLine(QPointF(c, s * 0.62), QPointF(c, s * 0.74))
 
     elif name in ("edit_path", "pencil"):
-        pen.setWidthF(max(1.8, s * 0.085))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         # Angled pencil body + nib pointing down-left, plus short path baseline
@@ -299,7 +299,7 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawLine(QPointF(s * 0.48, s * 0.84), QPointF(s * 0.86, s * 0.84))
 
     elif name == "empty_box":
-        pen.setWidthF(max(1.6, s * 0.075))
+        pen.setWidthF(max(1.5, s * 0.068))
         painter.setPen(pen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
         path = QPainterPath()

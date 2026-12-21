@@ -90,6 +90,9 @@ class ThemeTokens:
     file_current_text: str
     file_inactive: str
     file_inactive_text: str
+    hairline: str
+    sidebar: str
+    chrome_hover: str
 
 
 def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeTokens:
@@ -107,14 +110,16 @@ def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeToke
     surface = native("surface", "#1E1E20" if dark else "#FFFFFF")
     window = native("window", "#28282B" if dark else "#F5F5F7")
     header = window
+    sidebar = "#252528" if dark else "#F0F0F3"
     if stylish:
         surface = "#1C222B" if dark else "#FFFFFF"
         window = "#202733" if dark else "#F2F5F9"
-        header = "#27364A" if dark else "#EAF2FC"
+        header = "#222B38" if dark else "#F7F9FC"
+        sidebar = "#171D26" if dark else "#EDF2F8"
     minimum = 7 if state.high_contrast else 4.5
     text = native("text", "#F2F2F7" if dark else "#1D1D1F")
     secondary = native("secondary", "#A7A7AD" if dark else "#5F6368")
-    for background in (surface, window, header):
+    for background in (surface, window, header, sidebar):
         text = ensure_contrast(text, background, minimum)
         secondary = ensure_contrast(secondary, background, minimum)
     accent = state.accent or ("#62A8FF" if dark else "#0062CC")
@@ -130,6 +135,7 @@ def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeToke
     border = "#787880" if dark else "#8A8A90"
     separator = native("separator", "#48484E" if dark else "#D9D9DF")
     hover = "#2A2A2E" if dark else "#F2F2F5"
+    chrome_hover = hover
     marked = "#20354C" if dark else "#E5EEF8"
     inactive = "#38383E" if dark else "#E8E8ED"
     file_current, file_current_text = selection, selection_text
@@ -139,12 +145,16 @@ def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeToke
         border = "#7489A4" if dark else "#7C8EA6"
         separator = "#3D4B60" if dark else "#D0DCEB"
         hover = "#25354A" if dark else "#F1F6FC"
+        chrome_hover = "#2B394F" if dark else "#E6EEF8"
         marked = "#213C5C" if dark else "#EAF2FC"
         inactive = "#293445" if dark else "#E7EDF5"
         file_current = "#284467" if dark else "#DCEBFC"
         file_current_text = ensure_contrast(text, file_current, minimum)
     for background in (surface, window):
         border = ensure_contrast(border, background, 4.5 if state.high_contrast else 3)
+    hairline = border if state.high_contrast else (
+        ("#2E394A" if dark else "#DCE3EE") if stylish else separator
+    )
     return ThemeTokens(
         window=window, surface=surface, text=text, secondary=secondary,
         accent=ensure_contrast(accent, surface), selection=selection, selection_text=selection_text,
@@ -158,4 +168,5 @@ def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeToke
         disabled_text="#85858B" if dark else "#797980",
         header=header, file_current=file_current, file_current_text=file_current_text,
         file_inactive=file_inactive, file_inactive_text=ensure_contrast(text, file_inactive, minimum),
+        hairline=hairline, sidebar=sidebar, chrome_hover=chrome_hover,
     )

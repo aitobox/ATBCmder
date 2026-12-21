@@ -16,8 +16,8 @@ class DividerHeaderView(QHeaderView):
     distinguishable without a heavy full-height border.
     """
 
-    DIVIDER_HEIGHT_RATIO = 0.65
-    DIVIDER_ALPHA = 160
+    DIVIDER_HEIGHT_RATIO = 0.55
+    DIVIDER_ALPHA = 220
 
     def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None:
         super().__init__(orientation, parent)
@@ -34,7 +34,7 @@ class DividerHeaderView(QHeaderView):
             return  # last visible section: no trailing divider
         try:
             tokens = ThemeManager.instance().tokens()
-            color = QColor(tokens.border)
+            color = QColor(tokens.hairline)
         except Exception:
             color = QColor(self.palette().color(QPalette.ColorRole.WindowText))
         color.setAlpha(self.DIVIDER_ALPHA)

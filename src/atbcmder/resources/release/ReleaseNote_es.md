@@ -1,7 +1,14 @@
-CurrentVersion: 3.7.0
+CurrentVersion: 3.8.0
 
 Release Note:
 ===========
+
+## 3.8.0 (2026-12-22)
+
+- Acabado nativo macOS en diálogos modales: Mejorados los diálogos modales con hojas nativas de macOS (Sheets), barras de título integradas y marcos propios definidos para una integración impecable con el sistema (#461)
+- Centrado de barra de título macOS, doble clic e iconos direccionales Retina: Centrado el título de la ventana y el icono de carpeta en la barra de título de macOS, corregido el doble clic en la barra y reparado el renderizado Retina de los iconos direccionales
+- Persistencia de la barra lateral y división 50/50 del árbol: Ubicado el árbol de directorios de la barra lateral en la mitad inferior por defecto con división 50/50, conservando el ancho, proporción de división y secciones contraídas entre sesiones
+- Estabilidad en pruebas de título de ventana: Espera explícita a la navegación asíncrona del panel en las pruebas de título de ventana para evitar fallos intermitentes
 
 ## 3.7.0 (2026-12-21)
 

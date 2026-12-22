@@ -1,7 +1,14 @@
-CurrentVersion: 3.7.0
+CurrentVersion: 3.8.0
 
 Release Note:
 ===========
+
+## 3.8.0 (2026-12-22)
+
+- Native macOS Modal Dialog Polish: Enhanced modal dialogs with native macOS sheets, blended titlebars, and crisp self-drawn window chrome for seamless OS integration (#461)
+- macOS Titlebar Centering, Double-Click & Retina Directional Icons: Centered the window title and folder icon inside the macOS titlebar, restored titlebar double-click behavior, and fixed Retina rendering for directional toolbar icons
+- Persistent Sidebar Layout & 50/50 Tree Split: Placed the sidebar directory tree view in the bottom half by default with an equal 50/50 split, and persisted sidebar width, split ratio, and collapsed section states across sessions
+- Window Title Async Test Stability: Awaited async panel navigation in window title tests to eliminate timing flakiness
 
 ## 3.7.0 (2026-12-21)
 

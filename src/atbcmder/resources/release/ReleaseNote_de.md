@@ -1,7 +1,14 @@
-CurrentVersion: 3.7.0
+CurrentVersion: 3.8.0
 
 Release Note:
 ===========
+
+## 3.8.0 (2026-12-22)
+
+- Natives macOS-Design für modale Dialoge: Modale Dialoge mit nativen macOS-Sheets, nahtlosen Titelleisten (Blended Titlebars) und fein gezeichnetem Fensterrahmen (Chrome) für optimale Systemintegration veredelt (#461)
+- macOS-Titelleiste zentriert, Doppelklick & Retina-Pfeilicons korrigiert: Fenstertitel und Ordnersymbol in der macOS-Titelleiste zentriert, Doppelklick-Verhalten der Titelleiste korrigiert und Retina-Darstellung gerichteter Symbolleisten-Icons verbessert
+- Persistentes Seitenleisten-Layout & 50/50-Baumaufteilung: Verzeichnisbaum in der Seitenleiste standardmäßig in der unteren Hälfte mit gleichmäßiger 50/50-Teilung platziert sowie Breite, Teilungsverhältnis und eingeklappte Bereiche sitzungsübergreifend gespeichert
+- Stabilität der Fenstertitel-Tests: In Fenstertitel-Tests das Abschließen der asynchronen Panel-Navigation abgewartet, um Timing-Schwankungen auszuschließen
 
 ## 3.7.0 (2026-12-21)
 

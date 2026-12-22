@@ -1,7 +1,14 @@
-CurrentVersion: 3.7.0
+CurrentVersion: 3.8.0
 
 Release Note:
 ===========
+
+## 3.8.0 (2026-12-22)
+
+- Finition native macOS des dialogues modaux : Amélioration des boîtes de dialogue modales avec feuilles natives macOS (Sheets), barres de titre intégrées et contour dessiné avec soin pour une intégration système homogène (#461)
+- Centrage de la barre de titre macOS, double-clic et icônes directionnelles Retina : Centrage du titre et de l'icône de dossier dans la barre de titre macOS, restauration du double-clic et correction du rendu Retina des icônes directionnelles de barre d'outils
+- Persistance de la barre latérale et partage 50/50 de l'arborescence : Positionnement par défaut de l'arborescence en moitié inférieure avec répartition 50/50, et sauvegarde de la largeur, du ratio et des sections repliées entre sessions
+- Stabilité des tests de titre de fenêtre : Attente de la fin de la navigation asynchrone du panneau dans les tests de titre de fenêtre afin d'éliminer les aléas de synchronisation
 
 ## 3.7.0 (2026-12-21)
 

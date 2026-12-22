@@ -671,6 +671,7 @@ class ArchiveDialog(QDialog):
         # its native finished() so two jobs never overlap (issue #231).
         self._stopping_worker = None
         self._is_backgrounded: bool = False
+        self._worker_completed: bool = False
         self._active_conflict_msg: QMessageBox | None = None
         self._status_state: tuple[str, object] = ("ready", "")
         dlg_ref = weakref.ref(self)
@@ -1011,6 +1012,7 @@ class ArchiveDialog(QDialog):
         if self._stopping_worker is not None:
             return  # the stopped job is still winding down
         self._is_backgrounded = False
+        self._worker_completed = False
         self.start_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
         # Disable Close button during execution so only Stop and Background are active.
@@ -1136,6 +1138,7 @@ class ArchiveDialog(QDialog):
         self.progress_updated.emit(float(idx), float(max(total, 1)), filename)
 
     def _on_worker_finished(self, success: bool, message: str) -> None:
+        self._worker_completed = True
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
         self.bg_btn.setVisible(False)
@@ -1227,7 +1230,13 @@ class ArchiveDialog(QDialog):
 
     def done(self, result: int) -> None:
         if not self._is_backgrounded:
-            self._retire_worker()
+            if self._worker_completed:
+                worker = self.worker
+                if worker is not None and hasattr(worker, "isRunning") and worker.isRunning():
+                    if not worker.wait(_STOP_WAIT_MS):
+                        retire_cancelled_thread(worker, 0)
+            else:
+                self._retire_worker()
         self._retire_preview_worker()
         self._cleanup_i18n()
         super().done(result)

@@ -34,6 +34,46 @@ def test_conflict_dialog_integration(qtbot, tmp_path, monkeypatch):
     monkeypatch.setattr(QMessageBox, "clickedButton", mock_clickedButton)
     
     dlg._on_start()
-    qtbot.waitUntil(lambda: dlg.worker.isFinished(), timeout=5000)
-    
+    worker = dlg.worker
+    assert worker is not None
+    qtbot.waitUntil(worker.isFinished, timeout=5000)
+
     assert conflict_file.read_text() == "hello zip"
+
+
+def test_accept_after_worker_finished_does_not_cancel_or_clear_worker(qtbot, tmp_path, monkeypatch):
+    import time
+    from PySide6.QtCore import QThread, Signal
+    from atbcmder.ui import archive_dlg
+
+    class _SlowExitExtractWorker(QThread):
+        conflict_detected = Signal(str)
+        progress = Signal(str, int, int)
+        finished_extract = Signal(bool, str)
+
+        def __init__(self, *args, **kwargs) -> None:
+            super().__init__()
+            self.cancel_called = False
+
+        def cancel(self) -> None:
+            self.cancel_called = True
+
+        def run(self) -> None:
+            self.finished_extract.emit(True, "ok")
+            time.sleep(0.08)
+
+    zip_path = str(tmp_path / "dummy.zip")
+    tmp_path.joinpath("dummy.zip").write_bytes(b"")
+    dest_dir = tmp_path / "out"
+    dest_dir.mkdir()
+
+    monkeypatch.setattr(archive_dlg, "ExtractWorker", _SlowExitExtractWorker)
+    dlg = ArchiveDialog([zip_path], str(dest_dir), extract_mode=True)
+    qtbot.addWidget(dlg)
+    dlg._on_start()
+    worker = dlg.worker
+    assert worker is not None
+    qtbot.waitUntil(worker.isFinished, timeout=5000)
+
+    assert dlg.worker is worker
+    assert worker.cancel_called is False

@@ -77,6 +77,20 @@ def main_win(qapp, tmp_path):
         win.close()
 
 
+def _wait_panel_paths(qtbot, win, left, right) -> None:
+    left_norm = os.path.normpath(str(left))
+    right_norm = os.path.normpath(str(right))
+    qtbot.waitUntil(
+        lambda: (
+            bool(win.left_panel.current_model().current_path)
+            and os.path.normpath(win.left_panel.current_model().current_path) == left_norm
+            and bool(win.right_panel.current_model().current_path)
+            and os.path.normpath(win.right_panel.current_model().current_path) == right_norm
+        ),
+        timeout=3000,
+    )
+
+
 def test_main_window_title_follows_navigation(main_win, qtbot):
     win, left, right = main_win
     win.left_panel.current_model().navigate_to(str(left))
@@ -120,6 +134,7 @@ def test_window_title_side_badge_is_localized(main_win, qtbot):
         i18n.set_language("zh_CN")
         win.left_panel.current_model().navigate_to(str(left))
         win.right_panel.current_model().navigate_to(str(right))
+        _wait_panel_paths(qtbot, win, left, right)
         win._set_active_panel(win.left_panel)
         win.retranslate_ui()
         assert win.windowTitle() == "[左] LeftFolder"
@@ -429,6 +444,7 @@ def test_panel_switch_syncs_macos_centered_title(main_win, qtbot):
     win, left, right = main_win
     win.left_panel.current_model().navigate_to(str(left))
     win.right_panel.current_model().navigate_to(str(right))
+    _wait_panel_paths(qtbot, win, left, right)
     with patch.object(win, "_sync_macos_centered_title") as mock_sync:
         win._set_active_panel(win.right_panel)
         assert mock_sync.called

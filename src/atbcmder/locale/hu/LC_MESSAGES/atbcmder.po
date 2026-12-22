@@ -19258,3 +19258,23 @@ msgstr "Képek"
 #: src/atbcmder/ui/sidebar_data.py:145
 msgid "Videos"
 msgstr "Videók"
+
+#: src/atbcmder/ui/dialogs.py:565
+#: src/atbcmder/ui/dialogs.py:679
+msgid "File already exists at the destination."
+msgstr "A fájl már létezik a célhelyen."
+
+#: src/atbcmder/ui/dialog_chrome.py:310
+#: src/atbcmder/ui/dialog_chrome.py:312
+msgid "Larger"
+msgstr "Nagyobb"
+
+#: src/atbcmder/ui/dialog_chrome.py:305
+#: src/atbcmder/ui/dialog_chrome.py:307
+msgid "Newer"
+msgstr "Újabb"
+
+#: src/atbcmder/ui/dialogs.py:467
+#: src/atbcmder/ui/dialogs.py:534
+msgid "The destination directory already exists."
+msgstr "A célkönyvtár már létezik."

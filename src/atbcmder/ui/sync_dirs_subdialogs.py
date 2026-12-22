@@ -13,7 +13,10 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import ntr, tr, safe_tr
-from .theme_binding import bind_style
+from ..core.theme_manager import ThemeManager
+from ..utils.qmessagebox_patch import present_as_sheet
+from .dialog_chrome import DialogHeaderBar, FileCompareCardRow, make_hairline_divider
+from .theme_binding import bind_style, bind_theme
 
 from ..core.sync_dirs_common import (
     OP_COPY_RIGHT,
@@ -24,7 +27,7 @@ from ..core.sync_dirs_common import (
     SyncDiffItem,
 )
 from .sync_dirs_common import _format_file_size, _format_mtime
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, insets, space
 
 
 class OverwriteConfirmDialog(QDialog):
@@ -40,13 +43,36 @@ class OverwriteConfirmDialog(QDialog):
         parent=None,
     ) -> None:
         super().__init__(parent)
-        self.resize(520, 240)
+        self.resize(540, 260)
         self.decision = "cancel"
         self._src, self._dst = src, dst
         self._src_size, self._src_mtime = src_size, src_mtime
         self._dst_size, self._dst_mtime = dst_size, dst_mtime
+        present_as_sheet(self)
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "conflict",
+            tr("Target file already exists. Overwrite?"),
+            "",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
+        self._compare_cards = FileCompareCardRow(self)
+        self._compare_cards.set_entries(
+            self._src,
+            self._dst,
+            src_size=self._src_size,
+            src_mtime=self._src_mtime,
+            dest_size=self._dst_size,
+            dest_mtime=self._dst_mtime,
+        )
+        layout.addWidget(self._compare_cards)
+
         self._msg_lbl = QLabel(self)
         self._msg_lbl.setStyleSheet(f"font-weight: bold; font-size: {font_px('body')}px;")
         layout.addWidget(self._msg_lbl)
@@ -61,12 +87,18 @@ class OverwriteConfirmDialog(QDialog):
             info_layout.addWidget(lbl)
         layout.addWidget(self._info_gb)
 
-        btn_layout = QHBoxLayout()
+        batch_layout = QHBoxLayout()
+        batch_layout.setSpacing(space("sm"))
         self._btn_overwrite = QPushButton(self)
+        self._btn_overwrite.setDefault(True)
         self._btn_overwrite_all = QPushButton(self)
+        self._btn_overwrite_all.setAutoDefault(False)
         self._btn_skip = QPushButton(self)
+        self._btn_skip.setAutoDefault(False)
         self._btn_skip_all = QPushButton(self)
+        self._btn_skip_all.setAutoDefault(False)
         self._btn_cancel = QPushButton(self)
+        self._btn_cancel.setAutoDefault(False)
 
         def make_handler(dec: str):
             def handler():
@@ -80,19 +112,37 @@ class OverwriteConfirmDialog(QDialog):
         self._btn_skip_all.clicked.connect(make_handler("skip_all"))
         self._btn_cancel.clicked.connect(make_handler("cancel"))
 
-        for btn in (
-            self._btn_overwrite, self._btn_overwrite_all, self._btn_skip,
-            self._btn_skip_all, self._btn_cancel,
-        ):
-            btn_layout.addWidget(btn)
-        layout.addLayout(btn_layout)
+        batch_layout.addWidget(self._btn_overwrite_all)
+        batch_layout.addWidget(self._btn_skip_all)
+        batch_layout.addStretch()
+        layout.addLayout(batch_layout)
+
+        self._footer_divider = make_hairline_divider(self)
+        layout.addWidget(self._footer_divider)
+
+        self.button_box = QDialogButtonBox(self)
+        self.button_box.addButton(self._btn_skip, QDialogButtonBox.ButtonRole.ActionRole)
+        self.button_box.addButton(self._btn_cancel, QDialogButtonBox.ButtonRole.RejectRole)
+        self.button_box.addButton(self._btn_overwrite, QDialogButtonBox.ButtonRole.AcceptRole)
+        layout.addWidget(self.button_box)
 
         self.retranslate_ui()
+        bind_theme(self, self._apply_theme_mode)
+
+    def _apply_theme_mode(self) -> None:
+        is_stylish = ThemeManager.instance().get_theme() == "stylish"
+        self._header_bar.setVisible(is_stylish)
+        self._compare_cards.setVisible(is_stylish)
+        self._footer_divider.setVisible(is_stylish)
+        self._msg_lbl.setVisible(not is_stylish)
+        self._info_gb.setVisible(not is_stylish)
 
     def retranslate_ui(self) -> None:
         """Re-apply every translatable string (called on live language change)."""
         self.setWindowTitle(tr("Confirm File Overwrite"))
         self._msg_lbl.setText(tr("Target file already exists. Overwrite?"))
+        self._header_bar.set_title(tr("Target file already exists. Overwrite?"))
+        self._compare_cards.retranslate_ui()
         self._info_gb.setTitle(tr("File Details"))
         self._lbl_target.setText(f"<b>{tr('Target:')}</b> {self._dst}")
         self._lbl_existing.setText(
@@ -123,9 +173,10 @@ class SyncPerformDialog(QDialog):
         skipped_count: int = 0,
     ) -> None:
         super().__init__(parent)
-        self.resize(540, 360)
+        self.resize(540, 380)
         self.skipped_count = skipped_count
         self._left_dir, self._right_dir = left_dir, right_dir
+        present_as_sheet(self)
 
         self.copy_r = sum(1 for d in diffs if d.operation == OP_COPY_RIGHT)
         self.copy_l = sum(1 for d in diffs if d.operation == OP_COPY_LEFT)
@@ -141,6 +192,16 @@ class SyncPerformDialog(QDialog):
         )
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "info",
+            tr("Synchronize"),
+            "",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
 
         # Paths overview
         self._paths_gb = QGroupBox(self)
@@ -196,6 +257,9 @@ class SyncPerformDialog(QDialog):
 
         layout.addWidget(self._ops_gb)
 
+        self._footer_divider = make_hairline_divider(self)
+        layout.addWidget(self._footer_divider)
+
         # Buttons
         self.button_box = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel, self
@@ -205,10 +269,17 @@ class SyncPerformDialog(QDialog):
         layout.addWidget(self.button_box)
 
         self.retranslate_ui()
+        bind_theme(self, self._apply_theme_mode)
+
+    def _apply_theme_mode(self) -> None:
+        is_stylish = ThemeManager.instance().get_theme() == "stylish"
+        self._header_bar.setVisible(is_stylish)
+        self._footer_divider.setVisible(is_stylish)
 
     def retranslate_ui(self) -> None:
         """Re-apply every translatable string (called on live language change)."""
         self.setWindowTitle(tr("Synchronize"))
+        self._header_bar.set_title(tr("Synchronize"))
         self._paths_gb.setTitle(tr("Paths"))
         self._lbl_l.setText(f"<b>{tr('Left:')}</b> {self._left_dir}")
         self._lbl_r.setText(f"<b>{tr('Right:')}</b> {self._right_dir}")

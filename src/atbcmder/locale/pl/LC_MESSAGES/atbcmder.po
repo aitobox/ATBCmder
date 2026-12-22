@@ -19185,3 +19185,23 @@ msgstr "Obrazy"
 #: src/atbcmder/ui/sidebar_data.py:145
 msgid "Videos"
 msgstr "Wideo"
+
+#: src/atbcmder/ui/dialogs.py:565
+#: src/atbcmder/ui/dialogs.py:679
+msgid "File already exists at the destination."
+msgstr "Plik już istnieje w miejscu docelowym."
+
+#: src/atbcmder/ui/dialog_chrome.py:310
+#: src/atbcmder/ui/dialog_chrome.py:312
+msgid "Larger"
+msgstr "Większy"
+
+#: src/atbcmder/ui/dialog_chrome.py:305
+#: src/atbcmder/ui/dialog_chrome.py:307
+msgid "Newer"
+msgstr "Nowszy"
+
+#: src/atbcmder/ui/dialogs.py:467
+#: src/atbcmder/ui/dialogs.py:534
+msgid "The destination directory already exists."
+msgstr "Katalog docelowy już istnieje."

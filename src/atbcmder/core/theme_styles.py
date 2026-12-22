@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PySide6.QtGui import QColor, QPalette
 
-from .theme_tokens import ThemeTokens
+from .theme_tokens import ThemeTokens, contrast_ratio, ensure_contrast
 
 _ICONS = Path(__file__).resolve().parent.parent / "resources" / "icons"
 
@@ -49,6 +49,15 @@ def build_stylish_qss(tokens: ThemeTokens, *, font_size: int = 14) -> str:
     dark = QColor(t.surface).lightness() < 128
     down = (_ICONS / ("chevron_down_dark.svg" if dark else "chevron_down.svg")).as_posix()
     up = (_ICONS / ("chevron_up_dark.svg" if dark else "chevron_up.svg")).as_posix()
+    sel_base = QColor(t.selection)
+    sel_hover = sel_base.darker(110).name()
+    sel_press = sel_base.darker(122).name()
+    danger_base = QColor(t.danger)
+    danger_hover = danger_base.darker(110).name()
+    danger_press = danger_base.darker(122).name()
+    danger_tint = f"rgba({danger_base.red()}, {danger_base.green()}, {danger_base.blue()}, 0.12)"
+    danger_border = f"rgba({danger_base.red()}, {danger_base.green()}, {danger_base.blue()}, 0.45)"
+    danger_fg = t.selection_text if contrast_ratio(t.selection_text, t.danger) >= 4.5 else ensure_contrast(t.text, t.danger, 4.5)
     return f"""
 QMainWindow, QDialog {{ background: {t.window}; color: {t.text}; }}
 QDialog QLabel, QCheckBox, QRadioButton {{ color: {t.text}; font-size: {control}pt; }}
@@ -79,12 +88,22 @@ QDialog QToolButton[popupMode="1"]:hover {{ background: {t.hover}; border-color:
 QDialog QToolButton[popupMode="1"]:pressed {{ background: {t.inactive}; }}
 QDialog QToolButton[popupMode="1"]:focus {{ border: 2px solid {t.focus}; }}
 QDialog QToolButton[popupMode="1"]::menu-button {{ border-left: 1px solid {t.separator}; width: 22px; }}
-QPushButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.separator}; border-radius: 6px; padding: 5px 14px; min-height: 20px; font-size: {control}pt; }}
-QPushButton:hover {{ background: {t.hover}; border-color: {t.border}; }}
+QPushButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 6px; padding: 5px 15px; min-height: 20px; font-size: {control}pt; }}
+QPushButton:hover {{ background: {t.chrome_hover}; border-color: {t.separator}; }}
 QPushButton:pressed {{ background: {t.inactive}; }}
 QPushButton:checked {{ background: {t.file_current}; color: {t.file_current_text}; border-color: {t.focus}; }}
 QPushButton:checked:hover {{ background: {t.file_current}; border-color: {t.focus}; }}
-QPushButton:default, QPushButton[default="true"], QPushButton#primaryButton {{ background: {t.selection}; color: {t.selection_text}; border-color: {t.selection}; }}
+QPushButton:default, QPushButton[default="true"], QPushButton#primaryButton {{ background: {t.selection}; color: {t.selection_text}; border-color: {t.selection}; font-weight: 600; }}
+QPushButton:default:hover, QPushButton[default="true"]:hover, QPushButton#primaryButton:hover {{ background: {sel_hover}; border-color: {sel_hover}; }}
+QPushButton:default:pressed, QPushButton[default="true"]:pressed, QPushButton#primaryButton:pressed {{ background: {sel_press}; border-color: {sel_press}; }}
+QPushButton:default:disabled, QPushButton[default="true"]:disabled, QPushButton#primaryButton:disabled {{ background: {t.inactive}; color: {t.disabled_text}; border-color: {t.hairline}; }}
+QPushButton[role="destructive"] {{ color: {t.danger}; }}
+QPushButton[role="destructive"]:hover {{ background: {danger_tint}; border-color: {danger_border}; color: {t.danger}; }}
+QPushButton[role="destructive"]:pressed {{ background: {danger_tint}; border-color: {t.danger}; color: {t.danger}; }}
+QPushButton[role="destructive"][prominent="true"] {{ background: {t.danger}; color: {danger_fg}; border-color: {t.danger}; font-weight: 600; }}
+QPushButton[role="destructive"][prominent="true"]:hover {{ background: {danger_hover}; border-color: {danger_hover}; color: {danger_fg}; }}
+QPushButton[role="destructive"][prominent="true"]:pressed {{ background: {danger_press}; border-color: {danger_press}; color: {danger_fg}; }}
+QPushButton[variant="inline"] {{ padding: 3px 8px; min-height: 20px; border-radius: 6px; }}
 QPushButton:disabled, QToolButton:disabled {{ color: {t.disabled_text}; }}
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateTimeEdit {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; padding: 4px 8px; min-height: 20px; font-size: {control}pt; selection-background-color: {t.selection}; selection-color: {t.selection_text}; }}
 QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus {{ border: 2px solid {t.focus}; padding: 3px 7px; }}
@@ -152,8 +171,21 @@ QMenu::item {{ padding: 5px 20px 5px 10px; margin: 1px 5px; border-radius: 5px; 
 QMenu::item:selected {{ background: {t.selection}; color: {t.selection_text}; }}
 QMenu::item:disabled {{ color: {t.disabled_text}; }}
 QMenu::separator {{ height: 1px; background: {t.hairline}; margin: 4px 10px; }}
-QGroupBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 8px; margin-top: 22px; padding: 12px; font-size: {control}pt; }}
-QGroupBox::title {{ subcontrol-origin: margin; subcontrol-position: top left; padding: 0 4px; font-weight: 600; color: {t.text}; }}
+QGroupBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 10px; margin-top: 22px; padding: 14px 12px 12px 12px; font-size: {control}pt; }}
+QGroupBox::title {{ subcontrol-origin: margin; subcontrol-position: top left; left: 4px; padding: 0 4px; font-weight: 600; color: {t.secondary}; }}
+QFrame#DialogHairline {{ background: {t.hairline}; border: none; min-height: 1px; max-height: 1px; }}
+QLabel#SheetHeadingLabel {{ font-size: {font_size}pt; font-weight: 600; color: {t.text}; }}
+QMessageBox QLabel#qt_msgbox_informativelabel {{ color: {t.secondary}; font-size: {control}pt; }}
+#ConnectionSidebarPane {{ background: {t.sidebar}; border: none; border-right: 1px solid {t.hairline}; }}
+QListWidget#ConnectionSidebarList {{ background: {t.sidebar}; border: none; outline: 0; padding: 4px 0; }}
+QToolBar#DiffToolbar {{ background: {t.window}; border: none; border-bottom: 1px solid {t.hairline}; padding: 4px 8px; spacing: 4px; }}
+QToolBar#DiffToolbar QPushButton {{ background: transparent; color: {t.text}; border: 1px solid transparent; border-radius: 6px; padding: 4px 9px; min-height: 22px; }}
+QToolBar#DiffToolbar QPushButton:hover {{ background: {t.chrome_hover}; border-color: {t.hairline}; }}
+QToolBar#DiffToolbar QPushButton:pressed {{ background: {t.inactive}; }}
+QToolBar#DiffToolbar QPushButton:disabled {{ color: {t.disabled_text}; }}
+QLabel#DiffPaneHeader {{ background: {t.header}; color: {t.text}; border: none; border-bottom: 1px solid {t.hairline}; padding: 6px 10px; font-weight: 600; font-size: {control}pt; }}
+QStatusBar#DiffStatusBar {{ background: {t.window}; color: {t.secondary}; border-top: 1px solid {t.hairline}; font-size: {caption}pt; }}
+QTableWidget#SyncDiffTable {{ border: 1px solid {t.hairline}; border-radius: 8px; gridline-color: transparent; }}
 QToolTip {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 8px; padding: 5px 10px; qproperty-margin: 0; font-size: {caption}pt; }}
 QSlider::groove:horizontal {{ height: 4px; background: {t.separator}; border-radius: 2px; }}
 QSlider::sub-page:horizontal {{ background: {t.accent}; border-radius: 2px; }}

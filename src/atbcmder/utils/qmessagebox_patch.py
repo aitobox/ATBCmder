@@ -14,11 +14,14 @@ from PySide6.QtWidgets import (
     QApplication,
     QDialog,
     QDialogButtonBox,
+    QGridLayout,
     QInputDialog,
+    QLabel,
     QLineEdit,
     QMessageBox,
     QProxyStyle,
     QStyle,
+    QVBoxLayout,
 )
 from PySide6.QtCore import Qt, QTimer
 
@@ -84,9 +87,121 @@ def apply_native_dialog_style(app=None) -> None:
         logger.debug("setStyle(NativeDialogStyle) failed: %s", exc)
 
 
-# Save original QDialog methods
+# Save original QDialog / QMessageBox methods
 _orig_dialog_show = QDialog.show
 _orig_dialog_exec = QDialog.exec
+_orig_msgbox_set_title = QMessageBox.setWindowTitle
+
+
+def _patched_msgbox_set_window_title(self: QMessageBox, title: str) -> None:
+    # Qt 6 on macOS silently drops QMessageBox.setWindowTitle(), so remember it
+    # for Sheet heading injection without mutating QMessageBox.text().
+    self.setProperty("_atb_intended_title", title)
+    _orig_msgbox_set_title(self, title)
+
+
+QMessageBox.setWindowTitle = _patched_msgbox_set_window_title
+
+def _apply_dialog_chrome(widget) -> None:
+    """Bind macOS blended titlebar styling once for standalone QDialogs."""
+    if not isinstance(widget, QDialog) or widget.property("_atb_dialog_chrome_bound"):
+        return
+    win_type = widget.windowFlags() & Qt.WindowType.WindowType_Mask
+    if win_type in (Qt.WindowType.Sheet, Qt.WindowType.Popup):
+        return
+    if widget.windowFlags() & Qt.WindowType.FramelessWindowHint:
+        return
+    widget.setProperty("_atb_dialog_chrome_bound", True)
+    try:
+        from ..core.theme_manager import ThemeManager
+        from ..platform.macos import apply_macos_titlebar_style
+        from ..ui.theme_binding import bind_theme
+
+        def _sync_titlebar() -> None:
+            try:
+                tm = ThemeManager.instance()
+                apply_macos_titlebar_style(
+                    widget,
+                    unified=(tm.get_theme() == "stylish"),
+                    background_hex=tm.tokens().window,
+                )
+            except Exception as exc:  # best-effort window chrome update
+                logger.debug("Dialog titlebar sync skipped: %s", exc)
+
+        bind_theme(widget, _sync_titlebar)
+    except Exception as exc:  # best-effort dialog chrome binding
+        logger.debug("Dialog chrome binding skipped: %s", exc)
+
+
+_MSGBOX_ICON_MAP: dict[QMessageBox.Icon, str] = {
+    QMessageBox.Icon.Information: "info",
+    QMessageBox.Icon.Question: "question",
+    QMessageBox.Icon.Warning: "warning",
+    QMessageBox.Icon.Critical: "critical",
+}
+
+
+def _polish_message_box(box: QMessageBox) -> None:
+    """Apply high-DPI vector badge, spacing, and macOS Sheet presentation to QMessageBox."""
+    try:
+        from ..core.theme_manager import ThemeManager
+        from ..core.theme_metrics import insets, space
+        from ..ui.icons import get_alert_badge_icon
+    except Exception as exc:  # fall back cleanly if UI modules are unavailable
+        logger.debug("QMessageBox polish import skipped: %s", exc)
+        return
+
+    if ThemeManager.instance().get_theme() != "stylish":
+        return
+
+    if not box.property("_atb_msgbox_polished"):
+        icon_kind = _MSGBOX_ICON_MAP.get(box.icon())
+        if icon_kind is not None:
+            box.setIconPixmap(get_alert_badge_icon(icon_kind, 40).pixmap(40, 40))
+
+        layout = box.layout()
+        if isinstance(layout, QGridLayout):
+            layout.setContentsMargins(*insets("window"))
+            layout.setHorizontalSpacing(space("lg"))
+            layout.setVerticalSpacing(space("md"))
+        box.setMinimumWidth(max(box.minimumWidth(), 380))
+
+        parent = box.parentWidget()
+        win_type = box.windowFlags() & Qt.WindowType.WindowType_Mask
+        if (
+            sys.platform == "darwin"
+            and parent is not None
+            and parent.isVisible()
+            and win_type != Qt.WindowType.Sheet
+        ):
+            present_as_sheet(box)
+
+        win_type = box.windowFlags() & Qt.WindowType.WindowType_Mask
+        title = (box.windowTitle() or str(box.property("_atb_intended_title") or "")).strip()
+        if (
+            win_type == Qt.WindowType.Sheet
+            and title
+            and title != box.text().strip()
+            and box.findChild(QLabel, "SheetHeadingLabel") is None
+        ):
+            text_label = box.findChild(QLabel, "qt_msgbox_label")
+            if text_label is not None and isinstance(layout, QGridLayout):
+                idx = layout.indexOf(text_label)
+                if idx >= 0:
+                    row, col, row_span, col_span = layout.getItemPosition(idx)
+                    layout.removeWidget(text_label)
+                    heading = QLabel(title, box)
+                    heading.setObjectName("SheetHeadingLabel")
+                    heading.setWordWrap(True)
+                    text_stack = QVBoxLayout()
+                    text_stack.setContentsMargins(0, 0, 0, 0)
+                    text_stack.setSpacing(space("xs"))
+                    text_stack.addWidget(heading)
+                    text_stack.addWidget(text_label)
+                    layout.addLayout(text_stack, row, col, row_span, col_span)
+
+        box.setProperty("_atb_msgbox_polished", True)
+
 
 def _apply_strong_focus(widget):
     if not widget:
@@ -100,6 +215,7 @@ def _apply_strong_focus(widget):
         pass
 
     apply_native_dialog_style()
+    _apply_dialog_chrome(widget)
 
     try:
         from ..core.i18n import _ensure_qt_translator, retranslate_standard_buttons_in_widget
@@ -180,6 +296,8 @@ def patched_dialog_exec(self):
                 if btn:
                     self.setEscapeButton(btn)
                     break
+        if isinstance(self, QMessageBox):
+            _polish_message_box(self)
 
     _apply_strong_focus(self)
     _deferred_apply(self)
@@ -213,6 +331,7 @@ def _exec_patched_message_box(
         box.setStandardButtons(buttons)
         if defaultButton != QMessageBox.StandardButton.NoButton:
             box.setDefaultButton(defaultButton)
+        _polish_message_box(box)
         _apply_strong_focus(box)
         _deferred_apply(box)
         return box.exec()

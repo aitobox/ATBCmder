@@ -37,7 +37,6 @@ from atbcmder.utils.qt_utils import retire_cancelled_thread
 
 logger = logging.getLogger(__name__)
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
-from atbcmder.core.theme_metrics import insets, space
 
 _ASYNC_DIFF_THRESHOLD = 2 * 1024 * 1024  # 2 MiB
 _ORIG_READ_FILE_INFO = getattr(TextDiffer.read_file_info, "__func__", TextDiffer.read_file_info)
@@ -552,11 +551,12 @@ class DiffViewerDialog(QDialog):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(*insets("xs"))
-        layout.setSpacing(space("xxs"))
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
 
         # Toolbar
         self._toolbar = QToolBar()
+        self._toolbar.setObjectName("DiffToolbar")
         self._toolbar.setMovable(False)
         layout.addWidget(self._toolbar)
 
@@ -655,7 +655,7 @@ class DiffViewerDialog(QDialog):
         left_layout = QVBoxLayout(left_panel)
         left_layout.setContentsMargins(0, 0, 0, 0)
         self._lbl_left = QLabel(self._left_path)
-        self._lbl_left.setStyleSheet("font-weight: bold; padding: 2px;")
+        self._lbl_left.setObjectName("DiffPaneHeader")
         # A long path must not dictate the window's minimum width (narrow screens).
         self._lbl_left.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self._lbl_left.setToolTip(self._left_path)
@@ -669,7 +669,7 @@ class DiffViewerDialog(QDialog):
         right_layout = QVBoxLayout(right_panel)
         right_layout.setContentsMargins(0, 0, 0, 0)
         self._lbl_right = QLabel(self._right_path)
-        self._lbl_right.setStyleSheet("font-weight: bold; padding: 2px;")
+        self._lbl_right.setObjectName("DiffPaneHeader")
         # A long path must not dictate the window's minimum width (narrow screens).
         self._lbl_right.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self._lbl_right.setToolTip(self._right_path)
@@ -696,6 +696,7 @@ class DiffViewerDialog(QDialog):
 
         # Status bar
         self._status = QStatusBar()
+        self._status.setObjectName("DiffStatusBar")
         self._status.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         layout.addWidget(self._status, 0)
         self._status.showMessage(tr("Ready"))

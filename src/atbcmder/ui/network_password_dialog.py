@@ -19,11 +19,15 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QPushButton,
     QWidget,
-    QFrame,
 )
 
 from ..core.i18n import safe_tr, tr
+from ..core.theme_manager import ThemeManager
+from ..utils.qmessagebox_patch import present_as_sheet
 from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import make_hairline_divider
+from .icons import get_protocol_icon
+from .theme_binding import bind_style, bind_theme
 
 
 _SCHEME_ICONS: dict[str, str] = {
@@ -63,6 +67,7 @@ class NetworkPasswordDialog(QDialog):
         self.setWindowTitle(tr("Network Authentication"))
         self.setMinimumWidth(420)
         self.setModal(True)
+        present_as_sheet(self)
 
         self._build_ui()
         self._update_connect_state()
@@ -70,17 +75,18 @@ class NetworkPasswordDialog(QDialog):
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
         layout.setSpacing(space("lg"))
-        layout.setContentsMargins(*insets("xl"))
+        layout.setContentsMargins(*insets("window"))
 
         # Header area
         header_layout = QHBoxLayout()
         header_layout.setSpacing(space("lg"))
 
-        icon_char = _SCHEME_ICONS.get(self._scheme, "🔌")
-        self.icon_label = QLabel(icon_char)
+        self._icon_char = _SCHEME_ICONS.get(self._scheme, "🔌")
+        self.icon_label = QLabel(self._icon_char)
         icon_font = QFont()
         icon_font.setPointSize(28)
         self.icon_label.setFont(icon_font)
+        self.icon_label.setFixedSize(40, 40)
         self.icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         header_layout.addWidget(self.icon_label)
 
@@ -90,7 +96,7 @@ class NetworkPasswordDialog(QDialog):
         self.title_label = QLabel(display_title)
         title_font = QFont()
         title_font.setBold(True)
-        title_font.setPointSize(12)
+        title_font.setPointSize(13)
         self.title_label.setFont(title_font)
         info_layout.addWidget(self.title_label)
 
@@ -98,16 +104,14 @@ class NetworkPasswordDialog(QDialog):
         sub_text = safe_tr("Enter authentication password for %s", (server_desc or display_title))
         self.subtitle_label = QLabel(sub_text)
         self.subtitle_label.setWordWrap(True)
+        bind_style(self.subtitle_label, "color: {secondary};")
         info_layout.addWidget(self.subtitle_label)
 
         header_layout.addLayout(info_layout)
         header_layout.addStretch()
         layout.addLayout(header_layout)
 
-        sep = QFrame()
-        sep.setFrameShape(QFrame.Shape.HLine)
-        sep.setFrameShadow(QFrame.Shadow.Sunken)
-        layout.addWidget(sep)
+        layout.addWidget(make_hairline_divider(self))
 
         # Form layout
         form = QFormLayout()
@@ -130,7 +134,8 @@ class NetworkPasswordDialog(QDialog):
 
         self.btn_toggle_echo = QPushButton("👁")
         self.btn_toggle_echo.setToolTip(tr("Show password"))
-        self.btn_toggle_echo.setFixedWidth(32)
+        self.btn_toggle_echo.setProperty("variant", "inline")
+        self.btn_toggle_echo.setFixedWidth(34)
         self.btn_toggle_echo.clicked.connect(self._toggle_echo_mode)
         pass_row.addWidget(self.btn_toggle_echo)
 
@@ -142,7 +147,7 @@ class NetworkPasswordDialog(QDialog):
         form.addRow("", self.remember_cb)
 
         layout.addLayout(form)
-        layout.addSpacing(6)
+        layout.addWidget(make_hairline_divider(self))
 
         # Bottom buttons
         self.btn_cancel = QPushButton(tr("Cancel"))
@@ -158,11 +163,23 @@ class NetworkPasswordDialog(QDialog):
         self.button_box.addButton(self.btn_connect, QDialogButtonBox.ButtonRole.AcceptRole)
         layout.addWidget(self.button_box)
 
+        bind_theme(self, self._apply_theme_icon)
+
         # Initial focus
         if not self._user:
             self.user_edit.setFocus()
         else:
             self.pass_edit.setFocus()
+
+    def _apply_theme_icon(self) -> None:
+        tm = ThemeManager.instance()
+        if tm.get_theme() == "stylish":
+            icon = get_protocol_icon(self._scheme, 32, tm.tokens().accent)
+            self.icon_label.setText("")
+            self.icon_label.setPixmap(icon.pixmap(32, 32))
+        else:
+            self.icon_label.clear()
+            self.icon_label.setText(self._icon_char)
 
     def _update_connect_state(self) -> None:
         self.btn_connect.setEnabled(bool(self.pass_edit.text()))

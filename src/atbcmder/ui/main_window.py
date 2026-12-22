@@ -2836,6 +2836,9 @@ class MainWindow(
             msg.setDefaultButton(QMessageBox.StandardButton.Yes)
             yes_btn = msg.button(QMessageBox.StandardButton.Yes)
             no_btn = msg.button(QMessageBox.StandardButton.No)
+            if yes_btn:
+                yes_btn.setProperty("role", "destructive")
+                yes_btn.setProperty("prominent", True)
             bb = msg.findChild(QDialogButtonBox)
             if bb and bb.layout() and yes_btn and no_btn:
                 bb.layout().removeWidget(yes_btn)

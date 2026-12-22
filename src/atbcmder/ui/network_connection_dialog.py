@@ -15,7 +15,7 @@ from PySide6.QtGui import QDesktopServices, QFont, QIntValidator
 from PySide6.QtWidgets import (
     QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QFormLayout, QLabel, QLineEdit,
     QComboBox, QCheckBox, QPushButton, QMessageBox, QWidget, QGroupBox,
-    QSpinBox, QFrame,
+    QSpinBox,
 )
 
 from ..vfs.registry import create_driver
@@ -28,7 +28,9 @@ from ..vfs.cloud_auth import (
 )
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..core.i18n import safe_tr, tr
+from ..core.theme_metrics import insets, space
 from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
+from .dialog_chrome import make_hairline_divider
 from .main_window_support import _safe_delete_later
 from .in_window_feedback import notify_in_window
 
@@ -374,14 +376,10 @@ class NetworkConnectionForm(QWidget):
             self._title_label = QLabel(tr("Connection Details"))
             font = QFont()
             font.setBold(True)
-            font.setPointSize(11)
+            font.setPointSize(13)
             self._title_label.setFont(font)
             layout.addWidget(self._title_label)
-
-            sep = QFrame()
-            sep.setFrameShape(QFrame.Shape.HLine)
-            sep.setFrameShadow(QFrame.Shadow.Sunken)
-            layout.addWidget(sep)
+            layout.addWidget(make_hairline_divider(self))
 
         self.form_layout = QFormLayout()
         from .typography import configure_form
@@ -904,6 +902,8 @@ class NetworkConnectionDialog(QDialog):
         self.test_worker: Optional[ConnectionTestWorker] = None
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
 
         self.form = NetworkConnectionForm(self)
         layout.addWidget(self.form)
@@ -956,6 +956,8 @@ class NetworkConnectionDialog(QDialog):
         
         self.cancel_btn = QPushButton(tr("Cancel"))
         self.cancel_btn.clicked.connect(self.reject)
+
+        layout.addWidget(make_hairline_divider(self))
 
         # Platform order via roles (macOS: [Test][Save] ... [Cancel][Connect]).
         self.button_box = QDialogButtonBox(self)

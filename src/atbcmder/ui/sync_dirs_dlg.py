@@ -61,9 +61,11 @@ from .sync_dirs_subdialogs import (
     SyncPerformDialog,
     SyncErrorsDialog,
 )
-from atbcmder.core.theme_metrics import space
+from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import FilterPillCheckBox, make_hairline_divider
 from .main_window_support import _safe_delete_later
 from .in_window_feedback import notify_in_window
+from .theme_binding import bind_style
 
 
 class SyncDirsDialog(QDialog):
@@ -106,6 +108,8 @@ class SyncDirsDialog(QDialog):
         self._worker_finalize_timer.timeout.connect(self._finalize_worker_state)
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("xl"))
+        layout.setSpacing(space("md"))
 
         # -- Directories display and editing --
         dir_layout = QHBoxLayout()
@@ -117,7 +121,7 @@ class SyncDirsDialog(QDialog):
         self.left_browse_btn = QPushButton("...", self)
         self.left_browse_btn.setToolTip(tr("Select the source directory on the left"))
         self.left_browse_btn.setFixedWidth(30)
-        self.left_browse_btn.setStyleSheet("padding: 2px 4px;")
+        self.left_browse_btn.setProperty("variant", "inline")
         self.left_browse_btn.setAutoDefault(False)
         self.left_browse_btn.setDefault(False)
         self.left_browse_btn.clicked.connect(self._browse_left_dir)
@@ -128,7 +132,7 @@ class SyncDirsDialog(QDialog):
         self.swap_btn = QPushButton("⇄", self)
         self.swap_btn.setToolTip(tr("Swap Left and Right directories and re-compare"))
         self.swap_btn.setFixedWidth(32)
-        self.swap_btn.setStyleSheet("padding: 2px 4px;")
+        self.swap_btn.setProperty("variant", "inline")
         self.swap_btn.setAutoDefault(False)
         self.swap_btn.setDefault(False)
         self.swap_btn.clicked.connect(self._on_swap_dirs)
@@ -141,7 +145,7 @@ class SyncDirsDialog(QDialog):
         self.right_browse_btn = QPushButton("...", self)
         self.right_browse_btn.setToolTip(tr("Select the target directory on the right"))
         self.right_browse_btn.setFixedWidth(30)
-        self.right_browse_btn.setStyleSheet("padding: 2px 4px;")
+        self.right_browse_btn.setProperty("variant", "inline")
         self.right_browse_btn.setAutoDefault(False)
         self.right_browse_btn.setDefault(False)
         self.right_browse_btn.clicked.connect(self._browse_right_dir)
@@ -203,37 +207,37 @@ class SyncDirsDialog(QDialog):
 
         layout.addWidget(self.settings_group)
 
-        # -- Display filter check buttons --
+        # -- Display filter pill buttons --
         filter_bar = QHBoxLayout()
-        filter_bar.setSpacing(space("xl"))
+        filter_bar.setSpacing(space("sm"))
         self.show_label = QLabel(tr("Show:"), self)
         filter_bar.addWidget(self.show_label)
 
-        self.show_copy_right_cb = QCheckBox(tr("→ Copy Right"), self)
+        self.show_copy_right_cb = FilterPillCheckBox(tr("→ Copy Right"), "success", self)
         self.show_copy_right_cb.setToolTip(tr("Show files that need to be copied or updated from Left to Right"))
         self.show_copy_right_cb.setChecked(True)
 
-        self.show_copy_left_cb = QCheckBox(tr("← Copy Left"), self)
+        self.show_copy_left_cb = FilterPillCheckBox(tr("← Copy Left"), "accent", self)
         self.show_copy_left_cb.setToolTip(tr("Show files that need to be copied or updated from Right to Left"))
         self.show_copy_left_cb.setChecked(True)
 
-        self.show_delete_cb = QCheckBox(tr("✕ Delete"), self)
+        self.show_delete_cb = FilterPillCheckBox(tr("✕ Delete"), "danger", self)
         self.show_delete_cb.setToolTip(tr("Show files marked for deletion on either or both sides"))
         self.show_delete_cb.setChecked(True)
 
-        self.show_equal_cb = QCheckBox(tr("= Equal"), self)
+        self.show_equal_cb = FilterPillCheckBox(tr("= Equal"), "secondary", self)
         self.show_equal_cb.setToolTip(tr("Show files that are completely identical on both sides"))
         self.show_equal_cb.setChecked(False)
 
-        self.show_conflict_cb = QCheckBox(tr("≠ Conflict / Skip"), self)
+        self.show_conflict_cb = FilterPillCheckBox(tr("≠ Conflict / Skip"), "warning", self)
         self.show_conflict_cb.setToolTip(tr("Show items with conflicts (like file vs directory) or manually skipped entries"))
         self.show_conflict_cb.setChecked(True)
 
-        self.show_duplicates_cb = QCheckBox(tr("Duplicates"), self)
+        self.show_duplicates_cb = FilterPillCheckBox(tr("Duplicates"), "secondary", self)
         self.show_duplicates_cb.setToolTip(tr("Show files that exist on both sides, whether identical or different"))
         self.show_duplicates_cb.setChecked(True)
 
-        self.show_singles_cb = QCheckBox(tr("Singles"), self)
+        self.show_singles_cb = FilterPillCheckBox(tr("Singles"), "secondary", self)
         self.show_singles_cb.setToolTip(tr("Show orphan files that exist on one side only"))
         self.show_singles_cb.setChecked(True)
 
@@ -254,6 +258,11 @@ class SyncDirsDialog(QDialog):
 
         # -- Comparison table (Classic 7-Column Layout) --
         self.table = QTableWidget(self)
+        self.table.setObjectName("SyncDiffTable")
+        self.table.setShowGrid(False)
+        self.table.setAlternatingRowColors(True)
+        self.table.verticalHeader().setVisible(False)
+        self.table.verticalHeader().setDefaultSectionSize(28)
         self.table.setColumnCount(7)
         self.table.setHorizontalHeaderLabels([
             tr("Relative Path"),
@@ -290,9 +299,12 @@ class SyncDirsDialog(QDialog):
         self.status_lbl = QLabel(tr("Ready. Click 'Compare' to inspect directories."), self)
         self.status_lbl.setWordWrap(True)
         self.status_lbl.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        bind_style(self.status_lbl, "color: {secondary};")
 
         layout.addWidget(self.progress_bar)
         layout.addWidget(self.status_lbl)
+
+        layout.addWidget(make_hairline_divider(self))
 
         # -- Action buttons --
         btn_layout = QHBoxLayout()

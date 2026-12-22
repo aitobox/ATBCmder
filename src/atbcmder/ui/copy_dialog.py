@@ -31,7 +31,8 @@ from atbcmder.core.i18n import safe_ntr, safe_tr, tr
 from atbcmder.core.transfer_queue import get_queue_manager
 from atbcmder.utils.path_utils import real_home
 from atbcmder.utils.qmessagebox_patch import present_as_sheet
-from atbcmder.core.theme_metrics import space
+from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import make_hairline_divider
 
 
 @dataclass
@@ -71,6 +72,7 @@ class CopyDialog(QDialog):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("md"))
 
         # --- Section 1: Header & Destination ---
@@ -94,13 +96,15 @@ class CopyDialog(QDialog):
         self.dest_edit.setFocus()
         self.browse_btn = QPushButton("...", self)
         self.browse_btn.setMinimumWidth(34)
-        self.browse_btn.setStyleSheet("padding: 4px 8px;")
+        self.browse_btn.setProperty("variant", "inline")
         self.browse_btn.setAutoDefault(False)
         self.browse_btn.clicked.connect(self._on_browse)
         dest_layout.addWidget(self.dest_label)
         dest_layout.addWidget(self.dest_edit)
         dest_layout.addWidget(self.browse_btn)
         layout.addLayout(dest_layout)
+
+        layout.addWidget(make_hairline_divider(self))
 
         # --- Section 2: Action Buttons ---
         btn_layout = QHBoxLayout()

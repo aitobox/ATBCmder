@@ -12,15 +12,17 @@ import threading
 import time
 from typing import Optional
 
-from PySide6.QtCore import Qt, QThread, Signal
-from PySide6.QtGui import QFont
+from PySide6.QtCore import QRectF, QSize, Qt, QThread, Signal
+from PySide6.QtGui import QBrush, QColor, QFont, QFontMetrics, QPainter
 from PySide6.QtWidgets import (
-    QDialog, QDialogButtonBox, QHBoxLayout, QVBoxLayout, QLabel, QPushButton, QListWidget, QListWidgetItem, QMessageBox,
-    QSplitter, QWidget, QAbstractItemView,
+    QDialog, QDialogButtonBox, QFrame, QHBoxLayout, QVBoxLayout, QLabel, QPushButton, QListWidget, QListWidgetItem, QMessageBox,
+    QSplitter, QStyle, QStyledItemDelegate, QStyleOptionViewItem, QWidget, QAbstractItemView,
 )
 from shiboken6 import isValid
 
 from ..core.i18n import safe_tr, tr
+from ..core.theme_manager import ThemeManager
+from ..core.theme_metrics import font_px
 from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread, safe_disconnect
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..vfs.base_network import parse_vfs_url
@@ -31,11 +33,90 @@ logger = logging.getLogger(__name__)
 from .network_connection_dialog import (
     NetworkConnectionForm,
     _SCHEME_DEFAULTS,  # noqa: F401 - re-exported for tests
-    _SCHEME_ICONS,
 )
 from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import make_hairline_divider
+from .icons import get_protocol_icon
 from .main_window_support import _safe_delete_later
 from .in_window_feedback import notify_in_window
+from .theme_binding import bind_style, bind_theme
+
+_SCHEME_ROLE = Qt.ItemDataRole.UserRole + 1
+_SUBTITLE_ROLE = Qt.ItemDataRole.UserRole + 2
+
+
+class _ConnectionItemDelegate(QStyledItemDelegate):
+    """Owner-drawn Finder/Transmit-style sidebar row for saved connections."""
+
+    ROW_HEIGHT = 44
+    INSET_X = 8
+    CORNER_RADIUS = 6.0
+
+    def sizeHint(self, option: QStyleOptionViewItem, index) -> QSize:
+        if ThemeManager.instance().get_theme() != "stylish":
+            return super().sizeHint(option, index)
+        return QSize(option.rect.width(), self.ROW_HEIGHT)
+
+    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index) -> None:
+        tm = ThemeManager.instance()
+        if tm.get_theme() != "stylish":
+            super().paint(painter, option, index)
+            return
+
+        tokens = tm.tokens()
+        label = str(index.data(Qt.ItemDataRole.UserRole) or index.data(Qt.ItemDataRole.DisplayRole) or "")
+        scheme = str(index.data(_SCHEME_ROLE) or "")
+        subtitle = str(index.data(_SUBTITLE_ROLE) or "")
+        selected = bool(option.state & QStyle.StateFlag.State_Selected)
+        hovered = bool(option.state & QStyle.StateFlag.State_MouseOver)
+
+        painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        try:
+            row_rect = QRectF(option.rect).adjusted(self.INSET_X, 2.0, -self.INSET_X, -2.0)
+            if selected:
+                painter.setBrush(QBrush(QColor(tokens.file_current)))
+                painter.setPen(Qt.PenStyle.NoPen)
+                painter.drawRoundedRect(row_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
+            elif hovered:
+                painter.setBrush(QBrush(QColor(tokens.chrome_hover)))
+                painter.setPen(Qt.PenStyle.NoPen)
+                painter.drawRoundedRect(row_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
+
+            icon_color = tokens.accent if selected else tokens.secondary
+            icon = get_protocol_icon(scheme, 18, icon_color)
+            icon_rect = QRectF(row_rect.left() + 8.0, row_rect.center().y() - 9.0, 18.0, 18.0)
+            icon.paint(painter, icon_rect.toRect())
+
+            text_left = icon_rect.right() + 9.0
+            text_w = max(0.0, row_rect.right() - 8.0 - text_left)
+
+            title_font = QFont(option.font)
+            title_font.setPixelSize(font_px("body"))
+            title_font.setWeight(QFont.Weight.DemiBold if selected else QFont.Weight.Medium)
+            painter.setFont(title_font)
+            fm_title = QFontMetrics(title_font)
+            painter.setPen(QColor(tokens.file_current_text if selected else tokens.text))
+            title_rect = QRectF(text_left, row_rect.top() + 4.0, text_w, 18.0)
+            painter.drawText(
+                title_rect,
+                int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter | Qt.TextFlag.TextSingleLine),
+                fm_title.elidedText(label, Qt.TextElideMode.ElideRight, int(text_w)),
+            )
+
+            sub_font = QFont(option.font)
+            sub_font.setPixelSize(font_px("caption"))
+            painter.setFont(sub_font)
+            fm_sub = QFontMetrics(sub_font)
+            painter.setPen(QColor(tokens.secondary))
+            sub_rect = QRectF(text_left, row_rect.top() + 21.0, text_w, 15.0)
+            painter.drawText(
+                sub_rect,
+                int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter | Qt.TextFlag.TextSingleLine),
+                fm_sub.elidedText(subtitle, Qt.TextElideMode.ElideMiddle, int(text_w)),
+            )
+        finally:
+            painter.restore()
 
 
 # ---------------------------------------------------------------------------
@@ -270,29 +351,43 @@ class ConnectionManagerDialog(QDialog):
 
     def _build_ui(self) -> None:
         root = QHBoxLayout(self)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
         splitter = QSplitter(Qt.Orientation.Horizontal)
+        splitter.setHandleWidth(1)
         root.addWidget(splitter)
 
-        # ---- Left panel: list + action bar ----
+        # ---- Left panel: Finder/Transmit-style sidebar + action bar ----
         left = QWidget()
+        left.setObjectName("ConnectionSidebarPane")
         left_layout = QVBoxLayout(left)
-        left_layout.setContentsMargins(0, 0, 0, 0)
-        left_layout.setSpacing(space("xs"))
+        left_layout.setContentsMargins(*insets("none", "lg", "none", "md"))
+        left_layout.setSpacing(space("sm"))
 
         self._lbl_saved = QLabel(tr("Saved Connections"))
         font = QFont()
         font.setBold(True)
         self._lbl_saved.setFont(font)
+        self._lbl_saved.setContentsMargins(*insets("lg", "none", "md", "xxs"))
+        bind_style(self._lbl_saved, "color: {secondary};")
         left_layout.addWidget(self._lbl_saved)
 
         self._list = QListWidget()
-        self._list.setAlternatingRowColors(True)
+        self._list.setObjectName("ConnectionSidebarList")
+        self._list.setFrameShape(QFrame.Shape.NoFrame)
+        self._list.setAlternatingRowColors(False)
+        self._list.setMouseTracking(True)
         self._list.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self._list.setItemDelegate(_ConnectionItemDelegate(self._list))
         self._list.currentItemChanged.connect(self._on_list_selection_changed)
-        left_layout.addWidget(self._list)
+        left_layout.addWidget(self._list, 1)
 
-        # Action buttons under the list
+        left_layout.addWidget(make_hairline_divider(left))
+
+        # Action buttons under the list (plain text — no icons or emoji, per test_p1_125)
         btn_bar = QHBoxLayout()
+        btn_bar.setContentsMargins(*insets("lg", "xs", "lg", "none"))
+        btn_bar.setSpacing(space("xs"))
         self._btn_new = QPushButton(tr("➕ New").lstrip("➕ ").strip())
         self._btn_new.setAutoDefault(False)
         self._btn_new.setToolTip(tr("Add a new connection"))
@@ -308,6 +403,7 @@ class ConnectionManagerDialog(QDialog):
 
         self._btn_delete = QPushButton(tr("🗑 Delete").lstrip("🗑 ").strip())
         self._btn_delete.setAutoDefault(False)
+        self._btn_delete.setProperty("role", "destructive")
         self._btn_delete.setToolTip(tr("Delete selected connection"))
         self._btn_delete.setEnabled(False)
         self._btn_delete.clicked.connect(self._on_delete)
@@ -319,11 +415,14 @@ class ConnectionManagerDialog(QDialog):
         # ---- Right panel: edit form ----
         right = QWidget()
         right_layout = QVBoxLayout(right)
-        right_layout.setContentsMargins(*insets("xs", "none", "none", "none"))
+        right_layout.setContentsMargins(*insets("window"))
+        right_layout.setSpacing(space("md"))
 
         self._edit = _EditPanel()
         self._edit._cm = self._cm
-        right_layout.addWidget(self._edit)
+        right_layout.addWidget(self._edit, 1)
+
+        right_layout.addWidget(make_hairline_divider(right))
 
         # Action buttons at bottom of form; platform order via roles
         # (macOS: [Test][Save] ... [Close][Connect]).
@@ -357,10 +456,15 @@ class ConnectionManagerDialog(QDialog):
         right_layout.addWidget(action_bar)
         splitter.addWidget(right)
 
-        splitter.setSizes([260, 540])
+        splitter.setSizes([260, 560])
 
         # Track edits to enable Save button
         self._edit.changed.connect(self._on_form_changed)
+        bind_theme(self, self._refresh_list_theme)
+
+    def _refresh_list_theme(self) -> None:
+        self._list.doItemsLayout()
+        self._list.viewport().update()
 
     # ------------------------------------------------------------------
     # List population
@@ -371,9 +475,13 @@ class ConnectionManagerDialog(QDialog):
         self._list.clear()
         conns = self._cm.list_connections()
         for conn in conns:
-            icon = _SCHEME_ICONS.get(conn.scheme, "🔌")
-            item = QListWidgetItem(f"{icon}  {conn.label}")
+            scheme = (conn.scheme or "").lower()
+            host = getattr(conn, "host", "") or getattr(conn, "user", "") or ""
+            subtitle = f"{scheme.upper()} · {host}" if host else scheme.upper()
+            item = QListWidgetItem(conn.label)
             item.setData(Qt.ItemDataRole.UserRole, conn.label)
+            item.setData(_SCHEME_ROLE, scheme)
+            item.setData(_SUBTITLE_ROLE, subtitle)
             item.setToolTip(conn.uri)
             self._list.addItem(item)
         self._list.blockSignals(False)

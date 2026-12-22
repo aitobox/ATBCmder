@@ -22,7 +22,9 @@ from ..core.version_manager import (
 )
 from ..core.theme_manager import ThemeManager
 from ..core.theme_styles import accent_button_qss
-from .theme_binding import bind_theme
+from ..utils.qmessagebox_patch import present_as_sheet
+from .dialog_chrome import DialogHeaderBar, FileCompareCardRow, make_hairline_divider
+from .theme_binding import bind_style, bind_theme
 from .utils import get_app_icon
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -216,6 +218,7 @@ class FileOpProgressDialog(QDialog):
         self.setModal(True)
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("md"))
         # Grow the window whenever the content's minimum size grows (e.g. when
         # the speed/ETA row and Pause/Background buttons become visible), so
@@ -228,6 +231,8 @@ class FileOpProgressDialog(QDialog):
 
         self.progress_bar = QProgressBar(self)
         self.progress_bar.setRange(0, 100)
+        self.progress_bar.setMinimumHeight(8)
+        self.progress_bar.setMaximumHeight(12)
         layout.addWidget(self.progress_bar)
 
         # Speed & ETA layout
@@ -243,6 +248,9 @@ class FileOpProgressDialog(QDialog):
         self.status_label = QLabel("", self)
         layout.addWidget(self.status_label)
 
+        for lbl in (self.speed_label, self.eta_label, self.status_label):
+            bind_style(lbl, "color: {secondary};")
+
         self.pause_btn = QPushButton(tr("Pause"), self)
         self.pause_btn.setAutoDefault(False)
         self.pause_btn.clicked.connect(self._on_pause)
@@ -255,6 +263,9 @@ class FileOpProgressDialog(QDialog):
         self.bg_btn.setAutoDefault(False)
         self.bg_btn.clicked.connect(self.background_requested.emit)
         self.bg_btn.setVisible(False)
+
+        self._footer_divider = make_hairline_divider(self)
+        layout.addWidget(self._footer_divider)
 
         # Platform order via roles (macOS: [Background][Pause] ... [Cancel]).
         self.button_box = QDialogButtonBox(self)
@@ -435,6 +446,7 @@ class DirConflictDialog(QDialog):
         self.setWindowTitle(tr("Directory Already Exists"))
         self.setMinimumWidth(480)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        present_as_sheet(self)
         self._build_ui()
 
     def _build_msg_text(self) -> str:
@@ -448,7 +460,19 @@ class DirConflictDialog(QDialog):
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
         layout.setSpacing(space("lg"))
-        layout.setContentsMargins(*insets("xl"))
+        layout.setContentsMargins(*insets("window"))
+
+        self._header_bar = DialogHeaderBar(
+            "conflict",
+            tr("The destination directory already exists."),
+            tr("How do you want to handle this?"),
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
+        self._compare_cards = FileCompareCardRow(self)
+        self._compare_cards.set_entries(self._src, self._dest, is_dir=True)
+        layout.addWidget(self._compare_cards)
 
         self.msg_label = QLabel(self._build_msg_text(), self)
         self.msg_label.setTextFormat(Qt.TextFormat.RichText)
@@ -457,6 +481,7 @@ class DirConflictDialog(QDialog):
 
         # Batch row
         batch_row = QHBoxLayout()
+        batch_row.setSpacing(space("sm"))
         self.btn_skip_all = QPushButton(tr("Skip All"), self)
         self.btn_skip_all.setAutoDefault(False)
         self.btn_merge_all = QPushButton(tr("Merge All"), self)
@@ -465,6 +490,9 @@ class DirConflictDialog(QDialog):
         batch_row.addWidget(self.btn_merge_all)
         batch_row.addStretch()
         layout.addLayout(batch_row)
+
+        self._footer_divider = make_hairline_divider(self)
+        layout.addWidget(self._footer_divider)
 
         # Action row: platform order via roles (macOS: [Skip] ... [Cancel][Merge]).
         self.btn_cancel = QPushButton(tr("Cancel"), self)
@@ -484,6 +512,14 @@ class DirConflictDialog(QDialog):
         self.btn_skip.clicked.connect(lambda: self._resolve("skip"))
         self.btn_skip_all.clicked.connect(lambda: self._resolve("skip_all"))
         self.btn_cancel.clicked.connect(lambda: self._resolve("cancel"))
+        bind_theme(self, self._apply_theme_mode)
+
+    def _apply_theme_mode(self) -> None:
+        is_stylish = ThemeManager.instance().get_theme() == "stylish"
+        self._header_bar.setVisible(is_stylish)
+        self._compare_cards.setVisible(is_stylish)
+        self._footer_divider.setVisible(is_stylish)
+        self.msg_label.setVisible(not is_stylish)
 
     def _resolve(self, resolution: str) -> None:
         self.resolution = resolution
@@ -495,6 +531,9 @@ class DirConflictDialog(QDialog):
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Directory Already Exists"))
         self.msg_label.setText(self._build_msg_text())
+        self._header_bar.set_title(tr("The destination directory already exists."))
+        self._header_bar.set_subtitle(tr("How do you want to handle this?"))
+        self._compare_cards.retranslate_ui()
         self.btn_merge.setText(tr("Merge"))
         self.btn_merge_all.setText(tr("Merge All"))
         self.btn_skip.setText(tr("Skip"))
@@ -515,12 +554,34 @@ class OverwriteDialog(QDialog):
         self.setMinimumWidth(520)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.resolution = "cancel"
+        present_as_sheet(self)
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(space("lg"))
-        layout.setContentsMargins(*insets("xl"))
+        layout.setSpacing(space("md"))
+        layout.setContentsMargins(*insets("window"))
 
-        # Message with size/date comparison.
+        self._header_bar = DialogHeaderBar(
+            "conflict",
+            tr("File already exists at the destination."),
+            tr("Would you like to overwrite it?"),
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
+        src_size, src_mtime = self._stat_pair(self._src)
+        dest_size, dest_mtime = self._stat_pair(self._dest)
+        self._compare_cards = FileCompareCardRow(self)
+        self._compare_cards.set_entries(
+            self._src,
+            self._dest,
+            src_size=src_size,
+            src_mtime=src_mtime,
+            dest_size=dest_size,
+            dest_mtime=dest_mtime,
+        )
+        layout.addWidget(self._compare_cards)
+
+        # Message with size/date comparison (kept for classic mode & HTML escaping contract).
         self.msg_label = QLabel(self._build_msg_text(), self)
         self.msg_label.setTextFormat(Qt.TextFormat.RichText)
         self.msg_label.setWordWrap(True)
@@ -560,6 +621,9 @@ class OverwriteDialog(QDialog):
         batch_layout.addStretch()
         layout.addLayout(batch_layout)
 
+        self._footer_divider = make_hairline_divider(self)
+        layout.addWidget(self._footer_divider)
+
         # Row 2: current-file decisions, platform order via roles
         # (macOS: [Skip] ... [Cancel][Overwrite]).
         self.button_box = QDialogButtonBox(self)
@@ -567,6 +631,22 @@ class OverwriteDialog(QDialog):
         self.button_box.addButton(self.btn_cancel, QDialogButtonBox.ButtonRole.RejectRole)
         self.button_box.addButton(self.btn_overwrite, QDialogButtonBox.ButtonRole.AcceptRole)
         layout.addWidget(self.button_box)
+        bind_theme(self, self._apply_theme_mode)
+
+    @staticmethod
+    def _stat_pair(path: str) -> tuple[int | None, float | None]:
+        try:
+            st = os.lstat(path)
+            return st.st_size, st.st_mtime
+        except OSError:  # size is informational; an unreadable entry is omitted
+            return None, None
+
+    def _apply_theme_mode(self) -> None:
+        is_stylish = ThemeManager.instance().get_theme() == "stylish"
+        self._header_bar.setVisible(is_stylish)
+        self._compare_cards.setVisible(is_stylish)
+        self._footer_divider.setVisible(is_stylish)
+        self.msg_label.setVisible(not is_stylish)
 
     def _build_msg_text(self) -> str:
         """Build the comparison message with size and date info."""
@@ -596,6 +676,9 @@ class OverwriteDialog(QDialog):
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Confirm File Overwrite"))
         self.msg_label.setText(self._build_msg_text())
+        self._header_bar.set_title(tr("File already exists at the destination."))
+        self._header_bar.set_subtitle(tr("Would you like to overwrite it?"))
+        self._compare_cards.retranslate_ui()
         self.btn_overwrite.setText(tr("Overwrite"))
         self.btn_overwrite_all.setText(tr("Overwrite All"))
         self.btn_skip.setText(tr("Skip"))

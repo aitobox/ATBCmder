@@ -18712,3 +18712,23 @@ msgstr "사진"
 #: src/atbcmder/ui/sidebar_data.py:145
 msgid "Videos"
 msgstr "비디오"
+
+#: src/atbcmder/ui/dialogs.py:565
+#: src/atbcmder/ui/dialogs.py:679
+msgid "File already exists at the destination."
+msgstr "대상 위치에 동일한 파일이 이미 존재합니다."
+
+#: src/atbcmder/ui/dialog_chrome.py:310
+#: src/atbcmder/ui/dialog_chrome.py:312
+msgid "Larger"
+msgstr "더 큼"
+
+#: src/atbcmder/ui/dialog_chrome.py:305
+#: src/atbcmder/ui/dialog_chrome.py:307
+msgid "Newer"
+msgstr "최신"
+
+#: src/atbcmder/ui/dialogs.py:467
+#: src/atbcmder/ui/dialogs.py:534
+msgid "The destination directory already exists."
+msgstr "대상 위치에 동일한 디렉터리가 이미 존재합니다."

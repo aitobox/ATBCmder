@@ -19197,3 +19197,23 @@ msgstr "Изображения"
 #: src/atbcmder/ui/sidebar_data.py:145
 msgid "Videos"
 msgstr "Видео"
+
+#: src/atbcmder/ui/dialogs.py:565
+#: src/atbcmder/ui/dialogs.py:679
+msgid "File already exists at the destination."
+msgstr "Файл уже существует в месте назначения."
+
+#: src/atbcmder/ui/dialog_chrome.py:310
+#: src/atbcmder/ui/dialog_chrome.py:312
+msgid "Larger"
+msgstr "Больше"
+
+#: src/atbcmder/ui/dialog_chrome.py:305
+#: src/atbcmder/ui/dialog_chrome.py:307
+msgid "Newer"
+msgstr "Новее"
+
+#: src/atbcmder/ui/dialogs.py:467
+#: src/atbcmder/ui/dialogs.py:534
+msgid "The destination directory already exists."
+msgstr "Каталог назначения уже существует."

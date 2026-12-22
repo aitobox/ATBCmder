@@ -19186,3 +19186,23 @@ msgstr "Resimler"
 #: src/atbcmder/ui/sidebar_data.py:145
 msgid "Videos"
 msgstr "Videolar"
+
+#: src/atbcmder/ui/dialogs.py:565
+#: src/atbcmder/ui/dialogs.py:679
+msgid "File already exists at the destination."
+msgstr "Dosya hedefte zaten mevcut."
+
+#: src/atbcmder/ui/dialog_chrome.py:310
+#: src/atbcmder/ui/dialog_chrome.py:312
+msgid "Larger"
+msgstr "Daha büyük"
+
+#: src/atbcmder/ui/dialog_chrome.py:305
+#: src/atbcmder/ui/dialog_chrome.py:307
+msgid "Newer"
+msgstr "Daha yeni"
+
+#: src/atbcmder/ui/dialogs.py:467
+#: src/atbcmder/ui/dialogs.py:534
+msgid "The destination directory already exists."
+msgstr "Hedef dizin zaten mevcut."

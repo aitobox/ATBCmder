@@ -884,6 +884,14 @@ class MainWindow(
         self._toolbar_aux_actions = []
         spacer = QWidget(self.main_toolbar)
         spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        spacer.setProperty("toolbar_spacer_widget", True)
+        self._toolbar_dblclick_filter = None
+        if sys.platform == "darwin":
+            from .main_window_toolbar import _MacToolbarTitlebarDoubleClickFilter
+
+            self._toolbar_dblclick_filter = _MacToolbarTitlebarDoubleClickFilter(self, self.main_toolbar)
+            self.main_toolbar.installEventFilter(self._toolbar_dblclick_filter)
+            spacer.installEventFilter(self._toolbar_dblclick_filter)
         for widget, label, callback in (
             (spacer, "", None),
             (self.status_bar_widget, tr("System Status (Click for details)"), self.status_bar_widget.toggle_popup),

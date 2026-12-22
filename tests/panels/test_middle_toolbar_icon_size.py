@@ -77,3 +77,28 @@ def test_button_grows_with_a_larger_icon_size(qtbot):
     assert button.iconSize().width() == 32
     assert button.width() >= 32 + 4
     assert widget.width() >= button.width()
+
+
+def test_directional_icons_keep_full_size_at_retina_2x(qapp):
+    from PySide6.QtCore import QSize
+    from PySide6.QtGui import QColor
+    from atbcmder.ui.middle_toolbar import directional_icon
+    from atbcmder.ui.utils import get_action_icon
+
+    def _top_half_ink_width(pixmap) -> int:
+        image = pixmap.toImage()
+        xs = [
+            x
+            for y in range(image.height() // 2)
+            for x in range(image.width())
+            if image.pixelColor(x, y).alpha() > 20
+        ]
+        assert xs, "no ink pixels in top half"
+        return max(xs) - min(xs) + 1
+
+    base = get_action_icon("cm_Copy", "edit-copy", size=24)
+    d_icon = directional_icon(base, 24, "right", QColor("#0062CC"), QColor("#FFFFFF"))
+    for dpr in (1.0, 2.0):
+        base_w = _top_half_ink_width(base.pixmap(QSize(24, 24), dpr))
+        dir_w = _top_half_ink_width(d_icon.pixmap(QSize(24, 24), dpr))
+        assert abs(dir_w - base_w) <= 1, f"dpr={dpr}: directional={dir_w} vs base={base_w}"

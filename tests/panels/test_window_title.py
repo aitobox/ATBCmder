@@ -213,6 +213,10 @@ def test_sync_macos_centered_title_layout_and_updates(monkeypatch, tmp_path):
             self.detaches_hidden = None
             self.translates = None
             self.arranged = []
+            self.hit_tests_when_transparent = None
+
+        def setHitTestsWhenTransparent_(self, val):
+            self.hit_tests_when_transparent = val
 
         def superview(self):
             return self._superview
@@ -323,7 +327,9 @@ def test_sync_macos_centered_title_layout_and_updates(monkeypatch, tmp_path):
         def setSize_(self, size):
             self.size = size
 
+    titlebar_container = FakeView("titlebar_container")
     titlebar = FakeView("titlebar")
+    titlebar_container.addSubview_(titlebar)
     close_btn = FakeView("close")
     zoom_btn = FakeView("zoom")
     doc_btn = FakeView("doc")
@@ -412,6 +418,7 @@ def test_sync_macos_centered_title_layout_and_updates(monkeypatch, tmp_path):
     assert macos.sync_macos_centered_title(win, title="[Left] Docs", file_path=str(folder), active=True) is True
     assert ns_window.title_visibility == 1
     assert doc_btn.hidden is True
+    assert titlebar_container.hit_tests_when_transparent is True
     assert len(titlebar.subviews) == 4  # close, zoom, doc, centered stack
     state = win._macos_centered_title_state
     assert state["label"].text == "[Left] Docs"
@@ -453,3 +460,167 @@ def test_panel_switch_syncs_macos_centered_title(main_win, qtbot):
         win.toggle_panel_focus()
         assert mock_sync.called
         assert win.windowTitle() == "[Left] LeftFolder"
+
+
+def test_apply_macos_titlebar_style_enables_hit_testing_when_transparent(monkeypatch):
+    import sys
+    import types
+    from atbcmder.platform import macos
+
+    calls = {"sep": None, "transparent": None, "bg": None, "hit_test": None}
+
+    class FakeContainer:
+        def respondsToSelector_(self, _sel):
+            return True
+
+        def setHitTestsWhenTransparent_(self, val):
+            calls["hit_test"] = val
+
+    class FakeTitlebar:
+        def superview(self):
+            return FakeContainer()
+
+    class FakeCloseBtn:
+        def superview(self):
+            return FakeTitlebar()
+
+    class FakeNSWindow:
+        def respondsToSelector_(self, _sel):
+            return True
+
+        def setTitlebarSeparatorStyle_(self, val):
+            calls["sep"] = val
+
+        def setBackgroundColor_(self, val):
+            calls["bg"] = val
+
+        def setTitlebarAppearsTransparent_(self, val):
+            calls["transparent"] = val
+
+        def standardWindowButton_(self, _btn_id):
+            return FakeCloseBtn()
+
+    class FakeNSView:
+        def window(self):
+            return FakeNSWindow()
+
+    fake_appkit = types.SimpleNamespace(
+        NSWindowCloseButton=0,
+        NSColor=types.SimpleNamespace(
+            colorWithSRGBRed_green_blue_alpha_=lambda r, g, b, a: (r, g, b, a),
+            windowBackgroundColor=lambda: "default_bg",
+        ),
+    )
+    fake_objc = types.SimpleNamespace(objc_object=lambda c_void_p: FakeNSView())
+
+    class DummyWindow:
+        def winId(self):
+            return 99
+
+    monkeypatch.setattr(macos.sys, "platform", "darwin")
+    monkeypatch.setattr(macos, "_is_headless_or_testing", lambda: False)
+    monkeypatch.setitem(sys.modules, "AppKit", fake_appkit)
+    monkeypatch.setitem(sys.modules, "objc", fake_objc)
+
+    assert macos.apply_macos_titlebar_style(DummyWindow(), unified=True, background_hex="#F2F5F9") is True
+    assert calls["sep"] == 1
+    assert calls["transparent"] is True
+    assert calls["hit_test"] is True
+
+
+@pytest.mark.parametrize(("pref", "expected_result", "expected_call"), [
+    ("Maximize", True, "zoom"),
+    (None, True, "zoom"),
+    ("Minimize", True, "miniaturize"),
+    ("None", False, None),
+])
+def test_perform_macos_titlebar_double_click_respects_user_default(
+    monkeypatch, pref, expected_result, expected_call
+):
+    import sys
+    import types
+    from atbcmder.platform import macos
+
+    called = []
+
+    class FakeNSWindow:
+        def zoom_(self, _sender):
+            called.append("zoom")
+
+        def miniaturize_(self, _sender):
+            called.append("miniaturize")
+
+    class FakeNSView:
+        def window(self):
+            return FakeNSWindow()
+
+    fake_appkit = types.SimpleNamespace(
+        NSUserDefaults=types.SimpleNamespace(
+            standardUserDefaults=lambda: types.SimpleNamespace(
+                stringForKey_=lambda _key: pref
+            )
+        )
+    )
+    fake_objc = types.SimpleNamespace(objc_object=lambda c_void_p: FakeNSView())
+
+    class DummyWindow:
+        def winId(self):
+            return 77
+
+    monkeypatch.setattr(macos.sys, "platform", "darwin")
+    monkeypatch.setattr(macos, "_is_headless_or_testing", lambda: False)
+    monkeypatch.setitem(sys.modules, "AppKit", fake_appkit)
+    monkeypatch.setitem(sys.modules, "objc", fake_objc)
+
+    assert macos.perform_macos_titlebar_double_click(DummyWindow()) is expected_result
+    assert called == ([expected_call] if expected_call else [])
+
+
+def test_toolbar_double_click_triggers_only_on_spacer_or_blank_area(qtbot, monkeypatch):
+    from PySide6.QtCore import QEvent, QPointF, Qt
+    from PySide6.QtGui import QMouseEvent
+    from PySide6.QtWidgets import QToolBar, QToolButton, QWidget
+    from atbcmder.ui.main_window_toolbar import _MacToolbarTitlebarDoubleClickFilter
+
+    host = QWidget()
+    qtbot.addWidget(host)
+    toolbar = QToolBar(host)
+    btn = QToolButton(toolbar)
+    btn.setText("Refresh")
+    toolbar.addWidget(btn)
+    spacer = QWidget(toolbar)
+    spacer.setProperty("toolbar_spacer_widget", True)
+    spacer.setMinimumWidth(80)
+    toolbar.addWidget(spacer)
+    toolbar.resize(300, 40)
+    host.show()
+
+    dbl_filter = _MacToolbarTitlebarDoubleClickFilter(host, toolbar)
+    toolbar.installEventFilter(dbl_filter)
+    spacer.installEventFilter(dbl_filter)
+
+    calls = []
+    monkeypatch.setattr(
+        "atbcmder.platform.macos.perform_macos_titlebar_double_click",
+        lambda w: calls.append(w) or True,
+    )
+
+    def _dbl(pos: QPointF) -> QMouseEvent:
+        return QMouseEvent(
+            QEvent.Type.MouseButtonDblClick,
+            pos,
+            pos,
+            Qt.MouseButton.LeftButton,
+            Qt.MouseButton.LeftButton,
+            Qt.KeyboardModifier.NoModifier,
+        )
+
+    # Double-clicking spacer triggers titlebar action.
+    assert dbl_filter.eventFilter(spacer, _dbl(QPointF(10, 10))) is True
+    assert calls == [host]
+
+    # Double-clicking toolbar button does NOT trigger titlebar action.
+    calls.clear()
+    btn_center = QPointF(btn.geometry().center())
+    assert dbl_filter.eventFilter(toolbar, _dbl(btn_center)) is False
+    assert calls == []

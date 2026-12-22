@@ -8,8 +8,8 @@ from __future__ import annotations
 import shlex
 import sys
 
-from PySide6.QtCore import Qt, QSize, QProcess
-from PySide6.QtGui import QAction
+from PySide6.QtCore import QEvent, QObject, QProcess, QSize, Qt
+from PySide6.QtGui import QAction, QMouseEvent
 from PySide6.QtWidgets import QWidget, QPushButton, QMessageBox, QToolButton, QSizePolicy
 
 from ..core.theme_manager import ThemeManager
@@ -22,6 +22,34 @@ from .rich_tooltip import attach_rich_tooltip
 from .tooltip_registry import TooltipData, get_tooltip_data
 from .main_window_support import _safe_delete_later
 from atbcmder.core.theme_metrics import font_px
+
+
+class _MacToolbarTitlebarDoubleClickFilter(QObject):
+    """Forward left double-clicks on blank unified toolbar space to macOS titlebar zoom."""
+
+    def __init__(self, window: QWidget, toolbar: QWidget) -> None:
+        super().__init__(window)
+        self._window = window
+        self._toolbar = toolbar
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if (
+            event.type() == QEvent.Type.MouseButtonDblClick
+            and isinstance(event, QMouseEvent)
+            and event.button() == Qt.MouseButton.LeftButton
+        ):
+            trigger = False
+            if watched is self._toolbar:
+                child = self._toolbar.childAt(event.position().toPoint())
+                trigger = child is None or child.property("toolbar_spacer_widget") is True
+            elif watched.property("toolbar_spacer_widget") is True:
+                trigger = True
+            if trigger:
+                from ..platform.macos import perform_macos_titlebar_double_click
+
+                perform_macos_titlebar_double_click(self._window)
+                return True
+        return super().eventFilter(watched, event)
 
 
 class ToolbarMixin:
@@ -74,6 +102,10 @@ class ToolbarMixin:
                 elif item.item_type == "spacer":
                     spacer = QWidget()
                     spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+                    spacer.setProperty("toolbar_spacer_widget", True)
+                    dbl_filter = getattr(self, "_toolbar_dblclick_filter", None)
+                    if dbl_filter is not None:
+                        spacer.installEventFilter(dbl_filter)
                     # Decorative spacer: no label, and assistive tech should skip it.
                     self.main_toolbar.addWidget(spacer).setProperty("toolbar_spacer", True)
                 else:

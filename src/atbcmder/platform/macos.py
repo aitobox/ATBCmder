@@ -304,6 +304,58 @@ def activate_app() -> None:
         logging.getLogger(__name__).warning("Failed to activate macOS app: %s", e)
 
 
+def _enable_transparent_titlebar_hit_test(ns_window: object) -> None:
+    """Keep NSTitlebarContainerView receiving double-clicks when transparent."""
+    try:
+        import AppKit
+
+        close_btn = ns_window.standardWindowButton_(AppKit.NSWindowCloseButton)  # type: ignore[attr-defined]
+        titlebar_view = close_btn.superview() if close_btn is not None else None
+        titlebar_container = titlebar_view.superview() if titlebar_view is not None else None
+        if (
+            titlebar_container is not None
+            and titlebar_container.respondsToSelector_("setHitTestsWhenTransparent:")
+        ):
+            titlebar_container.setHitTestsWhenTransparent_(True)
+    except Exception as exc:
+        logger.debug("Failed to enable transparent titlebar hit-testing: %s", exc)
+
+
+def perform_macos_titlebar_double_click(window: object) -> bool:
+    """Perform the user's configured macOS titlebar double-click action on *window*.
+
+    Respects ``AppleActionOnDoubleClick`` (``None``, ``Minimize``, or default
+    ``Maximize`` / zoom). Returns ``True`` when an action was dispatched.
+    """
+    if sys.platform != "darwin" or _is_headless_or_testing():
+        return False
+    try:
+        import AppKit
+        import objc
+
+        win_id = int(window.winId())  # type: ignore[attr-defined]
+        if not win_id:
+            return False
+        ns_view = objc.objc_object(c_void_p=win_id)
+        ns_window = ns_view.window() if ns_view is not None else None
+        if ns_window is None:
+            return False
+
+        action = AppKit.NSUserDefaults.standardUserDefaults().stringForKey_(
+            "AppleActionOnDoubleClick"
+        )
+        if action == "None":
+            return False
+        if action == "Minimize":
+            ns_window.miniaturize_(None)
+            return True
+        ns_window.zoom_(None)
+        return True
+    except Exception as exc:
+        logger.debug("macOS titlebar double-click unavailable: %s", exc)
+        return False
+
+
 def apply_macos_titlebar_style(
     window: object,
     *,
@@ -344,6 +396,7 @@ def apply_macos_titlebar_style(
                 ns_window.setBackgroundColor_(color)
                 if ns_window.respondsToSelector_("setTitlebarAppearsTransparent:"):
                     ns_window.setTitlebarAppearsTransparent_(True)
+                _enable_transparent_titlebar_hit_test(ns_window)
             elif not unified:
                 if ns_window.respondsToSelector_("setTitlebarAppearsTransparent:"):
                     ns_window.setTitlebarAppearsTransparent_(False)
@@ -417,6 +470,7 @@ def sync_macos_centered_title(
             titlebar_view = close_btn.superview() if close_btn is not None else None
             if titlebar_view is None:
                 return False
+            _enable_transparent_titlebar_hit_test(ns_window)
 
             state = getattr(window, "_macos_centered_title_state", None)
             if (

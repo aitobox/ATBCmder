@@ -77,13 +77,13 @@ def directional_icon(base: QIcon, size: int, direction: str, color: QColor, outl
     for scale in (1, 2):
         px = size * scale
         pixmap = QPixmap(px, px)
+        pixmap.setDevicePixelRatio(scale)
         pixmap.fill(Qt.GlobalColor.transparent)
         painter = QPainter(pixmap)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        base.paint(painter, 0, 0, px, px)
-        _paint_direction_badge(painter, px, direction, color, outline)
+        base.paint(painter, 0, 0, size, size)
+        _paint_direction_badge(painter, size, direction, color, outline)
         painter.end()
-        pixmap.setDevicePixelRatio(scale)
         icon.addPixmap(pixmap)
     return icon
 

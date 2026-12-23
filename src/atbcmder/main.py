@@ -465,10 +465,11 @@ def main() -> None:
     # ensuring the main window has fully painted and laid out before the dialog.
     QTimer.singleShot(400, window.check_first_run_tutorial)
 
-    # Start-up frees many short-lived allocations; hand those pages back to macOS once
-    # the deferred start-up work (tutorial check, semantic templates) is done.
-    from .platform.macos_memory import release_allocator_memory
-    QTimer.singleShot(4000, release_allocator_memory)
+    if sys.platform == "darwin":
+        # Start-up frees many short-lived allocations; hand those pages back to macOS once
+        # the deferred start-up work (tutorial check, semantic templates) is done.
+        from .platform.macos_memory import release_allocator_memory
+        QTimer.singleShot(4000, release_allocator_memory)
 
     ret = app.exec()
     io_pool.stop()

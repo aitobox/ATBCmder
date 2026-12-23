@@ -173,6 +173,36 @@ def test_failed_full_decode_keeps_the_preview(
     assert panel.view.image_size() == QSize(*SIZE)
 
 
+def test_full_decode_is_retried_after_the_file_comes_back(
+    qtbot: QtBot, panel: ImagePanel, photo: str,
+) -> None:
+    _load(qtbot, panel, photo)
+    away = Path(photo).rename(photo + ".away")  # e.g. a network share that drops out
+    panel.view.set_zoom(2.0)
+    qtbot.waitUntil(lambda: panel._decode_cancel is None, timeout=5000)
+    assert panel.view.is_preview()
+    away.rename(photo)
+    panel.view.zoom_in()
+    _wait_full(qtbot, panel)
+    assert panel.view.source_image() == _full(photo)
+
+
+def test_moving_to_a_denser_screen_loads_the_full_image(
+    qtbot: QtBot, panel: ImagePanel, photo: str, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The window keeps its size, so only the pixel ratio event says more pixels are needed."""
+    _load(qtbot, panel, photo)
+    zoom = panel.view.current_zoom()
+    ratio_changed = QEvent(QEvent.Type.DevicePixelRatioChange)
+    QApplication.sendEvent(panel.view.viewport(), ratio_changed)
+    assert panel.view.is_preview() and not panel._full_requested  # same density: still enough
+    monkeypatch.setattr(panel.view, "devicePixelRatioF", lambda: 2.0)
+    QApplication.sendEvent(panel.view.viewport(), ratio_changed)
+    _wait_full(qtbot, panel)
+    assert panel.view.source_image() == _full(photo)
+    assert panel.view.current_zoom() == zoom
+
+
 @pytest.mark.parametrize("orientation", [1, 3, 6, 8])
 def test_exif_orientation_matches_the_full_decode(tmp_path: Path, orientation: int) -> None:
     path = tmp_path / "turned.jpg"

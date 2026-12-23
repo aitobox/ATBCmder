@@ -278,11 +278,16 @@ class InteractiveImageView(QGraphicsView):
         self.setTransform(t)
         self._zoom_factor = clamped
         self.zoom_changed.emit(clamped)
-        if self._preview_ratio is not None:
-            physical_scale = clamped * max(1.0, float(self.devicePixelRatioF()))
-            if physical_scale > self._preview_ratio * 1.01:  # 1%: rounding of the preview size
-                self.full_resolution_needed.emit()
+        self._check_preview_resolution()
         return clamped
+
+    def _check_preview_resolution(self) -> None:
+        """Ask for the full image if the preview has fewer pixels than the screen now shows."""
+        if self._preview_ratio is None:
+            return
+        physical_scale = self._zoom_factor * max(1.0, float(self.devicePixelRatioF()))
+        if physical_scale > self._preview_ratio * 1.01:  # 1%: rounding of the preview size
+            self.full_resolution_needed.emit()
 
     def is_preview(self) -> bool:
         """Return True while a reduced preview stands in for the full image."""
@@ -556,6 +561,9 @@ class InteractiveImageView(QGraphicsView):
         event.accept()
 
     def viewportEvent(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.DevicePixelRatioChange:
+            # Moved to a denser screen: the window may keep its size, so no resize follows.
+            self._check_preview_resolution()
         if event.type() == QEvent.Type.NativeGesture and self.has_image():
             gesture_type = getattr(event, "gestureType", None)
             if callable(gesture_type) and gesture_type() == Qt.NativeGestureType.ZoomNativeGesture:
@@ -1155,6 +1163,7 @@ class ImagePanel(BaseViewerPanel):
         image = result.image
         if image is None or image.isNull() or image.size() != self.view.image_size():
             logger.debug("Keeping the preview of %s: full decode unusable (%s)", self.filepath, result.error)
+            self._full_requested = False  # the next zoom step tries again
             return
         self._decoder_used = result.decoder
         self.view.replace_preview(image)

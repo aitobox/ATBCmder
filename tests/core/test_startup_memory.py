@@ -37,6 +37,16 @@ def run_loop(*_args):
     loop.exec()
     return 0
 
+# Pre-seed welcome_shown=True so main()'s 400 ms tutorial timer cannot open the modal
+# TutorialWelcomeDialog.exec() on slow/busy hosts, and point panels at an empty dir
+# instead of scanning /Volumes.
+panel_dir = sys.argv[1]
+cfg = app_main._initialize_configuration()
+cfg.set("tutorial", "welcome_shown", True)
+cfg.set("panels", "left_path", panel_dir)
+cfg.set("panels", "right_path", panel_dir)
+cfg.save()
+
 app_main.QTimer = Timer
 QApplication.exec = run_loop
 sys.argv = ["atbcmder"]
@@ -51,6 +61,8 @@ import os; os._exit(0)
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="macOS memory behaviour")
 def test_main_trims_the_heap_once_after_startup(tmp_path: Path) -> None:
+    panel_dir = tmp_path / "panel"
+    panel_dir.mkdir()
     env = dict(
         os.environ,
         PYTHONPATH=str(REPO_ROOT / "src"),
@@ -59,7 +71,8 @@ def test_main_trims_the_heap_once_after_startup(tmp_path: Path) -> None:
         ATB_LICENSE_MOCK="TRIAL_ACTIVE",
     )
     out = subprocess.run(
-        [sys.executable, "-c", SCRIPT], env=env, capture_output=True, text=True, timeout=120,
+        [sys.executable, "-c", SCRIPT, str(panel_dir)],
+        env=env, capture_output=True, text=True, timeout=120,
     )
     line = next((ln for ln in out.stdout.splitlines() if ln.startswith("RESULT ")), None)
     assert line is not None, out.stderr

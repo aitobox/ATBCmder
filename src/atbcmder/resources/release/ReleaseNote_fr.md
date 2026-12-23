@@ -1,7 +1,12 @@
-CurrentVersion: 3.9.0
+CurrentVersion: 4.0.0
 
 Release Note:
 ===========
+
+## 4.0.0 (2026-12-23)
+
+- Arrêt propre de FSEvents à la fermeture : Suppression des blocages lors du démontage du moniteur `FSEvents` et des redémarrages superflus à la fermeture des onglets ou de l'application
+- Marge droite du badge de licence dans la barre principale : Ajout d'une marge droite adaptée au badge d'état de licence de la barre d'outils principale pour un alignement visuel équilibré
 
 ## 3.9.0 (2026-12-23)
 

@@ -1,7 +1,12 @@
-CurrentVersion: 3.9.0
+CurrentVersion: 4.0.0
 
 Release Note:
 ===========
+
+## 4.0.0 (2026-12-23)
+
+- Sauberer FSEvents-Abbau beim Beenden: Hänger beim Abbau des `FSEvents`-Watchers sowie redundante Watcher-Neustarts beim Schließen von Tabs oder Beenden der Anwendung behoben
+- Abstand des Lizenz-Badges in der Hauptsymbolleiste: Rechten Außenabstand für das Lizenz-Status-Badge in der Hauptsymbolleiste für ein ausgewogenes Layout ergänzt
 
 ## 3.9.0 (2026-12-23)
 

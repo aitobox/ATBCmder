@@ -1,7 +1,12 @@
-CurrentVersion: 3.9.0
+CurrentVersion: 4.0.0
 
 Release Note:
 ===========
+
+## 4.0.0 (2026-12-23)
+
+- Clean FSEvents Teardown on Exit: Prevented `FSEvents` watcher teardown hangs and redundant watcher restarts when closing tabs or exiting the application, ensuring fast and reliable shutdown
+- Main Toolbar License Badge Spacing: Added proper right margin to the license status badge on the main toolbar for balanced visual alignment
 
 ## 3.9.0 (2026-12-23)
 

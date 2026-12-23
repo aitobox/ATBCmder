@@ -1,7 +1,12 @@
-CurrentVersion: 3.9.0
+CurrentVersion: 4.0.0
 
 Release Note:
 ===========
+
+## 4.0.0 (2026-12-23)
+
+- Cierre limpio de FSEvents al salir: Evitados los bloqueos al desmontar el observador `FSEvents` y los reinicios redundantes al cerrar pestañas o salir de la aplicación
+- Margen derecho en insignia de licencia de la barra principal: Añadido margen derecho adecuado a la insignia de estado de licencia en la barra de herramientas principal para una alineación visual equilibrada
 
 ## 3.9.0 (2026-12-23)
 

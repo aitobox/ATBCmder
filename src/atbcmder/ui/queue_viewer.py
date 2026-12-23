@@ -11,7 +11,7 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
-from PySide6.QtCore import QModelIndex, QPersistentModelIndex, Qt, QTimer
+from PySide6.QtCore import QModelIndex, QPersistentModelIndex, QSize, Qt, QTimer
 from PySide6.QtGui import QColor, QPainter, QShowEvent
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QDialog, QHBoxLayout, QHeaderView, QLabel,
@@ -69,6 +69,15 @@ def _is_dark() -> bool:
 
 class _ProgressDelegate(QStyledItemDelegate):
     """Paints a native progress bar for rows that carry a percent value."""
+
+    def sizeHint(
+        self,
+        option: QStyleOptionViewItem,
+        index: QModelIndex | QPersistentModelIndex,
+    ) -> QSize:
+        base = super().sizeHint(option, index)
+        min_h = max(base.height(), option.fontMetrics.height() + 10, 28)
+        return QSize(base.width(), min_h)
 
     def paint(
         self,

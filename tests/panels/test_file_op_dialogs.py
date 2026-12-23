@@ -180,6 +180,26 @@ def test_file_op_progress_dialog_long_path_does_not_clip_buttons(qapp, qtbot) ->
     dlg.close()
 
 
+def test_file_op_progress_dialog_bar_fits_percentage_text(qapp, qtbot) -> None:
+    tm = ThemeManager.instance()
+    prev_theme = tm.get_theme()
+    try:
+        for theme in ("stylish", "classic"):
+            tm.apply(theme)
+            dlg = FileOpProgressDialog("Copy")
+            qtbot.addWidget(dlg)
+            dlg.show()
+            qapp.processEvents()
+            bar = dlg.progress_bar
+            assert bar.isTextVisible() is True
+            assert bar.minimumHeight() >= 22
+            assert bar.maximumHeight() > 100
+            assert bar.height() >= bar.fontMetrics().height() + 4
+            dlg.close()
+    finally:
+        tm.apply(prev_theme)
+
+
 # ---------------------------------------------------------------------------
 # P1-42: DirConflictDialog / OverwriteDialog HTML escaping & lstat
 # ---------------------------------------------------------------------------

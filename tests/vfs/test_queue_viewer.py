@@ -309,6 +309,31 @@ def test_empty_queue_shows_empty_state(dlg) -> None:
     assert tab.tree.isHidden() and not tab.empty.isHidden()
 
 
+def test_progress_delegate_row_height_fits_percentage_text(qapp, dlg, mgr) -> None:
+    from atbcmder.core.theme_manager import ThemeManager
+
+    tm = ThemeManager.instance()
+    prev_theme = tm.get_theme()
+    try:
+        tm.apply("stylish")
+        waiting = _task("waiting", STATUS_QUEUED)
+        running = _task("running", STATUS_RUNNING)
+        running.bytes_total = 100.0
+        running.bytes_done = 50.0
+        _seed(mgr, 0, current=running, pending=[waiting])
+        dlg._refresh()
+        dlg.show()
+        qapp.processEvents()
+
+        tab = dlg._tabs[0]
+        # Ensure uniform row height fits the progress bar text even if row 0 has no progress bar.
+        item = tab.rows[running.task_id]
+        bar_rect = tab.tree.visualItemRect(item).adjusted(4, 3, -4, -3)
+        assert bar_rect.height() >= tab.tree.fontMetrics().height() + 4
+    finally:
+        tm.apply(prev_theme)
+
+
 def test_retranslate_ui(dlg, mgr) -> None:
     en_close = dlg.close_btn.text()
     i18n.set_language("zh_CN")

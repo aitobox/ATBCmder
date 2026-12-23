@@ -210,6 +210,10 @@ def test_sync_dirs_and_diff_viewer_chrome_hooks(qapp, qtbot, tmp_path: Path) -> 
     assert sync_dlg.table.showGrid() is False
     assert sync_dlg.table.verticalHeader().isVisible() is False
     assert sync_dlg.swap_btn.property("variant") == "inline"
+    sync_dlg.show()
+    qapp.processEvents()
+    for btn in (sync_dlg.left_browse_btn, sync_dlg.swap_btn, sync_dlg.right_browse_btn):
+        assert btn.width() >= btn.sizeHint().width()
     sync_dlg.close()
 
     fl = tmp_path / "a.txt"

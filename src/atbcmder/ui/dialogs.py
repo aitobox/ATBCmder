@@ -231,8 +231,7 @@ class FileOpProgressDialog(QDialog):
 
         self.progress_bar = QProgressBar(self)
         self.progress_bar.setRange(0, 100)
-        self.progress_bar.setMinimumHeight(8)
-        self.progress_bar.setMaximumHeight(12)
+        self.progress_bar.setMinimumHeight(22)
         layout.addWidget(self.progress_bar)
 
         # Speed & ETA layout

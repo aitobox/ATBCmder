@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from functools import lru_cache
 
-from PySide6.QtCore import Qt, QByteArray, QRectF
+from PySide6.QtCore import Qt, QByteArray, QRectF, QSize
 from PySide6.QtGui import QGuiApplication, QIcon, QPainter, QPixmap, QColor, QBrush, QPen, QFont
 from PySide6.QtSvg import QSvgRenderer
 
@@ -423,6 +423,12 @@ def invalidate_icon_cache() -> None:
 
 
 
+# Largest application icon bitmap kept in memory on macOS. The Dock draws at most
+# 128 pt (256 px on Retina) and the app itself at most 64 pt, so the 1024 px artwork
+# only costs memory: 4 MB per decoded copy instead of 1 MB.
+APP_ICON_MAX_PIXELS = 512
+
+
 def get_app_icon_path() -> Path | None:
     """Return the filesystem path to the preferred application icon."""
     import sys
@@ -465,7 +471,7 @@ def get_app_icon() -> QIcon:
 
     Returns an empty QIcon immediately if no QGuiApplication exists (e.g.,
     during unit tests that mock QApplication) to prevent a Qt abort.
-    On macOS, ensures the highest-resolution representation (1024x1024) is the
+    On macOS, ensures a high-resolution bitmap (``APP_ICON_MAX_PIXELS``) is the
     primary pixmap so Qt 6.8/6.9's ``QCocoaIntegration::setApplicationIcon``
     never selects the 16x16 representation when ``availableSizes()[0]`` is queried.
     """
@@ -473,7 +479,7 @@ def get_app_icon() -> QIcon:
     app = QGuiApplication.instance()
     if app is None:
         return QIcon()
-    # The decode is ~16 MB at 2x: build it once per QGuiApplication instance.
+    # Decoding the artwork is not free: build it once per QGuiApplication instance.
     cached = _app_icon_cache
     if cached is not None and cached[0] == id(app):
         return cached[1]
@@ -488,7 +494,8 @@ def _load_app_icon() -> QIcon:
     if p is not None:
         raw_icon = QIcon(str(p))
         if sys.platform == "darwin" and p.suffix.lower() == ".icns" and not raw_icon.isNull():
-            hi_pm = raw_icon.pixmap(1024, 1024)
+            # An explicit ratio of 1.0 keeps Retina displays from doubling the size.
+            hi_pm = raw_icon.pixmap(QSize(APP_ICON_MAX_PIXELS, APP_ICON_MAX_PIXELS), 1.0)
             if not hi_pm.isNull():
                 return QIcon(hi_pm)
         return raw_icon

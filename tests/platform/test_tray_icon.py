@@ -66,8 +66,7 @@ def test_get_app_icon_high_res_first_on_darwin(qapp):
     sizes = icon.availableSizes()
     assert sizes, "Expected non-empty availableSizes() from get_app_icon()"
     if sys.platform == "darwin":
-        assert sizes[0].width() >= 512
-        assert sizes[0].height() >= 512
+        assert (sizes[0].width(), sizes[0].height()) == (512, 512)
     check_app_icon_integrity()
 
 

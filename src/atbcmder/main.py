@@ -192,15 +192,17 @@ def _configure_application_icon(app: QApplication) -> None:
 
     On macOS:
     - Loads ``AppIcon.icns`` directly into ``NSImage`` and passes it to
-      ``NSApplication.setApplicationIconImage_`` so the full 1024x1024
+      ``NSApplication.setApplicationIconImage_`` so a high-resolution
       representation is active in both standalone CLI launches and packaged
       ``.app`` bundles (avoiding Qt 6.8/6.9's ``QCocoaIntegration::setApplicationIcon``
       behavior that selects ``availableSizes()[0]`` = 16x16 from ``.icns`` files).
+    - Representations above ``APP_ICON_MAX_PIXELS`` are left out: the Dock never
+      draws them, but AppKit would keep the decoded 1024x1024 bitmap in memory.
     - If ``AppIcon.icns`` cannot be loaded by path inside a ``.app`` bundle,
       resets ``setApplicationIconImage_(None)`` so macOS falls back to the
       native ``CFBundleIconFile`` declared in ``Info.plist``.
     """
-    from .ui.utils import get_app_icon, get_app_icon_path
+    from .ui.utils import APP_ICON_MAX_PIXELS, get_app_icon, get_app_icon_path
 
     app_icon = get_app_icon()
     if sys.platform == "darwin":
@@ -217,6 +219,11 @@ def _configure_application_icon(app: QApplication) -> None:
                 else None
             )
             if ns_img is not None:
+                reps = list(ns_img.representations())
+                oversized = [rep for rep in reps if rep.pixelsWide() > APP_ICON_MAX_PIXELS]
+                if len(oversized) < len(reps):  # never strip an image of its only artwork
+                    for rep in oversized:
+                        ns_img.removeRepresentation_(rep)
                 nsapp.setApplicationIconImage_(ns_img)
             elif in_app_bundle:
                 nsapp.setApplicationIconImage_(None)
@@ -457,6 +464,12 @@ def main() -> None:
     # Schedule tutorial first-run check to run 400ms after app.exec() starts,
     # ensuring the main window has fully painted and laid out before the dialog.
     QTimer.singleShot(400, window.check_first_run_tutorial)
+
+    if sys.platform == "darwin":
+        # Start-up frees many short-lived allocations; hand those pages back to macOS once
+        # the deferred start-up work (tutorial check, semantic templates) is done.
+        from .platform.macos_memory import release_allocator_memory
+        QTimer.singleShot(4000, release_allocator_memory)
 
     ret = app.exec()
     io_pool.stop()

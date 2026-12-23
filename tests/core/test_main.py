@@ -187,6 +187,8 @@ def test_configure_application_icon_darwin_bundle_and_standalone(tmp_path, monke
     mock_app = MagicMock()
     mock_nsapp = MagicMock()
     mock_nsimg_instance = MagicMock()
+    huge, large, small = (MagicMock(**{"pixelsWide.return_value": px}) for px in (1024, 512, 16))
+    mock_nsimg_instance.representations.return_value = [huge, large, small]
     mock_nsimage_cls = MagicMock()
     mock_nsimage_cls.alloc.return_value.initWithContentsOfFile_.return_value = mock_nsimg_instance
     mock_nsapp_cls = MagicMock()
@@ -201,6 +203,7 @@ def test_configure_application_icon_darwin_bundle_and_standalone(tmp_path, monke
         _configure_application_icon(mock_app)
 
     mock_nsimage_cls.alloc.return_value.initWithContentsOfFile_.assert_called_once_with(str(icns_file))
+    mock_nsimg_instance.removeRepresentation_.assert_called_once_with(huge)
     mock_nsapp.setApplicationIconImage_.assert_called_once_with(mock_nsimg_instance)
     mock_app.setWindowIcon.assert_not_called()
 

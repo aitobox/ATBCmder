@@ -175,6 +175,7 @@ class InteractiveImageView(QGraphicsView):
     pixel_hovered = Signal(object)  # PixelColorInfo | None
     pixel_picked = Signal(object)   # PixelColorInfo
     pointer_moved = Signal()
+    full_resolution_needed = Signal()  # the preview is too coarse for the current zoom
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -198,6 +199,8 @@ class InteractiveImageView(QGraphicsView):
         self._svg_item: Optional[QGraphicsSvgItem] = None
         self._svg_renderer: Optional[QSvgRenderer] = None
         self._source_image: Optional[QImage] = None
+        # Preview pixels per image pixel while a reduced preview is shown, else None.
+        self._preview_ratio: Optional[float] = None
         self._last_pointer_pos: Optional[QPointF] = None
 
         self._image_stretch: bool = False
@@ -275,7 +278,26 @@ class InteractiveImageView(QGraphicsView):
         self.setTransform(t)
         self._zoom_factor = clamped
         self.zoom_changed.emit(clamped)
+        self._check_preview_resolution()
         return clamped
+
+    def _check_preview_resolution(self) -> None:
+        """Ask for the full image if the preview has fewer pixels than the screen now shows."""
+        if self._preview_ratio is None:
+            return
+        physical_scale = self._zoom_factor * max(1.0, float(self.devicePixelRatioF()))
+        if physical_scale > self._preview_ratio * 1.01:  # 1%: rounding of the preview size
+            self.full_resolution_needed.emit()
+
+    def is_preview(self) -> bool:
+        """Return True while a reduced preview stands in for the full image."""
+        return self._preview_ratio is not None
+
+    def fits_large_images(self) -> bool:
+        """Return True if the next larger-than-window image will open fitted to the window."""
+        if self._sticky_zoom is not None:
+            return False
+        return self._sticky_fit or self._image_stretch or self._image_stretch_only_large
 
     def current_zoom(self) -> float:
         """Return the active zoom factor in ``[MIN_ZOOM, MAX_ZOOM]``."""
@@ -335,6 +357,7 @@ class InteractiveImageView(QGraphicsView):
         self._svg_item = None
         self._svg_renderer = None
         self._source_image = None
+        self._preview_ratio = None
         self._rotation_angle = 0.0
         self._flip_h = False
         self._flip_v = False
@@ -344,8 +367,19 @@ class InteractiveImageView(QGraphicsView):
         self.scene_obj.clear()
         self.scene_obj.setSceneRect(QRectF())
 
-    def set_pixmap(self, pixmap: QPixmap, *, source_image: Optional[QImage] = None, preserve_view: bool = False) -> None:
-        """Display a raster *pixmap* in the scene."""
+    def set_pixmap(
+        self,
+        pixmap: QPixmap,
+        *,
+        source_image: Optional[QImage] = None,
+        preserve_view: bool = False,
+        full_size: Optional[QSize] = None,
+    ) -> None:
+        """Display a raster *pixmap* in the scene.
+
+        If *pixmap* is a reduced preview, *full_size* is the size of the whole image. The
+        scene always uses full-image coordinates, so zoom, rotation and size are unaffected.
+        """
         saved = (self._zoom_factor, self._rotation_angle, self._flip_h, self._flip_v, self._fit_mode)
         self._pixmap_item = None
         self._svg_item = None
@@ -353,7 +387,15 @@ class InteractiveImageView(QGraphicsView):
         self.scene_obj.clear()
         self._pixmap_item = self.scene_obj.addPixmap(pixmap)
         self._source_image = source_image if (source_image is not None and not source_image.isNull()) else pixmap.toImage()
-        self.scene_obj.setSceneRect(QRectF(pixmap.rect()))
+        if full_size is not None and not pixmap.isNull():
+            self._pixmap_item.setTransform(QTransform.fromScale(
+                full_size.width() / pixmap.width(), full_size.height() / pixmap.height(),
+            ))
+            self._preview_ratio = pixmap.width() / full_size.width()
+            self.scene_obj.setSceneRect(QRectF(0, 0, full_size.width(), full_size.height()))
+        else:
+            self._preview_ratio = None
+            self.scene_obj.setSceneRect(QRectF(pixmap.rect()))
 
         if preserve_view:
             self._zoom_factor, self._rotation_angle, self._flip_h, self._flip_v, self._fit_mode = saved
@@ -366,6 +408,15 @@ class InteractiveImageView(QGraphicsView):
             self._flip_h = False
             self._flip_v = False
             self.apply_stretch_mode()
+
+    def replace_preview(self, image: QImage) -> None:
+        """Swap the preview for the full *image*, keeping zoom, position, rotation and flip."""
+        if self._pixmap_item is None or self._preview_ratio is None:
+            return
+        self._preview_ratio = None
+        self._pixmap_item.setPixmap(QPixmap.fromImage(image))
+        self._pixmap_item.setTransform(QTransform())
+        self._source_image = image
 
     def update_animation_pixmap(self, pixmap: QPixmap) -> None:
         """Swap the current frame pixmap of an animated image without disturbing zoom/rotation."""
@@ -423,6 +474,8 @@ class InteractiveImageView(QGraphicsView):
     def image_size(self) -> QSize:
         """Return logical pixel dimensions of the displayed raster or vector item."""
         if self._pixmap_item is not None:
+            if self._preview_ratio is not None:
+                return self.scene_obj.sceneRect().size().toSize()
             return self._pixmap_item.pixmap().size()
         if self._svg_item is not None:
             br = self._svg_item.boundingRect()
@@ -508,6 +561,9 @@ class InteractiveImageView(QGraphicsView):
         event.accept()
 
     def viewportEvent(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.DevicePixelRatioChange:
+            # Moved to a denser screen: the window may keep its size, so no resize follows.
+            self._check_preview_resolution()
         if event.type() == QEvent.Type.NativeGesture and self.has_image():
             gesture_type = getattr(event, "gestureType", None)
             if callable(gesture_type) and gesture_type() == Qt.NativeGestureType.ZoomNativeGesture:
@@ -522,6 +578,8 @@ class InteractiveImageView(QGraphicsView):
     def _sample_pixel_at(self, viewport_pos: QPointF) -> Optional[PixelColorInfo]:
         if not self.has_image() or self._source_image is None or self._source_image.isNull():
             return None
+        if self._preview_ratio is not None:
+            return None  # Preview pixels are averages; report colours only from the real image.
         scene_pt = self.mapToScene(viewport_pos.toPoint())
         rect = self.scene_obj.sceneRect()
         if not rect.contains(scene_pt) or rect.width() <= 0 or rect.height() <= 0:
@@ -676,6 +734,7 @@ class ImagePanel(BaseViewerPanel):
         self._decode_generation: int = 0
         self._decode_cancel: Optional[threading.Event] = None
         self._is_decoding_async: bool = False
+        self._full_requested: bool = False  # full decode started for the current preview
 
         # Transient feedback (e.g. "Copied #RRGGBB")
         self._status_flash: str = ""
@@ -714,6 +773,7 @@ class ImagePanel(BaseViewerPanel):
         self.view.pixel_hovered.connect(self._on_pixel_hovered)
         self.view.pixel_picked.connect(self._on_pixel_picked)
         self.view.pointer_moved.connect(self.on_user_active)
+        self.view.full_resolution_needed.connect(self._load_full_resolution)
         content_row.addWidget(self.view, 1)
 
         self.inspector = ImageInspectorSidebar(self)
@@ -911,6 +971,7 @@ class ImagePanel(BaseViewerPanel):
             self._decode_cancel.set()
             self._decode_cancel = None
         self._is_decoding_async = False
+        self._full_requested = False
 
     def _stop_movie(self) -> None:
         if self._movie is not None:
@@ -1024,6 +1085,15 @@ class ImagePanel(BaseViewerPanel):
         self._page_count = max(1, frame_count)
         self._load_static_page(0, file_size=st.st_size)
 
+    def _preview_bounds(self) -> Optional[QSize]:
+        """Return the screen size in physical pixels if a preview will do, else None."""
+        if self._page_count > 1 or not self.view.fits_large_images():
+            return None
+        if not self.inspector.isHidden() or self.view._eyedropper_active:
+            return None
+        screen = self.screen()
+        return screen.size() * max(1.0, float(self.view.devicePixelRatioF())) if screen is not None else None
+
     def _load_static_page(self, page_index: int, *, file_size: Optional[int] = None) -> None:
         from ...core.config import Config
         cfg = Config()
@@ -1043,7 +1113,9 @@ class ImagePanel(BaseViewerPanel):
         )
 
         if not use_async:
-            result = decode_image_page(self.filepath, page_index, exif_rotate=exif_rotate)
+            result = decode_image_page(
+                self.filepath, page_index, exif_rotate=exif_rotate, preview_bounds=self._preview_bounds(),
+            )
             self._apply_decode_result(result)
             return
 
@@ -1060,9 +1132,42 @@ class ImagePanel(BaseViewerPanel):
             cancel_ev,
             page_index=page_index,
             exif_rotate=exif_rotate,
+            preview_bounds=self._preview_bounds(),
         )
         task.signals.finished.connect(self._on_async_decode_finished)
         QThreadPool.globalInstance().start(task)
+
+    def _load_full_resolution(self) -> None:
+        """Decode the whole image in the background; the preview stays visible until then."""
+        if self._full_requested or not self.view.is_preview():
+            return
+        from ...core.config import Config
+
+        self._cancel_pending_decode()
+        self._full_requested = True
+        self._decode_cancel = threading.Event()
+        task = ImageDecodeRunnable(
+            self.filepath,
+            self._decode_generation,
+            self._decode_cancel,
+            page_index=self._page_index,
+            exif_rotate=bool(Config().get("viewer", "image_exif_rotate", default=True)),
+        )
+        task.signals.finished.connect(self._on_full_resolution_ready)
+        QThreadPool.globalInstance().start(task)
+
+    def _on_full_resolution_ready(self, generation: int, result: object) -> None:
+        if generation != self._decode_generation or not isinstance(result, ImageDecodeResult):
+            return
+        self._decode_cancel = None
+        image = result.image
+        if image is None or image.isNull() or image.size() != self.view.image_size():
+            logger.debug("Keeping the preview of %s: full decode unusable (%s)", self.filepath, result.error)
+            self._full_requested = False  # the next zoom step tries again
+            return
+        self._decoder_used = result.decoder
+        self.view.replace_preview(image)
+        self._show_in_inspector(image)
 
     def _on_async_decode_finished(self, generation: int, result: object) -> None:
         if generation != self._decode_generation or not isinstance(result, ImageDecodeResult):
@@ -1089,18 +1194,21 @@ class ImagePanel(BaseViewerPanel):
         self.metadata = dict(result.metadata)
 
         pixmap = QPixmap.fromImage(result.image)
-        self.view.set_pixmap(pixmap, source_image=result.image)
+        self.view.set_pixmap(pixmap, source_image=result.image, full_size=result.full_size)
         self._is_loaded = True
 
-        self.inspector.set_image_data(
-            result.image,
-            self.metadata,
-            self.filepath,
-            width=result.image.width(),
-            height=result.image.height(),
-        )
+        self._show_in_inspector(result.image)
         self._update_page_controls()
-        self._update_info_label(pixmap.width(), pixmap.height())
+        self._refresh_info_label()
+        if self._preview_bounds() is None:
+            # The inspector or eyedropper was opened while this preview was decoding.
+            self._load_full_resolution()
+
+    def _show_in_inspector(self, image: QImage) -> None:
+        size = self.view.image_size()
+        self.inspector.set_image_data(
+            image, self.metadata, self.filepath, width=size.width(), height=size.height(),
+        )
 
     # ------------------------------------------------------------------
     # Multi-page TIFF / ICO navigation
@@ -1181,6 +1289,8 @@ class ImagePanel(BaseViewerPanel):
     def set_inspector_visible(self, visible: bool) -> None:
         visible = bool(visible)
         self.inspector.setVisible(visible)
+        if visible:
+            self._load_full_resolution()  # histogram and pixel colours need the real pixels
         if self.btn_inspector.isChecked() != visible:
             self.btn_inspector.blockSignals(True)
             self.btn_inspector.setChecked(visible)
@@ -1193,6 +1303,8 @@ class ImagePanel(BaseViewerPanel):
     def set_eyedropper_mode(self, enabled: bool) -> None:
         enabled = bool(enabled)
         self.view.set_eyedropper_mode(enabled)
+        if enabled:
+            self._load_full_resolution()
         if self.btn_eyedropper.isChecked() != enabled:
             self.btn_eyedropper.blockSignals(True)
             self.btn_eyedropper.setChecked(enabled)

@@ -14,13 +14,14 @@ import ctypes
 import ctypes.util
 from dataclasses import dataclass, field
 import logging
+import math
 import os
 import sys
 import threading
 from typing import Any, Callable, Optional
 
-from PySide6.QtCore import QObject, QRunnable, Signal
-from PySide6.QtGui import QImage, QImageReader, QTransform
+from PySide6.QtCore import QObject, QRunnable, QSize, Signal
+from PySide6.QtGui import QImage, QImageIOHandler, QImageReader, QTransform
 
 from atbcmder.core.image_metadata import extract_image_metadata
 
@@ -47,6 +48,7 @@ MULTI_PAGE_EXTENSIONS: frozenset[str] = frozenset({".tif", ".tiff", ".ico", ".ic
 # Files larger than this threshold (or CG_PREFERRED_EXTENSIONS) decode off the GUI thread.
 ASYNC_DECODE_THRESHOLD: int = 64 * 1024  # 64 KiB
 MAX_DECODE_PIXELS: int = 178_956_970  # Pillow decompression-bomb safety cap
+PREVIEW_MIN_PIXELS: int = 8_000_000  # Smaller images (< 32 MB decoded) always decode in full
 
 # CoreGraphics bitmap info flags:
 # kCGImageAlphaPremultipliedLast (1) | kCGBitmapByteOrder32Big (4 << 12)
@@ -394,6 +396,36 @@ class ImageDecodeResult:
     metadata: dict[str, Any] = field(default_factory=dict)
     decoder: str = "none"
     error: str = ""
+    # Size of the whole image when ``image`` is a reduced preview, else None.
+    full_size: Optional[QSize] = None
+
+
+def preview_size(full: QSize, bounds: QSize) -> Optional[QSize]:
+    """Return the reduced size that still fills *bounds*, or None to decode in full.
+
+    *bounds* is in physical pixels. The result also covers the image turned by 90°,
+    so rotating a fitted image never needs more pixels than the preview has.
+    """
+    w, h, bw, bh = full.width(), full.height(), bounds.width(), bounds.height()
+    if min(w, h, bw, bh) <= 0 or w * h < PREVIEW_MIN_PIXELS:
+        return None
+    ratio = max(min(bw / w, bh / h), min(bw / h, bh / w))
+    if ratio * ratio > 0.5:  # Too little saved to be worth a second decode on zoom.
+        return None
+    return QSize(math.ceil(w * ratio), math.ceil(h * ratio))
+
+
+def _request_preview(reader: QImageReader, bounds: QSize, exif_rotate: bool) -> Optional[QSize]:
+    """Make *reader* decode a preview for *bounds*; return the upright full size if it will."""
+    full = reader.size()
+    reduced = preview_size(full, bounds)
+    if reduced is None:
+        return None
+    reader.setScaledSize(reduced)
+    quarter_turn = QImageIOHandler.Transformation.TransformationRotate90
+    if exif_rotate and reader.transformation() & quarter_turn:
+        return full.transposed()
+    return full
 
 
 def decode_image_page(
@@ -402,8 +434,13 @@ def decode_image_page(
     *,
     exif_rotate: bool = True,
     cancel_check: Callable[[], bool] | None = None,
+    preview_bounds: Optional[QSize] = None,
 ) -> ImageDecodeResult:
-    """Decode *filepath* at *page_index* using QImageReader → CoreGraphics → Pillow."""
+    """Decode *filepath* at *page_index* using QImageReader → CoreGraphics → Pillow.
+
+    With *preview_bounds* (physical pixels), a large single-page image that Qt can read
+    is decoded only as big as needed to fill those bounds; ``full_size`` is then set.
+    """
     if cancel_check and cancel_check():
         return ImageDecodeResult(filepath=filepath, page_index=page_index, error="cancelled")
 
@@ -411,6 +448,7 @@ def decode_image_page(
     image: Optional[QImage] = None
     page_count = 1
     decoder = "none"
+    full_size: Optional[QSize] = None
 
     # 1. Primary Qt decoder (unless format is known to require CoreGraphics)
     if ext not in CG_PREFERRED_EXTENSIONS:
@@ -426,10 +464,14 @@ def decode_image_page(
                     image = img
                     decoder = "qt"
         else:
+            requested = None
+            if preview_bounds is not None and page_count == 1:
+                requested = _request_preview(reader, preview_bounds, exif_rotate)
             img = reader.read()
             if not img.isNull():
                 image = img
                 decoder = "qt"
+                full_size = requested
 
     if cancel_check and cancel_check():
         return ImageDecodeResult(filepath=filepath, page_index=page_index, error="cancelled")
@@ -473,7 +515,8 @@ def decode_image_page(
             error="decode_failed",
         )
 
-    metadata = extract_image_metadata(filepath, width=image.width(), height=image.height())
+    shown_size = full_size or image.size()
+    metadata = extract_image_metadata(filepath, width=shown_size.width(), height=shown_size.height())
 
     # Apply EXIF orientation for non-Qt decoders when requested
     if exif_rotate and decoder != "qt":
@@ -493,6 +536,7 @@ def decode_image_page(
         metadata=metadata,
         decoder=decoder,
         error="",
+        full_size=full_size,
     )
 
 
@@ -513,6 +557,7 @@ class ImageDecodeRunnable(QRunnable):
         *,
         page_index: int = 0,
         exif_rotate: bool = True,
+        preview_bounds: Optional[QSize] = None,
     ) -> None:
         super().__init__()
         self.setAutoDelete(True)
@@ -522,6 +567,7 @@ class ImageDecodeRunnable(QRunnable):
         self._cancel = cancel_event
         self._page_index = page_index
         self._exif_rotate = exif_rotate
+        self._preview_bounds = preview_bounds
 
     def run(self) -> None:
         if self._cancel.is_set():
@@ -531,6 +577,7 @@ class ImageDecodeRunnable(QRunnable):
             self._page_index,
             exif_rotate=self._exif_rotate,
             cancel_check=self._cancel.is_set,
+            preview_bounds=self._preview_bounds,
         )
         if self._cancel.is_set():
             return

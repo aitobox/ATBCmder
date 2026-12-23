@@ -21,7 +21,7 @@ from ..core.operation_log import LogCategory, LogStatus, write_log
 from .rich_tooltip import attach_rich_tooltip
 from .tooltip_registry import TooltipData, get_tooltip_data
 from .main_window_support import _safe_delete_later
-from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.theme_metrics import font_px, space
 
 
 class _MacToolbarTitlebarDoubleClickFilter(QObject):
@@ -177,11 +177,10 @@ class ToolbarMixin:
 
         metrics = self._toolbar_metrics()
         self.main_toolbar.setIconSize(QSize(metrics.icon_size, metrics.icon_size))
+        theme = ThemeManager.instance().get_theme()
         show_captions = self._cfg.get("toolbar", "show_captions", default=False)
         self.main_toolbar.setMinimumHeight(metrics.height)
         self.main_toolbar.setMaximumHeight(16777215)
-        if ThemeManager.instance().get_theme() == "stylish" and self.main_toolbar.layout():
-            self.main_toolbar.layout().setContentsMargins(0, 0, 0, 0)
 
         if show_captions:
             self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
@@ -197,14 +196,19 @@ class ToolbarMixin:
         else:
             self.main_toolbar.setStyleSheet("")
 
-        if not metrics.custom and ThemeManager.instance().get_theme() == "stylish":
-            # Preserve hit areas without widening buttons with text captions.
-            button_padding = "5px 4px" if show_captions else "5px 6px"
-            self.main_toolbar.setStyleSheet(
-                self.main_toolbar.styleSheet()
-                + f"QToolBar {{ padding: 0px; }} QToolButton {{ padding: {button_padding}; }}"
-            )
-            self.main_toolbar.layout().setContentsMargins(0, 0, 0, 0)
+        if theme == "stylish":
+            toolbar_qss = "QToolBar { padding: 0px; }"
+            if not metrics.custom:
+                # Preserve hit areas without widening buttons with text captions.
+                button_padding = "5px 4px" if show_captions else "5px 6px"
+                toolbar_qss += f" QToolButton {{ padding: {button_padding}; }}"
+            self.main_toolbar.setStyleSheet(self.main_toolbar.styleSheet() + toolbar_qss)
+            if self.main_toolbar.layout():
+                self.main_toolbar.layout().setContentsMargins(0, 0, 0, 0)
+            self.main_toolbar.setContentsMargins(0, 0, space("md"), 0)
+        else:
+            # Fusion's default toolbar layout provides 4 px right margin; add 4 px to total 8 px.
+            self.main_toolbar.setContentsMargins(0, 0, space("xs"), 0)
 
         self._position_toolbar_right_widgets()
         self._sync_status_watch()

@@ -233,6 +233,90 @@ def test_license_badge_decoration_is_painted_in_other_themes(qapp, qtbot, monkey
     qtbot.waitUntil(lambda: fill() == hover)
 
 
+@pytest.mark.parametrize("theme,custom_size", [
+    ("stylish", False),
+    ("stylish", True),
+    ("classic", False),
+])
+def test_license_badge_has_right_margin_when_toolbar_not_overflowing(
+    qapp, qtbot, monkeypatch, tmp_path, theme, custom_size
+):
+    """When maximized / non-overflowing, the Pro badge keeps a trailing right margin."""
+    from atbcmder.core.config import Config
+    from atbcmder.core.license_service import reset_license_service
+    from atbcmder.core.session_manager import SessionManager
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.core.theme_metrics import space
+    from atbcmder.ui.main_window import MainWindow
+
+    cfg = Config()
+    orig_theme = ThemeManager.instance().get_theme()
+    orig_custom = cfg.get("toolbar", "custom_size_set", default=False)
+    orig_icon = cfg.get("toolbar", "icon_size", default=28)
+    orig_bar = cfg.get("toolbar", "bar_size", default=42)
+
+    monkeypatch.setattr(SessionManager, "SESSION_FILE", tmp_path / "session.xml")
+    monkeypatch.setenv("ATB_LICENSE_MOCK", "LICENSED")
+    reset_license_service()
+
+    try:
+        cfg.set("toolbar", "custom_size_set", custom_size)
+        if custom_size:
+            cfg.set("toolbar", "icon_size", 24)
+            cfg.set("toolbar", "bar_size", 40)
+        ThemeManager.instance().apply(theme)
+
+        win = MainWindow()
+        qtbot.addWidget(win)
+        win.resize(1920, 800)
+        win.show()
+        qtbot.waitUntil(win._license_badge.isVisible)
+        for _ in range(5):
+            qapp.processEvents()
+        win._toolbar_overflow.update()
+        qapp.processEvents()
+
+        tb = win.main_toolbar
+        badge = win._license_badge
+        assert badge.isVisible()
+        assert not win._toolbar_overflow.overflow_button.isVisible()
+        right_gap = tb.width() - (badge.x() + badge.width())
+        assert right_gap == space("md")
+        if theme == "stylish" and not custom_size:
+            assert tb.height() == 50
+
+        # Switching themes must not accumulate extra margins.
+        if theme == "stylish" and not custom_size:
+            ThemeManager.instance().apply("classic")
+            qapp.processEvents()
+            win._toolbar_overflow.update()
+            qapp.processEvents()
+            assert tb.width() - (badge.x() + badge.width()) == space("md")
+
+            ThemeManager.instance().apply("stylish")
+            qapp.processEvents()
+            win._toolbar_overflow.update()
+            qapp.processEvents()
+            assert tb.width() - (badge.x() + badge.width()) == space("md")
+            assert tb.height() == 50
+
+            # Switching from default to custom size at runtime keeps the 8 px gap.
+            cfg.set("toolbar", "custom_size_set", True)
+            cfg.set("toolbar", "icon_size", 24)
+            cfg.set("toolbar", "bar_size", 40)
+            win.apply_toolbar_appearance()
+            qapp.processEvents()
+            win._toolbar_overflow.update()
+            qapp.processEvents()
+            assert tb.width() - (badge.x() + badge.width()) == space("md")
+    finally:
+        cfg.set("toolbar", "custom_size_set", orig_custom)
+        cfg.set("toolbar", "icon_size", orig_icon)
+        cfg.set("toolbar", "bar_size", orig_bar)
+        ThemeManager.instance().apply(orig_theme)
+        reset_license_service()
+
+
 def test_main_window_toolbar_badge_position_and_click(qapp, monkeypatch):
     from atbcmder.ui.main_window import MainWindow
     from atbcmder.core.license_service import reset_license_service

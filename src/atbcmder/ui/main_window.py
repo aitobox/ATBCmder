@@ -3582,8 +3582,10 @@ class MainWindow(
         self._cleanup_temp_paths("_audio_vfs_temps")
 
         try:
-            from atbcmder.vfs.vfs_manager import VFSManager
-            VFSManager.get_instance().clear_cache()
+            vfs_mod = sys.modules.get("atbcmder.vfs.vfs_manager")
+            vfs_mgr = getattr(getattr(vfs_mod, "VFSManager", None), "_instance", None)
+            if vfs_mgr is not None:
+                vfs_mgr.clear_cache()
         except Exception as e:  # Process is exiting; the cache dies with it.
             logger.debug(f"Failed to clear VFS cache on exit: {e}")
 
@@ -3624,6 +3626,10 @@ class MainWindow(
         app = QApplication.instance()
         if app is not None:
             safe_disconnect(app.focusChanged, self._on_focus_changed)
+            safe_disconnect(app.applicationStateChanged, self._on_app_state_changed)
+            if getattr(self, "_edit_focus_connected", False):
+                safe_disconnect(app.focusChanged, self._update_edit_menu_state)
+                self._edit_focus_connected = False
 
         if hasattr(self, 'hotkey_worker') and self.hotkey_worker:
             self.hotkey_worker.stop()
@@ -3647,8 +3653,10 @@ class MainWindow(
 
         # Stop AtbSysBridge and system tools
         try:
-            from atbcmder.core.atbsys.bridge import AtbSysBridge
-            AtbSysBridge.instance().stop_all()
+            bridge_mod = sys.modules.get("atbcmder.core.atbsys.bridge")
+            bridge = getattr(getattr(bridge_mod, "AtbSysBridge", None), "_instance", None)
+            if bridge is not None:
+                bridge.stop_all()
         except Exception as e:  # Process is exiting; bridge workers die with it.
             logger.debug("Failed to stop AtbSysBridge on exit: %s", e)
 

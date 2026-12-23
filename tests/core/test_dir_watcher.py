@@ -269,3 +269,63 @@ def test_refused_watch_logs_once_without_keeping_the_path(tmp_path: Path, monkey
     assert watcher.addPath(str(second)) is False
     assert watcher.directories() == []
     assert len([r for r in caplog.records if "Could not watch" in r.getMessage()]) == 1
+
+
+@macos_only("FSEvents stream teardown is macOS-specific")
+def test_blocking_fsevents_invalidate_does_not_stall_remove_or_stop(tmp_path: Path, monkeypatch) -> None:
+    """removePaths and stop_shared_loop must not block while FSEventStreamInvalidate is stuck."""
+    import threading
+
+    real_fsevents = dir_watcher.FSEvents
+    invalidate_started = threading.Event()
+    release_invalidate = threading.Event()
+    released = threading.Event()
+
+    class _SlowInvalidateFSEvents:
+        def __getattr__(self, name: str):
+            return getattr(real_fsevents, name)
+
+        def FSEventStreamInvalidate(self, ref) -> None:
+            invalidate_started.set()
+            release_invalidate.wait(timeout=5.0)
+            real_fsevents.FSEventStreamInvalidate(ref)
+
+        def FSEventStreamRelease(self, ref) -> None:
+            real_fsevents.FSEventStreamRelease(ref)
+            released.set()
+
+    dir_watcher.stop_shared_loop()
+    monkeypatch.setattr(dir_watcher, "FSEvents", _SlowInvalidateFSEvents())
+    watcher = DirWatcher()
+    try:
+        assert watcher.addPath(str(tmp_path))
+
+        t0 = time.perf_counter()
+        assert watcher.removePaths([str(tmp_path)]) == []
+        assert time.perf_counter() - t0 < 0.2
+        assert invalidate_started.wait(timeout=2.0)
+
+        t1 = time.perf_counter()
+        dir_watcher.stop_shared_loop()
+        assert time.perf_counter() - t1 < 0.5
+    finally:
+        release_invalidate.set()
+        assert released.wait(timeout=5.0)
+        monkeypatch.setattr(dir_watcher, "FSEvents", real_fsevents)
+        dir_watcher.stop_shared_loop()
+
+
+def test_shutdown_model_does_not_restart_watcher(qtbot, tmp_path: Path) -> None:
+    """Once shut down, app-state changes and watcher updates must not re-add watched paths."""
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+
+    model.shutdown()
+    assert model._watcher.directories() == []
+
+    model.set_app_active(False)
+    model.set_app_active(True)
+    model._update_watcher_path()
+    assert model._watcher.directories() == []
+

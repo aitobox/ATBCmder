@@ -252,6 +252,7 @@ class FileSystemModel(QAbstractTableModel):
         
         self._app_is_active = True
         self._is_active_panel = True
+        self._is_shut_down = False
         self._attr_poll_timer = QTimer(self)
         self._attr_poll_timer.timeout.connect(self._poll_attributes)
         self._last_attr_snapshot: dict[str, tuple[int, float]] = {}
@@ -569,6 +570,11 @@ class FileSystemModel(QAbstractTableModel):
 
     def _update_watcher_path(self) -> None:
         watched = set(self._watcher.directories())
+        if self._is_shut_down:
+            self._refresh_timer.stop()
+            if watched:
+                self._watcher.removePaths(list(watched))
+            return
         should_watch = (
             not self._flat_view
             and os.path.isdir(self._path)
@@ -595,6 +601,8 @@ class FileSystemModel(QAbstractTableModel):
                 self._watcher.removePaths(list(watched))
 
     def set_app_active(self, active: bool) -> None:
+        if self._is_shut_down:
+            return
         self._app_is_active = active
         cfg = Config()
         if cfg.get("auto_refresh", "watch_only_foreground"):
@@ -697,6 +705,7 @@ class FileSystemModel(QAbstractTableModel):
 
     def shutdown(self) -> None:
         """Cancel and wait for all background loaders to prevent QThread destroyed while running."""
+        self._is_shut_down = True
         self._nav_token += 1
         self.cancel_dir_size_jobs()
         try:

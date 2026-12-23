@@ -8,8 +8,11 @@ the same changes and starts in about 1 ms whatever the folder size.
 ``DirWatcher`` keeps the part of the ``QFileSystemWatcher`` API that
 ``FileSystemModel`` uses. Each watched directory gets its own stream, and all
 streams live on one shared daemon thread that runs a CFRunLoop. Only that
-thread touches a stream: the GUI thread hands it work as a run-loop block and
-waits for the result. A stream reports a change to the directory itself or to
+thread touches a live stream: the GUI thread waits for stream setup, while
+teardown stops and unschedules the stream immediately and hands
+``FSEventStreamInvalidate`` / ``FSEventStreamRelease`` to a dedicated daemon
+cleanup thread so a slow network volume ``close(fd)`` can never stall the GUI
+or process exit. A stream reports a change to the directory itself or to
 a direct child, as ``QFileSystemWatcher`` does, and the report reaches the GUI
 thread through a queued signal. ``childrenChanged`` also names the children that
 changed, so a listing can update just those entries; it names none (``None``)
@@ -25,6 +28,7 @@ import fcntl
 import importlib
 import logging
 import os
+import queue
 import sys
 import threading
 import unicodedata
@@ -108,8 +112,11 @@ class _Stream:
         self.root = _on_disk_path(path)
         self.loop = loop
         self.ref: Any = None  # the FSEventStreamRef while it runs; loop thread only
+        self.cancelled: bool = False
 
         def on_events(_ref: Any, _info: Any, _count: int, paths: Sequence[bytes], flags: Any, _ids: Any) -> None:
+            if self.cancelled or loop.stopped:
+                return
             touched, names = _changed_children(self.root, paths, flags)
             if touched:
                 relay.changed.emit(self, names)
@@ -122,22 +129,59 @@ class _RunLoop:
 
     def __init__(self) -> None:
         self.stopped = False
+        self._cf = CoreFoundation
+        self._fsevents = FSEvents
         self._cf_loop: Any = None
         self._running: set[_Stream] = set()  # loop thread only
+        self._cleanup_queue: queue.SimpleQueue[tuple[Any, _Stream] | None] = queue.SimpleQueue()
+        self._cleanup_thread = threading.Thread(
+            target=self._cleanup_worker, name="DirWatcherCleanup", daemon=True
+        )
+        self._cleanup_thread.start()
         started = threading.Event()
         self._thread = threading.Thread(target=self._run, args=(started,), name="DirWatcher", daemon=True)
         self._thread.start()
         started.wait()
 
     def _run(self, started: threading.Event) -> None:
-        self._cf_loop = CoreFoundation.CFRunLoopGetCurrent()
+        self._cf_loop = self._cf.CFRunLoopGetCurrent()
         # CFRunLoopRun returns at once while the loop has no source; this timer never fires.
-        keep_alive = CoreFoundation.CFRunLoopTimerCreate(
-            None, CoreFoundation.CFAbsoluteTimeGetCurrent() + 1e9, 0, 0, 0, lambda *_: None, None
+        keep_alive = self._cf.CFRunLoopTimerCreate(
+            None, self._cf.CFAbsoluteTimeGetCurrent() + 1e9, 0, 0, 0, lambda *_: None, None
         )
-        CoreFoundation.CFRunLoopAddTimer(self._cf_loop, keep_alive, CoreFoundation.kCFRunLoopDefaultMode)
+        self._cf.CFRunLoopAddTimer(self._cf_loop, keep_alive, self._cf.kCFRunLoopDefaultMode)
         started.set()
-        CoreFoundation.CFRunLoopRun()
+        self._cf.CFRunLoopRun()
+
+    def _cleanup_worker(self) -> None:
+        """Invalidate and release detached streams off the GUI and loop threads."""
+        while True:
+            item = self._cleanup_queue.get()
+            if item is None:
+                return
+            ref, _stream = item
+            if sys.is_finalizing():
+                return
+            try:
+                self._fsevents.FSEventStreamInvalidate(ref)
+                if not sys.is_finalizing():
+                    self._fsevents.FSEventStreamRelease(ref)
+            except Exception as exc:
+                if not sys.is_finalizing():
+                    logger.debug("FSEvents stream cleanup failed: %s", exc)
+
+    def _post(self, fn: Callable[[], object]) -> None:
+        """Schedule *fn* on the loop thread without waiting for it to run."""
+
+        def block() -> None:
+            try:
+                fn()
+            except Exception as exc:
+                if not sys.is_finalizing():
+                    logger.debug("DirWatcher run-loop task failed: %s", exc)
+
+        self._cf.CFRunLoopPerformBlock(self._cf_loop, self._cf.kCFRunLoopDefaultMode, block)
+        self._cf.CFRunLoopWakeUp(self._cf_loop)
 
     def _call[T](self, fn: Callable[[], T]) -> T:
         """Run *fn* on the loop thread and wait for its result."""
@@ -153,8 +197,8 @@ class _RunLoop:
             finally:
                 done.set()
 
-        CoreFoundation.CFRunLoopPerformBlock(self._cf_loop, CoreFoundation.kCFRunLoopDefaultMode, block)
-        CoreFoundation.CFRunLoopWakeUp(self._cf_loop)
+        self._cf.CFRunLoopPerformBlock(self._cf_loop, self._cf.kCFRunLoopDefaultMode, block)
+        self._cf.CFRunLoopWakeUp(self._cf_loop)
         done.wait()
         if error:
             raise error[0]
@@ -162,25 +206,33 @@ class _RunLoop:
 
     def start(self, stream: _Stream) -> bool:
         """Create and start *stream*'s FSEvents stream; False if FSEvents refused it."""
+        if self.stopped:
+            return False
 
         def create() -> bool:
-            ref = FSEvents.FSEventStreamCreate(
+            if self.stopped or stream.cancelled:
+                return False
+            ref = self._fsevents.FSEventStreamCreate(
                 None,
                 stream.callback,
                 None,
                 [stream.root],
-                FSEvents.kFSEventStreamEventIdSinceNow,
+                self._fsevents.kFSEventStreamEventIdSinceNow,
                 _LATENCY_S,
-                FSEvents.kFSEventStreamCreateFlagFileEvents
-                | FSEvents.kFSEventStreamCreateFlagNoDefer
-                | FSEvents.kFSEventStreamCreateFlagWatchRoot,
+                self._fsevents.kFSEventStreamCreateFlagFileEvents
+                | self._fsevents.kFSEventStreamCreateFlagNoDefer
+                | self._fsevents.kFSEventStreamCreateFlagWatchRoot,
             )
             if ref is None:
                 return False
-            FSEvents.FSEventStreamScheduleWithRunLoop(ref, self._cf_loop, CoreFoundation.kCFRunLoopDefaultMode)
-            if not FSEvents.FSEventStreamStart(ref):
-                FSEvents.FSEventStreamInvalidate(ref)
-                FSEvents.FSEventStreamRelease(ref)
+            self._fsevents.FSEventStreamScheduleWithRunLoop(
+                ref, self._cf_loop, self._cf.kCFRunLoopDefaultMode
+            )
+            if not self._fsevents.FSEventStreamStart(ref):
+                self._fsevents.FSEventStreamUnscheduleFromRunLoop(
+                    ref, self._cf_loop, self._cf.kCFRunLoopDefaultMode
+                )
+                self._cleanup_queue.put((ref, stream))
                 return False
             stream.ref = ref
             self._running.add(stream)
@@ -190,30 +242,45 @@ class _RunLoop:
 
     def stop_stream(self, stream: _Stream) -> None:
         """Stop and release *stream*; a no-op once it or this loop has stopped."""
+        stream.cancelled = True
         if not self.stopped:
-            self._call(lambda: self._release(stream))
+            self._post(lambda: self._detach(stream))
 
-    def _release(self, stream: _Stream) -> None:
+    def _detach(self, stream: _Stream, *, enqueue_cleanup: bool = True) -> None:
         if stream in self._running:
             self._running.remove(stream)
-            FSEvents.FSEventStreamStop(stream.ref)
-            FSEvents.FSEventStreamInvalidate(stream.ref)
-            FSEvents.FSEventStreamRelease(stream.ref)
+            ref = stream.ref
             stream.ref = None
+            if ref is not None:
+                self._fsevents.FSEventStreamStop(ref)
+                self._fsevents.FSEventStreamUnscheduleFromRunLoop(
+                    ref, self._cf_loop, self._cf.kCFRunLoopDefaultMode
+                )
+                if enqueue_cleanup:
+                    self._cleanup_queue.put((ref, stream))
 
     def stop(self) -> None:
-        """Release every running stream and end the thread."""
+        """Detach every running stream and end the run-loop thread without waiting on kernel close."""
         if self.stopped:
             return
         self.stopped = True
+        exiting = sys.is_finalizing()
+        done = threading.Event()
 
         def stop_all() -> None:
-            for stream in list(self._running):
-                self._release(stream)
-            CoreFoundation.CFRunLoopStop(self._cf_loop)
+            try:
+                for stream in list(self._running):
+                    stream.cancelled = True
+                    self._detach(stream, enqueue_cleanup=not exiting)
+                self._cf.CFRunLoopStop(self._cf_loop)
+            finally:
+                done.set()
 
-        self._call(stop_all)
-        self._thread.join(2)
+        self._cf.CFRunLoopPerformBlock(self._cf_loop, self._cf.kCFRunLoopDefaultMode, stop_all)
+        self._cf.CFRunLoopWakeUp(self._cf_loop)
+        done.wait(0.5)
+        self._thread.join(0.5)
+        self._cleanup_queue.put(None)
 
 
 _relay: _Relay | None = None

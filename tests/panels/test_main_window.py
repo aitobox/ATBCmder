@@ -191,3 +191,34 @@ def test_file_assoc_aliases_trigger_file_associations(main_win):
     with patch.object(main_win, "cmd_FileAssoc") as mock_cmd:
         main_win.cmd_OptionsFileAssociations()
         mock_cmd.assert_called_once()
+
+
+def test_close_disconnects_app_state_and_skips_unused_vfs_manager(main_win, monkeypatch):
+    from PySide6.QtCore import Qt, QCoreApplication
+    from PySide6.QtGui import QCloseEvent
+    from atbcmder.vfs import vfs_manager
+
+    # When no VFSManager singleton exists, closing must not instantiate one.
+    monkeypatch.setattr(vfs_manager.VFSManager, "_instance", None)
+    get_instance_mock = MagicMock(side_effect=AssertionError("VFSManager.get_instance() should not be called"))
+    monkeypatch.setattr(vfs_manager.VFSManager, "get_instance", get_instance_mock)
+
+    left_model = main_win.left_panel.current_model()
+    right_model = main_win.right_panel.current_model()
+    with patch.object(left_model, "set_app_active") as mock_left, \
+         patch.object(right_model, "set_app_active") as mock_right:
+        main_win.closeEvent(QCloseEvent())
+        get_instance_mock.assert_not_called()
+
+        QCoreApplication.instance().applicationStateChanged.emit(Qt.ApplicationState.ApplicationInactive)
+        mock_left.assert_not_called()
+        mock_right.assert_not_called()
+        assert left_model._watcher.directories() == []
+        assert right_model._watcher.directories() == []
+
+    # When a VFSManager singleton already exists, closing clears its cache.
+    existing_vm = MagicMock()
+    monkeypatch.setattr(vfs_manager.VFSManager, "_instance", existing_vm)
+    main_win.closeEvent(QCloseEvent())
+    existing_vm.clear_cache.assert_called_once()
+

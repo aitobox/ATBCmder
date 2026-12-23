@@ -1,7 +1,13 @@
-CurrentVersion: 3.8.0
+CurrentVersion: 3.9.0
 
 Release Note:
 ===========
+
+## 3.9.0 (2026-12-23)
+
+- Optimización de memoria en fotos, icono y arranque: Reducido de forma significativa el consumo de memoria al visualizar fotografías, cargar el icono de la aplicación y durante el inicio (#462)
+- Corrección de recorte en porcentajes de progreso y botones integrados: Ajustados los márgenes y la distribución de los diálogos para evitar que los porcentajes de la barra de progreso y botones en línea se recorten
+- Finalización de archivos comprimidos y estabilidad de prueba de memoria: Evitado que `ArchiveDialog.done` cancele o limpie workers ya completados y resuelto el bloqueo del diálogo de tutorial en `test_startup_memory`
 
 ## 3.8.0 (2026-12-22)
 

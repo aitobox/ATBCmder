@@ -1,7 +1,13 @@
-CurrentVersion: 3.8.0
+CurrentVersion: 3.9.0
 
 Release Note:
 ===========
+
+## 3.9.0 (2026-12-23)
+
+- Speicheroptimierung für Fotos, App-Icon & Startvorgang: Speicherbedarf beim Betrachten von Fotos, Laden des App-Icons und beim Anwendungsstart deutlich reduziert für einen schlankeren Laufzeit-Footprint (#462)
+- Fortschrittsanzeige & Inline-Schaltflächen in Dialogen ohne Abschneiden: Dialoglayouts und Abstände angepasst, damit Prozentangaben von Fortschrittsbalken sowie Inline-Schaltflächen auch bei schmaler Breite nicht abgeschnitten werden
+- Archiv-Abschluss & Startspeicher-Teststabilität: Verhindert, dass `ArchiveDialog.done` bereits abgeschlossene Worker abbricht oder leert, und Hänger des Tutorial-Dialogs in `test_startup_memory` behoben
 
 ## 3.8.0 (2026-12-22)
 

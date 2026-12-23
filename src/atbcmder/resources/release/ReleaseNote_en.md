@@ -1,7 +1,13 @@
-CurrentVersion: 3.8.0
+CurrentVersion: 3.9.0
 
 Release Note:
 ===========
+
+## 3.9.0 (2026-12-23)
+
+- Photo, App Icon & Startup Memory Optimization: Significantly reduced memory consumption during photo viewing, app icon loading, and application startup for a leaner runtime footprint (#462)
+- Dialog Progress Percentage & Inline Button Clipping Fixes: Adjusted dialog layouts and spacing so progress bar percentage labels and inline buttons never clip under tight widths or long text
+- Archive Completion & Startup Memory Test Stability: Prevented `ArchiveDialog.done` from cancelling or clearing already-completed workers, and resolved a tutorial dialog hang in `test_startup_memory`
 
 ## 3.8.0 (2026-12-22)
 

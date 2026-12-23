@@ -1,7 +1,13 @@
-CurrentVersion: 3.8.0
+CurrentVersion: 3.9.0
 
 Release Note:
 ===========
+
+## 3.9.0 (2026-12-23)
+
+- Optimisation mémoire des photos, de l'icône et du démarrage : Réduction notable de l'empreinte mémoire lors de l'affichage de photos, du chargement de l'icône d'application et du lancement (#462)
+- Correction du rognage des pourcentages et boutons en ligne : Ajustement des marges et de l'agencement des dialogues pour éviter toute troncature des pourcentages de barre de progression et des boutons intégrés
+- Finalisation d'archive et stabilité du test mémoire : Empêche `ArchiveDialog.done` d'annuler ou d'effacer des workers déjà terminés, et corrige le blocage du didacticiel dans `test_startup_memory`
 
 ## 3.8.0 (2026-12-22)
 

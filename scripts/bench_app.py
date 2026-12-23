@@ -10,7 +10,13 @@ Each sample is a fresh process that runs the real ``atbcmder.main.main()``
 * refresh     re-listing the large directory (F9)
 * watch_*     one file in the large directory created / modified / deleted by
               another program -> shown in the panel (watcher path)
-* memory      RSS at ready, after the large listing, and after leaving it
+* memory      RSS and physical footprint at ready, after the large listing, and
+              after leaving it
+
+``--memory`` measures memory only, with the window on screen: footprint once
+start-up has settled, at two window sizes, and with ``--photo`` open and closed.
+Window pixel buffers only exist on a real display, so the default offscreen mode
+cannot see them.
 
 Every sample also counts errors (wrong row count, unsorted result), so a fast
 number from work that never happened is reported as an error, not a win.
@@ -18,6 +24,7 @@ number from work that never happened is reported as an error, not a win.
 Usage (repo root):
     PYTHONPATH=src conda run -n ATBCmder python scripts/bench_app.py --runs 5
     PYTHONPATH=src conda run -n ATBCmder python scripts/bench_app.py --runs 5 --files 100000 --json out.json
+    PYTHONPATH=src conda run -n ATBCmder python scripts/bench_app.py --runs 5 --memory --photo big.jpg
 """
 from __future__ import annotations
 
@@ -26,12 +33,14 @@ import time
 _T0 = time.perf_counter()
 
 import argparse
+import ctypes
 import json
 import os
 import statistics
 import subprocess
 import sys
 import tempfile
+import traceback
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -42,6 +51,35 @@ def _rss_mb() -> float:
     """Current resident set size in MiB (macOS/Linux via ps; no extra deps)."""
     out = subprocess.check_output(["ps", "-o", "rss=", "-p", str(os.getpid())], text=True)
     return int(out.strip()) / 1024
+
+
+class _RUsageInfoV4(ctypes.Structure):
+    """``struct rusage_info_v4`` from <sys/resource.h>; only the named fields are read."""
+
+    _fields_ = [
+        ("ri_uuid", ctypes.c_uint8 * 16),
+        ("_before", ctypes.c_uint64 * 7),
+        ("ri_phys_footprint", ctypes.c_uint64),
+        ("_between", ctypes.c_uint64 * 20),
+        ("ri_lifetime_max_phys_footprint", ctypes.c_uint64),
+        ("_after", ctypes.c_uint64 * 6),
+    ]
+
+
+def _footprint_mb() -> tuple[float, float] | None:
+    """Current and peak physical footprint in MiB (Activity Monitor's "Memory"); None off macOS."""
+    if sys.platform != "darwin":
+        return None
+    info = _RUsageInfoV4()
+    if ctypes.CDLL("/usr/lib/libproc.dylib").proc_pid_rusage(os.getpid(), 4, ctypes.byref(info)):
+        return None
+    return info.ri_phys_footprint / 2**20, info.ri_lifetime_max_phys_footprint / 2**20
+
+
+def _record_footprint(result: dict, name: str) -> None:
+    footprint = _footprint_mb()
+    if footprint is not None:
+        result[f"footprint_{name}_mb"] = footprint[0]
 
 
 def make_dataset(n: int) -> Path:
@@ -217,13 +255,59 @@ def wait_idle(model, timeout: float = 10.0) -> bool:
 
 # ───────────────────────── child: one measured sample ─────────────────────────
 
-def child(large: Path, expected_rows: int) -> None:
+def measure_memory(app, win, photo: Path | None, result: dict, errors: list[str]) -> None:
+    """Record the footprint of the settled app, two window sizes, and one open photo."""
+    from PySide6.QtTest import QTest
+
+    activity = None
+    if sys.platform == "darwin":
+        # The window never takes focus, so App Nap would starve this process on a busy machine.
+        from Foundation import NSActivityUserInitiated, NSProcessInfo
+        activity = NSProcessInfo.processInfo().beginActivityWithOptions_reason_(
+            NSActivityUserInitiated, "memory benchmark")
+    QTest.qWait(6000)  # past the deferred start-up work
+    _record_footprint(result, "idle")
+    for label, width, height in (("small", 800, 600), ("wide", 1920, 1022)):
+        win.showNormal()
+        win.resize(width, height)
+        for _ in range(15):  # repaint until every buffer Qt wants has been allocated
+            win.centralWidget().update()
+            QTest.qWait(40)
+        QTest.qWait(2500)  # resizing leaves short-lived surfaces behind
+        _record_footprint(result, label)
+        result[f"window_{label}_mpx"] = win.width() * win.height() * win.devicePixelRatioF() ** 2 / 1e6
+    if photo is not None:
+        from atbcmder.ui.universal_viewer import UniversalViewerDialog
+        viewer = UniversalViewerDialog(str(photo), win)
+        win._show_viewer(viewer)
+        panel = viewer.stack.currentWidget()
+        deadline = time.perf_counter() + 20
+        while not panel.is_loaded and time.perf_counter() < deadline:
+            QTest.qWait(50)
+        if not panel.is_loaded:
+            errors.append("photo never loaded")
+        QTest.qWait(1000)
+        _record_footprint(result, "photo")
+        viewer.close()
+        QTest.qWait(3500)  # past the app's own reclaim after a viewer closes
+        _record_footprint(result, "photo_closed")
+    footprint = _footprint_mb()
+    if footprint is not None:
+        result["footprint_peak_mb"] = footprint[1]
+    if activity is not None:
+        NSProcessInfo.processInfo().endActivity_(activity)
+
+
+def child(large: Path, expected_rows: int, memory: bool = False, photo: Path | None = None) -> None:
     small = Path(tempfile.mkdtemp(prefix="atb-bench-small-"))
     for i in range(20):
         (small / f"f{i}.txt").write_text("x")
     os.environ["ATBCMDER_CONFIG_PATH"] = tempfile.mkdtemp(prefix="atb-bench-cfg-")
     os.environ["ATB_LICENSE_MOCK"] = "TRIAL_ACTIVE"
-    os.environ["QT_QPA_PLATFORM"] = "offscreen"
+    if memory:
+        os.environ["QT_MAC_DISABLE_FOREGROUND_APPLICATION_TRANSFORM"] = "1"  # leave the user's focus alone
+    else:
+        os.environ["QT_QPA_PLATFORM"] = "offscreen"
     sys.argv = ["atbcmder"]
 
     import atbcmder.main as app_main
@@ -272,6 +356,13 @@ def child(large: Path, expected_rows: int) -> None:
         result["startup_s"] = time.perf_counter() - _T0
         result["import_s"] = t_import - _T0
         result["rss_ready_mb"] = _rss_mb()
+        _record_footprint(result, "ready")
+        if memory:
+            measure_memory(app, win, photo, result, errors)
+            result["errors"] = len(errors)
+            if errors:
+                result["error_detail"] = "; ".join(errors)
+            return 0
 
         model, view = left.current_model(), left.current_view()
         _phase("open_large")
@@ -284,6 +375,7 @@ def child(large: Path, expected_rows: int) -> None:
         view.viewport().grab()
         result["paint_s"] = time.perf_counter() - t
         result["rss_large_mb"] = _rss_mb()
+        _record_footprint(result, "large")
 
         _phase("sort")
         from atbcmder.core.fs_entry import COL_IDX
@@ -318,6 +410,7 @@ def child(large: Path, expected_rows: int) -> None:
         for _ in range(20):
             app.processEvents()
         result["rss_after_leave_mb"] = _rss_mb()
+        _record_footprint(result, "after_leave")
         result["errors"] = len(errors)
         if errors:
             result["error_detail"] = "; ".join(errors)
@@ -327,7 +420,16 @@ def child(large: Path, expected_rows: int) -> None:
 
     def bench_exec(*_args: object) -> int:
         app = QApplication.instance()
-        QTimer.singleShot(0, lambda: (scenario(app), app.quit()))
+
+        def run_scenario() -> None:
+            try:
+                scenario(app)
+            except Exception:  # Qt would swallow it and leave the app running forever.
+                traceback.print_exc()
+                os._exit(1)
+            app.quit()
+
+        QTimer.singleShot(0, run_scenario)
         return original_exec()
 
     QApplication.exec = bench_exec  # main() calls app.exec(); run the scenario inside its loop
@@ -352,14 +454,21 @@ def main() -> int:
     ap.add_argument("--files", type=int, default=50_000)
     ap.add_argument("--json", type=Path, help="write all samples + summary here")
     ap.add_argument("--profile", type=Path, help="one profiled run (not for timing); report to this file")
+    ap.add_argument("--memory", action="store_true", help="measure memory only, with the window on screen")
+    ap.add_argument("--photo", type=Path, help="with --memory: also open this image in the viewer")
     ap.add_argument("--child", type=Path, help=argparse.SUPPRESS)
     ap.add_argument("--rows", type=int, help=argparse.SUPPRESS)
     args = ap.parse_args()
     if args.child:
-        child(args.child, args.rows)
+        child(args.child, args.rows, args.memory, args.photo)
         return 0
+    if args.photo and not (args.memory and args.photo.is_file()):
+        ap.error("--photo needs --memory and an existing image file")
 
-    large = make_dataset(args.files)
+    large = make_dataset(20 if args.memory else args.files)
+    child_args = ["--memory"] if args.memory else []
+    if args.photo:
+        child_args += ["--photo", str(args.photo.resolve())]
     rows = sum(1 for _ in os.scandir(large) if not _.name.startswith(".")) + 1  # + ".."
     samples = []
     env = dict(os.environ)
@@ -367,7 +476,7 @@ def main() -> int:
         env["BENCH_PROFILE"] = str(args.profile.resolve())
         args.runs = 1
     for i in range(args.runs):
-        out = subprocess.run([sys.executable, __file__, "--child", str(large), "--rows", str(rows)],
+        out = subprocess.run([sys.executable, __file__, "--child", str(large), "--rows", str(rows), *child_args],
                              capture_output=True, text=True, env=env, timeout=600)
         line = next((ln for ln in out.stdout.splitlines() if ln.startswith("BENCH ")), None)
         if line is None:

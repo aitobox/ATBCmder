@@ -1,7 +1,11 @@
-CurrentVersion: 4.0.0
+CurrentVersion: 4.0.1
 
 Release Note:
 ===========
+
+## 4.0.1 (2026-12-27)
+
+- Per-Tab Fixed Column Width Persistence & Header Drag Fix: Preserved and persisted manually adjusted fixed column widths per tab across sessions so custom layouts stay intact; fixed header drag-resize detection in the file table view for smoother, more reliable column resizing
 
 ## 4.0.0 (2026-12-23)
 

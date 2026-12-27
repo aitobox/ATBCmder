@@ -1,7 +1,11 @@
-CurrentVersion: 4.0.0
+CurrentVersion: 4.0.1
 
 Release Note:
 ===========
+
+## 4.0.1 (2026-12-27)
+
+- Persistance des largeurs fixes de colonnes par onglet et détection du glissement d'en-tête : Mémorisation par onglet des largeurs fixes de colonnes ajustées manuellement entre les sessions pour préserver vos dispositions ; correction de la détection du redimensionnement par glisser des en-têtes de colonnes dans la vue tableau
 
 ## 4.0.0 (2026-12-23)
 

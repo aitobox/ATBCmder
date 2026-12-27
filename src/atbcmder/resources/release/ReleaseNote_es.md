@@ -1,7 +1,11 @@
-CurrentVersion: 4.0.0
+CurrentVersion: 4.0.1
 
 Release Note:
 ===========
+
+## 4.0.1 (2026-12-27)
+
+- Persistencia de anchos fijos de columna por pestaña y detección de arrastre en cabeceras: Conservados entre sesiones los anchos fijos de columna ajustados manualmente en cada pestaña para mantener tu diseño personalizado; corregida la detección del arrastre en las cabeceras de la tabla de archivos para un redimensionado más fluido
 
 ## 4.0.0 (2026-12-23)
 

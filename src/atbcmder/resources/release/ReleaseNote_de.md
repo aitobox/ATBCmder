@@ -1,7 +1,11 @@
-CurrentVersion: 4.0.0
+CurrentVersion: 4.0.1
 
 Release Note:
 ===========
+
+## 4.0.1 (2026-12-27)
+
+- Tab-bezogene Speicherung fester Spaltenbreiten & Header-Drag-Fix: Manuell angepasste feste Spaltenbreiten werden nun pro Tab sitzungsübergreifend gespeichert, sodass benutzerdefinierte Layouts erhalten bleiben; zudem wurde die Drag-Erkennung beim Ziehen von Spaltenköpfen in der Dateiansicht korrigiert
 
 ## 4.0.0 (2026-12-23)
 

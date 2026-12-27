@@ -4,6 +4,16 @@ import pytest
 from atbcmder.core.fs_model import FileSystemModel
 
 
+def _wait_loaded(qtbot, model: FileSystemModel, expected_path: str | None = None) -> None:
+    qtbot.waitUntil(
+        lambda: (
+            (expected_path is None or model.current_path == expected_path)
+            and not model.is_loading
+        ),
+        timeout=5000,
+    )
+
+
 def test_path_navigation_clears_selection(qtbot, tmp_path):
     dir_a = tmp_path / "dir_a"
     dir_b = tmp_path / "dir_b"
@@ -17,7 +27,7 @@ def test_path_navigation_clears_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(dir_a))
-    qtbot.waitUntil(lambda: len(model.entries) >= 2 and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(dir_a))
 
     # Select all files in dir_a
     model.select_all()
@@ -25,7 +35,7 @@ def test_path_navigation_clears_selection(qtbot, tmp_path):
 
     # Navigate to dir_b
     model.navigate_to(str(dir_b))
-    qtbot.waitUntil(lambda: model.current_path == str(dir_b) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(dir_b))
 
     # In dir_b, selection must be completely empty, even though file1.txt exists in both dirs
     assert len(model._selected) == 0
@@ -45,14 +55,7 @@ def test_history_back_does_not_restore_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(dir_a), push_history=True)
-    qtbot.waitUntil(
-        lambda: (
-            model.current_path == str(dir_a)
-            and (model._loader is None or not model._loader.isRunning())
-            and any(e.name == "file1.txt" for e in model.entries)
-        ),
-        timeout=5000,
-    )
+    _wait_loaded(qtbot, model, str(dir_a))
 
     # Select file1.txt in dir_a
     file1_idx = [i for i, e in enumerate(model.entries) if e.name == "file1.txt"][0]
@@ -61,12 +64,12 @@ def test_history_back_does_not_restore_selection(qtbot, tmp_path):
 
     # Navigate to dir_b
     model.navigate_to(str(dir_b), push_history=True)
-    qtbot.waitUntil(lambda: model.current_path == str(dir_b) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(dir_b))
     assert len(model._selected) == 0
 
     # Go back to dir_a via history_back
     assert model.history_back()
-    qtbot.waitUntil(lambda: model.current_path == str(dir_a) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(dir_a))
 
     # Returning to dir_a must have zero selected items (no restored history selection)
     assert len(model._selected) == 0
@@ -74,7 +77,7 @@ def test_history_back_does_not_restore_selection(qtbot, tmp_path):
 
     # Forward to dir_b should also have zero selected items
     assert model.history_forward()
-    qtbot.waitUntil(lambda: model.current_path == str(dir_b) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(dir_b))
     assert len(model._selected) == 0
     model.shutdown()
 
@@ -90,14 +93,7 @@ def test_history_back_preserves_cursor_focus(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(root_dir), push_history=True)
-    qtbot.waitUntil(
-        lambda: (
-            model.current_path == str(root_dir)
-            and (model._loader is None or not model._loader.isRunning())
-            and any(e.name == "sub2" for e in model.entries)
-        ),
-        timeout=5000,
-    )
+    _wait_loaded(qtbot, model, str(root_dir))
 
     # Focus on sub2
     sub2_idx = [i for i, e in enumerate(model.entries) if e.name == "sub2"][0]
@@ -110,12 +106,12 @@ def test_history_back_preserves_cursor_focus(qtbot, tmp_path):
 
     # Enter sub1
     model.navigate_to(str(sub_1), push_history=True)
-    qtbot.waitUntil(lambda: model.current_path == str(sub_1) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(sub_1))
     assert len(model._selected) == 0
 
     # Go back to root_dir
     assert model.history_back()
-    qtbot.waitUntil(lambda: model.current_path == str(root_dir) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(root_dir))
 
     # Cursor must be preserved on sub2, but selection must be empty
     assert model.active_entry_name() == "sub2"
@@ -131,7 +127,7 @@ def test_same_directory_refresh_preserves_selection(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(test_dir))
-    qtbot.waitUntil(lambda: len(model.entries) >= 2 and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(test_dir))
 
     # Select item1.txt
     item1_idx = [i for i, e in enumerate(model.entries) if e.name == "item1.txt"][0]
@@ -140,7 +136,7 @@ def test_same_directory_refresh_preserves_selection(qtbot, tmp_path):
 
     # Trigger manual refresh on the same directory
     model.refresh()
-    qtbot.waitUntil(lambda: model._loader is None or not model._loader.isRunning(), timeout=5000)
+    _wait_loaded(qtbot, model)
 
     # Selection must be preserved across in-directory refresh
     selected_names = [e.name for e in model.selected_entries()]
@@ -161,14 +157,7 @@ def test_manual_save_and_restore_selection_independent(qtbot, tmp_path):
 
     model = FileSystemModel()
     model.navigate_to(str(dir_a), push_history=True)
-    qtbot.waitUntil(
-        lambda: (
-            model.current_path == str(dir_a)
-            and (model._loader is None or not model._loader.isRunning())
-            and any(e.name == "doc1.txt" for e in model.entries)
-        ),
-        timeout=5000,
-    )
+    _wait_loaded(qtbot, model, str(dir_a))
 
     # Select doc1.txt and manually save selection
     doc1_idx = [i for i, e in enumerate(model.entries) if e.name == "doc1.txt"][0]
@@ -178,12 +167,12 @@ def test_manual_save_and_restore_selection_independent(qtbot, tmp_path):
 
     # Navigate to dir_b
     model.navigate_to(str(dir_b), push_history=True)
-    qtbot.waitUntil(lambda: model.current_path == str(dir_b) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(dir_b))
     assert len(model._selected) == 0
 
     # History back to dir_a
     assert model.history_back()
-    qtbot.waitUntil(lambda: model.current_path == str(dir_a) and (model._loader is None or not model._loader.isRunning()), timeout=5000)
+    _wait_loaded(qtbot, model, str(dir_a))
     # Default is no selection
     assert len(model._selected) == 0
 

@@ -7,8 +7,11 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
+
+const mntNoWait = 2 // MNT_NOWAIT from <sys/mount.h>
 
 // macOS collectors read system tools through c.probe; the parsers they feed
 // live in metrics.go so their tests run on every platform.
@@ -97,7 +100,55 @@ func (c *collector) memoryInfo(ctx context.Context) MemoryInfo {
 	return result
 }
 
+func cInt8ToString(buf []int8) string {
+	out := make([]byte, 0, len(buf))
+	for _, b := range buf {
+		if b == 0 {
+			break
+		}
+		out = append(out, byte(b))
+	}
+	return string(out)
+}
+
+func collectNativeDisksDarwin(ctx context.Context) ([]DiskInfo, bool) {
+	if ctx.Err() != nil {
+		return nil, false
+	}
+	n, err := syscall.Getfsstat(nil, mntNoWait)
+	if err != nil || n <= 0 {
+		return nil, false
+	}
+	buf := make([]syscall.Statfs_t, n+4)
+	n, err = syscall.Getfsstat(buf, mntNoWait)
+	if err != nil || n <= 0 {
+		return nil, false
+	}
+	entries := make([]diskEntry, 0, n)
+	for _, st := range buf[:n] {
+		if st.Bsize == 0 || st.Blocks == 0 || st.Bavail > st.Blocks {
+			continue
+		}
+		mount := cInt8ToString(st.Mntonname[:])
+		entries = append(entries, diskEntry{
+			mount:          mount,
+			totalBytes:     float64(st.Blocks) * float64(st.Bsize),
+			availableBytes: float64(st.Bavail) * float64(st.Bsize),
+		})
+	}
+	disks := buildDarwinDiskInfo(entries)
+	if len(disks) == 0 {
+		return nil, false
+	}
+	return disks, true
+}
+
 func (c *collector) diskInfo(ctx context.Context) []DiskInfo {
+	if !c.customRunner {
+		if disks, ok := collectNativeDisksDarwin(ctx); ok {
+			return disks
+		}
+	}
 	out, err := c.probe(ctx, "/bin/df", "-k")
 	if err != nil {
 		return make([]DiskInfo, 0)

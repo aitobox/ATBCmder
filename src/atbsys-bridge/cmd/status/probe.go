@@ -70,6 +70,7 @@ type processTracker struct {
 
 type collector struct {
 	run             probeRunner
+	customRunner    bool
 	nativeProcesses func(context.Context) ([]ProcessInfo, float64, bool)
 	// preferNative skips the ps probe where the native reader needs no subprocess (Linux /proc).
 	preferNative bool
@@ -87,8 +88,9 @@ type collector struct {
 
 func newCollector(run probeRunner) *collector {
 	c := &collector{
-		run:      run,
-		previous: make(map[string]networkSample),
+		run:          run,
+		customRunner: run != nil,
+		previous:     make(map[string]networkSample),
 		procs: processTracker{
 			samples:   make(map[int]rawProcSample),
 			cachedCPU: make(map[int]float64),

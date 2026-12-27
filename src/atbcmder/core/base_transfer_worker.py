@@ -43,8 +43,13 @@ class BaseTransferWorker(QThread):
 
     def cancel(self) -> None:
         """Cancel the operation immediately."""
-        self._cancelled = True
-        self.wake_for_conflict("cancel")
+        self._mutex.lock()
+        try:
+            self._resolution = "cancel"
+            self._cancelled = True
+            self._wait_cond.wakeAll()
+        finally:
+            self._mutex.unlock()
         self._pause_mutex.lock()
         try:
             self._pause_cond.wakeAll()

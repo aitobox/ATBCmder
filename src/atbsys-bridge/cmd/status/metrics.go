@@ -189,32 +189,20 @@ func vmStatValue(line string) (int64, bool) {
 
 func parseVmStatValue(line string) int64 { value, _ := vmStatValue(line); return value }
 
-// parseDiskInfo preserves the actual Available column. APFS Data Used alone
-// excludes sibling volumes and must never be subtracted from container capacity.
-func parseDiskInfo(out []byte) []DiskInfo {
+type diskEntry struct {
+	mount          string
+	totalBytes     float64
+	availableBytes float64
+}
+
+func buildDarwinDiskInfo(entries []diskEntry) []DiskInfo {
 	disks := make([]DiskInfo, 0)
-	type entry struct {
-		blocks, available int64
-		mount             string
-	}
-	entries := make([]entry, 0)
-	var data *entry
-	for _, line := range strings.Split(string(out), "\n") {
-		fields := strings.Fields(line)
-		if len(fields) < 9 {
-			continue
-		}
-		blocks, err1 := strconv.ParseInt(fields[1], 10, 64)
-		available, err2 := strconv.ParseInt(fields[3], 10, 64)
-		if err1 != nil || err2 != nil || blocks <= 0 || available < 0 || available > blocks {
-			continue
-		}
-		current := entry{blocks: blocks, available: available, mount: strings.Join(fields[8:], " ")}
-		if current.mount == "/System/Volumes/Data" {
-			copy := current
+	var data *diskEntry
+	for i := range entries {
+		if entries[i].mount == "/System/Volumes/Data" {
+			copy := entries[i]
 			data = &copy
 		}
-		entries = append(entries, current)
 	}
 	for _, current := range entries {
 		mount := current.mount
@@ -230,11 +218,38 @@ func parseDiskInfo(out []byte) []DiskInfo {
 		} else {
 			continue
 		}
-		disks = append(disks, DiskInfo{Mount: mount,
-			UsedGB:  roundGB(float64(current.blocks-current.available) * 1024),
-			TotalGB: roundGB(float64(current.blocks) * 1024), FreeGB: roundGB(float64(current.available) * 1024), FreeKind: "available"})
+		disks = append(disks, DiskInfo{
+			Mount:    mount,
+			UsedGB:   roundGB(current.totalBytes - current.availableBytes),
+			TotalGB:  roundGB(current.totalBytes),
+			FreeGB:   roundGB(current.availableBytes),
+			FreeKind: "available",
+		})
 	}
 	return disks
+}
+
+// parseDiskInfo preserves the actual Available column. APFS Data Used alone
+// excludes sibling volumes and must never be subtracted from container capacity.
+func parseDiskInfo(out []byte) []DiskInfo {
+	entries := make([]diskEntry, 0)
+	for _, line := range strings.Split(string(out), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) < 9 {
+			continue
+		}
+		blocks, err1 := strconv.ParseInt(fields[1], 10, 64)
+		available, err2 := strconv.ParseInt(fields[3], 10, 64)
+		if err1 != nil || err2 != nil || blocks <= 0 || available < 0 || available > blocks {
+			continue
+		}
+		entries = append(entries, diskEntry{
+			mount:          strings.Join(fields[8:], " "),
+			totalBytes:     float64(blocks) * 1024,
+			availableBytes: float64(available) * 1024,
+		})
+	}
+	return buildDarwinDiskInfo(entries)
 }
 
 // Link rows may omit Address entirely (utun, lo0). Locate counter columns from

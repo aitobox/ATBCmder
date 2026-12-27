@@ -170,6 +170,25 @@ class TestCancellation:
         assert blocker.args == [False, "Cancelled"]
         assert worker.done == []
 
+    def test_cancel_sets_resolution_before_exposing_cancelled_under_mutex(self) -> None:
+        worker = _Worker(["a"])
+        canceller = threading.Thread(target=worker.cancel)
+        worker._mutex.lock()
+        try:
+            worker._resolution = None
+            canceller.start()
+            time.sleep(0.02)
+            # cancel() must wait for _mutex so _cancelled is never visible while _resolution is None.
+            assert worker._cancelled is False
+            while worker._resolution is None and not worker._cancelled:
+                worker._wait_cond.wait(worker._mutex, 500)
+            assert worker._resolution == "cancel"
+            assert worker._cancelled is True
+        finally:
+            worker._mutex.unlock()
+        canceller.join(timeout=1.0)
+        assert not canceller.is_alive()
+
 
 class TestConflictPrompt:
     def test_resolution_reaches_the_waiting_worker(self, qtbot) -> None:

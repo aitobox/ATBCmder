@@ -103,3 +103,29 @@ func TestAuditBatteryConditionCacheKeepsLivePercentage(t *testing.T) {
 		t.Fatalf("slow condition cached incorrectly: first=%+v second=%+v probes=%d", first, second, conditionCalls)
 	}
 }
+
+func TestCollectNativeDisksDarwin(t *testing.T) {
+	disks, ok := collectNativeDisksDarwin(context.Background())
+	if !ok {
+		t.Fatal("collectNativeDisksDarwin returned ok=false")
+	}
+	var root *DiskInfo
+	for i := range disks {
+		if disks[i].Mount == "/" {
+			root = &disks[i]
+			break
+		}
+	}
+	if root == nil {
+		t.Fatalf("root mount missing from native disks: %+v", disks)
+	}
+	if root.TotalGB <= 0 || root.FreeGB < 0 || root.UsedGB < 0 || root.FreeKind != "available" {
+		t.Fatalf("unexpected root disk info: %+v", *root)
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if _, ok := collectNativeDisksDarwin(ctx); ok {
+		t.Fatal("expected ok=false for pre-cancelled context")
+	}
+}

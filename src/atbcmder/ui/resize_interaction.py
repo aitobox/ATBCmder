@@ -1,7 +1,7 @@
 """Reliable resize cursors and hit targets for top-level windows and headers."""
 from __future__ import annotations
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QTimer
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QCursor, QMouseEvent, QPainter, QPalette
 from PySide6.QtWidgets import QApplication, QHeaderView, QMainWindow, QWidget
 
@@ -58,6 +58,7 @@ class HeaderResizeCursorController(QObject):
     """
 
     HIT_RADIUS = 8
+    drag_finished = Signal()
 
     def __init__(self, header: QHeaderView) -> None:
         super().__init__(header)
@@ -68,6 +69,10 @@ class HeaderResizeCursorController(QObject):
         self._drag_origin_x = 0
         self._drag_origin_size = 0
         self._viewport.installEventFilter(self)
+
+    @property
+    def is_dragging(self) -> bool:
+        return self._drag_section >= 0
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         viewport = getattr(self, "_viewport", None)
@@ -92,6 +97,7 @@ class HeaderResizeCursorController(QObject):
             if event.button() == Qt.MouseButton.LeftButton and self._drag_section >= 0:
                 self._drag_section = -1
                 self._update_cursor(event.position().toPoint())
+                self.drag_finished.emit()
                 return True
         elif etype == QEvent.Type.MouseButtonDblClick and isinstance(event, QMouseEvent):
             # Swallow double clicks on a boundary so they never sort/move.

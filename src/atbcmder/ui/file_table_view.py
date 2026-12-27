@@ -161,6 +161,8 @@ class FileTableView(QTableView):
     quick_search_triggered = Signal(str)
     active_item_changed = Signal(str)
     configure_columns_requested = Signal()
+    fixed_widths_about_to_persist = Signal(dict)
+    fixed_widths_persisted = Signal(dict)
 
     def _open_column_configuration(self) -> None:
         """Open Preferences directly on the File Views column configuration page."""
@@ -218,6 +220,7 @@ class FileTableView(QTableView):
         self._header_mouse_pressed = False
         self._simulating_user_drag = False
         self._moving_sections = False
+        self._tab_column_widths: dict[str, int] = {}
         # Columns hidden only because the panel is too narrow (#450). They are
         # never written to config and return as soon as there is room again.
         self._auto_hidden: set[int] = set()
@@ -248,6 +251,7 @@ class FileTableView(QTableView):
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         header.setMouseTracking(True)
         self._header_resize_cursor = HeaderResizeCursorController(header)
+        self._header_resize_cursor.drag_finished.connect(self._on_header_drag_finished)
         header.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         header.customContextMenuRequested.connect(self._on_header_context_menu)
         
@@ -894,18 +898,94 @@ class FileTableView(QTableView):
         """Columns currently hidden only because the panel is narrow."""
         return set(self._auto_hidden)
 
+    def tab_column_widths(self) -> dict[str, int]:
+        """Return a copy of this tab's custom fixed column widths."""
+        return dict(self._tab_column_widths)
+
+    def set_tab_column_widths(self, widths: dict[str, int] | None) -> None:
+        """Store validated positive integer column widths for this tab."""
+        cleaned: dict[str, int] = {}
+        if isinstance(widths, dict):
+            for col_name, width in widths.items():
+                if (
+                    isinstance(col_name, str)
+                    and col_name
+                    and isinstance(width, (int, float))
+                    and not isinstance(width, bool)
+                    and int(width) > 0
+                ):
+                    cleaned[col_name] = int(width)
+        self._tab_column_widths = cleaned
+
+    def freeze_fixed_widths(self, fallback_side_widths: dict[str, int] | None = None) -> None:
+        """Snapshot the current fixed widths into this tab if it has none yet."""
+        if self._tab_column_widths:
+            return
+        if fallback_side_widths is None:
+            key = "column_widths_left" if self._side == "left" else "column_widths_right"
+            base = self._cfg.get("view", key, default={}) or {}
+        else:
+            base = fallback_side_widths
+        snapshot: dict[str, int] = {}
+        if isinstance(base, dict):
+            for col_name, width in base.items():
+                if (
+                    isinstance(col_name, str)
+                    and col_name
+                    and isinstance(width, (int, float))
+                    and not isinstance(width, bool)
+                    and int(width) > 0
+                ):
+                    snapshot[col_name] = int(width)
+        model = self.model()
+        col_count = model.columnCount() if model is not None else 0
+        for col in range(col_count):
+            if self.isColumnHidden(col):
+                continue
+            col_name = self._col_name_for(col)
+            if not col_name or col_name in snapshot:
+                continue
+            if col == COL_IDX.get("modified", 3):
+                snapshot[col_name] = max(self._FALLBACK_WIDTHS[col], self._date_column_width())
+            elif col in self._FALLBACK_WIDTHS:
+                snapshot[col_name] = self._FALLBACK_WIDTHS[col]
+        self._tab_column_widths = snapshot
+
+    def flush_pending_widths(self) -> None:
+        """Persist any pending debounced column width changes immediately."""
+        if hasattr(self, "_persist_timer") and self._persist_timer.isActive():
+            self._persist_timer.stop()
+        if getattr(self, "_width_dirty", False):
+            self._persist_widths()
+
+    def _on_header_drag_finished(self) -> None:
+        QTimer.singleShot(0, self._check_and_show_selection_tooltip)
+        if getattr(self, "_width_dirty", False):
+            self.flush_pending_widths()
+
     def _restore_fixed_widths(self):
-        """Restore manually-set column widths from config, falling back to defaults."""
+        """Restore per-tab fixed column widths, falling back to side defaults then built-ins."""
         key = "column_widths_left" if self._side == "left" else "column_widths_right"
         saved = self._cfg.get("view", key, default={}) or {}
+        tab_saved = self._tab_column_widths
         self._auto_fitting = True
         try:
+            if self._auto_hidden:
+                self._apply_auto_hidden(set())
             for col in range(self.model().columnCount()):
                 if self.isColumnHidden(col):
                     continue
                 col_name = self._col_name_for(col)
                 target_w: int | None = None
-                if col_name and col_name in saved and saved[col_name] > 0:
+                if col_name and col_name in tab_saved and tab_saved[col_name] > 0:
+                    target_w = int(tab_saved[col_name])
+                elif (
+                    col_name
+                    and col_name in saved
+                    and isinstance(saved[col_name], (int, float))
+                    and not isinstance(saved[col_name], bool)
+                    and int(saved[col_name]) > 0
+                ):
                     target_w = int(saved[col_name])
                 elif col == COL_IDX.get("modified", 3):
                     target_w = max(self._FALLBACK_WIDTHS[col], self._date_column_width())
@@ -917,10 +997,13 @@ class FileTableView(QTableView):
             self._auto_fitting = False
 
     def _on_section_resized(self, logical: int, old: int, new: int) -> None:
+        controller = getattr(self, "_header_resize_cursor", None)
+        is_header_dragging = bool(controller is not None and controller.is_dragging)
         if (
             self._init_done
             and new != old
             and not self._header_mouse_pressed
+            and not is_header_dragging
             and not self._auto_fitting
             and logical == COL_IDX.get("name", 0)
         ):
@@ -948,9 +1031,13 @@ class FileTableView(QTableView):
                     break
             if logical == last_logical:
                 return
-        # Only treat as a user drag if the mouse was actually pressed on the header
-        # or if explicitly flagged during testing.
-        is_user_drag = getattr(self, "_header_mouse_pressed", False) or getattr(self, "_simulating_user_drag", False)
+        # Only treat as a user drag if the mouse was actually pressed on the header,
+        # the resize cursor controller owns the active drag, or explicitly flagged in tests.
+        is_user_drag = (
+            getattr(self, "_header_mouse_pressed", False)
+            or is_header_dragging
+            or getattr(self, "_simulating_user_drag", False)
+        )
         if not is_user_drag:
             return
         self._user_resized_cols = True
@@ -969,22 +1056,27 @@ class FileTableView(QTableView):
             return
         self._width_dirty = False
         key = "column_widths_left" if self._side == "left" else "column_widths_right"
-        widths = self._cfg.get("view", key, default={}) or {}
+        prev_side = dict(self._cfg.get("view", key, default={}) or {})
+        self.fixed_widths_about_to_persist.emit(prev_side)
+        tab_widths = dict(self._tab_column_widths)
+        side_widths = dict(prev_side)
         for col in range(self.model().columnCount()):
             if self.isColumnHidden(col):
                 continue
             col_name = self._col_name_for(col)
             if col_name:
-                widths[col_name] = self.columnWidth(col)
-        self._cfg.set("view", key, widths)
+                w = self.columnWidth(col)
+                if w > 0:
+                    tab_widths[col_name] = w
+                    side_widths[col_name] = w
+        self._tab_column_widths = tab_widths
+        self._cfg.set("view", key, side_widths)
         self._cfg.save()
+        self.fixed_widths_persisted.emit(dict(tab_widths))
 
     def closeEvent(self, event) -> None:
         self._header_mouse_pressed = False
-        if hasattr(self, "_persist_timer") and self._persist_timer.isActive():
-            self._persist_timer.stop()
-        if getattr(self, "_width_dirty", False):
-            self._persist_widths()
+        self.flush_pending_widths()
         super().closeEvent(event)
 
     @staticmethod

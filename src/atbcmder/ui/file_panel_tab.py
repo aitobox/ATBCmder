@@ -505,11 +505,13 @@ class FilePanelTab(QWidget):
             tree_mode=tree_mode,
             lock_mode=self._lock_mode,
             base_path=self.base_path,
+            column_widths=self.table_view.tab_column_widths(),
         )
 
     def restore_tab_state(self, state: TabState, load_path: bool = True) -> None:
         self._restoring_state = True
         try:
+            self.table_view.set_tab_column_widths(getattr(state, "column_widths", None))
             lock_mode = getattr(state, "lock_mode", LOCK_NORMAL) or LOCK_NORMAL
             self._lock_mode = lock_mode
             self.base_path = (getattr(state, "base_path", "") or state.path) if lock_mode != LOCK_NORMAL else ""

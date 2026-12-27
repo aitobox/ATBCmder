@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 import os
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 import xml.etree.ElementTree as ET
@@ -29,6 +29,7 @@ class TabState:
     tree_mode: str = "none"
     lock_mode: str = "normal"
     base_path: str = ""
+    column_widths: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass
@@ -87,6 +88,24 @@ class SessionManager:
                 if tab.lock_mode != "normal":
                     ET.SubElement(tab_elem, "lock_mode").text = tab.lock_mode
                     ET.SubElement(tab_elem, "base_path").text = tab.base_path
+                valid_widths = {
+                    col_name: int(width)
+                    for col_name, width in tab.column_widths.items()
+                    if isinstance(col_name, str)
+                    and col_name
+                    and isinstance(width, (int, float))
+                    and not isinstance(width, bool)
+                    and int(width) > 0
+                }
+                if valid_widths:
+                    widths_elem = ET.SubElement(tab_elem, "column_widths")
+                    for col_name, width in valid_widths.items():
+                        ET.SubElement(
+                            widths_elem,
+                            "col",
+                            name=col_name,
+                            width=str(width),
+                        )
 
         ET.indent(root, space="  ")
         temp_path: str | None = None
@@ -173,8 +192,22 @@ class SessionManager:
                             base_path = path
                     else:
                         base_path = ""
+                    column_widths: dict[str, int] = {}
+                    widths_elem = tab_elem.find("column_widths")
+                    if widths_elem is not None:
+                        for col_elem in widths_elem.findall("col"):
+                            col_name = (col_elem.get("name") or "").strip()
+                            raw_width = col_elem.get("width")
+                            if not col_name or raw_width is None:
+                                continue
+                            try:
+                                width = int(raw_width)
+                            except ValueError:
+                                continue
+                            if width > 0:
+                                column_widths[col_name] = width
                     tabs.append(TabState(path, view_mode, sort_col, sort_order, flat_view, tree_mode,
-                                         lock_mode, base_path))
+                                         lock_mode, base_path, column_widths=column_widths))
 
                 if not tabs:
                     tabs.append(TabState(real_home(), "normal", 0, "asc"))

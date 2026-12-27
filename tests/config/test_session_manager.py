@@ -204,3 +204,93 @@ def test_flat_view_and_tree_mode_serialization(tmp_path: Path) -> None:
     assert loaded.left.tabs[0].tree_mode == "split"
     assert loaded.right.tabs[0].flat_view is False
     assert loaded.right.tabs[0].tree_mode == "tree_only"
+
+
+def test_tab_column_widths_round_trip(tmp_path: Path) -> None:
+    test_file = tmp_path / "col_widths_session.xml"
+    SessionManager.SESSION_FILE = test_file
+
+    state = SessionState(
+        window_x=10,
+        window_y=20,
+        window_width=800,
+        window_height=600,
+        maximized=False,
+        splitter_ratio=0.5,
+        left=PanelState(
+            tabs=[
+                TabState("/tmp", "normal", 0, "asc", column_widths={"name": 345, "size": 110}),
+                TabState("/var", "normal", 0, "asc", column_widths={}),
+            ],
+            active_tab=0,
+        ),
+        right=PanelState(
+            tabs=[TabState("/tmp", "normal", 0, "asc", column_widths={"modified": 180})],
+            active_tab=0,
+        ),
+    )
+    SessionManager.save(state)
+
+    loaded = SessionManager.load()
+    assert loaded is not None
+    assert loaded.left.tabs[0].column_widths == {"name": 345, "size": 110}
+    assert loaded.left.tabs[1].column_widths == {}
+    assert loaded.right.tabs[0].column_widths == {"modified": 180}
+
+    xml_text = test_file.read_text(encoding="utf-8")
+    assert xml_text.count("<column_widths>") == 2
+
+
+def test_tab_column_widths_backward_compat_and_invalid_entries(tmp_path: Path) -> None:
+    test_file = tmp_path / "legacy_and_bad_widths.xml"
+    SessionManager.SESSION_FILE = test_file
+
+    test_file.write_text(
+        """<?xml version='1.0' encoding='utf-8'?>
+<SESSION app_version="4.0.0">
+  <window>
+    <width>1200</width>
+    <height>800</height>
+    <maximized>false</maximized>
+    <splitter_ratio>0.5</splitter_ratio>
+  </window>
+  <left active_tab="0">
+    <tab>
+      <path>/tmp</path>
+      <view_mode>normal</view_mode>
+      <sort_col>0</sort_col>
+      <sort_order>asc</sort_order>
+    </tab>
+    <tab>
+      <path>/tmp</path>
+      <view_mode>normal</view_mode>
+      <sort_col>0</sort_col>
+      <sort_order>asc</sort_order>
+      <column_widths>
+        <col name="name" width="280"/>
+        <col name="" width="100"/>
+        <col name="ext" width="0"/>
+        <col name="size" width="-50"/>
+        <col name="modified" width="abc"/>
+        <col name="owner"/>
+      </column_widths>
+    </tab>
+  </left>
+  <right active_tab="0">
+    <tab>
+      <path>/tmp</path>
+      <view_mode>normal</view_mode>
+      <sort_col>0</sort_col>
+      <sort_order>asc</sort_order>
+    </tab>
+  </right>
+</SESSION>
+""",
+        encoding="utf-8",
+    )
+
+    loaded = SessionManager.load()
+    assert loaded is not None
+    assert loaded.left.tabs[0].column_widths == {}
+    assert loaded.left.tabs[1].column_widths == {"name": 280}
+    assert loaded.right.tabs[0].column_widths == {}

@@ -66,6 +66,32 @@ def test_header_drag_in_outer_hit_zone_resizes_instead_of_moving(qapp) -> None:
     table.close()
 
 
+def test_header_drag_emits_drag_finished_and_tracks_is_dragging(qapp) -> None:
+    from PySide6.QtTest import QTest
+
+    table, header, controller = _make_movable_table()
+    viewport = header.viewport()
+    finished: list[bool] = []
+    controller.drag_finished.connect(lambda: finished.append(controller.is_dragging))
+
+    assert controller.is_dragging is False
+    boundary = header.sectionViewportPosition(0) + header.sectionSize(0)
+    start = QPoint(boundary, 5)
+
+    QTest.mousePress(viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, start)
+    assert controller.is_dragging is True
+
+    QTest.mouseMove(viewport, start + QPoint(25, 0))
+    assert controller.is_dragging is True
+
+    QTest.mouseRelease(
+        viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, start + QPoint(25, 0)
+    )
+    assert controller.is_dragging is False
+    assert finished == [False]
+    table.close()
+
+
 def test_header_drag_clamps_to_minimum_and_ignores_stretched_last(qapp) -> None:
     from PySide6.QtTest import QTest
 

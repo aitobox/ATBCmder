@@ -1653,6 +1653,38 @@ class FilePanel(QWidget):
             tab.open_in_new_tab_requested.connect(self.add_tab)
         if hasattr(tab, "eject_volume_requested"):
             tab.eject_volume_requested.connect(self._on_eject_volume_requested)
+        table_view = getattr(tab, "table_view", None)
+        if table_view is not None:
+            table_view.fixed_widths_about_to_persist.connect(
+                lambda prev_side, t=tab: self._on_tab_widths_about_to_persist(t, prev_side)
+            )
+            table_view.fixed_widths_persisted.connect(
+                lambda _widths: self._on_tab_widths_persisted()
+            )
+
+    def flush_pending_column_widths(self) -> None:
+        """Flush pending debounced column width saves across all tabs in this panel."""
+        for tab in self.tabs:
+            table_view = getattr(tab, "table_view", None)
+            if table_view is not None and hasattr(table_view, "flush_pending_widths"):
+                table_view.flush_pending_widths()
+
+    def _on_tab_widths_about_to_persist(
+        self, source_tab: FilePanelTab, prev_side: dict[str, int]
+    ) -> None:
+        """Freeze uncustomized sibling tabs before overwriting the side default widths."""
+        for other in self.tabs:
+            if other is source_tab:
+                continue
+            table_view = getattr(other, "table_view", None)
+            if table_view is not None and hasattr(table_view, "freeze_fixed_widths"):
+                table_view.freeze_fixed_widths(prev_side)
+
+    def _on_tab_widths_persisted(self) -> None:
+        """Schedule a debounced session save after a tab's fixed widths are persisted."""
+        win = self.window()
+        if hasattr(win, "schedule_session_save"):
+            win.schedule_session_save()
 
     def _on_eject_volume_requested(self, path: str) -> None:
         win = self.window()
@@ -1843,6 +1875,7 @@ class FilePanel(QWidget):
             self.tab_widget.setCurrentIndex(active)
 
     def _on_tab_changed(self, index: int) -> None:
+        self.flush_pending_column_widths()
         self._path_submit_token += 1
         self._pending_path_submit_tab = None
         tab = self.current_tab()

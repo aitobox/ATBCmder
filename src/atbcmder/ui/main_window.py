@@ -538,6 +538,10 @@ class MainWindow(
         self._is_restoring_from_tray: bool = False
         self._tray_menu_active: bool = False
         self._last_hotkey_time: float = 0.0
+        self._session_save_timer = QTimer(self)
+        self._session_save_timer.setSingleShot(True)
+        self._session_save_timer.setInterval(500)
+        self._session_save_timer.timeout.connect(self._save_session_now)
         # Register live re-translation: when language changes at runtime,
         # re-apply tr() to every widget tree under this window.
         self._i18n_unsub = i18n.on_language_changed(lambda _lang: retranslate_all())
@@ -648,6 +652,20 @@ class MainWindow(
             else:
                 right_path = _path_val
         return left_path, right_path
+
+    def schedule_session_save(self) -> None:
+        """Debounce background session persistence (e.g. after per-tab width changes)."""
+        timer = getattr(self, "_session_save_timer", None)
+        if timer is not None:
+            timer.start()
+
+    def _save_session_now(self) -> None:
+        if not (hasattr(self, "left_panel") and hasattr(self, "right_panel")):
+            return
+        try:
+            SessionManager.save(self._collect_session_state())
+        except Exception as e:
+            logger.warning("Failed to save session state: %s", e)
 
     def _restore_session(self) -> None:
         """Restore tabs, window geometry and the panel ratio from the saved session."""
@@ -3611,6 +3629,13 @@ class MainWindow(
             ratio = self.middle_toolbar_bar.get_ratio()
             self._cfg.set("window", "panel_ratio", ratio)
             self._cfg.set("window", "splitter_ratio", ratio)
+
+        session_timer = getattr(self, "_session_save_timer", None)
+        if session_timer is not None and session_timer.isActive():
+            session_timer.stop()
+        for panel in (self.left_panel, self.right_panel):
+            if hasattr(panel, "flush_pending_column_widths"):
+                panel.flush_pending_column_widths()
 
         self._cfg.save()
         try:

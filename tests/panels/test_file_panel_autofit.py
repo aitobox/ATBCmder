@@ -224,3 +224,174 @@ def test_auto_fit_single_folder_directory(qtbot, tmp_path):
     # Ensure it is sufficiently wide and not dragged down to <100px by '..'
     assert view.columnWidth(name_col) >= 200
     model.shutdown()
+
+
+def test_real_mouse_drag_persists_widths_in_fixed_mode(qtbot, tmp_path):
+    """Real viewport mouse drag on header boundary persists tab and side widths immediately on release."""
+    from PySide6.QtCore import QPoint
+    from PySide6.QtTest import QTest
+    from atbcmder.core.session_manager import TabState
+
+    model = _make_model_with_files(qtbot, tmp_path, ["a.txt", "bb.txt"])
+    view = FileTableView(model, side="left")
+    view.resize(1200, 300)
+    qtbot.addWidget(view)
+    Config().set("view", "auto_fit_mode", "fixed")
+    Config().set("view", "column_widths_left", {"name": 220})
+    view._apply_column_widths()
+    view.show()
+    qtbot.waitExposed(view)
+
+    header = view.horizontalHeader()
+    viewport = header.viewport()
+    old_w = header.sectionSize(0)
+    assert old_w == 220
+    boundary = header.sectionViewportPosition(0) + old_w
+    start = QPoint(boundary, 5)
+    end = start + QPoint(65, 0)
+
+    QTest.mousePress(viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, start)
+    QTest.mouseMove(viewport, end)
+    QTest.mouseRelease(viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, end)
+
+    expected = old_w + 65
+    assert view.columnWidth(0) == expected
+    assert view.tab_column_widths().get("name") == expected
+    assert Config().get("view", "column_widths_left", default={}).get("name") == expected
+    assert not view._persist_timer.isActive()
+
+    # Restoring a fresh view from TabState recovers the exact dragged width.
+    restored_model = _make_model_with_files(qtbot, tmp_path, ["a.txt"])
+    restored_view = FileTableView(restored_model, side="left")
+    qtbot.addWidget(restored_view)
+    saved_state = TabState(str(tmp_path), "normal", 0, "asc", column_widths=view.tab_column_widths())
+    restored_view.set_tab_column_widths(saved_state.column_widths)
+    restored_view._apply_column_widths()
+    assert restored_view.columnWidth(0) == expected
+
+    model.shutdown()
+    restored_model.shutdown()
+
+
+def test_real_mouse_drag_in_average_mode_sets_user_flag_without_persisting(qtbot, tmp_path):
+    """Real mouse drag in average mode flags local override without changing mode or saved widths."""
+    from PySide6.QtCore import QPoint
+    from PySide6.QtTest import QTest
+
+    Config().set("view", "auto_fit_mode", "average")
+    Config().set("view", "column_widths_left", {"name": 210})
+    model = _make_model_with_files(qtbot, tmp_path, ["a.txt", "bb.txt"])
+    view = FileTableView(model, side="left")
+    view.resize(1200, 300)
+    qtbot.addWidget(view)
+    view._apply_column_widths()
+    view.show()
+    qtbot.waitExposed(view)
+
+    header = view.horizontalHeader()
+    viewport = header.viewport()
+    old_w = header.sectionSize(0)
+    boundary = header.sectionViewportPosition(0) + old_w
+    start = QPoint(boundary, 5)
+    end = start + QPoint(55, 0)
+
+    QTest.mousePress(viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, start)
+    QTest.mouseMove(viewport, end)
+    QTest.mouseRelease(viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, end)
+
+    assert view.columnWidth(0) == old_w + 55
+    assert view._user_resized_cols is True
+    assert Config().get("view", "auto_fit_mode") == "average"
+    assert Config().get("view", "column_widths_left", default={}).get("name") == 210
+    assert view.tab_column_widths() == {}
+
+    model.shutdown()
+
+
+def test_per_tab_fixed_width_isolation_new_tab_inheritance_and_restore(qtbot, tmp_path):
+    """Dragging one tab isolates already-open siblings, updates default for new tabs, and survives session restore."""
+    from PySide6.QtCore import QPoint
+    from PySide6.QtTest import QTest
+    from atbcmder.ui.file_panel import FilePanel
+
+    dir1 = tmp_path / "d1"
+    dir2 = tmp_path / "d2"
+    dir3 = tmp_path / "d3"
+    for d in (dir1, dir2, dir3):
+        d.mkdir()
+        (d / "sample.txt").touch()
+
+    Config().set("view", "auto_fit_mode", "fixed")
+    Config().set("view", "column_widths_left", {"name": 240})
+
+    panel = FilePanel(str(dir1), side="left")
+    panel.resize(1200, 400)
+    qtbot.addWidget(panel)
+    tab1 = panel.tabs[0]
+    qtbot.waitUntil(lambda: tab1.model.rowCount() >= 1, timeout=2000)
+
+    panel.add_tab(str(dir2))
+    tab2 = panel.tabs[1]
+    qtbot.waitUntil(lambda: tab2.model.rowCount() >= 1, timeout=2000)
+
+    panel.tab_widget.setCurrentIndex(0)
+    panel.show()
+    qtbot.waitExposed(panel)
+    assert tab1.table_view.columnWidth(0) == 240
+    assert tab2.table_view.columnWidth(0) == 240
+
+    # Real mouse drag on Tab 1's name column border: 240 -> 330
+    header = tab1.table_view.horizontalHeader()
+    viewport = header.viewport()
+    boundary = header.sectionViewportPosition(0) + header.sectionSize(0)
+    start = QPoint(boundary, 5)
+    end = start + QPoint(90, 0)
+
+    QTest.mousePress(viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, start)
+    QTest.mouseMove(viewport, end)
+    QTest.mouseRelease(viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, end)
+
+    assert tab1.table_view.columnWidth(0) == 330
+    assert Config().get("view", "column_widths_left", default={}).get("name") == 330
+
+    # Already-open Tab 2 keeps its frozen width (240)
+    panel.tab_widget.setCurrentIndex(1)
+    assert tab2.table_view.columnWidth(0) == 240
+
+    # Switching back to Tab 1 restores 330
+    panel.tab_widget.setCurrentIndex(0)
+    assert tab1.table_view.columnWidth(0) == 330
+
+    # Newly created Tab 3 inherits the updated side default (330).
+    # Note: open_new_near_current inserts Tab 3 right after active Tab 1 (index 1).
+    panel.add_tab(str(dir3))
+    tab3 = panel.current_tab()
+    assert tab3 is not tab1 and tab3 is not tab2
+    qtbot.waitUntil(lambda: tab3.model.rowCount() >= 1, timeout=2000)
+    assert tab3.table_view.columnWidth(0) == 330
+
+    # Session collect & restore into a brand new FilePanel preserves distinct widths
+    panel_state = panel.collect_state()
+    idx_tab1 = panel.tabs.index(tab1)
+    idx_tab2 = panel.tabs.index(tab2)
+    idx_tab3 = panel.tabs.index(tab3)
+    assert panel_state.tabs[idx_tab1].column_widths.get("name") == 330
+    assert panel_state.tabs[idx_tab2].column_widths.get("name") == 240
+    assert panel_state.tabs[idx_tab3].column_widths == {}
+
+    # Change side default to prove restored tabs use their own TabState widths
+    Config().set("view", "column_widths_left", {"name": 180})
+    restored_panel = FilePanel(str(dir1), side="left")
+    restored_panel.resize(1200, 400)
+    qtbot.addWidget(restored_panel)
+    restored_panel.restore_state(panel_state)
+    restored_panel.tab_widget.setCurrentIndex(idx_tab1)
+    assert restored_panel.tabs[idx_tab1].table_view.columnWidth(0) == 330
+    restored_panel.tab_widget.setCurrentIndex(idx_tab2)
+    assert restored_panel.tabs[idx_tab2].table_view.columnWidth(0) == 240
+    restored_panel.tab_widget.setCurrentIndex(idx_tab3)
+    assert restored_panel.tabs[idx_tab3].table_view.columnWidth(0) == 180
+
+    for p in (panel, restored_panel):
+        for tab in p.tabs:
+            tab.model.shutdown()

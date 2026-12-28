@@ -76,3 +76,22 @@ def test_confirmer_exception_denies(qtbot) -> None:
     worker.start()
     qtbot.waitUntil(lambda: bool(results), timeout=2000)
     assert results == [False]
+
+
+def test_ask_user_to_run_command_uses_active_modal_as_default_parent(qtbot, monkeypatch) -> None:
+    from PySide6.QtWidgets import QApplication, QDialog, QMessageBox
+    from atbcmder.scripting.script_runner import ask_user_to_run_command
+
+    modal = QDialog()
+    qtbot.addWidget(modal)
+    seen: list[object] = []
+
+    def _fake_warning(parent, *_a, **_kw):
+        seen.append(parent)
+        return QMessageBox.StandardButton.No
+
+    monkeypatch.setattr(QApplication, "activeModalWidget", staticmethod(lambda: modal))
+    monkeypatch.setattr(QMessageBox, "warning", _fake_warning)
+
+    assert ask_user_to_run_command("echo hi") is False
+    assert seen == [modal]

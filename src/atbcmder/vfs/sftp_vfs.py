@@ -101,7 +101,7 @@ def get_ui_host_key_callback() -> HostKeyCallback:
                             "Do you want to connect and trust this host?\n"
                             "The key will be saved to ~/.ssh/known_hosts."
                         ).format(host=hostname, key_type=key_type, fp=fingerprint)
-                        parent = QApplication.activeWindow()
+                        parent = QApplication.activeModalWidget() or QApplication.activeWindow()
                         ret = QMessageBox.question(
                             parent,
                             tr("Unknown SSH Host Key"),

@@ -113,3 +113,89 @@ def test_get_text_sheet_returns_entered_text(qtbot, monkeypatch):
     qtbot.addWidget(parent)
     monkeypatch.setattr(QInputDialog, "exec", lambda self: (self.setTextValue("New Folder"), QDialog.DialogCode.Accepted)[1])
     assert get_text_sheet(parent, "Create Directory", "Enter folder name:") == ("New Folder", True)
+
+
+def test_present_as_sheet_skipped_when_parent_is_modal_dialog(qtbot, monkeypatch):
+    from atbcmder.ui.dialogs import FileOpProgressDialog
+
+    monkeypatch.setattr(qmessagebox_patch.sys, "platform", "darwin")
+    main_win = QWidget()
+    qtbot.addWidget(main_win)
+    progress = FileOpProgressDialog("Move Progress", main_win)
+    qtbot.addWidget(progress)
+
+    dlg = QDialog(progress)
+    qtbot.addWidget(dlg)
+    assert present_as_sheet(dlg) is False
+    assert dlg.windowType() != Qt.WindowType.Sheet
+    assert dlg.windowModality() != Qt.WindowModality.WindowModal
+
+
+def test_present_as_sheet_skipped_when_another_modal_dialog_is_active(qtbot, monkeypatch):
+    from PySide6.QtWidgets import QApplication
+
+    monkeypatch.setattr(qmessagebox_patch.sys, "platform", "darwin")
+    main_win = QWidget()
+    qtbot.addWidget(main_win)
+    other_modal = QDialog(main_win)
+    qtbot.addWidget(other_modal)
+    monkeypatch.setattr(QApplication, "activeModalWidget", staticmethod(lambda: other_modal))
+
+    dlg = QDialog(main_win)
+    qtbot.addWidget(dlg)
+    assert present_as_sheet(dlg) is False
+    assert dlg.windowType() != Qt.WindowType.Sheet
+    assert dlg.windowModality() != Qt.WindowModality.WindowModal
+
+
+def test_present_as_sheet_skipped_when_parent_is_sheet_or_has_visible_sheet(qtbot, monkeypatch):
+    monkeypatch.setattr(qmessagebox_patch.sys, "platform", "darwin")
+    main_win = QWidget()
+    qtbot.addWidget(main_win)
+
+    existing_sheet = QDialog(main_win)
+    qtbot.addWidget(existing_sheet)
+    assert present_as_sheet(existing_sheet) is True
+    existing_sheet.show()
+    try:
+        # Parent already has a visible sheet child
+        sibling = QDialog(main_win)
+        qtbot.addWidget(sibling)
+        assert present_as_sheet(sibling) is False
+        assert sibling.windowType() != Qt.WindowType.Sheet
+        assert sibling.windowModality() != Qt.WindowModality.WindowModal
+
+        # Parent itself is a sheet
+        nested = QDialog(existing_sheet)
+        qtbot.addWidget(nested)
+        assert present_as_sheet(nested) is False
+        assert nested.windowType() != Qt.WindowType.Sheet
+        assert nested.windowModality() != Qt.WindowModality.WindowModal
+    finally:
+        existing_sheet.close()
+
+
+def test_patched_dialog_exec_demotes_sheet_when_another_modal_becomes_active(qtbot, monkeypatch):
+    from PySide6.QtWidgets import QApplication
+
+    monkeypatch.setattr(qmessagebox_patch.sys, "platform", "darwin")
+    main_win = QWidget()
+    qtbot.addWidget(main_win)
+    dlg = QDialog(main_win)
+    qtbot.addWidget(dlg)
+    assert present_as_sheet(dlg) is True
+    assert dlg.windowType() == Qt.WindowType.Sheet
+
+    other_modal = QDialog(main_win)
+    qtbot.addWidget(other_modal)
+    monkeypatch.setattr(QApplication, "activeModalWidget", staticmethod(lambda: other_modal))
+
+    seen: list[tuple[Qt.WindowType, Qt.WindowModality]] = []
+
+    def _fake_exec(self):
+        seen.append((self.windowType(), self.windowModality()))
+        return int(QDialog.DialogCode.Accepted)
+
+    monkeypatch.setattr(qmessagebox_patch, "_orig_dialog_exec", _fake_exec)
+    assert qmessagebox_patch.patched_dialog_exec(dlg) == int(QDialog.DialogCode.Accepted)
+    assert seen == [(Qt.WindowType.Dialog, Qt.WindowModality.ApplicationModal)]

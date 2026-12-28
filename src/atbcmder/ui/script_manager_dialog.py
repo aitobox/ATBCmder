@@ -12,6 +12,7 @@ import os
 from typing import TYPE_CHECKING, Optional
 
 from PySide6.QtCore import QObject, Qt, Signal
+from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -33,7 +34,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.scripting.dc_api import DCApi
 from atbcmder.scripting.script_manager import ScriptInfo, ScriptManager
-from atbcmder.scripting.script_runner import ScriptRunner
+from atbcmder.scripting.script_runner import ScriptRunner, ask_user_to_run_command
 from atbcmder.utils.qt_utils import retire_cancelled_thread
 
 if TYPE_CHECKING:
@@ -62,7 +63,12 @@ class ScriptRun(QObject):
         self._start_path = getattr(self._model, "current_path", "") or os.getcwd()
         self._api = DCApi()
         self._api.set_context(self._start_path, window._get_selected_or_current_paths())
-        self._runner: Optional[ScriptRunner] = ScriptRunner(source, dc_api=self._api, args=args)
+        self._runner: Optional[ScriptRunner] = ScriptRunner(
+            source,
+            confirm=lambda cmd: ask_user_to_run_command(cmd, parent=self._ui_parent()),
+            dc_api=self._api,
+            args=args,
+        )
         self._runner.finished_ok.connect(self._on_ok)
         self._runner.failed.connect(self._on_failed)
         self._runner.finished.connect(self._on_thread_finished)
@@ -75,7 +81,13 @@ class ScriptRun(QObject):
         return self._runner is not None and self._runner.isRunning()
 
     def _ui_parent(self) -> QWidget:
-        """The Script Manager when it is open, so dialogs are not hidden behind it."""
+        """The visible progress dialog or active modal window, so dialogs stay on top."""
+        if (
+            self._progress is not None
+            and shiboken_is_valid(self._progress)
+            and self._progress.isVisible()
+        ):
+            return self._progress
         return QApplication.activeModalWidget() or self._window
 
     def start(self) -> None:

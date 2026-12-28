@@ -1006,8 +1006,9 @@ class FileSystemModel(QAbstractTableModel):
                     self._emit_row_changed(row)
                     return True
                 else:
-                    from PySide6.QtWidgets import QMessageBox
-                    QMessageBox.critical(None, tr("Error"), res.message)
+                    from PySide6.QtWidgets import QApplication, QMessageBox
+                    parent = QApplication.activeModalWidget() or QApplication.activeWindow()
+                    QMessageBox.critical(parent, tr("Error"), res.message)
                     return False
         return False
 

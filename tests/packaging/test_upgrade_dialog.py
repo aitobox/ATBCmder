@@ -322,3 +322,39 @@ def test_download_dialog_aborts_on_macos_preflight_failure(qapp, monkeypatch) ->
         download.assert_not_called()
         assert errors == ["App Translocation blocked"]
         dlg.close()
+
+
+def test_download_dialog_parents_result_alerts_to_self_while_visible(qapp, qtbot, monkeypatch) -> None:
+    from PySide6.QtWidgets import QMessageBox, QWidget
+    from atbcmder.ui import upgrade_dialog
+
+    main_win = QWidget()
+    qtbot.addWidget(main_win)
+    seen_parents: list[object] = []
+
+    def _fake_info(parent, *_a, **_kw):
+        seen_parents.append(parent)
+        return QMessageBox.StandardButton.Ok
+
+    def _fake_critical(parent, *_a, **_kw):
+        seen_parents.append(parent)
+        return QMessageBox.StandardButton.Ok
+
+    monkeypatch.setattr(QMessageBox, "information", _fake_info)
+    monkeypatch.setattr(QMessageBox, "critical", _fake_critical)
+    monkeypatch.setattr(QMessageBox, "exec", lambda box: seen_parents.append(box.parentWidget()) or 0)
+
+    with patch("atbcmder.ui.upgrade_dialog.DownloadWorker"):
+        dlg = upgrade_dialog.DownloadProgressDialog(_make_version_info(), parent=main_win)
+        qtbot.addWidget(dlg)
+        dlg.show()
+        try:
+            dlg.on_installed(True)
+            dlg.show()
+            dlg.on_install_error("boom")
+            dlg.show()
+            dlg.on_verification_failed("bad sig")
+        finally:
+            dlg.close()
+
+    assert seen_parents == [dlg, dlg, dlg]

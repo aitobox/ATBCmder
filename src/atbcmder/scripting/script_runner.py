@@ -21,8 +21,10 @@ from atbcmder.scripting.lua_engine import LuaEngine, ScriptCancelledError, Scrip
 
 def ask_user_to_run_command(command: str, parent: Optional[Any] = None) -> bool:
     """Default GUI confirmation: show a Yes/No dialog, defaulting to No."""
-    from PySide6.QtWidgets import QMessageBox
+    from PySide6.QtWidgets import QApplication, QMessageBox
 
+    if parent is None:
+        parent = QApplication.activeModalWidget() or QApplication.activeWindow()
     answer = QMessageBox.warning(
         parent,
         tr("Allow Script Command?"),

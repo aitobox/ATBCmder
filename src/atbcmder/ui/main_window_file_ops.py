@@ -407,11 +407,26 @@ class FileOperationsMixin:
         self._queue_failure_boxes.append(box)
         box.show()
 
+    def _worker_dialog_parent(self, worker: object) -> QWidget:
+        """Return the visible progress dialog for *worker* when foreground, else ``self``."""
+        if worker is not None:
+            worker_dialog = getattr(self, "_worker_dialogs", {}).get(worker)
+            if worker_dialog is None and worker is getattr(self, "_op_worker", None):
+                worker_dialog = getattr(self, "_op_dialog", None)
+            if (
+                isinstance(worker_dialog, QWidget)
+                and shiboken_is_valid(worker_dialog)
+                and worker_dialog.isVisible()
+            ):
+                return worker_dialog
+        return self
+
     def _on_conflict_detected(self, src: str, dest: str) -> None:
-        dlg = OverwriteDialog(src, dest, self)
+        worker = self.sender()
+        parent = self._worker_dialog_parent(worker)
+        dlg = OverwriteDialog(src, dest, parent)
         dlg.exec()
         choice = dlg.resolution
-        worker = self.sender()
         if worker:
             worker.resolve_conflict(choice)
 
@@ -437,10 +452,11 @@ class FileOperationsMixin:
 
     def _on_dir_conflict_detected(self, src: str, dest: str) -> None:
         """Handle a directory-already-exists conflict by showing DirConflictDialog."""
-        dlg = DirConflictDialog(src, dest, self)
+        worker = self.sender()
+        parent = self._worker_dialog_parent(worker)
+        dlg = DirConflictDialog(src, dest, parent)
         dlg.exec()
         choice = dlg.resolution
-        worker = self.sender()
         if worker and hasattr(worker, "resolve_dir_conflict"):
             worker.resolve_dir_conflict(choice)
         elif worker and hasattr(worker, "resolve_conflict"):
@@ -448,14 +464,15 @@ class FileOperationsMixin:
             worker.resolve_conflict("cancel" if choice == "cancel" else "skip")
 
     def _on_trash_unavailable(self, path: str, error_message: str) -> None:
-        dlg = TrashUnavailableDialog(path, error_message, self)
+        worker = self.sender()
+        parent = self._worker_dialog_parent(worker)
+        dlg = TrashUnavailableDialog(path, error_message, parent)
         try:
             dlg.exec()
             choice = dlg.resolution
             apply_to_all = dlg.apply_to_all
         finally:
             _safe_delete_later(dlg)
-        worker = self.sender()
         if worker:
             worker.resolve_no_trash(choice, apply_to_all)
 

@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
     QProgressBar,
     QPushButton,
     QVBoxLayout,
+    QWidget,
 )
 
 from atbcmder.core.config import Config
@@ -480,6 +481,13 @@ class DownloadProgressDialog(QDialog):
         self.install_worker.error.connect(self.on_install_error)
         self.install_worker.start()
 
+    def _message_parent(self) -> QWidget | None:
+        """Return ``self`` while this modal dialog is visible so alerts stay on top."""
+        if self.isVisible():
+            return self
+        parent = self.parent()
+        return parent if isinstance(parent, QWidget) else None
+
     def on_installed(self, installed: bool) -> None:
         """Report the outcome of a successful :class:`InstallWorker` run.
 
@@ -490,13 +498,13 @@ class DownloadProgressDialog(QDialog):
         self._finish_install()
         if installed:
             QMessageBox.information(
-                self.parent(),
+                self._message_parent(),
                 tr("Install Complete"),
                 tr("Update installed successfully. Please restart ATBCmder manually to apply the changes."),
             )
         else:
             QMessageBox.information(
-                self.parent(),
+                self._message_parent(),
                 tr("Manual Installation Required"),
                 tr("The update has been opened. Please complete the installation manually."),
             )
@@ -512,7 +520,7 @@ class DownloadProgressDialog(QDialog):
         detail = msg
         if self.dest_path and os.path.exists(self.dest_path):
             detail += "\n\n" + safe_tr("The downloaded file was kept at: %s", self.dest_path)
-        QMessageBox.critical(self.parent(), tr("Install Error"), detail)
+        QMessageBox.critical(self._message_parent(), tr("Install Error"), detail)
         self.reject()
 
     def on_verification_failed(self, msg: str) -> None:
@@ -527,7 +535,7 @@ class DownloadProgressDialog(QDialog):
         box = QMessageBox(QMessageBox.Icon.Warning, tr("Update Not Verified"),
                           tr("The update could not be verified and was not installed. It may have "
                              "been tampered with. You can download it from the download page instead."),
-                          QMessageBox.StandardButton.Close, self.parent())
+                          QMessageBox.StandardButton.Close, self._message_parent())
         box.setInformativeText(msg)
         page_btn = box.addButton(tr("Open Download Page"), QMessageBox.ButtonRole.AcceptRole)
         box.exec()

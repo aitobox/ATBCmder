@@ -790,3 +790,129 @@ def test_p1_108_sync_execute_precheck_oserror_and_per_diff_snapshot_captured(
     assert finished[0][0] is False
     assert finished[0][2] == 1
     assert any("stat blocked" in e for e in worker.errors)
+
+
+# ---------------------------------------------------------------------------
+# Conflict dialogs must not attach as a Sheet behind FileOpProgressDialog
+# ---------------------------------------------------------------------------
+
+
+def test_foreground_conflict_dialogs_parent_to_visible_progress_dialog(
+    qapp, qtbot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from types import SimpleNamespace
+    from PySide6.QtCore import Signal
+    from atbcmder.ui.main_window_file_ops import FileOperationsMixin
+    from atbcmder.ui.main_window_support import TrashUnavailableDialog
+    from atbcmder.utils import qmessagebox_patch
+
+    monkeypatch.setattr(qmessagebox_patch.sys, "platform", "darwin")
+
+    class _Host(FileOperationsMixin, QWidget):
+        def __init__(self) -> None:
+            super().__init__()
+            self._worker_dialogs: dict = {}
+            self._op_worker = None
+            self._op_dialog = None
+
+    class _Worker(QWidget):
+        conflict = Signal(str, str)
+        dir_conflict = Signal(str, str)
+        trash_err = Signal(str, str)
+
+        def __init__(self) -> None:
+            super().__init__()
+            self.resolved: list[tuple] = []
+
+        def resolve_conflict(self, choice: str) -> None:
+            self.resolved.append(("conflict", choice))
+
+        def resolve_dir_conflict(self, choice: str) -> None:
+            self.resolved.append(("dir_conflict", choice))
+
+        def resolve_no_trash(self, choice: str, apply_to_all: bool) -> None:
+            self.resolved.append(("no_trash", choice, apply_to_all))
+
+    src = tmp_path / "src.txt"
+    dst = tmp_path / "dst.txt"
+    src.write_text("a", encoding="utf-8")
+    dst.write_text("b", encoding="utf-8")
+    sdir = tmp_path / "sdir"
+    ddir = tmp_path / "ddir"
+    sdir.mkdir()
+    ddir.mkdir()
+
+    host = _Host()
+    qtbot.addWidget(host)
+    worker = _Worker()
+    qtbot.addWidget(worker)
+    progress = FileOpProgressDialog("Move Progress", host)
+    qtbot.addWidget(progress)
+    host._worker_dialogs[worker] = progress
+    progress.show()
+
+    seen: list[tuple[str, QWidget | None, bool]] = []
+
+    def _capture_overwrite(self):
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, False)
+        seen.append(("overwrite", self.parentWidget(), self.windowType() == Qt.WindowType.Sheet))
+        self.resolution = "overwrite"
+        return 1
+
+    def _capture_dir(self):
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, False)
+        seen.append(("dir", self.parentWidget(), self.windowType() == Qt.WindowType.Sheet))
+        self.resolution = "merge"
+        return 1
+
+    def _capture_trash(self):
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, False)
+        seen.append(("trash", self.parentWidget(), self.windowType() == Qt.WindowType.Sheet))
+        self.resolution = "delete"
+        self.apply_to_all = True
+        return 1
+
+    monkeypatch.setattr(OverwriteDialog, "exec", _capture_overwrite)
+    monkeypatch.setattr(DirConflictDialog, "exec", _capture_dir)
+    monkeypatch.setattr(TrashUnavailableDialog, "exec", _capture_trash)
+
+    worker.conflict.connect(host._on_conflict_detected)
+    worker.dir_conflict.connect(host._on_dir_conflict_detected)
+    worker.trash_err.connect(host._on_trash_unavailable)
+    try:
+        worker.conflict.emit(str(src), str(dst))
+        worker.dir_conflict.emit(str(sdir), str(ddir))
+        worker.trash_err.emit(str(src), "no trash")
+
+        assert seen == [
+            ("overwrite", progress, False),
+            ("dir", progress, False),
+            ("trash", progress, False),
+        ]
+        assert worker.resolved == [
+            ("conflict", "overwrite"),
+            ("dir_conflict", "merge"),
+            ("no_trash", "delete", True),
+        ]
+
+        # When progress dialog is hidden (backgrounded) and no modal dialog is active,
+        # fallback to host and present as a sheet on macOS.
+        progress.hide()
+        seen.clear()
+        worker.resolved.clear()
+        worker.conflict.emit(str(src), str(dst))
+        assert seen == [("overwrite", host, True)]
+        assert worker.resolved == [("conflict", "overwrite")]
+
+        # Queue conflict while another modal dialog is active must NOT be a sheet on host.
+        from PySide6.QtWidgets import QApplication
+
+        monkeypatch.setattr(QApplication, "activeModalWidget", staticmethod(lambda: progress))
+        seen.clear()
+        worker.resolved.clear()
+        task = SimpleNamespace(worker=worker)
+        host._on_queue_conflict_detected(task, str(src), str(dst))
+        assert seen == [("overwrite", host, False)]
+        assert worker.resolved == [("conflict", "overwrite")]
+    finally:
+        progress.close()

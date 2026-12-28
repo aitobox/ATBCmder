@@ -299,6 +299,14 @@ def patched_dialog_exec(self):
         if isinstance(self, QMessageBox):
             _polish_message_box(self)
 
+    if (
+        (self.windowFlags() & Qt.WindowType.WindowType_Mask) == Qt.WindowType.Sheet
+        and not _can_present_as_sheet(self)
+    ):
+        flags = self.windowFlags() & ~Qt.WindowType.WindowType_Mask
+        self.setWindowFlags(flags | Qt.WindowType.Dialog)
+        self.setWindowModality(Qt.WindowModality.ApplicationModal)
+
     _apply_strong_focus(self)
     _deferred_apply(self)
     try:
@@ -359,14 +367,45 @@ QMessageBox.information = custom_information
 # Apply the native dialog style immediately if the app is already running
 apply_native_dialog_style()
 
+def _can_present_as_sheet(dialog: QDialog) -> bool:
+    """Return True when *dialog* can safely be shown as a macOS sheet."""
+    parent = dialog.parentWidget()
+    if sys.platform != "darwin" or parent is None:
+        return False
+    app = QApplication.instance()
+    if isinstance(app, QApplication):
+        active_modal = app.activeModalWidget()
+        if active_modal is not None and active_modal is not dialog:
+            return False
+    parent_win = parent.window()
+    if parent_win is not None:
+        if parent_win.isModal():
+            return False
+        if (parent_win.windowFlags() & Qt.WindowType.WindowType_Mask) == Qt.WindowType.Sheet:
+            return False
+        for child in parent_win.children():
+            if (
+                isinstance(child, QDialog)
+                and child is not dialog
+                and child.isVisible()
+                and (child.windowFlags() & Qt.WindowType.WindowType_Mask) == Qt.WindowType.Sheet
+            ):
+                return False
+    return True
+
+
 def present_as_sheet(dialog: QDialog) -> bool:
     """Attach *dialog* to its parent window as a sheet on macOS (#454).
 
     Sheets slide down from the window's title bar and keep the dialog tied to
     the window it acts on. Other platforms keep their usual modal dialogs.
+    Skips sheet presentation when another modal dialog is active, when the
+    parent window is itself modal or a sheet, or when the parent window already
+    shows a sheet — on macOS Cocoa a WindowModal sheet attached behind an
+    ApplicationModal progress dialog sits underneath it and blocks input.
     Returns True when the dialog will be shown as a sheet.
     """
-    if sys.platform != "darwin" or dialog.parentWidget() is None:
+    if not _can_present_as_sheet(dialog):
         return False
     # Replace the window type: OR-ing Sheet into Dialog would yield Drawer.
     flags = dialog.windowFlags() & ~Qt.WindowType.WindowType_Mask

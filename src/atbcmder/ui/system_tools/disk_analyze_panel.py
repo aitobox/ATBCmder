@@ -910,7 +910,14 @@ class DiskAnalyzePanel(QDialog):
         """Ask whether to permanently delete an item whose volume has no trash."""
         from atbcmder.ui.main_window_support import TrashUnavailableDialog
 
-        dlg = TrashUnavailableDialog(path, error_message, self)
+        parent: QWidget = (
+            self._trash_dialog
+            if isinstance(self._trash_dialog, QWidget)
+            and shiboken_is_valid(self._trash_dialog)
+            and self._trash_dialog.isVisible()
+            else self
+        )
+        dlg = TrashUnavailableDialog(path, error_message, parent)
         dlg.exec()
         worker = self._trash_worker
         if worker is not None:

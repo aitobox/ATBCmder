@@ -64,8 +64,13 @@ class SemanticFilterMixin:
             QMessageBox.ButtonRole.ActionRole,
         )
         prompt.addButton(cancel_label, QMessageBox.ButtonRole.RejectRole)
-        configure_button.clicked.connect(self._open_semantic_provider_preferences)
-        prompt.finished.connect(lambda _result: setattr(self, "_provider_setup_prompt", None))
+        def _on_finished(_result: int) -> None:
+            if self._provider_setup_prompt is prompt:
+                self._provider_setup_prompt = None
+            if prompt.clickedButton() is configure_button:
+                QTimer.singleShot(0, self._open_semantic_provider_preferences)
+
+        prompt.finished.connect(_on_finished)
         self._provider_setup_prompt = prompt
         prompt.open()
 

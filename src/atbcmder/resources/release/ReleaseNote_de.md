@@ -1,7 +1,12 @@
-CurrentVersion: 4.0.1
+CurrentVersion: 4.0.2
 
 Release Note:
 ===========
+
+## 4.0.2 (2026-12-28)
+
+- Stapelreihenfolge von macOS-Sheets & Konfliktdialogen korrigiert: Verhindert, dass sich macOS-Sheets, Dateikonflikt- und Bestätigungsdialoge hinter aktiven modalen Fenstern öffnen, sodass Eingabeaufforderungen stets sauber im Vordergrund erscheinen
+- macOS-x86-Race-Conditions & Timeouts bei nativer Datenträgerabfrage behoben: Native macOS-Datenträgermetriken in `atbsys` gegen Timeouts optimiert sowie asynchrone Wettlaufbedingungen in Transfer-Workern und macOS-x86-CI-Tests behoben
 
 ## 4.0.1 (2026-12-27)
 

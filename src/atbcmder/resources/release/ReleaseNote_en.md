@@ -1,7 +1,12 @@
-CurrentVersion: 4.0.1
+CurrentVersion: 4.0.2
 
 Release Note:
 ===========
+
+## 4.0.2 (2026-12-28)
+
+- macOS Sheet & Conflict Dialog Stacking Fix: Prevented macOS sheets, file conflict prompts, and confirmation dialogs from opening behind active modal dialogs so user prompts always surface cleanly in front
+- macOS x86 Race & Native Disk Probe Timeout Fixes: Improved native macOS disk metric probing in `atbsys` to prevent timeouts, and resolved async race conditions in transfer workers and macOS x86 CI tests
 
 ## 4.0.1 (2026-12-27)
 

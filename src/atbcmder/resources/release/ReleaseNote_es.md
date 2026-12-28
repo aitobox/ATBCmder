@@ -1,7 +1,12 @@
-CurrentVersion: 4.0.1
+CurrentVersion: 4.0.2
 
 Release Note:
 ===========
+
+## 4.0.2 (2026-12-28)
+
+- Corrección de apilamiento en hojas macOS y diálogos de conflicto: Evitado que las hojas de macOS, avisos de conflicto de archivos y diálogos de confirmación se abran detrás de ventanas modales activas, asegurando que aparezcan siempre en primer plano
+- Corrección de condiciones de carrera macOS x86 y tiempos de espera de disco: Mejorada la obtención nativa de métricas de disco en macOS dentro de `atbsys` para evitar timeouts, y resueltas condiciones de carrera asíncronas en workers de transferencia y pruebas CI de macOS x86
 
 ## 4.0.1 (2026-12-27)
 

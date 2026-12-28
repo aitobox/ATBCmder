@@ -1,7 +1,12 @@
-CurrentVersion: 4.0.1
+CurrentVersion: 4.0.2
 
 Release Note:
 ===========
+
+## 4.0.2 (2026-12-28)
+
+- Correction d'empilement des feuilles macOS et dialogues de conflit : Empêche l'ouverture des feuilles macOS, invites de conflit de fichiers et confirmations derrière des dialogues modaux actifs afin qu'ils restent toujours au premier plan
+- Correction des conditions de course macOS x86 et délais d'expiration disque : Amélioration de la collecte native des métriques disque macOS dans `atbsys` pour éviter les timeouts, et résolution de courses asynchrones dans les workers de transfert et la CI macOS x86
 
 ## 4.0.1 (2026-12-27)
 

@@ -203,13 +203,13 @@ class ConnectionTestWorker(QThread):
             if self.custom_client_secret:
                 kwargs["custom_client_secret"] = self.custom_client_secret
 
-        driver = create_driver(url_obj, **kwargs)
-        if not driver:
-            if not self._cancelled:
-                self.finished_test.emit(False, safe_tr("No driver found for scheme: %s", url_obj.scheme))
-            return
-
+        driver = None
         try:
+            driver = create_driver(url_obj, **kwargs)
+            if not driver:
+                if not self._cancelled:
+                    self.finished_test.emit(False, safe_tr("No driver found for scheme: %s", url_obj.scheme))
+                return
             if self._cancelled:
                 return
             success = driver.connect()

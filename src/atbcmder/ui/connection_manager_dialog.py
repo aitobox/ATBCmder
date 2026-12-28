@@ -249,12 +249,13 @@ class _TestWorker(QThread):
                 kwargs["custom_client_id"] = self._custom_client_id
             if self._custom_client_secret:
                 kwargs["custom_client_secret"] = self._custom_client_secret
-        driver = create_driver(url_obj, **kwargs)
-        if not driver:
-            if not (self._cancelled or self.isInterruptionRequested()):
-                self.done.emit(False, safe_tr("No driver for scheme: %s", url_obj.scheme))
-            return
+        driver = None
         try:
+            driver = create_driver(url_obj, **kwargs)
+            if not driver:
+                if not (self._cancelled or self.isInterruptionRequested()):
+                    self.done.emit(False, safe_tr("No driver for scheme: %s", url_obj.scheme))
+                return
             ok = driver.connect()
             if self._cancelled or self.isInterruptionRequested():
                 return

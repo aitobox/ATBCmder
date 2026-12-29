@@ -24,8 +24,18 @@ from .exceptions import VFSTransferCancelledError
 class SambaMounter(BaseNetworkVFS):
     """Network VFS driver that uses macOS mount_smbfs to mount shares natively."""
 
-    def __init__(self, url: VFSURL, password: str = "", base_mount_dir: Optional[str] = None) -> None:
+    CONNECT_TIMEOUT = 15
+
+    def __init__(
+        self,
+        url: VFSURL,
+        password: str = "",
+        base_mount_dir: Optional[str] = None,
+        timeout: int = 0,
+    ) -> None:
         super().__init__(url, password)
+        if timeout > 0:
+            self.CONNECT_TIMEOUT = timeout
         self.base_mount_dir = base_mount_dir
         self.local_mount_path: Optional[str] = None
         self._is_external_mount = False
@@ -135,7 +145,11 @@ class SambaMounter(BaseNetworkVFS):
 
         try:
             result = subprocess.run(
-                cmd, check=False, capture_output=True, timeout=15, input=input_data
+                cmd,
+                check=False,
+                capture_output=True,
+                timeout=self.CONNECT_TIMEOUT,
+                input=input_data,
             )
             if result.returncode == 0:
                 self._connected = True

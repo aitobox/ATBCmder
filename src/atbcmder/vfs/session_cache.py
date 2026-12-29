@@ -4,12 +4,17 @@ from __future__ import annotations
 import logging
 import threading
 from typing import Any, Optional
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, parse_vfs_url
 from atbcmder.vfs.registry import create_driver
 
 logger = logging.getLogger(__name__)
+
+
+def _smb_share(path: str) -> str:
+    """Return the share name in an SMB *path*, ready to compare (SMB ignores case)."""
+    return unquote(path.strip("/").split("/", 1)[0]).lower()
 
 
 class _VFSSessionCache:
@@ -155,6 +160,7 @@ class _VFSSessionCache:
         # Look up password, private_key, and cloud client credentials from ConnectionManager
         # password is read via get_password(label) from keyring
         matched_conn = None
+        share_conn = None  # SMB only: the saved connection for this very share
         cm: Any = None
         try:
             from atbcmder.vfs.connection_manager import ConnectionManager
@@ -176,7 +182,11 @@ class _VFSSessionCache:
                         (conn.user == url_obj.user or (not conn.user and not url_obj.user)) and
                         c_port == u_port
                     )
-                if is_match:
+                if not is_match:
+                    continue
+                if scheme == "smb" and _smb_share(conn.remote_path) == _smb_share(url_obj.path):
+                    share_conn = conn
+                if matched_conn is None:
                     matched_conn = conn
                     if not url_obj.password:
                         pwd = cm.get_password(conn.label)  # reads from keyring
@@ -184,6 +194,8 @@ class _VFSSessionCache:
                             url_obj.password = pwd
                     if not url_obj.private_key and getattr(conn, "private_key", ""):
                         url_obj.private_key = conn.private_key
+                # A server can have several saved SMB shares: keep looking for this one.
+                if scheme != "smb" or share_conn is not None:
                     break
         except Exception:
             logger.warning("Could not look up saved connection credentials", exc_info=True)
@@ -217,6 +229,10 @@ class _VFSSessionCache:
                     kwargs["timeout"] = matched_conn.timeout
                 if scheme == "ftps":
                     kwargs["verify_ssl"] = getattr(matched_conn, "verify_ssl", True)
+        elif scheme == "smb":
+            timeout_conn = share_conn or matched_conn
+            if timeout_conn and getattr(timeout_conn, "timeout", 0):
+                kwargs["timeout"] = timeout_conn.timeout
         elif scheme in ("webdav", "webdavs"):
             if matched_conn:
                 kwargs["verify_ssl"] = getattr(matched_conn, "verify_ssl", True)

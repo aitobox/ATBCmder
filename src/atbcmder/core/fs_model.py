@@ -878,6 +878,7 @@ class FileSystemModel(QAbstractTableModel):
             thumb = _thumbnail_for_entry(entry)
             if thumb is not None:
                 return thumb
+            return _icon_for_entry(entry, large=True)
         return _icon_for_entry(entry)
 
     def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> object:

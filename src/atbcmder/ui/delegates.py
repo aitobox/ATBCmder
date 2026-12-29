@@ -12,12 +12,15 @@ from PySide6.QtGui import (
     QColor,
     QFont,
     QFontDatabase,
+    QFontMetrics,
     QIcon,
     QPainter,
     QPainterPath,
     QPalette,
     QPen,
     QPixmap,
+    QTextLayout,
+    QTextOption,
 )
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -32,7 +35,8 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.config import Config
-from atbcmder.core.fs_model import COL_IDX, FileSystemModel
+from atbcmder.core.fs_icons import thumbnail_icon_and_kind
+from atbcmder.core.fs_model import COL_IDX, FileSystemModel, _show_icons_enabled
 from atbcmder.core.theme_manager import ThemeManager
 from .file_row_style import RowState, resolve_row_style
 
@@ -733,6 +737,192 @@ class MacComboBoxDelegate(QStyledItemDelegate):
 class ThumbnailItemDelegate(RenameDelegate):
     """Thumbnails consume the same current, marked and hover state as tables."""
     CORNER_RADIUS = 6
+    CARD_MARGIN = 2
+    CARD_PAD_X = 8
+    CARD_PAD_TOP = 8
+    ICON_TEXT_GAP = 6
+    CARD_PAD_BOTTOM = 6
+    THUMB_FRAME_RADIUS = 4
+
+    _PREVIEW_RATIO = 0.85
+    _SYSTEM_ICON_RATIO = 0.82
+    _CATEGORY_ICON_RATIO = 0.72
+    _MIN_THUMB_RATIO = 0.50
+
+    @classmethod
+    def _thumb_size_from_option(cls, option: QStyleOptionViewItem) -> int:
+        widget = option.widget
+        if widget is not None:
+            cur = getattr(widget, "_current_thumb_size", None)
+            if isinstance(cur, (int, float)) and cur > 0:
+                return int(cur)
+        if option.decorationSize.isValid() and option.decorationSize.width() > 0:
+            return int(option.decorationSize.width())
+        return 96
+
+    @classmethod
+    def card_metrics(cls, thumb_size: int, font_metrics: QFontMetrics) -> tuple[QSize, int, int]:
+        """Return ``(card_size, preview_box, text_lines)`` for *thumb_size*."""
+        preview_box = max(36, int(round(thumb_size * cls._PREVIEW_RATIO)))
+        line_h = max(14, font_metrics.lineSpacing())
+        text_lines = 2 if thumb_size >= 64 else 1
+        text_h = line_h * text_lines
+        card_w = max(thumb_size + 32, preview_box + cls.CARD_MARGIN * 2 + cls.CARD_PAD_X * 2)
+        card_h = (
+            cls.CARD_MARGIN * 2
+            + cls.CARD_PAD_TOP
+            + preview_box
+            + cls.ICON_TEXT_GAP
+            + text_h
+            + cls.CARD_PAD_BOTTOM
+        )
+        return QSize(card_w, card_h), preview_box, text_lines
+
+    @classmethod
+    def icon_target_size(cls, preview_box: int, kind: str) -> int:
+        """Return optically balanced icon target size inside *preview_box*."""
+        if kind == "thumbnail":
+            return preview_box
+        if kind == "system":
+            return max(28, int(round(preview_box * cls._SYSTEM_ICON_RATIO)))
+        return max(24, int(round(preview_box * cls._CATEGORY_ICON_RATIO)))
+
+    def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex) -> QSize:
+        card_size, _, _ = self.card_metrics(
+            self._thumb_size_from_option(option), option.fontMetrics
+        )
+        return card_size
+
+    @staticmethod
+    def _layout_label_lines(
+        text: str, font: QFont, max_width: int, max_lines: int
+    ) -> tuple[list[str], bool]:
+        """Wrap *text* to at most *max_lines* lines, middle-eliding overflow."""
+        if not text:
+            return [], False
+        fm = QFontMetrics(font)
+        max_w = max(1, max_width)
+        if fm.horizontalAdvance(text) <= max_w:
+            return [text], False
+        if max_lines <= 1:
+            return [fm.elidedText(text, Qt.TextElideMode.ElideMiddle, max_w)], True
+
+        layout = QTextLayout(text, font)
+        text_opt = QTextOption()
+        text_opt.setWrapMode(QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
+        layout.setTextOption(text_opt)
+
+        lines: list[str] = []
+        layout.beginLayout()
+        truncated = False
+        while True:
+            line = layout.createLine()
+            if not line.isValid():
+                break
+            line.setLineWidth(float(max_w))
+            if len(lines) == max_lines - 1:
+                start = line.textStart()
+                remainder = text[start:].strip()
+                if fm.horizontalAdvance(remainder) > max_w:
+                    lines.append(fm.elidedText(remainder, Qt.TextElideMode.ElideMiddle, max_w))
+                    truncated = True
+                else:
+                    lines.append(remainder)
+                break
+            start = line.textStart()
+            length = line.textLength()
+            lines.append(text[start : start + length].rstrip())
+        layout.endLayout()
+        return lines, truncated
+
+    def is_text_truncated(
+        self, option: QStyleOptionViewItem, index: QModelIndex, rect: QRect
+    ) -> bool:
+        """Return True if *index*'s label overflows its thumbnail card lines."""
+        full_text = str(index.data(Qt.ItemDataRole.DisplayRole) or "")
+        if not full_text:
+            return False
+        _, _, text_lines = self.card_metrics(
+            self._thumb_size_from_option(option), option.fontMetrics
+        )
+        text_w = max(1, rect.width() - self.CARD_MARGIN * 2 - self.CARD_PAD_X * 2)
+        _, truncated = self._layout_label_lines(full_text, option.font, text_w, text_lines)
+        return truncated
+
+    def helpEvent(
+        self,
+        event: QEvent,
+        view: QAbstractItemView,
+        option: QStyleOptionViewItem,
+        index: QModelIndex,
+    ) -> bool:
+        if not event or not view or not index.isValid():
+            return False
+        if event.type() == QEvent.Type.ToolTip:
+            source = source_index(index)
+            src_model = source.model()
+            entry = (
+                src_model.entry_at(source.row())
+                if hasattr(src_model, "entry_at")
+                else src_model.data(source, Qt.ItemDataRole.UserRole)
+                if hasattr(src_model, "data")
+                else None
+            )
+            if entry and getattr(entry, "name", "") == "..":
+                safe_hide_tooltip()
+                return False
+
+            full_name = str(
+                index.data(Qt.ItemDataRole.DisplayRole) or (entry.name if entry else "") or ""
+            )
+            if not full_name:
+                safe_hide_tooltip()
+                return False
+
+            opt_for_check = QStyleOptionViewItem()
+            view.initViewItemOption(opt_for_check)
+            item_rect = view.visualRect(index) if hasattr(view, "visualRect") else option.rect
+            if not item_rect.isValid() or item_rect.width() <= 0:
+                item_rect = option.rect
+
+            target_view = view.viewport() if hasattr(view, "viewport") else view
+            global_pos = getattr(event, "globalPos", None)
+            if callable(global_pos):
+                pos = global_pos()
+            elif global_pos is not None:
+                pos = global_pos
+            else:
+                pos = target_view.mapToGlobal(item_rect.bottomLeft())
+
+            if self.is_text_truncated(opt_for_check, index, item_rect):
+                QToolTip.showText(pos, full_name, target_view, item_rect)
+                return True
+
+            safe_hide_tooltip()
+            return False
+
+        return super().helpEvent(event, view, option, index)
+
+    def updateEditorGeometry(
+        self, editor: QWidget, option: QStyleOptionViewItem, index: QModelIndex
+    ) -> None:
+        m = self.CARD_MARGIN
+        card = option.rect.adjusted(m, m, -m, -m)
+        _, preview_box, _ = self.card_metrics(
+            self._thumb_size_from_option(option), option.fontMetrics
+        )
+        line_h = max(14, option.fontMetrics.lineSpacing())
+        editor_h = max(24, line_h + 6)
+        max_preview = max(16, card.height() - self.CARD_PAD_TOP - self.ICON_TEXT_GAP - line_h - self.CARD_PAD_BOTTOM)
+        preview_h = min(preview_box, max_preview)
+        top = card.top() + self.CARD_PAD_TOP + preview_h + self.ICON_TEXT_GAP
+        left = card.left() + self.CARD_PAD_X
+        width = max(20, card.width() - self.CARD_PAD_X * 2)
+        if top + editor_h > card.bottom() + 1:
+            top = max(card.top(), card.bottom() + 1 - editor_h)
+        editor.setGeometry(QRect(left, top, width, editor_h))
+        editor.removeEventFilter(self)
+        editor.installEventFilter(self)
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         opt = QStyleOptionViewItem(option)
@@ -742,21 +932,128 @@ class ThumbnailItemDelegate(RenameDelegate):
         tm = ThemeManager._instance
         if tm is None:
             tm = ThemeManager.instance()
-        row = resolve_row_style(tm.tokens(), state)
+        tokens = tm.tokens()
+        row = resolve_row_style(tokens, state)
         bg_color = _qcolor(row.background)
         fg_color = _qcolor(row.foreground)
+
         painter.save()
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        card = opt.rect.adjusted(2, 2, -2, -2)
+        m = self.CARD_MARGIN
+        card = opt.rect.adjusted(m, m, -m, -m)
         painter.setBrush(bg_color)
         painter.setPen(QPen(_qcolor(row.outline), 2) if row.outline else Qt.PenStyle.NoPen)
-        painter.drawRoundedRect(card, 6, 6)
-        opt.state &= ~(QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_MouseOver)
-        opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, fg_color)
-        opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
-        _dim_cut_icon(opt, index, source)
-        style = opt.widget.style() if opt.widget else QApplication.style()
-        style.drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, opt.widget)
+        painter.drawRoundedRect(card, self.CORNER_RADIUS, self.CORNER_RADIUS)
+
+        thumb_size = self._thumb_size_from_option(opt)
+        fm = QFontMetrics(opt.font)
+        _, preview_box, text_lines = self.card_metrics(thumb_size, fm)
+        line_h = max(14, fm.lineSpacing())
+        avail_preview_h = max(
+            16,
+            card.height() - self.CARD_PAD_TOP - self.ICON_TEXT_GAP - line_h - self.CARD_PAD_BOTTOM,
+        )
+        avail_preview_w = max(16, card.width() - self.CARD_PAD_X * 2)
+        eff_preview = min(preview_box, avail_preview_h, avail_preview_w)
+        preview_rect = QRect(
+            card.left() + (card.width() - eff_preview) // 2,
+            card.top() + self.CARD_PAD_TOP,
+            eff_preview,
+            eff_preview,
+        )
+
+        src_model = source.model()
+        icon: QIcon | None = None
+        kind = "system"
+        text = ""
+        if isinstance(src_model, FileSystemModel):
+            entry = src_model.entry_at(source.row())
+            if entry is not None:
+                if _show_icons_enabled(src_model._cfg):
+                    icon, kind = thumbnail_icon_and_kind(
+                        entry, use_thumbnails=bool(src_model._thumbnail_mode)
+                    )
+                text = str(index.data(Qt.ItemDataRole.DisplayRole) or src_model._cell_text(entry, _COL_NAME))
+        else:
+            if not opt.icon.isNull():
+                icon = opt.icon
+            text = str(opt.text or "")
+
+        if icon is not None and not icon.isNull():
+            device = painter.device()
+            dpr = max(1.0, float(device.devicePixelRatio())) if device is not None else 1.0
+            is_cut = _is_entry_cut(index, source)
+            prev_opacity = painter.opacity()
+            if is_cut:
+                painter.setOpacity(0.5)
+            painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
+
+            if kind == "thumbnail":
+                avail = icon.availableSizes()
+                pm = icon.pixmap(avail[0]) if avail else icon.pixmap(QSize(eff_preview, eff_preview), dpr)
+                if not pm.isNull():
+                    pm_dpr = max(1.0, float(pm.devicePixelRatio()))
+                    src_w = max(1.0, pm.width() / pm_dpr)
+                    src_h = max(1.0, pm.height() / pm_dpr)
+                    max_src = max(src_w, src_h)
+                    min_side = min(eff_preview, max(24, int(round(eff_preview * self._MIN_THUMB_RATIO))))
+                    scale = eff_preview / max_src if max_src > eff_preview else (min_side / max_src if max_src < min_side else 1.0)
+                    draw_w = max(1, int(round(src_w * scale)))
+                    draw_h = max(1, int(round(src_h * scale)))
+                    target_rect = QRect(
+                        preview_rect.left() + (preview_rect.width() - draw_w) // 2,
+                        preview_rect.top() + (preview_rect.height() - draw_h) // 2,
+                        draw_w,
+                        draw_h,
+                    )
+                    clip_path = QPainterPath()
+                    clip_path.addRoundedRect(
+                        QRectF(target_rect), self.THUMB_FRAME_RADIUS, self.THUMB_FRAME_RADIUS
+                    )
+                    painter.save()
+                    painter.setClipPath(clip_path)
+                    painter.drawPixmap(target_rect, pm)
+                    painter.restore()
+                    painter.save()
+                    painter.setBrush(Qt.BrushStyle.NoBrush)
+                    painter.setPen(QPen(_qcolor(tokens.hairline), 1.0))
+                    painter.drawPath(clip_path)
+                    painter.restore()
+            else:
+                target_side = min(eff_preview, self.icon_target_size(preview_box, kind))
+                pm = icon.pixmap(QSize(target_side, target_side), dpr)
+                if not pm.isNull():
+                    pm_dpr = max(1.0, float(pm.devicePixelRatio()))
+                    src_w = max(1.0, pm.width() / pm_dpr)
+                    src_h = max(1.0, pm.height() / pm_dpr)
+                    scale = target_side / max(src_w, src_h)
+                    draw_w = max(1, int(round(src_w * scale)))
+                    draw_h = max(1, int(round(src_h * scale)))
+                    target_rect = QRect(
+                        preview_rect.left() + (preview_rect.width() - draw_w) // 2,
+                        preview_rect.top() + (preview_rect.height() - draw_h) // 2,
+                        draw_w,
+                        draw_h,
+                    )
+                    painter.drawPixmap(target_rect, pm)
+
+            if is_cut:
+                painter.setOpacity(prev_opacity)
+
+        if text:
+            text_left = card.left() + self.CARD_PAD_X
+            text_w = max(1, card.width() - self.CARD_PAD_X * 2)
+            text_top = preview_rect.bottom() + 1 + self.ICON_TEXT_GAP
+            max_fit_lines = max(1, (card.bottom() + 1 - self.CARD_PAD_BOTTOM - text_top) // line_h)
+            eff_lines = min(text_lines, max_fit_lines)
+            lines, _ = self._layout_label_lines(text, opt.font, text_w, eff_lines)
+            painter.setFont(opt.font)
+            painter.setPen(fg_color)
+            flags = int(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter | Qt.TextFlag.TextSingleLine)
+            for i, line_str in enumerate(lines):
+                line_rect = QRect(text_left, text_top + i * line_h, text_w, line_h)
+                painter.drawText(line_rect, flags, line_str)
+
         if row.show_mark:
             badge = QRect(card.right() - 21, card.top() + 3, 18, 18)
             painter.setPen(Qt.PenStyle.NoPen)

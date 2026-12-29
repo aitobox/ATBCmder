@@ -138,10 +138,18 @@ class ThumbnailView(QListView):
 
     def _apply_sizes(self, thumb_size: int) -> None:
         self._current_thumb_size = max(self.MIN_THUMB_SIZE, min(self.MAX_THUMB_SIZE, thumb_size))
-        grid_w = self._current_thumb_size + 44
-        grid_h = self._current_thumb_size + 44
-        self.setGridSize(QSize(grid_w, grid_h))
+        card_size, _, _ = ThumbnailItemDelegate.card_metrics(
+            self._current_thumb_size, self.fontMetrics()
+        )
+        gap = space("sm")
+        self.setGridSize(QSize(card_size.width() + gap, card_size.height() + gap))
         self.setIconSize(QSize(self._current_thumb_size, self._current_thumb_size))
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.FontChange:
+            self._apply_sizes(self._current_thumb_size)
+            self.doItemsLayout()
 
     def set_thumbnail_size(self, size: int) -> None:
         """Dynamically set thumbnail size and adjust grid spacing."""
@@ -234,8 +242,12 @@ class ThumbnailView(QListView):
         # fails for Chinese/Japanese/Korean filenames.
         delegate = self.itemDelegateForIndex(index) if hasattr(self, "itemDelegateForIndex") else self.itemDelegate()
         if delegate:
-            needed_w = delegate.sizeHint(opt, index).width()
-            if needed_w > rect.width():
+            truncated = (
+                delegate.is_text_truncated(opt, index, rect)
+                if hasattr(delegate, "is_text_truncated")
+                else delegate.sizeHint(opt, index).width() > rect.width()
+            )
+            if truncated:
                 full_text = str(index.data(Qt.ItemDataRole.DisplayRole) or entry.name or "")
                 if full_text:
                     global_pos = self.viewport().mapToGlobal(rect.bottomLeft() + QPoint(8, 2))

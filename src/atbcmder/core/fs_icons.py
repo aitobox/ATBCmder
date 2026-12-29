@@ -69,8 +69,10 @@ _CATEGORY_TO_ICON_NAME: dict[str, str] = {
     "default": "document-preview",
 }
 _CATEGORY_ICON_SIZE = 16
+_THUMBNAIL_CATEGORY_ICON_SIZE = 128
 # One shared QIcon per category for the whole application (~10 instances).
 _category_icon_cache: dict[str, QIcon] = {}
+_thumbnail_category_icon_cache: dict[str, QIcon] = {}
 
 
 def _lru_get(cache: "OrderedDict[str, QIcon]", key: str) -> "QIcon | None":
@@ -92,11 +94,13 @@ def _icon_cache_clear() -> None:
     _type_icon_cache.clear()
     _path_icon_cache.clear()
     _category_icon_cache.clear()
+    _thumbnail_category_icon_cache.clear()
 
 
 def clear_category_icon_cache() -> None:
     """Drop the tinted category icons so the next paint re-renders them for the current theme."""
     _category_icon_cache.clear()
+    _thumbnail_category_icon_cache.clear()
 
 
 def _category_for_ext(ext: str) -> str:
@@ -114,6 +118,19 @@ def _category_icon(category: str) -> QIcon:
         if icon is None or icon.isNull():
             icon = system_icon(False)
         _category_icon_cache[category] = icon
+    return icon
+
+
+def _thumbnail_category_icon(category: str) -> QIcon:
+    """Return a high-resolution shared Lucide icon for *category* (for thumbnail view)."""
+    icon = _thumbnail_category_icon_cache.get(category)
+    if icon is None:
+        from ..ui.utils import lucide_icon
+        icon = lucide_icon(_CATEGORY_TO_ICON_NAME.get(category, "document-preview"),
+                           _THUMBNAIL_CATEGORY_ICON_SIZE)
+        if icon is None or icon.isNull():
+            icon = system_icon(False)
+        _thumbnail_category_icon_cache[category] = icon
     return icon
 
 
@@ -140,12 +157,15 @@ def _get_icon_provider() -> QFileIconProvider:
     return _shared_icon_provider
 
 
-def _icon_for_entry(entry: FileEntry) -> QIcon:
+def _icon_for_entry(entry: FileEntry, *, large: bool = False) -> QIcon:
     """Return the icon for a file-panel row.
 
     Directories keep the system folder icon; files with an extension get a
     shared semantic Lucide icon; extension-less local files use a cached
     per-path system lookup; anything else gets the shared default icon.
+
+    When *large* is True, extension and fallback category icons are rendered at
+    thumbnail resolution instead of the 16 px table-row size.
     """
     if entry.is_dir:
         cached = _lru_get(_type_icon_cache, "__folder__")
@@ -154,9 +174,10 @@ def _icon_for_entry(entry: FileEntry) -> QIcon:
             _lru_set(_type_icon_cache, "__folder__", cached, _ICON_CACHE_MAX)
         return cached
 
+    cat_fn = _thumbnail_category_icon if large else _category_icon
     ext = entry.ext
     if ext:
-        return _category_icon(_category_for_ext(ext))
+        return cat_fn(_category_for_ext(ext))
 
     if not entry.path.startswith("vfs://"):
         cached = _lru_get(_path_icon_cache, entry.path)
@@ -168,7 +189,38 @@ def _icon_for_entry(entry: FileEntry) -> QIcon:
             _lru_set(_path_icon_cache, entry.path, ic, _PATH_ICON_CACHE_MAX)
             return ic
 
-    return _category_icon("default")
+    return cat_fn("default")
+
+
+def thumbnail_icon_and_kind(entry: FileEntry, *, use_thumbnails: bool = True) -> tuple[QIcon, str]:
+    """Return ``(icon, kind)`` for rendering *entry* in ThumbnailView.
+
+    ``kind`` is one of ``"thumbnail"``, ``"system"``, or ``"category"`` so the
+    delegate can apply optically balanced sizing for each visual style.
+    """
+    if use_thumbnails and not entry.is_dir:
+        thumb = _thumbnail_for_entry(entry)
+        if thumb is not None and not thumb.isNull():
+            return thumb, "thumbnail"
+
+    if entry.is_dir:
+        return _icon_for_entry(entry), "system"
+
+    ext = entry.ext
+    if ext:
+        return _thumbnail_category_icon(_category_for_ext(ext)), "category"
+
+    if not entry.path.startswith("vfs://"):
+        cached = _lru_get(_path_icon_cache, entry.path)
+        if cached is not None:
+            return cached, "system"
+        from PySide6.QtCore import QFileInfo
+        ic = _get_icon_provider().icon(QFileInfo(entry.path))
+        if not ic.isNull():
+            _lru_set(_path_icon_cache, entry.path, ic, _PATH_ICON_CACHE_MAX)
+            return ic, "system"
+
+    return _thumbnail_category_icon("default"), "category"
 
 
 # Module-level thumbnail manager singleton (lazy)

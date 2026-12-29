@@ -118,3 +118,30 @@ def test_missing_svg_falls_back_to_system_file_icon(monkeypatch) -> None:
     monkeypatch.setitem(fs_icons._CATEGORY_TO_ICON_NAME, "audio", "definitely-not-an-icon")
     icon = fs_icons._icon_for_entry(_file("a.mp3"))
     assert isinstance(icon, QIcon) and not icon.isNull()
+
+
+def test_large_category_icon_renders_at_thumbnail_resolution() -> None:
+    small = fs_icons._icon_for_entry(_file("a.zip"))
+    large = fs_icons._icon_for_entry(_file("a.zip"), large=True)
+    icon_t, kind = fs_icons.thumbnail_icon_and_kind(_file("a.zip"))
+
+    assert kind == "category"
+    assert large is icon_t
+    assert fs_icons._category_icon_cache["archive"] is small
+    assert fs_icons._thumbnail_category_icon_cache["archive"] is large
+    assert small.pixmap(64, 64).width() == 16
+    assert large.pixmap(64, 64).width() >= 64
+
+
+def test_thumbnail_category_cache_cleared_on_invalidation() -> None:
+    from atbcmder.ui.utils import invalidate_icon_cache
+
+    fs_icons._icon_for_entry(_file("a.zip"), large=True)
+    assert "archive" in fs_icons._thumbnail_category_icon_cache
+    fs_icons._icon_cache_clear()
+    assert not fs_icons._thumbnail_category_icon_cache
+
+    fs_icons._icon_for_entry(_file("a.mp4"), large=True)
+    assert "video" in fs_icons._thumbnail_category_icon_cache
+    invalidate_icon_cache()
+    assert not fs_icons._thumbnail_category_icon_cache

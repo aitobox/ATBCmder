@@ -717,3 +717,159 @@ def test_thumbnail_view_right_click_background(qtbot, tmp_path):
     assert context_menu_called is True
     assert context_menu_background is True
     _cleanup_model(model)
+
+
+def test_thumbnail_view_mixed_entries_uniform_visual_rect(qtbot, tmp_path):
+    """Mixed folders, category files, extension-less files, and aspect-ratio images share one card size."""
+    from PySide6.QtGui import QColor, QImage
+    from PySide6.QtWidgets import QStyleOptionViewItem
+
+    (tmp_path / "alpha_folder").mkdir()
+    (tmp_path / "archive.zip").write_bytes(b"zip")
+    (tmp_path / "readme.txt").write_text("hello")
+    (tmp_path / "Makefile").write_text("all:\n")
+
+    wide = QImage(200, 60, QImage.Format.Format_RGB32)
+    wide.fill(QColor(220, 80, 80))
+    wide.save(str(tmp_path / "wide.png"), "PNG")
+
+    tall = QImage(60, 200, QImage.Format.Format_RGB32)
+    tall.fill(QColor(80, 120, 220))
+    tall.save(str(tmp_path / "tall.png"), "PNG")
+
+    model = FileSystemModel()
+    model.set_thumbnail_mode(True)
+    model.navigate_to(str(tmp_path), push_history=False)
+    qtbot.waitUntil(
+        lambda: model.rowCount() >= 7 and (model._loader is None or not model._loader.isRunning()),
+        timeout=DEFAULT_WAIT_TIMEOUT,
+    )
+
+    thumb = ThumbnailView(model)
+    thumb.resize(700, 500)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    # Trigger thumbnail requests and wait for both PNGs to finish decoding.
+    for r in range(model.rowCount()):
+        model.data(model.index(r, 0), Qt.ItemDataRole.DecorationRole)
+    qtbot.waitUntil(
+        lambda: all(
+            model._thumb_mgr is not None
+            and model._thumb_mgr.cached_icon(
+                str(tmp_path / name),
+                96,
+                (tmp_path / name).stat().st_mtime,
+            )
+            is not None
+            for name in ("wide.png", "tall.png")
+        ),
+        timeout=DEFAULT_WAIT_TIMEOUT,
+    )
+    thumb.doItemsLayout()
+
+    opt = QStyleOptionViewItem()
+    thumb.initViewItemOption(opt)
+    delegate = thumb.itemDelegate()
+    expected = delegate.sizeHint(opt, model.index(0, 0))
+    assert expected.height() >= thumb._current_thumb_size
+
+    for r in range(model.rowCount()):
+        vr = thumb.visualRect(model.index(r, 0))
+        assert vr.size() == expected, (
+            f"Row {r} ({model.entry_at(r).name}) visualRect {vr.size()} != {expected}"
+        )
+    _cleanup_model(model)
+
+
+def test_thumbnail_view_zoom_updates_uniform_card_sizes(qtbot, tmp_path):
+    """Zooming ThumbnailView updates gridSize and keeps all visualRect sizes uniform."""
+    from PySide6.QtWidgets import QStyleOptionViewItem
+
+    (tmp_path / "folder").mkdir()
+    (tmp_path / "archive.zip").write_bytes(b"zip")
+    (tmp_path / "note.txt").write_text("hi")
+
+    model = FileSystemModel()
+    model.set_thumbnail_mode(True)
+    model.navigate_to(str(tmp_path), push_history=False)
+    qtbot.waitUntil(
+        lambda: model.rowCount() >= 4 and (model._loader is None or not model._loader.isRunning()),
+        timeout=DEFAULT_WAIT_TIMEOUT,
+    )
+
+    thumb = ThumbnailView(model)
+    thumb.resize(700, 500)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    opt = QStyleOptionViewItem()
+    delegate = thumb.itemDelegate()
+
+    thumb.set_thumbnail_size(48)
+    thumb.initViewItemOption(opt)
+    small_expected = delegate.sizeHint(opt, model.index(0, 0))
+    small_grid = thumb.gridSize()
+
+    thumb.set_thumbnail_size(160)
+    thumb.initViewItemOption(opt)
+    large_expected = delegate.sizeHint(opt, model.index(0, 0))
+    large_grid = thumb.gridSize()
+
+    assert large_grid.width() > small_grid.width()
+    assert large_grid.height() > small_grid.height()
+    assert large_expected.height() > small_expected.height()
+    for r in range(model.rowCount()):
+        assert thumb.visualRect(model.index(r, 0)).size() == large_expected
+    _cleanup_model(model)
+
+
+def test_thumbnail_delegate_optical_icon_sizing_ratios(qtbot, tmp_path):
+    """System icons are slightly scaled down and category icons enlarged harmoniously."""
+    from PySide6.QtCore import QRect
+    from PySide6.QtGui import QColor, QImage, QPainter, QPixmap
+    from PySide6.QtWidgets import QStyleOptionViewItem
+    from atbcmder.ui.delegates import ThumbnailItemDelegate
+
+    (tmp_path / "folder").mkdir()
+    (tmp_path / "archive.zip").write_bytes(b"zip")
+    img = QImage(160, 90, QImage.Format.Format_RGB32)
+    img.fill(QColor(40, 180, 100))
+    img.save(str(tmp_path / "photo.png"), "PNG")
+
+    model = FileSystemModel()
+    model.set_thumbnail_mode(True)
+    model.navigate_to(str(tmp_path), push_history=False)
+    qtbot.waitUntil(
+        lambda: model.rowCount() >= 4 and (model._loader is None or not model._loader.isRunning()),
+        timeout=DEFAULT_WAIT_TIMEOUT,
+    )
+
+    thumb = ThumbnailView(model)
+    qtbot.addWidget(thumb)
+    delegate = ThumbnailItemDelegate(thumb)
+
+    preview_box = 82
+    sys_target = delegate.icon_target_size(preview_box, "system")
+    cat_target = delegate.icon_target_size(preview_box, "category")
+    thumb_target = delegate.icon_target_size(preview_box, "thumbnail")
+
+    assert sys_target < preview_box
+    assert cat_target >= int(preview_box * 0.65)
+    assert thumb_target == preview_box
+
+    opt = QStyleOptionViewItem()
+    thumb.initViewItemOption(opt)
+    card_size = delegate.sizeHint(opt, model.index(0, 0))
+    opt.rect = QRect(0, 0, card_size.width(), card_size.height())
+
+    pix = QPixmap(card_size)
+    for r in range(model.rowCount()):
+        pix.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pix)
+        try:
+            delegate.paint(painter, opt, model.index(r, 0))
+        finally:
+            painter.end()
+        assert not pix.isNull()
+    _cleanup_model(model)

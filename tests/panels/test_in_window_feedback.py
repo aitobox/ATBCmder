@@ -121,3 +121,27 @@ def test_no_information_alerts_left_where_results_moved():
     }
     for name, expected in moved.items():
         assert (src / name).read_text(encoding="utf-8").count("QMessageBox.information") == expected, name
+
+
+def test_banner_sits_above_bottom_button_box(qtbot):
+    from PySide6.QtCore import QPoint
+    from PySide6.QtWidgets import QDialogButtonBox
+
+    dlg = QDialog()
+    qtbot.addWidget(dlg)
+    dlg.resize(480, 320)
+    layout = QVBoxLayout(dlg)
+    layout.addStretch(1)
+    button_box = QDialogButtonBox(
+        QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel,
+        dlg,
+    )
+    layout.addWidget(button_box)
+    dlg.show()
+    qtbot.waitExposed(dlg)
+
+    assert notify_in_window(dlg, "Connection successful ✓") == "banner"
+    banner = dlg.findChild(FeedbackBanner)
+    assert banner is not None and banner.isVisible()
+    box_top = button_box.mapTo(dlg, QPoint(0, 0)).y()
+    assert banner.geometry().bottom() < box_top

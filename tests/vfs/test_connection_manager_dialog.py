@@ -190,3 +190,121 @@ def test_on_connect_after_save_preserves_password_in_session_cache(qapp, mock_vf
     assert VFSSessionCache.get_temp_password("sftp://user3@saveconnect.example.com:22") == "my_temp_password_999"
 
 
+@pytest.mark.parametrize("theme_name", ["stylish", "classic"])
+def test_bottom_buttons_and_hairlines_aligned(qapp, mock_vfs_config, theme_name):
+    from PySide6.QtCore import QPoint
+    from PySide6.QtWidgets import QFrame
+    from atbcmder.core.theme_manager import ThemeManager
+
+    tm = ThemeManager.instance()
+    prev_theme = tm.get_theme()
+    dlg = None
+    try:
+        tm.apply(theme_name)
+        dlg = ConnectionManagerDialog()
+        dlg.show()
+        qapp.processEvents()
+
+        buttons = [
+            dlg._btn_new,
+            dlg._btn_dup,
+            dlg._btn_delete,
+            dlg._btn_test,
+            dlg._btn_save,
+            dlg._btn_cancel,
+            dlg._btn_connect,
+        ]
+        geoms = [
+            (
+                btn.objectName() or btn.text(),
+                btn.mapTo(dlg, QPoint(0, 0)).y(),
+                btn.height(),
+                btn.mapTo(dlg, QPoint(0, 0)).y() + btn.height(),
+            )
+            for btn in buttons
+        ]
+        ys = {y for _, y, _, _ in geoms}
+        heights = {h for _, _, h, _ in geoms}
+        bottoms = {b for _, _, _, b in geoms}
+        assert len(ys) == 1, f"Button top y mismatch under {theme_name}: {geoms}"
+        assert len(heights) == 1, f"Button height mismatch under {theme_name}: {geoms}"
+        assert len(bottoms) == 1, f"Button bottom y mismatch under {theme_name}: {geoms}"
+
+        btn_y = next(iter(ys))
+        bottom_hairlines = [
+            f.mapTo(dlg, QPoint(0, 0)).y()
+            for f in dlg.findChildren(QFrame, "DialogHairline")
+            if abs(f.mapTo(dlg, QPoint(0, 0)).y() - btn_y) < 30
+        ]
+        assert len(bottom_hairlines) == 2, f"Expected 2 bottom hairlines under {theme_name}, got {bottom_hairlines}"
+        assert len(set(bottom_hairlines)) == 1, f"Bottom hairlines misaligned under {theme_name}: {bottom_hairlines}"
+    finally:
+        if dlg is not None:
+            dlg.done(0)
+        tm.apply(prev_theme)
+
+
+def test_status_feedback_routes_to_inline_label_without_overlap_and_clears(qapp, mock_vfs_config):
+    from PySide6.QtCore import QPoint, QRect
+    from atbcmder.ui.in_window_feedback import notify_in_window
+
+    dlg = ConnectionManagerDialog()
+    try:
+        dlg.show()
+        qapp.processEvents()
+
+        target = notify_in_window(dlg, "Connection successful ✓")
+        qapp.processEvents()
+        assert target == "label"
+        assert dlg.status_label.text() == "Connection successful ✓"
+
+        status_rect = QRect(dlg.status_label.mapTo(dlg, QPoint(0, 0)), dlg.status_label.size())
+        edit_rect = QRect(dlg._edit.mapTo(dlg, QPoint(0, 0)), dlg._edit.size())
+        assert not status_rect.intersects(edit_rect)
+        for btn in (
+            dlg._btn_new,
+            dlg._btn_dup,
+            dlg._btn_delete,
+            dlg._btn_test,
+            dlg._btn_save,
+            dlg._btn_cancel,
+            dlg._btn_connect,
+        ):
+            btn_rect = QRect(btn.mapTo(dlg, QPoint(0, 0)), btn.size())
+            assert not status_rect.intersects(btn_rect), f"status_label overlaps {btn.text()}"
+
+        # _on_new clears stale status
+        dlg._on_new()
+        assert dlg.status_label.text() == ""
+
+        # _on_form_changed clears stale status
+        dlg.status_label.setText("stale")
+        dlg._on_form_changed()
+        assert dlg.status_label.text() == ""
+
+        # _on_save displays saved message and leaves it visible
+        dlg._edit.label_edit.setText("InlineStatusConn")
+        dlg._edit.scheme_combo.setCurrentText("sftp")
+        dlg._edit.host_edit.setText("inline.example.com")
+        dlg._edit.user_edit.setText("tester")
+        dlg._on_save()
+        assert "InlineStatusConn" in dlg.status_label.text()
+
+        # _on_list_selection_changed clears stale status
+        dlg._on_list_selection_changed(None, None)
+        assert dlg.status_label.text() == ""
+
+        # _on_test clears stale status before starting worker
+        dlg._on_new()
+        dlg._edit.scheme_combo.setCurrentText("sftp")
+        dlg._edit.host_edit.setText("inline.example.com")
+        dlg.status_label.setText("previous message")
+        with patch("atbcmder.ui.connection_manager_dialog._TestWorker") as mock_worker_cls:
+            mock_worker = MagicMock()
+            mock_worker_cls.return_value = mock_worker
+            dlg._on_test()
+        assert dlg.status_label.text() == ""
+    finally:
+        dlg.done(0)
+
+

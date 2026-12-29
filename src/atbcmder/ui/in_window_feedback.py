@@ -13,9 +13,9 @@ from __future__ import annotations
 
 import logging
 
-from PySide6.QtCore import QEvent, QObject, Qt, QTimer
+from PySide6.QtCore import QEvent, QObject, QPoint, Qt, QTimer
 from PySide6.QtGui import QAccessible
-from PySide6.QtWidgets import QLabel, QMainWindow, QStatusBar, QWidget
+from PySide6.QtWidgets import QDialogButtonBox, QLabel, QMainWindow, QStatusBar, QWidget
 
 logger = logging.getLogger(__name__)
 
@@ -78,10 +78,21 @@ class FeedbackBanner(QLabel):
         window = self.parentWidget()
         if window is None:
             return
-        width = max(200, min(window.width() - 24, 560))
+        max_width = max(200, min(window.width() - 24, 560))
+        self.setMinimumSize(0, 0)
+        self.setMaximumSize(max_width, 16777215)
+        self.adjustSize()
+        width = max(min(200, max_width), min(self.sizeHint().width(), max_width))
         self.setFixedWidth(width)
         self.adjustSize()
-        self.move((window.width() - width) // 2, max(0, window.height() - self.height() - 12))
+        bottom_limit = window.height() - 12
+        for button_box in window.findChildren(QDialogButtonBox):
+            if not button_box.isVisible():
+                continue
+            box_top = button_box.mapTo(window, QPoint(0, 0)).y()
+            if box_top + button_box.height() >= window.height() // 2:
+                bottom_limit = min(bottom_limit, box_top - 12)
+        self.move((window.width() - width) // 2, max(0, bottom_limit - self.height()))
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         if watched is self.parentWidget() and event.type() == QEvent.Type.Resize and self.isVisible():

@@ -362,7 +362,7 @@ class ConnectionManagerDialog(QDialog):
         left = QWidget()
         left.setObjectName("ConnectionSidebarPane")
         left_layout = QVBoxLayout(left)
-        left_layout.setContentsMargins(*insets("none", "lg", "none", "md"))
+        left_layout.setContentsMargins(*insets("none", "lg", "none", "window"))
         left_layout.setSpacing(space("sm"))
 
         self._lbl_saved = QLabel(tr("Saved Connections"))
@@ -387,7 +387,7 @@ class ConnectionManagerDialog(QDialog):
 
         # Action buttons under the list (plain text — no icons or emoji, per test_p1_125)
         btn_bar = QHBoxLayout()
-        btn_bar.setContentsMargins(*insets("lg", "xs", "lg", "none"))
+        btn_bar.setContentsMargins(*insets("lg", "xxs", "lg", "none"))
         btn_bar.setSpacing(space("xs"))
         self._btn_new = QPushButton(tr("➕ New").lstrip("➕ ").strip())
         self._btn_new.setAutoDefault(False)
@@ -422,6 +422,13 @@ class ConnectionManagerDialog(QDialog):
         self._edit = _EditPanel()
         self._edit._cm = self._cm
         right_layout.addWidget(self._edit, 1)
+
+        self.status_label = QLabel("")
+        self.status_label.setObjectName("ConnectionStatusLabel")
+        self.status_label.setWordWrap(True)
+        self.status_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        bind_style(self.status_label, "color: {secondary};")
+        right_layout.addWidget(self.status_label)
 
         right_layout.addWidget(make_hairline_divider(right))
 
@@ -538,6 +545,7 @@ class ConnectionManagerDialog(QDialog):
         current: Optional[QListWidgetItem],
         previous: Optional[QListWidgetItem],
     ) -> None:
+        self.status_label.clear()
         if current is None:
             self._current_label = None
             self._is_new = False
@@ -554,6 +562,7 @@ class ConnectionManagerDialog(QDialog):
             self._set_buttons_enabled(True)
 
     def _on_form_changed(self) -> None:
+        self.status_label.clear()
         self._btn_save.setEnabled(True)
         self._btn_connect.setEnabled(True)
         self._btn_test.setEnabled(True)
@@ -563,6 +572,7 @@ class ConnectionManagerDialog(QDialog):
     # ------------------------------------------------------------------
 
     def _on_new(self) -> None:
+        self.status_label.clear()
         self._current_label = None
         self._is_new = True
         self._edit.clear()
@@ -728,6 +738,7 @@ class ConnectionManagerDialog(QDialog):
         cfg = self._edit.build()
         if not self._validate_config(cfg):
             return
+        self.status_label.clear()
         self._retire_test_worker()
         self._btn_test.setEnabled(False)
         self._btn_test.setText(tr("Testing…"))

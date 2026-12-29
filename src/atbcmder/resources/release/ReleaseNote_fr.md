@@ -1,7 +1,11 @@
-CurrentVersion: 4.0.3
+CurrentVersion: 4.1.0
 
 Release Note:
 ===========
+
+## 4.1.0 (2026-12-29)
+
+- Harmonisation des cartes et des icônes en vue miniatures : Uniformisation de la disposition des cartes pour tous les types de fichiers et d'aperçus dans la vue miniatures, avec un rééquilibrage des proportions entre dossiers, icônes sémantiques et vignettes d'images
 
 ## 4.0.3 (2026-12-29)
 

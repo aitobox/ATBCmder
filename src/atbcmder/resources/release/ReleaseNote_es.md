@@ -1,7 +1,11 @@
-CurrentVersion: 4.0.3
+CurrentVersion: 4.1.0
 
 Release Note:
 ===========
+
+## 4.1.0 (2026-12-29)
+
+- Diseño unificado de tarjetas y tamaños de iconos equilibrados en vista de miniaturas: Estandarizada la geometría de las tarjetas para todos los tipos de archivo y vistas previas en la vista de miniaturas, equilibrando las proporciones entre carpetas, iconos semánticos y miniaturas de imagen
 
 ## 4.0.3 (2026-12-29)
 

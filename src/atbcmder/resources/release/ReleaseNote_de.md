@@ -1,7 +1,11 @@
-CurrentVersion: 4.0.3
+CurrentVersion: 4.1.0
 
 Release Note:
 ===========
+
+## 4.1.0 (2026-12-29)
+
+- Einheitliches Kartenlayout & ausgewogene Icongrößen in der Miniaturansicht: Kartenabmessungen über alle Dateitypen und Vorschauzustände hinweg vereinheitlicht sowie Proportionen von Ordner-, semantischen Datei- und Bildvorschau-Icons für ein ruhigeres, harmonisches Rasterbild ausbalanciert
 
 ## 4.0.3 (2026-12-29)
 

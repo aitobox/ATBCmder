@@ -1,7 +1,11 @@
-CurrentVersion: 4.0.3
+CurrentVersion: 4.1.0
 
 Release Note:
 ===========
+
+## 4.1.0 (2026-12-29)
+
+- Unified Thumbnail View Card Layout & Balanced Icon Sizes: Standardized card geometry across all file types and preview states in Thumbnail View while balancing folder, semantic file, and image thumbnail proportions for a cleaner, more cohesive grid browsing experience
 
 ## 4.0.3 (2026-12-29)
 

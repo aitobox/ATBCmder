@@ -1,7 +1,12 @@
-CurrentVersion: 4.0.2
+CurrentVersion: 4.0.3
 
 Release Note:
 ===========
+
+## 4.0.3 (2026-12-29)
+
+- Correcciones SMB (prueba de conexión, subcarpetas y tiempo de espera): Reparada la función «Probar conexión» en SMB para que funcione con fiabilidad e informe siempre del resultado (Fixes #463, #465); corregida la apertura de subcarpetas y archivos en recursos SMB montados (Fixes #464, #466) y aplicado el tiempo de espera guardado al conectar (#467)
+- Alineación de botones del gestor de conexiones: Alineados los botones inferiores en el diálogo del gestor de conexiones evitando solapamientos con los avisos de estado
 
 ## 4.0.2 (2026-12-28)
 

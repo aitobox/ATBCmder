@@ -1,7 +1,12 @@
-CurrentVersion: 4.0.2
+CurrentVersion: 4.0.3
 
 Release Note:
 ===========
+
+## 4.0.3 (2026-12-29)
+
+- SMB Share Connection Test, Subfolder Access & Timeout Fixes: Fixed SMB "Test Connection" so it executes reliably and always reports a clear result (Fixes #463, #465); enabled opening subfolders and files on mounted SMB shares (Fixes #464, #466); honored the saved timeout configuration when connecting to SMB shares (#467)
+- Connection Manager Button Alignment & Feedback Spacing: Aligned the bottom action buttons in the Connection Manager dialog and prevented status feedback messages from overlapping controls
 
 ## 4.0.2 (2026-12-28)
 

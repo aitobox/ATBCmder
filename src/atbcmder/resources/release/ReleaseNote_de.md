@@ -1,7 +1,12 @@
-CurrentVersion: 4.0.2
+CurrentVersion: 4.0.3
 
 Release Note:
 ===========
+
+## 4.0.3 (2026-12-29)
+
+- SMB-Freigabe-Verbindungstest, Unterordnerzugriff & Timeout-Korrekturen: SMB-„Verbindung testen“ wieder funktionsfähig gemacht und sichergestellt, dass stets ein klares Ergebnis gemeldet wird (Fixes #463, #465); Öffnen von Unterordnern und Dateien auf eingehängten SMB-Freigaben behoben (Fixes #464, #466) sowie gespeichertes Timeout beim SMB-Verbindungsaufbau korrekt angewendet (#467)
+- Ausrichtung der Schaltflächen im Verbindungsmanager: Untere Aktionsschaltflächen im Verbindungsmanager-Dialog sauber ausgerichtet und Überlappungen mit Statusmeldungen verhindert
 
 ## 4.0.2 (2026-12-28)
 

@@ -1,7 +1,12 @@
-CurrentVersion: 4.0.2
+CurrentVersion: 4.0.3
 
 Release Note:
 ===========
+
+## 4.0.3 (2026-12-29)
+
+- Correctifs SMB (test de connexion, sous-dossiers et délai d'attente) : Rétablissement du bouton « Tester la connexion » SMB avec notification systématique du résultat (Fixes #463, #465) ; correction de l'ouverture des sous-dossiers et fichiers sur les partages SMB montés (Fixes #464, #466) et application fidèle du délai d'attente enregistré lors de la connexion SMB (#467)
+- Alignement des boutons du gestionnaire de connexions : Alignement des boutons inférieurs du gestionnaire de connexions et suppression des chevauchements avec les messages de retour
 
 ## 4.0.2 (2026-12-28)
 

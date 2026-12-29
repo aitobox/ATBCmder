@@ -340,13 +340,23 @@ class DirectoryLoader(QThread):
             if needs_encoding_fix:
                 details = fix_vfs_details(details)
 
+            listed_url = parse_vfs_url(vfs_uri)
+
+            def entry_uri(item_path: str, basename: str) -> str:
+                if listed_url is not None and listed_url.scheme.lower() == "smb":
+                    # SMB is listed through its local mount, so item_path is a path
+                    # on this machine. Rebuild the remote path from the listed folder.
+                    remote_dir = listed_url.path.rstrip("/")
+                    return dataclasses.replace(listed_url, path=f"{remote_dir}/{basename}").uri
+                return make_vfs_uri(vfs_uri, item_path)
+
             entries: list[FileEntry] = []
             norm_path = clean_path.rstrip("/")
             for item in details:
                 if isinstance(item, str):
                     item_path = item
                     basename = item_path.rstrip("/").split("/")[-1] or item_path
-                    vfs_full = make_vfs_uri(vfs_uri, item_path)
+                    vfs_full = entry_uri(item_path, basename)
                     fe = FileEntry.virtual(name=basename, is_dir=False, size=0, mtime=0.0, path=vfs_full)
                 else:
                     item_path = str(item.get("name", ""))
@@ -372,7 +382,7 @@ class DirectoryLoader(QThread):
                     else:
                         mtime = 0.0
 
-                    vfs_full = make_vfs_uri(vfs_uri, item_path)
+                    vfs_full = entry_uri(item_path, basename)
                     fe = FileEntry.virtual(name=basename, is_dir=is_dir, size=size, mtime=mtime, path=vfs_full)
 
                 if not self._show_hidden and fe.is_hidden:

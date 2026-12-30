@@ -182,9 +182,10 @@ def test_mac_file_item_delegate_paint_hover_selected(qtbot, tmp_path):
     finally:
         painter.end()
 
-    # Selected color inside the rounded capsule must have blue dominant
+    # Marked row inside the rounded capsule uses the warm amber marked token (not overridden by hover).
     selected_color = pixmap.toImage().pixelColor(80, 15)
-    assert selected_color.blue() > selected_color.red()
+    assert selected_color == QColor(ThemeManager.instance().tokens().marked)
+    assert selected_color.red() > selected_color.blue()
 
 
 def test_thumbnail_item_delegate_paint_hover_unselected(qtbot, tmp_path):

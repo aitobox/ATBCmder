@@ -205,6 +205,8 @@ class FileTableView(QTableView):
 
     def __init__(self, model: FileSystemModel, parent: QWidget | None = None, side: str = "left") -> None:
         super().__init__(parent)
+        self._connected_source_model: object | None = None
+        self._last_max_visible_size: int = 0
         self.setModel(model)
         self._side = side
         self._cfg = Config()
@@ -520,9 +522,53 @@ class FileTableView(QTableView):
         self._natural_widths_cache_key = None
         self._date_width_cache = None
 
+    def _disconnect_source_model_signals(self) -> None:
+        src = self._connected_source_model
+        if src is None:
+            return
+        self._connected_source_model = None
+        for sig_name, slot in (
+            ("selection_changed", self._on_source_selection_changed),
+            ("summary_changed", self._on_source_summary_changed),
+        ):
+            sig = getattr(src, sig_name, None)
+            if sig is not None:
+                try:
+                    sig.disconnect(slot)
+                except (RuntimeError, TypeError):
+                    pass
+
+    def _connect_source_model_signals(self, model: object) -> None:
+        src = _source_model(model) if model is not None else None
+        if src is None:
+            self._last_max_visible_size = 0
+            return
+        self._connected_source_model = src
+        self._last_max_visible_size = src.max_visible_size() if hasattr(src, "max_visible_size") else 0
+        if hasattr(src, "selection_changed"):
+            src.selection_changed.connect(self._on_source_selection_changed)
+        if hasattr(src, "summary_changed"):
+            src.summary_changed.connect(self._on_source_summary_changed)
+
+    def _on_source_selection_changed(self, *_args: object) -> None:
+        # Repaint visual neighbours so contiguous marked group borders update under any sort order.
+        self.viewport().update()
+
+    def _on_source_summary_changed(self) -> None:
+        src = self._connected_source_model
+        if src is None or not hasattr(src, "max_visible_size"):
+            return
+        new_max = src.max_visible_size()
+        if new_max != self._last_max_visible_size:
+            self._last_max_visible_size = new_max
+            # Qt's update() natively coalesces multiple calls per tick without re-sorting proxies.
+            self.viewport().update()
+
     def setModel(self, model) -> None:
+        self._disconnect_source_model_signals()
         self._invalidate_natural_widths_cache()
         super().setModel(model)
+        self._connect_source_model_signals(model)
 
     def changeEvent(self, event: QEvent) -> None:
         if event.type() in (
@@ -602,6 +648,9 @@ class FileTableView(QTableView):
     def _on_model_reset(self) -> None:
         """Re-apply column widths and restore scroll position after a directory load/filter reset."""
         self._hovered_row = -1
+        src = self._connected_source_model
+        if src is not None and hasattr(src, "max_visible_size"):
+            self._last_max_visible_size = src.max_visible_size()
         # A quick-filter keystroke only hides rows: keep the widths fitted to
         # the full listing instead of re-measuring every cell per keystroke.
         if not getattr(self.model(), "filter_reset_in_progress", False):

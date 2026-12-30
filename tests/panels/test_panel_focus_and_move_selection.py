@@ -107,18 +107,9 @@ def test_delegate_unfocused_active_row_not_highlighted(qtbot, tmp_path):
     delegate.paint(painter1, option1, idx1)
     painter1.end()
 
-    # Marked row should have soft blue background (approx #D6E8FD or similar light blue).
-    # Allow ~6% tolerance per channel to accommodate platform rendering variation.
+    # Marked row should use the warm amber marked fill in both light and dark modes.
     pixel1 = image1.pixelColor(100, 12)
-    r1, g1, b1 = pixel1.red(), pixel1.green(), pixel1.blue()
-    if ThemeManager.instance().is_dark():
-        assert b1 > g1 > r1 and b1 > 50, (
-            f"Marked row should show soft blue selection highlight in dark mode, got {pixel1.name()}"
-        )
-    else:
-        assert b1 > g1 > r1 and b1 > 200 and r1 > 180, (
-            f"Marked row should show soft blue selection highlight, got {pixel1.name()}"
-        )
+    assert pixel1 == QColor(ThemeManager.instance().tokens().marked)
 
 
 def test_view_focus_events(qtbot, tmp_path):

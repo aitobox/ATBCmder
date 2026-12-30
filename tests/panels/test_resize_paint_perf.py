@@ -223,14 +223,16 @@ def test_mac_file_item_delegate_paints_directly_without_qstyle_draw_control(qtbo
         painter.end()
 
         tokens = tm.tokens()
-        assert img_name.pixelColor(230, 14).name().upper() == tokens.file_current
-        # Mark checkmark badge drawn inside reserved left slot [5..17]
+        from atbcmder.ui.file_row_style import RowState, resolve_row_style
+        both_style = resolve_row_style(tokens, RowState(current=True, marked=True, focused=True))
+        # Current + marked keeps warm amber fill and layers the cursor outline inset inside.
+        assert img_name.pixelColor(230, 14).name().upper() == tokens.marked
         assert any(
-            img_name.pixelColor(x, y).name().upper() == tokens.accent
-            for x in range(5, 18) for y in range(6, 22)
+            img_name.pixelColor(x, y).name().upper() == both_style.cursor_outline
+            for x in range(5, 20) for y in range(2, 26)
         )
 
-        # 2. Size cell: right-aligned tabular numerals
+        # 2. Size cell: right-aligned tabular numerals over proportional marked size bar
         img_size = QImage(120, 28, QImage.Format.Format_ARGB32)
         img_size.fill(Qt.GlobalColor.white)
         opt_size = QStyleOptionViewItem(opt)
@@ -238,10 +240,10 @@ def test_mac_file_item_delegate_paints_directly_without_qstyle_draw_control(qtbo
         painter = QPainter(img_size)
         delegate.paint(painter, opt_size, model.index(0, COL_IDX["size"]))
         painter.end()
-        # Right half contains text pixels; far left remains background
-        assert img_size.pixelColor(6, 14).name().upper() == tokens.file_current
+        # Inset margin outside capsule stays surface; size bar fills inside with marked_text.
+        assert img_size.pixelColor(6, 14).name().upper() == tokens.size_bar_marked
         assert any(
-            img_size.pixelColor(x, y).name().upper() == tokens.file_current_text
+            img_size.pixelColor(x, y).name().upper() == tokens.marked_text
             for x in range(60, 118) for y in range(4, 24)
         )
 
@@ -265,7 +267,7 @@ def test_mac_file_item_delegate_paints_directly_without_qstyle_draw_control(qtbo
         painter = QPainter(img_tag)
         color_delegate.paint(painter, opt_tag, model.index(0, COL_IDX["color_tag"]))
         painter.end()
-        assert img_tag.pixelColor(2, 14).name().upper() == tokens.file_current
+        assert img_tag.pixelColor(2, 14).name().upper() == tokens.marked
         assert any(
             img_tag.pixelColor(x, y).red() > img_tag.pixelColor(x, y).green() + 40
             for x in range(48) for y in range(28)
@@ -286,8 +288,8 @@ def test_mac_file_item_delegate_paints_directly_without_qstyle_draw_control(qtbo
         painter = QPainter(img_std)
         delegate.paint(painter, opt_std, std_model.index(0, 0))
         painter.end()
-        # Green icon rendered near x = 22 + 3 = 25
-        assert img_std.pixelColor(30, 14).green() > 150
+        # Normal mode collapses the 22px mark gutter: green icon renders at INSET_MARGIN_X + 3 = 7..23.
+        assert img_std.pixelColor(15, 14).green() > 150
 
         assert draw_control_calls == 0
     finally:

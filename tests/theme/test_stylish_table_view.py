@@ -359,10 +359,10 @@ def test_mark_gutter_reserved_with_badge_in_high_contrast(stylish_tokens, hc_tok
     assert tokens.marked in gutter_colors
     first_ink = min(x for x in range(_COL_W) for y in range(4, 20) if _hex(image, x, y) != tokens.surface)
     assert first_ink >= MacFileItemDelegate.MARK_SLOT_WIDTH
-    # sizeHint reserves the same gutter.
+    # sizeHint reserves the 22px mark gutter in HC vs 4px capsule inset in normal mode.
     ThemeManager.instance()._tokens = stylish_tokens
     normal_hint = delegate.sizeHint(opt, model.index(0, 0)).width()
-    assert hc_hint - normal_hint == MacFileItemDelegate.MARK_SLOT_WIDTH
+    assert hc_hint - normal_hint == MacFileItemDelegate.MARK_SLOT_WIDTH - MacFileItemDelegate.INSET_MARGIN_X
 
 
 class _SizedModel(QStandardItemModel):
@@ -505,3 +505,122 @@ def test_thumbnail_marked_rim_without_cursor(stylish_tokens):
     image = _paint_thumbnail(model, QStyle.StateFlag.State_None)
     assert _hex(image, 2, 70) == tokens.marked_border
     assert _hex(image, 60, 40) == tokens.marked
+
+
+def test_file_table_view_repaints_adjacent_row_on_selection_changed(qtbot, qapp, stylish_tokens):
+    from atbcmder.core.fs_model import FileEntry, FileSystemModel
+    from atbcmder.ui.file_table_view import FileTableView
+
+    model = FileSystemModel()
+    model._entries = [
+        FileEntry.virtual("alpha.txt", is_dir=False, size=10),
+        FileEntry.virtual("beta.txt", is_dir=False, size=20),
+        FileEntry.virtual("gamma.txt", is_dir=False, size=30),
+    ]
+    view = FileTableView(model)
+    qtbot.addWidget(view)
+    view.setItemDelegate(MacFileItemDelegate(view))
+    painted_rows: list[int] = []
+
+    class _SpyDelegate(MacFileItemDelegate):
+        def paint(self, painter, option, index):
+            painted_rows.append(index.row())
+            super().paint(painter, option, index)
+
+    view.setItemDelegate(_SpyDelegate(view))
+    view.resize(400, 160)
+    view.show()
+    qapp.processEvents()
+
+    # Mark row 0 first, then mark adjacent row 1: row 0 must also repaint so its bottom border merges.
+    model.toggle_selection(0)
+    qapp.processEvents()
+    painted_rows.clear()
+
+    model.toggle_selection(1)
+    qapp.processEvents()
+    assert 0 in painted_rows and 1 in painted_rows
+
+    # Unmarking row 1 must repaint row 0 again so its closed bottom border returns.
+    painted_rows.clear()
+    model.toggle_selection(1)
+    qapp.processEvents()
+    assert 0 in painted_rows
+
+
+def test_file_table_view_repaints_size_bars_when_max_visible_size_changes(qtbot, qapp, stylish_tokens):
+    from atbcmder.core.fs_model import FileEntry, FileSystemModel
+    from atbcmder.ui.file_table_view import FileTableView
+
+    model = FileSystemModel()
+    model.beginResetModel()
+    model._entries = [
+        FileEntry.virtual("dir_a", is_dir=True, size=-1),
+        FileEntry.virtual("big.bin", is_dir=False, size=100),
+    ]
+    model._invalidate_summary_cache(emit=False)
+    model.endResetModel()
+    view = FileTableView(model)
+    qtbot.addWidget(view)
+    painted_cells: list[tuple[int, int]] = []
+
+    class _SpyDelegate(MacFileItemDelegate):
+        def paint(self, painter, option, index):
+            painted_cells.append((index.row(), index.column()))
+            super().paint(painter, option, index)
+
+    view.setItemDelegate(_SpyDelegate(view))
+    view.resize(500, 160)
+    view.show()
+    qapp.processEvents()
+
+    # Updating dir_a to 1000 changes max_visible_size() from 100 -> 1000, so big.bin's bar must repaint.
+    painted_cells.clear()
+    model.set_entry_size(0, 1000)
+    qapp.processEvents()
+    assert (1, COL_IDX["size"]) in painted_cells
+
+    # Updating a non-max row (100 -> 200) keeps max_visible_size() at 1000, so other rows stay untouched.
+    painted_cells.clear()
+    model.set_entry_size(1, 200)
+    qapp.processEvents()
+    assert (0, COL_IDX["size"]) not in painted_cells
+
+
+def test_file_table_view_set_model_reconnects_source_signals(qtbot, qapp, stylish_tokens):
+    from atbcmder.core.fs_model import FileEntry, FileSystemModel
+    from atbcmder.ui.file_table_view import FileTableView
+
+    m1 = FileSystemModel()
+    m1._entries = [FileEntry.virtual("one.txt", is_dir=False, size=10)]
+    m2 = FileSystemModel()
+    m2._entries = [FileEntry.virtual("two.txt", is_dir=False, size=100)]
+
+    view = FileTableView(m1)
+    qtbot.addWidget(view)
+    painted: list[int] = []
+
+    class _SpyDelegate(MacFileItemDelegate):
+        def paint(self, painter, option, index):
+            painted.append(index.row())
+            super().paint(painter, option, index)
+
+    view.setItemDelegate(_SpyDelegate(view))
+    view.resize(400, 120)
+    view.show()
+    qapp.processEvents()
+
+    proxy = QSortFilterProxyModel()
+    proxy.setSourceModel(m2)
+    view.setModel(proxy)
+    qapp.processEvents()
+
+    painted.clear()
+    m1.toggle_selection(0)
+    qapp.processEvents()
+    assert painted == []
+
+    m2.toggle_selection(0)
+    qapp.processEvents()
+    assert 0 in painted
+

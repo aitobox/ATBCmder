@@ -13,51 +13,78 @@ from atbcmder.ui.thumbnail_view import ThumbnailView
 @pytest.mark.parametrize("name", ["filename_boundary", "临界宽度文件名"])
 @pytest.mark.parametrize("font_size", [14, 28])
 @pytest.mark.parametrize("show_icons", [False, True])
-def test_name_tooltips_include_reserved_mark_width(qapp, qtbot, name, font_size, show_icons):
-    """Hover and keyboard hints must detect text clipped by the mark slot."""
+def test_name_tooltips_include_reserved_mark_width(qapp, qtbot, monkeypatch, name, font_size, show_icons):
+    """Normal mode collapses the 22px mark gutter (keeping 4px inset); HC mode reserves 22px."""
     from PySide6.QtGui import QFont
     from PySide6.QtWidgets import QStyledItemDelegate
     from atbcmder.core.config import Config
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.core.theme_tokens import AppearanceState, resolve_tokens
 
-    Config().set("view", "show_icons", show_icons)
-    model = FileSystemModel()
-    model._entries = [FileEntry.virtual(name, is_dir=False)]
-    view = FileTableView(model)
-    # Exercise the delegate that paints the mark slot regardless of prior theme tests.
-    view.setItemDelegate(MacFileItemDelegate(view))
-    qtbot.addWidget(view)
-    font = QFont(view.font())
-    font.setPointSize(font_size)
-    view.setFont(font)
-    view.resize(1200, 240)
-    view.show()
-    qapp.processEvents()
-    index = model.index(0, 0)
-    option = QStyleOptionViewItem()
-    view.initViewItemOption(option)
-    # Qt's ordinary icon/text width excludes our separately painted 22 px mark slot.
-    ordinary_width = QStyledItemDelegate(view).sizeHint(option, index).width()
-    assert bool(index.data(Qt.ItemDataRole.DecorationRole)) is show_icons
-    view.setColumnWidth(0, ordinary_width + 11)
-    delegate = view.itemDelegateForIndex(index)
-    for marked in (False, True):
-        model._selected = {0} if marked else set()
-        for column in (0, 1):
-            hovered = model.index(0, column)
-            option.rect = view.visualRect(hovered)
-            point = option.rect.center()
-            event = QHelpEvent(QEvent.Type.ToolTip, point, view.viewport().mapToGlobal(point))
-            assert delegate.helpEvent(event, view, option, hovered)
-            assert QToolTip.text() == name
+    tm = ThemeManager.instance()
+    orig_theme = tm.get_theme()
+    tm.apply("stylish", "light")
+    try:
+        Config().set("view", "show_icons", show_icons)
+        model = FileSystemModel()
+        model._entries = [FileEntry.virtual(name, is_dir=False)]
+        view = FileTableView(model)
+        view.setItemDelegate(MacFileItemDelegate(view))
+        qtbot.addWidget(view)
+        font = QFont(view.font())
+        font.setPointSize(font_size)
+        view.setFont(font)
+        view.resize(1200, 240)
+        view.show()
+        qapp.processEvents()
+        index = model.index(0, 0)
+        option = QStyleOptionViewItem()
+        view.initViewItemOption(option)
+        ordinary_width = QStyledItemDelegate(view).sizeHint(option, index).width()
+        assert bool(index.data(Qt.ItemDataRole.DecorationRole)) is show_icons
+        delegate = view.itemDelegateForIndex(index)
+
+        # Normal mode: 0px mark gutter, 4px left capsule inset -> 1-4px truncation triggers tooltip,
+        # while +11px is NOT truncated.
+        view.setColumnWidth(0, ordinary_width + 2)
+        option.rect = view.visualRect(index)
+        point = option.rect.center()
+        event = QHelpEvent(QEvent.Type.ToolTip, point, view.viewport().mapToGlobal(point))
+        assert delegate.helpEvent(event, view, option, index)
+        assert QToolTip.text() == name
         assert view._check_and_show_selection_tooltip(index)
         assert QToolTip.text() == name
 
-    view.setColumnWidth(0, ordinary_width + 30)
-    option.rect = view.visualRect(index)
-    point = option.rect.center()
-    event = QHelpEvent(QEvent.Type.ToolTip, point, view.viewport().mapToGlobal(point))
-    assert not delegate.helpEvent(event, view, option, index)
-    assert not view._check_and_show_selection_tooltip(index)
+        view.setColumnWidth(0, ordinary_width + 11)
+        option.rect = view.visualRect(index)
+        point = option.rect.center()
+        event = QHelpEvent(QEvent.Type.ToolTip, point, view.viewport().mapToGlobal(point))
+        assert not delegate.helpEvent(event, view, option, index)
+        assert not view._check_and_show_selection_tooltip(index)
+
+        # High-contrast mode: reserves the 22px mark gutter, so +11px is truncated across columns.
+        monkeypatch.setattr(tm, "_tokens", resolve_tokens(AppearanceState(dark=False, high_contrast=True)))
+        for marked in (False, True):
+            model._selected = {0} if marked else set()
+            for column in (0, 1):
+                hovered = model.index(0, column)
+                option.rect = view.visualRect(hovered)
+                point = option.rect.center()
+                event = QHelpEvent(QEvent.Type.ToolTip, point, view.viewport().mapToGlobal(point))
+                assert delegate.helpEvent(event, view, option, hovered)
+                assert QToolTip.text() == name
+            assert view._check_and_show_selection_tooltip(index)
+            assert QToolTip.text() == name
+
+        view.setColumnWidth(0, ordinary_width + 30)
+        option.rect = view.visualRect(index)
+        point = option.rect.center()
+        event = QHelpEvent(QEvent.Type.ToolTip, point, view.viewport().mapToGlobal(point))
+        assert not delegate.helpEvent(event, view, option, index)
+        assert not view._check_and_show_selection_tooltip(index)
+    finally:
+        monkeypatch.undo()
+        tm.apply(orig_theme)
 
 
 @pytest.fixture

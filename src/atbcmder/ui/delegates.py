@@ -588,7 +588,9 @@ class MacFileItemDelegate(RenameDelegate):
     def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex) -> QSize:
         size = super().sizeHint(option, index)
         if index.column() == _COL_NAME:
-            size.setWidth(size.width() + _mark_slot_width(_theme_tokens()))
+            mark_slot = _mark_slot_width(_theme_tokens())
+            # Normal mode collapses the 22px mark gutter, keeping only the 4px left capsule inset.
+            size.setWidth(size.width() + (mark_slot or self.INSET_MARGIN_X))
         return size
 
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex) -> None:

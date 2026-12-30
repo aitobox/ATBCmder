@@ -62,7 +62,7 @@ from .sync_dirs_subdialogs import (
     SyncErrorsDialog,
 )
 from atbcmder.core.theme_metrics import insets, space
-from .dialog_chrome import FilterPillCheckBox, make_hairline_divider
+from .dialog_chrome import DialogCardFrame, FilterPillCheckBox, make_hairline_divider
 from .main_window_support import _safe_delete_later
 from .in_window_feedback import notify_in_window
 from .theme_binding import bind_style
@@ -112,7 +112,10 @@ class SyncDirsDialog(QDialog):
         layout.setSpacing(space("md"))
 
         # -- Directories display and editing --
-        dir_layout = QHBoxLayout()
+        self.dir_card = DialogCardFrame(self)
+        dir_layout = QHBoxLayout(self.dir_card)
+        dir_layout.setContentsMargins(*insets("md"))
+        dir_layout.setSpacing(space("sm"))
 
         # Left directory box
         self.left_label = QLabel(tr("Left:"), self)
@@ -152,7 +155,7 @@ class SyncDirsDialog(QDialog):
         dir_layout.addWidget(self.right_dir_edit)
         dir_layout.addWidget(self.right_browse_btn)
 
-        layout.addLayout(dir_layout)
+        layout.addWidget(self.dir_card)
 
         # -- Settings group --
         self.settings_group = QGroupBox(tr("Synchronize Settings"), self)
@@ -651,20 +654,21 @@ class SyncDirsDialog(QDialog):
         """Return theme-aware foreground color for operation type."""
         manager = ThemeManager.instance()
         if manager.is_dark():
-            surface = manager.tokens().surface
+            tokens = manager.tokens()
+            surface = tokens.surface
             if op == OP_COPY_RIGHT:
-                return QColor(ensure_contrast("#30D158", surface))
+                return QColor(ensure_contrast(tokens.success, surface))
             elif op == OP_COPY_LEFT:
-                return QColor(ensure_contrast("#5AC8FA", surface))
+                return QColor(ensure_contrast(tokens.accent, surface))
             elif op in (OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH):
-                return QColor(ensure_contrast("#FF6961", surface))
+                return QColor(ensure_contrast(tokens.danger, surface))
             elif op == OP_CONFLICT:
-                return QColor(ensure_contrast("#FF9F0A", surface))
+                return QColor(ensure_contrast(tokens.warning, surface))
             elif op == OP_DO_NOTHING:
-                return QColor(manager.tokens().secondary)
+                return QColor(ensure_contrast(tokens.secondary, surface))
             elif op == OP_EQUAL:
-                return QColor(ensure_contrast("#9BA3AE", surface))
-            return QColor(manager.tokens().text)
+                return QColor(ensure_contrast(tokens.secondary, surface))
+            return QColor(tokens.text)
 
         if op == OP_COPY_RIGHT:
             return QColor(0, 128, 0)

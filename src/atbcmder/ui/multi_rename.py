@@ -16,15 +16,18 @@ from PySide6.QtCore import QEvent, Qt, QTimer
 from PySide6.QtGui import QColor, QBrush
 from PySide6.QtWidgets import (
     QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
-    QPushButton, QCheckBox, QTableWidget, QTableWidgetItem,
+    QPushButton, QTableWidget, QTableWidgetItem,
     QGroupBox, QFormLayout, QComboBox, QSpinBox, QMessageBox,
     QHeaderView
 )
 
 from ..core.file_ops import rename_file
-from ..core.i18n import on_language_changed, safe_tr, tr, ntr
+from ..core.i18n import on_language_changed, safe_ntr, safe_tr, tr, ntr
+from ..core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import DialogHeaderBar, FilterPillCheckBox, make_hairline_divider
 from .in_window_feedback import notify_in_window
+from .theme_binding import bind_style, bind_theme
 
 logger = logging.getLogger(__name__)
 
@@ -47,16 +50,26 @@ class MultiRenameDialog(QDialog):
         self._preview_timer.timeout.connect(self._preview_rename)
         
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(*insets("xl"))
+        layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("md"))
-        
-        # Grid of files being renamed (takes majority of vertical height)
+
+        self._header_bar = DialogHeaderBar(
+            symbol_name="edit_path",
+            title=tr("Multi-Rename Tool"),
+            subtitle=self._header_subtitle_text(),
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
+        # Preview grid of files being renamed (placed below the settings cards)
         self.table = QTableWidget(self)
         self.table.setColumnCount(3)
         self.table.setHorizontalHeaderLabels([tr("Old Name"), tr("New Name"), tr("Directory")])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        layout.addWidget(self.table, stretch=1)
-        
+        self.table.setAlternatingRowColors(True)
+        self.table.setShowGrid(False)
+        self.table.verticalHeader().setVisible(False)
+
         # Settings Container: 2-column layout
         settings_layout = QHBoxLayout()
         settings_layout.setSpacing(space("lg"))
@@ -126,9 +139,9 @@ class MultiRenameDialog(QDialog):
         self.replace_input = QLineEdit(self.fr_group)
         self.replace_input.textChanged.connect(self._schedule_preview)
 
-        self.regex_cb = QCheckBox(tr("Use Regular Expressions (Regex)"), self.fr_group)
+        self.regex_cb = FilterPillCheckBox(tr("Use Regular Expressions (Regex)"), "accent", self.fr_group)
         self.regex_cb.stateChanged.connect(self._preview_rename)
-        self.case_cb = QCheckBox(tr("Case Sensitive"), self.fr_group)
+        self.case_cb = FilterPillCheckBox(tr("Case Sensitive"), "accent", self.fr_group)
         self.case_cb.stateChanged.connect(self._preview_rename)
 
         # Compatibility aliases for callers/tests referencing edit/chk names
@@ -143,8 +156,10 @@ class MultiRenameDialog(QDialog):
         fr_form.addRow(self.label_replace, self.replace_input)
 
         checkboxes_layout = QHBoxLayout()
+        checkboxes_layout.setSpacing(space("sm"))
         checkboxes_layout.addWidget(self.regex_cb)
         checkboxes_layout.addWidget(self.case_cb)
+        checkboxes_layout.addStretch()
         fr_form.addRow("", checkboxes_layout)
         right_col.addWidget(self.fr_group)
         
@@ -166,7 +181,9 @@ class MultiRenameDialog(QDialog):
         settings_layout.addLayout(right_col, stretch=1)
 
         layout.addLayout(settings_layout, stretch=0)
-        
+        layout.addWidget(self.table, stretch=1)
+        layout.addWidget(make_hairline_divider(self))
+
         # Action Buttons: platform order via roles (macOS: Cancel left of the primary button)
         self.close_btn = QPushButton(tr("Cancel"), self)
         self.close_btn.setAutoDefault(False)
@@ -182,12 +199,21 @@ class MultiRenameDialog(QDialog):
 
         from .rich_tooltip import attach_rich_tooltip
         attach_rich_tooltip(self.start_btn, "dlg_mrename_start")
-        
-        layout.addWidget(self.button_box)
-        
-        # Initialize table and load list
+
+        # Footer bar: item count summary (left) + action buttons (right)
+        footer_layout = QHBoxLayout()
+        footer_layout.setSpacing(space("md"))
+        self.summary_label = QLabel(safe_tr("%d items", len(self.filepaths)), self)
+        bind_style(self.summary_label, "color: {secondary};")
+        footer_layout.addWidget(self.summary_label)
+        footer_layout.addStretch()
+        footer_layout.addWidget(self.button_box)
+        layout.addLayout(footer_layout)
+
+        # Initialize table and load list; the preview re-runs on theme changes so
+        # collision highlight colours follow the active light/dark tokens.
         self._load_table()
-        self._preview_rename()
+        bind_theme(self.table, self._preview_rename)
         dlg_ref = weakref.ref(self)
         active = [True]
 
@@ -220,6 +246,15 @@ class MultiRenameDialog(QDialog):
         if event.type() == QEvent.Type.LanguageChange:
             self.retranslate_ui()
         super().changeEvent(event)
+
+    def _header_subtitle_text(self) -> str:
+        count = len(self.filepaths)
+        dirs = {os.path.dirname(p) for p in self.filepaths}
+        if len(dirs) == 1:
+            only_dir = next(iter(dirs))
+            if only_dir:
+                return safe_ntr("%d item in %s", "%d items in %s", count, count, only_dir)
+        return safe_tr("%d items", count)
 
     def _schedule_preview(self) -> None:
         """Debounce rapid typing on large selections; refresh immediately for <=50 files."""
@@ -417,15 +452,13 @@ class MultiRenameDialog(QDialog):
 
         has_collisions = False
         has_invalid = False
-        is_dark = False
-        try:
-            from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().is_dark()
-        except Exception as exc:  # Theme lookup is cosmetic; fall back to the light palette.
-            logger.debug("ThemeManager dark check failed: %s", exc)
-
-        collision_bg = QColor("#4A1515" if is_dark else "#FFEBEB")
-        collision_fg = QColor("#FF8080" if is_dark else "#D70000")
+        theme = ThemeManager.instance()
+        tokens = theme.tokens()
+        accent_fg = QColor(tokens.accent)
+        secondary_fg = QColor(tokens.secondary)
+        collision_fg = QColor(tokens.danger)
+        collision_bg = QColor(collision_fg)
+        collision_bg.setAlpha(56 if theme.is_dark() else 32)
 
         for (dirpath, _norm_new), rows in seen_targets.items():
             first_new = row_new_names.get(rows[0], "") if rows else ""
@@ -458,10 +491,17 @@ class MultiRenameDialog(QDialog):
                             if is_invalid
                             else tr("Name collisions detected. Please resolve duplicates before renaming.")
                         )
+                    elif new_name != old_name:
+                        item_new.setBackground(QBrush(Qt.BrushStyle.NoBrush))
+                        item_new.setForeground(accent_fg)
+                        item_new.setToolTip("")
                     else:
                         item_new.setBackground(QBrush(Qt.BrushStyle.NoBrush))
                         item_new.setForeground(QBrush(Qt.BrushStyle.NoBrush))
                         item_new.setToolTip("")
+                item_dir = self.table.item(r, 2)
+                if item_dir:
+                    item_dir.setForeground(secondary_fg)
 
         self.start_btn.setEnabled(not has_collisions)
         if has_invalid:
@@ -592,6 +632,9 @@ class MultiRenameDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Multi-Rename Tool"))
+        self._header_bar.set_title(tr("Multi-Rename Tool"))
+        self._header_bar.set_subtitle(self._header_subtitle_text())
+        self.summary_label.setText(safe_tr("%d items", len(self.filepaths)))
         self.table.setHorizontalHeaderLabels(
             [tr("Old Name"), tr("New Name"), tr("Directory")]
         )

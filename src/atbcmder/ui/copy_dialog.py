@@ -32,7 +32,7 @@ from atbcmder.core.transfer_queue import get_queue_manager
 from atbcmder.utils.path_utils import real_home
 from atbcmder.utils.qmessagebox_patch import present_as_sheet
 from atbcmder.core.theme_metrics import insets, space
-from .dialog_chrome import make_hairline_divider
+from .dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
 
 
 @dataclass
@@ -79,15 +79,20 @@ class CopyDialog(QDialog):
         # The heading repeats the title: a macOS sheet has no title bar (#454).
         prompt_text = self._title_text()
 
-        self.prompt_label = QLabel(prompt_text, self)
-        self.prompt_label.setWordWrap(True)
-        heading = self.prompt_label.font()
-        heading.setBold(True)
-        self.prompt_label.setFont(heading)
-        layout.addWidget(self.prompt_label)
+        self._header_bar = DialogHeaderBar(
+            symbol_name=self._header_symbol(),
+            title=prompt_text,
+            parent=self,
+        )
+        # Compatibility alias: callers/tests read the heading through prompt_label.
+        self.prompt_label = self._header_bar.title_label
+        layout.addWidget(self._header_bar)
 
-        # Destination input row
-        dest_layout = QHBoxLayout()
+        # Destination input row (inside a rounded card)
+        self.dest_card = DialogCardFrame(self)
+        dest_layout = QHBoxLayout(self.dest_card)
+        dest_layout.setContentsMargins(*insets("md"))
+        dest_layout.setSpacing(space("md"))
         self.dest_label = QLabel(tr("To:"), self)
         self.dest_edit = QLineEdit(self._dest_dir, self)
         self.dest_label.setBuddy(self.dest_edit)
@@ -102,7 +107,7 @@ class CopyDialog(QDialog):
         dest_layout.addWidget(self.dest_label)
         dest_layout.addWidget(self.dest_edit)
         dest_layout.addWidget(self.browse_btn)
-        layout.addLayout(dest_layout)
+        layout.addWidget(self.dest_card)
 
         layout.addWidget(make_hairline_divider(self))
 
@@ -215,8 +220,11 @@ class CopyDialog(QDialog):
         attr_layout.addWidget(self.copy_attributes_check)
 
         self.drop_readonly_check = QCheckBox(tr("Drop readonly flag"), self)
-        self.drop_readonly_check.setStyleSheet("QCheckBox { margin-left: 20px; }")
-        attr_layout.addWidget(self.drop_readonly_check)
+        # Indent the dependent option under "Copy attributes" via layout margins.
+        drop_readonly_row = QHBoxLayout()
+        drop_readonly_row.setContentsMargins(*insets("window", "none", "none", "none"))
+        drop_readonly_row.addWidget(self.drop_readonly_check)
+        attr_layout.addLayout(drop_readonly_row)
 
         self.copy_datetime_check = QCheckBox(tr("Copy date/time"), self)
         attr_layout.addWidget(self.copy_datetime_check)
@@ -414,6 +422,9 @@ class CopyDialog(QDialog):
 
     def _action_text(self) -> str:
         return tr("Move") if self._move else tr("Copy")
+
+    def _header_symbol(self) -> str:
+        return "folder" if self._move else "document"
 
     def _select_destination(self) -> None:
         """Select the whole destination with the cursor at its start, so the start stays in view."""

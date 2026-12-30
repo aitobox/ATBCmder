@@ -21,6 +21,8 @@ from ..core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.core.archive_drivers import get_driver, is_7z_supported, is_rar_pack_supported
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.utils.qt_utils import retire_cancelled_thread
+from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import DialogHeaderBar, make_hairline_divider
 from .in_window_feedback import notify_in_window
 
 # How long Stop/Close may block the GUI thread before a cancelled worker is
@@ -693,6 +695,15 @@ class ArchiveDialog(QDialog):
         self.destroyed.connect(_disconnect_i18n)
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            symbol_name="downloads" if extract_mode else "empty_box",
+            title=tr("Extract Files") if extract_mode else tr("Pack Files"),
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
 
         # IO layout
         self.io_group = QGroupBox(tr("Archive Parameters"), self)
@@ -721,6 +732,7 @@ class ArchiveDialog(QDialog):
             io_form.addRow(self.label_extract_to, dest_layout)
 
             self.preview_list = QListWidget(self)
+            self.preview_list.setAlternatingRowColors(True)
             self.label_preview = QLabel(tr("Preview Contents:"))
             io_form.addRow(self.label_preview, self.preview_list)
             
@@ -857,6 +869,7 @@ class ArchiveDialog(QDialog):
         from .rich_tooltip import attach_rich_tooltip
         attach_rich_tooltip(self.start_btn, "dlg_archive_start")
 
+        layout.addWidget(make_hairline_divider(self))
         layout.addLayout(self.btn_layout)
 
         self.start_btn.setFocus()
@@ -1263,6 +1276,7 @@ class ArchiveDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Extract Files") if self.extract_mode else tr("Pack Files"))
+        self._header_bar.set_title(tr("Extract Files") if self.extract_mode else tr("Pack Files"))
         self.io_group.setTitle(tr("Archive Parameters"))
         if self.extract_mode:
             if hasattr(self, "label_archive_extract"):

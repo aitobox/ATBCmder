@@ -15,7 +15,9 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import safe_tr, tr
-from atbcmder.core.theme_metrics import insets
+from atbcmder.core.theme_metrics import base_font_size, insets, space
+from .dialog_chrome import DialogHeaderBar, make_hairline_divider
+from .typography import monospace_font
 
 
 class PropertiesDialog(QDialog):
@@ -38,6 +40,16 @@ class PropertiesDialog(QDialog):
         self._last_path_avail_w: int = -1
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            symbol_name="folder" if os.path.isdir(filepath) else "document",
+            title=self._header_title_text(),
+            subtitle=os.path.dirname(filepath.rstrip(os.sep)) or filepath,
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
 
         # Metadata section
         self.meta_group = QGroupBox(tr("Metadata"), self)
@@ -108,12 +120,20 @@ class PropertiesDialog(QDialog):
 
         # Octal representation QLineEdit (preserve special mode bits 0o7777)
         self.octal_input = QLineEdit(self._format_octal_mode(mode), self.perm_group)
+        octal_pt = self.octal_input.font().pointSize()
+        self.octal_input.setFont(monospace_font(octal_pt if octal_pt > 0 else base_font_size()))
+        self.octal_input.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.octal_input.setFixedWidth(
+            self.octal_input.fontMetrics().horizontalAdvance("00000") + 2 * space("xxl")
+        )
         self.octal_input.textChanged.connect(self._on_octal_changed)
 
         octal_layout = QHBoxLayout()
+        octal_layout.setSpacing(space("md"))
         self.lbl_octal_mode = QLabel(tr("Octal Mode:"))
         octal_layout.addWidget(self.lbl_octal_mode)
         octal_layout.addWidget(self.octal_input)
+        octal_layout.addStretch()
         perm_layout.addLayout(octal_layout)
 
         # Checkbox matrix
@@ -185,6 +205,7 @@ class PropertiesDialog(QDialog):
         )
         self.btn_box.accepted.connect(self.accept)
         self.btn_box.rejected.connect(self.reject)
+        layout.addWidget(make_hairline_divider(self))
         layout.addWidget(self.btn_box)
 
         self._update_path_label_height(force=True)
@@ -197,6 +218,9 @@ class PropertiesDialog(QDialog):
         if full & 0o7000:
             return f"{full:04o}"
         return f"{full & 0o777:03o}"
+
+    def _header_title_text(self) -> str:
+        return os.path.basename(self.filepath.rstrip(os.sep)) or self.filepath
 
     def _update_path_label_height(self, force: bool = False) -> None:
         """Ensure Full Path label reserves enough height for wrapped lines and bottom descenders."""
@@ -298,6 +322,7 @@ class PropertiesDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(safe_tr("Properties - %s", os.path.basename(self.filepath)))
+        self._header_bar.set_title(self._header_title_text())
         self.meta_group.setTitle(tr("Metadata"))
         self.lbl_full_path.setText(tr("Full Path:"))
         self.lbl_size.setText(tr("Size:"))

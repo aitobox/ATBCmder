@@ -38,6 +38,7 @@ from atbcmder.core.config import Config
 from atbcmder.core.fs_icons import thumbnail_icon_and_kind
 from atbcmder.core.fs_model import COL_IDX, FileSystemModel, _show_icons_enabled
 from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.core.theme_tokens import ThemeTokens
 from .file_row_style import RowState, resolve_row_style
 
 try:
@@ -88,6 +89,13 @@ def strip_seconds_text(text: str) -> str:
     return _SECONDS_TEXT_RE.sub(r"\1", text, count=1)
 _ICON_PAD_LEFT = 3
 _ICON_TEXT_GAP = 6
+
+# Proportional Size column bar geometry.
+_SIZE_BAR_PAD_X = 4
+_SIZE_BAR_INSET_Y = 3
+_SIZE_BAR_MIN_W = 6
+_SIZE_BAR_RADIUS = 5.0
+_SIZE_BAR_MIN_RATIO = 0.02
 
 
 def _qcolor(hex_str: str) -> QColor:
@@ -195,11 +203,22 @@ def source_index(index: QModelIndex) -> QModelIndex:
     return index
 
 
+def _sibling_marked(index: QModelIndex, row: int, model: object, selected: object) -> bool:
+    """Return True when visual *row* of *index*'s view maps to a marked source row."""
+    if row < 0:
+        return False
+    sibling = source_index(index.siblingAtRow(row))
+    return sibling.isValid() and sibling.model() is model and sibling.row() in selected
+
+
 def _row_state(
     option: QStyleOptionViewItem,
     index: QModelIndex,
     source: QModelIndex | None = None,
+    *,
+    grouped: bool = False,
 ) -> RowState:
+    """Resolve the row state; *grouped* adds zebra parity and marked-neighbour flags."""
     if source is None:
         source = source_index(index)
     model = source.model()
@@ -228,13 +247,24 @@ def _row_state(
     else:
         active_row = getattr(model, "_active_row", -1)
         selected = getattr(model, "_selected", None)
+    marked = (src_row in selected) if selected else False
+    odd_row = marked_prev = marked_next = False
+    if grouped:
+        odd_row = idx_row % 2 == 1
+        if marked:
+            # Visual neighbours, so sorted/filtered proxies merge what the user sees as adjacent.
+            marked_prev = _sibling_marked(index, idx_row - 1, model, selected)
+            marked_next = _sibling_marked(index, idx_row + 1, model, selected)
     return RowState(
         current=(src_row == active_row) or bool(option.state & QStyle.StateFlag.State_Selected),
-        marked=(src_row in selected) if selected else False,
+        marked=marked,
         hovered=(idx_row == hovered_row) or bool(option.state & QStyle.StateFlag.State_MouseOver),
         focused=focused,
         active_window=active,
         drop_target=(idx_row == drop_target_row),
+        odd_row=odd_row,
+        marked_prev=marked_prev,
+        marked_next=marked_next,
     )
 
 
@@ -440,60 +470,125 @@ def _get_monospace_families() -> list[str]:
     return _MONO_FAMILIES
 
 
-def _capsule_path(
+_ALL_EDGES = (True, True, True, True)
+
+
+def _segment_path(
     rect: QRectF,
     radius: float,
-    round_left: bool,
-    round_right: bool,
-    *,
-    close: bool,
+    corners: tuple[bool, bool, bool, bool],
+    edges: tuple[bool, bool, bool, bool] = _ALL_EDGES,
 ) -> QPainterPath:
-    """Build a horizontal capsule segment path rounding only the outer row edges."""
-    path = QPainterPath()
+    """Build a row-segment path.
+
+    *corners* rounds (top-left, top-right, bottom-right, bottom-left); *edges* selects
+    which of (top, right, bottom, left) are traced. With every edge the path is closed
+    (fillable); otherwise each continuous run of edges becomes an open subpath.
+    """
     x0, y0, x1, y1 = rect.left(), rect.top(), rect.right(), rect.bottom()
     r = max(0.0, min(radius, (y1 - y0) / 2.0, (x1 - x0) / 2.0))
-    d = r * 2.0
-    if round_left and round_right:
-        path.addRoundedRect(rect, r, r)
-    elif round_left:
-        path.moveTo(x1, y0)
-        path.lineTo(x0 + r, y0)
-        path.arcTo(QRectF(x0, y0, d, d), 90.0, 90.0)
-        path.lineTo(x0, y1 - r)
-        path.arcTo(QRectF(x0, y1 - d, d, d), 180.0, 90.0)
-        path.lineTo(x1, y1)
-        if close:
-            path.closeSubpath()
-    elif round_right:
-        path.moveTo(x0, y0)
-        path.lineTo(x1 - r, y0)
-        path.arcTo(QRectF(x1 - d, y0, d, d), 90.0, -90.0)
-        path.lineTo(x1, y1 - r)
-        path.arcTo(QRectF(x1 - d, y1 - d, d, d), 0.0, -90.0)
-        path.lineTo(x0, y1)
-        if close:
-            path.closeSubpath()
-    elif close:
-        path.addRect(rect)
-    else:
-        path.moveTo(x0, y0)
-        path.lineTo(x1, y0)
-        path.moveTo(x0, y1)
-        path.lineTo(x1, y1)
+    tl, tr, br, bl = (r if rounded else 0.0 for rounded in corners)
+    # Clockwise edge endpoints and the corner arc that follows each edge.
+    starts = ((x0 + tl, y0), (x1, y0 + tr), (x1 - br, y1), (x0, y1 - bl))
+    ends = ((x1 - tr, y0), (x1, y1 - br), (x0 + bl, y1), (x0, y0 + tl))
+    arcs = (
+        (tr, QRectF(x1 - 2 * tr, y0, 2 * tr, 2 * tr), 90.0),
+        (br, QRectF(x1 - 2 * br, y1 - 2 * br, 2 * br, 2 * br), 0.0),
+        (bl, QRectF(x0, y1 - 2 * bl, 2 * bl, 2 * bl), 270.0),
+        (tl, QRectF(x0, y0, 2 * tl, 2 * tl), 180.0),
+    )
+    path = QPainterPath()
+    closed = all(edges)
+    first = 0 if closed else next((i for i in range(4) if edges[i] and not edges[i - 1]), -1)
+    if first < 0:
+        return path
+    pen_down = False
+    for step in range(4):
+        i = (first + step) % 4
+        if not edges[i]:
+            pen_down = False
+            continue
+        if not pen_down:
+            path.moveTo(*starts[i])
+            pen_down = True
+        path.lineTo(*ends[i])
+        arc_r, arc_rect, angle = arcs[i]
+        if arc_r > 0 and edges[(i + 1) % 4]:
+            path.arcTo(arc_rect, angle, -90.0)
+    if closed:
+        path.closeSubpath()
     return path
+
+
+def _theme_tokens() -> ThemeTokens:
+    tm = ThemeManager._instance
+    if tm is None:
+        tm = ThemeManager.instance()
+    return tm.tokens()
+
+
+def _mark_slot_width(tokens: ThemeTokens) -> int:
+    """Name-column mark gutter: collapsed normally, reserved for the badge in Increase Contrast."""
+    return MacFileItemDelegate.MARK_SLOT_WIDTH if tokens.hairline == tokens.border else 0
+
+
+def _paint_size_bar(
+    painter: QPainter,
+    cell_rect: QRect,
+    source: QModelIndex,
+    state: RowState,
+    tokens: ThemeTokens,
+) -> bool:
+    """Paint the right-aligned proportional Size bar; return True when a bar was drawn."""
+    model = source.model()
+    max_visible_size = getattr(model, "max_visible_size", None)
+    entry_at = getattr(model, "entry_at", None)
+    if max_visible_size is None or entry_at is None:
+        return False
+    entry = entry_at(source.row())
+    if entry is None or entry.name == ".." or entry.size <= 0:
+        return False
+    max_size = max_visible_size()
+    if max_size <= 0:
+        return False
+    ratio = min(1.0, entry.size / max_size)
+    track_w = cell_rect.width() - 2 * _SIZE_BAR_PAD_X
+    height = cell_rect.height() - 2 * _SIZE_BAR_INSET_Y
+    if ratio < _SIZE_BAR_MIN_RATIO or track_w < _SIZE_BAR_MIN_W or height <= 0:
+        return False
+    bar_w = max(_SIZE_BAR_MIN_W, round(track_w * ratio))
+    right = cell_rect.left() + _SIZE_BAR_PAD_X + track_w
+    rect = QRectF(right - bar_w, cell_rect.top() + _SIZE_BAR_INSET_Y, bar_w, height)
+    if state.marked:
+        color = tokens.size_bar_marked
+    elif state.current:
+        color = tokens.size_bar_current if state.focused and state.active_window else tokens.size_bar_file
+    elif entry.is_dir:
+        color = tokens.size_bar_dir
+    else:
+        color = tokens.size_bar_file
+    radius = min(_SIZE_BAR_RADIUS, height / 2.0, bar_w / 2.0)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(_qcolor(color))
+    painter.drawRoundedRect(rect, radius, radius)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+    return True
 
 
 class MacFileItemDelegate(RenameDelegate):
     """Draw each semantic state and cell content directly with QPainter."""
 
     CORNER_RADIUS = 5
+    GROUP_RADIUS = 6
+    CURSOR_RADIUS = 5
     INSET_MARGIN_X = 4
     MARK_SLOT_WIDTH = 22
 
     def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex) -> QSize:
         size = super().sizeHint(option, index)
         if index.column() == _COL_NAME:
-            size.setWidth(size.width() + self.MARK_SLOT_WIDTH)
+            size.setWidth(size.width() + _mark_slot_width(_theme_tokens()))
         return size
 
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex) -> None:
@@ -507,76 +602,117 @@ class MacFileItemDelegate(RenameDelegate):
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         source = source_index(index)
-        state = _row_state(option, index, source)
-        tm = ThemeManager._instance
-        if tm is None:
-            tm = ThemeManager.instance()
-        tokens = tm.tokens()
+        state = _row_state(option, index, source, grouped=True)
+        tokens = _theme_tokens()
         row = resolve_row_style(tokens, state)
 
         cell_rect = option.rect
         col = index.column()
         bg_color = _qcolor(row.background)
         fg_color = _qcolor(row.foreground)
-        surface_color = _qcolor(tokens.surface)
-        has_tint = row.background != tokens.surface
+        base = tokens.zebra if state.odd_row else tokens.surface
+        has_tint = row.background != base
+        first_col, last_col = _visible_edge_columns(option.widget, index.model())
+        round_left = col == first_col
+        round_right = col == last_col
+        is_color_tag = isinstance(self, ColorTagDelegate)
 
         painter.save()
-        if has_tint or row.outline:
-            painter.fillRect(cell_rect, surface_color)
-            first_col, last_col = _visible_edge_columns(option.widget, index.model())
-            round_left = col == first_col
-            round_right = col == last_col
+        if has_tint or row.outline or row.cursor_outline:
+            painter.fillRect(cell_rect, _qcolor(base))
             left = float(cell_rect.left() + (MacFileItemDelegate.INSET_MARGIN_X if round_left else 0))
             right = float(cell_rect.right() + 1 - (MacFileItemDelegate.INSET_MARGIN_X if round_right else 0))
-            top = float(cell_rect.top() + 1)
-            bottom = float(cell_rect.bottom())
+            # Grouped marked rows reach the shared cell edge so the amber box has no seam.
+            top = float(cell_rect.top() + (0 if row.group_top else 1))
+            bottom = float(cell_rect.bottom() + (1 if row.group_bottom else 0))
             capsule_rect = QRectF(left, top, max(0.0, right - left), max(0.0, bottom - top))
+            radius = float(
+                MacFileItemDelegate.GROUP_RADIUS if row.show_mark else MacFileItemDelegate.CORNER_RADIUS
+            )
+            corners = (
+                round_left and not row.group_top,
+                round_right and not row.group_top,
+                round_right and not row.group_bottom,
+                round_left and not row.group_bottom,
+            )
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, round_left or round_right)
             if has_tint:
-                fill_path = _capsule_path(
-                    capsule_rect, float(MacFileItemDelegate.CORNER_RADIUS), round_left, round_right, close=True
-                )
-                painter.fillPath(fill_path, bg_color)
+                painter.fillPath(_segment_path(capsule_rect, radius, corners), bg_color)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+            bar_drawn = (
+                not is_color_tag
+                and col == _COL_SIZE
+                and _paint_size_bar(painter, cell_rect, source, state, tokens)
+            )
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, round_left or round_right)
             if row.outline:
                 pen_w = float(row.outline_width)
                 half = pen_w / 2.0
                 stroke_rect = capsule_rect.adjusted(
                     half if round_left else 0.0,
-                    half,
+                    0.0 if row.group_top else half,
                     -half if round_right else 0.0,
-                    -half,
+                    0.0 if row.group_bottom else -half,
                 )
-                stroke_path = _capsule_path(
-                    stroke_rect,
-                    max(0.0, float(MacFileItemDelegate.CORNER_RADIUS) - half),
-                    round_left,
-                    round_right,
-                    close=(round_left and round_right),
-                )
+                edges = (not row.group_top, round_right, not row.group_bottom, round_left)
+                stroke_path = _segment_path(stroke_rect, max(0.0, radius - half), corners, edges)
                 pen = QPen(_qcolor(row.outline), pen_w)
                 pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+                # Flat caps end the rails exactly on the cell edge: no overlap, no 1px gap.
+                pen.setCapStyle(Qt.PenCapStyle.FlatCap)
                 painter.setPen(pen)
                 painter.setBrush(Qt.BrushStyle.NoBrush)
                 painter.drawPath(stroke_path)
+            if row.cursor_outline:
+                # Closed ring inset inside the amber rails so both states stay visible.
+                cursor_w = float(row.cursor_outline_width)
+                inset = (float(row.outline_width) if row.outline else 1.0) + cursor_w / 2.0
+                ring_rect = QRectF(
+                    left, float(cell_rect.top() + 1), max(0.0, right - left), float(cell_rect.height() - 2)
+                ).adjusted(
+                    inset if round_left else 0.0,
+                    inset,
+                    -inset if round_right else 0.0,
+                    -inset,
+                )
+                ring_path = _segment_path(
+                    ring_rect,
+                    max(0.0, float(MacFileItemDelegate.CURSOR_RADIUS) - cursor_w / 2.0),
+                    (round_left, round_right, round_right, round_left),
+                    (True, round_right, True, round_left),
+                )
+                cursor_pen = QPen(_qcolor(row.cursor_outline), cursor_w)
+                cursor_pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+                cursor_pen.setCapStyle(Qt.PenCapStyle.FlatCap)
+                painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+                painter.setPen(cursor_pen)
+                painter.setBrush(Qt.BrushStyle.NoBrush)
+                painter.drawPath(ring_path)
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
         else:
             painter.fillRect(cell_rect, bg_color)
+            bar_drawn = (
+                not is_color_tag
+                and col == _COL_SIZE
+                and _paint_size_bar(painter, cell_rect, source, state, tokens)
+            )
 
         # ColorTagDelegate calls MacFileItemDelegate.paint with empty text to share row chrome.
-        if isinstance(self, ColorTagDelegate):
+        if is_color_tag:
             painter.restore()
             return
 
         content_rect = QRect(cell_rect)
-        if col == _COL_NAME:
+        mark_slot = _mark_slot_width(tokens) if col == _COL_NAME else 0
+        if mark_slot:
             # Reserve the same space on every name so batch marks never shift text.
-            badge_x = content_rect.left() + 5
+            badge_x = content_rect.left() + MacFileItemDelegate.INSET_MARGIN_X + 4
             badge_y = content_rect.center().y() - 6
-            content_rect.adjust(MacFileItemDelegate.MARK_SLOT_WIDTH, 0, 0, 0)
+            content_rect.adjust(mark_slot, 0, 0, 0)
             if row.show_mark:
-                badge_fill = _qcolor(tokens.accent)
-                badge_check = _qcolor(tokens.selection_text)
+                # marked_border is contrast-checked against marked, so the check reads as a cut-out.
+                badge_fill = _qcolor(tokens.marked_border)
+                badge_check = _qcolor(tokens.marked)
                 painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
                 painter.setBrush(badge_fill)
                 painter.setPen(Qt.PenStyle.NoPen)
@@ -591,6 +727,11 @@ class MacFileItemDelegate(RenameDelegate):
                 check_path.lineTo(badge_x + 9.2, badge_y + 3.8)
                 painter.drawPath(check_path)
                 painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+        elif round_left:
+            # Keep icons and text clear of the outer capsule border and inset cursor ring.
+            content_rect.adjust(MacFileItemDelegate.INSET_MARGIN_X, 0, 0, 0)
+        if round_right:
+            content_rect.adjust(0, 0, -MacFileItemDelegate.INSET_MARGIN_X, 0)
 
         src_model = source.model()
         icon: QIcon | None = None
@@ -654,7 +795,7 @@ class MacFileItemDelegate(RenameDelegate):
             text_w = text_right - text_left + 1
             if text_w > 0:
                 text_color = fg_color
-                if col != _COL_NAME and not state.current and not state.marked:
+                if col != _COL_NAME and not state.current and not state.marked and not bar_drawn:
                     text_color = _qcolor(tokens.secondary)
                 painter.setFont(font)
                 painter.setPen(text_color)
@@ -942,7 +1083,9 @@ class ThumbnailItemDelegate(RenameDelegate):
         m = self.CARD_MARGIN
         card = opt.rect.adjusted(m, m, -m, -m)
         painter.setBrush(bg_color)
-        painter.setPen(QPen(_qcolor(row.outline), 2) if row.outline else Qt.PenStyle.NoPen)
+        # On cursor-on-marked cards the cursor colour takes over the rim; the fill stays amber.
+        rim = row.cursor_outline or row.outline
+        painter.setPen(QPen(_qcolor(rim), 2) if rim else Qt.PenStyle.NoPen)
         painter.drawRoundedRect(card, self.CORNER_RADIUS, self.CORNER_RADIUS)
 
         thumb_size = self._thumb_size_from_option(opt)
@@ -1057,9 +1200,9 @@ class ThumbnailItemDelegate(RenameDelegate):
         if row.show_mark:
             badge = QRect(card.right() - 21, card.top() + 3, 18, 18)
             painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(fg_color)
+            painter.setBrush(_qcolor(tokens.marked_border))
             painter.drawEllipse(badge)
-            painter.setPen(QPen(bg_color, 2))
+            painter.setPen(QPen(_qcolor(tokens.marked), 2))
             cx, cy = badge.center().x(), badge.center().y()
             painter.drawLine(cx - 4, cy, cx - 1, cy + 3)
             painter.drawLine(cx - 1, cy + 3, cx + 5, cy - 3)

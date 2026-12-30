@@ -101,7 +101,7 @@ class StatusBarWidget(QWidget):
         for label in self.container.findChildren(QLabel):
             label.setFont(font)
             if label in (self.cpu_tag, self.mem_tag):
-                label.setStyleSheet(f"color: {t.text}; font-weight: 600;")
+                label.setStyleSheet(f"color: {t.secondary}; font-weight: 600;")
             elif label in (self._sep1, self._sep2):
                 label.setStyleSheet(f"color: {t.secondary}; font-weight: bold;")
             else:

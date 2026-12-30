@@ -3,13 +3,12 @@ macOS-style Capsule Segmented Control widget (MacSegmentedControl)
 """
 from __future__ import annotations
 
-import logging
-
 from PySide6.QtWidgets import QWidget, QSizePolicy
 from PySide6.QtCore import Qt, Signal, QRectF, QSize, Property, QPropertyAnimation, QEasingCurve
-from PySide6.QtGui import QPainter, QColor, QPen, QBrush, QFont, QMouseEvent, QPalette, QKeyEvent, QFontMetrics
+from PySide6.QtGui import QPainter, QColor, QPen, QBrush, QFont, QMouseEvent, QKeyEvent, QFontMetrics
 
-logger = logging.getLogger(__name__)
+from .theme_binding import bind_theme
+
 
 class MacSegmentedControl(QWidget):
     """
@@ -32,6 +31,10 @@ class MacSegmentedControl(QWidget):
         self._anim = QPropertyAnimation(self, b"pill_pos", self)
         self._anim.setDuration(160)
         self._anim.setEasingCurve(QEasingCurve.Type.OutCubic)
+        bind_theme(self, self._repaint_on_theme)
+
+    def _repaint_on_theme(self) -> None:
+        self.update()
 
     def _get_pill_pos(self) -> float:
         return self._pill_pos
@@ -83,83 +86,68 @@ class MacSegmentedControl(QWidget):
         width = num_items * max(64, max((metrics.horizontalAdvance(item) + 24 for item in self._items), default=64))
         return QSize(width, max(28, metrics.height() + 10))
 
-    def _is_dark_theme(self) -> bool:
-        try:
-            from ..core.theme_manager import ThemeManager
-            if ThemeManager.instance().is_dark():
-                return True
-        except Exception as exc:  # Theme lookup is cosmetic; fall back to the light palette.
-            logger.debug("ThemeManager dark check failed: %s", exc)
-        return self.palette().color(QPalette.ColorRole.Base).lightness() < 128
-
     def paintEvent(self, event) -> None:
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        try:
+            full_rect = QRectF(self.rect())
+            track_rect = full_rect.adjusted(0.5, 0.5, -0.5, -0.5)
+            bg_radius = 8.0
+            from ..core.theme_manager import ThemeManager
+            tokens = ThemeManager.instance().tokens()
 
-        rect = QRectF(self.rect())
-        bg_radius = 6.0
-        is_dark = self._is_dark_theme()
-        from ..core.theme_manager import ThemeManager
-        tokens = ThemeManager.instance().tokens()
+            # Capsule track: pill_bg fill + 1px hairline rim
+            painter.setPen(QPen(QColor(tokens.hairline), 1.0))
+            painter.setBrush(QBrush(QColor(tokens.pill_bg)))
+            painter.drawRoundedRect(track_rect, bg_radius, bg_radius)
 
-        # Capsule background
-        painter.setPen(Qt.PenStyle.NoPen)
-        bg_color = QColor(tokens.inactive)
-        painter.setBrush(QBrush(bg_color))
-        painter.drawRoundedRect(rect, bg_radius, bg_radius)
+            n = len(self._items)
+            if n == 0:
+                return
 
-        n = len(self._items)
-        if n == 0:
-            return
+            segment_w = full_rect.width() / n
+            h = full_rect.height()
 
-        segment_w = rect.width() / n
-        h = rect.height()
+            # Active pill thumb: surface fill + 1px separator rim with smooth animated interpolation
+            if 0 <= self._current_index < n or self._anim.state() == QPropertyAnimation.State.Running:
+                pill_padding = 2.5
+                pos = max(0.0, min(float(n - 1), self._pill_pos))
+                pill_x = full_rect.x() + pos * segment_w + pill_padding
+                pill_y = full_rect.y() + pill_padding
+                pill_w = max(1.0, segment_w - 2 * pill_padding)
+                pill_h = max(1.0, h - 2 * pill_padding)
+                pill_rect = QRectF(pill_x, pill_y, pill_w, pill_h)
+                pill_radius = 6.0
 
-        # Selected item white/gray active pill with smooth animated interpolation
-        if 0 <= self._current_index < n or self._anim.state() == QPropertyAnimation.State.Running:
-            pill_padding = 2.0
-            pos = max(0.0, min(float(n - 1), self._pill_pos))
-            pill_x = rect.x() + pos * segment_w + pill_padding
-            pill_y = rect.y() + pill_padding
-            pill_w = max(1.0, segment_w - 2 * pill_padding)
-            pill_h = max(1.0, h - 2 * pill_padding)
-            pill_rect = QRectF(pill_x, pill_y, pill_w, pill_h)
-            pill_radius = 5.0
-
-            if is_dark:
-                border_pen = QPen(QColor(255, 255, 255, 25), 0.75)
-                painter.setPen(border_pen)
+                painter.setPen(QPen(QColor(tokens.separator), 1.0))
                 painter.setBrush(QBrush(QColor(tokens.surface)))
-            else:
-                border_pen = QPen(QColor(0, 0, 0, 20), 0.75)
-                painter.setPen(border_pen)
-                painter.setBrush(QBrush(QColor(tokens.surface)))
+                painter.drawRoundedRect(pill_rect, pill_radius, pill_radius)
 
-            painter.drawRoundedRect(pill_rect, pill_radius, pill_radius)
+            # Draw centered text labels
+            font = painter.font()
+            font.setPointSize(max(10, self.font().pointSize() - 1))
 
-        # Draw centered text labels
-        font = painter.font()
-        font.setPointSize(max(10, self.font().pointSize() - 1))
+            active_text_color = QColor(tokens.text)
+            inactive_text_color = QColor(tokens.secondary)
 
-        active_text_color = QColor(tokens.text)
-        inactive_text_color = QColor(tokens.secondary)
+            for i, item in enumerate(self._items):
+                item_rect = QRectF(full_rect.x() + i * segment_w, full_rect.y(), segment_w, h)
+                if i == self._current_index:
+                    font.setWeight(QFont.Weight.Medium)
+                    painter.setPen(active_text_color)
+                else:
+                    font.setWeight(QFont.Weight.Normal)
+                    painter.setPen(inactive_text_color)
 
-        for i, item in enumerate(self._items):
-            item_rect = QRectF(rect.x() + i * segment_w, rect.y(), segment_w, h)
-            if i == self._current_index:
-                font.setWeight(QFont.Weight.Medium)
-                painter.setPen(active_text_color)
-            else:
-                font.setWeight(QFont.Weight.Normal)
-                painter.setPen(inactive_text_color)
+                painter.setFont(font)
+                painter.drawText(item_rect, Qt.AlignmentFlag.AlignCenter, item)
 
-            painter.setFont(font)
-            painter.drawText(item_rect, Qt.AlignmentFlag.AlignCenter, item)
-
-        if self.hasFocus():
-            painter.setBrush(Qt.BrushStyle.NoBrush)
-            painter.setPen(QPen(QColor(tokens.focus), 2))
-            painter.drawRoundedRect(rect.adjusted(1, 1, -1, -1), 6, 6)
+            if self.hasFocus():
+                painter.setBrush(Qt.BrushStyle.NoBrush)
+                painter.setPen(QPen(QColor(tokens.focus), 2.0))
+                painter.drawRoundedRect(full_rect.adjusted(1.0, 1.0, -1.0, -1.0), bg_radius, bg_radius)
+        finally:
+            painter.end()
 
     def retranslate_ui(self) -> None:
         """Owners provide translated items through set_items."""

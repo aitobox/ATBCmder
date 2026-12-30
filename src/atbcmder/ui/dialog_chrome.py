@@ -11,7 +11,17 @@ import os
 import time
 
 from PySide6.QtCore import QEvent, QRectF, QSize, Qt
-from PySide6.QtGui import QBrush, QColor, QFont, QFontMetrics, QPainter, QPaintEvent, QPen
+from PySide6.QtGui import (
+    QBrush,
+    QColor,
+    QFont,
+    QFontMetrics,
+    QIcon,
+    QPainter,
+    QPaintEvent,
+    QPen,
+    QPixmap,
+)
 from PySide6.QtWidgets import (
     QCheckBox,
     QFrame,
@@ -25,7 +35,7 @@ from PySide6.QtWidgets import (
 from ..core.i18n import tr
 from ..core.theme_manager import ThemeManager
 from ..core.theme_metrics import font_px, insets, space
-from .icons import get_alert_badge_icon, get_protocol_icon
+from .icons import get_alert_badge_icon, get_protocol_icon, get_symbol_icon
 from .theme_binding import bind_theme
 
 
@@ -62,26 +72,74 @@ def _format_card_mtime(mtime: float | None) -> str:
         return ""
 
 
+def _render_rounded_badge_pixmap(
+    icon: QIcon,
+    *,
+    size: int,
+    glyph_size: int,
+    fill_color: str,
+    border_color: str,
+    dpr: int = 2,
+) -> QPixmap:
+    """Paint a rounded-square tinted badge (r=10) with a centered vector glyph."""
+    pm = QPixmap(size * dpr, size * dpr)
+    pm.setDevicePixelRatio(dpr)
+    pm.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pm)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+    painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
+    try:
+        rect = QRectF(0.5, 0.5, size - 1.0, size - 1.0)
+        painter.setBrush(QBrush(QColor(fill_color)))
+        painter.setPen(QPen(QColor(border_color), 1.0))
+        painter.drawRoundedRect(rect, 10.0, 10.0)
+        offset = (size - glyph_size) // 2
+        icon.paint(painter, offset, offset, glyph_size, glyph_size)
+    finally:
+        painter.end()
+    return pm
+
+
+class DialogCardFrame(QFrame):
+    """Rounded card container in Stylish mode; neutral transparent wrapper in Classic."""
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("DialogCard")
+        self.setFrameShape(QFrame.Shape.NoFrame)
+        self.setFrameShadow(QFrame.Shadow.Plain)
+        bind_theme(self, self._apply_theme)
+
+    def _apply_theme(self) -> None:
+        is_stylish = ThemeManager.instance().get_theme() == "stylish"
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, is_stylish)
+        self.update()
+
+
 class DialogHeaderBar(QWidget):
     """Sheet/dialog header with a crisp vector icon, bold title, and muted subtitle."""
 
     ICON_SIZE = 36
+    BADGE_GLYPH_SIZE = 20
+    CLASSIC_ICON_SIZE = 24
 
     def __init__(
         self,
-        icon_kind: str,
-        title: str,
+        icon_kind: str = "",
+        title: str = "",
         subtitle: str = "",
         *,
+        symbol_name: str = "",
         icon_is_protocol: bool = False,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
         self._icon_kind = icon_kind
+        self._symbol_name = symbol_name
         self._icon_is_protocol = icon_is_protocol
 
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setContentsMargins(*insets("none"))
         layout.setSpacing(space("lg"))
 
         self.icon_label = QLabel(self)
@@ -97,7 +155,7 @@ class DialogHeaderBar(QWidget):
         self.title_label.setWordWrap(True)
         title_font = QFont(self.title_label.font())
         title_font.setBold(True)
-        title_font.setPixelSize(font_px("callout"))
+        title_font.setPixelSize(font_px("title3"))
         self.title_label.setFont(title_font)
         text_col.addWidget(self.title_label)
 
@@ -120,17 +178,63 @@ class DialogHeaderBar(QWidget):
         self._icon_kind = kind
         self._apply_theme()
 
+    def set_symbol_name(self, name: str) -> None:
+        self._symbol_name = name
+        self._apply_theme()
+
     def _apply_theme(self) -> None:
         tm = ThemeManager.instance()
         tokens = tm.tokens()
-        if self._icon_is_protocol:
-            icon = get_protocol_icon(self._icon_kind, 30, tokens.accent)
-            self.icon_label.setPixmap(icon.pixmap(30, 30))
-        else:
+        is_stylish = tm.get_theme() == "stylish"
+        dpr = max(2, int(round(self.devicePixelRatioF())))
+
+        if self._symbol_name:
+            self.icon_label.setVisible(True)
+            icon = get_symbol_icon(self._symbol_name, size=32, color=tokens.accent)
+            if is_stylish:
+                self.icon_label.setPixmap(
+                    _render_rounded_badge_pixmap(
+                        icon,
+                        size=self.ICON_SIZE,
+                        glyph_size=self.BADGE_GLYPH_SIZE,
+                        fill_color=tokens.file_current,
+                        border_color=tokens.hairline,
+                        dpr=dpr,
+                    )
+                )
+            else:
+                self.icon_label.setPixmap(
+                    icon.pixmap(self.CLASSIC_ICON_SIZE, self.CLASSIC_ICON_SIZE)
+                )
+        elif self._icon_is_protocol:
+            self.icon_label.setVisible(True)
+            if is_stylish:
+                icon = get_protocol_icon(self._icon_kind, self.BADGE_GLYPH_SIZE, tokens.accent)
+                self.icon_label.setPixmap(
+                    _render_rounded_badge_pixmap(
+                        icon,
+                        size=self.ICON_SIZE,
+                        glyph_size=self.BADGE_GLYPH_SIZE,
+                        fill_color=tokens.file_current,
+                        border_color=tokens.hairline,
+                        dpr=dpr,
+                    )
+                )
+            else:
+                icon = get_protocol_icon(self._icon_kind, self.CLASSIC_ICON_SIZE, tokens.accent)
+                self.icon_label.setPixmap(
+                    icon.pixmap(self.CLASSIC_ICON_SIZE, self.CLASSIC_ICON_SIZE)
+                )
+        elif self._icon_kind:
+            self.icon_label.setVisible(True)
             icon = get_alert_badge_icon(self._icon_kind, self.ICON_SIZE)
             self.icon_label.setPixmap(icon.pixmap(self.ICON_SIZE, self.ICON_SIZE))
+        else:
+            self.icon_label.clear()
+            self.icon_label.setVisible(False)
+
         self.title_label.setStyleSheet(
-            f"color: {tokens.text}; font-weight: 600; font-size: {font_px('callout')}px;"
+            f"color: {tokens.text}; font-weight: 600; font-size: {font_px('title3')}px;"
         )
         self.subtitle_label.setStyleSheet(
             f"color: {tokens.secondary}; font-size: {font_px('footnote')}px;"

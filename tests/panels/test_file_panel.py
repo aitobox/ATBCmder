@@ -459,8 +459,8 @@ def test_drive_combo_box_many_items_and_file_panel_integration(qtbot, tmp_path):
     qtbot.addWidget(panel)
 
     assert isinstance(panel.drive_combo, DriveComboBox)
-    assert panel.drive_combo.minimumWidth() in (80, 100, 150)
-    assert panel.drive_combo.maximumWidth() == DriveComboBox.MAX_WIDTH
+    assert panel.drive_combo.minimumWidth() in (52, 68, 150)
+    assert panel.drive_combo.maximumWidth() in (96, 156, DriveComboBox.MAX_WIDTH)
 
     # Populate panel drive combo with long item
     panel.drive_combo.addItem("[//share/StoragePoolFast] Network Storage Pool Fast Access", "smb://share")
@@ -894,10 +894,11 @@ def test_drive_corner_container_and_panel_integration(qtbot, tmp_path):
     assert hasattr(panel, "drive_corner_container")
     assert isinstance(panel.drive_corner_container, DriveComboBox)
 
-    # Check in stylish mode (default) the corner widget of tab_widget is the drive combo
+    # Check in stylish mode (Scheme 1) TopLeftCorner is clear and drive_combo sits in _navigation_row
     corner_widget = panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner)
-    assert corner_widget is panel.drive_combo
-    assert panel.drive_combo.parentWidget() is panel.tab_widget
+    assert corner_widget is None
+    assert panel.drive_combo.parentWidget() is panel._navigation_row
+    assert panel._navigation_row.layout().indexOf(panel.drive_combo) == 0
 
     panel.current_model().shutdown()
 
@@ -910,7 +911,7 @@ def test_stylish_theme_tab_and_drive_combo_qss():
     qss = build_stylish_qss(tokens, font_size=14)
 
     assert "QComboBox#DriveComboBox" in qss
-    assert "margin-right: 8px;" in qss
+    assert "margin-right: 2px;" in qss
     assert "height: 28px;" in qss
 
 
@@ -924,7 +925,7 @@ def test_theme_manager_templates_contain_drive_combo_rules():
 
 
 def test_drive_combo_and_tab_bar_alignment_and_spacing(qtbot, tmp_path):
-    """Test DriveComboBox and TabBar 28px height, bottom baseline alignment, and spacing >= 6px."""
+    """Test Stylish Scheme 1: 24px DriveComboBox chip inside _navigation_row and 28px TabBar flush left."""
     from PySide6.QtWidgets import QApplication
     from atbcmder.core.theme_manager import ThemeManager
     from atbcmder.ui.file_panel import FilePanel
@@ -940,28 +941,24 @@ def test_drive_combo_and_tab_bar_alignment_and_spacing(qtbot, tmp_path):
     tab_bar = panel.tab_bar
     tr0 = tab_bar.tabRect(0)
 
-    # 1. Height unification (28px)
-    assert combo.height() == 28
+    # 1. Compact chip height (24px) and TabBar height (28px)
+    assert combo.height() == 24
     assert tr0.height() == 28
 
-    # 2. Bottom baseline alignment in tab_widget coordinate space
-    combo_map = combo.mapTo(panel.tab_widget, combo.rect().topLeft())
-    combo_bottom = combo_map.y() + combo.height() - 1
-    tab0_bottom = tab_bar.geometry().top() + tr0.bottom()
-    assert combo_bottom == tab0_bottom
+    # 2. Tab 0 aligns flush with tab_widget start edge (no TopLeftCorner widget)
+    assert tab_bar.geometry().left() + tr0.left() == 0
 
-    # 3. Horizontal spacing between DriveComboBox right edge and first tab left edge (>= 6px)
-    combo_right = combo_map.x() + combo.width() - 1
-    tab0_left = tab_bar.geometry().left() + tr0.left()
-    spacing = tab0_left - combo_right - 1
-    assert spacing >= 6
-    assert spacing <= 50
+    # 3. DriveComboBox sits immediately before breadcrumb_bar inside _navigation_row
+    assert combo.parentWidget() is panel._navigation_row
+    combo_right = combo.geometry().right()
+    crumb_left = panel.breadcrumb_bar.geometry().left()
+    assert crumb_left >= combo_right
 
     panel.current_model().shutdown()
 
 
 def test_drive_combo_tab_bar_spacing_with_short_drive_names(qtbot, tmp_path):
-    """Corner gap stays >= 6px when DriveComboBox is narrower than MAX_WIDTH, long, or compact."""
+    """DriveComboBox chip stays 24px and within bounds for short, long, and compact widths."""
     from PySide6.QtWidgets import QApplication
     from atbcmder.core.theme_manager import ThemeManager
     from atbcmder.ui.file_panel import FilePanel
@@ -973,22 +970,17 @@ def test_drive_combo_tab_bar_spacing_with_short_drive_names(qtbot, tmp_path):
     panel.show()
     QApplication.processEvents()
 
-    def _assert_aligned_and_spaced() -> None:
+    def _assert_aligned_and_spaced(*, max_w: int) -> None:
         combo = panel.drive_combo
         tab_bar = panel.tab_bar
         tr0 = tab_bar.tabRect(0)
-        assert combo.height() == 28
+        assert combo.height() == 24
         assert tr0.height() == 28
-        combo_map = combo.mapTo(panel.tab_widget, combo.rect().topLeft())
-        combo_bottom = combo_map.y() + combo.height() - 1
-        tab0_bottom = tab_bar.geometry().top() + tr0.bottom()
-        assert combo_bottom == tab0_bottom
-        combo_right = combo_map.x() + combo.width() - 1
-        tab0_left = tab_bar.geometry().left() + tr0.left()
-        spacing = tab0_left - combo_right - 1
-        assert 6 <= spacing <= 50
+        assert combo.parentWidget() is panel._navigation_row
+        assert combo.minimumWidth() <= combo.width() <= max_w
+        assert panel.breadcrumb_bar.geometry().left() >= combo.geometry().right()
 
-    # 1. Short drive name (< MAX_WIDTH)
+    # 1. Short drive name
     panel.drive_combo.blockSignals(True)
     panel.drive_combo.clear()
     panel.drive_combo.addItem("/", "/")
@@ -996,21 +988,21 @@ def test_drive_combo_tab_bar_spacing_with_short_drive_names(qtbot, tmp_path):
     panel.drive_combo.blockSignals(False)
     panel.drive_combo.updateGeometry()
     QApplication.processEvents()
-    _assert_aligned_and_spaced()
+    _assert_aligned_and_spaced(max_w=156)
 
-    # 2. Long drive name (> MAX_WIDTH)
+    # 2. Long drive name
     panel.drive_combo.blockSignals(True)
     panel.drive_combo.addItem("Very Long External Thunderbolt Storage Volume Name", str(tmp_path))
     panel.drive_combo.setCurrentIndex(1)
     panel.drive_combo.blockSignals(False)
     panel.drive_combo.updateGeometry()
     QApplication.processEvents()
-    _assert_aligned_and_spaced()
+    _assert_aligned_and_spaced(max_w=156)
 
     # 3. Compact panel width (< 560px)
     panel.resize(400, 500)
     QApplication.processEvents()
-    _assert_aligned_and_spaced()
+    _assert_aligned_and_spaced(max_w=96)
 
     panel.current_model().shutdown()
 
@@ -1029,11 +1021,11 @@ def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
     panel.show()
     QApplication.processEvents()
 
-    # 1. Start in stylish
+    # 1. Start in stylish (Scheme 1: drive_combo in _navigation_row, TopLeftCorner None)
     ThemeManager.instance().apply("stylish")
     QApplication.processEvents()
-    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_combo
-    assert panel.drive_combo.parentWidget() is panel.tab_widget
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert panel.drive_combo.parentWidget() is panel._navigation_row
 
     # 2. Switch to classic
     ThemeManager.instance().apply("classic")
@@ -1045,23 +1037,18 @@ def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
     for appearance in ("dark", "light"):
         ThemeManager.instance().apply("stylish", appearance)
         QApplication.processEvents()
-        assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_combo
-        assert panel.drive_combo.parentWidget() is panel.tab_widget
+        assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+        assert panel.drive_combo.parentWidget() is panel._navigation_row
 
     # 5. Switch back to stylish
     ThemeManager.instance().apply("stylish")
     QApplication.processEvents()
-    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_combo
-    assert panel.drive_combo.parentWidget() is panel.tab_widget
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert panel.drive_combo.parentWidget() is panel._navigation_row
 
-    # Verify geometry still aligns after round-trip theme switching
-    combo = panel.drive_combo
-    tab_bar = panel.tab_bar
-    tr0 = tab_bar.tabRect(0)
-    combo_map = combo.mapTo(panel.tab_widget, combo.rect().topLeft())
-    combo_bottom = combo_map.y() + combo.height() - 1
-    tab0_bottom = tab_bar.geometry().top() + tr0.bottom()
-    assert combo_bottom == tab0_bottom
+    # Verify compact chip height and nav-row placement survive round-trip theme switching
+    assert panel.drive_combo.height() == 24
+    assert panel._navigation_row.layout().indexOf(panel.drive_combo) == 0
 
     panel.current_model().shutdown()
 

@@ -203,6 +203,24 @@ def collect_drive_snapshot() -> tuple[DriveItem, ...]:
     return tuple(items)
 
 
+class _TabTrailingSpacer(QWidget):
+    """Fixed-size corner reserve widget so QTabWidget keeps room for the '+' button."""
+
+    _SIZE = QSize(30, 28)
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setFixedSize(self._SIZE)
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self.setStyleSheet("background: transparent; border: none;")
+
+    def sizeHint(self) -> QSize:
+        return QSize(self._SIZE)
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(self._SIZE)
+
+
 class FilePanel(QWidget):
     """
     FilePanel container containing the drive bar, current path line,
@@ -247,10 +265,7 @@ class FilePanel(QWidget):
         self.tab_widget.tabBar().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tab_widget.tabBar().customContextMenuRequested.connect(self._show_tab_bar_context_menu)
 
-        self._tab_trailing_spacer = QWidget(self.tab_widget)
-        self._tab_trailing_spacer.setFixedSize(28, 28)
-        self._tab_trailing_spacer.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
-        self._tab_trailing_spacer.setStyleSheet("background: transparent; border: none;")
+        self._tab_trailing_spacer = _TabTrailingSpacer(self.tab_widget)
 
         self.new_tab_button = QToolButton(self.tab_widget)
         self.new_tab_button.setObjectName("TabBarNewTabButton")
@@ -501,15 +516,17 @@ class FilePanel(QWidget):
             return
         stylish = ThemeManager.instance().get_theme() == "stylish"
         show_btn = stylish and (not self._quick_view_active) and (not self.tab_bar.isHidden())
+        south = self.tab_widget.tabPosition() == QTabWidget.TabPosition.South
+        target_corner = Qt.Corner.BottomRightCorner if south else Qt.Corner.TopRightCorner
         if show_btn:
-            if self.tab_widget.cornerWidget(Qt.Corner.TopRightCorner) is not self._tab_trailing_spacer:
-                self.tab_widget.setCornerWidget(self._tab_trailing_spacer, Qt.Corner.TopRightCorner)
+            if self.tab_widget.cornerWidget(target_corner) is not self._tab_trailing_spacer:
+                self.tab_widget.setCornerWidget(self._tab_trailing_spacer, target_corner)
             self._tab_trailing_spacer.show()
             self.new_tab_button.show()
             self._position_new_tab_button()
         else:
-            if self.tab_widget.cornerWidget(Qt.Corner.TopRightCorner) is self._tab_trailing_spacer:
-                self.tab_widget.setCornerWidget(None, Qt.Corner.TopRightCorner)
+            if self.tab_widget.cornerWidget(target_corner) is self._tab_trailing_spacer:
+                self.tab_widget.setCornerWidget(None, target_corner)
             self._tab_trailing_spacer.hide()
             self.new_tab_button.hide()
 
@@ -696,8 +713,8 @@ class FilePanel(QWidget):
             self.status_container.setProperty("bottomTabs", bottom_tabs)
             self.status_container.style().unpolish(self.status_container)
             self.status_container.style().polish(self.status_container)
-            status_layout.setContentsMargins(10, 6, 10, 6)
-            status_layout.setSpacing(6)
+            status_layout.setContentsMargins(*insets("lg", "sm"))
+            status_layout.setSpacing(space("sm"))
             status_layout.addWidget(self.storage_meter)
             status_layout.addWidget(self.loading_bar)
             status_layout.addWidget(self.bg_ops_container)
@@ -730,21 +747,21 @@ class FilePanel(QWidget):
             self._navigation_row.setObjectName("PanelNavigationRow")
             self._navigation_row.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             nav = QHBoxLayout(self._navigation_row)
-            nav.setContentsMargins(6, 3, 6, 3)
+            nav.setContentsMargins(*insets("sm", "xxs"))
             nav.setSpacing(space("xxs"))
             self._nav_overflow = OverflowController(self._navigation_row)
             self._header_theme = None
         buttons = (self.btn_edit_path, self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal)
         self.tab_widget.setCornerWidget(None, Qt.Corner.TopLeftCorner)
         if theme == "stylish":
-            self.layout().setContentsMargins(4, 4, 4, 4)
+            self.layout().setContentsMargins(*insets("xs"))
             self.layout().setSpacing(0)
             self.tab_bar.setElideMode(Qt.TextElideMode.ElideRight)
             self.drive_container.hide()
             self.drive_layout.removeWidget(self.drive_combo)
             self.layout().removeWidget(self.breadcrumb_bar)
             nav_layout = self._navigation_row.layout()
-            nav_layout.setContentsMargins(6, 3, 6, 3)
+            nav_layout.setContentsMargins(*insets("sm", "xxs"))
             nav_layout.insertWidget(0, self.drive_combo, 0)
             nav_layout.insertWidget(1, self.breadcrumb_bar, 1)
             for button in buttons:
@@ -824,7 +841,7 @@ class FilePanel(QWidget):
         if getattr(self, "_header_compact", None) != compact:
             self._header_compact = compact
             self.drive_combo.setMinimumWidth(52 if compact else 68)
-            self.drive_combo.setMaximumWidth(96 if compact else 150)
+            self.drive_combo.setMaximumWidth(96 if compact else 156)
             self.drive_combo.updateGeometry()
         if hasattr(self, "footer_summary"):
             self.footer_summary.set_panel_width(w)

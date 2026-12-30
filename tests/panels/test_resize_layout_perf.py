@@ -365,8 +365,8 @@ def test_file_panel_header_compactness_and_tabbar_avoid_redundant_work(qtbot, tm
             QApplication.processEvents()
             assert min_w_calls == 1
             assert max_w_calls == 1
-            assert panel.drive_combo.minimumWidth() == 80
-            assert panel.drive_combo.maximumWidth() == 120
+            assert panel.drive_combo.minimumWidth() == 52
+            assert panel.drive_combo.maximumWidth() == 96
 
             # Further resizes within compact range do not re-apply min/max width.
             for width in (480, 440, 400):

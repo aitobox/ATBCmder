@@ -303,7 +303,7 @@ def test_scheme1_drive_combo_in_navigation_row_vs_classic(qtbot, tmp_path) -> No
     assert panel._navigation_row.layout().indexOf(panel.drive_combo) == 0
     assert panel._navigation_row.layout().indexOf(panel.breadcrumb_bar) == 1
     assert panel.drive_combo.minimumWidth() == 68
-    assert panel.drive_combo.maximumWidth() == 150
+    assert panel.drive_combo.maximumWidth() == 156
     assert panel.drive_combo.height() == 24
 
     # Compact (< 560px) narrows drive_combo bounds to 52..96px
@@ -319,6 +319,68 @@ def test_scheme1_drive_combo_in_navigation_row_vs_classic(qtbot, tmp_path) -> No
     assert panel.drive_combo.minimumWidth() == 150
     assert panel.drive_combo.maximumWidth() == DriveComboBox.MAX_WIDTH
     tm.apply("stylish")
+
+
+@pytest.mark.parametrize("position", ["top", "bottom"])
+def test_overflow_tabs_keep_new_tab_button_clear_of_scroll_arrows(qtbot, tmp_path, position: str) -> None:
+    from PySide6.QtWidgets import QStyle, QStyleOptionComboBox, QToolButton
+
+    tm = ThemeManager.instance()
+    tm.apply("stylish", "dark")
+    Config().set("tabs", "position", position)
+    Config().set("tabs", "always_visible", True)
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    try:
+        for i in range(7):
+            sub = tmp_path / f"overflow_folder_{i:02d}"
+            sub.mkdir(exist_ok=True)
+            panel.add_tab(str(sub))
+        panel.resize(440, 380)
+        panel.show()
+        panel.apply_tab_settings()
+        QApplication.processEvents()
+
+        expected_corner = Qt.Corner.BottomRightCorner if position == "bottom" else Qt.Corner.TopRightCorner
+        assert panel.tab_widget.cornerWidget(expected_corner) is panel._tab_trailing_spacer
+        assert panel._tab_trailing_spacer.isVisible()
+
+        # tab_bar must leave space for the trailing '+' button and never overlap its scroll arrows
+        btn_rect = panel.new_tab_button.geometry()
+        tb_rect = panel.tab_bar.geometry()
+        assert panel.new_tab_button.isVisible()
+        assert btn_rect.left() >= tb_rect.right()
+        arrows = [
+            b for b in panel.tab_bar.findChildren(QToolButton)
+            if b.isVisible() and b.arrowType() != Qt.ArrowType.NoArrow
+        ]
+        assert arrows, "Expected visible tab-bar scroll arrows when 8 tabs overflow 440px"
+        for arrow in arrows:
+            arrow_top_left = arrow.mapTo(panel.tab_widget, arrow.rect().topLeft())
+            arrow_in_tw = QRectF(arrow_top_left.x(), arrow_top_left.y(), arrow.width(), arrow.height())
+            assert not arrow_in_tw.intersects(QRectF(btn_rect))
+
+        # Verify DriveComboBox does not unnecessarily middle-elide "Macintosh HD" at normal width
+        panel.resize(700, 380)
+        QApplication.processEvents()
+        combo = panel.drive_combo
+        combo.blockSignals(True)
+        combo.clear()
+        combo.addItem("Macintosh HD", "/")
+        combo.setCurrentIndex(0)
+        combo.blockSignals(False)
+        combo.updateGeometry()
+        QApplication.processEvents()
+        opt = QStyleOptionComboBox()
+        combo.initStyleOption(opt)
+        edit_rect = combo.style().subControlRect(
+            QStyle.ComplexControl.CC_ComboBox, opt, QStyle.SubControl.SC_ComboBoxEditField, combo
+        )
+        elided = combo.fontMetrics().elidedText("Macintosh HD", Qt.TextElideMode.ElideMiddle, max(0, edit_rect.width()))
+        assert elided == "Macintosh HD"
+    finally:
+        Config().set("tabs", "position", "top")
+        panel.apply_tab_settings()
 
 
 # ---------------------------------------------------------------------------

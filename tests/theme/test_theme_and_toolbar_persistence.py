@@ -73,11 +73,15 @@ def test_moving_drive_selector_releases_left_corner(qtbot, tmp_path, mode):
     ThemeManager.instance().apply("stylish")
     panel = FilePanel(str(tmp_path))
     qtbot.addWidget(panel)
-    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_combo
+    # In Stylish Scheme 1, drive_combo lives inside _navigation_row and TopLeftCorner is empty.
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert panel.drive_combo.parentWidget() is panel._navigation_row
     if mode == "classic":
         ThemeManager.instance().apply("classic")
+        assert panel.drive_combo.parentWidget() is panel.drive_container
     else:
         panel.set_quick_view_mode(True)
+        assert panel.drive_combo.parentWidget() is panel._navigation_row
     assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
 
 

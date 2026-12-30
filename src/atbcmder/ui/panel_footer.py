@@ -12,6 +12,7 @@ from ..core.config import Config
 from ..core.fs_model import PanelSummaryStats, _format_size
 from ..core.i18n import safe_tr, tr
 from ..core.theme_manager import ThemeManager
+from ..core.theme_metrics import space
 from ..utils.qt_utils import safe_disconnect
 from .icons import get_symbol_icon
 from .panel_card_frame import is_high_contrast_tokens
@@ -169,7 +170,7 @@ class FooterCountItem(QWidget):
 
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(3)
+        layout.setSpacing(space("xs"))
 
         self.icon_label = QLabel(self)
         self.icon_label.setFixedSize(13, 13)
@@ -343,7 +344,7 @@ class PanelFooterSummary(QWidget):
         if model is not None and hasattr(model, "summary_stats"):
             try:
                 return model.summary_stats()
-            except Exception as exc:
+            except Exception as exc:  # Custom or transient models may fail; show zeroed summary instead of crashing paint.
                 logger.debug("Failed to read summary_stats from model: %s", exc)
         return PanelSummaryStats(0, 0, 0, 0, 0, 0)
 

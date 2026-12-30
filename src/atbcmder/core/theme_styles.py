@@ -153,9 +153,9 @@ QToolButton#TabBarNewTabButton:hover {{ background: {t.chrome_hover}; color: {t.
 QToolButton#TabBarNewTabButton:pressed {{ background: {t.inactive}; color: {t.text}; }}
 QToolButton#TabBarNewTabButton:focus {{ border: 2px solid {t.focus}; }}
 /* Compact drive chip inside #PanelNavigationRow */
-QComboBox#DriveComboBox {{ background: {t.pill_bg}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 6px; height: 20px; min-height: 20px; max-height: 20px; padding: 1px 20px 1px 7px; margin-right: 2px; font-size: {control}pt; }}
+QComboBox#DriveComboBox {{ background: {t.pill_bg}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 6px; height: 20px; min-height: 20px; max-height: 20px; padding: 1px 2px 1px 7px; margin-right: 2px; font-size: {control}pt; }}
 QComboBox#DriveComboBox:hover {{ background: {t.chrome_hover}; border-color: {t.separator}; }}
-QComboBox#DriveComboBox:focus {{ border: 2px solid {t.focus}; padding: 0px 19px 0px 6px; }}
+QComboBox#DriveComboBox:focus {{ border: 2px solid {t.focus}; padding: 0px 1px 0px 6px; }}
 QComboBox#DriveComboBox::drop-down {{ subcontrol-origin: border; subcontrol-position: center right; width: 18px; border: none; }}
 QComboBox#DriveComboBox::down-arrow {{ image: url("{down}"); width: 10px; height: 10px; }}
 #DriveCornerContainer {{ background: transparent; border: none; }}

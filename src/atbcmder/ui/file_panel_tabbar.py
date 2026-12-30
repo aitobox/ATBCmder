@@ -281,7 +281,8 @@ class DriveComboBox(QComboBox):
         icon_w = self.iconSize().width() if self.currentIndex() >= 0 and not self.itemIcon(self.currentIndex()).isNull() else 0
         parent = self.parentWidget()
         in_nav_row = parent is not None and parent.objectName() == "PanelNavigationRow"
-        chrome_w = 34 if in_nav_row else self._CHROME_W
+        # Compact chip: left pad (7) + right pad (2) + drop-down (18) + border (2) + icon gap (4) + slack (3).
+        chrome_w = 36 if in_nav_row else self._CHROME_W
         return self.fontMetrics().horizontalAdvance(self.currentText()) + icon_w + chrome_w
 
     def _sync_label_metadata(self) -> None:

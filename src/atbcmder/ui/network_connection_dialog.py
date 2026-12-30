@@ -11,7 +11,7 @@ from typing import Optional
 
 import shiboken6
 from PySide6.QtCore import Qt, QThread, Signal, QUrl
-from PySide6.QtGui import QDesktopServices, QFont, QIntValidator
+from PySide6.QtGui import QDesktopServices, QIntValidator
 from PySide6.QtWidgets import (
     QDialog, QDialogButtonBox, QVBoxLayout, QHBoxLayout, QFormLayout, QLabel, QLineEdit,
     QComboBox, QCheckBox, QPushButton, QMessageBox, QWidget, QGroupBox,
@@ -30,7 +30,7 @@ from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, Creden
 from ..core.i18n import safe_tr, tr
 from ..core.theme_metrics import insets, space
 from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
-from .dialog_chrome import make_hairline_divider
+from .dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
 from .main_window_support import _safe_delete_later
 from .in_window_feedback import notify_in_window
 
@@ -370,16 +370,19 @@ class NetworkConnectionForm(QWidget):
         )
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setContentsMargins(*insets("none"))
+        layout.setSpacing(space("md"))
 
+        self._header_bar: Optional[DialogHeaderBar] = None
         if show_title:
-            self._title_label = QLabel(tr("Connection Details"))
-            font = QFont()
-            font.setBold(True)
-            font.setPointSize(13)
-            self._title_label.setFont(font)
-            layout.addWidget(self._title_label)
-            layout.addWidget(make_hairline_divider(self))
+            self._header_bar = DialogHeaderBar(
+                icon_kind="sftp",
+                icon_is_protocol=True,
+                title=tr("Connection Details"),
+                parent=self,
+            )
+            self._title_label = self._header_bar.title_label
+            layout.addWidget(self._header_bar)
 
         self.form_layout = QFormLayout()
         from .typography import configure_form
@@ -391,6 +394,7 @@ class NetworkConnectionForm(QWidget):
         self.scheme_combo = QComboBox()
         self.scheme_combo.addItems(available_schemes())
         self.scheme_combo.currentTextChanged.connect(self._on_scheme_changed)
+
 
         self.host_edit = QLineEdit()
         self.host_edit.setPlaceholderText(tr("hostname or IP"))
@@ -462,7 +466,13 @@ class NetworkConnectionForm(QWidget):
         self.form_layout.addRow("", self.oauth_help_label)
         self.form_layout.addRow(self.oauth_row_label, self.oauth_box)
 
-        layout.addLayout(self.form_layout)
+        # Primary connection fields live on a rounded card.
+        self.form_card = DialogCardFrame(self)
+        card_layout = QVBoxLayout(self.form_card)
+        card_layout.setContentsMargins(*insets("lg"))
+        card_layout.setSpacing(space("md"))
+        card_layout.addLayout(self.form_layout)
+        layout.addWidget(self.form_card)
 
         # Advanced Settings section
         self.advanced_group = QGroupBox(tr("Advanced Settings"))
@@ -588,6 +598,8 @@ class NetworkConnectionForm(QWidget):
             self.key_edit.setText(path)
 
     def _on_scheme_changed(self, scheme: str, *, emit_changed: bool = True) -> None:
+        if getattr(self, "_header_bar", None) is not None:
+            self._header_bar.set_icon_kind(scheme)
         is_cloud = (scheme in ("gdrive", "dropbox"))
         is_sftp = (scheme == "sftp")
         is_ftp = (scheme in ("ftp", "ftps"))
@@ -905,8 +917,18 @@ class NetworkConnectionDialog(QDialog):
         layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("md"))
 
+        self._header_bar = DialogHeaderBar(
+            icon_kind="sftp",
+            icon_is_protocol=True,
+            title=tr("Connect to Network Server"),
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
         self.form = NetworkConnectionForm(self)
         layout.addWidget(self.form)
+        self._header_bar.set_icon_kind(self.form.scheme_combo.currentText())
+        self.form.scheme_combo.currentTextChanged.connect(self._header_bar.set_icon_kind)
 
         # Expose widgets directly on self for full backward compatibility
         self.label_edit = self.form.label_edit
@@ -973,6 +995,7 @@ class NetworkConnectionDialog(QDialog):
     def retranslate_ui(self) -> None:
         """Update window and action button titles when language changes."""
         self.setWindowTitle(tr("Connect to Network Server"))
+        self._header_bar.set_title(tr("Connect to Network Server"))
         self.form.retranslate_ui()
         self.test_btn.setText(tr("Test Connection"))
         self.save_btn.setText(tr("Save Connection"))
@@ -1027,6 +1050,7 @@ class NetworkConnectionDialog(QDialog):
                 self.form.client_secret_edit.setText(sec)
         finally:
             self.form._suppress_changed = prev_suppress
+        self._header_bar.set_icon_kind(self.form.scheme_combo.currentText())
 
     def build_config(self) -> ConnectionConfig:
         return self.form.build()

@@ -13,7 +13,7 @@ from PySide6.QtCore import QEvent, Qt, Signal, QCoreApplication
 from PySide6.QtGui import QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
-    QPushButton, QCheckBox, QListWidget, QProgressBar, QGroupBox,
+    QPushButton, QListWidget, QProgressBar, QGroupBox,
     QFormLayout, QFileDialog, QSpinBox, QSplitter, QListWidgetItem, QWidget
 )
 
@@ -24,7 +24,9 @@ from ..core.search_backends import (
     SpotlightSearchWorker,
     compile_search_regex,
 )
+from ..core.theme_metrics import insets, space
 from ..utils.qt_utils import retire_cancelled_thread
+from .dialog_chrome import DialogHeaderBar, FilterPillCheckBox, make_hairline_divider
 
 # How long Stop may block the GUI thread before the worker is left to finish
 # on its own (issue #231). Most workers stop well within this.
@@ -81,18 +83,28 @@ class SearchDialog(QDialog):
         min_w = min(650, max_w)
         self.setMinimumSize(min_w, 480)
         self.setMaximumWidth(max_w)
-        self.resize(min(750, max_w), 550)
+        self.resize(min(750, max_w), 700)
         
         layout = QVBoxLayout(self)
-        
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            symbol_name="search",
+            title=tr("Find Files"),
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
         # Splitter to divide Search options vs Results
         splitter = QSplitter(Qt.Orientation.Vertical, self)
-        layout.addWidget(splitter)
+        layout.addWidget(splitter, 1)
         
         # Options Widget
         options_widget = QWidget(self)
         options_layout = QVBoxLayout(options_widget)
-        options_layout.setContentsMargins(0, 0, 0, 0)
+        options_layout.setContentsMargins(*insets("none"))
+        options_layout.setSpacing(space("md"))
         
         # Group 1: General Parameters
         self.gen_group = QGroupBox(tr("General"), self)
@@ -116,7 +128,7 @@ class SearchDialog(QDialog):
         
         self.pattern_input = QLineEdit(self._last_pattern, self.gen_group)
         self.pattern_input.returnPressed.connect(self._trigger_enter_search)
-        self.regex_cb = QCheckBox(tr("Regular Expression"), self.gen_group)
+        self.regex_cb = FilterPillCheckBox(tr("Regular Expression"), parent=self.gen_group)
         self.regex_cb.setChecked(self._last_is_regex)
         self.regex_cb.toggled.connect(self._on_regex_toggled)
         self._update_pattern_placeholder()
@@ -138,7 +150,7 @@ class SearchDialog(QDialog):
         self.content_input = QLineEdit(self.adv_group)
         self.content_input.returnPressed.connect(self._trigger_enter_search)
         self.content_input.setPlaceholderText(tr("Find text inside files..."))
-        self.case_sensitive_cb = QCheckBox(tr("Case sensitive content search"), self.adv_group)
+        self.case_sensitive_cb = FilterPillCheckBox(tr("Case sensitive content search"), parent=self.adv_group)
         
         self.label_search_text = QLabel(tr("Search for text:"))
         adv_form.addRow(self.label_search_text, self.content_input)
@@ -157,7 +169,7 @@ class SearchDialog(QDialog):
         self.label_max_size = QLabel(tr("Max size (0=unlimited):"), self.adv_group)
         size_layout.addWidget(self.label_min_size)
         size_layout.addWidget(self.min_size_spin)
-        size_layout.addSpacing(12)
+        size_layout.addSpacing(space("lg"))
         size_layout.addWidget(self.label_max_size)
         size_layout.addWidget(self.max_size_spin)
         self.label_file_size = QLabel(tr("File size:"))
@@ -176,54 +188,63 @@ class SearchDialog(QDialog):
         # Results Widget
         results_widget = QWidget(self)
         results_layout = QVBoxLayout(results_widget)
-        results_layout.setContentsMargins(0, 0, 0, 0)
-        
+        results_layout.setContentsMargins(*insets("none"))
+        results_layout.setSpacing(space("md"))
+
         self.results_list = QListWidget(results_widget)
+        self.results_list.setAlternatingRowColors(True)
         self.results_list.itemActivated.connect(self._on_item_activated)
         self.results_list.itemSelectionChanged.connect(self._update_item_buttons)
         results_layout.addWidget(self.results_list)
         
-        # Progress and status bars
-        self.progress_bar = QProgressBar(results_widget)
+        # Pinned footer (outside the splitter): progress, status and actions
+        footer_widget = QWidget(self)
+        footer_layout = QVBoxLayout(footer_widget)
+        footer_layout.setContentsMargins(*insets("none"))
+        footer_layout.setSpacing(space("md"))
+
+        self.progress_bar = QProgressBar(footer_widget)
         self.progress_bar.setVisible(False)
-        self.status_label = QLabel(tr("Ready."), results_widget)
-        
-        results_layout.addWidget(self.progress_bar)
-        results_layout.addWidget(self.status_label)
-        
+        self.status_label = QLabel(tr("Ready."), footer_widget)
+
+        footer_layout.addWidget(self.progress_bar)
+        footer_layout.addWidget(self.status_label)
+
         # Search / Control Action buttons
         btn_layout = QHBoxLayout()
-        self.search_btn = QPushButton(tr("&Start Search"), results_widget)
+        btn_layout.setContentsMargins(*insets("none"))
+        btn_layout.setSpacing(space("xs"))
+        self.search_btn = QPushButton(tr("&Start Search"), footer_widget)
         self.search_btn.setObjectName("primaryButton")
         self.search_btn.setDefault(False)
         self.search_btn.setAutoDefault(False)
         self.search_btn.clicked.connect(self._on_search_btn_clicked)
         self.stop_btn = self.search_btn  # Backward-compatible alias
 
-        self.deep_scan_btn = QPushButton(tr("&Deep Scan"), results_widget)
+        self.deep_scan_btn = QPushButton(tr("&Deep Scan"), footer_widget)
         self.deep_scan_btn.setAutoDefault(False)
         self.deep_scan_btn.setDefault(False)
         self.deep_scan_btn.clicked.connect(self._start_deep_scan)
 
-        self.view_btn = QPushButton(tr("View (F3)"), results_widget)
+        self.view_btn = QPushButton(tr("View (F3)"), footer_widget)
         self.view_btn.setAutoDefault(False)
         self.view_btn.setDefault(False)
         self.view_btn.setEnabled(False)
         self.view_btn.clicked.connect(self._view_selected)
 
-        self.edit_btn = QPushButton(tr("Edit (F4)"), results_widget)
+        self.edit_btn = QPushButton(tr("Edit (F4)"), footer_widget)
         self.edit_btn.setAutoDefault(False)
         self.edit_btn.setDefault(False)
         self.edit_btn.setEnabled(False)
         self.edit_btn.clicked.connect(self._edit_selected)
 
-        self.go_to_btn = QPushButton(tr("&Go to File"), results_widget)
+        self.go_to_btn = QPushButton(tr("&Go to File"), footer_widget)
         self.go_to_btn.setAutoDefault(False)
         self.go_to_btn.setDefault(False)
         self.go_to_btn.setEnabled(False)
         self.go_to_btn.clicked.connect(self._go_to_selected)
 
-        self.feed_to_listbox_btn = QPushButton(tr("Feed to &listbox"), results_widget)
+        self.feed_to_listbox_btn = QPushButton(tr("Feed to &listbox"), footer_widget)
         self.feed_to_listbox_btn.setAutoDefault(False)
         self.feed_to_listbox_btn.setDefault(False)
         self.feed_to_listbox_btn.setEnabled(False)
@@ -245,8 +266,10 @@ class SearchDialog(QDialog):
         attach_rich_tooltip(self.feed_to_listbox_btn, "dlg_search_feed")
 
         
-        results_layout.addLayout(btn_layout)
+        footer_layout.addLayout(btn_layout)
         splitter.addWidget(results_widget)
+        layout.addWidget(make_hairline_divider(self))
+        layout.addWidget(footer_widget)
 
         # Keyboard shortcuts for F3 and F4
         self.f3_shortcut = QShortcut(QKeySequence("F3"), self)
@@ -255,7 +278,8 @@ class SearchDialog(QDialog):
         self.f4_shortcut.activated.connect(self._edit_selected)
         
         # Set splitter sizes
-        splitter.setSizes([300, 250])
+        splitter.setChildrenCollapsible(False)
+        splitter.setSizes([380, 220])
 
         # Configure tab order starting with pattern_input
         self.setTabOrder(self.pattern_input, self.regex_cb)
@@ -632,6 +656,7 @@ class SearchDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Find Files"))
+        self._header_bar.set_title(tr("Find Files"))
         self.gen_group.setTitle(tr("General"))
         self._update_pattern_placeholder()
         self.regex_cb.setText(tr("Regular Expression"))

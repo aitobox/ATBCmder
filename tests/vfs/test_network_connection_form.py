@@ -201,12 +201,15 @@ def test_connection_details_title_stays_compact_and_top_aligned(qapp, scheme):
         dlg._edit.scheme_combo.setCurrentText(scheme)
         qapp.processEvents()
 
+        # The title lives in a compact header bar; surplus height must not stretch it.
+        header = dlg._edit._header_bar
         title = dlg._edit._title_label
-        assert title.height() <= title.sizeHint().height() + 4
+        assert header.height() <= header.sizeHint().height() + 4
+        assert header.y() <= 4
         assert title.y() <= 4
-        # Form rows sit directly under the title/separator, not pushed down.
+        # Form rows sit directly under the header, not pushed down.
         assert dlg._edit.label_edit.mapTo(dlg._edit, dlg._edit.label_edit.rect().topLeft()).y() \
-            < title.sizeHint().height() + 40
+            < header.sizeHint().height() + 40
         # Hidden rows (password, private key, ...) must not leave gaps between
         # the visible Username/Account and Remote Path rows.
         edit = dlg._edit

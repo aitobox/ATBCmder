@@ -30,6 +30,8 @@ from .page_ignore_list import IgnoreListPage
 from ...core.i18n import tr, current_language, change_language
 from ...core.config import Config
 from ...core.theme_manager import ThemeManager, normalize_appearance, normalize_theme
+from ...core.theme_metrics import insets, space
+from ..dialog_chrome import make_hairline_divider
 from ..accessibility import apply_visual_tab_order
 from ..utils import get_app_icon_by_name
 
@@ -123,6 +125,8 @@ class OptionsDialog(QDialog):
         )
 
         main_layout = QVBoxLayout(self)
+        main_layout.setContentsMargins(*insets("none"))
+        main_layout.setSpacing(space("none"))
         if sys.platform == "darwin":
             # macOS settings windows cannot be minimized or zoomed (#456).
             self.setWindowFlag(Qt.WindowType.WindowMinimizeButtonHint, False)
@@ -130,7 +134,14 @@ class OptionsDialog(QDialog):
 
         # Split layout: searchable, grouped categories on left, stacked pages on right
         split_layout = QHBoxLayout()
-        sidebar = QVBoxLayout()
+        split_layout.setContentsMargins(*insets("none"))
+        split_layout.setSpacing(space("none"))
+        self._sidebar_pane = QWidget(self)
+        self._sidebar_pane.setObjectName("optionsSidebarPane")
+        self._sidebar_pane.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        sidebar = QVBoxLayout(self._sidebar_pane)
+        sidebar.setContentsMargins(*insets("md"))
+        sidebar.setSpacing(space("md"))
         self._search = QLineEdit(self)
         self._search.setObjectName("optionsSearchField")
         self._search.setClearButtonEnabled(True)
@@ -196,10 +207,17 @@ class OptionsDialog(QDialog):
         self._open_last_page()
 
         sidebar.addWidget(self._list)
-        split_layout.addLayout(sidebar)
-        split_layout.addWidget(self._stacked)
+        content_pane = QWidget(self)
+        content_layout = QVBoxLayout(content_pane)
+        content_layout.setContentsMargins(*insets("window"))
+        content_layout.setSpacing(space("none"))
+        content_layout.addWidget(self._stacked)
 
-        main_layout.addLayout(split_layout)
+        split_layout.addWidget(self._sidebar_pane)
+        split_layout.addWidget(content_pane, 1)
+
+        main_layout.addLayout(split_layout, 1)
+        main_layout.addWidget(make_hairline_divider(self))
 
         # Standard buttons
         self._button_box = QDialogButtonBox(
@@ -212,7 +230,11 @@ class OptionsDialog(QDialog):
         self._button_box.rejected.connect(self.reject)
         apply_button = self._button_box.button(QDialogButtonBox.StandardButton.Apply)
         apply_button.clicked.connect(self._on_apply)
-        main_layout.addWidget(self._button_box)
+        footer_layout = QHBoxLayout()
+        footer_layout.setContentsMargins(*insets("window"))
+        footer_layout.setSpacing(space("md"))
+        footer_layout.addWidget(self._button_box)
+        main_layout.addLayout(footer_layout)
 
         self.retranslate_ui()
 

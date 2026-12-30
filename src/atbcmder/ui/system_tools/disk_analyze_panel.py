@@ -28,7 +28,6 @@ from PySide6.QtWidgets import (
     QDialog,
     QFileDialog,
     QFileIconProvider,
-    QFrame,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -50,7 +49,9 @@ from atbcmder.utils.path_utils import expand_user
 from atbcmder.utils.qt_utils import safe_disconnect
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
+from atbcmder.ui.dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
 from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
+from atbcmder.ui.theme_binding import bind_style
 from atbcmder.core.theme_metrics import insets, space
 from ..in_window_feedback import notify_in_window
 
@@ -347,58 +348,75 @@ class DiskAnalyzePanel(QDialog):
             unsub()
 
     def _init_ui(self) -> None:
-        """Construct top bar, splitter (tree + treemap), and insights/actions bottom panel."""
+        """Construct header, top control card, splitter (tree + treemap), and bottom panel."""
         self.setWindowTitle(tr("Disk Usage Analyzer"))
         self.resize(1020, 680)
         self.setMinimumSize(720, 480)
 
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(*insets("lg"))
+        main_layout.setContentsMargins(*insets("window"))
         main_layout.setSpacing(space("md"))
 
+        # Header bar
+        self._header_bar = DialogHeaderBar(
+            symbol_name="drive",
+            title=tr("Disk Usage Analyzer"),
+            subtitle=self.target_path,
+            parent=self,
+        )
+        main_layout.addWidget(self._header_bar)
+
         # ------------------------------------------------------------------
-        # 1. Top Bar: Path input + Browse + Analyze + Refresh + Progress
+        # 1. Top Card: Path input + Browse + Analyze + Refresh + Progress
         # ------------------------------------------------------------------
+        self._controls_card = DialogCardFrame(self)
+        controls_card_layout = QVBoxLayout(self._controls_card)
+        controls_card_layout.setContentsMargins(*insets("md", "sm"))
+        controls_card_layout.setSpacing(space("sm"))
+
         top_bar = QHBoxLayout()
         top_bar.setSpacing(space("md"))
 
-        lbl_path = remember_translation(QLabel(tr("Path:"), self), 'Path:')
+        lbl_path = remember_translation(QLabel(tr("Path:"), self._controls_card), 'Path:')
         lbl_path.setFont(QFont("", -1, QFont.Weight.Bold))
+        bind_style(lbl_path, "color: {text}; font-weight: 600;")
         top_bar.addWidget(lbl_path)
 
-        self.path_bar = QLineEdit(self)
+        self.path_bar = QLineEdit(self._controls_card)
         self.path_bar.setText(self.target_path)
         self.path_bar.setPlaceholderText(tr("Enter path to analyze..."))
         self.path_bar.returnPressed.connect(lambda: self.start_analyze())
         top_bar.addWidget(self.path_bar, 1)
 
-        self.btn_browse = remember_translation(QPushButton(tr("Browse..."), self), 'Browse...')
+        self.btn_browse = remember_translation(QPushButton(tr("Browse..."), self._controls_card), 'Browse...')
         self.btn_browse.clicked.connect(self._on_browse_clicked)
         top_bar.addWidget(self.btn_browse)
 
-        self.btn_analyze = remember_translation(QPushButton(tr("Analyze"), self), 'Analyze')
+        self.btn_analyze = remember_translation(QPushButton(tr("Analyze"), self._controls_card), 'Analyze')
         self.btn_analyze.setDefault(True)
         self.btn_analyze.clicked.connect(lambda: self.start_analyze())
         top_bar.addWidget(self.btn_analyze)
 
-        self.btn_refresh = remember_translation(QPushButton(tr("Refresh"), self), 'Refresh')
+        self.btn_refresh = remember_translation(QPushButton(tr("Refresh"), self._controls_card), 'Refresh')
         self.btn_refresh.clicked.connect(lambda: self.start_analyze())
         top_bar.addWidget(self.btn_refresh)
 
-        main_layout.addLayout(top_bar)
+        controls_card_layout.addLayout(top_bar)
 
         # Progress bar & status line
         progress_layout = QHBoxLayout()
-        self.progress_bar = QProgressBar(self)
+        progress_layout.setSpacing(space("md"))
+        self.progress_bar = QProgressBar(self._controls_card)
         self.progress_bar.setFixedHeight(12)
         self.progress_bar.setTextVisible(False)
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         progress_layout.addWidget(self.progress_bar, 1)
 
-        self.status_label = remember_translation(QLabel(tr("Ready"), self), 'Ready')
+        self.status_label = remember_translation(QLabel(tr("Ready"), self._controls_card), 'Ready')
         progress_layout.addWidget(self.status_label)
-        main_layout.addLayout(progress_layout)
+        controls_card_layout.addLayout(progress_layout)
+        main_layout.addWidget(self._controls_card)
 
         # ------------------------------------------------------------------
         # 2. Middle Splitter: QTreeView on left, TreemapWidget on right
@@ -414,6 +432,7 @@ class DiskAnalyzePanel(QDialog):
         self.tree_view.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.tree_view.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.tree_view.setAlternatingRowColors(True)
+        self.tree_view.setUniformRowHeights(True)
         self.tree_view.header().setStretchLastSection(False)
         self.tree_view.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         self.tree_view.header().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
@@ -432,56 +451,62 @@ class DiskAnalyzePanel(QDialog):
         main_layout.addWidget(self.splitter, 1)
 
         # ------------------------------------------------------------------
-        # 3. Bottom: Insights Panel & Action Buttons
+        # 3. Bottom: Insights Card + Hairline Divider + Action Buttons
         # ------------------------------------------------------------------
-        bottom_frame = QFrame(self)
-        bottom_frame.setFrameShape(QFrame.Shape.StyledPanel)
-        bottom_layout = QVBoxLayout(bottom_frame)
-        bottom_layout.setContentsMargins(*insets("md"))
-        bottom_layout.setSpacing(space("sm"))
+        self._insights_card = DialogCardFrame(self)
+        bottom_layout = QVBoxLayout(self._insights_card)
+        bottom_layout.setContentsMargins(*insets("md", "sm"))
+        bottom_layout.setSpacing(space("xs"))
 
-        insights_header = remember_translation(QLabel(tr("Insights & Recommendations:"), bottom_frame), 'Insights & Recommendations:')
+        insights_header = remember_translation(
+            QLabel(tr("Insights & Recommendations:"), self._insights_card),
+            'Insights & Recommendations:',
+        )
         insights_header.setFont(QFont("", -1, QFont.Weight.Bold))
+        bind_style(insights_header, "color: {secondary}; font-weight: 600;")
         bottom_layout.addWidget(insights_header)
 
-        self.insights_widget = QTextEdit(bottom_frame)
+        self.insights_widget = QTextEdit(self._insights_card)
         self.insights_widget.setReadOnly(True)
         self.insights_widget.setMaximumHeight(70)
         self.insights_widget.setPlaceholderText(tr("Scan completed insights will appear here..."))
         bottom_layout.addWidget(self.insights_widget)
+        main_layout.addWidget(self._insights_card)
+
+        main_layout.addWidget(make_hairline_divider(self))
 
         actions_layout = QHBoxLayout()
-        self.summary_label = QLabel("", bottom_frame)
+        actions_layout.setSpacing(space("md"))
+        self.summary_label = QLabel("", self)
         actions_layout.addWidget(self.summary_label)
 
         actions_layout.addStretch(1)
 
         from atbcmder.platform.file_manager import reveal_in_file_manager_label, reveal_in_file_manager_msgid
         self.btn_reveal_finder = remember_translation(
-            QPushButton(reveal_in_file_manager_label(), bottom_frame), reveal_in_file_manager_msgid()
+            QPushButton(reveal_in_file_manager_label(), self), reveal_in_file_manager_msgid()
         )
         self.btn_reveal_finder.clicked.connect(self._on_reveal_finder)
         actions_layout.addWidget(self.btn_reveal_finder)
 
-        self.btn_move_trash = remember_translation(QPushButton(tr("Move to Trash"), bottom_frame), 'Move to Trash')
+        self.btn_move_trash = remember_translation(QPushButton(tr("Move to Trash"), self), 'Move to Trash')
         self.btn_move_trash.clicked.connect(self._on_move_to_trash)
         actions_layout.addWidget(self.btn_move_trash)
 
-        self.btn_open_in_panel = remember_translation(QPushButton(tr("Open in ATBCmder Panel"), bottom_frame), 'Open in ATBCmder Panel')
+        self.btn_open_in_panel = remember_translation(QPushButton(tr("Open in ATBCmder Panel"), self), 'Open in ATBCmder Panel')
         self.btn_open_in_panel.clicked.connect(self._on_open_in_panel)
         actions_layout.addWidget(self.btn_open_in_panel)
 
-        self.btn_export = remember_translation(QPushButton(tr("Export Report..."), bottom_frame), 'Export Report...')
+        self.btn_export = remember_translation(QPushButton(tr("Export Report..."), self), 'Export Report...')
         self.btn_export.setEnabled(False)
         self.btn_export.clicked.connect(self._on_export_report_clicked)
         actions_layout.addWidget(self.btn_export)
 
-        self.btn_close = remember_translation(QPushButton(tr("Close"), bottom_frame), 'Close')
+        self.btn_close = remember_translation(QPushButton(tr("Close"), self), 'Close')
         self.btn_close.clicked.connect(self.accept)
         actions_layout.addWidget(self.btn_close)
 
-        bottom_layout.addLayout(actions_layout)
-        main_layout.addWidget(bottom_frame)
+        main_layout.addLayout(actions_layout)
 
     def _on_theme_changed(self, _theme: str) -> None:
         self._apply_theme_colors()
@@ -569,6 +594,7 @@ class DiskAnalyzePanel(QDialog):
 
         self.target_path = target_str
         self.path_bar.setText(self.target_path)
+        self._header_bar.set_subtitle(self.target_path)
         self.status_label.setText(tr("Analyzing disk usage..."))
         self.progress_bar.setRange(0, 0)  # Indeterminate animation
         self.btn_analyze.setEnabled(False)
@@ -592,6 +618,8 @@ class DiskAnalyzePanel(QDialog):
     def retranslate_ui(self) -> None:
         """Refresh controls, headings and structured insights for the current locale."""
         self.setWindowTitle(tr("Disk Usage Analyzer"))
+        self._header_bar.set_title(tr("Disk Usage Analyzer"))
+        self._header_bar.set_subtitle(self.target_path)
         retranslate_widgets(self)
         self.path_bar.setPlaceholderText(tr("Enter path to analyze..."))
         self.insights_widget.setPlaceholderText(tr("Scan completed insights will appear here..."))
@@ -635,6 +663,8 @@ class DiskAnalyzePanel(QDialog):
         """Populate tree view, treemap widget, insights, and summary from AnalyzeTree."""
         self._current_tree = tree
         base_root = tree.root or self.target_path or ""
+        if base_root:
+            self._header_bar.set_subtitle(base_root)
         if base_root and tree.nodes:
             self._normalize_node_paths(tree.nodes, base_root)
         self.tree_model.set_tree(tree)

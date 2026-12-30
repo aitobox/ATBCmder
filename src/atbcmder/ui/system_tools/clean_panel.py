@@ -46,6 +46,7 @@ from atbcmder.utils.path_utils import expand_user, real_home
 from atbcmder.utils.qt_utils import safe_disconnect
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import CleanCategory, CleanResult, CleanScanResult, format_bytes
+from atbcmder.ui.dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -90,7 +91,7 @@ class WhitelistDialog(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(*insets("lg"))
+        layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("md"))
 
         info_label = remember_translation(QLabel(
@@ -101,12 +102,16 @@ class WhitelistDialog(QDialog):
         layout.addWidget(info_label)
 
         self.list_widget = QListWidget(self)
+        self.list_widget.setAlternatingRowColors(True)
         for path in self._whitelist:
             self.list_widget.addItem(path)
         layout.addWidget(self.list_widget, 1)
 
+        layout.addWidget(make_hairline_divider(self))
+
         # Buttons bar
         btn_layout = QHBoxLayout()
+        btn_layout.setSpacing(space("md"))
         self.btn_add = remember_translation(QPushButton(tr("Add Folder..."), self), 'Add Folder...')
         self.btn_add.clicked.connect(self._on_add_folder)
         btn_layout.addWidget(self.btn_add)
@@ -243,20 +248,29 @@ class CleanPanel(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(*insets("lg"))
+        layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("md"))
 
-        # Header description
-        self.desc_label = remember_translation(QLabel(
-            tr("Scan your system to identify reclaimable space from temporary caches, logs, and development artifacts."),
-            self,
-        ), 'Scan your system to identify reclaimable space from temporary caches, logs, and development artifacts.')
-        self.desc_label.setWordWrap(True)
-        layout.addWidget(self.desc_label)
+        # Header bar + description alias
+        self._header_bar = DialogHeaderBar(
+            symbol_name="empty_box",
+            title=tr("System Cleaner"),
+            subtitle=tr(
+                "Scan your system to identify reclaimable space from temporary caches, logs, and development artifacts."
+            ),
+            parent=self,
+        )
+        remember_translation(self._header_bar.title_label, 'System Cleaner')
+        self.desc_label = remember_translation(
+            self._header_bar.subtitle_label,
+            'Scan your system to identify reclaimable space from temporary caches, logs, and development artifacts.',
+        )
+        layout.addWidget(self._header_bar)
 
         # App Sandbox / Full Disk Access Guidance Banner
         self.fda_banner = QFrame(self)
-        self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
+        self.fda_banner.setObjectName("cleanFdaBanner")
+        self.fda_banner.setFrameShape(QFrame.Shape.NoFrame)
         fda_layout = QHBoxLayout(self.fda_banner)
         fda_layout.setContentsMargins(*insets("md", "sm"))
         fda_layout.setSpacing(space("md"))
@@ -314,16 +328,17 @@ class CleanPanel(QDialog):
         header.setSortIndicatorShown(True)
         self.category_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.category_table.setAlternatingRowColors(True)
+        self.category_table.setShowGrid(False)
+        self.category_table.verticalHeader().setVisible(False)
         self.category_table.setSortingEnabled(True)
         self.category_table.itemChanged.connect(self._on_table_item_changed)
         layout.addWidget(self.category_table, 1)
         self.category_table.hide()
 
         # Progress and status section
-        prog_frame = QFrame(self)
-        prog_frame.setFrameShape(QFrame.Shape.StyledPanel)
+        prog_frame = DialogCardFrame(self)
         prog_layout = QVBoxLayout(prog_frame)
-        prog_layout.setContentsMargins(*insets("md"))
+        prog_layout.setContentsMargins(*insets("md", "sm"))
         prog_layout.setSpacing(space("xs"))
 
         status_line = QHBoxLayout()
@@ -342,13 +357,13 @@ class CleanPanel(QDialog):
         prog_layout.addWidget(self.progress_bar)
 
         layout.addWidget(prog_frame)
+        layout.addWidget(make_hairline_divider(self))
 
         # Bottom Bar: Summary + Actions
         bottom_layout = QHBoxLayout()
         bottom_layout.setSpacing(space("md"))
 
         self.total_size_label = remember_translation(QLabel(tr("Total Reclaimable: 0 B"), self), 'Total Reclaimable: 0 B')
-        self.total_size_label.setStyleSheet(f"font-weight: bold; font-size: {font_px('body')}px;")
         bottom_layout.addWidget(self.total_size_label)
 
         bottom_layout.addStretch(1)
@@ -379,7 +394,8 @@ class CleanPanel(QDialog):
         self.execute_button = remember_translation(QPushButton(tr("Clean Selected"), self), 'Clean Selected')
         self.execute_button.setAutoDefault(False)
         self.execute_button.setEnabled(False)  # Strictly gated before scan and selection!
-        self.execute_button.setStyleSheet("background-color: #C62828; color: #FFFFFF; font-weight: bold;")
+        self.execute_button.setProperty("role", "destructive")
+        self.execute_button.setProperty("prominent", True)
         self.execute_button.clicked.connect(self._on_execute_clicked)
         bottom_layout.addWidget(self.execute_button)
 
@@ -392,14 +408,12 @@ class CleanPanel(QDialog):
 
     def _risk_color(self, risk: str) -> QColor:
         """Return theme-aware WCAG-legible color for category risk tier."""
-        manager = ThemeManager.instance()
-        tokens = manager.tokens()
-        is_dark = manager.is_dark()
+        tokens = ThemeManager.instance().tokens()
         norm = risk.lower()
         if norm == "safe":
-            base = "#30D158" if is_dark else "#2E7D32"
+            base = tokens.success
         elif norm == "warning":
-            base = "#FF9F0A" if is_dark else "#E65100"
+            base = tokens.warning
         else:
             base = tokens.danger
         return QColor(ensure_contrast(base, tokens.surface))
@@ -409,22 +423,21 @@ class CleanPanel(QDialog):
 
     def _apply_theme_colors(self) -> None:
         """Apply theme-aware tokens across CleanPanel labels, banners, and risk badges."""
-        manager = ThemeManager.instance()
-        tokens = manager.tokens()
-        is_dark = manager.is_dark()
-        self.desc_label.setStyleSheet(f"color: {tokens.secondary};")
+        tokens = ThemeManager.instance().tokens()
+        self.desc_label.setStyleSheet(
+            f"color: {tokens.secondary}; font-size: {font_px('footnote')}px;"
+        )
         self.step_label.setStyleSheet(f"font-weight: bold; color: {tokens.text};")
         self.freed_label.setStyleSheet(f"font-weight: bold; color: {tokens.accent};")
-        if is_dark:
-            self.fda_banner.setStyleSheet(
-                "QFrame { background-color: #332B14; border: 1px solid #D99B00; border-radius: 6px; }"
-                f"QLabel {{ color: {tokens.text}; font-size: {font_px('footnote')}px; }}"
-            )
-        else:
-            self.fda_banner.setStyleSheet(
-                "QFrame { background-color: #FEF7E0; border: 1px solid #F9AB00; border-radius: 6px; }"
-                f"QLabel {{ color: #3C4043; font-size: {font_px('footnote')}px; }}"
-            )
+        self.total_size_label.setStyleSheet(
+            f"font-weight: bold; font-size: {font_px('body')}px; color: {tokens.text};"
+        )
+        self.fda_banner.setStyleSheet(
+            f"QFrame#cleanFdaBanner {{ background-color: {tokens.marked}; "
+            f"border: 1px solid {tokens.marked_border}; border-radius: 10px; }}"
+            f"QFrame#cleanFdaBanner QLabel {{ color: {tokens.text}; "
+            f"font-size: {font_px('footnote')}px; background: transparent; border: none; }}"
+        )
         was_blocked = self.category_table.signalsBlocked()
         self.category_table.blockSignals(True)
         for row in range(self.category_table.rowCount()):

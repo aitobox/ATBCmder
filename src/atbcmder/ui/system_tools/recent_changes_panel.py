@@ -18,7 +18,7 @@ from PySide6.QtCore import (
 from PySide6.QtGui import QCloseEvent, QDesktopServices
 from PySide6.QtWidgets import (
     QAbstractItemView, QCheckBox, QComboBox, QDateTimeEdit, QDialog, QDoubleSpinBox,
-    QFileDialog, QFileIconProvider, QFrame, QGridLayout, QHBoxLayout,
+    QFileDialog, QFileIconProvider, QGridLayout, QHBoxLayout,
     QHeaderView, QLabel, QLineEdit, QMessageBox, QProgressBar, QPushButton,
     QSizePolicy, QTableView, QVBoxLayout, QWidget,
 )
@@ -27,8 +27,10 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.recent import RecentEntry, RecentQuery, RecentSummary
 from atbcmder.core.atbsys.schemas import format_bytes
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
-from atbcmder.core.theme_metrics import insets, space
+from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.core.trash import TrashTarget, TrashWorker
+from atbcmder.ui.dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
+from atbcmder.ui.theme_binding import bind_style
 from atbcmder.utils.path_utils import expand_user, real_home
 from atbcmder.utils.qt_utils import safe_disconnect
 
@@ -296,15 +298,29 @@ class RecentChangesPanel(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(*insets("lg"))
+        layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("md"))
-        self.description = QLabel(self)
-        self.description.setWordWrap(True)
-        layout.addWidget(self.description)
-        self.conditions = QWidget(self)
+        self._header_bar = DialogHeaderBar(
+            symbol_name="history",
+            title=tr("Recent Changes"),
+            subtitle=tr("Find recently modified files and folders, sorted by disk usage."),
+            parent=self,
+        )
+        self.description = self._header_bar.subtitle_label
+        layout.addWidget(self._header_bar)
+
+        self._controls_card = DialogCardFrame(self)
+        controls_card_layout = QVBoxLayout(self._controls_card)
+        controls_card_layout.setContentsMargins(*insets("md"))
+        controls_card_layout.setSpacing(space("sm"))
+
+        self.conditions = QWidget(self._controls_card)
         grid = QGridLayout(self.conditions)
-        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setContentsMargins(*insets("none"))
+        grid.setHorizontalSpacing(space("md"))
+        grid.setVerticalSpacing(space("sm"))
         self.path_label = QLabel(self.conditions)
+        bind_style(self.path_label, "color: {text}; font-weight: 600;")
         self.path_edit = QLineEdit(real_home(), self.conditions)
         self.path_label.setBuddy(self.path_edit)
         self.browse_button = QPushButton(self.conditions)
@@ -325,14 +341,16 @@ class RecentChangesPanel(QDialog):
         grid.addWidget(self.preset, 1, 3, 1, 3)
         size_row = QWidget(self.conditions)
         size_layout = QHBoxLayout(size_row)
-        size_layout.setContentsMargins(0, 0, 0, 0)
+        size_layout.setContentsMargins(*insets("none"))
+        size_layout.setSpacing(space("sm"))
         self.ignore_small_check = QCheckBox(size_row)
         self.size_preset = QComboBox(size_row)
         for value in (1024, 1024**2, 10 * 1024**2, "custom"):
             self.size_preset.addItem("", value)
         self.custom_size_controls = QWidget(size_row)
         custom_size_layout = QHBoxLayout(self.custom_size_controls)
-        custom_size_layout.setContentsMargins(0, 0, 0, 0)
+        custom_size_layout.setContentsMargins(*insets("none"))
+        custom_size_layout.setSpacing(space("xs"))
         self.custom_size = QDoubleSpinBox(self.custom_size_controls)
         self.custom_size.setDecimals(3)
         self.custom_size.setRange(0.001, 1_000_000_000)
@@ -354,8 +372,11 @@ class RecentChangesPanel(QDialog):
         self.size_unit.currentIndexChanged.connect(self._validate)
         self.custom_range = QWidget(self.conditions)
         custom = QHBoxLayout(self.custom_range)
-        custom.setContentsMargins(0, 0, 0, 0)
+        custom.setContentsMargins(*insets("none"))
+        custom.setSpacing(space("sm"))
         self.start_label, self.end_label = QLabel(self.custom_range), QLabel(self.custom_range)
+        bind_style(self.start_label, "color: {secondary};")
+        bind_style(self.end_label, "color: {secondary};")
         now = QDateTime.currentDateTime()
         self.start_time, self.end_time = QDateTimeEdit(now.addSecs(-86400)), QDateTimeEdit(now)
         for edit in (self.start_time, self.end_time):
@@ -375,13 +396,19 @@ class RecentChangesPanel(QDialog):
         self.path_edit.textChanged.connect(self._validate)
         self.files_check.toggled.connect(self._validate)
         self.folders_check.toggled.connect(self._validate)
-        layout.addWidget(self.conditions)
-        self.rule_label = QLabel(self)
+        controls_card_layout.addWidget(self.conditions)
+
+        self.rule_label = QLabel(self._controls_card)
         self.rule_label.setWordWrap(True)
-        layout.addWidget(self.rule_label)
-        self.search = QLineEdit(self)
+        bind_style(self.rule_label, f"color: {{secondary}}; font-size: {font_px('caption')}px;")
+        controls_card_layout.addWidget(self.rule_label)
+
+        controls_card_layout.addWidget(make_hairline_divider(self._controls_card))
+
+        self.search = QLineEdit(self._controls_card)
         self.search.setClearButtonEnabled(True)
-        layout.addWidget(self.search)
+        controls_card_layout.addWidget(self.search)
+        layout.addWidget(self._controls_card)
         self.model = RecentResultsModel(self)
         self.proxy = RecentFilter(self)
         self.proxy.setSourceModel(self.model)
@@ -410,17 +437,20 @@ class RecentChangesPanel(QDialog):
         self.tree.selectionModel().currentChanged.connect(self._selection_changed)
         self.tree.doubleClicked.connect(self._reveal_selected)
         layout.addWidget(self.tree, 1)
-        progress_frame = QFrame(self)
-        progress_frame.setFrameShape(QFrame.Shape.StyledPanel)
+        progress_frame = DialogCardFrame(self)
         progress_layout = QVBoxLayout(progress_frame)
-        self.status_label = QLabel(self)
+        progress_layout.setContentsMargins(*insets("md", "sm"))
+        progress_layout.setSpacing(space("xs"))
+        self.status_label = QLabel(progress_frame)
         self.status_label.setWordWrap(True)
+        bind_style(self.status_label, "color: {text}; font-weight: 500;")
         progress_layout.addWidget(self.status_label)
-        self.path_status = QLabel(self)
+        self.path_status = QLabel(progress_frame)
         self.path_status.setTextFormat(Qt.TextFormat.PlainText)
         self.path_status.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        bind_style(self.path_status, f"color: {{secondary}}; font-size: {font_px('caption')}px;")
         progress_layout.addWidget(self.path_status)
-        self.progress_bar = QProgressBar(self)
+        self.progress_bar = QProgressBar(progress_frame)
         self.progress_bar.setTextVisible(False)
         self.progress_bar.setFixedHeight(12)
         self.progress_bar.setRange(0, 100)
@@ -429,8 +459,11 @@ class RecentChangesPanel(QDialog):
         layout.addWidget(progress_frame)
         self.summary_label = QLabel(self)
         self.summary_label.setWordWrap(True)
+        bind_style(self.summary_label, f"color: {{secondary}}; font-size: {font_px('footnote')}px;")
         layout.addWidget(self.summary_label)
+        layout.addWidget(make_hairline_divider(self))
         actions = QHBoxLayout()
+        actions.setSpacing(space("md"))
         self.permission_button = QPushButton(self)
         self.permission_button.clicked.connect(self._grant_access)
         self.permission_button.hide()
@@ -757,7 +790,8 @@ class RecentChangesPanel(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Recent Changes"))
-        self.description.setText(tr("Find recently modified files and folders, sorted by disk usage."))
+        self._header_bar.set_title(tr("Recent Changes"))
+        self._header_bar.set_subtitle(tr("Find recently modified files and folders, sorted by disk usage."))
         self.rule_label.setText(tr("Folders match their own timestamp or directly contained files. Sizes include all contents."))
         self.path_label.setText(tr("Path:"))
         self.browse_button.setText(tr("Browse..."))

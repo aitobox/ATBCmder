@@ -10,6 +10,10 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QHeaderView, QLineEdit, QT
 
 from atbcmder.core.atbsys.schemas import CleanItem, CleanScanResult, format_bytes
 from atbcmder.core.i18n import tr
+from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.core.theme_metrics import insets, space
+from atbcmder.ui.dialog_chrome import DialogCardFrame
+from atbcmder.ui.theme_binding import bind_theme
 
 
 def category_name(category: str) -> str:
@@ -107,18 +111,22 @@ class ApplicationCleanView(QWidget):
         self._failed_reasons: dict[str, str] = {}
         self._changing = False
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        controls = QHBoxLayout()
-        self.grouping = QComboBox(self)
+        layout.setContentsMargins(*insets("none"))
+        layout.setSpacing(space("md"))
+        self._filter_card = DialogCardFrame(self)
+        controls = QHBoxLayout(self._filter_card)
+        controls.setContentsMargins(*insets("md", "sm"))
+        controls.setSpacing(space("md"))
+        self.grouping = QComboBox(self._filter_card)
         self.grouping.addItem(tr("Group by category"), self.GROUP_BY_CATEGORY)
         self.grouping.addItem(tr("Group by application"), self.GROUP_BY_APPLICATION)
         self.grouping.currentIndexChanged.connect(self._rebuild)
         controls.addWidget(self.grouping)
-        self.search = QLineEdit(self)
+        self.search = QLineEdit(self._filter_card)
         self.search.setPlaceholderText(tr("Search..."))
         self.search.setClearButtonEnabled(True)
         controls.addWidget(self.search, 1)
-        layout.addLayout(controls)
+        layout.addWidget(self._filter_card)
         self.model = QStandardItemModel(self)
         self.model.itemChanged.connect(self._changed)
         self.proxy = _CleanSortProxyModel(self)
@@ -139,6 +147,11 @@ class ApplicationCleanView(QWidget):
         layout.addWidget(self.tree)
         self.retranslate_ui()
         self.tree.sortByColumn(1, Qt.SortOrder.DescendingOrder)
+        bind_theme(self, self._on_theme_changed)
+
+    def _on_theme_changed(self) -> None:
+        if self._items:
+            self._rebuild()
 
     def current_selected_path(self) -> str | None:
         """Return the filesystem path of the currently selected row, if any."""
@@ -334,6 +347,7 @@ class ApplicationCleanView(QWidget):
             return row
 
         if failed:
+            tokens = ThemeManager.instance().tokens()
             failed_known = [i for i in failed if i.size_known]
             failed_unknown = [i for i in failed if not i.size_known]
             failed_size = self._estimate(failed_known) if failed_known else None
@@ -341,14 +355,15 @@ class ApplicationCleanView(QWidget):
             statuses = {format_error_reason(self._failed_reasons[i.path]) for i in failed}
             status = next(iter(statuses)) if len(statuses) == 1 else tr("Cleanup failed")
             row = self._row(label_text, failed_size, status, approximate=is_approx, tier=0)
-            row[2].setForeground(QColor("#ff9500"))
+            row[2].setForeground(QColor(tokens.warning))
             for cell in (row[0], row[1], row[3]):
                 cell.setForeground(muted)
             return row
 
         if cleaned:
+            tokens = ThemeManager.instance().tokens()
             row = self._row(label_text, 0, tr("Cleaned"), tier=0)
-            row[2].setForeground(QColor("#34c759"))
+            row[2].setForeground(QColor(tokens.success))
             for cell in (row[0], row[1], row[3]):
                 cell.setForeground(muted)
             return row
@@ -398,17 +413,19 @@ class ApplicationCleanView(QWidget):
                         subgroups[key] = row[0]
                     leaf_name = item.path.rstrip("/").rsplit("/", 1)[-1]
                     if item.path in self._cleaned_paths:
+                        tokens = ThemeManager.instance().tokens()
                         status = tr("Cleaned")
                         leaf = self._row(leaf_name, 0, status, item.path, tier=0)
                         leaf[0].setData(("item", item.id), self._ROLE)
                         leaf[0].setCheckable(False)
                         leaf[0].setCheckState(Qt.CheckState.Unchecked)
-                        leaf[2].setForeground(QColor("#34c759"))
+                        leaf[2].setForeground(QColor(tokens.success))
                         for cell in (leaf[0], leaf[1], leaf[3]):
                             cell.setForeground(self.palette().placeholderText())
                         leaf[0].setToolTip(item.path + "\n" + status)
                         subgroups[key].appendRow(leaf)
                     elif item.path in self._failed_reasons:
+                        tokens = ThemeManager.instance().tokens()
                         err_msg = self._failed_reasons[item.path]
                         status = format_error_reason(err_msg)
                         leaf_size = item.size_bytes if item.size_known else None
@@ -423,7 +440,7 @@ class ApplicationCleanView(QWidget):
                         leaf[0].setData(("item", item.id), self._ROLE)
                         leaf[0].setCheckable(False)
                         leaf[0].setCheckState(Qt.CheckState.Unchecked)
-                        leaf[2].setForeground(QColor("#ff9500"))
+                        leaf[2].setForeground(QColor(tokens.warning))
                         for cell in (leaf[0], leaf[3]):
                             cell.setForeground(self.palette().placeholderText())
                         leaf[0].setToolTip(item.path + "\n" + err_msg)

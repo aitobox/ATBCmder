@@ -31,7 +31,9 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import DiskInfo, ProcessInfo, StatusSnapshot
+from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.platform.macos_sandbox import is_sandboxed
+from atbcmder.ui.dialog_chrome import make_hairline_divider
 from atbcmder.ui.theme_binding import bind_theme
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -94,6 +96,7 @@ class StatusPopup(QWidget):
         self._event_filter_installed: bool = False
         self._suppress_reopen_until: float = 0.0
         self._disk_rows: list[dict[str, Any]] = []
+        self._last_theme_sig: tuple[str, bool, str] | None = None
 
         self._build_ui()
 
@@ -106,18 +109,6 @@ class StatusPopup(QWidget):
         # Card container with rounded border and drop shadow
         self.card = QFrame(self)
         self.card.setObjectName("statusPopupCard")
-        self.card.setStyleSheet(
-            """
-            QFrame#statusPopupCard {
-                background-color: palette(window);
-                border: 1px solid palette(mid);
-                border-radius: 10px;
-            }
-            QLabel {
-                color: palette(window-text);
-            }
-            """
-        )
 
         self._shadow = QGraphicsDropShadowEffect(self.card)
         self._shadow.setBlurRadius(20)
@@ -131,7 +122,7 @@ class StatusPopup(QWidget):
 
         # 1. Header row
         header_row = QHBoxLayout()
-        header_row.setContentsMargins(0, 0, 0, 0)
+        header_row.setContentsMargins(*insets("none"))
         self.header_title = QLabel(tr("System Overview"))
         title_font = self.header_title.font()
         title_font.setBold(True)
@@ -144,19 +135,13 @@ class StatusPopup(QWidget):
         self.btn_close.setFixedSize(20, 20)
         self.btn_close.setFlat(True)
         self.btn_close.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_close.setStyleSheet(
-            f"QPushButton {{ border: none; font-size: {font_px('caption')}px; color: gray; border-radius: 10px; }}"
-            "QPushButton:hover { background-color: rgba(128, 128, 128, 0.25); color: palette(window-text); }"
-        )
         self.btn_close.clicked.connect(self._dismiss_explicitly)
         header_row.addWidget(self.btn_close)
         card_layout.addLayout(header_row)
 
         # Separator line
-        sep1 = QFrame()
-        sep1.setFrameShape(QFrame.Shape.HLine)
-        sep1.setFrameShadow(QFrame.Shadow.Sunken)
-        card_layout.addWidget(sep1)
+        self._sep1 = make_hairline_divider(self.card)
+        card_layout.addWidget(self._sep1)
 
         # 2. CPU Section
         cpu_header_row = QHBoxLayout()
@@ -212,14 +197,12 @@ class StatusPopup(QWidget):
         card_layout.addWidget(self.disk_container)
 
         # Separator line
-        sep2 = QFrame()
-        sep2.setFrameShape(QFrame.Shape.HLine)
-        sep2.setFrameShadow(QFrame.Shadow.Sunken)
-        card_layout.addWidget(sep2)
+        self._sep2 = make_hairline_divider(self.card)
+        card_layout.addWidget(self._sep2)
 
         # 6. Top Processes Section
         proc_header_row = QHBoxLayout()
-        proc_header_row.setContentsMargins(0, 0, 0, 0)
+        proc_header_row.setContentsMargins(*insets("none"))
         self.proc_title_label = QLabel(tr("Top Processes"))
         proc_font = self.proc_title_label.font()
         proc_font.setBold(True)
@@ -227,7 +210,6 @@ class StatusPopup(QWidget):
         proc_header_row.addWidget(self.proc_title_label)
         proc_header_row.addStretch()
         self.proc_scope_label = QLabel(tr("Current user processes"))
-        self.proc_scope_label.setStyleSheet(f"color: gray; font-size: {font_px('caption')}px;")
         self.proc_scope_label.setVisible(is_sandboxed())
         proc_header_row.addWidget(self.proc_scope_label)
         card_layout.addLayout(proc_header_row)
@@ -245,28 +227,76 @@ class StatusPopup(QWidget):
         self.proc_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         self.proc_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
         self.proc_table.verticalHeader().setVisible(False)
+        self.proc_table.setAlternatingRowColors(True)
+        self.proc_table.setShowGrid(False)
         self.proc_table.setSelectionMode(QTableWidget.SelectionMode.NoSelection)
         self.proc_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.proc_table.setFixedHeight(145)
-        self.proc_table.setStyleSheet(f"QTableWidget {{ border: 1px solid palette(midlight); border-radius: 4px; font-size: {font_px('caption')}px; }}")
         card_layout.addWidget(self.proc_table)
 
         # 7. Action Button
         self.btn_open_full = QPushButton(tr("Open Full System Monitor →"))
         self.btn_open_full.setCursor(Qt.CursorShape.PointingHandCursor)
-        bind_theme(self.btn_open_full, self._style_open_full_button)
         self.btn_open_full.clicked.connect(self._on_open_full)
         card_layout.addWidget(self.btn_open_full)
 
         root_layout.addWidget(self.card)
+        bind_theme(self, self._apply_theme)
 
-    def _style_open_full_button(self) -> None:
-        from atbcmder.core.theme_manager import ThemeManager
+    def _apply_theme(self) -> None:
         from atbcmder.core.theme_styles import accent_button_qss
 
-        self.btn_open_full.setStyleSheet(accent_button_qss(
-            ThemeManager.instance().tokens(), padding="6px 12px", extra="font-weight: 500;"
-        ))
+        tm = ThemeManager.instance()
+        tokens = tm.tokens()
+        self.card.setStyleSheet(
+            f"QFrame#statusPopupCard {{ background-color: {tokens.surface}; "
+            f"border: 1px solid {tokens.hairline}; border-radius: 10px; }}"
+            f"QLabel {{ color: {tokens.text}; background: transparent; }}"
+        )
+        self.btn_close.setStyleSheet(
+            f"QPushButton {{ border: none; background: transparent; min-height: 0px; padding: 0px; "
+            f"font-size: {font_px('caption')}px; color: {tokens.secondary}; border-radius: 10px; }}"
+            f"QPushButton:hover {{ background-color: {tokens.chrome_hover}; color: {tokens.text}; }}"
+        )
+        sep_qss = (
+            f"background-color: {tokens.hairline}; border: none; min-height: 1px; max-height: 1px;"
+        )
+        self._sep1.setStyleSheet(sep_qss)
+        self._sep2.setStyleSheet(sep_qss)
+        self.mem_usage_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.gpu_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.battery_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.net_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.proc_scope_label.setStyleSheet(
+            f"color: {tokens.secondary}; font-size: {font_px('caption')}px;"
+        )
+        for entry in self._disk_rows:
+            entry["lbl"].setStyleSheet(
+                f"color: {tokens.secondary}; font-size: {font_px('caption')}px;"
+            )
+        self.proc_table.setStyleSheet(
+            f"QTableWidget {{ background-color: {tokens.surface}; "
+            f"alternate-background-color: {tokens.zebra}; color: {tokens.text}; "
+            f"border: 1px solid {tokens.hairline}; border-radius: 8px; "
+            f"gridline-color: transparent; font-size: {font_px('caption')}px; }}"
+            f"QHeaderView::section {{ background-color: {tokens.header}; "
+            f"color: {tokens.secondary}; border: none; border-bottom: 1px solid {tokens.hairline}; "
+            f"padding: 4px 6px; font-size: {font_px('caption')}px; }}"
+        )
+        self.btn_open_full.setStyleSheet(
+            accent_button_qss(tokens, radius=8, padding="6px 12px", extra="font-weight: 600;")
+        )
+
+        theme_sig = (tm.get_theme(), tm.is_dark(), tokens.inactive)
+        if self._last_theme_sig is not None and self._last_theme_sig != theme_sig:
+            for bar in (self.cpu_bar, self.mem_bar, *(r["bar"] for r in self._disk_rows)):
+                bar.setProperty("_last_tier_color", None)
+            if self._last_snapshot is not None:
+                self.update_status(self._last_snapshot)
+            else:
+                self._style_bar(self.cpu_bar, 0.0)
+                self._style_bar(self.mem_bar, 0.0)
+        self._last_theme_sig = theme_sig
 
     def _style_bar(self, bar: QProgressBar, percent: float) -> None:
         """Apply adaptive threshold coloring to progress bar with tier caching."""
@@ -274,12 +304,13 @@ class StatusPopup(QWidget):
         if bar.property("_last_tier_color") == color:
             return
         bar.setProperty("_last_tier_color", color)
+        track = ThemeManager.instance().tokens().inactive
         bar.setStyleSheet(
             f"""
             QProgressBar {{
                 border: none;
                 border-radius: 3px;
-                background: rgba(128, 128, 128, 0.2);
+                background: {track};
                 max-height: 6px;
             }}
             QProgressBar::chunk {{
@@ -348,11 +379,14 @@ class StatusPopup(QWidget):
         needed_count = len(primary_disks)
 
         # Lazily instantiate rows up to needed_count
+        tokens = ThemeManager.instance().tokens()
         while len(self._disk_rows) < needed_count:
             row = QHBoxLayout()
-            row.setContentsMargins(0, 0, 0, 0)
+            row.setContentsMargins(*insets("none"))
             mount_lbl = QLabel()
-            mount_lbl.setStyleSheet(f"font-size: {font_px('caption')}px;")
+            mount_lbl.setStyleSheet(
+                f"color: {tokens.secondary}; font-size: {font_px('caption')}px;"
+            )
             row.addWidget(mount_lbl)
             row.addStretch()
 

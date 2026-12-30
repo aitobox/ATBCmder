@@ -43,6 +43,7 @@ from atbcmder.platform.macos import open_full_disk_access_settings, send_to_tras
 from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AppInfo, UninstallPreview, format_bytes
+from atbcmder.ui.dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 from atbcmder.utils.qt_utils import delete_thread_when_finished, safe_disconnect
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -194,31 +195,45 @@ class UninstallPanel(QDialog):
 
     def _init_ui(self) -> None:
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(*insets("lg"))
+        main_layout.setContentsMargins(*insets("window"))
         main_layout.setSpacing(space("md"))
 
-        # Top Bar: Search / filter
-        top_bar = QHBoxLayout()
+        # Header bar
+        self._header_bar = DialogHeaderBar(
+            symbol_name="applications",
+            title=tr("Application Uninstaller"),
+            subtitle=tr("Application Details & Leftovers"),
+            parent=self,
+        )
+        remember_translation(self._header_bar.title_label, 'Application Uninstaller')
+        remember_translation(self._header_bar.subtitle_label, 'Application Details & Leftovers')
+        main_layout.addWidget(self._header_bar)
+
+        # Top Bar: Search / filter card
+        self._filter_card = DialogCardFrame(self)
+        top_bar = QHBoxLayout(self._filter_card)
+        top_bar.setContentsMargins(*insets("md", "sm"))
         top_bar.setSpacing(space("md"))
 
-        search_label = remember_translation(QLabel(tr("Filter:"), self), 'Filter:')
+        search_label = remember_translation(QLabel(tr("Filter:"), self._filter_card), 'Filter:')
         top_bar.addWidget(search_label)
 
-        self.search_edit = QLineEdit(self)
+        self.search_edit = QLineEdit(self._filter_card)
         self.search_edit.setPlaceholderText(tr("Search applications by name or bundle ID..."))
         self.search_edit.setClearButtonEnabled(True)
         self.search_edit.textChanged.connect(self._on_search_text_changed)
         top_bar.addWidget(self.search_edit, 1)
 
-        self.refresh_button = remember_translation(QPushButton(tr("Refresh List"), self), 'Refresh List')
+        self.refresh_button = remember_translation(QPushButton(tr("Refresh List"), self._filter_card), 'Refresh List')
         self.refresh_button.clicked.connect(self.start_load_apps)
         top_bar.addWidget(self.refresh_button)
 
-        main_layout.addLayout(top_bar)
+        main_layout.addWidget(self._filter_card)
 
         # App Sandbox / Full Disk Access Guidance Banner
         self.fda_banner = QFrame(self)
-        self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
+        self.fda_banner.setObjectName("uninstallFdaBanner")
+        self.fda_banner.setFrameShape(QFrame.Shape.NoFrame)
         fda_layout = QHBoxLayout(self.fda_banner)
         fda_layout.setContentsMargins(*insets("md", "sm"))
         fda_layout.setSpacing(space("md"))
@@ -254,7 +269,7 @@ class UninstallPanel(QDialog):
         # Left Widget: App List
         left_widget = QWidget(self.splitter)
         left_layout = QVBoxLayout(left_widget)
-        left_layout.setContentsMargins(0, 0, 0, 0)
+        left_layout.setContentsMargins(*insets("none"))
         left_layout.setSpacing(space("sm"))
 
         self.left_header = remember_translation(QLabel(tr("Installed Applications"), left_widget), 'Installed Applications')
@@ -282,6 +297,8 @@ class UninstallPanel(QDialog):
         self.app_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.app_table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.app_table.setAlternatingRowColors(True)
+        self.app_table.setShowGrid(False)
+        self.app_table.verticalHeader().setVisible(False)
         self.app_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.app_table.setSortingEnabled(True)
         self.app_table.itemSelectionChanged.connect(self._on_app_selection_changed)
@@ -289,46 +306,49 @@ class UninstallPanel(QDialog):
 
         self.splitter.addWidget(left_widget)
 
-        # Right Widget: Detail & Remnants Preview
+        # Right Widget: Detail & Remnants Preview wrapped in DialogCardFrame
         right_widget = QWidget(self.splitter)
         right_layout = QVBoxLayout(right_widget)
-        right_layout.setContentsMargins(0, 0, 0, 0)
-        right_layout.setSpacing(space("md"))
+        right_layout.setContentsMargins(*insets("none"))
+        right_layout.setSpacing(space("sm"))
 
         self.right_header = remember_translation(QLabel(tr("Application Details & Leftovers"), right_widget), 'Application Details & Leftovers')
         right_layout.addWidget(self.right_header)
 
-        # Details card
-        info_card = QFrame(right_widget)
-        info_card.setFrameShape(QFrame.Shape.StyledPanel)
-        info_layout = QVBoxLayout(info_card)
-        info_layout.setContentsMargins(*insets("md"))
+        self.detail_card = DialogCardFrame(right_widget)
+        detail_card_layout = QVBoxLayout(self.detail_card)
+        detail_card_layout.setContentsMargins(*insets("md"))
+        detail_card_layout.setSpacing(space("sm"))
+
+        info_layout = QVBoxLayout()
+        info_layout.setContentsMargins(*insets("none"))
         info_layout.setSpacing(space("xs"))
 
-        self.detail_name_label = remember_translation(QLabel(tr("No application selected"), info_card), 'No application selected')
+        self.detail_name_label = remember_translation(QLabel(tr("No application selected"), self.detail_card), 'No application selected')
         name_font = QFont()
         name_font.setPointSize(13)
         name_font.setBold(True)
         self.detail_name_label.setFont(name_font)
         info_layout.addWidget(self.detail_name_label)
 
-        self.detail_bundle_label = QLabel("", info_card)
+        self.detail_bundle_label = QLabel("", self.detail_card)
         info_layout.addWidget(self.detail_bundle_label)
 
-        self.detail_path_label = QLabel("", info_card)
+        self.detail_path_label = QLabel("", self.detail_card)
         self.detail_path_label.setWordWrap(True)
         info_layout.addWidget(self.detail_path_label)
 
-        self.total_footprint_label = QLabel("", info_card)
+        self.total_footprint_label = QLabel("", self.detail_card)
         info_layout.addWidget(self.total_footprint_label)
 
-        right_layout.addWidget(info_card)
+        detail_card_layout.addLayout(info_layout)
+        detail_card_layout.addWidget(make_hairline_divider(self.detail_card))
 
         # Remnants table
-        self.remnants_title = remember_translation(QLabel(tr("Discovered Remnant Files:"), right_widget), 'Discovered Remnant Files:')
-        right_layout.addWidget(self.remnants_title)
+        self.remnants_title = remember_translation(QLabel(tr("Discovered Remnant Files:"), self.detail_card), 'Discovered Remnant Files:')
+        detail_card_layout.addWidget(self.remnants_title)
 
-        self.remnants_table = QTableWidget(right_widget)
+        self.remnants_table = QTableWidget(self.detail_card)
         self.remnants_table.setColumnCount(3)
         self.remnants_table.setHorizontalHeaderLabels([
             tr("Remnant Path"),
@@ -343,9 +363,13 @@ class UninstallPanel(QDialog):
         header_rem.setSortIndicatorShown(True)
         self.remnants_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.remnants_table.setAlternatingRowColors(True)
+        self.remnants_table.setShowGrid(False)
+        self.remnants_table.verticalHeader().setVisible(False)
         self.remnants_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.remnants_table.setSortingEnabled(True)
-        right_layout.addWidget(self.remnants_table, 1)
+        detail_card_layout.addWidget(self.remnants_table, 1)
+
+        right_layout.addWidget(self.detail_card, 1)
 
         self.splitter.addWidget(right_widget)
         self.splitter.setChildrenCollapsible(False)
@@ -356,8 +380,7 @@ class UninstallPanel(QDialog):
         main_layout.addWidget(self.splitter, 1)
 
         # Progress bar & status line
-        prog_frame = QFrame(self)
-        prog_frame.setFrameShape(QFrame.Shape.StyledPanel)
+        prog_frame = DialogCardFrame(self)
         prog_layout = QVBoxLayout(prog_frame)
         prog_layout.setContentsMargins(*insets("md", "sm"))
         prog_layout.setSpacing(space("xs"))
@@ -373,6 +396,7 @@ class UninstallPanel(QDialog):
         prog_layout.addWidget(self.progress_bar)
 
         main_layout.addWidget(prog_frame)
+        main_layout.addWidget(make_hairline_divider(self))
 
         # Bottom Actions Bar
         bottom_bar = QHBoxLayout()
@@ -390,7 +414,8 @@ class UninstallPanel(QDialog):
 
         self.delete_button = remember_translation(QPushButton(tr("Delete App & Remnants").replace("&", "&&"), self), 'Delete App & Remnants')
         self.delete_button.setEnabled(False)
-        self.delete_button.setStyleSheet("background-color: #C62828; color: #FFFFFF; font-weight: bold;")
+        self.delete_button.setProperty("role", "destructive")
+        self.delete_button.setProperty("prominent", True)
         self.delete_button.clicked.connect(self._on_delete_full_clicked)
         bottom_bar.addWidget(self.delete_button)
 
@@ -405,19 +430,13 @@ class UninstallPanel(QDialog):
 
     def _apply_theme_colors(self) -> None:
         """Apply theme-aware tokens across UninstallPanel labels, banners, and table cells."""
-        manager = ThemeManager.instance()
-        tokens = manager.tokens()
-        is_dark = manager.is_dark()
-        if is_dark:
-            self.fda_banner.setStyleSheet(
-                "QFrame { background-color: #332B14; border: 1px solid #D99B00; border-radius: 6px; }"
-                f"QLabel {{ color: {tokens.text}; font-size: {font_px('footnote')}px; }}"
-            )
-        else:
-            self.fda_banner.setStyleSheet(
-                "QFrame { background-color: #FEF7E0; border: 1px solid #F9AB00; border-radius: 6px; }"
-                f"QLabel {{ color: #3C4043; font-size: {font_px('footnote')}px; }}"
-            )
+        tokens = ThemeManager.instance().tokens()
+        self.fda_banner.setStyleSheet(
+            f"QFrame#uninstallFdaBanner {{ background-color: {tokens.marked}; "
+            f"border: 1px solid {tokens.marked_border}; border-radius: 10px; }}"
+            f"QFrame#uninstallFdaBanner QLabel {{ color: {tokens.text}; "
+            f"font-size: {font_px('footnote')}px; background: transparent; border: none; }}"
+        )
         self.left_header.setStyleSheet(f"font-weight: bold; color: {tokens.text};")
         self.right_header.setStyleSheet(f"font-weight: bold; color: {tokens.text};")
         self.detail_bundle_label.setStyleSheet(f"color: {tokens.secondary}; font-size: {font_px('caption')}px;")

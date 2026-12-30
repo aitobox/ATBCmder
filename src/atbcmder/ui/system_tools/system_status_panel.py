@@ -26,7 +26,6 @@ from PySide6.QtCore import QEvent, QFileInfo, QPoint, QPointF, QRect, QSize, Qt,
 from PySide6.QtGui import (
     QBrush,
     QColor,
-    QFont,
     QIcon,
     QLinearGradient,
     QPainter,
@@ -58,7 +57,6 @@ import shiboken6
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
-from atbcmder.core.theme_tokens import ensure_contrast
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.platform.macos_sandbox import is_sandboxed
 from atbcmder.core.atbsys.schemas import (
@@ -67,6 +65,7 @@ from atbcmder.core.atbsys.schemas import (
     StatusSnapshot,
     format_bytes,
 )
+from atbcmder.ui.dialog_chrome import DialogHeaderBar, make_hairline_divider
 from atbcmder.ui.system_tools.status_popup import format_rate_compact, get_threshold_color
 from atbcmder.utils.qt_utils import clear_layout, safe_disconnect, safe_qthread_cleanup
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -400,37 +399,40 @@ class SystemStatusPanel(QDialog):
         """Construct all monitor cards and tabular views."""
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(*insets("lg"))
-        main_layout.setSpacing(space("lg"))
+        main_layout.setSpacing(space("md"))
 
-        # Header bar
+        # Compact DialogHeaderBar + quick actions
         header_layout = QHBoxLayout()
-        self.header_title = QLabel(tr("System Monitor"))
-        header_font = QFont()
-        header_font.setPointSize(16)
-        header_font.setBold(True)
-        self.header_title.setFont(header_font)
-        header_layout.addWidget(self.header_title)
-
-        header_layout.addStretch()
+        header_layout.setContentsMargins(*insets("none"))
+        header_layout.setSpacing(space("md"))
+        self._header_bar = DialogHeaderBar(
+            symbol_name="desktop",
+            title=tr("System Monitor"),
+            subtitle=tr("System Status & Live Monitor"),
+            parent=self,
+        )
+        self.header_title = self._header_bar.title_label
+        header_layout.addWidget(self._header_bar, 1)
 
         if is_sandboxed():
             self.btn_activity_monitor = QPushButton(tr("Activity Monitor"))
             self.btn_activity_monitor.setToolTip(tr("Open macOS Activity Monitor for system process management"))
             self.btn_activity_monitor.setCursor(Qt.CursorShape.PointingHandCursor)
             self.btn_activity_monitor.clicked.connect(self._open_activity_monitor)
-            header_layout.addWidget(self.btn_activity_monitor)
+            header_layout.addWidget(self.btn_activity_monitor, 0, Qt.AlignmentFlag.AlignVCenter)
 
         self.btn_refresh = QPushButton(tr("Refresh"))
         self.btn_refresh.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_refresh.clicked.connect(self._manual_refresh)
-        header_layout.addWidget(self.btn_refresh)
+        header_layout.addWidget(self.btn_refresh, 0, Qt.AlignmentFlag.AlignVCenter)
 
         self.btn_close = QPushButton(tr("Close"))
         self.btn_close.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_close.clicked.connect(self.close)
-        header_layout.addWidget(self.btn_close)
+        header_layout.addWidget(self.btn_close, 0, Qt.AlignmentFlag.AlignVCenter)
 
         main_layout.addLayout(header_layout)
+        main_layout.addWidget(make_hairline_divider(self))
 
         self.status_error_label = QLabel()
         self.status_error_label.setWordWrap(True)
@@ -534,6 +536,8 @@ class SystemStatusPanel(QDialog):
         hh.setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
 
         self.apps_table.verticalHeader().setVisible(False)
+        self.apps_table.setAlternatingRowColors(True)
+        self.apps_table.setShowGrid(False)
         self.apps_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.apps_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.apps_table.setSortingEnabled(True)
@@ -642,13 +646,14 @@ class SystemStatusPanel(QDialog):
                     self.apps_table.setItem(row, 3, status_item)
                 else:
                     status_item.setText(status_str)
-                # Color-code status
+                # Color-code status using semantic theme tokens
+                tokens = ThemeManager.instance().tokens()
                 if app_info.status == "Active":
-                    status_item.setForeground(QColor("#34c759"))
+                    status_item.setForeground(QColor(tokens.success))
                 elif app_info.status == "Accessory":
-                    status_item.setForeground(QColor("#ff9500"))
+                    status_item.setForeground(QColor(tokens.warning))
                 else:
-                    status_item.setForeground(QColor("#8e8e93"))
+                    status_item.setForeground(QColor(tokens.secondary))
 
                 # Col 4: Launch Time
                 lt_item = self.apps_table.item(row, 4)
@@ -833,7 +838,6 @@ class SystemStatusPanel(QDialog):
         top_line.addStretch()
 
         self.cpu_cores_label = QLabel(tr("%1 Cores").replace("%1", "0"))
-        self.cpu_cores_label.setStyleSheet("color: gray;")
         top_line.addWidget(self.cpu_cores_label)
         layout.addLayout(top_line)
 
@@ -960,6 +964,8 @@ class SystemStatusPanel(QDialog):
         self.disk_table.setColumnWidth(4, 110)
         self.disk_table.horizontalHeader().setStretchLastSection(True)
         self.disk_table.verticalHeader().setVisible(False)
+        self.disk_table.setAlternatingRowColors(True)
+        self.disk_table.setShowGrid(False)
         self.disk_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.disk_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.disk_table.setFixedHeight(140)
@@ -1046,7 +1052,6 @@ class SystemStatusPanel(QDialog):
         search_layout.addWidget(self.proc_search_input)
 
         self.proc_scope_label = QLabel(tr("Current user processes (App Sandbox)"))
-        self.proc_scope_label.setStyleSheet(f"color: gray; font-size: {font_px('caption')}px;")
         self.proc_scope_label.setVisible(is_sandboxed())
         search_layout.addWidget(self.proc_scope_label)
 
@@ -1066,6 +1071,8 @@ class SystemStatusPanel(QDialog):
         self.proc_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         self.proc_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
         self.proc_table.verticalHeader().setVisible(False)
+        self.proc_table.setAlternatingRowColors(True)
+        self.proc_table.setShowGrid(False)
         self.proc_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.proc_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.proc_table.setSortingEnabled(True)
@@ -1468,12 +1475,13 @@ class SystemStatusPanel(QDialog):
         if bar.property("_last_tier_color") == color:
             return
         bar.setProperty("_last_tier_color", color)
+        track = ThemeManager.instance().tokens().inactive
         bar.setStyleSheet(
             f"""
             QProgressBar {{
                 border: none;
                 border-radius: 3px;
-                background: rgba(128, 128, 128, 0.2);
+                background: {track};
             }}
             QProgressBar::chunk {{
                 border-radius: 3px;
@@ -1487,15 +1495,13 @@ class SystemStatusPanel(QDialog):
 
     def _apply_theme_colors(self) -> None:
         """Apply theme-aware colors across SystemStatusPanel labels."""
-        manager = ThemeManager.instance()
-        tokens = manager.tokens()
-        rx_color = ensure_contrast("#30D158" if manager.is_dark() else "#28A745", tokens.window)
+        tokens = ThemeManager.instance().tokens()
         self.cpu_cores_label.setStyleSheet(f"color: {tokens.secondary};")
         self.mem_pressure_title_label.setStyleSheet(f"color: {tokens.secondary}; font-size: {font_px('caption')}px;")
         self.mem_total_label.setStyleSheet(f"color: {tokens.secondary};")
         self.mem_swap_label.setStyleSheet(f"color: {tokens.secondary};")
         self.net_rx_label.setStyleSheet(
-            f'font-family: "Menlo", "Monaco", "Consolas", monospace; color: {rx_color}; font-weight: bold;'
+            f'font-family: "Menlo", "Monaco", "Consolas", monospace; color: {tokens.success}; font-weight: bold;'
         )
         self.net_tx_label.setStyleSheet(
             f'font-family: "Menlo", "Monaco", "Consolas", monospace; color: {tokens.accent}; font-weight: bold;'
@@ -1510,6 +1516,8 @@ class SystemStatusPanel(QDialog):
             pct_lbl = getattr(bar_container, "_pct_lbl", None) if bar_container is not None else None
             if pct_lbl is not None:
                 pct_lbl.setStyleSheet(f"font-size: {font_px('caption2')}px; color: {tokens.secondary};")
+        if hasattr(self, "apps_table") and self._last_apps:
+            self._populate_running_apps_table(self._last_apps)
 
     def changeEvent(self, event: QEvent) -> None:
         if event.type() in (QEvent.Type.ThemeChange, QEvent.Type.PaletteChange):
@@ -1544,7 +1552,8 @@ class SystemStatusPanel(QDialog):
     def retranslate_ui(self) -> None:
         """Update all user-facing strings on language switch."""
         self.setWindowTitle(tr("System Status"))
-        self.header_title.setText(tr("System Monitor"))
+        self._header_bar.set_title(tr("System Monitor"))
+        self._header_bar.set_subtitle(tr("System Status & Live Monitor"))
         if hasattr(self, "btn_activity_monitor"):
             self.btn_activity_monitor.setText(tr("Activity Monitor"))
             self.btn_activity_monitor.setToolTip(tr("Open macOS Activity Monitor for system process management"))

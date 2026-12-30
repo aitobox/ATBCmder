@@ -23,8 +23,10 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import StatusSnapshot
+from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.core.theme_tokens import contrast_ratio, ensure_contrast
 from atbcmder.ui.system_tools.status_popup import StatusPopup, format_rate_compact, get_threshold_color
-from atbcmder.utils.qt_utils import safe_disconnect
+from atbcmder.ui.theme_binding import bind_theme
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 logger = logging.getLogger(__name__)
@@ -51,12 +53,9 @@ class StatusBarWidget(QWidget):
 
         # Companion floating popup (lazy-initialized on demand)
         self._popup: Optional[StatusPopup] = None
+        self._last_theme_sig: tuple[str, bool, str] | None = None
         self.retranslate_ui()
-        self._apply_visual_metrics()
-        self._theme_connected = False
-        from ...core.theme_manager import ThemeManager
-        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        self._theme_connected = True
+        bind_theme(self, self._apply_visual_metrics)
 
     def _on_theme_changed(self, theme: str) -> None:
         self._apply_visual_metrics()
@@ -81,18 +80,57 @@ class StatusBarWidget(QWidget):
         return self._size_for_mode(False)
 
     def _apply_visual_metrics(self) -> None:
+        from PySide6.QtGui import QFontMetrics
+
         from ...core.config import Config
-        from ...core.theme_manager import ThemeManager
         from ..typography import font_for
+        from ..utils import get_action_icon
+
         font = font_for("caption", Config().get("ui", "font_size", default=14))
         font.setPointSize(max(10, font.pointSize() - 1))
-        t = ThemeManager.instance().tokens()
-        from ..utils import get_action_icon
+        tm = ThemeManager.instance()
+        t = tm.tokens()
         self.compact_button.setIcon(get_action_icon(None, "opt-general", size=18))
+        self.container.setStyleSheet(
+            f"QFrame#statusBarContainer {{ background-color: {t.surface}; "
+            f"border: 1px solid {t.hairline}; border-radius: 7px; }}"
+            f"QFrame#statusBarContainer:hover {{ background-color: {t.chrome_hover}; "
+            f"border: 1px solid {t.separator}; }}"
+            f"QLabel {{ color: {t.secondary}; background: transparent; border: none; }}"
+        )
         for label in self.container.findChildren(QLabel):
             label.setFont(font)
-            label.setStyleSheet(f"color: {t.secondary};")
-        from PySide6.QtGui import QFontMetrics
+            if label in (self.cpu_tag, self.mem_tag):
+                label.setStyleSheet(f"color: {t.text}; font-weight: 600;")
+            elif label in (self._sep1, self._sep2):
+                label.setStyleSheet(f"color: {t.secondary}; font-weight: bold;")
+            else:
+                label.setStyleSheet(f"color: {t.secondary};")
+
+        danger_fg = (
+            t.selection_text
+            if contrast_ratio(t.selection_text, t.danger) >= 4.5
+            else ensure_contrast(t.text, t.danger, 4.5)
+        )
+        self.close_btn.setStyleSheet(
+            f"QToolButton#statusCloseBtn {{ border: none; border-radius: 6px; "
+            f"color: {t.secondary}; font-size: {font_px('caption')}px; font-weight: bold; "
+            f"background: transparent; padding: 0px; margin: 0px; }}"
+            f"QToolButton#statusCloseBtn:hover {{ color: {danger_fg}; background: {t.danger}; }}"
+        )
+
+        theme_sig = (tm.get_theme(), tm.is_dark(), t.inactive)
+        if self._last_theme_sig is not None and self._last_theme_sig != theme_sig:
+            self.cpu_bar.setProperty("_last_tier_color", None)
+            self.mem_bar.setProperty("_last_tier_color", None)
+            if self._last_snapshot is not None:
+                self._style_bar(self.cpu_bar, max(0.0, min(100.0, self._last_snapshot.cpu.usage)))
+                self._style_bar(self.mem_bar, self._last_snapshot.memory.percent)
+            else:
+                self._style_bar(self.cpu_bar, 0.0)
+                self._style_bar(self.mem_bar, 0.0)
+        self._last_theme_sig = theme_sig
+
         metrics = QFontMetrics(font)
         for label in (self.cpu_label, self.mem_label):
             label.setFixedWidth(metrics.horizontalAdvance("100%") + 2)
@@ -132,26 +170,9 @@ class StatusBarWidget(QWidget):
 
     def _build_ui(self) -> None:
         """Build toolbar HUD layout."""
-        # Container frame for pill background
+        # Container frame for pill background (styled via _apply_visual_metrics / bind_theme)
         self.container = QFrame(self)
         self.container.setObjectName("statusBarContainer")
-        self.container.setStyleSheet(
-            """
-            QFrame#statusBarContainer {
-                background-color: rgba(128, 128, 128, 0.12);
-                border: 1px solid rgba(128, 128, 128, 0.18);
-                border-radius: 6px;
-            }
-            QFrame#statusBarContainer:hover {
-                background-color: rgba(128, 128, 128, 0.22);
-                border: 1px solid rgba(128, 128, 128, 0.35);
-            }
-            QLabel {
-                color: palette(window-text);
-
-            }
-            """
-        )
 
         root_layout = QHBoxLayout(self)
         root_layout.setContentsMargins(*insets("xs"))
@@ -172,7 +193,6 @@ class StatusBarWidget(QWidget):
 
         # 1. CPU
         self.cpu_tag = QLabel(tr("CPU"))
-        self.cpu_tag.setStyleSheet("font-weight: 600;")
         layout.addWidget(self.cpu_tag)
 
         self.cpu_bar = QProgressBar()
@@ -189,13 +209,11 @@ class StatusBarWidget(QWidget):
         layout.addWidget(self.cpu_label)
 
         # Separator
-        sep1 = QLabel("·")
-        sep1.setStyleSheet("color: gray; font-weight: bold;")
-        layout.addWidget(sep1)
+        self._sep1 = QLabel("·")
+        layout.addWidget(self._sep1)
 
         # 2. RAM
         self.mem_tag = QLabel(tr("RAM"))
-        self.mem_tag.setStyleSheet("font-weight: 600;")
         layout.addWidget(self.mem_tag)
 
         self.mem_bar = QProgressBar()
@@ -212,13 +230,11 @@ class StatusBarWidget(QWidget):
         layout.addWidget(self.mem_label)
 
         # Separator
-        sep2 = QLabel("·")
-        sep2.setStyleSheet("color: gray; font-weight: bold;")
-        layout.addWidget(sep2)
+        self._sep2 = QLabel("·")
+        layout.addWidget(self._sep2)
 
         # 3. Network
         self.net_label = QLabel("↓0B ↑0B")
-        self.net_label.setStyleSheet("")
         self.net_label.setMinimumWidth(86)
         self.net_label.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
         layout.addWidget(self.net_label)
@@ -230,24 +246,6 @@ class StatusBarWidget(QWidget):
         self.close_btn.setFixedSize(24, 24)
         self.close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.close_btn.setToolTip(tr("Hide System Monitor"))
-        self.close_btn.setStyleSheet(
-            f"""
-            QToolButton#statusCloseBtn {{
-                border: none;
-                border-radius: 7px;
-                color: rgba(140, 140, 140, 0.6);
-                font-size: {font_px('caption')}px;
-                font-weight: bold;
-                background: transparent;
-                padding: 0px;
-                margin: 0px;
-            }}
-            QToolButton#statusCloseBtn:hover {{
-                color: white;
-                background: rgba(220, 53, 69, 0.85);
-            }}
-            """
-        )
         self.close_btn.clicked.connect(self._on_hide_clicked)
         layout.addWidget(self.close_btn)
 
@@ -284,12 +282,13 @@ class StatusBarWidget(QWidget):
         if bar.property("_last_tier_color") == color:
             return
         bar.setProperty("_last_tier_color", color)
+        track = ThemeManager.instance().tokens().inactive
         bar.setStyleSheet(
             f"""
             QProgressBar {{
                 border: none;
                 border-radius: 2px;
-                background: rgba(128, 128, 128, 0.25);
+                background: {track};
                 max-height: 5px;
             }}
             QProgressBar::chunk {{
@@ -462,10 +461,6 @@ class StatusBarWidget(QWidget):
 
     def closeEvent(self, event: QCloseEvent) -> None:
         """Close companion popup when status bar widget is closed."""
-        if getattr(self, "_theme_connected", False):
-            self._theme_connected = False
-            from ...core.theme_manager import ThemeManager
-            safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
         if self._popup:
             self._popup.close()
         super().closeEvent(event)

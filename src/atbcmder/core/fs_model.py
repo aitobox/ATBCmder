@@ -10,6 +10,7 @@ import logging
 import os
 import unicodedata
 import weakref
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
@@ -131,10 +132,23 @@ def _color_tags_enabled(cfg: Config) -> bool:
     from atbcmder.platform.capabilities import feature_available
     return bool(cfg.get("view", "show_color_tags", default=False)) and feature_available("finder_color_tags")
 
+@dataclass(frozen=True, slots=True)
+class PanelSummaryStats:
+    """Cached visible directory/file/size/selection statistics for a panel."""
+
+    dir_count: int
+    file_count: int
+    total_size: int
+    selected_count: int
+    selected_size: int
+    max_item_size: int
+
+
 class FileSystemModel(QAbstractTableModel):
     path_changed = Signal(str)
     directory_entered = Signal(str)       # committed navigation to a different directory
     status_changed = Signal(str)
+    summary_changed = Signal()
     load_error = Signal(str)
     model_error = Signal(str)
     loading_changed = Signal(bool)
@@ -166,6 +180,11 @@ class FileSystemModel(QAbstractTableModel):
         self._path: str = ""
         self._all_entries: list[FileEntry] = []
         self._entries: list[FileEntry] = []
+        self._summary_cache: PanelSummaryStats | None = None
+        self.modelReset.connect(self._on_summary_invalidated)
+        self.rowsInserted.connect(self._on_summary_invalidated)
+        self.rowsRemoved.connect(self._on_summary_invalidated)
+        self.layoutChanged.connect(self._on_summary_invalidated)
         self._filter_text: str = ""
         self._filter_options: QuickSearchOptions | None = None
         # Show > Show Custom Files mask (Issue #181), applied before the quick filter.
@@ -781,6 +800,7 @@ class FileSystemModel(QAbstractTableModel):
         # Clear large data structures and entry lists to free memory immediately
         self._all_entries.clear()
         self._entries.clear()
+        self._summary_cache = None
         self._pending_entries.clear()
         self._last_attr_snapshot.clear()
         self._semantic_snapshot = None
@@ -1074,6 +1094,119 @@ class FileSystemModel(QAbstractTableModel):
         if 0 <= row < len(self._entries):
             return self._entries[row]
         return None
+
+    def _invalidate_summary_cache(self, *, emit: bool = True) -> None:
+        self._summary_cache = None
+        if emit and not self._is_shut_down:
+            self.summary_changed.emit()
+
+    def _on_summary_invalidated(self, *_args: object) -> None:
+        self._invalidate_summary_cache(emit=True)
+
+    def summary_stats(self) -> PanelSummaryStats:
+        """Return cached directory/file/size/selection statistics for visible entries."""
+        cached = self._summary_cache
+        if cached is not None:
+            return cached
+        entries = self._entries
+        dir_count = 0
+        file_count = 0
+        total_size = 0
+        max_item_size = 0
+        for entry in entries:
+            if entry.name == "..":
+                continue
+            if entry.is_dir:
+                dir_count += 1
+            else:
+                file_count += 1
+            size = entry.size
+            if size > 0:
+                total_size += size
+                if size > max_item_size:
+                    max_item_size = size
+        selected_count = 0
+        selected_size = 0
+        n_entries = len(entries)
+        for row in self._selected:
+            if 0 <= row < n_entries:
+                entry = entries[row]
+                if entry.name == "..":
+                    continue
+                selected_count += 1
+                if entry.size > 0:
+                    selected_size += entry.size
+        stats = PanelSummaryStats(
+            dir_count=dir_count,
+            file_count=file_count,
+            total_size=total_size,
+            selected_count=selected_count,
+            selected_size=selected_size,
+            max_item_size=max_item_size,
+        )
+        self._summary_cache = stats
+        return stats
+
+    def max_visible_size(self) -> int:
+        """Return the maximum positive entry size among visible entries (excluding '..')."""
+        return self.summary_stats().max_item_size
+
+    def set_entry_size(
+        self,
+        row: int,
+        size: int,
+        *,
+        only_if_eq: int | None = None,
+        emit_signals: bool = True,
+        full_row: bool = False,
+    ) -> None:
+        """Update *row*'s size, invalidate summary stats, and notify views."""
+        if not (0 <= row < len(self._entries)):
+            return
+        entry = self._entries[row]
+        if only_if_eq is not None and entry.size != only_if_eq:
+            return
+        entry.size = size
+        self._invalidate_summary_cache(emit=False)
+        if not emit_signals:
+            return
+        if full_row:
+            self._emit_row_changed(row)
+        else:
+            idx = self.index(row, _COL_SIZE)
+            self.dataChanged.emit(idx, idx)
+        self.summary_changed.emit()
+        if row in self._selected:
+            self.update_status()
+
+    def set_entry_size_by_path(
+        self,
+        path: str,
+        size: int,
+        *,
+        hint_row: int = -1,
+        only_if_eq: int | None = None,
+        emit_signals: bool = True,
+        full_row: bool = False,
+    ) -> bool:
+        """Update the size of the visible entry matching *path*; return True if updated."""
+        row = hint_row
+        if not (0 <= row < len(self._entries) and self._entries[row].path == path):
+            row = next(
+                (i for i, entry in enumerate(self._entries) if entry.path == path),
+                -1,
+            )
+        if row < 0:
+            return False
+        if only_if_eq is not None and self._entries[row].size != only_if_eq:
+            return False
+        self.set_entry_size(
+            row,
+            size,
+            emit_signals=emit_signals,
+            full_row=full_row,
+        )
+        return True
 
     def index_of_name(self, name: str) -> int:
         for i, e in enumerate(self._entries):
@@ -2416,6 +2549,7 @@ class FileSystemModel(QAbstractTableModel):
             new_order = [k(e) for e in new_visible]
             old_active_row = self._active_row
             if new_order == old_order:
+                self._invalidate_summary_cache(emit=False)
                 if self._entries:
                     self.dataChanged.emit(
                         self.index(0, 0),
@@ -2790,8 +2924,7 @@ class FileSystemModel(QAbstractTableModel):
             self._dir_size_calc = DirSizeCalculator(max_workers=2, parent=self)
             self._dir_size_calc.dir_completed.connect(self._on_dir_size_completed)
         self._dir_size_pending.add(entry.path)
-        entry.size = -2  # sentinel: "calculating"
-        self._emit_row_changed(row)
+        self.set_entry_size(row, -2, full_row=True)  # sentinel: "calculating"
         self._dir_size_calc.add_jobs([DirSizeJob(row=row, path=entry.path)])
         self._dir_size_calc.start()
 
@@ -2801,10 +2934,14 @@ class FileSystemModel(QAbstractTableModel):
             return
         if self._dir_size_calc is not None:
             self._dir_size_calc.cancel()
+        changed = False
         for entry in self._entries:
             if entry.size == -2 and entry.path in self._dir_size_pending:
                 entry.size = -1
+                changed = True
         self._dir_size_pending.clear()
+        if changed:
+            self._invalidate_summary_cache(emit=True)
 
     def _on_dir_size_completed(self, row: int, path: str, files: int, dirs: int, size) -> None:
         self._dir_size_pending.discard(path)
@@ -2813,10 +2950,9 @@ class FileSystemModel(QAbstractTableModel):
             row = next((i for i, e in enumerate(self._entries) if e.path == path), -1)
             if row < 0:
                 return
-        self._entries[row].size = size
-        self._emit_row_changed(row)
+        self.set_entry_size(row, size, full_row=True)
         if row in self._selected:
-            self._emit_selection_changed()
+            self.selection_changed.emit(len(self._selected), len(self._entries))
 
     def save_selection(self) -> None:
         self._saved_selection = {self._entries[i].name for i in self._selected if i < len(self._entries)}
@@ -2851,6 +2987,7 @@ class FileSystemModel(QAbstractTableModel):
             )
 
     def _emit_selection_changed(self) -> None:
+        self._invalidate_summary_cache(emit=True)
         self.selection_changed.emit(len(self._selected), len(self._entries))
         self.update_status()
 

@@ -93,10 +93,22 @@ class ThemeTokens:
     hairline: str
     sidebar: str
     chrome_hover: str
+    zebra: str
+    active_panel_border: str
+    inactive_panel_border: str
+    tab_divider: str
+    file_inactive_border: str
+    marked_border: str
+    size_bar_dir: str
+    size_bar_file: str
+    size_bar_current: str
+    size_bar_marked: str
+    pill_bg: str
+    pill_fg: str
 
 
 def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeTokens:
-    """Resolve blue default-theme surfaces and readable native action colors."""
+    """Resolve Deep Slate Indigo / Cool Porcelain tokens (or Classic neutral fallback)."""
     dark = state.dark
 
     def native(role: str, fallback: str) -> str:
@@ -107,66 +119,146 @@ def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeToke
         except (ValueError, TypeError):
             return fallback
 
-    surface = native("surface", "#1E1E20" if dark else "#FFFFFF")
-    window = native("window", "#28282B" if dark else "#F5F5F7")
-    header = window
-    sidebar = "#252528" if dark else "#F0F0F3"
-    if stylish:
-        surface = "#1C222B" if dark else "#FFFFFF"
-        window = "#202733" if dark else "#F2F5F9"
-        header = "#222B38" if dark else "#F7F9FC"
-        sidebar = "#171D26" if dark else "#EDF2F8"
     minimum = 7 if state.high_contrast else 4.5
-    text = native("text", "#F2F2F7" if dark else "#1D1D1F")
-    secondary = native("secondary", "#A7A7AD" if dark else "#5F6368")
-    for background in (surface, window, header, sidebar):
-        text = ensure_contrast(text, background, minimum)
-        secondary = ensure_contrast(secondary, background, minimum)
-    accent = state.accent or ("#62A8FF" if dark else "#0062CC")
-    try:
-        _rgb(accent)
-    except (ValueError, TypeError):
-        accent = "#62A8FF" if dark else "#0062CC"
-    selection_text = native("selection_text", "#FFFFFF")
-    selection = native("selection", accent if state.accent else ("#006BD6" if dark else "#0062CC"))
-    selection = ensure_contrast(selection, selection_text)
-    if contrast_ratio(selection, selection_text) < 4.5:
-        selection, selection_text = "#0062CC", "#FFFFFF"
-    border = "#787880" if dark else "#8A8A90"
-    separator = native("separator", "#48484E" if dark else "#D9D9DF")
-    hover = "#2A2A2E" if dark else "#F2F2F5"
-    chrome_hover = hover
-    marked = "#20354C" if dark else "#E5EEF8"
-    inactive = "#38383E" if dark else "#E8E8ED"
-    file_current, file_current_text = selection, selection_text
-    # Inactive-panel cursor rows stay neutral grey so they never read as the active (blue) row.
-    file_inactive = "#3A3A3E" if dark else "#E3E3E6"
+    border_minimum = 4.5 if state.high_contrast else 3.0
+
+    custom_accent: str | None = None
+    if state.accent is not None:
+        try:
+            _rgb(state.accent)
+            custom_accent = state.accent.upper()
+        except (ValueError, TypeError):
+            custom_accent = None
+
     if stylish:
+        window = "#101218" if dark else "#EAEEF5"
+        surface = "#161923" if dark else "#FFFFFF"
+        zebra = "#1A1E2B" if dark else "#F6F8FC"
+        header = "#181C27" if dark else "#FAFCFF"
+        sidebar = "#131620" if dark else "#E5EAF2"
+        size_bar_dir = "#243B64" if dark else "#DAE7FC"
+        size_bar_file = "#282E3F" if dark else "#E8ECF3"
+        size_bar_current = "#2D4A78" if dark else "#CFE1FB"
+        size_bar_marked = "#4A3924" if dark else "#F5E2BE"
+
+        text = "#E5E9F5" if dark else "#1B2232"
+        secondary = "#8E97AE" if dark else "#58637A"
+        for background in (surface, window, header, sidebar, zebra, size_bar_dir, size_bar_file):
+            text = ensure_contrast(text, background, minimum)
+            secondary = ensure_contrast(secondary, background, minimum)
+
+        accent = custom_accent or ("#5592FF" if dark else "#2B6EEB")
+        selection_text = native("selection_text", "#FFFFFF")
+        selection = native("selection", custom_accent if custom_accent else ("#006BD6" if dark else "#0062CC"))
+        selection = ensure_contrast(selection, selection_text)
+        if contrast_ratio(selection, selection_text) < 4.5:
+            selection, selection_text = "#0062CC", "#FFFFFF"
+
         border = "#7489A4" if dark else "#7C8EA6"
-        separator = "#3D4B60" if dark else "#D0DCEB"
-        hover = "#25354A" if dark else "#F1F6FC"
-        chrome_hover = "#2B394F" if dark else "#E6EEF8"
-        marked = "#213C5C" if dark else "#EAF2FC"
+        for background in (surface, window):
+            border = ensure_contrast(border, background, border_minimum)
+
+        active_panel_border = custom_accent or ("#4D8EFF" if dark else "#2B6EEB")
+        for background in (window, surface):
+            active_panel_border = ensure_contrast(active_panel_border, background, border_minimum)
+
+        inactive_panel_border = border if state.high_contrast else ("#2A3042" if dark else "#CFD7E4")
+        hairline = border if state.high_contrast else ("#232838" if dark else "#E4E9F2")
+        separator = "#343C52" if dark else "#CBD4E3"
+        tab_divider = "#272D3E" if dark else "#D4DCE8"
+        hover = "#1F2535" if dark else "#F1F5FC"
+        chrome_hover = "#232A3C" if dark else "#E3EAF6"
         inactive = "#293445" if dark else "#E7EDF5"
-        file_current = "#284467" if dark else "#DCEBFC"
-        file_current_text = ensure_contrast(text, file_current, minimum)
-    for background in (surface, window):
-        border = ensure_contrast(border, background, 4.5 if state.high_contrast else 3)
-    hairline = border if state.high_contrast else (
-        ("#2E394A" if dark else "#DCE3EE") if stylish else separator
-    )
+
+        file_current = "#213659" if dark else "#E3EEFD"
+        file_current_text = "#F2F6FF" if dark else "#112446"
+        for background in (file_current, size_bar_current):
+            file_current_text = ensure_contrast(file_current_text, background, minimum)
+
+        file_inactive = "#222634" if dark else "#EEF2F7"
+        file_inactive_text = ensure_contrast(text, file_inactive, minimum)
+        file_inactive_border = "#3B4358" if dark else "#C3CDD9"
+
+        marked = "#2F271E" if dark else "#FFF5E4"
+        marked_border = "#9A713C" if dark else "#C48320"
+        for background in (surface, marked):
+            marked_border = ensure_contrast(marked_border, background, border_minimum)
+        marked_text = "#E9AE63" if dark else "#965700"
+        for background in (marked, size_bar_marked):
+            marked_text = ensure_contrast(marked_text, background, minimum)
+
+        pill_bg = "#222736" if dark else "#EEF2F8"
+        pill_fg = ensure_contrast("#D5DCEB" if dark else "#2C364D", pill_bg, minimum)
+    else:
+        surface = native("surface", "#1E1E20" if dark else "#FFFFFF")
+        window = native("window", "#28282B" if dark else "#F5F5F7")
+        zebra = "#232326" if dark else "#F7F7F9"
+        header = window
+        sidebar = "#252528" if dark else "#F0F0F3"
+        size_bar_dir = "#2B3545" if dark else "#E2ECF8"
+        size_bar_file = "#2A2A2E" if dark else "#ECECF0"
+        size_bar_current = "#1F4B7A" if dark else "#CCE0F5"
+        size_bar_marked = "#2B4666" if dark else "#D6E5F5"
+
+        text = native("text", "#F2F2F7" if dark else "#1D1D1F")
+        secondary = native("secondary", "#A7A7AD" if dark else "#5F6368")
+        for background in (surface, window, header, sidebar):
+            text = ensure_contrast(text, background, minimum)
+            secondary = ensure_contrast(secondary, background, minimum)
+
+        accent = custom_accent or ("#62A8FF" if dark else "#0062CC")
+        selection_text = native("selection_text", "#FFFFFF")
+        selection = native("selection", custom_accent if custom_accent else ("#006BD6" if dark else "#0062CC"))
+        selection = ensure_contrast(selection, selection_text)
+        if contrast_ratio(selection, selection_text) < 4.5:
+            selection, selection_text = "#0062CC", "#FFFFFF"
+
+        border = "#787880" if dark else "#8A8A90"
+        for background in (surface, window):
+            border = ensure_contrast(border, background, border_minimum)
+
+        active_panel_border = accent
+        for background in (window, surface):
+            active_panel_border = ensure_contrast(active_panel_border, background, border_minimum)
+
+        separator = native("separator", "#48484E" if dark else "#D9D9DF")
+        hairline = border if state.high_contrast else separator
+        inactive_panel_border = border if state.high_contrast else separator
+        tab_divider = separator
+        hover = "#2A2A2E" if dark else "#F2F2F5"
+        chrome_hover = hover
+        marked = "#20354C" if dark else "#E5EEF8"
+        marked_border = border
+        for background in (surface, marked):
+            marked_border = ensure_contrast(marked_border, background, border_minimum)
+        marked_text = ensure_contrast(text, marked, minimum)
+        inactive = "#38383E" if dark else "#E8E8ED"
+        file_current, file_current_text = selection, selection_text
+        # Inactive-panel cursor rows stay neutral grey so they never read as the active (blue) row.
+        file_inactive = "#3A3A3E" if dark else "#E3E3E6"
+        file_inactive_text = ensure_contrast(text, file_inactive, minimum)
+        file_inactive_border = border if state.high_contrast else separator
+        pill_bg = "#2C2C30" if dark else "#EBEBF0"
+        pill_fg = ensure_contrast(text, pill_bg, minimum)
+
     return ThemeTokens(
         window=window, surface=surface, text=text, secondary=secondary,
         accent=ensure_contrast(accent, surface), selection=selection, selection_text=selection_text,
         separator=separator, border=border,
         focus=ensure_contrast(ensure_contrast(accent, surface, 3), window, 3),
-        hover=hover, marked=marked, marked_text=ensure_contrast(text, marked, minimum),
+        hover=hover, marked=marked, marked_text=marked_text,
         inactive=inactive, inactive_text=ensure_contrast(text, inactive, minimum),
         danger="#FF8A80" if dark else "#B42318",
         success=ensure_contrast("#30D158" if dark else "#248A3D", surface),
         warning=ensure_contrast("#FF9F0A" if dark else "#B25000", surface),
         disabled_text="#85858B" if dark else "#797980",
         header=header, file_current=file_current, file_current_text=file_current_text,
-        file_inactive=file_inactive, file_inactive_text=ensure_contrast(text, file_inactive, minimum),
+        file_inactive=file_inactive, file_inactive_text=file_inactive_text,
         hairline=hairline, sidebar=sidebar, chrome_hover=chrome_hover,
+        zebra=zebra, active_panel_border=active_panel_border,
+        inactive_panel_border=inactive_panel_border, tab_divider=tab_divider,
+        file_inactive_border=file_inactive_border, marked_border=marked_border,
+        size_bar_dir=size_bar_dir, size_bar_file=size_bar_file,
+        size_bar_current=size_bar_current, size_bar_marked=size_bar_marked,
+        pill_bg=pill_bg, pill_fg=pill_fg,
     )

@@ -361,9 +361,8 @@ class FileCommandsMixin:
             prev.cancel()
             pending = getattr(prev, "space_paths", set())
             for i, e in enumerate(model.entries):
-                if e.size == -2 and e.path in pending:
-                    e.size = -1
-                    model._emit_row_changed(i)
+                if e.path in pending:
+                    model.set_entry_size(i, -1, only_if_eq=-2, full_row=True)
             _safe_delete_later(prev)
         self._active_space_calc = None
 
@@ -376,8 +375,7 @@ class FileCommandsMixin:
             if not entry or entry.name == "..":
                 continue
             if entry.is_dir:
-                entry.size = -2  # sentinel: "calculating"
-                model._emit_row_changed(row)
+                model.set_entry_size(row, -2, full_row=True)  # sentinel: "calculating"
                 jobs.append(DirSizeJob(row=row, path=entry.path))
             else:
                 totals["files"] += 1
@@ -406,13 +404,7 @@ class FileCommandsMixin:
             totals["size"] += size
             if model.current_path != current_path:
                 return
-            e = model.entry_at(row)
-            if e is None or e.path != path:
-                row = next((i for i, c in enumerate(model.entries) if c.path == path), -1)
-                e = model.entry_at(row) if row >= 0 else None
-            if e is not None:
-                e.size = size
-                model._emit_row_changed(row)
+            model.set_entry_size_by_path(path, size, hint_row=row, full_row=True)
 
         def _finish() -> None:
             try:
@@ -1020,10 +1012,6 @@ class FileCommandsMixin:
         # sort proxy to re-sort (and reset the scroll position).
         SZ = COL_IDX.get("size", 2)
 
-        def _emit_size(row: int) -> None:
-            """Emit dataChanged ONLY for the Size column of *row*."""
-            model.dataChanged.emit(model.index(row, SZ), model.index(row, SZ))
-
         def _emit_size_all() -> None:
             """Emit dataChanged for the Size column of every row."""
             n = len(model.entries)
@@ -1032,7 +1020,7 @@ class FileCommandsMixin:
 
         for i, entry in enumerate(model.entries):
             if entry.is_dir and entry.name != "..":
-                entry.size = -2  # sentinel: "⏳…"
+                model.set_entry_size(i, -2, emit_signals=False)  # sentinel: "⏳…"
                 jobs.append(DirSizeJob(row=i, path=entry.path))
             elif entry.name != "..":
                 self._dcs_files += 1
@@ -1062,25 +1050,14 @@ class FileCommandsMixin:
                 pass
 
         _emit_size_all()  # show all "⏳…" at once
+        model.summary_changed.emit()
 
         calc = DirSizeCalculator(max_workers=4, parent=self)
 
         def _on_dir_done(row: int, path: str, files: int, dirs: int, size: int) -> None:
             if model.current_path != current_path:
                 return
-            e = model.entry_at(row)
-            expected = path
-            if e is None or e.path != expected:
-                # The model was reloaded/reordered while this job ran: the row
-                # index is stale, so re-locate the entry by its path instead.
-                row = next(
-                    (i for i, cand in enumerate(model.entries) if cand.path == expected),
-                    -1,
-                )
-                e = model.entry_at(row) if row >= 0 else None
-            if e is not None:
-                e.size = size
-                _emit_size(row)
+            if model.set_entry_size_by_path(path, size, hint_row=row):
                 self._dcs_files += files
                 self._dcs_dirs += dirs
                 self._dcs_size += size
@@ -1110,10 +1087,7 @@ class FileCommandsMixin:
                 self._show_panel_message(tr("Calculation cancelled"), 2000)
                 calc.cancel()
                 for j in jobs:
-                    e2 = model.entry_at(j.row)
-                    if e2 is not None and e2.size == -2:
-                        e2.size = -1
-                        _emit_size(j.row)
+                    model.set_entry_size_by_path(j.path, -1, hint_row=j.row, only_if_eq=-2)
                 _cleanup()
 
         def _cleanup() -> None:

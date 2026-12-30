@@ -97,3 +97,220 @@ def test_ensure_contrast_matches_the_exhaustive_search(color: str, against: str,
     result = module.ensure_contrast(color, against, minimum)
     assert result == _reference_ensure_contrast(color, against, minimum)
     assert result == result.upper()
+
+
+def test_theme_tokens_appends_twelve_new_fields_and_all_are_opaque_hex() -> None:
+    import dataclasses
+    import re
+
+    module = api()
+    field_names = [f.name for f in dataclasses.fields(module.ThemeTokens)]
+    expected_tail = [
+        "zebra",
+        "active_panel_border",
+        "inactive_panel_border",
+        "tab_divider",
+        "file_inactive_border",
+        "marked_border",
+        "size_bar_dir",
+        "size_bar_file",
+        "size_bar_current",
+        "size_bar_marked",
+        "pill_bg",
+        "pill_fg",
+    ]
+    assert field_names[-12:] == expected_tail
+
+    for stylish in (True, False):
+        for dark in (False, True):
+            for high_contrast in (False, True):
+                tokens = module.resolve_tokens(
+                    module.AppearanceState(dark=dark, high_contrast=high_contrast),
+                    stylish=stylish,
+                )
+                for f in dataclasses.fields(module.ThemeTokens):
+                    value = getattr(tokens, f.name)
+                    assert re.fullmatch(r"#[0-9A-F]{6}", value), (
+                        f"{f.name}={value!r} (stylish={stylish}, dark={dark}, hc={high_contrast})"
+                    )
+
+
+@pytest.mark.parametrize(
+    ("dark", "expected"),
+    [
+        (
+            False,
+            {
+                "window": "#EAEEF5",
+                "surface": "#FFFFFF",
+                "zebra": "#F6F8FC",
+                "header": "#FAFCFF",
+                "sidebar": "#E5EAF2",
+                "text": "#1B2232",
+                "accent": "#2B6EEB",
+                "active_panel_border": "#2B6EEB",
+                "inactive_panel_border": "#CFD7E4",
+                "hairline": "#E4E9F2",
+                "separator": "#CBD4E3",
+                "tab_divider": "#D4DCE8",
+                "hover": "#F1F5FC",
+                "chrome_hover": "#E3EAF6",
+                "file_current": "#E3EEFD",
+                "size_bar_current": "#CFE1FB",
+                "file_current_text": "#112446",
+                "file_inactive": "#EEF2F7",
+                "file_inactive_border": "#C3CDD9",
+                "marked": "#FFF5E4",
+                "size_bar_marked": "#F5E2BE",
+                "size_bar_dir": "#DAE7FC",
+                "size_bar_file": "#E8ECF3",
+                "pill_bg": "#EEF2F8",
+                "selection": "#0062CC",
+            },
+        ),
+        (
+            True,
+            {
+                "window": "#101218",
+                "surface": "#161923",
+                "zebra": "#1A1E2B",
+                "header": "#181C27",
+                "sidebar": "#131620",
+                "text": "#E5E9F5",
+                "accent": "#5592FF",
+                "active_panel_border": "#4D8EFF",
+                "inactive_panel_border": "#2A3042",
+                "hairline": "#232838",
+                "separator": "#343C52",
+                "tab_divider": "#272D3E",
+                "hover": "#1F2535",
+                "chrome_hover": "#232A3C",
+                "file_current": "#213659",
+                "size_bar_current": "#2D4A78",
+                "file_current_text": "#F2F6FF",
+                "file_inactive": "#222634",
+                "file_inactive_border": "#3B4358",
+                "marked": "#2F271E",
+                "size_bar_marked": "#4A3924",
+                "size_bar_dir": "#243B64",
+                "size_bar_file": "#282E3F",
+                "pill_bg": "#222736",
+                "selection": "#006BD6",
+            },
+        ),
+    ],
+)
+def test_stylish_porcelain_and_slate_indigo_palette_values(dark: bool, expected: dict[str, str]) -> None:
+    module = api()
+    tokens = module.resolve_tokens(module.AppearanceState(dark=dark), stylish=True)
+    for name, want in expected.items():
+        assert getattr(tokens, name) == want, f"dark={dark} token {name}"
+    r = int(tokens.window[1:3], 16)
+    b = int(tokens.window[5:7], 16)
+    assert b - r >= 6
+    assert tokens.header != tokens.window
+
+
+@pytest.mark.parametrize("dark", [False, True])
+@pytest.mark.parametrize("high_contrast", [False, True])
+def test_stylish_extended_wcag_contrast_invariants(dark: bool, high_contrast: bool) -> None:
+    module = api()
+    tokens = module.resolve_tokens(module.AppearanceState(dark=dark, high_contrast=high_contrast), stylish=True)
+    text_min = 7.0 if high_contrast else 4.5
+    border_min = 4.5 if high_contrast else 3.0
+
+    for bg in (
+        tokens.surface,
+        tokens.window,
+        tokens.header,
+        tokens.sidebar,
+        tokens.zebra,
+        tokens.size_bar_dir,
+        tokens.size_bar_file,
+    ):
+        assert module.contrast_ratio(tokens.text, bg) >= text_min
+        assert module.contrast_ratio(tokens.secondary, bg) >= text_min
+
+    assert module.contrast_ratio(tokens.file_current_text, tokens.file_current) >= text_min
+    assert module.contrast_ratio(tokens.file_current_text, tokens.size_bar_current) >= text_min
+    assert module.contrast_ratio(tokens.file_inactive_text, tokens.file_inactive) >= text_min
+    assert module.contrast_ratio(tokens.marked_text, tokens.marked) >= text_min
+    assert module.contrast_ratio(tokens.marked_text, tokens.size_bar_marked) >= text_min
+    assert module.contrast_ratio(tokens.pill_fg, tokens.pill_bg) >= text_min
+
+    assert module.contrast_ratio(tokens.marked_border, tokens.surface) >= border_min
+    assert module.contrast_ratio(tokens.marked_border, tokens.marked) >= border_min
+    assert module.contrast_ratio(tokens.active_panel_border, tokens.window) >= border_min
+    assert module.contrast_ratio(tokens.active_panel_border, tokens.surface) >= border_min
+    assert module.contrast_ratio(tokens.border, tokens.surface) >= border_min
+    assert module.contrast_ratio(tokens.border, tokens.window) >= border_min
+    if high_contrast:
+        assert tokens.inactive_panel_border == tokens.border
+        assert tokens.hairline == tokens.border
+
+
+def test_stylish_overrides_native_text_while_classic_honors_it() -> None:
+    module = api()
+    native_colors = {
+        "text": "#003322",
+        "secondary": "#224433",
+        "window": "#ECECEC",
+        "surface": "#FFFFFF",
+    }
+    stylish_tokens = module.resolve_tokens(
+        module.AppearanceState(dark=False, system_colors=native_colors),
+        stylish=True,
+    )
+    assert stylish_tokens.text == "#1B2232"
+    assert stylish_tokens.secondary == "#58637A"
+    assert stylish_tokens.window == "#EAEEF5"
+
+    classic_tokens = module.resolve_tokens(
+        module.AppearanceState(dark=False, system_colors=native_colors),
+        stylish=False,
+    )
+    assert classic_tokens.text == "#003322"
+    assert classic_tokens.secondary == "#224433"
+    assert classic_tokens.window == "#ECECEC"
+
+
+def test_classic_default_neutral_palette_unchanged() -> None:
+    module = api()
+    light = module.resolve_tokens(module.AppearanceState(dark=False), stylish=False)
+    assert light.window == "#F5F5F7"
+    assert light.surface == "#FFFFFF"
+    assert light.file_inactive == "#E3E3E6"
+    assert light.marked == "#E5EEF8"
+    assert light.selection == "#0062CC"
+
+    dark = module.resolve_tokens(module.AppearanceState(dark=True), stylish=False)
+    assert dark.window == "#28282B"
+    assert dark.surface == "#1E1E20"
+    assert dark.file_inactive == "#3A3A3E"
+    assert dark.marked == "#20354C"
+    assert dark.selection == "#006BD6"
+
+
+@pytest.mark.parametrize("dark", [False, True])
+@pytest.mark.parametrize("high_contrast", [False, True])
+@pytest.mark.parametrize("accent", ["#D93870", "#22AA66", "#FFCC00", "#111111"])
+def test_active_panel_border_follows_custom_accent_with_contrast(
+    dark: bool, high_contrast: bool, accent: str
+) -> None:
+    module = api()
+    default_tokens = module.resolve_tokens(
+        module.AppearanceState(dark=dark, high_contrast=high_contrast),
+        stylish=True,
+    )
+    custom_tokens = module.resolve_tokens(
+        module.AppearanceState(dark=dark, high_contrast=high_contrast, accent=accent),
+        stylish=True,
+    )
+    border_min = 4.5 if high_contrast else 3.0
+    assert custom_tokens.active_panel_border != default_tokens.active_panel_border
+    assert module.contrast_ratio(custom_tokens.active_panel_border, custom_tokens.window) >= border_min
+    assert module.contrast_ratio(custom_tokens.active_panel_border, custom_tokens.surface) >= border_min
+    # Marked palette stays warm amber even with a custom system accent.
+    assert custom_tokens.marked == default_tokens.marked
+    assert custom_tokens.marked_text == default_tokens.marked_text
+    assert custom_tokens.marked_border == default_tokens.marked_border

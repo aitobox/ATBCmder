@@ -8,10 +8,10 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING
 
-from PySide6.QtCore import QEvent, Qt, QSize, QRect
+from PySide6.QtCore import QEvent, QPointF, QRect, QRectF, QSize, Qt
 from PySide6.QtGui import (
-    QMouseEvent, QMoveEvent, QResizeEvent,
-    QPainter, QPaintEvent, QColor
+    QColor, QHideEvent, QMouseEvent, QMoveEvent,
+    QPainter, QPaintEvent, QPen, QResizeEvent, QShowEvent
 )
 from PySide6.QtWidgets import (
     QWidget, QTabWidget, QTabBar,
@@ -35,6 +35,8 @@ class ATBTabBar(QTabBar):
     def __init__(self, parent: QWidget | None = None, panel: FilePanel | None = None) -> None:
         super().__init__(parent)
         self._panel = panel
+        self._hovered_tab: int = -1
+        self.setMouseTracking(True)
 
     def _get_panel(self) -> FilePanel | None:
         if self._panel is not None:
@@ -103,9 +105,45 @@ class ATBTabBar(QTabBar):
                     return
         super().mouseDoubleClickEvent(event)
 
+    def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
+        idx = self.tabAt(pos)
+        if idx != self._hovered_tab:
+            self._hovered_tab = idx
+            self.update()
+        super().mouseMoveEvent(event)
+
+    def leaveEvent(self, event: QEvent) -> None:
+        if self._hovered_tab != -1:
+            self._hovered_tab = -1
+            self.update()
+        super().leaveEvent(event)
+
+    def _notify_panel_geometry(self) -> None:
+        panel = self._get_panel()
+        if panel is not None and hasattr(panel, "_on_tab_bar_geometry_changed"):
+            panel._on_tab_bar_geometry_changed()
+
     def tabLayoutChange(self) -> None:
         super().tabLayoutChange()
         self._adjust_close_buttons()
+        self._notify_panel_geometry()
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        self._notify_panel_geometry()
+
+    def moveEvent(self, event: QMoveEvent) -> None:
+        super().moveEvent(event)
+        self._notify_panel_geometry()
+
+    def showEvent(self, event: QShowEvent) -> None:
+        super().showEvent(event)
+        self._notify_panel_geometry()
+
+    def hideEvent(self, event: QHideEvent) -> None:
+        super().hideEvent(event)
+        self._notify_panel_geometry()
 
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.LanguageChange:
@@ -113,12 +151,13 @@ class ATBTabBar(QTabBar):
         super().changeEvent(event)
 
     def paintEvent(self, event: QPaintEvent) -> None:
-        super().paintEvent(event)
-
         tm = ThemeManager.instance()
         if tm.get_theme() == "stylish":
-            self._paint_stylish_active_line(tm)
+            self._paint_stylish_inactive_chrome(tm)
+            super().paintEvent(event)
             return
+
+        super().paintEvent(event)
 
         painter = QPainter(self)
         try:
@@ -127,10 +166,7 @@ class ATBTabBar(QTabBar):
             tokens = tm.tokens()
 
             # Dual-panel active / inactive tab indicator
-            panel = self._get_panel()
-            is_panel_active = False
-            if panel is not None:
-                is_panel_active = getattr(panel, "_is_active_panel", False) or (panel.property("activePanel") is True)
+            is_panel_active = self._is_panel_active()
 
             cur_idx = self.currentIndex()
             if cur_idx >= 0:
@@ -158,30 +194,40 @@ class ATBTabBar(QTabBar):
             return False
         return bool(getattr(panel, "_is_active_panel", False) or (panel.property("activePanel") is True))
 
-    def _paint_stylish_active_line(self, tm: ThemeManager) -> None:
-        """Draw a 2 px accent line under the active panel's current tab.
-
-        The line follows the system accent colour and gives the active panel a
-        mark that survives greyscale, alongside the 2 px cursor-row outline.
-        """
-        if not self._is_panel_active():
-            return
+    def _paint_stylish_inactive_chrome(self, tm: ThemeManager) -> None:
+        """Paint subtle inactive tab hover pill and 1px dividers between inactive tabs."""
+        tokens = tm.tokens()
         cur_idx = self.currentIndex()
-        if cur_idx < 0:
-            return
-        rect = self.tabRect(cur_idx)
-        if not rect.isValid() or rect.isEmpty():
+        count = self.count()
+        if count <= 0:
             return
         painter = QPainter(self)
         try:
-            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(QColor(tm.tokens().accent))
-            painter.drawRoundedRect(
-                QRect(rect.left() + 6, rect.bottom() - 1, max(0, rect.width() - 12), 2),
-                1.0,
-                1.0,
-            )
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+            if 0 <= self._hovered_tab < count and self._hovered_tab != cur_idx:
+                h_rect = self.tabRect(self._hovered_tab)
+                if h_rect.isValid() and not h_rect.isEmpty():
+                    painter.setPen(Qt.PenStyle.NoPen)
+                    painter.setBrush(QColor(tokens.chrome_hover))
+                    painter.drawRoundedRect(QRectF(h_rect).adjusted(3.0, 2.0, -3.0, -2.0), 6.0, 6.0)
+
+            if count >= 2:
+                div_pen = QPen(QColor(tokens.tab_divider), 1.0)
+                painter.setPen(div_pen)
+                cy = self.height() / 2.0
+                half_h = min(7.0, max(4.0, (self.height() - 12.0) / 2.0))
+                for i in range(count - 1):
+                    if i == cur_idx or (i + 1) == cur_idx:
+                        continue
+                    if i == self._hovered_tab or (i + 1) == self._hovered_tab:
+                        continue
+                    r_a = self.tabRect(i)
+                    r_b = self.tabRect(i + 1)
+                    if r_a.isEmpty() or r_b.isEmpty():
+                        continue
+                    div_x = r_b.left() if r_a.left() <= r_b.left() else r_a.left()
+                    if 0 < div_x < self.width():
+                        painter.drawLine(QPointF(div_x + 0.5, cy - half_h), QPointF(div_x + 0.5, cy + half_h))
         finally:
             painter.end()
 
@@ -233,7 +279,10 @@ class DriveComboBox(QComboBox):
     def _content_width(self) -> int:
         """Width that shows the current item's name in full (clamped by the caller)."""
         icon_w = self.iconSize().width() if self.currentIndex() >= 0 and not self.itemIcon(self.currentIndex()).isNull() else 0
-        return self.fontMetrics().horizontalAdvance(self.currentText()) + icon_w + self._CHROME_W
+        parent = self.parentWidget()
+        in_nav_row = parent is not None and parent.objectName() == "PanelNavigationRow"
+        chrome_w = 34 if in_nav_row else self._CHROME_W
+        return self.fontMetrics().horizontalAdvance(self.currentText()) + icon_w + chrome_w
 
     def _sync_label_metadata(self) -> None:
         """Tooltip and accessible name carry the full name, since the label may be elided."""

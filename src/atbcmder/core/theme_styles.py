@@ -141,14 +141,22 @@ QTabBar {{ background: {t.window}; qproperty-drawBase: 0; border: none; }}
 QTabBar::tab {{ background: transparent; color: {t.secondary}; border: 1px solid transparent; border-radius: 6px; height: 26px; min-height: 26px; max-height: 26px; padding: 0 22px 0 8px; margin: 0px 3px 0px 0px; min-width: 60px; max-width: 220px; font-size: {control}pt; }}
 QTabBar::tab:selected {{ background: {t.surface}; color: {t.text}; font-weight: 600; border: 1px solid {t.hairline}; }}
 QTabBar::tab:hover:!selected {{ background: {t.chrome_hover}; color: {t.text}; border-color: transparent; }}
-FilePanel[activePanel="true"] QTabBar::tab:selected {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; font-weight: 600; }}
+FilePanel QTabWidget::pane {{ border: none; border-radius: 0px; background: transparent; }}
+FilePanel QTabBar {{ background: transparent; qproperty-drawBase: 0; border: none; }}
+FilePanel QTabBar::tab {{ background: transparent; color: {t.secondary}; border: none; border-radius: 7px; height: 28px; min-height: 28px; max-height: 28px; padding: 0 22px 0 10px; margin: 0px; min-width: 60px; max-width: 220px; font-size: {control}pt; }}
+FilePanel QTabBar::tab:selected, FilePanel[activePanel="true"] QTabBar::tab:selected {{ background: transparent; color: {t.text}; border: none; font-weight: 600; }}
+FilePanel QTabBar::tab:hover:!selected {{ background: transparent; color: {t.text}; border: none; }}
 QTabBar::close-button {{ image: url("{close}"); width: 16px; height: 16px; border-radius: 8px; margin-right: 4px; }}
 QTabBar::close-button:hover {{ background: {t.inactive}; border-radius: 8px; }}
-/* DriveComboBox and TabBar unified height: 28px; */
-QComboBox#DriveComboBox {{ background: transparent; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 6px; height: 20px; min-height: 20px; max-height: 20px; padding: 3px 24px 3px 10px; margin-right: 8px; font-size: {control}pt; }}
+QToolButton#TabBarNewTabButton {{ background: transparent; color: {t.secondary}; border: 1px solid transparent; border-radius: 6px; padding: 2px; }}
+QToolButton#TabBarNewTabButton:hover {{ background: {t.chrome_hover}; color: {t.text}; }}
+QToolButton#TabBarNewTabButton:pressed {{ background: {t.inactive}; color: {t.text}; }}
+QToolButton#TabBarNewTabButton:focus {{ border: 2px solid {t.focus}; }}
+/* Compact drive chip inside #PanelNavigationRow */
+QComboBox#DriveComboBox {{ background: {t.pill_bg}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 6px; height: 20px; min-height: 20px; max-height: 20px; padding: 1px 20px 1px 7px; margin-right: 2px; font-size: {control}pt; }}
 QComboBox#DriveComboBox:hover {{ background: {t.chrome_hover}; border-color: {t.separator}; }}
-QComboBox#DriveComboBox:focus {{ border: 2px solid {t.focus}; padding: 2px 23px 2px 9px; }}
-QComboBox#DriveComboBox::drop-down {{ subcontrol-origin: padding; subcontrol-position: top right; width: 20px; border: none; }}
+QComboBox#DriveComboBox:focus {{ border: 2px solid {t.focus}; padding: 0px 19px 0px 6px; }}
+QComboBox#DriveComboBox::drop-down {{ subcontrol-origin: border; subcontrol-position: center right; width: 18px; border: none; }}
 QComboBox#DriveComboBox::down-arrow {{ image: url("{down}"); width: 10px; height: 10px; }}
 #DriveCornerContainer {{ background: transparent; border: none; }}
 QTableView, QTableWidget, QTreeView, QListView {{ background: {t.surface}; color: {t.text}; alternate-background-color: {t.hover}; selection-background-color: {t.selection}; selection-color: {t.selection_text}; gridline-color: {t.separator}; font-size: {font_size}pt; outline: 0; }}
@@ -198,8 +206,10 @@ QScrollBar::handle {{ background: {t.separator}; border-radius: 3px; min-height:
 QScrollBar::handle:hover {{ background: {t.secondary}; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ width: 0; height: 0; }}
 QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
-#PanelNavigationRow, #FKeysWidget {{ background: {t.window}; }}
-#StatusContainer {{ background: {t.window}; border: none; }}
+#PanelNavigationRow {{ background: {t.surface}; border: none; border-bottom: 1px solid {t.hairline}; }}
+#FKeysWidget {{ background: {t.window}; }}
+#StatusContainer {{ background: {t.surface}; border: none; border-top: 1px solid {t.hairline}; }}
+#StatusContainer[bottomTabs="true"] {{ background: {t.window}; border: none; }}
 #StatusLabel, #MaskStatusLabel, #QuickStatusLabel, #CmdPrompt {{ color: {t.secondary}; font-size: {caption}pt; }}
 #CmdLineWidget {{ background: {t.window}; border: none; }}
 #FKeyButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.hairline}; border-radius: 6px; padding: 3px 6px; min-height: 22px; font-size: {caption}pt; }}

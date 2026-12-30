@@ -4,7 +4,7 @@ ATBTabBar, and ThemeManager.
 """
 from PySide6.QtCore import Qt
 
-from atbcmder.ui.file_panel import FilePanel, ATBTabBar
+from atbcmder.ui.file_panel import FilePanel
 from atbcmder.ui.breadcrumb_bar import MacBreadcrumbBar
 from atbcmder.core.theme_manager import ThemeManager
 
@@ -51,14 +51,22 @@ def test_breadcrumb_bar_clean_styling(qtbot, tmp_path):
 
 
 def test_tab_bar_paint_with_active_indicator(qtbot, tmp_path):
+    ThemeManager.instance().apply("stylish")
     panel = FilePanel(str(tmp_path))
     qtbot.addWidget(panel)
+    panel.resize(600, 360)
     panel.show()
 
-    # Activate panel and ensure tab bar paints without exceptions
+    # Activate panel and ensure unified card + tab bar paints without exceptions
     panel.set_active_appearance(True)
+    geom_active = panel._resolve_card_geometry()
+    assert geom_active is not None and geom_active.active is True
     panel.tab_bar.repaint()
+    assert not panel.grab().isNull()
 
-    # Deactivate panel and ensure tab bar paints without exceptions
+    # Deactivate panel and ensure unified card + tab bar paints without exceptions
     panel.set_active_appearance(False)
+    geom_inactive = panel._resolve_card_geometry()
+    assert geom_inactive is not None and geom_inactive.active is False
     panel.tab_bar.repaint()
+    assert not panel.grab().isNull()

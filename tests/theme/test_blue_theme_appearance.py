@@ -26,9 +26,16 @@ def test_blue_chrome_has_readable_distinct_panel_layers(dark: bool, high_contras
         assert contrast_ratio(tokens.text, surface) >= 4.5
     assert contrast_ratio(tokens.border, tokens.window) >= 3
     assert contrast_ratio(tokens.border, tokens.surface) >= 3
+    border_min = 4.5 if high_contrast else 3.0
+    text_min = 7.0 if high_contrast else 4.5
+    assert contrast_ratio(tokens.active_panel_border, tokens.window) >= border_min
+    assert contrast_ratio(tokens.marked_border, tokens.surface) >= border_min
+    assert contrast_ratio(tokens.marked_border, tokens.marked) >= border_min
+    assert contrast_ratio(tokens.marked_text, tokens.marked) >= text_min
+    assert contrast_ratio(tokens.pill_fg, tokens.pill_bg) >= text_min
 
 
-@pytest.mark.parametrize("dark,want", [(False, "#DCEBFC"), (True, "#284467")])
+@pytest.mark.parametrize("dark,want", [(False, "#E3EEFD"), (True, "#213659")])
 def test_current_file_uses_blue_tint_without_changing_menu_highlight(dark: bool, want: str) -> None:
     tokens = resolve_tokens(AppearanceState(dark=dark))
     row = resolve_row_style(tokens, RowState(current=True, focused=True))
@@ -37,8 +44,12 @@ def test_current_file_uses_blue_tint_without_changing_menu_highlight(dark: bool,
     assert row.background == want
     assert row.background != tokens.selection
     assert row.background != marked.background
-    assert both.background == row.background and both.show_mark
+    assert marked.background == tokens.marked
+    assert both.background == marked.background
+    assert both.foreground == tokens.marked_text
+    assert both.cursor_outline is not None
     assert contrast_ratio(row.foreground, row.background) >= 4.5
+    assert contrast_ratio(marked.foreground, marked.background) >= 4.5
     assert contrast_ratio(tokens.selection_text, tokens.selection) >= 4.5
 
 

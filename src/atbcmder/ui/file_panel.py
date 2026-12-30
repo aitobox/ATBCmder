@@ -8,11 +8,11 @@ import os
 import sys
 from dataclasses import dataclass
 from typing import Any
-from PySide6.QtCore import Qt, Signal, QEvent, QObject, QItemSelectionModel, QTimer, QPoint, QSize
+from PySide6.QtCore import Qt, Signal, QEvent, QObject, QItemSelectionModel, QTimer, QPoint, QRectF, QSize
 from PySide6.QtGui import (
     QCloseEvent, QKeyEvent, QKeySequence, QAction,
     QDragEnterEvent, QDragMoveEvent, QDropEvent,
-    QIcon
+    QIcon, QPainter, QPaintEvent, QShowEvent
 )
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget,
@@ -37,6 +37,14 @@ from .delegates import (
 from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
+from .panel_card_frame import (
+    PanelCardGeometry,
+    PanelCardOverlay,
+    is_high_contrast_tokens,
+    paint_panel_card_background,
+    paint_panel_card_foreground,
+)
+from .panel_footer import PanelFooterSummary
 from .icons import get_symbol_icon
 from .overflow_toolbar import OverflowController
 from ..core.theme_manager import ThemeManager
@@ -239,6 +247,25 @@ class FilePanel(QWidget):
         self.tab_widget.tabBar().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tab_widget.tabBar().customContextMenuRequested.connect(self._show_tab_bar_context_menu)
 
+        self._tab_trailing_spacer = QWidget(self.tab_widget)
+        self._tab_trailing_spacer.setFixedSize(28, 28)
+        self._tab_trailing_spacer.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self._tab_trailing_spacer.setStyleSheet("background: transparent; border: none;")
+
+        self.new_tab_button = QToolButton(self.tab_widget)
+        self.new_tab_button.setObjectName("TabBarNewTabButton")
+        self.new_tab_button.setText("+")
+        self.new_tab_button.setIcon(get_symbol_icon("plus", size=24))
+        self.new_tab_button.setIconSize(QSize(14, 14))
+        self.new_tab_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+        self.new_tab_button.setFixedSize(24, 24)
+        self.new_tab_button.setAutoRaise(True)
+        self.new_tab_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.new_tab_button.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.new_tab_button.setToolTip(tr("New Tab"))
+        self.new_tab_button.setAccessibleName(tr("New Tab"))
+        self.new_tab_button.clicked.connect(self._on_new_tab_button_clicked)
+
         self.main_stack = QStackedWidget(self)
         self.main_stack.addWidget(self.tab_widget)
         self._quick_view_active = False
@@ -269,6 +296,8 @@ class FilePanel(QWidget):
             "QLabel { padding: 2px 8px; }"
         )
         self.status_notify_label.hide()
+
+        self.footer_summary = PanelFooterSummary(self)
 
         self.status_container = QWidget(self)
         self.status_container.setObjectName("StatusContainer")
@@ -436,6 +465,10 @@ class FilePanel(QWidget):
         layout.addWidget(self.main_stack)
         layout.addWidget(self.quick_search_overlay)
         layout.addWidget(self.status_container)
+
+        self._card_overlay = PanelCardOverlay(self)
+        self._card_overlay.setGeometry(self.rect())
+        self._card_overlay.raise_()
         
         # Connections
         self.tab_widget.tabCloseRequested.connect(self.close_tab)
@@ -457,6 +490,239 @@ class FilePanel(QWidget):
         self.setFocusProxy(self.tab_widget)
         self.setMinimumWidth(120)
 
+    def _on_new_tab_button_clicked(self) -> None:
+        self.activate()
+        model = self.current_model()
+        path = (model.current_path if model is not None else "") or getattr(self.current_tab(), "initial_path", "")
+        self.add_tab(path)
+
+    def _sync_new_tab_button(self) -> None:
+        if not hasattr(self, "new_tab_button"):
+            return
+        stylish = ThemeManager.instance().get_theme() == "stylish"
+        show_btn = stylish and (not self._quick_view_active) and (not self.tab_bar.isHidden())
+        if show_btn:
+            if self.tab_widget.cornerWidget(Qt.Corner.TopRightCorner) is not self._tab_trailing_spacer:
+                self.tab_widget.setCornerWidget(self._tab_trailing_spacer, Qt.Corner.TopRightCorner)
+            self._tab_trailing_spacer.show()
+            self.new_tab_button.show()
+            self._position_new_tab_button()
+        else:
+            if self.tab_widget.cornerWidget(Qt.Corner.TopRightCorner) is self._tab_trailing_spacer:
+                self.tab_widget.setCornerWidget(None, Qt.Corner.TopRightCorner)
+            self._tab_trailing_spacer.hide()
+            self.new_tab_button.hide()
+
+    def _position_new_tab_button(self) -> None:
+        if not hasattr(self, "new_tab_button") or self.new_tab_button.isHidden():
+            return
+        tb_geom = self.tab_bar.geometry()
+        btn_w = self.new_tab_button.width()
+        btn_h = self.new_tab_button.height()
+        tw_w = self.tab_widget.width()
+        y = tb_geom.y() + (tb_geom.height() - btn_h) // 2
+        if self.layoutDirection() == Qt.LayoutDirection.RightToLeft:
+            x = max(2, tb_geom.x() - btn_w - 4)
+        else:
+            x = min(max(2, tw_w - btn_w - 2), tb_geom.x() + tb_geom.width() + 4)
+        self.new_tab_button.move(max(0, x), max(0, y))
+        self.new_tab_button.raise_()
+
+    def _on_tab_bar_geometry_changed(self) -> None:
+        self._sync_new_tab_button()
+        self._schedule_card_repaint()
+
+    def _schedule_card_repaint(self) -> None:
+        if hasattr(self, "_card_overlay") and self._card_overlay is not None:
+            stylish = ThemeManager.instance().get_theme() == "stylish"
+            self._card_overlay.setVisible(stylish)
+            if stylish:
+                self._card_overlay.setGeometry(self.rect())
+                self._card_overlay.raise_()
+                self._card_overlay.update()
+        self.update()
+
+    def _resolve_card_geometry(self) -> PanelCardGeometry | None:
+        tm = ThemeManager.instance()
+        if tm.get_theme() != "stylish":
+            return None
+        tokens = tm.tokens()
+        high_contrast = is_high_contrast_tokens(tokens)
+        active = bool(self.is_active)
+        rtl = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+        tab_pos = "bottom" if self.tab_widget.tabPosition() == QTabWidget.TabPosition.South else "top"
+        has_tabs = (not self._quick_view_active) and (not self.tab_bar.isHidden()) and self.tab_bar.count() > 0
+
+        if self.main_stack.width() > 0 and self.status_container.height() >= 0:
+            card_left = float(self.main_stack.x())
+            card_right = float(self.main_stack.x() + self.main_stack.width())
+        else:
+            card_left = 4.0
+            card_right = float(max(5, self.width() - 4))
+
+        if not has_tabs:
+            nav = getattr(self, "_navigation_row", None)
+            if nav is not None and nav.parentWidget() is self and not nav.isHidden():
+                card_top = float(nav.y())
+            else:
+                card_top = float(self.main_stack.y()) if self.main_stack.height() > 0 else 4.0
+            card_bottom = (
+                float(self.status_container.y() + self.status_container.height())
+                if self.status_container.height() > 0
+                else float(max(5, self.height() - 4))
+            )
+            card_rect = QRectF(card_left, card_top, max(0.0, card_right - card_left), max(0.0, card_bottom - card_top))
+            return PanelCardGeometry(
+                card_rect=card_rect,
+                tab_rect=None,
+                tab_position=tab_pos,
+                rtl=rtl,
+                active=active,
+                high_contrast=high_contrast,
+            )
+
+        tb_origin = self.tab_bar.mapTo(self, QPoint(0, 0))
+        vis_left = tb_origin.x()
+        vis_right = tb_origin.x() + self.tab_bar.width()
+        for child_btn in self.tab_bar.findChildren(QToolButton):
+            if child_btn.isVisible() and child_btn.arrowType() != Qt.ArrowType.NoArrow:
+                bx = tb_origin.x() + child_btn.x()
+                bw = child_btn.width()
+                if child_btn.x() >= self.tab_bar.width() // 2:
+                    vis_right = min(vis_right, bx)
+                else:
+                    vis_left = max(vis_left, bx + bw)
+
+        cur_idx = self.tab_bar.currentIndex()
+        tab_rect: QRectF | None = None
+        if tab_pos == "top":
+            card_top = float(tb_origin.y() + self.tab_bar.height())
+            card_bottom = (
+                float(self.status_container.y() + self.status_container.height())
+                if self.status_container.height() > 0
+                else float(max(card_top + 1.0, self.height() - 4.0))
+            )
+            if cur_idx >= 0:
+                tr_q = self.tab_bar.tabRect(cur_idx)
+                if tr_q.isValid() and not tr_q.isEmpty():
+                    tr_p = self.tab_bar.mapTo(self, tr_q.topLeft())
+                    tl = max(float(vis_left), float(tr_p.x()))
+                    tr_x = min(float(vis_right), float(tr_p.x() + tr_q.width()))
+                    if tr_x > tl:
+                        tab_rect = QRectF(tl, float(tr_p.y()), tr_x - tl, max(0.0, card_top - float(tr_p.y())))
+        else:
+            card_top = float(self.main_stack.y())
+            card_bottom = float(tb_origin.y())
+            if cur_idx >= 0:
+                tr_q = self.tab_bar.tabRect(cur_idx)
+                if tr_q.isValid() and not tr_q.isEmpty():
+                    tr_p = self.tab_bar.mapTo(self, tr_q.topLeft())
+                    tl = max(float(vis_left), float(tr_p.x()))
+                    tr_x = min(float(vis_right), float(tr_p.x() + tr_q.width()))
+                    tr_bottom = float(tr_p.y() + tr_q.height())
+                    if tr_x > tl:
+                        tab_rect = QRectF(tl, card_bottom, tr_x - tl, max(0.0, tr_bottom - card_bottom))
+
+        card_rect = QRectF(card_left, card_top, max(0.0, card_right - card_left), max(0.0, card_bottom - card_top))
+        return PanelCardGeometry(
+            card_rect=card_rect,
+            tab_rect=tab_rect,
+            tab_position=tab_pos,
+            rtl=rtl,
+            active=active,
+            high_contrast=high_contrast,
+        )
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        geom = self._resolve_card_geometry()
+        if geom is None:
+            super().paintEvent(event)
+            return
+        painter = QPainter(self)
+        try:
+            paint_panel_card_background(painter, QRectF(self.rect()), geom, ThemeManager.instance().tokens())
+        finally:
+            painter.end()
+
+    def _paint_card_overlay(self, overlay: QWidget) -> None:
+        geom = self._resolve_card_geometry()
+        if geom is None:
+            return
+        painter = QPainter(overlay)
+        try:
+            paint_panel_card_foreground(painter, geom, ThemeManager.instance().tokens())
+        finally:
+            painter.end()
+
+    def _is_non_idle_model_status(self, tab: FilePanelTab | None, msg: str) -> bool:
+        if not msg:
+            return False
+        model = getattr(tab, "model", None) if tab is not None else None
+        if model is not None:
+            if getattr(model, "is_loading", False):
+                return True
+            if getattr(model, "_flat_capped", False) and getattr(model, "_flat_view", False):
+                return True
+            if getattr(model, "_semantic_snapshot", None) is not None:
+                return True
+            cur_path = getattr(model, "current_path", "") or ""
+            if cur_path.startswith("search://"):
+                return True
+        scanning_prefix = safe_tr("Scanning... %d dirs, %d files", 0, 0).split("0", 1)[0].strip()
+        if (scanning_prefix and msg.startswith(scanning_prefix)) or msg.startswith("Scanning"):
+            return True
+        if "Flat view truncated" in msg:
+            return True
+        return False
+
+    def _sync_status_label_visibility(self) -> None:
+        if ThemeManager.instance().get_theme() != "stylish":
+            self.status_label.show()
+            return
+        self.status_label.setVisible(self._is_non_idle_model_status(self.current_tab(), self.status_label.text()))
+
+    def _rebuild_status_layout(self, theme: str) -> None:
+        status_layout = self.status_container.layout()
+        if not isinstance(status_layout, QHBoxLayout):
+            return
+        while status_layout.count():
+            status_layout.takeAt(0)
+        if theme == "stylish":
+            bottom_tabs = (
+                self.tab_widget.tabPosition() == QTabWidget.TabPosition.South
+                and (not self.tab_bar.isHidden())
+                and (not self._quick_view_active)
+            )
+            self.status_container.setProperty("bottomTabs", bottom_tabs)
+            self.status_container.style().unpolish(self.status_container)
+            self.status_container.style().polish(self.status_container)
+            status_layout.setContentsMargins(10, 6, 10, 6)
+            status_layout.setSpacing(6)
+            status_layout.addWidget(self.storage_meter)
+            status_layout.addWidget(self.loading_bar)
+            status_layout.addWidget(self.bg_ops_container)
+            status_layout.addWidget(self.status_label)
+            status_layout.addStretch(1)
+            status_layout.addWidget(self.mask_status_label)
+            status_layout.addWidget(self.quick_status_label)
+            status_layout.addWidget(self.status_notify_label)
+            status_layout.addWidget(self.footer_summary)
+            self.footer_summary.show()
+            self.footer_summary.set_model(self.current_model())
+            self._sync_status_label_visibility()
+        else:
+            self.status_container.setProperty("bottomTabs", False)
+            self.status_container.style().unpolish(self.status_container)
+            self.status_container.style().polish(self.status_container)
+            status_layout.setContentsMargins(0, 0, 0, 0)
+            status_layout.setSpacing(0)
+            status_layout.addWidget(self.status_label, 1)
+            status_layout.addWidget(self.mask_status_label)
+            status_layout.addWidget(self.quick_status_label)
+            status_layout.addWidget(self.status_notify_label)
+            self.footer_summary.hide()
+            self.status_label.show()
+
     def _apply_header_layout(self, theme: str) -> None:
         """Move existing controls between hosts without touching file models."""
         if not hasattr(self, "_navigation_row"):
@@ -464,31 +730,41 @@ class FilePanel(QWidget):
             self._navigation_row.setObjectName("PanelNavigationRow")
             self._navigation_row.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             nav = QHBoxLayout(self._navigation_row)
-            nav.setContentsMargins(*insets("none", "xxs"))
+            nav.setContentsMargins(6, 3, 6, 3)
             nav.setSpacing(space("xxs"))
             self._nav_overflow = OverflowController(self._navigation_row)
             self._header_theme = None
         buttons = (self.btn_edit_path, self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal)
+        self.tab_widget.setCornerWidget(None, Qt.Corner.TopLeftCorner)
         if theme == "stylish":
+            self.layout().setContentsMargins(4, 4, 4, 4)
+            self.layout().setSpacing(0)
             self.tab_bar.setElideMode(Qt.TextElideMode.ElideRight)
             self.drive_container.hide()
+            self.drive_layout.removeWidget(self.drive_combo)
             self.layout().removeWidget(self.breadcrumb_bar)
-            self._navigation_row.layout().insertWidget(0, self.breadcrumb_bar, 1)
+            nav_layout = self._navigation_row.layout()
+            nav_layout.setContentsMargins(6, 3, 6, 3)
+            nav_layout.insertWidget(0, self.drive_combo, 0)
+            nav_layout.insertWidget(1, self.breadcrumb_bar, 1)
             for button in buttons:
-                self._navigation_row.layout().addWidget(button)
+                nav_layout.addWidget(button)
                 # The drive bar's controller may have collapsed it; the new host decides.
                 button.show()
-            self.status_container.layout().addWidget(self.storage_meter)
-            self.status_container.layout().addWidget(self.loading_bar)
-            self.status_container.layout().addWidget(self.bg_ops_container)
+            self._rebuild_status_layout(theme)
             if self.current_tab():
                 self._attach_navigation_row(self.current_tab())
+            self.drive_combo.show()
             self._navigation_row.show()
         else:
+            self.layout().setContentsMargins(*insets("xxs"))
+            self.layout().setSpacing(space("xxs"))
             self.tab_bar.setElideMode(Qt.TextElideMode.ElideNone)
-            self.tab_widget.setCornerWidget(None, Qt.Corner.TopLeftCorner)
+            self._navigation_row.layout().removeWidget(self.drive_combo)
+            self._navigation_row.layout().removeWidget(self.breadcrumb_bar)
             self._navigation_row.setParent(self)
             self._navigation_row.hide()
+            self._rebuild_status_layout(theme)
             self.layout().insertWidget(2, self.breadcrumb_bar)
             self.drive_layout.insertWidget(0, self.drive_combo)
             self.drive_combo.setMinimumWidth(150)
@@ -506,38 +782,54 @@ class FilePanel(QWidget):
         self._update_header_compactness()
         self._drive_overflow.refresh()
         self._nav_overflow.refresh()
+        self._sync_new_tab_button()
         self.retranslate_ui()
+        self._schedule_card_repaint()
 
     def _attach_navigation_row(self, tab: FilePanelTab) -> None:
         if ThemeManager.instance().get_theme() != "stylish" or not hasattr(self, "_navigation_row"):
             return
+        self.tab_widget.setCornerWidget(None, Qt.Corner.TopLeftCorner)
+        nav_layout = self._navigation_row.layout()
+        if nav_layout.indexOf(self.drive_combo) != 0:
+            nav_layout.insertWidget(0, self.drive_combo, 0)
+        if nav_layout.indexOf(self.breadcrumb_bar) != 1:
+            nav_layout.insertWidget(1, self.breadcrumb_bar, 1)
         if self._quick_view_active or self.tab_bar.isHidden():
-            self._navigation_row.setParent(self)
-            self.layout().insertWidget(0, self._navigation_row)
-            self.tab_widget.setCornerWidget(None, Qt.Corner.TopLeftCorner)
-            self._navigation_row.layout().insertWidget(0, self.drive_combo)
+            if self._navigation_row.parentWidget() is not self:
+                self._navigation_row.setParent(self)
+                self.layout().insertWidget(0, self._navigation_row)
         else:
-            self.tab_widget.setCornerWidget(self.drive_combo, Qt.Corner.TopLeftCorner)
             if self._navigation_row.parentWidget() is not tab:
+                self.layout().removeWidget(self._navigation_row)
                 tab.layout().insertWidget(0, self._navigation_row, 0)
                 tab.layout().setStretch(tab.layout().indexOf(tab.splitter), 1)
         self.drive_combo.show()
         self._navigation_row.show()
         self.breadcrumb_bar.show()
+        self._sync_new_tab_button()
+        self._schedule_card_repaint()
 
     def _update_header_compactness(self) -> None:
-        """Size the drive combo and storage meter; button overflow is the controllers' job."""
+        """Size the drive combo, footer summary, and storage meter across breakpoints."""
         if not hasattr(self, "_nav_overflow") or ThemeManager.instance().get_theme() != "stylish":
             self._header_compact = None
+            if hasattr(self.storage_meter, "set_compact"):
+                self.storage_meter.set_compact(False)
+            if hasattr(self.storage_meter, "set_show_bar"):
+                self.storage_meter.set_show_bar(True)
             return
-        compact = self.width() < 560
-        if getattr(self, "_header_compact", None) == compact:
-            return
-        self._header_compact = compact
-        self.drive_combo.setMinimumWidth(80 if compact else 100)
-        self.drive_combo.setMaximumWidth(120 if compact else DriveComboBox.MAX_WIDTH)
-        if hasattr(self.storage_meter, "set_compact"):
-            self.storage_meter.set_compact(compact)
+        w = self.width()
+        compact = w < 560
+        if getattr(self, "_header_compact", None) != compact:
+            self._header_compact = compact
+            self.drive_combo.setMinimumWidth(52 if compact else 68)
+            self.drive_combo.setMaximumWidth(96 if compact else 150)
+            self.drive_combo.updateGeometry()
+        if hasattr(self, "footer_summary"):
+            self.footer_summary.set_panel_width(w)
+        if hasattr(self.storage_meter, "set_show_bar"):
+            self.storage_meter.set_show_bar(w >= 360)
 
     def _header_anchor(self, button: QWidget) -> QWidget:
         """Widget a header popup opens below: *button*, else the chevron it collapsed into."""
@@ -552,9 +844,25 @@ class FilePanel(QWidget):
                 return widget
         return self
 
+    def showEvent(self, event: QShowEvent) -> None:
+        super().showEvent(event)
+        self._update_header_compactness()
+        self._sync_new_tab_button()
+        self._schedule_card_repaint()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.LayoutDirectionChange:
+            if hasattr(self, "tab_bar") and self.tab_bar is not None:
+                self._refresh_tab_bar_layout()
+            self._position_new_tab_button()
+            self._schedule_card_repaint()
+
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
         self._update_header_compactness()
+        self._position_new_tab_button()
+        self._schedule_card_repaint()
 
     def closeEvent(self, event: QCloseEvent) -> None:
         # The panel owns the lazily created Quick View container, so release its
@@ -586,6 +894,12 @@ class FilePanel(QWidget):
         self.btn_history.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right")))
         self.btn_equal.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Equal to Opposite Panel Path.\n\nShortcut: Ctrl+=")))
         self.loading_bar.setToolTip(tr("Loading directory contents..."))
+        if hasattr(self, "new_tab_button"):
+            new_tab_label = tr("New Tab")
+            self.new_tab_button.setToolTip(new_tab_label)
+            self.new_tab_button.setAccessibleName(new_tab_label)
+        if hasattr(self, "footer_summary"):
+            self.footer_summary.retranslate_ui()
         self.drive_combo.setAccessibleDescription(self.storage_meter.description() if hasattr(self.storage_meter, "description") else self.storage_meter.text())
         self.tab_bar._adjust_close_buttons()
         self.quick_search_overlay.retranslate_ui()
@@ -624,6 +938,7 @@ class FilePanel(QWidget):
             self.status_container.style().unpolish(self.status_container)
             self.status_container.style().polish(self.status_container)
             self.status_container.update()
+        self._schedule_card_repaint()
 
     def _refresh_tab_bar_layout(self) -> None:
         """Re-measure tabs after an active-panel re-polish (#449).
@@ -1462,6 +1777,13 @@ class FilePanel(QWidget):
             self.tab_widget.tabBar().setVisible(len(self.tabs) > 1)
         else:
             self.tab_widget.tabBar().setVisible(True)
+        if ThemeManager.instance().get_theme() == "stylish" and hasattr(self, "_navigation_row"):
+            cur = self.current_tab()
+            if cur is not None:
+                self._attach_navigation_row(cur)
+            self._rebuild_status_layout("stylish")
+        self._sync_new_tab_button()
+        self._schedule_card_repaint()
 
     def apply_tab_settings(self) -> None:
         """Apply all tab-related settings from Config (position, visibility, titles)."""
@@ -1726,6 +2048,7 @@ class FilePanel(QWidget):
     def _on_tab_status_changed(self, tab: FilePanelTab, msg: str) -> None:
         if tab == self.current_tab():
             self.status_label.setText(msg)
+            self._sync_status_label_visibility()
 
     def _on_tab_load_error(self, tab: FilePanelTab, msg: str) -> None:
         if tab == self.current_tab():
@@ -1887,11 +2210,14 @@ class FilePanel(QWidget):
         if tab:
             tab.reset_to_base()  # DC nbPageChanged: tlsPathResets returns to LockPath
             self._attach_navigation_row(tab)
+            if hasattr(self, "footer_summary"):
+                self.footer_summary.set_model(tab.model)
             self.path_edit.setText(tab.model.current_path)
             self.breadcrumb_bar.set_path(tab.model.current_path)
             self.path_changed.emit(tab.model.current_path)
             self._update_drive_info(tab.model.current_path)
             tab.model._emit_selection_changed()
+            self._sync_status_label_visibility()
             self.update_mask_status()
             if self.quick_search_overlay.mode == "filter":
                 tab.model.set_filter(
@@ -1907,12 +2233,14 @@ class FilePanel(QWidget):
             if hasattr(window, "active_panel") and window.active_panel == self:
                 if view:
                     view.setFocus()
+        self._schedule_card_repaint()
 
     def _on_tab_moved(self, from_idx: int, to_idx: int) -> None:
         """Keep self.tabs in sync when tabs are reordered in QTabBar."""
         if 0 <= from_idx < len(self.tabs) and 0 <= to_idx < len(self.tabs):
             tab = self.tabs.pop(from_idx)
             self.tabs.insert(to_idx, tab)
+        self._schedule_card_repaint()
             
     def _on_tab_path_changed(self, path: str) -> None:
         sender = self.sender()
@@ -1953,6 +2281,8 @@ class FilePanel(QWidget):
             self.storage_meter.show()
 
         # Refresh drive bar icons for theme color compatibility
+        if hasattr(self, "new_tab_button"):
+            self.new_tab_button.setIcon(get_symbol_icon("plus", size=24))
         if hasattr(self, "btn_edit_path"):
             self.btn_edit_path.setIcon(get_symbol_icon("edit_path", size=32))
         if hasattr(self, "btn_up"):
@@ -2391,7 +2721,10 @@ class FilePanel(QWidget):
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         if watched is self.tab_widget:
             etype = event.type()
-            if etype == QEvent.Type.MouseButtonDblClick and event.button() == Qt.MouseButton.LeftButton:
+            if etype in (QEvent.Type.Resize, QEvent.Type.LayoutRequest):
+                self._position_new_tab_button()
+                self._schedule_card_repaint()
+            elif etype == QEvent.Type.MouseButtonDblClick and event.button() == Qt.MouseButton.LeftButton:
                 pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
                 tb_geom = self.tab_bar.geometry()
                 if tb_geom.top() <= pos.y() <= tb_geom.bottom() + 4:

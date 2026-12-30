@@ -31,7 +31,11 @@ def test_compact_panel_header_long_path_rtl_and_large_font(qapp, qtbot, tmp_path
         assert panel.breadcrumb_bar.current_path == str(path)
         assert panel.btn_up.width() >= 28
         assert panel._navigation_row.parentWidget() is panel.current_tab()
-        assert panel.drive_combo.parentWidget() is panel.tab_widget
+        assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+        assert panel.drive_combo.parentWidget() is panel._navigation_row
+        assert panel._navigation_row.layout().indexOf(panel.drive_combo) == 0
+        assert panel.new_tab_button.objectName() == "TabBarNewTabButton"
+        assert panel.new_tab_button.isVisible()
         overflow = panel._nav_overflow
         overflow.update()
         hidden = [item.widget for item in overflow.hidden_items()]
@@ -89,7 +93,8 @@ def test_header_keeps_uri_and_tab_position_semantics(qtbot, tmp_path):
         for path in ("/", "vfs:///tmp/archive.zip/folder", "vfs://connection/目录"):
             panel.breadcrumb_bar.set_path(path)
             assert panel.breadcrumb_bar.current_path == path
-        assert panel.drive_combo.parentWidget() is panel.tab_widget
+        assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+        assert panel.drive_combo.parentWidget() is panel._navigation_row
 
 
 def test_large_breadcrumb_buttons_fit_vertical_bounds(qapp, qtbot, tmp_path):

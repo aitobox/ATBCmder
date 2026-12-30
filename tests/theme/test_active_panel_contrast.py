@@ -11,16 +11,20 @@ from atbcmder.ui.delegates import MacFileItemDelegate
 from atbcmder.ui.file_row_style import RowState, resolve_row_style
 
 
-@pytest.mark.parametrize(("dark", "grey"), [(False, "#E3E3E6"), (True, "#3A3A3E")])
-def test_inactive_cursor_row_is_neutral_grey(dark, grey):
+@pytest.mark.parametrize(
+    ("dark", "grey", "border"),
+    [(False, "#EEF2F7", "#C3CDD9"), (True, "#222634", "#3B4358")],
+)
+def test_inactive_cursor_row_is_neutral_grey(dark, grey, border):
     tokens = resolve_tokens(AppearanceState(dark=dark))
     style = resolve_row_style(tokens, RowState(current=True, focused=False))
     assert style.background == grey
-    assert style.outline is None
+    assert style.outline == border
+    assert style.outline_width == 1
     assert contrast_ratio(style.foreground, style.background) >= 4.5
 
 
-@pytest.mark.parametrize(("dark", "blue"), [(False, "#DCEBFC"), (True, "#284467")])
+@pytest.mark.parametrize(("dark", "blue"), [(False, "#E3EEFD"), (True, "#213659")])
 def test_active_cursor_row_keeps_blue_with_outline(dark, blue):
     tokens = resolve_tokens(AppearanceState(dark=dark))
     style = resolve_row_style(tokens, RowState(current=True, focused=True))
@@ -37,7 +41,8 @@ def test_active_cursor_row_keeps_blue_with_outline(dark, blue):
 def test_inactive_row_token_does_not_change_other_inactive_surfaces():
     tokens = resolve_tokens(AppearanceState())
     assert tokens.inactive == "#E7EDF5"
-    assert tokens.file_inactive == "#E3E3E6"
+    assert tokens.file_inactive == "#EEF2F7"
+    assert tokens.inactive != tokens.file_inactive
 
 
 def test_outline_does_not_shift_row_text(qtbot):
@@ -77,22 +82,45 @@ def test_classic_active_tab_text_meets_contrast():
 
 
 def test_stylish_active_tab_paints_accent_line(qtbot, tmp_path):
+    """Active Stylish panel outlines the fused active tab + card in active_panel_border."""
+    from PySide6.QtGui import QColor
+    from PySide6.QtWidgets import QApplication
     from atbcmder.ui.file_panel import FilePanel
+
     tm = ThemeManager.instance()
-    tm.apply("stylish")
+    tm.apply("stylish", "light")
     panel = FilePanel(str(tmp_path))
     qtbot.addWidget(panel)
     panel.resize(600, 400)
     panel.show()
-    accent = tm.tokens().accent
+    QApplication.processEvents()
+    tokens = tm.tokens()
+    active_col = QColor(tokens.active_panel_border)
+    surface_col = QColor(tokens.surface)
 
-    def accent_under_tab(active: bool) -> bool:
+    def _close_color(a: QColor, b: QColor, tol: int = 28) -> bool:
+        return (
+            abs(a.red() - b.red()) <= tol
+            and abs(a.green() - b.green()) <= tol
+            and abs(a.blue() - b.blue()) <= tol
+        )
+
+    def has_active_border(active: bool) -> bool:
         panel.set_active_appearance(active)
-        bar = panel.tab_bar
-        image = bar.grab().toImage()
-        rect = bar.tabRect(bar.currentIndex())
-        y = rect.bottom() - 1
-        return any(image.pixelColor(x, y).name().upper() == accent for x in range(rect.left() + 6, rect.right() - 6))
+        QApplication.processEvents()
+        geom = panel._resolve_card_geometry()
+        assert geom is not None and geom.tab_rect is not None
+        image = panel.grab().toImage()
+        dpr = image.devicePixelRatio()
+        mid_tab_x = int(round((geom.tab_rect.left() + geom.tab_rect.right()) / 2.0 * dpr))
+        top_y = int(round(geom.tab_rect.top() * dpr))
+        # Also verify zero horizontal border seam at the tab-to-card join line
+        join_y = int(round(geom.card_rect.top() * dpr))
+        assert _close_color(image.pixelColor(mid_tab_x, join_y), surface_col, tol=8)
+        return any(
+            _close_color(image.pixelColor(mid_tab_x, y), active_col)
+            for y in range(max(0, top_y), min(image.height(), top_y + int(4 * dpr) + 2))
+        )
 
-    assert accent_under_tab(True)
-    assert not accent_under_tab(False)
+    assert has_active_border(True)
+    assert not has_active_border(False)

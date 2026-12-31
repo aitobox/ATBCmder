@@ -42,12 +42,26 @@ class _VFSSessionCache:
             return f"{scheme}://{user_part}{host}:{port}/{share}"
         return f"{scheme}://{user_part}{host}:{port}"
 
-    def register_temp_password(self, uri: str, password: str) -> None:
+    @staticmethod
+    def _account_of(key: str) -> str:
+        """Return the part of a cache *key* that names the account: an SMB key ends in the share."""
+        return key.rpartition("/")[0] if key.startswith("smb://") else key
+
+    def register_temp_password(self, uri: str, password: str, *, only_replace: bool = False) -> None:
+        """Use *password* for *uri* until the app quits, instead of any older one for that account.
+
+        With *only_replace*, do nothing if this session knows no password for the account:
+        one that was just saved need not be kept in memory as well.
+        """
         url_obj = parse_vfs_url(uri)
         if url_obj:
             key = self._get_key(url_obj)
+            account = self._account_of(key)
             with self._lock:
-                self._temp_passwords[key] = password
+                # An open session counts too: its driver holds the password it logged in with.
+                known = {k for k in (*self._temp_passwords, *self._sessions) if self._account_of(k) == account}
+                if known or not only_replace:
+                    self._temp_passwords.update(dict.fromkeys(known | {key}, password))
 
     def register_temp_private_key(self, uri: str, private_key: str) -> None:
         url_obj = parse_vfs_url(uri)

@@ -27,6 +27,7 @@ from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_threa
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
+from ..vfs.vfs_manager import _credentials_match
 from ..vfs.cloud_auth import CloudAuthManager
 
 logger = logging.getLogger(__name__)
@@ -649,12 +650,26 @@ class ConnectionManagerDialog(QDialog):
                 return False
         return True
 
+    def _password_is_new(self, cfg: ConnectionConfig) -> bool:
+        """True if the user typed the password of *cfg*, or saves a known one for another account.
+
+        Otherwise the form only shows what was saved before, and a password typed for this
+        account since then is newer.
+        """
+        if not cfg.password:
+            return False
+        saved = self._cm.get_connection(self._current_label or "")
+        return self._edit.pass_edit.isModified() or saved is None or not _credentials_match(
+            saved.scheme, saved.host, saved.user, saved.port, cfg.scheme, cfg.host, cfg.user, cfg.port,
+        )
+
     def _save_current_config(self, show_message: bool = False) -> bool:
         cfg = self._edit.build()
         if not self._validate_config(cfg):
             return False
         if cfg.password:
             self._edit._working_passwords[cfg.label] = cfg.password
+        password_is_new = self._password_is_new(cfg)
         cred_error: Optional[CredentialStoreError] = None
         if self._is_new:
             if self._cm.get_connection(cfg.label) is not None:
@@ -689,6 +704,9 @@ class ConnectionManagerDialog(QDialog):
                 cred_error = e
             self._current_label = cfg.label
         self._populate_list(select_label=self._current_label)
+        if password_is_new and cred_error is None:
+            from ..vfs.session_cache import VFSSessionCache
+            VFSSessionCache.register_temp_password(cfg.uri, cfg.password, only_replace=True)
         if cred_error is not None:
             self._warn_credential_error(cred_error)
         elif show_message:
@@ -781,8 +799,8 @@ class ConnectionManagerDialog(QDialog):
         if not self._save_current_config(show_message=False):
             return
         from ..vfs.session_cache import VFSSessionCache
-        # Register temp password if not saving
-        if not cfg.save_password and cfg.password:
+        # Also if it was saved: a password typed earlier in this session would win over the keychain
+        if cfg.password:
             VFSSessionCache.register_temp_password(cfg.uri, cfg.password)
         if cfg.private_key:
             VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key)

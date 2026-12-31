@@ -1160,6 +1160,9 @@ class NetworkConnectionDialog(QDialog):
         except CredentialStoreError as e:
             QMessageBox.warning(self, tr("Keychain Error"), str(e))
             return
+        if cfg.password:
+            from ..vfs.session_cache import VFSSessionCache
+            VFSSessionCache.register_temp_password(cfg.uri, cfg.password, only_replace=True)
         notify_in_window(self, safe_tr("Connection '%s' saved.", cfg.label))
 
     def do_connect(self):

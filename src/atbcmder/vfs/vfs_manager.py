@@ -1263,13 +1263,15 @@ def _resolve_private_key(scheme: str, host: str, user: str, port: int | None) ->
         from atbcmder.vfs.connection_manager import ConnectionManager
 
         # 1. Look in VFSSessionCache temp private keys (via public accessor)
-        for key, pkey in VFSSessionCache.iter_temp_private_key_items():
-            if pkey and matches(key):
+        temp_keys = [pkey for key, pkey in VFSSessionCache.iter_temp_private_key_items() if matches(key)]
+        for pkey in temp_keys:
+            if pkey:
                 return pkey
 
-        # 2. Look in VFSSessionCache active connected drivers (via public accessor)
+        # 2. Look in VFSSessionCache active connected drivers (via public accessor),
+        # unless an empty temp key says that theirs was removed
         for key, driver in VFSSessionCache.iter_session_items():
-            if matches(key):
+            if not temp_keys and matches(key):
                 pkey = getattr(driver, "_private_key", "") or ""
                 if pkey:
                     return pkey

@@ -63,12 +63,18 @@ class _VFSSessionCache:
                 if known or not only_replace:
                     self._temp_passwords.update(dict.fromkeys(known | {key}, password))
 
-    def register_temp_private_key(self, uri: str, private_key: str) -> None:
+    def register_temp_private_key(self, uri: str, private_key: str, *, only_replace: bool = False) -> None:
+        """Use *private_key* for *uri* until the app quits.
+
+        An empty one drops the key used so far, also that of an open session, so only
+        saved connections count. *only_replace* works as in :meth:`register_temp_password`.
+        """
         url_obj = parse_vfs_url(uri)
         if url_obj:
             key = self._get_key(url_obj)
             with self._lock:
-                self._temp_private_keys[key] = private_key
+                if not only_replace or key in self._temp_private_keys or key in self._sessions:
+                    self._temp_private_keys[key] = private_key
 
     def register_temp_client_credentials(self, uri: str, client_id: str, client_secret: str) -> None:
         url_obj = parse_vfs_url(uri)
@@ -198,18 +204,22 @@ class _VFSSessionCache:
                     )
                 if not is_match:
                     continue
-                if scheme == "smb" and _smb_share(conn.remote_path) == _smb_share(url_obj.path):
+                if (scheme == "smb" and share_conn is None
+                        and _smb_share(conn.remote_path) == _smb_share(url_obj.path)):
                     share_conn = conn
                 if matched_conn is None:
                     matched_conn = conn
-                    if not url_obj.password:
-                        pwd = cm.get_password(conn.label)  # reads from keyring
-                        if pwd:
-                            url_obj.password = pwd
-                    if not url_obj.private_key and getattr(conn, "private_key", ""):
-                        url_obj.private_key = conn.private_key
-                # A server can have several saved SMB shares: keep looking for this one.
-                if scheme != "smb" or share_conn is not None:
+                conn_key = getattr(conn, "private_key", "")
+                if not url_obj.private_key and conn_key:
+                    url_obj.private_key = conn_key
+                # The password saved with another key can be its passphrase: do not send that.
+                if not url_obj.password and (conn is matched_conn or conn_key in ("", url_obj.private_key)):
+                    pwd = cm.get_password(conn.label)  # reads from keyring
+                    if pwd:
+                        url_obj.password = pwd
+                # An account can have several saved connections: keep looking for this SMB share,
+                # and for a password or key that the first one does not store.
+                if scheme in ("gdrive", "dropbox"):
                     break
         except Exception:
             logger.warning("Could not look up saved connection credentials", exc_info=True)

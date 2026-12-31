@@ -27,13 +27,13 @@ from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_threa
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
-from ..vfs.vfs_manager import _credentials_match
 from ..vfs.cloud_auth import CloudAuthManager
 
 logger = logging.getLogger(__name__)
 from .network_connection_dialog import (
     NetworkConnectionForm,
     _SCHEME_DEFAULTS,  # noqa: F401 - re-exported for tests
+    use_saved_credentials,
 )
 from atbcmder.core.theme_metrics import insets, space
 from .dialog_chrome import make_hairline_divider
@@ -596,7 +596,7 @@ class ConnectionManagerDialog(QDialog):
         import dataclasses
         dup = dataclasses.replace(conn, label=label)
         try:
-            self._cm.add_connection(dup)
+            self._cm.add_connection(dup, password_is_new=False)
         except CredentialStoreError as e:
             self._warn_credential_error(e)
         self._populate_list(select_label=label)
@@ -650,26 +650,18 @@ class ConnectionManagerDialog(QDialog):
                 return False
         return True
 
-    def _password_is_new(self, cfg: ConnectionConfig) -> bool:
-        """True if the user typed the password of *cfg*, or saves a known one for another account.
-
-        Otherwise the form only shows what was saved before, and a password typed for this
-        account since then is newer.
-        """
-        if not cfg.password:
-            return False
-        saved = self._cm.get_connection(self._current_label or "")
-        return self._edit.pass_edit.isModified() or saved is None or not _credentials_match(
-            saved.scheme, saved.host, saved.user, saved.port, cfg.scheme, cfg.host, cfg.user, cfg.port,
-        )
-
     def _save_current_config(self, show_message: bool = False) -> bool:
         cfg = self._edit.build()
         if not self._validate_config(cfg):
             return False
         if cfg.password:
             self._edit._working_passwords[cfg.label] = cfg.password
-        password_is_new = self._password_is_new(cfg)
+        previous = self._cm.get_connection(self._current_label or "")
+        # Otherwise the form only shows what was stored before
+        password_is_new = (
+            self._edit.pass_edit.isModified()
+            or cfg.password != self._cm.get_password(self._current_label or "")
+        )
         cred_error: Optional[CredentialStoreError] = None
         if self._is_new:
             if self._cm.get_connection(cfg.label) is not None:
@@ -679,7 +671,7 @@ class ConnectionManagerDialog(QDialog):
                 )
                 return False
             try:
-                self._cm.add_connection(cfg)
+                self._cm.add_connection(cfg, password_is_new=password_is_new)
             except CredentialStoreError as e:
                 cred_error = e
             self._is_new = False
@@ -699,14 +691,12 @@ class ConnectionManagerDialog(QDialog):
                 if old_label in self._edit._working_passwords:
                     self._edit._working_passwords[cfg.label] = self._edit._working_passwords.pop(old_label)
             try:
-                self._cm.update_connection(old_label or cfg.label, cfg)
+                self._cm.update_connection(old_label or cfg.label, cfg, password_is_new=password_is_new)
             except CredentialStoreError as e:
                 cred_error = e
             self._current_label = cfg.label
         self._populate_list(select_label=self._current_label)
-        if password_is_new and cred_error is None:
-            from ..vfs.session_cache import VFSSessionCache
-            VFSSessionCache.register_temp_password(cfg.uri, cfg.password, only_replace=True)
+        use_saved_credentials(cfg, previous, password_is_new=password_is_new)
         if cred_error is not None:
             self._warn_credential_error(cred_error)
         elif show_message:

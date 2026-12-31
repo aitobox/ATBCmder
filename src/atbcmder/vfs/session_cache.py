@@ -3,11 +3,16 @@ from __future__ import annotations
 
 import logging
 import threading
-from typing import Any, Optional
+from collections import Counter
+from collections.abc import Iterable
+from typing import TYPE_CHECKING, Any, Optional
 from urllib.parse import quote, unquote
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, parse_vfs_url
 from atbcmder.vfs.registry import create_driver
+
+if TYPE_CHECKING:
+    from atbcmder.vfs.connection_manager import ConnectionConfig
 
 logger = logging.getLogger(__name__)
 
@@ -31,11 +36,27 @@ _DRIVER_ARGUMENTS = {
 }
 # SMB and SFTP only use their timeout while connecting, so an open session need not be replaced.
 _CONNECT_ONLY_SCHEMES = ("smb", "sftp")
+_LIVE_SCHEMES = tuple(scheme for scheme in _PROTOCOL_OPTIONS if scheme not in _CONNECT_ONLY_SCHEMES)
 
 
 def _smb_share(path: str) -> str:
     """Return the share name in an SMB *path*, ready to compare (SMB ignores case)."""
     return unquote(path.strip("/").split("/", 1)[0]).lower()
+
+
+def _serves(conn: ConnectionConfig, url_obj: VFSURL, user: str) -> bool:
+    """Whether *conn*, with this user name, is a saved connection for exactly the server of *url_obj*."""
+    from atbcmder.vfs.vfs_manager import _credentials_match
+    return _credentials_match(
+        conn.scheme, conn.host, user, conn.port, url_obj.scheme, url_obj.host, url_obj.user, url_obj.port,
+    )
+
+
+def _with_defaults(options: dict[str, Any]) -> dict[str, Any]:
+    """Return all advanced options, taking those missing in *options* from a new saved connection."""
+    from atbcmder.vfs.connection_manager import ConnectionConfig
+    defaults = ConnectionConfig()
+    return {name: options.get(name, getattr(defaults, name)) for name in _DRIVER_ARGUMENTS}
 
 
 class _VFSSessionCache:
@@ -45,6 +66,15 @@ class _VFSSessionCache:
         self._temp_private_keys: dict[str, str] = {}
         self._temp_client_credentials: dict[str, tuple[str, str]] = {}
         self._temp_options: dict[str, dict[str, Any]] = {}
+        # Labels of the saved connections the user opened per key, the last one at the end.
+        self._opened: dict[str, list[str]] = {}
+        # The options that the open connections of both session caches were opened with, per key.
+        self._options_in_use: dict[str, list[dict[str, Any]]] = {}
+        # Whether the certificate passed the check since the user connected; no entry if not tried.
+        self._certificate_ok: dict[str, bool] = {}
+        # Counts option changes per key: get_or_connect() must not cache a connection it began
+        # opening before one.
+        self._option_changes: Counter[str] = Counter()
         self.last_error: str = ""
         self._lock = threading.Lock()
 
@@ -116,8 +146,8 @@ class _VFSSessionCache:
         """Use these advanced options for the server of *uri* until its session ends.
 
         They replace all advanced options of a saved connection for that server; the saved
-        connection itself is not changed. :meth:`disconnect` and :meth:`forget_temp_options`
-        end their use, a reconnect after a dropped connection does not.
+        connection itself is not changed. :meth:`disconnect` and :meth:`open_saved` end their
+        use, a reconnect after a dropped connection does not.
 
         If they differ from the current ones, the next operation opens a new connection.
         The old connection is left to whoever still uses it, such as a running copy.
@@ -129,39 +159,149 @@ class _VFSSessionCache:
                        "encoding": encoding, "verify_ssl": verify_ssl}
             self._set_temp_options(uri, {name: options[name] for name in used})
 
-    def forget_temp_options(self, uri: str) -> None:
-        """Go back to the saved (or default) options, as when a saved connection is opened."""
-        self._set_temp_options(uri, None)
+    def open_saved(self, uri: str, label: str) -> None:
+        """Use the options of the saved connection *label*, which the user is opening with *uri*.
 
-    def move_temp_options(self, uri: str, new_uri: str) -> None:
+        They end those of Quick Connect. If they differ from the current ones, the next operation
+        opens a new connection, as in :meth:`register_temp_options`.
+        """
+        url_obj = parse_vfs_url(uri)
+        if not url_obj:
+            return
+        from atbcmder.vfs.connection_manager import ConnectionManager
+        checked = [c.label for c in ConnectionManager().list_connections()
+                   if c.verify_ssl and _serves(c, url_obj, c.user)]
+        key = self._get_key(url_obj)
+        with self._lock:
+            self._temp_options.pop(key, None)
+            opened = self._opened.setdefault(key, [])
+            if self._certificate_ok.get(key) is False:
+                # Those opened before could not connect, so they have no say in saved_options().
+                opened.clear()
+                del self._certificate_ok[key]
+            elif key in self._certificate_ok and not opened:
+                # A restored tab is connected. It may be from any of these, so keep its checks on.
+                opened.extend(checked)
+            if label in opened:
+                opened.remove(label)
+            opened.append(label)
+        self._apply_options(uri)
+
+    def move_options(self, uri: str, new_uri: str) -> None:
         """Move the options to *new_uri*: the same server with the user name entered later."""
-        options = self.get_temp_options(self.session_key(uri))
+        key = self.session_key(uri)
+        with self._lock:
+            options = self._temp_options.pop(key, None)
+            opened = self._opened.pop(key, [])
+        self._apply_options(uri)
         if options is not None:
-            self.forget_temp_options(uri)
             self._set_temp_options(new_uri, options)
+        elif opened:
+            self.open_saved(new_uri, opened[-1])
+
+    def saved_connection_changed(self, conn: ConnectionConfig, old_label: str = "") -> bool:
+        """Use the options of *conn*, which was just saved, for sessions that are already open.
+
+        *old_label* is its label from before. Returns whether the server of *conn* itself had an
+        open connection that is no longer reused.
+        """
+        own_key = self.session_key(conn.uri)
+        with self._lock:
+            for labels in self._opened.values():
+                if old_label in labels:
+                    labels[labels.index(old_label)] = conn.label
+            keys = [key for key, labels in self._opened.items() if conn.label in labels and key != own_key]
+        for key in keys:  # it has no user name, and one was entered in the prompt
+            url_obj = parse_vfs_url(f"vfs://{key}")
+            if url_obj and _serves(conn, url_obj, conn.user or url_obj.user):
+                self._apply_options(f"vfs://{key}")
+        return self._apply_options(conn.uri)
+
+    def saved_options(self, url_obj: VFSURL, connections: Iterable[ConnectionConfig]) -> dict[str, Any]:
+        """Return the advanced options that *connections* have for a server, or {} if it is not saved.
+
+        Several can be saved for the same server and user. The one the user opened last is used.
+        If only the address is known, as in a restored tab, it is the first one, for SMB
+        preferably the first one for that share.
+
+        They all share one session. So the certificate is checked if any of those the user opened
+        wants that, or any at all if only the address is known. That does not get in the way of
+        the others: the check has passed, or else open_saved() no longer counts that connection.
+        """
+        connections = list(connections)
+        saved = [c for c in connections if _serves(c, url_obj, c.user)]
+        if url_obj.scheme.lower() == "smb":
+            saved.sort(key=lambda c: _smb_share(c.remote_path) != _smb_share(url_obj.path))
+        # One saved without a user name serves the name that was entered for it in the prompt.
+        by_label = {c.label: c for c in connections if _serves(c, url_obj, c.user or url_obj.user)}
+        with self._lock:
+            opened = [by_label[label] for label in self._opened.get(self._get_key(url_obj), ()) if label in by_label]
+        used = opened[::-1] or saved
+        if not used:
+            return {}
+        options = {name: getattr(used[0], name) for name in _DRIVER_ARGUMENTS if hasattr(used[0], name)}
+        return {**options, "verify_ssl": any(getattr(c, "verify_ssl", True) for c in used)}
 
     def get_temp_options(self, key: str) -> Optional[dict[str, Any]]:
         """Return the session-only options for *key*, by ConnectionConfig name, or None."""
         with self._lock:
             return self._temp_options.get(key)
 
-    def _set_temp_options(self, uri: str, options: Optional[dict[str, Any]]) -> None:
+    def note_connection(self, uri: str, options: dict[str, Any]) -> None:
+        """Remember that ``VFSManager`` keeps a connection to *uri*, opened with *options*, for reuse."""
         url_obj = parse_vfs_url(uri)
-        if not url_obj:
+        if url_obj:
+            with self._lock:
+                self._note_connection_locked(url_obj, options)
+
+    def _note_connection_locked(self, url_obj: VFSURL, options: dict[str, Any]) -> None:
+        if url_obj.scheme.lower() not in _LIVE_SCHEMES:
             return
+        used = _with_defaults(options)
+        key = self._get_key(url_obj)
+        in_use = self._options_in_use.setdefault(key, [])
+        if used not in in_use:
+            in_use.append(used)
+        if used["verify_ssl"]:
+            self._certificate_ok[key] = True
+
+    def _set_temp_options(self, uri: str, options: dict[str, Any]) -> None:
+        with self._lock:
+            self._temp_options[self.session_key(uri)] = options
+        self._apply_options(uri)
+
+    def _apply_options(self, uri: str) -> bool:
+        """Stop reusing the open connections to *uri* if a new one would get other options.
+
+        The next operation then opens a new connection. The old one is left to whoever still uses
+        it, such as a running copy. An SMB or SFTP session stays in use, as its options no longer
+        matter. Returns whether there was a connection to replace.
+        """
+        url_obj = parse_vfs_url(uri)
+        if not url_obj or url_obj.scheme.lower() not in _LIVE_SCHEMES:
+            return False
+        from atbcmder.vfs.vfs_manager import VFSManager, _resolve_connection_options
+        options = _with_defaults(
+            _resolve_connection_options(url_obj.scheme, url_obj.host, url_obj.user, url_obj.port))
         key = self._get_key(url_obj)
         with self._lock:
-            if self._temp_options.get(key) == options:
-                return
-            if options is None:
-                del self._temp_options[key]
-            else:
-                self._temp_options[key] = options
-            if url_obj.scheme.lower() in _CONNECT_ONLY_SCHEMES:
-                return
-            self._sessions.pop(key, None)
-        from atbcmder.vfs.vfs_manager import VFSManager
+            in_use = self._options_in_use.get(key)
+            if in_use and all(used == options for used in in_use):
+                return False
+        # Also if there is none: one may be connecting right now, with the old options.
+        # VFSManager goes first, so that it cannot note such a connection after the lines below.
         VFSManager.get_instance().stop_reusing(uri)
+        with self._lock:
+            self._option_changes[key] += 1
+            self._sessions.pop(key, None)
+            self._options_in_use.pop(key, None)
+        return bool(in_use)
+
+    def _forget_options_locked(self, key: str) -> None:
+        """Drop the options that are only used until the user disconnects (lock held)."""
+        for store in (self._temp_options, self._opened, self._options_in_use, self._certificate_ok):
+            store.pop(key, None)
+        self._option_changes[key] += 1
 
     # --- Issue 6: public accessor methods (avoids callers touching private attrs) ---
 
@@ -241,6 +381,8 @@ class _VFSSessionCache:
 
         scheme = (url_obj.scheme or "").lower()
         key = self._get_key(url_obj)
+        with self._lock:
+            option_changes = self._option_changes[key]  # before the saved options are read
         if not url_obj.password:
             with self._lock:
                 if key in self._temp_passwords:
@@ -254,12 +396,14 @@ class _VFSSessionCache:
         # Look up password, private_key, and cloud client credentials from ConnectionManager
         # password is read via get_password(label) from keyring
         matched_conn = None
-        share_conn = None  # SMB only: the saved connection for this very share
+        options: dict[str, Any] = {}
         cm: Any = None
         try:
             from atbcmder.vfs.connection_manager import ConnectionManager
             cm = ConnectionManager()
-            for conn in cm.list_connections():
+            connections = cm.list_connections()
+            options = self.saved_options(url_obj, connections)
+            for conn in connections:
                 conn_scheme = (conn.scheme or "").lower()
                 if scheme in ("gdrive", "dropbox"):
                     is_match = (
@@ -278,9 +422,6 @@ class _VFSSessionCache:
                     )
                 if not is_match:
                     continue
-                if (scheme == "smb" and share_conn is None
-                        and _smb_share(conn.remote_path) == _smb_share(url_obj.path)):
-                    share_conn = conn
                 if matched_conn is None:
                     matched_conn = conn
                 conn_key = getattr(conn, "private_key", "")
@@ -291,15 +432,15 @@ class _VFSSessionCache:
                     pwd = cm.get_password(conn.label)  # reads from keyring
                     if pwd:
                         url_obj.password = pwd
-                # An account can have several saved connections: keep looking for this SMB share,
-                # and for a password or key that the first one does not store.
+                # An account can have several saved connections: keep looking for a password or
+                # key that the first one does not store.
                 if scheme in ("gdrive", "dropbox"):
                     break
         except Exception:
             logger.warning("Could not look up saved connection credentials", exc_info=True)
 
         with self._lock:
-            temp_options = self._temp_options.get(key)
+            options = self._temp_options.get(key, options)
             if key in self._sessions:
                 driver = self._sessions[key]
                 if driver.is_connected:
@@ -317,35 +458,18 @@ class _VFSSessionCache:
                 logger.warning("SFTP host key callback unavailable; using driver default policy", exc_info=True)
             if url_obj.private_key:
                 kwargs["private_key"] = url_obj.private_key
-            if matched_conn and getattr(matched_conn, "timeout", 0):
-                kwargs["timeout"] = matched_conn.timeout
-        elif scheme in ("ftp", "ftps"):
-            if matched_conn:
-                kwargs["passive"] = getattr(matched_conn, "passive_mode", True)
-                if getattr(matched_conn, "encoding", ""):
-                    kwargs["encoding"] = matched_conn.encoding
-                if getattr(matched_conn, "timeout", 0):
-                    kwargs["timeout"] = matched_conn.timeout
-                if scheme == "ftps":
-                    kwargs["verify_ssl"] = getattr(matched_conn, "verify_ssl", True)
-        elif scheme == "smb":
-            timeout_conn = share_conn or matched_conn
-            if timeout_conn and getattr(timeout_conn, "timeout", 0):
-                kwargs["timeout"] = timeout_conn.timeout
         elif scheme in ("webdav", "webdavs"):
             if matched_conn:
-                kwargs["verify_ssl"] = getattr(matched_conn, "verify_ssl", True)
-                if getattr(matched_conn, "timeout", 0):
-                    kwargs["timeout"] = matched_conn.timeout
                 saved_root = (getattr(matched_conn, "remote_path", "/") or "/").strip().rstrip("/") or "/"
                 url_norm = (url_obj.path or "/").rstrip("/") or "/"
                 if saved_root == "/" or url_norm == saved_root or url_norm.startswith(saved_root + "/"):
                     url_obj.path = saved_root
 
-        if temp_options is not None:
-            for argument in _DRIVER_ARGUMENTS.values():
-                kwargs.pop(argument, None)
-            kwargs.update({_DRIVER_ARGUMENTS[name]: value for name, value in temp_options.items()})
+        # A saved WebDAV connection on port 443 uses TLS as well.
+        for name in (*_PROTOCOL_OPTIONS.get(scheme, ()), *(("verify_ssl",) if scheme == "webdav" else ())):
+            value = options.get(name)
+            if value or value is False:  # the driver has a default for no timeout or encoding
+                kwargs[_DRIVER_ARGUMENTS[name]] = value
 
         if scheme in ("gdrive", "dropbox"):
             custom_cid = ""
@@ -381,10 +505,12 @@ class _VFSSessionCache:
                 if existing is not None and existing.is_connected:
                     driver_to_close = driver
                     active_driver = existing
-                elif scheme in _CONNECT_ONLY_SCHEMES or self._temp_options.get(key) == temp_options:
+                elif scheme in _CONNECT_ONLY_SCHEMES or self._option_changes[key] == option_changes:
                     driver_to_close = existing
                     self._sessions[key] = driver
-                # else: the options changed meanwhile, so only this caller may use the driver
+                    self._note_connection_locked(url_obj, options)
+                # else: the options changed meanwhile, or the user disconnected, so only this
+                # caller may use the driver
 
             if driver_to_close is not None:
                 try:
@@ -393,6 +519,9 @@ class _VFSSessionCache:
                     logger.debug("Closing replaced VFS driver failed: %s", exc)  # driver may already be closed
             return active_driver
 
+        if scheme in _LIVE_SCHEMES and _with_defaults(options)["verify_ssl"]:
+            with self._lock:
+                self._certificate_ok.setdefault(key, False)
         if driver:
             self.last_error = getattr(driver, "last_error", "") or ""
             try:
@@ -415,7 +544,7 @@ class _VFSSessionCache:
         with self._lock:
             driver = self._sessions.pop(key, None)
             if not _from_manager:
-                self._temp_options.pop(key, None)
+                self._forget_options_locked(key)
         if driver:
             try:
                 driver.close()
@@ -441,7 +570,7 @@ class _VFSSessionCache:
         """
         with self._lock:
             driver = self._sessions.pop(key, None)
-            self._temp_options.pop(key, None)
+            self._forget_options_locked(key)
         if driver:
             try:
                 driver.close()
@@ -460,7 +589,8 @@ class _VFSSessionCache:
         with self._lock:
             drivers_to_close = list(self._sessions.values())
             self._sessions.clear()
-            self._temp_options.clear()
+            for key in {*self._temp_options, *self._opened, *self._options_in_use, *self._certificate_ok}:
+                self._forget_options_locked(key)
 
         for driver in drivers_to_close:
             try:

@@ -106,6 +106,21 @@ def use_saved_credentials(
         VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key, only_replace=True)
 
 
+def use_saved_options(cfg: ConnectionConfig, previous: Optional[ConnectionConfig]) -> None:
+    """Let open connections use the advanced options of *cfg*, which was just saved.
+
+    If they changed, the next operation opens a new connection. *previous* is the connection as
+    it was saved before. Call :func:`use_saved_credentials` first, as it looks at the open
+    connection.
+    """
+    from ..vfs.session_cache import VFSSessionCache
+    from ..vfs.vfs_manager import _resolve_password
+    replaced = VFSSessionCache.saved_connection_changed(cfg, old_label=previous.label if previous else "")
+    # Without "Remember password", perhaps only the replaced connection still knew it.
+    if replaced and cfg.password and not _resolve_password(cfg.scheme, cfg.host, cfg.user, cfg.port):
+        VFSSessionCache.register_temp_password(cfg.uri, cfg.password)
+
+
 class ConnectionTestWorker(QThread):
     finished_test = Signal(bool, str)
     _host_key_confirm = Signal(str, str, str)   # hostname, fingerprint, key_type
@@ -1165,6 +1180,7 @@ class NetworkConnectionDialog(QDialog):
             return
 
         existing = self.conn_manager.get_connection(cfg.label)
+        cred_error: Optional[CredentialStoreError] = None
         try:
             if existing:
                 ans = QMessageBox.question(
@@ -1180,11 +1196,13 @@ class NetworkConnectionDialog(QDialog):
             else:
                 self.conn_manager.add_connection(cfg)
         except CredentialStoreError as e:
-            use_saved_credentials(cfg, existing)  # all but the password was saved
-            QMessageBox.warning(self, tr("Keychain Error"), str(e))
-            return
+            cred_error = e  # all but the password was saved
         use_saved_credentials(cfg, existing)
-        notify_in_window(self, safe_tr("Connection '%s' saved.", cfg.label))
+        use_saved_options(cfg, existing)
+        if cred_error is not None:
+            QMessageBox.warning(self, tr("Keychain Error"), str(cred_error))
+        else:
+            notify_in_window(self, safe_tr("Connection '%s' saved.", cfg.label))
 
     def do_connect(self):
         cfg = self.build_config()

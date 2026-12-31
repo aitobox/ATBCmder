@@ -675,7 +675,8 @@ class VFSManager:
                 "clean_path": inner_path,
                 "target_url": target_url,
                 "cache_key": f"{scheme}://::{parsed_target['cache_key']}_{parsed_target['clean_path']}",
-                "fs_kwargs": fs_kwargs
+                "fs_kwargs": fs_kwargs,
+                "options": parsed_target.get("options"),
             }
 
         # Check if URL contains network scheme (e.g. sftp://, ftp://, smb://, webdav://)
@@ -754,6 +755,7 @@ class VFSManager:
                     "clean_path": clean_path,
                     "cache_key": cache_key,
                     "fs_kwargs": fs_kwargs,
+                    "options": conn_opts,
                 }
 
             if scheme == "ftps":
@@ -786,6 +788,7 @@ class VFSManager:
                     "clean_path": clean_path,
                     "cache_key": cache_key,
                     "fs_kwargs": fs_kwargs,
+                    "options": conn_opts,
                 }
 
             if scheme in ("gdrive", "dropbox"):
@@ -839,6 +842,7 @@ class VFSManager:
                 "clean_path": clean_path,
                 "cache_key": cache_key,
                 "fs_kwargs": fs_kwargs,
+                "options": conn_opts,
             }
 
         # Default fallback: Local filesystem path
@@ -990,7 +994,7 @@ class VFSManager:
             except Exception:
                 fs.close()
                 raise
-        
+
         with self._cache_lock:
             if cache_key in self._fs_cache:
                 # Discard newly created fs if another thread created one
@@ -1001,6 +1005,11 @@ class VFSManager:
                 # Its options may be out of date, so only this caller may use it.
                 return fs, clean_path
             self._fs_cache[cache_key] = fs
+            if parsed.get("options") is not None:
+                from atbcmder.vfs.session_cache import VFSSessionCache
+                server_uri = str(parsed.get("target_url") or path_or_url)
+                VFSSessionCache.note_connection(
+                    server_uri if server_uri.startswith("vfs://") else f"vfs://{server_uri}", parsed["options"])
             evicted = self._pop_lru_archives_locked() if isinstance(fs, _ARCHIVE_FS_TYPES) else []
         if evicted:
             self._release_evicted(evicted)
@@ -1339,24 +1348,21 @@ def _resolve_connection_options(scheme: str, host: str, user: str, port: int | N
 
     Session-only options from Quick Connect replace those of a saved connection.
     """
+    from atbcmder.vfs.base_network import VFSURL
+    from atbcmder.vfs.session_cache import VFSSessionCache
+    server = VFSURL(scheme, user, "", host, port or 0, "/")
     opts: dict[str, Any] = {}
     try:
         from atbcmder.vfs.connection_manager import ConnectionManager
-        cm = ConnectionManager()
-        for conn in cm.list_connections():
+        connections = ConnectionManager().list_connections()
+        opts = VFSSessionCache.saved_options(server, connections)
+        for conn in connections:
             if _credentials_match(conn.scheme, conn.host, conn.user, conn.port, scheme, host, user, port):
-                opts["verify_ssl"] = getattr(conn, "verify_ssl", True)
-                opts["passive_mode"] = getattr(conn, "passive_mode", True)
-                opts["timeout"] = getattr(conn, "timeout", 30)
-                opts["encoding"] = getattr(conn, "encoding", "utf-8")
                 opts["remote_path"] = getattr(conn, "remote_path", "/") or "/"
                 break
     except Exception:
         logger.warning("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
 
-    from atbcmder.vfs.base_network import VFSURL
-    from atbcmder.vfs.session_cache import VFSSessionCache
-    server = VFSURL(scheme, user, "", host, port or 0, "/")
     temp_options = VFSSessionCache.get_temp_options(VFSSessionCache.session_key(server.uri))
     if temp_options is not None:
         return {**temp_options, "remote_path": opts.get("remote_path", "/")}

@@ -664,8 +664,23 @@ For servers you access regularly, the **Connection Manager** provides a complete
 - **Test Connection (`🔍 Test Connection`)**: Dispatches a background worker (`ConnectionTestWorker`) to connect, authenticate, and gracefully disconnect, verifying server responsiveness without navigating away.
 - **Connect (`🔗 Connect`)**: Saves any pending field edits, establishes the remote session, and loads the remote directory into a new active panel tab.
 
+#### Changing the Advanced Settings of an Open Connection
+You do not need to disconnect or restart to change the timeout, passive mode, encoding or **Verify SSL certificate** of a saved connection:
+
+- **For FTP, FTPS and WebDAV**, both **Save** and **Connect** make the next operation open a new connection with the changed settings. Copies in progress finish on the connection they started with. If you changed none of these settings, the open connection is kept.
+- **For SFTP and SMB** the timeout only limits connecting, so an open session is kept and the new timeout applies the next time you connect.
+- **If you opened the server with Quick Connect**, **Save** leaves that session with the settings from its dialog. **Connect** switches it to the saved ones.
+
 #### Several Connections to One Server
 You can save more than one connection for the same account, for example one per SMB share or start folder. When you enter a new password for one of them and **Remember password** is checked, ATBCmder also updates the stored password of the others that have the same protocol, host, port and user name (for SFTP, also the same private key, because the password can be its passphrase). Connections that do not remember their password stay that way.
+
+Each one is opened with its own timeout, passive mode, encoding and **Verify SSL certificate** setting. Tabs on the same account share one session, so with FTP, FTPS and WebDAV the connection you opened last decides these settings for all of them. Copies in progress finish on the connection they started with.
+
+**Certificate checks stay on as long as any of them needs them.** After you open a connection that verifies the certificate, others to the same account verify it too, even if the setting is off for them. To open one of those without the check, choose **Network ➔ Network Disconnect** first. This is not needed if the server could not be reached with the check on: the connection you open next then uses its own setting.
+
+A tab restored at startup only knows its address. It uses the settings of the first matching connection in the list, and verifies the certificate if any matching connection does.
+
+If a saved connection has no user name, its settings also apply after you type one in the password prompt.
 
 #### Dynamic Saved Connections Menu
 Saved connections are automatically integrated into the top menu bar under **Network ➔ Saved Connections**. You can mount any bookmarked server with a single click:

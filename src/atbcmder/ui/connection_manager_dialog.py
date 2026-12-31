@@ -34,6 +34,7 @@ from .network_connection_dialog import (
     NetworkConnectionForm,
     _SCHEME_DEFAULTS,  # noqa: F401 - re-exported for tests
     use_saved_credentials,
+    use_saved_options,
 )
 from atbcmder.core.theme_metrics import insets, space
 from .dialog_chrome import make_hairline_divider
@@ -697,6 +698,7 @@ class ConnectionManagerDialog(QDialog):
             self._current_label = cfg.label
         self._populate_list(select_label=self._current_label)
         use_saved_credentials(cfg, previous, password_is_new=password_is_new)
+        use_saved_options(cfg, previous)
         if cred_error is not None:
             self._warn_credential_error(cred_error)
         elif show_message:
@@ -789,7 +791,7 @@ class ConnectionManagerDialog(QDialog):
         if not self._save_current_config(show_message=False):
             return
         from ..vfs.session_cache import VFSSessionCache
-        VFSSessionCache.forget_temp_options(cfg.uri)  # use the options just saved
+        VFSSessionCache.open_saved(cfg.uri, cfg.label)
         # Also if it was saved: a password typed earlier in this session would win over the keychain
         if cfg.password:
             VFSSessionCache.register_temp_password(cfg.uri, cfg.password)

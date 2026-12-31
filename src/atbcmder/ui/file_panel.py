@@ -77,6 +77,7 @@ logger = logging.getLogger(__name__)
 
 # Drive combo item flag marking cloud-drive entries (issue #187).
 _CLOUD_ITEM_ROLE = Qt.ItemDataRole.UserRole + 3
+_CONNECTION_LABEL_ROLE = Qt.ItemDataRole.UserRole + 4
 
 
 def _classify_local_path(target: str) -> tuple[str, str]:
@@ -104,6 +105,7 @@ class DriveItem:
     detail: str
     is_cloud: bool = False
     tooltip: str = ""
+    connection_label: str = ""  # of the saved connection it opens
 
 
 def collect_drive_snapshot() -> tuple[DriveItem, ...]:
@@ -197,7 +199,7 @@ def collect_drive_snapshot() -> tuple[DriveItem, ...]:
             short_text = f"[{scheme_upper}] {label}"
             detail_text = f"[{scheme_upper}] {label} ({conn.uri})"
             net_icon = get_drive_icon("", is_network=True)
-            items.append(DriveItem(net_icon, short_text, conn.uri, detail_text))
+            items.append(DriveItem(net_icon, short_text, conn.uri, detail_text, connection_label=conn.label))
     except Exception as exc:
         logger.warning("Failed to populate volumes in drive combo: %s", exc)
 
@@ -1054,6 +1056,8 @@ class FilePanel(QWidget):
             combo.setItemData(row, item.detail, Qt.ItemDataRole.UserRole + 2)
             if item.is_cloud:
                 combo.setItemData(row, True, _CLOUD_ITEM_ROLE)
+            if item.connection_label:
+                combo.setItemData(row, item.connection_label, _CONNECTION_LABEL_ROLE)
             if item.tooltip:
                 combo.setItemData(row, item.tooltip, Qt.ItemDataRole.ToolTipRole)
         combo.blockSignals(False)
@@ -1065,7 +1069,7 @@ class FilePanel(QWidget):
             if str(path).startswith("vfs://"):  # a saved connection
                 from ..vfs.session_cache import VFSSessionCache
                 from .network_credentials_helper import resolve_or_prompt_network_credentials
-                VFSSessionCache.forget_temp_options(str(path))
+                VFSSessionCache.open_saved(str(path), self.drive_combo.itemData(index, _CONNECTION_LABEL_ROLE) or "")
                 proceed, target_uri = resolve_or_prompt_network_credentials(self, str(path))
                 if not proceed:
                     current_path = getattr(self.current_model(), "current_path", "")

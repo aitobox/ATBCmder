@@ -178,7 +178,7 @@ def test_box_unticked_in_quick_connect_counts_for_that_session_only(
     if end_session == "tick again":
         VFSSessionCache.register_temp_options(uri, verify_ssl=True, **options)
     elif end_session == "open saved connection":
-        VFSSessionCache.forget_temp_options(uri)
+        VFSSessionCache.open_saved(uri, "saved")
     else:
         VFSManager.get_instance().remove_from_cache(uri)
         VFSSessionCache.disconnect(uri)

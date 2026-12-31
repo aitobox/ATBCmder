@@ -409,10 +409,15 @@ def test_yields_while_loading_and_in_semantic_results(qtbot, make_panel) -> None
     model = panel.current_model()
     _focus(panel, "a.png")
     qtbot.waitUntil(lambda: _shows_image(panel))
+    model._is_navigation = True
     model._is_loading_flag = True
     assert not _shows_image(panel)
     model._is_loading_flag = False
     assert _shows_image(panel)
+    model._is_navigation = False  # a watcher refresh keeps the details
+    model._is_loading_flag = True
+    assert _shows_image(panel)
+    model._is_loading_flag = False
     model.set_semantic_results(list(model.entries), "query")
     assert panel.cursor_detail.visible_parts() == ("", "", "")
     model.exit_semantic_results()

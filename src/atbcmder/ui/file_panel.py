@@ -713,7 +713,11 @@ class FilePanel(QWidget):
         if self._quick_view_active or any(not label.isHidden() for label in labels):
             return True
         model = self.current_model()
-        return model is None or model.is_loading or model.is_semantic_results
+        if model is None or model.is_semantic_results:
+            return True
+        # A background refresh keeps the listing valid; blanking then would
+        # make the footer blink in a busy folder.
+        return model.is_loading and model._is_navigation
 
     def _rebuild_status_layout(self, theme: str) -> None:
         status_layout = self.status_container.layout()

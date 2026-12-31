@@ -5,10 +5,12 @@ Helper for pre-flight resolution and prompting of network VFS credentials.
 from __future__ import annotations
 
 import logging
+import os
 from typing import Optional
 
 from PySide6.QtWidgets import QMessageBox, QWidget
 
+from ..vfs import ssh_key, vfs_manager
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..vfs.session_cache import VFSSessionCache
@@ -29,6 +31,9 @@ def resolve_or_prompt_network_credentials(
 ) -> tuple[bool, str]:
     """
     Check if `uri` belongs to a network VFS requiring credentials.
+
+    An SFTP connection with a private key needs no password, unless the key file is missing
+    or has a passphrase that is not known yet.
 
     If credentials are missing from both Keychain and VFSSessionCache:
     - Prompts the user with `NetworkPasswordDialog`.
@@ -85,13 +90,17 @@ def resolve_or_prompt_network_credentials(
             saved_pwd = cm.get_password(matched_conn.label)
             if saved_pwd:
                 return True, uri
-        # If SFTP connection configured with an existing private key and no password needed
-        if scheme == "sftp" and matched_conn.private_key:
-            import os
-            if os.path.isfile(matched_conn.private_key):
-                return True, uri
 
-    # 3. Prompt the user for password
+    # The key the connection logs in with: typed in this session, or else the saved one
+    private_key = ""
+    if scheme == "sftp":
+        saved_key = matched_conn.private_key if matched_conn else ""
+        private_key = vfs_manager._resolve_private_key(scheme, host, user, port) or saved_key
+    key_exists = os.path.isfile(private_key)
+    if key_exists and not ssh_key.needs_passphrase(private_key):
+        return True, uri
+
+    # 3. Prompt the user for the password, or for the passphrase of the key
     dlg_label = matched_conn.label if matched_conn else ""
     dlg_user = user or (matched_conn.user if matched_conn else "")
     dlg = NetworkPasswordDialog(
@@ -101,6 +110,10 @@ def resolve_or_prompt_network_credentials(
         host=host,
         user=dlg_user,
         port=port,
+        encrypted_key=private_key if key_exists else "",
+        missing_key="" if key_exists else private_key,
+        # A passphrase stored for a connection without this key would be sent as its login password.
+        can_remember=not key_exists or (matched_conn is not None and matched_conn.private_key == private_key),
     )
     try:
         if not dlg.exec():
@@ -122,6 +135,8 @@ def resolve_or_prompt_network_credentials(
     VFSSessionCache.register_temp_password(target_uri, entered_password)
     if target_uri != uri:
         VFSSessionCache.register_temp_password(uri, entered_password)
+        if private_key:
+            VFSSessionCache.register_temp_private_key(target_uri, private_key)
 
     # If user checked "Remember password in system keychain", persist to ConnectionManager
     if save_to_keychain:

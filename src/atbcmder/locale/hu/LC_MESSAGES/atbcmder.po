@@ -19318,3 +19318,19 @@ msgstr "Üres mappa"
 #: src/atbcmder/core/cursor_detail_probe.py:362
 msgid "More than %d items"
 msgstr "Több mint %d elem"
+
+#: src/atbcmder/ui/network_password_dialog.py:150
+msgid "Enter the passphrase for the private key %s"
+msgstr "Adja meg a privát kulcs jelmondatát: %s"
+
+#: src/atbcmder/ui/network_password_dialog.py:158
+msgid "Passphrase:"
+msgstr "Jelmondat:"
+
+#: src/atbcmder/ui/network_password_dialog.py:154
+msgid "Private key file not found: %s"
+msgstr "A privát kulcs fájlja nem található: %s"
+
+#: src/atbcmder/ui/network_password_dialog.py:161
+msgid "passphrase"
+msgstr "jelmondat"

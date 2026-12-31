@@ -19270,3 +19270,19 @@ msgstr "Lege map"
 #: src/atbcmder/core/cursor_detail_probe.py:362
 msgid "More than %d items"
 msgstr "Meer dan %d items"
+
+#: src/atbcmder/ui/network_password_dialog.py:150
+msgid "Enter the passphrase for the private key %s"
+msgstr "Voer de wachtwoordzin voor de privésleutel %s in"
+
+#: src/atbcmder/ui/network_password_dialog.py:158
+msgid "Passphrase:"
+msgstr "Wachtwoordzin:"
+
+#: src/atbcmder/ui/network_password_dialog.py:154
+msgid "Private key file not found: %s"
+msgstr "Bestand met privésleutel niet gevonden: %s"
+
+#: src/atbcmder/ui/network_password_dialog.py:161
+msgid "passphrase"
+msgstr "wachtwoordzin"

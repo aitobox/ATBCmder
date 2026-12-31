@@ -19438,3 +19438,19 @@ msgstr "Κενός φάκελος"
 #: src/atbcmder/core/cursor_detail_probe.py:362
 msgid "More than %d items"
 msgstr "Περισσότερα από %d στοιχεία"
+
+#: src/atbcmder/ui/network_password_dialog.py:150
+msgid "Enter the passphrase for the private key %s"
+msgstr "Εισαγάγετε τη φράση πρόσβασης για το ιδιωτικό κλειδί %s"
+
+#: src/atbcmder/ui/network_password_dialog.py:158
+msgid "Passphrase:"
+msgstr "Φράση πρόσβασης:"
+
+#: src/atbcmder/ui/network_password_dialog.py:154
+msgid "Private key file not found: %s"
+msgstr "Το αρχείο ιδιωτικού κλειδιού δεν βρέθηκε: %s"
+
+#: src/atbcmder/ui/network_password_dialog.py:161
+msgid "passphrase"
+msgstr "φράση πρόσβασης"

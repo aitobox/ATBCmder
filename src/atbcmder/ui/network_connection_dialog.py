@@ -29,6 +29,7 @@ from ..vfs.cloud_auth import (
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..core.i18n import safe_tr, tr
 from ..core.theme_metrics import insets, space
+from ..utils.path_utils import expand_user
 from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
 from .dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
 from .main_window_support import _safe_delete_later
@@ -895,7 +896,7 @@ class NetworkConnectionForm(QWidget):
             password=self.pass_edit.text(),
             remote_path=self.path_edit.text().strip() or "/",
             save_password=self.remember_cb.isChecked(),
-            private_key=self.key_edit.text().strip(),
+            private_key=expand_user(self.key_edit.text().strip()),
             custom_client_id=self.client_id_edit.text().strip(),
             custom_client_secret=self.client_secret_edit.text().strip(),
             verify_ssl=self.verify_ssl_cb.isChecked(),

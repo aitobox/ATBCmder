@@ -30,6 +30,10 @@ class NetworkPasswordDialog(QDialog):
     """
     Modal dialog prompting for a password when connecting to a network resource
     that has no saved or cached credentials.
+
+    With *encrypted_key*, the path of a private key, it asks for the passphrase of that key.
+    *missing_key* is the path of a private key that does not exist, which is why it asks for
+    the password. Without *can_remember* it does not offer to store the answer.
     """
 
     def __init__(
@@ -40,6 +44,9 @@ class NetworkPasswordDialog(QDialog):
         host: str = "",
         user: str = "",
         port: int = 0,
+        encrypted_key: str = "",
+        missing_key: str = "",
+        can_remember: bool = True,
     ) -> None:
         super().__init__(parent)
         self._label = label
@@ -47,6 +54,9 @@ class NetworkPasswordDialog(QDialog):
         self._host = host
         self._user = user
         self._port = port
+        self._encrypted_key = encrypted_key
+        self._missing_key = missing_key
+        self._can_remember = can_remember
 
         self.setWindowTitle(tr("Network Authentication"))
         self.setMinimumWidth(420)
@@ -63,12 +73,10 @@ class NetworkPasswordDialog(QDialog):
 
         # Header area (unified rounded-square protocol badge in Stylish)
         display_title = self._label or (f"{self._scheme.upper()}://{self._host}" if self._host else self._scheme.upper())
-        server_desc = f"{self._host}:{self._port}" if self._port else self._host
-        sub_text = safe_tr("Enter authentication password for %s", (server_desc or display_title))
         self._header_bar = DialogHeaderBar(
             self._scheme,
             display_title,
-            sub_text,
+            self._subtitle_text(display_title),
             icon_is_protocol=True,
             parent=self,
         )
@@ -95,7 +103,7 @@ class NetworkPasswordDialog(QDialog):
         pass_row.setSpacing(space("xs"))
         self.pass_edit = QLineEdit(form_card)
         self.pass_edit.setEchoMode(QLineEdit.EchoMode.Password)
-        self.pass_edit.setPlaceholderText(tr("password"))
+        self.pass_edit.setPlaceholderText(self._secret_placeholder())
         self.pass_edit.textChanged.connect(self._update_connect_state)
         pass_row.addWidget(self.pass_edit)
 
@@ -106,11 +114,12 @@ class NetworkPasswordDialog(QDialog):
         self.btn_toggle_echo.clicked.connect(self._toggle_echo_mode)
         pass_row.addWidget(self.btn_toggle_echo)
 
-        self.pass_label = QLabel(tr("Password:"), form_card)
+        self.pass_label = QLabel(self._secret_label(), form_card)
         form.addRow(self.pass_label, pass_row)
 
         self.remember_cb = QCheckBox(tr("Remember password (stored in system keychain)"), form_card)
         self.remember_cb.setChecked(False)
+        self.remember_cb.setVisible(self._can_remember)
         form.addRow("", self.remember_cb)
 
         layout.addWidget(form_card)
@@ -135,6 +144,21 @@ class NetworkPasswordDialog(QDialog):
             self.user_edit.setFocus()
         else:
             self.pass_edit.setFocus()
+
+    def _subtitle_text(self, display_title: str) -> str:
+        if self._encrypted_key:
+            return safe_tr("Enter the passphrase for the private key %s", self._encrypted_key)
+        server_desc = f"{self._host}:{self._port}" if self._port else self._host
+        text = safe_tr("Enter authentication password for %s", (server_desc or display_title))
+        if self._missing_key:
+            text = safe_tr("Private key file not found: %s", self._missing_key) + "\n" + text
+        return text
+
+    def _secret_label(self) -> str:
+        return tr("Passphrase:") if self._encrypted_key else tr("Password:")
+
+    def _secret_placeholder(self) -> str:
+        return tr("passphrase") if self._encrypted_key else tr("password")
 
     def _update_connect_state(self) -> None:
         self.btn_connect.setEnabled(bool(self.pass_edit.text()))
@@ -162,13 +186,12 @@ class NetworkPasswordDialog(QDialog):
     def retranslate_ui(self) -> None:
         """Retranslate all UI strings upon dynamic language switch."""
         self.setWindowTitle(tr("Network Authentication"))
-        server_desc = f"{self._host}:{self._port}" if self._port else self._host
         display_title = self._label or (f"{self._scheme.upper()}://{self._host}" if self._host else self._scheme.upper())
-        self.subtitle_label.setText(safe_tr("Enter authentication password for %s", (server_desc or display_title)))
+        self.subtitle_label.setText(self._subtitle_text(display_title))
         self.user_label.setText(tr("Username:"))
         self.user_edit.setPlaceholderText(tr("username"))
-        self.pass_label.setText(tr("Password:"))
-        self.pass_edit.setPlaceholderText(tr("password"))
+        self.pass_label.setText(self._secret_label())
+        self.pass_edit.setPlaceholderText(self._secret_placeholder())
         self.remember_cb.setText(tr("Remember password (stored in system keychain)"))
         self.btn_cancel.setText(tr("Cancel"))
         self.btn_connect.setText(tr("Connect"))

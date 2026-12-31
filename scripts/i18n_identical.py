@@ -141,6 +141,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Normal",
         "Orange",
         "Packer",
+        "Passphrase:",
         "Pause",
         "Plugins",
         "Proportional",

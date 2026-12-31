@@ -7,7 +7,7 @@ import logging
 import re
 import socket
 import threading
-from typing import Any, Optional
+from typing import Optional
 
 import shiboken6
 from PySide6.QtCore import Qt, QThread, Signal, QUrl
@@ -106,20 +106,18 @@ def use_saved_credentials(
         VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key, only_replace=True)
 
 
-def use_saved_options(cfg: ConnectionConfig, before: dict[str, Any]) -> None:
-    """Let an open connection to the server of *cfg*, which was just saved, use changed options.
+def use_saved_options(cfg: ConnectionConfig, previous: Optional[ConnectionConfig]) -> None:
+    """Let open connections use the advanced options of *cfg*, which was just saved.
 
-    *before* is ``VFSSessionCache.live_options(cfg.uri)`` from before it was saved. If the options
-    differ now, the next operation opens a new connection. Call :func:`use_saved_credentials`
-    first, as it looks at the open connection.
+    If they changed, the next operation opens a new connection. *previous* is the connection as
+    it was saved before. Call :func:`use_saved_credentials` first, as it looks at the open
+    connection.
     """
     from ..vfs.session_cache import VFSSessionCache
     from ..vfs.vfs_manager import _resolve_password
-    if VFSSessionCache.live_options(cfg.uri) == before:
-        return
-    VFSSessionCache.stop_reusing(cfg.uri)
-    # Without "Remember password", perhaps only the open connection still knew it.
-    if cfg.password and not _resolve_password(cfg.scheme, cfg.host, cfg.user, cfg.port):
+    replaced = VFSSessionCache.saved_connection_changed(cfg, old_label=previous.label if previous else "")
+    # Without "Remember password", perhaps only the replaced connection still knew it.
+    if replaced and cfg.password and not _resolve_password(cfg.scheme, cfg.host, cfg.user, cfg.port):
         VFSSessionCache.register_temp_password(cfg.uri, cfg.password)
 
 
@@ -1181,9 +1179,7 @@ class NetworkConnectionDialog(QDialog):
         if not self._validate_config(cfg):
             return
 
-        from ..vfs.session_cache import VFSSessionCache
         existing = self.conn_manager.get_connection(cfg.label)
-        options_before = VFSSessionCache.live_options(cfg.uri)
         cred_error: Optional[CredentialStoreError] = None
         try:
             if existing:
@@ -1202,7 +1198,7 @@ class NetworkConnectionDialog(QDialog):
         except CredentialStoreError as e:
             cred_error = e  # all but the password was saved
         use_saved_credentials(cfg, existing)
-        use_saved_options(cfg, options_before)
+        use_saved_options(cfg, existing)
         if cred_error is not None:
             QMessageBox.warning(self, tr("Keychain Error"), str(cred_error))
         else:

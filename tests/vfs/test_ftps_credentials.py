@@ -11,6 +11,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from atbcmder.vfs import vfs_manager
+from atbcmder.vfs.session_cache import _VFSSessionCache
 from atbcmder.vfs.base_network import VFSURL
 from atbcmder.vfs.ftp_vfs import FTPVFS
 from atbcmder.vfs.ftps_fsspec import ATBFTPSFileSystem, ftps_ssl_context
@@ -100,6 +101,7 @@ def _patch_stores(monkeypatch: pytest.MonkeyPatch, temp: list, conns: list, pwds
         iter_temp_private_key_items=lambda: [],
         session_key=lambda uri: uri,
         get_temp_options=lambda key: None,
+        saved_options=_VFSSessionCache().saved_options,
     )
     cm = SimpleNamespace(list_connections=lambda: conns, get_password=lambda label: pwds.get(label, ""))
     monkeypatch.setattr("atbcmder.vfs.session_cache.VFSSessionCache", cache)

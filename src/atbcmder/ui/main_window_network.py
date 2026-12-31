@@ -349,9 +349,9 @@ class NetworkMixin:
         finally:
             _safe_delete_later(dlg)
 
-    def _open_saved_connection(self, uri: str) -> None:
+    def _open_saved_connection(self, uri: str, label: str) -> None:
         from ..vfs.session_cache import VFSSessionCache
-        VFSSessionCache.forget_temp_options(uri)
+        VFSSessionCache.open_saved(uri, label)
         self._navigate_vfs(uri)
 
     def _navigate_vfs(self, uri: str) -> None:
@@ -393,7 +393,7 @@ class NetworkMixin:
                 act = QAction(f"{icon} {label}", menu)
                 act.setToolTip(conn.uri)
                 act.triggered.connect(
-                    lambda checked=False, uri=conn.uri: self._open_saved_connection(uri)
+                    lambda checked=False, uri=conn.uri, label=conn.label: self._open_saved_connection(uri, label)
                 )
                 menu.addAction(act)
         menu.addSeparator()

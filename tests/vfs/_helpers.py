@@ -520,6 +520,7 @@ class Network:
 
     def __init__(self) -> None:
         self.opened: list[FakeConnection] = []
+        self.untrusted = False  # whether the servers have a certificate that fails the check
         self.while_connecting: Callable[[], None] | None = None
 
     def add(self, host: str, read_options: Callable[[], dict[str, Any]]) -> FakeConnection:
@@ -529,6 +530,10 @@ class Network:
         if hook:
             hook()
         return connection
+
+    def check_certificate(self, verify_ssl: bool) -> None:
+        if self.untrusted and verify_ssl:
+            raise ssl.SSLCertVerificationError("CERTIFICATE_VERIFY_FAILED")
 
 
 def fake_network(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Network]:
@@ -561,10 +566,14 @@ def fake_network(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Ne
             self.passive = passive
 
         def login(self, user: str = "", password: str = "", *_args: str) -> None:
+            if isinstance(self, FakeFTPS):
+                net.check_certificate(self._options()["verify_ssl"])
             if self.connection:
                 self.connection.password = password
 
         def prot_p(self) -> None: ...
+
+        def retrlines(self, _command: str, _callback: Any = None) -> None: ...
 
         def close(self) -> None:
             if self.connection:
@@ -598,6 +607,12 @@ def fake_network(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Ne
             lambda: {"timeout": options["webdav_timeout"], "verify_ssl": client.verify},
         )
         connection.password = options["webdav_password"]
+
+        def respond(*_args: Any, **_kwargs: Any) -> list[Any]:
+            net.check_certificate(client.verify)
+            return []
+
+        client.check.side_effect = client.list.side_effect = respond
         client.session.close.side_effect = lambda: setattr(connection, "closed", True)
         return client
 

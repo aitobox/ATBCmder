@@ -283,7 +283,7 @@ class FilePanelTab(QWidget):
                 from .network_credentials_helper import resolve_or_prompt_network_credentials
                 if item_or_path.section == "network":  # a saved connection
                     from ..vfs.session_cache import VFSSessionCache
-                    VFSSessionCache.forget_temp_options(str(target))
+                    VFSSessionCache.open_saved(str(target), item_or_path.connection_label)
                 proceed, target_uri = resolve_or_prompt_network_credentials(self, str(target))
                 if not proceed:
                     return

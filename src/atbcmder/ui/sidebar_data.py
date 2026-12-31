@@ -47,6 +47,7 @@ class SidebarItem:
     raw_bookmark_path: str = ""
     tooltip: str = ""
     accessible: bool = True
+    connection_label: str = ""  # of the saved connection it opens
 
 
 @dataclass(frozen=True, slots=True)
@@ -376,6 +377,7 @@ def collect_locations_and_network(
                 icon_name="network",
                 is_network=True,
                 tooltip=f"[{scheme_upper}] {label} ({conn.uri})",
+                connection_label=conn.label,
             )
         )
 

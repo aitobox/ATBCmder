@@ -7,7 +7,6 @@ faked, so each test checks what they were told. ``tests/conftest.py`` fakes the 
 
 from __future__ import annotations
 
-import ssl
 from collections.abc import Callable, Iterator
 from pathlib import Path
 from types import SimpleNamespace
@@ -27,7 +26,7 @@ from atbcmder.ui.sidebar_data import collect_locations_and_network
 from atbcmder.vfs.connection_manager import ConnectionConfig, ConnectionManager
 from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.vfs_manager import VFSManager, WebDAVFileSystem
-from tests._platform import pretend_platform
+from tests.vfs._helpers import Network, fake_network, open_panel, open_session
 
 HOST = "files.example.com"
 PORTS = {"smb": 445, "sftp": 22, "ftp": 21, "ftps": 990, "webdav": 80, "webdavs": 443}
@@ -54,126 +53,9 @@ def expected(scheme: str, options: dict[str, Any]) -> dict[str, Any]:
     return wanted
 
 
-class Connection:
-    """One connection a driver opened, and the options its network library was given."""
-
-    def __init__(self, host: str, read_options: Callable[[], dict[str, Any]]) -> None:
-        self.host = host
-        self._read_options = read_options
-        self.closed = False
-
-    @property
-    def options(self) -> dict[str, Any]:
-        return self._read_options()
-
-
-class Network:
-    """Records every connection the drivers open."""
-
-    def __init__(self) -> None:
-        self.opened: list[Connection] = []
-        self.while_connecting: Callable[[], None] | None = None
-
-    def add(self, host: str, read_options: Callable[[], dict[str, Any]]) -> Connection:
-        connection = Connection(host, read_options)
-        self.opened.append(connection)
-        hook, self.while_connecting = self.while_connecting, None
-        if hook:
-            hook()
-        return connection
-
-
 @pytest.fixture
 def network(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Network]:
-    net = Network()
-
-    class FakeFTP:
-        sock = None
-        lastresp = "230"
-
-        def __init__(self, *, timeout: float = 0, encoding: str = "utf-8",
-                     context: ssl.SSLContext | None = None) -> None:
-            self.timeout, self.encoding, self.context = timeout, encoding, context
-            self.passive = True
-            self.connection: Connection | None = None
-
-        def connect(self, host: str, port: int = 0, timeout: float | None = None) -> None:
-            if timeout is not None:
-                self.timeout = timeout
-            self.connection = net.add(host, self._options)
-
-        def _options(self) -> dict[str, Any]:
-            options = {"timeout": self.timeout, "passive_mode": self.passive, "encoding": self.encoding}
-            if isinstance(self, FakeFTPS):
-                assert self.context is not None, "FTPS without a context never verifies"
-                options["verify_ssl"] = self.context.verify_mode == ssl.CERT_REQUIRED
-            return options
-
-        def set_pasv(self, passive: bool) -> None:
-            self.passive = passive
-
-        def login(self, *_args: str) -> None: ...
-
-        def prot_p(self) -> None: ...
-
-        def close(self) -> None:
-            if self.connection:
-                self.connection.closed = True
-
-        quit = close
-
-    class FakeFTPS(FakeFTP):
-        pass
-
-    monkeypatch.setattr("ftplib.FTP", FakeFTP)
-    monkeypatch.setattr("ftplib.FTP_TLS", FakeFTPS)
-    monkeypatch.setattr("fsspec.implementations.ftp.FTP", FakeFTP)
-
-    def fake_ssh_client() -> MagicMock:
-        client = MagicMock()
-
-        def connect(hostname: str, **kwargs: Any) -> None:
-            connection = net.add(hostname, lambda: {"timeout": kwargs.get("timeout")})
-            client.close.side_effect = lambda: setattr(connection, "closed", True)
-
-        client.connect.side_effect = connect
-        return client
-
-    monkeypatch.setattr("paramiko.SSHClient", fake_ssh_client)
-
-    def fake_webdav_client(options: dict[str, Any]) -> MagicMock:
-        client = MagicMock()
-        connection = net.add(
-            options["webdav_hostname"].split("://")[1].split(":")[0],
-            lambda: {"timeout": options["webdav_timeout"], "verify_ssl": client.verify},
-        )
-        client.session.close.side_effect = lambda: setattr(connection, "closed", True)
-        return client
-
-    monkeypatch.setattr("webdav3.client.Client", fake_webdav_client)
-
-    def fake_run(cmd: list[str], **kwargs: Any) -> MagicMock:
-        if cmd[0] == "mount_smbfs":
-            net.add(cmd[1].split("@")[-1].split("/")[0], lambda: {"timeout": kwargs["timeout"]})
-            return MagicMock(returncode=0, stdout=b"", stderr=b"")
-        return MagicMock(returncode=0, stdout="", stderr="")
-
-    pretend_platform(monkeypatch, "darwin")  # Samba mounting is macOS-only
-    monkeypatch.setattr("tempfile.tempdir", str(tmp_path))
-    monkeypatch.setattr("subprocess.run", fake_run)
-
-    from atbcmder.vfs.sftp_fsspec import ATBSFTPFileSystem
-
-    def forget_everything() -> None:
-        VFSSessionCache.close_all()
-        VFSSessionCache._temp_passwords.clear()
-        VFSManager.reset_instance()
-        ATBSFTPFileSystem.clear_instance_cache()
-        WebDAVFileSystem.clear_instance_cache()
-
-    forget_everything()
-    yield net
-    forget_everything()
+    yield from fake_network(tmp_path, monkeypatch)
 
 
 @pytest.fixture
@@ -214,18 +96,6 @@ def save(scheme: str, **settings: Any) -> ConnectionConfig:
     })
     assert ConnectionManager().add_connection(conn)
     return conn
-
-
-def open_session(uri: str) -> Any:
-    """Connect as transfers, the viewer and the panel fallback do."""
-    driver = VFSSessionCache.get_or_connect(uri)
-    assert driver is not None, VFSSessionCache.last_error
-    return driver
-
-
-def open_panel(uri: str) -> Any:
-    """Connect as a panel does when it lists a folder."""
-    return VFSManager.get_instance().get_fs(uri)[0]
 
 
 both_routes = pytest.mark.parametrize("open_uri", [open_session, open_panel], ids=["session", "panel"])

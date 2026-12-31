@@ -7,7 +7,7 @@ import logging
 import re
 import socket
 import threading
-from typing import Optional
+from typing import Any, Optional
 
 import shiboken6
 from PySide6.QtCore import Qt, QThread, Signal, QUrl
@@ -104,6 +104,23 @@ def use_saved_credentials(
         VFSSessionCache.register_temp_password(cfg.uri, cfg.password, only_replace=True)
     if cfg.private_key != (previous.private_key if previous else ""):
         VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key, only_replace=True)
+
+
+def use_saved_options(cfg: ConnectionConfig, before: dict[str, Any]) -> None:
+    """Let an open connection to the server of *cfg*, which was just saved, use changed options.
+
+    *before* is ``VFSSessionCache.live_options(cfg.uri)`` from before it was saved. If the options
+    differ now, the next operation opens a new connection. Call :func:`use_saved_credentials`
+    first, as it looks at the open connection.
+    """
+    from ..vfs.session_cache import VFSSessionCache
+    from ..vfs.vfs_manager import _resolve_password
+    if VFSSessionCache.live_options(cfg.uri) == before:
+        return
+    VFSSessionCache.stop_reusing(cfg.uri)
+    # Without "Remember password", perhaps only the open connection still knew it.
+    if cfg.password and not _resolve_password(cfg.scheme, cfg.host, cfg.user, cfg.port):
+        VFSSessionCache.register_temp_password(cfg.uri, cfg.password)
 
 
 class ConnectionTestWorker(QThread):
@@ -1164,7 +1181,10 @@ class NetworkConnectionDialog(QDialog):
         if not self._validate_config(cfg):
             return
 
+        from ..vfs.session_cache import VFSSessionCache
         existing = self.conn_manager.get_connection(cfg.label)
+        options_before = VFSSessionCache.live_options(cfg.uri)
+        cred_error: Optional[CredentialStoreError] = None
         try:
             if existing:
                 ans = QMessageBox.question(
@@ -1180,11 +1200,13 @@ class NetworkConnectionDialog(QDialog):
             else:
                 self.conn_manager.add_connection(cfg)
         except CredentialStoreError as e:
-            use_saved_credentials(cfg, existing)  # all but the password was saved
-            QMessageBox.warning(self, tr("Keychain Error"), str(e))
-            return
+            cred_error = e  # all but the password was saved
         use_saved_credentials(cfg, existing)
-        notify_in_window(self, safe_tr("Connection '%s' saved.", cfg.label))
+        use_saved_options(cfg, options_before)
+        if cred_error is not None:
+            QMessageBox.warning(self, tr("Keychain Error"), str(cred_error))
+        else:
+            notify_in_window(self, safe_tr("Connection '%s' saved.", cfg.label))
 
     def do_connect(self):
         cfg = self.build_config()

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import threading
+from collections import Counter
 from typing import Any, Optional
 from urllib.parse import quote, unquote
 
@@ -45,6 +46,9 @@ class _VFSSessionCache:
         self._temp_private_keys: dict[str, str] = {}
         self._temp_client_credentials: dict[str, tuple[str, str]] = {}
         self._temp_options: dict[str, dict[str, Any]] = {}
+        # Counts option changes per key: get_or_connect() must not cache a connection it began
+        # opening before one.
+        self._option_changes: Counter[str] = Counter()
         self.last_error: str = ""
         self._lock = threading.Lock()
 
@@ -145,6 +149,37 @@ class _VFSSessionCache:
         with self._lock:
             return self._temp_options.get(key)
 
+    def live_options(self, uri: str) -> dict[str, Any]:
+        """Return the advanced options that a connection to *uri* opened now would get.
+
+        The result is empty if the protocol does not use them once it is connected.
+        """
+        url_obj = parse_vfs_url(uri)
+        scheme = url_obj.scheme.lower() if url_obj else ""
+        if url_obj is None or scheme not in _PROTOCOL_OPTIONS or scheme in _CONNECT_ONLY_SCHEMES:
+            return {}
+        from atbcmder.vfs.connection_manager import ConnectionConfig
+        from atbcmder.vfs.vfs_manager import _resolve_connection_options
+        options = _resolve_connection_options(scheme, url_obj.host, url_obj.user, url_obj.port)
+        defaults = ConnectionConfig()
+        return {name: options.get(name, getattr(defaults, name)) for name in _DRIVER_ARGUMENTS}
+
+    def stop_reusing(self, uri: str) -> None:
+        """Make the next operation on this server open a new connection, with the current options.
+
+        The old connection is left to whoever still uses it, such as a running copy. An SMB or
+        SFTP session stays in use, as its options no longer matter.
+        """
+        url_obj = parse_vfs_url(uri)
+        if not url_obj or url_obj.scheme.lower() in _CONNECT_ONLY_SCHEMES:
+            return
+        key = self._get_key(url_obj)
+        with self._lock:
+            self._option_changes[key] += 1
+            self._sessions.pop(key, None)
+        from atbcmder.vfs.vfs_manager import VFSManager
+        VFSManager.get_instance().stop_reusing(uri)
+
     def _set_temp_options(self, uri: str, options: Optional[dict[str, Any]]) -> None:
         url_obj = parse_vfs_url(uri)
         if not url_obj:
@@ -157,11 +192,7 @@ class _VFSSessionCache:
                 del self._temp_options[key]
             else:
                 self._temp_options[key] = options
-            if url_obj.scheme.lower() in _CONNECT_ONLY_SCHEMES:
-                return
-            self._sessions.pop(key, None)
-        from atbcmder.vfs.vfs_manager import VFSManager
-        VFSManager.get_instance().stop_reusing(uri)
+        self.stop_reusing(uri)
 
     # --- Issue 6: public accessor methods (avoids callers touching private attrs) ---
 
@@ -241,6 +272,8 @@ class _VFSSessionCache:
 
         scheme = (url_obj.scheme or "").lower()
         key = self._get_key(url_obj)
+        with self._lock:
+            option_changes = self._option_changes[key]  # before the saved options are read
         if not url_obj.password:
             with self._lock:
                 if key in self._temp_passwords:
@@ -381,7 +414,9 @@ class _VFSSessionCache:
                 if existing is not None and existing.is_connected:
                     driver_to_close = driver
                     active_driver = existing
-                elif scheme in _CONNECT_ONLY_SCHEMES or self._temp_options.get(key) == temp_options:
+                elif scheme in _CONNECT_ONLY_SCHEMES or (
+                    self._temp_options.get(key) == temp_options and self._option_changes[key] == option_changes
+                ):
                     driver_to_close = existing
                     self._sessions[key] = driver
                 # else: the options changed meanwhile, so only this caller may use the driver

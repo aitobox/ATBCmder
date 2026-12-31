@@ -159,6 +159,8 @@ try:
     from fsspec.registry import register_implementation
     from atbcmder.vfs.ftp_fsspec import ATBFTPFileSystem
     register_implementation("ftp", ATBFTPFileSystem, clobber=True)
+    # fsspec has no "ftps"; archives on an FTPS server name it as their target (see parse_url).
+    register_implementation("ftps", "atbcmder.vfs.ftps_fsspec.ATBFTPSFileSystem", clobber=True)
 except ImportError:
     pass
 
@@ -356,6 +358,11 @@ class _CloudVFSReadFile(io.RawIOBase):
 
 class CloudVFSAdapter(fsspec.AbstractFileSystem):
     """fsspec adapter bridging BaseNetworkVFS drivers (GDriveVFS, DropboxVFS, WebDAVVFS) to AbstractFileSystem."""
+
+    # fsspec would keep every instance and return it again for "equal" arguments: a closed
+    # connection after a disconnect, or another account's, as drivers print without the user.
+    # VFSManager and VFSSessionCache decide which connections are reused.
+    cachable = False
 
     def __init__(self, driver: Any, **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -646,10 +653,18 @@ class VFSManager:
                 inner_path = inner_path.lstrip("/")
 
             parsed_target = self.parse_url(target_url)
+            target_protocol = parsed_target["scheme"]
+            target_options = dict(parsed_target["fs_kwargs"])
+            if target_options.pop("tls", False):
+                # ftps:// parses to "ftp" plus "tls", which fsspec would open without
+                # checking the certificate. "ftps" is the class that checks it.
+                target_protocol = "ftps"
+            if parsed_target["scheme"] == "ftp" and "encoding" in target_options:
+                target_options["control_encoding"] = target_options.pop("encoding")
 
             fs_kwargs = {
-                "target_protocol": parsed_target["scheme"],
-                "target_options": parsed_target["fs_kwargs"],
+                "target_protocol": target_protocol,
+                "target_options": target_options,
                 "fo": parsed_target["clean_path"]
             }
 
@@ -705,7 +720,9 @@ class VFSManager:
 
             conn_opts = _resolve_connection_options(scheme, host, user, port)
 
-            # Construct cache key: {scheme}://{user}@{host}:{port} or {scheme}://{host}:{port}
+            # Construct cache key: {scheme}://{user}@{host}:{port} or {scheme}://{host}:{port}.
+            # The scheme is the one in the URL, so HTTP and HTTPS (webdav/webdavs) never share
+            # a connection, and neither do two schemes with their own saved options.
             if user:
                 cache_key = f"{scheme}://{user}@{host}:{port}"
             else:
@@ -713,8 +730,6 @@ class VFSManager:
 
             if scheme in ("webdav", "webdavs", "dav", "davs"):
                 http_scheme = "https" if scheme in ("webdavs", "davs") or port == 443 else "http"
-                port_part = f":{port}" if port and ((http_scheme == "http" and port != 80) or (http_scheme == "https" and port != 443)) else ""
-                cache_key = f"webdav://{user}@{host}{port_part}" if user else f"webdav://{host}{port_part}"
 
                 # Constructor arguments of WebDAVFileSystem.
                 fs_kwargs: Dict[str, Any] = {

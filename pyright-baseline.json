@@ -717,19 +717,7 @@
     {
       "file": "src/atbcmder/vfs/vfs_manager.py",
       "rule": "reportAttributeAccessIssue",
-      "message": "Cannot assign to attribute \"_custom_encoding\" for class \"ATBFTPSFileSystem\"",
-      "count": 1
-    },
-    {
-      "file": "src/atbcmder/vfs/vfs_manager.py",
-      "rule": "reportAttributeAccessIssue",
       "message": "Cannot assign to attribute \"_custom_encoding\" for class \"ATBSFTPFileSystem\"",
-      "count": 1
-    },
-    {
-      "file": "src/atbcmder/vfs/vfs_manager.py",
-      "rule": "reportAttributeAccessIssue",
-      "message": "Cannot assign to attribute \"_custom_passive\" for class \"ATBFTPSFileSystem\"",
       "count": 1
     },
     {

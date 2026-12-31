@@ -623,7 +623,7 @@ When you need to quickly access a server without cluttering your permanent confi
    - **Host & Port**: Enter the server address (port auto-populates default values).
    - **Username & Password**: Input connection credentials.
    - **Remote Path**: Starting remote directory (default: `/`).
-   - **Remember password**: Leave unchecked for a single-session ephemeral connection (cached in memory for the active session, or prompted on demand via `NetworkPasswordDialog` when reopening an unremembered saved connection).
+   - **Remember password**: Leave unchecked for a single-session ephemeral connection (cached in memory for the active session, or prompted on demand via `NetworkPasswordDialog` when reopening an unremembered saved connection). When checked, **Connect** stores the password in the system keychain, which needs a saved connection: the one already saved for this server and user gets the new password, otherwise the server is added to **Saved Connections**. Advanced settings are not stored; use **Save Connection** for that.
 3. Click **Test Connection** to verify network handshake and credentials before connecting.
 4. Click **Connect**. ATBCmder immediately opens a new tab in the active panel pointing to the remote server.
 

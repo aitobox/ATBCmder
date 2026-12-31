@@ -1202,14 +1202,17 @@ def _credentials_match(
 
 
 def _session_key_matches(key: str, scheme: str, host: str, user: str, port: int | None) -> bool:
-    """Match a session-cache key (``scheme://user@host:port/...``) exactly."""
+    """Match a session-cache key (``scheme://user@host:port/...``) exactly.
+
+    The key holds the user name percent-encoded, while *user* is the plain name.
+    """
     parsed = urllib.parse.urlparse(key)
     try:
         key_port = parsed.port
     except ValueError:
         return False
     return _credentials_match(
-        parsed.scheme, parsed.hostname, parsed.username,
+        parsed.scheme, parsed.hostname, urllib.parse.unquote(parsed.username or ""),
         key_port, scheme, host, user, port,
     )
 

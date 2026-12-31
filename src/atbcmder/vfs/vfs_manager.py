@@ -564,6 +564,8 @@ class VFSManager:
     def __init__(self) -> None:
         self._fs_cache: OrderedDict[str, AbstractFileSystem] = OrderedDict()
         self._cache_lock: threading.Lock = threading.Lock()
+        # Counts dropped connections: get_fs() must not cache one it began opening before a drop.
+        self._drops = 0
         self._local_fs: LocalFileSystem = LocalFileSystem()
 
     @classmethod
@@ -888,6 +890,7 @@ class VFSManager:
         Get the appropriate fsspec AbstractFileSystem instance and clean path for the given path or URL.
         Caches network and archive filesystem instances.
         """
+        drops = self._drops
         parsed = self.parse_url(path_or_url)
         scheme = parsed["scheme"]
         clean_path = parsed["clean_path"]
@@ -989,6 +992,9 @@ class VFSManager:
                 if isinstance(fs, ZipFileSystem) and fs is not self._fs_cache[cache_key]:
                     fs.close()
                 return self._fs_cache[cache_key], clean_path
+            if drops != self._drops:
+                # Its options may be out of date, so only this caller may use it.
+                return fs, clean_path
             self._fs_cache[cache_key] = fs
             evicted = self._pop_lru_archives_locked() if isinstance(fs, _ARCHIVE_FS_TYPES) else []
         if evicted:
@@ -1049,6 +1055,7 @@ class VFSManager:
             return
             
         with self._cache_lock:
+            self._drops += 1
             fs = self._fs_cache.pop(cache_key, None)
             if fs and hasattr(fs, "close"):
                 try:
@@ -1066,6 +1073,21 @@ class VFSManager:
             VFSSessionCache.disconnect(vfs_uri, _from_manager=True)
         except Exception as exc:
             logger.debug("VFSSessionCache disconnect skipped: %s", exc)  # session may already be disconnected
+
+    def stop_reusing(self, path_or_url: str) -> None:
+        """Make the next get_fs() reconnect to this server, also for archives stored on it.
+
+        Unlike remove_from_cache(), this leaves the connection open for whoever still uses
+        it, so a running copy finishes. It closes once nothing refers to it any more.
+        """
+        cache_key = self.parse_url(path_or_url)["cache_key"]
+        with self._cache_lock:
+            self._drops += 1
+            retired = self._fs_cache.pop(cache_key, None)
+            archive_keys = [k for k in self._fs_cache if k.partition("://::")[2].startswith(f"{cache_key}_")]
+            archives = [self._fs_cache.pop(k) for k in archive_keys]
+        del retired  # outside the lock: dropping the last reference may close a socket
+        self._release_evicted(archives)
 
     def close_archives_backed_by(self, path_or_url: str) -> None:
         """
@@ -1310,7 +1332,10 @@ def _resolve_private_key(scheme: str, host: str, user: str, port: int | None) ->
 
 
 def _resolve_connection_options(scheme: str, host: str, user: str, port: int | None) -> dict[str, Any]:
-    """Look up saved connection advanced options (verify_ssl, passive_mode, timeout, encoding, remote_path)."""
+    """Look up advanced options (verify_ssl, passive_mode, timeout, encoding, remote_path).
+
+    Session-only options from Quick Connect replace those of a saved connection.
+    """
     opts: dict[str, Any] = {}
     try:
         from atbcmder.vfs.connection_manager import ConnectionManager
@@ -1325,6 +1350,13 @@ def _resolve_connection_options(scheme: str, host: str, user: str, port: int | N
                 break
     except Exception:
         logger.warning("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
+
+    from atbcmder.vfs.base_network import VFSURL
+    from atbcmder.vfs.session_cache import VFSSessionCache
+    server = VFSURL(scheme, user, "", host, port or 0, "/")
+    temp_options = VFSSessionCache.get_temp_options(VFSSessionCache.session_key(server.uri))
+    if temp_options is not None:
+        return {**temp_options, "remote_path": opts.get("remote_path", "/")}
     return opts
 
 

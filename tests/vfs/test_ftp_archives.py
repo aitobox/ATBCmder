@@ -20,6 +20,7 @@ import pytest
 from atbcmder.core.fs_loaders import archive_vfs_uri
 from atbcmder.vfs.connection_manager import ConnectionConfig, ConnectionManager
 from atbcmder.vfs.ftp_fsspec import ATBFTPFileSystem
+from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.vfs_manager import VFSManager
 from tests._paths import RAR_FIXTURES_DIR
 from tests.vfs._helpers import MiniFTPServer, ftp_server, self_signed_tls
@@ -79,6 +80,7 @@ def server(server_tls: ssl.SSLContext) -> Iterator[MiniFTPServer]:
     VFSManager.reset_instance()
     yield from ftp_server("350", server_tls)
     VFSManager.reset_instance()
+    VFSSessionCache.close_all()
 
 
 @pytest.fixture
@@ -160,6 +162,30 @@ def test_unticked_box_opens(server: MiniFTPServer, ext: str) -> None:
     _assert_readable(_open(server, ext), ext)
     assert "PASS p" in server.commands
     assert "RETR" in server.protected
+
+
+@every_archive
+@pytest.mark.parametrize("end_session", ["tick again", "open saved connection", "disconnect"])
+def test_box_unticked_in_quick_connect_counts_for_that_session_only(
+    server: MiniFTPServer, ext: str, end_session: str,
+) -> None:
+    _save_connection(server, verify_ssl=True)
+    uri = f"vfs://ftps://u@127.0.0.1:{server.port}/"
+    options: dict[str, Any] = {"timeout": 15, "passive_mode": True, "encoding": "utf-8"}
+    VFSSessionCache.register_temp_options(uri, verify_ssl=False, **options)
+    _assert_readable(_open(server, ext), ext)
+
+    if end_session == "tick again":
+        VFSSessionCache.register_temp_options(uri, verify_ssl=True, **options)
+    elif end_session == "open saved connection":
+        VFSSessionCache.forget_temp_options(uri)
+    else:
+        VFSManager.get_instance().remove_from_cache(uri)
+        VFSSessionCache.disconnect(uri)
+    server.commands.clear()
+    with pytest.raises(ssl.SSLCertVerificationError):
+        _open(server, ext)
+    assert [c for c in server.commands if c != "QUIT"] == ["AUTH TLS"]
 
 
 @every_archive

@@ -162,6 +162,7 @@ def resolve_or_prompt_network_credentials(
     VFSSessionCache.register_temp_password(target_uri, entered_password)
     if target_uri != uri:
         VFSSessionCache.register_temp_password(uri, entered_password)
+        VFSSessionCache.move_temp_options(uri, target_uri)
         if private_key:
             VFSSessionCache.register_temp_private_key(target_uri, private_key)
 

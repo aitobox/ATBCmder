@@ -11,6 +11,27 @@ from atbcmder.vfs.registry import create_driver
 
 logger = logging.getLogger(__name__)
 
+# The advanced options each protocol uses, by their ConnectionConfig names. Others are dropped:
+# a dialog keeps the state of the controls it disables for a protocol, and an SSL box left
+# unticked there must not turn off certificate checks (WebDAV on port 443 uses TLS too).
+_PROTOCOL_OPTIONS: dict[str, tuple[str, ...]] = {
+    "smb": ("timeout",),
+    "sftp": ("timeout",),
+    "ftp": ("timeout", "passive_mode", "encoding"),
+    "ftps": ("timeout", "passive_mode", "encoding", "verify_ssl"),
+    "webdav": ("timeout",),
+    "webdavs": ("timeout", "verify_ssl"),
+}
+# ConnectionConfig name -> driver argument.
+_DRIVER_ARGUMENTS = {
+    "timeout": "timeout",
+    "passive_mode": "passive",
+    "encoding": "encoding",
+    "verify_ssl": "verify_ssl",
+}
+# SMB and SFTP only use their timeout while connecting, so an open session need not be replaced.
+_CONNECT_ONLY_SCHEMES = ("smb", "sftp")
+
 
 def _smb_share(path: str) -> str:
     """Return the share name in an SMB *path*, ready to compare (SMB ignores case)."""
@@ -23,6 +44,7 @@ class _VFSSessionCache:
         self._temp_passwords: dict[str, str] = {}
         self._temp_private_keys: dict[str, str] = {}
         self._temp_client_credentials: dict[str, tuple[str, str]] = {}
+        self._temp_options: dict[str, dict[str, Any]] = {}
         self.last_error: str = ""
         self._lock = threading.Lock()
 
@@ -88,6 +110,58 @@ class _VFSSessionCache:
         with self._lock:
             return self._temp_client_credentials.get(key, ("", ""))
 
+    def register_temp_options(
+        self, uri: str, *, timeout: int, passive_mode: bool, encoding: str, verify_ssl: bool,
+    ) -> None:
+        """Use these advanced options for the server of *uri* until its session ends.
+
+        They replace all advanced options of a saved connection for that server; the saved
+        connection itself is not changed. :meth:`disconnect` and :meth:`forget_temp_options`
+        end their use, a reconnect after a dropped connection does not.
+
+        If they differ from the current ones, the next operation opens a new connection.
+        The old connection is left to whoever still uses it, such as a running copy.
+        """
+        url_obj = parse_vfs_url(uri)
+        used = _PROTOCOL_OPTIONS.get(url_obj.scheme.lower(), ()) if url_obj else ()
+        if used:
+            options = {"timeout": timeout, "passive_mode": passive_mode,
+                       "encoding": encoding, "verify_ssl": verify_ssl}
+            self._set_temp_options(uri, {name: options[name] for name in used})
+
+    def forget_temp_options(self, uri: str) -> None:
+        """Go back to the saved (or default) options, as when a saved connection is opened."""
+        self._set_temp_options(uri, None)
+
+    def move_temp_options(self, uri: str, new_uri: str) -> None:
+        """Move the options to *new_uri*: the same server with the user name entered later."""
+        options = self.get_temp_options(self.session_key(uri))
+        if options is not None:
+            self.forget_temp_options(uri)
+            self._set_temp_options(new_uri, options)
+
+    def get_temp_options(self, key: str) -> Optional[dict[str, Any]]:
+        """Return the session-only options for *key*, by ConnectionConfig name, or None."""
+        with self._lock:
+            return self._temp_options.get(key)
+
+    def _set_temp_options(self, uri: str, options: Optional[dict[str, Any]]) -> None:
+        url_obj = parse_vfs_url(uri)
+        if not url_obj:
+            return
+        key = self._get_key(url_obj)
+        with self._lock:
+            if self._temp_options.get(key) == options:
+                return
+            if options is None:
+                del self._temp_options[key]
+            else:
+                self._temp_options[key] = options
+            if url_obj.scheme.lower() in _CONNECT_ONLY_SCHEMES:
+                return
+            self._sessions.pop(key, None)
+        from atbcmder.vfs.vfs_manager import VFSManager
+        VFSManager.get_instance().stop_reusing(uri)
 
     # --- Issue 6: public accessor methods (avoids callers touching private attrs) ---
 
@@ -225,6 +299,7 @@ class _VFSSessionCache:
             logger.warning("Could not look up saved connection credentials", exc_info=True)
 
         with self._lock:
+            temp_options = self._temp_options.get(key)
             if key in self._sessions:
                 driver = self._sessions[key]
                 if driver.is_connected:
@@ -267,6 +342,11 @@ class _VFSSessionCache:
                 if saved_root == "/" or url_norm == saved_root or url_norm.startswith(saved_root + "/"):
                     url_obj.path = saved_root
 
+        if temp_options is not None:
+            for argument in _DRIVER_ARGUMENTS.values():
+                kwargs.pop(argument, None)
+            kwargs.update({_DRIVER_ARGUMENTS[name]: value for name, value in temp_options.items()})
+
         if scheme in ("gdrive", "dropbox"):
             custom_cid = ""
             custom_sec = ""
@@ -297,18 +377,14 @@ class _VFSSessionCache:
             active_driver = driver
             with self._lock:
                 # Double-check if another thread already connected while we were connecting
-                if key in self._sessions:
-                    existing = self._sessions[key]
-                    if existing.is_connected:
-                        driver_to_close = driver
-                        active_driver = existing
-                    else:
-                        driver_to_close = existing
-                        self._sessions[key] = driver
-                        active_driver = driver
-                else:
+                existing = self._sessions.get(key)
+                if existing is not None and existing.is_connected:
+                    driver_to_close = driver
+                    active_driver = existing
+                elif scheme in _CONNECT_ONLY_SCHEMES or self._temp_options.get(key) == temp_options:
+                    driver_to_close = existing
                     self._sessions[key] = driver
-                    active_driver = driver
+                # else: the options changed meanwhile, so only this caller may use the driver
 
             if driver_to_close is not None:
                 try:
@@ -329,7 +405,8 @@ class _VFSSessionCache:
         """Close the cached session for *uri*.
 
         ``_from_manager`` is set by ``VFSManager.remove_from_cache`` to avoid
-        mutual recursion between the two caches.
+        mutual recursion between the two caches. That call drops a stale connection
+        to open it again, so the session-only options stay.
         """
         url_obj = parse_vfs_url(uri)
         if not url_obj:
@@ -337,6 +414,8 @@ class _VFSSessionCache:
         key = self._get_key(url_obj)
         with self._lock:
             driver = self._sessions.pop(key, None)
+            if not _from_manager:
+                self._temp_options.pop(key, None)
         if driver:
             try:
                 driver.close()
@@ -362,6 +441,7 @@ class _VFSSessionCache:
         """
         with self._lock:
             driver = self._sessions.pop(key, None)
+            self._temp_options.pop(key, None)
         if driver:
             try:
                 driver.close()
@@ -380,6 +460,7 @@ class _VFSSessionCache:
         with self._lock:
             drivers_to_close = list(self._sessions.values())
             self._sessions.clear()
+            self._temp_options.clear()
 
         for driver in drivers_to_close:
             try:

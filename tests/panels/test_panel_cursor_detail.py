@@ -43,8 +43,16 @@ def _render(widget: PanelCursorDetailWidget) -> QImage:
 
 
 def _has_color(image: QImage, name: str) -> bool:
-    want = QColor(name).rgb()
-    return any(image.pixel(x, y) == want for y in range(image.height()) for x in range(image.width()))
+    """True when text of that color was painted, whatever the font's antialiasing."""
+    want = QColor(name)
+    for y in range(image.height()):
+        for x in range(image.width()):
+            got = image.pixelColor(x, y)
+            if got.alpha() > 100 and max(
+                abs(got.red() - want.red()), abs(got.green() - want.green()), abs(got.blue() - want.blue())
+            ) <= 6:
+                return True
+    return False
 
 
 def test_widget_never_forces_the_panel_wider(widget) -> None:

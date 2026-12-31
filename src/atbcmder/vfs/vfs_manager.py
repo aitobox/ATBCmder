@@ -659,8 +659,8 @@ class VFSManager:
                 # ftps:// parses to "ftp" plus "tls", which fsspec would open without
                 # checking the certificate. "ftps" is the class that checks it.
                 target_protocol = "ftps"
-                if "encoding" in target_options:
-                    target_options["control_encoding"] = target_options.pop("encoding")
+            if parsed_target["scheme"] == "ftp" and "encoding" in target_options:
+                target_options["control_encoding"] = target_options.pop("encoding")
 
             fs_kwargs = {
                 "target_protocol": target_protocol,

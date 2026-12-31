@@ -64,9 +64,25 @@ class ATBFTPFileSystem(FTPFileSystem):
     # Changed only while holding _lock, so it counts the lock holder's operations alone.
     _op_depth = 0
 
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
+    def __init__(
+        self,
+        *args: Any,
+        passive_mode: Optional[bool] = None,
+        control_encoding: str = "",
+        **kwargs: Any,
+    ) -> None:
+        """``passive_mode`` and ``control_encoding`` are the saved connection's options.
+
+        They are for archives stored on the server, whose filesystem fsspec creates itself.
+        fsspec.open() keeps an argument named ``encoding``, so that name would not get here.
+        """
         # Held for every use of the control connection; reentrant, as operations nest.
         self._lock = threading.RLock()
+        # Read by _connect(), which super().__init__ calls.
+        if passive_mode is not None:
+            self._custom_passive = passive_mode
+        if control_encoding:
+            self._custom_encoding = control_encoding
         super().__init__(*args, **kwargs)
 
     def supports_rest(self) -> bool:

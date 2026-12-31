@@ -1,13 +1,12 @@
-"""Archives stored on an FTPS server are opened with that connection's settings.
+"""Archives stored on an FTP or FTPS server are opened with that connection's settings.
 
 Regression: ``vfs://zip://::ftps://…`` went through fsspec's own FTPS client, which never
-checks the certificate, so the password was sent to any server that answered. The same path
-also lost the saved "Passive mode" and "Encoding" options.
+checks the certificate, so the password was sent to any server that answered. For both
+protocols the same path also lost the saved "Passive mode" and "Encoding" options.
 """
 
 from __future__ import annotations
 
-import ftplib
 import io
 import ssl
 import tarfile
@@ -20,6 +19,7 @@ import pytest
 
 from atbcmder.core.fs_loaders import archive_vfs_uri
 from atbcmder.vfs.connection_manager import ConnectionConfig, ConnectionManager
+from atbcmder.vfs.ftp_fsspec import ATBFTPFileSystem
 from atbcmder.vfs.vfs_manager import VFSManager
 from tests._paths import RAR_FIXTURES_DIR
 from tests.vfs._helpers import MiniFTPServer, ftp_server, self_signed_tls
@@ -81,9 +81,34 @@ def server(server_tls: ssl.SSLContext) -> Iterator[MiniFTPServer]:
     VFSManager.reset_instance()
 
 
+@pytest.fixture
+def plain_server() -> Iterator[MiniFTPServer]:
+    VFSManager.reset_instance()
+    yield from ftp_server("350")
+    VFSManager.reset_instance()
+
+
+@pytest.fixture
+def connections(monkeypatch: pytest.MonkeyPatch) -> list[ATBFTPFileSystem]:
+    """Every FTP or FTPS connection opened during the test."""
+    opened: list[ATBFTPFileSystem] = []
+    original = ATBFTPFileSystem.__init__
+
+    def record(self: ATBFTPFileSystem, *args: Any, **kwargs: Any) -> None:
+        original(self, *args, **kwargs)
+        opened.append(self)
+
+    monkeypatch.setattr(ATBFTPFileSystem, "__init__", record)
+    return opened
+
+
+def _scheme(server: MiniFTPServer) -> str:
+    return "ftps" if server.tls else "ftp"
+
+
 def _save_connection(server: MiniFTPServer, **options: Any) -> None:
     assert ConnectionManager().add_connection(ConnectionConfig(
-        label="ftps", scheme="ftps", host="127.0.0.1", port=server.port, user="u",
+        label="saved", scheme=_scheme(server), host="127.0.0.1", port=server.port, user="u",
         password="p", save_password=True, **options,
     ))
 
@@ -94,7 +119,7 @@ def _open(server: MiniFTPServer, ext: str, name: str = "a", password: str = "") 
     # The server sees file names as the raw bytes the client sent.
     path, encoding = f"/{name}.{ext}", "utf-8" if name.isascii() else "gbk"
     server.files[path.encode(encoding).decode("latin-1")] = ARCHIVES[ext][0]()
-    uri = archive_vfs_uri(f"vfs://ftps://{login}@127.0.0.1:{server.port}{path}")
+    uri = archive_vfs_uri(f"vfs://{_scheme(server)}://{login}@127.0.0.1:{server.port}{path}")
     assert uri
     return VFSManager.get_instance().get_fs(uri)[0]
 
@@ -138,50 +163,54 @@ def test_unticked_box_opens(server: MiniFTPServer, ext: str) -> None:
 
 
 @every_archive
+@pytest.mark.parametrize("server_fixture", ["plain_server", "server"], ids=["ftp", "ftps"])
 def test_other_options_reach_the_connection(
-    server: MiniFTPServer, monkeypatch: pytest.MonkeyPatch, ext: str,
+    request: pytest.FixtureRequest, connections: list[ATBFTPFileSystem], server_fixture: str, ext: str,
 ) -> None:
-    clients: list[ftplib.FTP_TLS] = []
-
-    class RecordedFTPS(ftplib.FTP_TLS):
-        def __init__(self, *args: Any, **kwargs: Any) -> None:
-            super().__init__(*args, **kwargs)
-            clients.append(self)
-
-    monkeypatch.setattr("ftplib.FTP_TLS", RecordedFTPS)
+    server: MiniFTPServer = request.getfixturevalue(server_fixture)
     _save_connection(server, verify_ssl=False, passive_mode=False, encoding="gbk", timeout=7)
     _assert_readable(_open(server, ext, name="资料"), ext)  # found only if its name is sent as GBK
     assert server.sent("PORT") and not server.sent("PASV")
-    assert [client.timeout for client in clients] == [7]
+    assert [fs.ftp.timeout for fs in connections] == [7]
+
+
+@every_archive
+def test_ftp_defaults_without_a_saved_connection(
+    plain_server: MiniFTPServer, connections: list[ATBFTPFileSystem], ext: str,
+) -> None:
+    _assert_readable(_open(plain_server, ext, password="p"), ext)
+    assert [fs.ftp.encoding for fs in connections] == ["latin-1"]
+    assert plain_server.sent("PASV") and not plain_server.sent("PORT")
+
+
+@every_archive
+def test_ftp_options_survive_a_reconnect(
+    plain_server: MiniFTPServer, connections: list[ATBFTPFileSystem], ext: str,
+) -> None:
+    _save_connection(plain_server, passive_mode=False, encoding="gbk")
+    _open(plain_server, ext, name="资料")
+    plain_server.commands.clear()
+    plain_server.drop_idle()
+    (fs,) = connections
+    fs.invalidate_cache()
+    assert [entry["name"] for entry in fs.ls("/")] == [f"/资料.{ext}"]
+    assert plain_server.sent("USER")
+    assert plain_server.sent("PORT") and not plain_server.sent("PASV")
 
 
 @every_archive
 def test_reconnect_checks_the_certificate_again(
-    server: MiniFTPServer, tls_folder: Path, monkeypatch: pytest.MonkeyPatch, ext: str,
+    server: MiniFTPServer, tls_folder: Path, monkeypatch: pytest.MonkeyPatch,
+    connections: list[ATBFTPFileSystem], ext: str,
 ) -> None:
     """A dropped connection logs in again by itself, so that login must be checked as well."""
     with monkeypatch.context() as trusted:
         trusted.setenv("SSL_CERT_FILE", str(tls_folder / "cert.pem"))
-        remote = _backing_connection(monkeypatch, lambda: _open(server, ext, password="p"))
+        _open(server, ext, password="p")
     server.commands.clear()
     server.drop_idle()
+    (fs,) = connections
+    fs.invalidate_cache()  # a cached listing needs no connection
     with pytest.raises(ssl.SSLCertVerificationError):
-        remote.ls("/")
+        fs.ls("/")
     assert server.commands == ["AUTH TLS"]
-
-
-def _backing_connection(monkeypatch: pytest.MonkeyPatch, open_archive: Callable[[], Any]) -> Any:
-    """The FTP filesystem that ``open_archive`` connects with."""
-    from atbcmder.vfs.ftp_fsspec import ATBFTPFileSystem
-
-    connected: list[Any] = []
-    original = ATBFTPFileSystem.__init__
-
-    def record(self: Any, *args: Any, **kwargs: Any) -> None:
-        original(self, *args, **kwargs)
-        connected.append(self)
-
-    monkeypatch.setattr(ATBFTPFileSystem, "__init__", record)
-    open_archive()
-    assert len(connected) == 1
-    return connected[0]

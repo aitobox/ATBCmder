@@ -66,8 +66,14 @@ class ATBSFTPFileSystem(SFTPFileSystem):
     def _connect(self) -> None:
         logger.debug("Connecting to SFTP server %s", self.host)
         client = make_verifying_client()
+        ssh_kwargs = dict(self.ssh_kwargs)
+        key_file = ssh_kwargs.get("key_filename")
+        if key_file and ssh_kwargs.get("password") and not os.path.isfile(key_file):
+            # paramiko would stop at the missing file and never try the password.
+            logger.warning("Private key %s not found, using the password", key_file)
+            del ssh_kwargs["key_filename"]
         try:
-            client.connect(self.host, **self.ssh_kwargs)
+            client.connect(self.host, **ssh_kwargs)
             ftp = client.open_sftp()
         except paramiko.BadHostKeyException as exc:
             client.close()

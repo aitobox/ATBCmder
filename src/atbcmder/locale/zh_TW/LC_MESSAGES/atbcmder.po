@@ -18915,3 +18915,19 @@ msgstr "空資料夾"
 #: src/atbcmder/core/cursor_detail_probe.py:362
 msgid "More than %d items"
 msgstr "超過 %d 個項目"
+
+#: src/atbcmder/ui/network_password_dialog.py:150
+msgid "Enter the passphrase for the private key %s"
+msgstr "請輸入私鑰 %s 的密碼片語"
+
+#: src/atbcmder/ui/network_password_dialog.py:158
+msgid "Passphrase:"
+msgstr "密碼片語："
+
+#: src/atbcmder/ui/network_password_dialog.py:154
+msgid "Private key file not found: %s"
+msgstr "未找到私鑰檔案：%s"
+
+#: src/atbcmder/ui/network_password_dialog.py:161
+msgid "passphrase"
+msgstr "密碼片語"

@@ -19261,3 +19261,19 @@ msgstr "Prázdny priečinok"
 #: src/atbcmder/core/cursor_detail_probe.py:362
 msgid "More than %d items"
 msgstr "Viac ako %d položiek"
+
+#: src/atbcmder/ui/network_password_dialog.py:150
+msgid "Enter the passphrase for the private key %s"
+msgstr "Zadajte prístupovú frázu k súkromnému kľúču %s"
+
+#: src/atbcmder/ui/network_password_dialog.py:158
+msgid "Passphrase:"
+msgstr "Prístupová fráza:"
+
+#: src/atbcmder/ui/network_password_dialog.py:154
+msgid "Private key file not found: %s"
+msgstr "Súbor súkromného kľúča sa nenašiel: %s"
+
+#: src/atbcmder/ui/network_password_dialog.py:161
+msgid "passphrase"
+msgstr "prístupová fráza"

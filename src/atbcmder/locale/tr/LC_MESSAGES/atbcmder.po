@@ -19246,3 +19246,19 @@ msgstr "Boş klasör"
 #: src/atbcmder/core/cursor_detail_probe.py:362
 msgid "More than %d items"
 msgstr "%d öğeden fazla"
+
+#: src/atbcmder/ui/network_password_dialog.py:150
+msgid "Enter the passphrase for the private key %s"
+msgstr "%s özel anahtarının parolasını girin"
+
+#: src/atbcmder/ui/network_password_dialog.py:158
+msgid "Passphrase:"
+msgstr "Anahtar parolası:"
+
+#: src/atbcmder/ui/network_password_dialog.py:154
+msgid "Private key file not found: %s"
+msgstr "Özel anahtar dosyası bulunamadı: %s"
+
+#: src/atbcmder/ui/network_password_dialog.py:161
+msgid "passphrase"
+msgstr "anahtar parolası"

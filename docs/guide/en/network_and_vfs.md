@@ -285,7 +285,7 @@ ATBCmder includes a multi-protocol network client engine capable of mounting, br
 Backed by the industry-standard `paramiko` SSH engine, ATBCmder's SFTP driver establishes encrypted tunnels over port 22:
 
 - **Host Key Safety (`WarningPolicy`)**: In compliance with strict security requirements, ATBCmder automatically consults your local `~/.ssh/known_hosts` file. When connecting to a known host, host keys are cryptographically verified. If an unknown server is encountered, ATBCmder emits a safety warning rather than silently trusting unexpected public keys.
-- **SSH Key Authentication**: In addition to standard password authentication, ATBCmder supports SSH private key files (`~/.ssh/id_rsa`, `~/.ssh/id_ed25519`).
+- **SSH Key Authentication**: In addition to standard password authentication, ATBCmder supports SSH private key files (`~/.ssh/id_rsa`, `~/.ssh/id_ed25519`). A key that works as it is connects without a password prompt. ATBCmder asks for the passphrase of an encrypted key, unless your SSH agent already holds that key, and asks for the account password when the key file does not exist.
 - **UNIX Attribute Mapping**: Preserves remote octal file modes (`chmod`), user/group ownership strings, and exact POSIX modification timestamps.
 
 #### FTP & FTPS (Explicit / Implicit SSL)

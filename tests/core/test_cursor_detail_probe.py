@@ -1,8 +1,10 @@
 """Tests for the cursor detail probe and its localized formatting."""
 from __future__ import annotations
 
+import json
 import os
-import sys
+import struct
+import subprocess
 import wave
 import zipfile
 from pathlib import Path
@@ -11,6 +13,7 @@ import pytest
 from PIL import Image
 
 from atbcmder.core import cursor_detail_probe as probe_mod
+from atbcmder.core import video_header
 from atbcmder.core.cursor_detail_probe import (
     NO_DETAIL,
     CursorDetailData,
@@ -267,3 +270,139 @@ def test_format_duration(seconds, text) -> None:
 
 def test_no_detail_formats_empty() -> None:
     assert format_cursor_detail(NO_DETAIL) == ("", "", False)
+
+
+# -- video -------------------------------------------------------------------
+
+def _box(kind: bytes, *parts: bytes) -> bytes:
+    body = b"".join(parts)
+    return struct.pack(">I4s", len(body) + 8, kind) + body
+
+
+def _mvhd(timescale: int, duration: int, *, version: int = 0) -> bytes:
+    if version:
+        return _box(b"mvhd", struct.pack(">I16xIQ", 1 << 24, timescale, duration), bytes(80))
+    return _box(b"mvhd", struct.pack(">I8xII", 0, timescale, duration), bytes(80))
+
+
+def _trak(handler: bytes, width: int, height: int, *, rotated: bool = False, version: int = 0) -> bytes:
+    one = 0x10000
+    matrix = (0, one, 0, -one, 0, 0, 0, 0, 0x40000000) if rotated else (one, 0, 0, 0, one, 0, 0, 0, 0x40000000)
+    head = struct.pack(">I32x", 1 << 24) if version else struct.pack(">I20x", 0)
+    tkhd = _box(b"tkhd", head, bytes(16), struct.pack(">9i", *matrix), struct.pack(">II", width << 16, height << 16))
+    return _box(b"trak", tkhd, _box(b"mdia", _box(b"mdhd", bytes(24)), _box(b"hdlr", bytes(8), handler, bytes(13))))
+
+
+def _ebml(element_id: int, body: bytes) -> bytes:
+    raw_id = element_id.to_bytes((element_id.bit_length() + 7) // 8, "big")
+    return raw_id + (len(body) | (1 << 28)).to_bytes(4, "big") + body
+
+
+def _mkv() -> bytes:
+    info = _ebml(0x1549A966, _ebml(0x2AD7B1, (1_000_000).to_bytes(3, "big")) + _ebml(0x4489, struct.pack(">d", 65_000)))
+    audio = _ebml(0xAE, _ebml(0x83, b"\x02"))
+    video = _ebml(0xAE, _ebml(0x83, b"\x01") + _ebml(0xE0, _ebml(0xB0, b"\x07\x80") + _ebml(0xBA, b"\x04\x38")))
+    segment = info + _ebml(0x1654AE6B, audio + video)
+    # A live-muxed segment has an unknown size (all value bits set).
+    return _ebml(0x1A45DFA3, b"") + b"\x18\x53\x80\x67\x01" + b"\xff" * 7 + segment
+
+
+def _avi(frames: int, total: int | None = None) -> bytes:
+    avih = struct.pack("<14I", 40_000, 0, 0, 0, frames, 0, 1, 0, 640, 480, 0, 0, 0, 0)
+    body = b"hdrl" + b"avih" + struct.pack("<I", len(avih)) + avih
+    if total is not None:
+        body += b"LIST" + struct.pack("<I", 16) + b"odml" + b"dmlh" + struct.pack("<II", 4, total)
+    chunk = b"LIST" + struct.pack("<I", len(body)) + body
+    return b"RIFF" + struct.pack("<I", len(chunk) + 4) + b"AVI " + chunk
+
+
+@pytest.fixture
+def no_ffprobe(monkeypatch) -> None:
+    monkeypatch.setattr(video_header.shutil, "which", lambda name: None)
+
+
+_FTYP = _box(b"ftyp", b"isom" + bytes(4))
+_AUDIO_TRAK = _trak(b"soun", 0, 0)
+
+
+@pytest.mark.parametrize(("name", "data", "expected"), [
+    ("a.mp4", _FTYP + _box(b"moov", _mvhd(1000, 65_000), _AUDIO_TRAK, _trak(b"vide", 1920, 1080)), "1920×1080 · 01:05"),
+    ("late.mov", _FTYP + _box(b"mdat", bytes(5000)) + _box(b"moov", _mvhd(600, 600), _trak(b"vide", 64, 48)), "64×48 · 00:01"),
+    ("phone.mp4", _FTYP + _box(b"moov", _mvhd(1, 3725), _trak(b"vide", 1920, 1080, rotated=True)), "1080×1920 · 1:02:05"),
+    ("v1.m4v", _box(b"moov", _mvhd(10, 100, version=1), _trak(b"vide", 320, 240, version=1)), "320×240 · 00:10"),
+    ("big.3gp", struct.pack(">I4sQ", 1, b"mdat", 16 + 32) + bytes(32) + _box(b"moov", _mvhd(1, 5)), "00:05"),
+    ("unknown.mp4", _box(b"moov", _mvhd(1000, 0xFFFFFFFF), _trak(b"vide", 320, 240)), "320×240"),
+    ("a.mkv", _mkv(), "1920×1080 · 01:05"),
+    ("a.webm", _mkv(), "1920×1080 · 01:05"),
+    ("a.avi", _avi(250), "640×480 · 00:10"),
+    ("opendml.avi", _avi(250, 1500), "640×480 · 01:00"),
+])
+def test_video_headers(tmp_path, no_ffprobe, name, data, expected) -> None:
+    f = tmp_path / name
+    f.write_bytes(data)
+    assert format_cursor_detail(_probe(f)) == (expected, "", False)
+
+
+@pytest.mark.parametrize("name", ["a.mp4", "a.mkv", "a.avi", "a.wmv"])
+@pytest.mark.parametrize("data", [
+    b"\0", b"\xff" * 64, bytes(4096), b"RIFF\0\0\0\0AVI LIST\xff\xff\xff\xffhdrlavih",
+    _box(b"moov", b"\0\0\0\x08mvhd"), _box(b"moov", b"\0\0\0\x01mvhd"), _mkv()[:40],
+])
+def test_damaged_video_headers_have_no_detail(tmp_path, no_ffprobe, name, data) -> None:
+    f = tmp_path / name
+    f.write_bytes(data)
+    assert _probe(f) is NO_DETAIL
+
+
+def test_mpeg_ts_is_video_and_typescript_is_text(tmp_path, monkeypatch) -> None:
+    calls: list[str] = []
+
+    def fake(path: str) -> video_header.VideoInfo:
+        calls.append(path)
+        return video_header.VideoInfo(720, 576, 9)
+
+    monkeypatch.setattr(probe_mod, "read_video_info", fake)
+    stream, script = tmp_path / "stream.ts", tmp_path / "script.ts"
+    stream.write_bytes((b"\x47" + bytes(187)) * 20)
+    script.write_text("let a = 1;\n")
+    assert _probe(stream).kind is DetailKind.VIDEO
+    assert _probe(script).kind is DetailKind.TEXT
+    assert calls == [str(stream)]
+
+
+def _fake_ffprobe(monkeypatch, result: object) -> list[list[str]]:
+    commands: list[list[str]] = []
+
+    def run(command: list[str], **kwargs: object) -> object:
+        assert kwargs["timeout"] == 0.8
+        commands.append(command)
+        if isinstance(result, Exception):
+            raise result
+        return subprocess.CompletedProcess(command, 0, stdout=result)
+
+    monkeypatch.setattr(video_header.shutil, "which", lambda name: "/bin/ffprobe")
+    monkeypatch.setattr(video_header.subprocess, "run", run)
+    return commands
+
+
+def test_ffprobe_only_runs_when_headers_are_unknown(tmp_path, monkeypatch) -> None:
+    report = {"streams": [{"width": 640, "height": 360, "side_data_list": [{"rotation": -90}]}],
+              "format": {"duration": "61.2"}}
+    commands = _fake_ffprobe(monkeypatch, json.dumps(report).encode())
+    known, other = tmp_path / "a.avi", tmp_path / "a.wmv"
+    known.write_bytes(_avi(250))
+    other.write_bytes(b"x")
+    assert _probe(known).duration == 10
+    assert commands == []
+    assert format_cursor_detail(_probe(other))[0] == "360×640 · 01:01"
+    assert commands[0][-1] == str(other)
+
+
+@pytest.mark.parametrize("result", [
+    subprocess.TimeoutExpired("ffprobe", 0.8), OSError("gone"), b"", b"not json", b'{"format": {"duration": "N/A"}}',
+])
+def test_ffprobe_failures_have_no_detail(tmp_path, monkeypatch, result) -> None:
+    _fake_ffprobe(monkeypatch, result)
+    f = tmp_path / "a.flv"
+    f.write_bytes(b"x")
+    assert _probe(f) is NO_DETAIL

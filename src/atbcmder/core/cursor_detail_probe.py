@@ -28,10 +28,14 @@ from .file_type_registry import (
     SNIFF_SIZE,
     TEXT_EXTENSIONS,
     TEXT_FILENAMES,
+    VIDEO_EXTENSIONS,
+    ContentKind,
     sniff_bytes,
+    sniff_file,
 )
 from .fs_entry import _format_size
 from .i18n import safe_ntr, safe_tr, tr
+from .video_header import read_video_info
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +47,8 @@ MAX_TEXT_SIZE = 512 * 1024
 MAX_ANIMATION_SIZE = 32 * 1024 ** 2
 
 ZIP_EXTENSIONS: frozenset[str] = frozenset({".zip", ".cbz", ".jar", ".apk", ".epub"})
+# ``.ts`` is absent: it is TypeScript unless the content is an MPEG stream.
+_VIDEO_EXTENSIONS: frozenset[str] = VIDEO_EXTENSIONS | {".ogv", ".3gp", ".mpg", ".mpeg"}
 _ANIMATED_EXTENSIONS: frozenset[str] = frozenset({".gif", ".webp", ".png"})
 # The first image in a camera RAW file is often a small embedded preview, so
 # its header would report the wrong size.
@@ -206,6 +212,8 @@ def _probe_file(path: str, size: int) -> CursorDetailData:
         return _probe_audio(path) if size <= MAX_AUDIO_SIZE else NO_DETAIL
     if ext in ZIP_EXTENSIONS:
         return _probe_zip(path) if size <= MAX_ZIP_SIZE else NO_DETAIL
+    if ext in _VIDEO_EXTENSIONS or (ext == ".ts" and _is_mpeg_stream(path)):
+        return _probe_video(path)
     is_text_name = ext in TEXT_EXTENSIONS or name in TEXT_FILENAMES
     if not is_text_name and (ext in EXTENSION_TO_PANEL or ext in KNOWN_BINARY_EXTENSIONS):
         return NO_DETAIL
@@ -275,6 +283,19 @@ def _probe_audio(path: str) -> CursorDetailData:
         bitrate=int(getattr(info, "bitrate", 0) or 0),
         sample_rate=int(getattr(info, "sample_rate", 0) or 0),
     )
+
+
+def _is_mpeg_stream(path: str) -> bool:
+    sniff = sniff_file(path)
+    return sniff is not None and sniff.kind is ContentKind.MPEG_TS
+
+
+def _probe_video(path: str) -> CursorDetailData:
+    info = read_video_info(path)
+    if not info:
+        return NO_DETAIL
+    return CursorDetailData(
+        kind=DetailKind.VIDEO, width=info.width, height=info.height, duration=info.duration)
 
 
 def _probe_zip(path: str) -> CursorDetailData:

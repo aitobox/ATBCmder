@@ -38,8 +38,13 @@ class ATBFTPSFileSystem(ATBFTPFileSystem):
         *args: Any,
         verify_ssl: bool = True,
         passive_mode: bool = True,
+        control_encoding: str = "",
         **kwargs: Any,
     ) -> None:
+        # Same as ``encoding``, for callers that go through fsspec.open(): it keeps an
+        # ``encoding`` argument for itself instead of passing it to the filesystem.
+        if control_encoding:
+            kwargs["encoding"] = control_encoding
         # Set before super().__init__, which calls _connect().
         self._verify_ssl = bool(verify_ssl)
         self._passive_mode = bool(passive_mode)

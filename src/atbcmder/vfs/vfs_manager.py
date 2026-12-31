@@ -159,6 +159,8 @@ try:
     from fsspec.registry import register_implementation
     from atbcmder.vfs.ftp_fsspec import ATBFTPFileSystem
     register_implementation("ftp", ATBFTPFileSystem, clobber=True)
+    # fsspec has no "ftps"; archives on an FTPS server name it as their target (see parse_url).
+    register_implementation("ftps", "atbcmder.vfs.ftps_fsspec.ATBFTPSFileSystem", clobber=True)
 except ImportError:
     pass
 
@@ -646,10 +648,18 @@ class VFSManager:
                 inner_path = inner_path.lstrip("/")
 
             parsed_target = self.parse_url(target_url)
+            target_protocol = parsed_target["scheme"]
+            target_options = dict(parsed_target["fs_kwargs"])
+            if target_options.pop("tls", False):
+                # ftps:// parses to "ftp" plus "tls", which fsspec would open without
+                # checking the certificate. "ftps" is the class that checks it.
+                target_protocol = "ftps"
+                if "encoding" in target_options:
+                    target_options["control_encoding"] = target_options.pop("encoding")
 
             fs_kwargs = {
-                "target_protocol": parsed_target["scheme"],
-                "target_options": parsed_target["fs_kwargs"],
+                "target_protocol": target_protocol,
+                "target_options": target_options,
                 "fo": parsed_target["clean_path"]
             }
 

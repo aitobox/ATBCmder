@@ -17,11 +17,13 @@ from collections import OrderedDict
 from typing import Any, Dict, Optional, Tuple, TYPE_CHECKING
 
 import fsspec
+from fsspec.core import OpenFile
 from fsspec.implementations.local import LocalFileSystem
 from fsspec.implementations.zip import ZipFileSystem
 
 # Imported for its side effect: registers the custom 7z fsspec backend.
 import atbcmder.vfs.sevenzip_fs  # noqa: F401
+from atbcmder.vfs.base_network import split_chained_vfs
 from atbcmder.vfs.sevenzip_fs import SevenZipFileSystem
 from atbcmder.vfs.rar_fs import RarFileSystem, parse_panel_rar_path
 from atbcmder.vfs.zip_fs import parse_panel_zip_path, prepare_zip_filesystem
@@ -640,15 +642,9 @@ class VFSManager:
             }
 
         # Handle fsspec protocol chaining (e.g. zip://subdir::sftp://host/file.zip)
-        if "::" in url:
-            prefix, target_url = url.rsplit("::", 1)
-            
-            if "://" in prefix:
-                scheme, inner_path = prefix.split("://", 1)
-            else:
-                scheme = prefix
-                inner_path = ""
-            
+        if chain := split_chained_vfs(url):
+            scheme, inner_path, target_url = chain
+
             if inner_path.startswith("/"):
                 inner_path = inner_path.lstrip("/")
 
@@ -935,6 +931,15 @@ class VFSManager:
         if scheme == "zip":
             # VFSManager owns the cache; do not reuse a closed global instance.
             fs_kwargs["skip_instance_cache"] = True
+        if scheme in ("zip", "tar") and "::" in str(fs_kwargs.get("fo", "")):
+            # Given a path, they call fsspec.open(), which would cut it at the "::".
+            source = OpenFile(
+                fsspec.filesystem(fs_kwargs.pop("target_protocol", None) or "file",
+                                  **(fs_kwargs.pop("target_options", None) or {})),
+                fs_kwargs["fo"],
+            )
+            fs_kwargs["fo"] = source if scheme == "zip" else source.open()
+            fs_kwargs["skip_instance_cache"] = True
 
         custom_encoding = fs_kwargs.pop("encoding", None) if scheme == "ftp" else None
         custom_passive = fs_kwargs.pop("passive_mode", None) if scheme == "ftp" else None
@@ -1123,9 +1128,8 @@ def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:
 
     rest = base_vfs_uri[6:]  # strip "vfs://"
     
-    if "::" in rest:
-        prefix, target = rest.rsplit("::", 1)
-        scheme = prefix.split("://")[0] if "://" in prefix else prefix
+    if chain := split_chained_vfs(rest):
+        scheme, _inner, target = chain
         clean_item = item_path.lstrip("/")
         return f"vfs://{scheme}://{clean_item}::{target}"
 
@@ -1149,9 +1153,8 @@ def join_vfs_uri(base_vfs_uri: str, name: str) -> str:
         
     rest = base_vfs_uri[6:]
     
-    if "::" in rest:
-        prefix, target = rest.rsplit("::", 1)
-        scheme, inner_path = prefix.split("://", 1) if "://" in prefix else (prefix, "")
+    if chain := split_chained_vfs(rest):
+        scheme, inner_path, target = chain
         if inner_path.startswith("//"):
             inner_path = inner_path[2:]
         # Issue 4 fix: preserve the leading "/" so fsspec resolves the path correctly.
@@ -1182,9 +1185,9 @@ def sibling_path(path: str, new_name: str) -> str:
         return os.path.join(os.path.dirname(path.rstrip("/\\") or path), new_name)
     suffix = ""
     head = path
-    if "::" in path[6:]:
-        head, target = path.rsplit("::", 1)
-        suffix = f"::{target}"
+    if chain := split_chained_vfs(path):
+        suffix = f"::{chain[2]}"
+        head = path.removesuffix(suffix)
     parent, _sep, _old = head.rstrip("/").rpartition("/")
     return f"{parent}/{new_name.lstrip('/')}{suffix}"
 

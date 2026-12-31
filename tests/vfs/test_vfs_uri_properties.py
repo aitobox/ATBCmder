@@ -54,6 +54,9 @@ def test_cloud_uri_round_trips(scheme, account, path) -> None:
 @given(scheme=st.sampled_from(NETWORK + CLOUD), segments=st.lists(segment_st, min_size=1, max_size=5),
        trailing_slash=st.booleans())
 @example(scheme="sftp", segments=["Issue #12", "?"], trailing_slash=False)
+@example(scheme="sftp", segments=["::"], trailing_slash=False)
+@example(scheme="sftp", segments=["a", "::"], trailing_slash=True)
+@example(scheme="gdrive", segments=["a::b", "c"], trailing_slash=False)
 def test_going_up_walks_one_segment_at_a_time_to_the_root(qapp, scheme, segments, trailing_slash) -> None:
     host = "" if scheme in CLOUD else "host.example"
     model = FileSystemModel()

@@ -24,7 +24,7 @@ from ..core.i18n import safe_tr, tr
 from ..platform.macos_sandbox import is_sandboxed
 from ..platform.terminal_prefill import build_prefill_launcher, parse_auto_execute
 from ..utils.path_utils import expand_user, real_home
-from ..vfs.base_network import parse_vfs_url
+from ..vfs.base_network import parse_vfs_url, split_chained_vfs
 
 logger = logging.getLogger(__name__)
 
@@ -63,8 +63,8 @@ def resolve_terminal_cwd(path: str) -> tuple[str, Optional[str]]:
 
     # 2. VFS URI handling
     # Case 2a: Archive VFS (e.g. vfs://zip:///sub::/path/to/archive.zip)
-    if "::" in clean_path:
-        target = clean_path.rsplit("::", 1)[-1]
+    if chain := split_chained_vfs(clean_path):
+        target = chain[2]
         if os.path.exists(target):
             archive_dir = os.path.dirname(os.path.abspath(target))
             if os.path.isdir(archive_dir):

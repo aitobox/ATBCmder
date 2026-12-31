@@ -19311,3 +19311,43 @@ msgstr "Més nou"
 #: src/atbcmder/ui/dialogs.py:534
 msgid "The destination directory already exists."
 msgstr "El directori de destinació ja existeix."
+
+#: src/atbcmder/core/cursor_detail_probe.py:384
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] "%d fitxer"
+msgstr[1] "%d fitxers"
+
+#: src/atbcmder/core/cursor_detail_probe.py:372
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d fotograma"
+msgstr[1] "%d fotogrames"
+
+#: src/atbcmder/core/cursor_detail_probe.py:365
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d element"
+msgstr[1] "%d elements"
+
+#: src/atbcmder/core/cursor_detail_probe.py:389
+msgid "%d line"
+msgid_plural "%d lines"
+msgstr[0] "%d línia"
+msgstr[1] "%d línies"
+
+#: src/atbcmder/core/cursor_detail_probe.py:385
+msgid "%s uncompressed"
+msgstr "%s sense comprimir"
+
+#: src/atbcmder/core/cursor_detail_probe.py:355
+msgid "Broken link"
+msgstr "Enllaç trencat"
+
+#: src/atbcmder/core/cursor_detail_probe.py:364
+msgid "Empty folder"
+msgstr "Carpeta buida"
+
+#: src/atbcmder/core/cursor_detail_probe.py:362
+msgid "More than %d items"
+msgstr "Més de %d elements"

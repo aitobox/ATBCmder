@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import threading
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 
 import pytest
 from PySide6.QtCore import QPoint, Qt
@@ -15,6 +15,7 @@ from atbcmder.core.fs_model import COL_IDX, FileEntry
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui import cursor_detail_widget as mod
 from atbcmder.ui.cursor_detail_widget import CursorDetailController, PanelCursorDetailWidget
+from atbcmder.ui.file_panel import FilePanel
 from atbcmder.ui.file_panel_tab import FilePanelTab
 from atbcmder.ui.panel_footer import _caption_tabular_font
 
@@ -315,3 +316,195 @@ def test_shutdown_stops_work_and_bind_restarts_it(qtbot, controller, widget, tab
     assert probes == [] and widget.visible_parts() == ("", "", "")
     controller.bind(tab)
     qtbot.waitUntil(lambda: widget.detail() == _IMAGE)
+
+
+# ---------------------------------------------------------------------------
+# FilePanel integration
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def make_panel(qtbot, tmp_path, probes) -> Iterator[Callable[..., FilePanel]]:
+    manager = ThemeManager.instance()
+    before = manager.get_theme()
+    manager.apply("stylish")
+    (tmp_path / "a.png").write_text("x")
+    (tmp_path / "sub").mkdir()
+    (tmp_path / "sub" / "b.png").write_text("x")
+    panels: list[FilePanel] = []
+
+    def make(width: int = 900, path: str = "") -> FilePanel:
+        panel = FilePanel(path or str(tmp_path))
+        qtbot.addWidget(panel)
+        panel.resize(width, 420)
+        panel.show()
+        qtbot.waitUntil(lambda: not panel.current_model().is_loading, timeout=5000)
+        panels.append(panel)
+        return panel
+
+    yield make
+    for panel in panels:
+        panel.shutdown_cursor_detail()
+        for model in panel.all_models():
+            model.shutdown()
+    manager.apply(before)
+
+
+def _focus(panel: FilePanel, name: str) -> None:
+    model = panel.current_model()
+    model.set_active_row(next(i for i, e in enumerate(model.entries) if e.name == name))
+
+
+def _shows_image(panel: FilePanel) -> bool:
+    return panel.cursor_detail.detail() == _IMAGE
+
+
+def test_panels_are_independent(qtbot, make_panel) -> None:
+    left, right = make_panel(), make_panel()
+    _focus(left, "a.png")
+    _focus(right, "..")
+    qtbot.waitUntil(lambda: _shows_image(left))
+    assert right.cursor_detail.visible_parts()[0] and not right.cursor_detail.visible_parts()[1]
+    left.set_active_appearance(True)
+    assert left.cursor_detail._active and not right.cursor_detail._active
+
+
+def test_parent_entry_shows_its_path(make_panel, tmp_path) -> None:
+    panel = make_panel()
+    _focus(panel, "..")
+    assert panel.cursor_detail.visible_parts() == (str(tmp_path.parent), "", "")
+
+
+def test_live_column_resize_updates_name(make_panel) -> None:
+    panel = make_panel()
+    _focus(panel, "a.png")
+    view = panel.current_tab().table_view
+    view.setColumnWidth(COL_IDX["name"], 400)
+    assert panel.cursor_detail.visible_parts()[0] == ""
+    view.setColumnWidth(COL_IDX["name"], 30)
+    assert panel.cursor_detail.visible_parts()[0] == "a.png"
+
+
+@pytest.mark.parametrize("label", ["status_notify_label", "quick_status_label", "mask_status_label"])
+def test_yields_to_transient_labels_and_restores(qtbot, make_panel, label) -> None:
+    panel = make_panel()
+    _focus(panel, "a.png")
+    qtbot.waitUntil(lambda: _shows_image(panel))
+    getattr(panel, label).show()
+    assert panel.cursor_detail.visible_parts() == ("", "", "")
+    getattr(panel, label).hide()
+    assert _shows_image(panel)  # from the cache
+
+
+def test_yields_to_notification_until_it_expires(qtbot, make_panel) -> None:
+    panel = make_panel()
+    _focus(panel, "a.png")
+    qtbot.waitUntil(lambda: _shows_image(panel))
+    panel.show_status_message("Copied", timeout_ms=50)
+    assert not _shows_image(panel)
+    qtbot.waitUntil(lambda: _shows_image(panel))
+
+
+def test_yields_while_loading_and_in_semantic_results(qtbot, make_panel) -> None:
+    panel = make_panel()
+    model = panel.current_model()
+    _focus(panel, "a.png")
+    qtbot.waitUntil(lambda: _shows_image(panel))
+    model._is_loading_flag = True
+    assert not _shows_image(panel)
+    model._is_loading_flag = False
+    assert _shows_image(panel)
+    model.set_semantic_results(list(model.entries), "query")
+    assert panel.cursor_detail.visible_parts() == ("", "", "")
+    model.exit_semantic_results()
+    qtbot.waitUntil(lambda: _shows_image(panel))
+
+
+def test_yields_to_quick_view(qtbot, make_panel) -> None:
+    panel = make_panel()
+    _focus(panel, "a.png")
+    qtbot.waitUntil(lambda: _shows_image(panel))
+    panel.set_quick_view_mode(True)
+    assert not _shows_image(panel)
+    panel.set_quick_view_mode(False)
+    assert _shows_image(panel)
+
+
+def test_shares_the_row_with_search_status(qtbot, make_panel, tmp_path) -> None:
+    panel = make_panel()
+    hit = str(tmp_path / "sub" / "b.png")
+    panel.add_search_results_tab([hit])
+    qtbot.waitUntil(lambda: _shows_image(panel))
+    assert not panel.status_label.isHidden()
+
+
+def test_shares_the_row_with_capped_flat_view(qtbot, make_panel, probes) -> None:
+    panel = make_panel()
+    model = panel.current_model()
+    model.set_flat_view(True)
+    qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+    model._flat_capped = True
+    model._emit_loaded_status()
+    _focus(panel, "b.png")
+    qtbot.waitUntil(lambda: _shows_image(panel))
+    assert not panel.status_label.isHidden()
+    assert panel.cursor_detail.visible_parts()[0] == ""
+    panel.current_tab().table_view.setColumnHidden(COL_IDX["path"], True)
+    # With a stretched column Qt resizes the sections on the next event loop pass.
+    qtbot.waitUntil(lambda: panel.cursor_detail.visible_parts()[0] == "sub")
+
+
+def test_tab_switch_rebinds_and_ignores_the_hidden_tab(qtbot, make_panel, tmp_path) -> None:
+    panel = make_panel()
+    first = panel.current_tab()
+    panel.add_tab(str(tmp_path / "sub"))
+    qtbot.waitUntil(lambda: not panel.current_model().is_loading, timeout=5000)
+    _focus(panel, "..")
+    assert panel.cursor_detail.visible_parts()[0] == str(tmp_path)
+    first.model.set_active_row(1)
+    assert panel.cursor_detail.visible_parts()[0] == str(tmp_path)
+    panel.close_tab(1)
+    first.model.set_active_row(0)
+    assert panel.cursor_detail.visible_parts()[0] == str(tmp_path.parent)
+
+
+@pytest.mark.parametrize(("width", "level"), [(900, 2), (560, 1), (400, 0)])
+def test_panel_width_selects_the_breakpoint(qtbot, make_panel, width, level) -> None:
+    panel = make_panel(width)
+    _focus(panel, "a.png")
+    if level:
+        qtbot.waitUntil(lambda: _shows_image(panel))
+    _, primary, secondary = panel.cursor_detail.visible_parts()
+    assert (bool(primary), bool(secondary)) == (level > 0, level > 1)
+    assert panel.width() == width
+
+
+def test_classic_footer_is_unchanged(qtbot, make_panel, probes) -> None:
+    panel = make_panel()
+    ThemeManager.instance().apply("classic")
+    layout = panel.status_container.layout()
+    widgets = [layout.itemAt(i).widget() for i in range(layout.count())]
+    assert widgets == [
+        panel.status_label, panel.mask_status_label, panel.quick_status_label, panel.status_notify_label]
+    assert layout.stretch(0) == 1
+    assert panel.cursor_detail.isHidden()
+    probes.clear()
+    _focus(panel, "a.png")
+    qtbot.wait(40)
+    assert probes == []
+    ThemeManager.instance().apply("stylish")
+    qtbot.waitUntil(lambda: _shows_image(panel))
+    assert not panel.cursor_detail.isHidden()
+
+
+def test_close_stops_the_probe_thread(qtbot, make_panel, probes) -> None:
+    panel = make_panel()
+    _focus(panel, "a.png")
+    panel.close()
+    controller = panel._cursor_detail_controller
+    assert controller._pool.activeThreadCount() == 0
+    assert not controller._debounce.isActive()
+    probes.clear()
+    _focus(panel, "..")
+    _focus(panel, "a.png")
+    qtbot.wait(40)
+    assert probes == []

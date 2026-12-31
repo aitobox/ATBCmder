@@ -84,6 +84,27 @@ _SCHEME_ICONS: dict[str, str] = {
 }
 
 
+def use_saved_credentials(
+    cfg: ConnectionConfig, previous: Optional[ConnectionConfig], *, password_is_new: bool = True,
+) -> None:
+    """Stop using older credentials of this session for the account of *cfg*, which was just saved.
+
+    Only what changed is replaced: the user may have entered a newer password or key since
+    *previous*, the connection as it was saved before. Without *password_is_new* the password
+    is the one stored in *previous*, which is news only for another account.
+    """
+    from ..vfs.session_cache import VFSSessionCache
+    from ..vfs.vfs_manager import _credentials_match
+    if previous is not None and not _credentials_match(
+        previous.scheme, previous.host, previous.user, previous.port, cfg.scheme, cfg.host, cfg.user, cfg.port,
+    ):
+        previous = None
+    if cfg.password and (password_is_new or previous is None):
+        VFSSessionCache.register_temp_password(cfg.uri, cfg.password, only_replace=True)
+    if cfg.private_key != (previous.private_key if previous else ""):
+        VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key, only_replace=True)
+
+
 class ConnectionTestWorker(QThread):
     finished_test = Signal(bool, str)
     _host_key_confirm = Signal(str, str, str)   # hostname, fingerprint, key_type
@@ -1158,8 +1179,10 @@ class NetworkConnectionDialog(QDialog):
             else:
                 self.conn_manager.add_connection(cfg)
         except CredentialStoreError as e:
+            use_saved_credentials(cfg, existing)  # all but the password was saved
             QMessageBox.warning(self, tr("Keychain Error"), str(e))
             return
+        use_saved_credentials(cfg, existing)
         notify_in_window(self, safe_tr("Connection '%s' saved.", cfg.label))
 
     def do_connect(self):

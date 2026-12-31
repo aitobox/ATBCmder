@@ -658,6 +658,9 @@ For servers you access regularly, the **Connection Manager** provides a complete
 - **Test Connection (`🔍 Test Connection`)**: Dispatches a background worker (`ConnectionTestWorker`) to connect, authenticate, and gracefully disconnect, verifying server responsiveness without navigating away.
 - **Connect (`🔗 Connect`)**: Saves any pending field edits, establishes the remote session, and loads the remote directory into a new active panel tab.
 
+#### Several Connections to One Server
+You can save more than one connection for the same account, for example one per SMB share or start folder. When you enter a new password for one of them and **Remember password** is checked, ATBCmder also updates the stored password of the others that have the same protocol, host, port and user name (for SFTP, also the same private key, because the password can be its passphrase). Connections that do not remember their password stay that way.
+
 #### Dynamic Saved Connections Menu
 Saved connections are automatically integrated into the top menu bar under **Network ➔ Saved Connections**. You can mount any bookmarked server with a single click:
 

@@ -34,7 +34,7 @@ def mounts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[list[dic
         return MagicMock(returncode=0, stdout="", stderr="")
 
     monkeypatch.setattr("subprocess.run", fake_run)
-    monkeypatch.setattr(ConnectionManager, "_save_credentials", lambda self, conn, old_label="": None)
+    monkeypatch.setattr(ConnectionManager, "_save_credentials", lambda *_args, **_kwargs: None)
     monkeypatch.setattr(ConnectionManager, "get_password", lambda self, label: f"{label}-password")
     VFSSessionCache.close_all()
     yield calls

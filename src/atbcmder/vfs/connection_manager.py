@@ -235,24 +235,31 @@ class ConnectionManager:
                 return c
         return None
 
-    def add_connection(self, conn: ConnectionConfig) -> bool:
-        """Add a new connection. Returns False if label already exists."""
+    def add_connection(self, conn: ConnectionConfig, *, password_is_new: bool = True) -> bool:
+        """Add a new connection. Returns False if label already exists.
+
+        A remembered password also replaces the one stored for other connections to exactly
+        the same server and user: an account has one password, and a login may use the entry
+        of any of them. Connections with another SSH key are left alone, as their password
+        can be the passphrase of that key. Pass ``password_is_new=False`` if the user did not
+        just enter it.
+        """
         if self.get_connection(conn.label) is not None:
             return False
         self._connections.append(conn)
         self.save()
-        self._save_credentials(conn)
+        self._save_credentials(conn, password_is_new=password_is_new)
         return True
 
-    def update_connection(self, label: str, conn: ConnectionConfig) -> bool:
-        """Update an existing connection by label."""
+    def update_connection(self, label: str, conn: ConnectionConfig, *, password_is_new: bool = True) -> bool:
+        """Update an existing connection by label. See add_connection() for *password_is_new*."""
         for i, existing in enumerate(self._connections):
             if existing.label == label:
                 # Persist the metadata first so a keychain failure below
                 # (raised as CredentialStoreError) cannot leave it half-updated.
                 self._connections[i] = conn
                 self.save()
-                self._save_credentials(conn, old_label=label)
+                self._save_credentials(conn, old_label=label, password_is_new=password_is_new)
                 return True
         return False
 
@@ -411,7 +418,20 @@ class ConnectionManager:
                 if not _is_password_missing(ex):
                     logger.debug("Could not clean up legacy keyring item %s: %s", lbl, ex)
 
-    def _save_credentials(self, conn: ConnectionConfig, old_label: str = "") -> None:
+    def _others_remembering_password(self, conn: ConnectionConfig) -> list[ConnectionConfig]:
+        """Return the other connections that remember the same password (or passphrase) as *conn*."""
+        from atbcmder.vfs.vfs_manager import _credentials_match
+        return [
+            c for c in self._connections
+            if c is not conn and c.save_password and _credentials_match(
+                c.scheme, c.host, c.user, c.port, conn.scheme, conn.host, conn.user, conn.port,
+            )
+            and (conn.scheme.lower() != "sftp" or c.private_key == conn.private_key)
+        ]
+
+    def _save_credentials(
+        self, conn: ConnectionConfig, old_label: str = "", password_is_new: bool = False,
+    ) -> None:
         """Save or clear password and custom client credentials in keyring."""
         if not HAS_KEYRING:
             return
@@ -441,8 +461,15 @@ class ConnectionManager:
             else:
                 pwds.pop(conn.label, None)
 
+            others = self._others_remembering_password(conn) if pwd and password_is_new else []
+            for other in others:
+                entry = pwds.get(other.label)
+                pwds[other.label] = {**entry, "password": pwd} if isinstance(entry, dict) else pwd
+
             if had_existing or pwd or cid or sec:
                 self._save_all_passwords(pwds)
+            for other in others:
+                other.password = pwd
 
             legacy_to_clean = []
             if not pwd:

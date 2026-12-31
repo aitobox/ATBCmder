@@ -349,6 +349,11 @@ class NetworkMixin:
         finally:
             _safe_delete_later(dlg)
 
+    def _open_saved_connection(self, uri: str) -> None:
+        from ..vfs.session_cache import VFSSessionCache
+        VFSSessionCache.forget_temp_options(uri)
+        self._navigate_vfs(uri)
+
     def _navigate_vfs(self, uri: str) -> None:
         from .network_credentials_helper import resolve_or_prompt_network_credentials
         proceed, target_uri = resolve_or_prompt_network_credentials(self, uri)
@@ -388,7 +393,7 @@ class NetworkMixin:
                 act = QAction(f"{icon} {label}", menu)
                 act.setToolTip(conn.uri)
                 act.triggered.connect(
-                    lambda checked=False, uri=conn.uri: self._navigate_vfs(uri)
+                    lambda checked=False, uri=conn.uri: self._open_saved_connection(uri)
                 )
                 menu.addAction(act)
         menu.addSeparator()

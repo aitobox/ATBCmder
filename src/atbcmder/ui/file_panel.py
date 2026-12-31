@@ -1062,8 +1062,10 @@ class FilePanel(QWidget):
     def _on_drive_combo_changed(self, index: int) -> None:
         path = self.drive_combo.itemData(index)
         if path and self.current_model():
-            if str(path).startswith("vfs://"):
+            if str(path).startswith("vfs://"):  # a saved connection
+                from ..vfs.session_cache import VFSSessionCache
                 from .network_credentials_helper import resolve_or_prompt_network_credentials
+                VFSSessionCache.forget_temp_options(str(path))
                 proceed, target_uri = resolve_or_prompt_network_credentials(self, str(path))
                 if not proceed:
                     current_path = getattr(self.current_model(), "current_path", "")

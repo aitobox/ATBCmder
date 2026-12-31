@@ -627,6 +627,12 @@ When you need to quickly access a server without cluttering your permanent confi
 3. Click **Test Connection** to verify network handshake and credentials before connecting.
 4. Click **Connect**. ATBCmder immediately opens a new tab in the active panel pointing to the remote server.
 
+**Advanced Settings** (timeout, passive mode, encoding and **Verify SSL certificate**) apply to this server only, and only until you disconnect or quit:
+
+- **If the server is also a saved connection**, the options in the dialog are used and the saved ones stay unchanged. Opening the saved connection goes back to its own options.
+- **If you are already connected**, changed options take effect with the next operation. Copies in progress finish on the connection they started with. For SFTP and SMB the timeout only limits connecting, so an open session is kept.
+- **Verify SSL certificate** is ticked again each time you open the dialog. Untick it only for a server you trust, such as a NAS with a self-signed certificate.
+
 ---
 
 ### 7.2 Connection Manager (`cm_ManageConnections`)

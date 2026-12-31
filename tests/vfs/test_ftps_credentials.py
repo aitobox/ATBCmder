@@ -98,6 +98,8 @@ def _patch_stores(monkeypatch: pytest.MonkeyPatch, temp: list, conns: list, pwds
         iter_temp_password_items=lambda: temp,
         iter_session_items=lambda: [],
         iter_temp_private_key_items=lambda: [],
+        session_key=lambda uri: uri,
+        get_temp_options=lambda key: None,
     )
     cm = SimpleNamespace(list_connections=lambda: conns, get_password=lambda label: pwds.get(label, ""))
     monkeypatch.setattr("atbcmder.vfs.session_cache.VFSSessionCache", cache)

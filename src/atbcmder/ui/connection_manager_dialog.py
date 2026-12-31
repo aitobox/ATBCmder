@@ -789,6 +789,7 @@ class ConnectionManagerDialog(QDialog):
         if not self._save_current_config(show_message=False):
             return
         from ..vfs.session_cache import VFSSessionCache
+        VFSSessionCache.forget_temp_options(cfg.uri)  # use the options just saved
         # Also if it was saved: a password typed earlier in this session would win over the keychain
         if cfg.password:
             VFSSessionCache.register_temp_password(cfg.uri, cfg.password)

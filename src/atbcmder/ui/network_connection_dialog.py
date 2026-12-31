@@ -1201,7 +1201,14 @@ class NetworkConnectionDialog(QDialog):
             VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key)
         if cfg.custom_client_id:
             VFSSessionCache.register_temp_client_credentials(cfg.uri, cfg.custom_client_id, cfg.custom_client_secret)
-            
+        VFSSessionCache.register_temp_options(
+            cfg.uri,
+            timeout=cfg.timeout,
+            passive_mode=cfg.passive_mode,
+            encoding=cfg.encoding,
+            verify_ssl=cfg.verify_ssl,
+        )
+
         super().accept()
 
     def _remember_password(self, cfg: ConnectionConfig) -> None:

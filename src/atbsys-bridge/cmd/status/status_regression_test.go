@@ -3,6 +3,7 @@ package status
 import (
 	"context"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -121,11 +122,25 @@ func TestAuditProbeEnvironmentAndCancellationReapDescendants(t *testing.T) {
 	}
 	pidFile := filepath.Join(t.TempDir(), "child.pid")
 	script := "/bin/sleep 30 & child=$!; printf '%s' \"$child\" > '" + pidFile + "'; wait"
-	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Millisecond)
+	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	start := time.Now()
+	// Cancel once the child exists; a fixed delay may expire before a busy
+	// machine has started the shell.
+	cancelled := make(chan time.Time, 1)
+	go func() {
+		for ctx.Err() == nil {
+			if data, _ := os.ReadFile(pidFile); len(data) > 0 {
+				break
+			}
+			time.Sleep(5 * time.Millisecond)
+		}
+		cancelled <- time.Now()
+		cancel()
+	}()
 	_, err = runSystemProbe(ctx, "/bin/sh", "-c", script)
-	if err == nil || time.Since(start) > time.Second {
+	finished := time.Now()
+	cancel()
+	if err == nil || finished.Sub(<-cancelled) > time.Second {
 		t.Fatalf("probe did not cancel promptly: %v", err)
 	}
 	data, readErr := os.ReadFile(pidFile)
@@ -137,10 +152,12 @@ func TestAuditProbeEnvironmentAndCancellationReapDescendants(t *testing.T) {
 		t.Fatal(parseErr)
 	}
 	deadline := time.Now().Add(time.Second)
-	for processStillRunning(pid) && time.Now().Before(deadline) {
+	running := processStillRunning(pid)
+	for running && time.Now().Before(deadline) {
 		time.Sleep(10 * time.Millisecond)
+		running = processStillRunning(pid)
 	}
-	if processStillRunning(pid) {
+	if running {
 		_ = syscall.Kill(pid, syscall.SIGKILL)
 		t.Fatalf("probe descendant still alive: %d", pid)
 	}
@@ -176,15 +193,55 @@ func TestAuditCancelledStreamPublishesNoStaleFrame(t *testing.T) {
 // processStillRunning treats a killed child that waits to be reaped as gone:
 // in a container whose init does not reap, a zombie still answers kill(pid, 0).
 func processStillRunning(pid int) bool {
+	return stillRunning(pid, func() ([]byte, error) {
+		return os.ReadFile("/proc/" + strconv.Itoa(pid) + "/stat")
+	})
+}
+
+func stillRunning(pid int, readStat func() ([]byte, error)) bool {
 	if syscall.Kill(pid, 0) != nil {
 		return false
 	}
-	stat, err := os.ReadFile("/proc/" + strconv.Itoa(pid) + "/stat")
+	stat, err := readStat()
 	if err != nil {
-		return true // no /proc (macOS): kill(pid, 0) is the answer
+		// No /proc (macOS), or the process was reaped since the first check:
+		// asking again tells the two apart.
+		return syscall.Kill(pid, 0) == nil
 	}
 	if closing := strings.LastIndexByte(string(stat), ')'); closing >= 0 && closing+2 < len(stat) {
-		return stat[closing+2] != 'Z'
+		state := stat[closing+2]
+		return state != 'Z' && state != 'X' // zombie, or dead and being removed
 	}
 	return true
+}
+
+// The child may be reaped after kill(pid, 0) succeeds but before its /proc
+// entry is read. The failed read must not be taken for a system without /proc.
+func TestAuditProcessReapedDuringLivenessCheckIsGone(t *testing.T) {
+	child := exec.Command("/bin/sleep", "30")
+	if err := child.Start(); err != nil {
+		t.Fatal(err)
+	}
+	reapThenFail := func() ([]byte, error) {
+		_ = child.Process.Kill()
+		_ = child.Wait()
+		return nil, os.ErrNotExist
+	}
+	if stillRunning(child.Process.Pid, reapThenFail) {
+		t.Fatal("reaped process reported as running")
+	}
+}
+
+func TestAuditProcessStateDecidesLiveness(t *testing.T) {
+	self := os.Getpid()
+	for state, want := range map[string]bool{"S": true, "R": true, "Z": false, "X": false} {
+		got := stillRunning(self, func() ([]byte, error) { return []byte("1 (a) b) " + state + " 1"), nil })
+		if got != want {
+			t.Errorf("state %s: running = %v, want %v", state, got, want)
+		}
+	}
+	noProc := func() ([]byte, error) { return nil, os.ErrNotExist }
+	if !stillRunning(self, noProc) {
+		t.Error("live process reported as gone on a system without /proc")
+	}
 }

@@ -4,6 +4,7 @@ Helper for pre-flight resolution and prompting of network VFS credentials.
 
 from __future__ import annotations
 
+import dataclasses
 import logging
 from typing import Optional
 
@@ -12,7 +13,7 @@ from PySide6.QtWidgets import QMessageBox, QWidget
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..vfs.session_cache import VFSSessionCache
-from ..vfs.vfs_manager import _resolve_password, DEFAULT_PORTS
+from ..vfs.vfs_manager import _credentials_match, _resolve_password, DEFAULT_PORTS
 from .network_password_dialog import NetworkPasswordDialog
 from ..core.i18n import tr
 from .main_window_support import _safe_delete_later
@@ -20,6 +21,47 @@ from .main_window_support import _safe_delete_later
 logger = logging.getLogger(__name__)
 
 _SUPPORTED_NETWORK_SCHEMES = ("sftp", "ftp", "ftps", "smb", "webdav", "webdavs")
+
+
+def find_saved_connection(
+    cm: ConnectionManager, scheme: str, host: str, user: str, port: int,
+) -> Optional[ConnectionConfig]:
+    """Return the first saved connection for exactly this server and user, or None."""
+    for conn in cm.list_connections():
+        if _credentials_match(conn.scheme, conn.host, conn.user, conn.port, scheme, host, user, port):
+            return conn
+    return None
+
+
+def remember_network_password(
+    parent: Optional[QWidget],
+    cm: ConnectionManager,
+    conn: ConnectionConfig,
+    saved: Optional[ConnectionConfig],
+) -> None:
+    """Store the password of *conn* in the system keychain.
+
+    The keychain holds passwords of saved connections only. So *saved*, the connection
+    already saved for this server, gets the user name and password of *conn* and keeps
+    everything else. Without one, *conn* is saved, under a label that is not in use yet.
+
+    If the keychain refuses, the user is told; the caller still has the password.
+    """
+    try:
+        if saved:
+            cm.update_connection(saved.label, dataclasses.replace(
+                saved, user=conn.user, password=conn.password, save_password=True,
+            ))
+            return
+        label = conn.label
+        suffix = 2
+        while cm.get_connection(label) is not None:
+            label = f"{conn.label} ({suffix})"
+            suffix += 1
+        cm.add_connection(dataclasses.replace(conn, label=label, save_password=True))
+    except CredentialStoreError as e:
+        logger.error("Could not remember network password: %s", e)
+        QMessageBox.warning(parent, tr("Keychain Error"), str(e))
 
 
 def resolve_or_prompt_network_credentials(
@@ -64,21 +106,7 @@ def resolve_or_prompt_network_credentials(
 
     # 2. Match against ConnectionManager
     cm = conn_manager if conn_manager is not None else ConnectionManager()
-    matched_conn: Optional[ConnectionConfig] = None
-    for conn in cm.list_connections():
-        if conn.scheme.lower() != scheme:
-            continue
-        c_host = (conn.host or "").lower()
-        if c_host != host.lower():
-            continue
-        if (conn.user or "") != (user or ""):
-            continue
-        c_port = conn.port or DEFAULT_PORTS.get(conn.scheme.lower(), 0)
-        req_port = port or DEFAULT_PORTS.get(scheme, 0)
-        if c_port and req_port and c_port != req_port:
-            continue
-        matched_conn = conn
-        break
+    matched_conn = find_saved_connection(cm, scheme, host, user, port)
 
     if matched_conn:
         if matched_conn.save_password:
@@ -115,7 +143,6 @@ def resolve_or_prompt_network_credentials(
 
     target_uri = uri
     if entered_user and entered_user != url_obj.user:
-        import dataclasses
         target_uri = dataclasses.replace(url_obj, user=entered_user).uri
 
     # Register temporary password in VFSSessionCache for this session
@@ -125,43 +152,20 @@ def resolve_or_prompt_network_credentials(
 
     # If user checked "Remember password in system keychain", persist to ConnectionManager
     if save_to_keychain:
-        import dataclasses
-        if matched_conn:
-            updated_conn = dataclasses.replace(
-                matched_conn,
-                user=entered_user or matched_conn.user,
-                password=entered_password,
-                save_password=True,
-            )
-            try:
-                cm.update_connection(matched_conn.label, updated_conn)
-            except CredentialStoreError as e:
-                # The password is still cached for this session; tell the user it
-                # was not remembered instead of failing silently.
-                logger.error("Could not remember network password: %s", e)
-                QMessageBox.warning(parent, tr("Keychain Error"), str(e))
-        else:
-            effective_user = entered_user or user
-            base_label = f"{effective_user}@{host}" if effective_user else f"{scheme}://{host}"
-            label = base_label
-            suffix = 2
-            while cm.get_connection(label) is not None:
-                label = f"{base_label} ({suffix})"
-                suffix += 1
-            new_conn = ConnectionConfig(
-                label=label,
+        effective_user = entered_user or user
+        remember_network_password(
+            parent,
+            cm,
+            ConnectionConfig(
+                label=f"{effective_user}@{host}" if effective_user else f"{scheme}://{host}",
                 scheme=scheme,
                 host=host,
-                port=url_obj.port or port,
+                port=port,
                 user=effective_user,
                 password=entered_password,
                 remote_path=url_obj.path or "/",
-                save_password=True,
-            )
-            try:
-                cm.add_connection(new_conn)
-            except CredentialStoreError as e:
-                logger.error("Could not remember network password: %s", e)
-                QMessageBox.warning(parent, tr("Keychain Error"), str(e))
+            ),
+            matched_conn,
+        )
 
     return True, target_uri

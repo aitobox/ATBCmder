@@ -1169,14 +1169,36 @@ class NetworkConnectionDialog(QDialog):
             
         self.result_url = cfg.uri
         from ..vfs.session_cache import VFSSessionCache
-        if not cfg.save_password and cfg.password:
+        if cfg.password:
             VFSSessionCache.register_temp_password(cfg.uri, cfg.password)
+            if cfg.save_password and cfg.scheme not in ("gdrive", "dropbox"):
+                self._remember_password(cfg)
         if cfg.private_key:
             VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key)
         if cfg.custom_client_id:
             VFSSessionCache.register_temp_client_credentials(cfg.uri, cfg.custom_client_id, cfg.custom_client_secret)
             
         super().accept()
+
+    def _remember_password(self, cfg: ConnectionConfig) -> None:
+        """Keep the promise of the ticked "Remember password" box, which needs a saved connection.
+
+        The advanced settings are left out: a box about the password must not make skipping
+        certificate checks permanent. "Save Connection" stores them.
+        """
+        from .network_credentials_helper import find_saved_connection, remember_network_password
+        conn = ConnectionConfig(
+            label=cfg.label,
+            scheme=cfg.scheme,
+            host=cfg.host,
+            port=cfg.port,
+            user=cfg.user,
+            password=cfg.password,
+            remote_path=cfg.remote_path,
+            private_key=cfg.private_key,
+        )
+        saved = find_saved_connection(self.conn_manager, cfg.scheme, cfg.host, cfg.user, cfg.port)
+        remember_network_password(self, self.conn_manager, conn, saved)
 
     def reject(self) -> None:
         self._retire_workers()

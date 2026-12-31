@@ -1,8 +1,9 @@
-"""Shared network VFS fakes: in-memory drivers and a loopback FTP/FTPS server."""
+"""Shared network VFS fakes: in-memory drivers and loopback FTP/FTPS and SSH servers."""
 
 from __future__ import annotations
 
 import datetime
+import io
 import ipaddress
 import os
 import select
@@ -12,6 +13,8 @@ import ssl
 import threading
 from collections.abc import Iterator
 from pathlib import Path
+
+import paramiko
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, RemoteEntry, VFSURL
 
@@ -418,3 +421,75 @@ def self_signed_tls(folder: Path) -> ssl.SSLContext:
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.load_cert_chain(cert_path, key_path)
     return ctx
+
+
+class _SSHStubServer(paramiko.ServerInterface):
+    def __init__(self) -> None:
+        self.auth_attempts: list[str] = []
+
+    def get_allowed_auths(self, username: str) -> str:
+        return "password"
+
+    def check_auth_password(self, username: str, password: str) -> int:
+        self.auth_attempts.append(password)
+        return paramiko.AUTH_SUCCESSFUL
+
+    def check_channel_request(self, kind: str, chanid: int) -> int:
+        return paramiko.OPEN_SUCCEEDED if kind == "session" else paramiko.OPEN_FAILED_ADMINISTRATIVELY_PROHIBITED
+
+
+class _SSHStubFiles(paramiko.SFTPServerInterface):
+    """Serves the same five bytes for every path."""
+
+    def open(self, path: str, flags: int, attr: paramiko.SFTPAttributes) -> paramiko.SFTPHandle:
+        handle = paramiko.SFTPHandle(flags)
+        handle.readfile = io.BytesIO(b"hello")  # type: ignore[attr-defined]
+        return handle
+
+
+class SSHStub:
+    """Minimal in-process SSH/SFTP server presenting a fixed host key."""
+
+    def __init__(self) -> None:
+        self.host_key = paramiko.RSAKey.generate(1024)
+        self.server = _SSHStubServer()
+        self._sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self._sock.bind(("127.0.0.1", 0))
+        self._sock.listen(4)
+        self.port = self._sock.getsockname()[1]
+        self._transports: list[paramiko.Transport] = []
+        self._stop = False
+        self._thread = threading.Thread(target=self._serve, daemon=True)
+        self._thread.start()
+
+    def _serve(self) -> None:
+        while not self._stop:
+            try:
+                conn, _ = self._sock.accept()
+            except OSError:
+                return
+            t = paramiko.Transport(conn)
+            t.add_server_key(self.host_key)
+            t.set_subsystem_handler("sftp", paramiko.SFTPServer, _SSHStubFiles)
+            self._transports.append(t)
+            try:
+                t.start_server(server=self.server)
+            except (paramiko.SSHException, OSError, EOFError):
+                continue  # the client rejected the host key and hung up
+
+    @property
+    def known_hosts_name(self) -> str:
+        return f"[127.0.0.1]:{self.port}"
+
+    @property
+    def open_connections(self) -> int:
+        return sum(t.is_active() for t in self._transports)
+
+    def drop_connections(self) -> None:
+        for t in self._transports:
+            t.close()
+
+    def close(self) -> None:
+        self._stop = True
+        self._sock.close()
+        self.drop_connections()

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import os
+import weakref
 from typing import Optional
 
 import paramiko
@@ -59,6 +60,9 @@ def make_verifying_client() -> paramiko.SSHClient:
 class ATBSFTPFileSystem(SFTPFileSystem):
     """``SFTPFileSystem`` that verifies the server host key before authentication."""
 
+    # VFSManager decides which connections are reused; fsspec would also return dead ones.
+    cachable = False
+
     def _connect(self) -> None:
         logger.debug("Connecting to SFTP server %s", self.host)
         client = make_verifying_client()
@@ -73,3 +77,6 @@ class ATBSFTPFileSystem(SFTPFileSystem):
             raise
         self.client = client
         self.ftp = ftp
+        # paramiko leaves the connection open when nobody uses it any more. Files opened from
+        # this filesystem hold ``ftp`` too, so they stay readable for as long as they are open.
+        weakref.finalize(ftp, client.close).atexit = False

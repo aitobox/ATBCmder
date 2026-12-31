@@ -9,7 +9,9 @@ from unittest.mock import patch, MagicMock
 import fsspec
 import pytest
 from fsspec.implementations.local import LocalFileSystem
-from atbcmder.vfs.vfs_manager import VFSManager, WebDAVFileSystem
+from atbcmder.vfs.session_cache import VFSSessionCache
+from atbcmder.vfs.vfs_manager import VFSManager
+from tests.vfs._helpers import ContentVFS
 
 
 @pytest.fixture(autouse=True)
@@ -217,6 +219,7 @@ def webdav_clients():
     def connect(options: dict) -> MagicMock:
         client = MagicMock(options=options)
         client.info.return_value = {"path": "/a.zip", "isdir": False, "name": "a.zip", "size": "1"}
+        client.list.return_value = [client.info.return_value]
 
         def download(_remote: str, local: str) -> None:
             with zipfile.ZipFile(local, "w") as archive:
@@ -226,10 +229,8 @@ def webdav_clients():
         clients.append(client)
         return client
 
-    WebDAVFileSystem.clear_instance_cache()  # fsspec reuses equal connections across tests
     with patch.dict(sys.modules, _without_webdav4(MagicMock(Client=connect))):
         yield clients
-    WebDAVFileSystem.clear_instance_cache()
 
 
 # The same server over HTTP and over HTTPS.
@@ -306,6 +307,72 @@ def test_webdav_close_archives_closes_only_those_on_the_named_server(webdav_clie
     mgr.close_archives_backed_by(f"{https_url}/")  # a folder closes the archives in it
     with pytest.raises(ValueError, match="closed"):
         https_zip.cat_file("hello.txt")
+
+
+@pytest.mark.parametrize("drop", [
+    VFSSessionCache.disconnect,
+    lambda uri: VFSManager.get_instance().remove_from_cache(uri),
+], ids=["disconnect", "remove_from_cache"])
+def test_webdav_reopens_after_its_connection_was_closed(webdav_clients, drop):
+    """Regression: fsspec handed back the closed connection, which listed an empty folder."""
+    mgr = VFSManager.get_instance()
+    uri = "vfs://webdav://admin@nas.example/"
+    closed, _ = mgr.get_fs(uri)
+    drop(uri)
+
+    fs, path = mgr.get_fs(uri)
+    assert fs is not closed
+    assert fs.ls(path, detail=False) == ["/a.zip"]
+    assert len(webdav_clients) == 2
+
+
+@pytest.mark.parametrize("archive_first", [False, True])
+def test_webdav_archive_outlives_the_panel_connection(webdav_clients, archive_first):
+    mgr = VFSManager.get_instance()
+    uri = "vfs://webdav://admin@nas.example/"
+    archive_uri = "vfs://zip://::webdav://admin@nas.example/a.zip"
+    for opened in [archive_uri, uri] if archive_first else [uri, archive_uri]:
+        mgr.get_fs(opened)
+
+    mgr.remove_from_cache(uri)
+    assert mgr.get_fs(archive_uri)[0].cat_file("hello.txt") == b"hello"
+
+
+@pytest.fixture
+def cloud_accounts(monkeypatch):
+    """Fake cloud drives holding one file each, named after the account and the connection."""
+    connected: list[str] = []
+
+    def create_driver(url, **_options):
+        connected.append(url.user)
+        driver = ContentVFS()
+        driver._url = url
+        driver.put(f"/{url.user} {connected.count(url.user)}", b"")
+        return driver
+
+    monkeypatch.setattr("atbcmder.vfs.session_cache.create_driver", create_driver)
+    VFSSessionCache.close_all()
+    yield
+    VFSSessionCache.close_all()
+
+
+@pytest.mark.parametrize("scheme", ["gdrive", "dropbox"])
+def test_cloud_accounts_are_never_mixed_up(cloud_accounts, scheme):
+    """Regression: the second account opened on a thread got the files of the first."""
+    mgr = VFSManager.get_instance()
+    for account in ("alice@example.com", "bob@example.com", "alice@example.com"):
+        fs, path = mgr.get_fs(f"vfs://{scheme}://{account}/")
+        assert fs.ls(path, detail=False) == [f"/{account} 1"]
+
+
+@pytest.mark.parametrize("scheme", ["gdrive", "dropbox"])
+def test_cloud_drive_reopens_after_disconnecting(cloud_accounts, scheme):
+    mgr = VFSManager.get_instance()
+    uri = f"vfs://{scheme}://alice@example.com/"
+    mgr.get_fs(uri)
+    VFSSessionCache.disconnect(uri)
+    fs, path = mgr.get_fs(uri)
+    assert fs.ls(path, detail=False) == ["/alice@example.com 2"]
 
 
 def test_smb_chained_archive_opens_via_samba_mounter_without_smbprotocol(tmp_path):

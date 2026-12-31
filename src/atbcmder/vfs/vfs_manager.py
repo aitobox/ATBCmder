@@ -359,6 +359,11 @@ class _CloudVFSReadFile(io.RawIOBase):
 class CloudVFSAdapter(fsspec.AbstractFileSystem):
     """fsspec adapter bridging BaseNetworkVFS drivers (GDriveVFS, DropboxVFS, WebDAVVFS) to AbstractFileSystem."""
 
+    # fsspec would keep every instance and return it again for "equal" arguments: a closed
+    # connection after a disconnect, or another account's, as drivers print without the user.
+    # VFSManager and VFSSessionCache decide which connections are reused.
+    cachable = False
+
     def __init__(self, driver: Any, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self.driver = driver

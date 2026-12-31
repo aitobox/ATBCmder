@@ -240,3 +240,15 @@ def test_reconnect_checks_the_certificate_again(
     with pytest.raises(ssl.SSLCertVerificationError):
         fs.ls("/")
     assert server.commands == ["AUTH TLS"]
+
+
+@every_archive
+def test_archive_in_a_folder_with_a_double_colon_opens(plain_server: MiniFTPServer, ext: str) -> None:
+    _assert_readable(_open(plain_server, ext, name="a::b/pack", password="p"), ext)
+
+
+@every_archive
+def test_double_colon_in_the_folder_name_keeps_the_certificate_check(server: MiniFTPServer, ext: str) -> None:
+    with pytest.raises(ssl.SSLCertVerificationError):
+        _open(server, ext, name="a::b/pack", password="p")
+    assert server.commands == ["AUTH TLS"]

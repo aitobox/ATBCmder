@@ -1450,10 +1450,10 @@ class FileSystemModel(QAbstractTableModel):
             # Check if this is a network VFS (vfs://scheme://...) or archive VFS (vfs:///path/to/file/...)
             path_without_vfs = self._path[6:]  # strip "vfs://"
 
-            if "::" in path_without_vfs:
+            from atbcmder.vfs.base_network import parse_vfs_url, split_chained_vfs
+            if chain := split_chained_vfs(self._path):
                 # Chained VFS (e.g. zip://inner::sftp://host/file.zip)
-                prefix, target_url = path_without_vfs.rsplit("::", 1)
-                scheme, inner_path = prefix.split("://", 1) if "://" in prefix else (prefix, "")
+                scheme, inner_path, target_url = chain
                 if inner_path.startswith("//"):
                     inner_path = inner_path[2:]
                 inner_path = inner_path.rstrip("/")
@@ -1469,7 +1469,6 @@ class FileSystemModel(QAbstractTableModel):
 
             if "://" in path_without_vfs:
                 # Network VFS: e.g. vfs://sftp://user@host/path/to/dir/
-                from atbcmder.vfs.base_network import parse_vfs_url
                 import dataclasses
                 url_obj = parse_vfs_url(self._path)
                 if not url_obj:

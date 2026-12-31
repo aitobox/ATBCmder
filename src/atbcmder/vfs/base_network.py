@@ -97,6 +97,30 @@ class VFSURL:
         return format_vfs_uri(self.scheme, self.user, self.host, self.port, self.path)
 
 
+# ``{archive scheme}://{folder in the archive}::{address of the archive}``
+_CHAIN_RE = re.compile(r"(?P<scheme>zip|tar|7zip|sevenzip|rar)(?:://(?P<rest>.*)|(?P<bare>::.*))",
+                       re.IGNORECASE | re.DOTALL)
+_CHAIN_TARGET_RE = re.compile(r"(?P<inner>.*)::(?P<target>[a-z0-9]+://.*)", re.IGNORECASE | re.DOTALL)
+
+
+def split_chained_vfs(uri: str) -> Optional[tuple[str, str, str]]:
+    """Split ``vfs://zip://inner::sftp://host/a.zip`` into ``("zip", "inner", "sftp://host/a.zip")``.
+
+    Returns ``None`` for every other address. ``::`` joins the two parts only after an archive
+    scheme; elsewhere it belongs to a name (``sftp://host/a::b``) or to an IPv6 host. Within a
+    chained address it is the one in front of the archive's own scheme, as both parts may hold
+    more. If the archive has no scheme (a local path), the last one counts.
+    """
+    chain = _CHAIN_RE.fullmatch(uri.removeprefix("vfs://"))
+    if not chain:
+        return None
+    rest = chain["bare"] or chain["rest"]
+    if match := _CHAIN_TARGET_RE.fullmatch(rest):
+        return chain["scheme"], match["inner"], match["target"]
+    inner, separator, target = rest.rpartition("::")
+    return (chain["scheme"], inner, target) if separator else None
+
+
 def parse_vfs_url(url: str) -> Optional[VFSURL]:
     """Parse a ``vfs://`` URL into a :class:`VFSURL`.
 

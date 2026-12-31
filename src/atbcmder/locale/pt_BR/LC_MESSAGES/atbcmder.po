@@ -19250,3 +19250,43 @@ msgstr "Mais recente"
 #: src/atbcmder/ui/dialogs.py:534
 msgid "The destination directory already exists."
 msgstr "O diretório de destino já existe."
+
+#: src/atbcmder/core/cursor_detail_probe.py:384
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] "%d arquivo"
+msgstr[1] "%d arquivos"
+
+#: src/atbcmder/core/cursor_detail_probe.py:372
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d quadro"
+msgstr[1] "%d quadros"
+
+#: src/atbcmder/core/cursor_detail_probe.py:365
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d item"
+msgstr[1] "%d itens"
+
+#: src/atbcmder/core/cursor_detail_probe.py:389
+msgid "%d line"
+msgid_plural "%d lines"
+msgstr[0] "%d linha"
+msgstr[1] "%d linhas"
+
+#: src/atbcmder/core/cursor_detail_probe.py:385
+msgid "%s uncompressed"
+msgstr "%s descompactados"
+
+#: src/atbcmder/core/cursor_detail_probe.py:355
+msgid "Broken link"
+msgstr "Link quebrado"
+
+#: src/atbcmder/core/cursor_detail_probe.py:364
+msgid "Empty folder"
+msgstr "Pasta vazia"
+
+#: src/atbcmder/core/cursor_detail_probe.py:362
+msgid "More than %d items"
+msgstr "Mais de %d itens"

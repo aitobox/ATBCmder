@@ -18732,3 +18732,43 @@ msgstr "최신"
 #: src/atbcmder/ui/dialogs.py:534
 msgid "The destination directory already exists."
 msgstr "대상 위치에 동일한 디렉터리가 이미 존재합니다."
+
+#: src/atbcmder/core/cursor_detail_probe.py:384
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] "%d개 파일"
+msgstr[1] "%d개 파일"
+
+#: src/atbcmder/core/cursor_detail_probe.py:372
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d개 프레임"
+msgstr[1] "%d개 프레임"
+
+#: src/atbcmder/core/cursor_detail_probe.py:365
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d개 항목"
+msgstr[1] "%d개 항목"
+
+#: src/atbcmder/core/cursor_detail_probe.py:389
+msgid "%d line"
+msgid_plural "%d lines"
+msgstr[0] "%d줄"
+msgstr[1] "%d줄"
+
+#: src/atbcmder/core/cursor_detail_probe.py:385
+msgid "%s uncompressed"
+msgstr "압축 해제 시 %s"
+
+#: src/atbcmder/core/cursor_detail_probe.py:355
+msgid "Broken link"
+msgstr "끊어진 링크"
+
+#: src/atbcmder/core/cursor_detail_probe.py:364
+msgid "Empty folder"
+msgstr "빈 폴더"
+
+#: src/atbcmder/core/cursor_detail_probe.py:362
+msgid "More than %d items"
+msgstr "%d개가 넘는 항목"

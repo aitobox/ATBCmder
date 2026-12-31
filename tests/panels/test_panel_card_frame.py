@@ -279,7 +279,8 @@ def test_new_tab_button_opens_tab_and_retranslates(qtbot, tmp_path, monkeypatch)
     QApplication.processEvents()
     assert activated == [True]
     assert len(panel.tabs) == 2
-    assert panel.current_model().current_path == str(tmp_path)
+    # The new tab checks its folder on a background thread before showing it.
+    qtbot.waitUntil(lambda: panel.current_model().current_path == str(tmp_path), timeout=5000)
 
     # Classic hides the Stylish trailing + button
     tm.apply("classic")

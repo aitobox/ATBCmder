@@ -18875,3 +18875,43 @@ msgstr "較新"
 #: src/atbcmder/ui/dialogs.py:534
 msgid "The destination directory already exists."
 msgstr "目的端已存在同名目錄。"
+
+#: src/atbcmder/core/cursor_detail_probe.py:384
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] "%d 個檔案"
+msgstr[1] "%d 個檔案"
+
+#: src/atbcmder/core/cursor_detail_probe.py:372
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d 影格"
+msgstr[1] "%d 影格"
+
+#: src/atbcmder/core/cursor_detail_probe.py:365
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d 個項目"
+msgstr[1] "%d 個項目"
+
+#: src/atbcmder/core/cursor_detail_probe.py:389
+msgid "%d line"
+msgid_plural "%d lines"
+msgstr[0] "%d 行"
+msgstr[1] "%d 行"
+
+#: src/atbcmder/core/cursor_detail_probe.py:385
+msgid "%s uncompressed"
+msgstr "解壓縮後 %s"
+
+#: src/atbcmder/core/cursor_detail_probe.py:355
+msgid "Broken link"
+msgstr "連結已失效"
+
+#: src/atbcmder/core/cursor_detail_probe.py:364
+msgid "Empty folder"
+msgstr "空資料夾"
+
+#: src/atbcmder/core/cursor_detail_probe.py:362
+msgid "More than %d items"
+msgstr "超過 %d 個項目"

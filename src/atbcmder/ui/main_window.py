@@ -3672,6 +3672,8 @@ class MainWindow(
         for panel in (self.left_panel, self.right_panel):
             if hasattr(panel, "is_quick_view_active") and panel.is_quick_view_active():
                 panel.set_quick_view_mode(False)
+            if hasattr(panel, "shutdown_cursor_detail"):
+                panel.shutdown_cursor_detail()
             for tab in panel.tabs:
                 if getattr(tab, "model", None):
                     tab.model.shutdown()

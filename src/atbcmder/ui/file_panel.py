@@ -45,6 +45,7 @@ from .panel_card_frame import (
     paint_panel_card_foreground,
 )
 from .panel_footer import PanelFooterSummary
+from .cursor_detail_widget import CursorDetailController, PanelCursorDetailWidget
 from .icons import get_symbol_icon
 from .overflow_toolbar import OverflowController
 from ..core.theme_manager import ThemeManager
@@ -313,6 +314,14 @@ class FilePanel(QWidget):
         self.status_notify_label.hide()
 
         self.footer_summary = PanelFooterSummary(self)
+
+        # Details of the entry under the cursor, Stylish footer only.
+        self.cursor_detail = PanelCursorDetailWidget(self)
+        self.cursor_detail.hide()
+        self._cursor_detail_controller = CursorDetailController(
+            self.cursor_detail, self, is_suppressed=self._is_cursor_detail_suppressed)
+        self._cursor_detail_controller.watch_status_labels(
+            self.status_notify_label, self.quick_status_label, self.mask_status_label)
 
         self.status_container = QWidget(self)
         self.status_container.setObjectName("StatusContainer")
@@ -698,6 +707,18 @@ class FilePanel(QWidget):
             return
         self.status_label.setVisible(self._is_non_idle_model_status(self.current_tab(), self.status_label.text()))
 
+    def _is_cursor_detail_suppressed(self) -> bool:
+        """True while a transient message or state needs the footer center."""
+        labels = (self.status_notify_label, self.quick_status_label, self.mask_status_label)
+        if self._quick_view_active or any(not label.isHidden() for label in labels):
+            return True
+        model = self.current_model()
+        if model is None or model.is_semantic_results:
+            return True
+        # A background refresh keeps the listing valid; blanking then would
+        # make the footer blink in a busy folder.
+        return model.is_loading and model._is_navigation
+
     def _rebuild_status_layout(self, theme: str) -> None:
         status_layout = self.status_container.layout()
         if not isinstance(status_layout, QHBoxLayout):
@@ -719,13 +740,15 @@ class FilePanel(QWidget):
             status_layout.addWidget(self.loading_bar)
             status_layout.addWidget(self.bg_ops_container)
             status_layout.addWidget(self.status_label)
-            status_layout.addStretch(1)
+            status_layout.addWidget(self.cursor_detail, 1)
             status_layout.addWidget(self.mask_status_label)
             status_layout.addWidget(self.quick_status_label)
             status_layout.addWidget(self.status_notify_label)
             status_layout.addWidget(self.footer_summary)
             self.footer_summary.show()
             self.footer_summary.set_model(self.current_model())
+            self.cursor_detail.show()
+            self._cursor_detail_controller.bind(self.current_tab())
             self._sync_status_label_visibility()
         else:
             self.status_container.setProperty("bottomTabs", False)
@@ -738,6 +761,8 @@ class FilePanel(QWidget):
             status_layout.addWidget(self.quick_status_label)
             status_layout.addWidget(self.status_notify_label)
             self.footer_summary.hide()
+            self.cursor_detail.hide()
+            self._cursor_detail_controller.bind(None)
             self.status_label.show()
 
     def _apply_header_layout(self, theme: str) -> None:
@@ -845,6 +870,7 @@ class FilePanel(QWidget):
             self.drive_combo.updateGeometry()
         if hasattr(self, "footer_summary"):
             self.footer_summary.set_panel_width(w)
+        self._cursor_detail_controller.set_panel_width(w)
         if hasattr(self.storage_meter, "set_show_bar"):
             self.storage_meter.set_show_bar(w >= 360)
 
@@ -887,7 +913,12 @@ class FilePanel(QWidget):
         if self._quick_view_container is not None:
             if hasattr(self._quick_view_container, "cleanup"):
                 self._quick_view_container.cleanup()
+        self.shutdown_cursor_detail()
         super().closeEvent(event)
+
+    def shutdown_cursor_detail(self) -> None:
+        """Stop footer detail probes; MainWindow calls this when it closes."""
+        self._cursor_detail_controller.shutdown()
 
     def retranslate_ui(self) -> None:
         from .tooltip_registry import get_tooltip_data
@@ -917,6 +948,7 @@ class FilePanel(QWidget):
             self.new_tab_button.setAccessibleName(new_tab_label)
         if hasattr(self, "footer_summary"):
             self.footer_summary.retranslate_ui()
+        self._cursor_detail_controller.retranslate_ui()
         self.drive_combo.setAccessibleDescription(self.storage_meter.description() if hasattr(self.storage_meter, "description") else self.storage_meter.text())
         self.tab_bar._adjust_close_buttons()
         self.quick_search_overlay.retranslate_ui()
@@ -950,6 +982,7 @@ class FilePanel(QWidget):
             self.tab_bar.style().unpolish(self.tab_bar)
             self.tab_bar.style().polish(self.tab_bar)
             self._refresh_tab_bar_layout()
+        self.cursor_detail.set_active(active)
         if hasattr(self, "status_container") and self.status_container:
             self.status_container.setProperty("activePanel", active)
             self.status_container.style().unpolish(self.status_container)
@@ -2229,6 +2262,8 @@ class FilePanel(QWidget):
             self._attach_navigation_row(tab)
             if hasattr(self, "footer_summary"):
                 self.footer_summary.set_model(tab.model)
+            if ThemeManager.instance().get_theme() == "stylish":
+                self._cursor_detail_controller.bind(tab)
             self.path_edit.setText(tab.model.current_path)
             self.breadcrumb_bar.set_path(tab.model.current_path)
             self.path_changed.emit(tab.model.current_path)

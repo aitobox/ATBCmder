@@ -19,7 +19,10 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import safe_tr, tr
 from ..utils.qt_utils import is_thread_running, retire_cancelled_thread
+from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import DialogHeaderBar, make_hairline_divider
 from .in_window_feedback import notify_in_window
+from .theme_binding import bind_style
 
 _IO_BLOCK_SIZE: int = 65536
 
@@ -300,6 +303,16 @@ class SplitLinkDialog(QDialog):
         self._stopping_workers: list[QThread] = []
         
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Split / Combine Files"),
+            symbol_name="equal",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
         
         # Operation Selector Group
         self.op_group = QGroupBox(tr("Operation"), self)
@@ -368,13 +381,16 @@ class SplitLinkDialog(QDialog):
         self.progress_bar = QProgressBar(self)
         self.progress_bar.setVisible(False)
         self.status_label = QLabel(tr("Ready."), self)
+        bind_style(self.status_label, "color: {secondary};")
         
         layout.addWidget(self.progress_bar)
         layout.addWidget(self.status_label)
+        layout.addWidget(make_hairline_divider(self))
         
         # Action Buttons
         self.btn_layout = QHBoxLayout()
         self.start_btn = QPushButton(tr("Start"), self)
+        self.start_btn.setDefault(True)
         self.start_btn.clicked.connect(self._on_start)
         self.stop_btn = QPushButton(tr("Stop"), self)
         self.stop_btn.setEnabled(False)
@@ -621,7 +637,9 @@ class SplitLinkDialog(QDialog):
         super().closeEvent(event)
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("Split / Combine Files"))
+        title = tr("Split / Combine Files")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
         self.op_group.setTitle(tr("Operation"))
         self.radio_split.setText(tr("Split File"))
         self.custom_size.setSuffix(" " + tr("MB"))

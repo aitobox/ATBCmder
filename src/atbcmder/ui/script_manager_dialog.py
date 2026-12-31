@@ -32,7 +32,10 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import insets, space
 from atbcmder.scripting.dc_api import DCApi
+from .dialog_chrome import DialogHeaderBar, make_hairline_divider
+from .theme_binding import bind_style
 from atbcmder.scripting.script_manager import ScriptInfo, ScriptManager
 from atbcmder.scripting.script_runner import ScriptRunner, ask_user_to_run_command
 from atbcmder.utils.qt_utils import retire_cancelled_thread
@@ -178,11 +181,22 @@ class ScriptManagerDialog(QDialog):
         self.resize(640, 420)
 
         layout = QVBoxLayout(self)
-        self._warning = QLabel()
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Script Manager"),
+            symbol_name="document",
+            parent=self,
+        )
+        self._warning = self._header_bar.subtitle_label
         self._warning.setWordWrap(True)
-        layout.addWidget(self._warning)
+        layout.addWidget(self._header_bar)
 
         self.table = QTableWidget(0, 2, self)
+        self.table.setAlternatingRowColors(True)
+        self.table.setShowGrid(False)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
@@ -192,19 +206,22 @@ class ScriptManagerDialog(QDialog):
         self.table.itemDoubleClicked.connect(lambda _item: self._on_edit())
         layout.addWidget(self.table, 1)
 
-        self._empty = QLabel()
+        self._empty = QLabel(self)
         self._empty.setWordWrap(True)
+        bind_style(self._empty, "color: {secondary};")
         layout.addWidget(self._empty)
 
         buttons = QWidget(self)
         row = QHBoxLayout(buttons)
-        row.setContentsMargins(0, 0, 0, 0)
-        self.new_btn = QPushButton()
-        self.edit_btn = QPushButton()
-        self.run_btn = QPushButton()
-        self.delete_btn = QPushButton()
-        self.reveal_btn = QPushButton()
-        self.refresh_btn = QPushButton()
+        row.setContentsMargins(*insets("none"))
+        row.setSpacing(space("sm"))
+        self.new_btn = QPushButton(buttons)
+        self.edit_btn = QPushButton(buttons)
+        self.run_btn = QPushButton(buttons)
+        self.delete_btn = QPushButton(buttons)
+        self.delete_btn.setProperty("role", "destructive")
+        self.reveal_btn = QPushButton(buttons)
+        self.refresh_btn = QPushButton(buttons)
         for btn, slot in ((self.new_btn, self._on_new), (self.edit_btn, self._on_edit),
                           (self.run_btn, self._on_run), (self.delete_btn, self._on_delete),
                           (self.reveal_btn, self._on_reveal), (self.refresh_btn, self.reload)):
@@ -213,6 +230,7 @@ class ScriptManagerDialog(QDialog):
         row.addStretch(1)
         layout.addWidget(buttons)
 
+        layout.addWidget(make_hairline_divider(self))
         self.button_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
         self.button_box.rejected.connect(self.reject)
         layout.addWidget(self.button_box)
@@ -221,8 +239,10 @@ class ScriptManagerDialog(QDialog):
         self.reload()
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("Script Manager"))
-        self._warning.setText(tr("Scripts can read, change and delete your files. Run only scripts you trust."))
+        title = tr("Script Manager")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
+        self._header_bar.set_subtitle(tr("Scripts can read, change and delete your files. Run only scripts you trust."))
         self.table.setHorizontalHeaderLabels([tr("Name"), tr("Description")])
         self.new_btn.setText(tr("New Script..."))
         self.edit_btn.setText(tr("Edit"))

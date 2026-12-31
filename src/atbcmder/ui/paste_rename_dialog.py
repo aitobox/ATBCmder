@@ -8,6 +8,9 @@ from PySide6.QtWidgets import QCheckBox, QDialog, QDialogButtonBox, QLabel, QLin
 
 from atbcmder.core.clipboard_copy import validate_copy_name
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
+from .theme_binding import bind_style
 
 
 class PasteRenameDialog(QDialog):
@@ -22,22 +25,42 @@ class PasteRenameDialog(QDialog):
         self._error = ""
         self.setMinimumWidth(420)
         layout = QVBoxLayout(self)
-        self.description = QLabel()
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Rename Copy"),
+            symbol_name="edit_path",
+            parent=self,
+        )
+        self.description = self._header_bar.subtitle_label
         self.description.setTextFormat(Qt.TextFormat.PlainText)
         self.description.setWordWrap(True)
-        layout.addWidget(self.description)
-        self.name_label = QLabel()
-        self.name_edit = QLineEdit(suggestion)
+        layout.addWidget(self._header_bar)
+
+        card = DialogCardFrame(self)
+        card_layout = QVBoxLayout(card)
+        card_layout.setContentsMargins(*insets("lg"))
+        card_layout.setSpacing(space("sm"))
+
+        self.name_label = QLabel(card)
+        self.name_edit = QLineEdit(suggestion, card)
         self.name_label.setBuddy(self.name_edit)
-        layout.addWidget(self.name_label)
-        layout.addWidget(self.name_edit)
-        self.auto_rename = QCheckBox()
+        card_layout.addWidget(self.name_label)
+        card_layout.addWidget(self.name_edit)
+        self.auto_rename = QCheckBox(card)
         self.auto_rename.setVisible(multiple)
         self.auto_rename.toggled.connect(self.name_edit.setDisabled)
-        layout.addWidget(self.auto_rename)
-        self.error_label = QLabel()
+        card_layout.addWidget(self.auto_rename)
+        layout.addWidget(card)
+
+        self.error_label = QLabel(self)
         self.error_label.setWordWrap(True)
+        bind_style(self.error_label, "color: {danger};")
         layout.addWidget(self.error_label)
+
+        layout.addWidget(make_hairline_divider(self))
         self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
@@ -59,8 +82,10 @@ class PasteRenameDialog(QDialog):
         super().accept()
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("Rename Copy"))
-        self.description.setText(safe_tr('An item named "%s" already exists. Choose a name for the copy.', os.path.basename(self._source.rstrip(os.sep))))
+        title = tr("Rename Copy")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
+        self._header_bar.set_subtitle(safe_tr('An item named "%s" already exists. Choose a name for the copy.', os.path.basename(self._source.rstrip(os.sep))))
         self.name_label.setText(tr("New name:"))
         self.name_edit.setAccessibleName(tr("New name:"))
         self.auto_rename.setText(tr("Automatically rename all duplicate items"))

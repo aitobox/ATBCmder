@@ -18,8 +18,11 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import on_language_changed, safe_tr, tr
+from atbcmder.core.theme_metrics import insets, space
 from atbcmder.utils.qt_utils import retire_cancelled_thread
+from .dialog_chrome import DialogHeaderBar, make_hairline_divider
 from .in_window_feedback import notify_in_window
+from .theme_binding import bind_style
 
 _STOP_WAIT_MS = 250
 
@@ -244,6 +247,16 @@ class ChecksumDialog(QDialog):
         self.destroyed.connect(_disconnect_i18n)
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Checksum Calculator") if not verify_mode else tr("Verify Checksums"),
+            symbol_name="lock",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
 
         # Setup widgets
         self.settings_group = QGroupBox(tr("Settings"), self)
@@ -269,13 +282,16 @@ class ChecksumDialog(QDialog):
         self.progress_bar = QProgressBar(self)
         self.progress_bar.setVisible(False)
         self.status_label = QLabel(tr("Ready."), self)
+        bind_style(self.status_label, "color: {secondary};")
 
         layout.addWidget(self.progress_bar)
         layout.addWidget(self.status_label)
+        layout.addWidget(make_hairline_divider(self))
 
         # Action Button Box
         self.btn_layout = QHBoxLayout()
         self.start_btn = QPushButton(tr("Calculate") if not verify_mode else tr("Verify File"), self)
+        self.start_btn.setDefault(True)
         self.start_btn.clicked.connect(self._on_start)
         self.stop_btn = QPushButton(tr("Stop"), self)
         self.stop_btn.setEnabled(False)
@@ -468,9 +484,9 @@ class ChecksumDialog(QDialog):
         super().changeEvent(event)
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(
-            tr("Checksum Calculator") if not self.verify_mode else tr("Verify Checksums")
-        )
+        title = tr("Checksum Calculator") if not self.verify_mode else tr("Verify Checksums")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
         self.settings_group.setTitle(tr("Settings"))
         self.label_algo.setText(tr("Hash Algorithm:"))
         self._apply_status_text()

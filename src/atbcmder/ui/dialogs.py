@@ -23,7 +23,7 @@ from ..core.version_manager import (
 from ..core.theme_manager import ThemeManager
 from ..core.theme_styles import accent_button_qss
 from ..utils.qmessagebox_patch import present_as_sheet
-from .dialog_chrome import DialogHeaderBar, FileCompareCardRow, make_hairline_divider
+from .dialog_chrome import DialogCardFrame, DialogHeaderBar, FileCompareCardRow, make_hairline_divider
 from .theme_binding import bind_style, bind_theme
 from .utils import get_app_icon
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -71,6 +71,8 @@ class AboutDialog(QDialog):
 
         self.desc_label = QLabel(self._description_text(), self)
         self.author_label = QLabel(tr("Inspired by Double Commander / Total Commander."), self)
+        bind_style(self.ver_label, "color: {secondary};")
+        bind_style(self.author_label, "color: {secondary};")
 
         self.ok_btn = QPushButton(tr("OK"), self)
         self.ok_btn.setMinimumWidth(80)
@@ -82,7 +84,7 @@ class AboutDialog(QDialog):
         layout.addLayout(self.license_layout)
         layout.addWidget(self.desc_label)
         layout.addWidget(self.author_label)
-        layout.addSpacing(10)
+        layout.addWidget(make_hairline_divider(self))
         layout.addWidget(self.ok_btn, alignment=Qt.AlignmentFlag.AlignCenter)
 
     def _style_buy_button(self) -> None:
@@ -225,27 +227,36 @@ class FileOpProgressDialog(QDialog):
         # buttons are never clipped at the bottom.
         layout.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
 
-        self._init_file_text = tr("Initializing...")
-        self.file_label = _ElidedLabel(self._init_file_text, self)
-        layout.addWidget(self.file_label)
+        self._header_bar = DialogHeaderBar("", title, symbol_name="document", parent=self)
+        layout.addWidget(self._header_bar)
 
-        self.progress_bar = QProgressBar(self)
+        card = DialogCardFrame(self)
+        card_layout = QVBoxLayout(card)
+        card_layout.setContentsMargins(*insets("lg"))
+        card_layout.setSpacing(space("sm"))
+
+        self._init_file_text = tr("Initializing...")
+        self.file_label = _ElidedLabel(self._init_file_text, card)
+        card_layout.addWidget(self.file_label)
+
+        self.progress_bar = QProgressBar(card)
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setMinimumHeight(22)
-        layout.addWidget(self.progress_bar)
+        card_layout.addWidget(self.progress_bar)
 
         # Speed & ETA layout
         self.metrics_layout = QHBoxLayout()
         self._init_speed_text = tr("Speed: N/A")
         self._init_eta_text = tr("ETA: N/A")
-        self.speed_label = QLabel(self._init_speed_text, self)
-        self.eta_label = QLabel(self._init_eta_text, self)
+        self.speed_label = QLabel(self._init_speed_text, card)
+        self.eta_label = QLabel(self._init_eta_text, card)
         self.metrics_layout.addWidget(self.speed_label)
         self.metrics_layout.addWidget(self.eta_label)
-        layout.addLayout(self.metrics_layout)
+        card_layout.addLayout(self.metrics_layout)
 
-        self.status_label = QLabel("", self)
-        layout.addWidget(self.status_label)
+        self.status_label = QLabel("", card)
+        card_layout.addWidget(self.status_label)
+        layout.addWidget(card)
 
         for lbl in (self.speed_label, self.eta_label, self.status_label):
             bind_style(lbl, "color: {secondary};")
@@ -282,6 +293,7 @@ class FileOpProgressDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(self._title)
+        self._header_bar.set_title(self._title)
         new_init_file = tr("Initializing...")
         if self.file_label.text() == self._init_file_text:
             self.file_label.setText(new_init_file)
@@ -737,8 +749,8 @@ class ReleaseNotesDialog(QDialog):
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(*insets("xl"))
-        layout.setSpacing(space("lg"))
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
 
         # Header layout
         header_layout = QHBoxLayout()
@@ -753,9 +765,9 @@ class ReleaseNotesDialog(QDialog):
         title_vbox = QVBoxLayout()
         title_vbox.setSpacing(space("xxs"))
         self.title_label = QLabel(self)
-        self.title_label.setStyleSheet(f"font-size: {font_px('title3')}px; font-weight: bold;")
+        bind_style(self.title_label, f"font-size: {font_px('title3')}px; font-weight: bold; color: {{text}};")
         self.subtitle_label = QLabel(self)
-        self.subtitle_label.setStyleSheet(f"color: gray; font-size: {font_px('footnote')}px;")
+        bind_style(self.subtitle_label, f"color: {{secondary}}; font-size: {font_px('footnote')}px;")
         title_vbox.addWidget(self.title_label)
         title_vbox.addWidget(self.subtitle_label)
         header_layout.addLayout(title_vbox)
@@ -768,6 +780,8 @@ class ReleaseNotesDialog(QDialog):
         self.browser.setOpenExternalLinks(True)
         self.browser.setStyleSheet(f"QTextBrowser {{ font-size: {font_px('body')}px; line-height: 1.4; }}")
         layout.addWidget(self.browser)
+
+        layout.addWidget(make_hairline_divider(self))
 
         # Button bar: platform order via roles (history toggle left, OK right)
         self.toggle_btn = QPushButton(self)

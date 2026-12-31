@@ -7,7 +7,6 @@ from __future__ import annotations
 from typing import Optional
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
@@ -22,24 +21,9 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import safe_tr, tr
-from ..core.theme_manager import ThemeManager
 from ..utils.qmessagebox_patch import present_as_sheet
 from atbcmder.core.theme_metrics import insets, space
-from .dialog_chrome import make_hairline_divider
-from .icons import get_protocol_icon
-from .theme_binding import bind_style, bind_theme
-
-
-_SCHEME_ICONS: dict[str, str] = {
-    "sftp": "🔐",
-    "ftp": "📂",
-    "ftps": "🔒",
-    "smb": "🖧",
-    "webdav": "🌐",
-    "webdavs": "🔐",
-    "gdrive": "☁️",
-    "dropbox": "📦",
-}
+from .dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
 
 
 class NetworkPasswordDialog(QDialog):
@@ -77,76 +61,59 @@ class NetworkPasswordDialog(QDialog):
         layout.setSpacing(space("lg"))
         layout.setContentsMargins(*insets("window"))
 
-        # Header area
-        header_layout = QHBoxLayout()
-        header_layout.setSpacing(space("lg"))
-
-        self._icon_char = _SCHEME_ICONS.get(self._scheme, "🔌")
-        self.icon_label = QLabel(self._icon_char)
-        icon_font = QFont()
-        icon_font.setPointSize(28)
-        self.icon_label.setFont(icon_font)
-        self.icon_label.setFixedSize(40, 40)
-        self.icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        header_layout.addWidget(self.icon_label)
-
-        info_layout = QVBoxLayout()
-        info_layout.setSpacing(space("xxs"))
+        # Header area (unified rounded-square protocol badge in Stylish)
         display_title = self._label or (f"{self._scheme.upper()}://{self._host}" if self._host else self._scheme.upper())
-        self.title_label = QLabel(display_title)
-        title_font = QFont()
-        title_font.setBold(True)
-        title_font.setPointSize(13)
-        self.title_label.setFont(title_font)
-        info_layout.addWidget(self.title_label)
-
         server_desc = f"{self._host}:{self._port}" if self._port else self._host
         sub_text = safe_tr("Enter authentication password for %s", (server_desc or display_title))
-        self.subtitle_label = QLabel(sub_text)
-        self.subtitle_label.setWordWrap(True)
-        bind_style(self.subtitle_label, "color: {secondary};")
-        info_layout.addWidget(self.subtitle_label)
+        self._header_bar = DialogHeaderBar(
+            self._scheme,
+            display_title,
+            sub_text,
+            icon_is_protocol=True,
+            parent=self,
+        )
+        self.icon_label = self._header_bar.icon_label
+        self.title_label = self._header_bar.title_label
+        self.subtitle_label = self._header_bar.subtitle_label
+        layout.addWidget(self._header_bar)
 
-        header_layout.addLayout(info_layout)
-        header_layout.addStretch()
-        layout.addLayout(header_layout)
-
-        layout.addWidget(make_hairline_divider(self))
-
-        # Form layout
-        form = QFormLayout()
+        # Form card
+        form_card = DialogCardFrame(self)
+        form = QFormLayout(form_card)
+        form.setContentsMargins(*insets("lg"))
+        form.setSpacing(space("sm"))
         form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
         form.setLabelAlignment(Qt.AlignmentFlag.AlignRight)
 
-        self.user_edit = QLineEdit(self._user)
+        self.user_edit = QLineEdit(self._user, form_card)
         self.user_edit.setPlaceholderText(tr("username"))
-        self.user_label = QLabel(tr("Username:"))
+        self.user_label = QLabel(tr("Username:"), form_card)
         form.addRow(self.user_label, self.user_edit)
 
         # Password row with eye toggle
         pass_row = QHBoxLayout()
         pass_row.setSpacing(space("xs"))
-        self.pass_edit = QLineEdit()
+        self.pass_edit = QLineEdit(form_card)
         self.pass_edit.setEchoMode(QLineEdit.EchoMode.Password)
         self.pass_edit.setPlaceholderText(tr("password"))
         self.pass_edit.textChanged.connect(self._update_connect_state)
         pass_row.addWidget(self.pass_edit)
 
-        self.btn_toggle_echo = QPushButton("👁")
+        self.btn_toggle_echo = QPushButton("👁", form_card)
         self.btn_toggle_echo.setToolTip(tr("Show password"))
         self.btn_toggle_echo.setProperty("variant", "inline")
         self.btn_toggle_echo.setFixedWidth(34)
         self.btn_toggle_echo.clicked.connect(self._toggle_echo_mode)
         pass_row.addWidget(self.btn_toggle_echo)
 
-        self.pass_label = QLabel(tr("Password:"))
+        self.pass_label = QLabel(tr("Password:"), form_card)
         form.addRow(self.pass_label, pass_row)
 
-        self.remember_cb = QCheckBox(tr("Remember password (stored in system keychain)"))
+        self.remember_cb = QCheckBox(tr("Remember password (stored in system keychain)"), form_card)
         self.remember_cb.setChecked(False)
         form.addRow("", self.remember_cb)
 
-        layout.addLayout(form)
+        layout.addWidget(form_card)
         layout.addWidget(make_hairline_divider(self))
 
         # Bottom buttons
@@ -163,23 +130,11 @@ class NetworkPasswordDialog(QDialog):
         self.button_box.addButton(self.btn_connect, QDialogButtonBox.ButtonRole.AcceptRole)
         layout.addWidget(self.button_box)
 
-        bind_theme(self, self._apply_theme_icon)
-
         # Initial focus
         if not self._user:
             self.user_edit.setFocus()
         else:
             self.pass_edit.setFocus()
-
-    def _apply_theme_icon(self) -> None:
-        tm = ThemeManager.instance()
-        if tm.get_theme() == "stylish":
-            icon = get_protocol_icon(self._scheme, 32, tm.tokens().accent)
-            self.icon_label.setText("")
-            self.icon_label.setPixmap(icon.pixmap(32, 32))
-        else:
-            self.icon_label.clear()
-            self.icon_label.setText(self._icon_char)
 
     def _update_connect_state(self) -> None:
         self.btn_connect.setEnabled(bool(self.pass_edit.text()))

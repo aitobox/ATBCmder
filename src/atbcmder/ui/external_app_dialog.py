@@ -26,6 +26,8 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import safe_tr, tr
 from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
+from .theme_binding import bind_style
 
 
 class ExternalAppChoice(Enum):
@@ -138,35 +140,43 @@ class ExternalAppDialog(QDialog):
         self.setWindowFlags(self.windowFlags() & ~Qt.WindowType.WindowContextHelpButtonHint)
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(space("lg"))
-        layout.setContentsMargins(*insets("window", "xl"))
+        layout.setSpacing(space("md"))
+        layout.setContentsMargins(*insets("window"))
 
-        # Icon + message
-        self._msg_label = QLabel(self)
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Edit — No Built-in Editor") if self._mode == "edit" else tr("View — No Built-in Viewer"),
+            symbol_name="app",
+            parent=self,
+        )
+        self._msg_label = self._header_bar.subtitle_label
         self._msg_label.setWordWrap(True)
-        layout.addWidget(self._msg_label)
+        layout.addWidget(self._header_bar)
 
         # App info card
-        self._app_label = QLabel(self)
+        app_card = DialogCardFrame(self)
+        app_card_layout = QVBoxLayout(app_card)
+        app_card_layout.setContentsMargins(*insets("lg", "md"))
+        app_card_layout.setSpacing(space("xs"))
+
+        self._app_label = QLabel(app_card)
         self._app_label.setTextFormat(Qt.TextFormat.RichText)
         self._app_label.setWordWrap(True)
-        self._app_label.setStyleSheet(
-            "QLabel { background: palette(alternate-base); "
-            "border-radius: 6px; padding: 8px 12px; }"
-        )
         self._update_app_label(self._app_name, self._app_path)
-        layout.addWidget(self._app_label)
+        app_card_layout.addWidget(self._app_label)
 
         # File name
-        self._file_label = QLabel(self)
+        self._file_label = QLabel(app_card)
         self._file_label.setTextFormat(Qt.TextFormat.RichText)
-        layout.addWidget(self._file_label)
+        bind_style(self._file_label, "color: {secondary};")
+        app_card_layout.addWidget(self._file_label)
+        layout.addWidget(app_card)
 
         # Remember checkbox
         self._remember_cb = QCheckBox(self)
         layout.addWidget(self._remember_cb)
 
-        layout.addSpacing(4)
+        layout.addWidget(make_hairline_divider(self))
 
         # Buttons
         btn_layout = QHBoxLayout()
@@ -203,14 +213,18 @@ class ExternalAppDialog(QDialog):
         name = self._selected_app_name
         filename = os.path.basename(self._filepath)
         if self._mode == "edit":
-            self.setWindowTitle(tr("Edit — No Built-in Editor"))
+            title = tr("Edit — No Built-in Editor")
+            self.setWindowTitle(title)
+            self._header_bar.set_title(title)
             btn_open_text = safe_tr("Edit with %s", name)
             self._btn_text.setToolTip(tr("Open with built-in text editor"))
         else:
-            self.setWindowTitle(tr("View — No Built-in Viewer"))
+            title = tr("View — No Built-in Viewer")
+            self.setWindowTitle(title)
+            self._header_bar.set_title(title)
             btn_open_text = safe_tr("View with %s", name)
             self._btn_text.setToolTip(tr("Open with built-in text viewer"))
-        self._msg_label.setText(safe_tr(
+        self._header_bar.set_subtitle(safe_tr(
             'No built-in handler for "%s" files.\n\n'
             "Found external application:",
             self._ext,
@@ -310,23 +324,36 @@ class NoExternalAppDialog(QDialog):
         self.setWindowFlags(self.windowFlags() & ~Qt.WindowType.WindowContextHelpButtonHint)
 
         layout = QVBoxLayout(self)
-        layout.setSpacing(space("lg"))
-        layout.setContentsMargins(*insets("window", "xl"))
+        layout.setSpacing(space("md"))
+        layout.setContentsMargins(*insets("window"))
 
-        self._msg_label = QLabel(self)
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Edit — No Handler Found") if self._mode == "edit" else tr("View — No Handler Found"),
+            symbol_name="app",
+            parent=self,
+        )
+        self._msg_label = self._header_bar.subtitle_label
         self._msg_label.setWordWrap(True)
-        layout.addWidget(self._msg_label)
+        layout.addWidget(self._header_bar)
 
-        self._file_label = QLabel(self)
+        file_card = DialogCardFrame(self)
+        file_card_layout = QVBoxLayout(file_card)
+        file_card_layout.setContentsMargins(*insets("lg", "md"))
+        file_card_layout.setSpacing(space("xs"))
+
+        self._file_label = QLabel(file_card)
         self._file_label.setTextFormat(Qt.TextFormat.RichText)
-        layout.addWidget(self._file_label)
+        bind_style(self._file_label, "color: {secondary};")
+        file_card_layout.addWidget(self._file_label)
+        layout.addWidget(file_card)
 
         # Remember checkbox (hidden until user browses an app)
         self._remember_cb = QCheckBox(self)
         self._remember_cb.setVisible(False)
         layout.addWidget(self._remember_cb)
 
-        layout.addSpacing(4)
+        layout.addWidget(make_hairline_divider(self))
 
         self._btn_layout = QHBoxLayout()
         self._btn_layout.setSpacing(space("md"))
@@ -365,19 +392,23 @@ class NoExternalAppDialog(QDialog):
         filename = os.path.basename(self._filepath)
         name = self._selected_app_name
         if self._mode == "edit":
-            self.setWindowTitle(tr("Edit — No Handler Found"))
+            title = tr("Edit — No Handler Found")
+            self.setWindowTitle(title)
+            self._header_bar.set_title(title)
             self._btn_text.setToolTip(tr("Open with built-in text editor"))
         else:
-            self.setWindowTitle(tr("View — No Handler Found"))
+            title = tr("View — No Handler Found")
+            self.setWindowTitle(title)
+            self._header_bar.set_title(title)
             self._btn_text.setToolTip(tr("Open with built-in text viewer"))
         if self._selected_app_path:
-            self._msg_label.setText(
+            self._header_bar.set_subtitle(
                 safe_tr("Open with <b>%s</b>?", name)
                 + f"<br><small>{self._selected_app_path}</small>"
             )
             self._btn_browse.setText(tr("Change…"))
         else:
-            self._msg_label.setText(safe_tr(
+            self._header_bar.set_subtitle(safe_tr(
                 'No built-in handler or external application found for "%s" files.\n\n'
                 "You can choose an application to open it, or use hex mode to inspect "
                 "the raw binary content.",

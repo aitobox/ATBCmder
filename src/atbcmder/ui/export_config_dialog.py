@@ -24,7 +24,9 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
-from atbcmder.core.theme_metrics import font_px, space
+from atbcmder.core.theme_metrics import font_px, insets, space
+from .dialog_chrome import DialogHeaderBar, make_hairline_divider
+from .theme_binding import bind_style
 
 
 class ExportConfigDialog(QDialog):
@@ -39,7 +41,16 @@ class ExportConfigDialog(QDialog):
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setSpacing(space("lg"))
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Export Configuration"),
+            symbol_name="downloads",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
 
         # 1. Target file selection
         self.grp_file = QGroupBox(self)
@@ -74,7 +85,7 @@ class ExportConfigDialog(QDialog):
         self.txt_confirm.setEchoMode(QLineEdit.EchoMode.Password)
 
         self.lbl_hint = QLabel(self.grp_encryption)
-        self.lbl_hint.setStyleSheet(f"color: gray; font-size: {font_px('caption')}px;")
+        bind_style(self.lbl_hint, f"color: {{secondary}}; font-size: {font_px('caption')}px;")
         self.lbl_hint.setWordWrap(True)
 
         enc_layout.addRow(self.lbl_password, self.txt_password)
@@ -82,6 +93,7 @@ class ExportConfigDialog(QDialog):
         enc_layout.addRow("", self.lbl_hint)
 
         layout.addWidget(self.grp_encryption)
+        layout.addWidget(make_hairline_divider(self))
 
         # 4. Action buttons
         btn_layout = QHBoxLayout()
@@ -107,7 +119,9 @@ class ExportConfigDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         """Update all user-facing strings when application language changes."""
-        self.setWindowTitle(tr("Export Configuration"))
+        title = tr("Export Configuration")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
         self.grp_file.setTitle(tr("Backup Destination"))
         self.btn_browse.setText(tr("Browse..."))
         self.chk_credentials.setText(

@@ -33,6 +33,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+from .dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
+from .theme_binding import bind_style
 
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import safe_tr, tr
@@ -96,12 +98,26 @@ class CheckUpdateDialog(QDialog):
 
         layout = QVBoxLayout(self)
         layout.setSpacing(space("md"))
-        layout.setContentsMargins(*insets("xl"))
+        layout.setContentsMargins(*insets("window"))
 
-        self.status_label = QLabel(self)
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Check for Updates"),
+            symbol_name="downloads",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
+        status_card = DialogCardFrame(self)
+        status_layout = QVBoxLayout(status_card)
+        status_layout.setContentsMargins(*insets("lg", "md"))
+        self.status_label = QLabel(status_card)
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.status_label.setWordWrap(True)
-        layout.addWidget(self.status_label)
+        status_layout.addWidget(self.status_label)
+        layout.addWidget(status_card)
+
+        layout.addWidget(make_hairline_divider(self))
 
         btn_layout = QHBoxLayout()
         btn_layout.addStretch()
@@ -138,7 +154,9 @@ class CheckUpdateDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         """Re-apply every translatable string (called on live language change)."""
-        self.setWindowTitle(tr("Check for Updates"))
+        title = tr("Check for Updates")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
         if self.install_source is None:
             self.action_btn.setText(tr("Download and Install"))
         else:
@@ -300,20 +318,37 @@ class DownloadProgressDialog(QDialog):
 
         layout = QVBoxLayout(self)
         layout.setSpacing(space("md"))
-        layout.setContentsMargins(*insets("xl"))
+        layout.setContentsMargins(*insets("window"))
 
-        self.label = QLabel(self)
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Downloading Update"),
+            symbol_name="downloads",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
+        prog_card = DialogCardFrame(self)
+        prog_layout = QVBoxLayout(prog_card)
+        prog_layout.setContentsMargins(*insets("lg", "md"))
+        prog_layout.setSpacing(space("xs"))
+
+        self.label = QLabel(prog_card)
         self.label.setWordWrap(True)
-        layout.addWidget(self.label)
+        prog_layout.addWidget(self.label)
 
-        self.progress = QProgressBar(self)
+        self.progress = QProgressBar(prog_card)
         self.progress.setRange(0, 1000)
         self.progress.setValue(0)
-        layout.addWidget(self.progress)
+        prog_layout.addWidget(self.progress)
 
-        self.stats_label = QLabel("0.0 MB / 0.0 MB  --  0.0 KB/s", self)
+        self.stats_label = QLabel("0.0 MB / 0.0 MB  --  0.0 KB/s", prog_card)
         self.stats_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(self.stats_label)
+        bind_style(self.stats_label, "color: {secondary};")
+        prog_layout.addWidget(self.stats_label)
+        layout.addWidget(prog_card)
+
+        layout.addWidget(make_hairline_divider(self))
 
         btn_layout = QHBoxLayout()
         btn_layout.addStretch()
@@ -336,7 +371,9 @@ class DownloadProgressDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         """Re-apply every translatable string (called on live language change)."""
-        self.setWindowTitle(tr("Downloading Update"))
+        title = tr("Downloading Update")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
         if self._installing:
             self.label.setText(tr("Verifying and installing update..."))
         else:

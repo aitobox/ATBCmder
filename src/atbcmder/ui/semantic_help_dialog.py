@@ -12,6 +12,8 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import tr
+from atbcmder.core.theme_metrics import insets, space
+from .dialog_chrome import DialogHeaderBar, make_hairline_divider
 
 
 class SemanticHelpDialog(QDialog):
@@ -31,6 +33,17 @@ class SemanticHelpDialog(QDialog):
         self.resize(760, 460)
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "",
+            title or tr("Semantic Command Help"),
+            symbol_name="search",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
         self.search_edit: QLineEdit | None = None
         if filter_enabled:
             self.search_edit = QLineEdit(self)
@@ -67,6 +80,7 @@ class SemanticHelpDialog(QDialog):
         self.command_tree.itemActivated.connect(self._accept_item)
         self.command_tree.itemDoubleClicked.connect(self._accept_item)
         layout.addWidget(self.command_tree)
+        layout.addWidget(make_hairline_divider(self))
 
         buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel,

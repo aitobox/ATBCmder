@@ -30,8 +30,11 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import insets, space
 from atbcmder.tool.benchmark_tool import TEST_TYPES, BenchmarkResult, BenchmarkWorker, check_target
 from atbcmder.utils.qt_utils import retire_cancelled_thread
+from .dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
+from .theme_binding import bind_style
 
 _SIZES_MB = (64, 256, 1024)
 _BLOCKS_KB = (64, 1024)
@@ -82,47 +85,66 @@ class DiskBenchmarkDialog(QDialog):
         self.resize(560, 380)
 
         layout = QVBoxLayout(self)
-        form = QFormLayout()
-        self.folder_edit = QLineEdit(folder)
-        self.browse_btn = QPushButton()
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Disk Benchmark"),
+            symbol_name="drive",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
+
+        config_card = DialogCardFrame(self)
+        form = QFormLayout(config_card)
+        form.setContentsMargins(*insets("lg"))
+        form.setSpacing(space("sm"))
+        self.folder_edit = QLineEdit(folder, config_card)
+        self.browse_btn = QPushButton(config_card)
         self.browse_btn.clicked.connect(self._on_browse)
         folder_row = QHBoxLayout()
         folder_row.addWidget(self.folder_edit, 1)
         folder_row.addWidget(self.browse_btn)
-        self._folder_label = QLabel()
+        self._folder_label = QLabel(config_card)
         form.addRow(self._folder_label, folder_row)
 
-        self.size_combo = QComboBox()
+        self.size_combo = QComboBox(config_card)
         for size in _SIZES_MB:
             self.size_combo.addItem(_size_label(size), size)
         self.size_combo.setCurrentIndex(1)
-        self._size_label = QLabel()
+        self._size_label = QLabel(config_card)
         form.addRow(self._size_label, self.size_combo)
 
-        self.block_combo = QComboBox()
+        self.block_combo = QComboBox(config_card)
         for block in _BLOCKS_KB:
             self.block_combo.addItem(f"{block // 1024} MiB" if block >= 1024 else f"{block} KiB", block)
         self.block_combo.setCurrentIndex(1)
-        self._block_label = QLabel()
+        self._block_label = QLabel(config_card)
         form.addRow(self._block_label, self.block_combo)
-        layout.addLayout(form)
+        layout.addWidget(config_card)
 
         self.table = QTableWidget(len(TEST_TYPES), 4, self)
+        self.table.setAlternatingRowColors(True)
+        self.table.setShowGrid(False)
         self.table.verticalHeader().hide()
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         layout.addWidget(self.table, 1)
 
-        self.progress = QProgressBar()
+        self.progress = QProgressBar(self)
         self.progress.setRange(0, 100)
         self.progress.setValue(0)
         layout.addWidget(self.progress)
-        self.status_label = QLabel()
+        self.status_label = QLabel(self)
         self.status_label.setWordWrap(True)
+        bind_style(self.status_label, "color: {secondary};")
         layout.addWidget(self.status_label)
 
+        layout.addWidget(make_hairline_divider(self))
         self.button_box = QDialogButtonBox(self)
         self.start_btn = self.button_box.addButton("", QDialogButtonBox.ButtonRole.AcceptRole)
+        self.start_btn.setDefault(True)
         self.close_btn = self.button_box.addButton(QDialogButtonBox.StandardButton.Close)
         self.start_btn.clicked.connect(self._on_start_stop)
         self.close_btn.clicked.connect(self.reject)
@@ -133,7 +155,9 @@ class DiskBenchmarkDialog(QDialog):
     # --- i18n ---------------------------------------------------------------
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("Disk Benchmark"))
+        title = tr("Disk Benchmark")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
         self._folder_label.setText(tr("Folder:"))
         self.browse_btn.setText(tr("Browse..."))
         self._size_label.setText(tr("Test size:"))

@@ -26,8 +26,10 @@ from atbcmder.core.transfer_queue import (
     STATUS_PAUSED, STATUS_QUEUED, STATUS_RUNNING, TransferQueue, TransferTask,
     get_queue_manager,
 )
+from .dialog_chrome import DialogHeaderBar, make_hairline_divider
 from .empty_state import EmptyStateWidget
 from .queue_viewer_format import queue_tab_title, status_label, task_details
+from .theme_binding import bind_style, bind_theme
 from atbcmder.core.theme_metrics import insets, space
 
 logger = logging.getLogger(__name__)
@@ -39,32 +41,17 @@ PROGRESS_ROLE = Qt.ItemDataRole.UserRole + 1
 # Coalesces bursts of queue/progress signals into one redraw.
 REFRESH_DELAY_MS = 150
 
-_STATUS_COLORS_LIGHT = {
-    STATUS_QUEUED: "#6E6E73",
-    STATUS_RUNNING: "#007AFF",
-    STATUS_PAUSED: "#B25000",
-    STATUS_COMPLETED: "#28A745",
-    STATUS_FAILED: "#FF3B30",
-    STATUS_CANCELLED: "#8E8E93",
-}
-
-_STATUS_COLORS_DARK = {
-    STATUS_QUEUED: "#98989D",
-    STATUS_RUNNING: "#0A84FF",
-    STATUS_PAUSED: "#FF9F0A",
-    STATUS_COMPLETED: "#30D158",
-    STATUS_FAILED: "#FF453A",
-    STATUS_CANCELLED: "#98989D",
-}
-
-
-def _is_dark() -> bool:
-    try:
-        from atbcmder.core.theme_manager import ThemeManager
-        return ThemeManager.instance().is_dark()
-    except Exception as exc:  # theme manager unavailable (tests, early start-up)
-        logger.debug("ThemeManager dark check failed: %s", exc)
-        return False
+def _status_colors() -> dict[str, str]:
+    from atbcmder.core.theme_manager import ThemeManager
+    t = ThemeManager.instance().tokens()
+    return {
+        STATUS_QUEUED: t.secondary,
+        STATUS_RUNNING: t.accent,
+        STATUS_PAUSED: t.warning,
+        STATUS_COMPLETED: t.success,
+        STATUS_FAILED: t.danger,
+        STATUS_CANCELLED: t.secondary,
+    }
 
 
 class _ProgressDelegate(QStyledItemDelegate):
@@ -123,6 +110,7 @@ class _QueueTab(QWidget):
         self.tree = QTreeWidget(self)
         self.tree.setColumnCount(4)
         self.tree.setRootIsDecorated(False)
+        self.tree.setAlternatingRowColors(True)
         self.tree.setUniformRowHeights(True)
         self.tree.setAllColumnsShowFocus(True)
         self.tree.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
@@ -262,12 +250,21 @@ class QueueViewerDialog(QDialog):
         self._mgr.task_progress.connect(self._on_task_progress)
 
         self.retranslate_ui()  # also performs the first refresh
+        bind_theme(self, self._refresh)
 
     # ── UI ────────────────────────────────────────────────────────────
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(*insets("xl"))
+        layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Background Operations"),
+            symbol_name="history",
+            parent=self,
+        )
+        layout.addWidget(self._header_bar)
 
         self.tab_widget = QTabWidget(self)
         self._tabs: list[_QueueTab] = []
@@ -283,10 +280,13 @@ class QueueViewerDialog(QDialog):
             self.tab_widget.addTab(tab, "")
         layout.addWidget(self.tab_widget)
 
+        layout.addWidget(make_hairline_divider(self))
+
         bottom_bar = QHBoxLayout()
         bottom_bar.setContentsMargins(*insets("none", "xs", "none", "none"))
         self.status_label = QLabel(self)
         self.status_label.setWordWrap(True)
+        bind_style(self.status_label, "color: {secondary};")
         self.close_btn = QPushButton(self)
         self.close_btn.clicked.connect(self.close)
         bottom_bar.addWidget(self.status_label, 1)
@@ -311,7 +311,7 @@ class QueueViewerDialog(QDialog):
     def _refresh(self) -> None:
         """Sync every tab with its queue, keeping selection and scroll position."""
         self._dirty = False
-        colors = _STATUS_COLORS_DARK if _is_dark() else _STATUS_COLORS_LIGHT
+        colors = _status_colors()
         for i, queue in enumerate(self._mgr.queues):
             tasks = queue.tasks
             self._tabs[i].sync(tasks, colors)
@@ -401,7 +401,9 @@ class QueueViewerDialog(QDialog):
 
     # ── i18n ──────────────────────────────────────────────────────────
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("Background Operations"))
+        title = tr("Background Operations")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
         for tab in self._tabs:
             tab.retranslate_ui()
         self.close_btn.setText(tr("Close"))

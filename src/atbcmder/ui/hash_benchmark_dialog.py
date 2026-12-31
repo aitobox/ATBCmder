@@ -16,7 +16,10 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core import hash_benchmark
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_metrics import insets, space
 from atbcmder.utils.qt_utils import retire_cancelled_thread
+from .dialog_chrome import DialogCardFrame, DialogHeaderBar, make_hairline_divider
+from .theme_binding import bind_style
 
 _STOP_WAIT_MS = 3000
 
@@ -55,26 +58,49 @@ class HashBenchmarkDialog(QDialog):
         self.resize(460, 320)
 
         layout = QVBoxLayout(self)
-        self.size_label = QLabel()
-        layout.addWidget(self.size_label)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("md"))
+
+        self._header_bar = DialogHeaderBar(
+            "",
+            tr("Hash Benchmark"),
+            symbol_name="lock",
+            parent=self,
+        )
+        self.size_label = self._header_bar.subtitle_label
+        layout.addWidget(self._header_bar)
+
         self.table = QTableWidget(0, 3, self)
+        self.table.setAlternatingRowColors(True)
+        self.table.setShowGrid(False)
         self.table.verticalHeader().hide()
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         layout.addWidget(self.table, 1)
-        self.progress = QProgressBar()
+
+        prog_card = DialogCardFrame(self)
+        prog_layout = QVBoxLayout(prog_card)
+        prog_layout.setContentsMargins(*insets("lg", "md"))
+        prog_layout.setSpacing(space("xs"))
+        self.progress = QProgressBar(prog_card)
         self.progress.setRange(0, 100)
-        layout.addWidget(self.progress)
-        self.status_label = QLabel()
-        layout.addWidget(self.status_label)
+        prog_layout.addWidget(self.progress)
+        self.status_label = QLabel(prog_card)
+        bind_style(self.status_label, "color: {secondary};")
+        prog_layout.addWidget(self.status_label)
+        layout.addWidget(prog_card)
+
+        layout.addWidget(make_hairline_divider(self))
         self.button_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
         self.button_box.rejected.connect(self.reject)
         layout.addWidget(self.button_box)
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("Hash Benchmark"))
-        self.size_label.setText(safe_tr("Benchmark data size: %d MB", self._data_size // (1024 * 1024)))
+        title = tr("Hash Benchmark")
+        self.setWindowTitle(title)
+        self._header_bar.set_title(title)
+        self._header_bar.set_subtitle(safe_tr("Benchmark data size: %d MB", self._data_size // (1024 * 1024)))
         self.table.setHorizontalHeaderLabels([tr("Algorithm"), tr("Time (ms)"), tr("Speed (MB/s)")])
         self.button_box.button(QDialogButtonBox.StandardButton.Close).setText(tr("Close"))
 

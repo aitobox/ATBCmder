@@ -23,6 +23,7 @@ from PySide6.QtWidgets import QFileIconProvider
 
 from ..core.i18n import tr
 from ..platform.macos_sandbox import is_dir_readable, is_sandboxed
+from ..platform.macos_xattr import is_network_filesystem
 from .path_utils import expand_user
 
 
@@ -186,6 +187,79 @@ def _is_under_root(mountpoint: str, root: str) -> bool:
 def is_network_fstype(fstype: str) -> bool:
     """Return True when *fstype* represents a network-backed filesystem."""
     return bool(fstype) and fstype.strip().lower() in _NETWORK_FS_TYPES
+
+
+# FUSE mounts backed by a remote service. They stay out of _NETWORK_FS_TYPES,
+# which also decides how the Drive List groups and labels a volume.
+_REMOTE_FUSE_FS_TYPES: frozenset[str] = frozenset({
+    "fuse.rclone",
+    "fuse.s3fs",
+    "fuse.gcsfuse",
+    "fuse.gvfsd-fuse",
+    "fuse.glusterfs",
+    "fuse.ceph",
+    "fuse.ceph-fuse",
+    "fuse.juicefs",
+})
+
+_MOUNT_TABLE_TTL = 5.0  # seconds
+_MOUNT_ESCAPE_RE = re.compile(r"\\([0-7]{3})")
+# (mounts file, monotonic read time, {mountpoint: fstype})
+_mount_table_cache: tuple[str, float, dict[str, str]] | None = None
+
+
+def _linux_mount_table(mounts_path: str) -> dict[str, str]:
+    """Return ``{mountpoint: fstype}`` from *mounts_path*, memoized briefly."""
+    global _mount_table_cache
+    now = time.monotonic()
+    cached = _mount_table_cache
+    if cached is not None and cached[0] == mounts_path and now - cached[1] < _MOUNT_TABLE_TTL:
+        return cached[2]
+    table: dict[str, str] = {}
+    try:
+        with open(mounts_path, encoding="utf-8", errors="surrogateescape") as fh:
+            for line in fh:
+                fields = line.split()
+                if len(fields) < 3:
+                    continue
+                # The kernel writes spaces, tabs and backslashes as octal escapes.
+                mountpoint = _MOUNT_ESCAPE_RE.sub(lambda m: chr(int(m.group(1), 8)), fields[1])
+                table[mountpoint] = fields[2]  # a later mount hides an earlier one
+    except OSError as exc:
+        logger.debug("Cannot read %s: %s", mounts_path, exc)
+    _mount_table_cache = (mounts_path, now, table)
+    return table
+
+
+def _is_linux_network_mount(path: str, mounts_path: str) -> bool:
+    table = _linux_mount_table(mounts_path)
+    current = os.path.normpath(path)
+    while True:
+        fstype = table.get(current)
+        if fstype is not None:
+            return is_network_fstype(fstype) or fstype.strip().lower() in _REMOTE_FUSE_FS_TYPES
+        parent = os.path.dirname(current)
+        if parent == current:
+            return False
+        current = parent
+
+
+def is_network_path(path: str, mounts_path: str = "/proc/mounts") -> bool:
+    """Return True if *path* is a remote URI or lives on a network mount.
+
+    Extends :func:`is_network_filesystem` (URI schemes, macOS ``statfs``) with
+    the Linux mount table. The path as written is checked before its folder is
+    resolved, so a stale mount is recognized without touching it.
+    """
+    if is_network_filesystem(path):
+        return True
+    if not path or not sys.platform.startswith("linux"):
+        return False
+    absolute = os.path.abspath(path)
+    if _is_linux_network_mount(absolute, mounts_path):
+        return True
+    folder, name = os.path.split(absolute)
+    return _is_linux_network_mount(os.path.join(os.path.realpath(folder), name), mounts_path)
 
 
 def should_include_linux_mount(

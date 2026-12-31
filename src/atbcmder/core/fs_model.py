@@ -154,6 +154,7 @@ class FileSystemModel(QAbstractTableModel):
     loading_changed = Signal(bool)
     selection_changed = Signal(int, int)  # selected_count, total_count
     cursor_restored = Signal(int)         # new_row
+    active_entry_changed = Signal()       # get_active_entry() may return a different or refreshed entry
     flat_view_changed = Signal(bool)      # emitted whenever _flat_view toggles
     color_tag_column_visibility_changed = Signal(bool)  # True = show, False = hide
 
@@ -208,6 +209,12 @@ class FileSystemModel(QAbstractTableModel):
         self._flat_soft_cap: int = 0
         self._pending_focus_name: str = ""
         self._active_row = -1
+        # Every internal cursor update ends in one of these signals, so chaining
+        # them covers reloads, filters, sorting and resets for all view types.
+        # set_active_row() and in-place metadata refreshes emit it themselves.
+        self.cursor_restored.connect(self.active_entry_changed)
+        self.modelReset.connect(self.active_entry_changed)
+        self.layoutChanged.connect(self.active_entry_changed)
         self._sort_col = 0  # name
         self._sort_order = Qt.SortOrder.AscendingOrder
         self._history: list[str] = []
@@ -2598,6 +2605,9 @@ class FileSystemModel(QAbstractTableModel):
                 # A reset drops the view's current index; a move may shift it.
                 if self._active_row >= 0 and (was_reset or self._active_row != old_active_row):
                     self.cursor_restored.emit(self._active_row)
+            else:
+                # Same rows, new entry objects: size or mtime may have changed.
+                self.active_entry_changed.emit()
         else:
             # Files added or removed: cleanly reset model with new entries
             added_names: set[str] = new_name_set - old_name_set
@@ -2886,6 +2896,7 @@ class FileSystemModel(QAbstractTableModel):
                 self._emit_row_changed(old)
             if row >= 0 and row < len(self._entries):
                 self._emit_row_changed(row)
+            self.active_entry_changed.emit()
 
     def set_active_panel(self, active: bool) -> None:
         if self._is_active_panel != active:

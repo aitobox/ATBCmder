@@ -451,7 +451,7 @@ def test_shares_the_row_with_search_status(qtbot, make_panel, tmp_path) -> None:
 
 
 def test_shares_the_row_with_capped_flat_view(qtbot, make_panel, probes) -> None:
-    panel = make_panel()
+    panel = make_panel(2000)  # room for a readable Path column with any system font
     model = panel.current_model()
     model.set_flat_view(True)
     qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
@@ -460,7 +460,8 @@ def test_shares_the_row_with_capped_flat_view(qtbot, make_panel, probes) -> None
     _focus(panel, "b.png")
     qtbot.waitUntil(lambda: _shows_image(panel))
     assert not panel.status_label.isHidden()
-    assert panel.cursor_detail.visible_parts()[0] == ""
+    panel.current_tab().table_view.setColumnWidth(COL_IDX["path"], 500)
+    qtbot.waitUntil(lambda: panel.cursor_detail.visible_parts()[0] == "")
     panel.current_tab().table_view.setColumnHidden(COL_IDX["path"], True)
     # With a stretched column Qt resizes the sections on the next event loop pass.
     qtbot.waitUntil(lambda: panel.cursor_detail.visible_parts()[0] == "sub")

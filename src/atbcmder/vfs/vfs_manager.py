@@ -715,7 +715,9 @@ class VFSManager:
 
             conn_opts = _resolve_connection_options(scheme, host, user, port)
 
-            # Construct cache key: {scheme}://{user}@{host}:{port} or {scheme}://{host}:{port}
+            # Construct cache key: {scheme}://{user}@{host}:{port} or {scheme}://{host}:{port}.
+            # The scheme is the one in the URL, so HTTP and HTTPS (webdav/webdavs) never share
+            # a connection, and neither do two schemes with their own saved options.
             if user:
                 cache_key = f"{scheme}://{user}@{host}:{port}"
             else:
@@ -723,8 +725,6 @@ class VFSManager:
 
             if scheme in ("webdav", "webdavs", "dav", "davs"):
                 http_scheme = "https" if scheme in ("webdavs", "davs") or port == 443 else "http"
-                port_part = f":{port}" if port and ((http_scheme == "http" and port != 80) or (http_scheme == "https" and port != 443)) else ""
-                cache_key = f"webdav://{user}@{host}{port_part}" if user else f"webdav://{host}{port_part}"
 
                 # Constructor arguments of WebDAVFileSystem.
                 fs_kwargs: Dict[str, Any] = {

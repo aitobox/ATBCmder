@@ -9,7 +9,7 @@ from unittest.mock import patch, MagicMock
 import fsspec
 import pytest
 from fsspec.implementations.local import LocalFileSystem
-from atbcmder.vfs.vfs_manager import VFSManager
+from atbcmder.vfs.vfs_manager import VFSManager, WebDAVFileSystem
 
 
 @pytest.fixture(autouse=True)
@@ -207,6 +207,105 @@ def test_webdav_get_fs_does_not_force_saved_root_for_unrelated_path():
 
     assert fs.driver._remote_root == ""
     assert "webdav_root" not in fake.Client.call_args.args[0]
+
+
+@pytest.fixture
+def webdav_clients():
+    """Fake webdav3 clients, one per connection opened, each serving a small ZIP file."""
+    clients: list[MagicMock] = []
+
+    def connect(options: dict) -> MagicMock:
+        client = MagicMock(options=options)
+        client.info.return_value = {"path": "/a.zip", "isdir": False, "name": "a.zip", "size": "1"}
+
+        def download(_remote: str, local: str) -> None:
+            with zipfile.ZipFile(local, "w") as archive:
+                archive.writestr("hello.txt", "hello")
+
+        client.download_sync.side_effect = download
+        clients.append(client)
+        return client
+
+    WebDAVFileSystem.clear_instance_cache()  # fsspec reuses equal connections across tests
+    with patch.dict(sys.modules, _without_webdav4(MagicMock(Client=connect))):
+        yield clients
+    WebDAVFileSystem.clear_instance_cache()
+
+
+# The same server over HTTP and over HTTPS.
+webdav_pairs = pytest.mark.parametrize(("http_url", "https_url"), [
+    ("vfs://webdav://admin@nas.example:80", "vfs://webdavs://admin@nas.example:443"),
+    ("vfs://webdav://admin@nas.example", "vfs://webdavs://admin@nas.example"),
+    ("vfs://webdav://nas.example", "vfs://webdavs://nas.example"),
+    ("vfs://webdav://admin@nas.example:8443", "vfs://webdavs://admin@nas.example:8443"),
+], ids=["ports", "default-ports", "no-user", "same-port"])
+
+
+@webdav_pairs
+@pytest.mark.parametrize("https_first", [False, True], ids=["http-first", "https-first"])
+def test_webdav_http_and_https_never_share_a_connection(webdav_clients, http_url, https_url, https_first):
+    """Regression: a webdavs:// address reused the open plain HTTP connection, and the other way round."""
+    mgr = VFSManager.get_instance()
+    urls = [https_url, http_url] if https_first else [http_url, https_url]
+    opened = [mgr.get_fs(f"{url}/")[0] for url in urls]
+
+    schemes = [client.options["webdav_hostname"].split("://")[0] for client in webdav_clients]
+    assert schemes == (["https", "http"] if https_first else ["http", "https"])
+    assert [mgr.get_fs(f"{url}/other")[0] for url in urls] == opened  # each is still reused
+    assert len(webdav_clients) == 2
+
+
+def test_webdav_default_port_reuses_the_connection(webdav_clients):
+    mgr = VFSManager.get_instance()
+    for scheme, port in (("webdav", 80), ("webdavs", 443)):
+        with_port, _ = mgr.get_fs(f"vfs://{scheme}://admin@nas.example:{port}/")
+        assert mgr.get_fs(f"vfs://{scheme}://admin@nas.example/")[0] is with_port
+
+
+def test_webdav_on_port_443_does_not_lend_its_ssl_option_to_webdavs(webdav_clients):
+    """Both use HTTPS there, but each scheme has its own saved connection and SSL box."""
+    mgr = VFSManager.get_instance()
+    with patch(
+        "atbcmder.vfs.vfs_manager._resolve_connection_options",
+        side_effect=lambda scheme, *_: {"verify_ssl": scheme == "webdavs"},
+    ):
+        unchecked, _ = mgr.get_fs("vfs://webdav://admin@nas.example:443/")
+        checked, _ = mgr.get_fs("vfs://webdavs://admin@nas.example:443/")
+
+    assert unchecked.driver._verify_ssl is False
+    assert checked.driver._verify_ssl is True
+
+
+@webdav_pairs
+def test_webdav_remove_from_cache_closes_only_the_named_connection(webdav_clients, http_url, https_url):
+    mgr = VFSManager.get_instance()
+    http_fs, _ = mgr.get_fs(f"{http_url}/")
+    https_fs, _ = mgr.get_fs(f"{https_url}/")
+
+    mgr.remove_from_cache(f"{http_url}/")
+    assert not http_fs.driver.is_connected
+    assert https_fs.driver.is_connected
+    assert mgr.get_fs(f"{https_url}/")[0] is https_fs
+
+    mgr.remove_from_cache(f"{https_url}/")
+    assert not https_fs.driver.is_connected
+
+
+@webdav_pairs
+def test_webdav_close_archives_closes_only_those_on_the_named_server(webdav_clients, http_url, https_url):
+    mgr = VFSManager.get_instance()
+    http_zip, _ = mgr.get_fs(f"vfs://zip://::{http_url.removeprefix('vfs://')}/a.zip")
+    https_zip, _ = mgr.get_fs(f"vfs://zip://::{https_url.removeprefix('vfs://')}/a.zip")
+    assert http_zip is not https_zip
+
+    mgr.close_archives_backed_by(f"{http_url}/a.zip")
+    with pytest.raises(ValueError, match="closed"):
+        http_zip.cat_file("hello.txt")
+    assert https_zip.cat_file("hello.txt") == b"hello"
+
+    mgr.close_archives_backed_by(f"{https_url}/")  # a folder closes the archives in it
+    with pytest.raises(ValueError, match="closed"):
+        https_zip.cat_file("hello.txt")
 
 
 def test_smb_chained_archive_opens_via_samba_mounter_without_smbprotocol(tmp_path):

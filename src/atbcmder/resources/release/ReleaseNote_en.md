@@ -1,7 +1,14 @@
-CurrentVersion: 4.1.0
+CurrentVersion: 4.2.0
 
 Release Note:
 ===========
+
+## 4.2.0 (2026-12-31)
+
+- Stylish Theme File Panel Overhaul: Introduced Stylish palette tokens, cached panel summary stats, row grouping, cursor layering, proportional size bars, a fused tab-card frame, a navigation drive chip, and a compact footer showing real-time cursor item details (Epic #468, #475), with live repaint, tooltip inset, and tab spacer fixes
+- Stylish Dialog Design System & System Tools Upgrade: Unified Stylish dialog chrome and redesigned Search, Network Connection, Options, file-ops dialogs (MultiRename, Copy, Archive, Properties, SyncDirs), System Tools panels, status bar HUD tags, and utility dialogs while shrinking the hard-coded color baseline
+- Quick Connect & VFS/SFTP/FTPS Connection Fixes: Stopped re-prompting for passwords typed in Quick Connect (#477) or when a usable SSH key is provided (#479); ensured unsaved connections use Quick Connect options (#481), opened saved connections use their current options (#483), and latest saved passwords/SSH keys are honored (#480); verified FTPS certificates for archives without reusing mismatched connections (#478) and parsed `::` properly in names and IPv6 hosts (#482)
+- Linux `atbsys` Test Stability: Fixed false "probe descendant still alive" failures on Linux (#476)
 
 ## 4.1.0 (2026-12-29)
 

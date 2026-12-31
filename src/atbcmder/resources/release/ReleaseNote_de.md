@@ -1,7 +1,14 @@
-CurrentVersion: 4.1.0
+CurrentVersion: 4.2.0
 
 Release Note:
 ===========
+
+## 4.2.0 (2026-12-31)
+
+- **Stylish-Theme-Dateipanels**: Umfassende Überarbeitung der Dateipanels im Stylish-Theme mit vereintem Tab-Karten-Rahmen, Laufwerk-Chip, kompakter Fußzeile mit Echtzeit-Details zum ausgewählten Element, Zeilengruppierung, Cursor-Ebenen, proportionalen Größenbalken, zwischengespeicherten Panel-Statistiken sowie verfeinerter Tooltip- und Abstandsdarstellung (#468, #475)
+- **Stylish-Dialogdesign & Systemwerkzeuge**: Neugestaltung von Suche, Netzwerkverbindung, Optionen und Dateioperations-Dialogen (Mehrfachumbenennung, Kopieren, Archiv, Eigenschaften, Verzeichnisse synchronisieren) sowie Systemwerkzeug-Panels und Statusleisten-HUD-Tags mit reduziertem hartkodiertem Farbanteil
+- **Schnellverbindung & VFS/SFTP/FTPS-Fixes**: Behebung wiederholter Passwortabfragen bei Schnellverbindungen und vorhandenen SSH-Schlüsseln, korrekte Übernahme aktueller bzw. ungespeicherter Verbindungsoptionen und neuester Anmeldedaten, FTPS-Zertifikatsprüfung für Archive ohne falsche Verbindungswiederverwendung sowie korrekte IPv6-`::`-Adressanalyse (#477–#483)
+- **Linux-Teststabilität**: Behebung sporadischer Fehlalarme („probe descendant still alive“) bei `atbsys`-Tests unter Linux (#476)
 
 ## 4.1.0 (2026-12-29)
 

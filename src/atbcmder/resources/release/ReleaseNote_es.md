@@ -1,7 +1,14 @@
-CurrentVersion: 4.1.0
+CurrentVersion: 4.2.0
 
 Release Note:
 ===========
+
+## 4.2.0 (2026-12-31)
+
+- **Paneles de archivos del tema Stylish**: Renovación integral con marco de pestañas fusionado, chip de unidad, pie compacto con detalles en tiempo real del elemento seleccionado, agrupación de filas, capas de cursor, barras de tamaño proporcionales, estadísticas en caché del panel y alineación mejorada de descripciones emergentes (#468, #475)
+- **Sistema de diseño de diálogos y herramientas del sistema Stylish**: Rediseño de los diálogos de Búsqueda, Conexión de red, Opciones y operaciones de archivos (Renombrado múltiple, Copia, Archivo, Propiedades, Sincronización de directorios), además de los paneles de herramientas del sistema y etiquetas HUD de la barra de estado, reduciendo colores codificados de forma rígida
+- **Correcciones en Conexión rápida y VFS/SFTP/FTPS**: Se evitan solicitudes repetidas de contraseña en Conexión rápida o cuando existe una clave SSH válida, se aplican correctamente las opciones actuales o no guardadas y las credenciales más recientes, se validan certificados FTPS en archivos sin reutilizar conexiones erróneas y se interpreta correctamente `::` en nombres y hosts IPv6 (#477–#483)
+- **Estabilidad de pruebas en Linux**: Corrección de falsos fallos «probe descendant still alive» en las pruebas de `atbsys` en Linux (#476)
 
 ## 4.1.0 (2026-12-29)
 

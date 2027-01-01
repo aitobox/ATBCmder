@@ -52,8 +52,12 @@ def is_builtin_viewable(filepath: str) -> bool:
 
 
 def is_builtin_editable(filepath: str) -> bool:
-    """Check whether F4 can open the file in the text or image editor."""
-    return resolve_editor_kind(filepath) is not EditorKind.EXTERNAL_ONLY
+    """Check whether F4 can open the file in the text, image or Office editor."""
+    kind = resolve_editor_kind(filepath)
+    if kind in (EditorKind.OFFICE, EditorKind.EXTERNAL_ONLY):
+        from atbcmder.core import office_bridge
+        return office_bridge.can_edit(filepath)
+    return True
 
 
 # ---------------------------------------------------------------------------

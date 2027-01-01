@@ -178,7 +178,8 @@ def test_uppercase_r_is_text() -> None:
     ("Makefile", EditorKind.TEXT),
     ("photo.png", EditorKind.IMAGE),
     ("doc.pdf", EditorKind.EXTERNAL_ONLY),
-    ("sheet.xlsx", EditorKind.EXTERNAL_ONLY),
+    ("sheet.xlsx", EditorKind.OFFICE),
+    ("sheet.numbers", EditorKind.EXTERNAL_ONLY),
     ("setup.exe", EditorKind.EXTERNAL_ONLY),
 ])
 def test_editor_kind_by_name(name: str, kind: EditorKind) -> None:

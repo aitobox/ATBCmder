@@ -48,6 +48,8 @@ dependencies = [
     "google-api-python-client>=2.100.0",
     "google-auth-oauthlib>=1.1.0",
     "dropbox>=11.36.0",
+    # Embedded Office engine (F3 viewer, F4 editor); the [mcp] extra is not needed.
+    "atboffice @ git+https://github.com/aitobox/ATBOffice.git@v1.9.0",
 ]
 
 [project.optional-dependencies]

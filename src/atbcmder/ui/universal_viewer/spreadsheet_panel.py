@@ -386,7 +386,9 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
 class SpreadsheetPanel(BaseViewerPanel):
     """Panel providing grid spreadsheet view for CSV, TSV, XLSX, XLSM, XLS, ODS, and Apple Numbers files."""
 
-    SUPPORTED_EXTENSIONS = frozenset({".csv", ".tsv", ".xlsx", ".xls", ".xlsm", ".ods", ".numbers"})
+    SUPPORTED_EXTENSIONS = frozenset({
+        ".csv", ".tsv", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".xlt", ".ods", ".numbers",
+    })
     REQUIRED_PACKAGES = ["openpyxl"]
     MAX_SEARCH_ROWS: int = 200_000
 
@@ -694,7 +696,7 @@ class SpreadsheetPanel(BaseViewerPanel):
             except OSError:  # Let the workbook loader report its own error.
                 pass
 
-        if ext in {".xlsx", ".xlsm", ".xls", ".ods"}:
+        if ext in {".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".xlt", ".ods"}:
             try:
                 size = os.path.getsize(filepath)
             except OSError:
@@ -718,9 +720,9 @@ class SpreadsheetPanel(BaseViewerPanel):
         try:
             if ext in {".csv", ".tsv"}:
                 self._load_csv(filepath, ext == ".tsv")
-            elif ext in {".xlsx", ".xlsm"}:
+            elif ext in {".xlsx", ".xlsm", ".xltx", ".xltm"}:
                 self._load_xlsx(filepath)
-            elif ext == ".xls":
+            elif ext in {".xls", ".xlt"}:
                 self._load_xls(filepath)
             elif ext == ".ods":
                 self._load_ods(filepath)

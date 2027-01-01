@@ -12,7 +12,6 @@ area, so a feature's tests sit together.
 | `vfs/` | VFS manager, connections, session cache, FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox, OAuth, network transfer |
 | `archive/` | Archive VFS and drivers, pack/unpack workers and dialogs, split/combine, checksums |
 | `viewer/` | Universal Viewer panels, Quick View, editor, diff, image editor, audio player |
-| `ui/` | F4 Office editor window and the bar that points to the full ATBOffice |
 | `search/` | Search dialog and backends, quick search, DSX plugins, semantic filter, sync dirs, multi-rename |
 | `system_tools/` | AtbSys bridge, clean, disk analyze, uninstall, system status, benchmark (`conftest.py` provides `bridge_binary`) |
 | `theme/` | Theme manager and tokens, appearance, typography, icons, tooltips, accessibility |

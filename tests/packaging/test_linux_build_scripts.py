@@ -107,6 +107,9 @@ def _fake_dist(build_dir):
     for name in ("ATBCmder", "atbsys"):
         (dist / name).write_text("#!/bin/sh\necho fake\n", encoding="utf-8")
         (dist / name).chmod(0o755)
+    fonts = dist / "atboffice" / "resources" / "fonts"
+    fonts.mkdir(parents=True)
+    (fonts / "Carlito-Regular.ttf").write_bytes(b"font")
     return dist
 
 

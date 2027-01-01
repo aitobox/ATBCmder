@@ -52,6 +52,15 @@ read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
 
 conda run -n ATBCmder --no-capture-output python "$PROJECT_ROOT/scripts/check_cloud_dependencies.py" --install
 
+# ATBOffice: only the Latin fonts that stand in for Calibri, Cambria and Times New Roman.
+# Never use --include-package-data=atboffice: it adds 70 MB of CJK fonts, dictionaries and catalogs.
+OFFICE_FONT_DIR=$(conda run -n ATBCmder --no-capture-output python -c "import importlib.util as u; print(u.find_spec('atboffice').submodule_search_locations[0])")/resources/fonts
+OFFICE_ARGS=()
+for font in "$OFFICE_FONT_DIR"/*.ttf; do
+    [ -f "$font" ] || { echo "❌ Error: no ATBOffice fonts in $OFFICE_FONT_DIR." >&2; exit 1; }
+    OFFICE_ARGS+=( "--include-data-files=$font=atboffice/resources/fonts/$(basename "$font")" )
+done
+
 PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --standalone \
     --lto="${NUITKA_LTO:-no}" \
@@ -96,12 +105,16 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --include-package=openpyxl \
     --include-package=xlrd \
     --include-package=defusedxml \
+    --include-package=atboffice.embed \
+    --include-package=msoffcrypto \
+    --include-package=olefile \
     --include-package=AppKit \
     --include-data-dir=src/atbcmder/resources=atbcmder/resources \
     --include-data-dir=src/atbcmder/locale=atbcmder/locale \
     --include-data-dir=resource=resource \
     "${EPUB_ARGS[@]}" \
     "${EXTRA_BUILD_ARGS[@]}" \
+    "${OFFICE_ARGS[@]}" \
     --nofollow-import-to="*.tests" \
     --nofollow-import-to="*.testing" \
     --nofollow-import-to=numpy.tests \
@@ -129,6 +142,23 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --nofollow-import-to=hypothesis \
     --nofollow-import-to=ruff \
     --nofollow-import-to=pyright \
+    --nofollow-import-to=atboffice.mcp \
+    --nofollow-import-to=atboffice.ui.shell \
+    --nofollow-import-to=atboffice.ui.dialogs \
+    --nofollow-import-to=atboffice.ui.panes \
+    --nofollow-import-to=atboffice.core.updater \
+    --nofollow-import-to=atboffice.modules.writer.dialogs \
+    --nofollow-import-to=atboffice.modules.writer.panes \
+    --nofollow-import-to=atboffice.modules.spreadsheet.dialogs \
+    --nofollow-import-to=atboffice.modules.spreadsheet.panes \
+    --nofollow-import-to=atboffice.modules.presentation.dialogs \
+    --nofollow-import-to=atboffice.modules.presentation.panes \
+    --nofollow-import-to=mcp \
+    --nofollow-import-to=uvicorn \
+    --nofollow-import-to=starlette \
+    --nofollow-import-to=pydantic \
+    --nofollow-import-to=pydantic_core \
+    --nofollow-import-to=rpds \
     --output-dir="$OUTPUT_DIR" \
     --assume-yes-for-downloads \
     "$ENTRY_POINT"

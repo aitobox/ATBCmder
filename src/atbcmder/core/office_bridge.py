@@ -153,6 +153,21 @@ def _translate(source: str) -> str:
     return known.get(source) or tr(source)  # i18n: dynamic
 
 
+def _fix_xls_centering() -> None:
+    """Correct how ATBOffice 1.9.0 reads vertically centred cells of an ``.xls`` workbook.
+
+    It names them "middle", which it draws at the bottom and writes to ``.xlsx`` as a
+    value the format does not have, so other applications reject the saved copy.
+    """
+    try:
+        reader: Any = importlib.import_module("atboffice.modules.spreadsheet.io.xls_reader")
+        original = reader._map_vert_align
+        if original(1) == "middle":
+            reader._map_vert_align = lambda value: "center" if value == 1 else original(value)
+    except (ImportError, AttributeError):  # another engine version: nothing to correct
+        _log.debug("No .xls alignment correction", exc_info=True)
+
+
 def ensure_initialized() -> bool:
     """Prepare the engine once; call it only after the ``QApplication`` exists."""
     global _initialized
@@ -162,6 +177,7 @@ def ensure_initialized() -> bool:
     if not _initialized:
         embed.init_embedded_runtime(load_bundled_fonts=True, disable_spellcheck=True)
         embed.set_embed_translator(_translate)
+        _fix_xls_centering()
         _initialized = True
     return True
 

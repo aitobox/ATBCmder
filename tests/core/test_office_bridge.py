@@ -117,6 +117,14 @@ def test_initialization_leaves_the_application_alone(qapp, fresh_bridge) -> None
     assert (qapp.styleSheet(), qapp.palette(), qapp.windowIcon().cacheKey()) == before
 
 
+def test_centred_xls_cells_get_a_valid_alignment(qapp, fresh_bridge) -> None:
+    reader = pytest.importorskip("atboffice.modules.spreadsheet.io.xls_reader")
+    assert office_bridge.ensure_initialized()
+    office_bridge._fix_xls_centering()  # applying it twice changes nothing
+    # The values of ST_VerticalAlignment, in the order .xls numbers them.
+    assert [reader._map_vert_align(i) for i in range(5)] == ["top", "center", "bottom", "justify", "distributed"]
+
+
 def test_real_probe(tmp_path: Path, docx_file: Path) -> None:
     pytest.importorskip("atboffice.embed")
     caps = office_bridge.probe_office_file(docx_file)

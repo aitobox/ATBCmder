@@ -44,20 +44,10 @@ def test_sqlite_panel_load_and_navigate(tmp_path, qapp: QApplication):
     assert panel.error_banner.isHidden()
 
     # Verify table list has users, posts, and v_users
-    item_texts = [panel.table_list.item(i).text() for i in range(panel.table_list.count())]
-    assert any("users" in t for t in item_texts)
-    assert any("posts" in t for t in item_texts)
-    assert any("v_users" in t for t in item_texts)
+    assert panel.object_tree.table_names() == ["posts", "users", "v_users"]
 
     # Select users table
-    users_idx = -1
-    for i in range(panel.table_list.count()):
-        text = panel.table_list.item(i).text()
-        if "users" in text and "v_users" not in text:
-            users_idx = i
-            break
-    assert users_idx >= 0
-    panel.table_list.setCurrentRow(users_idx)
+    panel.object_tree.setCurrentItem(panel.object_tree.item_for("users"))
 
     model = panel.table_view.model()
     assert model is not None
@@ -90,13 +80,7 @@ def test_sqlite_panel_load_and_navigate(tmp_path, qapp: QApplication):
     assert "CREATE TABLE users" in panel.ddl_edit.toPlainText()
 
     # Switch table to posts
-    posts_idx = -1
-    for i in range(panel.table_list.count()):
-        if "posts" in panel.table_list.item(i).text():
-            posts_idx = i
-            break
-    assert posts_idx >= 0
-    panel.table_list.setCurrentRow(posts_idx)
+    assert panel.select_table("posts")
     model_posts = panel.table_view.model()
     assert model_posts.columnCount() == 3
     assert model_posts.headerData(1, Qt.Orientation.Horizontal) == "title"
@@ -104,8 +88,7 @@ def test_sqlite_panel_load_and_navigate(tmp_path, qapp: QApplication):
 
     # Filter tables
     panel.filter_edit.setText("post")
-    assert panel.table_list.count() == 1
-    assert "posts" in panel.table_list.item(0).text()
+    assert panel.object_tree.table_names() == ["posts"]
     panel.filter_edit.setText("")
 
     panel.cleanup()
@@ -548,10 +531,7 @@ def test_cell_blob_inspector_json_image_hex_and_save(tmp_path, qtbot):
     qtbot.addWidget(panel)
     panel.load(db)
     # Select employees table
-    for i in range(panel.table_list.count()):
-        if panel.table_list.item(i).data(Qt.ItemDataRole.UserRole) == "employees":
-            panel.table_list.setCurrentRow(i)
-            break
+    assert panel.select_table("employees")
     model = panel.table_view.model()
     dlg_blob = panel.create_cell_inspector(model.index(0, 4))
     assert dlg_blob is not None
@@ -568,10 +548,7 @@ def test_schema_explorer_populates_columns_indexes_fks_triggers_and_i18n(tmp_pat
     panel = SqlitePanel()
     qtbot.addWidget(panel)
     panel.load(db)
-    for i in range(panel.table_list.count()):
-        if panel.table_list.item(i).data(Qt.ItemDataRole.UserRole) == "employees":
-            panel.table_list.setCurrentRow(i)
-            break
+    assert panel.select_table("employees")
 
     se = panel.schema_explorer
     assert se.columns_table.rowCount() == 6

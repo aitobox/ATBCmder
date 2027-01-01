@@ -6756,8 +6756,9 @@ msgstr "Продължете да запазвате промените в на�
 msgid "Kept"
 msgstr "Запазено"
 
-#~ msgid "Key"
-#~ msgstr "Клавиш"
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:626
+msgid "Key"
+msgstr "Клавиш"
 
 msgid "Key / Node"
 msgstr "Ключ / Възел"
@@ -17687,10 +17688,8 @@ msgstr "Преглед на клетка / BLOB…"
 msgid "Inspect Cell — %s"
 msgstr "Инспектор на клетка — %s"
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
-msgid "Inspect Cell…"
-msgstr "Преглед на клетка…"
+#~ msgid "Inspect Cell…"
+#~ msgstr "Преглед на клетка…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
 msgid "Interrupt running query"
@@ -19357,3 +19356,233 @@ msgstr "Файлът с личния ключ не е намерен: %s"
 #: src/atbcmder/ui/network_password_dialog.py:161
 msgid "passphrase"
 msgstr "паролна фраза"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:413
+msgid "%s characters, %s bytes"
+msgstr "Знаци: %s, байтове: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:238
+msgid "All tables"
+msgstr "Всички таблици"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:635
+msgid "Apply Edit"
+msgstr "Прилагане на промяната"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Cell"
+msgstr "Клетка"
+
+#~ msgid "Checking…"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Column Stats"
+msgstr "Статистика на колоната"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:488
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:675
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:693
+msgid "Could not save changes: %s"
+msgstr "Промените не могат да се запазят: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:193
+msgid "Database Overview"
+msgstr "Преглед на базата данни"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:135
+msgid "Discard All"
+msgstr "Отхвърляне на всички"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:625
+msgid "Editing"
+msgstr "Редактиране включено"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:351
+msgid "Exact Match"
+msgstr "Точно съвпадение"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1361
+msgid "Exclude This Value"
+msgstr "Изключване на тази стойност"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:99
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1361
+msgid "Filter by This Value"
+msgstr "Филтриране по тази стойност"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:734
+msgid "Format SQL"
+msgstr "Форматиране на SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:348
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1967
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1968
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1980
+msgid "Global Search"
+msgstr "Глобално търсене"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1357
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:356
+msgid "Go to the \"%s\" row this refers to"
+msgstr "Към свързания ред в „%s“"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:353
+msgid "Include views"
+msgstr "Включване на изгледите"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:251
+msgid "Most frequent values"
+msgstr "Най-чести стойности"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:228
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:393
+msgid "No cell selected"
+msgstr "Няма избрана клетка"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_overview.py:297
+msgid "No problems found"
+msgstr "Не са открити проблеми"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:511
+msgid "Not a valid %s value"
+msgstr "Невалидна стойност %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:338
+msgid "Only the first matches are shown."
+msgstr "Показани са само първите съвпадения."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:427
+msgid "Open in SQL"
+msgstr "Отваряне в SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:498
+msgid "Pin Current Query"
+msgstr "Закачане на текущата заявка"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:632
+msgid "Pop Out…"
+msgstr "Отваряне в прозорец…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:67
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:133
+msgid "Preview SQL"
+msgstr "Преглед на SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_model.py:329
+msgid "References \"%s\". ⌘-click or Ctrl-click to open the row."
+msgstr "Сочи към „%s“. Щракнете с ⌘ или Ctrl, за да отворите реда."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:538
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:636
+msgid "Replace BLOB…"
+msgstr "Замяна на BLOB…"
+
+#~ msgid "Return to the previous table"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Row Form"
+msgstr "Формуляр на реда"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:96
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:97
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:187
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:206
+msgid "Rows in this table cannot be edited"
+msgstr "Редовете в тази таблица не могат да се редактират"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_overview.py:285
+msgid "Run Integrity Check"
+msgstr "Проверка на целостта"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:136
+msgid "Save Changes"
+msgstr "Запазване на промените"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:41
+msgid "Save changes to \"%s\" first?"
+msgstr "Да се запазят ли първо промените в „%s“?"
+
+#~ msgid "Searching…"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1976
+msgid "Selected Rows"
+msgstr "Избрани редове"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1370
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:627
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:628
+msgid "Set NULL"
+msgstr "Задаване на NULL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1365
+msgid "Sort Ascending"
+msgstr "Сортиране възходящо"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:165
+msgid "Table \"%s\" was changed by another program. Nothing was saved."
+msgstr "Таблицата „%s“ е променена от друга програма. Нищо не е запазено."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1512
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:204
+msgid "Tables (%d)"
+msgstr "Таблици (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1163
+msgid "The referenced table \"%s\" does not exist."
+msgstr "Свързаната таблица „%s“ не съществува."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:92
+msgid "This is a temporary copy, so changes would be lost"
+msgstr "Това е временно копие и промените ще се загубят"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:89
+msgid "Toggle cell editing for this table"
+msgstr "Превключване на редактирането на клетки в тази таблица"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:498
+msgid "Unpin Current Query"
+msgstr "Откачане на текущата заявка"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:56
+msgid ""
+"Unsaved changes are not part of the export. Export the saved dat"
+"a anyway?"
+msgstr ""
+"Незапазените промени не са част от експорта. Да се експортират л"
+"и запазените данни?"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1512
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:205
+msgid "Views (%d)"
+msgstr "Изгледи (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:415
+msgid "Visual"
+msgstr "Визуално"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:244
+msgid "WHERE clause replaced by the visual filter: %s"
+msgstr "Клаузата WHERE е заменена от визуалния филтър: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:50
+msgid "contains"
+msgstr "съдържа"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:51
+msgid "does not contain"
+msgstr "не съдържа"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:53
+msgid "ends with"
+msgstr "завършва на"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:52
+msgid "starts with"
+msgstr "започва с"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
+msgid "the file is larger than %s"
+msgstr "файлът е по-голям от %s"

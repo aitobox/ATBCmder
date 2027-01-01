@@ -13,6 +13,7 @@ import os
 import sqlite3
 import urllib.request
 from dataclasses import dataclass
+from typing import Any, Optional
 
 #: Seconds to wait for a writer's lock before giving up (keeps the GUI responsive).
 BUSY_TIMEOUT_S = 0.5
@@ -32,7 +33,7 @@ _READ_INTROSPECT_PRAGMAS = frozenset({
 _READ_NOARG_PRAGMAS = frozenset({
     "database_list", "collation_list", "function_list", "compile_options",
     "page_count", "page_size", "encoding", "user_version", "application_id",
-    "schema_version", "freelist_count", "journal_mode",
+    "schema_version", "freelist_count", "journal_mode", "integrity_check",
 })
 #: Union kept for backwards compatibility.
 _READ_PRAGMAS = _READ_INTROSPECT_PRAGMAS | _READ_NOARG_PRAGMAS
@@ -80,8 +81,13 @@ class ReadOnlyOpen:
     snapshot: bool
 
 
+def sqlite_file_uri(filepath: str, mode: str) -> str:
+    """``file:`` URI opening *filepath* with the given SQLite *mode* (``ro`` or ``rw``)."""
+    return f"file:{urllib.request.pathname2url(os.path.abspath(filepath))}?mode={mode}"
+
+
 def _connect(filepath: str, *, immutable: bool) -> sqlite3.Connection:
-    uri = f"file:{urllib.request.pathname2url(os.path.abspath(filepath))}?mode=ro"
+    uri = sqlite_file_uri(filepath, "ro")
     if immutable:
         uri += "&immutable=1"
     conn = sqlite3.connect(uri, uri=True, check_same_thread=False, timeout=BUSY_TIMEOUT_S)
@@ -107,3 +113,88 @@ def open_read_only(filepath: str) -> ReadOnlyOpen:
         if "unable to open" not in message and "readonly" not in message and "read-only" not in message:
             raise
         return ReadOnlyOpen(_connect(filepath, immutable=True), snapshot=True)
+
+
+# ---------------------------------------------------------------------------
+# Metadata introspection
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class DatabaseInfo:
+    """Database-level facts for the overview page; ``None`` marks an unreadable value."""
+
+    file_size: Optional[int] = None
+    sqlite_version: str = sqlite3.sqlite_version
+    page_count: Optional[int] = None
+    page_size: Optional[int] = None
+    encoding: Optional[str] = None
+    journal_mode: Optional[str] = None
+    freelist_count: Optional[int] = None
+    user_version: Optional[int] = None
+    application_id: Optional[int] = None
+
+    @property
+    def freelist_bytes(self) -> Optional[int]:
+        if self.freelist_count is None or self.page_size is None:
+            return None
+        return self.freelist_count * self.page_size
+
+
+def load_database_info(conn: sqlite3.Connection, filepath: str) -> DatabaseInfo:
+    """Read database-level metadata through read-only PRAGMAs."""
+
+    def pragma(name: str) -> Any:
+        try:
+            row = conn.execute(f"PRAGMA {name}").fetchone()
+        except sqlite3.Error:
+            return None
+        return row[0] if row else None
+
+    try:
+        file_size: Optional[int] = os.path.getsize(filepath)
+    except OSError:
+        file_size = None
+    return DatabaseInfo(
+        file_size=file_size,
+        page_count=pragma("page_count"),
+        page_size=pragma("page_size"),
+        encoding=pragma("encoding"),
+        journal_mode=pragma("journal_mode"),
+        freelist_count=pragma("freelist_count"),
+        user_version=pragma("user_version"),
+        application_id=pragma("application_id"),
+    )
+
+
+@dataclass(frozen=True)
+class ColumnMeta:
+    """One ``PRAGMA table_xinfo`` row."""
+
+    name: str
+    col_type: str = ""
+    not_null: bool = False
+    default_value: Optional[str] = None
+    #: 1-based position in the primary key, 0 when not part of it.
+    pk: int = 0
+    #: 0 normal, 1 hidden (virtual table), 2 virtual generated, 3 stored generated.
+    hidden: int = 0
+
+    @property
+    def is_generated(self) -> bool:
+        return self.hidden in (2, 3)
+
+
+def load_column_meta(conn: sqlite3.Connection, table_name: str) -> list[ColumnMeta]:
+    """Column metadata of *table_name*, including hidden and generated columns."""
+    rows = conn.execute(f"PRAGMA table_xinfo({quote_sqlite_identifier(table_name)})").fetchall()
+    return [
+        ColumnMeta(
+            name=str(row[1]),
+            col_type=str(row[2] or ""),
+            not_null=bool(row[3]),
+            default_value=None if row[4] is None else str(row[4]),
+            pk=int(row[5]),
+            hidden=int(row[6]),
+        )
+        for row in rows
+    ]

@@ -33,7 +33,7 @@ def _wait_counts(panel: SqlitePanel, app: QApplication) -> None:
 
 
 def _texts(panel: SqlitePanel) -> list[str]:
-    return [panel.table_list.item(i).text() for i in range(panel.table_list.count())]
+    return panel.object_tree.table_texts()
 
 
 def test_load_does_not_count_on_gui_thread(tmp_path: Path, qapp, monkeypatch) -> None:
@@ -49,7 +49,7 @@ def test_load_does_not_count_on_gui_thread(tmp_path: Path, qapp, monkeypatch) ->
     panel = SqlitePanel()
     panel.load(_make_db(tmp_path / "a.db"))
     # Straight after load the list is populated but counts are still pending.
-    assert panel.table_list.count() == 3
+    assert len(_texts(panel)) == 3
     _wait_counts(panel, qapp)
     assert gui_counts == []
     panel.cleanup()
@@ -62,13 +62,13 @@ def test_counts_arrive_and_update_list_and_label(tmp_path: Path, qapp) -> None:
     counts = {name: c for _, name, c, _ in panel._all_objects}
     assert counts == {"items": 1234, "empty_t": 0, "v_items": 1234}
     texts = _texts(panel)
-    assert "[T] items (1,234)" in texts
-    assert "[T] empty_t (0)" in texts
-    assert "[V] v_items (1,234)" in texts
+    assert "items (1,234)" in texts
+    assert "empty_t (0)" in texts
+    assert "v_items (1,234)" in texts
     assert panel._current_table == "empty_t"  # tables sort first, then by name
     assert panel.row_count_label.text() != ""
     # The row selection must survive in-place count updates.
-    assert panel.table_list.currentRow() == 0
+    assert panel.object_tree.current_object().name == "empty_t"
     panel.cleanup()
 
 

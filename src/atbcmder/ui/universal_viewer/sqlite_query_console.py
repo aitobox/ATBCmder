@@ -1,7 +1,9 @@
 """Read-only SQL Query Console widget for SqlitePanel."""
 from __future__ import annotations
 
+import json
 import logging
+import re
 import sqlite3
 import threading
 import time
@@ -17,7 +19,7 @@ from PySide6.QtCore import (
     QThreadPool,
     Signal,
 )
-from PySide6.QtGui import QAction, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QKeySequence, QShortcut, QTextCursor
 from PySide6.QtWidgets import (
     QApplication,
     QComboBox,
@@ -33,12 +35,14 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.core.config import Config
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import font_px, space
-from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
-from .sqlite_export import export_to_csv, export_to_json, export_to_sql
+from .sqlite_editor import SqlEditor
+from .sqlite_export import export_rows
+from .sqlite_format import format_sql
 from .sqlite_inspector import CellBlobInspectorDialog
 from .sqlite_readonly import open_read_only
 
@@ -48,6 +52,26 @@ _INVALID_INDEX = QModelIndex()
 #: Upper bound of rows materialized in the query console to guard memory.
 MAX_QUERY_RESULT_ROWS = 50_000
 MAX_QUERY_HISTORY = 50
+MAX_FAVORITES = 50
+
+_FAVORITES_KEY = ("viewer", "sqlite_favorite_queries")
+_EXPLAIN_RE = re.compile(r"\s*EXPLAIN(\s+QUERY\s+PLAN)?\b", re.IGNORECASE)
+
+
+def load_favorites() -> list[str]:
+    """Pinned queries from the user configuration; damaged data reads as none."""
+    try:
+        # Stored as JSON text so line breaks survive the XML configuration.
+        stored = json.loads(str(Config().get(*_FAVORITES_KEY, default="[]")))
+    except ValueError:
+        return []
+    return [q for q in stored if isinstance(q, str) and q] if isinstance(stored, list) else []
+
+
+def save_favorites(queries: Sequence[str]) -> None:
+    config = Config()
+    config.set(*_FAVORITES_KEY, json.dumps(list(queries), ensure_ascii=False))
+    config.save()
 
 
 def _display_cell(val: Any) -> str:
@@ -256,8 +280,16 @@ class SqlQueryRunnable(QRunnable):
                     pass
 
 
+def _query_preview(query: str) -> str:
+    preview = " ".join(query.split())
+    return preview[:61] + "…" if len(preview) > 64 else preview
+
+
 class SqlQueryConsoleWidget(QWidget):
     """Sandboxed read-only SQL query editor, runner, history selector, and result viewer."""
+
+    #: (headers, raw row values, column) of the current result cell
+    cell_selected = Signal(object, object, int)
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -267,6 +299,7 @@ class SqlQueryConsoleWidget(QWidget):
         self._active_job: Optional[SqlQueryRunnable] = None
         self._active_signals: dict[int, QObject] = {}
         self._history: list[str] = []
+        self._favorites: list[str] = load_favorites()
         self._last_result: Optional[SqlQueryResult] = None
         self._last_error: str = ""
         self._was_cancelled: bool = False
@@ -294,11 +327,26 @@ class SqlQueryConsoleWidget(QWidget):
         self.btn_cancel.setEnabled(False)
         controls.addWidget(self.btn_cancel)
 
+        self.btn_explain = QPushButton(self)
+        self.btn_explain.setObjectName("SqlExplainButton")
+        controls.addWidget(self.btn_explain)
+
+        self.btn_format = QPushButton(self)
+        self.btn_format.setObjectName("SqlFormatButton")
+        controls.addWidget(self.btn_format)
+
         self.history_combo = QComboBox(self)
         self.history_combo.setObjectName("SqlHistoryCombo")
-        self.history_combo.setMinimumWidth(180)
+        self.history_combo.setMinimumWidth(120)
         self.history_combo.setMaximumWidth(320)
         controls.addWidget(self.history_combo)
+
+        self.btn_favorites = QPushButton(self)
+        self.btn_favorites.setObjectName("SqlFavoritesButton")
+        self.favorites_menu = QMenu(self.btn_favorites)
+        self.favorites_menu.aboutToShow.connect(self._rebuild_favorites_menu)
+        self.btn_favorites.setMenu(self.favorites_menu)
+        controls.addWidget(self.btn_favorites)
 
         self.btn_export = QPushButton(self)
         self.btn_export.setObjectName("SqlExportButton")
@@ -310,6 +358,8 @@ class SqlQueryConsoleWidget(QWidget):
         self.export_menu.addAction(self.action_export_csv)
         self.export_menu.addAction(self.action_export_json)
         self.export_menu.addAction(self.action_export_sql)
+        self.action_export_md = QAction(self.export_menu)
+        self.export_menu.addAction(self.action_export_md)
         self.btn_export.setMenu(self.export_menu)
         controls.addWidget(self.btn_export)
 
@@ -326,8 +376,8 @@ class SqlQueryConsoleWidget(QWidget):
         self.splitter.setChildrenCollapsible(False)
         layout.addWidget(self.splitter, 1)
 
-        # SQL editor based on CodeViewerWidget + PygmentsHighlighter
-        self.editor = CodeViewerWidget(self.splitter)
+        # SQL editor with completion, based on CodeViewerWidget + PygmentsHighlighter
+        self.editor = SqlEditor(self.splitter)
         self.editor.setObjectName("SqlQueryEditor")
         self.editor.setReadOnly(False)
         self.editor.setTextInteractionFlags(Qt.TextInteractionFlag.TextEditorInteraction)
@@ -353,10 +403,13 @@ class SqlQueryConsoleWidget(QWidget):
     def _connect_signals(self) -> None:
         self.btn_run.clicked.connect(self.execute_current_query)
         self.btn_cancel.clicked.connect(self.cancel_query)
+        self.btn_explain.clicked.connect(self.explain_current_query)
+        self.btn_format.clicked.connect(self.format_current_sql)
         self.history_combo.activated.connect(self._on_history_selected)
         self.action_export_csv.triggered.connect(lambda: self._export_results("csv"))
         self.action_export_json.triggered.connect(lambda: self._export_results("json"))
         self.action_export_sql.triggered.connect(lambda: self._export_results("sql"))
+        self.action_export_md.triggered.connect(lambda: self._export_results("md"))
         self.result_view.doubleClicked.connect(self._inspect_cell_at_index)
         self.result_view.customContextMenuRequested.connect(self._show_result_context_menu)
 
@@ -394,6 +447,67 @@ class SqlQueryConsoleWidget(QWidget):
     def set_query(self, sql: str) -> None:
         self.editor.setPlainText(sql)
 
+    # -- formatting, query plan, favorites -----------------------------
+
+    def format_current_sql(self) -> None:
+        """Format the editor text as one undoable change."""
+        source = self.editor.toPlainText()
+        formatted = format_sql(source)
+        if formatted == source:
+            return
+        cursor = QTextCursor(self.editor.document())
+        cursor.select(QTextCursor.SelectionType.Document)
+        cursor.insertText(formatted)
+
+    def explain_current_query(self) -> None:
+        """Show SQLite's query plan for the selected or whole SQL text."""
+        sql = _EXPLAIN_RE.sub("", self._current_sql(), count=1).strip()
+        if sql:
+            self.execute_query(f"EXPLAIN QUERY PLAN {sql}", record=False)
+
+    @property
+    def favorites(self) -> list[str]:
+        return list(self._favorites)
+
+    def toggle_favorite(self, sql: str) -> bool:
+        """Pin or unpin *sql*; returns whether it is pinned now."""
+        query = sql.strip()
+        if not query:
+            return False
+        # Another viewer window may have changed the stored list.
+        favorites = load_favorites()
+        pinned = query not in favorites
+        if pinned:
+            favorites = [query, *favorites][:MAX_FAVORITES]
+        else:
+            favorites.remove(query)
+        try:
+            save_favorites(favorites)
+        except OSError as exc:
+            _log.warning("Could not save favorite queries: %s", exc)
+            self.status_label.setText(safe_tr("Could not save changes: %s", exc))
+        self._favorites = favorites
+        return pinned
+
+    def _rebuild_favorites_menu(self) -> None:
+        self._favorites = load_favorites()
+        menu = self.favorites_menu
+        menu.clear()
+        current = self._current_sql()
+        pin = menu.addAction(
+            tr("Unpin Current Query") if current in self._favorites else tr("Pin Current Query"))
+        pin.setEnabled(bool(current))
+        pin.triggered.connect(lambda: self.toggle_favorite(current))
+        menu.addSeparator()
+        for query in self._favorites:
+            action = menu.addAction(_query_preview(query).replace("&", "&&"))
+            action.setToolTip(query)
+            action.triggered.connect(lambda _checked=False, q=query: self._load_favorite(q))
+
+    def _load_favorite(self, query: str) -> None:
+        self.set_query(query)
+        self.editor.setFocus()
+
     def apply_theme(self, dark: bool) -> None:
         self.highlighter.set_theme(dark)
 
@@ -414,10 +528,7 @@ class SqlQueryConsoleWidget(QWidget):
             self.history_combo.clear()
             self.history_combo.addItem(tr("Query History…"), "")
             for query in self._history:
-                preview = " ".join(query.split())
-                if len(preview) > 64:
-                    preview = preview[:61] + "…"
-                self.history_combo.addItem(preview, query)
+                self.history_combo.addItem(_query_preview(query), query)
             self.history_combo.setCurrentIndex(0)
         finally:
             self.history_combo.blockSignals(False)
@@ -433,20 +544,22 @@ class SqlQueryConsoleWidget(QWidget):
 
     def execute_current_query(self) -> None:
         """Run the current SQL text (or selected text) on a background read-only connection."""
+        self.execute_query(self._current_sql())
+
+    def _current_sql(self) -> str:
         cursor = self.editor.textCursor()
         sql = cursor.selectedText().replace("\u2029", "\n").strip() if cursor.hasSelection() else ""
-        if not sql:
-            sql = self.editor.toPlainText().strip()
-        self.execute_query(sql)
+        return sql or self.editor.toPlainText().strip()
 
-    def execute_query(self, sql: str) -> None:
+    def execute_query(self, sql: str, *, record: bool = True) -> None:
         """Execute *sql* asynchronously in the read-only sandbox."""
         query = (sql or "").strip()
         if not query or not self._filepath:
             return
 
         self.cancel_query()
-        self._record_history(query)
+        if record:
+            self._record_history(query)
         self._last_error = ""
         self._was_cancelled = False
 
@@ -538,6 +651,13 @@ class SqlQueryConsoleWidget(QWidget):
             old_selection.deleteLater()
         if isinstance(old_model, SqlQueryResultModel) and old_model.parent() is self:
             old_model.deleteLater()
+        if model is not None:
+            self.result_view.selectionModel().currentChanged.connect(self._on_current_changed)
+
+    def _on_current_changed(self, current: QModelIndex, _previous: QModelIndex) -> None:
+        model = self.result_view.model()
+        if current.isValid() and isinstance(model, SqlQueryResultModel):
+            self.cell_selected.emit(model.headers, list(model.raw_rows[current.row()]), current.column())
 
     def _inspect_cell_at_index(self, index: QModelIndex) -> None:
         model = self.result_view.model()
@@ -569,17 +689,11 @@ class SqlQueryConsoleWidget(QWidget):
             cb.setText(text)
 
     def export_results_to_path(self, fmt: str, filepath: str) -> int:
-        """Export current query result set to *filepath* in format ``csv``, ``json``, or ``sql``."""
+        """Export current query result set to *filepath* in format ``csv``, ``json``, ``sql``, or ``md``."""
         model = self.result_view.model()
         if not isinstance(model, SqlQueryResultModel):
             return 0
-        if fmt == "csv":
-            return export_to_csv(filepath, model.headers, model.raw_rows)
-        if fmt == "json":
-            return export_to_json(filepath, model.headers, model.raw_rows)
-        if fmt == "sql":
-            return export_to_sql(filepath, "query_result", model.headers, model.raw_rows)
-        raise ValueError(f"Unsupported export format: {fmt}")
+        return export_rows(fmt, filepath, "query_result", model.headers, model.raw_rows)
 
     def _export_results(self, fmt: str) -> None:
         model = self.result_view.model()
@@ -589,6 +703,9 @@ class SqlQueryConsoleWidget(QWidget):
             "csv": (tr("Export Query Results as CSV"), "query_result.csv", tr("CSV Files (*.csv);;All Files (*)")),
             "json": (tr("Export Query Results as JSON"), "query_result.json", tr("JSON Files (*.json);;All Files (*)")),
             "sql": (tr("Export Query Results as SQL"), "query_result.sql", tr("SQL Files (*.sql);;All Files (*)")),
+            "md": (
+                tr("Export as Markdown…"), "query_result.md",
+                f"{tr('Markdown Files (*.md)')};;{tr('All Files (*)')}"),
         }
         title, default_name, file_filter = filters[fmt]
         path, _ = QFileDialog.getSaveFileName(self, title, default_name, file_filter)
@@ -612,10 +729,15 @@ class SqlQueryConsoleWidget(QWidget):
         self.btn_run.setToolTip(tr("Execute read-only SQL query (⌘↩ / Ctrl+Enter)"))
         self.btn_cancel.setText(tr("Cancel"))
         self.btn_cancel.setToolTip(tr("Interrupt running query"))
+        self.btn_explain.setText("EXPLAIN")
+        self.btn_explain.setToolTip("EXPLAIN QUERY PLAN")
+        self.btn_format.setText(tr("Format SQL"))
+        self.btn_favorites.setText(tr("Favorites"))
         self.btn_export.setText(tr("Export…"))
         self.action_export_csv.setText(tr("Export as CSV…"))
         self.action_export_json.setText(tr("Export as JSON…"))
         self.action_export_sql.setText(tr("Export as SQL (INSERT)…"))
+        self.action_export_md.setText(tr("Export as Markdown…"))
         self.editor.setPlaceholderText(tr("Enter read-only SELECT / PRAGMA SQL query…"))
         self._refresh_history_combo()
         if self._last_result is not None:

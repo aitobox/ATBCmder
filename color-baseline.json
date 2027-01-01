@@ -50,7 +50,6 @@
     "src/atbcmder/ui/universal_viewer/presentation_panel.py": 45,
     "src/atbcmder/ui/universal_viewer/search_bar.py": 2,
     "src/atbcmder/ui/universal_viewer/spreadsheet_panel.py": 12,
-    "src/atbcmder/ui/universal_viewer/sqlite_panel.py": 8,
     "src/atbcmder/ui/universal_viewer/status_bar.py": 2,
     "src/atbcmder/ui/universal_viewer/text_panel.py": 16,
     "src/atbcmder/ui/universal_viewer/video_osd_overlay.py": 5,

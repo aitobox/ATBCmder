@@ -5,9 +5,10 @@ import json
 import logging
 import sqlite3
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Any, Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFontDatabase, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
@@ -77,6 +78,40 @@ def try_format_json(value: Any) -> Optional[str]:
     if not isinstance(parsed, (dict, list)):
         return None
     return json.dumps(parsed, indent=2, ensure_ascii=False)
+
+
+@dataclass(frozen=True)
+class DecodedTimestamp:
+    local: str
+    utc: str
+    milliseconds: bool
+
+
+class TimestampDecoder:
+    """Recognizes integers that look like Unix epoch times between 2001 and 2100."""
+
+    SECONDS = (1_000_000_000, 4_102_444_800)
+    MILLISECONDS = (1_000_000_000_000, 4_102_444_800_000)
+
+    @classmethod
+    def decode(cls, value: Any) -> Optional[DecodedTimestamp]:
+        if isinstance(value, str) and value.isascii() and value.isdigit() and len(value) <= 13:
+            value = int(value)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        if cls.SECONDS[0] <= value <= cls.SECONDS[1]:
+            milliseconds = False
+        elif cls.MILLISECONDS[0] <= value <= cls.MILLISECONDS[1]:
+            milliseconds = True
+        else:
+            return None
+        moment = datetime.fromtimestamp(value / 1000 if milliseconds else value, tz=timezone.utc)
+        precision = "milliseconds" if milliseconds else "seconds"
+        return DecodedTimestamp(
+            local=moment.astimezone().isoformat(timespec=precision),
+            utc=moment.isoformat(timespec=precision).replace("+00:00", "Z"),
+            milliseconds=milliseconds,
+        )
 
 
 class CellBlobInspectorDialog(QDialog):
@@ -476,6 +511,9 @@ def _make_readonly_table(parent: QWidget, columns: int) -> QTableWidget:
 class SchemaExplorerWidget(QWidget):
     """Structured SQLite Schema Explorer: Columns, Indexes, Foreign Keys, Triggers, and DDL."""
 
+    #: Name of the table referenced by the double-clicked foreign key.
+    table_requested = Signal(str)
+
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("SqliteSchemaExplorer")
@@ -505,6 +543,8 @@ class SchemaExplorerWidget(QWidget):
         self._ddl_highlighter.set_theme(ThemeManager.instance().is_dark())
         self._ddl_highlighter.set_language("sql")
 
+        self.fks_table.cellDoubleClicked.connect(self._on_fk_double_clicked)
+
         self.tabs.addTab(self.columns_table, "")
         self.tabs.addTab(self.indexes_table, "")
         self.tabs.addTab(self.fks_table, "")
@@ -514,6 +554,10 @@ class SchemaExplorerWidget(QWidget):
     @property
     def current_schema(self) -> Optional[TableSchema]:
         return self._schema
+
+    def _on_fk_double_clicked(self, row: int, _column: int) -> None:
+        if self._schema is not None and 0 <= row < len(self._schema.foreign_keys):
+            self.table_requested.emit(self._schema.foreign_keys[row].target_table)
 
     def apply_theme(self, dark: bool) -> None:
         self._ddl_highlighter.set_theme(dark)

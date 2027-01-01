@@ -175,6 +175,30 @@ def test_apply_edit_with_type_selector(setup):
     assert model.raw_value(0, 4) is None and not drawer.btn_set_null.isEnabled()
 
 
+@pytest.mark.parametrize("stored, typed, expected", [
+    ("a\r\nb", "a\nb\nc", "a\r\nb\r\nc"), ("a\nb", "a\nc", "a\nc"),
+])
+def test_line_breaks_survive_an_edit(setup, stored, typed, expected):
+    model, show = setup
+    model.set_editing_enabled(True)
+    model._raw_rows[1] = (*model._raw_rows[1][:2], stored, *model._raw_rows[1][3:])
+    drawer = show(1, 2, TAB_CELL)
+    drawer.apply_edit()
+    assert not model.has_staged_edits  # nothing typed, nothing changed
+    drawer.text_edit.setPlainText(typed)
+    drawer.btn_apply.click()
+    assert model.raw_value(1, 2) == expected
+
+
+@pytest.mark.parametrize("stored", ["a\r\nb\nc", "a\rb", "a\u2029b"])
+def test_text_the_editor_would_alter_stays_read_only(setup, stored):
+    model, show = setup
+    model.set_editing_enabled(True)
+    model._raw_rows[1] = (*model._raw_rows[1][:2], stored, *model._raw_rows[1][3:])
+    drawer = show(1, 2, TAB_CELL)
+    assert drawer.text_edit.isReadOnly() and not drawer.btn_apply.isEnabled()
+
+
 def test_json_is_checked_while_typing_but_still_allowed(setup):
     model, show = setup
     model.set_editing_enabled(True)

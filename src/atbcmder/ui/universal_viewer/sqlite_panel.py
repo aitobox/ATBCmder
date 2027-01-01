@@ -470,6 +470,7 @@ class SqlitePanel(BaseViewerPanel):
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         header.setStretchLastSection(True)
         header.setSectionsClickable(True)
+        header.setResizeContentsPrecision(50)  # rows measured per column on every load
         self.table_view.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.right_splitter.addWidget(self.table_view)
 
@@ -682,7 +683,7 @@ class SqlitePanel(BaseViewerPanel):
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
             commit_staged_edits(self.filepath, edits)
-        except (SqliteEditError, sqlite3.Error, OverflowError) as exc:
+        except (SqliteEditError, sqlite3.Error, ValueError, OverflowError, OSError) as exc:
             _log.warning("Saving cell edits to %s failed: %s", self.filepath, exc)
             error = str(exc)
         finally:
@@ -1242,7 +1243,7 @@ class SqlitePanel(BaseViewerPanel):
     def _on_cell_double_clicked(self, index: QModelIndex) -> None:
         model = self._model()
         if model is not None and model.can_edit(index.row(), index.column()):
-            if not index.flags() & Qt.ItemFlag.ItemIsEditable:  # a BLOB: replace it in the inspector
+            if not index.flags() & Qt.ItemFlag.ItemIsEditable:  # a BLOB, long or multi-line text
                 self.show_inspector(TAB_CELL)
             return  # otherwise the grid opened an inline editor
         self._inspect_cell(index)

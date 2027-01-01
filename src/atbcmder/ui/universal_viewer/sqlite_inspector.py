@@ -95,7 +95,7 @@ class TimestampDecoder:
 
     @classmethod
     def decode(cls, value: Any) -> Optional[DecodedTimestamp]:
-        if isinstance(value, str) and value.isascii() and value.isdigit() and len(value) <= 13:
+        if isinstance(value, str) and value.isascii() and value.isdecimal() and len(value) <= 13:
             value = int(value)
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             return None

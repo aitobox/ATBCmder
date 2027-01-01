@@ -151,6 +151,16 @@ def test_inline_text_keeps_the_cell_type(text, original, col_type, expected):
     assert type(value) is type(expected) and value == expected
 
 
+@pytest.mark.parametrize("value, fits", [
+    ("one line", True), (5, True), (None, True), ("a\nb", False), ("a\r", False), ("a\u2028b", False),
+    ("x" * 40_000, False), (b"x", False),
+])
+def test_only_values_a_line_editor_keeps_are_edited_inline(qapp, value, fits):
+    instance = make_model([(1, value, 1, 1.0, None, 1)])
+    instance.set_editing_enabled(True)
+    assert bool(instance.flags(instance.index(0, 1)) & Qt.ItemFlag.ItemIsEditable) is fits
+
+
 def test_selection_summary_uses_staged_values(model):
     model.stage_edit(0, 2, 20)
     got = model.selection_summary(QItemSelection(model.index(0, 1), model.index(2, 2)))

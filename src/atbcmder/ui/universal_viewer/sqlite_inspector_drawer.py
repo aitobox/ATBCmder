@@ -36,7 +36,13 @@ from .email_helpers import format_size
 from .highlighter_pygments import PygmentsHighlighter
 from .sqlite_column_stats import ColumnStatsRunnable, ColumnStatsWidget
 from .sqlite_inspector import TimestampDecoder, format_hex_dump, try_format_json
-from .sqlite_model import SqliteTableModel, blob_format, format_cell_value, parse_scalar_text
+from .sqlite_model import (
+    SqliteTableModel,
+    blob_format,
+    fits_line_editor,
+    format_cell_value,
+    parse_scalar_text,
+)
 from .sqlite_query_builder import parse_number
 from .sqlite_readonly import ColumnMeta
 
@@ -103,6 +109,8 @@ class RowCellInspectorDrawer(QWidget):
         self._stats_column: Optional[str] = None
         self._filling = False
         self._clipped = False
+        #: Line break of the shown text; the editor itself only knows "\n".
+        self._newline = "\n"
         self._setup_ui()
         self.retranslate_ui()
         self.clear()
@@ -341,7 +349,7 @@ class RowCellInspectorDrawer(QWidget):
                 clipped = len(text) > MAX_TEXT_CHARS // 100
                 item = QTableWidgetItem(text[:MAX_TEXT_CHARS // 100] + "…" if clipped else text)
                 flags = Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
-                if self._can_edit(c) and not clipped and not isinstance(value, _BYTES):
+                if self._can_edit(c) and not clipped and fits_line_editor(value):
                     flags |= Qt.ItemFlag.ItemIsEditable
                 item.setFlags(flags)
                 if value is None:
@@ -405,7 +413,11 @@ class RowCellInspectorDrawer(QWidget):
         try:
             self.text_edit.setPlainText(text[:MAX_TEXT_CHARS])
             self.text_edit.setPlaceholderText("NULL" if has_cell and value is None else "")
-            self.text_edit.setReadOnly(not editable or raw is not None or self._clipped)
+            shown = self.text_edit.toPlainText()
+            self._newline = "\r\n" if "\r\n" in text else "\n"
+            # Mixed line breaks or control characters would be altered by saving any edit.
+            exact = shown.replace("\n", self._newline) == text
+            self.text_edit.setReadOnly(not editable or raw is not None or self._clipped or not exact)
             self.type_combo.setCurrentText(self._default_type(value))
         finally:
             self._filling = False
@@ -505,7 +517,7 @@ class RowCellInspectorDrawer(QWidget):
         text = self.text_edit.toPlainText()
         kind = self.type_combo.currentText()
         if kind == "TEXT":
-            return text, ""
+            return text.replace("\n", self._newline), ""
         number = parse_number(text)
         if number is None or (kind == "INTEGER" and not isinstance(number, int)):
             return None, safe_tr("Not a valid %s value", kind)

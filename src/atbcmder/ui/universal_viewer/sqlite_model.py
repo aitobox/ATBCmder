@@ -5,6 +5,7 @@ to the display strings, and holds the staged (unsaved) edits of the one table it
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 from typing import Any, Iterator, Optional, Sequence
@@ -72,6 +73,19 @@ def blob_format(data: bytes) -> str:
 def same_value(a: Any, b: Any) -> bool:
     """Equal value *and* storage class: ``1`` and ``1.0`` differ."""
     return type(a) is type(b) and a == b
+
+
+#: Longer text is edited in the inspector; QLineEdit cuts at 32,767 characters.
+MAX_LINE_EDIT_CHARS = 10_000
+_LINE_BREAKS = re.compile("[\r\n\x00\u2028\u2029]")
+
+
+def fits_line_editor(value: Any) -> bool:
+    """Whether a one-line editor returns *value* unchanged apart from what the user types."""
+    if isinstance(value, _BLOB_TYPES):
+        return False
+    return not isinstance(value, str) or (
+        len(value) <= MAX_LINE_EDIT_CHARS and _LINE_BREAKS.search(value) is None)
 
 
 def parse_scalar_text(text: str, original: Any, col_type: str = "") -> Any:
@@ -283,8 +297,8 @@ class SqliteTableModel(VirtualSpreadsheetModel):
 
     def flags(self, index: QModelIndex) -> Qt.ItemFlag:
         flags = super().flags(index)
-        if index.isValid() and self.can_edit(index.row(), index.column()) and not isinstance(
-            self.raw_value(index.row(), index.column()), _BLOB_TYPES
+        if index.isValid() and self.can_edit(index.row(), index.column()) and fits_line_editor(
+            self.raw_value(index.row(), index.column())
         ):
             flags |= Qt.ItemFlag.ItemIsEditable
         return flags

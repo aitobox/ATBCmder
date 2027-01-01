@@ -114,7 +114,7 @@ class SqlEditor(CodeViewerWidget):
         super().keyPressEvent(event)
         typed = event.text()
         if not command and (
-            typed.isidentifier() or typed.isdigit() or (popup_open and key == Qt.Key.Key_Backspace)
+            typed.isidentifier() or typed.isdecimal() or (popup_open and key == Qt.Key.Key_Backspace)
         ):
             self.show_completions()
         elif popup_open and typed:

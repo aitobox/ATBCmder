@@ -149,6 +149,14 @@ def test_conflict_keeps_edits_staged_and_writes_nothing(panel, db, answers):
     assert query(db, "SELECT name FROM customers") == [("merged",), ("mine too",)]
 
 
+def test_unencodable_text_is_reported_and_stays_staged(panel, db):
+    unlock(panel, "customers")
+    stage(panel, 0, 1, "bad \ud800")
+    assert not panel.save_changes()
+    assert not panel.error_banner.isHidden() and len(panel.staged_edits()) == 1
+    assert query(db, "SELECT name FROM customers WHERE id = 1") == [("Ann",)]
+
+
 def test_another_viewer_on_the_same_file_does_not_block_saving(panel, db, qtbot):
     other = SqlitePanel()
     qtbot.addWidget(other)

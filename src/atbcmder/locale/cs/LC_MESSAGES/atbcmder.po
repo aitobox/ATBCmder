@@ -6699,8 +6699,9 @@ msgstr "Ukládejte změny nastavení pro další relaci"
 msgid "Kept"
 msgstr "Ponecháno"
 
-#~ msgid "Key"
-#~ msgstr "Klávesa"
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:626
+msgid "Key"
+msgstr "Klávesa"
 
 msgid "Key / Node"
 msgstr "Klíč / uzel"
@@ -17555,10 +17556,8 @@ msgstr "Prozkoumat buňku / BLOB…"
 msgid "Inspect Cell — %s"
 msgstr "Prozkoumat buňku — %s"
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
-msgid "Inspect Cell…"
-msgstr "Prozkoumat buňku…"
+#~ msgid "Inspect Cell…"
+#~ msgstr "Prozkoumat buňku…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
 msgid "Interrupt running query"
@@ -19225,3 +19224,233 @@ msgstr "Soubor soukromého klíče nenalezen: %s"
 #: src/atbcmder/ui/network_password_dialog.py:161
 msgid "passphrase"
 msgstr "heslová fráze"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:413
+msgid "%s characters, %s bytes"
+msgstr "Znaky: %s, bajty: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:238
+msgid "All tables"
+msgstr "Všechny tabulky"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:635
+msgid "Apply Edit"
+msgstr "Použít úpravu"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Cell"
+msgstr "Buňka"
+
+#~ msgid "Checking…"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Column Stats"
+msgstr "Statistika sloupce"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:488
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:675
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:693
+msgid "Could not save changes: %s"
+msgstr "Změny nelze uložit: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:193
+msgid "Database Overview"
+msgstr "Přehled databáze"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:135
+msgid "Discard All"
+msgstr "Zahodit vše"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:625
+msgid "Editing"
+msgstr "Úpravy zapnuty"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:351
+msgid "Exact Match"
+msgstr "Přesná shoda"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1361
+msgid "Exclude This Value"
+msgstr "Vyloučit tuto hodnotu"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:99
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1361
+msgid "Filter by This Value"
+msgstr "Filtrovat podle této hodnoty"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:734
+msgid "Format SQL"
+msgstr "Formátovat SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:348
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1967
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1968
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1980
+msgid "Global Search"
+msgstr "Globální hledání"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1357
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:356
+msgid "Go to the \"%s\" row this refers to"
+msgstr "Přejít na odkazovaný řádek v „%s“"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:353
+msgid "Include views"
+msgstr "Zahrnout pohledy"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:251
+msgid "Most frequent values"
+msgstr "Nejčastější hodnoty"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:228
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:393
+msgid "No cell selected"
+msgstr "Není vybrána žádná buňka"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_overview.py:297
+msgid "No problems found"
+msgstr "Nebyly nalezeny žádné problémy"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:511
+msgid "Not a valid %s value"
+msgstr "Neplatná hodnota %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:338
+msgid "Only the first matches are shown."
+msgstr "Zobrazují se jen první shody."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:427
+msgid "Open in SQL"
+msgstr "Otevřít v SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:498
+msgid "Pin Current Query"
+msgstr "Připnout aktuální dotaz"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:632
+msgid "Pop Out…"
+msgstr "Otevřít v okně…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:67
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:133
+msgid "Preview SQL"
+msgstr "Náhled SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_model.py:329
+msgid "References \"%s\". ⌘-click or Ctrl-click to open the row."
+msgstr "Odkazuje na „%s“. Řádek otevřete kliknutím s ⌘ nebo Ctrl."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:538
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:636
+msgid "Replace BLOB…"
+msgstr "Nahradit BLOB…"
+
+#~ msgid "Return to the previous table"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Row Form"
+msgstr "Formulář řádku"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:96
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:97
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:187
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:206
+msgid "Rows in this table cannot be edited"
+msgstr "Řádky této tabulky nelze upravovat"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_overview.py:285
+msgid "Run Integrity Check"
+msgstr "Spustit kontrolu integrity"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:136
+msgid "Save Changes"
+msgstr "Uložit změny"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:41
+msgid "Save changes to \"%s\" first?"
+msgstr "Uložit nejprve změny v „%s“?"
+
+#~ msgid "Searching…"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1976
+msgid "Selected Rows"
+msgstr "Vybrané řádky"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1370
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:627
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:628
+msgid "Set NULL"
+msgstr "Nastavit NULL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1365
+msgid "Sort Ascending"
+msgstr "Seřadit vzestupně"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:165
+msgid "Table \"%s\" was changed by another program. Nothing was saved."
+msgstr "Tabulku „%s“ změnil jiný program. Nic nebylo uloženo."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1512
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:204
+msgid "Tables (%d)"
+msgstr "Tabulky (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1163
+msgid "The referenced table \"%s\" does not exist."
+msgstr "Odkazovaná tabulka „%s“ neexistuje."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:92
+msgid "This is a temporary copy, so changes would be lost"
+msgstr "Toto je dočasná kopie, změny by se ztratily"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:89
+msgid "Toggle cell editing for this table"
+msgstr "Přepnout úpravy buněk v této tabulce"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:498
+msgid "Unpin Current Query"
+msgstr "Odepnout aktuální dotaz"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:56
+msgid ""
+"Unsaved changes are not part of the export. Export the saved dat"
+"a anyway?"
+msgstr ""
+"Neuložené změny nejsou součástí exportu. Přesto exportovat ulože"
+"ná data?"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1512
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:205
+msgid "Views (%d)"
+msgstr "Pohledy (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:415
+msgid "Visual"
+msgstr "Vizuální"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:244
+msgid "WHERE clause replaced by the visual filter: %s"
+msgstr "Klauzule WHERE nahrazena vizuálním filtrem: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:50
+msgid "contains"
+msgstr "obsahuje"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:51
+msgid "does not contain"
+msgstr "neobsahuje"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:53
+msgid "ends with"
+msgstr "končí na"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:52
+msgid "starts with"
+msgstr "začíná na"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
+msgid "the file is larger than %s"
+msgstr "soubor je větší než %s"

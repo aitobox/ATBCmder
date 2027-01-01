@@ -110,7 +110,7 @@ def test_search_widget_groups_results_and_activates(db, qtbot):
     widget.start_search()
     qtbot.waitUntil(lambda: not widget.is_searching, timeout=5000)
     assert [widget.tree.topLevelItem(i).text(0) for i in range(3)] == ["people (1)", "logs (200+)", "pairs (1)"]
-    assert widget.match_count == 202 and widget.is_truncated and "202+" in widget.status_label.text()
+    assert widget.match_count == 202 and widget.is_truncated and "202" in widget.status_label.text()
     with qtbot.waitSignal(widget.result_activated) as got:
         widget.tree.itemActivated.emit(widget.tree.topLevelItem(0).child(0), 0)
     assert got.args == ["people", RowKey(("id",), (3,)), "name", "Needle"]

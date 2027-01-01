@@ -235,7 +235,7 @@ class GlobalDbSearchWidget(QWidget):
         current = self.scope_combo.currentData()
         self.scope_combo.clear()
         self.scope_combo.addItem(
-            tr("All tables and views") if self.views_check.isChecked() else tr("All tables"), None)
+            tr("All tables"), None)
         for name in self._names():
             self.scope_combo.addItem(name, name)
         self.scope_combo.setCurrentIndex(max(self.scope_combo.findData(current), 0) if current else 0)
@@ -324,19 +324,18 @@ class GlobalDbSearchWidget(QWidget):
 
     def _render_status(self) -> None:
         self.btn_search.setText(tr("Cancel") if self.is_searching else tr("Search"))
-        count = f"{self._count:,}" + ("+" if self._truncated else "")
         if self._state == "failed":
             text = safe_tr("Search failed: %s", self._message)
         elif self._state == "idle":
-            text = tr("Searches text and numbers in every column. BLOBs are skipped.")
+            text = ""
         elif self._state == "running":
-            text = safe_tr("Searching… %s matches", count)
+            text = f"{tr('Loading…')} {safe_tr('%d matches', self._count)}"
         elif self._state == "cancelled":
-            text = safe_tr("Search cancelled. %s matches", count)
+            text = tr("Search cancelled. Partial results are shown.")
         else:
-            text = safe_tr("%s matches", count)
+            text = safe_tr("%d matches", self._count)
             if self._truncated:
-                text += " — " + tr("only the first matches are shown")
+                text += ". " + tr("Only the first matches are shown.")
         self.status_label.setText(text)
         self.apply_theme()
 
@@ -346,12 +345,12 @@ class GlobalDbSearchWidget(QWidget):
         self.status_label.setStyleSheet(f"color: {color};")
 
     def retranslate_ui(self) -> None:
-        self.query_edit.setPlaceholderText(tr("Search all tables…"))
-        self.scope_combo.setAccessibleName(tr("Tables to search"))
+        self.query_edit.setPlaceholderText(tr("Global Search"))
+        self.scope_combo.setAccessibleName(tr("Tables & Views"))
         self.case_check.setText(tr("Case Sensitive"))
         self.exact_check.setText(tr("Exact Match"))
         self.regex_check.setText(tr("Regex"))
         self.views_check.setText(tr("Include views"))
-        self.tree.setHeaderLabels([tr("Table / Column"), tr("Row"), tr("Value")])
+        self.tree.setHeaderLabels([tr("Name"), tr("ID"), tr("Value")])
         self._fill_scopes()
         self._render_status()

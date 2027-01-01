@@ -485,7 +485,7 @@ class SqlQueryConsoleWidget(QWidget):
             save_favorites(favorites)
         except OSError as exc:
             _log.warning("Could not save favorite queries: %s", exc)
-            self.status_label.setText(safe_tr("Could not save favorites: %s", exc))
+            self.status_label.setText(safe_tr("Could not save changes: %s", exc))
         self._favorites = favorites
         return pinned
 
@@ -499,8 +499,6 @@ class SqlQueryConsoleWidget(QWidget):
         pin.setEnabled(bool(current))
         pin.triggered.connect(lambda: self.toggle_favorite(current))
         menu.addSeparator()
-        if not self._favorites:
-            menu.addAction(tr("No favorites yet")).setEnabled(False)
         for query in self._favorites:
             action = menu.addAction(_query_preview(query).replace("&", "&&"))
             action.setToolTip(query)
@@ -706,8 +704,8 @@ class SqlQueryConsoleWidget(QWidget):
             "json": (tr("Export Query Results as JSON"), "query_result.json", tr("JSON Files (*.json);;All Files (*)")),
             "sql": (tr("Export Query Results as SQL"), "query_result.sql", tr("SQL Files (*.sql);;All Files (*)")),
             "md": (
-                tr("Export Query Results as Markdown"), "query_result.md",
-                tr("Markdown Files (*.md);;All Files (*)")),
+                tr("Export as Markdown…"), "query_result.md",
+                f"{tr('Markdown Files (*.md)')};;{tr('All Files (*)')}"),
         }
         title, default_name, file_filter = filters[fmt]
         path, _ = QFileDialog.getSaveFileName(self, title, default_name, file_filter)
@@ -731,8 +729,8 @@ class SqlQueryConsoleWidget(QWidget):
         self.btn_run.setToolTip(tr("Execute read-only SQL query (⌘↩ / Ctrl+Enter)"))
         self.btn_cancel.setText(tr("Cancel"))
         self.btn_cancel.setToolTip(tr("Interrupt running query"))
-        self.btn_explain.setText(tr("Explain"))
-        self.btn_explain.setToolTip(tr("Show how SQLite would run this query (EXPLAIN QUERY PLAN)"))
+        self.btn_explain.setText("EXPLAIN")
+        self.btn_explain.setToolTip("EXPLAIN QUERY PLAN")
         self.btn_format.setText(tr("Format SQL"))
         self.btn_favorites.setText(tr("Favorites"))
         self.btn_export.setText(tr("Export…"))

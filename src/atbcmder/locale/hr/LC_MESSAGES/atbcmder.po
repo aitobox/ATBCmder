@@ -6725,8 +6725,9 @@ msgstr "Spremajte izmjene postavki za sljedeću sesiju"
 msgid "Kept"
 msgstr "Zadržano"
 
-#~ msgid "Key"
-#~ msgstr "Tipka"
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:626
+msgid "Key"
+msgstr "Tipka"
 
 msgid "Key / Node"
 msgstr "Ključ / čvor"
@@ -17591,10 +17592,8 @@ msgstr "Pregledaj ćeliju / BLOB…"
 msgid "Inspect Cell — %s"
 msgstr "Pregledaj ćeliju — %s"
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
-msgid "Inspect Cell…"
-msgstr "Pregledaj ćeliju…"
+#~ msgid "Inspect Cell…"
+#~ msgstr "Pregledaj ćeliju…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
 msgid "Interrupt running query"
@@ -19261,3 +19260,233 @@ msgstr "Datoteka privatnog ključa nije pronađena: %s"
 #: src/atbcmder/ui/network_password_dialog.py:161
 msgid "passphrase"
 msgstr "pristupna fraza"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:413
+msgid "%s characters, %s bytes"
+msgstr "Znakovi: %s, bajtovi: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:238
+msgid "All tables"
+msgstr "Sve tablice"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:635
+msgid "Apply Edit"
+msgstr "Primijeni izmjenu"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Cell"
+msgstr "Ćelija"
+
+#~ msgid "Checking…"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Column Stats"
+msgstr "Statistika stupca"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:488
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:675
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:693
+msgid "Could not save changes: %s"
+msgstr "Promjene nije moguće spremiti: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:193
+msgid "Database Overview"
+msgstr "Pregled baze podataka"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:135
+msgid "Discard All"
+msgstr "Odbaci sve"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:625
+msgid "Editing"
+msgstr "Uređivanje uključeno"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:351
+msgid "Exact Match"
+msgstr "Točno podudaranje"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1361
+msgid "Exclude This Value"
+msgstr "Isključi ovu vrijednost"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:99
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1361
+msgid "Filter by This Value"
+msgstr "Filtriraj po ovoj vrijednosti"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:734
+msgid "Format SQL"
+msgstr "Oblikuj SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:348
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1967
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1968
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1980
+msgid "Global Search"
+msgstr "Globalno pretraživanje"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1357
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:356
+msgid "Go to the \"%s\" row this refers to"
+msgstr "Idi na povezani redak u „%s”"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:353
+msgid "Include views"
+msgstr "Uključi poglede"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:251
+msgid "Most frequent values"
+msgstr "Najčešće vrijednosti"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:228
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:393
+msgid "No cell selected"
+msgstr "Nije odabrana nijedna ćelija"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_overview.py:297
+msgid "No problems found"
+msgstr "Nema pronađenih problema"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:511
+msgid "Not a valid %s value"
+msgstr "Nevažeća vrijednost %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:338
+msgid "Only the first matches are shown."
+msgstr "Prikazana su samo prva podudaranja."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:427
+msgid "Open in SQL"
+msgstr "Otvori u SQL-u"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:498
+msgid "Pin Current Query"
+msgstr "Prikvači trenutačni upit"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:632
+msgid "Pop Out…"
+msgstr "Otvori u prozoru…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:67
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:133
+msgid "Preview SQL"
+msgstr "Pregled SQL-a"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_model.py:329
+msgid "References \"%s\". ⌘-click or Ctrl-click to open the row."
+msgstr "Upućuje na „%s”. Za otvaranje retka kliknite uz ⌘ ili Ctrl."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:538
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:636
+msgid "Replace BLOB…"
+msgstr "Zamijeni BLOB…"
+
+#~ msgid "Return to the previous table"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Row Form"
+msgstr "Obrazac retka"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:96
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:97
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:187
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:206
+msgid "Rows in this table cannot be edited"
+msgstr "Retke ove tablice nije moguće uređivati"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_overview.py:285
+msgid "Run Integrity Check"
+msgstr "Pokreni provjeru integriteta"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:136
+msgid "Save Changes"
+msgstr "Spremi promjene"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:41
+msgid "Save changes to \"%s\" first?"
+msgstr "Spremiti najprije promjene u „%s”?"
+
+#~ msgid "Searching…"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1976
+msgid "Selected Rows"
+msgstr "Odabrani retci"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1370
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:627
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:628
+msgid "Set NULL"
+msgstr "Postavi na NULL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1365
+msgid "Sort Ascending"
+msgstr "Poredaj uzlazno"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:165
+msgid "Table \"%s\" was changed by another program. Nothing was saved."
+msgstr "Drugi je program promijenio tablicu „%s”. Ništa nije spremljeno."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1512
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:204
+msgid "Tables (%d)"
+msgstr "Tablice (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1163
+msgid "The referenced table \"%s\" does not exist."
+msgstr "Povezana tablica „%s” ne postoji."
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:92
+msgid "This is a temporary copy, so changes would be lost"
+msgstr "Ovo je privremena kopija pa bi se promjene izgubile"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:89
+msgid "Toggle cell editing for this table"
+msgstr "Uključi ili isključi uređivanje ćelija u ovoj tablici"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:498
+msgid "Unpin Current Query"
+msgstr "Otkvači trenutačni upit"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:56
+msgid ""
+"Unsaved changes are not part of the export. Export the saved dat"
+"a anyway?"
+msgstr ""
+"Nespremljene promjene nisu dio izvoza. Svejedno izvesti spremlje"
+"ne podatke?"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1512
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:205
+msgid "Views (%d)"
+msgstr "Pogledi (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:415
+msgid "Visual"
+msgstr "Vizualno"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:244
+msgid "WHERE clause replaced by the visual filter: %s"
+msgstr "Klauzulu WHERE zamijenio je vizualni filtar: %s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:50
+msgid "contains"
+msgstr "sadrži"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:51
+msgid "does not contain"
+msgstr "ne sadrži"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:53
+msgid "ends with"
+msgstr "završava s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:52
+msgid "starts with"
+msgstr "počinje s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
+msgid "the file is larger than %s"
+msgstr "datoteka je veća od %s"

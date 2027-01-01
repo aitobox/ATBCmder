@@ -243,11 +243,15 @@ Inspect SQLite databases (`.sqlite`, `.sqlite3`, `.db`) directly without externa
 ![SQLite Database Viewer](images/sqlite_database_viewer.png)  
 *Figure 4.7: SQLite database inspector browsing table schema, row records, and indices.*
 
-- **Tables & Views Directory**: Left sidebar lists all database tables and views alongside their active row counts. Clicking any table loads its contents immediately.
-- **Virtualized Data View**: Uses the high-performance `VirtualSpreadsheetModel` for seamless scrolling through massive tables.
-- **Interactive SQL Query Console**: Type custom SQL queries in the top query editor and press **`Ctrl+Return`** (or `Cmd+Return`) to execute. Results populate into the table view instantly.
-- **Data Type Formatting**: Handles data safely—formats binary blobs as `<BLOB: N B>` and displays empty fields as italicized `NULL`.
-- **Export Data**: Right-click to copy selected records or export query results to CSV or TSV.
+- **Object Tree & Overview**: The left sidebar lists tables, views, indexes, and triggers with row counts; expand a table to see its columns and keys. **Database Overview** shows file facts, ranks tables by row count, and runs an integrity check on demand.
+- **Filtering & Sorting**: Combine visual conditions, or switch to **WHERE** and type a SQL expression. Click a header to sort, and `Shift`-click further headers to sort by several columns. **Columns** hides the ones you do not need.
+- **Search**: `Cmd+F` / `Ctrl+F` finds rows in the current table. `Cmd+Shift+F` / `Ctrl+Shift+F` searches every table; double-click a match to open its row.
+- **Foreign Keys**: `Cmd`-click or `Ctrl`-click a linked value to open the referenced row, then use the back button to return.
+- **Inspector**: **Details** opens a side panel with the current row as a form, the cell as text, JSON, image, or hex, and statistics for its column.
+- **SQL Console**: Strictly read-only, with completion, formatting, `EXPLAIN QUERY PLAN`, history, and pinned favorites. Press `Cmd+Return` / `Ctrl+Return` to run.
+- **Export Data**: Save the filtered table, the selected rows, or query results as CSV, JSON, SQL, or Markdown, or copy cells as tab-separated text.
+
+**Editing cells.** Databases open read-only. In the F3 viewer (not in Quick View), click **Read-Only** to unlock editing for tables whose rows can be identified. Changes stay pending, and can be previewed as SQL or undone, until you choose **Save Changes**. They are then written in a single transaction; if another program changed one of those cells meanwhile, nothing is written. Primary keys and generated columns stay locked, and rows cannot be added or deleted.
 
 #### 3.2.3 Jupyter Notebooks (`NotebookPanel`)
 Review data science experiments, machine learning runs, and Python analysis notebooks (`.ipynb`):

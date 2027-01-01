@@ -16368,10 +16368,8 @@ msgstr "檢視儲存格 / BLOB…"
 msgid "Inspect Cell — %s"
 msgstr "檢視儲存格 — %s"
 
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:582
-#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1485
-msgid "Inspect Cell…"
-msgstr "檢視儲存格…"
+#~ msgid "Inspect Cell…"
+#~ msgstr "檢視儲存格…"
 
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:614
 msgid "Interrupt running query"
@@ -18024,8 +18022,9 @@ msgstr "字級瀑布流"
 #~ msgid "Keep terminal open"
 #~ msgstr "保持終端開啟"
 
-#~ msgid "Key"
-#~ msgstr "按鍵"
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:626
+msgid "Key"
+msgstr "按鍵"
 
 #~ msgid "Learn more ↗"
 #~ msgstr "了解更多 ↗"
@@ -18931,3 +18930,231 @@ msgstr "未找到私鑰檔案：%s"
 #: src/atbcmder/ui/network_password_dialog.py:161
 msgid "passphrase"
 msgstr "密碼片語"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:413
+msgid "%s characters, %s bytes"
+msgstr "%s 個字元，%s 位元組"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:238
+msgid "All tables"
+msgstr "所有資料表"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:635
+msgid "Apply Edit"
+msgstr "套用編輯"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Cell"
+msgstr "儲存格"
+
+#~ msgid "Checking…"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Column Stats"
+msgstr "欄位統計"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:488
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:675
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:693
+msgid "Could not save changes: %s"
+msgstr "無法儲存變更：%s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:193
+msgid "Database Overview"
+msgstr "資料庫概覽"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:135
+msgid "Discard All"
+msgstr "全部捨棄"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:625
+msgid "Editing"
+msgstr "編輯中"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:351
+msgid "Exact Match"
+msgstr "完全相符"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1361
+msgid "Exclude This Value"
+msgstr "排除此值"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:99
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1361
+msgid "Filter by This Value"
+msgstr "依此值篩選"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:734
+msgid "Format SQL"
+msgstr "格式化 SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:348
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1967
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1968
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1980
+msgid "Global Search"
+msgstr "全域搜尋"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1357
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:356
+msgid "Go to the \"%s\" row this refers to"
+msgstr "前往「%s」中被參照的資料列"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:353
+msgid "Include views"
+msgstr "包含檢視表"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:251
+msgid "Most frequent values"
+msgstr "最常見的值"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_column_stats.py:228
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:393
+msgid "No cell selected"
+msgstr "未選取儲存格"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_overview.py:297
+msgid "No problems found"
+msgstr "未發現問題"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:511
+msgid "Not a valid %s value"
+msgstr "不是有效的 %s 值"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:338
+msgid "Only the first matches are shown."
+msgstr "僅顯示前面的相符項目。"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:427
+msgid "Open in SQL"
+msgstr "在 SQL 中開啟"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:498
+msgid "Pin Current Query"
+msgstr "釘選目前的查詢"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:632
+msgid "Pop Out…"
+msgstr "彈出視窗…"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:67
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:133
+msgid "Preview SQL"
+msgstr "預覽 SQL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_model.py:329
+msgid "References \"%s\". ⌘-click or Ctrl-click to open the row."
+msgstr "參照「%s」。按住 ⌘ 或 Ctrl 點按即可開啟該列。"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:538
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:636
+msgid "Replace BLOB…"
+msgstr "取代 BLOB…"
+
+#~ msgid "Return to the previous table"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:621
+msgid "Row Form"
+msgstr "資料列表單"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:96
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:97
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:187
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:206
+msgid "Rows in this table cannot be edited"
+msgstr "無法編輯此資料表中的資料列"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_overview.py:285
+msgid "Run Integrity Check"
+msgstr "執行完整性檢查"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:136
+msgid "Save Changes"
+msgstr "儲存變更"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:41
+msgid "Save changes to \"%s\" first?"
+msgstr "要先儲存對「%s」的變更嗎？"
+
+#~ msgid "Searching…"
+#~ msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1976
+msgid "Selected Rows"
+msgstr "選取的資料列"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1370
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:627
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:628
+msgid "Set NULL"
+msgstr "設為 NULL"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1365
+msgid "Sort Ascending"
+msgstr "遞增排序"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:165
+msgid "Table \"%s\" was changed by another program. Nothing was saved."
+msgstr "資料表「%s」已被其他程式修改，未儲存任何變更。"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1512
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:204
+msgid "Tables (%d)"
+msgstr "資料表 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1163
+msgid "The referenced table \"%s\" does not exist."
+msgstr "被參照的資料表「%s」不存在。"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:92
+msgid "This is a temporary copy, so changes would be lost"
+msgstr "這是暫存副本，變更將會遺失"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_writer.py:89
+msgid "Toggle cell editing for this table"
+msgstr "切換此資料表的儲存格編輯"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:498
+msgid "Unpin Current Query"
+msgstr "取消釘選目前的查詢"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_pending_bar.py:56
+msgid ""
+"Unsaved changes are not part of the export. Export the saved dat"
+"a anyway?"
+msgstr "匯出內容不包含未儲存的變更。仍要匯出已儲存的資料嗎？"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1512
+#: src/atbcmder/ui/universal_viewer/sqlite_object_tree.py:205
+msgid "Views (%d)"
+msgstr "檢視表 (%d)"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:415
+msgid "Visual"
+msgstr "視覺化"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:244
+msgid "WHERE clause replaced by the visual filter: %s"
+msgstr "WHERE 子句已由視覺化篩選取代：%s"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:50
+msgid "contains"
+msgstr "包含"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:51
+msgid "does not contain"
+msgstr "不包含"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:53
+msgid "ends with"
+msgstr "結尾為"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_filter_bar.py:52
+msgid "starts with"
+msgstr "開頭為"
+
+#: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
+msgid "the file is larger than %s"
+msgstr "檔案大於 %s"

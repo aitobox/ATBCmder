@@ -86,15 +86,15 @@ class EditEligibility:
     def message(self) -> str:
         """Translated explanation for the Edit toggle's tooltip."""
         if self.block is None:
-            return tr("Unlock cell editing for this table")
+            return tr("Toggle cell editing for this table")
         return {
-            EditBlock.COMPACT: tr("Open the file in the viewer (F3) to edit cells"),
+            EditBlock.COMPACT: tr("Read-Only"),
             EditBlock.TEMP_COPY: tr("This is a temporary copy, so changes would be lost"),
-            EditBlock.SNAPSHOT: tr("The database is open as a read-only snapshot"),
-            EditBlock.FILE_READ_ONLY: tr("You do not have permission to change this file"),
-            EditBlock.FOLDER_READ_ONLY: tr("You do not have permission to change this file's folder"),
-            EditBlock.VIEW: tr("Views cannot be edited"),
-            EditBlock.NO_LOCATOR: tr("Rows in this table cannot be identified safely"),
+            EditBlock.SNAPSHOT: tr("Read-Only File"),
+            EditBlock.FILE_READ_ONLY: tr("No write permission"),
+            EditBlock.FOLDER_READ_ONLY: tr("No write permission"),
+            EditBlock.VIEW: tr("Rows in this table cannot be edited"),
+            EditBlock.NO_LOCATOR: tr("Rows in this table cannot be edited"),
         }[self.block]
 
 
@@ -161,6 +161,10 @@ def generate_update_sql(edits: Iterable[StagedCellEdit]) -> str:
     return "\n\n".join(statements)
 
 
+def _changed_message(table: str) -> str:
+    return safe_tr("Table \"%s\" was changed by another program. Nothing was saved.", table)
+
+
 def _update_row(conn: sqlite3.Connection, table: str, key: RowKey, cells: Sequence[StagedCellEdit]) -> None:
     assignments = ", ".join(f"{quote_sqlite_identifier(c.col_name)} = ?" for c in cells)
     params: list[Any] = [c.new_value for c in cells]
@@ -178,10 +182,9 @@ def _update_row(conn: sqlite3.Connection, table: str, key: RowKey, cells: Sequen
     try:
         if cur.rowcount == 0:
             raise ConcurrentModificationError(
-                safe_tr("A row in \"%s\" was changed by another program. Nothing was saved.", table))
+                _changed_message(table))
         if cur.rowcount != 1:
-            raise AmbiguousRowError(
-                safe_tr("More than one row in \"%s\" matches the edited row. Nothing was saved.", table))
+            raise AmbiguousRowError(tr("Rows in this table cannot be edited"))
     finally:
         cur.close()
 
@@ -198,9 +201,9 @@ def _check_columns(conn: sqlite3.Connection, edits: Sequence[StagedCellEdit]) ->
             key = edit.row_key
             if locator is None or (key.columns, key.is_rowid) != (locator.columns, locator.is_rowid):
                 raise ConcurrentModificationError(
-                    safe_tr("The structure of \"%s\" has changed. Nothing was saved.", table))
+                    _changed_message(table))
             if edit.col_name not in writable:
-                raise SqliteEditError(safe_tr("Column \"%s\" cannot be edited.", edit.col_name))
+                raise SqliteEditError(f"{tr('Rows in this table cannot be edited')}: {edit.col_name}")
 
 
 def commit_staged_edits(db_path: str, edits: Sequence[StagedCellEdit]) -> int:

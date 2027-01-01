@@ -51,8 +51,8 @@ def operator_label(op: FilterOp) -> str:
         FilterOp.NOT_CONTAINS: tr("does not contain"),
         FilterOp.STARTS_WITH: tr("starts with"),
         FilterOp.ENDS_WITH: tr("ends with"),
-        FilterOp.IS_NULL: tr("is NULL"),
-        FilterOp.IS_NOT_NULL: tr("is not NULL"),
+        FilterOp.IS_NULL: "IS NULL",
+        FilterOp.IS_NOT_NULL: "IS NOT NULL",
     }[op]
 
 
@@ -112,11 +112,15 @@ class SqliteFilterBar(QWidget):
         self.column_combo = QComboBox(visual)
         self.column_combo.setSizeAdjustPolicy(
             QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
-        self.column_combo.setMinimumContentsLength(10)
+        self.column_combo.setMinimumContentsLength(8)
         self.op_combo = QComboBox(visual)
+        self.op_combo.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.op_combo.setMinimumContentsLength(6)
         for op in FilterOp:
             self.op_combo.addItem("", op)
         self.value_edit = QLineEdit(visual)
+        self.value_edit.setMinimumWidth(100)
         self.btn_add = QPushButton(visual)
         visual_row.addWidget(self.column_combo, 1)
         visual_row.addWidget(self.op_combo)
@@ -290,7 +294,7 @@ class SqliteFilterBar(QWidget):
         if text:
             error = self.validator(text)
             if error:
-                self._show_message(safe_tr("Invalid WHERE expression: %s", error), error=True)
+                self._show_message(f"WHERE: {error}", error=True)
                 return False
         self._show_message("")
         if text == self._raw_where:
@@ -357,8 +361,8 @@ class SqliteFilterBar(QWidget):
             if i:
                 self._chip_row.addWidget(QLabel("AND", self._chips))
             chip = QPushButton(f"{text}  ✕".replace("&", "&&"), self._chips)
-            chip.setToolTip(tr("Remove this condition"))
-            chip.setAccessibleName(safe_tr("Remove condition %s", text))
+            chip.setToolTip(tr("Remove"))
+            chip.setAccessibleName(f"{tr('Remove')}: {text}")
             chip.setStyleSheet(
                 f"QPushButton {{ background: {tokens.pill_bg}; color: {tokens.pill_fg};"
                 f" border: 1px solid {tokens.hairline}; border-radius: {space('sm')}px;"
@@ -409,21 +413,19 @@ class SqliteFilterBar(QWidget):
 
     def retranslate_ui(self) -> None:
         self.btn_visual.setText(tr("Visual"))
-        self.btn_visual.setToolTip(tr("Build a filter from conditions"))
         self.btn_where.setText("WHERE")
-        self.btn_where.setToolTip(tr("Type a SQL WHERE expression"))
         for i in range(self.op_combo.count()):
             self.op_combo.setItemText(i, operator_label(self.op_combo.itemData(i)))
-        self.column_combo.setAccessibleName(tr("Filter column"))
-        self.op_combo.setAccessibleName(tr("Filter operator"))
+        self.column_combo.setAccessibleName(tr("Columns"))
+        self.op_combo.setAccessibleName(tr("Filter"))
         self.value_edit.setPlaceholderText(tr("Value"))
-        self.btn_add.setText(tr("Add Condition"))
-        self.where_edit.setPlaceholderText(tr("Expression, for example: id > 100 AND name LIKE 'A%'"))
+        self.btn_add.setText(tr("Add"))
+        self.where_edit.setPlaceholderText("id > 100 AND name LIKE 'A%'")
         self.btn_apply.setText(tr("Apply"))
         self.btn_clear.setText(tr("Clear"))
         self.btn_columns.setText(tr("Columns"))
         self.btn_open_sql.setText(tr("Open in SQL"))
-        self.btn_open_sql.setToolTip(tr("Open the current filter and sort order in the SQL Console"))
+        self.btn_open_sql.setToolTip(tr("Query in SQL Console"))
         self._sync_value_field()
         self._rebuild_chips()
         self._rebuild_columns_menu()

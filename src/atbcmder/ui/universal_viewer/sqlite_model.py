@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Any, Iterator, Optional, Sequence
 
 from PySide6.QtCore import QItemSelection, QModelIndex, QRect, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QBrush, QColor, QPainter, QPalette
+from PySide6.QtGui import QColor, QPainter, QPalette
 from PySide6.QtWidgets import (
     QApplication,
     QLineEdit,
@@ -322,7 +322,9 @@ class SqliteTableModel(VirtualSpreadsheetModel):
             return target
         edit = self.staged_edit(row, col)
         if edit is not None:
-            return safe_tr("Unsaved change. Stored value: %s", _clip(format_cell_value(edit.original_value)))
+            return (
+                f"{tr('Unsaved Changes')}\n{_clip(format_cell_value(edit.original_value))}"
+                f" → {_clip(format_cell_value(value))}")
         if target:
             return safe_tr("References \"%s\". ⌘-click or Ctrl-click to open the row.", target)
         text = format_cell_value(value)
@@ -390,18 +392,29 @@ class SqliteCellDelegate(QStyledItemDelegate):
         self.initStyleOption(opt, index)
         selected = bool(opt.state & QStyle.StateFlag.State_Selected)
         tokens = ThemeManager.instance().tokens()
-        if dirty:
-            opt.backgroundBrush = QBrush(QColor(tokens.marked))
-            opt.palette.setColor(QPalette.ColorRole.Text, QColor(tokens.marked_text))
+        plain = ""
         pill = "NULL" if kind == "null" else index.data(BlobBadgeRole) if kind == "blob" else None
         if pill is not None:
             opt.text = ""
+        elif dirty and not selected:
+            plain, opt.text = opt.text, ""  # drawn over the tint below
         elif index.data(ForeignKeyRole) and opt.state & QStyle.StateFlag.State_MouseOver:
             opt.font.setUnderline(True)
             if not selected:
                 opt.palette.setColor(QPalette.ColorRole.Text, QColor(tokens.accent))
         style = opt.widget.style() if opt.widget is not None else QApplication.style()
         style.drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, opt.widget)
+        if dirty and not selected:
+            # Style sheets ignore the option's background brush, so tint the cell here.
+            painter.fillRect(opt.rect, QColor(tokens.marked))
+        if plain:
+            painter.save()
+            painter.setFont(opt.font)
+            painter.setPen(QColor(tokens.marked_text))
+            rect = opt.rect.adjusted(space("sm"), 0, -space("sm"), 0)
+            painter.drawText(rect, opt.displayAlignment, painter.fontMetrics().elidedText(
+                plain.replace("\n", " "), Qt.TextElideMode.ElideRight, max(rect.width(), 0)))
+            painter.restore()
         if pill is not None:
             self._paint_pill(painter, opt, pill, tokens.pill_bg, tokens.pill_fg, italic=kind == "null")
         if dirty:
@@ -448,7 +461,7 @@ class SqliteCellDelegate(QStyledItemDelegate):
     def createEditor(self, parent: QWidget, option: QStyleOptionViewItem, index: QModelIndex) -> QWidget:
         editor = QLineEdit(parent)
         editor.setFrame(False)
-        editor.setAccessibleName(tr("Cell value"))
+        editor.setAccessibleName(tr("Value"))
         if index.data(CellKindRole) == "null":
             editor.setPlaceholderText("NULL")
         self._open_editor = editor

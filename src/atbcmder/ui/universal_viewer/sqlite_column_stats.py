@@ -17,7 +17,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.i18n import tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import insets, space
 
@@ -95,8 +95,8 @@ class _FrequencyBar(QAbstractButton):
         self._count = f"{count:,}"
         text = " ".join(format_cell_value(value)[:200].split())
         self.setText(text)
-        self.setAccessibleName(safe_tr("Filter by %s (%s rows)", text, self._count))
-        self.setToolTip(tr("Show only rows with this value"))
+        self.setAccessibleName(f"{text} ({self._count})")
+        self.setToolTip(tr("Filter by This Value"))
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setAttribute(Qt.WidgetAttribute.WA_Hover)
@@ -221,11 +221,11 @@ class ColumnStatsWidget(QWidget):
             widget.setVisible(stats is not None)
         if stats is None:
             if self._error:
-                text = safe_tr("Statistics failed: %s", self._error)
+                text = self._error
             elif self._slot.is_running:
-                text = tr("Calculating…")
+                text = tr("Calculating...")
             else:
-                text = tr("Select a cell to see statistics for its column.")
+                text = tr("No cell selected")
             self.status_label.setText(text)
             return
         self.status_label.setText(stats.column)
@@ -245,10 +245,7 @@ class ColumnStatsWidget(QWidget):
             self._bars.addWidget(bar)
 
     def retranslate_ui(self) -> None:
-        names = (
-            tr("Rows"), tr("Non-NULL"), tr("NULL"), tr("Distinct"),
-            tr("Minimum"), tr("Maximum"), tr("Average"), tr("Sum"),
-        )
+        names = (tr("Total"), "NOT NULL", "NULL", "DISTINCT", "MIN", "MAX", "AVG", "SUM")
         for (label, _), name in zip(self._rows, names, strict=True):
             label.setText(name)
         self.top_label.setText(tr("Most frequent values"))

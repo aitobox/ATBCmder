@@ -196,7 +196,7 @@ class SqliteObjectTree(QTreeWidget):
             KIND_INDEX: "Indexes (%d)", KIND_TRIGGER: "Triggers (%d)",
         }
         for kind, group in self._groups.items():
-            group.setText(0, safe_tr(titles[kind], group.childCount()))
+            group.setText(0, safe_tr(titles[kind], group.childCount()))  # i18n: dynamic
 
     @staticmethod
     def _i18n_markers() -> None:

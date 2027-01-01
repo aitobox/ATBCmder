@@ -178,6 +178,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Zoom",
     }),
     "fr": frozenset({
+        "Tables (%d)",
         "Volume (↑ / ↓)",
         "%1 applications",
         "%d pages",

@@ -331,6 +331,7 @@ class SqlitePanel(BaseViewerPanel):
         self.splitter.addWidget(self.page_stack)
         self.inspector_drawer = RowCellInspectorDrawer(self.splitter)
         self.inspector_drawer.stats_job_factory = self._stats_job
+        self.inspector_drawer.setMinimumWidth(330)
         self.inspector_drawer.hide()
         self.splitter.addWidget(self.inspector_drawer)
         self.splitter.setStretchFactor(0, 0)
@@ -403,6 +404,7 @@ class SqlitePanel(BaseViewerPanel):
 
     def _build_object_pane(self) -> QWidget:
         pane = QWidget(self.splitter)
+        pane.setMinimumWidth(190)
         layout = QVBoxLayout(pane)
         layout.setContentsMargins(*insets("md", "md", "xs", "md"))
         layout.setSpacing(space("sm"))
@@ -499,6 +501,8 @@ class SqlitePanel(BaseViewerPanel):
         self.btn_toggle_ddl.toggled.connect(self._on_toggle_ddl)
         self.btn_global_search.clicked.connect(self.show_global_search)
         self.btn_inspector.toggled.connect(self._on_inspector_toggled)
+        self.page_stack.currentChanged.connect(
+            lambda _page: self._on_inspector_toggled(self.btn_inspector.isChecked()))
         self.btn_edit.toggled.connect(self._on_edit_toggled)
         self.btn_back.clicked.connect(self.go_back)
         self.export_menu.aboutToShow.connect(
@@ -619,7 +623,7 @@ class SqlitePanel(BaseViewerPanel):
         self.btn_edit.setChecked(editing)
         self.btn_edit.blockSignals(False)
         self.btn_edit.setText(tr("Editing") if editing else tr("Read-Only"))
-        self.btn_edit.setToolTip(tr("Lock the table against changes") if editing else tip)
+        self.btn_edit.setToolTip(tip)
         triggers = QTableView.EditTrigger
         self.table_view.setEditTriggers(
             triggers.DoubleClicked | triggers.EditKeyPressed if editing else triggers.NoEditTriggers)
@@ -729,7 +733,8 @@ class SqlitePanel(BaseViewerPanel):
     # ------------------------------------------------------------------
 
     def _on_inspector_toggled(self, checked: bool) -> None:
-        self.inspector_drawer.setVisible(checked)
+        # The overview has no current cell to inspect.
+        self.inspector_drawer.setVisible(checked and self.page_stack.currentIndex() == 0)
         if checked:
             self._sync_selection()
 
@@ -747,14 +752,12 @@ class SqlitePanel(BaseViewerPanel):
             cells = selection.selection()
             count = sum(r.width() * r.height() for r in cells)
             if count > MAX_SUMMARY_CELLS:
-                text = safe_tr("Selected: %s", f"{count:,}")
+                text = safe_tr("%d selected", count)
             elif count > 1:
                 summary = model.selection_summary(cells)
-                text = safe_tr("Selected: %s", f"{summary.count:,}")
+                text = safe_tr("%d selected", summary.count)
                 if summary.avg is not None:
-                    text += "   " + safe_tr(
-                        "Numbers: %s   Sum: %s   Average: %s", f"{summary.numeric_count:,}",
-                        f"{summary.sum:,.10g}", f"{summary.avg:,.6g}")
+                    text += f"   COUNT {summary.numeric_count:,}   SUM {summary.sum:,.10g}   AVG {summary.avg:,.6g}"
         self.selection_label.setText(text)
         if self.view_tabs.currentIndex() == TAB_CONSOLE:
             return  # the console reports its own cells
@@ -1213,6 +1216,8 @@ class SqlitePanel(BaseViewerPanel):
 
     def _update_breadcrumb(self) -> None:
         self.btn_back.setVisible(bool(self._history))
+        if self._history:
+            self.btn_back.setText(f"‹ {self._history[-1].table}".replace("&", "&&"))
         self.breadcrumb_label.setVisible(bool(self._history))
         trail = [location.table for location in self._history][-3:]
         prefix = "… › " if len(self._history) > 3 else ""
@@ -1302,7 +1307,7 @@ class SqlitePanel(BaseViewerPanel):
             "csv": (tr("Export Table as CSV"), tr("CSV Files (*.csv);;All Files (*)")),
             "json": (tr("Export Table as JSON"), tr("JSON Files (*.json);;All Files (*)")),
             "sql": (tr("Export Table as SQL"), tr("SQL Files (*.sql);;All Files (*)")),
-            "md": (tr("Export Table as Markdown"), tr("Markdown Files (*.md);;All Files (*)")),
+            "md": (tr("Export as Markdown…"), f"{tr('Markdown Files (*.md)')};;{tr('All Files (*)')}"),
         }
         title, file_filter = titles[fmt]
         path, _ = QFileDialog.getSaveFileName(self, title, f"{safe_base}.{fmt}", file_filter)
@@ -1349,7 +1354,7 @@ class SqlitePanel(BaseViewerPanel):
             menu.addAction(tr("Inspect Cell / BLOB…")).triggered.connect(lambda: self._inspect_cell(index))
             target = index.data(ForeignKeyRole)
             if target:
-                menu.addAction(safe_tr("Go to the referenced row in \"%s\"", target)).triggered.connect(
+                menu.addAction(safe_tr("Go to the \"%s\" row this refers to", target)).triggered.connect(
                     lambda: self.follow_foreign_key(row, col))
             menu.addSeparator()
             for text, op in (
@@ -1504,7 +1509,7 @@ class SqlitePanel(BaseViewerPanel):
             self.summary_label.clear()
             return
         tables = sum(kind == "table" for kind, *_ in self._all_objects)
-        parts = [safe_tr("Tables: %d", tables), safe_tr("Views: %d", len(self._all_objects) - tables)]
+        parts = [safe_tr("Tables (%d)", tables), safe_tr("Views (%d)", len(self._all_objects) - tables)]
         with suppress(OSError):
             parts.append(format_size(os.path.getsize(self.filepath)))
         self.summary_label.setText("  ·  ".join(parts))
@@ -1548,11 +1553,11 @@ class SqlitePanel(BaseViewerPanel):
         total = next((c for _, n, c, _ in self._all_objects if n == self._current_table), ROW_COUNT_UNKNOWN)
         if self._filtered_count is not None and self.filter_bar.is_active:
             if total >= 0:
-                text = safe_tr("%d of %d rows", self._filtered_count, total)
+                text = f"{self._filtered_count} / {safe_tr('%d rows', total)}"
             else:
                 text = safe_tr("%d matching rows", self._filtered_count)
         elif self.filter_bar.is_active:
-            text = tr("Filtered")
+            text = tr("Loading…")
         else:
             text = safe_tr("%d rows", total) if total >= 0 else ""
         self.row_count_label.setText(text)
@@ -1766,8 +1771,12 @@ class SqlitePanel(BaseViewerPanel):
 
     def _resize_table_columns(self, model: VirtualSpreadsheetModel) -> None:
         cols = min(model.columnCount(), 50)
+        sorted_names = {s.column for s in self._sorts}
         for c in range(cols):
             self.table_view.resizeColumnToContents(c)
+            if c < len(self._current_headers) and self._current_headers[c] in sorted_names:
+                # The arrow comes from a fallback font that is wider than measured.
+                self.table_view.setColumnWidth(c, self.table_view.columnWidth(c) + space("xxl"))
             if self.table_view.columnWidth(c) < 60:
                 self.table_view.setColumnWidth(c, 60)
             elif self.table_view.columnWidth(c) > 300:
@@ -1952,11 +1961,11 @@ class SqlitePanel(BaseViewerPanel):
         self.search_bar.hide()
 
     def retranslate_ui(self) -> None:
-        self.left_header.setText(tr("Database Objects"))
+        self.left_header.setText(tr("Tables & Views"))
         self.filter_edit.setPlaceholderText(tr("Filter tables..."))
         self.ddl_edit.setPlaceholderText(tr("Schema definition (DDL) will appear here."))
-        self.btn_global_search.setText(tr("Search All Tables"))
-        self.btn_global_search.setToolTip(tr("Search every table (⇧⌘F / Ctrl+Shift+F)"))
+        self.btn_global_search.setText(tr("Global Search"))
+        self.btn_global_search.setToolTip(f"{tr('Global Search')} (⇧⌘F / Ctrl+Shift+F)")
         self.btn_export.setText(tr("Export…"))
         labels = (
             tr("Export as CSV…"), tr("Export as JSON…"), tr("Export as SQL (INSERT)…"), tr("Export as Markdown…"))
@@ -1965,10 +1974,8 @@ class SqlitePanel(BaseViewerPanel):
             action.setText(text)
             selected.setText(text)
         self.export_selected_menu.setTitle(tr("Selected Rows"))
-        self.btn_inspector.setText(tr("Inspector"))
-        self.btn_inspector.setToolTip(tr("Show the selected row, cell, and column statistics"))
-        self.btn_back.setText(tr("Back"))
-        self.btn_back.setToolTip(tr("Return to the previous table"))
+        self.btn_inspector.setText(tr("Details"))
+        self.btn_inspector.setToolTip(tr("Toggle Inspector"))
         for index, title in enumerate((tr("Data"), tr("Schema"), tr("SQL Console"), tr("Global Search"))):
             self.view_tabs.setTabText(index, title)
         for widget in (

@@ -353,7 +353,7 @@ class RowCellInspectorDrawer(QWidget):
                 if target and value is not None:
                     jump = QToolButton(form)
                     jump.setText("→")
-                    jump.setToolTip(safe_tr("Go to the referenced row in \"%s\"", target))
+                    jump.setToolTip(safe_tr("Go to the \"%s\" row this refers to", target))
                     jump.setAccessibleName(jump.toolTip())
                     jump.clicked.connect(
                         lambda _checked=False, col=c: self.fk_requested.emit(self._row, col))
@@ -395,8 +395,7 @@ class RowCellInspectorDrawer(QWidget):
         stamp = TimestampDecoder.decode(value)
         self.timestamp_label.setVisible(stamp is not None)
         if stamp is not None:
-            self.timestamp_label.setText(
-                safe_tr("Unix time — local: %s, UTC: %s", stamp.local, stamp.utc))
+            self.timestamp_label.setText(f"Unix: {stamp.local}\nUTC: {stamp.utc}")
 
         text = raw[:MAX_TEXT_CHARS].decode("utf-8", "replace") if raw is not None else (
             "" if value is None else str(value))
@@ -412,7 +411,7 @@ class RowCellInspectorDrawer(QWidget):
             self._filling = False
         size = len(raw) if raw is not None else len(text.encode("utf-8", "surrogatepass"))
         label = safe_tr("%s characters, %s bytes", f"{len(text):,}", f"{size:,}")
-        self.size_label.setText(f"{label} ({tr('preview cut')})" if self._clipped else label)
+        self.size_label.setText(f"{label} …" if self._clipped else label)
 
         pretty = try_format_json(value) if size <= MAX_JSON_CHARS else None
         self.views.setTabVisible(_VIEW_JSON, pretty is not None)
@@ -484,7 +483,7 @@ class RowCellInspectorDrawer(QWidget):
                 if nested:
                     queue.append((item, child))
         if budget <= 0:
-            QTreeWidgetItem(self.json_tree, ["…", tr("Too many values to show")])
+            QTreeWidgetItem(self.json_tree, ["…", "…"])
         self.json_tree.expandToDepth(0)
 
     def _on_tree_toggled(self, checked: bool) -> None:
@@ -509,7 +508,7 @@ class RowCellInspectorDrawer(QWidget):
             return text, ""
         number = parse_number(text)
         if number is None or (kind == "INTEGER" and not isinstance(number, int)):
-            return None, tr("Enter a whole number") if kind == "INTEGER" else tr("Enter a number")
+            return None, safe_tr("Not a valid %s value", kind)
         return float(number) if kind == "REAL" else number, ""
 
     def _validate_edit(self, *_args: object) -> None:
@@ -521,7 +520,7 @@ class RowCellInspectorDrawer(QWidget):
         warning = ""
         if writable and not error and self.type_combo.currentText() == "TEXT":
             problem = json_error(self.text_edit.toPlainText())
-            warning = safe_tr("Not valid JSON: %s", problem) if problem else ""
+            warning = f"JSON: {problem}" if problem else ""
         tokens = ThemeManager.instance().tokens()
         self.validation_label.setStyleSheet(
             f"color: {tokens.danger if error else tokens.warning}; font-size: {font_px('footnote')}px;")
@@ -536,7 +535,7 @@ class RowCellInspectorDrawer(QWidget):
             self._request_edit(self._col, value)
 
     def _replace_blob_dialog(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, tr("Replace BLOB"), "", tr("All Files (*)"))
+        path, _ = QFileDialog.getOpenFileName(self, tr("Replace BLOB…"), "", tr("All Files (*)"))
         if path:
             self.replace_blob_from(path)
 
@@ -549,7 +548,7 @@ class RowCellInspectorDrawer(QWidget):
             with open(path, "rb") as fh:
                 data = fh.read(MAX_REPLACE_BLOB_BYTES + 1)
         except OSError as exc:
-            self._show_problem(safe_tr("Could not read the file: %s", exc))
+            self._show_problem(safe_tr("Could not read file:\n%s", exc))
             return False
         self._request_edit(self._col, data)
         return True
@@ -587,7 +586,7 @@ class RowCellInspectorDrawer(QWidget):
         except OSError as exc:
             _log.warning("Failed to save cell value to %s: %s", path, exc)
             self.edit_controls.show()
-            self._show_problem(safe_tr("Could not save the file: %s", exc))
+            self._show_problem(safe_tr("Export failed: %s", exc))
             return False
         return True
 
@@ -623,12 +622,12 @@ class RowCellInspectorDrawer(QWidget):
             self.tabs.setTabText(index, title)
         for index, title in enumerate((tr("Text"), tr("JSON"), tr("Image"), tr("Hex"))):
             self.views.setTabText(index, title)
-        self.row_form.setHorizontalHeaderLabels([tr("Field"), tr("Value"), ""])
+        self.row_form.setHorizontalHeaderLabels([tr("Name"), tr("Value"), ""])
         self.json_tree.setHeaderLabels([tr("Key"), tr("Value")])
         self.btn_form_null.setText(tr("Set NULL"))
         self.btn_set_null.setText(tr("Set NULL"))
         self.wrap_check.setText(tr("Word Wrap"))
-        self.tree_check.setText(tr("Show as tree"))
+        self.tree_check.setText(tr("Tree view"))
         self.btn_copy.setText(tr("Copy"))
         self.btn_pop_out.setText(tr("Pop Out…"))
         self.btn_save_blob.setText(tr("Save BLOB…"))

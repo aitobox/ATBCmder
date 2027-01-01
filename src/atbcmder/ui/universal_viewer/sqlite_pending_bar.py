@@ -38,7 +38,7 @@ def ask_unsaved_changes(parent: QWidget, table: str, count: int) -> UnsavedChoic
     reply = QMessageBox.question(
         parent,
         tr("Unsaved Changes"),
-        safe_tr("Save %d changed cells in \"%s\"?", count, table),
+        f"{safe_tr('Save changes to \"%s\" first?', table)} ({count})",
         buttons.Save | buttons.Discard | buttons.Cancel,
         buttons.Save,
     )
@@ -69,9 +69,6 @@ class SqlPreviewDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(*insets("window"))
         layout.setSpacing(space("md"))
-        note = QLabel(tr("Saving also checks that no other program changed these cells."), self)
-        note.setWordWrap(True)
-        layout.addWidget(note)
         self.editor = QPlainTextEdit(sql, self)
         self.editor.setReadOnly(True)
         self.editor.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
@@ -121,7 +118,7 @@ class PendingChangesBar(QFrame):
         self.btn_undo.setEnabled(can_undo)
         for button in (self.btn_preview, self.btn_discard, self.btn_save):
             button.setEnabled(count > 0)
-        self.label.setText(safe_tr("Unsaved changes: %d", count))
+        self.label.setText(f"{tr('Unsaved Changes')} ({count})")
         self.setVisible(count > 0 or can_undo)
 
     def apply_theme(self) -> None:
@@ -132,7 +129,7 @@ class PendingChangesBar(QFrame):
             f"QFrame#SqlitePendingChangesBar > QLabel {{ color: {tokens.marked_text}; background: transparent; }}")
 
     def retranslate_ui(self) -> None:
-        self.label.setText(safe_tr("Unsaved changes: %d", self._count))
+        self.label.setText(f"{tr('Unsaved Changes')} ({self._count})")
         self.btn_preview.setText(tr("Preview SQL"))
         self.btn_undo.setText(tr("Undo"))
         self.btn_discard.setText(tr("Discard All"))

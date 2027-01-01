@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.i18n import tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -57,8 +57,7 @@ class _CountBar(QAbstractButton):
     def set_count(self, count: int, largest: int) -> None:
         self.count = count
         self.fraction = count / largest if count > 0 and largest else 0.0
-        self.setAccessibleName(
-            safe_tr("Open %s (%s rows)", self.name, f"{count:,}") if count >= 0 else safe_tr("Open %s", self.name))
+        self.setAccessibleName(f"{self.name} ({count:,})" if count >= 0 else self.name)
         self.update()
 
     def sizeHint(self) -> QSize:
@@ -192,9 +191,10 @@ class DatabaseOverviewWidget(QWidget):
 
     def _render_cards(self) -> None:
         info = self._info
+        # PRAGMA names are identifiers that users look up as they are.
         titles = (
-            tr("File size"), tr("SQLite library"), tr("Pages"), tr("Encoding"), tr("Journal mode"),
-            tr("Free pages"), tr("User version"), tr("Application ID"), tr("Page size"),
+            tr("File size"), "SQLite", "page_count", "encoding", "journal_mode",
+            "freelist_count", "user_version", "application_id", "page_size",
         )
         values = [""] * len(titles)
         if info is not None:
@@ -284,13 +284,13 @@ class DatabaseOverviewWidget(QWidget):
         color = tokens.secondary
         self.btn_check.setText(tr("Cancel") if self.is_checking else tr("Run Integrity Check"))
         if self.is_checking:
-            text = tr("Checking…")
+            text = tr("Loading…")
         elif self._check_error:
-            text, color = safe_tr("Integrity check failed: %s", self._check_error), tokens.danger
+            text, color = self._check_error, tokens.danger
         elif self._cancelled:
-            text = tr("Integrity check cancelled")
+            text = tr("Operation cancelled")
         elif self._problems is None:
-            text = tr("Reads the whole file and can take a while for large databases.")
+            text = ""
         elif self._problems:
             text, color = "\n".join(self._problems), tokens.danger
         else:
@@ -311,7 +311,7 @@ class DatabaseOverviewWidget(QWidget):
             bar.update()
 
     def retranslate_ui(self) -> None:
-        self.ranking_label.setText(tr("Tables and views by row count"))
+        self.ranking_label.setText(tr("Tables & Views"))
         self._render_cards()
         self._render_ranking()
         self._render_check()

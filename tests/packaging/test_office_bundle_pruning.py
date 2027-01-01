@@ -63,7 +63,7 @@ def test_build_includes_and_excludes(script: str) -> None:
 @pytest.mark.parametrize("script", BUILD_SCRIPTS)
 def test_build_takes_the_latin_fonts_only(script: str) -> None:
     text = (REPO_ROOT / script).read_text(encoding="utf-8")
-    assert 'for font in "$OFFICE_FONT_DIR"/*.ttf; do' in text
+    assert 'for font in "$OFFICE_FONT_DIR"/*.ttf "$OFFICE_FONT_DIR/OFL.txt"; do' in text
     assert '"--include-data-files=$font=atboffice/resources/fonts/$(basename "$font")"' in text
     assert '"${OFFICE_ARGS[@]}"' in text
 

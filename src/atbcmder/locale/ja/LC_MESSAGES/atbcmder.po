@@ -19028,3 +19028,167 @@ msgstr "次で始まる"
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
 msgid "the file is larger than %s"
 msgstr "ファイルが %s を超えています"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:81
+msgid "ATBOffice could not be started."
+msgstr "ATBOffice を起動できませんでした。"
+
+#: src/atbcmder/core/office_bridge.py:146
+msgid "Accept entry (Enter)"
+msgstr "入力を確定 (Enter)"
+
+#: src/atbcmder/ui/office_editor.py:467
+msgid "Align Center"
+msgstr "中央揃え"
+
+#: src/atbcmder/ui/office_editor.py:466
+msgid "Align Left"
+msgstr "左揃え"
+
+#: src/atbcmder/ui/office_editor.py:468
+msgid "Align Right"
+msgstr "右揃え"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:107
+msgid "Basic Office editing — Get full ATBOffice at office.aitobox.com"
+msgstr "Office の簡易編集 — 完全版の ATBOffice は office.aitobox.com で入手できます"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:105
+msgid "Basic Office preview — Get full ATBOffice at office.aitobox.com"
+msgstr "Office の簡易プレビュー — 完全版の ATBOffice は office.aitobox.com で入手できます"
+
+#: src/atbcmder/ui/office_editor.py:463
+msgid "Bold"
+msgstr "太字"
+
+#: src/atbcmder/core/office_bridge.py:145
+msgid "Cancel (Esc)"
+msgstr "キャンセル (Esc)"
+
+#: src/atbcmder/core/office_bridge.py:144
+msgid "Defined names"
+msgstr "定義された名前"
+
+#: src/atbcmder/core/office_bridge.py:141
+msgid "Document page"
+msgstr "文書ページ"
+
+#: src/atbcmder/ui/office_editor.py:510
+msgid ""
+"File '%s' has unsaved changes.\nDo you want to save them before "
+"opening it in ATBOffice?"
+msgstr "ファイル '%s' には未保存の変更があります。\nATBOffice で開く前に保存しますか?"
+
+#: src/atbcmder/core/office_bridge.py:134
+msgid "File not found: {path}"
+msgstr "ファイルが見つかりません: {path}"
+
+#: src/atbcmder/core/office_bridge.py:148
+msgid "First sheet"
+msgstr "最初のシート"
+
+#: src/atbcmder/ui/office_editor.py:477
+msgid "Font Size"
+msgstr "フォントサイズ"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:112
+msgid "Get ATBOffice"
+msgstr "ATBOffice を入手"
+
+#: src/atbcmder/core/office_bridge.py:130
+msgid "Incorrect password. Unable to open document."
+msgstr "パスワードが正しくありません。文書を開けません。"
+
+#: src/atbcmder/ui/office_editor.py:464
+msgid "Italic"
+msgstr "斜体"
+
+#: src/atbcmder/ui/office_editor.py:469
+msgid "Justify"
+msgstr "両端揃え"
+
+#: src/atbcmder/core/office_bridge.py:151
+msgid "Last sheet"
+msgstr "最後のシート"
+
+#: src/atbcmder/core/office_bridge.py:143
+msgid "Name box: go to a cell or range"
+msgstr "名前ボックス: セルまたは範囲に移動"
+
+#: src/atbcmder/core/office_bridge.py:150
+msgid "Next sheet"
+msgstr "次のシート"
+
+#: src/atbcmder/ui/office_editor.py:418
+#: src/atbcmder/ui/office_editor.py:454
+msgid "Office Editor"
+msgstr "Office エディター"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:111
+msgid "Open in ATBOffice"
+msgstr "ATBOffice で開く"
+
+#: src/atbcmder/core/office_bridge.py:149
+msgid "Previous sheet"
+msgstr "前のシート"
+
+#: src/atbcmder/ui/office_editor.py:441
+msgid "Save As %s…"
+msgstr "%s として保存…"
+
+#: src/atbcmder/core/office_bridge.py:142
+msgid "Slide"
+msgstr "スライド"
+
+#: src/atbcmder/core/office_bridge.py:140
+msgid "The value entered is outside the allowed validation range."
+msgstr "入力した値は、許可された入力規則の範囲外です。"
+
+#: src/atbcmder/core/office_bridge.py:131
+msgid "This document is password-protected. Enter the password to open it."
+msgstr "この文書はパスワードで保護されています。開くにはパスワードを入力してください。"
+
+#: src/atbcmder/ui/office_editor.py:199
+msgid "This file is too large to edit here."
+msgstr "このファイルは大きすぎるため、ここでは編集できません。"
+
+#: src/atbcmder/ui/universal_viewer/office_panel.py:106
+#: src/atbcmder/ui/universal_viewer/office_panel.py:260
+msgid "This file is too large to preview."
+msgstr "このファイルは大きすぎるため、プレビューできません。"
+
+#: src/atbcmder/ui/office_editor.py:346
+msgid ""
+"This format cannot be protected. The copy will open without a pa"
+"ssword. Save anyway?"
+msgstr "この形式は保護できません。コピーはパスワードなしで開きます。このまま保存しますか?"
+
+#: src/atbcmder/ui/office_editor.py:439
+msgid ""
+"This format cannot be saved in place. Save a %s copy to keep you"
+"r changes."
+msgstr "この形式は上書き保存できません。変更を残すには %s 形式のコピーを保存してください。"
+
+#: src/atbcmder/core/office_bridge.py:147
+msgid "Type a value or formula…"
+msgstr "値または数式を入力…"
+
+#: src/atbcmder/core/office_bridge.py:138
+msgid "Unable to open {0}: {1}"
+msgstr "{0} を開けません: {1}"
+
+#: src/atbcmder/core/office_bridge.py:135
+msgid "Unable to open “{name}”: the file is corrupted or unreadable."
+msgstr "「{name}」を開けません: ファイルが破損しているか、読み取れません。"
+
+#: src/atbcmder/ui/office_editor.py:465
+msgid "Underline"
+msgstr "下線"
+
+#: src/atbcmder/ui/universal_viewer/office_support.py:90
+msgid "Unlock…"
+msgstr "ロックを解除…"
+
+#: src/atbcmder/core/office_bridge.py:139
+msgid "Unsupported legacy binary file format."
+msgstr "サポートされていない旧バイナリファイル形式です。"

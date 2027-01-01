@@ -357,6 +357,7 @@ IDENTICAL_OK: dict[str, frozenset[str]] = {
         "Zoom",
     }),
     "pt_BR": frozenset({
+        "Slide",
         "Volume (↑ / ↓)",
         "%.1f KB (%s bytes)",
         "%.2f GB (%s bytes)",

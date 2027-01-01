@@ -67,12 +67,12 @@ if [ -f /opt/_internal/static-libs-for-embedding-only.tar.xz ]; then
     fi
 fi
 
-# ATBOffice: only the Latin fonts that stand in for Calibri, Cambria and Times New Roman.
+# ATBOffice: only the Latin fonts (and their license) that stand in for Calibri, Cambria and Times New Roman.
 # Never use --include-package-data=atboffice: it adds 70 MB of CJK fonts, dictionaries and catalogs.
 OFFICE_FONT_DIR=$("$PY" -c "import importlib.util as u; print(u.find_spec('atboffice').submodule_search_locations[0])")/resources/fonts
 OFFICE_ARGS=()
-for font in "$OFFICE_FONT_DIR"/*.ttf; do
-    [ -f "$font" ] || { echo "❌ Error: no ATBOffice fonts in $OFFICE_FONT_DIR." >&2; exit 1; }
+for font in "$OFFICE_FONT_DIR"/*.ttf "$OFFICE_FONT_DIR/OFL.txt"; do
+    [ -f "$font" ] || { echo "❌ Error: $font is missing." >&2; exit 1; }
     OFFICE_ARGS+=( "--include-data-files=$font=atboffice/resources/fonts/$(basename "$font")" )
 done
 

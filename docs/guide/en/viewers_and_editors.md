@@ -37,7 +37,7 @@ ATBCmder divides file inspection and modification into two distinct paradigms:
 | :--- | :--- | :--- | :--- | :--- |
 | **Toggle Quick View** | `Cmd+Q` / `⌘Q` | `Ctrl+Q` | `cm_QuickView` | Opens live preview in opposing panel. |
 | **Universal Lister** | `F3` / `Fn+F3` | `F3` | `cm_View` | Opens selected item in Universal Lister. |
-| **Internal Editor** | `F4` / `Fn+F4` | `F4` | `cm_Edit` | Opens Code Editor for text or Image Editor for graphics. |
+| **Internal Editor** | `F4` / `Fn+F4` | `F4` | `cm_Edit` | Opens Code Editor for text, Image Editor for graphics or Office Editor for Office files. |
 | **Create & Edit New File** | `Shift+F4` / `⇧F4` | `Shift+F4` | `cm_EditNew` | Prompts for name and opens editor. |
 | **Switch Panel Focus** | `Tab` / `⇥` | `Tab` | `cm_SwitchPanel` | Switches focus; flips Quick View symmetrically. |
 | **Hex View Mode** | `2` | `2` | — *(Lister)* | Toggles byte-level hexadecimal inspection in Lister. |
@@ -162,6 +162,16 @@ The Lister features an integrated quick-action toolbar providing rapid access to
 ### 3.1 Domain 1: Documents & Structured Books
 
 ATBCmder embeds specialized layout engines for structured documents, slide decks, electronic books, and formatted text, eliminating the need to wait for external office suites to launch.
+
+#### Microsoft Office Files (`OfficeViewerPanel`)
+Pressing `F3` on a Word, Excel, PowerPoint or RTF file shows it with the embedded ATBOffice engine, laid out as it prints:
+
+- **Formats**: `.docx`, `.docm`, `.dotx`, `.dotm`, `.rtf`, `.xlsx`, `.xlsm`, `.xltx`, `.xltm`, `.xls`, `.xlt`, `.pptx`, `.pptm`, `.ppsx`, `.ppsm`, `.potx` and `.potm`.
+- **Search, Zoom & Copy**: The search bar steps through the matches of the whole document, workbook or deck.
+- **Protected Files**: ATBCmder asks for the password. If you cancel, **Unlock…** asks again. Passwords are never stored.
+- **Edit**: Press `F4` to open the file in the [Office Editor](#43-basic-office-editor-officeeditordialog).
+
+Quick View, OpenDocument and Apple iWork files, older binary `.doc` and `.ppt` files, and very large files (over 50 MB, or 30 MB for workbooks) use the lightweight panels described below.
 
 #### 3.1.1 Word & Rich Text Documents (`DocumentPanel`)
 When pressing `F3` on Microsoft Word (`.docx`, `.doc`), Rich Text (`.rtf`), or OpenDocument (`.odt`) files, ATBCmder engages `DocumentPanel`:
@@ -350,10 +360,11 @@ For saved email communications and message archives (`.eml`, `.msg`):
 
 ## 4. Internal Editors: Dual-Mode Architecture (`F4` / `Fn+F4` / `cm_Edit`)
 
-ATBCmder features an intelligent **Dual-Mode Editor Dispatch Engine**:
+ATBCmder features an intelligent **Editor Dispatch Engine**:
 
 - **When cursor is on text, code, or configuration files**: Pressing `F4` opens the **Internal Code Editor** (`EditorWindow`).
 - **When cursor is on image files (`.png`, `.jpg`, `.webp`, `.bmp`, `.svg`)**: Pressing `F4` automatically launches the **Dedicated Image Editor** (`ImageEditorDialog`)!
+- **When cursor is on a Microsoft Office file**: Pressing `F4` opens the **Basic Office Editor** (`OfficeEditorDialog`).
 
 To create and edit a brand-new file from scratch in the active folder, press **`Shift+F4`** (`cm_EditNew`). ATBCmder prompts you for a file name (e.g. `deploy.sh` or `docker-compose.yml`), initializes the file, and immediately opens it in the editor.
 
@@ -469,13 +480,26 @@ Apply professional ownership branding using 4 preset placements:
 
 ---
 
-### 4.3 Seamless Round-Trip VFS Editing (Remote & Archives)
+### 4.3 Basic Office Editor (`OfficeEditorDialog`)
+
+Press **`F4`** on a Word, Excel, PowerPoint or RTF file to change it without leaving ATBCmder:
+
+- **Editing**: Undo and redo, cut, copy and paste, bold, italic, underline, alignment and zoom. Documents and presentations also have font and size boxes; workbooks have the formula bar and sheet tabs.
+- **Saving**: `Cmd+S` / `Ctrl+S` saves in place and keeps the password of a protected file. `Cmd+Shift+S` / `Ctrl+Shift+S` saves under a new name.
+- **Older Workbooks**: `.xls` files open for editing but are saved as an `.xlsx` copy.
+- **Full ATBOffice**: The bar above the document links to [office.aitobox.com](https://office.aitobox.com). When ATBOffice is installed, **Open in ATBOffice** opens the file there.
+
+An external editor you set for a file type still takes precedence.
+
+---
+
+### 4.4 Seamless Round-Trip VFS Editing (Remote & Archives)
 
 The most powerful aspect of ATBCmder's editor subsystem is its **Universal VFS Integration**:
 
 - Whether you press `F4` on a shell script stored on a remote SFTP server, a configuration file inside an AWS Nextcloud WebDAV mount, or a screenshot inside a nested `.zip` archive (`vfs://`):
   1. ATBCmder downloads the file asynchronously to a secure temporary sandbox.
-  2. The file opens in either `EditorWindow` or `ImageEditorDialog`.
+  2. The file opens in `EditorWindow`, `ImageEditorDialog` or `OfficeEditorDialog`.
   3. When you press `Cmd+S`, ATBCmder intercepts the save event, synchronizes the modified file, and automatically streams the updated data back over SFTP/SMB or engages `RepackWorker` to repack the archive!
   4. Upon closing the editor, temporary cache files are scrubbed cleanly. You never have to manually unpack, edit, and re-upload files.
 

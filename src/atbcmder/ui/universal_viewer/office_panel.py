@@ -14,6 +14,7 @@ from atbcmder.core.theme_metrics import insets
 
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .office_support import DocumentPlaceholder, HostContextMenu, PasswordPrompt, copy_from, localized_place
+from .office_upsell_bar import OfficeUpsellBar
 from .search_bar import ViewerSearchBar
 
 
@@ -53,9 +54,8 @@ class OfficeViewerPanel(BaseViewerPanel):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
-        #: Holds the bar that points to the full ATBOffice.
-        self.notice_slot = QVBoxLayout()
-        layout.addLayout(self.notice_slot)
+        self.upsell_bar = OfficeUpsellBar("preview", lambda: self.filepath, parent=self)
+        layout.addWidget(self.upsell_bar)
 
         self.stack = QStackedWidget(self)
         self.placeholder = DocumentPlaceholder(self)
@@ -260,6 +260,7 @@ class OfficeViewerPanel(BaseViewerPanel):
             self.placeholder.message_label.setText(tr("This file is too large to preview."))
         self.placeholder.retranslate_ui()
         self.search_bar.retranslate_ui()
+        self.upsell_bar.retranslate_ui()
         self._update_status()
 
     def cleanup(self) -> None:

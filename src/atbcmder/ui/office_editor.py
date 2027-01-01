@@ -37,6 +37,7 @@ from .universal_viewer.office_support import (
     focused_text_field,
     localized_place,
 )
+from .universal_viewer.office_upsell_bar import OfficeUpsellBar
 from .utils import get_app_icon_by_name
 from .window_geometry import clamp_window_to_screen, restore_window_geometry, save_window_geometry
 
@@ -159,9 +160,9 @@ class OfficeEditorDialog(QMainWindow):
         layout = QVBoxLayout(body)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
-        #: Holds the bar that points to the full ATBOffice.
-        self.notice_slot = QVBoxLayout()
-        layout.addLayout(self.notice_slot)
+        self.upsell_bar = OfficeUpsellBar(
+            "edit", lambda: self.filepath, before_open_external=self._before_open_external, parent=body)
+        layout.addWidget(self.upsell_bar)
 
         self.format_banner = QWidget(body)
         self.format_banner.setObjectName("OfficeFormatBanner")
@@ -477,6 +478,7 @@ class OfficeEditorDialog(QMainWindow):
             combo.setAccessibleName(text)
         self.place_label.setText(localized_place(self._place))
         self.placeholder.retranslate_ui()
+        self.upsell_bar.retranslate_ui()
         self._retranslate_banner()
         self._update_title()
 
@@ -501,6 +503,11 @@ class OfficeEditorDialog(QMainWindow):
         if answer == buttons.Save:
             return self.save() and not self._force_unsaved
         return answer == buttons.Discard
+
+    def _before_open_external(self) -> bool:
+        """ATBOffice reads the file from disk, so save changes before it opens."""
+        return self.confirm_unsaved(safe_tr(
+            "File '%s' has unsaved changes.\nDo you want to save them before opening it in ATBOffice?", self._name()))
 
     def closeEvent(self, event: QCloseEvent) -> None:
         """Ask about unsaved changes, then release the document."""

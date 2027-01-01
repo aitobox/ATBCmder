@@ -8,9 +8,12 @@ from __future__ import annotations
 import importlib
 import logging
 import os
+from typing import Literal
 
+from atbcmder.core import office_bridge
 from atbcmder.core.file_type_registry import (
     PanelId,
+    ViewerResolution,
     max_render_size,
     panel_for_extension,
     resolve_viewer_panel,
@@ -18,6 +21,9 @@ from atbcmder.core.file_type_registry import (
 
 from .base_panel import BaseViewerPanel
 from .text_panel import TextPanel
+
+#: Where the panel is shown; Quick View keeps the lightweight Office panels.
+ViewerContext = Literal["viewer", "quickview"]
 
 _log = logging.getLogger(__name__)
 
@@ -76,7 +82,20 @@ def apply_size_cap(cls: type[BaseViewerPanel], panel_id: PanelId, filepath: str)
     return cls
 
 
-def panel_class_for_file(filepath: str) -> type[BaseViewerPanel]:
+def panel_class_for_resolution(
+    resolution: ViewerResolution, filepath: str, *, context: ViewerContext = "viewer"
+) -> type[BaseViewerPanel]:
+    """Panel class for an already resolved *filepath*, honouring size caps.
+
+    Only the standalone viewer uses the ATBOffice engine. Files it cannot read, and
+    files too large for it, go to the older Office panels.
+    """
+    if context == "viewer" and office_bridge.can_view(filepath):
+        from .office_panel import OfficeViewerPanel
+        return OfficeViewerPanel
+    return apply_size_cap(panel_class(resolution.panel), resolution.panel, filepath)
+
+
+def panel_class_for_file(filepath: str, *, context: ViewerContext = "viewer") -> type[BaseViewerPanel]:
     """Panel class for *filepath*, sniffing ambiguous files and honouring size caps."""
-    panel_id = resolve_viewer_panel(filepath).panel
-    return apply_size_cap(panel_class(panel_id), panel_id, filepath)
+    return panel_class_for_resolution(resolve_viewer_panel(filepath), filepath, context=context)

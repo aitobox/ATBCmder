@@ -26,7 +26,7 @@ from ..core.file_type_registry import resolve_viewer_panel
 from ..core.fs_loaders import is_archive_vfs_path
 from ..core.vfs_temp import make_archive_temp_dir
 from .universal_viewer.media_panel import MediaPanel
-from .universal_viewer.panel_factory import apply_size_cap, panel_class
+from .universal_viewer.panel_factory import panel_class_for_resolution
 from .universal_viewer.text_panel import TextPanel
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -556,7 +556,7 @@ class QuickViewContainer(QWidget):
         resolution = resolve_viewer_panel(filepath)  # sniffs once per cursor move
         if not resolution.viewable:
             return None
-        return apply_size_cap(panel_class(resolution.panel), resolution.panel, filepath)
+        return panel_class_for_resolution(resolution, filepath, context="quickview")
 
     @staticmethod
     def _use_compact_layout(panel: QWidget) -> None:

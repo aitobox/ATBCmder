@@ -1,6 +1,7 @@
 """Tests for the lazy ATBOffice adapter and the Office entries of the file-type registry."""
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -66,7 +67,7 @@ def test_missing_engine_degrades_and_is_tried_once(missing_engine, docx_file: Pa
 
 def test_importing_the_bridge_does_not_load_the_engine() -> None:
     code = "import sys, atbcmder.core.office_bridge; sys.exit('atboffice' in sys.modules)"
-    assert subprocess.run([sys.executable, "-c", code], env={"PYTHONPATH": ":".join(sys.path)}).returncode == 0
+    assert subprocess.run([sys.executable, "-c", code], env={**os.environ, "PYTHONPATH": os.pathsep.join(sys.path)}).returncode == 0
 
 
 def test_probe_failure_is_unsupported(fresh_bridge, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -131,6 +132,62 @@ def test_oversized_files_are_left_to_the_older_panels(docx_file: Path, monkeypat
     monkeypatch.setitem(office_bridge.MAX_OFFICE_RENDER_SIZE, PanelId.DOCUMENT, 10)
     assert office_bridge.exceeds_render_limit(docx_file)
     assert not office_bridge.can_view(docx_file)
+
+
+_SHOWN_TEXT_CHECK = """
+import re, sys
+from pathlib import Path
+import atboffice.core.i18n as engine_i18n
+from atbcmder.core import office_bridge
+
+excluded = office_bridge._load_embed().NUITKA_EXCLUDES
+
+
+class Blocked:
+    def find_spec(self, name, path=None, target=None):
+        if any(name == entry or name.startswith(entry + ".") for entry in excluded):
+            raise ImportError(name)
+
+
+assert not [m for m in sys.modules if m in excluded]
+sys.meta_path.insert(0, Blocked())
+engine_i18n._LOCALE_DIR = Path("/nonexistent")
+engine_i18n._SOURCE_EN = None
+manager = engine_i18n.get_i18n_manager()
+manager._catalog = type(manager._catalog)("zh-CN")
+from PySide6.QtWidgets import QApplication, QWidget
+
+app = QApplication([])
+for path in sys.argv[1:]:
+    widget = office_bridge.create_office_widget(path, read_only=False)
+    errors = []
+    widget.load_failed.connect(errors.append)
+    widget.load_file(path)
+    widget.show()
+    app.processEvents()
+    assert not errors, errors
+    for child in widget.findChildren(QWidget):
+        if child.isVisible():
+            for name in ("text", "toolTip", "placeholderText"):
+                text = getattr(child, name, str)()
+                assert not re.search("[\\u4e00-\\u9fff]", text), (path, text)
+    widget.cleanup()
+"""
+
+
+def test_stripped_build_shows_no_untranslated_text(tmp_path: Path, docx_file: Path) -> None:
+    """As packaged: without the excluded modules and ATBOffice's own catalogs."""
+    pytest.importorskip("atboffice.embed")
+    import openpyxl
+    import pptx
+    openpyxl.Workbook().save(tmp_path / "a.xlsx")
+    deck = pptx.Presentation()
+    deck.slides.add_slide(deck.slide_layouts[0])
+    deck.save(str(tmp_path / "a.pptx"))
+    files = [str(docx_file), str(tmp_path / "a.xlsx"), str(tmp_path / "a.pptx")]
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(sys.path), "QT_QPA_PLATFORM": "offscreen"}
+    result = subprocess.run([sys.executable, "-c", _SHOWN_TEXT_CHECK, *files], env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr[-2000:]
 
 
 # --- installed ATBOffice ----------------------------------------------------------

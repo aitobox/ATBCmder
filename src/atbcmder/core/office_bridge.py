@@ -138,6 +138,17 @@ def _translate(source: str) -> str:
         "无法打开 {0}：{1}": tr("Unable to open {0}: {1}"),
         "不支持的旧版二进制文件格式。": tr("Unsupported legacy binary file format."),
         "您输入的值不在所允许的有效性范围内。": tr("The value entered is outside the allowed validation range."),
+        "页面编辑画布 (Word 2003 视图)": tr("Document page"),
+        "幻灯片画布": tr("Slide"),
+        "名称框：跳转至指定单元格或区域": tr("Name box: go to a cell or range"),
+        "定义的名称": tr("Defined names"),
+        "取消 (Esc)": tr("Cancel (Esc)"),
+        "输入 (Enter)": tr("Accept entry (Enter)"),
+        "在此处输入公式或内容...": tr("Type a value or formula…"),
+        "第一张工作表": tr("First sheet"),
+        "上一张工作表": tr("Previous sheet"),
+        "下一张工作表": tr("Next sheet"),
+        "最后一张工作表": tr("Last sheet"),
     }
     return known.get(source) or tr(source)  # i18n: dynamic
 
@@ -235,7 +246,13 @@ def create_office_widget(
         show_formula_bar=show_formula_bar,
         disable_spellcheck=True,
     )
-    return cast(OfficeEmbedProtocol, embed.create_embed_widget(path, config=config, parent=parent))
+    widget = embed.create_embed_widget(path, config=config, parent=parent)
+    # "Insert function" opens a dialog that application builds leave out (NUITKA_EXCLUDES).
+    formula_bar = getattr(getattr(widget, "_view", None), "formula_bar", None)
+    function_button = getattr(formula_bar, "btn_fx", None)
+    if function_button is not None:
+        function_button.hide()
+    return cast(OfficeEmbedProtocol, widget)
 
 
 # ---------------------------------------------------------------------------

@@ -284,12 +284,13 @@ class OfficeEditorDialog(QMainWindow):
         self.action_undo.setEnabled(bool(state.get("can_undo")))
         self.action_redo.setEnabled(bool(state.get("can_redo")))
         family = str(state.get("font_family") or "")
-        if family and not self.font_combo.hasFocus():
-            self.font_combo.setCurrentFont(QFont(family))
-            self.font_combo.setEditText(family)  # also names a font that is not installed
+        if not self.font_combo.hasFocus():
+            if family:
+                self.font_combo.setCurrentFont(QFont(family))
+            self.font_combo.setEditText(family)  # empty without text, and names fonts not installed
         size = float(state.get("font_size") or 0)
-        if size > 0 and not self.size_combo.hasFocus():
-            self.size_combo.setEditText(f"{size:g}")
+        if not self.size_combo.hasFocus():
+            self.size_combo.setEditText(f"{size:g}" if size > 0 else "")
         self._update_title()
 
     def _on_place_changed(self, place: str) -> None:

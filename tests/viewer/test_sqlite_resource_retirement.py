@@ -87,7 +87,7 @@ def test_reload_closes_old_connection_and_preserves_filter(
     assert panel.filter_edit.text() == "items"
     assert panel.search_bar.search_input.text() == "first"
     if kind == "valid":
-        assert panel.table_list.count() == 1
+        assert panel.object_tree.table_names() == ["items"]
         assert panel.table_view.model().index(0, 0).data() == "next-0"
         assert panel.table_view.model().index(0, 1).data() == "<BLOB: 3 B>"
         assert panel.table_view.model().index(0, 2).data() == "NULL"
@@ -169,7 +169,7 @@ def test_dialog_reuses_panel_with_new_database(qtbot: QtBot, tmp_path: Path) -> 
 
 
 def test_table_load_runnable_closes_connection_when_cancelled(tmp_path: Path, monkeypatch) -> None:
-    from atbcmder.ui.universal_viewer import sqlite_panel as sp
+    from atbcmder.ui.universal_viewer import sqlite_table_jobs as sp
 
     filepath = make_database(tmp_path / "cancel_load.sqlite", "row")
     closed = []

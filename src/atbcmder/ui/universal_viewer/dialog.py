@@ -568,8 +568,15 @@ class UniversalViewerDialog(QMainWindow):
             fallback.load(self.filepath)
             return fallback
 
-    def open_file(self, filepath: str) -> None:
-        """Open a new file in the viewer, reusing or switching panels as appropriate."""
+    def _confirm_leave_panel(self) -> bool:
+        """Let the current panel save, discard, or keep unsaved work before it is replaced."""
+        panel = self._current_panel()
+        return panel is None or panel.confirm_close()
+
+    def open_file(self, filepath: str) -> bool:
+        """Open a new file, reusing or switching panels; False when unsaved work keeps the current one."""
+        if not self._confirm_leave_panel():
+            return False
         self.filepath = normalize_viewer_path(filepath)
         self._update_title()
         self._update_nav_actions()
@@ -588,6 +595,7 @@ class UniversalViewerDialog(QMainWindow):
         self._sync_mode_actions()
         if self.isVisible():
             panel.focus_content()
+        return True
 
     def _reset_panel_search_state(self, panel: Optional[QWidget]) -> None:
         """Reset and hide any search bar or filter field on the panel when switching files."""
@@ -598,15 +606,19 @@ class UniversalViewerDialog(QMainWindow):
         """Advance to next file in navigator and load it."""
         next_path = self.navigator.next_file()
         if next_path:
-            self.open_file(next_path)
-            self._after_navigation()
+            if self.open_file(next_path):
+                self._after_navigation()
+            else:
+                self.navigator.select(self.filepath)
 
     def navigate_prev_file(self) -> None:
         """Move to previous file in navigator and load it."""
         prev_path = self.navigator.prev_file()
         if prev_path:
-            self.open_file(prev_path)
-            self._after_navigation()
+            if self.open_file(prev_path):
+                self._after_navigation()
+            else:
+                self.navigator.select(self.filepath)
 
     def sync_current_file(self, filepath: str) -> None:
         """A panel switched files on its own (e.g. a video playlist); follow it."""
@@ -700,6 +712,9 @@ class UniversalViewerDialog(QMainWindow):
 
     def closeEvent(self, event) -> None:
         """Clean up background workers and unsubscribe event listeners."""
+        if not self._confirm_leave_panel():
+            event.ignore()
+            return
         super().closeEvent(event)
         if not event.isAccepted():
             return
@@ -758,7 +773,7 @@ class UniversalViewerDialog(QMainWindow):
         if issubclass(native_cls, TextPanel):
             self._set_hex_mode(False)
             return
-        if isinstance(current, native_cls):
+        if isinstance(current, native_cls) or not self._confirm_leave_panel():
             return
         panel = self._mount_panel(native_cls(self), previous=current)
         self._load_into(panel)
@@ -767,7 +782,7 @@ class UniversalViewerDialog(QMainWindow):
         current = self.stack.currentWidget()
         if isinstance(current, TextPanel):
             current.toggle_hex_mode(hex_mode)
-        else:
+        elif self._confirm_leave_panel():
             text_panel = self._mount_panel(TextPanel(self), previous=current)
             text_panel.load(self.filepath, hex_mode=hex_mode)
             self._update_toolbar_for_panel(text_panel)

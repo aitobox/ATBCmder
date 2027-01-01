@@ -20,6 +20,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from shiboken6 import isValid
+
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import space
@@ -223,6 +225,11 @@ class SqliteTableModel(VirtualSpreadsheetModel):
         self._notify(row, col)
         return True
 
+    def restore_staged(self, edits: Sequence[StagedCellEdit]) -> None:
+        """Adopt edits staged on a previous model of the same table."""
+        for edit in edits:
+            self._staged[(edit.row_key, edit.col_name)] = edit
+
     def undo(self) -> bool:
         """Revert the last staging step."""
         if not self._undo:
@@ -359,6 +366,23 @@ def _clip(text: str, limit: int = 1000) -> str:
 class SqliteCellDelegate(QStyledItemDelegate):
     """Draws NULL pills, BLOB badges, foreign-key links, and unsaved-change marks."""
 
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+        self._open_editor: Optional[QLineEdit] = None
+
+    def commit_open_editor(self) -> None:
+        """Stage the text of an inline editor that is still open."""
+        editor = self._open_editor
+        self._open_editor = None
+        if editor is not None and isValid(editor):
+            self.commitData.emit(editor)
+            self.closeEditor.emit(editor, QStyledItemDelegate.EndEditHint.NoHint)
+
+    def destroyEditor(self, editor: QWidget, index: QModelIndex) -> None:
+        if editor is self._open_editor:
+            self._open_editor = None
+        super().destroyEditor(editor, index)
+
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         kind = index.data(CellKindRole)
         dirty = bool(index.data(DirtyRole))
@@ -427,6 +451,7 @@ class SqliteCellDelegate(QStyledItemDelegate):
         editor.setAccessibleName(tr("Cell value"))
         if index.data(CellKindRole) == "null":
             editor.setPlaceholderText("NULL")
+        self._open_editor = editor
         return editor
 
     def setEditorData(self, editor: QWidget, index: QModelIndex) -> None:

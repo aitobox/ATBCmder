@@ -3569,11 +3569,13 @@ class MainWindow(
             except RuntimeError:
                 pass
 
-        # Viewers have nothing to save; closing them runs each panel's cleanup().
+        # A viewer with unsaved database edits can cancel too; closing runs each panel's cleanup().
         for viewer in list(getattr(self, "_open_viewers", ())):
             if shiboken_is_valid(viewer):
                 try:
-                    viewer.close()
+                    if viewer.close() is False:
+                        event.ignore()
+                        return
                 except RuntimeError:
                     pass
 

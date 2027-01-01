@@ -558,8 +558,16 @@ class QuickViewContainer(QWidget):
             return None
         return apply_size_cap(panel_class(resolution.panel), resolution.panel, filepath)
 
+    @staticmethod
+    def _use_compact_layout(panel: QWidget) -> None:
+        """Panels that can edit in the standalone viewer only browse here."""
+        set_compact_mode = getattr(panel, "set_compact_mode", None)
+        if callable(set_compact_mode):
+            set_compact_mode(True)
+
     def _mount_panel(self, panel_cls: type) -> QWidget:
         panel = panel_cls(self)
+        self._use_compact_layout(panel)
         if isinstance(panel, MediaPanel):
             panel.audio_output.setMuted(True)
             panel.osd_controls.set_volume_display(100, muted=True)
@@ -575,6 +583,7 @@ class QuickViewContainer(QWidget):
         if panel_cls is None:
             return None
         panel = panel_cls(self)
+        self._use_compact_layout(panel)
         if isinstance(panel, MediaPanel):
             panel.audio_output.setMuted(True)
             panel.osd_controls.set_volume_display(100, muted=True)

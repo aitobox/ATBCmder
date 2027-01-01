@@ -93,6 +93,14 @@ class BaseViewerPanel(QWidget):
             f"{type(self).__name__} must implement load(filepath)"
         )
 
+    def confirm_close(self) -> bool:
+        """Resolve unsaved work before the host closes or replaces this content.
+
+        Return False to keep the panel and its file open.  A panel that saves or
+        discards on request must return True when asked again.
+        """
+        return True
+
     # ------------------------------------------------------------------
     # Theme subscription
     # ------------------------------------------------------------------

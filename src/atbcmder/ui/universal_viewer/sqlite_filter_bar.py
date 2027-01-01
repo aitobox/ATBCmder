@@ -206,6 +206,13 @@ class SqliteFilterBar(QWidget):
         self._rebuild_columns_menu()
         self.setEnabled(bool(self._columns))
 
+    def restore(self, conditions: Sequence[FilterCondition], raw_where: str = "") -> None:
+        """Adopt a known filter without asking the guard or emitting ``filters_changed``."""
+        self._conditions = list(conditions)
+        self._raw_where = raw_where
+        self.where_edit.setText(raw_where)
+        self._show_mode(MODE_WHERE if raw_where else MODE_VISUAL)
+
     def _show_mode(self, mode: str) -> None:
         self._mode = mode
         (self.btn_visual if mode == MODE_VISUAL else self.btn_where).setChecked(True)

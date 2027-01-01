@@ -1,4 +1,4 @@
-"""SQLite table and query result export helpers (CSV, JSON, and SQL INSERTs)."""
+"""SQLite table and query result export helpers (CSV, JSON, SQL INSERTs, and Markdown)."""
 from __future__ import annotations
 
 import base64
@@ -8,7 +8,8 @@ import math
 import sqlite3
 from typing import Any, Iterable, Iterator, Optional, Sequence
 
-from .sqlite_readonly import escape_like_pattern, open_read_only, quote_sqlite_identifier
+from .sqlite_query_builder import FilterCondition, RowLocator, SortSpec, build_select_sql, format_sql_literal
+from .sqlite_readonly import open_read_only, quote_sqlite_identifier
 
 
 def _csv_cell(value: Any) -> str:
@@ -27,24 +28,6 @@ def _json_cell(value: Any) -> Any:
     if isinstance(value, (bytes, bytearray, memoryview)):
         return base64.b64encode(bytes(value)).decode("ascii")
     return str(value)
-
-
-def format_sql_literal(value: Any) -> str:
-    """Format a Python/SQLite cell value as a valid SQLite SQL literal."""
-    if value is None:
-        return "NULL"
-    if isinstance(value, bool):
-        return "1" if value else "0"
-    if isinstance(value, int):
-        return str(value)
-    if isinstance(value, float):
-        if not math.isfinite(value):
-            return "NULL"
-        return repr(value)
-    if isinstance(value, (bytes, bytearray, memoryview)):
-        return f"X'{bytes(value).hex().upper()}'"
-    text = str(value).replace("'", "''")
-    return f"'{text}'"
 
 
 def export_to_csv(
@@ -103,6 +86,63 @@ def export_to_sql(
     return count
 
 
+def _markdown_cell(value: Any) -> str:
+    if value is None:
+        return "NULL"
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        return f"BLOB ({len(value)} B)"
+    text = str(value).replace("\\", "\\\\").replace("|", "\\|").replace("<", "&lt;")
+    return "<br>".join(text.splitlines())
+
+
+def export_to_markdown(
+    filepath: str,
+    headers: Sequence[str],
+    rows: Iterable[Sequence[Any]],
+) -> int:
+    """Write a GitHub-flavored Markdown table to *filepath*. Returns row count."""
+    count = 0
+    with open(filepath, "w", encoding="utf-8") as fh:
+        fh.write("| " + " | ".join(_markdown_cell(h) for h in headers) + " |\n")
+        fh.write("|" + " --- |" * len(headers) + "\n")
+        for row in rows:
+            fh.write("| " + " | ".join(_markdown_cell(v) for v in row) + " |\n")
+            count += 1
+    return count
+
+
+def export_rows(
+    fmt: str,
+    filepath: str,
+    table_name: str,
+    headers: Sequence[str],
+    rows: Iterable[Sequence[Any]],
+) -> int:
+    """Write *rows* in format ``csv``, ``json``, ``sql``, or ``md``. Returns row count."""
+    if fmt == "csv":
+        return export_to_csv(filepath, headers, rows)
+    if fmt == "json":
+        return export_to_json(filepath, headers, rows)
+    if fmt == "sql":
+        return export_to_sql(filepath, table_name, headers, rows)
+    if fmt == "md":
+        return export_to_markdown(filepath, headers, rows)
+    raise ValueError(f"Unsupported export format: {fmt}")
+
+
+def export_selected_rows(
+    fmt: str,
+    filepath: str,
+    table_name: str,
+    headers: Sequence[str],
+    rows: Sequence[Sequence[Any]],
+    selected: Iterable[int],
+) -> int:
+    """Export the rows at indexes *selected*, in table order and without duplicates."""
+    picked = (rows[i] for i in sorted(set(selected)) if 0 <= i < len(rows))
+    return export_rows(fmt, filepath, table_name, headers, picked)
+
+
 def build_table_select_sql(
     table_name: str,
     columns: Sequence[str] = (),
@@ -110,20 +150,26 @@ def build_table_select_sql(
     search_text: Optional[str] = None,
     sort_column: Optional[str] = None,
     sort_ascending: bool = True,
+    sorts: Sequence[SortSpec] = (),
+    conditions: Sequence[FilterCondition] = (),
+    raw_where: str = "",
+    locator: Optional[RowLocator] = None,
 ) -> tuple[str, list[Any]]:
-    """Build a parameterized read-only SELECT for *table_name* with optional LIKE & ORDER BY."""
-    quoted_table = quote_sqlite_identifier(table_name)
-    sql = f"SELECT * FROM {quoted_table}"
-    params: list[Any] = []
-    if search_text and columns:
-        pattern = escape_like_pattern(search_text)
-        clauses = [f"CAST({quote_sqlite_identifier(c)} AS TEXT) LIKE ? ESCAPE '\\'" for c in columns]
-        sql += " WHERE " + " OR ".join(clauses)
-        params.extend([pattern] * len(columns))
-    if sort_column:
-        direction = "ASC" if sort_ascending else "DESC"
-        sql += f" ORDER BY {quote_sqlite_identifier(sort_column)} {direction}"
-    return sql, params
+    """Parameterized read-only SELECT with quick find over *columns*, filters, and ORDER BY.
+
+    ``sort_column`` is the single-column shorthand for *sorts*.
+    """
+    if sort_column and not sorts:
+        sorts = (SortSpec(sort_column, sort_ascending),)
+    return build_select_sql(
+        table_name,
+        locator=locator,
+        conditions=conditions,
+        raw_where=raw_where,
+        sorts=sorts,
+        search_text=search_text,
+        search_columns=columns,
+    )
 
 
 def stream_table_rows(
@@ -134,6 +180,9 @@ def stream_table_rows(
     search_text: Optional[str] = None,
     sort_column: Optional[str] = None,
     sort_ascending: bool = True,
+    sorts: Sequence[SortSpec] = (),
+    conditions: Sequence[FilterCondition] = (),
+    raw_where: str = "",
 ) -> tuple[list[str], Iterator[tuple[Any, ...]]]:
     """Open a read-only connection and stream raw rows for full-table export."""
     opened = open_read_only(db_path)
@@ -151,6 +200,9 @@ def stream_table_rows(
             search_text=search_text,
             sort_column=sort_column,
             sort_ascending=sort_ascending,
+            sorts=sorts,
+            conditions=conditions,
+            raw_where=raw_where,
         )
         cur.execute(sql, params)
         headers = [d[0] for d in cur.description] if cur.description else []

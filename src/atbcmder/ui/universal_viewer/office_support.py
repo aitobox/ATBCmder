@@ -5,21 +5,25 @@ import re
 from collections.abc import Callable
 from typing import cast
 
-from PySide6.QtCore import QObject, QPoint, Qt
+from PySide6.QtCore import QObject, QPoint, Qt, Signal
 from PySide6.QtWidgets import (
     QAbstractSpinBox,
     QApplication,
     QComboBox,
     QDialog,
+    QLabel,
     QLineEdit,
     QMenu,
     QPlainTextEdit,
+    QPushButton,
     QTextEdit,
+    QVBoxLayout,
     QWidget,
 )
 
-from atbcmder.core.i18n import safe_tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.office_bridge import OfficeEmbedProtocol
+from atbcmder.core.theme_metrics import insets, space
 
 from .pdf_password_dialog import PdfPasswordDialog
 
@@ -51,6 +55,39 @@ class PasswordPrompt:
             return dialog.get_password() if dialog.exec() == QDialog.DialogCode.Accepted else None
         finally:
             dialog.deleteLater()
+
+
+class DocumentPlaceholder(QWidget):
+    """Explains why no document is shown, with a button to try again or to unlock it."""
+
+    retry_requested = Signal()
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.locked = False
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(*insets("window"))
+        layout.setSpacing(space("lg"))
+        self.message_label = QLabel(self)
+        self.message_label.setTextFormat(Qt.TextFormat.PlainText)
+        self.message_label.setWordWrap(True)
+        self.message_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.retry_button = QPushButton(self)
+        self.retry_button.clicked.connect(self.retry_requested)
+        layout.addStretch(1)
+        layout.addWidget(self.message_label)
+        layout.addWidget(self.retry_button, 0, Qt.AlignmentFlag.AlignCenter)
+        layout.addStretch(1)
+        self.retranslate_ui()
+
+    def explain(self, message: str, *, locked: bool = False, can_retry: bool = True) -> None:
+        self.locked = locked
+        self.message_label.setText(message)
+        self.retry_button.setVisible(can_retry)
+        self.retranslate_ui()
+
+    def retranslate_ui(self) -> None:
+        self.retry_button.setText(tr("Unlock…") if self.locked else tr("Retry"))
 
 
 def focused_text_field(embed: QWidget) -> QLineEdit | QTextEdit | QPlainTextEdit | None:

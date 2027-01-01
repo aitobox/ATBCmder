@@ -313,13 +313,14 @@ class UniversalViewerDialog(QMainWindow):
         return not is_temp and is_builtin_editable(self.filepath)
 
     def edit_current_file(self) -> None:
-        """Open the viewed file in the image or text editor (F4)."""
+        """Open the viewed file in the image, Office or text editor (F4)."""
         if not self._can_edit_current_file():
             return
         owner = self.parent()
         if owner is not None and hasattr(owner, "_open_editor"):
             owner._open_editor(self.filepath)
             return
+        from atbcmder.core import office_bridge
         from atbcmder.core.file_type_registry import EditorKind, resolve_editor_kind
         if resolve_editor_kind(self.filepath) is EditorKind.IMAGE:
             from ..image_editor import ImageEditorDialog
@@ -328,6 +329,11 @@ class UniversalViewerDialog(QMainWindow):
             # submit its reclaim hint here (exactly once, on accepted close).
             image_editor.closed.connect(_request_editor_reclaim, Qt.ConnectionType.SingleShotConnection)
             editor: QWidget = image_editor
+        elif office_bridge.can_edit(self.filepath):
+            from ..office_editor import OfficeEditorDialog
+            office_editor = OfficeEditorDialog(self.filepath, owner)
+            office_editor.closed.connect(_request_editor_reclaim, Qt.ConnectionType.SingleShotConnection)
+            editor = office_editor
         else:
             from ..editor import EditorWindow
             text_editor = EditorWindow(self.filepath, owner)

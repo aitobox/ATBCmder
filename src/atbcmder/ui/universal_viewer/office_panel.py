@@ -3,17 +3,17 @@ from __future__ import annotations
 
 from typing import cast
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QTimer
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QPushButton, QStackedWidget, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QStackedWidget, QVBoxLayout, QWidget
 
 from atbcmder.core import office_bridge
 from atbcmder.core.i18n import tr
 from atbcmder.core.office_bridge import OfficeEmbedProtocol
-from atbcmder.core.theme_metrics import insets, space
+from atbcmder.core.theme_metrics import insets
 
 from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .office_support import HostContextMenu, PasswordPrompt, copy_from, localized_place
+from .office_support import DocumentPlaceholder, HostContextMenu, PasswordPrompt, copy_from, localized_place
 from .search_bar import ViewerSearchBar
 
 
@@ -38,7 +38,6 @@ class OfficeViewerPanel(BaseViewerPanel):
         self.filepath = ""
         self.embed: OfficeEmbedProtocol | None = None
         self._prompt = PasswordPrompt(self)
-        self._locked = False
         self._too_large = False
         self._place = ""
         self._zoom = 1.0
@@ -59,7 +58,8 @@ class OfficeViewerPanel(BaseViewerPanel):
         layout.addLayout(self.notice_slot)
 
         self.stack = QStackedWidget(self)
-        self.placeholder = self._build_placeholder()
+        self.placeholder = DocumentPlaceholder(self)
+        self.placeholder.retry_requested.connect(self._retry)
         self.stack.addWidget(self.placeholder)
         layout.addWidget(self.stack, 1)
 
@@ -89,23 +89,6 @@ class OfficeViewerPanel(BaseViewerPanel):
         self._refresh_icons()
         self.retranslate_ui()
 
-    def _build_placeholder(self) -> QWidget:
-        page = QWidget(self)
-        layout = QVBoxLayout(page)
-        layout.setContentsMargins(*insets("window"))
-        layout.setSpacing(space("lg"))
-        self.message_label = QLabel(page)
-        self.message_label.setTextFormat(Qt.TextFormat.PlainText)
-        self.message_label.setWordWrap(True)
-        self.message_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.retry_button = QPushButton(page)
-        self.retry_button.clicked.connect(self._retry)
-        layout.addStretch(1)
-        layout.addWidget(self.message_label)
-        layout.addWidget(self.retry_button, 0, Qt.AlignmentFlag.AlignCenter)
-        layout.addStretch(1)
-        return page
-
     # ------------------------------------------------------------------
     # Loading
     # ------------------------------------------------------------------
@@ -115,7 +98,6 @@ class OfficeViewerPanel(BaseViewerPanel):
         self._release_embed()
         self.filepath = filepath
         self._is_loaded = False
-        self._locked = False
         self._place = ""
         self._zoom = 1.0
         self._too_large = office_bridge.exceeds_render_limit(filepath)
@@ -150,19 +132,15 @@ class OfficeViewerPanel(BaseViewerPanel):
 
     def _on_document_loaded(self, _info: dict) -> None:
         self._is_loaded = True
-        self._locked = False
         self.stack.setCurrentWidget(cast(QWidget, self.embed))
         if self.embed is not None and self._chosen_zoom is not None:
             self.embed.set_zoom(self._chosen_zoom)
 
     def _on_load_failed(self, message: str) -> None:
-        self._locked = self._prompt.asked
-        self._show_message(message)
+        self._show_message(message, locked=self._prompt.asked)
 
-    def _show_message(self, message: str) -> None:
-        self.message_label.setText(message)
-        self.retry_button.setHidden(self._too_large)
-        self._update_retry_text()
+    def _show_message(self, message: str, *, locked: bool = False) -> None:
+        self.placeholder.explain(message, locked=locked, can_retry=not self._too_large)
         self.stack.setCurrentWidget(self.placeholder)
 
     def _release_embed(self) -> None:
@@ -264,8 +242,8 @@ class OfficeViewerPanel(BaseViewerPanel):
     def focus_content(self) -> None:
         if self.embed is not None and self._is_loaded:
             cast(QWidget, self.embed).setFocus()
-        elif not self.retry_button.isHidden():
-            self.retry_button.setFocus()
+        elif not self.placeholder.retry_button.isHidden():
+            self.placeholder.retry_button.setFocus()
 
     def _refresh_icons(self, *_args: object) -> None:
         from ..utils import lucide_icon
@@ -274,16 +252,13 @@ class OfficeViewerPanel(BaseViewerPanel):
             if icon is not None:
                 action.setIcon(icon)
 
-    def _update_retry_text(self) -> None:
-        self.retry_button.setText(tr("Unlock…") if self._locked else tr("Retry"))
-
     def retranslate_ui(self) -> None:
         self._zoom_out_action.setText(tr("Zoom Out"))
         self._zoom_in_action.setText(tr("Zoom In"))
         self._zoom_reset_action.setToolTip(tr("Actual Size"))
         if self._too_large:
-            self.message_label.setText(tr("This file is too large to preview."))
-        self._update_retry_text()
+            self.placeholder.message_label.setText(tr("This file is too large to preview."))
+        self.placeholder.retranslate_ui()
         self.search_bar.retranslate_ui()
         self._update_status()
 

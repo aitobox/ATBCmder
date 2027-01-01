@@ -115,7 +115,7 @@ def test_oversized_files_use_the_older_panel(files, panel, monkeypatch) -> None:
     assert panel_class_for_file(files["xlsx"]) is SpreadsheetPanel
     panel.load(files["xlsx"])
     assert panel.embed is None and not panel.is_loaded
-    assert panel.stack.currentWidget() is panel.placeholder and panel.retry_button.isHidden()
+    assert panel.stack.currentWidget() is panel.placeholder and panel.placeholder.retry_button.isHidden()
 
 
 # --- the panel --------------------------------------------------------------------
@@ -197,8 +197,8 @@ def test_damaged_file_is_explained(tmp_path: Path, panel) -> None:
     path = tmp_path / "bad.docx"
     path.write_bytes(b"PK\x03\x04 not a zip")
     panel.load(str(path))
-    assert not panel.is_loaded and panel.message_label.text()
-    assert not panel.retry_button.isHidden() and not panel._locked
+    assert not panel.is_loaded and panel.placeholder.message_label.text()
+    assert not panel.placeholder.retry_button.isHidden() and not panel.placeholder.locked
 
 
 def test_wrong_password_is_asked_again(protected, panel) -> None:
@@ -210,10 +210,10 @@ def test_wrong_password_is_asked_again(protected, panel) -> None:
 def test_cancelled_password_leaves_an_unlock_button(protected, panel) -> None:
     with _answers(None):
         panel.load(protected)
-    assert not panel.is_loaded and panel._locked
+    assert not panel.is_loaded and panel.placeholder.locked
     assert panel.stack.currentWidget() is panel.placeholder
     with _answers("right"):
-        panel.retry_button.click()
+        panel.placeholder.retry_button.click()
     assert panel.is_loaded and panel.stack.currentWidget() is panel.embed
 
 
@@ -231,10 +231,11 @@ def test_retranslate_and_application_look(files, panel) -> None:
     app = QApplication.instance()
     before = (app.styleSheet(), app.palette())
     panel.load(files["docx"])
-    with patch("atbcmder.ui.universal_viewer.office_panel.tr", side_effect=lambda s: f"<{s}>"):
+    with patch("atbcmder.ui.universal_viewer.office_panel.tr", side_effect=lambda s: f"<{s}>"), \
+            patch("atbcmder.ui.universal_viewer.office_support.tr", side_effect=lambda s: f"<{s}>"):
         panel.retranslate_ui()
     assert panel.get_toolbar_actions()[0].text() == "<Zoom Out>"
-    assert panel.retry_button.text() == "<Retry>"
+    assert panel.placeholder.retry_button.text() == "<Retry>"
     assert (app.styleSheet(), app.palette()) == before
 
 

@@ -52,6 +52,12 @@ def docx_file(tmp_path: Path) -> Path:
     return path
 
 
+def test_empty_files_are_left_to_other_applications(tmp_path: Path) -> None:
+    path = tmp_path / "new.docx"
+    path.touch()
+    assert not office_bridge.can_view(path) and not office_bridge.can_edit(path)
+
+
 # --- engine missing -----------------------------------------------------------
 
 def test_missing_engine_degrades_and_is_tried_once(missing_engine, docx_file: Path) -> None:

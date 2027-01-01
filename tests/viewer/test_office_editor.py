@@ -204,6 +204,22 @@ def test_read_only_file_is_not_replaced(open_editor, docx_file) -> None:
     assert Path(docx_file).read_bytes() == before
 
 
+def test_changes_made_by_another_program_are_not_overwritten_silently(open_editor, docx_file) -> None:
+    editor = open_editor(docx_file)
+    _type(editor)
+    Path(docx_file).write_bytes(b"saved by ATBOffice")
+    with patch(f"{BOX}.question", return_value=Button.No) as ask:
+        assert not editor.save()
+    ask.assert_called_once()
+    assert Path(docx_file).read_bytes() == b"saved by ATBOffice" and editor.is_dirty()
+    with patch(f"{BOX}.question", return_value=Button.Yes):
+        assert editor.save()
+    with patch(f"{BOX}.question") as ask:
+        _type(editor)
+        assert editor.save()
+    ask.assert_not_called()
+
+
 def test_saving_a_protected_document_unprotected_is_confirmed(open_editor, docx_file, tmp_path) -> None:
     editor = open_editor(docx_file)
     editor._prompt.asked = True

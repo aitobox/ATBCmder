@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+from shiboken6 import isValid
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.office_bridge import OfficeEmbedProtocol
@@ -132,7 +133,8 @@ class HostContextMenu(QObject):
             widget.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)  # the parent gets the event
 
     def _on_focus_changed(self, _old: QWidget | None, new: QWidget | None) -> None:
-        if new is not None and self._embed.isAncestorOf(new):
+        # Focus also moves while the document view is being destroyed.
+        if new is not None and isValid(self._embed) and isValid(new) and self._embed.isAncestorOf(new):
             self._hand_over(new)
 
     def _show(self, pos: QPoint) -> None:

@@ -65,6 +65,7 @@ class OfficeEditorDialog(QMainWindow):
         self._display_name = ""  # of a remote file edited through a temporary copy
         self._loaded = False
         self._force_unsaved = False
+        self._disk_state: tuple[int, int] | None = None  # of the file as last read or written
         self._released = False
         self._clamped_on_show = False
         self._place = ""
@@ -224,6 +225,7 @@ class OfficeEditorDialog(QMainWindow):
 
     def _on_document_loaded(self, _info: dict) -> None:
         self._loaded = True
+        self._disk_state = self._read_disk_state()
         widget = cast(QWidget, self.embed)
         self.stack.setCurrentWidget(widget)
         widget.setFocus()
@@ -320,7 +322,20 @@ class OfficeEditorDialog(QMainWindow):
             return False
         if not self._caps.can_write:
             return self.save_as()
+        on_disk = self._read_disk_state()
+        if on_disk is not None and on_disk != self._disk_state:  # e.g. saved in ATBOffice meanwhile
+            question = safe_tr("'%s' already exists. Overwrite it?", self._name())
+            if not self._confirm(f"{tr('This file has been modified on disk by another program.')}\n\n{question}"):
+                return False
         return self._write(None)
+
+    def _read_disk_state(self) -> tuple[int, int] | None:
+        """Modification time and size of the file, ``None`` when it is gone."""
+        try:
+            info = os.stat(self.filepath)
+        except OSError:
+            return None
+        return info.st_mtime_ns, info.st_size
 
     def save_as(self) -> bool:
         """Ask for a name and save there; the window then edits that file."""
@@ -364,7 +379,7 @@ class OfficeEditorDialog(QMainWindow):
 
     def _confirm(self, question: str) -> bool:
         yes, no = QMessageBox.StandardButton.Yes, QMessageBox.StandardButton.No
-        return QMessageBox.question(self, tr("Save As"), question, yes | no, no) == yes
+        return QMessageBox.question(self, tr("Office Editor"), question, yes | no, no) == yes
 
     def _write(self, target: str | None) -> bool:
         assert self.embed is not None
@@ -388,6 +403,7 @@ class OfficeEditorDialog(QMainWindow):
         if target is not None and not self._same_file(saved_path, self.filepath):
             self._display_name = ""
         self.filepath = saved_path
+        self._disk_state = self._read_disk_state()
         self._caps = office_bridge.probe_office_file(saved_path)
         self._sync_actions()
         self.file_saved.emit(saved_path)  # a failed upload marks the document unsaved again

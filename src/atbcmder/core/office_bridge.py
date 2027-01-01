@@ -200,20 +200,30 @@ def _office_panel(path: str | Path) -> PanelId | None:
     return panel if panel in MAX_OFFICE_RENDER_SIZE else None
 
 
+def _size(path: str | Path) -> int:
+    try:
+        return os.path.getsize(path)
+    except OSError:
+        return 0
+
+
 def exceeds_render_limit(path: str | Path) -> bool:
     """Whether *path* is too large to lay out on the GUI thread."""
     panel = _office_panel(path)
-    if panel is None:
-        return False
-    try:
-        return os.path.getsize(path) > MAX_OFFICE_RENDER_SIZE[panel]
-    except OSError:
-        return False  # missing or unreadable: opening it reports the reason
+    return panel is not None and _size(path) > MAX_OFFICE_RENDER_SIZE[panel]
 
 
 def can_view(path: str | Path) -> bool:
-    """Whether F3 shows *path* with the embedded engine."""
-    return _office_panel(path) is not None and not exceeds_render_limit(path) and probe_office_file(path).can_read
+    """Whether F3 shows *path* with the embedded engine.
+
+    The engine cannot open an empty file, such as one just created with Shift+F4.
+    """
+    panel = _office_panel(path)
+    return (
+        panel is not None
+        and 0 < _size(path) <= MAX_OFFICE_RENDER_SIZE[panel]
+        and probe_office_file(path).can_read
+    )
 
 
 def can_edit(path: str | Path) -> bool:

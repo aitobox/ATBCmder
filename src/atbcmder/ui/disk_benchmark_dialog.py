@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-from PySide6.QtCore import QThread, Signal
+from PySide6.QtCore import QSize, QThread, Signal
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -39,6 +39,7 @@ from .theme_binding import bind_style
 _SIZES_MB = (64, 256, 1024)
 _BLOCKS_KB = (64, 1024)
 _STOP_WAIT_MS = 3000
+_DEFAULT_WIDTH = 560
 
 
 class BenchmarkThread(QThread):
@@ -74,6 +75,36 @@ def _size_label(size_mb: int) -> str:
     return f"{size_mb // 1024} GB" if size_mb >= 1024 else f"{size_mb} MB"
 
 
+class _ResultTable(QTableWidget):
+    """A short table that is never laid out smaller than its header and all of its rows."""
+
+    _fitting = False
+
+    def updateGeometries(self) -> None:
+        """Qt calls this whenever the header, rows, font or style change the table's metrics."""
+        super().updateGeometries()
+        if self._fitting:
+            return
+        self._fitting = True
+        try:
+            self._fit_height()
+        finally:
+            self._fitting = False
+
+    def _fit_height(self) -> None:
+        rows = self.verticalHeader()
+        for row in range(self.rowCount()):
+            self.setRowHeight(row, max(rows.defaultSectionSize(), self.sizeHintForRow(row)))
+        height = self.horizontalHeader().sizeHint().height() + rows.length() + 2 * self.frameWidth()
+        if self.horizontalScrollBar().maximum() > 0:
+            height += self.horizontalScrollBar().sizeHint().height()
+        if height != self.minimumHeight():
+            self.setMinimumHeight(height)
+
+    def sizeHint(self) -> QSize:
+        return QSize(super().sizeHint().width(), self.minimumHeight())
+
+
 class DiskBenchmarkDialog(QDialog):
     """Choose a folder and test size, run the four tests, show speed, IOPS and latency."""
 
@@ -82,7 +113,6 @@ class DiskBenchmarkDialog(QDialog):
         self._thread: Optional[BenchmarkThread] = None
         self._stage_index = 0
         self._error = ""
-        self.resize(560, 380)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(*insets("window"))
@@ -124,7 +154,7 @@ class DiskBenchmarkDialog(QDialog):
         form.addRow(self._block_label, self.block_combo)
         layout.addWidget(config_card)
 
-        self.table = QTableWidget(len(TEST_TYPES), 4, self)
+        self.table = _ResultTable(len(TEST_TYPES), 4, self)
         self.table.setAlternatingRowColors(True)
         self.table.setShowGrid(False)
         self.table.verticalHeader().hide()
@@ -151,6 +181,7 @@ class DiskBenchmarkDialog(QDialog):
         layout.addWidget(self.button_box)
 
         self.retranslate_ui()
+        self.resize(_DEFAULT_WIDTH, self.sizeHint().height())
 
     # --- i18n ---------------------------------------------------------------
 
@@ -179,6 +210,13 @@ class DiskBenchmarkDialog(QDialog):
             widget.setEnabled(not running)
         self.start_btn.setText(tr("Stop") if running else tr("Start"))
 
+    def _set_status(self, text: str) -> None:
+        """Show ``text``, growing the dialog when it wraps onto more lines than fit."""
+        self.status_label.setText(text)
+        needed = self.layout().totalHeightForWidth(self.width())
+        if needed > self.height():
+            self.resize(self.width(), needed)
+
     def _on_browse(self) -> None:
         folder = QFileDialog.getExistingDirectory(self, tr("Select Directory"), self.folder_edit.text())
         if folder:
@@ -197,14 +235,14 @@ class DiskBenchmarkDialog(QDialog):
         size_mb = int(self.size_combo.currentData())
         problem = check_target(folder, size_mb)
         if problem == "missing":
-            self.status_label.setText(tr("Choose an existing local folder to test."))
+            self._set_status(tr("Choose an existing local folder to test."))
             return False
         if problem == "read_only":
-            self.status_label.setText(tr("This folder is read-only. Choose a folder you can write to."))
+            self._set_status(tr("This folder is read-only. Choose a folder you can write to."))
             return False
         if problem == "no_space":
-            self.status_label.setText(safe_tr("Not enough free space: the test needs about %s.",
-                                              _size_label(size_mb)))
+            self._set_status(safe_tr("Not enough free space: the test needs about %s.",
+                                     _size_label(size_mb)))
             return False
 
         for row in range(self.table.rowCount()):
@@ -228,7 +266,7 @@ class DiskBenchmarkDialog(QDialog):
 
     def _on_stage(self, test_type: str) -> None:
         self._stage_index = TEST_TYPES.index(test_type) if test_type in TEST_TYPES else 0
-        self.status_label.setText(safe_tr("Testing: %s", _test_names().get(test_type, test_type)))
+        self._set_status(safe_tr("Testing: %s", _test_names().get(test_type, test_type)))
         self._on_progress(0)
 
     def _on_progress(self, percent: int) -> None:
@@ -260,12 +298,12 @@ class DiskBenchmarkDialog(QDialog):
         self.start_btn.setEnabled(True)
         self._set_running(False)
         if cancelled:
-            self.status_label.setText(tr("Benchmark stopped. The test file was removed."))
+            self._set_status(tr("Benchmark stopped. The test file was removed."))
         elif self._error:
-            self.status_label.setText(safe_tr("Benchmark failed: %s", self._error))
+            self._set_status(safe_tr("Benchmark failed: %s", self._error))
         else:
             self.progress.setValue(100)
-            self.status_label.setText(tr("Benchmark finished."))
+            self._set_status(tr("Benchmark finished."))
 
     # --- closing ------------------------------------------------------------
 

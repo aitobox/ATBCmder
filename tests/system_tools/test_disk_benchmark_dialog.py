@@ -72,6 +72,52 @@ def test_dialog_refuses_when_space_is_short(qtbot, tmp_path: Path) -> None:
     assert "256 MB" in dlg.status_label.text()
 
 
+def _assert_every_row_is_visible(dlg: DiskBenchmarkDialog) -> None:
+    table = dlg.table
+    assert table.rowCount() == len(TEST_TYPES)
+    last = len(TEST_TYPES) - 1
+    assert table.rowViewportPosition(last) + table.rowHeight(last) <= table.viewport().height()
+    assert table.verticalScrollBar().maximum() == 0
+    assert table.horizontalHeader().height() >= table.horizontalHeader().sizeHint().height()
+
+
+def test_every_result_row_is_visible_at_the_default_and_smallest_size(qtbot) -> None:
+    dlg = DiskBenchmarkDialog()
+    qtbot.addWidget(dlg)
+    dlg.show()
+    qtbot.waitExposed(dlg)
+    _assert_every_row_is_visible(dlg)
+    dlg.resize(dlg.width(), 1)
+    qtbot.wait(10)
+    _assert_every_row_is_visible(dlg)
+
+
+@pytest.mark.parametrize("change_after_show", [False, True])
+def test_every_result_row_stays_visible_with_a_larger_table_font(qtbot, change_after_show: bool) -> None:
+    dlg = DiskBenchmarkDialog()
+    qtbot.addWidget(dlg)
+    if change_after_show:
+        dlg.show()
+    dlg.setStyleSheet("QTableWidget, QHeaderView::section { font-size: 30pt; }")
+    dlg.show()
+    qtbot.waitUntil(lambda: dlg.table.fontInfo().pointSize() >= 25, timeout=2000)
+    qtbot.wait(10)
+    _assert_every_row_is_visible(dlg)
+    assert dlg.table.rowHeight(0) >= dlg.table.fontMetrics().height()
+
+
+def test_a_long_status_message_does_not_squeeze_the_table(qtbot) -> None:
+    dlg = DiskBenchmarkDialog()
+    qtbot.addWidget(dlg)
+    dlg.show()
+    dlg._on_failed("a long error message " * 20)
+    dlg._on_finished()
+    qtbot.wait(10)
+    _assert_every_row_is_visible(dlg)
+    label = dlg.status_label
+    assert label.height() >= label.heightForWidth(label.width())
+
+
 def test_dialog_runs_all_tests_and_fills_the_table(qtbot, tmp_path: Path) -> None:
     dlg = DiskBenchmarkDialog(folder=str(tmp_path))
     qtbot.addWidget(dlg)

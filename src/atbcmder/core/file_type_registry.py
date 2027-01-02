@@ -132,7 +132,7 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
         ".docx", ".docm", ".dotx", ".dotm", ".doc", ".rtf", ".odt", ".pages",
     }),
     PanelId.SPREADSHEET: frozenset({
-        ".csv", ".tsv", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".xlt", ".ods", ".numbers",
+        ".csv", ".tsv", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xlsb", ".xls", ".xlt", ".ods", ".numbers",
     }),
     PanelId.PRESENTATION: frozenset({
         ".pptx", ".pptm", ".ppsx", ".ppsm", ".potx", ".potm", ".ppt", ".odp", ".key",

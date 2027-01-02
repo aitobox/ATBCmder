@@ -12,7 +12,7 @@ from typing import Any, Iterable, Optional, Sequence
 
 from PySide6.QtCore import QObject, QRunnable, Signal
 
-from .office_odf import OdsSheetData, parse_ods_workbook
+from .workbook_reader import WorkbookReader, open_workbook
 
 _log = logging.getLogger(__name__)
 _NUM_CLEAN_RE = re.compile(r"[\s,$€£¥%]")
@@ -215,41 +215,23 @@ def export_rows_markdown(rows: Sequence[Sequence[str]], dest_path: str) -> None:
 # Async workbook loader runnable
 # ---------------------------------------------------------------------------
 
-@dataclass
-class WorkbookLoadPayload:
-    """Background workbook open result passed back to the GUI thread."""
-
-    kind: str  # "xlsx" | "xls" | "ods"
-    wb: Any = None
-    formula_wb: Any = None
-    xls_book: Any = None
-    ods_sheets: Optional[list[OdsSheetData]] = None
-
-
-def close_workbook_payload(payload: Optional[WorkbookLoadPayload]) -> None:
-    """Safely release file handles owned by an unused/stale :class:`WorkbookLoadPayload`."""
-    if payload is None:
+def close_reader(reader: Optional[WorkbookReader]) -> None:
+    """Release *reader*; failures only matter to the log."""
+    if reader is None:
         return
-    for wb in (payload.wb, payload.formula_wb):
-        if wb is not None:
-            try:
-                wb.close()
-            except Exception as exc:  # best-effort teardown of stale openpyxl workbook handle
-                _log.debug("Failed to close stale workbook handle: %s", exc)
-    if payload.xls_book is not None:
-        try:
-            payload.xls_book.release_resources()
-        except Exception as exc:  # best-effort teardown of stale xlrd workbook handle
-            _log.debug("Failed to release stale XLS workbook handle: %s", exc)
+    try:
+        reader.close()
+    except Exception as exc:  # best-effort teardown; the stream may already be closed
+        _log.debug("Failed to close workbook: %s", exc)
 
 
 class WorkbookLoadSignals(QObject):
-    #: (generation, filepath, WorkbookLoadPayload_or_None, error_or_None)
+    #: (generation, filepath, WorkbookReader_or_None, error_or_None)
     finished = Signal(int, str, object, object)
 
 
 class WorkbookLoadRunnable(QRunnable):
-    """Open an XLSX/XLSM/XLS/ODS workbook on a background thread pool worker."""
+    """Open a workbook and parse its first sheet on a thread pool worker."""
 
     def __init__(
         self,
@@ -273,36 +255,21 @@ class WorkbookLoadRunnable(QRunnable):
     def run(self) -> None:
         if self._is_cancelled():
             return
-        payload: Optional[WorkbookLoadPayload] = None
+        reader: Optional[WorkbookReader] = None
         try:
-            if self._ext in (".xlsx", ".xlsm", ".xltx", ".xltm"):
-                import openpyxl
-                wb = openpyxl.load_workbook(self._filepath, read_only=True, data_only=True)
-                formula_wb = None
-                try:
-                    formula_wb = openpyxl.load_workbook(self._filepath, read_only=True, data_only=False)
-                except Exception:
-                    formula_wb = None
-                payload = WorkbookLoadPayload(kind="xlsx", wb=wb, formula_wb=formula_wb)
-            elif self._ext in (".xls", ".xlt"):
-                import xlrd
-                book = xlrd.open_workbook(self._filepath)
-                payload = WorkbookLoadPayload(kind="xls", xls_book=book)
-            elif self._ext == ".ods":
-                sheets = parse_ods_workbook(self._filepath)
-                payload = WorkbookLoadPayload(kind="ods", ods_sheets=sheets)
-            else:
-                if not self._is_cancelled():
-                    self.signals.finished.emit(self._generation, self._filepath, None, f"Unsupported workbook: {self._ext}")
-                return
+            reader = open_workbook(self._filepath, self._ext)
             if self._is_cancelled():
-                close_workbook_payload(payload)
+                close_reader(reader)
                 return
-            try:
-                self.signals.finished.emit(self._generation, self._filepath, payload, None)
-            except RuntimeError:
-                close_workbook_payload(payload)
+            self.signals.finished.emit(self._generation, self._filepath, reader, None)
         except Exception as exc:
-            close_workbook_payload(payload)
-            if not self._is_cancelled():
-                self.signals.finished.emit(self._generation, self._filepath, None, exc)
+            close_reader(reader)
+            self._report(exc)
+
+    def _report(self, error: Exception) -> None:
+        if self._is_cancelled():
+            return
+        try:
+            self.signals.finished.emit(self._generation, self._filepath, None, error)
+        except RuntimeError:  # the panel was deleted meanwhile
+            _log.debug("Workbook load finished after its panel was deleted")

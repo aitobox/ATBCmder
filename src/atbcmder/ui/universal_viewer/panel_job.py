@@ -65,15 +65,19 @@ class _Job(QRunnable):
         if self.context.cancelled():
             return
         try:
-            result = self._work(self.context)
+            self._deliver(self.signals.done, self._work(self.context))
         except JobCancelled:
             return
         except Exception as exc:  # handed to the panel, which must not wait forever
-            if not self.context.cancelled():
-                self.signals.failed.emit(self._generation, exc)
+            self._deliver(self.signals.failed, exc)
+
+    def _deliver(self, signal: Any, value: object) -> None:
+        if self.context.cancelled():
             return
-        if not self.context.cancelled():
-            self.signals.done.emit(self._generation, result)
+        try:
+            signal.emit(self._generation, value)
+        except RuntimeError:  # Qt deleted the signals while the application was closing
+            _log.debug("Dropped the result of a viewer job: its receiver is gone")
 
 
 class PanelJobSlot(QObject):

@@ -6481,9 +6481,9 @@ msgstr "左側:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "左側：%d 行  |  右側：%d 行  |  %d 處差異"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please convert to XLSX."
-msgstr "舊版 Excel (XLS) 預覽需要“xlrd”庫。請轉換為 XLSX。"
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please convert to XLSX."
+#~ msgstr "舊版 Excel (XLS) 預覽需要“xlrd”庫。請轉換為 XLSX。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -19322,3 +19322,7 @@ msgstr "解除鎖定…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "不支援的舊版二進位檔案格式。"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

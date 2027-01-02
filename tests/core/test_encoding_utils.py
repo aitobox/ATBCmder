@@ -125,3 +125,32 @@ def test_resolve_codec_and_display_names() -> None:
     assert format_display_encoding("gb18030") == "GB18030"
     assert format_display_encoding("cp932") == "Shift-JIS"
     assert format_display_encoding("cp1252") == "Windows-1252"
+
+
+def test_detect_utf16_without_bom() -> None:
+    text = "Name,Value\r\nalpha,1\r\nбета,2\r\n"
+    assert detect_text_encoding(text.encode("utf-16-le")) == ("utf-16-le", "UTF-16 LE")
+    assert detect_text_encoding(text.encode("utf-16-be")) == ("utf-16-be", "UTF-16 BE")
+    # Binary data with zero bytes is not text.
+    assert detect_text_encoding(bytes(range(16)) * 8 + b"\0\1" * 40)[0] == "utf-8"
+
+
+@pytest.mark.parametrize("encoding, text, expected", [
+    ("gbk", "编码检测样例：第一行之后才出现中文。\n", "gb18030"),
+    ("cp932", "ログの後に日本語のテキストが出ます。\n", "cp932"),
+    ("cp1251", "Русский текст появляется далеко от начала файла.\n", "cp1251"),
+])
+def test_detector_looks_at_the_first_non_ascii_text(encoding: str, text: str, expected: str) -> None:
+    raw = b"plain ascii log line\n" * 2500 + text.encode(encoding) * 50
+    assert detect_text_encoding(raw)[0] == expected
+
+
+def test_detector_input_is_bounded(monkeypatch: pytest.MonkeyPatch) -> None:
+    from atbcmder.utils import encoding_utils
+
+    sizes: list[int] = []
+    original = encoding_utils._detector_candidates
+    monkeypatch.setattr(
+        encoding_utils, "_detector_candidates", lambda s: sizes.append(len(s)) or original(s))
+    assert detect_text_encoding("很长的中文文本内容。\n".encode("gbk") * 100_000)[0] == "gb18030"
+    assert sizes == [encoding_utils.DETECT_BYTES]

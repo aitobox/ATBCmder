@@ -37,6 +37,11 @@ dependencies = [
     "pypinyin>=0.49.0",
     "keyring>=24.0.0",
     "Markdown>=3.5.0",
+    # Fast viewer parsers; each one is imported on first use and has a fallback.
+    "markdown-it-py>=3.0.0",
+    "mdit-py-plugins>=0.4.0",
+    "python-calamine>=0.12.0",
+    "msgspec>=0.20.0",
     "Pygments>=2.17.0",
     "mutagen>=1.47.0",
     "PyYAML>=6.0",

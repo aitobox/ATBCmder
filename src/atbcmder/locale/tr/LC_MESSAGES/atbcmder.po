@@ -6870,12 +6870,12 @@ msgstr "Sol:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Sol: %d satır  |  Sağ: %d satır  |  %d fark"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"Eski Excel (XLS) önizlemesi 'xlrd' kitaplığını gerektirir. Lütfe"
-"n XLSX'e dönüştürün."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "Eski Excel (XLS) önizlemesi 'xlrd' kitaplığını gerektirir. Lütfe"
+#~ "n XLSX'e dönüştürün."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -19669,3 +19669,7 @@ msgstr "Kilidi Aç…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "Desteklenmeyen eski ikili dosya biçimi."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

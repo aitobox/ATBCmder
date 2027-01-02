@@ -222,6 +222,11 @@ build_single_arch() {
         --include-module=rarfile \
         --include-package=pyzipper \
         --include-package=markdown \
+        --include-package=markdown_it \
+        --include-package=mdit_py_plugins \
+        --include-package=mdurl \
+        --include-package=python_calamine \
+        --include-package=msgspec \
         --include-package=pygments \
         --include-package=mutagen \
         --include-package=yaml \

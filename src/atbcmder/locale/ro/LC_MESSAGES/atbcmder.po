@@ -6917,12 +6917,12 @@ msgstr "Stânga:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Stânga: %d linii  |  Dreapta: %d linii  |  %d diferențe"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"Previzualizarea Excel (XLS) moștenită necesită biblioteca „xlrd”"
-". Vă rugăm să convertiți în XLSX."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "Previzualizarea Excel (XLS) moștenită necesită biblioteca „xlrd”"
+#~ ". Vă rugăm să convertiți în XLSX."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -19757,3 +19757,7 @@ msgstr "Deblochează…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "Format de fișier binar vechi neacceptat."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

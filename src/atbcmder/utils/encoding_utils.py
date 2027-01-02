@@ -1,16 +1,16 @@
 """Text encoding detection, codec resolution, and display name normalization utilities."""
 from __future__ import annotations
 
+import logging
 import re
+from typing import Any
 
-import chardet
+#: Bytes checked for ASCII and UTF-8, which costs next to nothing.
+SAMPLE_BYTES = 64 * 1024
+#: Bytes handed to the statistical detector, starting near the first non-ASCII byte.
+DETECT_BYTES = 16 * 1024
 
-try:
-    from chardet.enums import EncodingEra
-    _HAS_ENCODING_ERA = True
-except ImportError:
-    _HAS_ENCODING_ERA = False
-
+_log = logging.getLogger(__name__)
 
 # Mapping from UI display encoding names (and common aliases) to Python codec names
 ENCODING_CODEC_MAP: dict[str, str] = {
@@ -109,6 +109,7 @@ _CJK_CANDIDATE_MAP: dict[str, tuple[str, str]] = {
 _LATIN_MOJIBAKE_RE = re.compile(
     r"[A-Za-z][^\x00-\x7F][A-Za-z]|[A-Za-z][^\x00-\x7F]|[^\x00-\x7F][A-Za-z]"
 )
+_NON_ASCII_BYTE_RE = re.compile(rb"[\x80-\xff]")
 _NON_ASCII_RUN_RE = re.compile(r"[^\x00-\x7F]{2,}")
 
 
@@ -238,6 +239,59 @@ def _is_plausible_cjk_text(text: str) -> bool:
     return True
 
 
+def _guess_utf16_without_bom(sample: bytes) -> tuple[str, str] | None:
+    """Recognize UTF-16 text by its zero bytes, which sit on one side of each pair."""
+    head = sample[:4096]
+    head = head[:len(head) - len(head) % 2]
+    pairs = len(head) // 2
+    if pairs < 4 or b"\0" not in head:
+        return None
+    high_le, high_be = head[1::2].count(0), head[0::2].count(0)
+    for codec, display, zeros, others in (
+        ("utf-16-le", "UTF-16 LE", high_le, high_be),
+        ("utf-16-be", "UTF-16 BE", high_be, high_le),
+    ):
+        if zeros >= pairs * 0.4 and others <= pairs * 0.02:
+            text = _try_strict_decode(head, codec)
+            if text is not None and all(ch.isprintable() or ch in "\t\r\n\f" for ch in text):
+                return codec, display
+    return None
+
+
+def _detection_window(sample: bytes) -> bytes:
+    """The DETECT_BYTES of *sample* that start on the line of its first non-ASCII byte."""
+    if len(sample) <= DETECT_BYTES:
+        return sample
+    match = _NON_ASCII_BYTE_RE.search(sample)
+    first = match.start() if match else 0
+    # A line feed is never part of a multi-byte character in the encodings handled here.
+    start = sample.rfind(b"\n", 0, first) + 1
+    if first - start > DETECT_BYTES // 2:
+        start = first
+    return sample[start:start + DETECT_BYTES]
+
+
+def _detector_candidates(sample: bytes) -> list[dict[str, Any]]:
+    """Ranked guesses of chardet, limited to encodings in use on the web when possible.
+
+    Obscure mainframe and DOS code pages otherwise win on short samples.
+    """
+    try:
+        import chardet
+    except ImportError:
+        return []
+    try:
+        try:
+            from chardet.enums import EncodingEra
+        except ImportError:
+            return list(chardet.detect_all(sample, ignore_threshold=True))
+        return list(chardet.detect_all(
+            sample, ignore_threshold=True, encoding_era=EncodingEra.MODERN_WEB))
+    except Exception:  # the detector must never stop a file from opening
+        _log.debug("Encoding detection failed", exc_info=True)
+        return []
+
+
 def detect_text_encoding(raw: bytes) -> tuple[str, str]:
     """Detect text encoding from a raw byte sample.
 
@@ -260,7 +314,10 @@ def detect_text_encoding(raw: bytes) -> tuple[str, str]:
     if raw.startswith(b"\xfe\xff"):
         return "utf-16-be", "UTF-16 BE"
 
-    sample = raw[:65536]
+    sample = raw[:SAMPLE_BYTES]
+    utf16 = _guess_utf16_without_bom(sample)
+    if utf16 is not None:
+        return utf16
 
     # 2. Pure ASCII -> promote to UTF-8
     if sample.isascii():
@@ -270,27 +327,9 @@ def detect_text_encoding(raw: bytes) -> tuple[str, str]:
     if _try_strict_decode(sample, "utf-8") is not None:
         return "utf-8", "UTF-8"
 
-    # 4. Query chardet candidates (restricting to MODERN_WEB when supported to avoid
-    #    obscure mainframe/DOS codepages such as cp1006, cp500, MacCyrillic)
-    candidates: list[dict[str, object]] = []
-    try:
-        if _HAS_ENCODING_ERA:
-            candidates = list(
-                chardet.detect_all(
-                    sample,
-                    ignore_threshold=True,
-                    encoding_era=EncodingEra.MODERN_WEB,
-                )
-            )
-        elif hasattr(chardet, "detect_all"):
-            candidates = list(chardet.detect_all(sample, ignore_threshold=True))
-        else:
-            candidates = [chardet.detect(sample)]
-    except Exception:
-        try:
-            candidates = [chardet.detect(sample)]
-        except Exception:
-            candidates = []
+    # 4. Ask the statistical detector about a bounded window
+    sample = _detection_window(sample)
+    candidates = _detector_candidates(sample)
 
     gb_ok, gb_hh, gb_ha, gb_primary = _analyze_gb18030_bytes(sample)
     gb_total = gb_hh + gb_ha

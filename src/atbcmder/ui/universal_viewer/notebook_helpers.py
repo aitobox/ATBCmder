@@ -17,6 +17,8 @@ from PySide6.QtSvg import QSvgRenderer
 
 from atbcmder.core.theme_metrics import font_px
 from .html_sanitizer import safe_data_image_uri, sanitize_html
+from .markdown_engine import can_use_fast_engine, convert_markdown, convert_with_fallback
+from .markdown_renderer import preprocess_gfm
 
 _log = logging.getLogger(__name__)
 
@@ -603,13 +605,12 @@ def _render_markdown_cell(
 ) -> str:
     """Render a markdown cell, resolving cell attachments and indexing heading anchors."""
     try:
-        import markdown
-
-        raw_html = markdown.markdown(
-            cell.source,
-            extensions=["extra", "tables", "fenced_code"],
-        )
-    except Exception:  # Missing markdown package or bad syntax: fall back to escaped paragraphs.
+        if can_use_fast_engine(cell.source):
+            raw_html = convert_markdown(cell.source).html
+        else:
+            raw_html = convert_with_fallback(cell.source, preprocess_gfm).html
+    except Exception as exc:  # a broken cell must not hide the rest of the notebook
+        _log.debug("Markdown cell %d failed to render: %s", cell.index, exc)
         raw_html = f"<p>{html.escape(cell.source).replace(chr(10), '<br/>')}</p>"
 
     if cell.attachments and "attachment:" in raw_html:

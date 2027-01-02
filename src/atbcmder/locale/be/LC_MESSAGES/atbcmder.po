@@ -6882,12 +6882,12 @@ msgstr "Злева:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Злева: %d радкоў  |  Справа: %d радкоў  |  %d адрозненняў"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"Для папярэдняга прагляду старога Excel (XLS) патрабуецца бібліят"
-"эка \"xlrd\". Калі ласка, пераўтварыце ў XLSX."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "Для папярэдняга прагляду старога Excel (XLS) патрабуецца бібліят"
+#~ "эка \"xlrd\". Калі ласка, пераўтварыце ў XLSX."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -19685,3 +19685,7 @@ msgstr "Разблакіраваць…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "Непадтрымліваемы стары двайковы фармат файла."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

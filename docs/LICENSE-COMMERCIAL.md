@@ -46,7 +46,7 @@ You or your organization must obtain a commercial license from **AiToBox** if yo
 
 ATBCmder also relies on or bundles third-party libraries and assets (see `pyproject.toml` for the full dependency list):
 
-- **Runtime & File/Network Dependencies**: Libraries such as `paramiko` (LGPLv2.1), `py7zr` (LGPLv2.1), `pyzipper` (MIT), `fsspec` (BSD-3-Clause), `cryptography` (Apache-2.0 / BSD), `Pillow` (MIT-CMU), `lupa` (MIT), `pypdf` (BSD-3-Clause), `Markdown` (BSD-3-Clause), `Pygments` (BSD-2-Clause), `defusedxml` (PSF-2.0), `python-docx` / `python-pptx` / `openpyxl` (MIT), `xlrd` (BSD-3-Clause), `msoffcrypto-tool` (MIT), and `olefile` (BSD-2-Clause).
+- **Runtime & File/Network Dependencies**: Libraries such as `paramiko` (LGPLv2.1), `py7zr` (LGPLv2.1), `pyzipper` (MIT), `fsspec` (BSD-3-Clause), `cryptography` (Apache-2.0 / BSD), `Pillow` (MIT-CMU), `lupa` (MIT), `pypdf` (BSD-3-Clause), `Markdown` (BSD-3-Clause), `markdown-it-py` / `mdit-py-plugins` / `mdurl` (MIT), `python-calamine` (MIT), `msgspec` (BSD-3-Clause), `Pygments` (BSD-2-Clause), `defusedxml` (PSF-2.0), `python-docx` / `python-pptx` / `openpyxl` (MIT), `xlrd` (BSD-3-Clause), `msoffcrypto-tool` (MIT), and `olefile` (BSD-2-Clause).
 - **Build & Packaging Toolchain**: `Nuitka` (Apache-2.0) and related build tools used to produce platform release packages.
 - **Bundled Icon Assets**: Bundled icon assets include `Lucide` icons licensed under the **ISC License**.
 

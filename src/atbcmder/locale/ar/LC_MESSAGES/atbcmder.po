@@ -5605,12 +5605,12 @@ msgstr "اليسار:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "اليسار: %d سطر |  على اليمين: %d سطر |  %d اختلافات"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"تتطلب معاينة Excel القديمة (XLS) مكتبة \"xlrd\". يرجى التحويل إل"
-"ى XLSX."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "تتطلب معاينة Excel القديمة (XLS) مكتبة \"xlrd\". يرجى التحويل إل"
+#~ "ى XLSX."
 
 msgid "Letter"
 msgstr "رسالة"
@@ -16900,3 +16900,7 @@ msgstr "إلغاء القفل…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "تنسيق ملف ثنائي قديم غير مدعوم."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

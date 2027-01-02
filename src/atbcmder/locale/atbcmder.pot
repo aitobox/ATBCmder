@@ -255,7 +255,7 @@ msgstr ""
 msgid "%d rows in %.1f ms"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1338
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1270
 msgid "%d rows, %d columns"
 msgstr ""
 
@@ -1698,7 +1698,7 @@ msgstr ""
 msgid "Apple Keynote preview"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:836
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:816
 msgid "Apple Numbers preview"
 msgstr ""
 
@@ -2561,7 +2561,7 @@ msgstr ""
 msgid "CRLF (Windows)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1039
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 msgid "CSV Files (*.csv)"
 msgstr ""
 
@@ -3014,12 +3014,12 @@ msgstr ""
 msgid "Cell"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1386
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1318
 msgid "Cell %s%s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:509
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1563
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:496
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1479
 msgid "Cell formula or value"
 msgstr ""
 
@@ -5023,11 +5023,11 @@ msgstr ""
 msgid "Count Directory Content"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1372
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1304
 msgid "Count: %d"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1362
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1294
 msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
 msgstr ""
 
@@ -6938,9 +6938,8 @@ msgstr ""
 msgid "Error loading presentation: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:740
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:778
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:858
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:728
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:838
 msgid "Error loading spreadsheet: %s"
 msgstr ""
 
@@ -7182,8 +7181,8 @@ msgid ""
 msgstr ""
 
 #: src/atbcmder/ui/export_config_dialog.py:139
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:475
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1565
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:462
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1481
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:518
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1798
 msgid "Export"
@@ -7203,8 +7202,8 @@ msgstr ""
 msgid "Export / Copy"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:476
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1566
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:463
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1482
 msgid "Export Active Sheet as CSV, JSON, or Markdown"
 msgstr ""
 
@@ -7297,16 +7296,16 @@ msgstr ""
 msgid "Export Report..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1039
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1019
 msgid "Export Sheet as CSV"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1040
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "Export Sheet as JSON"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1041
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1042
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1021
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1022
 msgid "Export Sheet as Markdown"
 msgstr ""
 
@@ -7322,8 +7321,8 @@ msgstr ""
 msgid "Export Table as SQL"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:478
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1568
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:465
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1484
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:737
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1976
 msgid "Export as CSV…"
@@ -7334,15 +7333,15 @@ msgstr ""
 msgid "Export as HTML…"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:480
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1570
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1486
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:738
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1976
 msgid "Export as JSON…"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:482
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1572
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:469
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1488
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:707
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:740
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1315
@@ -7703,7 +7702,7 @@ msgstr ""
 msgid "Failed to export notebook: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1066
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1046
 msgid "Failed to export sheet: %s"
 msgstr ""
 
@@ -8036,9 +8035,8 @@ msgstr ""
 msgid "File inspection (F3 Viewer & F4 Editor)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:737
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:776
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:811
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:724
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:791
 msgid "File is corrupted or not a valid archive."
 msgstr ""
 
@@ -8297,8 +8295,8 @@ msgstr ""
 msgid "Filter results by name or path; display only, scan scope unchanged"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:467
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1561
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:454
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1477
 msgid "Filter rows…"
 msgstr ""
 
@@ -8758,8 +8756,8 @@ msgstr ""
 msgid "Format:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:435
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1546
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:422
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1462
 msgid "Formulas"
 msgstr ""
 
@@ -8818,23 +8816,23 @@ msgstr ""
 msgid "Freehand"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:449
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1552
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:436
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1468
 msgid "Freeze Col A"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:452
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1553
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:439
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1469
 msgid "Freeze First Column While Scrolling"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:445
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1550
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:432
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1466
 msgid "Freeze First Row While Scrolling"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:442
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1549
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:429
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1465
 msgid "Freeze Row 1"
 msgstr ""
 
@@ -8846,7 +8844,7 @@ msgstr ""
 msgid "From:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:269
+#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:275
 msgid "Frontmatter"
 msgstr ""
 
@@ -10030,7 +10028,7 @@ msgstr ""
 msgid "JSON"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1040
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1020
 msgid "JSON Files (*.json)"
 msgstr ""
 
@@ -10312,11 +10310,6 @@ msgstr ""
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1304
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please convert to XLSX."
-msgstr ""
-
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:55
 msgid "Letter"
 msgstr ""
@@ -10564,7 +10557,8 @@ msgstr ""
 msgid "Loading notebook…"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:751
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:759
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1160
 msgid "Loading workbook…"
 msgstr ""
 
@@ -10920,8 +10914,8 @@ msgstr ""
 msgid "MarkUnMarkAll"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1041
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1042
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1021
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1022
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:708
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1315
 msgid "Markdown Files (*.md)"
@@ -11999,7 +11993,7 @@ msgstr ""
 msgid "No embedded QuickLook preview found in this Keynote presentation."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:827
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:807
 msgid "No embedded QuickLook preview found in this Numbers document."
 msgstr ""
 
@@ -12029,6 +12023,10 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/image_inspector_sidebar.py:156
 msgid "No histogram data"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:726
+msgid "No installed library can read this spreadsheet format."
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:771
@@ -16228,7 +16226,7 @@ msgstr ""
 msgid "Selected %d visible items"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1398
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1330
 msgid "Selected %s:%s (%d × %d, %d cells)"
 msgstr ""
 
@@ -17404,8 +17402,8 @@ msgstr ""
 #: src/atbcmder/core/file_ops.py:512
 #: src/atbcmder/worker/io_engine.py:488
 #: src/atbcmder/ui/universal_viewer/media_panel.py:691
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:697
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:818
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:684
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:798
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1157
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1198
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1312
@@ -17536,13 +17534,13 @@ msgstr ""
 msgid "Some items kept"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:457
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1556
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:444
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1472
 msgid "Sort Active Column Ascending"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:462
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1559
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:449
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1475
 msgid "Sort Active Column Descending"
 msgstr ""
 
@@ -17550,8 +17548,8 @@ msgstr ""
 msgid "Sort Ascending"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:456
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1555
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:443
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1471
 msgid "Sort A→Z"
 msgstr ""
 
@@ -17572,8 +17570,8 @@ msgstr ""
 msgid "Sort Folders First"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:461
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1558
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:448
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1474
 msgid "Sort Z→A"
 msgstr ""
 
@@ -19170,7 +19168,7 @@ msgstr ""
 msgid "This update cannot be installed automatically on this system."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:710
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:697
 msgid "This workbook is too large to preview (%.0f MB; limit %.0f MB)."
 msgstr ""
 
@@ -19253,8 +19251,8 @@ msgstr ""
 msgid "Toggle 16:9 Single-Slide Presentation Mode"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:438
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1547
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:425
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1463
 msgid "Toggle Between Evaluated Values and Formulas"
 msgstr ""
 
@@ -19816,7 +19814,7 @@ msgstr ""
 msgid "Unable to display embedded Keynote preview."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:840
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:820
 msgid "Unable to display embedded Numbers preview."
 msgstr ""
 

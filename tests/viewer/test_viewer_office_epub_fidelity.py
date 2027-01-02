@@ -305,7 +305,7 @@ def test_oversized_workbook_is_refused_without_parsing(tmp_path, qtbot, monkeypa
     path = tmp_path / "big.xlsx"
     path.write_bytes(b"PK" + b"\0" * 2048)
     monkeypatch.setattr(SpreadsheetPanel, "MAX_WORKBOOK_SIZE", 1024)
-    monkeypatch.setattr(SpreadsheetPanel, "_load_xlsx", lambda *a: pytest.fail("parsed"))
+    monkeypatch.setattr(SpreadsheetPanel, "_load_workbook", lambda *a: pytest.fail("parsed"))
     panel = SpreadsheetPanel()
     qtbot.addWidget(panel)
     panel.load(str(path))
@@ -384,33 +384,26 @@ def test_workbook_load_runnable_closes_handles_when_cancelled(tmp_path, monkeypa
     from atbcmder.ui.universal_viewer import spreadsheet_helpers as sh
 
     closed: list[str] = []
+    cancel = threading.Event()
 
-    class _FakeWb:
-        def __init__(self, tag: str) -> None:
-            self._tag = tag
+    class _FakeReader(sh.WorkbookReader):
+        sheet_names = ["A"]
 
         def close(self) -> None:
-            closed.append(self._tag)
+            closed.append("book")
 
-    cancel = threading.Event()
-    calls = 0
+    def _open(_path: str, _ext: str) -> _FakeReader:
+        cancel.set()
+        return _FakeReader()
 
-    def _fake_load(_path: str, *, read_only: bool = True, data_only: bool = True):
-        nonlocal calls
-        calls += 1
-        if calls == 2:
-            cancel.set()
-        return _FakeWb("values" if data_only else "formulas")
-
-    import openpyxl
-    monkeypatch.setattr(openpyxl, "load_workbook", _fake_load)
+    monkeypatch.setattr(sh, "open_workbook", _open)
 
     emitted: list[tuple] = []
     job = sh.WorkbookLoadRunnable(str(tmp_path / "book.xlsx"), ".xlsx", 1, cancel=cancel)
     job.signals.finished.connect(lambda *args: emitted.append(args))
     job.run()
 
-    assert set(closed) == {"values", "formulas"}
+    assert closed == ["book"]
     assert emitted == []
 
 

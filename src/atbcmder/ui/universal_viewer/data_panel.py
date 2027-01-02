@@ -4,7 +4,6 @@ TOML, YAML (single & multi-document), XML, and Plist files.
 from __future__ import annotations
 
 import io
-import json
 import logging
 import os
 import stat
@@ -33,6 +32,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.utils import fast_json
 from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.utils.qt_utils import retire_cancelled_thread
 from ..overflow_toolbar import OverflowController
@@ -108,7 +108,7 @@ class DataParseWorker(QThread):
         *,
         max_structure_depth: int,
         max_xml_nodes: int,
-        json_loads: Any = json.loads,
+        json_loads: Any = fast_json.loads,
         parent: Optional[QWidget] = None,
     ) -> None:
         super().__init__(parent)
@@ -520,7 +520,7 @@ class DataPanel(BaseViewerPanel):
         try:
             with _open_regular_binary(self.filepath) as fh:
                 raw = fh.read()
-            formatted, lang = format_raw_source(raw, ext, json_loads=json.loads)
+            formatted, lang = format_raw_source(raw, ext)
             self.raw_highlighter.set_theme(self._is_dark_theme())
             self.raw_highlighter.set_language(lang)
             self.raw_viewer.setPlainText(formatted)
@@ -703,7 +703,7 @@ class DataPanel(BaseViewerPanel):
                 ext=ext,
                 max_structure_depth=MAX_STRUCTURE_DEPTH,
                 max_xml_nodes=max_xml_nodes,
-                json_loads=json.loads,
+                json_loads=fast_json.loads,
                 parent=self,
             )
             self._parse_worker = worker
@@ -721,7 +721,7 @@ class DataPanel(BaseViewerPanel):
                 ext,
                 max_structure_depth=MAX_STRUCTURE_DEPTH,
                 max_xml_nodes=max_xml_nodes,
-                json_loads=json.loads,
+                json_loads=fast_json.loads,
             )
             self._populate_tree(data, fmt_key, parser_truncated)
         except _SpecialFileError:

@@ -6916,12 +6916,12 @@ msgstr "Links:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Links: %d regels  |  Rechts: %d regels  |  %d verschillen"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"Voor de oudere Excel-preview (XLS) is de 'xlrd'-bibliotheek vere"
-"ist. Converteer alstublieft naar XLSX."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "Voor de oudere Excel-preview (XLS) is de 'xlrd'-bibliotheek vere"
+#~ "ist. Converteer alstublieft naar XLSX."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -19693,3 +19693,7 @@ msgstr "Ontgrendelen…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "Niet-ondersteunde oude binaire bestandsindeling."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

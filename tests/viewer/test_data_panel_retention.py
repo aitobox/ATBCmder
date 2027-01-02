@@ -30,7 +30,7 @@ def test_parsed_data_released_without_changing_tree_or_reload(
         parsed_refs.append(weakref.ref(parsed))
         return parsed
 
-    monkeypatch.setattr(data_panel.json, "loads", tracked_loads)
+    monkeypatch.setattr(data_panel.fast_json, "loads", tracked_loads)
     panel = data_panel.DataPanel()
     qtbot.addWidget(panel)
     panel.load(str(filepath))

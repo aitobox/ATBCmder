@@ -95,7 +95,7 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | **Raster & Vector Images**| `.png`, `.jpg`, `.jpeg`, `.webp`, `.svg`, `.bmp`, `.gif`, `.ico`, `.tiff` | `ImagePanel` with smooth downsampling and aspect ratio preservation. |
 | **PDF Documents** | `.pdf` | `PdfPanel` with native `PySide6.QtPdf` page rendering (Fit to Width). |
 | **Audio & Video Media** | `.mp3`, `.wav`, `.flac`, `.aac`, `.m4a`, `.ogg`, `.mp4`, `.mkv`, `.mov`, `.avi`, `.webm` | `MediaPanel` with muted audio preview and playback controls. |
-| **Tabular Data** | `.csv`, `.tsv`, `.xlsx`, `.xls`, `.ods` | `SpreadsheetPanel` with read-only table grid and column auto-sizing. |
+| **Tabular Data** | `.csv`, `.tsv`, `.xlsx`, `.xlsm`, `.xlsb`, `.xls`, `.ods` | `SpreadsheetPanel` with read-only table grid and column auto-sizing. |
 | **Documents & E-Books** | `.docx`, `.odt`, `.rtf`, `.epub` | `DocumentPanel` / `EpubPanel` rich-text document renderer. |
 | **Database Files** | `.sqlite`, `.sqlite3`, `.db` | `SqlitePanel` with schema browser and table data viewer. |
 | **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.7z` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
@@ -240,7 +240,7 @@ Opening large CSV files or multi-sheet Excel workbooks in heavy office suites ca
 ![Excel Spreadsheet and Data Preview](images/xls_viewer.png)  
 *Figure 4.6: High-performance Excel spreadsheet preview in Universal Lister with multi-sheet tabs and frozen coordinates.*
 
-- **Format Support**: Microsoft Excel (`.xlsx`, `.xls`), Comma-Separated Values (`.csv`), and Tab-Separated Values (`.tsv`).
+- **Format Support**: Microsoft Excel (`.xlsx`, `.xlsm`, `.xlsb`, `.xls`), OpenDocument (`.ods`), Comma-Separated Values (`.csv`), and Tab-Separated Values (`.tsv`).
 - **Multi-Sheet Tabs**: Workbooks with multiple sheets feature a bottom tab bar (`QTabBar`), enabling rapid switching between data sheets.
 - **Virtual Table Model (`VirtualSpreadsheetModel`)**: Utilizes lazy incremental row loading via `canFetchMore` and `fetchMore`. You can scroll through CSVs or worksheets with hundreds of thousands of rows smoothly with minimal memory footprint.
 - **Frozen Column & Row Headers**: Standard spreadsheet coordinates (`A, B, C...` and `1, 2, 3...`) remain pinned during scrolling for clear orientation.

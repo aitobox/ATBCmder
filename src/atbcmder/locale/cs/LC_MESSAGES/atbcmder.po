@@ -6843,12 +6843,12 @@ msgstr "Vlevo:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Vlevo: %d řádků  |  Vpravo: %d řádků  |  %d rozdílů"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"Starší náhled Excelu (XLS) vyžaduje knihovnu 'xlrd'. Převeďte pr"
-"osím na XLSX."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "Starší náhled Excelu (XLS) vyžaduje knihovnu 'xlrd'. Převeďte pr"
+#~ "osím na XLSX."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -19630,3 +19630,7 @@ msgstr "Odemknout…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "Nepodporovaný starší binární formát souboru."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

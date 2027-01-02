@@ -6881,12 +6881,12 @@ msgstr "лево:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Лево: %d редова  |  Десно: %d редова  |  %d разлика"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"Застарели Екцел (XLS) преглед захтева 'клрд' библиотеку. Конверт"
-"ујте у XLSX."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "Застарели Екцел (XLS) преглед захтева 'клрд' библиотеку. Конверт"
+#~ "ујте у XLSX."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -19663,3 +19663,7 @@ msgstr "Откључај…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "Неподржан стари бинарни формат датотеке."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

@@ -12,6 +12,8 @@ import plistlib
 import re
 from typing import Any, Callable
 
+from atbcmder.utils import fast_json
+
 _log = logging.getLogger(__name__)
 _SIMPLE_JSONPATH_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _UTF8_BOM = b"\xef\xbb\xbf"
@@ -127,7 +129,7 @@ def parse_data_bytes(
     *,
     max_structure_depth: int = 50,
     max_xml_nodes: int = 20_000,
-    json_loads: Callable[[str], Any] = json.loads,
+    json_loads: Callable[[str], Any] = fast_json.loads,
 ) -> tuple[Any, str, bool]:
     """Parse structured data bytes for *ext*.
 
@@ -162,7 +164,9 @@ def parse_data_bytes(
         import yaml
 
         text = decode_utf8_no_bom(raw)
-        docs = list(yaml.safe_load_all(text))
+        # The libyaml loader builds the same plain types several times faster.
+        loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+        docs = list(yaml.load_all(text, Loader=loader))
         if not docs:
             return None, "yaml", False
         if len(docs) == 1:
@@ -187,20 +191,14 @@ def parse_data_bytes(
     return json_loads(decode_utf8_no_bom(raw)), "json", False
 
 
-def format_raw_source(
-    raw: bytes,
-    ext: str,
-    *,
-    json_loads: Callable[[str], Any] = json.loads,
-) -> tuple[str, str]:
+def format_raw_source(raw: bytes, ext: str) -> tuple[str, str]:
     """Return ``(pretty_source_text, pygments_language)`` for Raw Source display."""
     ext_low = (ext or "").lower()
 
     if ext_low == ".json":
         text = decode_utf8_no_bom(raw)
         try:
-            obj = json_loads(text)
-            return json.dumps(obj, indent=2, ensure_ascii=False, default=str), "json"
+            return fast_json.reformat(text), "json"
         except Exception:  # invalid JSON; display raw text unformatted
             return text, "json"
 
@@ -212,8 +210,7 @@ def format_raw_source(
                 stripped = raw_line.strip()
                 if not stripped:
                     continue
-                obj = json_loads(stripped)
-                formatted_lines.append(json.dumps(obj, indent=2, ensure_ascii=False, default=str))
+                formatted_lines.append(fast_json.reformat(stripped))
             return "\n".join(formatted_lines), "json"
         except Exception:  # invalid JSONL line; display raw text unformatted
             return text, "json"

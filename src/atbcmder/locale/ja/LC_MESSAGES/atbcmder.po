@@ -6708,10 +6708,10 @@ msgstr "左側:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "左：%d 行  |  右：%d 行  |  %d 個の差分"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr "従来の Excel (XLS) プレビューには「xlrd」ライブラリが必要です。 XLSXに変換してください。"
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr "従来の Excel (XLS) プレビューには「xlrd」ライブラリが必要です。 XLSXに変換してください。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -19192,3 +19192,7 @@ msgstr "ロックを解除…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "サポートされていない旧バイナリファイル形式です。"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

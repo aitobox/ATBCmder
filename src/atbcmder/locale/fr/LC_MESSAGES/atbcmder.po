@@ -6975,12 +6975,12 @@ msgstr "Gauche :"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Gauche : %d lignes  |  Droite : %d lignes  |  %d différences"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"L’aperçu Legacy Excel (XLS) nécessite la bibliothèque « xlrd ». "
-"Veuillez convertir en XLSX."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "L’aperçu Legacy Excel (XLS) nécessite la bibliothèque « xlrd ». "
+#~ "Veuillez convertir en XLSX."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -19815,3 +19815,7 @@ msgstr "Déverrouiller…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "Ancien format de fichier binaire non pris en charge."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""

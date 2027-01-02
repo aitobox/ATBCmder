@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import codecs
 import csv
+import heapq
 import logging
 import os
 import re
@@ -40,13 +41,12 @@ from .iwork_quicklook import (
     extract_iwork_preview,
     missing_iwork_preview_message,
 )
-from .office_odf import OdsSheetData, parse_ods_workbook
+from .panel_job import PanelJobSlot
 from .search_bar import ViewerSearchBar
 from .document_search import compile_query
 from .spreadsheet_helpers import (
-    WorkbookLoadPayload,
     WorkbookLoadRunnable,
-    close_workbook_payload,
+    close_reader,
     compute_selection_stats,
     export_rows_csv,
     export_rows_json,
@@ -54,6 +54,17 @@ from .spreadsheet_helpers import (
     filter_rows,
     format_stat_number,
     sort_rows,
+)
+from .workbook_reader import (
+    FORMULA_EXTENSIONS,
+    WORKBOOK_EXTENSIONS,
+    Formulas,
+    MissingReaderError,
+    WorkbookReader,
+    format_cell_value as format_cell_value,
+    open_workbook,
+    read_formulas,
+    xls_cell_text as xls_cell_text,
 )
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -87,44 +98,6 @@ def raise_csv_field_limit() -> int:
     if current < CSV_FIELD_LIMIT:
         csv.field_size_limit(CSV_FIELD_LIMIT)
     return csv.field_size_limit()
-
-
-def format_cell_value(value: Any) -> str:
-    """Display text for an openpyxl / xlrd cell value."""
-    import datetime as _dt
-    if value is None:
-        return ""
-    if isinstance(value, bool):
-        return "TRUE" if value else "FALSE"
-    if isinstance(value, _dt.datetime):
-        if value.time() == _dt.time(0, 0):
-            return value.date().isoformat()
-        return value.isoformat(sep=" ", timespec="seconds")
-    if isinstance(value, (_dt.date, _dt.time)):
-        return value.isoformat()
-    if isinstance(value, float):
-        if value.is_integer() and abs(value) < 1e15:
-            return str(int(value))
-        return repr(value)
-    return str(value)
-
-
-def xls_cell_text(book: Any, cell: Any) -> str:
-    """Decode an xlrd cell: dates, integers, booleans and error codes included."""
-    import xlrd
-    ctype = cell.ctype
-    if ctype == xlrd.XL_CELL_DATE:
-        try:
-            return format_cell_value(xlrd.xldate.xldate_as_datetime(cell.value, book.datemode))
-        except (ValueError, OverflowError, xlrd.xldate.XLDateError):
-            return format_cell_value(cell.value)
-    if ctype == xlrd.XL_CELL_BOOLEAN:
-        return "TRUE" if cell.value else "FALSE"
-    if ctype == xlrd.XL_CELL_ERROR:
-        return xlrd.error_text_from_code.get(cell.value, "#ERR")
-    if ctype in (xlrd.XL_CELL_EMPTY, xlrd.XL_CELL_BLANK):
-        return ""
-    return format_cell_value(cell.value)
 
 
 def sniff_encoding(sample: bytes, truncated: bool) -> str:
@@ -248,6 +221,12 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
             self._original_rows, q, col=col, keep_header_row=keep_header_row
         )
         self.endResetModel()
+
+    def longest_texts(self, column: int, *, rows: int = 200, count: int = 4) -> list[str]:
+        """The *count* longest first lines in *column* among the first *rows* rows."""
+        texts = (row[column][:200].split("\n", 1)[0]
+                 for row in self._loaded_rows[:rows] if column < len(row))
+        return heapq.nlargest(count, texts, key=len)
 
     def _pull_next_row(self) -> Optional[list[str]]:
         """Advance the iterator by one row, distinguishing normal EOF from errors."""
@@ -384,19 +363,22 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
 
 
 class SpreadsheetPanel(BaseViewerPanel):
-    """Panel providing grid spreadsheet view for CSV, TSV, XLSX, XLSM, XLS, ODS, and Apple Numbers files."""
+    """Panel providing grid spreadsheet view for CSV, TSV, XLSX, XLSM, XLSB, XLS, ODS, and Apple Numbers files."""
 
     SUPPORTED_EXTENSIONS = frozenset({
-        ".csv", ".tsv", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".xlt", ".ods", ".numbers",
+        ".csv", ".tsv", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xlsb", ".xls", ".xlt", ".ods", ".numbers",
     })
     REQUIRED_PACKAGES = ["openpyxl"]
     MAX_SEARCH_ROWS: int = 200_000
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.EDIT_HANDOFF
 
-    #: Size cap for .xlsx/.xlsm/.xls/.ods workbooks, which are parsed as a whole.
+    #: Size cap for workbooks, which are parsed as a whole.
     MAX_WORKBOOK_SIZE: int = 50 * 1024 * 1024
     ASYNC_LOAD_THRESHOLD: int = 256 * 1024
+    #: Formulas of workbooks up to this size are read along with the values.
+    INLINE_FORMULA_BYTES: int = 32 * 1024
+    FORMULA_DELAY_MS: int = 100
     SEARCH_DEBOUNCE_MS: int = 200
 
     #: Emitted once a workbook finishes loading (sync or async).
@@ -405,10 +387,15 @@ class SpreadsheetPanel(BaseViewerPanel):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.filepath: str = ""
-        self._current_wb = None
-        self._current_formula_wb = None
-        self._current_xls_book = None
-        self._current_ods_sheets: list[OdsSheetData] = []
+        self._reader: Optional[WorkbookReader] = None
+        self._formula_cache: dict[str, Formulas] = {}
+        self._sheet_job = PanelJobSlot(self)
+        self._formula_job = PanelJobSlot(self, priority=-5)
+        #: Lets the table paint before the formulas are read.
+        self._formula_timer = QTimer(self)
+        self._formula_timer.setSingleShot(True)
+        self._formula_timer.setInterval(self.FORMULA_DELAY_MS)
+        self._formula_timer.timeout.connect(self._start_formula_job)
         self._show_formulas: bool = False
         self._freeze_row1: bool = False
         self._freeze_col1: bool = False
@@ -591,7 +578,7 @@ class SpreadsheetPanel(BaseViewerPanel):
 
     @property
     def is_loading(self) -> bool:
-        return self._load_generation in self._load_jobs
+        return self._load_generation in self._load_jobs or self._sheet_job.is_running
 
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
@@ -700,7 +687,7 @@ class SpreadsheetPanel(BaseViewerPanel):
             except OSError:  # Let the workbook loader report its own error.
                 pass
 
-        if ext in {".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".xlt", ".ods"}:
+        if ext in WORKBOOK_EXTENSIONS:
             try:
                 size = os.path.getsize(filepath)
             except OSError:
@@ -724,21 +711,39 @@ class SpreadsheetPanel(BaseViewerPanel):
         try:
             if ext in {".csv", ".tsv"}:
                 self._load_csv(filepath, ext == ".tsv")
-            elif ext in {".xlsx", ".xlsm", ".xltx", ".xltm"}:
-                self._load_xlsx(filepath)
-            elif ext in {".xls", ".xlt"}:
-                self._load_xls(filepath)
-            elif ext == ".ods":
-                self._load_ods(filepath)
+            elif ext in WORKBOOK_EXTENSIONS:
+                self._load_workbook(filepath, ext)
             else:
                 self._load_csv(filepath, False)
             self.workbook_loaded.emit()
-        except zipfile.BadZipFile:
-            self._show_error(tr("File is corrupted or not a valid archive."))
-            self._load_empty_model()
         except Exception as e:
-            self._show_error(safe_tr("Error loading spreadsheet: %s", str(e)))
+            self._show_load_error(e)
+
+    def _show_load_error(self, error: object) -> None:
+        if isinstance(error, zipfile.BadZipFile):
+            self._show_error(tr("File is corrupted or not a valid archive."))
+        elif isinstance(error, MissingReaderError):
+            self._show_error(tr("No installed library can read this spreadsheet format."))
+        else:
+            self._show_error(safe_tr("Error loading spreadsheet: %s", str(error or "")))
+        self._load_empty_model()
+
+    def _load_workbook(self, filepath: str, ext: str) -> None:
+        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
             self._load_empty_model()
+            return
+        self._show_workbook(open_workbook(filepath, ext))
+
+    def _show_workbook(self, reader: WorkbookReader) -> None:
+        self._reader = reader
+        if not reader.sheet_names:
+            self._load_empty_model()
+            return
+        self.tab_bar.blockSignals(True)
+        for name in reader.sheet_names:
+            self.tab_bar.addTab(name)
+        self.tab_bar.blockSignals(False)
+        self._switch_to_sheet(reader.sheet_names[0])
 
     def _cancel_workbook_load(self) -> None:
         self._load_generation += 1
@@ -746,6 +751,9 @@ class SpreadsheetPanel(BaseViewerPanel):
             self._load_cancel.set()
             self._load_cancel = None
         self._load_jobs.clear()
+        self._sheet_job.cancel()
+        self._formula_timer.stop()
+        self._formula_job.cancel()
 
     def _start_async_workbook_load(self, filepath: str, ext: str, generation: int) -> None:
         self.status_label.setText(tr("Loading workbook…"))
@@ -762,47 +770,19 @@ class SpreadsheetPanel(BaseViewerPanel):
         self,
         generation: int,
         filepath: str,
-        payload_obj: object,
+        reader_obj: object,
         error: object,
     ) -> None:
         self._load_jobs.pop(generation, None)
-        payload = payload_obj if isinstance(payload_obj, WorkbookLoadPayload) else None
+        reader = reader_obj if isinstance(reader_obj, WorkbookReader) else None
         if generation != self._load_generation or filepath != self.filepath or not self._is_loaded:
-            close_workbook_payload(payload)
+            close_reader(reader)
             return
-        if error is not None or payload is None:
-            close_workbook_payload(payload)
-            if isinstance(error, zipfile.BadZipFile):
-                self._show_error(tr("File is corrupted or not a valid archive."))
-            else:
-                self._show_error(safe_tr("Error loading spreadsheet: %s", str(error or "")))
-            self._load_empty_model()
-            self.workbook_loaded.emit()
-            return
-
-        if payload.kind == "xlsx":
-            self._current_wb = payload.wb
-            self._current_formula_wb = payload.formula_wb
-            sheet_names = self._current_wb.sheetnames if self._current_wb else []
-            if not sheet_names:
-                self._load_empty_model()
-            else:
-                for name in sheet_names:
-                    self.tab_bar.addTab(name)
-                self._switch_to_sheet(sheet_names[0])
-        elif payload.kind == "xls":
-            self._current_xls_book = payload.xls_book
-            for name in self._current_xls_book.sheet_names():
-                self.tab_bar.addTab(name)
-            self._switch_to_xls_sheet(0)
-        elif payload.kind == "ods":
-            self._current_ods_sheets = list(payload.ods_sheets or [])
-            if not self._current_ods_sheets:
-                self._load_empty_model()
-            else:
-                for sheet in self._current_ods_sheets:
-                    self.tab_bar.addTab(sheet.name)
-                self._switch_to_ods_sheet(0)
+        if error is not None or reader is None:
+            close_reader(reader)
+            self._show_load_error(error)
+        else:
+            self._show_workbook(reader)
         self.workbook_loaded.emit()
 
     def _load_numbers(self, filepath: str) -> None:
@@ -1166,107 +1146,83 @@ class SpreadsheetPanel(BaseViewerPanel):
         model = VirtualSpreadsheetModel(csv_generator(), batch_size=500, parent=self)
         self._set_model(model)
 
-    def _load_xlsx(self, filepath: str) -> None:
-        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
-            self._load_empty_model()
-            return
-
-        import openpyxl
-
-        wb = openpyxl.load_workbook(filepath, read_only=True, data_only=True)
-        self._current_wb = wb
-        try:
-            self._current_formula_wb = openpyxl.load_workbook(filepath, read_only=True, data_only=False)
-        except Exception:
-            self._current_formula_wb = None
-
-        sheet_names = wb.sheetnames
-        if not sheet_names:
-            self._load_empty_model()
-            return
-
-        for name in sheet_names:
-            self.tab_bar.addTab(name)
-
-        self._switch_to_sheet(sheet_names[0])
-
-    def _extract_xlsx_sheet_formulas(self, sheet_name: str, max_rows: int = 5000) -> dict[tuple[int, int], str]:
-        """Extract formula strings (starting with '=') for *sheet_name* from the formula workbook."""
-        formulas: dict[tuple[int, int], str] = {}
-        fwb = self._current_formula_wb
-        if fwb is None or sheet_name not in fwb.sheetnames:
-            return formulas
-        try:
-            fws = fwb[sheet_name]
-            for r_idx, row in enumerate(fws.iter_rows(values_only=True)):
-                if r_idx >= max_rows:
-                    break
-                for c_idx, cell in enumerate(row):
-                    if isinstance(cell, str) and cell.startswith("="):
-                        formulas[(r_idx, c_idx)] = cell
-        except Exception as exc:  # formula extraction is optional; fall back to evaluated values
-            _log.debug("Failed to extract XLSX formulas for %s: %s", sheet_name, exc)
-        return formulas
-
     def _switch_to_sheet(self, sheet_name: str) -> None:
-        if not self._current_wb:
+        """Show *sheet_name*, parsing a large one in the background first."""
+        reader = self._reader
+        if reader is None:
             return
+        self._sheet_job.cancel()
+        self._formula_timer.stop()
+        self._formula_job.cancel()
+        if reader.is_prepared(sheet_name) or self._file_size() < self.async_load_threshold:
+            self._show_sheet(sheet_name)
+            return
+        self.status_label.setText(tr("Loading workbook…"))
+        self._sheet_job.start(
+            lambda _context: reader.prepare(sheet_name),
+            on_done=lambda _result: self._show_sheet(sheet_name),
+            on_error=self._show_load_error,
+        )
 
-        ws = self._current_wb[sheet_name]
-        formulas = self._extract_xlsx_sheet_formulas(sheet_name)
+    def _file_size(self) -> int:
+        try:
+            return os.path.getsize(self.filepath)
+        except OSError:
+            return 0
 
-        def sheet_generator() -> Iterator[list[str]]:
-            for row in ws.iter_rows(values_only=True):
-                yield [format_cell_value(cell) for cell in row]
-
+    def _show_sheet(self, sheet_name: str) -> None:
+        reader = self._reader
+        if reader is None:
+            return
         model = VirtualSpreadsheetModel(
-            sheet_generator(),
+            reader.rows(sheet_name),
             batch_size=500,
             parent=self,
-            formulas=formulas,
+            formulas=self._formula_cache.get(sheet_name),
             show_formulas=self._show_formulas,
         )
         self._set_model(model)
+        if sheet_name not in self._formula_cache:
+            self._load_formulas(sheet_name)
 
-    def _load_ods(self, filepath: str) -> None:
-        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
-            self._load_empty_model()
+    def _load_formulas(self, sheet_name: str) -> None:
+        """Add the formulas of the sheet on show; large files are read on a worker."""
+        filepath = self.filepath
+        ext = os.path.splitext(filepath)[1].lower()
+        if ext not in FORMULA_EXTENSIONS:
             return
-        sheets = parse_ods_workbook(filepath)
-        self._current_ods_sheets = sheets
-        if not sheets:
-            self._load_empty_model()
+        if self._file_size() <= self.INLINE_FORMULA_BYTES:
+            try:
+                formulas = read_formulas(filepath, ext, sheet_name)
+            except Exception as exc:  # formulas are an extra; the values are already shown
+                _log.debug("Failed to read formulas of %s: %s", sheet_name, exc)
+                formulas = {}
+            self._on_formulas_ready(sheet_name, formulas)
             return
-        for sheet in sheets:
-            self.tab_bar.addTab(sheet.name)
-        self._switch_to_ods_sheet(0)
+        self._formula_timer.start()
 
-    def _switch_to_ods_sheet(self, sheet_idx: int) -> None:
-        if not (0 <= sheet_idx < len(self._current_ods_sheets)):
+    def _start_formula_job(self) -> None:
+        reader = self._reader
+        index = self.tab_bar.currentIndex()
+        if reader is None or not 0 <= index < len(reader.sheet_names):
             return
-        sheet = self._current_ods_sheets[sheet_idx]
-        model = VirtualSpreadsheetModel(
-            iter(sheet.rows),
-            batch_size=500,
-            parent=self,
-            formulas=sheet.formulas,
-            show_formulas=self._show_formulas,
+        sheet_name = reader.sheet_names[index]
+        filepath = self.filepath
+        ext = os.path.splitext(filepath)[1].lower()
+        self._formula_job.start(
+            lambda context: read_formulas(filepath, ext, sheet_name, check=context.check),
+            on_done=lambda formulas: self._on_formulas_ready(sheet_name, formulas),
+            on_error=lambda exc: _log.debug("Failed to read formulas of %s: %s", sheet_name, exc),
         )
-        self._set_model(model)
 
-    def _switch_to_xls_sheet(self, sheet_idx: int) -> None:
-        if not self._current_xls_book:
+    def _on_formulas_ready(self, sheet_name: str, formulas: object) -> None:
+        if not isinstance(formulas, dict):
             return
-
-        book = self._current_xls_book
-        sheet = book.sheet_by_index(sheet_idx)
-
-        def xls_gen() -> Iterator[list[str]]:
-            for r in range(sheet.nrows):
-                yield [xls_cell_text(book, sheet.cell(r, c)) for c in range(sheet.ncols)]
-
-        model = VirtualSpreadsheetModel(xls_gen(), batch_size=500, parent=self)
-        self._set_model(model)
+        self._formula_cache[sheet_name] = formulas
+        model = self.table_view.model()
+        if isinstance(model, VirtualSpreadsheetModel):
+            model.set_formulas(formulas)
+            self._update_formula_bar(model)
 
     def _on_sheet_tab_changed(self, index: int) -> None:
         if index < 0:
@@ -1274,50 +1230,26 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.filter_edit.blockSignals(True)
         self.filter_edit.clear()
         self.filter_edit.blockSignals(False)
-        if self._current_wb:
-            sheet_names = self._current_wb.sheetnames
-            if 0 <= index < len(sheet_names):
-                self._switch_to_sheet(sheet_names[index])
-        elif self._current_xls_book:
-            if 0 <= index < self._current_xls_book.nsheets:
-                self._switch_to_xls_sheet(index)
-        elif self._current_ods_sheets:
-            if 0 <= index < len(self._current_ods_sheets):
-                self._switch_to_ods_sheet(index)
-
-    def _load_xls(self, filepath: str) -> None:
-        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
-            self._load_empty_model()
-            return
-
-        try:
-            import xlrd
-
-            book = xlrd.open_workbook(filepath)
-            self._current_xls_book = book
-            for name in book.sheet_names():
-                self.tab_bar.addTab(name)
-
-            self._switch_to_xls_sheet(0)
-        except ImportError:
-            self._show_error(
-                tr("Legacy Excel (XLS) preview requires 'xlrd' library. Please convert to XLSX.")
-            )
-            self._load_empty_model()
+        if self._reader is not None and index < len(self._reader.sheet_names):
+            self._switch_to_sheet(self._reader.sheet_names[index])
 
     def _auto_fit_columns(self) -> None:
-        """Size columns based on first batch of loaded data."""
+        """Size columns from a sample of the loaded rows.
+
+        ``resizeColumnToContents`` measures up to 1,000 cells per column, which takes
+        longer than reading the file.
+        """
         model = self.table_view.model()
-        if not model:
+        if not isinstance(model, VirtualSpreadsheetModel):
             return
-        cols = min(model.columnCount(), 50)
-        for c in range(cols):
-            self.table_view.resizeColumnToContents(c)
-            # Minimum width constraint
-            if self.table_view.columnWidth(c) < 60:
-                self.table_view.setColumnWidth(c, 60)
-            elif self.table_view.columnWidth(c) > 300:
-                self.table_view.setColumnWidth(c, 300)
+        metrics = self.table_view.fontMetrics()
+        header_metrics = self.table_view.horizontalHeader().fontMetrics()
+        for column in range(min(model.columnCount(), 50)):
+            widest = max(
+                (metrics.horizontalAdvance(text) for text in model.longest_texts(column)), default=0)
+            title = str(model.headerData(column, Qt.Orientation.Horizontal) or "")
+            width = max(widest, header_metrics.horizontalAdvance(title)) + 2 * space("sm")
+            self.table_view.setColumnWidth(column, min(max(width, 60), 300))
 
     def _update_status(self, model: Optional[VirtualSpreadsheetModel] = None) -> None:
         """Update formula bar, live selection statistics, and status label."""
@@ -1521,25 +1453,9 @@ class SpreadsheetPanel(BaseViewerPanel):
             self.ql_preview.cleanup()
         # Close the row iterator before closing the workbook it reads from.
         self._set_model(None)
-        if self._current_wb:
-            try:
-                self._current_wb.close()
-            except Exception as exc:  # best-effort teardown; the process/stream may already be gone
-                _log.debug("Failed to close workbook: %s", exc)
-            self._current_wb = None
-        if self._current_formula_wb:
-            try:
-                self._current_formula_wb.close()
-            except Exception as exc:  # best-effort teardown; the stream may already be closed
-                _log.debug("Failed to close formula workbook: %s", exc)
-            self._current_formula_wb = None
-        if self._current_xls_book:
-            try:
-                self._current_xls_book.release_resources()
-            except Exception as exc:  # Best-effort teardown; nothing left to clean up.
-                _log.debug("Failed to release XLS workbook resources: %s", exc)
-            self._current_xls_book = None
-        self._current_ods_sheets = []
+        close_reader(self._reader)
+        self._reader = None
+        self._formula_cache = {}
 
     def retranslate_ui(self) -> None:
         if hasattr(self, "toggle_formulas_btn"):

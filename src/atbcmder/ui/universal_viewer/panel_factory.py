@@ -45,6 +45,10 @@ _PANEL_MODULES: dict[PanelId, tuple[str, str]] = {
     PanelId.DIFF: ("diff_panel", "DiffPanel"),
     PanelId.HAR: ("har_panel", "HarPanel"),
     PanelId.TORRENT: ("torrent_panel", "TorrentPanel"),
+    PanelId.ARRAY: ("array_panel", "ArrayPanel"),
+    PanelId.MODEL_HEADER: ("model_header_panel", "ModelHeaderPanel"),
+    PanelId.BYTECODE: ("bytecode_panel", "BytecodePanel"),
+    PanelId.GEO: ("geo_panel", "GeoPanel"),
 }
 
 

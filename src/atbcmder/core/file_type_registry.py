@@ -41,6 +41,10 @@ class PanelId(str, Enum):
     DIFF = "diff"
     HAR = "har"
     TORRENT = "torrent"
+    ARRAY = "array"
+    MODEL_HEADER = "model_header"
+    BYTECODE = "bytecode"
+    GEO = "geo"
 
 
 class EditorKind(str, Enum):
@@ -155,6 +159,10 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.DIFF: frozenset({".diff", ".patch"}),
     PanelId.HAR: frozenset({".har"}),
     PanelId.TORRENT: frozenset({".torrent"}),
+    PanelId.ARRAY: frozenset({".npy", ".npz"}),
+    PanelId.MODEL_HEADER: frozenset({".safetensors", ".gguf"}),
+    PanelId.BYTECODE: frozenset({".pyc", ".pkl", ".pickle"}),
+    PanelId.GEO: frozenset({".geojson", ".gpx", ".kml"}),
 }
 
 EXTENSION_TO_PANEL: dict[str, PanelId] = {
@@ -182,8 +190,8 @@ TEXT_EXTENSIONS: frozenset[str] = frozenset({
     # Shell & scripts
     ".sh", ".bash", ".zsh", ".fish", ".ps1", ".psm1", ".bat", ".cmd",
     # Config & serialization
-    ".json", ".jsonl", ".ndjson", ".jsonc", ".json5", ".har", ".yaml", ".yml", ".toml",
-    ".xml", ".xsl", ".xslt", ".xsd", ".dtd", ".plist",
+    ".json", ".jsonl", ".ndjson", ".jsonc", ".json5", ".har", ".geojson", ".yaml", ".yml", ".toml",
+    ".xml", ".xsl", ".xslt", ".xsd", ".dtd", ".plist", ".gpx", ".kml",
     ".ini", ".cfg", ".conf", ".properties", ".env", ".envrc",
     ".proto", ".graphql", ".gql",
     # Database & build
@@ -209,7 +217,7 @@ TEXT_FILENAMES: frozenset[str] = frozenset({
 KNOWN_BINARY_EXTENSIONS: frozenset[str] = frozenset({
     ".dmg", ".pkg", ".app", ".exe", ".msi", ".deb", ".rpm", ".ipa",
     ".iso", ".img", ".vdi", ".vmdk", ".qcow2",
-    ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyc", ".pyd",
+    ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyd",
     ".zst", ".lz4", ".cab", ".cpio",
     ".vsd", ".sketch", ".ai", ".blend", ".max", ".3ds",
     ".eot",
@@ -227,6 +235,7 @@ MAX_RENDER_SIZE: dict[PanelId, int] = {
     PanelId.IMAGE: 50 * 1024 * 1024,
     PanelId.DIFF: 20 * 1024 * 1024,
     PanelId.HAR: 100 * 1024 * 1024,
+    PanelId.GEO: 100 * 1024 * 1024,
 }
 
 _CONTENT_TO_PANEL: dict[ContentKind, PanelId] = {

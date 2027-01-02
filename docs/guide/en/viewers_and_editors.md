@@ -102,6 +102,10 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | **Patches** | `.diff`, `.patch` | `DiffPanel` with a file list and coloured changes. |
 | **HTTP Archives** | `.har` | `HarPanel` with a request table, waterfall and message details. |
 | **Torrents** | `.torrent` | `TorrentPanel` with metadata, trackers and the file tree. |
+| **Numeric Arrays** | `.npy`, `.npz` | `ArrayPanel` with statistics and a paged value table. |
+| **AI Model Weights** | `.safetensors`, `.gguf` | `ModelHeaderPanel` with parameters, tensors and metadata. |
+| **Python Bytecode & Pickles** | `.pyc`, `.pkl`, `.pickle` | `BytecodePanel` with a static instruction listing. |
+| **Maps & GPS Tracks** | `.geojson`, `.gpx`, `.kml` | `GeoPanel` with an offline drawing, distance and elevation. |
 | **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.7z` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
 
 ### 2.5 Metadata Property Fallback (`QuickViewPropertiesWidget`)
@@ -382,6 +386,24 @@ All of these viewers only read: nothing is downloaded, unpacked or executed. Pre
 #### 3.5.4 Torrents (`TorrentPanel`)
 
 - Shows the InfoHash, size, pieces, trackers and the folders and files of the content.
+
+#### 3.5.5 Numeric Arrays (`ArrayPanel`)
+
+- Shows shape, type and statistics, and any two-dimensional slice of the values. Arrays are mapped from disk, so size hardly matters. Statistics of arrays with more than a million values come from an evenly spread sample.
+- Arrays with pickled Python objects are refused, because loading them could run code.
+
+#### 3.5.6 AI Model Weights (`ModelHeaderPanel`)
+
+- Reads only the header of `.safetensors` and `.gguf` files: architecture, parameter count, data types, every tensor, and the metadata.
+
+#### 3.5.7 Python Bytecode and Pickles (`BytecodePanel`)
+
+- Lists instructions without importing, unpickling or running anything. For pickles it also names the functions and classes that loading would import.
+- `.pyc` files of other Python versions show their header only.
+
+#### 3.5.8 Maps and GPS Tracks (`GeoPanel`)
+
+- Draws tracks, routes, areas and waypoints from the file alone, without map tiles or network access. Shows distance, elevation range and gain, and the coordinates of the selected feature.
 
 ---
 

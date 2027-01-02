@@ -19544,3 +19544,181 @@ msgstr "começa com"
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
 msgid "the file is larger than %s"
 msgstr "o ficheiro é maior do que %s"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:81
+msgid "ATBOffice could not be started."
+msgstr "Não foi possível iniciar o ATBOffice."
+
+#: src/atbcmder/core/office_bridge.py:146
+msgid "Accept entry (Enter)"
+msgstr "Aceitar entrada (Enter)"
+
+#: src/atbcmder/ui/office_editor.py:467
+msgid "Align Center"
+msgstr "Centrar"
+
+#: src/atbcmder/ui/office_editor.py:466
+msgid "Align Left"
+msgstr "Alinhar à esquerda"
+
+#: src/atbcmder/ui/office_editor.py:468
+msgid "Align Right"
+msgstr "Alinhar à direita"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:107
+msgid "Basic Office editing — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"Edição básica do Office — Obtenha o ATBOffice completo em office"
+".aitobox.com"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:105
+msgid "Basic Office preview — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"Pré-visualização básica do Office — Obtenha o ATBOffice completo"
+" em office.aitobox.com"
+
+#: src/atbcmder/ui/office_editor.py:463
+msgid "Bold"
+msgstr "Negrito"
+
+#: src/atbcmder/core/office_bridge.py:145
+msgid "Cancel (Esc)"
+msgstr "Cancelar (Esc)"
+
+#: src/atbcmder/core/office_bridge.py:144
+msgid "Defined names"
+msgstr "Nomes definidos"
+
+#: src/atbcmder/core/office_bridge.py:141
+msgid "Document page"
+msgstr "Página do documento"
+
+#: src/atbcmder/ui/office_editor.py:510
+msgid ""
+"File '%s' has unsaved changes.\nDo you want to save them before "
+"opening it in ATBOffice?"
+msgstr ""
+"O arquivo '%s' possui alterações não salvas.\nQuer guardá-las an"
+"tes de o abrir no ATBOffice?"
+
+#: src/atbcmder/core/office_bridge.py:134
+msgid "File not found: {path}"
+msgstr "Arquivo não encontrado: {path}"
+
+#: src/atbcmder/core/office_bridge.py:148
+msgid "First sheet"
+msgstr "Primeira folha"
+
+#: src/atbcmder/ui/office_editor.py:477
+msgid "Font Size"
+msgstr "Tamanho da fonte"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:112
+msgid "Get ATBOffice"
+msgstr "Obter o ATBOffice"
+
+#: src/atbcmder/core/office_bridge.py:130
+msgid "Incorrect password. Unable to open document."
+msgstr "Palavra-passe incorreta. Não é possível abrir o documento."
+
+#: src/atbcmder/ui/office_editor.py:464
+msgid "Italic"
+msgstr "Itálico"
+
+#: src/atbcmder/ui/office_editor.py:469
+msgid "Justify"
+msgstr "Justificar"
+
+#: src/atbcmder/core/office_bridge.py:151
+msgid "Last sheet"
+msgstr "Última folha"
+
+#: src/atbcmder/core/office_bridge.py:143
+msgid "Name box: go to a cell or range"
+msgstr "Caixa de nome: ir para uma célula ou intervalo"
+
+#: src/atbcmder/core/office_bridge.py:150
+msgid "Next sheet"
+msgstr "Folha seguinte"
+
+#: src/atbcmder/ui/office_editor.py:418
+#: src/atbcmder/ui/office_editor.py:454
+msgid "Office Editor"
+msgstr "Editor do Office"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:111
+msgid "Open in ATBOffice"
+msgstr "Abrir no ATBOffice"
+
+#: src/atbcmder/core/office_bridge.py:149
+msgid "Previous sheet"
+msgstr "Folha anterior"
+
+#: src/atbcmder/ui/office_editor.py:441
+msgid "Save As %s…"
+msgstr "Guardar como %s…"
+
+#: src/atbcmder/core/office_bridge.py:142
+msgid "Slide"
+msgstr "Diapositivo"
+
+#: src/atbcmder/core/office_bridge.py:140
+msgid "The value entered is outside the allowed validation range."
+msgstr "O valor introduzido está fora do intervalo de validação permitido."
+
+#: src/atbcmder/core/office_bridge.py:131
+msgid "This document is password-protected. Enter the password to open it."
+msgstr ""
+"Este documento está protegido por palavra-passe. Introduza a pal"
+"avra-passe para o abrir."
+
+#: src/atbcmder/ui/office_editor.py:199
+msgid "This file is too large to edit here."
+msgstr "Este ficheiro é demasiado grande para ser editado aqui."
+
+#: src/atbcmder/ui/universal_viewer/office_panel.py:106
+#: src/atbcmder/ui/universal_viewer/office_panel.py:260
+msgid "This file is too large to preview."
+msgstr "Este ficheiro é demasiado grande para pré-visualizar."
+
+#: src/atbcmder/ui/office_editor.py:346
+msgid ""
+"This format cannot be protected. The copy will open without a pa"
+"ssword. Save anyway?"
+msgstr ""
+"Este formato não pode ser protegido. A cópia abrirá sem palavra-"
+"passe. Guardar mesmo assim?"
+
+#: src/atbcmder/ui/office_editor.py:439
+msgid ""
+"This format cannot be saved in place. Save a %s copy to keep you"
+"r changes."
+msgstr ""
+"Este formato não pode ser guardado no mesmo ficheiro. Guarde uma"
+" cópia %s para manter as alterações."
+
+#: src/atbcmder/core/office_bridge.py:147
+msgid "Type a value or formula…"
+msgstr "Escreva um valor ou uma fórmula…"
+
+#: src/atbcmder/core/office_bridge.py:138
+msgid "Unable to open {0}: {1}"
+msgstr "Não é possível abrir {0}: {1}"
+
+#: src/atbcmder/core/office_bridge.py:135
+msgid "Unable to open “{name}”: the file is corrupted or unreadable."
+msgstr ""
+"Não é possível abrir “{name}”: o ficheiro está danificado ou ile"
+"gível."
+
+#: src/atbcmder/ui/office_editor.py:465
+msgid "Underline"
+msgstr "Sublinhado"
+
+#: src/atbcmder/ui/universal_viewer/office_support.py:90
+msgid "Unlock…"
+msgstr "Desbloquear…"
+
+#: src/atbcmder/core/office_bridge.py:139
+msgid "Unsupported legacy binary file format."
+msgstr "Formato de ficheiro binário antigo não suportado."

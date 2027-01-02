@@ -19495,3 +19495,177 @@ msgstr "ile başlar"
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
 msgid "the file is larger than %s"
 msgstr "dosya %s boyutundan büyük"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:81
+msgid "ATBOffice could not be started."
+msgstr "ATBOffice başlatılamadı."
+
+#: src/atbcmder/core/office_bridge.py:146
+msgid "Accept entry (Enter)"
+msgstr "Girişi onayla (Enter)"
+
+#: src/atbcmder/ui/office_editor.py:467
+msgid "Align Center"
+msgstr "Ortala"
+
+#: src/atbcmder/ui/office_editor.py:466
+msgid "Align Left"
+msgstr "Sola Hizala"
+
+#: src/atbcmder/ui/office_editor.py:468
+msgid "Align Right"
+msgstr "Sağa Hizala"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:107
+msgid "Basic Office editing — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"Temel Office düzenleme — ATBOffice'in tam sürümünü office.aitobo"
+"x.com adresinden edinin"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:105
+msgid "Basic Office preview — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"Temel Office önizlemesi — ATBOffice'in tam sürümünü office.aitob"
+"ox.com adresinden edinin"
+
+#: src/atbcmder/ui/office_editor.py:463
+msgid "Bold"
+msgstr "Kalın"
+
+#: src/atbcmder/core/office_bridge.py:145
+msgid "Cancel (Esc)"
+msgstr "İptal (Esc)"
+
+#: src/atbcmder/core/office_bridge.py:144
+msgid "Defined names"
+msgstr "Tanımlı adlar"
+
+#: src/atbcmder/core/office_bridge.py:141
+msgid "Document page"
+msgstr "Belge sayfası"
+
+#: src/atbcmder/ui/office_editor.py:510
+msgid ""
+"File '%s' has unsaved changes.\nDo you want to save them before "
+"opening it in ATBOffice?"
+msgstr ""
+"'%s' dosyasında kaydedilmemiş değişiklikler var.\nATBOffice'te a"
+"çmadan önce bunları kaydetmek ister misiniz?"
+
+#: src/atbcmder/core/office_bridge.py:134
+msgid "File not found: {path}"
+msgstr "Dosya bulunamadı: {path}"
+
+#: src/atbcmder/core/office_bridge.py:148
+msgid "First sheet"
+msgstr "İlk sayfa"
+
+#: src/atbcmder/ui/office_editor.py:477
+msgid "Font Size"
+msgstr "Yazı tipi boyutu"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:112
+msgid "Get ATBOffice"
+msgstr "ATBOffice'i Edinin"
+
+#: src/atbcmder/core/office_bridge.py:130
+msgid "Incorrect password. Unable to open document."
+msgstr "Yanlış şifre. Belge açılamıyor."
+
+#: src/atbcmder/ui/office_editor.py:464
+msgid "Italic"
+msgstr "İtalik"
+
+#: src/atbcmder/ui/office_editor.py:469
+msgid "Justify"
+msgstr "İki Yana Yasla"
+
+#: src/atbcmder/core/office_bridge.py:151
+msgid "Last sheet"
+msgstr "Son sayfa"
+
+#: src/atbcmder/core/office_bridge.py:143
+msgid "Name box: go to a cell or range"
+msgstr "Ad kutusu: bir hücreye veya aralığa git"
+
+#: src/atbcmder/core/office_bridge.py:150
+msgid "Next sheet"
+msgstr "Sonraki sayfa"
+
+#: src/atbcmder/ui/office_editor.py:418
+#: src/atbcmder/ui/office_editor.py:454
+msgid "Office Editor"
+msgstr "Office Düzenleyici"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:111
+msgid "Open in ATBOffice"
+msgstr "ATBOffice'te Aç"
+
+#: src/atbcmder/core/office_bridge.py:149
+msgid "Previous sheet"
+msgstr "Önceki sayfa"
+
+#: src/atbcmder/ui/office_editor.py:441
+msgid "Save As %s…"
+msgstr "%s Olarak Kaydet…"
+
+#: src/atbcmder/core/office_bridge.py:142
+msgid "Slide"
+msgstr "Slayt"
+
+#: src/atbcmder/core/office_bridge.py:140
+msgid "The value entered is outside the allowed validation range."
+msgstr "Girilen değer, izin verilen doğrulama aralığının dışında."
+
+#: src/atbcmder/core/office_bridge.py:131
+msgid "This document is password-protected. Enter the password to open it."
+msgstr "Bu belge şifreyle korunuyor. Açmak için şifreyi girin."
+
+#: src/atbcmder/ui/office_editor.py:199
+msgid "This file is too large to edit here."
+msgstr "Bu dosya burada düzenlenemeyecek kadar büyük."
+
+#: src/atbcmder/ui/universal_viewer/office_panel.py:106
+#: src/atbcmder/ui/universal_viewer/office_panel.py:260
+msgid "This file is too large to preview."
+msgstr "Bu dosya önizlenemeyecek kadar büyük."
+
+#: src/atbcmder/ui/office_editor.py:346
+msgid ""
+"This format cannot be protected. The copy will open without a pa"
+"ssword. Save anyway?"
+msgstr ""
+"Bu biçim korunamaz. Kopya şifresiz açılacak. Yine de kaydedilsin"
+" mi?"
+
+#: src/atbcmder/ui/office_editor.py:439
+msgid ""
+"This format cannot be saved in place. Save a %s copy to keep you"
+"r changes."
+msgstr ""
+"Bu biçim yerinde kaydedilemez. Değişikliklerinizi korumak için b"
+"ir %s kopyası kaydedin."
+
+#: src/atbcmder/core/office_bridge.py:147
+msgid "Type a value or formula…"
+msgstr "Bir değer veya formül yazın…"
+
+#: src/atbcmder/core/office_bridge.py:138
+msgid "Unable to open {0}: {1}"
+msgstr "{0} açılamıyor: {1}"
+
+#: src/atbcmder/core/office_bridge.py:135
+msgid "Unable to open “{name}”: the file is corrupted or unreadable."
+msgstr "“{name}” açılamıyor: dosya bozuk veya okunamıyor."
+
+#: src/atbcmder/ui/office_editor.py:465
+msgid "Underline"
+msgstr "Altı Çizili"
+
+#: src/atbcmder/ui/universal_viewer/office_support.py:90
+msgid "Unlock…"
+msgstr "Kilidi Aç…"
+
+#: src/atbcmder/core/office_bridge.py:139
+msgid "Unsupported legacy binary file format."
+msgstr "Desteklenmeyen eski ikili dosya biçimi."

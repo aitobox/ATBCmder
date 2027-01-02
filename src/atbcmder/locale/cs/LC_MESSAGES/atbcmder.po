@@ -19454,3 +19454,179 @@ msgstr "začíná na"
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
 msgid "the file is larger than %s"
 msgstr "soubor je větší než %s"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:81
+msgid "ATBOffice could not be started."
+msgstr "ATBOffice se nepodařilo spustit."
+
+#: src/atbcmder/core/office_bridge.py:146
+msgid "Accept entry (Enter)"
+msgstr "Potvrdit zadání (Enter)"
+
+#: src/atbcmder/ui/office_editor.py:467
+msgid "Align Center"
+msgstr "Zarovnat na střed"
+
+#: src/atbcmder/ui/office_editor.py:466
+msgid "Align Left"
+msgstr "Zarovnat vlevo"
+
+#: src/atbcmder/ui/office_editor.py:468
+msgid "Align Right"
+msgstr "Zarovnat vpravo"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:107
+msgid "Basic Office editing — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"Základní úpravy Office — úplný ATBOffice získáte na office.aitob"
+"ox.com"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:105
+msgid "Basic Office preview — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"Základní náhled Office — úplný ATBOffice získáte na office.aitob"
+"ox.com"
+
+#: src/atbcmder/ui/office_editor.py:463
+msgid "Bold"
+msgstr "Tučné"
+
+#: src/atbcmder/core/office_bridge.py:145
+msgid "Cancel (Esc)"
+msgstr "Zrušit (Esc)"
+
+#: src/atbcmder/core/office_bridge.py:144
+msgid "Defined names"
+msgstr "Definované názvy"
+
+#: src/atbcmder/core/office_bridge.py:141
+msgid "Document page"
+msgstr "Stránka dokumentu"
+
+#: src/atbcmder/ui/office_editor.py:510
+msgid ""
+"File '%s' has unsaved changes.\nDo you want to save them before "
+"opening it in ATBOffice?"
+msgstr ""
+"Soubor '%s' obsahuje neuložené změny.\nChcete je uložit před ote"
+"vřením v ATBOffice?"
+
+#: src/atbcmder/core/office_bridge.py:134
+msgid "File not found: {path}"
+msgstr "Soubor nenalezen: {path}"
+
+#: src/atbcmder/core/office_bridge.py:148
+msgid "First sheet"
+msgstr "První list"
+
+#: src/atbcmder/ui/office_editor.py:477
+msgid "Font Size"
+msgstr "Velikost písma"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:112
+msgid "Get ATBOffice"
+msgstr "Získat ATBOffice"
+
+#: src/atbcmder/core/office_bridge.py:130
+msgid "Incorrect password. Unable to open document."
+msgstr "Nesprávné heslo. Dokument nelze otevřít."
+
+#: src/atbcmder/ui/office_editor.py:464
+msgid "Italic"
+msgstr "Kurzíva"
+
+#: src/atbcmder/ui/office_editor.py:469
+msgid "Justify"
+msgstr "Zarovnat do bloku"
+
+#: src/atbcmder/core/office_bridge.py:151
+msgid "Last sheet"
+msgstr "Poslední list"
+
+#: src/atbcmder/core/office_bridge.py:143
+msgid "Name box: go to a cell or range"
+msgstr "Pole názvů: přejít na buňku nebo oblast"
+
+#: src/atbcmder/core/office_bridge.py:150
+msgid "Next sheet"
+msgstr "Další list"
+
+#: src/atbcmder/ui/office_editor.py:418
+#: src/atbcmder/ui/office_editor.py:454
+msgid "Office Editor"
+msgstr "Editor Office"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:111
+msgid "Open in ATBOffice"
+msgstr "Otevřít v ATBOffice"
+
+#: src/atbcmder/core/office_bridge.py:149
+msgid "Previous sheet"
+msgstr "Předchozí list"
+
+#: src/atbcmder/ui/office_editor.py:441
+msgid "Save As %s…"
+msgstr "Uložit jako %s…"
+
+#: src/atbcmder/core/office_bridge.py:142
+msgid "Slide"
+msgstr "Snímek"
+
+#: src/atbcmder/core/office_bridge.py:140
+msgid "The value entered is outside the allowed validation range."
+msgstr "Zadaná hodnota je mimo povolený rozsah ověření."
+
+#: src/atbcmder/core/office_bridge.py:131
+msgid "This document is password-protected. Enter the password to open it."
+msgstr ""
+"Tento dokument je chráněn heslem. Chcete-li jej otevřít, zadejte"
+" heslo."
+
+#: src/atbcmder/ui/office_editor.py:199
+msgid "This file is too large to edit here."
+msgstr "Tento soubor je příliš velký na to, aby se zde dal upravovat."
+
+#: src/atbcmder/ui/universal_viewer/office_panel.py:106
+#: src/atbcmder/ui/universal_viewer/office_panel.py:260
+msgid "This file is too large to preview."
+msgstr "Tento soubor je příliš velký pro náhled."
+
+#: src/atbcmder/ui/office_editor.py:346
+msgid ""
+"This format cannot be protected. The copy will open without a pa"
+"ssword. Save anyway?"
+msgstr ""
+"Tento formát nelze chránit. Kopie se otevře bez hesla. Přesto ul"
+"ožit?"
+
+#: src/atbcmder/ui/office_editor.py:439
+msgid ""
+"This format cannot be saved in place. Save a %s copy to keep you"
+"r changes."
+msgstr ""
+"Tento formát nelze uložit na místě. Chcete-li zachovat změny, ul"
+"ožte kopii %s."
+
+#: src/atbcmder/core/office_bridge.py:147
+msgid "Type a value or formula…"
+msgstr "Zadejte hodnotu nebo vzorec…"
+
+#: src/atbcmder/core/office_bridge.py:138
+msgid "Unable to open {0}: {1}"
+msgstr "Nelze otevřít {0}: {1}"
+
+#: src/atbcmder/core/office_bridge.py:135
+msgid "Unable to open “{name}”: the file is corrupted or unreadable."
+msgstr "Nelze otevřít „{name}“: soubor je poškozený nebo nečitelný."
+
+#: src/atbcmder/ui/office_editor.py:465
+msgid "Underline"
+msgstr "Podtržené"
+
+#: src/atbcmder/ui/universal_viewer/office_support.py:90
+msgid "Unlock…"
+msgstr "Odemknout…"
+
+#: src/atbcmder/core/office_bridge.py:139
+msgid "Unsupported legacy binary file format."
+msgstr "Nepodporovaný starší binární formát souboru."

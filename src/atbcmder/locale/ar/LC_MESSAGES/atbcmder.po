@@ -16728,3 +16728,175 @@ msgstr "يبدأ بـ"
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
 msgid "the file is larger than %s"
 msgstr "حجم الملف أكبر من %s"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:81
+msgid "ATBOffice could not be started."
+msgstr "تعذر بدء تشغيل ATBOffice."
+
+#: src/atbcmder/core/office_bridge.py:146
+msgid "Accept entry (Enter)"
+msgstr "قبول الإدخال (Enter)"
+
+#: src/atbcmder/ui/office_editor.py:467
+msgid "Align Center"
+msgstr "توسيط"
+
+#: src/atbcmder/ui/office_editor.py:466
+msgid "Align Left"
+msgstr "محاذاة إلى اليسار"
+
+#: src/atbcmder/ui/office_editor.py:468
+msgid "Align Right"
+msgstr "محاذاة إلى اليمين"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:107
+msgid "Basic Office editing — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"تحرير Office أساسي — احصل على ATBOffice الكامل من office.aitobox"
+".com"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:105
+msgid "Basic Office preview — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"معاينة Office أساسية — احصل على ATBOffice الكامل من office.aitob"
+"ox.com"
+
+#: src/atbcmder/ui/office_editor.py:463
+msgid "Bold"
+msgstr "غامق"
+
+#: src/atbcmder/core/office_bridge.py:145
+msgid "Cancel (Esc)"
+msgstr "إلغاء (Esc)"
+
+#: src/atbcmder/core/office_bridge.py:144
+msgid "Defined names"
+msgstr "الأسماء المعرّفة"
+
+#: src/atbcmder/core/office_bridge.py:141
+msgid "Document page"
+msgstr "صفحة المستند"
+
+#: src/atbcmder/ui/office_editor.py:510
+msgid ""
+"File '%s' has unsaved changes.\nDo you want to save them before "
+"opening it in ATBOffice?"
+msgstr ""
+"يحتوي الملف '%s' على تغييرات غير محفوظة.\nهل تريد حفظها قبل فتحه"
+" في ATBOffice؟"
+
+#: src/atbcmder/core/office_bridge.py:134
+msgid "File not found: {path}"
+msgstr "لم يتم العثور على الملف: {path}"
+
+#: src/atbcmder/core/office_bridge.py:148
+msgid "First sheet"
+msgstr "الورقة الأولى"
+
+#: src/atbcmder/ui/office_editor.py:477
+msgid "Font Size"
+msgstr "حجم الخط"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:112
+msgid "Get ATBOffice"
+msgstr "الحصول على ATBOffice"
+
+#: src/atbcmder/core/office_bridge.py:130
+msgid "Incorrect password. Unable to open document."
+msgstr "كلمة مرور غير صحيحة. يتعذر فتح المستند."
+
+#: src/atbcmder/ui/office_editor.py:464
+msgid "Italic"
+msgstr "مائل"
+
+#: src/atbcmder/ui/office_editor.py:469
+msgid "Justify"
+msgstr "ضبط"
+
+#: src/atbcmder/core/office_bridge.py:151
+msgid "Last sheet"
+msgstr "الورقة الأخيرة"
+
+#: src/atbcmder/core/office_bridge.py:143
+msgid "Name box: go to a cell or range"
+msgstr "مربع الاسم: الانتقال إلى خلية أو نطاق"
+
+#: src/atbcmder/core/office_bridge.py:150
+msgid "Next sheet"
+msgstr "الورقة التالية"
+
+#: src/atbcmder/ui/office_editor.py:418
+#: src/atbcmder/ui/office_editor.py:454
+msgid "Office Editor"
+msgstr "محرر Office"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:111
+msgid "Open in ATBOffice"
+msgstr "فتح في ATBOffice"
+
+#: src/atbcmder/core/office_bridge.py:149
+msgid "Previous sheet"
+msgstr "الورقة السابقة"
+
+#: src/atbcmder/ui/office_editor.py:441
+msgid "Save As %s…"
+msgstr "حفظ باسم %s…"
+
+#: src/atbcmder/core/office_bridge.py:142
+msgid "Slide"
+msgstr "شريحة"
+
+#: src/atbcmder/core/office_bridge.py:140
+msgid "The value entered is outside the allowed validation range."
+msgstr "القيمة المدخلة خارج نطاق التحقق المسموح به."
+
+#: src/atbcmder/core/office_bridge.py:131
+msgid "This document is password-protected. Enter the password to open it."
+msgstr "هذا المستند محمي بكلمة مرور. أدخل كلمة المرور لفتحه."
+
+#: src/atbcmder/ui/office_editor.py:199
+msgid "This file is too large to edit here."
+msgstr "هذا الملف كبير جدًا بحيث لا يمكن تحريره هنا."
+
+#: src/atbcmder/ui/universal_viewer/office_panel.py:106
+#: src/atbcmder/ui/universal_viewer/office_panel.py:260
+msgid "This file is too large to preview."
+msgstr "هذا الملف كبير جدًا بحيث لا يمكن معاينته."
+
+#: src/atbcmder/ui/office_editor.py:346
+msgid ""
+"This format cannot be protected. The copy will open without a pa"
+"ssword. Save anyway?"
+msgstr ""
+"لا يمكن حماية هذا التنسيق. ستُفتح النسخة بدون كلمة مرور. هل تريد"
+" الحفظ على أي حال؟"
+
+#: src/atbcmder/ui/office_editor.py:439
+msgid ""
+"This format cannot be saved in place. Save a %s copy to keep you"
+"r changes."
+msgstr "لا يمكن حفظ هذا التنسيق في مكانه. احفظ نسخة %s للاحتفاظ بتغييراتك."
+
+#: src/atbcmder/core/office_bridge.py:147
+msgid "Type a value or formula…"
+msgstr "اكتب قيمة أو صيغة…"
+
+#: src/atbcmder/core/office_bridge.py:138
+msgid "Unable to open {0}: {1}"
+msgstr "يتعذر فتح {0}: {1}"
+
+#: src/atbcmder/core/office_bridge.py:135
+msgid "Unable to open “{name}”: the file is corrupted or unreadable."
+msgstr "يتعذر فتح “{name}”: الملف تالف أو غير قابل للقراءة."
+
+#: src/atbcmder/ui/office_editor.py:465
+msgid "Underline"
+msgstr "تسطير"
+
+#: src/atbcmder/ui/universal_viewer/office_support.py:90
+msgid "Unlock…"
+msgstr "إلغاء القفل…"
+
+#: src/atbcmder/core/office_bridge.py:139
+msgid "Unsupported legacy binary file format."
+msgstr "تنسيق ملف ثنائي قديم غير مدعوم."

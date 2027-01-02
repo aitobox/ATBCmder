@@ -35,5 +35,20 @@ if [ -d "$DISCOVERY_DIR" ]; then
     find "$DISCOVERY_DIR" -type f ! -name "drive.v3.json" -delete
 fi
 
+# ATBOffice ships CJK fonts, dictionaries and catalogs (70 MB) that the embedded engine
+# does without. A build that lacks the Latin fonts would lay documents out differently.
+OFFICE_RESOURCES="$APP_BUNDLE/Contents/MacOS/atboffice/resources"
+rm -rf "$OFFICE_RESOURCES/fonts/cjk" "$OFFICE_RESOURCES/dict" "$OFFICE_RESOURCES/locale"
+if [ ! -f "$OFFICE_RESOURCES/fonts/Carlito-Regular.ttf" ]; then
+    echo "❌ Error: Carlito-Regular.ttf missing from $OFFICE_RESOURCES/fonts." >&2
+    exit 1
+fi
+for unwanted in fonts/cjk dict locale; do
+    if [ -e "$OFFICE_RESOURCES/$unwanted" ]; then
+        echo "❌ Error: $OFFICE_RESOURCES/$unwanted must not be bundled." >&2
+        exit 1
+    fi
+done
+
 AFTER_KB=$(du -sk "$APP_BUNDLE" | cut -f1)
 echo "   -> Pruned $(( (BEFORE_KB - AFTER_KB) / 1024 )) MB ($(( BEFORE_KB / 1024 )) MB -> $(( AFTER_KB / 1024 )) MB)."

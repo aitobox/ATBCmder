@@ -46,6 +46,7 @@ from .office_odf import (
     extract_pptx_charts_and_smartart,
     parse_odp_slides,
 )
+from .ooxml_open import open_presentation
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
 from .viewer_palette import viewer_palette
@@ -664,7 +665,9 @@ class PresentationPanel(BaseViewerPanel):
     MAX_RENDER_SIZE: int = 50 * 1024 * 1024
     #: Bytes scanned for text records in a legacy .ppt.
     MAX_LEGACY_PPT_BYTES: int = 16 * 1024 * 1024
-    SUPPORTED_EXTENSIONS = frozenset({".pptx", ".ppt", ".odp", ".key"})
+    SUPPORTED_EXTENSIONS = frozenset({
+        ".pptx", ".pptm", ".ppsx", ".ppsm", ".potx", ".potm", ".ppt", ".odp", ".key",
+    })
     REQUIRED_PACKAGES = ["python-pptx"]
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS
@@ -1305,9 +1308,7 @@ class PresentationPanel(BaseViewerPanel):
                 self._update_footer_state(0)
                 return
 
-            from pptx import Presentation
-
-            prs = Presentation(filepath)
+            prs = open_presentation(filepath)
             slides = list(prs.slides)
             total = len(slides)
 

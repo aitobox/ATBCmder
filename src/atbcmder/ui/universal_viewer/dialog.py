@@ -304,22 +304,23 @@ class UniversalViewerDialog(QMainWindow):
 
     def _can_edit_current_file(self) -> bool:
         """F4 handoff is offered for editable files that are not VFS temp copies."""
-        from atbcmder.core.file_type_registry import EditorKind, resolve_editor_kind
+        from atbcmder.core.external_app_finder import is_builtin_editable
         from atbcmder.core.vfs_temp import vfs_temp_root
         try:
             is_temp = os.path.commonpath([self.filepath, str(vfs_temp_root())]) == str(vfs_temp_root())
         except ValueError:
             is_temp = False
-        return not is_temp and resolve_editor_kind(self.filepath) is not EditorKind.EXTERNAL_ONLY
+        return not is_temp and is_builtin_editable(self.filepath)
 
     def edit_current_file(self) -> None:
-        """Open the viewed file in the image or text editor (F4)."""
+        """Open the viewed file in the image, Office or text editor (F4)."""
         if not self._can_edit_current_file():
             return
         owner = self.parent()
         if owner is not None and hasattr(owner, "_open_editor"):
             owner._open_editor(self.filepath)
             return
+        from atbcmder.core import office_bridge
         from atbcmder.core.file_type_registry import EditorKind, resolve_editor_kind
         if resolve_editor_kind(self.filepath) is EditorKind.IMAGE:
             from ..image_editor import ImageEditorDialog
@@ -328,6 +329,11 @@ class UniversalViewerDialog(QMainWindow):
             # submit its reclaim hint here (exactly once, on accepted close).
             image_editor.closed.connect(_request_editor_reclaim, Qt.ConnectionType.SingleShotConnection)
             editor: QWidget = image_editor
+        elif office_bridge.can_edit(self.filepath):
+            from ..office_editor import OfficeEditorDialog
+            office_editor = OfficeEditorDialog(self.filepath, owner)
+            office_editor.closed.connect(_request_editor_reclaim, Qt.ConnectionType.SingleShotConnection)
+            editor = office_editor
         else:
             from ..editor import EditorWindow
             text_editor = EditorWindow(self.filepath, owner)
@@ -385,7 +391,7 @@ class UniversalViewerDialog(QMainWindow):
         Panels that render whole files on the GUI thread declare a size cap;
         larger files fall back to TextPanel, which loads in chunks.
         """
-        return panel_class_for_file(filepath)
+        return panel_class_for_file(filepath, context="viewer")
 
     def _connect_panel(self, panel: BaseViewerPanel) -> None:
         panel.request_prev_file.connect(self.navigate_prev_file)

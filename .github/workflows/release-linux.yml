@@ -53,7 +53,7 @@ jobs:
 
       - name: Install packaging tools
         run: |
-          dnf install -y patchelf ccache file binutils xz
+          dnf install -y git patchelf ccache file binutils xz
           # Unpack manylinux static libpython required by Nuitka standalone embedding.
           (cd /opt/_internal && tar xf static-libs-for-embedding-only.tar.xz)
           # XCB glue libraries bundled into the portable tarball; xcb-util-cursor comes from EPEL.
@@ -176,7 +176,7 @@ jobs:
           sed -i 's|http://deb.debian.org/debian-security|http://archive.debian.org/debian-security|g' /etc/apt/sources.list
           apt-get -o Acquire::Check-Valid-Until=false update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            curl patchelf ccache file binutils \
+            curl git patchelf ccache file binutils \
             libxcb-cursor0 libxcb-util1 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-icccm4 \
             libxcb-shape0 libxcb-xinerama0 libxcb-xinput0 libzstd1 libatomic1 \
             libbrotli1 libsm6 libice6 libtiff5 libwebp6 libwebpdemux2 libwebpmux3

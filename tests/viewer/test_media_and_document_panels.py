@@ -15,6 +15,8 @@ from PySide6.QtCore import QPoint, QSize, Qt
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
+from atbcmder.core import office_bridge
+from atbcmder.core.file_type_registry import PanelId
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import ptr, setup as i18n_setup, tr
 from tests.viewer._palettes import create_dark_palette, create_light_palette
@@ -828,6 +830,7 @@ def test_p1_134_presentation_panel_guards_shortcuts_retranslate_and_dark_css(
 
     # Size cap routes huge PPTX to TextPanel in UniversalViewerDialog
     monkeypatch.setattr(PresentationPanel, "MAX_RENDER_SIZE", 10)
+    monkeypatch.setitem(office_bridge.MAX_OFFICE_RENDER_SIZE, PanelId.PRESENTATION, 10)
     dlg = UniversalViewerDialog(str(pptx_path))
     qtbot.addWidget(dlg)
     assert isinstance(dlg.stack.currentWidget(), TextPanel)

@@ -39,11 +39,14 @@ You or your organization must obtain a commercial license from **AiToBox** if yo
 - **Go System Helper (`atbsys` / `Mole` Attribution)**
   - The companion Go helper `atbsys` (`src/atbsys-bridge/`) is authored by AiToBox for system status inspection, disk analysis, cleanup, and app uninstallation. Selected system-cleaning and disk-analysis rules are adapted from [Mole](https://github.com/tw93/Mole) (**MIT**). Third-party Go packages used by `atbsys` retain their original licenses.
 
+- **Embedded Office Engine (`atboffice`)**
+  - The Office viewer and editor use [ATBOffice](https://github.com/aitobox/ATBOffice), also authored by AiToBox and dual-licensed (`AGPL-3.0-only OR LicenseRef-ATBOffice-Commercial`). Its bundled Carlito, Caladea and Tinos fonts keep their own licenses.
+
 ### 3.2 Other Bundled Open-Source Dependencies & Assets
 
 ATBCmder also relies on or bundles third-party libraries and assets (see `pyproject.toml` for the full dependency list):
 
-- **Runtime & File/Network Dependencies**: Libraries such as `paramiko` (LGPLv2.1), `py7zr` (LGPLv2.1), `pyzipper` (MIT), `fsspec` (BSD-3-Clause), `cryptography` (Apache-2.0 / BSD), `Pillow` (MIT-CMU), `lupa` (MIT), `pypdf` (BSD-3-Clause), `Markdown` (BSD-3-Clause), `Pygments` (BSD-2-Clause), `defusedxml` (PSF-2.0), `python-docx` / `python-pptx` / `openpyxl` (MIT), and `xlrd` (BSD-3-Clause).
+- **Runtime & File/Network Dependencies**: Libraries such as `paramiko` (LGPLv2.1), `py7zr` (LGPLv2.1), `pyzipper` (MIT), `fsspec` (BSD-3-Clause), `cryptography` (Apache-2.0 / BSD), `Pillow` (MIT-CMU), `lupa` (MIT), `pypdf` (BSD-3-Clause), `Markdown` (BSD-3-Clause), `Pygments` (BSD-2-Clause), `defusedxml` (PSF-2.0), `python-docx` / `python-pptx` / `openpyxl` (MIT), `xlrd` (BSD-3-Clause), `msoffcrypto-tool` (MIT), and `olefile` (BSD-2-Clause).
 - **Build & Packaging Toolchain**: `Nuitka` (Apache-2.0) and related build tools used to produce platform release packages.
 - **Bundled Icon Assets**: Bundled icon assets include `Lucide` icons licensed under the **ISC License**.
 

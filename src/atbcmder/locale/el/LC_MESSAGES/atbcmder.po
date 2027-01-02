@@ -19683,3 +19683,185 @@ msgstr "αρχίζει με"
 #: src/atbcmder/ui/universal_viewer/sqlite_inspector_drawer.py:547
 msgid "the file is larger than %s"
 msgstr "το αρχείο υπερβαίνει τα %s"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:81
+msgid "ATBOffice could not be started."
+msgstr "Δεν ήταν δυνατή η εκκίνηση του ATBOffice."
+
+#: src/atbcmder/core/office_bridge.py:146
+msgid "Accept entry (Enter)"
+msgstr "Αποδοχή καταχώρισης (Enter)"
+
+#: src/atbcmder/ui/office_editor.py:467
+msgid "Align Center"
+msgstr "Στοίχιση στο κέντρο"
+
+#: src/atbcmder/ui/office_editor.py:466
+msgid "Align Left"
+msgstr "Στοίχιση αριστερά"
+
+#: src/atbcmder/ui/office_editor.py:468
+msgid "Align Right"
+msgstr "Στοίχιση δεξιά"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:107
+msgid "Basic Office editing — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"Βασική επεξεργασία Office — Αποκτήστε το πλήρες ATBOffice στο of"
+"fice.aitobox.com"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:105
+msgid "Basic Office preview — Get full ATBOffice at office.aitobox.com"
+msgstr ""
+"Βασική προεπισκόπηση Office — Αποκτήστε το πλήρες ATBOffice στο "
+"office.aitobox.com"
+
+#: src/atbcmder/ui/office_editor.py:463
+msgid "Bold"
+msgstr "Έντονα"
+
+#: src/atbcmder/core/office_bridge.py:145
+msgid "Cancel (Esc)"
+msgstr "Άκυρο (Esc)"
+
+#: src/atbcmder/core/office_bridge.py:144
+msgid "Defined names"
+msgstr "Καθορισμένα ονόματα"
+
+#: src/atbcmder/core/office_bridge.py:141
+msgid "Document page"
+msgstr "Σελίδα εγγράφου"
+
+#: src/atbcmder/ui/office_editor.py:510
+msgid ""
+"File '%s' has unsaved changes.\nDo you want to save them before "
+"opening it in ATBOffice?"
+msgstr ""
+"Το αρχείο '%s' έχει μη αποθηκευμένες αλλαγές.\nΘέλετε να τις απο"
+"θηκεύσετε πριν το ανοίξετε στο ATBOffice;"
+
+#: src/atbcmder/core/office_bridge.py:134
+msgid "File not found: {path}"
+msgstr "Το αρχείο δεν βρέθηκε: {path}"
+
+#: src/atbcmder/core/office_bridge.py:148
+msgid "First sheet"
+msgstr "Πρώτο φύλλο"
+
+#: src/atbcmder/ui/office_editor.py:477
+msgid "Font Size"
+msgstr "Μέγεθος γραμματοσειράς"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:112
+msgid "Get ATBOffice"
+msgstr "Λήψη του ATBOffice"
+
+#: src/atbcmder/core/office_bridge.py:130
+msgid "Incorrect password. Unable to open document."
+msgstr ""
+"Λανθασμένος κωδικός πρόσβασης. Δεν είναι δυνατό το άνοιγμα του ε"
+"γγράφου."
+
+#: src/atbcmder/ui/office_editor.py:464
+msgid "Italic"
+msgstr "Πλάγια"
+
+#: src/atbcmder/ui/office_editor.py:469
+msgid "Justify"
+msgstr "Πλήρης στοίχιση"
+
+#: src/atbcmder/core/office_bridge.py:151
+msgid "Last sheet"
+msgstr "Τελευταίο φύλλο"
+
+#: src/atbcmder/core/office_bridge.py:143
+msgid "Name box: go to a cell or range"
+msgstr "Πλαίσιο ονόματος: μετάβαση σε κελί ή περιοχή"
+
+#: src/atbcmder/core/office_bridge.py:150
+msgid "Next sheet"
+msgstr "Επόμενο φύλλο"
+
+#: src/atbcmder/ui/office_editor.py:418
+#: src/atbcmder/ui/office_editor.py:454
+msgid "Office Editor"
+msgstr "Επεξεργαστής Office"
+
+#: src/atbcmder/ui/universal_viewer/office_upsell_bar.py:111
+msgid "Open in ATBOffice"
+msgstr "Άνοιγμα στο ATBOffice"
+
+#: src/atbcmder/core/office_bridge.py:149
+msgid "Previous sheet"
+msgstr "Προηγούμενο φύλλο"
+
+#: src/atbcmder/ui/office_editor.py:441
+msgid "Save As %s…"
+msgstr "Αποθήκευση ως %s…"
+
+#: src/atbcmder/core/office_bridge.py:142
+msgid "Slide"
+msgstr "Διαφάνεια"
+
+#: src/atbcmder/core/office_bridge.py:140
+msgid "The value entered is outside the allowed validation range."
+msgstr ""
+"Η τιμή που καταχωρίσατε είναι εκτός του επιτρεπόμενου εύρους επι"
+"κύρωσης."
+
+#: src/atbcmder/core/office_bridge.py:131
+msgid "This document is password-protected. Enter the password to open it."
+msgstr ""
+"Αυτό το έγγραφο προστατεύεται με κωδικό πρόσβασης. Πληκτρολογήστ"
+"ε τον κωδικό για να το ανοίξετε."
+
+#: src/atbcmder/ui/office_editor.py:199
+msgid "This file is too large to edit here."
+msgstr "Αυτό το αρχείο είναι πολύ μεγάλο για επεξεργασία εδώ."
+
+#: src/atbcmder/ui/universal_viewer/office_panel.py:106
+#: src/atbcmder/ui/universal_viewer/office_panel.py:260
+msgid "This file is too large to preview."
+msgstr "Αυτό το αρχείο είναι πολύ μεγάλο για προεπισκόπηση."
+
+#: src/atbcmder/ui/office_editor.py:346
+msgid ""
+"This format cannot be protected. The copy will open without a pa"
+"ssword. Save anyway?"
+msgstr ""
+"Αυτή η μορφή δεν μπορεί να προστατευτεί. Το αντίγραφο θα ανοίγει"
+" χωρίς κωδικό πρόσβασης. Αποθήκευση ούτως ή άλλως;"
+
+#: src/atbcmder/ui/office_editor.py:439
+msgid ""
+"This format cannot be saved in place. Save a %s copy to keep you"
+"r changes."
+msgstr ""
+"Αυτή η μορφή δεν μπορεί να αποθηκευτεί στο ίδιο αρχείο. Αποθηκεύ"
+"στε ένα αντίγραφο %s για να διατηρήσετε τις αλλαγές σας."
+
+#: src/atbcmder/core/office_bridge.py:147
+msgid "Type a value or formula…"
+msgstr "Πληκτρολογήστε τιμή ή τύπο…"
+
+#: src/atbcmder/core/office_bridge.py:138
+msgid "Unable to open {0}: {1}"
+msgstr "Δεν είναι δυνατό το άνοιγμα του {0}: {1}"
+
+#: src/atbcmder/core/office_bridge.py:135
+msgid "Unable to open “{name}”: the file is corrupted or unreadable."
+msgstr ""
+"Δεν είναι δυνατό το άνοιγμα του «{name}»: το αρχείο είναι κατεστ"
+"ραμμένο ή δεν διαβάζεται."
+
+#: src/atbcmder/ui/office_editor.py:465
+msgid "Underline"
+msgstr "Υπογράμμιση"
+
+#: src/atbcmder/ui/universal_viewer/office_support.py:90
+msgid "Unlock…"
+msgstr "Ξεκλείδωμα…"
+
+#: src/atbcmder/core/office_bridge.py:139
+msgid "Unsupported legacy binary file format."
+msgstr "Μη υποστηριζόμενη παλαιά δυαδική μορφή αρχείου."

@@ -44,6 +44,7 @@ class EditorKind(str, Enum):
 
     TEXT = "text"
     IMAGE = "image"
+    OFFICE = "office"
     EXTERNAL_ONLY = "external_only"
 
 
@@ -110,6 +111,12 @@ IMAGE_EDITABLE_EXTENSIONS: frozenset[str] = frozenset({
     ".jpg", ".jpeg", ".jfif", ".png", ".gif", ".bmp", ".webp", ".tiff", ".tif",
     ".ico", ".heic", ".psd",
 })
+# Formats the F4 Office editor opens; the engine still checks the content.
+OFFICE_EDITABLE_EXTENSIONS: frozenset[str] = frozenset({
+    ".docx", ".docm", ".dotx", ".dotm", ".rtf",
+    ".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".xlt",
+    ".pptx", ".pptm", ".ppsx", ".ppsm", ".potx", ".potm",
+})
 # Matches ArchiveInspectorPanel; other archive types fall back to the system app.
 ARCHIVE_EXTENSIONS: frozenset[str] = frozenset({
     ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".lzma", ".7z", ".rar",
@@ -121,9 +128,15 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.MEDIA: AUDIO_EXTENSIONS | VIDEO_EXTENSIONS,
     PanelId.PDF: frozenset({".pdf"}),
     PanelId.EPUB: frozenset({".epub"}),
-    PanelId.DOCUMENT: frozenset({".docx", ".doc", ".rtf", ".odt", ".pages"}),
-    PanelId.SPREADSHEET: frozenset({".csv", ".tsv", ".xlsx", ".xls", ".xlsm", ".ods", ".numbers"}),
-    PanelId.PRESENTATION: frozenset({".pptx", ".ppt", ".odp", ".key"}),
+    PanelId.DOCUMENT: frozenset({
+        ".docx", ".docm", ".dotx", ".dotm", ".doc", ".rtf", ".odt", ".pages",
+    }),
+    PanelId.SPREADSHEET: frozenset({
+        ".csv", ".tsv", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".xlt", ".ods", ".numbers",
+    }),
+    PanelId.PRESENTATION: frozenset({
+        ".pptx", ".pptm", ".ppsx", ".ppsm", ".potx", ".potm", ".ppt", ".odp", ".key",
+    }),
     PanelId.MARKDOWN: frozenset({".md", ".markdown"}),
     PanelId.DATA: frozenset({".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist"}),
     PanelId.SQLITE: frozenset({".sqlite", ".sqlite3", ".db"}),
@@ -405,6 +418,8 @@ def resolve_editor_kind(filepath: str, *, sniff: bool = True) -> EditorKind:
     ext = _suffix(filepath)
     if ext in IMAGE_EDITABLE_EXTENSIONS:
         return EditorKind.IMAGE
+    if ext in OFFICE_EDITABLE_EXTENSIONS:
+        return EditorKind.OFFICE
     if os.path.basename(filepath) in TEXT_FILENAMES or ext in TEXT_EDITABLE_EXTENSIONS:
         # ``a.out`` and friends: a text-looking name over compiled code.
         content = sniff_file(filepath) if sniff else None

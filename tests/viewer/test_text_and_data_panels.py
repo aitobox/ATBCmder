@@ -16,6 +16,8 @@ from PySide6.QtCore import QEvent, QThread, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QApplication
 
+from atbcmder.core import office_bridge
+from atbcmder.core.file_type_registry import PanelId
 from atbcmder.core.i18n import change_language, safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from tests.viewer._palettes import create_dark_palette, create_light_palette
@@ -165,6 +167,7 @@ def test_p1_120_size_caps_route_large_data_and_doc_to_text_panel(
 
     monkeypatch.setattr(DataPanel, "MAX_RENDER_SIZE", 128)
     monkeypatch.setattr(DocumentPanel, "MAX_RENDER_SIZE", 128)
+    monkeypatch.setitem(office_bridge.MAX_OFFICE_RENDER_SIZE, PanelId.DOCUMENT, 128)
 
     big_json = tmp_path / "big.json"
     big_json.write_text(json.dumps({"items": list(range(100))}), encoding="utf-8")

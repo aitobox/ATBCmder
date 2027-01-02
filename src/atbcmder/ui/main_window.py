@@ -31,6 +31,7 @@ from ..core.copy_options import CopyOptions
 from ..core.theme_manager import ThemeManager
 from ..core import i18n
 from ..core.vfs_temp import discard_vfs_temp as _discard_vfs_temp, make_archive_temp_dir, vfs_temp_dir
+from ..core import office_bridge
 from ..core.file_type_registry import EditorKind, resolve_editor_kind
 from ..core.fs_loaders import is_archive_vfs_path
 from ..core.i18n import tr, safe_tr
@@ -2064,7 +2065,11 @@ class MainWindow(
                 return
             _discard_vfs_temp(tmp_path)
 
-        def _on_save(_saved_path: str = "") -> None:
+        def _on_save(saved_path: str = "") -> None:
+            if saved_path and os.path.realpath(saved_path) != os.path.realpath(tmp_path):
+                # Save As made a local file; the temporary copy has nothing new to upload.
+                self._on_editor_file_saved(saved_path)
+                return
             state["active_uploads"] += 1
             if not hasattr(self, "_active_vfs_uploads"):
                 self._active_vfs_uploads = set()
@@ -2157,6 +2162,10 @@ class MainWindow(
             from .image_editor import ImageEditorDialog
             editor = ImageEditorDialog(tmp_path, self)
             editor.setWindowTitle(f"{filename} — {tr('Image Editor')}")
+        elif office_bridge.can_edit(tmp_path):
+            from .office_editor import OfficeEditorDialog
+            editor = OfficeEditorDialog(tmp_path, self)
+            editor.set_display_name(filename)
         else:
             editor = EditorDialog(tmp_path, self)
             editor.setWindowTitle(f"{filename} — {tr('Editor')}")
@@ -2226,8 +2235,11 @@ class MainWindow(
         if kind is EditorKind.IMAGE:
             from .image_editor import ImageEditorDialog
             editor = ImageEditorDialog(filepath, self)
+        elif office_bridge.can_edit(filepath):
+            from .office_editor import OfficeEditorDialog
+            editor = OfficeEditorDialog(filepath, self)
         else:
-            if kind is EditorKind.EXTERNAL_ONLY:
+            if kind in (EditorKind.EXTERNAL_ONLY, EditorKind.OFFICE):
                 if self._try_external_app_fallback(filepath, mode="edit"):
                     return None
             editor = EditorDialog(filepath, self)

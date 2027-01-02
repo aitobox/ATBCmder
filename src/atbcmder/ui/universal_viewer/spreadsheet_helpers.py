@@ -275,7 +275,7 @@ class WorkbookLoadRunnable(QRunnable):
             return
         payload: Optional[WorkbookLoadPayload] = None
         try:
-            if self._ext in (".xlsx", ".xlsm"):
+            if self._ext in (".xlsx", ".xlsm", ".xltx", ".xltm"):
                 import openpyxl
                 wb = openpyxl.load_workbook(self._filepath, read_only=True, data_only=True)
                 formula_wb = None
@@ -284,7 +284,7 @@ class WorkbookLoadRunnable(QRunnable):
                 except Exception:
                     formula_wb = None
                 payload = WorkbookLoadPayload(kind="xlsx", wb=wb, formula_wb=formula_wb)
-            elif self._ext == ".xls":
+            elif self._ext in (".xls", ".xlt"):
                 import xlrd
                 book = xlrd.open_workbook(self._filepath)
                 payload = WorkbookLoadPayload(kind="xls", xls_book=book)

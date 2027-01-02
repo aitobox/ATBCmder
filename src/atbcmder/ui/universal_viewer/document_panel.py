@@ -44,6 +44,7 @@ from .iwork_quicklook import (
     missing_iwork_preview_message,
 )
 from atbcmder.platform.capabilities import feature_available
+from .ooxml_open import open_word_document
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
@@ -295,9 +296,8 @@ class _DocxParseRunnable(QRunnable):
 
     def run(self) -> None:
         try:
-            import docx
             with _open_regular_binary(self._filepath) as fh:
-                doc = docx.Document(fh)
+                doc = open_word_document(fh)
             pages, total_words = DocxRenderer(doc, max_image_width=self._max_image_width).render()
             self.signals.finished.emit(self._generation, self._filepath, pages, total_words, None)
         except Exception as exc:
@@ -309,7 +309,7 @@ class DocumentPanel(BaseViewerPanel):
 
     MAX_RENDER_SIZE: int = 10 * 1024 * 1024
     ASYNC_PARSE_THRESHOLD: int = 128 * 1024
-    SUPPORTED_EXTENSIONS = frozenset({".docx", ".doc", ".rtf", ".odt", ".pages"})
+    SUPPORTED_EXTENSIONS = frozenset({".docx", ".docm", ".dotx", ".dotm", ".doc", ".rtf", ".odt", ".pages"})
     REQUIRED_PACKAGES = ["python-docx"]
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.EDIT_HANDOFF
@@ -737,7 +737,7 @@ class DocumentPanel(BaseViewerPanel):
             self._render_pages([], 0)
             return
 
-        if ext == ".docx":
+        if ext in {".docx", ".docm", ".dotx", ".dotm"}:
             use_async = (
                 async_load
                 if async_load is not None
@@ -888,10 +888,8 @@ class DocumentPanel(BaseViewerPanel):
             return
 
         try:
-            import docx
-
             with _open_regular_binary(filepath) as fh:
-                doc = docx.Document(fh)
+                doc = open_word_document(fh)
             pages, total_words = DocxRenderer(doc, max_image_width=max_width).render()
             self._apply_docx_result(pages, total_words)
         except (zipfile.BadZipFile, Exception) as e:

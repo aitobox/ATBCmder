@@ -702,8 +702,8 @@ def test_viewer_edit_action_hands_image_to_owner_editor(tmp_path, qtbot):
 
 
 def test_viewer_edit_action_hidden_for_non_editable_files(tmp_path, qtbot):
-    f = tmp_path / "sheet.xlsx"
-    f.write_bytes(b"PK\x03\x04")
+    f = tmp_path / "old.doc"  # a binary document no built-in editor opens
+    f.write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + bytes(600))
     dlg = UniversalViewerDialog(str(f))
     qtbot.addWidget(dlg)
     assert not dlg._action_edit.isEnabled()

@@ -1,7 +1,14 @@
-CurrentVersion: 4.2.0
+CurrentVersion: 4.3.0
 
 Release Note:
 ===========
+
+## 4.3.0 (2027-01-02)
+
+- **Visor universal ultrarrápido y Markdown grande por partes**: Visor universal y paneles mejorados con arquitectura centrada en la velocidad y soporte para nuevos formatos de archivo (Epic #505, #520), además de renderizado temprano y por partes para archivos Markdown muy grandes (#521)
+- **Visor y editor ATBOffice integrado**: Visualización y edición directa de documentos Office mediante el motor integrado ATBOffice (#496, #503), respaldado por pruebas de humo para Office cifrado y verificación previa de dependencias Nuitka
+- **SQLite Workbench**: Exploración completa de bases de datos SQLite con edición de celdas protegida (#486, #495)
+- **Correcciones en Disk Benchmark y estabilidad de pruebas**: Se muestran todas las filas de resultados en Disk Benchmark (#484, #485) y se restablece correctamente el registro de comandos tras las pruebas de barra de herramientas dinámica (#504)
 
 ## 4.2.0 (2026-12-31)
 

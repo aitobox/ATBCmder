@@ -1,7 +1,14 @@
-CurrentVersion: 4.2.0
+CurrentVersion: 4.3.0
 
 Release Note:
 ===========
+
+## 4.3.0 (2027-01-02)
+
+- **Visionneuse universelle haute vitesse & Markdown volumineux par morceaux** : Amélioration de la visionneuse universelle et des panneaux axée sur la rapidité avec prise en charge de nouveaux formats (Epic #505, #520), ainsi qu'un affichage anticipé et progressif des très grands fichiers Markdown (#521)
+- **Visionneuse et éditeur ATBOffice intégrés** : Consultation et édition directe des documents Office via le moteur embarqué ATBOffice (#496, #503), avec vérification par test de fumée des fichiers Office chiffrés et contrôle préalable des dépendances Nuitka
+- **Atelier SQLite** : Exploration complète des bases SQLite avec édition sécurisée et protégée des cellules (#486, #495)
+- **Correctifs Disk Benchmark & stabilité des tests** : Affichage de chaque ligne de résultat dans Disk Benchmark rétabli (#484, #485) et réinitialisation propre du registre de commandes après les tests de barre d'outils dynamique (#504)
 
 ## 4.2.0 (2026-12-31)
 

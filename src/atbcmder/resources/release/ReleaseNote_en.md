@@ -1,7 +1,14 @@
-CurrentVersion: 4.2.0
+CurrentVersion: 4.3.0
 
 Release Note:
 ===========
+
+## 4.3.0 (2027-01-02)
+
+- Speed-First Universal Viewer & Large Markdown Streaming: Upgraded the universal viewer and panels with a speed-first architecture and new file format support (Epic #505, #520), and added early, incremental rendering for very large Markdown files (#521)
+- Embedded ATBOffice Viewer & Editor: View and edit Office documents directly via the embedded ATBOffice engine (#496, #503), backed by encrypted Office smoke-test verification and Nuitka dependency preflight checks
+- SQLite Workbench: Added a dedicated SQLite workbench with rich schema and data exploration plus guarded cell editing (#486, #495)
+- Disk Benchmark & Test Stability Fixes: Fixed Disk Benchmark so every result row is displayed (#484, #485), and reset the command registry cleanly after dynamic toolbar theme tests (#504)
 
 ## 4.2.0 (2026-12-31)
 

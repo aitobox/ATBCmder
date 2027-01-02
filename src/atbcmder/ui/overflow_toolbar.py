@@ -287,7 +287,12 @@ class OverflowController(QObject):
         populate_overflow_menu(self.overflow_button.menu(), self.hidden_items())
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
-        if watched is self.container:
+        # While a closed window is collected, Python may clear this object before Qt
+        # deletes it. An error raised here would surface in unrelated code.
+        container = self.__dict__.get("container")
+        if container is None:
+            return False
+        if watched is container:
             etype = event.type()
             if etype == QEvent.Type.Show:
                 self.update()

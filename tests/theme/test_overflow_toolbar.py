@@ -1,5 +1,5 @@
 """Responsive toolbar overflow controller and chevron dropdown menu (#274)."""
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QAction, QFont
 from PySide6.QtWidgets import (
     QFrame, QHBoxLayout, QLineEdit, QMainWindow, QMenu, QPushButton, QToolBar, QToolButton, QWidget,
@@ -385,3 +385,13 @@ def test_row_proxy_labels_prefer_readable_names(qapp):
     populate_overflow_menu(menu, items)
     assert [a.text() for a in menu.actions()] == [
         "Zoom In", "Previous chapter", "Decrease font size", "Sidebar"]
+
+
+def test_event_filter_survives_a_collected_controller(qtbot):
+    """Python may clear the controller while Qt still delivers events to its container."""
+    container = QWidget()
+    qtbot.addWidget(container)
+    QHBoxLayout(container).addWidget(QPushButton("A", container))
+    controller = OverflowController(container)
+    controller.__dict__.clear()
+    assert controller.eventFilter(container, QEvent(QEvent.Type.Resize)) is False

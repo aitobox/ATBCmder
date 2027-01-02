@@ -20471,3 +20471,23 @@ msgstr "x 字高 / 大写字高"
 #: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
 msgid "Issued To"
 msgstr "颁发给"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:638
+msgid "Exporting PDF… %d%%"
+msgstr "正在导出 PDF… %d%%"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:208
+msgid "Long document: part %d of %d"
+msgstr "长文档：第 %d 部分，共 %d 部分"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:210
+msgid "Long document: part %d. The rest is still loading…"
+msgstr "长文档：第 %d 部分。其余内容仍在加载…"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:212
+msgid "Next Part"
+msgstr "下一部分"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:211
+msgid "Previous Part"
+msgstr "上一部分"

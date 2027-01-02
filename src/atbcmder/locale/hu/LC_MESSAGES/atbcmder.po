@@ -20792,3 +20792,23 @@ msgstr "Kisbetűk / nagybetűk magassága"
 #: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
 msgid "Issued To"
 msgstr "Tulajdonos"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:638
+msgid "Exporting PDF… %d%%"
+msgstr "PDF exportálása… %d%%"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:208
+msgid "Long document: part %d of %d"
+msgstr "Hosszú dokumentum: %d. rész, összesen %d"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:210
+msgid "Long document: part %d. The rest is still loading…"
+msgstr "Hosszú dokumentum: %d. rész. A többi még töltődik…"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:212
+msgid "Next Part"
+msgstr "Következő rész"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:211
+msgid "Previous Part"
+msgstr "Előző rész"

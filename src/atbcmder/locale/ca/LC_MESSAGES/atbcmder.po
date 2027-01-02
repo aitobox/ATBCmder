@@ -20817,3 +20817,23 @@ msgstr "Alçada de la x / alçada de les majúscules"
 #: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
 msgid "Issued To"
 msgstr "Emès per a"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:638
+msgid "Exporting PDF… %d%%"
+msgstr "S’està exportant el PDF… %d%%"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:208
+msgid "Long document: part %d of %d"
+msgstr "Document llarg: part %d de %d"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:210
+msgid "Long document: part %d. The rest is still loading…"
+msgstr "Document llarg: part %d. La resta encara s’està carregant…"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:212
+msgid "Next Part"
+msgstr "Part següent"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:211
+msgid "Previous Part"
+msgstr "Part anterior"

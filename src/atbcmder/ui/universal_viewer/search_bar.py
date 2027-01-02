@@ -200,14 +200,17 @@ class ViewerSearchBar(QWidget):
     def regex_error(self) -> str:
         return self._regex_error
 
-    def set_match_info(self, current_idx: int, total_count: int) -> None:
-        """Update match counter display (e.g. '3/10' or '0/0') and the red no-match state."""
+    def set_match_info(self, current_idx: int, total_count: int, *, counting: bool = False) -> None:
+        """Update match counter display (e.g. '3/10' or '0/0') and the red no-match state.
+
+        While *counting*, more matches may follow: the counter ends in an ellipsis.
+        """
         if total_count <= 0 or current_idx <= 0:
-            self.match_label.setText("0/0")
+            self.match_label.setText("…" if counting else "0/0")
         else:
-            self.match_label.setText(f"{current_idx}/{total_count}")
+            self.match_label.setText(f"{current_idx}/{total_count}" + ("…" if counting else ""))
         self._regex_error = ""
-        self._no_match = total_count <= 0 and bool(self.search_input.text())
+        self._no_match = total_count <= 0 and not counting and bool(self.search_input.text())
         self._apply_feedback()
 
     def set_regex_error(self, message: str) -> None:

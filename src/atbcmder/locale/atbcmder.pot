@@ -194,8 +194,8 @@ msgid_plural "%d lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:750
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:889
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:834
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:987
 msgid "%d lines, %d words, %d headings"
 msgstr ""
 
@@ -312,7 +312,7 @@ msgstr ""
 msgid "%s %d matching items"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:815
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:906
 msgid "%s (Line %d)"
 msgstr ""
 
@@ -810,8 +810,8 @@ msgstr ""
 msgid "(No history yet)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:309
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:877
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:330
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:973
 msgid "(No outline headings)"
 msgstr ""
 
@@ -3072,7 +3072,7 @@ msgstr ""
 msgid "Case sensitive content search"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/search_bar.py:261
+#: src/atbcmder/ui/universal_viewer/search_bar.py:264
 #: src/atbcmder/ui/editor/replace_bar.py:101
 #: src/atbcmder/ui/editor/replace_bar.py:369
 msgid "Case sensitive search"
@@ -3098,7 +3098,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:28
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:29
 msgid "Caution"
 msgstr ""
 
@@ -3625,7 +3625,7 @@ msgstr ""
 msgid "Close other tabs"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/search_bar.py:256
+#: src/atbcmder/ui/universal_viewer/search_bar.py:259
 msgid "Close search bar (Esc)"
 msgstr ""
 
@@ -5054,12 +5054,12 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:559
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:609
 msgid "Could not export HTML to '%s'."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:904
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:579
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:646
 msgid "Could not export PDF to '%s'."
 msgstr ""
 
@@ -7249,8 +7249,8 @@ msgstr ""
 msgid "Error reading file: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:704
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:767
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:789
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:868
 msgid "Error rendering: %s"
 msgstr ""
 
@@ -7541,8 +7541,8 @@ msgstr ""
 #: src/atbcmder/ui/sync_dirs_dlg.py:1162
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:720
 #: src/atbcmder/ui/universal_viewer/email_panel.py:904
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:558
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:578
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:608
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:645
 msgid "Export Failed"
 msgstr ""
 
@@ -7552,11 +7552,11 @@ msgstr ""
 msgid "Export Image"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:549
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:599
 msgid "Export Markdown as HTML"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:569
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:619
 msgid "Export Markdown as PDF"
 msgstr ""
 
@@ -7633,8 +7633,8 @@ msgstr ""
 msgid "Export as CSV…"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:274
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:884
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:295
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:980
 msgid "Export as HTML…"
 msgstr ""
 
@@ -7654,8 +7654,8 @@ msgstr ""
 msgid "Export as Markdown…"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:275
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:885
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:296
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:981
 msgid "Export as PDF…"
 msgstr ""
 
@@ -7690,8 +7690,8 @@ msgstr ""
 msgid "Export notebook as a standalone HTML document (.html)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:272
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:883
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:293
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:979
 msgid "Export rendered Markdown as HTML or PDF"
 msgstr ""
 
@@ -7705,8 +7705,8 @@ msgstr ""
 msgid "Export to PDF"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:882
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:292
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:978
 msgid "Export ▾"
 msgstr ""
 
@@ -7720,6 +7720,10 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/sqlite_query_console.py:716
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1326
 msgid "Exported %d rows"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:636
+msgid "Exporting PDF… %d%%"
 msgstr ""
 
 #: src/atbcmder/core/credential_backup.py:72
@@ -8365,7 +8369,7 @@ msgstr ""
 msgid "File character encoding (Click to change)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:695
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:780
 msgid "File does not exist."
 msgstr ""
 
@@ -8631,8 +8635,8 @@ msgstr ""
 msgid "Filter glyphs by character, U+XXXX, or Unicode name..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:298
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:876
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:319
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:972
 msgid "Filter headings..."
 msgstr ""
 
@@ -9238,7 +9242,7 @@ msgstr ""
 msgid "Front"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:276
+#: src/atbcmder/ui/universal_viewer/markdown_renderer.py:283
 msgid "Frontmatter"
 msgstr ""
 
@@ -9747,7 +9751,7 @@ msgstr ""
 msgid "HTML Files (*.html *.htm)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:551
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:601
 msgid "HTML Files (*.html *.htm);;All Files (*)"
 msgstr ""
 
@@ -10109,7 +10113,7 @@ msgstr ""
 msgid "Import tracks from M3U / M3U8 playlist"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:28
 msgid "Important"
 msgstr ""
 
@@ -10428,7 +10432,7 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:436
 #: src/atbcmder/core/search_backends.py:126
 #: src/atbcmder/core/search_backends.py:285
-#: src/atbcmder/ui/universal_viewer/search_bar.py:226
+#: src/atbcmder/ui/universal_viewer/search_bar.py:229
 msgid "Invalid regular expression: %s"
 msgstr ""
 
@@ -11073,7 +11077,7 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/data_panel.py:751
 #: src/atbcmder/ui/universal_viewer/data_panel.py:987
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1119
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:715
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:800
 #: src/atbcmder/ui/universal_viewer/sqlite_overview.py:295
 msgid "Loading…"
 msgstr ""
@@ -11226,6 +11230,14 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_fileview.py:225
 msgid "Long datetime format:"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:264
+msgid "Long document: part %d of %d"
+msgstr ""
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:267
+msgid "Long document: part %d. The rest is still loading…"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/geo_panel.py:67
@@ -11445,7 +11457,7 @@ msgstr ""
 msgid "Match Beginning"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/search_bar.py:260
+#: src/atbcmder/ui/universal_viewer/search_bar.py:263
 #: src/atbcmder/ui/editor/replace_bar.py:100
 #: src/atbcmder/ui/editor/replace_bar.py:368
 msgid "Match Case"
@@ -11478,7 +11490,7 @@ msgstr ""
 msgid "Match in Selection"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/search_bar.py:263
+#: src/atbcmder/ui/universal_viewer/search_bar.py:266
 #: src/atbcmder/ui/editor/replace_bar.py:106
 #: src/atbcmder/ui/editor/replace_bar.py:371
 msgid "Match whole words only"
@@ -12315,6 +12327,10 @@ msgstr ""
 msgid "Next Page"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:269
+msgid "Next Part"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1351
 msgid "Next Section"
 msgstr ""
@@ -12350,7 +12366,7 @@ msgstr ""
 msgid "Next in History"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/search_bar.py:255
+#: src/atbcmder/ui/universal_viewer/search_bar.py:258
 #: src/atbcmder/ui/editor/replace_bar.py:95
 #: src/atbcmder/ui/editor/replace_bar.py:367
 msgid "Next match (F3)"
@@ -12647,7 +12663,7 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:1846
 #: src/atbcmder/ui/universal_viewer/data_panel.py:483
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1421
-#: src/atbcmder/ui/universal_viewer/search_bar.py:228
+#: src/atbcmder/ui/universal_viewer/search_bar.py:231
 msgid "No matches"
 msgstr ""
 
@@ -12802,7 +12818,7 @@ msgstr ""
 msgid "Not yet valid"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:28
 #: src/atbcmder/ui/universal_viewer/people_panel.py:252
 msgid "Note"
 msgstr ""
@@ -13562,13 +13578,13 @@ msgstr ""
 msgid "Outline"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:246
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:872
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:267
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:968
 msgid "Outline (Alt+O)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:246
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:867
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:267
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:963
 msgid "Outline (⌥O)"
 msgstr ""
 
@@ -13663,7 +13679,7 @@ msgid "PDF"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/email_panel.py:901
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:571
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:621
 msgid "PDF Files (*.pdf);;All Files (*)"
 msgstr ""
 
@@ -14282,11 +14298,11 @@ msgstr ""
 msgid "Preview (3)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:93
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:105
 msgid "Preview (Ctrl+Shift+V)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:93
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:105
 msgid "Preview (⌘⇧V)"
 msgstr ""
 
@@ -14350,6 +14366,10 @@ msgstr ""
 msgid "Previous Page"
 msgstr ""
 
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:268
+msgid "Previous Part"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/text_panel.py:1352
 msgid "Previous Section"
 msgstr ""
@@ -14390,7 +14410,7 @@ msgstr ""
 msgid "Previous item preserved at: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/search_bar.py:254
+#: src/atbcmder/ui/universal_viewer/search_bar.py:257
 #: src/atbcmder/ui/editor/replace_bar.py:90
 #: src/atbcmder/ui/editor/replace_bar.py:365
 msgid "Previous match (Shift+F3)"
@@ -15102,7 +15122,7 @@ msgid "Refusing to download update over an insecure connection: %s"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/sqlite_global_search.py:352
-#: src/atbcmder/ui/universal_viewer/search_bar.py:264
+#: src/atbcmder/ui/universal_viewer/search_bar.py:267
 #: src/atbcmder/ui/editor/replace_bar.py:110
 #: src/atbcmder/ui/editor/replace_bar.py:372
 msgid "Regex"
@@ -16580,7 +16600,7 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:126
 #: src/atbcmder/ui/system_tools/application_clean_view.py:539
-#: src/atbcmder/ui/universal_viewer/search_bar.py:252
+#: src/atbcmder/ui/universal_viewer/search_bar.py:255
 msgid "Search..."
 msgstr ""
 
@@ -17934,8 +17954,8 @@ msgstr ""
 msgid "Show path in hotlist popup"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:264
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:879
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:285
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:975
 msgid "Show side-by-side synced Source and Preview"
 msgstr ""
 
@@ -18331,8 +18351,8 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/data_panel.py:167
 #: src/atbcmder/ui/universal_viewer/data_panel.py:960
 #: src/atbcmder/ui/universal_viewer/data_panel.py:1016
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:699
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:762
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:784
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:863
 #: src/atbcmder/ui/editor/window.py:641
 msgid "Skipped special file '%s': not a regular file"
 msgstr ""
@@ -18606,11 +18626,11 @@ msgstr ""
 msgid "Source"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:92
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:104
 msgid "Source (Ctrl+Shift+V)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:92
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:104
 msgid "Source (⌘⇧V)"
 msgstr ""
 
@@ -18681,8 +18701,8 @@ msgid "Spl&it File..."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/image_compare.py:286
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:262
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:878
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:283
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:974
 msgid "Split"
 msgstr ""
 
@@ -20366,7 +20386,7 @@ msgstr ""
 msgid "Timings"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:28
 msgid "Tip"
 msgstr ""
 
@@ -20427,13 +20447,13 @@ msgstr ""
 msgid "Toggle Button Bar Visibility"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:250
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:874
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:271
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:970
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:248
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:869
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:269
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:965
 msgid "Toggle Document Outline Sidebar (⌥O)"
 msgstr ""
 
@@ -20554,8 +20574,8 @@ msgstr ""
 msgid "Toggle between panels"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:268
-#: src/atbcmder/ui/universal_viewer/markdown_panel.py:881
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:289
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:977
 msgid "Toggle between rendered preview and raw Markdown source"
 msgstr ""
 
@@ -21438,7 +21458,7 @@ msgstr ""
 msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/search_bar.py:265
+#: src/atbcmder/ui/universal_viewer/search_bar.py:268
 #: src/atbcmder/ui/editor/replace_bar.py:111
 #: src/atbcmder/ui/editor/replace_bar.py:373
 msgid "Use regular expressions"
@@ -21891,7 +21911,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1237
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1272
 #: src/atbcmder/ui/system_tools/application_clean_view.py:452
-#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:28
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:29
 #: src/atbcmder/ui/universal_viewer/log_filter_bar.py:143
 msgid "Warning"
 msgstr ""
@@ -22033,7 +22053,7 @@ msgstr ""
 msgid "Whitelist..."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/search_bar.py:262
+#: src/atbcmder/ui/universal_viewer/search_bar.py:265
 #: src/atbcmder/ui/editor/replace_bar.py:105
 #: src/atbcmder/ui/editor/replace_bar.py:370
 msgid "Whole Word"

@@ -21,6 +21,8 @@ from .search_bar import ViewerSearchBar
 
 TextWidget = QTextEdit | QPlainTextEdit
 
+_ASTRAL_RE = re.compile("[\U00010000-\U0010ffff]")
+
 _ALL_MATCHES = QColor(255, 214, 10, 90)
 _CURRENT_MATCH = QColor(255, 159, 10, 200)
 
@@ -125,7 +127,8 @@ class DocumentSearch(QObject):
             return
 
         text = widget.document().toPlainText()
-        offsets = _utf16_offsets(text)
+        # Only characters beyond the BMP make the two kinds of positions differ.
+        offsets = _utf16_offsets(text) if _ASTRAL_RE.search(text) else range(len(text) + 1)
         for match in pattern.finditer(text):
             if match.end() == match.start():
                 continue  # Zero-width regex hits are not selectable.
@@ -135,7 +138,7 @@ class DocumentSearch(QObject):
                 break
 
         if not self._matches:
-            bar.set_match_info(0, 0)
+            self._report()
             return
         cursor_pos = widget.textCursor().selectionStart()
         self._index = next((i for i, (s, _l) in enumerate(self._matches) if s >= cursor_pos), 0)
@@ -224,4 +227,10 @@ class DocumentSearch(QObject):
         cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
         widget.setTextCursor(cursor)
         widget.ensureCursorVisible()
-        bar.set_match_info(self._index + 1, len(self._matches))
+        self._report()
+
+    def _report(self) -> None:
+        """Show the number of the current match and how many there are."""
+        bar = self._bar
+        if bar is not None:
+            bar.set_match_info(self._index + 1, len(self._matches))

@@ -23,7 +23,10 @@ _last_model_call = 0.0
 
 
 def note_model_call() -> None:
-    """Called by table models whose rows are read by jobs, each time a view asks for something.
+    """Called where the GUI thread is busy with many small steps while a job may be running.
+
+    Table models whose rows are read by jobs do so each time a view asks for something, and
+    :class:`~.html_filler.HtmlFiller` around every slice.
 
     Every answer needs the interpreter lock. A busy job gives it up only every few
     milliseconds, and a repaint asks hundreds of times, so jobs wait until it is done.

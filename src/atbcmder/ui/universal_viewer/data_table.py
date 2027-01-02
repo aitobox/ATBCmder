@@ -5,14 +5,23 @@ import json
 from array import array
 from typing import Any, Callable, Optional, Sequence
 
-from PySide6.QtCore import QAbstractTableModel, QModelIndex, QPersistentModelIndex, QPoint, Qt, QTimer, Signal
+from PySide6.QtCore import (
+    QAbstractTableModel,
+    QItemSelectionModel,
+    QModelIndex,
+    QPersistentModelIndex,
+    QPoint,
+    Qt,
+    QTimer,
+    Signal,
+)
 from PySide6.QtGui import QAction, QColor, QFont, QKeySequence
 from PySide6.QtWidgets import QAbstractItemView, QApplication, QHeaderView, QMenu, QTableView, QWidget
 
 from atbcmder.core.i18n import tr
 
 from .data_records import ListRecords, Records, cell_text, cell_value, sorted_rows
-from .panel_job import JobContext, PanelJobSlot
+from .panel_job import JobContext, PanelJobSlot, note_model_call
 from .viewer_palette import viewer_palette
 
 Index = QModelIndex | QPersistentModelIndex
@@ -72,6 +81,7 @@ class RecordsModel(QAbstractTableModel):
         return known, value
 
     def rowCount(self, parent: Index = _ROOT) -> int:
+        note_model_call()
         return 0 if parent.isValid() else self._count
 
     def columnCount(self, parent: Index = _ROOT) -> int:
@@ -85,6 +95,7 @@ class RecordsModel(QAbstractTableModel):
         return known, cell_value(record, self.column_name(column), first=column == 0) if known else None
 
     def data(self, index: Index, role: int = Qt.ItemDataRole.DisplayRole) -> Any:
+        note_model_call()
         if not index.isValid() or role not in (
             Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole,
             Qt.ItemDataRole.TextAlignmentRole, Qt.ItemDataRole.ForegroundRole,
@@ -105,11 +116,20 @@ class RecordsModel(QAbstractTableModel):
         return None
 
     def headerData(self, section: int, orientation: Qt.Orientation, role: int = Qt.ItemDataRole.DisplayRole) -> Any:
+        note_model_call()
         if role != Qt.ItemDataRole.DisplayRole:
             return None
         if orientation == Qt.Orientation.Vertical:
             return str(self.record_number(section)) if section < self._count else None
         return self.column_name(section) or tr("Value")
+
+
+def ignore_selection(header: QHeaderView, model: QAbstractTableModel) -> None:
+    """Keep *header* from asking for every row of a selected column each time it is painted.
+
+    Clicks on it still select columns; only its own look no longer depends on the selection.
+    """
+    header.setSelectionModel(QItemSelectionModel(model, model))
 
 
 class DataTable(QTableView):
@@ -137,6 +157,7 @@ class DataTable(QTableView):
         self.setWordWrap(False)
         self.setTextElideMode(Qt.TextElideMode.ElideRight)
         self.verticalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
+        ignore_selection(self.horizontalHeader(), self._model)
         self.horizontalHeader().setSortIndicatorShown(True)
         self.horizontalHeader().setSortIndicatorClearable(True)
         self.horizontalHeader().setSortIndicator(-1, Qt.SortOrder.AscendingOrder)

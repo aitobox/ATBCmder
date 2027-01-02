@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import base64
 import csv
-import json
 import math
 import sqlite3
-from typing import Any, Iterable, Iterator, Optional, Sequence
+from typing import Any, Callable, Iterable, Iterator, Optional, Sequence
 
+from .spreadsheet_helpers import export_file, write_json_array
 from .sqlite_query_builder import FilterCondition, RowLocator, SortSpec, build_select_sql, format_sql_literal
 from .sqlite_readonly import open_read_only, quote_sqlite_identifier
 
@@ -37,7 +37,7 @@ def export_to_csv(
 ) -> int:
     """Write *headers* and *rows* to *filepath* as UTF-8 CSV. Returns row count."""
     count = 0
-    with open(filepath, "w", encoding="utf-8", newline="") as fh:
+    with export_file(filepath) as fh:
         writer = csv.writer(fh)
         if headers:
             writer.writerow(list(headers))
@@ -54,17 +54,17 @@ def export_to_json(
 ) -> int:
     """Write *rows* as a pretty-printed JSON array of objects keyed by *headers*."""
     col_names = list(headers)
-    records: list[dict[str, Any]] = []
-    for row in rows:
-        record: dict[str, Any] = {}
-        for idx, val in enumerate(row):
-            key = col_names[idx] if idx < len(col_names) else f"col_{idx}"
-            record[key] = _json_cell(val)
-        records.append(record)
-    with open(filepath, "w", encoding="utf-8") as fh:
-        json.dump(records, fh, indent=2, ensure_ascii=False)
+
+    def record(row: Sequence[Any]) -> dict[str, Any]:
+        return {
+            col_names[idx] if idx < len(col_names) else f"col_{idx}": _json_cell(val)
+            for idx, val in enumerate(row)
+        }
+
+    with export_file(filepath) as fh:
+        count = write_json_array(fh, map(record, rows))
         fh.write("\n")
-    return len(records)
+    return count
 
 
 def export_to_sql(
@@ -78,7 +78,7 @@ def export_to_sql(
     cols_sql = ", ".join(quote_sqlite_identifier(h) for h in headers)
     prefix = f"INSERT INTO {safe_table} ({cols_sql}) VALUES (" if headers else f"INSERT INTO {safe_table} VALUES ("
     count = 0
-    with open(filepath, "w", encoding="utf-8") as fh:
+    with export_file(filepath) as fh:
         for row in rows:
             vals_sql = ", ".join(format_sql_literal(v) for v in row)
             fh.write(f"{prefix}{vals_sql});\n")
@@ -102,7 +102,7 @@ def export_to_markdown(
 ) -> int:
     """Write a GitHub-flavored Markdown table to *filepath*. Returns row count."""
     count = 0
-    with open(filepath, "w", encoding="utf-8") as fh:
+    with export_file(filepath) as fh:
         fh.write("| " + " | ".join(_markdown_cell(h) for h in headers) + " |\n")
         fh.write("|" + " --- |" * len(headers) + "\n")
         for row in rows:
@@ -183,10 +183,16 @@ def stream_table_rows(
     sorts: Sequence[SortSpec] = (),
     conditions: Sequence[FilterCondition] = (),
     raw_where: str = "",
+    cancelled: Optional[Callable[[], bool]] = None,
 ) -> tuple[list[str], Iterator[tuple[Any, ...]]]:
-    """Open a read-only connection and stream raw rows for full-table export."""
+    """Open a read-only connection and stream raw rows for full-table export.
+
+    Once *cancelled* returns True, the running statement ends with an error.
+    """
     opened = open_read_only(db_path)
     conn = opened.connection
+    if cancelled is not None:
+        conn.set_progress_handler(cancelled, 20_000)
     cur = conn.cursor()
     try:
         effective_cols = list(columns)

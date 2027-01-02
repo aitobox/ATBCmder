@@ -28,7 +28,7 @@ from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import space
 
 from .email_helpers import format_size
-from .spreadsheet_panel import VirtualSpreadsheetModel
+from .sheet_model import VirtualSpreadsheetModel
 from .sqlite_query_builder import SortSpec, column_affinity, parse_number
 from .sqlite_readonly import ColumnMeta
 from .sqlite_writer import RowKey, StagedCellEdit

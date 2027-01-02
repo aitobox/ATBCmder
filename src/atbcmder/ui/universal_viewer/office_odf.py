@@ -1,20 +1,18 @@
-"""Zero-dependency OpenDocument (.ods, .odp) parsers and PPTX Charts/SmartArt extractors.
+"""Zero-dependency OpenDocument spreadsheet (.ods) parser and PPTX Charts/SmartArt extractors.
 
 All XML parsing uses Python's standard ``zipfile`` and ``xml.etree.ElementTree``
-so spreadsheets (.ods) and presentations (.odp) preview cleanly with zero extra
-third-party dependencies.
+so these files preview without extra third-party dependencies.
 """
 from __future__ import annotations
 
-import base64
 import logging
-import mimetypes
-import posixpath
 import defusedxml.ElementTree as defused_ET
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass, field
 from typing import Any, Optional
+
+from .odf_render import table_rows
 
 _log = logging.getLogger(__name__)
 
@@ -22,14 +20,10 @@ _log = logging.getLogger(__name__)
 _NS_TABLE = "urn:oasis:names:tc:opendocument:xmlns:table:1.0"
 _NS_TEXT = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
 _NS_OFFICE = "urn:oasis:names:tc:opendocument:xmlns:office:1.0"
-_NS_DRAW = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
-_NS_PRESENTATION = "urn:oasis:names:tc:opendocument:xmlns:presentation:1.0"
-_NS_XLINK = "http://www.w3.org/1999/xlink"
 
 # Hard safety caps for repeated cells/rows in ODS files
 MAX_ODS_ROWS: int = 50_000
 MAX_ODS_COLS: int = 1_000
-MAX_ODP_IMAGE_BYTES: int = 20 * 1024 * 1024
 
 
 def _local(tag: str) -> str:
@@ -98,7 +92,7 @@ def parse_ods_workbook(filepath: str) -> list[OdsSheetData]:
         rows: list[list[str]] = []
         formulas: dict[tuple[int, int], str] = {}
 
-        for row_el in tbl.findall(f"{{{_NS_TABLE}}}table-row"):
+        for row_el, _heading in table_rows(tbl):
             try:
                 row_repeat = int(row_el.get(f"{{{_NS_TABLE}}}number-rows-repeated", "1"))
             except ValueError:
@@ -167,107 +161,6 @@ def parse_ods_workbook(filepath: str) -> list[OdsSheetData]:
         sheets.append(OdsSheetData(name=name, rows=rows, formulas=formulas))
 
     return sheets
-
-
-# ---------------------------------------------------------------------------
-# ODP (OpenDocument Presentation)
-# ---------------------------------------------------------------------------
-
-@dataclass
-class OdpSlide:
-    """Extracted content for one slide in an ``.odp`` deck."""
-
-    title: str
-    body_paragraphs: list[str] = field(default_factory=list)
-    tables: list[list[list[str]]] = field(default_factory=list)
-    images: list[tuple[str, str]] = field(default_factory=list)  # (mime_type, base64_data)
-    notes: str = ""
-
-
-def parse_odp_slides(filepath: str) -> list[OdpSlide]:
-    """Parse an OpenDocument Presentation (``.odp``) into structured slides."""
-    slides: list[OdpSlide] = []
-    with zipfile.ZipFile(filepath, "r") as zf:
-        content_xml = zf.read("content.xml")
-        names_set = set(zf.namelist())
-
-        root = defused_ET.fromstring(content_xml)
-        for idx, page in enumerate(root.iter(f"{{{_NS_DRAW}}}page"), start=1):
-            title = ""
-            body_paragraphs: list[str] = []
-            tables: list[list[list[str]]] = []
-            images: list[tuple[str, str]] = []
-            notes_parts: list[str] = []
-
-            for child in page:
-                lname = _local(child.tag)
-                if lname == "notes":
-                    for p in child.iter(f"{{{_NS_TEXT}}}p"):
-                        t = "".join(p.itertext()).strip()
-                        if t:
-                            notes_parts.append(t)
-                    continue
-
-                if lname == "frame":
-                    pres_class = (child.get(f"{{{_NS_PRESENTATION}}}class") or "").lower()
-
-                    # Embedded table inside frame
-                    for tbl in child.findall(f"{{{_NS_TABLE}}}table"):
-                        tbl_rows: list[list[str]] = []
-                        for tr_el in tbl.findall(f"{{{_NS_TABLE}}}table-row"):
-                            r_vals: list[str] = []
-                            for tc_el in tr_el.findall(f"{{{_NS_TABLE}}}table-cell"):
-                                r_vals.append(_ods_cell_text(tc_el).strip())
-                            if r_vals:
-                                tbl_rows.append(r_vals)
-                        if tbl_rows:
-                            tables.append(tbl_rows)
-
-                    # Embedded image inside frame
-                    for img_el in child.findall(f"{{{_NS_DRAW}}}image"):
-                        href = img_el.get(f"{{{_NS_XLINK}}}href") or ""
-                        norm_href = posixpath.normpath(href).lstrip("./")
-                        if norm_href in names_set:
-                            try:
-                                blob = zf.read(norm_href)
-                                if blob and len(blob) <= MAX_ODP_IMAGE_BYTES:
-                                    mime = mimetypes.guess_type(norm_href)[0] or "image/png"
-                                    b64 = base64.b64encode(blob).decode("ascii")
-                                    images.append((mime, b64))
-                            except Exception as exc:  # unreadable or corrupt embedded ODP image; skip it
-                                _log.debug("Skipping ODP image %s: %s", norm_href, exc)
-
-                    # Text boxes
-                    for tb in child.findall(f"{{{_NS_DRAW}}}text-box"):
-                        frame_lines: list[str] = []
-                        for p in tb.iter(f"{{{_NS_TEXT}}}p"):
-                            t = "".join(p.itertext()).strip()
-                            if t:
-                                frame_lines.append(t)
-                        if not frame_lines:
-                            continue
-                        if pres_class == "title" and not title:
-                            title = " ".join(frame_lines)
-                        else:
-                            if not title and pres_class in ("", "subtitle") and not body_paragraphs:
-                                title = frame_lines[0]
-                                body_paragraphs.extend(frame_lines[1:])
-                            else:
-                                body_paragraphs.extend(frame_lines)
-
-            if not title:
-                title = page.get(f"{{{_NS_DRAW}}}name") or f"Slide {idx}"
-
-            slides.append(
-                OdpSlide(
-                    title=title,
-                    body_paragraphs=body_paragraphs,
-                    tables=tables,
-                    images=images,
-                    notes="\n".join(notes_parts),
-                )
-            )
-    return slides
 
 
 # ---------------------------------------------------------------------------

@@ -45,10 +45,11 @@ from atbcmder.platform.capabilities import feature_available
 from .office_odf import (
     PptxChartData,
     extract_pptx_charts_and_smartart,
-    parse_odp_slides,
 )
+from .odp_slides import OdpSlide, render_slides
 from .ooxml_open import open_presentation
 from .pagination_capsule import PaginationCapsule
+from .panel_job import PanelJobSlot
 from .search_bar import ViewerSearchBar
 from .viewer_palette import viewer_palette
 from .document_search import DocumentSearch
@@ -664,6 +665,8 @@ class PresentationPanel(BaseViewerPanel):
     """Viewer panel rendering PPTX, PPT, ODP, and Apple Keynote presentations."""
 
     MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.PRESENTATION]
+    #: Larger .odp files are read on a worker.
+    ODP_ASYNC_BYTES: int = 128 * 1024
     #: Bytes scanned for text records in a legacy .ppt.
     MAX_LEGACY_PPT_BYTES: int = 16 * 1024 * 1024
     SUPPORTED_EXTENSIONS = frozenset({
@@ -685,6 +688,7 @@ class PresentationPanel(BaseViewerPanel):
         self._ql_generation: int = 0
         self._ql_cancel: Optional[threading.Event] = None
         self._ql_jobs: dict[int, QObject] = {}
+        self._odp_job = PanelJobSlot(self)
         self._is_jumping: bool = False
         self._last_body_html: Optional[str] = None
         self._error_state: Optional[tuple[str, str]] = None
@@ -1115,6 +1119,7 @@ class PresentationPanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         """Load and display presentation content (PPTX, PPT, ODP, or Apple Keynote)."""
+        self._odp_job.cancel()
         self._jump_timer.stop()
         self._cancel_quicklook_job()
         self._ql_jobs.clear()
@@ -1222,68 +1227,51 @@ class PresentationPanel(BaseViewerPanel):
             self._update_footer_state(0)
 
     def _load_odp(self, filepath: str) -> None:
-        """Parse an OpenDocument Presentation (.odp) using zero-dependency XML extraction."""
-        try:
-            odp_slides = parse_odp_slides(filepath)
-            total = len(odp_slides)
-            if total == 0:
-                self._error_state = ("no_slides", "")
-                self._show_error(tr("Presentation contains no slides."))
-                self._update_footer_state(0)
-                return
+        """Show an OpenDocument presentation; a large one is read on a worker."""
+        width = max(240, min(960, self.browser.viewport().width() - 120))
+        if os.path.getsize(filepath) < self.ODP_ASYNC_BYTES:
+            try:
+                self._show_odp(render_slides(filepath, max_image_width=width))
+            except Exception as exc:  # damaged files fail in many ways
+                self._on_odp_failed(exc)
+            return
+        self.browser.setPlainText(tr("Loading document…"))
+        self._odp_job.start(
+            lambda context: render_slides(filepath, max_image_width=width, check=context.check),
+            on_done=self._show_odp, on_error=self._on_odp_failed)
 
-            cards_html: list[str] = []
-            titles: list[str] = []
-            for idx, slide in enumerate(odp_slides, start=1):
-                titles.append(slide.title or safe_tr("Slide %d", idx))
-                body_parts: list[str] = []
-                for p in slide.body_paragraphs:
-                    body_parts.append(f'<p class="card-text">{html.escape(p)}</p>')
-                for tbl in slide.tables:
-                    t_html = ['<div class="slide-table-container"><table class="slide-table">']
-                    for r_idx, row in enumerate(tbl):
-                        tag = "th" if r_idx == 0 else "td"
-                        t_html.append(
-                            "<tr>" + "".join(f"<{tag}>{html.escape(c)}</{tag}>" for c in row) + "</tr>"
-                        )
-                    t_html.append("</table></div>")
-                    body_parts.append("".join(t_html))
-                for mime, b64 in slide.images:
-                    body_parts.append(
-                        f'<div class="slide-image-wrap"><img src="data:{html.escape(mime)};base64,{b64}"/></div>'
-                    )
+    def _on_odp_failed(self, error: Exception) -> None:
+        self._error_state = ("load_error", str(error))
+        self._show_error(safe_tr("Error loading presentation: %s", str(error)))
+        self.browser.setPlainText(tr("Unable to display presentation."))
+        self._update_footer_state(0)
 
-                badge_text = safe_tr("Slide %d / %d", idx, total)
-                card = [
-                    '<div class="slide-card">',
-                    f'<a name="slide_{idx}"></a><a name="__slide_{idx}"></a>',
-                    '<div class="slide-header">',
-                    f'<div class="slide-badge-row"><span class="slide-badge">{badge_text}</span></div>',
-                    f'<div class="slide-title">{html.escape(slide.title)}</div>',
-                    '</div>',
-                    '<div class="slide-body">',
-                    "".join(body_parts) if body_parts else f'<p><i>{tr("(No text content)")}</i></p>',
-                    '</div>',
-                ]
-                if slide.notes:
-                    card.append(
-                        f'<div class="slide-notes"><div class="notes-title">{tr("Presenter Notes:")}</div>'
-                        f'<p>{html.escape(slide.notes)}</p></div>'
-                    )
-                card.append("</div>")
-                cards_html.append("".join(card))
-
-            self._slide_cards = cards_html
-            self._last_body_html = "".join(cards_html)
-            self._total_slides = total
-            self._populate_slide_outline(titles)
-            self._render_current_view()
-            self._update_footer_state(total)
-        except (zipfile.BadZipFile, Exception) as exc:
-            self._error_state = ("load_error", str(exc))
-            self._show_error(safe_tr("Error loading presentation: %s", str(exc)))
-            self.browser.setPlainText(tr("Unable to display presentation."))
+    def _show_odp(self, slides: list[OdpSlide]) -> None:
+        total = len(slides)
+        if total == 0:
+            self._error_state = ("no_slides", "")
+            self._show_error(tr("Presentation contains no slides."))
             self._update_footer_state(0)
+            return
+        cards = []
+        for idx, slide in enumerate(slides, start=1):
+            notes = (
+                f'<div class="slide-notes"><div class="notes-title">{tr("Presenter Notes:")}</div>'
+                f'<p>{html.escape(slide.notes).replace(chr(10), "<br/>")}</p></div>') if slide.notes else ""
+            cards.append(
+                '<div class="slide-card">'
+                f'<a name="slide_{idx}"></a><a name="__slide_{idx}"></a>'
+                '<div class="slide-header">'
+                f'<div class="slide-badge-row"><span class="slide-badge">{safe_tr("Slide %d / %d", idx, total)}</span></div>'
+                f'<div class="slide-title">{html.escape(slide.title)}</div></div>'
+                f'<div class="slide-body">{slide.body or f"<p><i>{tr('(No text content)')}</i></p>"}</div>'
+                f"{notes}</div>")
+        self._slide_cards = cards
+        self._last_body_html = "".join(cards)
+        self._total_slides = total
+        self._populate_slide_outline([slide.title for slide in slides])
+        self._render_current_view()
+        self._update_footer_state(total)
 
     def _show_error(self, message: str) -> None:
         self.error_label.setText(message)
@@ -1423,6 +1411,7 @@ class PresentationPanel(BaseViewerPanel):
             self._update_footer_state(0)
 
     def cleanup(self) -> None:
+        self._odp_job.cancel()
         super().cleanup()
         self._jump_timer.stop()
         self._cancel_quicklook_job()

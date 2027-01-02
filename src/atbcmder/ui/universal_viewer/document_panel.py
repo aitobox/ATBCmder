@@ -46,7 +46,9 @@ from .iwork_quicklook import (
 )
 from atbcmder.platform.capabilities import feature_available
 from .ooxml_open import open_word_document
+from .odf_render import render_text_document
 from .pagination_capsule import PaginationCapsule
+from .panel_job import JobContext, PanelJobSlot
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
 from .docx_render import DocxRenderer, extract_and_anchor_headings
@@ -334,6 +336,7 @@ class DocumentPanel(BaseViewerPanel):
         # Keep signal objects of running workers alive until they report.
         self._textutil_jobs: dict[int, QObject] = {}
         self._parse_jobs: dict[int, QObject] = {}
+        self._odt_job = PanelJobSlot(self)
         self._ql_jobs: dict[int, QObject] = {}
         self._last_pages: list[str] = []
         self._last_total_words: int = 0
@@ -454,7 +457,7 @@ class DocumentPanel(BaseViewerPanel):
 
     @property
     def is_loading(self) -> bool:
-        return bool(self._parse_jobs or self._ql_jobs or self._textutil_generation in self._textutil_jobs)
+        return bool(self._parse_jobs or self._ql_jobs or self._odt_job.is_running or self._textutil_generation in self._textutil_jobs)
 
     def _connect_theme_signal(self) -> None:
         if self._theme_connected:
@@ -698,6 +701,7 @@ class DocumentPanel(BaseViewerPanel):
         self._is_loaded = True
         self._textutil_generation += 1  # drop any conversion still running
         self._parse_generation += 1
+        self._odt_job.cancel()
         self._cancel_quicklook_job()
         self.ql_preview.clear_preview()
         self.content_stack.setCurrentWidget(self.browser)
@@ -749,7 +753,10 @@ class DocumentPanel(BaseViewerPanel):
                 else (st.st_size >= self.async_parse_threshold)
             )
             self._load_docx(filepath, use_async=use_async)
-        elif ext in {".doc", ".rtf", ".odt"}:
+        elif ext == ".odt":
+            self._load_odt(filepath, use_async=(
+                async_load if async_load is not None else st.st_size >= self.async_parse_threshold))
+        elif ext in {".doc", ".rtf"}:
             self._load_legacy_doc(filepath, ext)
         else:
             self._load_docx(filepath, use_async=bool(async_load))
@@ -902,6 +909,28 @@ class DocumentPanel(BaseViewerPanel):
             self.browser.setPlainText(tr("Unable to display document."))
             self._render_pages([], 0)
 
+    def _load_odt(self, filepath: str, *, use_async: bool) -> None:
+        width = max(240, self.browser.viewport().width() - 80)
+
+        def work(context: JobContext) -> tuple[list[str], int]:
+            with _open_regular_binary(filepath) as stream:
+                return render_text_document(stream, max_image_width=width, check=context.check)
+
+        def fail(error: Exception) -> None:
+            _log.debug("Could not read %s as OpenDocument: %s", filepath, error)
+            self._load_legacy_doc(filepath, ".odt")
+
+        if use_async:
+            self.browser.setPlainText(tr("Loading document…"))
+            self._odt_job.start(work, on_done=lambda result: self._apply_docx_result(*result), on_error=fail)
+            return
+        try:
+            result = work(JobContext(lambda _value: None))
+        except Exception as exc:  # damaged files fail in many ways
+            fail(exc)
+            return
+        self._apply_docx_result(*result)
+
     def _on_docx_parsed(
         self,
         generation: int,
@@ -1027,6 +1056,7 @@ class DocumentPanel(BaseViewerPanel):
         super().cleanup()
         self._textutil_generation += 1
         self._parse_generation += 1
+        self._odt_job.cancel()
         self._cancel_quicklook_job()
         self._parse_jobs.clear()
         self._ql_jobs.clear()

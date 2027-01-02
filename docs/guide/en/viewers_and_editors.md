@@ -192,6 +192,8 @@ When pressing `F3` on Microsoft Word (`.docx`, `.doc`), Rich Text (`.rtf`), or O
 - **Document Page Cards**: Renders structured pages on centered paper cards (`.doc-page`) with crisp typography and margins matching modern word processor layouts.
 - **Formatting Preservation**: Preserves paragraph hierarchies, bold/italic/underline styles, font color variations, unordered and numbered lists, and inline hyperlinks.
 - **Complex Table & Embedded Image Rendering**: Parses complex multi-column table grids with bordered cell spacing and renders embedded inline raster illustrations.
+- **OpenDocument Text**: `.odt` files are read directly on every platform, with headings, lists, tables, pictures, foot notes, alignment, and colors that suit the current theme.
+- **Apple Pages**: `.pages` files show the preview that Pages stores in them, on macOS and Linux. Numbers and Keynote files work the same way.
 - **Page Zoom & Search**: Granular page zoom controls (`Ctrl++` / `Ctrl+-` or zoom spin box) and integrated in-document search bar (`ViewerSearchBar`).
 
 #### 3.1.2 Presentation Slide Decks (`PresentationPanel`)
@@ -199,6 +201,7 @@ For Microsoft PowerPoint presentations (`.pptx`, `.ppt`), ATBCmder launches `Pre
 
 - **Slide Card Reader**: Each slide is extracted and formatted as a distinct, shadowed presentation card (`.slide-card`), letting you review content sequentially.
 - **Slide Selector Strip**: A visual navigation drawer lists all slides with thumbnail indices, allowing you to jump instantly to any slide in a 100-slide deck.
+- **OpenDocument Slides**: `.odp` decks keep lists, tables, and pictures, and text boxes that stand side by side stay side by side.
 - **Slide Search**: Press `Cmd+F` to search slide titles, bullet points, speaker notes, and callout text blocks across the entire deck.
 
 #### 3.1.3 PDF Document Viewer (`PdfPanel`)
@@ -252,7 +255,11 @@ Opening large CSV files or multi-sheet Excel workbooks in heavy office suites ca
 
 - **Format Support**: Microsoft Excel (`.xlsx`, `.xlsm`, `.xlsb`, `.xls`), OpenDocument (`.ods`), Comma-Separated Values (`.csv`), and Tab-Separated Values (`.tsv`).
 - **Multi-Sheet Tabs**: Workbooks with multiple sheets feature a bottom tab bar (`QTabBar`), enabling rapid switching between data sheets.
-- **Virtual Table Model (`VirtualSpreadsheetModel`)**: Utilizes lazy incremental row loading via `canFetchMore` and `fetchMore`. You can scroll through CSVs or worksheets with hundreds of thousands of rows smoothly with minimal memory footprint.
+- **CSV and TSV Files of Any Size**: Files over 5 MB stay on disk. The first rows appear at once while an index of the row positions is built in the background, and rows are read as you scroll.
+- **Filters**: **Filter rows…** looks in all cells. **Column Filters** adds conditions for single columns: *contains*, *equals*, *is empty*, and *is not empty*. All of them have to be met. **Reset All** shows every row in file order again.
+- **Sorting**: Sort with the buttons, or right-click a column header. The same order a second time restores the file order. The first row always stays on top, and row numbers still tell a row's place in the file. CSV files with more than 3 million rows cannot be sorted.
+- **Selection Statistics**: The status bar shows count, non-empty cells, sum, average, minimum, and maximum of the selected cells, also for whole columns of a large file.
+- **Export**: Save the rows on show as CSV, JSON, or Markdown. A large file is written in the background; closing the file or **Cancel** stops the export and removes the unfinished file.
 - **Frozen Column & Row Headers**: Standard spreadsheet coordinates (`A, B, C...` and `1, 2, 3...`) remain pinned during scrolling for clear orientation.
 - **Clipboard TSV Export**: Select any cell range and press **`Cmd+C`** (`⌘C`) to copy data formatted as clean Tab-Separated Values ready for pasting into code, Slack, or terminal pipes.
 - **Fast Search**: Press `Cmd+F` to search cell contents across all columns with real-time cell focus.
@@ -263,13 +270,13 @@ Inspect SQLite databases (`.sqlite`, `.sqlite3`, `.db`) directly without externa
 ![SQLite Database Viewer](images/sqlite_database_viewer.png)  
 *Figure 4.7: SQLite database inspector browsing table schema, row records, and indices.*
 
-- **Object Tree & Overview**: The left sidebar lists tables, views, indexes, and triggers with row counts; expand a table to see its columns and keys. **Database Overview** shows file facts, ranks tables by row count, and runs an integrity check on demand.
+- **Object Tree & Overview**: The left sidebar lists tables, views, indexes, and triggers with row counts; expand a table to see its columns and keys. **Database Overview** shows file facts, ranks tables by row count, and runs an integrity check on demand. Large tables first show an estimate such as `~2,500,000`, which the exact number replaces once they are counted.
 - **Filtering & Sorting**: Combine visual conditions, or switch to **WHERE** and type a SQL expression. Click a header to sort, and `Shift`-click further headers to sort by several columns. **Columns** hides the ones you do not need.
 - **Search**: `Cmd+F` / `Ctrl+F` finds rows in the current table. `Cmd+Shift+F` / `Ctrl+Shift+F` searches every table; double-click a match to open its row.
 - **Foreign Keys**: `Cmd`-click or `Ctrl`-click a linked value to open the referenced row, then use the back button to return.
 - **Inspector**: **Details** opens a side panel with the current row as a form, the cell as text, JSON, image, or hex, and statistics for its column.
 - **SQL Console**: Strictly read-only, with completion, formatting, `EXPLAIN QUERY PLAN`, history, and pinned favorites. Press `Cmd+Return` / `Ctrl+Return` to run.
-- **Export Data**: Save the filtered table, the selected rows, or query results as CSV, JSON, SQL, or Markdown, or copy cells as tab-separated text.
+- **Export Data**: Save the filtered table, the selected rows, or query results as CSV, JSON, SQL, or Markdown, or copy cells as tab-separated text. Tables are written in the background, and **Cancel** removes the unfinished file.
 
 **Editing cells.** Databases open read-only. In the F3 viewer (not in Quick View), click **Read-Only** to unlock editing for tables whose rows can be identified. Changes stay pending, and can be previewed as SQL or undone, until you choose **Save Changes**. They are then written in a single transaction; if another program changed one of those cells meanwhile, nothing is written. Primary keys and generated columns stay locked, and rows cannot be added or deleted.
 

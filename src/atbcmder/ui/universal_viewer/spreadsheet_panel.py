@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import codecs
 import csv
-import heapq
 import logging
 import os
 import re
@@ -11,9 +10,11 @@ import stat
 import threading
 import warnings
 import zipfile
-from typing import Any, Iterator, Optional, Sequence
+from array import array
+from bisect import bisect_left, bisect_right
+from typing import BinaryIO, Callable, Iterator, Optional, Sequence
 
-from PySide6.QtCore import QAbstractTableModel, QEvent, QModelIndex, QObject, Qt, QThreadPool, QTimer, Signal
+from PySide6.QtCore import QEvent, QModelIndex, QObject, QPoint, Qt, QThreadPool, QTimer, Signal
 from PySide6.QtGui import QAction, QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
@@ -35,25 +36,29 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .column_filter_bar import ColumnFilterBar
+from .csv_model import SAMPLE_ROWS, CsvTableModel
+from .csv_rows import CsvFormat, CsvRows, index_rows
 from .iwork_quicklook import (
     QuickLookPreviewWidget,
     cleanup_temp_dir,
     extract_iwork_preview,
     missing_iwork_preview_message,
 )
-from .panel_job import PanelJobSlot
+from .data_table import ignore_selection
+from .job_bar import JobBar
+from .panel_job import JobContext, PanelJobSlot
 from .search_bar import ViewerSearchBar
+from .sheet_filters import Arrangement
+from .sheet_model import VirtualSpreadsheetModel, column_letters
 from .document_search import compile_query
 from .spreadsheet_helpers import (
     WorkbookLoadRunnable,
     close_reader,
+    SelectionStats,
     compute_selection_stats,
-    export_rows_csv,
-    export_rows_json,
-    export_rows_markdown,
-    filter_rows,
+    export_sheet,
     format_stat_number,
-    sort_rows,
 )
 from .workbook_reader import (
     FORMULA_EXTENSIONS,
@@ -69,20 +74,9 @@ from .workbook_reader import (
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 _log = logging.getLogger(__name__)
-_NUMERIC_RE = re.compile(r"^-?\$?\d+([.,]\d+)?%?$")
-_INVALID_INDEX = QModelIndex()
 
-
-def _col_idx_to_letter(col_idx: int) -> str:
-    """Convert a 0-indexed column index to Excel column name (0 -> 'A', 27 -> 'AB')."""
-    result = []
-    col_idx += 1
-    while col_idx > 0:
-        col_idx, remainder = divmod(col_idx - 1, 26)
-        result.append(chr(65 + remainder))
-    return "".join(reversed(result))
-
-
+#: What Qt calls QWIDGETSIZE_MAX.
+_UNLIMITED_WIDTH = (1 << 24) - 1
 _SNIFF_BYTES = 16384
 _SNIFF_ENCODINGS = ("utf-8-sig", "utf-8", "gb18030", "latin1")
 
@@ -106,6 +100,8 @@ def sniff_encoding(sample: bytes, truncated: bool) -> str:
     When *truncated* is set the sample may end inside a multibyte character,
     so an incomplete trailing sequence is not treated as a decoding error.
     """
+    if sample.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        return "utf-16"
     for enc in _SNIFF_ENCODINGS:
         try:
             codecs.getincrementaldecoder(enc)().decode(sample, final=not truncated)
@@ -115,251 +111,32 @@ def sniff_encoding(sample: bytes, truncated: bool) -> str:
     return "latin1"
 
 
-class VirtualSpreadsheetModel(QAbstractTableModel):
-    """Virtual table model with lazy incremental row loading via canFetchMore / fetchMore."""
+def sniff_csv_format(sample: bytes, is_tsv: bool) -> CsvFormat:
+    """Guess encoding and delimiter from *sample*, which may hold one byte more than needed."""
+    encoding = sniff_encoding(sample[:_SNIFF_BYTES], len(sample) > _SNIFF_BYTES)
+    if is_tsv:
+        return CsvFormat(encoding, "\t")
+    try:
+        text = sample[:_SNIFF_BYTES].decode(encoding, errors="ignore")
+        return CsvFormat(encoding, csv.Sniffer().sniff(text[:4096], delimiters=",;\t|").delimiter)
+    except csv.Error:
+        return CsvFormat(encoding)
 
-    load_error = Signal(str)
 
-    def __init__(
-        self,
-        row_generator: Iterator[Sequence[Any]],
-        batch_size: int = 500,
-        headers: Optional[Sequence[str]] = None,
-        parent: Optional[QWidget] = None,
-        *,
-        formulas: Optional[dict[tuple[int, int], str]] = None,
-        show_formulas: bool = False,
-    ) -> None:
-        super().__init__(parent)
-        self._iterator: Iterator[Sequence[Any]] = iter(row_generator)
-        self._batch_size: int = max(50, batch_size)
-        self._headers: Optional[list[str]] = list(headers) if headers is not None else None
-        self._loaded_rows: list[list[str]] = []
-        self._original_rows: Optional[list[list[str]]] = None
-        self._formulas: dict[tuple[int, int], str] = dict(formulas) if formulas else {}
-        self._show_formulas: bool = bool(show_formulas)
-        self._col_count: int = len(self._headers) if self._headers else 0
-        self._has_more: bool = True
-        self._peek: Optional[list[str]] = None
-        self._fetching: bool = False
-        self.last_error: Optional[str] = None
+#: Selection as (first row, last row, first column, last column).
+Block = tuple[int, int, int, int]
+#: Cells found by a search: their rows and their columns.
+Matches = tuple[array, array]
 
-        # The initial batch is built before any view observes the model.
-        self._loaded_rows = self._read_next_batch()
-        self._col_count = max(self._col_count, max(map(len, self._loaded_rows), default=0))
 
-    def set_formulas(self, formulas: dict[tuple[int, int], str]) -> None:
-        self._formulas = dict(formulas)
-        if self._show_formulas and self._loaded_rows and self._col_count > 0:
-            self.dataChanged.emit(
-                self.index(0, 0),
-                self.index(len(self._loaded_rows) - 1, self._col_count - 1),
-                [Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole],
-            )
-
-    def get_formula(self, row: int, col: int) -> Optional[str]:
-        return self._formulas.get((row, col))
-
-    def set_show_formulas(self, show: bool) -> None:
-        show = bool(show)
-        if self._show_formulas == show:
-            return
-        self._show_formulas = show
-        if self._loaded_rows and self._col_count > 0:
-            self.dataChanged.emit(
-                self.index(0, 0),
-                self.index(len(self._loaded_rows) - 1, self._col_count - 1),
-                [Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole],
-            )
-
-    def fetch_all(self, max_rows: int = 200_000) -> None:
-        while self.canFetchMore() and self.rowCount() < max_rows:
-            self.fetchMore()
-
-    def sort_by_column(
-        self,
-        col: int,
-        ascending: bool = True,
-        *,
-        keep_header_row: bool = True,
-        max_rows: int = 200_000,
-    ) -> None:
-        """Sort rows by *col* (numeric-aware), fetching remaining rows first."""
-        if col < 0 or col >= self._col_count:
-            return
-        self.fetch_all(max_rows=max_rows)
-        if self._original_rows is None:
-            self._original_rows = [list(r) for r in self._loaded_rows]
-        self.beginResetModel()
-        self._loaded_rows = sort_rows(
-            self._loaded_rows, col, ascending=ascending, keep_header_row=keep_header_row
-        )
-        self.endResetModel()
-
-    def apply_filter(
-        self,
-        query: str,
-        *,
-        col: int = -1,
-        keep_header_row: bool = True,
-        max_rows: int = 200_000,
-    ) -> None:
-        """Filter visible rows by *query* (empty query restores original rows)."""
-        q = query.strip()
-        if not q:
-            if self._original_rows is not None:
-                self.beginResetModel()
-                self._loaded_rows = [list(r) for r in self._original_rows]
-                self._original_rows = None
-                self.endResetModel()
-            return
-        self.fetch_all(max_rows=max_rows)
-        if self._original_rows is None:
-            self._original_rows = [list(r) for r in self._loaded_rows]
-        self.beginResetModel()
-        self._loaded_rows = filter_rows(
-            self._original_rows, q, col=col, keep_header_row=keep_header_row
-        )
-        self.endResetModel()
-
-    def longest_texts(self, column: int, *, rows: int = 200, count: int = 4) -> list[str]:
-        """The *count* longest first lines in *column* among the first *rows* rows."""
-        texts = (row[column][:200].split("\n", 1)[0]
-                 for row in self._loaded_rows[:rows] if column < len(row))
-        return heapq.nlargest(count, texts, key=len)
-
-    def _pull_next_row(self) -> Optional[list[str]]:
-        """Advance the iterator by one row, distinguishing normal EOF from errors."""
-        try:
-            raw = next(self._iterator)
-            return [str(c) if c is not None else "" for c in raw]
-        except StopIteration:
-            self._has_more = False
-            return None
-        except Exception as exc:
-            _log.warning("Spreadsheet iterator failed: %s", exc)
-            self._has_more = False
-            self.last_error = str(exc)
-            self.load_error.emit(str(exc))
-            return None
-
-    def _read_next_batch(self) -> list[list[str]]:
-        """Prepare a bounded batch without changing the model's public dimensions."""
-        if not self._has_more:
-            return []
-
-        rows: list[list[str]] = []
-        while self._has_more and len(rows) < self._batch_size:
-            if self._peek is not None:
-                row = self._peek
-                self._peek = None
-            else:
-                row = self._pull_next_row()
-                if row is None:
-                    break
-
-            rows.append(row)
-
-        # Check if there's any remaining row to set _has_more accurately
-        if self._has_more and self._peek is None:
-            self._peek = self._pull_next_row()
-
-        return rows
-
-    def close(self) -> None:
-        """Close underlying generator and release any file handles."""
-        self._has_more = False
-        if hasattr(self._iterator, "close"):
-            try:
-                self._iterator.close()
-            except Exception as exc:  # best-effort teardown; the process/stream may already be gone
-                _log.debug("Failed to close spreadsheet row iterator: %s", exc)
-
-    def rowCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
-        if parent.isValid():
-            return 0
-        return len(self._loaded_rows)
-
-    def columnCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
-        if parent.isValid():
-            return 0
-        return self._col_count
-
-    def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> Any:
-        if not index.isValid():
-            return None
-
-        row = index.row()
-        col = index.column()
-        if row >= len(self._loaded_rows):
-            return None
-
-        row_data = self._loaded_rows[row]
-        raw_val = row_data[col] if col < len(row_data) else ""
-        if self._show_formulas and (row, col) in self._formulas:
-            val = self._formulas[(row, col)]
-        else:
-            val = raw_val
-
-        if role == Qt.ItemDataRole.DisplayRole:
-            return val
-
-        if role == Qt.ItemDataRole.ToolTipRole:
-            if len(val) > 25 or "\n" in val:
-                return val
-            return None
-
-        if role == Qt.ItemDataRole.TextAlignmentRole:
-            # Check if numeric for right alignment
-            stripped = val.strip()
-            if stripped and _NUMERIC_RE.match(stripped):
-                return Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
-            return Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
-
-        return None
-
-    def headerData(
-        self,
-        section: int,
-        orientation: Qt.Orientation,
-        role: int = Qt.ItemDataRole.DisplayRole,
-    ) -> Any:
-        if role != Qt.ItemDataRole.DisplayRole:
-            return None
-        if orientation == Qt.Orientation.Horizontal:
-            if self._headers and 0 <= section < len(self._headers):
-                return self._headers[section]
-            return _col_idx_to_letter(section)
-        return str(section + 1)
-
-    def canFetchMore(self, parent: QModelIndex = _INVALID_INDEX) -> bool:
-        if parent.isValid():
-            return False
-        return self._has_more and not self._fetching
-
-    def fetchMore(self, parent: QModelIndex = _INVALID_INDEX) -> None:
-        if parent.isValid() or not self._has_more or self._fetching:
-            return
-
-        # Views can request more data synchronously from insertion callbacks.
-        self._fetching = True
-        try:
-            rows = self._read_next_batch()
-            if not rows:
-                return
-
-            new_columns = max(self._col_count, max(map(len, rows), default=0))
-            if new_columns > self._col_count:
-                self.beginInsertColumns(QModelIndex(), self._col_count, new_columns - 1)
-                self._col_count = new_columns
-                self.endInsertColumns()
-
-            old_count = len(self._loaded_rows)
-            self.beginInsertRows(QModelIndex(), old_count, old_count + len(rows) - 1)
-            self._loaded_rows.extend(rows)
-            self.endInsertRows()
-        finally:
-            self._fetching = False
+def find_cells(rows: Iterator[tuple[int, Sequence[str]]], pattern: re.Pattern[str]) -> Matches:
+    found_rows, found_columns = array("Q"), array("L")
+    for number, row in rows:
+        for column, cell in enumerate(row):
+            if pattern.search(cell):
+                found_rows.append(number)
+                found_columns.append(column)
+    return found_rows, found_columns
 
 
 class SpreadsheetPanel(BaseViewerPanel):
@@ -380,6 +157,12 @@ class SpreadsheetPanel(BaseViewerPanel):
     INLINE_FORMULA_BYTES: int = 32 * 1024
     FORMULA_DELAY_MS: int = 100
     SEARCH_DEBOUNCE_MS: int = 200
+    #: Larger CSV files stay on disk; an index tells where their rows are.
+    INDEX_CSV_BYTES: int = 5 * 1024 * 1024
+    #: Larger selections are summed up and copied on a worker.
+    SYNC_CELLS: int = 20_000
+    #: The clipboard gets no more cells than this.
+    MAX_COPIED_CELLS: int = 5_000_000
 
     #: Emitted once a workbook finishes loading (sync or async).
     workbook_loaded = Signal()
@@ -391,6 +174,14 @@ class SpreadsheetPanel(BaseViewerPanel):
         self._formula_cache: dict[str, Formulas] = {}
         self._sheet_job = PanelJobSlot(self)
         self._formula_job = PanelJobSlot(self, priority=-5)
+        self._index_job = PanelJobSlot(self)
+        self._search_job = PanelJobSlot(self)
+        self._stats_job = PanelJobSlot(self)
+        self._copy_job = PanelJobSlot(self)
+        self._export_job = PanelJobSlot(self)
+        self._sort: Optional[tuple[int, bool]] = None
+        #: Matches of the last search in a file on disk, and what was searched for.
+        self._matches: Optional[tuple[object, Matches]] = None
         #: Lets the table paint before the formulas are read.
         self._formula_timer = QTimer(self)
         self._formula_timer.setSingleShot(True)
@@ -456,6 +247,16 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.filter_edit.setMaximumWidth(200)
         self.filter_edit.textChanged.connect(self._on_filter_text_changed)
         tools_layout.addWidget(self.filter_edit)
+        # Typing filters after a short pause: a large file is read for every new filter.
+        self._filter_debounce = QTimer(self)
+        self._filter_debounce.setSingleShot(True)
+        self._filter_debounce.setInterval(self.SEARCH_DEBOUNCE_MS)
+        self._filter_debounce.timeout.connect(self._arrange)
+
+        self.column_filters_btn = QPushButton(tr("Column Filters"), self.tools_bar)
+        self.column_filters_btn.setCheckable(True)
+        self.column_filters_btn.toggled.connect(self._on_column_filters_toggled)
+        tools_layout.addWidget(self.column_filters_btn)
 
         tools_layout.addStretch()
 
@@ -475,6 +276,12 @@ class SpreadsheetPanel(BaseViewerPanel):
         tools_layout.addWidget(self.export_btn)
 
         layout.addWidget(self.tools_bar)
+
+        self.column_filter_bar = ColumnFilterBar(self)
+        self.column_filter_bar.filters_changed.connect(self._arrange)
+        self.column_filter_bar.clear_requested.connect(self.clear_filters)
+        self.column_filter_bar.hide()
+        layout.addWidget(self.column_filter_bar)
 
         # 0b. Formula bar
         self.formula_bar = QWidget(self)
@@ -519,6 +326,8 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.table_view.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         self.table_view.horizontalHeader().sectionDoubleClicked.connect(self._on_header_double_clicked)
         self.table_view.horizontalHeader().sectionResized.connect(self._sync_frozen_geometries)
+        self.table_view.horizontalHeader().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.table_view.horizontalHeader().customContextMenuRequested.connect(self._show_header_menu)
         self.table_view.verticalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
         self.table_view.verticalHeader().setDefaultSectionSize(24)
         self.table_view.horizontalScrollBar().valueChanged.connect(self._sync_frozen_scroll)
@@ -530,6 +339,10 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.content_stack.addWidget(self.ql_preview)
 
         layout.addWidget(self.content_stack, stretch=1)
+
+        self.job_bar = JobBar(self)
+        self.job_bar.cancelled.connect(self._export_job.cancel)
+        layout.addWidget(self.job_bar)
 
         # 3. Bottom Bar: Sheet Tabs, Live Selection Statistics, and Status
         self.bottom_bar = QWidget(self)
@@ -578,7 +391,8 @@ class SpreadsheetPanel(BaseViewerPanel):
 
     @property
     def is_loading(self) -> bool:
-        return self._load_generation in self._load_jobs or self._sheet_job.is_running
+        return (self._load_generation in self._load_jobs or self._sheet_job.is_running
+                or (self._index_job.is_running and not isinstance(self.table_view.model(), CsvTableModel)))
 
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
@@ -639,6 +453,7 @@ class SpreadsheetPanel(BaseViewerPanel):
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()
+        self.column_filter_bar.apply_theme()
 
     def changeEvent(self, event: QEvent) -> None:
         super().changeEvent(event)
@@ -667,9 +482,8 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.stats_label.setText("")
         self.cell_ref_label.setText("—")
         self.formula_edit.clear()
-        self.filter_edit.blockSignals(True)
-        self.filter_edit.clear()
-        self.filter_edit.blockSignals(False)
+        self._forget_arrangement()
+        self.column_filters_btn.setChecked(False)
         self.content_stack.setCurrentWidget(self.table_view)
 
         ext = os.path.splitext(filepath)[1].lower()
@@ -715,7 +529,8 @@ class SpreadsheetPanel(BaseViewerPanel):
                 self._load_workbook(filepath, ext)
             else:
                 self._load_csv(filepath, False)
-            self.workbook_loaded.emit()
+            if not self._index_job.is_running:
+                self.workbook_loaded.emit()
         except Exception as e:
             self._show_load_error(e)
 
@@ -754,6 +569,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         self._sheet_job.cancel()
         self._formula_timer.stop()
         self._formula_job.cancel()
+        self._index_job.cancel()
 
     def _start_async_workbook_load(self, filepath: str, ext: str, generation: int) -> None:
         self.status_label.setText(tr("Loading workbook…"))
@@ -887,8 +703,7 @@ class SpreadsheetPanel(BaseViewerPanel):
                     fv.setSelectionModel(sel_model)
                 if old_sel is not None and old_sel is not sel_model and old_sel.parent() is fv:
                     old_sel.deleteLater()
-            for r in range(model.rowCount()):
-                fv.setRowHidden(r, r != 0)
+            fv.verticalScrollBar().setValue(0)  # its height shows one row
             fv.show()
         elif self._frozen_row_view is not None:
             self._frozen_row_view.setModel(None)
@@ -980,50 +795,112 @@ class SpreadsheetPanel(BaseViewerPanel):
             model.set_show_formulas(self._show_formulas)
         self._update_formula_bar()
 
-    def sort_active_column(self, *, ascending: bool = True, column: Optional[int] = None) -> None:
-        """Sort the active sheet by *column* (or the currently focused column, defaulting to 0)."""
+    # -- filters and order -------------------------------------------------
+
+    def _sheet(self) -> Optional[VirtualSpreadsheetModel]:
         model = self.table_view.model()
-        if not isinstance(model, VirtualSpreadsheetModel) or model.columnCount() == 0:
-            return
-        if column is None:
-            curr = self.table_view.currentIndex()
-            col = curr.column() if curr.isValid() else 0
+        return model if isinstance(model, VirtualSpreadsheetModel) else None
+
+    def _arrangement(self) -> Arrangement:
+        return Arrangement(self.filter_edit.text(), self.column_filter_bar.filters, self._sort)
+
+    def _forget_arrangement(self) -> None:
+        self._filter_debounce.stop()
+        self._sort = None
+        self.column_filter_bar.reset()
+        self.filter_edit.blockSignals(True)
+        self.filter_edit.clear()
+        self.filter_edit.blockSignals(False)
+
+    def _arrange(self) -> None:
+        """Filter and sort the sheet on show."""
+        self._filter_debounce.stop()
+        if model := self._sheet():
+            model.arrange(self._arrangement())
+
+    def _on_arranged(self) -> None:
+        self._matches = None
+        self._sync_frozen_views()
+        self._update_status()
+
+    def _on_busy_changed(self, busy: bool) -> None:
+        if busy:
+            self.status_label.setText(tr("Loading…"))
         else:
-            col = column
-        model.sort_by_column(col, ascending=ascending, max_rows=self.MAX_SEARCH_ROWS)
-        self._sync_frozen_views()
-        self._update_status(model)
+            self._update_status()
 
-    def _on_filter_text_changed(self, text: str) -> None:
-        self.apply_row_filter(text)
-
-    def apply_row_filter(self, query: str, *, column: int = -1) -> None:
-        """Filter displayed rows matching *query* (empty query restores all rows)."""
-        model = self.table_view.model()
-        if not isinstance(model, VirtualSpreadsheetModel):
+    def sort_active_column(self, *, ascending: bool = True, column: Optional[int] = None) -> None:
+        """Sort by *column*, by default the current one. The same order again restores the file order."""
+        model = self._sheet()
+        if model is None or model.columnCount() == 0 or (isinstance(model, CsvTableModel) and not model.can_sort):
             return
-        model.apply_filter(query, col=column, max_rows=self.MAX_SEARCH_ROWS)
-        self._sync_frozen_views()
-        self._update_status(model)
+        wanted = (max(0, self.table_view.currentIndex().column()) if column is None else column, ascending)
+        self._sort = None if wanted == self._sort else wanted
+        self._arrange()
+
+    def _on_filter_text_changed(self, _text: str) -> None:
+        self._filter_debounce.start()
+
+    def apply_row_filter(self, query: str) -> None:
+        """Show only rows with *query* in any cell (an empty query shows all rows)."""
+        self.filter_edit.setText(query)
+        self._arrange()
+
+    def clear_filters(self) -> None:
+        """Show all rows in file order."""
+        self._forget_arrangement()
+        self._arrange()
+
+    def _on_column_filters_toggled(self, shown: bool) -> None:
+        self._sync_filter_columns()
+        self.column_filter_bar.setVisible(shown)
+
+    def _sync_filter_columns(self) -> None:
+        model = self._sheet()
+        if model is not None and self.column_filters_btn.isChecked():
+            self.column_filter_bar.set_columns(model.header_cells(), model.columnCount())
+
+    def filter_column(self, column: int) -> None:
+        """Open the column filters for *column*."""
+        self.column_filters_btn.setChecked(True)
+        self.column_filter_bar.start_filter(column)
+
+    def build_header_menu(self, column: int) -> QMenu:
+        menu = QMenu(self)
+        model = self._sheet()
+        can_sort = not isinstance(model, CsvTableModel) or model.can_sort
+        for title, enabled, slot in (
+            (tr("Sort A→Z"), can_sort, lambda: self.sort_active_column(ascending=True, column=column)),
+            (tr("Sort Z→A"), can_sort, lambda: self.sort_active_column(ascending=False, column=column)),
+            (tr("Filter"), True, lambda: self.filter_column(column)),
+        ):
+            action = menu.addAction(title)
+            action.setEnabled(enabled)
+            action.triggered.connect(lambda _checked=False, run=slot: run())
+        return menu
+
+    def _show_header_menu(self, position: QPoint) -> None:
+        header = self.table_view.horizontalHeader()
+        column = header.logicalIndexAt(position)
+        if column >= 0:
+            self.build_header_menu(column).exec(header.mapToGlobal(position))
+
+    # -- export ------------------------------------------------------------
 
     def export_active_sheet(self, fmt: str, dest_path: Optional[str] = None) -> bool:
-        """Export the active sheet's rows as CSV, JSON, or Markdown."""
-        model = self.table_view.model()
-        if not isinstance(model, VirtualSpreadsheetModel):
+        """Export the shown rows as CSV, JSON, or Markdown; a large CSV file is written on a worker."""
+        model = self._sheet()
+        if model is None:
             return False
-        model.fetch_all(max_rows=self.MAX_SEARCH_ROWS)
-        rows = model._loaded_rows
-
-        fmt_low = fmt.lower()
-        ext_map = {
+        fmt = "markdown" if fmt.lower() == "md" else fmt.lower()
+        choices = {
             "csv": (".csv", tr("CSV Files (*.csv)"), tr("Export Sheet as CSV")),
             "json": (".json", tr("JSON Files (*.json)"), tr("Export Sheet as JSON")),
             "markdown": (".md", tr("Markdown Files (*.md)"), tr("Export Sheet as Markdown")),
-            "md": (".md", tr("Markdown Files (*.md)"), tr("Export Sheet as Markdown")),
         }
-        if fmt_low not in ext_map:
+        if fmt not in choices:
             return False
-        suffix, file_filter, title = ext_map[fmt_low]
+        suffix, file_filter, title = choices[fmt]
 
         if dest_path is None:
             stem = os.path.splitext(os.path.basename(self.filepath or "sheet"))[0]
@@ -1033,18 +910,48 @@ class SpreadsheetPanel(BaseViewerPanel):
             dest_path, _ = QFileDialog.getSaveFileName(self, title, default_name, file_filter)
             if not dest_path:
                 return False
-
-        try:
-            if fmt_low == "csv":
-                export_rows_csv(rows, dest_path)
-            elif fmt_low == "json":
-                export_rows_json(rows, dest_path)
-            else:
-                export_rows_markdown(rows, dest_path)
-            return True
-        except OSError as exc:
-            self._show_error(safe_tr("Failed to export sheet: %s", str(exc)))
+        target = dest_path
+        if os.path.exists(target) and os.path.exists(self.filepath) and os.path.samefile(target, self.filepath):
+            # Its rows are read while they are written.
+            self._show_error(safe_tr("Cannot copy file '%s' onto itself", os.path.basename(target)))
             return False
+
+        model.fetch_all()
+        columns = model.columnCount()
+        shown = [range(model.rowCount())]
+        if not isinstance(model, CsvTableModel):
+            try:
+                export_sheet(fmt, (row for _, row in model.walk_shown(shown, lambda: None)), columns, target)
+            except OSError as exc:
+                self._on_export_failed(exc)
+                return False
+            return True
+
+        def work(context: JobContext) -> int:
+            written = 0
+
+            def rows() -> Iterator[list[str]]:
+                nonlocal written
+                for _, row in model.walk_shown(shown, context.check):
+                    yield row
+                    written += 1
+                    if written % 50_000 == 0:
+                        context.publish(written)
+
+            export_sheet(fmt, rows(), columns, target)
+            return written
+
+        self.job_bar.show_progress(tr("Exporting…"))
+        self._export_job.start(
+            work,
+            on_partial=lambda count: self.job_bar.show_progress(f"{tr('Exporting…')}  {count:,}"),
+            on_done=lambda count: self.job_bar.show_outcome(safe_tr("Exported %d rows", count)),
+            on_error=self._on_export_failed)
+        return True
+
+    def _on_export_failed(self, error: Exception) -> None:
+        self.job_bar.reset()
+        self._show_error(safe_tr("Failed to export sheet: %s", str(error)))
 
     def _set_model(self, model: Optional[VirtualSpreadsheetModel]) -> None:
         """Replace the view's model and release this panel's retired resources."""
@@ -1068,6 +975,10 @@ class SpreadsheetPanel(BaseViewerPanel):
         if isinstance(model, VirtualSpreadsheetModel):
             model.set_show_formulas(self._show_formulas)
             model.load_error.connect(self._on_model_load_error)
+            model.arranged.connect(self._on_arranged)
+            if isinstance(model, CsvTableModel):
+                ignore_selection(self.table_view.horizontalHeader(), model)
+                model.busy_changed.connect(self._on_busy_changed)
             if model.last_error:
                 self._on_model_load_error(model.last_error)
 
@@ -1076,7 +987,13 @@ class SpreadsheetPanel(BaseViewerPanel):
             sel_model.selectionChanged.connect(self._on_selection_changed)
             sel_model.currentChanged.connect(self._on_selection_changed)
 
+        self._matches = None
+        for job in (self._search_job, self._stats_job, self._copy_job, self._export_job):
+            job.cancel()
+        self.job_bar.reset()
         self._auto_fit_columns()
+        self._fit_row_numbers(model)
+        self._sync_filter_columns()
         self._sync_frozen_views()
         self._update_status()
 
@@ -1101,13 +1018,12 @@ class SpreadsheetPanel(BaseViewerPanel):
             self.formula_edit.setText("")
             return
         r, c = curr.row(), curr.column()
-        self.cell_ref_label.setText(f"{_col_idx_to_letter(c)}{r + 1}")
+        self.cell_ref_label.setText(f"{column_letters(c)}{model.row_number(r) + 1}")
         formula = model.get_formula(r, c)
         if formula:
             self.formula_edit.setText(formula)
         else:
-            raw = model._loaded_rows[r][c] if (0 <= r < len(model._loaded_rows) and 0 <= c < len(model._loaded_rows[r])) else ""
-            self.formula_edit.setText(raw)
+            self.formula_edit.setText(model.cell_text(r, c) or "")
 
     def _load_empty_model(self) -> None:
         model = VirtualSpreadsheetModel(iter([]), parent=self)
@@ -1118,33 +1034,65 @@ class SpreadsheetPanel(BaseViewerPanel):
             self._load_empty_model()
             return
 
-        # Sniff encoding
         with open(filepath, "rb") as f:
             raw_head = f.read(_SNIFF_BYTES + 1)
-        truncated = len(raw_head) > _SNIFF_BYTES
-        raw_head = raw_head[:_SNIFF_BYTES]
-        encoding = sniff_encoding(raw_head, truncated)
-
-        # Sniff delimiter
-        delimiter = "\t" if is_tsv else ","
-        try:
-            sample_text = raw_head.decode(encoding, errors="ignore")
-            if not is_tsv and sample_text:
-                dialect = csv.Sniffer().sniff(sample_text[:4096], delimiters=",;\t|")
-                delimiter = dialect.delimiter
-        except Exception:
-            delimiter = "\t" if is_tsv else ","
-
+        csv_format = sniff_csv_format(raw_head, is_tsv)
         raise_csv_field_limit()
+        if (os.path.getsize(filepath) > self.INDEX_CSV_BYTES and b"\n" in raw_head
+                and csv_format.encoding != "utf-16"):
+            self._index_csv(filepath, csv_format)
+            return
 
         def csv_generator() -> Iterator[list[str]]:
-            with open(filepath, "r", encoding=encoding, errors="replace", newline="") as f:
-                reader = csv.reader(f, delimiter=delimiter)
-                for row in reader:
-                    yield row
+            with open(filepath, "r", encoding=csv_format.encoding, errors="replace", newline="") as f:
+                yield from csv.reader(f, delimiter=csv_format.delimiter)
 
-        model = VirtualSpreadsheetModel(csv_generator(), batch_size=500, parent=self)
-        self._set_model(model)
+        self._set_model(VirtualSpreadsheetModel(csv_generator(), batch_size=500, parent=self))
+
+    def _index_csv(self, filepath: str, csv_format: CsvFormat) -> None:
+        """Show a large file as soon as its first rows are known, and the rest as it is indexed."""
+        self.status_label.setText(tr("Loading…"))
+
+        def open_file() -> BinaryIO:
+            return open(filepath, "rb")
+
+        def work(context: JobContext) -> int:
+            first = True
+
+            def publish(starts: array, end: int) -> None:
+                nonlocal first
+                blocks: dict[int, list[list[str]]] = {}
+                if first:
+                    first = False
+                    head = CsvRows(open_file, csv_format)
+                    head.add(starts, end)
+                    blocks = head.load(range(min(len(starts), SAMPLE_ROWS)), context.check)
+                context.publish((starts, end, blocks))
+
+            with open_file() as stream:
+                return index_rows(stream, csv_format.delimiter, context.check, publish)
+
+        def show(part: tuple[array, int, dict[int, list[list[str]]]]) -> None:
+            starts, end, blocks = part
+            model = self.table_view.model()
+            if isinstance(model, CsvTableModel):
+                model.rows.add(starts, end)
+                model.rows_added()
+                self._fit_row_numbers(model)
+                self._show_row_count(model)
+                return
+            rows = CsvRows(open_file, csv_format)
+            rows.add(starts, end)
+            rows.store(blocks)
+            self._set_model(CsvTableModel(rows, parent=self))
+
+        def finish(_count: int) -> None:
+            if not self._arrangement().is_plain:
+                self._arrange()  # the first time it did not see all rows
+            self._update_status()
+            self.workbook_loaded.emit()
+
+        self._index_job.start(work, on_done=finish, on_partial=show, on_error=self._show_load_error)
 
     def _switch_to_sheet(self, sheet_name: str) -> None:
         """Show *sheet_name*, parsing a large one in the background first."""
@@ -1227,11 +1175,19 @@ class SpreadsheetPanel(BaseViewerPanel):
     def _on_sheet_tab_changed(self, index: int) -> None:
         if index < 0:
             return
-        self.filter_edit.blockSignals(True)
-        self.filter_edit.clear()
-        self.filter_edit.blockSignals(False)
+        self._forget_arrangement()
         if self._reader is not None and index < len(self._reader.sheet_names):
             self._switch_to_sheet(self._reader.sheet_names[index])
+
+    def _fit_row_numbers(self, model: Optional[VirtualSpreadsheetModel]) -> None:
+        """Make room for the highest row number; Qt only looks at the rows on screen."""
+        header = self.table_view.verticalHeader()
+        if isinstance(model, CsvTableModel):
+            digits = max(4, len(str(len(model.rows))))
+            header.setFixedWidth(header.fontMetrics().horizontalAdvance("0" * digits) + 2 * space("sm"))
+        else:
+            header.setMinimumWidth(0)
+            header.setMaximumWidth(_UNLIMITED_WIDTH)
 
     def _auto_fit_columns(self) -> None:
         """Size columns from a sample of the loaded rows.
@@ -1242,127 +1198,119 @@ class SpreadsheetPanel(BaseViewerPanel):
         model = self.table_view.model()
         if not isinstance(model, VirtualSpreadsheetModel):
             return
+        self.table_view.ensurePolished()  # the theme may bring another font
         metrics = self.table_view.fontMetrics()
         header_metrics = self.table_view.horizontalHeader().fontMetrics()
+        padding = 2 * space("sm")
+        first = model.index(0, 0)
+        if first.isValid() and (text := model.cell_text(0, 0)) and "\n" not in text:
+            # What the theme puts around the text.
+            hint = self.table_view.sizeHintForIndex(first).width()
+            padding = min(40, max(padding, hint - metrics.horizontalAdvance(text) + space("sm")))
         for column in range(min(model.columnCount(), 50)):
             widest = max(
                 (metrics.horizontalAdvance(text) for text in model.longest_texts(column)), default=0)
             title = str(model.headerData(column, Qt.Orientation.Horizontal) or "")
-            width = max(widest, header_metrics.horizontalAdvance(title)) + 2 * space("sm")
+            width = max(widest, header_metrics.horizontalAdvance(title)) + padding
             self.table_view.setColumnWidth(column, min(max(width, 60), 300))
+
+    # -- selection ---------------------------------------------------------
+
+    def _selection_blocks(self) -> list[Block]:
+        selection = self.table_view.selectionModel()
+        if selection is None:
+            return []
+        return [(r.top(), r.bottom(), r.left(), r.right()) for r in selection.selection() if r.isValid()]
+
+    @staticmethod
+    def _cells_of(model: VirtualSpreadsheetModel, blocks: Sequence[Block], check: Callable[[], None]) -> Iterator[str]:
+        for top, bottom, left, right in blocks:
+            for _row, cells in model.walk_shown([range(top, bottom + 1)], check):
+                yield from cells[left:right + 1]
 
     def _update_status(self, model: Optional[VirtualSpreadsheetModel] = None) -> None:
         """Update formula bar, live selection statistics, and status label."""
-        if model is None:
-            m = self.table_view.model()
-            if isinstance(m, VirtualSpreadsheetModel):
-                model = m
-            else:
-                self.status_label.setText("")
-                self.stats_label.setText("")
-                self._update_formula_bar(None)
-                return
-
+        self._stats_job.cancel()
+        model = model or self._sheet()
         self._update_formula_bar(model)
-
-        rows = model.rowCount()
-        cols = model.columnCount()
-        base_status = safe_tr("%d rows, %d columns", rows, cols)
-
-        sel_model = self.table_view.selectionModel()
-        if not sel_model or not sel_model.hasSelection():
+        if model is None:
+            self.status_label.setText("")
+            self.stats_label.setText("")
+            return
+        base_status = safe_tr("%d rows, %d columns", model.rowCount(), model.columnCount())
+        blocks = self._selection_blocks()
+        if not blocks:
             self.stats_label.setText("")
             self.status_label.setText(base_status)
             return
-
-        indexes = sel_model.selectedIndexes()
-        if not indexes:
-            self.stats_label.setText("")
-            self.status_label.setText(base_status)
-            return
-
-        # Live selection statistics (Count, Sum, Avg, Min, Max)
-        raw_values = [
-            model._loaded_rows[idx.row()][idx.column()]
-            if (0 <= idx.row() < len(model._loaded_rows) and 0 <= idx.column() < len(model._loaded_rows[idx.row()]))
-            else ""
-            for idx in indexes
-        ]
-        stats = compute_selection_stats(raw_values)
-        if stats.numeric_count > 0:
-            self.stats_label.setText(
-                safe_tr(
-                    "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s",
-                    stats.count,
-                    format_stat_number(stats.total),
-                    format_stat_number(stats.avg),
-                    format_stat_number(stats.min_val),
-                    format_stat_number(stats.max_val),
-                )
-            )
-        elif stats.count > 0:
-            self.stats_label.setText(safe_tr("Count: %d", stats.count))
+        cells = sum((bottom - top + 1) * (right - left + 1) for top, bottom, left, right in blocks)
+        if cells <= self.SYNC_CELLS and not isinstance(model, CsvTableModel):
+            self._show_stats(cells, compute_selection_stats(self._cells_of(model, blocks, lambda: None)))
         else:
-            self.stats_label.setText("")
-
-        if len(indexes) == 1:
-            idx = indexes[0]
-            cell_name = f"{_col_idx_to_letter(idx.column())}{idx.row() + 1}"
-            raw_val = str(idx.data() or "").replace("\r\n", " ").replace("\n", " ").strip()
-            if len(raw_val) > 30:
-                val_repr = f' = "{raw_val[:30]}..."'
-            elif raw_val:
-                val_repr = f' = "{raw_val}"'
-            else:
-                val_repr = ""
-            cell_info = safe_tr("Cell %s%s", cell_name, val_repr)
-            self.status_label.setText(f"{cell_info}  |  {base_status}")
+            self.stats_label.setText(f"{tr('Count')}: {cells:,}")
+            self._stats_job.start(
+                lambda context: compute_selection_stats(self._cells_of(model, blocks, context.check)),
+                on_done=lambda stats: self._show_stats(cells, stats))
+        top, left = min(block[0] for block in blocks), min(block[2] for block in blocks)
+        bottom, right = max(block[1] for block in blocks), max(block[3] for block in blocks)
+        first = f"{column_letters(left)}{model.row_number(top) + 1}"
+        if cells == 1:
+            value = " ".join((model.cell_text(top, left) or "").split())
+            shown = f' = "{value[:30]}{"..." if len(value) > 30 else ""}"' if value else ""
+            info = safe_tr("Cell %s%s", first, shown)
         else:
-            rows_sel = {idx.row() for idx in indexes}
-            cols_sel = {idx.column() for idx in indexes}
-            min_r, max_r = min(rows_sel), max(rows_sel)
-            min_c, max_c = min(cols_sel), max(cols_sel)
-            top_left = f"{_col_idx_to_letter(min_c)}{min_r + 1}"
-            bottom_right = f"{_col_idx_to_letter(max_c)}{max_r + 1}"
-            num_rows = max_r - min_r + 1
-            num_cols = max_c - min_c + 1
-            num_cells = len(indexes)
-            range_info = safe_tr(
+            info = safe_tr(
                 "Selected %s:%s (%d × %d, %d cells)",
-                top_left,
-                bottom_right,
-                num_rows,
-                num_cols,
-                num_cells,
-            )
-            self.status_label.setText(f"{range_info}  |  {base_status}")
+                first, f"{column_letters(right)}{model.row_number(bottom) + 1}",
+                bottom - top + 1, right - left + 1, cells)
+        self.status_label.setText(f"{info}  |  {base_status}")
+
+    def _show_row_count(self, model: VirtualSpreadsheetModel) -> None:
+        """Keep the number of rows current while nothing is selected."""
+        if not self._selection_blocks():
+            self.status_label.setText(safe_tr("%d rows, %d columns", model.rowCount(), model.columnCount()))
+
+    def _show_stats(self, cells: int, stats: SelectionStats) -> None:
+        parts = [(tr("Count"), f"{cells:,}"), (tr("Non-empty"), f"{stats.count:,}")]
+        if stats.numeric_count:
+            parts += [
+                (tr("Sum"), format_stat_number(stats.total)), (tr("Average"), format_stat_number(stats.avg)),
+                (tr("Min"), format_stat_number(stats.min_val)), (tr("Max"), format_stat_number(stats.max_val)),
+            ]
+        self.stats_label.setText("  |  ".join(f"{name}: {value}" for name, value in parts))
 
     def copy_selection_to_clipboard(self) -> None:
-        """Copy current selection to clipboard formatted as Tab-Separated Values (TSV)."""
-        selection = self.table_view.selectionModel()
-        if not selection or not selection.hasSelection():
+        """Copy the selection as tab-separated values."""
+        model, blocks = self._sheet(), self._selection_blocks()
+        if model is None or not blocks:
             return
-
-        indexes = selection.selectedIndexes()
-        if not indexes:
+        cells = sum((bottom - top + 1) * (right - left + 1) for top, bottom, left, right in blocks)
+        if cells > self.MAX_COPIED_CELLS:
+            self._show_error(safe_tr("Selection too large to copy (%d cells)", cells))
             return
+        if cells <= self.SYNC_CELLS and not isinstance(model, CsvTableModel):
+            QApplication.clipboard().setText(self._selection_text(model, blocks, lambda: None))
+            return
+        self._copy_job.start(
+            lambda context: self._selection_text(model, blocks, context.check),
+            on_done=lambda text: QApplication.clipboard().setText(text),
+            on_error=lambda error: self._show_error(str(error)))
 
-        rows = sorted({idx.row() for idx in indexes})
-        cols = sorted({idx.column() for idx in indexes})
-
-        grid: dict[tuple[int, int], str] = {}
-        for idx in indexes:
-            grid[(idx.row(), idx.column())] = str(idx.data() or "")
-
-        lines = []
-        for r in rows:
-            line_vals = [grid.get((r, c), "") for c in cols]
-            lines.append("\t".join(line_vals))
-
-        tsv_data = "\n".join(lines)
-        clipboard = QApplication.clipboard()
-        if clipboard:
-            clipboard.setText(tsv_data)
+    def _selection_text(
+        self, model: VirtualSpreadsheetModel, blocks: Sequence[Block], check: Callable[[], None],
+    ) -> str:
+        columns = sorted({column for _t, _b, left, right in blocks for column in range(left, right + 1)})
+        place = {column: index for index, column in enumerate(columns)}
+        lines: dict[int, list[str]] = {}
+        for top, bottom, left, right in blocks:
+            for row, cells in model.walk_shown([range(top, bottom + 1)], check):
+                line = lines.setdefault(row, [""] * len(columns))
+                for column in range(left, min(right + 1, max(len(cells), left))):
+                    line[place[column]] = cells[column]
+                if self._show_formulas:
+                    for column in range(left, right + 1):
+                        line[place[column]] = model.get_formula(row, column) or line[place[column]]
+        return "\n".join("\t".join(lines[row]) for row in sorted(lines))
 
     def show_search_bar(self) -> None:
         """Display bottom search bar for finding text in table cells."""
@@ -1392,56 +1340,53 @@ class SpreadsheetPanel(BaseViewerPanel):
             self.search_bar.set_match_info(0, 0)
             return
 
+        if isinstance(model, CsvTableModel):
+            self._find_in_file(model, pattern, forward)
+            return
+
         # Fetch remaining unloaded rows so search does not miss cells beyond the initial batch.
         before_rows = model.rowCount()
-        while model.canFetchMore() and model.rowCount() < self.MAX_SEARCH_ROWS:
-            model.fetchMore()
+        model.fetch_all(self.MAX_SEARCH_ROWS)
         if model.rowCount() != before_rows:
             self._update_status(model)
+        self._go_to_match(find_cells(model.walk_shown([range(model.rowCount())], lambda: None), pattern), forward)
 
-        if not model._loaded_rows:
+    def _find_in_file(self, model: CsvTableModel, pattern: re.Pattern[str], forward: bool) -> None:
+        """Search all shown rows on a worker; the matches are kept for the next step."""
+        rows = model.rowCount()
+        key = (pattern, rows)
+        if self._matches is not None and self._matches[0] == key:
+            self._go_to_match(self._matches[1], forward)
+            return
+        self.status_label.setText(tr("Loading…"))
+
+        def show(matches: Matches) -> None:
+            self._matches = (key, matches)
+            self._update_status()
+            self._go_to_match(matches, forward)
+
+        self._search_job.start(
+            lambda context: find_cells(model.walk_shown([range(rows)], context.check), pattern),
+            on_done=show, on_error=lambda error: self._show_error(str(error)))
+
+    def _go_to_match(self, matches: Matches, forward: bool) -> None:
+        """Select the next match after the current cell, or the previous one, and wrap around."""
+        rows, columns = matches
+        model = self.table_view.model()
+        if not rows or model is None:
             self.search_bar.set_match_info(0, 0)
             return
-
-        matches: list[tuple[int, int]] = []
-        for r_idx, row in enumerate(model._loaded_rows):
-            for c_idx, cell_val in enumerate(row):
-                if pattern.search(cell_val):
-                    matches.append((r_idx, c_idx))
-
-        if not matches:
-            self.search_bar.set_match_info(0, 0)
-            return
-
-        curr_idx = self.table_view.currentIndex()
-        curr_pos = (curr_idx.row(), curr_idx.column()) if curr_idx.isValid() else (-1, -1)
-
-        target = None
-        target_pos_in_matches = 0
+        current = self.table_view.currentIndex()
+        row, column = (current.row(), current.column()) if current.isValid() else (-1, -1)
+        first, last = (bisect_left(rows, row), bisect_right(rows, row)) if row >= 0 else (0, 0)
         if forward:
-            for m_idx, pos in enumerate(matches):
-                if pos > curr_pos:
-                    target = pos
-                    target_pos_in_matches = m_idx + 1
-                    break
-            if target is None:
-                target = matches[0]
-                target_pos_in_matches = 1
+            place = bisect_right(columns, column, first, last) % len(rows)
         else:
-            for m_idx in range(len(matches) - 1, -1, -1):
-                pos = matches[m_idx]
-                if pos < curr_pos:
-                    target = pos
-                    target_pos_in_matches = m_idx + 1
-                    break
-            if target is None:
-                target = matches[-1]
-                target_pos_in_matches = len(matches)
-
-        self.search_bar.set_match_info(target_pos_in_matches, len(matches))
-        idx = model.index(target[0], target[1])
-        self.table_view.setCurrentIndex(idx)
-        self.table_view.scrollTo(idx)
+            place = (bisect_left(columns, column, first, last) - 1) % len(rows)
+        self.search_bar.set_match_info(place + 1, len(rows))
+        index = model.index(rows[place], columns[place])
+        self.table_view.setCurrentIndex(index)
+        self.table_view.scrollTo(index)
 
     def cleanup(self) -> None:
         super().cleanup()
@@ -1486,5 +1431,8 @@ class SpreadsheetPanel(BaseViewerPanel):
             self.action_export_json.setText(tr("Export as JSON…"))
         if hasattr(self, "action_export_md"):
             self.action_export_md.setText(tr("Export as Markdown…"))
+        self.column_filters_btn.setText(tr("Column Filters"))
+        self.column_filter_bar.retranslate_ui()
+        self.job_bar.retranslate_ui()
         self.search_bar.retranslate_ui()
         self._update_status()

@@ -8,11 +8,36 @@ from __future__ import annotations
 
 import logging
 import threading
+import time
 from typing import Any, Callable, Optional
 
 from PySide6.QtCore import QObject, QRunnable, Qt, QThreadPool, Signal
 
 _log = logging.getLogger(__name__)
+
+
+#: A job pauses until the window has not asked a model for this long, but not longer than the limit.
+_QUIET_SECONDS = 0.003
+_MAX_PAUSE_SECONDS = 0.25
+_last_model_call = 0.0
+
+
+def note_model_call() -> None:
+    """Called by table models whose rows are read by jobs, each time a view asks for something.
+
+    Every answer needs the interpreter lock. A busy job gives it up only every few
+    milliseconds, and a repaint asks hundreds of times, so jobs wait until it is done.
+    """
+    global _last_model_call
+    _last_model_call = time.monotonic()
+
+
+def _give_way() -> None:
+    now = time.monotonic()
+    limit = now + _MAX_PAUSE_SECONDS
+    while now - _last_model_call < _QUIET_SECONDS and now < limit:
+        time.sleep(0.001)
+        now = time.monotonic()
 
 
 class JobCancelled(Exception):
@@ -30,7 +55,8 @@ class JobContext:
         return self._event.is_set()
 
     def check(self) -> None:
-        """Raise :class:`JobCancelled` once the job has been superseded."""
+        """Raise :class:`JobCancelled` once the job has been superseded; give way to the window."""
+        _give_way()
         if self._event.is_set():
             raise JobCancelled
 

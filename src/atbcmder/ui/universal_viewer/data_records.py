@@ -163,7 +163,8 @@ class LineRecords:
                     if count % 256 == 0:
                         check()
                     stream.seek(self._starts[row])
-                    yield row, stream.readline()
+                    end = self._starts[row + 1] if row + 1 < len(self._starts) else self._end
+                    yield row, stream.readline() if end is None else stream.read(end - self._starts[row])
                 return
             for block in range(-(-len(self._starts) // BLOCK_LINES)):
                 check()

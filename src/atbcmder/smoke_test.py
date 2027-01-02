@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import contextlib
 import importlib
+import os
 import sys
+import tempfile
 from typing import NamedTuple
 
 
@@ -47,6 +49,9 @@ CRITICAL_CHECKS: list[ModuleCheck] = [
     ModuleCheck("atbcmder.ui.universal_viewer.markdown_panel", "MarkdownPanel", "Markdown Viewer Panel"),
     ModuleCheck("atbcmder.ui.universal_viewer.archive_panel", "ArchiveInspectorPanel", "Archive Inspector Panel"),
     ModuleCheck("atbcmder.ui.universal_viewer.data_panel", "DataPanel", "JSON/YAML Data Viewer Panel"),
+
+    ModuleCheck("atbcmder.ui.universal_viewer.office_panel", "OfficeViewerPanel", "ATBOffice Viewer Panel (F3)"),
+    ModuleCheck("atbcmder.ui.office_editor", "OfficeEditorDialog", "ATBOffice Editor Window (F4)"),
 
     # Dynamic third-party libraries (must be present in standalone app bundle)
     ModuleCheck("docx", "Document", "python-docx library"),
@@ -148,6 +153,51 @@ def check_app_icon_integrity() -> None:
         assert max_w >= 512, f"Expected >=512px representation in {icon_path}, got max {max_w}px"
 
 
+def check_office_engine() -> None:
+    """Open and save one document of each kind with the embedded ATBOffice engine.
+
+    Importing it proves little: parts of the engine load on first use, and the build
+    leaves packages and resources out on purpose.
+    """
+    import docx
+    import openpyxl
+    import pptx
+    from PySide6.QtGui import QFontDatabase
+    from PySide6.QtWidgets import QApplication, QWidget
+
+    from atbcmder.core import office_bridge
+
+    app = QApplication.instance()
+    if app is None:
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        app = QApplication(sys.argv[:1])
+    assert office_bridge.ensure_initialized(), "the engine is missing"
+    assert "Carlito" in QFontDatabase.families(), "the engine's Latin fonts are missing"
+
+    document = docx.Document()
+    document.add_paragraph("smoke")
+    workbook = openpyxl.Workbook()
+    workbook.active["A1"] = "smoke"
+    deck = pptx.Presentation()
+    deck.slides.add_slide(deck.slide_layouts[0]).shapes.title.text = "smoke"
+    with tempfile.TemporaryDirectory() as folder:
+        for name, sample in (("a.docx", document), ("a.xlsx", workbook), ("a.pptx", deck)):
+            path = os.path.join(folder, name)
+            sample.save(path)
+            view = office_bridge.create_office_widget(path, read_only=False)
+            errors: list[str] = []
+            view.load_failed.connect(errors.append)
+            view.load_file(path)
+            app.processEvents()
+            assert not errors, f"{name}: {errors[0]}"
+            assert view.find("smoke")[1] == 1, f"{name}: its text is not found"
+            view.save(os.path.join(folder, f"copy-{name}"))
+            view.cleanup()
+            assert isinstance(view, QWidget)
+            view.deleteLater()
+        app.processEvents()
+
+
 def _configure_stdio_utf8() -> None:
     """Reconfigure stdout/stderr for UTF-8 with replacement so minimal C/ASCII locales never crash."""
     for stream in (sys.stdout, sys.stderr):
@@ -210,6 +260,15 @@ def run_smoke_test() -> int:
     except Exception as e:
         failed.append((ModuleCheck("atbcmder.ui.utils", "get_app_icon_path", "High-Resolution AppIcon Integrity"), str(e)))
         _safe_print(f"  ❌ [FAIL] High-Resolution AppIcon Asset & AppKit NSImage Integrity: {e}")
+
+    # Opening, searching and saving Office files with the embedded engine
+    try:
+        check_office_engine()
+        passed += 1
+        _safe_print("  ✅ [PASS] ATBOffice Engine Opens & Saves Documents")
+    except Exception as e:
+        failed.append((ModuleCheck("atbcmder.core.office_bridge", None, "ATBOffice Engine"), repr(e)))
+        _safe_print(f"  ❌ [FAIL] ATBOffice Engine Opens & Saves Documents: {e!r}")
 
     _safe_print("--------------------------------------------------")
     if failed:

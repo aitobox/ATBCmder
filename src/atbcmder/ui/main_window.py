@@ -2408,7 +2408,7 @@ class MainWindow(
         """Open a network or archive VFS file for viewing.
 
         *looking* is True for F3, which shows the headers of a program instead of
-        passing the program to the system.
+        passing it to the system.
 
         For mount-based drivers (e.g. SambaMounter via ``mount_smbfs``) the
         remote file is already accessible as a regular local path — we use
@@ -2440,7 +2440,7 @@ class MainWindow(
             if mounted_path and os.path.isfile(mounted_path):
                 # Open the mounted file directly — no temp copy needed.
                 from atbcmder.core.file_type_detector import is_viewer_supported
-                if not force_internal and not is_viewer_supported(mounted_path, programs=looking):
+                if not force_internal and not is_viewer_supported(mounted_path, looking=looking):
                     from PySide6.QtCore import QUrl
                     from PySide6.QtGui import QDesktopServices
                     QDesktopServices.openUrl(QUrl.fromLocalFile(mounted_path))
@@ -2477,7 +2477,7 @@ class MainWindow(
     ) -> None:
         """View a downloaded/extracted VFS temp copy and delete it when the viewer goes away."""
         from atbcmder.core.file_type_detector import is_viewer_supported
-        if not force_internal and not is_viewer_supported(tmp_path, programs=looking):
+        if not force_internal and not is_viewer_supported(tmp_path, looking=looking):
             from PySide6.QtCore import QUrl
             from PySide6.QtGui import QDesktopServices
             if QDesktopServices.openUrl(QUrl.fromLocalFile(tmp_path)):
@@ -2698,7 +2698,7 @@ class MainWindow(
             # Check if file type is natively viewable; if not, try external app
             if not force_internal:
                 from atbcmder.core.file_type_detector import is_viewer_supported
-                if not is_viewer_supported(entry.path, programs=True):
+                if not is_viewer_supported(entry.path, looking=True):
                     if self._try_external_app_fallback(entry.path, mode="view"):
                         return
             self._show_viewer(UniversalViewerDialog(entry.path, self, file_list=file_list))

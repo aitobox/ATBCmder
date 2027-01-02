@@ -739,7 +739,7 @@ class QuickViewContainer(QWidget):
     def _panel_class_for(filepath: str) -> type | None:
         """Panel class for *filepath*, or ``None`` for files only worth showing as properties."""
         resolution = resolve_viewer_panel(filepath)  # sniffs once per cursor move
-        if not resolution.viewable and resolution.panel is not PanelId.EXECUTABLE:
+        if not resolution.viewable and resolution.panel is PanelId.TEXT:
             return None
         return panel_class_for_resolution(resolution, filepath, context="quickview")
 

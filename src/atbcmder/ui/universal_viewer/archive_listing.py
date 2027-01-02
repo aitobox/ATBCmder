@@ -2,7 +2,7 @@
 
 ``list_archive`` reads the member table of zip/jar/whl/apk, tar (plain or
 gz/bz2/xz/zst/lz4 compressed), single streams in these formats, 7z and rar files and
-Debian and RPM packages.  It
+Debian and RPM packages, and disc images if the optional package for them is installed.  It
 checks a cancellation callback between members, stops after ``max_entries``,
 detects encrypted members (ZIP, 7z, RAR), supports optional passwords for
 encrypted headers, and reports the true uncompressed size of single-stream files.
@@ -30,6 +30,7 @@ from atbcmder.core.archive_drivers import (
 
 from .compressed_stream import SHORT_TAR_EXTENSIONS, SINGLE_STREAM_EXTENSIONS, open_compressed, open_tar
 from .deb_reader import open_deb_tar, read_control
+from .iso_reader import open_iso
 from .rpm_reader import read_rpm_header
 
 #: (name, size, packed, modified, crc_or_mode, is_dir)
@@ -41,7 +42,8 @@ BatchSink = Callable[[list[Entry], set[str]], None]
 ZIP_EXTENSIONS = frozenset({".zip", ".whl", ".jar", ".apk"})
 TAR_EXTENSIONS = frozenset({".tar", ".tgz", ".tbz2", ".txz"}) | SHORT_TAR_EXTENSIONS.keys()
 TAR_COMPOUND_SUFFIXES = (".tar.gz", ".tar.bz2", ".tar.xz", ".tar.zst", ".tar.lz4")
-SUPPORTED_EXTENSIONS = ZIP_EXTENSIONS | TAR_EXTENSIONS | SINGLE_STREAM_EXTENSIONS | {".7z", ".rar", ".deb", ".rpm"}
+SUPPORTED_EXTENSIONS = ZIP_EXTENSIONS | TAR_EXTENSIONS | SINGLE_STREAM_EXTENSIONS | {
+    ".7z", ".rar", ".deb", ".rpm", ".iso"}
 
 MAX_ENTRIES = 200_000
 _STREAM_CHUNK = 1024 * 1024
@@ -151,6 +153,13 @@ def _list_rpm(path: str, out: _Collector) -> None:
         size = 0 if is_dir else file.size
         if not out.add((file.name, size, size, _stamp(file.modified), oct(file.mode)[-4:], is_dir)):
             return
+
+
+def _list_iso(path: str, out: _Collector) -> None:
+    with open_iso(path) as image:
+        for member in image:
+            if not out.add((member.name, member.size, member.size, _stamp(member.mtime), "-", member.isdir())):
+                return
 
 
 def _stream_size(fh: BinaryIO, cancelled: Cancelled) -> int:
@@ -285,6 +294,8 @@ def list_archive(
         _list_deb(path, out)
     elif ext == ".rpm":
         _list_rpm(path, out)
+    elif ext == ".iso":
+        _list_iso(path, out)
     elif ext in TAR_EXTENSIONS or lower.endswith(TAR_COMPOUND_SUFFIXES):
         _list_tar(path, out)
     elif ext in SINGLE_STREAM_EXTENSIONS:

@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import os
 from dataclasses import dataclass, field
-from typing import Any, Iterator, Optional
+from typing import Any, Callable, Iterator, Optional
 from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray, QThreadPool, Signal
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QTreeView,
@@ -38,12 +38,16 @@ from .epub_helpers import (
 )
 from .epub_scheme import resolve_epub_href, webengine_enabled
 from .footer_bar import CenteredFooterBar
+from .panel_job import PanelJobSlot
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
 from atbcmder.core.theme_metrics import insets, space
 
 def _detect_webengine_available() -> bool:
     return webengine_enabled()
+
+#: Read by the optional package ``mobi``.
+KINDLE_EXTENSIONS = frozenset({".mobi", ".azw3"})
 
 WEBENGINE_AVAILABLE = _detect_webengine_available()
 
@@ -129,6 +133,18 @@ class TocEntry:
     chapter_index: int = -1
 
 
+def converter_for(filepath: str) -> Optional[Callable[[str], epub.EpubBook]]:
+    """What turns *filepath* into a book, or ``None`` for EPUB files."""
+    extension = os.path.splitext(filepath)[1].lower()
+    if extension == ".fb2":
+        from .fb2_reader import read_fb2
+        return read_fb2
+    if extension in KINDLE_EXTENSIONS:
+        from .mobi_reader import read_mobi
+        return read_mobi
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Data model
 # ---------------------------------------------------------------------------
@@ -176,8 +192,8 @@ class _EpubModel:
             self._cover_bytes = self._extract_cover()
         return self._cover_bytes
 
-    def load(self, filepath: str) -> None:
-        """Parse the EPUB at *filepath* and populate model attributes lazily.
+    def load(self, filepath: str, book: Optional[epub.EpubBook] = None) -> None:
+        """Parse the EPUB at *filepath*, or take the already parsed *book*, and populate model attributes lazily.
 
         Chapter XHTML payloads are NOT read eagerly into memory during load;
         each :class:`Chapter` loads on demand when rendered or searched.
@@ -188,7 +204,7 @@ class _EpubModel:
             )
 
         self.clear()
-        self.book = epub.read_epub(filepath)
+        self.book = book or epub.read_epub(filepath)
 
         self._parse_metadata(filepath)
         self._parse_spine()
@@ -443,7 +459,7 @@ class _EpubReaderBase(BaseViewerPanel):
     and translated toolbar strings.
     """
 
-    SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".epub"})
+    SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".epub", ".fb2"})
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM
 
     #: Emitted once a chapter finishes rendering (sync or async).
@@ -457,6 +473,7 @@ class _EpubReaderBase(BaseViewerPanel):
         self._searcher: Optional[EpubBookSearcher] = None
         self._pending_search_query: str = ""
         self._pending_search_occurrence: int = -1
+        self._book_job = PanelJobSlot(self)
 
     def _build_reader_toolbar(
         self,
@@ -772,9 +789,42 @@ class _EpubReaderBase(BaseViewerPanel):
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
+    @property
+    def is_loading(self) -> bool:
+        return self._book_job.is_running
+
+    def _read_book(self, filepath: str) -> None:
+        """EPUB files open at once; other formats are converted in the background first."""
+        self._book_job.cancel()
+        reader = converter_for(filepath)
+        if reader is None:
+            self._show_book(filepath)
+            return
+        self._hide_load_error()
+        self.model.clear()
+        self._is_loaded = False  # there is no place in the book to remember yet
+        self._book_job.start(lambda _ctx: reader(filepath), on_done=self._on_book_read, on_error=self._on_book_error)
+
+    def _on_book_read(self, book: epub.EpubBook) -> None:
+        self._show_book(self.filepath, book)
+
+    def _show_book(self, filepath: str, book: Optional[epub.EpubBook] = None) -> None:
+        raise NotImplementedError
+
+    def _on_book_error(self, exc: Exception) -> None:
+        self._is_loaded = False
+        self.status_lbl.setText("")
+        self.page_total_lbl.setText("/ 0")
+        self._show_load_error(exc)
+
+    def _load_error_text(self) -> str:
+        if converter_for(self.filepath) is not None:
+            return self._load_error
+        return safe_tr("Failed to load EPUB:\n%s", self._load_error)
+
     def _show_load_error(self, exc: Exception) -> None:
         self._load_error = str(exc)
-        self.error_label.setText(safe_tr("Failed to load EPUB:\n%s", self._load_error))
+        self.error_label.setText(self._load_error_text())
         self.error_banner.show()
 
     def _hide_load_error(self) -> None:
@@ -876,7 +926,7 @@ class _EpubReaderBase(BaseViewerPanel):
         if hasattr(self, "search_input"):
             self.search_input.setPlaceholderText(tr("Search…"))
         if getattr(self, "_load_error", ""):
-            self.error_label.setText(safe_tr("Failed to load EPUB:\n%s", self._load_error))
+            self.error_label.setText(self._load_error_text())
         if hasattr(self, "_update_status") and getattr(self, "model", None) is not None:
             self._update_status()
 
@@ -898,7 +948,7 @@ class EpubPanel(_EpubReaderBase):
     plain installation hint; :class:`SimpleEpubPanel` is used in that case.
     """
 
-    SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".epub"})
+    SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".epub", ".fb2"})
     REQUIRED_PACKAGES: list[str] = ["PySide6-WebEngine"]
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -1048,14 +1098,15 @@ class EpubPanel(_EpubReaderBase):
         if not WEBENGINE_AVAILABLE:
             return
 
+        self._read_book(filepath)
+
+    def _show_book(self, filepath: str, book: Optional[epub.EpubBook] = None) -> None:
         try:
-            self.model.load(filepath)
+            self.model.load(filepath, book)
         except Exception as exc:
-            self._is_loaded = False
-            self.status_lbl.setText("")
-            self.page_total_lbl.setText("/ 0")
-            self._show_load_error(exc)
+            self._on_book_error(exc)
             return
+        self._is_loaded = True
         self._hide_load_error()
         if self._searcher is not None:
             self._searcher.reset()
@@ -1112,6 +1163,7 @@ class EpubPanel(_EpubReaderBase):
 
     def cleanup(self) -> None:
         """Save reading progress and release Qt resources."""
+        self._book_job.cancel()
         if WEBENGINE_AVAILABLE:
             self._save_current_progress_sync()
             if hasattr(self, "toc_model"):
@@ -1390,7 +1442,7 @@ class EpubTextBrowser(QTextBrowser):
 class SimpleEpubPanel(_EpubReaderBase):
     """Fallback EPUB reader panel when PySide6-WebEngine is not available."""
 
-    SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".epub"})
+    SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".epub", ".fb2"})
     REQUIRED_PACKAGES: list[str] = []
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -1476,7 +1528,7 @@ class SimpleEpubPanel(_EpubReaderBase):
 
     @property
     def is_loading(self) -> bool:
-        return self._chapter_generation in self._chapter_jobs
+        return self._book_job.is_running or self._chapter_generation in self._chapter_jobs
 
     def _save_current_progress(self) -> None:
         """Persist reading position for the currently loaded book, if any."""
@@ -1509,14 +1561,15 @@ class SimpleEpubPanel(_EpubReaderBase):
         self._pending_scroll_percent = 0.0
         self._current_page = 1
 
+        self._read_book(filepath)
+
+    def _show_book(self, filepath: str, book: Optional[epub.EpubBook] = None) -> None:
         try:
-            self.model.load(filepath)
+            self.model.load(filepath, book)
         except Exception as exc:
-            self._is_loaded = False
-            self.status_lbl.setText("")
-            self.page_total_lbl.setText("/ 0")
-            self._show_load_error(exc)
+            self._on_book_error(exc)
             return
+        self._is_loaded = True
         self._hide_load_error()
         if self._searcher is not None:
             self._searcher.reset()
@@ -1820,6 +1873,7 @@ class SimpleEpubPanel(_EpubReaderBase):
             self._pending_scroll_value = int(saved.get("scroll_y", saved.get("scroll_value", 0)))
 
     def cleanup(self) -> None:
+        self._book_job.cancel()
         self._chapter_generation += 1
         self._chapter_jobs.clear()
         self._current_raw_html = ""

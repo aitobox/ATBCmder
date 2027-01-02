@@ -23,14 +23,15 @@ def is_known_text_extension(ext: str) -> bool:
     return ext.lower() in TEXT_EXTENSIONS
 
 
-def is_viewer_supported(filepath: str, *, programs: bool = False) -> bool:
+def is_viewer_supported(filepath: str, *, looking: bool = False) -> bool:
     """Whether ATBCmder's built-in viewers render *filepath* meaningfully.
 
     False for installers, compiled binaries and unknown binary content, which
-    the built-in viewer could only show as hex. With *programs*, True for programs
-    and libraries too: looking at one (F3) shows its headers, opening it (Enter) does not.
+    the built-in viewer could only show as hex. With *looking* (F3), True also for
+    files that the viewer explains but that Enter must not open there: programs, disc
+    images, and formats whose optional package is missing.
     """
     if not filepath:
         return False
     resolution = resolve_viewer_panel(filepath)
-    return resolution.viewable or programs and resolution.panel is PanelId.EXECUTABLE
+    return resolution.viewable or looking and resolution.panel is not PanelId.TEXT

@@ -96,7 +96,7 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | **PDF Documents** | `.pdf` | `PdfPanel` with native `PySide6.QtPdf` page rendering (Fit to Width). |
 | **Audio & Video Media** | `.mp3`, `.wav`, `.flac`, `.aac`, `.m4a`, `.ogg`, `.mp4`, `.mkv`, `.mov`, `.avi`, `.webm` | `MediaPanel` with muted audio preview and playback controls. |
 | **Tabular Data** | `.csv`, `.tsv`, `.xlsx`, `.xlsm`, `.xlsb`, `.xls`, `.ods` | `SpreadsheetPanel` with read-only table grid and column auto-sizing. |
-| **Documents & E-Books** | `.docx`, `.odt`, `.rtf`, `.epub` | `DocumentPanel` / `EpubPanel` rich-text document renderer. |
+| **Documents & E-Books** | `.docx`, `.odt`, `.rtf`, `.epub`, `.fb2` | `DocumentPanel` / `EpubPanel` rich-text document renderer. |
 | **Database Files** | `.sqlite`, `.sqlite3`, `.db` | `SqlitePanel` with schema browser and table data viewer. |
 | **Certificates** | `.pem`, `.crt`, `.cer`, `.der`, `.csr`, `.p12`, `.pfx` | `CertificatePanel` with validity, names, fingerprints and the issuer chain. |
 | **Patches** | `.diff`, `.patch` | `DiffPanel` with a file list and coloured changes. |
@@ -111,6 +111,8 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | **Subtitles** | `.srt`, `.vtt`, `.ass`, `.ssa` | `SubtitlePanel` with times, speakers and text. |
 | **reStructuredText** | `.rst` | `MarkdownPanel` with outline, zoom and search. |
 | **Programs & Libraries** | ELF, Mach-O, PE (`.exe`, `.dll`) and WebAssembly files, recognized by content | `ExecutablePanel` with architecture, sections, libraries, imports and exports. |
+| **Data Files** | `.parquet`, `.arrow`, `.feather`, `.duckdb`, `.h5`, `.hdf5` | `DatasetPanel` with tables, columns and one page of rows at a time. Needs an optional package. |
+| **3D Models** | `.stl`, `.obj`, `.ply`, `.glb`, `.gltf` | `MeshPanel` with measurements and a wireframe. Needs an optional package. |
 | **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.zst`, `.lz4`, `.7z`, `.rar`, `.deb`, `.rpm` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
 | **Comic Books** | `.cbz`, `.cbr`, `.cb7`, `.cbt` | `ComicPanel` with one or two pages and keyboard paging. |
 | **Email & Mailboxes** | `.eml`, `.emlx`, `.msg`, `.mbox` | `EmailPanel`, and `MailboxPanel` with a message list. |
@@ -192,11 +194,11 @@ Find, Find Next, zoom, copy, full screen, `N` / `P`, `1` / `2` / `3`, `F4` and `
 |---|:---:|:---:|:---:|
 | Text and hex, data (JSON, YAML, TOML, XML), Markdown, reStructuredText, notebooks, patches | ✓ | ✓ | ✓ |
 | Documents, spreadsheets, e-mail | ✓ | ✓ | ✓ |
-| PDF, presentations, books, mailboxes, compiled Python | ✓ | ✓ | |
+| PDF, presentations, books (EPUB, Kindle), mailboxes, compiled Python | ✓ | ✓ | |
 | Images | | ✓ | ✓ |
-| Fonts, comics | | ✓ | |
+| Fonts, comics, 3D models | | ✓ | |
 | Maps, HTTP archives, calendars, contacts, subtitles | ✓ | | ✓ |
-| Databases, archives, model files, programs | ✓ | | |
+| Databases, archives, model files, programs, data files | ✓ | | |
 | Certificates | | | ✓ |
 | Audio and video, arrays, torrents | | | |
 
@@ -270,7 +272,7 @@ Managing technical documentation, manuals, or digital books in EPUB format (`.ep
 - **Reading Comfort Themes**: Instant toggling between Light, Dark, and Sepia color palettes.
 - **No Waiting Between Chapters**: The next chapter is prepared in the background while you read.
 - **Bookmarks**: Press `Alt+B` / `⌥B` or use the bookmark button to mark the current place; its menu lists all bookmarks of the book. Bookmarks and the last reading position are remembered for each book.
-- **Built In**: Books open without any additional package. Copy-protected (DRM) books cannot be shown.
+- **Built In**: EPUB and FictionBook (`.fb2`) files open without any additional package. Kindle books (`.mobi`, `.azw3`) need an [optional package](#3514-formats-that-need-an-optional-package). Copy-protected (DRM) books cannot be shown.
 
 #### 3.1.5 Markdown Documents (`MarkdownPanel`)
 For README files, technical notes, and developer documentation (`.md`, `.markdown`):
@@ -540,6 +542,39 @@ All of these viewers only read: nothing is downloaded, unpacked or executed. Pre
 - The other tabs list sections, needed libraries, imports and exports. Type in the filter to find a symbol. macOS files for several processors have a list to choose the architecture.
 - Signer, identifier, entitlements and version details are shown where the file has them. The signature itself is **not verified**.
 - The file is only read, never started. Press `2` for the raw bytes. `Enter` works as before.
+
+#### 3.5.12 Data Files (`DatasetPanel`)
+
+- Parquet, Arrow, Feather, DuckDB and HDF5 files open read-only. Only the rows of the current page are read, so files of many gigabytes open at once.
+- **Columns** lists types, and for Parquet also compression, sizes, empty values, minimum and maximum. **Overview** has the number of rows and what the file says about itself.
+- HDF5 files list all arrays with their path. Links to other files are not followed.
+
+#### 3.5.13 3D Models (`MeshPanel`)
+
+- `.stl`, `.obj`, `.ply`, `.glb` and `.gltf` files show a wireframe with the number of vertices and faces, size, surface area, volume, materials and nodes.
+- Drag to turn the model, `Shift`+drag to move it, use the wheel to zoom, or press the arrow keys. **Front**, **Side**, **Top** and **3D** choose a view.
+- Models with very many edges are drawn simplified; the numbers are exact.
+
+#### 3.5.14 Formats that Need an Optional Package
+
+These packages are not part of the application. If one is missing, the viewer names it; press `2` for the raw bytes. They can be added to an installation from source:
+
+| Files | Extra | Packages |
+|---|---|---|
+| `.parquet`, `.arrow`, `.feather`, `.duckdb`, `.h5`, `.hdf5` | `viewer-data` | `pyarrow`, `duckdb`, `h5py` |
+| `.iso` | `viewer-iso` | `pycdlib` |
+| `.stl`, `.obj`, `.ply`, `.glb`, `.gltf` | `viewer-3d` | `trimesh` |
+| `.mobi`, `.azw3` | `viewer-mobi` | `mobi` |
+| `.heic` on Linux | `heif` | `pillow-heif` |
+| RAW photos on Linux | `raw` | `rawpy` |
+
+```bash
+pip install -e ".[viewer-data,viewer-iso,viewer-3d]"
+```
+
+- `F3` lists the files of a disc image (`.iso`) like an archive. `Enter` opens the image with the system, as before.
+- Kindle books with copy protection cannot be shown.
+- DjVu files (`.djvu`) are not supported. Their usual decoder is licensed under the GPL, so support would have to be an optional package as well.
 
 ---
 

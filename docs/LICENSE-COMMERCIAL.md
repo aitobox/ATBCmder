@@ -39,6 +39,9 @@ You or your organization must obtain a commercial license from **AiToBox** if yo
 - **Optional image decoders (`pillow-heif`, `rawpy`)**
   - **Usage**: HEIC pictures and RAW development on systems without a decoder of their own. Both are optional extras (`heif`, `raw`) that users install themselves; they are neither default dependencies nor part of release builds.
   - **Boundary**: The published `pillow-heif` packages contain `x265` (**GPLv2**) and `libheif` / `libde265` (**LGPLv3**); the `rawpy` packages contain `LibRaw` (**LGPLv2.1** or **CDDL-1.0**). The ATBCmder Commercial License does not sublicense them.
+- **Optional viewer packages (`viewer-data`, `viewer-iso`, `viewer-3d`, `viewer-mobi`)**
+  - **Usage**: Extras that users install themselves; they are neither default dependencies nor part of release builds. Without them, the viewer names the missing package.
+  - **Boundary**: `viewer-data` uses `pyarrow` (Apache-2.0), `duckdb` (MIT) and `h5py` (BSD-3-Clause), and `viewer-3d` uses `trimesh` (MIT). `viewer-iso` uses `pycdlib` (**LGPLv2.1**) and `viewer-mobi` uses `mobi` (**GPLv3**). The ATBCmder Commercial License does not sublicense any of them. Do not include `viewer-iso` or `viewer-mobi` in a closed-source distribution without meeting the terms of these licenses; for `mobi` this means the GPL.
 - **Go System Helper (`atbsys` / `Mole` Attribution)**
   - The companion Go helper `atbsys` (`src/atbsys-bridge/`) is authored by AiToBox for system status inspection, disk analysis, cleanup, and app uninstallation. Selected system-cleaning and disk-analysis rules are adapted from [Mole](https://github.com/tw93/Mole) (**MIT**). Third-party Go packages used by `atbsys` retain their original licenses.
 

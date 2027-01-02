@@ -11,6 +11,8 @@ maps a :class:`PanelId` to the concrete panel class.
 from __future__ import annotations
 
 import codecs
+import functools
+import importlib.util
 import mimetypes
 import os
 import re
@@ -46,6 +48,8 @@ class PanelId(str, Enum):
     CALENDAR = "calendar"
     CONTACT = "contact"
     SUBTITLE = "subtitle"
+    DATASET = "dataset"
+    MESH = "mesh"
     EXECUTABLE = "executable"
     TORRENT = "torrent"
     ARRAY = "array"
@@ -95,7 +99,7 @@ class ContentSniff:
 class ViewerResolution:
     """Outcome of :func:`resolve_viewer_panel`.
 
-    ``viewable`` is False for programs, and when the built-in viewer could only show
+    ``viewable`` is False for programs and disc images, and when the built-in viewer could only show
     raw hex (installers, unknown binaries); callers such as Enter then prefer the
     system default application.
     """
@@ -147,7 +151,7 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.IMAGE: IMAGE_EXTENSIONS,
     PanelId.MEDIA: AUDIO_EXTENSIONS | VIDEO_EXTENSIONS,
     PanelId.PDF: frozenset({".pdf"}),
-    PanelId.EPUB: frozenset({".epub"}),
+    PanelId.EPUB: frozenset({".epub", ".fb2"}),
     PanelId.DOCUMENT: frozenset({
         ".docx", ".docm", ".dotx", ".dotm", ".doc", ".rtf", ".odt", ".pages",
     }),
@@ -184,11 +188,21 @@ EXTENSION_TO_PANEL: dict[str, PanelId] = {
     ext: panel for panel, exts in _PANEL_EXTENSIONS.items() for ext in exts
 }
 
+#: Formats that need an optional package: the panel, and the module that reads them.
+OPTIONAL_FORMATS: dict[str, tuple[PanelId, str]] = {
+    **dict.fromkeys((".parquet", ".arrow", ".feather"), (PanelId.DATASET, "pyarrow")),
+    **dict.fromkeys((".h5", ".hdf5"), (PanelId.DATASET, "h5py")),
+    ".duckdb": (PanelId.DATASET, "duckdb"),
+    ".iso": (PanelId.ARCHIVE, "pycdlib"),
+    **dict.fromkeys((".stl", ".obj", ".ply", ".glb", ".gltf"), (PanelId.MESH, "trimesh")),
+    **dict.fromkeys((".mobi", ".azw3"), (PanelId.EPUB, "mobi")),
+}
+
 # Text, source code, markup and configuration files (viewed in TextPanel, edited in F4).
 TEXT_EXTENSIONS: frozenset[str] = frozenset({
     # Plain text & docs
     ".txt", ".text", ".log", ".out", ".err", ".trace", ".syslog",
-    ".md", ".markdown", ".mdown", ".mkd", ".rst", ".adoc", ".asciidoc",
+    ".md", ".markdown", ".mdown", ".mkd", ".rst", ".fb2", ".adoc", ".asciidoc",
     ".ics", ".ical", ".vcf", ".vcard", ".srt", ".vtt", ".ass", ".ssa",
     ".tex", ".latex", ".bib", ".org", ".csv", ".tsv", ".diff", ".patch",
     # Programming languages
@@ -258,6 +272,7 @@ MAX_RENDER_SIZE: dict[PanelId, int] = {
     PanelId.CONTACT: 50 * 1024 * 1024,
     PanelId.SUBTITLE: 20 * 1024 * 1024,
     PanelId.GEO: 100 * 1024 * 1024,
+    PanelId.MESH: 200 * 1024 * 1024,
 }
 
 _CONTENT_TO_PANEL: dict[ContentKind, PanelId] = {
@@ -425,6 +440,15 @@ def is_text_name(filepath: str) -> bool:
     return name in TEXT_FILENAMES or _suffix(filepath) in TEXT_EXTENSIONS
 
 
+@functools.lru_cache(maxsize=None)
+def is_installed(module: str) -> bool:
+    """Whether the optional *module* can be imported; it is not loaded for this."""
+    try:
+        return importlib.util.find_spec(module) is not None
+    except (ImportError, ValueError):
+        return False
+
+
 def panel_for_extension(ext: str) -> Optional[PanelId]:
     """Dedicated (non-text) panel for *ext*, ignoring file content."""
     return EXTENSION_TO_PANEL.get(ext.lower())
@@ -451,6 +475,13 @@ def resolve_viewer_panel(filepath: str, *, sniff: bool = True) -> ViewerResoluti
     panel = EXTENSION_TO_PANEL.get(ext)
     if panel is not None:
         return ViewerResolution(panel, True, kind)
+    optional = OPTIONAL_FORMATS.get(ext)
+    if optional is not None and not (ext == ".obj" and kind is ContentKind.BINARY):  # compiled code
+        # Without the package, F3 names it and Enter opens the system's application. Enter
+        # always does so for disc images, to mount them.
+        panel, module = optional
+        viewable = ext != ".iso" and (is_installed(module) or kind is ContentKind.TEXT)
+        return ViewerResolution(panel, viewable, kind)
     if kind is ContentKind.EXECUTABLE and ext not in TEXT_EXTENSIONS:
         # F3 explains the file; Enter must go on treating it as a program.
         return ViewerResolution(PanelId.EXECUTABLE, False, kind)

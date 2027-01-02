@@ -249,7 +249,7 @@ class TestEpubModelLoad:
 
 
 def test_epub_panel_instantiation():
-    assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub"})
+    assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub", ".fb2"})
     # Only test instantiation if mock is successful/returns a QWidget stub, but we can just check class attrs
     assert ".epub" in EpubPanel.SUPPORTED_EXTENSIONS
 
@@ -267,7 +267,7 @@ def test_detect_panel_epub_returns_epub_panel(monkeypatch):
 
     # EpubPanel is already imported at the top of this module; verify class-level invariants.
     assert '.epub' in EpubPanel.SUPPORTED_EXTENSIONS
-    assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({'.epub'})
+    assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub", ".fb2"})
 
     # Verify that EpubPanel's WEBENGINE_AVAILABLE flag exists and is a bool.
     import atbcmder.ui.universal_viewer.epub_panel as ep
@@ -306,7 +306,7 @@ def test_get_epub_panel_class_without_webengine(monkeypatch):
 
 def test_simple_epub_panel_instantiation(qapp):
     from atbcmder.ui.universal_viewer.epub_panel import SimpleEpubPanel
-    assert SimpleEpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub"})
+    assert SimpleEpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub", ".fb2"})
     panel = SimpleEpubPanel()
     assert isinstance(panel, SimpleEpubPanel)
     assert not panel.is_loaded

@@ -32,6 +32,7 @@ from .archive_listing import (
 )
 from .compressed_stream import open_compressed, open_tar
 from .deb_reader import open_deb_tar
+from .iso_reader import IsoImage, open_iso
 from .rpm_reader import RpmPayload, open_rpm_payload
 
 _log = logging.getLogger(__name__)
@@ -296,7 +297,7 @@ def _archive_kind(path: str) -> str:
         return "7z"
     if ext == ".rar":
         return "rar"
-    if ext in (".deb", ".rpm"):
+    if ext in (".deb", ".rpm", ".iso"):
         return ext[1:]
     if ext in TAR_EXTENSIONS or lower.endswith(TAR_COMPOUND_SUFFIXES):
         return "tar"
@@ -312,12 +313,14 @@ def _archive_kind(path: str) -> str:
     return "unknown"
 
 
-def _open_tar(path: str, kind: str) -> AbstractContextManager[tarfile.TarFile | RpmPayload]:
+def _open_tar(path: str, kind: str) -> AbstractContextManager[tarfile.TarFile | RpmPayload | IsoImage]:
     """Open a tar file or the files of a package; members must be read in order."""
     if kind == "deb":
         return open_deb_tar(path)
     if kind == "rpm":
         return open_rpm_payload(path)
+    if kind == "iso":
+        return open_iso(path)
     return open_tar(path)
 
 
@@ -391,7 +394,7 @@ def extract_member_for_preview(
                         raise ArchiveWrongPassword("Wrong password for this ZIP archive.") from exc
                     raise
 
-        elif kind in ("tar", "deb", "rpm"):
+        elif kind in ("tar", "deb", "rpm", "iso"):
             with _open_tar(archive_path, kind) as tf:
                 found = False
                 for member in tf:
@@ -569,7 +572,7 @@ def extract_archive_members(
                 if progress_cb:
                     progress_cb(idx, total, decoded)
 
-    elif kind in ("tar", "deb", "rpm"):
+    elif kind in ("tar", "deb", "rpm", "iso"):
         total = 0
         with _open_tar(archive_path, kind) as tf:
             for m in tf:
@@ -594,7 +597,7 @@ def extract_archive_members(
                     os.makedirs(dest_path, exist_ok=True)
                     extracted.append(dest_path)
                     continue
-                if kind in ("deb", "rpm") and member.issym():
+                if kind in ("deb", "rpm", "iso") and member.issym():
                     # Packages are full of library links; the ones that stay inside are safe.
                     if _make_safe_link(member.linkname, dest_path, dest_dir):
                         extracted.append(dest_path)

@@ -19,6 +19,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_metrics import insets
 
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .optional_package import MissingPackageError
 from .panel_job import JobContext, PanelJobSlot
 from .viewer_palette import ViewerPalette, viewer_palette
 
@@ -126,7 +127,7 @@ class StructuredPanel(BaseViewerPanel):
         """Style the widgets from *pal*."""
 
     def describe_error(self, error: Exception) -> str:
-        if isinstance(error, ViewerFileError):
+        if isinstance(error, (ViewerFileError, MissingPackageError)):
             return str(error)
         return safe_tr("Could not preview file: %s", str(error) or type(error).__name__)
 

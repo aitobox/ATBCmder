@@ -74,9 +74,19 @@ pdf-search = ["pypdf>=3.0.0"]
 heif = ["pillow-heif>=0.18.0"]
 # Developing RAW data on systems without a decoder; the packages contain LibRaw (LGPL-2.1 or CDDL-1.0).
 raw = ["rawpy>=0.22.0"]
+# Parquet, Arrow, Feather, DuckDB and HDF5 files; pyarrow before 14.0.1 could run code from files.
+viewer-data = ["pyarrow>=14.0.1", "duckdb>=1.0", "h5py>=3.10"]
+# Disc images; pycdlib is licensed under the LGPL-2.1.
+viewer-iso = ["pycdlib>=1.14"]
+# 3D models.
+viewer-3d = ["trimesh>=4.4"]
+# Kindle books; mobi is licensed under the GPL-3.0.
+viewer-mobi = ["mobi>=0.4"]
 # WOFF2 fonts on systems that cannot unpack them by themselves (macOS can).
 woff2 = ["fonttools>=4.40", "brotli>=1.1"]
-test = ["pytest>=7.4.0", "pytest-qt>=4.4.0", "pytest-cov>=5.0.0", "pytest-timeout>=2.3.0", "pytest-xdist>=3.5.0", "hypothesis>=6.100", "ruff==0.17.2", "pyright==1.1.414", "polib>=1.2.0", "packaging>=23.0"]
+test = ["pytest>=7.4.0", "pytest-qt>=4.4.0", "pytest-cov>=5.0.0", "pytest-timeout>=2.3.0", "pytest-xdist>=3.5.0", "hypothesis>=6.100", "ruff==0.17.2", "pyright==1.1.414", "polib>=1.2.0", "packaging>=23.0",
+    # Readers of optional formats, whose tests are skipped without them.
+    "pyarrow>=14.0.1", "duckdb>=1.0", "h5py>=3.10", "pycdlib>=1.14", "trimesh>=4.4"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

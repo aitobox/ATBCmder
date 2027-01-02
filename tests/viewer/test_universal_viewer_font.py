@@ -24,6 +24,7 @@ from atbcmder.ui.universal_viewer.font_helpers import (
 )
 from atbcmder.ui.universal_viewer.font_panel import FontPanel
 from atbcmder.ui.universal_viewer.font_woff import WoffError, woff_to_sfnt
+from tests.viewer._loading import wait_loaded
 
 
 def _system_ttf() -> str | None:
@@ -62,6 +63,7 @@ def test_font_panel_load(qapp: QApplication):
 
     panel = FontPanel()
     panel.load(font_path)
+    wait_loaded(panel)
     assert panel.is_loaded is True
     assert panel.error_banner.isHidden()
     assert panel._font_id >= 0
@@ -98,6 +100,7 @@ def test_font_panel_corrupt(tmp_path, qapp: QApplication):
 
     panel = FontPanel()
     panel.load(str(corrupt_font))
+    wait_loaded(panel)
     assert not panel.error_banner.isHidden()
     panel.cleanup()
     panel.deleteLater()
@@ -135,6 +138,7 @@ def test_font_panel_loads_woff_in_memory(tmp_path, qtbot):
     panel = FontPanel()
     qtbot.addWidget(panel)
     panel.load(str(woff))
+    wait_loaded(panel)
     assert panel.error_banner.isHidden(), panel.error_label.text()
     assert panel._font_family
     panel.cleanup()
@@ -160,6 +164,7 @@ def test_font_panel_placeholder_and_cleanup_release_family(qtbot):
     if ttf is None:
         pytest.skip("no system TrueType font")
     panel.load(ttf)
+    wait_loaded(panel)
     family = panel._font_family
     assert panel.alpha_upper.font().family() == family
     panel.cleanup()
@@ -179,6 +184,7 @@ def test_font_woff2_friendly_fallback_and_mocked_decode(tmp_path, qtbot, monkeyp
     panel = FontPanel()
     qtbot.addWidget(panel)
     panel.load(str(woff2_file))
+    wait_loaded(panel)
     assert not panel.error_banner.isHidden()
     assert "fonttools" in panel.error_label.text().lower()
     panel.cleanup()
@@ -212,6 +218,7 @@ def test_font_features_no_fallback_glyph_grid_and_metadata(qtbot):
     panel = FontPanel()
     qtbot.addWidget(panel)
     panel.load(ttf)
+    wait_loaded(panel)
 
     # Metadata table populated from pure-Python SFNT parser
     assert panel.metadata_table.rowCount() >= 5
@@ -276,6 +283,7 @@ def test_font_panel_variable_font_and_ttc_and_i18n(qtbot):
         meta = parse_sfnt_metadata(open(var_font, "rb").read())
         assert len(meta.axes) >= 1
         panel.load(var_font)
+        wait_loaded(panel)
         assert not panel.variable_axes_frame.isHidden()
         assert len(panel._axis_controls) >= 1
         first_tag = next(iter(panel._axis_controls))
@@ -295,6 +303,7 @@ def test_font_panel_variable_font_and_ttc_and_i18n(qtbot):
         meta = parse_sfnt_metadata(open(ttc_font, "rb").read())
         assert meta.num_faces >= 2
         panel.load(ttc_font)
+        wait_loaded(panel)
         assert panel.family_combo.count() >= 1
         assert panel.style_combo.count() >= 1
         if panel.style_combo.count() > 1:

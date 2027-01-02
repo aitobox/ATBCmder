@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QSlider, QStackedWidget, QListWidget, QListWidgetItem, QGraphicsColorizeEffect,
     QButtonGroup, QFrame
 )
-from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject, QModelIndex, QRectF
+from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject, QModelIndex, QRectF, QTimer
 from PySide6.QtGui import (
     QAction, QWheelEvent, QKeyEvent, QResizeEvent, QColor, QKeySequence,
     QDesktopServices, QPixmap,
@@ -37,6 +37,7 @@ from .pdf_helpers import (
     stamp_pdf_state,
     viewport_to_pdf_point,
 )
+from .office_support import DocumentPlaceholder
 from .pdf_password_dialog import PdfPasswordDialog
 from .pdf_properties_dialog import PdfPropertiesDialog
 from .pdf_thumbnail_list import PdfThumbnailList
@@ -75,6 +76,9 @@ class PdfPanel(BaseViewerPanel):
     REQUIRED_PACKAGES = []
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM
+
+    #: Larger files show a loading state for one event-loop turn before Qt parses them.
+    DEFER_OPEN_BYTES: int = 1024 * 1024
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -179,6 +183,17 @@ class PdfPanel(BaseViewerPanel):
         self.rotated_scroll.setWidget(self._rotated_container)
         self.view_stack.addWidget(self.rotated_scroll)
 
+        # Index 2: shown while a large document is being opened
+        self.loading_page = DocumentPlaceholder(self.view_stack)
+        self.view_stack.addWidget(self.loading_page)
+        self._open_timer = QTimer(self)
+        self._open_timer.setSingleShot(True)
+        self._open_timer.timeout.connect(self._open_document)
+        # Bookmarks and thumbnails are not part of the first paint.
+        self._sidebar_timer = QTimer(self)
+        self._sidebar_timer.setSingleShot(True)
+        self._sidebar_timer.timeout.connect(self._populate_sidebar)
+
         self.nav = self.view.pageNavigator()
         self.nav_right = self.view_right.pageNavigator()
 
@@ -251,6 +266,10 @@ class PdfPanel(BaseViewerPanel):
 
         self._apply_ui_theme()
         self.bind_theme(self._on_ui_theme_changed)
+
+    @property
+    def is_loading(self) -> bool:
+        return QTPDF_AVAILABLE and (self._open_timer.isActive() or self._sidebar_timer.isActive())
 
     def _on_ui_theme_changed(self, _theme: str = "") -> None:
         self._apply_ui_theme()
@@ -556,7 +575,6 @@ class PdfPanel(BaseViewerPanel):
         self.bookmark_view.setHeaderHidden(True)
         self.bookmark_view.setAlternatingRowColors(True)
         self.bookmark_model = QPdfBookmarkModel(self)
-        self.bookmark_model.setDocument(self.doc)
         self.bookmark_view.setModel(self.bookmark_model)
         self.bookmark_view.activated.connect(self._bookmark_activated)
         self.sidebar_stack.addWidget(self.bookmark_view)
@@ -641,6 +659,8 @@ class PdfPanel(BaseViewerPanel):
         self.filepath = abs_path
         if not QTPDF_AVAILABLE or not self.doc:
             return
+        self._open_timer.stop()
+        self._sidebar_timer.stop()
 
         try:
             st = os.stat(self.filepath)
@@ -657,12 +677,22 @@ class PdfPanel(BaseViewerPanel):
             self.total_lbl.setText("/ 0")
             return
 
+        if st.st_size > self.DEFER_OPEN_BYTES:
+            self.loading_page.explain(tr("Loading…"), can_retry=False)
+            self.view_stack.setCurrentWidget(self.loading_page)
+            self._open_timer.start(0)
+        else:
+            self._open_document()
+
+    def _open_document(self) -> None:
+        """Parse the document and show its first page."""
+        if self.doc is None:
+            return
         for holder in (
             self.view,
             self.view_right,
             self.search_model,
             self.link_model,
-            self.bookmark_model,
         ):
             if holder is not None and holder.document() is not self.doc:
                 holder.setDocument(self.doc)
@@ -682,15 +712,9 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.setMaximum(total if total > 0 else 1)
         self.total_lbl.setText(f"/ {total}")
 
-        # Update thumbnail list (lazy until visible, off-thread Retina rendering)
-        effective_pw = _SESSION_PASSWORDS.get(self.filepath, "")
-        self.thumbnail_list.setDocument(self.doc, filepath=self.filepath, password=effective_pw)
         self._clear_selection()
         self._rotation_angle = 0
         self.view_stack.setCurrentWidget(self.views_container)
-
-        if self.bookmark_model.rowCount() > 0:
-            self.bookmark_view.expandToDepth(0)
 
         # Reset default zoom before restoring saved per-file reading state
         self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
@@ -698,6 +722,20 @@ class PdfPanel(BaseViewerPanel):
 
         # Restore saved reading progress
         self._restore_reading_state()
+        self._sidebar_timer.start(0)
+
+    def _populate_sidebar(self) -> None:
+        """Fill the bookmark tree and the thumbnail strip once the first page is up."""
+        if self.doc is None or self.bookmark_model is None:
+            return
+        if self.bookmark_model.document() is not self.doc:
+            self.bookmark_model.setDocument(self.doc)
+        if self.bookmark_model.rowCount() > 0:
+            self.bookmark_view.expandToDepth(0)
+        # Lazy until visible, with off-thread Retina rendering.
+        effective_pw = _SESSION_PASSWORDS.get(self.filepath, "")
+        self.thumbnail_list.setDocument(self.doc, filepath=self.filepath, password=effective_pw)
+        self.thumbnail_list.setCurrentPage(self.nav.currentPage())
 
     def _handle_password_prompt(self, initial_error: bool = False) -> None:
         """Prompt user with a reused password dialog and optionally remember for session."""
@@ -732,6 +770,9 @@ class PdfPanel(BaseViewerPanel):
     def cleanup(self) -> None:
         """Save state and release document resources."""
         super().cleanup()
+        if QTPDF_AVAILABLE:
+            self._open_timer.stop()
+            self._sidebar_timer.stop()
         self._save_reading_state()
         self._clear_selection()
         if hasattr(self, 'thumbnail_list') and self.thumbnail_list:

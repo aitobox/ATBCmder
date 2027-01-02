@@ -30,6 +30,8 @@ from atbcmder.core.archive_drivers import (
 #: (name, size, packed, modified, crc_or_mode, is_dir)
 Entry = tuple[str, int, int, str, str, bool]
 Cancelled = Callable[[], bool]
+#: Receives (entries, encrypted names) for each run of newly listed members.
+BatchSink = Callable[[list[Entry], set[str]], None]
 
 ZIP_EXTENSIONS = frozenset({".zip", ".whl", ".jar", ".apk"})
 TAR_EXTENSIONS = frozenset({".tar", ".tgz", ".tbz2", ".txz"})
@@ -39,6 +41,9 @@ SUPPORTED_EXTENSIONS = ZIP_EXTENSIONS | TAR_EXTENSIONS | SINGLE_STREAM_EXTENSION
 
 MAX_ENTRIES = 200_000
 _STREAM_CHUNK = 1024 * 1024
+#: Members per batch; the first batch is smaller so something shows at once.
+FIRST_BATCH = 200
+BATCH = 500
 
 
 class ListingCancelled(Exception):
@@ -60,10 +65,21 @@ def _stamp(ts: float) -> str:
 
 
 class _Collector:
-    def __init__(self, cancelled: Cancelled, max_entries: int) -> None:
+    def __init__(
+        self, cancelled: Cancelled, max_entries: int, on_batch: Optional[BatchSink] = None
+    ) -> None:
         self.cancelled = cancelled
         self.max_entries = max_entries
         self.listing = ArchiveListing()
+        self._on_batch = on_batch
+        self._sent = 0
+
+    def _send_batch(self) -> None:
+        entries = self.listing.entries[self._sent:]
+        if self._on_batch is not None and entries:
+            names = {entry[0] for entry in entries} & self.listing.encrypted_names
+            self._sent += len(entries)
+            self._on_batch(entries, names)
 
     def add(self, entry: Entry, *, encrypted: bool = False) -> bool:
         """Append *entry*; return False once the cap is reached."""
@@ -75,6 +91,8 @@ class _Collector:
         self.listing.entries.append(entry)
         if encrypted:
             self.listing.encrypted_names.add(entry[0])
+        if len(self.listing.entries) - self._sent >= (BATCH if self._sent else FIRST_BATCH):
+            self._send_batch()
         return True
 
 
@@ -217,8 +235,12 @@ def list_archive(
     cancelled: Cancelled = lambda: False,
     max_entries: int = MAX_ENTRIES,
     password: Optional[str] = None,
+    on_batch: Optional[BatchSink] = None,
 ) -> ArchiveListing:
     """List the members of the archive at *path*.
+
+    *on_batch* sees members while the listing is still running; the returned listing is
+    authoritative and may differ when a file turns out not to be the tarball it looked like.
 
     Raises ``ListingCancelled`` when *cancelled* returns True,
     ``ArchivePasswordRequired`` / ``ArchiveWrongPassword`` for encrypted headers,
@@ -226,7 +248,7 @@ def list_archive(
     """
     ext = os.path.splitext(path)[1].lower()
     lower = os.path.basename(path).lower()
-    out = _Collector(cancelled, max_entries)
+    out = _Collector(cancelled, max_entries, on_batch)
     if ext in ZIP_EXTENSIONS:
         _list_zip(path, out)
     elif ext == ".7z":

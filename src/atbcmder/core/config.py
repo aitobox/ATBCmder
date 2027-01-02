@@ -260,6 +260,7 @@ _DEFAULTS: dict[str, Any] = {
         "image_stretch_only_large": True,
         "image_show_transparency": False,
         "image_center": True,
+        "latency_log": False,
     },
     "editor": {
         "tab_width": 8,

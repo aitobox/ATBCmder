@@ -8,9 +8,11 @@ import stat
 import sys
 import threading
 import warnings
+from collections import deque
+from dataclasses import dataclass
 from typing import Optional, Sequence
 
-from PySide6.QtCore import QEvent, QObject, QRunnable, Qt, QThreadPool, Signal
+from PySide6.QtCore import QEvent, QObject, QRunnable, Qt, QThreadPool, QTimer, Signal
 from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -43,6 +45,7 @@ from .archive_listing import (
     MAX_ENTRIES as MAX_LISTED_ENTRIES,
     SUPPORTED_EXTENSIONS as LISTABLE_EXTENSIONS,
     ArchiveListing,
+    Entry,
     ListingCancelled,
     list_archive,
 )
@@ -57,6 +60,7 @@ from .archive_tree_helper import (
     extract_member_for_preview,
 )
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .panel_job import JobCancelled, JobContext, PanelJobSlot
 
 _log = logging.getLogger(__name__)
 
@@ -66,53 +70,12 @@ ROLE_ENCRYPTED = Qt.ItemDataRole.UserRole + 2
 ROLE_ITEM_COUNT = Qt.ItemDataRole.UserRole + 3
 
 
-class _ListingSignals(QObject):
-    finished = Signal(int, object)  # generation, ArchiveListing
-    failed = Signal(int, str, bool)  # generation, message, needs_password
+@dataclass(frozen=True)
+class _ListingBatch:
+    """Members listed so far while the rest of the archive is still being read."""
 
-
-class _ListingRunnable(QRunnable):
-    """Lists an archive on a pool thread; stops early when *cancel* is set."""
-
-    def __init__(
-        self,
-        filepath: str,
-        generation: int,
-        cancel: threading.Event,
-        max_entries: int,
-        password: Optional[str] = None,
-    ) -> None:
-        super().__init__()
-        self.setAutoDelete(True)
-        self.signals = _ListingSignals()
-        self._filepath = filepath
-        self._generation = generation
-        self._cancel = cancel
-        self._max_entries = max_entries
-        self._password = password
-
-    def run(self) -> None:
-        if self._cancel.is_set():
-            return
-        try:
-            listing = list_archive(
-                self._filepath,
-                cancelled=self._cancel.is_set,
-                max_entries=self._max_entries,
-                password=self._password,
-            )
-        except ListingCancelled:
-            return
-        except ArchivePasswordError as exc:
-            if not self._cancel.is_set():
-                self.signals.failed.emit(self._generation, str(exc), True)
-            return
-        except Exception as exc:  # Reported to the panel as an inline error.
-            if not self._cancel.is_set():
-                self.signals.failed.emit(self._generation, str(exc), False)
-            return
-        if not self._cancel.is_set():
-            self.signals.finished.emit(self._generation, listing)
+    entries: list[Entry]
+    encrypted_names: set[str]
 
 
 class _ExtractSignals(QObject):
@@ -207,9 +170,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
     """Panel displaying archive manifest, hierarchical tree view, safe preview, and extraction."""
 
     SUPPORTED_EXTENSIONS = LISTABLE_EXTENSIONS
-    #: Archives up to this size are listed synchronously; larger ones (and
-    #: compressed tarballs that must be decompressed to list) use a worker.
-    SYNC_LIST_LIMIT: int = 1024 * 1024
+    #: Tree rows added per event-loop turn while a listing arrives.
+    ROWS_PER_TURN: int = 500
     #: Most entries shown for one archive.
     MAX_ENTRIES: int = MAX_LISTED_ENTRIES
     #: Maximum single-member size allowed for in-archive preview.
@@ -242,10 +204,12 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._needs_password_for_listing: bool = False
 
         # Background listing state
-        self._listing_generation: int = 0
-        self._listing_cancel: Optional[threading.Event] = None
-        self._listing_signals: dict[int, QObject] = {}
-        self._listing_meta: dict[int, tuple[str, int, str]] = {}
+        self._listing_job = PanelJobSlot(self)
+        # Members waiting for a tree row; added in slices so the window stays responsive.
+        self._pending_rows: deque[Entry] = deque()
+        self._finished_listing: Optional[tuple[ArchiveListing, int, str]] = None
+        self._row_timer = QTimer(self)
+        self._row_timer.timeout.connect(self._add_pending_rows)
 
         # Background extraction state
         self._extract_generation: int = 0
@@ -436,6 +400,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         ])
         self.tree.setAlternatingRowColors(True)
         self.tree.setSortingEnabled(True)
+        # Archive order until a header is clicked; sorting 100,000 members takes seconds.
+        self.tree.sortByColumn(-1, Qt.SortOrder.AscendingOrder)
         self.tree.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.tree.setRootIsDecorated(False)
 
@@ -494,7 +460,12 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self.btn_view_mode.blockSignals(False)
         self._update_view_mode_button_text()
         self.tree.setRootIsDecorated(tree_mode)
-        if self._entries:
+        if self._finished_listing is not None:
+            listing, size, ext = self._finished_listing
+            self._drop_pending_rows()
+            self._show_listing(listing, size, ext)
+        elif self._entries:
+            self._drop_pending_rows()
             self._rebuild_tree_view()
             self._apply_filter()
 
@@ -938,106 +909,108 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._archive_ext = ext
         self.format_badge.setText(ext.upper().replace(".", "") or "-")
 
-        if st.st_size <= self.SYNC_LIST_LIMIT:
-            # Small archives list instantly; no "reading" flicker.
-            try:
-                listing = list_archive(filepath, max_entries=self.MAX_ENTRIES, password=self._password)
-            except ArchivePasswordError as exc:
-                self._on_listing_failed(self._listing_generation, filepath, str(exc), needs_password=True)
-                return
-            except Exception as exc:
-                self._on_listing_failed(self._listing_generation, filepath, str(exc), needs_password=False)
-                return
-            self._show_listing(listing, st.st_size, ext)
-            return
-
-        self._listing_generation += 1
-        generation = self._listing_generation
-        cancel_flag = threading.Event()
-        self._listing_cancel = cancel_flag
-        job = _ListingRunnable(
-            filepath,
-            generation,
-            cancel_flag,
-            self.MAX_ENTRIES,
-            password=self._password,
-        )
-        self._listing_meta[generation] = (filepath, st.st_size, ext)
-        job.signals.finished.connect(
-            self._on_listing_finished_signal,
-            Qt.ConnectionType.QueuedConnection,
-        )
-        job.signals.failed.connect(
-            self._on_listing_failed_signal,
-            Qt.ConnectionType.QueuedConnection,
-        )
-        self._listing_signals[generation] = job.signals
+        password = self._password
         self.summary_stats_label.setText(tr("Reading archive…"))
-        QThreadPool.globalInstance().start(job)
+        self._listing_job.start(
+            lambda ctx: self._read_listing(ctx, filepath, self.MAX_ENTRIES, password),
+            on_partial=self._append_batch,
+            on_done=lambda listing: self._on_listing_finished(listing, st.st_size, ext),
+            on_error=self._on_listing_failed,
+        )
+
+    @staticmethod
+    def _read_listing(
+        ctx: JobContext, filepath: str, max_entries: int, password: Optional[str]
+    ) -> ArchiveListing:
+        """Worker side of :meth:`load`."""
+        try:
+            return list_archive(
+                filepath,
+                cancelled=ctx.cancelled,
+                max_entries=max_entries,
+                password=password,
+                on_batch=lambda entries, names: ctx.publish(_ListingBatch(entries, names)),
+            )
+        except ListingCancelled:
+            raise JobCancelled from None
 
     @property
     def is_listing(self) -> bool:
         """True while a background listing is running."""
-        return self._listing_cancel is not None and not self._listing_cancel.is_set()
+        return self._listing_job.is_running
+
+    @property
+    def is_loading(self) -> bool:
+        return self._listing_job.is_running or self._row_timer.isActive()
 
     def _cancel_listing(self) -> None:
-        if self._listing_cancel is not None:
-            self._listing_cancel.set()
-            self._listing_cancel = None
-        self._listing_generation += 1
-        self._listing_meta.clear()
-        self._listing_signals.clear()
+        self._listing_job.cancel()
+        self._drop_pending_rows()
 
-    def _on_listing_finished_signal(self, generation: int, listing: object) -> None:
-        meta = self._listing_meta.pop(generation, None)
-        size = meta[1] if meta is not None else self._archive_file_size
-        ext = meta[2] if meta is not None else self._archive_ext
-        self._on_listing_finished(generation, listing, size, ext)
+    def _drop_pending_rows(self) -> None:
+        self._row_timer.stop()
+        self._pending_rows.clear()
+        self._finished_listing = None
 
-    def _on_listing_failed_signal(self, generation: int, message: str, needs_password: bool) -> None:
-        meta = self._listing_meta.pop(generation, None)
-        path = meta[0] if meta is not None else self.filepath
-        self._on_listing_failed(generation, path, message, needs_password=needs_password)
+    def _append_batch(self, batch: _ListingBatch) -> None:
+        """Show members as they arrive; folder totals need the whole archive, so the tree waits."""
+        self._entries.extend(batch.entries)
+        self._encrypted_names |= batch.encrypted_names
+        if not self._tree_mode:
+            self._pending_rows.extend(batch.entries)
+            self._row_timer.start(0)
 
-    def _on_listing_finished(self, generation: int, listing: object, size: int, ext: str) -> None:
-        self._listing_signals.pop(generation, None)
-        if generation != self._listing_generation or not isinstance(listing, ArchiveListing):
-            return  # superseded by a newer load or cleanup
-        self._listing_cancel = None
+    def _add_pending_rows(self) -> None:
+        count = min(self.ROWS_PER_TURN, len(self._pending_rows))
+        if count:
+            self.tree.setSortingEnabled(False)
+            self._populate_flat_list([self._pending_rows.popleft() for _ in range(count)])
+            if self.filter_edit.text():
+                self._apply_filter()
+        if not self._pending_rows:
+            self._row_timer.stop()
+            if self._finished_listing is not None:
+                finished, self._finished_listing = self._finished_listing, None
+                self._show_listing(*finished)
+
+    def _on_listing_finished(self, listing: ArchiveListing, size: int, ext: str) -> None:
+        streamed = len(self._all_items) + len(self._pending_rows)
+        if not self._tree_mode and 0 < streamed <= len(listing.entries):
+            # Rows follow the listing's order, so only the tail is missing.
+            self._pending_rows.extend(listing.entries[streamed:])
+            self._encrypted_names = set(listing.encrypted_names)
+            self._finished_listing = (listing, size, ext)
+            self._row_timer.start(0)
+            return
+        self._drop_pending_rows()
         self._show_listing(listing, size, ext)
 
-    def _on_listing_failed(
-        self,
-        generation: int,
-        filepath: str,
-        message: str,
-        *,
-        needs_password: bool = False,
-    ) -> None:
-        self._listing_signals.pop(generation, None)
-        if generation != self._listing_generation:
-            return
-        self._listing_cancel = None
-        _log.warning("Failed to inspect archive %s: %s", filepath, message)
+    def _on_listing_failed(self, error: Exception) -> None:
+        needs_password = isinstance(error, ArchivePasswordError)
+        _log.warning("Failed to inspect archive %s: %s", self.filepath, error)
         self.summary_stats_label.setText("")
         self._summary_stats = None
         self._needs_password_for_listing = needs_password
+        self._show_error(safe_tr("Could not read archive: %s", str(error)), show_password_button=needs_password)
         if needs_password:
             self._password = None
-            self._show_error(safe_tr("Could not read archive: %s", message), show_password_button=True)
             # Only auto-prompt when interactively visible; hidden loads keep banner non-blocking.
             if self.isVisible():
                 self.request_password_and_reload()
-        else:
-            self._show_error(safe_tr("Could not read archive: %s", message))
 
     def _show_listing(self, listing: ArchiveListing, size: int, ext: str) -> None:
+        streamed = not self._tree_mode and len(self._all_items) == len(listing.entries)
         self._entries = list(listing.entries)
         self._encrypted_names = set(listing.encrypted_names)
         self._truncated = listing.truncated
         self._archive_file_size = size
         self._archive_ext = ext
-        self._rebuild_tree_view()
+        if streamed and self._all_items:
+            self.tree.setSortingEnabled(True)
+            self._count_entries()
+        else:
+            # Short archives finish before the first batch.
+            self._rebuild_tree_view()
         self._apply_filter()
         if listing.truncated:
             self._show_error(safe_tr("Showing the first %d entries only.", self.MAX_ENTRIES))
@@ -1047,6 +1020,20 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._all_items.clear()
         self.format_badge.setText(self._archive_ext.upper().replace(".", ""))
 
+        self.tree.setSortingEnabled(False)
+        self.tree.setUpdatesEnabled(False)
+        try:
+            if self._tree_mode:
+                self._populate_hierarchical_tree()
+            else:
+                self._populate_flat_list(self._entries)
+        finally:
+            self.tree.setUpdatesEnabled(True)
+            self.tree.setSortingEnabled(True)
+
+        self._count_entries()
+
+    def _count_entries(self) -> None:
         total_uncompressed = 0
         total_files = 0
         total_dirs = 0
@@ -1056,23 +1043,11 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             else:
                 total_files += 1
                 total_uncompressed += size
-
-        self.tree.setSortingEnabled(False)
-        self.tree.setUpdatesEnabled(False)
-        try:
-            if self._tree_mode:
-                self._populate_hierarchical_tree()
-            else:
-                self._populate_flat_list()
-        finally:
-            self.tree.setUpdatesEnabled(True)
-            self.tree.setSortingEnabled(True)
-
         self._summary_stats = (total_files, total_dirs, total_uncompressed, self._archive_file_size)
         self._update_summary_stats()
 
-    def _populate_flat_list(self) -> None:
-        for name, size, packed, dt, crc_mode, is_dir in self._entries:
+    def _populate_flat_list(self, entries: Sequence[Entry]) -> None:
+        for name, size, packed, dt, crc_mode, is_dir in entries:
             pct = 0.0
             is_encrypted = (name in self._encrypted_names) or ("🔒" in crc_mode)
             if is_dir:

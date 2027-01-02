@@ -18,6 +18,7 @@ from atbcmder.ui.universal_viewer.markdown_renderer import (
     extract_yaml_frontmatter,
     render_markdown,
 )
+from tests.viewer._loading import wait_loaded
 
 
 SAMPLE_MD = """---
@@ -112,6 +113,7 @@ def test_markdown_panel_split_view_scroll_sync_code_source_and_exact_outline(tmp
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(md_file))
+    wait_loaded(panel)
 
     # Source view is CodeViewerWidget with Markdown PygmentsHighlighter
     assert isinstance(panel.source_edit, CodeViewerWidget)
@@ -159,6 +161,7 @@ def test_markdown_panel_export_html_and_pdf_and_i18n(tmp_path: Path, qtbot):
     panel = MarkdownPanel()
     qtbot.addWidget(panel)
     panel.load(str(md_file))
+    wait_loaded(panel)
 
     html_out = tmp_path / "export.html"
     assert panel.export_html(str(html_out)) is True

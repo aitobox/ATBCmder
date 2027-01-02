@@ -55,6 +55,7 @@ from .image_decoder import (
     inspect_image_frames,
 )
 from .image_inspector_sidebar import ImageInspectorSidebar, PixelColorInfo
+from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.image_metadata import extract_image_metadata, has_exif_metadata
 from atbcmder.core.theme_metrics import font_px, insets
@@ -707,7 +708,7 @@ class ExifDialog(QDialog):
 class ImagePanel(BaseViewerPanel):
     """Panel for viewing raster, vector SVG, animated GIF/WebP, multi-page TIFF/ICO, and RAW/HEIC images."""
 
-    MAX_RENDER_SIZE: int = 50 * 1024 * 1024
+    MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.IMAGE]
     ASYNC_DECODE_THRESHOLD: int = ASYNC_DECODE_THRESHOLD
     SUPPORTED_EXTENSIONS = IMAGE_EXTENSIONS
 
@@ -872,6 +873,10 @@ class ImagePanel(BaseViewerPanel):
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
         self._install_window_filter()
+
+    @property
+    def is_loading(self) -> bool:
+        return self._is_decoding_async
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()

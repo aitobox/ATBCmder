@@ -8,6 +8,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from atbcmder.ui.universal_viewer.search_bar import ViewerSearchBar
+from tests.viewer._loading import wait_loaded
 
 
 def test_viewer_search_bar_signals(qtbot):
@@ -270,6 +271,7 @@ def test_markdown_panel_find_counts_all_matches(tmp_path, qtbot):
     qtbot.addWidget(panel)
     panel.show()
     panel.load(str(md))
+    wait_loaded(panel)
     panel._find_text("foo")
     assert panel.search_bar.match_label.text() == "1/3"
     panel.find_next()  # search bar hidden: F3 is ignored
@@ -292,6 +294,7 @@ def test_sqlite_panel_search_counts_and_honours_options(tmp_path, qtbot):
     panel = SqlitePanel()
     qtbot.addWidget(panel)
     panel.load(str(db))
+    wait_loaded(panel)
     qtbot.waitUntil(lambda: panel.table_view.model() is not None
                     and panel.table_view.model().rowCount() == 3, timeout=3000)
     panel._find_text("alpha")
@@ -329,6 +332,7 @@ def test_viewer_cmd_g_steps_matches_while_searching(tmp_path, qtbot):
     dlg = UniversalViewerDialog(str(f))
     qtbot.addWidget(dlg)
     dlg.show()
+    wait_loaded(dlg)
     panel = dlg.stack.currentWidget()
     panel.show_search_bar()
     panel._find_text("x")

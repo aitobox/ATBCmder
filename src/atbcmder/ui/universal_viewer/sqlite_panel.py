@@ -228,6 +228,10 @@ class SqlitePanel(BaseViewerPanel):
         self._connect_signals()
         self.retranslate_ui()
 
+    @property
+    def is_loading(self) -> bool:
+        return self._table_generation in self._table_jobs
+
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
             return True

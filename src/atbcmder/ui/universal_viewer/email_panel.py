@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import ptr, safe_tr, tr
 from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.utils import _is_dark_mode
@@ -133,7 +134,7 @@ _EMAIL_CSS = _build_email_css(False)
 class EmailPanel(BaseViewerPanel):
     """Panel providing email inspection for .eml files with decoded headers, body, and attachments."""
 
-    MAX_RENDER_SIZE: int = 25 * 1024 * 1024
+    MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.EMAIL]
     ASYNC_PARSE_THRESHOLD: int = 64 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".eml"})
 
@@ -183,6 +184,10 @@ class EmailPanel(BaseViewerPanel):
         self._connect_signals()
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
+
+    @property
+    def is_loading(self) -> bool:
+        return self._active_runnable is not None
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)

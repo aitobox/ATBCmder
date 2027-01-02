@@ -5,6 +5,7 @@ import tempfile
 
 from atbcmder.ui.quick_view_panel import QuickViewContainer, QuickViewPropertiesWidget
 from atbcmder.core.fs_model import FileEntry
+from tests.viewer._loading import wait_loaded
 
 def test_quick_view_properties_widget_load_file(qapp, tmp_path):
     test_file = tmp_path / "sample.txt"
@@ -25,6 +26,7 @@ def test_quick_view_container_load_text_file(qapp, tmp_path):
     
     container = QuickViewContainer()
     container.load_file(str(test_file))
+    wait_loaded(container)
     assert container.current_filepath == str(test_file)
     container.cleanup()
 
@@ -37,6 +39,7 @@ def test_quick_view_container_load_image_file(qapp, tmp_path):
     
     container = QuickViewContainer()
     container.load_file(str(img_path))
+    wait_loaded(container)
     assert container.current_filepath == str(img_path)
     from atbcmder.ui.universal_viewer.image_panel import ImagePanel
     assert isinstance(container._current_viewer_panel, ImagePanel)
@@ -49,6 +52,7 @@ def test_quick_view_container_fallback_properties(qapp, tmp_path):
     
     container = QuickViewContainer()
     container.load_file(str(test_dir))
+    wait_loaded(container)
     assert container.current_filepath == str(test_dir)
     assert container.stack.currentIndex() == 1  # Properties view index
     container.cleanup()
@@ -196,6 +200,7 @@ def test_quick_view_supports_all_registry_panels(qapp, tmp_path, name, content, 
     container = QuickViewContainer()
     try:
         container.load_file(str(f))
+        wait_loaded(container)
         assert type(container._current_viewer_panel).__name__ == panel_name
     finally:
         container.cleanup()
@@ -209,8 +214,10 @@ def test_quick_view_reuses_panel_for_same_kind(qapp, tmp_path):
     container = QuickViewContainer()
     try:
         container.load_file(str(a))
+        wait_loaded(container)
         first = container._current_viewer_panel
         container.load_file(str(b))
+        wait_loaded(container)
         assert container._current_viewer_panel is first  # no flicker on cursor moves
     finally:
         container.cleanup()
@@ -229,6 +236,7 @@ def test_quick_view_falls_back_to_text_panel_when_panel_fails(qapp, tmp_path, mo
     container = QuickViewContainer()
     try:
         container.load_file(str(f))
+        wait_loaded(container)
         assert isinstance(container._current_viewer_panel, TextPanel)
     finally:
         container.cleanup()
@@ -244,6 +252,7 @@ def test_quick_view_previews_archive_members(qapp, tmp_path):
     container = QuickViewContainer()
     try:
         container.load_file(uri, entry)
+        wait_loaded(container)
         panel = container._current_viewer_panel
         assert panel is not None and panel.is_loaded
         preview_dir = container._archive_preview_dir

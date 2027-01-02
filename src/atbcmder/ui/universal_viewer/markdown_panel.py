@@ -6,7 +6,6 @@ from __future__ import annotations
 import io
 import logging
 import os
-import re
 import stat
 import sys
 import warnings
@@ -33,6 +32,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
@@ -42,11 +42,15 @@ from .code_viewer import CodeViewerWidget
 from .document_search import DocumentSearch
 from .highlighter_pygments import PygmentsHighlighter
 from .link_policy import LinkPolicy
-from .markdown_renderer import (
-    build_full_markdown_html,
-    build_markdown_css as _build_markdown_css,
-    render_markdown,
+from .markdown_document import (
+    HtmlDocumentFiller,
+    LoadedMarkdown,
+    MarkdownExcerpt,
+    load_markdown,
+    render_content,
 )
+from .markdown_renderer import build_markdown_css as _build_markdown_css
+from .panel_job import PanelJobSlot
 from .search_bar import ViewerSearchBar
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -92,8 +96,8 @@ class MarkdownPanel(BaseViewerPanel):
     syntax-highlighted raw source, outline sidebar, and HTML/PDF export.
     """
 
-    # Conversion and layout run on the GUI thread; larger files open in TextPanel.
-    MAX_RENDER_SIZE: int = 5 * 1024 * 1024
+    # Larger files open in TextPanel.
+    MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.MARKDOWN]
 
     SUPPORTED_EXTENSIONS = frozenset({".md", ".markdown"})
 
@@ -119,9 +123,17 @@ class MarkdownPanel(BaseViewerPanel):
         self._stats_info: Optional[tuple[int, int, int]] = None
         self._updating_theme: bool = False
         self._theme_connected: bool = False
+        self._rendered_css: str = ""
+        self._source_pending: bool = False
+        self._job = PanelJobSlot(self)
 
         self._setup_ui()
+        self._filler = HtmlDocumentFiller(self.browser)
         self._connect_signals()
+
+    @property
+    def is_loading(self) -> bool:
+        return self._job.is_running or self._filler.is_running
 
     @property
     def view_mode(self) -> str:
@@ -181,24 +193,8 @@ class MarkdownPanel(BaseViewerPanel):
             )
             self.source_highlighter.set_theme(dark)
 
-            if self._raw_content:
-                sb = self.browser.verticalScrollBar()
-                scroll_val = sb.value()
-                rendered = render_markdown(self._raw_content, is_dark=dark)
-                self._raw_html_body = rendered.body_html
-                title = os.path.basename(self.filepath) if self.filepath else ""
-                full_html = build_full_markdown_html(self._raw_html_body, is_dark=dark, title=title)
-                self._rendered_html = full_html
-                self.browser.setHtml(full_html)
-                sb.setValue(scroll_val)
-            elif self._raw_html_body:
-                sb = self.browser.verticalScrollBar()
-                scroll_val = sb.value()
-                title = os.path.basename(self.filepath) if self.filepath else ""
-                full_html = build_full_markdown_html(self._raw_html_body, is_dark=dark, title=title)
-                self._rendered_html = full_html
-                self.browser.setHtml(full_html)
-                sb.setValue(scroll_val)
+            if self._raw_content and not self._job.is_running and _build_markdown_css(dark) != self._rendered_css:
+                self._render_again(dark)
         finally:
             self._updating_theme = False
 
@@ -399,6 +395,8 @@ class MarkdownPanel(BaseViewerPanel):
         target = mode if mode in (MODE_PREVIEW, MODE_SOURCE, MODE_SPLIT) else MODE_PREVIEW
         self._view_mode = target
         self._is_preview_mode = target == MODE_PREVIEW
+        if target != MODE_PREVIEW:
+            self._show_pending_source()
 
         if target == MODE_SPLIT:
             self._preview_host_layout.removeWidget(self.browser)
@@ -672,6 +670,8 @@ class MarkdownPanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         self._connect_theme_signal()
+        self._job.cancel()
+        self._filler.cancel()
         self.filepath = filepath
         self._is_loaded = True
         self.browser.clear()
@@ -683,6 +683,8 @@ class MarkdownPanel(BaseViewerPanel):
         self._raw_html_body = ""
         self._rendered_html = ""
         self._stats_info = None
+        self._rendered_css = ""
+        self._source_pending = False
 
         try:
             st = os.stat(filepath)
@@ -703,53 +705,91 @@ class MarkdownPanel(BaseViewerPanel):
             )
             return
 
-        try:
-            from ...utils.encoding_utils import detect_text_encoding
+        # Relative images resolve against the file's folder; set it before any HTML.
+        base_dir = os.path.dirname(os.path.abspath(filepath))
+        self.browser.document().setBaseUrl(QUrl.fromLocalFile(base_dir + os.sep))
+        self.set_view_mode(MODE_PREVIEW)
+        self.info_label.setText(tr("Loading…"))
+        dark = self._is_dark_theme()
+        title = os.path.basename(filepath)
+        self._job.start(
+            lambda ctx: load_markdown(
+                lambda: _open_regular_binary(filepath), is_dark=dark, title=title, context=ctx),
+            on_partial=self._show_excerpt,
+            on_done=self._show_loaded,
+            on_error=self._show_load_error,
+        )
 
-            with _open_regular_binary(filepath) as f:
-                raw_bytes = f.read()
-            codec, _ = detect_text_encoding(raw_bytes)
-            content = raw_bytes.decode(codec, errors="replace")
-            self._raw_content = content
-            self.source_edit.setPlainText(content)
+    def _show_excerpt(self, excerpt: MarkdownExcerpt) -> None:
+        self.browser.setPlainText(excerpt.text)
 
-            dark = self._is_dark_theme()
-            rendered = render_markdown(content, is_dark=dark)
-            self._raw_html_body = rendered.body_html
-            full_html = build_full_markdown_html(
-                self._raw_html_body,
-                is_dark=dark,
-                title=os.path.basename(filepath),
-            )
-            self._rendered_html = full_html
+    def _show_loaded(self, loaded: LoadedMarkdown) -> None:
+        """Show a freshly loaded file; the outline follows once the whole preview is in place."""
+        self._adopt(loaded)
+        self._source_pending = True
+        if self._view_mode != MODE_PREVIEW:
+            self._show_pending_source()
+        self._filler.fill(loaded, lambda: self._finish_load(loaded))
 
-            # Configure local base URL for relative images BEFORE setHtml
-            base_dir = os.path.dirname(os.path.abspath(filepath))
-            self.browser.document().setBaseUrl(QUrl.fromLocalFile(base_dir + os.sep))
-            self.browser.setHtml(full_html)
+    def _adopt(self, loaded: LoadedMarkdown) -> None:
+        self._raw_content = loaded.content
+        self._raw_html_body = loaded.body_html
+        self._rendered_html = loaded.full_html
+        self._rendered_css = loaded.css
 
-            # Populate outline tree with exact line numbers
-            self._build_outline(rendered.toc_tokens)
+    def _finish_load(self, loaded: LoadedMarkdown) -> None:
+        self._build_outline(loaded.toc_tokens)
+        self._apply_outline_filter()
+        self._stats_info = (loaded.lines, loaded.words, len(self._outline_items))
+        self.info_label.setText(safe_tr("%d lines, %d words, %d headings", *self._stats_info))
+        self._finish_render()
 
-            # Stats
-            words = len(re.findall(r"\b\w+\b", content))
-            lines = content.count("\n") + 1
-            headings_count = len(self._outline_items)
-            self._stats_info = (lines, words, headings_count)
+    def _finish_render(self) -> None:
+        if self.search_bar.isVisible() and self.search_bar.search_text:
+            self._doc_search.refresh()  # matches found so far point into the replaced text
+        if self._is_dark_theme() != (self._rendered_css == _build_markdown_css(True)):
+            self._apply_theme()  # the appearance changed while this was rendering
+
+    def _show_load_error(self, error: Exception) -> None:
+        if isinstance(error, _SpecialFileError):
             self.info_label.setText(
-                safe_tr("%d lines, %d words, %d headings", lines, words, headings_count)
-            )
-
-            # Default to preview
-            self.set_view_mode(MODE_PREVIEW)
-
-        except _SpecialFileError:
-            self.info_label.setText(safe_tr("Skipped special file '%s': not a regular file", filepath))
-        except Exception as e:
-            _log.warning("Failed to render Markdown file %s: %s", filepath, e)
-            self.source_edit.setPlainText(self._raw_content)
+                safe_tr("Skipped special file '%s': not a regular file", self.filepath))
+        else:
+            _log.warning("Failed to render Markdown file %s: %s", self.filepath, error)
+            self.browser.clear()
             self.set_view_mode(MODE_SOURCE)
-            self.info_label.setText(safe_tr("Error rendering: %s", str(e)))
+            self.info_label.setText(safe_tr("Error rendering: %s", str(error)))
+
+    def _render_again(self, dark: bool) -> None:
+        """Render the loaded text for another appearance, keeping the scroll position."""
+        self._filler.cancel()
+        content, title = self._raw_content, os.path.basename(self.filepath)
+
+        def show(loaded: LoadedMarkdown) -> None:
+            bar = self.browser.verticalScrollBar()
+            position = bar.value()
+            self._adopt(loaded)
+
+            def finish() -> None:
+                bar.setValue(position)
+                if self._stats_info is None:  # the first fill was interrupted
+                    self._finish_load(loaded)
+                else:
+                    self._finish_render()
+
+            self._filler.fill(loaded, finish)
+
+        self._job.start(
+            lambda ctx: render_content(content, is_dark=dark, title=title, context=ctx),
+            on_done=show,
+            on_error=self._show_load_error,
+        )
+
+    def _show_pending_source(self) -> None:
+        """Fill the source editor the first time it is needed; highlighting it is costly."""
+        if self._source_pending:
+            self._source_pending = False
+            self.source_edit.setPlainText(self._raw_content)
 
     @staticmethod
     def _add_outline_nodes(
@@ -792,6 +832,10 @@ class MarkdownPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         super().cleanup()
+        self._job.cancel()
+        self._filler.cancel()
+        self._source_pending = False
+        self._rendered_css = ""
         self._disconnect_theme_signal()
         self.search_bar.clear_search()
         self.search_bar.hide()

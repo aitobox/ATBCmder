@@ -25,7 +25,10 @@ from ..utils.qt_utils import retire_cancelled_thread, safe_disconnect
 from ..core.file_type_registry import resolve_viewer_panel
 from ..core.fs_loaders import is_archive_vfs_path
 from ..core.vfs_temp import make_archive_temp_dir
+from .universal_viewer import latency
 from .universal_viewer.media_panel import MediaPanel
+from .universal_viewer.office_support import DocumentPlaceholder
+from .universal_viewer.panel_job import JobCancelled, JobContext, PanelJobSlot
 from .universal_viewer.panel_factory import panel_class_for_resolution
 from .universal_viewer.text_panel import TextPanel
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -483,6 +486,8 @@ class QuickViewContainer(QWidget):
         self.current_filepath: str = ""
         self._current_viewer_panel: QWidget | None = None
         self._archive_preview_dir: str = ""
+        self._extract_job = PanelJobSlot(self)
+        self._latency_trace: latency.LoadTrace | None = None
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -496,6 +501,10 @@ class QuickViewContainer(QWidget):
         # Index 1: Properties Fallback Widget
         self.properties_widget = QuickViewPropertiesWidget(self.stack)
         self.stack.addWidget(self.properties_widget)
+
+        # Index 2: shown while an archive member is being extracted
+        self.loading_page = DocumentPlaceholder(self.stack)
+        self.stack.addWidget(self.loading_page)
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
     def load_file(self, filepath: str, entry: FileEntry | None = None) -> None:
@@ -505,8 +514,26 @@ class QuickViewContainer(QWidget):
         self.properties_widget._stop_hash_worker()
         self.properties_widget._stop_dir_stats_worker()
 
-        local_path = self._local_preview_path(filepath, entry)
+        self._extract_job.cancel()
+        self._discard_archive_preview()
+
+        if self._is_previewable_member(filepath, entry):
+            self._extract_member(filepath, entry)
+            return
+        local = not filepath.startswith("vfs://") and _is_regular_file(filepath)
+        self._show_file(filepath, entry, filepath if local else "")
+
+    @property
+    def is_loading(self) -> bool:
+        """True while an archive member is extracted or the panel still fills in its content."""
+        return self._extract_job.is_running or bool(getattr(self._current_viewer_panel, "is_loading", False))
+
+    def _show_file(self, filepath: str, entry: FileEntry | None, local_path: str) -> None:
+        """Show *local_path* in its viewer panel, or the properties of *filepath* without one."""
+        trace = latency.begin(local_path) if local_path else None
         panel_cls = self._panel_class_for(local_path) if local_path else None
+        if trace is not None:
+            trace.mark("sniff")
         if panel_cls is None:
             self._cleanup_viewer_panel()
             self.properties_widget.load_file(filepath, entry)
@@ -517,6 +544,12 @@ class QuickViewContainer(QWidget):
         if panel is None or type(panel) is not panel_cls:
             self._cleanup_viewer_panel()
             panel = self._mount_panel(panel_cls)
+        if self._latency_trace is not None:
+            self._latency_trace.stop()
+        self._latency_trace = trace
+        if trace is not None:
+            trace.mark("mount")
+            trace.watch(panel)
         self.stack.setCurrentWidget(panel)
         try:
             panel.load(local_path)
@@ -529,21 +562,38 @@ class QuickViewContainer(QWidget):
             self.stack.setCurrentWidget(fallback)
             fallback.load(local_path)
 
-    def _local_preview_path(self, filepath: str, entry: FileEntry | None) -> str:
-        """A local file to preview for *filepath*; archive members are extracted (size-capped)."""
-        if not filepath:
-            return ""
-        if not filepath.startswith("vfs://"):
-            return filepath if _is_regular_file(filepath) else ""
-        if not is_archive_vfs_path(filepath) or entry is None or getattr(entry, "is_dir", False):
-            return ""  # network files would need a download on every cursor move
-        if getattr(entry, "size", 0) > ARCHIVE_PREVIEW_LIMIT:
-            return ""
-        from .drag_helper import DragPayloadHelper
-        self._discard_archive_preview()
-        self._archive_preview_dir = make_archive_temp_dir()
-        extracted = DragPayloadHelper.extract_vfs_file(filepath, self._archive_preview_dir)
-        return extracted if extracted and _is_regular_file(extracted) else ""
+    @staticmethod
+    def _is_previewable_member(filepath: str, entry: FileEntry | None) -> bool:
+        """Archive members are extracted (size-capped); network files would need a download per move."""
+        if not filepath.startswith("vfs://") or not is_archive_vfs_path(filepath):
+            return False
+        if entry is None or getattr(entry, "is_dir", False):
+            return False
+        return getattr(entry, "size", 0) <= ARCHIVE_PREVIEW_LIMIT
+
+    def _extract_member(self, filepath: str, entry: FileEntry | None) -> None:
+        """Extract an archive member in the background, then preview the copy."""
+        self._archive_preview_dir = target_dir = make_archive_temp_dir()
+        self.loading_page.explain(tr("Loading…"), can_retry=False)
+        self.stack.setCurrentWidget(self.loading_page)
+
+        def extract(ctx: JobContext) -> str:
+            from .drag_helper import DragPayloadHelper
+            try:
+                path = DragPayloadHelper.extract_vfs_file(filepath, target_dir, cancel_check=ctx.cancelled)
+                ctx.check()
+                return path if path and _is_regular_file(path) else ""
+            except JobCancelled:
+                # The GUI removed the directory already; drop what was written since.
+                shutil.rmtree(target_dir, ignore_errors=True)
+                raise
+
+        def failed(error: Exception) -> None:
+            logger.warning("Quick View could not extract %r: %s", filepath, error)
+            self._show_file(filepath, entry, "")
+
+        self._extract_job.start(
+            extract, on_done=lambda path: self._show_file(filepath, entry, path), on_error=failed)
 
     def _discard_archive_preview(self) -> None:
         if self._archive_preview_dir:
@@ -590,6 +640,8 @@ class QuickViewContainer(QWidget):
         return panel
 
     def retranslate_ui(self, lang: str | None = None) -> None:
+        if self._extract_job.is_running:
+            self.loading_page.message_label.setText(tr("Loading…"))
         panel = self._current_viewer_panel
         retranslate = getattr(panel, "retranslate_ui", None)
         if callable(retranslate):
@@ -600,6 +652,9 @@ class QuickViewContainer(QWidget):
         self.current_filepath = ""
 
     def _cleanup_viewer_panel(self) -> None:
+        if self._latency_trace is not None:
+            self._latency_trace.stop()
+            self._latency_trace = None
         if self._current_viewer_panel is not None:
             if hasattr(self._current_viewer_panel, "cleanup"):
                 self._current_viewer_panel.cleanup()
@@ -608,6 +663,7 @@ class QuickViewContainer(QWidget):
             self._current_viewer_panel = None
 
     def cleanup(self) -> None:
+        self._extract_job.cancel()
         self.properties_widget.cleanup()
         self._cleanup_viewer_panel()
         self._discard_archive_preview()

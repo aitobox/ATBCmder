@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QKeySequence, QShortcut
 
+from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
@@ -662,7 +663,7 @@ def _extract_printable_text(raw_bytes: bytes) -> str:
 class PresentationPanel(BaseViewerPanel):
     """Viewer panel rendering PPTX, PPT, ODP, and Apple Keynote presentations."""
 
-    MAX_RENDER_SIZE: int = 50 * 1024 * 1024
+    MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.PRESENTATION]
     #: Bytes scanned for text records in a legacy .ppt.
     MAX_LEGACY_PPT_BYTES: int = 16 * 1024 * 1024
     SUPPORTED_EXTENSIONS = frozenset({
@@ -805,6 +806,10 @@ class PresentationPanel(BaseViewerPanel):
 
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
+
+    @property
+    def is_loading(self) -> bool:
+        return bool(self._ql_jobs)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()

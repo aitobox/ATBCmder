@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.utils import _is_dark_mode
@@ -76,7 +77,7 @@ def _notebook_is_dark() -> bool:
 class NotebookPanel(BaseViewerPanel):
     """Panel providing rich offline preview for Jupyter Notebooks (.ipynb) with cell cards and outputs."""
 
-    MAX_RENDER_SIZE: int = 20 * 1024 * 1024
+    MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.NOTEBOOK]
     ASYNC_PARSE_THRESHOLD: int = 64 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".ipynb"})
 
@@ -109,6 +110,10 @@ class NotebookPanel(BaseViewerPanel):
         self._connect_signals()
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
+
+    @property
+    def is_loading(self) -> bool:
+        return self._active_runnable is not None
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)

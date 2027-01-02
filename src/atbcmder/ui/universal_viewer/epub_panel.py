@@ -1432,6 +1432,10 @@ class SimpleEpubPanel(_EpubReaderBase):
 
         self._main_layout.addWidget(self.bottom_widget)
 
+    @property
+    def is_loading(self) -> bool:
+        return self._chapter_generation in self._chapter_jobs
+
     def _save_current_progress(self) -> None:
         """Persist reading position for the currently loaded book, if any."""
         if (

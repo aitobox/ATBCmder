@@ -77,6 +77,11 @@ class BaseViewerPanel(QWidget):
         """Return True if this panel has loaded its content."""
         return self._is_loaded
 
+    @property
+    def is_loading(self) -> bool:
+        """True while background work for the latest :meth:`load` is still running."""
+        return False
+
     def supports(self, capability: ViewerCapabilities) -> bool:
         """Return True if this panel declares *capability*."""
         return capability in self.CAPABILITIES

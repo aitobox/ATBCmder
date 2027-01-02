@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -164,7 +165,7 @@ class DataPanel(BaseViewerPanel):
     TOML, YAML, XML, and Plist files.
     """
 
-    MAX_RENDER_SIZE: int = 5 * 1024 * 1024
+    MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.DATA]
     MAX_TREE_NODES: int = MAX_TREE_NODES
     MAX_PREVIEW_ITEMS: int = MAX_PREVIEW_ITEMS
     ASYNC_PARSE_THRESHOLD: int = ASYNC_PARSE_THRESHOLD
@@ -198,6 +199,10 @@ class DataPanel(BaseViewerPanel):
 
         self._setup_ui()
         self._connect_signals()
+
+    @property
+    def is_loading(self) -> bool:
+        return self._parse_worker is not None
 
     @property
     def is_raw_view(self) -> bool:

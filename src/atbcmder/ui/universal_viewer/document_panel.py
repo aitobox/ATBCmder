@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QDesktopServices, QKeySequence, QPalette, QShortcut
 
+from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.qt_utils import safe_disconnect
@@ -307,7 +308,7 @@ class _DocxParseRunnable(QRunnable):
 class DocumentPanel(BaseViewerPanel):
     """Rich document viewing panel for Word (.docx, .doc), RTF, ODT, and Apple Pages (.pages)."""
 
-    MAX_RENDER_SIZE: int = 10 * 1024 * 1024
+    MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.DOCUMENT]
     ASYNC_PARSE_THRESHOLD: int = 128 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".docx", ".docm", ".dotx", ".dotm", ".doc", ".rtf", ".odt", ".pages"})
     REQUIRED_PACKAGES = ["python-docx"]
@@ -450,6 +451,10 @@ class DocumentPanel(BaseViewerPanel):
 
         self._connect_theme_signal()
         self._apply_theme()
+
+    @property
+    def is_loading(self) -> bool:
+        return bool(self._parse_jobs or self._ql_jobs or self._textutil_generation in self._textutil_jobs)
 
     def _connect_theme_signal(self) -> None:
         if self._theme_connected:

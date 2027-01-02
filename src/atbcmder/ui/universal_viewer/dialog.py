@@ -26,6 +26,7 @@ from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcut
 from ..utils import get_app_icon_by_name
 from ..overflow_toolbar import OverflowController
 from ..window_geometry import clamp_window_to_screen, restore_window_geometry, save_window_geometry
+from . import latency
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .file_navigator import ViewerFileNavigator, normalize_viewer_path, prefetch_file_head
 from .panel_factory import panel_class_for_file
@@ -99,6 +100,7 @@ class UniversalViewerDialog(QMainWindow):
         self._sync_panel_cursor = bool(cfg.get("viewer", "sync_panel_cursor", default=False))
         self._prefetch_adjacent = bool(cfg.get("viewer", "prefetch_adjacent", default=True))
         self._panel_actions: list[QAction] = []
+        self._latency_trace: Optional[latency.LoadTrace] = None
         # User view choices (e.g. image zoom) of retired panels, by panel class.
         self._panel_view_states: dict[type[BaseViewerPanel], object] = {}
 
@@ -519,11 +521,21 @@ class UniversalViewerDialog(QMainWindow):
 
     def _load_file(self) -> None:
         """Initial load of current file into panel stack."""
+        trace = self._begin_trace()
         ext = Path(self.filepath).suffix.lower()
         panel = self._detect_panel(ext)
         self.stack.addWidget(panel)
         self.stack.setCurrentWidget(panel)
         self._update_toolbar_for_panel(panel)
+        if trace is not None:
+            trace.mark("mount")
+
+    def _begin_trace(self) -> Optional[latency.LoadTrace]:
+        """Start timing a load when the latency log is on."""
+        if self._latency_trace is not None:
+            self._latency_trace.stop()
+        self._latency_trace = latency.begin(self.filepath)
+        return self._latency_trace
 
     def _retire_panel(self, panel: QWidget) -> None:
         if isinstance(panel, BaseViewerPanel):
@@ -559,6 +571,8 @@ class UniversalViewerDialog(QMainWindow):
 
     def _load_into(self, panel: BaseViewerPanel) -> BaseViewerPanel:
         """Load the current file into *panel*, falling back to TextPanel on failure."""
+        if self._latency_trace is not None:
+            self._latency_trace.watch(panel)
         try:
             panel.load(self.filepath)
             return panel
@@ -587,7 +601,10 @@ class UniversalViewerDialog(QMainWindow):
         self._update_title()
         self._update_nav_actions()
 
+        trace = self._begin_trace()
         needed_cls = self._panel_class_for_file(self.filepath)
+        if trace is not None:
+            trace.mark("sniff")
         current = self.stack.currentWidget()
 
         if isinstance(current, needed_cls):
@@ -596,6 +613,8 @@ class UniversalViewerDialog(QMainWindow):
             self._reset_panel_search_state(panel)
         else:
             panel = self._mount_panel(needed_cls(self), previous=current)
+        if trace is not None:
+            trace.mark("mount")
 
         panel = self._load_into(panel)
         self._sync_mode_actions()
@@ -745,6 +764,8 @@ class UniversalViewerDialog(QMainWindow):
                 widget.deleteLater()
             except Exception as exc:  # Panel already deleted by Qt.
                 _log.debug("Failed to schedule panel deletion: %s", exc)
+        if self._latency_trace is not None:
+            self._latency_trace.stop()
         self.closed.emit()
         if not getattr(self, "_reclaim_managed_by_host", False):
             from PySide6.QtWidgets import QApplication

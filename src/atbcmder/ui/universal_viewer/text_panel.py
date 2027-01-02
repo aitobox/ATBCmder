@@ -496,6 +496,10 @@ class TextPanel(BaseViewerPanel):
         self._setup_ui()
         self._connect_signals()
 
+    @property
+    def is_loading(self) -> bool:
+        return self._is_streaming
+
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
             return True

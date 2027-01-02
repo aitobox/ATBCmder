@@ -589,6 +589,10 @@ class SpreadsheetPanel(BaseViewerPanel):
         self._apply_theme()
         self._connect_theme_signal()
 
+    @property
+    def is_loading(self) -> bool:
+        return self._load_generation in self._load_jobs
+
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
             return True

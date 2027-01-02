@@ -204,8 +204,8 @@ KNOWN_BINARY_EXTENSIONS: frozenset[str] = frozenset({
     ".eot",
 })
 
-# Size caps for panels that parse the whole file on the GUI thread; larger
-# files fall back to TextPanel, which loads in chunks.
+# Size caps for panels that hold the whole parsed file in memory; larger files fall
+# back to TextPanel, which loads in chunks. Panels take their cap from this table.
 MAX_RENDER_SIZE: dict[PanelId, int] = {
     PanelId.DOCUMENT: 10 * 1024 * 1024,
     PanelId.PRESENTATION: 50 * 1024 * 1024,
@@ -213,6 +213,7 @@ MAX_RENDER_SIZE: dict[PanelId, int] = {
     PanelId.MARKDOWN: 10 * 1024 * 1024,
     PanelId.DATA: 20 * 1024 * 1024,
     PanelId.EMAIL: 25 * 1024 * 1024,
+    PanelId.IMAGE: 50 * 1024 * 1024,
 }
 
 _CONTENT_TO_PANEL: dict[ContentKind, PanelId] = {

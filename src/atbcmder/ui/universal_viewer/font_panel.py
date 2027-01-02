@@ -7,6 +7,7 @@ from __future__ import annotations
 import logging
 import os
 import stat
+from dataclasses import dataclass
 from typing import Optional
 
 from PySide6.QtCore import QByteArray, QEvent, QSize, Qt, Signal
@@ -35,6 +36,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_metrics import font_px, insets, space
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .panel_job import JobContext, PanelJobSlot
 from .viewer_palette import viewer_palette
 from .font_helpers import (
     OPENTYPE_FEATURES,
@@ -79,6 +81,23 @@ def _feature_tooltip(tag: str) -> str:
         "kern": tr("Kerning (kern)"),
     }
     return labels.get(tag, tag)
+
+
+@dataclass(frozen=True)
+class _FontData:
+    """A readable font: SFNT bytes, and whether Qt must load those bytes instead of the file."""
+
+    sfnt: bytes
+    from_data: bool
+
+
+class _FontLoadError(Exception):
+    """A font that cannot be shown; *kind* selects the message."""
+
+    def __init__(self, kind: str, detail: str = "") -> None:
+        super().__init__(detail or kind)
+        self.kind = kind
+        self.detail = detail
 
 
 class FontPanel(BaseViewerPanel):
@@ -126,11 +145,16 @@ class FontPanel(BaseViewerPanel):
         self._error_state: Optional[tuple[str, str]] = None
 
         self._updating_theme: bool = False
+        self._job = PanelJobSlot(self)
 
         self._setup_ui()
         self._connect_signals()
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
+
+    @property
+    def is_loading(self) -> bool:
+        return self._job.is_running
 
     def _apply_theme(self) -> None:
         """Apply theme-aware colors across font header, controls, waterfall, glyphs, and metadata."""
@@ -704,9 +728,11 @@ class FontPanel(BaseViewerPanel):
         # Re-parse TTC face metadata if this is a multi-face collection.
         if self._sfnt_bytes and self._metadata is not None and self._metadata.num_faces > 1:
             face_idx = max(0, self.family_combo.currentIndex())
-            self._metadata = parse_sfnt_metadata(self._sfnt_bytes, face_index=face_idx)
-            self._populate_metadata_table()
-            self._populate_glyphs_from_metadata()
+            sfnt = self._sfnt_bytes
+            self._job.start(
+                lambda _ctx: parse_sfnt_metadata(sfnt, face_index=face_idx),
+                on_done=self._show_face_metadata,
+            )
         self._apply_active_font()
 
     def _on_style_changed(self, style: str) -> None:
@@ -931,24 +957,64 @@ class FontPanel(BaseViewerPanel):
         ext_lower = os.path.splitext(filepath)[1].lower()
         ext_upper = ext_lower.upper().replace(".", "")
 
-        font_id, sfnt_bytes, error_info = self._register_font(filepath, ext_lower, file_size)
-        if error_info is not None:
-            self._error_state = error_info
-            self._show_error(self._format_error_message(*error_info))
-            return
+        self.font_info_label.setText(tr("Loading…"))
+        self._job.start(
+            lambda ctx: self._read_font(ctx, filepath, ext_lower, self.MAX_FONT_BYTES),
+            on_partial=lambda data: self._show_specimen(data, ext_upper, file_size),
+            on_done=self._show_metadata,
+            on_error=self._on_load_failed,
+        )
+
+    @staticmethod
+    def _read_font(ctx: JobContext, filepath: str, ext_lower: str, max_bytes: int) -> Optional[FontMetadata]:
+        """Worker side of :meth:`load`: unpack the font, publish it, then parse its tables."""
+        if os.path.getsize(filepath) > max_bytes:
+            raise _FontLoadError("too_large", _format_size(os.path.getsize(filepath)))
+        try:
+            with open(filepath, "rb") as fh:
+                raw = fh.read(max_bytes + 1)
+        except OSError as exc:
+            raise _FontLoadError("load_failed", str(exc)) from exc
+        if len(raw) > max_bytes:
+            raise _FontLoadError("too_large", _format_size(len(raw)))
+        ctx.check()
+        webfont = ext_lower in (".woff", ".woff2")
+        if webfont:
+            try:
+                raw = normalize_font_bytes(raw, ext_lower)
+            except Woff2UnavailableError as exc:
+                raise _FontLoadError("woff2_unavailable") from exc
+            except (WoffError, Woff2Error) as exc:
+                raise _FontLoadError("load_failed", str(exc)) from exc
+        ctx.publish(_FontData(raw, webfont))
+        return parse_sfnt_metadata(raw) if raw else None
+
+    def _on_load_failed(self, error: Exception) -> None:
+        if isinstance(error, _FontLoadError):
+            self._error_state = (error.kind, error.detail)
+        else:
+            self._error_state = ("load_failed", str(error))
+        _log.debug("Could not load font %s: %s", self.filepath, error)
+        self.font_info_label.setText("")
+        self._show_error(self._format_error_message(*self._error_state))
+
+    def _show_specimen(self, data: _FontData, ext_upper: str, file_size: int) -> None:
+        """First paint: register the font with Qt and draw the waterfall."""
+        if data.from_data:
+            font_id = QFontDatabase.addApplicationFontFromData(QByteArray(data.sfnt))
+        else:
+            font_id = QFontDatabase.addApplicationFont(self.filepath)
         if font_id < 0:
-            self._error_state = ("load_failed", "")
-            self._show_error(tr("Failed to load font from file."))
+            self._job.cancel()
+            self._on_load_failed(_FontLoadError("load_failed"))
             return
-
         self._font_id = font_id
-        self._sfnt_bytes = sfnt_bytes
+        self._sfnt_bytes = data.sfnt
 
-        raw_families = list(QFontDatabase.applicationFontFamilies(font_id))
-        families = list(dict.fromkeys(raw_families))
+        families = list(dict.fromkeys(QFontDatabase.applicationFontFamilies(font_id)))
         if not families:
-            self._error_state = ("no_families", "")
-            self._show_error(tr("Font does not contain any valid family names."))
+            self._job.cancel()
+            self._on_load_failed(_FontLoadError("no_families"))
             return
 
         self._font_families = families
@@ -962,45 +1028,23 @@ class FontPanel(BaseViewerPanel):
 
         styles = self._populate_styles_for_family(self._font_family)
         self.font_title_label.setText(self._font_family)
-        self._font_info = (ext_upper, file_size, os.path.basename(filepath), styles)
+        self._font_info = (ext_upper, file_size, os.path.basename(self.filepath), styles)
         self._render_font_info()
-
-        self._metadata = parse_sfnt_metadata(sfnt_bytes) if sfnt_bytes else None
-        self._build_variable_axis_controls(self._metadata.axes if self._metadata else [])
-        self._populate_metadata_table()
-        self._populate_glyphs_from_metadata()
         self._apply_active_font()
 
-    def _register_font(
-        self, filepath: str, ext_lower: str, file_size: int
-    ) -> tuple[int, bytes, Optional[tuple[str, str]]]:
-        """Register the font with Qt and return ``(font_id, sfnt_bytes, optional_error)``."""
-        if file_size > self.MAX_FONT_BYTES:
-            return -1, b"", ("too_large", _format_size(file_size))
+    def _show_metadata(self, metadata: Optional[FontMetadata]) -> None:
+        """Second step: variable axes, the metadata table and the glyph grid."""
+        self._metadata = metadata
+        self._build_variable_axis_controls(metadata.axes if metadata else [])
+        self._populate_metadata_table()
+        self._populate_glyphs_from_metadata()
+        if metadata is not None and metadata.axes:
+            self._apply_active_font()
 
-        try:
-            with open(filepath, "rb") as fh:
-                raw = fh.read(self.MAX_FONT_BYTES + 1)
-        except OSError as exc:
-            _log.debug("Failed reading font file %s: %s", filepath, exc)
-            return -1, b"", ("load_failed", str(exc))
-
-        if len(raw) > self.MAX_FONT_BYTES:
-            return -1, b"", ("too_large", _format_size(len(raw)))
-
-        if ext_lower in (".woff", ".woff2"):
-            try:
-                sfnt = normalize_font_bytes(raw, ext_lower)
-            except Woff2UnavailableError:
-                return -1, b"", ("woff2_unavailable", "")
-            except (WoffError, Woff2Error) as exc:
-                _log.debug("Webfont conversion failed for %s: %s", filepath, exc)
-                return -1, b"", ("load_failed", str(exc))
-            font_id = QFontDatabase.addApplicationFontFromData(QByteArray(sfnt))
-            return font_id, sfnt, None
-
-        font_id = QFontDatabase.addApplicationFont(filepath)
-        return font_id, raw, None
+    def _show_face_metadata(self, metadata: FontMetadata) -> None:
+        self._metadata = metadata
+        self._populate_metadata_table()
+        self._populate_glyphs_from_metadata()
 
     def _format_error_message(self, kind: str, detail: str) -> str:
         if kind == "empty":
@@ -1053,6 +1097,7 @@ class FontPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         super().cleanup()
+        self._job.cancel()
         if self._font_id >= 0:
             try:
                 QFontDatabase.removeApplicationFont(self._font_id)

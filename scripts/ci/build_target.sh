@@ -171,6 +171,7 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --include-package=msgpack \
     --include-package=cbor2 \
     --include-package=docutils \
+    --include-package=psd_tools \
     --include-package=pygments \
     --include-package=mutagen \
     --include-package=yaml \

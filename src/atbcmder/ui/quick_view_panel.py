@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
 from ..core.i18n import safe_tr, tr, on_language_changed
 from ..core.fs_model import FileEntry
 from ..utils.qt_utils import retire_cancelled_thread, safe_disconnect
-from ..core.file_type_registry import resolve_viewer_panel
+from ..core.file_type_registry import PanelId, resolve_viewer_panel
 from ..core.fs_loaders import is_archive_vfs_path
 from ..core import remote_preview
 from ..core.vfs_temp import make_archive_temp_dir
@@ -739,7 +739,7 @@ class QuickViewContainer(QWidget):
     def _panel_class_for(filepath: str) -> type | None:
         """Panel class for *filepath*, or ``None`` for files only worth showing as properties."""
         resolution = resolve_viewer_panel(filepath)  # sniffs once per cursor move
-        if not resolution.viewable:
+        if not resolution.viewable and resolution.panel is not PanelId.EXECUTABLE:
             return None
         return panel_class_for_resolution(resolution, filepath, context="quickview")
 

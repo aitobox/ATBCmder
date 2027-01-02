@@ -36,6 +36,9 @@ You or your organization must obtain a commercial license from **AiToBox** if yo
 - **Optional WebEngine Component (`PySide6-WebEngine`, `LGPLv3` / Chromium)**
   - ATBCmder reads EPUB books with its own parser, built on the Python standard library and `defusedxml` (PSF-2.0). It neither uses nor bundles `ebooklib` (AGPLv3), so EPUB reading is part of every commercial and App Store build.
   - **Boundary**: The optional, more faithful EPUB renderer relies on `PySide6-WebEngine` (**LGPLv3** / Chromium), which the ATBCmder Commercial License does not sublicense. Builds leave it out by default (`BUILD_WEBENGINE=0`); builds that include it must comply with its license terms.
+- **Optional image decoders (`pillow-heif`, `rawpy`)**
+  - **Usage**: HEIC pictures and RAW development on systems without a decoder of their own. Both are optional extras (`heif`, `raw`) that users install themselves; they are neither default dependencies nor part of release builds.
+  - **Boundary**: The published `pillow-heif` packages contain `x265` (**GPLv2**) and `libheif` / `libde265` (**LGPLv3**); the `rawpy` packages contain `LibRaw` (**LGPLv2.1** or **CDDL-1.0**). The ATBCmder Commercial License does not sublicense them.
 - **Go System Helper (`atbsys` / `Mole` Attribution)**
   - The companion Go helper `atbsys` (`src/atbsys-bridge/`) is authored by AiToBox for system status inspection, disk analysis, cleanup, and app uninstallation. Selected system-cleaning and disk-analysis rules are adapted from [Mole](https://github.com/tw93/Mole) (**MIT**). Third-party Go packages used by `atbsys` retain their original licenses.
 
@@ -46,7 +49,7 @@ You or your organization must obtain a commercial license from **AiToBox** if yo
 
 ATBCmder also relies on or bundles third-party libraries and assets (see `pyproject.toml` for the full dependency list):
 
-- **Runtime & File/Network Dependencies**: Libraries such as `paramiko` (LGPLv2.1), `py7zr` (LGPLv2.1), `pyzipper` (MIT), `fsspec` (BSD-3-Clause), `cryptography` (Apache-2.0 / BSD), `Pillow` (MIT-CMU), `lupa` (MIT), `pypdf` (BSD-3-Clause), `Markdown` (BSD-3-Clause), `markdown-it-py` / `mdit-py-plugins` / `mdurl` (MIT), `python-calamine` (MIT), `msgspec` (BSD-3-Clause), `zstandard` / `lz4` (BSD-3-Clause), `msgpack` (Apache-2.0), `cbor2` (MIT), `docutils` (Public Domain / BSD-2-Clause; its GPL-licensed Emacs helper files are not part of the package and not distributed), `Pygments` (BSD-2-Clause), `defusedxml` (PSF-2.0), `python-docx` / `python-pptx` / `openpyxl` (MIT), `xlrd` (BSD-3-Clause), `msoffcrypto-tool` (MIT), `olefile` (BSD-2-Clause), and, when installed, `fonttools` and `brotli` (MIT).
+- **Runtime & File/Network Dependencies**: Libraries such as `paramiko` (LGPLv2.1), `py7zr` (LGPLv2.1), `pyzipper` (MIT), `fsspec` (BSD-3-Clause), `cryptography` (Apache-2.0 / BSD), `Pillow` (MIT-CMU), `psd-tools` and `attrs` (MIT), `lupa` (MIT), `pypdf` (BSD-3-Clause), `Markdown` (BSD-3-Clause), `markdown-it-py` / `mdit-py-plugins` / `mdurl` (MIT), `python-calamine` (MIT), `msgspec` (BSD-3-Clause), `zstandard` / `lz4` (BSD-3-Clause), `msgpack` (Apache-2.0), `cbor2` (MIT), `docutils` (Public Domain / BSD-2-Clause; its GPL-licensed Emacs helper files are not part of the package and not distributed), `Pygments` (BSD-2-Clause), `defusedxml` (PSF-2.0), `python-docx` / `python-pptx` / `openpyxl` (MIT), `xlrd` (BSD-3-Clause), `msoffcrypto-tool` (MIT), `olefile` (BSD-2-Clause), and, when installed, `fonttools` and `brotli` (MIT).
 - **Build & Packaging Toolchain**: `Nuitka` (Apache-2.0) and related build tools used to produce platform release packages.
 - **Bundled Icon Assets**: Bundled icon assets include `Lucide` icons licensed under the **ISC License**.
 

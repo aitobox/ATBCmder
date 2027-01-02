@@ -78,6 +78,7 @@ from .image_decoder import (
 from .image_prefetch import DecodeRequest, NeighborImageCache
 from .image_inspector_sidebar import ImageInspectorSidebar, PixelColorInfo
 from .panel_job import JobContext, PanelJobSlot
+from .psd_layers import PsdLayer
 from .raw_preview import RAW_EXTENSIONS
 from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
@@ -94,7 +95,7 @@ IMAGE_EXTENSIONS = frozenset(
     | {
         ".ico", ".icns", ".jfif", ".webp", ".svg", ".svgz", ".bmp", ".gif",
         ".png", ".jpg", ".jpeg", ".tif", ".tiff",
-        ".heic", ".heif", ".psd",
+        ".heic", ".heif", ".avif", ".psd", ".psb",
         ".cr2", ".nef", ".arw", ".dng", ".raf", ".orf", ".rw2",
     }
 )
@@ -932,6 +933,12 @@ class ImagePanel(BaseViewerPanel):
         self.btn_inspector.setCheckable(True)
         self.btn_inspector.toggled.connect(self.set_inspector_visible)
 
+        self.btn_layers = QPushButton("", self.toolbar)
+        self.btn_layers.clicked.connect(self.show_layers)
+        self.btn_layers.hide()
+        self._layers: list[PsdLayer] = []
+        self._missing_package = ""
+
         self.btn_exif = QPushButton("", self.toolbar)
         self.btn_exif.clicked.connect(self.show_exif)
 
@@ -941,7 +948,7 @@ class ImagePanel(BaseViewerPanel):
             self.btn_prev_page, self.lbl_page, self.btn_next_page,
             self.btn_anim_prev, self.btn_anim_play, self.btn_anim_next, self.lbl_anim_frame,
             self.btn_raw, self.btn_eyedropper, self.btn_compare, self.btn_print,
-            self.btn_inspector, self.btn_exif,
+            self.btn_inspector, self.btn_layers, self.btn_exif,
         ]
         for w in toolbar_widgets:
             if isinstance(w, QPushButton):
@@ -1042,7 +1049,7 @@ class ImagePanel(BaseViewerPanel):
                 (self.btn_inspector, "inspector"),
                 (self.btn_exif, "info"),
             ]
-            for labelled in (self.btn_1to1, self.btn_raw):
+            for labelled in (self.btn_1to1, self.btn_raw, self.btn_layers):
                 if labelled.styleSheet() != btn_style:
                     labelled.setStyleSheet(btn_style)
             for btn, icon_name in icon_map:
@@ -1150,6 +1157,9 @@ class ImagePanel(BaseViewerPanel):
         self._quick_shown = False
         self.btn_raw.setChecked(False)
         self.btn_raw.hide()
+        self.btn_layers.hide()
+        self._layers = []
+        self._missing_package = ""
 
         self.filepath = filepath
         self.metadata.clear()
@@ -1355,7 +1365,8 @@ class ImagePanel(BaseViewerPanel):
             self.view.clear_image()
             self.inspector.clear()
             self._set_multipage_controls_visible(False)
-            self.info_lbl.setText(tr("Could not load image file."))
+            self._missing_package = result.missing_package
+            self.info_lbl.setText(self._load_failure_text())
             return
 
         self._page_index = result.page_index
@@ -1376,6 +1387,8 @@ class ImagePanel(BaseViewerPanel):
         is_raw = os.path.splitext(self.filepath)[1].lower() in RAW_EXTENSIONS
         self.btn_raw.setVisible(is_raw and (self._raw_developed or result.is_embedded and can_develop_raw()))
         self.btn_raw.setChecked(self._raw_developed)
+        self._layers = result.layers
+        self.btn_layers.setVisible(bool(self._layers))
 
         self._show_in_inspector(result.image)
         self._update_page_controls()
@@ -1667,6 +1680,17 @@ class ImagePanel(BaseViewerPanel):
         if isinstance(state, tuple) and len(state) == 2:
             self.view.restore_zoom_choice(state)
 
+    def _load_failure_text(self) -> str:
+        if self._missing_package:
+            return safe_tr("This needs the optional Python package '%s'.", self._missing_package)
+        return tr("Could not load image file.")
+
+    def show_layers(self) -> None:
+        """Show the layer tree of a Photoshop file."""
+        from .layers_dialog import LayersDialog
+        if self._layers:
+            LayersDialog(self._layers, self).exec()
+
     def show_exif(self) -> None:
         if not self.metadata:
             return
@@ -1696,11 +1720,13 @@ class ImagePanel(BaseViewerPanel):
             (self.btn_compare, tr("Compare")),
             (self.btn_print, tr("Print")),
             (self.btn_inspector, tr("Toggle Inspector")),
+            (self.btn_layers, tr("Layers")),
             (self.btn_exif, tr("EXIF Metadata")),
         ]
         for btn, label in buttons:
             btn.setToolTip(label)
             btn.setAccessibleName(label)
+        self.btn_layers.setText(tr("Layers"))
 
         if self.comparison is not None:
             self.comparison.retranslate_ui()
@@ -1719,7 +1745,7 @@ class ImagePanel(BaseViewerPanel):
             elif self._error_kind == "too_large":
                 self.info_lbl.setText(f"{tr('Could not load image file.')} ({tr('Large File')})")
             else:
-                self.info_lbl.setText(tr("Could not load image file."))
+                self.info_lbl.setText(self._load_failure_text())
             return
 
         self._refresh_info_label()

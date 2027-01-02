@@ -55,6 +55,7 @@ _PANEL_MODULES: dict[PanelId, tuple[str, str]] = {
     PanelId.CALENDAR: ("people_panel", "CalendarPanel"),
     PanelId.CONTACT: ("people_panel", "ContactPanel"),
     PanelId.SUBTITLE: ("subtitle_panel", "SubtitlePanel"),
+    PanelId.EXECUTABLE: ("executable_panel", "ExecutablePanel"),
 }
 
 

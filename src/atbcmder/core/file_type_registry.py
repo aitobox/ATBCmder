@@ -46,6 +46,7 @@ class PanelId(str, Enum):
     CALENDAR = "calendar"
     CONTACT = "contact"
     SUBTITLE = "subtitle"
+    EXECUTABLE = "executable"
     TORRENT = "torrent"
     ARRAY = "array"
     MODEL_HEADER = "model_header"
@@ -94,8 +95,8 @@ class ContentSniff:
 class ViewerResolution:
     """Outcome of :func:`resolve_viewer_panel`.
 
-    ``viewable`` is False when the built-in viewer could only show raw hex
-    (installers, unknown binaries); callers such as Enter then prefer the
+    ``viewable`` is False for programs, and when the built-in viewer could only show
+    raw hex (installers, unknown binaries); callers such as Enter then prefer the
     system default application.
     """
 
@@ -119,7 +120,7 @@ VIDEO_EXTENSIONS: frozenset[str] = frozenset({
 })
 IMAGE_EXTENSIONS: frozenset[str] = frozenset({
     ".jpg", ".jpeg", ".jfif", ".png", ".gif", ".bmp", ".webp", ".tiff", ".tif",
-    ".svg", ".svgz", ".ico", ".icns", ".heic", ".heif", ".psd",
+    ".svg", ".svgz", ".ico", ".icns", ".heic", ".heif", ".avif", ".psd", ".psb",
     ".cr2", ".nef", ".arw", ".dng", ".raf", ".orf", ".rw2",
 })
 # Raster formats the F4 image editor can open and write back.
@@ -281,8 +282,8 @@ _EXECUTABLE_MAGICS: tuple[bytes, ...] = (
     b"\x7fELF",
     b"\xfe\xed\xfa\xce", b"\xfe\xed\xfa\xcf",  # Mach-O big-endian
     b"\xce\xfa\xed\xfe", b"\xcf\xfa\xed\xfe",  # Mach-O little-endian
-    b"\xca\xfe\xba\xbe",  # Mach-O universal binary (also Java class files)
     b"MZ\x90\x00",  # PE / DOS executable
+    b"\x00asm",  # WebAssembly
 )
 
 _ARCHIVE_MAGICS: tuple[bytes, ...] = (
@@ -306,7 +307,20 @@ _IMAGE_MAGICS: tuple[bytes, ...] = (
 
 _CELL_MARKER_RE = re.compile(rb"^#[ \t]*%%+(?:[ \t\r\n]|$)", re.MULTILINE)
 
-_HEIF_BRANDS: frozenset[bytes] = frozenset({b"heic", b"heix", b"hevc", b"heif", b"mif1", b"msf1", b"avif"})
+_HEIF_BRANDS: frozenset[bytes] = frozenset({b"heic", b"heix", b"hevc", b"heif", b"mif1", b"msf1", b"avif", b"avis"})
+
+
+def _is_executable(head: bytes) -> bool:
+    """Programs and libraries of any system."""
+    if head.startswith(_EXECUTABLE_MAGICS):
+        return True
+    if head[:4] in (b"\xca\xfe\xba\xbe", b"\xca\xfe\xba\xbf"):
+        # Universal Mach-O files hold a few programs; Java classes have a version from 43 here.
+        return 0 < int.from_bytes(head[4:8], "big") < 43
+    if head[:2] == b"MZ" and len(head) >= 64:  # other linkers, and UEFI
+        header = int.from_bytes(head[60:64], "little")
+        return head[header:header + 4] == b"PE\x00\x00"
+    return False
 
 
 def _is_mpeg_ts(head: bytes) -> bool:
@@ -359,7 +373,7 @@ def sniff_bytes(head: bytes) -> ContentSniff:
         return ContentSniff(ContentKind.IMAGE)
     if head.startswith(_ARCHIVE_MAGICS) or (head[:3] == b"BZh" and head[4:10] == b"1AY&SY"):
         return ContentSniff(ContentKind.ARCHIVE)
-    if head.startswith(_EXECUTABLE_MAGICS):
+    if _is_executable(head):
         return ContentSniff(ContentKind.EXECUTABLE)
     if head.startswith(b"#!"):
         return ContentSniff(ContentKind.TEXT, has_cells=_CELL_MARKER_RE.search(head) is not None)
@@ -437,6 +451,9 @@ def resolve_viewer_panel(filepath: str, *, sniff: bool = True) -> ViewerResoluti
     panel = EXTENSION_TO_PANEL.get(ext)
     if panel is not None:
         return ViewerResolution(panel, True, kind)
+    if kind is ContentKind.EXECUTABLE and ext not in TEXT_EXTENSIONS:
+        # F3 explains the file; Enter must go on treating it as a program.
+        return ViewerResolution(PanelId.EXECUTABLE, False, kind)
     if ext in KNOWN_BINARY_EXTENSIONS:
         return ViewerResolution(PanelId.TEXT, False, kind)
     if ext == ".py" and content is not None and content.has_cells:

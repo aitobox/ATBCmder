@@ -92,7 +92,7 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | Content Type | Extensions / Signatures | Embedded Preview Engine |
 | :--- | :--- | :--- |
 | **Source Code & Text** | `.py`, `.rs`, `.cpp`, `.c`, `.h`, `.js`, `.ts`, `.html`, `.css`, `.json`, `.xml`, `.yaml`, `.md`, plain text heuristics | `TextPanel` with Pygments syntax highlighting and line numbers. |
-| **Raster & Vector Images**| `.png`, `.jpg`, `.jpeg`, `.webp`, `.svg`, `.bmp`, `.gif`, `.ico`, `.tiff` | `ImagePanel` with smooth downsampling and aspect ratio preservation. |
+| **Raster & Vector Images**| `.png`, `.jpg`, `.jpeg`, `.webp`, `.svg`, `.bmp`, `.gif`, `.ico`, `.tiff`, `.avif`, `.heic`, `.psd`, `.psb` | `ImagePanel` with smooth downsampling and aspect ratio preservation. |
 | **PDF Documents** | `.pdf` | `PdfPanel` with native `PySide6.QtPdf` page rendering (Fit to Width). |
 | **Audio & Video Media** | `.mp3`, `.wav`, `.flac`, `.aac`, `.m4a`, `.ogg`, `.mp4`, `.mkv`, `.mov`, `.avi`, `.webm` | `MediaPanel` with muted audio preview and playback controls. |
 | **Tabular Data** | `.csv`, `.tsv`, `.xlsx`, `.xlsm`, `.xlsb`, `.xls`, `.ods` | `SpreadsheetPanel` with read-only table grid and column auto-sizing. |
@@ -110,6 +110,7 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | **Calendars & Contacts** | `.ics`, `.vcf` | `CalendarPanel` and `ContactPanel` with a list and a card. |
 | **Subtitles** | `.srt`, `.vtt`, `.ass`, `.ssa` | `SubtitlePanel` with times, speakers and text. |
 | **reStructuredText** | `.rst` | `MarkdownPanel` with outline, zoom and search. |
+| **Programs & Libraries** | ELF, Mach-O, PE (`.exe`, `.dll`) and WebAssembly files, recognized by content | `ExecutablePanel` with architecture, sections, libraries, imports and exports. |
 | **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.zst`, `.lz4`, `.7z`, `.rar`, `.deb`, `.rpm` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
 | **Comic Books** | `.cbz`, `.cbr`, `.cb7`, `.cbt` | `ComicPanel` with one or two pages and keyboard paging. |
 | **Email & Mailboxes** | `.eml`, `.emlx`, `.msg`, `.mbox` | `EmailPanel`, and `MailboxPanel` with a message list. |
@@ -195,7 +196,7 @@ Find, Find Next, zoom, copy, full screen, `N` / `P`, `1` / `2` / `3`, `F4` and `
 | Images | | ✓ | ✓ |
 | Fonts, comics | | ✓ | |
 | Maps, HTTP archives, calendars, contacts, subtitles | ✓ | | ✓ |
-| Databases, archives, model files | ✓ | | |
+| Databases, archives, model files, programs | ✓ | | |
 | Certificates | | | ✓ |
 | Audio and video, arrays, torrents | | | |
 
@@ -391,13 +392,15 @@ JSON, JSONL/NDJSON, YAML, TOML, XML and property lists open as a tree of keys an
 ATBCmder includes hardware-accelerated media players, graphics viewers, and typography inspectors built directly into the core.
 
 #### 3.3.1 Image Viewer (`ImagePanel`)
-Press `F3` on any supported image format (`.png`, `.jpg`, `.webp`, `.svg`, `.gif`, `.bmp`, `.ico`, `.tiff`):
+Press `F3` on any supported image format (`.png`, `.jpg`, `.webp`, `.svg`, `.gif`, `.bmp`, `.ico`, `.tiff`, `.avif`, `.heic`, `.psd`, `.psb`):
 
 ![Image Viewer](images/image_viewer_window.png)  
 *Figure 4.9: Integrated Image Viewer with interactive canvas zoom, rotation, and EXIF metadata extraction.*
 
 - **Interactive Canvas**: Smooth mouse wheel zooming anchored to cursor position (`SmoothPixmapTransform`), 1:1 pixel inspection, Fit to Window, and hand drag panning. From 800 % on, a grid separates the pixels.
-- **RAW Photos**: Files such as `.cr2`, `.nef`, `.arw`, `.dng`, `.raf`, `.orf`, and `.rw2` show the camera's own preview at once. Press **RAW** to develop the sensor data instead, where the system can do it.
+- **RAW Photos**: Files such as `.cr2`, `.nef`, `.arw`, `.dng`, `.raf`, `.orf`, and `.rw2` show the camera's own preview at once. Press **RAW** to develop the sensor data instead, where the system can do it or the optional Python package `rawpy` is installed.
+- **HEIC on Linux**: needs the optional Python package `pillow-heif`. The viewer names the package if it is missing. macOS needs no extra package.
+- **Photoshop Files**: `.psd` and `.psb` files show the flattened picture stored in them. Press **Layers** for the layer tree with visibility, opacity, blend mode and size.
 - **True Colors**: Embedded ICC profiles such as Adobe RGB, Display P3, and CMYK are converted for the screen.
 - **Compare**: Shows another picture of the folder beside the current one, or both under a slider (**Split**). Zooming and panning move both. Press `Esc` to leave.
 - **Print**: `Cmd+P` / `Ctrl+P` prints the picture, fitted to the page.
@@ -530,6 +533,13 @@ All of these viewers only read: nothing is downloaded, unpacked or executed. Pre
 #### 3.5.10 Subtitles (`SubtitlePanel`)
 
 - `.srt`, `.vtt`, `.ass` and `.ssa` files appear as a table with start, end, duration, speaker or style, and text. Type in the filter to find a line. **Show Formatting Tags** shows the text with its formatting codes.
+
+#### 3.5.11 Programs and Libraries (`ExecutablePanel`)
+
+- `F3` on a Linux, macOS or Windows program, a library (`.so`, `.dylib`, `.dll`) or a WebAssembly module shows its format, architecture, entry point and protections such as PIE, NX or ASLR. The type is recognized by content, so files without an extension work too.
+- The other tabs list sections, needed libraries, imports and exports. Type in the filter to find a symbol. macOS files for several processors have a list to choose the architecture.
+- Signer, identifier, entitlements and version details are shown where the file has them. The signature itself is **not verified**.
+- The file is only read, never started. Press `2` for the raw bytes. `Enter` works as before.
 
 ---
 

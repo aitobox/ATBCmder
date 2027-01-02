@@ -1,9 +1,11 @@
-"""Async image decoding helpers with macOS CoreGraphics (CGImageSource) fallback.
+"""Async image decoding helpers: Qt, then macOS CoreGraphics (CGImageSource), then Python libraries.
 
 Provides:
 - Pure ctypes wrapper around macOS CoreFoundation / ImageIO / CoreGraphics so
   HEIC, HEIF, Camera RAW (CR2/NEF/ARW/DNG/RAF/ORF/RW2), PSD, ICNS and multi-page
   TIFF images decode natively with guaranteed ``CFRelease``/``CG*Release`` cleanup.
+- HEIC/HEIF, large Photoshop documents and RAW data through optional libraries where the
+  system has no decoder.
 - Multi-frame animation vs. multi-page static image inspection.
 - ``QRunnable`` async decode worker guarded by generation + ``threading.Event``
   cancellation tokens.
@@ -13,6 +15,8 @@ from __future__ import annotations
 import ctypes
 import ctypes.util
 from dataclasses import dataclass, field
+import functools
+import importlib.util
 import logging
 import math
 import os
@@ -26,6 +30,7 @@ from PySide6.QtGui import QColorSpace, QImage, QImageIOHandler, QImageReader, QT
 
 from atbcmder.core.image_metadata import extract_image_metadata, has_exif_metadata
 
+from .psd_layers import PSD_EXTENSIONS, PsdLayer, read_psd_layers
 from .raw_preview import RAW_EXTENSIONS, EmbeddedJpeg, RawPreviews, find_raw_previews, open_jpeg, read_jpeg
 
 try:
@@ -40,10 +45,12 @@ logger = logging.getLogger(__name__)
 # Formats that Qt's built-in QImageReader frequently cannot decode on macOS
 # without CoreGraphics ImageIO assistance.
 CG_PREFERRED_EXTENSIONS: frozenset[str] = frozenset({
-    ".heic", ".heif",
+    ".heic", ".heif", ".avif",
     ".cr2", ".nef", ".arw", ".dng", ".raf", ".orf", ".rw2",
-    ".psd", ".icns",
+    ".psd", ".psb", ".icns",
 })
+#: Need the optional package ``pillow-heif`` where the system cannot decode them.
+HEIF_EXTENSIONS: frozenset[str] = frozenset({".heic", ".heif"})
 
 SVG_EXTENSIONS: frozenset[str] = frozenset({".svg", ".svgz"})
 MULTI_PAGE_EXTENSIONS: frozenset[str] = frozenset({".tif", ".tiff", ".ico", ".icns"})
@@ -379,9 +386,62 @@ def inspect_image_frames(filepath: str) -> tuple[bool, int]:
     return False, 1
 
 
+def _pillow_to_qimage(picture: Any) -> QImage:
+    """A copy of a Pillow image with its colour profile."""
+    rgba = picture.convert("RGBA")
+    image = QImage(rgba.tobytes("raw", "RGBA"), rgba.width, rgba.height, rgba.width * 4,
+                   QImage.Format.Format_RGBA8888).copy()
+    if picture.mode in {"RGB", "RGBA"} and (profile := picture.info.get("icc_profile")):
+        image.setColorSpace(QColorSpace.fromIccProfile(QByteArray(profile)))
+    return image
+
+
+@functools.lru_cache(maxsize=1)
+def _can_open_heif() -> bool:
+    """Teach Pillow to open HEIC files, if the optional package for it is installed."""
+    try:
+        import pillow_heif  # type: ignore[import-not-found]
+    except ImportError:
+        return False
+    pillow_heif.register_heif_opener()
+    return True
+
+
+def _decode_with_psd_tools(filepath: str) -> Optional[QImage]:
+    """The flattened picture that Photoshop stores with the layers."""
+    try:
+        from psd_tools import PSDImage  # type: ignore[import-not-found]
+        document = PSDImage.open(filepath)
+        if document.width * document.height > MAX_DECODE_PIXELS:
+            return None
+        picture = document.topil()
+        return _pillow_to_qimage(picture) if picture is not None else None
+    except Exception as exc:  # not installed, a damaged file, or a colour mode it does not know
+        logger.debug("psd-tools decode failed for %s: %s", filepath, exc)
+        return None
+
+
+def _develop_with_rawpy(filepath: str, exif_rotate: bool) -> Optional[QImage]:
+    """Develop RAW data with the optional package ``rawpy``."""
+    try:
+        import rawpy  # type: ignore[import-not-found]
+        options: dict[str, Any] = {} if exif_rotate else {"user_flip": 0}
+        with rawpy.imread(filepath) as raw:
+            if raw.sizes.width * raw.sizes.height > MAX_DECODE_PIXELS:
+                return None
+            pixels = raw.postprocess(use_camera_wb=True, output_bps=8, **options)
+    except Exception as exc:  # not installed, or LibRaw does not know the camera
+        logger.debug("rawpy decode failed for %s: %s", filepath, exc)
+        return None
+    height, width = pixels.shape[:2]
+    return QImage(pixels.tobytes(), width, height, width * 3, QImage.Format.Format_RGB888).copy()
+
+
 def _decode_with_pillow(filepath: str, page_index: int = 0) -> tuple[Optional[QImage], int]:
     """Fallback decoder via Pillow (useful for multi-page TIFF/ICO/PSD when Qt fails)."""
     if not HAS_PILLOW or PILImage is None:
+        return None, 0
+    if os.path.splitext(filepath)[1].lower() in HEIF_EXTENSIONS and not _can_open_heif():
         return None, 0
     try:
         with PILImage.open(filepath) as img:
@@ -390,11 +450,7 @@ def _decode_with_pillow(filepath: str, page_index: int = 0) -> tuple[Optional[QI
                 img.seek(page_index)
             if (img.width * img.height) > MAX_DECODE_PIXELS:
                 return None, n_frames
-            rgba = img.convert("RGBA")
-            raw = rgba.tobytes("raw", "RGBA")
-            qimg = QImage(raw, rgba.width, rgba.height, rgba.width * 4, QImage.Format.Format_RGBA8888).copy()
-            if img.mode in {"RGB", "RGBA"} and (profile := img.info.get("icc_profile")):
-                qimg.setColorSpace(QColorSpace.fromIccProfile(QByteArray(profile)))
+            qimg = _pillow_to_qimage(img)
             if qimg.isNull():
                 return None, n_frames
             return qimg, n_frames
@@ -416,6 +472,10 @@ class ImageDecodeResult:
     error: str = ""
     # Size of the whole image when ``image`` is a reduced preview, else None.
     full_size: Optional[QSize] = None
+    #: Layers of a Photoshop file.
+    layers: list[PsdLayer] = field(default_factory=list)
+    #: The optional package that could decode the file, if nothing else can.
+    missing_package: str = ""
 
     @property
     def is_embedded(self) -> bool:
@@ -448,7 +508,17 @@ def to_srgb(image: QImage) -> tuple[QImage, str]:
 
 def can_develop_raw() -> bool:
     """True if something on this system can decode RAW data itself."""
-    return _CG_LIBS.ensure_loaded()
+    return _CG_LIBS.ensure_loaded() or importlib.util.find_spec("rawpy") is not None
+
+
+def _read_layers(filepath: str, ext: str) -> list[PsdLayer]:
+    if ext not in PSD_EXTENSIONS:
+        return []
+    try:
+        return read_psd_layers(filepath)
+    except (OSError, ValueError) as exc:
+        logger.debug("Cannot read the layers of %s: %s", filepath, exc)
+        return []
 
 
 def _raw_previews(filepath: str) -> RawPreviews:
@@ -617,6 +687,11 @@ def decode_image_page(
     if cancel_check and cancel_check():
         return ImageDecodeResult(filepath=filepath, page_index=page_index, error="cancelled")
 
+    if image is None and ext in RAW_EXTENSIONS and (develop_raw or picture is None):
+        image = _develop_with_rawpy(filepath, exif_rotate)
+        if image is not None:
+            decoder = "rawpy"
+
     # 3. Pillow fallback (e.g. multi-page TIFF/ICO on environments where Qt/CG cannot seek)
     if image is None:
         pil_img, pil_count = _decode_with_pillow(filepath, page_index)
@@ -625,6 +700,10 @@ def decode_image_page(
         if pil_img is not None and not pil_img.isNull():
             image = pil_img
             decoder = "pillow"
+    if image is None and ext in PSD_EXTENSIONS:
+        image = _decode_with_psd_tools(filepath)
+        if image is not None:
+            decoder = "psd-tools"
 
     if cancel_check and cancel_check():
         return ImageDecodeResult(filepath=filepath, page_index=page_index, error="cancelled")
@@ -642,6 +721,7 @@ def decode_image_page(
             image=None,
             decoder="none",
             error="decode_failed",
+            missing_package="pillow-heif" if ext in HEIF_EXTENSIONS and not _can_open_heif() else "",
         )
 
     shown_size = full_size or image.size()
@@ -656,7 +736,7 @@ def decode_image_page(
         metadata["ICC Profile"] = profile
 
     # Apply EXIF orientation for non-Qt decoders when requested
-    if exif_rotate and decoder not in ("qt", EMBEDDED_DECODER):
+    if exif_rotate and decoder not in ("qt", "rawpy", EMBEDDED_DECODER):
         raw_orient = metadata.get("Orientation")
         try:
             orient_int = int(raw_orient) if raw_orient is not None else 1
@@ -674,6 +754,7 @@ def decode_image_page(
         decoder=decoder,
         error="",
         full_size=full_size,
+        layers=_read_layers(filepath, ext),
     )
 
 

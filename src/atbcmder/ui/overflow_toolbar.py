@@ -170,6 +170,17 @@ class OverflowController(QObject):
         self._pending_restore = self._pending_rebuild = True
         self._flush()
 
+    def set_widget_visible(self, widget: QWidget, visible: bool) -> None:
+        """Show or hide a widget of a button row for good, whether or not it is in the menu now.
+
+        Calling ``setVisible`` directly puts a widget from the menu back into a full row.
+        """
+        backend = self._backend
+        if isinstance(backend, RowBackend):
+            backend.hidden_widgets.discard(widget)
+        widget.setVisible(visible)
+        self._schedule(rebuild=True)
+
     def retranslate_ui(self) -> None:
         self.overflow_button.retranslate_ui()
         self._label_chevron_action()

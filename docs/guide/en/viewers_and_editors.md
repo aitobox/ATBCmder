@@ -214,6 +214,10 @@ Powered natively by `PySide6.QtPdf` and `QPdfView`, ATBCmder embeds an enterpris
 - **Document Sidebar**:
   - *Outline / Bookmarks Tree*: Click any chapter or section heading in the PDF table of contents (`QPdfBookmarkModel`) to jump directly to that section.
   - *Page Thumbnails Strip*: Visually scan layout and graphic elements via the vertical thumbnail list (`PdfThumbnailList`).
+  - *Search*: Lists every match with its page and the words around it. Click a line to go there.
+  - *Details*: Lists attachments, annotations, and form fields with their values. Click an annotation to go to its page, or select an attachment and press **Extract** to save it. This page needs the optional Python package `pypdf` (`pip install "atbcmder[pdf-search]"`).
+- **Books and Manga**: With **Dual View** on, **Cover Offset** shows the first page alone, as in a printed book. **Right to Left** swaps the two pages and the arrow keys. Both are remembered for each file.
+- **Text Selection**: Drag to select text, also across pages; double-click selects a word. `Cmd+C` / `Ctrl+C` copies.
 - **In-Document Search & Highlighting**: Press `Cmd+F` to search text across the document. Matches are highlighted on-screen with real-time occurrence indexing (`Match 3 of 28`). Jump between occurrences with `Enter` or `Shift+Enter`.
 - **Reading Themes**:
   - *Normal*: Standard document paper rendering.
@@ -348,7 +352,11 @@ Press `F3` on any supported image format (`.png`, `.jpg`, `.webp`, `.svg`, `.gif
 ![Image Viewer](images/image_viewer_window.png)  
 *Figure 4.9: Integrated Image Viewer with interactive canvas zoom, rotation, and EXIF metadata extraction.*
 
-- **Interactive Canvas**: Smooth mouse wheel zooming anchored to cursor position (`SmoothPixmapTransform`), 1:1 pixel inspection, Fit to Window, and hand drag panning.
+- **Interactive Canvas**: Smooth mouse wheel zooming anchored to cursor position (`SmoothPixmapTransform`), 1:1 pixel inspection, Fit to Window, and hand drag panning. From 800 % on, a grid separates the pixels.
+- **RAW Photos**: Files such as `.cr2`, `.nef`, `.arw`, `.dng`, `.raf`, `.orf`, and `.rw2` show the camera's own preview at once. Press **RAW** to develop the sensor data instead, where the system can do it.
+- **True Colors**: Embedded ICC profiles such as Adobe RGB, Display P3, and CMYK are converted for the screen.
+- **Compare**: Shows another picture of the folder beside the current one, or both under a slider (**Split**). Zooming and panning move both. Press `Esc` to leave.
+- **Print**: `Cmd+P` / `Ctrl+P` prints the picture, fitted to the page.
 - **EXIF Telemetry Inspector**: Clicking **EXIF Info** extracts camera metadata: make, model, lens focal length, exposure time, aperture, ISO, and GPS coordinates.
 - **Checkerboard Transparency Scene (`CheckerboardScene`)**: Transparent alpha channels in PNG, WebP, and SVG images are rendered over an industry-standard gray-and-white checkerboard grid.
 
@@ -377,6 +385,11 @@ For video files (`.mp4`, `.mkv`, `.mov`, `.avi`, `.webm`):
 - **Zero-Overhead Decoding**: Powered by `QtMultimedia` utilizing macOS VideoToolbox and Apple Silicon GPU acceleration.
 - **Auto-Fading OSD Controls**: Floating timeline scrubber, volume slider, and playback controls fade out during playback.
 - **Subtitle & Track Switching**: Switch between embedded audio streams and external subtitle files (`.srt`, `.vtt`).
+- **Chapters**: The chapters of MP4, MOV, M4A, MKV, and WebM files are marked on the timeline. The chapter button lists them with their times; click one to jump there.
+- **Timeline Preview**: Point at the timeline of a video to see a small picture of that moment.
+- **Lyrics**: If an `.lrc` file with the same name lies beside a song, or the song contains lyrics, they appear next to the cover. The current line is highlighted; click a line to jump to it.
+- **Waveform**: Songs show their loudness over time. Click or drag in it to seek. It is calculated after the music has started.
+- **Codec Line**: In a wide window, the controls show the codecs, the bit rate, and the active tracks. `HW` means that the graphics hardware decodes the video, `SW` that the processor does. Press `I` for all details.
 - **Fullscreen Mode**: Press **`F11`** or double-click to enter fullscreen; press `Esc` to return.
 
 #### 3.3.4 Font Typography Inspector (`FontPanel`)

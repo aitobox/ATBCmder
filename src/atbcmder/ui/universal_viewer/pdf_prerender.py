@@ -4,51 +4,18 @@ from __future__ import annotations
 from collections import OrderedDict, deque
 from typing import Iterable, Optional
 
-from PySide6.QtCore import QObject, QRect, QSize, Qt, QTimer
-from PySide6.QtGui import QGuiApplication, QImage, QPainter, QPaintEvent
+from PySide6.QtCore import QObject, QSize, Qt, QTimer
+from PySide6.QtGui import QImage, QPainter, QPaintEvent
 from PySide6.QtPdf import QPdfDocument, QPdfPageRenderer
 from PySide6.QtPdfWidgets import QPdfView
 from PySide6.QtWidgets import QWidget
+
+from .pdf_layout import page_rect
 
 #: Pixels kept for pages that are rendered ahead.
 PAGE_CACHE_BYTES = 96 * 1024 * 1024
 #: How long a cached page covers the view while Qt renders the same page itself.
 _COVER_MS = 600
-
-
-def page_rect(view: QPdfView, doc: QPdfDocument, page: int) -> QRect:
-    """Where *view* paints *page*, in viewport pixels (the layout QPdfView uses)."""
-    count = doc.pageCount()
-    if not 0 <= page < count:
-        return QRect()
-    margins, viewport = view.documentMargins(), view.viewport().size()
-    screen = QGuiApplication.primaryScreen()
-    resolution = screen.logicalDotsPerInch() / 72.0 if screen is not None else 1.0
-    mode = view.zoomMode()
-
-    def size_of(index: int) -> QSize:
-        points = doc.pagePointSize(index)
-        if mode == QPdfView.ZoomMode.Custom:
-            return (points * resolution * view.zoomFactor()).toSize()
-        size = (points * resolution).toSize()
-        if size.isEmpty():
-            return size
-        if mode == QPdfView.ZoomMode.FitToWidth:
-            return size * ((viewport.width() - margins.left() - margins.right()) / size.width())
-        bounds = QSize(viewport.width() - margins.left() - margins.right(), viewport.height() - view.pageSpacing())
-        return size.scaled(bounds, Qt.AspectRatioMode.KeepAspectRatio)
-
-    single = view.pageMode() == QPdfView.PageMode.SinglePage
-    sizes = [size_of(page)] if single else [size_of(index) for index in range(count)]
-    size = sizes[0] if single else sizes[page]
-    total_width = max(s.width() for s in sizes) + margins.left() + margins.right()
-    top = margins.top()
-    if not single:
-        top += sum(s.height() + view.pageSpacing() for s in sizes[:page])
-    left = (max(total_width, viewport.width()) - size.width()) // 2
-    return QRect(
-        left - view.horizontalScrollBar().value(), top - view.verticalScrollBar().value(),
-        size.width(), size.height())
 
 
 class PdfPagePrerenderer(QObject):

@@ -80,7 +80,7 @@ def read_video_info(path: str) -> VideoInfo:
 # ISO BMFF
 # ---------------------------------------------------------------------------
 
-def _boxes(fh: BinaryIO, start: int, end: int) -> Iterator[tuple[bytes, int, int]]:
+def iter_boxes(fh: BinaryIO, start: int, end: int) -> Iterator[tuple[bytes, int, int]]:
     """Yield ``(type, body start, body end)`` for the boxes in ``[start, end)``."""
     pos = start
     for _ in range(_MAX_BOXES):
@@ -126,7 +126,7 @@ def _read_tkhd(fh: BinaryIO, start: int) -> tuple[int, int]:
 def _read_sample_codec(fh: BinaryIO, start: int, end: int) -> str:
     """Name the codec of the first sample description below an ``mdia`` box."""
     for path in (b"minf", b"stbl", b"stsd"):
-        found = next(((body, stop) for kind, body, stop in _boxes(fh, start, end) if kind == path), None)
+        found = next(((body, stop) for kind, body, stop in iter_boxes(fh, start, end) if kind == path), None)
         if found is None:
             return ""
         start, end = found
@@ -139,11 +139,11 @@ def _read_track(fh: BinaryIO, start: int, end: int) -> tuple[int, int, str] | No
     width = height = 0
     is_video = False
     codec = ""
-    for kind, body, body_end in _boxes(fh, start, end):
+    for kind, body, body_end in iter_boxes(fh, start, end):
         if kind == b"tkhd":
             width, height = _read_tkhd(fh, body)
         elif kind == b"mdia":
-            for sub, sub_body, _sub_end in _boxes(fh, body, body_end):
+            for sub, sub_body, _sub_end in iter_boxes(fh, body, body_end):
                 if sub == b"hdlr":
                     fh.seek(sub_body + 8)
                     is_video = fh.read(4) == b"vide"
@@ -156,13 +156,13 @@ def _read_track(fh: BinaryIO, start: int, end: int) -> tuple[int, int, str] | No
 def parse_bmff(fh: BinaryIO) -> VideoInfo:
     """Parse MP4/MOV headers; media data is skipped by seeking."""
     file_end = fh.seek(0, os.SEEK_END)
-    for kind, body, end in _boxes(fh, 0, file_end):
+    for kind, body, end in iter_boxes(fh, 0, file_end):
         if kind != b"moov":
             continue
         width = height = 0
         duration = 0.0
         codec = ""
-        for sub, sub_body, sub_end in _boxes(fh, body, end):
+        for sub, sub_body, sub_end in iter_boxes(fh, body, end):
             if sub == b"mvhd":
                 duration = _read_mvhd(fh, sub_body)
             elif sub == b"trak" and not width:
@@ -188,7 +188,7 @@ _PIXEL_WIDTH = 0xB0
 _PIXEL_HEIGHT = 0xBA
 
 
-def _vint(data: bytes, pos: int, *, keep_marker: bool) -> tuple[int, int, bool]:
+def read_vint(data: bytes, pos: int, *, keep_marker: bool) -> tuple[int, int, bool]:
     """Decode a VINT; return ``(value, next position, all value bits set)``."""
     first = data[pos]
     length = 9 - first.bit_length()
@@ -200,13 +200,13 @@ def _vint(data: bytes, pos: int, *, keep_marker: bool) -> tuple[int, int, bool]:
     return (raw if keep_marker else value), pos + length, value == mask
 
 
-def _elements(data: bytes, start: int, end: int) -> Iterator[tuple[int, int, int]]:
+def iter_elements(data: bytes, start: int, end: int) -> Iterator[tuple[int, int, int]]:
     """Yield ``(id, body start, body end)``, clipped to the bytes that were read."""
     pos = start
     while pos < end:
         try:
-            element_id, pos, _ = _vint(data, pos, keep_marker=True)
-            size, pos, unknown = _vint(data, pos, keep_marker=False)
+            element_id, pos, _ = read_vint(data, pos, keep_marker=True)
+            size, pos, unknown = read_vint(data, pos, keep_marker=False)
         except (ValueError, IndexError):
             return  # the read cap cut the element header off
         body_end = end if unknown else min(pos + size, end)
@@ -214,7 +214,7 @@ def _elements(data: bytes, start: int, end: int) -> Iterator[tuple[int, int, int
         pos = end if unknown else pos + size
 
 
-def _uint(data: bytes, start: int, end: int) -> int:
+def read_uint(data: bytes, start: int, end: int) -> int:
     return int.from_bytes(data[start:end], "big")
 
 
@@ -227,17 +227,17 @@ def _float(data: bytes, start: int, end: int) -> float:
 def _read_track_entry(data: bytes, start: int, end: int) -> tuple[int, int, str]:
     track_type = width = height = 0
     codec = ""
-    for element, body, body_end in _elements(data, start, end):
+    for element, body, body_end in iter_elements(data, start, end):
         if element == _TRACK_TYPE:
-            track_type = _uint(data, body, body_end)
+            track_type = read_uint(data, body, body_end)
         elif element == _CODEC_ID:
             codec = _codec_name(data[body:body_end])
         elif element == _VIDEO:
-            for sub, sub_body, sub_end in _elements(data, body, body_end):
+            for sub, sub_body, sub_end in iter_elements(data, body, body_end):
                 if sub == _PIXEL_WIDTH:
-                    width = _uint(data, sub_body, sub_end)
+                    width = read_uint(data, sub_body, sub_end)
                 elif sub == _PIXEL_HEIGHT:
-                    height = _uint(data, sub_body, sub_end)
+                    height = read_uint(data, sub_body, sub_end)
     return (width, height, codec) if track_type == 1 else (0, 0, "")
 
 
@@ -247,18 +247,18 @@ def parse_ebml(data: bytes) -> VideoInfo:
     codec = ""
     ticks = 0.0
     scale = 1_000_000  # nanoseconds per tick
-    for top, seg_start, seg_end in _elements(data, 0, len(data)):
+    for top, seg_start, seg_end in iter_elements(data, 0, len(data)):
         if top != _SEGMENT:
             continue
-        for element, body, body_end in _elements(data, seg_start, seg_end):
+        for element, body, body_end in iter_elements(data, seg_start, seg_end):
             if element == _INFO:
-                for sub, sub_body, sub_end in _elements(data, body, body_end):
+                for sub, sub_body, sub_end in iter_elements(data, body, body_end):
                     if sub == _TIMECODE_SCALE:
-                        scale = _uint(data, sub_body, sub_end) or scale
+                        scale = read_uint(data, sub_body, sub_end) or scale
                     elif sub == _DURATION:
                         ticks = _float(data, sub_body, sub_end)
             elif element == _TRACKS:
-                for sub, sub_body, sub_end in _elements(data, body, body_end):
+                for sub, sub_body, sub_end in iter_elements(data, body, body_end):
                     if sub == _TRACK_ENTRY and not width:
                         width, height, codec = _read_track_entry(data, sub_body, sub_end)
         break

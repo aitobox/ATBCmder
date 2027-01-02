@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import Any
+from typing import Any, BinaryIO
 
 try:
     from PIL import ExifTags, Image
@@ -167,9 +167,11 @@ def extract_image_metadata(
     *,
     width: int | None = None,
     height: int | None = None,
+    source: BinaryIO | None = None,
 ) -> dict[str, Any]:
     """Extract basic file/image properties plus IFD0, Exif sub-IFD, and GPS metadata.
 
+    *source* is a picture to read instead of the file, such as one embedded in it.
     Always returns a dictionary (never raises on missing/corrupt files).
     """
     metadata: dict[str, Any] = {}
@@ -185,7 +187,7 @@ def extract_image_metadata(
         return metadata
 
     try:
-        with Image.open(filepath) as img:
+        with Image.open(source or filepath) as img:
             if img.format:
                 metadata["Format"] = img.format
             if img.mode:

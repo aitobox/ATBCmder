@@ -418,6 +418,8 @@ class UniversalViewerDialog(QMainWindow):
         panel.request_prev_file.connect(self.navigate_prev_file)
         panel.request_next_file.connect(self.navigate_next_file)
         panel.chrome_visibility_requested.connect(self._on_chrome_visibility_requested)
+        if hasattr(panel, "compare_candidates"):
+            panel.compare_candidates = lambda: self.navigator.file_list
         browse_sig = getattr(panel, "browse_archive_requested", None)
         if browse_sig is not None:
             browse_sig.connect(self._on_browse_archive_requested)

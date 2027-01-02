@@ -16,14 +16,17 @@ from dataclasses import dataclass, field
 import logging
 import math
 import os
+import struct
 import sys
 import threading
 from typing import Any, Callable, Optional
 
-from PySide6.QtCore import QObject, QRunnable, QSize, Signal
-from PySide6.QtGui import QImage, QImageIOHandler, QImageReader, QTransform
+from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QObject, QRect, QRunnable, QSize, Signal
+from PySide6.QtGui import QColorSpace, QImage, QImageIOHandler, QImageReader, QTransform
 
-from atbcmder.core.image_metadata import extract_image_metadata
+from atbcmder.core.image_metadata import extract_image_metadata, has_exif_metadata
+
+from .raw_preview import RAW_EXTENSIONS, EmbeddedJpeg, RawPreviews, find_raw_previews, open_jpeg, read_jpeg
 
 try:
     from PIL import Image as PILImage
@@ -48,6 +51,8 @@ MULTI_PAGE_EXTENSIONS: frozenset[str] = frozenset({".tif", ".tiff", ".ico", ".ic
 # Files larger than this threshold (or CG_PREFERRED_EXTENSIONS) decode off the GUI thread.
 ASYNC_DECODE_THRESHOLD: int = 64 * 1024  # 64 KiB
 MAX_DECODE_PIXELS: int = 178_956_970  # Pillow decompression-bomb safety cap
+#: Embedded pictures up to this size are shown before anything else of a RAW file.
+QUICK_RAW_PIXELS: int = 1_500_000
 PREVIEW_MIN_PIXELS: int = 8_000_000  # Smaller images (< 32 MB decoded) always decode in full
 
 # CoreGraphics bitmap info flags:
@@ -128,6 +133,8 @@ class _CoreGraphicsLibs:
 
             cg.CGColorSpaceCreateDeviceRGB.argtypes = []
             cg.CGColorSpaceCreateDeviceRGB.restype = ctypes.c_void_p
+            cg.CGColorSpaceCreateWithName.argtypes = [ctypes.c_void_p]
+            cg.CGColorSpaceCreateWithName.restype = ctypes.c_void_p
             cg.CGColorSpaceRelease.argtypes = [ctypes.c_void_p]
             cg.CGColorSpaceRelease.restype = None
 
@@ -149,6 +156,14 @@ class _CoreGraphicsLibs:
             logger.debug("CoreGraphics/ImageIO unavailable: %s", exc)
             self.available = False
         return self.available
+
+
+    def target_color_space(self) -> Any:
+        """The sRGB colour space, into which CoreGraphics converts an image's own colours."""
+        try:
+            return self.cg.CGColorSpaceCreateWithName(ctypes.c_void_p.in_dll(self.cg, "kCGColorSpaceSRGB"))
+        except (AttributeError, ValueError):
+            return None
 
 
 _CG_LIBS = _CoreGraphicsLibs()
@@ -248,7 +263,8 @@ def decode_with_coregraphics(
         if width <= 0 or height <= 0 or (width * height) > MAX_DECODE_PIXELS:
             return None, count
 
-        color_space = bridge.cg.CGColorSpaceCreateDeviceRGB()
+        named = getattr(bridge, "target_color_space", None)
+        color_space = (named() if named else None) or bridge.cg.CGColorSpaceCreateDeviceRGB()
         if not color_space:
             return None, count
 
@@ -377,6 +393,8 @@ def _decode_with_pillow(filepath: str, page_index: int = 0) -> tuple[Optional[QI
             rgba = img.convert("RGBA")
             raw = rgba.tobytes("raw", "RGBA")
             qimg = QImage(raw, rgba.width, rgba.height, rgba.width * 4, QImage.Format.Format_RGBA8888).copy()
+            if img.mode in {"RGB", "RGBA"} and (profile := img.info.get("icc_profile")):
+                qimg.setColorSpace(QColorSpace.fromIccProfile(QByteArray(profile)))
             if qimg.isNull():
                 return None, n_frames
             return qimg, n_frames
@@ -398,6 +416,104 @@ class ImageDecodeResult:
     error: str = ""
     # Size of the whole image when ``image`` is a reduced preview, else None.
     full_size: Optional[QSize] = None
+
+    @property
+    def is_embedded(self) -> bool:
+        """True if this is the picture a camera stored in a RAW file, not the RAW data."""
+        return self.decoder == EMBEDDED_DECODER
+
+
+#: ``decoder`` of pictures taken out of RAW files.
+EMBEDDED_DECODER = "embedded"
+
+
+def to_srgb(image: QImage) -> tuple[QImage, str]:
+    """Convert *image* from the colour profile in its file to sRGB; also return the profile's name.
+
+    Images without a profile, and those whose profile Qt cannot use, stay as they are.
+    """
+    space = image.colorSpace()
+    srgb = QColorSpace(QColorSpace.NamedColorSpace.SRgb)
+    if not space.isValid() or space == srgb:
+        return image, ""
+    if image.format() == getattr(QImage.Format, "Format_CMYK8888", None):  # since Qt 6.8
+        converted = image.convertedToColorSpace(srgb, QImage.Format.Format_RGB32)
+    else:
+        converted = image.convertedToColorSpace(srgb)
+    if converted.isNull():
+        logger.debug("Cannot convert from colour profile %s", space.description())
+        return image, ""
+    return converted, space.description()
+
+
+def can_develop_raw() -> bool:
+    """True if something on this system can decode RAW data itself."""
+    return _CG_LIBS.ensure_loaded()
+
+
+def _raw_previews(filepath: str) -> RawPreviews:
+    try:
+        return find_raw_previews(filepath)
+    except (OSError, struct.error) as exc:
+        logger.debug("No embedded picture in %s: %s", filepath, exc)
+        return RawPreviews()
+
+
+def _read_embedded(
+    filepath: str, previews: RawPreviews, picture: EmbeddedJpeg, exif_rotate: bool, bounds: Optional[QSize],
+) -> tuple[Optional[QImage], QSize]:
+    """Decode an embedded picture; also return its upright full size."""
+    buffer = QBuffer()
+    buffer.setData(QByteArray(read_jpeg(filepath, picture)))
+    buffer.open(QIODevice.OpenModeFlag.ReadOnly)
+    reader = QImageReader(buffer, b"jpeg")
+    own = previews.orientation is None
+    reader.setAutoTransform(exif_rotate and own)
+    full = QSize(picture.width, picture.height)
+    turned = own and bool(reader.transformation() & QImageIOHandler.Transformation.TransformationRotate90)
+    if not own:
+        turned = (previews.orientation or 1) >= 5
+    if bounds is not None and (reduced := preview_size(full, bounds)) is not None:
+        reader.setScaledSize(reduced)
+    image = reader.read()
+    if image.isNull():
+        return None, full
+    if exif_rotate and not own:
+        image = _apply_exif_orientation(image, previews.orientation or 1)
+    return image, full.transposed() if exif_rotate and turned else full
+
+
+def _crop_to_shape(image: QImage, shape: QSize) -> QImage:
+    """Cut off the black bars that cameras add to thumbnails of another shape."""
+    width, height = image.width(), image.height()
+    wanted = shape.width() / shape.height()
+    if abs(width / height / wanted - 1) < 0.02:
+        return image
+    if width / height > wanted:
+        width = max(1, round(height * wanted))
+    else:
+        height = max(1, round(width / wanted))
+    return image.copy(QRect((image.width() - width) // 2, (image.height() - height) // 2, width, height))
+
+
+def quick_raw_preview(filepath: str, *, exif_rotate: bool = True) -> Optional[ImageDecodeResult]:
+    """A small picture from a RAW file within milliseconds, or None if there is none.
+
+    ``full_size`` is that of the picture which :func:`decode_image_page` shows.
+    """
+    previews = _raw_previews(filepath)
+    best, quick = previews.best, previews.quick(QUICK_RAW_PIXELS)
+    if best is None or quick is None:
+        return None
+    image, size = _read_embedded(filepath, previews, quick, exif_rotate, None)
+    if image is None:
+        return None
+    if quick is not best:
+        size = QSize(best.width, best.height)
+        if (image.width() > image.height()) != (size.width() > size.height()):
+            size.transpose()
+        image = _crop_to_shape(image, size)
+    return ImageDecodeResult(filepath, image=to_srgb(image)[0], decoder=EMBEDDED_DECODER, full_size=size)
 
 
 def preview_size(full: QSize, bounds: QSize) -> Optional[QSize]:
@@ -435,8 +551,12 @@ def decode_image_page(
     exif_rotate: bool = True,
     cancel_check: Callable[[], bool] | None = None,
     preview_bounds: Optional[QSize] = None,
+    develop_raw: bool = False,
 ) -> ImageDecodeResult:
     """Decode *filepath* at *page_index* using QImageReader → CoreGraphics → Pillow.
+
+    Of a RAW file this is the largest picture the camera stored in it. *develop_raw* asks
+    for the RAW data instead, which takes much longer.
 
     With *preview_bounds* (physical pixels), a large single-page image that Qt can read
     is decoded only as big as needed to fill those bounds; ``full_size`` is then set.
@@ -449,6 +569,15 @@ def decode_image_page(
     page_count = 1
     decoder = "none"
     full_size: Optional[QSize] = None
+    picture: Optional[EmbeddedJpeg] = None
+
+    if ext in RAW_EXTENSIONS and not develop_raw:
+        previews = _raw_previews(filepath)
+        if (picture := previews.best) is not None:
+            image, upright = _read_embedded(filepath, previews, picture, exif_rotate, preview_bounds)
+            if image is not None:
+                decoder = EMBEDDED_DECODER
+                full_size = upright if upright != image.size() else None
 
     # 1. Primary Qt decoder (unless format is known to require CoreGraphics)
     if ext not in CG_PREFERRED_EXTENSIONS:
@@ -517,9 +646,17 @@ def decode_image_page(
 
     shown_size = full_size or image.size()
     metadata = extract_image_metadata(filepath, width=shown_size.width(), height=shown_size.height())
+    if decoder == EMBEDDED_DECODER and picture is not None:
+        if not has_exif_metadata(metadata):  # not a TIFF file; the picture has a copy of the data
+            metadata = extract_image_metadata(filepath, source=open_jpeg(filepath, picture))
+        metadata["Format"] = ext[1:].upper()
+        metadata["Size"] = f"{shown_size.width()} x {shown_size.height()}"
+    image, profile = to_srgb(image)
+    if profile:
+        metadata["ICC Profile"] = profile
 
     # Apply EXIF orientation for non-Qt decoders when requested
-    if exif_rotate and decoder != "qt":
+    if exif_rotate and decoder not in ("qt", EMBEDDED_DECODER):
         raw_orient = metadata.get("Orientation")
         try:
             orient_int = int(raw_orient) if raw_orient is not None else 1
@@ -558,9 +695,11 @@ class ImageDecodeRunnable(QRunnable):
         page_index: int = 0,
         exif_rotate: bool = True,
         preview_bounds: Optional[QSize] = None,
+        develop_raw: bool = False,
     ) -> None:
         super().__init__()
         self.setAutoDelete(True)
+        self._develop_raw = develop_raw
         self.signals = ImageDecodeSignals()
         self._filepath = filepath
         self._generation = generation
@@ -578,6 +717,7 @@ class ImageDecodeRunnable(QRunnable):
             exif_rotate=self._exif_rotate,
             cancel_check=self._cancel.is_set,
             preview_bounds=self._preview_bounds,
+            develop_raw=self._develop_raw,
         )
         if self._cancel.is_set():
             return

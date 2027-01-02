@@ -3,12 +3,25 @@ from __future__ import annotations
 
 import gzip
 import logging
+import math
 import os
 import stat
 import threading
-from typing import Any, Dict, Optional
+from typing import Any, Callable, Dict, Optional
 
-from PySide6.QtCore import QByteArray, QEvent, QPointF, QRectF, QSize, Qt, QThreadPool, QTimer, Signal
+from PySide6.QtCore import (
+    QByteArray,
+    QEvent,
+    QLineF,
+    QPointF,
+    QRect,
+    QRectF,
+    QSize,
+    Qt,
+    QThreadPool,
+    QTimer,
+    Signal,
+)
 from PySide6.QtGui import (
     QBrush,
     QColor,
@@ -16,9 +29,11 @@ from PySide6.QtGui import (
     QIcon,
     QImage,
     QKeyEvent,
+    QKeySequence,
     QMouseEvent,
     QMovie,
     QPainter,
+    QPen,
     QPixmap,
     QResizeEvent,
     QTransform,
@@ -29,6 +44,7 @@ from PySide6.QtSvgWidgets import QGraphicsSvgItem
 from PySide6.QtWidgets import (
     QApplication,
     QDialog,
+    QFileDialog,
     QFrame,
     QGraphicsPixmapItem,
     QGraphicsScene,
@@ -45,17 +61,24 @@ from PySide6.QtWidgets import (
 
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .file_navigator import ViewerFileNavigator
+from .image_compare import ImageComparison, reduced_copies
 from .image_decoder import (
     ASYNC_DECODE_THRESHOLD,
     CG_PREFERRED_EXTENSIONS,
+    EMBEDDED_DECODER,
     SVG_EXTENSIONS,
     ImageDecodeResult,
     ImageDecodeRunnable,
+    can_develop_raw,
     decode_image_page,
     inspect_image_frames,
+    quick_raw_preview,
 )
 from .image_prefetch import DecodeRequest, NeighborImageCache
 from .image_inspector_sidebar import ImageInspectorSidebar, PixelColorInfo
+from .panel_job import JobContext, PanelJobSlot
+from .raw_preview import RAW_EXTENSIONS
 from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.image_metadata import extract_image_metadata, has_exif_metadata
@@ -124,6 +147,11 @@ _IMAGE_TOOLBAR_SVGS: dict[str, str] = {
         '<path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/>'
         '<path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>'
     ),
+    "compare": '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" x2="12" y1="2" y2="22"/>',
+    "print": (
+        '<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>'
+        '<rect x="6" y="14" width="12" height="7"/>'
+    ),
     "prev": '<polyline points="15 18 9 12 15 6"/>',
     "next": '<polyline points="9 18 15 12 9 6"/>',
     "step_back": '<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/>',
@@ -178,6 +206,8 @@ class InteractiveImageView(QGraphicsView):
     pixel_picked = Signal(object)   # PixelColorInfo
     pointer_moved = Signal()
     full_resolution_needed = Signal()  # the preview is too coarse for the current zoom
+    #: From this zoom on, pixels are shown as squares with lines between them.
+    PIXEL_GRID_ZOOM: float = 8.0
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -279,6 +309,7 @@ class InteractiveImageView(QGraphicsView):
         t.scale(-clamped if self._flip_h else clamped, -clamped if self._flip_v else clamped)
         self.setTransform(t)
         self._zoom_factor = clamped
+        self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, not self.shows_pixel_grid())
         self.zoom_changed.emit(clamped)
         self._check_preview_resolution()
         return clamped
@@ -290,6 +321,41 @@ class InteractiveImageView(QGraphicsView):
         physical_scale = self._zoom_factor * max(1.0, float(self.devicePixelRatioF()))
         if physical_scale > self._preview_ratio * 1.01:  # 1%: rounding of the preview size
             self.full_resolution_needed.emit()
+
+    def shows_pixel_grid(self) -> bool:
+        """True if single pixels are large enough to draw lines around them."""
+        return (self._zoom_factor >= self.PIXEL_GRID_ZOOM and self._pixmap_item is not None
+                and self._preview_ratio is None)
+
+    def drawForeground(self, painter: QPainter, rect: QRectF | QRect) -> None:
+        super().drawForeground(painter, rect)
+        if not self.shows_pixel_grid():
+            return
+        area = QRectF(rect).intersected(self.scene_obj.sceneRect())
+        if area.isEmpty():
+            return
+        left, right = math.floor(area.left()), math.ceil(area.right())
+        top, bottom = math.floor(area.top()), math.ceil(area.bottom())
+        lines = [QLineF(x, top, x, bottom) for x in range(left, right + 1)]
+        lines += [QLineF(left, y, right, y) for y in range(top, bottom + 1)]
+        painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+        for offset, tone in ((0.0, QColor(0, 0, 0, 60)), (1.0 / self._zoom_factor, QColor(255, 255, 255, 60))):
+            pen = QPen(tone)  # a dark and a light line, so that one of them shows on any colour
+            pen.setCosmetic(True)
+            painter.setPen(pen)
+            painter.drawLines([line.translated(offset, offset) for line in lines])
+        painter.restore()
+
+    def view_rotation(self) -> QTransform:
+        """Rotation and flips the user chose, without the zoom."""
+        turned = QTransform()
+        turned.rotate(self._rotation_angle)
+        turned.scale(-1 if self._flip_h else 1, -1 if self._flip_v else 1)
+        return turned
+
+    def vector_renderer(self) -> Optional[QSvgRenderer]:
+        return self._svg_renderer
 
     def is_preview(self) -> bool:
         """Return True while a reduced preview stands in for the full image."""
@@ -419,6 +485,7 @@ class InteractiveImageView(QGraphicsView):
         self._pixmap_item.setPixmap(QPixmap.fromImage(image))
         self._pixmap_item.setTransform(QTransform())
         self._source_image = image
+        self._apply_transform(self._zoom_factor)
 
     def update_animation_pixmap(self, pixmap: QPixmap) -> None:
         """Swap the current frame pixmap of an animated image without disturbing zoom/rotation."""
@@ -783,6 +850,13 @@ class ImagePanel(BaseViewerPanel):
         self.view.pointer_moved.connect(self.on_user_active)
         self.view.full_resolution_needed.connect(self._load_full_resolution)
         content_row.addWidget(self.view, 1)
+        self.comparison: Optional[ImageComparison] = None  # created when it is first needed
+        self._content_row = content_row
+        #: Returns the files to choose a second picture from; by default those in the folder.
+        self.compare_candidates: Optional[Callable[[], list[str]]] = None
+        self._compare_jobs = [PanelJobSlot(self), PanelJobSlot(self)]
+        self._raw_developed = False
+        self._quick_shown = False  # a small picture stands in until the worker is done
 
         self.inspector = ImageInspectorSidebar(self)
         self.inspector.eyedropper_toggled.connect(self.set_eyedropper_mode)
@@ -844,6 +918,16 @@ class ImagePanel(BaseViewerPanel):
         self.btn_eyedropper.setCheckable(True)
         self.btn_eyedropper.toggled.connect(self.set_eyedropper_mode)
 
+        self.btn_raw = QPushButton("RAW", self.toolbar)  # shown for RAW files that can be developed
+        self.btn_raw.setCheckable(True)
+        self.btn_raw.clicked.connect(self._develop_raw)
+        self.btn_raw.hide()
+
+        self.btn_compare = QPushButton("", self.toolbar)
+        self.btn_compare.clicked.connect(lambda: self.start_comparison())
+        self.btn_print = QPushButton("", self.toolbar)
+        self.btn_print.clicked.connect(self.print_image)
+
         self.btn_inspector = QPushButton("", self.toolbar)
         self.btn_inspector.setCheckable(True)
         self.btn_inspector.toggled.connect(self.set_inspector_visible)
@@ -856,12 +940,13 @@ class ImagePanel(BaseViewerPanel):
             self.btn_rot_l, self.btn_rot_r, self.btn_flip_h, self.btn_play,
             self.btn_prev_page, self.lbl_page, self.btn_next_page,
             self.btn_anim_prev, self.btn_anim_play, self.btn_anim_next, self.lbl_anim_frame,
-            self.btn_eyedropper, self.btn_inspector, self.btn_exif,
+            self.btn_raw, self.btn_eyedropper, self.btn_compare, self.btn_print,
+            self.btn_inspector, self.btn_exif,
         ]
         for w in toolbar_widgets:
             if isinstance(w, QPushButton):
                 w.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-                if w is not self.btn_1to1:
+                if not w.text():
                     w.setIconSize(QSize(16, 16))
             t_layout.addWidget(w)
 
@@ -952,11 +1037,14 @@ class ImagePanel(BaseViewerPanel):
                 (self.btn_anim_play, anim_key),
                 (self.btn_anim_next, "step_forward"),
                 (self.btn_eyedropper, "eyedropper"),
+                (self.btn_compare, "compare"),
+                (self.btn_print, "print"),
                 (self.btn_inspector, "inspector"),
                 (self.btn_exif, "info"),
             ]
-            if self.btn_1to1.styleSheet() != btn_style:
-                self.btn_1to1.setStyleSheet(btn_style)
+            for labelled in (self.btn_1to1, self.btn_raw):
+                if labelled.styleSheet() != btn_style:
+                    labelled.setStyleSheet(btn_style)
             for btn, icon_name in icon_map:
                 if btn.styleSheet() != btn_style:
                     btn.setStyleSheet(btn_style)
@@ -1057,6 +1145,11 @@ class ImagePanel(BaseViewerPanel):
         self._neighbors.cancel()
         self._load_request = None
         self._stop_movie()
+        self.stop_comparison()
+        self._raw_developed = False
+        self._quick_shown = False
+        self.btn_raw.setChecked(False)
+        self.btn_raw.hide()
 
         self.filepath = filepath
         self.metadata.clear()
@@ -1113,6 +1206,10 @@ class ImagePanel(BaseViewerPanel):
             self._apply_decode_result(cached)
             return
 
+        if ext in RAW_EXTENSIONS and self._show_quick_raw(filepath):
+            self._load_static_page(0, file_size=st.st_size)
+            return
+
         # 2. Multi-frame animations (only trigger QMovie when frame/image count > 1)
         is_animated, frame_count = inspect_image_frames(filepath)
         if is_animated:
@@ -1132,6 +1229,27 @@ class ImagePanel(BaseViewerPanel):
 
         self._page_count = max(1, frame_count)
         self._load_static_page(0, file_size=st.st_size)
+
+    def _show_quick_raw(self, filepath: str) -> bool:
+        """Show a small picture from a RAW file at once; a better one follows from a worker."""
+        request = self._load_request
+        quick = quick_raw_preview(filepath, exif_rotate=request.exif_rotate if request else True)
+        if quick is None or quick.image is None:
+            return False
+        self.view.set_pixmap(
+            QPixmap.fromImage(quick.image), source_image=quick.image, full_size=quick.full_size)
+        self._is_loaded = True
+        self._decoder_used = quick.decoder
+        self._quick_shown = True
+        self._page_count = 1
+        return True
+
+    def _develop_raw(self, develop: bool) -> None:
+        """Switch between the camera's own picture and the decoded RAW data."""
+        self._cancel_pending_decode()
+        self._raw_developed = develop
+        self._quick_shown = True
+        self._load_static_page(0)
 
     def _preview_bounds(self) -> Optional[QSize]:
         """Return the screen size in physical pixels if a preview will do, else None."""
@@ -1172,6 +1290,7 @@ class ImagePanel(BaseViewerPanel):
         cancel_ev = threading.Event()
         self._decode_cancel = cancel_ev
         self._is_decoding_async = True
+        self._full_requested = self.view.has_image()  # do not start another one for a coarse picture
         self.info_lbl.setText(tr("Loading image..."))
 
         task = ImageDecodeRunnable(
@@ -1181,6 +1300,7 @@ class ImagePanel(BaseViewerPanel):
             page_index=page_index,
             exif_rotate=exif_rotate,
             preview_bounds=self._preview_bounds(),
+            develop_raw=self._raw_developed,
         )
         task.signals.finished.connect(self._on_async_decode_finished)
         QThreadPool.globalInstance().start(task)
@@ -1200,6 +1320,7 @@ class ImagePanel(BaseViewerPanel):
             self._decode_cancel,
             page_index=self._page_index,
             exif_rotate=bool(Config().get("viewer", "image_exif_rotate", default=True)),
+            develop_raw=self._raw_developed,
         )
         task.signals.finished.connect(self._on_full_resolution_ready)
         QThreadPool.globalInstance().start(task)
@@ -1221,6 +1342,7 @@ class ImagePanel(BaseViewerPanel):
         if generation != self._decode_generation or not isinstance(result, ImageDecodeResult):
             return
         self._is_decoding_async = False
+        self._full_requested = False
         self._decode_cancel = None
         if result.filepath != self.filepath or result.error == "cancelled":
             return
@@ -1238,15 +1360,22 @@ class ImagePanel(BaseViewerPanel):
 
         self._page_index = result.page_index
         self._page_count = max(1, result.page_count)
+        self._raw_developed = self._raw_developed and not result.is_embedded
         self._decoder_used = result.decoder
         self.metadata = dict(result.metadata)
 
-        if result.page_index == 0 and self._load_request is not None:
+        if result.page_index == 0 and self._load_request is not None and not self._raw_developed:
             self._neighbors.put(self._load_request, result, self._load_stamp)
 
         pixmap = QPixmap.fromImage(result.image)
-        self.view.set_pixmap(pixmap, source_image=result.image, full_size=result.full_size)
+        # A RAW file already shows a smaller version, which the user may have zoomed or turned.
+        self.view.set_pixmap(
+            pixmap, source_image=result.image, full_size=result.full_size, preserve_view=self._quick_shown)
+        self._quick_shown = False
         self._is_loaded = True
+        is_raw = os.path.splitext(self.filepath)[1].lower() in RAW_EXTENSIONS
+        self.btn_raw.setVisible(is_raw and (self._raw_developed or result.is_embedded and can_develop_raw()))
+        self.btn_raw.setChecked(self._raw_developed)
 
         self._show_in_inspector(result.image)
         self._update_page_controls()
@@ -1254,6 +1383,112 @@ class ImagePanel(BaseViewerPanel):
         if self._preview_bounds() is None:
             # The inspector or eyedropper was opened while this preview was decoding.
             self._load_full_resolution()
+
+    # ------------------------------------------------------------------
+    # Comparison with a second picture, printing
+    # ------------------------------------------------------------------
+
+    def _other_picture(self) -> str:
+        """The next picture after this one, or the one before it."""
+        if self.compare_candidates is not None:
+            files = self.compare_candidates()
+        else:
+            files = ViewerFileNavigator(self.filepath).file_list
+        here = files.index(self.filepath) if self.filepath in files else -1
+        others = files[here + 1:] + files[:max(here, 0)][::-1]
+        return next((path for path in others if os.path.splitext(path)[1].lower() in IMAGE_EXTENSIONS), "")
+
+    def start_comparison(self, other: str = "") -> bool:
+        """Show this picture and *other* together; without *other*, take the next one or ask."""
+        if not self._is_loaded:
+            return False
+        other = other or self._other_picture()
+        if not other and not (other := self._ask_for_picture()):
+            return False
+        if self.comparison is None:
+            self.comparison = ImageComparison(self)
+            self.comparison.close_requested.connect(self.stop_comparison)
+            self.comparison.choose_requested.connect(self._choose_other_picture)
+            self._content_row.insertWidget(1, self.comparison, 1)
+        if self._movie is not None:
+            self._movie.setPaused(True)
+            self._movie_paused = True
+        self.toolbar.hide()
+        self.view.hide()
+        self.comparison.show()
+        self._load_for_comparison(0, self.filepath)
+        self._load_for_comparison(1, other)
+        return True
+
+    def _ask_for_picture(self) -> str:
+        patterns = " ".join(f"*{ext}" for ext in sorted(IMAGE_EXTENSIONS))
+        path, _ = QFileDialog.getOpenFileName(
+            self, tr("Compare"), os.path.dirname(self.filepath), f"{tr('Images')} ({patterns})")
+        return path
+
+    def _choose_other_picture(self) -> None:
+        if path := self._ask_for_picture():
+            self._load_for_comparison(1, path)
+
+    def _load_for_comparison(self, side: int, filepath: str) -> None:
+        comparison = self.comparison
+        if comparison is None:
+            return
+        comparison.set_message(side, filepath, tr("Loading image..."))
+        rotate = self._decode_request(filepath).exif_rotate
+        limit = self.MAX_RENDER_SIZE
+
+        def decode(context: JobContext) -> list[QImage]:
+            if os.path.getsize(filepath) > limit:
+                raise ValueError("too large")
+            result = decode_image_page(filepath, exif_rotate=rotate, cancel_check=context.cancelled)
+            context.check()
+            if result.image is None:
+                raise ValueError(result.error)
+            return reduced_copies(result.image)
+
+        self._compare_jobs[side].start(
+            decode,
+            on_done=lambda levels: comparison.set_picture(side, filepath, levels),
+            on_error=lambda _error: comparison.set_message(side, filepath, tr("Could not load image file.")))
+
+    @property
+    def is_comparing(self) -> bool:
+        return self.comparison is not None and not self.comparison.isHidden()
+
+    def stop_comparison(self) -> None:
+        for job in self._compare_jobs:
+            job.cancel()
+        if self.comparison is not None and self.is_comparing:
+            self.comparison.hide()
+            self.comparison.clear()
+            self.view.show()
+
+    def print_image(self) -> None:
+        """Print the picture as it is shown, with all its pixels."""
+        image = self.view.source_image()
+        if not self._is_loaded or image is None:
+            return
+        from .image_print import print_picture  # the print module is rarely needed
+
+        if self.view.is_preview():
+            QGuiApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+            try:
+                full = decode_image_page(
+                    self.filepath, self._page_index, exif_rotate=self._decode_request(self.filepath).exif_rotate,
+                    develop_raw=self._raw_developed)
+            finally:
+                QGuiApplication.restoreOverrideCursor()
+            image = full.image or image
+        printed = print_picture(
+            self, os.path.basename(self.filepath), image, self.view.vector_renderer(), self.view.view_rotation())
+        if printed is False:
+            self._flash(tr("Failed"))
+
+    def _flash(self, message: str) -> None:
+        self._status_flash = message
+        self._flash_timer.start(2000)
+        self._refresh_info_label()
 
     def _show_in_inspector(self, image: QImage) -> None:
         size = self.view.image_size()
@@ -1406,6 +1641,8 @@ class ImagePanel(BaseViewerPanel):
         ]
         if self._page_count > 1 and self._movie is None:
             parts.append(safe_tr("Page %d / %d", self._page_index + 1, self._page_count))
+        if self._decoder_used == EMBEDDED_DECODER:
+            parts.append(tr("Preview"))
         if self._status_flash:
             parts.append(self._status_flash)
         self.info_lbl.setText(" | ".join(parts))
@@ -1452,6 +1689,9 @@ class ImagePanel(BaseViewerPanel):
             (self.btn_anim_play, tr("Play/Pause Animation")),
             (self.btn_anim_next, tr("Next Frame")),
             (self.btn_eyedropper, tr("Eyedropper Color Picker")),
+            (self.btn_raw, tr("Show the RAW data instead of the preview")),
+            (self.btn_compare, tr("Compare")),
+            (self.btn_print, tr("Print")),
             (self.btn_inspector, tr("Toggle Inspector")),
             (self.btn_exif, tr("EXIF Metadata")),
         ]
@@ -1459,6 +1699,8 @@ class ImagePanel(BaseViewerPanel):
             btn.setToolTip(label)
             btn.setAccessibleName(label)
 
+        if self.comparison is not None:
+            self.comparison.retranslate_ui()
         self.inspector.retranslate_ui()
         self._update_page_controls()
         if self._movie is not None:
@@ -1502,7 +1744,7 @@ class ImagePanel(BaseViewerPanel):
         )
 
     def enterEvent(self, event) -> None:
-        if self._is_loaded and not self._in_fullscreen:
+        if self._is_loaded and not self._in_fullscreen and not self.is_comparing:
             self._reposition_toolbar()
             self.toolbar.show()
         super().enterEvent(event)
@@ -1527,7 +1769,16 @@ class ImagePanel(BaseViewerPanel):
         if plain and event.key() == Qt.Key.Key_Right:
             self.request_next_file.emit()
             return True
+        if event.matches(QKeySequence.StandardKey.Print):
+            self.print_image()
+            return True
         return super().handle_key_event(event)
+
+    def handle_escape(self) -> bool:
+        if self.is_comparing:
+            self.stop_comparison()
+            return True
+        return super().handle_escape()
 
     def _install_window_filter(self) -> None:
         win = self.window()
@@ -1638,6 +1889,7 @@ class ImagePanel(BaseViewerPanel):
     def cleanup(self) -> None:
         super().cleanup()
         self._cancel_pending_decode()
+        self.stop_comparison()
         self._neighbors.clear()
         self._flash_timer.stop()
         self._fullscreen_idle_timer.stop()

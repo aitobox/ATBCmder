@@ -52,7 +52,7 @@
     "src/atbcmder/ui/universal_viewer/spreadsheet_panel.py": 12,
     "src/atbcmder/ui/universal_viewer/status_bar.py": 2,
     "src/atbcmder/ui/universal_viewer/text_panel.py": 8,
-    "src/atbcmder/ui/universal_viewer/video_osd_overlay.py": 5,
+    "src/atbcmder/ui/universal_viewer/video_osd_overlay.py": 4,
     "src/atbcmder/ui/utils.py": 8,
     "src/atbcmder/vfs/cloud_auth.py": 3
   }

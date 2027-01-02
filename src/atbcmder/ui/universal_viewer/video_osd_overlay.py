@@ -1,8 +1,8 @@
 """Video OSD (On-Screen Display) controls, HUD feedback badge, and JumpSlider with timestamp tooltip."""
 from __future__ import annotations
 
-from typing import Optional
 import sys
+from typing import Optional
 
 from PySide6.QtCore import Qt, QTimer, QPoint, Signal, QRectF
 from PySide6.QtGui import QPainter, QFont, QColor, QBrush, QPen
@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.media_chapters import Chapter, chapter_index_at
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui.theme_binding import bind_style
 from atbcmder.core.theme_metrics import font_px, insets, space
@@ -34,6 +35,10 @@ def format_speed(rate: float) -> str:
 
 #: Stroke colour of OSD icons; the OSD is always dark glass.
 OSD_ICON_COLOR = "#F8FAFC"
+OSD_BACKGROUND = "rgba(18, 24, 38, 0.92)"
+
+#: The line with codecs and tracks needs this much room.
+FACTS_MIN_WIDTH = 720
 
 
 def osd_icon(name: str, size: int = 18):
@@ -46,9 +51,14 @@ class JumpSlider(QSlider):
     """Horizontal slider allowing direct click-to-seek and hover timestamp tooltip."""
     
     hover_position = Signal(int)  # ms
+    hover_ended = Signal()
 
     def __init__(self, orientation=Qt.Orientation.Horizontal, parent=None) -> None:
         super().__init__(orientation, parent)
+        #: Their starts are marked in the groove.
+        self.chapters: list[Chapter] = []
+        #: False if somebody else shows the time under the mouse.
+        self.shows_tooltip = True
         self.setMouseTracking(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
@@ -84,8 +94,9 @@ class JumpSlider(QSlider):
             if self.isSliderDown():
                 self.setSliderPosition(ms_val)
             self.hover_position.emit(ms_val)
-            global_pos = self.mapToGlobal(QPoint(int(pos_x), -25))
-            QToolTip.showText(global_pos, format_time_ms(ms_val), self)
+            if self.shows_tooltip:
+                global_pos = self.mapToGlobal(QPoint(int(pos_x), -25))
+                QToolTip.showText(global_pos, self.text_at(ms_val), self)
             if self.isSliderDown():
                 ev.accept()
                 return
@@ -93,7 +104,32 @@ class JumpSlider(QSlider):
 
     def leaveEvent(self, ev) -> None:
         QToolTip.hideText()
+        self.hover_ended.emit()
         super().leaveEvent(ev)
+
+    def set_chapters(self, chapters: list[Chapter]) -> None:
+        self.chapters = chapters
+        self.update()
+
+    def text_at(self, position_ms: int) -> str:
+        """Time, and the chapter if there is one."""
+        index = chapter_index_at(self.chapters, position_ms)
+        title = self.chapters[index].title if index >= 0 else ""
+        return format_time_ms(position_ms) + (f"  {title}" if title else "")
+
+    def paintEvent(self, ev) -> None:
+        super().paintEvent(ev)
+        span = self.maximum() - self.minimum()
+        if not self.chapters or span <= 0:
+            return
+        painter = QPainter(self)
+        color = QColor(OSD_ICON_COLOR)
+        middle = self.height() // 2
+        for chapter in self.chapters:
+            if self.minimum() < chapter.start_ms < self.maximum():
+                x = (chapter.start_ms - self.minimum()) * self.width() // span
+                painter.fillRect(x, middle - 5, 2, 10, color)
+        painter.end()
 
 
 class VideoHudFeedback(QWidget):
@@ -203,6 +239,7 @@ class VideoOsdControls(QFrame):
     mute_toggled = Signal()
     subtitle_track_selected = Signal(int)  # external index, -1 for off, -2 for load external
     embedded_subtitle_track_selected = Signal(int)  # embedded QMediaPlayer subtitle track index
+    chapter_selected = Signal(int)  # index
     audio_track_selected = Signal(int)  # embedded QMediaPlayer audio track index
     subtitle_delay_delta_requested = Signal(int)  # ms delta (e.g. -100, +100)
     subtitle_delay_reset_requested = Signal()
@@ -231,12 +268,14 @@ class VideoOsdControls(QFrame):
         self._emb_sub_tracks: list[str] = []
         self._active_emb_sub_track: int = -1
         self._sub_delay_ms: int = 0
+        self._facts: str = ""
+        self._chapters: list[Chapter] = []
         self.setObjectName("VideoOsdControls")
         # The HUD is always dark (it sits over video, like QuickTime); its accent and its
         # popup menu follow the theme.
         bind_style(self, f"""
             QFrame#VideoOsdControls {{{{
-                background-color: rgba(18, 24, 38, 0.92);
+                background-color: {OSD_BACKGROUND};
                 border: 1px solid rgba(255, 255, 255, 0.12);
                 border-radius: 12px;
                 padding: 6px 12px;
@@ -245,9 +284,14 @@ class VideoOsdControls(QFrame):
                 color: #E2E8F0;
                 font-size: {font_px('footnote')}px;
             }}}}
+            QToolButton#ToolbarOverflowButton {{{{
+                background: transparent;
+                border: none;
+                color: {OSD_ICON_COLOR};
+            }}}}
             QPushButton {{{{
                 background-color: rgba(255, 255, 255, 0.08);
-                color: #F8FAFC;
+                color: {OSD_ICON_COLOR};
                 border: 1px solid rgba(255, 255, 255, 0.15);
                 border-radius: 6px;
                 padding: 4px 8px;
@@ -327,6 +371,10 @@ class VideoOsdControls(QFrame):
         time_row.addWidget(self.lbl_current_time)
         time_row.addWidget(self.progress_slider, stretch=1)
         time_row.addWidget(self.lbl_total_time)
+        self.lbl_facts = QLabel(self)
+        self.lbl_facts.setTextFormat(Qt.TextFormat.PlainText)
+        self.lbl_facts.hide()
+        time_row.addWidget(self.lbl_facts)
         layout.addLayout(time_row)
 
         # Main controls row (in its own widget so it can overflow into a chevron menu)
@@ -376,6 +424,12 @@ class VideoOsdControls(QFrame):
         self.btn_ab_loop.setMenu(self.ab_loop_menu)
         self._rebuild_ab_loop_menu()
         ctrl_row.addWidget(self.btn_ab_loop)
+
+        self.btn_chapters = icon_button("view-list-details", None)
+        self.chapters_menu = QMenu(self)
+        self.btn_chapters.setMenu(self.chapters_menu)
+        self.btn_chapters.hide()
+        ctrl_row.addWidget(self.btn_chapters)
 
         self.btn_audio_tracks = icon_button("panel-audio", None)
         self.audio_tracks_menu = QMenu(self)
@@ -505,6 +559,41 @@ class VideoOsdControls(QFrame):
             self.btn_ab_loop.setStyleSheet("")
         self._rebuild_ab_loop_menu()
 
+    def set_chapters(self, chapters: list[Chapter]) -> None:
+        """Fill the chapter menu and mark the chapters on the timeline."""
+        self._chapters = list(chapters)
+        self.chapters_menu.clear()
+        for index, chapter in enumerate(chapters):
+            title = (chapter.title or f"{tr('Chapters')} {index + 1}").replace("&", "&&")
+            action = self.chapters_menu.addAction(f"{format_time_ms(chapter.start_ms)}   {title}")
+            action.setCheckable(True)
+            action.triggered.connect(lambda checked=False, i=index: self.chapter_selected.emit(i))
+        self._overflow.set_widget_visible(self.btn_chapters, bool(chapters))
+        self.progress_slider.set_chapters(self._chapters)
+
+    def set_video_mode(self, is_video: bool) -> None:
+        """Audio has no use for the buttons that concern the picture."""
+        for button in (self.btn_rotate, self.btn_aspect, self.btn_snapshot, self.btn_subtitles, self.btn_fullscreen):
+            self._overflow.set_widget_visible(button, is_video)
+
+    def set_active_chapter(self, active: int) -> None:
+        for index, action in enumerate(self.chapters_menu.actions()):
+            action.setChecked(index == active)
+
+    def set_facts(self, text: str, explanation: str = "") -> None:
+        """Codec, bit rate and tracks, shown beside the times if there is room."""
+        self._facts = text
+        self.lbl_facts.setText(text)
+        self.lbl_facts.setToolTip(explanation)
+        self._show_facts()
+
+    def _show_facts(self) -> None:
+        self.lbl_facts.setVisible(bool(self._facts) and self.width() >= FACTS_MIN_WIDTH)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._show_facts()
+
     def update_audio_tracks_menu(self, tracks: list[str], active_index: int) -> None:
         """Populate embedded audio track menu."""
         self._audio_tracks = list(tracks)
@@ -592,6 +681,7 @@ class VideoOsdControls(QFrame):
             (self.btn_volume, tr("Mute / Unmute (M)")),
             (self.btn_speed, tr("Playback Speed (- / =)")),
             (self.btn_ab_loop, tr("A-B Loop ([ / ] / \\)")),
+            (self.btn_chapters, tr("Chapters")),
             (self.btn_audio_tracks, tr("Audio Tracks")),
             (self.btn_subtitles, tr("Subtitles (C / V, Delay G / H)")),
             (self.btn_rotate, tr("Rotate 90° (R)")),
@@ -604,6 +694,9 @@ class VideoOsdControls(QFrame):
             button.setToolTip(tip)
             button.setAccessibleName(tip)
         self._rebuild_ab_loop_menu()
+        active = next((i for i, action in enumerate(self.chapters_menu.actions()) if action.isChecked()), -1)
+        self.set_chapters(self._chapters)
+        self.set_active_chapter(active)
         self.update_audio_tracks_menu(self._audio_tracks, self._active_audio_track)
         self.update_subtitles_menu(
             self._ext_sub_tracks,

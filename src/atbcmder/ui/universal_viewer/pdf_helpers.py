@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import math
 import time
 from typing import Any, Optional
@@ -18,7 +19,6 @@ MAX_PDF_STATE_ENTRIES: int = 100
 
 try:
     from PySide6.QtPdf import QPdfDocumentRenderOptions, QPdfLinkModel
-    from PySide6.QtPdfWidgets import QPdfView
     QTPDF_AVAILABLE = True
 except ImportError:
     QTPDF_AVAILABLE = False
@@ -161,109 +161,8 @@ def compute_dual_spread(page: int, page_count: int, cover_offset: bool) -> tuple
 
 
 # ---------------------------------------------------------------------------
-# Viewport <-> PDF page point coordinate mapping & selection overlay
+# Selection overlay
 # ---------------------------------------------------------------------------
-
-def _effective_scale(view: Any, doc: Any, page: int) -> float:
-    """Estimate logical pixels per PDF point for *page* in *view*."""
-    pt_size = doc.pagePointSize(page)
-    if not pt_size or pt_size.width() <= 0 or pt_size.height() <= 0:
-        return 1.0
-    if QTPDF_AVAILABLE:
-        mode = view.zoomMode()
-        margins = view.documentMargins()
-        vp = view.viewport()
-        vp_w = max(1, vp.width() - margins.left() - margins.right())
-        vp_h = max(1, vp.height() - margins.top() - margins.bottom())
-        if mode == QPdfView.ZoomMode.FitToWidth:
-            return vp_w / pt_size.width()
-        if mode == QPdfView.ZoomMode.FitInView:
-            return min(vp_w / pt_size.width(), vp_h / pt_size.height())
-    # Qt QPdfView renders at ~96/72 = 4/3 logical px per point at zoomFactor 1.0
-    return max(0.05, float(view.zoomFactor())) * (96.0 / 72.0)
-
-
-def viewport_to_pdf_point(view: Any, doc: Any, vp_pos: QPointF) -> tuple[int, QPointF]:
-    """Map a viewport logical position to ``(page_index, QPointF in PDF points)``."""
-    if doc is None or doc.pageCount() <= 0:
-        return (-1, QPointF())
-
-    margins = view.documentMargins()
-    spacing = view.pageSpacing()
-    vp = view.viewport()
-    vp_w = max(1, vp.width())
-    scroll_x = view.horizontalScrollBar().value()
-    scroll_y = view.verticalScrollBar().value()
-
-    is_single = QTPDF_AVAILABLE and view.pageMode() == QPdfView.PageMode.SinglePage
-    if is_single:
-        page = max(0, min(view.pageNavigator().currentPage(), doc.pageCount() - 1))
-        pt_size = doc.pagePointSize(page)
-        scale = _effective_scale(view, doc, page)
-        page_w = pt_size.width() * scale
-        page_h = pt_size.height() * scale
-        origin_x = max(float(margins.left()), (vp_w - page_w) / 2.0) - scroll_x
-        origin_y = max(float(margins.top()), (vp.height() - page_h) / 2.0) - scroll_y
-        pdf_x = max(0.0, min(pt_size.width(), (vp_pos.x() - origin_x) / scale))
-        pdf_y = max(0.0, min(pt_size.height(), (vp_pos.y() - origin_y) / scale))
-        return (page, QPointF(pdf_x, pdf_y))
-
-    # MultiPage vertical layout
-    y_cursor = float(margins.top())
-    content_y = vp_pos.y() + scroll_y
-    count = doc.pageCount()
-    for page in range(count):
-        pt_size = doc.pagePointSize(page)
-        scale = _effective_scale(view, doc, page)
-        page_w = pt_size.width() * scale
-        page_h = pt_size.height() * scale
-        if content_y <= y_cursor + page_h or page == count - 1:
-            origin_x = max(float(margins.left()), (vp_w - page_w) / 2.0) - scroll_x
-            pdf_x = max(0.0, min(pt_size.width(), (vp_pos.x() - origin_x) / scale))
-            pdf_y = max(0.0, min(pt_size.height(), (content_y - y_cursor) / scale))
-            return (page, QPointF(pdf_x, pdf_y))
-        y_cursor += page_h + spacing
-
-    return (-1, QPointF())
-
-
-def pdf_rects_to_viewport(view: Any, doc: Any, page: int, rects: list[QRectF]) -> list[QRectF]:
-    """Map PDF point rectangles on *page* into viewport logical coordinates."""
-    if doc is None or page < 0 or page >= doc.pageCount() or not rects:
-        return []
-    margins = view.documentMargins()
-    spacing = view.pageSpacing()
-    vp = view.viewport()
-    vp_w = max(1, vp.width())
-    scroll_x = view.horizontalScrollBar().value()
-    scroll_y = view.verticalScrollBar().value()
-
-    is_single = QTPDF_AVAILABLE and view.pageMode() == QPdfView.PageMode.SinglePage
-    pt_size = doc.pagePointSize(page)
-    scale = _effective_scale(view, doc, page)
-    page_w = pt_size.width() * scale
-    page_h = pt_size.height() * scale
-    origin_x = max(float(margins.left()), (vp_w - page_w) / 2.0) - scroll_x
-
-    if is_single:
-        origin_y = max(float(margins.top()), (vp.height() - page_h) / 2.0) - scroll_y
-    else:
-        y_cursor = float(margins.top())
-        for p in range(page):
-            s = _effective_scale(view, doc, p)
-            y_cursor += doc.pagePointSize(p).height() * s + spacing
-        origin_y = y_cursor - scroll_y
-
-    return [
-        QRectF(
-            origin_x + r.x() * scale,
-            origin_y + r.y() * scale,
-            r.width() * scale,
-            r.height() * scale,
-        )
-        for r in rects
-    ]
-
 
 class PdfSelectionOverlay(QWidget):
     """Transparent overlay painting translucent text-selection rectangles on a QPdfView viewport."""
@@ -298,6 +197,11 @@ class PdfSelectionOverlay(QWidget):
         for rect in self._rects:
             painter.drawRoundedRect(rect, 2.0, 2.0)
         painter.end()
+
+
+def tidy_context(text: str) -> str:
+    """Text around a search match on one line. QtPdf puts an arrow where a line ends."""
+    return re.sub(r"[\s\u23CE\u21B5]+", " ", text)
 
 
 # ---------------------------------------------------------------------------

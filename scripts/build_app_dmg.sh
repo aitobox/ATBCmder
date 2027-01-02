@@ -224,6 +224,11 @@ build_single_arch() {
         --include-package=mdurl \
         --include-package=python_calamine \
         --include-package=msgspec \
+        --include-package=zstandard \
+        --include-package=lz4 \
+        --include-package=msgpack \
+        --include-package=cbor2 \
+        --include-package=docutils \
         --include-package=pygments \
         --include-package=mutagen \
         --include-package=yaml \

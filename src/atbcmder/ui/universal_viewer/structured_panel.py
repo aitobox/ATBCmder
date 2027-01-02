@@ -48,6 +48,19 @@ def local_date(value: Optional[dt.datetime]) -> str:
     return QLocale().toString(moment, QLocale.FormatType.ShortFormat)
 
 
+def read_text_file(ctx: JobContext, filepath: str, limit: int) -> str:
+    """The decoded content of a text file of at most *limit* bytes; called on a worker thread."""
+    from atbcmder.utils.encoding_utils import detect_text_encoding
+
+    if os.path.getsize(filepath) > limit:
+        raise ViewerFileError(tr("File too large"))
+    with open(filepath, "rb") as handle:
+        raw = handle.read(limit)
+    ctx.check()
+    codec, _name = detect_text_encoding(raw)
+    return raw.decode(codec, errors="replace")
+
+
 class StructuredPanel(BaseViewerPanel):
     """Parse in the background, then show; see the module docstring."""
 

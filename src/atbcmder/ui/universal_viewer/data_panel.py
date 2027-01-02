@@ -43,6 +43,7 @@ from atbcmder.utils.qt_utils import retire_cancelled_thread
 from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .code_viewer import CodeViewerWidget
+from .binary_data import BINARY_DATA_EXTENSIONS
 from .data_parser import (
     describe_error,
     format_jsonpath,
@@ -60,6 +61,7 @@ from .data_query import Hit, QueryError, is_query, parse_query
 from .data_records import SAMPLE_RECORDS, LineRecords, ListRecords, index_lines, is_table, record_columns
 from .data_table import DataTable
 from .highlighter_pygments import PygmentsHighlighter
+from .optional_package import MissingPackageError
 from .panel_job import JobContext, PanelJobSlot
 from .search_bar import ERROR_STYLE
 from .viewer_palette import viewer_palette
@@ -165,6 +167,9 @@ class DataParseWorker(QThread):
                     safe_tr("Skipped special file '%s': not a regular file", self._filepath),
                     None,
                 )
+        except MissingPackageError as exc:
+            if not self._is_cancelled():
+                self.failed.emit(self._generation, str(exc), None)
         except ImportError:
             if not self._is_cancelled():
                 self.failed.emit(self._generation, tr("YAML support requires 'pyyaml' library."), None)
@@ -190,6 +195,7 @@ class DataPanel(BaseViewerPanel):
 
     SUPPORTED_EXTENSIONS = frozenset({
         ".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist",
+        *BINARY_DATA_EXTENSIONS,
     })
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
@@ -1008,6 +1014,8 @@ class DataPanel(BaseViewerPanel):
             self._populate_tree(data, fmt_key, parser_truncated)
         except _SpecialFileError:
             self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+        except MissingPackageError as exc:
+            self._show_error(str(exc))
         except ImportError:
             self._show_error(tr("YAML support requires 'pyyaml' library."))
         except Exception as exc:

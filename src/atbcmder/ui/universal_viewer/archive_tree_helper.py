@@ -1,8 +1,6 @@
 """Archive tree aggregation, Zip-Slip path validation, and safe extraction helpers."""
 from __future__ import annotations
 
-import bz2
-import gzip
 import logging
 import lzma
 import os
@@ -32,7 +30,9 @@ from .archive_listing import (
     ZIP_EXTENSIONS,
     Entry,
 )
+from .compressed_stream import open_compressed, open_tar
 from .deb_reader import open_deb_tar
+from .rpm_reader import RpmPayload, open_rpm_payload
 
 _log = logging.getLogger(__name__)
 
@@ -296,14 +296,14 @@ def _archive_kind(path: str) -> str:
         return "7z"
     if ext == ".rar":
         return "rar"
-    if ext == ".deb":
-        return "deb"
+    if ext in (".deb", ".rpm"):
+        return ext[1:]
     if ext in TAR_EXTENSIONS or lower.endswith(TAR_COMPOUND_SUFFIXES):
         return "tar"
     if ext in SINGLE_STREAM_EXTENSIONS:
         if ext != ".lzma":
             try:
-                with tarfile.open(path, "r:*") as tf:
+                with open_tar(path) as tf:
                     tf.next()
                 return "tar"
             except (tarfile.ReadError, tarfile.CompressionError):
@@ -312,11 +312,13 @@ def _archive_kind(path: str) -> str:
     return "unknown"
 
 
-def _open_tar(path: str, kind: str) -> AbstractContextManager[tarfile.TarFile]:
+def _open_tar(path: str, kind: str) -> AbstractContextManager[tarfile.TarFile | RpmPayload]:
     """Open a tar file or the files of a package; members must be read in order."""
     if kind == "deb":
         return open_deb_tar(path)
-    return tarfile.open(path, "r:*", encoding="utf-8", errors="surrogateescape")
+    if kind == "rpm":
+        return open_rpm_payload(path)
+    return open_tar(path)
 
 
 def _match_member_name(candidate: str, wanted: str) -> bool:
@@ -389,7 +391,7 @@ def extract_member_for_preview(
                         raise ArchiveWrongPassword("Wrong password for this ZIP archive.") from exc
                     raise
 
-        elif kind in ("tar", "deb"):
+        elif kind in ("tar", "deb", "rpm"):
             with _open_tar(archive_path, kind) as tf:
                 found = False
                 for member in tf:
@@ -478,13 +480,7 @@ def extract_member_for_preview(
 
         elif kind.startswith("single:"):
             ext = kind.split(":", 1)[1]
-            opener = {
-                ".gz": gzip.open,
-                ".bz2": bz2.open,
-                ".xz": lzma.open,
-                ".lzma": lzma.open,
-            }[ext]
-            with opener(archive_path, "rb") as src:
+            with open_compressed(archive_path, ext) as src:
                 _copy_stream_capped(src, dest_path, max_bytes=max_bytes)
         else:
             raise ValueError(f"Unsupported archive format for preview: {archive_path}")
@@ -573,7 +569,7 @@ def extract_archive_members(
                 if progress_cb:
                     progress_cb(idx, total, decoded)
 
-    elif kind in ("tar", "deb"):
+    elif kind in ("tar", "deb", "rpm"):
         total = 0
         with _open_tar(archive_path, kind) as tf:
             for m in tf:
@@ -598,7 +594,7 @@ def extract_archive_members(
                     os.makedirs(dest_path, exist_ok=True)
                     extracted.append(dest_path)
                     continue
-                if kind == "deb" and member.issym():
+                if kind in ("deb", "rpm") and member.issym():
                     # Packages are full of library links; the ones that stay inside are safe.
                     if _make_safe_link(member.linkname, dest_path, dest_dir):
                         extracted.append(dest_path)
@@ -681,13 +677,7 @@ def extract_archive_members(
         if inner.lower().endswith(ext):
             inner = inner[: -len(ext)]
         dest_path = validate_archive_member_path(inner, dest_dir)
-        opener = {
-            ".gz": gzip.open,
-            ".bz2": bz2.open,
-            ".xz": lzma.open,
-            ".lzma": lzma.open,
-        }[ext]
-        with opener(archive_path, "rb") as src:
+        with open_compressed(archive_path, ext) as src:
             _copy_stream_capped(src, dest_path, cancelled=cancelled)
         extracted.append(dest_path)
         if progress_cb:

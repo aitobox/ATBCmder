@@ -6,6 +6,7 @@ at a time.
 """
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 from typing import Any, BinaryIO, Callable
@@ -14,6 +15,7 @@ from .html_filler import HtmlFiller
 from .markdown_renderer import build_full_markdown_html, build_markdown_css, render_markdown
 from .panel_job import JobContext
 from .preview_images import ImageRef, find_images
+from .rst_renderer import RST_EXTENSIONS, render_rst
 
 #: Bodies up to this many characters are set in one go; larger ones are sliced.
 WHOLE_HTML_LIMIT = 16 * 1024
@@ -79,7 +81,10 @@ def render_content(
     content: str, *, is_dark: bool, title: str, context: JobContext, filepath: str = ""
 ) -> LoadedMarkdown:
     """Render *content*, the text of *filepath*; called on a worker thread."""
-    rendered = render_markdown(content, is_dark=is_dark)
+    if os.path.splitext(filepath)[1].lower() in RST_EXTENSIONS:
+        rendered = render_rst(content, is_dark=is_dark, check=context.check)
+    else:
+        rendered = render_markdown(content, is_dark=is_dark)
     context.check()
     full_html = build_full_markdown_html(rendered.body_html, is_dark=is_dark, title=title)
     small = len(rendered.body_html) <= WHOLE_HTML_LIMIT

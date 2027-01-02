@@ -34,7 +34,7 @@ _ASCII_HOST = QUrl.ComponentFormattingOption.EncodeUnicode
 _MAX_SHOWN_URL = 300
 #: A link text that is itself an address: ``https://example.com/…``, ``www.example.com``, ``example.com``.
 _ADDRESS_RE = re.compile(r"(?:https?://)?((?:[\w-]+\.)+[^\W\d_]{2,})(?=[/:?#]|$)", re.IGNORECASE)
-MARKDOWN_EXTENSIONS = frozenset({".md", ".markdown", ".mdown", ".mkd", ".mkdn"})
+MARKDOWN_EXTENSIONS = frozenset({".md", ".markdown", ".mdown", ".mkd", ".mkdn", ".rst"})
 
 #: Extensions that launch code when "opened"; never opened from a document link.
 EXECUTABLE_EXTENSIONS = frozenset({

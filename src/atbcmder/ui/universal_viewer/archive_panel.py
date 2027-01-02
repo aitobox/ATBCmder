@@ -66,6 +66,8 @@ from .archive_type_bar import ArchiveTypeBar
 from .archive_types import shares_by_kind
 from .fact_card import CardArea, Fact
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .compressed_stream import library_format
+from .optional_package import MissingPackageError
 from .panel_job import JobCancelled, JobContext, PanelJobSlot
 from .viewer_palette import viewer_palette
 
@@ -1117,7 +1119,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.summary_stats_label.setText("")
         self._summary_stats = None
         self._needs_password_for_listing = needs_password
-        self._show_error(safe_tr("Could not read archive: %s", str(error)), show_password_button=needs_password)
+        message = str(error) if isinstance(error, MissingPackageError) else safe_tr("Could not read archive: %s", str(error))
+        self._show_error(message, show_password_button=needs_password)
         if needs_password:
             self._password = None
             # Only auto-prompt when interactively visible; hidden loads keep banner non-blocking.
@@ -1147,7 +1150,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
     def _can_browse(self) -> bool:
         """File panels cannot open packages, or archives inside archives, as folders."""
-        return not self.trail.is_nested and not self.filepath.lower().endswith(".deb")
+        packages = self.filepath.lower().endswith((".deb", ".rpm"))
+        return not self.trail.is_nested and not packages and not library_format(self.filepath)
 
     def _show_package(self, package: dict[str, str]) -> None:
         """Show what a package says about itself above its files."""
@@ -1163,6 +1167,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             Fact(tr("Architecture"), package.get("Architecture", "")),
             Fact(tr("Maintainer"), package.get("Maintainer", "")),
             Fact(tr("Installed size"), size),
+            Fact(tr("License"), package.get("License", "")),
+            Fact("URL", package.get("Homepage", "")),
             Fact(tr("Requires"), package.get("Depends", "")),
             Fact(tr("Description"), package.get("Description", "")),
         ])

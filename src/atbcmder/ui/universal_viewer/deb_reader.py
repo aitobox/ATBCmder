@@ -7,6 +7,8 @@ import tarfile
 from contextlib import contextmanager
 from typing import BinaryIO, Iterator, NamedTuple, Optional, cast
 
+from .compressed_stream import unzstd
+
 _MAGIC = b"!<arch>\n"
 _HEADER_BYTES = 60
 _MAX_AR_MEMBERS = 64
@@ -85,20 +87,12 @@ def open_deb_tar(path: str, part: str = "data") -> Iterator[tarfile.TarFile]:
             raise ValueError(f"{prefix} is missing")
         source = cast(BinaryIO, io.BufferedReader(_Window(stream, member), 256 * 1024))
         if member.name.endswith(".zst"):
-            with _unzstd(source) as plain, tarfile.open(
+            with unzstd(source) as plain, tarfile.open(
                     fileobj=plain, mode="r|", errors="surrogateescape") as archive:
                 yield archive
         else:
             with tarfile.open(fileobj=source, mode="r:*", errors="surrogateescape") as archive:
                 yield archive
-
-
-def _unzstd(source: BinaryIO) -> BinaryIO:
-    try:
-        import zstandard
-    except ImportError as exc:
-        raise ValueError("zstandard is not installed") from exc
-    return cast(BinaryIO, zstandard.ZstdDecompressor().stream_reader(source, read_across_frames=True))
 
 
 def parse_control(text: str) -> dict[str, str]:

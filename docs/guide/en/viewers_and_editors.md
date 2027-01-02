@@ -106,7 +106,11 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | **AI Model Weights** | `.safetensors`, `.gguf` | `ModelHeaderPanel` with parameters, tensors and metadata. |
 | **Python Bytecode & Pickles** | `.pyc`, `.pkl`, `.pickle` | `BytecodePanel` with a static instruction listing. |
 | **Maps & GPS Tracks** | `.geojson`, `.gpx`, `.kml` | `GeoPanel` with an offline drawing, distance and elevation. |
-| **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.7z`, `.rar`, `.deb` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
+| **Structured & Binary Data** | `.jsonl`, `.toml`, `.plist`, `.msgpack`, `.cbor`, `.bson` | `DataPanel` with a tree, a table and a filter. |
+| **Calendars & Contacts** | `.ics`, `.vcf` | `CalendarPanel` and `ContactPanel` with a list and a card. |
+| **Subtitles** | `.srt`, `.vtt`, `.ass`, `.ssa` | `SubtitlePanel` with times, speakers and text. |
+| **reStructuredText** | `.rst` | `MarkdownPanel` with outline, zoom and search. |
+| **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.zst`, `.lz4`, `.7z`, `.rar`, `.deb`, `.rpm` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
 | **Comic Books** | `.cbz`, `.cbr`, `.cb7`, `.cbt` | `ComicPanel` with one or two pages and keyboard paging. |
 | **Email & Mailboxes** | `.eml`, `.emlx`, `.msg`, `.mbox` | `EmailPanel`, and `MailboxPanel` with a message list. |
 
@@ -185,12 +189,12 @@ Find, Find Next, zoom, copy, full screen, `N` / `P`, `1` / `2` / `3`, `F4` and `
 
 | Panel | Find | Zoom | Edit (`F4`) |
 |---|:---:|:---:|:---:|
-| Text and hex, data (JSON, YAML, TOML, XML), Markdown, notebooks, patches | ✓ | ✓ | ✓ |
+| Text and hex, data (JSON, YAML, TOML, XML), Markdown, reStructuredText, notebooks, patches | ✓ | ✓ | ✓ |
 | Documents, spreadsheets, e-mail | ✓ | ✓ | ✓ |
 | PDF, presentations, books, mailboxes, compiled Python | ✓ | ✓ | |
 | Images | | ✓ | ✓ |
 | Fonts, comics | | ✓ | |
-| Maps, HTTP archives | ✓ | | ✓ |
+| Maps, HTTP archives, calendars, contacts, subtitles | ✓ | | ✓ |
 | Databases, archives, model files | ✓ | | |
 | Certificates | | | ✓ |
 | Audio and video, arrays, torrents | | | |
@@ -279,6 +283,7 @@ For README files, technical notes, and developer documentation (`.md`, `.markdow
 - **Formulas and Diagrams**: LaTeX math between `$…$` or `$$…$$` appears as readable text with Greek letters, superscripts and symbols. It is an approximation, not full typesetting. Mermaid, PlantUML and Graphviz blocks show their source with a caption.
 - **Local Pictures**: Relative images load in the background. Only pictures inside the surrounding Git project, or else inside the folder of the document, are read; nothing is loaded from the internet.
 - **Following Outline**: The outline marks the heading you are reading.
+- **reStructuredText**: `.rst` files open the same way. Directives that read other files or insert raw HTML are switched off. Markup that only documentation generators understand, such as `toctree`, is shown as text.
 
 ---
 
@@ -363,6 +368,7 @@ When inspecting binaries, firmware dumps, compiled libraries, or corrupted files
 #### 3.2.6 Structured Data (`DataPanel`)
 JSON, JSONL/NDJSON, YAML, TOML, XML and property lists open as a tree of keys and values.
 
+- **Binary Data**: MessagePack (`.msgpack`), CBOR (`.cbor`) and BSON (`.bson`) files open in the same views. Several documents in one file become a list. Bytes are shown as hexadecimal digits with their number, dates in ISO format. These files are read-only.
 - **Table**: When the file or the selected node is a list of objects, **Table** shows it with one column per key. Click a column header to sort up, down, or not at all. Double-click a row to see that record as a tree.
 - **Large JSONL Files**: Files over 5 MB open directly as a table. Records are read from the file as you scroll, so there is no size limit.
 - **Filter**: Type words to find them in keys and values, or an expression in the style of JSONPath or jq. A mistake in an expression is reported with its position.
@@ -446,7 +452,7 @@ Preview system and design fonts (`.ttf`, `.otf`, `.woff`, `.woff2`, `.ttc`):
 ### 3.4 Domain 4: System Archives & Communications
 
 #### 3.4.1 In-Lister Archive Inspector (`ArchivePanel`)
-While pressing `Enter` opens archives directly in the file panel via Archive VFS, pressing **`F3`** on an archive (`.zip`, `.tar`, `.7z`, `.tar.gz`, `.tar.bz2`, `.tar.xz`) opens the **Archive Inspector**:
+While pressing `Enter` opens archives directly in the file panel via Archive VFS, pressing **`F3`** on an archive (`.zip`, `.tar`, `.7z`, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`, `.tar.lz4`) opens the **Archive Inspector**:
 
 - Inspect internal directory hierarchies, member counts, uncompressed byte sizes, compressed byte sizes, and compression ratios in a fast, read-only tree view.
 - **What Is Inside**: A bar shows which kinds of files take up the space. The buttons below it, and the minimum size next to them, filter the list.
@@ -467,9 +473,9 @@ For saved email communications and message archives (`.eml`, Apple Mail `.emlx`,
 
 - Lists sender, subject and date of every message in an `.mbox` file; the list can be sorted and filtered. Only the selected message is read, so large mailboxes stay light on memory.
 
-#### 3.4.4 Debian Packages
+#### 3.4.4 Linux Packages
 
-- `.deb` files open in the archive inspector with the files they install. A card above shows version, architecture, maintainer, requirements and description.
+- `.deb` and `.rpm` files open in the archive inspector with the files they install. A card above shows version, architecture, maintainer, requirements and description.
 
 #### 3.4.5 Comic Books (`ComicPanel`)
 
@@ -515,6 +521,15 @@ All of these viewers only read: nothing is downloaded, unpacked or executed. Pre
 #### 3.5.8 Maps and GPS Tracks (`GeoPanel`)
 
 - Draws tracks, routes, areas and waypoints from the file alone, without map tiles or network access. Shows distance, elevation range and gain, and the coordinates of the selected feature.
+
+#### 3.5.9 Calendars and Contacts (`CalendarPanel`, `ContactPanel`)
+
+- `.ics` files list their events and tasks in order of time. The card below shows start and end in your own time zone, the original zone when it differs, how the event repeats, place, organizer, attendees and description.
+- `.vcf` files list their contacts. The card shows the photo stored in the file, phone numbers, e-mail and postal addresses, organization, birthday and notes. Photos that are only linked are not loaded from the internet.
+
+#### 3.5.10 Subtitles (`SubtitlePanel`)
+
+- `.srt`, `.vtt`, `.ass` and `.ssa` files appear as a table with start, end, duration, speaker or style, and text. Type in the filter to find a line. **Show Formatting Tags** shows the text with its formatting codes.
 
 ---
 

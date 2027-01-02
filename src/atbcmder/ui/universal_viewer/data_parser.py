@@ -1,7 +1,7 @@
 """Pure parsing, formatting, JSONPath/XPath, and subtree helpers for DataPanel.
 
 Supports JSON, JSONL/NDJSON, TOML, single- and multi-document YAML, XML, and
-binary/XML Plist, including transparent UTF-8 BOM handling across all formats.
+binary/XML Plist, and MessagePack, CBOR and BSON, including transparent UTF-8 BOM handling across all formats.
 """
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ import re
 from typing import Any, Callable
 
 from atbcmder.utils import fast_json
+
+from .binary_data import BINARY_DATA_EXTENSIONS, decode_binary_data
 
 _log = logging.getLogger(__name__)
 _SIMPLE_JSONPATH_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -187,6 +189,9 @@ def parse_data_bytes(
         )
         return parsed, "xml", xml_trunc
 
+    if ext_low in BINARY_DATA_EXTENSIONS:
+        return decode_binary_data(raw, ext_low), ext_low[1:], False
+
     # Fallback: treat as JSON
     return json_loads(decode_utf8_no_bom(raw)), "json", False
 
@@ -243,6 +248,12 @@ def format_raw_source(raw: bytes, ext: str) -> tuple[str, str]:
             return std_et.tostring(root, encoding="unicode"), "xml"
         except Exception:  # malformed XML or missing defusedxml; fall back to raw text
             return decode_utf8_no_bom(raw), "xml"
+
+    if ext_low in BINARY_DATA_EXTENSIONS:
+        try:
+            return json.dumps(decode_binary_data(raw, ext_low), ensure_ascii=False, indent=2), "json"
+        except (ImportError, ValueError) as exc:  # the tree view explains it too
+            return str(exc), "text"
 
     return decode_utf8_no_bom(raw), "json"
 

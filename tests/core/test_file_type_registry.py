@@ -159,7 +159,7 @@ def test_rich_formats_resolve_to_dedicated_panels(name: str, panel: PanelId) -> 
     assert res.panel is panel and res.viewable
 
 
-@pytest.mark.parametrize("name", ["disk.iso", "pkg.cab", "data.zst", "app.dmg", "lib.dylib"])
+@pytest.mark.parametrize("name", ["disk.iso", "pkg.cab", "data.cpio", "app.dmg", "lib.dylib"])
 def test_unsupported_archives_and_binaries_not_viewable(name: str) -> None:
     assert resolve_viewer_panel(f"/nonexistent/{name}").viewable is False
 

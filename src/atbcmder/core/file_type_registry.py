@@ -43,6 +43,9 @@ class PanelId(str, Enum):
     CERTIFICATE = "certificate"
     DIFF = "diff"
     HAR = "har"
+    CALENDAR = "calendar"
+    CONTACT = "contact"
+    SUBTITLE = "subtitle"
     TORRENT = "torrent"
     ARRAY = "array"
     MODEL_HEADER = "model_header"
@@ -133,7 +136,7 @@ OFFICE_EDITABLE_EXTENSIONS: frozenset[str] = frozenset({
 # Matches ArchiveInspectorPanel; other archive types fall back to the system app.
 ARCHIVE_EXTENSIONS: frozenset[str] = frozenset({
     ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".lzma", ".7z", ".rar",
-    ".whl", ".jar", ".apk", ".deb",
+    ".whl", ".jar", ".apk", ".deb", ".rpm", ".zst", ".tzst", ".lz4", ".tlz4",
 })
 
 # PEM (text) or DER (binary) under the same names: the content decides whether F4 can edit them.
@@ -153,8 +156,9 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.PRESENTATION: frozenset({
         ".pptx", ".pptm", ".ppsx", ".ppsm", ".potx", ".potm", ".ppt", ".odp", ".key",
     }),
-    PanelId.MARKDOWN: frozenset({".md", ".markdown"}),
-    PanelId.DATA: frozenset({".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist"}),
+    PanelId.MARKDOWN: frozenset({".md", ".markdown", ".rst"}),
+    PanelId.DATA: frozenset({".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist",
+                             ".msgpack", ".mpk", ".cbor", ".bson"}),
     PanelId.SQLITE: frozenset({".sqlite", ".sqlite3", ".db"}),
     PanelId.ARCHIVE: ARCHIVE_EXTENSIONS,
     PanelId.EMAIL: frozenset({".eml", ".emlx", ".msg"}),
@@ -165,6 +169,9 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.CERTIFICATE: CERTIFICATE_EXTENSIONS,
     PanelId.DIFF: frozenset({".diff", ".patch"}),
     PanelId.HAR: frozenset({".har"}),
+    PanelId.CALENDAR: frozenset({".ics", ".ical"}),
+    PanelId.CONTACT: frozenset({".vcf", ".vcard"}),
+    PanelId.SUBTITLE: frozenset({".srt", ".vtt", ".ass", ".ssa"}),
     PanelId.TORRENT: frozenset({".torrent"}),
     PanelId.ARRAY: frozenset({".npy", ".npz"}),
     PanelId.MODEL_HEADER: frozenset({".safetensors", ".gguf"}),
@@ -181,6 +188,7 @@ TEXT_EXTENSIONS: frozenset[str] = frozenset({
     # Plain text & docs
     ".txt", ".text", ".log", ".out", ".err", ".trace", ".syslog",
     ".md", ".markdown", ".mdown", ".mkd", ".rst", ".adoc", ".asciidoc",
+    ".ics", ".ical", ".vcf", ".vcard", ".srt", ".vtt", ".ass", ".ssa",
     ".tex", ".latex", ".bib", ".org", ".csv", ".tsv", ".diff", ".patch",
     # Programming languages
     ".py", ".pyw", ".pyi", ".pyx",
@@ -222,10 +230,10 @@ TEXT_FILENAMES: frozenset[str] = frozenset({
 # Files that are never worth rendering: installers, disk images, compiled code,
 # and proprietary formats the built-in viewer cannot decode.
 KNOWN_BINARY_EXTENSIONS: frozenset[str] = frozenset({
-    ".dmg", ".pkg", ".app", ".exe", ".msi", ".rpm", ".ipa",
+    ".dmg", ".pkg", ".app", ".exe", ".msi", ".ipa",
     ".iso", ".img", ".vdi", ".vmdk", ".qcow2",
     ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyd",
-    ".zst", ".lz4", ".cab", ".cpio",
+    ".cab", ".cpio",
     ".vsd", ".sketch", ".ai", ".blend", ".max", ".3ds",
     ".eot",
 })
@@ -245,6 +253,9 @@ MAX_RENDER_SIZE: dict[PanelId, int] = {
     PanelId.IMAGE: 50 * 1024 * 1024,
     PanelId.DIFF: 20 * 1024 * 1024,
     PanelId.HAR: 100 * 1024 * 1024,
+    PanelId.CALENDAR: 50 * 1024 * 1024,
+    PanelId.CONTACT: 50 * 1024 * 1024,
+    PanelId.SUBTITLE: 20 * 1024 * 1024,
     PanelId.GEO: 100 * 1024 * 1024,
 }
 
@@ -280,7 +291,9 @@ _ARCHIVE_MAGICS: tuple[bytes, ...] = (
     b"Rar!\x1a\x07",
     b"\x1f\x8b",
     b"\xfd7zXZ\x00",
-    b"\x28\xb5\x2f\xfd",
+    b"\x28\xb5\x2f\xfd",  # Zstandard
+    b"\x04\x22\x4d\x18",  # LZ4
+    b"\xed\xab\xee\xdb",  # RPM
 )
 
 _IMAGE_MAGICS: tuple[bytes, ...] = (

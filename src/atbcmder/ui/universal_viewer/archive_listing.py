@@ -1,18 +1,19 @@
 """Archive manifest listing for ArchiveInspectorPanel (Qt-free, cancellable).
 
 ``list_archive`` reads the member table of zip/jar/whl/apk, tar (plain or
-gz/bz2/xz compressed), single-stream .gz/.bz2/.xz/.lzma, 7z and rar files.  It
+gz/bz2/xz/zst/lz4 compressed), single streams in these formats, 7z and rar files and
+Debian and RPM packages.  It
 checks a cancellation callback between members, stops after ``max_entries``,
 detects encrypted members (ZIP, 7z, RAR), supports optional passwords for
 encrypted headers, and reports the true uncompressed size of single-stream files.
 """
 from __future__ import annotations
 
-import bz2
 import datetime
 import gzip
 import lzma
 import os
+import stat
 import struct
 import tarfile
 import zipfile
@@ -27,7 +28,9 @@ from atbcmder.core.archive_drivers import (
     get_driver,
 )
 
+from .compressed_stream import SHORT_TAR_EXTENSIONS, SINGLE_STREAM_EXTENSIONS, open_compressed, open_tar
 from .deb_reader import open_deb_tar, read_control
+from .rpm_reader import read_rpm_header
 
 #: (name, size, packed, modified, crc_or_mode, is_dir)
 Entry = tuple[str, int, int, str, str, bool]
@@ -36,10 +39,9 @@ Cancelled = Callable[[], bool]
 BatchSink = Callable[[list[Entry], set[str]], None]
 
 ZIP_EXTENSIONS = frozenset({".zip", ".whl", ".jar", ".apk"})
-TAR_EXTENSIONS = frozenset({".tar", ".tgz", ".tbz2", ".txz"})
-SINGLE_STREAM_EXTENSIONS = frozenset({".gz", ".bz2", ".xz", ".lzma"})
-TAR_COMPOUND_SUFFIXES = (".tar.gz", ".tar.bz2", ".tar.xz")
-SUPPORTED_EXTENSIONS = ZIP_EXTENSIONS | TAR_EXTENSIONS | SINGLE_STREAM_EXTENSIONS | {".7z", ".rar", ".deb"}
+TAR_EXTENSIONS = frozenset({".tar", ".tgz", ".tbz2", ".txz"}) | SHORT_TAR_EXTENSIONS.keys()
+TAR_COMPOUND_SUFFIXES = (".tar.gz", ".tar.bz2", ".tar.xz", ".tar.zst", ".tar.lz4")
+SUPPORTED_EXTENSIONS = ZIP_EXTENSIONS | TAR_EXTENSIONS | SINGLE_STREAM_EXTENSIONS | {".7z", ".rar", ".deb", ".rpm"}
 
 MAX_ENTRIES = 200_000
 _STREAM_CHUNK = 1024 * 1024
@@ -123,7 +125,7 @@ def _list_zip(path: str, out: _Collector) -> None:
 
 
 def _list_tar(path: str, out: _Collector) -> None:
-    with tarfile.open(path, "r:*", encoding="utf-8", errors="surrogateescape") as tf:
+    with open_tar(path) as tf:
         _add_tar_members(tf, out)
 
 
@@ -139,6 +141,16 @@ def _list_deb(path: str, out: _Collector) -> None:
     out.listing.package = read_control(path)
     with open_deb_tar(path) as tf:
         _add_tar_members(tf, out)
+
+
+def _list_rpm(path: str, out: _Collector) -> None:
+    header = read_rpm_header(path)
+    out.listing.package = header.package()
+    for file in header.files():
+        is_dir = stat.S_ISDIR(file.mode)
+        size = 0 if is_dir else file.size
+        if not out.add((file.name, size, size, _stamp(file.modified), oct(file.mode)[-4:], is_dir)):
+            return
 
 
 def _stream_size(fh: BinaryIO, cancelled: Cancelled) -> int:
@@ -166,14 +178,9 @@ def _list_single(path: str, ext: str, out: _Collector) -> None:
             if packed >= 4:
                 raw.seek(-4, os.SEEK_END)
                 size = struct.unpack("<I", raw.read(4))[0]  # ISIZE (mod 2**32)
-    elif ext == ".bz2":
-        with bz2.open(path, "rb") as fh:
-            size = _stream_size(fh, out.cancelled)
-    elif ext in (".xz", ".lzma"):
-        with lzma.open(path, "rb") as fh:  # FORMAT_AUTO reads .xz and legacy .lzma
-            size = _stream_size(fh, out.cancelled)
     else:
-        raise ValueError(f"Unsupported single-stream format: {ext}")
+        with open_compressed(path, ext) as fh:
+            size = _stream_size(fh, out.cancelled)
     out.add((inner, size, packed, _stamp(os.path.getmtime(path)), "-", False))
 
 
@@ -276,6 +283,8 @@ def list_archive(
         _list_rar(path, out, password=password)
     elif ext == ".deb":
         _list_deb(path, out)
+    elif ext == ".rpm":
+        _list_rpm(path, out)
     elif ext in TAR_EXTENSIONS or lower.endswith(TAR_COMPOUND_SUFFIXES):
         _list_tar(path, out)
     elif ext in SINGLE_STREAM_EXTENSIONS:

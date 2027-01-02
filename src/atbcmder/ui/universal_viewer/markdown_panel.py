@@ -101,7 +101,7 @@ class MarkdownPanel(HtmlZoomMixin, BaseViewerPanel):
     # Larger files open in TextPanel.
     MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.MARKDOWN]
 
-    SUPPORTED_EXTENSIONS = frozenset({".md", ".markdown"})
+    SUPPORTED_EXTENSIONS = frozenset({".md", ".markdown", ".rst"})
 
     CAPABILITIES = (
         ViewerCapabilities.SEARCH
@@ -715,6 +715,7 @@ class MarkdownPanel(HtmlZoomMixin, BaseViewerPanel):
         self.info_label.setText(tr("Loading…"))
         dark = self._is_dark_theme()
         title = os.path.basename(filepath)
+        self.source_highlighter.set_language(".rst" if title.lower().endswith(".rst") else ".md")
         self._job.start(
             lambda ctx: load_markdown(
                 lambda: _open_regular_binary(filepath), is_dark=dark, title=title, context=ctx,

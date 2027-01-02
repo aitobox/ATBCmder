@@ -1,10 +1,12 @@
 """The ATBOffice engine is bundled without the parts ATBCmder never uses."""
 from __future__ import annotations
 
+import importlib.util
 import re
 import shutil
 import subprocess
 import sys
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 import pytest
@@ -58,6 +60,24 @@ def test_build_includes_and_excludes(script: str) -> None:
     assert set(EXCLUDES) <= excluded
     # The engine records its undo steps with these.
     assert not {f"atboffice.modules.{kind}.commands" for kind in ("writer", "spreadsheet", "presentation")} & excluded
+
+
+@pytest.mark.parametrize("script", BUILD_SCRIPTS)
+def test_exclusions_spare_the_modules_the_engine_needs(script: str) -> None:
+    """An exclusion such as "*.tests" also hits the engine's module for T.TEST."""
+    spec = importlib.util.find_spec("atboffice")
+    if spec is None or not spec.submodule_search_locations:
+        pytest.skip("needs atboffice")
+    root = Path(spec.submodule_search_locations[0])
+    modules = {
+        ".".join(("atboffice", *path.relative_to(root).with_suffix("").parts)).removesuffix(".__init__")
+        for path in root.rglob("*.py")
+    }
+    patterns = _flags(script, "--nofollow-import-to") - set(EXCLUDES)
+    hit = {m for m in modules if any(fnmatchcase(m, p) for p in patterns)}
+    assert not hit, f"left out of the build: {sorted(hit)}"
+    for package in ("numpy.tests", "pandas.core.testing", "anyio.tests"):
+        assert any(fnmatchcase(package, p) for p in patterns), package
 
 
 @pytest.mark.parametrize("script", BUILD_SCRIPTS)

@@ -117,6 +117,8 @@ fi
 # ATBOffice: only the Latin fonts (and their license) that stand in for Calibri, Cambria and Times New Roman.
 # Never use --include-package-data=atboffice: it adds 70 MB of CJK fonts, dictionaries and catalogs.
 OFFICE_FONT_DIR=$("$PYTHON_BIN" -c "import importlib.util as u; print(u.find_spec('atboffice').submodule_search_locations[0])")/resources/fonts
+# The "*.tests" exclusions below spare names starting with "at": ATBOffice computes T.TEST and
+# others in a module named "tests", and Nuitka lets an exclusion win over any inclusion.
 OFFICE_ARGS=()
 for font in "$OFFICE_FONT_DIR"/*.ttf "$OFFICE_FONT_DIR/OFL.txt"; do
     [ -f "$font" ] || { echo "❌ Error: $font is missing." >&2; exit 1; }
@@ -175,8 +177,10 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --include-data-dir=src/atbcmder/resources=atbcmder/resources \
     --include-data-dir=src/atbcmder/locale=atbcmder/locale \
     --include-data-dir=resource=resource \
-    --nofollow-import-to="*.tests" \
-    --nofollow-import-to="*.testing" \
+    --nofollow-import-to="[!a]*.tests" \
+    --nofollow-import-to="a[!t]*.tests" \
+    --nofollow-import-to="[!a]*.testing" \
+    --nofollow-import-to="a[!t]*.testing" \
     --nofollow-import-to=numpy.tests \
     --nofollow-import-to=numpy.typing.tests \
     --nofollow-import-to=fsspec.tests \

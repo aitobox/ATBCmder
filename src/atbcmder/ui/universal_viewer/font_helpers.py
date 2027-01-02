@@ -87,6 +87,17 @@ class FontMetadata:
     tables: list[str] = field(default_factory=list)
 
 
+def format_size(size_bytes: int) -> str:
+    size = float(max(0, size_bytes))
+    if size < 1024:
+        return f"{int(size)} B"
+    for unit in ("KB", "MB", "GB"):
+        size /= 1024.0
+        if size < 1024.0 or unit == "GB":
+            return f"{size:.1f} {unit}"
+    return f"{size:.1f} TB"
+
+
 def decode_woff2_to_sfnt(data: bytes) -> bytes:
     """Decode WOFF 2.0 bytes into SFNT bytes using optional ``fontTools`` + ``brotli``.
 
@@ -427,6 +438,43 @@ def parse_sfnt_metadata(raw_bytes: bytes, face_index: int = 0) -> FontMetadata:
         meta.codepoints = _parse_cmap_table(raw_bytes, off, length)
 
     return meta
+
+
+def build_sfnt(tables: dict[str, bytes]) -> bytes:
+    """A font file made of *tables*, for reading their metadata."""
+    offset = 12 + 16 * len(tables)
+    directory, body = struct.pack(">I4H", 0x00010000, len(tables), 0, 0, 0), b""
+    for tag, data in tables.items():
+        directory += struct.pack(">4s3I", tag.encode("latin-1"), 0, offset + len(body), len(data))
+        body += data + b"\0" * (-len(data) % 4)
+    return directory + body
+
+
+def rename_family(sfnt: bytes, family: str) -> Optional[bytes]:
+    """A copy of a font in which its only name is *family*; None if that is not possible.
+
+    Two fonts with the same name cannot be told apart by the font system.
+    """
+    if sfnt[:4] not in _SFNT_SIGNATURES or len(sfnt) < 12:
+        return None
+    postscript = family.replace(" ", "-")
+    records, strings = b"", b""
+    values = {1: family, 2: "Regular", 3: postscript, 4: family, 6: postscript}
+    for name_id, value in values.items():
+        encoded = value.encode("utf-16-be")
+        records += struct.pack(">6H", 3, 1, 0x409, name_id, len(encoded), len(strings))
+        strings += encoded
+    table = struct.pack(">3H", 0, len(values), 6 + len(records)) + records + strings
+    table += b"\0" * (-len(table) % 4)
+
+    result = bytearray(sfnt)
+    result += b"\0" * (-len(result) % 4)
+    for entry in range(12, min(12 + struct.unpack_from(">H", sfnt, 4)[0] * 16, len(sfnt) - 15), 16):
+        if result[entry:entry + 4] == b"name":
+            checksum = sum(struct.unpack(f">{len(table) // 4}I", table)) & 0xFFFFFFFF
+            struct.pack_into(">3I", result, entry + 4, checksum, len(result), len(table))
+            return bytes(result + table)
+    return None
 
 
 def format_codepoint(cp: int) -> str:

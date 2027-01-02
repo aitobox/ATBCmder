@@ -46,6 +46,7 @@ class _CountBar(QAbstractButton):
         super().__init__(parent)
         self.name = name
         self.count = -1
+        self.approximate = False
         self.fraction = 0.0
         self.setText(name)
         self.setToolTip(name)
@@ -54,10 +55,14 @@ class _CountBar(QAbstractButton):
         self.setAttribute(Qt.WidgetAttribute.WA_Hover)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
-    def set_count(self, count: int, largest: int) -> None:
+    def count_text(self) -> str:
+        return f"{'~' if self.approximate else ''}{self.count:,}" if self.count >= 0 else "…"
+
+    def set_count(self, count: int, largest: int, *, approximate: bool = False) -> None:
         self.count = count
+        self.approximate = approximate
         self.fraction = count / largest if count > 0 and largest else 0.0
-        self.setAccessibleName(f"{self.name} ({count:,})" if count >= 0 else self.name)
+        self.setAccessibleName(f"{self.name} ({self.count_text()})" if count >= 0 else self.name)
         self.update()
 
     def sizeHint(self) -> QSize:
@@ -75,7 +80,7 @@ class _CountBar(QAbstractButton):
         painter.setPen(QColor(tokens.text))
         inner = self.rect().adjusted(space("sm"), 0, -space("sm"), 0)
         metrics = painter.fontMetrics()
-        count = f"{self.count:,}" if self.count >= 0 else "…"
+        count = self.count_text()
         painter.drawText(inner, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, count)
         width = max(inner.width() - metrics.horizontalAdvance(count) - space("sm"), 0)
         painter.drawText(
@@ -95,6 +100,7 @@ class DatabaseOverviewWidget(QWidget):
         self._filepath = ""
         self._info: Optional[DatabaseInfo] = None
         self._counts: dict[str, int] = {}
+        self._approximate: set[str] = set()
         self._bars: dict[str, _CountBar] = {}
         self._problems: Optional[list[str]] = None
         self._check_error = ""
@@ -169,6 +175,7 @@ class DatabaseOverviewWidget(QWidget):
         self._filepath = ""
         self._info = None
         self._counts = {}
+        self._approximate = set()
         self._problems = None
         self._check_error = ""
         self._cancelled = False
@@ -177,9 +184,10 @@ class DatabaseOverviewWidget(QWidget):
         self._render_ranking()
         self._render_check()
 
-    def set_row_count(self, name: str, count: int) -> None:
+    def set_row_count(self, name: str, count: int, *, approximate: bool = False) -> None:
         if name in self._counts:
             self._counts[name] = count
+            (self._approximate.add if approximate else self._approximate.discard)(name)
             self._render_ranking()
 
     def ranked_names(self) -> list[str]:
@@ -228,7 +236,7 @@ class DatabaseOverviewWidget(QWidget):
                 bar = _CountBar(name, self)
                 bar.clicked.connect(lambda _checked=False, n=name: self.table_requested.emit(n))
                 self._bars[name] = bar
-            bar.set_count(self._counts[name], largest)
+            bar.set_count(self._counts[name], largest, approximate=name in self._approximate)
             if self._ranking.indexOf(bar) != position:
                 self._ranking.removeWidget(bar)
                 self._ranking.insertWidget(position, bar)

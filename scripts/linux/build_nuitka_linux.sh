@@ -39,7 +39,7 @@ fi
 "$PY" scripts/check_cloud_dependencies.py
 "$PY" -m scripts.compile_mo
 
-EXTRA_ARGS=( "--include-package=ebooklib" )
+EXTRA_ARGS=()
 if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then
     EXTRA_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
     EXTRA_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )
@@ -114,6 +114,17 @@ PYTHONPATH=src "$PY" -m nuitka \
     --include-package=py7zr \
     --include-package=pyzipper \
     --include-package=markdown \
+    --include-package=markdown_it \
+    --include-package=mdit_py_plugins \
+    --include-package=mdurl \
+    --include-package=python_calamine \
+    --include-package=msgspec \
+    --include-package=zstandard \
+    --include-package=lz4 \
+    --include-package=msgpack \
+    --include-package=cbor2 \
+    --include-package=docutils \
+    --include-package=psd_tools \
     --include-package=pygments \
     --include-package=mutagen \
     --include-package=yaml \

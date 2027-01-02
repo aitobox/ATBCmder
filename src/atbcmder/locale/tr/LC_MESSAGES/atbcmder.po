@@ -4359,11 +4359,10 @@ msgstr "Tahmini varış tarihi: Yok"
 msgid "EXIF Metadata"
 msgstr "EXIF Meta Verileri"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:763
-msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
-msgstr ""
-"E-kitap desteği yüklü değil.\nŞununla yükleyin: pip install eboo"
-"klib"
+#~ msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
+#~ msgstr ""
+#~ "E-kitap desteği yüklü değil.\nŞununla yükleyin: pip install eboo"
+#~ "klib"
 
 #: src/atbcmder/ui/main_window.py:1193
 msgid "Edit"
@@ -6870,12 +6869,12 @@ msgstr "Sol:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Sol: %d satır  |  Sağ: %d satır  |  %d fark"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"Eski Excel (XLS) önizlemesi 'xlrd' kitaplığını gerektirir. Lütfe"
-"n XLSX'e dönüştürün."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "Eski Excel (XLS) önizlemesi 'xlrd' kitaplığını gerektirir. Lütfe"
+#~ "n XLSX'e dönüştürün."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -14107,18 +14106,16 @@ msgstr "örneğin ^test_.*\\.py$, \\d+ (normal ifade)"
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
 msgstr "örneğin txt, test, *.py (joker karakterler ve alt dizeler)"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:127
-msgid "ebooklib is not installed. Install it with: pip install ebooklib"
-msgstr "ebooklib yüklü değil. Şununla yükleyin: pip install ebooklib"
+#~ msgid "ebooklib is not installed. Install it with: pip install ebooklib"
+#~ msgstr "ebooklib yüklü değil. Şununla yükleyin: pip install ebooklib"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:337
-msgid ""
-"ebooklib or PySide6-WebEngine is not available.\nInstall them to"
-" enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
-msgstr ""
-"ebooklib veya PySide6-WebEngine mevcut değil.\nEPUB desteğini et"
-"kinleştirmek için bunları yükleyin:\n  pip kurulumu ebooklib PyS"
-"ide6-WebEngine"
+#~ msgid ""
+#~ "ebooklib or PySide6-WebEngine is not available.\nInstall them to"
+#~ " enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
+#~ msgstr ""
+#~ "ebooklib veya PySide6-WebEngine mevcut değil.\nEPUB desteğini et"
+#~ "kinleştirmek için bunları yükleyin:\n  pip kurulumu ebooklib PyS"
+#~ "ide6-WebEngine"
 
 msgid "error"
 msgstr "hata"
@@ -18098,13 +18095,11 @@ msgstr "Grafik"
 msgid "Copy Selected Text"
 msgstr "Seçili Metni Kopyala"
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
-msgid "Count: %d"
-msgstr "Sayı: %d"
+#~ msgid "Count: %d"
+#~ msgstr "Sayı: %d"
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
-msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
-msgstr "Sayı: %d  |  Toplam: %s  |  Ort.: %s  |  En Az: %s  |  En Çok: %s"
+#~ msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
+#~ msgstr "Sayı: %d  |  Toplam: %s  |  Ort.: %s  |  En Az: %s  |  En Çok: %s"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
@@ -18391,9 +18386,8 @@ msgstr "Sepya"
 msgid "Serif"
 msgstr "Tırnaklı"
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
-msgid "Slide %d"
-msgstr "Slayt %d"
+#~ msgid "Slide %d"
+#~ msgstr "Slayt %d"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
@@ -19669,3 +19663,1056 @@ msgstr "Kilidi Aç…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "Desteklenmeyen eski ikili dosya biçimi."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr ""
+"Yüklü kitaplıkların hiçbiri bu elektronik tablo biçimini okuyamı"
+"yor."
+
+#: src/atbcmder/ui/main_window.py:2472
+#: src/atbcmder/ui/universal_viewer/remote_page.py:58
+msgid "%s is on a server and %s large."
+msgstr "%s bir sunucuda ve boyutu %s."
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:37
+msgid "Added"
+msgstr "Eklendi"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:58
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:68
+#: src/atbcmder/ui/universal_viewer/people_panel.py:249
+msgid "Address"
+msgstr "Adres"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:169
+msgid "Alternative names"
+msgstr "Diğer adlar"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:123
+msgid "Annotations"
+msgstr "Ek açıklamalar"
+
+#: src/atbcmder/ui/universal_viewer/archive_type_bar.py:148
+msgid "Any Size"
+msgstr "Tüm boyutlar"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1167
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:104
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:68
+msgid "Architecture"
+msgstr "Mimari"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:623
+msgid "Archives inside archives open only %d levels deep."
+msgstr ""
+"Arşivlerin içindeki arşivler en fazla %d düzey derinliğe kadar a"
+"çılır."
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Area"
+msgstr "Alan"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:119
+msgid "Attachments"
+msgstr "Ekler"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:189
+msgid "Attendees"
+msgstr "Katılımcılar"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+msgid "Author"
+msgstr "Yazar"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:157
+msgid "Binary"
+msgstr "İkili"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:250
+msgid "Birthday"
+msgstr "Doğum günü"
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Blend Mode"
+msgstr "Karışım modu"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:106
+msgid "Byte Order"
+msgstr "Bayt sırası"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:28
+msgid "Caution"
+msgstr "Uyarı"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:206
+msgid "Certificate"
+msgstr "Sertifika"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:152
+msgid "Certificate authority"
+msgstr "Sertifika yetkilisi"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:159
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:227
+msgid "Certificate request"
+msgstr "Sertifika isteği"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:190
+msgid "Certificates"
+msgstr "Sertifikalar"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:265
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:567
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:684
+msgid "Chapters"
+msgstr "Bölümler"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:23
+msgid "Chunks"
+msgstr "Parçalar"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:264
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1485
+msgid "Column Filters"
+msgstr "Sütun filtreleri"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:62
+msgid "Comment"
+msgstr "Yorum"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:339
+msgid "Compare with Opposite Panel"
+msgstr "Karşı panelle karşılaştır"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:252
+msgid ""
+"Compiled for Python %s. Only files for Python %s can be disassem"
+"bled."
+msgstr ""
+"Python %s için derlenmiş. Yalnızca Python %s dosyaları ayrıştırı"
+"labilir."
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:71
+msgid "Context length"
+msgstr "Bağlam uzunluğu"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Cookies"
+msgstr "Çerezler"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:187
+msgid "Coordinates"
+msgstr "Koordinatlar"
+
+#: src/atbcmder/ui/universal_viewer/quick_copy.py:80
+msgid "Copy All Text"
+msgstr "Tüm metni kopyala"
+
+#: src/atbcmder/ui/universal_viewer/data_table.py:290
+msgid "Copy Row"
+msgstr "Satırı kopyala"
+
+#: src/atbcmder/ui/universal_viewer/hex_view.py:338
+msgid "Copy as Hex"
+msgstr "Onaltılık olarak kopyala"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:902
+msgid "Copy as JSON"
+msgstr "JSON olarak kopyala"
+
+#: src/atbcmder/ui/universal_viewer/hex_view.py:338
+msgid "Copy as Text"
+msgstr "Metin olarak kopyala"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:902
+msgid "Copy as YAML"
+msgstr "YAML olarak kopyala"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:21
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:59
+msgid "Created by"
+msgstr "Oluşturan"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Daily"
+msgstr "Günlük"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:38
+msgid "Deleted"
+msgstr "Silindi"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:291
+msgid "Dimensions"
+msgstr "Boyutlar"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:105
+msgid "Distance"
+msgstr "Mesafe"
+
+#: src/atbcmder/ui/universal_viewer/remote_page.py:79
+msgid "Download File"
+msgstr "Dosyayı indir"
+
+#: src/atbcmder/ui/main_window.py:2472
+msgid "Download it now?"
+msgstr "Şimdi indirilsin mi?"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:214
+#: src/atbcmder/ui/universal_viewer/people_panel.py:248
+msgid "E-mail"
+msgstr "E-posta"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:75
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:109
+msgid "Elevation"
+msgstr "Yükseklik"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:110
+msgid "Elevation gain"
+msgstr "Toplam tırmanış"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:70
+msgid "Empty"
+msgstr "Boş"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:196
+msgid "Encrypted private key"
+msgstr "Şifrelenmiş özel anahtar"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:41
+msgid "End"
+msgstr "Bitiş"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:107
+msgid "Entry Point"
+msgstr "Giriş noktası"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:144
+msgid "Expired"
+msgstr "Süresi doldu"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:130
+msgid "Expired certificates: %d"
+msgstr "Süresi dolan sertifikalar: %d"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:148
+msgid "Expires in %d days"
+msgstr "%d gün içinde süresi dolacak"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:295
+#: src/atbcmder/ui/universal_viewer/email_panel.py:901
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1067
+msgid "Export to PDF"
+msgstr "PDF olarak dışa aktar"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:954
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:957
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:694
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1322
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1325
+msgid "Exporting…"
+msgstr "Dışa aktarılıyor…"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Exports"
+msgstr "Dışa aktarılanlar"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:82
+msgid "Faces"
+msgstr "Yüzler"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:102
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:186
+msgid "Features"
+msgstr "Harita öğeleri"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:94
+#: src/atbcmder/ui/universal_viewer/structured_panel.py:57
+#: src/atbcmder/ui/universal_viewer/har_panel.py:128
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:204
+#: src/atbcmder/ui/universal_viewer/bytecode_panel.py:44
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:156
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:187
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:38
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:134
+msgid "File too large"
+msgstr "Dosya çok büyük"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:115
+msgid "Finished"
+msgstr "Tamamlandı"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:382
+msgid "Fit Width"
+msgstr "Genişliğe sığdır"
+
+#: src/atbcmder/ui/universal_viewer/font_compare.py:63
+msgid "Font"
+msgstr "Yazı tipi"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:127
+msgid "Form Fields"
+msgstr "Form alanları"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:103
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:67
+msgid "Format"
+msgstr "Biçim"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:116
+msgid "Front"
+msgstr "Ön"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:22
+msgid "Groups"
+msgstr "Gruplar"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:182
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:287
+msgid "Hardware Decoding"
+msgstr "Donanımla kod çözme"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Headers"
+msgstr "Üst bilgiler"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:97
+msgid "Host"
+msgstr "Ana bilgisayar"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+msgid "Important"
+msgstr "Önemli"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:343
+msgid "Imports"
+msgstr "İçe aktarılanlar"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:261
+#: src/atbcmder/ui/universal_viewer/array_panel.py:262
+msgid "Index along axis %d"
+msgstr "%d. eksendeki dizin"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1169
+msgid "Installed size"
+msgstr "Kurulu boyut"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:57
+msgid "Interval"
+msgstr "Aralık"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:166
+msgid "Issuer"
+msgstr "Veren"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:359
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1225
+msgid "Kerning"
+msgstr "Harf çifti aralığı"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:66
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:73
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:113
+msgid "Latitude"
+msgstr "Enlem"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1723
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1729
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:18
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:72
+msgid "Layers"
+msgstr "Katmanlar"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:65
+msgid "Length"
+msgstr "Uzunluk"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Libraries"
+msgstr "Kitaplıklar"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:63
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:65
+msgid "Library"
+msgstr "Kitaplık"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Line"
+msgstr "Çizgi"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:164
+#: src/atbcmder/ui/universal_viewer/people_panel.py:187
+msgid "Location"
+msgstr "Konum"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:67
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:74
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:114
+msgid "Longitude"
+msgstr "Boylam"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1168
+msgid "Maintainer"
+msgstr "Bakımcı"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:185
+msgid "Map"
+msgstr "Harita"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:87
+msgid "Materials"
+msgstr "Malzemeler"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1288
+msgid "Max"
+msgstr "En büyük"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:300
+msgid "Mean"
+msgstr "Ortalama"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:292
+msgid "Memory order"
+msgstr "Bellek sırası"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:95
+#: src/atbcmder/ui/universal_viewer/har_panel.py:174
+msgid "Method"
+msgstr "Yöntem"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1288
+msgid "Min"
+msgstr "En küçük"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:433
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1420
+msgid "Minify"
+msgstr "Küçült"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:71
+#: src/atbcmder/ui/universal_viewer/array_panel.py:298
+msgid "Minimum"
+msgstr "En az"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:29
+msgid "Module"
+msgstr "Modül"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Monthly"
+msgstr "Aylık"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1349
+msgid "Next Bookmark"
+msgstr "Sonraki yer imi"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1351
+msgid "Next Section"
+msgstr "Sonraki bölüm"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:152
+msgid "No changed files were recognized in this patch."
+msgstr "Bu yamada değiştirilmiş dosya bulunamadı."
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:120
+msgid "No entries found."
+msgstr "Girdi bulunamadı."
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:204
+msgid "No text content."
+msgstr "Metin içeriği yok."
+
+#: src/atbcmder/ui/universal_viewer/quick_copy.py:157
+msgid "No text could be copied from this file."
+msgstr "Bu dosyadan metin kopyalanamadı."
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:88
+msgid "Nodes"
+msgstr "Düğümler"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1284
+msgid "Non-empty"
+msgstr "Dolu"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:146
+msgid "Not yet valid"
+msgstr "Henüz geçerli değil"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+#: src/atbcmder/ui/universal_viewer/people_panel.py:252
+msgid "Note"
+msgstr "Not"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+msgid "Object File"
+msgstr "Nesne dosyası"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:83
+msgid "Objects"
+msgstr "Nesneler"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:59
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:48
+msgid "Offset"
+msgstr "Konum farkı"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:162
+msgid "Only the first %d columns are shown."
+msgstr "Yalnızca ilk %d sütun gösteriliyor."
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Opacity"
+msgstr "Opaklık"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:212
+#: src/atbcmder/ui/universal_viewer/people_panel.py:245
+msgid "Organization"
+msgstr "Kuruluş"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:188
+msgid "Organizer"
+msgstr "Düzenleyen"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:212
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:128
+msgid "Overview"
+msgstr "Genel bakış"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:214
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:215
+msgid "Page"
+msgstr "Sayfa"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:46
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:69
+msgid "Parameters"
+msgstr "Parametreler"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:213
+#: src/atbcmder/ui/universal_viewer/people_panel.py:247
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:342
+msgid "Pickle protocol"
+msgstr "Pickle protokolü"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:342
+msgid "Pickles in this file"
+msgstr "Bu dosyadaki Pickle verileri"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:57
+msgid "Pieces"
+msgstr "Dosya parçaları"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Point"
+msgstr "Nokta"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:64
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:103
+msgid "Points"
+msgstr "Noktalar"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1350
+msgid "Previous Bookmark"
+msgstr "Önceki yer imi"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1352
+msgid "Previous Section"
+msgstr "Önceki bölüm"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:63
+msgid "Private"
+msgstr "Özel"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:196
+msgid "Private key"
+msgstr "Özel anahtar"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:163
+msgid "Problem"
+msgstr "Sorun"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+msgid "Program"
+msgstr "Program"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:170
+msgid "Public key"
+msgstr "Ortak anahtar"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:60
+msgid "Publisher"
+msgstr "Yayıncı"
+
+#: src/atbcmder/ui/universal_viewer/opposite_file.py:31
+msgid "Put the cursor on a file in the opposite panel to compare with it."
+msgstr ""
+"Karşılaştırmak için imleci karşı paneldeki bir dosyanın üzerine "
+"getirin."
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:243
+msgid "Python version"
+msgstr "Python sürümü"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:181
+msgid "Query"
+msgstr "Sorgu"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:39
+msgid "Renamed"
+msgstr "Yeniden adlandırıldı"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:165
+#: src/atbcmder/ui/universal_viewer/people_panel.py:186
+msgid "Repeats"
+msgstr "Yineleme"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:662
+msgid "Reported by %s"
+msgstr "Bildiren: %s"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:184
+msgid "Request"
+msgstr "İstek"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Request body"
+msgstr "İstek gövdesi"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1172
+msgid "Requires"
+msgstr "Gereksinimler"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:184
+msgid "Response"
+msgstr "Yanıt"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Response body"
+msgstr "Yanıt gövdesi"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:381
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1917
+msgid "Right to Left"
+msgstr "Sağdan sola"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:21
+msgid "Row Groups"
+msgstr "Satır grupları"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:54
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:171
+#: src/atbcmder/ui/universal_viewer/array_panel.py:329
+#: src/atbcmder/ui/universal_viewer/array_panel.py:331
+#: src/atbcmder/ui/universal_viewer/record_table.py:383
+msgid "Rows"
+msgstr "Satırlar"
+
+#: src/atbcmder/ui/universal_viewer/record_table.py:384
+msgid "Rows: %s"
+msgstr "Satırlar: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:357
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1224
+msgid "Sample Texts"
+msgstr "Örnek metinler"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Sections"
+msgstr "Kısımlar"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:104
+msgid "Segments"
+msgstr "Kesimler"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1299
+msgid "Selection too large to copy (%d cells)"
+msgstr "Seçim kopyalanamayacak kadar büyük (%d hücre)"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:154
+msgid "Self-signed"
+msgstr "Kendinden imzalı"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:173
+msgid "Serial number"
+msgstr "Seri numarası"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:22
+#: src/atbcmder/ui/universal_viewer/array_panel.py:134
+#: src/atbcmder/ui/universal_viewer/array_panel.py:289
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:44
+msgid "Shape"
+msgstr "Şekil"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:87
+msgid "Show Formatting Tags"
+msgstr "Biçimlendirme etiketlerini göster"
+
+#: src/atbcmder/ui/universal_viewer/notebook_folding.py:54
+msgid "Show all %d lines"
+msgstr "Tüm %d satırı göster"
+
+#: src/atbcmder/ui/universal_viewer/notebook_folding.py:52
+msgid "Show less"
+msgstr "Daha az göster"
+
+#: src/atbcmder/ui/universal_viewer/log_filter_bar.py:157
+msgid "Show or hide lines by severity"
+msgstr "Satırları önem derecesine göre göster veya gizle"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1719
+msgid "Show the RAW data instead of the preview"
+msgstr "Önizleme yerine RAW verilerini göster"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:116
+msgid "Side"
+msgstr "Yan"
+
+#: src/atbcmder/ui/universal_viewer/image_compare.py:287
+msgid "Side by Side"
+msgstr "Yan yana"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:110
+msgid "Signature (not verified)"
+msgstr "İmza (doğrulanmadı)"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:171
+msgid "Signature algorithm"
+msgstr "İmza algoritması"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:79
+msgid "Simplified drawing"
+msgstr "Basitleştirilmiş çizim"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:328
+msgid "Slice:"
+msgstr "Dilim:"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:61
+msgid "Source"
+msgstr "Kaynak"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:260
+msgid "Source file"
+msgstr "Kaynak dosya"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:245
+msgid "Source hash"
+msgstr "Kaynak karması"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:248
+msgid "Source modified"
+msgstr "Kaynak değiştirilme tarihi"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:249
+msgid "Source size"
+msgstr "Kaynak boyutu"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:43
+msgid "Speaker / Style"
+msgstr "Konuşmacı / Stil"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:301
+msgid "Standard deviation"
+msgstr "Standart sapma"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:115
+#: src/atbcmder/ui/universal_viewer/har_panel.py:178
+msgid "Started"
+msgstr "Başlangıç"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:305
+msgid "Statistics from a sample"
+msgstr "Örneklem istatistikleri"
+
+#: src/atbcmder/ui/universal_viewer/mailbox_panel.py:28
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
+msgid "Subject"
+msgstr "Konu"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1287
+msgid "Sum"
+msgstr "Toplam"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+msgid "Summary"
+msgstr "Özet"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:85
+msgid "Surface Area"
+msgstr "Yüzey alanı"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1343
+msgid "Syntax error at character %d"
+msgstr "%d. karakterde söz dizimi hatası"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:428
+#: src/atbcmder/ui/universal_viewer/data_panel.py:595
+msgid "Table"
+msgstr "Tablo"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:70
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:77
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:107
+msgid "Tensors"
+msgstr "Tensörler"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:126
+msgid "The coordinates are not degrees, so distances cannot be calculated."
+msgstr ""
+"Koordinatlar derece cinsinden olmadığından mesafeler hesaplanamı"
+"yor."
+
+#: src/atbcmder/ui/universal_viewer/fb2_reader.py:74
+#: src/atbcmder/ui/universal_viewer/fb2_reader.py:176
+#: src/atbcmder/ui/universal_viewer/mesh_reader.py:104
+#: src/atbcmder/ui/universal_viewer/mesh_reader.py:114
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:115
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:44
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:51
+msgid "The file is damaged or incomplete."
+msgstr "Dosya hasarlı veya eksik."
+
+#: src/atbcmder/ui/universal_viewer/model_header_reader.py:121
+msgid ""
+"The file is shorter than its header says; the download may be in"
+"complete."
+msgstr ""
+"Dosya, üst bilgisinde belirtilenden daha kısa; indirme eksik kal"
+"mış olabilir."
+
+#: src/atbcmder/ui/universal_viewer/model_header_reader.py:89
+msgid "The header of this model file is damaged."
+msgstr "Bu model dosyasının üst bilgisi hasarlı."
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:161
+msgid "The key itself is not shown."
+msgstr "Anahtarın kendisi gösterilmez."
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:137
+msgid "The link text shows a different address: %s"
+msgstr "Bağlantı metni farklı bir adres gösteriyor: %s"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:263
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:334
+msgid "The listing is too long and was cut."
+msgstr "Liste çok uzun olduğundan kısaltıldı."
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:233
+msgid "The signature of this request is not valid."
+msgstr "Bu isteğin imzası geçerli değil."
+
+#: src/atbcmder/ui/universal_viewer/hdf5_source.py:125
+msgid "The values are stored in other files."
+msgstr "Değerler başka dosyalarda saklanıyor."
+
+#: src/atbcmder/ui/universal_viewer/har_reader.py:46
+msgid "This JSON file is not an HTTP archive."
+msgstr "Bu JSON dosyası bir HTTP arşivi değil."
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:187
+msgid "This archive contains no arrays."
+msgstr "Bu arşiv dizi içermiyor."
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:105
+msgid ""
+"This array contains pickled Python objects. Loading them could r"
+"un code, so they are not shown."
+msgstr ""
+"Bu dizi, Pickle ile kaydedilmiş Python nesneleri içeriyor. Yükle"
+"nmeleri kod çalıştırabileceğinden gösterilmiyorlar."
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:128
+msgid "This array is too large to unpack for a preview."
+msgstr "Bu dizi, önizleme için açılamayacak kadar büyük."
+
+#: src/atbcmder/ui/universal_viewer/epub_book.py:314
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:48
+msgid "This book is copy-protected and cannot be shown."
+msgstr "Bu kitap kopya korumalı olduğundan gösterilemiyor."
+
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:96
+msgid "This comic book contains no pages."
+msgstr "Bu çizgi roman sayfa içermiyor."
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:73
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:128
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:143
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:150
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:176
+msgid "This file contains no readable certificate."
+msgstr "Bu dosya okunabilir bir sertifika içermiyor."
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:124
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:83
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:144
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:272
+msgid "This file contains no readable map data."
+msgstr "Bu dosya okunabilir harita verisi içermiyor."
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:95
+msgid "This file contains no tables."
+msgstr "Bu dosya tablo içermiyor."
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:265
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:338
+msgid "This file is damaged: %s"
+msgstr "Bu dosya hasarlı: %s"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:83
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:174
+msgid "This file is password-protected."
+msgstr "Bu dosya parola korumalı."
+
+#: src/atbcmder/ui/universal_viewer/notebook_helpers.py:784
+msgid "This interactive output (%s) is only available in Jupyter."
+msgstr "Bu etkileşimli çıktı (%s) yalnızca Jupyter'de kullanılabilir."
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:240
+msgid "This is not a compiled Python file."
+msgstr "Bu, derlenmiş bir Python dosyası değil."
+
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:79
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:93
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:146
+msgid "This is not a readable comic book archive."
+msgstr "Bu, okunabilir bir çizgi roman arşivi değil."
+
+#: src/atbcmder/ui/universal_viewer/epub_book.py:78
+#: src/atbcmder/ui/universal_viewer/epub_book.py:103
+#: src/atbcmder/ui/universal_viewer/epub_book.py:108
+#: src/atbcmder/ui/universal_viewer/epub_book.py:119
+#: src/atbcmder/ui/universal_viewer/epub_book.py:182
+#: src/atbcmder/ui/universal_viewer/epub_book.py:193
+#: src/atbcmder/ui/universal_viewer/epub_book.py:263
+msgid "This is not a valid EPUB file."
+msgstr "Bu, geçerli bir EPUB dosyası değil."
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:80
+#: src/atbcmder/ui/universal_viewer/array_reader.py:94
+#: src/atbcmder/ui/universal_viewer/array_reader.py:114
+msgid "This is not a valid NumPy file."
+msgstr "Bu, geçerli bir NumPy dosyası değil."
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:45
+msgid "This is not a valid torrent file."
+msgstr "Bu, geçerli bir torrent dosyası değil."
+
+#: src/atbcmder/ui/universal_viewer/mailbox_panel.py:61
+msgid "This mailbox contains no messages."
+msgstr "Bu posta kutusu ileti içermiyor."
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:112
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1685
+#: src/atbcmder/ui/universal_viewer/optional_package.py:14
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:977
+msgid "This needs the optional Python package '%s'."
+msgstr "Bunun için isteğe bağlı '%s' Python paketi gerekiyor."
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:274
+msgid "This page cannot be decoded."
+msgstr "Bu sayfanın kodu çözülemiyor."
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:76
+msgid "Time"
+msgstr "Zaman"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:185
+msgid "Time Zone"
+msgstr "Saat dilimi"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:182
+msgid "Timings"
+msgstr "Süreler"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+msgid "Tip"
+msgstr "İpucu"
+
+#: src/atbcmder/ui/universal_viewer/epub_bookmarks.py:124
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1348
+msgid "Toggle Bookmark"
+msgstr "Yer imini aç/kapat"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:66
+msgid "Trackers"
+msgstr "İzleyiciler"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:76
+msgid "Types"
+msgstr "Türler"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:423
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1226
+msgid "Unicode Block"
+msgstr "Unicode bloğu"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:63
+msgid "Until"
+msgstr "Bitiş tarihi"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:150
+msgid "Valid"
+msgstr "Geçerli"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:167
+msgid "Valid from"
+msgstr "Geçerlilik başlangıcı"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:168
+msgid "Valid until"
+msgstr "Geçerlilik sonu"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:81
+msgid "Vertices"
+msgstr "Köşeler"
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Visible"
+msgstr "Görünür"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:86
+msgid "Volume"
+msgstr "Hacim"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:77
+msgid "Watertight"
+msgstr "Kapalı model"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:65
+msgid "Web seeds"
+msgstr "Web kaynakları"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Weekly"
+msgstr "Haftalık"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Yearly"
+msgstr "Yıllık"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:23
+msgid "equals"
+msgstr "eşittir"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:24
+msgid "is empty"
+msgstr "boş"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:25
+msgid "is not empty"
+msgstr "boş değil"
+
+#: src/atbcmder/ui/universal_viewer/font_compare.py:240
+msgid "x-Height / Cap Height"
+msgstr "x yüksekliği / büyük harf yüksekliği"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
+msgid "Issued To"
+msgstr "Verilen"

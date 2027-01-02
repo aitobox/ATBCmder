@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QApplication
 
 from atbcmder.ui.universal_viewer.archive_panel import ArchiveInspectorPanel
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+from tests.viewer._loading import wait_loaded
 
 
 def test_archive_panel_zip(tmp_path, qapp: QApplication):
@@ -22,6 +23,7 @@ def test_archive_panel_zip(tmp_path, qapp: QApplication):
 
     panel = ArchiveInspectorPanel()
     panel.load(zip_path)
+    wait_loaded(panel)
     assert panel.is_loaded is True
     assert panel.error_banner.isHidden()
 
@@ -56,6 +58,7 @@ def test_archive_panel_tar(tmp_path, qapp: QApplication):
 
     panel = ArchiveInspectorPanel()
     panel.load(tar_path)
+    wait_loaded(panel)
     assert panel.is_loaded is True
     assert panel.error_banner.isHidden()
     assert panel.tree.topLevelItemCount() == 1
@@ -70,6 +73,7 @@ def test_archive_panel_7z(tmp_path, qapp: QApplication):
 
     panel = ArchiveInspectorPanel()
     panel.load(sz_path)
+    wait_loaded(panel)
     assert panel.is_loaded is True
     assert panel.error_banner.isHidden()
     assert panel.format_badge.text() == "7Z"
@@ -84,6 +88,7 @@ def test_archive_corrupt(tmp_path, qapp: QApplication):
 
     panel = ArchiveInspectorPanel()
     panel.load(str(corrupt_zip))
+    wait_loaded(panel)
     assert not panel.error_banner.isHidden()
     panel.cleanup()
     panel.deleteLater()
@@ -109,6 +114,7 @@ def test_archive_panel_standalone_gzip(tmp_path, qapp: QApplication):
 
     panel = ArchiveInspectorPanel()
     panel.load(gz_path)
+    wait_loaded(panel)
     assert panel.is_loaded is True
     assert panel.error_banner.isHidden()
     assert panel.tree.topLevelItemCount() == 1
@@ -137,6 +143,7 @@ def test_archive_numeric_sorting(tmp_path, qapp: QApplication):
 
     panel = ArchiveInspectorPanel()
     panel.load(zip_path)
+    wait_loaded(panel)
 
     # Sort column 1 (Size) ascending
     panel.tree.sortByColumn(1, Qt.SortOrder.AscendingOrder)
@@ -176,6 +183,7 @@ def test_archive_panel_chinese_zip_and_tar(tmp_path, qapp: QApplication):
 
     panel = ArchiveInspectorPanel()
     panel.load(str(zip_path))
+    wait_loaded(panel)
     assert panel.is_loaded is True
     assert panel.tree.topLevelItemCount() == 1
     item = panel.tree.topLevelItem(0)
@@ -193,6 +201,7 @@ def test_archive_panel_chinese_zip_and_tar(tmp_path, qapp: QApplication):
 
     panel2 = ArchiveInspectorPanel()
     panel2.load(tar_path)
+    wait_loaded(panel2)
     assert panel2.is_loaded is True
     assert panel2.tree.topLevelItemCount() == 1
     assert "归档目录/文档.txt" in panel2.tree.topLevelItem(0).text(0)
@@ -208,6 +217,7 @@ def test_archive_panel_rar(tmp_path, qapp: QApplication, monkeypatch):
     monkeypatch.setattr(archive_drivers, "_rar_tools_state", {"tool": False})
     panel = ArchiveInspectorPanel()
     panel.load(str(RAR_FIXTURES_DIR / "rar5-crc.rar"))
+    wait_loaded(panel)
     assert panel.error_banner.isHidden()
     assert panel.format_badge.text() == "RAR"
     assert panel.tree.topLevelItemCount() == 2
@@ -224,11 +234,13 @@ def test_archive_panel_rar_errors_show_banner(tmp_path, qapp: QApplication):
     from tests._paths import RAR_FIXTURES_DIR
     panel = ArchiveInspectorPanel()
     panel.load(str(RAR_FIXTURES_DIR / "rar5-hpsw.rar"))
+    wait_loaded(panel)
     assert not panel.error_banner.isHidden()
     assert "password" in panel.error_label.text().lower()
     bogus = tmp_path / "bogus.rar"
     bogus.write_bytes(b"not a rar at all" * 4)
     panel.load(str(bogus))
+    wait_loaded(panel)
     assert not panel.error_banner.isHidden()
     assert panel.tree.topLevelItemCount() == 0
 
@@ -238,6 +250,7 @@ def test_archive_panel_rar_marks_encrypted_members(qapp: QApplication):
     from tests._paths import RAR_FIXTURES_DIR
     panel = ArchiveInspectorPanel()
     panel.load(str(RAR_FIXTURES_DIR / "rar5-psw.rar"))
+    wait_loaded(panel)
     assert panel.error_banner.isHidden()
     assert all("🔒" in panel.tree.topLevelItem(i).text(5) for i in range(panel.tree.topLevelItemCount()))
 
@@ -281,7 +294,7 @@ def test_listing_honours_cap_and_cancellation(tmp_path):
         list_archive(str(zpath), cancelled=lambda: True)
 
 
-def test_large_tar_gz_lists_in_background(tmp_path, qtbot, monkeypatch):
+def test_archives_list_in_background(tmp_path, qtbot):
     import io
     import tarfile
     tpath = tmp_path / "big.tar.gz"
@@ -291,7 +304,6 @@ def test_large_tar_gz_lists_in_background(tmp_path, qtbot, monkeypatch):
             info = tarfile.TarInfo(f"dir/file{i}.txt")
             info.size = len(data)
             tf.addfile(info, io.BytesIO(data))
-    monkeypatch.setattr(ArchiveInspectorPanel, "SYNC_LIST_LIMIT", 0)
     panel = ArchiveInspectorPanel()
     qtbot.addWidget(panel)
     panel.load(str(tpath))
@@ -322,6 +334,7 @@ def test_archive_tree_view_aggregates_folder_sizes_and_preserves_filter(tmp_path
     panel = ArchiveInspectorPanel()
     qtbot.addWidget(panel)
     panel.load(zip_path)
+    wait_loaded(panel)
 
     # Default flat view shows 3 top-level file entries
     assert not panel.is_tree_mode
@@ -410,6 +423,7 @@ def test_archive_zip_slip_path_traversal_rejected(tmp_path, qtbot):
     panel = ArchiveInspectorPanel()
     qtbot.addWidget(panel)
     panel.load(evil_zip)
+    wait_loaded(panel)
     assert panel.preview_member("../../pwned.txt", open_dialog=False) is None
     assert not panel.error_banner.isHidden()
     assert not (tmp_path / "pwned.txt").exists()
@@ -425,6 +439,7 @@ def test_archive_preview_size_cap_and_safe_temp_cleanup(tmp_path, qtbot, monkeyp
     panel = ArchiveInspectorPanel()
     qtbot.addWidget(panel)
     panel.load(zip_path)
+    wait_loaded(panel)
 
     # Oversized entry refused cleanly
     monkeypatch.setattr(panel, "MAX_PREVIEW_MEMBER_BYTES", 512)
@@ -459,6 +474,7 @@ def test_archive_extract_selected_and_extract_all(tmp_path, qtbot):
     panel = ArchiveInspectorPanel()
     qtbot.addWidget(panel)
     panel.load(zip_path)
+    wait_loaded(panel)
 
     # Extract Selected
     out_sel = tmp_path / "out_sel"
@@ -535,6 +551,7 @@ def test_archive_encrypted_zip_and_7z_indicators_and_password_prompt(tmp_path, q
     panel = ArchiveInspectorPanel()
     qtbot.addWidget(panel)
     panel.load(enc_zip)
+    wait_loaded(panel)
     assert panel.error_banner.isHidden()
     assert panel.tree.topLevelItemCount() == 2
     assert all("🔒" in panel.tree.topLevelItem(i).text(5) for i in range(2))
@@ -566,12 +583,14 @@ def test_archive_encrypted_zip_and_7z_indicators_and_password_prompt(tmp_path, q
         sz.writestr(b"hidden payload", "inside.txt")
 
     panel.load(enc_7z)
+    wait_loaded(panel)
     assert panel.session_password is None  # reset on new archive load
     assert not panel.error_banner.isHidden()
     assert not panel.btn_enter_password.isHidden()
 
     monkeypatch.setattr(QInputDialog, "getText", lambda *a, **kw: ("seven", True))
     assert panel.request_password_and_reload() is True
+    wait_loaded(panel)
     assert panel.error_banner.isHidden()
     assert panel.tree.topLevelItemCount() == 1
     assert "🔒" in panel.tree.topLevelItem(0).text(5)
@@ -606,7 +625,7 @@ def test_archive_async_listing_safe_when_panel_cleaned_up_mid_load(tmp_path, qtb
     entered = threading.Event()
     release = threading.Event()
 
-    def _slow_list(path, *, cancelled=lambda: False, max_entries=1000, password=None):
+    def _slow_list(path, *, cancelled=lambda: False, max_entries=1000, password=None, on_batch=None):
         entered.set()
         release.wait(timeout=3.0)
         return ArchiveListing(entries=[("a.txt", 5, 5, "-", "-", False)], truncated=False)
@@ -615,7 +634,6 @@ def test_archive_async_listing_safe_when_panel_cleaned_up_mid_load(tmp_path, qtb
 
     panel = ArchiveInspectorPanel()
     qtbot.addWidget(panel)
-    panel.SYNC_LIST_LIMIT = 0
     panel.load(zip_path)
     assert entered.wait(timeout=3.0)
     panel.cleanup()

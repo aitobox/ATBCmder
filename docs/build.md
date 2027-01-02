@@ -304,7 +304,7 @@ docker run --rm -it -v "$PWD":/src -w /src quay.io/pypa/manylinux_2_28_x86_64 ba
 # Inside container (with Go from .go-version, nfpm, appimagetool, patchelf and
 # the xcb-util* packages from EPEL installed):
 export PYTHON_BIN=/opt/python/cp312-cp312/bin/python
-"$PYTHON_BIN" -m pip install -e . nuitka==4.2.2 ebooklib
+"$PYTHON_BIN" -m pip install -e . nuitka==4.2.2
 bash scripts/linux/build_atbsys_linux.sh      # Static CGO_ENABLED=0 atbsys binary
 bash scripts/linux/build_nuitka_linux.sh      # Nuitka standalone bundle + portable XCB glue libraries
 bash scripts/linux/prune_linux_bundle.sh      # Prune unused Qt modules and data
@@ -322,7 +322,7 @@ apt-get update && apt-get install -y patchelf ccache file binutils \
     libxcb-keysyms1 libxcb-icccm4 libxcb-shape0 libxcb-xinerama0 libxcb-xinput0
 export PYTHON_BIN=python3
 printf 'PySide6==6.8.0.2\nPySide6_Essentials==6.8.0.2\nPySide6_Addons==6.8.0.2\nshiboken6==6.8.0.2\n' > /tmp/arm64-constraints.txt
-"$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt -e . nuitka==4.2.2 ebooklib
+"$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt -e . nuitka==4.2.2
 GOARCH=arm64 bash scripts/linux/build_atbsys_linux.sh
 bash scripts/linux/build_nuitka_linux.sh
 bash scripts/linux/prune_linux_bundle.sh

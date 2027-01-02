@@ -120,7 +120,7 @@ def test_xlsx_switches_keep_only_current_model(qtbot: QtBot, tmp_path: Path) -> 
         assert QApplication.clipboard().text() == expected
     panel.cleanup()
     drain_deferred_deletes()
-    assert panel._current_wb is None
+    assert panel._reader is None
     assert not panel.findChildren(VirtualSpreadsheetModel)
 
 

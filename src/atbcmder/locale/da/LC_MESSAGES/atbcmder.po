@@ -4334,11 +4334,10 @@ msgstr "Resterende tid: ikke tilgængelig"
 msgid "EXIF Metadata"
 msgstr "EXIF-metadata"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:763
-msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
-msgstr ""
-"Ebook support er ikke installeret.\nInstaller med: pip install e"
-"booklib"
+#~ msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
+#~ msgstr ""
+#~ "Ebook support er ikke installeret.\nInstaller med: pip install e"
+#~ "booklib"
 
 #: src/atbcmder/ui/main_window.py:1193
 msgid "Edit"
@@ -6843,12 +6842,12 @@ msgstr "Venstre:"
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Venstre: %d linjer  |  Højre: %d linjer  |  %d forskelle"
 
-msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
-msgstr ""
-"Legacy Excel (XLS) forhåndsvisning kræver 'xlrd'-bibliotek. Konv"
-"erter venligst til XLSX."
+#~ msgid ""
+#~ "Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+#~ "rt to XLSX."
+#~ msgstr ""
+#~ "Legacy Excel (XLS) forhåndsvisning kræver 'xlrd'-bibliotek. Konv"
+#~ "erter venligst til XLSX."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -14053,20 +14052,18 @@ msgstr "f.eks. ^test_.*\\.py$, \\d+ (regulært udtryk)"
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
 msgstr "f.eks. txt, test, *.py (jokertegn og understrenge)"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:127
-msgid "ebooklib is not installed. Install it with: pip install ebooklib"
-msgstr ""
-"ebooklib er ikke installeret. Installer det med: pip install ebo"
-"oklib"
+#~ msgid "ebooklib is not installed. Install it with: pip install ebooklib"
+#~ msgstr ""
+#~ "ebooklib er ikke installeret. Installer det med: pip install ebo"
+#~ "oklib"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:337
-msgid ""
-"ebooklib or PySide6-WebEngine is not available.\nInstall them to"
-" enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
-msgstr ""
-"ebooklib eller PySide6-WebEngine er ikke tilgængelig.\nInstaller"
-" dem for at aktivere EPUB-understøttelse:\n  pip installer ebook"
-"lib PySide6-WebEngine"
+#~ msgid ""
+#~ "ebooklib or PySide6-WebEngine is not available.\nInstall them to"
+#~ " enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
+#~ msgstr ""
+#~ "ebooklib eller PySide6-WebEngine er ikke tilgængelig.\nInstaller"
+#~ " dem for at aktivere EPUB-understøttelse:\n  pip installer ebook"
+#~ "lib PySide6-WebEngine"
 
 msgid "error"
 msgstr "fejl"
@@ -18040,13 +18037,11 @@ msgstr "Diagram"
 msgid "Copy Selected Text"
 msgstr "Kopier markeret tekst"
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
-msgid "Count: %d"
-msgstr "Antal: %d"
+#~ msgid "Count: %d"
+#~ msgstr "Antal: %d"
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
-msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
-msgstr "Antal: %d  |  Sum: %s  |  Gns.: %s  |  Min.: %s  |  Maks.: %s"
+#~ msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
+#~ msgstr "Antal: %d  |  Sum: %s  |  Gns.: %s  |  Min.: %s  |  Maks.: %s"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
@@ -18333,9 +18328,8 @@ msgstr "Sepiatone"
 msgid "Serif"
 msgstr "Med seriffer"
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
-msgid "Slide %d"
-msgstr "Lysbillede %d"
+#~ msgid "Slide %d"
+#~ msgstr "Lysbillede %d"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
@@ -19609,3 +19603,1052 @@ msgstr "Lås op…"
 #: src/atbcmder/core/office_bridge.py:139
 msgid "Unsupported legacy binary file format."
 msgstr "Ældre binært filformat understøttes ikke."
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
+msgid "No installed library can read this spreadsheet format."
+msgstr "Intet installeret bibliotek kan læse dette regnearksformat."
+
+#: src/atbcmder/ui/main_window.py:2472
+#: src/atbcmder/ui/universal_viewer/remote_page.py:58
+msgid "%s is on a server and %s large."
+msgstr "%s ligger på en server og fylder %s."
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:37
+msgid "Added"
+msgstr "Tilføjet"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:58
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:68
+#: src/atbcmder/ui/universal_viewer/people_panel.py:249
+msgid "Address"
+msgstr "Adresse"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:169
+msgid "Alternative names"
+msgstr "Alternative navne"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:123
+msgid "Annotations"
+msgstr "Anmærkninger"
+
+#: src/atbcmder/ui/universal_viewer/archive_type_bar.py:148
+msgid "Any Size"
+msgstr "Enhver størrelse"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1167
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:104
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:68
+msgid "Architecture"
+msgstr "Arkitektur"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:623
+msgid "Archives inside archives open only %d levels deep."
+msgstr "Arkiver i arkiver kan kun åbnes %d niveauer ned."
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Area"
+msgstr "Areal"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:119
+msgid "Attachments"
+msgstr "Vedhæftede filer"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:189
+msgid "Attendees"
+msgstr "Deltagere"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+msgid "Author"
+msgstr "Forfatter"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:157
+msgid "Binary"
+msgstr "Binær"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:250
+msgid "Birthday"
+msgstr "Fødselsdag"
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Blend Mode"
+msgstr "Blandingstilstand"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:106
+msgid "Byte Order"
+msgstr "Byterækkefølge"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:28
+msgid "Caution"
+msgstr "Forsigtig"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:206
+msgid "Certificate"
+msgstr "Certifikat"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:152
+msgid "Certificate authority"
+msgstr "Certifikatmyndighed"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:159
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:227
+msgid "Certificate request"
+msgstr "Certifikatanmodning"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:190
+msgid "Certificates"
+msgstr "Certifikater"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:265
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:567
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:684
+msgid "Chapters"
+msgstr "Kapitler"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:23
+msgid "Chunks"
+msgstr "Blokke"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:264
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1485
+msgid "Column Filters"
+msgstr "Kolonnefiltre"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:62
+msgid "Comment"
+msgstr "Kommentar"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:339
+msgid "Compare with Opposite Panel"
+msgstr "Sammenlign med modsatte panel"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:252
+msgid ""
+"Compiled for Python %s. Only files for Python %s can be disassem"
+"bled."
+msgstr ""
+"Kompileret til Python %s. Kun filer til Python %s kan disassembl"
+"eres."
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:71
+msgid "Context length"
+msgstr "Kontekstlængde"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Cookies"
+msgstr "Cookies"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:187
+msgid "Coordinates"
+msgstr "Koordinater"
+
+#: src/atbcmder/ui/universal_viewer/quick_copy.py:80
+msgid "Copy All Text"
+msgstr "Kopiér al tekst"
+
+#: src/atbcmder/ui/universal_viewer/data_table.py:290
+msgid "Copy Row"
+msgstr "Kopiér række"
+
+#: src/atbcmder/ui/universal_viewer/hex_view.py:338
+msgid "Copy as Hex"
+msgstr "Kopiér som hex"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:902
+msgid "Copy as JSON"
+msgstr "Kopiér som JSON"
+
+#: src/atbcmder/ui/universal_viewer/hex_view.py:338
+msgid "Copy as Text"
+msgstr "Kopiér som tekst"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:902
+msgid "Copy as YAML"
+msgstr "Kopiér som YAML"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:21
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:59
+msgid "Created by"
+msgstr "Oprettet med"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Daily"
+msgstr "Dagligt"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:38
+msgid "Deleted"
+msgstr "Slettet"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:291
+msgid "Dimensions"
+msgstr "Dimensioner"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:105
+msgid "Distance"
+msgstr "Afstand"
+
+#: src/atbcmder/ui/universal_viewer/remote_page.py:79
+msgid "Download File"
+msgstr "Hent fil"
+
+#: src/atbcmder/ui/main_window.py:2472
+msgid "Download it now?"
+msgstr "Hent den nu?"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:214
+#: src/atbcmder/ui/universal_viewer/people_panel.py:248
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:75
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:109
+msgid "Elevation"
+msgstr "Højde"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:110
+msgid "Elevation gain"
+msgstr "Samlet stigning"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:70
+msgid "Empty"
+msgstr "Tomme"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:196
+msgid "Encrypted private key"
+msgstr "Krypteret privat nøgle"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:41
+msgid "End"
+msgstr "Slut"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:107
+msgid "Entry Point"
+msgstr "Indgangspunkt"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:144
+msgid "Expired"
+msgstr "Udløbet"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:130
+msgid "Expired certificates: %d"
+msgstr "Udløbne certifikater: %d"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:148
+msgid "Expires in %d days"
+msgstr "Udløber om %d dage"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:295
+#: src/atbcmder/ui/universal_viewer/email_panel.py:901
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1067
+msgid "Export to PDF"
+msgstr "Eksportér til PDF"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:954
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:957
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:694
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1322
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1325
+msgid "Exporting…"
+msgstr "Eksporterer…"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Exports"
+msgstr "Eksporterede symboler"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:82
+msgid "Faces"
+msgstr "Flader"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:102
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:186
+msgid "Features"
+msgstr "Kortobjekter"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:94
+#: src/atbcmder/ui/universal_viewer/structured_panel.py:57
+#: src/atbcmder/ui/universal_viewer/har_panel.py:128
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:204
+#: src/atbcmder/ui/universal_viewer/bytecode_panel.py:44
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:156
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:187
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:38
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:134
+msgid "File too large"
+msgstr "Filen er for stor"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:115
+msgid "Finished"
+msgstr "Afsluttet"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:382
+msgid "Fit Width"
+msgstr "Tilpas til bredden"
+
+#: src/atbcmder/ui/universal_viewer/font_compare.py:63
+msgid "Font"
+msgstr "Skrifttype"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:127
+msgid "Form Fields"
+msgstr "Formularfelter"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:103
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:67
+msgid "Format"
+msgstr "Format"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:116
+msgid "Front"
+msgstr "Forfra"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:22
+msgid "Groups"
+msgstr "Grupper"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:182
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:287
+msgid "Hardware Decoding"
+msgstr "Hardwareafkodning"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Headers"
+msgstr "Headere"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:97
+msgid "Host"
+msgstr "Vært"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+msgid "Important"
+msgstr "Vigtigt"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:343
+msgid "Imports"
+msgstr "Importerede symboler"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:261
+#: src/atbcmder/ui/universal_viewer/array_panel.py:262
+msgid "Index along axis %d"
+msgstr "Indeks langs akse %d"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1169
+msgid "Installed size"
+msgstr "Installeret størrelse"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:57
+msgid "Interval"
+msgstr "Mellemrum"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:166
+msgid "Issuer"
+msgstr "Udsteder"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:359
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1225
+msgid "Kerning"
+msgstr "Knibning"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:66
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:73
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:113
+msgid "Latitude"
+msgstr "Breddegrad"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1723
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1729
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:18
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:72
+msgid "Layers"
+msgstr "Lag"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:65
+msgid "Length"
+msgstr "Længde"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Libraries"
+msgstr "Biblioteker"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:63
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:65
+msgid "Library"
+msgstr "Bibliotek"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Line"
+msgstr "Linje"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:164
+#: src/atbcmder/ui/universal_viewer/people_panel.py:187
+msgid "Location"
+msgstr "Sted"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:67
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:74
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:114
+msgid "Longitude"
+msgstr "Længdegrad"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1168
+msgid "Maintainer"
+msgstr "Vedligeholder"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:185
+msgid "Map"
+msgstr "Kort"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:87
+msgid "Materials"
+msgstr "Materialer"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1288
+msgid "Max"
+msgstr "Maks."
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:300
+msgid "Mean"
+msgstr "Middelværdi"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:292
+msgid "Memory order"
+msgstr "Rækkefølge i hukommelsen"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:95
+#: src/atbcmder/ui/universal_viewer/har_panel.py:174
+msgid "Method"
+msgstr "Metode"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1288
+msgid "Min"
+msgstr "Min."
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:433
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1420
+msgid "Minify"
+msgstr "Minimér"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:71
+#: src/atbcmder/ui/universal_viewer/array_panel.py:298
+msgid "Minimum"
+msgstr "Minimal"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:29
+msgid "Module"
+msgstr "Modul"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Monthly"
+msgstr "Månedligt"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1349
+msgid "Next Bookmark"
+msgstr "Næste bogmærke"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1351
+msgid "Next Section"
+msgstr "Næste afsnit"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:152
+msgid "No changed files were recognized in this patch."
+msgstr "Ingen ændrede filer blev genkendt i denne patch."
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:120
+msgid "No entries found."
+msgstr "Ingen poster fundet."
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:204
+msgid "No text content."
+msgstr "Intet tekstindhold."
+
+#: src/atbcmder/ui/universal_viewer/quick_copy.py:157
+msgid "No text could be copied from this file."
+msgstr "Der kunne ikke kopieres tekst fra denne fil."
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:88
+msgid "Nodes"
+msgstr "Knuder"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1284
+msgid "Non-empty"
+msgstr "Ikke tomme"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:146
+msgid "Not yet valid"
+msgstr "Endnu ikke gyldigt"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+#: src/atbcmder/ui/universal_viewer/people_panel.py:252
+msgid "Note"
+msgstr "Bemærk"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+msgid "Object File"
+msgstr "Objektfil"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:83
+msgid "Objects"
+msgstr "Objekter"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:59
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:48
+msgid "Offset"
+msgstr "Forskydning"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:162
+msgid "Only the first %d columns are shown."
+msgstr "Viser kun de første %d kolonner."
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Opacity"
+msgstr "Dækkraft"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:212
+#: src/atbcmder/ui/universal_viewer/people_panel.py:245
+msgid "Organization"
+msgstr "Organisation"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:188
+msgid "Organizer"
+msgstr "Arrangør"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:212
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:128
+msgid "Overview"
+msgstr "Oversigt"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:214
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:215
+msgid "Page"
+msgstr "Side"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:46
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:69
+msgid "Parameters"
+msgstr "Parametre"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:213
+#: src/atbcmder/ui/universal_viewer/people_panel.py:247
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:342
+msgid "Pickle protocol"
+msgstr "Pickle-protokol"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:342
+msgid "Pickles in this file"
+msgstr "Pickles i denne fil"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:57
+msgid "Pieces"
+msgstr "Dele"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Point"
+msgstr "Punkt"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:64
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:103
+msgid "Points"
+msgstr "Punkter"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1350
+msgid "Previous Bookmark"
+msgstr "Forrige bogmærke"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1352
+msgid "Previous Section"
+msgstr "Forrige afsnit"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:63
+msgid "Private"
+msgstr "Privat"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:196
+msgid "Private key"
+msgstr "Privat nøgle"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:163
+msgid "Problem"
+msgstr "Problem"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+msgid "Program"
+msgstr "Program"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:170
+msgid "Public key"
+msgstr "Offentlig nøgle"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:60
+msgid "Publisher"
+msgstr "Udgiver"
+
+#: src/atbcmder/ui/universal_viewer/opposite_file.py:31
+msgid "Put the cursor on a file in the opposite panel to compare with it."
+msgstr ""
+"Placer markøren på en fil i det modsatte panel for at sammenlign"
+"e med den."
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:243
+msgid "Python version"
+msgstr "Python-version"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:181
+msgid "Query"
+msgstr "Forespørgsel"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:39
+msgid "Renamed"
+msgstr "Omdøbt"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:165
+#: src/atbcmder/ui/universal_viewer/people_panel.py:186
+msgid "Repeats"
+msgstr "Gentagelse"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:662
+msgid "Reported by %s"
+msgstr "Rapporteret af %s"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:184
+msgid "Request"
+msgstr "Anmodning"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Request body"
+msgstr "Anmodningens indhold"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1172
+msgid "Requires"
+msgstr "Kræver"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:184
+msgid "Response"
+msgstr "Svar"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Response body"
+msgstr "Svarets indhold"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:381
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1917
+msgid "Right to Left"
+msgstr "Højre mod venstre"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:21
+msgid "Row Groups"
+msgstr "Rækkegrupper"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:54
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:171
+#: src/atbcmder/ui/universal_viewer/array_panel.py:329
+#: src/atbcmder/ui/universal_viewer/array_panel.py:331
+#: src/atbcmder/ui/universal_viewer/record_table.py:383
+msgid "Rows"
+msgstr "Rækker"
+
+#: src/atbcmder/ui/universal_viewer/record_table.py:384
+msgid "Rows: %s"
+msgstr "Rækker: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:357
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1224
+msgid "Sample Texts"
+msgstr "Eksempeltekster"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Sections"
+msgstr "Sektioner"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:104
+msgid "Segments"
+msgstr "Segmenter"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1299
+msgid "Selection too large to copy (%d cells)"
+msgstr "Markeringen er for stor til at kopiere (%d celler)"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:154
+msgid "Self-signed"
+msgstr "Selvsigneret"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:173
+msgid "Serial number"
+msgstr "Serienummer"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:22
+#: src/atbcmder/ui/universal_viewer/array_panel.py:134
+#: src/atbcmder/ui/universal_viewer/array_panel.py:289
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:44
+msgid "Shape"
+msgstr "Form"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:87
+msgid "Show Formatting Tags"
+msgstr "Vis formateringskoder"
+
+#: src/atbcmder/ui/universal_viewer/notebook_folding.py:54
+msgid "Show all %d lines"
+msgstr "Vis alle %d linjer"
+
+#: src/atbcmder/ui/universal_viewer/notebook_folding.py:52
+msgid "Show less"
+msgstr "Vis mindre"
+
+#: src/atbcmder/ui/universal_viewer/log_filter_bar.py:157
+msgid "Show or hide lines by severity"
+msgstr "Vis eller skjul linjer efter alvorlighed"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1719
+msgid "Show the RAW data instead of the preview"
+msgstr "Vis RAW-data i stedet for forhåndsvisningen"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:116
+msgid "Side"
+msgstr "Fra siden"
+
+#: src/atbcmder/ui/universal_viewer/image_compare.py:287
+msgid "Side by Side"
+msgstr "Side om side"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:110
+msgid "Signature (not verified)"
+msgstr "Signatur (ikke kontrolleret)"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:171
+msgid "Signature algorithm"
+msgstr "Signaturalgoritme"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:79
+msgid "Simplified drawing"
+msgstr "Forenklet tegning"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:328
+msgid "Slice:"
+msgstr "Udsnit:"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:61
+msgid "Source"
+msgstr "Kilde"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:260
+msgid "Source file"
+msgstr "Kildefil"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:245
+msgid "Source hash"
+msgstr "Kildens hash"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:248
+msgid "Source modified"
+msgstr "Kilde ændret"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:249
+msgid "Source size"
+msgstr "Kildens størrelse"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:43
+msgid "Speaker / Style"
+msgstr "Taler / stil"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:301
+msgid "Standard deviation"
+msgstr "Standardafvigelse"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:115
+#: src/atbcmder/ui/universal_viewer/har_panel.py:178
+msgid "Started"
+msgstr "Startet"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:305
+msgid "Statistics from a sample"
+msgstr "Statistik fra en stikprøve"
+
+#: src/atbcmder/ui/universal_viewer/mailbox_panel.py:28
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
+msgid "Subject"
+msgstr "Emne"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1287
+msgid "Sum"
+msgstr "Sum"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+msgid "Summary"
+msgstr "Resumé"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:85
+msgid "Surface Area"
+msgstr "Overfladeareal"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1343
+msgid "Syntax error at character %d"
+msgstr "Syntaksfejl ved tegn %d"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:428
+#: src/atbcmder/ui/universal_viewer/data_panel.py:595
+msgid "Table"
+msgstr "Tabel"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:70
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:77
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:107
+msgid "Tensors"
+msgstr "Tensorer"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:126
+msgid "The coordinates are not degrees, so distances cannot be calculated."
+msgstr "Koordinaterne er ikke grader, så afstande kan ikke beregnes."
+
+#: src/atbcmder/ui/universal_viewer/fb2_reader.py:74
+#: src/atbcmder/ui/universal_viewer/fb2_reader.py:176
+#: src/atbcmder/ui/universal_viewer/mesh_reader.py:104
+#: src/atbcmder/ui/universal_viewer/mesh_reader.py:114
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:115
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:44
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:51
+msgid "The file is damaged or incomplete."
+msgstr "Filen er beskadiget eller ufuldstændig."
+
+#: src/atbcmder/ui/universal_viewer/model_header_reader.py:121
+msgid ""
+"The file is shorter than its header says; the download may be in"
+"complete."
+msgstr ""
+"Filen er kortere, end dens header angiver; overførslen er måske "
+"ufuldstændig."
+
+#: src/atbcmder/ui/universal_viewer/model_header_reader.py:89
+msgid "The header of this model file is damaged."
+msgstr "Headeren i denne modelfil er beskadiget."
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:161
+msgid "The key itself is not shown."
+msgstr "Selve nøglen vises ikke."
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:137
+msgid "The link text shows a different address: %s"
+msgstr "Linkteksten viser en anden adresse: %s"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:263
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:334
+msgid "The listing is too long and was cut."
+msgstr "Listen er for lang og er blevet forkortet."
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:233
+msgid "The signature of this request is not valid."
+msgstr "Signaturen på denne anmodning er ikke gyldig."
+
+#: src/atbcmder/ui/universal_viewer/hdf5_source.py:125
+msgid "The values are stored in other files."
+msgstr "Værdierne er gemt i andre filer."
+
+#: src/atbcmder/ui/universal_viewer/har_reader.py:46
+msgid "This JSON file is not an HTTP archive."
+msgstr "Denne JSON-fil er ikke et HTTP-arkiv."
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:187
+msgid "This archive contains no arrays."
+msgstr "Dette arkiv indeholder ingen arrays."
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:105
+msgid ""
+"This array contains pickled Python objects. Loading them could r"
+"un code, so they are not shown."
+msgstr ""
+"Dette array indeholder Python-objekter gemt med Pickle. Indlæsni"
+"ng kan køre kode, så de vises ikke."
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:128
+msgid "This array is too large to unpack for a preview."
+msgstr ""
+"Dette array er for stort til at blive pakket ud til forhåndsvisn"
+"ing."
+
+#: src/atbcmder/ui/universal_viewer/epub_book.py:314
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:48
+msgid "This book is copy-protected and cannot be shown."
+msgstr "Denne bog er kopibeskyttet og kan ikke vises."
+
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:96
+msgid "This comic book contains no pages."
+msgstr "Denne tegneserie indeholder ingen sider."
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:73
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:128
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:143
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:150
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:176
+msgid "This file contains no readable certificate."
+msgstr "Denne fil indeholder intet læsbart certifikat."
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:124
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:83
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:144
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:272
+msgid "This file contains no readable map data."
+msgstr "Denne fil indeholder ingen læsbare kortdata."
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:95
+msgid "This file contains no tables."
+msgstr "Denne fil indeholder ingen tabeller."
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:265
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:338
+msgid "This file is damaged: %s"
+msgstr "Denne fil er beskadiget: %s"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:83
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:174
+msgid "This file is password-protected."
+msgstr "Denne fil er beskyttet med adgangskode."
+
+#: src/atbcmder/ui/universal_viewer/notebook_helpers.py:784
+msgid "This interactive output (%s) is only available in Jupyter."
+msgstr "Dette interaktive output (%s) er kun tilgængeligt i Jupyter."
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:240
+msgid "This is not a compiled Python file."
+msgstr "Dette er ikke en kompileret Python-fil."
+
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:79
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:93
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:146
+msgid "This is not a readable comic book archive."
+msgstr "Dette er ikke et læsbart tegneseriearkiv."
+
+#: src/atbcmder/ui/universal_viewer/epub_book.py:78
+#: src/atbcmder/ui/universal_viewer/epub_book.py:103
+#: src/atbcmder/ui/universal_viewer/epub_book.py:108
+#: src/atbcmder/ui/universal_viewer/epub_book.py:119
+#: src/atbcmder/ui/universal_viewer/epub_book.py:182
+#: src/atbcmder/ui/universal_viewer/epub_book.py:193
+#: src/atbcmder/ui/universal_viewer/epub_book.py:263
+msgid "This is not a valid EPUB file."
+msgstr "Dette er ikke en gyldig EPUB-fil."
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:80
+#: src/atbcmder/ui/universal_viewer/array_reader.py:94
+#: src/atbcmder/ui/universal_viewer/array_reader.py:114
+msgid "This is not a valid NumPy file."
+msgstr "Dette er ikke en gyldig NumPy-fil."
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:45
+msgid "This is not a valid torrent file."
+msgstr "Dette er ikke en gyldig torrentfil."
+
+#: src/atbcmder/ui/universal_viewer/mailbox_panel.py:61
+msgid "This mailbox contains no messages."
+msgstr "Denne postkasse indeholder ingen beskeder."
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:112
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1685
+#: src/atbcmder/ui/universal_viewer/optional_package.py:14
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:977
+msgid "This needs the optional Python package '%s'."
+msgstr "Dette kræver den valgfrie Python-pakke '%s'."
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:274
+msgid "This page cannot be decoded."
+msgstr "Denne side kan ikke afkodes."
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:76
+msgid "Time"
+msgstr "Tid"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:185
+msgid "Time Zone"
+msgstr "Tidszone"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:182
+msgid "Timings"
+msgstr "Varigheder"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+msgid "Tip"
+msgstr "Tip"
+
+#: src/atbcmder/ui/universal_viewer/epub_bookmarks.py:124
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1348
+msgid "Toggle Bookmark"
+msgstr "Slå bogmærke til eller fra"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:66
+msgid "Trackers"
+msgstr "Trackere"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:76
+msgid "Types"
+msgstr "Typer"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:423
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1226
+msgid "Unicode Block"
+msgstr "Unicode-blok"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:63
+msgid "Until"
+msgstr "Indtil"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:150
+msgid "Valid"
+msgstr "Gyldigt"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:167
+msgid "Valid from"
+msgstr "Gyldigt fra"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:168
+msgid "Valid until"
+msgstr "Gyldigt til"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:81
+msgid "Vertices"
+msgstr "Hjørnepunkter"
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Visible"
+msgstr "Synlig"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:86
+msgid "Volume"
+msgstr "Rumfang"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:77
+msgid "Watertight"
+msgstr "Lukket model"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:65
+msgid "Web seeds"
+msgstr "Webkilder"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Weekly"
+msgstr "Ugentligt"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Yearly"
+msgstr "Årligt"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:23
+msgid "equals"
+msgstr "er lig med"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:24
+msgid "is empty"
+msgstr "er tom"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:25
+msgid "is not empty"
+msgstr "er ikke tom"
+
+#: src/atbcmder/ui/universal_viewer/font_compare.py:240
+msgid "x-Height / Cap Height"
+msgstr "x-højde / versalhøjde"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
+msgid "Issued To"
+msgstr "Udstedt til"

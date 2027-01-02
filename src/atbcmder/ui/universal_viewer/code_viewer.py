@@ -10,7 +10,7 @@ from typing import Any, Optional
 from PySide6.QtCore import Qt, QRect, QSize
 from PySide6.QtGui import (
     QColor, QFont, QFontDatabase, QPainter, QPaintEvent,
-    QResizeEvent, QWheelEvent, QKeyEvent, QMouseEvent, QTextFormat
+    QResizeEvent, QWheelEvent, QKeyEvent, QMouseEvent, QTextFormat, QTextOption
 )
 from PySide6.QtWidgets import (
     QWidget, QPlainTextEdit, QTextEdit
@@ -59,6 +59,8 @@ class CodeViewerWidget(QPlainTextEdit):
         self._show_caret: bool = True
         self._auto_copy: bool = False  # opt-in via viewer.auto_copy
         self._max_text_width: int = 1024
+
+        self._bookmarks: set[int] = set()  # block numbers
 
         # Set default monospace font
         font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
@@ -227,6 +229,11 @@ class CodeViewerWidget(QPlainTextEdit):
                     number_str,
                 )
 
+                if block_number in self._bookmarks:
+                    size = max(4, font_height // 3)
+                    painter.setBrush(palette.highlight())
+                    painter.drawEllipse(2, top + (font_height - size) // 2, size, size)
+
             block = block.next()
             top = bottom
             bottom = top + int(self.blockBoundingRect(block).height())
@@ -261,6 +268,49 @@ class CodeViewerWidget(QPlainTextEdit):
         self.update_line_number_area_width(0)
         if visible:
             self._line_number_area.update()
+
+    # -- whitespace, bookmarks and hidden lines ----------------------------
+
+    @property
+    def whitespace_visible(self) -> bool:
+        return bool(self.document().defaultTextOption().flags() & QTextOption.Flag.ShowTabsAndSpaces)
+
+    def set_whitespace_visible(self, visible: bool) -> None:
+        """Draw marks for spaces, tabs and line ends."""
+        option = self.document().defaultTextOption()
+        marks = QTextOption.Flag.ShowTabsAndSpaces | QTextOption.Flag.ShowLineAndParagraphSeparators
+        option.setFlags(option.flags() | marks if visible else option.flags() & ~marks)
+        self.document().setDefaultTextOption(option)
+
+    def set_bookmarks(self, lines: set[int]) -> None:
+        """Use *lines* (block numbers) as bookmarks; toggling changes this very set."""
+        self._bookmarks = lines
+        self._line_number_area.update()
+
+    def toggle_bookmark(self) -> bool:
+        """Mark or unmark the current line; True when it is marked now."""
+        line = self.textCursor().blockNumber()
+        self._bookmarks ^= {line}
+        self._line_number_area.update()
+        return line in self._bookmarks
+
+    def go_to_bookmark(self, step: int) -> bool:
+        """Go to the next bookmark (or previous, when *step* is negative), starting over at the end."""
+        if not self._bookmarks:
+            return False
+        line, marks = self.textCursor().blockNumber(), sorted(self._bookmarks)
+        if step > 0:
+            target = next((mark for mark in marks if mark > line), marks[0])
+        else:
+            target = next((mark for mark in reversed(marks) if mark < line), marks[-1])
+        return self.goto_line(target + 1)
+
+    def lines_changed(self) -> None:
+        """Lay out again after lines were hidden or shown."""
+        layout = self.document().documentLayout()
+        layout.documentSizeChanged.emit(layout.documentSize())
+        self.viewport().update()
+        self._line_number_area.update()
 
     def toggle_word_wrap(self, wrap: bool) -> None:
         """Toggle word wrap on or off."""

@@ -1,6 +1,7 @@
 """OfficeViewerPanel — read-only F3 view of Office files, drawn by the ATBOffice engine."""
 from __future__ import annotations
 
+import os
 from typing import cast
 
 from PySide6.QtCore import QTimer
@@ -34,9 +35,16 @@ class OfficeViewerPanel(BaseViewerPanel):
         | ViewerCapabilities.NATIVE_TOOLBAR
     )
 
+    #: Larger files show a loading state for one event-loop turn before the engine parses them.
+    DEFER_OPEN_BYTES: int = 256 * 1024
+
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.filepath = ""
+        self._loading = False
+        self._open_timer = QTimer(self)
+        self._open_timer.setSingleShot(True)
+        self._open_timer.timeout.connect(self._open_embed)
         self.embed: OfficeEmbedProtocol | None = None
         self._prompt = PasswordPrompt(self)
         self._too_large = False
@@ -105,7 +113,24 @@ class OfficeViewerPanel(BaseViewerPanel):
         if self._too_large:
             self._show_message(tr("This file is too large to preview."))
             return
+        self._loading = True
+        try:
+            large = os.path.getsize(filepath) > self.DEFER_OPEN_BYTES
+        except OSError:
+            large = False  # the engine explains what is wrong with the file
+        if large:
+            self.placeholder.explain(tr("Loading…"), can_retry=False)
+            self.stack.setCurrentWidget(self.placeholder)
+            self._open_timer.start(0)
+        else:
+            self._open_embed()
 
+    @property
+    def is_loading(self) -> bool:
+        return self._loading
+
+    def _open_embed(self) -> None:
+        filepath = self.filepath
         embed = office_bridge.create_office_widget(filepath, read_only=True, parent=self)
         self.embed = embed
         embed.document_loaded.connect(self._on_document_loaded)
@@ -132,11 +157,13 @@ class OfficeViewerPanel(BaseViewerPanel):
 
     def _on_document_loaded(self, _info: dict) -> None:
         self._is_loaded = True
+        self._loading = False
         self.stack.setCurrentWidget(cast(QWidget, self.embed))
         if self.embed is not None and self._chosen_zoom is not None:
             self.embed.set_zoom(self._chosen_zoom)
 
     def _on_load_failed(self, message: str) -> None:
+        self._loading = False
         self._show_message(message, locked=self._prompt.asked)
 
     def _show_message(self, message: str, *, locked: bool = False) -> None:
@@ -146,6 +173,8 @@ class OfficeViewerPanel(BaseViewerPanel):
     def _release_embed(self) -> None:
         embed, self.embed = self.embed, None
         self._search_timer.stop()
+        self._open_timer.stop()
+        self._loading = False
         if embed is None:
             return
         embed.cleanup()
@@ -258,6 +287,8 @@ class OfficeViewerPanel(BaseViewerPanel):
         self._zoom_reset_action.setToolTip(tr("Actual Size"))
         if self._too_large:
             self.placeholder.message_label.setText(tr("This file is too large to preview."))
+        elif self._open_timer.isActive():
+            self.placeholder.message_label.setText(tr("Loading…"))
         self.placeholder.retranslate_ui()
         self.search_bar.retranslate_ui()
         self.upsell_bar.retranslate_ui()

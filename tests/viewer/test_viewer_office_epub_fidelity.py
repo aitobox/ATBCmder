@@ -39,45 +39,22 @@ def test_resolve_epub_href(href, base, expected):
     assert resolve_epub_href(href, base) == expected
 
 
-@pytest.fixture
-def real_ebooklib(monkeypatch):
-    """The real ebooklib, even if another test module left a MagicMock in sys.modules."""
-    import importlib
-    import sys
-    from unittest.mock import MagicMock
-    from atbcmder.ui.universal_viewer import epub_panel
-    for name in ("ebooklib", "ebooklib.epub"):
-        if isinstance(sys.modules.get(name), MagicMock):
-            monkeypatch.delitem(sys.modules, name)
-    real = importlib.import_module("ebooklib.epub")
-    monkeypatch.setattr(epub_panel, "epub", real, raising=False)
-    monkeypatch.setattr(epub_panel, "EBOOK_AVAILABLE", True)
-    return real
-
-
 def _make_epub(path) -> None:
-    import importlib
-    epub = importlib.import_module("ebooklib.epub")
-    book = epub.EpubBook()
-    book.set_identifier("id1")
-    book.set_title("测试书")
-    book.set_language("zh")
-    img = epub.EpubItem(uid="img", file_name="images/封面.png", media_type="image/png", content=_png_bytes())
-    ch1 = epub.EpubHtml(title="第一章", file_name="text/第一章.xhtml", lang="zh")
-    ch1.content = '<html><body><h1>第一章</h1><img src="../images/%E5%B0%81%E9%9D%A2.png"/></body></html>'
-    ch2 = epub.EpubHtml(title="Two", file_name="text/two.xhtml")
-    ch2.content = '<html><body><h1 id="x">Two</h1></body></html>'
-    for item in (img, ch1, ch2):
-        book.add_item(item)
-    book.toc = (epub.Link("text/%E7%AC%AC%E4%B8%80%E7%AB%A0.xhtml", "第一章", "c1"),
-                epub.Link("text/two.xhtml#x", "Two", "c2"))
-    book.add_item(epub.EpubNcx())
-    book.add_item(epub.EpubNav())
-    book.spine = ["nav", ch1, ch2]
-    epub.write_epub(str(path), book)
+    from tests.viewer._epub import write_epub
+    write_epub(
+        path,
+        title="测试书",
+        chapters=[
+            ("第一章", "text/第一章.xhtml",
+             '<h1>第一章</h1><img src="../images/%E5%B0%81%E9%9D%A2.png"/>'),
+            ("Two", "text/two.xhtml", '<h1 id="x">Two</h1>'),
+        ],
+        toc=[("第一章", "text/%E7%AC%AC%E4%B8%80%E7%AB%A0.xhtml"), ("Two", "text/two.xhtml#x")],
+        extra={"images/封面.png": ("image/png", _png_bytes())},
+    )
 
 
-def test_simple_epub_resolves_cjk_toc_and_relative_images(tmp_path, qtbot, real_ebooklib):
+def test_simple_epub_resolves_cjk_toc_and_relative_images(tmp_path, qtbot):
     from atbcmder.ui.universal_viewer.epub_panel import SimpleEpubPanel
     path = tmp_path / "book.epub"
     _make_epub(path)
@@ -100,7 +77,7 @@ def test_simple_epub_resolves_cjk_toc_and_relative_images(tmp_path, qtbot, real_
     panel.cleanup()
 
 
-def test_epub_load_error_is_inline_not_modal(tmp_path, qtbot, monkeypatch, real_ebooklib):
+def test_epub_load_error_is_inline_not_modal(tmp_path, qtbot, monkeypatch):
     from PySide6.QtWidgets import QMessageBox
     from atbcmder.ui.universal_viewer.epub_panel import SimpleEpubPanel
     monkeypatch.setattr(QMessageBox, "critical", lambda *a, **k: pytest.fail("modal dialog shown"))
@@ -305,7 +282,7 @@ def test_oversized_workbook_is_refused_without_parsing(tmp_path, qtbot, monkeypa
     path = tmp_path / "big.xlsx"
     path.write_bytes(b"PK" + b"\0" * 2048)
     monkeypatch.setattr(SpreadsheetPanel, "MAX_WORKBOOK_SIZE", 1024)
-    monkeypatch.setattr(SpreadsheetPanel, "_load_xlsx", lambda *a: pytest.fail("parsed"))
+    monkeypatch.setattr(SpreadsheetPanel, "_load_workbook", lambda *a: pytest.fail("parsed"))
     panel = SpreadsheetPanel()
     qtbot.addWidget(panel)
     panel.load(str(path))
@@ -384,33 +361,26 @@ def test_workbook_load_runnable_closes_handles_when_cancelled(tmp_path, monkeypa
     from atbcmder.ui.universal_viewer import spreadsheet_helpers as sh
 
     closed: list[str] = []
+    cancel = threading.Event()
 
-    class _FakeWb:
-        def __init__(self, tag: str) -> None:
-            self._tag = tag
+    class _FakeReader(sh.WorkbookReader):
+        sheet_names = ["A"]
 
         def close(self) -> None:
-            closed.append(self._tag)
+            closed.append("book")
 
-    cancel = threading.Event()
-    calls = 0
+    def _open(_path: str, _ext: str) -> _FakeReader:
+        cancel.set()
+        return _FakeReader()
 
-    def _fake_load(_path: str, *, read_only: bool = True, data_only: bool = True):
-        nonlocal calls
-        calls += 1
-        if calls == 2:
-            cancel.set()
-        return _FakeWb("values" if data_only else "formulas")
-
-    import openpyxl
-    monkeypatch.setattr(openpyxl, "load_workbook", _fake_load)
+    monkeypatch.setattr(sh, "open_workbook", _open)
 
     emitted: list[tuple] = []
     job = sh.WorkbookLoadRunnable(str(tmp_path / "book.xlsx"), ".xlsx", 1, cancel=cancel)
     job.signals.finished.connect(lambda *args: emitted.append(args))
     job.run()
 
-    assert set(closed) == {"values", "formulas"}
+    assert closed == ["book"]
     assert emitted == []
 
 

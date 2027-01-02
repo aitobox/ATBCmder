@@ -22,6 +22,9 @@ _log = logging.getLogger(__name__)
 ROW_COUNT_UNKNOWN = -1  # count failed (e.g. a broken view)
 ROW_COUNT_PENDING = -2  # still being counted in the background
 
+#: Tables with fewer rows are counted so fast that an estimate would only flicker.
+MIN_ESTIMATED_ROWS = 100_000
+
 #: Maximum matching rows materialized by a full-table background search.
 MAX_TABLE_SEARCH_ROWS = 20_000
 
@@ -320,7 +323,38 @@ class _TableSearchRunnable(QRunnable):
                     pass
 
 
+def estimate_row_counts(conn: sqlite3.Connection, names: Sequence[str]) -> dict[str, int]:
+    """Rough row counts of large tables, without reading the tables.
+
+    They come from the statistics that ``ANALYZE`` left, or from the range of the row
+    numbers, which is too high after deletions. Views and small tables are left out.
+    """
+    wanted = set(names)
+    counts: dict[str, int] = {}
+    try:
+        for table, stat in conn.execute("SELECT tbl, stat FROM sqlite_stat1"):
+            if table in wanted and (first := str(stat or "").split(" ", 1)[0]).isdecimal():
+                counts[table] = max(counts.get(table, 0), int(first))
+    except sqlite3.Error:  # never analyzed
+        pass
+    for name in names:
+        if name in counts:
+            continue
+        table = quote_sqlite_identifier(name)
+        try:
+            if not conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,)).fetchone():
+                continue
+            low = conn.execute(f"SELECT min(rowid) FROM {table}").fetchone()[0]
+            high = conn.execute(f"SELECT max(rowid) FROM {table}").fetchone()[0]
+        except sqlite3.Error:  # WITHOUT ROWID
+            continue
+        if isinstance(low, int) and isinstance(high, int):
+            counts[name] = high - low + 1
+    return {name: count for name, count in counts.items() if count >= MIN_ESTIMATED_ROWS}
+
+
 class _RowCountSignals(QObject):
+    estimated = Signal(int, object)  # (generation, {object name: rough row count})
     counted = Signal(int, str, int)  # (generation, object name, row count)
 
 
@@ -360,7 +394,15 @@ class _RowCountRunnable(QRunnable):
                 self._conn = None
         conn = self._conn
         try:
-            for name in self._names:
+            names = self._names
+            if conn is not None:
+                estimates = estimate_row_counts(conn, names)
+                if self._cancelled:
+                    return
+                if estimates:
+                    self.signals.estimated.emit(self._generation, estimates)
+                    names = sorted(names, key=lambda name: estimates.get(name, 0))  # the quick ones first
+            for name in names:
                 if self._cancelled:
                     return
                 count = ROW_COUNT_UNKNOWN

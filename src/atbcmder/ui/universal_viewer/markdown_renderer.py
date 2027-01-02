@@ -6,12 +6,21 @@ from __future__ import annotations
 import html
 import logging
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from atbcmder.core.i18n import tr
 from atbcmder.core.theme_metrics import font_px
 from .html_sanitizer import sanitize_html
+from .markdown_blocks import callout_css, caption_diagrams, render_callouts
+from .markdown_engine import (
+    TASK_DONE_HTML,
+    TASK_TODO_HTML,
+    can_use_fast_engine,
+    convert_markdown,
+    convert_with_fallback,
+    nest_headings,
+)
 
 _log = logging.getLogger(__name__)
 
@@ -74,7 +83,8 @@ def extract_yaml_frontmatter(source: str) -> tuple[list[tuple[str, str]], str, i
     yaml_text = "".join(lines[1:end_idx])
     try:
         import yaml
-        parsed = yaml.safe_load(yaml_text)
+        loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+        parsed = yaml.load(yaml_text, Loader=loader)
     except Exception:  # invalid YAML frontmatter or PyYAML unavailable; treat as body text
         return [], text, 0
 
@@ -217,10 +227,7 @@ def preprocess_gfm(body: str) -> str:
         if task_match:
             prefix, mark, rest = task_match.group(1), task_match.group(2), task_match.group(3)
             rest_styled = _apply_strikethrough(rest)
-            if mark.lower() == "x":
-                box = '<input type="checkbox" checked="checked" disabled="disabled" /><span class="task-glyph task-done">☑</span> '
-            else:
-                box = '<input type="checkbox" disabled="disabled" /><span class="task-glyph task-todo">☐</span> '
+            box = TASK_DONE_HTML if mark.lower() == "x" else TASK_TODO_HTML
             out.append(f"{prefix}{box}{rest_styled}{eol}")
         else:
             out.append(f"{_apply_strikethrough(line_no_eol)}{eol}")
@@ -283,25 +290,20 @@ def render_frontmatter_card_html(items: list[tuple[str, str]]) -> str:
 def render_markdown(source: str, *, is_dark: bool = False) -> RenderedMarkdown:
     """Render *source* Markdown into sanitized preview HTML with GFM, Pygments, and TOC lines."""
     frontmatter, body, line_offset = extract_yaml_frontmatter(source)
-    heading_lines = extract_heading_lines(body, line_offset=line_offset)
-    preprocessed = preprocess_gfm(body)
+    if can_use_fast_engine(body):
+        converted = convert_markdown(body)
+        toc_tokens = nest_headings([
+            replace(heading, line=(heading.line or 0) + line_offset) for heading in converted.headings
+        ])
+    else:
+        converted = convert_with_fallback(body, preprocess_gfm)
+        toc_tokens = nest_headings(converted.headings)
+        attach_heading_line_numbers(toc_tokens, extract_heading_lines(body, line_offset=line_offset))
 
-    toc_tokens: list[dict[str, Any]] = []
-    try:
-        import markdown
-
-        md = markdown.Markdown(
-            extensions=["extra", "tables", "fenced_code", "toc", "sane_lists"],
-        )
-        converted = md.convert(preprocessed)
-        toc_tokens = getattr(md, "toc_tokens", [])
-    except ImportError:
-        converted = f"<pre>{html.escape(body)}</pre>"
-
-    highlighted = highlight_fenced_code_blocks(converted, is_dark=is_dark)
-    fm_html = render_frontmatter_card_html(frontmatter)
-    safe_body = sanitize_html(fm_html + highlighted)
-    attach_heading_line_numbers(toc_tokens, heading_lines)
+    # Pygments escapes the code it colours, so its bulky output skips the sanitizer.
+    body_html = caption_diagrams(render_callouts(converted.html))
+    safe_body = highlight_fenced_code_blocks(sanitize_html(body_html), is_dark=is_dark)
+    safe_body = sanitize_html(render_frontmatter_card_html(frontmatter)) + safe_body
 
     return RenderedMarkdown(
         body_html=safe_body,
@@ -502,6 +504,16 @@ a {{
     color: {link_fg};
     text-decoration: none;
 }}
+.math, .math-block {{
+    font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+    font-size: 1.1em;
+}}
+.block-caption {{
+    color: {quote_fg};
+    font-size: {font_px('caption')}px;
+    margin-bottom: 4px;
+}}
+{callout_css(is_dark)}
 </style>
 """
 

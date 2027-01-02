@@ -112,7 +112,7 @@ ATBCmder is distributed under a **Dual-License** model:
 The ATBCmder Commercial License **covers only the ATBCmder codebase authored by AiToBox** and does not include or replace third-party component licenses:
 
 - **PySide6 / Qt 6 (`LGPLv3` / `Qt Commercial License`)**: Commercial distribution or publication on restricted channels such as the macOS App Store requires independent LGPLv3 compliance or a separate Qt Commercial License from The Qt Company.
-- **Optional EPUB & WebEngine Components (`ebooklib` `AGPLv3`, `PySide6-WebEngine` `LGPLv3` / Chromium)**: Commercial builds must independently satisfy these licenses or omit optional WebEngine/EPUB dependencies (e.g., `BUILD_WEBENGINE=0`).
+- **Optional WebEngine Component (`PySide6-WebEngine`, `LGPLv3` / Chromium)**: Off by default. Commercial builds that enable it must independently satisfy its licenses; the built-in EPUB reader needs no third-party EPUB library.
 - **Go System Helper (`atbsys`) & Other Open-Source Libraries**: Selected system-cleaning and disk-analysis rules are adapted from [Mole](https://github.com/tw93/Mole) (MIT); all other bundled Python/Go libraries and `Lucide` icons (ISC) remain governed by their original licenses. See [docs/LICENSE-COMMERCIAL.md](docs/LICENSE-COMMERCIAL.md) for details.
 
 ### Contributing & CLA

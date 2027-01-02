@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QApplication
 
 from atbcmder.ui.universal_viewer.markdown_panel import MarkdownPanel
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+from tests.viewer._loading import wait_loaded
 
 
 def test_markdown_panel_render_and_toggle(tmp_path, qapp: QApplication):
@@ -35,6 +36,7 @@ def foo():
 
     panel = MarkdownPanel()
     panel.load(str(md_file))
+    wait_loaded(panel)
     assert panel.is_loaded is True
 
     # Check preview mode by default
@@ -97,6 +99,7 @@ How to deploy.
 
     panel = MarkdownPanel()
     panel.load(str(md_file))
+    wait_loaded(panel)
 
     # Verify outline tree
     assert not panel.outline_frame.isHidden()
@@ -159,6 +162,7 @@ def test_markdown_no_headings(tmp_path, qapp: QApplication):
 
     panel = MarkdownPanel()
     panel.load(str(md_file))
+    wait_loaded(panel)
 
     assert panel.outline_tree.isHidden()
     assert not panel.empty_outline_lbl.isHidden()

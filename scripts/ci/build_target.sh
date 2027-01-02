@@ -161,6 +161,17 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --include-package=py7zr \
     --include-package=pyzipper \
     --include-package=markdown \
+    --include-package=markdown_it \
+    --include-package=mdit_py_plugins \
+    --include-package=mdurl \
+    --include-package=python_calamine \
+    --include-package=msgspec \
+    --include-package=zstandard \
+    --include-package=lz4 \
+    --include-package=msgpack \
+    --include-package=cbor2 \
+    --include-package=docutils \
+    --include-package=psd_tools \
     --include-package=pygments \
     --include-package=mutagen \
     --include-package=yaml \
@@ -172,7 +183,6 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --include-package=atboffice.embed \
     --include-package=msoffcrypto \
     --include-package=olefile \
-    --include-package=ebooklib \
     --include-package=AppKit \
     --include-data-dir=src/atbcmder/resources=atbcmder/resources \
     --include-data-dir=src/atbcmder/locale=atbcmder/locale \

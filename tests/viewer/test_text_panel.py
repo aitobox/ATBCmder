@@ -146,7 +146,7 @@ class TestTextPanelHexMode:
         panel = TextPanel()
         qtbot.addWidget(panel)
         panel.load(str(f), hex_mode=True)
-        qtbot.waitUntil(lambda: panel.text_edit.toPlainText().startswith("00000000"), timeout=2000)
+        qtbot.waitUntil(lambda: panel.hex_view.visible_text().startswith("00000000"), timeout=2000)
         panel.cleanup()
 
     def test_hex_mode_shows_ascii_column(self, qtbot, tmp_path):
@@ -155,7 +155,7 @@ class TestTextPanelHexMode:
         panel = TextPanel()
         qtbot.addWidget(panel)
         panel.load(str(f), hex_mode=True)
-        qtbot.waitUntil(lambda: "hello" in panel.text_edit.toPlainText(), timeout=2000)
+        qtbot.waitUntil(lambda: "hello" in panel.hex_view.visible_text(), timeout=2000)
         panel.cleanup()
 
     def test_hex_mode_non_printable_replaced_by_dot(self, qtbot, tmp_path):
@@ -164,7 +164,7 @@ class TestTextPanelHexMode:
         panel = TextPanel()
         qtbot.addWidget(panel)
         panel.load(str(f), hex_mode=True)
-        qtbot.waitUntil(lambda: "..." in panel.text_edit.toPlainText(), timeout=2000)
+        qtbot.waitUntil(lambda: "..." in panel.hex_view.visible_text(), timeout=2000)
         panel.cleanup()
 
     def test_hex_mode_empty_file(self, qtbot, tmp_path):

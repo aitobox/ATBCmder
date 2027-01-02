@@ -21,7 +21,10 @@ import weakref
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Callable, Optional
+
 from PySide6.QtCore import QCoreApplication, QTranslator, QLibraryInfo
+
+from .qt_catalog import qt_messages
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +36,11 @@ _translation = _gettext.NullTranslations()  # default: no-op translation
 _current_language: str = "en"
 _locale_dir: str = str(Path(__file__).parent.parent / "locale")
 _qt_translator: Optional[QTranslator] = None
+_qt_fallback: Optional[QTranslator] = None
 _qt_translator_app_id: Optional[int] = None
+#: Language and catalog that the Qt translators were filled from.
+_qt_translator_state: Optional[tuple[str, _gettext.NullTranslations]] = None
+_qt_messages: bytes = b""
 
 # Canonical English source strings for Qt standard buttons (QDialogButtonBox / QMessageBox)
 _STANDARD_BUTTON_MAP: tuple[tuple[str, str, tuple[str, ...]], ...] = (
@@ -61,83 +68,53 @@ _STANDARD_BUTTON_MAP: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 _subscribers: list[Callable[[str], None]] = []
 
 
-class _GettextQtTranslator(QTranslator):
-    """Qt translator backed directly by ATBCmder's gettext catalog with optional qtbase fallback.
-
-    Ensures standard buttons in QMessageBox, QDialogButtonBox, QInputDialog, and QFileDialog
-    are always translated even in packaged Nuitka builds where Qt .qm files are excluded or
-    for locales lacking a dedicated qtbase_<lang>.qm file.
-    """
-
-    def __init__(self, parent: Optional[QCoreApplication] = None) -> None:
-        super().__init__(parent)
-        self._qm_translator = QTranslator(self)
-        self._qm_lang: str = ""
-
-    def load_qm(self, lang: str) -> None:
-        if lang == self._qm_lang:
-            return
-        self._qm_lang = lang
-        self._qm_translator = QTranslator(self)
-        if lang and not (lang == "en" or lang.startswith("en_")):
-            qm_dir = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
-            self._qm_translator.load(f"qtbase_{lang}", qm_dir)
-
-    def isEmpty(self) -> bool:
-        return False
-
-    def translate(
-        self,
-        context: str,
-        sourceText: str,
-        disambiguation: Optional[str] = None,
-        n: int = -1,
-    ) -> Optional[str]:
-        if not sourceText:
-            return None
-        if sourceText == "QT_LAYOUT_DIRECTION":
-            return "RTL" if _current_language.startswith("ar") else "LTR"
-        if _current_language in ("", "en") or _current_language.startswith("en_"):
-            return None
-
-        res = _translation.gettext(sourceText)
-        if res != sourceText:
-            return res
-        if "&" in sourceText:
-            cleaned = sourceText.replace("&", "")
-            res_clean = _translation.gettext(cleaned)
-            if res_clean != cleaned:
-                return res_clean
-
-        if not self._qm_translator.isEmpty():
-            qm_res = self._qm_translator.translate(context, sourceText, disambiguation, n)
-            if qm_res:
-                return qm_res
-        return None
+def _is_alive(obj: object) -> bool:
+    """False when Qt already deleted the C++ side of *obj*."""
+    try:
+        from shiboken6 import isValid  # type: ignore[import]
+        return bool(isValid(obj))
+    except Exception:
+        return True
 
 
 def _ensure_qt_translator() -> None:
-    """Ensure ``_GettextQtTranslator`` is installed on the active ``QCoreApplication``."""
-    global _qt_translator, _qt_translator_app_id
+    """Make Qt's own texts (standard buttons, context menus, file dialogs) follow the language.
+
+    The catalog also covers packaged builds without Qt's ``.qm`` files and languages that Qt has
+    none for; where ``qtbase_<lang>.qm`` exists, it fills the gaps.  Both are plain
+    ``QTranslator`` objects on purpose, see :mod:`.qt_catalog`.
+    """
+    global _qt_translator, _qt_fallback, _qt_translator_app_id, _qt_translator_state, _qt_messages
     app = QCoreApplication.instance()
     if app is None:
         return
 
-    translator_valid = False
-    if _qt_translator is not None and _qt_translator_app_id == id(app):
-        try:
-            from shiboken6 import isValid  # type: ignore[import]
-            translator_valid = bool(isValid(_qt_translator))
-        except Exception:
-            translator_valid = True
+    if (_qt_translator is None or _qt_fallback is None or _qt_translator_app_id != id(app)
+            or not _is_alive(_qt_translator) or not _is_alive(_qt_fallback)):
+        if _qt_fallback is not None and _qt_translator_app_id == id(app) and _is_alive(_qt_fallback):
+            app.removeTranslator(_qt_fallback)
+        _qt_translator, _qt_fallback = QTranslator(app), QTranslator(app)
+        _qt_translator_app_id, _qt_translator_state = id(app), None
 
-    if not translator_valid or _qt_translator is None:
-        _qt_translator = _GettextQtTranslator(app)
-        _qt_translator_app_id = id(app)
+    state = (_current_language, _translation)
+    if _qt_translator_state is not None and _qt_translator_state[0] == state[0] and _qt_translator_state[1] is state[1]:
+        return
+    # Not in use by any thread once removed, so the data can be replaced.
+    app.removeTranslator(_qt_translator)
+    app.removeTranslator(_qt_fallback)
+    _qt_translator_state = state
+    lang = _current_language
+    if lang in ("", "en") or lang.startswith("en_"):
+        return
+    # Qt asks the translator that was installed last first.
+    if _qt_fallback.load(f"qtbase_{lang}", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
+        app.installTranslator(_qt_fallback)
+    messages = qt_messages(_translation, right_to_left=lang.startswith("ar"))
+    if _qt_translator.load(messages):
+        _qt_messages = messages  # Qt reads this memory for as long as the translator lives.
         app.installTranslator(_qt_translator)
-
-    if isinstance(_qt_translator, _GettextQtTranslator):
-        _qt_translator.load_qm(_current_language)
+    # The first question makes PySide look for Python overrides; have that done in this thread.
+    QCoreApplication.translate("", "\x01")
 
 
 def _strip_accel_text(text: str) -> str:

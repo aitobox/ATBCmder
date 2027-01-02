@@ -335,32 +335,30 @@ When opening specialized tools such as Universal Lister, the built-in text edito
 
 ### 5.1 Universal Lister (`Viewer` Context)
 
-Active when previewing documents, text, code, images, audio, video, or raw hex bytes.
+These keys do the same in every viewer panel that has the feature. The table in [Viewers and Editors](viewers_and_editors.md#same-keys-in-every-panel) lists which panels search and zoom.
 
-| Action / Feature | Description | Primary macOS Shortcut (with ⌘/⌥/⇧/⌃ glyphs) | Classic Commander Shortcut (with Fn keys) | Context |
-| :--- | :--- | :---: | :---: | :---: |
-| Select All | Select all text / content in viewer | `⌘A` | `Ctrl+A` | Viewer |
-| Plain Text Mode | Switch to Plain Text mode | `1` | `1` | Viewer |
-| Binary Mode | Switch to Binary mode | `2` | `2` | Viewer |
-| Raw Hex Mode | Switch to Raw Hex byte inspection mode | `3` | `3` | Viewer |
-| Decimal Mode | Switch to Decimal mode | `4` | `4` | Viewer |
-| Book View | Switch to Paginated Book mode | `5` | `5` | Viewer |
-| Image View | Switch to Image viewer mode | `6` | `6` | Viewer |
-| Custom Plugins | Switch to Custom plugin viewer | `7` | `7` | Viewer |
-| PDF / Office View | Switch to PDF / Office document reader mode | `8` | `8` | Viewer |
-| Code Mode | Switch to Syntax-highlighted code mode | `9` | `9` | Viewer |
-| Center Image | Center image within viewer window | `C` | `C` | Viewer |
-| Fit to Window | Fit image to window dimensions | `F` | `F` | Viewer |
-| Fit Large Only | Downscale only if image exceeds window dimensions | `L` | `L` | Viewer |
-| Toggle Wrap | Toggle line wrapping on / off | `W` | `W` | Viewer |
-| Toggle Caret | Toggle visible text cursor caret | `F6` | `F6` | Viewer |
-| Find Text | Find text within document | `⌘F` / `F7` | `F7` | Viewer |
-| Find Next | Jump to next search match | `⌘G` / `F3` | `F3` | Viewer |
-| Find Previous | Jump to previous search match | `⇧⌘G` / `⇧F3` | `Shift+F3` | Viewer |
-| Zoom In | Zoom in image or PDF | `⌘+` / `Num+` | `Num+` | Viewer |
-| Zoom Out | Zoom out image or PDF | `⌘-` / `Num-` | `Num-` | Viewer |
-| Full Screen | Toggle full screen viewing mode | `⌃⌘F` / `⌥⏎` | `Alt+Enter` | Viewer |
-| Close Viewer | Close Lister viewer window | `⎋` *(Esc)* / `Q` | `Escape` / `Q` | Viewer |
+| Action | Description | macOS | Linux |
+|---|---|---|---|
+| Text, Hex, Preview | Switch the view mode | `1` / `2` / `3` | `1` / `2` / `3` |
+| Next / Previous File | Show the file's neighbour in the folder | `N` / `P` | `N` / `P` |
+| Find | Open the search bar | `⌘F` | `Ctrl+F` |
+| Find Next / Previous | Go to another match | `F3`, `⌘G` / `⇧F3`, `⇧⌘G` | `F3`, `Ctrl+G` / `Shift+F3`, `Ctrl+Shift+G` |
+| Go to Line | Text only, while the search bar is closed | `⌘G` | `Ctrl+G` |
+| Zoom In / Out / Reset | Change the size of text, tables, pages or pictures | `⌘+` / `⌘-` / `⌘0` | `Ctrl++` / `Ctrl+-` / `Ctrl+0` |
+| Copy | Copy the selection | `⌘C` | `Ctrl+C` |
+| Copy Full Path | Copy the path, or the address of a remote file | `⇧⌘C` | `Ctrl+Shift+C` |
+| Copy Name | Copy the file name | `⌥⌘C` | `Ctrl+Alt+C` |
+| Copy All Text | Copy the text of the whole file | `⇧⌘T` | `Ctrl+Shift+T` |
+| Copy File Details | Copy size, dates and what the panel found out | `⇧⌘I` | `Ctrl+Shift+I` |
+| Compare with Opposite Panel | Show the differences to the file under the other panel's cursor | `⇧⌘D` | `Ctrl+Shift+D` |
+| Edit | Open the file in the editor | `F4` | `F4` |
+| Open in System | Open the file in its default application | `⌘O` | `Ctrl+O` |
+| Full Screen | Enter or leave full screen | `F11`, `⌥⏎` | `F11`, `Alt+Enter` |
+| Word Wrap / Line Numbers | Text only | `⌥W` / `⌥L` | `Alt+W` / `Alt+L` |
+| Tail / Caret | Text only | `F5` / `F6` | `F5` / `F6` |
+| Close | Close the search bar, leave full screen, then close the window | `Esc` | `Esc` |
+
+Keys without a modifier, such as `N` or `1`, wait while the cursor is in a text field, a number field or a list.
 
 ---
 

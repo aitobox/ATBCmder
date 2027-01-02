@@ -5,44 +5,45 @@ import datetime
 import logging
 import os
 import stat
-import threading
 import weakref
-from typing import Any, Optional
+from typing import Optional
 
-from PySide6.QtCore import QEvent, QPoint, QRectF, QSizeF, QThread, Qt, QTimer, QUrl, Signal
+from PySide6.QtCore import QEvent, QPoint, QRectF, QSizeF, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import (
     QDesktopServices, QFont, QGuiApplication, QImage, QKeyEvent, QMouseEvent, QPainter, QPixmap,
     QWheelEvent,
 )
 from PySide6.QtWidgets import (
-    QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow,
+    QBoxLayout, QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow,
     QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
-from PySide6.QtMultimedia import QAudioOutput, QMediaMetaData, QMediaPlayer, QVideoFrame, QVideoSink
-from shiboken6 import isValid as shiboken_is_valid
+from PySide6.QtMultimedia import (
+    QAudioOutput, QMediaMetaData, QMediaPlayer, QVideoFrame, QVideoFrameFormat, QVideoSink,
+)
 
+from .audio_waveform import WaveformBar, Waveform, cached_waveform, read_waveform
 from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .media_info_dialog import MediaInfoDialog, collect_media_info, format_track_label
+from .media_info_dialog import MediaInfoDialog, collect_media_info, format_track_label, playback_facts
+from .media_poster import MediaPosterWidget, read_poster
+from .panel_job import JobContext, PanelJobSlot
+from .seek_preview import SeekPreview, SeekThumbnails
 from .subtitle_overlay import SubtitleOverlayWidget
 from .video_osd_overlay import VideoOsdControls, VideoHudFeedback, format_time_ms
 from .playlist_popup import PlaylistPopup
 from .theme_subscription import ThemeSubscription
+from .video_frames import VideoFrameConverter, hardware_decoding, retire_converter
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.media_chapters import Chapter, chapter_index_at, read_chapters
 from atbcmder.core.media_helpers import (
     SubtitleTrack, find_subtitles_for_video, find_sibling_videos,
     PlaybackHistoryManager
 )
+from atbcmder.core.media_tags import file_format_name, read_media_tags
+from atbcmder.ui.audio_lyrics import LyricsDocument, LyricsPanelWidget, load_lyrics_for_track
 from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.core.theme_metrics import font_px, space
 
 logger = logging.getLogger(__name__)
-
-try:
-    import mutagen
-    MUTAGEN_AVAILABLE = True
-except ImportError:
-    MUTAGEN_AVAILABLE = False
-
 
 def _media_is_dark() -> bool:
     """Return True if either the Qt palette or ThemeManager indicates dark mode."""
@@ -55,74 +56,19 @@ def _media_is_dark() -> bool:
         return False
 
 
-class _VideoFrameConverter(QThread):
-    """Converts QVideoFrame to QImage off the GUI thread so ThreadLocalRhiHolder stays isolated."""
-
-    frame_ready = Signal(QImage)
-
-    def __init__(self, parent: Optional[QWidget] = None) -> None:
-        super().__init__(parent)
-        self._lock = threading.Lock()
-        self._cond = threading.Condition(self._lock)
-        self._pending: Optional[QVideoFrame] = None
-        self._stop: bool = False
-
-    def submit(self, frame: QVideoFrame) -> None:
-        if not frame.isValid():
-            return
-        with self._cond:
-            if self._stop:
-                return
-            self._pending = frame
-            self._cond.notify()
-
-    def stop_worker(self, timeout_ms: int = 3000) -> None:
-        with self._cond:
-            self._stop = True
-            self._pending = None
-            self._cond.notify_all()
-        if self.isRunning():
-            self.wait(timeout_ms)
-
-    def run(self) -> None:
-        while True:
-            with self._cond:
-                while not self._stop and self._pending is None:
-                    self._cond.wait()
-                if self._stop:
-                    self._pending = None
-                    return
-                frame = self._pending
-                self._pending = None
-            if frame is not None and frame.isValid():
-                img = frame.toImage()
-                frame = None
-                if not img.isNull():
-                    with self._cond:
-                        stopped = self._stop
-                    if not stopped:
-                        self.frame_ready.emit(img)
-
-
-def _retire_converter(converter_ref: weakref.ReferenceType[_VideoFrameConverter]) -> None:
-    """Stop and schedule deletion of a detached frame converter thread."""
-    converter = converter_ref()
-    if converter is None or not shiboken_is_valid(converter):
-        return
-    converter.stop_worker()
-    converter.deleteLater()
-
-
 class VideoSurfaceWidget(QWidget):
     """QVideoSink-backed video surface supporting rotation, aspect ratio, and off-thread frame conversion."""
+
+    pixel_format_changed = Signal()
 
     def __init__(self, panel: MediaPanel, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._panel_ref: weakref.ReferenceType[MediaPanel] = weakref.ref(panel)
         self._video_sink = QVideoSink(self)
         self._sink_connected: bool = False
-        self._converter: Optional[_VideoFrameConverter] = None
+        self._converter: Optional[VideoFrameConverter] = None
         self._current_image = QImage()
+        self.pixel_format: Optional[QVideoFrameFormat.PixelFormat] = None
 
         self._rotation_degrees: int = 0
         self._aspect_ratio_mode: Qt.AspectRatioMode = Qt.AspectRatioMode.KeepAspectRatio
@@ -143,14 +89,15 @@ class VideoSurfaceWidget(QWidget):
 
     def clear_frame(self) -> None:
         self._current_image = QImage()
+        self.pixel_format = None
         self.update()
 
     def start_converter(self) -> None:
         if self._converter is None or not self._converter.isRunning():
-            converter = _VideoFrameConverter()
+            converter = VideoFrameConverter()
             converter.frame_ready.connect(self._on_frame_image)
             conv_ref = weakref.ref(converter)
-            self.destroyed.connect(lambda *_, ref=conv_ref: _retire_converter(ref))
+            self.destroyed.connect(lambda *_, ref=conv_ref: retire_converter(ref))
             self._converter = converter
             converter.start()
         if not self._sink_connected:
@@ -181,6 +128,9 @@ class VideoSurfaceWidget(QWidget):
         self.update()
 
     def _on_video_frame(self, frame: QVideoFrame) -> None:
+        if frame.isValid() and frame.pixelFormat() != self.pixel_format:
+            self.pixel_format = frame.pixelFormat()
+            self.pixel_format_changed.emit()
         if self._converter is not None:
             self._converter.submit(frame)
 
@@ -310,7 +260,12 @@ class VideoContainer(QWidget):
 
 
 class AudioWidget(QWidget):
-    """Music cover art and metadata display for audio files."""
+    """Cover, tags, lyrics and loudness curve of an audio file."""
+
+    COVER_SIZE = 280
+    SMALL_COVER_SIZE = 96
+    #: Lyrics go below the cover if there is less room than this.
+    TWO_COLUMNS_WIDTH = 620
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -325,12 +280,16 @@ class AudioWidget(QWidget):
         self.hud_feedback = VideoHudFeedback(self)
 
         self.layout = QVBoxLayout(self)
-        self.layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.layout.setSpacing(space("xl"))
+        self.layout.setSpacing(space("sm"))
+        info_layout = QVBoxLayout()
+        info_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        info_layout.setSpacing(space("xl"))
+        self._info_layout = info_layout
 
+        self._cover = QPixmap()
         self.cover_label = QLabel(self)
         self.cover_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.cover_label.setFixedSize(280, 280)
+        self.cover_label.setFixedSize(self.COVER_SIZE, self.COVER_SIZE)
 
         self.title_label = QLabel(tr("Unknown Title"), self)
         title_font = QFont()
@@ -354,13 +313,23 @@ class AudioWidget(QWidget):
         self.tech_info_label = QLabel("", self)
         self.tech_info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        self.layout.addStretch()
-        self.layout.addWidget(self.cover_label)
-        self.layout.addWidget(self.title_label)
-        self.layout.addWidget(self.artist_label)
-        self.layout.addWidget(self.album_label)
-        self.layout.addWidget(self.tech_info_label)
-        self.layout.addStretch()
+        info_layout.addStretch()
+        info_layout.addWidget(self.cover_label, 0, Qt.AlignmentFlag.AlignHCenter)
+        info_layout.addWidget(self.title_label)
+        info_layout.addWidget(self.artist_label)
+        info_layout.addWidget(self.album_label)
+        info_layout.addWidget(self.tech_info_label)
+        info_layout.addStretch()
+
+        self.lyrics = LyricsPanelWidget(self)
+        self.lyrics.hide()
+        self.waveform = WaveformBar(self)
+        self._columns = QBoxLayout(QBoxLayout.Direction.LeftToRight)
+        self._columns.setSpacing(space("md"))
+        self._columns.addLayout(info_layout, 1)
+        self._columns.addWidget(self.lyrics, 1)
+        self.layout.addLayout(self._columns, 1)
+        self.layout.addWidget(self.waveform)
 
         self.setDefaultCover()
         self.apply_theme()
@@ -369,6 +338,7 @@ class AudioWidget(QWidget):
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self.apply_theme()
+        self.lyrics.apply_theme()
 
     def release_theme(self) -> None:
         self._theme_subscription.release()
@@ -423,14 +393,41 @@ class AudioWidget(QWidget):
         super().resizeEvent(event)
         self.hud_feedback.setGeometry(self.rect())
         self.hud_feedback.raise_()
+        self._arrange()
+
+    def set_lyrics(self, lyrics: Optional[LyricsDocument]) -> None:
+        self.lyrics.set_lyrics(lyrics)
+        self.lyrics.setVisible(lyrics is not None and bool(lyrics.lines))
+        self._arrange()
+
+    def _arrange(self) -> None:
+        """Lyrics beside the cover, or below a small one in a narrow window."""
+        stacked = not self.lyrics.isHidden() and self.width() < self.TWO_COLUMNS_WIDTH
+        self._columns.setDirection(
+            QBoxLayout.Direction.TopToBottom if stacked else QBoxLayout.Direction.LeftToRight)
+        self._columns.setStretch(0, 0 if stacked else 1)
+        self._info_layout.setSpacing(space("xs") if stacked else space("xl"))
+        size = self.SMALL_COVER_SIZE if stacked else self.COVER_SIZE
+        if size != self.cover_label.width():
+            self.cover_label.setFixedSize(size, size)
+            self._show_cover()
+
+    def _show_cover(self) -> None:
+        size = self.cover_label.width()
+        if self._cover.isNull():
+            font = QFont()
+            font.setPointSize(size // 3)
+            self.cover_label.setFont(font)
+            return
+        self.cover_label.setPixmap(self._cover.scaled(
+            size, size, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation))
 
     def setDefaultCover(self) -> None:
         self._has_cover_art = False
+        self._cover = QPixmap()
         self.cover_label.setPixmap(QPixmap())
         self.cover_label.setText("🎵")
-        font = QFont()
-        font.setPointSize(90)
-        self.cover_label.setFont(font)
+        self._show_cover()
         self.apply_theme()
 
     def retranslate_ui(self) -> None:
@@ -441,6 +438,7 @@ class AudioWidget(QWidget):
             self.artist_label.setText(tr("Unknown Artist"))
         if self._using_unknown_album:
             self.album_label.setText(tr("Unknown Album"))
+        self.lyrics.retranslate_ui()
 
     def loadMetadata(self, filepath: str) -> None:
         self.title_label.setText(os.path.basename(filepath))
@@ -452,97 +450,27 @@ class AudioWidget(QWidget):
         self.tech_info_label.setText("")
         self.setDefaultCover()
 
-        if not MUTAGEN_AVAILABLE:
-            return
+        tags = read_media_tags(filepath)
+        if tags.title:
+            self.title_label.setText(tags.title)
+        if tags.artist:
+            self.artist_label.setText(tags.artist)
+            self._using_unknown_artist = False
+        album_line = tags.album_line()
+        if album_line:
+            self.album_label.setText(album_line)
+            self._using_unknown_album = False
+        technical = tags.technical_parts()
+        if technical or tags.duration:
+            self.tech_info_label.setText(" • ".join([file_format_name(filepath) or "", *technical]).strip(" •"))
 
-        try:
-            f = mutagen.File(filepath)
-            if f is None:
-                return
-
-            def _clean(val: Any) -> str:
-                if isinstance(val, (list, tuple)) and val:
-                    return str(val[0])
-                return str(val) if val is not None else ""
-
-            title = f.get("TIT2") or f.get("title") or f.get("©nam")
-            clean_title = _clean(title).strip() if title else ""
-            if clean_title:
-                self.title_label.setText(clean_title)
-                self._using_unknown_title = False
-
-            artist = f.get("TPE1") or f.get("artist") or f.get("©ART")
-            clean_artist = _clean(artist).strip() if artist else ""
-            if clean_artist:
-                self.artist_label.setText(clean_artist)
-                self._using_unknown_artist = False
-
-            album = f.get("TALB") or f.get("album") or f.get("©alb")
-            year = f.get("TDRC") or f.get("TYER") or f.get("date") or f.get("©day")
-            genre = f.get("TCON") or f.get("genre") or f.get("©gen")
-
-            album_parts = []
-            if album:
-                album_parts.append(_clean(album))
-            if year:
-                album_parts.append(f"({_clean(year)[:4]})")
-            if genre:
-                album_parts.append(f"• {_clean(genre)}")
-            if album_parts:
-                self.album_label.setText(" ".join(album_parts))
-                self._using_unknown_album = False
-
-            # Technical details
-            tech_parts = []
-            ext = os.path.splitext(filepath)[1].upper().replace(".", "")
-            if ext:
-                tech_parts.append(ext)
-
-            if hasattr(f, "info") and f.info:
-                bitrate = getattr(f.info, "bitrate", 0)
-                if bitrate and bitrate > 0:
-                    tech_parts.append(f"{bitrate // 1000} kbps")
-                sample_rate = getattr(f.info, "sample_rate", 0)
-                if sample_rate and sample_rate > 0:
-                    tech_parts.append(f"{sample_rate / 1000:.1f} kHz")
-                channels = getattr(f.info, "channels", 0)
-                if channels == 2:
-                    tech_parts.append("Stereo")
-                elif channels == 1:
-                    tech_parts.append("Mono")
-                elif channels > 2:
-                    tech_parts.append(f"{channels} ch")
-
-            if tech_parts:
-                self.tech_info_label.setText(" • ".join(tech_parts))
-
-            art_data = None
-            if hasattr(f, "tags") and f.tags:
-                for key, tag in f.tags.items():
-                    if key.startswith("APIC:"):
-                        art_data = tag.data
-                        break
-                    elif key == "covr":
-                        art_data = tag[0] if isinstance(tag, list) else tag
-                        break
-
-            if not art_data and hasattr(f, "pictures") and f.pictures:
-                art_data = f.pictures[0].data
-
-            if art_data:
-                pixmap = QPixmap()
-                if pixmap.loadFromData(art_data):
-                    pixmap = pixmap.scaled(
-                        280, 280,
-                        Qt.AspectRatioMode.KeepAspectRatioByExpanding,
-                        Qt.TransformationMode.SmoothTransformation
-                    )
-                    self._has_cover_art = True
-                    self.cover_label.setPixmap(pixmap)
-                    self.cover_label.setText("")
-                    self.apply_theme()
-        except Exception as exc:  # Cover art is optional; the default cover stays.
-            logger.debug("Failed to extract media cover art: %s", exc)
+        pixmap = QPixmap()
+        if tags.cover and pixmap.loadFromData(tags.cover):
+            self._has_cover_art = True
+            self._cover = pixmap
+            self.cover_label.setText("")
+            self._show_cover()
+            self.apply_theme()
 
 
 def _writable_snapshot_dir(preferred: str) -> str:
@@ -569,6 +497,7 @@ class MediaPanel(BaseViewerPanel):
     file_changed = Signal(str)
 
     CAPABILITIES = ViewerCapabilities.FULLSCREEN_AUTO_HIDE
+    WAVEFORM_DELAY_MS = 400
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -603,11 +532,19 @@ class MediaPanel(BaseViewerPanel):
         self.main_layout.setContentsMargins(0, 0, 0, 0)
         self.main_layout.setSpacing(0)
 
-        # Player setup
-        self.player = QMediaPlayer(self)
-        self.audio_output = QAudioOutput(self)
-        self.player.setAudioOutput(self.audio_output)
-        self.audio_output.setVolume(1.0)
+        # The player is created by the first use of ``player`` or ``audio_output``.
+        self._player: Optional[QMediaPlayer] = None
+        self._audio_output: Optional[QAudioOutput] = None
+        self._poster_first: bool = False
+        self._poster_job = PanelJobSlot(self)
+
+        self.chapters: list[Chapter] = []
+        self._active_chapter = -1
+        self._sidecar_job = PanelJobSlot(self)
+        self._waveform_job = PanelJobSlot(self, priority=-5)
+        # Decoding the whole file must not compete with the start of the playback.
+        self._waveform_timer = QTimer(self, singleShot=True, interval=self.WAVEFORM_DELAY_MS)
+        self._waveform_timer.timeout.connect(self._read_waveform)
 
         # Inline error banner (corrupt / unsupported media)
         self.error_banner = QFrame(self)
@@ -632,15 +569,18 @@ class MediaPanel(BaseViewerPanel):
         self.main_layout.addWidget(self.display_stack, stretch=1)
 
         self.video_container = VideoContainer(self, self)
-        self.player.setVideoOutput(self.video_container.video_widget.videoSink())
-
         self.audio_widget = AudioWidget(self)
+        self.poster = MediaPosterWidget(self)
+        self.poster.play_requested.connect(self.toggle_play)
         self.display_stack.addWidget(self.video_container)
         self.display_stack.addWidget(self.audio_widget)
+        self.display_stack.addWidget(self.poster)
 
         # OSD Controls: a floating overlay (not in the layout), so hiding it in
         # fullscreen never makes the video jump.
         self.osd_controls = VideoOsdControls(self)
+        self.thumbnails = SeekThumbnails(self)
+        self.seek_preview = SeekPreview(self)
         self._last_error: str = ""
 
         # Inactivity timer for auto-hiding OSD and mouse cursor in fullscreen
@@ -658,15 +598,54 @@ class MediaPanel(BaseViewerPanel):
         # Signals
         self._connect_signals()
 
-    def _connect_signals(self) -> None:
-        # Player signals
-        self.player.positionChanged.connect(self._on_position_changed)
-        self.player.durationChanged.connect(self._on_duration_changed)
-        self.player.playbackStateChanged.connect(self._on_playback_state_changed)
-        self.player.mediaStatusChanged.connect(self._on_media_status_changed)
-        self.player.errorOccurred.connect(self._on_player_error)
-        self.player.tracksChanged.connect(self._refresh_embedded_tracks)
+    @property
+    def player(self) -> QMediaPlayer:
+        """The media player, created on first use because it loads a multimedia backend."""
+        if self._player is None:
+            player = self._player = QMediaPlayer(self)
+            player.setAudioOutput(self.audio_output)
+            player.setVideoOutput(self.video_container.video_widget.videoSink())
+            player.positionChanged.connect(self._on_position_changed)
+            player.durationChanged.connect(self._on_duration_changed)
+            player.playbackStateChanged.connect(self._on_playback_state_changed)
+            player.mediaStatusChanged.connect(self._on_media_status_changed)
+            player.errorOccurred.connect(self._on_player_error)
+            player.tracksChanged.connect(self._refresh_embedded_tracks)
+        return self._player
 
+    @player.setter
+    def player(self, player: QMediaPlayer) -> None:
+        self._player = player
+
+    @property
+    def audio_output(self) -> QAudioOutput:
+        if self._audio_output is None:
+            self._audio_output = QAudioOutput(self)
+            self._audio_output.setVolume(1.0)
+            self._audio_output.setMuted(self._poster_first)
+        return self._audio_output
+
+    @audio_output.setter
+    def audio_output(self, output: QAudioOutput) -> None:
+        self._audio_output = output
+
+    @property
+    def has_player(self) -> bool:
+        """True once a multimedia backend has been started for this panel."""
+        return self._player is not None
+
+    @property
+    def is_loading(self) -> bool:
+        return self._poster_job.is_running
+
+    def set_compact_mode(self, compact: bool) -> None:
+        """Quick View: show a still and the file's facts, and play (muted) only on request."""
+        self._poster_first = compact
+        if self._audio_output is not None:
+            self._audio_output.setMuted(compact)
+        self.osd_controls.set_volume_display(100, muted=compact)
+
+    def _connect_signals(self) -> None:
         # OSD Controls signals
         self.osd_controls.play_pause_clicked.connect(self.toggle_play)
         self.osd_controls.seek_requested.connect(self.seek)
@@ -676,6 +655,13 @@ class MediaPanel(BaseViewerPanel):
         self.osd_controls.speed_changed.connect(self.set_playback_rate)
         self.osd_controls.volume_changed.connect(self.set_volume)
         self.osd_controls.mute_toggled.connect(self.toggle_mute)
+        self.osd_controls.chapter_selected.connect(self.select_chapter)
+        self.osd_controls.progress_slider.hover_position.connect(self._on_seek_hover)
+        self.osd_controls.progress_slider.hover_ended.connect(self.seek_preview.clear)
+        self.thumbnails.ready.connect(self._on_thumbnail)
+        self.video_container.video_widget.pixel_format_changed.connect(self._update_facts)
+        self.audio_widget.lyrics.seek_requested.connect(self.seek)
+        self.audio_widget.waveform.seek_requested.connect(self._seek_to_part)
         self.osd_controls.subtitle_track_selected.connect(self.select_subtitle_track)
         self.osd_controls.embedded_subtitle_track_selected.connect(self.select_embedded_subtitle_track)
         self.osd_controls.audio_track_selected.connect(self.select_audio_track)
@@ -711,16 +697,15 @@ class MediaPanel(BaseViewerPanel):
         self._last_error = ""
         if self._installed_window is None and self.isVisible():
             self._install_window_filter()
-        # cleanup() detaches the outputs; re-attach them when the panel is reused.
-        if self.player.audioOutput() is None:
-            self.player.setAudioOutput(self.audio_output)
+        self._poster_job.cancel()
+        self._forget_sidecars()
         self.video_container.video_widget.setRotation(0)
 
         try:
             st = os.stat(self.filepath)
             if not stat.S_ISREG(st.st_mode):
                 self._is_loaded = False
-                self.player.stop()
+                self._unload_player()
                 self.show_hud("⚠️", safe_tr("Skipped special file '%s': not a regular file", filepath))
                 return
         except OSError:  # Let the player report its own load error.
@@ -729,17 +714,50 @@ class MediaPanel(BaseViewerPanel):
         ext = os.path.splitext(self.filepath)[1].lower()
 
         self.is_video_mode = ext not in self.AUDIO_EXTENSIONS
+        if self._poster_first:
+            self._show_poster()
+        else:
+            self._start_playback()
+
+    def _unload_player(self) -> None:
+        """Stop playback and let go of the file without creating a player."""
+        if self._player is not None:
+            self._player.stop()
+            self._player.setSource(QUrl())
+
+    def _show_poster(self) -> None:
+        """Show what the file is without starting the multimedia backend."""
+        self._unload_player()
+        self.video_container.video_widget.stop_converter()
+        self.osd_controls.hide()
+        self.main_layout.setContentsMargins(0, 0, 0, 0)
+        self.poster.show_placeholder(self.filepath, is_video=self.is_video_mode)
+        self.display_stack.setCurrentWidget(self.poster)
+        path, is_video = self.filepath, self.is_video_mode
+
+        def read(ctx: JobContext) -> object:
+            return read_poster(path, is_video=is_video, publish=ctx.publish)
+
+        self._poster_job.start(read, on_done=self.poster.show_poster, on_partial=self.poster.show_poster)
+
+    @property
+    def is_showing_poster(self) -> bool:
+        return self.display_stack.currentWidget() is self.poster
+
+    def _start_playback(self) -> None:
+        """Hand the current file to the player."""
+        self._poster_job.cancel()
+        self.osd_controls.show()
+        # cleanup() detaches the outputs; re-attach them when the panel is reused.
+        if self.player.audioOutput() is None:
+            self.player.setAudioOutput(self.audio_output)
         if self.is_video_mode:
             self.video_container.video_widget.clear_frame()
             self.video_container.video_widget.start_converter()
             if self.player.videoSink() is not self.video_container.video_widget.videoSink():
                 self.player.setVideoOutput(self.video_container.video_widget.videoSink())
             self.display_stack.setCurrentWidget(self.video_container)
-            self.osd_controls.btn_rotate.show()
-            self.osd_controls.btn_aspect.show()
-            self.osd_controls.btn_snapshot.show()
-            self.osd_controls.btn_subtitles.show()
-            self.osd_controls.btn_fullscreen.show()
+            self.osd_controls.set_video_mode(True)
             self._load_subtitles()
             self._load_playlist()
         else:
@@ -748,11 +766,7 @@ class MediaPanel(BaseViewerPanel):
                 self.player.setVideoOutput(None)
             self.display_stack.setCurrentWidget(self.audio_widget)
             self.audio_widget.loadMetadata(self.filepath)
-            self.osd_controls.btn_rotate.hide()
-            self.osd_controls.btn_aspect.hide()
-            self.osd_controls.btn_snapshot.hide()
-            self.osd_controls.btn_subtitles.hide()
-            self.osd_controls.btn_fullscreen.hide()
+            self.osd_controls.set_video_mode(False)
             self._load_playlist()
         self._update_osd_margins()
 
@@ -765,6 +779,103 @@ class MediaPanel(BaseViewerPanel):
 
         self.player.setSource(QUrl.fromLocalFile(self.filepath))
         self.player.play()
+        self._read_sidecars()
+
+    # ------------------------------------------------------------------
+    # Chapters, lyrics, loudness curve, pictures above the progress bar
+    # ------------------------------------------------------------------
+
+    def _forget_sidecars(self) -> None:
+        """Stop reading, and remove what belongs to the previous file."""
+        self._sidecar_job.cancel()
+        self._waveform_timer.stop()
+        self._waveform_job.cancel()
+        self.thumbnails.close()
+        self.seek_preview.clear()
+        self.audio_widget.set_lyrics(None)
+        self.audio_widget.waveform.set_waveform(Waveform(()))
+        self._show_chapters([])
+        self.osd_controls.set_facts("")
+
+    def _read_sidecars(self) -> None:
+        path, is_video = self.filepath, self.is_video_mode
+
+        def read(_ctx: JobContext) -> object:
+            return read_chapters(path), None if is_video else load_lyrics_for_track(path)
+
+        def show(found: tuple[list[Chapter], Optional[LyricsDocument]]) -> None:
+            self._show_chapters(found[0])
+            self.audio_widget.set_lyrics(found[1])
+
+        self._sidecar_job.start(read, on_done=show)
+        if is_video:
+            self.thumbnails.open(path)
+            return
+        known = cached_waveform(path)
+        if known is not None:
+            self.audio_widget.waveform.set_waveform(known)
+        else:
+            self._waveform_timer.start()
+
+    def _read_waveform(self) -> None:
+        path, show = self.filepath, self.audio_widget.waveform.set_waveform
+        self._waveform_job.start(
+            lambda ctx: read_waveform(path, ctx), on_done=show, on_partial=show,
+            on_error=lambda error: logger.debug("No loudness curve for %s: %s", path, error))
+
+    def _show_chapters(self, chapters: list[Chapter]) -> None:
+        self.chapters = chapters
+        self._active_chapter = -1
+        self.osd_controls.set_chapters(chapters)
+        if chapters and self._player is not None:
+            self._mark_chapter(self._player.position())
+
+    def _mark_chapter(self, position_ms: int) -> None:
+        active = chapter_index_at(self.chapters, position_ms)
+        if active != self._active_chapter:
+            self._active_chapter = active
+            self.osd_controls.set_active_chapter(active)
+
+    def select_chapter(self, index: int) -> None:
+        """Jump to the start of a chapter."""
+        if 0 <= index < len(self.chapters):
+            chapter = self.chapters[index]
+            self.seek(chapter.start_ms)
+            self._active_chapter = index
+            self.osd_controls.set_active_chapter(index)
+            self.show_hud("⏱", chapter.title or format_time_ms(chapter.start_ms))
+
+    def _on_seek_hover(self, position_ms: int) -> None:
+        slider = self.osd_controls.progress_slider
+        slider.shows_tooltip = not self.is_video_mode
+        if not self.is_video_mode or slider.maximum() <= 0:
+            return
+        self.seek_preview.show_picture(self.thumbnails.request(position_ms, slider.maximum()))
+        x = position_ms * slider.width() // slider.maximum()
+        self.seek_preview.show_at(
+            slider.mapTo(self, QPoint(x, 0)) - QPoint(0, space("sm")), slider.text_at(position_ms))
+
+    def _on_thumbnail(self, _place: int, picture: QImage) -> None:
+        if self.seek_preview.isHidden():
+            return
+        foot = self.seek_preview.geometry()
+        self.seek_preview.show_picture(picture)
+        self.seek_preview.show_at(QPoint(foot.center().x(), foot.bottom() + 1), self.seek_preview.text.text())
+
+    def _hardware_decoding(self) -> Optional[bool]:
+        return hardware_decoding(self.video_container.video_widget.pixel_format) if self.is_video_mode else None
+
+    def _update_facts(self) -> None:
+        """Codecs, bit rate and tracks that are playing."""
+        if self._player is None or self.is_showing_poster:
+            return
+        subtitle = ""
+        if 0 <= self.active_subtitle_index < len(self.subtitle_paths):
+            subtitle = os.path.basename(self.subtitle_paths[self.active_subtitle_index])
+        elif 0 <= self.active_embedded_subtitle_index < len(self.embedded_subtitle_labels):
+            subtitle = self.embedded_subtitle_labels[self.active_embedded_subtitle_index]
+        self.osd_controls.set_facts(*playback_facts(
+            self._player, is_video=self.is_video_mode, hardware=self._hardware_decoding(), subtitle=subtitle))
 
     def _apply_pending_resume(self) -> None:
         target_path = self._pending_resume_filepath
@@ -808,6 +919,10 @@ class MediaPanel(BaseViewerPanel):
     # ------------------------------------------------------------------
 
     def toggle_play(self) -> None:
+        if self.is_showing_poster:
+            if self._is_loaded:
+                self._start_playback()
+            return
         if self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:
             self.player.pause()
             self.show_hud("⏸", tr("Paused"))
@@ -817,6 +932,9 @@ class MediaPanel(BaseViewerPanel):
 
     def seek(self, position_ms: int) -> None:
         self.player.setPosition(position_ms)
+
+    def _seek_to_part(self, part: float) -> None:
+        self.seek(int(part * self.player.duration()))
 
     def skip_relative(self, offset_ms: int) -> None:
         dur = self.player.duration()
@@ -919,6 +1037,7 @@ class MediaPanel(BaseViewerPanel):
             active_embedded_index=self.active_embedded_subtitle_index,
             delay_ms=self.subtitle_delay_ms,
         )
+        self._update_facts()
 
     def _refresh_embedded_tracks(self) -> None:
         """Populate embedded audio and subtitle track menus from ``QMediaPlayer``."""
@@ -956,6 +1075,7 @@ class MediaPanel(BaseViewerPanel):
             self.player.setActiveAudioTrack(track_index)
             label = format_track_label(tracks[track_index], track_index, tr("Audio Track"))
             self.osd_controls.update_audio_tracks_menu(self.embedded_audio_labels, track_index)
+            self._update_facts()
             self.show_hud("🎧", label)
 
     def select_embedded_subtitle_track(self, track_index: int) -> None:
@@ -1007,6 +1127,8 @@ class MediaPanel(BaseViewerPanel):
             self.filepath,
             self.player,
             external_subtitles=self.subtitle_paths,
+            hardware=self._hardware_decoding(),
+            chapters=self.chapters,
         )
         dialog = MediaInfoDialog(sections, self)
         dialog.exec()
@@ -1433,6 +1555,12 @@ class MediaPanel(BaseViewerPanel):
         dur = self.player.duration()
         self.osd_controls.update_time(pos_ms, dur)
 
+        self._mark_chapter(pos_ms)
+        if not self.is_video_mode:
+            self.audio_widget.lyrics.update_position(pos_ms)
+            if dur > 0:
+                self.audio_widget.waveform.set_position(pos_ms / dur)
+
         # Update subtitle text (respecting subtitle_delay_ms offset)
         self._update_subtitle_at(pos_ms)
 
@@ -1511,7 +1639,7 @@ class MediaPanel(BaseViewerPanel):
                 pass
 
     def _save_current_position(self) -> None:
-        if self.filepath and self.player.duration() > 0:
+        if self._player is not None and self.filepath and self._player.duration() > 0:
             pos = self.player.position()
             dur = self.player.duration()
             self.history_mgr.save_position(self.filepath, pos, dur)
@@ -1530,11 +1658,14 @@ class MediaPanel(BaseViewerPanel):
         self.subtitle_delay_ms = 0
         self._save_current_position()
         self._remove_window_filter()
-        self.player.stop()
+        self._poster_job.cancel()
+        self._forget_sidecars()
+        self.poster.clear()
         # Release the decoder / file handle, detach outputs, then stop the frame converter thread.
-        self.player.setSource(QUrl())
-        self.player.setVideoOutput(None)
-        self.player.setAudioOutput(None)
+        self._unload_player()
+        if self._player is not None:
+            self._player.setVideoOutput(None)
+            self._player.setAudioOutput(None)
         self.video_container.video_widget.stop_converter()
         self.video_container.subtitle_overlay.clear_text()
         self.sibling_videos.clear()
@@ -1550,8 +1681,18 @@ class MediaPanel(BaseViewerPanel):
         self.cleanup()
         super().closeEvent(event)
 
+    def summary_lines(self) -> list[str]:
+        if self._player is None:
+            return []
+        _short, lines = playback_facts(
+            self._player, is_video=self.is_video_mode, hardware=self._hardware_decoding(), subtitle="")
+        length = self._player.duration()
+        return [*([f"{tr('Duration')}: {format_time_ms(length)}"] if length > 0 else []), lines]
+
     def retranslate_ui(self) -> None:
         """Re-apply translations."""
         self.osd_controls.retranslate_ui()
+        self.poster.retranslate_ui()
+        self._update_facts()
         if hasattr(self, 'audio_widget'):
             self.audio_widget.retranslate_ui()

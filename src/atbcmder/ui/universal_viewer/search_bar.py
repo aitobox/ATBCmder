@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
 from ...core.i18n import safe_tr, tr
 from atbcmder.core.theme_metrics import insets, space
 
-_ERROR_STYLE = "QLineEdit#ViewerSearchInput { border: 1px solid #FF3B30; background: rgba(255, 59, 48, 0.12); }"
+ERROR_STYLE = "QLineEdit#ViewerSearchInput { border: 1px solid #FF3B30; background: rgba(255, 59, 48, 0.12); }"
 _ERROR_LABEL_STYLE = "color: #FF3B30;"
 
 
@@ -220,7 +220,7 @@ class ViewerSearchBar(QWidget):
 
     def _apply_feedback(self) -> None:
         error = bool(self._regex_error) or self._no_match
-        self.search_input.setStyleSheet(_ERROR_STYLE if error else "")
+        self.search_input.setStyleSheet(ERROR_STYLE if error else "")
         self.match_label.setStyleSheet(_ERROR_LABEL_STYLE if error else "")
         if self._regex_error:
             tip = safe_tr("Invalid regular expression: %s", self._regex_error)

@@ -1,6 +1,7 @@
 """FontPanel — Native font previewer for TTF, OTF, WOFF, WOFF2, and TTC files with
-multi-family/style selectors, variable font axes, OpenType features, real Unicode glyph grid,
-NoFontMerging fallback check, and OpenType metadata table.
+multi-family/style selectors, variable font axes, OpenType features, sample texts in many
+scripts, real Unicode glyph grid with block jump, NoFontMerging fallback check, OpenType
+metadata table, and a comparison with a second font.
 """
 from __future__ import annotations
 
@@ -9,8 +10,8 @@ import os
 import stat
 from typing import Optional
 
-from PySide6.QtCore import QByteArray, QEvent, QSize, Qt, Signal
-from PySide6.QtGui import QFont, QFontDatabase, QFontMetricsF, QRawFont
+from PySide6.QtCore import QEvent, QSize, Qt, Signal
+from PySide6.QtGui import QFont, QFontDatabase, QFontMetricsF, QRawFont, QStandardItemModel
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -35,38 +36,31 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_metrics import font_px, insets, space
 from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .viewer_palette import viewer_palette
+from .font_compare import FontCompareView
 from .font_helpers import (
     OPENTYPE_FEATURES,
     FontMetadata,
     VariableAxisInfo,
-    Woff2Error,
-    Woff2UnavailableError,
+    build_sfnt,
     describe_codepoint,
     filter_codepoints,
     format_codepoint,
-    normalize_font_bytes,
+    format_size as _format_size,
     parse_sfnt_metadata,
 )
-from .font_woff import WoffError
+from .font_loader import FontData, FontLoadError, load_error_message, read_font, register_font
+from .font_specimens import DEFAULT_PREVIEW_TEXT, KERNING, SPECIMENS
+from .panel_job import JobContext, PanelJobSlot
+from .unicode_blocks import blocks_of
+from .viewer_palette import viewer_palette
 
 _log = logging.getLogger(__name__)
 
-DEFAULT_PREVIEW_TEXT = "The quick brown fox jumps over the lazy dog 1234567890 敏捷的棕狐跃过懒狗"
 WATERFALL_SIZES = [12, 16, 20, 24, 32, 48, 64]
 GLYPHS_PER_PAGE = 256
 _AXIS_SLIDER_SCALE = 10
-
-
-def _format_size(size_bytes: int) -> str:
-    size = float(max(0, size_bytes))
-    if size < 1024:
-        return f"{int(size)} B"
-    for unit in ("KB", "MB", "GB"):
-        size /= 1024.0
-        if size < 1024.0 or unit == "GB":
-            return f"{size:.1f} {unit}"
-    return f"{size:.1f} TB"
+_METADATA_TABLES = ("name", "cmap", "head", "hhea", "maxp", "OS/2", "fvar")
+WOFF2_INSTALL_COMMAND = "python -m pip install fonttools brotli"
 
 
 def _feature_tooltip(tag: str) -> str:
@@ -126,11 +120,17 @@ class FontPanel(BaseViewerPanel):
         self._error_state: Optional[tuple[str, str]] = None
 
         self._updating_theme: bool = False
+        self._job = PanelJobSlot(self)
+        self._compare: Optional[FontCompareView] = None
 
         self._setup_ui()
         self._connect_signals()
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
+
+    @property
+    def is_loading(self) -> bool:
+        return self._job.is_running
 
     def _apply_theme(self) -> None:
         """Apply theme-aware colors across font header, controls, waterfall, glyphs, and metadata."""
@@ -244,6 +244,8 @@ class FontPanel(BaseViewerPanel):
                 f"color: {secondary_fg}; font-size: {font_px('caption')}px; background: transparent;"
             )
 
+            if self._compare is not None:
+                self._compare.apply_theme()
             self.metadata_table.setStyleSheet(
                 f"QTableWidget {{ background-color: {canvas_bg}; alternate-background-color: {table_alt}; "
                 f"color: {body_fg}; gridline-color: {row_border}; border: none; }} "
@@ -273,7 +275,11 @@ class FontPanel(BaseViewerPanel):
         eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
         self.error_label.setWordWrap(True)
-        eb_layout.addWidget(self.error_label)
+        eb_layout.addWidget(self.error_label, 1)
+        self.btn_copy_install = QPushButton(tr("Copy"), self.error_banner)
+        self.btn_copy_install.setToolTip(WOFF2_INSTALL_COMMAND)
+        self.btn_copy_install.hide()
+        eb_layout.addWidget(self.btn_copy_install)
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
@@ -347,6 +353,15 @@ class FontPanel(BaseViewerPanel):
         self.preview_input.setClearButtonEnabled(True)
         input_row.addWidget(self.preview_input, 1)
 
+        self.specimen_combo = QComboBox(self.header_frame)
+        self.specimen_combo.setPlaceholderText(tr("Sample Texts"))
+        self.specimen_combo.setMinimumWidth(120)
+        self.specimen_combo.addItem(tr("Kerning"), KERNING.text)
+        for specimen in SPECIMENS:
+            self.specimen_combo.addItem(specimen.name, specimen.text)
+        self.specimen_combo.setCurrentIndex(-1)
+        input_row.addWidget(self.specimen_combo)
+
         self.btn_reset_text = QPushButton(tr("Reset"), self.header_frame)
         input_row.addWidget(self.btn_reset_text)
 
@@ -403,6 +418,12 @@ class FontPanel(BaseViewerPanel):
         self.glyph_filter_input.setPlaceholderText(tr("Filter glyphs by character, U+XXXX, or Unicode name..."))
         self.glyph_filter_input.setClearButtonEnabled(True)
         glyph_bar.addWidget(self.glyph_filter_input, 1)
+
+        self.block_combo = QComboBox(self.glyph_tab)
+        self.block_combo.setPlaceholderText(tr("Unicode Block"))
+        self.block_combo.setMinimumWidth(150)
+        self.block_combo.setMaximumWidth(260)
+        glyph_bar.addWidget(self.block_combo)
 
         self.glyph_count_label = QLabel("", self.glyph_tab)
         glyph_bar.addWidget(self.glyph_count_label)
@@ -467,6 +488,12 @@ class FontPanel(BaseViewerPanel):
         self.metadata_table.setHorizontalHeaderLabels([tr("Property"), tr("Value")])
         self.view_tabs.addTab(self.metadata_table, tr("Metadata"))
 
+        # 4d. Comparison with another font
+        self.compare_tab = QWidget(self.view_tabs)
+        self._compare_layout = QVBoxLayout(self.compare_tab)
+        self._compare_layout.setContentsMargins(0, 0, 0, 0)
+        self.view_tabs.addTab(self.compare_tab, tr("Compare"))
+
         layout.addWidget(self.view_tabs, 1)
 
     def _build_waterfall_widgets(self) -> None:
@@ -515,6 +542,11 @@ class FontPanel(BaseViewerPanel):
     def _connect_signals(self) -> None:
         self.preview_input.textChanged.connect(self._update_preview_text)
         self.btn_reset_text.clicked.connect(lambda: self.preview_input.setText(DEFAULT_PREVIEW_TEXT))
+        self.specimen_combo.activated.connect(self._on_specimen_chosen)
+        self.block_combo.activated.connect(self._go_to_block)
+        self.view_tabs.currentChanged.connect(lambda _index: self._update_comparison())
+        self.btn_copy_install.clicked.connect(
+            lambda: QApplication.clipboard().setText(WOFF2_INSTALL_COMMAND))
         self.family_combo.currentTextChanged.connect(self._on_family_changed)
         self.style_combo.currentTextChanged.connect(self._on_style_changed)
         self.btn_no_fallback.toggled.connect(self.set_no_font_merging)
@@ -532,12 +564,32 @@ class FontPanel(BaseViewerPanel):
 
     def _show_error(self, message: str) -> None:
         self.error_label.setText(message)
+        self.btn_copy_install.setVisible(
+            self._error_state is not None and self._error_state[0] == "woff2_unavailable")
         self.error_banner.show()
 
     def _update_preview_text(self, text: str) -> None:
         display_text = text if text else DEFAULT_PREVIEW_TEXT
         for _, lbl in self._waterfall_labels:
             lbl.setText(display_text)
+        if self._compare is not None:
+            self._compare.set_text(display_text)
+        if text != self.specimen_combo.currentData():
+            self.specimen_combo.setCurrentIndex(-1)
+
+    def _on_specimen_chosen(self, index: int) -> None:
+        text = self.specimen_combo.itemData(index)
+        if text:
+            self.preview_input.setText(text)
+
+    def _mark_supported_specimens(self) -> None:
+        """Offer only the languages that the font has letters for."""
+        available = set(self._all_codepoints)
+        model = self.specimen_combo.model()
+        for index, specimen in enumerate((KERNING, *SPECIMENS)):
+            item = model.item(index) if isinstance(model, QStandardItemModel) else None
+            if item is not None:
+                item.setEnabled(not available or specimen.supported_by(available))
 
     def _build_configured_font(self, point_size: int) -> QFont:
         """Construct a ``QFont`` with current family, style, variable axes, features, and fallback strategy."""
@@ -553,6 +605,17 @@ class FontPanel(BaseViewerPanel):
         else:
             font = QFont(self._font_family, point_size)
 
+        self._apply_typography(font)
+        for tag, val in self._axis_values.items():
+            try:
+                font.setVariableAxis(QFont.Tag(tag), float(val))
+            except Exception as exc:  # unsupported variable font axis on this Qt/font backend
+                _log.debug("Failed to apply variable axis %s=%s: %s", tag, val, exc)
+
+        return font
+
+    def _apply_typography(self, font: QFont) -> None:
+        """Options that do not depend on the font: fallback strategy and OpenType features."""
         if self._no_font_merging:
             font.setStyleStrategy(QFont.StyleStrategy.NoFontMerging)
         else:
@@ -563,14 +626,6 @@ class FontPanel(BaseViewerPanel):
                 font.setFeature(QFont.Tag(tag), 1 if enabled else 0)
             except Exception as exc:  # unsupported OpenType feature tag on this Qt/font backend
                 _log.debug("Failed to apply OpenType feature %s: %s", tag, exc)
-
-        for tag, val in self._axis_values.items():
-            try:
-                font.setVariableAxis(QFont.Tag(tag), float(val))
-            except Exception as exc:  # unsupported variable font axis on this Qt/font backend
-                _log.debug("Failed to apply variable axis %s=%s: %s", tag, val, exc)
-
-        return font
 
     def _apply_active_font(self) -> None:
         """Apply the configured font across alphabet overview, waterfall, and glyph grid."""
@@ -586,10 +641,24 @@ class FontPanel(BaseViewerPanel):
             lbl.setFont(self._build_configured_font(target_size))
         self._sync_waterfall_tags()
 
+        self._update_comparison()
         glyph_font = self._build_configured_font(22)
         self.glyph_list.setFont(glyph_font)
         if self._selected_codepoint is not None:
             self._update_glyph_inspector(self._selected_codepoint)
+
+    def _update_comparison(self) -> None:
+        """Bring the comparison up to date; it is built when its tab opens for the first time."""
+        if self.view_tabs.currentWidget() is not self.compare_tab:
+            return
+        if self._compare is None:
+            self._compare = FontCompareView(
+                self.compare_tab, prepare=self._apply_typography, max_bytes=self.MAX_FONT_BYTES)
+            self._compare.set_text(self.preview_input.text() or DEFAULT_PREVIEW_TEXT)
+            self._compare_layout.addWidget(self._compare)
+        if self._font_family:
+            title = f"{self._font_family} {self._font_style}".strip()
+            self._compare.set_first(title, self._build_configured_font)
 
     def set_no_font_merging(self, enabled: bool) -> None:
         """Enable or disable ``QFont.StyleStrategy.NoFontMerging``."""
@@ -704,9 +773,11 @@ class FontPanel(BaseViewerPanel):
         # Re-parse TTC face metadata if this is a multi-face collection.
         if self._sfnt_bytes and self._metadata is not None and self._metadata.num_faces > 1:
             face_idx = max(0, self.family_combo.currentIndex())
-            self._metadata = parse_sfnt_metadata(self._sfnt_bytes, face_index=face_idx)
-            self._populate_metadata_table()
-            self._populate_glyphs_from_metadata()
+            sfnt = self._sfnt_bytes
+            self._job.start(
+                lambda _ctx: parse_sfnt_metadata(sfnt, face_index=face_idx),
+                on_done=self._show_face_metadata,
+            )
         self._apply_active_font()
 
     def _on_style_changed(self, style: str) -> None:
@@ -732,6 +803,11 @@ class FontPanel(BaseViewerPanel):
 
     def _populate_glyphs_from_metadata(self) -> None:
         self._all_codepoints = self._discover_codepoints()
+        self._mark_supported_specimens()
+        self.block_combo.clear()
+        for name, first, count in blocks_of(self._all_codepoints):
+            self.block_combo.addItem(f"{name} ({count})", first)
+        self.block_combo.setCurrentIndex(-1)
         self._filtered_codepoints = filter_codepoints(
             self._all_codepoints, self.glyph_filter_input.text()
         )
@@ -748,6 +824,20 @@ class FontPanel(BaseViewerPanel):
         self._filtered_codepoints = filter_codepoints(self._all_codepoints, text)
         self._glyph_page = 0
         self._render_glyph_page()
+
+    def _go_to_block(self, index: int) -> None:
+        """Show the first glyph of the chosen Unicode block at the top of the grid."""
+        first = self.block_combo.itemData(index)
+        if first is None:
+            return
+        self.glyph_filter_input.clear()
+        self._go_glyph_page(first // GLYPHS_PER_PAGE)
+        item = self.glyph_list.item(first % GLYPHS_PER_PAGE)
+        if item is not None:
+            self.glyph_list.setCurrentItem(item)
+            self.glyph_list.scrollToItem(item, QAbstractItemView.ScrollHint.PositionAtTop)
+            self._selected_codepoint = item.data(Qt.ItemDataRole.UserRole)
+            self._update_glyph_inspector(self._selected_codepoint)
 
     def _go_glyph_page(self, page: int) -> None:
         total_pages = max(1, (len(self._filtered_codepoints) + GLYPHS_PER_PAGE - 1) // GLYPHS_PER_PAGE)
@@ -928,29 +1018,40 @@ class FontPanel(BaseViewerPanel):
             return
 
         file_size = st.st_size
-        ext_lower = os.path.splitext(filepath)[1].lower()
-        ext_upper = ext_lower.upper().replace(".", "")
+        ext_upper = os.path.splitext(filepath)[1].upper().replace(".", "")
+        max_bytes = self.MAX_FONT_BYTES
 
-        font_id, sfnt_bytes, error_info = self._register_font(filepath, ext_lower, file_size)
-        if error_info is not None:
-            self._error_state = error_info
-            self._show_error(self._format_error_message(*error_info))
+        def work(context: JobContext) -> Optional[FontMetadata]:
+            data = read_font(context, filepath, max_bytes)
+            context.publish(data)
+            return parse_sfnt_metadata(data.sfnt) if data.sfnt else None
+
+        self.font_info_label.setText(tr("Loading…"))
+        self._job.start(
+            work,
+            on_partial=lambda data: self._show_specimen(data, ext_upper, file_size),
+            on_done=self._show_metadata,
+            on_error=self._on_load_failed,
+        )
+
+    def _on_load_failed(self, error: Exception) -> None:
+        if isinstance(error, FontLoadError):
+            self._error_state = (error.kind, error.detail)
+        else:
+            self._error_state = ("load_failed", str(error))
+        _log.debug("Could not load font %s: %s", self.filepath, error)
+        self.font_info_label.setText("")
+        self._show_error(load_error_message(*self._error_state))
+
+    def _show_specimen(self, data: FontData, ext_upper: str, file_size: int) -> None:
+        """First paint: register the font with Qt and draw the waterfall."""
+        try:
+            self._font_id, families = register_font(data, self.filepath)
+        except FontLoadError as error:
+            self._job.cancel()
+            self._on_load_failed(error)
             return
-        if font_id < 0:
-            self._error_state = ("load_failed", "")
-            self._show_error(tr("Failed to load font from file."))
-            return
-
-        self._font_id = font_id
-        self._sfnt_bytes = sfnt_bytes
-
-        raw_families = list(QFontDatabase.applicationFontFamilies(font_id))
-        families = list(dict.fromkeys(raw_families))
-        if not families:
-            self._error_state = ("no_families", "")
-            self._show_error(tr("Font does not contain any valid family names."))
-            return
-
+        self._sfnt_bytes = data.sfnt
         self._font_families = families
         self._font_family = families[0]
 
@@ -962,58 +1063,32 @@ class FontPanel(BaseViewerPanel):
 
         styles = self._populate_styles_for_family(self._font_family)
         self.font_title_label.setText(self._font_family)
-        self._font_info = (ext_upper, file_size, os.path.basename(filepath), styles)
+        self._font_info = (ext_upper, file_size, os.path.basename(self.filepath), styles)
         self._render_font_info()
-
-        self._metadata = parse_sfnt_metadata(sfnt_bytes) if sfnt_bytes else None
-        self._build_variable_axis_controls(self._metadata.axes if self._metadata else [])
-        self._populate_metadata_table()
-        self._populate_glyphs_from_metadata()
         self._apply_active_font()
 
-    def _register_font(
-        self, filepath: str, ext_lower: str, file_size: int
-    ) -> tuple[int, bytes, Optional[tuple[str, str]]]:
-        """Register the font with Qt and return ``(font_id, sfnt_bytes, optional_error)``."""
-        if file_size > self.MAX_FONT_BYTES:
-            return -1, b"", ("too_large", _format_size(file_size))
+    def _show_metadata(self, metadata: Optional[FontMetadata]) -> None:
+        """Second step: variable axes, the metadata table and the glyph grid."""
+        if metadata is None:
+            metadata = self._metadata_from_system()
+        self._metadata = metadata
+        self._build_variable_axis_controls(metadata.axes if metadata else [])
+        self._populate_metadata_table()
+        self._populate_glyphs_from_metadata()
+        if metadata is not None and metadata.axes:
+            self._apply_active_font()
 
-        try:
-            with open(filepath, "rb") as fh:
-                raw = fh.read(self.MAX_FONT_BYTES + 1)
-        except OSError as exc:
-            _log.debug("Failed reading font file %s: %s", filepath, exc)
-            return -1, b"", ("load_failed", str(exc))
+    def _metadata_from_system(self) -> Optional[FontMetadata]:
+        """Metadata of a web font that only the system could unpack."""
+        raw_font = QRawFont.fromFont(self._build_configured_font(20))
+        tables = {tag: bytes(raw_font.fontTable(tag).data()) for tag in _METADATA_TABLES}
+        present = {tag: data for tag, data in tables.items() if data}
+        return parse_sfnt_metadata(build_sfnt(present)) if present else None
 
-        if len(raw) > self.MAX_FONT_BYTES:
-            return -1, b"", ("too_large", _format_size(len(raw)))
-
-        if ext_lower in (".woff", ".woff2"):
-            try:
-                sfnt = normalize_font_bytes(raw, ext_lower)
-            except Woff2UnavailableError:
-                return -1, b"", ("woff2_unavailable", "")
-            except (WoffError, Woff2Error) as exc:
-                _log.debug("Webfont conversion failed for %s: %s", filepath, exc)
-                return -1, b"", ("load_failed", str(exc))
-            font_id = QFontDatabase.addApplicationFontFromData(QByteArray(sfnt))
-            return font_id, sfnt, None
-
-        font_id = QFontDatabase.addApplicationFont(filepath)
-        return font_id, raw, None
-
-    def _format_error_message(self, kind: str, detail: str) -> str:
-        if kind == "empty":
-            return tr("Font file is empty or missing.")
-        if kind == "special":
-            return safe_tr("Skipped special file '%s': not a regular file", detail)
-        if kind == "too_large":
-            return safe_tr("Font file is too large to load (%s).", detail)
-        if kind == "woff2_unavailable":
-            return tr("WOFF2 preview requires optional 'fonttools' and 'brotli' packages (pip install fonttools brotli).")
-        if kind == "no_families":
-            return tr("Font does not contain any valid family names.")
-        return tr("Failed to load font from file.")
+    def _show_face_metadata(self, metadata: FontMetadata) -> None:
+        self._metadata = metadata
+        self._populate_metadata_table()
+        self._populate_glyphs_from_metadata()
 
     def _sync_waterfall_tags(self) -> None:
         """Keep the 'N pt' captions equal to the size each sample is drawn at."""
@@ -1053,6 +1128,7 @@ class FontPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         super().cleanup()
+        self._job.cancel()
         if self._font_id >= 0:
             try:
                 QFontDatabase.removeApplicationFont(self._font_id)
@@ -1061,8 +1137,11 @@ class FontPanel(BaseViewerPanel):
             self._font_id = -1
             self._font_family = ""
 
+        if self._compare is not None:
+            self._compare.cleanup()
         self._font_families.clear()
         self._font_style = ""
+        self.block_combo.clear()
         self._sfnt_bytes = b""
         self._metadata = None
         self._zoom_delta = 0
@@ -1113,6 +1192,11 @@ class FontPanel(BaseViewerPanel):
         styles_str = f" • {safe_tr('Styles: %s', ', '.join(styles[:4]))}" if styles else ""
         self.font_info_label.setText(f"{ext} • {_format_size(file_size)} • {name}{styles_str}")
 
+    def summary_lines(self) -> list[str]:
+        table = self.metadata_table
+        rows = ((table.item(row, 0), table.item(row, 1)) for row in range(table.rowCount()))
+        return [f"{label.text()}: {value.text()}" for label, value in rows if label and value]
+
     def retranslate_ui(self) -> None:
         self.family_lbl.setText(tr("Family:"))
         self.style_lbl.setText(tr("Style:"))
@@ -1134,6 +1218,13 @@ class FontPanel(BaseViewerPanel):
         self.view_tabs.setTabText(0, tr("Waterfall"))
         self.view_tabs.setTabText(1, tr("Glyphs"))
         self.view_tabs.setTabText(2, tr("Metadata"))
+        self.view_tabs.setTabText(3, tr("Compare"))
+        if self._compare is not None:
+            self._compare.retranslate_ui()
+        self.specimen_combo.setPlaceholderText(tr("Sample Texts"))
+        self.specimen_combo.setItemText(0, tr("Kerning"))
+        self.block_combo.setPlaceholderText(tr("Unicode Block"))
+        self.btn_copy_install.setText(tr("Copy"))
 
         self.glyph_filter_input.setPlaceholderText(
             tr("Filter glyphs by character, U+XXXX, or Unicode name...")
@@ -1158,4 +1249,4 @@ class FontPanel(BaseViewerPanel):
             self.font_title_label.setText(tr("No Font Loaded"))
         self._render_font_info()
         if self._error_state is not None:
-            self._show_error(self._format_error_message(*self._error_state))
+            self._show_error(load_error_message(*self._error_state))

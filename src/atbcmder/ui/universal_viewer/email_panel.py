@@ -6,7 +6,7 @@ import logging
 import os
 import shutil
 import stat
-from typing import Optional
+from typing import Iterator, Optional
 
 from PySide6.QtCore import QEvent, QThreadPool, QUrl, Qt, Signal
 from PySide6.QtGui import QFont, QImage, QKeySequence, QShortcut, QTextDocument
@@ -26,17 +26,18 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import ptr, safe_tr, tr
 from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .code_viewer import CodeViewerWidget
 from .document_search import DocumentSearch
+from .email_auth import SenderChecks
 from .email_helpers import (
     AttachmentInfo,
     EmailParseRunnable,
     EmailParseSignals,
-    FlowLayout,
     ParsedEmail,
     decode_header_str as _decode_header_str,
     extract_all_attachments,
@@ -47,7 +48,10 @@ from .email_helpers import (
     parse_email_file,
     sanitize_attachment_filename as _sanitize_attachment_filename,
 )
+from .flow_layout import FlowLayout
+from .html_zoom import HtmlZoomMixin, set_html_in_place
 from .link_policy import LinkPolicy
+from .mail_source import MessageSpan
 from .search_bar import ViewerSearchBar
 from .viewer_palette import viewer_palette
 from ..in_window_feedback import notify_in_window
@@ -130,12 +134,12 @@ a {{ color: {link}; text-decoration: none; }}
 _EMAIL_CSS = _build_email_css(False)
 
 
-class EmailPanel(BaseViewerPanel):
+class EmailPanel(HtmlZoomMixin, BaseViewerPanel):
     """Panel providing email inspection for .eml files with decoded headers, body, and attachments."""
 
-    MAX_RENDER_SIZE: int = 25 * 1024 * 1024
+    MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.EMAIL]
     ASYNC_PARSE_THRESHOLD: int = 64 * 1024
-    SUPPORTED_EXTENSIONS = frozenset({".eml"})
+    SUPPORTED_EXTENSIONS = frozenset({".eml", ".emlx", ".msg"})
 
     CAPABILITIES = (
         ViewerCapabilities.SEARCH
@@ -152,8 +156,10 @@ class EmailPanel(BaseViewerPanel):
         self.setObjectName("EmailPanel")
 
         self.filepath: str = ""
+        self._sender_checks = SenderChecks()
         self.async_parse_threshold: int = self.ASYNC_PARSE_THRESHOLD
         self._load_generation: int = 0
+        self._span: Optional[MessageSpan] = None
         self._active_runnable: Optional[EmailParseRunnable] = None
         self._pending_signals: dict[int, EmailParseSignals] = {}
 
@@ -183,6 +189,10 @@ class EmailPanel(BaseViewerPanel):
         self._connect_signals()
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
+
+    @property
+    def is_loading(self) -> bool:
+        return self._active_runnable is not None
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -243,6 +253,15 @@ class EmailPanel(BaseViewerPanel):
 
         hc_layout.addLayout(meta_layout)
 
+        self._checks_row = QWidget(self.header_card)
+        self._checks_layout = QHBoxLayout(self._checks_row)
+        self._checks_layout.setContentsMargins(0, 0, 0, 0)
+        self._checks_layout.setSpacing(space("xs"))
+        self._checks_layout.addStretch(1)
+        self._check_badges: list[QLabel] = []
+        self._checks_row.hide()
+        hc_layout.addWidget(self._checks_row)
+
         # View-mode switcher & Light Paper Background toggle
         controls_row = QHBoxLayout()
         controls_row.setContentsMargins(0, space("xs"), 0, 0)
@@ -272,6 +291,10 @@ class EmailPanel(BaseViewerPanel):
         self.btn_light_paper.setChecked(False)
         self.btn_light_paper.setToolTip(tr("Force a light paper background for HTML emails in dark mode"))
         controls_row.addWidget(self.btn_light_paper)
+
+        self.btn_export_pdf = QPushButton(tr("Export to PDF"), self.header_card)
+        self.btn_export_pdf.setEnabled(False)
+        controls_row.addWidget(self.btn_export_pdf)
 
         hc_layout.addLayout(controls_row)
         layout.addWidget(self.header_card)
@@ -416,11 +439,22 @@ class EmailPanel(BaseViewerPanel):
                 self.btn_mode_text,
                 self.btn_mode_raw,
                 self.btn_light_paper,
+                self.btn_export_pdf,
                 self.btn_preview_attach,
                 self.btn_save_attach,
                 self.btn_save_all_attach,
             ):
                 styles.append((btn, mode_btn_qss))
+            for badge, check in zip(self._check_badges, self._sender_checks.checks, strict=True):
+                background, foreground = (
+                    (pal.success_fg, pal.card_bg) if check.passed
+                    else (pal.err_bg, pal.err_fg) if check.failed
+                    else (pal.btn_bg, pal.secondary_fg)
+                )
+                styles.append((badge, (
+                    f"background: {background}; color: {foreground}; border-radius: 4px; padding: 1px 6px; "
+                    f"font-size: {font_px('caption')}px; font-weight: 600;"
+                )))
 
             for widget, style in styles:
                 if widget.styleSheet() != style:
@@ -468,6 +502,7 @@ class EmailPanel(BaseViewerPanel):
         self.btn_mode_text.clicked.connect(lambda: self.set_view_mode("plain"))
         self.btn_mode_raw.clicked.connect(lambda: self.set_view_mode("raw"))
         self.btn_light_paper.toggled.connect(self.set_light_paper_background)
+        self.btn_export_pdf.clicked.connect(self.export_pdf_dialog)
 
         self.btn_preview_attach.clicked.connect(self._preview_selected_attachment)
         self.btn_save_attach.clicked.connect(self._save_selected_attachment)
@@ -547,6 +582,11 @@ class EmailPanel(BaseViewerPanel):
                 img,
             )
 
+        full_html = f"<html><head>{css}</head><body>{self._body_html()}</body></html>"
+        set_html_in_place(self.browser, self.zoomed(full_html))
+
+    def _body_html(self) -> str:
+        """The message text as HTML, as chosen by the view mode."""
         if self._view_mode == "plain":
             text = self._plain_body
             if text is None and self._body_fragment:
@@ -564,9 +604,7 @@ class EmailPanel(BaseViewerPanel):
                 body_inner = f"<p>{escaped_text}</p>"
             else:
                 body_inner = f"<i>{tr('(No content)')}</i>"
-
-        full_html = f"<html><head>{css}</head><body>{body_inner}</body></html>"
-        self.browser.setHtml(full_html)
+        return body_inner
 
     def _apply_header_labels(self) -> None:
         """Populate header labels using current language translations."""
@@ -600,6 +638,30 @@ class EmailPanel(BaseViewerPanel):
             self.reply_to_label.setText("")
             self.reply_to_label.hide()
         self.date_label.setText(self._raw_date)
+
+    def _show_sender_checks(self, checks: SenderChecks) -> None:
+        """One badge for each check that the receiving server made."""
+        self._sender_checks = checks
+        for badge in self._check_badges:
+            self._checks_layout.removeWidget(badge)
+            badge.deleteLater()
+        self._check_badges = []
+        for position, check in enumerate(checks.checks):
+            mark = "✓" if check.passed else "✕" if check.failed else "–"
+            badge = QLabel(f"{mark} {check.method.upper()}: {check.result}", self._checks_row)
+            badge.setTextFormat(Qt.TextFormat.PlainText)
+            self._checks_layout.insertWidget(position, badge)
+            self._check_badges.append(badge)
+        self._label_sender_checks()
+        self._checks_row.setVisible(bool(self._check_badges))
+
+    def _label_sender_checks(self) -> None:
+        for badge, check in zip(self._check_badges, self._sender_checks.checks, strict=True):
+            lines = [check.detail]
+            if self._sender_checks.server:
+                lines.append(safe_tr("Reported by %s", self._sender_checks.server))
+            badge.setToolTip("<p>" + "<br/>".join(
+                html.escape(line) for line in "\n".join(lines).split("\n")) + "</p>")
 
     def _clear_attachment_chips(self) -> None:
         while self.attach_flow_layout.count():
@@ -668,13 +730,17 @@ class EmailPanel(BaseViewerPanel):
             self._active_runnable.cancel()
             self._active_runnable = None
 
-    def load(self, filepath: str, *, async_load: Optional[bool] = None) -> None:
+    def load(
+        self, filepath: str, *, async_load: Optional[bool] = None, span: Optional[MessageSpan] = None
+    ) -> None:
+        """Show the message in *filepath*, or the one at *span* of a mailbox."""
         self._load_generation += 1
         current_gen = self._load_generation
         self._cancel_active_parse()
         self._cleanup_preview_resources()
 
         self.filepath = filepath
+        self._span = span
         self._is_loaded = True
         self._error_state = None
         self._body_fragment = None
@@ -687,6 +753,8 @@ class EmailPanel(BaseViewerPanel):
         self._raw_cc = ""
         self._raw_reply_to = ""
         self._raw_date = ""
+        self._show_sender_checks(SenderChecks())
+        self.btn_export_pdf.setEnabled(False)
         self.error_banner.hide()
         self._clear_attachment_chips()
         self._attachments.clear()
@@ -712,18 +780,20 @@ class EmailPanel(BaseViewerPanel):
             self._show_error(tr("Email file is empty or missing."))
             return
 
-        if st.st_size > self.MAX_RENDER_SIZE:
-            size_detail = f"{_format_size(st.st_size)} > {_format_size(self.MAX_RENDER_SIZE)}"
+        size = span.length if span is not None else st.st_size
+        if size > self.MAX_RENDER_SIZE:
+            size_detail = f"{_format_size(size)} > {_format_size(self.MAX_RENDER_SIZE)}"
             self._error_state = ("too_large", size_detail)
             self._show_error(safe_tr("Email file is too large to render (%s).", size_detail))
             return
 
         use_async = (
-            async_load if async_load is not None else (st.st_size >= self.async_parse_threshold)
+            async_load if async_load is not None
+            else size >= self.async_parse_threshold or filepath.lower().endswith(".msg")
         )
         if use_async:
             self.subject_label.setText(tr("Loading email…"))
-            runnable = EmailParseRunnable(current_gen, filepath)
+            runnable = EmailParseRunnable(current_gen, filepath, span)
             self._active_runnable = runnable
             self._pending_signals[current_gen] = runnable.signals
             runnable.signals.finished.connect(self._on_async_parsed, Qt.ConnectionType.QueuedConnection)
@@ -732,7 +802,7 @@ class EmailPanel(BaseViewerPanel):
             return
 
         try:
-            parsed = parse_email_file(filepath)
+            parsed = parse_email_file(filepath, span)
             self._apply_parsed_email(parsed)
         except Exception as e:
             _log.warning("Failed to parse email %s: %s", filepath, e)
@@ -763,6 +833,8 @@ class EmailPanel(BaseViewerPanel):
         self._raw_reply_to = parsed.reply_to
         self._raw_date = parsed.date
         self._apply_header_labels()
+        self._show_sender_checks(parsed.sender_checks)
+        self.btn_export_pdf.setEnabled(True)
 
         self._inline_images.clear()
         for cid_url, img_bytes in parsed.inline_images:
@@ -778,6 +850,58 @@ class EmailPanel(BaseViewerPanel):
 
         default_mode = "html" if self._body_fragment is not None else "plain"
         self.set_view_mode(default_mode)
+
+    # -- PDF ---------------------------------------------------------------
+
+    def _header_fields(self) -> list[tuple[str, str]]:
+        return [
+            (tr("From:"), self._raw_from or ""),
+            (ptr("email_header", "To:"), self._raw_to or ""),
+            (tr("Cc:"), self._raw_cc),
+            (tr("Reply-To:"), self._raw_reply_to),
+            ("", self._raw_date),
+            (tr("📎 Attachments:"), ", ".join(item.filename for item in self._attachments)),
+        ]
+
+    def _printable_document(self) -> QTextDocument:
+        """The message with its header, in light colours whatever the view shows."""
+        rows = "".join(
+            f"<tr><td><b>{html.escape(name)}</b></td><td>{html.escape(value)}</td></tr>"
+            for name, value in self._header_fields() if value)
+        header = (
+            f"<h2>{html.escape(self._raw_subject or tr('(No Subject)'))}</h2>"
+            f'<table cellpadding="2">{rows}</table><hr/>')
+        document = QTextDocument()
+        document.setDefaultFont(self.browser.document().defaultFont())
+        for cid_url, image in self._inline_images:
+            document.addResource(QTextDocument.ResourceType.ImageResource, QUrl(cid_url), image)
+        css = _build_email_css(False)
+        document.setHtml(f"<html><head>{css}</head><body>{header}{self._body_html()}</body></html>")
+        return document
+
+    def export_pdf(self, output_path: str) -> bool:
+        """Write the message with its header to *output_path*."""
+        if not self._is_loaded or self._raw_subject is None:
+            return False
+        try:
+            from PySide6.QtPrintSupport import QPrinter
+
+            printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+            printer.setOutputFormat(QPrinter.OutputFormat.PdfFormat)
+            printer.setOutputFileName(output_path)
+            self._printable_document().print_(printer)
+            return os.path.isfile(output_path) and os.path.getsize(output_path) > 0
+        except (ImportError, OSError, RuntimeError) as exc:
+            _log.warning("Failed to export an e-mail as PDF to %s: %s", output_path, exc)
+            return False
+
+    def export_pdf_dialog(self) -> None:
+        stem = os.path.splitext(self.filepath)[0] if self.filepath else "message"
+        target, _ = QFileDialog.getSaveFileName(
+            self, tr("Export to PDF"), f"{stem}.pdf", tr("PDF Files (*.pdf);;All Files (*)"))
+        if target and not self.export_pdf(target):
+            QMessageBox.warning(
+                self, tr("Export Failed"), safe_tr("Could not export PDF to '%s'.", target))
 
     def _current_attachment_index(self) -> int:
         if 0 <= self._selected_attachment_idx < len(self._attachments):
@@ -801,7 +925,7 @@ class EmailPanel(BaseViewerPanel):
         if not dest:
             return
         try:
-            data = extract_attachment_bytes(self.filepath, att.part_index)
+            data = extract_attachment_bytes(self.filepath, att.part_index, self._span)
             with open(dest, "wb") as out:
                 out.write(data)
             notify_in_window(self, tr("Attachment saved successfully."))
@@ -815,7 +939,7 @@ class EmailPanel(BaseViewerPanel):
         if not dest_dir:
             return []
         try:
-            written = extract_all_attachments(self.filepath, self._attachments, dest_dir)
+            written = extract_all_attachments(self.filepath, self._attachments, dest_dir, self._span)
             notify_in_window(self, safe_tr("Saved %d attachment(s) successfully.", len(written)))
             return written
         except Exception as e:
@@ -835,7 +959,7 @@ class EmailPanel(BaseViewerPanel):
         self._select_attachment(idx)
         att = self._attachments[idx]
         try:
-            temp_dir, extracted_path = extract_attachment_to_temp(self.filepath, att)
+            temp_dir, extracted_path = extract_attachment_to_temp(self.filepath, att, self._span)
         except Exception as exc:
             _log.warning("Failed to preview attachment %s: %s", att.filename, exc)
             self._show_error(safe_tr("Could not preview attachment: %s", str(exc)))
@@ -881,24 +1005,24 @@ class EmailPanel(BaseViewerPanel):
 
     def zoom_in(self) -> None:
         if self._view_mode == "raw":
-            self.raw_viewer.zoomIn(1)
+            self.raw_viewer.zoom_in()
         else:
-            self.browser.zoomIn(1)
+            super().zoom_in()
 
     def zoom_out(self) -> None:
         if self._view_mode == "raw":
-            self.raw_viewer.zoomOut(1)
+            self.raw_viewer.zoom_out()
         else:
-            self.browser.zoomOut(1)
+            super().zoom_out()
 
     def reset_zoom(self) -> None:
-        doc = self.browser.document()
-        font = doc.defaultFont()
-        font.setPointSize(14)
-        doc.setDefaultFont(font)
-        raw_font = self.raw_viewer.font()
-        raw_font.setPointSize(12)
-        self.raw_viewer.setFont(raw_font)
+        if self._view_mode == "raw":
+            self.raw_viewer.zoom_reset()
+        else:
+            super().reset_zoom()
+
+    def render_zoomed(self) -> None:
+        self._render_body_html()
 
     def cleanup(self) -> None:
         self._load_generation += 1
@@ -922,9 +1046,17 @@ class EmailPanel(BaseViewerPanel):
         self._raw_date = ""
         self._error_state = None
         self._apply_header_labels()
+        self._show_sender_checks(SenderChecks())
+        self.btn_export_pdf.setEnabled(False)
         self._clear_attachment_chips()
         self._attachments.clear()
         self.attach_frame.hide()
+
+    def text_parts(self) -> Iterator[str]:
+        yield self.browser.toPlainText()
+
+    def summary_lines(self) -> list[str]:
+        return [f"{label} {value}" for label, value in self._header_fields() if value]
 
     def retranslate_ui(self) -> None:
         self.btn_mode_html.setText(tr("HTML"))
@@ -932,6 +1064,8 @@ class EmailPanel(BaseViewerPanel):
         self.btn_mode_raw.setText(tr("Raw Source"))
         self.btn_light_paper.setText(tr("Light Paper"))
         self.btn_light_paper.setToolTip(tr("Force a light paper background for HTML emails in dark mode"))
+        self.btn_export_pdf.setText(tr("Export to PDF"))
+        self._label_sender_checks()
         self.af_title.setText(tr("📎 Attachments:"))
         self.btn_preview_attach.setText(tr("Preview"))
         self.btn_save_attach.setText(tr("Save Attachment..."))

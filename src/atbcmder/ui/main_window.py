@@ -1402,7 +1402,10 @@ class MainWindow(
     def _on_quick_view_timer_timeout(self) -> None:
         opp = self._opposite_panel()
         if opp and opp.is_quick_view_active() and self._pending_quick_view_path:
-            opp.update_quick_view(self._pending_quick_view_path)
+            entry = self.active_panel.current_model().get_active_entry()
+            if getattr(entry, "path", "") != self._pending_quick_view_path:
+                entry = None
+            opp.update_quick_view(self._pending_quick_view_path, entry)
 
     def cmd_QuickView(self, checked: bool | None = None) -> None:
         if not self.active_panel:
@@ -1416,7 +1419,7 @@ class MainWindow(
             # Turned on
             entry = self.active_panel.current_model().get_active_entry()
             if entry:
-                opp.update_quick_view(entry.path)
+                opp.update_quick_view(entry.path, entry)
         if hasattr(self, '_update_view_actions_state'):
             self._update_view_actions_state()
 
@@ -1438,7 +1441,7 @@ class MainWindow(
                 # Immediately load selected item
                 entry = panel.current_model().get_active_entry()
                 if entry:
-                    opp.update_quick_view(entry.path)
+                    opp.update_quick_view(entry.path, entry)
 
             if self._last_active_panel:
                 try:
@@ -2401,8 +2404,11 @@ class MainWindow(
             return None, "", True
         return worker.driver, worker.error_msg, False
 
-    def _open_vfs_file(self, vfs_path: str, force_internal: bool = False) -> None:
+    def _open_vfs_file(self, vfs_path: str, force_internal: bool = False, *, looking: bool = False) -> None:
         """Open a network or archive VFS file for viewing.
+
+        *looking* is True for F3, which shows the headers of a program instead of
+        passing it to the system.
 
         For mount-based drivers (e.g. SambaMounter via ``mount_smbfs``) the
         remote file is already accessible as a regular local path — we use
@@ -2413,7 +2419,7 @@ class MainWindow(
         if is_archive_vfs_path(vfs_path):
             tmp_path = self._extract_archive_vfs_temp(vfs_path)
             if tmp_path:
-                self._show_vfs_temp_in_viewer(tmp_path, vfs_path, force_internal)
+                self._show_vfs_temp_in_viewer(tmp_path, vfs_path, force_internal, looking=looking)
             return
 
         # --- Connect off the GUI thread (reuses a live session instantly) -----
@@ -2434,7 +2440,7 @@ class MainWindow(
             if mounted_path and os.path.isfile(mounted_path):
                 # Open the mounted file directly — no temp copy needed.
                 from atbcmder.core.file_type_detector import is_viewer_supported
-                if not force_internal and not is_viewer_supported(mounted_path):
+                if not force_internal and not is_viewer_supported(mounted_path, looking=looking):
                     from PySide6.QtCore import QUrl
                     from PySide6.QtGui import QDesktopServices
                     QDesktopServices.openUrl(QUrl.fromLocalFile(mounted_path))
@@ -2445,14 +2451,33 @@ class MainWindow(
                 return
 
         # --- Slow path: download to temp file first --------------------------
+        if not self._confirm_large_download(vfs_path):
+            return
         tmp_path = self._download_vfs_temp(vfs_path, driver)
         if tmp_path:
-            self._show_vfs_temp_in_viewer(tmp_path, vfs_path, force_internal)
+            self._show_vfs_temp_in_viewer(tmp_path, vfs_path, force_internal, looking=looking)
 
-    def _show_vfs_temp_in_viewer(self, tmp_path: str, vfs_path: str, force_internal: bool = False) -> None:
+    def _confirm_large_download(self, vfs_path: str) -> bool:
+        """Ask before a file of unusual size is downloaded only to be looked at."""
+        from atbcmder.core.remote_preview import confirm_limit
+        from .universal_viewer.structured_panel import format_size
+        model = self.active_panel.current_model() if self.active_panel else None
+        entry = model.get_active_entry() if model is not None else None
+        size = int(getattr(entry, "size", 0) or 0) if getattr(entry, "path", "") == vfs_path else 0
+        if size <= confirm_limit():
+            return True
+        name = os.path.basename(vfs_path.rstrip("/"))
+        answer = QMessageBox.question(
+            self if isinstance(self, QWidget) else None, tr("Large File"),
+            safe_tr("%s is on a server and %s large.", name, format_size(size)) + "\n" + tr("Download it now?"))
+        return answer == QMessageBox.StandardButton.Yes
+
+    def _show_vfs_temp_in_viewer(
+        self, tmp_path: str, vfs_path: str, force_internal: bool = False, *, looking: bool = False,
+    ) -> None:
         """View a downloaded/extracted VFS temp copy and delete it when the viewer goes away."""
         from atbcmder.core.file_type_detector import is_viewer_supported
-        if not force_internal and not is_viewer_supported(tmp_path):
+        if not force_internal and not is_viewer_supported(tmp_path, looking=looking):
             from PySide6.QtCore import QUrl
             from PySide6.QtGui import QDesktopServices
             if QDesktopServices.openUrl(QUrl.fromLocalFile(tmp_path)):
@@ -2464,6 +2489,7 @@ class MainWindow(
             return
 
         dlg = UniversalViewerDialog(tmp_path, self)
+        dlg.set_source_uri(vfs_path)
         dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         dlg.destroyed.connect(lambda: _discard_vfs_temp(tmp_path))
         self._show_viewer(dlg)
@@ -2656,7 +2682,7 @@ class MainWindow(
             entry = entries[0]
         if entry and not entry.is_dir:
             if entry.path.startswith("vfs://"):
-                self._open_vfs_file(entry.path, force_internal=force_internal)
+                self._open_vfs_file(entry.path, force_internal=force_internal, looking=True)
                 return
 
             if not force_internal:
@@ -2671,8 +2697,8 @@ class MainWindow(
             file_list = self._get_panel_file_list()
             # Check if file type is natively viewable; if not, try external app
             if not force_internal:
-                from atbcmder.core.external_app_finder import is_builtin_viewable
-                if not is_builtin_viewable(entry.path):
+                from atbcmder.core.file_type_detector import is_viewer_supported
+                if not is_viewer_supported(entry.path, looking=True):
                     if self._try_external_app_fallback(entry.path, mode="view"):
                         return
             self._show_viewer(UniversalViewerDialog(entry.path, self, file_list=file_list))

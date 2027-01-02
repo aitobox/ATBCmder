@@ -1,4 +1,4 @@
-"""Helper utilities, lazy email parser, async worker, and FlowLayout for EmailPanel."""
+"""Helper utilities, lazy email parser, and async worker for EmailPanel."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -13,10 +13,11 @@ import shutil
 import tempfile
 from typing import Any, Optional
 
-from PySide6.QtCore import QObject, QPoint, QRect, QRunnable, QSize, Qt, Signal
-from PySide6.QtWidgets import QLayout, QLayoutItem, QSizePolicy, QStyle, QWidget
+from PySide6.QtCore import QObject, QRunnable, Signal
 
+from .email_auth import SenderChecks, read_sender_checks
 from .html_sanitizer import sanitize_html
+from .mail_source import MessageSpan, read_message
 
 _log = logging.getLogger(__name__)
 
@@ -53,6 +54,7 @@ class ParsedEmail:
     raw_source: str = ""
     inline_images: list[tuple[str, bytes]] = field(default_factory=list)
     attachments: list[AttachmentInfo] = field(default_factory=list)
+    sender_checks: SenderChecks = SenderChecks()
 
 
 def decode_header_str(raw_header: Any) -> str:
@@ -207,6 +209,10 @@ def parse_email_bytes(raw: bytes, *, max_raw_source_chars: int = MAX_RAW_SOURCE_
         cc=decode_header_str(msg.get("cc")),
         reply_to=decode_header_str(msg.get("reply-to")),
         date=decode_header_str(msg.get("date")),
+        sender_checks=read_sender_checks(
+            [str(value) for value in msg.get_all("authentication-results", [])],
+            [str(value) for value in msg.get_all("received-spf", [])],
+        ),
     )
 
     if len(raw) > max_raw_source_chars:
@@ -265,17 +271,21 @@ def parse_email_bytes(raw: bytes, *, max_raw_source_chars: int = MAX_RAW_SOURCE_
     return parsed
 
 
-def parse_email_file(filepath: str) -> ParsedEmail:
-    """Read and parse an .eml file lazily (attachment payloads stay undecoded)."""
-    with open(filepath, "rb") as fh:
-        raw = fh.read()
-    return parse_email_bytes(raw)
+def parse_email_file(filepath: str, span: Optional[MessageSpan] = None) -> ParsedEmail:
+    """Read and parse a message file, or the message at *span* of a mailbox, lazily.
+
+    Attachment payloads stay undecoded.
+    """
+    return parse_email_bytes(read_message(filepath, span))
 
 
-def extract_attachment_bytes(filepath: str, part_index: int) -> bytes:
+def _read_mime(filepath: str, span: Optional[MessageSpan]) -> email.message.Message:
+    return email.message_from_bytes(read_message(filepath, span), policy=email.policy.default)
+
+
+def extract_attachment_bytes(filepath: str, part_index: int, span: Optional[MessageSpan] = None) -> bytes:
     """Decode and return raw bytes for a single attachment part on demand."""
-    with open(filepath, "rb") as fh:
-        msg = email.message_from_binary_file(fh, policy=email.policy.default)
+    msg = _read_mime(filepath, span)
     for idx, part in enumerate(msg.walk()):
         if idx == part_index:
             return _extract_part_bytes(part)
@@ -300,9 +310,11 @@ def resolve_unique_path(dest_dir: str, filename: str) -> str:
         counter += 1
 
 
-def extract_attachment_to_temp(filepath: str, att: AttachmentInfo) -> tuple[str, str]:
+def extract_attachment_to_temp(
+    filepath: str, att: AttachmentInfo, span: Optional[MessageSpan] = None
+) -> tuple[str, str]:
     """Extract a single attachment to a fresh temp directory with filename sanitization."""
-    data = extract_attachment_bytes(filepath, att.part_index)
+    data = extract_attachment_bytes(filepath, att.part_index, span)
     temp_dir = tempfile.mkdtemp(prefix="atbcmder_eml_")
     try:
         dest_path = resolve_unique_path(temp_dir, att.filename)
@@ -318,6 +330,7 @@ def extract_all_attachments(
     filepath: str,
     attachments: list[AttachmentInfo],
     dest_dir: str,
+    span: Optional[MessageSpan] = None,
 ) -> list[str]:
     """Decode and extract all listed attachments into *dest_dir* with traversal & collision safety."""
     if not attachments:
@@ -325,8 +338,7 @@ def extract_all_attachments(
     target_indices = {att.part_index: att for att in attachments}
     written: list[str] = []
 
-    with open(filepath, "rb") as fh:
-        msg = email.message_from_binary_file(fh, policy=email.policy.default)
+    msg = _read_mime(filepath, span)
     for idx, part in enumerate(msg.walk()):
         att = target_indices.get(idx)
         if att is None:
@@ -347,13 +359,14 @@ class EmailParseSignals(QObject):
 
 
 class EmailParseRunnable(QRunnable):
-    """Background runnable that parses an .eml file off the GUI thread."""
+    """Background runnable that parses a message off the GUI thread."""
 
-    def __init__(self, generation: int, filepath: str) -> None:
+    def __init__(self, generation: int, filepath: str, span: Optional[MessageSpan] = None) -> None:
         super().__init__()
         self.setAutoDelete(True)
         self._generation = generation
         self._filepath = filepath
+        self._span = span
         self._cancelled = False
         self.signals = EmailParseSignals()
 
@@ -364,131 +377,9 @@ class EmailParseRunnable(QRunnable):
         if self._cancelled:
             return
         try:
-            parsed = parse_email_file(self._filepath)
+            parsed = parse_email_file(self._filepath, self._span)
             if not self._cancelled:
                 self.signals.finished.emit(self._generation, parsed)
         except Exception as exc:
             if not self._cancelled:
                 self.signals.failed.emit(self._generation, "read_error", str(exc))
-
-
-class FlowLayout(QLayout):
-    """Standard Qt wrapping flow layout for responsive attachment chips."""
-
-    def __init__(
-        self,
-        parent: Optional[QWidget] = None,
-        margin: int = -1,
-        h_spacing: int = 6,
-        v_spacing: int = 6,
-    ) -> None:
-        super().__init__(parent)
-        if margin >= 0:
-            self.setContentsMargins(margin, margin, margin, margin)
-        self._h_space = h_spacing
-        self._v_space = v_spacing
-        self._item_list: list[QLayoutItem] = []
-
-    def __del__(self) -> None:
-        while self.count():
-            self.takeAt(0)
-
-    def addItem(self, item: QLayoutItem) -> None:
-        self._item_list.append(item)
-
-    def horizontalSpacing(self) -> int:
-        if self._h_space >= 0:
-            return self._h_space
-        return self._smart_spacing(QStyle.PixelMetric.PM_LayoutHorizontalSpacing)
-
-    def verticalSpacing(self) -> int:
-        if self._v_space >= 0:
-            return self._v_space
-        return self._smart_spacing(QStyle.PixelMetric.PM_LayoutVerticalSpacing)
-
-    def count(self) -> int:
-        return len(self._item_list)
-
-    def itemAt(self, index: int) -> Optional[QLayoutItem]:
-        if 0 <= index < len(self._item_list):
-            return self._item_list[index]
-        return None
-
-    def takeAt(self, index: int) -> Optional[QLayoutItem]:
-        if 0 <= index < len(self._item_list):
-            return self._item_list.pop(index)
-        return None
-
-    def expandingDirections(self) -> Qt.Orientation:
-        return Qt.Orientation(0)
-
-    def hasHeightForWidth(self) -> bool:
-        return True
-
-    def heightForWidth(self, width: int) -> int:
-        return self._do_layout(QRect(0, 0, width, 0), test_only=True)
-
-    def setGeometry(self, rect: QRect) -> None:
-        super().setGeometry(rect)
-        self._do_layout(rect, test_only=False)
-
-    def sizeHint(self) -> QSize:
-        return self.minimumSize()
-
-    def minimumSize(self) -> QSize:
-        size = QSize()
-        for item in self._item_list:
-            size = size.expandedTo(item.minimumSize())
-        margins = self.contentsMargins()
-        size += QSize(margins.left() + margins.right(), margins.top() + margins.bottom())
-        return size
-
-    def _do_layout(self, rect: QRect, *, test_only: bool) -> int:
-        margins = self.contentsMargins()
-        effective = rect.adjusted(margins.left(), margins.top(), -margins.right(), -margins.bottom())
-        x = effective.x()
-        y = effective.y()
-        line_height = 0
-
-        for item in self._item_list:
-            wid = item.widget()
-            space_x = self.horizontalSpacing()
-            if space_x == -1 and wid is not None:
-                space_x = wid.style().layoutSpacing(
-                    QSizePolicy.ControlType.PushButton,
-                    QSizePolicy.ControlType.PushButton,
-                    Qt.Orientation.Horizontal,
-                )
-            space_y = self.verticalSpacing()
-            if space_y == -1 and wid is not None:
-                space_y = wid.style().layoutSpacing(
-                    QSizePolicy.ControlType.PushButton,
-                    QSizePolicy.ControlType.PushButton,
-                    Qt.Orientation.Vertical,
-                )
-
-            item_size = item.sizeHint()
-            next_x = x + item_size.width() + space_x
-            if next_x - space_x > effective.right() and line_height > 0:
-                x = effective.x()
-                y = y + line_height + space_y
-                next_x = x + item_size.width() + space_x
-                line_height = 0
-
-            if not test_only:
-                item.setGeometry(QRect(QPoint(x, y), item_size))
-
-            x = next_x
-            line_height = max(line_height, item_size.height())
-
-        return y + line_height - rect.y() + margins.bottom()
-
-    def _smart_spacing(self, pm: QStyle.PixelMetric) -> int:
-        parent = self.parent()
-        if parent is None:
-            return -1
-        if isinstance(parent, QWidget):
-            return parent.style().pixelMetric(pm, None, parent)
-        if isinstance(parent, QLayout):
-            return parent.spacing()
-        return -1

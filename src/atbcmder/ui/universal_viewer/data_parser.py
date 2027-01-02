@@ -1,7 +1,7 @@
 """Pure parsing, formatting, JSONPath/XPath, and subtree helpers for DataPanel.
 
 Supports JSON, JSONL/NDJSON, TOML, single- and multi-document YAML, XML, and
-binary/XML Plist, including transparent UTF-8 BOM handling across all formats.
+binary/XML Plist, and MessagePack, CBOR and BSON, including transparent UTF-8 BOM handling across all formats.
 """
 from __future__ import annotations
 
@@ -11,6 +11,10 @@ import logging
 import plistlib
 import re
 from typing import Any, Callable
+
+from atbcmder.utils import fast_json
+
+from .binary_data import BINARY_DATA_EXTENSIONS, decode_binary_data
 
 _log = logging.getLogger(__name__)
 _SIMPLE_JSONPATH_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -127,7 +131,7 @@ def parse_data_bytes(
     *,
     max_structure_depth: int = 50,
     max_xml_nodes: int = 20_000,
-    json_loads: Callable[[str], Any] = json.loads,
+    json_loads: Callable[[str], Any] = fast_json.loads,
 ) -> tuple[Any, str, bool]:
     """Parse structured data bytes for *ext*.
 
@@ -162,7 +166,9 @@ def parse_data_bytes(
         import yaml
 
         text = decode_utf8_no_bom(raw)
-        docs = list(yaml.safe_load_all(text))
+        # The libyaml loader builds the same plain types several times faster.
+        loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+        docs = list(yaml.load_all(text, Loader=loader))
         if not docs:
             return None, "yaml", False
         if len(docs) == 1:
@@ -183,24 +189,21 @@ def parse_data_bytes(
         )
         return parsed, "xml", xml_trunc
 
+    if ext_low in BINARY_DATA_EXTENSIONS:
+        return decode_binary_data(raw, ext_low), ext_low[1:], False
+
     # Fallback: treat as JSON
     return json_loads(decode_utf8_no_bom(raw)), "json", False
 
 
-def format_raw_source(
-    raw: bytes,
-    ext: str,
-    *,
-    json_loads: Callable[[str], Any] = json.loads,
-) -> tuple[str, str]:
+def format_raw_source(raw: bytes, ext: str) -> tuple[str, str]:
     """Return ``(pretty_source_text, pygments_language)`` for Raw Source display."""
     ext_low = (ext or "").lower()
 
     if ext_low == ".json":
         text = decode_utf8_no_bom(raw)
         try:
-            obj = json_loads(text)
-            return json.dumps(obj, indent=2, ensure_ascii=False, default=str), "json"
+            return fast_json.reformat(text), "json"
         except Exception:  # invalid JSON; display raw text unformatted
             return text, "json"
 
@@ -212,8 +215,7 @@ def format_raw_source(
                 stripped = raw_line.strip()
                 if not stripped:
                     continue
-                obj = json_loads(stripped)
-                formatted_lines.append(json.dumps(obj, indent=2, ensure_ascii=False, default=str))
+                formatted_lines.append(fast_json.reformat(stripped))
             return "\n".join(formatted_lines), "json"
         except Exception:  # invalid JSONL line; display raw text unformatted
             return text, "json"
@@ -246,6 +248,12 @@ def format_raw_source(
             return std_et.tostring(root, encoding="unicode"), "xml"
         except Exception:  # malformed XML or missing defusedxml; fall back to raw text
             return decode_utf8_no_bom(raw), "xml"
+
+    if ext_low in BINARY_DATA_EXTENSIONS:
+        try:
+            return json.dumps(decode_binary_data(raw, ext_low), ensure_ascii=False, indent=2), "json"
+        except (ImportError, ValueError) as exc:  # the tree view explains it too
+            return str(exc), "text"
 
     return decode_utf8_no_bom(raw), "json"
 
@@ -330,3 +338,41 @@ def serialize_subtree(value: Any, fmt: str = "json") -> str:
         return json.dumps(value, indent=2, ensure_ascii=False, default=str)
     except Exception:  # non-serializable value; fall back to plain str()
         return str(value)
+
+
+def locate_error(error: BaseException) -> tuple[int, int] | None:
+    """Line and column (from 1) at which parsing failed, as far as the parser tells."""
+    cause = error.__cause__
+    line_match = re.match(r"Line (\d+): ", str(error))
+    if line_match:  # one record of a JSONL file
+        return int(line_match.group(1)), getattr(cause, "colno", 1)
+    if isinstance(error, json.JSONDecodeError):
+        return error.lineno, error.colno
+    mark = getattr(error, "problem_mark", None) or getattr(error, "context_mark", None)
+    if mark is not None:  # YAML
+        return mark.line + 1, mark.column + 1
+    position = getattr(error, "position", None)
+    if isinstance(position, tuple) and len(position) == 2:  # XML
+        return position[0], position[1] + 1
+    line, offset = getattr(error, "lineno", None), getattr(error, "offset", None)
+    if line is not None and offset is not None:  # XML property lists
+        return int(line), int(offset) + 1
+    toml_match = re.search(r"at line (\d+), column (\d+)", str(error))
+    return (int(toml_match.group(1)), int(toml_match.group(2))) if toml_match else None
+
+
+def describe_error(error: BaseException) -> str:
+    """What went wrong, in one line."""
+    problem, position = getattr(error, "problem", None), locate_error(error)
+    if problem and position:  # YAML repeats the place, and a name that stands for the file
+        return f"{problem} (line {position[0]}, column {position[1]})"
+    return " ".join(str(error).split())
+
+
+def minify_json(text: str) -> str:
+    """JSON, or each line of JSONL, without white space between the tokens."""
+    try:
+        return json.dumps(fast_json.loads(text), ensure_ascii=False, separators=(",", ":"))
+    except ValueError:
+        return "\n".join(json.dumps(fast_json.loads(line), ensure_ascii=False, separators=(",", ":"))
+                         for line in text.splitlines() if line.strip())

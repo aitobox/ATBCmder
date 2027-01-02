@@ -13,9 +13,9 @@ import stat
 import warnings
 import weakref
 from collections import deque
-from contextlib import suppress
+from contextlib import closing, suppress
 from dataclasses import dataclass
-from typing import Any, Iterator, Optional, Sequence
+from typing import Any, Callable, Iterator, Optional, Sequence
 
 from PySide6.QtCore import QEvent, QModelIndex, QObject, Qt, QThreadPool, QTimer
 from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QPalette, QShortcut
@@ -45,8 +45,10 @@ from atbcmder.core.theme_metrics import font_px, insets, space
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .document_search import compile_query
 from .email_helpers import format_size
+from .job_bar import JobBar
+from .panel_job import JobContext, PanelJobSlot
 from .search_bar import ViewerSearchBar
-from .spreadsheet_panel import VirtualSpreadsheetModel
+from .sheet_model import VirtualSpreadsheetModel
 from .sqlite_column_stats import ColumnStatsRunnable
 from .sqlite_export import build_table_select_sql, export_rows, export_selected_rows, stream_table_rows
 from .sqlite_filter_bar import SqliteFilterBar
@@ -179,6 +181,9 @@ class SqlitePanel(BaseViewerPanel):
         self._all_objects: list[tuple[str, str, int, str]] = []  # (type, name, row_count, ddl)
         self._count_generation = 0
         self._count_job: Optional[_RowCountRunnable] = None
+        #: Rough row counts of large tables that are not counted yet.
+        self._estimates: dict[str, int] = {}
+        self._export_job = PanelJobSlot(self)
         self._snapshot_mode: bool = False
         self._table_generation: int = 0
         self._table_conn: Optional[sqlite3.Connection] = None
@@ -227,6 +232,10 @@ class SqlitePanel(BaseViewerPanel):
         self._setup_ui()
         self._connect_signals()
         self.retranslate_ui()
+
+    @property
+    def is_loading(self) -> bool:
+        return self._table_generation in self._table_jobs
 
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
@@ -341,6 +350,9 @@ class SqlitePanel(BaseViewerPanel):
 
         self.pending_bar = PendingChangesBar(self)
         main_layout.addWidget(self.pending_bar)
+        self.job_bar = JobBar(self)
+        self.job_bar.cancelled.connect(self._export_job.cancel)
+        main_layout.addWidget(self.job_bar)
 
         status = QHBoxLayout()
         status.setContentsMargins(*insets("md", "xs"))
@@ -678,6 +690,9 @@ class SqlitePanel(BaseViewerPanel):
         # A half-read SELECT holds a shared lock that would block the commit.
         real = os.path.realpath(self.filepath)
         panels = [p for p in list(_open_panels) if isValid(p) and os.path.realpath(p.filepath) == real]
+        if any(panel._export_job.is_running for panel in panels):
+            self._show_error(safe_tr("Could not save changes: %s", tr("Exporting…")))
+            return False
         suspended = [(panel, panel._suspend_readers()) for panel in panels]
         error = ""
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
@@ -1277,17 +1292,43 @@ class SqlitePanel(BaseViewerPanel):
         """Export the stored rows matching the active filters and quick find, in the current order."""
         if not self.filepath or not self._current_table:
             return 0
-        query = self._table_query()
-        headers, rows_iter = stream_table_rows(
-            self.filepath,
-            self._current_table,
-            columns=self._current_headers,
-            search_text=self._active_search_query or None,
-            sorts=query.sorts,
-            conditions=query.conditions,
-            raw_where=query.raw_where,
-        )
-        return export_rows(fmt, target_path, self._current_table, headers, rows_iter)
+        return self._export_work(fmt, target_path)(JobContext(lambda _count: None))
+
+    def _export_work(self, fmt: str, target_path: str) -> Callable[[JobContext], int]:
+        """What a worker needs to export the current table, whatever is shown meanwhile."""
+        filepath, table, query = self.filepath, self._current_table or "", self._table_query()
+        columns, search = list(self._current_headers), self._active_search_query or None
+
+        def work(context: JobContext) -> int:
+            headers, rows = stream_table_rows(
+                filepath, table, columns=columns, search_text=search, sorts=query.sorts,
+                conditions=query.conditions, raw_where=query.raw_where, cancelled=context.cancelled)
+
+            def counted() -> Iterator[Sequence[Any]]:
+                with closing(rows):
+                    for count, row in enumerate(rows):
+                        if count % 1000 == 0:
+                            context.check()
+                            if count and count % 50_000 == 0:
+                                context.publish(count)
+                        yield row
+
+            return export_rows(fmt, target_path, table, headers, counted())
+
+        return work
+
+    def start_export(self, fmt: str, target_path: str) -> None:
+        """Export the current table on a worker, with its progress below the grid."""
+        self.job_bar.show_progress(tr("Exporting…"))
+        self._export_job.start(
+            self._export_work(fmt, target_path),
+            on_partial=lambda count: self.job_bar.show_progress(f"{tr('Exporting…')}  {count:,}"),
+            on_done=lambda count: self.job_bar.show_outcome(safe_tr("Exported %d rows", count)),
+            on_error=self._on_export_failed)
+
+    def _on_export_failed(self, error: Exception) -> None:
+        self.job_bar.reset()
+        self._show_error(safe_tr("Export failed: %s", str(error)))
 
     def export_selection(self, fmt: str, target_path: str) -> int:
         """Export the stored values of every row with a selected cell."""
@@ -1314,11 +1355,14 @@ class SqlitePanel(BaseViewerPanel):
         path, _ = QFileDialog.getSaveFileName(self, title, f"{safe_base}.{fmt}", file_filter)
         if not path:
             return
+        if os.path.exists(path) and os.path.samefile(path, self.filepath):
+            self._show_error(safe_tr("Cannot copy file '%s' onto itself", os.path.basename(path)))
+            return
+        if not selected:
+            self.start_export(fmt, path)
+            return
         try:
-            if selected:
-                self.export_selection(fmt, path)
-            else:
-                self.export_current_table(fmt, path)
+            self.export_selection(fmt, path)
         except Exception as exc:
             _log.warning("Export failed for table %s: %s", self._current_table, exc)
             self._show_error(safe_tr("Export failed: %s", str(exc)))
@@ -1522,6 +1566,7 @@ class SqlitePanel(BaseViewerPanel):
             return
         job = _RowCountRunnable(filepath, names, self._count_generation)
         job.signals.counted.connect(self._on_row_counted, Qt.ConnectionType.QueuedConnection)
+        job.signals.estimated.connect(self._on_rows_estimated, Qt.ConnectionType.QueuedConnection)
         self._count_job = job
         QThreadPool.globalInstance().start(job)
 
@@ -1533,9 +1578,21 @@ class SqlitePanel(BaseViewerPanel):
         if job is not None:
             job.cancel()
 
+    def _on_rows_estimated(self, generation: int, counts: dict[str, int]) -> None:
+        """Show rough numbers for the large tables until they are counted."""
+        if generation != self._count_generation:
+            return
+        self._estimates = counts
+        for name, count in counts.items():
+            self.object_tree.set_row_count(name, count, approximate=True)
+            self.overview.set_row_count(name, count, approximate=True)
+        if self._current_table in counts:
+            self._update_row_count_label()
+
     def _on_row_counted(self, generation: int, name: str, count: int) -> None:
         if generation != self._count_generation:
             return
+        self._estimates.pop(name, None)
         for idx, (obj_type, obj_name, _, ddl) in enumerate(self._all_objects):
             if obj_name == name:
                 self._all_objects[idx] = (obj_type, obj_name, count, ddl)
@@ -1552,15 +1609,18 @@ class SqlitePanel(BaseViewerPanel):
         if self._active_search_query:
             return
         total = next((c for _, n, c, _ in self._all_objects if n == self._current_table), ROW_COUNT_UNKNOWN)
+        mark = ""
+        if total < 0 and self._current_table in self._estimates:
+            total, mark = self._estimates[self._current_table], "~"
         if self._filtered_count is not None and self.filter_bar.is_active:
             if total >= 0:
-                text = f"{self._filtered_count} / {safe_tr('%d rows', total)}"
+                text = f"{self._filtered_count} / {mark}{safe_tr('%d rows', total)}"
             else:
                 text = safe_tr("%d matching rows", self._filtered_count)
         elif self.filter_bar.is_active:
             text = tr("Loading…")
         else:
-            text = safe_tr("%d rows", total) if total >= 0 else ""
+            text = f"{mark}{safe_tr('%d rows', total)}" if total >= 0 else ""
         self.row_count_label.setText(text)
 
     def _update_notice(self) -> None:
@@ -1903,6 +1963,9 @@ class SqlitePanel(BaseViewerPanel):
         """Release readers before their connection without resetting user filters."""
         _open_panels.discard(self)
         self._pending_staged = []
+        self._export_job.cancel()
+        self.job_bar.reset()
+        self._estimates = {}
         self._cancel_row_counts()
         self._cancel_table_search()
         self._cancel_table_job()
@@ -1960,6 +2023,9 @@ class SqlitePanel(BaseViewerPanel):
         self.filter_edit.clear()
         self.search_bar.clear_search()
         self.search_bar.hide()
+
+    def summary_lines(self) -> list[str]:
+        return [self.summary_label.text()]
 
     def retranslate_ui(self) -> None:
         self.left_header.setText(tr("Tables & Views"))

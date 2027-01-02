@@ -7,7 +7,7 @@ import os
 import stat
 import sys
 import time
-from typing import Optional
+from typing import Iterator, Optional
 
 from PySide6.QtWidgets import (
     QApplication, QFileDialog, QMenu, QScrollArea,
@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QSlider, QStackedWidget, QListWidget, QListWidgetItem, QGraphicsColorizeEffect,
     QButtonGroup, QFrame
 )
-from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject, QModelIndex, QRectF
+from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject, QModelIndex, QRectF, QSize, QTimer
 from PySide6.QtGui import (
     QAction, QWheelEvent, QKeyEvent, QResizeEvent, QColor, QKeySequence,
     QDesktopServices, QPixmap,
@@ -30,13 +30,14 @@ from .pdf_helpers import (
     PdfSelectionOverlay,
     compute_dual_spread,
     find_link_at,
-    pdf_rects_to_viewport,
     print_pdf_document,
     prune_pdf_state_entries,
     render_pdf_page_image,
     stamp_pdf_state,
-    viewport_to_pdf_point,
+    tidy_context,
 )
+from .office_support import DocumentPlaceholder
+from .pdf_details_view import PdfDetailsView
 from .pdf_password_dialog import PdfPasswordDialog
 from .pdf_properties_dialog import PdfPropertiesDialog
 from .pdf_thumbnail_list import PdfThumbnailList
@@ -54,6 +55,9 @@ _SESSION_PASSWORDS: dict[str, str] = {}
 try:
     from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel, QPdfLink, QPdfLinkModel
     from PySide6.QtPdfWidgets import QPdfView
+    from .pdf_layout import forget_layout, page_at, rects_on_screen
+    from .pdf_prerender import PdfPageCover, PdfPagePrerenderer
+    from .pdf_selection import PdfTextPicker, TextSelection
     QTPDF_AVAILABLE = True
 except ImportError:
     QTPDF_AVAILABLE = False
@@ -76,6 +80,12 @@ class PdfPanel(BaseViewerPanel):
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.ZOOM
 
+    #: Larger files show a loading state for one event-loop turn before Qt parses them.
+    DEFER_OPEN_BYTES: int = 1024 * 1024
+    MAX_LISTED_RESULTS: int = 300
+    #: Characters before a match in the list of results, few enough to keep the match in sight.
+    RESULT_CONTEXT: int = 24
+
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.layout = QVBoxLayout(self)
@@ -97,6 +107,7 @@ class PdfPanel(BaseViewerPanel):
         self._current_theme: str = "normal"
         self._rotation_angle: int = 0
         self._dual_cover_offset: bool = False
+        self._right_to_left: bool = False
 
         # Text selection & link tracking state
         self.link_model: Optional[QPdfLinkModel] = None
@@ -107,8 +118,7 @@ class PdfPanel(BaseViewerPanel):
         self._drag_start_pdf: QPointF = QPointF()
         self._drag_start_vp: QPointF = QPointF()
         self._selected_text: str = ""
-        self._selected_page: int = -1
-        self._selected_bounds: list[QRectF] = []
+        self._selected_bounds: dict[int, list[QRectF]] = {}  # by page, in PDF units
         self._selected_view: Optional[QPdfView] = None
 
         if not QTPDF_AVAILABLE:
@@ -118,6 +128,7 @@ class PdfPanel(BaseViewerPanel):
             return
 
         self.doc = QPdfDocument(self)
+        self._text_picker = PdfTextPicker(self.doc)
 
         # ── View stack (native QPdfView vs rotated DPR-rendered view) ─
         self.view_stack = QStackedWidget(self)
@@ -158,6 +169,13 @@ class PdfPanel(BaseViewerPanel):
         self.selection_overlay_right.setGeometry(self.view_right.viewport().rect())
         self.selection_overlay_right.hide()
 
+        # Neighbouring pages rendered ahead; they cover the view right after a page flip.
+        self._page_cache = PdfPagePrerenderer(self)
+        self._covers = (PdfPageCover(self.view, self._page_cache), PdfPageCover(self.view_right, self._page_cache))
+        self._prerender_timer = QTimer(self)
+        self._prerender_timer.setSingleShot(True)
+        self._prerender_timer.timeout.connect(self._prerender_neighbors)
+
         self.view_stack.addWidget(self.views_container)
 
         # Index 1: Rotated page view (used when _rotation_angle % 360 != 0)
@@ -179,6 +197,17 @@ class PdfPanel(BaseViewerPanel):
         self.rotated_scroll.setWidget(self._rotated_container)
         self.view_stack.addWidget(self.rotated_scroll)
 
+        # Index 2: shown while a large document is being opened
+        self.loading_page = DocumentPlaceholder(self.view_stack)
+        self.view_stack.addWidget(self.loading_page)
+        self._open_timer = QTimer(self)
+        self._open_timer.setSingleShot(True)
+        self._open_timer.timeout.connect(self._open_document)
+        # Bookmarks and thumbnails are not part of the first paint.
+        self._sidebar_timer = QTimer(self)
+        self._sidebar_timer.setSingleShot(True)
+        self._sidebar_timer.timeout.connect(self._populate_sidebar)
+
         self.nav = self.view.pageNavigator()
         self.nav_right = self.view_right.pageNavigator()
 
@@ -192,6 +221,10 @@ class PdfPanel(BaseViewerPanel):
         self.view.setSearchModel(self.search_model)
         self.view_right.setSearchModel(self.search_model)
         self.search_model.countChanged.connect(self._on_search_count_changed)
+        self._results_timer = QTimer(self)
+        self._results_timer.setSingleShot(True)
+        self._results_timer.setInterval(150)
+        self._results_timer.timeout.connect(self._list_search_results)
 
         # ── Top Toolbar Controls ─────────────────────────────────────
         self._setup_top_toolbar()
@@ -215,6 +248,7 @@ class PdfPanel(BaseViewerPanel):
         self.nav.backAvailableChanged.connect(self._update_history_buttons)
         self.nav.forwardAvailableChanged.connect(self._update_history_buttons)
         self.view.zoomFactorChanged.connect(self._on_zoom_changed)
+        self.view.zoomFactorChanged.connect(self._schedule_prerender)
 
         self.view.verticalScrollBar().valueChanged.connect(self._sync_scroll)
         self.view_right.verticalScrollBar().valueChanged.connect(self._sync_scroll)
@@ -251,6 +285,10 @@ class PdfPanel(BaseViewerPanel):
 
         self._apply_ui_theme()
         self.bind_theme(self._on_ui_theme_changed)
+
+    @property
+    def is_loading(self) -> bool:
+        return QTPDF_AVAILABLE and (self._open_timer.isActive() or self._sidebar_timer.isActive())
 
     def _on_ui_theme_changed(self, _theme: str = "") -> None:
         self._apply_ui_theme()
@@ -338,6 +376,15 @@ class PdfPanel(BaseViewerPanel):
         self.toggle_cover_offset_btn.clicked.connect(self._toggle_cover_offset)
         self.toggle_cover_offset_btn.hide()
         self.toolbar_layout.addWidget(self.toggle_cover_offset_btn)
+
+        # Books that are read from right to left (Dual View only)
+        self.toggle_rtl_btn = QPushButton(tr("Right to Left"))
+        self.toggle_rtl_btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.toggle_rtl_btn.setAutoDefault(False)
+        self.toggle_rtl_btn.setCheckable(True)
+        self.toggle_rtl_btn.clicked.connect(self.set_right_to_left)
+        self.toggle_rtl_btn.hide()
+        self.toolbar_layout.addWidget(self.toggle_rtl_btn)
 
         # Single / Continuous page mode toggle
         self.toggle_page_mode_btn = QPushButton(tr("Single Page"))
@@ -535,7 +582,9 @@ class PdfPanel(BaseViewerPanel):
         self.btn_tab_thumbnails = QPushButton(tr("Thumbnails"), tab_btn_container)
         self.btn_tab_search = QPushButton(tr("Search"), tab_btn_container)
 
-        for btn in (self.btn_tab_bookmarks, self.btn_tab_thumbnails, self.btn_tab_search):
+        self.btn_tab_details = QPushButton(tr("Details"), tab_btn_container)
+
+        for btn in (self.btn_tab_bookmarks, self.btn_tab_thumbnails, self.btn_tab_search, self.btn_tab_details):
             btn.setCheckable(True)
             btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
             self.tab_group.addButton(btn)
@@ -545,6 +594,7 @@ class PdfPanel(BaseViewerPanel):
         self.btn_tab_bookmarks.clicked.connect(lambda: self.sidebar_stack.setCurrentIndex(0))
         self.btn_tab_thumbnails.clicked.connect(lambda: self.sidebar_stack.setCurrentIndex(1))
         self.btn_tab_search.clicked.connect(lambda: self.sidebar_stack.setCurrentIndex(2))
+        self.btn_tab_details.clicked.connect(lambda: self.sidebar_stack.setCurrentIndex(3))
 
         sidebar_layout.addWidget(tab_btn_container)
 
@@ -556,7 +606,6 @@ class PdfPanel(BaseViewerPanel):
         self.bookmark_view.setHeaderHidden(True)
         self.bookmark_view.setAlternatingRowColors(True)
         self.bookmark_model = QPdfBookmarkModel(self)
-        self.bookmark_model.setDocument(self.doc)
         self.bookmark_view.setModel(self.bookmark_model)
         self.bookmark_view.activated.connect(self._bookmark_activated)
         self.sidebar_stack.addWidget(self.bookmark_view)
@@ -569,8 +618,14 @@ class PdfPanel(BaseViewerPanel):
         # Tab 2: Search Results List
         self.search_results_list = QListWidget(self.sidebar_stack)
         self.search_results_list.setAlternatingRowColors(True)
+        self.search_results_list.setWordWrap(True)
         self.search_results_list.itemClicked.connect(self._on_search_result_clicked)
         self.sidebar_stack.addWidget(self.search_results_list)
+
+        # Tab 3: Attachments, annotations, and form fields
+        self.details_view = PdfDetailsView(self.sidebar_stack)
+        self.details_view.page_requested.connect(self._on_thumbnail_page_selected)
+        self.sidebar_stack.addWidget(self.details_view)
 
         sidebar_layout.addWidget(self.sidebar_stack, stretch=1)
         self.sidebar_widget.hide()
@@ -641,6 +696,16 @@ class PdfPanel(BaseViewerPanel):
         self.filepath = abs_path
         if not QTPDF_AVAILABLE or not self.doc:
             return
+        self._open_timer.stop()
+        self._sidebar_timer.stop()
+        self._prerender_timer.stop()
+        self._dismiss_covers()
+        self._page_cache.set_document(None)
+        self.details_view.set_document("")
+        self._text_picker.clear()
+        self._results_timer.stop()
+        for view in (self.view, self.view_right):
+            forget_layout(view)
 
         try:
             st = os.stat(self.filepath)
@@ -657,12 +722,22 @@ class PdfPanel(BaseViewerPanel):
             self.total_lbl.setText("/ 0")
             return
 
+        if st.st_size > self.DEFER_OPEN_BYTES:
+            self.loading_page.explain(tr("Loading…"), can_retry=False)
+            self.view_stack.setCurrentWidget(self.loading_page)
+            self._open_timer.start(0)
+        else:
+            self._open_document()
+
+    def _open_document(self) -> None:
+        """Parse the document and show its first page."""
+        if self.doc is None:
+            return
         for holder in (
             self.view,
             self.view_right,
             self.search_model,
             self.link_model,
-            self.bookmark_model,
         ):
             if holder is not None and holder.document() is not self.doc:
                 holder.setDocument(self.doc)
@@ -682,22 +757,33 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.setMaximum(total if total > 0 else 1)
         self.total_lbl.setText(f"/ {total}")
 
-        # Update thumbnail list (lazy until visible, off-thread Retina rendering)
-        effective_pw = _SESSION_PASSWORDS.get(self.filepath, "")
-        self.thumbnail_list.setDocument(self.doc, filepath=self.filepath, password=effective_pw)
         self._clear_selection()
         self._rotation_angle = 0
         self.view_stack.setCurrentWidget(self.views_container)
-
-        if self.bookmark_model.rowCount() > 0:
-            self.bookmark_view.expandToDepth(0)
 
         # Reset default zoom before restoring saved per-file reading state
         self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
         self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
 
         # Restore saved reading progress
+        self._page_cache.set_document(self.doc)
         self._restore_reading_state()
+        self._schedule_prerender()
+        self._sidebar_timer.start(0)
+
+    def _populate_sidebar(self) -> None:
+        """Fill the bookmark tree and the thumbnail strip once the first page is up."""
+        if self.doc is None or self.bookmark_model is None:
+            return
+        if self.bookmark_model.document() is not self.doc:
+            self.bookmark_model.setDocument(self.doc)
+        if self.bookmark_model.rowCount() > 0:
+            self.bookmark_view.expandToDepth(0)
+        # Lazy until visible, with off-thread Retina rendering.
+        effective_pw = _SESSION_PASSWORDS.get(self.filepath, "")
+        self.thumbnail_list.setDocument(self.doc, filepath=self.filepath, password=effective_pw)
+        self.thumbnail_list.setCurrentPage(self.nav.currentPage())
+        self.details_view.set_document(self.filepath, self.doc.password())
 
     def _handle_password_prompt(self, initial_error: bool = False) -> None:
         """Prompt user with a reused password dialog and optionally remember for session."""
@@ -732,6 +818,17 @@ class PdfPanel(BaseViewerPanel):
     def cleanup(self) -> None:
         """Save state and release document resources."""
         super().cleanup()
+        if QTPDF_AVAILABLE:
+            self._open_timer.stop()
+            self._sidebar_timer.stop()
+            self._prerender_timer.stop()
+            self._results_timer.stop()
+            self.details_view.set_document("")
+            self._text_picker.clear()
+            for view in (self.view, self.view_right):
+                forget_layout(view)
+            self._dismiss_covers()
+            self._page_cache.set_document(None)
         self._save_reading_state()
         self._clear_selection()
         if hasattr(self, 'thumbnail_list') and self.thumbnail_list:
@@ -774,6 +871,7 @@ class PdfPanel(BaseViewerPanel):
             "zoom_mode": self.view.zoomMode().value if self.view else 0,
             "dual_mode": bool(self.toggle_dual_btn.isChecked()),
             "dual_cover_offset": bool(self._dual_cover_offset),
+            "right_to_left": self._right_to_left,
             "page_mode": bool(self.toggle_page_mode_btn.isChecked()),
             "theme": self._current_theme,
             "sidebar_visible": bool(self.toggle_bookmarks_btn.isChecked()),
@@ -802,6 +900,8 @@ class PdfPanel(BaseViewerPanel):
                 self.btn_tab_thumbnails.setChecked(True)
             elif tab_idx == 2:
                 self.btn_tab_search.setChecked(True)
+            elif tab_idx == 3:
+                self.btn_tab_details.setChecked(True)
             self.sidebar_stack.setCurrentIndex(tab_idx)
         else:
             self.toggle_bookmarks_btn.setChecked(False)
@@ -815,6 +915,8 @@ class PdfPanel(BaseViewerPanel):
         self._dual_cover_offset = bool(state.get("dual_cover_offset", False))
         if hasattr(self, "toggle_cover_offset_btn"):
             self.toggle_cover_offset_btn.setChecked(self._dual_cover_offset)
+
+        self.set_right_to_left(bool(state.get("right_to_left", False)))
 
         if state.get("dual_mode", False) and not self.toggle_dual_btn.isChecked():
             self.toggle_dual_btn.setChecked(True)
@@ -902,6 +1004,8 @@ class PdfPanel(BaseViewerPanel):
 
     def _on_search_text_changed(self, text: str) -> None:
         self._search_current_index = -1
+        self._results_timer.stop()
+        self.search_results_list.clear()
         if self.search_model:
             self.search_model.setSearchString(text.strip())
 
@@ -926,23 +1030,29 @@ class PdfPanel(BaseViewerPanel):
             self.search_results_list.clear()
         else:
             self.search_count_lbl.setText(safe_tr("%d matches", count))
-            self._populate_search_results_list(query, count)
+            # Qt reports every page it has searched; the list does not have to follow each time.
+            if self.search_results_list.count() < self.MAX_LISTED_RESULTS and not self._results_timer.isActive():
+                if self.search_results_list.count() == 0:
+                    self._list_search_results()
+                self._results_timer.start()
+
+    def _list_search_results(self) -> None:
+        query = self.search_input.text().strip()
+        if self.search_model and query:
+            self._populate_search_results_list(query, self.search_model.count())
 
     def _populate_search_results_list(self, query: str, count: int) -> None:
         """Populate sidebar search tab with match snippets."""
         self.search_results_list.clear()
-        # Cap display at 300 results for UI performance
-        max_display = min(count, 300)
-        for i in range(max_display):
-            link: QPdfLink = self.search_model.resultAtIndex(i)
-            if link and link.isValid():
-                page = link.page()
-                ctx_before = link.contextBefore()
-                ctx_after = link.contextAfter()
-                snippet = f"p.{page + 1}: ...{ctx_before} [{query}] {ctx_after}..."
-                item = QListWidgetItem(snippet, self.search_results_list)
-                item.setData(Qt.ItemDataRole.UserRole, i)
-                self.search_results_list.addItem(item)
+        for index in range(min(count, self.MAX_LISTED_RESULTS)):
+            link: QPdfLink = self.search_model.resultAtIndex(index)
+            if not link or not link.isValid():
+                continue
+            before, after = tidy_context(link.contextBefore()), tidy_context(link.contextAfter())
+            snippet = f"p.{link.page() + 1}: …{before[-self.RESULT_CONTEXT:]}[{query}]{after}…"
+            item = QListWidgetItem(snippet, self.search_results_list)
+            item.setToolTip(snippet)
+            item.setData(Qt.ItemDataRole.UserRole, index)
 
     def _on_search_result_clicked(self, item: QListWidgetItem) -> None:
         idx = item.data(Qt.ItemDataRole.UserRole)
@@ -1032,10 +1142,57 @@ class PdfPanel(BaseViewerPanel):
         self.page_spin.setValue(page + 1)
         self.page_spin.blockSignals(False)
         self.thumbnail_list.setCurrentPage(page)
-        self._clear_selection()
+        if not self._drag_active and self.toggle_page_mode_btn.isChecked():
+            self._clear_selection()  # in continuous mode the selected page is still there
         self._sync_pages()
         if self._rotation_angle % 360 != 0:
             self._render_rotated_view()
+        else:
+            self._cover_page_flip(page)
+        self._schedule_prerender()
+
+    # ── Pages rendered ahead ─────────────────────────────────────────
+
+    def _schedule_prerender(self, *_args: object) -> None:
+        if self._is_loaded:
+            self._prerender_timer.start(60)
+
+    def _visible_pages(self, page: int) -> tuple[int, Optional[int]]:
+        """Pages of the left and right view when *page* is current."""
+        if self.toggle_dual_btn.isChecked():
+            return compute_dual_spread(page, self.doc.pageCount(), self._dual_cover_offset)
+        return page, None
+
+    def _cover_page_flip(self, page: int) -> None:
+        """Show the pages rendered ahead while QPdfView renders them again."""
+        for cover, visible in zip(self._covers, self._visible_pages(page), strict=True):
+            if visible is None:
+                cover.dismiss()
+            else:
+                cover.show_page(visible)
+
+    def _dismiss_covers(self) -> None:
+        for cover in self._covers:
+            cover.dismiss()
+
+    def _prerender_neighbors(self) -> None:
+        """Render the next and previous page (or spread) at the current zoom."""
+        if self.doc is None or self._rotation_angle % 360 != 0 or not self.view.isVisible():
+            return
+        total = self.doc.pageCount()
+        current, step = self.nav.currentPage(), self._get_page_step()
+        wanted: list[tuple[int, QSize]] = []
+        for page in (current + step, current - step):
+            if 0 <= page < total:
+                for cover, visible in zip(self._covers, self._visible_pages(page), strict=True):
+                    if visible is not None:
+                        wanted.append((visible, cover.target_size(visible)))
+        self._page_cache.request(wanted)
+
+    def release_caches(self) -> None:
+        if QTPDF_AVAILABLE:
+            self._dismiss_covers()
+            self._page_cache.clear()
 
     # ── Display Modes & Dual View ────────────────────────────────────
 
@@ -1056,6 +1213,28 @@ class PdfPanel(BaseViewerPanel):
         if self._rotation_angle % 360 != 0:
             self._render_rotated_view()
 
+    def set_right_to_left(self, enabled: bool) -> None:
+        """Put the first page of each spread on the right, as in Japanese, Arabic or Hebrew books."""
+        self._right_to_left = bool(enabled)
+        self.toggle_rtl_btn.setChecked(self._right_to_left)
+        self._arrange_spread()
+        self._dismiss_covers()
+
+    @property
+    def reads_right_to_left(self) -> bool:
+        return self._right_to_left and self.toggle_dual_btn.isChecked()
+
+    def _arrange_spread(self) -> None:
+        """Set the sides of the two views; a cover stands alone where it is in the printed book."""
+        mirrored = self.reads_right_to_left
+        turns_pages = self.toggle_page_mode_btn.isChecked() or self._rotation_angle % 360 != 0
+        if self.toggle_dual_btn.isChecked() and self._dual_cover_offset and turns_pages:
+            mirrored ^= self.nav.currentPage() == 0 and self.doc.pageCount() > 1
+        direction = QHBoxLayout.Direction.RightToLeft if mirrored else QHBoxLayout.Direction.LeftToRight
+        for layout in (self.views_layout, self._rotated_layout):
+            if layout.direction() != direction:
+                layout.setDirection(direction)
+
     def _toggle_page_mode(self) -> None:
         if self.toggle_page_mode_btn.isChecked():
             self.view.setPageMode(QPdfView.PageMode.SinglePage)
@@ -1066,6 +1245,8 @@ class PdfPanel(BaseViewerPanel):
         self._sync_pages()
 
     def _sync_pages(self) -> None:
+        if hasattr(self, "toggle_page_mode_btn"):
+            self._arrange_spread()
         if not hasattr(self, 'toggle_dual_btn') or not self.toggle_dual_btn.isChecked():
             if hasattr(self, 'view_right_blank'):
                 self.view_right_blank.hide()
@@ -1094,6 +1275,7 @@ class PdfPanel(BaseViewerPanel):
     def _toggle_dual_mode(self) -> None:
         if self.toggle_dual_btn.isChecked():
             self.toggle_cover_offset_btn.show()
+            self.toggle_rtl_btn.show()
             self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
             self._syncing_scroll = True
 
@@ -1112,6 +1294,8 @@ class PdfPanel(BaseViewerPanel):
             self._syncing_scroll = False
         else:
             self.toggle_cover_offset_btn.hide()
+            self.toggle_rtl_btn.hide()
+            self._arrange_spread()
             self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
             self.view_right.hide()
             self.view_right_blank.hide()
@@ -1337,8 +1521,7 @@ class PdfPanel(BaseViewerPanel):
         self._drag_view = None
         self._drag_page = -1
         self._selected_text = ""
-        self._selected_page = -1
-        self._selected_bounds = []
+        self._selected_bounds = {}
         self._selected_view = None
         for overlay in (
             getattr(self, "selection_overlay_left", None),
@@ -1348,45 +1531,44 @@ class PdfPanel(BaseViewerPanel):
                 overlay.clear_selection()
 
     def _refresh_selection_overlay(self) -> None:
-        if self._selected_view is None or self._selected_page < 0 or not self._selected_bounds:
+        if self._selected_view is None or not self._selected_bounds:
             return
         overlay = self._overlay_for_view(self._selected_view)
         if overlay is None:
             return
         overlay.setGeometry(self._selected_view.viewport().rect())
-        vp_rects = pdf_rects_to_viewport(
-            self._selected_view, self.doc, self._selected_page, self._selected_bounds
-        )
-        overlay.set_selection_rects(vp_rects)
+        visible = QRectF(overlay.rect())
+        overlay.set_selection_rects([
+            rect for page, bounds in self._selected_bounds.items()
+            for rect in rects_on_screen(self._selected_view, self.doc, page, bounds) if rect.intersects(visible)])
 
-    def select_text_range(self, view: QPdfView, page: int, start_pt: QPointF, end_pt: QPointF) -> str:
-        """Select text on *page* between *start_pt* and *end_pt* in PDF points and draw highlight."""
+    def select_text_range(
+        self, view: QPdfView, page: int, start_pt: QPointF, end_pt: QPointF, end_page: Optional[int] = None,
+    ) -> str:
+        """Select the text between two points in PDF units, the second on *end_page* if given, and mark it."""
         if not self.doc or page < 0 or page >= self.doc.pageCount():
             return ""
-        sel = self.doc.getSelection(page, start_pt, end_pt)
-        text = sel.text() if sel and sel.isValid() else ""
-        if text:
-            self._selected_text = text
-            self._selected_page = page
-            self._selected_view = view
-            bounds = list(sel.bounds()) if hasattr(sel, "bounds") else []
-            if not bounds and hasattr(sel, "boundingRectangle"):
-                br = sel.boundingRectangle()
-                if br.isValid():
-                    bounds = [br]
-            self._selected_bounds = bounds
-            other = self.view_right if view is self.view else self.view
-            other_ov = self._overlay_for_view(other)
-            if other_ov is not None:
-                other_ov.clear_selection()
-            self._refresh_selection_overlay()
-        else:
-            self._selected_text = ""
-            self._selected_bounds = []
-            ov = self._overlay_for_view(view)
-            if ov is not None:
-                ov.clear_selection()
-        return text
+        return self._show_selection(
+            view, self._text_picker.between(page, start_pt, page if end_page is None else end_page, end_pt))
+
+    def _show_selection(self, view: QPdfView, selection: "TextSelection") -> str:
+        self._selected_text = selection.text
+        self._selected_bounds = selection.bounds
+        self._selected_view = view
+        for other in (self.view, self.view_right):
+            overlay = self._overlay_for_view(other)
+            if overlay is not None and (other is not view or not selection.text):
+                overlay.clear_selection()
+        self._refresh_selection_overlay()
+        return selection.text
+
+    @staticmethod
+    def _scroll_while_selecting(view: QPdfView, position: QPointF) -> None:
+        """Move on when the pointer leaves the view at the top or bottom during a selection."""
+        beyond = min(0.0, position.y()) + max(0.0, position.y() - view.viewport().height())
+        if beyond:
+            bar = view.verticalScrollBar()
+            bar.setValue(bar.value() + round(max(-60.0, min(60.0, beyond))))
 
     def copy_selection(self) -> bool:
         """Copy the currently selected PDF text to the system clipboard."""
@@ -1517,7 +1699,7 @@ class PdfPanel(BaseViewerPanel):
                     self._refresh_selection_overlay()
             elif etype == QEvent.Type.MouseButtonPress and event.button() == Qt.MouseButton.LeftButton:
                 vp_pos = event.position()
-                page, pdf_pt = viewport_to_pdf_point(target_view, self.doc, vp_pos)
+                page, pdf_pt = page_at(target_view, self.doc, vp_pos)
                 if page >= 0:
                     self._clear_selection()
                     self._drag_active = True
@@ -1526,6 +1708,12 @@ class PdfPanel(BaseViewerPanel):
                     self._drag_page = page
                     self._drag_start_pdf = pdf_pt
                     self._drag_start_vp = vp_pos
+            elif etype == QEvent.Type.MouseButtonDblClick and event.button() == Qt.MouseButton.LeftButton:
+                page, pdf_pt = page_at(target_view, self.doc, event.position())
+                if page >= 0:
+                    self._clear_selection()
+                    self._show_selection(target_view, self._text_picker.word_at(page, pdf_pt))
+                    return True
             elif etype == QEvent.Type.MouseMove:
                 vp_pos = event.position()
                 if self._drag_active and self._drag_view is target_view:
@@ -1534,12 +1722,14 @@ class PdfPanel(BaseViewerPanel):
                     if dx * dx + dy * dy >= 16.0:
                         self._drag_moved = True
                     if self._drag_moved:
-                        page, pdf_pt = viewport_to_pdf_point(target_view, self.doc, vp_pos)
-                        if page == self._drag_page:
-                            self.select_text_range(target_view, page, self._drag_start_pdf, pdf_pt)
+                        page, pdf_pt = page_at(target_view, self.doc, vp_pos)
+                        if page >= 0:
+                            self.select_text_range(
+                                target_view, self._drag_page, self._drag_start_pdf, pdf_pt, end_page=page)
+                            self._scroll_while_selecting(target_view, vp_pos)
                             return True
                 elif self.doc and self.doc.pageCount() > 0:
-                    page, pdf_pt = viewport_to_pdf_point(target_view, self.doc, vp_pos)
+                    page, pdf_pt = page_at(target_view, self.doc, vp_pos)
                     link = find_link_at(self.link_model, page, pdf_pt)
                     target_view.viewport().setCursor(
                         Qt.CursorShape.PointingHandCursor if link is not None else Qt.CursorShape.IBeamCursor
@@ -1626,6 +1816,8 @@ class PdfPanel(BaseViewerPanel):
 
             is_single_page = hasattr(self, 'toggle_page_mode_btn') and self.toggle_page_mode_btn.isChecked()
             is_dual = hasattr(self, 'toggle_dual_btn') and self.toggle_dual_btn.isChecked()
+            if self.reads_right_to_left:
+                key = {Qt.Key.Key_Left: Qt.Key.Key_Right, Qt.Key.Key_Right: Qt.Key.Key_Left}.get(key, key)
 
             if is_single_page:
                 if key in (Qt.Key.Key_PageDown, Qt.Key.Key_Space, Qt.Key.Key_Right):
@@ -1668,6 +1860,19 @@ class PdfPanel(BaseViewerPanel):
 
     # ── i18n Retranslation ───────────────────────────────────────────
 
+    def text_parts(self) -> Iterator[str]:
+        for page in range(self.doc.pageCount() if self.doc else 0):
+            yield self.doc.getAllText(page).text()
+
+    def summary_lines(self) -> list[str]:
+        if not self.doc or self.doc.pageCount() <= 0:
+            return []
+        field = QPdfDocument.MetaDataField
+        facts = [
+            (tr("Title:"), self.doc.metaData(field.Title)), (tr("Author:"), self.doc.metaData(field.Author)),
+            (tr("Subject:"), self.doc.metaData(field.Subject)), (tr("Page Count:"), self.doc.pageCount())]
+        return [f"{label} {value}" for label, value in facts if value]
+
     def retranslate_ui(self) -> None:
         """Re-apply translations to all UI widgets."""
         if hasattr(self, 'toggle_bookmarks_btn'):
@@ -1708,8 +1913,12 @@ class PdfPanel(BaseViewerPanel):
             self.btn_tab_bookmarks.setText(tr("Bookmarks"))
         if hasattr(self, 'btn_tab_thumbnails'):
             self.btn_tab_thumbnails.setText(tr("Thumbnails"))
+        if hasattr(self, 'toggle_rtl_btn'):
+            self.toggle_rtl_btn.setText(tr("Right to Left"))
         if hasattr(self, 'btn_tab_search'):
             self.btn_tab_search.setText(tr("Search"))
+            self.btn_tab_details.setText(tr("Details"))
+            self.details_view.retranslate_ui()
         if hasattr(self, 'prev_btn'):
             self.prev_btn.setToolTip(tr("Previous Page"))
         if hasattr(self, 'next_btn'):

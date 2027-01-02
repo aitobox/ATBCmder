@@ -1,19 +1,9 @@
-"""
-tests/test_epub_panel.py — Unit tests for the EPUB data model layer.
+"""The EPUB book model and reader panels, with the parsed book mocked.
 
-These tests use sys.modules mocking to avoid requiring ebooklib or
-PySide6-WebEngine to be installed in the test environment.
+Parsing real files is covered by ``test_epub_reading_and_bookmarks.py``.
 """
 import sys
 from unittest.mock import MagicMock, patch
-
-# ---------------------------------------------------------------------------
-# Mock optional heavy dependencies BEFORE importing epub_panel
-# ---------------------------------------------------------------------------
-if "ebooklib" not in sys.modules:
-    sys.modules["ebooklib"] = MagicMock()
-if "ebooklib.epub" not in sys.modules:
-    sys.modules["ebooklib.epub"] = MagicMock()
 
 import pytest
 
@@ -22,7 +12,6 @@ from atbcmder.ui.universal_viewer.epub_panel import (
     EpubMeta,
     Chapter,
     TocEntry,
-    EBOOK_AVAILABLE,
     WEBENGINE_AVAILABLE,
     EpubPanel,
     EpubTextBrowser,
@@ -35,11 +24,6 @@ from atbcmder.ui.universal_viewer.epub_panel import (
 # Structural tests (no real EPUB needed)
 # ===========================================================================
 
-
-@pytest.fixture(autouse=True)
-def _force_ebook_available(monkeypatch):
-    import atbcmder.ui.universal_viewer.epub_panel as epub_panel_mod
-    monkeypatch.setattr(epub_panel_mod, "EBOOK_AVAILABLE", True)
 
 class TestDataclassStructure:
     """Verify that all required dataclass fields exist."""
@@ -100,24 +84,16 @@ class TestEpubModelStructure:
         assert model.toc == []
         assert model.book is None
 
-    def test_model_load_raises_without_ebook_available(self, monkeypatch):
-        """When EBOOK_AVAILABLE is False, load() must raise RuntimeError."""
-        import atbcmder.ui.universal_viewer.epub_panel as ep
-        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", False)
-        model = _EpubModel()
-        with pytest.raises(RuntimeError, match="ebooklib"):
-            model.load("some.epub")
-
 
 # ===========================================================================
-# Functional tests (mocked ebooklib)
+# Functional tests (mocked book)
 # ===========================================================================
 
 class TestEpubModelLoad:
-    """Test _EpubModel.load() against a fully mocked ebooklib book."""
+    """Test _EpubModel.load() against a fully mocked book."""
 
     def _make_mock_book(self):
-        """Return a MagicMock that behaves like an ebooklib EpubBook."""
+        """Return a MagicMock that behaves like an EpubBook."""
         book = MagicMock()
         # Metadata
         book.get_metadata.side_effect = lambda dc, key: {
@@ -157,9 +133,8 @@ class TestEpubModelLoad:
 
     def test_load_populates_metadata(self, tmp_path, monkeypatch):
         import atbcmder.ui.universal_viewer.epub_panel as ep
-        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         mock_book = self._make_mock_book()
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
+        monkeypatch.setattr(ep.epub, "read_epub", MagicMock(return_value=mock_book))
         # Create a dummy file so os.path.isfile passes
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
@@ -174,9 +149,8 @@ class TestEpubModelLoad:
 
     def test_load_populates_spine(self, tmp_path, monkeypatch):
         import atbcmder.ui.universal_viewer.epub_panel as ep
-        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         mock_book = self._make_mock_book()
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
+        monkeypatch.setattr(ep.epub, "read_epub", MagicMock(return_value=mock_book))
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
 
@@ -190,9 +164,8 @@ class TestEpubModelLoad:
 
     def test_load_populates_toc(self, tmp_path, monkeypatch):
         import atbcmder.ui.universal_viewer.epub_panel as ep
-        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         mock_book = self._make_mock_book()
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
+        monkeypatch.setattr(ep.epub, "read_epub", MagicMock(return_value=mock_book))
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
 
@@ -207,7 +180,6 @@ class TestEpubModelLoad:
 
     def test_load_missing_file_raises(self, monkeypatch):
         import atbcmder.ui.universal_viewer.epub_panel as ep
-        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         model = _EpubModel()
         with pytest.raises(FileNotFoundError):
             model.load("/nonexistent/path/book.epub")
@@ -215,14 +187,13 @@ class TestEpubModelLoad:
     def test_load_uses_basename_when_no_title(self, tmp_path, monkeypatch):
         """When DC:title metadata is missing, use the file's basename."""
         import atbcmder.ui.universal_viewer.epub_panel as ep
-        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         mock_book = self._make_mock_book()
         # Override get_metadata to return empty for title
         original_side_effect = mock_book.get_metadata.side_effect
         mock_book.get_metadata.side_effect = lambda dc, key: (
             [] if key == "title" else original_side_effect(dc, key)
         )
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
+        monkeypatch.setattr(ep.epub, "read_epub", MagicMock(return_value=mock_book))
         epub_path = str(tmp_path / "mybook.epub")
         (tmp_path / "mybook.epub").write_bytes(b"PK")
 
@@ -233,7 +204,6 @@ class TestEpubModelLoad:
     def test_toc_with_nested_sections(self, tmp_path, monkeypatch):
         """TOC items that are (Section, [children]) tuples are parsed correctly."""
         import atbcmder.ui.universal_viewer.epub_panel as ep
-        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         mock_book = self._make_mock_book()
 
         # Replace toc with a nested structure
@@ -245,7 +215,7 @@ class TestEpubModelLoad:
         child_link.href = "ch1.xhtml"
         mock_book.toc = [(section, [child_link])]
 
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
+        monkeypatch.setattr(ep.epub, "read_epub", MagicMock(return_value=mock_book))
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
 
@@ -260,7 +230,6 @@ class TestEpubModelLoad:
     def test_get_index_with_fragment(self, tmp_path, monkeypatch):
         """Href fragments (#anchor) are stripped when resolving spine index."""
         import atbcmder.ui.universal_viewer.epub_panel as ep
-        monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
         mock_book = self._make_mock_book()
 
         link = MagicMock()
@@ -268,7 +237,7 @@ class TestEpubModelLoad:
         link.href = "ch1.xhtml#section-1-2"
         mock_book.toc = [link]
 
-        monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=mock_book)), raising=False)
+        monkeypatch.setattr(ep.epub, "read_epub", MagicMock(return_value=mock_book))
         epub_path = str(tmp_path / "test.epub")
         (tmp_path / "test.epub").write_bytes(b"PK")
 
@@ -280,7 +249,7 @@ class TestEpubModelLoad:
 
 
 def test_epub_panel_instantiation():
-    assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub"})
+    assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub", ".fb2"})
     # Only test instantiation if mock is successful/returns a QWidget stub, but we can just check class attrs
     assert ".epub" in EpubPanel.SUPPORTED_EXTENSIONS
 
@@ -289,22 +258,19 @@ def test_detect_panel_epub_returns_epub_panel(monkeypatch):
     """_detect_panel('.epub') should always return EpubPanel; EpubPanel handles its own fallback.
 
     This attribute-level test verifies the key routing invariant: EpubPanel.SUPPORTED_EXTENSIONS
-    includes '.epub' and EBOOK_AVAILABLE is a bool — meaning the dialog can safely route .epub
+    includes '.epub' — meaning the dialog can safely route .epub
     files to EpubPanel which handles its own graceful fallback when deps are missing.
     """
     # Simulate missing dependencies
-    monkeypatch.setitem(sys.modules, 'ebooklib', None)
-    monkeypatch.setitem(sys.modules, 'ebooklib.epub', None)
     monkeypatch.setitem(sys.modules, 'PySide6.QtWebEngineWidgets', None)
     monkeypatch.setitem(sys.modules, 'PySide6.QtWebEngineCore', None)
 
     # EpubPanel is already imported at the top of this module; verify class-level invariants.
     assert '.epub' in EpubPanel.SUPPORTED_EXTENSIONS
-    assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({'.epub'})
+    assert EpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub", ".fb2"})
 
-    # Verify that EpubPanel's EBOOK_AVAILABLE and WEBENGINE_AVAILABLE flags exist and are bools.
+    # Verify that EpubPanel's WEBENGINE_AVAILABLE flag exists and is a bool.
     import atbcmder.ui.universal_viewer.epub_panel as ep
-    assert isinstance(ep.EBOOK_AVAILABLE, bool)
     assert isinstance(ep.WEBENGINE_AVAILABLE, bool)
 
     # SUPPORTED_EXTENSIONS is a class attribute — no instance needed to assert routing invariant.
@@ -315,7 +281,6 @@ def test_detect_panel_epub_returns_epub_panel(monkeypatch):
 def test_detect_panel_returns_epub_panel_for_epub_ext(qapp, monkeypatch):
     """_detect_panel('.epub') must always return EpubPanel for .epub files."""
     import atbcmder.ui.universal_viewer.epub_panel as ep
-    monkeypatch.setattr(ep, "EBOOK_AVAILABLE", False)
     monkeypatch.setattr(ep, "WEBENGINE_AVAILABLE", False)
     from atbcmder.ui.universal_viewer.epub_panel import EpubPanel
     # Verify EpubPanel claims .epub regardless of installed deps
@@ -341,7 +306,7 @@ def test_get_epub_panel_class_without_webengine(monkeypatch):
 
 def test_simple_epub_panel_instantiation(qapp):
     from atbcmder.ui.universal_viewer.epub_panel import SimpleEpubPanel
-    assert SimpleEpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub"})
+    assert SimpleEpubPanel.SUPPORTED_EXTENSIONS == frozenset({".epub", ".fb2"})
     panel = SimpleEpubPanel()
     assert isinstance(panel, SimpleEpubPanel)
     assert not panel.is_loaded
@@ -573,8 +538,7 @@ def test_epub_lazy_chapter_load_cross_chapter_search_themes_typography_and_metad
     link2 = MagicMock(title="Chapter 2", href="ch2.xhtml")
     book.toc = [link1, link2]
 
-    monkeypatch.setattr(ep, "EBOOK_AVAILABLE", True)
-    monkeypatch.setattr(ep, "epub", MagicMock(read_epub=MagicMock(return_value=book)), raising=False)
+    monkeypatch.setattr(ep.epub, "read_epub", MagicMock(return_value=book))
     epub_path = tmp_path / "odyssey.epub"
     epub_path.write_bytes(b"PK")
 
@@ -594,8 +558,8 @@ def test_epub_lazy_chapter_load_cross_chapter_search_themes_typography_and_metad
     panel.resize(900, 600)
     panel.load(str(epub_path))
     qtbot.waitUntil(lambda: "Alpha starlight" in panel.text_browser.toPlainText(), timeout=3000)
-    # Chapter 2 is STILL not loaded until navigated or searched
-    assert panel.model.spine[1].is_loaded is False
+    # The next chapter is fetched in the background, so turning to it is immediate.
+    qtbot.waitUntil(lambda: panel.model.spine[1].is_loaded, timeout=3000)
 
     # 3. Full-book cross-chapter search jumps seamlessly across chapters
     panel.search_input.setText("starlight")

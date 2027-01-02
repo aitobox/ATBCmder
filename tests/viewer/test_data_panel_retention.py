@@ -1,4 +1,5 @@
-"""Structured views must not retain a second copy of the parsed object tree."""
+"""The parsed document lives as long as it is shown: the table, filter expressions and copying
+read it. Loading another file and cleaning up must release it."""
 
 import json
 import weakref
@@ -6,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from PySide6.QtCore import Qt
 from pytestqt.qtbot import QtBot
 
 from atbcmder.ui.universal_viewer import data_panel
@@ -17,7 +17,7 @@ class TrackedDict(dict):
 
 
 @pytest.mark.parametrize("next_content", ["", "not valid JSON", '{"new": 42}'])
-def test_parsed_data_released_without_changing_tree_or_reload(
+def test_parsed_data_is_released_by_reload_and_cleanup(
     qtbot: QtBot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, next_content: str
 ) -> None:
     filepath = tmp_path / "data.json"
@@ -30,17 +30,16 @@ def test_parsed_data_released_without_changing_tree_or_reload(
         parsed_refs.append(weakref.ref(parsed))
         return parsed
 
-    monkeypatch.setattr(data_panel.json, "loads", tracked_loads)
+    monkeypatch.setattr(data_panel.fast_json, "loads", tracked_loads)
     panel = data_panel.DataPanel()
     qtbot.addWidget(panel)
     panel.load(str(filepath))
     assert len(parsed_refs) == 1
-    assert parsed_refs[0]() is None
     assert panel.tree.topLevelItemCount() == 2
     nested = panel.tree.topLevelItem(0)
     value = nested.child(0)
     assert (value.text(0), value.text(1)) == ("value", "hello")
-    assert value.data(0, Qt.ItemDataRole.UserRole) == "nested.value"
+    assert panel.get_item_jsonpath(value) == "$.nested.value"
     panel.filter_edit.setText("hello")
     assert not nested.isHidden()
     assert panel.tree.topLevelItem(1).isHidden()
@@ -49,16 +48,17 @@ def test_parsed_data_released_without_changing_tree_or_reload(
 
     filepath.write_text(next_content, encoding="utf-8")
     panel.load(str(filepath))
+    assert parsed_refs[0]() is None
     if next_content.startswith("{"):
         assert panel.tree.topLevelItem(0).text(1) == "42"
         assert panel.error_banner.isHidden()
         assert len(parsed_refs) == 2
-        assert parsed_refs[-1]() is None
     else:
         assert panel.tree.topLevelItemCount() == 0
         assert not panel.error_banner.isHidden()
     panel.cleanup()
     panel.cleanup()
+    assert all(ref() is None for ref in parsed_refs)
     assert panel.tree.topLevelItemCount() == 0
     assert panel._all_items == []
     assert panel.summary_label.text() == ""

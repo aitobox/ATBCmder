@@ -14,6 +14,7 @@ from PySide6.QtGui import QColor, QImage, QPainter, QPdfWriter, QPageSize
 from PySide6.QtWidgets import QApplication, QMainWindow
 from pytestqt.qtbot import QtBot
 from shiboken6 import isValid
+from tests.viewer._loading import wait_loaded
 
 
 def _drain_deletions() -> None:
@@ -63,11 +64,13 @@ def test_media_panel_worker_lifecycle_snapshot_and_no_cycles(
 
     # Audio mode skips converter thread and detaches video sink
     panel.load(str(audio))
+    wait_loaded(panel)
     assert panel.video_container.video_widget._converter is None
     assert panel.player.videoSink() is None
 
     # Video mode starts converter worker and connects sink
     panel.load(str(video))
+    wait_loaded(panel)
     vw = panel.video_container.video_widget
     assert vw._converter is not None
     assert vw._converter.isRunning()
@@ -144,6 +147,7 @@ def test_pdf_panel_cleanup_detaches_and_reload_reattaches(
     panel = PdfPanel()
     qtbot.addWidget(panel)
     panel.load(str(pdf1))
+    wait_loaded(panel)
     assert panel.doc is not None
     assert panel.doc.pageCount() == 1
     assert panel.view.document() is panel.doc
@@ -158,6 +162,7 @@ def test_pdf_panel_cleanup_detaches_and_reload_reattaches(
 
     # Reloading another PDF on the same panel re-attaches views and models cleanly
     panel.load(str(pdf2))
+    wait_loaded(panel)
     assert panel.doc.pageCount() == 1
     assert panel.view.document() is panel.doc
     assert panel.view_right.document() is panel.doc
@@ -196,8 +201,7 @@ def test_epub_panel_cleanup_clears_model_and_reader_state(
     book.get_items.return_value = [item]
     book.toc = [link]
 
-    monkeypatch.setattr(ep_mod, "EBOOK_AVAILABLE", True)
-    monkeypatch.setattr(ep_mod, "epub", SimpleNamespace(read_epub=lambda _p: book), raising=False)
+    monkeypatch.setattr(ep_mod.epub, "read_epub", lambda _p: book)
 
     book_path = tmp_path / "sample.epub"
     book_path.write_bytes(b"PK-EPUB")
@@ -219,6 +223,7 @@ def test_epub_panel_cleanup_clears_model_and_reader_state(
         web_panel = EpubPanel()
         qtbot.addWidget(web_panel)
         web_panel.load(str(book_path))
+        wait_loaded(web_panel)
         assert web_panel.model.book is book
         assert web_panel.profile is not None
         web_panel.cleanup()

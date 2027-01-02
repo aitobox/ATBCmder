@@ -92,13 +92,30 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | Content Type | Extensions / Signatures | Embedded Preview Engine |
 | :--- | :--- | :--- |
 | **Source Code & Text** | `.py`, `.rs`, `.cpp`, `.c`, `.h`, `.js`, `.ts`, `.html`, `.css`, `.json`, `.xml`, `.yaml`, `.md`, plain text heuristics | `TextPanel` with Pygments syntax highlighting and line numbers. |
-| **Raster & Vector Images**| `.png`, `.jpg`, `.jpeg`, `.webp`, `.svg`, `.bmp`, `.gif`, `.ico`, `.tiff` | `ImagePanel` with smooth downsampling and aspect ratio preservation. |
+| **Raster & Vector Images**| `.png`, `.jpg`, `.jpeg`, `.webp`, `.svg`, `.bmp`, `.gif`, `.ico`, `.tiff`, `.avif`, `.heic`, `.psd`, `.psb` | `ImagePanel` with smooth downsampling and aspect ratio preservation. |
 | **PDF Documents** | `.pdf` | `PdfPanel` with native `PySide6.QtPdf` page rendering (Fit to Width). |
 | **Audio & Video Media** | `.mp3`, `.wav`, `.flac`, `.aac`, `.m4a`, `.ogg`, `.mp4`, `.mkv`, `.mov`, `.avi`, `.webm` | `MediaPanel` with muted audio preview and playback controls. |
-| **Tabular Data** | `.csv`, `.tsv`, `.xlsx`, `.xls`, `.ods` | `SpreadsheetPanel` with read-only table grid and column auto-sizing. |
-| **Documents & E-Books** | `.docx`, `.odt`, `.rtf`, `.epub` | `DocumentPanel` / `EpubPanel` rich-text document renderer. |
+| **Tabular Data** | `.csv`, `.tsv`, `.xlsx`, `.xlsm`, `.xlsb`, `.xls`, `.ods` | `SpreadsheetPanel` with read-only table grid and column auto-sizing. |
+| **Documents & E-Books** | `.docx`, `.odt`, `.rtf`, `.epub`, `.fb2` | `DocumentPanel` / `EpubPanel` rich-text document renderer. |
 | **Database Files** | `.sqlite`, `.sqlite3`, `.db` | `SqlitePanel` with schema browser and table data viewer. |
-| **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.7z` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
+| **Certificates** | `.pem`, `.crt`, `.cer`, `.der`, `.csr`, `.p12`, `.pfx` | `CertificatePanel` with validity, names, fingerprints and the issuer chain. |
+| **Patches** | `.diff`, `.patch` | `DiffPanel` with a file list and coloured changes. |
+| **HTTP Archives** | `.har` | `HarPanel` with a request table, waterfall and message details. |
+| **Torrents** | `.torrent` | `TorrentPanel` with metadata, trackers and the file tree. |
+| **Numeric Arrays** | `.npy`, `.npz` | `ArrayPanel` with statistics and a paged value table. |
+| **AI Model Weights** | `.safetensors`, `.gguf` | `ModelHeaderPanel` with parameters, tensors and metadata. |
+| **Python Bytecode & Pickles** | `.pyc`, `.pkl`, `.pickle` | `BytecodePanel` with a static instruction listing. |
+| **Maps & GPS Tracks** | `.geojson`, `.gpx`, `.kml` | `GeoPanel` with an offline drawing, distance and elevation. |
+| **Structured & Binary Data** | `.jsonl`, `.toml`, `.plist`, `.msgpack`, `.cbor`, `.bson` | `DataPanel` with a tree, a table and a filter. |
+| **Calendars & Contacts** | `.ics`, `.vcf` | `CalendarPanel` and `ContactPanel` with a list and a card. |
+| **Subtitles** | `.srt`, `.vtt`, `.ass`, `.ssa` | `SubtitlePanel` with times, speakers and text. |
+| **reStructuredText** | `.rst` | `MarkdownPanel` with outline, zoom and search. |
+| **Programs & Libraries** | ELF, Mach-O, PE (`.exe`, `.dll`) and WebAssembly files, recognized by content | `ExecutablePanel` with architecture, sections, libraries, imports and exports. |
+| **Data Files** | `.parquet`, `.arrow`, `.feather`, `.duckdb`, `.h5`, `.hdf5` | `DatasetPanel` with tables, columns and one page of rows at a time. Needs an optional package. |
+| **3D Models** | `.stl`, `.obj`, `.ply`, `.glb`, `.gltf` | `MeshPanel` with measurements and a wireframe. Needs an optional package. |
+| **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.zst`, `.lz4`, `.7z`, `.rar`, `.deb`, `.rpm` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
+| **Comic Books** | `.cbz`, `.cbr`, `.cb7`, `.cbt` | `ComicPanel` with one or two pages and keyboard paging. |
+| **Email & Mailboxes** | `.eml`, `.emlx`, `.msg`, `.mbox` | `EmailPanel`, and `MailboxPanel` with a message list. |
 
 ### 2.5 Metadata Property Fallback (`QuickViewPropertiesWidget`)
 
@@ -133,6 +150,16 @@ When you highlight a directory or a file format that cannot be rendered as text 
 - **UNIX Permission Matrix**: Displays the 4-digit octal permission mode (e.g. `0755`, `0644`) alongside a read-only 3x3 checkbox matrix for Owner, Group, and Others (`rwx`).
 - **Asynchronous Background Hashes**: For files, an asynchronous background thread (`HashWorker`) computes MD5 and SHA-256 cryptographic hashes without blocking the interface. For directories, it scans and reports the aggregate count of nested files and subfolders.
 
+### 2.6 Files on Servers and in Cloud Storage
+
+Quick View also shows files on FTP, SFTP, WebDAV and SMB servers, in cloud storage, and inside archives.
+
+- The download starts once the cursor rests on a file, and shows its progress with a **Cancel** button. It does not hold up the folder listing or other previews.
+- Files over 16 MB wait for a click on **Download File**. Set `remote_preview_mb` in the `viewer` section of the configuration to change the limit.
+- `F3` asks before it downloads more than 100 MB (`remote_confirm_mb`).
+- If the connection fails, the preview says why and offers **Retry**.
+- The temporary copy is deleted when you move on.
+
 ---
 
 ## 3. Universal Lister (`F3` / `Fn+F3` / `cm_View`)
@@ -156,6 +183,24 @@ The Lister features an integrated quick-action toolbar providing rapid access to
 - **Go to Line (`Ctrl+G` / `Cmd+G`)**: Prompts for a line number to jump directly to target code.
 - **Open in System (`Ctrl+O` / `Cmd+O`)**: Hands the file off to the macOS system default application (e.g. Preview, Safari, or Xcode).
 - **Fullscreen (`F11` / `Alt+Enter`)**: Maximizes the Lister window to fill the display.
+- **Copy**: The Copy button and the **File** menu copy the full path (`Shift+Cmd+C` / `Ctrl+Shift+C`), the name (`Option+Cmd+C` / `Ctrl+Alt+C`), all text (`Shift+Cmd+T` / `Ctrl+Shift+T`) or the file details (`Shift+Cmd+I` / `Ctrl+Shift+I`). The details hold size and dates plus what the panel found out, for example the camera data of a photo or the author of a book. For a remote file, the address is copied, not the path of the temporary copy.
+- **Compare with Opposite Panel (`Shift+Cmd+D` / `Ctrl+Shift+D`)**: Shows the differences between the viewed file and the file under the cursor of the other panel. The tooltip says why when there is nothing to compare with.
+
+### Same Keys in Every Panel
+
+Find, Find Next, zoom, copy, full screen, `N` / `P`, `1` / `2` / `3`, `F4` and `Esc` work the same in all panels. The copy, find and zoom keys also work in Quick View after a click into the preview. See [Keyboard Shortcuts](keyboard_shortcuts.md) for the full list.
+
+| Panel | Find | Zoom | Edit (`F4`) |
+|---|:---:|:---:|:---:|
+| Text and hex, data (JSON, YAML, TOML, XML), Markdown, reStructuredText, notebooks, patches | ✓ | ✓ | ✓ |
+| Documents, spreadsheets, e-mail | ✓ | ✓ | ✓ |
+| PDF, presentations, books (EPUB, Kindle), mailboxes, compiled Python | ✓ | ✓ | |
+| Images | | ✓ | ✓ |
+| Fonts, comics, 3D models | | ✓ | |
+| Maps, HTTP archives, calendars, contacts, subtitles | ✓ | | ✓ |
+| Databases, archives, model files, programs, data files | ✓ | | |
+| Certificates | | | ✓ |
+| Audio and video, arrays, torrents | | | |
 
 ---
 
@@ -182,6 +227,8 @@ When pressing `F3` on Microsoft Word (`.docx`, `.doc`), Rich Text (`.rtf`), or O
 - **Document Page Cards**: Renders structured pages on centered paper cards (`.doc-page`) with crisp typography and margins matching modern word processor layouts.
 - **Formatting Preservation**: Preserves paragraph hierarchies, bold/italic/underline styles, font color variations, unordered and numbered lists, and inline hyperlinks.
 - **Complex Table & Embedded Image Rendering**: Parses complex multi-column table grids with bordered cell spacing and renders embedded inline raster illustrations.
+- **OpenDocument Text**: `.odt` files are read directly on every platform, with headings, lists, tables, pictures, foot notes, alignment, and colors that suit the current theme.
+- **Apple Pages**: `.pages` files show the preview that Pages stores in them, on macOS and Linux. Numbers and Keynote files work the same way.
 - **Page Zoom & Search**: Granular page zoom controls (`Ctrl++` / `Ctrl+-` or zoom spin box) and integrated in-document search bar (`ViewerSearchBar`).
 
 #### 3.1.2 Presentation Slide Decks (`PresentationPanel`)
@@ -189,6 +236,7 @@ For Microsoft PowerPoint presentations (`.pptx`, `.ppt`), ATBCmder launches `Pre
 
 - **Slide Card Reader**: Each slide is extracted and formatted as a distinct, shadowed presentation card (`.slide-card`), letting you review content sequentially.
 - **Slide Selector Strip**: A visual navigation drawer lists all slides with thumbnail indices, allowing you to jump instantly to any slide in a 100-slide deck.
+- **OpenDocument Slides**: `.odp` decks keep lists, tables, and pictures, and text boxes that stand side by side stay side by side.
 - **Slide Search**: Press `Cmd+F` to search slide titles, bullet points, speaker notes, and callout text blocks across the entire deck.
 
 #### 3.1.3 PDF Document Viewer (`PdfPanel`)
@@ -201,6 +249,10 @@ Powered natively by `PySide6.QtPdf` and `QPdfView`, ATBCmder embeds an enterpris
 - **Document Sidebar**:
   - *Outline / Bookmarks Tree*: Click any chapter or section heading in the PDF table of contents (`QPdfBookmarkModel`) to jump directly to that section.
   - *Page Thumbnails Strip*: Visually scan layout and graphic elements via the vertical thumbnail list (`PdfThumbnailList`).
+  - *Search*: Lists every match with its page and the words around it. Click a line to go there.
+  - *Details*: Lists attachments, annotations, and form fields with their values. Click an annotation to go to its page, or select an attachment and press **Extract** to save it. This page needs the optional Python package `pypdf` (`pip install "atbcmder[pdf-search]"`).
+- **Books and Manga**: With **Dual View** on, **Cover Offset** shows the first page alone, as in a printed book. **Right to Left** swaps the two pages and the arrow keys. Both are remembered for each file.
+- **Text Selection**: Drag to select text, also across pages; double-click selects a word. `Cmd+C` / `Ctrl+C` copies.
 - **In-Document Search & Highlighting**: Press `Cmd+F` to search text across the document. Matches are highlighted on-screen with real-time occurrence indexing (`Match 3 of 28`). Jump between occurrences with `Enter` or `Shift+Enter`.
 - **Reading Themes**:
   - *Normal*: Standard document paper rendering.
@@ -218,6 +270,9 @@ Managing technical documentation, manuals, or digital books in EPUB format (`.ep
 - **Table of Contents Sidebar**: Displays nested chapter trees (`QTreeView`), allowing one-click jumping between book chapters and appendices.
 - **Typography & Font Scaling**: Dynamically scale reading text size via the bottom toolbar font slider.
 - **Reading Comfort Themes**: Instant toggling between Light, Dark, and Sepia color palettes.
+- **No Waiting Between Chapters**: The next chapter is prepared in the background while you read.
+- **Bookmarks**: Press `Alt+B` / `⌥B` or use the bookmark button to mark the current place; its menu lists all bookmarks of the book. Bookmarks and the last reading position are remembered for each book.
+- **Built In**: EPUB and FictionBook (`.fb2`) files open without any additional package. Kindle books (`.mobi`, `.azw3`) need an [optional package](#3514-formats-that-need-an-optional-package). Copy-protected (DRM) books cannot be shown.
 
 #### 3.1.5 Markdown Documents (`MarkdownPanel`)
 For README files, technical notes, and developer documentation (`.md`, `.markdown`):
@@ -227,6 +282,11 @@ For README files, technical notes, and developer documentation (`.md`, `.markdow
 
 - **GitHub-Flavored Markdown (GFM)**: Renders headers, blockquotes, horizontal rules, task lists (`- [x]`), and multi-column tables.
 - **Code Block Syntax Styling**: Automatically formats fenced code blocks (```python, ```bash, ```json) with distinct background shading, monospaced typography, and syntax coloring.
+- **Callouts**: Quotes that start with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` appear as colored boxes.
+- **Formulas and Diagrams**: LaTeX math between `$…$` or `$$…$$` appears as readable text with Greek letters, superscripts and symbols. It is an approximation, not full typesetting. Mermaid, PlantUML and Graphviz blocks show their source with a caption.
+- **Local Pictures**: Relative images load in the background. Only pictures inside the surrounding Git project, or else inside the folder of the document, are read; nothing is loaded from the internet.
+- **Following Outline**: The outline marks the heading you are reading.
+- **reStructuredText**: `.rst` files open the same way. Directives that read other files or insert raw HTML are switched off. Markup that only documentation generators understand, such as `toctree`, is shown as text.
 
 ---
 
@@ -240,9 +300,13 @@ Opening large CSV files or multi-sheet Excel workbooks in heavy office suites ca
 ![Excel Spreadsheet and Data Preview](images/xls_viewer.png)  
 *Figure 4.6: High-performance Excel spreadsheet preview in Universal Lister with multi-sheet tabs and frozen coordinates.*
 
-- **Format Support**: Microsoft Excel (`.xlsx`, `.xls`), Comma-Separated Values (`.csv`), and Tab-Separated Values (`.tsv`).
+- **Format Support**: Microsoft Excel (`.xlsx`, `.xlsm`, `.xlsb`, `.xls`), OpenDocument (`.ods`), Comma-Separated Values (`.csv`), and Tab-Separated Values (`.tsv`).
 - **Multi-Sheet Tabs**: Workbooks with multiple sheets feature a bottom tab bar (`QTabBar`), enabling rapid switching between data sheets.
-- **Virtual Table Model (`VirtualSpreadsheetModel`)**: Utilizes lazy incremental row loading via `canFetchMore` and `fetchMore`. You can scroll through CSVs or worksheets with hundreds of thousands of rows smoothly with minimal memory footprint.
+- **CSV and TSV Files of Any Size**: Files over 5 MB stay on disk. The first rows appear at once while an index of the row positions is built in the background, and rows are read as you scroll.
+- **Filters**: **Filter rows…** looks in all cells. **Column Filters** adds conditions for single columns: *contains*, *equals*, *is empty*, and *is not empty*. All of them have to be met. **Reset All** shows every row in file order again.
+- **Sorting**: Sort with the buttons, or right-click a column header. The same order a second time restores the file order. The first row always stays on top, and row numbers still tell a row's place in the file. CSV files with more than 3 million rows cannot be sorted.
+- **Selection Statistics**: The status bar shows count, non-empty cells, sum, average, minimum, and maximum of the selected cells, also for whole columns of a large file.
+- **Export**: Save the rows on show as CSV, JSON, or Markdown. A large file is written in the background; closing the file or **Cancel** stops the export and removes the unfinished file.
 - **Frozen Column & Row Headers**: Standard spreadsheet coordinates (`A, B, C...` and `1, 2, 3...`) remain pinned during scrolling for clear orientation.
 - **Clipboard TSV Export**: Select any cell range and press **`Cmd+C`** (`⌘C`) to copy data formatted as clean Tab-Separated Values ready for pasting into code, Slack, or terminal pipes.
 - **Fast Search**: Press `Cmd+F` to search cell contents across all columns with real-time cell focus.
@@ -253,13 +317,13 @@ Inspect SQLite databases (`.sqlite`, `.sqlite3`, `.db`) directly without externa
 ![SQLite Database Viewer](images/sqlite_database_viewer.png)  
 *Figure 4.7: SQLite database inspector browsing table schema, row records, and indices.*
 
-- **Object Tree & Overview**: The left sidebar lists tables, views, indexes, and triggers with row counts; expand a table to see its columns and keys. **Database Overview** shows file facts, ranks tables by row count, and runs an integrity check on demand.
+- **Object Tree & Overview**: The left sidebar lists tables, views, indexes, and triggers with row counts; expand a table to see its columns and keys. **Database Overview** shows file facts, ranks tables by row count, and runs an integrity check on demand. Large tables first show an estimate such as `~2,500,000`, which the exact number replaces once they are counted.
 - **Filtering & Sorting**: Combine visual conditions, or switch to **WHERE** and type a SQL expression. Click a header to sort, and `Shift`-click further headers to sort by several columns. **Columns** hides the ones you do not need.
 - **Search**: `Cmd+F` / `Ctrl+F` finds rows in the current table. `Cmd+Shift+F` / `Ctrl+Shift+F` searches every table; double-click a match to open its row.
 - **Foreign Keys**: `Cmd`-click or `Ctrl`-click a linked value to open the referenced row, then use the back button to return.
 - **Inspector**: **Details** opens a side panel with the current row as a form, the cell as text, JSON, image, or hex, and statistics for its column.
 - **SQL Console**: Strictly read-only, with completion, formatting, `EXPLAIN QUERY PLAN`, history, and pinned favorites. Press `Cmd+Return` / `Ctrl+Return` to run.
-- **Export Data**: Save the filtered table, the selected rows, or query results as CSV, JSON, SQL, or Markdown, or copy cells as tab-separated text.
+- **Export Data**: Save the filtered table, the selected rows, or query results as CSV, JSON, SQL, or Markdown, or copy cells as tab-separated text. Tables are written in the background, and **Cancel** removes the unfinished file.
 
 **Editing cells.** Databases open read-only. In the F3 viewer (not in Quick View), click **Read-Only** to unlock editing for tables whose rows can be identified. Changes stay pending, and can be previewed as SQL or undone, until you choose **Save Changes**. They are then written in a single transaction; if another program changed one of those cells meanwhile, nothing is written. Primary keys and generated columns stay locked, and rows cannot be added or deleted.
 
@@ -267,6 +331,9 @@ Inspect SQLite databases (`.sqlite`, `.sqlite3`, `.db`) directly without externa
 Review data science experiments, machine learning runs, and Python analysis notebooks (`.ipynb`):
 
 - **Zero-Server Native Rendering**: Parses JSON notebook structures completely offline without requiring an active Jupyter or JupyterLab server daemon.
+- **Folding**: Click the arrow above a cell to fold it to one line. Outputs of more than 40 lines are cut after 20 lines, with a link to show the rest. The context menu folds or unfolds everything, and a search unfolds all text first.
+- **Python Scripts with Cells**: A `.py` file divided by `# %%` comments (VS Code, Spyder, PyCharm, Jupytext) opens as a notebook. Press `1` for the plain source text.
+- **Interactive Outputs**: Plotly, Bokeh, Vega and ipywidgets need a running browser. The viewer shows their saved picture, or their text with a note.
 - **Card-Based Cell Layout**:
   - *Markdown Cells*: Rendered into clean typography with headings, bold text, and lists.
   - *Code Cells*: Formatted with syntax-highlighted Python code, line numbers, and cell execution badges (e.g. `[1]`, `[14]`).
@@ -282,12 +349,43 @@ The primary text inspection engine is optimized for high-speed browsing and huge
 - **Pygments Syntax Highlighting**: Over 150 programming and configuration languages supported with dynamic Light/Dark mode adaptation.
 - **Dynamic Encoding Switcher**: Statistical charset detection (`chardet`) with status bar manual switching between UTF-8, GB18030, Big5, Shift-JIS, Windows-1252, and ISO-8859-1.
 - **Live Tail Mode (`F5`)**: Engage `FileTailWatcher` to stream appending log lines in real time, matching UNIX `tail -f`. Press `F5` again to pause.
+- **Log Filters**: Logs are recognised by their content: time stamps with a severity, syslog lines, or one JSON object per line. Lines are coloured by severity, and the buttons above the text show how many errors, warnings, info and debug lines there are. Click a button to hide or show its lines. A stack trace stays with the message above it.
+- **White Space, Bookmarks and Sections**: These are in the context menu of the text, and on keys:
+
+| Keys | Action |
+|---|---|
+| `Alt+I` / `⌥I` | Show or hide marks for spaces, tabs and line ends |
+| `Alt+B` / `⌥B` | Toggle a bookmark on the current line |
+| `Alt+N`, `Alt+P` / `⌥N`, `⌥P` | Go to the next or previous bookmark |
+| `Alt+J`, `Alt+K` / `⌥J`, `⌥K` | Go to the next or previous heading or definition; in logs, the next or previous problem |
 
 #### 3.2.5 Raw Hex Byte Inspection (`2` / Hex Mode)
 When inspecting binaries, firmware dumps, compiled libraries, or corrupted files:
 
-- **16-Byte Hex Grid**: Displays 8-digit hex offset addresses, 16 hexadecimal bytes split into two 8-byte visual columns, and printable ASCII text on the right (`.` for control bytes).
+- **Files of Any Size**: Only the rows on screen are read from the file, so a disk image of many gigabytes opens at once and uses at most 4 MB of memory for its content.
+- **Search**: `⌘F` / `Ctrl+F` searches the whole file for text, or for bytes written as `4D 5A` or `0x4D5A`.
+- **Selection**: Drag, or hold `Shift` with the arrow keys. `⌘C` / `Ctrl+C` copies the bytes as hex; the context menu also copies them as text.
+- **16-Byte Hex Grid**: Displays 8, 12 or 16-digit hex offset addresses, depending on the file size, 16 hexadecimal bytes split into two 8-byte visual columns, and printable ASCII text on the right (`.` for control bytes).
 - **Auto-Hex Detection**: If null bytes (`\x00`) are detected within the first 1 KB of a file, ATBCmder automatically switches to Hex mode to prevent terminal garble.
+
+#### 3.2.6 Structured Data (`DataPanel`)
+JSON, JSONL/NDJSON, YAML, TOML, XML and property lists open as a tree of keys and values.
+
+- **Binary Data**: MessagePack (`.msgpack`), CBOR (`.cbor`) and BSON (`.bson`) files open in the same views. Several documents in one file become a list. Bytes are shown as hexadecimal digits with their number, dates in ISO format. These files are read-only.
+- **Table**: When the file or the selected node is a list of objects, **Table** shows it with one column per key. Click a column header to sort up, down, or not at all. Double-click a row to see that record as a tree.
+- **Large JSONL Files**: Files over 5 MB open directly as a table. Records are read from the file as you scroll, so there is no size limit.
+- **Filter**: Type words to find them in keys and values, or an expression in the style of JSONPath or jq. A mistake in an expression is reported with its position.
+
+| Expression | Result |
+|---|---|
+| `$.items[*].name` | The name of each item |
+| `$..price` | Every price, at any depth |
+| `$.items[?(@.price < 10)]` | Items that cost less than 10 |
+| `.level == "error" and .ms > 500` | Records of a list or JSONL file for which this is true |
+| `.items[] \| select(.name =~ "^a") \| .price` | Prices of the items whose name starts with "a" |
+
+- **Syntax Errors**: If a file cannot be parsed, the message names the line and column, and **Go to Line** marks the place in the source.
+- **Source and Copying**: **Raw Source** shows the formatted file, and **Minify** removes its white space (up to 500,000 characters). The context menu copies a node's value, path, or whole subtree as JSON or YAML.
 
 ---
 
@@ -296,12 +394,18 @@ When inspecting binaries, firmware dumps, compiled libraries, or corrupted files
 ATBCmder includes hardware-accelerated media players, graphics viewers, and typography inspectors built directly into the core.
 
 #### 3.3.1 Image Viewer (`ImagePanel`)
-Press `F3` on any supported image format (`.png`, `.jpg`, `.webp`, `.svg`, `.gif`, `.bmp`, `.ico`, `.tiff`):
+Press `F3` on any supported image format (`.png`, `.jpg`, `.webp`, `.svg`, `.gif`, `.bmp`, `.ico`, `.tiff`, `.avif`, `.heic`, `.psd`, `.psb`):
 
 ![Image Viewer](images/image_viewer_window.png)  
 *Figure 4.9: Integrated Image Viewer with interactive canvas zoom, rotation, and EXIF metadata extraction.*
 
-- **Interactive Canvas**: Smooth mouse wheel zooming anchored to cursor position (`SmoothPixmapTransform`), 1:1 pixel inspection, Fit to Window, and hand drag panning.
+- **Interactive Canvas**: Smooth mouse wheel zooming anchored to cursor position (`SmoothPixmapTransform`), 1:1 pixel inspection, Fit to Window, and hand drag panning. From 800 % on, a grid separates the pixels.
+- **RAW Photos**: Files such as `.cr2`, `.nef`, `.arw`, `.dng`, `.raf`, `.orf`, and `.rw2` show the camera's own preview at once. Press **RAW** to develop the sensor data instead, where the system can do it or the optional Python package `rawpy` is installed.
+- **HEIC on Linux**: needs the optional Python package `pillow-heif`. The viewer names the package if it is missing. macOS needs no extra package.
+- **Photoshop Files**: `.psd` and `.psb` files show the flattened picture stored in them. Press **Layers** for the layer tree with visibility, opacity, blend mode and size.
+- **True Colors**: Embedded ICC profiles such as Adobe RGB, Display P3, and CMYK are converted for the screen.
+- **Compare**: Shows another picture of the folder beside the current one, or both under a slider (**Split**). Zooming and panning move both. Press `Esc` to leave.
+- **Print**: `Cmd+P` / `Ctrl+P` prints the picture, fitted to the page.
 - **EXIF Telemetry Inspector**: Clicking **EXIF Info** extracts camera metadata: make, model, lens focal length, exposure time, aperture, ISO, and GPS coordinates.
 - **Checkerboard Transparency Scene (`CheckerboardScene`)**: Transparent alpha channels in PNG, WebP, and SVG images are rendered over an industry-standard gray-and-white checkerboard grid.
 
@@ -330,6 +434,11 @@ For video files (`.mp4`, `.mkv`, `.mov`, `.avi`, `.webm`):
 - **Zero-Overhead Decoding**: Powered by `QtMultimedia` utilizing macOS VideoToolbox and Apple Silicon GPU acceleration.
 - **Auto-Fading OSD Controls**: Floating timeline scrubber, volume slider, and playback controls fade out during playback.
 - **Subtitle & Track Switching**: Switch between embedded audio streams and external subtitle files (`.srt`, `.vtt`).
+- **Chapters**: The chapters of MP4, MOV, M4A, MKV, and WebM files are marked on the timeline. The chapter button lists them with their times; click one to jump there.
+- **Timeline Preview**: Point at the timeline of a video to see a small picture of that moment.
+- **Lyrics**: If an `.lrc` file with the same name lies beside a song, or the song contains lyrics, they appear next to the cover. The current line is highlighted; click a line to jump to it.
+- **Waveform**: Songs show their loudness over time. Click or drag in it to seek. It is calculated after the music has started.
+- **Codec Line**: In a wide window, the controls show the codecs, the bit rate, and the active tracks. `HW` means that the graphics hardware decodes the video, `SW` that the processor does. Press `I` for all details.
 - **Fullscreen Mode**: Press **`F11`** or double-click to enter fullscreen; press `Esc` to return.
 
 #### 3.3.4 Font Typography Inspector (`FontPanel`)
@@ -337,6 +446,10 @@ Preview system and design fonts (`.ttf`, `.otf`, `.woff`, `.woff2`, `.ttc`):
 
 - **Waterfall Size Previews**: Renders preview text across standard design point sizes: 12, 16, 20, 24, 32, 48, and 64 pt.
 - **Custom Test String**: Enter custom strings to test specific character kerning and punctuation.
+- **Sample Texts**: Choose ready-made texts in 17 languages, or letter pairs that reveal the kerning. Languages that the font has no letters for are disabled.
+- **Glyph Grid**: Filter by character, code point or name, or jump straight to a Unicode block.
+- **Compare**: The Compare tab shows the same text in this font and in an installed font or a second font file, with their proportions. Two versions of the same font can be compared too.
+- **WOFF2**: macOS unpacks `.woff2` fonts itself. Elsewhere the packages `fonttools` and `brotli` are needed (`pip install fonttools brotli`).
 - **Bilingual Pangrams**: Default preview displays complete bilingual pangrams: *"The quick brown fox jumps over the lazy dog 1234567890 敏捷的棕狐跃过懒狗"*.
 
 ---
@@ -344,17 +457,124 @@ Preview system and design fonts (`.ttf`, `.otf`, `.woff`, `.woff2`, `.ttc`):
 ### 3.4 Domain 4: System Archives & Communications
 
 #### 3.4.1 In-Lister Archive Inspector (`ArchivePanel`)
-While pressing `Enter` opens archives directly in the file panel via Archive VFS, pressing **`F3`** on an archive (`.zip`, `.tar`, `.7z`, `.tar.gz`, `.tar.bz2`, `.tar.xz`) opens the **Archive Inspector**:
+While pressing `Enter` opens archives directly in the file panel via Archive VFS, pressing **`F3`** on an archive (`.zip`, `.tar`, `.7z`, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`, `.tar.lz4`) opens the **Archive Inspector**:
 
 - Inspect internal directory hierarchies, member counts, uncompressed byte sizes, compressed byte sizes, and compression ratios in a fast, read-only tree view.
+- **What Is Inside**: A bar shows which kinds of files take up the space. The buttons below it, and the minimum size next to them, filter the list.
+- **Archives Inside Archives**: Double-click a `.tar.gz`, `.whl` or other archive in the list to open it in the same window. The row at the top leads back. At most 5 levels and 512 MB in total are unpacked, to a temporary folder that is removed afterwards.
 
 #### 3.4.2 Email Archive Viewer (`EmailPanel`)
-For saved email communications and message archives (`.eml`, `.msg`):
+For saved email communications and message archives (`.eml`, Apple Mail `.emlx`, Outlook `.msg`):
 
 - **RFC 2047 MIME Header Decoding**: Accurately decodes international sender names, dates, CC recipients, and email subjects.
 - **Visual Header Card**: Formats email headers into a clean metadata card.
 - **Rich Body Toggle**: Switch between formatted HTML email bodies and raw plain text.
+- **Sender Checks**: Badges show the results of `SPF`, `DKIM` and `DMARC` that the receiving mail server wrote into the message. Only the topmost entry counts, because a sender can forge those below it. A message file can still be edited afterwards, so the badges are a hint and not proof.
+- **Real Link Destinations**: Hovering over a link names the site it really leads to, and warns when the link text shows another address.
+- **Export to PDF**: Saves the message with its header as a PDF file.
 - **Attachment Extraction**: Lists all embedded attachments with file sizes and provides a **"Save Attachment As..."** button to extract files directly to disk.
+
+#### 3.4.3 Mailboxes (`MailboxPanel`)
+
+- Lists sender, subject and date of every message in an `.mbox` file; the list can be sorted and filtered. Only the selected message is read, so large mailboxes stay light on memory.
+
+#### 3.4.4 Linux Packages
+
+- `.deb` and `.rpm` files open in the archive inspector with the files they install. A card above shows version, architecture, maintainer, requirements and description.
+
+#### 3.4.5 Comic Books (`ComicPanel`)
+
+- `Left` and `Right` turn the page, `Space` and `Page Down` scroll first, `Home` and `End` jump to the ends. **Fit Width** and **Dual View** change the layout. Pages are read from the archive one at a time, and right-to-left books are recognised from `ComicInfo.xml`.
+
+### 3.5 Domain 5: Security, Network & Development Files
+
+All of these viewers only read: nothing is downloaded, unpacked or executed. Press `1`, `2` or `3` to switch between the preview, plain text and hex.
+
+#### 3.5.1 Certificates (`CertificatePanel`)
+
+- Shows subject, issuer, validity, alternative names, key, signature algorithm, serial number, and SHA-256 and SHA-1 fingerprints. Badges mark certificates that have expired or expire within 30 days.
+- A PEM bundle is arranged as a chain, each certificate below its issuer.
+- Encrypted `.p12` and `.pfx` containers ask for their password after you click **Unlock…**. The password is not stored, and private keys are never shown.
+
+#### 3.5.2 Patches (`DiffPanel`)
+
+- Lists every changed file with its added and removed lines; click one to jump to it. `]` and `[` move to the next and previous change.
+- Recognizes renames, copies, binary files and merge diffs. Press `F4` to edit the patch.
+
+#### 3.5.3 HTTP Archives (`HarPanel`)
+
+- Requests can be sorted and filtered, and a waterfall shows when each one ran. Select a request for its headers, cookies, query, timings and bodies. JSON bodies are formatted.
+
+#### 3.5.4 Torrents (`TorrentPanel`)
+
+- Shows the InfoHash, size, pieces, trackers and the folders and files of the content.
+
+#### 3.5.5 Numeric Arrays (`ArrayPanel`)
+
+- Shows shape, type and statistics, and any two-dimensional slice of the values. Arrays are mapped from disk, so size hardly matters. Statistics of arrays with more than a million values come from an evenly spread sample.
+- Arrays with pickled Python objects are refused, because loading them could run code.
+
+#### 3.5.6 AI Model Weights (`ModelHeaderPanel`)
+
+- Reads only the header of `.safetensors` and `.gguf` files: architecture, parameter count, data types, every tensor, and the metadata.
+
+#### 3.5.7 Python Bytecode and Pickles (`BytecodePanel`)
+
+- Lists instructions without importing, unpickling or running anything. For pickles it also names the functions and classes that loading would import.
+- `.pyc` files of other Python versions show their header only.
+
+#### 3.5.8 Maps and GPS Tracks (`GeoPanel`)
+
+- Draws tracks, routes, areas and waypoints from the file alone, without map tiles or network access. Shows distance, elevation range and gain, and the coordinates of the selected feature.
+
+#### 3.5.9 Calendars and Contacts (`CalendarPanel`, `ContactPanel`)
+
+- `.ics` files list their events and tasks in order of time. The card below shows start and end in your own time zone, the original zone when it differs, how the event repeats, place, organizer, attendees and description.
+- `.vcf` files list their contacts. The card shows the photo stored in the file, phone numbers, e-mail and postal addresses, organization, birthday and notes. Photos that are only linked are not loaded from the internet.
+
+#### 3.5.10 Subtitles (`SubtitlePanel`)
+
+- `.srt`, `.vtt`, `.ass` and `.ssa` files appear as a table with start, end, duration, speaker or style, and text. Type in the filter to find a line. **Show Formatting Tags** shows the text with its formatting codes.
+
+#### 3.5.11 Programs and Libraries (`ExecutablePanel`)
+
+- `F3` on a Linux, macOS or Windows program, a library (`.so`, `.dylib`, `.dll`) or a WebAssembly module shows its format, architecture, entry point and protections such as PIE, NX or ASLR. The type is recognized by content, so files without an extension work too.
+- The other tabs list sections, needed libraries, imports and exports. Type in the filter to find a symbol. macOS files for several processors have a list to choose the architecture.
+- Signer, identifier, entitlements and version details are shown where the file has them. The signature itself is **not verified**.
+- The file is only read, never started. Press `2` for the raw bytes. `Enter` works as before.
+
+#### 3.5.12 Data Files (`DatasetPanel`)
+
+- Parquet, Arrow, Feather, DuckDB and HDF5 files open read-only. Only the rows of the current page are read, so files of many gigabytes open at once.
+- **Columns** lists types, and for Parquet also compression, sizes, empty values, minimum and maximum. **Overview** has the number of rows and what the file says about itself.
+- HDF5 files list all arrays with their path. Links to other files are not followed.
+
+#### 3.5.13 3D Models (`MeshPanel`)
+
+- `.stl`, `.obj`, `.ply`, `.glb` and `.gltf` files show a wireframe with the number of vertices and faces, size, surface area, volume, materials and nodes.
+- Drag to turn the model, `Shift`+drag to move it, use the wheel to zoom, or press the arrow keys. **Front**, **Side**, **Top** and **3D** choose a view.
+- Models with very many edges are drawn simplified; the numbers are exact.
+
+#### 3.5.14 Formats that Need an Optional Package
+
+These packages are not part of the application. If one is missing, the viewer names it; press `2` for the raw bytes. They can be added to an installation from source:
+
+| Files | Extra | Packages |
+|---|---|---|
+| `.parquet`, `.arrow`, `.feather`, `.duckdb`, `.h5`, `.hdf5` | `viewer-data` | `pyarrow`, `duckdb`, `h5py` |
+| `.iso` | `viewer-iso` | `pycdlib` |
+| `.stl`, `.obj`, `.ply`, `.glb`, `.gltf` | `viewer-3d` | `trimesh` |
+| `.mobi`, `.azw3` | `viewer-mobi` | `mobi` |
+| `.heic` on Linux | `heif` | `pillow-heif` |
+| RAW photos on Linux | `raw` | `rawpy` |
+
+```bash
+pip install -e ".[viewer-data,viewer-iso,viewer-3d]"
+```
+
+- `F3` lists the files of a disc image (`.iso`) like an archive. `Enter` opens the image with the system, as before.
+- Kindle books with copy protection cannot be shown.
+- DjVu files (`.djvu`) are not supported. Their usual decoder is licensed under the GPL, so support would have to be an optional package as well.
 
 ---
 

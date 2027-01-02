@@ -11,8 +11,11 @@ maps a :class:`PanelId` to the concrete panel class.
 from __future__ import annotations
 
 import codecs
+import functools
+import importlib.util
 import mimetypes
 import os
+import re
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -35,8 +38,24 @@ class PanelId(str, Enum):
     SQLITE = "sqlite"
     ARCHIVE = "archive"
     EMAIL = "email"
+    MAILBOX = "mailbox"
+    COMIC = "comic"
     FONT = "font"
     NOTEBOOK = "notebook"
+    CERTIFICATE = "certificate"
+    DIFF = "diff"
+    HAR = "har"
+    CALENDAR = "calendar"
+    CONTACT = "contact"
+    SUBTITLE = "subtitle"
+    DATASET = "dataset"
+    MESH = "mesh"
+    EXECUTABLE = "executable"
+    TORRENT = "torrent"
+    ARRAY = "array"
+    MODEL_HEADER = "model_header"
+    BYTECODE = "bytecode"
+    GEO = "geo"
 
 
 class EditorKind(str, Enum):
@@ -68,6 +87,8 @@ class ContentSniff:
 
     kind: ContentKind
     encoding: Optional[str] = None
+    #: The text is divided by ``# %%`` comments, like a notebook.
+    has_cells: bool = False
 
     @property
     def is_text(self) -> bool:
@@ -78,8 +99,8 @@ class ContentSniff:
 class ViewerResolution:
     """Outcome of :func:`resolve_viewer_panel`.
 
-    ``viewable`` is False when the built-in viewer could only show raw hex
-    (installers, unknown binaries); callers such as Enter then prefer the
+    ``viewable`` is False for programs and disc images, and when the built-in viewer could only show
+    raw hex (installers, unknown binaries); callers such as Enter then prefer the
     system default application.
     """
 
@@ -103,7 +124,7 @@ VIDEO_EXTENSIONS: frozenset[str] = frozenset({
 })
 IMAGE_EXTENSIONS: frozenset[str] = frozenset({
     ".jpg", ".jpeg", ".jfif", ".png", ".gif", ".bmp", ".webp", ".tiff", ".tif",
-    ".svg", ".svgz", ".ico", ".icns", ".heic", ".heif", ".psd",
+    ".svg", ".svgz", ".ico", ".icns", ".heic", ".heif", ".avif", ".psd", ".psb",
     ".cr2", ".nef", ".arw", ".dng", ".raf", ".orf", ".rw2",
 })
 # Raster formats the F4 image editor can open and write back.
@@ -120,41 +141,69 @@ OFFICE_EDITABLE_EXTENSIONS: frozenset[str] = frozenset({
 # Matches ArchiveInspectorPanel; other archive types fall back to the system app.
 ARCHIVE_EXTENSIONS: frozenset[str] = frozenset({
     ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".lzma", ".7z", ".rar",
-    ".whl", ".jar", ".apk",
+    ".whl", ".jar", ".apk", ".deb", ".rpm", ".zst", ".tzst", ".lz4", ".tlz4",
 })
+
+# PEM (text) or DER (binary) under the same names: the content decides whether F4 can edit them.
+CERTIFICATE_EXTENSIONS: frozenset[str] = frozenset({".pem", ".crt", ".cer", ".der", ".csr", ".p12", ".pfx"})
 
 _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.IMAGE: IMAGE_EXTENSIONS,
     PanelId.MEDIA: AUDIO_EXTENSIONS | VIDEO_EXTENSIONS,
     PanelId.PDF: frozenset({".pdf"}),
-    PanelId.EPUB: frozenset({".epub"}),
+    PanelId.EPUB: frozenset({".epub", ".fb2"}),
     PanelId.DOCUMENT: frozenset({
         ".docx", ".docm", ".dotx", ".dotm", ".doc", ".rtf", ".odt", ".pages",
     }),
     PanelId.SPREADSHEET: frozenset({
-        ".csv", ".tsv", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xls", ".xlt", ".ods", ".numbers",
+        ".csv", ".tsv", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xlsb", ".xls", ".xlt", ".ods", ".numbers",
     }),
     PanelId.PRESENTATION: frozenset({
         ".pptx", ".pptm", ".ppsx", ".ppsm", ".potx", ".potm", ".ppt", ".odp", ".key",
     }),
-    PanelId.MARKDOWN: frozenset({".md", ".markdown"}),
-    PanelId.DATA: frozenset({".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist"}),
+    PanelId.MARKDOWN: frozenset({".md", ".markdown", ".rst"}),
+    PanelId.DATA: frozenset({".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist",
+                             ".msgpack", ".mpk", ".cbor", ".bson"}),
     PanelId.SQLITE: frozenset({".sqlite", ".sqlite3", ".db"}),
     PanelId.ARCHIVE: ARCHIVE_EXTENSIONS,
-    PanelId.EMAIL: frozenset({".eml"}),
+    PanelId.EMAIL: frozenset({".eml", ".emlx", ".msg"}),
+    PanelId.MAILBOX: frozenset({".mbox"}),
+    PanelId.COMIC: frozenset({".cbz", ".cbr", ".cb7", ".cbt"}),
     PanelId.FONT: frozenset({".ttf", ".otf", ".woff", ".woff2", ".ttc"}),
     PanelId.NOTEBOOK: frozenset({".ipynb"}),
+    PanelId.CERTIFICATE: CERTIFICATE_EXTENSIONS,
+    PanelId.DIFF: frozenset({".diff", ".patch"}),
+    PanelId.HAR: frozenset({".har"}),
+    PanelId.CALENDAR: frozenset({".ics", ".ical"}),
+    PanelId.CONTACT: frozenset({".vcf", ".vcard"}),
+    PanelId.SUBTITLE: frozenset({".srt", ".vtt", ".ass", ".ssa"}),
+    PanelId.TORRENT: frozenset({".torrent"}),
+    PanelId.ARRAY: frozenset({".npy", ".npz"}),
+    PanelId.MODEL_HEADER: frozenset({".safetensors", ".gguf"}),
+    PanelId.BYTECODE: frozenset({".pyc", ".pkl", ".pickle"}),
+    PanelId.GEO: frozenset({".geojson", ".gpx", ".kml"}),
 }
 
 EXTENSION_TO_PANEL: dict[str, PanelId] = {
     ext: panel for panel, exts in _PANEL_EXTENSIONS.items() for ext in exts
 }
 
+#: Formats that need an optional package: the panel, and the module that reads them.
+OPTIONAL_FORMATS: dict[str, tuple[PanelId, str]] = {
+    **dict.fromkeys((".parquet", ".arrow", ".feather"), (PanelId.DATASET, "pyarrow")),
+    **dict.fromkeys((".h5", ".hdf5"), (PanelId.DATASET, "h5py")),
+    ".duckdb": (PanelId.DATASET, "duckdb"),
+    ".iso": (PanelId.ARCHIVE, "pycdlib"),
+    **dict.fromkeys((".stl", ".obj", ".ply", ".glb", ".gltf"), (PanelId.MESH, "trimesh")),
+    **dict.fromkeys((".mobi", ".azw3"), (PanelId.EPUB, "mobi")),
+}
+
 # Text, source code, markup and configuration files (viewed in TextPanel, edited in F4).
 TEXT_EXTENSIONS: frozenset[str] = frozenset({
     # Plain text & docs
     ".txt", ".text", ".log", ".out", ".err", ".trace", ".syslog",
-    ".md", ".markdown", ".mdown", ".mkd", ".rst", ".adoc", ".asciidoc",
+    ".md", ".markdown", ".mdown", ".mkd", ".rst", ".fb2", ".adoc", ".asciidoc",
+    ".ics", ".ical", ".vcf", ".vcard", ".srt", ".vtt", ".ass", ".ssa",
     ".tex", ".latex", ".bib", ".org", ".csv", ".tsv", ".diff", ".patch",
     # Programming languages
     ".py", ".pyw", ".pyi", ".pyx",
@@ -171,8 +220,8 @@ TEXT_EXTENSIONS: frozenset[str] = frozenset({
     # Shell & scripts
     ".sh", ".bash", ".zsh", ".fish", ".ps1", ".psm1", ".bat", ".cmd",
     # Config & serialization
-    ".json", ".jsonl", ".ndjson", ".jsonc", ".json5", ".yaml", ".yml", ".toml",
-    ".xml", ".xsl", ".xslt", ".xsd", ".dtd", ".plist",
+    ".json", ".jsonl", ".ndjson", ".jsonc", ".json5", ".har", ".geojson", ".yaml", ".yml", ".toml",
+    ".xml", ".xsl", ".xslt", ".xsd", ".dtd", ".plist", ".gpx", ".kml",
     ".ini", ".cfg", ".conf", ".properties", ".env", ".envrc",
     ".proto", ".graphql", ".gql",
     # Database & build
@@ -196,16 +245,19 @@ TEXT_FILENAMES: frozenset[str] = frozenset({
 # Files that are never worth rendering: installers, disk images, compiled code,
 # and proprietary formats the built-in viewer cannot decode.
 KNOWN_BINARY_EXTENSIONS: frozenset[str] = frozenset({
-    ".dmg", ".pkg", ".app", ".exe", ".msi", ".deb", ".rpm", ".ipa",
+    ".dmg", ".pkg", ".app", ".exe", ".msi", ".ipa",
     ".iso", ".img", ".vdi", ".vmdk", ".qcow2",
-    ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyc", ".pyd",
-    ".zst", ".lz4", ".cab", ".cpio",
+    ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyd",
+    ".cab", ".cpio",
     ".vsd", ".sketch", ".ai", ".blend", ".max", ".3ds",
     ".eot",
 })
 
-# Size caps for panels that parse the whole file on the GUI thread; larger
-# files fall back to TextPanel, which loads in chunks.
+#: Read piece by piece, so these have no size limit.
+UNCAPPED_EXTENSIONS: frozenset[str] = frozenset({".jsonl", ".ndjson"})
+
+# Size caps for panels that hold the whole parsed file in memory; larger files fall
+# back to TextPanel, which loads in chunks. Panels take their cap from this table.
 MAX_RENDER_SIZE: dict[PanelId, int] = {
     PanelId.DOCUMENT: 10 * 1024 * 1024,
     PanelId.PRESENTATION: 50 * 1024 * 1024,
@@ -213,6 +265,14 @@ MAX_RENDER_SIZE: dict[PanelId, int] = {
     PanelId.MARKDOWN: 10 * 1024 * 1024,
     PanelId.DATA: 20 * 1024 * 1024,
     PanelId.EMAIL: 25 * 1024 * 1024,
+    PanelId.IMAGE: 50 * 1024 * 1024,
+    PanelId.DIFF: 20 * 1024 * 1024,
+    PanelId.HAR: 100 * 1024 * 1024,
+    PanelId.CALENDAR: 50 * 1024 * 1024,
+    PanelId.CONTACT: 50 * 1024 * 1024,
+    PanelId.SUBTITLE: 20 * 1024 * 1024,
+    PanelId.GEO: 100 * 1024 * 1024,
+    PanelId.MESH: 200 * 1024 * 1024,
 }
 
 _CONTENT_TO_PANEL: dict[ContentKind, PanelId] = {
@@ -237,8 +297,8 @@ _EXECUTABLE_MAGICS: tuple[bytes, ...] = (
     b"\x7fELF",
     b"\xfe\xed\xfa\xce", b"\xfe\xed\xfa\xcf",  # Mach-O big-endian
     b"\xce\xfa\xed\xfe", b"\xcf\xfa\xed\xfe",  # Mach-O little-endian
-    b"\xca\xfe\xba\xbe",  # Mach-O universal binary (also Java class files)
     b"MZ\x90\x00",  # PE / DOS executable
+    b"\x00asm",  # WebAssembly
 )
 
 _ARCHIVE_MAGICS: tuple[bytes, ...] = (
@@ -247,7 +307,9 @@ _ARCHIVE_MAGICS: tuple[bytes, ...] = (
     b"Rar!\x1a\x07",
     b"\x1f\x8b",
     b"\xfd7zXZ\x00",
-    b"\x28\xb5\x2f\xfd",
+    b"\x28\xb5\x2f\xfd",  # Zstandard
+    b"\x04\x22\x4d\x18",  # LZ4
+    b"\xed\xab\xee\xdb",  # RPM
 )
 
 _IMAGE_MAGICS: tuple[bytes, ...] = (
@@ -258,7 +320,22 @@ _IMAGE_MAGICS: tuple[bytes, ...] = (
     b"8BPS",
 )
 
-_HEIF_BRANDS: frozenset[bytes] = frozenset({b"heic", b"heix", b"hevc", b"heif", b"mif1", b"msf1", b"avif"})
+_CELL_MARKER_RE = re.compile(rb"^#[ \t]*%%+(?:[ \t\r\n]|$)", re.MULTILINE)
+
+_HEIF_BRANDS: frozenset[bytes] = frozenset({b"heic", b"heix", b"hevc", b"heif", b"mif1", b"msf1", b"avif", b"avis"})
+
+
+def _is_executable(head: bytes) -> bool:
+    """Programs and libraries of any system."""
+    if head.startswith(_EXECUTABLE_MAGICS):
+        return True
+    if head[:4] in (b"\xca\xfe\xba\xbe", b"\xca\xfe\xba\xbf"):
+        # Universal Mach-O files hold a few programs; Java classes have a version from 43 here.
+        return 0 < int.from_bytes(head[4:8], "big") < 43
+    if head[:2] == b"MZ" and len(head) >= 64:  # other linkers, and UEFI
+        header = int.from_bytes(head[60:64], "little")
+        return head[header:header + 4] == b"PE\x00\x00"
+    return False
 
 
 def _is_mpeg_ts(head: bytes) -> bool:
@@ -311,10 +388,10 @@ def sniff_bytes(head: bytes) -> ContentSniff:
         return ContentSniff(ContentKind.IMAGE)
     if head.startswith(_ARCHIVE_MAGICS) or (head[:3] == b"BZh" and head[4:10] == b"1AY&SY"):
         return ContentSniff(ContentKind.ARCHIVE)
-    if head.startswith(_EXECUTABLE_MAGICS):
+    if _is_executable(head):
         return ContentSniff(ContentKind.EXECUTABLE)
     if head.startswith(b"#!"):
-        return ContentSniff(ContentKind.TEXT)
+        return ContentSniff(ContentKind.TEXT, has_cells=_CELL_MARKER_RE.search(head) is not None)
     if _is_mpeg_ts(head):
         return ContentSniff(ContentKind.MPEG_TS)
 
@@ -330,7 +407,7 @@ def sniff_bytes(head: bytes) -> ContentSniff:
     try:
         # final=False tolerates a multi-byte character cut off at the sample end.
         codecs.getincrementaldecoder("utf-8")().decode(head, final=False)
-        return ContentSniff(ContentKind.TEXT)
+        return ContentSniff(ContentKind.TEXT, has_cells=_CELL_MARKER_RE.search(head) is not None)
     except UnicodeDecodeError:
         # Legacy 8-bit text (GBK, Latin-1, ...) has almost no control bytes.
         if controls / len(head) <= 0.05:
@@ -363,6 +440,15 @@ def is_text_name(filepath: str) -> bool:
     return name in TEXT_FILENAMES or _suffix(filepath) in TEXT_EXTENSIONS
 
 
+@functools.lru_cache(maxsize=None)
+def is_installed(module: str) -> bool:
+    """Whether the optional *module* can be imported; it is not loaded for this."""
+    try:
+        return importlib.util.find_spec(module) is not None
+    except (ImportError, ValueError):
+        return False
+
+
 def panel_for_extension(ext: str) -> Optional[PanelId]:
     """Dedicated (non-text) panel for *ext*, ignoring file content."""
     return EXTENSION_TO_PANEL.get(ext.lower())
@@ -389,8 +475,20 @@ def resolve_viewer_panel(filepath: str, *, sniff: bool = True) -> ViewerResoluti
     panel = EXTENSION_TO_PANEL.get(ext)
     if panel is not None:
         return ViewerResolution(panel, True, kind)
+    optional = OPTIONAL_FORMATS.get(ext)
+    if optional is not None and not (ext == ".obj" and kind is ContentKind.BINARY):  # compiled code
+        # Without the package, F3 names it and Enter opens the system's application. Enter
+        # always does so for disc images, to mount them.
+        panel, module = optional
+        viewable = ext != ".iso" and (is_installed(module) or kind is ContentKind.TEXT)
+        return ViewerResolution(panel, viewable, kind)
+    if kind is ContentKind.EXECUTABLE and ext not in TEXT_EXTENSIONS:
+        # F3 explains the file; Enter must go on treating it as a program.
+        return ViewerResolution(PanelId.EXECUTABLE, False, kind)
     if ext in KNOWN_BINARY_EXTENSIONS:
         return ViewerResolution(PanelId.TEXT, False, kind)
+    if ext == ".py" and content is not None and content.has_cells:
+        return ViewerResolution(PanelId.NOTEBOOK, True, kind)
     if ext in TEXT_EXTENSIONS:
         return ViewerResolution(PanelId.TEXT, True, kind)
 
@@ -426,7 +524,7 @@ def resolve_editor_kind(filepath: str, *, sniff: bool = True) -> EditorKind:
         if content is not None and content.kind is ContentKind.EXECUTABLE:
             return EditorKind.EXTERNAL_ONLY
         return EditorKind.TEXT
-    if ext in EXTENSION_TO_PANEL or ext in KNOWN_BINARY_EXTENSIONS:
+    if (ext in EXTENSION_TO_PANEL and ext not in CERTIFICATE_EXTENSIONS) or ext in KNOWN_BINARY_EXTENSIONS:
         return EditorKind.EXTERNAL_ONLY
 
     content = sniff_file(filepath) if sniff else None

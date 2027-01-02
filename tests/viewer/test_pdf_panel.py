@@ -387,13 +387,8 @@ def test_pdf_selection_copy_links_export_and_rotation(tmp_path, qtbot, monkeypat
     assert panel.doc.pageCount() == 2
 
     # 1. Text selection & Cmd+C copy
-    fake_sel = MagicMock()
-    fake_sel.isValid.return_value = True
-    fake_sel.text.return_value = "Hello Selection"
-    fake_sel.bounds.return_value = [QRectF(10, 10, 120, 20)]
-    monkeypatch.setattr(panel.doc, "getSelection", lambda page, p1, p2: fake_sel)
-
-    selected = panel.select_text_range(panel.view, 0, QPointF(10, 10), QPointF(130, 25))
+    hit = panel.doc.getSelectionAtIndex(0, 0, len("Hello Selection")).boundingRectangle()
+    selected = panel.select_text_range(panel.view, 0, hit.topLeft(), hit.bottomRight())
     assert selected == "Hello Selection"
     assert panel.copy_selection() is True
     assert QApplication.clipboard().text() == "Hello Selection"
@@ -500,8 +495,8 @@ def test_pdf_dpr_dark_mode_dual_spread_lru_and_async_thumbnails(tmp_path, qtbot)
     panel.toggle_bookmarks_btn.setChecked(True)
     panel._toggle_sidebar()
     panel.btn_tab_thumbnails.click()
-    qtbot.waitUntil(lambda: len(panel.thumbnail_list._cache) > 0, timeout=4000)
-    assert 0 in panel.thumbnail_list._cache
+    # Two pages are drawn at once, so either may be ready first.
+    qtbot.waitUntil(lambda: 0 in panel.thumbnail_list._cache, timeout=4000)
 
     # 4. Native QPrinter print helper renders to PDF printer without error
     from PySide6.QtPrintSupport import QPrinter

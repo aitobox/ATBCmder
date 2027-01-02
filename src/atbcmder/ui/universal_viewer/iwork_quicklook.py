@@ -1,8 +1,8 @@
 """Zero-dependency Apple iWork preview extractor and macOS QuickLook helper.
 
 Handles:
-- Extracting embedded ``QuickLook/Preview.pdf``, ``QuickLook/Preview.jpg``, or
-  ``QuickLook/Thumbnail.jpg`` from ``.pages``, ``.numbers``, and ``.key`` files
+- Extracting embedded ``QuickLook/Preview.pdf``, ``QuickLook/Preview.jpg``,
+  ``preview.jpg``, or ``QuickLook/Thumbnail.jpg`` from ``.pages``, ``.numbers``, and ``.key`` files
   (both single-file ZIP archives and macOS package directories).
 - Optional background ``qlmanage -t`` high-fidelity thumbnail rendering on macOS
   with strict timeouts, generation guards, and automatic temp-dir cleanup.
@@ -46,10 +46,19 @@ _IWORK_PREVIEW_CANDIDATES: tuple[tuple[str, Literal["pdf", "image"]], ...] = (
     ("quicklook/preview.jpg", "image"),
     ("quicklook/preview.jpeg", "image"),
     ("quicklook/preview.png", "image"),
+    # Current versions of Pages, Numbers, and Keynote store pictures of the first page here.
+    ("preview.pdf", "pdf"),
+    ("preview.jpg", "image"),
+    ("preview.jpeg", "image"),
+    ("preview.png", "image"),
+    ("preview-web.jpg", "image"),
     ("quicklook/thumbnail.jpg", "image"),
     ("quicklook/thumbnail.jpeg", "image"),
     ("quicklook/thumbnail.png", "image"),
+    ("preview-micro.jpg", "image"),
 )
+#: Pictures and PDF files hardly shrink in an archive; anything beyond this is a trap.
+MAX_COMPRESSION_RATIO = 200
 
 
 @dataclass
@@ -80,7 +89,7 @@ def _normalize_entry(name: str) -> str:
 
 
 def extract_iwork_preview(filepath: str) -> Optional[IWorkPreviewResult]:
-    """Extract embedded QuickLook preview from an iWork ZIP or package directory.
+    """Extract the embedded preview from an iWork ZIP or package directory.
 
     Returns ``None`` if no embedded preview is found or the file cannot be read.
     Caller owns ``result.temp_dir`` and must release it via :func:`cleanup_temp_dir`.
@@ -102,15 +111,13 @@ def extract_iwork_preview(filepath: str) -> Optional[IWorkPreviewResult]:
             _log.debug("Could not inspect iWork bundle %s: %s", filepath, exc)
             return None
 
-        if not quicklook_dir:
-            return None
-
         dir_entries: dict[str, str] = {}
         try:
-            for fname in os.listdir(quicklook_dir):
-                full = os.path.join(quicklook_dir, fname)
-                if os.path.isfile(full):
-                    dir_entries[f"quicklook/{fname.lower()}"] = full
+            for prefix, folder in (("", filepath), ("quicklook/", quicklook_dir)):
+                for fname in os.listdir(folder) if folder else ():
+                    full = os.path.join(folder or "", fname)
+                    if os.path.isfile(full) and not os.path.islink(full):
+                        dir_entries[prefix + fname.lower()] = full
         except OSError as exc:
             _log.debug("Could not read QuickLook dir in %s: %s", filepath, exc)
             return None
@@ -155,9 +162,11 @@ def extract_iwork_preview(filepath: str) -> Optional[IWorkPreviewResult]:
                 info = members.get(norm_key)
                 if info is None:
                     continue
-                if info.file_size > MAX_IWORK_PREVIEW_BYTES:
+                if (info.file_size > MAX_IWORK_PREVIEW_BYTES
+                        or info.file_size > MAX_COMPRESSION_RATIO * max(info.compress_size, 1024)):
                     continue
-                raw = zf.read(info)
+                with zf.open(info) as member:  # the size in the directory may be wrong
+                    raw = member.read(MAX_IWORK_PREVIEW_BYTES + 1)
                 if len(raw) > MAX_IWORK_PREVIEW_BYTES:
                     continue
                 temp_dir = tempfile.mkdtemp(prefix="atb_iwork_")
@@ -175,7 +184,7 @@ def extract_iwork_preview(filepath: str) -> Optional[IWorkPreviewResult]:
                     temp_dir=temp_dir,
                     source_entry=info.filename,
                 )
-    except (zipfile.BadZipFile, OSError, KeyError) as exc:
+    except (zipfile.BadZipFile, OSError, KeyError, RuntimeError, NotImplementedError) as exc:  # or encrypted
         _log.debug("Could not extract iWork preview from %s: %s", filepath, exc)
         return None
 

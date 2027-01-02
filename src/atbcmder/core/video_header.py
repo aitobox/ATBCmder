@@ -12,7 +12,7 @@ import shutil
 import struct
 import subprocess
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import BinaryIO
 
 logger = logging.getLogger(__name__)
@@ -33,9 +33,30 @@ class VideoInfo:
     width: int = 0
     height: int = 0
     duration: float = 0.0
+    codec: str = field(default="", compare=False)  # display name, empty when unknown
 
     def __bool__(self) -> bool:
         return bool((self.width and self.height) or self.duration)
+
+
+_CODEC_NAMES: dict[str, str] = {
+    "avc1": "H.264", "avc3": "H.264", "h264": "H.264", "x264": "H.264", "v_mpeg4/iso/avc": "H.264",
+    "hvc1": "HEVC", "hev1": "HEVC", "hevc": "HEVC", "dvh1": "HEVC", "v_mpegh/iso/hevc": "HEVC",
+    "av01": "AV1", "av1": "AV1", "v_av1": "AV1",
+    "vp08": "VP8", "vp8": "VP8", "v_vp8": "VP8", "vp09": "VP9", "vp9": "VP9", "v_vp9": "VP9",
+    "mp4v": "MPEG-4", "mpeg4": "MPEG-4", "xvid": "MPEG-4", "divx": "MPEG-4", "dx50": "MPEG-4",
+    "v_mpeg4/iso/asp": "MPEG-4", "mpeg2video": "MPEG-2", "v_mpeg2": "MPEG-2",
+    "mjpg": "Motion JPEG", "jpeg": "Motion JPEG", "mjpeg": "Motion JPEG",
+    "apch": "ProRes", "apcn": "ProRes", "apcs": "ProRes", "apco": "ProRes", "ap4h": "ProRes", "prores": "ProRes",
+    "wmv3": "WMV", "wmv2": "WMV", "wmv1": "WMV", "vc1": "VC-1", "flv1": "Sorenson Spark",
+}
+
+
+def _codec_name(raw: bytes | str) -> str:
+    """Display name for a FourCC, Matroska codec id or ffprobe codec name."""
+    text = raw.decode("latin-1") if isinstance(raw, bytes) else raw
+    text = text.strip("\0 ")
+    return _CODEC_NAMES.get(text.lower(), text if text.isprintable() else "")
 
 
 def read_video_info(path: str) -> VideoInfo:
@@ -59,7 +80,7 @@ def read_video_info(path: str) -> VideoInfo:
 # ISO BMFF
 # ---------------------------------------------------------------------------
 
-def _boxes(fh: BinaryIO, start: int, end: int) -> Iterator[tuple[bytes, int, int]]:
+def iter_boxes(fh: BinaryIO, start: int, end: int) -> Iterator[tuple[bytes, int, int]]:
     """Yield ``(type, body start, body end)`` for the boxes in ``[start, end)``."""
     pos = start
     for _ in range(_MAX_BOXES):
@@ -102,36 +123,51 @@ def _read_tkhd(fh: BinaryIO, start: int) -> tuple[int, int]:
     return width, height
 
 
-def _read_track(fh: BinaryIO, start: int, end: int) -> tuple[int, int] | None:
-    """Return the display size of a video track, ``None`` for other tracks."""
-    size: tuple[int, int] | None = None
+def _read_sample_codec(fh: BinaryIO, start: int, end: int) -> str:
+    """Name the codec of the first sample description below an ``mdia`` box."""
+    for path in (b"minf", b"stbl", b"stsd"):
+        found = next(((body, stop) for kind, body, stop in iter_boxes(fh, start, end) if kind == path), None)
+        if found is None:
+            return ""
+        start, end = found
+    fh.seek(start + 12)  # version, flags, entry count and the entry's size
+    return _codec_name(fh.read(4)) if start + 16 <= end else ""
+
+
+def _read_track(fh: BinaryIO, start: int, end: int) -> tuple[int, int, str] | None:
+    """Return the display size and codec of a video track, ``None`` for other tracks."""
+    width = height = 0
     is_video = False
-    for kind, body, body_end in _boxes(fh, start, end):
+    codec = ""
+    for kind, body, body_end in iter_boxes(fh, start, end):
         if kind == b"tkhd":
-            size = _read_tkhd(fh, body)
+            width, height = _read_tkhd(fh, body)
         elif kind == b"mdia":
-            for sub, sub_body, _sub_end in _boxes(fh, body, body_end):
+            for sub, sub_body, _sub_end in iter_boxes(fh, body, body_end):
                 if sub == b"hdlr":
                     fh.seek(sub_body + 8)
                     is_video = fh.read(4) == b"vide"
                     break
-    return size if is_video else None
+            if is_video:
+                codec = _read_sample_codec(fh, body, body_end)
+    return (width, height, codec) if is_video else None
 
 
 def parse_bmff(fh: BinaryIO) -> VideoInfo:
     """Parse MP4/MOV headers; media data is skipped by seeking."""
     file_end = fh.seek(0, os.SEEK_END)
-    for kind, body, end in _boxes(fh, 0, file_end):
+    for kind, body, end in iter_boxes(fh, 0, file_end):
         if kind != b"moov":
             continue
         width = height = 0
         duration = 0.0
-        for sub, sub_body, sub_end in _boxes(fh, body, end):
+        codec = ""
+        for sub, sub_body, sub_end in iter_boxes(fh, body, end):
             if sub == b"mvhd":
                 duration = _read_mvhd(fh, sub_body)
             elif sub == b"trak" and not width:
-                width, height = _read_track(fh, sub_body, sub_end) or (0, 0)
-        return VideoInfo(width, height, duration)
+                width, height, codec = _read_track(fh, sub_body, sub_end) or (0, 0, "")
+        return VideoInfo(width, height, duration, codec)
     return VideoInfo()
 
 
@@ -146,12 +182,13 @@ _DURATION = 0x4489
 _TRACKS = 0x1654AE6B
 _TRACK_ENTRY = 0xAE
 _TRACK_TYPE = 0x83
+_CODEC_ID = 0x86
 _VIDEO = 0xE0
 _PIXEL_WIDTH = 0xB0
 _PIXEL_HEIGHT = 0xBA
 
 
-def _vint(data: bytes, pos: int, *, keep_marker: bool) -> tuple[int, int, bool]:
+def read_vint(data: bytes, pos: int, *, keep_marker: bool) -> tuple[int, int, bool]:
     """Decode a VINT; return ``(value, next position, all value bits set)``."""
     first = data[pos]
     length = 9 - first.bit_length()
@@ -163,13 +200,13 @@ def _vint(data: bytes, pos: int, *, keep_marker: bool) -> tuple[int, int, bool]:
     return (raw if keep_marker else value), pos + length, value == mask
 
 
-def _elements(data: bytes, start: int, end: int) -> Iterator[tuple[int, int, int]]:
+def iter_elements(data: bytes, start: int, end: int) -> Iterator[tuple[int, int, int]]:
     """Yield ``(id, body start, body end)``, clipped to the bytes that were read."""
     pos = start
     while pos < end:
         try:
-            element_id, pos, _ = _vint(data, pos, keep_marker=True)
-            size, pos, unknown = _vint(data, pos, keep_marker=False)
+            element_id, pos, _ = read_vint(data, pos, keep_marker=True)
+            size, pos, unknown = read_vint(data, pos, keep_marker=False)
         except (ValueError, IndexError):
             return  # the read cap cut the element header off
         body_end = end if unknown else min(pos + size, end)
@@ -177,7 +214,7 @@ def _elements(data: bytes, start: int, end: int) -> Iterator[tuple[int, int, int
         pos = end if unknown else pos + size
 
 
-def _uint(data: bytes, start: int, end: int) -> int:
+def read_uint(data: bytes, start: int, end: int) -> int:
     return int.from_bytes(data[start:end], "big")
 
 
@@ -187,42 +224,46 @@ def _float(data: bytes, start: int, end: int) -> float:
     return struct.unpack(fmt, data[start:end])[0] if fmt else 0.0
 
 
-def _read_track_entry(data: bytes, start: int, end: int) -> tuple[int, int]:
+def _read_track_entry(data: bytes, start: int, end: int) -> tuple[int, int, str]:
     track_type = width = height = 0
-    for element, body, body_end in _elements(data, start, end):
+    codec = ""
+    for element, body, body_end in iter_elements(data, start, end):
         if element == _TRACK_TYPE:
-            track_type = _uint(data, body, body_end)
+            track_type = read_uint(data, body, body_end)
+        elif element == _CODEC_ID:
+            codec = _codec_name(data[body:body_end])
         elif element == _VIDEO:
-            for sub, sub_body, sub_end in _elements(data, body, body_end):
+            for sub, sub_body, sub_end in iter_elements(data, body, body_end):
                 if sub == _PIXEL_WIDTH:
-                    width = _uint(data, sub_body, sub_end)
+                    width = read_uint(data, sub_body, sub_end)
                 elif sub == _PIXEL_HEIGHT:
-                    height = _uint(data, sub_body, sub_end)
-    return (width, height) if track_type == 1 else (0, 0)
+                    height = read_uint(data, sub_body, sub_end)
+    return (width, height, codec) if track_type == 1 else (0, 0, "")
 
 
 def parse_ebml(data: bytes) -> VideoInfo:
     """Parse the leading bytes of a Matroska or WebM file."""
     width = height = 0
+    codec = ""
     ticks = 0.0
     scale = 1_000_000  # nanoseconds per tick
-    for top, seg_start, seg_end in _elements(data, 0, len(data)):
+    for top, seg_start, seg_end in iter_elements(data, 0, len(data)):
         if top != _SEGMENT:
             continue
-        for element, body, body_end in _elements(data, seg_start, seg_end):
+        for element, body, body_end in iter_elements(data, seg_start, seg_end):
             if element == _INFO:
-                for sub, sub_body, sub_end in _elements(data, body, body_end):
+                for sub, sub_body, sub_end in iter_elements(data, body, body_end):
                     if sub == _TIMECODE_SCALE:
-                        scale = _uint(data, sub_body, sub_end) or scale
+                        scale = read_uint(data, sub_body, sub_end) or scale
                     elif sub == _DURATION:
                         ticks = _float(data, sub_body, sub_end)
             elif element == _TRACKS:
-                for sub, sub_body, sub_end in _elements(data, body, body_end):
+                for sub, sub_body, sub_end in iter_elements(data, body, body_end):
                     if sub == _TRACK_ENTRY and not width:
-                        width, height = _read_track_entry(data, sub_body, sub_end)
+                        width, height, codec = _read_track_entry(data, sub_body, sub_end)
         break
     duration = ticks * scale / 1e9
-    return VideoInfo(width, height, duration if 0 < duration < 1e9 else 0.0)
+    return VideoInfo(width, height, duration if 0 < duration < 1e9 else 0.0, codec)
 
 
 # ---------------------------------------------------------------------------
@@ -245,7 +286,9 @@ def parse_avi(fh: BinaryIO) -> VideoInfo:
     odml = header.find(b"dmlh")
     if odml >= 0 and odml + 12 <= len(header):
         frames = max(frames, struct.unpack_from("<I", header, odml + 8)[0])
-    return VideoInfo(width, height, frames * frame_us / 1e6)
+    stream = header.find(b"vids")
+    codec = _codec_name(header[stream + 4:stream + 8]) if stream >= 0 else ""
+    return VideoInfo(width, height, frames * frame_us / 1e6, codec)
 
 
 # ---------------------------------------------------------------------------
@@ -261,7 +304,7 @@ def _run_ffprobe(path: str) -> VideoInfo:
         # A playlist disguised as a video must not make ffprobe open URLs.
         "-protocol_whitelist", "file",
         "-select_streams", "v:0",
-        "-show_entries", "stream=width,height:stream_side_data=rotation:format=duration",
+        "-show_entries", "stream=codec_name,width,height:stream_side_data=rotation:format=duration",
         "-of", "json", path,
     ]
     try:
@@ -284,4 +327,4 @@ def _parse_ffprobe(report: dict) -> VideoInfo:
         duration = float((report.get("format") or {}).get("duration") or 0)
     except ValueError:  # ffprobe prints "N/A" for streams without an end
         duration = 0.0
-    return VideoInfo(width, height, duration)
+    return VideoInfo(width, height, duration, _codec_name(str(stream.get("codec_name") or "")))

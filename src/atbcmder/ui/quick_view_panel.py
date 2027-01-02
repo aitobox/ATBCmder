@@ -11,9 +11,10 @@ import os
 import stat
 
 import shutil
+from typing import Callable
 
-from PySide6.QtCore import QFileInfo, QThread, Signal, QEvent
-from PySide6.QtGui import QPalette
+from PySide6.QtCore import QEvent, QFileInfo, Qt, QThread, QTimer, Signal
+from PySide6.QtGui import QKeyEvent, QKeySequence, QPalette
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QStackedWidget, QLabel,
     QGroupBox, QFormLayout, QCheckBox, QFrame, QFileIconProvider, QPushButton
@@ -22,11 +23,18 @@ from PySide6.QtWidgets import (
 from ..core.i18n import safe_tr, tr, on_language_changed
 from ..core.fs_model import FileEntry
 from ..utils.qt_utils import retire_cancelled_thread, safe_disconnect
-from ..core.file_type_registry import resolve_viewer_panel
+from ..core.file_type_registry import PanelId, resolve_viewer_panel
 from ..core.fs_loaders import is_archive_vfs_path
+from ..core import remote_preview
 from ..core.vfs_temp import make_archive_temp_dir
-from .universal_viewer.media_panel import MediaPanel
+from .universal_viewer import latency
+from .universal_viewer.base_panel import BaseViewerPanel, ViewerCapabilities
+from .universal_viewer.office_support import DocumentPlaceholder
+from .universal_viewer.panel_job import DaemonPool, JobCancelled, JobContext, PanelJobSlot
 from .universal_viewer.panel_factory import panel_class_for_resolution
+from .universal_viewer.panel_pool import PanelPool, on_memory_reclaim, release_panel
+from .universal_viewer.quick_copy import QuickCopy, ViewedFile
+from .universal_viewer.remote_page import RemotePage
 from .universal_viewer.text_panel import TextPanel
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -37,6 +45,11 @@ logger = logging.getLogger(__name__)
 AUTO_HASH_LIMIT: int = 256 * 1024 * 1024
 # Archive members up to this size are extracted for a Quick View preview.
 ARCHIVE_PREVIEW_LIMIT: int = 32 * 1024 * 1024
+# A download starts only when the cursor rests this long, so passing by costs nothing.
+REMOTE_SETTLE_MS: int = 300
+
+# Few threads of their own, so a server that stopped answering cannot hold up local previews.
+_DOWNLOADS = DaemonPool(2)
 
 
 def _is_regular_file(filepath: str) -> bool:
@@ -483,6 +496,18 @@ class QuickViewContainer(QWidget):
         self.current_filepath: str = ""
         self._current_viewer_panel: QWidget | None = None
         self._archive_preview_dir: str = ""
+        self._extract_job = PanelJobSlot(self)
+        self._download_job = PanelJobSlot(self, pool=_DOWNLOADS)
+        self._remote_entry: FileEntry | None = None
+        self._settle_timer = QTimer(self)
+        self._settle_timer.setSingleShot(True)
+        self._settle_timer.timeout.connect(self._download)
+        #: The file that the panel shows: the original, or its extracted or downloaded copy.
+        self._local_path: str = ""
+        self.quick_copy = QuickCopy(self, self._viewed_file)
+        self._latency_trace: latency.LoadTrace | None = None
+        self._pool = PanelPool(self)
+        on_memory_reclaim(self._release_warm_state)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -496,6 +521,16 @@ class QuickViewContainer(QWidget):
         # Index 1: Properties Fallback Widget
         self.properties_widget = QuickViewPropertiesWidget(self.stack)
         self.stack.addWidget(self.properties_widget)
+
+        # Index 2: shown while an archive member is being extracted
+        self.loading_page = DocumentPlaceholder(self.stack)
+        self.stack.addWidget(self.loading_page)
+
+        # Index 3: a file on a server, while it is not here yet
+        self.remote_page = RemotePage(self.stack)
+        self.remote_page.download_requested.connect(self._download)
+        self.remote_page.cancel_requested.connect(self._cancel_download)
+        self.stack.addWidget(self.remote_page)
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
     def load_file(self, filepath: str, entry: FileEntry | None = None) -> None:
@@ -505,18 +540,46 @@ class QuickViewContainer(QWidget):
         self.properties_widget._stop_hash_worker()
         self.properties_widget._stop_dir_stats_worker()
 
-        local_path = self._local_preview_path(filepath, entry)
+        self._stop_jobs()
+        self._discard_archive_preview()
+
+        if self._is_previewable_member(filepath, entry):
+            self._extract_member(filepath, entry)
+            return
+        if self._is_remote_preview(filepath, entry):
+            self._offer_remote(filepath, entry)
+            return
+        local = not filepath.startswith("vfs://") and _is_regular_file(filepath)
+        self._show_file(filepath, entry, filepath if local else "")
+
+    @property
+    def is_loading(self) -> bool:
+        """True while an archive member is extracted or the panel still fills in its content."""
+        return self._extract_job.is_running or self._download_job.is_running or bool(getattr(self._current_viewer_panel, "is_loading", False))
+
+    def _show_file(self, filepath: str, entry: FileEntry | None, local_path: str) -> None:
+        """Show *local_path* in its viewer panel, or the properties of *filepath* without one."""
+        self._local_path = local_path
+        trace = latency.begin(local_path) if local_path else None
         panel_cls = self._panel_class_for(local_path) if local_path else None
+        if trace is not None:
+            trace.mark("sniff")
         if panel_cls is None:
-            self._cleanup_viewer_panel()
+            self._leave_viewer_panel()
             self.properties_widget.load_file(filepath, entry)
             self.stack.setCurrentWidget(self.properties_widget)
             return
 
         panel = self._current_viewer_panel
         if panel is None or type(panel) is not panel_cls:
-            self._cleanup_viewer_panel()
+            self._leave_viewer_panel()
             panel = self._mount_panel(panel_cls)
+        if self._latency_trace is not None:
+            self._latency_trace.stop()
+        self._latency_trace = trace
+        if trace is not None:
+            trace.mark("mount")
+            trace.watch(panel)
         self.stack.setCurrentWidget(panel)
         try:
             panel.load(local_path)
@@ -524,26 +587,148 @@ class QuickViewContainer(QWidget):
             logger.exception("Quick View panel %s failed on %r", type(panel).__name__, local_path)
             if isinstance(panel, TextPanel):
                 raise
-            self._cleanup_viewer_panel()
+            self._leave_viewer_panel()
             fallback = self._mount_panel(TextPanel)
             self.stack.setCurrentWidget(fallback)
             fallback.load(local_path)
 
-    def _local_preview_path(self, filepath: str, entry: FileEntry | None) -> str:
-        """A local file to preview for *filepath*; archive members are extracted (size-capped)."""
-        if not filepath:
-            return ""
-        if not filepath.startswith("vfs://"):
-            return filepath if _is_regular_file(filepath) else ""
-        if not is_archive_vfs_path(filepath) or entry is None or getattr(entry, "is_dir", False):
-            return ""  # network files would need a download on every cursor move
-        if getattr(entry, "size", 0) > ARCHIVE_PREVIEW_LIMIT:
-            return ""
-        from .drag_helper import DragPayloadHelper
-        self._discard_archive_preview()
-        self._archive_preview_dir = make_archive_temp_dir()
-        extracted = DragPayloadHelper.extract_vfs_file(filepath, self._archive_preview_dir)
-        return extracted if extracted and _is_regular_file(extracted) else ""
+    @staticmethod
+    def _is_previewable_member(filepath: str, entry: FileEntry | None) -> bool:
+        """Archive members are extracted (size-capped); network files would need a download per move."""
+        if not filepath.startswith("vfs://") or not is_archive_vfs_path(filepath):
+            return False
+        if entry is None or getattr(entry, "is_dir", False):
+            return False
+        return getattr(entry, "size", 0) <= ARCHIVE_PREVIEW_LIMIT
+
+    def _extract_member(self, filepath: str, entry: FileEntry | None) -> None:
+        """Extract an archive member in the background, then preview the copy."""
+        self._archive_preview_dir = target_dir = make_archive_temp_dir()
+        self.loading_page.explain(tr("Loading…"), can_retry=False)
+        self.stack.setCurrentWidget(self.loading_page)
+
+        def extract(ctx: JobContext) -> str:
+            from .drag_helper import DragPayloadHelper
+            try:
+                path = DragPayloadHelper.extract_vfs_file(filepath, target_dir, cancel_check=ctx.cancelled)
+                ctx.check()
+                return path if path and _is_regular_file(path) else ""
+            except JobCancelled:
+                # The GUI removed the directory already; drop what was written since.
+                shutil.rmtree(target_dir, ignore_errors=True)
+                raise
+
+        def failed(error: Exception) -> None:
+            logger.warning("Quick View could not extract %r: %s", filepath, error)
+            self._show_file(filepath, entry, "")
+
+        self._extract_job.start(
+            extract, on_done=lambda path: self._show_file(filepath, entry, path), on_error=failed)
+
+    # -- files on servers ----------------------------------------------------
+
+    @staticmethod
+    def _is_remote_preview(filepath: str, entry: FileEntry | None) -> bool:
+        return (filepath.startswith("vfs://") and entry is not None and not getattr(entry, "is_dir", False)
+                and not is_archive_vfs_path(filepath) and remote_preview.has_preview(filepath))
+
+    def _offer_remote(self, filepath: str, entry: FileEntry | None) -> None:
+        """Download small files once the cursor rests; larger ones when the user asks for it."""
+        self._remote_entry = entry
+        self._leave_viewer_panel()
+        name, size = self._remote_facts()
+        if size > remote_preview.auto_preview_limit():
+            self.remote_page.offer(name, size)
+        else:
+            self.remote_page.show_download(name, size)
+            self._settle_timer.start(REMOTE_SETTLE_MS)
+        self.stack.setCurrentWidget(self.remote_page)
+
+    def _remote_facts(self) -> tuple[str, int]:
+        name = os.path.basename(self.current_filepath.rstrip("/"))
+        return name, max(0, int(getattr(self._remote_entry, "size", 0) or 0))
+
+    def _download(self) -> None:
+        self._settle_timer.stop()
+        uri, entry = self.current_filepath, self._remote_entry
+        name, size = self._remote_facts()
+        self.remote_page.show_download(name, size)
+        unknown_limit = 0 if size else remote_preview.auto_preview_limit()
+
+        def fetch(ctx: JobContext) -> tuple[str, str]:
+            shown = -1
+
+            def report(done: int) -> None:
+                nonlocal shown
+                percent = done * 100 // size if size else 0
+                if percent != shown:
+                    shown = percent
+                    ctx.publish(done)
+
+            return remote_preview.fetch(uri, progress=report, cancelled=ctx.cancelled, max_bytes=unknown_limit)
+
+        def show(found: tuple[str, str]) -> None:
+            path, self._archive_preview_dir = found
+            self._show_file(uri, entry, path)
+
+        def failed(error: Exception) -> None:
+            logger.warning("Quick View could not download %r: %s", uri, error)
+            if isinstance(error, remote_preview.RemoteFileTooLargeError):
+                self._show_file(uri, entry, "")
+            else:
+                self.remote_page.show_failure(str(error) or type(error).__name__)
+
+        self._download_job.start(
+            fetch, on_done=show, on_error=failed, on_partial=self.remote_page.set_progress)
+
+    def _cancel_download(self) -> None:
+        self._stop_jobs()
+        self.remote_page.show_cancelled(self._remote_facts()[0])
+
+    def _stop_jobs(self) -> None:
+        self._settle_timer.stop()
+        self._extract_job.cancel()
+        self._download_job.cancel()
+        self.quick_copy.cancel()
+
+    # -- keys --------------------------------------------------------------------
+
+    def _viewed_file(self) -> ViewedFile:
+        return self.current_filepath, self._local_path, self._current_viewer_panel
+
+    def event(self, event: QEvent) -> bool:
+        """Claim the viewer's keys while the focus is in the preview; the main window uses them too."""
+        if event.type() == QEvent.Type.ShortcutOverride and isinstance(event, QKeyEvent):
+            if self._command_for(event) is not None:
+                event.accept()
+                return True
+        return super().event(event)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        command = self._command_for(event)
+        if command is None:
+            super().keyPressEvent(event)
+            return
+        command()
+        event.accept()
+
+    def _command_for(self, event: QKeyEvent) -> Callable[[], object] | None:
+        """Copying, searching and zooming work with the same keys as in the viewer window."""
+        copy = self.quick_copy.action_for(event)
+        if copy is not None:
+            return copy.trigger
+        panel = self._current_viewer_panel
+        if not isinstance(panel, BaseViewerPanel):
+            return None
+        if event.matches(QKeySequence.StandardKey.Find) and panel.supports(ViewerCapabilities.SEARCH):
+            return panel.show_search_bar
+        modifiers = event.modifiers() & ~(Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.KeypadModifier)
+        if modifiers != Qt.KeyboardModifier.ControlModifier or not panel.supports(ViewerCapabilities.ZOOM):
+            return None
+        return {
+            Qt.Key.Key_Plus: panel.zoom_in, Qt.Key.Key_Equal: panel.zoom_in,
+            Qt.Key.Key_Minus: panel.zoom_out, Qt.Key.Key_0: panel.reset_zoom,
+        }.get(Qt.Key(event.key()))
 
     def _discard_archive_preview(self) -> None:
         if self._archive_preview_dir:
@@ -554,7 +739,7 @@ class QuickViewContainer(QWidget):
     def _panel_class_for(filepath: str) -> type | None:
         """Panel class for *filepath*, or ``None`` for files only worth showing as properties."""
         resolution = resolve_viewer_panel(filepath)  # sniffs once per cursor move
-        if not resolution.viewable:
+        if not resolution.viewable and resolution.panel is PanelId.TEXT:
             return None
         return panel_class_for_resolution(resolution, filepath, context="quickview")
 
@@ -566,11 +751,10 @@ class QuickViewContainer(QWidget):
             set_compact_mode(True)
 
     def _mount_panel(self, panel_cls: type) -> QWidget:
-        panel = panel_cls(self)
-        self._use_compact_layout(panel)
-        if isinstance(panel, MediaPanel):
-            panel.audio_output.setMuted(True)
-            panel.osd_controls.set_volume_display(100, muted=True)
+        panel = self._pool.take(panel_cls)
+        if panel is None:
+            panel = panel_cls(self)
+            self._use_compact_layout(panel)
         self._current_viewer_panel = panel
         self.stack.addWidget(panel)
         return panel
@@ -584,30 +768,62 @@ class QuickViewContainer(QWidget):
             return None
         panel = panel_cls(self)
         self._use_compact_layout(panel)
-        if isinstance(panel, MediaPanel):
-            panel.audio_output.setMuted(True)
-            panel.osd_controls.set_volume_display(100, muted=True)
         return panel
 
     def retranslate_ui(self, lang: str | None = None) -> None:
+        if self._extract_job.is_running:
+            self.loading_page.message_label.setText(tr("Loading…"))
+        self.remote_page.retranslate_ui()
+        self.quick_copy.retranslate_ui()
         panel = self._current_viewer_panel
         retranslate = getattr(panel, "retranslate_ui", None)
         if callable(retranslate):
             retranslate()
+        for parked in self._pool.panels():
+            parked.retranslate_ui()
 
     def clear(self) -> None:
         self.cleanup()
         self.current_filepath = ""
 
+    def viewer_panels(self) -> list[QWidget]:
+        """The panel on screen and the parked ones, e.g. to push changed settings into."""
+        current = self._current_viewer_panel
+        return ([current] if current is not None else []) + list(self._pool.panels())
+
+    def _detach_viewer_panel(self) -> QWidget | None:
+        """Take the current panel out of the stack and return it."""
+        if self._latency_trace is not None:
+            self._latency_trace.stop()
+            self._latency_trace = None
+        panel, self._current_viewer_panel = self._current_viewer_panel, None
+        if panel is not None:
+            self.stack.removeWidget(panel)
+        return panel
+
+    def _leave_viewer_panel(self) -> None:
+        """Park the current panel for the next file of its kind, or release it."""
+        panel = self._detach_viewer_panel()
+        if panel is not None:
+            self._pool.retire(panel)
+
     def _cleanup_viewer_panel(self) -> None:
-        if self._current_viewer_panel is not None:
-            if hasattr(self._current_viewer_panel, "cleanup"):
-                self._current_viewer_panel.cleanup()
-            self.stack.removeWidget(self._current_viewer_panel)
-            self._current_viewer_panel.deleteLater()
-            self._current_viewer_panel = None
+        """Release the current panel and every parked one."""
+        panel = self._detach_viewer_panel()
+        if panel is not None:
+            release_panel(panel)
+        self._pool.clear()
+
+    def _release_warm_state(self) -> None:
+        """Memory is being reclaimed: drop what only makes the next switch faster."""
+        self._pool.clear()
+        release_caches = getattr(self._current_viewer_panel, "release_caches", None)
+        if callable(release_caches):
+            release_caches()
 
     def cleanup(self) -> None:
+        self._stop_jobs()
+        self._local_path = ""
         self.properties_widget.cleanup()
         self._cleanup_viewer_panel()
         self._discard_archive_preview()

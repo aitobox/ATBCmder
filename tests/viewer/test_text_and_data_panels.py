@@ -36,6 +36,7 @@ from atbcmder.ui.universal_viewer.sqlite_panel import SqlitePanel
 from atbcmder.ui.universal_viewer.tail_watcher import FileTailWatcher
 from atbcmder.ui.universal_viewer.text_panel import FileLoaderWorker, TextPanel
 from atbcmder.ui.universal_viewer.viewer_palette import viewer_palette
+from tests.viewer._loading import wait_loaded
 
 
 # ---------------------------------------------------------------------------
@@ -53,6 +54,7 @@ def test_p1_119_archive_rejects_unsupported_formats_without_fake_entry(
     panel = ArchiveInspectorPanel()
     try:
         panel.load(str(archive_file))
+        wait_loaded(panel)
         assert panel.is_loaded is True
         assert not panel.error_banner.isHidden()
         assert panel.tree.topLevelItemCount() == 0
@@ -76,6 +78,7 @@ def test_p1_119_archive_corrupt_tar_and_fake_gz_not_fabricated(tmp_path: Path, q
     try:
         for bad_path in (corrupt_tgz, corrupt_tar_gz, fake_gz):
             panel.load(str(bad_path))
+            wait_loaded(panel)
             assert not panel.error_banner.isHidden()
             assert panel.tree.topLevelItemCount() == 0
     finally:
@@ -97,6 +100,7 @@ def test_p1_119_archive_single_stream_bz2_xz_and_retranslate(tmp_path: Path, qap
     try:
         change_language("en")
         panel.load(str(bz2_path))
+        wait_loaded(panel)
         assert panel.error_banner.isHidden()
         assert panel.tree.topLevelItemCount() == 1
         assert "1 files" in panel.summary_stats_label.text()
@@ -107,6 +111,7 @@ def test_p1_119_archive_single_stream_bz2_xz_and_retranslate(tmp_path: Path, qap
         assert panel.tree.headerItem().text(0) != "Name"
 
         panel.load(str(xz_path))
+        wait_loaded(panel)
         assert panel.error_banner.isHidden()
         assert panel.tree.topLevelItemCount() == 1
     finally:
@@ -140,6 +145,7 @@ def test_p1_119_archive_driver_delegation_and_fifo_guard(
     panel = ArchiveInspectorPanel()
     try:
         panel.load(str(custom_arc))
+        wait_loaded(panel)
         assert panel.error_banner.isHidden()
         assert panel.tree.topLevelItemCount() == 1
         assert closed == [True]
@@ -147,6 +153,7 @@ def test_p1_119_archive_driver_delegation_and_fifo_guard(
         fifo = tmp_path / "pipe.zip"
         os.mkfifo(fifo)
         panel.load(str(fifo))
+        wait_loaded(panel)
         assert not panel.error_banner.isHidden()
         assert safe_tr("Skipped special file '%s': not a regular file", str(fifo)) in panel.error_label.text()
     finally:
@@ -202,16 +209,19 @@ def test_p1_120_data_and_document_panels_reject_fifo_and_oversized_direct_load(
     doc_panel = DocumentPanel()
     try:
         data_panel.load(str(fifo_json))
+        wait_loaded(data_panel)
         assert not data_panel.error_banner.isHidden()
         assert "not a regular file" in data_panel.error_label.text() or "普通文件" in data_panel.error_label.text()
 
         doc_panel.load(str(fifo_doc))
+        wait_loaded(doc_panel)
         assert not doc_panel.error_banner.isHidden()
 
         monkeypatch.setattr(DataPanel, "MAX_RENDER_SIZE", 64)
         big_json = tmp_path / "direct_big.json"
         big_json.write_text('{"k": "' + ("x" * 200) + '"}', encoding="utf-8")
         data_panel.load(str(big_json))
+        wait_loaded(data_panel)
         assert not data_panel.error_banner.isHidden()
         assert data_panel.tree.topLevelItemCount() == 0
 
@@ -219,6 +229,7 @@ def test_p1_120_data_and_document_panels_reject_fifo_and_oversized_direct_load(
         big_doc = tmp_path / "direct_big.docx"
         big_doc.write_bytes(b"PK\x03\x04" + b"0" * 200)
         doc_panel.load(str(big_doc))
+        wait_loaded(doc_panel)
         assert not doc_panel.error_banner.isHidden()
     finally:
         data_panel.cleanup()
@@ -246,6 +257,7 @@ def test_p1_120_data_panel_enforces_node_cap_for_large_dicts_and_trees(
     panel = DataPanel()
     try:
         panel.load(str(large_dict_path))
+        wait_loaded(panel)
         assert panel.error_banner.isHidden()
         assert panel._truncated is True
         root = panel.tree.invisibleRootItem()
@@ -253,6 +265,7 @@ def test_p1_120_data_panel_enforces_node_cap_for_large_dicts_and_trees(
         assert "150" in root.child(50).text(0)
 
         panel.load(str(nested_xml_path))
+        wait_loaded(panel)
         assert panel.error_banner.isHidden()
         assert len(panel._all_items) <= 76
     finally:
@@ -347,7 +360,8 @@ def test_p1_121_dialog_set_hex_mode_cleans_up_previous_panel(
     assert current.is_hex_mode is True
     assert dlg.stack.count() == 1
     assert cleaned == [True]
-    assert deleted == [True]
+    assert deleted == []  # parked for the way back
+    assert dlg._pool.panels() == [prev] and prev.tree.topLevelItemCount() == 0
     assert dlg._action_hex_mode.isVisible()
 
 
@@ -426,6 +440,7 @@ def test_p1_126_markdown_panel_macos_label_dark_css_links_and_fifo(
         tm.apply("dark")
         panel = MarkdownPanel()
         panel.load(str(md_file))
+        wait_loaded(panel)
 
         # 1. macOS shortcut label preserved on load()
         assert panel.btn_toggle_mode.text() == tr("Source (⌘⇧V)")
@@ -439,6 +454,7 @@ def test_p1_126_markdown_panel_macos_label_dark_css_links_and_fifo(
 
         # Switching to light updates HTML and outline tree dynamically
         tm.apply("light")
+        wait_loaded(panel)
         assert "#24292e" in panel._rendered_html.lower()
         assert "#ffffff" in panel._rendered_html.lower()
 
@@ -470,6 +486,7 @@ def test_p1_126_markdown_panel_macos_label_dark_css_links_and_fifo(
         fifo = tmp_path / "pipe.md"
         os.mkfifo(fifo)
         panel.load(str(fifo))
+        wait_loaded(panel)
         assert "not a regular file" in panel.info_label.text() or "普通文件" in panel.info_label.text()
     finally:
         tm.apply("stylish")
@@ -520,6 +537,7 @@ def test_p1_135_spreadsheet_surfaces_iterator_errors_and_searches_unloaded_rows(
         big_csv.write_text("".join(lines), encoding="utf-8")
 
         panel.load(str(big_csv))
+        wait_loaded(panel)
         model = panel.table_view.model()
         assert model.rowCount() == 500
         assert model.canFetchMore() is True
@@ -561,6 +579,7 @@ def test_p1_136_sqlite_lazy_search_and_retranslate_ui(
     try:
         change_language("en")
         panel.load(str(db_path))
+        wait_loaded(panel)
         # Ensure background row count finishes or set explicitly
         panel._on_row_counted(panel._count_generation, "items", 10)
 
@@ -766,6 +785,7 @@ def test_p1_139_text_panel_highlighter_syncs_dark_theme_and_disconnects_on_clean
         assert panel.highlighter.is_dark is True
 
         panel.load(str(py_file))
+        wait_loaded(panel)
         qtbot.waitUntil(lambda: "def hello" in panel.code_viewer.toPlainText(), timeout=5000)
 
         tm.apply("light")
@@ -823,6 +843,7 @@ def test_p1_141_text_panel_fences_stale_initial_worker_signals_and_disconnects_o
     panel = TextPanel()
     qtbot.addWidget(panel)
     panel.load(str(f1))
+    wait_loaded(panel)
     qtbot.waitUntil(lambda: "first file content" in panel.code_viewer.toPlainText(), timeout=5000)
 
     # Simulate stale worker signals arriving with an old generation

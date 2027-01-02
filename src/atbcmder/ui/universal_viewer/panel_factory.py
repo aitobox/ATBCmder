@@ -14,6 +14,7 @@ from atbcmder.core import office_bridge
 from atbcmder.core.file_type_registry import (
     PanelId,
     ViewerResolution,
+    UNCAPPED_EXTENSIONS,
     max_render_size,
     panel_for_extension,
     resolve_viewer_panel,
@@ -39,8 +40,24 @@ _PANEL_MODULES: dict[PanelId, tuple[str, str]] = {
     PanelId.SQLITE: ("sqlite_panel", "SqlitePanel"),
     PanelId.ARCHIVE: ("archive_panel", "ArchiveInspectorPanel"),
     PanelId.EMAIL: ("email_panel", "EmailPanel"),
+    PanelId.MAILBOX: ("mailbox_panel", "MailboxPanel"),
+    PanelId.COMIC: ("comic_panel", "ComicPanel"),
     PanelId.FONT: ("font_panel", "FontPanel"),
     PanelId.NOTEBOOK: ("notebook_panel", "NotebookPanel"),
+    PanelId.CERTIFICATE: ("certificate_panel", "CertificatePanel"),
+    PanelId.DIFF: ("diff_panel", "DiffPanel"),
+    PanelId.HAR: ("har_panel", "HarPanel"),
+    PanelId.TORRENT: ("torrent_panel", "TorrentPanel"),
+    PanelId.ARRAY: ("array_panel", "ArrayPanel"),
+    PanelId.MODEL_HEADER: ("model_header_panel", "ModelHeaderPanel"),
+    PanelId.BYTECODE: ("bytecode_panel", "BytecodePanel"),
+    PanelId.GEO: ("geo_panel", "GeoPanel"),
+    PanelId.CALENDAR: ("people_panel", "CalendarPanel"),
+    PanelId.CONTACT: ("people_panel", "ContactPanel"),
+    PanelId.SUBTITLE: ("subtitle_panel", "SubtitlePanel"),
+    PanelId.EXECUTABLE: ("executable_panel", "ExecutablePanel"),
+    PanelId.DATASET: ("dataset_panel", "DatasetPanel"),
+    PanelId.MESH: ("mesh_panel", "MeshPanel"),
 }
 
 
@@ -72,6 +89,8 @@ def panel_class_for_extension(ext: str) -> type[BaseViewerPanel]:
 
 def apply_size_cap(cls: type[BaseViewerPanel], panel_id: PanelId, filepath: str) -> type[BaseViewerPanel]:
     """Swap *cls* for TextPanel when *filepath* exceeds the panel's render cap."""
+    if os.path.splitext(filepath)[1].lower() in UNCAPPED_EXTENSIONS:
+        return cls
     limit = getattr(cls, "MAX_RENDER_SIZE", None) or max_render_size(panel_id)
     if limit is not None:
         try:

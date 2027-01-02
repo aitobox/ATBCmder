@@ -1,6 +1,6 @@
 """EPUB path helpers and the ``epub://`` URL scheme registration.
 
-Kept free of ebooklib and widget imports so ``main.py`` can register the
+Kept free of widget imports so ``main.py`` can register the
 scheme cheaply before the ``QApplication`` exists (Qt WebEngine requires
 custom schemes to be registered that early).
 """

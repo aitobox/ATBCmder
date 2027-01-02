@@ -12,7 +12,7 @@ import subprocess
 import sys
 import threading
 import zipfile
-from typing import BinaryIO, Optional
+from typing import BinaryIO, Iterator, Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRunnable, QThreadPool, QTimer, Qt, QUrl, Signal
 from PySide6.QtWidgets import (
@@ -28,13 +28,15 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from PySide6.QtGui import QDesktopServices, QKeySequence, QPalette, QShortcut
+from PySide6.QtGui import QDesktopServices, QPalette
 
+from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.qt_utils import safe_disconnect
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .footer_bar import CenteredFooterBar
+from .html_zoom import HtmlZoomMixin
 from .iwork_quicklook import (
     QlmanageRunnable,
     QuickLookPreviewWidget,
@@ -45,7 +47,9 @@ from .iwork_quicklook import (
 )
 from atbcmder.platform.capabilities import feature_available
 from .ooxml_open import open_word_document
+from .odf_render import render_text_document
 from .pagination_capsule import PaginationCapsule
+from .panel_job import JobContext, PanelJobSlot
 from .search_bar import ViewerSearchBar
 from .document_search import DocumentSearch
 from .docx_render import DocxRenderer, extract_and_anchor_headings
@@ -304,15 +308,20 @@ class _DocxParseRunnable(QRunnable):
             self.signals.finished.emit(self._generation, self._filepath, None, 0, str(exc))
 
 
-class DocumentPanel(BaseViewerPanel):
+class DocumentPanel(HtmlZoomMixin, BaseViewerPanel):
     """Rich document viewing panel for Word (.docx, .doc), RTF, ODT, and Apple Pages (.pages)."""
 
-    MAX_RENDER_SIZE: int = 10 * 1024 * 1024
+    MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.DOCUMENT]
     ASYNC_PARSE_THRESHOLD: int = 128 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".docx", ".docm", ".dotx", ".dotm", ".doc", ".rtf", ".odt", ".pages"})
     REQUIRED_PACKAGES = ["python-docx"]
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = (
+        ViewerCapabilities.SEARCH
+        | ViewerCapabilities.SEARCH_OPTIONS
+        | ViewerCapabilities.ZOOM
+        | ViewerCapabilities.EDIT_HANDOFF
+    )
 
     #: Emitted when document parsing/rendering finishes (sync or async).
     document_loaded = Signal()
@@ -333,6 +342,7 @@ class DocumentPanel(BaseViewerPanel):
         # Keep signal objects of running workers alive until they report.
         self._textutil_jobs: dict[int, QObject] = {}
         self._parse_jobs: dict[int, QObject] = {}
+        self._odt_job = PanelJobSlot(self)
         self._ql_jobs: dict[int, QObject] = {}
         self._last_pages: list[str] = []
         self._last_total_words: int = 0
@@ -442,14 +452,12 @@ class DocumentPanel(BaseViewerPanel):
 
         layout.addWidget(self.footer_widget)
 
-        # Zoom shortcuts
-        self._zoom_in = QShortcut(QKeySequence.StandardKey.ZoomIn, self)
-        self._zoom_in.activated.connect(self.browser.zoomIn)
-        self._zoom_out = QShortcut(QKeySequence.StandardKey.ZoomOut, self)
-        self._zoom_out.activated.connect(self.browser.zoomOut)
-
         self._connect_theme_signal()
         self._apply_theme()
+
+    @property
+    def is_loading(self) -> bool:
+        return bool(self._parse_jobs or self._ql_jobs or self._odt_job.is_running or self._textutil_generation in self._textutil_jobs)
 
     def _connect_theme_signal(self) -> None:
         if self._theme_connected:
@@ -492,6 +500,9 @@ class DocumentPanel(BaseViewerPanel):
                 self.info_lbl.setStyleSheet(f"color: #8c959f; font-size: {font_px('caption')}px;")
         finally:
             self._updating_theme = False
+        self.render_zoomed()
+
+    def render_zoomed(self) -> None:
         if self._last_pages:
             self._render_pages(self._last_pages, self._last_total_words, preserve_page=self._current_page)
 
@@ -693,6 +704,7 @@ class DocumentPanel(BaseViewerPanel):
         self._is_loaded = True
         self._textutil_generation += 1  # drop any conversion still running
         self._parse_generation += 1
+        self._odt_job.cancel()
         self._cancel_quicklook_job()
         self.ql_preview.clear_preview()
         self.content_stack.setCurrentWidget(self.browser)
@@ -744,7 +756,10 @@ class DocumentPanel(BaseViewerPanel):
                 else (st.st_size >= self.async_parse_threshold)
             )
             self._load_docx(filepath, use_async=use_async)
-        elif ext in {".doc", ".rtf", ".odt"}:
+        elif ext == ".odt":
+            self._load_odt(filepath, use_async=(
+                async_load if async_load is not None else st.st_size >= self.async_parse_threshold))
+        elif ext in {".doc", ".rtf"}:
             self._load_legacy_doc(filepath, ext)
         else:
             self._load_docx(filepath, use_async=bool(async_load))
@@ -822,7 +837,7 @@ class DocumentPanel(BaseViewerPanel):
 
             css = _build_doc_css(self._is_dark_theme())
             full_html = f"<html><head>{css}</head><body>{''.join(cards)}</body></html>"
-            self.browser.setHtml(full_html)
+            self.browser.setHtml(self.zoomed(full_html))
 
             # Index page header block numbers via unique internal anchors (immune to body text matches).
             self._page_start_blocks.clear()
@@ -896,6 +911,28 @@ class DocumentPanel(BaseViewerPanel):
             self._show_error(safe_tr("Could not read DOCX document: %s", str(e)))
             self.browser.setPlainText(tr("Unable to display document."))
             self._render_pages([], 0)
+
+    def _load_odt(self, filepath: str, *, use_async: bool) -> None:
+        width = max(240, self.browser.viewport().width() - 80)
+
+        def work(context: JobContext) -> tuple[list[str], int]:
+            with _open_regular_binary(filepath) as stream:
+                return render_text_document(stream, max_image_width=width, check=context.check)
+
+        def fail(error: Exception) -> None:
+            _log.debug("Could not read %s as OpenDocument: %s", filepath, error)
+            self._load_legacy_doc(filepath, ".odt")
+
+        if use_async:
+            self.browser.setPlainText(tr("Loading document…"))
+            self._odt_job.start(work, on_done=lambda result: self._apply_docx_result(*result), on_error=fail)
+            return
+        try:
+            result = work(JobContext(lambda _value: None))
+        except Exception as exc:  # damaged files fail in many ways
+            fail(exc)
+            return
+        self._apply_docx_result(*result)
 
     def _on_docx_parsed(
         self,
@@ -1022,6 +1059,7 @@ class DocumentPanel(BaseViewerPanel):
         super().cleanup()
         self._textutil_generation += 1
         self._parse_generation += 1
+        self._odt_job.cancel()
         self._cancel_quicklook_job()
         self._parse_jobs.clear()
         self._ql_jobs.clear()
@@ -1057,6 +1095,9 @@ class DocumentPanel(BaseViewerPanel):
     def closeEvent(self, event) -> None:
         self.cleanup()
         super().closeEvent(event)
+
+    def text_parts(self) -> Iterator[str]:
+        yield self.browser.toPlainText()
 
     def retranslate_ui(self) -> None:
         if hasattr(self, "outline_btn"):

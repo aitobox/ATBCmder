@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import os
+from collections.abc import Sequence
 from typing import Any, Optional
 
 from PySide6.QtCore import QLocale, QSize
@@ -21,6 +22,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import ptr, safe_tr, tr
 from atbcmder.core.image_metadata import format_file_size
+from atbcmder.core.media_chapters import Chapter
 from atbcmder.core.theme_metrics import insets, space
 from atbcmder.ui.utils import _is_dark_mode
 from .video_osd_overlay import format_time_ms
@@ -101,6 +103,9 @@ def collect_media_info(
     filepath: str,
     player: Optional[QMediaPlayer] = None,
     external_subtitles: Optional[list[str]] = None,
+    *,
+    hardware: Optional[bool] = None,
+    chapters: Sequence[Chapter] = (),
 ) -> list[tuple[str, list[tuple[str, str]]]]:
     """Collect categorized media metadata from file stats, ``QMediaPlayer``, and ``mutagen``."""
     sections: list[tuple[str, list[tuple[str, str]]]] = []
@@ -173,6 +178,8 @@ def collect_media_info(
     hdr = _meta_value(meta, QMediaMetaData.Key.HasHdrContent)
     if hdr is True:
         video_rows.append((tr("HDR"), tr("Yes")))
+    if hardware is not None:
+        video_rows.append((tr("Hardware Decoding"), tr("Yes") if hardware else tr("No")))
     if video_rows:
         sections.append((tr("Video"), video_rows))
 
@@ -254,8 +261,37 @@ def collect_media_info(
 
     if track_rows:
         sections.append((tr("Tracks"), track_rows))
+    if chapters:
+        sections.append((tr("Chapters"), [
+            (format_time_ms(chapter.start_ms), chapter.title) for chapter in chapters]))
 
     return sections
+
+
+def playback_facts(
+    player: QMediaPlayer, *, is_video: bool, hardware: Optional[bool], subtitle: str) -> tuple[str, str]:
+    """Codecs, bit rates and tracks that are playing: in one short line, and explained line by line."""
+    meta = player.metaData()
+    short: list[str] = []
+    lines: list[str] = []
+
+    def add(label: str, value: str, brief: str = "") -> None:
+        if value:
+            short.append(brief or value)
+            lines.append(f"{label}: {value}")
+
+    if is_video:
+        codec = _meta_string(meta, QMediaMetaData.Key.VideoCodec)
+        add(tr("Video Codec"), codec, codec + {True: " (HW)", False: " (SW)"}.get(hardware, ""))
+        if codec and hardware is not None:
+            lines.append(f"{tr('Hardware Decoding')}: {tr('Yes') if hardware else tr('No')}")
+    add(tr("Audio Codec"), _meta_string(meta, QMediaMetaData.Key.AudioCodec))
+    add(tr("Audio Bitrate"), _format_bitrate(_meta_value(meta, QMediaMetaData.Key.AudioBitRate)))
+    tracks, active = player.audioTracks(), player.activeAudioTrack()
+    if len(tracks) > 1 and 0 <= active < len(tracks):
+        add(tr("Audio Track"), format_track_label(tracks[active], active, tr("Audio Track")))
+    add(tr("Subtitle Track"), subtitle, subtitle if len(subtitle) <= 24 else subtitle[:23] + "…")
+    return "  •  ".join(short), "\n".join(lines)
 
 
 class MediaInfoDialog(QDialog):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from atbcmder.core.file_type_registry import PanelId, max_render_size
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
 from atbcmder.ui.universal_viewer.markdown_panel import MarkdownPanel
 from atbcmder.ui.universal_viewer.text_panel import TextPanel
@@ -49,7 +50,7 @@ def test_open_file_switches_between_panels_by_size(tmp_path: Path, qapp, monkeyp
 
 
 def test_default_cap_is_reasonable() -> None:
-    assert MarkdownPanel.MAX_RENDER_SIZE == 5 * 1024 * 1024
+    assert MarkdownPanel.MAX_RENDER_SIZE == max_render_size(PanelId.MARKDOWN)
 
 
 def test_missing_markdown_still_uses_markdown_panel(tmp_path: Path, qapp) -> None:

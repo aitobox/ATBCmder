@@ -48,6 +48,7 @@ class SqliteObjectTree(QTreeWidget):
         self.schema_loader: Callable[[str], Optional[TableSchema]] = lambda _name: None
         self._objects: list[TreeObject] = []
         self._counts: dict[str, int] = {}
+        self._approximate: set[str] = set()
         self._filter = ""
         self._groups: dict[str, QTreeWidgetItem] = {}
         self.currentItemChanged.connect(self._on_current_changed)
@@ -59,6 +60,7 @@ class SqliteObjectTree(QTreeWidget):
         """Replace the tree without emitting a selection."""
         self._objects = list(objects)
         self._counts = {}
+        self._approximate = set()
         self._rebuild()
 
     def set_filter(self, text: str) -> None:
@@ -66,15 +68,17 @@ class SqliteObjectTree(QTreeWidget):
         self._filter = text.strip().lower()
         self._rebuild()
 
-    def set_row_count(self, name: str, count: int) -> None:
+    def set_row_count(self, name: str, count: int, *, approximate: bool = False) -> None:
         self._counts[name] = count
+        (self._approximate.add if approximate else self._approximate.discard)(name)
         item = self._find(name)
         if item is not None:
             item.setText(0, self._label(name))
 
     def _label(self, name: str) -> str:
         count = self._counts.get(name, -1)
-        return f"{name} ({count:,})" if count >= 0 else name
+        mark = "~" if name in self._approximate else ""
+        return f"{name} ({mark}{count:,})" if count >= 0 else name
 
     def _rebuild(self) -> None:
         current = self.current_object()

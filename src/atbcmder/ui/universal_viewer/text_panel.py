@@ -4,6 +4,7 @@ TextPanel — Enhanced plain-text and hex viewer panel for the Universal Viewer.
 Assembles CodeViewerWidget, ViewerSearchBar, ViewerStatusBar, PygmentsHighlighter,
 and FileTailWatcher to provide a modern, fast, and feature-rich text viewing experience.
 Supports chunked streaming of massive files (> 1MB) with a pagination navigation bar.
+Hex mode shows a HexView, which reads only the rows on screen.
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ from pathlib import Path
 from typing import Any, BinaryIO, Optional
 
 from PySide6.QtCore import QEvent, Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QColor, QTextCursor, QTextFormat
+from PySide6.QtGui import QAction, QColor, QKeyEvent, QKeySequence, QTextCursor, QTextFormat
 from PySide6.QtWidgets import (
     QHBoxLayout, QInputDialog, QLabel, QPushButton, QSlider,
     QTextEdit, QVBoxLayout, QWidget
@@ -33,17 +34,19 @@ from ...utils.encoding_utils import (
 )
 from ...utils.qt_utils import retire_cancelled_thread
 from .base_panel import BaseViewerPanel, ViewerCapabilities
+from .byte_search import Match, byte_pattern, find_bytes, quick_needle
 from .code_viewer import CodeViewerWidget
-from .hex_inspector import (
-    HexDataInspector,
-    build_hex_dump,
-    offset_from_hex_line,
-    parse_offset_input,
-)
+from .hex_inspector import HexDataInspector, build_hex_dump, parse_offset_input
+from .hex_view import HexView
 from .highlighter_pygments import PygmentsHighlighter
+from .log_filter_bar import LogFilterBar, level_colors
+from .log_levels import line_level, looks_like_log
+from .panel_job import JobContext, PanelJobSlot
 from .search_bar import ViewerSearchBar
 from .status_bar import ViewerStatusBar
 from .tail_watcher import FileTailWatcher
+from .text_sections import find_section
+from .viewer_palette import viewer_palette
 from atbcmder.core.theme_metrics import font_px, insets, space
 
 
@@ -246,8 +249,8 @@ class FileLoaderWorker(QThread):
             is_wide_utf = (bom_match is not None) or _is_wide_utf_encoding(self.encoding)
 
             if b"\x00" in raw and not self.hex_mode and not is_wide_utf:
-                self.hex_mode = True
-                self.hex_mode_detected.emit(True)
+                self.hex_mode_detected.emit(True)  # the panel reads the bytes itself
+                return
 
             if self.hex_mode:
                 if not is_eof and actual_bytes > 16:
@@ -438,9 +441,8 @@ _LOG_COLOR_EXTENSIONS: frozenset[str] = frozenset({
     ".log", ".out", ".err", ".trace", ".syslog", ".access", ".combined",
 })
 
-_LOG_LEVEL_RE = re.compile(
-    r"\b(FATAL|CRITICAL|ERROR|WARN(?:ING)?|INFO|DEBUG|TRACE)\b"
-)
+#: Characters looked at to recognise a log.
+LOG_SAMPLE_CHARS: int = 64 * 1024
 
 
 class TextPanel(BaseViewerPanel):
@@ -451,6 +453,7 @@ class TextPanel(BaseViewerPanel):
     MAX_SEARCH_MATCHES: int = 100_000
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+    REUSABLE = True
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -472,9 +475,12 @@ class TextPanel(BaseViewerPanel):
         self._theme_connected: bool = False
         self._saved_line_numbers_visible: bool = True
         self._syntax_language_override: Optional[str] = None
-        self._pending_hex_target_offset: Optional[int] = None
         self._tail_paused: bool = False
         self._programmatic_scroll: bool = False
+        self._is_log: bool = False
+        #: Bookmarked lines of each loaded chunk, by its offset in the file.
+        self._bookmarks: dict[int, set[int]] = {}
+        self._hex_search = PanelJobSlot(self)
 
         # Managed single-shot timer for seamless stream scheduling
         self._stream_timer: QTimer = QTimer(self)
@@ -495,6 +501,10 @@ class TextPanel(BaseViewerPanel):
 
         self._setup_ui()
         self._connect_signals()
+
+    @property
+    def is_loading(self) -> bool:
+        return self._is_streaming or (self._hex_mode and self.hex_view.is_loading)
 
     def _is_dark_theme(self) -> bool:
         if ThemeManager.instance().is_dark():
@@ -525,6 +535,8 @@ class TextPanel(BaseViewerPanel):
         self.highlighter.set_theme(dark)
         self.hex_inspector.apply_theme(dark)
         self._style_tail_pause_pill(dark)
+        self.log_bar.apply_theme()
+        self.hex_view.viewport().update()
         self._update_extra_selections()
 
     def changeEvent(self, event: QEvent) -> None:
@@ -546,11 +558,9 @@ class TextPanel(BaseViewerPanel):
         return self._hex_mode
 
     @property
-    def _effective_stream_threshold(self) -> int:
-        """Return auto-stream threshold (lowered to 2MB in hex mode due to ~5x formatted text expansion)."""
-        if self._hex_mode:
-            return min(self.auto_stream_threshold, 2 * 1024 * 1024)
-        return self.auto_stream_threshold
+    def active_view(self) -> QWidget:
+        """The widget that shows the file: the text or the hex view."""
+        return self.hex_view if self._hex_mode else self.code_viewer
 
     def _setup_ui(self) -> None:
         """Initialize UI layout, code viewer, search bar, nav bar, and status bar."""
@@ -572,7 +582,14 @@ class TextPanel(BaseViewerPanel):
         self.highlighter = PygmentsHighlighter(self.code_viewer.document())
         self.highlighter.set_theme(ThemeManager.instance().is_dark())
 
+        self.log_bar = LogFilterBar(self.code_viewer, self)
+        self._main_layout.addWidget(self.log_bar)
         self._main_layout.addWidget(self.code_viewer, stretch=1)
+
+        self.hex_view = HexView(self)
+        self.hex_view.setFont(self.code_viewer.font())
+        self.hex_view.hide()
+        self._main_layout.addWidget(self.hex_view, stretch=1)
 
         # Overlay Loading Label
         self.overlay_label = QLabel(self.code_viewer)
@@ -626,6 +643,24 @@ class TextPanel(BaseViewerPanel):
         # 7. Tail Watcher
         self.tail_watcher = FileTailWatcher(self)
 
+        # 8. Whitespace, bookmarks and sections: context menu and Alt+letter keys
+        self._action_whitespace = QAction(self)
+        self._action_whitespace.setCheckable(True)
+        self._action_whitespace.toggled.connect(self.code_viewer.set_whitespace_visible)
+        self._key_actions: dict[Qt.Key, QAction] = {}
+        for key, slot in (
+            (Qt.Key.Key_I, self._action_whitespace.toggle),
+            (Qt.Key.Key_B, self.toggle_bookmark),
+            (Qt.Key.Key_N, lambda: self.go_to_bookmark(1)),
+            (Qt.Key.Key_P, lambda: self.go_to_bookmark(-1)),
+            (Qt.Key.Key_J, lambda: self.go_to_section(1)),
+            (Qt.Key.Key_K, lambda: self.go_to_section(-1)),
+        ):
+            action = QAction(self)
+            action.triggered.connect(lambda _checked=False, run=slot: run())
+            self._key_actions[key] = action
+        self._retranslate_actions()
+
     def _style_tail_pause_pill(self, is_dark: bool) -> None:
         if is_dark:
             bg, fg, border, hover = "#3b2e13", "#ffd580", "#d29922", "#4f3d18"
@@ -661,6 +696,12 @@ class TextPanel(BaseViewerPanel):
         self.search_bar.find_next_requested.connect(self.find_next)
         self.search_bar.find_prev_requested.connect(self.find_prev)
         self.search_bar.closed.connect(self._on_search_closed)
+
+        self.hex_view.offset_changed.connect(self._on_hex_offset_changed)
+        self.hex_view.selection_changed.connect(lambda _count: self._show_hex_position())
+        self.code_viewer.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.code_viewer.customContextMenuRequested.connect(self._show_context_menu)
+        self.log_bar.finished.connect(self._on_lines_filtered)
 
         # Hex Data Inspector Go to Offset trigger
         self.hex_inspector.goto_offset_requested.connect(self.goto_offset_dialog)
@@ -757,8 +798,6 @@ class TextPanel(BaseViewerPanel):
         """Snap *offset* to 16-byte hex row or wide UTF code-unit boundaries."""
         if offset <= 0:
             return 0
-        if self._hex_mode:
-            return offset - (offset % 16)
         if self._detected_encoding:
             unit_size, _ = _wide_codec_unit_info(resolve_codec_name(self._detected_encoding))
             if unit_size > 1:
@@ -767,6 +806,7 @@ class TextPanel(BaseViewerPanel):
 
     def _retire_search_worker(self) -> None:
         """Cancel, detach, and retire any active background search worker."""
+        self._hex_search.cancel()
         self._search_debounce_timer.stop()
         worker = self._search_worker
         if worker is None:
@@ -800,22 +840,24 @@ class TextPanel(BaseViewerPanel):
 
     def _sync_hex_ui_state(self) -> None:
         """Synchronize line-number gutter, Hex Data Inspector, language selector, and nav bar."""
-        if self._hex_mode:
-            if self.code_viewer.line_numbers_visible:
-                self._saved_line_numbers_visible = True
-            self.code_viewer.toggle_line_numbers(False)
-            self.hex_inspector.show()
-            self.status_bar.set_language_visible(False)
+        hex_mode = self._hex_mode
+        if hex_mode and self.code_viewer.line_numbers_visible:
+            self._saved_line_numbers_visible = True
+        self.code_viewer.toggle_line_numbers(self._saved_line_numbers_visible and not hex_mode)
+        self.hex_inspector.setVisible(hex_mode)
+        self.status_bar.set_language_visible(not hex_mode)
+        had_focus = self.code_viewer.hasFocus() or self.hex_view.hasFocus()
+        self.hex_view.setVisible(hex_mode)
+        self.code_viewer.setVisible(not hex_mode)
+        self.setFocusProxy(self.active_view)
+        if had_focus:
+            self.active_view.setFocus()
+        if hex_mode:
+            self.log_bar.stop()
         else:
-            self.code_viewer.toggle_line_numbers(self._saved_line_numbers_visible)
-            self.hex_inspector.hide()
+            self.hex_view.clear()
             self.hex_inspector.clear()
-            self.status_bar.set_language_visible(True)
-
-        if self._file_size > self._effective_stream_threshold:
-            self.nav_widget.show()
-        else:
-            self.nav_widget.hide()
+        self.nav_widget.setVisible(not hex_mode and self._file_size > self.auto_stream_threshold)
 
     def _apply_syntax_highlighting(self) -> None:
         """Configure syntax highlighter & status bar from mode, override, and file path."""
@@ -837,7 +879,7 @@ class TextPanel(BaseViewerPanel):
             return
 
         ext = Path(self._filepath).suffix.lower() if self._filepath else ""
-        if not self._filepath or ext in _UNHIGHLIGHTED_EXTENSIONS:
+        if not self._filepath or self._is_log or ext in _UNHIGHLIGHTED_EXTENSIONS:
             self.highlighter.setDocument(None)
             self.status_bar.update_language("text", is_auto=True)
         else:
@@ -873,6 +915,9 @@ class TextPanel(BaseViewerPanel):
         self.hex_inspector.clear()
         self.nav_widget.hide()
         self.overlay_label.hide()
+        self._hex_mode = False
+        self._sync_hex_ui_state()
+        self.log_bar.stop()
         self.code_viewer.setPlainText(message)
         self.status_bar.update_file_info(0)
 
@@ -896,7 +941,6 @@ class TextPanel(BaseViewerPanel):
         self._hex_mode = hex_mode
         self._detected_encoding = encoding
         self._syntax_language_override = None
-        self._pending_hex_target_offset = None
         self._pending_search_continue = False
         self._tail_paused = False
         self.tail_pause_pill.hide()
@@ -904,6 +948,10 @@ class TextPanel(BaseViewerPanel):
         self._loaded_bytes = 0
         self._is_streaming = False
         self._stream_eof = False
+        self._is_log = False
+        self._bookmarks = {}
+        self.code_viewer.set_bookmarks(set())
+        self.log_bar.stop()
 
         if encoding:
             self.status_bar.update_encoding(encoding)
@@ -963,7 +1011,6 @@ class TextPanel(BaseViewerPanel):
         self._loaded_bytes = 0
         self._detected_encoding = None
         self._syntax_language_override = None
-        self._pending_hex_target_offset = None
         self._pending_search_continue = False
         self._search_matches.clear()
         self._current_match_index = -1
@@ -971,6 +1018,11 @@ class TextPanel(BaseViewerPanel):
         self.search_bar.hide()
         self.hex_inspector.hide()
         self.hex_inspector.clear()
+        self.hex_view.clear()
+        self.log_bar.stop()
+        self._is_log = False
+        self._bookmarks = {}
+        self.code_viewer.set_bookmarks(set())
 
         self.code_viewer.clear()
         self._filepath = ""
@@ -978,11 +1030,12 @@ class TextPanel(BaseViewerPanel):
         self._current_offset = 0
 
     def toggle_hex_mode(self, enabled: Optional[bool] = None) -> None:
-        """Toggle or set hex viewing mode."""
-        if enabled is None:
-            self._hex_mode = not self._hex_mode
-        else:
-            self._hex_mode = enabled
+        """Toggle or set hex viewing mode, staying at about the same place of a long file."""
+        was_hex = self._hex_mode
+        self._hex_mode = not was_hex if enabled is None else enabled
+        if was_hex and not self._hex_mode:
+            long = self._file_size > self.auto_stream_threshold
+            self._current_offset = self.hex_view.top_offset if long else 0
 
         if self._hex_mode and self.tail_watcher.is_tailing:
             self.toggle_tail_mode(False)
@@ -994,6 +1047,7 @@ class TextPanel(BaseViewerPanel):
     def apply_viewer_settings(self, cfg: Any = None) -> None:
         """Apply viewer settings to internal code viewer."""
         self.code_viewer.apply_viewer_settings(cfg)
+        self._sync_hex_font()
 
     def toggle_word_wrap(self, enabled: Optional[bool] = None) -> None:
         """Toggle or set word wrap mode in code viewer."""
@@ -1131,35 +1185,114 @@ class TextPanel(BaseViewerPanel):
         if not self._hex_mode:
             self.toggle_hex_mode(True)
 
-        if self._current_offset <= target < self._current_offset + self._loaded_bytes:
-            self._focus_hex_offset(target)
-            return True
-
-        self._pending_hex_target_offset = target
-        self._current_offset = target - (target % 16)
-        self._sync_slider()
-        self._load_current_chunk()
+        self.hex_view.go_to(target, center=True)
         return True
 
-    def _focus_hex_offset(self, byte_offset: int) -> None:
-        """Move cursor to the hex dump row/column for *byte_offset* and update inspector."""
-        row = max(0, (byte_offset - self._current_offset) // 16)
-        byte_in_row = (byte_offset - self._current_offset) % 16
-        block = self.code_viewer.document().findBlockByNumber(row)
-        if not block.isValid():
+    def _sync_hex_font(self) -> None:
+        self.hex_view.setFont(self.code_viewer.font())
+        self.hex_view.refresh_metrics()
+
+    def _open_hex_view(self) -> None:
+        """Show the file in the hex view, at the offset the text view had."""
+        self._load_generation += 1
+        self._stream_timer.stop()
+        self._retire_active_worker()
+        self._retire_search_worker()
+        self._is_streaming = False
+        self._stream_eof = True
+        self._search_matches.clear()
+        self._current_match_index = -1
+        self.overlay_label.hide()
+        self.code_viewer.clear()
+        self.status_bar.update_eol_format("")
+        self.status_bar.update_file_info(self._file_size)
+        path = self._filepath
+
+        def read(offset: int, count: int) -> bytes:
+            with _open_regular_binary(path) as stream:
+                stream.seek(offset)
+                return stream.read(count)
+
+        self.hex_view.set_source(self._file_size, read, self._current_offset)
+        if self.search_bar.isVisible() and self.search_bar.search_text:
+            self._perform_search()
+
+    def _on_hex_offset_changed(self, offset: int) -> None:
+        if self._hex_mode:
+            self.hex_inspector.inspect_offset(offset, self.hex_view.bytes_at_cursor(16))
+            self._show_hex_position()
+
+    def _show_hex_position(self) -> None:
+        if self._hex_mode:
+            self.status_bar.update_hex_position(self.hex_view.cursor_offset, self.hex_view.selected_range()[1])
+
+    # -- whitespace, bookmarks and sections --------------------------------
+
+    def _show_context_menu(self, position: Any) -> None:
+        menu = self.code_viewer.createStandardContextMenu()
+        menu.addSeparator()
+        for action in self._key_actions.values():
+            menu.addAction(action)
+        menu.exec(self.code_viewer.viewport().mapToGlobal(position))
+        menu.deleteLater()
+
+    def event(self, event: QEvent) -> bool:
+        # Claim the keys below before window shortcuts see them.
+        if event.type() == QEvent.Type.ShortcutOverride and self._key_action(event) is not None:
+            event.accept()
+            return True
+        return super().event(event)
+
+    def _key_action(self, event: Any) -> Optional[QAction]:
+        if self._hex_mode or event.modifiers() != Qt.KeyboardModifier.AltModifier or not self.code_viewer.hasFocus():
+            return None
+        return self._key_actions.get(event.key())
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        action = self._key_action(event)
+        if action is None:
+            super().keyPressEvent(event)
             return
-        line_text = block.text()
-        addr_sep = line_text.find("  ")
-        col_in_line = 0
-        if addr_sep >= 0:
-            hex_start = addr_sep + 2
-            extra_gap = 1 if byte_in_row >= 8 else 0
-            col_in_line = min(len(line_text), hex_start + byte_in_row * 3 + extra_gap)
-        cursor = self.code_viewer.textCursor()
-        cursor.setPosition(block.position() + col_in_line)
-        self.code_viewer.setTextCursor(cursor)
-        self.code_viewer.centerCursor()
-        self._update_hex_inspector_for_offset(byte_offset)
+        action.trigger()
+        event.accept()
+
+    def toggle_bookmark(self) -> None:
+        """Mark the current line, or remove its mark."""
+        if not self._hex_mode:
+            self.code_viewer.toggle_bookmark()
+
+    def go_to_bookmark(self, step: int) -> None:
+        """Go to the next (1) or previous (-1) marked line."""
+        if self._hex_mode:
+            return
+        if self.code_viewer.go_to_bookmark(step):
+            self.log_bar.reveal(self.code_viewer.textCursor().block())
+        else:
+            self.status_bar.show_message(tr("No Bookmarks Found"))
+
+    def go_to_section(self, step: int) -> None:
+        """Go to the next (1) or previous (-1) heading, definition or, in logs, problem."""
+        if not self._hex_mode:
+            block = find_section(self.code_viewer.textCursor().block(), step, log=self._is_log)
+            if block is not None:
+                self.code_viewer.goto_line(block.blockNumber() + 1)
+
+    # -- logs --------------------------------------------------------------
+
+    def _detect_log(self, content: str) -> None:
+        """Offer severity filters when *content*, the start of the loaded text, is a log."""
+        if not self._is_log and looks_like_log(content[:LOG_SAMPLE_CHARS].splitlines()):
+            self._is_log = True
+            self._apply_syntax_highlighting()
+        if self._is_log:
+            self.log_bar.start()
+
+    def _on_lines_filtered(self) -> None:
+        """Read on when the filter leaves too few lines to scroll."""
+        self._update_extra_selections()
+        if (not self._stream_eof and not self._is_streaming and self._loaded_bytes < self.max_stream_limit
+                and self.code_viewer.verticalScrollBar().maximum() <= 0):
+            self._load_next_stream_chunk()
 
     def change_encoding(self, encoding_name: str) -> None:
         """Switch character decoding scheme and reload current chunk."""
@@ -1177,14 +1310,17 @@ class TextPanel(BaseViewerPanel):
     def zoom_in(self) -> None:
         """Increase code viewer font size."""
         self.code_viewer.zoom_in()
+        self._sync_hex_font()
 
     def zoom_out(self) -> None:
         """Decrease code viewer font size."""
         self.code_viewer.zoom_out()
+        self._sync_hex_font()
 
     def zoom_reset(self) -> None:
         """Reset code viewer font size to default."""
         self.code_viewer.zoom_reset()
+        self._sync_hex_font()
 
     def reset_zoom(self) -> None:
         self.zoom_reset()
@@ -1201,6 +1337,23 @@ class TextPanel(BaseViewerPanel):
         self.hex_inspector.retranslate_ui()
         self.search_bar.retranslate_ui()
         self.status_bar.retranslate_ui()
+        self.log_bar.retranslate_ui()
+        self._retranslate_actions()
+        self._show_hex_position()
+
+    def _retranslate_actions(self) -> None:
+        self._action_whitespace.setText(tr("Show &Whitespace and EOL"))
+        titles = {
+            Qt.Key.Key_I: tr("Show &Whitespace and EOL"),
+            Qt.Key.Key_B: tr("Toggle Bookmark"),
+            Qt.Key.Key_N: tr("Next Bookmark"),
+            Qt.Key.Key_P: tr("Previous Bookmark"),
+            Qt.Key.Key_J: tr("Next Section"),
+            Qt.Key.Key_K: tr("Previous Section"),
+        }
+        for key, title in titles.items():
+            shortcut = QKeySequence(Qt.KeyboardModifier.AltModifier | key)
+            self._key_actions[key].setText(f"{title}\t{shortcut.toString(QKeySequence.SequenceFormat.NativeText)}")
 
     def resizeEvent(self, event: Any) -> None:
         """Handle widget resize event and adjust overlay geometry."""
@@ -1213,25 +1366,10 @@ class TextPanel(BaseViewerPanel):
     # Cursor & Selection Tracking
     # ------------------------------------------------------------------
 
-    def _read_hex_sample(self, byte_offset: int, length: int = 16) -> bytes:
-        """Read up to *length* raw bytes from the current file at *byte_offset*."""
-        if not self._filepath or byte_offset < 0:
-            return b""
-        try:
-            with _open_regular_binary(self._filepath) as fh:
-                fh.seek(byte_offset)
-                return fh.read(length)
-        except OSError:  # unreadable or removed file; return empty hex inspector sample
-            return b""
-
-    def _update_hex_inspector_for_offset(self, byte_offset: int) -> None:
-        if not self._hex_mode:
-            return
-        raw = self._read_hex_sample(byte_offset, 16)
-        self.hex_inspector.inspect_offset(byte_offset, raw)
-
     def _on_cursor_changed(self) -> None:
         """Update line/col, selection info, and Hex Data Inspector when cursor moves."""
+        if self._hex_mode:
+            return
         cursor = self.code_viewer.textCursor()
         line = cursor.blockNumber() + 1
         col = cursor.positionInBlock() + 1
@@ -1242,11 +1380,6 @@ class TextPanel(BaseViewerPanel):
         char_count = len(sel_text)
         byte_count = len(sel_text.encode("utf-8")) if char_count > 0 else 0
         self.status_bar.update_selection(char_count, byte_count)
-
-        if self._hex_mode:
-            byte_offset = offset_from_hex_line(cursor.block().text(), cursor.positionInBlock())
-            if byte_offset is not None:
-                self._update_hex_inspector_for_offset(byte_offset)
 
         self._update_extra_selections()
 
@@ -1278,7 +1411,7 @@ class TextPanel(BaseViewerPanel):
             return
 
         char_count = self.code_viewer.document().characterCount()
-        if char_count <= self._search_sync_threshold:
+        if not self._hex_mode and char_count <= self._search_sync_threshold:
             self._perform_search()
         else:
             self._search_debounce_timer.start(self._search_debounce_ms)
@@ -1289,6 +1422,9 @@ class TextPanel(BaseViewerPanel):
 
     def _start_async_search(self) -> None:
         """Launch a generation-guarded background search worker over the current buffer."""
+        if self._hex_mode:
+            self._search_bytes()
+            return
         query = self.search_bar.search_text
         if not query:
             self._search_matches.clear()
@@ -1322,8 +1458,42 @@ class TextPanel(BaseViewerPanel):
         self._search_worker = None
         self._apply_search_results(matches, regex_error)
 
+    def _search_bytes(self) -> None:
+        """Search the whole file for the query; the first match is shown while reading goes on."""
+        self._retire_search_worker()
+        bar, path, limit = self.search_bar, self._filepath, self.MAX_SEARCH_MATCHES
+        if not bar.search_text or not path:
+            self._apply_search_results([], "")
+            return
+        try:
+            pattern = byte_pattern(
+                bar.search_text, case_sensitive=bar.case_sensitive, whole_word=bar.whole_word, is_regex=bar.is_regex)
+        except re.error as exc:
+            self._apply_search_results([], str(exc))
+            return
+        needle = quick_needle(bar.search_text, is_regex=bar.is_regex)
+
+        def work(ctx: JobContext) -> list[Match]:
+            with _open_regular_binary(path) as stream:
+                return find_bytes(
+                    stream, pattern, limit=limit, needle=needle, check=ctx.check, publish=ctx.publish)
+
+        def show(matches: list[Match]) -> None:
+            if self._search_matches and matches:  # more of the matches already shown
+                self._search_matches = matches
+                bar.set_match_info(self._current_match_index + 1, len(matches))
+            else:
+                self._apply_search_results(matches, "")
+
+        self._search_matches = []
+        self._hex_search.start(
+            work, on_done=show, on_partial=show, on_error=lambda _error: self._apply_search_results([], ""))
+
     def _perform_search(self) -> None:
         """Search current document buffer synchronously and highlight all matches."""
+        if self._hex_mode:
+            self._search_bytes()
+            return
         self._search_generation += 1
         self._retire_search_worker()
 
@@ -1377,7 +1547,8 @@ class TextPanel(BaseViewerPanel):
             self._pending_search_continue = False
             self.status_bar.clear_message()
             # Pick match closest to current cursor position
-            current_pos = self.code_viewer.textCursor().selectionStart()
+            current_pos = (self.hex_view.cursor_offset if self._hex_mode
+                           else self.code_viewer.textCursor().selectionStart())
             idx = 0
             for i, (start, _length) in enumerate(matches):
                 if start >= current_pos:
@@ -1393,6 +1564,10 @@ class TextPanel(BaseViewerPanel):
         """Move cursor to current search match and center viewport."""
         if 0 <= self._current_match_index < len(self._search_matches):
             start, length = self._search_matches[self._current_match_index]
+            if self._hex_mode:
+                self.hex_view.select_range(start, length)
+                return
+            self.log_bar.reveal(self.code_viewer.document().findBlock(start))
             cursor = self.code_viewer.textCursor()
             cursor.setPosition(start)
             cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
@@ -1405,74 +1580,51 @@ class TextPanel(BaseViewerPanel):
             return False
         if self.highlighter.document() is not None:
             return False
-        if self.tail_watcher.is_tailing:
+        if self._is_log or self.tail_watcher.is_tailing:
             return True
         ext = Path(self._filepath).suffix.lower() if self._filepath else ""
         return ext in _LOG_COLOR_EXTENSIONS
 
-    def _collect_log_level_selections(self, is_dark: bool) -> list[QTextEdit.ExtraSelection]:
+    def _collect_log_level_selections(self) -> list[QTextEdit.ExtraSelection]:
         """Build subtle theme-aware ExtraSelections for visible log lines."""
         if not self._is_log_coloring_active():
             return []
 
-        if is_dark:
-            palette_map = {
-                "ERROR": (QColor("#ff7b72"), QColor(248, 81, 73, 28)),
-                "WARN": (QColor("#d29922"), QColor(210, 153, 34, 24)),
-                "INFO": (QColor("#79c0ff"), None),
-                "DEBUG": (QColor("#8b949e"), None),
-            }
-        else:
-            palette_map = {
-                "ERROR": (QColor("#cf222e"), QColor(207, 34, 46, 18)),
-                "WARN": (QColor("#9a6700"), QColor(154, 103, 0, 16)),
-                "INFO": (QColor("#0969da"), None),
-                "DEBUG": (QColor("#6e7781"), None),
-            }
-
+        colors = level_colors(viewer_palette())
         selections: list[QTextEdit.ExtraSelection] = []
         block = self.code_viewer.firstVisibleBlock()
         if not block.isValid():
             block = self.code_viewer.document().firstBlock()
 
-        max_blocks = 120
-        count = 0
-        while block.isValid() and count < max_blocks:
-            text = block.text()
-            if text and len(text) <= 4096:
-                m = _LOG_LEVEL_RE.search(text)
-                if m:
-                    tok = m.group(1)
-                    if tok in ("FATAL", "CRITICAL", "ERROR"):
-                        key = "ERROR"
-                    elif tok in ("WARN", "WARNING"):
-                        key = "WARN"
-                    elif tok == "INFO":
-                        key = "INFO"
-                    else:
-                        key = "DEBUG"
-                    fg, bg = palette_map[key]
-                    sel = QTextEdit.ExtraSelection()
-                    sel.format.setForeground(fg)
-                    if bg is not None:
-                        sel.format.setBackground(bg)
-                        sel.format.setProperty(QTextFormat.Property.FullWidthSelection, True)
-                    c = self.code_viewer.textCursor()
-                    c.setPosition(block.position())
-                    c.setPosition(block.position() + len(text), QTextCursor.MoveMode.KeepAnchor)
-                    sel.cursor = c
-                    selections.append(sel)
+        shown = scanned = 0
+        while block.isValid() and shown < 120 and scanned < 20_000:  # the filter can hide long runs
+            scanned += 1
+            if block.isVisible():
+                shown += 1
+                level = line_level(block.text())
+                if level is not None:
+                    foreground, background = colors[level]
+                    selection = QTextEdit.ExtraSelection()
+                    selection.format.setForeground(QColor(foreground))
+                    if background:
+                        selection.format.setBackground(QColor(background))
+                        selection.format.setProperty(QTextFormat.Property.FullWidthSelection, True)
+                    cursor = QTextCursor(block)
+                    cursor.movePosition(QTextCursor.MoveOperation.EndOfBlock, QTextCursor.MoveMode.KeepAnchor)
+                    selection.cursor = cursor
+                    selections.append(selection)
             block = block.next()
-            count += 1
         return selections
 
     def _update_extra_selections(self) -> None:
         """Combine log-level tinting, current line highlight, and search match highlights."""
+        if self._hex_mode:
+            return
         extra_selections: list[QTextEdit.ExtraSelection] = []
         is_dark = self._is_dark_theme()
 
         # 0. Log-level coloring for visible lines in tail/log mode
-        extra_selections.extend(self._collect_log_level_selections(is_dark))
+        extra_selections.extend(self._collect_log_level_selections())
 
         # 1. Current line highlight
         current_line_sel = QTextEdit.ExtraSelection()
@@ -1518,7 +1670,7 @@ class TextPanel(BaseViewerPanel):
         self._search_matches.clear()
         self._current_match_index = -1
         self._update_extra_selections()
-        self.code_viewer.setFocus()
+        self.active_view.setFocus()
 
     # ------------------------------------------------------------------
     # Tail Watcher Handlers
@@ -1573,6 +1725,7 @@ class TextPanel(BaseViewerPanel):
         except OSError:  # size is informational (progress/usage); an unreadable entry is skipped
             pass
         self.status_bar.update_file_info(self._file_size)
+        self.log_bar.document_grew()
         self._update_extra_selections()
 
     def _on_file_truncated(self) -> None:
@@ -1653,6 +1806,9 @@ class TextPanel(BaseViewerPanel):
         """Spawn background worker to load current file chunk."""
         if not self._filepath:
             return
+        if self._hex_mode:
+            self._open_hex_view()
+            return
 
         self._load_generation += 1
         self._stream_timer.stop()
@@ -1677,8 +1833,6 @@ class TextPanel(BaseViewerPanel):
             offset=offset,
             size=CHUNK_SIZE,
             encoding=self._detected_encoding,
-            hex_mode=self._hex_mode,
-            align_lines=not self._hex_mode,
             is_jump=(offset > 0),
             parent=self,
         )
@@ -1709,9 +1863,7 @@ class TextPanel(BaseViewerPanel):
         if not self._is_valid_worker_callback(gen, worker):
             return
         if detected:
-            self._hex_mode = True
-            self._apply_syntax_highlighting()
-            self._sync_hex_ui_state()
+            self.toggle_hex_mode(True)
 
     def _on_encoding_detected(
         self,
@@ -1757,6 +1909,8 @@ class TextPanel(BaseViewerPanel):
         self.status_bar.update_eol_format(eol)
 
         self.code_viewer.setPlainText(content)
+        self.code_viewer.set_bookmarks(self._bookmarks.setdefault(self._current_offset, set()))
+        self._detect_log(content)
         self._programmatic_scroll = True
         try:
             self.code_viewer.moveCursor(QTextCursor.MoveOperation.Start)
@@ -1772,20 +1926,15 @@ class TextPanel(BaseViewerPanel):
         self.status_bar.update_file_info(self._file_size, pct)
         self._sync_slider()
 
-        if self._pending_hex_target_offset is not None and self._hex_mode:
-            target = self._pending_hex_target_offset
-            self._pending_hex_target_offset = None
-            self._focus_hex_offset(target)
-        else:
-            self._on_cursor_changed()
+        self._on_cursor_changed()
 
         if self.search_bar.isVisible() and self.search_bar.search_text:
             self._perform_search()
 
         # Seamless auto-streaming:
-        if not self._stream_eof and self._file_size <= self._effective_stream_threshold:
+        if not self._stream_eof and self._file_size <= self.auto_stream_threshold:
             self._stream_timer.start(10)
-        elif not self._stream_eof and self._file_size > self._effective_stream_threshold:
+        elif not self._stream_eof and self._file_size > self.auto_stream_threshold:
             if self.code_viewer.verticalScrollBar().maximum() <= 0:
                 self._stream_timer.start(50)
 
@@ -1854,8 +2003,6 @@ class TextPanel(BaseViewerPanel):
             offset=next_offset,
             size=CHUNK_SIZE,
             encoding=self._detected_encoding,
-            hex_mode=self._hex_mode,
-            align_lines=not self._hex_mode,
             parent=self,
         )
         self._active_worker = worker
@@ -1902,6 +2049,8 @@ class TextPanel(BaseViewerPanel):
         # 3. Restore scroll position
         scrollbar.setValue(saved_scroll)
 
+        self.log_bar.document_grew()
+
         # 4. Update status bar progress
         if self._file_size > 0:
             pct = min(100.0, (float(self._current_offset + self._loaded_bytes) / self._file_size) * 100.0)
@@ -1916,7 +2065,7 @@ class TextPanel(BaseViewerPanel):
             return
 
         # 6. If file is <= _effective_stream_threshold, continue auto-streaming sequentially until EOF
-        if not self._stream_eof and self._file_size <= self._effective_stream_threshold:
+        if not self._stream_eof and self._file_size <= self.auto_stream_threshold:
             self._stream_timer.start(10)
 
     def _on_append_chunk_error(

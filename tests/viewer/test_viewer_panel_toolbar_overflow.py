@@ -33,7 +33,6 @@ def _resize(qtbot, host, overflow, width):
 
 
 def _make_simple_epub(monkeypatch):
-    monkeypatch.setattr(epub_mod, "EBOOK_AVAILABLE", True)
     return epub_mod.SimpleEpubPanel()
 
 

@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from enum import Enum
 from time import monotonic
 
-from PySide6.QtCore import QEvent, QObject, QThread, QTimer, Qt, Slot
+from PySide6.QtCore import QEvent, QObject, QThread, QTimer, Qt, Signal, Slot
 from PySide6.QtWidgets import QApplication
 
 from atbcmder.platform.macos_memory import (
@@ -59,10 +59,14 @@ class MemoryReclaimCoordinator(QObject):
     """One application's GUI-thread-only, best-effort reclamation scheduler.
 
     Interaction-idle does not mean all background operations have stopped.
-    This module never closes resources, cancels workers or clears caches. No
+    This module never closes resources, cancels workers or clears caches itself;
+    owners of warm caches drop them when :attr:`reclaiming` is emitted. No
     system-pressure input is available in this first batch. Full collection is
     synchronous and cannot promise a maximum GUI pause.
     """
+
+    #: Emitted on the GUI thread right before a collection.
+    reclaiming = Signal()
 
     def __init__(
         self,
@@ -220,6 +224,7 @@ class MemoryReclaimCoordinator(QObject):
         self._pending.clear()
         self._pending_count = 0
         try:
+            self.reclaiming.emit()
             before = self._sample_rss()
             if self._stopped:
                 return

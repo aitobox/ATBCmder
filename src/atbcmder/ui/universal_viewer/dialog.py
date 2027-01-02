@@ -4,19 +4,22 @@ from __future__ import annotations
 import logging
 import os
 import sys
+import weakref
 from pathlib import Path
 from typing import Callable, Optional
 
-from PySide6.QtCore import QEvent, Qt, QSize, Signal
+from PySide6.QtCore import QEvent, Qt, QSize, QTimer, Signal
 from PySide6.QtGui import QAction, QActionGroup, QKeyEvent, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractSpinBox,
     QComboBox,
     QLineEdit,
     QMainWindow,
+    QMenu,
     QPlainTextEdit,
     QStackedWidget,
     QTextEdit,
+    QToolButton,
     QVBoxLayout,
     QWidget,
 )
@@ -24,11 +27,16 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
+from ..in_window_feedback import notify_in_window
 from ..overflow_toolbar import OverflowController
 from ..window_geometry import clamp_window_to_screen, restore_window_geometry, save_window_geometry
+from . import latency
 from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .file_navigator import ViewerFileNavigator, normalize_viewer_path, prefetch_file_head
+from .panel_pool import PanelPool, on_memory_reclaim, release_panel
+from .file_navigator import ViewerFileNavigator, is_uri, normalize_viewer_path, prefetch_file_head
+from .opposite_file import find_opposite_file
 from .panel_factory import panel_class_for_file
+from .quick_copy import QuickCopy, ViewedFile
 from .search_bar import ViewerSearchBar
 from .text_panel import TextPanel
 
@@ -69,6 +77,12 @@ def _request_editor_reclaim() -> None:
         get_memory_reclaim_coordinator(app).request_reclaim(ReclaimReason.EDITOR_CLOSED)
 
 
+#: Pause before the neighbouring files are prepared, so quick N/P presses skip it.
+PREFETCH_DELAY_MS = 40
+#: Below every load the user is waiting for.
+PREFETCH_PRIORITY = -10
+
+
 class UniversalViewerDialog(QMainWindow):
     """Non-modal, multi-instance file viewer window.
 
@@ -94,11 +108,19 @@ class UniversalViewerDialog(QMainWindow):
         from ...core.config import Config
         cfg = Config()
         self.filepath: str = normalize_viewer_path(filepath)
+        # Where a downloaded or extracted copy comes from, and that copy.
+        self._source_uri, self._source_copy = "", ""
         self.navigator: ViewerFileNavigator = ViewerFileNavigator(
             self.filepath, file_list, wrap=bool(cfg.get("viewer", "navigator_wrap", default=False)))
         self._sync_panel_cursor = bool(cfg.get("viewer", "sync_panel_cursor", default=False))
         self._prefetch_adjacent = bool(cfg.get("viewer", "prefetch_adjacent", default=True))
+        self._prefetch_timer = QTimer(self)
+        self._prefetch_timer.setSingleShot(True)
+        self._prefetch_timer.timeout.connect(self._prefetch_neighbors)
+        self._pool = PanelPool(self)
+        self._connected_panels: weakref.WeakSet[BaseViewerPanel] = weakref.WeakSet()
         self._panel_actions: list[QAction] = []
+        self._latency_trace: Optional[latency.LoadTrace] = None
         # User view choices (e.g. image zoom) of retired panels, by panel class.
         self._panel_view_states: dict[type[BaseViewerPanel], object] = {}
 
@@ -129,6 +151,7 @@ class UniversalViewerDialog(QMainWindow):
             clamp_window_to_screen(self)
 
         self._load_file()
+        on_memory_reclaim(self._release_warm_state)
 
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
@@ -196,6 +219,22 @@ class UniversalViewerDialog(QMainWindow):
         self.toolbar.addAction(self._action_edit)
         self.addAction(self._action_edit)  # F4 also works while the toolbar is hidden
 
+        self._quick_copy = QuickCopy(self, self._viewed_file)
+        for action in self._quick_copy.actions:
+            action.setShortcutContext(Qt.ShortcutContext.WindowShortcut)
+            self.addAction(action)
+        self._copy_menu = QMenu(self)
+        self._copy_menu.addActions(self._quick_copy.actions)
+        self._action_copy = self._make_action("edit-copy", lambda: None)
+        self._action_copy.setMenu(self._copy_menu)
+        self.toolbar.addAction(self._action_copy)
+
+        self._action_compare = self._make_action("cm_comparecontents", self.compare_with_opposite)
+        self._action_compare.setShortcut(QKeySequence("Ctrl+Shift+D"))
+        self._action_compare.setShortcutContext(Qt.ShortcutContext.WindowShortcut)
+        self.toolbar.addAction(self._action_compare)
+        self.addAction(self._action_compare)
+
         self._action_open_system = self._make_action("viewer-system", self.open_with_system)
         self.toolbar.addAction(self._action_open_system)
 
@@ -204,6 +243,8 @@ class UniversalViewerDialog(QMainWindow):
 
         # Hidden buttons collapse into a rightmost dropdown on narrow windows.
         self._toolbar_overflow = OverflowController(self.toolbar)
+        self._toolbar_overflow.widgets_recreated.connect(self._open_copy_menu_at_once)
+        self._open_copy_menu_at_once()
 
         # Close (⌘W) lives in the File menu; registered on the window so it also
         # works while the toolbar is auto-hidden in fullscreen.
@@ -221,6 +262,10 @@ class UniversalViewerDialog(QMainWindow):
         self._menu_file = bar.addMenu("")
         self._menu_file.addAction(self._action_edit)
         self._menu_file.addAction(self._action_open_system)
+        self._menu_file.addAction(self._action_compare)
+        self._menu_file.aboutToShow.connect(self._update_compare_action)
+        self._menu_file.addSeparator()
+        self._menu_file.addActions(self._quick_copy.actions)
         self._menu_file.addSeparator()
         self._menu_file.addAction(self._action_close)
 
@@ -289,6 +334,10 @@ class UniversalViewerDialog(QMainWindow):
             if isinstance(icon_name, str) and icon_name:
                 action.setIcon(get_app_icon_by_name(icon_name, 20))
         self._action_close.setText(tr("Close Window"))
+        self._action_copy.setText(tr("Copy"))
+        self._quick_copy.retranslate_ui()
+        self._action_compare.setText(tr("Compare with Opposite Panel"))
+        self._update_compare_action()
 
     def _retranslate_menus(self) -> None:
         self._menu_file.setTitle(tr("&File"))
@@ -342,12 +391,55 @@ class UniversalViewerDialog(QMainWindow):
         editor.show()
 
     # ------------------------------------------------------------------
+    # Copying and comparing
+    # ------------------------------------------------------------------
+
+    def set_source_uri(self, uri: str) -> None:
+        """The current file is a temporary copy of *uri*, which the user knows it by."""
+        self._source_uri, self._source_copy = uri, self.filepath
+        self._update_title()
+        self._update_compare_action()
+
+    @property
+    def source_path(self) -> str:
+        """Path or URI of the viewed file as the file panel shows it."""
+        return self._source_uri if self._source_uri and self._source_copy == self.filepath else self.filepath
+
+    def _viewed_file(self) -> ViewedFile:
+        return self.source_path, self.filepath, self._current_panel()
+
+    def _open_copy_menu_at_once(self) -> None:
+        button = self.toolbar.widgetForAction(self._action_copy)
+        if isinstance(button, QToolButton):
+            button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+
+    def _update_compare_action(self) -> None:
+        """Allow comparing while the other panel has a file to compare with; else the tooltip says why not."""
+        opposite = find_opposite_file(self.parent(), self.source_path, self.filepath)
+        self._action_compare.setEnabled(bool(opposite.path))
+        self._action_compare.setToolTip(
+            opposite.reason or f"{self._action_compare.text()}: {os.path.basename(opposite.path)}")
+
+    def compare_with_opposite(self) -> Optional[QWidget]:
+        """Show the differences between this file and the one under the other panel's cursor."""
+        opposite = find_opposite_file(self.parent(), self.source_path, self.filepath)
+        if not opposite.path:
+            notify_in_window(self, opposite.reason)
+            return None
+        from ..diff_viewer import DiffViewerDialog
+        pair = (self.filepath, opposite.path) if opposite.viewed_is_left else (opposite.path, self.filepath)
+        window = DiffViewerDialog(*pair, self)
+        window.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        window.show()
+        return window
+
+    # ------------------------------------------------------------------
     # Title / navigation state
     # ------------------------------------------------------------------
 
     def _update_title(self) -> None:
         """Update window title with filename and current index / total files if multiple."""
-        filename = os.path.basename(self.filepath)
+        filename = os.path.basename(self.source_path.rstrip("/"))
         if self.navigator.total_files > 1:
             idx = self.navigator.current_index + 1
             total = self.navigator.total_files
@@ -371,6 +463,8 @@ class UniversalViewerDialog(QMainWindow):
         current = self._current_panel()
         if current is not None:
             current.retranslate_ui()
+        for parked in self._pool.panels():
+            parked.retranslate_ui()
 
     # ------------------------------------------------------------------
     # Panel management
@@ -394,9 +488,14 @@ class UniversalViewerDialog(QMainWindow):
         return panel_class_for_file(filepath, context="viewer")
 
     def _connect_panel(self, panel: BaseViewerPanel) -> None:
+        if panel in self._connected_panels:  # a reused panel keeps its connections
+            return
+        self._connected_panels.add(panel)
         panel.request_prev_file.connect(self.navigate_prev_file)
         panel.request_next_file.connect(self.navigate_next_file)
         panel.chrome_visibility_requested.connect(self._on_chrome_visibility_requested)
+        if hasattr(panel, "compare_candidates"):
+            panel.compare_candidates = lambda: self.navigator.file_list
         browse_sig = getattr(panel, "browse_archive_requested", None)
         if browse_sig is not None:
             browse_sig.connect(self._on_browse_archive_requested)
@@ -422,6 +521,22 @@ class UniversalViewerDialog(QMainWindow):
         panel = self._panel_class_for_file(self.filepath)(self)
         self._connect_panel(panel)
         return panel
+
+    def _obtain_panel(self, panel_cls: type[BaseViewerPanel]) -> BaseViewerPanel:
+        """A parked panel of *panel_cls*, or a new one."""
+        return self._pool.take(panel_cls) or panel_cls(self)
+
+    def viewer_panels(self) -> list[BaseViewerPanel]:
+        """The panel on screen and the parked ones, e.g. to push changed settings into."""
+        current = self._current_panel()
+        return ([current] if current is not None else []) + self._pool.panels()
+
+    def _release_warm_state(self) -> None:
+        """Memory is being reclaimed: drop what only makes the next switch faster."""
+        self._pool.clear()
+        current = self._current_panel()
+        if current is not None:
+            current.release_caches()
 
     def current_view_mode(self) -> str:
         """Return the active mode of the [Rich Preview | Text | Hex] selector."""
@@ -519,11 +634,21 @@ class UniversalViewerDialog(QMainWindow):
 
     def _load_file(self) -> None:
         """Initial load of current file into panel stack."""
+        trace = self._begin_trace()
         ext = Path(self.filepath).suffix.lower()
         panel = self._detect_panel(ext)
         self.stack.addWidget(panel)
         self.stack.setCurrentWidget(panel)
         self._update_toolbar_for_panel(panel)
+        if trace is not None:
+            trace.mark("mount")
+
+    def _begin_trace(self) -> Optional[latency.LoadTrace]:
+        """Start timing a load when the latency log is on."""
+        if self._latency_trace is not None:
+            self._latency_trace.stop()
+        self._latency_trace = latency.begin(self.filepath)
+        return self._latency_trace
 
     def _retire_panel(self, panel: QWidget) -> None:
         if isinstance(panel, BaseViewerPanel):
@@ -531,12 +656,8 @@ class UniversalViewerDialog(QMainWindow):
                 self._panel_view_states[type(panel)] = panel.view_state()
             except Exception:
                 _log.exception("Error saving view state of panel %s", type(panel).__name__)
-            try:
-                panel.cleanup()
-            except Exception:
-                _log.exception("Error cleaning up panel %s", type(panel).__name__)
         self.stack.removeWidget(panel)
-        panel.deleteLater()
+        self._pool.retire(panel)
 
     def _mount_panel(
         self,
@@ -559,6 +680,8 @@ class UniversalViewerDialog(QMainWindow):
 
     def _load_into(self, panel: BaseViewerPanel) -> BaseViewerPanel:
         """Load the current file into *panel*, falling back to TextPanel on failure."""
+        if self._latency_trace is not None:
+            self._latency_trace.watch(panel)
         try:
             panel.load(self.filepath)
             return panel
@@ -570,7 +693,7 @@ class UniversalViewerDialog(QMainWindow):
             )
             if isinstance(panel, TextPanel):
                 return panel
-            fallback = self._mount_panel(TextPanel(self), previous=panel)
+            fallback = self._mount_panel(self._obtain_panel(TextPanel), previous=panel)
             fallback.load(self.filepath)
             return fallback
 
@@ -584,10 +707,15 @@ class UniversalViewerDialog(QMainWindow):
         if not self._confirm_leave_panel():
             return False
         self.filepath = normalize_viewer_path(filepath)
+        self._quick_copy.cancel()
         self._update_title()
         self._update_nav_actions()
+        self._update_compare_action()
 
+        trace = self._begin_trace()
         needed_cls = self._panel_class_for_file(self.filepath)
+        if trace is not None:
+            trace.mark("sniff")
         current = self.stack.currentWidget()
 
         if isinstance(current, needed_cls):
@@ -595,7 +723,9 @@ class UniversalViewerDialog(QMainWindow):
             self._update_toolbar_for_panel(panel)
             self._reset_panel_search_state(panel)
         else:
-            panel = self._mount_panel(needed_cls(self), previous=current)
+            panel = self._mount_panel(self._obtain_panel(needed_cls), previous=current)
+        if trace is not None:
+            trace.mark("mount")
 
         panel = self._load_into(panel)
         self._sync_mode_actions()
@@ -635,7 +765,7 @@ class UniversalViewerDialog(QMainWindow):
         self._after_navigation()
 
     def _after_navigation(self) -> None:
-        """Optionally move the file panel cursor and warm the neighbours' cache."""
+        """Optionally move the file panel cursor and prepare the neighbouring files."""
         if self._sync_panel_cursor:
             panel = getattr(self.parent(), "active_panel", None)
             focus_file = getattr(panel, "focus_file", None)
@@ -644,12 +774,27 @@ class UniversalViewerDialog(QMainWindow):
                     focus_file(self.filepath)
                 except Exception:  # The panel may be mid-navigation; never block viewing.
                     _log.debug("File panel cursor sync failed", exc_info=True)
+        self._schedule_prefetch()
+
+    def _schedule_prefetch(self) -> None:
         if self._prefetch_adjacent:
-            from PySide6.QtCore import QThreadPool
-            for neighbour in {self.navigator.peek_next(), self.navigator.peek_prev()}:
-                if neighbour and neighbour != self.filepath:
-                    QThreadPool.globalInstance().start(
-                        lambda path=neighbour: prefetch_file_head(path))
+            self._prefetch_timer.start(PREFETCH_DELAY_MS)
+
+    def _prefetch_neighbors(self) -> None:
+        """Warm the next and previous file once the current one is on screen."""
+        panel = self._current_panel()
+        if panel is None:
+            return
+        if panel.is_loading:
+            self._prefetch_timer.start(PREFETCH_DELAY_MS)
+            return
+        from PySide6.QtCore import QThreadPool
+        for neighbour in dict.fromkeys((self.navigator.peek_next(), self.navigator.peek_prev())):
+            if neighbour and neighbour != self.filepath:
+                QThreadPool.globalInstance().start(
+                    lambda path=neighbour: prefetch_file_head(path), PREFETCH_PRIORITY)
+                if not is_uri(neighbour):
+                    panel.prefetch_neighbor(neighbour)
 
     def _apply_panel_accessibility(self, *_args: object) -> None:
         from ..accessibility import apply_accessibility
@@ -697,6 +842,8 @@ class UniversalViewerDialog(QMainWindow):
 
     def changeEvent(self, event: QEvent) -> None:
         super().changeEvent(event)
+        if event.type() == QEvent.Type.ActivationChange and self.isActiveWindow() and hasattr(self, "_action_compare"):
+            self._update_compare_action()  # the cursor in the file panel may have moved
         if event.type() == QEvent.Type.WindowStateChange and not self.isFullScreen():
             toolbar = getattr(self, "toolbar", None)
             if toolbar is not None:
@@ -711,6 +858,7 @@ class UniversalViewerDialog(QMainWindow):
         if panel is not None and not panel.is_loaded:
             self._load_into(panel)
             self._sync_mode_actions()
+            self._schedule_prefetch()
 
         current = self._current_panel()
         if current is not None:
@@ -734,17 +882,12 @@ class UniversalViewerDialog(QMainWindow):
             except Exception:
                 _log.exception("Error unsubscribing i18n in UniversalViewerDialog")
 
+        self._prefetch_timer.stop()
         for i in range(self.stack.count()):
-            widget = self.stack.widget(i)
-            if isinstance(widget, BaseViewerPanel):
-                try:
-                    widget.cleanup()
-                except Exception:
-                    _log.exception("Error cleaning up panel %s", type(widget).__name__)
-            try:
-                widget.deleteLater()
-            except Exception as exc:  # Panel already deleted by Qt.
-                _log.debug("Failed to schedule panel deletion: %s", exc)
+            release_panel(self.stack.widget(i))
+        self._pool.clear()
+        if self._latency_trace is not None:
+            self._latency_trace.stop()
         self.closed.emit()
         if not getattr(self, "_reclaim_managed_by_host", False):
             from PySide6.QtWidgets import QApplication
@@ -781,7 +924,7 @@ class UniversalViewerDialog(QMainWindow):
             return
         if isinstance(current, native_cls) or not self._confirm_leave_panel():
             return
-        panel = self._mount_panel(native_cls(self), previous=current)
+        panel = self._mount_panel(self._obtain_panel(native_cls), previous=current)
         self._load_into(panel)
 
     def _set_hex_mode(self, hex_mode: bool) -> None:
@@ -789,7 +932,7 @@ class UniversalViewerDialog(QMainWindow):
         if isinstance(current, TextPanel):
             current.toggle_hex_mode(hex_mode)
         elif self._confirm_leave_panel():
-            text_panel = self._mount_panel(TextPanel(self), previous=current)
+            text_panel = self._mount_panel(self._obtain_panel(TextPanel), previous=current)
             text_panel.load(self.filepath, hex_mode=hex_mode)
             self._update_toolbar_for_panel(text_panel)
         self._sync_mode_actions()

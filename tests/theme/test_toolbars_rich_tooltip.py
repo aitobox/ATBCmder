@@ -1,4 +1,5 @@
 import pytest
+from atbcmder.core.cmd_registry import get_registry, reset_registry
 from atbcmder.core.i18n import change_language
 from atbcmder.ui.middle_toolbar import MiddleToolBar
 from atbcmder.ui.breadcrumb_bar import MacBreadcrumbBar, SegmentButton, DriveButton
@@ -11,6 +12,13 @@ def reset_locale():
     change_language("en")
     yield
     change_language("en")
+
+
+@pytest.fixture
+def registry():
+    """The global command registry, reset afterwards so added commands do not reach other tests."""
+    yield get_registry()
+    reset_registry()
 
 
 def test_middle_toolbar_rich_tooltips(qapp):
@@ -85,14 +93,12 @@ def test_main_toolbar_rich_tooltips(qapp, monkeypatch):
 
 
 @macos_only("shortcut glyphs such as ⌘ and ⇧")
-def test_main_toolbar_dynamic_fallback(qapp, monkeypatch):
+def test_main_toolbar_dynamic_fallback(qapp, monkeypatch, registry):
     monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
     from atbcmder.core.toolbar_manager import ToolbarItem
-    from atbcmder.core.cmd_registry import get_registry
 
-    reg = get_registry()
     test_cid = "cm_TestDynamicToolbarButton"
-    reg.register_stub(
+    registry.register_stub(
         test_cid,
         description="Dynamic Toolbar Button",
         category="Test",

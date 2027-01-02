@@ -4074,13 +4074,12 @@ msgstr "預計剩餘時間: N/A"
 msgid "EXIF Metadata"
 msgstr "EXIF 元資料"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:763
-msgid ""
-"Ebook support is not installed.\n"
-"Install with: pip install ebooklib"
-msgstr ""
-"未安裝電子書支援模組。\n"
-"請執行安裝：pip install ebooklib"
+#~ msgid ""
+#~ "Ebook support is not installed.\n"
+#~ "Install with: pip install ebooklib"
+#~ msgstr ""
+#~ "未安裝電子書支援模組。\n"
+#~ "請執行安裝：pip install ebooklib"
 
 #: src/atbcmder/ui/main_window.py:1193
 msgid "Edit"
@@ -13272,18 +13271,16 @@ msgstr "例如 ^test_.*\\.py$, \\d+ (正規表示式)"
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
 msgstr "例如 txt, test, *.py (萬用字元或子字串)"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:127
-msgid "ebooklib is not installed. Install it with: pip install ebooklib"
-msgstr "未安裝 ebooklib。請執行安裝：pip install ebooklib"
+#~ msgid "ebooklib is not installed. Install it with: pip install ebooklib"
+#~ msgstr "未安裝 ebooklib。請執行安裝：pip install ebooklib"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:337
-msgid ""
-"ebooklib or PySide6-WebEngine is not available.\n"
-"Install them to enable EPUB support:\n"
-"  pip install ebooklib PySide6-WebEngine"
-msgstr ""
-"ebooklib 或 PySide6-WebEngine 不可用。\n請安裝以啟用 EPUB 支援：\n  pip instal"
-"l ebooklib PySide6-WebEngine"
+#~ msgid ""
+#~ "ebooklib or PySide6-WebEngine is not available.\n"
+#~ "Install them to enable EPUB support:\n"
+#~ "  pip install ebooklib PySide6-WebEngine"
+#~ msgstr ""
+#~ "ebooklib 或 PySide6-WebEngine 不可用。\n請安裝以啟用 EPUB 支援：\n  pip instal"
+#~ "l ebooklib PySide6-WebEngine"
 
 msgid "error"
 msgid_plural "errors"
@@ -16871,13 +16868,11 @@ msgstr "圖表"
 msgid "Copy Selected Text"
 msgstr "複製選取文字"
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
-msgid "Count: %d"
-msgstr "計數：%d"
+#~ msgid "Count: %d"
+#~ msgstr "計數：%d"
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
-msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
-msgstr "計數：%d  |  總和：%s  |  平均：%s  |  最小：%s  |  最大：%s"
+#~ msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
+#~ msgstr "計數：%d  |  總和：%s  |  平均：%s  |  最小：%s  |  最大：%s"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
@@ -17164,9 +17159,8 @@ msgstr "懷舊米黃"
 msgid "Serif"
 msgstr "襯線體"
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
-msgid "Slide %d"
-msgstr "第 %d 張投影片"
+#~ msgid "Slide %d"
+#~ msgstr "第 %d 張投影片"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
@@ -18326,8 +18320,9 @@ msgstr "按鍵"
 #~ msgid "Vol"
 #~ msgstr "卷"
 
-#~ msgid "Volume"
-#~ msgstr "宗卷"
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:86
+msgid "Volume"
+msgstr "宗卷"
 
 #~ msgid "Wait time before open:"
 #~ msgstr "開啟前的等待時間:"
@@ -19325,4 +19320,1035 @@ msgstr "不支援的舊版二進位檔案格式。"
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
 msgid "No installed library can read this spreadsheet format."
-msgstr ""
+msgstr "已安裝的程式庫皆無法讀取此試算表格式。"
+
+#: src/atbcmder/ui/main_window.py:2472
+#: src/atbcmder/ui/universal_viewer/remote_page.py:58
+msgid "%s is on a server and %s large."
+msgstr "%s 位於伺服器上，大小為 %s。"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:37
+msgid "Added"
+msgstr "已新增"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:58
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:68
+#: src/atbcmder/ui/universal_viewer/people_panel.py:249
+msgid "Address"
+msgstr "位址"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:169
+msgid "Alternative names"
+msgstr "替代名稱"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:123
+msgid "Annotations"
+msgstr "註解"
+
+#: src/atbcmder/ui/universal_viewer/archive_type_bar.py:148
+msgid "Any Size"
+msgstr "任何大小"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1167
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:104
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:68
+msgid "Architecture"
+msgstr "架構"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:623
+msgid "Archives inside archives open only %d levels deep."
+msgstr "壓縮檔中的壓縮檔最多只能開啟 %d 層。"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Area"
+msgstr "面積"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:119
+msgid "Attachments"
+msgstr "附件"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:189
+msgid "Attendees"
+msgstr "參加者"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+msgid "Author"
+msgstr "作者"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:157
+msgid "Binary"
+msgstr "二進位"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:250
+msgid "Birthday"
+msgstr "生日"
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Blend Mode"
+msgstr "混合模式"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:106
+msgid "Byte Order"
+msgstr "位元組順序"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:28
+msgid "Caution"
+msgstr "小心"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:206
+msgid "Certificate"
+msgstr "憑證"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:152
+msgid "Certificate authority"
+msgstr "憑證授權單位"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:159
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:227
+msgid "Certificate request"
+msgstr "憑證要求"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:190
+msgid "Certificates"
+msgstr "憑證清單"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:265
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:567
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:684
+msgid "Chapters"
+msgstr "章節"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:23
+msgid "Chunks"
+msgstr "區塊"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:264
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1485
+msgid "Column Filters"
+msgstr "欄位篩選"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:62
+msgid "Comment"
+msgstr "備註"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:339
+msgid "Compare with Opposite Panel"
+msgstr "與對側面板比較"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:252
+msgid ""
+"Compiled for Python %s. Only files for Python %s can be disassem"
+"bled."
+msgstr "針對 Python %s 編譯。僅能反組譯適用於 Python %s 的檔案。"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:71
+msgid "Context length"
+msgstr "上下文長度"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Cookies"
+msgstr "Cookie"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:187
+msgid "Coordinates"
+msgstr "座標"
+
+#: src/atbcmder/ui/universal_viewer/quick_copy.py:80
+msgid "Copy All Text"
+msgstr "複製所有文字"
+
+#: src/atbcmder/ui/universal_viewer/data_table.py:290
+msgid "Copy Row"
+msgstr "複製列"
+
+#: src/atbcmder/ui/universal_viewer/hex_view.py:338
+msgid "Copy as Hex"
+msgstr "複製為十六進位"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:902
+msgid "Copy as JSON"
+msgstr "複製為 JSON"
+
+#: src/atbcmder/ui/universal_viewer/hex_view.py:338
+msgid "Copy as Text"
+msgstr "複製為文字"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:902
+msgid "Copy as YAML"
+msgstr "複製為 YAML"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:21
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:59
+msgid "Created by"
+msgstr "建立工具"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Daily"
+msgstr "每天"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:38
+msgid "Deleted"
+msgstr "已刪除"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:291
+msgid "Dimensions"
+msgstr "維度"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:105
+msgid "Distance"
+msgstr "距離"
+
+#: src/atbcmder/ui/universal_viewer/remote_page.py:79
+msgid "Download File"
+msgstr "下載檔案"
+
+#: src/atbcmder/ui/main_window.py:2472
+msgid "Download it now?"
+msgstr "要立即下載嗎？"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:214
+#: src/atbcmder/ui/universal_viewer/people_panel.py:248
+msgid "E-mail"
+msgstr "電子郵件"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:75
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:109
+msgid "Elevation"
+msgstr "海拔"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:110
+msgid "Elevation gain"
+msgstr "總爬升"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:70
+msgid "Empty"
+msgstr "空值"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:196
+msgid "Encrypted private key"
+msgstr "加密的私密金鑰"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:41
+msgid "End"
+msgstr "結束"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:107
+msgid "Entry Point"
+msgstr "進入點"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:144
+msgid "Expired"
+msgstr "已過期"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:130
+msgid "Expired certificates: %d"
+msgstr "已過期的憑證：%d"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:148
+msgid "Expires in %d days"
+msgstr "%d 天後到期"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:295
+#: src/atbcmder/ui/universal_viewer/email_panel.py:901
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1067
+msgid "Export to PDF"
+msgstr "匯出為 PDF"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:954
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:957
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:694
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1322
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1325
+msgid "Exporting…"
+msgstr "正在匯出…"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Exports"
+msgstr "匯出符號"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:82
+msgid "Faces"
+msgstr "面"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:102
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:186
+msgid "Features"
+msgstr "圖徵"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:94
+#: src/atbcmder/ui/universal_viewer/structured_panel.py:57
+#: src/atbcmder/ui/universal_viewer/har_panel.py:128
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:204
+#: src/atbcmder/ui/universal_viewer/bytecode_panel.py:44
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:156
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:187
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:38
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:134
+msgid "File too large"
+msgstr "檔案過大"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:115
+msgid "Finished"
+msgstr "結束時間"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:382
+msgid "Fit Width"
+msgstr "符合寬度"
+
+#: src/atbcmder/ui/universal_viewer/font_compare.py:63
+msgid "Font"
+msgstr "字型"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:127
+msgid "Form Fields"
+msgstr "表單欄位"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:103
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:67
+msgid "Format"
+msgstr "格式"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:116
+msgid "Front"
+msgstr "正面"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:22
+msgid "Groups"
+msgstr "群組"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:182
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:287
+msgid "Hardware Decoding"
+msgstr "硬體解碼"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Headers"
+msgstr "標頭"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:97
+msgid "Host"
+msgstr "主機"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+msgid "Important"
+msgstr "重要"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:343
+msgid "Imports"
+msgstr "匯入符號"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:261
+#: src/atbcmder/ui/universal_viewer/array_panel.py:262
+msgid "Index along axis %d"
+msgstr "第 %d 軸的索引"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1169
+msgid "Installed size"
+msgstr "安裝後大小"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:57
+msgid "Interval"
+msgstr "間隔"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:166
+msgid "Issuer"
+msgstr "簽發者"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:359
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1225
+msgid "Kerning"
+msgstr "字距微調"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:66
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:73
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:113
+msgid "Latitude"
+msgstr "緯度"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1723
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1729
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:18
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:72
+msgid "Layers"
+msgstr "圖層"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:65
+msgid "Length"
+msgstr "長度"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Libraries"
+msgstr "程式庫清單"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:63
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:65
+msgid "Library"
+msgstr "程式庫"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Line"
+msgstr "線"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:164
+#: src/atbcmder/ui/universal_viewer/people_panel.py:187
+msgid "Location"
+msgstr "地點"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:67
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:74
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:114
+msgid "Longitude"
+msgstr "經度"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1168
+msgid "Maintainer"
+msgstr "維護者"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:185
+msgid "Map"
+msgstr "地圖"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:87
+msgid "Materials"
+msgstr "材質"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1288
+msgid "Max"
+msgstr "最大值"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:300
+msgid "Mean"
+msgstr "平均值"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:292
+msgid "Memory order"
+msgstr "記憶體順序"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:95
+#: src/atbcmder/ui/universal_viewer/har_panel.py:174
+msgid "Method"
+msgstr "方法"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1288
+msgid "Min"
+msgstr "最小值"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:433
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1420
+msgid "Minify"
+msgstr "壓縮為一行"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:71
+#: src/atbcmder/ui/universal_viewer/array_panel.py:298
+msgid "Minimum"
+msgstr "最低"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:29
+msgid "Module"
+msgstr "模組"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Monthly"
+msgstr "每月"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1349
+msgid "Next Bookmark"
+msgstr "下一個書籤"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1351
+msgid "Next Section"
+msgstr "下一節"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:152
+msgid "No changed files were recognized in this patch."
+msgstr "未在此修補檔中辨識到已變更的檔案。"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:120
+msgid "No entries found."
+msgstr "找不到項目。"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:204
+msgid "No text content."
+msgstr "沒有文字內容。"
+
+#: src/atbcmder/ui/universal_viewer/quick_copy.py:157
+msgid "No text could be copied from this file."
+msgstr "無法從此檔案複製任何文字。"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:88
+msgid "Nodes"
+msgstr "節點"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1284
+msgid "Non-empty"
+msgstr "非空白"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:146
+msgid "Not yet valid"
+msgstr "尚未生效"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+#: src/atbcmder/ui/universal_viewer/people_panel.py:252
+msgid "Note"
+msgstr "附註"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+msgid "Object File"
+msgstr "目的檔"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:83
+msgid "Objects"
+msgstr "物件"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:59
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:48
+msgid "Offset"
+msgstr "位移"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:162
+msgid "Only the first %d columns are shown."
+msgstr "僅顯示前 %d 欄。"
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Opacity"
+msgstr "不透明度"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:212
+#: src/atbcmder/ui/universal_viewer/people_panel.py:245
+msgid "Organization"
+msgstr "組織"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:188
+msgid "Organizer"
+msgstr "主辦者"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:212
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:128
+msgid "Overview"
+msgstr "總覽"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:214
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:215
+msgid "Page"
+msgstr "頁"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:46
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:69
+msgid "Parameters"
+msgstr "參數"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:213
+#: src/atbcmder/ui/universal_viewer/people_panel.py:247
+msgid "Phone"
+msgstr "電話"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:342
+msgid "Pickle protocol"
+msgstr "Pickle 通訊協定"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:342
+msgid "Pickles in this file"
+msgstr "此檔案中的 Pickle"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:57
+msgid "Pieces"
+msgstr "分塊"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Point"
+msgstr "點"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:64
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:103
+msgid "Points"
+msgstr "點數"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1350
+msgid "Previous Bookmark"
+msgstr "上一個書籤"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1352
+msgid "Previous Section"
+msgstr "上一節"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:63
+msgid "Private"
+msgstr "私人"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:196
+msgid "Private key"
+msgstr "私密金鑰"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:163
+msgid "Problem"
+msgstr "問題"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+msgid "Program"
+msgstr "程式"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:170
+msgid "Public key"
+msgstr "公開金鑰"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:60
+msgid "Publisher"
+msgstr "發行者"
+
+#: src/atbcmder/ui/universal_viewer/opposite_file.py:31
+msgid "Put the cursor on a file in the opposite panel to compare with it."
+msgstr "請將游標移到對側面板中要比較的檔案上。"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:243
+msgid "Python version"
+msgstr "Python 版本"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:181
+msgid "Query"
+msgstr "查詢"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:39
+msgid "Renamed"
+msgstr "已重新命名"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:165
+#: src/atbcmder/ui/universal_viewer/people_panel.py:186
+msgid "Repeats"
+msgstr "重複"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:662
+msgid "Reported by %s"
+msgstr "由 %s 回報"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:184
+msgid "Request"
+msgstr "要求"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Request body"
+msgstr "要求內文"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1172
+msgid "Requires"
+msgstr "相依套件"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:184
+msgid "Response"
+msgstr "回應"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Response body"
+msgstr "回應內文"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:381
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1917
+msgid "Right to Left"
+msgstr "由右至左"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:21
+msgid "Row Groups"
+msgstr "列群組"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:54
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:171
+#: src/atbcmder/ui/universal_viewer/array_panel.py:329
+#: src/atbcmder/ui/universal_viewer/array_panel.py:331
+#: src/atbcmder/ui/universal_viewer/record_table.py:383
+msgid "Rows"
+msgstr "列數"
+
+#: src/atbcmder/ui/universal_viewer/record_table.py:384
+msgid "Rows: %s"
+msgstr "列數：%s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:357
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1224
+msgid "Sample Texts"
+msgstr "範例文字"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Sections"
+msgstr "區段"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:104
+msgid "Segments"
+msgstr "分段"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1299
+msgid "Selection too large to copy (%d cells)"
+msgstr "選取範圍過大，無法複製（%d 個儲存格）"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:154
+msgid "Self-signed"
+msgstr "自我簽署"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:173
+msgid "Serial number"
+msgstr "序號"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:22
+#: src/atbcmder/ui/universal_viewer/array_panel.py:134
+#: src/atbcmder/ui/universal_viewer/array_panel.py:289
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:44
+msgid "Shape"
+msgstr "形狀"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:87
+msgid "Show Formatting Tags"
+msgstr "顯示格式標籤"
+
+#: src/atbcmder/ui/universal_viewer/notebook_folding.py:54
+msgid "Show all %d lines"
+msgstr "顯示全部 %d 行"
+
+#: src/atbcmder/ui/universal_viewer/notebook_folding.py:52
+msgid "Show less"
+msgstr "顯示較少"
+
+#: src/atbcmder/ui/universal_viewer/log_filter_bar.py:157
+msgid "Show or hide lines by severity"
+msgstr "依嚴重程度顯示或隱藏行"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1719
+msgid "Show the RAW data instead of the preview"
+msgstr "顯示 RAW 資料而非預覽圖"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:116
+msgid "Side"
+msgstr "側面"
+
+#: src/atbcmder/ui/universal_viewer/image_compare.py:287
+msgid "Side by Side"
+msgstr "並排"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:110
+msgid "Signature (not verified)"
+msgstr "簽章（未驗證）"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:171
+msgid "Signature algorithm"
+msgstr "簽章演算法"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:79
+msgid "Simplified drawing"
+msgstr "簡化繪製"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:328
+msgid "Slice:"
+msgstr "切片："
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:61
+msgid "Source"
+msgstr "來源"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:260
+msgid "Source file"
+msgstr "來源檔案"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:245
+msgid "Source hash"
+msgstr "來源雜湊"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:248
+msgid "Source modified"
+msgstr "來源修改時間"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:249
+msgid "Source size"
+msgstr "來源大小"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:43
+msgid "Speaker / Style"
+msgstr "說話者 / 樣式"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:301
+msgid "Standard deviation"
+msgstr "標準差"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:115
+#: src/atbcmder/ui/universal_viewer/har_panel.py:178
+msgid "Started"
+msgstr "開始時間"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:305
+msgid "Statistics from a sample"
+msgstr "抽樣統計資料"
+
+#: src/atbcmder/ui/universal_viewer/mailbox_panel.py:28
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
+msgid "Subject"
+msgstr "主旨"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1287
+msgid "Sum"
+msgstr "加總"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+msgid "Summary"
+msgstr "摘要"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:85
+msgid "Surface Area"
+msgstr "表面積"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1343
+msgid "Syntax error at character %d"
+msgstr "第 %d 個字元處有語法錯誤"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:428
+#: src/atbcmder/ui/universal_viewer/data_panel.py:595
+msgid "Table"
+msgstr "表格"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:70
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:77
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:107
+msgid "Tensors"
+msgstr "張量"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:126
+msgid "The coordinates are not degrees, so distances cannot be calculated."
+msgstr "座標不是經緯度，因此無法計算距離。"
+
+#: src/atbcmder/ui/universal_viewer/fb2_reader.py:74
+#: src/atbcmder/ui/universal_viewer/fb2_reader.py:176
+#: src/atbcmder/ui/universal_viewer/mesh_reader.py:104
+#: src/atbcmder/ui/universal_viewer/mesh_reader.py:114
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:115
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:44
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:51
+msgid "The file is damaged or incomplete."
+msgstr "檔案已損毀或不完整。"
+
+#: src/atbcmder/ui/universal_viewer/model_header_reader.py:121
+msgid ""
+"The file is shorter than its header says; the download may be in"
+"complete."
+msgstr "檔案比其檔頭所記載的還短，下載可能不完整。"
+
+#: src/atbcmder/ui/universal_viewer/model_header_reader.py:89
+msgid "The header of this model file is damaged."
+msgstr "此模型檔案的檔頭已損毀。"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:161
+msgid "The key itself is not shown."
+msgstr "金鑰本身不會顯示。"
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:137
+msgid "The link text shows a different address: %s"
+msgstr "連結文字顯示的是另一個網址：%s"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:263
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:334
+msgid "The listing is too long and was cut."
+msgstr "清單過長，已截斷。"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:233
+msgid "The signature of this request is not valid."
+msgstr "此要求的簽章無效。"
+
+#: src/atbcmder/ui/universal_viewer/hdf5_source.py:125
+msgid "The values are stored in other files."
+msgstr "這些值儲存在其他檔案中。"
+
+#: src/atbcmder/ui/universal_viewer/har_reader.py:46
+msgid "This JSON file is not an HTTP archive."
+msgstr "此 JSON 檔案不是 HTTP 封存檔。"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:187
+msgid "This archive contains no arrays."
+msgstr "此壓縮檔不含陣列。"
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:105
+msgid ""
+"This array contains pickled Python objects. Loading them could r"
+"un code, so they are not shown."
+msgstr "此陣列包含以 Pickle 序列化的 Python 物件。載入它們可能會執行程式碼，因此不予顯示。"
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:128
+msgid "This array is too large to unpack for a preview."
+msgstr "此陣列過大，無法解壓縮預覽。"
+
+#: src/atbcmder/ui/universal_viewer/epub_book.py:314
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:48
+msgid "This book is copy-protected and cannot be shown."
+msgstr "此書受防拷保護（DRM），無法顯示。"
+
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:96
+msgid "This comic book contains no pages."
+msgstr "此漫畫不含任何頁面。"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:73
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:128
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:143
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:150
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:176
+msgid "This file contains no readable certificate."
+msgstr "此檔案不含可讀取的憑證。"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:124
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:83
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:144
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:272
+msgid "This file contains no readable map data."
+msgstr "此檔案不含可讀取的地圖資料。"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:95
+msgid "This file contains no tables."
+msgstr "此檔案不含表格。"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:265
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:338
+msgid "This file is damaged: %s"
+msgstr "此檔案已損毀：%s"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:83
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:174
+msgid "This file is password-protected."
+msgstr "此檔案受密碼保護。"
+
+#: src/atbcmder/ui/universal_viewer/notebook_helpers.py:784
+msgid "This interactive output (%s) is only available in Jupyter."
+msgstr "此互動式輸出（%s）僅能在 Jupyter 中使用。"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:240
+msgid "This is not a compiled Python file."
+msgstr "這不是已編譯的 Python 檔案。"
+
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:79
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:93
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:146
+msgid "This is not a readable comic book archive."
+msgstr "這不是可讀取的漫畫壓縮檔。"
+
+#: src/atbcmder/ui/universal_viewer/epub_book.py:78
+#: src/atbcmder/ui/universal_viewer/epub_book.py:103
+#: src/atbcmder/ui/universal_viewer/epub_book.py:108
+#: src/atbcmder/ui/universal_viewer/epub_book.py:119
+#: src/atbcmder/ui/universal_viewer/epub_book.py:182
+#: src/atbcmder/ui/universal_viewer/epub_book.py:193
+#: src/atbcmder/ui/universal_viewer/epub_book.py:263
+msgid "This is not a valid EPUB file."
+msgstr "這不是有效的 EPUB 檔案。"
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:80
+#: src/atbcmder/ui/universal_viewer/array_reader.py:94
+#: src/atbcmder/ui/universal_viewer/array_reader.py:114
+msgid "This is not a valid NumPy file."
+msgstr "這不是有效的 NumPy 檔案。"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:45
+msgid "This is not a valid torrent file."
+msgstr "這不是有效的種子檔案。"
+
+#: src/atbcmder/ui/universal_viewer/mailbox_panel.py:61
+msgid "This mailbox contains no messages."
+msgstr "此信箱不含郵件。"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:112
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1685
+#: src/atbcmder/ui/universal_viewer/optional_package.py:14
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:977
+msgid "This needs the optional Python package '%s'."
+msgstr "需要選用的 Python 套件「%s」。"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:274
+msgid "This page cannot be decoded."
+msgstr "無法解碼此頁面。"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:76
+msgid "Time"
+msgstr "時間"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:185
+msgid "Time Zone"
+msgstr "時區"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:182
+msgid "Timings"
+msgstr "耗時"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+msgid "Tip"
+msgstr "提示"
+
+#: src/atbcmder/ui/universal_viewer/epub_bookmarks.py:124
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1348
+msgid "Toggle Bookmark"
+msgstr "切換書籤"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:66
+msgid "Trackers"
+msgstr "Tracker 伺服器"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:76
+msgid "Types"
+msgstr "類型"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:423
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1226
+msgid "Unicode Block"
+msgstr "Unicode 區段"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:63
+msgid "Until"
+msgstr "截止"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:150
+msgid "Valid"
+msgstr "有效"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:167
+msgid "Valid from"
+msgstr "生效時間"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:168
+msgid "Valid until"
+msgstr "到期時間"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:81
+msgid "Vertices"
+msgstr "頂點"
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Visible"
+msgstr "可見"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:77
+msgid "Watertight"
+msgstr "封閉"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:65
+msgid "Web seeds"
+msgstr "網頁種子"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Weekly"
+msgstr "每週"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Yearly"
+msgstr "每年"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:23
+msgid "equals"
+msgstr "等於"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:24
+msgid "is empty"
+msgstr "為空"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:25
+msgid "is not empty"
+msgstr "不為空"
+
+#: src/atbcmder/ui/universal_viewer/font_compare.py:240
+msgid "x-Height / Cap Height"
+msgstr "x 字高 / 大寫字高"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
+msgid "Issued To"
+msgstr "核發對象"

@@ -4334,11 +4334,10 @@ msgstr "Odhadovaný čas příjezdu: N/A"
 msgid "EXIF Metadata"
 msgstr "Metadata EXIF"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:763
-msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
-msgstr ""
-"Podpora elektronických knih není nainstalována.\nInstalovat pomo"
-"cí: pip install ebooklib"
+#~ msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
+#~ msgstr ""
+#~ "Podpora elektronických knih není nainstalována.\nInstalovat pomo"
+#~ "cí: pip install ebooklib"
 
 #: src/atbcmder/ui/main_window.py:1193
 msgid "Edit"
@@ -14073,20 +14072,18 @@ msgstr "např. ^test_.*\\.py$, \\d+ (regulární výraz)"
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
 msgstr "např. txt, test, *.py (zástupné znaky a podřetězce)"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:127
-msgid "ebooklib is not installed. Install it with: pip install ebooklib"
-msgstr ""
-"ebooklib není nainstalován. Nainstalujte jej pomocí: pip install"
-" ebooklib"
+#~ msgid "ebooklib is not installed. Install it with: pip install ebooklib"
+#~ msgstr ""
+#~ "ebooklib není nainstalován. Nainstalujte jej pomocí: pip install"
+#~ " ebooklib"
 
-#: src/atbcmder/ui/universal_viewer/epub_panel.py:337
-msgid ""
-"ebooklib or PySide6-WebEngine is not available.\nInstall them to"
-" enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
-msgstr ""
-"ebooklib nebo PySide6-WebEngine není k dispozici.\nNainstalujte "
-"je, abyste povolili podporu EPUB:\n  pip install ebooklib PySide"
-"6-WebEngine"
+#~ msgid ""
+#~ "ebooklib or PySide6-WebEngine is not available.\nInstall them to"
+#~ " enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
+#~ msgstr ""
+#~ "ebooklib nebo PySide6-WebEngine není k dispozici.\nNainstalujte "
+#~ "je, abyste povolili podporu EPUB:\n  pip install ebooklib PySide"
+#~ "6-WebEngine"
 
 msgid "error"
 msgstr "chyba"
@@ -18061,13 +18058,11 @@ msgstr "Graf"
 msgid "Copy Selected Text"
 msgstr "Kopírovat vybraný text"
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1350
-msgid "Count: %d"
-msgstr "Počet: %d"
+#~ msgid "Count: %d"
+#~ msgstr "Počet: %d"
 
-#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1340
-msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
-msgstr "Počet: %d  |  Součet: %s  |  Průměr: %s  |  Min: %s  |  Max: %s"
+#~ msgid "Count: %d  |  Sum: %s  |  Avg: %s  |  Min: %s  |  Max: %s"
+#~ msgstr "Počet: %d  |  Součet: %s  |  Průměr: %s  |  Min: %s  |  Max: %s"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:332
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1655
@@ -18354,9 +18349,8 @@ msgstr "Sépie"
 msgid "Serif"
 msgstr "Patkové"
 
-#: src/atbcmder/ui/universal_viewer/presentation_panel.py:1216
-msgid "Slide %d"
-msgstr "Snímek %d"
+#~ msgid "Slide %d"
+#~ msgstr "Snímek %d"
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:704
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:1439
@@ -19633,4 +19627,1047 @@ msgstr "Nepodporovaný starší binární formát souboru."
 
 #: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:713
 msgid "No installed library can read this spreadsheet format."
+msgstr "Žádná nainstalovaná knihovna neumí tento formát tabulky přečíst."
+
+#: src/atbcmder/ui/main_window.py:2472
+#: src/atbcmder/ui/universal_viewer/remote_page.py:58
+msgid "%s is on a server and %s large."
+msgstr "%s je na serveru a má velikost %s."
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:37
+msgid "Added"
+msgstr "Přidáno"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:58
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:68
+#: src/atbcmder/ui/universal_viewer/people_panel.py:249
+msgid "Address"
+msgstr "Adresa"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:169
+msgid "Alternative names"
+msgstr "Alternativní názvy"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:123
+msgid "Annotations"
+msgstr "Poznámky"
+
+#: src/atbcmder/ui/universal_viewer/archive_type_bar.py:148
+msgid "Any Size"
+msgstr "Libovolná velikost"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1167
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:104
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:68
+msgid "Architecture"
+msgstr "Architektura"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:623
+msgid "Archives inside archives open only %d levels deep."
+msgstr "Archivy uvnitř archivů lze otevřít jen do hloubky %d úrovní."
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Area"
+msgstr "Plocha"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:119
+msgid "Attachments"
+msgstr "Přílohy"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:189
+msgid "Attendees"
+msgstr "Účastníci"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+msgid "Author"
+msgstr "Autor"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:157
+msgid "Binary"
+msgstr "Binární"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:250
+msgid "Birthday"
+msgstr "Narozeniny"
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Blend Mode"
+msgstr "Režim prolnutí"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:106
+msgid "Byte Order"
+msgstr "Pořadí bajtů"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:28
+msgid "Caution"
+msgstr "Opatrně"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:206
+msgid "Certificate"
+msgstr "Certifikát"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:152
+msgid "Certificate authority"
+msgstr "Certifikační autorita"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:159
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:227
+msgid "Certificate request"
+msgstr "Žádost o certifikát"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:190
+msgid "Certificates"
+msgstr "Certifikáty"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:265
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:567
+#: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:684
+msgid "Chapters"
+msgstr "Kapitoly"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:23
+msgid "Chunks"
+msgstr "Bloky"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:264
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1485
+msgid "Column Filters"
+msgstr "Filtry sloupců"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:62
+msgid "Comment"
+msgstr "Komentář"
+
+#: src/atbcmder/ui/universal_viewer/dialog.py:339
+msgid "Compare with Opposite Panel"
+msgstr "Porovnat s protějším panelem"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:252
+msgid ""
+"Compiled for Python %s. Only files for Python %s can be disassem"
+"bled."
 msgstr ""
+"Zkompilováno pro Python %s. Disasemblovat lze jen soubory pro Py"
+"thon %s."
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:71
+msgid "Context length"
+msgstr "Délka kontextu"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Cookies"
+msgstr "Soubory cookie"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:187
+msgid "Coordinates"
+msgstr "Souřadnice"
+
+#: src/atbcmder/ui/universal_viewer/quick_copy.py:80
+msgid "Copy All Text"
+msgstr "Kopírovat veškerý text"
+
+#: src/atbcmder/ui/universal_viewer/data_table.py:290
+msgid "Copy Row"
+msgstr "Kopírovat řádek"
+
+#: src/atbcmder/ui/universal_viewer/hex_view.py:338
+msgid "Copy as Hex"
+msgstr "Kopírovat jako hex"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:902
+msgid "Copy as JSON"
+msgstr "Kopírovat jako JSON"
+
+#: src/atbcmder/ui/universal_viewer/hex_view.py:338
+msgid "Copy as Text"
+msgstr "Kopírovat jako text"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:902
+msgid "Copy as YAML"
+msgstr "Kopírovat jako YAML"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:21
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:59
+msgid "Created by"
+msgstr "Vytvořeno v"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Daily"
+msgstr "Denně"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:38
+msgid "Deleted"
+msgstr "Odstraněno"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:291
+msgid "Dimensions"
+msgstr "Rozměry"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:105
+msgid "Distance"
+msgstr "Vzdálenost"
+
+#: src/atbcmder/ui/universal_viewer/remote_page.py:79
+msgid "Download File"
+msgstr "Stáhnout soubor"
+
+#: src/atbcmder/ui/main_window.py:2472
+msgid "Download it now?"
+msgstr "Stáhnout nyní?"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:214
+#: src/atbcmder/ui/universal_viewer/people_panel.py:248
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:75
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:109
+msgid "Elevation"
+msgstr "Nadmořská výška"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:110
+msgid "Elevation gain"
+msgstr "Nastoupáno"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:70
+msgid "Empty"
+msgstr "Prázdné"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:196
+msgid "Encrypted private key"
+msgstr "Šifrovaný soukromý klíč"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:41
+msgid "End"
+msgstr "Konec"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:107
+msgid "Entry Point"
+msgstr "Vstupní bod"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:144
+msgid "Expired"
+msgstr "Platnost vypršela"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:130
+msgid "Expired certificates: %d"
+msgstr "Certifikáty s vypršelou platností: %d"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:148
+msgid "Expires in %d days"
+msgstr "Platnost vyprší za %d dní"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:295
+#: src/atbcmder/ui/universal_viewer/email_panel.py:901
+#: src/atbcmder/ui/universal_viewer/email_panel.py:1067
+msgid "Export to PDF"
+msgstr "Exportovat do PDF"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:954
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:957
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:694
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1322
+#: src/atbcmder/ui/universal_viewer/sqlite_panel.py:1325
+msgid "Exporting…"
+msgstr "Exportuje se…"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Exports"
+msgstr "Exportované symboly"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:82
+msgid "Faces"
+msgstr "Stěny"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:102
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:186
+msgid "Features"
+msgstr "Mapové prvky"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:94
+#: src/atbcmder/ui/universal_viewer/structured_panel.py:57
+#: src/atbcmder/ui/universal_viewer/har_panel.py:128
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:204
+#: src/atbcmder/ui/universal_viewer/bytecode_panel.py:44
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:156
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:187
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:38
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:134
+msgid "File too large"
+msgstr "Soubor je příliš velký"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:115
+msgid "Finished"
+msgstr "Dokončeno"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:382
+msgid "Fit Width"
+msgstr "Přizpůsobit šířce"
+
+#: src/atbcmder/ui/universal_viewer/font_compare.py:63
+msgid "Font"
+msgstr "Písmo"
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:127
+msgid "Form Fields"
+msgstr "Pole formuláře"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:103
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:67
+msgid "Format"
+msgstr "Formát"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:116
+msgid "Front"
+msgstr "Zepředu"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:22
+msgid "Groups"
+msgstr "Skupiny"
+
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:182
+#: src/atbcmder/ui/universal_viewer/media_info_dialog.py:287
+msgid "Hardware Decoding"
+msgstr "Hardwarové dekódování"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Headers"
+msgstr "Hlavičky"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:97
+msgid "Host"
+msgstr "Hostitel"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+msgid "Important"
+msgstr "Důležité"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:343
+msgid "Imports"
+msgstr "Importované symboly"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:261
+#: src/atbcmder/ui/universal_viewer/array_panel.py:262
+msgid "Index along axis %d"
+msgstr "Index podél osy %d"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1169
+msgid "Installed size"
+msgstr "Velikost po instalaci"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:57
+msgid "Interval"
+msgstr "Rozestup"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:166
+msgid "Issuer"
+msgstr "Vydavatel certifikátu"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:359
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1225
+msgid "Kerning"
+msgstr "Podřezávání písmen"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:66
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:73
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:113
+msgid "Latitude"
+msgstr "Zeměpisná šířka"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1723
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1729
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:18
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:72
+msgid "Layers"
+msgstr "Vrstvy"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:65
+msgid "Length"
+msgstr "Délka"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Libraries"
+msgstr "Knihovny"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:63
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:65
+msgid "Library"
+msgstr "Knihovna"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Line"
+msgstr "Čára"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:164
+#: src/atbcmder/ui/universal_viewer/people_panel.py:187
+msgid "Location"
+msgstr "Místo"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:67
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:74
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:114
+msgid "Longitude"
+msgstr "Zeměpisná délka"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1168
+msgid "Maintainer"
+msgstr "Správce"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:185
+msgid "Map"
+msgstr "Mapa"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:87
+msgid "Materials"
+msgstr "Materiály"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1288
+msgid "Max"
+msgstr "Max."
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:300
+msgid "Mean"
+msgstr "Průměr"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:292
+msgid "Memory order"
+msgstr "Pořadí v paměti"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:95
+#: src/atbcmder/ui/universal_viewer/har_panel.py:174
+msgid "Method"
+msgstr "Metoda"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1288
+msgid "Min"
+msgstr "Min."
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:433
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1420
+msgid "Minify"
+msgstr "Minifikovat"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:71
+#: src/atbcmder/ui/universal_viewer/array_panel.py:298
+msgid "Minimum"
+msgstr "Minimální"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:29
+msgid "Module"
+msgstr "Modul"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Monthly"
+msgstr "Měsíčně"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1349
+msgid "Next Bookmark"
+msgstr "Další záložka"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1351
+msgid "Next Section"
+msgstr "Další oddíl"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:152
+msgid "No changed files were recognized in this patch."
+msgstr "V této opravě nebyly rozpoznány žádné změněné soubory."
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:120
+msgid "No entries found."
+msgstr "Nebyly nalezeny žádné záznamy."
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:204
+msgid "No text content."
+msgstr "Žádný textový obsah."
+
+#: src/atbcmder/ui/universal_viewer/quick_copy.py:157
+msgid "No text could be copied from this file."
+msgstr "Z tohoto souboru nebylo možné zkopírovat žádný text."
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:88
+msgid "Nodes"
+msgstr "Uzly"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1284
+msgid "Non-empty"
+msgstr "Neprázdné"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:146
+msgid "Not yet valid"
+msgstr "Zatím neplatí"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+#: src/atbcmder/ui/universal_viewer/people_panel.py:252
+msgid "Note"
+msgstr "Poznámka"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+msgid "Object File"
+msgstr "Objektový soubor"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:83
+msgid "Objects"
+msgstr "Objekty"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:59
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:48
+msgid "Offset"
+msgstr "Posun"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:162
+msgid "Only the first %d columns are shown."
+msgstr "Zobrazeno je jen prvních %d sloupců."
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Opacity"
+msgstr "Krytí"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:212
+#: src/atbcmder/ui/universal_viewer/people_panel.py:245
+msgid "Organization"
+msgstr "Organizace"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:188
+msgid "Organizer"
+msgstr "Organizátor"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:212
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:128
+msgid "Overview"
+msgstr "Přehled"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:214
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:215
+msgid "Page"
+msgstr "Stránka"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:46
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:69
+msgid "Parameters"
+msgstr "Parametry"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:213
+#: src/atbcmder/ui/universal_viewer/people_panel.py:247
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:342
+msgid "Pickle protocol"
+msgstr "Protokol Pickle"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:342
+msgid "Pickles in this file"
+msgstr "Data Pickle v tomto souboru"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:57
+msgid "Pieces"
+msgstr "Části"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:32
+msgid "Point"
+msgstr "Bod"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:64
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:103
+msgid "Points"
+msgstr "Body"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1350
+msgid "Previous Bookmark"
+msgstr "Předchozí záložka"
+
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1352
+msgid "Previous Section"
+msgstr "Předchozí oddíl"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:63
+msgid "Private"
+msgstr "Soukromé"
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:196
+msgid "Private key"
+msgstr "Soukromý klíč"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:163
+msgid "Problem"
+msgstr "Problém"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:28
+msgid "Program"
+msgstr "Program"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:170
+msgid "Public key"
+msgstr "Veřejný klíč"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:60
+msgid "Publisher"
+msgstr "Vydavatel"
+
+#: src/atbcmder/ui/universal_viewer/opposite_file.py:31
+msgid "Put the cursor on a file in the opposite panel to compare with it."
+msgstr ""
+"Umístěte kurzor na soubor v protějším panelu, se kterým chcete p"
+"orovnávat."
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:243
+msgid "Python version"
+msgstr "Verze Pythonu"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:181
+msgid "Query"
+msgstr "Dotaz"
+
+#: src/atbcmder/ui/universal_viewer/diff_panel.py:39
+msgid "Renamed"
+msgstr "Přejmenováno"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:165
+#: src/atbcmder/ui/universal_viewer/people_panel.py:186
+msgid "Repeats"
+msgstr "Opakování"
+
+#: src/atbcmder/ui/universal_viewer/email_panel.py:662
+msgid "Reported by %s"
+msgstr "Nahlásil %s"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:184
+msgid "Request"
+msgstr "Požadavek"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Request body"
+msgstr "Tělo požadavku"
+
+#: src/atbcmder/ui/universal_viewer/archive_panel.py:1172
+msgid "Requires"
+msgstr "Vyžaduje"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:184
+msgid "Response"
+msgstr "Odpověď"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:223
+msgid "Response body"
+msgstr "Tělo odpovědi"
+
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:381
+#: src/atbcmder/ui/universal_viewer/pdf_panel.py:1917
+msgid "Right to Left"
+msgstr "Zprava doleva"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:21
+msgid "Row Groups"
+msgstr "Skupiny řádků"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:54
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:171
+#: src/atbcmder/ui/universal_viewer/array_panel.py:329
+#: src/atbcmder/ui/universal_viewer/array_panel.py:331
+#: src/atbcmder/ui/universal_viewer/record_table.py:383
+msgid "Rows"
+msgstr "Řádky"
+
+#: src/atbcmder/ui/universal_viewer/record_table.py:384
+msgid "Rows: %s"
+msgstr "Řádky: %s"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:357
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1224
+msgid "Sample Texts"
+msgstr "Ukázkové texty"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:129
+msgid "Sections"
+msgstr "Oddíly"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:104
+msgid "Segments"
+msgstr "Segmenty"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1299
+msgid "Selection too large to copy (%d cells)"
+msgstr "Výběr je příliš velký ke kopírování (%d buněk)"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:154
+msgid "Self-signed"
+msgstr "Podepsaný sám sebou"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:173
+msgid "Serial number"
+msgstr "Sériové číslo"
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:22
+#: src/atbcmder/ui/universal_viewer/array_panel.py:134
+#: src/atbcmder/ui/universal_viewer/array_panel.py:289
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:44
+msgid "Shape"
+msgstr "Tvar"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:87
+msgid "Show Formatting Tags"
+msgstr "Zobrazit značky formátování"
+
+#: src/atbcmder/ui/universal_viewer/notebook_folding.py:54
+msgid "Show all %d lines"
+msgstr "Zobrazit všech %d řádků"
+
+#: src/atbcmder/ui/universal_viewer/notebook_folding.py:52
+msgid "Show less"
+msgstr "Zobrazit méně"
+
+#: src/atbcmder/ui/universal_viewer/log_filter_bar.py:157
+msgid "Show or hide lines by severity"
+msgstr "Zobrazit nebo skrýt řádky podle závažnosti"
+
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1719
+msgid "Show the RAW data instead of the preview"
+msgstr "Zobrazit data RAW místo náhledu"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:116
+msgid "Side"
+msgstr "Z boku"
+
+#: src/atbcmder/ui/universal_viewer/image_compare.py:287
+msgid "Side by Side"
+msgstr "Vedle sebe"
+
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:110
+msgid "Signature (not verified)"
+msgstr "Podpis (neověřený)"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:171
+msgid "Signature algorithm"
+msgstr "Algoritmus podpisu"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:79
+msgid "Simplified drawing"
+msgstr "Zjednodušená kresba"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:328
+msgid "Slice:"
+msgstr "Řez:"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:61
+msgid "Source"
+msgstr "Zdroj"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:260
+msgid "Source file"
+msgstr "Zdrojový soubor"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:245
+msgid "Source hash"
+msgstr "Hash zdroje"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:248
+msgid "Source modified"
+msgstr "Zdroj změněn"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:249
+msgid "Source size"
+msgstr "Velikost zdroje"
+
+#: src/atbcmder/ui/universal_viewer/subtitle_panel.py:43
+msgid "Speaker / Style"
+msgstr "Mluvčí / styl"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:301
+msgid "Standard deviation"
+msgstr "Směrodatná odchylka"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:115
+#: src/atbcmder/ui/universal_viewer/har_panel.py:178
+msgid "Started"
+msgstr "Začátek"
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:305
+msgid "Statistics from a sample"
+msgstr "Statistika ze vzorku"
+
+#: src/atbcmder/ui/universal_viewer/mailbox_panel.py:28
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
+msgid "Subject"
+msgstr "Předmět"
+
+#: src/atbcmder/ui/universal_viewer/spreadsheet_panel.py:1287
+msgid "Sum"
+msgstr "Součet"
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:153
+msgid "Summary"
+msgstr "Souhrn"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:85
+msgid "Surface Area"
+msgstr "Povrch"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:1343
+msgid "Syntax error at character %d"
+msgstr "Syntaktická chyba u znaku %d"
+
+#: src/atbcmder/ui/universal_viewer/data_panel.py:428
+#: src/atbcmder/ui/universal_viewer/data_panel.py:595
+msgid "Table"
+msgstr "Tabulka"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:70
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:77
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:107
+msgid "Tensors"
+msgstr "Tenzory"
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:126
+msgid "The coordinates are not degrees, so distances cannot be calculated."
+msgstr "Souřadnice nejsou ve stupních, proto nelze spočítat vzdálenosti."
+
+#: src/atbcmder/ui/universal_viewer/fb2_reader.py:74
+#: src/atbcmder/ui/universal_viewer/fb2_reader.py:176
+#: src/atbcmder/ui/universal_viewer/mesh_reader.py:104
+#: src/atbcmder/ui/universal_viewer/mesh_reader.py:114
+#: src/atbcmder/ui/universal_viewer/executable_panel.py:115
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:44
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:51
+msgid "The file is damaged or incomplete."
+msgstr "Soubor je poškozený nebo neúplný."
+
+#: src/atbcmder/ui/universal_viewer/model_header_reader.py:121
+msgid ""
+"The file is shorter than its header says; the download may be in"
+"complete."
+msgstr ""
+"Soubor je kratší, než uvádí jeho hlavička; stahování možná nebyl"
+"o dokončeno."
+
+#: src/atbcmder/ui/universal_viewer/model_header_reader.py:89
+msgid "The header of this model file is damaged."
+msgstr "Hlavička tohoto souboru modelu je poškozená."
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:161
+msgid "The key itself is not shown."
+msgstr "Samotný klíč se nezobrazuje."
+
+#: src/atbcmder/ui/universal_viewer/link_policy.py:137
+msgid "The link text shows a different address: %s"
+msgstr "Text odkazu uvádí jinou adresu: %s"
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:263
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:334
+msgid "The listing is too long and was cut."
+msgstr "Výpis je příliš dlouhý a byl zkrácen."
+
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:233
+msgid "The signature of this request is not valid."
+msgstr "Podpis této žádosti není platný."
+
+#: src/atbcmder/ui/universal_viewer/hdf5_source.py:125
+msgid "The values are stored in other files."
+msgstr "Hodnoty jsou uloženy v jiných souborech."
+
+#: src/atbcmder/ui/universal_viewer/har_reader.py:46
+msgid "This JSON file is not an HTTP archive."
+msgstr "Tento soubor JSON není archiv HTTP."
+
+#: src/atbcmder/ui/universal_viewer/array_panel.py:187
+msgid "This archive contains no arrays."
+msgstr "Tento archiv neobsahuje žádná pole."
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:105
+msgid ""
+"This array contains pickled Python objects. Loading them could r"
+"un code, so they are not shown."
+msgstr ""
+"Toto pole obsahuje objekty Pythonu uložené pomocí Pickle. Jejich"
+" načtení by mohlo spustit kód, proto se nezobrazují."
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:128
+msgid "This array is too large to unpack for a preview."
+msgstr "Toto pole je příliš velké na rozbalení pro náhled."
+
+#: src/atbcmder/ui/universal_viewer/epub_book.py:314
+#: src/atbcmder/ui/universal_viewer/mobi_reader.py:48
+msgid "This book is copy-protected and cannot be shown."
+msgstr "Tato kniha je chráněna proti kopírování a nelze ji zobrazit."
+
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:96
+msgid "This comic book contains no pages."
+msgstr "Tento komiks neobsahuje žádné stránky."
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:73
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:128
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:143
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:150
+#: src/atbcmder/ui/universal_viewer/certificate_reader.py:176
+msgid "This file contains no readable certificate."
+msgstr "Tento soubor neobsahuje čitelný certifikát."
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:124
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:83
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:144
+#: src/atbcmder/ui/universal_viewer/geo_reader.py:272
+msgid "This file contains no readable map data."
+msgstr "Tento soubor neobsahuje čitelná mapová data."
+
+#: src/atbcmder/ui/universal_viewer/dataset_panel.py:95
+msgid "This file contains no tables."
+msgstr "Tento soubor neobsahuje žádné tabulky."
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:265
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:338
+msgid "This file is damaged: %s"
+msgstr "Tento soubor je poškozený: %s"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:83
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:174
+msgid "This file is password-protected."
+msgstr "Tento soubor je chráněn heslem."
+
+#: src/atbcmder/ui/universal_viewer/notebook_helpers.py:784
+msgid "This interactive output (%s) is only available in Jupyter."
+msgstr "Tento interaktivní výstup (%s) je dostupný jen v Jupyteru."
+
+#: src/atbcmder/ui/universal_viewer/bytecode_reader.py:240
+msgid "This is not a compiled Python file."
+msgstr "Toto není zkompilovaný soubor Pythonu."
+
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:79
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:93
+#: src/atbcmder/ui/universal_viewer/comic_reader.py:146
+msgid "This is not a readable comic book archive."
+msgstr "Toto není čitelný archiv komiksu."
+
+#: src/atbcmder/ui/universal_viewer/epub_book.py:78
+#: src/atbcmder/ui/universal_viewer/epub_book.py:103
+#: src/atbcmder/ui/universal_viewer/epub_book.py:108
+#: src/atbcmder/ui/universal_viewer/epub_book.py:119
+#: src/atbcmder/ui/universal_viewer/epub_book.py:182
+#: src/atbcmder/ui/universal_viewer/epub_book.py:193
+#: src/atbcmder/ui/universal_viewer/epub_book.py:263
+msgid "This is not a valid EPUB file."
+msgstr "Toto není platný soubor EPUB."
+
+#: src/atbcmder/ui/universal_viewer/array_reader.py:80
+#: src/atbcmder/ui/universal_viewer/array_reader.py:94
+#: src/atbcmder/ui/universal_viewer/array_reader.py:114
+msgid "This is not a valid NumPy file."
+msgstr "Toto není platný soubor NumPy."
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:45
+msgid "This is not a valid torrent file."
+msgstr "Toto není platný soubor torrent."
+
+#: src/atbcmder/ui/universal_viewer/mailbox_panel.py:61
+msgid "This mailbox contains no messages."
+msgstr "Tato poštovní schránka neobsahuje žádné zprávy."
+
+#: src/atbcmder/ui/universal_viewer/pdf_details_view.py:112
+#: src/atbcmder/ui/universal_viewer/image_panel.py:1685
+#: src/atbcmder/ui/universal_viewer/optional_package.py:14
+#: src/atbcmder/ui/universal_viewer/epub_panel.py:977
+msgid "This needs the optional Python package '%s'."
+msgstr "Je potřeba volitelný balíček Pythonu '%s'."
+
+#: src/atbcmder/ui/universal_viewer/comic_panel.py:274
+msgid "This page cannot be decoded."
+msgstr "Tuto stránku nelze dekódovat."
+
+#: src/atbcmder/ui/universal_viewer/geo_panel.py:76
+msgid "Time"
+msgstr "Čas"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:185
+msgid "Time Zone"
+msgstr "Časové pásmo"
+
+#: src/atbcmder/ui/universal_viewer/har_panel.py:182
+msgid "Timings"
+msgstr "Časování"
+
+#: src/atbcmder/ui/universal_viewer/markdown_blocks.py:27
+msgid "Tip"
+msgstr "Rada"
+
+#: src/atbcmder/ui/universal_viewer/epub_bookmarks.py:124
+#: src/atbcmder/ui/universal_viewer/text_panel.py:1348
+msgid "Toggle Bookmark"
+msgstr "Přidat nebo odebrat záložku"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:66
+msgid "Trackers"
+msgstr "Trackery"
+
+#: src/atbcmder/ui/universal_viewer/model_header_panel.py:76
+msgid "Types"
+msgstr "Typy"
+
+#: src/atbcmder/ui/universal_viewer/font_panel.py:423
+#: src/atbcmder/ui/universal_viewer/font_panel.py:1226
+msgid "Unicode Block"
+msgstr "Blok Unicode"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:63
+msgid "Until"
+msgstr "Do"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:150
+msgid "Valid"
+msgstr "Platný"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:167
+msgid "Valid from"
+msgstr "Platí od"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:168
+msgid "Valid until"
+msgstr "Platí do"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:81
+msgid "Vertices"
+msgstr "Vrcholy"
+
+#: src/atbcmder/ui/universal_viewer/layers_dialog.py:22
+msgid "Visible"
+msgstr "Viditelné"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:86
+msgid "Volume"
+msgstr "Objem"
+
+#: src/atbcmder/ui/universal_viewer/mesh_panel.py:77
+msgid "Watertight"
+msgstr "Uzavřený model"
+
+#: src/atbcmder/ui/universal_viewer/torrent_panel.py:65
+msgid "Web seeds"
+msgstr "Webové seedy"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Weekly"
+msgstr "Týdně"
+
+#: src/atbcmder/ui/universal_viewer/people_panel.py:54
+msgid "Yearly"
+msgstr "Ročně"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:23
+msgid "equals"
+msgstr "je rovno"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:24
+msgid "is empty"
+msgstr "je prázdné"
+
+#: src/atbcmder/ui/universal_viewer/column_filter_bar.py:25
+msgid "is not empty"
+msgstr "není prázdné"
+
+#: src/atbcmder/ui/universal_viewer/font_compare.py:240
+msgid "x-Height / Cap Height"
+msgstr "Výška malých / velkých písmen"
+
+#: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
+msgid "Issued To"
+msgstr "Vydáno pro"

@@ -162,7 +162,7 @@ class CertificatePanel(StructuredPanel):
         return [
             Fact(tr("Problem"), entry.problem),
             Fact(tr("Type"), kinds.get(entry.kind, "")),
-            Fact(tr("Subject"), entry.subject, copyable=True),
+            Fact(tr("Issued To"), entry.subject, copyable=True),
             Fact(tr("Issuer"), entry.issuer, copyable=True),
             Fact(tr("Valid from"), local_date(entry.not_before)),
             Fact(tr("Valid until"), local_date(entry.not_after)),

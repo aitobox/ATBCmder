@@ -37,6 +37,10 @@ class PanelId(str, Enum):
     EMAIL = "email"
     FONT = "font"
     NOTEBOOK = "notebook"
+    CERTIFICATE = "certificate"
+    DIFF = "diff"
+    HAR = "har"
+    TORRENT = "torrent"
 
 
 class EditorKind(str, Enum):
@@ -123,6 +127,9 @@ ARCHIVE_EXTENSIONS: frozenset[str] = frozenset({
     ".whl", ".jar", ".apk",
 })
 
+# PEM (text) or DER (binary) under the same names: the content decides whether F4 can edit them.
+CERTIFICATE_EXTENSIONS: frozenset[str] = frozenset({".pem", ".crt", ".cer", ".der", ".csr", ".p12", ".pfx"})
+
 _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.IMAGE: IMAGE_EXTENSIONS,
     PanelId.MEDIA: AUDIO_EXTENSIONS | VIDEO_EXTENSIONS,
@@ -144,6 +151,10 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.EMAIL: frozenset({".eml"}),
     PanelId.FONT: frozenset({".ttf", ".otf", ".woff", ".woff2", ".ttc"}),
     PanelId.NOTEBOOK: frozenset({".ipynb"}),
+    PanelId.CERTIFICATE: CERTIFICATE_EXTENSIONS,
+    PanelId.DIFF: frozenset({".diff", ".patch"}),
+    PanelId.HAR: frozenset({".har"}),
+    PanelId.TORRENT: frozenset({".torrent"}),
 }
 
 EXTENSION_TO_PANEL: dict[str, PanelId] = {
@@ -171,7 +182,7 @@ TEXT_EXTENSIONS: frozenset[str] = frozenset({
     # Shell & scripts
     ".sh", ".bash", ".zsh", ".fish", ".ps1", ".psm1", ".bat", ".cmd",
     # Config & serialization
-    ".json", ".jsonl", ".ndjson", ".jsonc", ".json5", ".yaml", ".yml", ".toml",
+    ".json", ".jsonl", ".ndjson", ".jsonc", ".json5", ".har", ".yaml", ".yml", ".toml",
     ".xml", ".xsl", ".xslt", ".xsd", ".dtd", ".plist",
     ".ini", ".cfg", ".conf", ".properties", ".env", ".envrc",
     ".proto", ".graphql", ".gql",
@@ -214,6 +225,8 @@ MAX_RENDER_SIZE: dict[PanelId, int] = {
     PanelId.DATA: 20 * 1024 * 1024,
     PanelId.EMAIL: 25 * 1024 * 1024,
     PanelId.IMAGE: 50 * 1024 * 1024,
+    PanelId.DIFF: 20 * 1024 * 1024,
+    PanelId.HAR: 100 * 1024 * 1024,
 }
 
 _CONTENT_TO_PANEL: dict[ContentKind, PanelId] = {
@@ -427,7 +440,7 @@ def resolve_editor_kind(filepath: str, *, sniff: bool = True) -> EditorKind:
         if content is not None and content.kind is ContentKind.EXECUTABLE:
             return EditorKind.EXTERNAL_ONLY
         return EditorKind.TEXT
-    if ext in EXTENSION_TO_PANEL or ext in KNOWN_BINARY_EXTENSIONS:
+    if (ext in EXTENSION_TO_PANEL and ext not in CERTIFICATE_EXTENSIONS) or ext in KNOWN_BINARY_EXTENSIONS:
         return EditorKind.EXTERNAL_ONLY
 
     content = sniff_file(filepath) if sniff else None

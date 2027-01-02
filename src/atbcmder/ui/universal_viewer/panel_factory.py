@@ -41,6 +41,10 @@ _PANEL_MODULES: dict[PanelId, tuple[str, str]] = {
     PanelId.EMAIL: ("email_panel", "EmailPanel"),
     PanelId.FONT: ("font_panel", "FontPanel"),
     PanelId.NOTEBOOK: ("notebook_panel", "NotebookPanel"),
+    PanelId.CERTIFICATE: ("certificate_panel", "CertificatePanel"),
+    PanelId.DIFF: ("diff_panel", "DiffPanel"),
+    PanelId.HAR: ("har_panel", "HarPanel"),
+    PanelId.TORRENT: ("torrent_panel", "TorrentPanel"),
 }
 
 

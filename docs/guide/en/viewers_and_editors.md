@@ -98,6 +98,10 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | **Tabular Data** | `.csv`, `.tsv`, `.xlsx`, `.xlsm`, `.xlsb`, `.xls`, `.ods` | `SpreadsheetPanel` with read-only table grid and column auto-sizing. |
 | **Documents & E-Books** | `.docx`, `.odt`, `.rtf`, `.epub` | `DocumentPanel` / `EpubPanel` rich-text document renderer. |
 | **Database Files** | `.sqlite`, `.sqlite3`, `.db` | `SqlitePanel` with schema browser and table data viewer. |
+| **Certificates** | `.pem`, `.crt`, `.cer`, `.der`, `.csr`, `.p12`, `.pfx` | `CertificatePanel` with validity, names, fingerprints and the issuer chain. |
+| **Patches** | `.diff`, `.patch` | `DiffPanel` with a file list and coloured changes. |
+| **HTTP Archives** | `.har` | `HarPanel` with a request table, waterfall and message details. |
+| **Torrents** | `.torrent` | `TorrentPanel` with metadata, trackers and the file tree. |
 | **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.7z` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
 
 ### 2.5 Metadata Property Fallback (`QuickViewPropertiesWidget`)
@@ -355,6 +359,29 @@ For saved email communications and message archives (`.eml`, `.msg`):
 - **Visual Header Card**: Formats email headers into a clean metadata card.
 - **Rich Body Toggle**: Switch between formatted HTML email bodies and raw plain text.
 - **Attachment Extraction**: Lists all embedded attachments with file sizes and provides a **"Save Attachment As..."** button to extract files directly to disk.
+
+### 3.5 Domain 5: Security, Network & Development Files
+
+All of these viewers only read: nothing is downloaded, unpacked or executed. Press `1`, `2` or `3` to switch between the preview, plain text and hex.
+
+#### 3.5.1 Certificates (`CertificatePanel`)
+
+- Shows subject, issuer, validity, alternative names, key, signature algorithm, serial number, and SHA-256 and SHA-1 fingerprints. Badges mark certificates that have expired or expire within 30 days.
+- A PEM bundle is arranged as a chain, each certificate below its issuer.
+- Encrypted `.p12` and `.pfx` containers ask for their password after you click **Unlock…**. The password is not stored, and private keys are never shown.
+
+#### 3.5.2 Patches (`DiffPanel`)
+
+- Lists every changed file with its added and removed lines; click one to jump to it. `]` and `[` move to the next and previous change.
+- Recognizes renames, copies, binary files and merge diffs. Press `F4` to edit the patch.
+
+#### 3.5.3 HTTP Archives (`HarPanel`)
+
+- Requests can be sorted and filtered, and a waterfall shows when each one ran. Select a request for its headers, cookies, query, timings and bodies. JSON bodies are formatted.
+
+#### 3.5.4 Torrents (`TorrentPanel`)
+
+- Shows the InfoHash, size, pieces, trackers and the folders and files of the content.
 
 ---
 

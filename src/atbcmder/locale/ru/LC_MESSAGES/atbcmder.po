@@ -20721,3 +20721,23 @@ msgstr "Высота строчных / прописных букв"
 #: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
 msgid "Issued To"
 msgstr "Кому выдан"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:638
+msgid "Exporting PDF… %d%%"
+msgstr "Экспорт PDF… %d%%"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:208
+msgid "Long document: part %d of %d"
+msgstr "Длинный документ: часть %d из %d"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:210
+msgid "Long document: part %d. The rest is still loading…"
+msgstr "Длинный документ: часть %d. Остальное ещё загружается…"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:212
+msgid "Next Part"
+msgstr "Следующая часть"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:211
+msgid "Previous Part"
+msgstr "Предыдущая часть"

@@ -20796,3 +20796,23 @@ msgstr "Altezza della x / altezza delle maiuscole"
 #: src/atbcmder/ui/universal_viewer/certificate_panel.py:165
 msgid "Issued To"
 msgstr "Rilasciato a"
+
+#: src/atbcmder/ui/universal_viewer/markdown_panel.py:638
+msgid "Exporting PDF… %d%%"
+msgstr "Esportazione PDF… %d%%"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:208
+msgid "Long document: part %d of %d"
+msgstr "Documento lungo: parte %d di %d"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:210
+msgid "Long document: part %d. The rest is still loading…"
+msgstr "Documento lungo: parte %d. Il resto è ancora in caricamento…"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:212
+msgid "Next Part"
+msgstr "Parte successiva"
+
+#: src/atbcmder/ui/universal_viewer/paged_preview.py:211
+msgid "Previous Part"
+msgstr "Parte precedente"

@@ -286,6 +286,8 @@ For README files, technical notes, and developer documentation (`.md`, `.markdow
 - **Formulas and Diagrams**: LaTeX math between `$…$` or `$$…$$` appears as readable text with Greek letters, superscripts and symbols. It is an approximation, not full typesetting. Mermaid, PlantUML and Graphviz blocks show their source with a caption.
 - **Local Pictures**: Relative images load in the background. Only pictures inside the surrounding Git project, or else inside the folder of the document, are read; nothing is loaded from the internet.
 - **Following Outline**: The outline marks the heading you are reading.
+- **Long Documents**: The beginning appears while the rest is still loading. Files larger than about 1 MB are shown in parts, with **Previous Part** and **Next Part** below the text. The outline, links, search and export always cover the whole document.
+- **Export**: Save the document as HTML or PDF. A PDF is written in the background, and **Cancel** stops it.
 - **reStructuredText**: `.rst` files open the same way. Directives that read other files or insert raw HTML are switched off. Markup that only documentation generators understand, such as `toctree`, is shown as text.
 
 ---

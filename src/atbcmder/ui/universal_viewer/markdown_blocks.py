@@ -12,6 +12,7 @@ from typing import Optional
 from atbcmder.core.i18n import tr
 
 _QUOTE_TAG_RE = re.compile(r"<(/?)blockquote\b[^>]*>")
+_OPEN_QUOTE_AT_END_RE = re.compile(r"<blockquote\b[^>]*>\s*\Z")
 _MARKER_RE = re.compile(
     r"\s*<p>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*(?P<title>[^\n<]*)(?:<br\s*/?>)?\s*(?P<end></p>)?",
     re.IGNORECASE,
@@ -29,44 +30,67 @@ def _callout_title(kind: str) -> str:
     }[kind]
 
 
-def render_callouts(body: str) -> str:
-    """Turn block quotes that start with ``[!NOTE]`` and its siblings into callouts.
+class CalloutRenderer:
+    """Turns block quotes that start with ``[!NOTE]`` and its siblings into callouts.
 
     The result is a two-column table, because that is how ``QTextBrowser`` can draw
-    a coloured bar beside a block.
+    a coloured bar beside a block. A document may be fed in pieces.
     """
-    if "[!" not in body:
-        return body
-    out: list[str] = []
-    #: For every open block quote, whether it is a callout.
-    stack: list[bool] = []
-    position = 0
-    for tag in _QUOTE_TAG_RE.finditer(body):
-        if tag.start() < position:
-            continue
-        out.append(body[position:tag.start()])
-        position = tag.end()
-        if tag.group(1):
-            is_callout = stack.pop() if stack else False
-            out.append("</td></tr></table>" if is_callout else tag.group(0))
-            continue
-        marker = _MARKER_RE.match(body, position)
-        stack.append(marker is not None)
-        if marker is None:
-            out.append(tag.group(0))
-            continue
-        kind = marker.group(1).lower()
-        title = marker.group("title").strip() or html.escape(_callout_title(kind))
-        out.append(
-            f'<table class="callout callout-{kind}" width="100%" cellspacing="0"><tr>'
-            f'<td class="callout-bar" width="4"></td><td class="callout-body">'
-            f'<p class="callout-title">{CALLOUT_ICONS[kind]} {title}</p>'
-        )
-        if marker.group("end") is None:
-            out.append("<p>")
-        position = marker.end()
-    out.append(body[position:])
-    return "".join(out)
+
+    def __init__(self) -> None:
+        #: For every open block quote, whether it is a callout.
+        self._stack: list[bool] = []
+        #: An opening tag at the end of a piece; what follows it decides what it becomes.
+        self._pending = ""
+
+    def feed(self, body: str) -> str:
+        body, self._pending = self._pending + body, ""
+        unfinished = _OPEN_QUOTE_AT_END_RE.search(body, max(0, len(body) - 1024))
+        if unfinished is not None:
+            body, self._pending = body[:unfinished.start()], unfinished.group(0)
+        return self._render(body)
+
+    def finish(self) -> str:
+        body, self._pending = self._pending, ""
+        return self._render(body)
+
+    def _render(self, body: str) -> str:
+        if "[!" not in body and True not in self._stack:
+            return body
+        out: list[str] = []
+        position = 0
+        for tag in _QUOTE_TAG_RE.finditer(body):
+            if tag.start() < position:
+                continue
+            out.append(body[position:tag.start()])
+            position = tag.end()
+            if tag.group(1):
+                is_callout = self._stack.pop() if self._stack else False
+                out.append("</td></tr></table>" if is_callout else tag.group(0))
+                continue
+            marker = _MARKER_RE.match(body, position)
+            self._stack.append(marker is not None)
+            if marker is None:
+                out.append(tag.group(0))
+                continue
+            kind = marker.group(1).lower()
+            title = marker.group("title").strip() or html.escape(_callout_title(kind))
+            out.append(
+                f'<table class="callout callout-{kind}" width="100%" cellspacing="0"><tr>'
+                f'<td class="callout-bar" width="4"></td><td class="callout-body">'
+                f'<p class="callout-title">{CALLOUT_ICONS[kind]} {title}</p>'
+            )
+            if marker.group("end") is None:
+                out.append("<p>")
+            position = marker.end()
+        out.append(body[position:])
+        return "".join(out)
+
+
+def render_callouts(body: str) -> str:
+    """The whole *body* with its callouts; see :class:`CalloutRenderer`."""
+    renderer = CalloutRenderer()
+    return renderer.feed(body) + renderer.finish()
 
 
 def caption_diagrams(body: str) -> str:

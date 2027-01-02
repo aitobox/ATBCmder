@@ -200,11 +200,33 @@ class _Sanitizer(HTMLParser):
         return
 
 
+class HtmlSanitizer:
+    """Sanitizes markup that arrives in pieces, as if they had been joined first.
+
+    An element that is dropped with its content stays dropped across pieces.
+    """
+
+    def __init__(self) -> None:
+        self._parser = _Sanitizer()
+
+    def feed(self, markup: str) -> str:
+        """The sanitized markup that is certain so far; trailing text may follow later."""
+        self._parser.feed(markup)
+        return self._take()
+
+    def finish(self) -> str:
+        self._parser.close()
+        return self._take()
+
+    def _take(self) -> str:
+        ready = "".join(self._parser.out)
+        self._parser.out.clear()
+        return ready
+
+
 def sanitize_html(markup: str) -> str:
     """Return *markup* rebuilt from the allowlist (see module docstring)."""
     if not markup:
         return ""
-    parser = _Sanitizer()
-    parser.feed(markup)
-    parser.close()
-    return "".join(parser.out)
+    sanitizer = HtmlSanitizer()
+    return sanitizer.feed(markup) + sanitizer.finish()

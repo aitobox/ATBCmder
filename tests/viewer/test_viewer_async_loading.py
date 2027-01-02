@@ -13,7 +13,7 @@ from PySide6.QtGui import QTextDocument
 from atbcmder.core.file_type_registry import MAX_RENDER_SIZE
 from atbcmder.core.fs_model import FileEntry
 from atbcmder.ui.quick_view_panel import QuickViewContainer
-from atbcmder.ui.universal_viewer import latency, markdown_document, markdown_panel
+from atbcmder.ui.universal_viewer import html_slices, latency, markdown_document, markdown_panel
 from atbcmder.ui.universal_viewer.archive_listing import BATCH, FIRST_BATCH, list_archive
 from atbcmder.ui.universal_viewer.archive_panel import ArchiveInspectorPanel
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
@@ -106,7 +106,7 @@ def test_sliced_document_equals_whole_document(qtbot, tmp_path: Path) -> None:
 
 def test_slices_rejoin_and_start_at_top_level_blocks() -> None:
     body = "<blockquote><p>in</p></blockquote><p>a</p><hr><ul><li><p>n</p></li></ul><h2>b</h2><p>c<br>d</p>"
-    slices = markdown_document.split_html_body(body, slice_chars=1)
+    slices = html_slices.split_html_body(body, slice_chars=1)
     assert "".join(slices) == body
     assert slices == ["<blockquote><p>in</p></blockquote>", "<p>a</p><hr><ul><li><p>n</p></li></ul>",
                       "<h2>b</h2>", "<p>c<br>d</p>"]

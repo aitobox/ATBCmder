@@ -7,18 +7,20 @@ import html
 import logging
 import re
 from dataclasses import dataclass, field, replace
-from typing import Any
+from typing import Any, Callable, Iterator, Optional
 
 from atbcmder.core.i18n import tr
 from atbcmder.core.theme_metrics import font_px
-from .html_sanitizer import sanitize_html
-from .markdown_blocks import callout_css, caption_diagrams, render_callouts
+from .html_sanitizer import HtmlSanitizer, sanitize_html
+from .markdown_blocks import CalloutRenderer, callout_css, caption_diagrams
 from .markdown_engine import (
     TASK_DONE_HTML,
     TASK_TODO_HTML,
+    ConvertedPiece,
+    Heading,
     can_use_fast_engine,
-    convert_markdown,
-    convert_with_fallback,
+    convert_in_pieces,
+    convert_in_pieces_with_fallback,
     nest_headings,
 )
 
@@ -66,6 +68,8 @@ def extract_yaml_frontmatter(source: str) -> tuple[list[tuple[str, str]], str, i
     If no valid YAML mapping frontmatter is present, returns ``([], source, 0)``.
     """
     text = source.lstrip("\ufeff")
+    if not text.startswith("---"):
+        return [], text, 0
     lines = text.splitlines(keepends=True)
     if not lines or lines[0].strip() != "---":
         return [], text, 0
@@ -235,7 +239,9 @@ def preprocess_gfm(body: str) -> str:
     return "".join(out)
 
 
-def highlight_fenced_code_blocks(html_body: str, is_dark: bool) -> str:
+def highlight_fenced_code_blocks(
+    html_body: str, is_dark: bool, check: Callable[[], None] = lambda: None
+) -> str:
     """Apply Pygments inline-style syntax highlighting to fenced ``<pre><code>`` blocks."""
     try:
         from pygments import highlight
@@ -249,6 +255,7 @@ def highlight_fenced_code_blocks(html_body: str, is_dark: bool) -> str:
     formatter = HtmlFormatter(nowrap=True, noclasses=True, style=style_name)
 
     def _replace(match: re.Match[str]) -> str:
+        check()
         lang = (match.group(1) or "").strip()
         code_html = match.group(2)
         if not lang:
@@ -287,26 +294,57 @@ def render_frontmatter_card_html(items: list[tuple[str, str]]) -> str:
     )
 
 
-def render_markdown(source: str, *, is_dark: bool = False) -> RenderedMarkdown:
-    """Render *source* Markdown into sanitized preview HTML with GFM, Pygments, and TOC lines."""
+#: Receives the preview HTML of some blocks, their 0-based first line, and how many characters are done.
+OnPiece = Callable[[str, int, int], None]
+
+
+def render_markdown(
+    source: str,
+    *,
+    is_dark: bool = False,
+    on_piece: Optional[OnPiece] = None,
+    check: Callable[[], None] = lambda: None,
+) -> RenderedMarkdown:
+    """Render *source* Markdown into sanitized preview HTML with GFM, Pygments, and TOC lines.
+
+    *on_piece* gets the preview as it grows, so that the start of a long document can be
+    shown early; the pieces joined are the whole preview. *check* may raise to stop.
+    """
     frontmatter, body, line_offset = extract_yaml_frontmatter(source)
-    if can_use_fast_engine(body):
-        converted = convert_markdown(body)
-        toc_tokens = nest_headings([
-            replace(heading, line=(heading.line or 0) + line_offset) for heading in converted.headings
-        ])
-    else:
-        converted = convert_with_fallback(body, preprocess_gfm)
-        toc_tokens = nest_headings(converted.headings)
+    done_before = len(source) - len(body)
+    fast = can_use_fast_engine(body, check)
+    converted: Iterator[ConvertedPiece] = (
+        convert_in_pieces(body, check=check) if fast
+        else convert_in_pieces_with_fallback(body, preprocess_gfm, check=check))
+
+    out: list[str] = []
+    headings: list[Heading] = []
+    sanitizer = HtmlSanitizer()
+    callouts = CalloutRenderer()
+
+    def add(markup: str, line: int, consumed: int) -> None:
+        # Pygments escapes the code it colours, so its bulky output skips the sanitizer.
+        markup = highlight_fenced_code_blocks(markup, is_dark=is_dark, check=check)
+        if markup:
+            out.append(markup)
+            if on_piece is not None:
+                on_piece(markup, line, consumed)
+
+    add(sanitize_html(render_frontmatter_card_html(frontmatter)), 0, done_before)
+    for piece in converted:
+        check()
+        add(sanitizer.feed(caption_diagrams(callouts.feed(piece.html))),
+            line_offset + piece.line, done_before + piece.consumed)
+        headings.extend(piece.headings)
+    add(sanitizer.feed(callouts.finish()) + sanitizer.finish(), source.count("\n"), len(source))
+
+    if fast:
+        headings = [replace(heading, line=(heading.line or 0) + line_offset) for heading in headings]
+    toc_tokens = nest_headings(headings)
+    if not fast:
         attach_heading_line_numbers(toc_tokens, extract_heading_lines(body, line_offset=line_offset))
-
-    # Pygments escapes the code it colours, so its bulky output skips the sanitizer.
-    body_html = caption_diagrams(render_callouts(converted.html))
-    safe_body = highlight_fenced_code_blocks(sanitize_html(body_html), is_dark=is_dark)
-    safe_body = sanitize_html(render_frontmatter_card_html(frontmatter)) + safe_body
-
     return RenderedMarkdown(
-        body_html=safe_body,
+        body_html="".join(out),
         toc_tokens=toc_tokens,
         frontmatter=frontmatter,
         body_line_offset=line_offset,

@@ -67,6 +67,9 @@ class BaseViewerPanel(QWidget):
     #: Features this panel exposes to the viewer chrome.
     CAPABILITIES: ClassVar[ViewerCapabilities] = ViewerCapabilities.NONE
 
+    #: True for light panels a host may park and reuse (see ``panel_pool``).
+    REUSABLE: ClassVar[bool] = False
+
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._is_loaded: bool = False
@@ -97,6 +100,28 @@ class BaseViewerPanel(QWidget):
         raise NotImplementedError(
             f"{type(self).__name__} must implement load(filepath)"
         )
+
+    def prepare_reuse(self) -> None:
+        """Drop everything about the current file so the panel can show another one later.
+
+        Workers are cancelled and search, filters and content are cleared, while the
+        widget tree, the theme subscription and the user's view settings stay.
+        """
+        self.cleanup()
+        self.reset_search()
+        connect_theme = getattr(self, "_connect_theme_signal", None)
+        if callable(connect_theme):
+            connect_theme()
+
+    def prefetch_neighbor(self, filepath: str) -> None:
+        """Prepare *filepath*, the next or previous file, in the background.
+
+        Called on the GUI thread once the current file is loaded; an override must
+        return at once and give way to the next :meth:`load`. Does nothing by default.
+        """
+
+    def release_caches(self) -> None:
+        """Free memory that only speeds up later actions (no-op by default)."""
 
     def confirm_close(self) -> bool:
         """Resolve unsaved work before the host closes or replaces this content.

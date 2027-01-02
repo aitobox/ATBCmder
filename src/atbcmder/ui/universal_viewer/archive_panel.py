@@ -178,6 +178,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
     MAX_PREVIEW_MEMBER_BYTES: int = MAX_PREVIEW_MEMBER_BYTES
 
     CAPABILITIES = ViewerCapabilities.SEARCH
+    REUSABLE = True
 
     #: Emitted with ``vfs://{abs_path}/`` when user clicks "Browse in Panel".
     browse_archive_requested = Signal(str)

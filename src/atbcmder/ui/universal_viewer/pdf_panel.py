@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QSlider, QStackedWidget, QListWidget, QListWidgetItem, QGraphicsColorizeEffect,
     QButtonGroup, QFrame
 )
-from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject, QModelIndex, QRectF, QTimer
+from PySide6.QtCore import Qt, QPointF, QEvent, QCoreApplication, QObject, QModelIndex, QRectF, QSize, QTimer
 from PySide6.QtGui import (
     QAction, QWheelEvent, QKeyEvent, QResizeEvent, QColor, QKeySequence,
     QDesktopServices, QPixmap,
@@ -55,6 +55,7 @@ _SESSION_PASSWORDS: dict[str, str] = {}
 try:
     from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel, QPdfLink, QPdfLinkModel
     from PySide6.QtPdfWidgets import QPdfView
+    from .pdf_prerender import PdfPageCover, PdfPagePrerenderer
     QTPDF_AVAILABLE = True
 except ImportError:
     QTPDF_AVAILABLE = False
@@ -162,6 +163,13 @@ class PdfPanel(BaseViewerPanel):
         self.selection_overlay_right.setGeometry(self.view_right.viewport().rect())
         self.selection_overlay_right.hide()
 
+        # Neighbouring pages rendered ahead; they cover the view right after a page flip.
+        self._page_cache = PdfPagePrerenderer(self)
+        self._covers = (PdfPageCover(self.view, self._page_cache), PdfPageCover(self.view_right, self._page_cache))
+        self._prerender_timer = QTimer(self)
+        self._prerender_timer.setSingleShot(True)
+        self._prerender_timer.timeout.connect(self._prerender_neighbors)
+
         self.view_stack.addWidget(self.views_container)
 
         # Index 1: Rotated page view (used when _rotation_angle % 360 != 0)
@@ -230,6 +238,7 @@ class PdfPanel(BaseViewerPanel):
         self.nav.backAvailableChanged.connect(self._update_history_buttons)
         self.nav.forwardAvailableChanged.connect(self._update_history_buttons)
         self.view.zoomFactorChanged.connect(self._on_zoom_changed)
+        self.view.zoomFactorChanged.connect(self._schedule_prerender)
 
         self.view.verticalScrollBar().valueChanged.connect(self._sync_scroll)
         self.view_right.verticalScrollBar().valueChanged.connect(self._sync_scroll)
@@ -661,6 +670,9 @@ class PdfPanel(BaseViewerPanel):
             return
         self._open_timer.stop()
         self._sidebar_timer.stop()
+        self._prerender_timer.stop()
+        self._dismiss_covers()
+        self._page_cache.set_document(None)
 
         try:
             st = os.stat(self.filepath)
@@ -721,7 +733,9 @@ class PdfPanel(BaseViewerPanel):
         self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
 
         # Restore saved reading progress
+        self._page_cache.set_document(self.doc)
         self._restore_reading_state()
+        self._schedule_prerender()
         self._sidebar_timer.start(0)
 
     def _populate_sidebar(self) -> None:
@@ -773,6 +787,9 @@ class PdfPanel(BaseViewerPanel):
         if QTPDF_AVAILABLE:
             self._open_timer.stop()
             self._sidebar_timer.stop()
+            self._prerender_timer.stop()
+            self._dismiss_covers()
+            self._page_cache.set_document(None)
         self._save_reading_state()
         self._clear_selection()
         if hasattr(self, 'thumbnail_list') and self.thumbnail_list:
@@ -1077,6 +1094,52 @@ class PdfPanel(BaseViewerPanel):
         self._sync_pages()
         if self._rotation_angle % 360 != 0:
             self._render_rotated_view()
+        else:
+            self._cover_page_flip(page)
+        self._schedule_prerender()
+
+    # ── Pages rendered ahead ─────────────────────────────────────────
+
+    def _schedule_prerender(self, *_args: object) -> None:
+        if self._is_loaded:
+            self._prerender_timer.start(60)
+
+    def _visible_pages(self, page: int) -> tuple[int, Optional[int]]:
+        """Pages of the left and right view when *page* is current."""
+        if self.toggle_dual_btn.isChecked():
+            return compute_dual_spread(page, self.doc.pageCount(), self._dual_cover_offset)
+        return page, None
+
+    def _cover_page_flip(self, page: int) -> None:
+        """Show the pages rendered ahead while QPdfView renders them again."""
+        for cover, visible in zip(self._covers, self._visible_pages(page), strict=True):
+            if visible is None:
+                cover.dismiss()
+            else:
+                cover.show_page(visible)
+
+    def _dismiss_covers(self) -> None:
+        for cover in self._covers:
+            cover.dismiss()
+
+    def _prerender_neighbors(self) -> None:
+        """Render the next and previous page (or spread) at the current zoom."""
+        if self.doc is None or self._rotation_angle % 360 != 0 or not self.view.isVisible():
+            return
+        total = self.doc.pageCount()
+        current, step = self.nav.currentPage(), self._get_page_step()
+        wanted: list[tuple[int, QSize]] = []
+        for page in (current + step, current - step):
+            if 0 <= page < total:
+                for cover, visible in zip(self._covers, self._visible_pages(page), strict=True):
+                    if visible is not None:
+                        wanted.append((visible, cover.target_size(visible)))
+        self._page_cache.request(wanted)
+
+    def release_caches(self) -> None:
+        if QTPDF_AVAILABLE:
+            self._dismiss_covers()
+            self._page_cache.clear()
 
     # ── Display Modes & Dual View ────────────────────────────────────
 

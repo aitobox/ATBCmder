@@ -26,10 +26,10 @@ from ..core.file_type_registry import resolve_viewer_panel
 from ..core.fs_loaders import is_archive_vfs_path
 from ..core.vfs_temp import make_archive_temp_dir
 from .universal_viewer import latency
-from .universal_viewer.media_panel import MediaPanel
 from .universal_viewer.office_support import DocumentPlaceholder
 from .universal_viewer.panel_job import JobCancelled, JobContext, PanelJobSlot
 from .universal_viewer.panel_factory import panel_class_for_resolution
+from .universal_viewer.panel_pool import PanelPool, on_memory_reclaim, release_panel
 from .universal_viewer.text_panel import TextPanel
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -488,6 +488,8 @@ class QuickViewContainer(QWidget):
         self._archive_preview_dir: str = ""
         self._extract_job = PanelJobSlot(self)
         self._latency_trace: latency.LoadTrace | None = None
+        self._pool = PanelPool(self)
+        on_memory_reclaim(self._release_warm_state)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -535,14 +537,14 @@ class QuickViewContainer(QWidget):
         if trace is not None:
             trace.mark("sniff")
         if panel_cls is None:
-            self._cleanup_viewer_panel()
+            self._leave_viewer_panel()
             self.properties_widget.load_file(filepath, entry)
             self.stack.setCurrentWidget(self.properties_widget)
             return
 
         panel = self._current_viewer_panel
         if panel is None or type(panel) is not panel_cls:
-            self._cleanup_viewer_panel()
+            self._leave_viewer_panel()
             panel = self._mount_panel(panel_cls)
         if self._latency_trace is not None:
             self._latency_trace.stop()
@@ -557,7 +559,7 @@ class QuickViewContainer(QWidget):
             logger.exception("Quick View panel %s failed on %r", type(panel).__name__, local_path)
             if isinstance(panel, TextPanel):
                 raise
-            self._cleanup_viewer_panel()
+            self._leave_viewer_panel()
             fallback = self._mount_panel(TextPanel)
             self.stack.setCurrentWidget(fallback)
             fallback.load(local_path)
@@ -616,11 +618,10 @@ class QuickViewContainer(QWidget):
             set_compact_mode(True)
 
     def _mount_panel(self, panel_cls: type) -> QWidget:
-        panel = panel_cls(self)
-        self._use_compact_layout(panel)
-        if isinstance(panel, MediaPanel):
-            panel.audio_output.setMuted(True)
-            panel.osd_controls.set_volume_display(100, muted=True)
+        panel = self._pool.take(panel_cls)
+        if panel is None:
+            panel = panel_cls(self)
+            self._use_compact_layout(panel)
         self._current_viewer_panel = panel
         self.stack.addWidget(panel)
         return panel
@@ -634,9 +635,6 @@ class QuickViewContainer(QWidget):
             return None
         panel = panel_cls(self)
         self._use_compact_layout(panel)
-        if isinstance(panel, MediaPanel):
-            panel.audio_output.setMuted(True)
-            panel.osd_controls.set_volume_display(100, muted=True)
         return panel
 
     def retranslate_ui(self, lang: str | None = None) -> None:
@@ -646,21 +644,47 @@ class QuickViewContainer(QWidget):
         retranslate = getattr(panel, "retranslate_ui", None)
         if callable(retranslate):
             retranslate()
+        for parked in self._pool.panels():
+            parked.retranslate_ui()
 
     def clear(self) -> None:
         self.cleanup()
         self.current_filepath = ""
 
-    def _cleanup_viewer_panel(self) -> None:
+    def viewer_panels(self) -> list[QWidget]:
+        """The panel on screen and the parked ones, e.g. to push changed settings into."""
+        current = self._current_viewer_panel
+        return ([current] if current is not None else []) + list(self._pool.panels())
+
+    def _detach_viewer_panel(self) -> QWidget | None:
+        """Take the current panel out of the stack and return it."""
         if self._latency_trace is not None:
             self._latency_trace.stop()
             self._latency_trace = None
-        if self._current_viewer_panel is not None:
-            if hasattr(self._current_viewer_panel, "cleanup"):
-                self._current_viewer_panel.cleanup()
-            self.stack.removeWidget(self._current_viewer_panel)
-            self._current_viewer_panel.deleteLater()
-            self._current_viewer_panel = None
+        panel, self._current_viewer_panel = self._current_viewer_panel, None
+        if panel is not None:
+            self.stack.removeWidget(panel)
+        return panel
+
+    def _leave_viewer_panel(self) -> None:
+        """Park the current panel for the next file of its kind, or release it."""
+        panel = self._detach_viewer_panel()
+        if panel is not None:
+            self._pool.retire(panel)
+
+    def _cleanup_viewer_panel(self) -> None:
+        """Release the current panel and every parked one."""
+        panel = self._detach_viewer_panel()
+        if panel is not None:
+            release_panel(panel)
+        self._pool.clear()
+
+    def _release_warm_state(self) -> None:
+        """Memory is being reclaimed: drop what only makes the next switch faster."""
+        self._pool.clear()
+        release_caches = getattr(self._current_viewer_panel, "release_caches", None)
+        if callable(release_caches):
+            release_caches()
 
     def cleanup(self) -> None:
         self._extract_job.cancel()

@@ -360,7 +360,8 @@ def test_p1_121_dialog_set_hex_mode_cleans_up_previous_panel(
     assert current.is_hex_mode is True
     assert dlg.stack.count() == 1
     assert cleaned == [True]
-    assert deleted == [True]
+    assert deleted == []  # parked for the way back
+    assert dlg._pool.panels() == [prev] and prev.tree.topLevelItemCount() == 0
     assert dlg._action_hex_mode.isVisible()
 
 

@@ -107,6 +107,7 @@ class MarkdownPanel(BaseViewerPanel):
         | ViewerCapabilities.ZOOM
         | ViewerCapabilities.EDIT_HANDOFF
     )
+    REUSABLE = True
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)

@@ -451,6 +451,7 @@ class TextPanel(BaseViewerPanel):
     MAX_SEARCH_MATCHES: int = 100_000
 
     CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.ZOOM | ViewerCapabilities.EDIT_HANDOFF
+    REUSABLE = True
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)

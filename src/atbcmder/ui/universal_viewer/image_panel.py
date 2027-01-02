@@ -54,6 +54,7 @@ from .image_decoder import (
     decode_image_page,
     inspect_image_frames,
 )
+from .image_prefetch import DecodeRequest, NeighborImageCache
 from .image_inspector_sidebar import ImageInspectorSidebar, PixelColorInfo
 from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
@@ -717,6 +718,7 @@ class ImagePanel(BaseViewerPanel):
         | ViewerCapabilities.EDIT_HANDOFF
         | ViewerCapabilities.FULLSCREEN_AUTO_HIDE
     )
+    REUSABLE = True
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -736,6 +738,11 @@ class ImagePanel(BaseViewerPanel):
         self._decode_cancel: Optional[threading.Event] = None
         self._is_decoding_async: bool = False
         self._full_requested: bool = False  # full decode started for the current preview
+        # Identity of the file being shown, to keep its first page for going back.
+        self._load_request: Optional[DecodeRequest] = None
+        self._load_stamp: tuple[int, int] = (0, 0)
+        self._neighbors = NeighborImageCache(
+            self, byte_budget=self._prefetch_budget(), max_file_size=self.MAX_RENDER_SIZE)
 
         # Transient feedback (e.g. "Copied #RRGGBB")
         self._status_flash: str = ""
@@ -970,6 +977,33 @@ class ImagePanel(BaseViewerPanel):
         """Apply viewer settings to image view."""
         self.view.apply_viewer_settings(cfg)
 
+    @staticmethod
+    def _prefetch_budget() -> int:
+        """Bytes of decoded neighbour images to keep."""
+        from ...core.config import Config
+        try:
+            megabytes = int(Config().get("viewer", "image_prefetch_mb", default=128))
+        except (TypeError, ValueError):
+            megabytes = 128
+        return max(0, megabytes) * 1024 * 1024
+
+    def _decode_request(self, filepath: str) -> DecodeRequest:
+        """The decode a plain load of *filepath* asks for."""
+        from ...core.config import Config
+        return DecodeRequest(
+            filepath, bool(Config().get("viewer", "image_exif_rotate", default=True)), self._preview_bounds())
+
+    def prefetch_neighbor(self, filepath: str) -> None:
+        if os.path.splitext(filepath)[1].lower() in IMAGE_EXTENSIONS:
+            self._neighbors.prefetch(self._decode_request(filepath))
+
+    def release_caches(self) -> None:
+        self._neighbors.clear()
+
+    def prepare_reuse(self) -> None:
+        super().prepare_reuse()
+        self.bind_theme(self._on_theme_changed)
+
     def _cancel_pending_decode(self) -> None:
         self._decode_generation += 1
         if self._decode_cancel is not None:
@@ -1020,6 +1054,8 @@ class ImagePanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         self._cancel_pending_decode()
+        self._neighbors.cancel()
+        self._load_request = None
         self._stop_movie()
 
         self.filepath = filepath
@@ -1069,6 +1105,13 @@ class ImagePanel(BaseViewerPanel):
                 self._update_info_label(sz.width(), sz.height())
                 return
             # Safe fallback to raster decode if QGraphicsSvgItem fails
+
+        self._load_request = self._decode_request(filepath)
+        self._load_stamp = (st.st_mtime_ns, st.st_size)
+        cached = self._neighbors.get(self._load_request)
+        if cached is not None:
+            self._apply_decode_result(cached)
+            return
 
         # 2. Multi-frame animations (only trigger QMovie when frame/image count > 1)
         is_animated, frame_count = inspect_image_frames(filepath)
@@ -1197,6 +1240,9 @@ class ImagePanel(BaseViewerPanel):
         self._page_count = max(1, result.page_count)
         self._decoder_used = result.decoder
         self.metadata = dict(result.metadata)
+
+        if result.page_index == 0 and self._load_request is not None:
+            self._neighbors.put(self._load_request, result, self._load_stamp)
 
         pixmap = QPixmap.fromImage(result.image)
         self.view.set_pixmap(pixmap, source_image=result.image, full_size=result.full_size)
@@ -1592,6 +1638,7 @@ class ImagePanel(BaseViewerPanel):
     def cleanup(self) -> None:
         super().cleanup()
         self._cancel_pending_decode()
+        self._neighbors.clear()
         self._flash_timer.stop()
         self._fullscreen_idle_timer.stop()
         self._refit_timer.stop()

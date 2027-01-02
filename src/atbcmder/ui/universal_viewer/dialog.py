@@ -4,10 +4,11 @@ from __future__ import annotations
 import logging
 import os
 import sys
+import weakref
 from pathlib import Path
 from typing import Callable, Optional
 
-from PySide6.QtCore import QEvent, Qt, QSize, Signal
+from PySide6.QtCore import QEvent, Qt, QSize, QTimer, Signal
 from PySide6.QtGui import QAction, QActionGroup, QKeyEvent, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractSpinBox,
@@ -28,7 +29,8 @@ from ..overflow_toolbar import OverflowController
 from ..window_geometry import clamp_window_to_screen, restore_window_geometry, save_window_geometry
 from . import latency
 from .base_panel import BaseViewerPanel, ViewerCapabilities
-from .file_navigator import ViewerFileNavigator, normalize_viewer_path, prefetch_file_head
+from .panel_pool import PanelPool, on_memory_reclaim, release_panel
+from .file_navigator import ViewerFileNavigator, is_uri, normalize_viewer_path, prefetch_file_head
 from .panel_factory import panel_class_for_file
 from .search_bar import ViewerSearchBar
 from .text_panel import TextPanel
@@ -70,6 +72,12 @@ def _request_editor_reclaim() -> None:
         get_memory_reclaim_coordinator(app).request_reclaim(ReclaimReason.EDITOR_CLOSED)
 
 
+#: Pause before the neighbouring files are prepared, so quick N/P presses skip it.
+PREFETCH_DELAY_MS = 40
+#: Below every load the user is waiting for.
+PREFETCH_PRIORITY = -10
+
+
 class UniversalViewerDialog(QMainWindow):
     """Non-modal, multi-instance file viewer window.
 
@@ -99,6 +107,11 @@ class UniversalViewerDialog(QMainWindow):
             self.filepath, file_list, wrap=bool(cfg.get("viewer", "navigator_wrap", default=False)))
         self._sync_panel_cursor = bool(cfg.get("viewer", "sync_panel_cursor", default=False))
         self._prefetch_adjacent = bool(cfg.get("viewer", "prefetch_adjacent", default=True))
+        self._prefetch_timer = QTimer(self)
+        self._prefetch_timer.setSingleShot(True)
+        self._prefetch_timer.timeout.connect(self._prefetch_neighbors)
+        self._pool = PanelPool(self)
+        self._connected_panels: weakref.WeakSet[BaseViewerPanel] = weakref.WeakSet()
         self._panel_actions: list[QAction] = []
         self._latency_trace: Optional[latency.LoadTrace] = None
         # User view choices (e.g. image zoom) of retired panels, by panel class.
@@ -131,6 +144,7 @@ class UniversalViewerDialog(QMainWindow):
             clamp_window_to_screen(self)
 
         self._load_file()
+        on_memory_reclaim(self._release_warm_state)
 
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
@@ -373,6 +387,8 @@ class UniversalViewerDialog(QMainWindow):
         current = self._current_panel()
         if current is not None:
             current.retranslate_ui()
+        for parked in self._pool.panels():
+            parked.retranslate_ui()
 
     # ------------------------------------------------------------------
     # Panel management
@@ -396,6 +412,9 @@ class UniversalViewerDialog(QMainWindow):
         return panel_class_for_file(filepath, context="viewer")
 
     def _connect_panel(self, panel: BaseViewerPanel) -> None:
+        if panel in self._connected_panels:  # a reused panel keeps its connections
+            return
+        self._connected_panels.add(panel)
         panel.request_prev_file.connect(self.navigate_prev_file)
         panel.request_next_file.connect(self.navigate_next_file)
         panel.chrome_visibility_requested.connect(self._on_chrome_visibility_requested)
@@ -424,6 +443,22 @@ class UniversalViewerDialog(QMainWindow):
         panel = self._panel_class_for_file(self.filepath)(self)
         self._connect_panel(panel)
         return panel
+
+    def _obtain_panel(self, panel_cls: type[BaseViewerPanel]) -> BaseViewerPanel:
+        """A parked panel of *panel_cls*, or a new one."""
+        return self._pool.take(panel_cls) or panel_cls(self)
+
+    def viewer_panels(self) -> list[BaseViewerPanel]:
+        """The panel on screen and the parked ones, e.g. to push changed settings into."""
+        current = self._current_panel()
+        return ([current] if current is not None else []) + self._pool.panels()
+
+    def _release_warm_state(self) -> None:
+        """Memory is being reclaimed: drop what only makes the next switch faster."""
+        self._pool.clear()
+        current = self._current_panel()
+        if current is not None:
+            current.release_caches()
 
     def current_view_mode(self) -> str:
         """Return the active mode of the [Rich Preview | Text | Hex] selector."""
@@ -543,12 +578,8 @@ class UniversalViewerDialog(QMainWindow):
                 self._panel_view_states[type(panel)] = panel.view_state()
             except Exception:
                 _log.exception("Error saving view state of panel %s", type(panel).__name__)
-            try:
-                panel.cleanup()
-            except Exception:
-                _log.exception("Error cleaning up panel %s", type(panel).__name__)
         self.stack.removeWidget(panel)
-        panel.deleteLater()
+        self._pool.retire(panel)
 
     def _mount_panel(
         self,
@@ -584,7 +615,7 @@ class UniversalViewerDialog(QMainWindow):
             )
             if isinstance(panel, TextPanel):
                 return panel
-            fallback = self._mount_panel(TextPanel(self), previous=panel)
+            fallback = self._mount_panel(self._obtain_panel(TextPanel), previous=panel)
             fallback.load(self.filepath)
             return fallback
 
@@ -612,7 +643,7 @@ class UniversalViewerDialog(QMainWindow):
             self._update_toolbar_for_panel(panel)
             self._reset_panel_search_state(panel)
         else:
-            panel = self._mount_panel(needed_cls(self), previous=current)
+            panel = self._mount_panel(self._obtain_panel(needed_cls), previous=current)
         if trace is not None:
             trace.mark("mount")
 
@@ -654,7 +685,7 @@ class UniversalViewerDialog(QMainWindow):
         self._after_navigation()
 
     def _after_navigation(self) -> None:
-        """Optionally move the file panel cursor and warm the neighbours' cache."""
+        """Optionally move the file panel cursor and prepare the neighbouring files."""
         if self._sync_panel_cursor:
             panel = getattr(self.parent(), "active_panel", None)
             focus_file = getattr(panel, "focus_file", None)
@@ -663,12 +694,27 @@ class UniversalViewerDialog(QMainWindow):
                     focus_file(self.filepath)
                 except Exception:  # The panel may be mid-navigation; never block viewing.
                     _log.debug("File panel cursor sync failed", exc_info=True)
+        self._schedule_prefetch()
+
+    def _schedule_prefetch(self) -> None:
         if self._prefetch_adjacent:
-            from PySide6.QtCore import QThreadPool
-            for neighbour in {self.navigator.peek_next(), self.navigator.peek_prev()}:
-                if neighbour and neighbour != self.filepath:
-                    QThreadPool.globalInstance().start(
-                        lambda path=neighbour: prefetch_file_head(path))
+            self._prefetch_timer.start(PREFETCH_DELAY_MS)
+
+    def _prefetch_neighbors(self) -> None:
+        """Warm the next and previous file once the current one is on screen."""
+        panel = self._current_panel()
+        if panel is None:
+            return
+        if panel.is_loading:
+            self._prefetch_timer.start(PREFETCH_DELAY_MS)
+            return
+        from PySide6.QtCore import QThreadPool
+        for neighbour in dict.fromkeys((self.navigator.peek_next(), self.navigator.peek_prev())):
+            if neighbour and neighbour != self.filepath:
+                QThreadPool.globalInstance().start(
+                    lambda path=neighbour: prefetch_file_head(path), PREFETCH_PRIORITY)
+                if not is_uri(neighbour):
+                    panel.prefetch_neighbor(neighbour)
 
     def _apply_panel_accessibility(self, *_args: object) -> None:
         from ..accessibility import apply_accessibility
@@ -730,6 +776,7 @@ class UniversalViewerDialog(QMainWindow):
         if panel is not None and not panel.is_loaded:
             self._load_into(panel)
             self._sync_mode_actions()
+            self._schedule_prefetch()
 
         current = self._current_panel()
         if current is not None:
@@ -753,17 +800,10 @@ class UniversalViewerDialog(QMainWindow):
             except Exception:
                 _log.exception("Error unsubscribing i18n in UniversalViewerDialog")
 
+        self._prefetch_timer.stop()
         for i in range(self.stack.count()):
-            widget = self.stack.widget(i)
-            if isinstance(widget, BaseViewerPanel):
-                try:
-                    widget.cleanup()
-                except Exception:
-                    _log.exception("Error cleaning up panel %s", type(widget).__name__)
-            try:
-                widget.deleteLater()
-            except Exception as exc:  # Panel already deleted by Qt.
-                _log.debug("Failed to schedule panel deletion: %s", exc)
+            release_panel(self.stack.widget(i))
+        self._pool.clear()
         if self._latency_trace is not None:
             self._latency_trace.stop()
         self.closed.emit()
@@ -802,7 +842,7 @@ class UniversalViewerDialog(QMainWindow):
             return
         if isinstance(current, native_cls) or not self._confirm_leave_panel():
             return
-        panel = self._mount_panel(native_cls(self), previous=current)
+        panel = self._mount_panel(self._obtain_panel(native_cls), previous=current)
         self._load_into(panel)
 
     def _set_hex_mode(self, hex_mode: bool) -> None:
@@ -810,7 +850,7 @@ class UniversalViewerDialog(QMainWindow):
         if isinstance(current, TextPanel):
             current.toggle_hex_mode(hex_mode)
         elif self._confirm_leave_panel():
-            text_panel = self._mount_panel(TextPanel(self), previous=current)
+            text_panel = self._mount_panel(self._obtain_panel(TextPanel), previous=current)
             text_panel.load(self.filepath, hex_mode=hex_mode)
             self._update_toolbar_for_panel(text_panel)
         self._sync_mode_actions()

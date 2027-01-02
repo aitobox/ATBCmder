@@ -7,7 +7,7 @@ import os
 import stat
 import threading
 import weakref
-from typing import Any, Optional
+from typing import Optional
 
 from PySide6.QtCore import QEvent, QPoint, QRectF, QSizeF, QThread, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import (
@@ -23,6 +23,8 @@ from shiboken6 import isValid as shiboken_is_valid
 
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .media_info_dialog import MediaInfoDialog, collect_media_info, format_track_label
+from .media_poster import MediaPosterWidget, read_poster
+from .panel_job import JobContext, PanelJobSlot
 from .subtitle_overlay import SubtitleOverlayWidget
 from .video_osd_overlay import VideoOsdControls, VideoHudFeedback, format_time_ms
 from .playlist_popup import PlaylistPopup
@@ -32,17 +34,11 @@ from atbcmder.core.media_helpers import (
     SubtitleTrack, find_subtitles_for_video, find_sibling_videos,
     PlaybackHistoryManager
 )
+from atbcmder.core.media_tags import file_format_name, read_media_tags
 from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.core.theme_metrics import font_px, space
 
 logger = logging.getLogger(__name__)
-
-try:
-    import mutagen
-    MUTAGEN_AVAILABLE = True
-except ImportError:
-    MUTAGEN_AVAILABLE = False
-
 
 def _media_is_dark() -> bool:
     """Return True if either the Qt palette or ThemeManager indicates dark mode."""
@@ -452,97 +448,30 @@ class AudioWidget(QWidget):
         self.tech_info_label.setText("")
         self.setDefaultCover()
 
-        if not MUTAGEN_AVAILABLE:
-            return
+        tags = read_media_tags(filepath)
+        if tags.title:
+            self.title_label.setText(tags.title)
+        if tags.artist:
+            self.artist_label.setText(tags.artist)
+            self._using_unknown_artist = False
+        album_line = tags.album_line()
+        if album_line:
+            self.album_label.setText(album_line)
+            self._using_unknown_album = False
+        technical = tags.technical_parts()
+        if technical or tags.duration:
+            self.tech_info_label.setText(" • ".join([file_format_name(filepath) or "", *technical]).strip(" •"))
 
-        try:
-            f = mutagen.File(filepath)
-            if f is None:
-                return
-
-            def _clean(val: Any) -> str:
-                if isinstance(val, (list, tuple)) and val:
-                    return str(val[0])
-                return str(val) if val is not None else ""
-
-            title = f.get("TIT2") or f.get("title") or f.get("©nam")
-            clean_title = _clean(title).strip() if title else ""
-            if clean_title:
-                self.title_label.setText(clean_title)
-                self._using_unknown_title = False
-
-            artist = f.get("TPE1") or f.get("artist") or f.get("©ART")
-            clean_artist = _clean(artist).strip() if artist else ""
-            if clean_artist:
-                self.artist_label.setText(clean_artist)
-                self._using_unknown_artist = False
-
-            album = f.get("TALB") or f.get("album") or f.get("©alb")
-            year = f.get("TDRC") or f.get("TYER") or f.get("date") or f.get("©day")
-            genre = f.get("TCON") or f.get("genre") or f.get("©gen")
-
-            album_parts = []
-            if album:
-                album_parts.append(_clean(album))
-            if year:
-                album_parts.append(f"({_clean(year)[:4]})")
-            if genre:
-                album_parts.append(f"• {_clean(genre)}")
-            if album_parts:
-                self.album_label.setText(" ".join(album_parts))
-                self._using_unknown_album = False
-
-            # Technical details
-            tech_parts = []
-            ext = os.path.splitext(filepath)[1].upper().replace(".", "")
-            if ext:
-                tech_parts.append(ext)
-
-            if hasattr(f, "info") and f.info:
-                bitrate = getattr(f.info, "bitrate", 0)
-                if bitrate and bitrate > 0:
-                    tech_parts.append(f"{bitrate // 1000} kbps")
-                sample_rate = getattr(f.info, "sample_rate", 0)
-                if sample_rate and sample_rate > 0:
-                    tech_parts.append(f"{sample_rate / 1000:.1f} kHz")
-                channels = getattr(f.info, "channels", 0)
-                if channels == 2:
-                    tech_parts.append("Stereo")
-                elif channels == 1:
-                    tech_parts.append("Mono")
-                elif channels > 2:
-                    tech_parts.append(f"{channels} ch")
-
-            if tech_parts:
-                self.tech_info_label.setText(" • ".join(tech_parts))
-
-            art_data = None
-            if hasattr(f, "tags") and f.tags:
-                for key, tag in f.tags.items():
-                    if key.startswith("APIC:"):
-                        art_data = tag.data
-                        break
-                    elif key == "covr":
-                        art_data = tag[0] if isinstance(tag, list) else tag
-                        break
-
-            if not art_data and hasattr(f, "pictures") and f.pictures:
-                art_data = f.pictures[0].data
-
-            if art_data:
-                pixmap = QPixmap()
-                if pixmap.loadFromData(art_data):
-                    pixmap = pixmap.scaled(
-                        280, 280,
-                        Qt.AspectRatioMode.KeepAspectRatioByExpanding,
-                        Qt.TransformationMode.SmoothTransformation
-                    )
-                    self._has_cover_art = True
-                    self.cover_label.setPixmap(pixmap)
-                    self.cover_label.setText("")
-                    self.apply_theme()
-        except Exception as exc:  # Cover art is optional; the default cover stays.
-            logger.debug("Failed to extract media cover art: %s", exc)
+        pixmap = QPixmap()
+        if tags.cover and pixmap.loadFromData(tags.cover):
+            self._has_cover_art = True
+            self.cover_label.setPixmap(pixmap.scaled(
+                280, 280,
+                Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                Qt.TransformationMode.SmoothTransformation,
+            ))
+            self.cover_label.setText("")
+            self.apply_theme()
 
 
 def _writable_snapshot_dir(preferred: str) -> str:
@@ -603,11 +532,11 @@ class MediaPanel(BaseViewerPanel):
         self.main_layout.setContentsMargins(0, 0, 0, 0)
         self.main_layout.setSpacing(0)
 
-        # Player setup
-        self.player = QMediaPlayer(self)
-        self.audio_output = QAudioOutput(self)
-        self.player.setAudioOutput(self.audio_output)
-        self.audio_output.setVolume(1.0)
+        # The player is created by the first use of ``player`` or ``audio_output``.
+        self._player: Optional[QMediaPlayer] = None
+        self._audio_output: Optional[QAudioOutput] = None
+        self._poster_first: bool = False
+        self._poster_job = PanelJobSlot(self)
 
         # Inline error banner (corrupt / unsupported media)
         self.error_banner = QFrame(self)
@@ -632,11 +561,12 @@ class MediaPanel(BaseViewerPanel):
         self.main_layout.addWidget(self.display_stack, stretch=1)
 
         self.video_container = VideoContainer(self, self)
-        self.player.setVideoOutput(self.video_container.video_widget.videoSink())
-
         self.audio_widget = AudioWidget(self)
+        self.poster = MediaPosterWidget(self)
+        self.poster.play_requested.connect(self.toggle_play)
         self.display_stack.addWidget(self.video_container)
         self.display_stack.addWidget(self.audio_widget)
+        self.display_stack.addWidget(self.poster)
 
         # OSD Controls: a floating overlay (not in the layout), so hiding it in
         # fullscreen never makes the video jump.
@@ -658,15 +588,54 @@ class MediaPanel(BaseViewerPanel):
         # Signals
         self._connect_signals()
 
-    def _connect_signals(self) -> None:
-        # Player signals
-        self.player.positionChanged.connect(self._on_position_changed)
-        self.player.durationChanged.connect(self._on_duration_changed)
-        self.player.playbackStateChanged.connect(self._on_playback_state_changed)
-        self.player.mediaStatusChanged.connect(self._on_media_status_changed)
-        self.player.errorOccurred.connect(self._on_player_error)
-        self.player.tracksChanged.connect(self._refresh_embedded_tracks)
+    @property
+    def player(self) -> QMediaPlayer:
+        """The media player, created on first use because it loads a multimedia backend."""
+        if self._player is None:
+            player = self._player = QMediaPlayer(self)
+            player.setAudioOutput(self.audio_output)
+            player.setVideoOutput(self.video_container.video_widget.videoSink())
+            player.positionChanged.connect(self._on_position_changed)
+            player.durationChanged.connect(self._on_duration_changed)
+            player.playbackStateChanged.connect(self._on_playback_state_changed)
+            player.mediaStatusChanged.connect(self._on_media_status_changed)
+            player.errorOccurred.connect(self._on_player_error)
+            player.tracksChanged.connect(self._refresh_embedded_tracks)
+        return self._player
 
+    @player.setter
+    def player(self, player: QMediaPlayer) -> None:
+        self._player = player
+
+    @property
+    def audio_output(self) -> QAudioOutput:
+        if self._audio_output is None:
+            self._audio_output = QAudioOutput(self)
+            self._audio_output.setVolume(1.0)
+            self._audio_output.setMuted(self._poster_first)
+        return self._audio_output
+
+    @audio_output.setter
+    def audio_output(self, output: QAudioOutput) -> None:
+        self._audio_output = output
+
+    @property
+    def has_player(self) -> bool:
+        """True once a multimedia backend has been started for this panel."""
+        return self._player is not None
+
+    @property
+    def is_loading(self) -> bool:
+        return self._poster_job.is_running
+
+    def set_compact_mode(self, compact: bool) -> None:
+        """Quick View: show a still and the file's facts, and play (muted) only on request."""
+        self._poster_first = compact
+        if self._audio_output is not None:
+            self._audio_output.setMuted(compact)
+        self.osd_controls.set_volume_display(100, muted=compact)
+
+    def _connect_signals(self) -> None:
         # OSD Controls signals
         self.osd_controls.play_pause_clicked.connect(self.toggle_play)
         self.osd_controls.seek_requested.connect(self.seek)
@@ -711,16 +680,14 @@ class MediaPanel(BaseViewerPanel):
         self._last_error = ""
         if self._installed_window is None and self.isVisible():
             self._install_window_filter()
-        # cleanup() detaches the outputs; re-attach them when the panel is reused.
-        if self.player.audioOutput() is None:
-            self.player.setAudioOutput(self.audio_output)
+        self._poster_job.cancel()
         self.video_container.video_widget.setRotation(0)
 
         try:
             st = os.stat(self.filepath)
             if not stat.S_ISREG(st.st_mode):
                 self._is_loaded = False
-                self.player.stop()
+                self._unload_player()
                 self.show_hud("⚠️", safe_tr("Skipped special file '%s': not a regular file", filepath))
                 return
         except OSError:  # Let the player report its own load error.
@@ -729,6 +696,43 @@ class MediaPanel(BaseViewerPanel):
         ext = os.path.splitext(self.filepath)[1].lower()
 
         self.is_video_mode = ext not in self.AUDIO_EXTENSIONS
+        if self._poster_first:
+            self._show_poster()
+        else:
+            self._start_playback()
+
+    def _unload_player(self) -> None:
+        """Stop playback and let go of the file without creating a player."""
+        if self._player is not None:
+            self._player.stop()
+            self._player.setSource(QUrl())
+
+    def _show_poster(self) -> None:
+        """Show what the file is without starting the multimedia backend."""
+        self._unload_player()
+        self.video_container.video_widget.stop_converter()
+        self.osd_controls.hide()
+        self.main_layout.setContentsMargins(0, 0, 0, 0)
+        self.poster.show_placeholder(self.filepath, is_video=self.is_video_mode)
+        self.display_stack.setCurrentWidget(self.poster)
+        path, is_video = self.filepath, self.is_video_mode
+
+        def read(ctx: JobContext) -> object:
+            return read_poster(path, is_video=is_video, publish=ctx.publish)
+
+        self._poster_job.start(read, on_done=self.poster.show_poster, on_partial=self.poster.show_poster)
+
+    @property
+    def is_showing_poster(self) -> bool:
+        return self.display_stack.currentWidget() is self.poster
+
+    def _start_playback(self) -> None:
+        """Hand the current file to the player."""
+        self._poster_job.cancel()
+        self.osd_controls.show()
+        # cleanup() detaches the outputs; re-attach them when the panel is reused.
+        if self.player.audioOutput() is None:
+            self.player.setAudioOutput(self.audio_output)
         if self.is_video_mode:
             self.video_container.video_widget.clear_frame()
             self.video_container.video_widget.start_converter()
@@ -808,6 +812,10 @@ class MediaPanel(BaseViewerPanel):
     # ------------------------------------------------------------------
 
     def toggle_play(self) -> None:
+        if self.is_showing_poster:
+            if self._is_loaded:
+                self._start_playback()
+            return
         if self.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState:
             self.player.pause()
             self.show_hud("⏸", tr("Paused"))
@@ -1511,7 +1519,7 @@ class MediaPanel(BaseViewerPanel):
                 pass
 
     def _save_current_position(self) -> None:
-        if self.filepath and self.player.duration() > 0:
+        if self._player is not None and self.filepath and self._player.duration() > 0:
             pos = self.player.position()
             dur = self.player.duration()
             self.history_mgr.save_position(self.filepath, pos, dur)
@@ -1530,11 +1538,13 @@ class MediaPanel(BaseViewerPanel):
         self.subtitle_delay_ms = 0
         self._save_current_position()
         self._remove_window_filter()
-        self.player.stop()
+        self._poster_job.cancel()
+        self.poster.clear()
         # Release the decoder / file handle, detach outputs, then stop the frame converter thread.
-        self.player.setSource(QUrl())
-        self.player.setVideoOutput(None)
-        self.player.setAudioOutput(None)
+        self._unload_player()
+        if self._player is not None:
+            self._player.setVideoOutput(None)
+            self._player.setAudioOutput(None)
         self.video_container.video_widget.stop_converter()
         self.video_container.subtitle_overlay.clear_text()
         self.sibling_videos.clear()
@@ -1553,5 +1563,6 @@ class MediaPanel(BaseViewerPanel):
     def retranslate_ui(self) -> None:
         """Re-apply translations."""
         self.osd_controls.retranslate_ui()
+        self.poster.retranslate_ui()
         if hasattr(self, 'audio_widget'):
             self.audio_widget.retranslate_ui()

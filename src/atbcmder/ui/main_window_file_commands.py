@@ -264,10 +264,9 @@ class FileCommandsMixin:
         panels: list[QWidget] = []
         for viewer in list(getattr(self, "_open_viewers", ())):
             if shiboken_is_valid(viewer) and isinstance(viewer, UniversalViewerDialog):
-                panels += [viewer.stack.widget(i) for i in range(viewer.stack.count())]
+                panels += viewer.viewer_panels()
         for container in self.findChildren(QuickViewContainer):
-            if container._current_viewer_panel is not None:
-                panels.append(container._current_viewer_panel)
+            panels += container.viewer_panels()
         for panel in panels:
             apply = getattr(panel, "apply_viewer_settings", None)
             if callable(apply):

@@ -261,6 +261,7 @@ _DEFAULTS: dict[str, Any] = {
         "image_show_transparency": False,
         "image_center": True,
         "latency_log": False,
+        "image_prefetch_mb": 128,
     },
     "editor": {
         "tab_width": 8,

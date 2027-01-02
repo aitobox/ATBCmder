@@ -12,12 +12,12 @@ import os
 import posixpath
 import re
 import shutil
-import tempfile
 import weakref
 
 from defusedxml import ElementTree
 
 from atbcmder.core.i18n import tr
+from atbcmder.core.vfs_temp import make_archive_temp_dir
 
 from . import epub_book as epub
 from .memory_book import XHTML, MemoryItem, set_metadata
@@ -32,7 +32,7 @@ def read_mobi(filepath: str) -> epub.EpubBook:
     """The book at *filepath*; raises :class:`epub_book.EpubError` if it cannot be shown."""
     unpack = require("mobi.kindleunpack", "mobi").unpackBook
     require("loguru").logger.disable("mobi")  # it reports every step on the console
-    folder = tempfile.mkdtemp(prefix="atbcmder-book-")
+    folder = make_archive_temp_dir()
     try:
         unpack(filepath, folder, epubver="A")
         page = os.path.join(folder, "mobi7", "book.html")

@@ -52,6 +52,12 @@ class DatasetTable:
     #: Why the rows cannot be shown, if they cannot.
     problem: str = ""
     page_rows: int = PAGE_ROWS
+    #: Number of columns in the file if :attr:`columns` does not list them all.
+    total_columns: int | None = None
+
+    @property
+    def column_count(self) -> int:
+        return len(self.columns) if self.total_columns is None else self.total_columns
 
 
 class DatasetSource(ABC):

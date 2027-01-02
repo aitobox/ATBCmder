@@ -20026,7 +20026,7 @@ msgstr ""
 msgid "The value entered is outside the allowed validation range."
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/hdf5_source.py:125
+#: src/atbcmder/ui/universal_viewer/hdf5_source.py:131
 msgid "The values are stored in other files."
 msgstr ""
 
@@ -20188,7 +20188,7 @@ msgid "This file is too large to edit here."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/fb2_reader.py:173
-#: src/atbcmder/ui/universal_viewer/hdf5_source.py:126
+#: src/atbcmder/ui/universal_viewer/hdf5_source.py:132
 #: src/atbcmder/ui/universal_viewer/mesh_reader.py:64
 #: src/atbcmder/ui/universal_viewer/office_panel.py:114
 #: src/atbcmder/ui/universal_viewer/office_panel.py:289

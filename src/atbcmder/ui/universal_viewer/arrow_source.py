@@ -140,12 +140,12 @@ class ParquetSource(DatasetSource):
 
 
 class ArrowSource(DatasetSource):
-    """Arrow and Feather files, mapped into memory and read batch by batch."""
+    """Arrow and Feather files, read batch by batch."""
 
     @contextmanager
     def _open(self) -> Iterator[Any]:
         pa, ipc = require("pyarrow"), require("pyarrow.ipc", "pyarrow")
-        with _errors(pa), pa.memory_map(self.path) as stream:
+        with _errors(pa), pa.OSFile(self.path) as stream:  # a mapped file would crash the program if it vanished
             if stream.read(6) == b"ARROW1":
                 stream.seek(0)
                 yield ipc.open_file(stream)

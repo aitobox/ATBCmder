@@ -98,7 +98,7 @@ class DatasetPanel(StructuredPanel):
     def show_result(self, result: DatasetSource) -> None:
         self.tables.setVisible(len(result.tables) > 1)
         if self._current < 0:
-            self.tables.set_rows([(table.name, table.rows, len(table.columns)) for table in result.tables])
+            self.tables.set_rows([(table.name, table.rows, table.column_count) for table in result.tables])
             first = next((n for n, table in enumerate(result.tables) if table.rows != 0 and not table.problem), 0)
             self.tables.select_source_row(first)
             self._select_table(first)
@@ -158,7 +158,7 @@ class DatasetPanel(StructuredPanel):
 
     def _show_notes(self, problem: str, *, error: bool = False) -> None:
         table = self._table()
-        if not problem and table is not None and len(table.columns) > MAX_COLUMNS:
+        if not problem and table is not None and table.column_count > MAX_COLUMNS:
             problem = safe_tr("Only the first %d columns are shown.", MAX_COLUMNS)
         self.show_banner(problem, error=error)
 
@@ -168,7 +168,7 @@ class DatasetPanel(StructuredPanel):
             return
         packed = sum(column.packed or 0 for column in table.columns)
         size = sum(column.size or 0 for column in table.columns)
-        facts = [Fact(tr("Rows"), _count(table.rows)), Fact(tr("Columns"), _count(len(table.columns)))]
+        facts = [Fact(tr("Rows"), _count(table.rows)), Fact(tr("Columns"), _count(table.column_count))]
         if packed and size:
             facts.append(Fact(tr("Compression"), f"{format_size(size)} → {format_size(packed)} ({packed / size:.0%})"))
         own = [*facts, *_facts(table.facts)]

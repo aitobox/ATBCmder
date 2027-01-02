@@ -207,7 +207,7 @@ def test_duckdb(tmp_path):
     assert len(source.read_rows(numbers["few"], 0, _check)) == 3
     with pytest.raises(DatasetError):  # a view must not read other files
         source.read_rows(numbers["outside"], 0, _check)
-    assert path.read_bytes() == before
+    assert path.read_bytes() == before and sorted(tmp_path.iterdir()) == [path, secret]
 
 
 def test_hdf5(tmp_path):
@@ -221,12 +221,14 @@ def test_hdf5(tmp_path):
         group.create_dataset("text", data=["ä", "b"], dtype=h5py.string_dtype())
         group.create_dataset("records", data=np.array([(1, 2.5)], dtype=[("n", "i4"), ("x", "f8")]))
         group.create_dataset("wide", shape=(20, 2000, 2000), dtype="f4", chunks=(1, 2000, 2000), compression="gzip")
+        group.create_dataset("huge", shape=(3, 10**9), dtype="u1", chunks=(1, 1000))  # almost nothing is stored
+        group.create_dataset("long", shape=(5_000,), dtype="S1000000", chunks=(1,))
         file["scalar"] = 5
         file["link"] = h5py.ExternalLink(str(other), "/x")
         file.create_dataset("outside", shape=(6,), dtype="u1", external=[(str(other), 0, 6)])
     source = open_dataset(str(path), _check)
     numbers = {table.name: number for number, table in enumerate(source.tables)}
-    assert set(numbers) == {"run/cube", "run/text", "run/records", "run/wide", "scalar", "outside"}
+    assert set(numbers) == {"run/cube", "run/text", "run/records", "run/wide", "run/huge", "run/long", "scalar", "outside"}
     assert ("@title", "Demo") in source.facts
     cube = source.tables[numbers["run/cube"]]
     assert cube.rows == 4 and [column.name for column in cube.columns] == ["0,0", "0,1", "1,0", "1,1", "2,0", "2,1"]
@@ -235,6 +237,9 @@ def test_hdf5(tmp_path):
     assert source.read_rows(numbers["run/records"], 0, _check) == [("1", "2.5")]
     assert source.read_rows(numbers["scalar"], 0, _check) == [("5",)]
     assert source.tables[numbers["run/wide"]].page_rows < 10  # each row unpacks a block of 16 MB
+    huge = source.tables[numbers["run/huge"]]
+    assert huge.column_count == 10**9 and len(huge.columns) == len(source.read_rows(numbers["run/huge"], 0, _check)[0])
+    assert source.tables[numbers["run/long"]].page_rows < 100
     assert source.tables[numbers["outside"]].problem
     with pytest.raises(DatasetError):
         source.read_rows(numbers["outside"], 0, _check)

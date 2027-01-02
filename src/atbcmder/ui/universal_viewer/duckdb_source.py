@@ -23,6 +23,7 @@ from .optional_package import require
 _SETTINGS = {
     "enable_external_access": "false", "autoinstall_known_extensions": "false",
     "autoload_known_extensions": "false", "memory_limit": "1GB", "threads": "2",
+    "temp_directory": "",  # or a large query would write next to the file
 }
 
 

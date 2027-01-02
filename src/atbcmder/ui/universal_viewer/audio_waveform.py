@@ -55,7 +55,7 @@ def _cache_key(path: str) -> tuple[str, int, int]:
 def cached_waveform(path: str) -> Optional[Waveform]:
     try:
         return _cache.get(_cache_key(path))
-    except OSError:
+    except OSError:  # the file is gone, so nothing is cached for it
         return None
 
 

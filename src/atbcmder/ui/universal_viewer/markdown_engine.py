@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Any, Callable, Optional
 
+from .latex_text import latex_to_html
+
 TASK_DONE_HTML = (
     '<input type="checkbox" checked="checked" disabled="disabled" />'
     '<span class="task-glyph task-done">☑</span> '
@@ -90,18 +92,33 @@ def nest_headings(headings: list[Heading]) -> list[dict[str, Any]]:
     return roots
 
 
+def _render_inline_math(_renderer: Any, tokens: list[Any], index: int, _options: Any, _env: Any) -> str:
+    return f'<span class="math">{latex_to_html(tokens[index].content)}</span>'
+
+
+def _render_math_block(_renderer: Any, tokens: list[Any], index: int, _options: Any, _env: Any) -> str:
+    return f'<p class="math-block" align="center">{latex_to_html(tokens[index].content)}</p>\n'
+
+
 @lru_cache(maxsize=1)
 def _parser() -> Any:
     """The shared markdown-it parser, or ``None`` when it is not installed."""
     try:
         from markdown_it import MarkdownIt
         from mdit_py_plugins.deflist import deflist_plugin
+        from mdit_py_plugins.dollarmath import dollarmath_plugin
         from mdit_py_plugins.footnote import footnote_plugin
     except ImportError:
         return None
     # Raw HTML passes through: the allowlist sanitizer decides what survives.
     parser = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
     parser.use(footnote_plugin).use(deflist_plugin)
+    # No spaces inside and no digits around the dollar signs: "$5 and $6" is not a formula.
+    parser.use(dollarmath_plugin, allow_space=False, allow_digits=False, double_inline=True)
+    for rule in ("math_inline", "math_inline_double"):
+        parser.add_render_rule(rule, _render_inline_math)
+    for rule in ("math_block", "math_block_label"):
+        parser.add_render_rule(rule, _render_math_block)
     parser.add_render_rule("s_open", lambda *_args: "<del>")
     parser.add_render_rule("s_close", lambda *_args: "</del>")
     return parser
@@ -174,7 +191,9 @@ def convert_markdown(source: str) -> ConvertedMarkdown:
     headings: list[Heading] = []
     anchors = AnchorAllocator()
     for index, token in enumerate(tokens):
-        if token.type == "heading_open":
+        if token.type == "fence" and token.info.strip().lower() == "math":
+            token.type = "math_block"
+        elif token.type == "heading_open":
             inline = tokens[index + 1]
             custom = _strip_custom_anchor(inline)
             name = _plain_text(inline)

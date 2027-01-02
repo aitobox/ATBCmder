@@ -276,7 +276,7 @@ class _Parser:
         kind, value, _position = self._peek()
         if kind != "number":
             return None
-        if not value.lstrip("-").isdigit():
+        if not value.lstrip("-").isdecimal():
             self._fail()
         self._at += 1
         return int(value)

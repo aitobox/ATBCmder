@@ -33,9 +33,9 @@ You or your organization must obtain a commercial license from **AiToBox** if yo
 - **PySide6 / Qt 6 (`LGPLv3` / `Qt Commercial License`)**
   - ATBCmder builds its cross-platform native desktop interface on PySide6 (Qt for Python).
   - **Boundary**: The ATBCmder Commercial License does not include a Qt commercial license. When distributing a closed-source commercial product (including publishing to the **macOS App Store** or shipping standalone binary installers), the distributor must independently satisfy **LGPLv3** compliance obligations (such as keeping Qt dynamic libraries replaceable/relinkable by end users, supplying the required notices and LGPLv3 copy, and meeting app store LGPLv3 rules) or purchase a **Qt Commercial License** separately from The Qt Company.
-- **Optional EPUB & WebEngine Components (`ebooklib` `AGPLv3`, `PySide6-WebEngine` `LGPLv3` / Chromium)**
-  - ATBCmder's optional advanced EPUB reader relies on `ebooklib` (**AGPLv3**) and `PySide6-WebEngine` (**LGPLv3** / Chromium).
-  - **Boundary**: The ATBCmder Commercial License does not sublicense `ebooklib` or `PySide6-WebEngine`. Commercial builds must independently comply with their respective license terms or exclude optional WebEngine/EPUB dependencies (for example, building with `BUILD_WEBENGINE=0` to use the lightweight `QTextBrowser`-based viewer).
+- **Optional WebEngine Component (`PySide6-WebEngine`, `LGPLv3` / Chromium)**
+  - ATBCmder reads EPUB books with its own parser, built on the Python standard library and `defusedxml` (PSF-2.0). It neither uses nor bundles `ebooklib` (AGPLv3), so EPUB reading is part of every commercial and App Store build.
+  - **Boundary**: The optional, more faithful EPUB renderer relies on `PySide6-WebEngine` (**LGPLv3** / Chromium), which the ATBCmder Commercial License does not sublicense. Builds leave it out by default (`BUILD_WEBENGINE=0`); builds that include it must comply with its license terms.
 - **Go System Helper (`atbsys` / `Mole` Attribution)**
   - The companion Go helper `atbsys` (`src/atbsys-bridge/`) is authored by AiToBox for system status inspection, disk analysis, cleanup, and app uninstallation. Selected system-cleaning and disk-analysis rules are adapted from [Mole](https://github.com/tw93/Mole) (**MIT**). Third-party Go packages used by `atbsys` retain their original licenses.
 
@@ -46,7 +46,7 @@ You or your organization must obtain a commercial license from **AiToBox** if yo
 
 ATBCmder also relies on or bundles third-party libraries and assets (see `pyproject.toml` for the full dependency list):
 
-- **Runtime & File/Network Dependencies**: Libraries such as `paramiko` (LGPLv2.1), `py7zr` (LGPLv2.1), `pyzipper` (MIT), `fsspec` (BSD-3-Clause), `cryptography` (Apache-2.0 / BSD), `Pillow` (MIT-CMU), `lupa` (MIT), `pypdf` (BSD-3-Clause), `Markdown` (BSD-3-Clause), `markdown-it-py` / `mdit-py-plugins` / `mdurl` (MIT), `python-calamine` (MIT), `msgspec` (BSD-3-Clause), `Pygments` (BSD-2-Clause), `defusedxml` (PSF-2.0), `python-docx` / `python-pptx` / `openpyxl` (MIT), `xlrd` (BSD-3-Clause), `msoffcrypto-tool` (MIT), and `olefile` (BSD-2-Clause).
+- **Runtime & File/Network Dependencies**: Libraries such as `paramiko` (LGPLv2.1), `py7zr` (LGPLv2.1), `pyzipper` (MIT), `fsspec` (BSD-3-Clause), `cryptography` (Apache-2.0 / BSD), `Pillow` (MIT-CMU), `lupa` (MIT), `pypdf` (BSD-3-Clause), `Markdown` (BSD-3-Clause), `markdown-it-py` / `mdit-py-plugins` / `mdurl` (MIT), `python-calamine` (MIT), `msgspec` (BSD-3-Clause), `Pygments` (BSD-2-Clause), `defusedxml` (PSF-2.0), `python-docx` / `python-pptx` / `openpyxl` (MIT), `xlrd` (BSD-3-Clause), `msoffcrypto-tool` (MIT), `olefile` (BSD-2-Clause), and, when installed, `fonttools` and `brotli` (MIT).
 - **Build & Packaging Toolchain**: `Nuitka` (Apache-2.0) and related build tools used to produce platform release packages.
 - **Bundled Icon Assets**: Bundled icon assets include `Lucide` icons licensed under the **ISC License**.
 

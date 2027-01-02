@@ -32,7 +32,7 @@ def read_ar_members(stream: BinaryIO) -> list[ArMember]:
         stream.seek(position)
         header = stream.read(_HEADER_BYTES)
         digits = header[48:58].strip()
-        if header[58:60] != b"`\n" or not digits.isdigit():
+        if header[58:60] != b"`\n" or not digits.decode("latin-1").isdecimal():
             raise ValueError("damaged ar header")
         size = int(digits)
         offset = position + _HEADER_BYTES

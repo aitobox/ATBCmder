@@ -169,7 +169,7 @@ def _read_gguf(descriptor: int, ctx: Optional[JobContext]) -> ModelHeader:
             key = cursor.string()
             value = _gguf_value(cursor, cursor.unpack("I"), 0)
             metadata[key] = value
-            if key == "general.alignment" and value.isdigit():
+            if key == "general.alignment" and value.isdecimal():
                 alignment = max(1, int(value))
         rows = []
         for _ in range(tensor_count):

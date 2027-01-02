@@ -61,6 +61,11 @@ class ArchiveListing:
     package: dict[str, str] = field(default_factory=dict)
 
 
+def is_archive_name(name: str) -> bool:
+    """True when the extension of *name* marks a file that :func:`list_archive` reads."""
+    return os.path.splitext(name)[1].lower() in SUPPORTED_EXTENSIONS
+
+
 def _stamp(ts: float) -> str:
     try:
         return datetime.datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M:%S") if ts > 0 else "-"

@@ -25,7 +25,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSplitter,
     QStackedWidget,
-    QTextBrowser,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
@@ -50,7 +49,9 @@ from .markdown_document import (
     render_content,
 )
 from .markdown_renderer import build_markdown_css as _build_markdown_css
+from .outline_tracker import OutlineTracker
 from .panel_job import PanelJobSlot
+from .preview_images import ImageTextBrowser
 from .search_bar import ViewerSearchBar
 from atbcmder.core.theme_metrics import font_px, insets, space
 
@@ -130,6 +131,7 @@ class MarkdownPanel(BaseViewerPanel):
 
         self._setup_ui()
         self._filler = HtmlDocumentFiller(self.browser)
+        self._outline_tracker = OutlineTracker(self.outline_tree, self.browser, self.source_edit)
         self._connect_signals()
 
     @property
@@ -334,7 +336,7 @@ class MarkdownPanel(BaseViewerPanel):
         self.split_view.setChildrenCollapsible(False)
 
         # Preview: QTextBrowser
-        self.browser = QTextBrowser(self._preview_host)
+        self.browser = ImageTextBrowser(self._preview_host)
         self._preview_host_layout.addWidget(self.browser)
 
         # Source: CodeViewerWidget + PygmentsHighlighter
@@ -534,6 +536,7 @@ class MarkdownPanel(BaseViewerPanel):
             printer = QPrinter(QPrinter.PrinterMode.HighResolution)
             printer.setOutputFormat(QPrinter.OutputFormat.PdfFormat)
             printer.setOutputFileName(output_path)
+            self.browser.finish_images()
             self.browser.document().print_(printer)
             return os.path.isfile(output_path) and os.path.getsize(output_path) > 0
         except Exception as exc:
@@ -635,6 +638,8 @@ class MarkdownPanel(BaseViewerPanel):
                     self.source_edit.setFocus()
             elif heading_name:
                 self._jump_to_source_heading(str(heading_name))
+        # A heading near the end cannot scroll to the top; it is still the chosen one.
+        self.outline_tree.setCurrentItem(item)
 
     def _jump_to_source_heading(self, heading_name: str) -> None:
         doc = self.source_edit.document()
@@ -673,6 +678,7 @@ class MarkdownPanel(BaseViewerPanel):
         self._connect_theme_signal()
         self._job.cancel()
         self._filler.cancel()
+        self._outline_tracker.set_items([])
         self.filepath = filepath
         self._is_loaded = True
         self.browser.clear()
@@ -715,7 +721,8 @@ class MarkdownPanel(BaseViewerPanel):
         title = os.path.basename(filepath)
         self._job.start(
             lambda ctx: load_markdown(
-                lambda: _open_regular_binary(filepath), is_dark=dark, title=title, context=ctx),
+                lambda: _open_regular_binary(filepath), is_dark=dark, title=title, context=ctx,
+                filepath=filepath),
             on_partial=self._show_excerpt,
             on_done=self._show_loaded,
             on_error=self._show_load_error,
@@ -737,6 +744,7 @@ class MarkdownPanel(BaseViewerPanel):
         self._raw_html_body = loaded.body_html
         self._rendered_html = loaded.full_html
         self._rendered_css = loaded.css
+        self.browser.set_images(loaded.images)
 
     def _finish_load(self, loaded: LoadedMarkdown) -> None:
         self._build_outline(loaded.toc_tokens)
@@ -764,15 +772,18 @@ class MarkdownPanel(BaseViewerPanel):
     def _render_again(self, dark: bool) -> None:
         """Render the loaded text for another appearance, keeping the scroll position."""
         self._filler.cancel()
-        content, title = self._raw_content, os.path.basename(self.filepath)
+        content, filepath = self._raw_content, self.filepath
+        title = os.path.basename(filepath)
 
         def show(loaded: LoadedMarkdown) -> None:
             bar = self.browser.verticalScrollBar()
             position = bar.value()
             self._adopt(loaded)
+            self._outline_tracker.set_items([])
 
             def finish() -> None:
                 bar.setValue(position)
+                self._outline_tracker.set_items(self._outline_items)
                 if self._stats_info is None:  # the first fill was interrupted
                     self._finish_load(loaded)
                 else:
@@ -781,7 +792,7 @@ class MarkdownPanel(BaseViewerPanel):
             self._filler.fill(loaded, finish)
 
         self._job.start(
-            lambda ctx: render_content(content, is_dark=dark, title=title, context=ctx),
+            lambda ctx: render_content(content, is_dark=dark, title=title, context=ctx, filepath=filepath),
             on_done=show,
             on_error=self._show_load_error,
         )
@@ -821,6 +832,7 @@ class MarkdownPanel(BaseViewerPanel):
         self._outline_items.clear()
 
         self._add_outline_nodes(tokens, self.outline_tree.invisibleRootItem(), self._outline_items)
+        self._outline_tracker.set_items(self._outline_items)
         self.outline_tree.setUpdatesEnabled(True)
 
         if self._outline_items:
@@ -835,6 +847,8 @@ class MarkdownPanel(BaseViewerPanel):
         super().cleanup()
         self._job.cancel()
         self._filler.cancel()
+        self._outline_tracker.set_items([])
+        self.browser.clear_images()
         self._source_pending = False
         self._rendered_css = ""
         self._disconnect_theme_signal()

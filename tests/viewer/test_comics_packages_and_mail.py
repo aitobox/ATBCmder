@@ -406,6 +406,14 @@ def test_outlook_message(qtbot: QtBot, tmp_path: Path) -> None:
     assert "Quarterly" in panel.subject_label.text()
 
 
+def test_outlook_message_keeps_the_sender_checks(tmp_path: Path) -> None:
+    received = "Received: from a\r\nAuthentication-Results: mx.test;\r\n spf=pass;\r\n dkim=fail\r\nSubject: x\r\n"
+    path = tmp_path / "a.msg"
+    path.write_bytes(write_ole({**_message(), **text(0x007D, received)}))
+    checks = parse_email_file(str(path)).sender_checks
+    assert checks.server == "mx.test" and [c.result for c in checks.checks] == ["pass", "fail"]
+
+
 def test_outlook_message_with_only_rtf(tmp_path: Path) -> None:
     rtf = rb"{\rtf1\ansi\ansicpg1252{\fonttbl{\f0 Arial;}}\uc1 Caf\'e9 \u8364? 5\par{\*\generator X}Next}"
     path = tmp_path / "a.msg"

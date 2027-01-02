@@ -324,7 +324,7 @@ class HexView(QAbstractScrollArea):
             return b""
         try:
             return self._read(start, min(max(1, length), MAX_COPY_BYTES))
-        except OSError:
+        except OSError:  # unreadable bytes are shown as missing
             return b""
 
     def copy_hex(self) -> None:

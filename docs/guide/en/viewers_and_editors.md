@@ -235,6 +235,9 @@ Managing technical documentation, manuals, or digital books in EPUB format (`.ep
 - **Table of Contents Sidebar**: Displays nested chapter trees (`QTreeView`), allowing one-click jumping between book chapters and appendices.
 - **Typography & Font Scaling**: Dynamically scale reading text size via the bottom toolbar font slider.
 - **Reading Comfort Themes**: Instant toggling between Light, Dark, and Sepia color palettes.
+- **No Waiting Between Chapters**: The next chapter is prepared in the background while you read.
+- **Bookmarks**: Press `Alt+B` / `⌥B` or use the bookmark button to mark the current place; its menu lists all bookmarks of the book. Bookmarks and the last reading position are remembered for each book.
+- **Built In**: Books open without any additional package. Copy-protected (DRM) books cannot be shown.
 
 #### 3.1.5 Markdown Documents (`MarkdownPanel`)
 For README files, technical notes, and developer documentation (`.md`, `.markdown`):
@@ -244,6 +247,10 @@ For README files, technical notes, and developer documentation (`.md`, `.markdow
 
 - **GitHub-Flavored Markdown (GFM)**: Renders headers, blockquotes, horizontal rules, task lists (`- [x]`), and multi-column tables.
 - **Code Block Syntax Styling**: Automatically formats fenced code blocks (```python, ```bash, ```json) with distinct background shading, monospaced typography, and syntax coloring.
+- **Callouts**: Quotes that start with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` appear as colored boxes.
+- **Formulas and Diagrams**: LaTeX math between `$…$` or `$$…$$` appears as readable text with Greek letters, superscripts and symbols. It is an approximation, not full typesetting. Mermaid, PlantUML and Graphviz blocks show their source with a caption.
+- **Local Pictures**: Relative images load in the background. Only pictures inside the surrounding Git project, or else inside the folder of the document, are read; nothing is loaded from the internet.
+- **Following Outline**: The outline marks the heading you are reading.
 
 ---
 
@@ -288,6 +295,9 @@ Inspect SQLite databases (`.sqlite`, `.sqlite3`, `.db`) directly without externa
 Review data science experiments, machine learning runs, and Python analysis notebooks (`.ipynb`):
 
 - **Zero-Server Native Rendering**: Parses JSON notebook structures completely offline without requiring an active Jupyter or JupyterLab server daemon.
+- **Folding**: Click the arrow above a cell to fold it to one line. Outputs of more than 40 lines are cut after 20 lines, with a link to show the rest. The context menu folds or unfolds everything, and a search unfolds all text first.
+- **Python Scripts with Cells**: A `.py` file divided by `# %%` comments (VS Code, Spyder, PyCharm, Jupytext) opens as a notebook. Press `1` for the plain source text.
+- **Interactive Outputs**: Plotly, Bokeh, Vega and ipywidgets need a running browser. The viewer shows their saved picture, or their text with a note.
 - **Card-Based Cell Layout**:
   - *Markdown Cells*: Rendered into clean typography with headings, bold text, and lists.
   - *Code Cells*: Formatted with syntax-highlighted Python code, line numbers, and cell execution badges (e.g. `[1]`, `[14]`).
@@ -397,6 +407,10 @@ Preview system and design fonts (`.ttf`, `.otf`, `.woff`, `.woff2`, `.ttc`):
 
 - **Waterfall Size Previews**: Renders preview text across standard design point sizes: 12, 16, 20, 24, 32, 48, and 64 pt.
 - **Custom Test String**: Enter custom strings to test specific character kerning and punctuation.
+- **Sample Texts**: Choose ready-made texts in 17 languages, or letter pairs that reveal the kerning. Languages that the font has no letters for are disabled.
+- **Glyph Grid**: Filter by character, code point or name, or jump straight to a Unicode block.
+- **Compare**: The Compare tab shows the same text in this font and in an installed font or a second font file, with their proportions. Two versions of the same font can be compared too.
+- **WOFF2**: macOS unpacks `.woff2` fonts itself. Elsewhere the packages `fonttools` and `brotli` are needed (`pip install fonttools brotli`).
 - **Bilingual Pangrams**: Default preview displays complete bilingual pangrams: *"The quick brown fox jumps over the lazy dog 1234567890 敏捷的棕狐跃过懒狗"*.
 
 ---
@@ -407,6 +421,8 @@ Preview system and design fonts (`.ttf`, `.otf`, `.woff`, `.woff2`, `.ttc`):
 While pressing `Enter` opens archives directly in the file panel via Archive VFS, pressing **`F3`** on an archive (`.zip`, `.tar`, `.7z`, `.tar.gz`, `.tar.bz2`, `.tar.xz`) opens the **Archive Inspector**:
 
 - Inspect internal directory hierarchies, member counts, uncompressed byte sizes, compressed byte sizes, and compression ratios in a fast, read-only tree view.
+- **What Is Inside**: A bar shows which kinds of files take up the space. The buttons below it, and the minimum size next to them, filter the list.
+- **Archives Inside Archives**: Double-click a `.tar.gz`, `.whl` or other archive in the list to open it in the same window. The row at the top leads back. At most 5 levels and 512 MB in total are unpacked, to a temporary folder that is removed afterwards.
 
 #### 3.4.2 Email Archive Viewer (`EmailPanel`)
 For saved email communications and message archives (`.eml`, Apple Mail `.emlx`, Outlook `.msg`):
@@ -414,6 +430,9 @@ For saved email communications and message archives (`.eml`, Apple Mail `.emlx`,
 - **RFC 2047 MIME Header Decoding**: Accurately decodes international sender names, dates, CC recipients, and email subjects.
 - **Visual Header Card**: Formats email headers into a clean metadata card.
 - **Rich Body Toggle**: Switch between formatted HTML email bodies and raw plain text.
+- **Sender Checks**: Badges show the results of `SPF`, `DKIM` and `DMARC` that the receiving mail server wrote into the message. Only the topmost entry counts, because a sender can forge those below it. A message file can still be edited afterwards, so the badges are a hint and not proof.
+- **Real Link Destinations**: Hovering over a link names the site it really leads to, and warns when the link text shows another address.
+- **Export to PDF**: Saves the message with its header as a PDF file.
 - **Attachment Extraction**: Lists all embedded attachments with file sizes and provides a **"Save Attachment As..."** button to extract files directly to disk.
 
 #### 3.4.3 Mailboxes (`MailboxPanel`)

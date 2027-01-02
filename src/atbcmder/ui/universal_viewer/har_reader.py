@@ -102,7 +102,7 @@ def _number(value: Any) -> float:
 def _timestamp(value: Any) -> Optional[float]:
     try:
         return dt.datetime.fromisoformat(str(value).replace("Z", "+00:00")).timestamp()
-    except (ValueError, OverflowError, OSError):
+    except (ValueError, OverflowError, OSError):  # entries without a usable time are allowed
         return None
 
 

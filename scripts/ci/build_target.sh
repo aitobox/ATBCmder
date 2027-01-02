@@ -177,7 +177,6 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --include-package=atboffice.embed \
     --include-package=msoffcrypto \
     --include-package=olefile \
-    --include-package=ebooklib \
     --include-package=AppKit \
     --include-data-dir=src/atbcmder/resources=atbcmder/resources \
     --include-data-dir=src/atbcmder/locale=atbcmder/locale \

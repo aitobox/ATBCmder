@@ -39,7 +39,7 @@ fi
 "$PY" scripts/check_cloud_dependencies.py
 "$PY" -m scripts.compile_mo
 
-EXTRA_ARGS=( "--include-package=ebooklib" )
+EXTRA_ARGS=()
 if [ "${BUILD_WEBENGINE:-0}" = "0" ]; then
     EXTRA_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )
     EXTRA_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineCore" )

@@ -9,7 +9,8 @@ import datetime as dt
 import re
 import struct
 from email.message import EmailMessage
-from email.policy import SMTP
+from email.parser import HeaderParser
+from email.policy import SMTP, compat32
 from email.utils import formataddr, format_datetime
 from typing import Any, Optional
 
@@ -18,6 +19,7 @@ _DISPLAY_CC, _DISPLAY_TO, _MESSAGE_ID = 0x0E03, 0x0E04, 0x1035
 _BODY, _RTF, _HTML = 0x1000, 0x1009, 0x1013
 _SUBMITTED, _DELIVERED = 0x0039, 0x0E06
 _CODE_PAGE, _INTERNET_CODE_PAGE = 0x3FFD, 0x3FDE
+_TRANSPORT_HEADERS = 0x007D
 _NAME, _SMTP_ADDRESS, _ADDRESS, _RECIPIENT_TYPE = 0x3001, 0x39FE, 0x3003, 0x0C15
 _DATA, _SHORT_FILE_NAME, _FILE_NAME, _MIME_TYPE, _CONTENT_ID = 0x3701, 0x3704, 0x3707, 0x370E, 0x3712
 
@@ -118,6 +120,9 @@ def _convert(ole: Any) -> EmailMessage:
         people.setdefault(person.number(_RECIPIENT_TYPE), []).append(_person(person.text(_NAME), address))
     headers["To"] = ", ".join(people.get(1, [])) or headers["To"]
     headers["Cc"] = ", ".join(people.get(2, [])) or headers["Cc"]
+    received = HeaderParser(policy=compat32).parsestr(root.text(_TRANSPORT_HEADERS).lstrip())
+    for name in ("Authentication-Results", "Received-SPF"):  # the topmost one counts
+        headers[name] = str(received.get(name, ""))
     for name, value in headers.items():
         value = _one_line(value)
         if value:

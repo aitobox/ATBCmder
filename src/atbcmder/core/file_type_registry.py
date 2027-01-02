@@ -13,6 +13,7 @@ from __future__ import annotations
 import codecs
 import mimetypes
 import os
+import re
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -78,6 +79,8 @@ class ContentSniff:
 
     kind: ContentKind
     encoding: Optional[str] = None
+    #: The text is divided by ``# %%`` comments, like a notebook.
+    has_cells: bool = False
 
     @property
     def is_text(self) -> bool:
@@ -288,6 +291,8 @@ _IMAGE_MAGICS: tuple[bytes, ...] = (
     b"8BPS",
 )
 
+_CELL_MARKER_RE = re.compile(rb"^#[ \t]*%%+(?:[ \t\r\n]|$)", re.MULTILINE)
+
 _HEIF_BRANDS: frozenset[bytes] = frozenset({b"heic", b"heix", b"hevc", b"heif", b"mif1", b"msf1", b"avif"})
 
 
@@ -344,7 +349,7 @@ def sniff_bytes(head: bytes) -> ContentSniff:
     if head.startswith(_EXECUTABLE_MAGICS):
         return ContentSniff(ContentKind.EXECUTABLE)
     if head.startswith(b"#!"):
-        return ContentSniff(ContentKind.TEXT)
+        return ContentSniff(ContentKind.TEXT, has_cells=_CELL_MARKER_RE.search(head) is not None)
     if _is_mpeg_ts(head):
         return ContentSniff(ContentKind.MPEG_TS)
 
@@ -360,7 +365,7 @@ def sniff_bytes(head: bytes) -> ContentSniff:
     try:
         # final=False tolerates a multi-byte character cut off at the sample end.
         codecs.getincrementaldecoder("utf-8")().decode(head, final=False)
-        return ContentSniff(ContentKind.TEXT)
+        return ContentSniff(ContentKind.TEXT, has_cells=_CELL_MARKER_RE.search(head) is not None)
     except UnicodeDecodeError:
         # Legacy 8-bit text (GBK, Latin-1, ...) has almost no control bytes.
         if controls / len(head) <= 0.05:
@@ -421,6 +426,8 @@ def resolve_viewer_panel(filepath: str, *, sniff: bool = True) -> ViewerResoluti
         return ViewerResolution(panel, True, kind)
     if ext in KNOWN_BINARY_EXTENSIONS:
         return ViewerResolution(PanelId.TEXT, False, kind)
+    if ext == ".py" and content is not None and content.has_cells:
+        return ViewerResolution(PanelId.NOTEBOOK, True, kind)
     if ext in TEXT_EXTENSIONS:
         return ViewerResolution(PanelId.TEXT, True, kind)
 

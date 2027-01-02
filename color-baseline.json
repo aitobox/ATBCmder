@@ -3,6 +3,7 @@
     "src/atbcmder/core/theme_tokens.py": "Defines the theme token palette itself; other files should read colours from it.",
     "src/atbcmder/ui/universal_viewer/epub_helpers.py": "Document content: reading themes for e-book pages.",
     "src/atbcmder/ui/universal_viewer/highlighter_pygments.py": "Syntax highlighting colours.",
+    "src/atbcmder/ui/universal_viewer/markdown_blocks.py": "Document content: callout colours of rendered Markdown pages.",
     "src/atbcmder/ui/universal_viewer/markdown_renderer.py": "Document content: CSS for rendered Markdown pages.",
     "src/atbcmder/ui/universal_viewer/notebook_helpers.py": "Document content: ANSI output colours and the rendered notebook page."
   },

@@ -103,7 +103,7 @@ jobs:
         run: |
           "$PYTHON_BIN" -m pip install --upgrade pip
           "$PYTHON_BIN" -m pip install -e .
-          "$PYTHON_BIN" -m pip install "nuitka==${NUITKA_VERSION}" ebooklib
+          "$PYTHON_BIN" -m pip install "nuitka==${NUITKA_VERSION}"
 
       - name: Build atbsys bridge
         run: bash scripts/linux/build_atbsys_linux.sh
@@ -223,7 +223,7 @@ jobs:
             "PySide6_Addons==${ARM64_PYSIDE6_VERSION}" \
             "shiboken6==${ARM64_PYSIDE6_VERSION}" > /tmp/arm64-constraints.txt
           "$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt -e .
-          "$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt "nuitka==${NUITKA_VERSION}" ebooklib
+          "$PYTHON_BIN" -m pip install -c /tmp/arm64-constraints.txt "nuitka==${NUITKA_VERSION}"
 
       - name: Build atbsys bridge
         env:

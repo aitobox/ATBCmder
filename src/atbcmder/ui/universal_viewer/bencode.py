@@ -49,7 +49,7 @@ class _Decoder:
         end = self.data.find(b"e", start, start + MAX_INTEGER_DIGITS + 2)
         digits = self.data[start:end] if end > 0 else b""
         unsigned = digits[1:] if digits.startswith(b"-") else digits
-        if not unsigned.isdigit() or (unsigned[0] == 0x30 and digits != b"0"):
+        if not unsigned.decode("latin-1").isdecimal() or (unsigned[0] == 0x30 and digits != b"0"):
             raise BencodeError(f"invalid integer at offset {self.position}")
         self.position = end + 1
         return int(digits)
@@ -58,7 +58,7 @@ class _Decoder:
         start = self.position
         colon = self.data.find(b":", start, start + 12)
         digits = self.data[start:colon] if colon > 0 else b""
-        if not digits.isdigit() or (digits[0] == 0x30 and digits != b"0"):
+        if not digits.decode("latin-1").isdecimal() or (digits[0] == 0x30 and digits != b"0"):
             raise BencodeError(f"invalid string length at offset {start}")
         end = colon + 1 + int(digits)
         if end > len(self.data):
@@ -175,7 +175,7 @@ def _date(value: Any) -> Optional[dt.datetime]:
         return None
     try:
         return dt.datetime.fromtimestamp(value, dt.timezone.utc)
-    except (OverflowError, OSError, ValueError):
+    except (OverflowError, OSError, ValueError):  # a date that cannot be shown is left out
         return None
 
 

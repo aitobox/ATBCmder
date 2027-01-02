@@ -1115,7 +1115,7 @@ class SpreadsheetPanel(BaseViewerPanel):
     def _file_size(self) -> int:
         try:
             return os.path.getsize(self.filepath)
-        except OSError:
+        except OSError:  # the size is only a hint
             return 0
 
     def _show_sheet(self, sheet_name: str) -> None:

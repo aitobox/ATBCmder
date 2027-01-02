@@ -41,14 +41,17 @@ from atbcmder.core.fs_loaders import archive_vfs_uri
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.theme_metrics import font_px, insets, space
+from atbcmder.core.vfs_temp import make_archive_temp_dir
 from .archive_listing import (
     MAX_ENTRIES as MAX_LISTED_ENTRIES,
     SUPPORTED_EXTENSIONS as LISTABLE_EXTENSIONS,
     ArchiveListing,
     Entry,
     ListingCancelled,
+    is_archive_name,
     list_archive,
 )
+from .archive_trail import MAX_NESTING, ArchiveLevel, ArchiveTrail
 from .archive_tree_helper import (
     MAX_PREVIEW_MEMBER_BYTES,
     ArchivePreviewTooLargeError,
@@ -59,6 +62,8 @@ from .archive_tree_helper import (
     extract_archive_members,
     extract_member_for_preview,
 )
+from .archive_type_bar import ArchiveTypeBar
+from .archive_types import shares_by_kind
 from .fact_card import CardArea, Fact
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .panel_job import JobCancelled, JobContext, PanelJobSlot
@@ -215,6 +220,10 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._row_timer = QTimer(self)
         self._row_timer.timeout.connect(self._add_pending_rows)
 
+        # Archives inside this one
+        self._nested_job = PanelJobSlot(self)
+        self._member_to_reveal: str = ""
+
         # Background extraction state
         self._extract_generation: int = 0
         self._extract_cancel: Optional[threading.Event] = None
@@ -273,6 +282,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                 f"color: {stats_fg}; font-size: {font_px('body')}px; font-weight: 500; background: transparent;"
             )
             self.package_card.apply_palette(viewer_palette())
+            self.type_bar.apply_palette(viewer_palette())
+            self.trail.apply_palette(viewer_palette())
             self.action_status_label.setStyleSheet(
                 f"color: {stats_fg}; font-size: {font_px('footnote')}px; background: transparent;"
             )
@@ -329,6 +340,9 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
+
+        self.trail = ArchiveTrail(self)
+        layout.addWidget(self.trail)
 
         # 2. Summary Card Header + Action Toolbar Row
         self.summary_card = QFrame(self)
@@ -393,6 +407,9 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
         layout.addWidget(self.summary_card)
 
+        self.type_bar = ArchiveTypeBar(self.summary_card)
+        card_vbox.addWidget(self.type_bar)
+
         self.package_card = CardArea(1, self)
         self.package_card.setFixedHeight(150)
         self.package_card.hide()
@@ -446,6 +463,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.btn_extract_all.clicked.connect(self.extract_all_dialog)
         self.btn_browse_vfs.clicked.connect(self.request_browse_in_panel)
         self.btn_enter_password.clicked.connect(self.request_password_and_reload)
+        self.type_bar.changed.connect(self._apply_filter)
+        self.trail.level_chosen.connect(self.return_to_level)
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
         self._connect_theme_signal()
 
@@ -495,24 +514,32 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.filter_edit.setFocus()
         self.filter_edit.selectAll()
 
+    def _is_wanted(self, item: QTreeWidgetItem, query: str) -> bool:
+        """True when the filters let *item* itself through."""
+        name = str(item.data(0, ROLE_FULL_PATH) or "")
+        if query and query not in name.lower():
+            return False
+        if not self.type_bar.is_filtering:
+            return True
+        return not item.data(0, ROLE_IS_DIR) and self.type_bar.accepts(
+            name, item.data(1, Qt.ItemDataRole.UserRole) or 0)
+
     def _apply_filter(self) -> None:
         query = self.filter_edit.text().strip().lower()
         if not self._tree_mode:
             for item in self._all_items:
-                name = str(item.data(0, ROLE_FULL_PATH) or "").lower()
-                item.setHidden(bool(query and query not in name))
+                item.setHidden(not self._is_wanted(item, query))
             return
 
         def _filter_node(item: QTreeWidgetItem) -> bool:
-            full_path = str(item.data(0, ROLE_FULL_PATH) or "").lower()
-            own_match = (not query) or (query in full_path)
+            own_match = self._is_wanted(item, query)
             child_match = False
             for i in range(item.childCount()):
                 if _filter_node(item.child(i)):
                     child_match = True
             visible = own_match or child_match
             item.setHidden(not visible)
-            if query and child_match:
+            if child_match and (query or self.type_bar.is_filtering):
                 item.setExpanded(True)
             return visible
 
@@ -574,7 +601,96 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             return
         member_name = item.data(0, ROLE_FULL_PATH)
         if isinstance(member_name, str) and member_name:
-            self.preview_member(member_name)
+            self.open_member(member_name)
+
+    def open_member(self, member_name: str) -> Optional[str]:
+        """List an archive inside this archive, or preview any other file."""
+        if is_archive_name(member_name):
+            self.open_nested(member_name)
+            return None
+        return self.preview_member(member_name)
+
+    # ------------------------------------------------------------------
+    # Archives inside archives
+    # ------------------------------------------------------------------
+
+    def open_nested(self, member_name: str, password: Optional[str] = None) -> None:
+        """Unpack the archive *member_name* to a temporary folder and list it in this panel."""
+        self.error_banner.hide()
+        if len(self.trail.levels) > MAX_NESTING:
+            self._show_error(safe_tr("Archives inside archives open only %d levels deep.", MAX_NESTING))
+            return
+        outer, limit = self.filepath, max(0, self.trail.remaining_bytes)
+        password = password or self._password
+        temp_dir = make_archive_temp_dir()
+
+        def work(context: JobContext) -> str:
+            try:
+                _dir, path = extract_member_for_preview(
+                    outer, member_name, password=password, max_bytes=limit, temp_dir=temp_dir)
+                context.check()
+                return path
+            except BaseException:
+                shutil.rmtree(temp_dir, ignore_errors=True)
+                raise
+
+        def show(path: str) -> None:
+            self._preview_temp_dirs.remove(temp_dir)
+            self.trail.levels[-1].password = password
+            self.trail.enter(ArchiveLevel(path, member_name, temp_dir, os.path.getsize(path)))
+            self._reset_filters()
+            self.load(path)
+
+        def fail(error: Exception) -> None:
+            self._preview_temp_dirs.remove(temp_dir)
+            self.action_status_label.setText("")
+            if isinstance(error, ArchivePasswordError):
+                entered = self.prompt_for_password(
+                    safe_tr("Enter password to open '%s':", os.path.basename(member_name)))
+                if entered:
+                    self.open_nested(member_name, entered)
+                return
+            self._show_member_error(error, member_name, limit)
+
+        self._preview_temp_dirs.append(temp_dir)
+        self.action_status_label.setText(tr("Reading archive…"))
+        self._nested_job.start(work, on_done=show, on_error=fail)
+
+    def return_to_level(self, index: int) -> None:
+        """Go back to an outer archive, to the member that was opened there."""
+        if not 0 <= index < len(self.trail.levels) - 1:
+            return
+        self._cancel_listing()
+        self._cancel_extraction()
+        left = self.trail.cut(index + 1)
+        level = self.trail.levels[-1]
+        self._reset_filters()
+        self.filepath, self._password = level.path, level.password
+        self.load(level.path, _preserve_password=True)
+        self._member_to_reveal = left.member if left is not None else ""
+
+    def _reset_filters(self) -> None:
+        self.filter_edit.clear()
+        self.type_bar.reset()
+
+    def _reveal_member(self) -> None:
+        name, self._member_to_reveal = self._member_to_reveal, ""
+        item = next((i for i in self._all_items if i.data(0, ROLE_FULL_PATH) == name), None) if name else None
+        if item is not None:
+            self.tree.setCurrentItem(item)
+            self.tree.scrollToItem(item, QAbstractItemView.ScrollHint.PositionAtCenter)
+
+    def _show_member_error(self, error: Exception, member_name: str, limit: int) -> None:
+        if isinstance(error, UnsafeArchivePathError):
+            _log.warning("Rejected unsafe archive path %r: %s", member_name, error)
+            self._show_error(safe_tr("Blocked unsafe archive path: %s", member_name))
+        elif isinstance(error, ArchivePreviewTooLargeError):
+            self._show_error(
+                safe_tr("Cannot preview '%s': exceeds %s preview limit. Extract the file instead.",
+                        os.path.basename(member_name), _format_size(limit)))
+        else:
+            _log.warning("Failed to extract preview for %r: %s", member_name, error)
+            self._show_error(safe_tr("Could not preview file: %s", str(error)))
 
     def preview_selected_member(self) -> Optional[str]:
         """Preview the currently selected file member in a safe UniversalViewerDialog."""
@@ -587,7 +703,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         member_name = item.data(0, ROLE_FULL_PATH)
         if not isinstance(member_name, str) or not member_name:
             return None
-        return self.preview_member(member_name)
+        return self.open_member(member_name)
 
     def preview_member(self, member_name: str, *, open_dialog: bool = True) -> Optional[str]:
         """Safely extract *member_name* (with Zip-Slip & size cap checks) and preview it.
@@ -631,20 +747,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                     self._show_error(tr("Incorrect password for encrypted archive member."))
                     return None
                 continue
-            except UnsafeArchivePathError as exc:
-                _log.warning("Rejected unsafe archive path %r: %s", member_name, exc)
-                self._show_error(safe_tr("Blocked unsafe archive path: %s", member_name))
-                return None
-            except ArchivePreviewTooLargeError:
-                limit_str = _format_size(self.MAX_PREVIEW_MEMBER_BYTES)
-                self._show_error(
-                    safe_tr("Cannot preview '%s': exceeds %s preview limit. Extract the file instead.",
-                            os.path.basename(member_name), limit_str)
-                )
-                return None
             except Exception as exc:
-                _log.warning("Failed to extract preview for %r: %s", member_name, exc)
-                self._show_error(safe_tr("Could not preview file: %s", str(exc)))
+                self._show_member_error(exc, member_name, self.MAX_PREVIEW_MEMBER_BYTES)
                 return None
 
             self._preview_temp_dirs.append(temp_dir)
@@ -701,6 +805,10 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._extract_generation += 1
         self._extract_signals.clear()
 
+    def _default_destination(self) -> str:
+        """The folder of the archive file, also while an archive inside it is shown."""
+        return os.path.dirname(self.trail.levels[0].path) if self.trail.levels else ""
+
     def extract_selected_dialog(self) -> None:
         selected = self._selected_member_names()
         if not selected:
@@ -708,7 +816,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         dest = QFileDialog.getExistingDirectory(
             self,
             tr("Extract Selected Items To…"),
-            os.path.dirname(self.filepath) if self.filepath else "",
+            self._default_destination(),
         )
         if dest:
             self.extract_to_directory(dest, member_names=selected)
@@ -719,7 +827,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         dest = QFileDialog.getExistingDirectory(
             self,
             tr("Extract All Files To…"),
-            os.path.dirname(self.filepath) if self.filepath else "",
+            self._default_destination(),
         )
         if dest:
             self.extract_to_directory(dest, member_names=None)
@@ -829,7 +937,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
             if not is_dir:
                 action_preview = QAction(tr("Preview File"), menu)
-                action_preview.triggered.connect(lambda: self.preview_member(full_path))
+                action_preview.triggered.connect(lambda: self.open_member(full_path))
                 menu.addAction(action_preview)
 
             action_extract_sel = QAction(
@@ -883,6 +991,11 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._connect_theme_signal()
         self._cancel_listing()
         self._cancel_extraction()
+        self._nested_job.cancel()
+        self._member_to_reveal = ""
+        if not self.trail.levels or self.trail.levels[-1].path != filepath:
+            self.trail.start(filepath)
+        self.type_bar.set_shares([])
         if not _preserve_password or filepath != self.filepath:
             self._password = None
         self._needs_password_for_listing = False
@@ -978,7 +1091,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         if count:
             self.tree.setSortingEnabled(False)
             self._populate_flat_list([self._pending_rows.popleft() for _ in range(count)])
-            if self.filter_edit.text():
+            if self.filter_edit.text() or self.type_bar.is_filtering:
                 self._apply_filter()
         if not self._pending_rows:
             self._row_timer.stop()
@@ -1025,13 +1138,16 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         else:
             # Short archives finish before the first batch.
             self._rebuild_tree_view()
+        if not self.type_bar.is_filtering:
+            self.type_bar.set_shares(shares_by_kind(self._entries))
         self._apply_filter()
+        self._reveal_member()
         if listing.truncated:
             self._show_error(safe_tr("Showing the first %d entries only.", self.MAX_ENTRIES))
 
     def _can_browse(self) -> bool:
-        """File panels cannot open packages as folders."""
-        return not self.filepath.lower().endswith(".deb")
+        """File panels cannot open packages, or archives inside archives, as folders."""
+        return not self.trail.is_nested and not self.filepath.lower().endswith(".deb")
 
     def _show_package(self, package: dict[str, str]) -> None:
         """Show what a package says about itself above its files."""
@@ -1041,7 +1157,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self.package_card.clear_cards()
             return
         size = package.get("Installed-Size", "")
-        size = _format_size(int(size) * 1024) if size.isdigit() else size
+        size = _format_size(int(size) * 1024) if size.isdecimal() else size
         self.package_card.set_card(0, package.get("Package", ""), [
             Fact(tr("Version"), package.get("Version", "")),
             Fact(tr("Architecture"), package.get("Architecture", "")),
@@ -1214,6 +1330,9 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         super().cleanup()
         self._cancel_listing()
         self._cancel_extraction()
+        self._nested_job.cancel()
+        self.trail.start("")
+        self.type_bar.set_shares([])
         self._cleanup_preview_resources()
         self._disconnect_theme_signal()
         self._password = None
@@ -1250,3 +1369,5 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self._apply_filter()
         self._show_package(self._package)
         self._update_summary_stats()
+        self.type_bar.retranslate_ui()
+        self.trail.retranslate_ui()

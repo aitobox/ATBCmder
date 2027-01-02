@@ -54,7 +54,7 @@ def strip_emlx(data: bytes) -> bytes:
     """Remove Apple Mail's byte count before the message and property list after it."""
     first, separator, rest = data.partition(b"\n")
     count = first.strip()
-    if separator and count.isdigit():
+    if separator and count.decode("latin-1").isdecimal():
         return rest[:int(count)]
     return data
 

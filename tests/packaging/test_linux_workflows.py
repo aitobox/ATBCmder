@@ -52,7 +52,7 @@ def test_linux_workflow_runs_every_gate():
     assert "apt-get install" in text and "libxcb-cursor0" in text
     assert "go test ./..." in text
     assert "CGO_ENABLED=0 go build -o bin/atbsys ." in text
-    assert 'pip install -e ".[test,lua,pdf-search,epub]"' in text
+    assert 'pip install -e ".[test,lua,pdf-search]"' in text
     assert "ruff check src" in text
     assert "python -m scripts.ci.pyright_gate" in text
     assert "python -m pytest tests/" in text

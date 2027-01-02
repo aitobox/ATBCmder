@@ -60,6 +60,15 @@ class JobContext:
         if self._event.is_set():
             raise JobCancelled
 
+    def check_and_yield(self) -> None:
+        """Like :meth:`check`, and let a waiting window have the interpreter lock at once.
+
+        For steps of about a millisecond or more. A repaint can need the lock a hundred
+        times, and would otherwise wait some milliseconds for it each time.
+        """
+        self.check()
+        time.sleep(0.0001)
+
     def publish(self, value: object) -> None:
         """Deliver a partial result to the GUI thread."""
         self.check()

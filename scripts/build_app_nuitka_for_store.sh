@@ -63,9 +63,6 @@ mkdir -p "$OUTPUT_DIR"
     # Prepare optional Nuitka arguments for EPUB support (default: lightweight without WebEngine)
     BUILD_WEBENGINE="${BUILD_WEBENGINE:-0}"
     EPUB_ARGS=()
-    # Always include ebooklib because it's tiny and required for the fallback SimpleEpubPanel
-    EPUB_ARGS+=( "--include-package=ebooklib" )
-
     if [ "$BUILD_WEBENGINE" = "0" ]; then
         echo "   -> Excluding PySide6.QtWebEngine* to build a lightweight bundle (saves ~120MB package & ~100MB RAM)..."
         EPUB_ARGS+=( "--nofollow-import-to=PySide6.QtWebEngineWidgets" )

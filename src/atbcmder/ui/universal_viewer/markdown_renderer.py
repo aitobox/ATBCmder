@@ -12,6 +12,7 @@ from typing import Any
 from atbcmder.core.i18n import tr
 from atbcmder.core.theme_metrics import font_px
 from .html_sanitizer import sanitize_html
+from .markdown_blocks import callout_css, caption_diagrams, render_callouts
 from .markdown_engine import (
     TASK_DONE_HTML,
     TASK_TODO_HTML,
@@ -300,7 +301,8 @@ def render_markdown(source: str, *, is_dark: bool = False) -> RenderedMarkdown:
         attach_heading_line_numbers(toc_tokens, extract_heading_lines(body, line_offset=line_offset))
 
     # Pygments escapes the code it colours, so its bulky output skips the sanitizer.
-    safe_body = highlight_fenced_code_blocks(sanitize_html(converted.html), is_dark=is_dark)
+    body_html = caption_diagrams(render_callouts(converted.html))
+    safe_body = highlight_fenced_code_blocks(sanitize_html(body_html), is_dark=is_dark)
     safe_body = sanitize_html(render_frontmatter_card_html(frontmatter)) + safe_body
 
     return RenderedMarkdown(
@@ -502,6 +504,16 @@ a {{
     color: {link_fg};
     text-decoration: none;
 }}
+.math, .math-block {{
+    font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+    font-size: 1.1em;
+}}
+.block-caption {{
+    color: {quote_fg};
+    font-size: {font_px('caption')}px;
+    margin-bottom: 4px;
+}}
+{callout_css(is_dark)}
 </style>
 """
 

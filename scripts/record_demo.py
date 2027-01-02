@@ -12,6 +12,7 @@ import argparse
 import os
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -532,23 +533,25 @@ def _resolve_preview_target(base_dir: str, subpath: str, fallback_ext: str | Non
                     b"startxref\n108\n%%EOF\n"
                 )
         elif ext == ".epub":
-            try:
-                from ebooklib import epub
-                book = epub.EpubBook()
-                book.set_identifier("sample_epub_fixture")
-                book.set_title("Demo Showcase EPUB")
-                book.set_language("en")
-                c1 = epub.EpubHtml(title="Chapter 1", file_name="c1.xhtml", lang="en")
-                c1.content = "<html><body><h1>Sample EPUB</h1><p>Demo showcase content</p></body></html>"
-                book.add_item(c1)
-                book.toc = (epub.Link("c1.xhtml", "Chapter 1", "c1"),)
-                book.add_item(epub.EpubNcx())
-                book.add_item(epub.EpubNav())
-                book.spine = ["nav", c1]
-                epub.write_epub(sample_file, book)
-            except Exception:
-                with open(sample_file, "wb") as f:
-                    f.write(b"PK\x05\x06" + b"\x00" * 18)
+            package = (
+                '<package xmlns="http://www.idpf.org/2007/opf" version="3.0">'
+                '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
+                "<dc:title>Demo Showcase EPUB</dc:title><dc:language>en</dc:language></metadata>"
+                '<manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/></manifest>'
+                '<spine><itemref idref="c1"/></spine></package>'
+            )
+            with zipfile.ZipFile(sample_file, "w") as book:
+                book.writestr("mimetype", "application/epub+zip")
+                book.writestr("META-INF/container.xml", (
+                    '<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0"><rootfiles>'
+                    '<rootfile full-path="content.opf" media-type="application/oebps-package+xml"/>'
+                    "</rootfiles></container>"
+                ))
+                book.writestr("content.opf", package)
+                book.writestr("c1.xhtml", (
+                    '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1</title></head>'
+                    "<body><h1>Sample EPUB</h1><p>Demo showcase content</p></body></html>"
+                ))
         elif ext in (".xlsx", ".xls"):
             try:
                 import openpyxl

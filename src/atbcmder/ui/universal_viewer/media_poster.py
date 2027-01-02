@@ -66,7 +66,7 @@ def _video_frame(filepath: str, duration: float) -> Optional[QImage]:
             image = QImage.fromData(result.stdout)
             if not image.isNull():
                 return image
-        except (OSError, subprocess.SubprocessError) as exc:
+        except (OSError, subprocess.SubprocessError) as exc:  # Quick Look is tried next
             _log.debug("ffmpeg could not read a frame of %s: %s", filepath, exc)
     if is_qlmanage_available():
         path, temp_dir, error = run_qlmanage_preview(filepath, size=FRAME_SIZE, timeout=FRAME_TIMEOUT)

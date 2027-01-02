@@ -417,7 +417,7 @@ def test_p2_01_and_p2_06_test_workflows() -> None:
     assert "Merge branch" not in test_yml
     assert arm_job["timeout-minutes"] == 90
     assert 'pip install -e ".[test]"' in test_yml
-    assert "pip install 'nuitka==4.2.2' ebooklib pypdf lupa" in test_yml
+    assert "pip install 'nuitka==4.2.2' pypdf lupa" in test_yml
     assert "macos-latest" in str(arm_job["runs-on"])
     assert "self-hosted" in str(arm_job["runs-on"])
 
@@ -426,7 +426,7 @@ def test_p2_01_and_p2_06_test_workflows() -> None:
     x86_job = testx86_data["jobs"]["test"]
     assert x86_job["timeout-minutes"] == 120
     assert 'pip install -e ".[test]"' in testx86_yml
-    assert "pip install 'nuitka==4.2.2' ebooklib pypdf lupa" in testx86_yml
+    assert "pip install 'nuitka==4.2.2' pypdf lupa" in testx86_yml
 
     step_names = [s.get("name", "") for s in x86_job["steps"]]
     assert "Lint with ruff" in step_names

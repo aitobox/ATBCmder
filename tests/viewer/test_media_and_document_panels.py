@@ -253,7 +253,6 @@ def test_p1_123_simple_epub_panel_reload_saves_progress_and_clears_toc(
 ) -> None:
     import atbcmder.ui.universal_viewer.epub_panel as ep_mod
 
-    monkeypatch.setattr(ep_mod, "EBOOK_AVAILABLE", True)
     monkeypatch.setattr(QMessageBox, "critical", lambda *a, **kw: QMessageBox.StandardButton.Ok)
 
     cfg_store: dict[str, object] = {}
@@ -267,12 +266,7 @@ def test_p1_123_simple_epub_panel_reload_saves_progress_and_clears_toc(
 
     book_a = _make_fake_book("Book A", [("A Ch1", "a1.xhtml"), ("A Ch2", "a2.xhtml")])
     book_b = _make_fake_book("Book B", [("B Ch1", "b1.xhtml")])
-    monkeypatch.setattr(
-        ep_mod,
-        "epub",
-        SimpleNamespace(read_epub=lambda p: book_a if "book_a" in p else book_b),
-        raising=False,
-    )
+    monkeypatch.setattr(ep_mod.epub, "read_epub", lambda p: book_a if "book_a" in p else book_b)
 
     panel = SimpleEpubPanel()
     qtbot.addWidget(panel)
@@ -349,7 +343,6 @@ def test_p1_123_epub_panel_connects_load_finished_once_and_resets_state(
         def deleteLater(self) -> None:
             self.deleted = True
 
-    monkeypatch.setattr(ep_mod, "EBOOK_AVAILABLE", True)
     monkeypatch.setattr(ep_mod, "WEBENGINE_AVAILABLE", True)
     monkeypatch.setattr(ep_mod, "QWebEngineView", FakeWebView, raising=False)
     monkeypatch.setattr(ep_mod, "QWebEnginePage", FakePage, raising=False)
@@ -366,12 +359,7 @@ def test_p1_123_epub_panel_connects_load_finished_once_and_resets_state(
     book_b_path.write_bytes(b"PK-B")
     book_a = _make_fake_book("Web A", [("A1", "a1.xhtml"), ("A2", "a2.xhtml")])
     book_b = _make_fake_book("Web B", [("B1", "b1.xhtml")])
-    monkeypatch.setattr(
-        ep_mod,
-        "epub",
-        SimpleNamespace(read_epub=lambda p: book_a if "web_a" in p else book_b),
-        raising=False,
-    )
+    monkeypatch.setattr(ep_mod.epub, "read_epub", lambda p: book_a if "web_a" in p else book_b)
 
     panel = EpubPanel()
     qtbot.addWidget(panel)

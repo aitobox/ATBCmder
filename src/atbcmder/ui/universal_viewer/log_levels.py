@@ -33,7 +33,7 @@ def line_level(text: str) -> Optional[str]:
     match = _FIELD.search(head)
     if match:
         value = match.group(1).lower()
-        if value.isdigit() and int(value) >= 10:  # Bunyan and pino: 30 info, 40 warn, 50 error
+        if value.isdecimal() and int(value) >= 10:  # Bunyan and pino: 30 info, 40 warn, 50 error
             number = int(value)
             return "ERROR" if number >= 50 else "WARN" if number >= 40 else "INFO" if number >= 30 else "DEBUG"
         if value in _NAMES:

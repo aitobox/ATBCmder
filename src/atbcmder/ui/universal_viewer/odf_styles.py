@@ -42,7 +42,7 @@ def read_member(archive: zipfile.ZipFile, name: str, limit: int) -> Optional[byt
             return None
         with archive.open(info) as stream:
             data = stream.read(limit + 1)
-    except (KeyError, OSError, RuntimeError, NotImplementedError, EOFError, zipfile.BadZipFile):
+    except (KeyError, OSError, RuntimeError, NotImplementedError, EOFError, zipfile.BadZipFile):  # optional part; the document shows without it
         return None
     return data if len(data) <= limit else None
 
@@ -125,7 +125,7 @@ class OdfStyles:
                 self._numbered[node.get(STYLE + "name", "")] = {
                     int(level.get(TEXT + "level", "1")): level.tag == TEXT + "list-level-style-number"
                     and bool(level.get(STYLE + "num-format"))
-                    for level in node if level.get(TEXT + "level", "1").isdigit()
+                    for level in node if level.get(TEXT + "level", "1").isdecimal()
                 }
 
     @staticmethod
@@ -136,7 +136,7 @@ class OdfStyles:
             get = properties.get
             if properties.tag == STYLE + "text-properties":
                 if weight := get(FO + "font-weight"):
-                    heavy = weight == "bold" or (weight.isdigit() and int(weight) >= 600)
+                    heavy = weight == "bold" or (weight.isdecimal() and int(weight) >= 600)
                     css["font-weight"] = "bold" if heavy else "normal"
                 if slant := get(FO + "font-style"):
                     css["font-style"] = "italic" if slant in ("italic", "oblique") else "normal"

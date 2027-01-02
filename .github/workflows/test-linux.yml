@@ -63,7 +63,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[test,lua,pdf-search,epub]"
+          pip install -e ".[test,lua,pdf-search]"
 
       - name: Lint (ruff)
         run: |

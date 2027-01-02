@@ -201,8 +201,7 @@ def test_epub_panel_cleanup_clears_model_and_reader_state(
     book.get_items.return_value = [item]
     book.toc = [link]
 
-    monkeypatch.setattr(ep_mod, "EBOOK_AVAILABLE", True)
-    monkeypatch.setattr(ep_mod, "epub", SimpleNamespace(read_epub=lambda _p: book), raising=False)
+    monkeypatch.setattr(ep_mod.epub, "read_epub", lambda _p: book)
 
     book_path = tmp_path / "sample.epub"
     book_path.write_bytes(b"PK-EPUB")

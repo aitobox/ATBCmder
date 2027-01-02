@@ -1,5 +1,9 @@
-"""NotebookPanel — Native Jupyter Notebook (.ipynb) offline viewer with syntax highlighting,
-ANSI tracebacks, outline sidebar, cell/output toggles, and .py/.html export.
+"""NotebookPanel — offline viewer for Jupyter notebooks (.ipynb) and ``# %%`` Python scripts.
+
+Cells and long outputs fold; the outline, syntax highlighting, ANSI tracebacks and
+.py/.html export work on both formats.  Parsing and rendering a larger notebook
+happens on a worker thread, and :class:`~.html_filler.HtmlFiller` adds the cells to
+the page a few at a time.
 """
 from __future__ import annotations
 
@@ -8,8 +12,8 @@ import os
 import stat
 from typing import Optional
 
-from PySide6.QtCore import QEvent, QThreadPool, QUrl, Qt
-from PySide6.QtGui import QImage, QKeySequence, QShortcut, QTextDocument
+from PySide6.QtCore import QEvent, QPoint, QUrl, Qt
+from PySide6.QtGui import QImage, QKeySequence, QShortcut, QTextBlock, QTextCursor, QTextDocument
 from PySide6.QtWidgets import (
     QFileDialog,
     QFrame,
@@ -31,11 +35,11 @@ from atbcmder.core.theme_metrics import font_px, insets, space
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .document_search import DocumentSearch
+from .html_filler import HtmlFiller
 from .link_policy import LinkPolicy
+from .notebook_folding import NotebookFolding
 from .notebook_helpers import (
     NotebookOutlineEntry,
-    NotebookParseRunnable,
-    NotebookParseSignals,
     ParsedNotebook,
     RenderedNotebook,
     build_notebook_css as _build_notebook_css,
@@ -47,6 +51,7 @@ from .notebook_helpers import (
     rasterize_svg_to_image,
     render_notebook,
 )
+from .panel_job import JobContext, PanelJobSlot
 from .search_bar import ViewerSearchBar
 from .viewer_palette import viewer_palette
 from ..in_window_feedback import notify_in_window
@@ -79,6 +84,10 @@ class NotebookPanel(BaseViewerPanel):
 
     MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.NOTEBOOK]
     ASYNC_PARSE_THRESHOLD: int = 64 * 1024
+    #: Cells are added to the page in slices of about this many characters of HTML.
+    SLICE_CHARS: int = 8 * 1024
+    #: Cells shown before the rest of a large notebook is rendered.
+    FIRST_CELLS: int = 8
     SUPPORTED_EXTENSIONS = frozenset({".ipynb"})
 
     CAPABILITIES = (
@@ -94,9 +103,11 @@ class NotebookPanel(BaseViewerPanel):
 
         self.filepath: str = ""
         self.async_parse_threshold: int = self.ASYNC_PARSE_THRESHOLD
-        self._load_generation: int = 0
-        self._active_runnable: Optional[NotebookParseRunnable] = None
-        self._pending_signals: dict[int, NotebookParseSignals] = {}
+        self._job = PanelJobSlot(self)
+        self._is_large: bool = False
+        self._folding = NotebookFolding()
+        #: Distinguishes the pictures of cells that were rendered again.
+        self._rerender_serial: int = 0
 
         self._parsed: Optional[ParsedNotebook] = None
         self._last_stats: Optional[tuple[int, int, int]] = None
@@ -105,6 +116,7 @@ class NotebookPanel(BaseViewerPanel):
         self._show_code: bool = True
         self._show_outputs: bool = True
         self._error_state: Optional[tuple[str, str]] = None
+        self._rendered_dark: Optional[bool] = None
 
         self._setup_ui()
         self._connect_signals()
@@ -113,7 +125,7 @@ class NotebookPanel(BaseViewerPanel):
 
     @property
     def is_loading(self) -> bool:
-        return self._active_runnable is not None
+        return self._job.is_running or self._filler.is_running
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -196,7 +208,11 @@ class NotebookPanel(BaseViewerPanel):
         ol_layout.addWidget(self.outline_tree, 1)
 
         self.browser = QTextBrowser(self.splitter)
-        self._link_policy = LinkPolicy(self.browser, lambda: self.filepath)
+        self.browser.document().setUndoRedoEnabled(False)
+        self.browser.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self._filler = HtmlFiller(self.browser)
+        self._link_policy = LinkPolicy(
+            self.browser, lambda: self.filepath, on_anchor=self._on_anchor_clicked)
 
         self.splitter.addWidget(self.outline_panel)
         self.splitter.addWidget(self.browser)
@@ -285,7 +301,7 @@ class NotebookPanel(BaseViewerPanel):
                 if widget.styleSheet() != style:
                     widget.setStyleSheet(style)
 
-            if self._parsed is not None and getattr(self, "_rendered_dark", None) != dark:
+            if self._parsed is not None and self._rendered_dark != dark and not self._job.is_running:
                 self._render_current_notebook()
         finally:
             self._updating_theme = False
@@ -302,6 +318,7 @@ class NotebookPanel(BaseViewerPanel):
         self.btn_export_py.clicked.connect(self._on_export_python)
         self.btn_export_html.clicked.connect(self._on_export_html)
         self.outline_tree.itemClicked.connect(self._on_outline_item_clicked)
+        self.browser.customContextMenuRequested.connect(self._show_context_menu)
 
         self._doc_search = DocumentSearch(self.search_bar, lambda: self.browser)
         self.search_bar.closed.connect(self._on_search_closed)
@@ -358,29 +375,137 @@ class NotebookPanel(BaseViewerPanel):
                 doc.addResource(QTextDocument.ResourceType.ImageResource, QUrl(cid), img)
 
     def _render_current_notebook(self) -> None:
-        if self._parsed is None:
+        """Render the loaded notebook again, keeping the scroll position."""
+        parsed = self._parsed
+        if parsed is None:
             return
         dark = _notebook_is_dark()
         self._rendered_dark = dark
-        rendered = render_notebook(
-            self._parsed,
+        if not self._is_large:
+            self._show_rendered(self._render(parsed, dark), dark)
+            return
+        self._job.start(
+            lambda context: self._render(parsed, dark, context),
+            on_done=lambda rendered: self._show_rendered(rendered, dark),
+        )
+
+    def _render(
+        self, parsed: ParsedNotebook, dark: bool, context: Optional[JobContext] = None
+    ) -> RenderedNotebook:
+        """Render *parsed* with the current options; safe on a worker thread."""
+        return render_notebook(
+            parsed,
             dark=dark,
             show_code=self._show_code,
             show_outputs=self._show_outputs,
             invalid_image_label=tr("[Invalid image data]"),
+            folding=self._folding,
+            check=context.check_and_yield if context is not None else lambda: None,
         )
+
+    def _show_rendered(self, rendered: RenderedNotebook, dark: bool) -> None:
         self._last_cards_html = rendered.cards_html
         self._populate_outline(rendered.outline)
+        slices, size = [""], 0
+        for card in rendered.cards:
+            if size and size + len(card) > self.SLICE_CHARS:
+                slices.append("")
+                size = 0
+            slices[-1] += card
+            size += len(card)
+        css = _build_notebook_css(dark, cards=False)
+        bar = self.browser.verticalScrollBar()
+        position = bar.value()
+        self._register_resources(rendered)
+        self._filler.fill_slices(
+            slices,
+            lambda body: f"<html><head>{css}</head><body>{body}</body></html>",
+            lambda: self._finish_rendering(position),
+        )
+
+    def _finish_rendering(self, position: int) -> None:
+        if position:
+            self.browser.verticalScrollBar().setValue(position)
+        if self.search_bar.isVisible() and self.search_bar.search_text:
+            self._doc_search.refresh()
+
+    # -- folding -----------------------------------------------------------
+
+    def _on_anchor_clicked(self, anchor: str) -> bool:
+        cell = self._folding.toggle(anchor)
+        if cell is None:
+            return False
+        if self._parsed is not None and cell < len(self._parsed.cells):
+            self._refresh_cell(cell)
+        return True
+
+    def _refresh_cell(self, index: int) -> None:
+        """Replace one cell on the page; the others stay as they are."""
+        parsed = self._parsed
+        if parsed is None:
+            return
+        first, following = self._cell_blocks(index)
+        if self.is_loading or first is None:
+            self._render_current_notebook()
+            return
+        single = ParsedNotebook(parsed.kernel_name, parsed.language, [parsed.cells[index]])
+        rendered = self._render(single, bool(self._rendered_dark))
+        self._rerender_serial += 1
+        prefix = f"cid:nb{self._rerender_serial}-"
+        for resources in (rendered.svg_resources, rendered.image_resources):
+            resources[:] = [(cid.replace("cid:nb-", prefix), data) for cid, data in resources]
         self._register_resources(rendered)
 
-        css = _build_notebook_css(dark)
-        full_html = f"<html><head>{css}</head><body>{rendered.cards_html}</body></html>"
-        self.browser.setHtml(full_html)
-        if hasattr(self, "_doc_search") and self.search_bar.isVisible() and self.search_bar.search_text:
+        position = self.browser.verticalScrollBar().value()
+        cursor = QTextCursor(self.browser.document())
+        cursor.setPosition(first.position())
+        if following is not None:
+            cursor.setPosition(following.position() - 1, QTextCursor.MoveMode.KeepAnchor)
+        else:
+            cursor.movePosition(QTextCursor.MoveOperation.End, QTextCursor.MoveMode.KeepAnchor)
+        cursor.removeSelectedText()
+        self._filler.insert(cursor, rendered.cards_html.replace("cid:nb-", prefix))
+        self.browser.verticalScrollBar().setValue(position)
+        if self.search_bar.isVisible() and self.search_bar.search_text:
             self._doc_search.refresh()
+
+    def _cell_blocks(self, index: int) -> tuple[Optional[QTextBlock], Optional[QTextBlock]]:
+        """First block of the cell *index* and of the cell shown after it."""
+        first: Optional[QTextBlock] = None
+        block = self.browser.document().begin()
+        while block.isValid():
+            fragments = block.begin()
+            names = [] if fragments.atEnd() else fragments.fragment().charFormat().anchorNames()
+            number = next((int(n[8:]) for n in names if n.startswith("nb-cell-") and n[8:].isdecimal()), None)
+            if number == index and first is None:
+                first = block
+            elif number is not None and number != index and first is not None:
+                return first, block
+            block = block.next()
+        return first, None
+
+    def set_all_collapsed(self, collapsed: bool) -> None:
+        """Fold every cell to one line, or unfold all cells and outputs."""
+        if self._parsed is None:
+            return
+        self._folding.collapsed = {cell.index for cell in self._parsed.cells} if collapsed else set()
+        self._folding.expand_all_outputs = not collapsed
+        self._render_current_notebook()
+
+    def _show_context_menu(self, position: QPoint) -> None:
+        menu = self.browser.createStandardContextMenu(position)
+        menu.addSeparator()
+        menu.addAction(tr("Expand All"), lambda: self.set_all_collapsed(False))
+        menu.addAction(tr("Collapse All"), lambda: self.set_all_collapsed(True))
+        menu.exec(self.browser.viewport().mapToGlobal(position))
+        menu.deleteLater()
 
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
+        # A search must also find what is folded away.
+        has_folds = bool(self._folding.collapsed) or "#nb-more-" in (self._last_cards_html or "")
+        if self._parsed is not None and has_folds and not self._folding.expand_all_outputs:
+            self.set_all_collapsed(False)
 
     def _on_search_closed(self) -> None:
         self.search_bar.hide()
@@ -394,15 +519,10 @@ class NotebookPanel(BaseViewerPanel):
         self.error_label.setText(message)
         self.error_banner.show()
 
-    def _cancel_active_parse(self) -> None:
-        if self._active_runnable is not None:
-            self._active_runnable.cancel()
-            self._active_runnable = None
-
     def load(self, filepath: str, *, async_load: Optional[bool] = None) -> None:
-        self._load_generation += 1
-        current_gen = self._load_generation
-        self._cancel_active_parse()
+        self._job.cancel()
+        self._filler.cancel()
+        self._folding = NotebookFolding()
 
         self.filepath = filepath
         self._is_loaded = True
@@ -446,48 +566,50 @@ class NotebookPanel(BaseViewerPanel):
         use_async = (
             async_load if async_load is not None else (st.st_size >= self.async_parse_threshold)
         )
+        self._is_large = use_async
         if use_async:
             self.stats_label.setText(tr("Loading notebook…"))
-            runnable = NotebookParseRunnable(current_gen, filepath)
-            self._active_runnable = runnable
-            self._pending_signals[current_gen] = runnable.signals
-            runnable.signals.finished.connect(self._on_async_parsed, Qt.ConnectionType.QueuedConnection)
-            runnable.signals.failed.connect(self._on_async_failed, Qt.ConnectionType.QueuedConnection)
-            QThreadPool.globalInstance().start(runnable)
+            dark = _notebook_is_dark()
+
+            def work(context: JobContext) -> tuple[ParsedNotebook, RenderedNotebook]:
+                parsed = parse_notebook_file(filepath)
+                if len(parsed.cells) > 2 * self.FIRST_CELLS:
+                    first = ParsedNotebook(parsed.kernel_name, parsed.language, parsed.cells[:self.FIRST_CELLS])
+                    context.publish((parsed, self._render(first, dark, context)))
+                return parsed, self._render(parsed, dark, context)
+
+            def show_first(result: tuple[ParsedNotebook, RenderedNotebook]) -> None:
+                self._rendered_dark = dark
+                self._show_rendered(result[1], dark)
+                self._adopt(result[0])
+
+            def show(result: tuple[ParsedNotebook, RenderedNotebook]) -> None:
+                show_first(result)
+                if _notebook_is_dark() != dark:  # the appearance changed meanwhile
+                    self._render_current_notebook()
+
+            self._job.start(work, on_partial=show_first, on_done=show, on_error=self._on_load_failed)
             return
 
         try:
-            parsed = parse_notebook_file(filepath)
-            self._apply_parsed_notebook(parsed)
+            self._adopt(parse_notebook_file(filepath))
+            self._render_current_notebook()
         except Exception as e:
-            _log.warning("Failed to render notebook %s: %s", filepath, e)
-            self._error_state = ("parse_error", str(e))
-            self._show_error(safe_tr("Could not parse notebook file: %s", str(e)))
+            self._on_load_failed(e)
 
-    def _on_async_parsed(self, generation: int, parsed: object) -> None:
-        self._pending_signals.pop(generation, None)
-        if generation != self._load_generation:
-            return
-        self._active_runnable = None
-        if isinstance(parsed, ParsedNotebook):
-            self._apply_parsed_notebook(parsed)
+    def _on_load_failed(self, error: Exception) -> None:
+        _log.warning("Failed to render notebook %s: %s", self.filepath, error)
+        self.stats_label.setText("")
+        self._error_state = ("parse_error", str(error))
+        self._show_error(safe_tr("Could not parse notebook file: %s", str(error)))
 
-    def _on_async_failed(self, generation: int, kind: str, detail: str) -> None:
-        self._pending_signals.pop(generation, None)
-        if generation != self._load_generation:
-            return
-        self._active_runnable = None
-        self._error_state = (kind, detail)
-        self._show_error(safe_tr("Could not parse notebook file: %s", detail))
-
-    def _apply_parsed_notebook(self, parsed: ParsedNotebook) -> None:
+    def _adopt(self, parsed: ParsedNotebook) -> None:
         self._parsed = parsed
         self.kernel_badge.setText(parsed.kernel_name)
         self._last_stats = (len(parsed.cells), parsed.code_count, parsed.markdown_count)
         self.stats_label.setText(
             safe_tr("%d cells (%d code, %d markdown)", *self._last_stats)
         )
-        self._render_current_notebook()
 
     def export_to_python(self, dest_path: str) -> bool:
         """Write the loaded notebook as a percent-formatted Python script to *dest_path*."""
@@ -517,7 +639,9 @@ class NotebookPanel(BaseViewerPanel):
     def _default_export_name(self, ext: str) -> str:
         if not self.filepath:
             return f"notebook{ext}"
-        stem, _ = os.path.splitext(self.filepath)
+        stem, own = os.path.splitext(self.filepath)
+        if own.lower() == ext:  # never suggest the script that is being viewed
+            stem += "-export"
         return f"{stem}{ext}"
 
     def _on_export_python(self) -> None:
@@ -567,9 +691,9 @@ class NotebookPanel(BaseViewerPanel):
         doc.setDefaultFont(font)
 
     def cleanup(self) -> None:
-        self._load_generation += 1
-        self._cancel_active_parse()
-        self._pending_signals.clear()
+        self._job.cancel()
+        self._filler.cancel()
+        self._folding = NotebookFolding()
         super().cleanup()
         self.search_bar.clear_search()
         self.search_bar.hide()

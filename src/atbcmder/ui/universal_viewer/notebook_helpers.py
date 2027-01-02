@@ -8,17 +8,21 @@ import html
 import json
 import logging
 import re
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 import urllib.parse
 
-from PySide6.QtCore import QByteArray, QObject, QRunnable, QSize, Signal
+from PySide6.QtCore import QByteArray, QSize
 from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 
 from atbcmder.core.theme_metrics import font_px
+from atbcmder.core.i18n import safe_tr
 from .html_sanitizer import safe_data_image_uri, sanitize_html
+from .latex_text import latex_to_html
+from .markdown_blocks import callout_css, caption_diagrams, render_callouts
 from .markdown_engine import can_use_fast_engine, convert_markdown, convert_with_fallback
 from .markdown_renderer import preprocess_gfm
+from .notebook_folding import NotebookFolding
 
 _log = logging.getLogger(__name__)
 
@@ -28,6 +32,20 @@ _TAG_STRIP_RE = re.compile(r"<[^>]+>")
 _ATTACHMENT_IMG_RE = re.compile(
     r"""(<img\b[^>]*?\bsrc\s*=\s*)(["'])attachment:([^"']+)\2""",
     re.IGNORECASE,
+)
+
+_MATH_DELIMITERS_RE = re.compile(r"^\s*(?:\$\$?|\\\[|\\\()\s*|\s*(?:\$\$?|\\\]|\\\))\s*$")
+#: Output types and script contents that only work with a running JavaScript library.
+_INTERACTIVE_MIMES = (
+    ("application/vnd.plotly", "Plotly"),
+    ("application/vnd.jupyter.widget", "ipywidgets"),
+    ("application/vnd.bokehjs", "Bokeh"),
+    ("application/vnd.holoviews", "HoloViews"),
+    ("application/vnd.vega", "Vega"),
+    ("application/javascript", "JavaScript"),
+)
+_INTERACTIVE_SCRIPTS = (
+    ("plotly", "Plotly"), ("bokeh", "Bokeh"), ("vega", "Vega"), ("leaflet", "Leaflet"), ("widget", "ipywidgets"),
 )
 
 # Light- and dark-mode ANSI 16-color palettes tuned for crisp contrast.
@@ -78,11 +96,13 @@ class NotebookCellData:
     execution_count: Optional[int] = None
     outputs: list[dict[str, Any]] = field(default_factory=list)
     attachments: dict[str, dict[str, Any]] = field(default_factory=dict)
+    #: Name given in a ``# %% Title`` marker.
+    title: str = ""
 
 
 @dataclass
 class ParsedNotebook:
-    """Structured result of parsing an .ipynb JSON document."""
+    """Structured result of parsing a notebook or a script with ``# %%`` cells."""
 
     kernel_name: str
     language: str
@@ -95,10 +115,15 @@ class ParsedNotebook:
 class RenderedNotebook:
     """Sanitized HTML body plus outline entries and binary resources to register on QTextDocument."""
 
-    cards_html: str
+    #: One card for each cell, in order; empty when nothing of the cell is shown.
+    cards: list[str] = field(default_factory=list)
     outline: list[NotebookOutlineEntry] = field(default_factory=list)
     svg_resources: list[tuple[str, bytes]] = field(default_factory=list)
     image_resources: list[tuple[str, bytes]] = field(default_factory=list)
+
+    @property
+    def cards_html(self) -> str:
+        return "".join(self.cards)
 
 
 def clean_source(source: Any) -> str:
@@ -271,8 +296,12 @@ def get_pygments_css(dark: bool) -> str:
         )
 
 
-def build_notebook_css(dark: bool) -> str:
-    """Build light- or dark-mode HTML stylesheet including full Pygments token classes."""
+def build_notebook_css(dark: bool, *, cards: bool = True) -> str:
+    """Style sheet of a notebook page.
+
+    *cards* gives the cells a background of their own, for web browsers.  Qt would
+    paint it behind each line instead of behind the whole cell.
+    """
     if dark:
         body_text = "#e6edf3"
         body_bg = "#18181b"
@@ -325,7 +354,7 @@ body {{
     margin: 0;
 }}
 .cell-container {{
-    background: {card_bg};
+    {f'background: {card_bg};' if cards else ''}
     color: {body_text};
     border: 1px solid {border};
     border-radius: 8px;
@@ -444,6 +473,20 @@ blockquote {{
     padding-left: 12px;
     margin: 8px 0;
 }}
+.fold {{
+    color: {prompt_in};
+    text-decoration: none;
+}}
+.fold-more, .output-notice {{
+    color: {quote_text};
+    font-size: {font_px('footnote')}px;
+    margin: 4px 0;
+}}
+.math, .math-block {{
+    font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+    font-size: 1.1em;
+}}
+{callout_css(dark)}
 /* Full Pygments HtmlFormatter syntax styles */
 {pygments_css}
 </style>
@@ -451,7 +494,7 @@ blockquote {{
 
 
 def highlight_code(code_str: str, lang: str = "python") -> str:
-    """Highlight code string using Pygments and sanitize output markup."""
+    """Highlight code string using Pygments; the result is safe HTML."""
     if not code_str:
         return ""
     try:
@@ -461,8 +504,8 @@ def highlight_code(code_str: str, lang: str = "python") -> str:
 
         lexer = get_lexer_by_name(lang, stripall=False)
         formatter = HtmlFormatter(nowrap=True)
-        highlighted = pygments.highlight(code_str, lexer, formatter)
-        return sanitize_html(highlighted)
+        # Pygments escapes the code and adds only spans, so no sanitizing is needed.
+        return pygments.highlight(code_str, lexer, formatter)
     except Exception:  # Unknown language or missing pygments: plain escaped text.
         return html.escape(code_str)
 
@@ -545,7 +588,13 @@ def parse_notebook_dict(nb: Any) -> ParsedNotebook:
 
 
 def parse_notebook_file(filepath: str) -> ParsedNotebook:
-    """Read and parse an .ipynb file from disk."""
+    """Read and parse an .ipynb file, or a Python script with ``# %%`` cells."""
+    if filepath.lower().endswith(".py"):
+        from .notebook_script import parse_cell_script
+        from atbcmder.utils.encoding_utils import detect_text_encoding
+        with open(filepath, "rb") as stream:
+            raw = stream.read()
+        return parse_cell_script(raw.decode(detect_text_encoding(raw)[0], errors="replace"))
     with open(filepath, "r", encoding="utf-8", errors="replace") as fh:
         nb = json.load(fh)
     return parse_notebook_dict(nb)
@@ -596,22 +645,28 @@ def _resolve_attachment_bundle(
     return None
 
 
+def _markdown_to_html(source: str) -> str:
+    """Unsanitized HTML of Markdown text from a cell or an output."""
+    try:
+        if can_use_fast_engine(source):
+            body = convert_markdown(source).html
+        else:
+            body = convert_with_fallback(source, preprocess_gfm).html
+        return caption_diagrams(render_callouts(body))
+    except Exception as exc:  # a broken cell must not hide the rest of the notebook
+        _log.debug("Markdown in a notebook failed to render: %s", exc)
+        return f"<p>{html.escape(source).replace(chr(10), '<br/>')}</p>"
+
+
 def _render_markdown_cell(
     cell: NotebookCellData,
     outline: list[NotebookOutlineEntry],
     svg_resources: list[tuple[str, bytes]],
     image_resources: list[tuple[str, bytes]],
-    heading_counter: list[int],
 ) -> str:
     """Render a markdown cell, resolving cell attachments and indexing heading anchors."""
-    try:
-        if can_use_fast_engine(cell.source):
-            raw_html = convert_markdown(cell.source).html
-        else:
-            raw_html = convert_with_fallback(cell.source, preprocess_gfm).html
-    except Exception as exc:  # a broken cell must not hide the rest of the notebook
-        _log.debug("Markdown cell %d failed to render: %s", cell.index, exc)
-        raw_html = f"<p>{html.escape(cell.source).replace(chr(10), '<br/>')}</p>"
+    raw_html = _markdown_to_html(cell.source)
+    headings = 0
 
     if cell.attachments and "attachment:" in raw_html:
         def _replace_att(match: re.Match[str]) -> str:
@@ -627,8 +682,9 @@ def _render_markdown_cell(
 
     def _inject_heading_anchor(match: re.Match[str]) -> str:
         open_tag, level_str, inner, close_tag = match.group(1), match.group(2), match.group(3), match.group(4)
-        heading_counter[0] += 1
-        anchor = f"nb-h-{heading_counter[0]}"
+        nonlocal headings
+        headings += 1
+        anchor = f"nb-h-{cell.index}-{headings}"
         title = html.unescape(_TAG_STRIP_RE.sub("", inner)).strip()
         if title:
             outline.append(
@@ -645,8 +701,16 @@ def _render_markdown_cell(
     return _HEADING_TAG_RE.sub(_inject_heading_anchor, clean_html)
 
 
+def _first_line(source: str) -> str:
+    """First non-empty line of a Markdown cell, without its heading marks."""
+    line = next((text.strip().lstrip("#").strip() for text in source.splitlines() if text.strip()), "")
+    return line if len(line) <= 80 else line[:79] + "…"
+
+
 def _code_outline_summary(cell: NotebookCellData) -> str:
     """Build a compact outline title for a code cell."""
+    if cell.title:
+        return cell.title[:60]
     count_tag = f"[{cell.execution_count}]" if cell.execution_count is not None else "[ ]"
     first_line = ""
     for line in cell.source.splitlines():
@@ -661,22 +725,37 @@ def _code_outline_summary(cell: NotebookCellData) -> str:
     return f"In {count_tag}: {first_line}"
 
 
+def _interactive_kind(data: dict[str, Any]) -> str:
+    """Name of the JavaScript library an output needs, or an empty string."""
+    for mime in data:
+        for marker, name in _INTERACTIVE_MIMES:
+            if mime.startswith(marker):
+                return name
+    page = clean_source(data.get("text/html", ""))
+    if "<script" in page.lower():
+        lowered = page.lower()
+        return next((name for marker, name in _INTERACTIVE_SCRIPTS if marker in lowered), "JavaScript")
+    return ""
+
+
 def _render_output_item(
     out: dict[str, Any],
     *,
     dark: bool,
     svg_resources: list[tuple[str, bytes]],
     invalid_image_label: str,
+    folding: NotebookFolding,
+    place: tuple[int, int],
 ) -> str:
-    """Render a single Jupyter cell output item safely."""
+    """Render a single Jupyter cell output item safely; *place* is its cell and position."""
     out_type = out.get("output_type", "")
 
     if out_type == "stream":
         stream_name = str(out.get("name", "stdout")).lower()
-        text = clean_source(out.get("text", ""))
+        text, more = folding.cut(clean_source(out.get("text", "")), *place)
         colored = ansi_to_html(text, dark=dark)
         css_class = "output-stderr" if stream_name == "stderr" else "output-stream"
-        return f'<div class="{css_class}"><pre>{colored}</pre></div>'
+        return f'<div class="{css_class}"><pre>{colored}</pre></div>{more}'
 
     if out_type in ("execute_result", "display_data"):
         data = out.get("data", {})
@@ -699,13 +778,25 @@ def _render_output_item(
                 if uri is None:
                     return f'<div class="output-stream"><pre>{html.escape(invalid_image_label)}</pre></div>'
                 return f'<p><img class="output-img" src="{html.escape(uri, quote=True)}" /></p>'
+        notice = ""
+        interactive = _interactive_kind(data)
+        if interactive:
+            message = safe_tr("This interactive output (%s) is only available in Jupyter.", interactive)
+            notice = f'<p class="output-notice">{html.escape(message)}</p>'
         if "text/html" in data:
             html_snippet = sanitize_html(clean_source(data["text/html"]))
-            return f'<div class="output-html">{html_snippet}</div>'
+            if not interactive or _TAG_STRIP_RE.sub("", html_snippet).strip():
+                return f'{notice}<div class="output-html">{html_snippet}</div>'
+        if "text/latex" in data:
+            formula = _MATH_DELIMITERS_RE.sub("", clean_source(data["text/latex"]))
+            return f'{notice}<p class="math-block">{latex_to_html(formula)}</p>'
+        if "text/markdown" in data:
+            return f'{notice}<div class="output-html">{sanitize_html(_markdown_to_html(clean_source(data["text/markdown"])))}</div>'
         if "text/plain" in data:
-            plain_text = clean_source(data["text/plain"])
+            plain_text, more = folding.cut(clean_source(data["text/plain"]), *place)
             colored = ansi_to_html(plain_text, dark=dark)
-            return f'<div class="output-stream"><pre>{colored}</pre></div>'
+            return f'{notice}<div class="output-stream"><pre>{colored}</pre></div>{more}'
+        return notice
 
     if out_type == "error":
         traceback = out.get("traceback", [])
@@ -725,23 +816,35 @@ def render_notebook(
     show_code: bool = True,
     show_outputs: bool = True,
     invalid_image_label: str = "[Invalid image data]",
+    folding: Optional[NotebookFolding] = None,
+    check: Callable[[], None] = lambda: None,
 ) -> RenderedNotebook:
-    """Render all cells of *parsed* into sanitized HTML cards, outline entries, and image resources."""
+    """Render all cells of *parsed* into sanitized HTML cards, outline entries, and image resources.
+
+    With *folding* the cards carry links that fold cells and long outputs; without
+    it everything is shown, as an exported document needs.
+    """
+    links = folding is not None
+    folds = folding if folding is not None else NotebookFolding(expand_all_outputs=True)
     cards_html: list[str] = []
     outline: list[NotebookOutlineEntry] = []
     svg_resources: list[tuple[str, bytes]] = []
     image_resources: list[tuple[str, bytes]] = []
-    heading_counter = [0]
 
     for cell in parsed.cells:
+        check()
         anchor = f"nb-cell-{cell.index}"
         anchor_tag = f'<a name="{anchor}"></a>'
 
         if cell.cell_type == "markdown":
-            md_html = _render_markdown_cell(
-                cell, outline, svg_resources, image_resources, heading_counter
-            )
-            cards_html.append(f'<div class="cell-container">{anchor_tag}{md_html}</div>')
+            md_html = _render_markdown_cell(cell, outline, svg_resources, image_resources)
+            toggle = ""
+            if cell.index in folds.collapsed:
+                md_html = ""
+                toggle = f"<p>{folds.heading(cell.index, _first_line(cell.source))}</p>"
+            elif links and "\n" in cell.source.strip():
+                toggle = f'<p class="fold-more">{folds.heading(cell.index, "")}</p>'
+            cards_html.append(f'<div class="cell-container">{anchor_tag}{toggle}{md_html}</div>')
         elif cell.cell_type == "code":
             outline.append(
                 NotebookOutlineEntry(
@@ -753,32 +856,42 @@ def render_notebook(
                 )
             )
             count_tag = f"[{cell.execution_count}]" if cell.execution_count is not None else "[ ]"
+            if cell.index in folds.collapsed:
+                label = folds.heading(cell.index, _code_outline_summary(cell))
+                cards_html.append(
+                    f'<div class="cell-container">{anchor_tag}<div class="prompt-in">{label}</div></div>')
+                continue
             parts: list[str] = [anchor_tag]
             if show_code:
                 highlighted = highlight_code(cell.source, parsed.language)
-                parts.append(f'<div class="prompt-in">In {count_tag}:</div>')
+                prompt = f"In {count_tag}:" + (f" {cell.title}" if cell.title else "")
+                shown = folds.heading(cell.index, prompt) if links else html.escape(prompt)
+                parts.append(f'<div class="prompt-in">{shown}</div>')
                 parts.append(f'<div class="code-block highlight"><pre><code>{highlighted}</code></pre></div>')
             if show_outputs and cell.outputs:
                 parts.append(f'<div class="prompt-out">Out {count_tag}:</div>')
-                for out in cell.outputs:
+                for position, out in enumerate(cell.outputs):
                     rendered_out = _render_output_item(
                         out,
                         dark=dark,
                         svg_resources=svg_resources,
                         invalid_image_label=invalid_image_label,
+                        folding=folds,
+                        place=(cell.index, position),
                     )
                     if rendered_out:
                         parts.append(rendered_out)
-            if len(parts) > 1:
-                cards_html.append(f'<div class="cell-container">{"".join(parts)}</div>')
+            cards_html.append(f'<div class="cell-container">{"".join(parts)}</div>' if len(parts) > 1 else "")
         elif cell.cell_type == "raw":
             cards_html.append(
                 f'<div class="cell-container">{anchor_tag}'
                 f'<div class="output-raw"><pre><code>{html.escape(cell.source)}</code></pre></div></div>'
             )
+        else:
+            cards_html.append("")
 
     return RenderedNotebook(
-        cards_html="".join(cards_html),
+        cards=cards_html,
         outline=outline,
         svg_resources=svg_resources,
         image_resources=image_resources,
@@ -830,7 +943,7 @@ def export_notebook_to_python(parsed: ParsedNotebook) -> str:
                 chunks.append(f"# {line}" if line else "#")
             chunks.append("")
         elif cell.cell_type == "code":
-            chunks.append("# %%")
+            chunks.append(f"# %% {cell.title}".rstrip())
             chunks.append(cell.source.rstrip("\n"))
             chunks.append("")
         elif cell.cell_type == "raw":
@@ -883,36 +996,3 @@ def export_notebook_to_html(
         f'<html><head><meta charset="utf-8" /><title>{html.escape(title)}</title>{css}</head>'
         f"<body>{body}</body></html>\n"
     )
-
-
-class NotebookParseSignals(QObject):
-    """Signals emitted by :class:`NotebookParseRunnable`."""
-
-    finished = Signal(int, object)  # (generation, ParsedNotebook)
-    failed = Signal(int, str, str)  # (generation, error_kind, detail)
-
-
-class NotebookParseRunnable(QRunnable):
-    """Background runnable that parses a Jupyter notebook off the GUI thread."""
-
-    def __init__(self, generation: int, filepath: str) -> None:
-        super().__init__()
-        self.setAutoDelete(True)
-        self._generation = generation
-        self._filepath = filepath
-        self._cancelled = False
-        self.signals = NotebookParseSignals()
-
-    def cancel(self) -> None:
-        self._cancelled = True
-
-    def run(self) -> None:
-        if self._cancelled:
-            return
-        try:
-            parsed = parse_notebook_file(self._filepath)
-            if not self._cancelled:
-                self.signals.finished.emit(self._generation, parsed)
-        except Exception as exc:
-            if not self._cancelled:
-                self.signals.failed.emit(self._generation, "parse_error", str(exc))

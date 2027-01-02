@@ -333,7 +333,7 @@ def estimate_row_counts(conn: sqlite3.Connection, names: Sequence[str]) -> dict[
     counts: dict[str, int] = {}
     try:
         for table, stat in conn.execute("SELECT tbl, stat FROM sqlite_stat1"):
-            if table in wanted and (first := str(stat or "").split(" ", 1)[0]).isdigit():
+            if table in wanted and (first := str(stat or "").split(" ", 1)[0]).isdecimal():
                 counts[table] = max(counts.get(table, 0), int(first))
     except sqlite3.Error:  # never analyzed
         pass

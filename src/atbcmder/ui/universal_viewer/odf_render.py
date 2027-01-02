@@ -34,7 +34,7 @@ def _never() -> None:
 
 def _repeat(node: Element, attribute: str, limit: int) -> int:
     value = node.get(TABLE + attribute, "1")
-    return max(1, min(limit, int(value))) if value.isdigit() else 1
+    return max(1, min(limit, int(value))) if value.isdecimal() else 1
 
 
 def table_rows(table: Element) -> Iterator[tuple[Element, bool]]:
@@ -107,7 +107,7 @@ class OdfRenderer:
         name = node.get(TEXT + "style-name")
         if node.tag == TEXT + "h":
             level = node.get(TEXT + "outline-level", "1")
-            tag = f"h{min(6, max(1, int(level)))}" if level.isdigit() else "h1"
+            tag = f"h{min(6, max(1, int(level)))}" if level.isdecimal() else "h1"
             css = self.styles.css("paragraph", name, "font-size", "margin-left", "text-indent")
         elif name in ("Title", "Subtitle"):
             tag = "h1" if name == "Title" else "h3"
@@ -228,7 +228,7 @@ class OdfRenderer:
             return f"<span{_style(css)}>{inner}</span>" if css and inner else inner
         if tag == TEXT + "s":
             count = node.get(TEXT + "c", "1")
-            return "&nbsp;" * (min(200, int(count)) if count.isdigit() else 1)
+            return "&nbsp;" * (min(200, int(count)) if count.isdecimal() else 1)
         if tag == TEXT + "tab":
             return "&nbsp;" * 4
         if tag == TEXT + "line-break":

@@ -96,7 +96,10 @@ class StructuredPanel(BaseViewerPanel):
         raise NotImplementedError
 
     def read_file(self, ctx: JobContext, filepath: str) -> Any:
-        """Parse *filepath* on a worker thread; raise :class:`ViewerFileError` if it is unusable."""
+        """Parse *filepath* on a worker thread; raise :class:`ViewerFileError` if it is unusable.
+
+        ``ctx.publish`` shows an incomplete result of the same type while the rest is read.
+        """
         raise NotImplementedError
 
     def show_result(self, result: Any) -> None:
@@ -140,7 +143,13 @@ class StructuredPanel(BaseViewerPanel):
         if info.st_size == 0 and not self.ACCEPTS_EMPTY:
             self._on_error(ViewerFileError(tr("File is empty or missing.")))
             return
-        self._job.start(lambda ctx: self.read_file(ctx, filepath), on_done=self._on_done, on_error=self._on_error)
+        self._job.start(lambda ctx: self.read_file(ctx, filepath), on_done=self._on_done,
+                        on_error=self._on_error, on_partial=self._on_partial)
+
+    def _on_partial(self, partial: Any) -> None:
+        self._result = partial
+        self.show_result(partial)
+        self.pages.setCurrentWidget(self.content)
 
     def _on_done(self, result: Any) -> None:
         self._result = result

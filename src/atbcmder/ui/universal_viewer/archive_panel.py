@@ -59,8 +59,10 @@ from .archive_tree_helper import (
     extract_archive_members,
     extract_member_for_preview,
 )
+from .fact_card import CardArea, Fact
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .panel_job import JobCancelled, JobContext, PanelJobSlot
+from .viewer_palette import viewer_palette
 
 _log = logging.getLogger(__name__)
 
@@ -196,6 +198,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._encrypted_names: set[str] = set()
         self._all_items: list[QTreeWidgetItem] = []
         self._truncated: bool = False
+        self._package: dict[str, str] = {}
         self._tree_mode: bool = False
         self._archive_file_size: int = 0
         self._archive_ext: str = ""
@@ -269,6 +272,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self.summary_stats_label.setStyleSheet(
                 f"color: {stats_fg}; font-size: {font_px('body')}px; font-weight: 500; background: transparent;"
             )
+            self.package_card.apply_palette(viewer_palette())
             self.action_status_label.setStyleSheet(
                 f"color: {stats_fg}; font-size: {font_px('footnote')}px; background: transparent;"
             )
@@ -388,6 +392,11 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         card_vbox.addLayout(actions_layout)
 
         layout.addWidget(self.summary_card)
+
+        self.package_card = CardArea(1, self)
+        self.package_card.setFixedHeight(150)
+        self.package_card.hide()
+        layout.addWidget(self.package_card)
 
         # 3. File List / Hierarchical Tree Widget
         self.tree = QTreeWidget(self)
@@ -848,9 +857,10 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         action_extract_all.triggered.connect(self.extract_all_dialog)
         menu.addAction(action_extract_all)
 
-        action_browse = QAction(tr("Browse in Panel (vfs://)"), menu)
-        action_browse.triggered.connect(self.request_browse_in_panel)
-        menu.addAction(action_browse)
+        if self._can_browse():
+            action_browse = QAction(tr("Browse in Panel (vfs://)"), menu)
+            action_browse.triggered.connect(self.request_browse_in_panel)
+            menu.addAction(action_browse)
 
         menu.exec(self.tree.viewport().mapToGlobal(pos))
 
@@ -888,6 +898,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._all_items.clear()
         self._summary_stats = None
         self._truncated = False
+        self._show_package({})
+        self.btn_browse_vfs.setVisible(self._can_browse())
         self.summary_stats_label.setText("")
         self.format_badge.setText("")
 
@@ -1004,6 +1016,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._entries = list(listing.entries)
         self._encrypted_names = set(listing.encrypted_names)
         self._truncated = listing.truncated
+        self._show_package(listing.package)
         self._archive_file_size = size
         self._archive_ext = ext
         if streamed and self._all_items:
@@ -1015,6 +1028,28 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self._apply_filter()
         if listing.truncated:
             self._show_error(safe_tr("Showing the first %d entries only.", self.MAX_ENTRIES))
+
+    def _can_browse(self) -> bool:
+        """File panels cannot open packages as folders."""
+        return not self.filepath.lower().endswith(".deb")
+
+    def _show_package(self, package: dict[str, str]) -> None:
+        """Show what a package says about itself above its files."""
+        self._package = package
+        self.package_card.setVisible(bool(package))
+        if not package:
+            self.package_card.clear_cards()
+            return
+        size = package.get("Installed-Size", "")
+        size = _format_size(int(size) * 1024) if size.isdigit() else size
+        self.package_card.set_card(0, package.get("Package", ""), [
+            Fact(tr("Version"), package.get("Version", "")),
+            Fact(tr("Architecture"), package.get("Architecture", "")),
+            Fact(tr("Maintainer"), package.get("Maintainer", "")),
+            Fact(tr("Installed size"), size),
+            Fact(tr("Requires"), package.get("Depends", "")),
+            Fact(tr("Description"), package.get("Description", "")),
+        ])
 
     def _rebuild_tree_view(self) -> None:
         self.tree.clear()
@@ -1213,4 +1248,5 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         if self._tree_mode and self._entries:
             self._rebuild_tree_view()
             self._apply_filter()
+        self._show_package(self._package)
         self._update_summary_stats()

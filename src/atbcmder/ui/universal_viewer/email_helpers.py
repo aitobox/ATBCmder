@@ -17,6 +17,7 @@ from PySide6.QtCore import QObject, QPoint, QRect, QRunnable, QSize, Qt, Signal
 from PySide6.QtWidgets import QLayout, QLayoutItem, QSizePolicy, QStyle, QWidget
 
 from .html_sanitizer import sanitize_html
+from .mail_source import MessageSpan, read_message
 
 _log = logging.getLogger(__name__)
 
@@ -265,17 +266,21 @@ def parse_email_bytes(raw: bytes, *, max_raw_source_chars: int = MAX_RAW_SOURCE_
     return parsed
 
 
-def parse_email_file(filepath: str) -> ParsedEmail:
-    """Read and parse an .eml file lazily (attachment payloads stay undecoded)."""
-    with open(filepath, "rb") as fh:
-        raw = fh.read()
-    return parse_email_bytes(raw)
+def parse_email_file(filepath: str, span: Optional[MessageSpan] = None) -> ParsedEmail:
+    """Read and parse a message file, or the message at *span* of a mailbox, lazily.
+
+    Attachment payloads stay undecoded.
+    """
+    return parse_email_bytes(read_message(filepath, span))
 
 
-def extract_attachment_bytes(filepath: str, part_index: int) -> bytes:
+def _read_mime(filepath: str, span: Optional[MessageSpan]) -> email.message.Message:
+    return email.message_from_bytes(read_message(filepath, span), policy=email.policy.default)
+
+
+def extract_attachment_bytes(filepath: str, part_index: int, span: Optional[MessageSpan] = None) -> bytes:
     """Decode and return raw bytes for a single attachment part on demand."""
-    with open(filepath, "rb") as fh:
-        msg = email.message_from_binary_file(fh, policy=email.policy.default)
+    msg = _read_mime(filepath, span)
     for idx, part in enumerate(msg.walk()):
         if idx == part_index:
             return _extract_part_bytes(part)
@@ -300,9 +305,11 @@ def resolve_unique_path(dest_dir: str, filename: str) -> str:
         counter += 1
 
 
-def extract_attachment_to_temp(filepath: str, att: AttachmentInfo) -> tuple[str, str]:
+def extract_attachment_to_temp(
+    filepath: str, att: AttachmentInfo, span: Optional[MessageSpan] = None
+) -> tuple[str, str]:
     """Extract a single attachment to a fresh temp directory with filename sanitization."""
-    data = extract_attachment_bytes(filepath, att.part_index)
+    data = extract_attachment_bytes(filepath, att.part_index, span)
     temp_dir = tempfile.mkdtemp(prefix="atbcmder_eml_")
     try:
         dest_path = resolve_unique_path(temp_dir, att.filename)
@@ -318,6 +325,7 @@ def extract_all_attachments(
     filepath: str,
     attachments: list[AttachmentInfo],
     dest_dir: str,
+    span: Optional[MessageSpan] = None,
 ) -> list[str]:
     """Decode and extract all listed attachments into *dest_dir* with traversal & collision safety."""
     if not attachments:
@@ -325,8 +333,7 @@ def extract_all_attachments(
     target_indices = {att.part_index: att for att in attachments}
     written: list[str] = []
 
-    with open(filepath, "rb") as fh:
-        msg = email.message_from_binary_file(fh, policy=email.policy.default)
+    msg = _read_mime(filepath, span)
     for idx, part in enumerate(msg.walk()):
         att = target_indices.get(idx)
         if att is None:
@@ -347,13 +354,14 @@ class EmailParseSignals(QObject):
 
 
 class EmailParseRunnable(QRunnable):
-    """Background runnable that parses an .eml file off the GUI thread."""
+    """Background runnable that parses a message off the GUI thread."""
 
-    def __init__(self, generation: int, filepath: str) -> None:
+    def __init__(self, generation: int, filepath: str, span: Optional[MessageSpan] = None) -> None:
         super().__init__()
         self.setAutoDelete(True)
         self._generation = generation
         self._filepath = filepath
+        self._span = span
         self._cancelled = False
         self.signals = EmailParseSignals()
 
@@ -364,7 +372,7 @@ class EmailParseRunnable(QRunnable):
         if self._cancelled:
             return
         try:
-            parsed = parse_email_file(self._filepath)
+            parsed = parse_email_file(self._filepath, self._span)
             if not self._cancelled:
                 self.signals.finished.emit(self._generation, parsed)
         except Exception as exc:

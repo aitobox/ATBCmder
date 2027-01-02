@@ -49,6 +49,7 @@ from .email_helpers import (
     sanitize_attachment_filename as _sanitize_attachment_filename,
 )
 from .link_policy import LinkPolicy
+from .mail_source import MessageSpan
 from .search_bar import ViewerSearchBar
 from .viewer_palette import viewer_palette
 from ..in_window_feedback import notify_in_window
@@ -136,7 +137,7 @@ class EmailPanel(BaseViewerPanel):
 
     MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.EMAIL]
     ASYNC_PARSE_THRESHOLD: int = 64 * 1024
-    SUPPORTED_EXTENSIONS = frozenset({".eml"})
+    SUPPORTED_EXTENSIONS = frozenset({".eml", ".emlx", ".msg"})
 
     CAPABILITIES = (
         ViewerCapabilities.SEARCH
@@ -155,6 +156,7 @@ class EmailPanel(BaseViewerPanel):
         self.filepath: str = ""
         self.async_parse_threshold: int = self.ASYNC_PARSE_THRESHOLD
         self._load_generation: int = 0
+        self._span: Optional[MessageSpan] = None
         self._active_runnable: Optional[EmailParseRunnable] = None
         self._pending_signals: dict[int, EmailParseSignals] = {}
 
@@ -673,13 +675,17 @@ class EmailPanel(BaseViewerPanel):
             self._active_runnable.cancel()
             self._active_runnable = None
 
-    def load(self, filepath: str, *, async_load: Optional[bool] = None) -> None:
+    def load(
+        self, filepath: str, *, async_load: Optional[bool] = None, span: Optional[MessageSpan] = None
+    ) -> None:
+        """Show the message in *filepath*, or the one at *span* of a mailbox."""
         self._load_generation += 1
         current_gen = self._load_generation
         self._cancel_active_parse()
         self._cleanup_preview_resources()
 
         self.filepath = filepath
+        self._span = span
         self._is_loaded = True
         self._error_state = None
         self._body_fragment = None
@@ -717,18 +723,20 @@ class EmailPanel(BaseViewerPanel):
             self._show_error(tr("Email file is empty or missing."))
             return
 
-        if st.st_size > self.MAX_RENDER_SIZE:
-            size_detail = f"{_format_size(st.st_size)} > {_format_size(self.MAX_RENDER_SIZE)}"
+        size = span.length if span is not None else st.st_size
+        if size > self.MAX_RENDER_SIZE:
+            size_detail = f"{_format_size(size)} > {_format_size(self.MAX_RENDER_SIZE)}"
             self._error_state = ("too_large", size_detail)
             self._show_error(safe_tr("Email file is too large to render (%s).", size_detail))
             return
 
         use_async = (
-            async_load if async_load is not None else (st.st_size >= self.async_parse_threshold)
+            async_load if async_load is not None
+            else size >= self.async_parse_threshold or filepath.lower().endswith(".msg")
         )
         if use_async:
             self.subject_label.setText(tr("Loading email…"))
-            runnable = EmailParseRunnable(current_gen, filepath)
+            runnable = EmailParseRunnable(current_gen, filepath, span)
             self._active_runnable = runnable
             self._pending_signals[current_gen] = runnable.signals
             runnable.signals.finished.connect(self._on_async_parsed, Qt.ConnectionType.QueuedConnection)
@@ -737,7 +745,7 @@ class EmailPanel(BaseViewerPanel):
             return
 
         try:
-            parsed = parse_email_file(filepath)
+            parsed = parse_email_file(filepath, span)
             self._apply_parsed_email(parsed)
         except Exception as e:
             _log.warning("Failed to parse email %s: %s", filepath, e)
@@ -806,7 +814,7 @@ class EmailPanel(BaseViewerPanel):
         if not dest:
             return
         try:
-            data = extract_attachment_bytes(self.filepath, att.part_index)
+            data = extract_attachment_bytes(self.filepath, att.part_index, self._span)
             with open(dest, "wb") as out:
                 out.write(data)
             notify_in_window(self, tr("Attachment saved successfully."))
@@ -820,7 +828,7 @@ class EmailPanel(BaseViewerPanel):
         if not dest_dir:
             return []
         try:
-            written = extract_all_attachments(self.filepath, self._attachments, dest_dir)
+            written = extract_all_attachments(self.filepath, self._attachments, dest_dir, self._span)
             notify_in_window(self, safe_tr("Saved %d attachment(s) successfully.", len(written)))
             return written
         except Exception as e:
@@ -840,7 +848,7 @@ class EmailPanel(BaseViewerPanel):
         self._select_attachment(idx)
         att = self._attachments[idx]
         try:
-            temp_dir, extracted_path = extract_attachment_to_temp(self.filepath, att)
+            temp_dir, extracted_path = extract_attachment_to_temp(self.filepath, att, self._span)
         except Exception as exc:
             _log.warning("Failed to preview attachment %s: %s", att.filename, exc)
             self._show_error(safe_tr("Could not preview attachment: %s", str(exc)))

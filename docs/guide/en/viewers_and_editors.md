@@ -106,7 +106,9 @@ The Quick View Container dynamically detects file extensions, MIME signatures, a
 | **AI Model Weights** | `.safetensors`, `.gguf` | `ModelHeaderPanel` with parameters, tensors and metadata. |
 | **Python Bytecode & Pickles** | `.pyc`, `.pkl`, `.pickle` | `BytecodePanel` with a static instruction listing. |
 | **Maps & GPS Tracks** | `.geojson`, `.gpx`, `.kml` | `GeoPanel` with an offline drawing, distance and elevation. |
-| **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.7z` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
+| **Archives** | `.zip`, `.tar`, `.gz`, `.bz2`, `.xz`, `.7z`, `.rar`, `.deb` | `ArchiveInspectorPanel` displaying uncompressed member hierarchies. |
+| **Comic Books** | `.cbz`, `.cbr`, `.cb7`, `.cbt` | `ComicPanel` with one or two pages and keyboard paging. |
+| **Email & Mailboxes** | `.eml`, `.emlx`, `.msg`, `.mbox` | `EmailPanel`, and `MailboxPanel` with a message list. |
 
 ### 2.5 Metadata Property Fallback (`QuickViewPropertiesWidget`)
 
@@ -357,12 +359,24 @@ While pressing `Enter` opens archives directly in the file panel via Archive VFS
 - Inspect internal directory hierarchies, member counts, uncompressed byte sizes, compressed byte sizes, and compression ratios in a fast, read-only tree view.
 
 #### 3.4.2 Email Archive Viewer (`EmailPanel`)
-For saved email communications and message archives (`.eml`, `.msg`):
+For saved email communications and message archives (`.eml`, Apple Mail `.emlx`, Outlook `.msg`):
 
 - **RFC 2047 MIME Header Decoding**: Accurately decodes international sender names, dates, CC recipients, and email subjects.
 - **Visual Header Card**: Formats email headers into a clean metadata card.
 - **Rich Body Toggle**: Switch between formatted HTML email bodies and raw plain text.
 - **Attachment Extraction**: Lists all embedded attachments with file sizes and provides a **"Save Attachment As..."** button to extract files directly to disk.
+
+#### 3.4.3 Mailboxes (`MailboxPanel`)
+
+- Lists sender, subject and date of every message in an `.mbox` file; the list can be sorted and filtered. Only the selected message is read, so large mailboxes stay light on memory.
+
+#### 3.4.4 Debian Packages
+
+- `.deb` files open in the archive inspector with the files they install. A card above shows version, architecture, maintainer, requirements and description.
+
+#### 3.4.5 Comic Books (`ComicPanel`)
+
+- `Left` and `Right` turn the page, `Space` and `Page Down` scroll first, `Home` and `End` jump to the ends. **Fit Width** and **Dual View** change the layout. Pages are read from the archive one at a time, and right-to-left books are recognised from `ComicInfo.xml`.
 
 ### 3.5 Domain 5: Security, Network & Development Files
 

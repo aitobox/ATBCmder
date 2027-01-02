@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import bz2
 import gzip
+import logging
 import lzma
 import os
 import re
@@ -11,6 +12,7 @@ import stat
 import tarfile
 import zipfile
 import zlib
+from contextlib import AbstractContextManager
 from dataclasses import dataclass, field
 from typing import AbstractSet, BinaryIO, Callable, Optional, Sequence
 
@@ -18,6 +20,7 @@ from atbcmder.core.archive_drivers import (
     ArchivePasswordRequired,
     ArchiveWrongPassword,
     RarDriver,
+    _link_target_inside,
     decode_tar_filename,
     decode_zip_filename,
 )
@@ -29,6 +32,9 @@ from .archive_listing import (
     ZIP_EXTENSIONS,
     Entry,
 )
+from .deb_reader import open_deb_tar
+
+_log = logging.getLogger(__name__)
 
 #: Maximum uncompressed member size allowed for in-archive preview (50 MiB).
 MAX_PREVIEW_MEMBER_BYTES: int = 50 * 1024 * 1024
@@ -290,6 +296,8 @@ def _archive_kind(path: str) -> str:
         return "7z"
     if ext == ".rar":
         return "rar"
+    if ext == ".deb":
+        return "deb"
     if ext in TAR_EXTENSIONS or lower.endswith(TAR_COMPOUND_SUFFIXES):
         return "tar"
     if ext in SINGLE_STREAM_EXTENSIONS:
@@ -302,6 +310,13 @@ def _archive_kind(path: str) -> str:
                 pass
         return f"single:{ext}"
     return "unknown"
+
+
+def _open_tar(path: str, kind: str) -> AbstractContextManager[tarfile.TarFile]:
+    """Open a tar file or the files of a package; members must be read in order."""
+    if kind == "deb":
+        return open_deb_tar(path)
+    return tarfile.open(path, "r:*", encoding="utf-8", errors="surrogateescape")
 
 
 def _match_member_name(candidate: str, wanted: str) -> bool:
@@ -374,8 +389,8 @@ def extract_member_for_preview(
                         raise ArchiveWrongPassword("Wrong password for this ZIP archive.") from exc
                     raise
 
-        elif kind == "tar":
-            with tarfile.open(archive_path, "r:*", encoding="utf-8", errors="surrogateescape") as tf:
+        elif kind in ("tar", "deb"):
+            with _open_tar(archive_path, kind) as tf:
                 found = False
                 for member in tf:
                     decoded = decode_tar_filename(member.name)
@@ -481,6 +496,18 @@ def extract_member_for_preview(
         raise
 
 
+def _make_safe_link(target: str, link_path: str, dest_dir: str) -> bool:
+    """Create a link whose target stays inside *dest_dir*; skip any other link."""
+    parent = os.path.dirname(link_path)
+    if os.path.isabs(target) or os.path.lexists(link_path) or not _link_target_inside(
+            os.path.realpath(dest_dir), parent, target):
+        _log.info("Skipped the link %s -> %s", link_path, target)
+        return False
+    os.makedirs(parent, exist_ok=True)
+    os.symlink(target, link_path)
+    return True
+
+
 def extract_archive_members(
     archive_path: str,
     dest_dir: str,
@@ -546,21 +573,35 @@ def extract_archive_members(
                 if progress_cb:
                     progress_cb(idx, total, decoded)
 
-    elif kind == "tar":
-        with tarfile.open(archive_path, "r:*", encoding="utf-8", errors="surrogateescape") as tf:
-            members = [
-                (m, decode_tar_filename(m.name))
-                for m in tf.getmembers()
-                if selected_set is None or _member_selected(decode_tar_filename(m.name), selected_set, folder_prefixes)
-            ]
-            total = len(members)
-            for idx, (member, decoded) in enumerate(members, 1):
+    elif kind in ("tar", "deb"):
+        total = 0
+        with _open_tar(archive_path, kind) as tf:
+            for m in tf:
                 if cancelled():
                     raise ExtractionCancelled()
+                total += selected_set is None or _member_selected(
+                    decode_tar_filename(m.name), selected_set, folder_prefixes)
+        idx = 0
+        # A second pass in file order, since a compressed stream cannot go back cheaply.
+        with _open_tar(archive_path, kind) as tf:
+            for member in tf:
+                decoded = decode_tar_filename(member.name)
+                if cancelled():
+                    raise ExtractionCancelled()
+                if not (selected_set is None or _member_selected(decoded, selected_set, folder_prefixes)):
+                    continue
+                idx += 1
+                if decoded.strip("./") == "":
+                    continue  # the root folder itself
                 dest_path = validate_archive_member_path(decoded, dest_dir)
                 if member.isdir():
                     os.makedirs(dest_path, exist_ok=True)
                     extracted.append(dest_path)
+                    continue
+                if kind == "deb" and member.issym():
+                    # Packages are full of library links; the ones that stay inside are safe.
+                    if _make_safe_link(member.linkname, dest_path, dest_dir):
+                        extracted.append(dest_path)
                     continue
                 if member.issym() or member.islnk() or not member.isfile():
                     raise UnsafeArchivePathError(f"Refusing to extract unsafe tar member: {decoded!r}")

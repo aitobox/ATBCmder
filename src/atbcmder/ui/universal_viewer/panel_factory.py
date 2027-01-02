@@ -39,6 +39,8 @@ _PANEL_MODULES: dict[PanelId, tuple[str, str]] = {
     PanelId.SQLITE: ("sqlite_panel", "SqlitePanel"),
     PanelId.ARCHIVE: ("archive_panel", "ArchiveInspectorPanel"),
     PanelId.EMAIL: ("email_panel", "EmailPanel"),
+    PanelId.MAILBOX: ("mailbox_panel", "MailboxPanel"),
+    PanelId.COMIC: ("comic_panel", "ComicPanel"),
     PanelId.FONT: ("font_panel", "FontPanel"),
     PanelId.NOTEBOOK: ("notebook_panel", "NotebookPanel"),
     PanelId.CERTIFICATE: ("certificate_panel", "CertificatePanel"),

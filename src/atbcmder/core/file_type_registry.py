@@ -35,6 +35,8 @@ class PanelId(str, Enum):
     SQLITE = "sqlite"
     ARCHIVE = "archive"
     EMAIL = "email"
+    MAILBOX = "mailbox"
+    COMIC = "comic"
     FONT = "font"
     NOTEBOOK = "notebook"
     CERTIFICATE = "certificate"
@@ -128,7 +130,7 @@ OFFICE_EDITABLE_EXTENSIONS: frozenset[str] = frozenset({
 # Matches ArchiveInspectorPanel; other archive types fall back to the system app.
 ARCHIVE_EXTENSIONS: frozenset[str] = frozenset({
     ".zip", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz", ".lzma", ".7z", ".rar",
-    ".whl", ".jar", ".apk",
+    ".whl", ".jar", ".apk", ".deb",
 })
 
 # PEM (text) or DER (binary) under the same names: the content decides whether F4 can edit them.
@@ -152,7 +154,9 @@ _PANEL_EXTENSIONS: dict[PanelId, frozenset[str]] = {
     PanelId.DATA: frozenset({".json", ".jsonl", ".ndjson", ".toml", ".yaml", ".yml", ".xml", ".plist"}),
     PanelId.SQLITE: frozenset({".sqlite", ".sqlite3", ".db"}),
     PanelId.ARCHIVE: ARCHIVE_EXTENSIONS,
-    PanelId.EMAIL: frozenset({".eml"}),
+    PanelId.EMAIL: frozenset({".eml", ".emlx", ".msg"}),
+    PanelId.MAILBOX: frozenset({".mbox"}),
+    PanelId.COMIC: frozenset({".cbz", ".cbr", ".cb7", ".cbt"}),
     PanelId.FONT: frozenset({".ttf", ".otf", ".woff", ".woff2", ".ttc"}),
     PanelId.NOTEBOOK: frozenset({".ipynb"}),
     PanelId.CERTIFICATE: CERTIFICATE_EXTENSIONS,
@@ -215,7 +219,7 @@ TEXT_FILENAMES: frozenset[str] = frozenset({
 # Files that are never worth rendering: installers, disk images, compiled code,
 # and proprietary formats the built-in viewer cannot decode.
 KNOWN_BINARY_EXTENSIONS: frozenset[str] = frozenset({
-    ".dmg", ".pkg", ".app", ".exe", ".msi", ".deb", ".rpm", ".ipa",
+    ".dmg", ".pkg", ".app", ".exe", ".msi", ".rpm", ".ipa",
     ".iso", ".img", ".vdi", ".vmdk", ".qcow2",
     ".dylib", ".so", ".dll", ".bin", ".o", ".a", ".lib", ".class", ".pyd",
     ".zst", ".lz4", ".cab", ".cpio",

@@ -27,6 +27,8 @@ from atbcmder.core.archive_drivers import (
     get_driver,
 )
 
+from .deb_reader import open_deb_tar, read_control
+
 #: (name, size, packed, modified, crc_or_mode, is_dir)
 Entry = tuple[str, int, int, str, str, bool]
 Cancelled = Callable[[], bool]
@@ -37,7 +39,7 @@ ZIP_EXTENSIONS = frozenset({".zip", ".whl", ".jar", ".apk"})
 TAR_EXTENSIONS = frozenset({".tar", ".tgz", ".tbz2", ".txz"})
 SINGLE_STREAM_EXTENSIONS = frozenset({".gz", ".bz2", ".xz", ".lzma"})
 TAR_COMPOUND_SUFFIXES = (".tar.gz", ".tar.bz2", ".tar.xz")
-SUPPORTED_EXTENSIONS = ZIP_EXTENSIONS | TAR_EXTENSIONS | SINGLE_STREAM_EXTENSIONS | {".7z", ".rar"}
+SUPPORTED_EXTENSIONS = ZIP_EXTENSIONS | TAR_EXTENSIONS | SINGLE_STREAM_EXTENSIONS | {".7z", ".rar", ".deb"}
 
 MAX_ENTRIES = 200_000
 _STREAM_CHUNK = 1024 * 1024
@@ -55,6 +57,8 @@ class ArchiveListing:
     entries: list[Entry] = field(default_factory=list)
     truncated: bool = False
     encrypted_names: set[str] = field(default_factory=set)
+    #: What a package says about itself, by field name.
+    package: dict[str, str] = field(default_factory=dict)
 
 
 def _stamp(ts: float) -> str:
@@ -115,11 +119,21 @@ def _list_zip(path: str, out: _Collector) -> None:
 
 def _list_tar(path: str, out: _Collector) -> None:
     with tarfile.open(path, "r:*", encoding="utf-8", errors="surrogateescape") as tf:
-        # Iterate lazily: getmembers() would decompress the whole stream first.
-        for member in tf:
-            if not out.add((decode_tar_filename(member.name), member.size, member.size,
-                            _stamp(member.mtime), oct(member.mode)[-4:], member.isdir())):
-                return
+        _add_tar_members(tf, out)
+
+
+def _add_tar_members(tf: tarfile.TarFile, out: _Collector) -> None:
+    # Iterate lazily: getmembers() would decompress the whole stream first.
+    for member in tf:
+        if not out.add((decode_tar_filename(member.name), member.size, member.size,
+                        _stamp(member.mtime), oct(member.mode)[-4:], member.isdir())):
+            return
+
+
+def _list_deb(path: str, out: _Collector) -> None:
+    out.listing.package = read_control(path)
+    with open_deb_tar(path) as tf:
+        _add_tar_members(tf, out)
 
 
 def _stream_size(fh: BinaryIO, cancelled: Cancelled) -> int:
@@ -255,6 +269,8 @@ def list_archive(
         _list_7z(path, out, password=password)
     elif ext == ".rar":
         _list_rar(path, out, password=password)
+    elif ext == ".deb":
+        _list_deb(path, out)
     elif ext in TAR_EXTENSIONS or lower.endswith(TAR_COMPOUND_SUFFIXES):
         _list_tar(path, out)
     elif ext in SINGLE_STREAM_EXTENSIONS:

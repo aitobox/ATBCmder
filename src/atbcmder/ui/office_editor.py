@@ -333,7 +333,7 @@ class OfficeEditorDialog(QMainWindow):
         """Modification time and size of the file, ``None`` when it is gone."""
         try:
             info = os.stat(self.filepath)
-        except OSError:
+        except OSError:  # deleted or moved: saving writes the file again
             return None
         return info.st_mtime_ns, info.st_size
 

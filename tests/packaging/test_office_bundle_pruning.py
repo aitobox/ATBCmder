@@ -88,6 +88,13 @@ def test_build_takes_the_latin_fonts_only(script: str) -> None:
     assert '"${OFFICE_ARGS[@]}"' in text
 
 
+@pytest.mark.parametrize("script", BUILD_SCRIPTS)
+def test_build_preflight_checks_office_dependencies(script: str) -> None:
+    text = (REPO_ROOT / script).read_text(encoding="utf-8")
+    for dep in ("'atboffice.embed'", "'msoffcrypto'", "'olefile'"):
+        assert dep in text, f"{script} missing preflight check for {dep}"
+
+
 @pytest.mark.parametrize("script", PRUNE_SCRIPTS)
 def test_prune_scripts_delete_and_verify(script: str) -> None:
     text = (REPO_ROOT / script).read_text(encoding="utf-8")

@@ -11,6 +11,7 @@ import importlib
 import os
 import sys
 import tempfile
+from pathlib import Path
 from typing import NamedTuple
 
 
@@ -195,6 +196,27 @@ def check_office_engine() -> None:
             view.cleanup()
             assert isinstance(view, QWidget)
             view.deleteLater()
+
+        # Verify encrypted OOXML round-trip (msoffcrypto + olefile + cryptography).
+        from atboffice.vfs.crypto import encrypt_package, is_encrypted_package
+
+        plain_docx = Path(folder) / "a.docx"
+        enc_path = Path(folder) / "encrypted.docx"
+        enc_path.write_bytes(encrypt_package(plain_docx.read_bytes(), passcode="smoke"))
+        assert is_encrypted_package(enc_path), "encrypted.docx was not encrypted"
+        enc_view = office_bridge.create_office_widget(enc_path, read_only=False)
+        enc_errors: list[str] = []
+        enc_view.load_failed.connect(enc_errors.append)
+        enc_view.load_file(enc_path, password="smoke")
+        app.processEvents()
+        assert not enc_errors, f"encrypted.docx: {enc_errors[0]}"
+        assert enc_view.find("smoke")[1] == 1, "encrypted.docx: its text is not found"
+        enc_copy = Path(folder) / "copy-encrypted.docx"
+        enc_view.save(enc_copy)
+        assert is_encrypted_package(enc_copy), "copy-encrypted.docx lost encryption"
+        enc_view.cleanup()
+        assert isinstance(enc_view, QWidget)
+        enc_view.deleteLater()
         app.processEvents()
 
 

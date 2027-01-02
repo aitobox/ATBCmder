@@ -72,7 +72,8 @@ def test_badges_follow_the_message(panel, tmp_path) -> None:
     panel.load(_message(tmp_path / "a.eml", header))
     assert [b.text() for b in panel._check_badges] == ["✕ SPF: softfail", "✓ DKIM: pass", "✕ DMARC: fail"]
     assert panel._checks_row.isVisible()
-    assert "mx.example.net" in panel._check_badges[0].toolTip()
+    assert panel._check_badges[0].toolTip() == (
+        "<p>spf=softfail smtp.mailfrom=a@shop.test<br/>Reported by mx.example.net</p>")
     panel.retranslate_ui()
     panel.load(_message(tmp_path / "b.eml"))
     assert panel._check_badges == [] and not panel._checks_row.isVisible()
